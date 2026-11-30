@@ -37,6 +37,7 @@ import type {
   WaveSpeedKwaivgiKlingImageV4p0TextToImageRequestSchema,
   WaveSpeedKwaivgiKlingV4p0ImageToVideoRequestSchema,
   WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema,
+  WaveSpeedKwaivgiKlingV4p0FlashTextToVideoRequestSchema,
   WaveSpeedKwaivgiKlingVideoO3ProVideoEditRequestSchema,
   WaveSpeedMicrosoftMaiImage2p7EditRequestSchema,
   WaveSpeedMicrosoftMaiImage2p7FlashEditRequestSchema,
@@ -827,8 +828,21 @@ export interface WaveSpeedKwaivgiKlingV4p0FlashImageToVideoMethod {
   ): Promise<WaveSpeedPredictionResponse>;
   schema: typeof WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema;
 }
+export type WaveSpeedKwaivgiKlingV4p0FlashTextToVideoRequest = z.input<
+  typeof WaveSpeedKwaivgiKlingV4p0FlashTextToVideoRequestSchema
+>;
+
+/** A model submit answers at once; poll `api.v3.predictions.result`. */
+export interface WaveSpeedKwaivgiKlingV4p0FlashTextToVideoMethod {
+  (
+    request: WaveSpeedKwaivgiKlingV4p0FlashTextToVideoRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedKwaivgiKlingV4p0FlashTextToVideoRequestSchema;
+}
 export interface WaveSpeedKwaivgiKlingV4p0FlashNamespace {
   imageToVideo: WaveSpeedKwaivgiKlingV4p0FlashImageToVideoMethod;
+  textToVideo: WaveSpeedKwaivgiKlingV4p0FlashTextToVideoMethod;
 }
 export interface WaveSpeedKwaivgiNamespace {
   klingV4p0: WaveSpeedKwaivgiKlingV4p0Namespace;

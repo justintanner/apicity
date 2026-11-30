@@ -4400,3 +4400,43 @@ describe("WaveSpeed Kling 4.0 image-to-video", () => {
     ).toBe(true);
   });
 });
+
+describe("WaveSpeed Kling 4.0 Flash text-to-video", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.kwaivgi
+    .klingV4p0Flash.textToVideo.schema;
+  const catalog = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/kwaivgi-kling-v4.0-flash-text-to-video-2026-11-30.json",
+      "utf8"
+    )
+  ).request_schema as {
+    required: string[];
+    properties: {
+      duration: { enum: number[]; default: number };
+      aspect_ratio: { enum: string[]; default: string };
+    };
+  };
+
+  it("matches the prompt requirement and the published durations, ratios and defaults", () => {
+    const input = { prompt: "A paper boat floats." };
+    expect(Object.keys(schema.shape).sort()).toEqual(
+      Object.keys(catalog.properties).sort()
+    );
+    expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
+    expect(schema.parse(input)).toEqual(input);
+    expect(schema.shape.aspect_ratio.unwrap().options).toEqual(
+      catalog.properties.aspect_ratio.enum
+    );
+    for (const key of ["aspect_ratio", "duration"] as const) {
+      expect(schema.shape[key].description).toContain(
+        `WaveSpeed default: ${catalog.properties[key].default}`
+      );
+    }
+    for (const duration of catalog.properties.duration.enum) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(true);
+    }
+    for (const duration of [2, 3.5, 21]) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(false);
+    }
+  });
+});

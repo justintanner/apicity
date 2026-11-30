@@ -2459,3 +2459,16 @@ export const WaveSpeedKwaivgiKlingV4p0ImageToVideoRequestSchema =
           "With a last frame, at most eight intermediate frames fit the ten-image limit.",
       }
     );
+
+export const WaveSpeedKwaivgiKlingV4p0FlashTextToVideoRequestSchema =
+  WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema.omit({
+    image: true,
+  }).extend({
+    prompt: z
+      .string()
+      .describe("Describe the video and the sound to generate."),
+    aspect_ratio:
+      WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema.shape.aspect_ratio.describe(
+        "Output aspect ratio. WaveSpeed default: 16:9."
+      ),
+  });

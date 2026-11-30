@@ -42,7 +42,8 @@ describe("apicity frontier", () => {
     expect(table).toContain("10/10");
     expect(table).toContain("2026-11-25");
     expect(table).toContain("derived");
-    expect(table).toMatch(/derived\s+2026-11-25\s+10\/10/);
+    expect(table).toContain("2026-11-30");
+    expect(table).toMatch(/derived\s+2026-11-30\s+10\/10/);
     expect(table).not.toContain("0/0");
     expect(table).not.toContain("present");
   });
@@ -67,20 +68,20 @@ describe("apicity frontier", () => {
       "r2v",
     ]);
     const i2v = envelope.data.find((row) => row.type === "i2v");
-    expect(i2v).toMatchObject({ models: "8/10", captured: "2026-11-25" });
+    expect(i2v).toMatchObject({ models: "7/10", captured: "2026-11-30" });
     const t2i = envelope.data.find((row) => row.type === "t2i");
     expect(t2i).toMatchObject({ models: "9/10", captured: "2026-11-25" });
     const i2i = envelope.data.find((row) => row.type === "i2i");
     expect(i2i).toMatchObject({ models: "10/10", captured: "2026-11-25" });
     const t2v = envelope.data.find((row) => row.type === "t2v");
-    expect(t2v).toMatchObject({ models: "9/10", captured: "2026-11-25" });
+    expect(t2v).toMatchObject({ models: "8/10", captured: "2026-11-30" });
     const v2v = envelope.data.find((row) => row.type === "v2v");
-    expect(v2v).toMatchObject({ models: "10/10", captured: "2026-11-25" });
+    expect(v2v).toMatchObject({ models: "10/10", captured: "2026-11-30" });
     const derived = envelope.data.find((row) => row.type === "r2v");
     expect(derived).toMatchObject({
       leaderboard: "derived",
       models: "10/10",
-      captured: "2026-11-25",
+      captured: "2026-11-30",
     });
   });
 
@@ -105,8 +106,9 @@ describe("apicity frontier", () => {
     };
     expect(envelope.ok).toBe(true);
     expect(envelope.data.length).toBeGreaterThan(10);
+    // MAGI-2 (#1) has no endpoint yet, so the rows start at #2.
     expect(envelope.data[0]).toMatchObject({
-      rank: 1,
+      rank: 2,
       model: "Dreamina Seedance 2.5",
       provider: "fal",
       dotPath: "bytedance.seedance2p5.imageToVideo",
@@ -119,7 +121,7 @@ describe("apicity frontier", () => {
         (row) => row.model === "MiniMax H3 (768p)" && row.provider === "fal"
       )
     ).toMatchObject({
-      rank: 5,
+      rank: 7,
       dotPath: "minimax.h3.imageToVideo",
       modelId: "-",
       price: { unit: "seconds", min: 0.05, max: 0.16 },
@@ -169,7 +171,9 @@ describe("apicity frontier", () => {
     expect(table).not.toContain("fal");
     expect(table).not.toContain("machgen");
     expect(table).toContain("bytedance/seedance-2-5-flash");
-    expect(table).toContain("not yet in apicity: Utopai X, Boreal-H3");
+    expect(table).toContain("kling-4.0/keyframe-to-video");
+    expect(table).toContain("kling-4.0/flash-keyframe-to-video");
+    expect(table).toContain("not yet in apicity: MAGI-2, Utopai X, Boreal-H3");
     expect(table).not.toContain("SkyReels V4");
     expect(table).not.toContain("present");
   });
@@ -236,7 +240,7 @@ describe("apicity frontier", () => {
     // SkyReels V4 left the t2v board on 2026-11-19; Hyperflow H3 entered.
     expect(table).not.toContain("api.v3.skyworkAi.skyreelsV4.textToVideo");
     expect(table).toContain("MiniMax-H3-Turbo (hyperflow)");
-    expect(table).toContain("not yet in apicity: Utopai X");
+    expect(table).toContain("not yet in apicity: Utopai X, MAGI-2");
     expect(table).not.toContain("Pika H3 Flex");
   });
 
@@ -291,7 +295,7 @@ describe("apicity frontier", () => {
     });
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 9,
+        rank: 10,
         model: "Dreamina Seedance 2.5 Flash (720p)",
         provider: "fal",
         dotPath: "bytedance.seedance2p5.flash.referenceToVideo",
@@ -299,19 +303,32 @@ describe("apicity frontier", () => {
     );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 9,
+        rank: 10,
         model: "Dreamina Seedance 2.5 Flash (720p)",
         provider: "wavespeed",
         dotPath: "api.v3.bytedance.seedance2p5Flash.referenceToVideo",
       })
     );
+    // Kling 4.0 (i2v 1139) entered at #9 on 2026-11-30 and pushed SkyReels V4
+    // (1123) below the derived top 10.
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 10,
-        model: "SkyReels V4",
-        provider: "wavespeed",
-        dotPath: "api.v3.skyworkAi.skyreelsV4.referenceToVideo",
+        rank: 9,
+        model: "Kling 4.0",
+        provider: "fal",
+        dotPath: "kling.v4.referenceToVideo",
       })
+    );
+    expect(envelope.data).toContainEqual(
+      expect.objectContaining({
+        rank: 9,
+        model: "Kling 4.0",
+        provider: "kie",
+        modelId: "kling-4.0/flash-reference-to-video",
+      })
+    );
+    expect(envelope.data.some((row) => row.model === "SkyReels V4")).toBe(
+      false
     );
     // Dreamina Seedance 2.0 reaches r2v from the i2v board alone.
     expect(
@@ -382,7 +399,7 @@ describe("apicity frontier", () => {
       }
       counts[type] = envelope.data.length;
     }
-    expect(counts).toEqual({ t2i: 6, i2i: 6, t2v: 5, i2v: 5, v2v: 4, r2v: 7 });
+    expect(counts).toEqual({ t2i: 6, i2i: 6, t2v: 5, i2v: 4, v2v: 4, r2v: 7 });
   });
 
   it("rejects an unknown type and names the six codes", async () => {

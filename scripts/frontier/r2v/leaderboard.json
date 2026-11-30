@@ -2,7 +2,7 @@
   "derived": true,
   "sources": ["AA-Video-T2V v2.1", "AA-Video-I2V v2.1"],
   "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-  "capturedOn": "2026-11-25",
+  "capturedOn": "2026-11-30",
   "methodology": "Derived: models from the text-to-video and image-to-video top 10 with a reference-to-video endpoint, ordered by the better of their two Elos; Artificial Analysis publishes no reference-to-video leaderboard.",
   "entries": [
     {
@@ -15,55 +15,55 @@
       "rank": 2,
       "model": "MiniMax H3 (768p)",
       "creator": "MiniMax",
-      "elo": 1163
+      "elo": 1164
     },
     {
       "rank": 3,
       "model": "Dreamina Seedance 2.5",
       "creator": "ByteDance Seed",
-      "elo": 1161
+      "elo": 1158
     },
     {
       "rank": 4,
       "model": "Hyperflow H3",
       "creator": "Video Rebirth",
-      "elo": 1154
+      "elo": 1156
     },
     {
       "rank": 5,
       "model": "Gemini Omni Flash 1.2",
       "creator": "Google",
-      "elo": 1153
+      "elo": 1152
     },
     {
       "rank": 6,
       "model": "HeyGen Video 1",
       "creator": "HeyGen",
-      "elo": 1149
+      "elo": 1150
     },
     {
       "rank": 7,
       "model": "MiniMax H3 Max",
       "creator": "Fal",
-      "elo": 1146
+      "elo": 1145
     },
     {
       "rank": 8,
       "model": "Dreamina Seedance 2.0",
       "creator": "ByteDance Seed",
-      "elo": 1141
+      "elo": 1140
     },
     {
       "rank": 9,
-      "model": "Dreamina Seedance 2.5 Flash (720p)",
-      "creator": "ByteDance Seed",
-      "elo": 1136
+      "model": "Kling 4.0",
+      "creator": "KlingAI",
+      "elo": 1139
     },
     {
       "rank": 10,
-      "model": "SkyReels V4",
-      "creator": "Skywork AI",
-      "elo": 1124
+      "model": "Dreamina Seedance 2.5 Flash (720p)",
+      "creator": "ByteDance Seed",
+      "elo": 1135
     }
   ]
 }

@@ -1,68 +1,68 @@
 {
   "leaderboardId": "AA-Video-I2V v2.1",
   "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
-  "capturedOn": "2026-11-25",
+  "capturedOn": "2026-11-30",
   "methodology": "Elo from blind comparisons by validated private evaluators.",
   "entries": [
     {
       "rank": 1,
-      "model": "Dreamina Seedance 2.5",
-      "creator": "ByteDance Seed",
-      "elo": 1161
+      "model": "MAGI-2",
+      "creator": "Sand.ai",
+      "elo": 1163
     },
     {
       "rank": 2,
-      "model": "Utopai X",
-      "creator": "Utopai Studios",
-      "elo": 1151
+      "model": "Dreamina Seedance 2.5",
+      "creator": "ByteDance Seed",
+      "elo": 1158
     },
     {
       "rank": 3,
-      "model": "Boreal-H3",
-      "creator": "Creatify",
+      "model": "Utopai X",
+      "creator": "Utopai Studios",
       "elo": 1148
     },
     {
       "rank": 4,
-      "model": "Dreamina Seedance 2.0",
-      "creator": "ByteDance Seed",
-      "elo": 1141
+      "model": "Boreal-H3",
+      "creator": "Creatify",
+      "elo": 1145
     },
     {
       "rank": 5,
-      "model": "MiniMax H3 (768p)",
-      "creator": "MiniMax",
-      "elo": 1137
+      "model": "Dreamina Seedance 2.0",
+      "creator": "ByteDance Seed",
+      "elo": 1140
     },
     {
       "rank": 6,
-      "model": "Dreamina Seedance 2.5 Flash (720p)",
-      "creator": "ByteDance Seed",
-      "elo": 1136
+      "model": "Kling 4.0",
+      "creator": "KlingAI",
+      "elo": 1139
     },
     {
       "rank": 7,
-      "model": "HeyGen Video 1",
-      "creator": "HeyGen",
-      "elo": 1125
+      "model": "MiniMax H3 (768p)",
+      "creator": "MiniMax",
+      "elo": 1135
     },
     {
       "rank": 8,
-      "model": "SkyReels V4",
-      "creator": "Skywork AI",
-      "elo": 1124
+      "model": "Dreamina Seedance 2.5 Flash (720p)",
+      "creator": "ByteDance Seed",
+      "elo": 1135
     },
     {
       "rank": 9,
-      "model": "Hyperflow H3",
-      "creator": "Video Rebirth",
-      "elo": 1122
+      "model": "SkyReels V4",
+      "creator": "Skywork AI",
+      "elo": 1123
     },
     {
       "rank": 10,
-      "model": "MiniMax H3 Max",
-      "creator": "Fal",
-      "elo": 1118
+      "model": "HeyGen Video 1",
+      "creator": "HeyGen",
+      "elo": 1123
     }
   ]
 }

@@ -41,6 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed Kling 4.0 reference-to-video by resolution and the length of reference videos. HDR adds a charge per output second (ac-wlmaff).
+
 - Price WaveSpeed Kling 4.0 Flash reference-to-video at $0.094 per output second without video references and $0.126 with video references (ac-7nze4a).
 
 - Price WaveSpeed Kling 4.0 text-to-video at its five resolution and dynamic range list rates, from $0.157 to $0.627 per output second (ac-jv17sl).

@@ -1108,6 +1108,13 @@ function computeEstimateBase(req: EstimateRequest): CostEstimate {
         return failed("declared-tokens+table", [
           "alibaba: payload.model is required",
         ]);
+      if (scope.scope === "Token Plan")
+        return {
+          ...failed("per-unit-table", [
+            "Alibaba Token Plan meters plan credits. See Usage in Model Studio for actual consumption. A per-call USD rate is unavailable.",
+          ]),
+          rateAsOf: null,
+        };
       const entry = PRICING.alibaba[model];
       let result: CostEstimate;
       if (entry?.kind === "perUnit") {

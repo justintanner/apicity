@@ -177,6 +177,40 @@ describe("deployment-aware pricing", () => {
       })
     ).toMatchObject({ usd: 0.5, warnings: [] });
   });
+  it("selects the billing basis by origin for the same Wan video request", () => {
+    const request = {
+      provider: "alibaba",
+      method: "POST",
+      dotPath: "api.v1.services.aigc.videoGeneration.videoSynthesis",
+      payload: { model: "wan3.0-video", input: { prompt: "A cat" } },
+    };
+    // Wan defaults to 5 s at 1080P, billed at $0.20/s on International.
+    expect(
+      estimateEndpoint({
+        ...request,
+        baseURL: "https://workspace.ap-southeast-1.maas.aliyuncs.com/api/v1",
+      })
+    ).toMatchObject({ status: "priced", usd: 1, warnings: [] });
+
+    for (const costHints of [
+      undefined,
+      { alibabaDeploymentScope: "International" },
+    ] as const) {
+      const result = estimateEndpoint({
+        ...request,
+        baseURL: "https://token-plan.ap-southeast-1.maas.aliyuncs.com/api/v1",
+        costHints,
+      });
+      expect(result).toMatchObject({
+        billing: { kind: "metered" },
+        status: "unavailable",
+        rateAsOf: null,
+        breakdown: {},
+      });
+      expect(result.warnings.join()).toMatch(/plan credits.*Usage/i);
+      expect(result.zeroReason).toBeUndefined();
+    }
+  });
   it("prices Google cached input and thinking output at the path model", () => {
     expect(
       google(undefined, { ...hints, cacheReadInputTokens: 200 }).usd

@@ -436,10 +436,12 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "alibaba",
     {
       kind: "metered",
-      unit: "seconds",
+      unit: "seconds or plan credits",
+      reason:
+        "International pay-as-you-go bills video seconds. Token Plan meters credits and reports consumption in Usage.",
       source: {
-        url: "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
-        asOf: "2026-11-04",
+        url: "https://www.alibabacloud.com/help/en/model-studio/token-plan-video-generation",
+        asOf: "2026-11-30",
       },
     },
     ["POST api.v1.services.aigc.videoGeneration.videoSynthesis"]

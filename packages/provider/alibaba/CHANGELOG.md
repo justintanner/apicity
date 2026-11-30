@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The `videoSynthesis` example now carries the prohibitive cost tier. The provider guide describes how to select the Token Plan origin and find the job’s credit usage (ac-vk8hof).
+
 ### Added
 
 - Support `happyhorse-1.0-video-edit` on `api.v1.services.aigc.videoGeneration.videoSynthesis`, requiring a non-empty `prompt` (`<=5000` chars), 1 `video` and 0–5 `reference_image` media entries, `720P`/`1080P` resolution, `audio_setting`, `watermark`, and non-negative `seed` (rejecting unsupported `480P`, `ratio`, `duration`, `audio`, `prompt_extend`, and `negative_prompt`).

@@ -1484,6 +1484,12 @@ unambiguous host/scope values fail closed. Without either field, the estimator
 uses Alibaba's factory-default Chinese mainland scope and adds a note. The
 bundled International media rates never price mainland traffic.
 
+On `https://token-plan.ap-southeast-1.maas.aliyuncs.com`, video generation
+consumes Token Plan credits. Pass that origin as `baseURL` to get an
+`unavailable` USD estimate even when the same model has an International
+pay-as-you-go rate. After the task completes, Model Studio’s **Usage** page
+shows the credits consumed. [Token Plan video billing](https://www.alibabacloud.com/help/en/model-studio/token-plan-video-generation)
+
 Alibaba chat uses declared `inputTokens` and `outputTokens` to select the
 whole-request tier. Where thinking changes the output rate, pass the request's
 `enable_thinking` value. Current text list rates exclude temporary promotions;

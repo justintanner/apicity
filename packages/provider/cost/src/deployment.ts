@@ -14,7 +14,7 @@ const scopes: readonly string[] = [
 export function alibabaScope(
   baseURL?: string,
   hints?: CostHints
-): { scope?: AlibabaScope; warning?: string; notes: string[] } {
+): { scope?: AlibabaScope | "Token Plan"; warning?: string; notes: string[] } {
   const hint = hints?.alibabaDeploymentScope;
   const notes: string[] = [];
   if (hint !== undefined && !scopes.includes(hint))
@@ -41,6 +41,11 @@ export function alibabaScope(
         notes,
       };
     }
+    // This plan shares the Singapore workspace DNS suffix but meters credits.
+    if (
+      host.replace(/\.$/, "") === "token-plan.ap-southeast-1.maas.aliyuncs.com"
+    )
+      return { scope: "Token Plan", notes };
     if (
       host === "dashscope.aliyuncs.com" ||
       /^[^.]+\.cn-beijing\.maas\.aliyuncs\.com$/.test(host)

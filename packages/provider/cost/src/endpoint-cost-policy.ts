@@ -297,6 +297,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
       "Metered LLM/inference provider; per-call token cost bills real money",
   },
   {
+    match: {
+      provider: "alibaba",
+      method: "POST",
+      dotPath: "api.v1.services.aigc.videoGeneration.videoSynthesis",
+    },
+    tier: "prohibitive",
+    rationale:
+      "Video generation bills by duration and resolution on pay-as-you-go deployments or consumes plan credits on Token Plan",
+  },
+  {
     match: { provider: "alibaba" },
     tier: "expensive",
     rationale:

@@ -1137,6 +1137,23 @@ describe("extractActual pins", () => {
       expect(mergeActuals(actuals(pin, "alibaba")).derivedUsd).toBeNull();
     });
 
+    it("keeps Wan usage in seconds without deriving USD for a Token Plan origin", () => {
+      const pin = "alibaba_1329897167/wan-3-0-video_2937673442/recording.har";
+      const parts = entries(pin).map((entry) => {
+        const exchange = entryToProviderExchange(entry, {
+          provider: "alibaba",
+        });
+        const url = new URL(exchange.url);
+        url.hostname = "token-plan.ap-southeast-1.maas.aliyuncs.com";
+        return extractActual({ ...exchange, url: url.href });
+      });
+      const merged = mergeActuals(parts);
+      expect(merged.usage.seconds).toBe(2);
+      expect(merged.derivedUsd).toBeNull();
+      expect(merged.basis).toBe("usage-only");
+      expect(merged.warnings.join()).toMatch(/plan credits.*Usage/i);
+    });
+
     it("derives an International Alibaba HappyHorse 1.0 edit from its reported seconds", () => {
       const pin =
         "alibaba_1329897167/happyhorse-1-0-video-edit_3156347330/recording.har";

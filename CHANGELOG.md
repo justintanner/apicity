@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Alibaba video estimates now identify the Token Plan origin and report USD pricing as unavailable. Model Studio reports the credits consumed in Usage after the task completes (ac-vk8hof).
+
 - `@apicity/cost` now estimates fal Ideogram 4.5 high-quality image generation at $0.10 per image, down from $0.22. High-quality edits still cost $0.22 per image (ac-6pdxgr).
 
 - `@apicity/fal` and `@apicity/cost` support FLUX 3 image generation and editing at 1.5K for $0.07 per image. Seedance 2.5 standard and US generation and draft completion now accept 4K at $0.0094 per 1,000 tokens, or $0.0058 with video input. Kling v4 video generation and editing now accept 4K at $0.549 per output second without video input or $0.329 per billable second with it. Kling HDR adds $0.078 per output second at 4K (ac-gqsid8).

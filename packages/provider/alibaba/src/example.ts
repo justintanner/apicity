@@ -85,7 +85,7 @@ const EXAMPLES: Record<string, EndpointExample> = {
         "duration": 2
       }
     },
-    "tier": "expensive",
+    "tier": "prohibitive",
     "runByDefault": false
   },
   "POST compatibleMode.v1.chat.completions": {

@@ -725,6 +725,7 @@ export const FRONTIER = {
             provider: "alibaba",
             dotPath: "api.v1.services.aigc.videoGeneration.videoSynthesis",
             modelId: "wan3.0-video",
+            note: "Alibaba prices are International pay-as-you-go rates. On Token Plan, wan3.0-video consumes plan credits reported in Usage.",
           },
           {
             provider: "alibaba",
@@ -1174,6 +1175,7 @@ export const FRONTIER = {
             provider: "alibaba",
             dotPath: "api.v1.services.aigc.videoGeneration.videoSynthesis",
             modelId: "wan3.0-video",
+            note: "Alibaba prices are International pay-as-you-go rates. On Token Plan, wan3.0-video consumes plan credits reported in Usage.",
           },
           {
             provider: "alibaba",
@@ -1467,6 +1469,7 @@ export const FRONTIER = {
             provider: "alibaba",
             dotPath: "api.v1.services.aigc.videoGeneration.videoSynthesis",
             modelId: "wan3.0-video",
+            note: "Alibaba prices are International pay-as-you-go rates. On Token Plan, wan3.0-video consumes plan credits reported in Usage.",
           },
           {
             provider: "alibaba",

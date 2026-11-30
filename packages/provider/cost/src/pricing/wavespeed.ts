@@ -648,7 +648,12 @@ export const wavespeed: Record<string, ModelPricing> = {
   //   20000 * $count(reference_audios))}
   // The edit bills the source, at most 15 s, and the output, which follows
   // the source (at least 3 s) unless duration is set; each reference image
-  // or audio clip adds 0.02 USD.
+  // or audio clip adds 0.02 USD. Re-read 2026-11-30: the page now hides the
+  // formula behind a formula_shape, with base_price 100000, discount_rate 50
+  // and price_inputs duration, reference_audios, reference_images,
+  // resolution and video. enable_prompt_expansion is not one of them: free
+  // quotes of the recorded 480p edit with it true, false and omitted each
+  // returned 0.30 USD list.
   "wavespeed-ai/minimax-h3/video-edit": {
     kind: "perUnit",
     unit: "seconds",
@@ -669,7 +674,10 @@ export const wavespeed: Record<string, ModelPricing> = {
       return 0.02 * (images.length + audios.length);
     },
     warn: editedVideoWarn("wavespeed-ai/minimax-h3/video-edit"),
-    source: source("wavespeed-ai/minimax-h3/video-edit"),
+    source: {
+      ...source("wavespeed-ai/minimax-h3/video-edit"),
+      asOf: "2026-11-30",
+    },
   },
   // base_price 360000 micros, discount_rate 100 on 2026-11-02. The formula
   // is the text-to-video one; reference images and audio add nothing:

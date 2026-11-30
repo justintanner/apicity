@@ -3377,7 +3377,7 @@ describe("wavespeed Wan 3.0 re-read 2026-11-30", () => {
   });
 });
 
-describe.each(["image-to-video", "text-to-video"])(
+describe.each(["image-to-video", "text-to-video", "reference-to-video"])(
   "wavespeed sand-ai/magi-2/%s",
   (task) => {
     const evidence = JSON.parse(

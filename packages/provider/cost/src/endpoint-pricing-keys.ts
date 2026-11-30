@@ -680,6 +680,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "wavespeed POST api.v3.runwayml.aleph2": "runwayml/aleph-2",
   "wavespeed POST api.v3.sandAi.magi2.imageToVideo":
     "sand-ai/magi-2/image-to-video",
+  "wavespeed POST api.v3.sandAi.magi2.referenceToVideo":
+    "sand-ai/magi-2/reference-to-video",
   "wavespeed POST api.v3.sandAi.magi2.textToVideo":
     "sand-ai/magi-2/text-to-video",
   "wavespeed POST api.v3.skyworkAi.skyreelsV4.imageToVideo":

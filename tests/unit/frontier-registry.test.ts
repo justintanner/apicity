@@ -168,37 +168,31 @@ const V2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
 const R2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "Wan 3.0", "Alibaba", 1175],
   [2, "MiniMax H3 (768p)", "MiniMax", 1164],
-  [3, "Dreamina Seedance 2.5", "ByteDance Seed", 1158],
-  [4, "Hyperflow H3", "Video Rebirth", 1156],
-  [5, "Gemini Omni Flash 1.2", "Google", 1152],
-  [6, "HeyGen Video 1", "HeyGen", 1150],
-  [7, "MiniMax H3 Max", "Fal", 1145],
-  [8, "Dreamina Seedance 2.0", "ByteDance Seed", 1140],
-  [9, "Kling 4.0", "KlingAI", 1139],
-  [10, "Dreamina Seedance 2.5 Flash (720p)", "ByteDance Seed", 1135],
+  [3, "MAGI-2", "Sand.ai", 1163],
+  [4, "Dreamina Seedance 2.5", "ByteDance Seed", 1158],
+  [5, "Hyperflow H3", "Video Rebirth", 1156],
+  [6, "Gemini Omni Flash 1.2", "Google", 1152],
+  [7, "HeyGen Video 1", "HeyGen", 1150],
+  [8, "MiniMax H3 Max", "Fal", 1145],
+  [9, "Dreamina Seedance 2.0", "ByteDance Seed", 1140],
+  [10, "Kling 4.0", "KlingAI", 1139],
 ];
 
 const T2V_UNMAPPED = ["Utopai X"];
 const I2V_UNMAPPED = ["Utopai X", "Boreal-H3"];
 const V2V_UNMAPPED: string[] = [];
 
-/**
- * t2v and i2v top-10 models off the derived board. Hyperflow H3 left this
- * list once MachGen's R2V task on MiniMax-H3-Turbo with the hyperflow adapter
- * was recorded. SkyReels V4 is the one with a reference-to-video endpoint
- * (WaveSpeed): its better Elo, 1123, fell below the full board's last entry
- * when Kling 4.0 entered at 1139 on 2026-11-30 (see R2V_BELOW_CUT).
- */
+/** Source models outside the derived top ten, in source order. */
 const R2V_LEFT_OUT = [
   "Utopai X",
-  "MAGI-2",
   "FLUX 3 Max",
   "Boreal-H3",
+  "Dreamina Seedance 2.5 Flash (720p)",
   "SkyReels V4",
 ];
 
-/** Source models that serve reference-to-video but rank below the cut. */
-const R2V_BELOW_CUT = ["SkyReels V4"];
+/** Both models serve reference-to-video below Kling 4.0's Elo of 1139. */
+const R2V_BELOW_CUT = ["Dreamina Seedance 2.5 Flash (720p)", "SkyReels V4"];
 
 /** KIE's shared createTask call, which a modelId selects. */
 const KIE_CREATE_TASK = { provider: "kie", dotPath: "api.v1.jobs.createTask" };
@@ -235,10 +229,7 @@ const MACHGEN_TASK: Readonly<Record<string, string>> = {
   r2v: "R2V",
 };
 
-/**
- * The MachGen model ids per frontier model, one shared generate call. Every
- * one of them is on r2v.
- */
+/** MachGen video model ids on its shared generate call. */
 const MACHGEN_IDS: Readonly<Record<string, string>> = {
   "Wan 3.0": "Alibaba-Wan-3.0",
   "MiniMax H3 (768p)": "MiniMax-H3",
@@ -1658,20 +1649,13 @@ describe("frontier video snapshots", () => {
     expect(derivedProblems(r2v.snapshot, r2v.endpointMap, sources)).toEqual([]);
     expect(unmappedNames(r2v.endpointMap)).toEqual([]);
     expect(mappedCount(r2v.endpointMap)).toBe(10);
-    expect(
-      r2v.endpointMap["Dreamina Seedance 2.5 Flash (720p)"]
-    ).toContainEqual({
-      provider: "fal",
-      dotPath: "bytedance.seedance2p5.flash.referenceToVideo",
-      pricingKey: "bytedance/seedance-2.5/flash/reference-to-video",
-    });
-    expect(
-      r2v.endpointMap["Dreamina Seedance 2.5 Flash (720p)"]
-    ).toContainEqual({
-      provider: "wavespeed",
-      dotPath: "api.v3.bytedance.seedance2p5Flash.referenceToVideo",
-      pricingKey: "bytedance/seedance-2.5-flash/reference-to-video",
-    });
+    expect(r2v.endpointMap["MAGI-2"]).toEqual([
+      {
+        provider: "wavespeed",
+        dotPath: "api.v3.sandAi.magi2.referenceToVideo",
+        pricingKey: "sand-ai/magi-2/reference-to-video",
+      },
+    ]);
     expect(r2v.endpointMap["Kling 4.0"]).toEqual([
       {
         provider: "fal",
@@ -1706,14 +1690,14 @@ describe("frontier video snapshots", () => {
         boards
       );
 
-    // Hyperflow H3 (1156) ahead of Dreamina Seedance 2.5 (1158).
+    // Dreamina Seedance 2.5 (1158) ahead of MAGI-2 (1163).
     const swapped = [entries[3], entries[2], ...entries.slice(4)];
     expect(
       problemsFor([entries[0], entries[1], ...swapped]).some((problem) =>
         problem.includes("best Elo down")
       )
     ).toBe(true);
-    // Dreamina Seedance 2.5 (1158) ahead of MiniMax H3 (768p) (1164).
+    // MAGI-2 (1163) ahead of MiniMax H3 (768p) (1164).
     const tied = [entries[2], entries[1], ...entries.slice(3)];
     expect(
       problemsFor([entries[0], ...tied]).some((problem) =>
@@ -2001,7 +1985,13 @@ describe("frontier video snapshots", () => {
       ]),
     });
     expect(machgenRows(r2v.endpointMap)).toEqual({
-      ...expected(Object.keys(MACHGEN_IDS)),
+      ...expected([
+        "Wan 3.0",
+        "MiniMax H3 (768p)",
+        "Dreamina Seedance 2.5",
+        "Dreamina Seedance 2.0",
+        "Gemini Omni Flash 1.2",
+      ]),
       "Hyperflow H3": [hyperflow],
     });
     expect(machgenRows(v2v.endpointMap)).toEqual({
@@ -2087,8 +2077,12 @@ describe("frontier video snapshots", () => {
     const belowCut = belowDerivedCut(r2v.snapshot.entries, sources);
     expect([...belowCut]).toEqual(R2V_BELOW_CUT);
     expect(crossTypeProblems(maps, ctx, belowCut)).toEqual([]);
-    // Without the cut, SkyReels V4's WaveSpeed twin is the only gap.
+    // The two below-cut models still have callable reference endpoints.
     expect(crossTypeProblems(maps, ctx)).toEqual([
+      "Dreamina Seedance 2.5 Flash (720p): i2v kie bytedance/seedance-2-5-flash implies r2v kie bytedance/seedance-2-5-flash",
+      "Dreamina Seedance 2.5 Flash (720p): i2v fal bytedance.seedance2p5.flash.imageToVideo implies r2v fal bytedance.seedance2p5.flash.referenceToVideo",
+      "Dreamina Seedance 2.5 Flash (720p): i2v wavespeed api.v3.bytedance.seedance2p5Flash.imageToVideo implies r2v wavespeed api.v3.bytedance.seedance2p5Flash.referenceToVideo",
+      "Dreamina Seedance 2.5 Flash (720p): i2v machgen Seedance-2.5-Flash implies r2v machgen Seedance-2.5-Flash",
       "SkyReels V4: i2v wavespeed api.v3.skyworkAi.skyreelsV4.imageToVideo implies r2v wavespeed api.v3.skyworkAi.skyreelsV4.referenceToVideo",
     ]);
 

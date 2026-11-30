@@ -4213,3 +4213,62 @@ describe("WaveSpeed MAGI-2 text-to-video", () => {
     }
   });
 });
+
+describe("WaveSpeed MAGI-2 reference-to-video", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.sandAi.magi2
+    .referenceToVideo.schema;
+  const catalog = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/sand-ai-magi-2-reference-to-video-2026-11-30.json",
+      "utf8"
+    )
+  ).request_schema as {
+    required: string[];
+    properties: {
+      images: { maxItems: number };
+      videos: { maxItems: number };
+      audios: { maxItems: number };
+      aspect_ratio: { enum: string[] };
+    };
+  };
+  it("accepts a prompt alone or with any combination of reference media", () => {
+    expect(Object.keys(schema.shape).sort()).toEqual(
+      Object.keys(catalog.properties).sort()
+    );
+    expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
+    expect(schema.parse({ prompt: "Describe a cat." })).toEqual({
+      prompt: "Describe a cat.",
+    });
+    expect(schema.shape.aspect_ratio.unwrap().options).toEqual(
+      catalog.properties.aspect_ratio.enum
+    );
+    const boundary = {
+      prompt: "Guide the scene with these references.",
+      images: Array<string>(10).fill("cat.jpg"),
+      videos: Array<string>(5).fill("clip.mp4"),
+      audios: Array<string>(5).fill("sound.mp3"),
+    };
+    expect(schema.parse(boundary)).toEqual(boundary);
+  });
+  it.each(["images", "videos", "audios"] as const)(
+    "enforces the catalog limit on %s",
+    (field) => {
+      const max = catalog.properties[field].maxItems;
+      expect(
+        schema.safeParse({
+          prompt: "Guide the scene.",
+          [field]: Array<string>(max).fill("url"),
+        }).success
+      ).toBe(true);
+      expect(
+        schema.safeParse({
+          prompt: "Guide the scene.",
+          [field]: Array<string>(max + 1).fill("url"),
+        }).success
+      ).toBe(false);
+      expect(
+        schema.safeParse({ prompt: "Guide the scene.", [field]: [4] }).success
+      ).toBe(false);
+    }
+  );
+});

@@ -49,6 +49,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- WaveSpeed now supports MAGI-2 reference-to-video with optional image, video and audio inputs at $0.08 per output second. MAGI-2 enters the derived reference-to-video board at rank 3 (ac-xqstzz).
+
 - WaveSpeed now supports MAGI-2 text-to-video through `api.v3.sandAi.magi2.textToVideo`, at $0.08 per output second (ac-xc9wz9).
 
 - WaveSpeed now supports MAGI-2 image-to-video through `api.v3.sandAi.magi2.imageToVideo`. Clips run from 4 to 30 seconds at $0.08 per second (ac-o36su6).

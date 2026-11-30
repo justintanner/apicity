@@ -611,6 +611,19 @@
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.sandAi.magi2.referenceToVideo": {
+    "source": "wavespeed/sand-ai-magi-2-reference-to-video",
+    "payload": {
+      "prompt": "Show the cat from the reference image slowly blinking.",
+      "images": [
+        "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+      ],
+      "duration": 4,
+      "generate_audio": false
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.sandAi.magi2.textToVideo": {
     "source": "wavespeed/sand-ai-magi-2-text-to-video",
     "payload": {

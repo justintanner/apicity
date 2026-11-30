@@ -2450,6 +2450,16 @@ const SEEDANCE_2P5_RATES = {
   "4k": SEEDANCE_4K_TOKEN_RATE,
 };
 
+function klingV4FlashVideo(operation: string): ModelPricing {
+  return perSecondTiered(
+    `kling/v4/flash/${operation}`,
+    [resolutionTier("720p")],
+    { "720p": 0.094 },
+    numericSeconds(5),
+    "2026-11-30"
+  );
+}
+
 export const fal: Record<string, ModelPricing> = {
   // The recorded 100-step training run billed 100 units, confirmed as $0.43.
   // CostUnit has no steps member; each billed step counts as one generation.
@@ -2468,13 +2478,8 @@ export const fal: Record<string, ModelPricing> = {
     "blackforestlabs/flux-3/text-to-image"
   ),
   "kling/v4/reference-to-video": klingV4Video("reference-to-video"),
-  "kling/v4/flash/image-to-video": perSecondTiered(
-    "kling/v4/flash/image-to-video",
-    [resolutionTier("720p")],
-    { "720p": 0.094 },
-    numericSeconds(5),
-    "2026-11-30"
-  ),
+  "kling/v4/flash/image-to-video": klingV4FlashVideo("image-to-video"),
+  "kling/v4/flash/text-to-video": klingV4FlashVideo("text-to-video"),
   "kling/v4/image-to-video": klingV4Video("image-to-video"),
   "kling/v4/text-to-video": klingV4Video("text-to-video"),
   "kling/v4/video-to-video/edit": klingV4Video("video-to-video/edit"),

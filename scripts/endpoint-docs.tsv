@@ -1965,3 +1965,4 @@ nunchux	v1.minimax.v2.videoGeneration	POST	https://api.nunchux.com/v1/minimax/v2
 nunchux	v2.openai.images.generations	POST	https://api.nunchux.com/v2/openai/images/generations	https://docs.nunchux.ai/partner-models/gpt-image
 nunchux	v2.openai.images.edits	POST	https://api.nunchux.com/v2/openai/images/edits	https://docs.nunchux.ai/partner-models/gpt-image
 fal	kling.v4.flash.imageToVideo	POST	https://fal.run/kling/v4/flash/image-to-video	https://fal.ai/models/kling/v4/flash/image-to-video/api
+fal	kling.v4.flash.textToVideo	POST	https://fal.run/kling/v4/flash/text-to-video	https://fal.ai/models/kling/v4/flash/text-to-video/api

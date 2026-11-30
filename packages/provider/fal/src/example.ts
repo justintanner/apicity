@@ -1651,6 +1651,15 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST kling.v4.flash.textToVideo": {
+    "source": "fal/kling-v4-flash-text-to-video",
+    "payload": {
+      "prompt": "A paper boat drifts across a still pond.",
+      "duration": 3
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST kling.v4.imageToImage": {
     "source": "fal/kling-v4-image-to-image",
     "payload": {

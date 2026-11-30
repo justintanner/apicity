@@ -19092,6 +19092,22 @@ export type FalKlingV4FlashImageToVideoParsedRequest = z.output<
   typeof FalKlingV4FlashImageToVideoRequestSchema
 >;
 
+// Docs: https://fal.ai/models/kling/v4/flash/text-to-video/api
+export const FalKlingV4FlashTextToVideoRequestSchema = z.object({
+  prompt: z.string().max(26000).describe("Text prompt for video generation."),
+  duration: FalKlingV4FlashImageToVideoRequestSchema.shape.duration,
+  resolution: FalKlingV4FlashImageToVideoRequestSchema.shape.resolution,
+  aspect_ratio: FalKlingV4TextToVideoRequestSchema.shape.aspect_ratio,
+});
+export type FalKlingV4FlashTextToVideoRequest = z.input<
+  typeof FalKlingV4FlashTextToVideoRequestSchema
+>;
+export type FalKlingV4FlashTextToVideoRequestInput =
+  FalKlingV4FlashTextToVideoRequest;
+export type FalKlingV4FlashTextToVideoParsedRequest = z.output<
+  typeof FalKlingV4FlashTextToVideoRequestSchema
+>;
+
 // A Kling 4.0 reference element (an image character or a video element).
 // Free 422 probes returned this rule as a field error on elements[i]: a
 // frontal image with at least one reference image, or a video, but not both.
@@ -19530,6 +19546,7 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "kling/v4/image-to-image": FalKlingV4ImageToImageRequestSchema,
   "kling/v4/text-to-image": FalKlingV4TextToImageRequestSchema,
   "kling/v4/flash/image-to-video": FalKlingV4FlashImageToVideoRequestSchema,
+  "kling/v4/flash/text-to-video": FalKlingV4FlashTextToVideoRequestSchema,
   "kling/v4/image-to-video": FalKlingV4ImageToVideoRequestSchema,
   "kling/v4/text-to-video": FalKlingV4TextToVideoRequestSchema,
   "fal-ai/heygen/v3/filler-word-removal":

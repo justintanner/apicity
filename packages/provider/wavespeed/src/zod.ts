@@ -2406,20 +2406,21 @@ export const WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema = z.object(
   }
 );
 
-export const WaveSpeedKwaivgiKlingV4p0ImageToVideoRequestSchema =
-  WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema.extend({
-    last_image: z
+export const WaveSpeedKwaivgiKlingV4p0FlashTextToVideoRequestSchema =
+  WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema.omit({
+    image: true,
+  }).extend({
+    prompt: z
       .string()
-      .min(1)
-      .optional()
-      .describe("Optional last frame image URL."),
-    keyframes: z
-      .array(z.string().min(1))
-      .max(9)
-      .optional()
-      .describe(
-        "Intermediate frame URLs in order. The first frame, keyframes and optional last frame total at most ten images."
+      .describe("Describe the video and the sound to generate."),
+    aspect_ratio:
+      WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema.shape.aspect_ratio.describe(
+        "Output aspect ratio. WaveSpeed default: 16:9."
       ),
+  });
+
+export const WaveSpeedKwaivgiKlingV4p0TextToVideoRequestSchema =
+  WaveSpeedKwaivgiKlingV4p0FlashTextToVideoRequestSchema.extend({
     duration: z
       .number()
       .int()
@@ -2439,36 +2440,40 @@ export const WaveSpeedKwaivgiKlingV4p0ImageToVideoRequestSchema =
       .describe(
         "HDR uses 10-bit HLG at 1080p or 4k and costs extra per output second. WaveSpeed default: sdr."
       ),
-  })
-    .refine(
-      ({ dynamic_range, resolution }) =>
-        dynamic_range !== "hdr" ||
-        resolution === "1080p" ||
-        resolution === "4k",
-      {
-        path: ["dynamic_range"],
-        message: "HDR requires 1080p or 4k resolution.",
-      }
-    )
-    .refine(
-      ({ keyframes, last_image }) =>
-        !last_image || (keyframes?.length ?? 0) <= 8,
-      {
-        path: ["keyframes"],
-        message:
-          "With a last frame, at most eight intermediate frames fit the ten-image limit.",
-      }
-    );
+  }).refine(
+    ({ dynamic_range, resolution }) =>
+      dynamic_range !== "hdr" || resolution === "1080p" || resolution === "4k",
+    {
+      path: ["dynamic_range"],
+      message: "HDR requires 1080p or 4k resolution.",
+    }
+  );
 
-export const WaveSpeedKwaivgiKlingV4p0FlashTextToVideoRequestSchema =
-  WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema.omit({
-    image: true,
-  }).extend({
-    prompt: z
-      .string()
-      .describe("Describe the video and the sound to generate."),
+export const WaveSpeedKwaivgiKlingV4p0ImageToVideoRequestSchema =
+  WaveSpeedKwaivgiKlingV4p0TextToVideoRequestSchema.safeExtend({
+    image: WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema.shape.image,
+    prompt:
+      WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema.shape.prompt,
     aspect_ratio:
-      WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema.shape.aspect_ratio.describe(
-        "Output aspect ratio. WaveSpeed default: 16:9."
+      WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema.shape
+        .aspect_ratio,
+    last_image: z
+      .string()
+      .min(1)
+      .optional()
+      .describe("Optional last frame image URL."),
+    keyframes: z
+      .array(z.string().min(1))
+      .max(9)
+      .optional()
+      .describe(
+        "Intermediate frame URLs in order. The first frame, keyframes and optional last frame total at most ten images."
       ),
-  });
+  }).refine(
+    ({ keyframes, last_image }) => !last_image || (keyframes?.length ?? 0) <= 8,
+    {
+      path: ["keyframes"],
+      message:
+        "With a last frame, at most eight intermediate frames fit the ten-image limit.",
+    }
+  );

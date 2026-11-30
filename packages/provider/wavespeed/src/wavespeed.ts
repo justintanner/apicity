@@ -37,6 +37,7 @@ import type {
   WaveSpeedKwaivgiKlingImageV4p0EditRequest,
   WaveSpeedKwaivgiKlingImageV4p0TextToImageRequest,
   WaveSpeedKwaivgiKlingV4p0ImageToVideoRequest,
+  WaveSpeedKwaivgiKlingV4p0TextToVideoRequest,
   WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequest,
   WaveSpeedKwaivgiKlingV4p0FlashTextToVideoRequest,
   WaveSpeedKwaivgiKlingVideoO3ProVideoEditRequest,
@@ -108,6 +109,7 @@ import {
   WaveSpeedKwaivgiKlingImageV4p0EditRequestSchema,
   WaveSpeedKwaivgiKlingImageV4p0TextToImageRequestSchema,
   WaveSpeedKwaivgiKlingV4p0ImageToVideoRequestSchema,
+  WaveSpeedKwaivgiKlingV4p0TextToVideoRequestSchema,
   WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema,
   WaveSpeedKwaivgiKlingV4p0FlashTextToVideoRequestSchema,
   WaveSpeedKwaivgiKlingVideoO3ProVideoEditRequestSchema,
@@ -1045,6 +1047,25 @@ export function createWaveSpeed(
               },
               {
                 schema: WaveSpeedKwaivgiKlingV4p0ImageToVideoRequestSchema,
+              }
+            ),
+            // sig-ok: version dots become "p" (fal dot rule)
+            // POST https://api.wavespeed.ai/api/v3/kwaivgi/kling-v4.0/text-to-video
+            // Docs: https://wavespeed.ai/models/kwaivgi/kling-v4.0/text-to-video
+            textToVideo: Object.assign(
+              async (
+                body: WaveSpeedKwaivgiKlingV4p0TextToVideoRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/kwaivgi/kling-v4.0/text-to-video",
+                  body,
+                  signal
+                );
+              },
+              {
+                schema: WaveSpeedKwaivgiKlingV4p0TextToVideoRequestSchema,
               }
             ),
           },

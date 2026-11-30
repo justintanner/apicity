@@ -4440,3 +4440,61 @@ describe("WaveSpeed Kling 4.0 Flash text-to-video", () => {
     }
   });
 });
+
+describe("WaveSpeed Kling 4.0 text-to-video", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.kwaivgi.klingV4p0
+    .textToVideo.schema;
+  const catalog = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/kwaivgi-kling-v4.0-text-to-video-2026-11-30.json",
+      "utf8"
+    )
+  ).request_schema as {
+    required: string[];
+    properties: {
+      duration: { enum: number[]; default: number };
+      aspect_ratio: { enum: string[]; default: string };
+      resolution: { enum: string[]; default: string };
+      dynamic_range: { enum: string[]; default: string };
+    };
+  };
+
+  it("matches the prompt requirement, supported formats and defaults", () => {
+    const input = { prompt: "A paper boat floats." };
+    expect(Object.keys(schema.shape).sort()).toEqual(
+      Object.keys(catalog.properties).sort()
+    );
+    expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
+    expect(schema.parse(input)).toEqual(input);
+    for (const key of [
+      "aspect_ratio",
+      "dynamic_range",
+      "resolution",
+    ] as const) {
+      expect(schema.shape[key].unwrap().options).toEqual(
+        catalog.properties[key].enum
+      );
+    }
+    for (const key of [
+      "aspect_ratio",
+      "duration",
+      "resolution",
+      "dynamic_range",
+    ] as const) {
+      expect(schema.shape[key].description).toContain(
+        `WaveSpeed default: ${catalog.properties[key].default}`
+      );
+    }
+    for (const duration of catalog.properties.duration.enum) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(true);
+    }
+    for (const duration of [2, 3.5, 31]) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(false);
+    }
+    for (const resolution of [undefined, "720p", "1080p", "4k"]) {
+      expect(
+        schema.safeParse({ ...input, resolution, dynamic_range: "hdr" }).success
+      ).toBe(resolution === "1080p" || resolution === "4k");
+    }
+  });
+});

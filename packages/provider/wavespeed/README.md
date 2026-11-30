@@ -31,7 +31,7 @@ const wavespeed = createWaveSpeed({ apiKey: process.env.WAVESPEED_API_KEY! });
 
 ## API Reference
 
-67 endpoints across 16 groups. Each method mirrors an upstream URL path.
+68 endpoints across 16 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -651,6 +651,23 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await wavespeed.api.v3.kwaivgi.klingV4p0.imageToVideo({ /* ... */ });
+```
+
+Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>wavespeed.api.v3.kwaivgi.klingV4p0.textToVideo</code></b></summary>
+
+<code>POST https://api.wavespeed.ai/api/v3/kwaivgi/kling-v4.0/text-to-video</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://wavespeed.ai/models/kwaivgi/kling-v4.0/text-to-video)
+
+```typescript
+const res = await wavespeed.api.v3.kwaivgi.klingV4p0.textToVideo({ /* ... */ });
 ```
 
 Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)

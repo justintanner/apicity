@@ -1,0 +1,145 @@
+{
+  "asOf": "2026-11-30",
+  "model": "kwaivgi/kling-v4.0/text-to-video",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/kwaivgi/kling-v4.0/text-to-video",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "aspect_ratio": {
+        "default": "16:9",
+        "description": "The aspect ratio of the generated video.",
+        "enum": ["16:9", "9:16", "1:1", "21:9"],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "duration": {
+        "default": 5,
+        "description": "The duration of the generated video in seconds (3-30).",
+        "enum": [
+          3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+          22, 23, 24, 25, 26, 27, 28, 29, 30
+        ],
+        "type": "integer",
+        "x-ui-component": "select"
+      },
+      "dynamic_range": {
+        "default": "sdr",
+        "description": "Dynamic range. hdr is 10-bit HLG and needs resolution 1080p or 4k; it adds a per-second charge. sdr is standard.",
+        "enum": ["sdr", "hdr"],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "prompt": {
+        "description": "The positive prompt for the generation.",
+        "type": "string"
+      },
+      "resolution": {
+        "default": "720p",
+        "description": "Output resolution: 720p, 1080p or 4k (native 3840x2160).",
+        "enum": ["720p", "1080p", "4k"],
+        "type": "string",
+        "x-ui-component": "select"
+      }
+    },
+    "required": ["prompt"],
+    "type": "object",
+    "x-order-properties": [
+      "prompt",
+      "resolution",
+      "dynamic_range",
+      "duration",
+      "aspect_ratio"
+    ]
+  },
+  "base_price": 0.157,
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "quotes": [
+    {
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond.",
+        "duration": 3,
+        "resolution": "720p"
+      },
+      "model_id": "kwaivgi/kling-v4.0/text-to-video",
+      "price": 0.471,
+      "discounted_price": 0.4239,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond."
+      },
+      "model_id": "kwaivgi/kling-v4.0/text-to-video",
+      "price": 0.785,
+      "discounted_price": 0.7065,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond.",
+        "duration": 5,
+        "resolution": "1080p",
+        "dynamic_range": "sdr"
+      },
+      "model_id": "kwaivgi/kling-v4.0/text-to-video",
+      "price": 1.175,
+      "discounted_price": 1.0575,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond.",
+        "duration": 5,
+        "resolution": "1080p",
+        "dynamic_range": "hdr"
+      },
+      "model_id": "kwaivgi/kling-v4.0/text-to-video",
+      "price": 1.41,
+      "discounted_price": 1.269,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond.",
+        "duration": 5,
+        "resolution": "4k",
+        "dynamic_range": "sdr"
+      },
+      "model_id": "kwaivgi/kling-v4.0/text-to-video",
+      "price": 2.745,
+      "discounted_price": 2.4705,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond.",
+        "duration": 5,
+        "resolution": "4k",
+        "dynamic_range": "hdr"
+      },
+      "model_id": "kwaivgi/kling-v4.0/text-to-video",
+      "price": 3.135,
+      "discounted_price": 2.8215,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond.",
+        "duration": 30,
+        "resolution": "720p",
+        "aspect_ratio": "21:9"
+      },
+      "model_id": "kwaivgi/kling-v4.0/text-to-video",
+      "price": 4.71,
+      "discounted_price": 4.239,
+      "discount_rate": 90,
+      "currency": "USD"
+    }
+  ]
+}

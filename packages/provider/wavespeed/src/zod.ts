@@ -151,7 +151,7 @@ export const WaveSpeedMinimaxH3TextToVideoRequestSchema = z.object({
 });
 
 // bytedance/seedance-2.5/text-to-video, from WaveSpeed's model catalog
-// (GET /api/v3/models, read 2026-11-02).
+// (GET /api/v3/models, read 2026-11-02; output_format added 2026-11-30).
 export const WaveSpeedBytedanceSeedance2p5TextToVideoRequestSchema = z.object({
   prompt: z
     .string()
@@ -199,6 +199,12 @@ export const WaveSpeedBytedanceSeedance2p5TextToVideoRequestSchema = z.object({
     .optional()
     .describe(
       "Generate native audio synchronized with the video. WaveSpeed default: true."
+    ),
+  output_format: z
+    .enum(["mp4", "mov"])
+    .optional()
+    .describe(
+      "Container of the output video. `mov` is a QuickTime file with 4:4:4 video (H.264 up to 1080p, HEVC 10-bit at 4k) and uncompressed audio, for post-production. Some players cannot play it. WaveSpeed default: `mp4`."
     ),
 });
 
@@ -365,7 +371,7 @@ export const WaveSpeedMinimaxH3ImageToVideoRequestSchema = z.object({
 });
 
 // bytedance/seedance-2.5/image-to-video, from WaveSpeed's model catalog
-// (GET /api/v3/models, read 2026-11-02).
+// (GET /api/v3/models, read 2026-11-02; output_format added 2026-11-30).
 export const WaveSpeedBytedanceSeedance2p5ImageToVideoRequestSchema = z.object({
   prompt: z
     .string()
@@ -390,6 +396,12 @@ export const WaveSpeedBytedanceSeedance2p5ImageToVideoRequestSchema = z.object({
     .optional()
     .describe(
       "Generate native audio synchronized with the video. WaveSpeed default: true."
+    ),
+  output_format: z
+    .enum(["mp4", "mov"])
+    .optional()
+    .describe(
+      "Container of the output video. `mov` is a QuickTime file with 4:4:4 video (H.264 up to 1080p, HEVC 10-bit at 4k) and uncompressed audio, for post-production. Some players cannot play it. WaveSpeed default: `mp4`."
     ),
 });
 
@@ -820,7 +832,7 @@ export const WaveSpeedAlibabaWan3p0ReferenceToVideoRequestSchema = z.object({
 });
 
 // bytedance/seedance-2.5/video-edit, from WaveSpeed's model catalog
-// (GET /api/v3/models, read 2026-11-02).
+// (GET /api/v3/models, read 2026-11-02; output_format added 2026-11-30).
 export const WaveSpeedBytedanceSeedance2p5VideoEditRequestSchema = z.object({
   prompt: z
     .string()
@@ -851,6 +863,12 @@ export const WaveSpeedBytedanceSeedance2p5VideoEditRequestSchema = z.object({
     .optional()
     .describe(
       "Generate native audio for the edit; false keeps the input's audio track. WaveSpeed default: true."
+    ),
+  output_format: z
+    .enum(["mp4", "mov"])
+    .optional()
+    .describe(
+      "Container of the output video. `mov` is a QuickTime file with 4:4:4 video (H.264 up to 1080p, HEVC 10-bit at 4k) and uncompressed audio, for post-production. Some players cannot play it. WaveSpeed default: `mp4`."
     ),
 });
 
@@ -1058,7 +1076,7 @@ export const WaveSpeedWavespeedAiMinimaxH3VideoEditRequestSchema = z.object({
 });
 
 // bytedance/seedance-2.5/reference-to-video, from WaveSpeed's model catalog
-// (GET /api/v3/models, read 2026-11-02).
+// (GET /api/v3/models, read 2026-11-02; output_format added 2026-11-30).
 export const WaveSpeedBytedanceSeedance2p5ReferenceToVideoRequestSchema =
   z.object({
     prompt: z
@@ -1107,6 +1125,12 @@ export const WaveSpeedBytedanceSeedance2p5ReferenceToVideoRequestSchema =
       .optional()
       .describe(
         "Generate native audio synchronized with the video. WaveSpeed default: true."
+      ),
+    output_format: z
+      .enum(["mp4", "mov"])
+      .optional()
+      .describe(
+        "Container of the output video. `mov` is a QuickTime file with 4:4:4 video (H.264 up to 1080p, HEVC 10-bit at 4k) and uncompressed audio, for post-production. Some players cannot play it. WaveSpeed default: `mp4`."
       ),
   });
 

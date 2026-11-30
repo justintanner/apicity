@@ -1,0 +1,487 @@
+{
+  "asOf": "2026-11-30",
+  "readAt": "2026-11-30T08:59:00Z",
+  "catalogModelCount": 1182,
+  "note": "Free reads only. output_format comes from GET /api/v3/models (1182 models). page is the pricing record embedded in the model page. quotes are POST /api/v3/model/price responses, which create no task. price is the list; discounted_price is the promotional payable amount.",
+  "models": [
+    {
+      "id": "bytedance/seedance-2.5/image-to-video",
+      "order": [
+        "prompt",
+        "image",
+        "last_image",
+        "resolution",
+        "duration",
+        "generate_audio",
+        "output_format"
+      ],
+      "output_format": {
+        "enum": ["mp4", "mov"],
+        "default": "mp4"
+      },
+      "page": {
+        "base_price_micros": 360000,
+        "discount_rate": 90,
+        "formula_shape": "87c33679086eb786",
+        "price_unit": "second",
+        "price_inputs": ["duration", "resolution"]
+      },
+      "quotes": [
+        {
+          "inputs": {
+            "prompt": "The cat slowly blinks and turns its head toward the window.",
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "resolution": "480p",
+            "duration": 4,
+            "generate_audio": false
+          },
+          "price": 0.72,
+          "discounted_price": 0.648,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat slowly blinks and turns its head toward the window.",
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "resolution": "480p",
+            "duration": 4,
+            "generate_audio": false,
+            "output_format": "mp4"
+          },
+          "price": 0.72,
+          "discounted_price": 0.648,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat slowly blinks and turns its head toward the window.",
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "resolution": "480p",
+            "duration": 4,
+            "generate_audio": false,
+            "output_format": "mov"
+          },
+          "price": 0.72,
+          "discounted_price": 0.648,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat slowly blinks and turns its head toward the window.",
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "resolution": "720p",
+            "duration": 4,
+            "generate_audio": false
+          },
+          "price": 1.44,
+          "discounted_price": 1.296,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat slowly blinks and turns its head toward the window.",
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "resolution": "1080p",
+            "duration": 4,
+            "generate_audio": false
+          },
+          "price": 3.6,
+          "discounted_price": 3.24,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat slowly blinks and turns its head toward the window.",
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "resolution": "4k",
+            "duration": 4,
+            "generate_audio": false
+          },
+          "price": 7.2,
+          "discounted_price": 6.48,
+          "discount_rate": 90,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "id": "bytedance/seedance-2.5/text-to-video",
+      "order": [
+        "prompt",
+        "reference_images",
+        "reference_videos",
+        "reference_audios",
+        "aspect_ratio",
+        "resolution",
+        "duration",
+        "generate_audio",
+        "output_format"
+      ],
+      "output_format": {
+        "enum": ["mp4", "mov"],
+        "default": "mp4"
+      },
+      "page": {
+        "base_price_micros": 360000,
+        "discount_rate": 90,
+        "formula_shape": "b830d0dc9a0bd467",
+        "price_unit": "second",
+        "price_inputs": ["duration", "reference_videos", "resolution"]
+      },
+      "quotes": [
+        {
+          "inputs": {
+            "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+            "resolution": "480p",
+            "duration": 4,
+            "generate_audio": false
+          },
+          "price": 0.72,
+          "discounted_price": 0.648,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+            "resolution": "480p",
+            "duration": 4,
+            "generate_audio": false,
+            "output_format": "mp4"
+          },
+          "price": 0.72,
+          "discounted_price": 0.648,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+            "resolution": "480p",
+            "duration": 4,
+            "generate_audio": false,
+            "output_format": "mov"
+          },
+          "price": 0.72,
+          "discounted_price": 0.648,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+            "resolution": "720p",
+            "duration": 4,
+            "generate_audio": false
+          },
+          "price": 1.44,
+          "discounted_price": 1.296,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+            "resolution": "1080p",
+            "duration": 4,
+            "generate_audio": false
+          },
+          "price": 3.6,
+          "discounted_price": 3.24,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+            "resolution": "4k",
+            "duration": 4,
+            "generate_audio": false
+          },
+          "price": 7.2,
+          "discounted_price": 6.48,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+            "resolution": "720p",
+            "duration": 4,
+            "generate_audio": false,
+            "reference_videos": [
+              "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4"
+            ]
+          },
+          "price": 1.76,
+          "discounted_price": 1.584,
+          "discount_rate": 90,
+          "currency": "USD",
+          "hints": {
+            "inputDurationSeconds": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "bytedance/seedance-2.5/video-edit",
+      "order": [
+        "prompt",
+        "video",
+        "reference_images",
+        "reference_audios",
+        "resolution",
+        "generate_audio",
+        "output_format"
+      ],
+      "output_format": {
+        "enum": ["mp4", "mov"],
+        "default": "mp4"
+      },
+      "page": {
+        "base_price_micros": 440000,
+        "discount_rate": 90,
+        "formula_shape": "07f88a472920da6b",
+        "price_unit": "second",
+        "price_inputs": ["resolution", "video"]
+      },
+      "quotes": [
+        {
+          "inputs": {
+            "prompt": "Make the cat's fur bright orange.",
+            "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+            "resolution": "480p",
+            "generate_audio": false
+          },
+          "price": 0.88,
+          "discounted_price": 0.792,
+          "discount_rate": 90,
+          "currency": "USD",
+          "hints": {
+            "inputDurationSeconds": 3
+          }
+        },
+        {
+          "inputs": {
+            "prompt": "Make the cat's fur bright orange.",
+            "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+            "resolution": "480p",
+            "generate_audio": false,
+            "output_format": "mp4"
+          },
+          "price": 0.88,
+          "discounted_price": 0.792,
+          "discount_rate": 90,
+          "currency": "USD",
+          "hints": {
+            "inputDurationSeconds": 3
+          }
+        },
+        {
+          "inputs": {
+            "prompt": "Make the cat's fur bright orange.",
+            "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+            "resolution": "480p",
+            "generate_audio": false,
+            "output_format": "mov"
+          },
+          "price": 0.88,
+          "discounted_price": 0.792,
+          "discount_rate": 90,
+          "currency": "USD",
+          "hints": {
+            "inputDurationSeconds": 3
+          }
+        },
+        {
+          "inputs": {
+            "prompt": "Make the cat's fur bright orange.",
+            "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+            "resolution": "720p",
+            "generate_audio": false
+          },
+          "price": 1.76,
+          "discounted_price": 1.584,
+          "discount_rate": 90,
+          "currency": "USD",
+          "hints": {
+            "inputDurationSeconds": 3
+          }
+        },
+        {
+          "inputs": {
+            "prompt": "Make the cat's fur bright orange.",
+            "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+            "resolution": "1080p",
+            "generate_audio": false
+          },
+          "price": 4.4,
+          "discounted_price": 3.96,
+          "discount_rate": 90,
+          "currency": "USD",
+          "hints": {
+            "inputDurationSeconds": 3
+          }
+        },
+        {
+          "inputs": {
+            "prompt": "Make the cat's fur bright orange.",
+            "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+            "resolution": "4k",
+            "generate_audio": false
+          },
+          "price": 8.8,
+          "discounted_price": 7.92,
+          "discount_rate": 90,
+          "currency": "USD",
+          "hints": {
+            "inputDurationSeconds": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "bytedance/seedance-2.5/reference-to-video",
+      "prior_discount_rate": 100,
+      "order": [
+        "prompt",
+        "reference_images",
+        "reference_videos",
+        "reference_audios",
+        "aspect_ratio",
+        "resolution",
+        "duration",
+        "generate_audio",
+        "output_format"
+      ],
+      "output_format": {
+        "enum": ["mp4", "mov"],
+        "default": "mp4"
+      },
+      "page": {
+        "base_price_micros": 360000,
+        "discount_rate": 90,
+        "formula_shape": "b830d0dc9a0bd467",
+        "price_unit": "second",
+        "price_inputs": ["duration", "reference_videos", "resolution"]
+      },
+      "quotes": [
+        {
+          "inputs": {
+            "prompt": "The cat from the reference image walks across a sunlit wooden floor.",
+            "reference_images": [
+              "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+            ],
+            "resolution": "480p",
+            "duration": 4,
+            "generate_audio": false
+          },
+          "price": 0.72,
+          "discounted_price": 0.648,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat from the reference image walks across a sunlit wooden floor.",
+            "reference_images": [
+              "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+            ],
+            "resolution": "480p",
+            "duration": 4,
+            "generate_audio": false,
+            "output_format": "mp4"
+          },
+          "price": 0.72,
+          "discounted_price": 0.648,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat from the reference image walks across a sunlit wooden floor.",
+            "reference_images": [
+              "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+            ],
+            "resolution": "480p",
+            "duration": 4,
+            "generate_audio": false,
+            "output_format": "mov"
+          },
+          "price": 0.72,
+          "discounted_price": 0.648,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat from the reference image walks across a sunlit wooden floor.",
+            "reference_images": [
+              "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+            ],
+            "resolution": "720p",
+            "duration": 4,
+            "generate_audio": false
+          },
+          "price": 1.44,
+          "discounted_price": 1.296,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat from the reference image walks across a sunlit wooden floor.",
+            "reference_images": [
+              "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+            ],
+            "resolution": "1080p",
+            "duration": 4,
+            "generate_audio": false
+          },
+          "price": 3.6,
+          "discounted_price": 3.24,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat from the reference image walks across a sunlit wooden floor.",
+            "reference_images": [
+              "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+            ],
+            "resolution": "4k",
+            "duration": 4,
+            "generate_audio": false
+          },
+          "price": 7.2,
+          "discounted_price": 6.48,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "Follow the reference.",
+            "reference_videos": [
+              "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4"
+            ],
+            "resolution": "720p",
+            "duration": 4,
+            "generate_audio": false
+          },
+          "price": 1.76,
+          "discounted_price": 1.584,
+          "discount_rate": 90,
+          "currency": "USD",
+          "hints": {
+            "inputDurationSeconds": 4
+          }
+        }
+      ]
+    }
+  ]
+}

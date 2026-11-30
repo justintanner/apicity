@@ -532,6 +532,7 @@ describe("wavespeed bytedance/seedance-2.5/text-to-video", () => {
       ["duration", 31],
       ["reference_videos", Array(11).fill(url)],
       ["reference_images", Array(31).fill(url)],
+      ["output_format", "webm"],
     ] as const) {
       expect(
         WaveSpeedBytedanceSeedance2p5TextToVideoRequestSchema.safeParse({
@@ -540,6 +541,15 @@ describe("wavespeed bytedance/seedance-2.5/text-to-video", () => {
         }).success,
         field
       ).toBe(false);
+    }
+    for (const format of ["mp4", "mov"] as const) {
+      expect(
+        WaveSpeedBytedanceSeedance2p5TextToVideoRequestSchema.safeParse({
+          ...RECORDED,
+          output_format: format,
+        }).success,
+        format
+      ).toBe(true);
     }
   });
 });
@@ -820,14 +830,24 @@ describe("wavespeed bytedance/seedance-2.5/image-to-video", () => {
       ["duration", 3],
       ["duration", 31],
       ["image", undefined],
+      ["output_format", "webm"],
     ] as const) {
       expect(
         WaveSpeedBytedanceSeedance2p5ImageToVideoRequestSchema.safeParse({
           ...RECORDED,
           [field]: value,
         }).success,
-        `${field} ${value}`
+        `${field} ${String(value)}`
       ).toBe(false);
+    }
+    for (const format of ["mp4", "mov"] as const) {
+      expect(
+        WaveSpeedBytedanceSeedance2p5ImageToVideoRequestSchema.safeParse({
+          ...RECORDED,
+          output_format: format,
+        }).success,
+        format
+      ).toBe(true);
     }
   });
 });
@@ -1245,6 +1265,7 @@ describe("wavespeed bytedance/seedance-2.5/video-edit", () => {
       ["reference_audios", Array(11).fill(url)],
       ["video", undefined],
       ["prompt", undefined],
+      ["output_format", "webm"],
     ] as const) {
       expect(
         WaveSpeedBytedanceSeedance2p5VideoEditRequestSchema.safeParse({
@@ -1253,6 +1274,15 @@ describe("wavespeed bytedance/seedance-2.5/video-edit", () => {
         }).success,
         field
       ).toBe(false);
+    }
+    for (const format of ["mp4", "mov"] as const) {
+      expect(
+        WaveSpeedBytedanceSeedance2p5VideoEditRequestSchema.safeParse({
+          ...RECORDED,
+          output_format: format,
+        }).success,
+        format
+      ).toBe(true);
     }
   });
 });
@@ -1602,6 +1632,7 @@ describe("wavespeed bytedance/seedance-2.5/reference-to-video", () => {
       ["reference_videos", Array(11).fill(url)],
       ["reference_audios", Array(11).fill(url)],
       ["prompt", undefined],
+      ["output_format", "webm"],
     ] as const) {
       expect(
         WaveSpeedBytedanceSeedance2p5ReferenceToVideoRequestSchema.safeParse({
@@ -1610,6 +1641,44 @@ describe("wavespeed bytedance/seedance-2.5/reference-to-video", () => {
         }).success,
         field
       ).toBe(false);
+    }
+    for (const format of ["mp4", "mov"] as const) {
+      expect(
+        WaveSpeedBytedanceSeedance2p5ReferenceToVideoRequestSchema.safeParse({
+          ...RECORDED,
+          output_format: format,
+        }).success,
+        format
+      ).toBe(true);
+    }
+  });
+});
+
+describe("wavespeed Seedance 2.5 catalog field order 2026-11-30", () => {
+  it("places output_format last, matching the catalog", () => {
+    const evidence = JSON.parse(
+      readFileSync(
+        "tests/fixtures/wavespeed-evidence/bytedance-seedance-2-5-2026-11-30.json",
+        "utf8"
+      )
+    ) as { models: { id: string; order: string[] }[] };
+    const schemas = {
+      "bytedance/seedance-2.5/image-to-video":
+        WaveSpeedBytedanceSeedance2p5ImageToVideoRequestSchema,
+      "bytedance/seedance-2.5/text-to-video":
+        WaveSpeedBytedanceSeedance2p5TextToVideoRequestSchema,
+      "bytedance/seedance-2.5/video-edit":
+        WaveSpeedBytedanceSeedance2p5VideoEditRequestSchema,
+      "bytedance/seedance-2.5/reference-to-video":
+        WaveSpeedBytedanceSeedance2p5ReferenceToVideoRequestSchema,
+    } as const;
+    for (const model of evidence.models) {
+      const schema = schemas[model.id as keyof typeof schemas];
+      expect(Object.keys(schema.shape), model.id).toEqual(model.order);
+      expect(model.order.at(-1), model.id).toBe("output_format");
+      expect(schema.shape.output_format.description).toContain(
+        "WaveSpeed default: `mp4`."
+      );
     }
   });
 });

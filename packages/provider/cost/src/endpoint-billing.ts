@@ -5123,7 +5123,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       unit: "seconds",
       source: {
         url: "https://wavespeed.ai/models/bytedance/seedance-2.5/image-to-video",
-        asOf: "2026-11-04",
+        asOf: "2026-11-30",
       },
     },
     ["POST api.v3.bytedance.seedance2p5.imageToVideo"]
@@ -5159,7 +5159,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       unit: "seconds",
       source: {
         url: "https://wavespeed.ai/models/bytedance/seedance-2.5/reference-to-video",
-        asOf: "2026-11-04",
+        asOf: "2026-11-30",
       },
     },
     ["POST api.v3.bytedance.seedance2p5.referenceToVideo"]
@@ -5171,7 +5171,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       unit: "seconds",
       source: {
         url: "https://wavespeed.ai/models/bytedance/seedance-2.5/text-to-video",
-        asOf: "2026-11-04",
+        asOf: "2026-11-30",
       },
     },
     ["POST api.v3.bytedance.seedance2p5.textToVideo"]
@@ -5183,7 +5183,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       unit: "seconds",
       source: {
         url: "https://wavespeed.ai/models/bytedance/seedance-2.5/video-edit",
-        asOf: "2026-11-04",
+        asOf: "2026-11-30",
       },
     },
     ["POST api.v3.bytedance.seedance2p5.videoEdit"]

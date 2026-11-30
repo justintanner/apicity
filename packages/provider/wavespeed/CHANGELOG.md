@@ -4,6 +4,7 @@
 
 ### Added
 
+- `api.v3.bytedance.seedance2p5.textToVideo`, `imageToVideo`, `videoEdit` and `referenceToVideo` accept `output_format` (`mp4` or `mov`, WaveSpeed default `mp4`). `mov` is a QuickTime file with 4:4:4 video (H.264 up to 1080p, HEVC 10-bit at 4k) (ac-xiypdk).
 - `api.v3.wavespeedAi.minimaxH3.videoEdit` accepts `enable_prompt_expansion` (boolean, WaveSpeed default true), which WaveSpeed's catalog lists as of 2026-11-30. Set it to `false` to send the prompt exactly as written (ac-dh17go).
 - Add SkyReels V4 reference-to-video at `api.v3.skyworkAi.skyreelsV4.referenceToVideo`. It accepts a prompt, up to three reference images and one reference video, and generates 3–15 seconds at 480p, 720p, or 1080p (ac-wk1wse).
 - Add Seedance 2.5 Flash reference-to-video at `api.v3.bytedance.seedance2p5Flash.referenceToVideo`, a leaf on `bytedance.seedance2p5Flash`. It takes a prompt with up to 10 reference images, 5 reference videos and 5 reference audio clips, six aspect ratios, 4-30 s, 480p to 4k, optional audio, and `mp4` or `mov` output (ac-ifaxto).

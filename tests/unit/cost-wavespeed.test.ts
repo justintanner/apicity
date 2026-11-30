@@ -986,6 +986,56 @@ describe("wavespeed bytedance/seedance-2.5/reference-to-video", () => {
   });
 });
 
+describe("wavespeed Seedance 2.5 re-read 2026-11-30", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/bytedance-seedance-2-5-2026-11-30.json",
+      "utf8"
+    )
+  ) as {
+    models: {
+      id: string;
+      prior_discount_rate?: number;
+      output_format: { enum: string[]; default: string };
+      page: { discount_rate: number; price_inputs: string[] };
+      quotes: {
+        inputs: Record<string, unknown>;
+        hints?: { inputDurationSeconds: number };
+        price: number;
+        discounted_price: number;
+        discount_rate: number;
+      }[];
+    }[];
+  };
+
+  it("keeps the list cells and leaves output_format unpriced", () => {
+    expect(evidence.models.map((model) => model.id)).toEqual([
+      "bytedance/seedance-2.5/image-to-video",
+      "bytedance/seedance-2.5/text-to-video",
+      "bytedance/seedance-2.5/video-edit",
+      "bytedance/seedance-2.5/reference-to-video",
+    ]);
+    const reference = evidence.models[3];
+    expect(reference.prior_discount_rate).toBe(100);
+    expect(reference.page.discount_rate).toBe(90);
+    for (const model of evidence.models) {
+      expect(model.output_format).toEqual({
+        enum: ["mp4", "mov"],
+        default: "mp4",
+      });
+      expect(model.page.price_inputs).not.toContain("output_format");
+      expect(model.page.discount_rate).toBe(90);
+      for (const quote of model.quotes) {
+        const result = estimate(model.id, quote.inputs, quote.hints);
+        expect(result.warnings, model.id).toEqual([]);
+        expect(result.usd, model.id).toBeCloseTo(quote.price, 9);
+        expect(quote.discount_rate).toBe(90);
+        expect(quote.discounted_price).toBeCloseTo(quote.price * 0.9, 9);
+      }
+    }
+  });
+});
+
 describe("wavespeed alibaba/happyhorse-1.0/video-edit", () => {
   const model = "alibaba/happyhorse-1.0/video-edit";
   const video = "https://example.com/cat.mp4";

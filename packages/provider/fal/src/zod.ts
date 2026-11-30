@@ -19274,6 +19274,11 @@ export const FalKlingV4FlashReferenceToVideoRequestSchema = z
     elements: z
       .array(KlingV4FlashElementSchema)
       .max(7)
+      .refine(
+        (elements) =>
+          elements.filter((element) => element.video_url).length <= 3,
+        "At most three elements may contain a video."
+      )
       .nullish()
       .describe("Up to seven elements, including up to three video elements."),
     keep_audio: z
@@ -19290,11 +19295,7 @@ export const FalKlingV4FlashReferenceToVideoRequestSchema = z
       message: "The start frame and image references may total at most 10.",
       path: ["image_urls"],
     }
-  )
-  .refine((p) => (p.elements?.filter((e) => e.video_url).length ?? 0) <= 3, {
-    message: "At most three elements may contain a video.",
-    path: ["elements"],
-  });
+  );
 export type FalKlingV4FlashReferenceToVideoRequest = z.input<
   typeof FalKlingV4FlashReferenceToVideoRequestSchema
 >;
@@ -19302,6 +19303,47 @@ export type FalKlingV4FlashReferenceToVideoRequestInput =
   FalKlingV4FlashReferenceToVideoRequest;
 export type FalKlingV4FlashReferenceToVideoParsedRequest = z.output<
   typeof FalKlingV4FlashReferenceToVideoRequestSchema
+>;
+
+// Docs: https://fal.ai/models/kling/v4/flash/video-to-video/api
+export const FalKlingV4FlashVideoToVideoRequestSchema = z.object({
+  prompt: FalKlingV4FlashTextToVideoRequestSchema.shape.prompt.describe(
+    "Edit instruction. Reference the source video as @Video1."
+  ),
+  video_url: KlingV4MediaUrlSchema.describe(
+    "The source video (@Video1), 3–20 s, up to 300 MB, 700–4553 px on both axes, aspect ratio 0.4–2.5, 23.9–60.05 fps."
+  ),
+  image_urls: FalKlingV4FlashReferenceToVideoRequestSchema.shape.image_urls,
+  video_urls: z
+    .array(KlingV4MediaUrlSchema)
+    .max(4)
+    .nullish()
+    .describe(
+      "Reference videos, numbered from @Video2. The source, reference and element videos may total up to 20 seconds."
+    ),
+  elements: FalKlingV4FlashReferenceToVideoRequestSchema.shape.elements,
+  keep_audio: z
+    .boolean()
+    .default(false)
+    .describe("Keep the audio of the source video."),
+  duration: z
+    .number()
+    .int()
+    .min(3)
+    .max(20)
+    .nullish()
+    .describe(
+      "Output duration in seconds. Defaults to the source video's length."
+    ),
+  resolution: FalKlingV4FlashImageToVideoRequestSchema.shape.resolution,
+});
+export type FalKlingV4FlashVideoToVideoRequest = z.input<
+  typeof FalKlingV4FlashVideoToVideoRequestSchema
+>;
+export type FalKlingV4FlashVideoToVideoRequestInput =
+  FalKlingV4FlashVideoToVideoRequest;
+export type FalKlingV4FlashVideoToVideoParsedRequest = z.output<
+  typeof FalKlingV4FlashVideoToVideoRequestSchema
 >;
 
 // A Kling 4.0 image element of the video edit input.
@@ -19624,6 +19666,7 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "kling/v4/flash/text-to-video": FalKlingV4FlashTextToVideoRequestSchema,
   "kling/v4/flash/reference-to-video":
     FalKlingV4FlashReferenceToVideoRequestSchema,
+  "kling/v4/flash/video-to-video": FalKlingV4FlashVideoToVideoRequestSchema,
   "kling/v4/image-to-video": FalKlingV4ImageToVideoRequestSchema,
   "kling/v4/text-to-video": FalKlingV4TextToVideoRequestSchema,
   "fal-ai/heygen/v3/filler-word-removal":

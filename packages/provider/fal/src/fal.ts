@@ -13,6 +13,8 @@ import {
   FalKlingV4FlashTextToVideoResponse,
   FalKlingV4FlashReferenceToVideoRequest,
   FalKlingV4FlashReferenceToVideoResponse,
+  FalKlingV4FlashVideoToVideoRequest,
+  FalKlingV4FlashVideoToVideoResponse,
   FalKlingV4ImageToVideoRequest,
   FalKlingV4ImageToVideoResponse,
   FalKlingV4ImageToImageRequest,
@@ -595,6 +597,7 @@ import {
   FalKlingV4FlashImageToVideoRequestSchema,
   FalKlingV4FlashTextToVideoRequestSchema,
   FalKlingV4FlashReferenceToVideoRequestSchema,
+  FalKlingV4FlashVideoToVideoRequestSchema,
   FalKlingV4ImageToVideoRequestSchema,
   FalKlingV4ImageToImageRequestSchema,
   FalKlingV4TextToImageRequestSchema,
@@ -4932,6 +4935,17 @@ export function createFal(opts: FalOptions): FalProvider {
             "POST",
             "/kling/v4/flash/reference-to-video",
             FalKlingV4FlashReferenceToVideoRequestSchema,
+            { base: runBaseURL }
+          ),
+          // POST https://fal.run/kling/v4/flash/video-to-video
+          // Docs: https://fal.ai/models/kling/v4/flash/video-to-video/api
+          videoToVideo: jsonBody<
+            FalKlingV4FlashVideoToVideoRequest,
+            FalKlingV4FlashVideoToVideoResponse
+          >(
+            "POST",
+            "/kling/v4/flash/video-to-video",
+            FalKlingV4FlashVideoToVideoRequestSchema,
             { base: runBaseURL }
           ),
         },

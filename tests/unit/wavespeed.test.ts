@@ -4671,3 +4671,48 @@ describe("WaveSpeed Kling 4.0 reference-to-video", () => {
     ).toBe(true);
   });
 });
+
+describe("WaveSpeed Kling 4.0 Flash video edit", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.kwaivgi
+    .klingV4p0Flash.videoEdit.schema;
+  const catalog = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/kwaivgi-kling-v4.0-flash-video-edit-2026-11-30.json",
+      "utf8"
+    )
+  ).request_schema as {
+    required: string[];
+    properties: {
+      images: { maxItems: number };
+      aspect_ratio: { enum: string[] };
+      keep_original_sound: { default: boolean };
+    };
+  };
+
+  it("requires a prompt and source video and permits up to ten reference images", () => {
+    const input = { prompt: "Change the setting.", video: "source.mp4" };
+    expect(Object.keys(schema.shape).sort()).toEqual(
+      Object.keys(catalog.properties).sort()
+    );
+    expect(z.toJSONSchema(schema).required?.sort()).toEqual(
+      [...catalog.required].sort()
+    );
+    expect(schema.parse(input)).toEqual(input);
+    expect(schema.shape.aspect_ratio.unwrap().options).toEqual(
+      catalog.properties.aspect_ratio.enum
+    );
+    expect(schema.shape.keep_original_sound.description).toContain(
+      `WaveSpeed default: ${catalog.properties.keep_original_sound.default}`
+    );
+    const images = Array.from(
+      { length: catalog.properties.images.maxItems },
+      () => "cat.jpg"
+    );
+    expect(
+      schema.safeParse({ ...input, images, keep_original_sound: true }).success
+    ).toBe(true);
+    expect(
+      schema.safeParse({ ...input, images: [...images, images[0]] }).success
+    ).toBe(false);
+  });
+});

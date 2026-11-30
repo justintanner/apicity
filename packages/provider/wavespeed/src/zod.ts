@@ -2574,3 +2574,29 @@ export const WaveSpeedKwaivgiKlingV4p0ReferenceToVideoRequestSchema =
           "At most 15 reference images, videos and audio files are allowed in total.",
       }
     );
+
+export const WaveSpeedKwaivgiKlingV4p0FlashVideoEditRequestSchema = z.object({
+  prompt: z
+    .string()
+    .describe(
+      "Describe the edit. Refer to reference images as @Image1, @Image2 in array order."
+    ),
+  video: z
+    .string()
+    .min(1)
+    .describe(
+      "URL of the source video. The output follows its length, 3–20 seconds. Longer inputs are trimmed to 20 seconds."
+    ),
+  images:
+    WaveSpeedKwaivgiKlingV4p0FlashReferenceToVideoRequestSchema.shape.images,
+  keep_original_sound: z
+    .boolean()
+    .optional()
+    .describe(
+      "Keep the source video's audio. By default WaveSpeed generates synchronized audio. WaveSpeed default: false."
+    ),
+  aspect_ratio:
+    WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema.shape.aspect_ratio.describe(
+      "Output aspect ratio. Omit to use the source video's framing."
+    ),
+});

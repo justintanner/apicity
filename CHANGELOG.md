@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `@apicity/alibaba` accepts `wan2.7-i2v` `parameters.duration` up to 15 s, the [2, 15] range the image-to-video API reference documents (was 10). It lists the dated snapshot `wan2.7-i2v-2026-04-25` under the same rules. `wan2.7-videoedit` keeps its 10 s ceiling. `@apicity/cost` prices the snapshot at the International $0.10/s (720P) and $0.15/s (1080P) list rates and re-dates the `wan2.7-i2v` row to 2026-11-30 (ac-nkx61t).
+
 - Alibaba video estimates now identify the Token Plan origin and report USD pricing as unavailable. Model Studio reports the credits consumed in Usage after the task completes (ac-vk8hof).
 
 - `@apicity/cost` now estimates fal Ideogram 4.5 high-quality image generation at $0.10 per image, down from $0.22. High-quality edits still cost $0.22 per image (ac-6pdxgr).

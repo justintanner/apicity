@@ -207,6 +207,7 @@ describe("MODEL_SLUGS", () => {
       "wan2.7-image": "wan2p7",
       "wan2.7-image-pro": "wan2p7p",
       "wan2.7-i2v": "wan2p7",
+      "wan2.7-i2v-2026-04-25": "wan2p7",
       "wan2.7-videoedit": "wan2p7",
     });
   });

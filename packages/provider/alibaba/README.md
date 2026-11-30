@@ -179,9 +179,11 @@ console.log(
   `wan3.0-video-prime` support prompt-only text→video (drop `media`),
   first/last frames, or multi-modal references (`reference_image`,
   `reference_video`, `reference_audio`, `file`, `link`) at 480P/720P/1080P
-  for 2–30 s (`-1` for smart duration); `wan2.7-i2v` takes
-  `first_frame`/`last_frame`/`first_clip`; `wan2.7-videoedit` takes
-  `media[].type: "video"`; and `happyhorse-1.0-video-edit` takes a required
+  for 2–30 s (`-1` for smart duration); `wan2.7-i2v` and its
+  `wan2.7-i2v-2026-04-25` snapshot take
+  `first_frame`/`last_frame`/`first_clip` for 2–15 s; `wan2.7-videoedit`
+  takes `media[].type: "video"` for up to 10 s; and
+  `happyhorse-1.0-video-edit` takes a required
   `prompt`, one `media[].type: "video"`, and 0–5 `reference_image`s at
   `720P`/`1080P` (`audio_setting`, `watermark`, non-negative `seed`). The
   Zod schema enforces the per-model media-type combinations and parameter

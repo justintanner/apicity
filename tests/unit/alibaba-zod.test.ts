@@ -256,6 +256,7 @@ describe("Alibaba Zod schema validation", () => {
         "wan3.0-video",
         "wan3.0-video-prime",
         "wan2.7-i2v",
+        "wan2.7-i2v-2026-04-25",
         "wan2.7-videoedit",
         "happyhorse-1.0-video-edit",
       ]);
@@ -591,6 +592,106 @@ describe("Alibaba Zod schema validation", () => {
       expect(
         result.error?.issues.some((i) => i.path.includes("duration"))
       ).toBe(true);
+    });
+
+    // https://www.alibabacloud.com/help/en/model-studio/image-to-video-general-api-reference
+    // (read 2026-11-30): `duration` is an integer in [2, 15], default 5, for
+    // wan2.7-i2v and its dated snapshot wan2.7-i2v-2026-04-25.
+    it.each(["wan2.7-i2v", "wan2.7-i2v-2026-04-25"])(
+      "should bound %s duration at 2 to 15 seconds",
+      (model) => {
+        const parse = (duration: number) =>
+          AlibabaVideoSynthesisRequestSchema.safeParse({
+            model,
+            input: {
+              media: [
+                { type: "first_frame", url: "https://example.com/img.jpg" },
+              ],
+            },
+            parameters: { resolution: "720P", duration },
+          });
+        for (const ok of [2, 10, 11, 15]) {
+          expect(parse(ok).success).toBe(true);
+        }
+        for (const bad of [1, 16, 30]) {
+          const result = parse(bad);
+          expect(result.success).toBe(false);
+          expect(result.error?.issues.map((i) => i.message)).toContain(
+            "wan2.7-i2v duration must be 0 or between 2 and 15 seconds"
+          );
+        }
+      }
+    );
+
+    it("should apply the wan2.7-i2v media and parameter rules to its dated snapshot", () => {
+      const model = "wan2.7-i2v-2026-04-25";
+      expect(
+        AlibabaVideoSynthesisRequestSchema.safeParse({
+          model,
+          input: {
+            media: [
+              { type: "first_clip", url: "https://example.com/clip.mp4" },
+            ],
+          },
+          parameters: { duration: 15 },
+        }).success
+      ).toBe(true);
+      for (const [input, parameters, rule] of [
+        [
+          { media: [{ type: "video", url: "https://example.com/vid.mp4" }] },
+          undefined,
+          "wan2.7-i2v only accepts media of type first_frame, last_frame, driving_audio, or first_clip",
+        ],
+        [
+          {
+            media: [
+              { type: "first_clip", url: "https://example.com/clip.mp4" },
+              { type: "first_frame", url: "https://example.com/img.jpg" },
+            ],
+          },
+          undefined,
+          "wan2.7-i2v does not accept first_clip combined with first_frame or last_frame",
+        ],
+        [
+          {
+            media: [{ type: "first_frame", url: "https://example.com/a.jpg" }],
+          },
+          { ratio: "16:9" },
+          "ratio is not supported by wan2.7-i2v",
+        ],
+        [
+          {
+            media: [{ type: "first_frame", url: "https://example.com/a.jpg" }],
+          },
+          { resolution: "480P" },
+          "480P resolution is not supported by wan2.7 video models",
+        ],
+      ] as const) {
+        const result = AlibabaVideoSynthesisRequestSchema.safeParse({
+          model,
+          input,
+          parameters,
+        });
+        expect(result.success).toBe(false);
+        expect(result.error?.issues.map((i) => i.message)).toContain(rule);
+      }
+    });
+
+    it("should keep wan2.7-videoedit duration at 2 to 10 seconds", () => {
+      const parse = (duration: number) =>
+        AlibabaVideoSynthesisRequestSchema.safeParse({
+          model: "wan2.7-videoedit",
+          input: {
+            media: [{ type: "video", url: "https://example.com/vid.mp4" }],
+          },
+          parameters: { duration },
+        });
+      expect(parse(10).success).toBe(true);
+      const result = parse(15);
+      expect(result.success).toBe(false);
+      expect(result.error?.issues.map((i) => i.message)).toContain(
+        "wan2.7-videoedit duration must be 0 or between 2 and 10 seconds"
+      );
     });
 
     it("should reject ratio on wan2.7-i2v", () => {

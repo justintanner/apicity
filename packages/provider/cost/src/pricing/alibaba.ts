@@ -21,6 +21,7 @@ const source = {
 const mediaSource = { ...source, asOf: "2026-07-20" };
 const wan27ImageSource = { ...source, asOf: "2026-07-22" };
 const wan27VideoSource = { ...source, asOf: "2026-11-05" };
+const wan27I2vSource = { ...source, asOf: "2026-11-30" };
 const wan30VideoSource = { ...source, asOf: "2026-11-21" };
 
 const wan30OutputSeconds = (
@@ -130,6 +131,15 @@ const videoSeconds = (p: Record<string, unknown>): number => {
   return duration !== undefined && duration > 0 ? duration : 5;
 };
 
+const wan27I2v: PerUnitPricing = {
+  kind: "perUnit",
+  unit: "seconds",
+  units: videoSeconds,
+  select: [wan27Resolution],
+  rates: WAN_27_VIDEO_RATES,
+  source: wan27I2vSource,
+};
+
 // wan2.7-videoedit bills both videos: usage.duration, "used for billing", is
 // input_video_duration + output_video_duration in the API reference, and the
 // pricing page's rule for this table says the same. The output keeps its source's
@@ -186,14 +196,10 @@ export const alibaba: Record<string, ModelPricing> = {
   "wan2.7-image-pro": flatImage(0.075, wan27ImageSource),
 
   // Video — Wan 2.7 image-to-video and instruction-based video editing.
-  "wan2.7-i2v": {
-    kind: "perUnit",
-    unit: "seconds",
-    units: videoSeconds,
-    select: [wan27Resolution],
-    rates: WAN_27_VIDEO_RATES,
-    source: wan27VideoSource,
-  },
+  // Image-to-video bills 2-15 output seconds. Its dated snapshot
+  // wan2.7-i2v-2026-04-25 lists the same International rates.
+  "wan2.7-i2v": wan27I2v,
+  "wan2.7-i2v-2026-04-25": wan27I2v,
   "wan2.7-videoedit": {
     kind: "perUnit",
     unit: "seconds",

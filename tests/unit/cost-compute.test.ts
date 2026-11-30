@@ -226,9 +226,35 @@ describe("computeEstimate", () => {
         perUnitUsd: 0.1,
       });
       expect(result.usd).toBeCloseTo(0.5, 10);
-      expect(result.rateAsOf).toBe("2026-11-05");
+      expect(result.rateAsOf).toBe("2026-11-30");
       expect(result.warnings).toEqual([]);
     });
+
+    // The image-to-video API reference caps `duration` at 15 s (read
+    // 2026-11-30), and the dated snapshot lists the same International rates.
+    it.each(["wan2.7-i2v", "wan2.7-i2v-2026-04-25"])(
+      "estimates alibaba %s up to its 15 s ceiling",
+      (model) => {
+        const result = computeEstimate({
+          provider: "alibaba" as const,
+          baseURL: "https://dashscope-intl.aliyuncs.com",
+          payload: {
+            model,
+            input: { media: [{ type: "first_frame", url: "https://x/a.png" }] },
+            parameters: { resolution: "1080P", duration: 15 },
+          },
+        });
+        expect(result.source).toBe("per-unit-table");
+        expect(result.breakdown).toMatchObject({
+          units: 15,
+          unit: "seconds",
+          perUnitUsd: 0.15,
+        });
+        expect(result.usd).toBeCloseTo(2.25, 10);
+        expect(result.rateAsOf).toBe("2026-11-30");
+        expect(result.warnings).toEqual([]);
+      }
+    );
 
     it("estimates alibaba wan2.7-videoedit on its source plus its output", () => {
       const estimate = (

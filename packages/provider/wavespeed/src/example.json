@@ -414,6 +414,16 @@
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.kwaivgi.klingV4p0.textToVideo": {
+    "source": "wavespeed/kwaivgi-kling-v4-0-text-to-video",
+    "payload": {
+      "prompt": "A red paper boat drifts across a calm pond.",
+      "duration": 3,
+      "resolution": "720p"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.kwaivgi.klingV4p0Flash.imageToVideo": {
     "source": "wavespeed/kwaivgi-kling-v4-0-flash-image-to-video",
     "payload": {

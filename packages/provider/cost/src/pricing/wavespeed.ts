@@ -116,6 +116,27 @@ const referenceVideosWarn =
         ]
       : [];
 
+// Kling 4.0 text- and image-to-video bill the same list rate per output second.
+const klingV4p0VideoPricing = {
+  kind: "perUnit",
+  unit: "seconds",
+  units: requestedSeconds(5),
+  select: [
+    { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
+    {
+      name: "dynamic_range",
+      pick: (p) => asString(p.dynamic_range) ?? "sdr",
+    },
+  ],
+  rates: {
+    "720p|sdr": 0.157,
+    "1080p|sdr": 0.235,
+    "1080p|hdr": 0.282,
+    "4k|sdr": 0.549,
+    "4k|hdr": 0.627,
+  },
+} satisfies Omit<PerUnitPricing, "source">;
+
 // GPT Image 2.6 on WaveSpeed, Sunburst and Flare alike: USD per image by
 // quality and resolution, from free quotes (POST /api/v3/model/price) read
 // 2026-11-16, list price.
@@ -1197,27 +1218,17 @@ export const wavespeed: Record<string, ModelPricing> = {
       asOf: "2026-11-18",
     },
   },
-  // List rates per output second. On 2026-11-30 WaveSpeed charged 90% of list.
   "kwaivgi/kling-v4.0/image-to-video": {
-    kind: "perUnit",
-    unit: "seconds",
-    units: requestedSeconds(5),
-    select: [
-      { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
-      {
-        name: "dynamic_range",
-        pick: (p) => asString(p.dynamic_range) ?? "sdr",
-      },
-    ],
-    rates: {
-      "720p|sdr": 0.157,
-      "1080p|sdr": 0.235,
-      "1080p|hdr": 0.282,
-      "4k|sdr": 0.549,
-      "4k|hdr": 0.627,
-    },
+    ...klingV4p0VideoPricing,
     source: {
       url: "https://wavespeed.ai/models/kwaivgi/kling-v4.0/image-to-video",
+      asOf: "2026-11-30",
+    },
+  },
+  "kwaivgi/kling-v4.0/text-to-video": {
+    ...klingV4p0VideoPricing,
+    source: {
+      url: "https://wavespeed.ai/models/kwaivgi/kling-v4.0/text-to-video",
       asOf: "2026-11-30",
     },
   },

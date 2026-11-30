@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.sandAi.magi2.imageToVideo` for MAGI-2. Animate a starting image with a prompt, an optional final frame and optional audio (ac-o36su6).
+
 - `api.v3.bytedance.seedance2p5.textToVideo`, `imageToVideo`, `videoEdit` and `referenceToVideo` accept `output_format` (`mp4` or `mov`, WaveSpeed default `mp4`). `mov` is a QuickTime file with 4:4:4 video (H.264 up to 1080p, HEVC 10-bit at 4k) (ac-xiypdk).
 - `api.v3.wavespeedAi.minimaxH3.videoEdit` accepts `enable_prompt_expansion` (boolean, WaveSpeed default true), which WaveSpeed's catalog lists as of 2026-11-30. Set it to `false` to send the prompt exactly as written (ac-dh17go).
 - Add SkyReels V4 reference-to-video at `api.v3.skyworkAi.skyreelsV4.referenceToVideo`. It accepts a prompt, up to three reference images and one reference video, and generates 3–15 seconds at 480p, 720p, or 1080p (ac-wk1wse).

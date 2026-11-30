@@ -676,6 +676,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "wavespeed POST api.v3.prunaAi.pVideo2Pro.imageToVideo":
     "pruna-ai/p-video-2-pro/image-to-video",
   "wavespeed POST api.v3.runwayml.aleph2": "runwayml/aleph-2",
+  "wavespeed POST api.v3.sandAi.magi2.imageToVideo":
+    "sand-ai/magi-2/image-to-video",
   "wavespeed POST api.v3.skyworkAi.skyreelsV4.imageToVideo":
     "skywork-ai/skyreels-v4/image-to-video",
   "wavespeed POST api.v3.skyworkAi.skyreelsV4.referenceToVideo":

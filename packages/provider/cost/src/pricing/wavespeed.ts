@@ -1197,6 +1197,19 @@ export const wavespeed: Record<string, ModelPricing> = {
       asOf: "2026-11-18",
     },
   },
+  // WaveSpeed bills the selected output duration. Free quotes on 2026-11-30
+  // returned $0.32 for 4 s, $0.40 by default and $2.40 for 30 s.
+  "sand-ai/magi-2/image-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: requestedSeconds(5),
+    select: [],
+    rates: { "": 0.08 },
+    source: {
+      url: "https://wavespeed.ai/models/sand-ai/magi-2/image-to-video",
+      asOf: "2026-11-30",
+    },
+  },
   // base_price 60000 micros, discount_rate 95 on 2026-11-16. No formula on the
   // model page, only its price inputs (quality, resolution), so the rates are
   // the list prices of free quotes read 2026-11-16 at every quality and

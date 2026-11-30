@@ -54,6 +54,7 @@ import type {
   WaveSpeedPredictionStatusSchema,
   WaveSpeedPrunaAiPVideo2ProImageToVideoRequestSchema,
   WaveSpeedRunwaymlAleph2RequestSchema,
+  WaveSpeedSandAiMagi2ImageToVideoRequestSchema,
   WaveSpeedSkyworkAiSkyreelsV4TextToVideoRequestSchema,
   WaveSpeedSkyworkAiSkyreelsV4ImageToVideoRequestSchema,
   WaveSpeedSkyworkAiSkyreelsV4ReferenceToVideoRequestSchema,
@@ -951,6 +952,24 @@ export interface WaveSpeedPrunaAiPVideo2ProNamespace {
 export interface WaveSpeedPrunaAiNamespace {
   pVideo2Pro: WaveSpeedPrunaAiPVideo2ProNamespace;
 }
+export type WaveSpeedSandAiMagi2ImageToVideoRequest = z.input<
+  typeof WaveSpeedSandAiMagi2ImageToVideoRequestSchema
+>;
+
+/** A model submit answers at once; poll `api.v3.predictions.result`. */
+export interface WaveSpeedSandAiMagi2ImageToVideoMethod {
+  (
+    request: WaveSpeedSandAiMagi2ImageToVideoRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedSandAiMagi2ImageToVideoRequestSchema;
+}
+export interface WaveSpeedSandAiMagi2Namespace {
+  imageToVideo: WaveSpeedSandAiMagi2ImageToVideoMethod;
+}
+export interface WaveSpeedSandAiNamespace {
+  magi2: WaveSpeedSandAiMagi2Namespace;
+}
 export type WaveSpeedSkyworkAiSkyreelsV4TextToVideoRequest = z.input<
   typeof WaveSpeedSkyworkAiSkyreelsV4TextToVideoRequestSchema
 >;
@@ -1056,6 +1075,7 @@ export interface WaveSpeedV3Namespace {
   kwaivgi: WaveSpeedKwaivgiNamespace;
   openai: WaveSpeedOpenaiNamespace;
   prunaAi: WaveSpeedPrunaAiNamespace;
+  sandAi: WaveSpeedSandAiNamespace;
   skyworkAi: WaveSpeedSkyworkAiNamespace;
   microsoft: WaveSpeedMicrosoftNamespace;
 }

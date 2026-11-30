@@ -178,7 +178,7 @@ const R2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [10, "Dreamina Seedance 2.5 Flash (720p)", "ByteDance Seed", 1135],
 ];
 
-const T2V_UNMAPPED = ["Utopai X", "MAGI-2"];
+const T2V_UNMAPPED = ["Utopai X"];
 const I2V_UNMAPPED = ["Utopai X", "Boreal-H3"];
 const V2V_UNMAPPED: string[] = [];
 
@@ -1621,7 +1621,7 @@ describe("frontier video snapshots", () => {
     expect(seedRows(t2v.snapshot)).toEqual(T2V_SEED.map((row) => [...row]));
     expect(snapshotProblems(t2v.snapshot)).toEqual([]);
     expect(unmappedNames(t2v.endpointMap)).toEqual(T2V_UNMAPPED);
-    expect(mappedCount(t2v.endpointMap)).toBe(8);
+    expect(mappedCount(t2v.endpointMap)).toBe(9);
     expect(Object.keys(t2v.endpointMap)).toHaveLength(10);
   });
 

@@ -627,6 +627,16 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.sandAi.magi2.textToVideo": {
+    "source": "wavespeed/sand-ai-magi-2-text-to-video",
+    "payload": {
+      "prompt": "A red paper boat drifts across a calm pond.",
+      "duration": 4,
+      "generate_audio": false
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.skyworkAi.skyreelsV4.imageToVideo": {
     "source": "wavespeed/skywork-ai-skyreels-v4-image-to-video",
     "payload": {

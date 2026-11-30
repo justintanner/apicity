@@ -2341,3 +2341,16 @@ export const WaveSpeedSandAiMagi2ImageToVideoRequestSchema = z.object({
       "Generate audio with the video. WaveSpeed default: true. Audio does not change the price."
     ),
 });
+
+export const WaveSpeedSandAiMagi2TextToVideoRequestSchema = z.object({
+  prompt: WaveSpeedSandAiMagi2ImageToVideoRequestSchema.shape.prompt.describe(
+    "Describe the scene, motion, camera and desired sound, up to 15,000 characters."
+  ),
+  aspect_ratio: z
+    .enum(["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"])
+    .optional()
+    .describe("Output aspect ratio. WaveSpeed default: `16:9`."),
+  duration: WaveSpeedSandAiMagi2ImageToVideoRequestSchema.shape.duration,
+  generate_audio:
+    WaveSpeedSandAiMagi2ImageToVideoRequestSchema.shape.generate_audio,
+});

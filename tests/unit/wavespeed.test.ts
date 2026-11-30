@@ -4160,3 +4160,56 @@ describe("WaveSpeed MAGI-2 image-to-video", () => {
     ).toBe(false);
   });
 });
+
+describe("WaveSpeed MAGI-2 text-to-video", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.sandAi.magi2
+    .textToVideo.schema;
+  const catalog = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/sand-ai-magi-2-text-to-video-2026-11-30.json",
+      "utf8"
+    )
+  ).request_schema as {
+    required: string[];
+    properties: {
+      aspect_ratio: { enum: string[]; default: string };
+      duration: { enum: number[]; default: number };
+      prompt: { maxLength: number };
+      generate_audio: { default: boolean };
+    };
+  };
+  it("exposes the prompt-only default and six documented aspect ratios", () => {
+    expect(Object.keys(schema.shape).sort()).toEqual(
+      Object.keys(catalog.properties).sort()
+    );
+    expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
+    expect(schema.parse({ prompt: "A red boat." })).toEqual({
+      prompt: "A red boat.",
+    });
+    expect(schema.shape.aspect_ratio.unwrap().options).toEqual(
+      catalog.properties.aspect_ratio.enum
+    );
+    expect(schema.shape.aspect_ratio.description).toContain(
+      catalog.properties.aspect_ratio.default
+    );
+    expect(schema.shape.duration.description).toContain(
+      `WaveSpeed default: ${catalog.properties.duration.default}.`
+    );
+    expect(schema.shape.generate_audio.description).toContain(
+      `WaveSpeed default: ${catalog.properties.generate_audio.default}.`
+    );
+  });
+  it("enforces the published prompt and duration limits", () => {
+    const prompt = "a".repeat(catalog.properties.prompt.maxLength);
+    expect(schema.safeParse({ prompt }).success).toBe(true);
+    expect(schema.safeParse({ prompt: prompt + "a" }).success).toBe(false);
+    for (const duration of catalog.properties.duration.enum) {
+      expect(schema.safeParse({ prompt: "Boat", duration }).success).toBe(true);
+    }
+    for (const duration of [3, 4.5, 31]) {
+      expect(schema.safeParse({ prompt: "Boat", duration }).success).toBe(
+        false
+      );
+    }
+  });
+});

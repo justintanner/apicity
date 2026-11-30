@@ -153,7 +153,13 @@
       "modelId": "gemini-omni-1.2-flash"
     }
   ],
-  "MAGI-2": [],
+  "MAGI-2": [
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.sandAi.magi2.textToVideo",
+      "pricingKey": "sand-ai/magi-2/text-to-video"
+    }
+  ],
   "FLUX 3 Max": [
     {
       "provider": "fal",

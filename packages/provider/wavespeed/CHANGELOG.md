@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.sandAi.magi2.textToVideo` to generate 4–30 seconds of video from a prompt, with optional audio and six aspect ratios (ac-xc9wz9).
+
 - Add `api.v3.sandAi.magi2.imageToVideo` for MAGI-2. Animate a starting image with a prompt, an optional final frame and optional audio (ac-o36su6).
 
 - `api.v3.bytedance.seedance2p5.textToVideo`, `imageToVideo`, `videoEdit` and `referenceToVideo` accept `output_format` (`mp4` or `mov`, WaveSpeed default `mp4`). `mov` is a QuickTime file with 4:4:4 video (H.264 up to 1080p, HEVC 10-bit at 4k) (ac-xiypdk).

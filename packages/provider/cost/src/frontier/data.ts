@@ -875,7 +875,13 @@ export const FRONTIER = {
         model: "MAGI-2",
         creator: "Sand.ai",
         elo: 1150,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.sandAi.magi2.textToVideo",
+            pricingKey: "sand-ai/magi-2/text-to-video",
+          },
+        ],
       },
       {
         rank: 8,

@@ -74,7 +74,7 @@ describe("apicity frontier", () => {
     const i2i = envelope.data.find((row) => row.type === "i2i");
     expect(i2i).toMatchObject({ models: "10/10", captured: "2026-11-25" });
     const t2v = envelope.data.find((row) => row.type === "t2v");
-    expect(t2v).toMatchObject({ models: "8/10", captured: "2026-11-30" });
+    expect(t2v).toMatchObject({ models: "9/10", captured: "2026-11-30" });
     const v2v = envelope.data.find((row) => row.type === "v2v");
     expect(v2v).toMatchObject({ models: "10/10", captured: "2026-11-30" });
     const derived = envelope.data.find((row) => row.type === "r2v");
@@ -246,7 +246,8 @@ describe("apicity frontier", () => {
     // SkyReels V4 left the t2v board on 2026-11-19; Hyperflow H3 entered.
     expect(table).not.toContain("api.v3.skyworkAi.skyreelsV4.textToVideo");
     expect(table).toContain("MiniMax-H3-Turbo (hyperflow)");
-    expect(table).toContain("not yet in apicity: Utopai X, MAGI-2");
+    expect(table).toContain("api.v3.sandAi.magi2.textToVideo");
+    expect(table).toContain("not yet in apicity: Utopai X");
     expect(table).not.toContain("Pika H3 Flex");
   });
 

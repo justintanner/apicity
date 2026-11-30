@@ -49,6 +49,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- WaveSpeed now supports MAGI-2 text-to-video through `api.v3.sandAi.magi2.textToVideo`, at $0.08 per output second (ac-xc9wz9).
+
 - WaveSpeed now supports MAGI-2 image-to-video through `api.v3.sandAi.magi2.imageToVideo`. Clips run from 4 to 30 seconds at $0.08 per second (ac-o36su6).
 
 - `@apicity/wavespeed` Seedance 2.5 text-to-video, image-to-video, video-edit and reference-to-video accept `output_format` `mp4` or `mov` (default `mp4`), which WaveSpeed's catalog lists as of 2026-11-30. `@apicity/cost` keeps the list rates: free quotes match them at every resolution, and `output_format` is not a price input. Reference-to-video's promotion now pays 90% of list (was 100% on 2026-11-02). The page publishes no end date, so the table stays on the list (ac-xiypdk).

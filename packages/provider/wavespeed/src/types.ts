@@ -55,6 +55,7 @@ import type {
   WaveSpeedPrunaAiPVideo2ProImageToVideoRequestSchema,
   WaveSpeedRunwaymlAleph2RequestSchema,
   WaveSpeedSandAiMagi2ImageToVideoRequestSchema,
+  WaveSpeedSandAiMagi2TextToVideoRequestSchema,
   WaveSpeedSkyworkAiSkyreelsV4TextToVideoRequestSchema,
   WaveSpeedSkyworkAiSkyreelsV4ImageToVideoRequestSchema,
   WaveSpeedSkyworkAiSkyreelsV4ReferenceToVideoRequestSchema,
@@ -964,8 +965,21 @@ export interface WaveSpeedSandAiMagi2ImageToVideoMethod {
   ): Promise<WaveSpeedPredictionResponse>;
   schema: typeof WaveSpeedSandAiMagi2ImageToVideoRequestSchema;
 }
+export type WaveSpeedSandAiMagi2TextToVideoRequest = z.input<
+  typeof WaveSpeedSandAiMagi2TextToVideoRequestSchema
+>;
+
+/** A model submit answers at once; poll `api.v3.predictions.result`. */
+export interface WaveSpeedSandAiMagi2TextToVideoMethod {
+  (
+    request: WaveSpeedSandAiMagi2TextToVideoRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedSandAiMagi2TextToVideoRequestSchema;
+}
 export interface WaveSpeedSandAiMagi2Namespace {
   imageToVideo: WaveSpeedSandAiMagi2ImageToVideoMethod;
+  textToVideo: WaveSpeedSandAiMagi2TextToVideoMethod;
 }
 export interface WaveSpeedSandAiNamespace {
   magi2: WaveSpeedSandAiMagi2Namespace;

@@ -41,6 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed MAGI-2 text-to-video at $0.08 per output second, including audio. The five-second default costs $0.40 (ac-xc9wz9).
+
 - Price WaveSpeed MAGI-2 image-to-video at $0.08 per requested output second, or $0.40 for the five-second default (ac-o36su6).
 
 - Price MachGen `Seedance-2.5` at 2160p from the public pricebook, re-read 2026-11-25: 0.91368 USD per second without an input video and 0.56376 with one (913680 and 563760 micros). Both rows are gross, before their 15% Generation Credit, with no discount. The 480p, 720p and 1080p rates are unchanged. `source.asOf` for this model is `2026-11-25`. The frontier price range for MachGen `Seedance-2.5` now runs to 0.91368 USD/s (ac-z8xg5h).

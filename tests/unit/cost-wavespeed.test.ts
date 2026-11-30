@@ -3289,3 +3289,90 @@ describe("wavespeed skywork-ai/skyreels-v4/reference-to-video", () => {
     }
   );
 });
+
+// ac-m7ityt: every Wan 3.0 page moved its promotion to discount_rate 90 by
+// 2026-11-30 (95, 95, 95 and 100 on 2026-11-02) with no end date, and the
+// list cells did not change. The rows keep pricing the list.
+describe("wavespeed Wan 3.0 re-read 2026-11-30", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/alibaba-wan-3-0-2026-11-30.json",
+      "utf8"
+    )
+  ) as {
+    models: {
+      id: string;
+      prior_discount_rate: number;
+      page: {
+        base_price_micros: number;
+        discount_rate: number;
+        price_inputs: string[];
+      };
+      quotes: {
+        inputs: Record<string, unknown>;
+        hints?: CostHints;
+        price: number;
+        discounted_price: number;
+        discount_rate: number;
+      }[];
+    }[];
+  };
+
+  it("moves every promotion to 90% of an unchanged list", () => {
+    expect(
+      evidence.models.map((model) => [
+        model.id,
+        model.prior_discount_rate,
+        model.page.discount_rate,
+        model.page.base_price_micros,
+      ])
+    ).toEqual([
+      ["alibaba/wan-3.0/text-to-video", 95, 90, 100000],
+      ["alibaba/wan-3.0/image-to-video", 95, 90, 100000],
+      ["alibaba/wan-3.0/reference-to-video", 95, 90, 300000],
+      ["alibaba/wan-3.0/video-edit", 100, 90, 100000],
+    ]);
+  });
+
+  it("prices each quote at its list amount, not the payable one", () => {
+    let quotes = 0;
+    for (const model of evidence.models) {
+      for (const quote of model.quotes) {
+        const result = estimate(model.id, quote.inputs, quote.hints);
+        const label = `${model.id} ${JSON.stringify(quote.inputs)}`;
+        expect(result.warnings, label).toEqual([]);
+        expect(result.usd, label).toBeCloseTo(quote.price, 9);
+        expect(quote.discount_rate, label).toBe(90);
+        expect(quote.discounted_price, label).toBeCloseTo(quote.price * 0.9, 9);
+        quotes += 1;
+      }
+    }
+    expect(quotes).toBe(40);
+  });
+
+  it("bills only the page's price inputs", () => {
+    expect(
+      Object.fromEntries(
+        evidence.models.map((model) => [model.id, model.page.price_inputs])
+      )
+    ).toEqual({
+      "alibaba/wan-3.0/text-to-video": ["duration", "resolution"],
+      "alibaba/wan-3.0/image-to-video": ["duration", "resolution"],
+      "alibaba/wan-3.0/reference-to-video": [
+        "duration",
+        "reference_videos",
+        "resolution",
+      ],
+      "alibaba/wan-3.0/video-edit": ["duration", "resolution", "video"],
+    });
+  });
+
+  it("dates the four rows 2026-11-30", () => {
+    for (const model of evidence.models) {
+      expect(PRICING.wavespeed[model.id]?.source, model.id).toEqual({
+        url: `https://wavespeed.ai/models/${model.id}`,
+        asOf: "2026-11-30",
+      });
+    }
+  });
+});

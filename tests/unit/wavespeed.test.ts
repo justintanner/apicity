@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { z } from "zod";
 
 import { createWaveSpeed, WaveSpeedError } from "@apicity/wavespeed";
 import {
@@ -3983,5 +3984,109 @@ describe("wavespeed skywork-ai/skyreels-v4/reference-to-video", () => {
     ]) {
       expect(schema.safeParse({ prompt, ...invalid }).success).toBe(false);
     }
+  });
+});
+
+// ac-m7ityt: the 2026-11-30 re-read found no schema change on the four Wan
+// 3.0 endpoints. This pins each schema to the catalog read that day: field
+// order, required fields, types, enums, numeric and array limits, and the
+// defaults the descriptions state.
+describe("wavespeed Wan 3.0 catalog parity 2026-11-30", () => {
+  interface CatalogProperty {
+    type: string;
+    enum?: unknown[];
+    default?: unknown;
+    minimum?: number;
+    maximum?: number;
+    maxItems?: number;
+    items?: { type: string };
+  }
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/alibaba-wan-3-0-2026-11-30.json",
+      "utf8"
+    )
+  ) as {
+    models: {
+      id: string;
+      catalog: {
+        request_schema: {
+          required: string[];
+          "x-order-properties": string[];
+          properties: Record<string, CatalogProperty>;
+        };
+      };
+    }[];
+  };
+  const schemas = {
+    "alibaba/wan-3.0/text-to-video":
+      WaveSpeedAlibabaWan3p0TextToVideoRequestSchema,
+    "alibaba/wan-3.0/image-to-video":
+      WaveSpeedAlibabaWan3p0ImageToVideoRequestSchema,
+    "alibaba/wan-3.0/reference-to-video":
+      WaveSpeedAlibabaWan3p0ReferenceToVideoRequestSchema,
+    "alibaba/wan-3.0/video-edit": WaveSpeedAlibabaWan3p0VideoEditRequestSchema,
+  } as const;
+  const SAFE = Number.MAX_SAFE_INTEGER;
+  const limits = (property: CatalogProperty) => ({
+    type: property.type,
+    enum: property.enum,
+    minimum: property.minimum === -SAFE ? undefined : property.minimum,
+    maximum: property.maximum === SAFE ? undefined : property.maximum,
+    maxItems: property.maxItems,
+    items: property.items?.type,
+  });
+
+  it("matches the catalog's fields, types, enums and limits", () => {
+    expect(evidence.models.map((model) => model.id)).toEqual(
+      Object.keys(schemas)
+    );
+    for (const model of evidence.models) {
+      const catalog = model.catalog.request_schema;
+      const schema = schemas[model.id as keyof typeof schemas];
+      expect(Object.keys(schema.shape), model.id).toEqual(
+        catalog["x-order-properties"]
+      );
+      const json = z.toJSONSchema(schema) as {
+        required: string[];
+        properties: Record<string, CatalogProperty>;
+      };
+      expect([...json.required].sort(), model.id).toEqual(
+        [...catalog.required].sort()
+      );
+      for (const [name, property] of Object.entries(catalog.properties)) {
+        expect(limits(json.properties[name]), `${model.id} ${name}`).toEqual(
+          limits(property)
+        );
+      }
+    }
+  });
+
+  it("states every catalog default in the field description", () => {
+    let defaults = 0;
+    for (const model of evidence.models) {
+      const schema = schemas[model.id as keyof typeof schemas];
+      const shape = schema.shape as Record<string, z.ZodType>;
+      for (const [name, property] of Object.entries(
+        model.catalog.request_schema.properties
+      )) {
+        const description = shape[name].description ?? "";
+        if (property.default === undefined) {
+          expect(description, `${model.id} ${name}`).not.toContain(
+            "WaveSpeed default"
+          );
+          continue;
+        }
+        defaults += 1;
+        const shown =
+          typeof property.default === "string"
+            ? `\`${property.default}\``
+            : String(property.default);
+        expect(description, `${model.id} ${name}`).toContain(
+          `WaveSpeed default: ${shown}.`
+        );
+      }
+    }
+    expect(defaults).toBe(17);
   });
 });

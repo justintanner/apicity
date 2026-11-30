@@ -194,6 +194,13 @@ export const wavespeed: Record<string, ModelPricing> = {
   //   {"total_price": base_price * (resolution = "1080p" ? 2 :
   //   (resolution = "480p" ? 0.5 : 1)) * $min([$max([$ceil(duration), 2]),
   //   30])}
+  // Re-read 2026-11-30. discount_rate is 90; it was 95 on 2026-11-02. The
+  // page hides the formula behind formula_shape 7455abfba686eec1. base_price
+  // is still 100000 and price_inputs are duration and resolution. Free
+  // quotes of 2 s and 5 s, at each resolution and with resolution or
+  // duration omitted, match these list cells: 5 s is 0.25, 0.50 and 1.00
+  // USD at 480p, 720p and 1080p, and 30 s at 720p is 3.00. Payable is 90%
+  // of list. The page publishes no end date, so the table keeps the list.
   "alibaba/wan-3.0/text-to-video": {
     kind: "perUnit",
     unit: "seconds",
@@ -202,7 +209,10 @@ export const wavespeed: Record<string, ModelPricing> = {
       { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
     ],
     rates: { "480p": 0.05, "720p": 0.1, "1080p": 0.2 },
-    source: source("alibaba/wan-3.0/text-to-video"),
+    source: {
+      ...source("alibaba/wan-3.0/text-to-video"),
+      asOf: "2026-11-30",
+    },
   },
   // base_price 45000 micros, discount_rate 100 on 2026-11-02. Formula:
   //   {"total_price": $ceil(duration * (resolution = "480p" ? 25000 :
@@ -408,6 +418,12 @@ export const wavespeed: Record<string, ModelPricing> = {
   //   {"total_price": base_price * (resolution = "1080p" ? 2 :
   //   (resolution = "480p" ? 0.5 : 1)) * $min([$max([$ceil(duration), 2]),
   //   30])}
+  // Re-read 2026-11-30. discount_rate is 90; it was 95 on 2026-11-02. The
+  // page shares text-to-video's formula_shape, 7455abfba686eec1, base_price
+  // 100000 and price_inputs duration and resolution. Free quotes with the
+  // recorded image match text-to-video's at every resolution and duration.
+  // Payable is 90% of list. The page publishes no end date, so the table
+  // keeps the list.
   "alibaba/wan-3.0/image-to-video": {
     kind: "perUnit",
     unit: "seconds",
@@ -416,7 +432,10 @@ export const wavespeed: Record<string, ModelPricing> = {
       { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
     ],
     rates: { "480p": 0.05, "720p": 0.1, "1080p": 0.2 },
-    source: source("alibaba/wan-3.0/image-to-video"),
+    source: {
+      ...source("alibaba/wan-3.0/image-to-video"),
+      asOf: "2026-11-30",
+    },
   },
   // base_price 240000 micros, discount_rate 90 on 2026-11-02. Formula:
   //   {"total_price": base_price * (resolution = "4k" ? 5 :
@@ -477,6 +496,13 @@ export const wavespeed: Record<string, ModelPricing> = {
   //   max=15, total=15)), 15]); $output := $min([duration ? duration :
   //   $max([2, $source]), 15]); base_price * (resolution = "1080p" ? 2 :
   //   (resolution = "480p" ? 0.5 : 1)) * ($source + $output))}
+  // Re-read 2026-11-30. discount_rate is 90; it was 100 on 2026-11-02. The
+  // page hides the formula behind formula_shape 76dfa28cf7114079. base_price
+  // is still 100000 and price_inputs are duration, resolution and video.
+  // Free quotes of the recorded 3 s clip are 0.25, 0.50 and 1.00 USD list
+  // at 480p, 720p and 1080p with a 2 s output, and 0.30, 0.60 and 1.20 with
+  // the output length omitted, which follows the input. Payable is 90% of
+  // list. The page publishes no end date, so the table keeps the list.
   "alibaba/wan-3.0/video-edit": {
     kind: "perUnit",
     unit: "seconds",
@@ -492,7 +518,10 @@ export const wavespeed: Record<string, ModelPricing> = {
     ],
     rates: { "480p": 0.05, "720p": 0.1, "1080p": 0.2 },
     warn: editedVideoWarn("alibaba/wan-3.0/video-edit"),
-    source: source("alibaba/wan-3.0/video-edit"),
+    source: {
+      ...source("alibaba/wan-3.0/video-edit"),
+      asOf: "2026-11-30",
+    },
   },
   // base_price 300000 micros, discount_rate 95 on 2026-11-02. Formula:
   //   {"total_price": (base_price / 3) * (resolution = "1080p" ? 2 :
@@ -501,6 +530,14 @@ export const wavespeed: Record<string, ModelPricing> = {
   //   total=15), 15])))}
   // Reference images and audio add nothing; reference videos add their
   // length, clamped to 1-15 s and rounded up.
+  // Re-read 2026-11-30. discount_rate is 90; it was 95 on 2026-11-02. The
+  // page hides the formula behind formula_shape c1800b0f620b3888. base_price
+  // is still 300000 and price_inputs are duration, reference_videos and
+  // resolution. Free quotes match these list cells: a reference image with
+  // 2 s is 0.10, 0.20 and 0.40 USD at 480p, 720p and 1080p, a 4 s reference
+  // video with 5 s at 720p is 0.90, and a 3 s one with 2 s at 480p is 0.25.
+  // Payable is 90% of list. The page publishes no end date, so the table
+  // keeps the list.
   "alibaba/wan-3.0/reference-to-video": {
     kind: "perUnit",
     unit: "seconds",
@@ -519,7 +556,10 @@ export const wavespeed: Record<string, ModelPricing> = {
     ],
     rates: { "480p": 0.05, "720p": 0.1, "1080p": 0.2 },
     warn: referenceVideosWarn("alibaba/wan-3.0/reference-to-video"),
-    source: source("alibaba/wan-3.0/reference-to-video"),
+    source: {
+      ...source("alibaba/wan-3.0/reference-to-video"),
+      asOf: "2026-11-30",
+    },
   },
   // base_price 220000 micros, discount_rate 90 on 2026-11-02. Formula:
   //   {"total_price": ($scale := (resolution = "4k" ? 5 : resolution =

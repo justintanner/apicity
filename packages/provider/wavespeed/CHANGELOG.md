@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.kwaivgi.klingV4p0Flash.referenceToVideo` with up to ten reference images, five videos and optional original sound (ac-7nze4a).
+
 - Add `api.v3.kwaivgi.klingV4p0.textToVideo` for 3–30 seconds of video with synchronized stereo audio (ac-jv17sl).
 
 - Add `api.v3.kwaivgi.klingV4p0Flash.textToVideo` for 3–20 seconds of 720p video from a text prompt (ac-71p2eg).

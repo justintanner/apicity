@@ -3405,6 +3405,7 @@ describe.each([
   "kling-v4.0-flash-image-to-video",
   "kling-v4.0-image-to-video",
   "kling-v4.0-flash-text-to-video",
+  "kling-v4.0-flash-reference-to-video",
   "kling-v4.0-text-to-video",
 ])("WaveSpeed %s pricing", (modelId) => {
   const evidence = JSON.parse(

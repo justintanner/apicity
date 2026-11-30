@@ -2477,3 +2477,43 @@ export const WaveSpeedKwaivgiKlingV4p0ImageToVideoRequestSchema =
         "With a last frame, at most eight intermediate frames fit the ten-image limit.",
     }
   );
+
+export const WaveSpeedKwaivgiKlingV4p0FlashReferenceToVideoRequestSchema =
+  WaveSpeedKwaivgiKlingV4p0FlashTextToVideoRequestSchema.extend({
+    prompt: z
+      .string()
+      .describe(
+        "Describe the video. Refer to images as @Image1, @Image2 and clips as @Video1, @Video2 in array order."
+      ),
+    images: z
+      .array(z.string().min(1))
+      .max(10)
+      .optional()
+      .describe("Up to ten reference image URLs."),
+    videos: z
+      .array(z.string().min(1))
+      .max(5)
+      .optional()
+      .describe(
+        "Up to five reference video URLs for motion, camera and pacing. WaveSpeed uses up to 20 seconds of combined footage."
+      ),
+    keep_original_sound: z
+      .boolean()
+      .optional()
+      .describe(
+        "Keep audio from the reference video. Requires a video when enabled. WaveSpeed default: false."
+      ),
+    aspect_ratio: z
+      .enum(["auto", "16:9", "9:16", "1:1", "21:9"])
+      .optional()
+      .describe(
+        "Output aspect ratio. Auto follows the reference media. WaveSpeed default: auto."
+      ),
+  }).refine(
+    ({ keep_original_sound, videos }) =>
+      !keep_original_sound || Boolean(videos?.length),
+    {
+      path: ["keep_original_sound"],
+      message: "Keeping the original sound requires a reference video.",
+    }
+  );

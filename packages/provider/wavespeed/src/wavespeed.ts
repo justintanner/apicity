@@ -39,6 +39,7 @@ import type {
   WaveSpeedKwaivgiKlingV4p0ImageToVideoRequest,
   WaveSpeedKwaivgiKlingV4p0TextToVideoRequest,
   WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequest,
+  WaveSpeedKwaivgiKlingV4p0FlashReferenceToVideoRequest,
   WaveSpeedKwaivgiKlingV4p0FlashTextToVideoRequest,
   WaveSpeedKwaivgiKlingVideoO3ProVideoEditRequest,
   WaveSpeedMicrosoftMaiImage2p7EditRequest,
@@ -111,6 +112,7 @@ import {
   WaveSpeedKwaivgiKlingV4p0ImageToVideoRequestSchema,
   WaveSpeedKwaivgiKlingV4p0TextToVideoRequestSchema,
   WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema,
+  WaveSpeedKwaivgiKlingV4p0FlashReferenceToVideoRequestSchema,
   WaveSpeedKwaivgiKlingV4p0FlashTextToVideoRequestSchema,
   WaveSpeedKwaivgiKlingVideoO3ProVideoEditRequestSchema,
   WaveSpeedMicrosoftMaiImage2p7EditRequestSchema,
@@ -1087,6 +1089,26 @@ export function createWaveSpeed(
               },
               {
                 schema: WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema,
+              }
+            ),
+            // sig-ok: version dots become "p" (fal dot rule)
+            // POST https://api.wavespeed.ai/api/v3/kwaivgi/kling-v4.0-flash/reference-to-video
+            // Docs: https://wavespeed.ai/models/kwaivgi/kling-v4.0-flash/reference-to-video
+            referenceToVideo: Object.assign(
+              async (
+                body: WaveSpeedKwaivgiKlingV4p0FlashReferenceToVideoRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/kwaivgi/kling-v4.0-flash/reference-to-video",
+                  body,
+                  signal
+                );
+              },
+              {
+                schema:
+                  WaveSpeedKwaivgiKlingV4p0FlashReferenceToVideoRequestSchema,
               }
             ),
             // sig-ok: version dots become "p" (fal dot rule)

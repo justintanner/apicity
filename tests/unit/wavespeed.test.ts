@@ -4498,3 +4498,78 @@ describe("WaveSpeed Kling 4.0 text-to-video", () => {
     }
   });
 });
+
+describe("WaveSpeed Kling 4.0 Flash reference-to-video", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.kwaivgi
+    .klingV4p0Flash.referenceToVideo.schema;
+  const prompt = "Follow the reference.";
+  const catalog = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/kwaivgi-kling-v4.0-flash-reference-to-video-2026-11-30.json",
+      "utf8"
+    )
+  ).request_schema as {
+    required: string[];
+    properties: {
+      duration: { enum: number[]; default: number };
+      aspect_ratio: { enum: string[]; default: string };
+      keep_original_sound: { default: boolean };
+      images: { maxItems: number };
+      videos: { maxItems: number };
+    };
+  };
+
+  it("matches the published fields, reference limits, durations and defaults", () => {
+    expect(Object.keys(schema.shape).sort()).toEqual(
+      Object.keys(catalog.properties).sort()
+    );
+    expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
+    expect(schema.parse({ prompt })).toEqual({ prompt });
+    expect(schema.shape.aspect_ratio.unwrap().options).toEqual(
+      catalog.properties.aspect_ratio.enum
+    );
+    for (const key of [
+      "aspect_ratio",
+      "duration",
+      "keep_original_sound",
+    ] as const) {
+      expect(schema.shape[key].description).toContain(
+        `WaveSpeed default: ${catalog.properties[key].default}`
+      );
+    }
+    for (const duration of catalog.properties.duration.enum) {
+      expect(schema.safeParse({ prompt, duration }).success).toBe(true);
+    }
+    for (const key of ["images", "videos"] as const) {
+      const media = Array.from(
+        { length: catalog.properties[key].maxItems },
+        () => "https://example.com/ref"
+      );
+      expect(schema.safeParse({ prompt, [key]: media }).success).toBe(true);
+      expect(
+        schema.safeParse({ prompt, [key]: [...media, media[0]] }).success
+      ).toBe(false);
+    }
+  });
+
+  it("requires a video to keep its sound", () => {
+    expect(
+      schema.safeParse({
+        prompt,
+        images: ["cat.jpg"],
+        keep_original_sound: true,
+      }).success
+    ).toBe(false);
+    expect(
+      schema.safeParse({ prompt, videos: [], keep_original_sound: true })
+        .success
+    ).toBe(false);
+    expect(
+      schema.safeParse({
+        prompt,
+        videos: ["clip.mp4"],
+        keep_original_sound: true,
+      }).success
+    ).toBe(true);
+  });
+});

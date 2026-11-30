@@ -1243,6 +1243,22 @@ export const wavespeed: Record<string, ModelPricing> = {
       asOf: "2026-11-30",
     },
   },
+  "kwaivgi/kling-v4.0-flash/reference-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: requestedSeconds(5),
+    select: [
+      {
+        name: "references",
+        pick: (p) => (hasItems(p, "videos") ? "with-video" : "no-video"),
+      },
+    ],
+    rates: { "no-video": 0.094, "with-video": 0.126 },
+    source: {
+      url: "https://wavespeed.ai/models/kwaivgi/kling-v4.0-flash/reference-to-video",
+      asOf: "2026-11-30",
+    },
+  },
   "kwaivgi/kling-v4.0-flash/text-to-video": {
     kind: "perUnit",
     unit: "seconds",

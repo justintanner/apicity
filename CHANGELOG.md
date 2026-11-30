@@ -49,6 +49,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- WaveSpeed now generates Kling 4.0 Flash video from image and video references. Image references cost $0.094 per output second and adding one or more videos raises the rate to $0.126 (ac-7nze4a).
+
 - WaveSpeed now generates Kling 4.0 video from text at 720p, 1080p or 4K, with optional HDR at 1080p and 4K (ac-jv17sl).
 
 - WaveSpeed now generates 720p video with audio from a text prompt using Kling 4.0 Flash at $0.094 per output second (ac-71p2eg).

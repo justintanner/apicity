@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `@apicity/cost` prices Nunchux HappyHorse generation (`happyhorse-1.1-t2v`, `-i2v`, `-r2v` at $0.07/$0.14/$0.18 per second for 480P/720P/1080P, and `happyhorse-1.0-t2v`, `-i2v`, `-r2v` at $0.14/$0.24 for 720P/1080P), which estimated $0 before. Both price feeds list these rates (re-read 2026-11-30). A request without a resolution or duration prices 1080P for 5 s. A duration outside 3 to 15 whole seconds fails closed, and so does 480P on 1.0. First frames and reference images are not billed as input (ac-kyvbsd).
+
 - `@apicity/cost` prices MachGen `Gemini-Omni-1.2-Flash` UPSCALE at its pricebook list rates: $0.034752/s at 720p and 1080p and $0.139008/s at 2160p. An upscale bills its source's seconds once, because MachGen's docs say "Standalone upscaling charges only for output". Pass the source's length as `costHints.inputDurationSeconds`. Generation keeps its list rates (re-read 2026-11-30). The 50% promotion on every Gemini Omni row ends at its `discount_ends_at`, 2026-11-30T16:00Z, so the table does not install it (ac-a8252m).
 
 - `@apicity/alibaba` accepts `wan2.7-i2v` `parameters.duration` up to 15 s, the [2, 15] range the image-to-video API reference documents (was 10). It lists the dated snapshot `wan2.7-i2v-2026-04-25` under the same rules. `wan2.7-videoedit` keeps its 10 s ceiling. `@apicity/cost` prices the snapshot at the International $0.10/s (720P) and $0.15/s (1080P) list rates and re-dates the `wan2.7-i2v` row to 2026-11-30 (ac-nkx61t).

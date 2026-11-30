@@ -47,7 +47,7 @@ export const NunchuxAlibabaVideoSynthesisRequestSchema = z.object({
       )
       .optional()
       .describe(
-        "Omit for text-to-video. A first frame and a reference set cannot be combined. Wan 3.0 and Prime accept up to 10 reference images, reference_video clips with up to 15 billable input seconds (30 seconds maximum including output), and up to 5 reference audio items totaling 15 seconds. Wan 2.7 accepts up to 5 reference images or reference clips. Wan 2.7 Video Edit takes a 2–10 second source clip."
+        "Omit for text-to-video. A first frame and a reference set cannot be combined. Wan 3.0 and Prime accept up to 10 reference images, reference_video clips with up to 15 billable input seconds (30 seconds maximum including output), and up to 5 reference audio items totaling 15 seconds. Wan 2.7 accepts up to 5 reference images or reference clips. Wan 2.7 Video Edit takes a 2–10 second source clip. HappyHorse takes one first_frame or 1 to 9 reference images, and no clip or audio."
       ),
   }),
   parameters: z
@@ -67,7 +67,12 @@ export const NunchuxAlibabaVideoSynthesisRequestSchema = z.object({
         .describe(
           "Output seconds, default 5. Wan 3.0 accepts 2–30, Wan 2.7 accepts 2–15 (2–10 for edits), and HappyHorse accepts 3–15."
         ),
-      watermark: z.boolean().optional().describe("Defaults to false."),
+      watermark: z
+        .boolean()
+        .optional()
+        .describe(
+          "Defaults to false on Wan. HappyHorse defaults to true and marks the lower-right corner unless this is false."
+        ),
     })
     .optional(),
 });

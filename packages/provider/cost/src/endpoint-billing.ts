@@ -5003,7 +5003,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       unit: "seconds",
       source: {
         url: "https://wavespeed.ai/models/alibaba/wan-3.0/image-to-video",
-        asOf: "2026-11-04",
+        asOf: "2026-11-30",
       },
     },
     ["POST api.v3.alibaba.wan3p0.imageToVideo"]
@@ -5015,7 +5015,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       unit: "seconds",
       source: {
         url: "https://wavespeed.ai/models/alibaba/wan-3.0/reference-to-video",
-        asOf: "2026-11-04",
+        asOf: "2026-11-30",
       },
     },
     ["POST api.v3.alibaba.wan3p0.referenceToVideo"]
@@ -5027,7 +5027,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       unit: "seconds",
       source: {
         url: "https://wavespeed.ai/models/alibaba/wan-3.0/text-to-video",
-        asOf: "2026-11-04",
+        asOf: "2026-11-30",
       },
     },
     ["POST api.v3.alibaba.wan3p0.textToVideo"]
@@ -5039,7 +5039,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       unit: "seconds",
       source: {
         url: "https://wavespeed.ai/models/alibaba/wan-3.0/video-edit",
-        asOf: "2026-11-04",
+        asOf: "2026-11-30",
       },
     },
     ["POST api.v3.alibaba.wan3p0.videoEdit"]

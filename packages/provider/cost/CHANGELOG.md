@@ -27,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Re-read WaveSpeed Wan 3.0 on 2026-11-30. `alibaba/wan-3.0/text-to-video`, `image-to-video` and `reference-to-video` now have `discount_rate` 90 (was 95 on 2026-11-02), and `alibaba/wan-3.0/video-edit` has 90 (was 100). `base_price` and the list cells are unchanged: 40 free quotes across resolutions, durations, omitted defaults and reference or input video match the estimates. The pages publish no end date, so the rows stay on the list price rather than the 90% payable amount (ac-m7ityt).
+
 - Re-read WaveSpeed Seedance 2.5 on 2026-11-30. List cells are unchanged, and `output_format` is not a price input. `bytedance/seedance-2.5/reference-to-video` now has `discount_rate` 90 (was 100 on 2026-11-02) with no published end date, so the row stays on the list price rather than the 90% payable amount (ac-xiypdk).
 
 - `wavespeed-ai/minimax-h3/video-edit` is re-verified as of 2026-11-30, with rates unchanged. The model page now lists the price inputs without the formula, and `enable_prompt_expansion` is not one of them. Free quotes with it true, false and omitted all return the 0.30 USD list price this table estimates (ac-dh17go).

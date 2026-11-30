@@ -1535,6 +1535,19 @@ export const FRONTIER = {
       },
       {
         rank: 3,
+        model: "MAGI-2",
+        creator: "Sand.ai",
+        elo: 1163,
+        endpoints: [
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.sandAi.magi2.referenceToVideo",
+            pricingKey: "sand-ai/magi-2/reference-to-video",
+          },
+        ],
+      },
+      {
+        rank: 4,
         model: "Dreamina Seedance 2.5",
         creator: "ByteDance Seed",
         elo: 1158,
@@ -1572,7 +1585,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 4,
+        rank: 5,
         model: "Hyperflow H3",
         creator: "Video Rebirth",
         elo: 1156,
@@ -1587,7 +1600,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 5,
+        rank: 6,
         model: "Gemini Omni Flash 1.2",
         creator: "Google",
         elo: 1152,
@@ -1625,7 +1638,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 6,
+        rank: 7,
         model: "HeyGen Video 1",
         creator: "HeyGen",
         elo: 1150,
@@ -1643,7 +1656,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 7,
+        rank: 8,
         model: "MiniMax H3 Max",
         creator: "Fal",
         elo: 1145,
@@ -1661,7 +1674,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 8,
+        rank: 9,
         model: "Dreamina Seedance 2.0",
         creator: "ByteDance Seed",
         elo: 1140,
@@ -1694,7 +1707,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 9,
+        rank: 10,
         model: "Kling 4.0",
         creator: "KlingAI",
         elo: 1139,
@@ -1713,34 +1726,6 @@ export const FRONTIER = {
             provider: "kie",
             dotPath: "api.v1.jobs.createTask",
             modelId: "kling-4.0/flash-reference-to-video",
-          },
-        ],
-      },
-      {
-        rank: 10,
-        model: "Dreamina Seedance 2.5 Flash (720p)",
-        creator: "ByteDance Seed",
-        elo: 1135,
-        endpoints: [
-          {
-            provider: "fal",
-            dotPath: "bytedance.seedance2p5.flash.referenceToVideo",
-            pricingKey: "bytedance/seedance-2.5/flash/reference-to-video",
-          },
-          {
-            provider: "kie",
-            dotPath: "api.v1.jobs.createTask",
-            modelId: "bytedance/seedance-2-5-flash",
-          },
-          {
-            provider: "wavespeed",
-            dotPath: "api.v3.bytedance.seedance2p5Flash.referenceToVideo",
-            pricingKey: "bytedance/seedance-2.5-flash/reference-to-video",
-          },
-          {
-            provider: "machgen",
-            dotPath: "api.v0.generate",
-            modelId: "Seedance-2.5-Flash",
           },
         ],
       },

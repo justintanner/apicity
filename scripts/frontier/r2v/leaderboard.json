@@ -19,51 +19,51 @@
     },
     {
       "rank": 3,
+      "model": "MAGI-2",
+      "creator": "Sand.ai",
+      "elo": 1163
+    },
+    {
+      "rank": 4,
       "model": "Dreamina Seedance 2.5",
       "creator": "ByteDance Seed",
       "elo": 1158
     },
     {
-      "rank": 4,
+      "rank": 5,
       "model": "Hyperflow H3",
       "creator": "Video Rebirth",
       "elo": 1156
     },
     {
-      "rank": 5,
+      "rank": 6,
       "model": "Gemini Omni Flash 1.2",
       "creator": "Google",
       "elo": 1152
     },
     {
-      "rank": 6,
+      "rank": 7,
       "model": "HeyGen Video 1",
       "creator": "HeyGen",
       "elo": 1150
     },
     {
-      "rank": 7,
+      "rank": 8,
       "model": "MiniMax H3 Max",
       "creator": "Fal",
       "elo": 1145
     },
     {
-      "rank": 8,
+      "rank": 9,
       "model": "Dreamina Seedance 2.0",
       "creator": "ByteDance Seed",
       "elo": 1140
     },
     {
-      "rank": 9,
+      "rank": 10,
       "model": "Kling 4.0",
       "creator": "KlingAI",
       "elo": 1139
-    },
-    {
-      "rank": 10,
-      "model": "Dreamina Seedance 2.5 Flash (720p)",
-      "creator": "ByteDance Seed",
-      "elo": 1135
     }
   ]
 }

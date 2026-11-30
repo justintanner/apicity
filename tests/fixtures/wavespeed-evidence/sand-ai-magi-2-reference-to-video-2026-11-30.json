@@ -1,0 +1,130 @@
+{
+  "asOf": "2026-11-30",
+  "model": "sand-ai/magi-2/reference-to-video",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/sand-ai/magi-2/reference-to-video",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "aspect_ratio": {
+        "default": "16:9",
+        "description": "The aspect ratio of the generated video.",
+        "enum": ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "audios": {
+        "description": "Reference audios, up to 5, 2-30 seconds each and 30 seconds together; longer clips are trimmed.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 5,
+        "type": "array",
+        "x-accept": "audio/*",
+        "x-ui-component": "uploaders"
+      },
+      "duration": {
+        "default": 5,
+        "description": "Requested video duration in whole seconds, from 4 to 30. Default: 5. Pricing follows this selected duration.",
+        "enum": [
+          4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+          23, 24, 25, 26, 27, 28, 29, 30
+        ],
+        "type": "integer",
+        "x-ui-component": "select"
+      },
+      "generate_audio": {
+        "default": true,
+        "description": "Generate audio alongside the video. Default: true. Turning this off does not change the price.",
+        "type": "boolean"
+      },
+      "images": {
+        "description": "Reference images, up to 10.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 10,
+        "type": "array",
+        "x-accept": "image/*",
+        "x-ui-component": "uploaders"
+      },
+      "prompt": {
+        "description": "Describe the video and what each reference is for.",
+        "maxLength": 15000,
+        "type": "string",
+        "x-ui-component": "textarea"
+      },
+      "videos": {
+        "description": "Reference videos, up to 5, 2-30 seconds each and 30 seconds together; longer clips are trimmed.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 5,
+        "type": "array",
+        "x-accept": "video/*",
+        "x-ui-component": "uploaders"
+      }
+    },
+    "required": ["prompt"],
+    "type": "object",
+    "x-order-properties": [
+      "prompt",
+      "images",
+      "videos",
+      "audios",
+      "aspect_ratio",
+      "duration",
+      "generate_audio"
+    ]
+  },
+  "base_price": 0.08,
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "quotes": [
+    {
+      "inputs": {
+        "prompt": "Show the cat from the reference image slowly blinking.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 4,
+        "generate_audio": false
+      },
+      "model_id": "sand-ai/magi-2/reference-to-video",
+      "price": 0.32,
+      "discounted_price": 0.32,
+      "discount_rate": 100,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "Show the cat from the reference image slowly blinking."
+      },
+      "model_id": "sand-ai/magi-2/reference-to-video",
+      "price": 0.4,
+      "discounted_price": 0.4,
+      "discount_rate": 100,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "Show the cat from the reference image slowly blinking.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+        ],
+        "audios": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/tone.mp3"
+        ],
+        "duration": 30,
+        "aspect_ratio": "21:9",
+        "generate_audio": true
+      },
+      "model_id": "sand-ai/magi-2/reference-to-video",
+      "price": 2.4,
+      "discounted_price": 2.4,
+      "discount_rate": 100,
+      "currency": "USD"
+    }
+  ]
+}

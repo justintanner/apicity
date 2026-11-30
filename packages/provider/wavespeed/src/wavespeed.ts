@@ -59,6 +59,7 @@ import type {
   WaveSpeedRunwaymlAleph2Request,
   WaveSpeedSandAiMagi2ImageToVideoRequest,
   WaveSpeedSandAiMagi2TextToVideoRequest,
+  WaveSpeedSandAiMagi2ReferenceToVideoRequest,
   WaveSpeedSkyworkAiSkyreelsV4TextToVideoRequest,
   WaveSpeedSkyworkAiSkyreelsV4ImageToVideoRequest,
   WaveSpeedSkyworkAiSkyreelsV4ReferenceToVideoRequest,
@@ -123,6 +124,7 @@ import {
   WaveSpeedRunwaymlAleph2RequestSchema,
   WaveSpeedSandAiMagi2ImageToVideoRequestSchema,
   WaveSpeedSandAiMagi2TextToVideoRequestSchema,
+  WaveSpeedSandAiMagi2ReferenceToVideoRequestSchema,
   WaveSpeedSkyworkAiSkyreelsV4TextToVideoRequestSchema,
   WaveSpeedSkyworkAiSkyreelsV4ImageToVideoRequestSchema,
   WaveSpeedSkyworkAiSkyreelsV4ReferenceToVideoRequestSchema,
@@ -1308,6 +1310,24 @@ export function createWaveSpeed(
               },
               {
                 schema: WaveSpeedSandAiMagi2TextToVideoRequestSchema,
+              }
+            ),
+            // POST https://api.wavespeed.ai/api/v3/sand-ai/magi-2/reference-to-video
+            // Docs: https://wavespeed.ai/models/sand-ai/magi-2/reference-to-video
+            referenceToVideo: Object.assign(
+              async (
+                body: WaveSpeedSandAiMagi2ReferenceToVideoRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/sand-ai/magi-2/reference-to-video",
+                  body,
+                  signal
+                );
+              },
+              {
+                schema: WaveSpeedSandAiMagi2ReferenceToVideoRequestSchema,
               }
             ),
           },

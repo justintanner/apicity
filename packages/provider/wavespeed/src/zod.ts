@@ -2354,3 +2354,32 @@ export const WaveSpeedSandAiMagi2TextToVideoRequestSchema = z.object({
   generate_audio:
     WaveSpeedSandAiMagi2ImageToVideoRequestSchema.shape.generate_audio,
 });
+
+export const WaveSpeedSandAiMagi2ReferenceToVideoRequestSchema = z.object({
+  prompt: WaveSpeedSandAiMagi2TextToVideoRequestSchema.shape.prompt.describe(
+    "Describe the video and the role of each reference, up to 15,000 characters."
+  ),
+  images: z
+    .array(z.string())
+    .max(10)
+    .optional()
+    .describe("Up to 10 reference image URLs."),
+  videos: z
+    .array(z.string())
+    .max(5)
+    .optional()
+    .describe(
+      "Up to 5 reference video URLs, 2–30 seconds each and 30 seconds total. WaveSpeed trims longer clips."
+    ),
+  audios: z
+    .array(z.string())
+    .max(5)
+    .optional()
+    .describe(
+      "Up to 5 reference audio URLs, 2–30 seconds each and 30 seconds total. WaveSpeed trims longer clips."
+    ),
+  aspect_ratio: WaveSpeedSandAiMagi2TextToVideoRequestSchema.shape.aspect_ratio,
+  duration: WaveSpeedSandAiMagi2TextToVideoRequestSchema.shape.duration,
+  generate_audio:
+    WaveSpeedSandAiMagi2TextToVideoRequestSchema.shape.generate_audio,
+});

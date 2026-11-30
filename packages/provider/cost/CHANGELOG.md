@@ -41,6 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed MAGI-2 reference-to-video at $0.08 per output second. Reference media add no surcharge (ac-xqstzz).
+
 - Price WaveSpeed MAGI-2 text-to-video at $0.08 per output second, including audio. The five-second default costs $0.40 (ac-xc9wz9).
 
 - Price WaveSpeed MAGI-2 image-to-video at $0.08 per requested output second, or $0.40 for the five-second default (ac-o36su6).

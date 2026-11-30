@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.sandAi.magi2.referenceToVideo` for MAGI-2. A prompt can include up to ten reference images, five videos and five audio clips (ac-xqstzz).
+
 - Add `api.v3.sandAi.magi2.textToVideo` to generate 4–30 seconds of video from a prompt, with optional audio and six aspect ratios (ac-xc9wz9).
 
 - Add `api.v3.sandAi.magi2.imageToVideo` for MAGI-2. Animate a starting image with a prompt, an optional final frame and optional audio (ac-o36su6).

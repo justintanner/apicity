@@ -302,25 +302,25 @@ describe("apicity frontier", () => {
     });
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 10,
-        model: "Dreamina Seedance 2.5 Flash (720p)",
-        provider: "fal",
-        dotPath: "bytedance.seedance2p5.flash.referenceToVideo",
-      })
-    );
-    expect(envelope.data).toContainEqual(
-      expect.objectContaining({
-        rank: 10,
-        model: "Dreamina Seedance 2.5 Flash (720p)",
+        rank: 3,
+        model: "MAGI-2",
         provider: "wavespeed",
-        dotPath: "api.v3.bytedance.seedance2p5Flash.referenceToVideo",
+        dotPath: "api.v3.sandAi.magi2.referenceToVideo",
+        price: expect.objectContaining({
+          unit: "seconds",
+          min: 0.08,
+          max: 0.08,
+        }),
       })
     );
-    // Kling 4.0 (i2v 1139) entered at #9 on 2026-11-30 and pushed SkyReels V4
-    // (1123) below the derived top 10.
+    expect(
+      envelope.data.some(
+        (row) => row.model === "Dreamina Seedance 2.5 Flash (720p)"
+      )
+    ).toBe(false);
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 9,
+        rank: 10,
         model: "Kling 4.0",
         provider: "fal",
         dotPath: "kling.v4.referenceToVideo",
@@ -328,7 +328,7 @@ describe("apicity frontier", () => {
     );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 9,
+        rank: 10,
         model: "Kling 4.0",
         provider: "kie",
         modelId: "kling-4.0/flash-reference-to-video",
@@ -406,7 +406,7 @@ describe("apicity frontier", () => {
       }
       counts[type] = envelope.data.length;
     }
-    expect(counts).toEqual({ t2i: 6, i2i: 6, t2v: 5, i2v: 4, v2v: 4, r2v: 7 });
+    expect(counts).toEqual({ t2i: 6, i2i: 6, t2v: 5, i2v: 4, v2v: 4, r2v: 6 });
   });
 
   it("rejects an unknown type and names the six codes", async () => {

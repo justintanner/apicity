@@ -30,7 +30,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
         asOf: "2026-11-30",
       },
     },
-    ["POST kling.v4.flash.imageToVideo"]
+    ["POST kling.v4.flash.imageToVideo", "POST kling.v4.flash.textToVideo"]
   ),
   ...rows(
     "fal",

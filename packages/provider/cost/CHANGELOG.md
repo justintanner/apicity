@@ -41,6 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price fal `kling/v4/flash/text-to-video` at $0.094 per output second at 720p. (ac-vgbwfr)
 - Price fal `kling/v4/flash/image-to-video` at $0.094 per output second at 720p ($0.47 for the default five seconds). (ac-zn0lpe)
 - Price WaveSpeed MAGI-2 reference-to-video at $0.08 per output second. Reference media add no surcharge (ac-xqstzz).
 

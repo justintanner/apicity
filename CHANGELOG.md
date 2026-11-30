@@ -49,6 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `@apicity/fal` adds Kling 4.0 Flash text-to-video with six aspect ratios. `@apicity/cost` prices its 720p output at $0.094 per second. (ac-vgbwfr)
 - `@apicity/fal` adds Kling 4.0 Flash image-to-video at 720p for 3–20 seconds. `@apicity/cost` prices it at $0.094 per output second. (ac-zn0lpe)
 - WaveSpeed now supports MAGI-2 reference-to-video with optional image, video and audio inputs at $0.08 per output second. MAGI-2 enters the derived reference-to-video board at rank 3 (ac-xqstzz).
 

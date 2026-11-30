@@ -307,6 +307,311 @@ describe("MachGen pricing", () => {
       );
     }
   });
+  it("prices Gemini Omni Flash 1.2 reference images, reference video, edits and extends", () => {
+    const video = "https://example.com/clip.mp4";
+    const image = "https://example.com/cat.jpg";
+    const quote = (payload: Record<string, unknown>, costHints?: CostHints) =>
+      computeEstimate({
+        provider: "machgen",
+        payload: {
+          model: "Gemini-Omni-1.2-Flash",
+          prompt: "A red paper boat drifts across a calm pond.",
+          ...payload,
+        },
+        costHints,
+      });
+    const micros = (payload: Record<string, unknown>, costHints?: CostHints) =>
+      Math.round(quote(payload, costHints).usd * 1e6);
+    const r2vPayload = (
+      height: number,
+      seconds: number,
+      extra: Record<string, unknown>
+    ) => ({
+      task_type: "R2V",
+      video_config: { height, duration_secs: seconds },
+      reference_video_operation: "reference",
+      ...extra,
+    });
+    const r2v = (
+      height: number,
+      seconds: number,
+      extra: Record<string, unknown>,
+      costHints?: CostHints
+    ) =>
+      quote(
+        {
+          task_type: "R2V",
+          video_config: {
+            height,
+            duration_secs: seconds,
+            aspect_ratio: "16:9",
+          },
+          ...extra,
+        },
+        costHints
+      );
+    // 5 s at 720p is 347520. One reference image is +1680 at every height,
+    // independent of duration. Two images are linear. The charsheet receipt
+    // is this 349200 figure.
+    expect(
+      micros({
+        task_type: "T2V",
+        video_config: { height: 720, duration_secs: 5 },
+      })
+    ).toBe(347520);
+    expect(
+      micros({
+        task_type: "I2V",
+        src_image_urls: [image],
+        video_config: { height: 720, duration_secs: 5 },
+      })
+    ).toBe(349200);
+    expect(
+      micros({
+        task_type: "I2V",
+        src_image_urls: [image, image],
+        video_config: { height: 720, duration_secs: 5 },
+      })
+    ).toBe(350880);
+    expect(micros(r2vPayload(720, 3, { src_image_urls: [image] }))).toBe(
+      210192
+    );
+    expect(micros(r2vPayload(360, 5, { src_image_urls: [image] }))).toBe(
+      117540
+    );
+    // Reference video is 8688 micros/s at every height, not one eighth of
+    // that height's rate, and it stacks on the image. Twelve seconds is not
+    // capped at ten: a reference clip is at most 3 s, and several add up.
+    expect(
+      micros(r2vPayload(720, 5, { src_video_urls: [video] }), {
+        inputDurationSeconds: 3,
+      })
+    ).toBe(373584);
+    expect(
+      micros(r2vPayload(360, 5, { src_video_urls: [video] }), {
+        inputDurationSeconds: 3,
+      })
+    ).toBe(141924);
+    expect(
+      micros(r2vPayload(720, 5, { src_video_urls: [video, video] }), {
+        inputDurationSeconds: 6,
+      })
+    ).toBe(399648);
+    expect(
+      micros(
+        r2vPayload(720, 5, {
+          src_video_urls: [video],
+          src_image_urls: [image],
+        }),
+        { inputDurationSeconds: 3 }
+      )
+    ).toBe(375264);
+    expect(
+      micros(r2vPayload(720, 5, { src_video_urls: [video] }), {
+        inputDurationSeconds: 12,
+      })
+    ).toBe(451776);
+    const missingVideo = r2v(720, 5, {
+      src_video_urls: [video],
+      reference_video_operation: "reference",
+    });
+    expect(missingVideo.usd).toBe(0);
+    expect(missingVideo.warnings.join(" ")).toContain("$0.008688");
+    expect(missingVideo.warnings.join(" ")).toContain("inputDurationSeconds");
+    expect(missingVideo.warnings.join(" ")).not.toContain("input plus output");
+    // An edit ignores duration_secs and bills the source length at the
+    // requested height, plus 8688/s on that same length. No ten-second cap.
+    expect(
+      micros(
+        r2vPayload(720, 5, {
+          src_video_urls: [video],
+          reference_video_operation: "edit",
+        }),
+        { inputDurationSeconds: 4 }
+      )
+    ).toBe(312768);
+    expect(
+      micros(
+        r2vPayload(360, 5, {
+          src_video_urls: [video],
+          reference_video_operation: "edit",
+        }),
+        { durationSeconds: 4 }
+      )
+    ).toBe(127440);
+    // A declared 13.346667 s. The free quote of the 640x360 sample was
+    // 521802 promo micros (1043604 list): MachGen measured the file, and
+    // 13.346667 rounds one micro lower. The pin is the full length, not
+    // the ten-second extend cap (that would be 781920).
+    expect(
+      micros(
+        r2vPayload(720, 5, {
+          src_video_urls: [video],
+          reference_video_operation: "edit",
+        }),
+        { inputDurationSeconds: 13.346667 }
+      )
+    ).toBe(1043603);
+    const missingEdit = r2v(720, 5, {
+      src_video_urls: [video],
+      reference_video_operation: "edit",
+    });
+    expect(missingEdit.usd).toBe(0);
+    expect(missingEdit.warnings.join(" ")).toContain("durationSeconds");
+    expect(missingEdit.warnings.join(" ")).not.toContain(
+      "MachGen renders an edit at its source's length"
+    );
+    // Two reference videos and only inputDurationSeconds still fail closed:
+    // the rendered length is not the request's duration_secs.
+    expect(
+      r2v(
+        720,
+        5,
+        { src_video_urls: [video, video], reference_video_operation: "edit" },
+        { inputDurationSeconds: 4 }
+      ).usd
+    ).toBe(0);
+    // Extend: request height is ignored. 4 s of a 720p source plus 5 new
+    // seconds is 382272 even when video_config.height is 360. Input past
+    // ten seconds bills ten. 848x480 snaps up to 720; 640x360 stays 360;
+    // 720x960 uses the short side (720, not the vertical 960); 1000 snaps
+    // up to 1080. Pixels beat a conflicting inputResolution.
+    const extend = (
+      height: number,
+      hints: CostHints,
+      extra: Record<string, unknown> = {}
+    ) =>
+      r2v(
+        height,
+        5,
+        {
+          src_video_urls: [video],
+          reference_video_operation: "extend",
+          ...extra,
+        },
+        hints
+      );
+    expect(
+      micros(
+        {
+          task_type: "R2V",
+          src_video_urls: [video],
+          reference_video_operation: "extend",
+          video_config: { height: 360, duration_secs: 5 },
+        },
+        { inputDurationSeconds: 4, inputResolution: "720p" }
+      )
+    ).toBe(382272);
+    expect(
+      Math.round(
+        extend(2160, { inputDurationSeconds: 4, inputResolution: "720" }).usd *
+          1e6
+      )
+    ).toBe(382272);
+    expect(
+      Math.round(
+        extend(720, {
+          inputDurationSeconds: 13.346667,
+          inputResolution: "360p",
+        }).usd * 1e6
+      )
+    ).toBe(202740);
+    expect(
+      Math.round(
+        extend(720, { inputDurationSeconds: 8.041667, inputResolution: "720p" })
+          .usd * 1e6
+      )
+    ).toBe(417386);
+    expect(
+      Math.round(
+        extend(360, {
+          inputDurationSeconds: 4,
+          inputWidth: 848,
+          inputHeight: 480,
+        }).usd * 1e6
+      )
+    ).toBe(382272);
+    expect(
+      Math.round(
+        extend(2160, {
+          inputDurationSeconds: 4,
+          inputWidth: 640,
+          inputHeight: 360,
+          inputResolution: "2160p",
+        }).usd * 1e6
+      )
+    ).toBe(150612);
+    expect(
+      Math.round(
+        extend(360, {
+          inputDurationSeconds: 4,
+          inputWidth: 720,
+          inputHeight: 960,
+        }).usd * 1e6
+      )
+    ).toBe(382272);
+    expect(
+      Math.round(
+        extend(360, {
+          inputDurationSeconds: 4,
+          inputWidth: 1000,
+          inputHeight: 1000,
+        }).usd * 1e6
+      )
+    ).toBe(556032);
+    expect(
+      Math.round(
+        extend(
+          720,
+          { inputDurationSeconds: 4, inputResolution: "720p" },
+          { src_image_urls: [image] }
+        ).usd * 1e6
+      )
+    ).toBe(383952);
+    const noTier = extend(720, { inputDurationSeconds: 4 });
+    expect(noTier.usd).toBe(0);
+    expect(noTier.warnings.join(" ")).toContain("inputResolution");
+    expect(noTier.warnings.join(" ")).not.toContain(
+      "missing required selector"
+    );
+    const tooTall = extend(720, {
+      inputDurationSeconds: 4,
+      inputWidth: 3000,
+      inputHeight: 4000,
+      inputResolution: "720p",
+    });
+    expect(tooTall.usd).toBe(0);
+    expect(tooTall.warnings.join(" ")).toContain("short side");
+    const noSource = quote(
+      {
+        task_type: "R2V",
+        reference_video_operation: "extend",
+        video_config: { height: 720, duration_secs: 5 },
+      },
+      { inputDurationSeconds: 4, inputResolution: "720p" }
+    );
+    expect(noSource.usd).toBe(0);
+    expect(noSource.warnings.join(" ")).toContain("src_video_urls");
+    // audio does not change the rate, and an upscale stays output-only.
+    expect(
+      micros({
+        task_type: "T2V",
+        video_config: { height: 720, duration_secs: 5, audio: true },
+      })
+    ).toBe(347520);
+    const upscale = quote(
+      {
+        task_type: "UPSCALE",
+        src_task_ids: ["source"],
+        src_image_urls: [image],
+        video_config: { height: 1080, duration_secs: 3 },
+      },
+      { inputDurationSeconds: 3 }
+    );
+    expect(upscale.usd).toBeCloseTo(0.104256, 8);
+    expect(upscale.warnings).toEqual([]);
+    expect(upscale.breakdown).not.toHaveProperty("extraUsd");
+  });
   it("prices Seedance 2.5 at 2160p from the 2026-11-25 pricebook", () => {
     const pin = JSON.parse(
       readFileSync(

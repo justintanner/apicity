@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Price MachGen `Gemini-Omni-1.2-Flash` reference images at $0.001680 each and reference-video seconds at $0.008688, at every height. An edit bills the source's length at the requested height plus that video rate. An extend bills at most ten seconds of the source at that rate and the newly requested seconds at the source frame's short side snapped up to 360, 720, 1080 or 2160 (`video_config.height` is ignored; pass `costHints.inputResolution` or `costHints.inputWidth` and `costHints.inputHeight`). The 50% promotion is not installed. A recorded 720p 5 s reference-to-video with one image matches $0.349200 (ac-3vbvbv).
+
 - Price Nunchux Wan 3.0 Prime (`wan3.0-video-prime`) at $0.068/$0.14/$0.28 per second for 480P/720P/1080P, which estimated $0 before. Both price feeds list these rates (re-read 2026-11-30). The five-second 1080P default costs $1.40. Reference video adds its length, capped at 15 seconds, at the output rate, and input plus output past 30 seconds fails closed (ac-uckbq4).
 
 - Price Nunchux Wan 2.7 text-, image- and reference-to-video at $0.10/s for 720P and $0.15/s for 1080P. The five-second default costs $0.75. Reference video adds up to five input seconds at the output rate (ac-mhe4t0).

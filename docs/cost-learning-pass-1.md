@@ -300,13 +300,19 @@ so they carry that date. Calls captured before it now count in `capturedBeforeRa
 `ac-ssmj0i` recorded one MachGen `Gemini-Omni-1.2-Flash` 360p text-to-video
 on 2026-11-19. The public pricebook and the account pricebook that day both
 bill 23172 micros/s at 360p with Generation Credit 0, so 3 s is 69516
-micros. The receipt was 73664 micros. The file is 3.029 s, which is neither
-3 times 23172 nor a surcharge the pricebook states. The table keeps the
-published rate.
+micros. The receipt was 73664 micros. A free quote of that same body on
+2026-11-30 is 34758 micros, half of the list 69516 under the 50% promotion.
+The file is 3.029 s, which is neither figure. The table keeps the list rate.
 
-| Provider | Model                   | Verdict   | Why                                                                                                                                                                                                   |
-| -------- | ----------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| machgen  | `Gemini-Omni-1.2-Flash` | NO-ACTION | One 360p 3s clip billed 73664 micros on 2026-11-19. The public and account pricebooks that day are 23172 micros/s, so 3s is 69516. The 3.029s file does not explain the gap, so the table keeps 23172 |
+The 720p 5 s reference-to-video with one image
+(`machgen-gemini-omni-1-2-flash-charsheet-pratfall`) billed 349200 micros.
+That is the list 347520 (5 s × 69504) plus 1680 for the reference image,
+not the 5.024 s file. A free quote of that shape on 2026-11-30 was 174600
+micros, half of 349200.
+
+| Provider | Model                   | Verdict   | Why                                                                                                                                                                                                                                            |
+| -------- | ----------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| machgen  | `Gemini-Omni-1.2-Flash` | NO-ACTION | One 360p 3s clip billed 73664 micros on 2026-11-19. A free quote of that body on 2026-11-30 is 34758 micros, half of the list 69516 (3s x 23172) under the 50% promotion. The 3.029s file is neither figure, so the table keeps the list rate. |
 
 ## What keeps this honest
 

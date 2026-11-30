@@ -129,6 +129,10 @@ export interface CostHints {
   // them the estimate quotes the top (8K) tier, an upper bound, and warns. A
   // lone value, a value that is not a positive integer, or a size KIE rejects
   // (over 67,108,864 output pixels or 16,384 px per side) fails closed.
+  // MachGen `Gemini-Omni-1.2-Flash` extend prefers both, as positive
+  // numbers: the source frame's short side snaps up to 360, 720, 1080 or
+  // 2160, and they win over `inputResolution`. A short side above 2160
+  // fails closed. The request's `video_config.height` is ignored.
   // Cost-only, like the rest of CostHints: never merged into payload, never
   // canonicalHash'd, never signed.
   inputWidth?: number;
@@ -166,7 +170,9 @@ export interface CostHints {
   // declares "720p". Any value but "480p" or "720p" counts as absent, and the
   // estimate fails closed with a warning that names this field. KIE
   // `google/gemini-omni-flash-1-2-extend` reads it the same way, with "360p"
-  // or "720p", the two resolutions an extend source can have. KIE
+  // or "720p", the two resolutions an extend source can have. MachGen
+  // `Gemini-Omni-1.2-Flash` extend reads it as 360p, 720p, 1080p, 2160p or
+  // 4k when `inputWidth` and `inputHeight` are absent. KIE
   // `grok-imagine/upscale` reads it as the source of the upscale, "480p" or
   // "720p", beside the target in `input.resolution`. The
   // (string & {}) member keeps autocomplete for the known values while still

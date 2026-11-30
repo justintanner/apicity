@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Price Alibaba `wan2.7-i2v-2026-04-25` at the International $0.10/s (720P) and $0.15/s (1080P) list rates of `wan2.7-i2v`, which the model-pricing page lists for both ids. It was unpriced. A `wan2.7-i2v` estimate covers the 15 s ceiling, and its rate source is re-dated to 2026-11-30 (ac-nkx61t).
+
 - Alibaba video estimates now identify the Token Plan origin and report USD pricing as unavailable. Model Studio reports the credits consumed in Usage after the task completes (ac-vk8hof).
 
 - Guard OpenAI Responses request-level `prompt_cache_options.ttl` and per-breakpoint `prompt_cache_breakpoint.ttl` (including mixed-retention requests and `cache_write_tokens_details.ttl_12h_tokens` in `extractActual`) so 12-hour cache writes fail closed instead of pricing at the 30-minute write rate (ac-k0mwj9).

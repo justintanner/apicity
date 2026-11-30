@@ -77,7 +77,8 @@ export const AlibabaChatRequestSchema = z.object({
 //
 // Covers the DashScope wan2.7 video-synthesis protocol for two models:
 //   - wan2.7-i2v (image-to-video) accepts media types
-//     first_frame/last_frame/driving_audio/first_clip.
+//     first_frame/last_frame/driving_audio/first_clip for 2-15 s. Its dated
+//     snapshot wan2.7-i2v-2026-04-25 takes the same rules.
 //   - wan2.7-videoedit (instruction-based video editing) accepts exactly one
 //     `video` media entry plus up to 4 `reference_image` entries.
 //
@@ -134,6 +135,7 @@ const VIDEO_SYNTHESIS_MODELS = [
   "wan3.0-video",
   "wan3.0-video-prime",
   "wan2.7-i2v",
+  "wan2.7-i2v-2026-04-25",
   "wan2.7-videoedit",
   "happyhorse-1.0-video-edit",
 ] as const;
@@ -161,8 +163,14 @@ const WAN30_MEDIA_TYPES = new Set([
   "link",
 ]);
 
+// wan2.7-i2v-2026-04-25 is the April 25, 2026 snapshot of wan2.7-i2v. The
+// image-to-video API reference uses it as its example model, so it takes
+// every wan2.7-i2v rule below.
+const isWan27I2vModel = (model: string): boolean =>
+  model === "wan2.7-i2v" || model === "wan2.7-i2v-2026-04-25";
+
 const isWan27VideoModel = (model: string): boolean =>
-  model === "wan2.7-i2v" || model === "wan2.7-videoedit";
+  isWan27I2vModel(model) || model === "wan2.7-videoedit";
 
 const isWan30VideoModel = (model: string): boolean =>
   model === "wan3.0-video" || model === "wan3.0-video-prime";
@@ -250,14 +258,29 @@ export const AlibabaVideoSynthesisRequestSchema = VideoSynthesisRequest.refine(
       path: ["parameters", "resolution"],
     }
   )
+  // The image-to-video API reference documents `duration` as an integer in
+  // [2, 15] (default 5); a first_clip continuation bills the whole output
+  // length. Video editing keeps its own 10 s ceiling.
   .refine(
     (v) =>
-      !isWan27VideoModel(v.model) ||
+      !isWan27I2vModel(v.model) ||
+      v.parameters?.duration === undefined ||
+      v.parameters.duration === 0 ||
+      (v.parameters.duration >= 2 && v.parameters.duration <= 15),
+    {
+      message: "wan2.7-i2v duration must be 0 or between 2 and 15 seconds",
+      path: ["parameters", "duration"],
+    }
+  )
+  .refine(
+    (v) =>
+      v.model !== "wan2.7-videoedit" ||
       v.parameters?.duration === undefined ||
       v.parameters.duration === 0 ||
       (v.parameters.duration >= 2 && v.parameters.duration <= 10),
     {
-      message: "wan2.7 video duration must be 0 or between 2 and 10 seconds",
+      message:
+        "wan2.7-videoedit duration must be 0 or between 2 and 10 seconds",
       path: ["parameters", "duration"],
     }
   )
@@ -280,7 +303,7 @@ export const AlibabaVideoSynthesisRequestSchema = VideoSynthesisRequest.refine(
   )
   .refine(
     (v) => {
-      if (v.model !== "wan2.7-i2v") return true;
+      if (!isWan27I2vModel(v.model)) return true;
       return (v.input.media ?? []).some(
         (m) =>
           m.type === "first_frame" ||
@@ -296,7 +319,7 @@ export const AlibabaVideoSynthesisRequestSchema = VideoSynthesisRequest.refine(
   )
   .refine(
     (v) => {
-      if (v.model !== "wan2.7-i2v") return true;
+      if (!isWan27I2vModel(v.model)) return true;
       const media = v.input.media ?? [];
       const hasFirstClip = media.some((m) => m.type === "first_clip");
       const hasFrame = media.some(
@@ -312,7 +335,7 @@ export const AlibabaVideoSynthesisRequestSchema = VideoSynthesisRequest.refine(
   )
   .refine(
     (v) => {
-      if (v.model !== "wan2.7-i2v") return true;
+      if (!isWan27I2vModel(v.model)) return true;
       return (v.input.media ?? []).every((m) =>
         WAN27_I2V_MEDIA_TYPES.has(m.type)
       );
@@ -377,10 +400,10 @@ export const AlibabaVideoSynthesisRequestSchema = VideoSynthesisRequest.refine(
   // The wan2.7 refinements above skip for an id that arrives through the alias
   // hatch, leaving upstream as the authority on new models while preserving
   // listed wan2.7 behaviour. Key the wan2.7-videoedit-only denials directly on
-  // the listed non-videoedit wan2.7 id (and deny audio_setting on listed wan3.0)
-  // so hatched ids like wan3.0-videoedit stay unblocked.
+  // the listed non-videoedit wan2.7 ids (and deny audio_setting on listed
+  // wan3.0) so hatched ids like wan3.0-videoedit stay unblocked.
   .refine(
-    (v) => v.model !== "wan2.7-i2v" || v.parameters?.ratio === undefined,
+    (v) => !isWan27I2vModel(v.model) || v.parameters?.ratio === undefined,
     {
       message: "ratio is not supported by wan2.7-i2v",
       path: ["parameters", "ratio"],
@@ -388,7 +411,7 @@ export const AlibabaVideoSynthesisRequestSchema = VideoSynthesisRequest.refine(
   )
   .refine(
     (v) =>
-      (v.model !== "wan2.7-i2v" && !isWan30VideoModel(v.model)) ||
+      (!isWan27I2vModel(v.model) && !isWan30VideoModel(v.model)) ||
       v.parameters?.audio_setting === undefined,
     {
       message:

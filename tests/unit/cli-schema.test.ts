@@ -106,6 +106,7 @@ describe("Zod schema introspection helpers", () => {
       "wan3.0-video",
       "wan3.0-video-prime",
       "wan2.7-i2v",
+      "wan2.7-i2v-2026-04-25",
       "wan2.7-videoedit",
       "happyhorse-1.0-video-edit",
     ]);
@@ -122,6 +123,7 @@ describe("Zod schema introspection helpers", () => {
       "wan3.0-video",
       "wan3.0-video-prime",
       "wan2.7-i2v",
+      "wan2.7-i2v-2026-04-25",
       "wan2.7-videoedit",
       "happyhorse-1.0-video-edit",
     ]);
@@ -132,6 +134,7 @@ describe("Zod schema introspection helpers", () => {
       "wan3.0-video",
       "wan3.0-video-prime",
       "wan2.7-i2v",
+      "wan2.7-i2v-2026-04-25",
       "wan2.7-videoedit",
       "happyhorse-1.0-video-edit",
     ]);
@@ -146,6 +149,7 @@ describe("Zod schema introspection helpers", () => {
             "wan3.0-video",
             "wan3.0-video-prime",
             "wan2.7-i2v",
+            "wan2.7-i2v-2026-04-25",
             "wan2.7-videoedit",
             "happyhorse-1.0-video-edit",
           ],

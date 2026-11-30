@@ -216,12 +216,18 @@ describe("PRICING data", () => {
   });
 
   it("alibaba prices wan2.7 video per second by resolution", () => {
-    for (const model of ["wan2.7-i2v", "wan2.7-videoedit"]) {
+    // model-pricing, Wan-I2V, International (read 2026-11-30): the stable id
+    // and its dated snapshot both list $0.10/s at 720P and $0.15/s at 1080P.
+    for (const [model, asOf] of [
+      ["wan2.7-i2v", "2026-11-30"],
+      ["wan2.7-i2v-2026-04-25", "2026-11-30"],
+      ["wan2.7-videoedit", "2026-11-05"],
+    ]) {
       expect(PRICING.alibaba[model]).toMatchObject({
         kind: "perUnit",
         unit: "seconds",
         rates: { "720P": 0.1, "1080P": 0.15 },
-        source: { asOf: "2026-11-05" },
+        source: { asOf },
       });
     }
   });

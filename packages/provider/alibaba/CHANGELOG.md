@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `api.v1.services.aigc.videoGeneration.videoSynthesis` accepts `wan2.7-i2v` `parameters.duration` from 2 to 15 s, as the image-to-video API reference documents (was 2 to 10). The dated snapshot `wan2.7-i2v-2026-04-25` is listed and takes every `wan2.7-i2v` rule. `wan2.7-videoedit` keeps its 10 s ceiling (ac-nkx61t).
+
 - The `videoSynthesis` example now carries the prohibitive cost tier. The provider guide describes how to select the Token Plan origin and find the job’s credit usage (ac-vk8hof).
 
 ### Added

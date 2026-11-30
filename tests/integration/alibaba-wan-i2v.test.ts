@@ -86,4 +86,18 @@ describe("alibaba wan i2v integration", () => {
       "FAILED",
     ]).toContain(status.output.task_status);
   }, 300_000);
+
+  it("should return UNKNOWN for a nonexistent task id", async () => {
+    ctx = setupPolly("alibaba/wan-i2v-not-found");
+
+    const provider = createAlibaba({
+      apiKey: process.env.DASHSCOPE_API_KEY ?? "test-key",
+    });
+
+    const bogusId = "00000000-0000-0000-0000-000000000000";
+    const status = await provider.get.api.v1.tasks(bogusId);
+
+    expect(status.output.task_id).toBe(bogusId);
+    expect(status.output.task_status).toBe("UNKNOWN");
+  });
 });

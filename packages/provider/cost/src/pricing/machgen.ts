@@ -51,7 +51,7 @@ const PRICED_TASKS: Record<string, readonly string[]> = {
   "Veo-3.1": ["T2V"],
   "Veo-3.1-Fast": ["T2V"],
   "Grok-Imagine-Video": ["T2V"],
-  "Gemini-Omni-1.2-Flash": ["T2V", "I2V", "R2V"],
+  "Gemini-Omni-1.2-Flash": [...ALL, "UPSCALE"],
   "Seedance-2.5-Flash": ALL,
   "Vidu-Q4-Preview": ["I2V", "R2V"],
   "Vidu-Q3-Pro-Fast": ["I2V"],
@@ -101,11 +101,23 @@ function outputSeconds(
   return Math.ceil(snapped / 24 - 0.5);
 }
 
-// An upscale renders its source's length, and MiniMax-H3, the one upscaler
-// priced here, bills it on input plus output seconds.
-function upscaleSeconds(hints?: CostHints): number | undefined {
+// An upscale renders its source's length. MiniMax-H3 bills it on input plus
+// output seconds. Gemini-Omni-1.2-Flash bills the output only: "Standalone
+// upscaling charges only for output" (MachGen REST docs, Gemini Omni video
+// quotes, read 2026-11-30).
+const UPSCALE_BILLED_PASSES: Record<string, number> = {
+  "MiniMax-H3": 2,
+  "Gemini-Omni-1.2-Flash": 1,
+};
+function upscaleSeconds(
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined {
   const source = hintInputSeconds(hints);
-  return source === undefined ? undefined : 2 * source;
+  const passes = UPSCALE_BILLED_PASSES[String(p.model)];
+  return source === undefined || passes === undefined
+    ? undefined
+    : passes * source;
 }
 
 // A sharpen bills its source's seconds once, at the source's height: MachGen
@@ -118,7 +130,7 @@ function seconds(
   hints?: CostHints
 ): number | undefined {
   if (!pricedTask(p)) return undefined;
-  if (p.task_type === "UPSCALE") return upscaleSeconds(hints);
+  if (p.task_type === "UPSCALE") return upscaleSeconds(p, hints);
   if (p.task_type === "SHARPEN") return hintInputSeconds(hints);
   if (has(p, "src_task_ids")) return undefined;
   if (p.model === "MiniMax-H3" && config(p).sharpen === true) return undefined;
@@ -359,21 +371,40 @@ export const machgen: Record<string, ModelPricing> = {
   "Alibaba-Wan-3.0": flat({ "480": 0.049, "720": 0.096, "1080": 0.191 }),
   "HappyHorse-1.1": flat({ "720": 0.132, "1080": 0.17 }),
   "Grok-Imagine-Video-1.5": flat({ "480": 0.095, "720": 0.165, "1080": 0.295 }),
-  // Public pricebook, re-read 2026-11-19. The task_type-null rows are
-  // 23172 / 69504 / 104256 / 208512 micros per second.
+  // Public pricebook list rates, re-read 2026-11-30T04:11Z
+  // (tests/fixtures/machgen-evidence/machgen-gemini-omni-pricebook-2026-11-30.json).
+  // The task_type-null rows are 23172 / 69504 / 104256 / 208512 micros per
+  // second at 360p / 720p / 1080p / 2160p, unchanged since 2026-11-19.
   // generation_credit_percent is 0, and there is no has_input_video axis,
-  // so a reference video adds its seconds at the same rate. UPSCALE has
-  // its own rows (34752 / 34752 / 139008) and stays unpriced: the shared
-  // upscale formula bills input plus output, which this feed does not state.
+  // so the table bills a reference video's seconds at the output rate. The
+  // docs state lower reference-video and reference-image charges, which
+  // ac-3vbvbv will model and verify with the free quote. The UPSCALE rows
+  // are 34752 / 34752 / 139008 at 720p / 1080p / 2160p, billed on output
+  // seconds only (upscaleSeconds).
+  // Every row carries a 50% promotion that ends at its discount_ends_at,
+  // 2026-11-30T16:00Z: 11586 / 34752 / 52128 / 104256 and 17376 / 17376 /
+  // 69504 until then. The table keeps the list rates. Estimates read no
+  // clock, so a discounted row would become wrong at 16:00Z, before any
+  // release could ship it. Re-read the pricebook if MachGen extends the
+  // promotion.
   "Gemini-Omni-1.2-Flash": flat(
     {
       "360": 0.023172,
       "720": 0.069504,
       "1080": 0.104256,
       "2160": 0.208512,
+      "upscale|720": 0.034752,
+      "upscale|1080": 0.034752,
+      "upscale|2160": 0.139008,
     },
-    [height],
-    { ...pricebookSource, asOf: "2026-11-19" }
+    [
+      {
+        name: "task",
+        pick: (p) => (p.task_type === "UPSCALE" ? "upscale" : undefined),
+      },
+      height,
+    ],
+    { ...pricebookSource, asOf: "2026-11-30" }
   ),
   // Public pricebook, read 2026-11-25: 67253 / 151200 micros per second at
   // 480p / 720p, and 41312 / 92880 with an input video, which adds its own

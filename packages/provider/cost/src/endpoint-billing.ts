@@ -3482,10 +3482,10 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "seconds",
       reason:
-        "Per second or per image by model. Upscale models price through the free quote; audio and Topaz models in the pricebook have no row.",
+        "Per second or per image by model. MiniMax-H3 and Gemini-Omni-1.2-Flash upscales price from the table and Topaz upscales through the free quote; audio and Topaz models in the pricebook have no row.",
       source: {
         url: "https://api.machgen.ai/api/v0/billing/pricebook/public",
-        asOf: "2026-11-04",
+        asOf: "2026-11-30",
       },
     },
     ["POST api.v0.generate"]

@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `@apicity/cost` prices MachGen `Gemini-Omni-1.2-Flash` UPSCALE at its pricebook list rates: $0.034752/s at 720p and 1080p and $0.139008/s at 2160p. An upscale bills its source's seconds once, because MachGen's docs say "Standalone upscaling charges only for output". Pass the source's length as `costHints.inputDurationSeconds`. Generation keeps its list rates (re-read 2026-11-30). The 50% promotion on every Gemini Omni row ends at its `discount_ends_at`, 2026-11-30T16:00Z, so the table does not install it (ac-a8252m).
+
 - `@apicity/alibaba` accepts `wan2.7-i2v` `parameters.duration` up to 15 s, the [2, 15] range the image-to-video API reference documents (was 10). It lists the dated snapshot `wan2.7-i2v-2026-04-25` under the same rules. `wan2.7-videoedit` keeps its 10 s ceiling. `@apicity/cost` prices the snapshot at the International $0.10/s (720P) and $0.15/s (1080P) list rates and re-dates the `wan2.7-i2v` row to 2026-11-30 (ac-nkx61t).
 
 - Alibaba video estimates now identify the Token Plan origin and report USD pricing as unavailable. Model Studio reports the credits consumed in Usage after the task completes (ac-vk8hof).

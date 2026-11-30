@@ -40,8 +40,10 @@ interface PricebookRow {
   unit_price_micros: number;
   discounted_unit_price_micros: number | null;
   discount_ends_at: string | null;
+  discount_percent?: number | null;
   generation_credit_percent?: number;
   uses_adapter?: boolean | null;
+  task_type?: string | null;
 }
 const pricebook = JSON.parse(
   readFileSync(
@@ -75,7 +77,7 @@ const pricebookAsOf: Record<string, string> = {
   "Seedance-2.5": "2026-11-25",
   "Seedance-2.0": "2026-10-29",
   "MiniMax-H3-Turbo": "2026-11-19",
-  "Gemini-Omni-1.2-Flash": "2026-11-19",
+  "Gemini-Omni-1.2-Flash": "2026-11-30",
   "Seedance-2.5-Flash": "2026-11-25",
 };
 // Those re-read after their receipts were recorded.
@@ -220,7 +222,7 @@ describe("MachGen pricing", () => {
       }).usd
     ).toBe(0);
   });
-  it("prices Gemini Omni Flash 1.2 from the 2026-11-19 pricebook", () => {
+  it("prices Gemini Omni Flash 1.2 from the 2026-11-30 pricebook", () => {
     const result = computeEstimate({
       provider: "machgen",
       payload: {
@@ -233,20 +235,77 @@ describe("MachGen pricing", () => {
     // 3 s * 23172 micros. generation_credit_percent on that row is 0.
     expect(result.usd).toBeCloseTo(0.069516, 8);
     expect(result.warnings).toEqual([]);
-    expect(result.rateAsOf).toBe("2026-11-19");
-    const upscale = computeEstimate({
-      provider: "machgen",
-      payload: {
-        model: "Gemini-Omni-1.2-Flash",
-        task_type: "UPSCALE",
-        prompt: "",
-        src_task_ids: ["source"],
-        video_config: { height: 720, duration_secs: 3 },
-      },
-      costHints: { inputDurationSeconds: 3 },
-    });
-    expect(upscale.usd).toBe(0);
-    expect(upscale.warnings[0]).toContain("T2V, I2V, R2V");
+    expect(result.rateAsOf).toBe("2026-11-30");
+    const upscale = (height: number, costHints?: CostHints) =>
+      computeEstimate({
+        provider: "machgen",
+        payload: {
+          model: "Gemini-Omni-1.2-Flash",
+          task_type: "UPSCALE",
+          prompt: "",
+          src_task_ids: ["source"],
+          video_config: { height, duration_secs: 3 },
+        },
+        costHints,
+      });
+    // "Standalone upscaling charges only for output": a 3 s source bills
+    // 3 s at the target height's UPSCALE row, not input plus output.
+    const hd = upscale(1080, { inputDurationSeconds: 3 });
+    expect(hd.usd).toBeCloseTo(0.104256, 8);
+    expect(hd.breakdown).toMatchObject({ units: 3, perUnitUsd: 0.034752 });
+    expect(hd.warnings).toEqual([]);
+    expect(upscale(2160, { inputDurationSeconds: 3 }).usd).toBeCloseTo(
+      0.417024,
+      8
+    );
+    // The source's length is not in the request, and the pricebook has no
+    // 360p UPSCALE row.
+    const unhinted = upscale(720);
+    expect(unhinted.usd).toBe(0);
+    expect(unhinted.warnings).toEqual([
+      "MachGen bills an upscale by its source's length; pass costHints.inputDurationSeconds.",
+    ]);
+    expect(upscale(360, { inputDurationSeconds: 3 }).usd).toBe(0);
+  });
+  it("keeps Gemini Omni Flash 1.2 on the list rates through its promotion's end", () => {
+    const pin = JSON.parse(
+      readFileSync(
+        "tests/fixtures/machgen-evidence/machgen-gemini-omni-pricebook-2026-11-30.json",
+        "utf8"
+      )
+    ) as { asOf: string; prices: PricebookRow[] };
+    expect(pin.asOf).toBe("2026-11-30");
+    expect(pin.prices).toHaveLength(7);
+    for (const row of pin.prices) {
+      const label = `${row.task_type ?? "generate"} ${row.height}`;
+      // The 50% promotion ends at 2026-11-30T16:00Z. Estimates read no
+      // clock, so the table prices the list rate that applies from then.
+      expect(row.discount_percent, label).toBe(50);
+      expect(row.discount_ends_at, label).toBe("2026-11-30T16:00:00+00:00");
+      expect(row.discounted_unit_price_micros, label).toBe(
+        row.unit_price_micros / 2
+      );
+      expect(row.generation_credit_percent, label).toBe(0);
+      const upscaling = row.task_type === "UPSCALE";
+      const result = computeEstimate({
+        provider: "machgen",
+        payload: {
+          model: "Gemini-Omni-1.2-Flash",
+          task_type: upscaling ? "UPSCALE" : "T2V",
+          prompt: upscaling
+            ? ""
+            : "A red paper boat drifts across a calm pond.",
+          ...(upscaling ? { src_task_ids: ["source"] } : {}),
+          video_config: { height: row.height, duration_secs: 5 },
+        },
+        costHints: upscaling ? { inputDurationSeconds: 5 } : undefined,
+      });
+      expect(result.warnings, label).toEqual([]);
+      expect(result.usd, label).toBeCloseTo(
+        (5 * row.unit_price_micros) / 1e6,
+        8
+      );
+    }
   });
   it("prices Seedance 2.5 at 2160p from the 2026-11-25 pricebook", () => {
     const pin = JSON.parse(
@@ -513,7 +572,7 @@ describe("MachGen pricing", () => {
       "Seedream-5.5",
     ])
       priced.add(model);
-    // Priced from the 2026-11-19 pricebook (the Gemini Omni test).
+    // Priced from the 2026-11-30 pricebook (the Gemini Omni tests).
     priced.add("Gemini-Omni-1.2-Flash");
     // Priced from the 2026-11-25 pricebook (the Seedance 2.5 Flash test).
     priced.add("Seedance-2.5-Flash");

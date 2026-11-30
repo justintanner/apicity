@@ -102,7 +102,7 @@ heights 480, 720, 1080 and 2160. `-1` asks the model for a Smart length.
 | `HappyHorse-1.0` | ✓ | ✓ | ✓ |  |  |  | 720, 1080 | 3-15 | T2V, I2V, R2V |
 | `Grok-Imagine-Video` | ✓ |  |  |  |  |  |  |  | T2V |
 | `Grok-Imagine-Video-1.5` |  | ✓ |  |  |  |  | 480, 720, 1080 | 1-15 | I2V |
-| `Gemini-Omni-1.2-Flash` | ✓ | ✓ | ✓ | ✓ |  | start + end | 360, 720, 1080, 2160 | 3-15 | T2V, I2V, R2V |
+| `Gemini-Omni-1.2-Flash` | ✓ | ✓ | ✓ | ✓ |  | start + end | 360, 720, 1080, 2160 | 3-15 | T2V, I2V, R2V, UPSCALE |
 | `Seedance-2.5-Flash` | ✓ | ✓ | ✓ |  |  | start + end | 480, 720 | -1, 4-30 | T2V, I2V, R2V |
 | `Topaz-Video-Precision` |  |  |  | ✓ |  |  |  |  |  |
 | `Topaz-Video-Precision-Animation` |  |  |  | ✓ |  |  |  |  |  |
@@ -168,7 +168,7 @@ source, so the schema cannot check them.
 | `Topaz-Video-Precision-Animation` | 720, 960, 1080, 1440, 2160, 4320 | `gaia-2` |  |
 | `Topaz-Video-Generative` | 1080, 1440, 2160 | `starlight-hq`, `starlight-mini`, `starlight-precise-2-5`, `starlight-sharp` |  |
 | `Topaz-Video-Generative-Fast` | 1080, 1440, 2160 | `starlight-fast-2` |  |
-| `Gemini-Omni-1.2-Flash` | 720, 1080, 2160 |  |  |
+| `Gemini-Omni-1.2-Flash` | 720, 1080, 2160 |  | ✓ |
 
 A `SHARPEN` task sharpens one owned video and keeps its length: a MachGen
 output named in `src_task_ids`, or an upload referenced as
@@ -186,7 +186,8 @@ prices per output second. An R2V reference video also bills the seconds
 MachGen reads from it, after any start offset, so pass their total as
 `costHints.inputDurationSeconds`; an edit's output is that long too. An
 upscale bills by its source's length, so it needs the same hint;
-MiniMax-H3 bills those seconds in and out. A sharpen needs the hint too
+MiniMax-H3 bills those seconds in and out, and Gemini-Omni-1.2-Flash
+bills them once, as output only. A sharpen needs the hint too
 and bills the seconds once. Topaz bills vendor credits that
 depend on the source's frames and resolution, so `computeEstimate` does
 not price it; `api.v0.upscale.quote` asks MachGen for the exact price, and

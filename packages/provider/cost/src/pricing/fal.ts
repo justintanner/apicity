@@ -2484,6 +2484,41 @@ export const fal: Record<string, ModelPricing> = {
   "kling/v4/reference-to-video": klingV4Video("reference-to-video"),
   "kling/v4/flash/image-to-video": klingV4FlashVideo("image-to-video"),
   "kling/v4/flash/text-to-video": klingV4FlashVideo("text-to-video"),
+  // The 3 s source-only recording quotes 6 seconds at the card rate. The
+  // usage receipt represents the same charge as 4.0213 units at $0.094.
+  "kling/v4/flash/video-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (p, hints) => {
+      const input = hintInputSeconds(hints);
+      if (input === undefined || input > 20) return undefined;
+      // With companion clips, the total input is no longer the source length.
+      const sourceSeconds = klingV4HasVideoReference(p)
+        ? hintSeconds(hints)
+        : input;
+      const output = p.duration == null ? sourceSeconds : asNumber(p.duration);
+      return klingV4BilledSeconds(output, true, hints);
+    },
+    select: [resolutionTier("720p")],
+    rates: { "720p": 0.063 },
+    source: source("kling/v4/flash/video-to-video", "2026-11-30"),
+    warn: (p, hints) => {
+      const input = hintInputSeconds(hints);
+      if (input === undefined || input > 20)
+        return [
+          "Provide costHints.inputDurationSeconds for the combined source, reference and element videos (up to 20 seconds).",
+        ];
+      if (
+        p.duration == null &&
+        klingV4HasVideoReference(p) &&
+        hintSeconds(hints) === undefined
+      )
+        return [
+          "Provide costHints.durationSeconds for the source video's length when the edit keeps its duration and includes other video inputs.",
+        ];
+      return [];
+    },
+  },
   "kling/v4/flash/reference-to-video": {
     kind: "perUnit",
     unit: "seconds",

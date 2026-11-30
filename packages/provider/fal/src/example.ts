@@ -1672,6 +1672,15 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST kling.v4.flash.videoToVideo": {
+    "source": "fal/kling-v4-flash-video-to-video",
+    "payload": {
+      "prompt": "Give @Video1 the look of a watercolor painting.",
+      "video_url": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST kling.v4.imageToImage": {
     "source": "fal/kling-v4-image-to-image",
     "payload": {

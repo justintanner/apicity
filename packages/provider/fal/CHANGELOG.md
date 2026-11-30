@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add `run.kling.v4.flash.videoToVideo` for editing a 3–20 second source video at 720p. The output defaults to the source length and supports additional reference media and optional source audio. (ac-qbknw2)
 - Add `run.kling.v4.flash.referenceToVideo` with image and video references, character elements and optional source audio. Output is 720p for 3–20 seconds. (ac-7vffam)
 - Add `run.kling.v4.flash.textToVideo` for prompt-based 720p video. It accepts six aspect ratios and 3–20 seconds, with a five-second 16:9 default. (ac-vgbwfr)
 - Add `run.kling.v4.flash.imageToVideo` for a single start image and an optional prompt. It generates 3–20 seconds at 720p and defaults to 5 seconds. (ac-zn0lpe)

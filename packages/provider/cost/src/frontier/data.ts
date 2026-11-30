@@ -722,6 +722,11 @@ export const FRONTIER = {
             modelId: "wan3.0-video",
           },
           {
+            provider: "nunchux",
+            dotPath: "v1.alibaba.services.aigc.videoGeneration.videoSynthesis",
+            modelId: "wan3.0-video-prime",
+          },
+          {
             provider: "alibaba",
             dotPath: "api.v1.services.aigc.videoGeneration.videoSynthesis",
             modelId: "wan3.0-video",
@@ -1464,6 +1469,11 @@ export const FRONTIER = {
             provider: "nunchux",
             dotPath: "v1.alibaba.services.aigc.videoGeneration.videoSynthesis",
             modelId: "wan3.0-video",
+          },
+          {
+            provider: "nunchux",
+            dotPath: "v1.alibaba.services.aigc.videoGeneration.videoSynthesis",
+            modelId: "wan3.0-video-prime",
           },
           {
             provider: "alibaba",

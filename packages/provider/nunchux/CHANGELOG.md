@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Validate the documented Wan 3.0 and Wan 3.0 Prime media limits on the Alibaba video synthesis endpoint: up to 10 reference images and 5 reference audio items, no `driving_audio` or `video` item (Wan 2.7 only), and no reference video with `duration` 30, which Nunchux answers with 400 (ac-uckbq4).
+
 - Validate the Wan 2.7 generation tiers (720P and 1080P), duration (2–15 whole seconds) and five-reference-image limit on the Alibaba video synthesis endpoint (ac-mhe4t0).
 
 - `v1.bytedance.contents.generations.tasks` lists `dreamina-seedance-2-0-fast-260128` and `dreamina-seedance-2-0-mini-260615` and accepts `resolution: "1080p"` for `dreamina-seedance-2-0-260128`. Free probes on 2026-11-30 showed that Nunchux forwards 1080p for that model and answers `400 unpriced_request` for it on 2.5, 2.0 Fast and 2.0 Mini, so the schema refuses those three at 1080p. An id that arrives through the alias keeps its own resolutions (ac-x7o161).

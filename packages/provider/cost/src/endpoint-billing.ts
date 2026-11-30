@@ -98,7 +98,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "seconds",
       reason:
-        "Bills output seconds by resolution. Wan 2.7 reference-to-video also bills up to five input video seconds per request.",
+        "Bills output seconds at the model's resolution rate, plus input video seconds: up to 15 reference seconds on Wan 3.0 and Wan 3.0 Prime, up to five on Wan 2.7 reference-to-video, and the source clip of a video edit.",
       source: { url: "https://api.nunchux.com/pricing", asOf: "2026-11-30" },
     },
     ["POST v1.alibaba.services.aigc.videoGeneration.videoSynthesis"]

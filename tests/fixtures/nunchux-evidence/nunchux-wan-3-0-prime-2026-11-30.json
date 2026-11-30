@@ -1,0 +1,145 @@
+{
+  "asOf": "2026-11-30",
+  "readAt": "2026-11-30T07:18:22Z",
+  "documentation": "https://docs.nunchux.ai/partner-models/wan",
+  "note": "providers.alibaba.models rows for Wan 3.0 and Wan 3.0 Prime from both Nunchux price feeds. Both feeds report currency credits with credit_value_usd 1.0 and carry no discount for these ids. Both ids bill reference video input up to 15 seconds.",
+  "creditValueUsd": 1.0,
+  "feeds": {
+    "https://api.nunchux.com/pricing": {
+      "wan3.0-video": {
+        "modalities": ["video"],
+        "prices": [
+          {
+            "basis": "per_second",
+            "unit": "480P",
+            "credits": 0.05,
+            "match": {
+              "resolution": "480P"
+            }
+          },
+          {
+            "basis": "per_second",
+            "unit": "720P",
+            "credits": 0.1,
+            "match": {
+              "resolution": "720P"
+            }
+          },
+          {
+            "basis": "per_second",
+            "unit": "1080P",
+            "credits": 0.2,
+            "match": {
+              "resolution": "1080P"
+            }
+          }
+        ],
+        "input_video_billed": true,
+        "max_billable_input_video_seconds": 15.0,
+        "match_keys": ["resolution"]
+      },
+      "wan3.0-video-prime": {
+        "modalities": ["video"],
+        "prices": [
+          {
+            "basis": "per_second",
+            "unit": "480P",
+            "credits": 0.068,
+            "match": {
+              "resolution": "480P"
+            }
+          },
+          {
+            "basis": "per_second",
+            "unit": "720P",
+            "credits": 0.14,
+            "match": {
+              "resolution": "720P"
+            }
+          },
+          {
+            "basis": "per_second",
+            "unit": "1080P",
+            "credits": 0.28,
+            "match": {
+              "resolution": "1080P"
+            }
+          }
+        ],
+        "input_video_billed": true,
+        "max_billable_input_video_seconds": 15.0,
+        "match_keys": ["resolution"]
+      }
+    },
+    "https://api.nunchux.com/v1/pricing": {
+      "wan3.0-video": {
+        "modalities": ["video"],
+        "prices": [
+          {
+            "basis": "per_second",
+            "unit": "480P",
+            "credits": 0.05,
+            "match": {
+              "resolution": "480P"
+            }
+          },
+          {
+            "basis": "per_second",
+            "unit": "720P",
+            "credits": 0.1,
+            "match": {
+              "resolution": "720P"
+            }
+          },
+          {
+            "basis": "per_second",
+            "unit": "1080P",
+            "credits": 0.2,
+            "match": {
+              "resolution": "1080P"
+            }
+          }
+        ],
+        "input_video_billed": true,
+        "max_billable_input_video_seconds": 15.0,
+        "match_keys": ["resolution"],
+        "entrypoint": "alibaba",
+        "access": "public"
+      },
+      "wan3.0-video-prime": {
+        "modalities": ["video"],
+        "prices": [
+          {
+            "basis": "per_second",
+            "unit": "480P",
+            "credits": 0.068,
+            "match": {
+              "resolution": "480P"
+            }
+          },
+          {
+            "basis": "per_second",
+            "unit": "720P",
+            "credits": 0.14,
+            "match": {
+              "resolution": "720P"
+            }
+          },
+          {
+            "basis": "per_second",
+            "unit": "1080P",
+            "credits": 0.28,
+            "match": {
+              "resolution": "1080P"
+            }
+          }
+        ],
+        "input_video_billed": true,
+        "max_billable_input_video_seconds": 15.0,
+        "match_keys": ["resolution"],
+        "entrypoint": "alibaba",
+        "access": "public"
+      }
+    }
+  }
+}

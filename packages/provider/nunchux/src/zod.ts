@@ -6,6 +6,7 @@ const NunchuxAlibabaVideoModelAliasSchema = z
     /^(wan\d+\.\d+-(t2v|i2v|r2v|video|videoedit)|happyhorse-\d+\.\d+-(t2v|i2v|r2v|video-edit))(-[a-z]+)?$/
   );
 
+const WAN_3P0 = new Set(["wan3.0-video", "wan3.0-video-prime"]);
 const WAN_2P7_GENERATION = new Set(["wan2.7-t2v", "wan2.7-i2v", "wan2.7-r2v"]);
 
 export const NunchuxAlibabaVideoSynthesisRequestSchema = z
@@ -68,7 +69,7 @@ export const NunchuxAlibabaVideoSynthesisRequestSchema = z
           .max(30)
           .optional()
           .describe(
-            "Output seconds, default 5. Wan 3.0 accepts 2–30, Wan 2.7 accepts 2–15 (2–10 for edits), and HappyHorse accepts 3–15."
+            "Output seconds, default 5. Wan 3.0 and Prime accept 2–30 (under 30 with a reference video), Wan 2.7 accepts 2–15 (2–10 for edits), and HappyHorse accepts 3–15."
           ),
         watermark: z
           .boolean()
@@ -80,6 +81,36 @@ export const NunchuxAlibabaVideoSynthesisRequestSchema = z
       .optional(),
   })
   .superRefine(({ model, parameters, input }, ctx) => {
+    if (WAN_3P0.has(model)) {
+      const media = input.media ?? [];
+      const count = (type: string) =>
+        media.filter((item) => item.type === type).length;
+      if (count("driving_audio") > 0 || count("video") > 0) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["input", "media"],
+          message:
+            "Wan 3.0 and Prime take no driving_audio or video item; those are Wan 2.7 only.",
+        });
+      }
+      if (count("reference_image") > 10 || count("reference_audio") > 5) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["input", "media"],
+          message:
+            "Wan 3.0 and Prime accept up to 10 reference images and 5 reference audio items.",
+        });
+      }
+      if (count("reference_video") > 0 && parameters?.duration === 30) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["parameters", "duration"],
+          message:
+            "Wan 3.0 and Prime cap a reference video plus the output at 30 seconds, so duration 30 leaves no room for the reference.",
+        });
+      }
+      return;
+    }
     if (!WAN_2P7_GENERATION.has(model)) return;
     if (parameters?.resolution === "480P") {
       ctx.addIssue({

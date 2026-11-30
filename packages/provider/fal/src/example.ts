@@ -899,6 +899,16 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST bytedance.seedance2p5.flash.textToVideo": {
+    "source": "fal/bytedance-seedance2p5-flash-text-to-video",
+    "payload": {
+      "prompt": "A paper boat drifts across a still pond.",
+      "resolution": "480p",
+      "duration": "4"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST bytedance.seedance2p5.imageToVideo": {
     "source": "fal/bytedance-seedance2p5-image-to-video",
     "payload": {

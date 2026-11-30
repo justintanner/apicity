@@ -487,6 +487,104 @@ describe("Nunchux Seedance 2.0 pricing", () => {
   });
 });
 
+describe("Nunchux Seedance 2.0 family list rates", () => {
+  // Both feeds' 2.0, 2.0 Fast and 2.0 Mini rows, read 2026-11-30.
+  const pin = JSON.parse(
+    readFileSync(
+      "tests/fixtures/nunchux-evidence/nunchux-seedance-2-0-2026-11-30.json",
+      "utf8"
+    )
+  ) as {
+    creditValueUsd: number;
+    feeds: Record<
+      string,
+      Record<
+        string,
+        {
+          prices: Array<{
+            basis: string;
+            credits: number;
+            match: { resolution: string; video_input: boolean };
+          }>;
+        }
+      >
+    >;
+  };
+  // 16:9, 4 s out, plus 4 s of reference video; ByteDance's 2.0-series
+  // sizes (the 720p and 1080p counts match the Seedance 2.0 tests above).
+  const tokens: Record<string, number> = {
+    "480p": 40595,
+    "720p": 87300,
+    "1080p": 196425,
+  };
+  const tokensWithInput: Record<string, number> = {
+    "480p": 80771,
+    "720p": 173700,
+    "1080p": 390825,
+  };
+  const quote = (model: string, resolution: string, video: boolean) =>
+    computeEstimate({
+      provider: "nunchux",
+      payload: {
+        model,
+        duration: 4,
+        resolution,
+        content: [
+          { type: "text", text: "A still camera." },
+          ...(video
+            ? [
+                {
+                  type: "video_url",
+                  role: "reference_video",
+                  video_url: { url: "https://example.com/clip.mp4" },
+                },
+              ]
+            : []),
+        ],
+      },
+      costHints: video ? { inputDurationSeconds: 4 } : undefined,
+    });
+
+  it("prices every published cell per million completion tokens", () => {
+    expect(pin.creditValueUsd).toBe(1);
+    const feeds = Object.values(pin.feeds);
+    expect(feeds).toHaveLength(2);
+    for (const models of feeds) {
+      expect(Object.keys(models).sort()).toEqual([
+        "dreamina-seedance-2-0-260128",
+        "dreamina-seedance-2-0-fast-260128",
+        "dreamina-seedance-2-0-mini-260615",
+      ]);
+      for (const [model, row] of Object.entries(models)) {
+        for (const price of row.prices) {
+          const { resolution, video_input } = price.match;
+          const label = `${model} ${resolution} ${video_input}`;
+          expect(price.basis, label).toBe("per_1m_tokens");
+          const estimate = quote(model, resolution, video_input);
+          expect(estimate.warnings, label).toEqual([]);
+          expect(estimate.usd, label).toBeCloseTo(
+            ((video_input ? tokensWithInput : tokens)[resolution]! *
+              price.credits *
+              pin.creditValueUsd) /
+              1e6,
+            9
+          );
+        }
+      }
+    }
+  });
+  it.each([
+    "dreamina-seedance-2-0-fast-260128",
+    "dreamina-seedance-2-0-mini-260615",
+  ])("fails closed on 1080p for %s, which Nunchux refuses", (model) => {
+    for (const video of [false, true]) {
+      const estimate = quote(model, "1080p", video);
+      expect(estimate.usd).toBe(0);
+      expect(estimate.warnings.join(" ")).toContain("1080p");
+    }
+  });
+});
+
 const har = JSON.parse(
   readFileSync(
     "tests/recordings/nunchux_350094952/nano-banana-2-1-text-to-image_903528036/recording.har",

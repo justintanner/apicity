@@ -87,59 +87,90 @@ const seedanceWebUrl = z
   .httpUrl()
   .describe("A public HTTP or HTTPS URL the provider can fetch.");
 
-export const NunchuxBytedanceGenerationTasksRequestSchema = z.object({
-  model: z
-    .enum(["dreamina-seedance-2-5-260628", "dreamina-seedance-2-0-260128"])
-    .or(NunchuxSeedanceModelAliasSchema),
-  content: z
-    .array(
-      z.discriminatedUnion("type", [
-        z.object({ type: z.literal("text"), text: z.string() }),
-        z.object({
-          type: z.literal("image_url"),
-          role: z
-            .enum(["first_frame", "last_frame", "reference_image"])
-            .optional(),
-          image_url: z.object({ url: seedanceWebUrl }),
-        }),
-        z.object({
-          type: z.literal("video_url"),
-          role: z.literal("reference_video"),
-          video_url: z.object({ url: seedanceWebUrl }),
-        }),
-        z.object({
-          type: z.literal("audio_url"),
-          role: z.literal("reference_audio"),
-          audio_url: z.object({
-            url: seedanceWebUrl.describe(
-              "Public audio clip, up to 30 seconds."
-            ),
-          }),
-        }),
+// Nunchux checks resolution against its price table before it forwards a
+// task. Free empty-content probes on 2026-11-30 answered 400
+// unpriced_request "supported: 480p, 720p" for 1080p on these listed ids, and
+// forwarded 1080p on dreamina-seedance-2-0-260128 ("supported: 480p, 720p,
+// 1080p"). An id that arrives through the alias stays unblocked.
+const SEEDANCE_WITHOUT_1080P = new Set<string>([
+  "dreamina-seedance-2-5-260628",
+  "dreamina-seedance-2-0-fast-260128",
+  "dreamina-seedance-2-0-mini-260615",
+]);
+
+export const NunchuxBytedanceGenerationTasksRequestSchema = z
+  .object({
+    model: z
+      .enum([
+        "dreamina-seedance-2-5-260628",
+        "dreamina-seedance-2-0-260128",
+        "dreamina-seedance-2-0-fast-260128",
+        "dreamina-seedance-2-0-mini-260615",
       ])
-    )
-    .min(1)
-    .refine(
-      (items) => items[0]?.type === "text",
-      "The first content item must be the text prompt."
-    )
-    .describe(
-      "Start with the text prompt. Add a first frame for image-to-video or reference media for reference-to-video. Frame items and reference items cannot be combined."
-    ),
-  duration: z
-    .number()
-    .int()
-    .min(4)
-    .optional()
-    .describe("Output length in whole seconds, at least 4."),
-  resolution: z.enum(["480p", "720p"]).optional().describe("Defaults to 720p."),
-  generate_audio: z
-    .boolean()
-    .optional()
-    .describe(
-      "Defaults to true. The provider lists generated audio as a billing dimension."
-    ),
-});
+      .or(NunchuxSeedanceModelAliasSchema),
+    content: z
+      .array(
+        z.discriminatedUnion("type", [
+          z.object({ type: z.literal("text"), text: z.string() }),
+          z.object({
+            type: z.literal("image_url"),
+            role: z
+              .enum(["first_frame", "last_frame", "reference_image"])
+              .optional(),
+            image_url: z.object({ url: seedanceWebUrl }),
+          }),
+          z.object({
+            type: z.literal("video_url"),
+            role: z.literal("reference_video"),
+            video_url: z.object({ url: seedanceWebUrl }),
+          }),
+          z.object({
+            type: z.literal("audio_url"),
+            role: z.literal("reference_audio"),
+            audio_url: z.object({
+              url: seedanceWebUrl.describe(
+                "Public audio clip, up to 30 seconds."
+              ),
+            }),
+          }),
+        ])
+      )
+      .min(1)
+      .refine(
+        (items) => items[0]?.type === "text",
+        "The first content item must be the text prompt."
+      )
+      .describe(
+        "Start with the text prompt. Add a first frame for image-to-video or reference media for reference-to-video. Frame items and reference items cannot be combined."
+      ),
+    duration: z
+      .number()
+      .int()
+      .min(4)
+      .optional()
+      .describe("Output length in whole seconds, at least 4."),
+    resolution: z
+      .enum(["480p", "720p", "1080p"])
+      .optional()
+      .describe(
+        "Defaults to 720p. 1080p is available on Seedance 2.0 (dreamina-seedance-2-0-260128) only, not on 2.5, 2.0 Fast or 2.0 Mini."
+      ),
+    generate_audio: z
+      .boolean()
+      .optional()
+      .describe(
+        "Defaults to true. The provider lists generated audio as a billing dimension."
+      ),
+  })
+  .superRefine((body, ctx) => {
+    if (body.resolution === "1080p" && SEEDANCE_WITHOUT_1080P.has(body.model)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["resolution"],
+        message: `${body.model} supports 480p and 720p; 1080p is available on dreamina-seedance-2-0-260128.`,
+      });
+    }
+  });
 export type NunchuxBytedanceGenerationTasksRequest = z.input<
   typeof NunchuxBytedanceGenerationTasksRequestSchema
 >;

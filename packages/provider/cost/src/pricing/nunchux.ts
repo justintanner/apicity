@@ -230,10 +230,13 @@ function happyHorseVideo(rates: Record<string, number>): PerUnitPricing {
 const HAPPYHORSE_1P1_RATES = { "480P": 0.07, "720P": 0.14, "1080P": 0.18 };
 const HAPPYHORSE_1P0_RATES = { "720P": 0.14, "1080P": 0.24 };
 
-export const nunchux: Record<string, ModelPricing> = {
-  // Both /pricing and /v1/pricing list 480P/720P/1080P at $0.05/$0.10/$0.20
-  // per second, with at most 15 seconds of billable reference video.
-  "wan3.0-video": {
+function wanGenerationPricing(
+  rates: PerUnitPricing["rates"],
+  maxOutputSeconds: number,
+  asOf: string,
+  reference?: { cap: number; totalLimit?: number }
+): PerUnitPricing {
+  return {
     kind: "perUnit",
     unit: "seconds",
     units: (p, hints) => {
@@ -243,17 +246,22 @@ export const nunchux: Record<string, ModelPricing> = {
         typeof output !== "number" ||
         !Number.isInteger(output) ||
         output < 2 ||
-        output > 30
+        output > maxOutputSeconds
       )
         return undefined;
-      if (!hasWanReferenceVideo(p)) return output;
+      if (!reference || !hasWanReferenceVideo(p)) return output;
       const input = hintInputSeconds(hints);
       if (input === undefined) return undefined;
-      const seconds = output + Math.min(input, 15);
-      return seconds <= 30 ? seconds : undefined;
+      const seconds = output + Math.min(input, reference.cap);
+      return reference.totalLimit === undefined ||
+        seconds <= reference.totalLimit
+        ? seconds
+        : undefined;
     },
     warn: (p, hints) =>
-      hasWanReferenceVideo(p) && hintInputSeconds(hints) === undefined
+      reference &&
+      hasWanReferenceVideo(p) &&
+      hintInputSeconds(hints) === undefined
         ? [
             "Wan reference videos bill by length. Pass their total seconds in costHints.inputDurationSeconds.",
           ]
@@ -268,9 +276,28 @@ export const nunchux: Record<string, ModelPricing> = {
         },
       },
     ],
-    rates: { "480P": 0.05, "720P": 0.1, "1080P": 0.2 },
-    source: { url: "https://nunchux.ai/pricing", asOf: "2026-11-18" },
-  },
+    rates,
+    source: { url: "https://nunchux.ai/pricing", asOf },
+  };
+}
+
+const WAN_2P7_RATES = { "720P": 0.1, "1080P": 0.15 };
+const wan27Output = wanGenerationPricing(WAN_2P7_RATES, 15, "2026-11-30");
+
+export const nunchux: Record<string, ModelPricing> = {
+  // Both /pricing and /v1/pricing list 480P/720P/1080P at $0.05/$0.10/$0.20
+  // per second, with at most 15 seconds of billable reference video.
+  "wan3.0-video": wanGenerationPricing(
+    { "480P": 0.05, "720P": 0.1, "1080P": 0.2 },
+    30,
+    "2026-11-18",
+    { cap: 15, totalLimit: 30 }
+  ),
+  "wan2.7-t2v": wan27Output,
+  "wan2.7-i2v": wan27Output,
+  "wan2.7-r2v": wanGenerationPricing(WAN_2P7_RATES, 15, "2026-11-30", {
+    cap: 5,
+  }),
   // Both /pricing and /v1/pricing list wan2.7-videoedit at $0.10/$0.15 per
   // second for 720P/1080P (no 480P) with input_video_billed true and
   // max_billable_input_video_seconds 10: the source clip bills as well.
@@ -308,7 +335,7 @@ export const nunchux: Record<string, ModelPricing> = {
         },
       },
     ],
-    rates: { "720P": 0.1, "1080P": 0.15 },
+    rates: WAN_2P7_RATES,
     source: { url: "https://nunchux.ai/pricing", asOf: "2026-11-18" },
   },
   // Both feeds list happyhorse-1.0-video-edit at $0.14/$0.24 per second for

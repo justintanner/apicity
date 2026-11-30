@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `@apicity/cost` and `@apicity/nunchux` now quote and validate Wan 2.7 generation on Nunchux. The five-second default costs $0.75. Reference video adds up to five input seconds at the output rate (ac-mhe4t0).
+
 - `@apicity/nunchux` `v1.bytedance.contents.generations.tasks` lists `dreamina-seedance-2-0-fast-260128` and `dreamina-seedance-2-0-mini-260615` and accepts `resolution: "1080p"` for `dreamina-seedance-2-0-260128`. Free probes on 2026-11-30 showed that Nunchux forwards 1080p for that model and answers `400 unpriced_request` for it on 2.5, 2.0 Fast and 2.0 Mini, so the schema refuses those three at 1080p. An id that arrives through the alias keeps its own resolutions (ac-x7o161).
 
 - `@apicity/cost` prices Nunchux Seedance 2.0 Fast (`dreamina-seedance-2-0-fast-260128`, $5.60 per million completion tokens, or $3.30 with a reference video) and 2.0 Mini (`dreamina-seedance-2-0-mini-260615`, $3.50 or $2.10), which estimated $0 before. Both are priced at 480p and 720p from both price feeds (re-read 2026-11-30), with tokens from ByteDance's 2.0-series size table. Nunchux refuses 1080p for both, so a 1080p estimate fails closed (ac-x7o161).

@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Price Nunchux Wan 2.7 text-, image- and reference-to-video at $0.10/s for 720P and $0.15/s for 1080P. The five-second default costs $0.75. Reference video adds up to five input seconds at the output rate (ac-mhe4t0).
+
 - Price Nunchux Seedance 2.0 Fast (`dreamina-seedance-2-0-fast-260128`, $5.60 per million completion tokens, or $3.30 with a reference video) and 2.0 Mini (`dreamina-seedance-2-0-mini-260615`, $3.50 or $2.10), which estimated $0 before. Both are priced at 480p and 720p from both price feeds (re-read 2026-11-30), with tokens from ByteDance's 2.0-series size table. Nunchux refuses 1080p for both, so a 1080p estimate fails closed (ac-x7o161).
 
 - Price Nunchux HappyHorse generation (`happyhorse-1.1-t2v`, `-i2v`, `-r2v` at $0.07/$0.14/$0.18 per second for 480P/720P/1080P, and `happyhorse-1.0-t2v`, `-i2v`, `-r2v` at $0.14/$0.24 for 720P/1080P), which estimated $0 before. Both price feeds list these rates (re-read 2026-11-30). A request without a resolution or duration prices 1080P for 5 s. A duration outside 3 to 15 whole seconds fails closed, and so does 480P on 1.0. First frames and reference images are not billed as input (ac-kyvbsd).

@@ -144,6 +144,99 @@ describe("Nunchux Wan 3.0 video pricing", () => {
   );
 });
 
+describe("Nunchux Wan 2.7 generation pricing", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/nunchux-evidence/nunchux-wan-2-7-2026-11-30.json",
+      "utf8"
+    )
+  ) as {
+    credit_value_usd: number;
+    models: Record<
+      string,
+      {
+        prices: { unit: string; basis: string; credits: number }[];
+        max_billable_input_video_seconds?: number;
+      }
+    >;
+  };
+  const quote = (
+    model: string,
+    parameters?: Record<string, unknown>,
+    mediaTypes: string[] = [],
+    inputDurationSeconds?: number
+  ) =>
+    estimateEndpoint({
+      provider: "nunchux",
+      method: "POST",
+      dotPath: "v1.alibaba.services.aigc.videoGeneration.videoSynthesis",
+      payload: {
+        model,
+        parameters,
+        input: {
+          prompt: "A fox running",
+          media: mediaTypes.map((type) => ({
+            type,
+            url: "https://example.com/ref",
+          })),
+        },
+      },
+      costHints: { inputDurationSeconds },
+    });
+
+  it.each([
+    ["wan2.7-t2v", []],
+    ["wan2.7-i2v", ["first_frame", "driving_audio"]],
+    ["wan2.7-r2v", ["reference_image"]],
+  ] as const)(
+    "prices the published tiers and default for %s",
+    (model, mediaTypes) => {
+      const cells = evidence.models[model]!.prices;
+      expect(cells.map((cell) => [cell.unit, cell.basis])).toEqual([
+        ["720P", "per_second"],
+        ["1080P", "per_second"],
+      ]);
+      for (const cell of cells) {
+        const estimate = quote(
+          model,
+          { resolution: cell.unit, duration: 15 },
+          [...mediaTypes],
+          3
+        );
+        expect(estimate.status).toBe("priced");
+        expect(estimate.usd).toBeCloseTo(
+          15 * cell.credits * evidence.credit_value_usd
+        );
+      }
+      expect(quote(model, undefined, [...mediaTypes]).usd).toBeCloseTo(0.75);
+      for (const parameters of [
+        { resolution: "480P" },
+        { duration: 16 },
+        { duration: 1 },
+        { duration: 2.5 },
+      ]) {
+        expect(quote(model, parameters, [...mediaTypes]).status).not.toBe(
+          "priced"
+        );
+      }
+    }
+  );
+
+  it("adds the reference videos' aggregate length up to the published cap", () => {
+    const media = ["reference_video", "reference_video", "reference_image"];
+    const params = { duration: 2, resolution: "720P" };
+    const model = "wan2.7-r2v";
+    expect(evidence.models[model]?.max_billable_input_video_seconds).toBe(5);
+    expect(quote(model, params, media, 3).usd).toBeCloseTo(0.5);
+    expect(quote(model, params, media, 12).usd).toBeCloseTo(0.7);
+    const missing = quote(model, params, media);
+    expect(missing.status).not.toBe("priced");
+    expect(missing.warnings.join(" ")).toContain(
+      "costHints.inputDurationSeconds"
+    );
+  });
+});
+
 describe("Nunchux HappyHorse generation pricing", () => {
   // Both feeds' HappyHorse rows, read 2026-11-30.
   const pin = JSON.parse(

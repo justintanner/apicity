@@ -1,0 +1,158 @@
+{
+  "asOf": "2026-11-30",
+  "model": "kwaivgi/kling-v4.0-flash/reference-to-video",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/kwaivgi/kling-v4.0-flash/reference-to-video",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "aspect_ratio": {
+        "default": "auto",
+        "description": "The aspect ratio of the generated video; auto follows the reference images or video.",
+        "enum": ["auto", "16:9", "9:16", "1:1", "21:9"],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "duration": {
+        "default": 5,
+        "description": "The duration of the generated video in seconds (3-20).",
+        "enum": [
+          3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20
+        ],
+        "type": "integer",
+        "x-ui-component": "select"
+      },
+      "images": {
+        "description": "Reference images (up to 10).",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 10,
+        "type": "array",
+        "x-accept": "image/*",
+        "x-ui-component": "uploaders"
+      },
+      "keep_original_sound": {
+        "default": false,
+        "description": "Keep the reference video's own sound instead of generating new audio. Requires videos.",
+        "type": "boolean"
+      },
+      "prompt": {
+        "description": "The positive prompt for the generation. Refer to reference images as @Image1, @Image2, ... (in array order) and to reference videos as @Video1, @Video2, ...",
+        "type": "string"
+      },
+      "videos": {
+        "description": "Reference videos (up to 5). They guide motion, camera and pacing; together they are used for up to 20 seconds.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 5,
+        "type": "array",
+        "x-accept": "video/*",
+        "x-ui-component": "uploaders"
+      }
+    },
+    "required": ["prompt"],
+    "type": "object",
+    "x-order-properties": [
+      "prompt",
+      "images",
+      "videos",
+      "keep_original_sound",
+      "duration",
+      "aspect_ratio"
+    ]
+  },
+  "base_price": 0.094,
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "quotes": [
+    {
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 3
+      },
+      "model_id": "kwaivgi/kling-v4.0-flash/reference-to-video",
+      "price": 0.282,
+      "discounted_price": 0.282,
+      "discount_rate": 100,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ]
+      },
+      "model_id": "kwaivgi/kling-v4.0-flash/reference-to-video",
+      "price": 0.47,
+      "discounted_price": 0.47,
+      "discount_rate": 100,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "A paper boat floats.",
+        "videos": [],
+        "duration": 20
+      },
+      "model_id": "kwaivgi/kling-v4.0-flash/reference-to-video",
+      "price": 1.88,
+      "discounted_price": 1.88,
+      "discount_rate": 100,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "Follow the movement in @Video1.",
+        "videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+        ],
+        "duration": 3
+      },
+      "model_id": "kwaivgi/kling-v4.0-flash/reference-to-video",
+      "price": 0.378,
+      "discounted_price": 0.378,
+      "discount_rate": 100,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "Follow the movement in @Video1.",
+        "videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+        ]
+      },
+      "model_id": "kwaivgi/kling-v4.0-flash/reference-to-video",
+      "price": 0.63,
+      "discounted_price": 0.63,
+      "discount_rate": 100,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 20,
+        "videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+        ],
+        "keep_original_sound": true,
+        "aspect_ratio": "21:9"
+      },
+      "model_id": "kwaivgi/kling-v4.0-flash/reference-to-video",
+      "price": 2.52,
+      "discounted_price": 2.52,
+      "discount_rate": 100,
+      "currency": "USD"
+    }
+  ]
+}

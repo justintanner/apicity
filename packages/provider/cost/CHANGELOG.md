@@ -41,6 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed Kling 4.0 Flash reference-to-video at $0.094 per output second without video references and $0.126 with video references (ac-7nze4a).
+
 - Price WaveSpeed Kling 4.0 text-to-video at its five resolution and dynamic range list rates, from $0.157 to $0.627 per output second (ac-jv17sl).
 
 - Price WaveSpeed Kling 4.0 Flash text-to-video at $0.094 per output second, with a five-second default (ac-71p2eg).

@@ -3376,3 +3376,24 @@ describe("wavespeed Wan 3.0 re-read 2026-11-30", () => {
     }
   });
 });
+
+describe("wavespeed sand-ai/magi-2/image-to-video", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/sand-ai-magi-2-image-to-video-2026-11-30.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    quotes: { inputs: Record<string, unknown>; price: number }[];
+  };
+
+  it.each(evidence.quotes)(
+    "matches the published quote of $price USD",
+    ({ inputs, price }) => {
+      const result = estimate(evidence.model, inputs);
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+    }
+  );
+});

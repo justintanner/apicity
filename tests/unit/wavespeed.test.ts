@@ -139,6 +139,7 @@ describe("wavespeed provider", () => {
       "kwaivgi",
       "openai",
       "prunaAi",
+      "sandAi",
       "skyworkAi",
       "microsoft",
     ]);
@@ -4088,5 +4089,74 @@ describe("wavespeed Wan 3.0 catalog parity 2026-11-30", () => {
       }
     }
     expect(defaults).toBe(17);
+  });
+});
+
+describe("WaveSpeed MAGI-2 image-to-video", () => {
+  const method = createWaveSpeed({ apiKey: "test" }).api.v3.sandAi.magi2
+    .imageToVideo;
+  const input = { image: "https://example.com/cat.jpg", prompt: "Blink." };
+  const catalog = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/sand-ai-magi-2-image-to-video-2026-11-30.json",
+      "utf8"
+    )
+  ).request_schema as {
+    required: string[];
+    properties: {
+      duration: { enum: number[]; default: number };
+      prompt: { maxLength: number };
+      aspect_ratio: { enum: string[] };
+      generate_audio: { default: boolean };
+    };
+  };
+
+  it("matches the fields, requirements and defaults in the live request schema", () => {
+    const schema = method.schema;
+    expect(Object.keys(schema.shape).sort()).toEqual(
+      Object.keys(catalog.properties).sort()
+    );
+    expect(z.toJSONSchema(schema).required?.sort()).toEqual(
+      [...catalog.required].sort()
+    );
+    expect(schema.parse(input)).toEqual(input);
+    expect(schema.shape.duration.description).toContain(
+      `WaveSpeed default: ${catalog.properties.duration.default}`
+    );
+    expect(schema.shape.generate_audio.description).toContain(
+      `WaveSpeed default: ${catalog.properties.generate_audio.default}`
+    );
+    expect(schema.shape.aspect_ratio.unwrap().options).toEqual(
+      catalog.properties.aspect_ratio.enum
+    );
+    expect(schema.safeParse({ ...input, aspect_ratio: "21:9" }).success).toBe(
+      false
+    );
+  });
+
+  it("enforces the prompt limit and every published whole-second duration", () => {
+    const { duration, prompt } = catalog.properties;
+    for (const seconds of duration.enum) {
+      expect(
+        method.schema.safeParse({ ...input, duration: seconds }).success
+      ).toBe(true);
+    }
+    for (const seconds of [3, 4.5, 31]) {
+      expect(
+        method.schema.safeParse({ ...input, duration: seconds }).success
+      ).toBe(false);
+    }
+    expect(
+      method.schema.safeParse({
+        ...input,
+        prompt: "a".repeat(prompt.maxLength),
+      }).success
+    ).toBe(true);
+    expect(
+      method.schema.safeParse({
+        ...input,
+        prompt: "a".repeat(prompt.maxLength + 1),
+      }).success
+    ).toBe(false);
   });
 });

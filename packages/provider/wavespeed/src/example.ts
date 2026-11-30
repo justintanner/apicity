@@ -616,6 +616,17 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.sandAi.magi2.imageToVideo": {
+    "source": "wavespeed/sand-ai-magi-2-image-to-video",
+    "payload": {
+      "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+      "prompt": "The cat slowly blinks.",
+      "duration": 4,
+      "generate_audio": false
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.skyworkAi.skyreelsV4.imageToVideo": {
     "source": "wavespeed/skywork-ai-skyreels-v4-image-to-video",
     "payload": {

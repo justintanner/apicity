@@ -68,7 +68,7 @@ describe("apicity frontier", () => {
       "r2v",
     ]);
     const i2v = envelope.data.find((row) => row.type === "i2v");
-    expect(i2v).toMatchObject({ models: "7/10", captured: "2026-11-30" });
+    expect(i2v).toMatchObject({ models: "8/10", captured: "2026-11-30" });
     const t2i = envelope.data.find((row) => row.type === "t2i");
     expect(t2i).toMatchObject({ models: "9/10", captured: "2026-11-25" });
     const i2i = envelope.data.find((row) => row.type === "i2i");
@@ -106,8 +106,14 @@ describe("apicity frontier", () => {
     };
     expect(envelope.ok).toBe(true);
     expect(envelope.data.length).toBeGreaterThan(10);
-    // MAGI-2 (#1) has no endpoint yet, so the rows start at #2.
     expect(envelope.data[0]).toMatchObject({
+      rank: 1,
+      model: "MAGI-2",
+      provider: "wavespeed",
+      dotPath: "api.v3.sandAi.magi2.imageToVideo",
+      price: { unit: "seconds", min: 0.08, max: 0.08 },
+    });
+    expect(envelope.data[1]).toMatchObject({
       rank: 2,
       model: "Dreamina Seedance 2.5",
       provider: "fal",
@@ -173,7 +179,7 @@ describe("apicity frontier", () => {
     expect(table).toContain("bytedance/seedance-2-5-flash");
     expect(table).toContain("kling-4.0/keyframe-to-video");
     expect(table).toContain("kling-4.0/flash-keyframe-to-video");
-    expect(table).toContain("not yet in apicity: MAGI-2, Utopai X, Boreal-H3");
+    expect(table).toContain("not yet in apicity: Utopai X, Boreal-H3");
     expect(table).not.toContain("SkyReels V4");
     expect(table).not.toContain("present");
   });

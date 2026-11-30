@@ -5550,6 +5550,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "wavespeed",
     {
       kind: "metered",
+      unit: "seconds",
+      source: {
+        url: "https://wavespeed.ai/models/sand-ai/magi-2/image-to-video",
+        asOf: "2026-11-30",
+      },
+    },
+    ["POST api.v3.sandAi.magi2.imageToVideo"]
+  ),
+  ...rows(
+    "wavespeed",
+    {
+      kind: "metered",
       unit: "images",
       source: {
         url: "https://wavespeed.ai/models/openai/gpt-image-2/text-to-image",

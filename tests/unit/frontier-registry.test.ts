@@ -179,7 +179,7 @@ const R2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
 ];
 
 const T2V_UNMAPPED = ["Utopai X", "MAGI-2"];
-const I2V_UNMAPPED = ["MAGI-2", "Utopai X", "Boreal-H3"];
+const I2V_UNMAPPED = ["Utopai X", "Boreal-H3"];
 const V2V_UNMAPPED: string[] = [];
 
 /**
@@ -1073,7 +1073,7 @@ describe("frontier snapshots", () => {
     ).toEqual(I2V_SEED.map((row) => [...row]));
     expect(snapshotProblems(snapshot)).toEqual([]);
     expect(unmappedNames(endpointMap)).toEqual(I2V_UNMAPPED);
-    expect(mappedCount(endpointMap)).toBe(7);
+    expect(mappedCount(endpointMap)).toBe(8);
     expect(Object.keys(endpointMap)).toHaveLength(10);
     // Kling 4.0 entered on 2026-11-30 through routes apicity already served:
     // fal's start-frame call and KIE's keyframe calls, Flash included.

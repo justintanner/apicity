@@ -2307,3 +2307,37 @@ export const WaveSpeedMicrosoftMaiImage2p7FlashEditRequestSchema = z.object({
       "Input image URLs (1-5). One image is edited; several are combined. Each input image adds to the price."
     ),
 });
+
+// The catalog and the model's downloadable schema agree on the required
+// prompt and the five aspect ratios (2026-11-30).
+export const WaveSpeedSandAiMagi2ImageToVideoRequestSchema = z.object({
+  image: z.string().min(1).describe("Public URL of the starting image."),
+  prompt: z
+    .string()
+    .max(15000)
+    .describe("Motion, camera and sound guidance, up to 15,000 characters."),
+  last_image: z
+    .string()
+    .min(1)
+    .optional()
+    .describe("Public URL of the optional last frame."),
+  aspect_ratio: z
+    .enum(["16:9", "9:16", "1:1", "4:3", "3:4"])
+    .optional()
+    .describe("Output aspect ratio. Defaults to the starting image's framing."),
+  duration: z
+    .number()
+    .int()
+    .min(4)
+    .max(30)
+    .optional()
+    .describe(
+      "Video length in whole seconds, from 4 to 30. WaveSpeed default: 5."
+    ),
+  generate_audio: z
+    .boolean()
+    .optional()
+    .describe(
+      "Generate audio with the video. WaveSpeed default: true. Audio does not change the price."
+    ),
+});

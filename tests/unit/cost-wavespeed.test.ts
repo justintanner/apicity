@@ -3400,3 +3400,24 @@ describe.each(["image-to-video", "text-to-video", "reference-to-video"])(
     );
   }
 );
+
+describe("WaveSpeed Kling 4.0 Flash image-to-video pricing", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/kwaivgi-kling-v4.0-flash-image-to-video-2026-11-30.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    quotes: { inputs: Record<string, unknown>; price: number }[];
+  };
+
+  it.each(evidence.quotes)(
+    "matches the published quote of $price USD",
+    ({ inputs, price }) => {
+      const result = estimate(evidence.model, inputs);
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+    }
+  );
+});

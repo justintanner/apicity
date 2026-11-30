@@ -2147,6 +2147,7 @@ describe("wavespeed kwaivgi/kling-video-o3-pro/video-edit", () => {
     const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
 
     expect(Object.keys(wavespeed.api.v3.kwaivgi)).toEqual([
+      "klingV4p0Flash",
       "klingVideoO3Pro",
       "klingImageV4p0",
     ]);
@@ -4271,4 +4272,44 @@ describe("WaveSpeed MAGI-2 reference-to-video", () => {
       ).toBe(false);
     }
   );
+});
+
+describe("WaveSpeed Kling 4.0 Flash image-to-video", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.kwaivgi
+    .klingV4p0Flash.imageToVideo.schema;
+  const catalog = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/kwaivgi-kling-v4.0-flash-image-to-video-2026-11-30.json",
+      "utf8"
+    )
+  ).request_schema as {
+    required: string[];
+    properties: {
+      duration: { enum: number[]; default: number };
+      aspect_ratio: { enum: string[] };
+    };
+  };
+
+  it("exposes the published fields, aspect ratios and duration limits", () => {
+    const input = { image: "https://example.com/cat.jpg", prompt: "Blink." };
+    expect(Object.keys(schema.shape).sort()).toEqual(
+      Object.keys(catalog.properties).sort()
+    );
+    expect(z.toJSONSchema(schema).required?.sort()).toEqual(
+      [...catalog.required].sort()
+    );
+    expect(schema.parse(input)).toEqual(input);
+    expect(schema.shape.aspect_ratio.unwrap().options).toEqual(
+      catalog.properties.aspect_ratio.enum
+    );
+    expect(schema.shape.duration.description).toContain(
+      `WaveSpeed default: ${catalog.properties.duration.default}`
+    );
+    for (const duration of catalog.properties.duration.enum) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(true);
+    }
+    for (const duration of [2, 3.5, 21]) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(false);
+    }
+  });
 });

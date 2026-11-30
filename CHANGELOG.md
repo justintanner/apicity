@@ -49,6 +49,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- WaveSpeed now animates a first frame with Kling 4.0 Flash at 720p for $0.094 per output second (ac-iv35dm).
+
 - `@apicity/fal` adds Kling 4.0 Flash video-to-video editing at 720p. `@apicity/cost` quotes the source and output duration at the published edit rate. (ac-qbknw2)
 - `@apicity/fal` adds Kling 4.0 Flash reference-to-video with 720p image, video and character references. `@apicity/cost` prices both reference modes. (ac-7vffam)
 - `@apicity/fal` adds Kling 4.0 Flash text-to-video with six aspect ratios. `@apicity/cost` prices its 720p output at $0.094 per second. (ac-vgbwfr)

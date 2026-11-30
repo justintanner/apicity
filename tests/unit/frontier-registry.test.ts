@@ -1079,6 +1079,11 @@ describe("frontier snapshots", () => {
       },
       { ...KIE_CREATE_TASK, modelId: "kling-4.0/keyframe-to-video" },
       { ...KIE_CREATE_TASK, modelId: "kling-4.0/flash-keyframe-to-video" },
+      {
+        provider: "wavespeed",
+        dotPath: "api.v3.kwaivgi.klingV4p0Flash.imageToVideo",
+        pricingKey: "kwaivgi/kling-v4.0-flash/image-to-video",
+      },
     ]);
   });
 

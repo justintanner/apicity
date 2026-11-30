@@ -41,6 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed Kling 4.0 Flash image-to-video at $0.094 per output second, with a five-second default (ac-iv35dm).
+
 - Price fal `kling/v4/flash/video-to-video` at $0.063 per billable second. Billable seconds equal `output + max(total input, output)`. Supply `costHints.inputDurationSeconds` for all video inputs. With companion videos and no explicit output duration, supply `costHints.durationSeconds` for the source length. (ac-qbknw2)
 - Price fal `kling/v4/flash/reference-to-video` at $0.094 per output second for image references. Video references cost $0.063 per second on output plus the greater of output and total input duration. Supply the latter in `costHints.inputDurationSeconds`, including video elements. (ac-7vffam)
 - Price fal `kling/v4/flash/text-to-video` at $0.094 per output second at 720p. (ac-vgbwfr)

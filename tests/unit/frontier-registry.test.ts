@@ -1665,6 +1665,11 @@ describe("frontier video snapshots", () => {
         dotPath: "kling.v4.referenceToVideo",
         pricingKey: "kling/v4/reference-to-video",
       },
+      {
+        provider: "fal",
+        dotPath: "kling.v4.flash.referenceToVideo",
+        pricingKey: "kling/v4/flash/reference-to-video",
+      },
       { ...KIE_CREATE_TASK, modelId: "kling-4.0/reference-to-video" },
       { ...KIE_CREATE_TASK, modelId: "kling-4.0/flash-reference-to-video" },
     ]);

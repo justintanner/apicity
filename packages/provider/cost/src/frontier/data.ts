@@ -1723,6 +1723,11 @@ export const FRONTIER = {
             pricingKey: "kling/v4/reference-to-video",
           },
           {
+            provider: "fal",
+            dotPath: "kling.v4.flash.referenceToVideo",
+            pricingKey: "kling/v4/flash/reference-to-video",
+          },
+          {
             provider: "kie",
             dotPath: "api.v1.jobs.createTask",
             modelId: "kling-4.0/reference-to-video",

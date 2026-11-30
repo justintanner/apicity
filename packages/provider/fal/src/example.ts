@@ -1651,6 +1651,18 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST kling.v4.flash.referenceToVideo": {
+    "source": "fal/kling-v4-flash-reference-to-video",
+    "payload": {
+      "prompt": "The cat in @Image1 blinks and turns toward the camera.",
+      "image_urls": [
+        "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+      ],
+      "duration": 3
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST kling.v4.flash.textToVideo": {
     "source": "fal/kling-v4-flash-text-to-video",
     "payload": {

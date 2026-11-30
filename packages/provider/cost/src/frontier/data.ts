@@ -1055,6 +1055,11 @@ export const FRONTIER = {
             pricingKey: "kling/v4/image-to-video",
           },
           {
+            provider: "fal",
+            dotPath: "kling.v4.flash.imageToVideo",
+            pricingKey: "kling/v4/flash/image-to-video",
+          },
+          {
             provider: "kie",
             dotPath: "api.v1.jobs.createTask",
             modelId: "kling-4.0/keyframe-to-video",

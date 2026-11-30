@@ -1642,6 +1642,15 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST kling.v4.flash.imageToVideo": {
+    "source": "fal/kling-v4-flash-image-to-video",
+    "payload": {
+      "start_image_url": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+      "duration": 3
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST kling.v4.imageToImage": {
     "source": "fal/kling-v4-image-to-image",
     "payload": {

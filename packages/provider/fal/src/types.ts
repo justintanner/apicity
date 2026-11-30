@@ -35,6 +35,9 @@ export type {
   FalKlingV4ReferenceToVideoRequest,
   FalKlingV4ReferenceToVideoRequestInput,
   FalKlingV4ReferenceToVideoParsedRequest,
+  FalKlingV4FlashImageToVideoRequest,
+  FalKlingV4FlashImageToVideoRequestInput,
+  FalKlingV4FlashImageToVideoParsedRequest,
   FalKlingV4ImageToVideoRequest,
   FalKlingV4ImageToVideoRequestInput,
   FalKlingV4ImageToVideoParsedRequest,
@@ -956,6 +959,7 @@ import type {
   FalHeygenV2VideoAgentRequest,
   FalKlingV4VideoToVideoEditRequest,
   FalKlingV4ReferenceToVideoRequest,
+  FalKlingV4FlashImageToVideoRequest,
   FalKlingV4ImageToVideoRequest,
   FalKlingV4ImageToImageRequest,
   FalKlingV4TextToImageRequest,
@@ -8219,6 +8223,22 @@ export interface FalRunKlingV4Namespace {
   ) => Promise<FalKlingV4ImageToVideoResponse>) & {
     schema: ApicitySchema<FalKlingV4ImageToVideoRequest>;
   };
+}
+
+export type FalKlingV4FlashImageToVideoResponse =
+  FalKlingV4ImageToVideoResponse;
+
+export interface FalRunKlingV4FlashNamespace {
+  imageToVideo: ((
+    params: FalKlingV4FlashImageToVideoRequest,
+    signal?: AbortSignal
+  ) => Promise<FalKlingV4FlashImageToVideoResponse>) & {
+    schema: ApicitySchema<FalKlingV4FlashImageToVideoRequest>;
+  };
+}
+
+export interface FalRunKlingV4Namespace {
+  flash: FalRunKlingV4FlashNamespace;
 }
 
 export interface FalKlingV4ImageToImageResponse {

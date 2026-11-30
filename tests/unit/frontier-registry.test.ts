@@ -1066,13 +1066,16 @@ describe("frontier snapshots", () => {
     expect(unmappedNames(endpointMap)).toEqual(I2V_UNMAPPED);
     expect(mappedCount(endpointMap)).toBe(8);
     expect(Object.keys(endpointMap)).toHaveLength(10);
-    // Kling 4.0 entered on 2026-11-30 through routes apicity already served:
-    // fal's start-frame call and KIE's keyframe calls, Flash included.
     expect(endpointMap["Kling 4.0"]).toEqual([
       {
         provider: "fal",
         dotPath: "kling.v4.imageToVideo",
         pricingKey: "kling/v4/image-to-video",
+      },
+      {
+        provider: "fal",
+        dotPath: "kling.v4.flash.imageToVideo",
+        pricingKey: "kling/v4/flash/image-to-video",
       },
       { ...KIE_CREATE_TASK, modelId: "kling-4.0/keyframe-to-video" },
       { ...KIE_CREATE_TASK, modelId: "kling-4.0/flash-keyframe-to-video" },

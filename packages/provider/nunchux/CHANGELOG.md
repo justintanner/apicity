@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Validate the Wan 2.7 generation tiers (720P and 1080P), duration (2–15 whole seconds) and five-reference-image limit on the Alibaba video synthesis endpoint (ac-mhe4t0).
+
 - `v1.bytedance.contents.generations.tasks` lists `dreamina-seedance-2-0-fast-260128` and `dreamina-seedance-2-0-mini-260615` and accepts `resolution: "1080p"` for `dreamina-seedance-2-0-260128`. Free probes on 2026-11-30 showed that Nunchux forwards 1080p for that model and answers `400 unpriced_request` for it on 2.5, 2.0 Fast and 2.0 Mini, so the schema refuses those three at 1080p. An id that arrives through the alias keeps its own resolutions (ac-x7o161).
 
 - The `v1.alibaba.services.aigc.videoGeneration.videoSynthesis` schema descriptions now give HappyHorse's `watermark` default (true, unlike Wan's false) and its media limits: one `first_frame`, or 1 to 9 `reference_image`s, and no clip or audio (ac-kyvbsd).

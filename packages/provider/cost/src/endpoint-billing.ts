@@ -97,7 +97,9 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     {
       kind: "metered",
       unit: "seconds",
-      source: { url: "https://nunchux.ai/pricing", asOf: "2026-11-30" },
+      reason:
+        "Bills output seconds by resolution. Wan 2.7 reference-to-video also bills up to five input video seconds per request.",
+      source: { url: "https://api.nunchux.com/pricing", asOf: "2026-11-30" },
     },
     ["POST v1.alibaba.services.aigc.videoGeneration.videoSynthesis"]
   ),

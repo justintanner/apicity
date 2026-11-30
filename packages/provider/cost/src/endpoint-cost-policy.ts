@@ -90,6 +90,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     rationale: "Free task status poll; no job slot or compute charge",
   },
   {
+    match: {
+      provider: "nunchux",
+      method: "POST",
+      dotPath: "v1.alibaba.services.aigc.videoGeneration.videoSynthesis",
+    },
+    tier: "prohibitive",
+    rationale:
+      "Bills generated video seconds and applicable input video seconds at the selected model and resolution rate",
+  },
+  {
     match: { provider: "nunchux" },
     tier: "prohibitive",
     rationale: "Media generation costs depend on model and inputs",

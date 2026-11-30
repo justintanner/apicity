@@ -39,6 +39,40 @@ describe("nunchux", () => {
       schema.safeParse({ ...body, parameters: { duration: 1 } }).success
     ).toBe(false);
   });
+  it("checks Wan 2.7 generation limits on each documented model", () => {
+    const { schema } =
+      createNunchux().v1.alibaba.services.aigc.videoGeneration.videoSynthesis;
+    const input = { prompt: "A fox running" };
+    for (const model of ["wan2.7-t2v", "wan2.7-i2v", "wan2.7-r2v"]) {
+      for (const parameters of [
+        undefined,
+        { resolution: "720P", duration: 2 },
+        { resolution: "1080P", duration: 15 },
+      ]) {
+        expect(schema.safeParse({ model, input, parameters }).success).toBe(
+          true
+        );
+      }
+      for (const parameters of [{ resolution: "480P" }, { duration: 16 }]) {
+        expect(schema.safeParse({ model, input, parameters }).success).toBe(
+          false
+        );
+      }
+    }
+    const references = Array.from({ length: 6 }, () => ({
+      type: "reference_image",
+      url: "https://example.com/fox.jpg",
+    }));
+    const r2v = (media: typeof references) =>
+      schema.safeParse({ model: "wan2.7-r2v", input: { ...input, media } })
+        .success;
+    expect(r2v(references.slice(0, 5))).toBe(true);
+    expect(r2v(references)).toBe(false);
+    for (const model of ["wan2.7-image", "wan2.7-image-pro"]) {
+      expect(schema.safeParse({ model, input }).success).toBe(false);
+    }
+  });
+
   it("parses the recorded Wan 3.0 reference-to-video request and rejects an unknown media type", () => {
     const { schema } =
       createNunchux().v1.alibaba.services.aigc.videoGeneration.videoSynthesis;

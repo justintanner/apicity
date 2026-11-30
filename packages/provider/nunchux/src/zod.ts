@@ -6,76 +6,107 @@ const NunchuxAlibabaVideoModelAliasSchema = z
     /^(wan\d+\.\d+-(t2v|i2v|r2v|video|videoedit)|happyhorse-\d+\.\d+-(t2v|i2v|r2v|video-edit))(-[a-z]+)?$/
   );
 
-export const NunchuxAlibabaVideoSynthesisRequestSchema = z.object({
-  model: z
-    .enum([
-      "wan3.0-video",
-      "wan3.0-video-prime",
-      "wan2.7-t2v",
-      "wan2.7-i2v",
-      "wan2.7-r2v",
-      "wan2.7-videoedit",
-      "happyhorse-1.1-t2v",
-      "happyhorse-1.1-i2v",
-      "happyhorse-1.1-r2v",
-      "happyhorse-1.0-t2v",
-      "happyhorse-1.0-i2v",
-      "happyhorse-1.0-r2v",
-      "happyhorse-1.0-video-edit",
-    ])
-    .or(NunchuxAlibabaVideoModelAliasSchema),
-  input: z.object({
-    prompt: z
-      .string()
-      .describe(
-        "Name references by kind and position, for example Image 1, Video 1 or Audio 1."
-      ),
-    media: z
-      .array(
-        z.object({
-          type: z.enum([
-            "first_frame",
-            "last_frame",
-            "driving_audio",
-            "reference_image",
-            "reference_video",
-            "reference_audio",
-            "video",
-          ]),
-          url: z.url().describe("Public URL the provider can fetch."),
-        })
-      )
-      .optional()
-      .describe(
-        "Omit for text-to-video. A first frame and a reference set cannot be combined. Wan 3.0 and Prime accept up to 10 reference images, reference_video clips with up to 15 billable input seconds (30 seconds maximum including output), and up to 5 reference audio items totaling 15 seconds. Wan 2.7 accepts up to 5 reference images or reference clips. Wan 2.7 Video Edit takes a 2–10 second source clip. HappyHorse takes one first_frame or 1 to 9 reference images, and no clip or audio."
-      ),
-  }),
-  parameters: z
-    .object({
-      resolution: z
-        .enum(["480P", "720P", "1080P"])
+const WAN_2P7_GENERATION = new Set(["wan2.7-t2v", "wan2.7-i2v", "wan2.7-r2v"]);
+
+export const NunchuxAlibabaVideoSynthesisRequestSchema = z
+  .object({
+    model: z
+      .enum([
+        "wan3.0-video",
+        "wan3.0-video-prime",
+        "wan2.7-t2v",
+        "wan2.7-i2v",
+        "wan2.7-r2v",
+        "wan2.7-videoedit",
+        "happyhorse-1.1-t2v",
+        "happyhorse-1.1-i2v",
+        "happyhorse-1.1-r2v",
+        "happyhorse-1.0-t2v",
+        "happyhorse-1.0-i2v",
+        "happyhorse-1.0-r2v",
+        "happyhorse-1.0-video-edit",
+      ])
+      .or(NunchuxAlibabaVideoModelAliasSchema),
+    input: z.object({
+      prompt: z
+        .string()
+        .describe(
+          "Name references by kind and position, for example Image 1, Video 1 or Audio 1."
+        ),
+      media: z
+        .array(
+          z.object({
+            type: z.enum([
+              "first_frame",
+              "last_frame",
+              "driving_audio",
+              "reference_image",
+              "reference_video",
+              "reference_audio",
+              "video",
+            ]),
+            url: z.url().describe("Public URL the provider can fetch."),
+          })
+        )
         .optional()
         .describe(
-          "Defaults to 1080P, the most expensive tier. 480P is available on Wan 3.0, Wan 3.0 Prime and HappyHorse 1.1."
+          "Omit for text-to-video. A first frame and a reference set cannot be combined. Wan 3.0 and Prime accept up to 10 reference images, reference_video clips with up to 15 billable input seconds (30 seconds maximum including output), and up to 5 reference audio items totaling 15 seconds. Wan 2.7 i2v accepts a first frame, an optional last frame and optional driving audio. Wan 2.7 r2v accepts up to 5 reference images and bills up to 5 input seconds across all reference videos. Wan 2.7 Video Edit takes a 2–10 second source clip. HappyHorse takes one first_frame or 1 to 9 reference images, and no clip or audio."
         ),
-      duration: z
-        .number()
-        .int()
-        .min(2)
-        .max(30)
-        .optional()
-        .describe(
-          "Output seconds, default 5. Wan 3.0 accepts 2–30, Wan 2.7 accepts 2–15 (2–10 for edits), and HappyHorse accepts 3–15."
-        ),
-      watermark: z
-        .boolean()
-        .optional()
-        .describe(
-          "Defaults to false on Wan. HappyHorse defaults to true and marks the lower-right corner unless this is false."
-        ),
-    })
-    .optional(),
-});
+    }),
+    parameters: z
+      .object({
+        resolution: z
+          .enum(["480P", "720P", "1080P"])
+          .optional()
+          .describe(
+            "Defaults to 1080P, the most expensive tier. 480P is available on Wan 3.0, Wan 3.0 Prime and HappyHorse 1.1."
+          ),
+        duration: z
+          .number()
+          .int()
+          .min(2)
+          .max(30)
+          .optional()
+          .describe(
+            "Output seconds, default 5. Wan 3.0 accepts 2–30, Wan 2.7 accepts 2–15 (2–10 for edits), and HappyHorse accepts 3–15."
+          ),
+        watermark: z
+          .boolean()
+          .optional()
+          .describe(
+            "Defaults to false on Wan. HappyHorse defaults to true and marks the lower-right corner unless this is false."
+          ),
+      })
+      .optional(),
+  })
+  .superRefine(({ model, parameters, input }, ctx) => {
+    if (!WAN_2P7_GENERATION.has(model)) return;
+    if (parameters?.resolution === "480P") {
+      ctx.addIssue({
+        code: "custom",
+        path: ["parameters", "resolution"],
+        message: "Wan 2.7 supports 720P and 1080P.",
+      });
+    }
+    if (parameters?.duration !== undefined && parameters.duration > 15) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["parameters", "duration"],
+        message: "Wan 2.7 generation accepts 2 to 15 whole seconds.",
+      });
+    }
+    if (
+      model === "wan2.7-r2v" &&
+      input.media &&
+      input.media.filter((item) => item.type === "reference_image").length > 5
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["input", "media"],
+        message: "Wan 2.7 accepts up to five reference images.",
+      });
+    }
+  });
 export type NunchuxAlibabaVideoSynthesisRequest = z.input<
   typeof NunchuxAlibabaVideoSynthesisRequestSchema
 >;

@@ -15796,6 +15796,37 @@ export type FalBytedanceSeedance2p5FlashReferenceToVideoRequestInput =
 export type FalBytedanceSeedance2p5FlashReferenceToVideoParsedRequest =
   z.output<typeof FalBytedanceSeedance2p5FlashReferenceToVideoRequestSchema>;
 
+// fal queue OpenAPI, Seedance25FlashTextToVideoInput (2026-11-30).
+// Prompt is required. Resolution is 480p or 720p. Duration is "auto" or a
+// digit string from "4" to "30". There is no draft request field.
+export const FalBytedanceSeedance2p5FlashTextToVideoRequestSchema = z.object({
+  prompt: z.string().describe("The text prompt used to generate the video."),
+  resolution:
+    FalBytedanceSeedance2p5FlashImageToVideoRequestSchema.shape.resolution,
+  duration:
+    FalBytedanceSeedance2p5FlashImageToVideoRequestSchema.shape.duration,
+  aspect_ratio: Seedance2p5AspectRatioSchema.default("auto").describe(
+    "The aspect ratio of the generated video. Use 16:9 for landscape, 9:16 for portrait, 1:1 for square, 21:9 for ultrawide, or auto to let the model decide."
+  ),
+  ...FalBytedanceSeedance2p5FlashImageToVideoRequestSchema.pick({
+    generate_audio: true,
+    bitrate_mode: true,
+    codec: true,
+    output_format: true,
+    return_last_frame: true,
+  }).shape,
+  end_user_id:
+    FalBytedanceSeedance2p5FlashImageToVideoRequestSchema.shape.end_user_id,
+});
+export type FalBytedanceSeedance2p5FlashTextToVideoRequest = z.input<
+  typeof FalBytedanceSeedance2p5FlashTextToVideoRequestSchema
+>;
+export type FalBytedanceSeedance2p5FlashTextToVideoRequestInput =
+  FalBytedanceSeedance2p5FlashTextToVideoRequest;
+export type FalBytedanceSeedance2p5FlashTextToVideoParsedRequest = z.output<
+  typeof FalBytedanceSeedance2p5FlashTextToVideoRequestSchema
+>;
+
 // Bytedance Seedance 2.5 US reference-to-video. The per-modality caps are
 // documented in the field descriptions only (fal's 422 validator does not
 // report them); together they also bound the documented 50-file total.
@@ -19514,6 +19545,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
     FalBytedanceSeedance2p5FlashImageToVideoRequestSchema,
   "bytedance/seedance-2.5/flash/reference-to-video":
     FalBytedanceSeedance2p5FlashReferenceToVideoRequestSchema,
+  "bytedance/seedance-2.5/flash/text-to-video":
+    FalBytedanceSeedance2p5FlashTextToVideoRequestSchema,
   "bytedance/seedance-2.5/us/text-to-video":
     FalBytedanceSeedance2p5UsTextToVideoRequestSchema,
   "bytedance/seedance-2.0/us/reference-to-video":

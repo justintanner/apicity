@@ -282,7 +282,7 @@ describe("classifyNpmAuth verdicts", () => {
     expectNoTokenLeak(message);
   });
 
-  it("reports ok and names the account when npm whoami succeeds", () => {
+  it("reports the account and limits of a successful npm whoami", () => {
     const result = classify({
       whoami: { ok: true, account: "apicity-publisher" },
       ping: null,
@@ -293,6 +293,9 @@ describe("classifyNpmAuth verdicts", () => {
     expect(result.exitCode).toBe(0);
     expect(result.ok).toBe(true);
     expect(message).toContain("apicity-publisher");
+    expect(message.split("\n")).toContain(
+      "npm whoami confirms login only. npm checks publish rights and the 2FA bypass at publish time."
+    );
     expectNoTokenLeak(message);
   });
 

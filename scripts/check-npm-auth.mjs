@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 
 /**
- * Diagnose the npm publish credential.
+ * Check that the npm publish credential authenticates with npm whoami.
+ * npm evaluates publish rights and the token's 2FA bypass at publish time.
  *
  * All of the I/O lives here and none of the classification does: this file
  * collects facts — the 1Password read, the host npmrc read, the digest, the

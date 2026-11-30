@@ -280,10 +280,30 @@ here. Identify a step by name, never by number.
 The publishing account is the sole maintainer of `@apicity/openai`, so a dead
 token blocks every release.
 
-**Mint a granular access token.** It needs read and write on the `@apicity`
-scope. Do _not_ use a legacy classic token — the release flow assumes the
-granular `npm_`-prefixed form, and `pnpm run check:npm-auth` reports anything
-without that prefix as `secret-malformed`.
+**Mint a granular access token for the current direct-publish workflow.**
+
+1. Under **Packages and scopes**, select **Read and write (publish and stage)**
+   for the `@apicity` scope. **Read and write (stage only)** allows a release
+   to be staged for maintainer approval and cannot run a direct `npm publish`.
+2. Tick **Bypass two-factor authentication**. npm leaves this box unchecked by
+   default. Without it, login and release gates can succeed before the
+   non-interactive publish fails with `EOTP`.
+   [Creating a granular token](https://docs.npmjs.com/creating-and-viewing-access-tokens/)
+3. Check **Publishing access** on each package. It must allow a granular token
+   with bypass enabled. **Require two-factor authentication and disallow tokens**
+   blocks this workflow even when the token has bypass enabled.
+   [Package publishing access](https://docs.npmjs.com/requiring-2fa-for-package-publishing-and-settings-modification)
+4. Choose an expiration date and rotate before it. The npm token guide lets
+   you select a date without stating a maximum. npm's published policy for new
+   write tokens gives a seven-day default and a 90-day maximum.
+   [npm token guide](https://docs.npmjs.com/about-access-tokens) ·
+   [npm token lifetime policy](https://github.blog/changelog/2025-09-29-strengthening-npm-security-important-changes-to-authentication-and-token-management/)
+
+npm targets January 2027 for removing direct publishing with bypass tokens.
+After that change this release workflow will need trusted publishing (OIDC)
+or staged publishing with maintainer approval.
+[npm's direct-publish timeline](https://github.blog/changelog/2026-07-31-restricting-npm-bypass-2fa-granular-access-tokens/) ·
+[Stage-only tokens](https://github.blog/changelog/2026-09-18-stage-only-npm-tokens-for-safer-automation/)
 
 **Store it in 1Password, then redeploy so the host picks it up.** There is one
 publish credential on this rig, reachable two ways:
@@ -317,10 +337,22 @@ Once the container is back, confirm the result with:
 pnpm run check:npm-auth
 ```
 
-Exit 0 names the authenticated account. Exit 1 (`credential-rejected`) means the
+Exit 0 names the account returned by `npm whoami`. It confirms login only.
+npm checks publish rights and the 2FA bypass at publish time.
+The check expects a granular `npm_`-prefixed token and reports a value
+without that prefix as `secret-malformed`. Exit 1 (`credential-rejected`) means the
 registry is healthy and refused the token. Exit 2 (`registry-unreachable`) means
 the check could not reach the registry and proves nothing about the token —
 retry rather than rotating. Exit 3/4 mean the secret is missing or malformed.
+
+**Rotation symptoms**
+
+- `E401` from `npm whoami` with a healthy registry means the stored token
+  has expired or been revoked.
+- `EOTP` from a non-interactive `npm publish` after login succeeds means
+  the token is missing **Bypass two-factor authentication**. Check the
+  package's publishing access as well.
+- `E_STAGE_REQUIRED` from `npm publish` means the token is stage-only.
 
 **If you need a working `npm` before the redeploy lands**, re-read the token
 into the shell you are sitting in:
@@ -348,8 +380,6 @@ check was built for:
 | 2026-08-30 | `npm whoami` → `E401`, `npm ping` → `PONG` (registry healthy)         |
 | 2026-08-30 | rotated in 1Password; container predates it, so `$NPM_TOKEN` is stale |
 | 2026-08-31 | `check:npm-auth` exits 0, warns `$NPM_TOKEN` differs from 1Password   |
-
-That is consistent with a ~90-day granular-token lifetime and no notification.
 
 **Then re-pour the release:**
 

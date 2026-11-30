@@ -276,6 +276,7 @@ function decide({ tokenFingerprint, whoami, ping }) {
       exitCode: 0,
       lines: [
         `ok: ${SECRET_REFERENCE} authenticates to the npm registry as ${whoami.account}.`,
+        "npm whoami confirms login only. npm checks publish rights and the 2FA bypass at publish time.",
       ],
     };
   }

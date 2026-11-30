@@ -43,8 +43,11 @@ const KLING_JUNE_CAPTURE =
   "Old capture (06-28), billed before KIE repriced Kling on 2026-11-05. The feed today prints the table's rate";
 const SEEDANCE_CAPTURE =
   "Old capture (10-22). The pricebook today is 0.1028/s, the table's rate";
+// The charsheet R2V receipt (349200 micros) is the 5 s 720p list 347520
+// plus 1680 for one reference image. It is not the 5.024 s file, so that
+// recording agrees and is not listed here.
 const GEMINI_OMNI_RECEIPT =
-  "One 360p 3s clip billed 73664 micros on 2026-11-19. The public and account pricebooks that day are 23172 micros/s, so 3s is 69516. The 3.029s file does not explain the gap, so the table keeps 23172";
+  "One 360p 3s clip billed 73664 micros on 2026-11-19. A free quote of that body on 2026-11-30 is 34758 micros, half of the list 69516 (3s x 23172) under the 50% promotion. The 3.029s file is neither figure, so the table keeps the list rate.";
 
 // Each reason quotes the model's row in the verdict table of
 // docs/cost-learning-pass-1.md, and "quotes each listed call's reason" below

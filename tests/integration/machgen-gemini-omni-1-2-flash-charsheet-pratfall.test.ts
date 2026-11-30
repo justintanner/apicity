@@ -20,15 +20,15 @@ import { recordingExists, setupPolly, teardownPolly } from "../harness";
 // and no music. A free R2V POST with duration_secs 999 (task
 // 37e5c7a5-a623-428f-af0e-a187308451bc) returned HTTP 400 before reserving
 // and left the wallet unchanged. One billed attempt only (mayor ruling on
-// ac-x46z98). The receipt was 349200 micros, not the 347520 quote: 5.024 s
-// at the 720p rate, which matches the 5.03 s file (720x1280, 24 fps, with
-// an AAC track). MachGen's Gemini T2V receipt also billed past its quote
-// (machgen-gemini-omni-1-2-flash.test.ts). The estimate stays on the
-// published rate.
+// ac-x46z98). The receipt was 349200 micros: the 347520 list for five
+// seconds at 720p plus 1680 for the one reference image. The 5.024 s file
+// is not the reason. A free quote of this shape on 2026-11-30 was 174600
+// micros, half of 349200 under the 50% promotion that ends 2026-11-30T16:00Z.
 const RATE_MICROS = 69504;
 const SECONDS = 5;
+const IMAGE_MICROS = 1680;
 const QUOTE_MICROS = RATE_MICROS * SECONDS;
-const RECEIPT_MICROS = 349200;
+const RECEIPT_MICROS = QUOTE_MICROS + IMAGE_MICROS;
 const CREDIT_MICROS = 0;
 const NET_MICROS = RECEIPT_MICROS - CREDIT_MICROS;
 const FLOOR_MICROS = 10_000_000;
@@ -71,10 +71,10 @@ describe("MachGen Gemini Omni 1.2 Flash charsheet pratfall", () => {
       );
       const estimate = computeEstimate({ provider: "machgen", payload });
       expect(estimate.warnings).toEqual([]);
-      expect(Math.round(estimate.usd * 1e6)).toBe(QUOTE_MICROS);
+      expect(Math.round(estimate.usd * 1e6)).toBe(RECEIPT_MICROS);
       expect(estimate.usd).toBeLessThanOrEqual(RECORDING_CEILING_USD);
       const before = await balance(apiKey);
-      if (before - QUOTE_MICROS < FLOOR_MICROS) {
+      if (before - RECEIPT_MICROS < FLOOR_MICROS) {
         throw new Error(
           `wallet ${before} micros would fall under ${FLOOR_MICROS} after this call`
         );

@@ -25,6 +25,8 @@ const has = (p: Record<string, unknown>, key: string) =>
 // what remains after reference_video_start_secs "is what is billed" (docs).
 // Receipts confirm it on Seedance 2.5, 2.0 Fast and 2.0 Mini, MiniMax-H3 and
 // H3-Turbo, and Wan 3.0, whose single rate covers both (ac-ks4no2).
+// Gemini-Omni-1.2-Flash does not use that rate: a reference-video second is
+// $0.008688 and a reference image is $0.001680, at every height (ac-3vbvbv).
 const inputVideo = (p: Record<string, unknown>) =>
   has(p, "src_video_urls") && p.task_type === "R2V";
 
@@ -305,6 +307,139 @@ const h3Flat = (p: Record<string, unknown>) =>
   h3Mode(p) === "r2v-video" ||
   h3Mode(p) === "upscale" ||
   h3Mode(p) === "sharpen";
+
+// Gemini-Omni-1.2-Flash reference charges, list USD, verified with the free
+// POST /api/v0/generate/quote on 2026-11-30. Quotes that day were the 50%
+// promotion (it ends 2026-11-30T16:00Z); these figures are twice the quote.
+// A reference image is $0.001680, flat, at every height and independent of
+// duration. A reference-video second is $0.008688, including audio, at every
+// height: one eighth of the 720p output rate, not of the requested height.
+// An edit bills the source's length at the requested height, plus that video
+// rate on the same length, and ignores duration_secs. An extend bills at most
+// ten seconds of the source at that rate, and only the new seconds, at the
+// source frame's short side snapped up to 360/720/1080/2160. The request's
+// video_config.height is ignored, so the tier comes from costHints. An
+// upscale stays output-only and takes no image or reference-video extra.
+const GEMINI = "Gemini-Omni-1.2-Flash";
+const GEMINI_TIERS = [360, 720, 1080, 2160] as const;
+const GEMINI_IMAGE_USD = 1680 / 1e6;
+const GEMINI_VIDEO_USD = 8688 / 1e6;
+const GEMINI_EXTEND_INPUT_CAP = 10;
+const GEMINI_REPLACED_WARNINGS = new Set([
+  "MachGen bills input plus output seconds; pass costHints.inputDurationSeconds.",
+  "MachGen renders an edit at its source's length; pass costHints.inputDurationSeconds for one reference video, or costHints.durationSeconds.",
+]);
+
+function geminiNamedTier(raw: string | undefined): string | undefined {
+  if (raw === undefined) return undefined;
+  const token = raw.trim().toLowerCase().replace(/p$/, "");
+  if (token === "4k") return "2160";
+  const n = Number(token);
+  const tier = GEMINI_TIERS.find((t) => t === n);
+  return tier === undefined ? undefined : String(tier);
+}
+
+// Pixels win over inputResolution. A short side above 2160 fails closed
+// instead of falling through to a named tier.
+function geminiExtendTier(hints?: CostHints): string | undefined {
+  const width = hints?.inputWidth;
+  const heightPx = hints?.inputHeight;
+  if (
+    typeof width === "number" &&
+    width > 0 &&
+    Number.isFinite(width) &&
+    typeof heightPx === "number" &&
+    heightPx > 0 &&
+    Number.isFinite(heightPx)
+  ) {
+    const tier = GEMINI_TIERS.find((t) => Math.min(width, heightPx) <= t);
+    return tier === undefined ? undefined : String(tier);
+  }
+  return geminiNamedTier(hints?.inputResolution);
+}
+
+function geminiVideoSeconds(
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined {
+  if (!inputVideo(p)) return 0;
+  if (p.reference_video_operation === "edit") return editSeconds(p, hints);
+  const input = hintInputSeconds(hints);
+  if (input === undefined) return undefined;
+  return p.reference_video_operation === "extend"
+    ? Math.min(input, GEMINI_EXTEND_INPUT_CAP)
+    : input;
+}
+
+function geminiUnits(
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined {
+  if (!pricedTask(p)) return undefined;
+  if (p.task_type === "UPSCALE") return upscaleSeconds(p, hints);
+  if (has(p, "src_task_ids")) return undefined;
+  if (audioUnset(p)) return undefined;
+  // Missing the extend tier must fail in units(). A required selector that
+  // misses only says "missing required selector(s): height" and drops warn().
+  if (
+    p.reference_video_operation === "extend" &&
+    (!inputVideo(p) || geminiExtendTier(hints) === undefined)
+  )
+    return undefined;
+  return outputSeconds(p, hints);
+}
+
+function geminiExtra(
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined {
+  if (!pricedTask(p) || p.task_type === "UPSCALE") return 0;
+  const video = geminiVideoSeconds(p, hints);
+  if (video === undefined) return undefined;
+  const images = Array.isArray(p.src_image_urls) ? p.src_image_urls.length : 0;
+  return images * GEMINI_IMAGE_USD + video * GEMINI_VIDEO_USD;
+}
+
+function geminiWarn(p: Record<string, unknown>, hints?: CostHints): string[] {
+  if (String(p.model) !== GEMINI || p.task_type === "UPSCALE" || !pricedTask(p))
+    return warn(p, hints);
+  const messages: string[] = [];
+  if (p.reference_video_operation === "extend") {
+    if (!inputVideo(p)) {
+      messages.push(
+        "MachGen bills a Gemini Omni extend from its source video; pass src_video_urls."
+      );
+    } else if (geminiExtendTier(hints) === undefined) {
+      messages.push(
+        "MachGen bills a Gemini Omni extend at the source frame's short side, snapped up to 360, 720, 1080 or 2160, and ignores video_config.height; pass costHints.inputWidth and costHints.inputHeight, or costHints.inputResolution."
+      );
+    }
+  }
+  if (
+    p.reference_video_operation === "edit" &&
+    editSeconds(p, hints) === undefined
+  ) {
+    messages.push(
+      "MachGen renders a Gemini Omni edit at its source's length and bills that length as reference video; pass costHints.inputDurationSeconds for one reference video, or costHints.durationSeconds."
+    );
+  } else if (inputVideo(p) && hintInputSeconds(hints) === undefined) {
+    messages.push(
+      "MachGen bills each Gemini Omni reference-video second at $0.008688; pass costHints.inputDurationSeconds."
+    );
+  }
+  const rest = warn(p, hints).filter((m) => !GEMINI_REPLACED_WARNINGS.has(m));
+  return [...messages, ...rest];
+}
+
+const geminiHeight: PerUnitPricing["select"][number] = {
+  name: "height",
+  required: true,
+  pick: (p, hints) =>
+    p.reference_video_operation === "extend"
+      ? geminiExtendTier(hints)
+      : height.pick(p),
+};
+
 export const machgen: Record<string, ModelPricing> = {
   ...machgenImages,
   "MiniMax-H3": {
@@ -375,37 +510,40 @@ export const machgen: Record<string, ModelPricing> = {
   // (tests/fixtures/machgen-evidence/machgen-gemini-omni-pricebook-2026-11-30.json).
   // The task_type-null rows are 23172 / 69504 / 104256 / 208512 micros per
   // second at 360p / 720p / 1080p / 2160p, unchanged since 2026-11-19.
-  // generation_credit_percent is 0, and there is no has_input_video axis,
-  // so the table bills a reference video's seconds at the output rate. The
-  // docs state lower reference-video and reference-image charges, which
-  // ac-3vbvbv will model and verify with the free quote. The UPSCALE rows
-  // are 34752 / 34752 / 139008 at 720p / 1080p / 2160p, billed on output
-  // seconds only (upscaleSeconds).
+  // generation_credit_percent is 0. Reference images and reference video are
+  // not that rate: geminiExtra adds $0.001680 per image and $0.008688 per
+  // reference-video second (ac-3vbvbv). The UPSCALE rows are 34752 / 34752 /
+  // 139008 at 720p / 1080p / 2160p, billed on output seconds only.
   // Every row carries a 50% promotion that ends at its discount_ends_at,
   // 2026-11-30T16:00Z: 11586 / 34752 / 52128 / 104256 and 17376 / 17376 /
   // 69504 until then. The table keeps the list rates. Estimates read no
   // clock, so a discounted row would become wrong at 16:00Z, before any
   // release could ship it. Re-read the pricebook if MachGen extends the
   // promotion.
-  "Gemini-Omni-1.2-Flash": flat(
-    {
-      "360": 0.023172,
-      "720": 0.069504,
-      "1080": 0.104256,
-      "2160": 0.208512,
-      "upscale|720": 0.034752,
-      "upscale|1080": 0.034752,
-      "upscale|2160": 0.139008,
-    },
-    [
+  "Gemini-Omni-1.2-Flash": {
+    ...flat(
       {
-        name: "task",
-        pick: (p) => (p.task_type === "UPSCALE" ? "upscale" : undefined),
+        "360": 0.023172,
+        "720": 0.069504,
+        "1080": 0.104256,
+        "2160": 0.208512,
+        "upscale|720": 0.034752,
+        "upscale|1080": 0.034752,
+        "upscale|2160": 0.139008,
       },
-      height,
-    ],
-    { ...pricebookSource, asOf: "2026-11-30" }
-  ),
+      [
+        {
+          name: "task",
+          pick: (p) => (p.task_type === "UPSCALE" ? "upscale" : undefined),
+        },
+        geminiHeight,
+      ],
+      { ...pricebookSource, asOf: "2026-11-30" }
+    ),
+    units: geminiUnits,
+    extra: geminiExtra,
+    warn: geminiWarn,
+  },
   // Public pricebook, read 2026-11-25: 67253 / 151200 micros per second at
   // 480p / 720p, and 41312 / 92880 with an input video, which adds its own
   // seconds. Those rows carry no discount and generation_credit_percent 0.

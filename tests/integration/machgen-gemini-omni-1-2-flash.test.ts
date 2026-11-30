@@ -7,10 +7,11 @@ import {
 } from "@apicity/machgen";
 import { recordingExists, setupPolly, teardownPolly } from "../harness";
 
-// Published 360p quote on 2026-11-19: 3 s * 23172 micros. The receipt
-// that day was 73664 micros, credit 0. The file is 3.029 s, which is
-// not 73664 at 23172 micros/s, and the account pricebook matches the
-// public rows. The estimate stays on the published rate.
+// Published list: 3 s * 23172 = 69516 micros. A free quote of this body
+// on 2026-11-30 is 34758, half of that list under the 50% promotion that
+// ends 2026-11-30T16:00Z. The receipt on 2026-11-19 was 73664 micros,
+// credit 0. The 3.029 s file is neither figure. The estimate stays on
+// the list rate.
 const QUOTE_MICROS = 69516;
 const RECEIPT_MICROS = 73664;
 const FLOOR_MICROS = 10_000_000;

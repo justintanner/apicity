@@ -197,6 +197,23 @@
       "pricingKey": "bytedance/seedance-2.0/reference-to-video"
     }
   ],
+  "Kling 4.0": [
+    {
+      "provider": "fal",
+      "dotPath": "kling.v4.referenceToVideo",
+      "pricingKey": "kling/v4/reference-to-video"
+    },
+    {
+      "provider": "kie",
+      "dotPath": "api.v1.jobs.createTask",
+      "modelId": "kling-4.0/reference-to-video"
+    },
+    {
+      "provider": "kie",
+      "dotPath": "api.v1.jobs.createTask",
+      "modelId": "kling-4.0/flash-reference-to-video"
+    }
+  ],
   "Dreamina Seedance 2.5 Flash (720p)": [
     {
       "provider": "fal",
@@ -217,13 +234,6 @@
       "provider": "machgen",
       "dotPath": "api.v0.generate",
       "modelId": "Seedance-2.5-Flash"
-    }
-  ],
-  "SkyReels V4": [
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.skyworkAi.skyreelsV4.referenceToVideo",
-      "pricingKey": "skywork-ai/skyreels-v4/reference-to-video"
     }
   ]
 }

@@ -1,4 +1,5 @@
 {
+  "MAGI-2": [],
   "Dreamina Seedance 2.5": [
     {
       "provider": "fal",
@@ -65,6 +66,23 @@
       "modelId": "dreamina-seedance-2-0-260128"
     }
   ],
+  "Kling 4.0": [
+    {
+      "provider": "fal",
+      "dotPath": "kling.v4.imageToVideo",
+      "pricingKey": "kling/v4/image-to-video"
+    },
+    {
+      "provider": "kie",
+      "dotPath": "api.v1.jobs.createTask",
+      "modelId": "kling-4.0/keyframe-to-video"
+    },
+    {
+      "provider": "kie",
+      "dotPath": "api.v1.jobs.createTask",
+      "modelId": "kling-4.0/flash-keyframe-to-video"
+    }
+  ],
   "MiniMax H3 (768p)": [
     {
       "provider": "fal",
@@ -114,6 +132,13 @@
       "modelId": "Seedance-2.5-Flash"
     }
   ],
+  "SkyReels V4": [
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.skyworkAi.skyreelsV4.imageToVideo",
+      "pricingKey": "skywork-ai/skyreels-v4/image-to-video"
+    }
+  ],
   "HeyGen Video 1": [
     {
       "provider": "fal",
@@ -124,34 +149,6 @@
       "provider": "wavespeed",
       "dotPath": "api.v3.heygen.video1p0.imageToVideo",
       "pricingKey": "heygen/video-1.0/image-to-video"
-    }
-  ],
-  "SkyReels V4": [
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.skyworkAi.skyreelsV4.imageToVideo",
-      "pricingKey": "skywork-ai/skyreels-v4/image-to-video"
-    }
-  ],
-  "Hyperflow H3": [
-    {
-      "provider": "machgen",
-      "dotPath": "api.v0.generate",
-      "modelId": "MiniMax-H3-Turbo",
-      "adapter": "hyperflow",
-      "note": "The open weights are the product, reached through MiniMax-H3-Turbo at 480p and 768p. Video-to-video is reference-to-video with a video reference."
-    }
-  ],
-  "MiniMax H3 Max": [
-    {
-      "provider": "fal",
-      "dotPath": "minimax.h3Max.imageToVideo",
-      "pricingKey": "minimax/h3-max/image-to-video"
-    },
-    {
-      "provider": "fal",
-      "dotPath": "minimax.h3MaxTurbo.imageToVideo",
-      "pricingKey": "minimax/h3-max-turbo/image-to-video"
     }
   ]
 }

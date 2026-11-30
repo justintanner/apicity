@@ -1,0 +1,181 @@
+{
+  "asOf": "2026-11-30",
+  "model": "kwaivgi/kling-v4.0/image-to-video",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/kwaivgi/kling-v4.0/image-to-video",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "aspect_ratio": {
+        "description": "The aspect ratio of the generated video. Leave it out to follow the first frame.",
+        "enum": ["16:9", "9:16", "1:1", "21:9"],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "duration": {
+        "default": 5,
+        "description": "The duration of the generated video in seconds (3-30).",
+        "enum": [
+          3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+          22, 23, 24, 25, 26, 27, 28, 29, 30
+        ],
+        "type": "integer",
+        "x-ui-component": "select"
+      },
+      "dynamic_range": {
+        "default": "sdr",
+        "description": "Dynamic range. hdr is 10-bit HLG and needs resolution 1080p or 4k; it adds a per-second charge. sdr is standard.",
+        "enum": ["sdr", "hdr"],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "image": {
+        "description": "First frame image URL. Supported formats: .jpg/.jpeg/.png.",
+        "type": "string",
+        "x-accept": "image/*",
+        "x-ui-component": "uploader"
+      },
+      "keyframes": {
+        "description": "Middle frames in order (image, last_image and keyframes together are at most 10). Requires image.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 9,
+        "type": "array",
+        "x-accept": "image/*",
+        "x-ui-component": "uploaders"
+      },
+      "last_image": {
+        "description": "Last frame image URL. Requires image.",
+        "type": "string",
+        "x-accept": "image/*",
+        "x-aliases": ["end_image"],
+        "x-ui-component": "uploader"
+      },
+      "prompt": {
+        "description": "Text prompt describing the motion.",
+        "type": "string"
+      },
+      "resolution": {
+        "default": "720p",
+        "description": "Output resolution: 720p, 1080p or 4k (native 3840x2160).",
+        "enum": ["720p", "1080p", "4k"],
+        "type": "string",
+        "x-ui-component": "select"
+      }
+    },
+    "required": ["image", "prompt"],
+    "type": "object",
+    "x-order-properties": [
+      "image",
+      "prompt",
+      "last_image",
+      "keyframes",
+      "resolution",
+      "dynamic_range",
+      "duration",
+      "aspect_ratio"
+    ]
+  },
+  "base_price": 0.157,
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "quotes": [
+    {
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "prompt": "The cat slowly blinks.",
+        "duration": 3,
+        "resolution": "720p"
+      },
+      "model_id": "kwaivgi/kling-v4.0/image-to-video",
+      "price": 0.471,
+      "discounted_price": 0.4239,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "prompt": "The cat slowly blinks."
+      },
+      "model_id": "kwaivgi/kling-v4.0/image-to-video",
+      "price": 0.785,
+      "discounted_price": 0.7065,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "prompt": "The cat slowly blinks.",
+        "duration": 5,
+        "resolution": "1080p",
+        "dynamic_range": "sdr"
+      },
+      "model_id": "kwaivgi/kling-v4.0/image-to-video",
+      "price": 1.175,
+      "discounted_price": 1.0575,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "prompt": "The cat slowly blinks.",
+        "duration": 5,
+        "resolution": "1080p",
+        "dynamic_range": "hdr"
+      },
+      "model_id": "kwaivgi/kling-v4.0/image-to-video",
+      "price": 1.41,
+      "discounted_price": 1.269,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "prompt": "The cat slowly blinks.",
+        "duration": 5,
+        "resolution": "4k",
+        "dynamic_range": "sdr"
+      },
+      "model_id": "kwaivgi/kling-v4.0/image-to-video",
+      "price": 2.745,
+      "discounted_price": 2.4705,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "prompt": "The cat slowly blinks.",
+        "duration": 5,
+        "resolution": "4k",
+        "dynamic_range": "hdr"
+      },
+      "model_id": "kwaivgi/kling-v4.0/image-to-video",
+      "price": 3.135,
+      "discounted_price": 2.8215,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "prompt": "The cat slowly blinks.",
+        "duration": 30,
+        "resolution": "720p",
+        "aspect_ratio": "21:9",
+        "keyframes": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "last_image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+      },
+      "model_id": "kwaivgi/kling-v4.0/image-to-video",
+      "price": 4.71,
+      "discounted_price": 4.239,
+      "discount_rate": 90,
+      "currency": "USD"
+    }
+  ]
+}

@@ -2405,3 +2405,57 @@ export const WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema = z.object(
       ),
   }
 );
+
+export const WaveSpeedKwaivgiKlingV4p0ImageToVideoRequestSchema =
+  WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema.extend({
+    last_image: z
+      .string()
+      .min(1)
+      .optional()
+      .describe("Optional last frame image URL."),
+    keyframes: z
+      .array(z.string().min(1))
+      .max(9)
+      .optional()
+      .describe(
+        "Intermediate frame URLs in order. The first frame, keyframes and optional last frame total at most ten images."
+      ),
+    duration: z
+      .number()
+      .int()
+      .min(3)
+      .max(30)
+      .optional()
+      .describe(
+        "Output length in whole seconds, from 3 to 30. WaveSpeed default: 5."
+      ),
+    resolution: z
+      .enum(["720p", "1080p", "4k"])
+      .optional()
+      .describe("Output resolution. WaveSpeed default: 720p."),
+    dynamic_range: z
+      .enum(["sdr", "hdr"])
+      .optional()
+      .describe(
+        "HDR uses 10-bit HLG at 1080p or 4k and costs extra per output second. WaveSpeed default: sdr."
+      ),
+  })
+    .refine(
+      ({ dynamic_range, resolution }) =>
+        dynamic_range !== "hdr" ||
+        resolution === "1080p" ||
+        resolution === "4k",
+      {
+        path: ["dynamic_range"],
+        message: "HDR requires 1080p or 4k resolution.",
+      }
+    )
+    .refine(
+      ({ keyframes, last_image }) =>
+        !last_image || (keyframes?.length ?? 0) <= 8,
+      {
+        path: ["keyframes"],
+        message:
+          "With a last frame, at most eight intermediate frames fit the ten-image limit.",
+      }
+    );

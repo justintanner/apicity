@@ -49,6 +49,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- WaveSpeed now supports Kling 4.0 image-to-video with keyframes, 720p through 4K output, and HDR at 1080p or 4K (ac-dyt4te).
+
 - WaveSpeed now animates a first frame with Kling 4.0 Flash at 720p for $0.094 per output second (ac-iv35dm).
 
 - `@apicity/fal` adds Kling 4.0 Flash video-to-video editing at 720p. `@apicity/cost` quotes the source and output duration at the published edit rate. (ac-qbknw2)

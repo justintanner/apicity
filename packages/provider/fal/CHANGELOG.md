@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add Seedance 2.5 Flash text-to-video at `run.bytedance.seedance2p5.flash.textToVideo`, a leaf on the existing `flash` object. It takes a required prompt, 480p or 720p, 4-30 s or `auto`, the standard aspect ratios, and the shared encode fields. There is no draft request field. A recorded 4 s 480p prompt-only clip billed `x-fal-billable-units` 38.83 ($0.54362 at $0.014 per 1,000 tokens). The wallet moved from $9.14 to $8.60 (ac-ajxoja).
 - Add `run.bytedance.seedance2p5.flash.referenceToVideo` with up to 10 images, 5 videos and 5 audio references for 480p or 720p generation, editing and extension (ac-d76dip).
 - Add Seedance 2.5 Flash image-to-video at `run.bytedance.seedance2p5.flash.imageToVideo`, with `480p`/`720p`, 4-30 s or `auto`, `output_format` and `return_last_frame` (ac-706s29).
 - FLUX 3 Max (`run.blackforestlabs.flux3Max.textToVideo`, `.imageToVideo`, `.keyframesToVideo`) accepts `resolution: "2K"` and `"4K"` from the live OpenAPI (re-read 2026-11-25); `FalFlux3MaxResolution` widens to `"720p" | "1080p" | "2K" | "4K"` (ac-eeqbqb).

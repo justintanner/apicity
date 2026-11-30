@@ -93,6 +93,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     ["POST bytedance.seedance2p5.flash.referenceToVideo"]
   ),
   ...rows(
+    "fal",
+    {
+      kind: "metered",
+      unit: "1000 tokens",
+      source: {
+        url: "https://api.fal.ai/v1/models/pricing",
+        asOf: "2026-11-30",
+      },
+    },
+    ["POST bytedance.seedance2p5.flash.textToVideo"]
+  ),
+  ...rows(
     "nunchux",
     {
       kind: "metered",

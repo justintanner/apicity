@@ -4019,6 +4019,17 @@ export const fal: Record<string, ModelPricing> = {
     videoMultiplier: 0.614,
     asOf: "2026-11-25",
   }),
+  // Flash text-to-video: $0.014 per 1,000 tokens at 480p and 720p (pricing
+  // API and the model card, read 2026-11-30). The card's "roughly $0.1345/s
+  // at 480p" and "$0.3024/s at 720p" are that token formula rounded. No
+  // 1080p or 4k rate is published, and audio does not change the rate.
+  "bytedance/seedance-2.5/flash/text-to-video": seedance({
+    endpointId: "bytedance/seedance-2.5/flash/text-to-video",
+    sizes: SEEDANCE_2P5_SIZES,
+    maxSeconds: 30,
+    rates: { "480p": 0.014 / 1000, "720p": 0.014 / 1000 },
+    asOf: "2026-11-30",
+  }),
   "bytedance/seedance-2.5/reference-to-video": seedance({
     endpointId: "bytedance/seedance-2.5/reference-to-video",
     sizes: SEEDANCE_2P5_SIZES,

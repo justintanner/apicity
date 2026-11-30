@@ -15,4 +15,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The `v1.alibaba.services.aigc.videoGeneration.videoSynthesis` schema descriptions now give HappyHorse's `watermark` default (true, unlike Wan's false) and its media limits: one `first_frame`, or 1 to 9 `reference_image`s, and no clip or audio (ac-kyvbsd).
+
 - The Wan media field documents reference video inputs and billing limits for Wan 3.0 and Wan 3.0 Prime (ac-757evu).

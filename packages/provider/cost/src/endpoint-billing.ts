@@ -97,7 +97,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     {
       kind: "metered",
       unit: "seconds",
-      source: { url: "https://nunchux.ai/pricing", asOf: "2026-11-18" },
+      source: { url: "https://nunchux.ai/pricing", asOf: "2026-11-30" },
     },
     ["POST v1.alibaba.services.aigc.videoGeneration.videoSynthesis"]
   ),

@@ -144,6 +144,115 @@ describe("Nunchux Wan 3.0 video pricing", () => {
   );
 });
 
+describe("Nunchux HappyHorse generation pricing", () => {
+  // Both feeds' HappyHorse rows, read 2026-11-30.
+  const pin = JSON.parse(
+    readFileSync(
+      "tests/fixtures/nunchux-evidence/nunchux-happyhorse-pricing-2026-11-30.json",
+      "utf8"
+    )
+  ) as {
+    creditValueUsd: number;
+    feeds: Record<
+      string,
+      Record<
+        string,
+        {
+          prices: Array<{ basis: string; unit: string; credits: number }>;
+          input_video_billed?: boolean;
+        }
+      >
+    >;
+  };
+  const quote = (model: string, parameters?: Record<string, unknown>) =>
+    computeEstimate({
+      provider: "nunchux",
+      payload: {
+        model,
+        input: { prompt: "a fox trotting through a snowy forest at dawn" },
+        ...(parameters ? { parameters } : {}),
+      },
+    });
+
+  it("prices every published HappyHorse generation cell per output second", () => {
+    expect(pin.creditValueUsd).toBe(1);
+    const feeds = Object.values(pin.feeds);
+    expect(feeds).toHaveLength(2);
+    for (const models of feeds) {
+      expect(Object.keys(models).sort()).toEqual([
+        "happyhorse-1.0-i2v",
+        "happyhorse-1.0-r2v",
+        "happyhorse-1.0-t2v",
+        "happyhorse-1.1-i2v",
+        "happyhorse-1.1-r2v",
+        "happyhorse-1.1-t2v",
+      ]);
+      for (const [model, row] of Object.entries(models)) {
+        expect(row.input_video_billed, model).toBeUndefined();
+        expect(
+          row.prices.map((p) => p.unit),
+          model
+        ).toEqual(
+          model.startsWith("happyhorse-1.1")
+            ? ["480P", "720P", "1080P"]
+            : ["720P", "1080P"]
+        );
+        for (const price of row.prices) {
+          expect(price.basis, model).toBe("per_second");
+          const estimate = quote(model, {
+            resolution: price.unit,
+            duration: 7,
+          });
+          expect(estimate.warnings, model).toEqual([]);
+          expect(estimate.usd, `${model} ${price.unit}`).toBeCloseTo(
+            7 * price.credits * pin.creditValueUsd,
+            9
+          );
+        }
+      }
+    }
+  });
+  it("defaults to 1080P for 5 seconds", () => {
+    expect(quote("happyhorse-1.1-t2v").usd).toBeCloseTo(0.9, 9);
+    expect(quote("happyhorse-1.0-r2v").usd).toBeCloseTo(1.2, 9);
+  });
+  it("fails closed off the published grid", () => {
+    for (const [model, parameters] of [
+      ["happyhorse-1.0-t2v", { resolution: "480P" }],
+      ["happyhorse-1.1-i2v", { duration: 2 }],
+      ["happyhorse-1.1-i2v", { duration: 16 }],
+      ["happyhorse-1.0-i2v", { duration: 4.5 }],
+    ] as const) {
+      const estimate = quote(model, parameters);
+      expect(estimate.usd, `${model} ${JSON.stringify(parameters)}`).toBe(0);
+      expect(estimate.warnings.length).toBeGreaterThan(0);
+    }
+  });
+  it("bills no input on image and reference tasks", () => {
+    const withMedia = (model: string, type: string) =>
+      computeEstimate({
+        provider: "nunchux",
+        payload: {
+          model,
+          input: {
+            prompt: "[Image 1] waves",
+            media: [{ type, url: "https://example.com/cat.jpg" }],
+          },
+          parameters: { resolution: "720P", duration: 5 },
+        },
+        costHints: { inputDurationSeconds: 8 },
+      });
+    expect(withMedia("happyhorse-1.1-i2v", "first_frame").usd).toBeCloseTo(
+      0.7,
+      9
+    );
+    expect(withMedia("happyhorse-1.0-r2v", "reference_image").usd).toBeCloseTo(
+      0.7,
+      9
+    );
+  });
+});
+
 describe("Nunchux Seedance 2.5 pricing", () => {
   const har = JSON.parse(
     readFileSync(

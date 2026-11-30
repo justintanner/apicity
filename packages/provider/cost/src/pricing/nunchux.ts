@@ -191,6 +191,44 @@ function gptImagePricing(): PerUnitPricing {
   };
 }
 
+// Both /pricing and /v1/pricing (re-read 2026-11-30) list HappyHorse
+// generation per output second by resolution, with no input billing: the
+// HappyHorse page takes one first_frame for image-to-video and 1 to 9
+// reference images for reference-to-video, and no clip or track. It defaults
+// resolution to 1080P, the most expensive tier, and duration to 5 whole
+// seconds, from 3 to 15.
+function happyHorseVideo(rates: Record<string, number>): PerUnitPricing {
+  return {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (p) => {
+      const duration = asObject(p.parameters)?.duration;
+      const seconds = duration === undefined ? 5 : duration;
+      return typeof seconds === "number" &&
+        Number.isInteger(seconds) &&
+        seconds >= 3 &&
+        seconds <= 15
+        ? seconds
+        : undefined;
+    },
+    select: [
+      {
+        name: "resolution",
+        required: true,
+        pick: (p) => {
+          const resolution = asObject(p.parameters)?.resolution;
+          return resolution === undefined ? "1080P" : asString(resolution);
+        },
+      },
+    ],
+    rates,
+    source: { url: "https://nunchux.ai/pricing", asOf: "2026-11-30" },
+  };
+}
+// HappyHorse 1.1 sells 480P; 1.0 does not.
+const HAPPYHORSE_1P1_RATES = { "480P": 0.07, "720P": 0.14, "1080P": 0.18 };
+const HAPPYHORSE_1P0_RATES = { "720P": 0.14, "1080P": 0.24 };
+
 export const nunchux: Record<string, ModelPricing> = {
   // Both /pricing and /v1/pricing list 480P/720P/1080P at $0.05/$0.10/$0.20
   // per second, with at most 15 seconds of billable reference video.
@@ -312,6 +350,12 @@ export const nunchux: Record<string, ModelPricing> = {
     rates: { "720P": 0.14, "1080P": 0.24 },
     source: { url: "https://nunchux.ai/pricing", asOf: "2026-11-18" },
   },
+  "happyhorse-1.1-t2v": happyHorseVideo(HAPPYHORSE_1P1_RATES),
+  "happyhorse-1.1-i2v": happyHorseVideo(HAPPYHORSE_1P1_RATES),
+  "happyhorse-1.1-r2v": happyHorseVideo(HAPPYHORSE_1P1_RATES),
+  "happyhorse-1.0-t2v": happyHorseVideo(HAPPYHORSE_1P0_RATES),
+  "happyhorse-1.0-i2v": happyHorseVideo(HAPPYHORSE_1P0_RATES),
+  "happyhorse-1.0-r2v": happyHorseVideo(HAPPYHORSE_1P0_RATES),
   // Both feeds list 480p|720p/default at $10.70/M completion tokens and
   // 480p|720p/video_input at $6.40/M. Neither feed splits the rate by audio.
   // A silent 480p, 16:9, 4-second render reported 38,830 completion tokens.

@@ -244,6 +244,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "fal POST kandinsky6Vsr": "fal-ai/kandinsky6-vsr",
   "fal POST kandinsky6Vsr.lite": "fal-ai/kandinsky6-vsr/lite",
   "fal POST kling.v4.flash.imageToVideo": "kling/v4/flash/image-to-video",
+  "fal POST kling.v4.flash.referenceToVideo":
+    "kling/v4/flash/reference-to-video",
   "fal POST kling.v4.flash.textToVideo": "kling/v4/flash/text-to-video",
   "fal POST kling.v4.imageToImage": "kling/v4/image-to-image",
   "fal POST kling.v4.imageToVideo": "kling/v4/image-to-video",

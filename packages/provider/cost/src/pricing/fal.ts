@@ -479,6 +479,16 @@ const klingV4HasVideoReference = (p: Record<string, unknown>): boolean =>
   (Array.isArray(p.elements) &&
     p.elements.some((element) => Boolean(asObject(element)?.video_url)));
 
+function klingV4BilledSeconds(
+  output: number | undefined,
+  withVideo: boolean,
+  hints?: CostHints
+): number | undefined {
+  if (!withVideo || output === undefined) return output;
+  const input = hintInputSeconds(hints);
+  return input === undefined ? undefined : output + Math.max(input, output);
+}
+
 // Video references and edits bill at least twice the output length. The HDR
 // surcharge always counts output seconds alone, even when the input is longer.
 function klingV4Video(operation: string): ModelPricing {
@@ -492,14 +502,8 @@ function klingV4Video(operation: string): ModelPricing {
   return {
     kind: "perUnit",
     unit: "seconds",
-    units: (p, hints) => {
-      const output = outputSeconds(p, hints);
-      if (!withVideo(p) || output === undefined) return output;
-      const input = hintInputSeconds(hints);
-      return input === undefined
-        ? undefined
-        : Math.max(input + output, 2 * output);
-    },
+    units: (p, hints) =>
+      klingV4BilledSeconds(outputSeconds(p, hints), withVideo(p), hints),
     select: [
       resolutionTier("1080p"),
       {
@@ -2480,6 +2484,31 @@ export const fal: Record<string, ModelPricing> = {
   "kling/v4/reference-to-video": klingV4Video("reference-to-video"),
   "kling/v4/flash/image-to-video": klingV4FlashVideo("image-to-video"),
   "kling/v4/flash/text-to-video": klingV4FlashVideo("text-to-video"),
+  "kling/v4/flash/reference-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (p, hints) =>
+      klingV4BilledSeconds(
+        numericSeconds(5)(p),
+        klingV4HasVideoReference(p),
+        hints
+      ),
+    select: [
+      resolutionTier("720p"),
+      {
+        name: "video input",
+        pick: (p) => (klingV4HasVideoReference(p) ? "video" : undefined),
+      },
+    ],
+    rates: { "720p": 0.094, "720p|video": 0.063 },
+    warn: (p, hints) =>
+      klingV4HasVideoReference(p) && hintInputSeconds(hints) === undefined
+        ? [
+            "Provide costHints.inputDurationSeconds for the combined reference videos, including element videos.",
+          ]
+        : [],
+    source: source("kling/v4/flash/reference-to-video", "2026-11-30"),
+  },
   "kling/v4/image-to-video": klingV4Video("image-to-video"),
   "kling/v4/text-to-video": klingV4Video("text-to-video"),
   "kling/v4/video-to-video/edit": klingV4Video("video-to-video/edit"),

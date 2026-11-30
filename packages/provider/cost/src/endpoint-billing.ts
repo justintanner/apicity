@@ -26,6 +26,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "seconds",
       source: {
+        url: "https://fal.ai/models/kling/v4/flash/reference-to-video",
+        asOf: "2026-11-30",
+      },
+    },
+    ["POST kling.v4.flash.referenceToVideo"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
+      unit: "seconds",
+      source: {
         url: "https://api.fal.ai/v1/models/pricing",
         asOf: "2026-11-30",
       },

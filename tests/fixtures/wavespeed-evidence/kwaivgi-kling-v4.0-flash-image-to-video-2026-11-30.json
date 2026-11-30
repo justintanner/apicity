@@ -1,0 +1,78 @@
+{
+  "asOf": "2026-11-30",
+  "model": "kwaivgi/kling-v4.0-flash/image-to-video",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/kwaivgi/kling-v4.0-flash/image-to-video",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "aspect_ratio": {
+        "description": "The aspect ratio of the generated video. Leave it out to follow the first frame.",
+        "enum": ["16:9", "9:16", "1:1", "21:9"],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "duration": {
+        "default": 5,
+        "description": "The duration of the generated video in seconds (3-20).",
+        "enum": [
+          3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20
+        ],
+        "type": "integer",
+        "x-ui-component": "select"
+      },
+      "image": {
+        "description": "First frame image URL. Supported formats: .jpg/.jpeg/.png.",
+        "type": "string",
+        "x-accept": "image/*",
+        "x-ui-component": "uploader"
+      },
+      "prompt": {
+        "description": "Text prompt describing the motion.",
+        "type": "string"
+      }
+    },
+    "required": ["image", "prompt"],
+    "type": "object",
+    "x-order-properties": ["image", "prompt", "duration", "aspect_ratio"]
+  },
+  "base_price": 0.094,
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "quotes": [
+    {
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "prompt": "The cat slowly blinks.",
+        "duration": 3
+      },
+      "model_id": "kwaivgi/kling-v4.0-flash/image-to-video",
+      "price": 0.282,
+      "discounted_price": 0.282,
+      "discount_rate": 100,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "prompt": "The cat slowly blinks."
+      },
+      "model_id": "kwaivgi/kling-v4.0-flash/image-to-video",
+      "price": 0.47,
+      "discounted_price": 0.47,
+      "discount_rate": 100,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "prompt": "The cat slowly blinks.",
+        "duration": 20,
+        "aspect_ratio": "21:9"
+      },
+      "model_id": "kwaivgi/kling-v4.0-flash/image-to-video",
+      "price": 1.88,
+      "discounted_price": 1.88,
+      "discount_rate": 100,
+      "currency": "USD"
+    }
+  ]
+}

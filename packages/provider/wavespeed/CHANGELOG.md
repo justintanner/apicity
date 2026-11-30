@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.kwaivgi.klingV4p0Flash.imageToVideo` for 3–20 seconds of 720p video with synchronized audio (ac-iv35dm).
+
 - Add `api.v3.sandAi.magi2.referenceToVideo` for MAGI-2. A prompt can include up to ten reference images, five videos and five audio clips (ac-xqstzz).
 
 - Add `api.v3.sandAi.magi2.textToVideo` to generate 4–30 seconds of video from a prompt, with optional audio and six aspect ratios (ac-xc9wz9).

@@ -2383,3 +2383,25 @@ export const WaveSpeedSandAiMagi2ReferenceToVideoRequestSchema = z.object({
   generate_audio:
     WaveSpeedSandAiMagi2TextToVideoRequestSchema.shape.generate_audio,
 });
+
+export const WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema = z.object(
+  {
+    image: z.string().min(1).describe("First frame image URL (JPEG or PNG)."),
+    prompt: z.string().describe("Describe the motion, camera and sound."),
+    duration: z
+      .number()
+      .int()
+      .min(3)
+      .max(20)
+      .optional()
+      .describe(
+        "Output length in whole seconds, from 3 to 20. WaveSpeed default: 5."
+      ),
+    aspect_ratio: z
+      .enum(["16:9", "9:16", "1:1", "21:9"])
+      .optional()
+      .describe(
+        "Output aspect ratio. Omit to use the first frame's aspect ratio."
+      ),
+  }
+);

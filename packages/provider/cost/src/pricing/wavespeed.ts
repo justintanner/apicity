@@ -1197,6 +1197,17 @@ export const wavespeed: Record<string, ModelPricing> = {
       asOf: "2026-11-18",
     },
   },
+  "kwaivgi/kling-v4.0-flash/image-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: requestedSeconds(5),
+    select: [],
+    rates: { "": 0.094 },
+    source: {
+      url: "https://wavespeed.ai/models/kwaivgi/kling-v4.0-flash/image-to-video",
+      asOf: "2026-11-30",
+    },
+  },
   // WaveSpeed bills the selected output duration. Free quotes on 2026-11-30
   // returned $0.32 for 4 s, $0.40 by default and $2.40 for 30 s.
   "sand-ai/magi-2/image-to-video": {

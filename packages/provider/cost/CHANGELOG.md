@@ -27,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Re-read WaveSpeed Seedance 2.5 on 2026-11-30. List cells are unchanged, and `output_format` is not a price input. `bytedance/seedance-2.5/reference-to-video` now has `discount_rate` 90 (was 100 on 2026-11-02) with no published end date, so the row stays on the list price rather than the 90% payable amount (ac-xiypdk).
+
 - `wavespeed-ai/minimax-h3/video-edit` is re-verified as of 2026-11-30, with rates unchanged. The model page now lists the price inputs without the formula, and `enable_prompt_expansion` is not one of them. Free quotes with it true, false and omitted all return the 0.30 USD list price this table estimates (ac-dh17go).
 
 - Refresh the video frontier boards (`FRONTIER`, `docs/frontier.md`) to the 2026-11-30 Artificial Analysis capture (was 2026-11-25); `t2i` and `i2i` keep 2026-11-25. `i2v` adds `MAGI-2` (#1, unmapped) and `Kling 4.0` (#6) while `Hyperflow H3` and `MiniMax H3 Max` leave; `t2v` adds `MAGI-2` (#7, unmapped) while `FLUX 3` leaves; `v2v` is unchanged. `Kling 4.0` maps to fal `kling.v4.imageToVideo` and KIE `kling-4.0/keyframe-to-video` and `kling-4.0/flash-keyframe-to-video` on `i2v`, and to fal `kling.v4.referenceToVideo` and KIE `kling-4.0/reference-to-video` and `kling-4.0/flash-reference-to-video` on derived `r2v`, where it enters at #9 and `SkyReels V4` falls below the top 10 (ac-4mf4pj).

@@ -45,6 +45,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `@apicity/wavespeed` Seedance 2.5 text-to-video, image-to-video, video-edit and reference-to-video accept `output_format` `mp4` or `mov` (default `mp4`), which WaveSpeed's catalog lists as of 2026-11-30. `@apicity/cost` keeps the list rates: free quotes match them at every resolution, and `output_format` is not a price input. Reference-to-video's promotion now pays 90% of list (was 100% on 2026-11-02). The page publishes no end date, so the table stays on the list (ac-xiypdk).
+
 - `@apicity/wavespeed` `api.v3.wavespeedAi.minimaxH3.videoEdit` accepts `enable_prompt_expansion`, which WaveSpeed's catalog added with a default of true; `false` sends the prompt exactly as written. Free quotes show it does not change the price, so `@apicity/cost` keeps its rates and re-dates the source to 2026-11-30 (ac-dh17go).
 
 - `@apicity/kie` now accepts `size: "3K"` for Seedream 5.5 image generation and editing. `@apicity/cost` estimates $0.071 per 3K output image, plus $0.0072 per input image for edits. Set a fixed aspect ratio for 3K edits (ac-hr8v7c).

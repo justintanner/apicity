@@ -255,6 +255,14 @@ export const wavespeed: Record<string, ModelPricing> = {
   //   total=30)), 30]); 110000 * $scale * ($max([2, $reference_duration]) +
   //   (duration ? duration : $max([4, $reference_duration])))) :
   //   (base_price / 2) * $scale * duration)}
+  // Re-read 2026-11-30. The page hides the formula behind formula_shape
+  // b830d0dc9a0bd467. base_price is still 360000, discount_rate still 90,
+  // price_inputs duration, reference_videos and resolution. output_format
+  // is not one of them. Free quotes of a 4 s clip are 0.72, 1.44, 3.60 and
+  // 7.20 USD list at 480p, 720p, 1080p and 4k, and a 4 s reference video at
+  // 720p is 1.76, with output_format omitted, mp4 or mov. These cells are
+  // that list. Payable is 90% while the promotion runs; the page publishes
+  // no end date.
   "bytedance/seedance-2.5/text-to-video": {
     kind: "perUnit",
     unit: "seconds",
@@ -271,7 +279,10 @@ export const wavespeed: Record<string, ModelPricing> = {
       "video|4k": 1.1,
     },
     warn: referenceVideosWarn("bytedance/seedance-2.5/text-to-video"),
-    source: source("bytedance/seedance-2.5/text-to-video"),
+    source: {
+      ...source("bytedance/seedance-2.5/text-to-video"),
+      asOf: "2026-11-30",
+    },
   },
   // base_price 170000 micros, discount_rate 100 on 2026-11-02. Formula:
   //   {"total_price": base_price * $min([$ceil($number(duration)), 20]) *
@@ -358,6 +369,12 @@ export const wavespeed: Record<string, ModelPricing> = {
   //   {"total_price": base_price * (resolution = "4k" ? 5 :
   //   (resolution = "1080p" ? 2.5 : (resolution = "720p" ? 1 : 0.5))) *
   //   duration}
+  // Re-read 2026-11-30. The page hides the formula behind formula_shape
+  // 87c33679086eb786. base_price is still 360000, discount_rate still 90,
+  // price_inputs duration and resolution. output_format is not one of them.
+  // Free quotes of a 4 s clip are 0.72, 1.44, 3.60 and 7.20 USD list at
+  // 480p, 720p, 1080p and 4k, with output_format omitted, mp4 or mov. These
+  // cells are that list. Payable is 90%; the page publishes no end date.
   "bytedance/seedance-2.5/image-to-video": {
     kind: "perUnit",
     unit: "seconds",
@@ -366,7 +383,10 @@ export const wavespeed: Record<string, ModelPricing> = {
       { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
     ],
     rates: { "480p": 0.18, "720p": 0.36, "1080p": 0.9, "4k": 1.8 },
-    source: source("bytedance/seedance-2.5/image-to-video"),
+    source: {
+      ...source("bytedance/seedance-2.5/image-to-video"),
+      asOf: "2026-11-30",
+    },
   },
   // base_price 100000 micros, discount_rate 100 on 2026-11-02. The formula
   // is the text-to-video one; the input image adds nothing:
@@ -508,6 +528,13 @@ export const wavespeed: Record<string, ModelPricing> = {
   //   base_price * $scale * ($max([4, $source]) * 2))}
   // The edit bills the source and an equal-length output, the source padded
   // to 4 s and trimmed to 30 s.
+  // Re-read 2026-11-30. The page lists base_price 440000, discount_rate 90,
+  // formula_shape 07f88a472920da6b and price_inputs resolution and video,
+  // and no longer shows the formula string. Free quotes of the recorded 3 s
+  // clip (billed as 4 s of source and 4 s of output) are 0.88, 1.76, 4.40
+  // and 8.80 USD list at 480p, 720p, 1080p and 4k, so these list cells stay.
+  // output_format is not a price input. Payable is 90%; no end date is
+  // published.
   "bytedance/seedance-2.5/video-edit": {
     kind: "perUnit",
     unit: "seconds",
@@ -522,7 +549,10 @@ export const wavespeed: Record<string, ModelPricing> = {
     ],
     rates: { "480p": 0.11, "720p": 0.22, "1080p": 0.55, "4k": 1.1 },
     warn: editedVideoWarn("bytedance/seedance-2.5/video-edit"),
-    source: source("bytedance/seedance-2.5/video-edit"),
+    source: {
+      ...source("bytedance/seedance-2.5/video-edit"),
+      asOf: "2026-11-30",
+    },
   },
   // base_price 360000 micros, discount_rate 100 on 2026-11-02. Formula:
   //   {"total_price": ($d := $exists(duration) ? duration : 5; $r :=
@@ -688,6 +718,14 @@ export const wavespeed: Record<string, ModelPricing> = {
   //   total=30)), 30]); 110000 * $scale * ($max([2, $reference_duration]) +
   //   (duration ? duration : $max([4, $reference_duration])))) :
   //   (base_price / 2) * $scale * duration)}
+  // Re-read 2026-11-30. discount_rate is 90; it was 100 on 2026-11-02. The
+  // list cells are unchanged: a 4 s clip with no reference video quotes
+  // 0.72, 1.44, 3.60 and 7.20 USD list at 480p, 720p, 1080p and 4k, and a
+  // 4 s reference video at 720p quotes 1.76. The page's base_price is still
+  // 360000, formula_shape b830d0dc9a0bd467, price_inputs duration,
+  // reference_videos and resolution. output_format is not one of them.
+  // Payable is 90% of list. The page publishes no end date, so the table
+  // keeps the list and does not install the promotion.
   "bytedance/seedance-2.5/reference-to-video": {
     kind: "perUnit",
     unit: "seconds",
@@ -704,7 +742,10 @@ export const wavespeed: Record<string, ModelPricing> = {
       "video|4k": 1.1,
     },
     warn: referenceVideosWarn("bytedance/seedance-2.5/reference-to-video"),
-    source: source("bytedance/seedance-2.5/reference-to-video"),
+    source: {
+      ...source("bytedance/seedance-2.5/reference-to-video"),
+      asOf: "2026-11-30",
+    },
   },
   // base_price 280000 micros, discount_rate 100 on 2026-11-02 and 2026-11-06.
   // Formula:

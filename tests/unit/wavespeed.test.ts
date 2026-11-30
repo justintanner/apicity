@@ -2147,6 +2147,7 @@ describe("wavespeed kwaivgi/kling-video-o3-pro/video-edit", () => {
     const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
 
     expect(Object.keys(wavespeed.api.v3.kwaivgi)).toEqual([
+      "klingV4p0",
       "klingV4p0Flash",
       "klingVideoO3Pro",
       "klingImageV4p0",
@@ -4311,5 +4312,91 @@ describe("WaveSpeed Kling 4.0 Flash image-to-video", () => {
     for (const duration of [2, 3.5, 21]) {
       expect(schema.safeParse({ ...input, duration }).success).toBe(false);
     }
+  });
+});
+
+describe("WaveSpeed Kling 4.0 image-to-video", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.kwaivgi.klingV4p0
+    .imageToVideo.schema;
+  const input = { image: "https://example.com/cat.jpg", prompt: "Blink." };
+  const catalog = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/kwaivgi-kling-v4.0-image-to-video-2026-11-30.json",
+      "utf8"
+    )
+  ).request_schema as {
+    required: string[];
+    properties: {
+      duration: { enum: number[]; default: number };
+      aspect_ratio: { enum: string[] };
+      resolution: { enum: string[]; default: string };
+      dynamic_range: { enum: string[]; default: string };
+      keyframes: { maxItems: number };
+    };
+  };
+
+  it("matches the live fields, defaults, duration range and enumerations", () => {
+    expect(Object.keys(schema.shape).sort()).toEqual(
+      Object.keys(catalog.properties).sort()
+    );
+    expect(z.toJSONSchema(schema).required?.sort()).toEqual(
+      [...catalog.required].sort()
+    );
+    expect(schema.parse(input)).toEqual(input);
+    for (const key of [
+      "aspect_ratio",
+      "dynamic_range",
+      "resolution",
+    ] as const) {
+      expect(schema.shape[key].unwrap().options).toEqual(
+        catalog.properties[key].enum
+      );
+    }
+    for (const key of ["duration", "dynamic_range", "resolution"] as const) {
+      expect(schema.shape[key].description).toContain(
+        `WaveSpeed default: ${catalog.properties[key].default}`
+      );
+    }
+    for (const duration of catalog.properties.duration.enum) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(true);
+    }
+    for (const duration of [2, 3.5, 31]) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(false);
+    }
+  });
+
+  it("accepts HDR only for 1080p and 4k", () => {
+    for (const resolution of [undefined, "720p", "1080p", "4k"]) {
+      const result = schema.safeParse({
+        ...input,
+        resolution,
+        dynamic_range: "hdr",
+      });
+      expect(result.success).toBe(
+        resolution === "1080p" || resolution === "4k"
+      );
+    }
+  });
+
+  it("counts the first and last frames toward the ten-image limit", () => {
+    const keyframes = Array.from(
+      { length: catalog.properties.keyframes.maxItems },
+      () => input.image
+    );
+    expect(schema.safeParse({ ...input, keyframes }).success).toBe(true);
+    expect(
+      schema.safeParse({ ...input, keyframes: [...keyframes, input.image] })
+        .success
+    ).toBe(false);
+    expect(
+      schema.safeParse({ ...input, last_image: input.image, keyframes }).success
+    ).toBe(false);
+    expect(
+      schema.safeParse({
+        ...input,
+        last_image: input.image,
+        keyframes: keyframes.slice(1),
+      }).success
+    ).toBe(true);
   });
 });

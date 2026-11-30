@@ -41,6 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price the five WaveSpeed Kling 4.0 image-to-video resolution and dynamic range combinations at $0.157–$0.627 per output second before discounts (ac-dyt4te).
+
 - Price WaveSpeed Kling 4.0 Flash image-to-video at $0.094 per output second, with a five-second default (ac-iv35dm).
 
 - Price fal `kling/v4/flash/video-to-video` at $0.063 per billable second. Billable seconds equal `output + max(total input, output)`. Supply `costHints.inputDurationSeconds` for all video inputs. With companion videos and no explicit output duration, supply `costHints.durationSeconds` for the source length. (ac-qbknw2)

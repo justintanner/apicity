@@ -1197,6 +1197,30 @@ export const wavespeed: Record<string, ModelPricing> = {
       asOf: "2026-11-18",
     },
   },
+  // List rates per output second. On 2026-11-30 WaveSpeed charged 90% of list.
+  "kwaivgi/kling-v4.0/image-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: requestedSeconds(5),
+    select: [
+      { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
+      {
+        name: "dynamic_range",
+        pick: (p) => asString(p.dynamic_range) ?? "sdr",
+      },
+    ],
+    rates: {
+      "720p|sdr": 0.157,
+      "1080p|sdr": 0.235,
+      "1080p|hdr": 0.282,
+      "4k|sdr": 0.549,
+      "4k|hdr": 0.627,
+    },
+    source: {
+      url: "https://wavespeed.ai/models/kwaivgi/kling-v4.0/image-to-video",
+      asOf: "2026-11-30",
+    },
+  },
   "kwaivgi/kling-v4.0-flash/image-to-video": {
     kind: "perUnit",
     unit: "seconds",

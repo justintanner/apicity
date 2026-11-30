@@ -73,6 +73,59 @@ describe("nunchux", () => {
     }
   });
 
+  it("checks the documented Wan 3.0 grid and media limits on both grades", () => {
+    const { schema } =
+      createNunchux().v1.alibaba.services.aigc.videoGeneration.videoSynthesis;
+    const item = (type: string) => ({ type, url: "https://example.com/ref" });
+    const many = (type: string, length: number) =>
+      Array.from({ length }, () => item(type));
+    const ok = (
+      model: string,
+      media?: ReturnType<typeof item>[],
+      parameters?: Record<string, unknown>
+    ) =>
+      schema.safeParse({
+        model,
+        input: { prompt: "Image 1 walks", media },
+        parameters,
+      }).success;
+    for (const model of ["wan3.0-video", "wan3.0-video-prime"]) {
+      for (const parameters of [
+        undefined,
+        { resolution: "480P", duration: 2 },
+        { resolution: "720P", duration: 30 },
+        { resolution: "1080P", duration: 5 },
+      ]) {
+        expect(ok(model, undefined, parameters)).toBe(true);
+      }
+      for (const parameters of [
+        { resolution: "540P" },
+        { duration: 1 },
+        { duration: 31 },
+        { duration: 2.5 },
+      ]) {
+        expect(ok(model, undefined, parameters)).toBe(false);
+      }
+      expect(ok(model, [item("first_frame"), item("last_frame")])).toBe(true);
+      expect(ok(model, many("reference_image", 10))).toBe(true);
+      expect(ok(model, many("reference_image", 11))).toBe(false);
+      expect(ok(model, many("reference_audio", 5))).toBe(true);
+      expect(ok(model, many("reference_audio", 6))).toBe(false);
+      for (const type of ["driving_audio", "video"]) {
+        expect(ok(model, [item("first_frame"), item(type)])).toBe(false);
+      }
+      const video = [item("reference_video")];
+      expect(ok(model, video, { duration: 29 })).toBe(true);
+      expect(ok(model, video, { duration: 30 })).toBe(false);
+    }
+    // Wan 2.7 keeps its own media rules.
+    expect(
+      ok("wan2.7-i2v", [item("first_frame"), item("driving_audio")], {
+        duration: 15,
+      })
+    ).toBe(true);
+  });
+
   it("parses the recorded Wan 3.0 reference-to-video request and rejects an unknown media type", () => {
     const { schema } =
       createNunchux().v1.alibaba.services.aigc.videoGeneration.videoSynthesis;

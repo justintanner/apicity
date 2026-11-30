@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `@apicity/cost` prices Nunchux Wan 3.0 Prime (`wan3.0-video-prime`) at $0.068/$0.14/$0.28 per second for 480P/720P/1080P, which estimated $0 before; the five-second 1080P default costs $1.40 and reference video adds up to 15 input seconds at the output rate. `@apicity/nunchux` now validates the documented Wan 3.0 and Prime media limits: up to 10 reference images and 5 reference audio items, no Wan 2.7-only `driving_audio` or `video` item, and no reference video with `duration` 30 (ac-uckbq4).
+
 - `@apicity/cost` and `@apicity/nunchux` now quote and validate Wan 2.7 generation on Nunchux. The five-second default costs $0.75. Reference video adds up to five input seconds at the output rate (ac-mhe4t0).
 
 - `@apicity/nunchux` `v1.bytedance.contents.generations.tasks` lists `dreamina-seedance-2-0-fast-260128` and `dreamina-seedance-2-0-mini-260615` and accepts `resolution: "1080p"` for `dreamina-seedance-2-0-260128`. Free probes on 2026-11-30 showed that Nunchux forwards 1080p for that model and answers `400 unpriced_request` for it on 2.5, 2.0 Fast and 2.0 Mini, so the schema refuses those three at 1080p. An id that arrives through the alias keeps its own resolutions (ac-x7o161).

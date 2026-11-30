@@ -44,7 +44,7 @@ Cost tier: <code>prohibitive</code>
 
 [Upstream docs ↗](https://docs.nunchux.ai/partner-models/wan)
 
-Wan 2.7 generation rates apply to `wan2.7-t2v`, `wan2.7-i2v` and `wan2.7-r2v`. Output costs $0.10 per second at 720P or $0.15 at 1080P. The default is 5 seconds at 1080P ($0.75). You can request 2–15 whole seconds. For reference video, add the total input clip length, capped at 5 seconds per request, at the same rate. Pass that total as `costHints.inputDurationSeconds` when estimating. [Nunchux pricing](https://api.nunchux.com/pricing) · [Wan billing](https://docs.nunchux.ai/partner-models/wan#billing-for-video-inputs)
+Wan 3.0 Prime (`wan3.0-video-prime`) output costs $0.068 per second at 480P, $0.14 at 720P or $0.28 at 1080P, against $0.05, $0.10 or $0.20 for `wan3.0-video`. Its default of 5 seconds at 1080P costs $1.40. Both Wan 3.0 grades take 2–30 whole seconds. Reference video adds its total length, capped at 15 seconds, at the same rate, and input plus output can't exceed 30 seconds. Wan 2.7 generation rates apply to `wan2.7-t2v`, `wan2.7-i2v` and `wan2.7-r2v`. Output costs $0.10 per second at 720P or $0.15 at 1080P. The default is 5 seconds at 1080P ($0.75). You can request 2–15 whole seconds. For reference video, add the total input clip length, capped at 5 seconds per request, at the same rate. Pass the reference video total as `costHints.inputDurationSeconds` when estimating. [Nunchux pricing](https://api.nunchux.com/pricing) · [Wan billing](https://docs.nunchux.ai/partner-models/wan#billing-for-video-inputs)
 
 ```typescript
 const res = await nunchux.v1.alibaba.services.aigc.videoGeneration.videoSynthesis({ /* ... */ });

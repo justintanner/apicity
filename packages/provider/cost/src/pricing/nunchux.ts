@@ -293,6 +293,16 @@ export const nunchux: Record<string, ModelPricing> = {
     "2026-11-18",
     { cap: 15, totalLimit: 30 }
   ),
+  // Both feeds list wan3.0-video-prime at $0.068/$0.14/$0.28 per second for
+  // 480P/720P/1080P with the same 15 billable reference seconds (re-read
+  // 2026-11-30). Alibaba bills a Prime task it runs at the standard rate at
+  // the standard price; Nunchux lists no such fallback, so this quotes Prime.
+  "wan3.0-video-prime": wanGenerationPricing(
+    { "480P": 0.068, "720P": 0.14, "1080P": 0.28 },
+    30,
+    "2026-11-30",
+    { cap: 15, totalLimit: 30 }
+  ),
   "wan2.7-t2v": wan27Output,
   "wan2.7-i2v": wan27Output,
   "wan2.7-r2v": wanGenerationPricing(WAN_2P7_RATES, 15, "2026-11-30", {

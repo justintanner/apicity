@@ -144,6 +144,133 @@ describe("Nunchux Wan 3.0 video pricing", () => {
   );
 });
 
+describe("Nunchux Wan 3.0 Prime pricing", () => {
+  // Both feeds' Wan 3.0 and Prime rows, read 2026-11-30.
+  const pin = JSON.parse(
+    readFileSync(
+      "tests/fixtures/nunchux-evidence/nunchux-wan-3-0-prime-2026-11-30.json",
+      "utf8"
+    )
+  ) as {
+    creditValueUsd: number;
+    feeds: Record<
+      string,
+      Record<
+        string,
+        {
+          prices: { unit: string; basis: string; credits: number }[];
+          input_video_billed?: boolean;
+          max_billable_input_video_seconds?: number;
+        }
+      >
+    >;
+  };
+  const quote = (
+    model: string,
+    parameters?: Record<string, unknown>,
+    mediaTypes: string[] = [],
+    inputDurationSeconds?: number
+  ) =>
+    estimateEndpoint({
+      provider: "nunchux",
+      method: "POST",
+      dotPath: "v1.alibaba.services.aigc.videoGeneration.videoSynthesis",
+      payload: {
+        model,
+        parameters,
+        input: {
+          prompt: "Video 1 walks",
+          media: mediaTypes.map((type) => ({
+            type,
+            url: "https://example.com/ref",
+          })),
+        },
+      },
+      costHints: { inputDurationSeconds },
+    });
+
+  it("lists the same Wan 3.0 prices in both feeds", () => {
+    // The keyed feed adds entrypoint and access; the billing fields match.
+    const billing = (feed: (typeof pin.feeds)[string]) =>
+      Object.fromEntries(
+        Object.entries(feed).map(([model, row]) => [
+          model,
+          [
+            row.prices,
+            row.input_video_billed,
+            row.max_billable_input_video_seconds,
+          ],
+        ])
+      );
+    const [publicFeed, keyedFeed] = Object.values(pin.feeds);
+    expect(Object.keys(pin.feeds)).toHaveLength(2);
+    expect(billing(keyedFeed!)).toEqual(billing(publicFeed!));
+  });
+
+  it.each(["wan3.0-video", "wan3.0-video-prime"])(
+    "prices every published %s tier per output second",
+    (model) => {
+      for (const row of Object.values(pin.feeds).map((feed) => feed[model]!)) {
+        expect(row.prices.map((cell) => [cell.unit, cell.basis])).toEqual([
+          ["480P", "per_second"],
+          ["720P", "per_second"],
+          ["1080P", "per_second"],
+        ]);
+        for (const cell of row.prices) {
+          for (const duration of [2, 30]) {
+            const estimate = quote(model, { resolution: cell.unit, duration });
+            expect(estimate.status).toBe("priced");
+            expect(estimate.usd).toBeCloseTo(
+              duration * cell.credits * pin.creditValueUsd,
+              9
+            );
+          }
+        }
+      }
+    }
+  );
+
+  it("prices the Prime default at 5 seconds of 1080P and refuses off-grid controls", () => {
+    expect(quote("wan3.0-video-prime").usd).toBeCloseTo(1.4, 9);
+    for (const parameters of [
+      { resolution: "540P" },
+      { duration: 1 },
+      { duration: 31 },
+      { duration: 2.5 },
+    ]) {
+      const estimate = quote("wan3.0-video-prime", parameters);
+      expect(estimate.status).not.toBe("priced");
+      expect(estimate.usd).toBe(0);
+    }
+  });
+
+  it("bills Prime reference video at the output rate up to the published cap", () => {
+    const model = "wan3.0-video-prime";
+    const row = pin.feeds["https://api.nunchux.com/pricing"]![model]!;
+    expect(row.input_video_billed).toBe(true);
+    expect(row.max_billable_input_video_seconds).toBe(15);
+    const params = { resolution: "720P", duration: 5 };
+    const media = ["reference_video", "reference_image", "reference_audio"];
+    // 5 s output plus 8 s input at $0.14: 13 s.
+    expect(quote(model, params, media, 8).usd).toBeCloseTo(1.82, 9);
+    // The input bills at most 15 seconds: 20 s.
+    expect(quote(model, params, media, 20).usd).toBeCloseTo(2.8, 9);
+    // Images and audio alone bill the output only.
+    expect(
+      quote(model, params, ["reference_image", "reference_audio"]).usd
+    ).toBeCloseTo(0.7, 9);
+    const missing = quote(model, params, media);
+    expect(missing.status).not.toBe("priced");
+    expect(missing.warnings.join(" ")).toContain(
+      "costHints.inputDurationSeconds"
+    );
+    // Input plus output past 30 seconds is refused.
+    expect(
+      quote(model, { ...params, duration: 20 }, media, 12).status
+    ).not.toBe("priced");
+  });
+});
+
 describe("Nunchux Wan 2.7 generation pricing", () => {
   const evidence = JSON.parse(
     readFileSync(

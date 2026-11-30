@@ -1100,6 +1100,8 @@ export const MODEL_SLUGS = {
   nunchux: {
     "gemini-nano-banana-2.1": "nb21",
     "wan3.0-video": "wan3p0",
+    // Same Prime grade kie, fal and Alibaba sell as wan3p0p.
+    "wan3.0-video-prime": "wan3p0p",
     "dreamina-seedance-2-5-260628": "sd2p5",
     "wan2.7-t2v": "wan2p7",
     "wan2.7-i2v": "wan2p7",
@@ -2289,6 +2291,7 @@ export const MODEL_DISPLAY = {
   nunchux: {
     "gemini-nano-banana-2.1": "Nano Banana 2.1",
     "wan3.0-video": "Wan 3.0",
+    "wan3.0-video-prime": "Wan 3.0 Prime",
     "dreamina-seedance-2-5-260628": "Seedance 2.5",
     "wan2.7-t2v": "Wan 2.7",
     "wan2.7-i2v": "Wan 2.7",

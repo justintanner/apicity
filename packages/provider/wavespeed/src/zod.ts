@@ -2419,8 +2419,8 @@ export const WaveSpeedKwaivgiKlingV4p0FlashTextToVideoRequestSchema =
       ),
   });
 
-export const WaveSpeedKwaivgiKlingV4p0TextToVideoRequestSchema =
-  WaveSpeedKwaivgiKlingV4p0FlashTextToVideoRequestSchema.extend({
+const klingV4p0OutputSettings = z
+  .object({
     duration: z
       .number()
       .int()
@@ -2440,7 +2440,8 @@ export const WaveSpeedKwaivgiKlingV4p0TextToVideoRequestSchema =
       .describe(
         "HDR uses 10-bit HLG at 1080p or 4k and costs extra per output second. WaveSpeed default: sdr."
       ),
-  }).refine(
+  })
+  .refine(
     ({ dynamic_range, resolution }) =>
       dynamic_range !== "hdr" || resolution === "1080p" || resolution === "4k",
     {
@@ -2449,34 +2450,57 @@ export const WaveSpeedKwaivgiKlingV4p0TextToVideoRequestSchema =
     }
   );
 
-export const WaveSpeedKwaivgiKlingV4p0ImageToVideoRequestSchema =
-  WaveSpeedKwaivgiKlingV4p0TextToVideoRequestSchema.safeExtend({
-    image: WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema.shape.image,
-    prompt:
-      WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema.shape.prompt,
+export const WaveSpeedKwaivgiKlingV4p0TextToVideoRequestSchema =
+  klingV4p0OutputSettings.safeExtend({
+    prompt: WaveSpeedKwaivgiKlingV4p0FlashTextToVideoRequestSchema.shape.prompt,
     aspect_ratio:
-      WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema.shape
-        .aspect_ratio,
-    last_image: z
-      .string()
-      .min(1)
-      .optional()
-      .describe("Optional last frame image URL."),
-    keyframes: z
-      .array(z.string().min(1))
-      .max(9)
-      .optional()
-      .describe(
-        "Intermediate frame URLs in order. The first frame, keyframes and optional last frame total at most ten images."
-      ),
-  }).refine(
-    ({ keyframes, last_image }) => !last_image || (keyframes?.length ?? 0) <= 8,
-    {
-      path: ["keyframes"],
-      message:
-        "With a last frame, at most eight intermediate frames fit the ten-image limit.",
-    }
-  );
+      WaveSpeedKwaivgiKlingV4p0FlashTextToVideoRequestSchema.shape.aspect_ratio,
+  });
+
+export const WaveSpeedKwaivgiKlingV4p0ImageToVideoRequestSchema =
+  klingV4p0OutputSettings
+    .safeExtend({
+      image:
+        WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema.shape.image,
+      prompt:
+        WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema.shape.prompt,
+      aspect_ratio:
+        WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema.shape
+          .aspect_ratio,
+      last_image: z
+        .string()
+        .min(1)
+        .optional()
+        .describe("Optional last frame image URL."),
+      keyframes: z
+        .array(z.string().min(1))
+        .max(9)
+        .optional()
+        .describe(
+          "Intermediate frame URLs in order. The first frame, keyframes and optional last frame total at most ten images."
+        ),
+    })
+    .refine(
+      ({ keyframes, last_image }) =>
+        !last_image || (keyframes?.length ?? 0) <= 8,
+      {
+        path: ["keyframes"],
+        message:
+          "With a last frame, at most eight intermediate frames fit the ten-image limit.",
+      }
+    );
+
+const klingReferenceSound = z.refine<{
+  keep_original_sound?: boolean;
+  videos?: string[];
+}>(
+  ({ keep_original_sound, videos }) =>
+    !keep_original_sound || Boolean(videos?.length),
+  {
+    path: ["keep_original_sound"],
+    message: "Keeping the original sound requires a reference video.",
+  }
+);
 
 export const WaveSpeedKwaivgiKlingV4p0FlashReferenceToVideoRequestSchema =
   WaveSpeedKwaivgiKlingV4p0FlashTextToVideoRequestSchema.extend({
@@ -2509,11 +2533,44 @@ export const WaveSpeedKwaivgiKlingV4p0FlashReferenceToVideoRequestSchema =
       .describe(
         "Output aspect ratio. Auto follows the reference media. WaveSpeed default: auto."
       ),
-  }).refine(
-    ({ keep_original_sound, videos }) =>
-      !keep_original_sound || Boolean(videos?.length),
-    {
-      path: ["keep_original_sound"],
-      message: "Keeping the original sound requires a reference video.",
-    }
-  );
+  }).check(klingReferenceSound);
+
+export const WaveSpeedKwaivgiKlingV4p0ReferenceToVideoRequestSchema =
+  klingV4p0OutputSettings
+    .safeExtend({
+      prompt: z
+        .string()
+        .describe(
+          "Describe the video. Refer to images as @Image1, clips as @Video1 and audio as @Audio1, numbered in array order."
+        ),
+      images:
+        WaveSpeedKwaivgiKlingV4p0FlashReferenceToVideoRequestSchema.shape
+          .images,
+      videos:
+        WaveSpeedKwaivgiKlingV4p0FlashReferenceToVideoRequestSchema.shape.videos.describe(
+          "Up to five reference video URLs for motion, camera and pacing. WaveSpeed uses up to 30 seconds in total."
+        ),
+      audios: z
+        .array(z.string().min(1))
+        .max(3)
+        .optional()
+        .describe(
+          "Up to three reference audio URLs, 5–30 seconds each. Across all media types a request accepts at most 15 files."
+        ),
+      keep_original_sound:
+        WaveSpeedKwaivgiKlingV4p0FlashReferenceToVideoRequestSchema.shape
+          .keep_original_sound,
+      aspect_ratio:
+        WaveSpeedKwaivgiKlingV4p0FlashReferenceToVideoRequestSchema.shape
+          .aspect_ratio,
+    })
+    .check(klingReferenceSound)
+    .refine(
+      ({ images, videos, audios }) =>
+        (images?.length ?? 0) + (videos?.length ?? 0) + (audios?.length ?? 0) <=
+        15,
+      {
+        message:
+          "At most 15 reference images, videos and audio files are allowed in total.",
+      }
+    );

@@ -3427,3 +3427,41 @@ describe.each([
     }
   );
 });
+
+describe("WaveSpeed Kling 4.0 reference-to-video pricing", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/kwaivgi-kling-v4.0-reference-to-video-2026-11-30.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    inputVideoSecondsByUrl: Record<string, number>;
+    quotes: {
+      inputs: Record<string, unknown> & { videos?: string[] };
+      price: number;
+    }[];
+  };
+
+  it.each(evidence.quotes)(
+    "matches the list quote of $price USD",
+    ({ inputs, price }) => {
+      // ffprobe durations of the public, commit-pinned input clips.
+      const inputDurationSeconds = inputs.videos?.reduce(
+        (total, url) => total + evidence.inputVideoSecondsByUrl[url],
+        0
+      );
+      const result = estimate(evidence.model, inputs, { inputDurationSeconds });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+    }
+  );
+
+  it("requests a duration hint when a reference video needs pricing", () => {
+    const result = estimate(evidence.model, { videos: ["clip.mp4"] });
+    expect(result.usd).toBe(0);
+    expect(result.warnings.join(" ")).toContain(
+      "costHints.inputDurationSeconds"
+    );
+  });
+});

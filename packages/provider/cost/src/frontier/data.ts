@@ -1749,6 +1749,11 @@ export const FRONTIER = {
           },
           {
             provider: "wavespeed",
+            dotPath: "api.v3.kwaivgi.klingV4p0.referenceToVideo",
+            pricingKey: "kwaivgi/kling-v4.0/reference-to-video",
+          },
+          {
+            provider: "wavespeed",
             dotPath: "api.v3.kwaivgi.klingV4p0Flash.referenceToVideo",
             pricingKey: "kwaivgi/kling-v4.0-flash/reference-to-video",
           },

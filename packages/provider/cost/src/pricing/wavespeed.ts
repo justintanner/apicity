@@ -1225,6 +1225,49 @@ export const wavespeed: Record<string, ModelPricing> = {
       asOf: "2026-11-30",
     },
   },
+  "kwaivgi/kling-v4.0/reference-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (p, hints) => {
+      const output = requestedSeconds(5)(p);
+      if (output === undefined || !hasItems(p, "videos")) return output;
+      const input = sourceSeconds(30)(hints);
+      return input === undefined ? undefined : output + Math.max(output, input);
+    },
+    select: [
+      { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
+      {
+        name: "references",
+        pick: (p) => (hasItems(p, "videos") ? "video" : undefined),
+      },
+    ],
+    rates: {
+      "720p": 0.157,
+      "1080p": 0.235,
+      "4k": 0.549,
+      "720p|video": 0.094,
+      "1080p|video": 0.141,
+      "4k|video": 0.329,
+    },
+    extra: (p) => {
+      if (p.dynamic_range === undefined || p.dynamic_range === "sdr") return 0;
+      const output = requestedSeconds(5)(p);
+      if (output === undefined || p.dynamic_range !== "hdr") return undefined;
+      if (p.resolution === "1080p") return output * 0.047;
+      if (p.resolution === "4k") return output * 0.078;
+      return undefined;
+    },
+    warn: (p, hints) =>
+      hasItems(p, "videos") && hintInputSeconds(hints) === undefined
+        ? [
+            "WaveSpeed bills the total reference video length. Pass costHints.inputDurationSeconds for all reference videos combined.",
+          ]
+        : [],
+    source: {
+      url: "https://wavespeed.ai/models/kwaivgi/kling-v4.0/reference-to-video",
+      asOf: "2026-11-30",
+    },
+  },
   "kwaivgi/kling-v4.0/text-to-video": {
     ...klingV4p0VideoPricing,
     source: {

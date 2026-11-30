@@ -4573,3 +4573,101 @@ describe("WaveSpeed Kling 4.0 Flash reference-to-video", () => {
     ).toBe(true);
   });
 });
+
+describe("WaveSpeed Kling 4.0 reference-to-video", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.kwaivgi.klingV4p0
+    .referenceToVideo.schema;
+  const prompt = "Follow the references.";
+  const catalog = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/kwaivgi-kling-v4.0-reference-to-video-2026-11-30.json",
+      "utf8"
+    )
+  ).request_schema as {
+    required: string[];
+    properties: {
+      duration: { enum: number[]; default: number };
+      aspect_ratio: { enum: string[]; default: string };
+      resolution: { enum: string[]; default: string };
+      dynamic_range: { enum: string[]; default: string };
+      keep_original_sound: { default: boolean };
+      images: { maxItems: number };
+      videos: { maxItems: number };
+      audios: { maxItems: number };
+    };
+  };
+
+  it("matches the schema, defaults, duration limits and media counts", () => {
+    expect(Object.keys(schema.shape).sort()).toEqual(
+      Object.keys(catalog.properties).sort()
+    );
+    expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
+    expect(schema.parse({ prompt })).toEqual({ prompt });
+    for (const key of [
+      "aspect_ratio",
+      "resolution",
+      "dynamic_range",
+    ] as const) {
+      expect(schema.shape[key].unwrap().options).toEqual(
+        catalog.properties[key].enum
+      );
+    }
+    for (const key of [
+      "aspect_ratio",
+      "resolution",
+      "dynamic_range",
+      "duration",
+      "keep_original_sound",
+    ] as const) {
+      expect(schema.shape[key].description).toContain(
+        `WaveSpeed default: ${catalog.properties[key].default}`
+      );
+    }
+    for (const duration of catalog.properties.duration.enum) {
+      expect(schema.safeParse({ prompt, duration }).success).toBe(true);
+    }
+    for (const key of ["images", "videos", "audios"] as const) {
+      const media = Array.from(
+        { length: catalog.properties[key].maxItems },
+        () => "https://example.com/ref"
+      );
+      expect(schema.safeParse({ prompt, [key]: media }).success).toBe(true);
+      expect(
+        schema.safeParse({ prompt, [key]: [...media, media[0]] }).success
+      ).toBe(false);
+    }
+  });
+
+  it("allows fifteen references across types and validates sound and HDR", () => {
+    const images = Array.from({ length: 10 }, () => "cat.jpg");
+    const videos = ["one.mp4", "two.mp4"];
+    const audios = ["one.mp3", "two.mp3", "three.mp3"];
+    expect(
+      schema.safeParse({
+        prompt,
+        images,
+        videos,
+        audios,
+        keep_original_sound: true,
+      }).success
+    ).toBe(true);
+    expect(
+      schema.safeParse({
+        prompt,
+        images,
+        videos: [...videos, "three.mp4"],
+        audios,
+      }).success
+    ).toBe(false);
+    expect(
+      schema.safeParse({ prompt, audios, keep_original_sound: true }).success
+    ).toBe(false);
+    expect(schema.safeParse({ prompt, dynamic_range: "hdr" }).success).toBe(
+      false
+    );
+    expect(
+      schema.safeParse({ prompt, resolution: "4k", dynamic_range: "hdr" })
+        .success
+    ).toBe(true);
+  });
+});

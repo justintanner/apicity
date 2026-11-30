@@ -1870,6 +1870,7 @@ wavespeed	api.v3.heygen.video1p0.textToVideo	POST	metered	seconds		https://waves
 wavespeed	api.v3.kwaivgi.klingImageV4p0.edit	POST	metered	images		https://wavespeed.ai/models/kwaivgi/kling-image-v4.0/edit	2026-11-20
 wavespeed	api.v3.kwaivgi.klingImageV4p0.textToImage	POST	metered	images		https://wavespeed.ai/models/kwaivgi/kling-image-v4.0/text-to-image	2026-11-20
 wavespeed	api.v3.kwaivgi.klingV4p0.imageToVideo	POST	metered	seconds		https://wavespeed.ai/models/kwaivgi/kling-v4.0/image-to-video	2026-11-30
+wavespeed	api.v3.kwaivgi.klingV4p0.referenceToVideo	POST	metered	seconds		https://wavespeed.ai/models/kwaivgi/kling-v4.0/reference-to-video	2026-11-30
 wavespeed	api.v3.kwaivgi.klingV4p0.textToVideo	POST	metered	seconds		https://wavespeed.ai/models/kwaivgi/kling-v4.0/text-to-video	2026-11-30
 wavespeed	api.v3.kwaivgi.klingV4p0Flash.imageToVideo	POST	metered	seconds		https://wavespeed.ai/models/kwaivgi/kling-v4.0-flash/image-to-video	2026-11-30
 wavespeed	api.v3.kwaivgi.klingV4p0Flash.referenceToVideo	POST	metered	seconds		https://wavespeed.ai/models/kwaivgi/kling-v4.0-flash/reference-to-video	2026-11-30

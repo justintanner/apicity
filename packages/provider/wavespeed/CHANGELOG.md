@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.kwaivgi.klingV4p0.referenceToVideo` for up to fifteen reference files across images, videos and audio (ac-wlmaff).
+
 - Add `api.v3.kwaivgi.klingV4p0Flash.referenceToVideo` with up to ten reference images, five videos and optional original sound (ac-7nze4a).
 
 - Add `api.v3.kwaivgi.klingV4p0.textToVideo` for 3–30 seconds of video with synchronized stereo audio (ac-jv17sl).

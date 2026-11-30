@@ -991,8 +991,9 @@ export const WaveSpeedMinimaxH3ReferenceToVideoRequestSchema = z.object({
 });
 
 // wavespeed-ai/minimax-h3/video-edit, from WaveSpeed's model catalog
-// (GET /api/v3/models, read 2026-11-02). This is WaveSpeed's open-weights
-// MiniMax H3: MiniMax's own minimax/h3 has no video edit on WaveSpeed.
+// (GET /api/v3/models, read 2026-11-02; enable_prompt_expansion added from
+// the 2026-11-30 read). This is WaveSpeed's open-weights MiniMax H3:
+// MiniMax's own minimax/h3 has no video edit on WaveSpeed.
 export const WaveSpeedWavespeedAiMinimaxH3VideoEditRequestSchema = z.object({
   prompt: z
     .string()
@@ -1042,6 +1043,12 @@ export const WaveSpeedWavespeedAiMinimaxH3VideoEditRequestSchema = z.object({
     .optional()
     .describe(
       "Generate native audio for the edit; false keeps the input's audio track. WaveSpeed default: true."
+    ),
+  enable_prompt_expansion: z
+    .boolean()
+    .optional()
+    .describe(
+      "Expand the prompt into a detailed description before generation when that helps; false uses the prompt exactly as written. WaveSpeed default: true."
     ),
   seed: z
     .number()

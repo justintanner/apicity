@@ -5385,7 +5385,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       unit: "seconds",
       source: {
         url: "https://wavespeed.ai/models/wavespeed-ai/minimax-h3/video-edit",
-        asOf: "2026-11-04",
+        asOf: "2026-11-30",
       },
     },
     ["POST api.v3.wavespeedAi.minimaxH3.videoEdit"]

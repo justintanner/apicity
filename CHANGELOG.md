@@ -45,6 +45,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `@apicity/wavespeed` `api.v3.wavespeedAi.minimaxH3.videoEdit` accepts `enable_prompt_expansion`, which WaveSpeed's catalog added with a default of true; `false` sends the prompt exactly as written. Free quotes show it does not change the price, so `@apicity/cost` keeps its rates and re-dates the source to 2026-11-30 (ac-dh17go).
+
 - `@apicity/kie` now accepts `size: "3K"` for Seedream 5.5 image generation and editing. `@apicity/cost` estimates $0.071 per 3K output image, plus $0.0072 per input image for edits. Set a fixed aspect ratio for 3K edits (ac-hr8v7c).
 
 - `@apicity/machgen` `Seedance-2.5` accepts height 2160 on text-to-video, image-to-video and reference-to-video. This account's model list, re-read 2026-11-25, names 2160 on every Seedance-2.5 surface, and a T2V request with height 999 was refused before generation with allowed heights 480, 720, 1080 and 2160 (wallet unchanged). `@apicity/cost` adds the public pricebook's 2160p rates from the same read: 0.91368 USD per second without an input video and 0.56376 with one, gross, before the row's 15% Generation Credit, `source.asOf: "2026-11-25"`. The 480p, 720p and 1080p rates are unchanged. No 2160p generation was recorded. `Seedance-2.5-Flash` is unchanged (ac-z8xg5h).

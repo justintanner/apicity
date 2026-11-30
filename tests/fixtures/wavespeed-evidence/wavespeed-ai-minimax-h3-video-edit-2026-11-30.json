@@ -1,0 +1,148 @@
+{
+  "asOf": "2026-11-30",
+  "readAt": "2026-11-30T08:05:42Z",
+  "model": "wavespeed-ai/minimax-h3/video-edit",
+  "note": "Free reads only. catalog is the model's GET /api/v3/models entry (1182 models listed). page is the pricing record embedded in https://wavespeed.ai/models/wavespeed-ai/minimax-h3/video-edit, which now carries a formula_shape instead of the formula. quotes are POST /api/v3/model/price responses, which create no task.",
+  "catalog": {
+    "base_price": 0.1,
+    "type": "video-to-video",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "description": "Aspect ratio of the output video. Adapts to the input video if not specified.",
+          "enum": ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9", "9:21"],
+          "type": "string",
+          "x-ui-component": "select"
+        },
+        "duration": {
+          "description": "Output video duration in seconds. Auto-detected from the input video if not specified.",
+          "enum": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+          "type": "integer",
+          "x-ui-component": "select"
+        },
+        "enable_prompt_expansion": {
+          "default": true,
+          "description": "Expand the prompt into a detailed description before generation when that helps. Turn off to use the prompt exactly as written.",
+          "type": "boolean"
+        },
+        "generate_audio": {
+          "default": true,
+          "description": "Whether to generate native audio for the edited output. When set to false, the input video's audio track is preserved on the output instead.",
+          "type": "boolean"
+        },
+        "prompt": {
+          "description": "Describe the edit you want applied to the input video - change lighting, weather, style, environment, or specific elements.",
+          "type": "string"
+        },
+        "reference_audios": {
+          "description": "Optional reference audio URLs to guide audio generation. Refer to them in the prompt as <Audio 1>..<Audio 3>.",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 3,
+          "type": "array",
+          "x-accept": "audio/*",
+          "x-ui-component": "uploaders"
+        },
+        "reference_images": {
+          "description": "Optional reference image URLs to guide the edit (subject identity, style, etc.). Refer to them in the prompt as <Picture 1>..<Picture 9>.",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 9,
+          "type": "array",
+          "x-accept": "image/*",
+          "x-ui-component": "uploaders"
+        },
+        "resolution": {
+          "default": "768p",
+          "description": "Output video resolution. 768p is the model's native canvas; 480p is a faster, lower-cost tier; 540p is a mid tier at 1.5x the 480p price. 1080p is the highest-quality full-HD tier at 2x the 768p price (generation takes longer).",
+          "enum": ["480p", "540p", "768p", "1080p"],
+          "type": "string"
+        },
+        "seed": {
+          "description": "The random seed to use for the generation. A negative value means a random seed will be used.",
+          "type": "integer"
+        },
+        "video": {
+          "description": "URL of the input video to edit. It drives subject identity, composition, and motion while the prompt rewrites lighting, style, environment, or specific elements.",
+          "type": "string",
+          "x-accept": "video/*",
+          "x-ui-component": "uploader"
+        }
+      },
+      "required": ["prompt", "video"],
+      "type": "object",
+      "x-order-properties": [
+        "prompt",
+        "video",
+        "reference_images",
+        "reference_audios",
+        "resolution",
+        "aspect_ratio",
+        "duration",
+        "generate_audio",
+        "enable_prompt_expansion",
+        "seed"
+      ]
+    }
+  },
+  "page": {
+    "base_price_micros": 100000,
+    "discount_rate": 50,
+    "formula_shape": "970c114b0e398547",
+    "variable_price": true,
+    "price_unit": "second",
+    "price_inputs": [
+      "duration",
+      "reference_audios",
+      "reference_images",
+      "resolution",
+      "video"
+    ]
+  },
+  "quotes": [
+    {
+      "inputs": {
+        "prompt": "Make the cat's fur bright orange.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "480p",
+        "duration": 3,
+        "generate_audio": false,
+        "enable_prompt_expansion": true
+      },
+      "price": 0.3,
+      "discounted_price": 0.15,
+      "discount_rate": 50,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "Make the cat's fur bright orange.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "480p",
+        "duration": 3,
+        "generate_audio": false,
+        "enable_prompt_expansion": false
+      },
+      "price": 0.3,
+      "discounted_price": 0.15,
+      "discount_rate": 50,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "Make the cat's fur bright orange.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "480p",
+        "duration": 3,
+        "generate_audio": false
+      },
+      "price": 0.3,
+      "discounted_price": 0.15,
+      "discount_rate": 50,
+      "currency": "USD"
+    }
+  ]
+}

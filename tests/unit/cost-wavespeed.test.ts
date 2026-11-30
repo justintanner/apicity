@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+
 import { describe, expect, it } from "vitest";
 
 import { computeEstimate, PRICING } from "@apicity/cost";
@@ -908,6 +910,32 @@ describe("wavespeed wavespeed-ai/minimax-h3/video-edit", () => {
     expect(result.warnings.join(" ")).toContain(
       "costHints.inputDurationSeconds"
     );
+  });
+
+  it("prices every 2026-11-30 quote at list, whatever enable_prompt_expansion says", () => {
+    const evidence = JSON.parse(
+      readFileSync(
+        "tests/fixtures/wavespeed-evidence/wavespeed-ai-minimax-h3-video-edit-2026-11-30.json",
+        "utf8"
+      )
+    ) as {
+      page: { base_price_micros: number; price_inputs: string[] };
+      quotes: {
+        inputs: Record<string, unknown>;
+        price: number;
+        discount_rate: number;
+      }[];
+    };
+    expect(evidence.page.base_price_micros).toBe(100000);
+    expect(evidence.page.price_inputs).not.toContain("enable_prompt_expansion");
+    expect(
+      evidence.quotes.map((quote) => quote.inputs.enable_prompt_expansion)
+    ).toEqual([true, false, undefined]);
+    for (const quote of evidence.quotes) {
+      const result = estimate(model, quote.inputs, clip);
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(quote.price, 9);
+    }
   });
 });
 

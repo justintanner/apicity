@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { createWaveSpeed, WaveSpeedError } from "@apicity/wavespeed";
@@ -1505,6 +1506,54 @@ describe("wavespeed wavespeed-ai/minimax-h3/video-edit", () => {
         field
       ).toBe(false);
     }
+  });
+
+  it("follows the 2026-11-30 catalog field for field, with the prompt expansion switch", () => {
+    const evidence = JSON.parse(
+      readFileSync(
+        "tests/fixtures/wavespeed-evidence/wavespeed-ai-minimax-h3-video-edit-2026-11-30.json",
+        "utf8"
+      )
+    ) as {
+      catalog: {
+        request_schema: {
+          required: string[];
+          "x-order-properties": string[];
+          properties: Record<string, { type: string; default?: unknown }>;
+        };
+      };
+    };
+    const catalog = evidence.catalog.request_schema;
+    const shape = WaveSpeedWavespeedAiMinimaxH3VideoEditRequestSchema.shape;
+    expect(Object.keys(shape)).toEqual(catalog["x-order-properties"]);
+    expect(
+      Object.entries(shape)
+        .filter(([, field]) => !field.safeParse(undefined).success)
+        .map(([name]) => name)
+        .sort()
+    ).toEqual([...catalog.required].sort());
+
+    expect(catalog.properties.enable_prompt_expansion).toMatchObject({
+      type: "boolean",
+      default: true,
+    });
+    expect(shape.enable_prompt_expansion.description).toContain(
+      "WaveSpeed default: true."
+    );
+    for (const value of [true, false]) {
+      expect(
+        WaveSpeedWavespeedAiMinimaxH3VideoEditRequestSchema.parse({
+          ...RECORDED,
+          enable_prompt_expansion: value,
+        }).enable_prompt_expansion
+      ).toBe(value);
+    }
+    expect(
+      WaveSpeedWavespeedAiMinimaxH3VideoEditRequestSchema.safeParse({
+        ...RECORDED,
+        enable_prompt_expansion: "yes",
+      }).success
+    ).toBe(false);
   });
 });
 

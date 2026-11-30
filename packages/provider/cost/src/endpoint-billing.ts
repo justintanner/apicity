@@ -24,6 +24,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "fal",
     {
       kind: "metered",
+      unit: "seconds",
+      source: {
+        url: "https://api.fal.ai/v1/models/pricing",
+        asOf: "2026-11-30",
+      },
+    },
+    ["POST kling.v4.flash.imageToVideo"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
       unit: "1000 tokens",
       source: {
         url: "https://fal.ai/models/bytedance/seedance-2.5/us/image-to-video",

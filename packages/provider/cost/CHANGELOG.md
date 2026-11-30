@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Price Nunchux Seedance 2.0 Fast (`dreamina-seedance-2-0-fast-260128`, $5.60 per million completion tokens, or $3.30 with a reference video) and 2.0 Mini (`dreamina-seedance-2-0-mini-260615`, $3.50 or $2.10), which estimated $0 before. Both are priced at 480p and 720p from both price feeds (re-read 2026-11-30), with tokens from ByteDance's 2.0-series size table. Nunchux refuses 1080p for both, so a 1080p estimate fails closed (ac-x7o161).
+
 - Price Nunchux HappyHorse generation (`happyhorse-1.1-t2v`, `-i2v`, `-r2v` at $0.07/$0.14/$0.18 per second for 480P/720P/1080P, and `happyhorse-1.0-t2v`, `-i2v`, `-r2v` at $0.14/$0.24 for 720P/1080P), which estimated $0 before. Both price feeds list these rates (re-read 2026-11-30). A request without a resolution or duration prices 1080P for 5 s. A duration outside 3 to 15 whole seconds fails closed, and so does 480P on 1.0. First frames and reference images are not billed as input (ac-kyvbsd).
 
 - Price MachGen `Gemini-Omni-1.2-Flash` UPSCALE at its pricebook list rates: $0.034752/s at 720p and 1080p and $0.139008/s at 2160p. An upscale bills its source's seconds once, because MachGen's docs say "Standalone upscaling charges only for output". Pass the source's length as `costHints.inputDurationSeconds`. Generation keeps its list rates (re-read 2026-11-30). The 50% promotion on every Gemini Omni row ends at its `discount_ends_at`, 2026-11-30T16:00Z, so the table does not install it (ac-a8252m).

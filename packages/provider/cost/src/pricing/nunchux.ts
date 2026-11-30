@@ -69,7 +69,8 @@ function nunchuxSeedanceTokens(
 
 function seedancePricing(
   version: SeedanceVersion,
-  rates: PerUnitPricing["rates"]
+  rates: PerUnitPricing["rates"],
+  asOf = "2026-11-18"
 ): PerUnitPricing {
   return {
     kind: "perUnit",
@@ -93,7 +94,7 @@ function seedancePricing(
       },
     ],
     rates,
-    source: { url: "https://nunchux.ai/pricing", asOf: "2026-11-18" },
+    source: { url: "https://nunchux.ai/pricing", asOf },
   };
 }
 
@@ -364,13 +365,34 @@ export const nunchux: Record<string, ModelPricing> = {
     video_input: 6.4 / 1e6,
   }),
   // Both public and account feeds quote $7.00/$4.30 per million tokens
-  // at 480p and 720p, and $7.70/$4.70 at 1080p (default/reference video).
-  "dreamina-seedance-2-0-260128": seedancePricing("2.0", {
-    default: 7 / 1e6,
-    video_input: 4.3 / 1e6,
-    "1080p|default": 7.7 / 1e6,
-    "1080p|video_input": 4.7 / 1e6,
-  }),
+  // at 480p and 720p, and $7.70/$4.70 at 1080p (default/reference video),
+  // re-read 2026-11-30. A free empty-content probe that day showed Nunchux
+  // forwards 1080p for this id ("supported: 480p, 720p, 1080p").
+  "dreamina-seedance-2-0-260128": seedancePricing(
+    "2.0",
+    {
+      default: 7 / 1e6,
+      video_input: 4.3 / 1e6,
+      "1080p|default": 7.7 / 1e6,
+      "1080p|video_input": 4.7 / 1e6,
+    },
+    "2026-11-30"
+  ),
+  // Both feeds, re-read 2026-11-30, list 2.0 Fast and 2.0 Mini at 480p and
+  // 720p only, per million completion tokens without and with a reference
+  // video. Nunchux refuses 1080p for both (400 unpriced_request), so a 1080p
+  // request finds no rate. Tokens follow ByteDance's 2.0-series size table,
+  // as fal prices the same two models.
+  "dreamina-seedance-2-0-fast-260128": seedancePricing(
+    "2.0",
+    { default: 5.6 / 1e6, video_input: 3.3 / 1e6 },
+    "2026-11-30"
+  ),
+  "dreamina-seedance-2-0-mini-260615": seedancePricing(
+    "2.0",
+    { default: 3.5 / 1e6, video_input: 2.1 / 1e6 },
+    "2026-11-30"
+  ),
   // /pricing and /v1/pricing quote 0.03024 / 0.04536 / 0.1017 USD
   // after Google's standard 10% discount. The table stores list USD.
   "gemini-nano-banana-2.1": {

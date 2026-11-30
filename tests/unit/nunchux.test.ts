@@ -169,6 +169,67 @@ describe("nunchux", () => {
       }).success
     ).toBe(false);
   });
+  it("allows 1080p only where Nunchux forwards it, as the 2026-11-30 probes showed", () => {
+    const { schema } = createNunchux().v1.bytedance.contents.generations.tasks;
+    const pin = JSON.parse(
+      readFileSync(
+        "tests/fixtures/nunchux-evidence/nunchux-seedance-2-0-2026-11-30.json",
+        "utf8"
+      )
+    ) as {
+      probes: {
+        results: Array<{
+          request: { model: string; resolution: string };
+          status: number;
+          response: { detail?: { code: string }; error?: { param: string } };
+        }>;
+      };
+    };
+    expect(pin.probes.results).toHaveLength(8);
+    for (const { request, status, response } of pin.probes.results) {
+      // The probes sent an empty content array; give the local check a prompt.
+      const body = {
+        ...request,
+        content: [{ type: "text", text: "A still camera." }],
+      };
+      expect(status).toBe(400);
+      // Refused by Nunchux's price table, or forwarded to ByteDance, which
+      // then rejected the empty content.
+      const refused = response.detail?.code === "unpriced_request";
+      if (!refused) expect(response.error?.param).toBe("content");
+      if (request.resolution === "9999p") continue;
+      expect(
+        schema.safeParse(body).success,
+        `${request.model} ${request.resolution}`
+      ).toBe(!refused);
+    }
+    const twoZero = {
+      model: "dreamina-seedance-2-0-260128",
+      content: [{ type: "text", text: "A still camera." }],
+    };
+    for (const resolution of ["480p", "720p", "1080p"]) {
+      expect(schema.safeParse({ ...twoZero, resolution }).success).toBe(true);
+    }
+    expect(schema.safeParse({ ...twoZero, resolution: "4k" }).success).toBe(
+      false
+    );
+    const refusal = schema.safeParse({
+      ...twoZero,
+      model: "dreamina-seedance-2-0-mini-260615",
+      resolution: "1080p",
+    });
+    expect(refusal.error?.issues.map((i) => i.message)).toEqual([
+      "dreamina-seedance-2-0-mini-260615 supports 480p and 720p; 1080p is available on dreamina-seedance-2-0-260128.",
+    ]);
+    // An id outside the list keeps its own resolutions.
+    expect(
+      schema.safeParse({
+        ...twoZero,
+        model: "dreamina-seedance-2-0-pro-261201",
+        resolution: "1080p",
+      }).success
+    ).toBe(true);
+  });
   it("parses the recorded Seedance first frame and rejects a video role on an image", () => {
     const har = JSON.parse(
       readFileSync(

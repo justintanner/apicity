@@ -1,0 +1,70 @@
+{
+  "asOf": "2026-11-30",
+  "model": "kwaivgi/kling-v4.0-flash/text-to-video",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/kwaivgi/kling-v4.0-flash/text-to-video",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "aspect_ratio": {
+        "default": "16:9",
+        "description": "The aspect ratio of the generated video.",
+        "enum": ["16:9", "9:16", "1:1", "21:9"],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "duration": {
+        "default": 5,
+        "description": "The duration of the generated video in seconds (3-20).",
+        "enum": [
+          3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20
+        ],
+        "type": "integer",
+        "x-ui-component": "select"
+      },
+      "prompt": {
+        "description": "The positive prompt for the generation.",
+        "type": "string"
+      }
+    },
+    "required": ["prompt"],
+    "type": "object",
+    "x-order-properties": ["prompt", "duration", "aspect_ratio"]
+  },
+  "base_price": 0.094,
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "quotes": [
+    {
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond.",
+        "duration": 3
+      },
+      "model_id": "kwaivgi/kling-v4.0-flash/text-to-video",
+      "price": 0.282,
+      "discounted_price": 0.282,
+      "discount_rate": 100,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond."
+      },
+      "model_id": "kwaivgi/kling-v4.0-flash/text-to-video",
+      "price": 0.47,
+      "discounted_price": 0.47,
+      "discount_rate": 100,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond.",
+        "duration": 20,
+        "aspect_ratio": "21:9"
+      },
+      "model_id": "kwaivgi/kling-v4.0-flash/text-to-video",
+      "price": 1.88,
+      "discounted_price": 1.88,
+      "discount_rate": 100,
+      "currency": "USD"
+    }
+  ]
+}

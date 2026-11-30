@@ -3401,26 +3401,27 @@ describe.each(["image-to-video", "text-to-video", "reference-to-video"])(
   }
 );
 
-describe.each(["kling-v4.0-flash", "kling-v4.0"])(
-  "WaveSpeed %s image-to-video pricing",
-  (modelId) => {
-    const evidence = JSON.parse(
-      readFileSync(
-        `tests/fixtures/wavespeed-evidence/kwaivgi-${modelId}-image-to-video-2026-11-30.json`,
-        "utf8"
-      )
-    ) as {
-      model: string;
-      quotes: { inputs: Record<string, unknown>; price: number }[];
-    };
+describe.each([
+  "kling-v4.0-flash-image-to-video",
+  "kling-v4.0-image-to-video",
+  "kling-v4.0-flash-text-to-video",
+])("WaveSpeed %s pricing", (modelId) => {
+  const evidence = JSON.parse(
+    readFileSync(
+      `tests/fixtures/wavespeed-evidence/kwaivgi-${modelId}-2026-11-30.json`,
+      "utf8"
+    )
+  ) as {
+    model: string;
+    quotes: { inputs: Record<string, unknown>; price: number }[];
+  };
 
-    it.each(evidence.quotes)(
-      "matches the published quote of $price USD",
-      ({ inputs, price }) => {
-        const result = estimate(evidence.model, inputs);
-        expect(result.warnings).toEqual([]);
-        expect(result.usd).toBeCloseTo(price, 9);
-      }
-    );
-  }
-);
+  it.each(evidence.quotes)(
+    "matches the published quote of $price USD",
+    ({ inputs, price }) => {
+      const result = estimate(evidence.model, inputs);
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+    }
+  );
+});

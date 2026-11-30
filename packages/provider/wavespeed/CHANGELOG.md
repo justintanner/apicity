@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.kwaivgi.klingV4p0Flash.textToVideo` for 3–20 seconds of 720p video from a text prompt (ac-71p2eg).
+
 - Add `api.v3.kwaivgi.klingV4p0.imageToVideo` for 3–30 seconds of video with up to ten frame images (ac-dyt4te).
 
 - Add `api.v3.kwaivgi.klingV4p0Flash.imageToVideo` for 3–20 seconds of 720p video with synchronized audio (ac-iv35dm).

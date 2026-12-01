@@ -602,6 +602,11 @@ export const WaveSpeedAlibabaWan3p0PrimeImageToVideoRequestSchema =
       .describe("Seed from 0 to 2147483647. Use -1 to choose a random seed."),
   });
 
+export const WaveSpeedAlibabaWan3p0PrimeTextToVideoRequestSchema =
+  WaveSpeedAlibabaWan3p0TextToVideoRequestSchema.extend({
+    seed: WaveSpeedAlibabaWan3p0PrimeImageToVideoRequestSchema.shape.seed,
+  });
+
 // bytedance/seedance-2.0/image-to-video, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02).
 export const WaveSpeedBytedanceSeedance2p0ImageToVideoRequestSchema = z.object({

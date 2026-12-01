@@ -1130,6 +1130,7 @@ export const MODEL_SLUGS = {
   },
   wavespeed: {
     "alibaba/wan-3.0/text-to-video": "wan3p0",
+    "alibaba/wan-3.0-prime/text-to-video": "wan3p0p",
     "heygen/video-1.0/image-to-video": "heygenvideo",
     "heygen/video-1.0/text-to-video": "heygenvideo",
     "minimax/h3/text-to-video": "mmh3",
@@ -2336,6 +2337,7 @@ export const MODEL_DISPLAY = {
   },
   wavespeed: {
     "alibaba/wan-3.0/text-to-video": "Wan 3.0",
+    "alibaba/wan-3.0-prime/text-to-video": "Wan 3.0 Prime",
     "heygen/video-1.0/image-to-video": "HeyGen Video",
     "heygen/video-1.0/text-to-video": "HeyGen Video",
     "minimax/h3/text-to-video": "MiniMax H3",

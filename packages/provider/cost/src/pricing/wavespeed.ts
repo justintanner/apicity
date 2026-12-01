@@ -116,6 +116,16 @@ const referenceVideosWarn =
         ]
       : [];
 
+const wan3p0PrimeVideoPricing = {
+  kind: "perUnit",
+  unit: "seconds",
+  units: clampedSeconds(5, 2, 30),
+  select: [
+    { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
+  ],
+  rates: { "480p": 0.075, "720p": 0.15, "1080p": 0.3 },
+} satisfies Omit<PerUnitPricing, "source">;
+
 // Kling 4.0 text- and image-to-video bill the same list rate per output second.
 const klingV4p0VideoPricing = {
   kind: "perUnit",
@@ -459,15 +469,16 @@ export const wavespeed: Record<string, ModelPricing> = {
     },
   },
   "alibaba/wan-3.0-prime/image-to-video": {
-    kind: "perUnit",
-    unit: "seconds",
-    units: clampedSeconds(5, 2, 30),
-    select: [
-      { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
-    ],
-    rates: { "480p": 0.075, "720p": 0.15, "1080p": 0.3 },
+    ...wan3p0PrimeVideoPricing,
     source: {
       ...source("alibaba/wan-3.0-prime/image-to-video"),
+      asOf: "2026-12-01",
+    },
+  },
+  "alibaba/wan-3.0-prime/text-to-video": {
+    ...wan3p0PrimeVideoPricing,
+    source: {
+      ...source("alibaba/wan-3.0-prime/text-to-video"),
       asOf: "2026-12-01",
     },
   },

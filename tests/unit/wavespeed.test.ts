@@ -4897,3 +4897,68 @@ describe("WaveSpeed Wan 3.0 Prime image-to-video", () => {
     }
   });
 });
+
+describe("WaveSpeed Wan 3.0 Prime text-to-video", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.alibaba.wan3p0Prime
+    .textToVideo.schema;
+  const catalog = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/alibaba-wan-3.0-prime-text-to-video-2026-12-01.json",
+      "utf8"
+    )
+  ).request_schema as {
+    required: string[];
+    properties: {
+      aspect_ratio: { enum: string[]; default: string };
+      resolution: { enum: string[]; default: string };
+      duration: { minimum: number; maximum: number; default: number };
+      enable_prompt_expansion: { default: boolean };
+      generate_audio: { default: boolean };
+    };
+  };
+  const input = { prompt: "A paper boat floats downstream." };
+
+  it("accepts a prompt alone and documents the catalog defaults and choices", () => {
+    expect(Object.keys(schema.shape).sort()).toEqual(
+      Object.keys(catalog.properties).sort()
+    );
+    expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
+    expect(schema.parse(input)).toEqual(input);
+    for (const key of ["resolution", "aspect_ratio"] as const) {
+      expect(schema.shape[key].unwrap().options).toEqual(
+        catalog.properties[key].enum
+      );
+    }
+    for (const key of [
+      "aspect_ratio",
+      "duration",
+      "resolution",
+      "enable_prompt_expansion",
+      "generate_audio",
+    ] as const) {
+      expect(schema.shape[key].description?.replaceAll("`", "")).toContain(
+        `WaveSpeed default: ${catalog.properties[key].default}`
+      );
+    }
+  });
+
+  it("enforces whole seconds and accepts random or fixed seeds", () => {
+    const { minimum, maximum } = catalog.properties.duration;
+    expect(
+      schema.safeParse({ ...input, duration: minimum, seed: -1 }).success
+    ).toBe(true);
+    expect(
+      schema.safeParse({ ...input, duration: maximum, seed: 2147483647 })
+        .success
+    ).toBe(true);
+    for (const extra of [
+      { duration: minimum - 1 },
+      { duration: maximum + 1 },
+      { duration: 2.5 },
+      { seed: -2 },
+      { seed: 2147483648 },
+    ]) {
+      expect(schema.safeParse({ ...input, ...extra }).success).toBe(false);
+    }
+  });
+});

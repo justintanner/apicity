@@ -41,6 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed Wan 3.0 Prime text-to-video at $0.075/$0.15/$0.30 per generated second at 480p/720p/1080p and list the route in the text-to-video frontier. (ac-ee0yc3).
+
 - Price WaveSpeed Wan 3.0 Prime image-to-video at $0.075/$0.15/$0.30 per output second at 480p/720p/1080p. Billed seconds are rounded up and limited to 2–30. (ac-06aw7u).
 
 - Price WaveSpeed Kling 4.0 video extension at $0.157/$0.235/$0.549 per newly generated second at 720p/1080p/4K. The default adds five seconds at 720p. (ac-m1slfe).

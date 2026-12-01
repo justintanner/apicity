@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.alibaba.wan3p0.imageToVideoSpicy` to animate a first frame for 2–30 seconds with optional prompt, last frame and audio. (ac-nywtjm).
+
 - Add `api.v3.alibaba.wan3p0Prime.videoEdit` for 2–15 second edits at 480p, 720p or 1080p. (ac-9zbji5).
 
 - Add `api.v3.alibaba.wan3p0Prime.imageToVideoSpicy` with an optional prompt, 2–30 seconds of output and 480p, 720p or 1080p resolution. (ac-8tkixx).

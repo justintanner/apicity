@@ -590,6 +590,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
     "alibaba/wan-2.7/video-edit",
   "wavespeed POST api.v3.alibaba.wan3p0.imageToVideo":
     "alibaba/wan-3.0/image-to-video",
+  "wavespeed POST api.v3.alibaba.wan3p0.imageToVideoSpicy":
+    "alibaba/wan-3.0/image-to-video-spicy",
   "wavespeed POST api.v3.alibaba.wan3p0.referenceToVideo":
     "alibaba/wan-3.0/reference-to-video",
   "wavespeed POST api.v3.alibaba.wan3p0.textToVideo":

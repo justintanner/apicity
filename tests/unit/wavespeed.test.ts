@@ -1198,6 +1198,7 @@ describe("wavespeed alibaba/wan-3.0/reference-to-video", () => {
     expect(Object.keys(wavespeed.api.v3.alibaba.wan3p0)).toEqual([
       "textToVideo",
       "imageToVideo",
+      "imageToVideoSpicy",
       "videoEdit",
       "referenceToVideo",
     ]);
@@ -5063,12 +5064,15 @@ describe("WaveSpeed Wan 3.0 Prime reference-to-video", () => {
   });
 });
 
-describe("WaveSpeed Wan 3.0 Prime Spicy image-to-video", () => {
-  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.alibaba.wan3p0Prime
+describe.each([
+  ["wan-3.0", "wan3p0"],
+  ["wan-3.0-prime", "wan3p0Prime"],
+] as const)("WaveSpeed %s Spicy image-to-video", (model, namespace) => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.alibaba[namespace]
     .imageToVideoSpicy.schema;
   const catalog = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/alibaba-wan-3.0-prime-image-to-video-spicy-2026-12-01.json",
+      `tests/fixtures/wavespeed-evidence/alibaba-${model}-image-to-video-spicy-2026-12-01.json`,
       "utf8"
     )
   ).request_schema as {

@@ -3567,6 +3567,44 @@ describe.each(["image-to-video", "image-to-video-spicy", "text-to-video"])(
   }
 );
 
+describe("WaveSpeed Wan 3.0 Spicy image-to-video pricing", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/alibaba-wan-3.0-image-to-video-spicy-2026-12-01.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    quotes: { inputs: Record<string, unknown>; price: number }[];
+    publishedRates: { resolution: string; usdPerSecond: number }[];
+  };
+
+  it.each(evidence.publishedRates)(
+    "prices $resolution at its published list rate",
+    ({ resolution, usdPerSecond }) => {
+      for (const [duration, seconds] of [
+        [1, 2],
+        [2.5, 3],
+        [30, 30],
+        [31, 30],
+      ]) {
+        const result = estimate(evidence.model, { resolution, duration });
+        expect(result.warnings).toEqual([]);
+        expect(result.usd).toBeCloseTo(seconds * usdPerSecond, 9);
+      }
+    }
+  );
+
+  it("uses five seconds at 720p by default and matches the recorded payload's list quote", () => {
+    expect(estimate(evidence.model, {}).usd).toBeCloseTo(0.5, 9);
+    const [quote] = evidence.quotes;
+    expect(estimate(evidence.model, quote.inputs).usd).toBeCloseTo(
+      quote.price,
+      9
+    );
+  });
+});
+
 describe("WaveSpeed Wan 3.0 Prime reference-to-video pricing", () => {
   const evidence = JSON.parse(
     readFileSync(

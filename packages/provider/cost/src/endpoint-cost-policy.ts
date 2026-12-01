@@ -92,6 +92,15 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
   {
     match: {
       provider: "nunchux",
+      method: "GET",
+      dotPath: "v2.bytedance.contents.generations.tasks.retrieve",
+    },
+    tier: "cheap",
+    rationale: "Free task status poll; no job slot or compute charge",
+  },
+  {
+    match: {
+      provider: "nunchux",
       method: "POST",
       dotPath: "v1.alibaba.services.aigc.videoGeneration.videoSynthesis",
     },

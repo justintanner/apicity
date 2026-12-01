@@ -9841,6 +9841,22 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     injected: [],
     derived: [],
   },
+  "nunchux\tGET\tv2.bytedance.contents.generations.tasks.retrieve": {
+    provider: "nunchux",
+    method: "GET",
+    dotPath: "v2.bytedance.contents.generations.tasks.retrieve",
+    positional: [
+      {
+        placeholder: "task_id",
+        param: "taskId",
+        optional: false,
+        alias: "task_id",
+      },
+    ],
+    fields: [],
+    injected: [],
+    derived: [],
+  },
   "nunchux\tGET\tv1.minimax.v2.query.videoGeneration": {
     provider: "nunchux",
     method: "GET",

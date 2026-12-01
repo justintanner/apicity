@@ -178,6 +178,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
   ...rows(
     "nunchux",
     {
+      kind: "free",
+      reason: "Free Seedance 2.5 Flash task status lookup",
+      source: {
+        url: "https://docs.nunchux.ai/partner-models/seedance",
+        asOf: "2026-12-01",
+      },
+    },
+    ["GET v2.bytedance.contents.generations.tasks.retrieve"]
+  ),
+  ...rows(
+    "nunchux",
+    {
       kind: "metered",
       unit: "tokens",
       source: { url: "https://nunchux.ai/pricing", asOf: "2026-11-30" },

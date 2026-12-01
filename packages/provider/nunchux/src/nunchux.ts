@@ -243,6 +243,25 @@ export function createNunchux(options: NunchuxOptions = {}): NunchuxProvider {
       },
     },
     v2: {
+      bytedance: {
+        contents: {
+          generations: {
+            tasks: {
+              // GET https://api.nunchux.com/v2/bytedance/contents/generations/tasks/{task_id}
+              // Docs: https://docs.nunchux.ai/partner-models/seedance
+              retrieve: async (taskId: string, signal?: AbortSignal) => {
+                const task_id = taskId;
+                return request<NunchuxBytedanceTaskResponse>(
+                  "GET",
+                  `/v2/bytedance/contents/generations/tasks/${encodeURIComponent(task_id)}`,
+                  undefined,
+                  signal
+                );
+              },
+            },
+          },
+        },
+      },
       openai: {
         images: {
           // POST https://api.nunchux.com/v2/openai/images/generations

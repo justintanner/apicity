@@ -363,6 +363,27 @@ export interface NunchuxOpenAiNamespace {
   images: NunchuxOpenAiImagesNamespace;
 }
 
+export interface NunchuxV2BytedanceContentsGenerationsTasksNamespace {
+  /** Free Seedance task status read; takes no job slot. */
+  retrieve(
+    taskId: string,
+    signal?: AbortSignal
+  ): Promise<NunchuxBytedanceTaskResponse>;
+}
+
+export interface NunchuxV2BytedanceContentsGenerationsNamespace {
+  tasks: NunchuxV2BytedanceContentsGenerationsTasksNamespace;
+}
+
+export interface NunchuxV2BytedanceContentsNamespace {
+  generations: NunchuxV2BytedanceContentsGenerationsNamespace;
+}
+
+export interface NunchuxV2BytedanceNamespace {
+  contents: NunchuxV2BytedanceContentsNamespace;
+}
+
 export interface NunchuxV2Namespace {
+  bytedance: NunchuxV2BytedanceNamespace;
   openai: NunchuxOpenAiNamespace;
 }

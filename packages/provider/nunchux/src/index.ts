@@ -32,6 +32,10 @@ export type {
   NunchuxOpenAiImagesGenerationsResponse,
   NunchuxOpenAiImagesNamespace,
   NunchuxOpenAiNamespace,
+  NunchuxV2BytedanceContentsGenerationsTasksNamespace,
+  NunchuxV2BytedanceContentsGenerationsNamespace,
+  NunchuxV2BytedanceContentsNamespace,
+  NunchuxV2BytedanceNamespace,
   NunchuxV2Namespace,
 } from "./types";
 export {

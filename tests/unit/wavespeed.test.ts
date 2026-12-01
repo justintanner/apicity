@@ -4716,3 +4716,65 @@ describe("WaveSpeed Kling 4.0 Flash video edit", () => {
     ).toBe(false);
   });
 });
+
+describe("WaveSpeed Kling 4.0 video edit", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.kwaivgi.klingV4p0
+    .videoEdit.schema;
+  const catalog = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/kwaivgi-kling-v4.0-video-edit-2026-12-01.json",
+      "utf8"
+    )
+  ).request_schema as {
+    required: string[];
+    properties: {
+      aspect_ratio: { enum: string[] };
+      resolution: { enum: string[]; default: string };
+      duration: { enum: number[] };
+      keep_original_sound: { default: boolean };
+      images: { maxItems: number };
+      audios: { maxItems: number };
+    };
+  };
+  const input = { prompt: "Change the setting.", video: "source.mp4" };
+
+  it("matches the live schema and leaves source-derived defaults to WaveSpeed", () => {
+    expect(Object.keys(schema.shape).sort()).toEqual(
+      Object.keys(catalog.properties).sort()
+    );
+    expect(z.toJSONSchema(schema).required?.sort()).toEqual(
+      [...catalog.required].sort()
+    );
+    expect(schema.parse(input)).toEqual(input);
+    for (const key of ["aspect_ratio", "resolution"] as const) {
+      expect(schema.shape[key].unwrap().options).toEqual(
+        catalog.properties[key].enum
+      );
+    }
+    for (const key of ["resolution", "keep_original_sound"] as const) {
+      expect(schema.shape[key].description).toContain(
+        `WaveSpeed default: ${catalog.properties[key].default}`
+      );
+    }
+    for (const duration of catalog.properties.duration.enum) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(true);
+    }
+    for (const duration of [2, 30.5, 31]) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(false);
+    }
+  });
+
+  it.each(["images", "audios"] as const)(
+    "checks the published limit for %s",
+    (key) => {
+      const refs = Array.from(
+        { length: catalog.properties[key].maxItems },
+        () => "reference"
+      );
+      expect(schema.safeParse({ ...input, [key]: refs }).success).toBe(true);
+      expect(
+        schema.safeParse({ ...input, [key]: [...refs, "extra"] }).success
+      ).toBe(false);
+    }
+  );
+});

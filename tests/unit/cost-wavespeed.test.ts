@@ -3466,10 +3466,13 @@ describe("WaveSpeed Kling 4.0 reference-to-video pricing", () => {
   });
 });
 
-describe("WaveSpeed Kling 4.0 Flash video edit pricing", () => {
+describe.each([
+  { model: "kling-v4.0-flash-video-edit", date: "2026-11-30" },
+  { model: "kling-v4.0-video-edit", date: "2026-12-01" },
+])("WaveSpeed $model pricing", ({ model, date }) => {
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/kwaivgi-kling-v4.0-flash-video-edit-2026-11-30.json",
+      `tests/fixtures/wavespeed-evidence/kwaivgi-${model}-${date}.json`,
       "utf8"
     )
   ) as {
@@ -3492,15 +3495,41 @@ describe("WaveSpeed Kling 4.0 Flash video edit pricing", () => {
     }
   );
 
-  it("requests the input duration and caps the billed length at twenty seconds", () => {
-    const payload = { video: "clip.mp4", prompt: "Change the setting." };
-    const unknown = estimate(evidence.model, payload);
+  it("requires the input length when estimating an edit", () => {
+    const unknown = estimate(evidence.model, {
+      video: "clip.mp4",
+      duration: 3,
+    });
     expect(unknown.usd).toBe(0);
     expect(unknown.warnings.join(" ")).toContain(
       "costHints.inputDurationSeconds"
     );
-    expect(
-      estimate(evidence.model, payload, { inputDurationSeconds: 26 }).usd
-    ).toBeCloseTo(2.52, 9);
   });
 });
+
+it("caps the Kling 4.0 Flash edit at twenty source seconds", () => {
+  expect(
+    estimate(
+      "kwaivgi/kling-v4.0-flash/video-edit",
+      { video: "clip.mp4" },
+      { inputDurationSeconds: 26 }
+    ).usd
+  ).toBeCloseTo(2.52, 9);
+});
+
+it.each([
+  { source: 1, duration: undefined, usd: 0.564 },
+  { source: 45, duration: 3, usd: 3.102 },
+  { source: 45, duration: undefined, usd: 5.64 },
+])(
+  "clamps Kling 4.0 edit source length at $source seconds",
+  ({ source, duration, usd }) => {
+    expect(
+      estimate(
+        "kwaivgi/kling-v4.0/video-edit",
+        { video: "clip.mp4", duration },
+        { inputDurationSeconds: source }
+      ).usd
+    ).toBeCloseTo(usd, 9);
+  }
+);

@@ -2600,3 +2600,26 @@ export const WaveSpeedKwaivgiKlingV4p0FlashVideoEditRequestSchema = z.object({
       "Output aspect ratio. Omit to use the source video's framing."
     ),
 });
+
+export const WaveSpeedKwaivgiKlingV4p0VideoEditRequestSchema =
+  WaveSpeedKwaivgiKlingV4p0FlashVideoEditRequestSchema.extend({
+    prompt: z
+      .string()
+      .describe(
+        "Describe the edit. Use @Video1 for the source, @Image1 for the first image and @Audio1 for the first audio reference."
+      ),
+    video: z
+      .string()
+      .min(1)
+      .describe(
+        "URL of the source video, 3–30 seconds. WaveSpeed trims longer inputs to 30 seconds."
+      ),
+    audios:
+      WaveSpeedKwaivgiKlingV4p0ReferenceToVideoRequestSchema.shape.audios.describe(
+        "Up to three reference audio URLs, 5–30 seconds each, to guide voices and sound."
+      ),
+    resolution: klingV4p0OutputSettings.shape.resolution,
+    duration: klingV4p0OutputSettings.shape.duration.describe(
+      "Output length in whole seconds, from 3 to 30. Omit to use the source video's length."
+    ),
+  });

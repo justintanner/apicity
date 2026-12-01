@@ -34,6 +34,7 @@ wavespeed	api.v3.xAi.grokImagineVideoV1p5.referenceToVideo	POST	https://api.wave
 wavespeed	api.v3.kwaivgi.klingV4p0.imageToVideo	POST	https://api.wavespeed.ai/api/v3/kwaivgi/kling-v4.0/image-to-video	https://wavespeed.ai/models/kwaivgi/kling-v4.0/image-to-video
 wavespeed	api.v3.kwaivgi.klingV4p0.referenceToVideo	POST	https://api.wavespeed.ai/api/v3/kwaivgi/kling-v4.0/reference-to-video	https://wavespeed.ai/models/kwaivgi/kling-v4.0/reference-to-video
 wavespeed	api.v3.kwaivgi.klingV4p0.textToVideo	POST	https://api.wavespeed.ai/api/v3/kwaivgi/kling-v4.0/text-to-video	https://wavespeed.ai/models/kwaivgi/kling-v4.0/text-to-video
+wavespeed	api.v3.kwaivgi.klingV4p0.videoEdit	POST	https://api.wavespeed.ai/api/v3/kwaivgi/kling-v4.0/video-edit	https://wavespeed.ai/models/kwaivgi/kling-v4.0/video-edit
 wavespeed	api.v3.kwaivgi.klingV4p0Flash.imageToVideo	POST	https://api.wavespeed.ai/api/v3/kwaivgi/kling-v4.0-flash/image-to-video	https://wavespeed.ai/models/kwaivgi/kling-v4.0-flash/image-to-video
 wavespeed	api.v3.kwaivgi.klingV4p0Flash.videoEdit	POST	https://api.wavespeed.ai/api/v3/kwaivgi/kling-v4.0-flash/video-edit	https://wavespeed.ai/models/kwaivgi/kling-v4.0-flash/video-edit
 wavespeed	api.v3.kwaivgi.klingV4p0Flash.referenceToVideo	POST	https://api.wavespeed.ai/api/v3/kwaivgi/kling-v4.0-flash/reference-to-video	https://wavespeed.ai/models/kwaivgi/kling-v4.0-flash/reference-to-video

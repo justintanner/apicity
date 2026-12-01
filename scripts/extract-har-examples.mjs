@@ -319,6 +319,13 @@ const STATIC_EXAMPLES_BY_PROVIDER = {
   },
 };
 
+// The shared Seedance Flash submit keeps the recorded first-frame example
+// for its SDK method and CLI, including when a shorter text-only HAR exists.
+const PREFERRED_RECORDING = {
+  "nunchux::POST v2.bytedance.contents.generations.tasks":
+    "seedance-2-5-flash-image-to-video",
+};
+
 // Curated overrides for accepted submits with unusable media (ac-fevz1c).
 // xai/video-edit's poll reports that the old sample URL returned HTTP 404;
 // both extension recordings use that same URL (free HEAD confirmed 404).
@@ -422,7 +429,7 @@ async function main() {
   }
   for (const [key, candidates] of candidatesByKey) {
     const [provider, methodAndPath] = key.split("::");
-    const chosen = selectGreenPath(candidates);
+    const chosen = selectGreenPath(candidates, PREFERRED_RECORDING[key]);
     if (!chosen) continue;
     examplesByProvider.get(provider)[methodAndPath] = {
       source: chosen.recordingName,
@@ -529,7 +536,7 @@ function printReport(covered, missing, unmatched, candidatesByKey, failed) {
   );
   console.log("== covered (green-path source per endpoint) ==");
   for (const [key, candidates] of [...candidatesByKey].sort()) {
-    const chosen = selectGreenPath(candidates);
+    const chosen = selectGreenPath(candidates, PREFERRED_RECORDING[key]);
     if (!chosen) continue;
     const [provider, methodAndPath] = key.split("::");
     const override =

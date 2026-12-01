@@ -740,6 +740,12 @@ describe("Nunchux Seedance 2.5 Flash pricing", () => {
       usd: 0.27181,
       firstFrame: false,
     },
+    {
+      recording: "seedance-2-5-flash-text-to-video_1628853661",
+      tokens: 38830,
+      usd: 0.27181,
+      firstFrame: false,
+    },
   ])(
     "reconciles $recording to its settled charge",
     ({ recording, tokens, usd, firstFrame }) => {

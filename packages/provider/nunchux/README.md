@@ -31,7 +31,7 @@ const nunchux = createNunchux({ apiKey: process.env.NUNCHUX_API_KEY! });
 
 ## API Reference
 
-20 endpoints across 8 groups. Each method mirrors an upstream URL path.
+21 endpoints across 8 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -294,6 +294,23 @@ Cost tier: <code>cheap</code>
 
 ```typescript
 const res = await nunchux.v2.klingai.tasks("task_ids");
+```
+
+Source: [`packages/provider/nunchux/src/nunchux.ts`](src/nunchux.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>nunchux.v2.klingai.textToVideo.kling4p0Flash</code></b></summary>
+
+<code>POST https://api.nunchux.com/v2/klingai/text-to-video/kling-4.0-flash</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://docs.nunchux.ai/partner-models/kling)
+
+```typescript
+const res = await nunchux.v2.klingai.textToVideo.kling4p0Flash({ /* ... */ });
 ```
 
 Source: [`packages/provider/nunchux/src/nunchux.ts`](src/nunchux.ts)

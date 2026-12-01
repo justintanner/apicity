@@ -1981,6 +1981,7 @@ nunchux	v2.klingai.omniVideo.kling4p0Flash	POST	https://api.nunchux.com/v2/kling
 nunchux	v1.klingai.tasks	GET	https://api.nunchux.com/v1/klingai/tasks?task_ids={task_ids}	https://docs.nunchux.ai/partner-models/kling
 nunchux	v2.klingai.tasks	GET	https://api.nunchux.com/v2/klingai/tasks?task_ids={task_ids}	https://docs.nunchux.ai/partner-models/kling
 nunchux	v1.klingai.textToVideo.kling4p0	POST	https://api.nunchux.com/v1/klingai/text-to-video/kling-4.0	https://docs.nunchux.ai/partner-models/kling
+nunchux	v2.klingai.textToVideo.kling4p0Flash	POST	https://api.nunchux.com/v2/klingai/text-to-video/kling-4.0-flash	https://docs.nunchux.ai/partner-models/kling
 nunchux	v1.minimax.v2.query.videoGeneration	GET	https://api.nunchux.com/v1/minimax/v2/query/video_generation/{task_id}	https://docs.nunchux.ai/partner-models/minimax
 nunchux	v1.alibaba.services.aigc.videoGeneration.videoSynthesis	POST	https://api.nunchux.com/v1/alibaba/services/aigc/video-generation/video-synthesis	https://docs.nunchux.ai/partner-models/wan
 nunchux	v1.bytedance.contents.generations.tasks	POST	https://api.nunchux.com/v1/bytedance/contents/generations/tasks	https://docs.nunchux.ai/partner-models/seedance

@@ -28,11 +28,13 @@ import {
   NunchuxKling4ImageToVideoRequestSchema,
   NunchuxKling4FlashOmniVideoRequestSchema,
   NunchuxKling4OmniVideoRequestSchema,
+  NunchuxKling4FlashTextToVideoRequestSchema,
   NunchuxKling4TextToVideoRequestSchema,
   type NunchuxKling4FlashImageToVideoRequest,
   type NunchuxKling4ImageToVideoRequest,
   type NunchuxKling4FlashOmniVideoRequest,
   type NunchuxKling4OmniVideoRequest,
+  type NunchuxKling4FlashTextToVideoRequest,
   type NunchuxKling4TextToVideoRequest,
   NunchuxGoogleInteractionsRequestSchema,
   type NunchuxGoogleInteractionsRequest,
@@ -421,6 +423,23 @@ export function createNunchux(options: NunchuxOptions = {}): NunchuxProvider {
             undefined,
             signal
           );
+        },
+        textToVideo: {
+          // POST https://api.nunchux.com/v2/klingai/text-to-video/kling-4.0-flash
+          // Docs: https://docs.nunchux.ai/partner-models/kling
+          kling4p0Flash: Object.assign(
+            async (
+              body: NunchuxKling4FlashTextToVideoRequest,
+              signal?: AbortSignal
+            ) =>
+              request<NunchuxKlingTaskCreateResponse>(
+                "POST",
+                "/v2/klingai/text-to-video/kling-4.0-flash",
+                body,
+                signal
+              ),
+            { schema: NunchuxKling4FlashTextToVideoRequestSchema }
+          ),
         },
       },
       openai: {

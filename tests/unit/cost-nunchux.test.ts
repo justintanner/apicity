@@ -1483,60 +1483,74 @@ describe("Nunchux Kling 4.0 image-to-video", () => {
   });
 });
 
-describe("Nunchux Kling 4.0 Flash image-to-video", () => {
-  const quote = (payload: Record<string, unknown>) =>
-    estimateEndpoint({
-      provider: "nunchux",
-      method: "POST",
-      dotPath: "v2.klingai.imageToVideo.kling4p0Flash",
-      payload,
+describe.each([
+  {
+    modality: "i2v",
+    dotPath: "v2.klingai.imageToVideo.kling4p0Flash",
+    recording: "kling-4-flash-image-to-video_211747756",
+  },
+  {
+    modality: "t2v",
+    dotPath: "v2.klingai.textToVideo.kling4p0Flash",
+    recording: "kling-4-flash-text-to-video_403834736",
+  },
+] as const)(
+  "Nunchux Kling 4.0 Flash $modality",
+  ({ modality, dotPath, recording }) => {
+    const quote = (payload: Record<string, unknown>) =>
+      estimateEndpoint({
+        provider: "nunchux",
+        method: "POST",
+        dotPath,
+        payload,
+      });
+
+    it("uses the Flash 720p price and enforces the published duration limits", () => {
+      const { pricing } = JSON.parse(
+        readFileSync(
+          "tests/fixtures/nunchux-evidence/kling-4.0-flash-2026-12-01.json",
+          "utf8"
+        )
+      ) as {
+        pricing: { credits: Record<string, { i2v: number; t2v: number }> };
+      };
+      const rate = pricing.credits["per_sec/std"]![modality];
+      expect(pricing.credits["per_sec/std/audio_on"]![modality]).toBe(rate);
+      expect(quote({}).usd).toBeCloseTo(10 * rate, 9);
+      for (const duration of [3, 10, 20]) {
+        const result = quote({ settings: { resolution: "720p", duration } });
+        expect(result.status).toBe("priced");
+        expect(result.usd).toBeCloseTo(rate * duration, 9);
+      }
+      for (const settings of [
+        { resolution: "1080p" },
+        { duration: 21 },
+        { duration: 2 },
+        { duration: 3.5 },
+      ]) {
+        expect(quote({ settings }).status).toBe("unavailable");
+      }
     });
 
-  it("uses the Flash 720p price and enforces the published duration limits", () => {
-    const { pricing } = JSON.parse(
-      readFileSync(
-        "tests/fixtures/nunchux-evidence/kling-4.0-flash-2026-12-01.json",
-        "utf8"
-      )
-    ) as {
-      pricing: { credits: Record<string, { i2v: number }> };
-    };
-    const rate = pricing.credits["per_sec/std"]!.i2v;
-    expect(pricing.credits["per_sec/std/audio_on"]!.i2v).toBe(rate);
-    expect(quote({}).usd).toBeCloseTo(10 * rate, 9);
-    for (const duration of [3, 10, 20]) {
-      const result = quote({ settings: { resolution: "720p", duration } });
-      expect(result.status).toBe("priced");
-      expect(result.usd).toBeCloseTo(rate * duration, 9);
-    }
-    for (const settings of [
-      { resolution: "1080p" },
-      { duration: 21 },
-      { duration: 2 },
-      { duration: 3.5 },
-    ]) {
-      expect(quote({ settings }).status).toBe("unavailable");
-    }
-  });
-
-  it("matches the single recorded submit and settled wallet debit", () => {
-    const har = JSON.parse(
-      readFileSync(
-        "tests/recordings/nunchux_350094952/kling-4-flash-image-to-video_211747756/recording.har",
-        "utf8"
-      )
-    ) as { log: { entries: HarEntry[] } };
-    const posts = har.log.entries.filter(
-      (entry) => entry.request.method === "POST"
-    );
-    expect(posts).toHaveLength(1);
-    const payload = JSON.parse(posts[0]!.request.postData!.text!) as Record<
-      string,
-      unknown
-    >;
-    expect(quote(payload).usd).toBeCloseTo(0.282, 9);
-  });
-});
+    it("matches the single recorded submit and settled wallet debit", () => {
+      const har = JSON.parse(
+        readFileSync(
+          `tests/recordings/nunchux_350094952/${recording}/recording.har`,
+          "utf8"
+        )
+      ) as { log: { entries: HarEntry[] } };
+      const posts = har.log.entries.filter(
+        (entry) => entry.request.method === "POST"
+      );
+      expect(posts).toHaveLength(1);
+      const payload = JSON.parse(posts[0]!.request.postData!.text!) as Record<
+        string,
+        unknown
+      >;
+      expect(quote(payload).usd).toBeCloseTo(0.282, 9);
+    });
+  }
+);
 
 describe("Nunchux Kling 4.0 Omni Video", () => {
   const { pricing } = JSON.parse(

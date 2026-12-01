@@ -320,7 +320,7 @@ Cost tier: <code>cheap</code>
 [Upstream docs ↗](https://docs.polymarket.com/api-reference/markets/get-clob-market-info.md)
 
 ```typescript
-const res = await polymarket.get.clob.clobMarkets({ /* ... */ });
+const res = await polymarket.get.clob.clobMarkets("condition_id");
 ```
 
 Source: [`packages/provider/polymarket/src/clob.ts`](src/clob.ts)
@@ -337,7 +337,7 @@ Cost tier: <code>cheap</code>
 [Upstream docs ↗](https://docs.polymarket.com/api-reference/trade/get-single-order-by-id.md)
 
 ```typescript
-const res = await polymarket.get.clob.data.order({ /* ... */ });
+const res = await polymarket.get.clob.data.order("order_id");
 ```
 
 Source: [`packages/provider/polymarket/src/clob.ts`](src/clob.ts)
@@ -388,7 +388,7 @@ Cost tier: <code>cheap</code>
 [Upstream docs ↗](https://docs.polymarket.com/api-reference/market-data/get-fee-rate-by-path-parameter.md)
 
 ```typescript
-const res = await polymarket.get.clob.feeRate({ /* ... */ });
+const res = await polymarket.get.clob.feeRate("token_id");
 ```
 
 Source: [`packages/provider/polymarket/src/clob.ts`](src/clob.ts)
@@ -456,7 +456,7 @@ Cost tier: <code>cheap</code>
 [Upstream docs ↗](https://docs.polymarket.com/api-spec/clob-openapi.yaml)
 
 ```typescript
-const res = await polymarket.get.clob.marketLiveActivity({ /* ... */ });
+const res = await polymarket.get.clob.marketLiveActivity("condition_id");
 ```
 
 Source: [`packages/provider/polymarket/src/clob.ts`](src/clob.ts)
@@ -492,7 +492,7 @@ Cost tier: <code>cheap</code>
 [Upstream docs ↗](https://docs.polymarket.com/api-reference/markets/get-market-by-token.md)
 
 ```typescript
-const res = await polymarket.get.clob.marketsByToken({ /* ... */ });
+const res = await polymarket.get.clob.marketsByToken("token_id");
 ```
 
 Source: [`packages/provider/polymarket/src/clob.ts`](src/clob.ts)
@@ -543,7 +543,7 @@ Cost tier: <code>cheap</code>
 [Upstream docs ↗](https://docs.polymarket.com/api-spec/clob-openapi.yaml)
 
 ```typescript
-const res = await polymarket.get.clob.negRisk({ /* ... */ });
+const res = await polymarket.get.clob.negRisk("token_id");
 ```
 
 Source: [`packages/provider/polymarket/src/clob.ts`](src/clob.ts)
@@ -883,7 +883,7 @@ Cost tier: <code>cheap</code>
 [Upstream docs ↗](https://docs.polymarket.com/api-reference/market-data/get-tick-size-by-path-parameter.md)
 
 ```typescript
-const res = await polymarket.get.clob.tickSize({ /* ... */ });
+const res = await polymarket.get.clob.tickSize("token_id");
 ```
 
 Source: [`packages/provider/polymarket/src/clob.ts`](src/clob.ts)
@@ -1569,7 +1569,7 @@ Cost tier: <code>cheap</code>
 [Upstream docs ↗](https://docs.polymarket.com/api-reference/events/get-event-by-slug.md)
 
 ```typescript
-const res = await polymarket.get.gamma.events.slug({ /* ... */ });
+const res = await polymarket.get.gamma.events.slug("slug");
 ```
 
 Source: [`packages/provider/polymarket/src/gamma.ts`](src/gamma.ts)
@@ -1586,7 +1586,7 @@ Cost tier: <code>cheap</code>
 [Upstream docs ↗](https://docs.polymarket.com/api-reference/events/get-event-tags.md)
 
 ```typescript
-const res = await polymarket.get.gamma.events.tags({ /* ... */ });
+const res = await polymarket.get.gamma.events.tags("id");
 ```
 
 Source: [`packages/provider/polymarket/src/gamma.ts`](src/gamma.ts)
@@ -1637,7 +1637,7 @@ Cost tier: <code>cheap</code>
 [Upstream docs ↗](https://docs.polymarket.com/api-reference/markets/get-market-by-slug.md)
 
 ```typescript
-const res = await polymarket.get.gamma.markets.slug({ /* ... */ });
+const res = await polymarket.get.gamma.markets.slug("slug");
 ```
 
 Source: [`packages/provider/polymarket/src/gamma.ts`](src/gamma.ts)
@@ -1654,7 +1654,7 @@ Cost tier: <code>cheap</code>
 [Upstream docs ↗](https://docs.polymarket.com/api-reference/markets/get-market-tags-by-id.md)
 
 ```typescript
-const res = await polymarket.get.gamma.markets.tags({ /* ... */ });
+const res = await polymarket.get.gamma.markets.tags("id");
 ```
 
 Source: [`packages/provider/polymarket/src/gamma.ts`](src/gamma.ts)
@@ -1858,7 +1858,7 @@ Cost tier: <code>cheap</code>
 [Upstream docs ↗](https://docs.polymarket.com/api-reference/tags/get-tag-by-slug.md)
 
 ```typescript
-const res = await polymarket.get.gamma.tags.slug({ /* ... */ });
+const res = await polymarket.get.gamma.tags.slug("slug");
 ```
 
 Source: [`packages/provider/polymarket/src/gamma.ts`](src/gamma.ts)

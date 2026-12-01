@@ -490,7 +490,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.x.ai/docs/api-reference)
 
 ```typescript
-const res = await xai.post.v1.batches.cancel({ /* ... */ });
+const res = await xai.post.v1.batches.cancel("batch_id");
 ```
 
 Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)
@@ -526,7 +526,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.x.ai/docs/api-reference)
 
 ```typescript
-const res = await xai.get.v1.chat.deferredCompletion({ /* ... */ });
+const res = await xai.get.v1.chat.deferredCompletion("request_id");
 ```
 
 Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)
@@ -562,7 +562,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.x.ai/developers/model-capabilities/audio/custom-voices)
 
 ```typescript
-const res = await xai.delete.v1.customVoices({ /* ... */ });
+const res = await xai.delete.v1.customVoices("voice_id");
 ```
 
 Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)
@@ -596,7 +596,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.x.ai/developers/model-capabilities/audio/custom-voices)
 
 ```typescript
-const res = await xai.get.v1.customVoices.audio({ /* ... */ });
+const res = await xai.get.v1.customVoices.audio("voice_id");
 ```
 
 Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)
@@ -668,7 +668,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.x.ai/docs/api-reference)
 
 ```typescript
-const res = await xai.delete.v1.files({ /* ... */ });
+const res = await xai.delete.v1.files("file_id");
 ```
 
 Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)
@@ -702,7 +702,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.x.ai/docs/api-reference)
 
 ```typescript
-const res = await xai.get.v1.files.content({ /* ... */ });
+const res = await xai.get.v1.files.content("file_id");
 ```
 
 Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)
@@ -753,7 +753,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.x.ai/developers/files/public-urls)
 
 ```typescript
-const res = await xai.post.v1.files.publicUrl.revoke({ /* ... */ });
+const res = await xai.post.v1.files.publicUrl.revoke("file_id");
 ```
 
 Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)
@@ -791,7 +791,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.x.ai/developers/rest-api-reference/inference/images)
 
 ```typescript
-const res = await xai.get.v1.images({ /* ... */ });
+const res = await xai.get.v1.images("request_id");
 ```
 
 Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)
@@ -863,7 +863,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.x.ai/docs/api-reference)
 
 ```typescript
-const res = await xai.delete.managementApi.v1.collections({ /* ... */ });
+const res = await xai.delete.managementApi.v1.collections("collection_id");
 ```
 
 Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)
@@ -880,7 +880,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.x.ai/docs/api-reference)
 
 ```typescript
-const res = await xai.delete.managementApi.v1.collections.documents({ /* ... */ });
+const res = await xai.delete.managementApi.v1.collections.documents("collection_id", "file_id");
 ```
 
 Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)
@@ -914,7 +914,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.x.ai/developers/rest-api-reference/management/billing)
 
 ```typescript
-const res = await xai.get.managementApi.v1.billing.teams.postpaid.invoice.preview({ /* ... */ });
+const res = await xai.get.managementApi.v1.billing.teams.postpaid.invoice.preview("team_id");
 ```
 
 Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)
@@ -931,7 +931,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.x.ai/developers/rest-api-reference/management/billing)
 
 ```typescript
-const res = await xai.get.managementApi.v1.billing.teams.postpaid.spendingLimits({ /* ... */ });
+const res = await xai.get.managementApi.v1.billing.teams.postpaid.spendingLimits("team_id");
 ```
 
 Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)
@@ -948,7 +948,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.x.ai/developers/rest-api-reference/management/billing)
 
 ```typescript
-const res = await xai.get.managementApi.v1.billing.teams.prepaid.balance({ /* ... */ });
+const res = await xai.get.managementApi.v1.billing.teams.prepaid.balance("team_id");
 ```
 
 Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)
@@ -1016,7 +1016,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.x.ai/docs/api-reference)
 
 ```typescript
-const res = await xai.patch.managementApi.v1.collections.documents({ /* ... */ });
+const res = await xai.patch.managementApi.v1.collections.documents("collection_id", "file_id");
 ```
 
 Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)
@@ -1141,7 +1141,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.x.ai/docs/api-reference)
 
 ```typescript
-const res = await xai.delete.v1.responses({ /* ... */ });
+const res = await xai.delete.v1.responses("id");
 ```
 
 Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)
@@ -1158,7 +1158,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.x.ai/docs/api-reference)
 
 ```typescript
-const res = await xai.get.v1.responses({ /* ... */ });
+const res = await xai.get.v1.responses("id");
 ```
 
 Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)
@@ -1287,7 +1287,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.x.ai/docs/api-reference)
 
 ```typescript
-const res = await xai.get.v1.videos({ /* ... */ });
+const res = await xai.get.v1.videos("request_id");
 ```
 
 Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)

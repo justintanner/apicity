@@ -64,7 +64,7 @@ Cost tier: <code>cheap</code>
 [Upstream docs ↗](https://docs.nunchux.ai/partner-models/wan)
 
 ```typescript
-const res = await nunchux.v1.alibaba.tasks({ /* ... */ });
+const res = await nunchux.v1.alibaba.tasks("task_id");
 ```
 
 Source: [`packages/provider/nunchux/src/nunchux.ts`](src/nunchux.ts)
@@ -100,7 +100,7 @@ Cost tier: <code>cheap</code>
 [Upstream docs ↗](https://docs.nunchux.ai/partner-models/seedance)
 
 ```typescript
-const res = await nunchux.v1.bytedance.contents.generations.tasks.retrieve({ /* ... */ });
+const res = await nunchux.v1.bytedance.contents.generations.tasks.retrieve("task_id");
 ```
 
 Source: [`packages/provider/nunchux/src/nunchux.ts`](src/nunchux.ts)
@@ -117,7 +117,7 @@ Cost tier: <code>cheap</code>
 [Upstream docs ↗](https://docs.nunchux.ai/partner-models/seedance)
 
 ```typescript
-const res = await nunchux.v2.bytedance.contents.generations.tasks.retrieve({ /* ... */ });
+const res = await nunchux.v2.bytedance.contents.generations.tasks.retrieve("task_id");
 ```
 
 Source: [`packages/provider/nunchux/src/nunchux.ts`](src/nunchux.ts)
@@ -174,7 +174,7 @@ Cost tier: <code>cheap</code>
 [Upstream docs ↗](https://docs.nunchux.ai/partner-models/minimax)
 
 ```typescript
-const res = await nunchux.v1.minimax.v2.query.videoGeneration({ /* ... */ });
+const res = await nunchux.v1.minimax.v2.query.videoGeneration("task_id");
 ```
 
 Source: [`packages/provider/nunchux/src/nunchux.ts`](src/nunchux.ts)

@@ -730,7 +730,7 @@ function liveRegistry() {
       );
     }
     if (
-      type === "i2v" &&
+      (type === "i2v" || type === "r2v") &&
       entry.provider === "nunchux" &&
       entry.dotPath === "v2.bytedance.contents.generations.tasks"
     ) {
@@ -2121,6 +2121,7 @@ describe("frontier video snapshots", () => {
       "Dreamina Seedance 2.5 Flash (720p): i2v fal bytedance.seedance2p5.flash.imageToVideo implies r2v fal bytedance.seedance2p5.flash.referenceToVideo",
       "Dreamina Seedance 2.5 Flash (720p): i2v wavespeed api.v3.bytedance.seedance2p5Flash.imageToVideo implies r2v wavespeed api.v3.bytedance.seedance2p5Flash.referenceToVideo",
       "Dreamina Seedance 2.5 Flash (720p): i2v machgen Seedance-2.5-Flash implies r2v machgen Seedance-2.5-Flash",
+      "Dreamina Seedance 2.5 Flash (720p): i2v nunchux dreamina-seedance-2-5-flash-261115 implies r2v nunchux dreamina-seedance-2-5-flash-261115",
       "SkyReels V4: i2v wavespeed api.v3.skyworkAi.skyreelsV4.imageToVideo implies r2v wavespeed api.v3.skyworkAi.skyreelsV4.referenceToVideo",
     ]);
 

@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Verify Seedance 2.5 Flash reference-to-video with a single `reference_image` on `v2.bytedance.contents.generations.tasks`. (ac-x2kti7).
+
 - Add `v2.bytedance.contents.generations.tasks` to animate a first frame with Seedance 2.5 Flash at 480p or 720p for 4–30 seconds. (ac-ken4jb).
 
 - `v2.openai.images.edits` edits images with GPT Image 2.6 Sunburst or Flare (`POST /v2/openai/images/edits`). The request takes 1–16 `images`, each an https URL or a `data:image` URI, and an optional `mask` or `markup` (not both). Quality is `low`, `medium`, `high` or `auto` (`auto` renders at `high`). OpenAI's `xhigh` and `max` are not offered, so the Artificial Analysis (max) ranking cannot be reproduced. A recorded Flare edit of `cat1.jpg` at `low` and `1024x1024` billed 0.030974 USD (ac-die87i).

@@ -49,6 +49,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add `nunchux.v2.bytedance.contents.generations.tasks.retrieve(taskId)` for the Seedance 2.5 Flash status lookup at `GET /v2/bytedance/contents/generations/tasks/{task_id}` ($0 per lookup).
+
 - Add WaveSpeed Wan 3.0 Spicy image-to-video with an optional prompt. Its list price per output second is $0.05 at 480p, $0.10 at 720p and $0.20 at 1080p. (ac-nywtjm).
 
 - WaveSpeed now edits video with Wan 3.0 Prime. An edit accepts image and audio references and can preserve the source soundtrack. (ac-9zbji5).

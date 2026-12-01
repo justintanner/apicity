@@ -215,21 +215,24 @@ describe("nunchux", () => {
     expect(requests[0].init.method).toBe("GET");
     expect(requests[0].init.body).toBeUndefined();
   });
-  it("encodes the Seedance task ID as one path segment without a GET body", async () => {
-    const body = { id: "task/id ?#", status: "queued" };
-    const { fetch, requests } = capture(body);
-    await expect(
-      createNunchux({
-        apiKey: "test-key",
-        fetch,
-      }).v1.bytedance.contents.generations.tasks.retrieve("task/id ?#")
-    ).resolves.toEqual(body);
-    expect(requests[0].url).toBe(
-      "https://api.nunchux.com/v1/bytedance/contents/generations/tasks/task%2Fid%20%3F%23"
-    );
-    expect(requests[0].init.method).toBe("GET");
-    expect(requests[0].init.body).toBeUndefined();
-  });
+  it.each(["v1", "v2"] as const)(
+    "encodes the %s Seedance task ID as one path segment without a GET body",
+    async (version) => {
+      const body = { id: "task/id ?#", status: "queued" };
+      const { fetch, requests } = capture(body);
+      await expect(
+        createNunchux({
+          apiKey: "test-key",
+          fetch,
+        })[version].bytedance.contents.generations.tasks.retrieve("task/id ?#")
+      ).resolves.toEqual(body);
+      expect(requests[0].url).toBe(
+        `https://api.nunchux.com/${version}/bytedance/contents/generations/tasks/task%2Fid%20%3F%23`
+      );
+      expect(requests[0].init.method).toBe("GET");
+      expect(requests[0].init.body).toBeUndefined();
+    }
+  );
   it("parses the recorded Seedance body and rejects off-grid controls and non-web video URLs", () => {
     const { schema } = createNunchux().v1.bytedance.contents.generations.tasks;
     const body = schema.parse(

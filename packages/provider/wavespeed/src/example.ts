@@ -484,6 +484,15 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.kwaivgi.klingV4p0Flash.videoEdit": {
+    "source": "wavespeed/kwaivgi-kling-v4-0-flash-video-edit",
+    "payload": {
+      "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+      "prompt": "Render the cat as a watercolor painting, preserving its motion."
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.kwaivgi.klingVideoO3Pro.videoEdit": {
     "source": "wavespeed/kwaivgi-kling-video-o3-pro-video-edit",
     "payload": {

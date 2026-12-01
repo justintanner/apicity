@@ -40,6 +40,7 @@ import type {
   WaveSpeedKwaivgiKlingV4p0ReferenceToVideoRequest,
   WaveSpeedKwaivgiKlingV4p0TextToVideoRequest,
   WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequest,
+  WaveSpeedKwaivgiKlingV4p0FlashVideoEditRequest,
   WaveSpeedKwaivgiKlingV4p0FlashReferenceToVideoRequest,
   WaveSpeedKwaivgiKlingV4p0FlashTextToVideoRequest,
   WaveSpeedKwaivgiKlingVideoO3ProVideoEditRequest,
@@ -114,6 +115,7 @@ import {
   WaveSpeedKwaivgiKlingV4p0ReferenceToVideoRequestSchema,
   WaveSpeedKwaivgiKlingV4p0TextToVideoRequestSchema,
   WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema,
+  WaveSpeedKwaivgiKlingV4p0FlashVideoEditRequestSchema,
   WaveSpeedKwaivgiKlingV4p0FlashReferenceToVideoRequestSchema,
   WaveSpeedKwaivgiKlingV4p0FlashTextToVideoRequestSchema,
   WaveSpeedKwaivgiKlingVideoO3ProVideoEditRequestSchema,
@@ -1110,6 +1112,25 @@ export function createWaveSpeed(
               },
               {
                 schema: WaveSpeedKwaivgiKlingV4p0FlashImageToVideoRequestSchema,
+              }
+            ),
+            // sig-ok: version dots become "p" (fal dot rule)
+            // POST https://api.wavespeed.ai/api/v3/kwaivgi/kling-v4.0-flash/video-edit
+            // Docs: https://wavespeed.ai/models/kwaivgi/kling-v4.0-flash/video-edit
+            videoEdit: Object.assign(
+              async (
+                body: WaveSpeedKwaivgiKlingV4p0FlashVideoEditRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/kwaivgi/kling-v4.0-flash/video-edit",
+                  body,
+                  signal
+                );
+              },
+              {
+                schema: WaveSpeedKwaivgiKlingV4p0FlashVideoEditRequestSchema,
               }
             ),
             // sig-ok: version dots become "p" (fal dot rule)

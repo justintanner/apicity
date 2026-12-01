@@ -662,6 +662,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
     "kwaivgi/kling-v4.0-flash/reference-to-video",
   "wavespeed POST api.v3.kwaivgi.klingV4p0Flash.textToVideo":
     "kwaivgi/kling-v4.0-flash/text-to-video",
+  "wavespeed POST api.v3.kwaivgi.klingV4p0Flash.videoEdit":
+    "kwaivgi/kling-v4.0-flash/video-edit",
   "wavespeed POST api.v3.kwaivgi.klingVideoO3Pro.videoEdit":
     "kwaivgi/kling-video-o3-pro/video-edit",
   "wavespeed POST api.v3.microsoft.maiImage2p7.edit":

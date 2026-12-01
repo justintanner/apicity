@@ -1286,6 +1286,18 @@ export const wavespeed: Record<string, ModelPricing> = {
       asOf: "2026-11-30",
     },
   },
+  "kwaivgi/kling-v4.0-flash/video-edit": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (_p, hints) => sourceSeconds(20)(hints),
+    select: [],
+    rates: { "": 0.126 },
+    warn: editedVideoWarn("kwaivgi/kling-v4.0-flash/video-edit"),
+    source: {
+      url: "https://wavespeed.ai/models/kwaivgi/kling-v4.0-flash/video-edit",
+      asOf: "2026-11-30",
+    },
+  },
   "kwaivgi/kling-v4.0-flash/reference-to-video": {
     kind: "perUnit",
     unit: "seconds",

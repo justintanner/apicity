@@ -1875,6 +1875,7 @@ wavespeed	api.v3.kwaivgi.klingV4p0.textToVideo	POST	metered	seconds		https://wav
 wavespeed	api.v3.kwaivgi.klingV4p0Flash.imageToVideo	POST	metered	seconds		https://wavespeed.ai/models/kwaivgi/kling-v4.0-flash/image-to-video	2026-11-30
 wavespeed	api.v3.kwaivgi.klingV4p0Flash.referenceToVideo	POST	metered	seconds		https://wavespeed.ai/models/kwaivgi/kling-v4.0-flash/reference-to-video	2026-11-30
 wavespeed	api.v3.kwaivgi.klingV4p0Flash.textToVideo	POST	metered	seconds		https://wavespeed.ai/models/kwaivgi/kling-v4.0-flash/text-to-video	2026-11-30
+wavespeed	api.v3.kwaivgi.klingV4p0Flash.videoEdit	POST	metered	seconds		https://wavespeed.ai/models/kwaivgi/kling-v4.0-flash/video-edit	2026-11-30
 wavespeed	api.v3.kwaivgi.klingVideoO3Pro.videoEdit	POST	metered	seconds		https://wavespeed.ai/models/kwaivgi/kling-video-o3-pro/video-edit	2026-11-06
 wavespeed	api.v3.microsoft.maiImage2p7.edit	POST	metered	images		https://wavespeed.ai/models/microsoft/mai-image-2.7/edit	2026-11-25
 wavespeed	api.v3.microsoft.maiImage2p7.textToImage	POST	metered	images		https://wavespeed.ai/models/microsoft/mai-image-2.7/text-to-image	2026-11-25

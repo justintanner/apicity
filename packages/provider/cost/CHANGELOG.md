@@ -41,6 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed Kling 4.0 Flash video edits using `costHints.inputDurationSeconds` at $0.126 per rounded-up input second, up to 20 seconds (ac-3jcb3k).
+
 - Price WaveSpeed Kling 4.0 reference-to-video by resolution and the length of reference videos. HDR adds a charge per output second (ac-wlmaff).
 
 - Price WaveSpeed Kling 4.0 Flash reference-to-video at $0.094 per output second without video references and $0.126 with video references (ac-7nze4a).

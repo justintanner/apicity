@@ -3465,3 +3465,42 @@ describe("WaveSpeed Kling 4.0 reference-to-video pricing", () => {
     );
   });
 });
+
+describe("WaveSpeed Kling 4.0 Flash video edit pricing", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/kwaivgi-kling-v4.0-flash-video-edit-2026-11-30.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    inputVideoSecondsByUrl: Record<string, number>;
+    quotes: {
+      inputs: Record<string, unknown> & { video: string };
+      price: number;
+    }[];
+  };
+
+  it.each(evidence.quotes)(
+    "matches the list quote of $price USD",
+    ({ inputs, price }) => {
+      const inputDurationSeconds =
+        evidence.inputVideoSecondsByUrl[inputs.video];
+      const result = estimate(evidence.model, inputs, { inputDurationSeconds });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+    }
+  );
+
+  it("requests the input duration and caps the billed length at twenty seconds", () => {
+    const payload = { video: "clip.mp4", prompt: "Change the setting." };
+    const unknown = estimate(evidence.model, payload);
+    expect(unknown.usd).toBe(0);
+    expect(unknown.warnings.join(" ")).toContain(
+      "costHints.inputDurationSeconds"
+    );
+    expect(
+      estimate(evidence.model, payload, { inputDurationSeconds: 26 }).usd
+    ).toBeCloseTo(2.52, 9);
+  });
+});

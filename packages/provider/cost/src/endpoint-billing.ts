@@ -263,6 +263,17 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
   ...rows(
     "nunchux",
     {
+      kind: "metered",
+      unit: "seconds",
+      reason:
+        "Kling 4.0 Flash Omni bills requested output seconds at 720p. Video inputs have a separate rate and native or original audio is included.",
+      source: { url: "https://api.nunchux.com/pricing", asOf: "2026-12-01" },
+    },
+    ["POST v2.klingai.omniVideo.kling4p0Flash"]
+  ),
+  ...rows(
+    "nunchux",
+    {
       kind: "free",
       reason: "Free Kling 4.0 task status lookup",
       source: {

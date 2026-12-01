@@ -502,6 +502,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
     "klingai/text-to-video/kling-4.0",
   "nunchux POST v2.klingai.imageToVideo.kling4p0Flash":
     "klingai/image-to-video/kling-4.0-flash",
+  "nunchux POST v2.klingai.omniVideo.kling4p0Flash":
+    "klingai/omni-video/kling-4.0-flash",
   "quo POST v1.messages": "messages",
   "s3 GET buckets.getAbac": "standard-read",
   "s3 GET buckets.getAccelerateConfiguration": "standard-read",

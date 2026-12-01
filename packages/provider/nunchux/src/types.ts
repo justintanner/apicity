@@ -7,10 +7,12 @@ import type {
   NunchuxBytedanceV2GenerationTasksRequestSchema,
   NunchuxKling4FlashImageToVideoRequest,
   NunchuxKling4ImageToVideoRequest,
+  NunchuxKling4FlashOmniVideoRequest,
   NunchuxKling4OmniVideoRequest,
   NunchuxKling4TextToVideoRequest,
   NunchuxKling4FlashImageToVideoRequestSchema,
   NunchuxKling4ImageToVideoRequestSchema,
+  NunchuxKling4FlashOmniVideoRequestSchema,
   NunchuxKling4OmniVideoRequestSchema,
   NunchuxKling4TextToVideoRequestSchema,
   NunchuxGoogleInteractionsRequest,
@@ -515,8 +517,19 @@ export interface NunchuxV2KlingaiImageToVideoNamespace {
   };
 }
 
+export interface NunchuxV2KlingaiOmniVideoNamespace {
+  kling4p0Flash: {
+    (
+      body: NunchuxKling4FlashOmniVideoRequest,
+      signal?: AbortSignal
+    ): Promise<NunchuxKlingTaskCreateResponse>;
+    schema: typeof NunchuxKling4FlashOmniVideoRequestSchema;
+  };
+}
+
 export interface NunchuxV2KlingaiNamespace {
   imageToVideo: NunchuxV2KlingaiImageToVideoNamespace;
+  omniVideo: NunchuxV2KlingaiOmniVideoNamespace;
   /** Free Flash task lookup for up to 20 comma-separated IDs. */
   tasks(
     taskIds: string,

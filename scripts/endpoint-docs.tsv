@@ -1977,6 +1977,7 @@ nunchux	v1.google.v1beta.interactions	POST	https://api.nunchux.com/v1/google/v1b
 nunchux	v1.klingai.imageToVideo.kling4p0	POST	https://api.nunchux.com/v1/klingai/image-to-video/kling-4.0	https://docs.nunchux.ai/partner-models/kling
 nunchux	v2.klingai.imageToVideo.kling4p0Flash	POST	https://api.nunchux.com/v2/klingai/image-to-video/kling-4.0-flash	https://docs.nunchux.ai/partner-models/kling
 nunchux	v1.klingai.omniVideo.kling4p0	POST	https://api.nunchux.com/v1/klingai/omni-video/kling-4.0	https://docs.nunchux.ai/partner-models/kling
+nunchux	v2.klingai.omniVideo.kling4p0Flash	POST	https://api.nunchux.com/v2/klingai/omni-video/kling-4.0-flash	https://docs.nunchux.ai/partner-models/kling
 nunchux	v1.klingai.tasks	GET	https://api.nunchux.com/v1/klingai/tasks?task_ids={task_ids}	https://docs.nunchux.ai/partner-models/kling
 nunchux	v2.klingai.tasks	GET	https://api.nunchux.com/v2/klingai/tasks?task_ids={task_ids}	https://docs.nunchux.ai/partner-models/kling
 nunchux	v1.klingai.textToVideo.kling4p0	POST	https://api.nunchux.com/v1/klingai/text-to-video/kling-4.0	https://docs.nunchux.ai/partner-models/kling

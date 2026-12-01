@@ -1810,6 +1810,11 @@ export const FRONTIER = {
             dotPath: "v1.klingai.omniVideo.kling4p0",
             pricingKey: "klingai/omni-video/kling-4.0",
           },
+          {
+            provider: "nunchux",
+            dotPath: "v2.klingai.omniVideo.kling4p0Flash",
+            pricingKey: "klingai/omni-video/kling-4.0-flash",
+          },
         ],
       },
     ],

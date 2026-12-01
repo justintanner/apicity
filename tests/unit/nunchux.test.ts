@@ -148,6 +148,66 @@ describe("nunchux", () => {
     expect(valid([prompt, image], { duration: 31 })).toBe(false);
   });
 
+  it("validates Flash Omni references, clip requirements and output settings", () => {
+    const { schema } = createNunchux().v2.klingai.omniVideo.kling4p0Flash;
+    const prompt = { type: "prompt", text: "Pan around @subject." };
+    const image = {
+      type: "refer_image",
+      url: "https://example.com/image.jpg",
+      id: "subject",
+    };
+    const video = {
+      type: "feature_video",
+      url: "https://example.com/clip.mp4",
+    };
+    const element = { type: "element", element_id: "item" };
+    const parse = (
+      contents: unknown[],
+      settings?: Record<string, unknown>,
+      options?: Record<string, unknown>
+    ) => schema.safeParse({ contents, settings, options }).success;
+    expect(
+      parse(
+        [prompt, image],
+        { resolution: "720p", aspect_ratio: "9:16", duration: 3 },
+        { external_task_id: "my-task" }
+      )
+    ).toBe(true);
+    for (const type of ["feature_video", "base_video"]) {
+      expect(
+        parse([prompt, element, { ...video, type }], {
+          duration: 20,
+          audio: "original",
+        })
+      ).toBe(true);
+    }
+    expect(
+      parse([prompt, { ...image, type: "first_frame" }], { audio: "native" })
+    ).toBe(true);
+    for (const invalid of [
+      [prompt, element, image],
+      [prompt, { ...image, type: "middle_frame" }],
+      [prompt, { ...image, type: "last_frame" }],
+      [prompt, { type: "voice", voice_id: "voice" }, video],
+      [prompt, image, { ...video, id: "subject" }],
+      [prompt, ...Array(6).fill(video)],
+      [prompt, video, ...Array(8).fill(element)],
+      [image, video],
+    ])
+      expect(parse(invalid)).toBe(false);
+    for (const settings of [
+      { aspect_ratio: "adaptive" },
+      { resolution: "1080p" },
+      { duration: 21 },
+      { duration: 2 },
+      { audio: "original" },
+    ])
+      expect(parse([prompt, image], settings)).toBe(false);
+    expect(
+      parse([prompt, image], {}, { callback_url: "https://example.com/done" })
+    ).toBe(false);
+  });
+
   it("validates the Kling 4.0 prompt-only body and six text-to-video aspect ratios", () => {
     const { schema } = createNunchux().v1.klingai.textToVideo.kling4p0;
     const body = { prompt: "A paper boat floats across a pond." };

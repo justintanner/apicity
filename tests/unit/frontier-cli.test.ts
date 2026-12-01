@@ -272,6 +272,7 @@ describe("apicity frontier", () => {
     expect(table).toContain("happyhorse/video-edit");
     expect(table).toContain("alibaba.happyHorse.videoEdit");
     expect(table).toContain("api.v3.alibaba.wan3p0.videoEdit");
+    expect(table).toContain("api.v3.alibaba.wan3p0Prime.videoEdit");
     expect(table).toContain("api.v3.wavespeedAi.minimaxH3.videoEdit");
     expect(table).toContain("api.v3.bytedance.seedance2p0.videoEdit");
     expect(table).toContain("MiniMax-H3-Turbo (hyperflow)");

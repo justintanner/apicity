@@ -1199,6 +1199,11 @@ export const FRONTIER = {
             pricingKey: "alibaba/wan-3.0/video-edit",
           },
           {
+            provider: "wavespeed",
+            dotPath: "api.v3.alibaba.wan3p0Prime.videoEdit",
+            pricingKey: "alibaba/wan-3.0-prime/video-edit",
+          },
+          {
             provider: "kie",
             dotPath: "api.v1.jobs.createTask",
             modelId: "wan/3-0-video",

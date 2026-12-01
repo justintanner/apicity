@@ -792,6 +792,20 @@ export const WaveSpeedAlibabaWan3p0VideoEditRequestSchema = z.object({
     .describe("Random seed; -1 picks a random one."),
 });
 
+export const WaveSpeedAlibabaWan3p0PrimeVideoEditRequestSchema =
+  WaveSpeedAlibabaWan3p0VideoEditRequestSchema.extend({
+    prompt: z
+      .string()
+      .describe(
+        "Describe the edit. Refer to assets as Video 1, Image 1 or Audio 1."
+      ),
+    video: z
+      .string()
+      .describe(
+        "URL of the source video. WaveSpeed pads clips shorter than one second, trims clips longer than 15 seconds and selects the output aspect ratio from the source dimensions."
+      ),
+  });
+
 // alibaba/wan-3.0/reference-to-video, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02).
 export const WaveSpeedAlibabaWan3p0ReferenceToVideoRequestSchema = z.object({

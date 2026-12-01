@@ -41,6 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed Wan 3.0 Prime video edits at $0.075/$0.15/$0.30 per second at 480p/720p/1080p. Billing includes the source and output, each capped at 15 seconds. The route appears in the video-editing frontier. (ac-9zbji5).
+
 - Price WaveSpeed Wan 3.0 Prime Spicy image-to-video at $0.075/$0.15/$0.30 per generated second at 480p/720p/1080p. (ac-8tkixx).
 
 - Price WaveSpeed Wan 3.0 Prime reference-to-video at $0.075/$0.15/$0.30 per second at 480p/720p/1080p. Reference videos add up to 15 billed seconds. Pass their total length in `costHints.inputDurationSeconds`. (ac-aue6sb).

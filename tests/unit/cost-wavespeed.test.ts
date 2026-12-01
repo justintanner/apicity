@@ -3468,12 +3468,13 @@ describe("WaveSpeed Kling 4.0 reference-to-video pricing", () => {
 });
 
 describe.each([
-  { model: "kling-v4.0-flash-video-edit", date: "2026-11-30" },
-  { model: "kling-v4.0-video-edit", date: "2026-12-01" },
+  { model: "kwaivgi-kling-v4.0-flash-video-edit", date: "2026-11-30" },
+  { model: "kwaivgi-kling-v4.0-video-edit", date: "2026-12-01" },
+  { model: "alibaba-wan-3.0-prime-video-edit", date: "2026-12-01" },
 ])("WaveSpeed $model pricing", ({ model, date }) => {
   const evidence = JSON.parse(
     readFileSync(
-      `tests/fixtures/wavespeed-evidence/kwaivgi-${model}-${date}.json`,
+      `tests/fixtures/wavespeed-evidence/${model}-${date}.json`,
       "utf8"
     )
   ) as {
@@ -3620,3 +3621,20 @@ describe("WaveSpeed Wan 3.0 Prime reference-to-video pricing", () => {
     ).toBeCloseTo(0.45, 9);
   });
 });
+
+it.each([
+  { sourceSeconds: 0.4, duration: undefined, usd: 0.45 },
+  { sourceSeconds: 16, duration: undefined, usd: 4.5 },
+  { sourceSeconds: 16, duration: 2, usd: 2.55 },
+])(
+  "prices the Wan Prime video edit with $sourceSeconds source seconds",
+  ({ sourceSeconds, duration, usd }) => {
+    const result = estimate(
+      "alibaba/wan-3.0-prime/video-edit",
+      { video: "source.mp4", duration },
+      { inputDurationSeconds: sourceSeconds }
+    );
+    expect(result.warnings).toEqual([]);
+    expect(result.usd).toBeCloseTo(usd, 9);
+  }
+);

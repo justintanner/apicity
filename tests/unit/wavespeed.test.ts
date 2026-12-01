@@ -5126,3 +5126,75 @@ describe("WaveSpeed Wan 3.0 Prime Spicy image-to-video", () => {
     }
   });
 });
+
+describe("WaveSpeed Wan 3.0 Prime video edit", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.alibaba.wan3p0Prime
+    .videoEdit.schema;
+  const catalog = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/alibaba-wan-3.0-prime-video-edit-2026-12-01.json",
+      "utf8"
+    )
+  ).request_schema as {
+    required: string[];
+    properties: {
+      resolution: { enum: string[]; default: string };
+      duration: { minimum: number; maximum: number };
+      enable_prompt_expansion: { default: boolean };
+      generate_audio: { default: boolean };
+      reference_images: { maxItems: number };
+      reference_audios: { maxItems: number };
+    };
+  };
+  const input = { prompt: "Change the background.", video: "source.mp4" };
+
+  it("matches the catalog and leaves duration to follow the source", () => {
+    expect(Object.keys(schema.shape).sort()).toEqual(
+      Object.keys(catalog.properties).sort()
+    );
+    expect(z.toJSONSchema(schema).required?.sort()).toEqual(
+      [...catalog.required].sort()
+    );
+    expect(schema.parse(input)).toEqual(input);
+    expect(schema.shape.resolution.unwrap().options).toEqual(
+      catalog.properties.resolution.enum
+    );
+    for (const key of [
+      "resolution",
+      "enable_prompt_expansion",
+      "generate_audio",
+    ] as const) {
+      expect(schema.shape[key].description?.replaceAll("`", "")).toContain(
+        `WaveSpeed default: ${catalog.properties[key].default}`
+      );
+    }
+    const { minimum, maximum } = catalog.properties.duration;
+    for (const duration of [minimum, maximum]) {
+      expect(
+        schema.safeParse({
+          ...input,
+          duration,
+          generate_audio: false,
+          seed: -1,
+        }).success
+      ).toBe(true);
+    }
+    for (const duration of [minimum - 1, 2.5, maximum + 1]) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(false);
+    }
+  });
+
+  it.each(["reference_images", "reference_audios"] as const)(
+    "enforces the published count of %s",
+    (key) => {
+      const media = Array.from(
+        { length: catalog.properties[key].maxItems },
+        () => "ref"
+      );
+      expect(schema.safeParse({ ...input, [key]: media }).success).toBe(true);
+      expect(
+        schema.safeParse({ ...input, [key]: [...media, "extra"] }).success
+      ).toBe(false);
+    }
+  );
+});

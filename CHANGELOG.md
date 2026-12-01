@@ -51,6 +51,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Nunchux MiniMax H3 Fast reference-to-video accepts images, clips and audio on `v1.videos.generations`. Cost estimates include reference clip seconds and each image after the fifth. (ac-nj9ztv).
+
 - Verify Nunchux MiniMax H3 Fast text-to-video and include the synchronous endpoint on the text-to-video frontier. (ac-lewdes).
 
 - Add Nunchux MiniMax H3 Fast image-to-video with synchronous clip delivery and pricing by requested seconds, tier and short edge. (ac-6fwqso).

@@ -1115,6 +1115,7 @@ export const MODEL_SLUGS = {
     "wan2.7-videoedit": "wan2p7",
     "MiniMax-H3": "mmh3",
     "nunchux-minimax-h3-fast-fl2va": "mmh3fast",
+    "nunchux-minimax-h3-fast-ref2va": "mmh3fast",
     "dreamina-seedance-2-0-260128": "sd2",
     // Same models MachGen sells as sd2f and sd2m.
     "dreamina-seedance-2-0-fast-260128": "sd2f",
@@ -2330,6 +2331,7 @@ export const MODEL_DISPLAY = {
     "wan2.7-videoedit": "Wan 2.7 Edit",
     "MiniMax-H3": "MiniMax H3",
     "nunchux-minimax-h3-fast-fl2va": "MiniMax H3 Fast",
+    "nunchux-minimax-h3-fast-ref2va": "MiniMax H3 Fast",
     "dreamina-seedance-2-0-260128": "Seedance 2",
     "dreamina-seedance-2-0-fast-260128": "Seedance 2 Fast",
     "dreamina-seedance-2-0-mini-260615": "Seedance 2 Mini",

@@ -286,6 +286,60 @@ function wanGenerationPricing(
 const WAN_2P7_RATES = { "720P": 0.1, "1080P": 0.15 };
 const wan27Output = wanGenerationPricing(WAN_2P7_RATES, 15, "2026-11-30");
 
+function h3FastTier(p: Record<string, unknown>) {
+  return p.tier === undefined ? "radical_speed" : asString(p.tier);
+}
+
+function h3FastEdge(p: Record<string, unknown>) {
+  const size = asObject(p.extra)?.short_edge;
+  if (size === undefined) return "768";
+  return typeof size === "number" ? String(size) : undefined;
+}
+
+function h3FastRefCount(p: Record<string, unknown>, role: string) {
+  return Array.isArray(p.refs)
+    ? p.refs.filter((item) => asObject(item)?.role === role).length
+    : 0;
+}
+
+function h3FastClipSeconds(p: Record<string, unknown>, hints?: CostHints) {
+  const clips = h3FastRefCount(p, "reference_video");
+  if (clips === 0) return 0;
+  const seconds = hintInputSeconds(hints);
+  return seconds !== undefined && seconds >= 2 * clips && seconds <= 15
+    ? seconds
+    : undefined;
+}
+
+const h3FastExtraImageRates: Record<string, number> = {
+  "radical_value|480": 0.009,
+  "radical_value|768": 0.012,
+  "radical_speed|480": 0.011,
+  "radical_speed|768": 0.015,
+};
+
+const h3FastPricing: PerUnitPricing = {
+  kind: "perUnit",
+  unit: "seconds",
+  units: (p) => {
+    const seconds = p.duration === undefined ? 5.1667 : p.duration;
+    return typeof seconds === "number" && seconds >= 4 && seconds <= 15
+      ? seconds
+      : undefined;
+  },
+  select: [
+    { name: "tier", required: true, pick: h3FastTier },
+    { name: "short_edge", required: true, pick: h3FastEdge },
+  ],
+  rates: {
+    "radical_value|480": 0.018,
+    "radical_value|768": 0.024,
+    "radical_speed|480": 0.022,
+    "radical_speed|768": 0.03,
+  },
+  source: { url: "https://api.nunchux.com/pricing", asOf: "2026-12-01" },
+};
+
 export const nunchux: Record<string, ModelPricing> = {
   // Both /pricing and /v1/pricing list 480P/720P/1080P at $0.05/$0.10/$0.20
   // per second, with at most 15 seconds of billable reference video.
@@ -459,47 +513,31 @@ export const nunchux: Record<string, ModelPricing> = {
     rates: { "1K": 0.0336, "2K": 0.0504, "4K": 0.113 },
     source: { url: "https://nunchux.ai/pricing", asOf: "2026-11-18" },
   },
+  "nunchux-minimax-h3-fast-fl2va": h3FastPricing,
+  "nunchux-minimax-h3-fast-ref2va": {
+    ...h3FastPricing,
+    units: (p, hints) => {
+      const output = h3FastPricing.units(p);
+      const input = h3FastClipSeconds(p, hints);
+      return input === undefined || output === undefined
+        ? undefined
+        : input + output;
+    },
+    warn: (p, hints) =>
+      h3FastClipSeconds(p, hints) === undefined
+        ? [
+            "Supply the combined reference clip length in costHints.inputDurationSeconds (2–15 seconds per clip, up to 15 seconds total). Nunchux bills 15 seconds for a clip whose duration it cannot read.",
+          ]
+        : [],
+    extra: (p) => {
+      const count = Math.max(0, h3FastRefCount(p, "reference_image") - 5);
+      const rate = h3FastExtraImageRates[`${h3FastTier(p)}|${h3FastEdge(p)}`];
+      return rate === undefined ? undefined : count * rate;
+    },
+  },
   // /pricing and /v1/pricing quote MiniMax-H3 at 0.072 / 0.117 per second
   // (768P / 2K), 5 input images free and 0.036 per extra image, after
   // MiniMax's standard 10% discount. The table stores list USD.
-  "nunchux-minimax-h3-fast-fl2va": {
-    kind: "perUnit",
-    unit: "seconds",
-    units: (payload) => {
-      const seconds =
-        payload.duration === undefined ? 5.1667 : payload.duration;
-      return typeof seconds === "number" && seconds >= 4 && seconds <= 15
-        ? seconds
-        : undefined;
-    },
-    select: [
-      {
-        name: "tier",
-        required: true,
-        pick: (p) =>
-          p.tier === undefined ? "radical_speed" : asString(p.tier),
-      },
-      {
-        name: "short_edge",
-        required: true,
-        pick: (p) => {
-          const size = asObject(p.extra)?.short_edge;
-          return size === undefined
-            ? "768"
-            : typeof size === "number"
-              ? String(size)
-              : undefined;
-        },
-      },
-    ],
-    rates: {
-      "radical_value|480": 0.018,
-      "radical_value|768": 0.024,
-      "radical_speed|480": 0.022,
-      "radical_speed|768": 0.03,
-    },
-    source: { url: "https://api.nunchux.com/pricing", asOf: "2026-12-01" },
-  },
   "MiniMax-H3": {
     kind: "perUnit",
     unit: "seconds",

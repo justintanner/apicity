@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Support MiniMax H3 Fast reference-to-video on `v1.videos.generations` with up to nine images, three clips and three audio tracks. (ac-nj9ztv).
+
 - Verify MiniMax H3 Fast prompt-only generation with `v1.videos.generations` at the 480-pixel Radical Value tier. (ac-lewdes).
 
 - Add `v1.videos.generations` for synchronous MiniMax H3 Fast clips, with optional first and last frames, at 480 or 768 pixels. (ac-6fwqso).

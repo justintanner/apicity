@@ -657,80 +657,119 @@ export type NunchuxOpenAiImagesEditsRequest = z.input<
   typeof NunchuxOpenAiImagesEditsRequestSchema
 >;
 
-export const NunchuxVideosGenerationsRequestSchema = z.strictObject({
-  model: z
-    .enum(["nunchux-minimax-h3-fast-fl2va"])
-    .or(z.string().regex(/^nunchux-minimax-h\d+(?:-[a-z0-9]+)*-fl2va$/)),
-  prompt: z.string().describe("Describe the shot, motion and sound."),
-  tier: z
-    .enum(["radical_speed", "radical_value"])
-    .optional()
-    .describe("Performance tier. Nunchux defaults to radical_speed."),
-  duration: z
-    .number()
-    .min(4)
-    .max(15)
-    .optional()
-    .describe(
-      "Requested seconds, 4 to 15. Nunchux defaults to 5.1667 and bills the requested duration."
-    ),
-  refs: z
-    .array(
-      z.object({
-        role: z.enum(["first_frame", "last_frame"]),
-        url: z
-          .url({ protocol: /^https$/ })
-          .describe(
-            "Public HTTPS image, up to 30 MB, 256–5760 pixels per side, aspect ratio 0.4–2.5."
-          ),
+export const NunchuxVideosGenerationsRequestSchema = z
+  .strictObject({
+    model: z
+      .enum(["nunchux-minimax-h3-fast-fl2va", "nunchux-minimax-h3-fast-ref2va"])
+      .or(
+        z
+          .string()
+          .regex(/^nunchux-minimax-h\d+(?:-[a-z0-9]+)*-(?:fl2va|ref2va)$/)
+      ),
+    prompt: z
+      .string()
+      .describe(
+        "Describe the shot, motion and sound. Refer to inputs by order within their role, such as Image 1, Video 1 or Audio 1."
+      ),
+    tier: z
+      .enum(["radical_speed", "radical_value"])
+      .optional()
+      .describe("Performance tier. Nunchux defaults to radical_speed."),
+    duration: z
+      .number()
+      .min(4)
+      .max(15)
+      .optional()
+      .describe(
+        "Requested seconds, 4 to 15. Nunchux defaults to 5.1667 and bills the requested duration."
+      ),
+    refs: z
+      .array(
+        z.object({
+          role: z.enum([
+            "first_frame",
+            "last_frame",
+            "reference_image",
+            "reference_video",
+            "reference_audio",
+          ]),
+          url: z
+            .url({ protocol: /^https$/ })
+            .describe(
+              "Public HTTPS URL. Images: up to 30 MB. Clips: up to 50 MB, 23.976–60 fps, 2–15 seconds each and at most 15 seconds combined. Both accept sides of 256–5760 pixels and aspect ratios of 0.4–2.5. Audio: up to 15 MB."
+            ),
+        })
+      )
+      .optional()
+      .describe(
+        "Frame models take one first and one last frame, both optional. Reference models require media and accept up to nine images, three clips and three audio tracks."
+      ),
+    extra: z
+      .object({
+        short_edge: z
+          .union([z.literal(480), z.literal(768)])
+          .optional()
+          .describe("Short edge in pixels. Nunchux defaults to 768."),
+        aspect_ratio: z
+          .enum(["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"])
+          .optional()
+          .describe("Nunchux defaults to 16:9."),
       })
-    )
-    .max(2)
-    .refine(
-      (items) => new Set(items.map((item) => item.role)).size === items.length,
-      "Send at most one first frame and one last frame."
-    )
-    .optional(),
-  extra: z
-    .object({
-      short_edge: z
-        .union([z.literal(480), z.literal(768)])
-        .optional()
-        .describe("Short edge in pixels. Nunchux defaults to 768."),
-      aspect_ratio: z
-        .enum(["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"])
-        .optional()
-        .describe("Nunchux defaults to 16:9."),
-    })
-    .optional(),
-  prompt_expansion: z
-    .enum(["off", "fast", "standard", "balanced", "quality"])
-    .optional()
-    .describe("Prompt rewrite mode. Nunchux defaults to off."),
-  seed: z
-    .number()
-    .int()
-    .optional()
-    .describe(
-      "Nunchux selects a seed when omitted and returns it in the response."
-    ),
-  content_moderation: z
-    .boolean()
-    .optional()
-    .describe(
-      "Nunchux defaults to true. The provider enforces the account's moderation permissions."
-    ),
-  n: z
-    .literal(1)
-    .optional()
-    .describe("Output clip count. Nunchux supports one and defaults to one."),
-  response_format: z
-    .enum(["b64_json", "url"])
-    .optional()
-    .describe(
-      "Nunchux defaults to b64_json. A URL is retained for seven days."
-    ),
-});
+      .optional(),
+    prompt_expansion: z
+      .enum(["off", "fast", "standard", "balanced", "quality"])
+      .optional()
+      .describe("Prompt rewrite mode. Nunchux defaults to off."),
+    seed: z
+      .number()
+      .int()
+      .optional()
+      .describe(
+        "Nunchux selects a seed when omitted and returns it in the response."
+      ),
+    content_moderation: z
+      .boolean()
+      .optional()
+      .describe(
+        "Nunchux defaults to true. The provider enforces the account's moderation permissions."
+      ),
+    n: z
+      .literal(1)
+      .optional()
+      .describe("Output clip count. Nunchux supports one and defaults to one."),
+    response_format: z
+      .enum(["b64_json", "url"])
+      .optional()
+      .describe(
+        "Nunchux defaults to b64_json. A URL is retained for seven days."
+      ),
+  })
+  .superRefine(({ model, refs = [] }, ctx) => {
+    const referenceMode = model.endsWith("-ref2va");
+    if (referenceMode && refs.length === 0) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["refs"],
+        message: "Reference-to-video requires at least one reference.",
+      });
+    }
+    const limits = {
+      first_frame: referenceMode ? 0 : 1,
+      last_frame: referenceMode ? 0 : 1,
+      reference_image: referenceMode ? 9 : 0,
+      reference_video: referenceMode ? 3 : 0,
+      reference_audio: referenceMode ? 3 : 0,
+    };
+    for (const [index, { role }] of refs.entries()) {
+      if (--limits[role] < 0) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["refs", index, "role"],
+          message: `Too many ${role} inputs for ${model}.`,
+        });
+      }
+    }
+  });
 export type NunchuxVideosGenerationsRequest = z.input<
   typeof NunchuxVideosGenerationsRequestSchema
 >;

@@ -70,6 +70,43 @@ describe("nunchux", () => {
     ).toBe(true);
   });
 
+  it("requires H3 Fast reference media and enforces each role's limit", () => {
+    const { schema } = createNunchux().v1.videos.generations;
+    const many = (role: string, count: number) =>
+      Array.from({ length: count }, () => ({
+        role,
+        url: "https://example.com/ref",
+      }));
+    const valid = (refs?: { role: string; url: string }[]) =>
+      schema.safeParse({
+        model: "nunchux-minimax-h3-fast-ref2va",
+        prompt: "Follow Image 1",
+        refs,
+      }).success;
+    expect(valid()).toBe(false);
+    expect(valid([])).toBe(false);
+    expect(
+      valid([
+        ...many("reference_image", 9),
+        ...many("reference_video", 3),
+        ...many("reference_audio", 3),
+      ])
+    ).toBe(true);
+    for (const [role, max] of [
+      ["reference_image", 9],
+      ["reference_video", 3],
+      ["reference_audio", 3],
+    ] as const) {
+      expect(valid(many(role, 1))).toBe(true);
+      expect(valid(many(role, max + 1))).toBe(false);
+    }
+    expect(valid(many("first_frame", 1))).toBe(false);
+    expect(valid(many("last_frame", 1))).toBe(false);
+    expect(
+      valid([{ role: "reference_audio", url: "http://example.com/sound.mp3" }])
+    ).toBe(false);
+  });
+
   it("parses the recorded Wan video request and rejects image models and off-grid controls", () => {
     const { schema } =
       createNunchux().v1.alibaba.services.aigc.videoGeneration.videoSynthesis;

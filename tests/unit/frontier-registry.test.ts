@@ -740,12 +740,14 @@ function liveRegistry() {
       );
     }
     if (
-      (type === "t2v" || type === "i2v") &&
+      (type === "t2v" || type === "i2v" || type === "r2v") &&
       entry.provider === "nunchux" &&
       entry.dotPath === "v1.videos.generations"
     ) {
       return NunchuxVideosGenerationsRequestSchema.shape.model.options[0].options.some(
-        (id) => entry.modelId === id
+        (id) =>
+          entry.modelId === id &&
+          id.endsWith(type === "r2v" ? "-ref2va" : "-fl2va")
       );
     }
     // MiniMax-H3 serves t2v, i2v and r2v on the one call.

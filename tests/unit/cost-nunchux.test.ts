@@ -1291,3 +1291,133 @@ describe("Nunchux MiniMax H3 Fast frame generation", () => {
     }
   });
 });
+
+describe("Nunchux MiniMax H3 Fast reference generation", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/nunchux-evidence/nunchux-minimax-h3-fast-ref2va-2026-12-01.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    pricing: {
+      tiers: Record<
+        string,
+        {
+          credits_per_second_by_short_edge: Record<string, number>;
+          credits_per_extra_image_by_short_edge: Record<string, number>;
+          free_reference_images: number;
+          min_reference_clip_seconds: number;
+          max_reference_video_seconds: number;
+        }
+      >;
+    };
+  };
+  const refs = (role: string, count: number) =>
+    Array.from({ length: count }, () => ({
+      role,
+      url: "https://example.com/ref",
+    }));
+  const quote = (
+    payload: Record<string, unknown>,
+    inputDurationSeconds?: number
+  ) =>
+    computeEstimate({
+      provider: "nunchux",
+      payload: { model: evidence.model, ...payload },
+      costHints: { inputDurationSeconds },
+    });
+
+  it("matches the settled single-image receipt", () => {
+    const har = JSON.parse(
+      readFileSync(
+        "tests/recordings/nunchux_350094952/minimax-h3-fast-reference-to-video_2397696657/recording.har",
+        "utf8"
+      )
+    ) as { log: { entries: HarEntry[] } };
+    const exchange = har.log.entries[0]!;
+    const body = JSON.parse(exchange.request.postData!.text!) as Record<
+      string,
+      unknown
+    >;
+    const response = JSON.parse(exchange.response.content.text!) as {
+      usage: { output_seconds: number };
+    };
+    expect(body.model).toBe(evidence.model);
+    expect(body.duration).toBe(4);
+    expect(response.usage.output_seconds).toBeCloseTo(107 / 24, 9);
+    const estimate = quote(body);
+    expect(estimate.warnings).toEqual([]);
+    expect(estimate.usd).toBeCloseTo(0.072, 9);
+  });
+
+  it("uses the published rates for requested seconds, reference clips and additional images", () => {
+    for (const [tier, cell] of Object.entries(evidence.pricing.tiers)) {
+      expect(cell.free_reference_images).toBe(5);
+      expect(cell.min_reference_clip_seconds).toBe(2);
+      expect(cell.max_reference_video_seconds).toBe(15);
+      for (const [size, secondRate] of Object.entries(
+        cell.credits_per_second_by_short_edge
+      )) {
+        const payload = {
+          tier,
+          duration: 4,
+          extra: { short_edge: Number(size) },
+        };
+        for (const images of [1, 5, 6, 9]) {
+          const quoteWithImages = quote({
+            ...payload,
+            refs: [
+              ...refs("reference_image", images),
+              ...refs("reference_audio", 3),
+            ],
+          });
+          expect(quoteWithImages.warnings).toEqual([]);
+          expect(quoteWithImages.usd).toBeCloseTo(
+            4 * secondRate +
+              Math.max(0, images - 5) *
+                cell.credits_per_extra_image_by_short_edge[size]!,
+            9
+          );
+        }
+        const mixed = quote(
+          {
+            ...payload,
+            refs: [
+              ...refs("reference_image", 7),
+              ...refs("reference_video", 2),
+            ],
+          },
+          6.25
+        );
+        expect(mixed.warnings).toEqual([]);
+        expect(mixed.usd).toBeCloseTo(
+          10.25 * secondRate +
+            2 * cell.credits_per_extra_image_by_short_edge[size]!,
+          9
+        );
+      }
+    }
+  });
+
+  it("uses the default output settings and requires valid clip lengths", () => {
+    const payload = { refs: refs("reference_video", 3) };
+    for (const seconds of [6, 15]) {
+      expect(quote(payload, seconds).usd).toBeCloseTo(
+        (5.1667 + seconds) * 0.03,
+        9
+      );
+    }
+    for (const seconds of [undefined, 0, 5.99, 15.01]) {
+      const result = quote(payload, seconds);
+      expect(result.usd).toBe(0);
+      expect(result.warnings.join(" ")).toContain(
+        "costHints.inputDurationSeconds"
+      );
+    }
+    expect(quote({ refs: refs("reference_audio", 1) }, 10).usd).toBeCloseTo(
+      5.1667 * 0.03,
+      9
+    );
+  });
+});

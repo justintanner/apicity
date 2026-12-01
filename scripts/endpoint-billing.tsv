@@ -1048,7 +1048,7 @@ nunchux	v1.alibaba.services.aigc.videoGeneration.videoSynthesis	POST	metered	sec
 nunchux	v1.bytedance.contents.generations.tasks	POST	metered	tokens		https://nunchux.ai/pricing	2026-11-30
 nunchux	v1.google.v1beta.interactions	POST	metered	images		https://nunchux.ai/pricing	2026-11-18
 nunchux	v1.minimax.v2.videoGeneration	POST	metered	seconds		https://nunchux.ai/pricing	2026-11-18
-nunchux	v1.videos.generations	POST	metered	seconds	Bills requested video seconds at the performance tier and short edge. First and last frame images are included.	https://docs.nunchux.ai/nunchux-optimized/minimax-h3-fast	2026-12-01
+nunchux	v1.videos.generations	POST	metered	seconds	Bills requested video seconds at the performance tier and short edge. Reference clip seconds use the output rate. Frame images, reference audio and five reference images are included. Each additional reference image has a tier- and size-specific charge.	https://docs.nunchux.ai/nunchux-optimized/minimax-h3-fast	2026-12-01
 nunchux	v2.bytedance.contents.generations.tasks	POST	metered	tokens		https://api.nunchux.com/pricing	2026-12-01
 nunchux	v2.openai.images.edits	POST	metered	tokens		https://nunchux.ai/pricing	2026-11-19
 nunchux	v2.openai.images.generations	POST	metered	tokens		https://nunchux.ai/pricing	2026-11-19

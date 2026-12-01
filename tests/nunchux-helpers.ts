@@ -17,10 +17,16 @@ export const NUNCHUX_VIDEO = fixtures + "/cat1-kling-o3-3s.mp4";
 const LIVE_WINDOW_MS = 60 * 60_000;
 export const NUNCHUX_TEST_TIMEOUT_MS = LIVE_WINDOW_MS + 5 * 60_000;
 
-export function nunchuxClient() {
+export function nunchuxClient(timeout?: number) {
   return createNunchux({
     apiKey: process.env.NUNCHUX_API_KEY ?? "nunchux-test-key",
+    timeout,
   });
+}
+
+/** H3 Fast returns the rendered clip in its synchronous response. */
+export function nunchuxVideoGenerations() {
+  return nunchuxClient(180_000).v1.videos.generations;
 }
 
 interface TaskAdapter<T> {

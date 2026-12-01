@@ -1217,3 +1217,74 @@ describe("Nunchux GPT Image 2.6 pricing", () => {
     expect(estimate.usd).toBeCloseTo(0.030974, 9);
   });
 });
+
+describe("Nunchux MiniMax H3 Fast frame generation", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/nunchux-evidence/nunchux-minimax-h3-fast-fl2va-2026-12-01.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    pricing: {
+      tiers: Record<
+        string,
+        { credits_per_second_by_short_edge: Record<string, number> }
+      >;
+    };
+  };
+  const estimate = (body: Record<string, unknown>) =>
+    computeEstimate({
+      provider: "nunchux",
+      payload: { model: evidence.model, ...body },
+    });
+
+  it("uses the requested four seconds for the recorded first frame", () => {
+    const har = JSON.parse(
+      readFileSync(
+        "tests/recordings/nunchux_350094952/minimax-h3-fast-image-to-video_570848961/recording.har",
+        "utf8"
+      )
+    ) as { log: { entries: HarEntry[] } };
+    const exchange = har.log.entries[0]!;
+    const body = JSON.parse(exchange.request.postData!.text!) as Record<
+      string,
+      unknown
+    >;
+    const response = JSON.parse(exchange.response.content.text!) as {
+      usage: { output_seconds: number };
+    };
+    expect(response.usage.output_seconds).toBeCloseTo(107 / 24, 9);
+    expect(body.duration).toBe(4);
+    const quote = estimate(body);
+    expect(quote.warnings).toEqual([]);
+    expect(quote.usd).toBeCloseTo(0.072, 9);
+  });
+
+  it("matches all four published cells and the defaults", () => {
+    for (const [tier, pricing] of Object.entries(evidence.pricing.tiers)) {
+      for (const [size, rate] of Object.entries(
+        pricing.credits_per_second_by_short_edge
+      )) {
+        expect(
+          estimate({
+            tier,
+            extra: { short_edge: Number(size) },
+            duration: 5.25,
+          }).usd
+        ).toBeCloseTo(5.25 * rate, 9);
+      }
+    }
+    expect(estimate({}).usd).toBeCloseTo(5.1667 * 0.03, 9);
+    for (const invalid of [
+      { duration: 3.5 },
+      { duration: 16 },
+      { extra: { short_edge: 1080 } },
+      { tier: "other" },
+    ]) {
+      const quote = estimate(invalid);
+      expect(quote.usd).toBe(0);
+      expect(quote.warnings.length).toBeGreaterThan(0);
+    }
+  });
+});

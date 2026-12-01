@@ -1979,6 +1979,7 @@ nunchux	v1.alibaba.services.aigc.videoGeneration.videoSynthesis	POST	https://api
 nunchux	v1.bytedance.contents.generations.tasks	POST	https://api.nunchux.com/v1/bytedance/contents/generations/tasks	https://docs.nunchux.ai/partner-models/seedance
 nunchux	v2.bytedance.contents.generations.tasks	POST	https://api.nunchux.com/v2/bytedance/contents/generations/tasks	https://docs.nunchux.ai/partner-models/seedance
 nunchux	v1.minimax.v2.videoGeneration	POST	https://api.nunchux.com/v1/minimax/v2/video_generation	https://docs.nunchux.ai/partner-models/minimax
+nunchux	v1.videos.generations	POST	https://api.nunchux.com/v1/videos/generations	https://docs.nunchux.ai/nunchux-optimized/minimax-h3-fast
 nunchux	v2.openai.images.generations	POST	https://api.nunchux.com/v2/openai/images/generations	https://docs.nunchux.ai/partner-models/gpt-image
 nunchux	v2.openai.images.edits	POST	https://api.nunchux.com/v2/openai/images/edits	https://docs.nunchux.ai/partner-models/gpt-image
 fal	kling.v4.flash.imageToVideo	POST	https://fal.run/kling/v4/flash/image-to-video	https://fal.ai/models/kling/v4/flash/image-to-video/api

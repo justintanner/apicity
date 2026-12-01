@@ -656,3 +656,81 @@ export const NunchuxOpenAiImagesEditsRequestSchema = z
 export type NunchuxOpenAiImagesEditsRequest = z.input<
   typeof NunchuxOpenAiImagesEditsRequestSchema
 >;
+
+export const NunchuxVideosGenerationsRequestSchema = z.strictObject({
+  model: z
+    .enum(["nunchux-minimax-h3-fast-fl2va"])
+    .or(z.string().regex(/^nunchux-minimax-h\d+(?:-[a-z0-9]+)*-fl2va$/)),
+  prompt: z.string().describe("Describe the shot, motion and sound."),
+  tier: z
+    .enum(["radical_speed", "radical_value"])
+    .optional()
+    .describe("Performance tier. Nunchux defaults to radical_speed."),
+  duration: z
+    .number()
+    .min(4)
+    .max(15)
+    .optional()
+    .describe(
+      "Requested seconds, 4 to 15. Nunchux defaults to 5.1667 and bills the requested duration."
+    ),
+  refs: z
+    .array(
+      z.object({
+        role: z.enum(["first_frame", "last_frame"]),
+        url: z
+          .url({ protocol: /^https$/ })
+          .describe(
+            "Public HTTPS image, up to 30 MB, 256–5760 pixels per side, aspect ratio 0.4–2.5."
+          ),
+      })
+    )
+    .max(2)
+    .refine(
+      (items) => new Set(items.map((item) => item.role)).size === items.length,
+      "Send at most one first frame and one last frame."
+    )
+    .optional(),
+  extra: z
+    .object({
+      short_edge: z
+        .union([z.literal(480), z.literal(768)])
+        .optional()
+        .describe("Short edge in pixels. Nunchux defaults to 768."),
+      aspect_ratio: z
+        .enum(["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"])
+        .optional()
+        .describe("Nunchux defaults to 16:9."),
+    })
+    .optional(),
+  prompt_expansion: z
+    .enum(["off", "fast", "standard", "balanced", "quality"])
+    .optional()
+    .describe("Prompt rewrite mode. Nunchux defaults to off."),
+  seed: z
+    .number()
+    .int()
+    .optional()
+    .describe(
+      "Nunchux selects a seed when omitted and returns it in the response."
+    ),
+  content_moderation: z
+    .boolean()
+    .optional()
+    .describe(
+      "Nunchux defaults to true. The provider enforces the account's moderation permissions."
+    ),
+  n: z
+    .literal(1)
+    .optional()
+    .describe("Output clip count. Nunchux supports one and defaults to one."),
+  response_format: z
+    .enum(["b64_json", "url"])
+    .optional()
+    .describe(
+      "Nunchux defaults to b64_json. A URL is retained for seven days."
+    ),
+});
+export type NunchuxVideosGenerationsRequest = z.input<
+  typeof NunchuxVideosGenerationsRequestSchema
+>;

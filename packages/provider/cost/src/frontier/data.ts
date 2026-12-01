@@ -1117,6 +1117,12 @@ export const FRONTIER = {
             dotPath: "v1.minimax.v2.videoGeneration",
             modelId: "MiniMax-H3",
           },
+          {
+            provider: "nunchux",
+            dotPath: "v1.videos.generations",
+            modelId: "nunchux-minimax-h3-fast-fl2va",
+            note: "Nunchux serves MiniMax H3 Fast on its own engine at 480 or 768 pixels.",
+          },
         ],
       },
       {

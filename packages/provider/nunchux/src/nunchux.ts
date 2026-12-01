@@ -11,6 +11,7 @@ import type {
   NunchuxGoogleInteractionsResponse,
   NunchuxMinimaxTaskResponse,
   NunchuxMinimaxVideoGenerationResponse,
+  NunchuxVideosGenerationsResponse,
   NunchuxOpenAiImagesGenerationsResponse,
 } from "./types";
 
@@ -24,7 +25,9 @@ import {
   NunchuxGoogleInteractionsRequestSchema,
   type NunchuxGoogleInteractionsRequest,
   NunchuxMinimaxVideoGenerationRequestSchema,
+  NunchuxVideosGenerationsRequestSchema,
   type NunchuxMinimaxVideoGenerationRequest,
+  type NunchuxVideosGenerationsRequest,
   NunchuxOpenAiImagesEditsRequestSchema,
   type NunchuxOpenAiImagesEditsRequest,
   NunchuxOpenAiImagesGenerationsRequestSchema,
@@ -52,7 +55,8 @@ export function createNunchux(options: NunchuxOptions = {}): NunchuxProvider {
     method: "GET" | "POST",
     path: string,
     body?: unknown,
-    signal?: AbortSignal
+    signal?: AbortSignal,
+    requestTimeout = timeout
   ): Promise<T> {
     const key = options.apiKey ?? process.env.NUNCHUX_API_KEY;
     if (!key)
@@ -64,7 +68,7 @@ export function createNunchux(options: NunchuxOptions = {}): NunchuxProvider {
     const relayAbort = () => controller.abort();
     if (signal?.aborted) controller.abort();
     else signal?.addEventListener("abort", relayAbort, { once: true });
-    const timer = setTimeout(() => controller.abort(), timeout);
+    const timer = setTimeout(() => controller.abort(), requestTimeout);
     try {
       const response = await doFetch(`${baseURL}${path}`, {
         method,
@@ -242,6 +246,25 @@ export function createNunchux(options: NunchuxOptions = {}): NunchuxProvider {
             { schema: NunchuxMinimaxVideoGenerationRequestSchema }
           ),
         },
+      },
+      videos: {
+        // POST https://api.nunchux.com/v1/videos/generations
+        // Docs: https://docs.nunchux.ai/nunchux-optimized/minimax-h3-fast
+        generations: Object.assign(
+          async (
+            body: NunchuxVideosGenerationsRequest,
+            signal?: AbortSignal
+          ) => {
+            return request<NunchuxVideosGenerationsResponse>(
+              "POST",
+              "/v1/videos/generations",
+              body,
+              signal,
+              options.timeout ?? 120_000
+            );
+          },
+          { schema: NunchuxVideosGenerationsRequestSchema }
+        ),
       },
     },
     v2: {

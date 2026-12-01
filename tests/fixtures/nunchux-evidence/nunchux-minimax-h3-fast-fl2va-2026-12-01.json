@@ -1,0 +1,45 @@
+{
+  "asOf": "2026-12-01",
+  "priceSource": "https://api.nunchux.com/pricing",
+  "creditValueUsd": 1,
+  "model": "nunchux-minimax-h3-fast-fl2va",
+  "pricing": {
+    "category": "text-to-video",
+    "tiers": {
+      "radical_speed": {
+        "display_name": "Radical Speed",
+        "enabled": true,
+        "unit": "second",
+        "basis": "per_second_refs",
+        "credits_per_second_by_short_edge": {
+          "480": 0.022,
+          "768": 0.03
+        },
+        "credits_per_extra_image_by_short_edge": {
+          "480": 0.011,
+          "768": 0.015
+        },
+        "free_reference_images": 5,
+        "min_reference_clip_seconds": 2.0,
+        "max_reference_video_seconds": 15.0
+      },
+      "radical_value": {
+        "display_name": "Radical Value",
+        "enabled": true,
+        "unit": "second",
+        "basis": "per_second_refs",
+        "credits_per_second_by_short_edge": {
+          "480": 0.018,
+          "768": 0.024
+        },
+        "credits_per_extra_image_by_short_edge": {
+          "480": 0.009,
+          "768": 0.012
+        },
+        "free_reference_images": 5,
+        "min_reference_clip_seconds": 2.0,
+        "max_reference_video_seconds": 15.0
+      }
+    }
+  }
+}

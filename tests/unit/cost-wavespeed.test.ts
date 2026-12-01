@@ -3534,3 +3534,31 @@ it.each([
     ).toBeCloseTo(usd, 9);
   }
 );
+
+describe("WaveSpeed Wan 3.0 Prime image-to-video pricing", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/alibaba-wan-3.0-prime-image-to-video-2026-12-01.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    quotes: { inputs: Record<string, unknown>; price: number }[];
+  };
+  it.each(evidence.quotes)(
+    "matches the list quote of $price USD",
+    ({ inputs, price }) => {
+      const result = estimate(evidence.model, inputs);
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+    }
+  );
+
+  it.each([
+    [1, 0.3],
+    [2.5, 0.45],
+    [31, 4.5],
+  ])("rounds and clamps %s seconds at 720p", (duration, usd) => {
+    expect(estimate(evidence.model, { duration }).usd).toBeCloseTo(usd, 9);
+  });
+});

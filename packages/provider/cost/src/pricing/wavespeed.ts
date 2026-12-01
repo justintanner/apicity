@@ -458,6 +458,19 @@ export const wavespeed: Record<string, ModelPricing> = {
       asOf: "2026-11-30",
     },
   },
+  "alibaba/wan-3.0-prime/image-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: clampedSeconds(5, 2, 30),
+    select: [
+      { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
+    ],
+    rates: { "480p": 0.075, "720p": 0.15, "1080p": 0.3 },
+    source: {
+      ...source("alibaba/wan-3.0-prime/image-to-video"),
+      asOf: "2026-12-01",
+    },
+  },
   // base_price 240000 micros, discount_rate 90 on 2026-11-02. Formula:
   //   {"total_price": base_price * (resolution = "4k" ? 5 :
   //   (resolution = "1080p" ? 2.5 : (resolution = "720p" ? 1 : 0.5))) *

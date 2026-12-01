@@ -1,0 +1,283 @@
+{
+  "asOf": "2026-12-01",
+  "model": "kwaivgi/kling-v4.0/video-edit",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/kwaivgi/kling-v4.0/video-edit",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "aspect_ratio": {
+        "description": "Aspect ratio of the output video. Follows the input video if not specified.",
+        "enum": ["16:9", "9:16", "1:1", "21:9"],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "audios": {
+        "description": "Reference audios (up to 3), 5-30 seconds each. They guide the voice and sound of the video.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 3,
+        "type": "array",
+        "x-accept": "audio/*",
+        "x-ui-component": "uploaders"
+      },
+      "duration": {
+        "description": "Output duration in seconds (3-30). Follows the input video's length if not specified.",
+        "enum": [
+          3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+          22, 23, 24, 25, 26, 27, 28, 29, 30
+        ],
+        "type": "integer",
+        "x-ui-component": "select"
+      },
+      "images": {
+        "description": "Optional reference images (up to 10) for a subject, object or style to bring into the edit.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 10,
+        "type": "array",
+        "x-accept": "image/*",
+        "x-ui-component": "uploaders"
+      },
+      "keep_original_sound": {
+        "default": false,
+        "description": "Keep the input video's own sound instead of generating new synchronized audio.",
+        "type": "boolean"
+      },
+      "prompt": {
+        "description": "Describe the edit you want applied to the video - change a subject, the setting, the weather or the style. Refer to the video as @Video1, to reference images as @Image1, @Image2, ... and to reference audios as @Audio1, @Audio2, ... in array order.",
+        "type": "string"
+      },
+      "resolution": {
+        "default": "720p",
+        "description": "Output resolution: 720p, 1080p or 4k (native 3840x2160).",
+        "enum": ["720p", "1080p", "4k"],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "video": {
+        "description": "URL of the video to edit. The edit keeps its scene, subject and motion; 3-30 seconds, longer videos are trimmed to 30 seconds.",
+        "type": "string",
+        "x-accept": "video/*",
+        "x-ui-component": "uploader"
+      }
+    },
+    "required": ["prompt", "video"],
+    "type": "object",
+    "x-order-properties": [
+      "prompt",
+      "video",
+      "images",
+      "audios",
+      "keep_original_sound",
+      "resolution",
+      "duration",
+      "aspect_ratio"
+    ]
+  },
+  "base_price": 0.188,
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "quotes": [
+    {
+      "inputs": {
+        "prompt": "Turn the cat scene into a pencil sketch, preserving the motion.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "duration": 3,
+        "resolution": "720p"
+      },
+      "model_id": "kwaivgi/kling-v4.0/video-edit",
+      "price": 0.564,
+      "discounted_price": 0.5076,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "Turn the cat scene into a pencil sketch, preserving the motion.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+      },
+      "model_id": "kwaivgi/kling-v4.0/video-edit",
+      "price": 0.564,
+      "discounted_price": 0.5076,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "Turn the cat scene into a pencil sketch, preserving the motion.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "720p"
+      },
+      "model_id": "kwaivgi/kling-v4.0/video-edit",
+      "price": 0.564,
+      "discounted_price": 0.5076,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "Turn the cat scene into a pencil sketch, preserving the motion.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "720p",
+        "duration": 5
+      },
+      "model_id": "kwaivgi/kling-v4.0/video-edit",
+      "price": 0.94,
+      "discounted_price": 0.846,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "Turn the cat scene into a pencil sketch, preserving the motion.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4",
+        "resolution": "720p",
+        "duration": 3
+      },
+      "model_id": "kwaivgi/kling-v4.0/video-edit",
+      "price": 0.658,
+      "discounted_price": 0.5922,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "Turn the cat scene into a pencil sketch, preserving the motion.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+        "resolution": "720p"
+      },
+      "model_id": "kwaivgi/kling-v4.0/video-edit",
+      "price": 1.692,
+      "discounted_price": 1.5228,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "Turn the cat scene into a pencil sketch, preserving the motion.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "1080p"
+      },
+      "model_id": "kwaivgi/kling-v4.0/video-edit",
+      "price": 0.846,
+      "discounted_price": 0.7614,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "Turn the cat scene into a pencil sketch, preserving the motion.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "1080p",
+        "duration": 5
+      },
+      "model_id": "kwaivgi/kling-v4.0/video-edit",
+      "price": 1.41,
+      "discounted_price": 1.269,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "Turn the cat scene into a pencil sketch, preserving the motion.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4",
+        "resolution": "1080p",
+        "duration": 3
+      },
+      "model_id": "kwaivgi/kling-v4.0/video-edit",
+      "price": 0.987,
+      "discounted_price": 0.8883,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "Turn the cat scene into a pencil sketch, preserving the motion.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+        "resolution": "1080p"
+      },
+      "model_id": "kwaivgi/kling-v4.0/video-edit",
+      "price": 2.538,
+      "discounted_price": 2.2842,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "Turn the cat scene into a pencil sketch, preserving the motion.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "4k"
+      },
+      "model_id": "kwaivgi/kling-v4.0/video-edit",
+      "price": 1.974,
+      "discounted_price": 1.7766,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "Turn the cat scene into a pencil sketch, preserving the motion.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "4k",
+        "duration": 5
+      },
+      "model_id": "kwaivgi/kling-v4.0/video-edit",
+      "price": 3.29,
+      "discounted_price": 2.961,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "Turn the cat scene into a pencil sketch, preserving the motion.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4",
+        "resolution": "4k",
+        "duration": 3
+      },
+      "model_id": "kwaivgi/kling-v4.0/video-edit",
+      "price": 2.303,
+      "discounted_price": 2.0727,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "Turn the cat scene into a pencil sketch, preserving the motion.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+        "resolution": "4k"
+      },
+      "model_id": "kwaivgi/kling-v4.0/video-edit",
+      "price": 5.922,
+      "discounted_price": 5.3298,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "Turn the cat scene into a pencil sketch, preserving the motion.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "duration": 3,
+        "resolution": "720p",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "audios": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3"
+        ],
+        "aspect_ratio": "21:9",
+        "keep_original_sound": true
+      },
+      "model_id": "kwaivgi/kling-v4.0/video-edit",
+      "price": 0.564,
+      "discounted_price": 0.5076,
+      "discount_rate": 90,
+      "currency": "USD"
+    }
+  ],
+  "inputVideoSecondsByUrl": {
+    "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4": 3,
+    "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4": 4,
+    "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4": 8.041667
+  }
+}

@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.alibaba.wan3p0Prime.videoEdit` for 2–15 second edits at 480p, 720p or 1080p. (ac-9zbji5).
+
 - Add `api.v3.alibaba.wan3p0Prime.imageToVideoSpicy` with an optional prompt, 2–30 seconds of output and 480p, 720p or 1080p resolution. (ac-8tkixx).
 
 - Add `api.v3.alibaba.wan3p0Prime.referenceToVideo` with up to ten images, five videos and five audio clips. (ac-aue6sb).

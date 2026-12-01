@@ -116,6 +116,14 @@ const referenceVideosWarn =
         ]
       : [];
 
+const wan3p0EditUnits: PerUnitPricing["units"] = (p, hints) => {
+  const input = hintInputSeconds(hints);
+  if (input === undefined) return undefined;
+  const source = Math.min(15, Math.max(1, Math.ceil(input)));
+  const output = requestedSeconds(Math.max(2, source))(p);
+  return output === undefined ? undefined : source + Math.min(output, 15);
+};
+
 const wan3p0PrimeVideoPricing = {
   kind: "perUnit",
   unit: "seconds",
@@ -577,13 +585,7 @@ export const wavespeed: Record<string, ModelPricing> = {
   "alibaba/wan-3.0/video-edit": {
     kind: "perUnit",
     unit: "seconds",
-    units: (p, hints) => {
-      const input = hintInputSeconds(hints);
-      if (input === undefined) return undefined;
-      const source = Math.min(Math.ceil(Math.min(Math.max(input, 1), 15)), 15);
-      const output = requestedSeconds(Math.max(2, source))(p);
-      return output === undefined ? undefined : source + Math.min(output, 15);
-    },
+    units: wan3p0EditUnits,
     select: [
       { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
     ],
@@ -592,6 +594,15 @@ export const wavespeed: Record<string, ModelPricing> = {
     source: {
       ...source("alibaba/wan-3.0/video-edit"),
       asOf: "2026-11-30",
+    },
+  },
+  "alibaba/wan-3.0-prime/video-edit": {
+    ...wan3p0PrimeVideoPricing,
+    units: wan3p0EditUnits,
+    warn: editedVideoWarn("alibaba/wan-3.0-prime/video-edit"),
+    source: {
+      ...source("alibaba/wan-3.0-prime/video-edit"),
+      asOf: "2026-12-01",
     },
   },
   // base_price 300000 micros, discount_rate 95 on 2026-11-02. Formula:

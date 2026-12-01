@@ -49,6 +49,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- WaveSpeed now edits video with Wan 3.0 Prime. An edit accepts image and audio references and can preserve the source soundtrack. (ac-9zbji5).
+
 - WaveSpeed now supports Wan 3.0 Prime Spicy image-to-video. A first-frame image alone can generate a clip, and a prompt or last frame can guide the motion. (ac-8tkixx).
 
 - WaveSpeed now generates Wan 3.0 Prime video from image, video or audio references. The route appears in the reference-to-video frontier. (ac-aue6sb).

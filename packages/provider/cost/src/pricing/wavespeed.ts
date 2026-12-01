@@ -475,6 +475,25 @@ export const wavespeed: Record<string, ModelPricing> = {
       asOf: "2026-12-01",
     },
   },
+  "alibaba/wan-3.0-prime/reference-to-video": {
+    ...wan3p0PrimeVideoPricing,
+    units: (p, hints) => {
+      const output = wan3p0PrimeVideoPricing.units(p);
+      const videos = p.reference_videos;
+      if (output === undefined || !Array.isArray(videos) || !videos.length)
+        return output;
+      const input = hintInputSeconds(hints);
+      if (input === undefined) return undefined;
+      const reference = Math.min(15, Math.ceil(Math.max(videos.length, input)));
+      const total = reference + output;
+      return total <= 30 ? total : undefined;
+    },
+    warn: referenceVideosWarn("alibaba/wan-3.0-prime/reference-to-video"),
+    source: {
+      ...source("alibaba/wan-3.0-prime/reference-to-video"),
+      asOf: "2026-12-01",
+    },
+  },
   "alibaba/wan-3.0-prime/text-to-video": {
     ...wan3p0PrimeVideoPricing,
     source: {

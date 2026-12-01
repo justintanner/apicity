@@ -8,6 +8,7 @@ import type {
   WaveSpeedAlibabaWan3p0ImageToVideoRequest,
   WaveSpeedAlibabaWan3p0PrimeImageToVideoRequest,
   WaveSpeedAlibabaWan3p0ReferenceToVideoRequest,
+  WaveSpeedAlibabaWan3p0PrimeReferenceToVideoRequest,
   WaveSpeedAlibabaWan3p0TextToVideoRequest,
   WaveSpeedAlibabaWan3p0PrimeTextToVideoRequest,
   WaveSpeedAlibabaWan3p0VideoEditRequest,
@@ -87,6 +88,7 @@ import {
   WaveSpeedAlibabaWan3p0ImageToVideoRequestSchema,
   WaveSpeedAlibabaWan3p0PrimeImageToVideoRequestSchema,
   WaveSpeedAlibabaWan3p0ReferenceToVideoRequestSchema,
+  WaveSpeedAlibabaWan3p0PrimeReferenceToVideoRequestSchema,
   WaveSpeedAlibabaWan3p0TextToVideoRequestSchema,
   WaveSpeedAlibabaWan3p0PrimeTextToVideoRequestSchema,
   WaveSpeedAlibabaWan3p0VideoEditRequestSchema,
@@ -329,6 +331,26 @@ export function createWaveSpeed(
             ),
           },
           wan3p0Prime: {
+            // sig-ok: version dots become "p" (fal dot rule)
+            // POST https://api.wavespeed.ai/api/v3/alibaba/wan-3.0-prime/reference-to-video
+            // Docs: https://wavespeed.ai/models/alibaba/wan-3.0-prime/reference-to-video
+            referenceToVideo: Object.assign(
+              async (
+                body: WaveSpeedAlibabaWan3p0PrimeReferenceToVideoRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/alibaba/wan-3.0-prime/reference-to-video",
+                  body,
+                  signal
+                );
+              },
+              {
+                schema:
+                  WaveSpeedAlibabaWan3p0PrimeReferenceToVideoRequestSchema,
+              }
+            ),
             // sig-ok: version dots become "p" (fal dot rule)
             // POST https://api.wavespeed.ai/api/v3/alibaba/wan-3.0-prime/text-to-video
             // Docs: https://wavespeed.ai/models/alibaba/wan-3.0-prime/text-to-video

@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.alibaba.wan3p0Prime.referenceToVideo` with up to ten images, five videos and five audio clips. (ac-aue6sb).
+
 - Add `api.v3.alibaba.wan3p0Prime.textToVideo` with optional audio, prompt expansion, seed and five aspect ratios. (ac-ee0yc3).
 
 - Add `api.v3.alibaba.wan3p0Prime.imageToVideo` with controls for last frame, aspect ratio, duration, audio, prompt expansion and seed. (ac-06aw7u).

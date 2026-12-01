@@ -303,6 +303,19 @@ describe("apicity frontier", () => {
     });
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
+        rank: 1,
+        model: "Wan 3.0",
+        provider: "wavespeed",
+        dotPath: "api.v3.alibaba.wan3p0Prime.referenceToVideo",
+        price: expect.objectContaining({
+          unit: "seconds",
+          min: 0.075,
+          max: 0.3,
+        }),
+      })
+    );
+    expect(envelope.data).toContainEqual(
+      expect.objectContaining({
         rank: 3,
         model: "MAGI-2",
         provider: "wavespeed",

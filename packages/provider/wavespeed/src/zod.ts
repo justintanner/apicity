@@ -847,6 +847,33 @@ export const WaveSpeedAlibabaWan3p0ReferenceToVideoRequestSchema = z.object({
     .describe("Random seed; -1 picks a random one."),
 });
 
+export const WaveSpeedAlibabaWan3p0PrimeReferenceToVideoRequestSchema =
+  WaveSpeedAlibabaWan3p0ReferenceToVideoRequestSchema.extend({
+    reference_videos:
+      WaveSpeedAlibabaWan3p0ReferenceToVideoRequestSchema.shape.reference_videos.describe(
+        "Up to five MP4 or MOV URLs over HTTP, HTTPS or temporary OSS. Each clip must be 1–15 seconds, 240–4096 pixels per side, at most 8:1 and at most 100 MB. Combined video length is limited to 15 seconds."
+      ),
+    seed: WaveSpeedAlibabaWan3p0PrimeImageToVideoRequestSchema.shape.seed,
+  })
+    .refine(
+      ({ reference_images, reference_videos, reference_audios }) =>
+        Boolean(
+          reference_images?.length ||
+          reference_videos?.length ||
+          reference_audios?.length
+        ),
+      { message: "Supply at least one reference image, video or audio clip." }
+    )
+    .refine(
+      ({ reference_videos, duration }) =>
+        (reference_videos?.length ?? 0) + (duration ?? 5) <= 30,
+      {
+        path: ["duration"],
+        message:
+          "Reference video length plus output duration must fit within 30 seconds. Each video needs at least one second.",
+      }
+    );
+
 // bytedance/seedance-2.5/video-edit, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02; output_format added 2026-11-30).
 export const WaveSpeedBytedanceSeedance2p5VideoEditRequestSchema = z.object({

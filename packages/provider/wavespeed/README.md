@@ -31,7 +31,7 @@ const wavespeed = createWaveSpeed({ apiKey: process.env.WAVESPEED_API_KEY! });
 
 ## API Reference
 
-75 endpoints across 16 groups. Each method mirrors an upstream URL path.
+76 endpoints across 16 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -182,6 +182,23 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await wavespeed.api.v3.alibaba.wan3p0Prime.imageToVideo({ /* ... */ });
+```
+
+Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>wavespeed.api.v3.alibaba.wan3p0Prime.referenceToVideo</code></b></summary>
+
+<code>POST https://api.wavespeed.ai/api/v3/alibaba/wan-3.0-prime/reference-to-video</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://wavespeed.ai/models/alibaba/wan-3.0-prime/reference-to-video)
+
+```typescript
+const res = await wavespeed.api.v3.alibaba.wan3p0Prime.referenceToVideo({ /* ... */ });
 ```
 
 Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)

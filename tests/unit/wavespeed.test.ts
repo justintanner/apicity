@@ -4962,3 +4962,103 @@ describe("WaveSpeed Wan 3.0 Prime text-to-video", () => {
     }
   });
 });
+
+describe("WaveSpeed Wan 3.0 Prime reference-to-video", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.alibaba.wan3p0Prime
+    .referenceToVideo.schema;
+  const catalog = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/alibaba-wan-3.0-prime-reference-to-video-2026-12-01.json",
+      "utf8"
+    )
+  ).request_schema as {
+    required: string[];
+    properties: {
+      aspect_ratio: { enum: string[]; default: string };
+      resolution: { enum: string[]; default: string };
+      duration: { minimum: number; maximum: number; default: number };
+      enable_prompt_expansion: { default: boolean };
+      generate_audio: { default: boolean };
+      reference_images: { maxItems: number };
+      reference_videos: { maxItems: number };
+      reference_audios: { maxItems: number };
+    };
+  };
+  const input = { prompt: "Follow the reference." };
+
+  it("reflects the live controls and requires at least one reference", () => {
+    expect(Object.keys(schema.shape).sort()).toEqual(
+      Object.keys(catalog.properties).sort()
+    );
+    expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
+    expect(schema.safeParse(input).success).toBe(false);
+    expect(
+      schema.safeParse({
+        ...input,
+        reference_images: [],
+        reference_videos: [],
+        reference_audios: [],
+      }).success
+    ).toBe(false);
+    for (const key of ["resolution", "aspect_ratio"] as const) {
+      expect(schema.shape[key].unwrap().options).toEqual(
+        catalog.properties[key].enum
+      );
+    }
+    for (const key of [
+      "aspect_ratio",
+      "duration",
+      "resolution",
+      "enable_prompt_expansion",
+      "generate_audio",
+    ] as const) {
+      expect(schema.shape[key].description?.replaceAll("`", "")).toContain(
+        `WaveSpeed default: ${catalog.properties[key].default}`
+      );
+    }
+  });
+
+  it.each([
+    "reference_images",
+    "reference_videos",
+    "reference_audios",
+  ] as const)("bounds %s by the published count", (key) => {
+    const media = Array.from(
+      { length: catalog.properties[key].maxItems },
+      () => "ref"
+    );
+    expect(schema.safeParse({ ...input, [key]: media }).success).toBe(true);
+    expect(
+      schema.safeParse({ ...input, [key]: [...media, "extra"] }).success
+    ).toBe(false);
+  });
+
+  it("allows a thirty-second image-guided output and reserves time for each input video", () => {
+    const { minimum, maximum } = catalog.properties.duration;
+    const image = { ...input, reference_images: ["ref.jpg"] };
+    expect(
+      schema.safeParse({ ...image, duration: minimum, seed: -1 }).success
+    ).toBe(true);
+    expect(
+      schema.safeParse({ ...image, duration: maximum, seed: 2147483647 })
+        .success
+    ).toBe(true);
+    expect(schema.safeParse({ ...image, duration: maximum + 1 }).success).toBe(
+      false
+    );
+    expect(
+      schema.safeParse({
+        ...input,
+        reference_videos: ["ref.mp4"],
+        duration: 30,
+      }).success
+    ).toBe(false);
+    expect(
+      schema.safeParse({
+        ...input,
+        reference_videos: ["ref.mp4"],
+        duration: 29,
+      }).success
+    ).toBe(true);
+  });
+});

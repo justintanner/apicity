@@ -9,6 +9,7 @@ import type {
   NunchuxCreditsResponse,
   NunchuxProvider,
   NunchuxGoogleInteractionsResponse,
+  NunchuxKlingTasksResponse,
   NunchuxMinimaxTaskResponse,
   NunchuxMinimaxVideoGenerationResponse,
   NunchuxVideosGenerationsResponse,
@@ -212,6 +213,19 @@ export function createNunchux(options: NunchuxOptions = {}): NunchuxProvider {
             },
             { schema: NunchuxGoogleInteractionsRequestSchema }
           ),
+        },
+      },
+      klingai: {
+        // GET https://api.nunchux.com/v1/klingai/tasks?task_ids={task_ids}
+        // Docs: https://docs.nunchux.ai/partner-models/kling
+        tasks: async (taskIds: string, signal?: AbortSignal) => {
+          const task_ids = taskIds;
+          return request<NunchuxKlingTasksResponse>(
+            "GET",
+            `/v1/klingai/tasks?task_ids=${encodeURIComponent(task_ids)}`,
+            undefined,
+            signal
+          );
         },
       },
       minimax: {

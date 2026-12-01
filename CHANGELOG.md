@@ -51,6 +51,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add `nunchux.v1.klingai.tasks(taskIds)` for `GET /v1/klingai/tasks`. Looking up up to 20 comma-separated Kling 4.0 task IDs costs $0. (ac-fuysza).
+
 - Nunchux MiniMax H3 Fast reference-to-video accepts images, clips and audio on `v1.videos.generations`. Cost estimates include reference clip seconds and each image after the fifth. (ac-nj9ztv).
 
 - Verify Nunchux MiniMax H3 Fast text-to-video and include the synchronous endpoint on the text-to-video frontier. (ac-lewdes).

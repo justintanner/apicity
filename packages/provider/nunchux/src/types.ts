@@ -239,6 +239,7 @@ export interface NunchuxV1Namespace {
   /** Free account balance read; counts toward the requests-per-minute cap. */
   credits(signal?: AbortSignal): Promise<NunchuxCreditsResponse>;
   google: NunchuxGoogleNamespace;
+  klingai: NunchuxKlingaiNamespace;
   minimax: NunchuxMinimaxNamespace;
   videos: NunchuxVideosNamespace;
 }
@@ -280,6 +281,38 @@ export interface NunchuxGoogleV1betaNamespace {
 }
 export interface NunchuxGoogleNamespace {
   v1beta: NunchuxGoogleV1betaNamespace;
+}
+
+export interface NunchuxKlingTask {
+  id: string;
+  /** Reported values include submitted, processing, succeeded and failed. */
+  status: string;
+  /** Failure detail, when available. */
+  message?: string;
+  /** Creation time in Unix milliseconds. */
+  create_time?: number;
+  /** Last update in Unix milliseconds. */
+  update_time?: number;
+  /** The caller's external_task_id from the submission. */
+  external_id?: string;
+  /** Completed clips have expiring URLs and durations in seconds. */
+  outputs?: { type: string; id?: string; url: string; duration: string }[];
+}
+
+export interface NunchuxKlingTasksResponse {
+  code: number;
+  message: string;
+  request_id?: string;
+  /** Tasks in request order, with duplicate IDs removed. */
+  data: NunchuxKlingTask[];
+}
+
+export interface NunchuxKlingaiNamespace {
+  /** Free status lookup for up to 20 comma-separated Kling 4.0 task IDs. */
+  tasks(
+    taskIds: string,
+    signal?: AbortSignal
+  ): Promise<NunchuxKlingTasksResponse>;
 }
 
 export interface NunchuxMinimaxTaskResponse {

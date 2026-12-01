@@ -592,6 +592,7 @@ export const nunchux: Record<string, ModelPricing> = {
       "1080p|video": 0.1413,
     },
   },
+  "klingai/text-to-video/kling-4.0": kling4VideoPricing,
   "nunchux-minimax-h3-fast-fl2va": h3FastPricing,
   "nunchux-minimax-h3-fast-ref2va": {
     ...h3FastPricing,

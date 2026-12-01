@@ -26,8 +26,10 @@ import {
   type NunchuxBytedanceV2GenerationTasksRequest,
   NunchuxKling4ImageToVideoRequestSchema,
   NunchuxKling4OmniVideoRequestSchema,
+  NunchuxKling4TextToVideoRequestSchema,
   type NunchuxKling4ImageToVideoRequest,
   type NunchuxKling4OmniVideoRequest,
+  type NunchuxKling4TextToVideoRequest,
   NunchuxGoogleInteractionsRequestSchema,
   type NunchuxGoogleInteractionsRequest,
   NunchuxMinimaxVideoGenerationRequestSchema,
@@ -262,6 +264,23 @@ export function createNunchux(options: NunchuxOptions = {}): NunchuxProvider {
             undefined,
             signal
           );
+        },
+        textToVideo: {
+          // POST https://api.nunchux.com/v1/klingai/text-to-video/kling-4.0
+          // Docs: https://docs.nunchux.ai/partner-models/kling
+          kling4p0: Object.assign(
+            async (
+              body: NunchuxKling4TextToVideoRequest,
+              signal?: AbortSignal
+            ) =>
+              request<NunchuxKlingTaskCreateResponse>(
+                "POST",
+                "/v1/klingai/text-to-video/kling-4.0",
+                body,
+                signal
+              ),
+            { schema: NunchuxKling4TextToVideoRequestSchema }
+          ),
         },
       },
       minimax: {

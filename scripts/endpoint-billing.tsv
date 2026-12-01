@@ -1050,6 +1050,7 @@ nunchux	v1.bytedance.contents.generations.tasks	POST	metered	tokens		https://nun
 nunchux	v1.google.v1beta.interactions	POST	metered	images		https://nunchux.ai/pricing	2026-11-18
 nunchux	v1.klingai.imageToVideo.kling4p0	POST	metered	seconds	Kling 4.0 image-to-video bills requested output seconds at the selected resolution. Audio is included.	https://api.nunchux.com/pricing	2026-12-01
 nunchux	v1.klingai.omniVideo.kling4p0	POST	metered	seconds	Kling 4.0 Omni bills output seconds by resolution and video input. An edit with no duration follows the base video. Nunchux settles any credit reservation after the job.	https://api.nunchux.com/pricing	2026-12-01
+nunchux	v1.klingai.textToVideo.kling4p0	POST	metered	seconds	Kling 4.0 text-to-video bills requested output seconds at the selected resolution. Audio is included.	https://api.nunchux.com/pricing	2026-12-01
 nunchux	v1.minimax.v2.videoGeneration	POST	metered	seconds		https://nunchux.ai/pricing	2026-11-18
 nunchux	v1.videos.generations	POST	metered	seconds	Bills requested video seconds at the performance tier and short edge. Reference clip seconds use the output rate. Frame images, reference audio and five reference images are included. Each additional reference image has a tier- and size-specific charge.	https://docs.nunchux.ai/nunchux-optimized/minimax-h3-fast	2026-12-01
 nunchux	v2.bytedance.contents.generations.tasks	POST	metered	tokens		https://api.nunchux.com/pricing	2026-12-01

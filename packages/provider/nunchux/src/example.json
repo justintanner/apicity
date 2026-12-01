@@ -102,6 +102,18 @@
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST v1.klingai.textToVideo.kling4p0": {
+    "source": "nunchux/kling-4-text-to-video",
+    "payload": {
+      "prompt": "A paper boat floats across a still pond, with birdsong in the distance.",
+      "settings": {
+        "resolution": "720p",
+        "duration": 3
+      }
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST v1.minimax.v2.videoGeneration": {
     "source": "nunchux/minimax-h3-text-to-video",
     "payload": {

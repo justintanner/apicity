@@ -7,8 +7,10 @@ import type {
   NunchuxBytedanceV2GenerationTasksRequestSchema,
   NunchuxKling4ImageToVideoRequest,
   NunchuxKling4OmniVideoRequest,
+  NunchuxKling4TextToVideoRequest,
   NunchuxKling4ImageToVideoRequestSchema,
   NunchuxKling4OmniVideoRequestSchema,
+  NunchuxKling4TextToVideoRequestSchema,
   NunchuxGoogleInteractionsRequest,
   NunchuxGoogleInteractionsRequestSchema,
   NunchuxMinimaxVideoGenerationRequest,
@@ -338,6 +340,16 @@ export interface NunchuxKlingaiOmniVideoNamespace {
   };
 }
 
+export interface NunchuxKlingaiTextToVideoNamespace {
+  kling4p0: {
+    (
+      body: NunchuxKling4TextToVideoRequest,
+      signal?: AbortSignal
+    ): Promise<NunchuxKlingTaskCreateResponse>;
+    schema: typeof NunchuxKling4TextToVideoRequestSchema;
+  };
+}
+
 export interface NunchuxKlingaiNamespace {
   imageToVideo: NunchuxKlingaiImageToVideoNamespace;
   omniVideo: NunchuxKlingaiOmniVideoNamespace;
@@ -346,6 +358,7 @@ export interface NunchuxKlingaiNamespace {
     taskIds: string,
     signal?: AbortSignal
   ): Promise<NunchuxKlingTasksResponse>;
+  textToVideo: NunchuxKlingaiTextToVideoNamespace;
 }
 
 export interface NunchuxMinimaxTaskResponse {

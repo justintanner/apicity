@@ -1567,3 +1567,68 @@ describe("Nunchux Kling 4.0 Omni Video", () => {
     ).toBeCloseTo(5 * 0.1413, 9);
   });
 });
+
+describe("Nunchux Kling 4.0 text-to-video", () => {
+  const { pricing } = JSON.parse(
+    readFileSync(
+      "tests/fixtures/nunchux-evidence/kling-4.0-2026-12-01.json",
+      "utf8"
+    )
+  ) as { pricing: { credits: Record<string, { t2v: number }> } };
+  const quote = (payload: Record<string, unknown>) =>
+    estimateEndpoint({
+      provider: "nunchux",
+      method: "POST",
+      dotPath: "v1.klingai.textToVideo.kling4p0",
+      payload,
+    });
+  it("matches the recorded three-second prompt-only charge", () => {
+    const har = JSON.parse(
+      readFileSync(
+        "tests/recordings/nunchux_350094952/kling-4-text-to-video_3826312375/recording.har",
+        "utf8"
+      )
+    ) as { log: { entries: HarEntry[] } };
+    const post = har.log.entries.filter(
+      (entry) => entry.request.method === "POST"
+    );
+    expect(post).toHaveLength(1);
+    const payload = JSON.parse(post[0]!.request.postData!.text!) as Record<
+      string,
+      unknown
+    >;
+    expect(quote(payload).usd).toBeCloseTo(0.471, 9);
+  });
+
+  it("prices the prompt-only request by resolution and output duration", () => {
+    expect(quote({ prompt: "A paper boat." }).usd).toBeCloseTo(
+      10 * pricing.credits["per_sec/pro"]!.t2v,
+      9
+    );
+    for (const [resolution, mode] of [
+      ["720p", "std"],
+      ["1080p", "pro"],
+    ] as const) {
+      expect(pricing.credits[`per_sec/${mode}/audio_on`]!.t2v).toBe(
+        pricing.credits[`per_sec/${mode}`]!.t2v
+      );
+      for (const duration of [3, 30]) {
+        const estimate = quote({
+          prompt: "A paper boat.",
+          settings: { resolution, duration },
+        });
+        expect(estimate.status).toBe("priced");
+        expect(estimate.usd).toBeCloseTo(
+          duration * pricing.credits[`per_sec/${mode}`]!.t2v,
+          9
+        );
+      }
+    }
+    for (const settings of [
+      { duration: 2 },
+      { duration: 31 },
+      { resolution: "4k" },
+    ])
+      expect(quote({ settings }).status).toBe("unavailable");
+  });
+});

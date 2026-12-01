@@ -993,3 +993,19 @@ export const NunchuxKling4OmniVideoRequestSchema = z
 export type NunchuxKling4OmniVideoRequest = z.input<
   typeof NunchuxKling4OmniVideoRequestSchema
 >;
+
+export const NunchuxKling4TextToVideoRequestSchema = z.strictObject({
+  prompt: kling4Prompt,
+  settings: kling4Settings
+    .extend({
+      aspect_ratio: z
+        .enum(kling4AspectRatios)
+        .optional()
+        .describe("Nunchux defaults to 16:9."),
+    })
+    .optional(),
+  options: kling4Options.optional(),
+});
+export type NunchuxKling4TextToVideoRequest = z.input<
+  typeof NunchuxKling4TextToVideoRequestSchema
+>;

@@ -21,6 +21,22 @@ afterEach(() => {
 });
 
 describe("nunchux", () => {
+  it("encodes comma-separated Kling 4.0 task IDs as one query value", async () => {
+    const response = {
+      code: 0,
+      message: "SUCCEED",
+      data: [{ id: "a b", status: "processing" }],
+    };
+    const { fetch, requests } = capture(response);
+    const client = createNunchux({ apiKey: "test-key", fetch });
+    expect(await client.v1.klingai.tasks("a b,c&d")).toEqual(response);
+    expect(requests[0]?.url).toBe(
+      "https://api.nunchux.com/v1/klingai/tasks?task_ids=a%20b%2Cc%26d"
+    );
+    expect(requests[0]?.init.method).toBe("GET");
+    expect(requests[0]?.init.body).toBeUndefined();
+  });
+
   it("validates the H3 Fast frame roles, render controls and output format", () => {
     const { schema } = createNunchux().v1.videos.generations;
     const body = schema.parse(examples["POST v1.videos.generations"]!.payload);

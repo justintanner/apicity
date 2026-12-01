@@ -231,6 +231,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "nunchux",
     {
       kind: "free",
+      reason: "Free Kling 4.0 task status lookup",
+      source: {
+        url: "https://docs.nunchux.ai/partner-models/kling",
+        asOf: "2026-12-01",
+      },
+    },
+    ["GET v1.klingai.tasks"]
+  ),
+  ...rows(
+    "nunchux",
+    {
+      kind: "free",
       reason: "Free MiniMax task status poll; takes no job slot",
       source: {
         url: "https://docs.nunchux.ai/partner-models/minimax",

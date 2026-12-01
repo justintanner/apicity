@@ -15,6 +15,14 @@ export interface EndpointExample {
 }
 
 const EXAMPLES: Record<string, EndpointExample> = {
+  "GET v1.klingai.tasks": {
+    "source": "nunchux/kling-4-image-to-video",
+    "payload": {
+      "task_ids": "recorded-kling-4-image-to-video-task"
+    },
+    "tier": "cheap",
+    "runByDefault": true
+  },
   "POST v1.alibaba.services.aigc.videoGeneration.videoSynthesis": {
     "source": "nunchux/wan-3-0-text-to-video",
     "payload": {
@@ -62,6 +70,27 @@ const EXAMPLES: Record<string, EndpointExample> = {
         "type": "image",
         "image_size": "1K",
         "aspect_ratio": "1:1"
+      }
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
+  "POST v1.klingai.imageToVideo.kling4p0": {
+    "source": "nunchux/kling-4-image-to-video",
+    "payload": {
+      "contents": [
+        {
+          "type": "prompt",
+          "text": "The cat blinks and looks toward the window."
+        },
+        {
+          "type": "first_frame",
+          "url": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        }
+      ],
+      "settings": {
+        "resolution": "720p",
+        "duration": 3
       }
     },
     "tier": "prohibitive",

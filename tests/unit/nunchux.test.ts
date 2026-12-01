@@ -21,6 +21,50 @@ afterEach(() => {
 });
 
 describe("nunchux", () => {
+  it("validates ordered Kling 4.0 keyframes and image-to-video settings", () => {
+    const { schema } = createNunchux().v1.klingai.imageToVideo.kling4p0;
+    const prompt = { type: "prompt", text: "Move from @start to @end." };
+    const frame = (type: string, id?: string) => ({
+      type,
+      id,
+      url: "https://example.com/image.jpg",
+    });
+    const first = frame("first_frame", "start");
+    const last = frame("last_frame", "end");
+    const middle = frame("middle_frame");
+    const body = { contents: [prompt, first] };
+    expect(schema.parse(body)).toEqual(body);
+    expect(
+      schema.safeParse({
+        contents: [prompt, first, ...Array(8).fill(middle), last],
+        settings: { resolution: "1080p", duration: 30 },
+        options: {
+          external_task_id: "local-id",
+          callback_url: "https://example.com/status",
+        },
+      }).success
+    ).toBe(true);
+    for (const invalid of [
+      { contents: [prompt] },
+      { contents: [first, last] },
+      { contents: [prompt, prompt, first] },
+      { contents: [prompt, first, first] },
+      { contents: [prompt, last, middle] },
+      { contents: [prompt, first, frame("last_frame", "start")] },
+      { contents: [prompt, first, ...Array(9).fill(middle), last] },
+      { contents: [prompt, { type: "first_frame", url: "not a URL" }] },
+      { contents: [{ type: "prompt", text: "x".repeat(26_001) }, first] },
+      { settings: { duration: 2 } },
+      { settings: { duration: 31 } },
+      { settings: { duration: 3.5 } },
+      { settings: { resolution: "4k" } },
+      { settings: { aspect_ratio: "16:9" } },
+      { settings: { audio: "on" } },
+      { model: "kling-v3" },
+    ])
+      expect(schema.safeParse({ ...body, ...invalid }).success).toBe(false);
+  });
+
   it("encodes comma-separated Kling 4.0 task IDs as one query value", async () => {
     const response = {
       code: 0,

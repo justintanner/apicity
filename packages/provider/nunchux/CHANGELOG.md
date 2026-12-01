@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add Kling 4.0 image-to-video with up to 10 ordered frames, a motion prompt and optional callback delivery. (ac-luzz7c).
+
 - Support MiniMax H3 Fast reference-to-video on `v1.videos.generations` with up to nine images, three clips and three audio tracks. (ac-nj9ztv).
 
 - Verify MiniMax H3 Fast prompt-only generation with `v1.videos.generations` at the 480-pixel Radical Value tier. (ac-lewdes).

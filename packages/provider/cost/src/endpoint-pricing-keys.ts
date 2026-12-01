@@ -495,6 +495,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "kie POST gemini3Pro.v1.chat.completions": "gemini-3-pro",
   "kie POST gemini4ArgonOpenai.v1.chat.completions": "gemini-4-argon-openai",
   "kie POST gpt52.v1.chat.completions": "gpt-5-2",
+  "nunchux POST v1.klingai.imageToVideo.kling4p0":
+    "klingai/image-to-video/kling-4.0",
   "quo POST v1.messages": "messages",
   "s3 GET buckets.getAbac": "standard-read",
   "s3 GET buckets.getAccelerateConfiguration": "standard-read",

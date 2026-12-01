@@ -1111,6 +1111,11 @@ describe("frontier snapshots", () => {
         dotPath: "api.v3.kwaivgi.klingV4p0Flash.imageToVideo",
         pricingKey: "kwaivgi/kling-v4.0-flash/image-to-video",
       },
+      {
+        provider: "nunchux",
+        dotPath: "v1.klingai.imageToVideo.kling4p0",
+        pricingKey: "klingai/image-to-video/kling-4.0",
+      },
     ]);
   });
 

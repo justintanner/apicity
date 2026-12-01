@@ -65,6 +65,54 @@ describe("nunchux", () => {
       expect(schema.safeParse({ ...body, ...invalid }).success).toBe(false);
   });
 
+  it("validates the Kling 4.0 Omni input limits, IDs and original audio", () => {
+    const { schema } = createNunchux().v1.klingai.omniVideo.kling4p0;
+    const prompt = { type: "prompt", text: "Move the subject." };
+    const image = { type: "refer_image", url: "https://example.com/image.jpg" };
+    const video = {
+      type: "feature_video",
+      url: "https://example.com/clip.mp4",
+    };
+    const base = { ...video, type: "base_video" };
+    const voice = { type: "voice", voice_id: "voice-1" };
+    const element = { type: "element", element_id: "element-1" };
+    const valid = (contents: unknown[], settings?: Record<string, unknown>) =>
+      schema.safeParse({ contents, settings }).success;
+    for (const [item, count] of [
+      [image, 10],
+      [video, 5],
+      [base, 1],
+      [voice, 3],
+      [element, 7],
+    ] as const) {
+      expect(valid([prompt, ...Array(count).fill(item)])).toBe(true);
+      expect(valid([prompt, ...Array(count + 1).fill(item)])).toBe(false);
+    }
+    const fifteen = [...Array(10).fill(image), ...Array(5).fill(video)];
+    expect(valid([prompt, ...fifteen])).toBe(true);
+    expect(valid([prompt, ...fifteen, voice])).toBe(false);
+    for (const type of ["first_frame", "middle_frame", "last_frame"])
+      expect(valid([prompt, { ...image, type }])).toBe(true);
+    expect(
+      valid([prompt, base], { audio: "original", aspect_ratio: "adaptive" })
+    ).toBe(true);
+    expect(
+      valid([prompt, video], { audio: "original", aspect_ratio: "21:9" })
+    ).toBe(true);
+    expect(valid([prompt, video, voice], { audio: "native" })).toBe(true);
+    expect(valid([prompt, image], { audio: "original" })).toBe(false);
+    expect(valid([prompt, base, voice], { audio: "original" })).toBe(false);
+    expect(
+      valid([prompt, { ...image, id: "one" }, { ...base, id: "one" }])
+    ).toBe(false);
+    expect(valid([prompt, prompt, image])).toBe(false);
+    expect(valid([image])).toBe(false);
+    expect(valid([prompt, { type: "element", url: image.url }])).toBe(false);
+    expect(valid([prompt, { type: "voice", element_id: "wrong" }])).toBe(false);
+    expect(valid([prompt, image], { resolution: "4k" })).toBe(false);
+    expect(valid([prompt, image], { duration: 31 })).toBe(false);
+  });
+
   it("encodes comma-separated Kling 4.0 task IDs as one query value", async () => {
     const response = {
       code: 0,

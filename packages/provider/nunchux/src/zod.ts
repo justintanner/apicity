@@ -807,21 +807,27 @@ const kling4Options = z.strictObject({
     .optional()
     .describe("Caller-provided ID returned as external_id by the task lookup."),
 });
+const kling4ImageUrl = z
+  .httpUrl()
+  .describe(
+    "Public JPG, JPEG or PNG of up to 30 MB. Each side must be at least 300 pixels and the aspect ratio between 2:5 and 5:2."
+  );
+const kling4InputId = z
+  .string()
+  .optional()
+  .describe("Unique input name for @id references in the prompt.");
+const kling4PromptItem = z.strictObject({
+  type: z.literal("prompt"),
+  text: kling4Prompt,
+});
 const kling4ImageContents = z
   .array(
     z.discriminatedUnion("type", [
-      z.strictObject({ type: z.literal("prompt"), text: kling4Prompt }),
+      kling4PromptItem,
       z.strictObject({
         type: z.enum(["first_frame", "middle_frame", "last_frame"]),
-        url: z
-          .httpUrl()
-          .describe(
-            "Public JPG, JPEG or PNG of up to 30 MB. Each side must be at least 300 pixels and the aspect ratio between 2:5 and 5:2."
-          ),
-        id: z
-          .string()
-          .optional()
-          .describe("Unique frame name for @id references in the prompt."),
+        url: kling4ImageUrl,
+        id: kling4InputId,
       }),
     ])
   )
@@ -865,4 +871,125 @@ export const NunchuxKling4ImageToVideoRequestSchema = z.strictObject({
 });
 export type NunchuxKling4ImageToVideoRequest = z.input<
   typeof NunchuxKling4ImageToVideoRequestSchema
+>;
+
+const kling4AspectRatios = [
+  "21:9",
+  "16:9",
+  "9:16",
+  "1:1",
+  "4:3",
+  "3:4",
+] as const;
+const kling4OmniItem = z.discriminatedUnion("type", [
+  kling4PromptItem,
+  z.strictObject({
+    type: z.enum(["first_frame", "middle_frame", "last_frame", "refer_image"]),
+    url: kling4ImageUrl,
+    id: kling4InputId,
+  }),
+  z.strictObject({
+    type: z.enum(["base_video", "feature_video"]),
+    url: z
+      .httpUrl()
+      .describe(
+        "Public MP4 or MOV, up to 300 MB, 3–30 seconds, 700–4553 pixels, 24–60 fps."
+      ),
+    id: kling4InputId,
+  }),
+  z.strictObject({
+    type: z.literal("element"),
+    element_id: z.string().min(1),
+    id: kling4InputId,
+  }),
+  z.strictObject({
+    type: z.literal("voice"),
+    voice_id: z.string().min(1),
+    id: kling4InputId,
+  }),
+]);
+
+export const NunchuxKling4OmniVideoRequestSchema = z
+  .strictObject({
+    contents: z
+      .array(kling4OmniItem)
+      .min(1)
+      .max(16)
+      .describe(
+        "One prompt and up to 15 inputs. Reference inputs by their @id."
+      ),
+    settings: kling4Settings
+      .extend({
+        aspect_ratio: z
+          .enum(["adaptive", ...kling4AspectRatios])
+          .optional()
+          .describe("Defaults to adaptive, following the prompt and inputs."),
+        audio: z
+          .enum(["native", "original"])
+          .optional()
+          .describe(
+            "Defaults to native sound. Original keeps the soundtrack of an input video."
+          ),
+        duration: kling4Settings.shape.duration.describe(
+          "Requested output seconds, default 10. An edit with no duration follows the base video."
+        ),
+      })
+      .optional(),
+    options: kling4Options.optional(),
+  })
+  .superRefine(({ contents, settings }, ctx) => {
+    const inputs = contents.filter((item) => item.type !== "prompt");
+    if (contents.length - inputs.length !== 1)
+      ctx.addIssue({
+        code: "custom",
+        path: ["contents"],
+        message: "Include exactly one prompt.",
+      });
+    const names = inputs.flatMap((item) =>
+      item.id === undefined ? [] : [item.id]
+    );
+    if (new Set(names).size !== names.length)
+      ctx.addIssue({
+        code: "custom",
+        path: ["contents"],
+        message: "Input IDs must be unique.",
+      });
+    const limits = {
+      image: 10,
+      feature_video: 5,
+      base_video: 1,
+      element: 7,
+      voice: 3,
+    };
+    let hasVideo = false;
+    for (const { type } of inputs) {
+      const group =
+        type === "refer_image" ||
+        type === "first_frame" ||
+        type === "middle_frame" ||
+        type === "last_frame"
+          ? "image"
+          : type;
+      if (--limits[group] < 0)
+        ctx.addIssue({
+          code: "custom",
+          path: ["contents"],
+          message: `Too many ${group} inputs.`,
+        });
+      if (type === "feature_video" || type === "base_video") hasVideo = true;
+    }
+    if (
+      settings?.audio === "original" &&
+      (!hasVideo || inputs.some((item) => item.type === "voice"))
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["settings", "audio"],
+        message:
+          "Original audio requires an input video and cannot be combined with a voice.",
+      });
+    }
+  });
+export type NunchuxKling4OmniVideoRequest = z.input<
+  typeof NunchuxKling4OmniVideoRequestSchema
 >;

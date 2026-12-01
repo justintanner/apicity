@@ -1800,6 +1800,11 @@ export const FRONTIER = {
             dotPath: "api.v3.kwaivgi.klingV4p0Flash.referenceToVideo",
             pricingKey: "kwaivgi/kling-v4.0-flash/reference-to-video",
           },
+          {
+            provider: "nunchux",
+            dotPath: "v1.klingai.omniVideo.kling4p0",
+            pricingKey: "klingai/omni-video/kling-4.0",
+          },
         ],
       },
     ],

@@ -340,6 +340,40 @@ const h3FastPricing: PerUnitPricing = {
   source: { url: "https://api.nunchux.com/pricing", asOf: "2026-12-01" },
 };
 
+function kling4HasInput(p: Record<string, unknown>, type: string) {
+  return (
+    Array.isArray(p.contents) &&
+    p.contents.some((item) => asObject(item)?.type === type)
+  );
+}
+
+const kling4VideoPricing: PerUnitPricing = {
+  kind: "perUnit",
+  unit: "seconds",
+  units: (p) => {
+    const duration = asObject(p.settings)?.duration;
+    if (duration === undefined) return 10;
+    return typeof duration === "number" &&
+      Number.isInteger(duration) &&
+      duration >= 3 &&
+      duration <= 30
+      ? duration
+      : undefined;
+  },
+  select: [
+    {
+      name: "resolution",
+      required: true,
+      pick: (p) => {
+        const res = asObject(p.settings)?.resolution;
+        return res === undefined ? "1080p" : asString(res);
+      },
+    },
+  ],
+  rates: { "720p": 0.157, "1080p": 0.2355 },
+  source: { url: "https://api.nunchux.com/pricing", asOf: "2026-12-01" },
+};
+
 export const nunchux: Record<string, ModelPricing> = {
   // Both /pricing and /v1/pricing list 480P/720P/1080P at $0.05/$0.10/$0.20
   // per second, with at most 15 seconds of billable reference video.
@@ -513,31 +547,50 @@ export const nunchux: Record<string, ModelPricing> = {
     rates: { "1K": 0.0336, "2K": 0.0504, "4K": 0.113 },
     source: { url: "https://nunchux.ai/pricing", asOf: "2026-11-18" },
   },
-  "klingai/image-to-video/kling-4.0": {
-    kind: "perUnit",
-    unit: "seconds",
-    units: (p) => {
-      const duration = asObject(p.settings)?.duration;
-      if (duration === undefined) return 10;
-      return typeof duration === "number" &&
-        Number.isInteger(duration) &&
-        duration >= 3 &&
-        duration <= 30
+  "klingai/image-to-video/kling-4.0": kling4VideoPricing,
+  "klingai/omni-video/kling-4.0": {
+    ...kling4VideoPricing,
+    units: (p, hints) => {
+      if (
+        asObject(p.settings)?.duration !== undefined ||
+        !kling4HasInput(p, "base_video")
+      )
+        return kling4VideoPricing.units(p, hints);
+      // A reference clip's length must not be used as the length of the base edit.
+      const duration =
+        hints?.durationSeconds ??
+        (kling4HasInput(p, "feature_video")
+          ? undefined
+          : hintInputSeconds(hints));
+      return typeof duration === "number" && duration >= 3 && duration <= 30
         ? duration
         : undefined;
     },
+    warn: (p, hints) =>
+      kling4HasInput(p, "base_video") &&
+      asObject(p.settings)?.duration === undefined &&
+      hints?.durationSeconds === undefined &&
+      (kling4HasInput(p, "feature_video") ||
+        hintInputSeconds(hints) === undefined)
+        ? [
+            "An edit without settings.duration follows the base video. Supply its length in costHints.durationSeconds.",
+          ]
+        : [],
     select: [
+      ...kling4VideoPricing.select,
       {
-        name: "resolution",
-        required: true,
-        pick: (p) => {
-          const res = asObject(p.settings)?.resolution;
-          return res === undefined ? "1080p" : asString(res);
-        },
+        name: "video input",
+        pick: (p) =>
+          kling4HasInput(p, "feature_video") || kling4HasInput(p, "base_video")
+            ? "video"
+            : undefined,
       },
     ],
-    rates: { "720p": 0.157, "1080p": 0.2355 },
-    source: { url: "https://api.nunchux.com/pricing", asOf: "2026-12-01" },
+    rates: {
+      ...kling4VideoPricing.rates,
+      "720p|video": 0.0942,
+      "1080p|video": 0.1413,
+    },
   },
   "nunchux-minimax-h3-fast-fl2va": h3FastPricing,
   "nunchux-minimax-h3-fast-ref2va": {

@@ -241,6 +241,17 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
   ...rows(
     "nunchux",
     {
+      kind: "metered",
+      unit: "seconds",
+      reason:
+        "Kling 4.0 Omni bills output seconds by resolution and video input. An edit with no duration follows the base video. Nunchux settles any credit reservation after the job.",
+      source: { url: "https://api.nunchux.com/pricing", asOf: "2026-12-01" },
+    },
+    ["POST v1.klingai.omniVideo.kling4p0"]
+  ),
+  ...rows(
+    "nunchux",
+    {
       kind: "free",
       reason: "Free Kling 4.0 task status lookup",
       source: {

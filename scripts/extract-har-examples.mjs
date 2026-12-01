@@ -319,9 +319,10 @@ const STATIC_EXAMPLES_BY_PROVIDER = {
   },
 };
 
-// Keep the published first-frame examples for these multimodal submits when
-// a shorter text-only recording is also available.
+// Preserve the first published task lookup and first-frame examples when
+// another recording of the shared endpoint has a shorter payload.
 const PREFERRED_RECORDING = {
+  "nunchux::GET v1.klingai.tasks": "kling-4-image-to-video",
   "nunchux::POST v1.videos.generations": "minimax-h3-fast-image-to-video",
   "nunchux::POST v2.bytedance.contents.generations.tasks":
     "seedance-2-5-flash-image-to-video",

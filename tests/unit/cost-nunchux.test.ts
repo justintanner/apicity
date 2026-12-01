@@ -1482,3 +1482,88 @@ describe("Nunchux Kling 4.0 image-to-video", () => {
     }
   });
 });
+
+describe("Nunchux Kling 4.0 Omni Video", () => {
+  const { pricing } = JSON.parse(
+    readFileSync(
+      "tests/fixtures/nunchux-evidence/kling-4.0-2026-12-01.json",
+      "utf8"
+    )
+  ) as { pricing: { credits: Record<string, { omni: number }> } };
+  const quote = (
+    types: string[],
+    settings: Record<string, unknown> = {},
+    costHints?: { durationSeconds?: number; inputDurationSeconds?: number }
+  ) =>
+    estimateEndpoint({
+      provider: "nunchux",
+      method: "POST",
+      dotPath: "v1.klingai.omniVideo.kling4p0",
+      payload: {
+        contents: [
+          { type: "prompt", text: "Pan left" },
+          ...types.map((type) => ({ type, url: "https://example.com/input" })),
+        ],
+        settings,
+      },
+      costHints,
+    });
+  it("matches the published output-second rates with and without video input", () => {
+    for (const [resolution, mode] of [
+      ["720p", "std"],
+      ["1080p", "pro"],
+    ] as const) {
+      for (const type of ["refer_image", "feature_video", "base_video"]) {
+        const cell = `per_sec/${mode}${type === "refer_image" ? "" : "/video_in"}`;
+        const rate = pricing.credits[cell]!.omni;
+        expect(pricing.credits[cell + "/audio_on"]!.omni).toBe(rate);
+        const estimate = quote([type], { resolution, duration: 3 });
+        expect(estimate.status).toBe("priced");
+        expect(estimate.usd).toBeCloseTo(3 * rate, 9);
+      }
+    }
+    expect(quote(["refer_image"]).usd).toBeCloseTo(10 * 0.2355, 9);
+  });
+  it("matches the recorded single-image charge", () => {
+    const har = JSON.parse(
+      readFileSync(
+        "tests/recordings/nunchux_350094952/kling-4-omni-video_1931425301/recording.har",
+        "utf8"
+      )
+    ) as { log: { entries: HarEntry[] } };
+    const post = har.log.entries.filter(
+      (entry) => entry.request.method === "POST"
+    );
+    expect(post).toHaveLength(1);
+    const payload = JSON.parse(post[0]!.request.postData!.text!) as Record<
+      string,
+      unknown
+    >;
+    const estimate = estimateEndpoint({
+      provider: "nunchux",
+      method: "POST",
+      dotPath: "v1.klingai.omniVideo.kling4p0",
+      payload,
+    });
+    expect(estimate.status).toBe("priced");
+    expect(estimate.usd).toBeCloseTo(0.471, 9);
+  });
+
+  it("uses the source length for an edit that omits duration", () => {
+    expect(
+      quote(["base_video"], {}, { inputDurationSeconds: 4.25 }).usd
+    ).toBeCloseTo(4.25 * 0.1413, 9);
+    expect(quote(["base_video"]).status).toBe("unavailable");
+    expect(
+      quote(["base_video", "feature_video"], {}, { inputDurationSeconds: 9 })
+        .status
+    ).toBe("unavailable");
+    expect(
+      quote(
+        ["base_video", "feature_video"],
+        {},
+        { inputDurationSeconds: 9, durationSeconds: 5 }
+      ).usd
+    ).toBeCloseTo(5 * 0.1413, 9);
+  });
+});

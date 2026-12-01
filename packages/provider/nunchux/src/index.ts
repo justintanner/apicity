@@ -45,6 +45,7 @@ export type {
   NunchuxV2BytedanceContentsGenerationsNamespace,
   NunchuxV2BytedanceContentsNamespace,
   NunchuxV2BytedanceNamespace,
+  NunchuxV2KlingaiNamespace,
   NunchuxV2Namespace,
 } from "./types";
 export {

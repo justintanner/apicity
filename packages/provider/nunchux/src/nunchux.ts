@@ -372,6 +372,19 @@ export function createNunchux(options: NunchuxOptions = {}): NunchuxProvider {
           },
         },
       },
+      klingai: {
+        // GET https://api.nunchux.com/v2/klingai/tasks?task_ids={task_ids}
+        // Docs: https://docs.nunchux.ai/partner-models/kling
+        tasks: async (taskIds: string, signal?: AbortSignal) => {
+          const task_ids = taskIds;
+          return request<NunchuxKlingTasksResponse>(
+            "GET",
+            `/v2/klingai/tasks?task_ids=${encodeURIComponent(task_ids)}`,
+            undefined,
+            signal
+          );
+        },
+      },
       openai: {
         images: {
           // POST https://api.nunchux.com/v2/openai/images/generations

@@ -9873,6 +9873,22 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     injected: [],
     derived: [],
   },
+  "nunchux\tGET\tv2.klingai.tasks": {
+    provider: "nunchux",
+    method: "GET",
+    dotPath: "v2.klingai.tasks",
+    positional: [
+      {
+        placeholder: "task_ids",
+        param: "taskIds",
+        optional: false,
+        alias: "task_ids",
+      },
+    ],
+    fields: [],
+    injected: [],
+    derived: [],
+  },
   "nunchux\tGET\tv1.minimax.v2.query.videoGeneration": {
     provider: "nunchux",
     method: "GET",

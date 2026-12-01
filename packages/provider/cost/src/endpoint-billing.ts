@@ -264,6 +264,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
   ...rows(
     "nunchux",
     {
+      kind: "free",
+      reason: "Free Kling 4.0 Flash task status lookup",
+      source: {
+        url: "https://docs.nunchux.ai/partner-models/kling",
+        asOf: "2026-12-01",
+      },
+    },
+    ["GET v2.klingai.tasks"]
+  ),
+  ...rows(
+    "nunchux",
+    {
       kind: "metered",
       unit: "seconds",
       reason:

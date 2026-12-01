@@ -503,7 +503,16 @@ export interface NunchuxV2BytedanceNamespace {
   contents: NunchuxV2BytedanceContentsNamespace;
 }
 
+export interface NunchuxV2KlingaiNamespace {
+  /** Free Flash task lookup for up to 20 comma-separated IDs. */
+  tasks(
+    taskIds: string,
+    signal?: AbortSignal
+  ): Promise<NunchuxKlingTasksResponse>;
+}
+
 export interface NunchuxV2Namespace {
   bytedance: NunchuxV2BytedanceNamespace;
+  klingai: NunchuxV2KlingaiNamespace;
   openai: NunchuxOpenAiNamespace;
 }

@@ -51,6 +51,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add `nunchux.v2.klingai.tasks(taskIds)` for the free Kling 4.0 Flash lookup at `GET /v2/klingai/tasks`. Each request accepts up to 20 comma-separated IDs and costs $0. (ac-zbd5sp).
+
 - Add `nunchux.v1.klingai.textToVideo.kling4p0` for prompt-only Kling 4.0 video with sound at 720p or 1080p. (ac-4gmvud).
 
 - Add `nunchux.v1.klingai.omniVideo.kling4p0` for reference-to-video and video edits. The SDK supports named references and estimates the published 720p and 1080p rates. (ac-vd8hvp).

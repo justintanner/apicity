@@ -41,6 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price Nunchux Seedance 2.5 Flash at $7.00 per million video tokens, or $4.30 with reference video, at both 480p and 720p. (ac-ken4jb).
+
 - Price WaveSpeed Wan 3.0 Spicy image-to-video at $0.05, $0.10 or $0.20 per output second at 480p, 720p or 1080p, respectively. (ac-nywtjm).
 
 - Price WaveSpeed Wan 3.0 Prime video edits at $0.075/$0.15/$0.30 per second at 480p/720p/1080p. Billing includes the source and output, each capped at 15 seconds. The route appears in the video-editing frontier. (ac-9zbji5).

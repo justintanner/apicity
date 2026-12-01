@@ -233,6 +233,49 @@ describe("nunchux", () => {
       expect(requests[0].init.body).toBeUndefined();
     }
   );
+  it("accepts the Flash first-frame example through v2 and enforces the published request limits", () => {
+    const { schema } = createNunchux().v2.bytedance.contents.generations.tasks;
+    const body = schema.parse(
+      examples["POST v2.bytedance.contents.generations.tasks"]!.payload
+    );
+    expect(body.model).toBe("dreamina-seedance-2-5-flash-261115");
+    expect(body.content.map((item) => item.type)).toEqual([
+      "text",
+      "image_url",
+    ]);
+    for (const duration of [4, 30]) {
+      for (const resolution of ["480p", "720p"]) {
+        expect(
+          schema.safeParse({ ...body, duration, resolution }).success
+        ).toBe(true);
+      }
+    }
+    for (const invalid of [
+      { duration: 3 },
+      { duration: 30.5 },
+      { duration: 31 },
+      { resolution: "1080p" },
+      { model: "dreamina-seedance-2-5-260628" },
+      { content: body.content.slice(1) },
+      {
+        content: [
+          ...body.content,
+          {
+            type: "video_url",
+            role: "reference_video",
+            video_url: { url: "https://example.com/ref.mp4" },
+          },
+        ],
+      },
+    ]) {
+      expect(schema.safeParse({ ...body, ...invalid }).success).toBe(false);
+    }
+    expect(
+      schema.safeParse({ ...body, model: "dreamina-seedance-2-5-flash-270101" })
+        .success
+    ).toBe(true);
+  });
+
   it("parses the recorded Seedance body and rejects off-grid controls and non-web video URLs", () => {
     const { schema } = createNunchux().v1.bytedance.contents.generations.tasks;
     const body = schema.parse(

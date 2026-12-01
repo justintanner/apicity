@@ -2,7 +2,9 @@ import type {
   NunchuxAlibabaVideoSynthesisRequest,
   NunchuxAlibabaVideoSynthesisRequestSchema,
   NunchuxBytedanceGenerationTasksRequest,
+  NunchuxBytedanceV2GenerationTasksRequest,
   NunchuxBytedanceGenerationTasksRequestSchema,
+  NunchuxBytedanceV2GenerationTasksRequestSchema,
   NunchuxGoogleInteractionsRequest,
   NunchuxGoogleInteractionsRequestSchema,
   NunchuxMinimaxVideoGenerationRequest,
@@ -364,6 +366,11 @@ export interface NunchuxOpenAiNamespace {
 }
 
 export interface NunchuxV2BytedanceContentsGenerationsTasksNamespace {
+  (
+    body: NunchuxBytedanceV2GenerationTasksRequest,
+    signal?: AbortSignal
+  ): Promise<NunchuxBytedanceGenerationTaskCreateResponse>;
+  schema: typeof NunchuxBytedanceV2GenerationTasksRequestSchema;
   /** Free Seedance task status read; takes no job slot. */
   retrieve(
     taskId: string,

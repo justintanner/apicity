@@ -84,6 +84,30 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST v2.bytedance.contents.generations.tasks": {
+    "source": "nunchux/seedance-2-5-flash-image-to-video",
+    "payload": {
+      "model": "dreamina-seedance-2-5-flash-261115",
+      "content": [
+        {
+          "type": "text",
+          "text": "The cat turns its head toward the window and blinks slowly; the camera holds still."
+        },
+        {
+          "type": "image_url",
+          "role": "first_frame",
+          "image_url": {
+            "url": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+          }
+        }
+      ],
+      "duration": 4,
+      "resolution": "480p",
+      "generate_audio": false
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST v2.openai.images.edits": {
     "source": "nunchux/gpt-image-2-6-flare-image-edit",
     "payload": {

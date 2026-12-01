@@ -602,6 +602,14 @@ export const WaveSpeedAlibabaWan3p0PrimeImageToVideoRequestSchema =
       .describe("Seed from 0 to 2147483647. Use -1 to choose a random seed."),
   });
 
+export const WaveSpeedAlibabaWan3p0PrimeImageToVideoSpicyRequestSchema =
+  WaveSpeedAlibabaWan3p0ImageToVideoRequestSchema.extend({
+    prompt: z
+      .string()
+      .optional()
+      .describe("Optional description of the scene, motion and mood."),
+  });
+
 export const WaveSpeedAlibabaWan3p0PrimeTextToVideoRequestSchema =
   WaveSpeedAlibabaWan3p0TextToVideoRequestSchema.extend({
     seed: WaveSpeedAlibabaWan3p0PrimeImageToVideoRequestSchema.shape.seed,

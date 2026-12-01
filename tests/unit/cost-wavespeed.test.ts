@@ -3535,7 +3535,7 @@ it.each([
   }
 );
 
-describe.each(["image-to-video", "text-to-video"])(
+describe.each(["image-to-video", "image-to-video-spicy", "text-to-video"])(
   "WaveSpeed Wan 3.0 Prime %s pricing",
   (route) => {
     const evidence = JSON.parse(

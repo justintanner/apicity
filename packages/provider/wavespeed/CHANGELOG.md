@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.alibaba.wan3p0Prime.imageToVideoSpicy` with an optional prompt, 2–30 seconds of output and 480p, 720p or 1080p resolution. (ac-8tkixx).
+
 - Add `api.v3.alibaba.wan3p0Prime.referenceToVideo` with up to ten images, five videos and five audio clips. (ac-aue6sb).
 
 - Add `api.v3.alibaba.wan3p0Prime.textToVideo` with optional audio, prompt expansion, seed and five aspect ratios. (ac-ee0yc3).

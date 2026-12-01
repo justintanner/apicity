@@ -49,6 +49,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- WaveSpeed now supports Wan 3.0 Prime Spicy image-to-video. A first-frame image alone can generate a clip, and a prompt or last frame can guide the motion. (ac-8tkixx).
+
 - WaveSpeed now generates Wan 3.0 Prime video from image, video or audio references. The route appears in the reference-to-video frontier. (ac-aue6sb).
 
 - WaveSpeed now generates 2–30 seconds of video from text with Wan 3.0 Prime. The route appears under Wan 3.0 in the text-to-video frontier. (ac-ee0yc3).

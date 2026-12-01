@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Verify prompt-only text-to-video with Seedance 2.5 Flash on `v2.bytedance.contents.generations.tasks`. (ac-v2l9uo).
+
 - Verify Seedance 2.5 Flash reference-to-video with a single `reference_image` on `v2.bytedance.contents.generations.tasks`. (ac-x2kti7).
 
 - Add `v2.bytedance.contents.generations.tasks` to animate a first frame with Seedance 2.5 Flash at 480p or 720p for 4–30 seconds. (ac-ken4jb).

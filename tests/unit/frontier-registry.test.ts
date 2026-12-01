@@ -730,7 +730,7 @@ function liveRegistry() {
       );
     }
     if (
-      (type === "i2v" || type === "r2v") &&
+      (type === "t2v" || type === "i2v" || type === "r2v") &&
       entry.provider === "nunchux" &&
       entry.dotPath === "v2.bytedance.contents.generations.tasks"
     ) {

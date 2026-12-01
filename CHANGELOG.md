@@ -51,6 +51,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add a recorded prompt-only text-to-video example for Nunchux Seedance 2.5 Flash with its settled token charge. (ac-v2l9uo).
+
 - Add recorded reference-image video generation with Nunchux Seedance 2.5 Flash at 480p on the v2 task endpoint. (ac-x2kti7).
 
 - Add Nunchux Seedance 2.5 Flash image-to-video on the v2 task endpoint, including token pricing and the image-to-video frontier entry. (ac-ken4jb).

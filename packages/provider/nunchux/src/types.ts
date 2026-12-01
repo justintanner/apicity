@@ -6,7 +6,9 @@ import type {
   NunchuxBytedanceGenerationTasksRequestSchema,
   NunchuxBytedanceV2GenerationTasksRequestSchema,
   NunchuxKling4ImageToVideoRequest,
+  NunchuxKling4OmniVideoRequest,
   NunchuxKling4ImageToVideoRequestSchema,
+  NunchuxKling4OmniVideoRequestSchema,
   NunchuxGoogleInteractionsRequest,
   NunchuxGoogleInteractionsRequestSchema,
   NunchuxMinimaxVideoGenerationRequest,
@@ -326,8 +328,19 @@ export interface NunchuxKlingaiImageToVideoNamespace {
   };
 }
 
+export interface NunchuxKlingaiOmniVideoNamespace {
+  kling4p0: {
+    (
+      body: NunchuxKling4OmniVideoRequest,
+      signal?: AbortSignal
+    ): Promise<NunchuxKlingTaskCreateResponse>;
+    schema: typeof NunchuxKling4OmniVideoRequestSchema;
+  };
+}
+
 export interface NunchuxKlingaiNamespace {
   imageToVideo: NunchuxKlingaiImageToVideoNamespace;
+  omniVideo: NunchuxKlingaiOmniVideoNamespace;
   /** Free status lookup for up to 20 comma-separated Kling 4.0 task IDs. */
   tasks(
     taskIds: string,

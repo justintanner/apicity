@@ -41,6 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price Nunchux Kling 4.0 Omni Video at $0.157/s or $0.2355/s for 720p or 1080p, and $0.0942/s or $0.1413/s with video input. (ac-vd8hvp).
+
 - Price Nunchux Kling 4.0 image-to-video per requested second at $0.157 for 720p and $0.2355 for 1080p. (ac-luzz7c).
 
 - Price Nunchux MiniMax H3 Fast reference-to-video at both short edges and performance tiers. Reference clips add their length at the output rate, and images after the fifth cost $0.009–$0.015 each. (ac-nj9ztv).

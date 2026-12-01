@@ -21,6 +21,7 @@ import {
   NunchuxBytedanceV2GenerationTasksRequestSchema,
   NunchuxGoogleInteractionsRequestSchema,
   NunchuxMinimaxVideoGenerationRequestSchema,
+  NunchuxKling4OmniVideoRequestSchema,
   NunchuxVideosGenerationsRequestSchema,
   NunchuxOpenAiImagesEditsRequestSchema,
   NunchuxOpenAiImagesGenerationsRequestSchema,
@@ -839,6 +840,18 @@ function liveRegistry() {
     type: string,
     entry: { provider: string; dotPath: string }
   ) =>
+    (entry.provider === "nunchux" &&
+      entry.dotPath === "v1.klingai.omniVideo.kling4p0" &&
+      (type === "r2v" || type === "v2v") &&
+      NunchuxKling4OmniVideoRequestSchema.safeParse({
+        contents: [
+          { type: "prompt", text: "A cat moves" },
+          {
+            type: type === "r2v" ? "refer_image" : "base_video",
+            url: "https://example.com/ref",
+          },
+        ],
+      }).success) ||
     (entry.provider === "fal" &&
       ((type === "v2v" && falLeafEditsVideo(fal, entry.dotPath)) ||
         (type === "t2i" && falLeafMakesImageFromText(fal, entry.dotPath)))) ||
@@ -1718,6 +1731,11 @@ describe("frontier video snapshots", () => {
         provider: "wavespeed",
         dotPath: "api.v3.kwaivgi.klingV4p0Flash.referenceToVideo",
         pricingKey: "kwaivgi/kling-v4.0-flash/reference-to-video",
+      },
+      {
+        provider: "nunchux",
+        dotPath: "v1.klingai.omniVideo.kling4p0",
+        pricingKey: "klingai/omni-video/kling-4.0",
       },
     ]);
 

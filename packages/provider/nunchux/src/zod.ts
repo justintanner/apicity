@@ -873,6 +873,45 @@ export type NunchuxKling4ImageToVideoRequest = z.input<
   typeof NunchuxKling4ImageToVideoRequestSchema
 >;
 
+const kling4FlashSettings = z.strictObject({
+  resolution: z
+    .literal("720p")
+    .optional()
+    .describe("Nunchux defaults to 720p."),
+  duration: z
+    .number()
+    .int()
+    .min(3)
+    .max(20)
+    .optional()
+    .describe("Requested output seconds, default 10."),
+});
+const kling4FlashOptions = kling4Options.pick({ external_task_id: true });
+
+export const NunchuxKling4FlashImageToVideoRequestSchema = z.strictObject({
+  contents: z
+    .array(
+      z.discriminatedUnion("type", [
+        kling4PromptItem,
+        z.strictObject({
+          type: z.literal("first_frame"),
+          url: kling4ImageUrl,
+          id: kling4InputId,
+        }),
+      ])
+    )
+    .length(2)
+    .refine(
+      (items) => items[0]?.type !== items[1]?.type,
+      "Include one prompt and one first frame."
+    ),
+  settings: kling4FlashSettings.optional(),
+  options: kling4FlashOptions.optional(),
+});
+export type NunchuxKling4FlashImageToVideoRequest = z.input<
+  typeof NunchuxKling4FlashImageToVideoRequestSchema
+>;
+
 const kling4AspectRatios = [
   "21:9",
   "16:9",

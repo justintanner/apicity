@@ -244,6 +244,17 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "seconds",
       reason:
+        "Kling 4.0 Flash image-to-video bills requested output seconds at 720p. Audio is included.",
+      source: { url: "https://api.nunchux.com/pricing", asOf: "2026-12-01" },
+    },
+    ["POST v2.klingai.imageToVideo.kling4p0Flash"]
+  ),
+  ...rows(
+    "nunchux",
+    {
+      kind: "metered",
+      unit: "seconds",
+      reason:
         "Kling 4.0 Omni bills output seconds by resolution and video input. An edit with no duration follows the base video. Nunchux settles any credit reservation after the job.",
       source: { url: "https://api.nunchux.com/pricing", asOf: "2026-12-01" },
     },

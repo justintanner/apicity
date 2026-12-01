@@ -4778,3 +4778,51 @@ describe("WaveSpeed Kling 4.0 video edit", () => {
     }
   );
 });
+
+describe("WaveSpeed Kling 4.0 video extension", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.kwaivgi.klingV4p0
+    .videoExtend.schema;
+  const catalog = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/kwaivgi-kling-v4.0-video-extend-2026-12-01.json",
+      "utf8"
+    )
+  ).request_schema as {
+    required: string[];
+    properties: {
+      resolution: { enum: string[]; default: string };
+      duration: { enum: number[]; default: number };
+    };
+  };
+  const input = { prompt: "Continue the clip.", video: "source.mp4" };
+
+  it("matches the catalog fields, resolution choices and provider defaults", () => {
+    expect(Object.keys(schema.shape).sort()).toEqual(
+      Object.keys(catalog.properties).sort()
+    );
+    expect(z.toJSONSchema(schema).required?.sort()).toEqual(
+      [...catalog.required].sort()
+    );
+    expect(schema.parse(input)).toEqual(input);
+    expect(schema.shape.resolution.unwrap().options).toEqual(
+      catalog.properties.resolution.enum
+    );
+    for (const key of ["duration", "resolution"] as const) {
+      expect(schema.shape[key].description).toContain(
+        `WaveSpeed default: ${catalog.properties[key].default}`
+      );
+    }
+  });
+
+  it("accepts a target frame and whole extension lengths from three to thirty seconds", () => {
+    for (const duration of catalog.properties.duration.enum) {
+      expect(
+        schema.safeParse({ ...input, last_image: "end.jpg", duration }).success
+      ).toBe(true);
+    }
+    for (const duration of [2, 4.5, 31]) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(false);
+    }
+    expect(schema.safeParse({ ...input, last_image: "" }).success).toBe(false);
+  });
+});

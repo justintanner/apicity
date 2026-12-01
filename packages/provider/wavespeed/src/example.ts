@@ -464,6 +464,17 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.kwaivgi.klingV4p0.videoExtend": {
+    "source": "wavespeed/kwaivgi-kling-v4-0-video-extend",
+    "payload": {
+      "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+      "duration": 3,
+      "resolution": "720p",
+      "prompt": "Continue the clip as the cat slowly turns toward the camera."
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.kwaivgi.klingV4p0Flash.imageToVideo": {
     "source": "wavespeed/kwaivgi-kling-v4-0-flash-image-to-video",
     "payload": {

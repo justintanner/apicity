@@ -49,6 +49,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- WaveSpeed now extends video with Kling 4.0, appending 3–30 seconds of footage with synchronized sound at 720p, 1080p or 4K. (ac-m1slfe).
+
 - WaveSpeed now edits video with Kling 4.0 at 720p, 1080p or 4K. Edits can follow the source duration or run for 3–30 seconds. (ac-l1byug).
 
 - WaveSpeed now edits video with Kling 4.0 Flash at 720p for $0.126 per input second, rounded up and capped at 20 seconds (ac-3jcb3k).

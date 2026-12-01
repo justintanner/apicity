@@ -37,6 +37,7 @@ import type {
   WaveSpeedKwaivgiKlingImageV4p0EditRequest,
   WaveSpeedKwaivgiKlingImageV4p0TextToImageRequest,
   WaveSpeedKwaivgiKlingV4p0ImageToVideoRequest,
+  WaveSpeedKwaivgiKlingV4p0VideoExtendRequest,
   WaveSpeedKwaivgiKlingV4p0VideoEditRequest,
   WaveSpeedKwaivgiKlingV4p0ReferenceToVideoRequest,
   WaveSpeedKwaivgiKlingV4p0TextToVideoRequest,
@@ -113,6 +114,7 @@ import {
   WaveSpeedKwaivgiKlingImageV4p0EditRequestSchema,
   WaveSpeedKwaivgiKlingImageV4p0TextToImageRequestSchema,
   WaveSpeedKwaivgiKlingV4p0ImageToVideoRequestSchema,
+  WaveSpeedKwaivgiKlingV4p0VideoExtendRequestSchema,
   WaveSpeedKwaivgiKlingV4p0VideoEditRequestSchema,
   WaveSpeedKwaivgiKlingV4p0ReferenceToVideoRequestSchema,
   WaveSpeedKwaivgiKlingV4p0TextToVideoRequestSchema,
@@ -1055,6 +1057,25 @@ export function createWaveSpeed(
               },
               {
                 schema: WaveSpeedKwaivgiKlingV4p0ImageToVideoRequestSchema,
+              }
+            ),
+            // sig-ok: version dots become "p" (fal dot rule)
+            // POST https://api.wavespeed.ai/api/v3/kwaivgi/kling-v4.0/video-extend
+            // Docs: https://wavespeed.ai/models/kwaivgi/kling-v4.0/video-extend
+            videoExtend: Object.assign(
+              async (
+                body: WaveSpeedKwaivgiKlingV4p0VideoExtendRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/kwaivgi/kling-v4.0/video-extend",
+                  body,
+                  signal
+                );
+              },
+              {
+                schema: WaveSpeedKwaivgiKlingV4p0VideoExtendRequestSchema,
               }
             ),
             // sig-ok: version dots become "p" (fal dot rule)

@@ -309,6 +309,17 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
   ...rows(
     "nunchux",
     {
+      kind: "metered",
+      unit: "seconds",
+      reason:
+        "Kling 4.0 Flash text-to-video bills requested output seconds at 720p. Audio is included.",
+      source: { url: "https://api.nunchux.com/pricing", asOf: "2026-12-01" },
+    },
+    ["POST v2.klingai.textToVideo.kling4p0Flash"]
+  ),
+  ...rows(
+    "nunchux",
+    {
       kind: "free",
       reason: "Free MiniMax task status poll; takes no job slot",
       source: {

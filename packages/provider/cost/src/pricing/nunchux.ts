@@ -623,6 +623,7 @@ export const nunchux: Record<string, ModelPricing> = {
     rates: { ...kling4FlashVideoPricing.rates, "720p|video": 0.063 },
   },
   "klingai/text-to-video/kling-4.0": kling4VideoPricing,
+  "klingai/text-to-video/kling-4.0-flash": kling4FlashVideoPricing,
   "nunchux-minimax-h3-fast-fl2va": h3FastPricing,
   "nunchux-minimax-h3-fast-ref2va": {
     ...h3FastPricing,

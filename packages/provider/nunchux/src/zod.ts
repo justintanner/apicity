@@ -920,6 +920,10 @@ const kling4AspectRatios = [
   "4:3",
   "3:4",
 ] as const;
+const kling4FixedAspectRatio = z
+  .enum(kling4AspectRatios)
+  .optional()
+  .describe("Nunchux defaults to 16:9.");
 const kling4OmniImage = z.strictObject({
   type: z.enum(["first_frame", "middle_frame", "last_frame", "refer_image"]),
   url: kling4ImageUrl,
@@ -1071,10 +1075,7 @@ export const NunchuxKling4FlashOmniVideoRequestSchema = z
       ),
     settings: kling4FlashSettings
       .extend({
-        aspect_ratio: z
-          .enum(kling4AspectRatios)
-          .optional()
-          .describe("Nunchux defaults to 16:9."),
+        aspect_ratio: kling4FixedAspectRatio,
         audio: kling4OmniSettings.shape.audio,
       })
       .optional(),
@@ -1097,14 +1098,22 @@ export const NunchuxKling4TextToVideoRequestSchema = z.strictObject({
   prompt: kling4Prompt,
   settings: kling4Settings
     .extend({
-      aspect_ratio: z
-        .enum(kling4AspectRatios)
-        .optional()
-        .describe("Nunchux defaults to 16:9."),
+      aspect_ratio: kling4FixedAspectRatio,
     })
     .optional(),
   options: kling4Options.optional(),
 });
 export type NunchuxKling4TextToVideoRequest = z.input<
   typeof NunchuxKling4TextToVideoRequestSchema
+>;
+
+export const NunchuxKling4FlashTextToVideoRequestSchema = z.strictObject({
+  prompt: kling4Prompt,
+  settings: kling4FlashSettings
+    .extend({ aspect_ratio: kling4FixedAspectRatio })
+    .optional(),
+  options: kling4FlashOptions.optional(),
+});
+export type NunchuxKling4FlashTextToVideoRequest = z.input<
+  typeof NunchuxKling4FlashTextToVideoRequestSchema
 >;

@@ -1057,6 +1057,7 @@ nunchux	v2.bytedance.contents.generations.tasks.retrieve	GET	cheap	Free task sta
 nunchux	v2.klingai.imageToVideo.kling4p0Flash	POST	prohibitive	Media generation costs depend on model and inputs
 nunchux	v2.klingai.omniVideo.kling4p0Flash	POST	prohibitive	Media generation costs depend on model and inputs
 nunchux	v2.klingai.tasks	GET	cheap	Free task status poll; no job slot or compute charge
+nunchux	v2.klingai.textToVideo.kling4p0Flash	POST	prohibitive	Media generation costs depend on model and inputs
 nunchux	v2.openai.images.edits	POST	prohibitive	Media generation costs depend on model and inputs
 nunchux	v2.openai.images.generations	POST	prohibitive	Media generation costs depend on model and inputs
 omkar	feed.explore	GET	cheap	Free plan of 1,000 requests a month; no per-call USD cost

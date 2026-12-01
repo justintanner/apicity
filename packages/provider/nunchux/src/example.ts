@@ -243,6 +243,18 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST v2.klingai.textToVideo.kling4p0Flash": {
+    "source": "nunchux/kling-4-flash-text-to-video",
+    "payload": {
+      "prompt": "A paper boat floats across a still pond, with birdsong in the distance.",
+      "settings": {
+        "resolution": "720p",
+        "duration": 3
+      }
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST v2.openai.images.edits": {
     "source": "nunchux/gpt-image-2-6-flare-image-edit",
     "payload": {

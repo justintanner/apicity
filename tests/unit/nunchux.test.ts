@@ -239,6 +239,34 @@ describe("nunchux", () => {
     }
   });
 
+  it("accepts a Flash text prompt and enforces its aspect ratios and delivery options", () => {
+    const { schema } = createNunchux().v2.klingai.textToVideo.kling4p0Flash;
+    const body = { prompt: "A paper boat floats." };
+    expect(schema.parse(body)).toEqual(body);
+    for (const aspect_ratio of ["21:9", "16:9", "9:16", "1:1", "4:3", "3:4"]) {
+      expect(
+        schema.safeParse({
+          ...body,
+          settings: { aspect_ratio, resolution: "720p", duration: 20 },
+          options: { external_task_id: "local-id" },
+        }).success
+      ).toBe(true);
+    }
+    for (const invalid of [
+      { prompt: "" },
+      { prompt: "x".repeat(26_001) },
+      { contents: [{ type: "prompt", text: "A cat" }] },
+      { settings: { duration: 2 } },
+      { settings: { duration: 21 } },
+      { settings: { duration: 3.5 } },
+      { settings: { resolution: "1080p" } },
+      { settings: { aspect_ratio: "adaptive" } },
+      { settings: { audio: "native" } },
+      { options: { callback_url: "https://example.com/status" } },
+    ])
+      expect(schema.safeParse({ ...body, ...invalid }).success).toBe(false);
+  });
+
   it.each(["v1", "v2"] as const)(
     "encodes comma-separated Kling task IDs as one query value on %s",
     async (version) => {

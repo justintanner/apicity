@@ -9,11 +9,13 @@ import type {
   NunchuxKling4ImageToVideoRequest,
   NunchuxKling4FlashOmniVideoRequest,
   NunchuxKling4OmniVideoRequest,
+  NunchuxKling4FlashTextToVideoRequest,
   NunchuxKling4TextToVideoRequest,
   NunchuxKling4FlashImageToVideoRequestSchema,
   NunchuxKling4ImageToVideoRequestSchema,
   NunchuxKling4FlashOmniVideoRequestSchema,
   NunchuxKling4OmniVideoRequestSchema,
+  NunchuxKling4FlashTextToVideoRequestSchema,
   NunchuxKling4TextToVideoRequestSchema,
   NunchuxGoogleInteractionsRequest,
   NunchuxGoogleInteractionsRequestSchema,
@@ -527,6 +529,16 @@ export interface NunchuxV2KlingaiOmniVideoNamespace {
   };
 }
 
+export interface NunchuxV2KlingaiTextToVideoNamespace {
+  kling4p0Flash: {
+    (
+      body: NunchuxKling4FlashTextToVideoRequest,
+      signal?: AbortSignal
+    ): Promise<NunchuxKlingTaskCreateResponse>;
+    schema: typeof NunchuxKling4FlashTextToVideoRequestSchema;
+  };
+}
+
 export interface NunchuxV2KlingaiNamespace {
   imageToVideo: NunchuxV2KlingaiImageToVideoNamespace;
   omniVideo: NunchuxV2KlingaiOmniVideoNamespace;
@@ -535,6 +547,7 @@ export interface NunchuxV2KlingaiNamespace {
     taskIds: string,
     signal?: AbortSignal
   ): Promise<NunchuxKlingTasksResponse>;
+  textToVideo: NunchuxV2KlingaiTextToVideoNamespace;
 }
 
 export interface NunchuxV2Namespace {

@@ -5374,6 +5374,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "seconds",
       source: {
+        url: "https://wavespeed.ai/models/kwaivgi/kling-v4.0/video-extend",
+        asOf: "2026-12-01",
+      },
+    },
+    ["POST api.v3.kwaivgi.klingV4p0.videoExtend"]
+  ),
+  ...rows(
+    "wavespeed",
+    {
+      kind: "metered",
+      unit: "seconds",
+      source: {
         url: "https://wavespeed.ai/models/kwaivgi/kling-v4.0/video-edit",
         asOf: "2026-12-01",
       },

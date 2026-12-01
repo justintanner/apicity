@@ -1225,6 +1225,19 @@ export const wavespeed: Record<string, ModelPricing> = {
       asOf: "2026-11-30",
     },
   },
+  "kwaivgi/kling-v4.0/video-extend": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: requestedSeconds(5),
+    select: [
+      { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
+    ],
+    rates: { "720p": 0.157, "1080p": 0.235, "4k": 0.549 },
+    source: {
+      url: "https://wavespeed.ai/models/kwaivgi/kling-v4.0/video-extend",
+      asOf: "2026-12-01",
+    },
+  },
   "kwaivgi/kling-v4.0/video-edit": {
     kind: "perUnit",
     unit: "seconds",

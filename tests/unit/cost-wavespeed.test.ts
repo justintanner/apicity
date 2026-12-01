@@ -3402,15 +3402,16 @@ describe.each(["image-to-video", "text-to-video", "reference-to-video"])(
 );
 
 describe.each([
-  "kling-v4.0-flash-image-to-video",
-  "kling-v4.0-image-to-video",
-  "kling-v4.0-flash-text-to-video",
-  "kling-v4.0-flash-reference-to-video",
-  "kling-v4.0-text-to-video",
-])("WaveSpeed %s pricing", (modelId) => {
+  "kling-v4.0-flash-image-to-video-2026-11-30",
+  "kling-v4.0-image-to-video-2026-11-30",
+  "kling-v4.0-flash-text-to-video-2026-11-30",
+  "kling-v4.0-flash-reference-to-video-2026-11-30",
+  "kling-v4.0-text-to-video-2026-11-30",
+  "kling-v4.0-video-extend-2026-12-01",
+])("WaveSpeed %s pricing", (fixture) => {
   const evidence = JSON.parse(
     readFileSync(
-      `tests/fixtures/wavespeed-evidence/kwaivgi-${modelId}-2026-11-30.json`,
+      `tests/fixtures/wavespeed-evidence/kwaivgi-${fixture}.json`,
       "utf8"
     )
   ) as {

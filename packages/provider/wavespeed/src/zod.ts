@@ -2623,3 +2623,25 @@ export const WaveSpeedKwaivgiKlingV4p0VideoEditRequestSchema =
       "Output length in whole seconds, from 3 to 30. Omit to use the source video's length."
     ),
   });
+
+export const WaveSpeedKwaivgiKlingV4p0VideoExtendRequestSchema = z.object({
+  prompt: z
+    .string()
+    .describe(
+      "Describe the action, camera movement and sound for the continuation."
+    ),
+  video: z
+    .string()
+    .min(1)
+    .describe(
+      "URL of the source video. The extension begins at its last frame and is appended to the original clip."
+    ),
+  last_image:
+    WaveSpeedKwaivgiKlingV4p0ImageToVideoRequestSchema.shape.last_image.describe(
+      "Optional target image URL for the final frame of the continuation."
+    ),
+  duration: klingV4p0OutputSettings.shape.duration.describe(
+    "Length of the new segment in whole seconds, from 3 to 30. WaveSpeed default: 5."
+  ),
+  resolution: klingV4p0OutputSettings.shape.resolution,
+});

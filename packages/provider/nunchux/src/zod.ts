@@ -773,3 +773,96 @@ export const NunchuxVideosGenerationsRequestSchema = z
 export type NunchuxVideosGenerationsRequest = z.input<
   typeof NunchuxVideosGenerationsRequestSchema
 >;
+
+const kling4Prompt = z
+  .string()
+  .min(1)
+  .refine(
+    (text) => Array.from(text).length <= 26_000,
+    "Kling accepts up to 26,000 English characters."
+  )
+  .describe(
+    "Up to 26,000 English or 11,000 other characters. Kling weights mixed-language prompts proportionally."
+  );
+const kling4Settings = z.strictObject({
+  resolution: z
+    .enum(["720p", "1080p"])
+    .optional()
+    .describe("Nunchux defaults to 1080p."),
+  duration: z
+    .number()
+    .int()
+    .min(3)
+    .max(30)
+    .optional()
+    .describe("Requested output seconds, default 10."),
+});
+const kling4Options = z.strictObject({
+  callback_url: z
+    .httpUrl()
+    .optional()
+    .describe("Kling sends status updates to this URL."),
+  external_task_id: z
+    .string()
+    .optional()
+    .describe("Caller-provided ID returned as external_id by the task lookup."),
+});
+const kling4ImageContents = z
+  .array(
+    z.discriminatedUnion("type", [
+      z.strictObject({ type: z.literal("prompt"), text: kling4Prompt }),
+      z.strictObject({
+        type: z.enum(["first_frame", "middle_frame", "last_frame"]),
+        url: z
+          .httpUrl()
+          .describe(
+            "Public JPG, JPEG or PNG of up to 30 MB. Each side must be at least 300 pixels and the aspect ratio between 2:5 and 5:2."
+          ),
+        id: z
+          .string()
+          .optional()
+          .describe("Unique frame name for @id references in the prompt."),
+      }),
+    ])
+  )
+  .min(2)
+  .max(11)
+  .superRefine((contents, ctx) => {
+    const frames = contents.filter((item) => item.type !== "prompt");
+    if (contents.length - frames.length !== 1) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Include one prompt and one to ten frames.",
+      });
+    }
+    const names = new Set<string>();
+    for (const [index, frame] of frames.entries()) {
+      if (
+        (frame.type === "first_frame" && index !== 0) ||
+        (frame.type === "last_frame" && index !== frames.length - 1)
+      ) {
+        ctx.addIssue({
+          code: "custom",
+          message:
+            "Place the first frame before the middle frames and the last frame after them.",
+        });
+      }
+      if (frame.id !== undefined) {
+        if (names.has(frame.id))
+          ctx.addIssue({
+            code: "custom",
+            message: "Frame IDs must be unique.",
+          });
+        names.add(frame.id);
+      }
+    }
+  });
+
+export const NunchuxKling4ImageToVideoRequestSchema = z.strictObject({
+  contents: kling4ImageContents,
+  settings: kling4Settings.optional(),
+  options: kling4Options.optional(),
+});
+export type NunchuxKling4ImageToVideoRequest = z.input<
+  typeof NunchuxKling4ImageToVideoRequestSchema
+>;

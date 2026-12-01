@@ -172,5 +172,8 @@
   },
   "quo": {
     "v1.messages": "messages"
+  },
+  "nunchux": {
+    "v1.klingai.imageToVideo.kling4p0": "klingai/image-to-video/kling-4.0"
   }
 }

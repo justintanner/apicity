@@ -1,6 +1,8 @@
 import { expect } from "vitest";
 import {
   createNunchux,
+  type NunchuxKlingTaskCreateResponse,
+  type NunchuxKlingTasksResponse,
   type NunchuxAlibabaVideoSynthesisRequest,
   type NunchuxBytedanceGenerationTasksRequest,
   type NunchuxBytedanceV2GenerationTasksRequest,
@@ -161,6 +163,36 @@ export async function recordNunchuxMinimaxTask(
       isSuccess: (status) => status === "succeeded",
       isFailure: (status) => status === "failed" || status === "cancelled",
       outputUrl: (task) => task.task.content?.url,
+    },
+    ctx
+  );
+}
+
+export function recordNunchuxKlingTask(
+  submit: () => Promise<NunchuxKlingTaskCreateResponse>,
+  poll: (id: string) => Promise<NunchuxKlingTasksResponse>,
+  ctx: PollyContext
+) {
+  return recordNunchuxTask(
+    {
+      submit: async () => {
+        const result = await submit();
+        expect(result.code).toBe(0);
+        expect(result.data.status).toBe("submitted");
+        return result.data.id;
+      },
+      poll: async (id) => {
+        const result = await poll(id);
+        expect(result.code).toBe(0);
+        const task = result.data[0];
+        if (!task) throw new Error("Kling returned an empty task list.");
+        expect(task.id).toBe(id);
+        return task;
+      },
+      status: (task) => task.status,
+      isSuccess: (status) => status === "succeeded",
+      isFailure: (status) => status === "failed",
+      outputUrl: (task) => task.outputs?.[0]?.url,
     },
     ctx
   );

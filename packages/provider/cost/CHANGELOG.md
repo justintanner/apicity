@@ -41,6 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price Nunchux Kling 4.0 image-to-video per requested second at $0.157 for 720p and $0.2355 for 1080p. (ac-luzz7c).
+
 - Price Nunchux MiniMax H3 Fast reference-to-video at both short edges and performance tiers. Reference clips add their length at the output rate, and images after the fifth cost $0.009–$0.015 each. (ac-nj9ztv).
 
 - Price Nunchux MiniMax H3 Fast frame generation by requested seconds. Radical Value costs $0.018/s at 480 pixels and $0.024/s at 768 pixels. Radical Speed costs $0.022/s and $0.030/s, respectively. (ac-6fwqso).

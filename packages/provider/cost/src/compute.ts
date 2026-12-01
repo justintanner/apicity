@@ -1567,7 +1567,9 @@ function computeEstimateBase(req: EstimateRequest): CostEstimate {
       return evaluatePerUnit(
         "nunchux",
         req.payload,
-        { keyedBy: "model" },
+        req.endpoint?.startsWith("klingai/")
+          ? { keyedBy: "endpoint", endpoint: req.endpoint }
+          : { keyedBy: "model" },
         req.costHints
       );
     case "googleflow": {

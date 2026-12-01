@@ -1,0 +1,85 @@
+{
+  "asOf": "2026-12-01",
+  "priceSource": "https://api.nunchux.com/pricing",
+  "creditValueUsd": 1,
+  "model": "kling-4.0",
+  "pricing": {
+    "modalities": ["t2v", "i2v", "omni"],
+    "modes": ["std", "pro", "4k", "pro_hdr", "4k_hdr"],
+    "durations": [
+      3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+      23, 24, 25, 26, 27, 28, 29, 30
+    ],
+    "credits": {
+      "per_sec/std": {
+        "t2v": 0.157,
+        "i2v": 0.157,
+        "omni": 0.157
+      },
+      "per_sec/pro": {
+        "t2v": 0.2355,
+        "i2v": 0.2355,
+        "omni": 0.2355
+      },
+      "per_sec/std/audio_on": {
+        "t2v": 0.157,
+        "i2v": 0.157,
+        "omni": 0.157
+      },
+      "per_sec/pro/audio_on": {
+        "t2v": 0.2355,
+        "i2v": 0.2355,
+        "omni": 0.2355
+      },
+      "per_sec/4k": {
+        "t2v": 0.5495,
+        "i2v": 0.5495,
+        "omni": 0.5495
+      },
+      "per_sec/4k/audio_on": {
+        "t2v": 0.5495,
+        "i2v": 0.5495,
+        "omni": 0.5495
+      },
+      "per_sec/pro_hdr": {
+        "t2v": 0.2826,
+        "i2v": 0.2826,
+        "omni": 0.2826
+      },
+      "per_sec/pro_hdr/audio_on": {
+        "t2v": 0.2826,
+        "i2v": 0.2826,
+        "omni": 0.2826
+      },
+      "per_sec/4k_hdr": {
+        "t2v": 0.628,
+        "i2v": 0.628,
+        "omni": 0.628
+      },
+      "per_sec/4k_hdr/audio_on": {
+        "t2v": 0.628,
+        "i2v": 0.628,
+        "omni": 0.628
+      },
+      "per_sec/std/video_in": {
+        "omni": 0.0942
+      },
+      "per_sec/pro/video_in": {
+        "omni": 0.1413
+      },
+      "per_sec/std/video_in/audio_on": {
+        "omni": 0.0942
+      },
+      "per_sec/pro/video_in/audio_on": {
+        "omni": 0.1413
+      },
+      "per_sec/4k/video_in": {
+        "omni": 0.3297
+      },
+      "per_sec/4k/video_in/audio_on": {
+        "omni": 0.3297
+      }
+    },
+    "typical_latency_s": {}
+  }
+}

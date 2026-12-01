@@ -513,6 +513,32 @@ export const nunchux: Record<string, ModelPricing> = {
     rates: { "1K": 0.0336, "2K": 0.0504, "4K": 0.113 },
     source: { url: "https://nunchux.ai/pricing", asOf: "2026-11-18" },
   },
+  "klingai/image-to-video/kling-4.0": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (p) => {
+      const duration = asObject(p.settings)?.duration;
+      if (duration === undefined) return 10;
+      return typeof duration === "number" &&
+        Number.isInteger(duration) &&
+        duration >= 3 &&
+        duration <= 30
+        ? duration
+        : undefined;
+    },
+    select: [
+      {
+        name: "resolution",
+        required: true,
+        pick: (p) => {
+          const res = asObject(p.settings)?.resolution;
+          return res === undefined ? "1080p" : asString(res);
+        },
+      },
+    ],
+    rates: { "720p": 0.157, "1080p": 0.2355 },
+    source: { url: "https://api.nunchux.com/pricing", asOf: "2026-12-01" },
+  },
   "nunchux-minimax-h3-fast-fl2va": h3FastPricing,
   "nunchux-minimax-h3-fast-ref2va": {
     ...h3FastPricing,

@@ -9,6 +9,7 @@ import type {
   NunchuxCreditsResponse,
   NunchuxProvider,
   NunchuxGoogleInteractionsResponse,
+  NunchuxKlingTaskCreateResponse,
   NunchuxKlingTasksResponse,
   NunchuxMinimaxTaskResponse,
   NunchuxMinimaxVideoGenerationResponse,
@@ -23,6 +24,8 @@ import {
   NunchuxBytedanceV2GenerationTasksRequestSchema,
   type NunchuxBytedanceGenerationTasksRequest,
   type NunchuxBytedanceV2GenerationTasksRequest,
+  NunchuxKling4ImageToVideoRequestSchema,
+  type NunchuxKling4ImageToVideoRequest,
   NunchuxGoogleInteractionsRequestSchema,
   type NunchuxGoogleInteractionsRequest,
   NunchuxMinimaxVideoGenerationRequestSchema,
@@ -216,6 +219,23 @@ export function createNunchux(options: NunchuxOptions = {}): NunchuxProvider {
         },
       },
       klingai: {
+        imageToVideo: {
+          // POST https://api.nunchux.com/v1/klingai/image-to-video/kling-4.0
+          // Docs: https://docs.nunchux.ai/partner-models/kling
+          kling4p0: Object.assign(
+            async (
+              body: NunchuxKling4ImageToVideoRequest,
+              signal?: AbortSignal
+            ) =>
+              request<NunchuxKlingTaskCreateResponse>(
+                "POST",
+                "/v1/klingai/image-to-video/kling-4.0",
+                body,
+                signal
+              ),
+            { schema: NunchuxKling4ImageToVideoRequestSchema }
+          ),
+        },
         // GET https://api.nunchux.com/v1/klingai/tasks?task_ids={task_ids}
         // Docs: https://docs.nunchux.ai/partner-models/kling
         tasks: async (taskIds: string, signal?: AbortSignal) => {

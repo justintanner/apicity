@@ -3565,3 +3565,58 @@ describe.each(["image-to-video", "text-to-video"])(
     });
   }
 );
+
+describe("WaveSpeed Wan 3.0 Prime reference-to-video pricing", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/alibaba-wan-3.0-prime-reference-to-video-2026-12-01.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    inputVideoSecondsByUrl: Record<string, number>;
+    quotes: {
+      inputs: Record<string, unknown> & { reference_videos?: string[] };
+      price: number;
+    }[];
+  };
+
+  it.each(evidence.quotes)(
+    "matches the list quote of $price USD",
+    ({ inputs, price }) => {
+      const inputDurationSeconds = inputs.reference_videos?.reduce(
+        (total, url) => total + evidence.inputVideoSecondsByUrl[url],
+        0
+      );
+      const result = estimate(evidence.model, inputs, { inputDurationSeconds });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+    }
+  );
+
+  it("requires a video-length hint, caps reference billing and checks the combined limit", () => {
+    const payload = { reference_videos: ["ref.mp4"], duration: 15 };
+    const unknown = estimate(evidence.model, payload);
+    expect(unknown.usd).toBe(0);
+    expect(unknown.warnings.join(" ")).toContain(
+      "costHints.inputDurationSeconds"
+    );
+    expect(
+      estimate(evidence.model, payload, { inputDurationSeconds: 16 }).usd
+    ).toBeCloseTo(4.5, 9);
+    expect(
+      estimate(
+        evidence.model,
+        { ...payload, duration: 16 },
+        { inputDurationSeconds: 15 }
+      ).usd
+    ).toBe(0);
+    expect(
+      estimate(
+        evidence.model,
+        { ...payload, duration: 2 },
+        { inputDurationSeconds: 0.5 }
+      ).usd
+    ).toBeCloseTo(0.45, 9);
+  });
+});

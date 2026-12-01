@@ -20,6 +20,7 @@ wavespeed	api.v3.xAi.grokImagineVideoV1p5.imageToVideo	POST	https://api.wavespee
 wavespeed	api.v3.alibaba.happyhorse1p1.imageToVideo	POST	https://api.wavespeed.ai/api/v3/alibaba/happyhorse-1.1/image-to-video	https://wavespeed.ai/models/alibaba/happyhorse-1.1/image-to-video
 wavespeed	api.v3.alibaba.wan3p0.videoEdit	POST	https://api.wavespeed.ai/api/v3/alibaba/wan-3.0/video-edit	https://wavespeed.ai/models/alibaba/wan-3.0/video-edit
 wavespeed	api.v3.alibaba.wan3p0.referenceToVideo	POST	https://api.wavespeed.ai/api/v3/alibaba/wan-3.0/reference-to-video	https://wavespeed.ai/models/alibaba/wan-3.0/reference-to-video
+wavespeed	api.v3.alibaba.wan3p0Prime.referenceToVideo	POST	https://api.wavespeed.ai/api/v3/alibaba/wan-3.0-prime/reference-to-video	https://wavespeed.ai/models/alibaba/wan-3.0-prime/reference-to-video
 wavespeed	api.v3.bytedance.seedance2p5.videoEdit	POST	https://api.wavespeed.ai/api/v3/bytedance/seedance-2.5/video-edit	https://wavespeed.ai/models/bytedance/seedance-2.5/video-edit
 wavespeed	api.v3.heygen.video1p0.referenceToVideo	POST	https://api.wavespeed.ai/api/v3/heygen/video-1.0/reference-to-video	https://wavespeed.ai/models/heygen/video-1.0/reference-to-video
 wavespeed	api.v3.google.geminiOmni1p1Flash.videoEdit	POST	https://api.wavespeed.ai/api/v3/google/gemini-omni-1.1-flash/video-edit	https://wavespeed.ai/models/google/gemini-omni-1.1-flash/video-edit

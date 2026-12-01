@@ -254,7 +254,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "seconds",
       reason:
-        "Bills requested video seconds at the performance tier and short edge. First and last frame images are included.",
+        "Bills requested video seconds at the performance tier and short edge. Reference clip seconds use the output rate. Frame images, reference audio and five reference images are included. Each additional reference image has a tier- and size-specific charge.",
       source: {
         url: "https://docs.nunchux.ai/nunchux-optimized/minimax-h3-fast",
         asOf: "2026-12-01",

@@ -1,0 +1,236 @@
+{
+  "asOf": "2026-12-01",
+  "model": "alibaba/wan-3.0-prime/image-to-video",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/alibaba/wan-3.0-prime/image-to-video",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "aspect_ratio": {
+        "description": "The aspect ratio of the generated video. If not specified, it is adapted to the input image.",
+        "enum": ["16:9", "9:16", "1:1", "4:3", "3:4"],
+        "type": "string",
+        "x-placeholder": "Select aspect ratio"
+      },
+      "duration": {
+        "default": 5,
+        "description": "The duration of the generated media in seconds (2-30s).",
+        "maximum": 30,
+        "minimum": 2,
+        "type": "integer",
+        "x-ui-component": "slider"
+      },
+      "enable_prompt_expansion": {
+        "default": false,
+        "description": "If set to true, the prompt optimizer will be enabled.",
+        "type": "boolean"
+      },
+      "generate_audio": {
+        "default": true,
+        "description": "Whether to include audio in the generated video.",
+        "type": "boolean",
+        "x-aliases": ["enable_audio"]
+      },
+      "image": {
+        "description": "The first frame image for generating the video. Supports URL or Base64-encoded data.",
+        "type": "string",
+        "x-accept": "image/*",
+        "x-ui-component": "uploader"
+      },
+      "last_image": {
+        "description": "The last frame image for generating the video (optional). Supports URL or Base64-encoded data.",
+        "type": "string",
+        "x-accept": "image/*",
+        "x-ui-component": "uploader"
+      },
+      "prompt": {
+        "description": "The positive prompt for the generation.",
+        "type": "string"
+      },
+      "resolution": {
+        "default": "720p",
+        "description": "The resolution of the generated video.",
+        "enum": ["480p", "720p", "1080p"],
+        "type": "string"
+      },
+      "seed": {
+        "description": "The random seed to use for the generation. -1 means a random seed will be used.",
+        "type": "integer"
+      }
+    },
+    "required": ["image", "prompt"],
+    "type": "object",
+    "x-order-properties": [
+      "prompt",
+      "image",
+      "last_image",
+      "resolution",
+      "aspect_ratio",
+      "duration",
+      "enable_prompt_expansion",
+      "generate_audio",
+      "seed"
+    ]
+  },
+  "base_price": 0.15,
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "quotes": [
+    {
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "480p",
+        "duration": 2,
+        "generate_audio": false
+      },
+      "model_id": "alibaba/wan-3.0-prime/image-to-video",
+      "price": 0.15,
+      "discounted_price": 0.135,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+      },
+      "model_id": "alibaba/wan-3.0-prime/image-to-video",
+      "price": 0.75,
+      "discounted_price": 0.675,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "480p",
+        "duration": 2
+      },
+      "model_id": "alibaba/wan-3.0-prime/image-to-video",
+      "price": 0.15,
+      "discounted_price": 0.135,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "480p",
+        "duration": 5
+      },
+      "model_id": "alibaba/wan-3.0-prime/image-to-video",
+      "price": 0.375,
+      "discounted_price": 0.3375,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "480p",
+        "duration": 30
+      },
+      "model_id": "alibaba/wan-3.0-prime/image-to-video",
+      "price": 2.25,
+      "discounted_price": 2.025,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "720p",
+        "duration": 2
+      },
+      "model_id": "alibaba/wan-3.0-prime/image-to-video",
+      "price": 0.3,
+      "discounted_price": 0.27,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "720p",
+        "duration": 5
+      },
+      "model_id": "alibaba/wan-3.0-prime/image-to-video",
+      "price": 0.75,
+      "discounted_price": 0.675,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "720p",
+        "duration": 30
+      },
+      "model_id": "alibaba/wan-3.0-prime/image-to-video",
+      "price": 4.5,
+      "discounted_price": 4.05,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "1080p",
+        "duration": 2
+      },
+      "model_id": "alibaba/wan-3.0-prime/image-to-video",
+      "price": 0.6,
+      "discounted_price": 0.54,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "1080p",
+        "duration": 5
+      },
+      "model_id": "alibaba/wan-3.0-prime/image-to-video",
+      "price": 1.5,
+      "discounted_price": 1.35,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "1080p",
+        "duration": 30
+      },
+      "model_id": "alibaba/wan-3.0-prime/image-to-video",
+      "price": 9,
+      "discounted_price": 8.1,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "last_image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "enable_prompt_expansion": true,
+        "aspect_ratio": "4:3",
+        "seed": -1,
+        "generate_audio": true
+      },
+      "model_id": "alibaba/wan-3.0-prime/image-to-video",
+      "price": 0.75,
+      "discounted_price": 0.675,
+      "discount_rate": 90,
+      "currency": "USD"
+    }
+  ]
+}

@@ -1100,6 +1100,7 @@ describe("wavespeed alibaba/happyhorse-1.1/image-to-video", () => {
 
     expect(Object.keys(wavespeed.api.v3.alibaba)).toEqual([
       "wan3p0",
+      "wan3p0Prime",
       "happyhorse1p1",
       "happyhorse1p0",
       "wan2p7",
@@ -4824,5 +4825,75 @@ describe("WaveSpeed Kling 4.0 video extension", () => {
       expect(schema.safeParse({ ...input, duration }).success).toBe(false);
     }
     expect(schema.safeParse({ ...input, last_image: "" }).success).toBe(false);
+  });
+});
+
+describe("WaveSpeed Wan 3.0 Prime image-to-video", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.alibaba.wan3p0Prime
+    .imageToVideo.schema;
+  const catalog = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/alibaba-wan-3.0-prime-image-to-video-2026-12-01.json",
+      "utf8"
+    )
+  ).request_schema as {
+    required: string[];
+    properties: {
+      aspect_ratio: { enum: string[] };
+      resolution: { enum: string[]; default: string };
+      duration: { minimum: number; maximum: number; default: number };
+      enable_prompt_expansion: { default: boolean };
+      generate_audio: { default: boolean };
+    };
+  };
+  const input = {
+    image: "data:image/png;base64,abc",
+    prompt: "Animate the scene.",
+  };
+
+  it("matches the catalog fields, enums and provider defaults", () => {
+    expect(Object.keys(schema.shape).sort()).toEqual(
+      Object.keys(catalog.properties).sort()
+    );
+    expect(z.toJSONSchema(schema).required?.sort()).toEqual(
+      [...catalog.required].sort()
+    );
+    expect(schema.parse(input)).toEqual(input);
+    for (const key of ["resolution", "aspect_ratio"] as const) {
+      expect(schema.shape[key].unwrap().options).toEqual(
+        catalog.properties[key].enum
+      );
+    }
+    for (const key of [
+      "duration",
+      "resolution",
+      "enable_prompt_expansion",
+      "generate_audio",
+    ] as const) {
+      expect(schema.shape[key].description?.replaceAll("`", "")).toContain(
+        `WaveSpeed default: ${catalog.properties[key].default}`
+      );
+    }
+  });
+
+  it("accepts end frames and enforces the published duration and seed limits", () => {
+    const { minimum, maximum } = catalog.properties.duration;
+    for (const duration of [minimum, maximum]) {
+      for (const seed of [-1, 0, 2147483647]) {
+        expect(
+          schema.safeParse({ ...input, last_image: "end.jpg", duration, seed })
+            .success
+        ).toBe(true);
+      }
+    }
+    for (const extra of [
+      { duration: minimum - 1 },
+      { duration: maximum + 1 },
+      { duration: 2.5 },
+      { seed: -2 },
+      { seed: 2147483648 },
+    ]) {
+      expect(schema.safeParse({ ...input, ...extra }).success).toBe(false);
+    }
   });
 });

@@ -41,6 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed Wan 3.0 Prime image-to-video at $0.075/$0.15/$0.30 per output second at 480p/720p/1080p. Billed seconds are rounded up and limited to 2–30. (ac-06aw7u).
+
 - Price WaveSpeed Kling 4.0 video extension at $0.157/$0.235/$0.549 per newly generated second at 720p/1080p/4K. The default adds five seconds at 720p. (ac-m1slfe).
 
 - Price WaveSpeed Kling 4.0 video edits at $0.094/$0.141/$0.329 per billed second at 720p/1080p/4K. Billed seconds equal the output duration plus the longer of output and source. Supply `costHints.inputDurationSeconds` for the source length. (ac-l1byug).

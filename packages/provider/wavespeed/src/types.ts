@@ -5,6 +5,7 @@ import type {
   WaveSpeedAlibabaHappyhorse1p1ReferenceToVideoRequestSchema,
   WaveSpeedAlibabaWan2p7VideoEditRequestSchema,
   WaveSpeedAlibabaWan3p0ImageToVideoRequestSchema,
+  WaveSpeedAlibabaWan3p0PrimeImageToVideoRequestSchema,
   WaveSpeedAlibabaWan3p0ReferenceToVideoRequestSchema,
   WaveSpeedAlibabaWan3p0TextToVideoRequestSchema,
   WaveSpeedAlibabaWan3p0VideoEditRequestSchema,
@@ -168,6 +169,18 @@ export interface WaveSpeedAlibabaWan3p0ImageToVideoMethod {
   ): Promise<WaveSpeedPredictionResponse>;
   schema: typeof WaveSpeedAlibabaWan3p0ImageToVideoRequestSchema;
 }
+export type WaveSpeedAlibabaWan3p0PrimeImageToVideoRequest = z.input<
+  typeof WaveSpeedAlibabaWan3p0PrimeImageToVideoRequestSchema
+>;
+
+/** A model submit answers at once; poll `api.v3.predictions.result`. */
+export interface WaveSpeedAlibabaWan3p0PrimeImageToVideoMethod {
+  (
+    request: WaveSpeedAlibabaWan3p0PrimeImageToVideoRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedAlibabaWan3p0PrimeImageToVideoRequestSchema;
+}
 export type WaveSpeedAlibabaWan3p0VideoEditRequest = z.input<
   typeof WaveSpeedAlibabaWan3p0VideoEditRequestSchema
 >;
@@ -191,6 +204,9 @@ export interface WaveSpeedAlibabaWan3p0ReferenceToVideoMethod {
     signal?: AbortSignal
   ): Promise<WaveSpeedPredictionResponse>;
   schema: typeof WaveSpeedAlibabaWan3p0ReferenceToVideoRequestSchema;
+}
+export interface WaveSpeedAlibabaWan3p0PrimeNamespace {
+  imageToVideo: WaveSpeedAlibabaWan3p0PrimeImageToVideoMethod;
 }
 export interface WaveSpeedAlibabaWan3p0Namespace {
   textToVideo: WaveSpeedAlibabaWan3p0TextToVideoMethod;
@@ -258,6 +274,7 @@ export interface WaveSpeedAlibabaWan2p7Namespace {
 }
 export interface WaveSpeedAlibabaNamespace {
   wan3p0: WaveSpeedAlibabaWan3p0Namespace;
+  wan3p0Prime: WaveSpeedAlibabaWan3p0PrimeNamespace;
   happyhorse1p1: WaveSpeedAlibabaHappyhorse1p1Namespace;
   happyhorse1p0: WaveSpeedAlibabaHappyhorse1p0Namespace;
   wan2p7: WaveSpeedAlibabaWan2p7Namespace;

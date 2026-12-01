@@ -49,6 +49,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- WaveSpeed now animates a first-frame image with Wan 3.0 Prime into 2–30 seconds of video at 480p, 720p or 1080p, with optional last-frame guidance. (ac-06aw7u).
+
 - WaveSpeed now extends video with Kling 4.0, appending 3–30 seconds of footage with synchronized sound at 720p, 1080p or 4K. (ac-m1slfe).
 
 - WaveSpeed now edits video with Kling 4.0 at 720p, 1080p or 4K. Edits can follow the source duration or run for 3–30 seconds. (ac-l1byug).

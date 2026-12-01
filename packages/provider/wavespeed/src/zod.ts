@@ -591,6 +591,17 @@ export const WaveSpeedAlibabaWan3p0ImageToVideoRequestSchema = z.object({
     .describe("Random seed; -1 picks a random one."),
 });
 
+export const WaveSpeedAlibabaWan3p0PrimeImageToVideoRequestSchema =
+  WaveSpeedAlibabaWan3p0ImageToVideoRequestSchema.extend({
+    seed: z
+      .number()
+      .int()
+      .min(-1)
+      .max(2147483647)
+      .optional()
+      .describe("Seed from 0 to 2147483647. Use -1 to choose a random seed."),
+  });
+
 // bytedance/seedance-2.0/image-to-video, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02).
 export const WaveSpeedBytedanceSeedance2p0ImageToVideoRequestSchema = z.object({

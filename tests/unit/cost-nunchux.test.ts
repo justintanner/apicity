@@ -1239,10 +1239,13 @@ describe("Nunchux MiniMax H3 Fast frame generation", () => {
       payload: { model: evidence.model, ...body },
     });
 
-  it("uses the requested four seconds for the recorded first frame", () => {
+  it.each([
+    "minimax-h3-fast-image-to-video_570848961",
+    "minimax-h3-fast-text-to-video_1629338923",
+  ])("prices the requested four seconds for %s", (recording) => {
     const har = JSON.parse(
       readFileSync(
-        "tests/recordings/nunchux_350094952/minimax-h3-fast-image-to-video_570848961/recording.har",
+        `tests/recordings/nunchux_350094952/${recording}/recording.har`,
         "utf8"
       )
     ) as { log: { entries: HarEntry[] } };

@@ -740,7 +740,7 @@ function liveRegistry() {
       );
     }
     if (
-      type === "i2v" &&
+      (type === "t2v" || type === "i2v") &&
       entry.provider === "nunchux" &&
       entry.dotPath === "v1.videos.generations"
     ) {

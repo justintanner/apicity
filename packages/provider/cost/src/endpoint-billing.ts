@@ -199,6 +199,15 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
   ...rows(
     "nunchux",
     {
+      kind: "metered",
+      unit: "tokens",
+      source: { url: "https://api.nunchux.com/pricing", asOf: "2026-12-01" },
+    },
+    ["POST v2.bytedance.contents.generations.tasks"]
+  ),
+  ...rows(
+    "nunchux",
+    {
       kind: "free",
       reason:
         "Free account balance read; counts toward RPM but takes no job slot",

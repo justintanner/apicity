@@ -1047,6 +1047,7 @@ nunchux	v1.credits	GET	cheap	Free account credit balance read; no job slot or co
 nunchux	v1.google.v1beta.interactions	POST	prohibitive	Media generation costs depend on model and inputs
 nunchux	v1.minimax.v2.query.videoGeneration	GET	cheap	Free task status poll; no job slot or compute charge
 nunchux	v1.minimax.v2.videoGeneration	POST	prohibitive	Media generation costs depend on model and inputs
+nunchux	v2.bytedance.contents.generations.tasks	POST	prohibitive	Media generation costs depend on model and inputs
 nunchux	v2.bytedance.contents.generations.tasks.retrieve	GET	cheap	Free task status poll; no job slot or compute charge
 nunchux	v2.openai.images.edits	POST	prohibitive	Media generation costs depend on model and inputs
 nunchux	v2.openai.images.generations	POST	prohibitive	Media generation costs depend on model and inputs

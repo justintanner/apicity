@@ -2,6 +2,9 @@ import { expect } from "vitest";
 import {
   createNunchux,
   type NunchuxAlibabaVideoSynthesisRequest,
+  type NunchuxBytedanceGenerationTasksRequest,
+  type NunchuxBytedanceV2GenerationTasksRequest,
+  type NunchuxBytedanceTaskResponse,
 } from "@apicity/nunchux";
 import type { PollyContext } from "./harness";
 
@@ -90,16 +93,42 @@ export async function recordNunchuxAlibabaTask(
   return task;
 }
 
-// bytedance adapter (ac-1zu8fr.11)
-export async function recordNunchuxBytedanceTask(
-  body: import("@apicity/nunchux").NunchuxBytedanceGenerationTasksRequest,
+export function recordNunchuxBytedanceTask(
+  body: NunchuxBytedanceGenerationTasksRequest,
   ctx: PollyContext
 ) {
   const tasks = nunchuxClient().v1.bytedance.contents.generations.tasks;
+  return recordBytedanceResult(
+    () => tasks(body),
+    tasks.retrieve,
+    body.model,
+    ctx
+  );
+}
+
+export function recordNunchuxBytedanceV2Task(
+  body: NunchuxBytedanceV2GenerationTasksRequest,
+  ctx: PollyContext
+) {
+  const tasks = nunchuxClient().v2.bytedance.contents.generations.tasks;
+  return recordBytedanceResult(
+    () => tasks(body),
+    tasks.retrieve,
+    body.model,
+    ctx
+  );
+}
+
+async function recordBytedanceResult(
+  submit: () => Promise<{ id: string }>,
+  poll: (id: string) => Promise<NunchuxBytedanceTaskResponse>,
+  model: string,
+  ctx: PollyContext
+) {
   const task = await recordNunchuxTask(
     {
-      submit: async () => (await tasks(body)).id,
-      poll: tasks.retrieve,
+      submit: async () => (await submit()).id,
+      poll,
       status: (task) => task.status,
       isSuccess: (status) => status === "succeeded",
       isFailure: (status) =>
@@ -108,7 +137,7 @@ export async function recordNunchuxBytedanceTask(
     },
     ctx
   );
-  expect(task.model).toBe(body.model);
+  expect(task.model).toBe(model);
   return task;
 }
 

@@ -22,7 +22,7 @@ function hasSeedanceReferenceVideo(p: Record<string, unknown>): boolean {
   );
 }
 
-type SeedanceVersion = "2.0" | "2.5";
+type SeedanceVersion = "2.0" | "2.5" | "2.5-flash";
 
 function nunchuxSeedanceTokens(
   version: SeedanceVersion,
@@ -33,6 +33,8 @@ function nunchuxSeedanceTokens(
     p.duration === undefined ? hints?.durationSeconds : p.duration;
   if (typeof seconds !== "number" || !Number.isInteger(seconds) || seconds < 4)
     return "Seedance requires the output duration in whole seconds (at least 4). Supply duration or costHints.durationSeconds.";
+  if (version === "2.5-flash" && seconds > 30)
+    return "Seedance 2.5 Flash accepts at most 30 output seconds.";
   const resolution = p.resolution === undefined ? "720p" : p.resolution;
   if (
     resolution !== "480p" &&
@@ -58,7 +60,7 @@ function nunchuxSeedanceTokens(
   // The 2.5 first-frame receipt reports an adaptive 281:374 shape. At 480p
   // the matching integer dimensions are 562 x 748: 97 frames yield
   // 39,820.77 tokens and the vendor billed 39,820 whole tokens.
-  if (version === "2.5" && resolution === "480p" && ratio === "281:374")
+  if (version !== "2.0" && resolution === "480p" && ratio === "281:374")
     return Math.floor(seedanceTokens([562, 748], seconds, inputSeconds));
   const sizes = version === "2.0" ? SEEDANCE_2P0_SIZES : SEEDANCE_2P5_SIZES;
   const shapes = sizes[resolution]!;
@@ -397,6 +399,14 @@ export const nunchux: Record<string, ModelPricing> = {
   // Both feeds list 480p|720p/default at $10.70/M completion tokens and
   // 480p|720p/video_input at $6.40/M. Neither feed splits the rate by audio.
   // A silent 480p, 16:9, 4-second render reported 38,830 completion tokens.
+  "dreamina-seedance-2-5-flash-261115": seedancePricing(
+    "2.5-flash",
+    {
+      default: 7 / 1e6,
+      video_input: 4.3 / 1e6,
+    },
+    "2026-12-01"
+  ),
   "dreamina-seedance-2-5-260628": seedancePricing("2.5", {
     default: 10.7 / 1e6,
     video_input: 6.4 / 1e6,

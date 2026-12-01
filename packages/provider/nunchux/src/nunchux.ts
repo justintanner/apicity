@@ -18,7 +18,9 @@ import {
   NunchuxAlibabaVideoSynthesisRequestSchema,
   type NunchuxAlibabaVideoSynthesisRequest,
   NunchuxBytedanceGenerationTasksRequestSchema,
+  NunchuxBytedanceV2GenerationTasksRequestSchema,
   type NunchuxBytedanceGenerationTasksRequest,
+  type NunchuxBytedanceV2GenerationTasksRequest,
   NunchuxGoogleInteractionsRequestSchema,
   type NunchuxGoogleInteractionsRequest,
   NunchuxMinimaxVideoGenerationRequestSchema,
@@ -246,19 +248,35 @@ export function createNunchux(options: NunchuxOptions = {}): NunchuxProvider {
       bytedance: {
         contents: {
           generations: {
-            tasks: {
-              // GET https://api.nunchux.com/v2/bytedance/contents/generations/tasks/{task_id}
-              // Docs: https://docs.nunchux.ai/partner-models/seedance
-              retrieve: async (taskId: string, signal?: AbortSignal) => {
-                const task_id = taskId;
-                return request<NunchuxBytedanceTaskResponse>(
-                  "GET",
-                  `/v2/bytedance/contents/generations/tasks/${encodeURIComponent(task_id)}`,
-                  undefined,
+            // POST https://api.nunchux.com/v2/bytedance/contents/generations/tasks
+            // Docs: https://docs.nunchux.ai/partner-models/seedance
+            tasks: Object.assign(
+              async (
+                body: NunchuxBytedanceV2GenerationTasksRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<NunchuxBytedanceGenerationTaskCreateResponse>(
+                  "POST",
+                  "/v2/bytedance/contents/generations/tasks",
+                  body,
                   signal
                 );
               },
-            },
+              {
+                schema: NunchuxBytedanceV2GenerationTasksRequestSchema,
+                // GET https://api.nunchux.com/v2/bytedance/contents/generations/tasks/{task_id}
+                // Docs: https://docs.nunchux.ai/partner-models/seedance
+                retrieve: async (taskId: string, signal?: AbortSignal) => {
+                  const task_id = taskId;
+                  return request<NunchuxBytedanceTaskResponse>(
+                    "GET",
+                    `/v2/bytedance/contents/generations/tasks/${encodeURIComponent(task_id)}`,
+                    undefined,
+                    signal
+                  );
+                },
+              }
+            ),
           },
         },
       },

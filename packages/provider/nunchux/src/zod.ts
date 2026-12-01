@@ -237,6 +237,45 @@ export type NunchuxBytedanceGenerationTasksRequest = z.input<
   typeof NunchuxBytedanceGenerationTasksRequestSchema
 >;
 
+export const NunchuxBytedanceV2GenerationTasksRequestSchema = z.object({
+  model: z
+    .enum(["dreamina-seedance-2-5-flash-261115"])
+    .or(
+      z.string().regex(/^(dreamina-)?seedance-\d+-\d+-flash(-[a-z]+)*-\d{6}$/)
+    ),
+  content: NunchuxBytedanceGenerationTasksRequestSchema.shape.content.refine(
+    (items) => {
+      const hasFrame = items.some(
+        (item) => item.type === "image_url" && item.role !== "reference_image"
+      );
+      const hasReference = items.some(
+        (item) =>
+          item.type === "audio_url" ||
+          item.type === "video_url" ||
+          (item.type === "image_url" && item.role === "reference_image")
+      );
+      return !(hasFrame && hasReference);
+    },
+    "First and last frames cannot be combined with reference media."
+  ),
+  duration: z
+    .number()
+    .int()
+    .min(4)
+    .max(30)
+    .optional()
+    .describe("Output length in whole seconds, 4 to 30."),
+  resolution: z
+    .enum(["480p", "720p"])
+    .optional()
+    .describe("Output resolution. Nunchux defaults to 720p."),
+  generate_audio:
+    NunchuxBytedanceGenerationTasksRequestSchema.shape.generate_audio,
+});
+export type NunchuxBytedanceV2GenerationTasksRequest = z.input<
+  typeof NunchuxBytedanceV2GenerationTasksRequestSchema
+>;
+
 const NunchuxGeminiImageModelAliasSchema = z
   .string()
   .regex(/^gemini-[a-z0-9.-]+$/);

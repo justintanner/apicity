@@ -1145,6 +1145,11 @@ export const FRONTIER = {
             dotPath: "api.v0.generate",
             modelId: "Seedance-2.5-Flash",
           },
+          {
+            provider: "nunchux",
+            dotPath: "v2.bytedance.contents.generations.tasks",
+            modelId: "dreamina-seedance-2-5-flash-261115",
+          },
         ],
       },
       {

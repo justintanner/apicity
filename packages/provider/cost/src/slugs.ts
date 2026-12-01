@@ -1108,6 +1108,7 @@ export const MODEL_SLUGS = {
     // Same Prime grade kie, fal and Alibaba sell as wan3p0p.
     "wan3.0-video-prime": "wan3p0p",
     "dreamina-seedance-2-5-260628": "sd2p5",
+    "dreamina-seedance-2-5-flash-261115": "sd2p5flash",
     "wan2.7-t2v": "wan2p7",
     "wan2.7-i2v": "wan2p7",
     "wan2.7-r2v": "wan2p7",
@@ -2321,6 +2322,7 @@ export const MODEL_DISPLAY = {
     "wan3.0-video": "Wan 3.0",
     "wan3.0-video-prime": "Wan 3.0 Prime",
     "dreamina-seedance-2-5-260628": "Seedance 2.5",
+    "dreamina-seedance-2-5-flash-261115": "Seedance 2.5 Flash",
     "wan2.7-t2v": "Wan 2.7",
     "wan2.7-i2v": "Wan 2.7",
     "wan2.7-r2v": "Wan 2.7",

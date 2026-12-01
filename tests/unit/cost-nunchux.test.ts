@@ -707,6 +707,91 @@ describe("Nunchux Seedance 2.0 pricing", () => {
   });
 });
 
+describe("Nunchux Seedance 2.5 Flash pricing", () => {
+  const har = JSON.parse(
+    readFileSync(
+      "tests/recordings/nunchux_350094952/seedance-2-5-flash-image-to-video_1072552811/recording.har",
+      "utf8"
+    )
+  ) as { log: { entries: HarEntry[] } };
+  const payload = JSON.parse(
+    har.log.entries[0]!.request.postData!.text!
+  ) as Record<string, unknown>;
+  const receipt = JSON.parse(
+    har.log.entries.at(-1)!.response.content.text!
+  ) as { ratio: string; usage: { completion_tokens: number } };
+  const request = { provider: "nunchux" as const, payload };
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/nunchux-evidence/nunchux-seedance-2-5-flash-2026-12-01.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    feeds: Record<
+      string,
+      {
+        prices: {
+          basis: string;
+          credits: number;
+          match: { resolution: string; video_input: boolean };
+        }[];
+      }
+    >;
+  };
+
+  it("reconciles the recorded first frame to its settled charge", () => {
+    expect(receipt.usage.completion_tokens).toBe(39820);
+    const estimate = computeEstimate({
+      ...request,
+      costHints: { aspectRatio: receipt.ratio },
+    });
+    expect(estimate.warnings).toEqual([]);
+    expect(estimate.usd).toBeCloseTo(0.27874, 9);
+  });
+
+  it.each(evidence.feeds["https://api.nunchux.com/pricing"]!.prices)(
+    "matches the published $match.resolution rate with video input $match.video_input",
+    ({ basis, credits, match }) => {
+      expect(basis).toBe("per_1m_tokens");
+      const content = match.video_input
+        ? [{ type: "video_url" }]
+        : [{ type: "text", text: "A still camera." }];
+      const estimate = computeEstimate({
+        provider: "nunchux",
+        payload: {
+          model: evidence.model,
+          duration: 4,
+          resolution: match.resolution,
+          content,
+        },
+        costHints: match.video_input ? { inputDurationSeconds: 4 } : undefined,
+      });
+      const tokens =
+        match.resolution === "480p"
+          ? match.video_input
+            ? 77260
+            : 38830
+          : match.video_input
+            ? 173700
+            : 87300;
+      expect(estimate.warnings).toEqual([]);
+      expect(estimate.usd).toBeCloseTo((tokens * credits) / 1e6, 9);
+    }
+  );
+
+  it("rejects unpublished tiers and out-of-range durations", () => {
+    for (const invalid of [{ resolution: "1080p" }, { duration: 31 }]) {
+      const est = computeEstimate({
+        ...request,
+        payload: { ...payload, ...invalid },
+      });
+      expect(est.usd).toBe(0);
+      expect(est.warnings.length).toBeGreaterThan(0);
+    }
+  });
+});
+
 describe("Nunchux Seedance 2.0 family list rates", () => {
   // Both feeds' 2.0, 2.0 Fast and 2.0 Mini rows, read 2026-11-30.
   const pin = JSON.parse(

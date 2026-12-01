@@ -475,6 +475,13 @@ export const wavespeed: Record<string, ModelPricing> = {
       asOf: "2026-12-01",
     },
   },
+  "alibaba/wan-3.0-prime/image-to-video-spicy": {
+    ...wan3p0PrimeVideoPricing,
+    source: {
+      ...source("alibaba/wan-3.0-prime/image-to-video-spicy"),
+      asOf: "2026-12-01",
+    },
+  },
   "alibaba/wan-3.0-prime/reference-to-video": {
     ...wan3p0PrimeVideoPricing,
     units: (p, hints) => {

@@ -5062,3 +5062,67 @@ describe("WaveSpeed Wan 3.0 Prime reference-to-video", () => {
     ).toBe(true);
   });
 });
+
+describe("WaveSpeed Wan 3.0 Prime Spicy image-to-video", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.alibaba.wan3p0Prime
+    .imageToVideoSpicy.schema;
+  const catalog = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/alibaba-wan-3.0-prime-image-to-video-spicy-2026-12-01.json",
+      "utf8"
+    )
+  ).request_schema as {
+    required: string[];
+    properties: {
+      aspect_ratio: { enum: string[] };
+      resolution: { enum: string[]; default: string };
+      duration: { minimum: number; maximum: number; default: number };
+      enable_prompt_expansion: { default: boolean };
+      generate_audio: { default: boolean };
+    };
+  };
+  const input = { image: "cat.jpg" };
+
+  it("accepts an image alone or with a prompt and a target frame", () => {
+    expect(Object.keys(schema.shape).sort()).toEqual(
+      Object.keys(catalog.properties).sort()
+    );
+    expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
+    expect(schema.parse(input)).toEqual(input);
+    expect(schema.safeParse({ prompt: "Animate." }).success).toBe(false);
+    expect(
+      schema.safeParse({
+        ...input,
+        prompt: "Blink.",
+        last_image: "end.jpg",
+        seed: -1,
+      }).success
+    ).toBe(true);
+    expect(schema.safeParse({ ...input, seed: 1.5 }).success).toBe(false);
+  });
+
+  it("reflects the live defaults, duration limits and output choices", () => {
+    for (const key of ["resolution", "aspect_ratio"] as const) {
+      expect(schema.shape[key].unwrap().options).toEqual(
+        catalog.properties[key].enum
+      );
+    }
+    for (const key of [
+      "duration",
+      "resolution",
+      "enable_prompt_expansion",
+      "generate_audio",
+    ] as const) {
+      expect(schema.shape[key].description?.replaceAll("`", "")).toContain(
+        `WaveSpeed default: ${catalog.properties[key].default}`
+      );
+    }
+    const { minimum, maximum } = catalog.properties.duration;
+    for (const duration of [minimum, maximum]) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(true);
+    }
+    for (const duration of [minimum - 1, 2.5, maximum + 1]) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(false);
+    }
+  });
+});

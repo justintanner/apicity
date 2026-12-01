@@ -1,0 +1,209 @@
+{
+  "asOf": "2026-12-01",
+  "model": "alibaba/wan-3.0-prime/text-to-video",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/alibaba/wan-3.0-prime/text-to-video",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "aspect_ratio": {
+        "default": "16:9",
+        "description": "The aspect ratio of the generated video.",
+        "enum": ["16:9", "9:16", "1:1", "4:3", "3:4"],
+        "type": "string"
+      },
+      "duration": {
+        "default": 5,
+        "description": "The duration of the generated media in seconds (2-30s).",
+        "maximum": 30,
+        "minimum": 2,
+        "type": "integer",
+        "x-ui-component": "slider"
+      },
+      "enable_prompt_expansion": {
+        "default": false,
+        "description": "If set to true, the prompt optimizer will be enabled.",
+        "type": "boolean"
+      },
+      "generate_audio": {
+        "default": true,
+        "description": "Whether to include audio in the generated video.",
+        "type": "boolean",
+        "x-aliases": ["enable_audio"]
+      },
+      "prompt": {
+        "description": "The positive prompt for the generation.",
+        "type": "string"
+      },
+      "resolution": {
+        "default": "720p",
+        "description": "The resolution of the generated video.",
+        "enum": ["480p", "720p", "1080p"],
+        "type": "string"
+      },
+      "seed": {
+        "description": "The random seed to use for the generation. -1 means a random seed will be used.",
+        "type": "integer"
+      }
+    },
+    "required": ["prompt"],
+    "type": "object",
+    "x-order-properties": [
+      "prompt",
+      "resolution",
+      "aspect_ratio",
+      "duration",
+      "enable_prompt_expansion",
+      "generate_audio",
+      "seed"
+    ]
+  },
+  "base_price": 0.15,
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "quotes": [
+    {
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "480p",
+        "duration": 2,
+        "generate_audio": false
+      },
+      "model_id": "alibaba/wan-3.0-prime/text-to-video",
+      "price": 0.15,
+      "discounted_price": 0.135,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise."
+      },
+      "model_id": "alibaba/wan-3.0-prime/text-to-video",
+      "price": 0.75,
+      "discounted_price": 0.675,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "480p",
+        "duration": 2
+      },
+      "model_id": "alibaba/wan-3.0-prime/text-to-video",
+      "price": 0.15,
+      "discounted_price": 0.135,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "480p",
+        "duration": 5
+      },
+      "model_id": "alibaba/wan-3.0-prime/text-to-video",
+      "price": 0.375,
+      "discounted_price": 0.3375,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "480p",
+        "duration": 30
+      },
+      "model_id": "alibaba/wan-3.0-prime/text-to-video",
+      "price": 2.25,
+      "discounted_price": 2.025,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "720p",
+        "duration": 2
+      },
+      "model_id": "alibaba/wan-3.0-prime/text-to-video",
+      "price": 0.3,
+      "discounted_price": 0.27,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "720p",
+        "duration": 5
+      },
+      "model_id": "alibaba/wan-3.0-prime/text-to-video",
+      "price": 0.75,
+      "discounted_price": 0.675,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "720p",
+        "duration": 30
+      },
+      "model_id": "alibaba/wan-3.0-prime/text-to-video",
+      "price": 4.5,
+      "discounted_price": 4.05,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "1080p",
+        "duration": 2
+      },
+      "model_id": "alibaba/wan-3.0-prime/text-to-video",
+      "price": 0.6,
+      "discounted_price": 0.54,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "1080p",
+        "duration": 5
+      },
+      "model_id": "alibaba/wan-3.0-prime/text-to-video",
+      "price": 1.5,
+      "discounted_price": 1.35,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "1080p",
+        "duration": 30
+      },
+      "model_id": "alibaba/wan-3.0-prime/text-to-video",
+      "price": 9,
+      "discounted_price": 8.1,
+      "discount_rate": 90,
+      "currency": "USD"
+    },
+    {
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "enable_prompt_expansion": true,
+        "aspect_ratio": "4:3",
+        "seed": -1,
+        "generate_audio": true
+      },
+      "model_id": "alibaba/wan-3.0-prime/text-to-video",
+      "price": 0.75,
+      "discounted_price": 0.675,
+      "discount_rate": 90,
+      "currency": "USD"
+    }
+  ]
+}

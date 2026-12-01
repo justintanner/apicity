@@ -241,6 +241,7 @@ describe("apicity frontier", () => {
     expect(err).toEqual([]);
     const table = out.join("\n");
     expect(table).toContain("alibaba.wan3p0.textToVideo");
+    expect(table).toContain("api.v3.alibaba.wan3p0Prime.textToVideo");
     expect(table).toContain("wan/3-0-video-prime");
     expect(table).toContain("MiniMax-H3");
     // SkyReels V4 left the t2v board on 2026-11-19; Hyperflow H3 entered.

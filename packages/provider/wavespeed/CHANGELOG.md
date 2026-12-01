@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.alibaba.wan3p0Prime.textToVideo` with optional audio, prompt expansion, seed and five aspect ratios. (ac-ee0yc3).
+
 - Add `api.v3.alibaba.wan3p0Prime.imageToVideo` with controls for last frame, aspect ratio, duration, audio, prompt expansion and seed. (ac-06aw7u).
 
 - Add `api.v3.kwaivgi.klingV4p0.videoExtend` to append a prompted continuation with an optional target end frame. (ac-m1slfe).

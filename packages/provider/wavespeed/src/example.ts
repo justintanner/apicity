@@ -122,6 +122,17 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.alibaba.wan3p0Prime.textToVideo": {
+    "source": "wavespeed/alibaba-wan-3-0-prime-text-to-video",
+    "payload": {
+      "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+      "resolution": "480p",
+      "duration": 2,
+      "generate_audio": false
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.blackForestLabs.flux3.imageToVideo": {
     "source": "wavespeed/black-forest-labs-flux-3-image-to-video",
     "payload": {

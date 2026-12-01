@@ -717,6 +717,11 @@ export const FRONTIER = {
             pricingKey: "alibaba/wan-3.0/text-to-video",
           },
           {
+            provider: "wavespeed",
+            dotPath: "api.v3.alibaba.wan3p0Prime.textToVideo",
+            pricingKey: "alibaba/wan-3.0-prime/text-to-video",
+          },
+          {
             provider: "nunchux",
             dotPath: "v1.alibaba.services.aigc.videoGeneration.videoSynthesis",
             modelId: "wan3.0-video",

@@ -51,6 +51,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add Nunchux MiniMax H3 Fast image-to-video with synchronous clip delivery and pricing by requested seconds, tier and short edge. (ac-6fwqso).
+
 - Add a recorded prompt-only text-to-video example for Nunchux Seedance 2.5 Flash with its settled token charge. (ac-v2l9uo).
 
 - Add recorded reference-image video generation with Nunchux Seedance 2.5 Flash at 480p on the v2 task endpoint. (ac-x2kti7).

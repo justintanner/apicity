@@ -84,6 +84,27 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST v1.videos.generations": {
+    "source": "nunchux/minimax-h3-fast-image-to-video",
+    "payload": {
+      "model": "nunchux-minimax-h3-fast-fl2va",
+      "prompt": "The cat blinks and turns toward the window.",
+      "refs": [
+        {
+          "role": "first_frame",
+          "url": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        }
+      ],
+      "duration": 4,
+      "tier": "radical_value",
+      "extra": {
+        "short_edge": 480
+      },
+      "response_format": "url"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST v2.bytedance.contents.generations.tasks": {
     "source": "nunchux/seedance-2-5-flash-image-to-video",
     "payload": {

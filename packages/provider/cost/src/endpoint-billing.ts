@@ -252,6 +252,20 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "nunchux",
     {
       kind: "metered",
+      unit: "seconds",
+      reason:
+        "Bills requested video seconds at the performance tier and short edge. First and last frame images are included.",
+      source: {
+        url: "https://docs.nunchux.ai/nunchux-optimized/minimax-h3-fast",
+        asOf: "2026-12-01",
+      },
+    },
+    ["POST v1.videos.generations"]
+  ),
+  ...rows(
+    "nunchux",
+    {
+      kind: "metered",
       unit: "tokens",
       source: { url: "https://nunchux.ai/pricing", asOf: "2026-11-19" },
     },

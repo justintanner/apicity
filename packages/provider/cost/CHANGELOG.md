@@ -41,6 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price Nunchux MiniMax H3 Fast frame generation by requested seconds. Radical Value costs $0.018/s at 480 pixels and $0.024/s at 768 pixels. Radical Speed costs $0.022/s and $0.030/s, respectively. (ac-6fwqso).
+
 - Price Nunchux Seedance 2.5 Flash at $7.00 per million video tokens, or $4.30 with reference video, at both 480p and 720p. (ac-ken4jb).
 
 - Price WaveSpeed Wan 3.0 Spicy image-to-video at $0.05, $0.10 or $0.20 per output second at 480p, 720p or 1080p, respectively. (ac-nywtjm).

@@ -21,6 +21,55 @@ afterEach(() => {
 });
 
 describe("nunchux", () => {
+  it("validates the H3 Fast frame roles, render controls and output format", () => {
+    const { schema } = createNunchux().v1.videos.generations;
+    const body = schema.parse(examples["POST v1.videos.generations"]!.payload);
+    const frame = body.refs![0]!;
+    expect(frame.role).toBe("first_frame");
+    const promptOnly = {
+      model: body.model,
+      prompt: "A paper boat moves across a pond.",
+    };
+    expect(schema.parse(promptOnly)).toEqual(promptOnly);
+    for (const duration of [4, 5.1667, 15]) {
+      expect(
+        schema.safeParse({
+          ...body,
+          duration,
+          refs: [frame, { ...frame, role: "last_frame" }],
+        }).success
+      ).toBe(true);
+    }
+    for (const invalid of [
+      { model: "nunchux-minimax-h3-fast-ref2va" },
+      { duration: 3.99 },
+      { duration: 15.01 },
+      { refs: [frame, frame] },
+      { refs: [{ ...frame, url: "http://example.com/cat.jpg" }] },
+      { refs: [{ ...frame, role: "reference_image" }] },
+      { extra: { short_edge: 1080 } },
+      { extra: { aspect_ratio: "2:1" } },
+      { prompt_expansion: "custom" },
+      { tier: "fast" },
+      { n: 2 },
+      { response_format: "mp4" },
+      { width: 1024 },
+    ]) {
+      expect(schema.safeParse({ ...body, ...invalid }).success).toBe(false);
+    }
+    expect(
+      schema.safeParse({
+        ...body,
+        extra: { short_edge: 768, aspect_ratio: "9:16" },
+        prompt_expansion: "balanced",
+        seed: 3,
+        n: 1,
+        content_moderation: true,
+        response_format: "b64_json",
+      }).success
+    ).toBe(true);
+  });
+
   it("parses the recorded Wan video request and rejects image models and off-grid controls", () => {
     const { schema } =
       createNunchux().v1.alibaba.services.aigc.videoGeneration.videoSynthesis;

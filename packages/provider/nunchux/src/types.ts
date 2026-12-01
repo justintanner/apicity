@@ -8,7 +8,9 @@ import type {
   NunchuxGoogleInteractionsRequest,
   NunchuxGoogleInteractionsRequestSchema,
   NunchuxMinimaxVideoGenerationRequest,
+  NunchuxVideosGenerationsRequest,
   NunchuxMinimaxVideoGenerationRequestSchema,
+  NunchuxVideosGenerationsRequestSchema,
   NunchuxOpenAiImagesEditsRequest,
   NunchuxOpenAiImagesEditsRequestSchema,
   NunchuxOpenAiImagesGenerationsRequest,
@@ -32,6 +34,7 @@ export interface NunchuxOptions {
   /** Sent as Authorization: Bearer; defaults to NUNCHUX_API_KEY. */
   apiKey?: string;
   baseURL?: string;
+  /** Request timeout in milliseconds. Defaults to 120000 for synchronous video generation and 60000 for other requests. */
   timeout?: number;
   fetch?: typeof fetch;
 }
@@ -200,6 +203,36 @@ export interface NunchuxBytedanceNamespace {
   contents: NunchuxBytedanceContentsNamespace;
 }
 
+export interface NunchuxVideosGenerationsResponse {
+  created: number;
+  model: string;
+  tier: "radical_speed" | "radical_value";
+  seed: number;
+  usage?: { output_seconds: number };
+  metrics?: { inference_time: number };
+  prompt_expansion?: { mode: string; outcome: string };
+  data: {
+    b64_json?: string;
+    url?: string;
+    width?: number;
+    height?: number;
+    duration?: number;
+    frames?: number;
+    frame_rate?: number;
+    revised_prompt?: string;
+  }[];
+}
+
+export interface NunchuxVideosNamespace {
+  generations: {
+    (
+      body: NunchuxVideosGenerationsRequest,
+      signal?: AbortSignal
+    ): Promise<NunchuxVideosGenerationsResponse>;
+    schema: typeof NunchuxVideosGenerationsRequestSchema;
+  };
+}
+
 export interface NunchuxV1Namespace {
   alibaba: NunchuxAlibabaNamespace;
   bytedance: NunchuxBytedanceNamespace;
@@ -207,6 +240,7 @@ export interface NunchuxV1Namespace {
   credits(signal?: AbortSignal): Promise<NunchuxCreditsResponse>;
   google: NunchuxGoogleNamespace;
   minimax: NunchuxMinimaxNamespace;
+  videos: NunchuxVideosNamespace;
 }
 
 export interface NunchuxProvider {

@@ -462,6 +462,44 @@ export const nunchux: Record<string, ModelPricing> = {
   // /pricing and /v1/pricing quote MiniMax-H3 at 0.072 / 0.117 per second
   // (768P / 2K), 5 input images free and 0.036 per extra image, after
   // MiniMax's standard 10% discount. The table stores list USD.
+  "nunchux-minimax-h3-fast-fl2va": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (payload) => {
+      const seconds =
+        payload.duration === undefined ? 5.1667 : payload.duration;
+      return typeof seconds === "number" && seconds >= 4 && seconds <= 15
+        ? seconds
+        : undefined;
+    },
+    select: [
+      {
+        name: "tier",
+        required: true,
+        pick: (p) =>
+          p.tier === undefined ? "radical_speed" : asString(p.tier),
+      },
+      {
+        name: "short_edge",
+        required: true,
+        pick: (p) => {
+          const size = asObject(p.extra)?.short_edge;
+          return size === undefined
+            ? "768"
+            : typeof size === "number"
+              ? String(size)
+              : undefined;
+        },
+      },
+    ],
+    rates: {
+      "radical_value|480": 0.018,
+      "radical_value|768": 0.024,
+      "radical_speed|480": 0.022,
+      "radical_speed|768": 0.03,
+    },
+    source: { url: "https://api.nunchux.com/pricing", asOf: "2026-12-01" },
+  },
   "MiniMax-H3": {
     kind: "perUnit",
     unit: "seconds",

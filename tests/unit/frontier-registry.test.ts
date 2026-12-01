@@ -21,6 +21,7 @@ import {
   NunchuxBytedanceV2GenerationTasksRequestSchema,
   NunchuxGoogleInteractionsRequestSchema,
   NunchuxMinimaxVideoGenerationRequestSchema,
+  NunchuxVideosGenerationsRequestSchema,
   NunchuxOpenAiImagesEditsRequestSchema,
   NunchuxOpenAiImagesGenerationsRequestSchema,
 } from "@apicity/nunchux";
@@ -736,6 +737,15 @@ function liveRegistry() {
     ) {
       return NunchuxBytedanceV2GenerationTasksRequestSchema.shape.model.options[0].options.some(
         (id) => id === entry.modelId
+      );
+    }
+    if (
+      type === "i2v" &&
+      entry.provider === "nunchux" &&
+      entry.dotPath === "v1.videos.generations"
+    ) {
+      return NunchuxVideosGenerationsRequestSchema.shape.model.options[0].options.some(
+        (id) => entry.modelId === id
       );
     }
     // MiniMax-H3 serves t2v, i2v and r2v on the one call.

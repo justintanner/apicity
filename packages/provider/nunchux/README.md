@@ -31,7 +31,7 @@ const nunchux = createNunchux({ apiKey: process.env.NUNCHUX_API_KEY! });
 
 ## API Reference
 
-12 endpoints across 6 groups. Each method mirrors an upstream URL path.
+13 endpoints across 7 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -249,6 +249,25 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await nunchux.v2.openai.images.generations({ /* ... */ });
+```
+
+Source: [`packages/provider/nunchux/src/nunchux.ts`](src/nunchux.ts)
+
+</details>
+
+### videos
+
+<details>
+<summary><code>POST</code> <b><code>nunchux.v1.videos.generations</code></b></summary>
+
+<code>POST https://api.nunchux.com/v1/videos/generations</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://docs.nunchux.ai/nunchux-optimized/minimax-h3-fast)
+
+```typescript
+const res = await nunchux.v1.videos.generations({ /* ... */ });
 ```
 
 Source: [`packages/provider/nunchux/src/nunchux.ts`](src/nunchux.ts)

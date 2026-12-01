@@ -920,33 +920,115 @@ const kling4AspectRatios = [
   "4:3",
   "3:4",
 ] as const;
+const kling4OmniImage = z.strictObject({
+  type: z.enum(["first_frame", "middle_frame", "last_frame", "refer_image"]),
+  url: kling4ImageUrl,
+  id: kling4InputId,
+});
+const kling4OmniVideo = z.strictObject({
+  type: z.enum(["base_video", "feature_video"]),
+  url: z
+    .httpUrl()
+    .describe(
+      "Public MP4 or MOV, up to 300 MB, 3–30 seconds, 700–4553 pixels, 24–60 fps."
+    ),
+  id: kling4InputId,
+});
+const kling4OmniElement = z.strictObject({
+  type: z.literal("element"),
+  element_id: z.string().min(1),
+  id: kling4InputId,
+});
+const kling4OmniVoice = z.strictObject({
+  type: z.literal("voice"),
+  voice_id: z.string().min(1),
+  id: kling4InputId,
+});
 const kling4OmniItem = z.discriminatedUnion("type", [
   kling4PromptItem,
-  z.strictObject({
-    type: z.enum(["first_frame", "middle_frame", "last_frame", "refer_image"]),
-    url: kling4ImageUrl,
-    id: kling4InputId,
-  }),
-  z.strictObject({
-    type: z.enum(["base_video", "feature_video"]),
-    url: z
-      .httpUrl()
-      .describe(
-        "Public MP4 or MOV, up to 300 MB, 3–30 seconds, 700–4553 pixels, 24–60 fps."
-      ),
-    id: kling4InputId,
-  }),
-  z.strictObject({
-    type: z.literal("element"),
-    element_id: z.string().min(1),
-    id: kling4InputId,
-  }),
-  z.strictObject({
-    type: z.literal("voice"),
-    voice_id: z.string().min(1),
-    id: kling4InputId,
-  }),
+  kling4OmniImage,
+  kling4OmniVideo,
+  kling4OmniElement,
+  kling4OmniVoice,
 ]);
+const kling4OmniSettings = kling4Settings.extend({
+  aspect_ratio: z
+    .enum(["adaptive", ...kling4AspectRatios])
+    .optional()
+    .describe("Defaults to adaptive, following the prompt and inputs."),
+  audio: z
+    .enum(["native", "original"])
+    .optional()
+    .describe(
+      "Defaults to native sound. Original keeps the soundtrack of an input video."
+    ),
+  duration: kling4Settings.shape.duration.describe(
+    "Requested output seconds, default 10. An edit with no duration follows the base video."
+  ),
+});
+
+function validateKling4OmniInputs(
+  {
+    contents,
+    settings,
+  }: {
+    contents: z.infer<typeof kling4OmniItem>[];
+    settings?: { audio?: "native" | "original" };
+  },
+  ctx: z.RefinementCtx
+) {
+  const inputs = contents.filter((item) => item.type !== "prompt");
+  if (contents.length - inputs.length !== 1)
+    ctx.addIssue({
+      code: "custom",
+      path: ["contents"],
+      message: "Include exactly one prompt.",
+    });
+  const names = inputs.flatMap((item) =>
+    item.id === undefined ? [] : [item.id]
+  );
+  if (new Set(names).size !== names.length)
+    ctx.addIssue({
+      code: "custom",
+      path: ["contents"],
+      message: "Input IDs must be unique.",
+    });
+  const limits = {
+    image: 10,
+    feature_video: 5,
+    base_video: 1,
+    element: 7,
+    voice: 3,
+  };
+  let hasVideo = false;
+  for (const { type } of inputs) {
+    const group =
+      type === "refer_image" ||
+      type === "first_frame" ||
+      type === "middle_frame" ||
+      type === "last_frame"
+        ? "image"
+        : type;
+    if (--limits[group] < 0)
+      ctx.addIssue({
+        code: "custom",
+        path: ["contents"],
+        message: `Too many ${group} inputs.`,
+      });
+    if (type === "feature_video" || type === "base_video") hasVideo = true;
+  }
+  if (
+    settings?.audio === "original" &&
+    (!hasVideo || inputs.some((item) => item.type === "voice"))
+  ) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["settings", "audio"],
+      message:
+        "Original audio requires an input video and cannot be combined with a voice.",
+    });
+  }
+}
 
 export const NunchuxKling4OmniVideoRequestSchema = z
   .strictObject({
@@ -957,80 +1039,58 @@ export const NunchuxKling4OmniVideoRequestSchema = z
       .describe(
         "One prompt and up to 15 inputs. Reference inputs by their @id."
       ),
-    settings: kling4Settings
-      .extend({
-        aspect_ratio: z
-          .enum(["adaptive", ...kling4AspectRatios])
-          .optional()
-          .describe("Defaults to adaptive, following the prompt and inputs."),
-        audio: z
-          .enum(["native", "original"])
-          .optional()
-          .describe(
-            "Defaults to native sound. Original keeps the soundtrack of an input video."
-          ),
-        duration: kling4Settings.shape.duration.describe(
-          "Requested output seconds, default 10. An edit with no duration follows the base video."
-        ),
-      })
-      .optional(),
+    settings: kling4OmniSettings.optional(),
     options: kling4Options.optional(),
   })
-  .superRefine(({ contents, settings }, ctx) => {
-    const inputs = contents.filter((item) => item.type !== "prompt");
-    if (contents.length - inputs.length !== 1)
-      ctx.addIssue({
-        code: "custom",
-        path: ["contents"],
-        message: "Include exactly one prompt.",
-      });
-    const names = inputs.flatMap((item) =>
-      item.id === undefined ? [] : [item.id]
-    );
-    if (new Set(names).size !== names.length)
-      ctx.addIssue({
-        code: "custom",
-        path: ["contents"],
-        message: "Input IDs must be unique.",
-      });
-    const limits = {
-      image: 10,
-      feature_video: 5,
-      base_video: 1,
-      element: 7,
-      voice: 3,
-    };
-    let hasVideo = false;
-    for (const { type } of inputs) {
-      const group =
-        type === "refer_image" ||
-        type === "first_frame" ||
-        type === "middle_frame" ||
-        type === "last_frame"
-          ? "image"
-          : type;
-      if (--limits[group] < 0)
-        ctx.addIssue({
-          code: "custom",
-          path: ["contents"],
-          message: `Too many ${group} inputs.`,
-        });
-      if (type === "feature_video" || type === "base_video") hasVideo = true;
-    }
-    if (
-      settings?.audio === "original" &&
-      (!hasVideo || inputs.some((item) => item.type === "voice"))
-    ) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["settings", "audio"],
-        message:
-          "Original audio requires an input video and cannot be combined with a voice.",
-      });
-    }
-  });
+  .superRefine(validateKling4OmniInputs);
 export type NunchuxKling4OmniVideoRequest = z.input<
   typeof NunchuxKling4OmniVideoRequestSchema
+>;
+
+const kling4FlashOmniItem = z.discriminatedUnion("type", [
+  kling4PromptItem,
+  kling4OmniImage.extend({ type: z.enum(["first_frame", "refer_image"]) }),
+  kling4OmniVideo.extend({
+    url: z
+      .httpUrl()
+      .describe(
+        "Public MP4 or MOV, up to 300 MB, 700–4553 pixels, 24–60 fps. All input video combined must be 3–20 seconds."
+      ),
+  }),
+  kling4OmniElement,
+]);
+
+export const NunchuxKling4FlashOmniVideoRequestSchema = z
+  .strictObject({
+    contents: z
+      .array(kling4FlashOmniItem)
+      .min(1)
+      .max(16)
+      .describe(
+        "One prompt and up to 15 inputs. Reference inputs by their @id."
+      ),
+    settings: kling4FlashSettings
+      .extend({
+        aspect_ratio: z
+          .enum(kling4AspectRatios)
+          .optional()
+          .describe("Nunchux defaults to 16:9."),
+        audio: kling4OmniSettings.shape.audio,
+      })
+      .optional(),
+    options: kling4FlashOptions.optional(),
+  })
+  .superRefine(validateKling4OmniInputs)
+  .refine(
+    ({ contents }) =>
+      !contents.some((item) => item.type === "element") ||
+      contents.some(
+        (item) => item.type === "base_video" || item.type === "feature_video"
+      ),
+    { path: ["contents"], message: "Flash elements require an input video." }
+  );
+export type NunchuxKling4FlashOmniVideoRequest = z.input<
+  typeof NunchuxKling4FlashOmniVideoRequestSchema
 >;
 
 export const NunchuxKling4TextToVideoRequestSchema = z.strictObject({

@@ -51,6 +51,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add `nunchux.v2.klingai.omniVideo.kling4p0Flash`. Generate video from named references or edit a base video at 720p. (ac-2xutgx).
+
 - Add `nunchux.v2.klingai.imageToVideo.kling4p0Flash`. Animate a first frame at 720p for 3 to 20 seconds, with sound. (ac-ryjpl5).
 
 - Add `nunchux.v2.klingai.tasks(taskIds)` for the free Kling 4.0 Flash lookup at `GET /v2/klingai/tasks`. Each request accepts up to 20 comma-separated IDs and costs $0. (ac-zbd5sp).

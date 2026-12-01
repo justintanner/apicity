@@ -1623,6 +1623,73 @@ describe("Nunchux Kling 4.0 Omni Video", () => {
   });
 });
 
+describe("Nunchux Kling 4.0 Flash Omni video", () => {
+  const quote = (
+    payload: Record<string, unknown>,
+    inputDurationSeconds?: number
+  ) =>
+    estimateEndpoint({
+      provider: "nunchux",
+      method: "POST",
+      dotPath: "v2.klingai.omniVideo.kling4p0Flash",
+      payload,
+      costHints: { inputDurationSeconds },
+    });
+  it("selects the 720p per-output-second rate for images or video", () => {
+    const { pricing } = JSON.parse(
+      readFileSync(
+        "tests/fixtures/nunchux-evidence/kling-4.0-flash-2026-12-01.json",
+        "utf8"
+      )
+    ) as { pricing: { credits: Record<string, { omni: number }> } };
+    for (const type of [
+      "refer_image",
+      "first_frame",
+      "base_video",
+      "feature_video",
+    ]) {
+      const isClip = type === "base_video" || type === "feature_video";
+      const cell = isClip ? "per_sec/std/video_in" : "per_sec/std";
+      const rate = pricing.credits[cell]!.omni;
+      expect(pricing.credits[cell + "/audio_on"]!.omni).toBe(rate);
+      const contents = [
+        { type: "prompt", text: "Pan left." },
+        { type, url: "https://example.com/input" },
+      ];
+      expect(quote({ contents }).usd).toBeCloseTo(10 * rate, 9);
+      for (const duration of [3, 20])
+        expect(
+          quote(
+            { contents, settings: { duration, resolution: "720p" } },
+            isClip ? 4.5 : undefined
+          ).usd
+        ).toBeCloseTo(duration * rate, 9);
+      for (const settings of [{ duration: 21 }, { resolution: "1080p" }])
+        expect(quote({ contents, settings }).status).toBe("unavailable");
+      if (isClip)
+        for (const seconds of [0, 2.9, 20.1])
+          expect(quote({ contents }, seconds).status).toBe("unavailable");
+    }
+  });
+  it("matches the single reference-image submission and settled charge", () => {
+    const har = JSON.parse(
+      readFileSync(
+        "tests/recordings/nunchux_350094952/kling-4-flash-omni-video_3019346036/recording.har",
+        "utf8"
+      )
+    ) as { log: { entries: HarEntry[] } };
+    const posts = har.log.entries.filter(
+      (entry) => entry.request.method === "POST"
+    );
+    expect(posts).toHaveLength(1);
+    const payload = JSON.parse(posts[0]!.request.postData!.text!) as Record<
+      string,
+      unknown
+    >;
+    expect(quote(payload).usd).toBeCloseTo(0.282, 9);
+  });
+});
+
 describe("Nunchux Kling 4.0 text-to-video", () => {
   const { pricing } = JSON.parse(
     readFileSync(

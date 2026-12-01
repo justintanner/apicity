@@ -347,6 +347,15 @@ function kling4HasInput(p: Record<string, unknown>, type: string) {
   );
 }
 
+const hasKling4VideoInput = (p: Record<string, unknown>) =>
+  kling4HasInput(p, "feature_video") || kling4HasInput(p, "base_video");
+
+const kling4OmniVideoInput = {
+  name: "video input",
+  pick: (p: Record<string, unknown>) =>
+    hasKling4VideoInput(p) ? "video" : undefined,
+};
+
 function klingVideoPricing(
   maxDuration: number,
   defaultResolution: string,
@@ -590,21 +599,28 @@ export const nunchux: Record<string, ModelPricing> = {
             "An edit without settings.duration follows the base video. Supply its length in costHints.durationSeconds.",
           ]
         : [],
-    select: [
-      ...kling4VideoPricing.select,
-      {
-        name: "video input",
-        pick: (p) =>
-          kling4HasInput(p, "feature_video") || kling4HasInput(p, "base_video")
-            ? "video"
-            : undefined,
-      },
-    ],
+    select: [...kling4VideoPricing.select, kling4OmniVideoInput],
     rates: {
       ...kling4VideoPricing.rates,
       "720p|video": 0.0942,
       "1080p|video": 0.1413,
     },
+  },
+  "klingai/omni-video/kling-4.0-flash": {
+    ...kling4FlashVideoPricing,
+    units: (payload, hints) => {
+      if (
+        hasKling4VideoInput(payload) &&
+        hints?.inputDurationSeconds !== undefined
+      ) {
+        const seconds = hintInputSeconds(hints);
+        if (seconds === undefined || seconds < 3 || seconds > 20)
+          return undefined;
+      }
+      return kling4FlashVideoPricing.units(payload, hints);
+    },
+    select: [...kling4FlashVideoPricing.select, kling4OmniVideoInput],
+    rates: { ...kling4FlashVideoPricing.rates, "720p|video": 0.063 },
   },
   "klingai/text-to-video/kling-4.0": kling4VideoPricing,
   "nunchux-minimax-h3-fast-fl2va": h3FastPricing,

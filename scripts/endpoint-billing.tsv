@@ -1056,6 +1056,7 @@ nunchux	v1.minimax.v2.videoGeneration	POST	metered	seconds		https://nunchux.ai/p
 nunchux	v1.videos.generations	POST	metered	seconds	Bills requested video seconds at the performance tier and short edge. Reference clip seconds use the output rate. Frame images, reference audio and five reference images are included. Each additional reference image has a tier- and size-specific charge.	https://docs.nunchux.ai/nunchux-optimized/minimax-h3-fast	2026-12-01
 nunchux	v2.bytedance.contents.generations.tasks	POST	metered	tokens		https://api.nunchux.com/pricing	2026-12-01
 nunchux	v2.klingai.imageToVideo.kling4p0Flash	POST	metered	seconds	Kling 4.0 Flash image-to-video bills requested output seconds at 720p. Audio is included.	https://api.nunchux.com/pricing	2026-12-01
+nunchux	v2.klingai.omniVideo.kling4p0Flash	POST	metered	seconds	Kling 4.0 Flash Omni bills requested output seconds at 720p. Video inputs have a separate rate and native or original audio is included.	https://api.nunchux.com/pricing	2026-12-01
 nunchux	v2.openai.images.edits	POST	metered	tokens		https://nunchux.ai/pricing	2026-11-19
 nunchux	v2.openai.images.generations	POST	metered	tokens		https://nunchux.ai/pricing	2026-11-19
 omkar	feed.explore	GET	subscription	calls	Calls draw a monthly plan quota: Basic is free for 1,000 a month; Pro 16 USD for 20,000, Ultra 48 for 100,000, Mega 148 for 400,000. Only HTTP 200 consumes quota, and the flat plan has zero marginal USD.	https://www.omkar.cloud/tools/tiktok-scraper	2026-11-04

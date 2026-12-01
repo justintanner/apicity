@@ -7,6 +7,7 @@
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
+import type { ZodType } from "zod";
 import { describe, expect, it } from "vitest";
 import {
   FRONTIER,
@@ -22,6 +23,7 @@ import {
   NunchuxGoogleInteractionsRequestSchema,
   NunchuxMinimaxVideoGenerationRequestSchema,
   NunchuxKling4OmniVideoRequestSchema,
+  NunchuxKling4FlashOmniVideoRequestSchema,
   NunchuxVideosGenerationsRequestSchema,
   NunchuxOpenAiImagesEditsRequestSchema,
   NunchuxOpenAiImagesGenerationsRequestSchema,
@@ -836,14 +838,20 @@ function liveRegistry() {
   const wavespeed = createWaveSpeed({
     apiKey: "frontier",
   }) as unknown as Record<string, unknown>;
+  const nunchuxOmniSchemas = new Map<string, ZodType>([
+    ["v1.klingai.omniVideo.kling4p0", NunchuxKling4OmniVideoRequestSchema],
+    [
+      "v2.klingai.omniVideo.kling4p0Flash",
+      NunchuxKling4FlashOmniVideoRequestSchema,
+    ],
+  ]);
   const leafDocuments = (
     type: string,
     entry: { provider: string; dotPath: string }
   ) =>
     (entry.provider === "nunchux" &&
-      entry.dotPath === "v1.klingai.omniVideo.kling4p0" &&
       (type === "r2v" || type === "v2v") &&
-      NunchuxKling4OmniVideoRequestSchema.safeParse({
+      nunchuxOmniSchemas.get(entry.dotPath)?.safeParse({
         contents: [
           { type: "prompt", text: "A cat moves" },
           {
@@ -1741,6 +1749,11 @@ describe("frontier video snapshots", () => {
         provider: "nunchux",
         dotPath: "v1.klingai.omniVideo.kling4p0",
         pricingKey: "klingai/omni-video/kling-4.0",
+      },
+      {
+        provider: "nunchux",
+        dotPath: "v2.klingai.omniVideo.kling4p0Flash",
+        pricingKey: "klingai/omni-video/kling-4.0-flash",
       },
     ]);
 

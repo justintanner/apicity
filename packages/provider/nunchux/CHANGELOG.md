@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add Kling 4.0 text-to-video with a top-level prompt, six aspect ratios and optional callback delivery. (ac-4gmvud).
+
 - Add Kling 4.0 Omni Video with named images, reference clips, base video, elements and voices. (ac-vd8hvp).
 
 - Add Kling 4.0 image-to-video with up to 10 ordered frames, a motion prompt and optional callback delivery. (ac-luzz7c).

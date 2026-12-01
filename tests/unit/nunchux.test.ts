@@ -113,6 +113,37 @@ describe("nunchux", () => {
     expect(valid([prompt, image], { duration: 31 })).toBe(false);
   });
 
+  it("validates the Kling 4.0 prompt-only body and six text-to-video aspect ratios", () => {
+    const { schema } = createNunchux().v1.klingai.textToVideo.kling4p0;
+    const body = { prompt: "A paper boat floats across a pond." };
+    expect(schema.parse(body)).toEqual(body);
+    for (const aspect_ratio of ["21:9", "16:9", "9:16", "1:1", "4:3", "3:4"]) {
+      expect(
+        schema.safeParse({
+          ...body,
+          settings: { aspect_ratio, duration: 30, resolution: "1080p" },
+          options: {
+            external_task_id: "local-id",
+            callback_url: "https://example.com/status",
+          },
+        }).success
+      ).toBe(true);
+    }
+    for (const extra of [
+      { prompt: undefined },
+      { prompt: "" },
+      { prompt: "x".repeat(26_001) },
+      { contents: [] },
+      { settings: { aspect_ratio: "adaptive" } },
+      { settings: { audio: "original" } },
+      { settings: { duration: 2 } },
+      { settings: { duration: 31 } },
+      { settings: { resolution: "4k" } },
+    ]) {
+      expect(schema.safeParse({ ...body, ...extra }).success).toBe(false);
+    }
+  });
+
   it("encodes comma-separated Kling 4.0 task IDs as one query value", async () => {
     const response = {
       code: 0,

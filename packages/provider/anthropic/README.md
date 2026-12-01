@@ -183,7 +183,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.anthropic.com/en/api)
 
 ```typescript
-const res = await anthropic.delete.v1.files.del({ /* ... */ });
+const res = await anthropic.delete.v1.files.del("file_id");
 ```
 
 Source: [`packages/provider/anthropic/src/anthropic.ts`](src/anthropic.ts)
@@ -200,7 +200,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.anthropic.com/en/api)
 
 ```typescript
-const res = await anthropic.get.v1.files.content({ /* ... */ });
+const res = await anthropic.get.v1.files.content("file_id");
 ```
 
 Source: [`packages/provider/anthropic/src/anthropic.ts`](src/anthropic.ts)
@@ -234,7 +234,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.anthropic.com/en/api)
 
 ```typescript
-const res = await anthropic.get.v1.files.retrieve({ /* ... */ });
+const res = await anthropic.get.v1.files.retrieve("file_id");
 ```
 
 Source: [`packages/provider/anthropic/src/anthropic.ts`](src/anthropic.ts)
@@ -270,7 +270,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.anthropic.com/en/api)
 
 ```typescript
-const res = await anthropic.delete.v1.messages.batches.del({ /* ... */ });
+const res = await anthropic.delete.v1.messages.batches.del("batch_id");
 ```
 
 Source: [`packages/provider/anthropic/src/anthropic.ts`](src/anthropic.ts)
@@ -304,7 +304,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.anthropic.com/en/api)
 
 ```typescript
-const res = await anthropic.get.v1.messages.batches.results({ /* ... */ });
+const res = await anthropic.get.v1.messages.batches.results("batch_id");
 ```
 
 Source: [`packages/provider/anthropic/src/anthropic.ts`](src/anthropic.ts)
@@ -321,7 +321,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.anthropic.com/en/api)
 
 ```typescript
-const res = await anthropic.get.v1.messages.batches.retrieve({ /* ... */ });
+const res = await anthropic.get.v1.messages.batches.retrieve("batch_id");
 ```
 
 Source: [`packages/provider/anthropic/src/anthropic.ts`](src/anthropic.ts)
@@ -355,7 +355,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.anthropic.com/en/api)
 
 ```typescript
-const res = await anthropic.post.v1.messages.batches.cancel({ /* ... */ });
+const res = await anthropic.post.v1.messages.batches.cancel("batch_id");
 ```
 
 Source: [`packages/provider/anthropic/src/anthropic.ts`](src/anthropic.ts)
@@ -442,7 +442,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.anthropic.com/en/api)
 
 ```typescript
-const res = await anthropic.get.v1.models.retrieve({ /* ... */ });
+const res = await anthropic.get.v1.models.retrieve("model_id");
 ```
 
 Source: [`packages/provider/anthropic/src/anthropic.ts`](src/anthropic.ts)
@@ -480,7 +480,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.anthropic.com/en/api)
 
 ```typescript
-const res = await anthropic.delete.v1.skills.del({ /* ... */ });
+const res = await anthropic.delete.v1.skills.del("skill_id");
 ```
 
 Source: [`packages/provider/anthropic/src/anthropic.ts`](src/anthropic.ts)
@@ -497,7 +497,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.anthropic.com/en/api)
 
 ```typescript
-const res = await anthropic.delete.v1.skills.versions.del({ /* ... */ });
+const res = await anthropic.delete.v1.skills.versions.del("skill_id", "version");
 ```
 
 Source: [`packages/provider/anthropic/src/anthropic.ts`](src/anthropic.ts)
@@ -531,7 +531,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.anthropic.com/en/api)
 
 ```typescript
-const res = await anthropic.get.v1.skills.retrieve({ /* ... */ });
+const res = await anthropic.get.v1.skills.retrieve("skill_id");
 ```
 
 Source: [`packages/provider/anthropic/src/anthropic.ts`](src/anthropic.ts)

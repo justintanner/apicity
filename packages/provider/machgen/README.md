@@ -247,7 +247,7 @@ Cost tier: <code>expensive</code>
 > **Send the file first:** `PUT` the `.safetensors` bytes to the reserve's `upload_url` with `Content-Type: application/octet-stream`. That URL belongs to Google Cloud Storage, not MachGen, so apicity has no method for it. Commit then checks the file's size, MD5 and safetensors header and answers the upload with `status: "ready"` (without `expires_at`, `chunk_size` or `upload_url`, read 2026-11-11). It bills nothing and is safe to repeat. A 409 means the file has not arrived or a newer reserve replaced its URL: reserve again and resend.
 
 ```typescript
-const res = await machgen.api.v0.adapters.commit({ /* ... */ });
+const res = await machgen.api.v0.adapters.commit("adapter_id");
 ```
 
 Source: [`packages/provider/machgen/src/machgen.ts`](src/machgen.ts)
@@ -283,7 +283,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://www.machgen.ai/docs/rest_api/custom-loras#manage)
 
 ```typescript
-const res = await machgen.api.v0.adapters.del({ /* ... */ });
+const res = await machgen.api.v0.adapters.del("adapter_id");
 ```
 
 Source: [`packages/provider/machgen/src/machgen.ts`](src/machgen.ts)
@@ -317,7 +317,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://www.machgen.ai/docs/rest_api/custom-loras#manage)
 
 ```typescript
-const res = await machgen.api.v0.adapters.retrieve({ /* ... */ });
+const res = await machgen.api.v0.adapters.retrieve("adapter_id");
 ```
 
 Source: [`packages/provider/machgen/src/machgen.ts`](src/machgen.ts)
@@ -336,7 +336,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://www.machgen.ai/docs/rest_api#check-status-and-download)
 
 ```typescript
-const res = await machgen.api.v0.assets({ /* ... */ });
+const res = await machgen.api.v0.assets("task_id");
 ```
 
 Source: [`packages/provider/machgen/src/machgen.ts`](src/machgen.ts)
@@ -374,7 +374,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://www.machgen.ai/docs/reference#taskstatusresponse)
 
 ```typescript
-const res = await machgen.api.v0.tasks({ /* ... */ });
+const res = await machgen.api.v0.tasks("task_id");
 ```
 
 Source: [`packages/provider/machgen/src/machgen.ts`](src/machgen.ts)
@@ -391,7 +391,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://www.machgen.ai/docs/rest_api#check-what-a-task-cost)
 
 ```typescript
-const res = await machgen.api.v0.tasks.billing({ /* ... */ });
+const res = await machgen.api.v0.tasks.billing("task_id");
 ```
 
 Source: [`packages/provider/machgen/src/machgen.ts`](src/machgen.ts)

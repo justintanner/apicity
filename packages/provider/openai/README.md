@@ -132,7 +132,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://platform.openai.com/docs/api-reference)
 
 ```typescript
-const res = await openai.post.v1.batches.cancel({ /* ... */ });
+const res = await openai.post.v1.batches.cancel("id");
 ```
 
 Source: [`packages/provider/openai/src/openai.ts`](src/openai.ts)
@@ -151,7 +151,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://platform.openai.com/docs/api-reference)
 
 ```typescript
-const res = await openai.delete.v1.chat.completions({ /* ... */ });
+const res = await openai.delete.v1.chat.completions("id");
 ```
 
 Source: [`packages/provider/openai/src/openai.ts`](src/openai.ts)
@@ -278,7 +278,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://platform.openai.com/docs/api-reference/conversations/retrieve)
 
 ```typescript
-const res = await openai.get.v1.conversations.retrieve({ /* ... */ });
+const res = await openai.get.v1.conversations.retrieve("conversation_id");
 ```
 
 Source: [`packages/provider/openai/src/openai.ts`](src/openai.ts)
@@ -352,7 +352,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://platform.openai.com/docs/api-reference)
 
 ```typescript
-const res = await openai.delete.v1.files({ /* ... */ });
+const res = await openai.delete.v1.files("id");
 ```
 
 Source: [`packages/provider/openai/src/openai.ts`](src/openai.ts)
@@ -386,7 +386,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://platform.openai.com/docs/api-reference)
 
 ```typescript
-const res = await openai.get.v1.files.content({ /* ... */ });
+const res = await openai.get.v1.files.content("id");
 ```
 
 Source: [`packages/provider/openai/src/openai.ts`](src/openai.ts)
@@ -422,7 +422,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://platform.openai.com/docs/api-reference)
 
 ```typescript
-const res = await openai.delete.v1.fineTuning.checkpoints.permissions({ /* ... */ });
+const res = await openai.delete.v1.fineTuning.checkpoints.permissions("checkpoint", "permission_id");
 ```
 
 Source: [`packages/provider/openai/src/openai.ts`](src/openai.ts)
@@ -541,7 +541,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://platform.openai.com/docs/api-reference)
 
 ```typescript
-const res = await openai.post.v1.fineTuning.jobs.cancel({ /* ... */ });
+const res = await openai.post.v1.fineTuning.jobs.cancel("id");
 ```
 
 Source: [`packages/provider/openai/src/openai.ts`](src/openai.ts)
@@ -558,7 +558,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://platform.openai.com/docs/api-reference)
 
 ```typescript
-const res = await openai.post.v1.fineTuning.jobs.pause({ /* ... */ });
+const res = await openai.post.v1.fineTuning.jobs.pause("id");
 ```
 
 Source: [`packages/provider/openai/src/openai.ts`](src/openai.ts)
@@ -575,7 +575,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://platform.openai.com/docs/api-reference)
 
 ```typescript
-const res = await openai.post.v1.fineTuning.jobs.resume({ /* ... */ });
+const res = await openai.post.v1.fineTuning.jobs.resume("id");
 ```
 
 Source: [`packages/provider/openai/src/openai.ts`](src/openai.ts)
@@ -651,7 +651,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://platform.openai.com/docs/api-reference)
 
 ```typescript
-const res = await openai.delete.v1.models({ /* ... */ });
+const res = await openai.delete.v1.models("id");
 ```
 
 Source: [`packages/provider/openai/src/openai.ts`](src/openai.ts)
@@ -912,7 +912,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://developers.openai.com/api/reference/resources/realtime/subresources/calls/methods/hangup)
 
 ```typescript
-const res = await openai.post.v1.realtime.calls.hangup({ /* ... */ });
+const res = await openai.post.v1.realtime.calls.hangup("call_id");
 ```
 
 Source: [`packages/provider/openai/src/openai.ts`](src/openai.ts)
@@ -948,7 +948,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://platform.openai.com/docs/api-reference)
 
 ```typescript
-const res = await openai.delete.v1.responses({ /* ... */ });
+const res = await openai.delete.v1.responses("id");
 ```
 
 Source: [`packages/provider/openai/src/openai.ts`](src/openai.ts)
@@ -1016,7 +1016,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://platform.openai.com/docs/api-reference)
 
 ```typescript
-const res = await openai.post.v1.responses.cancel({ /* ... */ });
+const res = await openai.post.v1.responses.cancel("id");
 ```
 
 Source: [`packages/provider/openai/src/openai.ts`](src/openai.ts)

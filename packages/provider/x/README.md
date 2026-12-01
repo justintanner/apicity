@@ -274,7 +274,7 @@ Cost tier: <code>prohibitive</code>
 [Upstream docs ↗](https://docs.x.com/x-api/media/get-media-upload-status)
 
 ```typescript
-const res = await x.get.v2.media.upload({ /* ... */ });
+const res = await x.get.v2.media.upload("media_id");
 ```
 
 Source: [`packages/provider/x/src/x.ts`](src/x.ts)
@@ -308,7 +308,7 @@ Cost tier: <code>prohibitive</code>
 [Upstream docs ↗](https://docs.x.com/x-api/media/finalize-media-upload)
 
 ```typescript
-const res = await x.post.v2.media.upload.finalize({ /* ... */ });
+const res = await x.post.v2.media.upload.finalize("id");
 ```
 
 Source: [`packages/provider/x/src/x.ts`](src/x.ts)

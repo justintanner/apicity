@@ -304,7 +304,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://help.aliyun.com/zh/model-studio)
 
 ```typescript
-const res = await alibaba.get.api.v1.tasks({ /* ... */ });
+const res = await alibaba.get.api.v1.tasks("task_id");
 ```
 
 Source: [`packages/provider/alibaba/src/alibaba.ts`](src/alibaba.ts)

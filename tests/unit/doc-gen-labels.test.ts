@@ -66,6 +66,7 @@ import { repoRoot } from "../../scripts/lib/provider-scope.mjs";
 import {
   renderApiReference,
   renderProviderReadme,
+  stringArguments,
   takesNoArgument,
 } from "../../scripts/doc-gen.mjs";
 
@@ -283,6 +284,9 @@ function blocksBySummary(text: string): Map<string, string> {
 
 /** A snippet line that calls its leaf with no argument at all. */
 const BARE_CALL = /^const \w+ = await [\w.]+\(\);$/m;
+
+/** A snippet line that calls its leaf with string literals only. */
+const STRING_CALL = /^const \w+ = await [\w.]+\("[^"]+"(?:, "[^"]+")*\);$/m;
 
 /** Follows a snippet's `provider.a.b.c` call path on a provider instance. */
 function resolveCallPath(root: unknown, call: string): unknown {
@@ -513,6 +517,74 @@ describe("doc-gen endpoint labels", () => {
     expect(noArgumentBlocks).toBeGreaterThanOrEqual(68);
   });
 
+  it("passes strings, never a body object, to the leaves that take only strings", () => {
+    // A leaf such as `retrieve(taskId: string, signal?)` rendered
+    // `retrieve({ /* ... */ })`, a body object the leaf does not accept, and
+    // `check:readme-types` elides every call that carries that placeholder,
+    // so nothing caught it (ac-aecn9s). Swept over every provider, hand-written
+    // special cases included.
+    const offenders: string[] = [];
+    let stringBlocks = 0;
+    for (const [provider, endpoints] of endpointsByProvider) {
+      const blocks = blocksBySummary(
+        renderApiReference(provider, endpoints).text
+      );
+      for (const block of renderedBlocks(docs, provider, endpoints)) {
+        if (stringArguments(block.endpoint) === null) continue;
+        stringBlocks++;
+        const text = blocks.get(summaryText(provider, block));
+        if (text === undefined || !STRING_CALL.test(text)) {
+          offenders.push(
+            `${provider} ${block.label} ${block.method}: ` +
+              `${text === undefined ? "no block" : "wrong snippet"}`
+          );
+        }
+      }
+    }
+
+    expect(offenders).toEqual([]);
+    // 195 at the time of writing, across 14 providers. A floor, so a new
+    // such leaf passes and a rule that stops recognising one fails.
+    expect(stringBlocks).toBeGreaterThanOrEqual(195);
+  });
+
+  it("passes the task ID string to the Nunchux Seedance task lookups", () => {
+    // Both lookups take `taskId: string`, and the generated CLI call shapes
+    // bind it positionally.
+    const text = renderApiReference(
+      "nunchux",
+      endpointsByProvider.get("nunchux") ?? []
+    ).text;
+    const lookups = text.match(
+      /^const res = await nunchux\.v\d+\.bytedance\.contents\.generations\.tasks\.retrieve\(.*\);$/gm
+    );
+
+    expect(lookups).toEqual([
+      'const res = await nunchux.v1.bytedance.contents.generations.tasks.retrieve("task_id");',
+      'const res = await nunchux.v2.bytedance.contents.generations.tasks.retrieve("task_id");',
+    ]);
+  });
+
+  it("keeps the string calls that were hand-written special cases", () => {
+    // `formatUsageSnippet` special-cased these six; the string-argument rule
+    // now renders each of them the same way.
+    const elevenlabs = renderApiReference(
+      "elevenlabs",
+      endpointsByProvider.get("elevenlabs") ?? []
+    ).text;
+
+    for (const line of [
+      'const res = await elevenlabs.v1.voices.settings("voice_id");',
+      'const res = await elevenlabs.v1.voices.pvc.captcha.get("voice_id");',
+      'const res = await elevenlabs.v1.voices.pvc.samples.delete("voice_id", "sample_id");',
+      'const res = await elevenlabs.v1.voices.pvc.samples.separateSpeakers("voice_id", "sample_id");',
+      'const res = await elevenlabs.v1.voices.pvc.samples.waveform("voice_id", "sample_id");',
+      'const res = await elevenlabs.v1.voices.pvc.samples.speakers.audio("voice_id", "sample_id", "speaker_id");',
+    ]) {
+      expect(elevenlabs).toContain(line);
+    }
+  });
+
   it("keeps the bare calls that were hand-written special cases", () => {
     // `formatUsageSnippet` special-cased these six; the no-argument rule now
     // renders each of them the same way.
@@ -593,6 +665,64 @@ describe("takesNoArgument", () => {
     // has no leaf to read.
     expect(takesNoArgument(initializer("helperBuilt"))).toBe(false);
     expect(takesNoArgument({})).toBe(false);
+  });
+});
+
+describe("stringArguments", () => {
+  const source = new Project({
+    useInMemoryFileSystem: true,
+  }).createSourceFile(
+    "leaves.ts",
+    [
+      "async function taskLookup(taskId: string, signal?: AbortSignal) {}",
+      "async function twoIds(accountId: string, jobID: string) {}",
+      "async function plainId(id: string) {}",
+      "async function none(signal?: AbortSignal) {}",
+      "async function request(req: { id: string }, signal?: AbortSignal) {}",
+      "async function idAndBody(id: string, req: { n: number }) {}",
+      "async function optionalId(id?: string) {}",
+      'async function defaultedId(id = "x") {}',
+      "async function untypedId(id) {}",
+      "async function restIds(...ids: string[]) {}",
+      "async function idOrSignal(id: string | AbortSignal) {}",
+      "async function requiredSignal(id: string, signal: AbortSignal) {}",
+      "async function signalFirst(signal?: AbortSignal, id: string) {}",
+      "const arrow = async (requestId: string, signal?: AbortSignal) => {};",
+      'const helperBuilt = jsonBody("POST", "/v1/things", ThingSchema);',
+    ].join("\n")
+  );
+  const fn = (name: string) => ({
+    leafNode: source.getFunctionOrThrow(name),
+  });
+  const initializer = (name: string) => ({
+    leafNode: source
+      .getVariableDeclarationOrThrow(name)
+      .getInitializerOrThrow(),
+  });
+
+  it("names each required string parameter in snake_case", () => {
+    expect(stringArguments(fn("taskLookup"))).toEqual(["task_id"]);
+    expect(stringArguments(fn("twoIds"))).toEqual(["account_id", "job_id"]);
+    expect(stringArguments(fn("plainId"))).toEqual(["id"]);
+    expect(stringArguments(initializer("arrow"))).toEqual(["request_id"]);
+  });
+
+  it("is null for a leaf that takes anything but required strings", () => {
+    expect(stringArguments(fn("none"))).toBeNull();
+    expect(stringArguments(fn("request"))).toBeNull();
+    expect(stringArguments(fn("idAndBody"))).toBeNull();
+    expect(stringArguments(fn("optionalId"))).toBeNull();
+    expect(stringArguments(fn("defaultedId"))).toBeNull();
+    expect(stringArguments(fn("untypedId"))).toBeNull();
+    expect(stringArguments(fn("restIds"))).toBeNull();
+    expect(stringArguments(fn("idOrSignal"))).toBeNull();
+    expect(stringArguments(fn("requiredSignal"))).toBeNull();
+    expect(stringArguments(fn("signalFirst"))).toBeNull();
+  });
+
+  it("is null for a helper-built leaf and for an endpoint without a leaf", () => {
+    expect(stringArguments(initializer("helperBuilt"))).toBeNull();
+    expect(stringArguments({})).toBeNull();
   });
 });
 

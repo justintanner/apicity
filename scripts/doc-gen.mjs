@@ -223,6 +223,51 @@ export function takesNoArgument(ep) {
     );
 }
 
+/**
+ * The string placeholders of a walked leaf whose only inputs are required
+ * `string` parameters, or `null` for any other leaf. Each placeholder is its
+ * parameter's name in snake_case (`taskId` → `"task_id"`), so the usage
+ * snippet passes a string where the leaf takes one. The generic request
+ * placeholder `{ /* ... *\/ }` there documents a body object that the leaf
+ * does not accept (ac-aecn9s). A trailing optional `AbortSignal` is left out,
+ * as `takesNoArgument` leaves it out. A leaf with no string parameter, an
+ * optional or defaulted one, any other type, a required signal, or no
+ * parameter list at all (helper-built, TSV-only) keeps the generic fallback.
+ *
+ * @param {{leafNode?: import("ts-morph").Node}} ep
+ * @returns {string[] | null}
+ */
+export function stringArguments(ep) {
+  const leaf = ep.leafNode;
+  if (typeof leaf?.getParameters !== "function") return null;
+  const names = [];
+  let signalSeen = false;
+  for (const param of leaf.getParameters()) {
+    if (isSignalParam(param)) {
+      if (!param.hasQuestionToken() && !param.hasInitializer()) return null;
+      signalSeen = true;
+      continue;
+    }
+    const typeText = (param.getTypeNode()?.getText() ?? "").trim();
+    if (
+      signalSeen ||
+      typeText !== "string" ||
+      param.hasQuestionToken() ||
+      param.hasInitializer() ||
+      param.isRestParameter()
+    ) {
+      return null;
+    }
+    names.push(
+      param
+        .getName()
+        .replace(/([a-z0-9])([A-Z])/g, "$1_$2")
+        .toLowerCase()
+    );
+  }
+  return names.length > 0 ? names : null;
+}
+
 // The provider's name as a variable in README code: a hyphenated name
 // (free-media-upload) is not a valid identifier, so it is camelCased.
 function providerVariable(providerName) {
@@ -233,7 +278,8 @@ function formatUsageSnippet(
   providerName,
   dotPath,
   callPath = dotPath,
-  noArgument = false
+  noArgument = false,
+  stringArgs = null
 ) {
   // `dotPath` is the collapsed display label. Special cases match that label.
   // `callPath` is the copy-pasteable path, which may put back a verb or leaf
@@ -435,9 +481,6 @@ function formatUsageSnippet(
   if (providerName === "elevenlabs" && dotPath === "v1.voices") {
     return `const res = await ${call}("voice_id", { /* ... */ });`;
   }
-  if (providerName === "elevenlabs" && dotPath === "v1.voices.settings") {
-    return `const res = await ${call}("voice_id");`;
-  }
   if (providerName === "elevenlabs" && dotPath === "v1.voices.pvc.captcha") {
     return [
       "declare const recording: Blob;",
@@ -445,28 +488,8 @@ function formatUsageSnippet(
       `const res = await ${call}("voice_id", { recording });`,
     ].join("\n");
   }
-  if (
-    providerName === "elevenlabs" &&
-    dotPath === "v1.voices.pvc.captcha.get"
-  ) {
-    return `const res = await ${call}("voice_id");`;
-  }
   if (providerName === "elevenlabs" && dotPath === "v1.voices.pvc.samples") {
     return `const res = await ${call}("voice_id", "sample_id", { /* ... */ });`;
-  }
-  if (
-    providerName === "elevenlabs" &&
-    (dotPath === "v1.voices.pvc.samples.delete" ||
-      dotPath === "v1.voices.pvc.samples.separateSpeakers" ||
-      dotPath === "v1.voices.pvc.samples.waveform")
-  ) {
-    return `const res = await ${call}("voice_id", "sample_id");`;
-  }
-  if (
-    providerName === "elevenlabs" &&
-    dotPath === "v1.voices.pvc.samples.speakers.audio"
-  ) {
-    return `const res = await ${call}("voice_id", "sample_id", "speaker_id");`;
   }
   if (
     providerName === "elevenlabs" &&
@@ -629,6 +652,10 @@ function formatUsageSnippet(
     ].join("\n");
   }
   if (noArgument) return `const res = await ${call}();`;
+  if (stringArgs) {
+    const args = stringArgs.map((name) => JSON.stringify(name)).join(", ");
+    return `const res = await ${call}(${args});`;
+  }
   return `const res = await ${call}({ /* ... */ });`;
 }
 
@@ -1381,12 +1408,14 @@ function renderEndpointDetails(ep, providerName, docsUrl, tier, dotPath) {
   // The snippet is copy-pasteable source, so it must name a callable on the
   // factory. The <summary> heading keeps the collapsed label. See
   // `callableDotPath` for which segments are put back (ac-kqdzn9). A leaf
-  // that takes nothing but an optional AbortSignal is a bare `()` call.
+  // that takes nothing but an optional AbortSignal is a bare `()` call, and
+  // one that takes only strings passes string placeholders (ac-aecn9s).
   const usage = formatUsageSnippet(
     providerName,
     dotPath,
     callableDotPath(ep, dotPath, providerName),
-    takesNoArgument(ep)
+    takesNoArgument(ep),
+    stringArguments(ep)
   );
   const relSrc = ep.file.replace(
     new RegExp(`^packages/provider/${providerName}/`),

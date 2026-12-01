@@ -173,7 +173,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/audio-isolation/delete)
 
 ```typescript
-const res = await elevenlabs.v1.audioIsolation.history.delete({ /* ... */ });
+const res = await elevenlabs.v1.audioIsolation.history.delete("history_item_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/audio.ts`](src/audio.ts)
@@ -277,7 +277,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/audio-native/get-settings)
 
 ```typescript
-const res = await elevenlabs.v1.audioNative.settings({ /* ... */ });
+const res = await elevenlabs.v1.audioNative.settings("project_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/audio.ts`](src/audio.ts)
@@ -296,7 +296,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/knowledge-base/size)
 
 ```typescript
-const res = await elevenlabs.v1.convai.agent.knowledgeBase.size({ /* ... */ });
+const res = await elevenlabs.v1.convai.agent.knowledgeBase.size("agent_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -364,7 +364,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/tests/delete)
 
 ```typescript
-const res = await elevenlabs.v1.convai.agentTesting.delete({ /* ... */ });
+const res = await elevenlabs.v1.convai.agentTesting.delete("test_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -415,7 +415,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/tests/test-folders/get)
 
 ```typescript
-const res = await elevenlabs.v1.convai.agentTesting.folders.get({ /* ... */ });
+const res = await elevenlabs.v1.convai.agentTesting.folders.get("folder_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -449,7 +449,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/tests/get)
 
 ```typescript
-const res = await elevenlabs.v1.convai.agentTesting.get({ /* ... */ });
+const res = await elevenlabs.v1.convai.agentTesting.get("test_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -568,7 +568,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/agents/branches/get)
 
 ```typescript
-const res = await elevenlabs.v1.convai.agents.branches.get({ /* ... */ });
+const res = await elevenlabs.v1.convai.agents.branches.get("agent_id", "branch_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -619,7 +619,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/agents/branches/rebase)
 
 ```typescript
-const res = await elevenlabs.v1.convai.agents.branches.rebase({ /* ... */ });
+const res = await elevenlabs.v1.convai.agents.branches.rebase("agent_id", "branch_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -636,7 +636,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/agents/branches/preview)
 
 ```typescript
-const res = await elevenlabs.v1.convai.agents.branches.rebasePreview({ /* ... */ });
+const res = await elevenlabs.v1.convai.agents.branches.rebasePreview("agent_id", "branch_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -687,7 +687,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/agents/delete)
 
 ```typescript
-const res = await elevenlabs.v1.convai.agents.delete({ /* ... */ });
+const res = await elevenlabs.v1.convai.agents.delete("agent_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -789,7 +789,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/agents/get-link)
 
 ```typescript
-const res = await elevenlabs.v1.convai.agents.link({ /* ... */ });
+const res = await elevenlabs.v1.convai.agents.link("agent_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -925,7 +925,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/agents/versions/get)
 
 ```typescript
-const res = await elevenlabs.v1.convai.agents.versions.get({ /* ... */ });
+const res = await elevenlabs.v1.convai.agents.versions.get("agent_id", "version_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -976,7 +976,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/batch-calling/cancel)
 
 ```typescript
-const res = await elevenlabs.v1.convai.batchCalling.cancel({ /* ... */ });
+const res = await elevenlabs.v1.convai.batchCalling.cancel("batch_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -993,7 +993,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/batch-calling/delete)
 
 ```typescript
-const res = await elevenlabs.v1.convai.batchCalling.delete({ /* ... */ });
+const res = await elevenlabs.v1.convai.batchCalling.delete("batch_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -1010,7 +1010,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/batch-calling/get)
 
 ```typescript
-const res = await elevenlabs.v1.convai.batchCalling.get({ /* ... */ });
+const res = await elevenlabs.v1.convai.batchCalling.get("batch_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -1027,7 +1027,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/batch-calling/retry)
 
 ```typescript
-const res = await elevenlabs.v1.convai.batchCalling.retry({ /* ... */ });
+const res = await elevenlabs.v1.convai.batchCalling.retry("batch_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -1112,7 +1112,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/conversations/analysis/run-analysis)
 
 ```typescript
-const res = await elevenlabs.v1.convai.conversations.analysis({ /* ... */ });
+const res = await elevenlabs.v1.convai.conversations.analysis("conversation_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -1146,7 +1146,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/conversations/get-audio)
 
 ```typescript
-const res = await elevenlabs.v1.convai.conversations.audio({ /* ... */ });
+const res = await elevenlabs.v1.convai.conversations.audio("conversation_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -1163,7 +1163,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/conversations/delete)
 
 ```typescript
-const res = await elevenlabs.v1.convai.conversations.delete({ /* ... */ });
+const res = await elevenlabs.v1.convai.conversations.delete("conversation_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -1214,7 +1214,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/conversations/delete-file)
 
 ```typescript
-const res = await elevenlabs.v1.convai.conversations.files.delete({ /* ... */ });
+const res = await elevenlabs.v1.convai.conversations.files.delete("conversation_id", "file_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -1333,7 +1333,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/conversations/tags/unassign)
 
 ```typescript
-const res = await elevenlabs.v1.convai.conversations.tags.unassign({ /* ... */ });
+const res = await elevenlabs.v1.convai.conversations.tags.unassign("conversation_id", "tag_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -1367,7 +1367,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/environment-variables/get)
 
 ```typescript
-const res = await elevenlabs.v1.convai.environmentVariables.get({ /* ... */ });
+const res = await elevenlabs.v1.convai.environmentVariables.get("env_var_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -1486,7 +1486,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/knowledge-base/get-content)
 
 ```typescript
-const res = await elevenlabs.v1.convai.knowledgeBase.content({ /* ... */ });
+const res = await elevenlabs.v1.convai.knowledgeBase.content("documentation_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -1673,7 +1673,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/knowledge-base/delete-rag-index)
 
 ```typescript
-const res = await elevenlabs.v1.convai.knowledgeBase.ragIndex.delete({ /* ... */ });
+const res = await elevenlabs.v1.convai.knowledgeBase.ragIndex.delete("documentation_id", "rag_index_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -1690,7 +1690,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/knowledge-base/get-rag-index)
 
 ```typescript
-const res = await elevenlabs.v1.convai.knowledgeBase.ragIndex.get({ /* ... */ });
+const res = await elevenlabs.v1.convai.knowledgeBase.ragIndex.get("documentation_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -1707,7 +1707,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/knowledge-base/refresh)
 
 ```typescript
-const res = await elevenlabs.v1.convai.knowledgeBase.refresh({ /* ... */ });
+const res = await elevenlabs.v1.convai.knowledgeBase.refresh("documentation_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -1741,7 +1741,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/knowledge-base/get-source-file-url)
 
 ```typescript
-const res = await elevenlabs.v1.convai.knowledgeBase.sourceFileUrl({ /* ... */ });
+const res = await elevenlabs.v1.convai.knowledgeBase.sourceFileUrl("documentation_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -1894,7 +1894,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/mcp/delete)
 
 ```typescript
-const res = await elevenlabs.v1.convai.mcpServers.delete({ /* ... */ });
+const res = await elevenlabs.v1.convai.mcpServers.delete("mcp_server_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -1911,7 +1911,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/mcp/get)
 
 ```typescript
-const res = await elevenlabs.v1.convai.mcpServers.get({ /* ... */ });
+const res = await elevenlabs.v1.convai.mcpServers.get("mcp_server_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -1962,7 +1962,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/mcp/approval-policies/delete)
 
 ```typescript
-const res = await elevenlabs.v1.convai.mcpServers.toolApprovals.delete({ /* ... */ });
+const res = await elevenlabs.v1.convai.mcpServers.toolApprovals.delete("mcp_server_id", "tool_name");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -1996,7 +1996,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/mcp/tool-configuration/delete)
 
 ```typescript
-const res = await elevenlabs.v1.convai.mcpServers.toolConfigs.delete({ /* ... */ });
+const res = await elevenlabs.v1.convai.mcpServers.toolConfigs.delete("mcp_server_id", "tool_name");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -2013,7 +2013,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/mcp/tool-configuration/get)
 
 ```typescript
-const res = await elevenlabs.v1.convai.mcpServers.toolConfigs.get({ /* ... */ });
+const res = await elevenlabs.v1.convai.mcpServers.toolConfigs.get("mcp_server_id", "tool_name");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -2047,7 +2047,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/mcp/list-tools)
 
 ```typescript
-const res = await elevenlabs.v1.convai.mcpServers.tools({ /* ... */ });
+const res = await elevenlabs.v1.convai.mcpServers.tools("mcp_server_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -2098,7 +2098,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/phone-numbers/delete)
 
 ```typescript
-const res = await elevenlabs.v1.convai.phoneNumbers.delete({ /* ... */ });
+const res = await elevenlabs.v1.convai.phoneNumbers.delete("phone_number_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -2115,7 +2115,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/phone-numbers/get)
 
 ```typescript
-const res = await elevenlabs.v1.convai.phoneNumbers.get({ /* ... */ });
+const res = await elevenlabs.v1.convai.phoneNumbers.get("phone_number_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -2200,7 +2200,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/workspace/secrets/delete)
 
 ```typescript
-const res = await elevenlabs.v1.convai.secrets.delete({ /* ... */ });
+const res = await elevenlabs.v1.convai.secrets.delete("secret_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -2234,7 +2234,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/workspace/secrets/get)
 
 ```typescript
-const res = await elevenlabs.v1.convai.secrets.get({ /* ... */ });
+const res = await elevenlabs.v1.convai.secrets.get("secret_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -2387,7 +2387,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/conversations/tags/delete)
 
 ```typescript
-const res = await elevenlabs.v1.convai.tags.delete({ /* ... */ });
+const res = await elevenlabs.v1.convai.tags.delete("tag_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -2404,7 +2404,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/conversations/tags/get)
 
 ```typescript
-const res = await elevenlabs.v1.convai.tags.get({ /* ... */ });
+const res = await elevenlabs.v1.convai.tags.get("tag_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -2455,7 +2455,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/tests/test-invocations/get)
 
 ```typescript
-const res = await elevenlabs.v1.convai.testInvocations.get({ /* ... */ });
+const res = await elevenlabs.v1.convai.testInvocations.get("test_invocation_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -2523,7 +2523,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/tools/delete)
 
 ```typescript
-const res = await elevenlabs.v1.convai.tools.delete({ /* ... */ });
+const res = await elevenlabs.v1.convai.tools.delete("tool_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -2574,7 +2574,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/tools/get)
 
 ```typescript
-const res = await elevenlabs.v1.convai.tools.get({ /* ... */ });
+const res = await elevenlabs.v1.convai.tools.get("tool_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -2710,7 +2710,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/whats-app/accounts/delete)
 
 ```typescript
-const res = await elevenlabs.v1.convai.whatsappAccounts.delete({ /* ... */ });
+const res = await elevenlabs.v1.convai.whatsappAccounts.delete("phone_number_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -2727,7 +2727,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/whats-app/accounts/get)
 
 ```typescript
-const res = await elevenlabs.v1.convai.whatsappAccounts.get({ /* ... */ });
+const res = await elevenlabs.v1.convai.whatsappAccounts.get("phone_number_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
@@ -2799,7 +2799,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/dubbing/audio/get)
 
 ```typescript
-const res = await elevenlabs.v1.dubbing.audio.get({ /* ... */ });
+const res = await elevenlabs.v1.dubbing.audio.get("dubbing_id", "language_code");
 ```
 
 Source: [`packages/provider/elevenlabs/src/dubbing.ts`](src/dubbing.ts)
@@ -2833,7 +2833,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/dubbing/delete)
 
 ```typescript
-const res = await elevenlabs.v1.dubbing.delete({ /* ... */ });
+const res = await elevenlabs.v1.dubbing.delete("dubbing_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/dubbing.ts`](src/dubbing.ts)
@@ -2850,7 +2850,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/dubbing/get)
 
 ```typescript
-const res = await elevenlabs.v1.dubbing.get({ /* ... */ });
+const res = await elevenlabs.v1.dubbing.get("dubbing_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/dubbing.ts`](src/dubbing.ts)
@@ -2884,7 +2884,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/dubbing/resources/get-resource)
 
 ```typescript
-const res = await elevenlabs.v1.dubbing.resource.get({ /* ... */ });
+const res = await elevenlabs.v1.dubbing.resource.get("dubbing_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/dubbing.ts`](src/dubbing.ts)
@@ -2937,7 +2937,7 @@ Source: [`packages/provider/elevenlabs/src/speech-to-text.ts`](src/speech-to-tex
 Cost tier: <code>prohibitive</code>
 
 ```typescript
-const res = await elevenlabs.v1.history.audio({ /* ... */ });
+const res = await elevenlabs.v1.history.audio("history_item_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/history.ts`](src/history.ts)
@@ -2952,7 +2952,7 @@ Source: [`packages/provider/elevenlabs/src/history.ts`](src/history.ts)
 Cost tier: <code>prohibitive</code>
 
 ```typescript
-const res = await elevenlabs.v1.history.delete({ /* ... */ });
+const res = await elevenlabs.v1.history.delete("history_item_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/history.ts`](src/history.ts)
@@ -2982,7 +2982,7 @@ Source: [`packages/provider/elevenlabs/src/history.ts`](src/history.ts)
 Cost tier: <code>prohibitive</code>
 
 ```typescript
-const res = await elevenlabs.v1.history.get({ /* ... */ });
+const res = await elevenlabs.v1.history.get("history_item_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/history.ts`](src/history.ts)
@@ -3173,7 +3173,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/productions/orders/deliverables)
 
 ```typescript
-const res = await elevenlabs.v1.productions.orders.deliverables({ /* ... */ });
+const res = await elevenlabs.v1.productions.orders.deliverables("order_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/productions.ts`](src/productions.ts)
@@ -3190,7 +3190,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/productions/orders/get)
 
 ```typescript
-const res = await elevenlabs.v1.productions.orders.get({ /* ... */ });
+const res = await elevenlabs.v1.productions.orders.get("order_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/productions.ts`](src/productions.ts)
@@ -3207,7 +3207,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/productions/orders/items/remove)
 
 ```typescript
-const res = await elevenlabs.v1.productions.orders.items.remove({ /* ... */ });
+const res = await elevenlabs.v1.productions.orders.items.remove("order_id", "item_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/productions.ts`](src/productions.ts)
@@ -3275,7 +3275,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/productions/orders/media/get)
 
 ```typescript
-const res = await elevenlabs.v1.productions.orders.media.get({ /* ... */ });
+const res = await elevenlabs.v1.productions.orders.media.get("order_id", "media_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/productions.ts`](src/productions.ts)
@@ -3309,7 +3309,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/productions/orders/submit)
 
 ```typescript
-const res = await elevenlabs.v1.productions.orders.submit({ /* ... */ });
+const res = await elevenlabs.v1.productions.orders.submit("order_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/productions.ts`](src/productions.ts)
@@ -3517,7 +3517,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/service-accounts/api-keys/delete)
 
 ```typescript
-const res = await elevenlabs.v1.serviceAccounts.apiKeys.delete({ /* ... */ });
+const res = await elevenlabs.v1.serviceAccounts.apiKeys.delete("service_account_user_id", "api_key_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/service-accounts.ts`](src/service-accounts.ts)
@@ -3534,7 +3534,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/service-accounts/api-keys/list)
 
 ```typescript
-const res = await elevenlabs.v1.serviceAccounts.apiKeys.list({ /* ... */ });
+const res = await elevenlabs.v1.serviceAccounts.apiKeys.list("service_account_user_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/service-accounts.ts`](src/service-accounts.ts)
@@ -3680,7 +3680,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/speech-engine/delete)
 
 ```typescript
-const res = await elevenlabs.v1.speechEngine.delete({ /* ... */ });
+const res = await elevenlabs.v1.speechEngine.delete("speech_engine_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/speech-engine.ts`](src/speech-engine.ts)
@@ -3697,7 +3697,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/speech-engine/get)
 
 ```typescript
-const res = await elevenlabs.v1.speechEngine.get({ /* ... */ });
+const res = await elevenlabs.v1.speechEngine.get("speech_engine_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/speech-engine.ts`](src/speech-engine.ts)
@@ -3803,7 +3803,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/speech-to-text/transcripts/delete)
 
 ```typescript
-const res = await elevenlabs.v1.speechToText.transcripts.delete({ /* ... */ });
+const res = await elevenlabs.v1.speechToText.transcripts.delete("transcription_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/speech-to-text.ts`](src/speech-to-text.ts)
@@ -3820,7 +3820,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/speech-to-text/transcripts/get)
 
 ```typescript
-const res = await elevenlabs.v1.speechToText.transcripts.get({ /* ... */ });
+const res = await elevenlabs.v1.speechToText.transcripts.get("transcription_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/speech-to-text.ts`](src/speech-to-text.ts)
@@ -3856,7 +3856,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/studio/convert-chapter)
 
 ```typescript
-const res = await elevenlabs.v1.studio.projects.chapters.convert({ /* ... */ });
+const res = await elevenlabs.v1.studio.projects.chapters.convert("project_id", "chapter_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/studio.ts`](src/studio.ts)
@@ -3890,7 +3890,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/studio/delete-chapter)
 
 ```typescript
-const res = await elevenlabs.v1.studio.projects.chapters.delete({ /* ... */ });
+const res = await elevenlabs.v1.studio.projects.chapters.delete("project_id", "chapter_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/studio.ts`](src/studio.ts)
@@ -3907,7 +3907,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/studio/get-chapter)
 
 ```typescript
-const res = await elevenlabs.v1.studio.projects.chapters.get({ /* ... */ });
+const res = await elevenlabs.v1.studio.projects.chapters.get("project_id", "chapter_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/studio.ts`](src/studio.ts)
@@ -3924,7 +3924,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/studio/get-chapters)
 
 ```typescript
-const res = await elevenlabs.v1.studio.projects.chapters.list({ /* ... */ });
+const res = await elevenlabs.v1.studio.projects.chapters.list("project_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/studio.ts`](src/studio.ts)
@@ -3941,7 +3941,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/studio/get-chapter-snapshot)
 
 ```typescript
-const res = await elevenlabs.v1.studio.projects.chapters.snapshots.get({ /* ... */ });
+const res = await elevenlabs.v1.studio.projects.chapters.snapshots.get("project_id", "chapter_id", "chapter_snapshot_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/studio.ts`](src/studio.ts)
@@ -3958,7 +3958,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/studio/get-chapter-snapshots)
 
 ```typescript
-const res = await elevenlabs.v1.studio.projects.chapters.snapshots.list({ /* ... */ });
+const res = await elevenlabs.v1.studio.projects.chapters.snapshots.list("project_id", "chapter_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/studio.ts`](src/studio.ts)
@@ -4026,7 +4026,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/studio/convert-project)
 
 ```typescript
-const res = await elevenlabs.v1.studio.projects.convert({ /* ... */ });
+const res = await elevenlabs.v1.studio.projects.convert("project_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/studio.ts`](src/studio.ts)
@@ -4060,7 +4060,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/studio/delete-project)
 
 ```typescript
-const res = await elevenlabs.v1.studio.projects.delete({ /* ... */ });
+const res = await elevenlabs.v1.studio.projects.delete("project_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/studio.ts`](src/studio.ts)
@@ -4111,7 +4111,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/studio/get-project-muted-tracks)
 
 ```typescript
-const res = await elevenlabs.v1.studio.projects.mutedTracks.get({ /* ... */ });
+const res = await elevenlabs.v1.studio.projects.mutedTracks.get("project_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/studio.ts`](src/studio.ts)
@@ -4145,7 +4145,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/studio/archive-project-snapshot)
 
 ```typescript
-const res = await elevenlabs.v1.studio.projects.snapshots.archive({ /* ... */ });
+const res = await elevenlabs.v1.studio.projects.snapshots.archive("project_id", "snapshot_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/studio.ts`](src/studio.ts)
@@ -4162,7 +4162,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/studio/get-project-snapshot)
 
 ```typescript
-const res = await elevenlabs.v1.studio.projects.snapshots.get({ /* ... */ });
+const res = await elevenlabs.v1.studio.projects.snapshots.get("project_id", "snapshot_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/studio.ts`](src/studio.ts)
@@ -4179,7 +4179,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/studio/get-project-snapshots)
 
 ```typescript
-const res = await elevenlabs.v1.studio.projects.snapshots.list({ /* ... */ });
+const res = await elevenlabs.v1.studio.projects.snapshots.list("project_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/studio.ts`](src/studio.ts)
@@ -4419,7 +4419,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/text-to-voice/stream)
 
 ```typescript
-const res = await elevenlabs.v1.textToVoice.stream({ /* ... */ });
+const res = await elevenlabs.v1.textToVoice.stream("generated_voice_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/text-to-speech.ts`](src/text-to-speech.ts)
@@ -4544,7 +4544,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/voices/delete)
 
 ```typescript
-const res = await elevenlabs.v1.voices.delete({ /* ... */ });
+const res = await elevenlabs.v1.voices.delete("voice_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/voices.ts`](src/voices.ts)
@@ -4742,7 +4742,7 @@ Source: [`packages/provider/elevenlabs/src/voices.ts`](src/voices.ts)
 Cost tier: <code>prohibitive</code>
 
 ```typescript
-const res = await elevenlabs.v1.voices.pvc.samples.speakers({ /* ... */ });
+const res = await elevenlabs.v1.voices.pvc.samples.speakers("voice_id", "sample_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/voices.ts`](src/voices.ts)
@@ -4827,7 +4827,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/samples/audio)
 
 ```typescript
-const res = await elevenlabs.v1.voices.samples.audio({ /* ... */ });
+const res = await elevenlabs.v1.voices.samples.audio("voice_id", "sample_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/voices.ts`](src/voices.ts)
@@ -4844,7 +4844,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/samples/delete)
 
 ```typescript
-const res = await elevenlabs.v1.voices.samples.delete({ /* ... */ });
+const res = await elevenlabs.v1.voices.samples.delete("voice_id", "sample_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/voices.ts`](src/voices.ts)
@@ -4999,7 +4999,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/workspace/auth-connections/delete)
 
 ```typescript
-const res = await elevenlabs.v1.workspace.authConnections.delete({ /* ... */ });
+const res = await elevenlabs.v1.workspace.authConnections.delete("auth_connection_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/workspace.ts`](src/workspace.ts)
@@ -5254,7 +5254,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://elevenlabs.io/docs/api-reference/webhooks/delete)
 
 ```typescript
-const res = await elevenlabs.v1.workspace.webhooks.delete({ /* ... */ });
+const res = await elevenlabs.v1.workspace.webhooks.delete("webhook_id");
 ```
 
 Source: [`packages/provider/elevenlabs/src/workspace.ts`](src/workspace.ts)

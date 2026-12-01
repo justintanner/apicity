@@ -1874,7 +1874,7 @@ Cost tier: <code>prohibitive</code>
 [Upstream docs ↗](https://docs.kie.ai/flux-kontext-api/get-image-details)
 
 ```typescript
-const res = await kie.get.api.v1.flux.kontext.recordInfo({ /* ... */ });
+const res = await kie.get.api.v1.flux.kontext.recordInfo("task_id");
 ```
 
 Source: [`packages/provider/kie/src/kie.ts`](src/kie.ts)
@@ -2064,7 +2064,7 @@ Source: [`packages/provider/kie/src/gemini-4-argon-openai.ts`](src/gemini-4-argo
 Cost tier: <code>prohibitive</code>
 
 ```typescript
-const res = await kie.suno.get.api.v1.generate.recordInfo({ /* ... */ });
+const res = await kie.suno.get.api.v1.generate.recordInfo("task_id");
 ```
 
 Source: [`packages/provider/kie/src/suno.ts`](src/suno.ts)
@@ -2264,7 +2264,7 @@ Cost tier: <code>prohibitive</code>
 [Upstream docs ↗](https://docs.kie.ai/4o-image-api/get-4-o-image-details)
 
 ```typescript
-const res = await kie.get.api.v1.gpt4oImage.recordInfo({ /* ... */ });
+const res = await kie.get.api.v1.gpt4oImage.recordInfo("task_id");
 ```
 
 Source: [`packages/provider/kie/src/kie.ts`](src/kie.ts)
@@ -2321,7 +2321,7 @@ Cost tier: <code>prohibitive</code>
 [Upstream docs ↗](https://docs.kie.ai/market/common/get-task-detail)
 
 ```typescript
-const res = await kie.get.api.v1.jobs.recordInfo({ /* ... */ });
+const res = await kie.get.api.v1.jobs.recordInfo("task_id");
 ```
 
 Source: [`packages/provider/kie/src/kie.ts`](src/kie.ts)
@@ -2340,7 +2340,7 @@ Cost tier: <code>prohibitive</code>
 [Upstream docs ↗](https://docs.kie.ai/suno-api/get-lyrics-details)
 
 ```typescript
-const res = await kie.suno.get.api.v1.lyrics.recordInfo({ /* ... */ });
+const res = await kie.suno.get.api.v1.lyrics.recordInfo("task_id");
 ```
 
 Source: [`packages/provider/kie/src/suno.ts`](src/suno.ts)
@@ -2374,7 +2374,7 @@ Cost tier: <code>prohibitive</code>
 [Upstream docs ↗](https://docs.kie.ai/suno-api/get-midi-details)
 
 ```typescript
-const res = await kie.suno.get.api.v1.midi.recordInfo({ /* ... */ });
+const res = await kie.suno.get.api.v1.midi.recordInfo("task_id");
 ```
 
 Source: [`packages/provider/kie/src/suno.ts`](src/suno.ts)
@@ -2425,7 +2425,7 @@ Cost tier: <code>prohibitive</code>
 [Upstream docs ↗](https://docs.kie.ai/ai-agent/install-kie-models)
 
 ```typescript
-const res = await kie.get.api.v1.models.modelSchema({ /* ... */ });
+const res = await kie.get.api.v1.models.modelSchema("model");
 ```
 
 Source: [`packages/provider/kie/src/kie.ts`](src/kie.ts)
@@ -2442,7 +2442,7 @@ Cost tier: <code>prohibitive</code>
 [Upstream docs ↗](https://docs.kie.ai/ai-agent/install-kie-models)
 
 ```typescript
-const res = await kie.get.api.v1.models.price({ /* ... */ });
+const res = await kie.get.api.v1.models.price("model");
 ```
 
 Source: [`packages/provider/kie/src/kie.ts`](src/kie.ts)
@@ -2459,7 +2459,7 @@ Cost tier: <code>prohibitive</code>
 [Upstream docs ↗](https://docs.kie.ai/ai-agent/install-kie-models)
 
 ```typescript
-const res = await kie.get.api.v1.models.successRate({ /* ... */ });
+const res = await kie.get.api.v1.models.successRate("model");
 ```
 
 Source: [`packages/provider/kie/src/kie.ts`](src/kie.ts)
@@ -2478,7 +2478,7 @@ Cost tier: <code>prohibitive</code>
 [Upstream docs ↗](https://docs.kie.ai/suno-api/get-music-video-details)
 
 ```typescript
-const res = await kie.suno.get.api.v1.mp4.recordInfo({ /* ... */ });
+const res = await kie.suno.get.api.v1.mp4.recordInfo("task_id");
 ```
 
 Source: [`packages/provider/kie/src/suno.ts`](src/suno.ts)
@@ -2567,7 +2567,7 @@ Cost tier: <code>prohibitive</code>
 [Upstream docs ↗](https://docs.kie.ai/runway-api/get-ai-video-details)
 
 ```typescript
-const res = await kie.get.api.v1.runway.recordDetail({ /* ... */ });
+const res = await kie.get.api.v1.runway.recordDetail("task_id");
 ```
 
 Source: [`packages/provider/kie/src/kie.ts`](src/kie.ts)
@@ -2603,7 +2603,7 @@ Cost tier: <code>prohibitive</code>
 [Upstream docs ↗](https://docs.kie.ai/suno-api/get-cover-suno-details)
 
 ```typescript
-const res = await kie.suno.get.api.v1.suno.cover.recordInfo({ /* ... */ });
+const res = await kie.suno.get.api.v1.suno.cover.recordInfo("task_id");
 ```
 
 Source: [`packages/provider/kie/src/suno.ts`](src/suno.ts)
@@ -2620,7 +2620,7 @@ Cost tier: <code>prohibitive</code>
 [Upstream docs ↗](https://docs.kie.ai/suno-api/recovery-audio)
 
 ```typescript
-const res = await kie.suno.get.api.v1.suno.recovery.recordInfo({ /* ... */ });
+const res = await kie.suno.get.api.v1.suno.recovery.recordInfo("task_id");
 ```
 
 Source: [`packages/provider/kie/src/suno.ts`](src/suno.ts)
@@ -2690,7 +2690,7 @@ Cost tier: <code>prohibitive</code>
 [Upstream docs ↗](https://docs.kie.ai/veo3-api/get-veo-3-video-details)
 
 ```typescript
-const res = await kie.veo.get.api.v1.veo.recordInfo({ /* ... */ });
+const res = await kie.veo.get.api.v1.veo.recordInfo("task_id");
 ```
 
 Source: [`packages/provider/kie/src/veo.ts`](src/veo.ts)
@@ -2760,7 +2760,7 @@ Cost tier: <code>prohibitive</code>
 [Upstream docs ↗](https://docs.kie.ai/suno-api/get-vocal-separation-details)
 
 ```typescript
-const res = await kie.suno.get.api.v1.vocalRemoval.recordInfo({ /* ... */ });
+const res = await kie.suno.get.api.v1.vocalRemoval.recordInfo("task_id");
 ```
 
 Source: [`packages/provider/kie/src/suno.ts`](src/suno.ts)
@@ -2794,7 +2794,7 @@ Cost tier: <code>prohibitive</code>
 [Upstream docs ↗](https://docs.kie.ai/suno-api/suno-voice-record-info)
 
 ```typescript
-const res = await kie.suno.get.api.v1.voice.recordInfo({ /* ... */ });
+const res = await kie.suno.get.api.v1.voice.recordInfo("task_id");
 ```
 
 Source: [`packages/provider/kie/src/suno.ts`](src/suno.ts)
@@ -2811,7 +2811,7 @@ Cost tier: <code>prohibitive</code>
 [Upstream docs ↗](https://docs.kie.ai/suno-api/suno-voice-validate-info)
 
 ```typescript
-const res = await kie.suno.get.api.v1.voice.validateInfo({ /* ... */ });
+const res = await kie.suno.get.api.v1.voice.validateInfo("task_id");
 ```
 
 Source: [`packages/provider/kie/src/suno.ts`](src/suno.ts)
@@ -2898,7 +2898,7 @@ Cost tier: <code>prohibitive</code>
 [Upstream docs ↗](https://docs.kie.ai/suno-api/get-wav-details)
 
 ```typescript
-const res = await kie.suno.get.api.v1.wav.recordInfo({ /* ... */ });
+const res = await kie.suno.get.api.v1.wav.recordInfo("task_id");
 ```
 
 Source: [`packages/provider/kie/src/suno.ts`](src/suno.ts)

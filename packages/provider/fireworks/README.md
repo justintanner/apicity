@@ -251,7 +251,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.fireworks.ai/api-reference)
 
 ```typescript
-const res = await fireworks.inference.v1.accounts.batchInferenceJobs.delete({ /* ... */ });
+const res = await fireworks.inference.v1.accounts.batchInferenceJobs.delete("account_id", "job_id");
 ```
 
 Source: [`packages/provider/fireworks/src/fireworks.ts`](src/fireworks.ts)
@@ -268,7 +268,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.fireworks.ai/api-reference)
 
 ```typescript
-const res = await fireworks.inference.v1.accounts.batchInferenceJobs.get({ /* ... */ });
+const res = await fireworks.inference.v1.accounts.batchInferenceJobs.get("account_id", "job_id");
 ```
 
 Source: [`packages/provider/fireworks/src/fireworks.ts`](src/fireworks.ts)
@@ -319,7 +319,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.fireworks.ai/api-reference)
 
 ```typescript
-const res = await fireworks.inference.v1.accounts.datasets.delete({ /* ... */ });
+const res = await fireworks.inference.v1.accounts.datasets.delete("account_id", "dataset_id");
 ```
 
 Source: [`packages/provider/fireworks/src/fireworks.ts`](src/fireworks.ts)
@@ -455,7 +455,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.fireworks.ai/api-reference)
 
 ```typescript
-const res = await fireworks.inference.v1.accounts.deployedModels.delete({ /* ... */ });
+const res = await fireworks.inference.v1.accounts.deployedModels.delete("account_id", "deployed_model_id");
 ```
 
 Source: [`packages/provider/fireworks/src/fireworks.ts`](src/fireworks.ts)
@@ -608,7 +608,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.fireworks.ai/api-reference)
 
 ```typescript
-const res = await fireworks.inference.v1.accounts.deployments.get({ /* ... */ });
+const res = await fireworks.inference.v1.accounts.deployments.get("account_id", "deployment_id");
 ```
 
 Source: [`packages/provider/fireworks/src/fireworks.ts`](src/fireworks.ts)
@@ -659,7 +659,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.fireworks.ai/api-reference)
 
 ```typescript
-const res = await fireworks.inference.v1.accounts.deployments.undelete({ /* ... */ });
+const res = await fireworks.inference.v1.accounts.deployments.undelete("account_id", "deployment_id");
 ```
 
 Source: [`packages/provider/fireworks/src/fireworks.ts`](src/fireworks.ts)
@@ -710,7 +710,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.fireworks.ai/api-reference)
 
 ```typescript
-const res = await fireworks.inference.v1.accounts.dpoJobs.delete({ /* ... */ });
+const res = await fireworks.inference.v1.accounts.dpoJobs.delete("account_id", "job_id");
 ```
 
 Source: [`packages/provider/fireworks/src/fireworks.ts`](src/fireworks.ts)
@@ -744,7 +744,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.fireworks.ai/api-reference)
 
 ```typescript
-const res = await fireworks.inference.v1.accounts.dpoJobs.getMetricsFileEndpoint({ /* ... */ });
+const res = await fireworks.inference.v1.accounts.dpoJobs.getMetricsFileEndpoint("account_id", "job_id");
 ```
 
 Source: [`packages/provider/fireworks/src/fireworks.ts`](src/fireworks.ts)
@@ -778,7 +778,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.fireworks.ai/api-reference)
 
 ```typescript
-const res = await fireworks.inference.v1.accounts.dpoJobs.resume({ /* ... */ });
+const res = await fireworks.inference.v1.accounts.dpoJobs.resume("account_id", "job_id");
 ```
 
 Source: [`packages/provider/fireworks/src/fireworks.ts`](src/fireworks.ts)
@@ -812,7 +812,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.fireworks.ai/api-reference)
 
 ```typescript
-const res = await fireworks.inference.v1.accounts.evaluationJobs.delete({ /* ... */ });
+const res = await fireworks.inference.v1.accounts.evaluationJobs.delete("account_id", "evaluation_job_id");
 ```
 
 Source: [`packages/provider/fireworks/src/fireworks.ts`](src/fireworks.ts)
@@ -846,7 +846,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.fireworks.ai/api-reference)
 
 ```typescript
-const res = await fireworks.inference.v1.accounts.evaluationJobs.getExecutionLogEndpoint({ /* ... */ });
+const res = await fireworks.inference.v1.accounts.evaluationJobs.getExecutionLogEndpoint("account_id", "evaluation_job_id");
 ```
 
 Source: [`packages/provider/fireworks/src/fireworks.ts`](src/fireworks.ts)
@@ -897,7 +897,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.fireworks.ai/api-reference)
 
 ```typescript
-const res = await fireworks.inference.v1.accounts.evaluators.delete({ /* ... */ });
+const res = await fireworks.inference.v1.accounts.evaluators.delete("account_id", "evaluator_id");
 ```
 
 Source: [`packages/provider/fireworks/src/fireworks.ts`](src/fireworks.ts)
@@ -1016,7 +1016,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.fireworks.ai/api-reference)
 
 ```typescript
-const res = await fireworks.inference.v1.accounts.evaluators.validateUpload({ /* ... */ });
+const res = await fireworks.inference.v1.accounts.evaluators.validateUpload("account_id", "evaluator_id");
 ```
 
 Source: [`packages/provider/fireworks/src/fireworks.ts`](src/fireworks.ts)
@@ -1084,7 +1084,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.fireworks.ai/api-reference)
 
 ```typescript
-const res = await fireworks.inference.v1.accounts.models.delete({ /* ... */ });
+const res = await fireworks.inference.v1.accounts.models.delete("account_id", "model_id");
 ```
 
 Source: [`packages/provider/fireworks/src/fireworks.ts`](src/fireworks.ts)
@@ -1237,7 +1237,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.fireworks.ai/api-reference)
 
 ```typescript
-const res = await fireworks.inference.v1.accounts.reinforcementFineTuningJobs.delete({ /* ... */ });
+const res = await fireworks.inference.v1.accounts.reinforcementFineTuningJobs.delete("account_id", "job_id");
 ```
 
 Source: [`packages/provider/fireworks/src/fireworks.ts`](src/fireworks.ts)
@@ -1288,7 +1288,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.fireworks.ai/api-reference)
 
 ```typescript
-const res = await fireworks.inference.v1.accounts.reinforcementFineTuningJobs.resume({ /* ... */ });
+const res = await fireworks.inference.v1.accounts.reinforcementFineTuningJobs.resume("account_id", "job_id");
 ```
 
 Source: [`packages/provider/fireworks/src/fireworks.ts`](src/fireworks.ts)
@@ -1322,7 +1322,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.fireworks.ai/api-reference)
 
 ```typescript
-const res = await fireworks.inference.v1.accounts.rlorTrainerJobs.delete({ /* ... */ });
+const res = await fireworks.inference.v1.accounts.rlorTrainerJobs.delete("account_id", "job_id");
 ```
 
 Source: [`packages/provider/fireworks/src/fireworks.ts`](src/fireworks.ts)
@@ -1390,7 +1390,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.fireworks.ai/api-reference)
 
 ```typescript
-const res = await fireworks.inference.v1.accounts.rlorTrainerJobs.resume({ /* ... */ });
+const res = await fireworks.inference.v1.accounts.rlorTrainerJobs.resume("account_id", "job_id");
 ```
 
 Source: [`packages/provider/fireworks/src/fireworks.ts`](src/fireworks.ts)
@@ -1424,7 +1424,7 @@ Cost tier: <code>expensive</code>
 [Upstream docs ↗](https://docs.fireworks.ai/api-reference)
 
 ```typescript
-const res = await fireworks.inference.v1.accounts.secrets.delete({ /* ... */ });
+const res = await fireworks.inference.v1.accounts.secrets.delete("account_id", "secret_id");
 ```
 
 Source: [`packages/provider/fireworks/src/fireworks.ts`](src/fireworks.ts)
@@ -1647,7 +1647,7 @@ Cost tier: <code>expensive</code>
 > **Deprecated:** Fireworks deprecated audio inference on 2026-06-10, gave no shutdown date, and no longer publishes a rate for it, so a cost estimate fails closed. On 2026-11-05 `audio-batch` answered `submitted` to an empty request with `endpoint_id=audio-prod` or `audio-turbo`, and the status endpoint answered 404 for the ids it issued. Whether a real submission runs is unproven. This method still sends requests unchanged, but Fireworks may stop answering them without notice.
 
 ```typescript
-const res = await fireworks.inference.v1.audio.batch.get({ /* ... */ });
+const res = await fireworks.inference.v1.audio.batch.get("account_id", "batch_id");
 ```
 
 Source: [`packages/provider/fireworks/src/fireworks.ts`](src/fireworks.ts)

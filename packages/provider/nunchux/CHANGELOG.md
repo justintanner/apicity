@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Verify MiniMax H3 Fast prompt-only generation with `v1.videos.generations` at the 480-pixel Radical Value tier. (ac-lewdes).
+
 - Add `v1.videos.generations` for synchronous MiniMax H3 Fast clips, with optional first and last frames, at 480 or 768 pixels. (ac-6fwqso).
 
 - Verify prompt-only text-to-video with Seedance 2.5 Flash on `v2.bytedance.contents.generations.tasks`. (ac-v2l9uo).

@@ -124,13 +124,18 @@ const wan3p0EditUnits: PerUnitPricing["units"] = (p, hints) => {
   return output === undefined ? undefined : source + Math.min(output, 15);
 };
 
-const wan3p0PrimeVideoPricing = {
+const wan3p0VideoPricing = {
   kind: "perUnit",
   unit: "seconds",
   units: clampedSeconds(5, 2, 30),
   select: [
     { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
   ],
+  rates: { "480p": 0.05, "720p": 0.1, "1080p": 0.2 },
+} satisfies Omit<PerUnitPricing, "source">;
+
+const wan3p0PrimeVideoPricing = {
+  ...wan3p0VideoPricing,
   rates: { "480p": 0.075, "720p": 0.15, "1080p": 0.3 },
 } satisfies Omit<PerUnitPricing, "source">;
 
@@ -464,16 +469,17 @@ export const wavespeed: Record<string, ModelPricing> = {
   // Payable is 90% of list. The page publishes no end date, so the table
   // keeps the list.
   "alibaba/wan-3.0/image-to-video": {
-    kind: "perUnit",
-    unit: "seconds",
-    units: clampedSeconds(5, 2, 30),
-    select: [
-      { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
-    ],
-    rates: { "480p": 0.05, "720p": 0.1, "1080p": 0.2 },
+    ...wan3p0VideoPricing,
     source: {
       ...source("alibaba/wan-3.0/image-to-video"),
       asOf: "2026-11-30",
+    },
+  },
+  "alibaba/wan-3.0/image-to-video-spicy": {
+    ...wan3p0VideoPricing,
+    source: {
+      ...source("alibaba/wan-3.0/image-to-video-spicy"),
+      asOf: "2026-12-01",
     },
   },
   "alibaba/wan-3.0-prime/image-to-video": {

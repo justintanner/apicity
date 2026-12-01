@@ -6,6 +6,7 @@ import type {
   WaveSpeedAlibabaHappyhorse1p1ReferenceToVideoRequest,
   WaveSpeedAlibabaWan2p7VideoEditRequest,
   WaveSpeedAlibabaWan3p0ImageToVideoRequest,
+  WaveSpeedAlibabaWan3p0ImageToVideoSpicyRequest,
   WaveSpeedAlibabaWan3p0PrimeImageToVideoRequest,
   WaveSpeedAlibabaWan3p0PrimeImageToVideoSpicyRequest,
   WaveSpeedAlibabaWan3p0ReferenceToVideoRequest,
@@ -88,6 +89,7 @@ import {
   WaveSpeedAlibabaHappyhorse1p1ReferenceToVideoRequestSchema,
   WaveSpeedAlibabaWan2p7VideoEditRequestSchema,
   WaveSpeedAlibabaWan3p0ImageToVideoRequestSchema,
+  WaveSpeedAlibabaWan3p0ImageToVideoSpicyRequestSchema,
   WaveSpeedAlibabaWan3p0PrimeImageToVideoRequestSchema,
   WaveSpeedAlibabaWan3p0PrimeImageToVideoSpicyRequestSchema,
   WaveSpeedAlibabaWan3p0ReferenceToVideoRequestSchema,
@@ -298,6 +300,23 @@ export function createWaveSpeed(
                 );
               },
               { schema: WaveSpeedAlibabaWan3p0ImageToVideoRequestSchema }
+            ),
+            // sig-ok: version dots become "p" (fal dot rule)
+            // POST https://api.wavespeed.ai/api/v3/alibaba/wan-3.0/image-to-video-spicy
+            // Docs: https://wavespeed.ai/models/alibaba/wan-3.0/image-to-video-spicy
+            imageToVideoSpicy: Object.assign(
+              async (
+                body: WaveSpeedAlibabaWan3p0ImageToVideoSpicyRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/alibaba/wan-3.0/image-to-video-spicy",
+                  body,
+                  signal
+                );
+              },
+              { schema: WaveSpeedAlibabaWan3p0ImageToVideoSpicyRequestSchema }
             ),
             // sig-ok: version dots become "p" (fal dot rule)
             // POST https://api.wavespeed.ai/api/v3/alibaba/wan-3.0/video-edit

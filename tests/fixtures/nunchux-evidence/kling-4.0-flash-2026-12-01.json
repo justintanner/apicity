@@ -1,0 +1,33 @@
+{
+  "asOf": "2026-12-01",
+  "priceSource": "https://api.nunchux.com/pricing",
+  "creditValueUsd": 1,
+  "model": "kling-4.0-flash",
+  "pricing": {
+    "modalities": ["t2v", "i2v", "omni"],
+    "modes": ["std"],
+    "durations": [
+      3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20
+    ],
+    "credits": {
+      "per_sec/std": {
+        "t2v": 0.094,
+        "i2v": 0.094,
+        "omni": 0.094
+      },
+      "per_sec/std/audio_on": {
+        "t2v": 0.094,
+        "i2v": 0.094,
+        "omni": 0.094
+      },
+      "per_sec/std/video_in": {
+        "omni": 0.063
+      },
+      "per_sec/std/video_in/audio_on": {
+        "omni": 0.063
+      }
+    },
+    "typical_latency_s": {},
+    "v2_only": true
+  }
+}

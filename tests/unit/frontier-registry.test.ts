@@ -1129,6 +1129,11 @@ describe("frontier snapshots", () => {
         dotPath: "v1.klingai.imageToVideo.kling4p0",
         pricingKey: "klingai/image-to-video/kling-4.0",
       },
+      {
+        provider: "nunchux",
+        dotPath: "v2.klingai.imageToVideo.kling4p0Flash",
+        pricingKey: "klingai/image-to-video/kling-4.0-flash",
+      },
     ]);
   });
 

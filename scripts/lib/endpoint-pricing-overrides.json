@@ -175,6 +175,7 @@
   },
   "nunchux": {
     "v1.klingai.imageToVideo.kling4p0": "klingai/image-to-video/kling-4.0",
+    "v2.klingai.imageToVideo.kling4p0Flash": "klingai/image-to-video/kling-4.0-flash",
     "v1.klingai.omniVideo.kling4p0": "klingai/omni-video/kling-4.0",
     "v1.klingai.textToVideo.kling4p0": "klingai/text-to-video/kling-4.0"
   }

@@ -65,6 +65,41 @@ describe("nunchux", () => {
       expect(schema.safeParse({ ...body, ...invalid }).success).toBe(false);
   });
 
+  it("accepts one Flash first frame and validates its 720p settings", () => {
+    const { schema } = createNunchux().v2.klingai.imageToVideo.kling4p0Flash;
+    const prompt = { type: "prompt", text: "The cat in @start blinks." };
+    const first = {
+      type: "first_frame",
+      url: "https://example.com/cat.jpg",
+      id: "start",
+    };
+    const body = { contents: [prompt, first] };
+    expect(schema.parse(body)).toEqual(body);
+    expect(
+      schema.safeParse({
+        contents: [first, prompt],
+        settings: { resolution: "720p", duration: 20 },
+        options: { external_task_id: "example" },
+      }).success
+    ).toBe(true);
+    for (const invalid of [
+      { contents: [prompt] },
+      { contents: [first, first] },
+      { contents: [prompt, prompt] },
+      { contents: [prompt, first, first] },
+      { contents: [prompt, { ...first, type: "middle_frame" }] },
+      { contents: [prompt, { ...first, type: "last_frame" }] },
+      { contents: [prompt, { ...first, url: "cat.jpg" }] },
+      { settings: { duration: 2 } },
+      { settings: { duration: 21 } },
+      { settings: { duration: 3.5 } },
+      { settings: { resolution: "1080p" } },
+      { settings: { aspect_ratio: "16:9" } },
+      { options: { callback_url: "https://example.com/status" } },
+    ])
+      expect(schema.safeParse({ ...body, ...invalid }).success).toBe(false);
+  });
+
   it("validates the Kling 4.0 Omni input limits, IDs and original audio", () => {
     const { schema } = createNunchux().v1.klingai.omniVideo.kling4p0;
     const prompt = { type: "prompt", text: "Move the subject." };

@@ -5,9 +5,11 @@ import type {
   NunchuxBytedanceV2GenerationTasksRequest,
   NunchuxBytedanceGenerationTasksRequestSchema,
   NunchuxBytedanceV2GenerationTasksRequestSchema,
+  NunchuxKling4FlashImageToVideoRequest,
   NunchuxKling4ImageToVideoRequest,
   NunchuxKling4OmniVideoRequest,
   NunchuxKling4TextToVideoRequest,
+  NunchuxKling4FlashImageToVideoRequestSchema,
   NunchuxKling4ImageToVideoRequestSchema,
   NunchuxKling4OmniVideoRequestSchema,
   NunchuxKling4TextToVideoRequestSchema,
@@ -503,7 +505,18 @@ export interface NunchuxV2BytedanceNamespace {
   contents: NunchuxV2BytedanceContentsNamespace;
 }
 
+export interface NunchuxV2KlingaiImageToVideoNamespace {
+  kling4p0Flash: {
+    (
+      body: NunchuxKling4FlashImageToVideoRequest,
+      signal?: AbortSignal
+    ): Promise<NunchuxKlingTaskCreateResponse>;
+    schema: typeof NunchuxKling4FlashImageToVideoRequestSchema;
+  };
+}
+
 export interface NunchuxV2KlingaiNamespace {
+  imageToVideo: NunchuxV2KlingaiImageToVideoNamespace;
   /** Free Flash task lookup for up to 20 comma-separated IDs. */
   tasks(
     taskIds: string,

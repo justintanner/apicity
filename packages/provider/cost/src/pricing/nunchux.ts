@@ -347,32 +347,45 @@ function kling4HasInput(p: Record<string, unknown>, type: string) {
   );
 }
 
-const kling4VideoPricing: PerUnitPricing = {
-  kind: "perUnit",
-  unit: "seconds",
-  units: (p) => {
-    const duration = asObject(p.settings)?.duration;
-    if (duration === undefined) return 10;
-    return typeof duration === "number" &&
-      Number.isInteger(duration) &&
-      duration >= 3 &&
-      duration <= 30
-      ? duration
-      : undefined;
-  },
-  select: [
-    {
-      name: "resolution",
-      required: true,
-      pick: (p) => {
-        const res = asObject(p.settings)?.resolution;
-        return res === undefined ? "1080p" : asString(res);
-      },
+function klingVideoPricing(
+  maxDuration: number,
+  defaultResolution: string,
+  rates: Record<string, number>
+): PerUnitPricing {
+  return {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (p) => {
+      const duration = asObject(p.settings)?.duration;
+      if (duration === undefined) return 10;
+      return typeof duration === "number" &&
+        Number.isInteger(duration) &&
+        duration >= 3 &&
+        duration <= maxDuration
+        ? duration
+        : undefined;
     },
-  ],
-  rates: { "720p": 0.157, "1080p": 0.2355 },
-  source: { url: "https://api.nunchux.com/pricing", asOf: "2026-12-01" },
-};
+    select: [
+      {
+        name: "resolution",
+        required: true,
+        pick: (p) => {
+          const res = asObject(p.settings)?.resolution;
+          return res === undefined ? defaultResolution : asString(res);
+        },
+      },
+    ],
+    rates,
+    source: { url: "https://api.nunchux.com/pricing", asOf: "2026-12-01" },
+  };
+}
+const kling4VideoPricing = klingVideoPricing(30, "1080p", {
+  "720p": 0.157,
+  "1080p": 0.2355,
+});
+const kling4FlashVideoPricing = klingVideoPricing(20, "720p", {
+  "720p": 0.094,
+});
 
 export const nunchux: Record<string, ModelPricing> = {
   // Both /pricing and /v1/pricing list 480P/720P/1080P at $0.05/$0.10/$0.20
@@ -548,6 +561,7 @@ export const nunchux: Record<string, ModelPricing> = {
     source: { url: "https://nunchux.ai/pricing", asOf: "2026-11-18" },
   },
   "klingai/image-to-video/kling-4.0": kling4VideoPricing,
+  "klingai/image-to-video/kling-4.0-flash": kling4FlashVideoPricing,
   "klingai/omni-video/kling-4.0": {
     ...kling4VideoPricing,
     units: (p, hints) => {

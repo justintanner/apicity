@@ -13,10 +13,11 @@ import type {
   CostHints,
 } from "../../packages/provider/cost/src/types";
 
-// Declared OpenAI usage (ac-0y875w). Rates verified 2026-10-19:
-// gpt-5.6-sol Standard short context 4 / 0.40 / 5 / 20 USD per million
-// (input / cached input / cache writes / output); above 272,000 input tokens
-// the whole request bills 8 / 0.80 / 10 / 30.
+// Declared OpenAI usage (ac-0y875w). Rates verified 2026-12-02, after the
+// promotion ended on 2026-11-30: gpt-5.6-sol Standard short context
+// 5 / 0.50 / 6.25 / 30 USD per million (input / cached input / cache writes /
+// output); above 272,000 input tokens the whole request bills
+// 10 / 1.00 / 12.50 / 45.
 
 const SOL = "gpt-5.6-sol";
 
@@ -58,41 +59,41 @@ function expectUnknown(est: CostEstimate, warning: string): void {
 
 describe("openai gpt-5.6-sol declared usage", () => {
   it.each([
-    [10_000, 0, 0, 2_000, 0.08],
-    [15_000, 12_000, 3_000, 500, 0.0298],
-    [272_000, 0, 0, 1_000, 1.108],
-    [272_001, 0, 0, 1_000, 2.206008],
-    [272_001, 200_000, 50_000, 1_000, 0.866008],
-    [272_000, 200_000, 50_000, 1_000, 0.438],
+    [10_000, 0, 0, 2_000, 0.11],
+    [15_000, 12_000, 3_000, 500, 0.03975],
+    [272_000, 0, 0, 1_000, 1.39],
+    [272_001, 0, 0, 1_000, 2.76501],
+    [272_001, 200_000, 50_000, 1_000, 1.09001],
+    [272_000, 200_000, 50_000, 1_000, 0.5525],
     [0, 0, 0, 0, 0],
-    [15_000, 12_000, 3_000, 1_500, 0.0498],
+    [15_000, 12_000, 3_000, 1_500, 0.06975],
   ])(
     "prices %i total / %i cached / %i written / %i output",
     (input, read, write, output, usd) => {
       const est = sol(usage(input, read, write, output));
       expect(est.usd).toBeCloseTo(usd, 9);
       expect(est.source).toBe("declared-tokens+table");
-      expect(est.rateAsOf).toBe("2026-11-04");
+      expect(est.rateAsOf).toBe("2026-12-02");
       expect(est.warnings).toEqual([]);
     }
   );
 
   it("prices uncached input and output at the short-context rates", () => {
     const est = sol(usage(10_000, 0, 0, 2_000));
-    expect(est.usd).toBeCloseTo(0.08, 9);
+    expect(est.usd).toBeCloseTo(0.11, 9);
     expect(est.source).toBe("declared-tokens+table");
-    expect(est.rateAsOf).toBe("2026-11-04");
+    expect(est.rateAsOf).toBe("2026-12-02");
     expect(est.warnings).toEqual([]);
     expect(est.breakdown).toEqual({
       inputTokens: 10_000,
       outputTokens: 2_000,
       unit: "tokens",
-      inputUsdPerMillion: 4,
-      outputUsdPerMillion: 20,
+      inputUsdPerMillion: 5,
+      outputUsdPerMillion: 30,
       cacheReadInputTokens: 0,
-      cacheReadUsdPerMillion: 0.4,
+      cacheReadUsdPerMillion: 0.5,
       cacheWriteInputTokens: 0,
-      cacheWriteUsdPerMillion: 5,
+      cacheWriteUsdPerMillion: 6.25,
       contextTier: "short",
     });
   });
@@ -101,37 +102,37 @@ describe("openai gpt-5.6-sol declared usage", () => {
   // 12,000 were read from the cache and 3,000 written to it.
   it("bills cached and cache-write tokens as disjoint subsets of the total", () => {
     const est = sol(usage(15_000, 12_000, 3_000, 500));
-    // 0 x 4 + 12,000 x 0.40 + 3,000 x 5 + 500 x 20 = 29,800 per million
-    expect(est.usd).toBeCloseTo(0.0298, 9);
+    // 0 x 5 + 12,000 x 0.50 + 3,000 x 6.25 + 500 x 30 = 39,750 per million
+    expect(est.usd).toBeCloseTo(0.03975, 9);
     expect(est.breakdown.contextTier).toBe("short");
   });
 
   it("keeps exactly 272,000 input tokens on the short-context rates", () => {
     const est = sol(usage(272_000, 0, 0, 1_000));
-    expect(est.usd).toBeCloseTo(1.108, 9);
+    expect(est.usd).toBeCloseTo(1.39, 9);
     expect(est.breakdown.contextTier).toBe("short");
-    expect(est.breakdown.inputUsdPerMillion).toBe(4);
+    expect(est.breakdown.inputUsdPerMillion).toBe(5);
   });
 
   it("bills the whole request long-context at 272,001 input tokens", () => {
     const est = sol(usage(272_001, 0, 0, 1_000));
-    expect(est.usd).toBeCloseTo(2.206008, 9);
+    expect(est.usd).toBeCloseTo(2.76501, 9);
     expect(est.breakdown).toMatchObject({
       contextTier: "long",
-      inputUsdPerMillion: 8,
-      outputUsdPerMillion: 30,
-      cacheReadUsdPerMillion: 0.8,
-      cacheWriteUsdPerMillion: 10,
+      inputUsdPerMillion: 10,
+      outputUsdPerMillion: 45,
+      cacheReadUsdPerMillion: 1,
+      cacheWriteUsdPerMillion: 12.5,
     });
   });
 
   it("selects the tier on total input, cached tokens included", () => {
     // 22,001 uncached + 200,000 cached + 50,000 written = 272,001 total.
     const long = sol(usage(272_001, 200_000, 50_000, 1_000));
-    expect(long.usd).toBeCloseTo(0.866008, 9);
+    expect(long.usd).toBeCloseTo(1.09001, 9);
     expect(long.breakdown.contextTier).toBe("long");
     const short = sol(usage(272_000, 200_000, 50_000, 1_000));
-    expect(short.usd).toBeCloseTo(0.438, 9);
+    expect(short.usd).toBeCloseTo(0.5525, 9);
     expect(short.breakdown.contextTier).toBe("short");
   });
 
@@ -172,8 +173,8 @@ describe("openai gpt-5.6-sol declared usage", () => {
       cacheWriteInputTokens: chat.prompt_tokens_details.cache_write_tokens,
       outputTokens: chat.completion_tokens,
     });
-    // 12,000 x 0.40 + 3,000 x 5 + 1,500 x 20 = 49,800 per million
-    expect(fromResponses.usd).toBeCloseTo(0.0498, 9);
+    // 12,000 x 0.50 + 3,000 x 6.25 + 1,500 x 30 = 69,750 per million
+    expect(fromResponses.usd).toBeCloseTo(0.06975, 9);
     expect(fromChat.usd).toBe(fromResponses.usd);
   });
 });
@@ -275,7 +276,7 @@ describe("openai gpt-5.6-sol fails closed", () => {
     );
     expect(
       sol({ ...usage(10_000, 0, 0, 2_000), regionalProcessing: false }).usd
-    ).toBeCloseTo(0.08, 9);
+    ).toBeCloseTo(0.11, 9);
   });
 
   it("does not price unknown gpt-5.6 aliases", () => {
@@ -293,7 +294,7 @@ describe("openai gpt-5.6-sol fails closed", () => {
     const cost = createCost();
     const twoThousandWrite = usage(2_000, 0, 2_000, 0);
 
-    // Default and explicit 30m quote $0.01 (2000 * $5 / 1M).
+    // Default and explicit 30m quote $0.0125 (2000 * $6.25 / 1M).
     for (const payload of [
       { model: SOL },
       { model: SOL, prompt_cache_options: {} },
@@ -306,15 +307,15 @@ describe("openai gpt-5.6-sol fails closed", () => {
         payload,
         costHints: twoThousandWrite,
       });
-      expect(est.usd).toBeCloseTo(0.01, 10);
+      expect(est.usd).toBeCloseTo(0.0125, 10);
       expect(est.warnings).toEqual([]);
       expect(
         evaluateDeclaredUsage("openai", SOL, payload, twoThousandWrite).usd
-      ).toBeCloseTo(0.01, 10);
+      ).toBeCloseTo(0.0125, 10);
     }
 
     // Exact ac-k0mwj9 reproduction: request-level prompt_cache_options.ttl "12h"
-    // must fail closed rather than returning $0.01 at the 30m rate.
+    // must fail closed rather than returning $0.0125 at the 30m rate.
     const request12h = {
       model: SOL,
       prompt_cache_options: { ttl: "12h" },
@@ -414,7 +415,7 @@ describe("openai gpt-5.6-sol fails closed", () => {
         payload: allOverriddenTo30m,
         costHints: twoThousandWrite,
       }).usd
-    ).toBeCloseTo(0.01, 10);
+    ).toBeCloseTo(0.0125, 10);
 
     // Default or 30m request with a 12h breakpoint override (including mixed
     // 12h + 30m breakpoints) fails closed.

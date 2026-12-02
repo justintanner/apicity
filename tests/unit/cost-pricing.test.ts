@@ -536,14 +536,14 @@ describe("PRICING data", () => {
   it("openai prices gpt-5.6-sol with cache and long-context rates", () => {
     expect(PRICING.openai["gpt-5.6-sol"]).toEqual({
       kind: "tokens",
-      rate: { input: 4, output: 20, cacheRead: 0.4, cacheWrite: 5 },
+      rate: { input: 5, output: 30, cacheRead: 0.5, cacheWrite: 6.25 },
       longContext: {
         aboveInputTokens: 272_000,
-        rate: { input: 8, output: 30, cacheRead: 0.8, cacheWrite: 10 },
+        rate: { input: 10, output: 45, cacheRead: 1, cacheWrite: 12.5 },
       },
       source: {
         url: "https://developers.openai.com/api/docs/pricing",
-        asOf: "2026-11-04",
+        asOf: "2026-12-02",
       },
     });
   });

@@ -266,8 +266,11 @@ describe("endpoint-aware estimates", () => {
     expect(result.usd).toBeGreaterThan(0);
     expect(result.usd).toBe(result.range?.high);
     expect(result.range!.low).toBeLessThan(result.range!.high);
-    expect(result.range!.low).toBeCloseTo((3 * 0.4) / 1_000_000, 12);
-    expect(result.range!.high).toBeCloseTo((3 * 5 + 100 * 20) / 1_000_000, 12);
+    expect(result.range!.low).toBeCloseTo((3 * 0.5) / 1_000_000, 12);
+    expect(result.range!.high).toBeCloseTo(
+      (3 * 6.25 + 100 * 30) / 1_000_000,
+      12
+    );
     expect(result.warnings.join(" ")).toMatch(/Forecast/);
     const anthropic = {
       provider: "anthropic",
@@ -303,8 +306,8 @@ describe("endpoint-aware estimates", () => {
       },
     });
     expect(result.range).toEqual({
-      low: (272001 * 0.8) / 1_000_000,
-      high: (272001 * 10 + 10 * 30) / 1_000_000,
+      low: (272001 * 1) / 1_000_000,
+      high: (272001 * 12.5 + 10 * 45) / 1_000_000,
     });
     expect(result.breakdown.contextTier).toBe("long");
   });

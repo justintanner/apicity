@@ -29,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Price OpenAI `gpt-5.6-sol` at the Standard rates OpenAI published once its promotion ended on 2026-11-30 (re-read 2026-12-02): $5.00 input, $0.50 cached input, $6.25 30-minute cache writes and $30.00 output per million tokens up to 272,000 input tokens (was $4.00 / $0.40 / $5.00 / $20.00), and $10.00 / $1.00 / $12.50 / $45.00 for the whole request above that (was $8.00 / $0.80 / $10.00 / $30.00). The row's `source.asOf` is now 2026-12-02. The declared-usage contract, the 272,000-token boundary and the fail-closed rules are unchanged (ac-bs1q3u).
+
 - Re-read WaveSpeed Wan 3.0 on 2026-11-30. `alibaba/wan-3.0/text-to-video`, `image-to-video` and `reference-to-video` now have `discount_rate` 90 (was 95 on 2026-11-02), and `alibaba/wan-3.0/video-edit` has 90 (was 100). `base_price` and the list cells are unchanged: 40 free quotes across resolutions, durations, omitted defaults and reference or input video match the estimates. The pages publish no end date, so the rows stay on the list price rather than the 90% payable amount (ac-m7ityt).
 
 - Re-read WaveSpeed Seedance 2.5 on 2026-11-30. List cells are unchanged, and `output_format` is not a price input. `bytedance/seedance-2.5/reference-to-video` now has `discount_rate` 90 (was 100 on 2026-11-02) with no published end date, so the row stays on the list price rather than the 90% payable amount (ac-xiypdk).

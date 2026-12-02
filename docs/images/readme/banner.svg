@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="title desc">
+  <title id="title">apicity</title>
+  <desc id="desc">One command and one function per upstream endpoint: TypeScript, zod schemas, cost estimates and a pay gate.</desc>
+  <defs>
+    <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07190f"/>
+      <stop offset="1" stop-color="#030907"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.16" cy="0.22" r="0.62">
+      <stop offset="0" stop-color="#72e7aa" stop-opacity="0.17"/>
+      <stop offset="1" stop-color="#72e7aa" stop-opacity="0"/>
+    </radialGradient>
+    <g id="pill">
+      <rect width="196" height="36" rx="8" fill="#07150e" stroke="#65be91" stroke-opacity="0.55"/>
+      <circle cx="150" cy="18" r="8" fill="none" stroke="#63c7d8" stroke-width="1.4"/>
+      <path d="M150 13.2v9.6M152.6 15.4c-.5-.9-1.5-1.3-2.6-1.3-1.5 0-2.6.8-2.6 1.9 0 2.6 5.3 1.3 5.3 3.9 0 1.1-1.2 1.9-2.7 1.9-1.2 0-2.3-.5-2.8-1.4" fill="none" stroke="#63c7d8" stroke-width="1.2" stroke-linecap="round"/>
+      <rect x="164" y="15.5" width="22" height="5" rx="2.5" fill="#63c7d8"/>
+    </g>
+  </defs>
+
+  <rect width="1280" height="320" rx="18" fill="url(#surface)"/>
+  <rect width="1280" height="320" rx="18" fill="url(#glow)"/>
+  <rect x="0.5" y="0.5" width="1279" height="319" rx="17.5" fill="none" stroke="#72e7aa" stroke-opacity="0.3"/>
+
+  <g transform="translate(64 88) scale(2)" fill="none" stroke="#72e7aa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="3.5" width="20" height="17" rx="2.5"/>
+    <path d="M6.5 9.5l3.5 3-3.5 3"/>
+    <path d="M12.5 15.5h5"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
+    <text x="130" y="130" font-size="54" font-weight="600" fill="#72e7aa" letter-spacing="-0.5">apicity</text>
+    <text x="64" y="194" font-size="22" fill="#c6f2d8">One command and one function per endpoint</text>
+    <text x="64" y="236" font-size="16" fill="#7fb89a" letter-spacing="0.4">TypeScript  ·  zod schemas  ·  cost estimates  ·  pay gate</text>
+
+    <g transform="translate(744 46)">
+      <g fill="none" stroke="#72e7aa" stroke-width="1.5" stroke-opacity="0.8">
+        <path d="M184 114C236 114 236 18 288 18"/>
+        <path d="M184 114C236 114 236 66 288 66"/>
+        <path d="M184 114H288"/>
+        <path d="M184 114C236 114 236 162 288 162"/>
+        <path d="M184 114C236 114 236 210 288 210"/>
+      </g>
+      <circle cx="184" cy="114" r="3.4" fill="#72e7aa"/>
+
+      <g transform="translate(0 62)">
+        <rect width="184" height="104" rx="8" fill="#07150e" stroke="#72e7aa" stroke-width="1.5"/>
+        <path d="M14 22l6 5-6 5" fill="none" stroke="#72e7aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="30" y="32" font-size="15" font-weight="600" fill="#72e7aa">apicity</text>
+        <path d="M0 46h184" stroke="#65be91" stroke-opacity="0.3"/>
+        <rect x="14" y="60" width="36" height="5" rx="2.5" fill="#63c7d8"/>
+        <rect x="58" y="60" width="104" height="5" rx="2.5" fill="#a9d6bf" fill-opacity="0.65"/>
+        <rect x="14" y="76" width="52" height="5" rx="2.5" fill="#557764"/>
+        <rect x="74" y="76" width="72" height="5" rx="2.5" fill="#c6f2d8" fill-opacity="0.8"/>
+      </g>
+
+      <g font-size="14" fill="#c6f2d8">
+        <use href="#pill" x="288" y="0"/>
+        <text x="302" y="23">kie</text>
+        <use href="#pill" x="288" y="48"/>
+        <text x="302" y="71">fal</text>
+        <use href="#pill" x="288" y="96"/>
+        <text x="302" y="119">openai</text>
+        <use href="#pill" x="288" y="144"/>
+        <text x="302" y="167">xai</text>
+        <use href="#pill" x="288" y="192"/>
+        <text x="302" y="215">elevenlabs</text>
+      </g>
+      <g fill="#72e7aa">
+        <circle cx="288" cy="18" r="3"/>
+        <circle cx="288" cy="66" r="3"/>
+        <circle cx="288" cy="114" r="3"/>
+        <circle cx="288" cy="162" r="3"/>
+        <circle cx="288" cy="210" r="3"/>
+      </g>
+    </g>
+  </g>
+</svg>

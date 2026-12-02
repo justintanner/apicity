@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 577" width="880" height="577" role="img" aria-labelledby="title desc">
+  <title id="title">apicity in a terminal</title>
+  <desc id="desc">Two commands: apicity frontier lists the model leaderboards it tracks, and apicity describe prints one endpoint with its method, URL, billing and pay gate.</desc>
+  <rect width="880" height="577" rx="14" fill="#04120c"/>
+  <rect x="0.5" y="0.5" width="879" height="576" rx="13.5" fill="none" stroke="#72e7aa" stroke-opacity="0.3"/>
+  <path d="M0 46h880" stroke="#65be91" stroke-opacity="0.25"/>
+  <circle cx="28" cy="23" r="6" fill="#557764"/>
+  <circle cx="50" cy="23" r="6" fill="#557764" fill-opacity="0.7"/>
+  <circle cx="72" cy="23" r="6" fill="#557764" fill-opacity="0.45"/>
+  <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
+    <text x="440" y="28" font-size="13" fill="#7fb89a" text-anchor="middle">apicity</text>
+    <g font-size="15">
+      <text y="80"><tspan x="30.0" fill="#72e7aa">$</tspan><tspan x="48.1" fill="#c6f2d8">apicity</tspan><tspan x="120.3" fill="#c6f2d8">frontier</tspan></text>
+      <text y="103"><tspan x="30.0" fill="#63c7d8">type</tspan><tspan x="84.2" fill="#63c7d8">name</tspan><tspan x="264.8" fill="#63c7d8">leaderboard</tspan><tspan x="472.5" fill="#63c7d8">captured</tspan><tspan x="580.8" fill="#63c7d8">models</tspan></text>
+      <text y="126"><tspan x="30.0" fill="#a9d6bf">t2i</tspan><tspan x="84.2" fill="#a9d6bf">text-to-image</tspan><tspan x="264.8" fill="#a9d6bf">AA-Image-T2I</tspan><tspan x="382.2" fill="#a9d6bf">v2.1</tspan><tspan x="472.5" fill="#a9d6bf">2026-11-25</tspan><tspan x="580.8" fill="#a9d6bf">9/10</tspan></text>
+      <text y="149"><tspan x="30.0" fill="#a9d6bf">i2i</tspan><tspan x="84.2" fill="#a9d6bf">image-to-image</tspan><tspan x="264.8" fill="#a9d6bf">AA-Image-Editing</tspan><tspan x="418.3" fill="#a9d6bf">v2.1</tspan><tspan x="472.5" fill="#a9d6bf">2026-11-25</tspan><tspan x="580.8" fill="#a9d6bf">10/10</tspan></text>
+      <text y="172"><tspan x="30.0" fill="#a9d6bf">t2v</tspan><tspan x="84.2" fill="#a9d6bf">text-to-video</tspan><tspan x="264.8" fill="#a9d6bf">AA-Video-T2V</tspan><tspan x="382.2" fill="#a9d6bf">v2.1</tspan><tspan x="472.5" fill="#a9d6bf">2026-11-30</tspan><tspan x="580.8" fill="#a9d6bf">9/10</tspan></text>
+      <text y="195"><tspan x="30.0" fill="#a9d6bf">i2v</tspan><tspan x="84.2" fill="#a9d6bf">image-to-video</tspan><tspan x="264.8" fill="#a9d6bf">AA-Video-I2V</tspan><tspan x="382.2" fill="#a9d6bf">v2.1</tspan><tspan x="472.5" fill="#a9d6bf">2026-11-30</tspan><tspan x="580.8" fill="#a9d6bf">8/10</tspan></text>
+      <text y="218"><tspan x="30.0" fill="#a9d6bf">v2v</tspan><tspan x="84.2" fill="#a9d6bf">video-to-video</tspan><tspan x="264.8" fill="#a9d6bf">AA-Video-Editing</tspan><tspan x="418.3" fill="#a9d6bf">v1.1</tspan><tspan x="472.5" fill="#a9d6bf">2026-11-30</tspan><tspan x="580.8" fill="#a9d6bf">10/10</tspan></text>
+      <text y="241"><tspan x="30.0" fill="#a9d6bf">r2v</tspan><tspan x="84.2" fill="#a9d6bf">reference-to-video</tspan><tspan x="264.8" fill="#a9d6bf">derived</tspan><tspan x="472.5" fill="#a9d6bf">2026-11-30</tspan><tspan x="580.8" fill="#a9d6bf">10/10</tspan></text>
+      <text y="287"><tspan x="30.0" fill="#72e7aa">$</tspan><tspan x="48.1" fill="#c6f2d8">apicity</tspan><tspan x="120.3" fill="#c6f2d8">describe</tspan><tspan x="201.6" fill="#c6f2d8">xai</tspan><tspan x="237.7" fill="#c6f2d8">v1.tokenizeText</tspan></text>
+      <text y="310"><tspan x="30.0" fill="#c6f2d8">xai</tspan><tspan x="66.1" fill="#c6f2d8">v1.tokenizeText</tspan></text>
+      <text y="356"><tspan x="30.0" fill="#7fb89a">method:</tspan><tspan x="165.4" fill="#a9d6bf">POST</tspan></text>
+      <text y="379"><tspan x="30.0" fill="#7fb89a">url:</tspan><tspan x="165.4" fill="#a9d6bf">https://api.x.ai/v1/tokenize-text</tspan></text>
+      <text y="402"><tspan x="30.0" fill="#7fb89a">docs:</tspan><tspan x="165.4" fill="#a9d6bf">https://docs.x.ai/docs/api-reference</tspan></text>
+      <text y="425"><tspan x="30.0" fill="#7fb89a">pathParams:</tspan><tspan x="165.4" fill="#a9d6bf">(none)</tspan></text>
+      <text y="448"><tspan x="30.0" fill="#7fb89a">requestParams:</tspan><tspan x="165.4" fill="#a9d6bf">(none)</tspan></text>
+      <text y="471"><tspan x="30.0" fill="#7fb89a">paid:</tspan><tspan x="165.4" fill="#a9d6bf">no</tspan></text>
+      <text y="494"><tspan x="30.0" fill="#7fb89a">billing:</tspan><tspan x="165.4" fill="#a9d6bf">free</tspan></text>
+      <text y="517"><tspan x="30.0" fill="#7fb89a">gated:</tspan><tspan x="165.4" fill="#a9d6bf">no</tspan></text>
+      <text y="540"><tspan x="30.0" fill="#7fb89a">gate:</tspan><tspan x="165.4" fill="#a9d6bf">none</tspan></text>
+    </g>
+  </g>
+</svg>

@@ -40,8 +40,9 @@ step enforces this. Do not use suffix identifiers or alternate npm tags.
 
 Releases are driven by the compiler-v2 `mol-apicity-release` Gas City workflow.
 The workflow has one executable step that carries
-`gc.run_target=apicity/gc.run-operator` by default. The whole release stays in
-one run-operator turn so it cannot strand itself between release phases.
+`gc.run_target=apicity/gc.opus_5p5` (the Claude Opus 5.5 owner lane) by default.
+The whole release stays in one owner turn so it cannot strand itself between
+release phases.
 
 ### Which copy of the formula runs
 

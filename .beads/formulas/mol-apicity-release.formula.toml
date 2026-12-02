@@ -59,7 +59,7 @@ default = ""
 
 [vars.run_target]
 description = "Gas City run target for release step execution."
-default = "apicity/gc.run-operator"
+default = "apicity/gc.opus_5p5"
 
 [[steps]]
 id = "release"

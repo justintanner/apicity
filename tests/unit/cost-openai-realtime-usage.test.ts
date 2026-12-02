@@ -399,7 +399,7 @@ describe("openai gpt-realtime-2.1 fails closed", () => {
     );
     // Zero modality counts change nothing.
     expect(sol({ audioInputTokens: 0, imageInputTokens: 0 }).usd).toBeCloseTo(
-      (100 * 4 + 10 * 20) / 1_000_000,
+      (100 * 5 + 10 * 30) / 1_000_000,
       9
     );
   });

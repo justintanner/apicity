@@ -184,7 +184,10 @@ is the provider's own figure.
 | machgen `api.v0.generate`        | `Alibaba-Wan-3.0` |           1 (0) |              |        |             |                           |               |     none | submit     |
 | machgen `api.v0.generate`        | `MiniMax-H3`      |           2 (0) |              |        |             |                           |               |     none | submit     |
 
-Input tokens include cached and cache-write tokens. MachGen shows no USD because
+Input tokens include cached and cache-write tokens. The `gpt-5.6-sol` figure uses the
+promotional rates in effect when these calls ran ($4 / $0.40 / $5 / $20 per million);
+the promotion ended on 2026-11-30, and the same usage at the Standard rates bundled
+since 2026-12-02 derives 8.451937 (`ac-bs1q3u`). MachGen shows no USD because
 videobook never reads the free `api.v0.tasks.billing` receipt that states the charge.
 The other captured calls are free: `v1.responses.inputTokens`, `v1.tokenizeText`,
 `v1.user.subscription`, KIE `chat.credit`, TikTok Creative Center, Endless and the upload

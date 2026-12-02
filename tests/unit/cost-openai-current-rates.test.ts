@@ -206,7 +206,7 @@ describe("OpenAI Standard rates read 2026-11-04 (P1)", () => {
         costHints: solHints,
       });
       expect(strict.status).toBe("priced");
-      expect(strict.usd).toBeCloseTo(0.01, 10);
+      expect(strict.usd).toBeCloseTo(0.0125, 10);
 
       const forecast = estimateEndpoint({
         ...request,
@@ -301,7 +301,7 @@ describe("OpenAI Standard rates read 2026-11-04 (P1)", () => {
         },
       },
     });
-    expect(poll30m.derivedUsd).toBeCloseTo(0.01, 10);
+    expect(poll30m.derivedUsd).toBeCloseTo(0.0125, 10);
     expect(poll30m.warnings).toEqual([]);
   });
 

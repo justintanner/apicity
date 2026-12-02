@@ -673,21 +673,23 @@ as `inputTokens`: subsets larger than the total fail the estimate.
 `outputTokens` already includes reasoning tokens; never add
 `reasoning_tokens` on top.
 
-`gpt-5.6-sol` (Standard processing, rates verified 2026-10-19 against
+`gpt-5.6-sol` (Standard processing, rates verified 2026-12-02 against
 [OpenAI's pricing page](https://developers.openai.com/api/docs/pricing)) is
 priced only this way:
 
-| Input tokens in the request | Input | Cached input | Cache writes | Output |
-| --------------------------- | ----- | ------------ | ------------ | ------ |
-| up to 272,000               | $4.00 | $0.40        | $5.00        | $20.00 |
-| more than 272,000           | $8.00 | $0.80        | $10.00       | $30.00 |
+| Input tokens in the request | Input  | Cached input | Cache writes | Output |
+| --------------------------- | ------ | ------------ | ------------ | ------ |
+| up to 272,000               | $5.00  | $0.50        | $6.25        | $30.00 |
+| more than 272,000           | $10.00 | $1.00        | $12.50       | $45.00 |
 
 USD per million tokens. Above 272,000 total input tokens (cached and
 cache-write tokens count toward it) the **whole request** bills at the
 long-context rates, and `breakdown.contextTier` says which tier applied. Cache
 writes are 1.25x the uncached input rate; GPT-5.6 writes the cache by default,
-so both cache counts are required (`0` when the response reports none). These
-are OpenAI's promotional prices, available at least through November 21, 2026.
+so both cache counts are required (`0` when the response reports none).
+OpenAI's promotional prices ($4.00 / $0.40 / $5.00 / $20.00 up to 272,000
+input tokens) ended on November 30, 2026; these are the Standard prices that
+followed.
 
 ```ts
 c.estimate({
@@ -699,7 +701,7 @@ c.estimate({
     cacheWriteInputTokens: 3_000, // usage.input_tokens_details.cache_write_tokens
     outputTokens: 500, // usage.output_tokens
   },
-}).usd; // → 0.0298  (12,000 × $0.40 + 3,000 × $5 + 500 × $20, per million)
+}).usd; // → 0.03975  (12,000 × $0.50 + 3,000 × $6.25 + 500 × $30, per million)
 ```
 
 Every gap returns `usd: 0` with one warning and no rate in the breakdown, so

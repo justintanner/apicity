@@ -429,10 +429,10 @@ describe("extractActual pins", () => {
       outputTokens: 50,
       reasoningTokens: 10,
     });
-    // (500 x 4 + 200 x 0.4 + 300 x 5 + 50 x 20) / 1M
-    expect(actual.derivedUsd).toBeCloseTo(0.00458, 10);
+    // (500 x 5 + 200 x 0.5 + 300 x 6.25 + 50 x 30) / 1M
+    expect(actual.derivedUsd).toBeCloseTo(0.005975, 10);
     expect(actual.basis).toBe("derived");
-    expect(actual.rateAsOf).toBe("2026-11-04");
+    expect(actual.rateAsOf).toBe("2026-12-02");
   });
 
   it("OpenAI bills a non-Standard tier nothing it can derive", () => {

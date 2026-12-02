@@ -240,17 +240,18 @@ export const openai: Record<string, ModelPricing> = {
       rate: { input: 4.0, output: 15.0, cacheRead: 0.4, cacheWrite: 5.0 },
     },
   },
-  // Promotional through at least 2026-11-21.
+  // The promotional 4 / 0.40 / 5 / 20 rates ended on 2026-11-30; these are the
+  // Standard rates OpenAI published on 2026-12-02.
   "gpt-5.6-sol": {
     kind: "tokens",
-    rate: { input: 4.0, output: 20.0, cacheRead: 0.4, cacheWrite: 5.0 },
+    rate: { input: 5.0, output: 30.0, cacheRead: 0.5, cacheWrite: 6.25 },
     source: {
       url: "https://developers.openai.com/api/docs/pricing",
-      asOf: "2026-11-04",
+      asOf: "2026-12-02",
     },
     longContext: {
       aboveInputTokens: 272000,
-      rate: { input: 8.0, output: 30.0, cacheRead: 0.8, cacheWrite: 10.0 },
+      rate: { input: 10.0, output: 45.0, cacheRead: 1.0, cacheWrite: 12.5 },
     },
   },
   "gpt-5.6-terra": {

@@ -21,6 +21,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Declare `ws` `^8.23.0` (was `^8.21.0`). 8.23.0 is the first release that
+  fixes GHSA-37g9-w4hg-h9qr (CVE-2026-140009, high), a memory exhaustion
+  through unbounded automatic pong responses. A consumer whose lockfile
+  already held an older `ws` 8.x now has to move to 8.23.0 or later.
+  Exports, types and behaviour are unchanged (ac-liij0a).
+
 - `v1.images.edits` accepts `quality` `xhigh` and `max`, which
   gpt-image-2.5-sunburst and gpt-image-2.5-flare add, and any `WIDTHxHEIGHT`
   size, which gpt-image-2 and the 2.5 models take (for example `2048x2048`,

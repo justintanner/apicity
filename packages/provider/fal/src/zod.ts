@@ -4792,6 +4792,129 @@ export type FalFlux3TextToImageParsedRequest = z.output<
   typeof FalFlux3TextToImageRequestSchema
 >;
 
+// ---------------------------------------------------------------------------
+// Black Forest Labs FLUX 3.1 Image (Quality) text-to-image
+// ---------------------------------------------------------------------------
+
+// Queue OpenAPI read 2026-12-03
+// (sha256 8525af48a4a3c31f582e64f8fbf11fd8ca9f8afbd04cf75dbdc8f3bd8c27f0d2).
+// Docs: https://fal.ai/models/blackforestlabs/flux-3.1/text-to-image/api
+export const FalFlux3p1BoxSchema = z.object({
+  x_min: z
+    .number()
+    .min(0)
+    .max(1)
+    .describe("Left edge as a fraction of the image width (0-1)."),
+  y_min: z
+    .number()
+    .min(0)
+    .max(1)
+    .describe("Top edge as a fraction of the image height (0-1)."),
+  x_max: z
+    .number()
+    .min(0)
+    .max(1)
+    .describe("Right edge as a fraction of the image width (0-1)."),
+  y_max: z
+    .number()
+    .min(0)
+    .max(1)
+    .describe("Bottom edge as a fraction of the image height (0-1)."),
+});
+export type FalFlux3p1Box = z.input<typeof FalFlux3p1BoxSchema>;
+
+export const FalFlux3p1BoundingBoxSchema = z.object({
+  label: z
+    .string()
+    .max(64)
+    .regex(/^[A-Za-z][A-Za-z0-9_]*$/)
+    .nullable()
+    .optional()
+    .describe(
+      "Short name for the object in this box, e.g. `fox`. Write `<fox>` in the prompt to tie the box to those words; a box the prompt doesn't name is added to the scene. Defaults to `obj_<n>`."
+    ),
+  description: z
+    .string()
+    .max(500)
+    .describe("What to draw in this box: the object and its look."),
+  box: FalFlux3p1BoxSchema.describe(
+    "Where the object goes in the output image."
+  ),
+});
+export type FalFlux3p1BoundingBox = z.input<typeof FalFlux3p1BoundingBoxSchema>;
+
+export const FalFlux3p1TextToImageRequestSchema = z.object({
+  prompt: z.string().describe("The prompt to generate an image from."),
+  bounding_boxes: z
+    .array(FalFlux3p1BoundingBoxSchema)
+    .max(32)
+    .nullable()
+    .optional()
+    .describe(
+      "Optional layout: draw each described object inside its box. Box edges are fractions of the image size, with (0, 0) at the top-left. Name boxes in the prompt by label, e.g. `A red fox <fox> sits under a red umbrella <umbrella>`."
+    ),
+  aspect_ratio: z
+    .enum([
+      "auto",
+      "21:9",
+      "2:1",
+      "16:9",
+      "3:2",
+      "7:5",
+      "4:3",
+      "5:4",
+      "1:1",
+      "4:5",
+      "3:4",
+      "5:7",
+      "2:3",
+      "9:16",
+      "1:2",
+    ])
+    .default("auto")
+    .describe(
+      "Output aspect ratio. Auto uses the first reference image when editing."
+    ),
+  resolution: z
+    .enum(["1k", "2k", "4k"])
+    .default("1k")
+    .describe("Output resolution tier."),
+  enable_prompt_expansion: z
+    .boolean()
+    .default(false)
+    .describe(
+      "Expand the prompt while preserving its intent and reference roles."
+    ),
+  safety_tolerance: z
+    .number()
+    .int()
+    .min(0)
+    .max(4)
+    .default(2)
+    .describe("Safety tolerance, from 0 (strictest) to 4."),
+  output_format: z
+    .enum(["jpeg", "png"])
+    .default("jpeg")
+    .describe("The format of the generated image."),
+  sync_mode: z
+    .boolean()
+    .default(false)
+    .describe(
+      "Return the image as a data URI instead of storing it in request history."
+    ),
+  version: z.literal("latest").default("latest").describe("The model version."),
+});
+export type FalFlux3p1TextToImageParams = z.infer<
+  typeof FalFlux3p1TextToImageRequestSchema
+>;
+export type FalFlux3p1TextToImageRequest = z.input<
+  typeof FalFlux3p1TextToImageRequestSchema
+>;
+export type FalFlux3p1TextToImageRequestInput = FalFlux3p1TextToImageRequest;
+export type FalFlux3p1TextToImageParsedRequest = z.output<
+  typeof FalFlux3p1TextToImageRequestSchema
+>;
+
 // FLUX 3 Klein (blackforestlabs/flux-3/klein/*): the shapes its LoRA endpoints
 // and base trainers share, from each endpoint's queue OpenAPI on 2026-10-28.
 // The distilled and base text-to-image LoRA endpoints take one input, as do
@@ -19914,6 +20037,7 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "xai/grok-imagine-video/v1.5/lite/image-to-video":
     FalXaiGrokImagineVideoV1p5LiteImageToVideoRequestSchema,
   "blackforestlabs/flux-3/text-to-image": FalFlux3TextToImageRequestSchema,
+  "blackforestlabs/flux-3.1/text-to-image": FalFlux3p1TextToImageRequestSchema,
   "blackforestlabs/flux-3/klein/base/trainer":
     FalFlux3KleinTrainerRequestSchema,
   "blackforestlabs/flux-3/klein/base/trainer/edit":

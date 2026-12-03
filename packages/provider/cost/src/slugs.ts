@@ -827,6 +827,7 @@ export const MODEL_SLUGS = {
   fal: {
     "blackforestlabs/flux-3/edit-image": "flux3i",
     "blackforestlabs/flux-3/text-to-image": "flux3i",
+    "blackforestlabs/flux-3.1/text-to-image": "flux3p1i",
     "bytedance/seedance-2.5/image-to-video": "sd2p5",
     "bytedance/seedance-2.5/us/image-to-video": "sd2p5",
     "kling/v4/video-to-video/edit": "kling4",
@@ -2185,6 +2186,7 @@ export const MODEL_DISPLAY = {
     "blackforestlabs/flux-3/klein/base/trainer/edit":
       "FLUX 3 Klein Base Edit Trainer",
     "blackforestlabs/flux-3/text-to-image": "FLUX 3 Image",
+    "blackforestlabs/flux-3.1/text-to-image": "FLUX 3.1 Image",
     "blackforestlabs/flux-video-upscale": "FLUX Video Upscale",
     "bytedance/seedance-2.0/fast/reference-to-video": "Seedance 2 Fast",
     "bytedance/seedance-2.0/reference-to-video": "Seedance 2",

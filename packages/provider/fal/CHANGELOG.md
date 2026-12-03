@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add `run.blackforestlabs.flux3p1.textToImage` (`POST https://fal.run/blackforestlabs/flux-3.1/text-to-image`) for FLUX 3.1 Image (Quality) text-to-image, creating the `blackforestlabs.flux3p1` namespace. Accepts `prompt`, optional `bounding_boxes` (up to 32 labeled boxes), 15 aspect ratios (`auto` default), `resolution` (`1k`/`2k`/`4k`, default `1k`), `enable_prompt_expansion`, `safety_tolerance` (`0`–`4`, default `2`), `output_format` (`jpeg`/`png`), `sync_mode`, and `version: "latest"`. A recorded default 1K prompt-only call returned one 1024x1024 JPEG and billed `x-fal-billable-units` 1 ($0.03) (ac-44apn1).
 - Add `run.kling.v4.flash.videoToVideo` for editing a 3–20 second source video at 720p. The output defaults to the source length and supports additional reference media and optional source audio. (ac-qbknw2)
 - Add `run.kling.v4.flash.referenceToVideo` with image and video references, character elements and optional source audio. Output is 720p for 3–20 seconds. (ac-7vffam)
 - Add `run.kling.v4.flash.textToVideo` for prompt-based 720p video. It accepts six aspect ratios and 3–20 seconds, with a five-second 16:9 default. (ac-vgbwfr)

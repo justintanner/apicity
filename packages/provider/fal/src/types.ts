@@ -536,6 +536,12 @@ export type {
   FalFlux3TextToImageRequest,
   FalFlux3TextToImageRequestInput,
   FalFlux3TextToImageParsedRequest,
+  FalFlux3p1Box,
+  FalFlux3p1BoundingBox,
+  FalFlux3p1TextToImageParams,
+  FalFlux3p1TextToImageRequest,
+  FalFlux3p1TextToImageRequestInput,
+  FalFlux3p1TextToImageParsedRequest,
   FalFlux3EditImageRequest,
   FalFlux3EditImageRequestInput,
   FalFlux3EditImageParsedRequest,
@@ -1135,6 +1141,7 @@ import type {
   FalIdeogramV4p5EditRequest,
   FalXaiGrokImagineVideoV1p5LiteImageToVideoRequest,
   FalFlux3TextToImageRequest,
+  FalFlux3p1TextToImageRequest,
   FalFlux3EditImageRequest,
   FalFlux3KleinTextToImageRequest,
   FalFlux3KleinTextToImageLoraRequest,
@@ -3887,6 +3894,7 @@ export interface FalRunFlux3MaxNamespace {
 
 export interface FalRunBlackforestlabsNamespace {
   flux3: FalRunFlux3Namespace;
+  flux3p1: FalRunFlux3p1Namespace;
   flux3Max: FalRunFlux3MaxNamespace;
   fluxVideoUpscale: FalFluxVideoUpscaleFn;
 }
@@ -4429,6 +4437,28 @@ export interface FalRunFlux3Namespace {
     signal?: AbortSignal
   ) => Promise<FalFlux3TextToImageResponse>) & {
     schema: ApicitySchema<FalFlux3TextToImageRequest>;
+  };
+}
+
+export interface FalFlux3p1ImageFile {
+  url: string;
+  content_type?: string | null;
+  file_name?: string | null;
+  file_size?: number | null;
+  width?: number | null;
+  height?: number | null;
+}
+
+export interface FalFlux3p1TextToImageResponse {
+  images: FalFlux3p1ImageFile[];
+}
+
+export interface FalRunFlux3p1Namespace {
+  textToImage: ((
+    params: FalFlux3p1TextToImageRequest,
+    signal?: AbortSignal
+  ) => Promise<FalFlux3p1TextToImageResponse>) & {
+    schema: ApicitySchema<FalFlux3p1TextToImageRequest>;
   };
 }
 

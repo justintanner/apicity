@@ -1,20 +1,20 @@
 {
   "leaderboardId": "AA-Image-T2I v2.1",
   "sourceUrl": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
-  "capturedOn": "2026-11-25",
+  "capturedOn": "2026-12-03",
   "methodology": "Models are ranked using an Elo rating system derived from blind comparisons judged by our validated private evaluators.",
   "entries": [
     {
       "rank": 1,
       "model": "GPT Image 2.6 Sunburst (max)",
       "creator": "OpenAI",
-      "elo": 1263
+      "elo": 1266
     },
     {
       "rank": 2,
       "model": "GPT Image 2.5 Sunburst (max)",
       "creator": "OpenAI",
-      "elo": 1229
+      "elo": 1228
     },
     {
       "rank": 3,
@@ -32,7 +32,7 @@
       "rank": 5,
       "model": "GPT Image 2.5 Flare (max)",
       "creator": "OpenAI",
-      "elo": 1210
+      "elo": 1212
     },
     {
       "rank": 6,
@@ -42,27 +42,27 @@
     },
     {
       "rank": 7,
-      "model": "Kling Image 4.0",
-      "creator": "KlingAI",
-      "elo": 1180
+      "model": "FLUX 3.1 Image (Quality)",
+      "creator": "Black Forest Labs",
+      "elo": 1185
     },
     {
       "rank": 8,
-      "model": "Nano Banana 2.1",
-      "creator": "Google",
-      "elo": 1175
+      "model": "FLUX 3.1 Image (Fast)",
+      "creator": "Black Forest Labs",
+      "elo": 1184
     },
     {
       "rank": 9,
-      "model": "MAI-Image-2.6",
-      "creator": "Microsoft AI",
-      "elo": 1168
+      "model": "Kling Image 4.0",
+      "creator": "KlingAI",
+      "elo": 1179
     },
     {
       "rank": 10,
-      "model": "Grok Imagine Image 2.0",
-      "creator": "SpaceXAI",
-      "elo": 1166
+      "model": "Nano Banana 2.1",
+      "creator": "Google",
+      "elo": 1172
     }
   ]
 }

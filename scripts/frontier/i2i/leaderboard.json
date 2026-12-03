@@ -1,14 +1,14 @@
 {
   "leaderboardId": "AA-Image-Editing v2.1",
   "sourceUrl": "https://artificialanalysis.ai/image/leaderboard/editing",
-  "capturedOn": "2026-11-25",
+  "capturedOn": "2026-12-03",
   "methodology": "Ranks image models on editing an image from a text instruction, by Elo from pairwise human preference votes.",
   "entries": [
     {
       "rank": 1,
       "model": "MAI-Image-2.7",
       "creator": "Microsoft AI",
-      "elo": 1215
+      "elo": 1218
     },
     {
       "rank": 2,
@@ -20,49 +20,49 @@
       "rank": 3,
       "model": "GPT Image 2.6 Flare (max)",
       "creator": "OpenAI",
-      "elo": 1205
+      "elo": 1206
     },
     {
       "rank": 4,
       "model": "GPT Image 2.5 Sunburst (max)",
       "creator": "OpenAI",
-      "elo": 1201
+      "elo": 1203
     },
     {
       "rank": 5,
       "model": "GPT Image 2.5 Flare (max)",
       "creator": "OpenAI",
-      "elo": 1185
+      "elo": 1187
     },
     {
       "rank": 6,
       "model": "Kling Image 4.0",
       "creator": "KlingAI",
-      "elo": 1183
+      "elo": 1184
     },
     {
       "rank": 7,
       "model": "MAI-Image-2.7-Flash",
       "creator": "Microsoft AI",
-      "elo": 1179
+      "elo": 1180
     },
     {
       "rank": 8,
-      "model": "Seedream 5.5",
-      "creator": "ByteDance Seed",
-      "elo": 1159
+      "model": "FLUX 3.1 Image (Quality)",
+      "creator": "Black Forest Labs",
+      "elo": 1171
     },
     {
       "rank": 9,
-      "model": "Krea 3 (Ultra)",
-      "creator": "Krea",
-      "elo": 1153
+      "model": "FLUX 3.1 Image (Fast)",
+      "creator": "Black Forest Labs",
+      "elo": 1163
     },
     {
       "rank": 10,
-      "model": "Nano Banana 2.1",
-      "creator": "Google",
-      "elo": 1152
+      "model": "Seedream 5.5",
+      "creator": "ByteDance Seed",
+      "elo": 1159
     }
   ]
 }

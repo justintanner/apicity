@@ -1,6 +1,6 @@
 {
   "name": "@apicity/wavespeed",
-  "version": "0.32.0",
+  "version": "0.32.1",
   "description": "WaveSpeed AI media generation API provider.",
   "license": "MIT",
   "repository": {

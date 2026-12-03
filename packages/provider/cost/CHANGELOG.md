@@ -45,6 +45,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price fal FLUX 3.1 Image (Quality) text-to-image (`blackforestlabs/flux-3.1/text-to-image`) per image by resolution tier: $0.03 at `1k` (default), $0.06 at `2k`, and $0.28 at `4k`, independent of aspect ratio (card read 2026-12-03; slug `flux3p1i`, display `FLUX 3.1 Image`). Maps `FLUX 3.1 Image (Quality)` (#7) on the `t2i` frontier board (ac-44apn1).
+
 - Price Nunchux Kling 4.0 text-to-video by requested seconds at $0.157/s for 720p and $0.2355/s for 1080p. (ac-4gmvud).
 
 - Price Nunchux Kling 4.0 Omni Video at $0.157/s or $0.2355/s for 720p or 1080p, and $0.0942/s or $0.1413/s with video input. (ac-vd8hvp).

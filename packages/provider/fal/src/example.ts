@@ -626,6 +626,14 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST blackforestlabs.flux3p1.textToImage": {
+    "source": "fal/flux-3-1-text-to-image",
+    "payload": {
+      "prompt": "A red bow tie on a plain white background."
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST blackforestlabs.fluxVideoUpscale": {
     "source": "fal/flux-video-upscale",
     "payload": {

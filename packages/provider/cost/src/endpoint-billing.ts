@@ -110,6 +110,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "images",
       source: {
+        url: "https://fal.ai/models/blackforestlabs/flux-3.1/text-to-image",
+        asOf: "2026-12-03",
+      },
+    },
+    ["POST blackforestlabs.flux3p1.textToImage"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
+      unit: "images",
+      source: {
         url: "https://fal.ai/models/blackforestlabs/flux-3/edit-image",
         asOf: "2026-11-27",
       },

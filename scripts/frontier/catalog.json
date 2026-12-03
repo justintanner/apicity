@@ -35,7 +35,7 @@
     "type": "v2v",
     "name": "video-to-video",
     "aliases": ["video-editing"],
-    "leaderboardId": "AA-Video-Editing v1.1",
+    "leaderboardId": "AA-Video-Editing v1.2",
     "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/video-editing",
     "derived": false
   },

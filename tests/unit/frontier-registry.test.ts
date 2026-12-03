@@ -98,72 +98,71 @@ const KIE_IMAGE_INPUT_FIELDS = [
 ] as const;
 
 const T2I_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "GPT Image 2.6 Sunburst (max)", "OpenAI", 1263],
-  [2, "GPT Image 2.5 Sunburst (max)", "OpenAI", 1229],
+  [1, "GPT Image 2.6 Sunburst (max)", "OpenAI", 1266],
+  [2, "GPT Image 2.5 Sunburst (max)", "OpenAI", 1228],
   [3, "GPT Image 2.6 Flare (max)", "OpenAI", 1227],
   [4, "MAI-Image-2.7", "Microsoft AI", 1215],
-  [5, "GPT Image 2.5 Flare (max)", "OpenAI", 1210],
+  [5, "GPT Image 2.5 Flare (max)", "OpenAI", 1212],
   [6, "GPT Image 2 (high)", "OpenAI", 1195],
-  [7, "Kling Image 4.0", "KlingAI", 1180],
-  [8, "Nano Banana 2.1", "Google", 1175],
-  [9, "MAI-Image-2.6", "Microsoft AI", 1168],
-  [10, "Grok Imagine Image 2.0", "SpaceXAI", 1166],
+  [7, "FLUX 3.1 Image (Quality)", "Black Forest Labs", 1185],
+  [8, "FLUX 3.1 Image (Fast)", "Black Forest Labs", 1184],
+  [9, "Kling Image 4.0", "KlingAI", 1179],
+  [10, "Nano Banana 2.1", "Google", 1172],
 ];
 
 const I2I_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "MAI-Image-2.7", "Microsoft AI", 1215],
+  [1, "MAI-Image-2.7", "Microsoft AI", 1218],
   [2, "GPT Image 2.6 Sunburst (max)", "OpenAI", 1211],
-  [3, "GPT Image 2.6 Flare (max)", "OpenAI", 1205],
-  [4, "GPT Image 2.5 Sunburst (max)", "OpenAI", 1201],
-  [5, "GPT Image 2.5 Flare (max)", "OpenAI", 1185],
-  [6, "Kling Image 4.0", "KlingAI", 1183],
-  [7, "MAI-Image-2.7-Flash", "Microsoft AI", 1179],
-  [8, "Seedream 5.5", "ByteDance Seed", 1159],
-  [9, "Krea 3 (Ultra)", "Krea", 1153],
-  [10, "Nano Banana 2.1", "Google", 1152],
+  [3, "GPT Image 2.6 Flare (max)", "OpenAI", 1206],
+  [4, "GPT Image 2.5 Sunburst (max)", "OpenAI", 1203],
+  [5, "GPT Image 2.5 Flare (max)", "OpenAI", 1187],
+  [6, "Kling Image 4.0", "KlingAI", 1184],
+  [7, "MAI-Image-2.7-Flash", "Microsoft AI", 1180],
+  [8, "FLUX 3.1 Image (Quality)", "Black Forest Labs", 1171],
+  [9, "FLUX 3.1 Image (Fast)", "Black Forest Labs", 1163],
+  [10, "Seedream 5.5", "ByteDance Seed", 1159],
 ];
 
-const T2I_UNMAPPED = ["MAI-Image-2.6"];
-const I2I_UNMAPPED: string[] = [];
+const T2I_UNMAPPED = ["FLUX 3.1 Image (Quality)", "FLUX 3.1 Image (Fast)"];
+const I2I_UNMAPPED = ["FLUX 3.1 Image (Quality)", "FLUX 3.1 Image (Fast)"];
 
 const I2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "MAGI-2", "Sand.ai", 1163],
-  [2, "Dreamina Seedance 2.5", "ByteDance Seed", 1158],
-  [3, "Utopai X", "Utopai Studios", 1148],
-  [4, "Boreal-H3", "Creatify", 1145],
-  [5, "Dreamina Seedance 2.0", "ByteDance Seed", 1140],
-  [6, "Kling 4.0", "KlingAI", 1139],
+  [2, "Dreamina Seedance 2.5", "ByteDance Seed", 1161],
+  [3, "Utopai X", "Utopai Studios", 1149],
+  [4, "Boreal-H3", "Creatify", 1142],
+  [5, "Dreamina Seedance 2.0", "ByteDance Seed", 1141],
+  [6, "Kling 4.0", "KlingAI", 1136],
   [7, "MiniMax H3 (768p)", "MiniMax", 1135],
-  [8, "Dreamina Seedance 2.5 Flash (720p)", "ByteDance Seed", 1135],
-  [9, "SkyReels V4", "Skywork AI", 1123],
+  [8, "Dreamina Seedance 2.5 Flash (720p)", "ByteDance Seed", 1131],
+  [9, "HiDream-O1-Video-1.1", "HiDream", 1127],
   [10, "HeyGen Video 1", "HeyGen", 1123],
 ];
 
 const T2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Wan 3.0", "Alibaba", 1175],
-  [2, "Utopai X", "Utopai Studios", 1173],
+  [1, "Utopai X", "Utopai Studios", 1175],
+  [2, "Wan 3.0", "Alibaba", 1175],
   [3, "MiniMax H3 (768p)", "MiniMax", 1164],
-  [4, "Hyperflow H3", "Video Rebirth", 1156],
+  [4, "Hyperflow H3", "Video Rebirth", 1159],
   [5, "Dreamina Seedance 2.5", "ByteDance Seed", 1154],
-  [6, "Gemini Omni Flash 1.2", "Google", 1152],
-  [7, "MAGI-2", "Sand.ai", 1150],
-  [8, "FLUX 3 Max", "Fal", 1150],
+  [6, "Gemini Omni Flash 1.2", "Google", 1153],
+  [7, "FLUX 3 Max", "Fal", 1152],
+  [8, "MAGI-2", "Sand.ai", 1151],
   [9, "HeyGen Video 1", "HeyGen", 1150],
-  [10, "MiniMax H3 Max", "Fal", 1145],
+  [10, "MiniMax H3 Max", "Fal", 1148],
 ];
 
-/** The video-editing board has 11 models; the top 10 are listed. */
 const V2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Wan 3.0", "Alibaba", 1197],
-  [2, "Gemini Omni Flash 1.2", "Google", 1166],
-  [3, "Hyperflow H3", "Video Rebirth", 1156],
-  [4, "Dreamina Seedance 2.5", "ByteDance Seed", 1152],
-  [5, "Gemini Omni Flash 1.1", "Google", 1150],
-  [6, "MiniMax H3 (768p)", "MiniMax", 1126],
-  [7, "HappyHorse-1.0", "Alibaba-ATH", 1087],
-  [8, "Dreamina Seedance 2.0", "ByteDance Seed", 1077],
-  [9, "Wan 2.7", "Alibaba", 1074],
-  [10, "Pika H3 Flex", "Pika Art", 1045],
+  [1, "Wan 3.0", "Alibaba", 1216],
+  [2, "Gemini Omni Flash 1.2", "Google", 1176],
+  [3, "Hyperflow H3", "Video Rebirth", 1166],
+  [4, "Dreamina Seedance 2.5", "ByteDance Seed", 1165],
+  [5, "Gemini Omni Flash 1.1", "Google", 1159],
+  [6, "MiniMax H3 (768p)", "MiniMax", 1146],
+  [7, "HappyHorse-1.0", "Alibaba-ATH", 1099],
+  [8, "Wan 2.7", "Alibaba", 1084],
+  [9, "Pika H3 Flex", "Pika Art", 1074],
+  [10, "Dreamina Seedance 2.0", "ByteDance Seed", 1066],
 ];
 
 /**
@@ -174,17 +173,17 @@ const R2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "Wan 3.0", "Alibaba", 1175],
   [2, "MiniMax H3 (768p)", "MiniMax", 1164],
   [3, "MAGI-2", "Sand.ai", 1163],
-  [4, "Dreamina Seedance 2.5", "ByteDance Seed", 1158],
-  [5, "Hyperflow H3", "Video Rebirth", 1156],
-  [6, "Gemini Omni Flash 1.2", "Google", 1152],
+  [4, "Dreamina Seedance 2.5", "ByteDance Seed", 1161],
+  [5, "Hyperflow H3", "Video Rebirth", 1159],
+  [6, "Gemini Omni Flash 1.2", "Google", 1153],
   [7, "HeyGen Video 1", "HeyGen", 1150],
-  [8, "MiniMax H3 Max", "Fal", 1145],
-  [9, "Dreamina Seedance 2.0", "ByteDance Seed", 1140],
-  [10, "Kling 4.0", "KlingAI", 1139],
+  [8, "MiniMax H3 Max", "Fal", 1148],
+  [9, "Dreamina Seedance 2.0", "ByteDance Seed", 1141],
+  [10, "Kling 4.0", "KlingAI", 1136],
 ];
 
 const T2V_UNMAPPED = ["Utopai X"];
-const I2V_UNMAPPED = ["Utopai X", "Boreal-H3"];
+const I2V_UNMAPPED = ["Utopai X", "Boreal-H3", "HiDream-O1-Video-1.1"];
 const V2V_UNMAPPED: string[] = [];
 
 /** Source models outside the derived top ten, in source order. */
@@ -193,11 +192,14 @@ const R2V_LEFT_OUT = [
   "FLUX 3 Max",
   "Boreal-H3",
   "Dreamina Seedance 2.5 Flash (720p)",
-  "SkyReels V4",
+  "HiDream-O1-Video-1.1",
 ];
 
-/** Both models serve reference-to-video below Kling 4.0's Elo of 1139. */
-const R2V_BELOW_CUT = ["Dreamina Seedance 2.5 Flash (720p)", "SkyReels V4"];
+/** Source models below Kling 4.0's reference-to-video cutoff of 1136. */
+const R2V_BELOW_CUT = [
+  "Dreamina Seedance 2.5 Flash (720p)",
+  "HiDream-O1-Video-1.1",
+];
 
 /** KIE's shared createTask call, which a modelId selects. */
 const KIE_CREATE_TASK = { provider: "kie", dotPath: "api.v1.jobs.createTask" };
@@ -1093,7 +1095,7 @@ describe("frontier snapshots", () => {
     expect(snapshot.sourceUrl).toBe(
       "https://artificialanalysis.ai/video/leaderboard/image-to-video"
     );
-    expect(snapshot.capturedOn).toBe("2026-11-30");
+    expect(snapshot.capturedOn).toBe("2026-12-03");
     expect(snapshot.methodology).toBe(
       "Elo from blind comparisons by validated private evaluators."
     );
@@ -1107,7 +1109,7 @@ describe("frontier snapshots", () => {
     ).toEqual(I2V_SEED.map((row) => [...row]));
     expect(snapshotProblems(snapshot)).toEqual([]);
     expect(unmappedNames(endpointMap)).toEqual(I2V_UNMAPPED);
-    expect(mappedCount(endpointMap)).toBe(8);
+    expect(mappedCount(endpointMap)).toBe(7);
     expect(Object.keys(endpointMap)).toHaveLength(10);
     expect(endpointMap["Kling 4.0"]).toEqual([
       {
@@ -1270,7 +1272,7 @@ describe("frontier image snapshots", () => {
     expect(t2i.snapshot.sourceUrl).toBe(
       "https://artificialanalysis.ai/image/leaderboard/text-to-image"
     );
-    expect(t2i.snapshot.capturedOn).toBe("2026-11-25");
+    expect(t2i.snapshot.capturedOn).toBe("2026-12-03");
     expect(t2i.snapshot.methodology).toBe(
       "Models are ranked using an Elo rating system derived from blind comparisons judged by our validated private evaluators."
     );
@@ -1284,7 +1286,7 @@ describe("frontier image snapshots", () => {
     ).toEqual(T2I_SEED.map((row) => [...row]));
     expect(snapshotProblems(t2i.snapshot)).toEqual([]);
     expect(unmappedNames(t2i.endpointMap)).toEqual(T2I_UNMAPPED);
-    expect(mappedCount(t2i.endpointMap)).toBe(9);
+    expect(mappedCount(t2i.endpointMap)).toBe(8);
     expect(Object.keys(t2i.endpointMap)).toHaveLength(10);
   });
 
@@ -1293,7 +1295,7 @@ describe("frontier image snapshots", () => {
     expect(i2i.snapshot.sourceUrl).toBe(
       "https://artificialanalysis.ai/image/leaderboard/editing"
     );
-    expect(i2i.snapshot.capturedOn).toBe("2026-11-25");
+    expect(i2i.snapshot.capturedOn).toBe("2026-12-03");
     expect(i2i.snapshot.methodology).toBe(
       "Ranks image models on editing an image from a text instruction, by Elo from pairwise human preference votes."
     );
@@ -1307,7 +1309,7 @@ describe("frontier image snapshots", () => {
     ).toEqual(I2I_SEED.map((row) => [...row]));
     expect(snapshotProblems(i2i.snapshot)).toEqual([]);
     expect(unmappedNames(i2i.endpointMap)).toEqual(I2I_UNMAPPED);
-    expect(mappedCount(i2i.endpointMap)).toBe(10);
+    expect(mappedCount(i2i.endpointMap)).toBe(8);
     expect(Object.keys(i2i.endpointMap)).toHaveLength(10);
   });
 
@@ -1393,14 +1395,12 @@ describe("frontier image snapshots", () => {
     ).toEqual(["gpt-image-2.6-sunburst", "gpt-image-2.6-flare"]);
   });
 
-  it("lists Google Flow Nano Banana 2.1 for both image modes", () => {
-    for (const board of [t2i, i2i]) {
-      expect(board.endpointMap["Nano Banana 2.1"]).toContainEqual({
-        provider: "googleflow",
-        dotPath: "v1.images",
-        modelId: "nano-banana-2",
-      });
-    }
+  it("lists Google Flow Nano Banana 2.1 on the text-to-image board", () => {
+    expect(t2i.endpointMap["Nano Banana 2.1"]).toContainEqual({
+      provider: "googleflow",
+      dotPath: "v1.images",
+      modelId: "nano-banana-2",
+    });
   });
 
   it("resolves every mapped t2i and i2i endpoint", () => {
@@ -1616,11 +1616,7 @@ describe("frontier image snapshots", () => {
       }).success
     ).toBe(true);
 
-    // PRICING.xai prices the Grok id, so its row carries no pricingKey.
-    expect(t2i.endpointMap["Grok Imagine Image 2.0"]).toContainEqual({
-      ...xai,
-      modelId: "grok-imagine-image-2.0",
-    });
+    expect(t2i.endpointMap["Grok Imagine Image 2.0"]).toBeUndefined();
   });
 
   it("lists MachGen through its generate call for t2i and i2i", () => {
@@ -1635,7 +1631,6 @@ describe("frontier image snapshots", () => {
           "GPT Image 2.5 Sunburst (max)",
           "GPT Image 2.5 Flare (max)",
           "Seedream 5.5",
-          "Nano Banana 2.1",
         ],
         { ...MACHGEN_IMAGE_IDS, "Seedream 5.5": "Seedream-5.5" }
       )
@@ -1671,7 +1666,7 @@ describe("frontier video snapshots", () => {
     expect(t2v.snapshot.sourceUrl).toBe(
       "https://artificialanalysis.ai/video/leaderboard/text-to-video"
     );
-    expect(t2v.snapshot.capturedOn).toBe("2026-11-30");
+    expect(t2v.snapshot.capturedOn).toBe("2026-12-03");
     expect(t2v.snapshot.methodology).toBe(
       "Elo from blind comparisons by validated private evaluators."
     );
@@ -1682,12 +1677,12 @@ describe("frontier video snapshots", () => {
     expect(Object.keys(t2v.endpointMap)).toHaveLength(10);
   });
 
-  it("commits the AA-Video-Editing v1.1 top 10 verbatim", () => {
-    expect(v2v.snapshot.leaderboardId).toBe("AA-Video-Editing v1.1");
+  it("commits the AA-Video-Editing v1.2 top 10 verbatim", () => {
+    expect(v2v.snapshot.leaderboardId).toBe("AA-Video-Editing v1.2");
     expect(v2v.snapshot.sourceUrl).toBe(
       "https://artificialanalysis.ai/video/leaderboard/video-editing"
     );
-    expect(v2v.snapshot.capturedOn).toBe("2026-11-30");
+    expect(v2v.snapshot.capturedOn).toBe("2026-12-03");
     expect(v2v.snapshot.methodology).toBe(
       "Ranks video models on editing a video from a text instruction, audio kept, by Elo from pairwise human preference votes."
     );
@@ -1706,7 +1701,7 @@ describe("frontier video snapshots", () => {
     ]);
     expect(r2v.snapshot).not.toHaveProperty("leaderboardId");
     expect(r2v.snapshot.sourceUrl).toBe(t2v.snapshot.sourceUrl);
-    expect(r2v.snapshot.capturedOn).toBe("2026-11-30");
+    expect(r2v.snapshot.capturedOn).toBe("2026-12-03");
     expect(r2v.snapshot.methodology).toBe(
       "Derived: models from the text-to-video and image-to-video top 10 with a reference-to-video endpoint, ordered by the better of their two Elos; Artificial Analysis publishes no reference-to-video leaderboard."
     );
@@ -1781,7 +1776,7 @@ describe("frontier video snapshots", () => {
         boards
       );
 
-    // Dreamina Seedance 2.5 (1158) ahead of MAGI-2 (1163).
+    // Dreamina Seedance 2.5 (1161) ahead of MAGI-2 (1163).
     const swapped = [entries[3], entries[2], ...entries.slice(4)];
     expect(
       problemsFor([entries[0], entries[1], ...swapped]).some((problem) =>
@@ -1795,7 +1790,7 @@ describe("frontier video snapshots", () => {
         problem.includes("best Elo down")
       )
     ).toBe(true);
-    // Dreamina Seedance 2.5 has 1154 on t2v and its better 1158 on i2v.
+    // Dreamina Seedance 2.5 has 1154 on t2v and its better 1161 on i2v.
     expect(
       problemsFor(
         entries.map((entry) =>
@@ -1803,7 +1798,7 @@ describe("frontier video snapshots", () => {
             ? { ...entry, elo: 1154 }
             : entry
         )
-      ).some((problem) => problem.includes("elo must be 1158"))
+      ).some((problem) => problem.includes("elo must be 1161"))
     ).toBe(true);
     // MiniMax H3 Max reaches r2v from t2v alone, so a creator that board
     // does not give it is refused.
@@ -2168,14 +2163,13 @@ describe("frontier video snapshots", () => {
     const belowCut = belowDerivedCut(r2v.snapshot.entries, sources);
     expect([...belowCut]).toEqual(R2V_BELOW_CUT);
     expect(crossTypeProblems(maps, ctx, belowCut)).toEqual([]);
-    // The two below-cut models still have callable reference endpoints.
+    // Seedance 2.5 Flash has reference endpoints below the cutoff.
     expect(crossTypeProblems(maps, ctx)).toEqual([
       "Dreamina Seedance 2.5 Flash (720p): i2v kie bytedance/seedance-2-5-flash implies r2v kie bytedance/seedance-2-5-flash",
       "Dreamina Seedance 2.5 Flash (720p): i2v fal bytedance.seedance2p5.flash.imageToVideo implies r2v fal bytedance.seedance2p5.flash.referenceToVideo",
       "Dreamina Seedance 2.5 Flash (720p): i2v wavespeed api.v3.bytedance.seedance2p5Flash.imageToVideo implies r2v wavespeed api.v3.bytedance.seedance2p5Flash.referenceToVideo",
       "Dreamina Seedance 2.5 Flash (720p): i2v machgen Seedance-2.5-Flash implies r2v machgen Seedance-2.5-Flash",
       "Dreamina Seedance 2.5 Flash (720p): i2v nunchux dreamina-seedance-2-5-flash-261115 implies r2v nunchux dreamina-seedance-2-5-flash-261115",
-      "SkyReels V4: i2v wavespeed api.v3.skyworkAi.skyreelsV4.imageToVideo implies r2v wavespeed api.v3.skyworkAi.skyreelsV4.referenceToVideo",
     ]);
 
     const withoutTwin = {
@@ -2247,7 +2241,7 @@ describe("frontier generated registry", () => {
       leaderboardId: "",
       sourceUrl:
         "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-      capturedOn: "2026-11-30",
+      capturedOn: "2026-12-03",
     });
     expect(frontier("video-editing")).toEqual(frontier("v2v"));
     expect(
@@ -2309,11 +2303,11 @@ describe("frontier generated registry", () => {
       "reference-to-video is derived because no leaderboard"
     );
     expect(doc).toContain("leaderboard\nexists.");
-    expect(doc).toContain("image-to-video),\ncaptured 2026-11-30");
-    expect(doc).toContain("text-to-image),\ncaptured 2026-11-25");
-    expect(doc).toContain("editing),\ncaptured 2026-11-25");
-    expect(doc).toContain("text-to-video),\ncaptured 2026-11-30");
-    expect(doc).toContain("video-editing),\ncaptured 2026-11-30");
+    expect(doc).toContain("image-to-video),\ncaptured 2026-12-03");
+    expect(doc).toContain("text-to-image),\ncaptured 2026-12-03");
+    expect(doc).toContain("editing),\ncaptured 2026-12-03");
+    expect(doc).toContain("text-to-video),\ncaptured 2026-12-03");
+    expect(doc).toContain("video-editing),\ncaptured 2026-12-03");
     expect(doc).toContain("not yet in apicity");
     expect(doc).not.toMatch(/^, captured /m);
     expect(doc).not.toContain("no data yet");
@@ -2329,12 +2323,12 @@ describe("frontier generated registry", () => {
     }
     const derived = doc.slice(doc.indexOf("## reference-to-video"));
     expect(derived).toContain(
-      "[AA-Video-T2V v2.1](https://artificialanalysis.ai/video/leaderboard/text-to-video)\nand\n[AA-Video-I2V v2.1](https://artificialanalysis.ai/video/leaderboard/image-to-video),\ncaptured 2026-11-30. Derived:"
+      "[AA-Video-T2V v2.1](https://artificialanalysis.ai/video/leaderboard/text-to-video)\nand\n[AA-Video-I2V v2.1](https://artificialanalysis.ai/video/leaderboard/image-to-video),\ncaptured 2026-12-03. Derived:"
     );
     expect(doc).toContain("fal `minimax.h3.imageToVideo`");
     expect(doc).toContain("kie `minimax-h3/image-to-video`");
     expect(doc).toContain("fal `geminiOmniFlash.v1p1.edit`");
-    expect(doc).toContain("xai `grok-imagine-image-2.0`");
+    expect(doc).toContain("FLUX 3.1 Image (Quality)");
     expect(doc).toContain("machgen `Alibaba-Wan-3.0`");
     expect(doc).toContain("machgen `MiniMax-H3-Turbo adapter=hyperflow`");
     expect(doc).toContain("machgen `MiniMax-H3-Turbo adapter=pika_h3_flex`");
@@ -2502,6 +2496,13 @@ describe("frontier prices", () => {
     expect(
       frontierPrice({
         provider: "xai",
+        dotPath: "v1.images.generations",
+        modelId: "grok-imagine-image-2.0",
+      })
+    ).toMatchObject({ unit: "generations" });
+    expect(
+      frontierPrice({
+        provider: "xai",
         dotPath: "v1.chat.completions",
         modelId: "grok-4",
       })
@@ -2609,16 +2610,5 @@ describe("frontier prices", () => {
         expect(typeof row.price?.min).toBe("number");
       }
     }
-
-    // PRICING.xai prices the Grok id, so the xai row names it and carries no
-    // pricingKey.
-    const xai = frontierFiles("t2i").endpointMap[
-      "Grok Imagine Image 2.0"
-    ]?.find((entry) => entry.provider === "xai");
-    expect(xai).toEqual({
-      provider: "xai",
-      dotPath: "v1.images.generations",
-      modelId: "grok-imagine-image-2.0",
-    });
   });
 });

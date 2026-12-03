@@ -156,6 +156,8 @@
       "pricingKey": "openai/gpt-image-2/text-to-image"
     }
   ],
+  "FLUX 3.1 Image (Quality)": [],
+  "FLUX 3.1 Image (Fast)": [],
   "Kling Image 4.0": [
     {
       "provider": "fal",
@@ -208,29 +210,6 @@
       "provider": "googleflow",
       "dotPath": "v1.images",
       "modelId": "nano-banana-2"
-    }
-  ],
-  "MAI-Image-2.6": [],
-  "Grok Imagine Image 2.0": [
-    {
-      "provider": "fal",
-      "dotPath": "xai.grokImagineImage.v2p0.textToImage",
-      "pricingKey": "xai/grok-imagine-image/v2.0/text-to-image"
-    },
-    {
-      "provider": "kie",
-      "dotPath": "api.v1.jobs.createTask",
-      "modelId": "grok-imagine-image-2-0/text-to-image"
-    },
-    {
-      "provider": "xai",
-      "dotPath": "v1.images.generations",
-      "modelId": "grok-imagine-image-2.0"
-    },
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.xAi.grokImagineImageV2p0.textToImage",
-      "pricingKey": "x-ai/grok-imagine-image-v2.0/text-to-image"
     }
   ]
 }

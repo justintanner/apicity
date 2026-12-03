@@ -174,13 +174,7 @@
       "modelId": "dreamina-seedance-2-5-flash-261115"
     }
   ],
-  "SkyReels V4": [
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.skyworkAi.skyreelsV4.imageToVideo",
-      "pricingKey": "skywork-ai/skyreels-v4/image-to-video"
-    }
-  ],
+  "HiDream-O1-Video-1.1": [],
   "HeyGen Video 1": [
     {
       "provider": "fal",

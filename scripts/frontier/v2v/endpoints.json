@@ -161,18 +161,6 @@
       "modelId": "happyhorse-1.0-video-edit"
     }
   ],
-  "Dreamina Seedance 2.0": [
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.bytedance.seedance2p0.videoEdit",
-      "pricingKey": "bytedance/seedance-2.0/video-edit"
-    },
-    {
-      "provider": "kie",
-      "dotPath": "api.v1.jobs.createTask",
-      "modelId": "bytedance/seedance-2"
-    }
-  ],
   "Wan 2.7": [
     {
       "provider": "fal",
@@ -207,6 +195,18 @@
       "modelId": "MiniMax-H3-Turbo",
       "adapter": "pika_h3_flex",
       "note": "MachGen runs the open weights through MiniMax-H3-Turbo at 480p and 768p. The board rated Pika's own 1080p service, which apicity does not wrap. This is how the model is reached through apicity, not that it equals the rated service. Video-to-video is reference-to-video with a video reference."
+    }
+  ],
+  "Dreamina Seedance 2.0": [
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.bytedance.seedance2p0.videoEdit",
+      "pricingKey": "bytedance/seedance-2.0/video-edit"
+    },
+    {
+      "provider": "kie",
+      "dotPath": "api.v1.jobs.createTask",
+      "modelId": "bytedance/seedance-2"
     }
   ]
 }

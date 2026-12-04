@@ -637,6 +637,17 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST blackforestlabs.flux3p1.fast.editImage": {
+    "source": "fal/flux-3-1-fast-edit-image",
+    "payload": {
+      "prompt": "Add a small blue collar to the cat.",
+      "image_urls": [
+        "<inline image/jpeg data URL — replace with a real URL or upload>"
+      ]
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST blackforestlabs.flux3p1.fast.textToImage": {
     "source": "fal/flux-3-1-fast-text-to-image",
     "payload": {

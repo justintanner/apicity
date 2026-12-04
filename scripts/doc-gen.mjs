@@ -700,6 +700,15 @@ const FIREWORKS_AUDIO_BATCH_STATE = [
  * run (`assertEndpointNotesMatch`) instead of dropping its note.
  */
 export const ENDPOINT_NOTES = new Map([
+  ...[
+    "gptImage2p6Sunburst.textToImage",
+    "gptImage2p6Sunburst.edit",
+    "gptImage2p6Flare.textToImage",
+    "gptImage2p6Flare.edit",
+  ].map((method) => [
+    `wavespeed\tapi.v3.openai.${method}\tPOST`,
+    "The optional `background` defaults to `opaque`. Use `auto` to let the model choose or `transparent` for a transparent PNG regardless of `output_format`. All three options have the same price.",
+  ]),
   [
     "google\tv1.projects.locations.global.interactions\tPOST",
     [

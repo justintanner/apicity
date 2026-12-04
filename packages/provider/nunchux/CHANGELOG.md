@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `v2.openai.images.edits` lists `gpt-image-2.5-sunburst`. Omit `complexity` on 2.5 Sunburst. The edit schema reserves that field for GPT Image 2.6 (ac-h4ovh0).
+
 - `v2.openai.images.generations` accepts `gpt-image-2.5-sunburst`. `complexity` is valid on GPT Image 2.6 only; GPT Image 2.5 and GPT Image 2 reject it. A recorded low `1024x1024` image billed 0.005930 USD (ac-61qwpl).
 
 - Add Kling 4.0 text-to-video with a top-level prompt, six aspect ratios and optional callback delivery. (ac-4gmvud).

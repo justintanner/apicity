@@ -1139,7 +1139,13 @@ describe("nunchux", () => {
     expect(schema.shape.model.options[0].options).toEqual([
       "gpt-image-2.6-sunburst",
       "gpt-image-2.6-flare",
+      "gpt-image-2.5-sunburst",
     ]);
+    const sunburst = { ...body, model: "gpt-image-2.5-sunburst" };
+    expect(schema.parse(sunburst)).toEqual(sunburst);
+    expect(schema.safeParse({ ...body, complexity: "low" }).success).toBe(true);
+    const parsed = schema.safeParse({ ...sunburst, complexity: "low" });
+    expect(parsed.error?.issues).toMatchObject([{ path: ["complexity"] }]);
   });
   it("posts a GPT Image edit to the v2 route", async () => {
     const { fetch, requests } = capture({

@@ -428,10 +428,23 @@ const GPT_IMAGE_MAX_BATCH_PIXELS = 24_000_000;
 
 // complexity reaches OpenAI on every GPT Image model, and OpenAI returns
 // 400 invalid_value except on the 2.6 pair (and a dated 2.6 snapshot).
-function gptImageAcceptsComplexity(model: string): boolean {
-  return /^gpt-image-2\.6(?:-(?:sunburst|flare))?(?:-\d{4}-\d{2}-\d{2})?$/.test(
-    model
-  );
+function validateGptImageComplexity(
+  body: { model: string; complexity?: string },
+  ctx: z.RefinementCtx
+) {
+  if (
+    body.complexity !== undefined &&
+    !/^gpt-image-2\.6(?:-(?:sunburst|flare))?(?:-\d{4}-\d{2}-\d{2})?$/.test(
+      body.model
+    )
+  ) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["complexity"],
+      message:
+        "complexity is valid on GPT Image 2.6 only. GPT Image 2.5 and GPT Image 2 reject it.",
+    });
+  }
 }
 
 function gptImageSizeProblem(size: string, n: number): string | undefined {
@@ -535,17 +548,7 @@ export const NunchuxOpenAiImagesGenerationsRequestSchema = z
     if (problem !== undefined) {
       ctx.addIssue({ code: "custom", path: ["size"], message: problem });
     }
-    if (
-      body.complexity !== undefined &&
-      !gptImageAcceptsComplexity(body.model)
-    ) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["complexity"],
-        message:
-          "complexity is valid on GPT Image 2.6 only. GPT Image 2.5 and GPT Image 2 reject it.",
-      });
-    }
+    validateGptImageComplexity(body, ctx);
     if (body.background === "transparent" && body.output_format === "jpeg") {
       ctx.addIssue({
         code: "custom",
@@ -577,10 +580,14 @@ const gptImageInputImage = z
 export const NunchuxOpenAiImagesEditsRequestSchema = z
   .object({
     model: z
-      .enum(["gpt-image-2.6-sunburst", "gpt-image-2.6-flare"])
+      .enum([
+        "gpt-image-2.6-sunburst",
+        "gpt-image-2.6-flare",
+        "gpt-image-2.5-sunburst",
+      ])
       .or(NunchuxGptImageModelAliasSchema)
       .describe(
-        "GPT Image 2.6 model. Nunchux serves gpt-image-2.6-sunburst and gpt-image-2.6-flare. OpenAI's xhigh and max qualities are not offered, so the Artificial Analysis (max) setting cannot be reproduced; the highest quality is high."
+        "GPT Image edit model. Nunchux supports gpt-image-2.6-sunburst, gpt-image-2.6-flare and gpt-image-2.5-sunburst. The highest available quality is high."
       ),
     prompt: z
       .string()
@@ -625,12 +632,7 @@ export const NunchuxOpenAiImagesEditsRequestSchema = z
       .describe(
         "Defaults to auto, which renders and bills at high. low, medium and high are the only explicit settings. OpenAI's xhigh and max are not offered."
       ),
-    complexity: z
-      .enum(["low", "medium", "high"])
-      .optional()
-      .describe(
-        "How much effort the model spends planning the image. Leave it out for OpenAI's default. Separate from quality."
-      ),
+    complexity: NunchuxOpenAiImagesGenerationsRequestSchema.shape.complexity,
     output_format: z
       .enum(["png", "jpeg", "webp"])
       .optional()
@@ -661,6 +663,7 @@ export const NunchuxOpenAiImagesEditsRequestSchema = z
     if (problem !== undefined) {
       ctx.addIssue({ code: "custom", path: ["size"], message: problem });
     }
+    validateGptImageComplexity(body, ctx);
     if (body.background === "transparent" && body.output_format === "jpeg") {
       ctx.addIssue({
         code: "custom",

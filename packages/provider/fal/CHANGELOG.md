@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add `run.microsoft.maiImage2p7.flash.textToImage` for prompt-based generation at 1K or 2K. The default is a 1K square PNG. (ac-5uiy0s)
+
 - Add `run.kling.v4.longImage` to generate one long webpage design from a prompt and optional style or subject images, or an ecommerce page from one to three product images. (ac-nxwdrk)
 
 - Add `run.blackforestlabs.flux3p1.fast.editImage` (`POST https://fal.run/blackforestlabs/flux-3.1/fast/edit-image`) for FLUX 3.1 Image (Fast) image editing as a leaf on `blackforestlabs.flux3p1.fast`. Accepts `prompt`, 1–10 `image_urls`, optional edit `bounding_boxes` (up to 32 boxes with optional `box`, `source_image_index`, `source_box`, and `target_box`), 15 aspect ratios (`auto` default), `resolution` (`1k`/`2k`/`4k`, default `1k`), `enable_prompt_expansion`, `safety_tolerance` (`0`–`4`, default `2`), `output_format` (`jpeg`/`png`), `sync_mode`, and `version: "latest"`. A recorded default 1K edit of `cat1.jpg` returned one 880x1184 JPEG and billed `x-fal-billable-units` 1 ($0.015) (ac-h71lyh).

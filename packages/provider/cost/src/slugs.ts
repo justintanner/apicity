@@ -2248,6 +2248,7 @@ export const MODEL_DISPLAY = {
     "microsoft/mai-image-2.5-pro/edit": "MAI Image 2.5 Pro Edit",
     "microsoft/mai-image-2.7/edit": "MAI Image 2.7 Edit",
     "microsoft/mai-image-2.7/flash/edit": "MAI Image 2.7 Flash Edit",
+    "microsoft/mai-image-2.7/flash/text-to-image": "MAI Image 2.7 Flash",
     "microsoft/mai-image-2.7/text-to-image": "MAI Image 2.7",
     "minimax/h3-max/3d-to-video": "H3 Max 3D To Video",
     "minimax/h3-max/extend-video": "H3 Max Extend",

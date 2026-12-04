@@ -11610,6 +11610,24 @@ export type FalMicrosoftMaiImage2p7TextToImageParsedRequest = z.output<
   typeof FalMicrosoftMaiImage2p7TextToImageRequestSchema
 >;
 
+// Flash publishes the same image options as the base model and a shorter prompt limit.
+export const FalMicrosoftMaiImage2p7FlashTextToImageRequestSchema =
+  FalMicrosoftMaiImage2p7TextToImageRequestSchema.extend({
+    prompt: z
+      .string()
+      .min(1)
+      .max(20000)
+      .describe("The text prompt to generate an image from."),
+  });
+export type FalMicrosoftMaiImage2p7FlashTextToImageRequest = z.input<
+  typeof FalMicrosoftMaiImage2p7FlashTextToImageRequestSchema
+>;
+export type FalMicrosoftMaiImage2p7FlashTextToImageRequestInput =
+  FalMicrosoftMaiImage2p7FlashTextToImageRequest;
+export type FalMicrosoftMaiImage2p7FlashTextToImageParsedRequest = z.output<
+  typeof FalMicrosoftMaiImage2p7FlashTextToImageRequestSchema
+>;
+
 const FalNvidiaCosmos3SuperImageToVideoImageSizeSchema = z.object({
   width: z
     .number()
@@ -20152,6 +20170,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "microsoft/mai-image-2.7/edit": FalMicrosoftMaiImage2p7EditRequestSchema,
   "microsoft/mai-image-2.7/flash/edit":
     FalMicrosoftMaiImage2p7FlashEditRequestSchema,
+  "microsoft/mai-image-2.7/flash/text-to-image":
+    FalMicrosoftMaiImage2p7FlashTextToImageRequestSchema,
   "microsoft/mai-image-2.7/text-to-image":
     FalMicrosoftMaiImage2p7TextToImageRequestSchema,
   "openai/gpt-image-2.5/flare/text-to-image":

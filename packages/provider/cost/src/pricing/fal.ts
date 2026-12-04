@@ -1729,6 +1729,7 @@ export const FAL_DYNAMIC_PRICING_ENDPOINTS = [
   "microsoft/mai-image-2.5-pro/edit",
   "microsoft/mai-image-2.7/edit",
   "microsoft/mai-image-2.7/flash/edit",
+  "microsoft/mai-image-2.7/flash/text-to-image",
   "microsoft/mai-image-2.7/text-to-image",
   "minimax/h3-max-turbo/reference-to-video",
   "minimax/h3-max/3d-to-video",
@@ -1804,6 +1805,12 @@ export const FAL_DYNAMIC_BILLED_UNITS = {
   "microsoft/mai-image-2.7/flash/edit": {
     unit: "per 1M tokens: text $1.75 input; image $2.50 input / $10 output, rounded up to $0.0001",
     why: "the output size can be left to the model and the input images and prompt set the input tokens, so the request does not fix the token count",
+  },
+  // https://fal.ai/models/microsoft/mai-image-2.7/flash/text-to-image/llms.txt
+  // A 1024x1024 output uses 1,024 image tokens ($0.01024) before input tokens.
+  "microsoft/mai-image-2.7/flash/text-to-image": {
+    unit: "per 1M tokens: text $1.75 input; image $10 output, rounded up to $0.0001",
+    why: "fal bills the actual prompt and output image tokens",
   },
   // Public card read 2026-11-20 (llms.txt; pricing API 1 USD per unit): a
   // 1024x1024 output uses 1,024 image tokens ($0.034816) before input tokens.

@@ -701,6 +701,7 @@ fal	microsoft.maiImage2p5Pro	POST	metered	credits	fal dynamic list: priced after
 fal	microsoft.maiImage2p5Pro.edit	POST	metered	credits	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	microsoft.maiImage2p7.edit	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	microsoft.maiImage2p7.flash.edit	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
+fal	microsoft.maiImage2p7.flash.textToImage	POST	metered	units	Billed on text input and image output tokens, rounded up to $0.0001	https://fal.ai/models/microsoft/mai-image-2.7/flash/text-to-image	2026-12-04
 fal	microsoft.maiImage2p7.textToImage	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	minimax.h3.flf2v.trainer	POST	metered	steps		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	minimax.h3.i2v.trainer	POST	metered	steps		https://api.fal.ai/v1/models/pricing	2026-11-04

@@ -185,6 +185,8 @@ import {
   FalMicrosoftMaiImage2p7TextToImageRequest,
   FalMicrosoftMaiImage2p7FlashEditResponse,
   FalMicrosoftMaiImage2p7FlashEditRequest,
+  FalMicrosoftMaiImage2p7FlashTextToImageResponse,
+  FalMicrosoftMaiImage2p7FlashTextToImageRequest,
   FalOpenaiGptImage2p5FlareTextToImageResponse,
   FalOpenaiGptImage2p5FlareTextToImageRequest,
   FalOpenaiGptImage2p5FlareEditResponse,
@@ -693,6 +695,7 @@ import {
   FalMicrosoftMaiImage2p7EditRequestSchema,
   FalMicrosoftMaiImage2p7TextToImageRequestSchema,
   FalMicrosoftMaiImage2p7FlashEditRequestSchema,
+  FalMicrosoftMaiImage2p7FlashTextToImageRequestSchema,
   FalOpenaiGptImage2p5FlareTextToImageRequestSchema,
   FalOpenaiGptImage2p5FlareEditRequestSchema,
   FalOpenaiGptImage2p5SunburstTextToImageRequestSchema,
@@ -5285,6 +5288,18 @@ export function createFal(opts: FalOptions): FalProvider {
           // POST https://fal.run/microsoft/mai-image-2.7/flash/edit
           // Docs: https://fal.ai/models/microsoft/mai-image-2.7/flash/edit/api
           edit: microsoftMaiImage2p7FlashEdit,
+          // sig-ok: stylistic dotPath divergence from URL
+          // POST https://fal.run/microsoft/mai-image-2.7/flash/text-to-image
+          // Docs: https://fal.ai/models/microsoft/mai-image-2.7/flash/text-to-image/api
+          textToImage: jsonBody<
+            FalMicrosoftMaiImage2p7FlashTextToImageRequest,
+            FalMicrosoftMaiImage2p7FlashTextToImageResponse
+          >(
+            "POST",
+            "/microsoft/mai-image-2.7/flash/text-to-image",
+            FalMicrosoftMaiImage2p7FlashTextToImageRequestSchema,
+            { base: runBaseURL }
+          ),
         },
       },
     },

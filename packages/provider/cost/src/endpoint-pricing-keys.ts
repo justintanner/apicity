@@ -331,6 +331,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "fal POST microsoft.maiImage2p7.edit": "microsoft/mai-image-2.7/edit",
   "fal POST microsoft.maiImage2p7.flash.edit":
     "microsoft/mai-image-2.7/flash/edit",
+  "fal POST microsoft.maiImage2p7.flash.textToImage":
+    "microsoft/mai-image-2.7/flash/text-to-image",
   "fal POST microsoft.maiImage2p7.textToImage":
     "microsoft/mai-image-2.7/text-to-image",
   "fal POST minimax.h3.flf2v.trainer": "minimax/h3/flf2v/trainer",

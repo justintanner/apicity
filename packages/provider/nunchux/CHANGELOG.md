@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Edit up to ten images with `dola-seedream-5-5-261028` on `v2.bytedance.images.generations`. A single request returns the finished image URL and usage. (ac-mmg6b6).
+
 - Record prompt-only Kling Image 4.0 generation. Omitting `settings` produced one 2K image for $0.063 (ac-8ccu60).
 
 - Submit Kling Image 4.0 requests with `v2.klingai.imageGeneration.klingImage4p0`. Supply a prompt and up to ten image or element references. Read the resulting images with `v2.klingai.imageTasks` (ac-gi8h8f).

@@ -21,6 +21,48 @@ afterEach(() => {
 });
 
 describe("nunchux", () => {
+  it("checks Seedream 5.5 input images, output sizes and format", () => {
+    const { schema } = createNunchux().v2.bytedance.images.generations;
+    const image = "https://example.com/cat.jpg";
+    const valid = (fields: Record<string, unknown>) =>
+      schema.safeParse({
+        model: "dola-seedream-5-5-261028",
+        prompt: "Paint the cat",
+        image,
+        ...fields,
+      }).success;
+    for (const size of [
+      "1K",
+      "1.5K",
+      "2K",
+      "1280x720",
+      "2048x2048",
+      "4000x250",
+      "250x4000",
+    ])
+      expect(valid({ size })).toBe(true);
+    expect(
+      valid({ image: Array<string>(10).fill(image), background: "transparent" })
+    ).toBe(true);
+    expect(
+      valid({ image: "data:image/jpeg;base64,YQ==", output_format: "jpeg" })
+    ).toBe(true);
+    for (const fields of [
+      { size: "4K" },
+      { size: "1279x720" },
+      { size: "4096x4096" },
+      { size: "4001x250" },
+      { image: [] },
+      { image: Array<string>(11).fill(image) },
+      { image: "http://example.com/cat.jpg" },
+      { image: "data:text/plain;base64,YQ==" },
+      { response_format: "b64_json" },
+      { stream: true },
+      { background: "transparent", output_format: "jpeg" },
+    ])
+      expect(valid(fields)).toBe(false);
+  });
+
   it("validates Kling Image 4.0 references and independent or series settings", () => {
     const { schema } = createNunchux().v2.klingai.imageGeneration.klingImage4p0;
     const prompt = { type: "prompt", text: "Paint @cat" };

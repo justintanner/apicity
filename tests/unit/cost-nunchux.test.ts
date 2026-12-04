@@ -1942,3 +1942,44 @@ describe("Nunchux Kling Image 4.0 pricing", () => {
       expect(quote(settings).warnings.length).toBeGreaterThan(0);
   });
 });
+
+describe("Nunchux Seedream 5.5 pricing", () => {
+  const quote = (fields: Record<string, unknown>) =>
+    estimateEndpoint({
+      provider: "nunchux",
+      method: "POST",
+      dotPath: "v2.bytedance.images.generations",
+      payload: { model: "dola-seedream-5-5-261028", ...fields },
+    });
+
+  it("prices the default and named or custom sizes with a surcharge per input", () => {
+    expect(quote({})).toMatchObject({
+      status: "priced",
+      usd: 0.035,
+      warnings: [],
+    });
+    for (const size of ["1K", "1.5K", "1280x720", "1612x1612"]) {
+      expect(
+        quote({ size, image: "https://example.com/cat.jpg" }).usd
+      ).toBeCloseTo(0.028, 9);
+    }
+    for (const size of ["2K", "1613x1613", "2048x2048"]) {
+      expect(
+        quote({
+          size,
+          image: Array<string>(10).fill("https://example.com/cat.jpg"),
+        }).usd
+      ).toBeCloseTo(0.115, 9);
+    }
+  });
+  it("declines unsupported sizes and image counts", () => {
+    for (const fields of [
+      { size: "4K" },
+      { size: "4096x4096" },
+      { size: "4001x250" },
+      { image: [] },
+      { image: Array<string>(11).fill("cat") },
+    ])
+      expect(quote(fields).status).toBe("unavailable");
+  });
+});

@@ -414,6 +414,25 @@ const kling4FlashVideoPricing = klingVideoPricing(20, "720p", {
   "720p": 0.094,
 });
 
+function seedreamSizeBand(size: unknown): string | undefined {
+  if (size === undefined || size === "2K") return "2K";
+  if (size === "1K" || size === "1.5K") return size;
+  if (typeof size !== "string") return undefined;
+  const match = /^([1-9]\d*)x([1-9]\d*)$/.exec(size);
+  if (!match) return undefined;
+  const width = Number(match[1]);
+  const height = Number(match[2]);
+  const pixels = width * height;
+  if (
+    width > height * 16 ||
+    height > width * 16 ||
+    pixels < 921_600 ||
+    pixels > 4_624_220
+  )
+    return undefined;
+  return pixels <= 2_601_123 ? "1.5K" : "2K";
+}
+
 export const nunchux: Record<string, ModelPricing> = {
   // Both /pricing and /v1/pricing list 480P/720P/1080P at $0.05/$0.10/$0.20
   // per second, with at most 15 seconds of billable reference video.
@@ -586,6 +605,28 @@ export const nunchux: Record<string, ModelPricing> = {
     ],
     rates: { "1K": 0.0336, "2K": 0.0504, "4K": 0.113 },
     source: { url: "https://nunchux.ai/pricing", asOf: "2026-11-18" },
+  },
+  "dola-seedream-5-5-261028": {
+    kind: "perUnit",
+    unit: "images",
+    units: () => 1,
+    select: [
+      { name: "size", required: true, pick: (p) => seedreamSizeBand(p.size) },
+    ],
+    rates: { "1K": 0.02, "1.5K": 0.02, "2K": 0.035 },
+    extra: ({ image }) => {
+      if (image === undefined) return 0;
+      if (typeof image === "string" && image.length > 0) return 0.008;
+      if (
+        !Array.isArray(image) ||
+        image.length < 1 ||
+        image.length > 10 ||
+        !image.every((item) => typeof item === "string" && item.length > 0)
+      )
+        return undefined;
+      return image.length * 0.008;
+    },
+    source: { url: "https://nunchux.ai/pricing", asOf: "2026-12-04" },
   },
   "klingai/image-generation/kling-image-4.0": {
     kind: "perUnit",

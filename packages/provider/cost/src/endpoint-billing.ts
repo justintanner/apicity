@@ -360,6 +360,16 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     {
       kind: "metered",
       unit: "images",
+      reason: "Bills one output image by size plus $0.008 per input image.",
+      source: { url: "https://nunchux.ai/pricing", asOf: "2026-12-04" },
+    },
+    ["POST v2.bytedance.images.generations"]
+  ),
+  ...rows(
+    "nunchux",
+    {
+      kind: "metered",
+      unit: "images",
       reason:
         "Bills each output image at its resolution rate plus $0.003 per reference image or element.",
       source: { url: "https://api.nunchux.com/pricing", asOf: "2026-12-04" },

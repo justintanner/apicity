@@ -666,6 +666,11 @@ export const FRONTIER = {
             dotPath: "api.v0.generate",
             modelId: "Seedream-5.5",
           },
+          {
+            provider: "nunchux",
+            dotPath: "v2.bytedance.images.generations",
+            modelId: "dola-seedream-5-5-261028",
+          },
         ],
       },
     ],

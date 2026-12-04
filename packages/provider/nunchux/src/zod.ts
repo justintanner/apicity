@@ -1254,3 +1254,57 @@ export const NunchuxKling4FlashTextToVideoRequestSchema = z.strictObject({
 export type NunchuxKling4FlashTextToVideoRequest = z.input<
   typeof NunchuxKling4FlashTextToVideoRequestSchema
 >;
+
+const seedreamImage = z.union([
+  z.url({ protocol: /^https$/ }),
+  z.string().regex(/^data:image\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/]+={0,2}$/i),
+]);
+
+const seedreamCustomSize = z
+  .string()
+  .regex(/^[1-9]\d*x[1-9]\d*$/)
+  .refine((size) => {
+    const [width, height] = size.split("x").map(Number);
+    const pixels = width! * height!;
+    return (
+      pixels >= 921_600 &&
+      pixels <= 4_624_220 &&
+      width! <= 16 * height! &&
+      height! <= 16 * width!
+    );
+  }, "Use 921,600 to 4,624,220 pixels and an aspect ratio between 1:16 and 16:1.");
+
+export const NunchuxSeedream55RequestSchema = z
+  .strictObject({
+    model: z.literal("dola-seedream-5-5-261028"),
+    prompt: z.string().min(1),
+    image: z
+      .union([seedreamImage, z.array(seedreamImage).min(1).max(10)])
+      .optional()
+      .describe(
+        "Edit one to ten public HTTPS images or base64 image data URIs."
+      ),
+    size: z
+      .union([z.enum(["1K", "1.5K", "2K"]), seedreamCustomSize])
+      .optional()
+      .describe(
+        "Default 2K. Custom WIDTHxHEIGHT accepts 921,600 to 4,624,220 pixels and aspect ratios from 1:16 to 16:1."
+      ),
+    output_format: z.enum(["png", "jpeg"]).optional().describe("Default png."),
+    background: z
+      .enum(["auto", "transparent", "opaque"])
+      .optional()
+      .describe("Default auto. Use PNG for transparency."),
+    watermark: z.boolean().optional().describe("Default true."),
+    response_format: z.literal("url").optional().describe("Default url."),
+    sequential_image_generation: z.literal("disabled").optional(),
+    layer_decomposition: z.literal(false).optional(),
+  })
+  .refine(
+    (body) =>
+      body.background !== "transparent" || body.output_format !== "jpeg",
+    { message: "Transparent backgrounds require PNG.", path: ["output_format"] }
+  );
+export type NunchuxSeedream55Request = z.input<
+  typeof NunchuxSeedream55RequestSchema
+>;

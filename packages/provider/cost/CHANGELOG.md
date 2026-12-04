@@ -49,6 +49,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Estimate Nunchux Seedream 5.5 by output size and input image count. One output costs $0.02 at 1K or 1.5K and $0.035 at 2K, plus $0.008 per input image. (ac-mmg6b6).
+
 - Add Nunchux to the Kling Image 4.0 text-to-image frontier entry. The default 2K estimate matches the recorded $0.063 charge (ac-8ccu60).
 
 - Price Nunchux Kling Image 4.0 at $0.063, $0.094 and $0.157 per 2K, 4K and 8K output, plus $0.003 per input image or element. Pass the returned count in `costHints.outputImages` for an automatic series (ac-gi8h8f).

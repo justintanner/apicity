@@ -538,6 +538,11 @@ export type {
   FalFlux3TextToImageParsedRequest,
   FalFlux3p1Box,
   FalFlux3p1BoundingBox,
+  FalFlux3p1EditBoundingBox,
+  FalFlux3p1EditImageParams,
+  FalFlux3p1EditImageRequest,
+  FalFlux3p1EditImageRequestInput,
+  FalFlux3p1EditImageParsedRequest,
   FalFlux3p1TextToImageParams,
   FalFlux3p1TextToImageRequest,
   FalFlux3p1TextToImageRequestInput,
@@ -1141,6 +1146,7 @@ import type {
   FalIdeogramV4p5EditRequest,
   FalXaiGrokImagineVideoV1p5LiteImageToVideoRequest,
   FalFlux3TextToImageRequest,
+  FalFlux3p1EditImageRequest,
   FalFlux3p1TextToImageRequest,
   FalFlux3EditImageRequest,
   FalFlux3KleinTextToImageRequest,
@@ -4449,11 +4455,21 @@ export interface FalFlux3p1ImageFile {
   height?: number | null;
 }
 
+export interface FalFlux3p1EditImageResponse {
+  images: FalFlux3p1ImageFile[];
+}
+
 export interface FalFlux3p1TextToImageResponse {
   images: FalFlux3p1ImageFile[];
 }
 
 export interface FalRunFlux3p1Namespace {
+  editImage: ((
+    params: FalFlux3p1EditImageRequest,
+    signal?: AbortSignal
+  ) => Promise<FalFlux3p1EditImageResponse>) & {
+    schema: ApicitySchema<FalFlux3p1EditImageRequest>;
+  };
   textToImage: ((
     params: FalFlux3p1TextToImageRequest,
     signal?: AbortSignal

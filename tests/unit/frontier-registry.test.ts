@@ -124,7 +124,7 @@ const I2I_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
 ];
 
 const T2I_UNMAPPED = ["FLUX 3.1 Image (Fast)"];
-const I2I_UNMAPPED = ["FLUX 3.1 Image (Quality)", "FLUX 3.1 Image (Fast)"];
+const I2I_UNMAPPED = ["FLUX 3.1 Image (Fast)"];
 
 const I2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "MAGI-2", "Sand.ai", 1163],
@@ -1309,7 +1309,7 @@ describe("frontier image snapshots", () => {
     ).toEqual(I2I_SEED.map((row) => [...row]));
     expect(snapshotProblems(i2i.snapshot)).toEqual([]);
     expect(unmappedNames(i2i.endpointMap)).toEqual(I2I_UNMAPPED);
-    expect(mappedCount(i2i.endpointMap)).toBe(8);
+    expect(mappedCount(i2i.endpointMap)).toBe(9);
     expect(Object.keys(i2i.endpointMap)).toHaveLength(10);
   });
 

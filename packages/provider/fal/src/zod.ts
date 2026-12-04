@@ -4915,6 +4915,135 @@ export type FalFlux3p1TextToImageParsedRequest = z.output<
   typeof FalFlux3p1TextToImageRequestSchema
 >;
 
+// ---------------------------------------------------------------------------
+// Black Forest Labs FLUX 3.1 Image (Quality) edit-image
+// ---------------------------------------------------------------------------
+
+// Queue OpenAPI read 2026-12-04
+// (sha256 f3cd126e9c78a80456dc2bcab506abc03c35f42f7dc188a9d1f5d76c29a2342b).
+// Docs: https://fal.ai/models/blackforestlabs/flux-3.1/edit-image/api
+export const FalFlux3p1EditBoundingBoxSchema = z.object({
+  label: z
+    .string()
+    .max(64)
+    .regex(/^[A-Za-z][A-Za-z0-9_]*$/)
+    .nullable()
+    .optional()
+    .describe(
+      "Short name for the object in this box, e.g. `dragon`. Write `<dragon>` in the prompt to tie the box to those words; a box the prompt doesn't name is added to the scene. Defaults to `obj_<n>`."
+    ),
+  description: z
+    .string()
+    .max(500)
+    .describe("What to draw in this box: the object and its look."),
+  box: FalFlux3p1BoxSchema.nullable()
+    .optional()
+    .describe(
+      "Where the object goes in the output image, as on text-to-image. Use instead of `source_box`/`target_box`."
+    ),
+  source_image_index: z
+    .number()
+    .int()
+    .min(0)
+    .nullable()
+    .optional()
+    .describe(
+      "0-based index into `image_urls` of the reference the object comes from. Leave unset for a new object."
+    ),
+  source_box: FalFlux3p1BoxSchema.nullable()
+    .optional()
+    .describe(
+      "Where the object is in the reference image. Requires `source_image_index`."
+    ),
+  target_box: FalFlux3p1BoxSchema.nullable()
+    .optional()
+    .describe(
+      "Where the object goes in the output image. Leave unset to remove a referenced object; set both boxes to move or resize it."
+    ),
+});
+export type FalFlux3p1EditBoundingBox = z.input<
+  typeof FalFlux3p1EditBoundingBoxSchema
+>;
+
+export const FalFlux3p1EditImageRequestSchema = z.object({
+  prompt: z.string().describe("The prompt to generate an image from."),
+  image_urls: z
+    .array(z.string())
+    .min(1)
+    .max(10)
+    .describe(
+      "Reference image URLs or data URIs, in image 1 through image 10 order. Each must be at least 256 pixels per dimension. Oversized images are automatically downscaled to at most 4 megapixels while preserving aspect ratio. The first controls auto aspect ratio."
+    ),
+  bounding_boxes: z
+    .array(FalFlux3p1EditBoundingBoxSchema)
+    .max(32)
+    .nullable()
+    .optional()
+    .describe(
+      "Optional layout, with (0, 0) at the top-left of each image: keep, move, resize or remove objects from the references, or place new ones. Name boxes in the prompt by label, e.g. `<dragon>`."
+    ),
+  aspect_ratio: z
+    .enum([
+      "auto",
+      "21:9",
+      "2:1",
+      "16:9",
+      "3:2",
+      "7:5",
+      "4:3",
+      "5:4",
+      "1:1",
+      "4:5",
+      "3:4",
+      "5:7",
+      "2:3",
+      "9:16",
+      "1:2",
+    ])
+    .default("auto")
+    .describe(
+      "Output aspect ratio. Auto uses the first reference image when editing."
+    ),
+  resolution: z
+    .enum(["1k", "2k", "4k"])
+    .default("1k")
+    .describe("Output resolution tier."),
+  enable_prompt_expansion: z
+    .boolean()
+    .default(false)
+    .describe(
+      "Expand the prompt while preserving its intent and reference roles."
+    ),
+  safety_tolerance: z
+    .number()
+    .int()
+    .min(0)
+    .max(4)
+    .default(2)
+    .describe("Safety tolerance, from 0 (strictest) to 4."),
+  output_format: z
+    .enum(["jpeg", "png"])
+    .default("jpeg")
+    .describe("The format of the generated image."),
+  sync_mode: z
+    .boolean()
+    .default(false)
+    .describe(
+      "Return the image as a data URI instead of storing it in request history."
+    ),
+  version: z.literal("latest").default("latest").describe("The model version."),
+});
+export type FalFlux3p1EditImageParams = z.infer<
+  typeof FalFlux3p1EditImageRequestSchema
+>;
+export type FalFlux3p1EditImageRequest = z.input<
+  typeof FalFlux3p1EditImageRequestSchema
+>;
+export type FalFlux3p1EditImageRequestInput = FalFlux3p1EditImageRequest;
+export type FalFlux3p1EditImageParsedRequest = z.output<
+  typeof FalFlux3p1EditImageRequestSchema
+>;
+
 // FLUX 3 Klein (blackforestlabs/flux-3/klein/*): the shapes its LoRA endpoints
 // and base trainers share, from each endpoint's queue OpenAPI on 2026-10-28.
 // The distilled and base text-to-image LoRA endpoints take one input, as do
@@ -20037,6 +20166,7 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "xai/grok-imagine-video/v1.5/lite/image-to-video":
     FalXaiGrokImagineVideoV1p5LiteImageToVideoRequestSchema,
   "blackforestlabs/flux-3/text-to-image": FalFlux3TextToImageRequestSchema,
+  "blackforestlabs/flux-3.1/edit-image": FalFlux3p1EditImageRequestSchema,
   "blackforestlabs/flux-3.1/text-to-image": FalFlux3p1TextToImageRequestSchema,
   "blackforestlabs/flux-3/klein/base/trainer":
     FalFlux3KleinTrainerRequestSchema,

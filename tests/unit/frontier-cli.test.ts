@@ -38,7 +38,6 @@ describe("apicity frontier", () => {
     expect(table).toContain("i2v");
     expect(table).toContain("image-to-video");
     expect(table).toContain("7/10");
-    expect(table).toContain("8/10");
     expect(table).toContain("9/10");
     expect(table).toContain("10/10");
     expect(table).toContain("derived");
@@ -72,7 +71,7 @@ describe("apicity frontier", () => {
     const t2i = envelope.data.find((row) => row.type === "t2i");
     expect(t2i).toMatchObject({ models: "9/10", captured: "2026-12-03" });
     const i2i = envelope.data.find((row) => row.type === "i2i");
-    expect(i2i).toMatchObject({ models: "8/10", captured: "2026-12-03" });
+    expect(i2i).toMatchObject({ models: "9/10", captured: "2026-12-03" });
     const t2v = envelope.data.find((row) => row.type === "t2v");
     expect(t2v).toMatchObject({ models: "9/10", captured: "2026-12-03" });
     const v2v = envelope.data.find((row) => row.type === "v2v");
@@ -229,9 +228,8 @@ describe("apicity frontier", () => {
     expect(table).toContain("microsoft.maiImage2p7.flash.edit");
     expect(table).toContain("kling.v4.imageToImage");
     expect(table).toContain("bytedance.seedream.v5p5.edit");
-    expect(table).toContain(
-      "not yet in apicity: FLUX 3.1 Image (Quality), FLUX 3.1 Image (Fast)"
-    );
+    expect(table).toContain("blackforestlabs.flux3p1.editImage");
+    expect(table).toContain("not yet in apicity: FLUX 3.1 Image (Fast)");
   });
 
   it("prints t2v rows and names the unmapped video models", async () => {

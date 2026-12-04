@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Record prompt-only Kling Image 4.0 generation. Omitting `settings` produced one 2K image for $0.063 (ac-8ccu60).
+
 - Submit Kling Image 4.0 requests with `v2.klingai.imageGeneration.klingImage4p0`. Supply a prompt and up to ten image or element references. Read the resulting images with `v2.klingai.imageTasks` (ac-gi8h8f).
 
 - Poll a Nunchux Kling Image 4.0 task with `v2.klingai.imageTasks(taskId)` to read its status and completed image URLs. Polling is free (ac-gi8h8f).

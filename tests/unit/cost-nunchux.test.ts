@@ -1865,16 +1865,21 @@ describe("Nunchux Kling 4.0 text-to-video", () => {
 
 describe("Nunchux Kling Image 4.0 pricing", () => {
   const dotPath = "v2.klingai.imageGeneration.klingImage4p0";
-  const har = JSON.parse(
-    readFileSync(
-      "tests/recordings/nunchux_350094952/kling-image-4-image-to-image_443907323/recording.har",
-      "utf8"
-    )
-  ) as { log: { entries: HarEntry[] } };
-  const request = JSON.parse(har.log.entries[0]!.request.postData!.text!) as {
-    contents: Record<string, unknown>[];
-    settings: Record<string, unknown>;
-  };
+  function recordedRequest(recording: string) {
+    const har = JSON.parse(
+      readFileSync(
+        `tests/recordings/nunchux_350094952/${recording}/recording.har`,
+        "utf8"
+      )
+    ) as { log: { entries: HarEntry[] } };
+    const posts = har.log.entries.filter((e) => e.request.method === "POST");
+    expect(posts).toHaveLength(1);
+    return JSON.parse(posts[0]!.request.postData!.text!) as {
+      contents: Record<string, unknown>[];
+      settings?: Record<string, unknown>;
+    };
+  }
+  const request = recordedRequest("kling-image-4-image-to-image_443907323");
   const quote = (
     settings?: Record<string, unknown>,
     contents = request.contents,
@@ -1888,16 +1893,23 @@ describe("Nunchux Kling Image 4.0 pricing", () => {
       costHints: { outputImages },
     });
 
+  it("matches the recorded default text-to-image charge", () => {
+    const generation = recordedRequest(
+      "kling-image-4-text-to-image_3742451865"
+    );
+    expect(quote(generation.settings, generation.contents)).toMatchObject({
+      status: "priced",
+      usd: 0.063,
+      warnings: [],
+    });
+  });
+
   it("matches the recorded edit and charges each reference once per task", () => {
     expect(quote(request.settings)).toMatchObject({
       status: "priced",
       usd: 0.066,
       warnings: [],
     });
-    const promptOnly = request.contents.filter(
-      (item) => item.type === "prompt"
-    );
-    expect(quote(undefined, promptOnly).usd).toBeCloseTo(0.063, 9);
     const refs = [
       ...request.contents,
       { type: "element", id: "sky", element_id: "e1" },

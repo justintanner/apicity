@@ -175,16 +175,11 @@
     }
   ],
   "HiDream-O1-Video-1.1": [],
-  "HeyGen Video 1": [
-    {
-      "provider": "fal",
-      "dotPath": "heygen.heygenVideo.imageToVideo",
-      "pricingKey": "heygen/heygen-video/image-to-video"
-    },
+  "SkyReels V4": [
     {
       "provider": "wavespeed",
-      "dotPath": "api.v3.heygen.video1p0.imageToVideo",
-      "pricingKey": "heygen/video-1.0/image-to-video"
+      "dotPath": "api.v3.skyworkAi.skyreelsV4.imageToVideo",
+      "pricingKey": "skywork-ai/skyreels-v4/image-to-video"
     }
   ]
 }

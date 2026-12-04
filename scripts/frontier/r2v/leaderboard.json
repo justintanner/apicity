@@ -2,14 +2,14 @@
   "derived": true,
   "sources": ["AA-Video-T2V v2.1", "AA-Video-I2V v2.1"],
   "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-  "capturedOn": "2026-12-03",
+  "capturedOn": "2026-12-04",
   "methodology": "Derived: models from the text-to-video and image-to-video top 10 with a reference-to-video endpoint, ordered by the better of their two Elos; Artificial Analysis publishes no reference-to-video leaderboard.",
   "entries": [
     {
       "rank": 1,
       "model": "Wan 3.0",
       "creator": "Alibaba",
-      "elo": 1175
+      "elo": 1174
     },
     {
       "rank": 2,
@@ -33,19 +33,19 @@
       "rank": 5,
       "model": "Hyperflow H3",
       "creator": "Video Rebirth",
-      "elo": 1159
+      "elo": 1158
     },
     {
       "rank": 6,
       "model": "Gemini Omni Flash 1.2",
       "creator": "Google",
-      "elo": 1153
+      "elo": 1152
     },
     {
       "rank": 7,
       "model": "HeyGen Video 1",
       "creator": "HeyGen",
-      "elo": 1150
+      "elo": 1149
     },
     {
       "rank": 8,
@@ -57,13 +57,13 @@
       "rank": 9,
       "model": "Dreamina Seedance 2.0",
       "creator": "ByteDance Seed",
-      "elo": 1141
+      "elo": 1140
     },
     {
       "rank": 10,
       "model": "Kling 4.0",
       "creator": "KlingAI",
-      "elo": 1136
+      "elo": 1137
     }
   ]
 }

@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Update the workspace `cross-spawn` override to 7.1.1 to fix the Windows command-injection advisory GHSA-w3gc-668g-rf8f. (ac-t48dw6)
+
 - `@apicity/cost` now estimates fal Kling Image 4.0 generation and editing at $0.063 per 2K output, $0.094 per 4K output, and $0.157 per 8K output. Edits add $0.003 per reference image or element. For an automatic series, pass the returned image count in `costHints.outputImages` (ac-4vt2lf).
 
 - `@apicity/openai` and `@apicity/xai` declare `ws` `^8.23.0` (was `^8.21.0`). 8.23.0 is the first release that fixes GHSA-37g9-w4hg-h9qr (CVE-2026-140009, high), a memory exhaustion through unbounded automatic pong responses. A consumer whose lockfile already held an older `ws` 8.x now has to move to 8.23.0 or later. Exports, types and behaviour are unchanged. No other published package declares `ws`. The root `pnpm.overrides` entry `"ws@>=8.0.0 <8.23.0": "8.23.0"` stays, because viem pins `ws` 8.20.1 and the override lifts that copy in this workspace. Overrides are not published, so a `@apicity/polymarket` consumer still installs the `ws` that viem pins until viem ships a patched pin (its latest release, 2.58.8, pins 8.21.0); polymarket uses viem only for signing and opens no WebSocket through it (ac-liij0a).
@@ -42,6 +44,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `@apicity/cost`: Guard OpenAI Responses `prompt_cache_options.ttl`, per-breakpoint `prompt_cache_breakpoint.ttl`, mixed-retention requests, and response `cache_write_tokens_details.ttl_12h_tokens` so 12-hour cache writes fail closed instead of pricing at the 30-minute write rate (ac-k0mwj9).
 
 ### Changed
+
+- `@apicity/cost` refreshes the frontier rankings from December 4 UTC (December 5 in Bangkok). SkyReels V4 returns at #10 in image-to-video with its WaveSpeed route. Wan 3.0 leads text-to-video at 1174 Elo, one point ahead of Utopai X. HeyGen Video 1 ranks ninth in text-to-video and seventh in reference-to-video. (ac-t48dw6)
 
 - `@apicity/cost` refreshes all six frontier top-10 lists to the 2026-12-03 Artificial Analysis rankings, including video editing v1.2. The Quality and Fast variants of FLUX 3.1 Image enter both image boards, and HiDream-O1-Video-1.1 enters image-to-video. These entries have no mapped endpoints yet. Utopai X takes first in text-to-video, tied with Wan 3.0 at 1175 Elo (ac-n5naf4).
 

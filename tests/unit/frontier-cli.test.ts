@@ -41,8 +41,8 @@ describe("apicity frontier", () => {
     expect(table).toContain("9/10");
     expect(table).toContain("10/10");
     expect(table).toContain("derived");
-    expect(table).toContain("2026-12-03");
-    expect(table).toMatch(/derived\s+2026-12-03\s+10\/10/);
+    expect(table).toContain("2026-12-04");
+    expect(table).toMatch(/derived\s+2026-12-04\s+10\/10/);
     expect(table).not.toContain("0/0");
     expect(table).not.toContain("present");
   });
@@ -67,20 +67,20 @@ describe("apicity frontier", () => {
       "r2v",
     ]);
     const i2v = envelope.data.find((row) => row.type === "i2v");
-    expect(i2v).toMatchObject({ models: "7/10", captured: "2026-12-03" });
+    expect(i2v).toMatchObject({ models: "7/10", captured: "2026-12-04" });
     const t2i = envelope.data.find((row) => row.type === "t2i");
-    expect(t2i).toMatchObject({ models: "10/10", captured: "2026-12-03" });
+    expect(t2i).toMatchObject({ models: "10/10", captured: "2026-12-04" });
     const i2i = envelope.data.find((row) => row.type === "i2i");
-    expect(i2i).toMatchObject({ models: "10/10", captured: "2026-12-03" });
+    expect(i2i).toMatchObject({ models: "10/10", captured: "2026-12-04" });
     const t2v = envelope.data.find((row) => row.type === "t2v");
-    expect(t2v).toMatchObject({ models: "9/10", captured: "2026-12-03" });
+    expect(t2v).toMatchObject({ models: "9/10", captured: "2026-12-04" });
     const v2v = envelope.data.find((row) => row.type === "v2v");
-    expect(v2v).toMatchObject({ models: "10/10", captured: "2026-12-03" });
+    expect(v2v).toMatchObject({ models: "10/10", captured: "2026-12-04" });
     const derived = envelope.data.find((row) => row.type === "r2v");
     expect(derived).toMatchObject({
       leaderboard: "derived",
       models: "10/10",
-      captured: "2026-12-03",
+      captured: "2026-12-04",
     });
   });
 
@@ -131,6 +131,14 @@ describe("apicity frontier", () => {
       modelId: "-",
       price: { unit: "seconds", min: 0.05, max: 0.16 },
       configured: false,
+    });
+    expect(
+      envelope.data.find((row) => row.model === "SkyReels V4")
+    ).toMatchObject({
+      rank: 10,
+      provider: "wavespeed",
+      dotPath: "api.v3.skyworkAi.skyreelsV4.imageToVideo",
+      price: { unit: "seconds", min: 0.08, max: 0.35 },
     });
     const kie = envelope.data.find((row) => row.provider === "kie");
     expect(kie?.configured).toBe(true);

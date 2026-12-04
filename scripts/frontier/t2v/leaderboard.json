@@ -1,20 +1,20 @@
 {
   "leaderboardId": "AA-Video-T2V v2.1",
   "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-  "capturedOn": "2026-12-03",
+  "capturedOn": "2026-12-04",
   "methodology": "Elo from blind comparisons by validated private evaluators.",
   "entries": [
     {
       "rank": 1,
-      "model": "Utopai X",
-      "creator": "Utopai Studios",
-      "elo": 1175
+      "model": "Wan 3.0",
+      "creator": "Alibaba",
+      "elo": 1174
     },
     {
       "rank": 2,
-      "model": "Wan 3.0",
-      "creator": "Alibaba",
-      "elo": 1175
+      "model": "Utopai X",
+      "creator": "Utopai Studios",
+      "elo": 1173
     },
     {
       "rank": 3,
@@ -26,37 +26,37 @@
       "rank": 4,
       "model": "Hyperflow H3",
       "creator": "Video Rebirth",
-      "elo": 1159
+      "elo": 1158
     },
     {
       "rank": 5,
       "model": "Dreamina Seedance 2.5",
       "creator": "ByteDance Seed",
-      "elo": 1154
+      "elo": 1153
     },
     {
       "rank": 6,
       "model": "Gemini Omni Flash 1.2",
       "creator": "Google",
-      "elo": 1153
-    },
-    {
-      "rank": 7,
-      "model": "FLUX 3 Max",
-      "creator": "Fal",
       "elo": 1152
     },
     {
-      "rank": 8,
+      "rank": 7,
       "model": "MAGI-2",
       "creator": "Sand.ai",
+      "elo": 1151
+    },
+    {
+      "rank": 8,
+      "model": "FLUX 3 Max",
+      "creator": "Fal",
       "elo": 1151
     },
     {
       "rank": 9,
       "model": "HeyGen Video 1",
       "creator": "HeyGen",
-      "elo": 1150
+      "elo": 1149
     },
     {
       "rank": 10,

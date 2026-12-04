@@ -73,6 +73,10 @@ describe("MODEL_SLUGS", () => {
     expect(MODEL_SLUGS.openai["gpt-image-2"]).toBe(
       MODEL_SLUGS.kie["gpt-image-2-text-to-image"]
     );
+    expect(MODEL_SLUGS.nunchux["gpt-image-2"]).toBe(
+      MODEL_SLUGS.openai["gpt-image-2"]
+    );
+    expect(MODEL_DISPLAY.nunchux["gpt-image-2"]).toBe("GPT Image 2");
     expect(MODEL_SLUGS.openai["gpt-image-2.5-sunburst"]).toBe(
       MODEL_SLUGS.kie["gpt-image-2-5-sunburst-text-to-image"]
     );

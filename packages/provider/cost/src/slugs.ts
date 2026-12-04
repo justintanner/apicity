@@ -1145,6 +1145,8 @@ export const MODEL_SLUGS = {
     // Same model OpenAI, fal, KIE, MachGen and WaveSpeed sell as gi2p5sb.
     "gpt-image-2.5-sunburst": "gi2p5sb",
     "gpt-image-2.5-flare": "gi2p5fl",
+    // Same model OpenAI, fal, KIE, MachGen and WaveSpeed sell as gi2.
+    "gpt-image-2": "gi2",
   },
   wavespeed: {
     "alibaba/wan-3.0/text-to-video": "wan3p0",
@@ -2371,6 +2373,7 @@ export const MODEL_DISPLAY = {
     "gpt-image-2.6-flare": "GPT Image 2.6 Flare",
     "gpt-image-2.5-sunburst": "GPT Image 2.5 Sunburst",
     "gpt-image-2.5-flare": "GPT Image 2.5 Flare",
+    "gpt-image-2": "GPT Image 2",
   },
   wavespeed: {
     "alibaba/wan-3.0/text-to-video": "Wan 3.0",

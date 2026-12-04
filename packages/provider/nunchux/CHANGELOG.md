@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Generate images with `gpt-image-2` on `v2.openai.images.generations`. Set `quality` to `low`, `medium` or `auto` (`auto` renders at `medium`). `high` is rejected, and `complexity` is valid on GPT Image 2.6 only. A recorded low `1024x1024` image billed 0.005930 USD (ac-t3zpd9).
+
 - `v2.openai.images.edits` lists `gpt-image-2.5-flare`. Use `low`, `medium`, `high` or `auto` quality and omit `complexity` for this model (ac-8hbzxp).
 
 - Generate images with `gpt-image-2.5-flare` on `v2.openai.images.generations`. Set `quality` to `low`, `medium`, `high` or `auto` and omit `complexity` for this model (ac-pofog4).

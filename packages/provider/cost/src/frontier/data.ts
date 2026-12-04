@@ -283,6 +283,12 @@ export const FRONTIER = {
             dotPath: "api.v3.openai.gptImage2.textToImage",
             pricingKey: "openai/gpt-image-2/text-to-image",
           },
+          {
+            provider: "nunchux",
+            dotPath: "v2.openai.images.generations",
+            modelId: "gpt-image-2",
+            note: "Nunchux caps gpt-image-2 at medium quality. auto renders at medium, and high is rejected, so the board's high setting cannot be reproduced.",
+          },
         ],
       },
       {

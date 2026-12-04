@@ -1099,13 +1099,14 @@ describe("Nunchux GPT Image pricing", () => {
       costHints,
     });
 
-  it("prices the docs usage for the 2.5 and 2.6 Sunburst and Flare models", () => {
+  it("prices the docs usage for GPT Image 2, 2.5 and 2.6", () => {
     const usd = (28 * 5 + 1643 * 30) / 1e6;
     for (const model of [
       "gpt-image-2.6-sunburst",
       "gpt-image-2.6-flare",
       "gpt-image-2.5-sunburst",
       "gpt-image-2.5-flare",
+      "gpt-image-2",
     ]) {
       const estimate = quote(model, docsHints);
       expect(estimate.warnings).toEqual([]);
@@ -1261,6 +1262,50 @@ describe("Nunchux GPT Image pricing", () => {
     });
     expect(body.usage.output_tokens).toBe(196);
     expect(credits).toEqual([13.746143, 13.740213]);
+    expect(estimate.warnings).toEqual([]);
+    expect(estimate.usd).toBeCloseTo(credits[0]! - credits[1]!, 9);
+    expect(estimate.usd).toBeCloseTo(0.00593, 9);
+  });
+
+  it("matches the recorded GPT Image 2 low square charge", () => {
+    const har = JSON.parse(
+      readFileSync(
+        "tests/recordings/nunchux_350094952/gpt-image-2-text-to-image_3756668447/recording.har",
+        "utf8"
+      )
+    ) as { log: { entries: HarEntry[] } };
+    const generation = har.log.entries.find(
+      (entry) => entry.request.method === "POST"
+    );
+    const body = JSON.parse(generation?.response.content.text ?? "{}") as {
+      usage: {
+        input_tokens: number;
+        input_tokens_details: { image_tokens: number; text_tokens: number };
+        output_tokens: number;
+      };
+    };
+    const credits = har.log.entries
+      .filter((entry) => entry.request.url.endsWith("/v1/credits"))
+      .map(
+        (entry) =>
+          (
+            JSON.parse(entry.response.content.text ?? "{}") as {
+              credits_remaining: number;
+            }
+          ).credits_remaining
+      );
+    const estimate = quote("gpt-image-2", {
+      inputTokens: body.usage.input_tokens,
+      imageInputTokens: body.usage.input_tokens_details.image_tokens,
+      imageOutputTokens: body.usage.output_tokens,
+      outputTokens: body.usage.output_tokens,
+    });
+    expect(body.usage.input_tokens_details).toEqual({
+      image_tokens: 0,
+      text_tokens: 10,
+    });
+    expect(body.usage.output_tokens).toBe(196);
+    expect(credits).toEqual([13.710015, 13.704085]);
     expect(estimate.warnings).toEqual([]);
     expect(estimate.usd).toBeCloseTo(credits[0]! - credits[1]!, 9);
     expect(estimate.usd).toBeCloseTo(0.00593, 9);

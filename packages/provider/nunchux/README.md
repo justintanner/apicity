@@ -383,7 +383,7 @@ Cost tier: <code>prohibitive</code>
 
 [Upstream docs ↗](https://docs.nunchux.ai/partner-models/gpt-image)
 
-> Artificial Analysis ranks GPT Image 2.5 and 2.6 Sunburst and Flare at `max` quality. Nunchux offers `low`, `medium`, `high` and `auto`, which renders at `high`. Only GPT Image 2.6 accepts `complexity`. Generation takes a text prompt and returns base64 images synchronously. The route rejects `xhigh` and `max` quality and the fields `images`, `mask`, `markup`, `stream` and `partial_images`. All four models bill $5 per million text-input tokens, $8 per million image-input tokens and $30 per million image-output tokens. [GPT Image](https://docs.nunchux.ai/partner-models/gpt-image) · [Nunchux pricing](https://api.nunchux.com/pricing)
+> Artificial Analysis ranks GPT Image 2.5 and 2.6 Sunburst and Flare at `max` quality, and GPT Image 2 at `high`. On 2.5 and 2.6, Nunchux offers `low`, `medium`, `high` and `auto`, which renders at `high`. `gpt-image-2` accepts `low`, `medium` and `auto`; `auto` renders at `medium`, and `high` returns 400, so the board's high setting cannot be reproduced. Only GPT Image 2.6 accepts `complexity`. Generation takes a text prompt and returns base64 images synchronously. The route rejects `xhigh` and `max` quality and the fields `images`, `mask`, `markup`, `stream` and `partial_images`. All five models bill $5 per million text-input tokens, $8 per million image-input tokens and $30 per million image-output tokens. [GPT Image](https://docs.nunchux.ai/partner-models/gpt-image) · [Nunchux pricing](https://api.nunchux.com/pricing)
 
 ```typescript
 const res = await nunchux.v2.openai.images.generations({ /* ... */ });

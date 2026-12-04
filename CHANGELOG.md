@@ -57,6 +57,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `@apicity/nunchux` accepts `gpt-image-2` on `v2.openai.images.generations` (`POST /v2/openai/images/generations`). Quality is `low`, `medium` or `auto` (`auto` renders at `medium`); `high` is rejected locally, matching Nunchux's 400, so the text-to-image frontier's GPT Image 2 (high) setting cannot be reproduced. `complexity` stays valid on GPT Image 2.6 only. `@apicity/cost` prices it at $5 / $8 / $30 per 1M text-input / image-input / image-output tokens (slug `gi2`). A recorded low 1024x1024 image used 10 text tokens and 196 image-output tokens and billed 0.005930 USD (ac-t3zpd9).
+
 - `@apicity/nunchux` lists `gpt-image-2.5-flare` on `v2.openai.images.edits` and the image-to-image frontier. A low-quality 1024×1024 edit with one input image billed $0.012134 (ac-8hbzxp).
 
 - Nunchux lists `gpt-image-2.5-flare` on `v2.openai.images.generations` and on the text-to-image frontier. A low-quality 1024×1024 image used 10 text-input and 196 image-output tokens and cost $0.005930 (ac-pofog4).

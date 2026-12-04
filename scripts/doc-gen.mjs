@@ -801,15 +801,15 @@ export const ENDPOINT_NOTES = new Map([
   [
     "nunchux\tv2.openai.images.edits\tPOST",
     [
-      "> Artificial Analysis ranks GPT Image 2.6 Sunburst, 2.6 Flare and",
-      "2.5 Sunburst at `max` quality. On Nunchux these models support",
+      "> Artificial Analysis ranks GPT Image 2.5 and 2.6 Sunburst and Flare",
+      "at `max` quality. On Nunchux these models support",
       "`low`, `medium`, `high` and `auto`, which renders at `high`.",
       "Only GPT Image 2.6 accepts `complexity`. An edit takes 1 to 16",
       "`images`, each with an HTTPS or `data:image` URL in `image_url`.",
       "You can also supply one `mask` or one `markup`. The synchronous",
       "response contains base64 image data. Streaming and partial images",
       "are unavailable. [GPT Image](https://docs.nunchux.ai/partner-models/gpt-image).",
-      "All three models bill $5 per million text-input tokens, $8 per million",
+      "All four models bill $5 per million text-input tokens, $8 per million",
       "image-input tokens (including the mask or markup), and $30 per million",
       "image-output tokens. [Nunchux pricing](https://api.nunchux.com/pricing).",
     ].join(" "),

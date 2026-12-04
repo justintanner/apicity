@@ -57,6 +57,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `@apicity/nunchux` lists `gpt-image-2.5-flare` on `v2.openai.images.edits` and the image-to-image frontier. A low-quality 1024×1024 edit with one input image billed $0.012134 (ac-8hbzxp).
+
 - Nunchux lists `gpt-image-2.5-flare` on `v2.openai.images.generations` and on the text-to-image frontier. A low-quality 1024×1024 image used 10 text-input and 196 image-output tokens and cost $0.005930 (ac-pofog4).
 
 - `@apicity/nunchux` lists `gpt-image-2.5-sunburst` on `v2.openai.images.edits`. Its edit schema accepts `complexity` only for GPT Image 2.6. The image-to-image frontier lists the Nunchux edit route. One low-quality 1024×1024 edit billed $0.012134 (ac-h4ovh0).

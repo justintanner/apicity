@@ -1046,6 +1046,8 @@ Cost tier: <code>prohibitive</code>
 
 [Upstream docs ↗](https://wavespeed.ai/models/openai/gpt-image-2.5-flare/edit)
 
+The optional `background` defaults to `opaque`. Use `auto` to let the model choose or `transparent` for a transparent PNG regardless of `output_format`. All three options have the same price.
+
 ```typescript
 const res = await wavespeed.api.v3.openai.gptImage2p5Flare.edit({ /* ... */ });
 ```
@@ -1062,6 +1064,8 @@ Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)
 Cost tier: <code>prohibitive</code>
 
 [Upstream docs ↗](https://wavespeed.ai/models/openai/gpt-image-2.5-flare/text-to-image)
+
+The optional `background` defaults to `opaque`. Use `auto` to let the model choose or `transparent` for a transparent PNG regardless of `output_format`. All three options have the same price.
 
 ```typescript
 const res = await wavespeed.api.v3.openai.gptImage2p5Flare.textToImage({ /* ... */ });
@@ -1080,6 +1084,8 @@ Cost tier: <code>prohibitive</code>
 
 [Upstream docs ↗](https://wavespeed.ai/models/openai/gpt-image-2.5-sunburst/edit)
 
+The optional `background` defaults to `opaque`. Use `auto` to let the model choose or `transparent` for a transparent PNG regardless of `output_format`. All three options have the same price.
+
 ```typescript
 const res = await wavespeed.api.v3.openai.gptImage2p5Sunburst.edit({ /* ... */ });
 ```
@@ -1096,6 +1102,8 @@ Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)
 Cost tier: <code>prohibitive</code>
 
 [Upstream docs ↗](https://wavespeed.ai/models/openai/gpt-image-2.5-sunburst/text-to-image)
+
+The optional `background` defaults to `opaque`. Use `auto` to let the model choose or `transparent` for a transparent PNG regardless of `output_format`. All three options have the same price.
 
 ```typescript
 const res = await wavespeed.api.v3.openai.gptImage2p5Sunburst.textToImage({ /* ... */ });

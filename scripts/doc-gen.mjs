@@ -705,6 +705,10 @@ export const ENDPOINT_NOTES = new Map([
     "gptImage2p6Sunburst.edit",
     "gptImage2p6Flare.textToImage",
     "gptImage2p6Flare.edit",
+    "gptImage2p5Sunburst.textToImage",
+    "gptImage2p5Sunburst.edit",
+    "gptImage2p5Flare.textToImage",
+    "gptImage2p5Flare.edit",
   ].map((method) => [
     `wavespeed\tapi.v3.openai.${method}\tPOST`,
     "The optional `background` defaults to `opaque`. Use `auto` to let the model choose or `transparent` for a transparent PNG regardless of `output_format`. All three options have the same price.",

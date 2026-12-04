@@ -1194,8 +1194,9 @@ export const wavespeed: Record<string, ModelPricing> = {
   // base_price 24000 micros, discount_rate 100 on 2026-11-16. The model page
   // carries no formula, only its price inputs (quality, resolution), so the
   // rates are the list prices of free quotes read 2026-11-16 at every quality
-  // and resolution, with the GPT Image 2.6 defaults (medium, 1k). One request
-  // returns one image.
+  // and resolution, with the GPT Image 2.6 defaults (medium, 1k). Output
+  // format, aspect ratio and background add nothing (background re-checked
+  // against free price quotes on 2026-12-03). One request returns one image.
   "openai/gpt-image-2.5-sunburst/text-to-image": {
     kind: "perUnit",
     unit: "images",
@@ -1209,7 +1210,8 @@ export const wavespeed: Record<string, ModelPricing> = {
   },
   // base_price 24000 micros, discount_rate 100 on 2026-11-16. No formula on the
   // model page. Free quotes read 2026-11-16 match the Sunburst model at every
-  // quality and resolution.
+  // quality and resolution. background adds nothing (free price quotes,
+  // 2026-12-03).
   "openai/gpt-image-2.5-flare/text-to-image": {
     kind: "perUnit",
     unit: "images",
@@ -1227,8 +1229,9 @@ export const wavespeed: Record<string, ModelPricing> = {
   // text-to-image rate for the quality and resolution (all 15 cells quoted
   // with one input), plus 0.015 USD per input image (1, 2, 4 and 16 quoted),
   // plus 0.015 USD once when a mask_image is sent. The defaults are medium
-  // and 1k (0.039 with one input). Output format and aspect_ratio add
-  // nothing. One request returns one image.
+  // and 1k (0.039 with one input). Output format, aspect_ratio and background
+  // add nothing (background re-checked against free price quotes on
+  // 2026-12-03). One request returns one image.
   "openai/gpt-image-2.5-sunburst/edit": {
     kind: "perUnit",
     unit: "images",
@@ -1244,7 +1247,8 @@ export const wavespeed: Record<string, ModelPricing> = {
   // base_price 39000 micros, discount_rate 100 on 2026-11-20. No formula on the
   // model page. Free quotes read 2026-11-20 match the Sunburst edit at every
   // quality and resolution, for 1, 2, 4 and 16 input images, with a mask,
-  // and with jpeg, webp and a 21:9 aspect ratio.
+  // and with jpeg, webp and a 21:9 aspect ratio. background adds nothing
+  // (free price quotes, 2026-12-03).
   "openai/gpt-image-2.5-flare/edit": {
     kind: "perUnit",
     unit: "images",

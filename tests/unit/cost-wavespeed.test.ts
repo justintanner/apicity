@@ -2417,6 +2417,46 @@ describe("wavespeed openai/gpt-image-2.5-flare/edit", () => {
   });
 });
 
+describe("wavespeed GPT Image 2.5 background", () => {
+  const image = "https://example.com/cat.jpg";
+
+  // The 2026-12-03 catalog adds background without a new price cell. These
+  // twelve estimates are the archived list quotes with each enum value.
+  it("leaves the archived list quotes unchanged", () => {
+    const cases: ReadonlyArray<[string, Record<string, unknown>, number]> = [
+      [
+        "openai/gpt-image-2.5-sunburst/text-to-image",
+        { prompt: PROMPT, quality: "low", resolution: "1k" },
+        0.01,
+      ],
+      ["openai/gpt-image-2.5-flare/text-to-image", { prompt: PROMPT }, 0.024],
+      [
+        "openai/gpt-image-2.5-sunburst/edit",
+        { prompt: PROMPT, images: [image], quality: "low", resolution: "1k" },
+        0.025,
+      ],
+      [
+        "openai/gpt-image-2.5-flare/edit",
+        {
+          prompt: PROMPT,
+          images: [image, image],
+          quality: "max",
+          resolution: "4k",
+          mask_image: image,
+        },
+        1.045,
+      ],
+    ];
+    for (const [model, payload, usd] of cases) {
+      for (const background of ["auto", "transparent", "opaque"]) {
+        const result = estimate(model, { ...payload, background });
+        expect(result.warnings, `${model} ${background}`).toEqual([]);
+        expect(result.usd, `${model} ${background}`).toBeCloseTo(usd, 9);
+      }
+    }
+  });
+});
+
 describe("wavespeed pruna-ai/p-video-2-pro/image-to-video", () => {
   const model = "pruna-ai/p-video-2-pro/image-to-video";
   const IMAGE = "https://example.com/cat.jpg";

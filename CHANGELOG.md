@@ -57,6 +57,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `@apicity/wavespeed` supports the optional `background` field for GPT Image 2.5 Sunburst and Flare generation and editing. Set it to `transparent` for a transparent PNG, `auto` to let the model choose, or `opaque` (the default). (ac-hf0zlc)
+
 - `@apicity/wavespeed` supports the optional `background` field for GPT Image 2.6 Sunburst and Flare generation and editing. Set it to `transparent` for a transparent PNG, `auto` to let the model choose, or `opaque` (the default). (ac-dhlugi)
 
 - `@apicity/fal` adds FLUX 3.1 Image (Fast) edit-image at `run.blackforestlabs.flux3p1.fast.editImage` (`POST https://fal.run/blackforestlabs/flux-3.1/fast/edit-image`), accepting 1–10 reference images, optional edit `bounding_boxes`, `1k`/`2k`/`4k` resolutions, 15 aspect ratios, prompt expansion, and safety tolerance. `@apicity/cost` prices it at $0.015 (1K), $0.04 (2K), and $0.11 (4K) per image (slug `flux3p1if`, display `FLUX 3.1 Image (Fast) Edit`) and maps it on the image-editing frontier board (ac-h71lyh).

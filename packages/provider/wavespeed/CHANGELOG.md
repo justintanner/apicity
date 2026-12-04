@@ -4,6 +4,8 @@
 
 ### Added
 
+- GPT Image 2.5 Sunburst and Flare accept `background` on text-to-image and edit requests. Choose `auto`, `transparent`, or `opaque` (the provider default). (ac-hf0zlc)
+
 - GPT Image 2.6 Sunburst and Flare accept `background` on text-to-image and edit requests. Choose `auto`, `transparent`, or `opaque` (the provider default). (ac-dhlugi)
 
 - Add `api.v3.alibaba.wan3p0.imageToVideoSpicy` to animate a first frame for 2–30 seconds with optional prompt, last frame and audio. (ac-nywtjm).

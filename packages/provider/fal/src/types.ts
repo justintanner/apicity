@@ -305,6 +305,9 @@ export type {
   FalMicrosoftMaiImage2p7FlashEditParsedRequest,
   FalMicrosoftMaiImage2p7FlashEditRequestInput,
   FalMicrosoftMaiImage2p7FlashEditRequest,
+  FalMicrosoftMaiImage2p7FlashTextToImageParsedRequest,
+  FalMicrosoftMaiImage2p7FlashTextToImageRequestInput,
+  FalMicrosoftMaiImage2p7FlashTextToImageRequest,
   FalMicrosoftMaiImage2p7TextToImageParsedRequest,
   FalMicrosoftMaiImage2p7TextToImageRequestInput,
   FalMicrosoftMaiImage2p7TextToImageRequest,
@@ -1080,6 +1083,7 @@ import type {
   FalMicrosoftMaiImage2p5ProRequest,
   FalMicrosoftMaiImage2p7EditRequest,
   FalMicrosoftMaiImage2p7FlashEditRequest,
+  FalMicrosoftMaiImage2p7FlashTextToImageRequest,
   FalMicrosoftMaiImage2p7TextToImageRequest,
   FalOpenaiGptImage2p5FlareTextToImageRequest,
   FalOpenaiGptImage2p5FlareEditRequest,
@@ -6304,8 +6308,17 @@ type FalMicrosoftMaiImage2p7FlashEditFn = ((
   schema: ApicitySchema<FalMicrosoftMaiImage2p7FlashEditRequest>;
 };
 
+export type FalMicrosoftMaiImage2p7FlashTextToImageResponse =
+  FalMicrosoftMaiImage2p7TextToImageResponse;
+
 export interface FalRunMicrosoftMaiImage2p7FlashNamespace {
   edit: FalMicrosoftMaiImage2p7FlashEditFn;
+  textToImage: ((
+    params: FalMicrosoftMaiImage2p7FlashTextToImageRequest,
+    signal?: AbortSignal
+  ) => Promise<FalMicrosoftMaiImage2p7FlashTextToImageResponse>) & {
+    schema: ApicitySchema<FalMicrosoftMaiImage2p7FlashTextToImageRequest>;
+  };
 }
 
 export interface FalRunMicrosoftMaiImage2p7Namespace {

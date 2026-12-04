@@ -49,6 +49,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Document fal MAI-Image-2.7 Flash text-to-image pricing at $1.75 per million text input tokens and $10 per million image output tokens, rounded up to $0.0001 per request. (ac-5uiy0s)
+
 - Price fal `kling/v4/long-image` across both resolutions, all three ecommerce lengths, and the webpage rate. Each product, style or subject reference adds $0.003. (ac-nxwdrk)
 
 - Estimate Nunchux Seedream 5.5 by output size and input image count. One output costs $0.02 at 1K or 1.5K and $0.035 at 2K, plus $0.008 per input image. (ac-mmg6b6).

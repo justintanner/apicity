@@ -24,6 +24,20 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "fal",
     {
       kind: "metered",
+      unit: "units",
+      reason:
+        "Billed on text input and image output tokens, rounded up to $0.0001",
+      source: {
+        url: "https://fal.ai/models/microsoft/mai-image-2.7/flash/text-to-image",
+        asOf: "2026-12-04",
+      },
+    },
+    ["POST microsoft.maiImage2p7.flash.textToImage"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
       unit: "images",
       source: {
         url: "https://fal.ai/models/kling/v4/long-image",

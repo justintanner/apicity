@@ -408,6 +408,17 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
       "One long image costs up to $0.871 for a 2K long ecommerce page with three product references",
   },
 
+  {
+    match: {
+      provider: "fal",
+      method: "POST",
+      dotPath: "microsoft.maiImage2p7.flash.textToImage",
+    },
+    tier: "expensive",
+    rationale:
+      "One image costs $0.01024 per 1,024 output tokens plus $1.75 per million input tokens, with a 4-megapixel image and 20,000-character prompt limit",
+  },
+
   // ── prohibitive: media generation (dollars per call, request-dependent) ─
   {
     match: {

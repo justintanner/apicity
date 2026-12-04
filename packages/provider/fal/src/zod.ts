@@ -5059,6 +5059,24 @@ export type FalFlux3p1EditImageParsedRequest = z.output<
   typeof FalFlux3p1EditImageRequestSchema
 >;
 
+// The Fast and Quality edit-image OpenAPI contracts share the same fields.
+// Queue OpenAPI read 2026-12-04
+// (sha256 890c21e098619b3e6312b746f1ce8dc59aa81f2e8decae87161000f945c1af84).
+// Docs: https://fal.ai/models/blackforestlabs/flux-3.1/fast/edit-image/api
+export const FalFlux3p1FastEditImageRequestSchema =
+  FalFlux3p1EditImageRequestSchema;
+export type FalFlux3p1FastEditImageParams = z.infer<
+  typeof FalFlux3p1FastEditImageRequestSchema
+>;
+export type FalFlux3p1FastEditImageRequest = z.input<
+  typeof FalFlux3p1FastEditImageRequestSchema
+>;
+export type FalFlux3p1FastEditImageRequestInput =
+  FalFlux3p1FastEditImageRequest;
+export type FalFlux3p1FastEditImageParsedRequest = z.output<
+  typeof FalFlux3p1FastEditImageRequestSchema
+>;
+
 // FLUX 3 Klein (blackforestlabs/flux-3/klein/*): the shapes its LoRA endpoints
 // and base trainers share, from each endpoint's queue OpenAPI on 2026-10-28.
 // The distilled and base text-to-image LoRA endpoints take one input, as do
@@ -20182,6 +20200,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
     FalXaiGrokImagineVideoV1p5LiteImageToVideoRequestSchema,
   "blackforestlabs/flux-3/text-to-image": FalFlux3TextToImageRequestSchema,
   "blackforestlabs/flux-3.1/edit-image": FalFlux3p1EditImageRequestSchema,
+  "blackforestlabs/flux-3.1/fast/edit-image":
+    FalFlux3p1FastEditImageRequestSchema,
   "blackforestlabs/flux-3.1/fast/text-to-image":
     FalFlux3p1FastTextToImageRequestSchema,
   "blackforestlabs/flux-3.1/text-to-image": FalFlux3p1TextToImageRequestSchema,

@@ -2500,6 +2500,17 @@ export const fal: Record<string, ModelPricing> = {
     rates: { "1k": 0.03, "2k": 0.06, "4k": 0.28 },
     source: source("blackforestlabs/flux-3.1/text-to-image", "2026-12-03"),
   },
+  // FLUX 3.1 Image (Fast) bills one output by resolution alone; aspect
+  // ratio and reference image count (up to 10) do not change the price
+  // (edit card verified 2026-12-04).
+  "blackforestlabs/flux-3.1/fast/edit-image": {
+    kind: "perUnit",
+    unit: "images",
+    units: () => 1,
+    select: [resolutionTier("1k")],
+    rates: { "1k": 0.015, "2k": 0.04, "4k": 0.11 },
+    source: source("blackforestlabs/flux-3.1/fast/edit-image", "2026-12-04"),
+  },
   "blackforestlabs/flux-3.1/fast/text-to-image": {
     kind: "perUnit",
     unit: "images",

@@ -24,6 +24,30 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "fal",
     {
       kind: "metered",
+      unit: "images",
+      source: {
+        url: "https://fal.ai/models/kling/v4/image-to-image",
+        asOf: "2026-12-04",
+      },
+    },
+    ["POST kling.v4.imageToImage"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
+      unit: "images",
+      source: {
+        url: "https://fal.ai/models/kling/v4/text-to-image",
+        asOf: "2026-12-04",
+      },
+    },
+    ["POST kling.v4.textToImage"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
       unit: "seconds",
       source: {
         url: "https://fal.ai/models/kling/v4/flash/video-to-video",
@@ -2383,8 +2407,6 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       "POST kandinsky6Pro.textToVideo",
       "POST kandinsky6Vsr",
       "POST kandinsky6Vsr.lite",
-      "POST kling.v4.imageToImage",
-      "POST kling.v4.textToImage",
       "POST lightricks.ltx2p5.imageToVideo.fast",
       "POST lightricks.ltx2p5.imageToVideo.pro",
       "POST microsoft.maiImage2p7.edit",

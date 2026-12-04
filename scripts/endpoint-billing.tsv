@@ -653,10 +653,10 @@ fal	kling.v4.flash.imageToVideo	POST	metered	seconds		https://api.fal.ai/v1/mode
 fal	kling.v4.flash.referenceToVideo	POST	metered	seconds		https://fal.ai/models/kling/v4/flash/reference-to-video	2026-11-30
 fal	kling.v4.flash.textToVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-30
 fal	kling.v4.flash.videoToVideo	POST	metered	seconds		https://fal.ai/models/kling/v4/flash/video-to-video	2026-11-30
-fal	kling.v4.imageToImage	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
+fal	kling.v4.imageToImage	POST	metered	images		https://fal.ai/models/kling/v4/image-to-image	2026-12-04
 fal	kling.v4.imageToVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	kling.v4.referenceToVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
-fal	kling.v4.textToImage	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
+fal	kling.v4.textToImage	POST	metered	images		https://fal.ai/models/kling/v4/text-to-image	2026-12-04
 fal	kling.v4.textToVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	kling.v4.videoToVideo.edit	POST	metered	seconds		https://fal.ai/models/kling/v4/video-to-video/edit	2026-11-27
 fal	klingVideo.o3.pro.imageToVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04

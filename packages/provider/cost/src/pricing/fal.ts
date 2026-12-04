@@ -1720,8 +1720,6 @@ export const FAL_DYNAMIC_PRICING_ENDPOINTS = [
   "google/nano-banana-2.1",
   "google/nano-banana-2.1/edit",
   "google/nano-banana-lite/edit",
-  "kling/v4/image-to-image",
-  "kling/v4/text-to-image",
   "lightricks/ltx-2.5/image-to-video/fast",
   "lightricks/ltx-2.5/image-to-video/pro",
   "luma/agent/ray/v3.2/reframe",
@@ -1927,22 +1925,6 @@ export const FAL_DYNAMIC_BILLED_UNITS = {
   "fal-ai/heygen/v2/video-agent": {
     unit: "seconds of output video at $0.034",
     why: "the agent decides the output length; config.duration is only approximate",
-  },
-  // Card and pricing API read 2026-11-20: $0.063 per unit named "units".
-  // The one 2K call, aspect auto, one cat1.jpg and no elements, returned a
-  // 1760x2336 PNG and billed 1.0476 units ($0.0659988). No request field
-  // produces that quantity, and the card does not define the unit.
-  "kling/v4/image-to-image": {
-    unit: "units at $0.063",
-    why: "the output size follows the input image and no request field fixes the billed units",
-  },
-  // Card, llms.txt and pricing API re-read 2026-11-20: $0.063 per unit
-  // named "units". The one default 2K call, aspect auto and no other input,
-  // returned a 2048x2048 PNG and billed 1 unit ($0.063). The card still does
-  // not say what a 4K or 8K image costs, so this one call is not a formula.
-  "kling/v4/text-to-image": {
-    unit: "units at $0.063",
-    why: "the card does not define the unit, and one resolution does not fix how 2K, 4K and 8K are billed",
   },
   // Card, llms.txt and pricing API read 2026-11-25: $0.014 per 1,000 tokens
   // (480p and 720p, 4-30 s). Like the standard 2.5 image-to-video, the
@@ -2464,6 +2446,79 @@ function klingV4FlashVideo(operation: string): ModelPricing {
   );
 }
 
+// The card bills each output image. Its four-image 2K edit example costs
+// $0.255: four outputs at $0.063 plus one reference at $0.003.
+function klingImageCountInRange(value: unknown, min: number, max: number) {
+  return typeof value === "number" &&
+    Number.isInteger(value) &&
+    value >= min &&
+    value <= max
+    ? value
+    : undefined;
+}
+
+function klingV4ImageCount(
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined {
+  const { result_type = "single", num_images = 1, series_amount = 4 } = p;
+  if (result_type === "single") return klingImageCountInRange(num_images, 1, 9);
+  if (result_type !== "series") return undefined;
+  if (series_amount === "auto") return hintedOutputImages(p, hints);
+  return klingImageCountInRange(series_amount, 2, 10);
+}
+
+function klingV4ReferenceCharge({
+  image_urls,
+  elements,
+}: Record<string, unknown>) {
+  if (!Array.isArray(image_urls) || image_urls.length < 1) return undefined;
+  const refs = elements ?? [];
+  if (!Array.isArray(refs) || refs.length > 7) return undefined;
+  const count = image_urls.length + refs.length;
+  return count <= 10 ? count * 0.003 : undefined;
+}
+
+function klingV4Image(
+  operation: "text-to-image" | "image-to-image"
+): ModelPricing {
+  const endpoint = `kling/v4/${operation}`;
+  const edit = operation === "image-to-image";
+  return {
+    kind: "perUnit",
+    unit: "images",
+    units: klingV4ImageCount,
+    select: [
+      {
+        name: "resolution",
+        required: true,
+        pick: ({ resolution = "2K" }) => asString(resolution),
+      },
+    ],
+    rates: { "2K": 0.063, "4K": 0.094, "8K": 0.157 },
+    ...(edit ? { extra: klingV4ReferenceCharge } : {}),
+    warn: (p, hints) => {
+      if (klingV4ImageCount(p, hints) === undefined) {
+        if (p.result_type === "series" && p.series_amount === "auto") {
+          return [
+            `fal '${endpoint}': pass the returned image count as a positive integer in costHints.outputImages for an automatic series.`,
+          ];
+        }
+        return [
+          `fal '${endpoint}': result_type 'single' takes num_images from 1 to 9, and 'series' takes series_amount from 2 to 10 or 'auto'.`,
+        ];
+      }
+      if (edit && klingV4ReferenceCharge(p) === undefined) {
+        return [
+          `fal '${endpoint}': supply 1-10 image_urls and up to 7 elements, with at most 10 references in total.`,
+        ];
+      }
+      return [];
+    },
+    source: source(endpoint, "2026-12-04"),
+  };
+}
+
 export const fal: Record<string, ModelPricing> = {
   // The recorded 100-step training run billed 100 units, confirmed as $0.43.
   // CostUnit has no steps member; each billed step counts as one generation.
@@ -2519,6 +2574,8 @@ export const fal: Record<string, ModelPricing> = {
     rates: { "1k": 0.015, "2k": 0.04, "4k": 0.11 },
     source: source("blackforestlabs/flux-3.1/fast/text-to-image", "2026-12-04"),
   },
+  "kling/v4/image-to-image": klingV4Image("image-to-image"),
+  "kling/v4/text-to-image": klingV4Image("text-to-image"),
   "kling/v4/reference-to-video": klingV4Video("reference-to-video"),
   "kling/v4/flash/image-to-video": klingV4FlashVideo("image-to-video"),
   "kling/v4/flash/text-to-video": klingV4FlashVideo("text-to-video"),

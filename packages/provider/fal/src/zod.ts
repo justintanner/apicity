@@ -19775,9 +19775,7 @@ export type FalKlingV4ImageToImageParsedRequest = z.output<
 
 // Pinned to the live queue OpenAPI read on 2026-11-20
 // (sha256 a6a499f3f677057d97bc6a9cc076c8b801a2323ce8250f85e3a9cf4fa9ad0c74).
-// Field order follows x-fal-order-properties. The input is open. llms.txt
-// still says $0.063 per units, matching the 2026-11-19 survey. This route
-// was not probed with a rejected body, because a rejection can still be billed.
+// Field order follows x-fal-order-properties. The input is open.
 // Docs: https://fal.ai/models/kling/v4/text-to-image/api
 export const FalKlingV4TextToImageRequestSchema = z.object({
   prompt: z

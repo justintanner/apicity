@@ -835,6 +835,8 @@ export const MODEL_SLUGS = {
     "bytedance/seedance-2.5/us/image-to-video": "sd2p5",
     "kling/v4/video-to-video/edit": "kling4",
     "kling/v4/reference-to-video": "kling4",
+    "kling/v4/image-to-image": "kling4i",
+    "kling/v4/text-to-image": "kling4i",
     "kling/v4/flash/image-to-video": "kling4f",
     "kling/v4/flash/text-to-video": "kling4f",
     "kling/v4/flash/reference-to-video": "kling4f",

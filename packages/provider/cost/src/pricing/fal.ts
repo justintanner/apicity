@@ -2574,6 +2574,56 @@ export const fal: Record<string, ModelPricing> = {
     rates: { "1k": 0.015, "2k": 0.04, "4k": 0.11 },
     source: source("blackforestlabs/flux-3.1/fast/text-to-image", "2026-12-04"),
   },
+  "kling/v4/long-image": {
+    kind: "perUnit",
+    unit: "images",
+    units: () => 1,
+    select: [
+      {
+        name: "skill",
+        required: true,
+        pick: ({ skill = "webpage" }) =>
+          skill === "webpage" || skill === "ecommerce" ? skill : undefined,
+      },
+      {
+        name: "length",
+        pick: ({ skill, length = "medium" }) =>
+          skill === "ecommerce" ? asString(length) : undefined,
+      },
+      {
+        name: "resolution",
+        required: true,
+        pick: ({ resolution = "1K" }) => asString(resolution),
+      },
+    ],
+    rates: {
+      "webpage|1K": 0.549,
+      "webpage|2K": 0.596,
+      "ecommerce|short|1K": 0.235,
+      "ecommerce|short|2K": 0.282,
+      "ecommerce|medium|1K": 0.47,
+      "ecommerce|medium|2K": 0.549,
+      "ecommerce|long|1K": 0.784,
+      "ecommerce|long|2K": 0.862,
+    },
+    extra: ({ skill, image_urls, style_image_url, subject_image_url }) => {
+      const webpageRefs = [style_image_url, subject_image_url].filter(
+        (ref) => ref != null
+      );
+      if (skill === "ecommerce") {
+        if (
+          webpageRefs.length ||
+          !Array.isArray(image_urls) ||
+          image_urls.length < 1 ||
+          image_urls.length > 3
+        )
+          return undefined;
+        return image_urls.length * 0.003;
+      }
+      return image_urls == null ? webpageRefs.length * 0.003 : undefined;
+    },
+    source: source("kling/v4/long-image", "2026-12-04"),
+  },
   "kling/v4/image-to-image": klingV4Image("image-to-image"),
   "kling/v4/text-to-image": klingV4Image("text-to-image"),
   "kling/v4/reference-to-video": klingV4Video("reference-to-video"),

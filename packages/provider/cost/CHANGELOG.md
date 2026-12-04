@@ -49,6 +49,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price fal `kling/v4/long-image` across both resolutions, all three ecommerce lengths, and the webpage rate. Each product, style or subject reference adds $0.003. (ac-nxwdrk)
+
 - Estimate Nunchux Seedream 5.5 by output size and input image count. One output costs $0.02 at 1K or 1.5K and $0.035 at 2K, plus $0.008 per input image. (ac-mmg6b6).
 
 - Add Nunchux to the Kling Image 4.0 text-to-image frontier entry. The default 2K estimate matches the recorded $0.063 charge (ac-8ccu60).

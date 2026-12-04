@@ -19,6 +19,8 @@ import {
   FalKlingV4ImageToVideoResponse,
   FalKlingV4ImageToImageRequest,
   FalKlingV4ImageToImageResponse,
+  FalKlingV4LongImageRequest,
+  FalKlingV4LongImageResponse,
   FalKlingV4TextToImageRequest,
   FalKlingV4TextToImageResponse,
   FalKlingV4TextToVideoRequest,
@@ -608,6 +610,7 @@ import {
   FalKlingV4FlashVideoToVideoRequestSchema,
   FalKlingV4ImageToVideoRequestSchema,
   FalKlingV4ImageToImageRequestSchema,
+  FalKlingV4LongImageRequestSchema,
   FalKlingV4TextToImageRequestSchema,
   FalKlingV4TextToVideoRequestSchema,
   FalHeygenV3FillerWordRemovalRequestSchema,
@@ -4889,6 +4892,15 @@ export function createFal(opts: FalOptions): FalProvider {
     base: runBaseURL,
   });
 
+  // POST https://fal.run/kling/v4/long-image
+  // Docs: https://fal.ai/models/kling/v4/long-image/api
+  const klingV4LongImage = jsonBody<
+    FalKlingV4LongImageRequest,
+    FalKlingV4LongImageResponse
+  >("POST", "/kling/v4/long-image", FalKlingV4LongImageRequestSchema, {
+    base: runBaseURL,
+  });
+
   // POST https://fal.run/kling/v4/text-to-image
   // Docs: https://fal.ai/models/kling/v4/text-to-image/api
   const klingV4TextToImage = jsonBody<
@@ -5012,6 +5024,9 @@ export function createFal(opts: FalOptions): FalProvider {
         // POST https://fal.run/kling/v4/image-to-image
         // Docs: https://fal.ai/models/kling/v4/image-to-image/api
         imageToImage: klingV4ImageToImage,
+        // POST https://fal.run/kling/v4/long-image
+        // Docs: https://fal.ai/models/kling/v4/long-image/api
+        longImage: klingV4LongImage,
         // POST https://fal.run/kling/v4/text-to-image
         // Docs: https://fal.ai/models/kling/v4/text-to-image/api
         textToImage: klingV4TextToImage,

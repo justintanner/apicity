@@ -19773,6 +19773,83 @@ export type FalKlingV4ImageToImageParsedRequest = z.output<
   typeof FalKlingV4ImageToImageRequestSchema
 >;
 
+// Docs: https://fal.ai/models/kling/v4/long-image/api
+export const FalKlingV4LongImageRequestSchema = z
+  .object({
+    prompt: z
+      .string()
+      .min(1)
+      .max(166000)
+      .describe("Text prompt for the long image."),
+    skill: z
+      .enum(["ecommerce", "webpage"])
+      .default("webpage")
+      .describe(
+        "Design a product detail page (ecommerce) or a website (webpage)."
+      ),
+    image_urls: z
+      .array(KlingV4MediaUrlSchema)
+      .min(1)
+      .max(3)
+      .nullish()
+      .describe(
+        "Product images for ecommerce (1–3), referenced as @Image1, @Image2, and @Image3. Images must be at least 300 × 300 pixels, up to 30 MB, with an aspect ratio between 0.4 and 2.5."
+      ),
+    style_image_url: KlingV4MediaUrlSchema.nullish().describe(
+      "Optional webpage layout and style reference, addressed as @StyleImage. Images must be at least 300 × 300 pixels, up to 30 MB, with an aspect ratio between 0.4 and 2.5."
+    ),
+    subject_image_url: KlingV4MediaUrlSchema.nullish().describe(
+      "Optional webpage subject reference, addressed as @SubjectImage. Images must be at least 300 × 300 pixels, up to 30 MB, with an aspect ratio between 0.4 and 2.5."
+    ),
+    length: z
+      .enum(["short", "medium", "long"])
+      .default("medium")
+      .describe("Ecommerce page length. Webpage designs ignore this field."),
+    resolution: z
+      .enum(["1K", "2K"])
+      .default("1K")
+      .describe("Output resolution."),
+    sync_mode: z
+      .boolean()
+      .default(false)
+      .describe("Return the media as a data URI."),
+  })
+  .superRefine((request, ctx) => {
+    if (request.skill === "webpage") {
+      if (request.image_urls != null) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["image_urls"],
+          message: "Product images require the ecommerce skill.",
+        });
+      }
+      return;
+    }
+    if (request.image_urls == null) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["image_urls"],
+        message: "Ecommerce requires one to three product images.",
+      });
+    }
+    for (const field of ["style_image_url", "subject_image_url"] as const) {
+      if (request[field] != null) {
+        ctx.addIssue({
+          code: "custom",
+          path: [field],
+          message: "This reference requires the webpage skill.",
+        });
+      }
+    }
+  });
+export type FalKlingV4LongImageRequest = z.input<
+  typeof FalKlingV4LongImageRequestSchema
+>;
+export type FalKlingV4LongImageRequestInput = FalKlingV4LongImageRequest;
+export type FalKlingV4LongImageParsedRequest = z.output<
+  typeof FalKlingV4LongImageRequestSchema
+>;
+
 // Pinned to the live queue OpenAPI read on 2026-11-20
 // (sha256 a6a499f3f677057d97bc6a9cc076c8b801a2323ce8250f85e3a9cf4fa9ad0c74).
 // Field order follows x-fal-order-properties. The input is open.
@@ -19943,6 +20020,7 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "fal-ai/heygen/v2/video-agent": FalHeygenV2VideoAgentRequestSchema,
   "kling/v4/video-to-video/edit": FalKlingV4VideoToVideoEditRequestSchema,
   "kling/v4/reference-to-video": FalKlingV4ReferenceToVideoRequestSchema,
+  "kling/v4/long-image": FalKlingV4LongImageRequestSchema,
   "kling/v4/image-to-image": FalKlingV4ImageToImageRequestSchema,
   "kling/v4/text-to-image": FalKlingV4TextToImageRequestSchema,
   "kling/v4/flash/image-to-video": FalKlingV4FlashImageToVideoRequestSchema,

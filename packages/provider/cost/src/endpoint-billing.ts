@@ -26,6 +26,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "images",
       source: {
+        url: "https://fal.ai/models/kling/v4/long-image",
+        asOf: "2026-12-04",
+      },
+    },
+    ["POST kling.v4.longImage"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
+      unit: "images",
+      source: {
         url: "https://fal.ai/models/kling/v4/image-to-image",
         asOf: "2026-12-04",
       },

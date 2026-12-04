@@ -1358,6 +1358,10 @@ describe("frontier image snapshots", () => {
       ...nunchux,
       modelId: "gpt-image-2.5-sunburst",
     });
+    expect(t2i.endpointMap["GPT Image 2.5 Flare (max)"]).toContainEqual({
+      ...nunchux,
+      modelId: "gpt-image-2.5-flare",
+    });
     // The board's (max) setting is not on this route.
     expect(
       NunchuxOpenAiImagesGenerationsRequestSchema.safeParse({
@@ -1372,6 +1376,7 @@ describe("frontier image snapshots", () => {
       "gpt-image-2.6-sunburst",
       "gpt-image-2.6-flare",
       "gpt-image-2.5-sunburst",
+      "gpt-image-2.5-flare",
     ]);
   });
 

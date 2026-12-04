@@ -245,6 +245,11 @@ export const FRONTIER = {
             dotPath: "api.v3.openai.gptImage2p5Flare.textToImage",
             pricingKey: "openai/gpt-image-2.5-flare/text-to-image",
           },
+          {
+            provider: "nunchux",
+            dotPath: "v2.openai.images.generations",
+            modelId: "gpt-image-2.5-flare",
+          },
         ],
       },
       {

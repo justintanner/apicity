@@ -2248,6 +2248,32 @@ describe("wavespeed alibaba/happyhorse-1.1/reference-to-video", () => {
   });
 });
 
+describe("WaveSpeed GPT Image 2.6 backgrounds", () => {
+  const { openai } = createWaveSpeed({ apiKey: "ws-key" }).api.v3;
+  it.each(["gptImage2p6Sunburst", "gptImage2p6Flare"] as const)(
+    "%s accepts the documented backgrounds for generation and editing",
+    (model) => {
+      for (const [schema, input] of [
+        [openai[model].textToImage.schema, { prompt: "A koi pond" }],
+        [
+          openai[model].edit.schema,
+          { prompt: "Remove the sky", images: ["https://example.com/koi.png"] },
+        ],
+      ] as const) {
+        expect(schema.parse(input)).toEqual(input);
+        for (const background of ["auto", "transparent", "opaque"]) {
+          expect(schema.parse({ ...input, background }).background).toBe(
+            background
+          );
+        }
+        expect(schema.safeParse({ ...input, background: "blue" }).success).toBe(
+          false
+        );
+      }
+    }
+  );
+});
+
 describe("wavespeed openai/gpt-image-2.6-sunburst/text-to-image", () => {
   // The payload
   // tests/integration/wavespeed-openai-gpt-image-2-6-sunburst-text-to-image.test.ts

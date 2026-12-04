@@ -1670,11 +1670,20 @@ export const WaveSpeedAlibabaHappyhorse1p1ReferenceToVideoRequestSchema =
       .describe("Random seed for reproducibility."),
   });
 
+// Shared by the four GPT Image 2.6 inputs in the 2026-12-03 model catalog.
+const gptImage2p6Background = z
+  .enum(["auto", "transparent", "opaque"])
+  .optional()
+  .describe(
+    "WaveSpeed defaults to `opaque`. With `auto`, the model chooses the background. With `transparent`, WaveSpeed returns a PNG regardless of `output_format`."
+  );
+
 // openai/gpt-image-2.6-sunburst/text-to-image, from the request schema on
 // WaveSpeed's model page (read 2026-11-16).
 export const WaveSpeedOpenaiGptImage2p6SunburstTextToImageRequestSchema =
   z.object({
     prompt: z.string().describe("The positive prompt for the generation."),
+    background: gptImage2p6Background,
     aspect_ratio: z
       .enum([
         "1:1",
@@ -1741,6 +1750,7 @@ export const WaveSpeedOpenaiGptImage2p6SunburstTextToImageRequestSchema =
 // model page (read 2026-11-16).
 export const WaveSpeedOpenaiGptImage2p6SunburstEditRequestSchema = z.object({
   prompt: z.string().describe("The positive prompt for the generation."),
+  background: gptImage2p6Background,
   images: z
     .array(z.string())
     .max(16)

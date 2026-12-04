@@ -343,6 +343,8 @@ import {
   FalFlux3TextToImageResponse,
   FalFlux3p1EditImageRequest,
   FalFlux3p1EditImageResponse,
+  FalFlux3p1FastTextToImageRequest,
+  FalFlux3p1FastTextToImageResponse,
   FalFlux3p1TextToImageRequest,
   FalFlux3p1TextToImageResponse,
   FalFlux3KleinTrainerRequest,
@@ -846,6 +848,7 @@ import {
   FalFlux3EditImageRequestSchema,
   FalFlux3TextToImageRequestSchema,
   FalFlux3p1EditImageRequestSchema,
+  FalFlux3p1FastTextToImageRequestSchema,
   FalFlux3p1TextToImageRequestSchema,
   FalFlux3KleinTrainerRequestSchema,
   FalFlux3KleinEditImageRequestSchema,
@@ -1710,6 +1713,18 @@ export function createFal(opts: FalOptions): FalProvider {
     "POST",
     "/blackforestlabs/flux-3.1/edit-image",
     FalFlux3p1EditImageRequestSchema,
+    { base: runBaseURL }
+  );
+
+  // POST https://fal.run/blackforestlabs/flux-3.1/fast/text-to-image
+  // Docs: https://fal.ai/models/blackforestlabs/flux-3.1/fast/text-to-image/api
+  const blackforestlabsFlux3p1FastTextToImage = jsonBody<
+    FalFlux3p1FastTextToImageRequest,
+    FalFlux3p1FastTextToImageResponse
+  >(
+    "POST",
+    "/blackforestlabs/flux-3.1/fast/text-to-image",
+    FalFlux3p1FastTextToImageRequestSchema,
     { base: runBaseURL }
   );
 
@@ -5525,6 +5540,11 @@ export function createFal(opts: FalOptions): FalProvider {
         // POST https://fal.run/blackforestlabs/flux-3.1/edit-image
         // Docs: https://fal.ai/models/blackforestlabs/flux-3.1/edit-image/api
         editImage: blackforestlabsFlux3p1EditImage,
+        fast: {
+          // POST https://fal.run/blackforestlabs/flux-3.1/fast/text-to-image
+          // Docs: https://fal.ai/models/blackforestlabs/flux-3.1/fast/text-to-image/api
+          textToImage: blackforestlabsFlux3p1FastTextToImage,
+        },
         // POST https://fal.run/blackforestlabs/flux-3.1/text-to-image
         // Docs: https://fal.ai/models/blackforestlabs/flux-3.1/text-to-image/api
         textToImage: blackforestlabsFlux3p1TextToImage,

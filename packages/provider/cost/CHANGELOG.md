@@ -45,6 +45,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price fal FLUX 3.1 Image (Fast) text-to-image at $0.015 for 1K, $0.04 for 2K, and $0.11 for 4K per image. The text-to-image frontier now maps all ten ranked models. (ac-j3l5hv).
+
 - Price fal FLUX 3.1 Image (Quality) edit-image (`blackforestlabs/flux-3.1/edit-image`) per image by resolution tier: $0.03 at `1k` (default), $0.06 at `2k`, and $0.28 at `4k`, independent of aspect ratio and reference image count (card read 2026-12-04; slug `flux3p1i`, display `FLUX 3.1 Image Edit`). Maps `FLUX 3.1 Image (Quality)` (#8) on the `i2i` frontier board (ac-7a6bf6).
 
 - Price fal FLUX 3.1 Image (Quality) text-to-image (`blackforestlabs/flux-3.1/text-to-image`) per image by resolution tier: $0.03 at `1k` (default), $0.06 at `2k`, and $0.28 at `4k`, independent of aspect ratio (card read 2026-12-03; slug `flux3p1i`, display `FLUX 3.1 Image`). Maps `FLUX 3.1 Image (Quality)` (#7) on the `t2i` frontier board (ac-44apn1).

@@ -4915,6 +4915,21 @@ export type FalFlux3p1TextToImageParsedRequest = z.output<
   typeof FalFlux3p1TextToImageRequestSchema
 >;
 
+// The Fast and Quality text-to-image OpenAPI contracts share the same fields.
+export const FalFlux3p1FastTextToImageRequestSchema =
+  FalFlux3p1TextToImageRequestSchema;
+export type FalFlux3p1FastTextToImageParams = z.infer<
+  typeof FalFlux3p1FastTextToImageRequestSchema
+>;
+export type FalFlux3p1FastTextToImageRequest = z.input<
+  typeof FalFlux3p1FastTextToImageRequestSchema
+>;
+export type FalFlux3p1FastTextToImageRequestInput =
+  FalFlux3p1FastTextToImageRequest;
+export type FalFlux3p1FastTextToImageParsedRequest = z.output<
+  typeof FalFlux3p1FastTextToImageRequestSchema
+>;
+
 // ---------------------------------------------------------------------------
 // Black Forest Labs FLUX 3.1 Image (Quality) edit-image
 // ---------------------------------------------------------------------------
@@ -20167,6 +20182,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
     FalXaiGrokImagineVideoV1p5LiteImageToVideoRequestSchema,
   "blackforestlabs/flux-3/text-to-image": FalFlux3TextToImageRequestSchema,
   "blackforestlabs/flux-3.1/edit-image": FalFlux3p1EditImageRequestSchema,
+  "blackforestlabs/flux-3.1/fast/text-to-image":
+    FalFlux3p1FastTextToImageRequestSchema,
   "blackforestlabs/flux-3.1/text-to-image": FalFlux3p1TextToImageRequestSchema,
   "blackforestlabs/flux-3/klein/base/trainer":
     FalFlux3KleinTrainerRequestSchema,

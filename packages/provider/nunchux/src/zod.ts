@@ -585,10 +585,11 @@ export const NunchuxOpenAiImagesEditsRequestSchema = z
         "gpt-image-2.6-sunburst",
         "gpt-image-2.6-flare",
         "gpt-image-2.5-sunburst",
+        "gpt-image-2.5-flare",
       ])
       .or(NunchuxGptImageModelAliasSchema)
       .describe(
-        "GPT Image edit model. Nunchux supports gpt-image-2.6-sunburst, gpt-image-2.6-flare and gpt-image-2.5-sunburst. The highest available quality is high."
+        "GPT Image edit model. Sunburst and Flare are available in versions 2.5 and 2.6. Only GPT Image 2.6 accepts complexity. The highest available quality is high."
       ),
     prompt: z
       .string()

@@ -49,6 +49,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Map Nunchux `v2.openai.images.edits` to GPT Image 2.5 Flare on the image-to-image frontier. The recorded edit used 22 text-input, 768 image-input and 196 image-output tokens, matching the $0.012134 wallet debit (ac-8hbzxp).
+
 - Price Nunchux `gpt-image-2.5-flare` at $5 per million text-input tokens, $8 per million image-input tokens and $30 per million image-output tokens. The text-to-image frontier maps this model to `v2.openai.images.generations` (ac-pofog4).
 
 - Map Nunchux `v2.openai.images.edits` on the GPT Image 2.5 Sunburst image-to-image frontier. The recorded edit used 22 text-input, 768 image-input and 196 image-output tokens, matching a $0.012134 wallet debit (ac-h4ovh0).

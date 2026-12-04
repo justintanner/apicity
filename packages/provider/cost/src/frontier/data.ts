@@ -584,6 +584,11 @@ export const FRONTIER = {
             dotPath: "api.v3.kwaivgi.klingImageV4p0.edit",
             pricingKey: "kwaivgi/kling-image-v4.0/edit",
           },
+          {
+            provider: "nunchux",
+            dotPath: "v2.klingai.imageGeneration.klingImage4p0",
+            pricingKey: "klingai/image-generation/kling-image-4.0",
+          },
         ],
       },
       {

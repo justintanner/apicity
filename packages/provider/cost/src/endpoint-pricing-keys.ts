@@ -508,6 +508,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "nunchux POST v1.klingai.omniVideo.kling4p0": "klingai/omni-video/kling-4.0",
   "nunchux POST v1.klingai.textToVideo.kling4p0":
     "klingai/text-to-video/kling-4.0",
+  "nunchux POST v2.klingai.imageGeneration.klingImage4p0":
+    "klingai/image-generation/kling-image-4.0",
   "nunchux POST v2.klingai.imageToVideo.kling4p0Flash":
     "klingai/image-to-video/kling-4.0-flash",
   "nunchux POST v2.klingai.omniVideo.kling4p0Flash":

@@ -870,6 +870,93 @@ const kling4PromptItem = z.strictObject({
   type: z.literal("prompt"),
   text: kling4Prompt,
 });
+const klingImage4RefId = z
+  .string()
+  .min(1)
+  .describe("Unique reference name for @id in the prompt.");
+const klingImage4Contents = z
+  .array(
+    z.discriminatedUnion("type", [
+      z.strictObject({
+        type: z.literal("prompt"),
+        text: z
+          .string()
+          .min(1)
+          .refine(
+            (text) => Array.from(text).length <= 50_000,
+            "Prompt exceeds 50,000 characters."
+          )
+          .describe(
+            "Up to 50,000 English characters or 21,000 characters in other languages."
+          ),
+      }),
+      z.strictObject({
+        type: z.literal("refer_image"),
+        url: z.url({ protocol: /^https$/ }).describe("Public HTTPS image URL."),
+        id: klingImage4RefId,
+      }),
+      z.strictObject({
+        type: z.literal("element"),
+        element_id: z.string().min(1),
+        id: klingImage4RefId,
+      }),
+    ])
+  )
+  .min(1)
+  .max(11)
+  .superRefine((contents, ctx) => {
+    const references = contents.filter((item) => item.type !== "prompt");
+    if (contents.length - references.length !== 1)
+      ctx.addIssue({
+        code: "custom",
+        message: "Include exactly one prompt and up to ten references.",
+      });
+    if (new Set(references.map((item) => item.id)).size !== references.length)
+      ctx.addIssue({
+        code: "custom",
+        message: "Reference IDs must be unique.",
+      });
+  });
+
+const klingImage4Settings = {
+  resolution: z.enum(["2k", "4k", "8k"]).optional().describe("Default 2k."),
+  aspect_ratio: z
+    .enum(["auto", "21:9", "16:9", "3:2", "4:3", "1:1", "3:4", "2:3", "9:16"])
+    .optional()
+    .describe("Default auto."),
+};
+
+export const NunchuxKlingImage4RequestSchema = z.strictObject({
+  contents: klingImage4Contents,
+  settings: z
+    .union([
+      z.strictObject({
+        ...klingImage4Settings,
+        result_type: z.literal("single").optional().describe("Default single."),
+        n: z
+          .number()
+          .int()
+          .min(1)
+          .max(9)
+          .optional()
+          .describe("Independent images, default 1."),
+      }),
+      z.strictObject({
+        ...klingImage4Settings,
+        result_type: z.literal("series"),
+        series_amount: z
+          .union([z.number().int().min(2).max(10), z.literal("auto")])
+          .optional()
+          .describe("Related images, default 4."),
+      }),
+    ])
+    .optional(),
+  options: kling4Options.pick({ external_task_id: true }).optional(),
+});
+export type NunchuxKlingImage4Request = z.input<
+  typeof NunchuxKlingImage4RequestSchema
+>;
+
 const kling4ImageContents = z
   .array(
     z.discriminatedUnion("type", [

@@ -57,6 +57,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Generate and edit Kling Image 4.0 images on Nunchux with `v2.klingai.imageGeneration.klingImage4p0`. One 2K output with one reference costs $0.066. The image-to-image frontier lists this route (ac-gi8h8f).
+
 - Poll a Nunchux Kling Image 4.0 task with `v2.klingai.imageTasks(taskId)` to read its status and completed image URLs. Polling is free (ac-gi8h8f).
 
 - `@apicity/nunchux` accepts `gpt-image-2` on `v2.openai.images.generations` (`POST /v2/openai/images/generations`). Quality is `low`, `medium` or `auto` (`auto` renders at `medium`); `high` is rejected locally, matching Nunchux's 400, so the text-to-image frontier's GPT Image 2 (high) setting cannot be reproduced. `complexity` stays valid on GPT Image 2.6 only. `@apicity/cost` prices it at $5 / $8 / $30 per 1M text-input / image-input / image-output tokens (slug `gi2`). A recorded low 1024x1024 image used 10 text tokens and 196 image-output tokens and billed 0.005930 USD (ac-t3zpd9).

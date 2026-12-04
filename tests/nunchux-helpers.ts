@@ -2,7 +2,8 @@ import { expect } from "vitest";
 import {
   createNunchux,
   type NunchuxKlingTaskCreateResponse,
-  type NunchuxKlingTasksResponse,
+  type NunchuxKlingImageTask,
+  type NunchuxKlingTask,
   type NunchuxAlibabaVideoSynthesisRequest,
   type NunchuxBytedanceGenerationTasksRequest,
   type NunchuxBytedanceV2GenerationTasksRequest,
@@ -168,9 +169,11 @@ export async function recordNunchuxMinimaxTask(
   );
 }
 
-export function recordNunchuxKlingTask(
+export function recordNunchuxKlingTask<
+  T extends NunchuxKlingTask | NunchuxKlingImageTask,
+>(
   submit: () => Promise<NunchuxKlingTaskCreateResponse>,
-  poll: (id: string) => Promise<NunchuxKlingTasksResponse>,
+  poll: (id: string) => Promise<{ code: number; data: T[] }>,
   ctx: PollyContext
 ) {
   return recordNunchuxTask(

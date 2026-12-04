@@ -784,6 +784,17 @@ export const ENDPOINT_NOTES = new Map([
     ].join(" "),
   ],
   [
+    "nunchux\tv2.klingai.imageGeneration.klingImage4p0\tPOST",
+    [
+      "Send one prompt and up to ten named reference images or elements in `contents`.",
+      "Reference images need public HTTPS URLs. Poll the returned `data.id` with",
+      "`v2.klingai.imageTasks` for the completed images. The default is one 2K image.",
+      "Each output costs $0.063 at 2K, $0.094 at 4K or $0.157 at 8K.",
+      "Each reference adds $0.003 per task. For an automatic series, pass the returned",
+      "image count in `costHints.outputImages` when estimating. [Nunchux pricing](https://api.nunchux.com/pricing)",
+    ].join(" "),
+  ],
+  [
     "nunchux\tv2.openai.images.generations\tPOST",
     [
       "> Artificial Analysis ranks GPT Image 2.5 and 2.6 Sunburst and Flare",

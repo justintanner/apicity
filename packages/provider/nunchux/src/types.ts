@@ -5,12 +5,14 @@ import type {
   NunchuxBytedanceV2GenerationTasksRequest,
   NunchuxBytedanceGenerationTasksRequestSchema,
   NunchuxBytedanceV2GenerationTasksRequestSchema,
+  NunchuxKlingImage4Request,
   NunchuxKling4FlashImageToVideoRequest,
   NunchuxKling4ImageToVideoRequest,
   NunchuxKling4FlashOmniVideoRequest,
   NunchuxKling4OmniVideoRequest,
   NunchuxKling4FlashTextToVideoRequest,
   NunchuxKling4TextToVideoRequest,
+  NunchuxKlingImage4RequestSchema,
   NunchuxKling4FlashImageToVideoRequestSchema,
   NunchuxKling4ImageToVideoRequestSchema,
   NunchuxKling4FlashOmniVideoRequestSchema,
@@ -526,6 +528,16 @@ export interface NunchuxKlingImageTasksResponse {
   data: NunchuxKlingImageTask[];
 }
 
+export interface NunchuxV2KlingaiImageGenerationNamespace {
+  klingImage4p0: {
+    (
+      body: NunchuxKlingImage4Request,
+      signal?: AbortSignal
+    ): Promise<NunchuxKlingTaskCreateResponse>;
+    schema: typeof NunchuxKlingImage4RequestSchema;
+  };
+}
+
 export interface NunchuxV2KlingaiImageToVideoNamespace {
   kling4p0Flash: {
     (
@@ -557,6 +569,7 @@ export interface NunchuxV2KlingaiTextToVideoNamespace {
 }
 
 export interface NunchuxV2KlingaiNamespace {
+  imageGeneration: NunchuxV2KlingaiImageGenerationNamespace;
   /** Free status and output lookup using the image task ID from submission. */
   imageTasks(
     taskIds: string,

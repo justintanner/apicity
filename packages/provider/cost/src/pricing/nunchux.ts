@@ -339,6 +339,25 @@ const h3FastPricing: PerUnitPricing = {
   source: { url: "https://api.nunchux.com/pricing", asOf: "2026-12-01" },
 };
 
+function klingImage4Count(p: Record<string, unknown>, hints?: CostHints) {
+  const settings = asObject(p.settings) ?? {};
+  const { result_type = "single", n = 1, series_amount = 4 } = settings;
+  if (result_type === "single") {
+    if (settings.series_amount !== undefined) return undefined;
+    return typeof n === "number" && Number.isInteger(n) && n >= 1 && n <= 9
+      ? n
+      : undefined;
+  }
+  if (result_type !== "series" || settings.n !== undefined) return undefined;
+  const count = series_amount === "auto" ? hints?.outputImages : series_amount;
+  return typeof count === "number" &&
+    Number.isInteger(count) &&
+    count >= 2 &&
+    count <= 10
+    ? count
+    : undefined;
+}
+
 function kling4HasInput(p: Record<string, unknown>, type: string) {
   return (
     Array.isArray(p.contents) &&
@@ -567,6 +586,36 @@ export const nunchux: Record<string, ModelPricing> = {
     ],
     rates: { "1K": 0.0336, "2K": 0.0504, "4K": 0.113 },
     source: { url: "https://nunchux.ai/pricing", asOf: "2026-11-18" },
+  },
+  "klingai/image-generation/kling-image-4.0": {
+    kind: "perUnit",
+    unit: "images",
+    units: klingImage4Count,
+    select: [
+      {
+        name: "resolution",
+        required: true,
+        pick: (p) => asString(asObject(p.settings)?.resolution ?? "2k"),
+      },
+    ],
+    rates: { "2k": 0.063, "4k": 0.094, "8k": 0.157 },
+    extra: (p) => {
+      if (!Array.isArray(p.contents)) return undefined;
+      const refs = p.contents.filter((item) => {
+        const type = asObject(item)?.type;
+        return type === "refer_image" || type === "element";
+      });
+      return refs.length <= 10 ? refs.length * 0.003 : undefined;
+    },
+    warn: (p, hints) => {
+      if (klingImage4Count(p, hints) !== undefined) return [];
+      return asObject(p.settings)?.series_amount === "auto"
+        ? ["Pass the returned series size (2–10) in costHints.outputImages."]
+        : [
+            "Use n (1–9) for single images or series_amount (2–10 or auto) for a series.",
+          ];
+    },
+    source: { url: "https://api.nunchux.com/pricing", asOf: "2026-12-04" },
   },
   "klingai/image-to-video/kling-4.0": kling4VideoPricing,
   "klingai/image-to-video/kling-4.0-flash": kling4FlashVideoPricing,

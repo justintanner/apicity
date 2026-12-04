@@ -1862,3 +1862,71 @@ describe("Nunchux Kling 4.0 text-to-video", () => {
       expect(quote({ settings }).status).toBe("unavailable");
   });
 });
+
+describe("Nunchux Kling Image 4.0 pricing", () => {
+  const dotPath = "v2.klingai.imageGeneration.klingImage4p0";
+  const har = JSON.parse(
+    readFileSync(
+      "tests/recordings/nunchux_350094952/kling-image-4-image-to-image_443907323/recording.har",
+      "utf8"
+    )
+  ) as { log: { entries: HarEntry[] } };
+  const request = JSON.parse(har.log.entries[0]!.request.postData!.text!) as {
+    contents: Record<string, unknown>[];
+    settings: Record<string, unknown>;
+  };
+  const quote = (
+    settings?: Record<string, unknown>,
+    contents = request.contents,
+    outputImages?: number
+  ) =>
+    estimateEndpoint({
+      provider: "nunchux",
+      method: "POST",
+      dotPath,
+      payload: { contents, settings },
+      costHints: { outputImages },
+    });
+
+  it("matches the recorded edit and charges each reference once per task", () => {
+    expect(quote(request.settings)).toMatchObject({
+      status: "priced",
+      usd: 0.066,
+      warnings: [],
+    });
+    const promptOnly = request.contents.filter(
+      (item) => item.type === "prompt"
+    );
+    expect(quote(undefined, promptOnly).usd).toBeCloseTo(0.063, 9);
+    const refs = [
+      ...request.contents,
+      { type: "element", id: "sky", element_id: "e1" },
+    ];
+    expect(quote({ resolution: "4k", n: 9 }, refs).usd).toBeCloseTo(
+      9 * 0.094 + 2 * 0.003,
+      9
+    );
+    expect(quote({ resolution: "8k", result_type: "series" }).usd).toBeCloseTo(
+      4 * 0.157 + 0.003,
+      9
+    );
+  });
+  it("uses the actual output count for an automatic series", () => {
+    const settings = { result_type: "series", series_amount: "auto" };
+    expect(quote(settings, request.contents, 10).usd).toBeCloseTo(
+      10 * 0.063 + 0.003,
+      9
+    );
+    for (const count of [undefined, 1, 2.5, 11]) {
+      const result = quote(settings, request.contents, count);
+      expect(result.usd).toBe(0);
+      expect(result.warnings.join(" ")).toContain("costHints.outputImages");
+    }
+    for (const settings of [
+      { resolution: "1k" },
+      { n: 10 },
+      { result_type: "series", series_amount: 11 },
+    ])
+      expect(quote(settings).warnings.length).toBeGreaterThan(0);
+  });
+});

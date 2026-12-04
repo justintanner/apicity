@@ -358,6 +358,17 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
   ...rows(
     "nunchux",
     {
+      kind: "metered",
+      unit: "images",
+      reason:
+        "Bills each output image at its resolution rate plus $0.003 per reference image or element.",
+      source: { url: "https://api.nunchux.com/pricing", asOf: "2026-12-04" },
+    },
+    ["POST v2.klingai.imageGeneration.klingImage4p0"]
+  ),
+  ...rows(
+    "nunchux",
+    {
       kind: "free",
       reason: "Free Kling Image 4.0 task status lookup",
       source: {

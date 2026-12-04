@@ -23,6 +23,14 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "cheap",
     "runByDefault": true
   },
+  "GET v2.klingai.imageTasks": {
+    "source": "nunchux/kling-image-4-image-to-image",
+    "payload": {
+      "task_ids": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1byI6ImFhZGIxODMyOWFjOWI1ZWUiLCJ2IjoiNGNjNWZmMzktMmNkMS00OTEzLWI2ZWMtNTI5NDQxMjkzMmU2IiwibSI6InYyX3JvdXRlX2pvYiIsImV4cCI6MTc5Njk5NDA5MywiaWF0IjoxNzk2Mzg5MjkzfQ.r1_3Tz1ez9x2S2auQ98Y5kD9jhQzBr_OQtRxiYr4yuE"
+    },
+    "tier": "cheap",
+    "runByDefault": true
+  },
   "GET v2.klingai.tasks": {
     "source": "nunchux/kling-4-flash-image-to-video",
     "payload": {
@@ -196,6 +204,28 @@ const EXAMPLES: Record<string, EndpointExample> = {
       "duration": 4,
       "resolution": "480p",
       "generate_audio": false
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
+  "POST v2.klingai.imageGeneration.klingImage4p0": {
+    "source": "nunchux/kling-image-4-image-to-image",
+    "payload": {
+      "contents": [
+        {
+          "type": "prompt",
+          "text": "Paint @cat as a watercolor, keeping the composition."
+        },
+        {
+          "type": "refer_image",
+          "id": "cat",
+          "url": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        }
+      ],
+      "settings": {
+        "resolution": "2k",
+        "n": 1
+      }
     },
     "tier": "prohibitive",
     "runByDefault": false

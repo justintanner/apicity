@@ -31,7 +31,7 @@ const nunchux = createNunchux({ apiKey: process.env.NUNCHUX_API_KEY! });
 
 ## API Reference
 
-22 endpoints across 8 groups. Each method mirrors an upstream URL path.
+23 endpoints across 8 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -243,6 +243,25 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await nunchux.v1.klingai.textToVideo.kling4p0({ /* ... */ });
+```
+
+Source: [`packages/provider/nunchux/src/nunchux.ts`](src/nunchux.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>nunchux.v2.klingai.imageGeneration.klingImage4p0</code></b></summary>
+
+<code>POST https://api.nunchux.com/v2/klingai/image-generation/kling-image-4.0</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://docs.nunchux.ai/partner-models/kling-image)
+
+Send one prompt and up to ten named reference images or elements in `contents`. Reference images need public HTTPS URLs. Poll the returned `data.id` with `v2.klingai.imageTasks` for the completed images. The default is one 2K image. Each output costs $0.063 at 2K, $0.094 at 4K or $0.157 at 8K. Each reference adds $0.003 per task. For an automatic series, pass the returned image count in `costHints.outputImages` when estimating. [Nunchux pricing](https://api.nunchux.com/pricing)
+
+```typescript
+const res = await nunchux.v2.klingai.imageGeneration.klingImage4p0({ /* ... */ });
 ```
 
 Source: [`packages/provider/nunchux/src/nunchux.ts`](src/nunchux.ts)

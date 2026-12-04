@@ -1979,6 +1979,7 @@ nunchux	v1.bytedance.contents.generations.tasks.retrieve	GET	https://api.nunchux
 nunchux	v2.bytedance.contents.generations.tasks.retrieve	GET	https://api.nunchux.com/v2/bytedance/contents/generations/tasks/{task_id}	https://docs.nunchux.ai/partner-models/seedance
 nunchux	v1.google.v1beta.interactions	POST	https://api.nunchux.com/v1/google/v1beta/interactions	https://docs.nunchux.ai/partner-models/nano-banana
 nunchux	v1.klingai.imageToVideo.kling4p0	POST	https://api.nunchux.com/v1/klingai/image-to-video/kling-4.0	https://docs.nunchux.ai/partner-models/kling
+nunchux	v2.klingai.imageGeneration.klingImage4p0	POST	https://api.nunchux.com/v2/klingai/image-generation/kling-image-4.0	https://docs.nunchux.ai/partner-models/kling-image
 nunchux	v2.klingai.imageToVideo.kling4p0Flash	POST	https://api.nunchux.com/v2/klingai/image-to-video/kling-4.0-flash	https://docs.nunchux.ai/partner-models/kling
 nunchux	v1.klingai.omniVideo.kling4p0	POST	https://api.nunchux.com/v1/klingai/omni-video/kling-4.0	https://docs.nunchux.ai/partner-models/kling
 nunchux	v2.klingai.omniVideo.kling4p0Flash	POST	https://api.nunchux.com/v2/klingai/omni-video/kling-4.0-flash	https://docs.nunchux.ai/partner-models/kling

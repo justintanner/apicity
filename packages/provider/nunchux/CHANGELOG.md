@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Submit Kling Image 4.0 requests with `v2.klingai.imageGeneration.klingImage4p0`. Supply a prompt and up to ten image or element references. Read the resulting images with `v2.klingai.imageTasks` (ac-gi8h8f).
+
 - Poll a Nunchux Kling Image 4.0 task with `v2.klingai.imageTasks(taskId)` to read its status and completed image URLs. Polling is free (ac-gi8h8f).
 
 - Generate images with `gpt-image-2` on `v2.openai.images.generations`. Set `quality` to `low`, `medium` or `auto` (`auto` renders at `medium`). `high` is rejected, and `complexity` is valid on GPT Image 2.6 only. A recorded low `1024x1024` image billed 0.005930 USD (ac-t3zpd9).

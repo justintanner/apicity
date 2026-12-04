@@ -21,6 +21,57 @@ afterEach(() => {
 });
 
 describe("nunchux", () => {
+  it("validates Kling Image 4.0 references and independent or series settings", () => {
+    const { schema } = createNunchux().v2.klingai.imageGeneration.klingImage4p0;
+    const prompt = { type: "prompt", text: "Paint @cat" };
+    const image = {
+      type: "refer_image",
+      id: "cat",
+      url: "https://example.com/cat.jpg",
+    };
+    const element = { type: "element", id: "sky", element_id: "e1" };
+    const contents = [prompt, image, element];
+    expect(schema.parse({ contents })).toEqual({ contents });
+    const valid = (settings: Record<string, unknown>) =>
+      schema.safeParse({ contents, settings }).success;
+    expect(valid({ n: 9, resolution: "8k", aspect_ratio: "21:9" })).toBe(true);
+    for (const series_amount of [2, 10, "auto"])
+      expect(valid({ result_type: "series", series_amount })).toBe(true);
+    for (const settings of [
+      { n: 10 },
+      { resolution: "1k" },
+      { aspect_ratio: "5:4" },
+      { series_amount: 2 },
+      { result_type: "series", n: 1 },
+      { result_type: "series", series_amount: 1 },
+    ])
+      expect(valid(settings)).toBe(false);
+    for (const items of [
+      [image],
+      [prompt, prompt],
+      [prompt, image, { ...element, id: "cat" }],
+      [prompt, { ...image, url: "data:image/png;base64,AAAA" }],
+      [prompt, { ...image, url: "http://example.com/cat.jpg" }],
+    ])
+      expect(schema.safeParse({ contents: items }).success).toBe(false);
+    const refs = Array.from({ length: 10 }, (_, i) => ({
+      ...image,
+      id: String(i),
+    }));
+    expect(schema.safeParse({ contents: [prompt, ...refs] }).success).toBe(
+      true
+    );
+    expect(
+      schema.safeParse({ contents: [prompt, ...refs, element] }).success
+    ).toBe(false);
+    expect(
+      schema.safeParse({
+        contents,
+        options: { callback_url: "https://example.com" },
+      }).success
+    ).toBe(false);
+  });
+
   it("validates ordered Kling 4.0 keyframes and image-to-video settings", () => {
     const { schema } = createNunchux().v1.klingai.imageToVideo.kling4p0;
     const prompt = { type: "prompt", text: "Move from @start to @end." };

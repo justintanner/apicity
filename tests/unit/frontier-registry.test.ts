@@ -22,6 +22,7 @@ import {
   NunchuxBytedanceV2GenerationTasksRequestSchema,
   NunchuxGoogleInteractionsRequestSchema,
   NunchuxMinimaxVideoGenerationRequestSchema,
+  NunchuxKlingImage4RequestSchema,
   NunchuxKling4OmniVideoRequestSchema,
   NunchuxKling4FlashOmniVideoRequestSchema,
   NunchuxVideosGenerationsRequestSchema,
@@ -850,6 +851,19 @@ function liveRegistry() {
     type: string,
     entry: { provider: string; dotPath: string }
   ) =>
+    (entry.provider === "nunchux" &&
+      entry.dotPath === "v2.klingai.imageGeneration.klingImage4p0" &&
+      type === "i2i" &&
+      NunchuxKlingImage4RequestSchema.safeParse({
+        contents: [
+          { type: "prompt", text: "Paint @cat" },
+          {
+            type: "refer_image",
+            id: "cat",
+            url: "https://example.com/cat.jpg",
+          },
+        ],
+      }).success) ||
     (entry.provider === "nunchux" &&
       (type === "r2v" || type === "v2v") &&
       nunchuxOmniSchemas.get(entry.dotPath)?.safeParse({

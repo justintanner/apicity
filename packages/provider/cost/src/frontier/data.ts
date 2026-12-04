@@ -577,7 +577,13 @@ export const FRONTIER = {
         model: "FLUX 3.1 Image (Quality)",
         creator: "Black Forest Labs",
         elo: 1171,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "fal",
+            dotPath: "blackforestlabs.flux3p1.editImage",
+            pricingKey: "blackforestlabs/flux-3.1/edit-image",
+          },
+        ],
       },
       {
         rank: 9,

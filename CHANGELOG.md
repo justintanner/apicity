@@ -55,6 +55,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `@apicity/fal` adds FLUX 3.1 Image (Quality) edit-image at `run.blackforestlabs.flux3p1.editImage` (`POST https://fal.run/blackforestlabs/flux-3.1/edit-image`), accepting 1–10 reference images, optional edit `bounding_boxes`, `1k`/`2k`/`4k` resolutions, 15 aspect ratios, prompt expansion, and safety tolerance. `@apicity/cost` prices it at $0.03 (1K), $0.06 (2K), and $0.28 (4K) per image (slug `flux3p1i`, display `FLUX 3.1 Image Edit`) and maps it on the image-editing frontier board (ac-7a6bf6).
+
 - `@apicity/fal` adds FLUX 3.1 Image (Quality) text-to-image at `run.blackforestlabs.flux3p1.textToImage` (`POST https://fal.run/blackforestlabs/flux-3.1/text-to-image`), supporting `1k`, `2k`, and `4k` resolutions, 15 aspect ratios, optional layout `bounding_boxes`, prompt expansion, and safety tolerance. `@apicity/cost` prices it at $0.03 (1K), $0.06 (2K), and $0.28 (4K) per image (slug `flux3p1i`, display `FLUX 3.1 Image`) and maps it on the text-to-image frontier board (ac-44apn1).
 
 - Add `nunchux.v2.klingai.textToVideo.kling4p0Flash`. Generate a 720p video with sound from a prompt for 3 to 20 seconds. (ac-4gfyl1).

@@ -43,6 +43,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `@apicity/cost` refreshes the frontier rankings from December 4 UTC (December 5 in Bangkok). SkyReels V4 returns at #10 in image-to-video with its WaveSpeed route. Wan 3.0 leads text-to-video at 1174 Elo, one point ahead of Utopai X. HeyGen Video 1 ranks ninth in text-to-video and seventh in reference-to-video. (ac-t48dw6)
+
 - `@apicity/cost` refreshes all six frontier top-10 lists to the 2026-12-03 Artificial Analysis rankings, including video editing v1.2. The Quality and Fast variants of FLUX 3.1 Image enter both image boards, and HiDream-O1-Video-1.1 enters image-to-video. These entries have no mapped endpoints yet. Utopai X takes first in text-to-video, tied with Wan 3.0 at 1175 Elo (ac-n5naf4).
 
 - `@apicity/cost` re-reads WaveSpeed Wan 3.0 text-to-video, image-to-video, reference-to-video and video-edit on 2026-11-30. Each promotion now pays 90% of list (was 95% for the first three and 100% for video-edit on 2026-11-02), and the list prices are unchanged: 40 free quotes match the rows. The pages publish no end date, so the rows keep pricing the list. Cost rows and billing records are re-dated to 2026-11-30 (ac-m7ityt).

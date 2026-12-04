@@ -1,7 +1,7 @@
 {
   "leaderboardId": "AA-Video-I2V v2.1",
   "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
-  "capturedOn": "2026-12-03",
+  "capturedOn": "2026-12-04",
   "methodology": "Elo from blind comparisons by validated private evaluators.",
   "entries": [
     {
@@ -32,13 +32,13 @@
       "rank": 5,
       "model": "Dreamina Seedance 2.0",
       "creator": "ByteDance Seed",
-      "elo": 1141
+      "elo": 1140
     },
     {
       "rank": 6,
       "model": "Kling 4.0",
       "creator": "KlingAI",
-      "elo": 1136
+      "elo": 1137
     },
     {
       "rank": 7,
@@ -50,19 +50,19 @@
       "rank": 8,
       "model": "Dreamina Seedance 2.5 Flash (720p)",
       "creator": "ByteDance Seed",
-      "elo": 1131
+      "elo": 1130
     },
     {
       "rank": 9,
       "model": "HiDream-O1-Video-1.1",
       "creator": "HiDream",
-      "elo": 1127
+      "elo": 1128
     },
     {
       "rank": 10,
-      "model": "HeyGen Video 1",
-      "creator": "HeyGen",
-      "elo": 1123
+      "model": "SkyReels V4",
+      "creator": "Skywork AI",
+      "elo": 1124
     }
   ]
 }

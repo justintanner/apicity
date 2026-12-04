@@ -13,15 +13,9 @@ import {
 } from "@apicity/fal/zod";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
 import {
-  fal as falPricing,
-  FAL_DYNAMIC_PRICING_ENDPOINTS,
-  falDynamicBilledUnit,
-} from "../../packages/provider/cost/src/pricing/fal";
-import {
   MODEL_DISPLAY,
   MODEL_SLUGS,
 } from "../../packages/provider/cost/src/slugs";
-
 // Pinned against the live queue OpenAPI read on 2026-11-20
 // (sha256 15c4978af1d2649f0bd7a10ea685c2bab1223116df919226194a23eb29708990).
 const endpoint = "kling/v4/image-to-image";
@@ -175,22 +169,73 @@ describe("Kling Image 4.0 image-to-image contract", () => {
     expect(accepts({ foo: 1 })).toBe(true);
   });
 
-  it("is dynamically priced: one 2K image billed 1.0476 units", () => {
-    expect(FAL_DYNAMIC_PRICING_ENDPOINTS).toContain(endpoint);
-    expect(falPricing[endpoint]).toBeUndefined();
-    expect(MODEL_SLUGS.fal).not.toHaveProperty(endpoint);
-    expect((MODEL_DISPLAY.fal as Record<string, string>)[endpoint]).toBe(
-      "Kling 4.0 Image"
-    );
-    expect(falDynamicBilledUnit(endpoint)?.unit).toBe("units at $0.063");
-    const estimate = computeEstimate({
+  function quote(payload: Record<string, unknown> = {}, outputImages?: number) {
+    return computeEstimate({
       provider: "fal",
       endpoint,
-      payload: recorded,
+      payload: { ...recorded, ...payload },
+      costHints: { outputImages },
     });
-    expect(estimate.usd).toBe(0);
-    expect(estimate.warnings).toHaveLength(1);
-    expect(estimate.warnings[0]).toContain("units at $0.063");
-    expect(estimate.warnings[0]).toContain("x-fal-billable-units");
+  }
+
+  it("matches the recorded 2K single-reference edit and the card's four-output example", () => {
+    const actual = quote();
+    expect(actual).toMatchObject({
+      usd: 0.066,
+      breakdown: {
+        units: 1,
+        unit: "images",
+        perUnitUsd: 0.063,
+        extraUsd: 0.003,
+      },
+      warnings: [],
+    });
+    // The recorded x-fal-billable-units header rounds to four decimal places.
+    expect(actual.usd).toBeCloseTo(1.0476 * 0.063, 5);
+    expect(quote({ num_images: 4, elements: null }).usd).toBe(0.255);
+    expect(MODEL_SLUGS.fal[endpoint]).toBe("kling4i");
+    expect(MODEL_DISPLAY.fal[endpoint]).toBe("Kling 4.0 Image");
+  });
+
+  it("counts each reference image and each multi-view element once per request", () => {
+    const references = { image_urls: [image, image], elements: [element] };
+    const series = {
+      ...references,
+      resolution: "4K",
+      result_type: "series",
+      series_amount: 2,
+    };
+    expect(quote(series)).toMatchObject({
+      usd: 2 * 0.094 + 3 * 0.003,
+      breakdown: { units: 2, perUnitUsd: 0.094, extraUsd: 3 * 0.003 },
+      warnings: [],
+    });
+    expect(
+      quote({ ...series, resolution: "8K", series_amount: "auto" }, 5)
+    ).toMatchObject({
+      usd: 5 * 0.157 + 3 * 0.003,
+      warnings: [],
+    });
+  });
+
+  it("prices ten references and refuses missing or out-of-range counts", () => {
+    expect(
+      quote({
+        image_urls: Array(3).fill(image),
+        elements: Array(7).fill(element),
+      }).usd
+    ).toBeCloseTo(0.093);
+    for (const payload of [
+      { image_urls: [] },
+      { image_urls: undefined },
+      { image_urls: Array(11).fill(image) },
+      { elements: Array(8).fill(element) },
+      { image_urls: Array(4).fill(image), elements: Array(7).fill(element) },
+    ]) {
+      expect(quote(payload)).toMatchObject({
+        usd: 0,
+        warnings: [expect.stringContaining("references")],
+      });
+    }
   });
 });

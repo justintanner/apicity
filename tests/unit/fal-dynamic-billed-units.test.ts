@@ -56,10 +56,6 @@ const CHECKED = [
   "google/gemini-omni-flash/v1.2/upscale",
   "google/nano-banana-2.1",
   "google/nano-banana-2.1/edit",
-  // Card read 2026-11-20; the recorded 2K edit billed 1.0476 units.
-  "kling/v4/image-to-image",
-  // Card re-read 2026-11-20; the recorded default 2K call billed 1 unit.
-  "kling/v4/text-to-image",
   // Cards read 2026-11-20; see each recording's x-fal-billable-units.
   "microsoft/mai-image-2.7/edit",
   "microsoft/mai-image-2.7/flash/edit",

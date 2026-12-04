@@ -394,6 +394,21 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
 
   // ── prohibitive: media generation (dollars per call, request-dependent) ─
   {
+    match: {
+      provider: "fal",
+      method: "POST",
+      dotPath: "kling.v4.imageToImage",
+    },
+    tier: "prohibitive",
+    rationale:
+      "A ten-image series at 8K costs $1.57 plus $0.003 per reference image or element",
+  },
+  {
+    match: { provider: "fal", method: "POST", dotPath: "kling.v4.textToImage" },
+    tier: "prohibitive",
+    rationale: "A ten-image series at 8K costs $1.57",
+  },
+  {
     match: { provider: "fal" },
     tier: "prohibitive",
     rationale:

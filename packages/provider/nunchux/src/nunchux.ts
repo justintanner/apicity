@@ -10,6 +10,7 @@ import type {
   NunchuxProvider,
   NunchuxGoogleInteractionsResponse,
   NunchuxKlingTaskCreateResponse,
+  NunchuxKlingImageTasksResponse,
   NunchuxKlingTasksResponse,
   NunchuxMinimaxTaskResponse,
   NunchuxMinimaxVideoGenerationResponse,
@@ -379,6 +380,17 @@ export function createNunchux(options: NunchuxOptions = {}): NunchuxProvider {
         },
       },
       klingai: {
+        // GET https://api.nunchux.com/v2/klingai/image-tasks?task_ids={task_ids}
+        // Docs: https://docs.nunchux.ai/partner-models/kling-image
+        imageTasks: async (taskIds: string, signal?: AbortSignal) => {
+          const task_ids = taskIds;
+          return request<NunchuxKlingImageTasksResponse>(
+            "GET",
+            `/v2/klingai/image-tasks?task_ids=${encodeURIComponent(task_ids)}`,
+            undefined,
+            signal
+          );
+        },
         imageToVideo: {
           // POST https://api.nunchux.com/v2/klingai/image-to-video/kling-4.0-flash
           // Docs: https://docs.nunchux.ai/partner-models/kling

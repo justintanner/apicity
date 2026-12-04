@@ -29,6 +29,8 @@ export type {
   NunchuxKlingaiImageToVideoNamespace,
   NunchuxKlingTaskCreateResponse,
   NunchuxKlingaiNamespace,
+  NunchuxKlingImageTask,
+  NunchuxKlingImageTasksResponse,
   NunchuxKlingTask,
   NunchuxKlingTasksResponse,
   NunchuxMinimaxNamespace,

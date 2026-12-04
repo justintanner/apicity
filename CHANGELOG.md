@@ -57,6 +57,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `@apicity/nunchux` supports `gpt-image-2` edits with `low`, `medium` or `auto` quality. One recorded low-quality 1024×1024 edit cost $0.012084 (ac-7hm5sj).
+
 - Edit images with Nunchux Seedream 5.5 through `v2.bytedance.images.generations`. The cost estimate includes each input image, and the CLI lists the endpoint at rank 10 for image editing. (ac-mmg6b6).
 
 - The text-to-image frontier lists Nunchux for Kling Image 4.0. A recorded prompt-only request produced one default 2K image for $0.063 (ac-8ccu60).

@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Use `gpt-image-2` on `v2.openai.images.edits` with `low`, `medium` or `auto` quality. The default `auto` renders at `medium`. Omit `complexity` for this model (ac-7hm5sj).
+
 - Edit up to ten images with `dola-seedream-5-5-261028` on `v2.bytedance.images.generations`. A single request returns the finished image URL and usage. (ac-mmg6b6).
 
 - Record prompt-only Kling Image 4.0 generation. Omitting `settings` produced one 2K image for $0.063 (ac-8ccu60).

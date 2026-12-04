@@ -1273,7 +1273,25 @@ describe("nunchux", () => {
       "gpt-image-2.6-flare",
       "gpt-image-2.5-sunburst",
       "gpt-image-2.5-flare",
+      "gpt-image-2",
     ]);
+    for (const model of ["gpt-image-2", "gpt-image-2-2099-01-01"]) {
+      for (const quality of ["low", "medium", "auto"]) {
+        expect(schema.safeParse({ ...body, model, quality }).success).toBe(
+          true
+        );
+      }
+      const high = schema.safeParse({ ...body, model, quality: "high" });
+      expect(high.error?.issues).toMatchObject([{ path: ["quality"] }]);
+      const complexity = schema.safeParse({
+        ...body,
+        model,
+        complexity: "low",
+      });
+      expect(complexity.error?.issues).toMatchObject([
+        { path: ["complexity"] },
+      ]);
+    }
     for (const model of ["gpt-image-2.5-sunburst", "gpt-image-2.5-flare"]) {
       const request = { ...body, model };
       expect(schema.parse(request)).toEqual(request);

@@ -57,6 +57,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `@apicity/nunchux` accepts `gpt-image-2.5-sunburst` on `v2.openai.images.generations` (`POST /v2/openai/images/generations`). `complexity` stays valid on GPT Image 2.6 only; GPT Image 2.5 and GPT Image 2 reject it locally, matching OpenAI's 400 `invalid_value`. `@apicity/cost` prices 2.5 Sunburst at the same $5 / $8 / $30 per 1M text-input / image-input / image-output tokens (price feed re-read 2026-12-04, slug `gi2p5sb`). The text-to-image frontier maps Nunchux on GPT Image 2.5 Sunburst (max). A recorded low 1024x1024 image used 10 text tokens and 196 image-output tokens and billed 0.005930 USD (ac-61qwpl).
+
 - `@apicity/wavespeed` accepts `3k` for Seedream 5.5 image edits. `@apicity/cost` estimates $0.079 per output plus $0.008 per input image at that resolution (ac-b053jz).
 
 - `@apicity/wavespeed` supports the optional `background` field for GPT Image 2.5 Sunburst and Flare generation and editing. Set it to `transparent` for a transparent PNG, `auto` to let the model choose, or `opaque` (the default). (ac-hf0zlc)

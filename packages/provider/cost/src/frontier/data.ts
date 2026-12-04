@@ -151,6 +151,11 @@ export const FRONTIER = {
             dotPath: "api.v3.openai.gptImage2p5Sunburst.textToImage",
             pricingKey: "openai/gpt-image-2.5-sunburst/text-to-image",
           },
+          {
+            provider: "nunchux",
+            dotPath: "v2.openai.images.generations",
+            modelId: "gpt-image-2.5-sunburst",
+          },
         ],
       },
       {

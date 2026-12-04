@@ -1937,12 +1937,22 @@ export const WaveSpeedGoogleNanoBanana2p1EditRequestSchema = z.object({
     ),
 });
 
+// Shared by the four GPT Image 2.5 inputs in the 2026-12-03 model catalog.
+const gptImage2p5Background = z
+  .enum(["auto", "transparent", "opaque"])
+  .optional()
+  .describe(
+    "WaveSpeed defaults to `opaque`. With `auto`, the model chooses the background. With `transparent`, WaveSpeed returns a PNG regardless of `output_format`."
+  );
+
 // openai/gpt-image-2.5-sunburst/text-to-image, from the request schema on
-// WaveSpeed's model page (read 2026-11-16). Unlike GPT Image 2.6 it has no
-// `complexity`, no gif or svg output and no frame controls.
+// WaveSpeed's model page (read 2026-11-16). The 2026-12-03 catalog adds
+// optional `background`. Unlike GPT Image 2.6 it has no `complexity`, no gif
+// or svg output and no frame controls.
 export const WaveSpeedOpenaiGptImage2p5SunburstTextToImageRequestSchema =
   z.object({
     prompt: z.string().describe("The positive prompt for the generation."),
+    background: gptImage2p5Background,
     aspect_ratio: z
       .enum([
         "1:1",
@@ -1985,10 +1995,12 @@ export const WaveSpeedOpenaiGptImage2p5FlareTextToImageRequestSchema =
   WaveSpeedOpenaiGptImage2p5SunburstTextToImageRequestSchema;
 
 // openai/gpt-image-2.5-sunburst/edit, from WaveSpeed's model catalog
-// (GET /api/v3/models, read 2026-11-20). Unlike the GPT Image 2.6 edit it has
-// no `markup_image`, no `complexity`, no gif output and no frame controls.
+// (GET /api/v3/models, read 2026-11-20; `background` re-read 2026-12-03).
+// Unlike the GPT Image 2.6 edit it has no `markup_image`, no `complexity`,
+// no gif output and no frame controls.
 export const WaveSpeedOpenaiGptImage2p5SunburstEditRequestSchema = z.object({
   prompt: z.string().describe("The positive prompt for the generation."),
+  background: gptImage2p5Background,
   images: z
     .array(z.string())
     .max(16)

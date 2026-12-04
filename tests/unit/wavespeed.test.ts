@@ -2248,6 +2248,32 @@ describe("wavespeed alibaba/happyhorse-1.1/reference-to-video", () => {
   });
 });
 
+describe("WaveSpeed GPT Image 2.5 backgrounds", () => {
+  const { openai } = createWaveSpeed({ apiKey: "ws-key" }).api.v3;
+  it.each(["gptImage2p5Sunburst", "gptImage2p5Flare"] as const)(
+    "%s accepts the documented backgrounds for generation and editing",
+    (model) => {
+      for (const [schema, input] of [
+        [openai[model].textToImage.schema, { prompt: "A koi pond" }],
+        [
+          openai[model].edit.schema,
+          { prompt: "Remove the sky", images: ["https://example.com/koi.png"] },
+        ],
+      ] as const) {
+        expect(schema.parse(input)).toEqual(input);
+        for (const background of ["auto", "transparent", "opaque"]) {
+          expect(schema.parse({ ...input, background }).background).toBe(
+            background
+          );
+        }
+        expect(schema.safeParse({ ...input, background: "blue" }).success).toBe(
+          false
+        );
+      }
+    }
+  );
+});
+
 describe("WaveSpeed GPT Image 2.6 backgrounds", () => {
   const { openai } = createWaveSpeed({ apiKey: "ws-key" }).api.v3;
   it.each(["gptImage2p6Sunburst", "gptImage2p6Flare"] as const)(
@@ -2663,6 +2689,7 @@ describe("wavespeed openai/gpt-image-2.5-sunburst/text-to-image", () => {
         resolution: "4k",
         quality: "max",
         output_format: "webp",
+        background: "transparent",
       }).success
     ).toBe(true);
   });
@@ -2674,6 +2701,7 @@ describe("wavespeed openai/gpt-image-2.5-sunburst/text-to-image", () => {
       ["aspect_ratio", "7:5"],
       ["output_format", "svg"],
       ["output_format", "gif"],
+      ["background", "blue"],
       ["prompt", undefined],
     ] as const) {
       expect(
@@ -2751,6 +2779,7 @@ describe("wavespeed openai/gpt-image-2.5-sunburst/edit", () => {
         resolution: "4k",
         quality: "max",
         output_format: "webp",
+        background: "auto",
       }).success
     ).toBe(true);
   });
@@ -2763,6 +2792,7 @@ describe("wavespeed openai/gpt-image-2.5-sunburst/edit", () => {
       ["aspect_ratio", "7:5"],
       ["output_format", "gif"],
       ["output_format", "svg"],
+      ["background", "blue"],
       ["images", Array(17).fill(url)],
       ["images", undefined],
       ["prompt", undefined],

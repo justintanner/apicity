@@ -49,6 +49,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price Nunchux `gpt-image-2` at $5 / $8 / $30 per 1M text-input / image-input / image-output tokens (survey price feed 2026-12-03, `credit_value_usd` 1, slug `gi2`). A recorded low 1024x1024 image (10 text tokens, 196 image-output tokens) prices at 0.005930 USD, the wallet debit. The text-to-image frontier maps this model on Nunchux and notes that quality is capped at medium, so the board's high setting cannot be reproduced (ac-t3zpd9).
+
 - Map Nunchux `v2.openai.images.edits` to GPT Image 2.5 Flare on the image-to-image frontier. The recorded edit used 22 text-input, 768 image-input and 196 image-output tokens, matching the $0.012134 wallet debit (ac-8hbzxp).
 
 - Price Nunchux `gpt-image-2.5-flare` at $5 per million text-input tokens, $8 per million image-input tokens and $30 per million image-output tokens. The text-to-image frontier maps this model to `v2.openai.images.generations` (ac-pofog4).

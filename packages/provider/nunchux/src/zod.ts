@@ -447,6 +447,26 @@ function validateGptImageComplexity(
   }
 }
 
+// gpt-image-2, including a dated snapshot, has no high quality. auto
+// renders at medium, and high returns 400 invalid_request.
+function gptImage2CapsQuality(model: string): boolean {
+  return /^gpt-image-2(?:-\d{4}-\d{2}-\d{2})?$/.test(model);
+}
+
+function validateGptImage2Quality(
+  body: { model: string; quality?: string },
+  ctx: z.RefinementCtx
+) {
+  if (body.quality === "high" && gptImage2CapsQuality(body.model)) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["quality"],
+      message:
+        "gpt-image-2 accepts low, medium or auto. auto renders at medium, and high returns 400.",
+    });
+  }
+}
+
 function gptImageSizeProblem(size: string, n: number): string | undefined {
   if (size === "auto") return undefined;
   const match = /^(\d+)x(\d+)$/.exec(size);
@@ -482,10 +502,11 @@ export const NunchuxOpenAiImagesGenerationsRequestSchema = z
         "gpt-image-2.6-flare",
         "gpt-image-2.5-sunburst",
         "gpt-image-2.5-flare",
+        "gpt-image-2",
       ])
       .or(NunchuxGptImageModelAliasSchema)
       .describe(
-        "GPT Image model. Sunburst and Flare are available in versions 2.5 and 2.6. Only GPT Image 2.6 accepts complexity. The highest available quality is high."
+        "GPT Image model. Sunburst and Flare are available in versions 2.5 and 2.6, and gpt-image-2 is available too. Only GPT Image 2.6 accepts complexity. gpt-image-2 accepts low, medium or auto; auto renders at medium and high is rejected. Other models top out at high."
       ),
     prompt: z
       .string()
@@ -511,7 +532,7 @@ export const NunchuxOpenAiImagesGenerationsRequestSchema = z
       .enum(["low", "medium", "high", "auto"])
       .optional()
       .describe(
-        "Defaults to auto, which renders and bills at high. low, medium and high are the only explicit settings. OpenAI's xhigh and max are not offered."
+        "Defaults to auto. On GPT Image 2.5 and 2.6, auto renders and bills at high. On gpt-image-2, auto renders at medium and high is rejected. OpenAI's xhigh and max are not offered."
       ),
     complexity: z
       .enum(["low", "medium", "high"])
@@ -550,6 +571,7 @@ export const NunchuxOpenAiImagesGenerationsRequestSchema = z
       ctx.addIssue({ code: "custom", path: ["size"], message: problem });
     }
     validateGptImageComplexity(body, ctx);
+    validateGptImage2Quality(body, ctx);
     if (body.background === "transparent" && body.output_format === "jpeg") {
       ctx.addIssue({
         code: "custom",

@@ -272,12 +272,13 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "runByDefault": false
   },
   "POST v2.openai.images.generations": {
-    "source": "nunchux/gpt-image-2-6-flare-text-to-image",
+    "source": "nunchux/gpt-image-2-text-to-image",
     "payload": {
-      "model": "gpt-image-2.6-flare",
+      "model": "gpt-image-2",
       "prompt": "a red paper lantern",
       "size": "1024x1024",
-      "quality": "low"
+      "quality": "low",
+      "n": 1
     },
     "tier": "prohibitive",
     "runByDefault": false

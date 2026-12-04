@@ -100,8 +100,10 @@ function seedancePricing(
   };
 }
 
-// The Nunchux pricing feed lists the same token rates for GPT Image 2.5
-// and 2.6, both Sunburst and Flare. One credit equals one USD.
+// The Nunchux pricing feed lists the same token rates for GPT Image 2,
+// 2.5 and 2.6 (price feed re-read 2026-12-03, credit_value_usd 1).
+// gpt-image-2 does not offer high quality; that cap is a request rule,
+// not a different rate. One credit equals one USD.
 const GPT_IMAGE_TEXT_PER_TOKEN = 5 / 1e6;
 const GPT_IMAGE_IMAGE_IN_PER_TOKEN = 8 / 1e6;
 const GPT_IMAGE_IMAGE_OUT_PER_TOKEN = 30 / 1e6;
@@ -685,6 +687,7 @@ export const nunchux: Record<string, ModelPricing> = {
   "gpt-image-2.6-flare": gptImagePricing(),
   "gpt-image-2.5-sunburst": gptImagePricing(),
   "gpt-image-2.5-flare": gptImagePricing(),
+  "gpt-image-2": gptImagePricing(),
 };
 
 /** Reference media items of one container type in a MiniMax content array. */

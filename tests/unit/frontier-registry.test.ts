@@ -1362,6 +1362,11 @@ describe("frontier image snapshots", () => {
       ...nunchux,
       modelId: "gpt-image-2.5-flare",
     });
+    expect(t2i.endpointMap["GPT Image 2 (high)"]).toContainEqual({
+      ...nunchux,
+      modelId: "gpt-image-2",
+      note: "Nunchux caps gpt-image-2 at medium quality. auto renders at medium, and high is rejected, so the board's high setting cannot be reproduced.",
+    });
     // The board's (max) setting is not on this route.
     expect(
       NunchuxOpenAiImagesGenerationsRequestSchema.safeParse({
@@ -1377,7 +1382,15 @@ describe("frontier image snapshots", () => {
       "gpt-image-2.6-flare",
       "gpt-image-2.5-sunburst",
       "gpt-image-2.5-flare",
+      "gpt-image-2",
     ]);
+    expect(
+      NunchuxOpenAiImagesGenerationsRequestSchema.safeParse({
+        model: "gpt-image-2",
+        prompt: "a red paper lantern",
+        quality: "high",
+      }).success
+    ).toBe(false);
   });
 
   it("lists Nunchux GPT Image edits below max quality", () => {
@@ -1480,7 +1493,7 @@ describe("frontier image snapshots", () => {
 
   // openai.gptImage2 carries no type keyword; it resolves on t2i because its
   // schema takes a prompt and an image count and size, and no media input.
-  it("maps GPT Image 2 through the fal leaf, the KIE id, MachGen, OpenAI and WaveSpeed", () => {
+  it("maps GPT Image 2 through fal, KIE, MachGen, OpenAI, WaveSpeed and Nunchux", () => {
     expect(textCarriesTypeKeyword("t2i", "openai.gptImage2")).toBe(false);
     expect(t2i.endpointMap["GPT Image 2 (high)"]).toEqual([
       {
@@ -1507,6 +1520,12 @@ describe("frontier image snapshots", () => {
         provider: "wavespeed",
         dotPath: "api.v3.openai.gptImage2.textToImage",
         pricingKey: "openai/gpt-image-2/text-to-image",
+      },
+      {
+        provider: "nunchux",
+        dotPath: "v2.openai.images.generations",
+        modelId: "gpt-image-2",
+        note: "Nunchux caps gpt-image-2 at medium quality. auto renders at medium, and high is rejected, so the board's high setting cannot be reproduced.",
       },
     ]);
   });

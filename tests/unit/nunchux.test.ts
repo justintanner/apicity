@@ -1054,11 +1054,45 @@ describe("nunchux", () => {
         ).toContain("complexity is valid on GPT Image 2.6 only");
       }
     }
+    expect(schema.parse({ ...body, model: "gpt-image-2" }).model).toBe(
+      "gpt-image-2"
+    );
+    for (const quality of ["low", "medium", "auto"] as const) {
+      expect(
+        schema.safeParse({ ...body, model: "gpt-image-2", quality }).success
+      ).toBe(true);
+    }
+    const high = schema.safeParse({
+      ...body,
+      model: "gpt-image-2",
+      quality: "high",
+    });
+    expect(high.success).toBe(false);
+    if (!high.success) {
+      expect(
+        high.error.issues.map((issue) => issue.message).join(" ")
+      ).toContain("gpt-image-2 accepts low, medium or auto");
+    }
+    expect(
+      schema.safeParse({
+        ...body,
+        model: "gpt-image-2-2099-01-01",
+        quality: "high",
+      }).success
+    ).toBe(false);
+    expect(
+      schema.safeParse({
+        ...body,
+        model: "gpt-image-2.5-flare",
+        quality: "high",
+      }).success
+    ).toBe(true);
     expect(schema.shape.model.options[0].options).toEqual([
       "gpt-image-2.6-sunburst",
       "gpt-image-2.6-flare",
       "gpt-image-2.5-sunburst",
       "gpt-image-2.5-flare",
+      "gpt-image-2",
     ]);
   });
   it("posts a GPT Image generation to the v2 route", async () => {

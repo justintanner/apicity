@@ -1084,7 +1084,7 @@ describe("Nunchux MiniMax H3 pricing", () => {
   });
 });
 
-describe("Nunchux GPT Image 2.6 pricing", () => {
+describe("Nunchux GPT Image pricing", () => {
   // Docs example: 28 text-input, 0 image-input, 1643 image-output tokens.
   const docsHints = {
     inputTokens: 28,
@@ -1099,9 +1099,13 @@ describe("Nunchux GPT Image 2.6 pricing", () => {
       costHints,
     });
 
-  it("prices the docs usage for both 2.6 models", () => {
+  it("prices the docs usage for both 2.6 models and 2.5 Sunburst", () => {
     const usd = (28 * 5 + 1643 * 30) / 1e6;
-    for (const model of ["gpt-image-2.6-sunburst", "gpt-image-2.6-flare"]) {
+    for (const model of [
+      "gpt-image-2.6-sunburst",
+      "gpt-image-2.6-flare",
+      "gpt-image-2.5-sunburst",
+    ]) {
       const estimate = quote(model, docsHints);
       expect(estimate.warnings).toEqual([]);
       expect(estimate.usd).toBeCloseTo(usd, 9);
@@ -1215,6 +1219,50 @@ describe("Nunchux GPT Image 2.6 pricing", () => {
     expect(estimate.warnings).toEqual([]);
     expect(estimate.usd).toBeCloseTo(credits[0]! - credits[1]!, 9);
     expect(estimate.usd).toBeCloseTo(0.030974, 9);
+  });
+
+  it("matches the recorded Sunburst 2.5 low square charge", () => {
+    const har = JSON.parse(
+      readFileSync(
+        "tests/recordings/nunchux_350094952/gpt-image-2-5-sunburst-text-to-image_2954541496/recording.har",
+        "utf8"
+      )
+    ) as { log: { entries: HarEntry[] } };
+    const generation = har.log.entries.find(
+      (entry) => entry.request.method === "POST"
+    );
+    const body = JSON.parse(generation?.response.content.text ?? "{}") as {
+      usage: {
+        input_tokens: number;
+        input_tokens_details: { image_tokens: number; text_tokens: number };
+        output_tokens: number;
+      };
+    };
+    const credits = har.log.entries
+      .filter((entry) => entry.request.url.endsWith("/v1/credits"))
+      .map(
+        (entry) =>
+          (
+            JSON.parse(entry.response.content.text ?? "{}") as {
+              credits_remaining: number;
+            }
+          ).credits_remaining
+      );
+    const estimate = quote("gpt-image-2.5-sunburst", {
+      inputTokens: body.usage.input_tokens,
+      imageInputTokens: body.usage.input_tokens_details.image_tokens,
+      imageOutputTokens: body.usage.output_tokens,
+      outputTokens: body.usage.output_tokens,
+    });
+    expect(body.usage.input_tokens_details).toEqual({
+      image_tokens: 0,
+      text_tokens: 10,
+    });
+    expect(body.usage.output_tokens).toBe(196);
+    expect(credits).toEqual([13.746143, 13.740213]);
+    expect(estimate.warnings).toEqual([]);
+    expect(estimate.usd).toBeCloseTo(credits[0]! - credits[1]!, 9);
+    expect(estimate.usd).toBeCloseTo(0.00593, 9);
   });
 });
 

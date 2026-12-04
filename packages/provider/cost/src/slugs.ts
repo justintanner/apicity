@@ -1142,6 +1142,8 @@ export const MODEL_SLUGS = {
     "happyhorse-1.0-r2v": "hh",
     "gpt-image-2.6-sunburst": "gi2p6sb",
     "gpt-image-2.6-flare": "gi2p6fl",
+    // Same model OpenAI, fal, KIE, MachGen and WaveSpeed sell as gi2p5sb.
+    "gpt-image-2.5-sunburst": "gi2p5sb",
   },
   wavespeed: {
     "alibaba/wan-3.0/text-to-video": "wan3p0",
@@ -2366,6 +2368,7 @@ export const MODEL_DISPLAY = {
     "happyhorse-1.0-r2v": "HappyHorse 1.0",
     "gpt-image-2.6-sunburst": "GPT Image 2.6 Sunburst",
     "gpt-image-2.6-flare": "GPT Image 2.6 Flare",
+    "gpt-image-2.5-sunburst": "GPT Image 2.5 Sunburst",
   },
   wavespeed: {
     "alibaba/wan-3.0/text-to-video": "Wan 3.0",

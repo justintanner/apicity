@@ -426,6 +426,14 @@ const GPT_IMAGE_MAX_PIXELS = 8_294_400;
 const GPT_IMAGE_MAX_EDGE = 3840;
 const GPT_IMAGE_MAX_BATCH_PIXELS = 24_000_000;
 
+// complexity reaches OpenAI on every GPT Image model, and OpenAI returns
+// 400 invalid_value except on the 2.6 pair (and a dated 2.6 snapshot).
+function gptImageAcceptsComplexity(model: string): boolean {
+  return /^gpt-image-2\.6(?:-(?:sunburst|flare))?(?:-\d{4}-\d{2}-\d{2})?$/.test(
+    model
+  );
+}
+
 function gptImageSizeProblem(size: string, n: number): string | undefined {
   if (size === "auto") return undefined;
   const match = /^(\d+)x(\d+)$/.exec(size);
@@ -456,10 +464,14 @@ function gptImageSizeProblem(size: string, n: number): string | undefined {
 export const NunchuxOpenAiImagesGenerationsRequestSchema = z
   .object({
     model: z
-      .enum(["gpt-image-2.6-sunburst", "gpt-image-2.6-flare"])
+      .enum([
+        "gpt-image-2.6-sunburst",
+        "gpt-image-2.6-flare",
+        "gpt-image-2.5-sunburst",
+      ])
       .or(NunchuxGptImageModelAliasSchema)
       .describe(
-        "GPT Image 2.6 model. Nunchux serves gpt-image-2.6-sunburst and gpt-image-2.6-flare. OpenAI's xhigh and max qualities are not offered, so the Artificial Analysis (max) setting cannot be reproduced; the highest quality is high."
+        "GPT Image model. This route serves gpt-image-2.6-sunburst, gpt-image-2.6-flare and gpt-image-2.5-sunburst. complexity is valid on GPT Image 2.6 only. OpenAI's xhigh and max qualities are not offered, so the Artificial Analysis (max) setting cannot be reproduced; the highest quality is high."
       ),
     prompt: z
       .string()
@@ -491,7 +503,7 @@ export const NunchuxOpenAiImagesGenerationsRequestSchema = z
       .enum(["low", "medium", "high"])
       .optional()
       .describe(
-        "How much effort the model spends planning the image. Leave it out for OpenAI's default. Separate from quality."
+        "How much effort a GPT Image 2.6 model spends planning the image. GPT Image 2.5 and GPT Image 2 reject this field. Leave it out for OpenAI's default. Separate from quality."
       ),
     output_format: z
       .enum(["png", "jpeg", "webp"])
@@ -522,6 +534,17 @@ export const NunchuxOpenAiImagesGenerationsRequestSchema = z
     const problem = gptImageSizeProblem(body.size ?? "auto", body.n ?? 1);
     if (problem !== undefined) {
       ctx.addIssue({ code: "custom", path: ["size"], message: problem });
+    }
+    if (
+      body.complexity !== undefined &&
+      !gptImageAcceptsComplexity(body.model)
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["complexity"],
+        message:
+          "complexity is valid on GPT Image 2.6 only. GPT Image 2.5 and GPT Image 2 reject it.",
+      });
     }
     if (body.background === "transparent" && body.output_format === "jpeg") {
       ctx.addIssue({

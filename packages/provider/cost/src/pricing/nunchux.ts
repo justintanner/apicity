@@ -100,11 +100,13 @@ function seedancePricing(
   };
 }
 
-// Both models, re-read 2026-11-19 from GET https://api.nunchux.com/pricing
-// (credit_value_usd 1) and https://nunchux.ai/pricing: $5 / $8 / $30 per 1M
-// text-input / image-input / image-output tokens. The request does not carry
-// those counts. OpenAI's xhigh and max are not offered, so a frontier row
-// marked (max) cannot be reproduced; high is the top quality.
+// GPT Image 2.6, re-read 2026-11-19, and GPT Image 2.5 Sunburst, re-read
+// 2026-12-04, from GET https://api.nunchux.com/pricing (credit_value_usd 1):
+// $5 / $8 / $30 per 1M text-input / image-input / image-output tokens. The
+// request does not carry those counts. OpenAI's xhigh and max are not
+// offered, so a frontier row marked (max) cannot be reproduced; high is the
+// top quality. The public pricing page lists the 2.6 pair; the price feed
+// lists 2.5 Sunburst at the same three rates.
 const GPT_IMAGE_TEXT_PER_TOKEN = 5 / 1e6;
 const GPT_IMAGE_IMAGE_IN_PER_TOKEN = 8 / 1e6;
 const GPT_IMAGE_IMAGE_OUT_PER_TOKEN = 30 / 1e6;
@@ -686,6 +688,7 @@ export const nunchux: Record<string, ModelPricing> = {
   },
   "gpt-image-2.6-sunburst": gptImagePricing(),
   "gpt-image-2.6-flare": gptImagePricing(),
+  "gpt-image-2.5-sunburst": gptImagePricing(),
 };
 
 /** Reference media items of one container type in a MiniMax content array. */

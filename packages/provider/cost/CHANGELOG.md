@@ -49,6 +49,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price Nunchux `gpt-image-2.5-sunburst` at $5 / $8 / $30 per 1M text-input / image-input / image-output tokens, the same rates as GPT Image 2.6 (price feed re-read 2026-12-04, `credit_value_usd` 1, slug `gi2p5sb`). A recorded low 1024x1024 image (10 text tokens, 196 image-output tokens) prices at 0.005930 USD, the wallet debit. The text-to-image frontier maps this model on Nunchux (ac-61qwpl).
+
 - Price fal FLUX 3.1 Image (Fast) edit-image (`blackforestlabs/flux-3.1/fast/edit-image`) per image by resolution tier: $0.015 at `1k` (default), $0.04 at `2k`, and $0.11 at `4k`, independent of aspect ratio and reference image count (card read 2026-12-04; slug `flux3p1if`, display `FLUX 3.1 Image (Fast) Edit`). Maps `FLUX 3.1 Image (Fast)` (#9) on the `i2i` frontier board (ac-h71lyh).
 
 - Price fal FLUX 3.1 Image (Fast) text-to-image at $0.015 for 1K, $0.04 for 2K, and $0.11 for 4K per image. The text-to-image frontier now maps all ten ranked models. (ac-j3l5hv).

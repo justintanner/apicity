@@ -6036,7 +6036,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       unit: "images",
       source: {
         url: "https://wavespeed.ai/models/bytedance/seedream-v5.5/edit",
-        asOf: "2026-11-16",
+        asOf: "2026-12-03",
       },
     },
     ["POST api.v3.bytedance.seedreamV5p5.edit"]

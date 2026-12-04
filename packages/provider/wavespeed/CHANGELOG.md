@@ -4,6 +4,8 @@
 
 ### Added
 
+- Seedream 5.5 image edits accept `resolution: "3k"` (ac-b053jz).
+
 - GPT Image 2.5 Sunburst and Flare accept `background` on text-to-image and edit requests. Choose `auto`, `transparent`, or `opaque` (the provider default). (ac-hf0zlc)
 
 - GPT Image 2.6 Sunburst and Flare accept `background` on text-to-image and edit requests. Choose `auto`, `transparent`, or `opaque` (the provider default). (ac-dhlugi)

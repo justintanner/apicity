@@ -490,6 +490,8 @@ Cost tier: <code>prohibitive</code>
 
 [Upstream docs ↗](https://wavespeed.ai/models/bytedance/seedream-v5.5/edit)
 
+The `resolution` defaults to `1k`. Each edit has a base price of $0.020 at `1k` or `1.5k`, $0.035 at `2k`, or $0.079 at `3k`. Each input image adds $0.008.
+
 ```typescript
 const res = await wavespeed.api.v3.bytedance.seedreamV5p5.edit({ /* ... */ });
 ```

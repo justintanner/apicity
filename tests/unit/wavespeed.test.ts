@@ -3144,18 +3144,21 @@ describe("wavespeed bytedance/seedream-v5.5/edit", () => {
     ).toBe(true);
   });
 
-  it("takes every documented option and ten images", () => {
-    expect(
-      WaveSpeedBytedanceSeedreamV5p5EditRequestSchema.safeParse({
-        prompt: "Make it a watercolour",
-        images: Array.from({ length: 10 }, () => CAT_IMAGE),
-        aspect_ratio: "9:21",
-        resolution: "1.5k",
-        output_format: "jpeg",
-        background: "transparent",
-      }).success
-    ).toBe(true);
-  });
+  it.each(["1k", "1.5k", "2k", "3k"])(
+    "takes %s with ten images",
+    (resolution) => {
+      expect(
+        WaveSpeedBytedanceSeedreamV5p5EditRequestSchema.safeParse({
+          prompt: "Make it a watercolour",
+          images: Array.from({ length: 10 }, () => CAT_IMAGE),
+          aspect_ratio: "9:21",
+          resolution,
+          output_format: "jpeg",
+          background: "transparent",
+        }).success
+      ).toBe(true);
+    }
+  );
 
   it("rejects values off WaveSpeed's grid", () => {
     for (const [field, value] of [

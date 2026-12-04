@@ -2183,8 +2183,7 @@ export const WaveSpeedXAiGrokImagineImageV2p0TextToImageRequestSchema =
       ),
   });
 
-// bytedance/seedream-v5.5/edit, from the request schema on WaveSpeed's model
-// page (read 2026-11-16).
+// bytedance/seedream-v5.5/edit, from WaveSpeed's model catalog (2026-12-03).
 export const WaveSpeedBytedanceSeedreamV5p5EditRequestSchema = z.object({
   prompt: z.string().describe("The positive prompt for the generation."),
   images: z
@@ -2216,10 +2215,10 @@ export const WaveSpeedBytedanceSeedreamV5p5EditRequestSchema = z.object({
       "Aspect ratio of the image. When omitted, it follows the input image."
     ),
   resolution: z
-    .enum(["1k", "1.5k", "2k"])
+    .enum(["1k", "1.5k", "2k", "3k"])
     .optional()
     .describe(
-      "Resolution tier. 1k and 1.5k cost the same; 2k is the highest and costs more. WaveSpeed default: `1k`."
+      "Output resolution. WaveSpeed defaults to `1k`. The 1k and 1.5k tiers cost the same."
     ),
   output_format: z
     .enum(["jpeg", "png"])

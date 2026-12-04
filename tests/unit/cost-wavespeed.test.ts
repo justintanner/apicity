@@ -2642,7 +2642,6 @@ describe("wavespeed bytedance/seedream-v5.5/edit", () => {
     expect(result.usd).toBeCloseTo(0.028, 9);
   });
 
-  // Free quotes (POST /api/v3/model/price) on 2026-11-16, list price.
   it("bills the resolution rate plus 0.008 USD per input image", () => {
     for (const [resolution, count, usd] of [
       [undefined, 1, 0.028],
@@ -2653,6 +2652,8 @@ describe("wavespeed bytedance/seedream-v5.5/edit", () => {
       ["2k", 1, 0.043],
       ["2k", 2, 0.051],
       ["2k", 10, 0.115],
+      ["3k", 1, 0.087],
+      ["3k", 2, 0.095],
     ] as const) {
       expect(
         estimate(model, { prompt: PROMPT, images: images(count), resolution })

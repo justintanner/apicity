@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Estimate WaveSpeed Seedream 5.5 edits at `3k` using the $0.079 output rate plus $0.008 per input image (ac-b053jz).
+
 - Estimate fal Kling Image 4.0 generation and editing at $0.063 per 2K output, $0.094 per 4K output, and $0.157 per 8K output. Edits add $0.003 per reference image or element. For an automatic series, pass the returned image count in `costHints.outputImages` (ac-4vt2lf).
 
 - Price MachGen `Gemini-Omni-1.2-Flash` reference images at $0.001680 each and reference-video seconds at $0.008688, at every height. An edit bills the source's length at the requested height plus that video rate. An extend bills at most ten seconds of the source at that rate and the newly requested seconds at the source frame's short side snapped up to 360, 720, 1080 or 2160 (`video_config.height` is ignored; pass `costHints.inputResolution` or `costHints.inputWidth` and `costHints.inputHeight`). The 50% promotion is not installed. A recorded 720p 5 s reference-to-video with one image matches $0.349200 (ac-3vbvbv).

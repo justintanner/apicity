@@ -1741,6 +1741,20 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST kling.v4.longImage": {
+    "source": "fal/kling-v4-long-image",
+    "payload": {
+      "prompt": "Design a product detail page for a framed print of the cat in @Image1.",
+      "skill": "ecommerce",
+      "image_urls": [
+        "<inline image/jpeg data URL — replace with a real URL or upload>"
+      ],
+      "length": "short",
+      "resolution": "1K"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST kling.v4.referenceToVideo": {
     "source": "fal/kling-v4-reference-to-video",
     "payload": {

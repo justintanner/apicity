@@ -57,6 +57,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add fal Kling 4.0 long-image generation for webpages and ecommerce product pages, with 1K and 2K pricing and per-reference estimates. (ac-nxwdrk)
+
 - `@apicity/nunchux` supports `gpt-image-2` edits with `low`, `medium` or `auto` quality. One recorded low-quality 1024×1024 edit cost $0.012084 (ac-7hm5sj).
 
 - Edit images with Nunchux Seedream 5.5 through `v2.bytedance.images.generations`. The cost estimate includes each input image, and the CLI lists the endpoint at rank 10 for image editing. (ac-mmg6b6).

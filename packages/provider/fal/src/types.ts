@@ -53,6 +53,9 @@ export type {
   FalKlingV4ImageToImageRequest,
   FalKlingV4ImageToImageRequestInput,
   FalKlingV4ImageToImageParsedRequest,
+  FalKlingV4LongImageRequest,
+  FalKlingV4LongImageRequestInput,
+  FalKlingV4LongImageParsedRequest,
   FalKlingV4TextToImageRequest,
   FalKlingV4TextToImageRequestInput,
   FalKlingV4TextToImageParsedRequest,
@@ -993,6 +996,7 @@ import type {
   FalKlingV4FlashVideoToVideoRequest,
   FalKlingV4ImageToVideoRequest,
   FalKlingV4ImageToImageRequest,
+  FalKlingV4LongImageRequest,
   FalKlingV4TextToImageRequest,
   FalKlingV4TextToVideoRequest,
   FalHeygenV3FillerWordRemovalRequest,
@@ -8369,6 +8373,19 @@ export interface FalRunKlingV4Namespace {
     signal?: AbortSignal
   ) => Promise<FalKlingV4ImageToImageResponse>) & {
     schema: ApicitySchema<FalKlingV4ImageToImageRequest>;
+  };
+}
+
+export interface FalKlingV4LongImageResponse {
+  image: FalKlingV4ImageToImageResponse["images"][number];
+}
+
+export interface FalRunKlingV4Namespace {
+  longImage: ((
+    params: FalKlingV4LongImageRequest,
+    signal?: AbortSignal
+  ) => Promise<FalKlingV4LongImageResponse>) & {
+    schema: ApicitySchema<FalKlingV4LongImageRequest>;
   };
 }
 

@@ -114,7 +114,7 @@ console.log(result.video.file_size);
 
 ## API Reference
 
-313 endpoints across 55 groups. Each method mirrors an upstream URL path.
+314 endpoints across 55 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -2626,6 +2626,23 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await fal.run.kling.v4.imageToVideo({ /* ... */ });
+```
+
+Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>fal.kling.v4.longImage</code></b></summary>
+
+<code>POST https://fal.run/kling/v4/long-image</code>
+
+Cost tier: <code>expensive</code>
+
+[Upstream docs ↗](https://fal.ai/models/kling/v4/long-image/api)
+
+```typescript
+const res = await fal.run.kling.v4.longImage({ /* ... */ });
 ```
 
 Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)

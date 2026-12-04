@@ -401,6 +401,13 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
       "Per-second video generation priced per model by computeEstimate before the call; status, billing and asset reads, the free upscale quote and custom-LoRA management share the provider policy.",
   },
 
+  {
+    match: { provider: "fal", method: "POST", dotPath: "kling.v4.longImage" },
+    tier: "expensive",
+    rationale:
+      "One long image costs up to $0.871 for a 2K long ecommerce page with three product references",
+  },
+
   // ── prohibitive: media generation (dollars per call, request-dependent) ─
   {
     match: {

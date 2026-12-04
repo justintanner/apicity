@@ -641,6 +641,7 @@ fal	kling.v4.flash.textToVideo	POST	prohibitive	Media-generation marketplace (im
 fal	kling.v4.flash.videoToVideo	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	kling.v4.imageToImage	POST	prohibitive	A ten-image series at 8K costs $1.57 plus $0.003 per reference image or element
 fal	kling.v4.imageToVideo	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
+fal	kling.v4.longImage	POST	expensive	One long image costs up to $0.871 for a 2K long ecommerce page with three product references
 fal	kling.v4.referenceToVideo	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	kling.v4.textToImage	POST	prohibitive	A ten-image series at 8K costs $1.57
 fal	kling.v4.textToVideo	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1

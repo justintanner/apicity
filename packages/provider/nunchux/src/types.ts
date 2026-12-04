@@ -509,6 +509,23 @@ export interface NunchuxV2BytedanceNamespace {
   contents: NunchuxV2BytedanceContentsNamespace;
 }
 
+export interface NunchuxKlingImageTask {
+  id: string;
+  status: "submitted" | "processing" | "succeeded" | "failed";
+  message?: string;
+  /** Caller-supplied external_task_id, when provided. */
+  external_id?: string;
+  /** Each completed image has an expiring download URL. */
+  outputs?: { type: "image"; url: string }[];
+}
+
+export interface NunchuxKlingImageTasksResponse {
+  code: number;
+  message: string;
+  request_id?: string;
+  data: NunchuxKlingImageTask[];
+}
+
 export interface NunchuxV2KlingaiImageToVideoNamespace {
   kling4p0Flash: {
     (
@@ -540,6 +557,11 @@ export interface NunchuxV2KlingaiTextToVideoNamespace {
 }
 
 export interface NunchuxV2KlingaiNamespace {
+  /** Free status and output lookup using the image task ID from submission. */
+  imageTasks(
+    taskIds: string,
+    signal?: AbortSignal
+  ): Promise<NunchuxKlingImageTasksResponse>;
   imageToVideo: NunchuxV2KlingaiImageToVideoNamespace;
   omniVideo: NunchuxV2KlingaiOmniVideoNamespace;
   /** Free Flash task lookup for up to 20 comma-separated IDs. */

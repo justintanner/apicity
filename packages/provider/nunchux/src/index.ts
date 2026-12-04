@@ -47,6 +47,8 @@ export type {
   NunchuxV2BytedanceContentsGenerationsTasksNamespace,
   NunchuxV2BytedanceContentsGenerationsNamespace,
   NunchuxV2BytedanceContentsNamespace,
+  NunchuxSeedream55Response,
+  NunchuxV2BytedanceImagesNamespace,
   NunchuxV2BytedanceNamespace,
   NunchuxV2KlingaiImageToVideoNamespace,
   NunchuxV2KlingaiOmniVideoNamespace,
@@ -55,6 +57,8 @@ export type {
   NunchuxV2Namespace,
 } from "./types";
 export {
+  NunchuxSeedream55RequestSchema,
+  type NunchuxSeedream55Request,
   NunchuxAlibabaVideoSynthesisRequestSchema,
   type NunchuxAlibabaVideoSynthesisRequest,
   NunchuxBytedanceGenerationTasksRequestSchema,

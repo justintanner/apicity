@@ -20,6 +20,7 @@ import {
   NunchuxAlibabaVideoSynthesisRequestSchema,
   NunchuxBytedanceGenerationTasksRequestSchema,
   NunchuxBytedanceV2GenerationTasksRequestSchema,
+  NunchuxSeedream55RequestSchema,
   NunchuxGoogleInteractionsRequestSchema,
   NunchuxMinimaxVideoGenerationRequestSchema,
   NunchuxKlingImage4RequestSchema,
@@ -695,6 +696,19 @@ function liveRegistry() {
           NunchuxOpenAiImagesGenerationsRequestSchema.shape.model.options[0].options.some(
             (id) => id === entry.modelId
           )
+        );
+      }
+      if (
+        entry.provider === "nunchux" &&
+        entry.dotPath === "v2.bytedance.images.generations"
+      ) {
+        return (
+          type === "i2i" &&
+          NunchuxSeedream55RequestSchema.safeParse({
+            model: entry.modelId,
+            prompt: "Paint the cat",
+            image: "https://example.com/cat.jpg",
+          }).success
         );
       }
       if (

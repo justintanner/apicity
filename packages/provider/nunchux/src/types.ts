@@ -1,5 +1,7 @@
 import type {
   NunchuxAlibabaVideoSynthesisRequest,
+  NunchuxSeedream55Request,
+  NunchuxSeedream55RequestSchema,
   NunchuxAlibabaVideoSynthesisRequestSchema,
   NunchuxBytedanceGenerationTasksRequest,
   NunchuxBytedanceV2GenerationTasksRequest,
@@ -507,7 +509,35 @@ export interface NunchuxV2BytedanceContentsNamespace {
   generations: NunchuxV2BytedanceContentsGenerationsNamespace;
 }
 
+export interface NunchuxSeedream55Response {
+  created: number;
+  model: string;
+  data: {
+    url: string;
+    size: string;
+    output_format: "png" | "jpeg";
+    background: string;
+  }[];
+  usage: {
+    generated_images: number;
+    input_images: number;
+    output_tokens: number;
+    total_tokens: number;
+  };
+}
+
+export interface NunchuxV2BytedanceImagesNamespace {
+  generations: {
+    (
+      body: NunchuxSeedream55Request,
+      signal?: AbortSignal
+    ): Promise<NunchuxSeedream55Response>;
+    schema: typeof NunchuxSeedream55RequestSchema;
+  };
+}
+
 export interface NunchuxV2BytedanceNamespace {
+  images: NunchuxV2BytedanceImagesNamespace;
   contents: NunchuxV2BytedanceContentsNamespace;
 }
 

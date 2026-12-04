@@ -208,6 +208,18 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST v2.bytedance.images.generations": {
+    "source": "nunchux/seedream-5-5-image-edit",
+    "payload": {
+      "model": "dola-seedream-5-5-261028",
+      "prompt": "Paint the cat as a watercolor, keeping the composition.",
+      "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+      "size": "1K",
+      "watermark": false
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST v2.klingai.imageGeneration.klingImage4p0": {
     "source": "nunchux/kling-image-4-text-to-image",
     "payload": {

@@ -57,6 +57,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Edit images with Nunchux Seedream 5.5 through `v2.bytedance.images.generations`. The cost estimate includes each input image, and the CLI lists the endpoint at rank 10 for image editing. (ac-mmg6b6).
+
 - The text-to-image frontier lists Nunchux for Kling Image 4.0. A recorded prompt-only request produced one default 2K image for $0.063 (ac-8ccu60).
 
 - Generate and edit Kling Image 4.0 images on Nunchux with `v2.klingai.imageGeneration.klingImage4p0`. One 2K output with one reference costs $0.066. The image-to-image frontier lists this route (ac-gi8h8f).

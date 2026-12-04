@@ -10,6 +10,7 @@ import type {
   NunchuxProvider,
   NunchuxGoogleInteractionsResponse,
   NunchuxKlingTaskCreateResponse,
+  NunchuxSeedream55Response,
   NunchuxKlingImageTasksResponse,
   NunchuxKlingTasksResponse,
   NunchuxMinimaxTaskResponse,
@@ -19,6 +20,8 @@ import type {
 } from "./types";
 
 import {
+  NunchuxSeedream55RequestSchema,
+  type NunchuxSeedream55Request,
   NunchuxAlibabaVideoSynthesisRequestSchema,
   type NunchuxAlibabaVideoSynthesisRequest,
   NunchuxBytedanceGenerationTasksRequestSchema,
@@ -347,6 +350,21 @@ export function createNunchux(options: NunchuxOptions = {}): NunchuxProvider {
     },
     v2: {
       bytedance: {
+        images: {
+          // POST https://api.nunchux.com/v2/bytedance/images/generations
+          // Docs: https://docs.nunchux.ai/partner-models/seedream
+          generations: Object.assign(
+            async (body: NunchuxSeedream55Request, signal?: AbortSignal) =>
+              request<NunchuxSeedream55Response>(
+                "POST",
+                "/v2/bytedance/images/generations",
+                body,
+                signal,
+                options.timeout ?? 120_000
+              ),
+            { schema: NunchuxSeedream55RequestSchema }
+          ),
+        },
         contents: {
           generations: {
             // POST https://api.nunchux.com/v2/bytedance/contents/generations/tasks

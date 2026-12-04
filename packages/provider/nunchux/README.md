@@ -31,7 +31,7 @@ const nunchux = createNunchux({ apiKey: process.env.NUNCHUX_API_KEY! });
 
 ## API Reference
 
-23 endpoints across 8 groups. Each method mirrors an upstream URL path.
+24 endpoints across 8 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -135,6 +135,25 @@ Cost tier: <code>cheap</code>
 
 ```typescript
 const res = await nunchux.v2.bytedance.contents.generations.tasks.retrieve("task_id");
+```
+
+Source: [`packages/provider/nunchux/src/nunchux.ts`](src/nunchux.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>nunchux.v2.bytedance.images.generations</code></b></summary>
+
+<code>POST https://api.nunchux.com/v2/bytedance/images/generations</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://docs.nunchux.ai/partner-models/seedream)
+
+Seedream 5.5 returns one image URL in the response. For an edit, send one to ten HTTPS URLs or base64 image data URIs in `image`. A 1K or 1.5K output costs $0.02. A 2K output (the default) costs $0.035. Custom sizes up to 2,601,123 pixels use the lower rate. Each input image adds $0.008. [Nunchux pricing](https://nunchux.ai/pricing)
+
+```typescript
+const res = await nunchux.v2.bytedance.images.generations({ /* ... */ });
 ```
 
 Source: [`packages/provider/nunchux/src/nunchux.ts`](src/nunchux.ts)

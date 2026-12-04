@@ -602,17 +602,7 @@ const gptImageInputImage = z
 
 export const NunchuxOpenAiImagesEditsRequestSchema = z
   .object({
-    model: z
-      .enum([
-        "gpt-image-2.6-sunburst",
-        "gpt-image-2.6-flare",
-        "gpt-image-2.5-sunburst",
-        "gpt-image-2.5-flare",
-      ])
-      .or(NunchuxGptImageModelAliasSchema)
-      .describe(
-        "GPT Image edit model. Sunburst and Flare are available in versions 2.5 and 2.6. Only GPT Image 2.6 accepts complexity. The highest available quality is high."
-      ),
+    model: NunchuxOpenAiImagesGenerationsRequestSchema.shape.model,
     prompt: z
       .string()
       .min(1)
@@ -650,12 +640,7 @@ export const NunchuxOpenAiImagesEditsRequestSchema = z
       .describe(
         "auto, or WIDTHxHEIGHT such as 1024x1024. Defaults to auto, which Nunchux holds as 1536x1024. Both edges must be multiples of 16 and at most 3840, the long edge at most three times the short edge, and the image between 655360 and 8294400 pixels."
       ),
-    quality: z
-      .enum(["low", "medium", "high", "auto"])
-      .optional()
-      .describe(
-        "Defaults to auto, which renders and bills at high. low, medium and high are the only explicit settings. OpenAI's xhigh and max are not offered."
-      ),
+    quality: NunchuxOpenAiImagesGenerationsRequestSchema.shape.quality,
     complexity: NunchuxOpenAiImagesGenerationsRequestSchema.shape.complexity,
     output_format: z
       .enum(["png", "jpeg", "webp"])
@@ -688,6 +673,7 @@ export const NunchuxOpenAiImagesEditsRequestSchema = z
       ctx.addIssue({ code: "custom", path: ["size"], message: problem });
     }
     validateGptImageComplexity(body, ctx);
+    validateGptImage2Quality(body, ctx);
     if (body.background === "transparent" && body.output_format === "jpeg") {
       ctx.addIssue({
         code: "custom",

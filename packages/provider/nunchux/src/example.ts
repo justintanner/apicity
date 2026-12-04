@@ -289,9 +289,9 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "runByDefault": false
   },
   "POST v2.openai.images.edits": {
-    "source": "nunchux/gpt-image-2-6-flare-image-edit",
+    "source": "nunchux/gpt-image-2-image-edit",
     "payload": {
-      "model": "gpt-image-2.6-flare",
+      "model": "gpt-image-2",
       "prompt": "add a small red bow tie",
       "images": [
         {
@@ -299,7 +299,8 @@ const EXAMPLES: Record<string, EndpointExample> = {
         }
       ],
       "size": "1024x1024",
-      "quality": "low"
+      "quality": "low",
+      "n": 1
     },
     "tier": "prohibitive",
     "runByDefault": false

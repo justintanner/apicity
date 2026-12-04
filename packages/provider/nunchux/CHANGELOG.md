@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Generate images with `gpt-image-2.5-flare` on `v2.openai.images.generations`. Set `quality` to `low`, `medium`, `high` or `auto` and omit `complexity` for this model (ac-pofog4).
+
 - `v2.openai.images.edits` lists `gpt-image-2.5-sunburst`. Omit `complexity` on 2.5 Sunburst. The edit schema reserves that field for GPT Image 2.6 (ac-h4ovh0).
 
 - `v2.openai.images.generations` accepts `gpt-image-2.5-sunburst`. `complexity` is valid on GPT Image 2.6 only; GPT Image 2.5 and GPT Image 2 reject it. A recorded low `1024x1024` image billed 0.005930 USD (ac-61qwpl).

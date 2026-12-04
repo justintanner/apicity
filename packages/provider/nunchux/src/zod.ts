@@ -481,10 +481,11 @@ export const NunchuxOpenAiImagesGenerationsRequestSchema = z
         "gpt-image-2.6-sunburst",
         "gpt-image-2.6-flare",
         "gpt-image-2.5-sunburst",
+        "gpt-image-2.5-flare",
       ])
       .or(NunchuxGptImageModelAliasSchema)
       .describe(
-        "GPT Image model. This route serves gpt-image-2.6-sunburst, gpt-image-2.6-flare and gpt-image-2.5-sunburst. complexity is valid on GPT Image 2.6 only. OpenAI's xhigh and max qualities are not offered, so the Artificial Analysis (max) setting cannot be reproduced; the highest quality is high."
+        "GPT Image model. Sunburst and Flare are available in versions 2.5 and 2.6. Only GPT Image 2.6 accepts complexity. The highest available quality is high."
       ),
     prompt: z
       .string()

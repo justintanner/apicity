@@ -1041,7 +1041,11 @@ describe("nunchux", () => {
         complexity: "high",
       }).success
     ).toBe(true);
-    for (const model of ["gpt-image-2.5-sunburst", "gpt-image-2"]) {
+    for (const model of [
+      "gpt-image-2.5-sunburst",
+      "gpt-image-2.5-flare",
+      "gpt-image-2",
+    ]) {
       const parsed = schema.safeParse({ ...body, model, complexity: "low" });
       expect(parsed.success).toBe(false);
       if (!parsed.success) {
@@ -1054,6 +1058,7 @@ describe("nunchux", () => {
       "gpt-image-2.6-sunburst",
       "gpt-image-2.6-flare",
       "gpt-image-2.5-sunburst",
+      "gpt-image-2.5-flare",
     ]);
   });
   it("posts a GPT Image generation to the v2 route", async () => {

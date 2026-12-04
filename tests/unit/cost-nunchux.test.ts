@@ -1099,12 +1099,13 @@ describe("Nunchux GPT Image pricing", () => {
       costHints,
     });
 
-  it("prices the docs usage for both 2.6 models and 2.5 Sunburst", () => {
+  it("prices the docs usage for the 2.5 and 2.6 Sunburst and Flare models", () => {
     const usd = (28 * 5 + 1643 * 30) / 1e6;
     for (const model of [
       "gpt-image-2.6-sunburst",
       "gpt-image-2.6-flare",
       "gpt-image-2.5-sunburst",
+      "gpt-image-2.5-flare",
     ]) {
       const estimate = quote(model, docsHints);
       expect(estimate.warnings).toEqual([]);

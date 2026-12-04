@@ -507,6 +507,11 @@ export const FRONTIER = {
             dotPath: "api.v3.openai.gptImage2p5Sunburst.edit",
             pricingKey: "openai/gpt-image-2.5-sunburst/edit",
           },
+          {
+            provider: "nunchux",
+            dotPath: "v2.openai.images.edits",
+            modelId: "gpt-image-2.5-sunburst",
+          },
         ],
       },
       {

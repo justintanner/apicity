@@ -1358,12 +1358,6 @@ describe("frontier image snapshots", () => {
       ...nunchux,
       modelId: "gpt-image-2.5-sunburst",
     });
-    // Image edit stays on the sibling surface.
-    expect(
-      (i2i.endpointMap["GPT Image 2.5 Sunburst (max)"] ?? []).some(
-        (entry) => entry.provider === "nunchux"
-      )
-    ).toBe(false);
     // The board's (max) setting is not on this route.
     expect(
       NunchuxOpenAiImagesGenerationsRequestSchema.safeParse({
@@ -1381,7 +1375,7 @@ describe("frontier image snapshots", () => {
     ]);
   });
 
-  it("lists Nunchux GPT Image 2.6 edits below max quality", () => {
+  it("lists Nunchux GPT Image edits below max quality", () => {
     const nunchux = {
       provider: "nunchux",
       dotPath: "v2.openai.images.edits",
@@ -1394,6 +1388,10 @@ describe("frontier image snapshots", () => {
       ...nunchux,
       modelId: "gpt-image-2.6-flare",
     });
+    expect(i2i.endpointMap["GPT Image 2.5 Sunburst (max)"]).toContainEqual({
+      ...nunchux,
+      modelId: "gpt-image-2.5-sunburst",
+    });
     // The board's (max) setting is not on this route.
     expect(
       NunchuxOpenAiImagesEditsRequestSchema.safeParse({
@@ -1405,7 +1403,11 @@ describe("frontier image snapshots", () => {
     ).toBe(false);
     expect(
       NunchuxOpenAiImagesEditsRequestSchema.shape.model.options[0].options
-    ).toEqual(["gpt-image-2.6-sunburst", "gpt-image-2.6-flare"]);
+    ).toEqual([
+      "gpt-image-2.6-sunburst",
+      "gpt-image-2.6-flare",
+      "gpt-image-2.5-sunburst",
+    ]);
   });
 
   it("lists Google Flow Nano Banana 2.1 on the text-to-image board", () => {

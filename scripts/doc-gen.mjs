@@ -700,6 +700,10 @@ const FIREWORKS_AUDIO_BATCH_STATE = [
  * run (`assertEndpointNotesMatch`) instead of dropping its note.
  */
 export const ENDPOINT_NOTES = new Map([
+  [
+    "wavespeed\tapi.v3.bytedance.seedreamV5p5.edit\tPOST",
+    "The `resolution` defaults to `1k`. Each edit has a base price of $0.020 at `1k` or `1.5k`, $0.035 at `2k`, or $0.079 at `3k`. Each input image adds $0.008.",
+  ],
   ...[
     "gptImage2p6Sunburst.textToImage",
     "gptImage2p6Sunburst.edit",

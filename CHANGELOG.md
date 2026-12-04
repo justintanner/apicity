@@ -57,6 +57,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `@apicity/wavespeed` accepts `3k` for Seedream 5.5 image edits. `@apicity/cost` estimates $0.079 per output plus $0.008 per input image at that resolution (ac-b053jz).
+
 - `@apicity/wavespeed` supports the optional `background` field for GPT Image 2.5 Sunburst and Flare generation and editing. Set it to `transparent` for a transparent PNG, `auto` to let the model choose, or `opaque` (the default). (ac-hf0zlc)
 
 - `@apicity/wavespeed` supports the optional `background` field for GPT Image 2.6 Sunburst and Flare generation and editing. Set it to `transparent` for a transparent PNG, `auto` to let the model choose, or `opaque` (the default). (ac-dhlugi)

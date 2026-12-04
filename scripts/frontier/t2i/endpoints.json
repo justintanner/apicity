@@ -163,7 +163,13 @@
       "pricingKey": "blackforestlabs/flux-3.1/text-to-image"
     }
   ],
-  "FLUX 3.1 Image (Fast)": [],
+  "FLUX 3.1 Image (Fast)": [
+    {
+      "provider": "fal",
+      "dotPath": "blackforestlabs.flux3p1.fast.textToImage",
+      "pricingKey": "blackforestlabs/flux-3.1/fast/text-to-image"
+    }
+  ],
   "Kling Image 4.0": [
     {
       "provider": "fal",

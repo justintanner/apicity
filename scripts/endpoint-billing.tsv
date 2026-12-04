@@ -551,6 +551,7 @@ fal	blackforestlabs.flux3Max.imageToVideo	POST	metered	seconds		https://api.fal.
 fal	blackforestlabs.flux3Max.keyframesToVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	blackforestlabs.flux3Max.textToVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	blackforestlabs.flux3p1.editImage	POST	metered	images		https://fal.ai/models/blackforestlabs/flux-3.1/edit-image	2026-12-04
+fal	blackforestlabs.flux3p1.fast.textToImage	POST	metered	images		https://fal.ai/models/blackforestlabs/flux-3.1/fast/text-to-image	2026-12-04
 fal	blackforestlabs.flux3p1.textToImage	POST	metered	images		https://fal.ai/models/blackforestlabs/flux-3.1/text-to-image	2026-12-03
 fal	blackforestlabs.fluxVideoUpscale	POST	metered	seconds	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	bria.fibo2.edit	POST	metered	images		https://api.fal.ai/v1/models/pricing	2026-11-04

@@ -293,7 +293,13 @@ export const FRONTIER = {
         model: "FLUX 3.1 Image (Fast)",
         creator: "Black Forest Labs",
         elo: 1184,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "fal",
+            dotPath: "blackforestlabs.flux3p1.fast.textToImage",
+            pricingKey: "blackforestlabs/flux-3.1/fast/text-to-image",
+          },
+        ],
       },
       {
         rank: 9,

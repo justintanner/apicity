@@ -1797,6 +1797,7 @@ fal	minimax.h3Max.recast	POST	https://fal.run/minimax/h3-max/recast	https://fal.
 fal	blackforestlabs.flux3.editImage	POST	https://fal.run/blackforestlabs/flux-3/edit-image	https://fal.ai/models/blackforestlabs/flux-3/edit-image/api
 fal	blackforestlabs.flux3.textToImage	POST	https://fal.run/blackforestlabs/flux-3/text-to-image	https://fal.ai/models/blackforestlabs/flux-3/text-to-image/api
 fal	blackforestlabs.flux3p1.editImage	POST	https://fal.run/blackforestlabs/flux-3.1/edit-image	https://fal.ai/models/blackforestlabs/flux-3.1/edit-image/api
+fal	blackforestlabs.flux3p1.fast.textToImage	POST	https://fal.run/blackforestlabs/flux-3.1/fast/text-to-image	https://fal.ai/models/blackforestlabs/flux-3.1/fast/text-to-image/api
 fal	blackforestlabs.flux3p1.textToImage	POST	https://fal.run/blackforestlabs/flux-3.1/text-to-image	https://fal.ai/models/blackforestlabs/flux-3.1/text-to-image/api
 fal	blackforestlabs.flux3.klein.base.trainer	POST	https://fal.run/blackforestlabs/flux-3/klein/base/trainer	https://fal.ai/models/blackforestlabs/flux-3/klein/base/trainer/api
 fal	blackforestlabs.flux3.klein.base.trainer.edit	POST	https://fal.run/blackforestlabs/flux-3/klein/base/trainer/edit	https://fal.ai/models/blackforestlabs/flux-3/klein/base/trainer/edit/api

@@ -637,6 +637,14 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST blackforestlabs.flux3p1.fast.textToImage": {
+    "source": "fal/flux-3-1-fast-text-to-image",
+    "payload": {
+      "prompt": "A blue ceramic mug on a white background."
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST blackforestlabs.flux3p1.textToImage": {
     "source": "fal/flux-3-1-text-to-image",
     "payload": {

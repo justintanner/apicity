@@ -69,7 +69,7 @@ describe("apicity frontier", () => {
     const i2v = envelope.data.find((row) => row.type === "i2v");
     expect(i2v).toMatchObject({ models: "7/10", captured: "2026-12-03" });
     const t2i = envelope.data.find((row) => row.type === "t2i");
-    expect(t2i).toMatchObject({ models: "9/10", captured: "2026-12-03" });
+    expect(t2i).toMatchObject({ models: "10/10", captured: "2026-12-03" });
     const i2i = envelope.data.find((row) => row.type === "i2i");
     expect(i2i).toMatchObject({ models: "9/10", captured: "2026-12-03" });
     const t2v = envelope.data.find((row) => row.type === "t2v");
@@ -185,7 +185,7 @@ describe("apicity frontier", () => {
     expect(table).not.toContain("present");
   });
 
-  it("prints t2i rows and names the unmapped image models", async () => {
+  it("prints endpoints for all ten t2i models", async () => {
     const { writer, out, err } = capture();
     await expect(
       runMain(["frontier", "t2i"], writer, {
@@ -207,7 +207,8 @@ describe("apicity frontier", () => {
     expect(table).toContain("api.v3.microsoft.maiImage2p7.textToImage");
     expect(table).toContain("kling.v4.textToImage");
     expect(table).toContain("blackforestlabs.flux3p1.textToImage");
-    expect(table).toContain("not yet in apicity: FLUX 3.1 Image (Fast)");
+    expect(table).toContain("blackforestlabs.flux3p1.fast.textToImage");
+    expect(table).not.toContain("not yet in apicity:");
   });
 
   it("prints i2i fal rows and names the unmapped image models", async () => {

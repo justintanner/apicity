@@ -853,16 +853,19 @@ function liveRegistry() {
   ) =>
     (entry.provider === "nunchux" &&
       entry.dotPath === "v2.klingai.imageGeneration.klingImage4p0" &&
-      type === "i2i" &&
+      (type === "t2i" || type === "i2i") &&
       NunchuxKlingImage4RequestSchema.safeParse({
-        contents: [
-          { type: "prompt", text: "Paint @cat" },
-          {
-            type: "refer_image",
-            id: "cat",
-            url: "https://example.com/cat.jpg",
-          },
-        ],
+        contents:
+          type === "t2i"
+            ? [{ type: "prompt", text: "Paint a cat" }]
+            : [
+                { type: "prompt", text: "Paint @cat" },
+                {
+                  type: "refer_image",
+                  id: "cat",
+                  url: "https://example.com/cat.jpg",
+                },
+              ],
       }).success) ||
     (entry.provider === "nunchux" &&
       (type === "r2v" || type === "v2v") &&
@@ -1453,6 +1456,16 @@ describe("frontier image snapshots", () => {
       dotPath: "v1.images",
       modelId: "nano-banana-2",
     });
+  });
+
+  it("lists the same Nunchux Kling Image 4.0 endpoint for generation and editing", () => {
+    for (const board of [t2i, i2i]) {
+      expect(board.endpointMap["Kling Image 4.0"]).toContainEqual({
+        provider: "nunchux",
+        dotPath: "v2.klingai.imageGeneration.klingImage4p0",
+        pricingKey: "klingai/image-generation/kling-image-4.0",
+      });
+    }
   });
 
   it("resolves every mapped t2i and i2i endpoint", () => {

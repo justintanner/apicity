@@ -193,23 +193,14 @@
     "runByDefault": false
   },
   "POST v2.klingai.imageGeneration.klingImage4p0": {
-    "source": "nunchux/kling-image-4-image-to-image",
+    "source": "nunchux/kling-image-4-text-to-image",
     "payload": {
       "contents": [
         {
           "type": "prompt",
-          "text": "Paint @cat as a watercolor, keeping the composition."
-        },
-        {
-          "type": "refer_image",
-          "id": "cat",
-          "url": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+          "text": "A watercolor of a pear."
         }
-      ],
-      "settings": {
-        "resolution": "2k",
-        "n": 1
-      }
+      ]
     },
     "tier": "prohibitive",
     "runByDefault": false

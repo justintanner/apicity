@@ -1133,6 +1133,15 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST bytedance.seedream.v5p5.textToImage": {
+    "source": "fal/seedream-v55-text-to-image",
+    "payload": {
+      "image_size": "auto_1K",
+      "prompt": "A ceramic teapot beside a sunlit window."
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST creatify.boreal": {
     "source": "fal/creatify-boreal",
     "payload": {

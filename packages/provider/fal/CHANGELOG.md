@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add `run.bytedance.seedream.v5p5.textToImage` for one to six images from a prompt, with custom dimensions up to 8,294,400 pixels and optional transparent PNG output. (ac-b8cj9h)
+
 - Add `run.microsoft.maiImage2p7.flash.textToImage` for prompt-based generation at 1K or 2K. The default is a 1K square PNG. (ac-5uiy0s)
 
 - Add `run.kling.v4.longImage` to generate one long webpage design from a prompt and optional style or subject images, or an ecommerce page from one to three product images. (ac-nxwdrk)

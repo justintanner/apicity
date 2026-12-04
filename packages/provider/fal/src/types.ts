@@ -631,6 +631,7 @@ export type {
   FalSeedreamV5ProTextToImageParams,
   FalSeedreamV5ProEditParams,
   FalSeedreamV55EditParams,
+  FalSeedreamV55TextToImageParams,
   FalSeedSpeechTtsV2Params,
   FalMinimaxMusic3Params,
   FalElevenlabsSpeechToTextScribeV2Params,
@@ -803,6 +804,9 @@ export type {
   FalSeedreamV55EditRequest,
   FalSeedreamV55EditRequestInput,
   FalSeedreamV55EditParsedRequest,
+  FalSeedreamV55TextToImageRequest,
+  FalSeedreamV55TextToImageRequestInput,
+  FalSeedreamV55TextToImageParsedRequest,
   FalSeedSpeechTtsV2Request,
   FalSeedSpeechTtsV2RequestInput,
   FalSeedSpeechTtsV2ParsedRequest,
@@ -1226,6 +1230,7 @@ import type {
   FalSeedreamV5ProTextToImageRequest,
   FalSeedreamV5ProEditRequest,
   FalSeedreamV55EditRequest,
+  FalSeedreamV55TextToImageRequest,
   FalSeedSpeechTtsV2Request,
   FalMinimaxMusic3Request,
   FalElevenlabsSpeechToTextScribeV2Request,
@@ -2180,6 +2185,9 @@ export interface FalSeedreamV55EditResponse {
   images: FalSeedreamV55EditImage[];
 }
 
+export type FalSeedreamV55TextToImageImage = FalSeedreamV55EditImage;
+export type FalSeedreamV55TextToImageResponse = FalSeedreamV55EditResponse;
+
 // Bytedance Seed Speech TTS v2
 export type FalSeedSpeechTtsV2Voice =
   | "vivi_mixed_en_zh_ja_es_id"
@@ -2935,8 +2943,16 @@ type FalSeedreamV55EditFn = ((
   schema: ApicitySchema<FalSeedreamV55EditRequest>;
 };
 
+type FalSeedreamV55TextToImageFn = ((
+  params: FalSeedreamV55TextToImageRequest,
+  signal?: AbortSignal
+) => Promise<FalSeedreamV55TextToImageResponse>) & {
+  schema: ApicitySchema<FalSeedreamV55TextToImageRequest>;
+};
+
 export interface FalRunBytedanceSeedreamV5p5Namespace {
   edit: FalSeedreamV55EditFn;
+  textToImage: FalSeedreamV55TextToImageFn;
 }
 
 export interface FalRunBytedanceSeedreamNamespace {

@@ -32,11 +32,10 @@ function estimate(payload: Record<string, unknown>) {
 }
 
 describe("Seedream 5.5 edit contract", () => {
-  it("adds edit on a new seedream.v5p5 object", () => {
+  it("exposes the edit leaf on seedream.v5p5", () => {
     const provider = createFal({ apiKey: "test-key" });
     const leaf = provider.run.bytedance.seedream.v5p5.edit;
     expect(provider.run.bytedance.seedream.v5).toHaveProperty("pro");
-    expect(provider.run.bytedance.seedream.v5p5).toEqual({ edit: leaf });
     expect(leaf).toBe(provider.post.run.bytedance.seedream.v5p5.edit);
     expect(leaf.schema).toBe(schema);
     expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);

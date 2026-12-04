@@ -2389,6 +2389,37 @@ function seedreamV55Outputs(p: Record<string, unknown>): number | undefined {
   return count;
 }
 
+// Text-to-image uses different pixel thresholds and includes a 4K custom tier.
+function seedreamV55TextToImageTier(
+  p: Record<string, unknown>
+): string | undefined {
+  const size = p.image_size;
+  if (size === undefined || size === "auto_2K") return "2K";
+  if (size === "auto_1K" || size === "auto_1.5K" || size === "square_hd")
+    return "1K";
+  const custom = asObject(size);
+  if (!custom) return undefined;
+  const width = custom.width === undefined ? 512 : asNumber(custom.width);
+  const height = custom.height === undefined ? 512 : asNumber(custom.height);
+  if (
+    width === undefined ||
+    height === undefined ||
+    !Number.isInteger(width) ||
+    !Number.isInteger(height) ||
+    width < 1 ||
+    height < 1 ||
+    width > 14142 ||
+    height > 14142 ||
+    width > height * 16 ||
+    height > width * 16
+  )
+    return undefined;
+  const area = width * height;
+  if (area < SEEDREAM_V55_MIN_AREA || area > 8_294_400) return undefined;
+  if (area <= 2_601_123) return "1K";
+  return area <= 4_624_220 ? "2K" : "4K";
+}
+
 const seedreamV55Edit = (): ModelPricing => ({
   kind: "perUnit",
   unit: "images",
@@ -3729,6 +3760,21 @@ export const fal: Record<string, ModelPricing> = {
   "tripo3d/p2/text-to-3d": tripoP2("tripo3d/p2/text-to-3d", "2026-10-05"),
 
   "bytedance/seedream/v5.5/edit": seedreamV55Edit(),
+
+  "bytedance/seedream/v5.5/text-to-image": {
+    kind: "perUnit",
+    unit: "images",
+    units: seedreamV55Outputs,
+    warn: (p) =>
+      seedreamV55Outputs(p) === undefined
+        ? ["Seedream 5.5 requires num_images to be an integer from 1 to 6"]
+        : [],
+    select: [
+      { name: "image_size", required: true, pick: seedreamV55TextToImageTier },
+    ],
+    rates: { "1K": 0.03, "2K": 0.0525, "4K": 0.1185 },
+    source: source("bytedance/seedream/v5.5/text-to-image", "2026-12-04"),
+  },
 
   "bytedance/seedream/v5/flash/text-to-image": perImage(
     "bytedance/seedream/v5/flash/text-to-image",

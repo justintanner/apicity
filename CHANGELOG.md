@@ -57,6 +57,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add fal Seedream 5.5 text-to-image with per-output estimates of $0.03 at 1K or 1.5K, $0.0525 at 2K, and $0.1185 at 4K. (ac-b8cj9h)
+
 - Add fal MAI-Image-2.7 Flash text-to-image with 1K and 2K output and token-based billing. (ac-5uiy0s)
 
 - Add fal Kling 4.0 long-image generation for webpages and ecommerce product pages, with 1K and 2K pricing and per-reference estimates. (ac-nxwdrk)

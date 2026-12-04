@@ -419,6 +419,17 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
       "One image costs $0.01024 per 1,024 output tokens plus $1.75 per million input tokens, with a 4-megapixel image and 20,000-character prompt limit",
   },
 
+  {
+    match: {
+      provider: "fal",
+      method: "POST",
+      dotPath: "bytedance.seedream.v5p5.textToImage",
+    },
+    tier: "expensive",
+    rationale:
+      "Generation costs $0.03 to $0.1185 per output image, up to $0.711 for six 4K images",
+  },
+
   // ── prohibitive: media generation (dollars per call, request-dependent) ─
   {
     match: {

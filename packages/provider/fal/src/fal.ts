@@ -488,6 +488,8 @@ import {
   FalSeedreamV5ProEditResponse,
   FalSeedreamV55EditRequest,
   FalSeedreamV55EditResponse,
+  FalSeedreamV55TextToImageRequest,
+  FalSeedreamV55TextToImageResponse,
   FalSeedSpeechTtsV2Request,
   FalSeedSpeechTtsV2Response,
   FalMinimaxMusic3Request,
@@ -820,6 +822,7 @@ import {
   FalSeedreamV5ProTextToImageRequestSchema,
   FalSeedreamV5ProEditRequestSchema,
   FalSeedreamV55EditRequestSchema,
+  FalSeedreamV55TextToImageRequestSchema,
   FalSeedSpeechTtsV2RequestSchema,
   FalMinimaxMusic3RequestSchema,
   FalElevenlabsSpeechToTextScribeV2RequestSchema,
@@ -2585,6 +2588,19 @@ export function createFal(opts: FalOptions): FalProvider {
   >("POST", "/bytedance/seedream/v5.5/edit", FalSeedreamV55EditRequestSchema, {
     base: runBaseURL,
   });
+  // POST https://fal.run/bytedance/seedream/v5.5/text-to-image
+  // Docs: https://fal.ai/models/bytedance/seedream/v5.5/text-to-image/api
+  const seedreamV55TextToImage = jsonBody<
+    FalSeedreamV55TextToImageRequest,
+    FalSeedreamV55TextToImageResponse
+  >(
+    "POST",
+    "/bytedance/seedream/v5.5/text-to-image",
+    FalSeedreamV55TextToImageRequestSchema,
+    {
+      base: runBaseURL,
+    }
+  );
 
   // sig-ok: stylistic dotPath divergence from URL
   // POST https://fal.run/fal-ai/bytedance/seed-speech/tts/v2
@@ -5712,6 +5728,9 @@ export function createFal(opts: FalOptions): FalProvider {
           // POST https://fal.run/bytedance/seedream/v5.5/edit
           // Docs: https://fal.ai/models/bytedance/seedream/v5.5/edit/api
           edit: seedreamV55Edit,
+          // POST https://fal.run/bytedance/seedream/v5.5/text-to-image
+          // Docs: https://fal.ai/models/bytedance/seedream/v5.5/text-to-image/api
+          textToImage: seedreamV55TextToImage,
         },
       },
     },

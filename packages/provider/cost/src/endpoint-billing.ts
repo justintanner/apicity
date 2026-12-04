@@ -24,6 +24,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "fal",
     {
       kind: "metered",
+      unit: "images",
+      source: {
+        url: "https://fal.ai/models/bytedance/seedream/v5.5/text-to-image",
+        asOf: "2026-12-04",
+      },
+    },
+    ["POST bytedance.seedream.v5p5.textToImage"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
       unit: "units",
       reason:
         "Billed on text input and image output tokens, rounded up to $0.0001",

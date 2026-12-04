@@ -1570,6 +1570,47 @@ export const FalSeedreamV55EditRequestSchema = z.object({
     ),
 });
 
+// Docs: https://fal.ai/models/bytedance/seedream/v5.5/text-to-image/api
+const [seedreamV55Presets, seedreamV55Dimensions] =
+  FalSeedreamV55ImageSizeSchema.options;
+const seedreamV55TextToImageSize = z.union([
+  seedreamV55Presets,
+  z
+    .object({
+      width: seedreamV55Dimensions.shape.width.default(512),
+      height: seedreamV55Dimensions.shape.height.default(512),
+    })
+    .refine(({ width, height }) => {
+      const area = width * height;
+      return (
+        area >= 921600 &&
+        area <= 8294400 &&
+        width <= 16 * height &&
+        height <= 16 * width
+      );
+    }, "Custom sizes require 921600 to 8294400 pixels and an aspect ratio between 1/16 and 16."),
+]);
+
+export const FalSeedreamV55TextToImageRequestSchema =
+  FalSeedreamV55EditRequestSchema.omit({ image_urls: true })
+    .extend({
+      prompt: z
+        .string()
+        .describe("The text prompt used to generate the image."),
+      image_size: seedreamV55TextToImageSize
+        .default("auto_2K")
+        .describe(
+          "The size of the generated image. Total pixels must be between 921600 and 8294400, with aspect ratio between 1/16 and 16."
+        ),
+    })
+    .refine(
+      (p) => p.background !== "transparent" || p.output_format === "png",
+      {
+        path: ["output_format"],
+        message: "Transparent backgrounds require PNG output.",
+      }
+    );
+
 // ---------------------------------------------------------------------------
 // Bytedance Seed Speech TTS v2
 // ---------------------------------------------------------------------------
@@ -3663,6 +3704,17 @@ export type FalSeedreamV55EditRequest = z.input<
 export type FalSeedreamV55EditRequestInput = FalSeedreamV55EditRequest;
 export type FalSeedreamV55EditParsedRequest = z.output<
   typeof FalSeedreamV55EditRequestSchema
+>;
+export type FalSeedreamV55TextToImageParams = z.infer<
+  typeof FalSeedreamV55TextToImageRequestSchema
+>;
+export type FalSeedreamV55TextToImageRequest = z.input<
+  typeof FalSeedreamV55TextToImageRequestSchema
+>;
+export type FalSeedreamV55TextToImageRequestInput =
+  FalSeedreamV55TextToImageRequest;
+export type FalSeedreamV55TextToImageParsedRequest = z.output<
+  typeof FalSeedreamV55TextToImageRequestSchema
 >;
 export type FalSeedSpeechTtsV2Params = z.infer<
   typeof FalSeedSpeechTtsV2RequestSchema
@@ -20404,6 +20456,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
     FalSeedreamV5ProTextToImageRequestSchema,
   "bytedance/seedream/v5/pro/edit": FalSeedreamV5ProEditRequestSchema,
   "bytedance/seedream/v5.5/edit": FalSeedreamV55EditRequestSchema,
+  "bytedance/seedream/v5.5/text-to-image":
+    FalSeedreamV55TextToImageRequestSchema,
   "fal-ai/bytedance/seed-speech/tts/v2": FalSeedSpeechTtsV2RequestSchema,
   "minimax/music-3": FalMinimaxMusic3RequestSchema,
   "fal-ai/elevenlabs/speech-to-text/scribe-v2":

@@ -1117,6 +1117,16 @@
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST bytedance.seedream.v5p5.layerize": {
+    "source": "fal/seedream-v55-layerize",
+    "payload": {
+      "image_url": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+      "image_size": "auto_1K",
+      "max_images": 2
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST bytedance.seedream.v5p5.textToImage": {
     "source": "fal/seedream-v55-text-to-image",
     "payload": {

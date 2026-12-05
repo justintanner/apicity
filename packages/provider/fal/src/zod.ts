@@ -1570,6 +1570,46 @@ export const FalSeedreamV55EditRequestSchema = z.object({
     ),
 });
 
+// Docs: https://fal.ai/models/bytedance/seedream/v5.5/layerize/api
+export const FalSeedreamV55LayerizeRequestSchema = z.object({
+  image_url: z
+    .string()
+    .describe(
+      "Source image URL. The source must have 512×512 to 6000×6000 total pixels, an aspect ratio between 1/16 and 16, and be at most 30 MB."
+    ),
+  prompt: z
+    .string()
+    .default("")
+    .describe("Elements to separate. An empty prompt lets the model choose."),
+  image_size: z
+    .enum(["auto", "auto_1K", "auto_1.5K", "auto_2K"])
+    .default("auto")
+    .describe(
+      "Resolution of the base image and its layers. Auto adapts to the source."
+    ),
+  max_images: z
+    .number()
+    .int()
+    .min(2)
+    .max(100)
+    .default(30)
+    .describe(
+      "Maximum output count including the base image. Above 30, output is always returned as URLs."
+    ),
+  output_format: z
+    .enum(["jpeg", "png"])
+    .default("png")
+    .describe("Format of the base image. Separated layers use PNG."),
+  enable_text_recognition: z
+    .boolean()
+    .default(false)
+    .describe("Return formatted OCR for text layers."),
+  sync_mode: FalSeedreamV55EditRequestSchema.shape.sync_mode,
+  watermark: FalSeedreamV55EditRequestSchema.shape.watermark,
+  enable_safety_checker:
+    FalSeedreamV55EditRequestSchema.shape.enable_safety_checker,
+});
+
 // Docs: https://fal.ai/models/bytedance/seedream/v5.5/text-to-image/api
 const [seedreamV55Presets, seedreamV55Dimensions] =
   FalSeedreamV55ImageSizeSchema.options;
@@ -3704,6 +3744,16 @@ export type FalSeedreamV55EditRequest = z.input<
 export type FalSeedreamV55EditRequestInput = FalSeedreamV55EditRequest;
 export type FalSeedreamV55EditParsedRequest = z.output<
   typeof FalSeedreamV55EditRequestSchema
+>;
+export type FalSeedreamV55LayerizeParams = z.infer<
+  typeof FalSeedreamV55LayerizeRequestSchema
+>;
+export type FalSeedreamV55LayerizeRequest = z.input<
+  typeof FalSeedreamV55LayerizeRequestSchema
+>;
+export type FalSeedreamV55LayerizeRequestInput = FalSeedreamV55LayerizeRequest;
+export type FalSeedreamV55LayerizeParsedRequest = z.output<
+  typeof FalSeedreamV55LayerizeRequestSchema
 >;
 export type FalSeedreamV55TextToImageParams = z.infer<
   typeof FalSeedreamV55TextToImageRequestSchema
@@ -20456,6 +20506,7 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
     FalSeedreamV5ProTextToImageRequestSchema,
   "bytedance/seedream/v5/pro/edit": FalSeedreamV5ProEditRequestSchema,
   "bytedance/seedream/v5.5/edit": FalSeedreamV55EditRequestSchema,
+  "bytedance/seedream/v5.5/layerize": FalSeedreamV55LayerizeRequestSchema,
   "bytedance/seedream/v5.5/text-to-image":
     FalSeedreamV55TextToImageRequestSchema,
   "fal-ai/bytedance/seed-speech/tts/v2": FalSeedSpeechTtsV2RequestSchema,

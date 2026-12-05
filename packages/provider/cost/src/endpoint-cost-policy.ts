@@ -435,6 +435,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     match: {
       provider: "fal",
       method: "POST",
+      dotPath: "bytedance.seedream.v5p5.layerize",
+    },
+    tier: "prohibitive",
+    rationale:
+      "Layer decomposition bills $0.012 for the input image plus $0.03 to $0.0405 per returned image, up to $4.062 for 100 2K outputs",
+  },
+  {
+    match: {
+      provider: "fal",
+      method: "POST",
       dotPath: "kling.v4.imageToImage",
     },
     tier: "prohibitive",

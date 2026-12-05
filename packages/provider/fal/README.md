@@ -114,7 +114,7 @@ console.log(result.video.file_size);
 
 ## API Reference
 
-316 endpoints across 55 groups. Each method mirrors an upstream URL path.
+317 endpoints across 55 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -1593,6 +1593,23 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await fal.run.bytedance.seedream.v5p5.edit({ /* ... */ });
+```
+
+Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>fal.bytedance.seedream.v5p5.layerize</code></b></summary>
+
+<code>POST https://fal.run/bytedance/seedream/v5.5/layerize</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://fal.ai/models/bytedance/seedream/v5.5/layerize/api)
+
+```typescript
+const res = await fal.run.bytedance.seedream.v5p5.layerize({ /* ... */ });
 ```
 
 Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)

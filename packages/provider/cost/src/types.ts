@@ -118,8 +118,9 @@ export interface CostHints {
   model?: string;
   // Billable output images for requests whose result count cannot be known
   // from the input, such as KIE Seedream 5 Flash layer decomposition. KIE
-  // Seedream 5.5 layer decomposition reads it within its max_images cap and,
-  // without it, quotes the cap as an upper bound with a warning.
+  // Seedream 5.5 layer decomposition and fal `bytedance/seedream/v5.5/layerize`
+  // read it within their `max_images` cap (base image included) and, without
+  // it, quote the cap as an upper bound with a warning.
   // Cost-only: never merged into the generation request.
   outputImages?: number;
   // The source image's width and height in pixels, for kie
@@ -129,6 +130,11 @@ export interface CostHints {
   // them the estimate quotes the top (8K) tier, an upper bound, and warns. A
   // lone value, a value that is not a positive integer, or a size KIE rejects
   // (over 67,108,864 output pixels or 16,384 px per side) fails closed.
+  // fal `bytedance/seedream/v5.5/layerize` reads both as the source image's
+  // pixels only when `image_size` is omitted or `"auto"`: a product up to
+  // 2,610,000 selects $0.03 per returned image and a larger product selects
+  // $0.0405. Without both, it quotes $0.0405 as an upper bound and warns; a
+  // lone value or a value that is not a positive integer fails closed.
   // MachGen `Gemini-Omni-1.2-Flash` extend prefers both, as positive
   // numbers: the source frame's short side snaps up to 360, 720, 1080 or
   // 2160, and they win over `inputResolution`. A short side above 2160

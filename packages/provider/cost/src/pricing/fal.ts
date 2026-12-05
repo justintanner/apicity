@@ -2465,6 +2465,129 @@ const seedreamV55Edit = (): ModelPricing => ({
   source: source(SEEDREAM_V55_EDIT, SEEDREAM_V55_AS_OF),
 });
 
+// Seedream 5.5 Layerize, card re-read 2026-12-05 (re-verified 2026-12-09).
+// Each returned image (base image plus every separated layer) costs $0.03 at
+// 1K/1.5K or $0.0405 at 2K, plus $0.012 once per request for the input image.
+// Under default `auto`, base image area up to 2,610,000 pixels bills $0.03 and
+// above bills $0.0405; ByteDance's auto rule keeps the source image's size on
+// the same side of the split, so `inputWidth`/`inputHeight` select the rate up
+// front. Constants are written literally here so edit-card edits cannot move
+// this entry.
+const SEEDREAM_V55_LAYERIZE = "bytedance/seedream/v5.5/layerize";
+
+function isPositiveSafeInteger(value: unknown): value is number {
+  return typeof value === "number" && Number.isSafeInteger(value) && value > 0;
+}
+
+function seedreamV55LayerizeCap(
+  p: Record<string, unknown>
+): number | undefined {
+  const declared = p.max_images;
+  if (declared === undefined) return 30;
+  return typeof declared === "number" &&
+    Number.isInteger(declared) &&
+    declared >= 2 &&
+    declared <= 100
+    ? declared
+    : undefined;
+}
+
+function seedreamV55LayerizeImages(
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined {
+  const limit = seedreamV55LayerizeCap(p);
+  if (limit === undefined) return undefined;
+  const count = hints?.outputImages;
+  if (count === undefined) return limit;
+  return isPositiveSafeInteger(count) && count <= limit ? count : undefined;
+}
+
+type SeedreamV55LayerizeTier =
+  | { kind: "exact"; tier: "1K" | "2K" }
+  | { kind: "bound" }
+  | { kind: "invalid"; reason: string };
+
+function seedreamV55LayerizeTier(
+  p: Record<string, unknown>,
+  hints?: CostHints
+): SeedreamV55LayerizeTier {
+  const size = p.image_size ?? "auto";
+  if (size === "auto_1K" || size === "auto_1.5K") {
+    return { kind: "exact", tier: "1K" };
+  }
+  if (size === "auto_2K") return { kind: "exact", tier: "2K" };
+  if (size !== "auto") {
+    return {
+      kind: "invalid",
+      reason: "image_size must be auto, auto_1K, auto_1.5K or auto_2K",
+    };
+  }
+  const width = hints?.inputWidth;
+  const height = hints?.inputHeight;
+  if (width === undefined && height === undefined) return { kind: "bound" };
+  if (!isPositiveSafeInteger(width) || !isPositiveSafeInteger(height)) {
+    return {
+      kind: "invalid",
+      reason:
+        "costHints.inputWidth and costHints.inputHeight must both be positive integers",
+    };
+  }
+  return { kind: "exact", tier: width * height <= 2_610_000 ? "1K" : "2K" };
+}
+
+const seedreamV55Layerize = (): ModelPricing => ({
+  kind: "perUnit",
+  unit: "images",
+  units: (p, hints) =>
+    seedreamV55LayerizeTier(p, hints).kind === "invalid"
+      ? undefined
+      : seedreamV55LayerizeImages(p, hints),
+  select: [
+    {
+      name: "image_size",
+      required: true,
+      pick: (p, hints) => {
+        const tier = seedreamV55LayerizeTier(p, hints);
+        if (tier.kind === "bound") return "2K";
+        return tier.kind === "exact" ? tier.tier : undefined;
+      },
+    },
+  ],
+  rates: { "1K": 0.03, "2K": 0.0405 },
+  extra: (p) => (typeof p.image_url === "string" ? 0.012 : undefined),
+  warn: (p, hints) => {
+    const messages: string[] = [];
+    const limit = seedreamV55LayerizeCap(p);
+    if (
+      limit === undefined ||
+      seedreamV55LayerizeImages(p, hints) === undefined
+    ) {
+      messages.push(
+        `fal '${SEEDREAM_V55_LAYERIZE}': max_images must be an integer from 2 to 100, and costHints.outputImages a positive integer no greater than it`
+      );
+    } else if (hints?.outputImages === undefined) {
+      messages.push(
+        `fal '${SEEDREAM_V55_LAYERIZE}': bills each returned image, the base image included; without costHints.outputImages this estimate assumes max_images (${limit}), an upper bound`
+      );
+    }
+    const tier = seedreamV55LayerizeTier(p, hints);
+    if (tier.kind === "invalid") {
+      messages.push(`fal '${SEEDREAM_V55_LAYERIZE}': ${tier.reason}`);
+    }
+    if (tier.kind === "bound") {
+      messages.push(
+        `fal '${SEEDREAM_V55_LAYERIZE}': image_size auto (the default) bills every image by the base image's area, $0.03 up to 2,610,000 pixels and $0.0405 above, and the base keeps the source image's size; without costHints.inputWidth and costHints.inputHeight (the source image's pixels) this estimate uses $0.0405, an upper bound`
+      );
+    }
+    if (typeof p.image_url !== "string") {
+      messages.push(`fal '${SEEDREAM_V55_LAYERIZE}': image_url is required`);
+    }
+    return messages;
+  },
+  source: source(SEEDREAM_V55_LAYERIZE, "2026-12-05"),
+});
+
 const SEEDANCE_2P5_RATES = {
   "480p": 0.0214 / 1000,
   "720p": 0.0214 / 1000,
@@ -3758,6 +3881,8 @@ export const fal: Record<string, ModelPricing> = {
   "tripo3d/p2/text-to-3d": tripoP2("tripo3d/p2/text-to-3d", "2026-10-05"),
 
   "bytedance/seedream/v5.5/edit": seedreamV55Edit(),
+
+  "bytedance/seedream/v5.5/layerize": seedreamV55Layerize(),
 
   "bytedance/seedream/v5.5/text-to-image": {
     kind: "perUnit",

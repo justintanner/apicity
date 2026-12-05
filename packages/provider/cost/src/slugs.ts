@@ -938,6 +938,7 @@ export const MODEL_SLUGS = {
     "tripo3d/p2/image-to-3d": "tripo3dp2",
     "tripo3d/p2/text-to-3d": "tripo3dp2",
     "bytedance/seedream/v5.5/edit": "sd5p5",
+    "bytedance/seedream/v5.5/layerize": "sd5p5",
     "bytedance/seedream/v5.5/text-to-image": "sd5p5",
     "bytedance/seedream/v5/flash/text-to-image": "bytedancesee",
     "bytedance/seedream/v5/flash/edit": "bytedancesee",
@@ -2095,6 +2096,7 @@ export const MODEL_DISPLAY = {
     "tripo3d/p2/image-to-3d": "Tripo3d P2 Image To 3d",
     "tripo3d/p2/text-to-3d": "Tripo3d P2 Text To 3d",
     "bytedance/seedream/v5.5/edit": "Seedream 5.5 Edit",
+    "bytedance/seedream/v5.5/layerize": "Seedream 5.5 Layerize",
     "bytedance/seedream/v5.5/text-to-image": "Seedream 5.5",
     "bytedance/seedream/v5/flash/text-to-image":
       "Bytedance Seedream V5 Flash Text To Image",

@@ -26,6 +26,7 @@ import {
   WaveSpeedBytedanceSeedance2p5VideoEditRequestSchema,
   WaveSpeedBytedanceSeedreamV5p5RequestSchema,
   WaveSpeedBytedanceSeedreamV5p5EditRequestSchema,
+  WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p2FlashReferenceToVideoRequestSchema,
@@ -3210,6 +3211,37 @@ describe("wavespeed bytedance/seedream-v5.5", () => {
         schema.safeParse({ prompt: "Draw a lighthouse.", ...change }).success
       ).toBe(false);
     }
+  });
+});
+
+describe("wavespeed bytedance/seedream-v5.5/layer-decomposition", () => {
+  const schema = WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequestSchema;
+  const image = "https://example.com/cat.jpg";
+  it("accepts one image with optional layer instructions and output settings", () => {
+    const model = createWaveSpeed({ apiKey: "test-key" }).api.v3.bytedance
+      .seedreamV5p5;
+    expect(model.layerDecomposition.schema).toBe(schema);
+    expect(schema.parse({ image })).toEqual({ image });
+    for (const resolution of ["1k", "1.5k", "2k"]) {
+      const request = {
+        image,
+        resolution,
+        prompt: "Isolate the cat.",
+        max_images: 100,
+        output_format: "jpeg",
+      };
+      expect(schema.parse(request)).toEqual(request);
+    }
+  });
+  it.each([
+    { image: undefined },
+    { max_images: 1 },
+    { max_images: 101 },
+    { max_images: 2.5 },
+    { resolution: "3k" },
+    { output_format: "webp" },
+  ])("rejects unsupported inputs %o", (change) => {
+    expect(schema.safeParse({ image, ...change }).success).toBe(false);
   });
 });
 

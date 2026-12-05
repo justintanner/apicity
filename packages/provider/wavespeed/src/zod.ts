@@ -2329,6 +2329,39 @@ export const WaveSpeedBytedanceSeedreamV5p5RequestSchema =
     }
   );
 
+// The first output is the base image. Each subsequent output is a transparent PNG layer.
+export const WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequestSchema =
+  z.object({
+    image: z
+      .string()
+      .describe("URL of the PNG or JPEG image to separate into layers."),
+    prompt: z
+      .string()
+      .optional()
+      .describe("Objects or groups to isolate into layers."),
+    resolution: z
+      .enum(["1k", "1.5k", "2k"])
+      .optional()
+      .describe(
+        "Output resolution. WaveSpeed defaults to 1k. The 1k and 1.5k tiers cost the same."
+      ),
+    max_images: z
+      .number()
+      .int()
+      .min(2)
+      .max(100)
+      .optional()
+      .describe(
+        "Maximum number of images including the base, from 2 to 100. WaveSpeed defaults to 30 and bills for this limit even if fewer layers are returned."
+      ),
+    output_format: z
+      .enum(["jpeg", "png"])
+      .optional()
+      .describe(
+        "Format of the base image. Defaults to png. All subsequent layers are transparent PNGs."
+      ),
+  });
+
 // skywork-ai/skyreels-v4/text-to-video, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-18).
 export const WaveSpeedSkyworkAiSkyreelsV4TextToVideoRequestSchema = z.object({

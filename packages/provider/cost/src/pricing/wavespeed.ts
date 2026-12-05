@@ -1576,6 +1576,32 @@ export const wavespeed: Record<string, ModelPricing> = {
       asOf: "2026-12-03",
     },
   },
+  // The provider charges the requested output limit, even when it returns fewer layers.
+  "bytedance/seedream-v5.5/layer-decomposition": {
+    kind: "perUnit",
+    unit: "images",
+    units: (p) => {
+      const count = p.max_images === undefined ? 30 : asNumber(p.max_images);
+      return count !== undefined &&
+        Number.isInteger(count) &&
+        count >= 2 &&
+        count <= 100
+        ? count
+        : undefined;
+    },
+    select: [
+      {
+        name: "resolution",
+        required: true,
+        pick: (p) =>
+          p.resolution === undefined ? "1k" : asString(p.resolution),
+      },
+    ],
+    rates: { "1k": 0.02, "1.5k": 0.02, "2k": 0.035 },
+    extra: (p) =>
+      typeof p.image === "string" && p.image.length > 0 ? 0.008 : undefined,
+    source: source("bytedance/seedream-v5.5/layer-decomposition", "2026-12-05"),
+  },
   // Catalog base_price 0.063 USD on 2026-11-20 (the 2026-11-19 page record's
   // 63000 micros). No formula, only price inputs (images, num_images,
   // resolution). Free quotes (POST /api/v3/model/price) read 2026-11-20, list

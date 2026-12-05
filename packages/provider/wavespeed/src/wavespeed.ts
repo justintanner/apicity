@@ -29,6 +29,7 @@ import type {
   WaveSpeedBytedanceSeedance2p5VideoEditRequest,
   WaveSpeedBytedanceSeedreamV5p5Request,
   WaveSpeedBytedanceSeedreamV5p5EditRequest,
+  WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequest,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequest,
   WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequest,
   WaveSpeedGoogleGeminiOmni1p2FlashReferenceToVideoRequest,
@@ -117,6 +118,7 @@ import {
   WaveSpeedBytedanceSeedance2p5VideoEditRequestSchema,
   WaveSpeedBytedanceSeedreamV5p5RequestSchema,
   WaveSpeedBytedanceSeedreamV5p5EditRequestSchema,
+  WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p2FlashReferenceToVideoRequestSchema,
@@ -862,6 +864,26 @@ export function createWaveSpeed(
                   );
                 },
                 { schema: WaveSpeedBytedanceSeedreamV5p5EditRequestSchema }
+              ),
+              // sig-ok: version dots become "p" (fal dot rule)
+              // POST https://api.wavespeed.ai/api/v3/bytedance/seedream-v5.5/layer-decomposition
+              // Docs: https://wavespeed.ai/models/bytedance/seedream-v5.5/layer-decomposition
+              layerDecomposition: Object.assign(
+                async (
+                  body: WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequest,
+                  signal?: AbortSignal
+                ) => {
+                  return request<WaveSpeedPredictionResponse>(
+                    "POST",
+                    "/api/v3/bytedance/seedream-v5.5/layer-decomposition",
+                    body,
+                    signal
+                  );
+                },
+                {
+                  schema:
+                    WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequestSchema,
+                }
               ),
             }
           ),

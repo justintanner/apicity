@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.bytedance.seedreamV5p5.layerDecomposition` to separate one image into a base and transparent PNG layers. The output limit ranges from 2 to 100 images and defaults to 30. (ac-9al593)
+
 - Call `api.v3.bytedance.seedreamV5p5()` to generate an image from a prompt at 1K through 3K. Use `.edit()` for image-guided edits. (ac-70sa6h)
 
 - Add `api.v3.microsoft.maiImage2p7Flash.textToImage` for prompt-based generation at 1K or 2K in eleven aspect ratios. (ac-1cxmih)

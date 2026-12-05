@@ -47,6 +47,7 @@ import {
   WaveSpeedMinimaxH3TextToVideoRequestSchema,
   WaveSpeedOpenaiGptImage2p5FlareEditRequestSchema,
   WaveSpeedOpenaiGptImage2p5FlareTextToImageRequestSchema,
+  WaveSpeedOpenaiGptImage2EditRequestSchema,
   WaveSpeedOpenaiGptImage2TextToImageRequestSchema,
   WaveSpeedOpenaiGptImage2p5SunburstEditRequestSchema,
   WaveSpeedOpenaiGptImage2p5SunburstTextToImageRequestSchema,
@@ -3001,6 +3002,43 @@ describe("wavespeed pruna-ai/p-video-2-pro/image-to-video", () => {
   });
 });
 
+describe("wavespeed openai/gpt-image-2/edit", () => {
+  const schema = createWaveSpeed({ apiKey: "ws-key" }).api.v3.openai.gptImage2
+    .edit.schema;
+  const image = "https://example.com/cat.jpg";
+  const request = { prompt: "Give the cat a red scarf.", images: [image] };
+
+  it("accepts 1–16 images and the documented output settings", () => {
+    expect(schema).toBe(WaveSpeedOpenaiGptImage2EditRequestSchema);
+    expect(schema.parse(request)).toEqual(request);
+    expect(
+      schema.safeParse({
+        ...request,
+        images: Array<string>(16).fill(image),
+        aspect_ratio: "9:21",
+        resolution: "4k",
+        quality: "high",
+        output_format: "webp",
+      }).success
+    ).toBe(true);
+  });
+
+  it("rejects missing inputs and requests outside the model's limits", () => {
+    for (const change of [
+      { prompt: undefined },
+      { images: undefined },
+      { images: [] },
+      { images: Array<string>(17).fill(image) },
+      { quality: "max" },
+      { resolution: "8k" },
+      { output_format: "gif" },
+      { aspect_ratio: "7:5" },
+    ]) {
+      expect(schema.safeParse({ ...request, ...change }).success).toBe(false);
+    }
+  });
+});
+
 describe("wavespeed openai/gpt-image-2/text-to-image", () => {
   // The payload
   // tests/integration/wavespeed-openai-gpt-image-2-text-to-image.test.ts
@@ -3016,6 +3054,7 @@ describe("wavespeed openai/gpt-image-2/text-to-image", () => {
 
     expect(Object.keys(wavespeed.api.v3.openai.gptImage2)).toEqual([
       "textToImage",
+      "edit",
     ]);
     expect(wavespeed.api.v3.openai.gptImage2.textToImage.schema).toBe(
       WaveSpeedOpenaiGptImage2TextToImageRequestSchema

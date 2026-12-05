@@ -58,6 +58,7 @@ import type {
   WaveSpeedMinimaxH3ImageToVideoRequest,
   WaveSpeedMinimaxH3ReferenceToVideoRequest,
   WaveSpeedMinimaxH3TextToVideoRequest,
+  WaveSpeedOpenaiGptImage2EditRequest,
   WaveSpeedOpenaiGptImage2TextToImageRequest,
   WaveSpeedOpenaiGptImage2p5FlareEditRequest,
   WaveSpeedOpenaiGptImage2p5FlareTextToImageRequest,
@@ -141,6 +142,7 @@ import {
   WaveSpeedMinimaxH3ImageToVideoRequestSchema,
   WaveSpeedMinimaxH3ReferenceToVideoRequestSchema,
   WaveSpeedMinimaxH3TextToVideoRequestSchema,
+  WaveSpeedOpenaiGptImage2EditRequestSchema,
   WaveSpeedOpenaiGptImage2TextToImageRequestSchema,
   WaveSpeedOpenaiGptImage2p5FlareEditRequestSchema,
   WaveSpeedOpenaiGptImage2p5FlareTextToImageRequestSchema,
@@ -1565,6 +1567,22 @@ export function createWaveSpeed(
                 );
               },
               { schema: WaveSpeedOpenaiGptImage2TextToImageRequestSchema }
+            ),
+            // POST https://api.wavespeed.ai/api/v3/openai/gpt-image-2/edit
+            // Docs: https://wavespeed.ai/models/openai/gpt-image-2/edit
+            edit: Object.assign(
+              async (
+                body: WaveSpeedOpenaiGptImage2EditRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/openai/gpt-image-2/edit",
+                  body,
+                  signal
+                );
+              },
+              { schema: WaveSpeedOpenaiGptImage2EditRequestSchema }
             ),
           },
         },

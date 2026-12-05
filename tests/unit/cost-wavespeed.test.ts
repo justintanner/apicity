@@ -2531,6 +2531,46 @@ describe("wavespeed pruna-ai/p-video-2-pro/image-to-video", () => {
   });
 });
 
+describe("wavespeed openai/gpt-image-2/edit", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/openai-gpt-image-2-edit-2026-12-05.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    quotes: {
+      quality?: string;
+      resolution?: string;
+      images: number;
+      price: number;
+    }[];
+  };
+
+  it.each(evidence.quotes)(
+    "matches the $price USD list quote for $images input(s)",
+    ({ images, quality, resolution, price }) => {
+      const result = estimate(evidence.model, {
+        images: Array<string>(images).fill("https://example.com/cat.jpg"),
+        quality,
+        resolution,
+      });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+    }
+  );
+
+  it.each(
+    [undefined, [], Array<string>(17).fill("https://example.com/cat.jpg")].map(
+      (images) => ({ images })
+    )
+  )("requires a valid source image count for an estimate", ({ images }) => {
+    const result = estimate(evidence.model, { images });
+    expect(result.usd).toBe(0);
+    expect(result.warnings).toHaveLength(1);
+  });
+});
+
 describe("wavespeed openai/gpt-image-2/text-to-image", () => {
   const model = "openai/gpt-image-2/text-to-image";
 

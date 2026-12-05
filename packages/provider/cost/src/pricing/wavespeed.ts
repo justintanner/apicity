@@ -1485,6 +1485,32 @@ export const wavespeed: Record<string, ModelPricing> = {
       asOf: "2026-11-16",
     },
   },
+  // The list rates include one source image. Each further source adds $0.012.
+  "openai/gpt-image-2/edit": {
+    kind: "perUnit",
+    unit: "images",
+    units: () => 1,
+    select: gptImage2p6Select,
+    rates: {
+      "low|1k": 0.02,
+      "low|2k": 0.03,
+      "low|4k": 0.04,
+      "medium|1k": 0.07,
+      "medium|2k": 0.11,
+      "medium|4k": 0.19,
+      "high|1k": 0.23,
+      "high|2k": 0.41,
+      "high|4k": 0.73,
+    },
+    extra: (p) =>
+      Array.isArray(p.images) && p.images.length >= 1 && p.images.length <= 16
+        ? 0.012 * (p.images.length - 1)
+        : undefined,
+    source: {
+      url: "https://wavespeed.ai/models/openai/gpt-image-2/edit",
+      asOf: "2026-12-05",
+    },
+  },
   // base_price 80000 micros, discount_rate 100 on 2026-11-16. No formula on the
   // model page, only its price inputs (quality, resolution), so the rates are
   // the list prices of free quotes read 2026-11-16. The default (medium, 2k) is

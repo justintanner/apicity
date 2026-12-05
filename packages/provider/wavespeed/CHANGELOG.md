@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.openai.gptImage2.edit` for GPT Image 2 edits with 1–16 input images, three quality levels and 1K, 2K or 4K output. (ac-i7g2ag)
+
 - Seedream 5.5 image edits accept `resolution: "3k"` (ac-b053jz).
 
 - GPT Image 2.5 Sunburst and Flare accept `background` on text-to-image and edit requests. Choose `auto`, `transparent`, or `opaque` (the provider default). (ac-hf0zlc)

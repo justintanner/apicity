@@ -6094,6 +6094,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "images",
       source: {
+        url: "https://wavespeed.ai/models/openai/gpt-image-2/edit",
+        asOf: "2026-12-05",
+      },
+    },
+    ["POST api.v3.openai.gptImage2.edit"]
+  ),
+  ...rows(
+    "wavespeed",
+    {
+      kind: "metered",
+      unit: "images",
+      source: {
         url: "https://wavespeed.ai/models/x-ai/grok-imagine-image-v2.0/text-to-image",
         asOf: "2026-11-16",
       },

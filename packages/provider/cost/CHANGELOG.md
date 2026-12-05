@@ -53,6 +53,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed GPT Image 2 edits across all nine quality and resolution combinations. The first input is included and each additional input costs $0.012. (ac-i7g2ag)
+
 - Price fal Seedream 5.5 text-to-image per output at $0.03 through 2,601,123 pixels, $0.0525 through 4,624,220 pixels, and $0.1185 through 8,294,400 pixels. The default 2K output costs $0.0525. (ac-b8cj9h)
 
 - Document fal MAI-Image-2.7 Flash text-to-image pricing at $1.75 per million text input tokens and $10 per million image output tokens, rounded up to $0.0001 per request. (ac-5uiy0s)

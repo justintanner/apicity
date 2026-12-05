@@ -2143,6 +2143,19 @@ export const WaveSpeedOpenaiGptImage2TextToImageRequestSchema = z.object({
     .describe("Format of the output image. WaveSpeed default: `png`."),
 });
 
+export const WaveSpeedOpenaiGptImage2EditRequestSchema =
+  WaveSpeedOpenaiGptImage2TextToImageRequestSchema.extend({
+    images: z
+      .array(z.string())
+      .min(1)
+      .max(16)
+      .describe("URLs of 1–16 input images to edit."),
+    aspect_ratio:
+      WaveSpeedOpenaiGptImage2TextToImageRequestSchema.shape.aspect_ratio.describe(
+        "Aspect ratio of the output. When omitted, it follows the input image."
+      ),
+  });
+
 // x-ai/grok-imagine-image-v2.0/text-to-image, from the request schema on
 // WaveSpeed's model page (read 2026-11-16).
 export const WaveSpeedXAiGrokImagineImageV2p0TextToImageRequestSchema =

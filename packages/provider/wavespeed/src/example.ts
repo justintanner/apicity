@@ -660,6 +660,19 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.openai.gptImage2.edit": {
+    "source": "wavespeed/openai-gpt-image-2-edit",
+    "payload": {
+      "prompt": "Give the cat a small red knitted scarf.",
+      "images": [
+        "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+      ],
+      "quality": "low",
+      "resolution": "1k"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.openai.gptImage2.textToImage": {
     "source": "wavespeed/openai-gpt-image-2-text-to-image",
     "payload": {

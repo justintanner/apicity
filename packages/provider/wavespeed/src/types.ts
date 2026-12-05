@@ -57,6 +57,7 @@ import type {
   WaveSpeedMinimaxH3ImageToVideoRequestSchema,
   WaveSpeedMinimaxH3ReferenceToVideoRequestSchema,
   WaveSpeedMinimaxH3TextToVideoRequestSchema,
+  WaveSpeedOpenaiGptImage2EditRequestSchema,
   WaveSpeedOpenaiGptImage2TextToImageRequestSchema,
   WaveSpeedOpenaiGptImage2p5FlareEditRequestSchema,
   WaveSpeedOpenaiGptImage2p5FlareTextToImageRequestSchema,
@@ -1145,7 +1146,20 @@ export interface WaveSpeedOpenaiGptImage2TextToImageMethod {
   ): Promise<WaveSpeedPredictionResponse>;
   schema: typeof WaveSpeedOpenaiGptImage2TextToImageRequestSchema;
 }
+export type WaveSpeedOpenaiGptImage2EditRequest = z.input<
+  typeof WaveSpeedOpenaiGptImage2EditRequestSchema
+>;
+
+/** A model submit answers at once; poll `api.v3.predictions.result`. */
+export interface WaveSpeedOpenaiGptImage2EditMethod {
+  (
+    request: WaveSpeedOpenaiGptImage2EditRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedOpenaiGptImage2EditRequestSchema;
+}
 export interface WaveSpeedOpenaiGptImage2Namespace {
+  edit: WaveSpeedOpenaiGptImage2EditMethod;
   textToImage: WaveSpeedOpenaiGptImage2TextToImageMethod;
 }
 export interface WaveSpeedOpenaiNamespace {

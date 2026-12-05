@@ -67,6 +67,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- WaveSpeed now supports GPT Image 2 edits with 1–16 input images. List pricing starts at $0.020 for a low-quality 1K edit with one input. (ac-i7g2ag)
+
 - `@apicity/nunchux` documents and tests prompt-only Seedream 5.5 generation on `v2.bytedance.images.generations`. A 1K request produced one PNG and billed $0.020 (ac-zi9jrv).
 
 - Add fal Seedream 5.5 text-to-image with per-output estimates of $0.03 at 1K or 1.5K, $0.0525 at 2K, and $0.1185 at 4K. (ac-b8cj9h)

@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `@apicity/polymarket` now requires `viem` ^2.58.10. This release pins `ws` 8.23.1, so consumers get the fix for GHSA-37g9-w4hg-h9qr when installing the provider. All workspace dependencies now resolve to `ws` 8.23.0 or later without the root override (ac-ws51pc).
+
 - `@apicity/cost` now estimates WaveSpeed Gemini Omni 1.1 Flash text-, image-, and reference-to-video at $0.035 per second for 360p. A three-second clip costs $0.105 (ac-ld1lbt).
 
 - Update the workspace `minimatch` override to 11.0.10 to fix GHSA-3924-r96c-gp9w. (ac-8aplee)

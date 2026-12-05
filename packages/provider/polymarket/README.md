@@ -9,7 +9,7 @@ Polymarket API provider — Gamma, Data, and CLOB market-data/trading endpoints.
 
 Runtime dependencies:
 
-- `viem@^2.52.2` — EIP-712 order signing for the CLOB trading endpoints
+- `viem@^2.58.10` — EIP-712 order signing for the CLOB trading endpoints
 - `zod@^4.6.6` — request schemas attached to every POST endpoint as `.schema`
 
 ## Installation

@@ -2768,6 +2768,56 @@ describe("wavespeed kwaivgi/kling-image-v4.0/image-set", () => {
   });
 });
 
+describe("wavespeed kwaivgi/kling-image-v4.0/long-image", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/kwaivgi-kling-image-v4.0-long-image-2026-12-05.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    quotes: {
+      page_type: string;
+      resolution?: string;
+      length?: string;
+      references?: number;
+      price: number;
+    }[];
+  };
+  const image = "https://example.com/product.png";
+
+  it.each(evidence.quotes)(
+    "matches the $page_type quote of $price USD",
+    ({ page_type, resolution, length, references, price }) => {
+      const result = estimate(evidence.model, {
+        page_type,
+        resolution,
+        length,
+        images:
+          references === undefined
+            ? undefined
+            : Array<string>(references).fill(image),
+      });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+    }
+  );
+
+  it.each([
+    {},
+    { page_type: "blog" },
+    { page_type: "ecommerce" },
+    { page_type: "ecommerce", length: "any", images: [image] },
+    { page_type: "webpage", resolution: "4k" },
+    { page_type: "webpage", images: "image" },
+    { page_type: "webpage", images: Array<string>(4).fill(image) },
+  ])("declines to estimate unsupported pricing inputs %o", (payload) => {
+    const result = estimate(evidence.model, payload);
+    expect(result.usd).toBe(0);
+    expect(result.warnings).toHaveLength(1);
+  });
+});
+
 describe("wavespeed kwaivgi/kling-image-v4.0/edit", () => {
   const model = "kwaivgi/kling-image-v4.0/edit";
   const image = "https://example.com/cat.jpg";

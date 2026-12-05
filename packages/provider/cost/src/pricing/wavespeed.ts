@@ -1622,6 +1622,56 @@ export const wavespeed: Record<string, ModelPricing> = {
       asOf: "2026-12-05",
     },
   },
+  // One vertical page, plus $0.003 per reference. Only ecommerce bills by length.
+  "kwaivgi/kling-image-v4.0/long-image": {
+    kind: "perUnit",
+    unit: "images",
+    units: () => 1,
+    select: [
+      {
+        name: "page_type",
+        required: true,
+        pick: (p) => asString(p.page_type),
+      },
+      {
+        name: "length",
+        required: true,
+        pick: (p) =>
+          p.page_type === "webpage"
+            ? "any"
+            : p.length === undefined
+              ? "medium"
+              : asString(p.length),
+      },
+      {
+        name: "resolution",
+        required: true,
+        pick: (p) =>
+          p.resolution === undefined ? "1k" : asString(p.resolution),
+      },
+    ],
+    rates: {
+      "ecommerce|short|1k": 0.235,
+      "ecommerce|short|2k": 0.282,
+      "ecommerce|medium|1k": 0.47,
+      "ecommerce|medium|2k": 0.549,
+      "ecommerce|long|1k": 0.784,
+      "ecommerce|long|2k": 0.862,
+      "webpage|any|1k": 0.549,
+      "webpage|any|2k": 0.596,
+    },
+    extra: (p) => {
+      const images = p.images === undefined ? [] : p.images;
+      if (
+        !Array.isArray(images) ||
+        images.length > 3 ||
+        (p.page_type === "ecommerce" && images.length === 0)
+      )
+        return undefined;
+      return 0.003 * images.length;
+    },
+    source: source("kwaivgi/kling-image-v4.0/long-image", "2026-12-05"),
+  },
   // Catalog base_price 0.063 USD on 2026-11-20. No formula. Free quotes
   // (POST /api/v3/model/price) read 2026-11-20, list price, discount_rate
   // 100: 0.063 / 0.094 / 0.157 USD per image at 2k / 4k / 8k. Two images at

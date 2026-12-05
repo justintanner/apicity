@@ -1,0 +1,174 @@
+{
+  "asOf": "2026-12-05",
+  "model": "kwaivgi/kling-image-v4.0/long-image",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/kwaivgi/kling-image-v4.0/long-image",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "images": {
+        "description": "Product photos (1-3, required for an ecommerce page), or optional references (up to 3) for a webpage design.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 3,
+        "type": "array",
+        "x-accept": "image/*",
+        "x-ui-component": "uploaders"
+      },
+      "length": {
+        "default": "medium",
+        "description": "Length of an ecommerce page: short (about 2-5 sections), medium (about 6-10) or long (about 11-18). Not used for a webpage.",
+        "enum": ["short", "medium", "long"],
+        "type": "string"
+      },
+      "output_format": {
+        "default": "png",
+        "description": "Output image format.",
+        "enum": ["png", "jpeg", "webp"],
+        "type": "string"
+      },
+      "page_type": {
+        "default": "ecommerce",
+        "description": "ecommerce: a product detail page built from your product photos. webpage: a website visual design.",
+        "enum": ["ecommerce", "webpage"],
+        "type": "string"
+      },
+      "prompt": {
+        "description": "Describe the page: the product and its selling points for an ecommerce page, or the site and its content for a webpage design. Refer to the input images as <<<image_1>>>, <<<image_2>>>, etc. in array order.",
+        "type": "string",
+        "x-ui-component": "textarea"
+      },
+      "resolution": {
+        "default": "1k",
+        "description": "Output resolution (page width tier).",
+        "enum": ["1k", "2k"],
+        "type": "string"
+      }
+    },
+    "required": ["prompt", "page_type"],
+    "type": "object",
+    "x-order-properties": [
+      "prompt",
+      "page_type",
+      "images",
+      "length",
+      "resolution",
+      "output_format"
+    ]
+  },
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 100,
+  "quotes": [
+    {
+      "page_type": "ecommerce",
+      "references": 1,
+      "price": 0.473,
+      "discounted_price": 0.473
+    },
+    {
+      "page_type": "ecommerce",
+      "length": "short",
+      "resolution": "1k",
+      "references": 1,
+      "price": 0.238,
+      "discounted_price": 0.238
+    },
+    {
+      "page_type": "ecommerce",
+      "length": "medium",
+      "resolution": "1k",
+      "references": 1,
+      "price": 0.473,
+      "discounted_price": 0.473
+    },
+    {
+      "page_type": "ecommerce",
+      "length": "long",
+      "resolution": "1k",
+      "references": 1,
+      "price": 0.787,
+      "discounted_price": 0.787
+    },
+    {
+      "page_type": "ecommerce",
+      "length": "long",
+      "resolution": "1k",
+      "references": 3,
+      "price": 0.793,
+      "discounted_price": 0.793
+    },
+    {
+      "page_type": "webpage",
+      "resolution": "1k",
+      "price": 0.549,
+      "discounted_price": 0.549
+    },
+    {
+      "page_type": "webpage",
+      "resolution": "1k",
+      "length": "long",
+      "references": 3,
+      "price": 0.558,
+      "discounted_price": 0.558
+    },
+    {
+      "page_type": "ecommerce",
+      "length": "short",
+      "resolution": "2k",
+      "references": 1,
+      "price": 0.285,
+      "discounted_price": 0.285
+    },
+    {
+      "page_type": "ecommerce",
+      "length": "medium",
+      "resolution": "2k",
+      "references": 1,
+      "price": 0.552,
+      "discounted_price": 0.552
+    },
+    {
+      "page_type": "ecommerce",
+      "length": "long",
+      "resolution": "2k",
+      "references": 1,
+      "price": 0.865,
+      "discounted_price": 0.865
+    },
+    {
+      "page_type": "ecommerce",
+      "length": "long",
+      "resolution": "2k",
+      "references": 3,
+      "price": 0.871,
+      "discounted_price": 0.871
+    },
+    {
+      "page_type": "webpage",
+      "resolution": "2k",
+      "price": 0.596,
+      "discounted_price": 0.596
+    },
+    {
+      "page_type": "webpage",
+      "resolution": "2k",
+      "length": "long",
+      "references": 3,
+      "price": 0.605,
+      "discounted_price": 0.605
+    },
+    {
+      "page_type": "ecommerce",
+      "length": "short",
+      "references": 1,
+      "price": 0.238,
+      "discounted_price": 0.238
+    },
+    {
+      "page_type": "webpage",
+      "price": 0.549,
+      "discounted_price": 0.549
+    }
+  ]
+}

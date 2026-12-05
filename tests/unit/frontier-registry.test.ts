@@ -875,6 +875,15 @@ function liveRegistry() {
         num_images: 2,
         ...(type === "i2i" ? { images: ["https://example.com/cat.jpg"] } : {}),
       }).success) ||
+    (entry.provider === "wavespeed" &&
+      entry.dotPath === "api.v3.kwaivgi.klingImageV4p0.longImage" &&
+      (type === "t2i" || type === "i2i") &&
+      wavespeed.api.v3.kwaivgi.klingImageV4p0.longImage.schema.safeParse({
+        prompt: "Design a vertical page for a cat print.",
+        ...(type === "i2i"
+          ? { page_type: "ecommerce", images: ["https://example.com/cat.jpg"] }
+          : { page_type: "webpage" }),
+      }).success) ||
     (entry.provider === "nunchux" &&
       entry.dotPath === "v2.klingai.imageGeneration.klingImage4p0" &&
       (type === "t2i" || type === "i2i") &&

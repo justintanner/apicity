@@ -491,6 +491,19 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.kwaivgi.klingImageV4p0.longImage": {
+    "source": "wavespeed/kwaivgi-kling-image-v4-0-long-image",
+    "payload": {
+      "prompt": "Design a short product page for a framed print of the cat in <<<image_1>>>.",
+      "page_type": "ecommerce",
+      "length": "short",
+      "images": [
+        "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+      ]
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST api.v3.kwaivgi.klingImageV4p0.textToImage": {
     "source": "wavespeed/kwaivgi-kling-image-v4-0-text-to-image",
     "payload": {

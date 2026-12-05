@@ -1586,6 +1586,49 @@ export const WaveSpeedKwaivgiKlingImageV4p0ImageSetRequestSchema =
       ),
   });
 
+// A long image is one vertical page. Ecommerce needs product photos, while
+// a webpage can be generated from the prompt alone.
+export const WaveSpeedKwaivgiKlingImageV4p0LongImageRequestSchema = z
+  .object({
+    prompt: z
+      .string()
+      .describe(
+        "Describe the page content, style and layout. Refer to inputs as <<<image_1>>>, <<<image_2>>> and so on."
+      ),
+    page_type: z
+      .enum(["ecommerce", "webpage"])
+      .describe(
+        "Select a product detail page or a website design. WaveSpeed lists ecommerce as the default and requires this field."
+      ),
+    images: z
+      .array(z.string())
+      .max(3)
+      .optional()
+      .describe(
+        "Provide 1–3 product photos for ecommerce or up to 3 optional webpage references. Maximum 30 MB per image."
+      ),
+    length: z
+      .enum(["short", "medium", "long"])
+      .optional()
+      .describe(
+        "Ecommerce layout length in sections: short (about 2–5), medium (6–10) or long (11–18). Defaults to medium. Webpage designs ignore length."
+      ),
+    resolution: z
+      .enum(["1k", "2k"])
+      .optional()
+      .describe("Page width tier. WaveSpeed defaults to 1k."),
+    output_format:
+      WaveSpeedKwaivgiKlingImageV4p0EditRequestSchema.shape.output_format,
+  })
+  .refine(
+    ({ page_type, images }) =>
+      page_type !== "ecommerce" || (images?.length ?? 0) > 0,
+    {
+      path: ["images"],
+      message: "Ecommerce pages require at least one product photo.",
+    }
+  );
+
 // kwaivgi/kling-image-v4.0/text-to-image, from WaveSpeed's model catalog
 // (GET /api/v3/models) and the model page, both read 2026-11-20 and
 // unchanged since the survey. Resolution defaults to 2k, the cheapest

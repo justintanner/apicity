@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.kwaivgi.klingImageV4p0.longImage` for ecommerce pages from 1–3 product photos and webpage designs from a prompt with optional references. (ac-6lry1f)
+
 - Add `api.v3.kwaivgi.klingImageV4p0.imageSet` for coordinated sets of 2–10 images at 2K, 4K or 8K, with optional reference images. (ac-d6xxed)
 
 - Add `api.v3.openai.gptImage2.edit` for GPT Image 2 edits with 1–16 input images, three quality levels and 1K, 2K or 4K output. (ac-i7g2ag)

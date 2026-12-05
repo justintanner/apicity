@@ -6190,6 +6190,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "images",
       source: {
+        url: "https://wavespeed.ai/models/kwaivgi/kling-image-v4.0/long-image",
+        asOf: "2026-12-05",
+      },
+    },
+    ["POST api.v3.kwaivgi.klingImageV4p0.longImage"]
+  ),
+  ...rows(
+    "wavespeed",
+    {
+      kind: "metered",
+      unit: "images",
+      source: {
         url: "https://wavespeed.ai/models/kwaivgi/kling-image-v4.0/text-to-image",
         asOf: "2026-11-20",
       },

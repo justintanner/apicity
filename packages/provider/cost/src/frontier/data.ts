@@ -345,6 +345,12 @@ export const FRONTIER = {
             note: "Generates a coordinated set of 2–10 images with up to 10 optional references.",
           },
           {
+            provider: "wavespeed",
+            dotPath: "api.v3.kwaivgi.klingImageV4p0.longImage",
+            pricingKey: "kwaivgi/kling-image-v4.0/long-image",
+            note: "Creates a tall webpage design from a text brief at 1K or 2K width.",
+          },
+          {
             provider: "nunchux",
             dotPath: "v2.klingai.imageGeneration.klingImage4p0",
             pricingKey: "klingai/image-generation/kling-image-4.0",
@@ -600,6 +606,12 @@ export const FRONTIER = {
             dotPath: "api.v3.kwaivgi.klingImageV4p0.imageSet",
             pricingKey: "kwaivgi/kling-image-v4.0/image-set",
             note: "Generates a coordinated set of 2–10 images with up to 10 optional references.",
+          },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.kwaivgi.klingImageV4p0.longImage",
+            pricingKey: "kwaivgi/kling-image-v4.0/long-image",
+            note: "Creates a tall ecommerce page from 1–3 product photos, or a webpage design with up to 3 references.",
           },
           {
             provider: "nunchux",

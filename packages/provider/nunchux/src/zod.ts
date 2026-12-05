@@ -1268,7 +1268,7 @@ export const NunchuxSeedream55RequestSchema = z
       .union([seedreamImage, z.array(seedreamImage).min(1).max(10)])
       .optional()
       .describe(
-        "Edit one to ten public HTTPS images or base64 image data URIs."
+        "Omit for text-to-image. For an edit, send one to ten public HTTPS URLs or base64 image data URIs."
       ),
     size: z
       .union([z.enum(["1K", "1.5K", "2K"]), seedreamCustomSize])

@@ -1959,11 +1959,13 @@ describe("Nunchux Seedream 5.5 pricing", () => {
       warnings: [],
     });
     for (const size of ["1K", "1.5K", "1280x720", "1612x1612"]) {
+      expect(quote({ size }).usd).toBeCloseTo(0.02, 9);
       expect(
         quote({ size, image: "https://example.com/cat.jpg" }).usd
       ).toBeCloseTo(0.028, 9);
     }
     for (const size of ["2K", "1613x1613", "2048x2048"]) {
+      expect(quote({ size }).usd).toBeCloseTo(0.035, 9);
       expect(
         quote({
           size,

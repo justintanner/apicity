@@ -26,6 +26,7 @@ import type {
   WaveSpeedBytedanceSeedance2p5ReferenceToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p5TextToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p5VideoEditRequestSchema,
+  WaveSpeedBytedanceSeedreamV5p5RequestSchema,
   WaveSpeedBytedanceSeedreamV5p5EditRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequestSchema,
@@ -595,11 +596,23 @@ export interface WaveSpeedBytedanceSeedreamV5p5EditMethod {
 export interface WaveSpeedBytedanceSeedreamV5p5Namespace {
   edit: WaveSpeedBytedanceSeedreamV5p5EditMethod;
 }
+export type WaveSpeedBytedanceSeedreamV5p5Request = z.input<
+  typeof WaveSpeedBytedanceSeedreamV5p5RequestSchema
+>;
+
+/** A model submit answers at once; poll `api.v3.predictions.result`. */
+export interface WaveSpeedBytedanceSeedreamV5p5Method extends WaveSpeedBytedanceSeedreamV5p5Namespace {
+  (
+    request: WaveSpeedBytedanceSeedreamV5p5Request,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedBytedanceSeedreamV5p5RequestSchema;
+}
 export interface WaveSpeedBytedanceNamespace {
   seedance2p5: WaveSpeedBytedanceSeedance2p5Namespace;
   seedance2p5Flash: WaveSpeedBytedanceSeedance2p5FlashNamespace;
   seedance2p0: WaveSpeedBytedanceSeedance2p0Namespace;
-  seedreamV5p5: WaveSpeedBytedanceSeedreamV5p5Namespace;
+  seedreamV5p5: WaveSpeedBytedanceSeedreamV5p5Method;
 }
 
 export type WaveSpeedBlackForestLabsFlux3TextToVideoRequest = z.input<

@@ -24,6 +24,7 @@ import {
   WaveSpeedBytedanceSeedance2p5ReferenceToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p5TextToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p5VideoEditRequestSchema,
+  WaveSpeedBytedanceSeedreamV5p5RequestSchema,
   WaveSpeedBytedanceSeedreamV5p5EditRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequestSchema,
@@ -3160,6 +3161,50 @@ describe("wavespeed x-ai/grok-imagine-image-v2.0/text-to-image", () => {
   });
 });
 
+describe("wavespeed bytedance/seedream-v5.5", () => {
+  const schema = WaveSpeedBytedanceSeedreamV5p5RequestSchema;
+  it("exposes the callable generator and the image edit with their respective schemas", () => {
+    const model = createWaveSpeed({ apiKey: "test-key" }).api.v3.bytedance
+      .seedreamV5p5;
+    expect(typeof model).toBe("function");
+    expect(model.schema).toBe(schema);
+    expect(model.edit.schema).toBe(
+      WaveSpeedBytedanceSeedreamV5p5EditRequestSchema
+    );
+    expect(Object.keys(schema.shape).sort()).toEqual([
+      "aspect_ratio",
+      "background",
+      "output_format",
+      "prompt",
+      "resolution",
+    ]);
+    expect(schema.parse({ prompt: "Draw a lighthouse." })).toEqual({
+      prompt: "Draw a lighthouse.",
+    });
+    for (const resolution of ["1k", "1.5k", "2k", "3k"]) {
+      const request = {
+        prompt: "Draw a lighthouse.",
+        resolution,
+        aspect_ratio: "21:9",
+        background: "transparent",
+        output_format: "jpeg",
+      };
+      expect(schema.parse(request)).toEqual(request);
+    }
+    for (const change of [
+      { prompt: undefined },
+      { resolution: "4k" },
+      { aspect_ratio: "auto" },
+      { background: "white" },
+      { output_format: "webp" },
+    ]) {
+      expect(
+        schema.safeParse({ prompt: "Draw a lighthouse.", ...change }).success
+      ).toBe(false);
+    }
+  });
+});
+
 describe("wavespeed bytedance/seedream-v5.5/edit", () => {
   // The payload tests/integration/wavespeed-bytedance-seedream-v5-5-edit.test.ts
   // recorded.
@@ -3175,6 +3220,7 @@ describe("wavespeed bytedance/seedream-v5.5/edit", () => {
     const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
 
     expect(Object.keys(wavespeed.api.v3.bytedance.seedreamV5p5)).toEqual([
+      "schema",
       "edit",
     ]);
     expect(wavespeed.api.v3.bytedance.seedreamV5p5.edit.schema).toBe(

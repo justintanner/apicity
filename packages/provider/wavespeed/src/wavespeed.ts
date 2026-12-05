@@ -27,6 +27,7 @@ import type {
   WaveSpeedBytedanceSeedance2p5ReferenceToVideoRequest,
   WaveSpeedBytedanceSeedance2p5TextToVideoRequest,
   WaveSpeedBytedanceSeedance2p5VideoEditRequest,
+  WaveSpeedBytedanceSeedreamV5p5Request,
   WaveSpeedBytedanceSeedreamV5p5EditRequest,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequest,
   WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequest,
@@ -114,6 +115,7 @@ import {
   WaveSpeedBytedanceSeedance2p5ReferenceToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p5TextToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p5VideoEditRequestSchema,
+  WaveSpeedBytedanceSeedreamV5p5RequestSchema,
   WaveSpeedBytedanceSeedreamV5p5EditRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequestSchema,
@@ -828,25 +830,41 @@ export function createWaveSpeed(
               }
             ),
           },
-          seedreamV5p5: {
-            // sig-ok: version dots become "p" (fal dot rule)
-            // POST https://api.wavespeed.ai/api/v3/bytedance/seedream-v5.5/edit
-            // Docs: https://wavespeed.ai/models/bytedance/seedream-v5.5/edit
-            edit: Object.assign(
-              async (
-                body: WaveSpeedBytedanceSeedreamV5p5EditRequest,
-                signal?: AbortSignal
-              ) => {
-                return request<WaveSpeedPredictionResponse>(
-                  "POST",
-                  "/api/v3/bytedance/seedream-v5.5/edit",
-                  body,
-                  signal
-                );
-              },
-              { schema: WaveSpeedBytedanceSeedreamV5p5EditRequestSchema }
-            ),
-          },
+          // sig-ok: version dots become "p" (fal dot rule)
+          // POST https://api.wavespeed.ai/api/v3/bytedance/seedream-v5.5
+          // Docs: https://wavespeed.ai/models/bytedance/seedream-v5.5
+          seedreamV5p5: Object.assign(
+            async (
+              body: WaveSpeedBytedanceSeedreamV5p5Request,
+              signal?: AbortSignal
+            ) =>
+              request<WaveSpeedPredictionResponse>(
+                "POST",
+                "/api/v3/bytedance/seedream-v5.5",
+                body,
+                signal
+              ),
+            {
+              schema: WaveSpeedBytedanceSeedreamV5p5RequestSchema,
+              // sig-ok: version dots become "p" (fal dot rule)
+              // POST https://api.wavespeed.ai/api/v3/bytedance/seedream-v5.5/edit
+              // Docs: https://wavespeed.ai/models/bytedance/seedream-v5.5/edit
+              edit: Object.assign(
+                async (
+                  body: WaveSpeedBytedanceSeedreamV5p5EditRequest,
+                  signal?: AbortSignal
+                ) => {
+                  return request<WaveSpeedPredictionResponse>(
+                    "POST",
+                    "/api/v3/bytedance/seedream-v5.5/edit",
+                    body,
+                    signal
+                  );
+                },
+                { schema: WaveSpeedBytedanceSeedreamV5p5EditRequestSchema }
+              ),
+            }
+          ),
         },
         blackForestLabs: {
           flux3: {

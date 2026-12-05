@@ -67,6 +67,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add WaveSpeed Seedream 5.5 text-to-image at 1K, 1.5K, 2K and 3K, with PNG transparency and per-resolution list pricing. (ac-70sa6h)
+
 - Add text-to-image generation with MAI Image 2.7 Flash on WaveSpeed at $0.025 per 1K image or $0.041 per 2K image. (ac-1cxmih)
 
 - Add WaveSpeed Kling Image 4.0 long images for ecommerce pages and webpage designs, with per-page pricing at 1K and 2K. (ac-6lry1f)

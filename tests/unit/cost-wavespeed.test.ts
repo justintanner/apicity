@@ -2666,6 +2666,46 @@ describe("wavespeed x-ai/grok-imagine-image-v2.0/text-to-image", () => {
   });
 });
 
+describe("wavespeed bytedance/seedream-v5.5", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/bytedance-seedream-v5.5-2026-12-05.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    discount_rate: number;
+    quotes: {
+      resolution?: string;
+      aspect_ratio?: string;
+      output_format?: string;
+      background?: string;
+      price: number;
+      discounted_price: number;
+    }[];
+  };
+  it.each(evidence.quotes)(
+    "prices one image at its $price list rate",
+    ({ price, discounted_price, ...settings }) => {
+      const result = estimate(evidence.model, { prompt: PROMPT, ...settings });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBe(price);
+      expect((result.usd * evidence.discount_rate) / 100).toBeCloseTo(
+        discounted_price,
+        9
+      );
+    }
+  );
+  it.each(["4k", null, 2])(
+    "declines an unpriced resolution %j",
+    (resolution) => {
+      const result = estimate(evidence.model, { resolution });
+      expect(result.warnings).toHaveLength(1);
+      expect(result.usd).toBe(0);
+    }
+  );
+});
+
 describe("wavespeed bytedance/seedream-v5.5/edit", () => {
   const model = "bytedance/seedream-v5.5/edit";
   const image = "https://example.com/cat.jpg";

@@ -4,6 +4,8 @@
 
 ### Added
 
+- Call `api.v3.bytedance.seedreamV5p5()` to generate an image from a prompt at 1K through 3K. Use `.edit()` for image-guided edits. (ac-70sa6h)
+
 - Add `api.v3.microsoft.maiImage2p7Flash.textToImage` for prompt-based generation at 1K or 2K in eleven aspect ratios. (ac-1cxmih)
 
 - Add `api.v3.kwaivgi.klingImageV4p0.longImage` for ecommerce pages from 1–3 product photos and webpage designs from a prompt with optional references. (ac-6lry1f)

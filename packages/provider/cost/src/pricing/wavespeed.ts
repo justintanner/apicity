@@ -233,6 +233,13 @@ const searchSurcharge = (p: Record<string, unknown>): number | undefined => {
   return 0.014 * flags.filter((flag) => flag === true).length;
 };
 
+const seedreamV5p5OutputRates = {
+  "1k": 0.02,
+  "1.5k": 0.02,
+  "2k": 0.035,
+  "3k": 0.079,
+};
+
 export const wavespeed: Record<string, ModelPricing> = {
   // base_price 100000 micros, discount_rate 95 on 2026-11-02. Formula:
   //   {"total_price": base_price * (resolution = "1080p" ? 2 :
@@ -1535,6 +1542,22 @@ export const wavespeed: Record<string, ModelPricing> = {
       asOf: "2026-11-16",
     },
   },
+  // Text generation bills one output. The temporary discount is applied by WaveSpeed.
+  "bytedance/seedream-v5.5": {
+    kind: "perUnit",
+    unit: "images",
+    units: () => 1,
+    select: [
+      {
+        name: "resolution",
+        required: true,
+        pick: (p) =>
+          p.resolution === undefined ? "1k" : asString(p.resolution),
+      },
+    ],
+    rates: seedreamV5p5OutputRates,
+    source: source("bytedance/seedream-v5.5", "2026-12-05"),
+  },
   // POST /api/v3/model/price quotes the output tier plus $0.008 per input
   // image. On 2026-12-03, 3k with one or two inputs listed at $0.087 and
   // $0.095 respectively. aspect_ratio, output_format and background add nothing.
@@ -1545,7 +1568,7 @@ export const wavespeed: Record<string, ModelPricing> = {
     select: [
       { name: "resolution", pick: (p) => asString(p.resolution) ?? "1k" },
     ],
-    rates: { "1k": 0.02, "1.5k": 0.02, "2k": 0.035, "3k": 0.079 },
+    rates: seedreamV5p5OutputRates,
     extra: (p) =>
       Array.isArray(p.images) ? 0.008 * p.images.length : undefined,
     source: {

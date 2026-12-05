@@ -311,6 +311,14 @@
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.bytedance.seedreamV5p5": {
+    "source": "wavespeed/bytedance-seedream-v5-5",
+    "payload": {
+      "prompt": "A small lighthouse beside a calm blue sea."
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST api.v3.bytedance.seedreamV5p5.edit": {
     "source": "wavespeed/bytedance-seedream-v5-5-edit",
     "payload": {

@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Estimate WaveSpeed Gemini Omni 1.1 Flash text-, image-, and reference-to-video at $0.035 per second for 360p. A three-second clip costs $0.105 (ac-ld1lbt).
+
 - Estimate WaveSpeed Seedream 5.5 edits at `3k` using the $0.079 output rate plus $0.008 per input image (ac-b053jz).
 
 - Estimate fal Kling Image 4.0 generation and editing at $0.063 per 2K output, $0.094 per 4K output, and $0.157 per 8K output. Edits add $0.003 per reference image or element. For an automatic series, pass the returned image count in `costHints.outputImages` (ac-4vt2lf).

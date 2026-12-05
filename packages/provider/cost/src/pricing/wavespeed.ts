@@ -10,9 +10,9 @@ import { asNumber, asString, hintInputSeconds } from "./helpers";
 // and its billing record carries both figures (price = billed,
 // order.origin_price = list). Read 2026-11-02, and checked against free
 // quotes (POST /api/v3/model/price) the same day.
-const source = (modelId: string) => ({
+const source = (modelId: string, asOf = "2026-11-02") => ({
   url: `https://wavespeed.ai/models/${modelId}`,
-  asOf: "2026-11-02",
+  asOf,
 });
 
 // The requested duration, or the model's default when the request omits it.
@@ -376,10 +376,8 @@ export const wavespeed: Record<string, ModelPricing> = {
     warn: referenceVideosWarn("bytedance/seedance-2.0/text-to-video"),
     source: source("bytedance/seedance-2.0/text-to-video"),
   },
-  // base_price 100000 micros, discount_rate 100 on 2026-11-02. Formula:
-  //   {"total_price": base_price * (duration ? duration : 8) *
-  //   (resolution = "360p" ? 0.3 : resolution = "1080p" ? 1.5 :
-  //   resolution = "4k" ? 3 : 1)}
+  // Free three-second list quotes on 2026-12-04: 0.105, 0.30, 0.45 and
+  // 0.90 USD at 360p, 720p, 1080p and 4k respectively.
   "google/gemini-omni-1.1-flash/text-to-video": {
     kind: "perUnit",
     unit: "seconds",
@@ -387,8 +385,8 @@ export const wavespeed: Record<string, ModelPricing> = {
     select: [
       { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
     ],
-    rates: { "360p": 0.03, "720p": 0.1, "1080p": 0.15, "4k": 0.3 },
-    source: source("google/gemini-omni-1.1-flash/text-to-video"),
+    rates: { "360p": 0.035, "720p": 0.1, "1080p": 0.15, "4k": 0.3 },
+    source: source("google/gemini-omni-1.1-flash/text-to-video", "2026-12-05"),
   },
   // Free /model/price quotes, 2026-11-18: 3 seconds at each resolution
   // costs 0.069, 0.21, 0.315 or 0.63 USD. Defaults quote 0.56 USD.
@@ -442,11 +440,7 @@ export const wavespeed: Record<string, ModelPricing> = {
       asOf: "2026-11-30",
     },
   },
-  // base_price 100000 micros, discount_rate 100 on 2026-11-02. The formula
-  // is the text-to-video one; the input image adds nothing:
-  //   {"total_price": base_price * (duration ? duration : 8) *
-  //   (resolution = "360p" ? 0.3 : resolution = "1080p" ? 1.5 :
-  //   resolution = "4k" ? 3 : 1)}
+  // The input image adds no charge to the per-second output price.
   "google/gemini-omni-1.1-flash/image-to-video": {
     kind: "perUnit",
     unit: "seconds",
@@ -454,8 +448,8 @@ export const wavespeed: Record<string, ModelPricing> = {
     select: [
       { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
     ],
-    rates: { "360p": 0.03, "720p": 0.1, "1080p": 0.15, "4k": 0.3 },
-    source: source("google/gemini-omni-1.1-flash/image-to-video"),
+    rates: { "360p": 0.035, "720p": 0.1, "1080p": 0.15, "4k": 0.3 },
+    source: source("google/gemini-omni-1.1-flash/image-to-video", "2026-12-05"),
   },
   // base_price 100000 micros, discount_rate 95 on 2026-11-02. The formula
   // is the text-to-video one; the input image adds nothing:
@@ -970,12 +964,7 @@ export const wavespeed: Record<string, ModelPricing> = {
         : [],
     source: source("alibaba/wan-2.7/video-edit"),
   },
-  // base_price 100000 micros, discount_rate 100 on 2026-11-02 and 2026-11-06.
-  // Formula:
-  //   {"total_price": base_price * (duration ? duration : 8) *
-  //   (resolution = "360p" ? 0.3 : resolution = "1080p" ? 1.5 :
-  //   resolution = "4k" ? 3 : 1)}
-  // Reference images and videos add nothing.
+  // Reference images and videos add no charge to the output price.
   "google/gemini-omni-1.1-flash/reference-to-video": {
     kind: "perUnit",
     unit: "seconds",
@@ -983,8 +972,11 @@ export const wavespeed: Record<string, ModelPricing> = {
     select: [
       { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
     ],
-    rates: { "360p": 0.03, "720p": 0.1, "1080p": 0.15, "4k": 0.3 },
-    source: source("google/gemini-omni-1.1-flash/reference-to-video"),
+    rates: { "360p": 0.035, "720p": 0.1, "1080p": 0.15, "4k": 0.3 },
+    source: source(
+      "google/gemini-omni-1.1-flash/reference-to-video",
+      "2026-12-05"
+    ),
   },
   // base_price 70000 micros, discount_rate 100 on 2026-11-18. The model page
   // carries no formula, only its price inputs (duration, resolution). Free

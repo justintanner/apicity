@@ -1558,6 +1558,34 @@ export const WaveSpeedKwaivgiKlingImageV4p0EditRequestSchema = z.object({
     .describe("Output image format. WaveSpeed default: `png`."),
 });
 
+// Image sets share one subject and visual style across all outputs.
+export const WaveSpeedKwaivgiKlingImageV4p0ImageSetRequestSchema =
+  WaveSpeedKwaivgiKlingImageV4p0EditRequestSchema.extend({
+    prompt: z
+      .string()
+      .describe(
+        "Describe the subject, style and views in the set. Refer to inputs as <<<image_1>>>, <<<image_2>>> and so on."
+      ),
+    images: z
+      .array(z.string())
+      .max(10)
+      .optional()
+      .describe("Up to 10 reference image URLs shared across the set."),
+    aspect_ratio:
+      WaveSpeedKwaivgiKlingImageV4p0EditRequestSchema.shape.aspect_ratio.describe(
+        "Aspect ratio of every output. When omitted, WaveSpeed chooses it from the prompt and reference images."
+      ),
+    num_images: z
+      .number()
+      .int()
+      .min(2)
+      .max(10)
+      .optional()
+      .describe(
+        "Number of images in the set, from 2 to 10. WaveSpeed defaults to 4."
+      ),
+  });
+
 // kwaivgi/kling-image-v4.0/text-to-image, from WaveSpeed's model catalog
 // (GET /api/v3/models) and the model page, both read 2026-11-20 and
 // unchanged since the survey. Resolution defaults to 2k, the cheapest

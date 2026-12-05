@@ -1,0 +1,129 @@
+{
+  "asOf": "2026-12-05",
+  "model": "kwaivgi/kling-image-v4.0/image-set",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/kwaivgi/kling-image-v4.0/image-set",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "aspect_ratio": {
+        "description": "The aspect ratio of every image in the set. If not specified, it is determined automatically from the prompt and the reference images.",
+        "enum": ["1:1", "3:2", "2:3", "3:4", "4:3", "9:16", "16:9", "21:9"],
+        "type": "string"
+      },
+      "images": {
+        "description": "Optional reference images (up to 10) shared by every image in the set.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 10,
+        "type": "array",
+        "x-accept": "image/*",
+        "x-ui-component": "uploaders"
+      },
+      "num_images": {
+        "default": 4,
+        "description": "Number of images in the set (2-10). The prompt and reference images guide the subjects and style across the set.",
+        "maximum": 10,
+        "minimum": 2,
+        "type": "integer",
+        "x-ui-component": "slider"
+      },
+      "output_format": {
+        "default": "png",
+        "description": "Output image format.",
+        "enum": ["png", "jpeg", "webp"],
+        "type": "string"
+      },
+      "prompt": {
+        "description": "Describe the image set: the shared subject and style, and what each image shows (for example a story in panels, a product from several angles, a character sheet). Refer to the input images as <<<image_1>>>, <<<image_2>>>, etc. in array order.",
+        "type": "string",
+        "x-ui-component": "textarea"
+      },
+      "resolution": {
+        "default": "2k",
+        "description": "Output resolution. 2k, 4k or native 8k.",
+        "enum": ["2k", "4k", "8k"],
+        "type": "string"
+      }
+    },
+    "required": ["prompt"],
+    "type": "object",
+    "x-order-properties": [
+      "prompt",
+      "images",
+      "aspect_ratio",
+      "resolution",
+      "num_images",
+      "output_format"
+    ]
+  },
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 100,
+  "quotes": [
+    {
+      "price": 0.252,
+      "discounted_price": 0.252
+    },
+    {
+      "resolution": "2k",
+      "num_images": 2,
+      "price": 0.126,
+      "discounted_price": 0.126
+    },
+    {
+      "resolution": "2k",
+      "num_images": 4,
+      "references": 1,
+      "price": 0.255,
+      "discounted_price": 0.255
+    },
+    {
+      "resolution": "2k",
+      "num_images": 10,
+      "references": 10,
+      "price": 0.66,
+      "discounted_price": 0.66
+    },
+    {
+      "resolution": "4k",
+      "num_images": 2,
+      "price": 0.188,
+      "discounted_price": 0.188
+    },
+    {
+      "resolution": "4k",
+      "num_images": 4,
+      "references": 1,
+      "price": 0.379,
+      "discounted_price": 0.379
+    },
+    {
+      "resolution": "4k",
+      "num_images": 10,
+      "references": 10,
+      "price": 0.97,
+      "discounted_price": 0.97
+    },
+    {
+      "resolution": "8k",
+      "num_images": 2,
+      "price": 0.314,
+      "discounted_price": 0.314
+    },
+    {
+      "resolution": "8k",
+      "num_images": 4,
+      "references": 1,
+      "price": 0.631,
+      "discounted_price": 0.631
+    },
+    {
+      "resolution": "8k",
+      "num_images": 10,
+      "references": 10,
+      "price": 1.6,
+      "discounted_price": 1.6
+    }
+  ]
+}

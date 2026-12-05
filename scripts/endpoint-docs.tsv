@@ -48,6 +48,7 @@ wavespeed	api.v3.kwaivgi.klingV4p0Flash.referenceToVideo	POST	https://api.wavesp
 wavespeed	api.v3.kwaivgi.klingV4p0Flash.textToVideo	POST	https://api.wavespeed.ai/api/v3/kwaivgi/kling-v4.0-flash/text-to-video	https://wavespeed.ai/models/kwaivgi/kling-v4.0-flash/text-to-video
 wavespeed	api.v3.kwaivgi.klingVideoO3Pro.videoEdit	POST	https://api.wavespeed.ai/api/v3/kwaivgi/kling-video-o3-pro/video-edit	https://wavespeed.ai/models/kwaivgi/kling-video-o3-pro/video-edit
 wavespeed	api.v3.kwaivgi.klingImageV4p0.edit	POST	https://api.wavespeed.ai/api/v3/kwaivgi/kling-image-v4.0/edit	https://wavespeed.ai/models/kwaivgi/kling-image-v4.0/edit
+wavespeed	api.v3.kwaivgi.klingImageV4p0.imageSet	POST	https://api.wavespeed.ai/api/v3/kwaivgi/kling-image-v4.0/image-set	https://wavespeed.ai/models/kwaivgi/kling-image-v4.0/image-set
 wavespeed	api.v3.kwaivgi.klingImageV4p0.textToImage	POST	https://api.wavespeed.ai/api/v3/kwaivgi/kling-image-v4.0/text-to-image	https://wavespeed.ai/models/kwaivgi/kling-image-v4.0/text-to-image
 wavespeed	api.v3.alibaba.happyhorse1p1.referenceToVideo	POST	https://api.wavespeed.ai/api/v3/alibaba/happyhorse-1.1/reference-to-video	https://wavespeed.ai/models/alibaba/happyhorse-1.1/reference-to-video
 wavespeed	api.v3.openai.gptImage2p6Sunburst.textToImage	POST	https://api.wavespeed.ai/api/v3/openai/gpt-image-2.6-sunburst/text-to-image	https://wavespeed.ai/models/openai/gpt-image-2.6-sunburst/text-to-image

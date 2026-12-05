@@ -37,6 +37,7 @@ import {
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0TextToVideoRequestSchema,
   WaveSpeedKwaivgiKlingImageV4p0EditRequestSchema,
+  WaveSpeedKwaivgiKlingImageV4p0ImageSetRequestSchema,
   WaveSpeedKwaivgiKlingImageV4p0TextToImageRequestSchema,
   WaveSpeedKwaivgiKlingVideoO3ProVideoEditRequestSchema,
   WaveSpeedMicrosoftMaiImage2p7EditRequestSchema,
@@ -3220,6 +3221,44 @@ describe("wavespeed bytedance/seedream-v5.5/edit", () => {
   });
 });
 
+describe("wavespeed kwaivgi/kling-image-v4.0/image-set", () => {
+  const request = { prompt: "Show a ceramic cup from four angles." };
+  const schema = WaveSpeedKwaivgiKlingImageV4p0ImageSetRequestSchema;
+
+  it("accepts a prompt alone and shares optional references across the set", () => {
+    const client = createWaveSpeed({ apiKey: "test-key" });
+    expect(client.api.v3.kwaivgi.klingImageV4p0.imageSet.schema).toBe(schema);
+    expect(schema.parse(request)).toEqual(request);
+    const largest = {
+      ...request,
+      num_images: 10,
+      resolution: "8k",
+      images: Array<string>(10).fill("https://example.com/cup.jpg"),
+      aspect_ratio: "21:9",
+      output_format: "webp",
+    };
+    expect(schema.parse(largest)).toEqual(largest);
+    expect(
+      schema.safeParse({ ...request, num_images: 2, images: [] }).success
+    ).toBe(true);
+  });
+
+  it("rejects counts, references and output settings outside the catalog", () => {
+    for (const change of [
+      { prompt: undefined },
+      { num_images: 1 },
+      { num_images: 11 },
+      { num_images: 2.5 },
+      { images: Array<string>(11).fill("https://example.com/cup.jpg") },
+      { resolution: "1k" },
+      { aspect_ratio: "5:3" },
+      { output_format: "gif" },
+    ]) {
+      expect(schema.safeParse({ ...request, ...change }).success).toBe(false);
+    }
+  });
+});
+
 describe("wavespeed kwaivgi/kling-image-v4.0/edit", () => {
   // The payload
   // tests/integration/wavespeed-kwaivgi-kling-image-v4-0-edit.test.ts
@@ -3237,6 +3276,7 @@ describe("wavespeed kwaivgi/kling-image-v4.0/edit", () => {
 
     expect(Object.keys(wavespeed.api.v3.kwaivgi.klingImageV4p0)).toEqual([
       "edit",
+      "imageSet",
       "textToImage",
     ]);
     expect(wavespeed.api.v3.kwaivgi.klingImageV4p0.edit.schema).toBe(
@@ -3325,6 +3365,7 @@ describe("wavespeed kwaivgi/kling-image-v4.0/text-to-image", () => {
 
     expect(Object.keys(wavespeed.api.v3.kwaivgi.klingImageV4p0)).toEqual([
       "edit",
+      "imageSet",
       "textToImage",
     ]);
     expect(wavespeed.api.v3.kwaivgi.klingImageV4p0.textToImage.schema).toBe(

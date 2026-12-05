@@ -2462,6 +2462,10 @@ export const WaveSpeedMicrosoftMaiImage2p7TextToImageRequestSchema = z.object({
     .describe("Output size tier. WaveSpeed defaults to 1k."),
 });
 
+// Flash and standard text-to-image accept the same prompt, ratios and widths.
+export const WaveSpeedMicrosoftMaiImage2p7FlashTextToImageRequestSchema =
+  WaveSpeedMicrosoftMaiImage2p7TextToImageRequestSchema;
+
 // microsoft/mai-image-2.7-flash/edit, from WaveSpeed's model catalog
 // (GET /api/v3/models) read 2026-11-25: required prompt (max 20000 chars)
 // and 1-5 input images; no other field is accepted.

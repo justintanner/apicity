@@ -43,6 +43,7 @@ import {
   WaveSpeedKwaivgiKlingVideoO3ProVideoEditRequestSchema,
   WaveSpeedMicrosoftMaiImage2p7EditRequestSchema,
   WaveSpeedMicrosoftMaiImage2p7FlashEditRequestSchema,
+  WaveSpeedMicrosoftMaiImage2p7FlashTextToImageRequestSchema,
   WaveSpeedMicrosoftMaiImage2p7TextToImageRequestSchema,
   WaveSpeedMinimaxH3ImageToVideoRequestSchema,
   WaveSpeedMinimaxH3ReferenceToVideoRequestSchema,
@@ -3837,6 +3838,35 @@ describe("wavespeed microsoft/mai-image-2.7/text-to-image", () => {
   });
 });
 
+describe("wavespeed microsoft/mai-image-2.7-flash/text-to-image", () => {
+  const schema = WaveSpeedMicrosoftMaiImage2p7FlashTextToImageRequestSchema;
+  it("accepts the published prompt length, aspect ratios and resolution tiers", () => {
+    const client = createWaveSpeed({ apiKey: "test-key" });
+    expect(client.api.v3.microsoft.maiImage2p7Flash.textToImage.schema).toBe(
+      schema
+    );
+    expect(Object.keys(schema.shape).sort()).toEqual([
+      "aspect_ratio",
+      "prompt",
+      "resolution",
+    ]);
+    const request = {
+      prompt: "a".repeat(20000),
+      aspect_ratio: "1:4",
+      resolution: "2k",
+    };
+    expect(schema.parse(request)).toEqual(request);
+    for (const change of [
+      { prompt: "" },
+      { prompt: "a".repeat(20001) },
+      { aspect_ratio: "auto" },
+      { resolution: "4k" },
+    ]) {
+      expect(schema.safeParse({ ...request, ...change }).success).toBe(false);
+    }
+  });
+});
+
 describe("wavespeed microsoft/mai-image-2.7-flash/edit", () => {
   // The payload
   // tests/integration/wavespeed-microsoft-mai-image-2-7-flash-edit.test.ts
@@ -3853,6 +3883,7 @@ describe("wavespeed microsoft/mai-image-2.7-flash/edit", () => {
 
     expect(Object.keys(wavespeed.api.v3.microsoft.maiImage2p7Flash)).toEqual([
       "edit",
+      "textToImage",
     ]);
     expect(wavespeed.api.v3.microsoft.maiImage2p7Flash.edit.schema).toBe(
       WaveSpeedMicrosoftMaiImage2p7FlashEditRequestSchema

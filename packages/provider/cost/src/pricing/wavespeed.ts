@@ -1850,6 +1850,22 @@ export const wavespeed: Record<string, ModelPricing> = {
       asOf: "2026-11-25",
     },
   },
+  // Flash bills one output at the requested width tier, in every aspect ratio.
+  "microsoft/mai-image-2.7-flash/text-to-image": {
+    kind: "perUnit",
+    unit: "images",
+    units: () => 1,
+    select: [
+      {
+        name: "resolution",
+        required: true,
+        pick: (p) =>
+          p.resolution === undefined ? "1k" : asString(p.resolution),
+      },
+    ],
+    rates: { "1k": 0.025, "2k": 0.041 },
+    source: source("microsoft/mai-image-2.7-flash/text-to-image", "2026-12-05"),
+  },
   // Model page and llms.txt read 2026-11-25, confirmed by free quotes
   // (POST /api/v3/model/price, discount_rate 90). List USD per second:
   // 480p 0.12, 720p 0.24, 1080p 0.60, 4k 1.20. Audio and output_format

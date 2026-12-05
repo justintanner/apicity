@@ -1,0 +1,74 @@
+{
+  "asOf": "2026-12-05",
+  "model": "microsoft/mai-image-2.7-flash/text-to-image",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/microsoft/mai-image-2.7-flash/text-to-image",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "aspect_ratio": {
+        "default": "1:1",
+        "description": "The aspect ratio of the generated image. Defaults to 1:1.",
+        "enum": [
+          "1:1",
+          "16:9",
+          "9:16",
+          "4:3",
+          "3:4",
+          "3:2",
+          "2:3",
+          "21:9",
+          "9:21",
+          "4:1",
+          "1:4"
+        ],
+        "type": "string"
+      },
+      "prompt": {
+        "description": "Text prompt for image generation. Put text you want rendered (titles, labels, signs) in quotes.",
+        "maxLength": 20000,
+        "type": "string",
+        "x-ui-component": "textarea"
+      },
+      "resolution": {
+        "default": "1k",
+        "description": "Output size tier: 1k (default) or 2k. At 1:1 these correspond to 1024x1024 and 2048x2048. Dimensions vary with aspect ratio; these are not fixed side lengths, and switching tiers does not always double each side.",
+        "enum": ["1k", "2k"],
+        "type": "string"
+      }
+    },
+    "required": ["prompt"],
+    "type": "object",
+    "x-order-properties": ["prompt", "aspect_ratio", "resolution"]
+  },
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 100,
+  "quotes": [
+    {
+      "price": 0.025,
+      "discounted_price": 0.025
+    },
+    {
+      "resolution": "1k",
+      "price": 0.025,
+      "discounted_price": 0.025
+    },
+    {
+      "resolution": "2k",
+      "price": 0.041,
+      "discounted_price": 0.041
+    },
+    {
+      "resolution": "1k",
+      "aspect_ratio": "4:1",
+      "price": 0.025,
+      "discounted_price": 0.025
+    },
+    {
+      "resolution": "2k",
+      "aspect_ratio": "9:21",
+      "price": 0.041,
+      "discounted_price": 0.041
+    }
+  ]
+}

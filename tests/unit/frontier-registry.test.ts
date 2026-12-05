@@ -853,9 +853,8 @@ function liveRegistry() {
     }
     return false;
   };
-  const wavespeed = createWaveSpeed({
-    apiKey: "frontier",
-  }) as unknown as Record<string, unknown>;
+  const wavespeed = createWaveSpeed({ apiKey: "frontier" });
+  const klingImageSet = wavespeed.api.v3.kwaivgi.klingImageV4p0.imageSet.schema;
   const nunchuxOmniSchemas = new Map<string, ZodType>([
     ["v1.klingai.omniVideo.kling4p0", NunchuxKling4OmniVideoRequestSchema],
     [
@@ -867,6 +866,15 @@ function liveRegistry() {
     type: string,
     entry: { provider: string; dotPath: string }
   ) =>
+    (entry.provider === "wavespeed" &&
+      entry.dotPath === "api.v3.kwaivgi.klingImageV4p0.imageSet" &&
+      (type === "t2i" || type === "i2i") &&
+      "images" in klingImageSet.shape &&
+      klingImageSet.safeParse({
+        prompt: "Show two views of a cat.",
+        num_images: 2,
+        ...(type === "i2i" ? { images: ["https://example.com/cat.jpg"] } : {}),
+      }).success) ||
     (entry.provider === "nunchux" &&
       entry.dotPath === "v2.klingai.imageGeneration.klingImage4p0" &&
       (type === "t2i" || type === "i2i") &&
@@ -899,7 +907,10 @@ function liveRegistry() {
         (type === "t2i" && falLeafMakesImageFromText(fal, entry.dotPath)))) ||
     (entry.provider === "wavespeed" &&
       type === "v2v" &&
-      wavespeedLeafEditsVideo(wavespeed, entry.dotPath));
+      wavespeedLeafEditsVideo(
+        wavespeed as unknown as Record<string, unknown>,
+        entry.dotPath
+      ));
   return {
     docsRows: loadEndpointDocRows(),
     sourceHasUrl,

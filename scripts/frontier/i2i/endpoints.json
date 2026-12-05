@@ -156,6 +156,12 @@
       "pricingKey": "kwaivgi/kling-image-v4.0/edit"
     },
     {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.kwaivgi.klingImageV4p0.imageSet",
+      "pricingKey": "kwaivgi/kling-image-v4.0/image-set",
+      "note": "Generates a coordinated set of 2–10 images with up to 10 optional references."
+    },
+    {
       "provider": "nunchux",
       "dotPath": "v2.klingai.imageGeneration.klingImage4p0",
       "pricingKey": "klingai/image-generation/kling-image-4.0"

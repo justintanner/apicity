@@ -1589,6 +1589,39 @@ export const wavespeed: Record<string, ModelPricing> = {
       asOf: "2026-11-20",
     },
   },
+  // The resolution rate applies to every output. References are billed once per set.
+  "kwaivgi/kling-image-v4.0/image-set": {
+    kind: "perUnit",
+    unit: "images",
+    units: (p) => {
+      const count = p.num_images === undefined ? 4 : asNumber(p.num_images);
+      return count !== undefined &&
+        Number.isInteger(count) &&
+        count >= 2 &&
+        count <= 10
+        ? count
+        : undefined;
+    },
+    select: [
+      {
+        name: "resolution",
+        required: true,
+        pick: (p) =>
+          p.resolution === undefined ? "2k" : asString(p.resolution),
+      },
+    ],
+    rates: { "2k": 0.063, "4k": 0.094, "8k": 0.157 },
+    extra: (p) => {
+      if (p.images === undefined) return 0;
+      return Array.isArray(p.images) && p.images.length <= 10
+        ? 0.003 * p.images.length
+        : undefined;
+    },
+    source: {
+      url: "https://wavespeed.ai/models/kwaivgi/kling-image-v4.0/image-set",
+      asOf: "2026-12-05",
+    },
+  },
   // Catalog base_price 0.063 USD on 2026-11-20. No formula. Free quotes
   // (POST /api/v3/model/price) read 2026-11-20, list price, discount_rate
   // 100: 0.063 / 0.094 / 0.157 USD per image at 2k / 4k / 8k. Two images at

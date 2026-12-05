@@ -2722,6 +2722,52 @@ describe("wavespeed bytedance/seedream-v5.5/edit", () => {
   });
 });
 
+describe("wavespeed kwaivgi/kling-image-v4.0/image-set", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/kwaivgi-kling-image-v4.0-image-set-2026-12-05.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    quotes: {
+      resolution?: string;
+      num_images?: number;
+      references?: number;
+      price: number;
+    }[];
+  };
+  it.each(evidence.quotes)(
+    "matches the free quote of $price USD",
+    ({ resolution, num_images, references, price }) => {
+      const result = estimate(evidence.model, {
+        resolution,
+        num_images,
+        images:
+          references === undefined
+            ? undefined
+            : Array<string>(references).fill("https://example.com/boat.png"),
+      });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+    }
+  );
+
+  it.each([
+    { num_images: 1 },
+    { num_images: 11 },
+    { num_images: 2.5 },
+    { num_images: "2" },
+    { resolution: "1k" },
+    { images: "boat.png" },
+    { images: Array<string>(11).fill("boat.png") },
+  ])("declines to estimate an unsupported request %o", (payload) => {
+    const result = estimate(evidence.model, payload);
+    expect(result.usd).toBe(0);
+    expect(result.warnings).toHaveLength(1);
+  });
+});
+
 describe("wavespeed kwaivgi/kling-image-v4.0/edit", () => {
   const model = "kwaivgi/kling-image-v4.0/edit";
   const image = "https://example.com/cat.jpg";

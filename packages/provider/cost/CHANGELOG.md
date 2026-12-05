@@ -53,6 +53,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed Kling Image 4.0 sets at $0.063 per 2K output, $0.094 per 4K output and $0.157 per 8K output. Each reference adds $0.003 once per set. (ac-d6xxed)
+
 - Price WaveSpeed GPT Image 2 edits across all nine quality and resolution combinations. The first input is included and each additional input costs $0.012. (ac-i7g2ag)
 
 - Price fal Seedream 5.5 text-to-image per output at $0.03 through 2,601,123 pixels, $0.0525 through 4,624,220 pixels, and $0.1185 through 8,294,400 pixels. The default 2K output costs $0.0525. (ac-b8cj9h)

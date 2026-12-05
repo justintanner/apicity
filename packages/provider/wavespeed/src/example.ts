@@ -482,6 +482,15 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.kwaivgi.klingImageV4p0.imageSet": {
+    "source": "wavespeed/kwaivgi-kling-image-v4-0-image-set",
+    "payload": {
+      "prompt": "Two views of a red paper boat on a pond.",
+      "num_images": 2
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.kwaivgi.klingImageV4p0.textToImage": {
     "source": "wavespeed/kwaivgi-kling-image-v4-0-text-to-image",
     "payload": {

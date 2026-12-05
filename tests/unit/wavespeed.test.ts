@@ -3168,6 +3168,14 @@ describe("wavespeed bytedance/seedream-v5.5", () => {
       .seedreamV5p5;
     expect(typeof model).toBe("function");
     expect(model.schema).toBe(schema);
+    expect(model).toHaveProperty(
+      "example.source",
+      "wavespeed/bytedance-seedream-v5-5"
+    );
+    expect(model.edit).toHaveProperty(
+      "example.source",
+      "wavespeed/bytedance-seedream-v5-5-edit"
+    );
     expect(model.edit.schema).toBe(
       WaveSpeedBytedanceSeedreamV5p5EditRequestSchema
     );
@@ -3219,10 +3227,6 @@ describe("wavespeed bytedance/seedream-v5.5/edit", () => {
   it("attaches the schema, which takes the recorded payload", () => {
     const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
 
-    expect(Object.keys(wavespeed.api.v3.bytedance.seedreamV5p5)).toEqual([
-      "schema",
-      "edit",
-    ]);
     expect(wavespeed.api.v3.bytedance.seedreamV5p5.edit.schema).toBe(
       WaveSpeedBytedanceSeedreamV5p5EditRequestSchema
     );

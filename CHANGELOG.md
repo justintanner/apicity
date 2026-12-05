@@ -67,6 +67,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add text-to-image generation with MAI Image 2.7 Flash on WaveSpeed at $0.025 per 1K image or $0.041 per 2K image. (ac-1cxmih)
+
 - Add WaveSpeed Kling Image 4.0 long images for ecommerce pages and webpage designs, with per-page pricing at 1K and 2K. (ac-6lry1f)
 
 - WaveSpeed can generate a Kling Image 4.0 set of 2–10 images from one prompt and up to 10 references. The smallest 2K set costs $0.126. (ac-d6xxed)

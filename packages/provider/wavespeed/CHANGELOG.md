@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.microsoft.maiImage2p7Flash.textToImage` for prompt-based generation at 1K or 2K in eleven aspect ratios. (ac-1cxmih)
+
 - Add `api.v3.kwaivgi.klingImageV4p0.longImage` for ecommerce pages from 1–3 product photos and webpage designs from a prompt with optional references. (ac-6lry1f)
 
 - Add `api.v3.kwaivgi.klingImageV4p0.imageSet` for coordinated sets of 2–10 images at 2K, 4K or 8K, with optional reference images. (ac-d6xxed)

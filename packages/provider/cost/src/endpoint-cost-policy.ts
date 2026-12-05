@@ -478,6 +478,15 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
       "One long page costs $0.238–$0.871 including up to three input images",
   },
   {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
+      dotPath: "api.v3.microsoft.maiImage2p7Flash.textToImage",
+    },
+    tier: "expensive",
+    rationale: "One image costs $0.025 at 1K or $0.041 at 2K",
+  },
+  {
     match: { provider: "wavespeed" },
     tier: "prohibitive",
     rationale:

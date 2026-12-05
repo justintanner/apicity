@@ -3391,6 +3391,38 @@ describe("wavespeed bytedance/seedance-2.5-flash/reference-to-video", () => {
   });
 });
 
+describe("wavespeed microsoft/mai-image-2.7-flash/text-to-image", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/microsoft-mai-image-2.7-flash-text-to-image-2026-12-05.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    quotes: { resolution?: string; aspect_ratio?: string; price: number }[];
+  };
+  it.each(evidence.quotes)(
+    "matches the free quote of $price USD",
+    ({ resolution, aspect_ratio, price }) => {
+      const result = estimate(evidence.model, {
+        prompt: PROMPT,
+        resolution,
+        aspect_ratio,
+      });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBe(price);
+    }
+  );
+  it.each(["4k", null, 2])(
+    "declines an unknown resolution %j",
+    (resolution) => {
+      const result = estimate(evidence.model, { resolution });
+      expect(result.warnings).toHaveLength(1);
+      expect(result.usd).toBe(0);
+    }
+  );
+});
+
 describe("wavespeed microsoft/mai-image-2.7-flash/edit", () => {
   const model = "microsoft/mai-image-2.7-flash/edit";
   const IMAGE = "https://example.com/cat1.jpg";

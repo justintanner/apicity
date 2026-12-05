@@ -56,6 +56,7 @@ import type {
   WaveSpeedKwaivgiKlingVideoO3ProVideoEditRequest,
   WaveSpeedMicrosoftMaiImage2p7EditRequest,
   WaveSpeedMicrosoftMaiImage2p7FlashEditRequest,
+  WaveSpeedMicrosoftMaiImage2p7FlashTextToImageRequest,
   WaveSpeedMicrosoftMaiImage2p7TextToImageRequest,
   WaveSpeedMinimaxH3ImageToVideoRequest,
   WaveSpeedMinimaxH3ReferenceToVideoRequest,
@@ -142,6 +143,7 @@ import {
   WaveSpeedKwaivgiKlingVideoO3ProVideoEditRequestSchema,
   WaveSpeedMicrosoftMaiImage2p7EditRequestSchema,
   WaveSpeedMicrosoftMaiImage2p7FlashEditRequestSchema,
+  WaveSpeedMicrosoftMaiImage2p7FlashTextToImageRequestSchema,
   WaveSpeedMicrosoftMaiImage2p7TextToImageRequestSchema,
   WaveSpeedMinimaxH3ImageToVideoRequestSchema,
   WaveSpeedMinimaxH3ReferenceToVideoRequestSchema,
@@ -1822,6 +1824,26 @@ export function createWaveSpeed(
               },
               {
                 schema: WaveSpeedMicrosoftMaiImage2p7FlashEditRequestSchema,
+              }
+            ),
+            // sig-ok: version dots become "p" (fal dot rule)
+            // POST https://api.wavespeed.ai/api/v3/microsoft/mai-image-2.7-flash/text-to-image
+            // Docs: https://wavespeed.ai/models/microsoft/mai-image-2.7-flash/text-to-image
+            textToImage: Object.assign(
+              async (
+                body: WaveSpeedMicrosoftMaiImage2p7FlashTextToImageRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/microsoft/mai-image-2.7-flash/text-to-image",
+                  body,
+                  signal
+                );
+              },
+              {
+                schema:
+                  WaveSpeedMicrosoftMaiImage2p7FlashTextToImageRequestSchema,
               }
             ),
           },

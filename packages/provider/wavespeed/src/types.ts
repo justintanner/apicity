@@ -55,6 +55,7 @@ import type {
   WaveSpeedKwaivgiKlingVideoO3ProVideoEditRequestSchema,
   WaveSpeedMicrosoftMaiImage2p7EditRequestSchema,
   WaveSpeedMicrosoftMaiImage2p7FlashEditRequestSchema,
+  WaveSpeedMicrosoftMaiImage2p7FlashTextToImageRequestSchema,
   WaveSpeedMicrosoftMaiImage2p7TextToImageRequestSchema,
   WaveSpeedMinimaxH3ImageToVideoRequestSchema,
   WaveSpeedMinimaxH3ReferenceToVideoRequestSchema,
@@ -1343,8 +1344,21 @@ export interface WaveSpeedMicrosoftMaiImage2p7FlashEditMethod {
   ): Promise<WaveSpeedPredictionResponse>;
   schema: typeof WaveSpeedMicrosoftMaiImage2p7FlashEditRequestSchema;
 }
+export type WaveSpeedMicrosoftMaiImage2p7FlashTextToImageRequest = z.input<
+  typeof WaveSpeedMicrosoftMaiImage2p7FlashTextToImageRequestSchema
+>;
+
+/** A model submit answers at once; poll `api.v3.predictions.result`. */
+export interface WaveSpeedMicrosoftMaiImage2p7FlashTextToImageMethod {
+  (
+    request: WaveSpeedMicrosoftMaiImage2p7FlashTextToImageRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedMicrosoftMaiImage2p7FlashTextToImageRequestSchema;
+}
 export interface WaveSpeedMicrosoftMaiImage2p7FlashNamespace {
   edit: WaveSpeedMicrosoftMaiImage2p7FlashEditMethod;
+  textToImage: WaveSpeedMicrosoftMaiImage2p7FlashTextToImageMethod;
 }
 export interface WaveSpeedMicrosoftNamespace {
   maiImage2p7: WaveSpeedMicrosoftMaiImage2p7Namespace;

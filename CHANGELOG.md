@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Update the workspace `minimatch` override to 11.0.10 to fix GHSA-3924-r96c-gp9w. (ac-8aplee)
+
 - Update the workspace `cross-spawn` override to 7.1.1 to fix the Windows command-injection advisory GHSA-w3gc-668g-rf8f. (ac-t48dw6)
 
 - `@apicity/cost` now estimates fal Kling Image 4.0 generation and editing at $0.063 per 2K output, $0.094 per 4K output, and $0.157 per 8K output. Edits add $0.003 per reference image or element. For an automatic series, pass the returned image count in `costHints.outputImages` (ac-4vt2lf).

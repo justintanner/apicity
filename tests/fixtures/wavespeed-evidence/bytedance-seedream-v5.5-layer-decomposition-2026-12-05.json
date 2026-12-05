@@ -1,0 +1,118 @@
+{
+  "asOf": "2026-12-05",
+  "model": "bytedance/seedream-v5.5/layer-decomposition",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/bytedance/seedream-v5.5/layer-decomposition",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "image": {
+        "description": "The image to decompose into layers.",
+        "type": "string",
+        "x-accept": "image/*",
+        "x-ui-component": "uploader"
+      },
+      "max_images": {
+        "default": 30,
+        "description": "The maximum number of images to return: the base image plus its layers (2-100). The model plans the layers within this limit, and a larger value usually gives a finer split. Billing is per image, so the price is this number times the per-image price of the selected resolution.",
+        "maximum": 100,
+        "minimum": 2,
+        "type": "integer"
+      },
+      "output_format": {
+        "default": "png",
+        "description": "The format of the base image. Every layer is returned as a PNG with transparency.",
+        "enum": ["jpeg", "png"],
+        "type": "string"
+      },
+      "prompt": {
+        "description": "The positive prompt for the generation.",
+        "type": "string",
+        "x-rows": 4,
+        "x-ui-component": "textarea"
+      },
+      "resolution": {
+        "default": "1k",
+        "description": "The output resolution tier: 1k, 1.5k, or 2k. Defaults to 1k.",
+        "enum": ["1k", "1.5k", "2k"],
+        "type": "string"
+      }
+    },
+    "required": ["image"],
+    "type": "object",
+    "x-order-properties": [
+      "image",
+      "prompt",
+      "resolution",
+      "max_images",
+      "output_format"
+    ]
+  },
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 95,
+  "quotes": [
+    {
+      "price": 0.608,
+      "discounted_price": 0.5776
+    },
+    {
+      "max_images": 2,
+      "price": 0.048,
+      "discounted_price": 0.0456
+    },
+    {
+      "resolution": "1k",
+      "max_images": 2,
+      "price": 0.048,
+      "discounted_price": 0.0456
+    },
+    {
+      "resolution": "1k",
+      "max_images": 30,
+      "price": 0.608,
+      "discounted_price": 0.5776
+    },
+    {
+      "resolution": "1k",
+      "max_images": 100,
+      "price": 2.008,
+      "discounted_price": 1.9076
+    },
+    {
+      "resolution": "1.5k",
+      "max_images": 2,
+      "price": 0.048,
+      "discounted_price": 0.0456
+    },
+    {
+      "resolution": "1.5k",
+      "max_images": 30,
+      "price": 0.608,
+      "discounted_price": 0.5776
+    },
+    {
+      "resolution": "1.5k",
+      "max_images": 100,
+      "price": 2.008,
+      "discounted_price": 1.9076
+    },
+    {
+      "resolution": "2k",
+      "max_images": 2,
+      "price": 0.078,
+      "discounted_price": 0.0741
+    },
+    {
+      "resolution": "2k",
+      "max_images": 30,
+      "price": 1.058,
+      "discounted_price": 1.0051
+    },
+    {
+      "resolution": "2k",
+      "max_images": 100,
+      "price": 3.508,
+      "discounted_price": 3.3326
+    }
+  ]
+}

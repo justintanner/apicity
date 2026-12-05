@@ -347,6 +347,15 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.bytedance.seedreamV5p5.layerDecomposition": {
+    "source": "wavespeed/bytedance-seedream-v5-5-layer-decomposition",
+    "payload": {
+      "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+      "max_images": 2
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.google.geminiOmni1p1Flash.imageToVideo": {
     "source": "wavespeed/google-gemini-omni-1-1-flash-image-to-video",
     "payload": {

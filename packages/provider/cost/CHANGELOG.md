@@ -53,6 +53,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed Seedream 5.5 layer decomposition by its requested image limit at $0.020 per image for 1K or 1.5K and $0.035 for 2K, plus $0.008 for the input photo. (ac-9al593)
+
 - Price WaveSpeed Seedream 5.5 text-to-image at $0.020 per 1K or 1.5K image, $0.035 at 2K, and $0.079 at 3K before discounts. (ac-70sa6h)
 
 - Estimate WaveSpeed MAI Image 2.7 Flash text-to-image at $0.025 per 1K image or $0.041 per 2K image in every aspect ratio. (ac-1cxmih)

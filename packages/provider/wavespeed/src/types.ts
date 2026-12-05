@@ -28,6 +28,7 @@ import type {
   WaveSpeedBytedanceSeedance2p5VideoEditRequestSchema,
   WaveSpeedBytedanceSeedreamV5p5RequestSchema,
   WaveSpeedBytedanceSeedreamV5p5EditRequestSchema,
+  WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p2FlashReferenceToVideoRequestSchema,
@@ -593,8 +594,21 @@ export interface WaveSpeedBytedanceSeedreamV5p5EditMethod {
   ): Promise<WaveSpeedPredictionResponse>;
   schema: typeof WaveSpeedBytedanceSeedreamV5p5EditRequestSchema;
 }
+export type WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequest = z.input<
+  typeof WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequestSchema
+>;
+
+/** A model submit answers at once; poll `api.v3.predictions.result`. */
+export interface WaveSpeedBytedanceSeedreamV5p5LayerDecompositionMethod {
+  (
+    request: WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequestSchema;
+}
 export interface WaveSpeedBytedanceSeedreamV5p5Namespace {
   edit: WaveSpeedBytedanceSeedreamV5p5EditMethod;
+  layerDecomposition: WaveSpeedBytedanceSeedreamV5p5LayerDecompositionMethod;
 }
 export type WaveSpeedBytedanceSeedreamV5p5Request = z.input<
   typeof WaveSpeedBytedanceSeedreamV5p5RequestSchema

@@ -6140,6 +6140,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "wavespeed",
     {
       kind: "metered",
+      unit: "images",
+      source: {
+        url: "https://wavespeed.ai/models/bytedance/seedream-v5.5/layer-decomposition",
+        asOf: "2026-12-05",
+      },
+    },
+    ["POST api.v3.bytedance.seedreamV5p5.layerDecomposition"]
+  ),
+  ...rows(
+    "wavespeed",
+    {
+      kind: "metered",
       unit: "seconds",
       source: {
         url: "https://wavespeed.ai/models/skywork-ai/skyreels-v4/text-to-video",

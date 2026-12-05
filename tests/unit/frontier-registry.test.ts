@@ -884,6 +884,15 @@ function liveRegistry() {
           ? { page_type: "ecommerce", images: ["https://example.com/cat.jpg"] }
           : { page_type: "webpage" }),
       }).success) ||
+    (entry.provider === "wavespeed" &&
+      type === "i2i" &&
+      entry.dotPath === "api.v3.bytedance.seedreamV5p5.layerDecomposition" &&
+      wavespeed.api.v3.bytedance.seedreamV5p5.layerDecomposition.schema.safeParse(
+        {
+          image: "https://example.com/cat.jpg",
+          prompt: "Isolate the cat from the background.",
+        }
+      ).success) ||
     (entry.provider === "nunchux" &&
       entry.dotPath === "v2.klingai.imageGeneration.klingImage4p0" &&
       (type === "t2i" || type === "i2i") &&

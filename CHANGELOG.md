@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `@apicity/cost` now estimates WaveSpeed Gemini Omni 1.1 Flash text-, image-, and reference-to-video at $0.035 per second for 360p. A three-second clip costs $0.105 (ac-ld1lbt).
+
 - Update the workspace `minimatch` override to 11.0.10 to fix GHSA-3924-r96c-gp9w. (ac-8aplee)
 
 - Update the workspace `cross-spawn` override to 7.1.1 to fix the Windows command-injection advisory GHSA-w3gc-668g-rf8f. (ac-t48dw6)

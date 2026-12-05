@@ -239,7 +239,7 @@ describe("wavespeed bytedance/seedance-2.0/text-to-video", () => {
 describe("wavespeed google/gemini-omni-1.1-flash/text-to-video", () => {
   const model = "google/gemini-omni-1.1-flash/text-to-video";
 
-  it("prices the recorded payload at the 0.09 USD list quote", () => {
+  it("matches the three-second 360p list quote", () => {
     const result = estimate(model, {
       prompt: PROMPT,
       resolution: "360p",
@@ -247,7 +247,7 @@ describe("wavespeed google/gemini-omni-1.1-flash/text-to-video", () => {
     });
 
     expect(result.warnings).toEqual([]);
-    expect(result.usd).toBeCloseTo(0.09, 9);
+    expect(result.usd).toBeCloseTo(0.105, 9);
   });
 
   it("bills 8 s at 720p by default", () => {
@@ -330,7 +330,7 @@ describe("wavespeed google/gemini-omni-1.1-flash/image-to-video", () => {
   const model = "google/gemini-omni-1.1-flash/image-to-video";
   const image = "https://example.com/cat.jpg";
 
-  it("prices the recorded payload at the 0.09 USD list quote", () => {
+  it("matches the three-second 360p list quote", () => {
     const result = estimate(model, {
       image,
       prompt: PROMPT,
@@ -339,7 +339,7 @@ describe("wavespeed google/gemini-omni-1.1-flash/image-to-video", () => {
     });
 
     expect(result.warnings).toEqual([]);
-    expect(result.usd).toBeCloseTo(0.09, 9);
+    expect(result.usd).toBeCloseTo(0.105, 9);
   });
 
   it("bills 8 s at 720p by default", () => {
@@ -1389,7 +1389,7 @@ describe("wavespeed google/gemini-omni-1.1-flash/reference-to-video", () => {
   const model = "google/gemini-omni-1.1-flash/reference-to-video";
   const image = "https://example.com/cat.jpg";
 
-  it("prices the recorded payload at the 0.09 USD list quote", () => {
+  it("matches the three-second 360p list quote", () => {
     const result = estimate(model, {
       prompt:
         "The cat from the reference image walks across a sunlit wooden floor.",
@@ -1399,7 +1399,7 @@ describe("wavespeed google/gemini-omni-1.1-flash/reference-to-video", () => {
     });
 
     expect(result.warnings).toEqual([]);
-    expect(result.usd).toBeCloseTo(0.09, 9);
+    expect(result.usd).toBeCloseTo(0.105, 9);
   });
 
   it("bills 8 s at the 720p default", () => {
@@ -2873,7 +2873,7 @@ describe("wavespeed skywork-ai/skyreels-v4/text-to-video", () => {
 // ac-x41dxy: the Gemini Omni 1.2 rows were verified by free quotes on
 // 2026-11-18, not on the 2026-11-02 date of the shared source() helper.
 describe("wavespeed Gemini Omni 1.2 verification dates", () => {
-  it("dates every 1.2 row 2026-11-18 and leaves the 1.1 rows alone", () => {
+  it("dates every 1.2 row 2026-11-18", () => {
     for (const operation of [
       "text-to-video",
       "video-edit",
@@ -2885,10 +2885,6 @@ describe("wavespeed Gemini Omni 1.2 verification dates", () => {
         asOf: "2026-11-18",
       });
     }
-    expect(
-      PRICING.wavespeed["google/gemini-omni-1.1-flash/text-to-video"]?.source
-        .asOf
-    ).toBe("2026-11-02");
   });
 
   it("keeps the 1.2 prices", () => {
@@ -2898,6 +2894,19 @@ describe("wavespeed Gemini Omni 1.2 verification dates", () => {
     ).toBeCloseTo(0.069, 9);
     expect(estimate(t2v, { prompt: PROMPT }).usd).toBeCloseTo(0.56, 9);
   });
+});
+
+describe("wavespeed Gemini Omni 1.1 generation rate sources", () => {
+  it.each(["text-to-video", "image-to-video", "reference-to-video"])(
+    "dates the %s model page to the price check",
+    (operation) => {
+      const model = `google/gemini-omni-1.1-flash/${operation}`;
+      expect(PRICING.wavespeed[model]?.source).toEqual({
+        url: `https://wavespeed.ai/models/${model}`,
+        asOf: "2026-12-05",
+      });
+    }
+  );
 });
 
 describe("wavespeed skywork-ai/skyreels-v4/image-to-video", () => {

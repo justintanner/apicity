@@ -487,6 +487,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     rationale: "One image costs $0.025 at 1K or $0.041 at 2K",
   },
   {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
+      dotPath: "api.v3.bytedance.seedreamV5p5",
+    },
+    tier: "expensive",
+    rationale:
+      "One generated image lists at $0.020, $0.035 or $0.079 depending on resolution",
+  },
+  {
     match: { provider: "wavespeed" },
     tier: "prohibitive",
     rationale:

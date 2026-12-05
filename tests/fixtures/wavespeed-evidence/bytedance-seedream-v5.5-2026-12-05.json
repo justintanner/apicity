@@ -1,0 +1,104 @@
+{
+  "asOf": "2026-12-05",
+  "model": "bytedance/seedream-v5.5",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/bytedance/seedream-v5.5",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "aspect_ratio": {
+        "default": "1:1",
+        "description": "The aspect ratio of the generated image. Defaults to 1:1.",
+        "enum": [
+          "1:1",
+          "1:2",
+          "2:1",
+          "1:3",
+          "3:1",
+          "2:3",
+          "3:2",
+          "3:4",
+          "4:3",
+          "4:5",
+          "5:4",
+          "9:16",
+          "16:9",
+          "9:21",
+          "21:9"
+        ],
+        "type": "string",
+        "x-placeholder": "Select aspect ratio"
+      },
+      "background": {
+        "default": "auto",
+        "description": "Whether the image has a transparent background. 'auto' lets the model decide from your prompt and output format; 'transparent' returns a PNG with an alpha channel, whatever output_format is; 'opaque' always returns a solid background.",
+        "enum": ["auto", "transparent", "opaque"],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "output_format": {
+        "default": "png",
+        "description": "The format of the output image. PNG is the default; a transparent background is always returned as PNG.",
+        "enum": ["jpeg", "png"],
+        "type": "string"
+      },
+      "prompt": {
+        "description": "The positive prompt for the generation.",
+        "type": "string",
+        "x-rows": 10,
+        "x-ui-component": "textarea"
+      },
+      "resolution": {
+        "default": "1k",
+        "description": "The output resolution tier. 1k and 1.5k cost the same; 3k (about 8.3 MP, 3840x2160 at 16:9) is the highest.",
+        "enum": ["1k", "1.5k", "2k", "3k"],
+        "type": "string"
+      }
+    },
+    "required": ["prompt"],
+    "type": "object",
+    "x-order-properties": [
+      "prompt",
+      "aspect_ratio",
+      "resolution",
+      "output_format",
+      "background"
+    ]
+  },
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 95,
+  "quotes": [
+    {
+      "price": 0.02,
+      "discounted_price": 0.019
+    },
+    {
+      "resolution": "1k",
+      "price": 0.02,
+      "discounted_price": 0.019
+    },
+    {
+      "resolution": "1.5k",
+      "price": 0.02,
+      "discounted_price": 0.019
+    },
+    {
+      "resolution": "2k",
+      "price": 0.035,
+      "discounted_price": 0.03325
+    },
+    {
+      "resolution": "3k",
+      "price": 0.079,
+      "discounted_price": 0.07505
+    },
+    {
+      "resolution": "3k",
+      "aspect_ratio": "16:9",
+      "background": "transparent",
+      "output_format": "jpeg",
+      "price": 0.079,
+      "discounted_price": 0.07505
+    }
+  ]
+}

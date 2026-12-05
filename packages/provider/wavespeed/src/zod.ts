@@ -2318,6 +2318,17 @@ export const WaveSpeedBytedanceSeedreamV5p5EditRequestSchema = z.object({
     ),
 });
 
+// Text generation takes the same output controls as editing, with a square default.
+export const WaveSpeedBytedanceSeedreamV5p5RequestSchema =
+  WaveSpeedBytedanceSeedreamV5p5EditRequestSchema.omit({ images: true }).extend(
+    {
+      aspect_ratio:
+        WaveSpeedBytedanceSeedreamV5p5EditRequestSchema.shape.aspect_ratio.describe(
+          "Aspect ratio of the generated image. WaveSpeed defaults to 1:1."
+        ),
+    }
+  );
+
 // skywork-ai/skyreels-v4/text-to-video, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-18).
 export const WaveSpeedSkyworkAiSkyreelsV4TextToVideoRequestSchema = z.object({

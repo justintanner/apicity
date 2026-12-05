@@ -468,6 +468,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
       "media-generation cost is high and request-dependent",
   },
   {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
+      dotPath: "api.v3.kwaivgi.klingImageV4p0.longImage",
+    },
+    tier: "expensive",
+    rationale:
+      "One long page costs $0.238–$0.871 including up to three input images",
+  },
+  {
     match: { provider: "wavespeed" },
     tier: "prohibitive",
     rationale:

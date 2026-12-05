@@ -38,6 +38,7 @@ import {
   WaveSpeedHeygenVideo1p0TextToVideoRequestSchema,
   WaveSpeedKwaivgiKlingImageV4p0EditRequestSchema,
   WaveSpeedKwaivgiKlingImageV4p0ImageSetRequestSchema,
+  WaveSpeedKwaivgiKlingImageV4p0LongImageRequestSchema,
   WaveSpeedKwaivgiKlingImageV4p0TextToImageRequestSchema,
   WaveSpeedKwaivgiKlingVideoO3ProVideoEditRequestSchema,
   WaveSpeedMicrosoftMaiImage2p7EditRequestSchema,
@@ -3259,6 +3260,47 @@ describe("wavespeed kwaivgi/kling-image-v4.0/image-set", () => {
   });
 });
 
+describe("wavespeed kwaivgi/kling-image-v4.0/long-image", () => {
+  const schema = WaveSpeedKwaivgiKlingImageV4p0LongImageRequestSchema;
+  const product = { prompt: "Design a product page.", page_type: "ecommerce" };
+  const website = { prompt: "Design a homepage.", page_type: "webpage" };
+  const image = "https://example.com/product.png";
+
+  it("requires product photos for ecommerce and accepts a text-only webpage", () => {
+    const client = createWaveSpeed({ apiKey: "test-key" });
+    expect(client.api.v3.kwaivgi.klingImageV4p0.longImage.schema).toBe(schema);
+    expect(schema.parse(website)).toEqual(website);
+    expect(schema.safeParse({ ...website, images: [] }).success).toBe(true);
+    expect(schema.safeParse({ ...product, images: [image] }).success).toBe(
+      true
+    );
+    for (const page of [product, website]) {
+      const full = {
+        ...page,
+        images: [image, image, image],
+        length: "long",
+        resolution: "2k",
+        output_format: "webp",
+      };
+      expect(schema.parse(full)).toEqual(full);
+    }
+  });
+
+  it.each([
+    product,
+    { ...product, images: [] },
+    { prompt: website.prompt },
+    { page_type: "webpage" },
+    { ...website, page_type: "news" },
+    { ...website, images: Array<string>(4).fill(image) },
+    { ...website, length: "tall" },
+    { ...website, resolution: "4k" },
+    { ...website, output_format: "gif" },
+  ])("rejects unsupported page inputs %o", (request) => {
+    expect(schema.safeParse(request).success).toBe(false);
+  });
+});
+
 describe("wavespeed kwaivgi/kling-image-v4.0/edit", () => {
   // The payload
   // tests/integration/wavespeed-kwaivgi-kling-image-v4-0-edit.test.ts
@@ -3277,6 +3319,7 @@ describe("wavespeed kwaivgi/kling-image-v4.0/edit", () => {
     expect(Object.keys(wavespeed.api.v3.kwaivgi.klingImageV4p0)).toEqual([
       "edit",
       "imageSet",
+      "longImage",
       "textToImage",
     ]);
     expect(wavespeed.api.v3.kwaivgi.klingImageV4p0.edit.schema).toBe(
@@ -3366,6 +3409,7 @@ describe("wavespeed kwaivgi/kling-image-v4.0/text-to-image", () => {
     expect(Object.keys(wavespeed.api.v3.kwaivgi.klingImageV4p0)).toEqual([
       "edit",
       "imageSet",
+      "longImage",
       "textToImage",
     ]);
     expect(wavespeed.api.v3.kwaivgi.klingImageV4p0.textToImage.schema).toBe(

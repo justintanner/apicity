@@ -53,6 +53,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed Kling Image 4.0 long images by page type, width and ecommerce length, plus $0.003 per reference. A short 1K ecommerce page with one photo costs $0.238. (ac-6lry1f)
+
 - Price WaveSpeed Kling Image 4.0 sets at $0.063 per 2K output, $0.094 per 4K output and $0.157 per 8K output. Each reference adds $0.003 once per set. (ac-d6xxed)
 
 - Price WaveSpeed GPT Image 2 edits across all nine quality and resolution combinations. The first input is included and each additional input costs $0.012. (ac-i7g2ag)

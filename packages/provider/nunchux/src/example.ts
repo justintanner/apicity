@@ -209,11 +209,10 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "runByDefault": false
   },
   "POST v2.bytedance.images.generations": {
-    "source": "nunchux/seedream-5-5-image-edit",
+    "source": "nunchux/seedream-5-5-text-to-image",
     "payload": {
       "model": "dola-seedream-5-5-261028",
-      "prompt": "Paint the cat as a watercolor, keeping the composition.",
-      "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+      "prompt": "A watercolor of a red pear on a white plate.",
       "size": "1K",
       "watermark": false
     },

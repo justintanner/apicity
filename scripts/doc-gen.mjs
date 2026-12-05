@@ -786,7 +786,8 @@ export const ENDPOINT_NOTES = new Map([
   [
     "nunchux\tv2.bytedance.images.generations\tPOST",
     [
-      "Seedream 5.5 returns one image URL in the response. For an edit, send one to ten",
+      "Seedream 5.5 returns one image URL in the response. To generate from a text",
+      "prompt, omit `image`. For an edit, send one to ten",
       "HTTPS URLs or base64 image data URIs in `image`. A 1K or 1.5K output costs $0.02.",
       "A 2K output (the default) costs $0.035. Custom sizes up to 2,601,123 pixels",
       "use the lower rate. Each input image adds $0.008.",

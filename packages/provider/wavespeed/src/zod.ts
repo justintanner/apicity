@@ -784,6 +784,139 @@ export const WaveSpeedBlackForestLabsFlux3p1ImageTextToImageRequestSchema =
       ),
   });
 
+// black-forest-labs/flux-3.1-image/edit, from WaveSpeed's model catalog
+// (GET /api/v3/models and model_schema, read 2026-12-06).
+export const WaveSpeedBlackForestLabsFlux3p1ImageEditBoundingBoxSchema = z
+  .object({
+    id: z
+      .string()
+      .max(64)
+      .optional()
+      .describe(
+        "A short name for the element. Refer to it in the prompt as <id>."
+      ),
+    description: z
+      .string()
+      .max(1000)
+      .optional()
+      .describe("What the element is."),
+    box: WaveSpeedBlackForestLabsFlux3p1ImageBoxSchema.optional().describe(
+      "Where the element goes in the output image. Leave it out, with a source, to remove the element."
+    ),
+    source_image: z
+      .number()
+      .int()
+      .min(1)
+      .max(10)
+      .optional()
+      .describe(
+        "The number of the input image the element is taken from, starting at 1."
+      ),
+    source_box:
+      WaveSpeedBlackForestLabsFlux3p1ImageBoxSchema.optional().describe(
+        "Where the element is in that input image."
+      ),
+  })
+  .refine(
+    ({ source_image, source_box }) =>
+      (source_image === undefined) === (source_box === undefined),
+    {
+      path: ["source_box"],
+      message: "source_image and source_box must be paired.",
+    }
+  )
+  .refine(
+    ({ box, source_image, source_box }) =>
+      box !== undefined ||
+      (source_image !== undefined && source_box !== undefined),
+    {
+      path: ["box"],
+      message:
+        "Provide a target box, a paired source_image and source_box, or both.",
+    }
+  );
+
+export const WaveSpeedBlackForestLabsFlux3p1ImageEditRequestSchema = z
+  .object({
+    prompt: z
+      .string()
+      .min(1)
+      .describe(
+        "Describe the changes. Refer to input images by their order, such as image 1 or image 2, and to a bounding box element as <id>."
+      ),
+    images: z
+      .array(z.string().min(1))
+      .min(1)
+      .max(10)
+      .describe(
+        "Upload 1-10 input images in reference order (1-9 with a mask). Each must be at least 256 pixels per dimension and at most 4 megapixels. Omit aspect_ratio to follow the first image."
+      ),
+    mask_image: z
+      .string()
+      .min(1)
+      .optional()
+      .describe(
+        "Optional mask for the first input image: white areas are edited, black areas are kept. It must have the first image's aspect ratio. With a mask, at most 9 input images, and aspect_ratio cannot be set."
+      ),
+    bounding_boxes: z
+      .array(WaveSpeedBlackForestLabsFlux3p1ImageEditBoundingBoxSchema)
+      .max(32)
+      .optional()
+      .describe(
+        "Optional layout: up to 32 elements, each placed in a box. Coordinates are fractions of the image from its top-left corner (0 to 1). An element can also be taken from a box in one of the input images."
+      ),
+    aspect_ratio: z
+      .enum([
+        "21:9",
+        "2:1",
+        "16:9",
+        "3:2",
+        "7:5",
+        "4:3",
+        "5:4",
+        "1:1",
+        "4:5",
+        "3:4",
+        "5:7",
+        "2:3",
+        "9:16",
+        "1:2",
+      ])
+      .optional()
+      .describe(
+        "The aspect ratio of the generated image. If not specified, it is determined automatically from the first input image. Cannot be set together with mask_image."
+      ),
+    resolution: z
+      .enum(["1k", "2k", "4k"])
+      .optional()
+      .describe(
+        "Output resolution tier. Higher tiers cost more and take longer. WaveSpeed defaults to 1k."
+      ),
+    mode: z
+      .enum(["quality", "fast"])
+      .optional()
+      .describe(
+        "quality gives the most detail and the best text; fast is quicker and costs less. WaveSpeed defaults to quality."
+      ),
+    output_format: z
+      .enum(["jpeg", "png"])
+      .optional()
+      .describe(
+        "The format of the generated image. WaveSpeed defaults to jpeg."
+      ),
+  })
+  .refine(({ mask_image, images }) => !mask_image || images.length <= 9, {
+    path: ["images"],
+    message: "With a mask_image, at most 9 input images may be provided.",
+  })
+  .refine(
+    ({ mask_image, aspect_ratio }) => !mask_image || aspect_ratio === undefined,
+    {
+      path: ["aspect_ratio"],
+      message: "aspect_ratio cannot be set together with mask_image.",
+    }
+  );
+
 // x-ai/grok-imagine-video-v1.5/image-to-video, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02).
 export const WaveSpeedXAiGrokImagineVideoV1p5ImageToVideoRequestSchema =

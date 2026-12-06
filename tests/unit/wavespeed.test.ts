@@ -14,6 +14,7 @@ import {
   WaveSpeedAlibabaWan3p0VideoEditRequestSchema,
   WaveSpeedBlackForestLabsFlux3ImageToVideoRequestSchema,
   WaveSpeedBlackForestLabsFlux3TextToVideoRequestSchema,
+  WaveSpeedBlackForestLabsFlux3p1ImageEditRequestSchema,
   WaveSpeedBlackForestLabsFlux3p1ImageTextToImageRequestSchema,
   WaveSpeedBytedanceSeedance2p0ImageToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p0ReferenceToVideoRequestSchema,
@@ -3347,6 +3348,113 @@ describe("wavespeed black-forest-labs/flux-3.1-image/text-to-image", () => {
   ])("rejects unsupported inputs %o", (change) => {
     expect(
       schema.safeParse({ prompt: "A ceramic teapot.", ...change }).success
+    ).toBe(false);
+  });
+});
+
+describe("wavespeed black-forest-labs/flux-3.1-image/edit", () => {
+  const schema = WaveSpeedBlackForestLabsFlux3p1ImageEditRequestSchema;
+  const image = "https://example.com/cat.jpg";
+  const box = { x_min: 0.1, y_min: 0.1, x_max: 0.9, y_max: 0.9 };
+  const aspectRatios = [
+    "21:9",
+    "2:1",
+    "16:9",
+    "3:2",
+    "7:5",
+    "4:3",
+    "5:4",
+    "1:1",
+    "4:5",
+    "3:4",
+    "5:7",
+    "2:3",
+    "9:16",
+    "1:2",
+  ] as const;
+
+  it("exposes edit under api.v3.blackForestLabs.flux3p1Image and accepts documented options", () => {
+    const wavespeed = createWaveSpeed({ apiKey: "test-key" });
+    const leaf = wavespeed.api.v3.blackForestLabs.flux3p1Image.edit;
+    expect(leaf.schema).toBe(schema);
+    expect(
+      schema.parse({ prompt: "Add a red scarf.", images: [image] })
+    ).toEqual({
+      prompt: "Add a red scarf.",
+      images: [image],
+    });
+    for (const aspect_ratio of aspectRatios) {
+      expect(
+        schema.safeParse({
+          prompt: "Reframe.",
+          images: [image],
+          aspect_ratio,
+        }).success
+      ).toBe(true);
+    }
+    // Up to 10 images without a mask, up to 9 with a mask, and reference boxes
+    // supporting placement, moving, and removal (source_image + source_box without box).
+    expect(
+      schema.safeParse({
+        prompt: "Combine images.",
+        images: Array.from({ length: 10 }, () => image),
+        bounding_boxes: [
+          { id: "new_item", description: "red apple", box },
+          {
+            id: "moved",
+            description: "cat",
+            source_image: 1,
+            source_box: box,
+            box: { x_min: 0.2, y_min: 0.2, x_max: 0.8, y_max: 0.8 },
+          },
+          { id: "removed", source_image: 2, source_box: box },
+        ],
+        mode: "fast",
+        resolution: "4k",
+        output_format: "png",
+      }).success
+    ).toBe(true);
+    expect(
+      schema.safeParse({
+        prompt: "Inpaint the hat.",
+        images: Array.from({ length: 9 }, () => image),
+        mask_image: "https://example.com/mask.png",
+        mode: "quality",
+        resolution: "2k",
+      }).success
+    ).toBe(true);
+  });
+
+  it.each([
+    { prompt: "" },
+    { images: [] },
+    { images: [""] },
+    { images: Array.from({ length: 11 }, () => image) },
+    {
+      images: Array.from({ length: 10 }, () => image),
+      mask_image: "https://example.com/mask.png",
+    },
+    { mask_image: "https://example.com/mask.png", aspect_ratio: "16:9" },
+    { mode: "turbo" },
+    { resolution: "8k" },
+    { aspect_ratio: "auto" },
+    { output_format: "webp" },
+    {
+      bounding_boxes: Array.from({ length: 33 }, () => ({ box })),
+    },
+    { bounding_boxes: [{ id: "empty_entry" }] },
+    { bounding_boxes: [{ source_image: 1, box }] },
+    { bounding_boxes: [{ source_box: box, box }] },
+    { bounding_boxes: [{ source_image: 0, source_box: box }] },
+    { bounding_boxes: [{ source_image: 11, source_box: box }] },
+    { bounding_boxes: [{ source_image: 1.5, source_box: box }] },
+  ])("rejects unsupported inputs %o", (change) => {
+    expect(
+      schema.safeParse({
+        prompt: "Add a scarf.",
+        images: [image],
+        ...change,
+      }).success
     ).toBe(false);
   });
 });

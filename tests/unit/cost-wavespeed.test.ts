@@ -2794,6 +2794,63 @@ describe("wavespeed black-forest-labs/flux-3.1-image/text-to-image", () => {
   });
 });
 
+describe("wavespeed black-forest-labs/flux-3.1-image/edit", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/black-forest-labs-flux-3.1-image-edit-2026-12-06.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    discount_rate: number;
+    quotes: {
+      image_count: number;
+      mask?: boolean;
+      mode?: string;
+      resolution?: string;
+      output_format?: string;
+      aspect_ratio?: string;
+      bounding_boxes?: unknown[];
+      price: number;
+      discounted_price: number;
+    }[];
+  };
+  const image = "https://example.com/cat.jpg";
+
+  it.each(evidence.quotes)(
+    "matches the $price list quote for mode=$mode resolution=$resolution images=$image_count",
+    ({ image_count, mask, price, discounted_price, ...settings }) => {
+      const result = estimate(evidence.model, {
+        prompt: PROMPT,
+        images: Array.from({ length: image_count }, () => image),
+        ...(mask ? { mask_image: "https://example.com/mask.png" } : {}),
+        ...settings,
+      });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+      expect((result.usd * evidence.discount_rate) / 100).toBeCloseTo(
+        discounted_price,
+        9
+      );
+    }
+  );
+
+  it.each([
+    { mode: "turbo" },
+    { mode: 1 },
+    { resolution: "8k" },
+    { resolution: 1024 },
+  ])("declines an unsupported request %o", (change) => {
+    const result = estimate(evidence.model, {
+      prompt: PROMPT,
+      images: [image],
+      ...change,
+    });
+    expect(result.warnings).toHaveLength(1);
+    expect(result.usd).toBe(0);
+  });
+});
+
 describe("wavespeed bytedance/seedream-v5.5/edit", () => {
   const model = "bytedance/seedream-v5.5/edit";
   const image = "https://example.com/cat.jpg";

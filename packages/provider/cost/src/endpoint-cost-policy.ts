@@ -517,6 +517,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
       "One generated image lists at $0.015–$0.110 in fast mode or $0.030–$0.280 in quality mode across 1K–4K",
   },
   {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
+      dotPath: "api.v3.blackForestLabs.flux3p1Image.edit",
+    },
+    tier: "expensive",
+    rationale:
+      "One edited image lists at $0.015–$0.110 in fast mode or $0.030–$0.280 in quality mode across 1K–4K",
+  },
+  {
     match: { provider: "wavespeed" },
     tier: "prohibitive",
     rationale:

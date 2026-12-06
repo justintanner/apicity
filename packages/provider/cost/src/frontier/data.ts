@@ -661,6 +661,12 @@ export const FRONTIER = {
             dotPath: "blackforestlabs.flux3p1.editImage",
             pricingKey: "blackforestlabs/flux-3.1/edit-image",
           },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.blackForestLabs.flux3p1Image.edit",
+            pricingKey: "black-forest-labs/flux-3.1-image/edit",
+            note: 'WaveSpeed serves Quality and Fast on one endpoint. Omit mode or pass mode="quality" for Quality.',
+          },
         ],
       },
       {
@@ -673,6 +679,12 @@ export const FRONTIER = {
             provider: "fal",
             dotPath: "blackforestlabs.flux3p1.fast.editImage",
             pricingKey: "blackforestlabs/flux-3.1/fast/edit-image",
+          },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.blackForestLabs.flux3p1Image.edit",
+            pricingKey: "black-forest-labs/flux-3.1-image/edit",
+            note: 'WaveSpeed serves Quality and Fast on one endpoint. Pass mode="fast" for Fast; omitting mode selects Quality.',
           },
         ],
       },

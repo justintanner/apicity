@@ -590,6 +590,19 @@ export const wavespeed: Record<string, ModelPricing> = {
       "2026-12-06"
     ),
   },
+  // Catalog base_price 0.03 USD (discount_rate 100) on 2026-12-06. Free quotes
+  // (POST /api/v3/model/price) and the model page confirm the same per-image
+  // rates by mode (quality default, or fast) and resolution (1k default, 2k,
+  // 4k). Input images (1-10), mask_image, bounding_boxes, aspect_ratio and
+  // output_format add no surcharge.
+  "black-forest-labs/flux-3.1-image/edit": {
+    kind: "perUnit",
+    unit: "images",
+    units: () => 1,
+    select: flux3p1ImageSelect,
+    rates: FLUX_3P1_IMAGE_RATES,
+    source: source("black-forest-labs/flux-3.1-image/edit", "2026-12-06"),
+  },
   // base_price 140000 micros, discount_rate 100 on 2026-11-02. Formula:
   //   {"total_price": (resolution = "480p" ? 80000 : resolution = "720p" ?
   //   base_price : 250000) * $min([duration, 15]) + 10000}

@@ -53,6 +53,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed FLUX 3.1 Image edit (`black-forest-labs/flux-3.1-image/edit`) per image at $0.030/$0.060/$0.280 in `quality` mode (default) and $0.015/$0.040/$0.110 in `fast` mode across 1K, 2K, and 4K with no per-input-image or mask surcharge, and map both ranked variants on the `i2i` frontier board. (ac-deg7pa)
+
 - Price WaveSpeed FLUX 3.1 Image text-to-image (`black-forest-labs/flux-3.1-image/text-to-image`) per image at $0.030/$0.060/$0.280 in `quality` mode (default) and $0.015/$0.040/$0.110 in `fast` mode across 1K, 2K, and 4K, and map both ranked variants on the `t2i` frontier board. (ac-fzo3gs)
 
 - Price WaveSpeed Seedream 5.5 layer decomposition by its requested image limit at $0.020 per image for 1K or 1.5K and $0.035 for 2K, plus $0.008 for the input photo. (ac-9al593)

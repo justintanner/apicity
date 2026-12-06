@@ -67,6 +67,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add WaveSpeed FLUX 3.1 Image edit (`api.v3.blackForestLabs.flux3p1Image.edit`) supporting 1–10 input images, optional masks, up to 32 placement/reference bounding boxes, Quality and Fast modes, 14 aspect ratios, JPEG/PNG output, and 1K/2K/4K resolution pricing. (ac-deg7pa)
+
 - Add WaveSpeed FLUX 3.1 Image text-to-image (`api.v3.blackForestLabs.flux3p1Image.textToImage`) with Quality and Fast modes, 14 aspect ratios, up to 32 bounding boxes, JPEG/PNG output, and 1K/2K/4K resolution pricing. (ac-fzo3gs)
 
 - Add Seedream 5.5 layer decomposition on WaveSpeed to split a source photo into a base image and transparent layers. (ac-9al593)

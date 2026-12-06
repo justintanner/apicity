@@ -18,6 +18,8 @@ import type {
   WaveSpeedBlackForestLabsFlux3TextToVideoRequestSchema,
   WaveSpeedBlackForestLabsFlux3p1ImageBoundingBoxSchema,
   WaveSpeedBlackForestLabsFlux3p1ImageBoxSchema,
+  WaveSpeedBlackForestLabsFlux3p1ImageEditBoundingBoxSchema,
+  WaveSpeedBlackForestLabsFlux3p1ImageEditRequestSchema,
   WaveSpeedBlackForestLabsFlux3p1ImageTextToImageRequestSchema,
   WaveSpeedBytedanceSeedance2p0ImageToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p0ReferenceToVideoRequestSchema,
@@ -678,8 +680,24 @@ export interface WaveSpeedBlackForestLabsFlux3p1ImageTextToImageMethod {
   ): Promise<WaveSpeedPredictionResponse>;
   schema: typeof WaveSpeedBlackForestLabsFlux3p1ImageTextToImageRequestSchema;
 }
+export type WaveSpeedBlackForestLabsFlux3p1ImageEditBoundingBox = z.input<
+  typeof WaveSpeedBlackForestLabsFlux3p1ImageEditBoundingBoxSchema
+>;
+export type WaveSpeedBlackForestLabsFlux3p1ImageEditRequest = z.input<
+  typeof WaveSpeedBlackForestLabsFlux3p1ImageEditRequestSchema
+>;
+
+/** A model submit answers at once; poll `api.v3.predictions.result`. */
+export interface WaveSpeedBlackForestLabsFlux3p1ImageEditMethod {
+  (
+    request: WaveSpeedBlackForestLabsFlux3p1ImageEditRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedBlackForestLabsFlux3p1ImageEditRequestSchema;
+}
 export interface WaveSpeedBlackForestLabsFlux3p1ImageNamespace {
   textToImage: WaveSpeedBlackForestLabsFlux3p1ImageTextToImageMethod;
+  edit: WaveSpeedBlackForestLabsFlux3p1ImageEditMethod;
 }
 export interface WaveSpeedBlackForestLabsNamespace {
   flux3: WaveSpeedBlackForestLabsFlux3Namespace;

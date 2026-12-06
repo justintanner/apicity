@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.blackForestLabs.flux3p1Image.edit` for FLUX 3.1 Image editing with 1–10 input images (1–9 with a mask), optional `mask_image`, up to 32 placement/reference bounding boxes, `quality` (default) and `fast` modes, 14 aspect ratios, JPEG/PNG output, and 1K, 2K, or 4K resolution. (ac-deg7pa)
+
 - Add `api.v3.blackForestLabs.flux3p1Image.textToImage` for FLUX 3.1 Image generation with `quality` (default) and `fast` modes, 14 aspect ratios, up to 32 bounding-box layout items, JPEG/PNG output, and 1K, 2K, or 4K resolution. (ac-fzo3gs)
 
 - Add `api.v3.bytedance.seedreamV5p5.layerDecomposition` to separate one image into a base and transparent PNG layers. The output limit ranges from 2 to 100 images and defaults to 30. (ac-9al593)

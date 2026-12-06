@@ -188,6 +188,18 @@
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.blackForestLabs.flux3p1Image.edit": {
+    "source": "wavespeed/black-forest-labs-flux-3-1-image-edit",
+    "payload": {
+      "prompt": "Give the cat a small red knitted scarf.",
+      "images": [
+        "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+      ],
+      "mode": "fast"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST api.v3.blackForestLabs.flux3p1Image.textToImage": {
     "source": "wavespeed/black-forest-labs-flux-3-1-image-text-to-image",
     "payload": {

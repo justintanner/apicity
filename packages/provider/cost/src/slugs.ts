@@ -1223,6 +1223,7 @@ export const MODEL_SLUGS = {
     "x-ai/grok-imagine-image-v2.0/text-to-image": "grokimgi2p0",
     "bytedance/seedream-v5.5": "sd5p5",
     "bytedance/seedream-v5.5/edit": "sd5p5",
+    "bytedance/seedream-v5.5/layer-decomposition": "sd5p5",
     "kwaivgi/kling-image-v4.0/edit": "kling4i",
     "kwaivgi/kling-image-v4.0/image-set": "kling4i",
     "kwaivgi/kling-image-v4.0/long-image": "kling4i",
@@ -2460,6 +2461,8 @@ export const MODEL_DISPLAY = {
     "x-ai/grok-imagine-image-v2.0/text-to-image": "Grok Imagine Image 2.0",
     "bytedance/seedream-v5.5": "Seedream 5.5",
     "bytedance/seedream-v5.5/edit": "Seedream 5.5 Edit",
+    "bytedance/seedream-v5.5/layer-decomposition":
+      "Seedream 5.5 Layer Decomposition",
     "kwaivgi/kling-image-v4.0/edit": "Kling Image 4.0 Edit",
     "kwaivgi/kling-image-v4.0/image-set": "Kling Image 4.0 Image Set",
     "kwaivgi/kling-image-v4.0/long-image": "Kling Image 4.0 Long Image",

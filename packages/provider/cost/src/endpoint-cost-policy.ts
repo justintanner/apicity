@@ -497,6 +497,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
       "One generated image lists at $0.020, $0.035 or $0.079 depending on resolution",
   },
   {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
+      dotPath: "api.v3.bytedance.seedreamV5p5.layerDecomposition",
+    },
+    tier: "prohibitive",
+    rationale:
+      "Billing uses the requested image limit; 100 images at 2K plus the input photo list at $3.508",
+  },
+  {
     match: { provider: "wavespeed" },
     tier: "prohibitive",
     rationale:

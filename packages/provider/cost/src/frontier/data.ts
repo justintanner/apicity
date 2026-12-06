@@ -686,6 +686,12 @@ export const FRONTIER = {
             pricingKey: "bytedance/seedream-v5.5/edit",
           },
           {
+            provider: "wavespeed",
+            dotPath: "api.v3.bytedance.seedreamV5p5.layerDecomposition",
+            pricingKey: "bytedance/seedream-v5.5/layer-decomposition",
+            note: "Separates a source image into a base and transparent layers. An optional prompt selects the objects or groups to isolate.",
+          },
+          {
             provider: "machgen",
             dotPath: "api.v0.generate",
             modelId: "Seedream-5.5",

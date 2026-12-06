@@ -2706,6 +2706,49 @@ describe("wavespeed bytedance/seedream-v5.5", () => {
   );
 });
 
+describe("wavespeed bytedance/seedream-v5.5/layer-decomposition", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/bytedance-seedream-v5.5-layer-decomposition-2026-12-05.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    discount_rate: number;
+    quotes: {
+      resolution?: string;
+      max_images?: number;
+      price: number;
+      discounted_price: number;
+    }[];
+  };
+  const image = "https://example.com/cat.jpg";
+  it.each(evidence.quotes)(
+    "matches the $price list quote including the input photo",
+    ({ price, discounted_price, ...settings }) => {
+      const result = estimate(evidence.model, { image, ...settings });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+      expect((result.usd * evidence.discount_rate) / 100).toBeCloseTo(
+        discounted_price,
+        9
+      );
+    }
+  );
+  it.each([
+    { image: undefined },
+    { resolution: "3k" },
+    { max_images: 1 },
+    { max_images: 101 },
+    { max_images: "2" },
+    { max_images: 7.5 },
+  ])("declines an unsupported request %o", (change) => {
+    const result = estimate(evidence.model, { image, ...change });
+    expect(result.warnings).toHaveLength(1);
+    expect(result.usd).toBe(0);
+  });
+});
+
 describe("wavespeed bytedance/seedream-v5.5/edit", () => {
   const model = "bytedance/seedream-v5.5/edit";
   const image = "https://example.com/cat.jpg";

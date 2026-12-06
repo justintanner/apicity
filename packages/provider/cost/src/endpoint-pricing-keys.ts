@@ -638,6 +638,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
     "black-forest-labs/flux-3/image-to-video",
   "wavespeed POST api.v3.blackForestLabs.flux3.textToVideo":
     "black-forest-labs/flux-3/text-to-video",
+  "wavespeed POST api.v3.blackForestLabs.flux3p1Image.textToImage":
+    "black-forest-labs/flux-3.1-image/text-to-image",
   "wavespeed POST api.v3.bytedance.seedance2p0.imageToVideo":
     "bytedance/seedance-2.0/image-to-video",
   "wavespeed POST api.v3.bytedance.seedance2p0.referenceToVideo":

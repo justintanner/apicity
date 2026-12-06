@@ -14,6 +14,7 @@ import {
   WaveSpeedAlibabaWan3p0VideoEditRequestSchema,
   WaveSpeedBlackForestLabsFlux3ImageToVideoRequestSchema,
   WaveSpeedBlackForestLabsFlux3TextToVideoRequestSchema,
+  WaveSpeedBlackForestLabsFlux3p1ImageTextToImageRequestSchema,
   WaveSpeedBytedanceSeedance2p0ImageToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p0ReferenceToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p0TextToVideoRequestSchema,
@@ -3242,6 +3243,111 @@ describe("wavespeed bytedance/seedream-v5.5/layer-decomposition", () => {
     { output_format: "webp" },
   ])("rejects unsupported inputs %o", (change) => {
     expect(schema.safeParse({ image, ...change }).success).toBe(false);
+  });
+});
+
+describe("wavespeed black-forest-labs/flux-3.1-image/text-to-image", () => {
+  const schema = WaveSpeedBlackForestLabsFlux3p1ImageTextToImageRequestSchema;
+  const aspectRatios = [
+    "21:9",
+    "2:1",
+    "16:9",
+    "3:2",
+    "7:5",
+    "4:3",
+    "5:4",
+    "1:1",
+    "4:5",
+    "3:4",
+    "5:7",
+    "2:3",
+    "9:16",
+    "1:2",
+  ] as const;
+
+  it("owns flux3p1Image under api.v3.blackForestLabs and accepts all documented options", () => {
+    const wavespeed = createWaveSpeed({ apiKey: "test-key" });
+    const leaf = wavespeed.api.v3.blackForestLabs.flux3p1Image.textToImage;
+    expect(leaf.schema).toBe(schema);
+    expect(schema.parse({ prompt: "A ceramic teapot." })).toEqual({
+      prompt: "A ceramic teapot.",
+    });
+    for (const aspect_ratio of aspectRatios) {
+      expect(
+        schema.safeParse({ prompt: "A ceramic teapot.", aspect_ratio }).success
+      ).toBe(true);
+    }
+    for (const mode of ["quality", "fast"] as const) {
+      for (const resolution of ["1k", "2k", "4k"] as const) {
+        for (const output_format of ["jpeg", "png"] as const) {
+          const request = {
+            prompt: "Poster with <fruit> on the left.",
+            mode,
+            resolution,
+            output_format,
+            aspect_ratio: "16:9" as const,
+            bounding_boxes: [
+              {
+                id: "fruit",
+                description: "a red apple",
+                box: { x_min: 0.05, y_min: 0.3, x_max: 0.45, y_max: 0.9 },
+              },
+              {
+                box: { x_min: 0, y_min: 0, x_max: 1, y_max: 1 },
+              },
+            ],
+          };
+          expect(schema.parse(request)).toEqual(request);
+        }
+      }
+    }
+    const maxBoxes = Array.from({ length: 32 }, (_, index) => ({
+      id: `item_${index}`,
+      box: { x_min: 0, y_min: 0, x_max: 1, y_max: 1 },
+    }));
+    expect(
+      schema.safeParse({ prompt: "Grid", bounding_boxes: maxBoxes }).success
+    ).toBe(true);
+  });
+
+  it.each([
+    { prompt: "" },
+    { mode: "turbo" },
+    { resolution: "8k" },
+    { aspect_ratio: "auto" },
+    { output_format: "webp" },
+    {
+      bounding_boxes: Array.from({ length: 33 }, () => ({
+        box: { x_min: 0, y_min: 0, x_max: 1, y_max: 1 },
+      })),
+    },
+    {
+      bounding_boxes: [{ box: { x_min: -0.1, y_min: 0, x_max: 1, y_max: 1 } }],
+    },
+    {
+      bounding_boxes: [{ box: { x_min: 0, y_min: 0, x_max: 1.1, y_max: 1 } }],
+    },
+    {
+      bounding_boxes: [
+        {
+          id: "a".repeat(65),
+          box: { x_min: 0, y_min: 0, x_max: 1, y_max: 1 },
+        },
+      ],
+    },
+    {
+      bounding_boxes: [
+        {
+          description: "a".repeat(1001),
+          box: { x_min: 0, y_min: 0, x_max: 1, y_max: 1 },
+        },
+      ],
+    },
+    { bounding_boxes: [{ id: "missing_box" }] },
+  ])("rejects unsupported inputs %o", (change) => {
+    expect(
+      schema.safeParse({ prompt: "A ceramic teapot.", ...change }).success
+    ).toBe(false);
   });
 });
 

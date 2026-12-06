@@ -17,6 +17,7 @@ import type {
   WaveSpeedAlibabaWan3p0PrimeVideoEditRequest,
   WaveSpeedBlackForestLabsFlux3ImageToVideoRequest,
   WaveSpeedBlackForestLabsFlux3TextToVideoRequest,
+  WaveSpeedBlackForestLabsFlux3p1ImageTextToImageRequest,
   WaveSpeedBytedanceSeedance2p0ImageToVideoRequest,
   WaveSpeedBytedanceSeedance2p0ReferenceToVideoRequest,
   WaveSpeedBytedanceSeedance2p0TextToVideoRequest,
@@ -106,6 +107,7 @@ import {
   WaveSpeedAlibabaWan3p0PrimeVideoEditRequestSchema,
   WaveSpeedBlackForestLabsFlux3ImageToVideoRequestSchema,
   WaveSpeedBlackForestLabsFlux3TextToVideoRequestSchema,
+  WaveSpeedBlackForestLabsFlux3p1ImageTextToImageRequestSchema,
   WaveSpeedBytedanceSeedance2p0ImageToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p0ReferenceToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p0TextToVideoRequestSchema,
@@ -921,6 +923,28 @@ export function createWaveSpeed(
                 );
               },
               { schema: WaveSpeedBlackForestLabsFlux3ImageToVideoRequestSchema }
+            ),
+          },
+          flux3p1Image: {
+            // sig-ok: version dots become "p" (fal dot rule)
+            // POST https://api.wavespeed.ai/api/v3/black-forest-labs/flux-3.1-image/text-to-image
+            // Docs: https://wavespeed.ai/models/black-forest-labs/flux-3.1-image/text-to-image
+            textToImage: Object.assign(
+              async (
+                body: WaveSpeedBlackForestLabsFlux3p1ImageTextToImageRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/black-forest-labs/flux-3.1-image/text-to-image",
+                  body,
+                  signal
+                );
+              },
+              {
+                schema:
+                  WaveSpeedBlackForestLabsFlux3p1ImageTextToImageRequestSchema,
+              }
             ),
           },
         },

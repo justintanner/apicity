@@ -1871,6 +1871,7 @@ wavespeed	api.v3.alibaba.wan3p0Prime.textToVideo	POST	metered	seconds		https://w
 wavespeed	api.v3.alibaba.wan3p0Prime.videoEdit	POST	metered	seconds		https://wavespeed.ai/models/alibaba/wan-3.0-prime/video-edit	2026-12-01
 wavespeed	api.v3.blackForestLabs.flux3.imageToVideo	POST	metered	seconds		https://wavespeed.ai/models/black-forest-labs/flux-3/image-to-video	2026-11-04
 wavespeed	api.v3.blackForestLabs.flux3.textToVideo	POST	metered	seconds		https://wavespeed.ai/models/black-forest-labs/flux-3/text-to-video	2026-11-04
+wavespeed	api.v3.blackForestLabs.flux3p1Image.textToImage	POST	metered	images		https://wavespeed.ai/models/black-forest-labs/flux-3.1-image/text-to-image	2026-12-06
 wavespeed	api.v3.bytedance.seedance2p0.imageToVideo	POST	metered	seconds		https://wavespeed.ai/models/bytedance/seedance-2.0/image-to-video	2026-11-04
 wavespeed	api.v3.bytedance.seedance2p0.referenceToVideo	POST	metered	seconds		https://wavespeed.ai/models/bytedance/seedance-2.0/reference-to-video	2026-11-06
 wavespeed	api.v3.bytedance.seedance2p0.textToVideo	POST	metered	seconds		https://wavespeed.ai/models/bytedance/seedance-2.0/text-to-video	2026-11-04

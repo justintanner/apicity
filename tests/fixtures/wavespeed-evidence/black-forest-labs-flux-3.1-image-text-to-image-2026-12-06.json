@@ -1,0 +1,207 @@
+{
+  "asOf": "2026-12-06",
+  "model": "black-forest-labs/flux-3.1-image/text-to-image",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/black-forest-labs/flux-3.1-image/text-to-image",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "aspect_ratio": {
+        "default": "1:1",
+        "description": "The aspect ratio of the generated image. Defaults to 1:1.",
+        "enum": [
+          "21:9",
+          "2:1",
+          "16:9",
+          "3:2",
+          "7:5",
+          "4:3",
+          "5:4",
+          "1:1",
+          "4:5",
+          "3:4",
+          "5:7",
+          "2:3",
+          "9:16",
+          "1:2"
+        ],
+        "type": "string",
+        "x-placeholder": "Select aspect ratio",
+        "x-ui-component": "select"
+      },
+      "bounding_boxes": {
+        "description": "Optional layout: up to 32 elements, each placed in a box. Coordinates are fractions of the image from its top-left corner (0 to 1).",
+        "items": {
+          "properties": {
+            "box": {
+              "description": "Where the element goes in the output image.",
+              "properties": {
+                "x_max": {
+                  "description": "Right edge, as a fraction of the width (0 to 1).",
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "x_min": {
+                  "description": "Left edge, as a fraction of the width (0 to 1).",
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "y_max": {
+                  "description": "Bottom edge, as a fraction of the height (0 to 1).",
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "y_min": {
+                  "description": "Top edge, as a fraction of the height (0 to 1).",
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                }
+              },
+              "required": ["x_min", "y_min", "x_max", "y_max"],
+              "type": "object",
+              "x-order-properties": ["x_min", "y_min", "x_max", "y_max"]
+            },
+            "description": {
+              "description": "What the element is.",
+              "maxLength": 1000,
+              "type": "string"
+            },
+            "id": {
+              "description": "A short name for the element. Refer to it in the prompt as <id>.",
+              "maxLength": 64,
+              "type": "string"
+            }
+          },
+          "required": ["box"],
+          "type": "object",
+          "x-order-properties": ["id", "description", "box"]
+        },
+        "maxItems": 32,
+        "type": "array",
+        "x-ui-component": "array",
+        "x-ui-component-props": {
+          "editor": "boxes"
+        }
+      },
+      "mode": {
+        "default": "quality",
+        "description": "quality gives the most detail and the best text; fast is quicker and costs less.",
+        "enum": ["quality", "fast"],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "output_format": {
+        "default": "jpeg",
+        "description": "The format of the generated image.",
+        "enum": ["jpeg", "png"],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "prompt": {
+        "description": "Describe the subject, composition, lighting, style, and any text to include.",
+        "minLength": 1,
+        "type": "string",
+        "x-rows": 5,
+        "x-ui-component": "textarea"
+      },
+      "resolution": {
+        "default": "1k",
+        "description": "Output resolution tier. Higher tiers cost more and take longer.",
+        "enum": ["1k", "2k", "4k"],
+        "type": "string",
+        "x-ui-component": "select"
+      }
+    },
+    "required": ["prompt"],
+    "type": "object",
+    "x-order-properties": [
+      "prompt",
+      "bounding_boxes",
+      "aspect_ratio",
+      "resolution",
+      "mode",
+      "output_format"
+    ]
+  },
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 100,
+  "quotes": [
+    {
+      "price": 0.03,
+      "discounted_price": 0.03
+    },
+    {
+      "mode": "quality",
+      "resolution": "1k",
+      "price": 0.03,
+      "discounted_price": 0.03
+    },
+    {
+      "mode": "quality",
+      "resolution": "2k",
+      "price": 0.06,
+      "discounted_price": 0.06
+    },
+    {
+      "mode": "quality",
+      "resolution": "4k",
+      "price": 0.28,
+      "discounted_price": 0.28
+    },
+    {
+      "mode": "fast",
+      "price": 0.015,
+      "discounted_price": 0.015
+    },
+    {
+      "mode": "fast",
+      "resolution": "1k",
+      "price": 0.015,
+      "discounted_price": 0.015
+    },
+    {
+      "mode": "fast",
+      "resolution": "2k",
+      "price": 0.04,
+      "discounted_price": 0.04
+    },
+    {
+      "mode": "fast",
+      "resolution": "4k",
+      "price": 0.11,
+      "discounted_price": 0.11
+    },
+    {
+      "mode": "quality",
+      "resolution": "1k",
+      "output_format": "png",
+      "aspect_ratio": "16:9",
+      "bounding_boxes": [
+        {
+          "id": "pot",
+          "description": "teapot",
+          "box": {
+            "x_min": 0.1,
+            "y_min": 0.1,
+            "x_max": 0.9,
+            "y_max": 0.9
+          }
+        }
+      ],
+      "price": 0.03,
+      "discounted_price": 0.03
+    },
+    {
+      "mode": "fast",
+      "resolution": "4k",
+      "output_format": "png",
+      "aspect_ratio": "21:9",
+      "price": 0.11,
+      "discounted_price": 0.11
+    }
+  ]
+}

@@ -1504,6 +1504,21 @@ describe("frontier image snapshots", () => {
     });
   });
 
+  it("maps WaveSpeed FLUX 3.1 Image to both Quality and Fast rows with explicit mode notes", () => {
+    expect(t2i.endpointMap["FLUX 3.1 Image (Quality)"]).toContainEqual({
+      provider: "wavespeed",
+      dotPath: "api.v3.blackForestLabs.flux3p1Image.textToImage",
+      pricingKey: "black-forest-labs/flux-3.1-image/text-to-image",
+      note: 'WaveSpeed serves Quality and Fast on one endpoint. Omit mode or pass mode="quality" for Quality.',
+    });
+    expect(t2i.endpointMap["FLUX 3.1 Image (Fast)"]).toContainEqual({
+      provider: "wavespeed",
+      dotPath: "api.v3.blackForestLabs.flux3p1Image.textToImage",
+      pricingKey: "black-forest-labs/flux-3.1-image/text-to-image",
+      note: 'WaveSpeed serves Quality and Fast on one endpoint. Pass mode="fast" for Fast; omitting mode selects Quality.',
+    });
+  });
+
   it("lists the same Nunchux Kling Image 4.0 endpoint for generation and editing", () => {
     for (const board of [t2i, i2i]) {
       expect(board.endpointMap["Kling Image 4.0"]).toContainEqual({

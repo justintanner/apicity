@@ -105,6 +105,32 @@ const flux3Select: PerUnitPricing["select"] = [
   },
 ];
 
+// FLUX 3.1 Image on WaveSpeed: USD per image by mode and resolution, from
+// free quotes (POST /api/v3/model/price, discount_rate 100) and the model
+// card read 2026-12-06. Aspect ratio, output format and bounding boxes add
+// nothing. Defaults are mode="quality" and resolution="1k".
+const FLUX_3P1_IMAGE_RATES: Record<string, number> = {
+  "quality|1k": 0.03,
+  "quality|2k": 0.06,
+  "quality|4k": 0.28,
+  "fast|1k": 0.015,
+  "fast|2k": 0.04,
+  "fast|4k": 0.11,
+};
+
+const flux3p1ImageSelect: PerUnitPricing["select"] = [
+  {
+    name: "mode",
+    required: true,
+    pick: (p) => (p.mode === undefined ? "quality" : asString(p.mode)),
+  },
+  {
+    name: "resolution",
+    required: true,
+    pick: (p) => (p.resolution === undefined ? "1k" : asString(p.resolution)),
+  },
+];
+
 // Reference videos bill by their length, which only
 // costHints.inputDurationSeconds can carry.
 const referenceVideosWarn =
@@ -548,6 +574,21 @@ export const wavespeed: Record<string, ModelPricing> = {
     select: flux3Select,
     rates: { "720p": 0.17, "1080p": 0.29 },
     source: source("black-forest-labs/flux-3/image-to-video"),
+  },
+  // Catalog base_price 0.03 USD (discount_rate 100) on 2026-12-06. Free quotes
+  // (POST /api/v3/model/price) and the model page confirm per-image rates by
+  // mode (quality default, or fast) and resolution (1k default, 2k, 4k).
+  // Aspect ratio, output_format and bounding_boxes add no surcharge.
+  "black-forest-labs/flux-3.1-image/text-to-image": {
+    kind: "perUnit",
+    unit: "images",
+    units: () => 1,
+    select: flux3p1ImageSelect,
+    rates: FLUX_3P1_IMAGE_RATES,
+    source: source(
+      "black-forest-labs/flux-3.1-image/text-to-image",
+      "2026-12-06"
+    ),
   },
   // base_price 140000 micros, discount_rate 100 on 2026-11-02. Formula:
   //   {"total_price": (resolution = "480p" ? 80000 : resolution = "720p" ?

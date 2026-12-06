@@ -31,7 +31,7 @@ const wavespeed = createWaveSpeed({ apiKey: process.env.WAVESPEED_API_KEY! });
 
 ## API Reference
 
-85 endpoints across 16 groups. Each method mirrors an upstream URL path.
+86 endpoints across 16 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -303,6 +303,23 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await wavespeed.api.v3.blackForestLabs.flux3.textToVideo({ /* ... */ });
+```
+
+Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>wavespeed.api.v3.blackForestLabs.flux3p1Image.textToImage</code></b></summary>
+
+<code>POST https://api.wavespeed.ai/api/v3/black-forest-labs/flux-3.1-image/text-to-image</code>
+
+Cost tier: <code>expensive</code>
+
+[Upstream docs ↗](https://wavespeed.ai/models/black-forest-labs/flux-3.1-image/text-to-image)
+
+```typescript
+const res = await wavespeed.api.v3.blackForestLabs.flux3p1Image.textToImage({ /* ... */ });
 ```
 
 Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)

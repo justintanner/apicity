@@ -507,6 +507,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
       "Billing uses the requested image limit; 100 images at 2K plus the input photo list at $3.508",
   },
   {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
+      dotPath: "api.v3.blackForestLabs.flux3p1Image.textToImage",
+    },
+    tier: "expensive",
+    rationale:
+      "One generated image lists at $0.015–$0.110 in fast mode or $0.030–$0.280 in quality mode across 1K–4K",
+  },
+  {
     match: { provider: "wavespeed" },
     tier: "prohibitive",
     rationale:

@@ -691,6 +691,99 @@ export const WaveSpeedBlackForestLabsFlux3ImageToVideoRequestSchema = z.object({
     .describe("Generate an audio track. WaveSpeed default: true."),
 });
 
+// black-forest-labs/flux-3.1-image/text-to-image, from WaveSpeed's model
+// catalog (GET /api/v3/models and model_schema, read 2026-12-06).
+export const WaveSpeedBlackForestLabsFlux3p1ImageBoxSchema = z.object({
+  x_min: z
+    .number()
+    .min(0)
+    .max(1)
+    .describe("Left edge, as a fraction of the width (0 to 1)."),
+  y_min: z
+    .number()
+    .min(0)
+    .max(1)
+    .describe("Top edge, as a fraction of the height (0 to 1)."),
+  x_max: z
+    .number()
+    .min(0)
+    .max(1)
+    .describe("Right edge, as a fraction of the width (0 to 1)."),
+  y_max: z
+    .number()
+    .min(0)
+    .max(1)
+    .describe("Bottom edge, as a fraction of the height (0 to 1)."),
+});
+
+export const WaveSpeedBlackForestLabsFlux3p1ImageBoundingBoxSchema = z.object({
+  id: z
+    .string()
+    .max(64)
+    .optional()
+    .describe(
+      "A short name for the element. Refer to it in the prompt as <id>."
+    ),
+  description: z.string().max(1000).optional().describe("What the element is."),
+  box: WaveSpeedBlackForestLabsFlux3p1ImageBoxSchema.describe(
+    "Where the element goes in the output image."
+  ),
+});
+
+export const WaveSpeedBlackForestLabsFlux3p1ImageTextToImageRequestSchema =
+  z.object({
+    prompt: z
+      .string()
+      .min(1)
+      .describe(
+        "Describe the subject, composition, lighting, style, and any text to include. Refer to a bounding box element as <id>."
+      ),
+    bounding_boxes: z
+      .array(WaveSpeedBlackForestLabsFlux3p1ImageBoundingBoxSchema)
+      .max(32)
+      .optional()
+      .describe(
+        "Optional layout: up to 32 elements, each placed in a box. Coordinates are fractions of the image from its top-left corner (0 to 1)."
+      ),
+    aspect_ratio: z
+      .enum([
+        "21:9",
+        "2:1",
+        "16:9",
+        "3:2",
+        "7:5",
+        "4:3",
+        "5:4",
+        "1:1",
+        "4:5",
+        "3:4",
+        "5:7",
+        "2:3",
+        "9:16",
+        "1:2",
+      ])
+      .optional()
+      .describe("The aspect ratio of the generated image. Defaults to 1:1."),
+    resolution: z
+      .enum(["1k", "2k", "4k"])
+      .optional()
+      .describe(
+        "Output resolution tier. Higher tiers cost more and take longer. WaveSpeed defaults to 1k."
+      ),
+    mode: z
+      .enum(["quality", "fast"])
+      .optional()
+      .describe(
+        "quality gives the most detail and the best text; fast is quicker and costs less. WaveSpeed defaults to quality."
+      ),
+    output_format: z
+      .enum(["jpeg", "png"])
+      .optional()
+      .describe(
+        "The format of the generated image. WaveSpeed defaults to jpeg."
+      ),
+  });
+
 // x-ai/grok-imagine-video-v1.5/image-to-video, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02).
 export const WaveSpeedXAiGrokImagineVideoV1p5ImageToVideoRequestSchema =

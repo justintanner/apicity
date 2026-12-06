@@ -16,6 +16,9 @@ import type {
   WaveSpeedAlibabaWan3p0PrimeVideoEditRequestSchema,
   WaveSpeedBlackForestLabsFlux3ImageToVideoRequestSchema,
   WaveSpeedBlackForestLabsFlux3TextToVideoRequestSchema,
+  WaveSpeedBlackForestLabsFlux3p1ImageBoundingBoxSchema,
+  WaveSpeedBlackForestLabsFlux3p1ImageBoxSchema,
+  WaveSpeedBlackForestLabsFlux3p1ImageTextToImageRequestSchema,
   WaveSpeedBytedanceSeedance2p0ImageToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p0ReferenceToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p0TextToVideoRequestSchema,
@@ -657,8 +660,30 @@ export interface WaveSpeedBlackForestLabsFlux3Namespace {
   textToVideo: WaveSpeedBlackForestLabsFlux3TextToVideoMethod;
   imageToVideo: WaveSpeedBlackForestLabsFlux3ImageToVideoMethod;
 }
+export type WaveSpeedBlackForestLabsFlux3p1ImageBox = z.input<
+  typeof WaveSpeedBlackForestLabsFlux3p1ImageBoxSchema
+>;
+export type WaveSpeedBlackForestLabsFlux3p1ImageBoundingBox = z.input<
+  typeof WaveSpeedBlackForestLabsFlux3p1ImageBoundingBoxSchema
+>;
+export type WaveSpeedBlackForestLabsFlux3p1ImageTextToImageRequest = z.input<
+  typeof WaveSpeedBlackForestLabsFlux3p1ImageTextToImageRequestSchema
+>;
+
+/** A model submit answers at once; poll `api.v3.predictions.result`. */
+export interface WaveSpeedBlackForestLabsFlux3p1ImageTextToImageMethod {
+  (
+    request: WaveSpeedBlackForestLabsFlux3p1ImageTextToImageRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedBlackForestLabsFlux3p1ImageTextToImageRequestSchema;
+}
+export interface WaveSpeedBlackForestLabsFlux3p1ImageNamespace {
+  textToImage: WaveSpeedBlackForestLabsFlux3p1ImageTextToImageMethod;
+}
 export interface WaveSpeedBlackForestLabsNamespace {
   flux3: WaveSpeedBlackForestLabsFlux3Namespace;
+  flux3p1Image: WaveSpeedBlackForestLabsFlux3p1ImageNamespace;
 }
 
 export type WaveSpeedGoogleGeminiOmni1p1FlashTextToVideoRequest = z.input<

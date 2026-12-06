@@ -302,6 +302,12 @@ export const FRONTIER = {
             dotPath: "blackforestlabs.flux3p1.textToImage",
             pricingKey: "blackforestlabs/flux-3.1/text-to-image",
           },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.blackForestLabs.flux3p1Image.textToImage",
+            pricingKey: "black-forest-labs/flux-3.1-image/text-to-image",
+            note: 'WaveSpeed serves Quality and Fast on one endpoint. Omit mode or pass mode="quality" for Quality.',
+          },
         ],
       },
       {
@@ -314,6 +320,12 @@ export const FRONTIER = {
             provider: "fal",
             dotPath: "blackforestlabs.flux3p1.fast.textToImage",
             pricingKey: "blackforestlabs/flux-3.1/fast/text-to-image",
+          },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.blackForestLabs.flux3p1Image.textToImage",
+            pricingKey: "black-forest-labs/flux-3.1-image/text-to-image",
+            note: 'WaveSpeed serves Quality and Fast on one endpoint. Pass mode="fast" for Fast; omitting mode selects Quality.',
           },
         ],
       },

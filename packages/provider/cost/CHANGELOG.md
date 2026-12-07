@@ -53,6 +53,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Map MachGen `MAI-Image-2.7` (`POST api.v0.generate`, `task_type: "T2I"`) beside `fal` and `wavespeed` on the frontier `t2i` #4 `MAI-Image-2.7` row, and pin the recorded 1024×1024 text-to-image receipt (task `426da13b`, 19 text-in, 0 image-in, 1,024 image-out tokens = 34,911 micros = $0.034911). (ac-86b7rr)
+
 - Price MachGen `MAI-Image-2.7` (`POST api.v0.generate`, slug `mai2p7`, display `"MAI Image 2.7"`, `source.asOf: "2026-12-07"`) by declared token usage at $5 per 1M text input tokens, $8 per 1M image input tokens, and $34 per 1M image output tokens (passing `costHints.inputTokens`, `costHints.imageInputTokens`, and `costHints.imageOutputTokens`; failing closed without them), and map `machgen` beside `fal` and `wavespeed` on the frontier `i2i` #1 `MAI-Image-2.7` row. Verified against a recorded 1024×1024 edit (task `95a475f1`, 40,817 micros = $0.040817). (ac-s18uat)
 
 - Price WaveSpeed FLUX 3.1 Image edit (`black-forest-labs/flux-3.1-image/edit`) per image at $0.030/$0.060/$0.280 in `quality` mode (default) and $0.015/$0.040/$0.110 in `fast` mode across 1K, 2K, and 4K with no per-input-image or mask surcharge, and map both ranked variants on the `i2i` frontier board. (ac-deg7pa)

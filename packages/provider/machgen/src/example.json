@@ -29,14 +29,14 @@
     "runByDefault": false
   },
   "POST api.v0.generate": {
-    "source": "machgen/veo-3-1-t2v",
+    "source": "machgen/mai-image-2-7-t2i",
     "payload": {
-      "model": "Veo-3.1",
-      "task_type": "T2V",
-      "prompt": "A red paper boat drifts across a calm pond at sunrise.",
-      "video_config": {
-        "duration_secs": 4,
-        "height": 720
+      "model": "MAI-Image-2.7",
+      "task_type": "T2I",
+      "prompt": "A red paper boat floating on calm water at sunrise.",
+      "image_config": {
+        "width": 1024,
+        "height": 1024
       }
     },
     "tier": "expensive",

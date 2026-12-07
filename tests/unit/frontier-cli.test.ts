@@ -211,6 +211,7 @@ describe("apicity frontier", () => {
     expect(table).toContain("openai.gptImage2");
     expect(table).not.toContain("grok-imagine-image-2.0");
     expect(table).toContain("GPT-Image-2.5-Sunburst");
+    expect(table).toContain("MAI-Image-2.7");
     expect(table).toContain("microsoft.maiImage2p7.textToImage");
     expect(table).toContain("api.v3.microsoft.maiImage2p7.textToImage");
     expect(table).toContain("kling.v4.textToImage");
@@ -416,6 +417,14 @@ describe("apicity frontier", () => {
           )
         ).toBe(true);
       }
+      if (type === "t2i") {
+        expect(
+          envelope.data.some(
+            (row) =>
+              row.modelId === "MAI-Image-2.7" && row.adapter === undefined
+          )
+        ).toBe(true);
+      }
       if (type === "i2i") {
         expect(
           envelope.data.some(
@@ -439,7 +448,7 @@ describe("apicity frontier", () => {
       }
       counts[type] = envelope.data.length;
     }
-    expect(counts).toEqual({ t2i: 6, i2i: 6, t2v: 5, i2v: 4, v2v: 4, r2v: 6 });
+    expect(counts).toEqual({ t2i: 7, i2i: 6, t2v: 5, i2v: 4, v2v: 4, r2v: 6 });
   });
 
   it("rejects an unknown type and names the six codes", async () => {

@@ -212,6 +212,11 @@ export const FRONTIER = {
             dotPath: "api.v3.microsoft.maiImage2p7.textToImage",
             pricingKey: "microsoft/mai-image-2.7/text-to-image",
           },
+          {
+            provider: "machgen",
+            dotPath: "api.v0.generate",
+            modelId: "MAI-Image-2.7",
+          },
         ],
       },
       {

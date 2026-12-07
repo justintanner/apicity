@@ -5,7 +5,7 @@ import {
   MACHGEN_IMAGE_MODELS,
   MachGenGenerateRequestSchema,
 } from "@apicity/machgen";
-import { computeEstimate, PRICING } from "@apicity/cost";
+import { computeEstimate, PRICING, type CostHints } from "@apicity/cost";
 
 const tokenEvidence = JSON.parse(
   readFileSync(
@@ -120,6 +120,8 @@ describe("MachGen image tasks", () => {
       ),
       // Registered 2026-11-20 from the Seedream 5.5 docs page.
       "Seedream-5.5": 10,
+      // Registered 2026-12-07 from GET /api/v0/models and /generate contract.
+      "MAI-Image-2.7": 5,
     });
     expect(Object.keys(MACHGEN_I2I_MAX_IMAGES)).toEqual([
       ...MACHGEN_IMAGE_MODELS,
@@ -134,6 +136,7 @@ describe("MachGen image tasks", () => {
     ["Nano-Banana-2", 14],
     ["Nano-Banana-2.1", 14],
     ["Seedream-5.5", 10],
+    ["MAI-Image-2.7", 5],
   ])("caps %s I2I at %i source images", (model, cap) => {
     expect(
       issues({ model, task_type: "I2I", src_image_urls: sources(cap) })
@@ -198,6 +201,106 @@ describe("MachGen image tasks", () => {
       [{ image_output: { layers: { count: 2 } } }, "layers.max_images"],
     ] as const) {
       const result = quote(overrides);
+      expect(result.usd, phrase).toBe(0);
+      expect(result.warnings.join(" "), phrase).toContain(phrase);
+    }
+  });
+  it("prices MAI-Image-2.7 from declared token usage and fails closed without hints", () => {
+    const maiEvidence = JSON.parse(
+      readFileSync(
+        "tests/fixtures/machgen-evidence/machgen-mai-image-2-7-2026-12-07.json",
+        "utf8"
+      )
+    ) as {
+      recordedReceipt: {
+        usage: {
+          num_input_text_tokens: number;
+          num_input_image_tokens: number;
+          num_output_tokens: number;
+        };
+        generation_cost_micros: number;
+      };
+    };
+    const quote = (overrides: Record<string, unknown>, costHints?: CostHints) =>
+      computeEstimate({
+        provider: "machgen",
+        payload: {
+          model: "MAI-Image-2.7",
+          task_type: "I2I",
+          prompt: "A watercolor cat.",
+          image_config: { width: 1024, height: 1024 },
+          src_image_urls: ["https://example.com/cat.jpg"],
+          ...overrides,
+        },
+        ...(costHints ? { costHints } : {}),
+      });
+
+    const { usage, generation_cost_micros } = maiEvidence.recordedReceipt;
+    const recorded = quote(
+      {},
+      {
+        inputTokens: usage.num_input_text_tokens + usage.num_input_image_tokens,
+        imageInputTokens: usage.num_input_image_tokens,
+        imageOutputTokens: usage.num_output_tokens,
+        outputTokens: usage.num_output_tokens,
+      }
+    );
+    expect(recorded.warnings).toEqual([]);
+    expect(recorded.rateAsOf).toBe("2026-12-07");
+    expect(Math.round(recorded.usd * 1e6)).toBe(generation_cost_micros);
+
+    const t2i = quote(
+      { task_type: "T2I", src_image_urls: undefined },
+      { inputTokens: 20, imageInputTokens: 0, imageOutputTokens: 1024 }
+    );
+    expect(t2i.warnings).toEqual([]);
+    expect(t2i.usd).toBeCloseTo(20 * 5e-6 + 1024 * 34e-6, 10);
+
+    for (const [overrides, costHints, phrase] of [
+      [{}, undefined, "costHints.inputTokens"],
+      [{}, { inputTokens: 100, imageInputTokens: 50 }, "costHints.inputTokens"],
+      [
+        {},
+        { inputTokens: 100, imageInputTokens: 101, imageOutputTokens: 1024 },
+        "cannot exceed costHints.inputTokens",
+      ],
+      [
+        {},
+        { inputTokens: -1, imageInputTokens: 0, imageOutputTokens: 1024 },
+        "non-negative integers",
+      ],
+      [
+        {},
+        { inputTokens: 10.5, imageInputTokens: 0, imageOutputTokens: 1024 },
+        "non-negative integers",
+      ],
+      [
+        {},
+        {
+          inputTokens: 100,
+          imageInputTokens: 0,
+          imageOutputTokens: 1024,
+          outputTokens: 1000,
+        },
+        "cannot exceed costHints.outputTokens",
+      ],
+      [
+        {},
+        {
+          inputTokens: 100,
+          imageInputTokens: 0,
+          imageOutputTokens: 1024,
+          outputTokens: 1030,
+        },
+        "must equal costHints.imageOutputTokens",
+      ],
+      [
+        { task_type: "T2V" },
+        { inputTokens: 20, imageInputTokens: 0, imageOutputTokens: 1024 },
+        "task_type must be T2I or I2I",
+      ],
+    ] as const) {
+      const result = quote(overrides, costHints);
       expect(result.usd, phrase).toBe(0);
       expect(result.warnings.join(" "), phrase).toContain(phrase);
     }

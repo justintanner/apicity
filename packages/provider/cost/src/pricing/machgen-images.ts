@@ -1,3 +1,4 @@
+import type { CostHints } from "../types";
 import type { ModelPricing, PerUnitPricing } from "./types";
 import {
   asNumber,
@@ -209,6 +210,104 @@ const seedreamImage: PerUnitPricing = {
   },
 };
 
+// https://www.machgen.ai/pricing and /pricing.txt, read 2026-12-07:
+// MAI-Image-2.7 bills by token usage across all sizes: $5/1M text input,
+// $8/1M image input, and $34/1M image output. The public pricebook lists a
+// 35,000-micro PER_IMAGE baseline used as the scaling denominator for token
+// usage, not a flat per-image price. A recorded 1024x1024 I2I call billed
+// 19 * 5 + 768 * 8 + 1017 * 34 = 40,817 micros ($0.040817).
+const MAI_2P7_TEXT_IN_PER_TOKEN = 5 / 1e6;
+const MAI_2P7_IMAGE_IN_PER_TOKEN = 8 / 1e6;
+const MAI_2P7_IMAGE_OUT_PER_TOKEN = 34 / 1e6;
+
+function tokenCount(value: unknown): number | undefined {
+  return typeof value === "number" &&
+    Number.isInteger(value) &&
+    value >= 0 &&
+    value <= Number.MAX_SAFE_INTEGER
+    ? value
+    : undefined;
+}
+
+interface MaiImageTokens {
+  text: number;
+  imageIn: number;
+  imageOut: number;
+}
+
+function maiImage2p7Tokens(
+  payload: Record<string, unknown>,
+  hints?: CostHints
+): MaiImageTokens | string {
+  if (payload.task_type !== "T2I" && payload.task_type !== "I2I")
+    return "task_type must be T2I or I2I";
+  if (
+    hints?.inputTokens === undefined ||
+    hints.imageInputTokens === undefined ||
+    hints.imageOutputTokens === undefined
+  ) {
+    return (
+      "MAI-Image-2.7 bills text input at $5, image input at $8 and image " +
+      "output at $34 per 1M tokens. Pass costHints.inputTokens, " +
+      "costHints.imageInputTokens and costHints.imageOutputTokens from the " +
+      "response usage. No estimate is quoted without them."
+    );
+  }
+  const input = tokenCount(hints.inputTokens);
+  const imageIn = tokenCount(hints.imageInputTokens);
+  const imageOut = tokenCount(hints.imageOutputTokens);
+  if (input === undefined || imageIn === undefined || imageOut === undefined) {
+    return "costHints token counts must be non-negative integers";
+  }
+  if (imageIn > input) {
+    return "costHints.imageInputTokens cannot exceed costHints.inputTokens";
+  }
+  if (hints.outputTokens !== undefined) {
+    const output = tokenCount(hints.outputTokens);
+    if (output === undefined) {
+      return "costHints.outputTokens must be a non-negative integer";
+    }
+    if (imageOut > output) {
+      return "costHints.imageOutputTokens cannot exceed costHints.outputTokens";
+    }
+    if (output !== imageOut) {
+      return (
+        "MAI-Image-2.7 publishes no text-output rate. costHints.outputTokens " +
+        "must equal costHints.imageOutputTokens."
+      );
+    }
+  }
+  return { text: input - imageIn, imageIn, imageOut };
+}
+
+const maiImage2p7: PerUnitPricing = {
+  kind: "perUnit",
+  unit: "tokens",
+  units: (payload, hints) => {
+    const tokens = maiImage2p7Tokens(payload, hints);
+    return typeof tokens === "string" ? undefined : tokens.imageOut;
+  },
+  select: [{ name: "component", pick: () => "image_output" }],
+  rates: {
+    text_input: MAI_2P7_TEXT_IN_PER_TOKEN,
+    image_input: MAI_2P7_IMAGE_IN_PER_TOKEN,
+    image_output: MAI_2P7_IMAGE_OUT_PER_TOKEN,
+  },
+  extra: (payload, hints) => {
+    const tokens = maiImage2p7Tokens(payload, hints);
+    if (typeof tokens === "string") return undefined;
+    return (
+      tokens.text * MAI_2P7_TEXT_IN_PER_TOKEN +
+      tokens.imageIn * MAI_2P7_IMAGE_IN_PER_TOKEN
+    );
+  },
+  warn: (payload, hints) => {
+    const tokens = maiImage2p7Tokens(payload, hints);
+    return typeof tokens === "string" ? [tokens] : [];
+  },
+  source: { url: "https://www.machgen.ai/pricing", asOf: "2026-12-07" },
+};
+
 export const machgenImages: Record<string, ModelPricing> = {
   "GPT-Image-2": imagePricing(
     {
@@ -337,4 +436,5 @@ export const machgenImages: Record<string, ModelPricing> = {
     false
   ),
   "Seedream-5.5": seedreamImage,
+  "MAI-Image-2.7": maiImage2p7,
 };

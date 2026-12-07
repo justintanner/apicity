@@ -67,6 +67,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `@apicity/machgen` `api.v0.generate` accepts `MAI-Image-2.7` for image-to-image (and text-to-image), supporting up to 5 public HTTP(S) JPEG or PNG input images, PNG output across 16 fixed sizes, and `auto`/`transparent` backgrounds on T2I. `@apicity/cost` prices `MAI-Image-2.7` from `/pricing` (read 2026-12-07) by declared token usage at $5 per 1M text input tokens, $8 per 1M image input tokens, and $34 per 1M image output tokens (`costHints.inputTokens`, `costHints.imageInputTokens`, `costHints.imageOutputTokens`), and maps `machgen` on the frontier `i2i` #1 `MAI-Image-2.7` row. A recorded 1024×1024 edit of `cat1.jpg` billed 40,817 micros ($0.040817; 19 text-in, 768 image-in, 1,017 image-out tokens; task `95a475f1`). (ac-s18uat)
+
 - Add WaveSpeed FLUX 3.1 Image edit (`api.v3.blackForestLabs.flux3p1Image.edit`) supporting 1–10 input images, optional masks, up to 32 placement/reference bounding boxes, Quality and Fast modes, 14 aspect ratios, JPEG/PNG output, and 1K/2K/4K resolution pricing. (ac-deg7pa)
 
 - Add WaveSpeed FLUX 3.1 Image text-to-image (`api.v3.blackForestLabs.flux3p1Image.textToImage`) with Quality and Fast modes, 14 aspect ratios, up to 32 bounding boxes, JPEG/PNG output, and 1K/2K/4K resolution pricing. (ac-fzo3gs)

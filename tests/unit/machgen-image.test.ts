@@ -220,6 +220,14 @@ describe("MachGen image tasks", () => {
         };
         generation_cost_micros: number;
       };
+      recordedT2iReceipt: {
+        usage: {
+          num_input_text_tokens: number;
+          num_input_image_tokens: number;
+          num_output_tokens: number;
+        };
+        generation_cost_micros: number;
+      };
     };
     const quote = (overrides: Record<string, unknown>, costHints?: CostHints) =>
       computeEstimate({
@@ -249,12 +257,21 @@ describe("MachGen image tasks", () => {
     expect(recorded.rateAsOf).toBe("2026-12-07");
     expect(Math.round(recorded.usd * 1e6)).toBe(generation_cost_micros);
 
+    const t2iReceipt = maiEvidence.recordedT2iReceipt;
     const t2i = quote(
       { task_type: "T2I", src_image_urls: undefined },
-      { inputTokens: 20, imageInputTokens: 0, imageOutputTokens: 1024 }
+      {
+        inputTokens:
+          t2iReceipt.usage.num_input_text_tokens +
+          t2iReceipt.usage.num_input_image_tokens,
+        imageInputTokens: t2iReceipt.usage.num_input_image_tokens,
+        imageOutputTokens: t2iReceipt.usage.num_output_tokens,
+        outputTokens: t2iReceipt.usage.num_output_tokens,
+      }
     );
     expect(t2i.warnings).toEqual([]);
-    expect(t2i.usd).toBeCloseTo(20 * 5e-6 + 1024 * 34e-6, 10);
+    expect(t2i.rateAsOf).toBe("2026-12-07");
+    expect(Math.round(t2i.usd * 1e6)).toBe(t2iReceipt.generation_cost_micros);
 
     for (const [overrides, costHints, phrase] of [
       [{}, undefined, "costHints.inputTokens"],

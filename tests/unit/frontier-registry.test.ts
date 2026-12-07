@@ -254,6 +254,7 @@ const MACHGEN_IMAGE_IDS: Readonly<Record<string, string>> = {
   "GPT Image 2.6 Sunburst (max)": "GPT-Image-2.6-Sunburst",
   "GPT Image 2.5 Sunburst (max)": "GPT-Image-2.5-Sunburst",
   "GPT Image 2.6 Flare (max)": "GPT-Image-2.6-Flare",
+  "MAI-Image-2.7": "MAI-Image-2.7",
   "GPT Image 2.5 Flare (max)": "GPT-Image-2.5-Flare",
   "GPT Image 2 (high)": "GPT-Image-2",
   "Nano Banana 2.1": "Nano-Banana-2.1",
@@ -1388,7 +1389,7 @@ describe("frontier image snapshots", () => {
     expect(text.has("seedream/5-pro-text-to-image")).toBe(true);
   });
 
-  it("maps MAI-Image-2.7 text-to-image to fal and WaveSpeed", () => {
+  it("maps MAI-Image-2.7 text-to-image to fal, WaveSpeed and MachGen", () => {
     expect(t2i.endpointMap["MAI-Image-2.7"]).toEqual([
       {
         provider: "fal",
@@ -1399,6 +1400,11 @@ describe("frontier image snapshots", () => {
         provider: "wavespeed",
         dotPath: "api.v3.microsoft.maiImage2p7.textToImage",
         pricingKey: "microsoft/mai-image-2.7/text-to-image",
+      },
+      {
+        provider: "machgen",
+        dotPath: "api.v0.generate",
+        modelId: "MAI-Image-2.7",
       },
     ]);
   });
@@ -1779,7 +1785,6 @@ describe("frontier image snapshots", () => {
         ],
         {
           ...MACHGEN_IMAGE_IDS,
-          "MAI-Image-2.7": "MAI-Image-2.7",
           "Seedream 5.5": "Seedream-5.5",
         }
       )

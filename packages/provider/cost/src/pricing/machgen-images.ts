@@ -215,7 +215,8 @@ const seedreamImage: PerUnitPricing = {
 // $8/1M image input, and $34/1M image output. The public pricebook lists a
 // 35,000-micro PER_IMAGE baseline used as the scaling denominator for token
 // usage, not a flat per-image price. A recorded 1024x1024 I2I call billed
-// 19 * 5 + 768 * 8 + 1017 * 34 = 40,817 micros ($0.040817).
+// 19 * 5 + 768 * 8 + 1017 * 34 = 40,817 micros ($0.040817), and a recorded
+// 1024x1024 T2I call billed 19 * 5 + 1024 * 34 = 34,911 micros ($0.034911).
 const MAI_2P7_TEXT_IN_PER_TOKEN = 5 / 1e6;
 const MAI_2P7_IMAGE_IN_PER_TOKEN = 8 / 1e6;
 const MAI_2P7_IMAGE_OUT_PER_TOKEN = 34 / 1e6;

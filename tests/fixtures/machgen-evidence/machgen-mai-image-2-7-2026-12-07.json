@@ -136,5 +136,20 @@
     "generation_cost_micros": 40817,
     "generation_credit_micros": 0,
     "net_cost_micros": 40817
+  },
+  "recordedT2iReceipt": {
+    "taskId": "426da13b-83a7-4739-acaf-d8949b2bd301",
+    "taskType": "T2I",
+    "width": 1024,
+    "height": 1024,
+    "usage": {
+      "num_input_text_tokens": 19,
+      "num_input_image_tokens": 0,
+      "num_output_tokens": 1024,
+      "num_web_calls": 0
+    },
+    "generation_cost_micros": 34911,
+    "generation_credit_micros": 0,
+    "net_cost_micros": 34911
   }
 }

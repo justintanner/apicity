@@ -437,6 +437,12 @@ describe("apicity frontier", () => {
               row.modelId === "MAI-Image-2.7" && row.adapter === undefined
           )
         ).toBe(true);
+        expect(
+          envelope.data.some(
+            (row) =>
+              row.modelId === "MAI-Image-2.7-Flash" && row.adapter === undefined
+          )
+        ).toBe(true);
       }
       if (type === "v2v") {
         expect(
@@ -448,7 +454,7 @@ describe("apicity frontier", () => {
       }
       counts[type] = envelope.data.length;
     }
-    expect(counts).toEqual({ t2i: 7, i2i: 6, t2v: 5, i2v: 4, v2v: 4, r2v: 6 });
+    expect(counts).toEqual({ t2i: 7, i2i: 7, t2v: 5, i2v: 4, v2v: 4, r2v: 6 });
   });
 
   it("rejects an unknown type and names the six codes", async () => {

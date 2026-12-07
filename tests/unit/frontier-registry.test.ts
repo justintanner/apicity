@@ -1781,10 +1781,12 @@ describe("frontier image snapshots", () => {
           "GPT Image 2.6 Flare (max)",
           "GPT Image 2.5 Sunburst (max)",
           "GPT Image 2.5 Flare (max)",
+          "MAI-Image-2.7-Flash",
           "Seedream 5.5",
         ],
         {
           ...MACHGEN_IMAGE_IDS,
+          "MAI-Image-2.7-Flash": "MAI-Image-2.7-Flash",
           "Seedream 5.5": "Seedream-5.5",
         }
       )

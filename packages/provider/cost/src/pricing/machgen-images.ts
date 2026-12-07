@@ -217,9 +217,13 @@ const seedreamImage: PerUnitPricing = {
 // usage, not a flat per-image price. A recorded 1024x1024 I2I call billed
 // 19 * 5 + 768 * 8 + 1017 * 34 = 40,817 micros ($0.040817), and a recorded
 // 1024x1024 T2I call billed 19 * 5 + 1024 * 34 = 34,911 micros ($0.034911).
-const MAI_2P7_TEXT_IN_PER_TOKEN = 5 / 1e6;
-const MAI_2P7_IMAGE_IN_PER_TOKEN = 8 / 1e6;
-const MAI_2P7_IMAGE_OUT_PER_TOKEN = 34 / 1e6;
+// MAI-Image-2.7-Flash bills the same way at $1.75/1M text input, $2.50/1M
+// image input, and $10/1M image output (pricebook baseline 10,000 micros).
+interface MaiImageUsdPerMillion {
+  textInput: number;
+  imageInput: number;
+  imageOutput: number;
+}
 
 function tokenCount(value: unknown): number | undefined {
   return typeof value === "number" &&
@@ -236,7 +240,12 @@ interface MaiImageTokens {
   imageOut: number;
 }
 
-function maiImage2p7Tokens(
+const usd = (value: number) =>
+  `$${Number.isInteger(value) ? value : value.toFixed(2)}`;
+
+function maiImageTokens(
+  model: string,
+  usdPerMillion: MaiImageUsdPerMillion,
   payload: Record<string, unknown>,
   hints?: CostHints
 ): MaiImageTokens | string {
@@ -248,10 +257,12 @@ function maiImage2p7Tokens(
     hints.imageOutputTokens === undefined
   ) {
     return (
-      "MAI-Image-2.7 bills text input at $5, image input at $8 and image " +
-      "output at $34 per 1M tokens. Pass costHints.inputTokens, " +
-      "costHints.imageInputTokens and costHints.imageOutputTokens from the " +
-      "response usage. No estimate is quoted without them."
+      `${model} bills text input at ${usd(usdPerMillion.textInput)}, image ` +
+      `input at ${usd(usdPerMillion.imageInput)} and image output at ` +
+      `${usd(usdPerMillion.imageOutput)} per 1M tokens. Pass ` +
+      "costHints.inputTokens, costHints.imageInputTokens and " +
+      "costHints.imageOutputTokens from the response usage. No estimate is " +
+      "quoted without them."
     );
   }
   const input = tokenCount(hints.inputTokens);
@@ -273,7 +284,7 @@ function maiImage2p7Tokens(
     }
     if (output !== imageOut) {
       return (
-        "MAI-Image-2.7 publishes no text-output rate. costHints.outputTokens " +
+        `${model} publishes no text-output rate. costHints.outputTokens ` +
         "must equal costHints.imageOutputTokens."
       );
     }
@@ -281,33 +292,51 @@ function maiImage2p7Tokens(
   return { text: input - imageIn, imageIn, imageOut };
 }
 
-const maiImage2p7: PerUnitPricing = {
-  kind: "perUnit",
-  unit: "tokens",
-  units: (payload, hints) => {
-    const tokens = maiImage2p7Tokens(payload, hints);
-    return typeof tokens === "string" ? undefined : tokens.imageOut;
-  },
-  select: [{ name: "component", pick: () => "image_output" }],
-  rates: {
-    text_input: MAI_2P7_TEXT_IN_PER_TOKEN,
-    image_input: MAI_2P7_IMAGE_IN_PER_TOKEN,
-    image_output: MAI_2P7_IMAGE_OUT_PER_TOKEN,
-  },
-  extra: (payload, hints) => {
-    const tokens = maiImage2p7Tokens(payload, hints);
-    if (typeof tokens === "string") return undefined;
-    return (
-      tokens.text * MAI_2P7_TEXT_IN_PER_TOKEN +
-      tokens.imageIn * MAI_2P7_IMAGE_IN_PER_TOKEN
-    );
-  },
-  warn: (payload, hints) => {
-    const tokens = maiImage2p7Tokens(payload, hints);
-    return typeof tokens === "string" ? [tokens] : [];
-  },
-  source: { url: "https://www.machgen.ai/pricing", asOf: "2026-12-07" },
-};
+function maiImagePricing(
+  model: string,
+  usdPerMillion: MaiImageUsdPerMillion
+): PerUnitPricing {
+  const textInput = usdPerMillion.textInput / 1e6;
+  const imageInput = usdPerMillion.imageInput / 1e6;
+  const imageOutput = usdPerMillion.imageOutput / 1e6;
+  const tokens = (payload: Record<string, unknown>, hints?: CostHints) =>
+    maiImageTokens(model, usdPerMillion, payload, hints);
+  return {
+    kind: "perUnit",
+    unit: "tokens",
+    units: (payload, hints) => {
+      const counted = tokens(payload, hints);
+      return typeof counted === "string" ? undefined : counted.imageOut;
+    },
+    select: [{ name: "component", pick: () => "image_output" }],
+    rates: {
+      text_input: textInput,
+      image_input: imageInput,
+      image_output: imageOutput,
+    },
+    extra: (payload, hints) => {
+      const counted = tokens(payload, hints);
+      if (typeof counted === "string") return undefined;
+      return counted.text * textInput + counted.imageIn * imageInput;
+    },
+    warn: (payload, hints) => {
+      const counted = tokens(payload, hints);
+      return typeof counted === "string" ? [counted] : [];
+    },
+    source: { url: "https://www.machgen.ai/pricing", asOf: "2026-12-07" },
+  };
+}
+
+const maiImage2p7 = maiImagePricing("MAI-Image-2.7", {
+  textInput: 5,
+  imageInput: 8,
+  imageOutput: 34,
+});
+const maiImage2p7Flash = maiImagePricing("MAI-Image-2.7-Flash", {
+  textInput: 1.75,
+  imageInput: 2.5,
+  imageOutput: 10,
+});
 
 export const machgenImages: Record<string, ModelPricing> = {
   "GPT-Image-2": imagePricing(
@@ -438,4 +467,5 @@ export const machgenImages: Record<string, ModelPricing> = {
   ),
   "Seedream-5.5": seedreamImage,
   "MAI-Image-2.7": maiImage2p7,
+  "MAI-Image-2.7-Flash": maiImage2p7Flash,
 };

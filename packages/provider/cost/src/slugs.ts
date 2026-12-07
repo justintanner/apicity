@@ -1078,8 +1078,10 @@ export const MODEL_SLUGS = {
     "Nano-Banana-2.1": "nb21",
     // Same model kie sells as seedream/5-5-*.
     "Seedream-5.5": "sd5p5",
-    // Same model fal and wavespeed sell as microsoft/mai-image-2.7/*.
+    // Same models fal and wavespeed sell as microsoft/mai-image-2.7/* and
+    // microsoft/mai-image-2.7-flash/*.
     "MAI-Image-2.7": "mai2p7",
+    "MAI-Image-2.7-Flash": "mai2p7f",
 
     "MiniMax-H3": "mmh3",
     "Seedance-2.5": "sd2p5",
@@ -2330,6 +2332,7 @@ export const MODEL_DISPLAY = {
     "Nano-Banana-2.1": "Nano Banana 2.1",
     "Seedream-5.5": "Seedream 5.5",
     "MAI-Image-2.7": "MAI Image 2.7",
+    "MAI-Image-2.7-Flash": "MAI Image 2.7 Flash",
 
     "MiniMax-H3": "MiniMax H3",
     "Seedance-2.5": "Seedance 2.5",

@@ -548,6 +548,7 @@ export const MACHGEN_IMAGE_MODELS = [
   "Nano-Banana-2.1",
   "Seedream-5.5",
   "MAI-Image-2.7",
+  "MAI-Image-2.7-Flash",
 ] as const;
 
 // The most I2I source images each image model takes: its i2i maxInputImages
@@ -564,6 +565,7 @@ export const MACHGEN_I2I_MAX_IMAGES: Readonly<Record<string, number>> = {
   "Nano-Banana-2.1": 14,
   "Seedream-5.5": 10,
   "MAI-Image-2.7": 5,
+  "MAI-Image-2.7-Flash": 5,
 };
 
 // MachGen's REST docs cap reference images at 9
@@ -768,6 +770,7 @@ const seedream: MachGenImageSurface = {
 const seedreamTasks = { T2I: seedream, I2I: seedream };
 // This account's GET /api/v0/models and /generate capability contract, read
 // 2026-12-07. Absent from /docs/models; listed on /pricing and /pricing.txt.
+// MAI-Image-2.7-Flash lists the same T2I and I2I surfaces as MAI-Image-2.7.
 const maiImage27I2i: MachGenImageSurface = {
   qualities: [],
   complexities: [],
@@ -800,6 +803,7 @@ export const MACHGEN_IMAGE_SURFACES: Readonly<
   "Nano-Banana-2.1": nanoBananaTasks,
   "Seedream-5.5": seedreamTasks,
   "MAI-Image-2.7": maiImage27Tasks,
+  "MAI-Image-2.7-Flash": maiImage27Tasks,
 };
 
 const isImageModel = (model: string): model is ImageModel =>

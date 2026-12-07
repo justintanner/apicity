@@ -220,3 +220,90 @@ describe("MachGen MAI-Image-2.7", () => {
     }
   }, 520000);
 });
+
+// https://www.machgen.ai/pricing and /pricing.txt (read 2026-12-07):
+// MAI-Image-2.7-Flash bills by token usage across all sizes: $1.75/1M text
+// input, $2.50/1M image input, and $10/1M image output. The recorded
+// 1024x1024 edit of cat1.jpg used 19 text-input, 768 image-input, and 1,017
+// image-output tokens (19*1.75 + 768*2.5 + 1017*10 = 12,123.25, billed as
+// 12,123 micros = $0.012123; task 18ffda88).
+const RECORDED_FLASH_MICROS = 12_123;
+
+const flashPayload: MachGenGenerateRequest = {
+  ...payload,
+  model: "MAI-Image-2.7-Flash",
+};
+
+describe("MachGen MAI-Image-2.7-Flash", () => {
+  it("edits one 1024 image and matches the token-billed receipt", async () => {
+    const recording = "machgen/mai-image-2-7-flash-i2i";
+    const live =
+      process.env.POLLY_MODE === "record" ||
+      (process.env.POLLY_MODE === "record-missing" &&
+        !recordingExists(recording));
+    const ctx = setupPolly(recording);
+    const apiKey = process.env.MACHGEN_API_KEY ?? "test-key";
+    const provider = createMachGen({ apiKey, timeout: 120000 });
+    try {
+      expect(
+        provider.api.v0.generate.schema.safeParse(flashPayload).success
+      ).toBe(true);
+      const upfront = computeEstimate({
+        provider: "machgen",
+        payload: flashPayload,
+      });
+      expect(upfront.usd).toBe(0);
+      expect(upfront.warnings).toHaveLength(1);
+      expect(upfront.warnings[0]).toContain("costHints.inputTokens");
+
+      const before = await balance(apiKey);
+      const task = await provider.api.v0.generate(flashPayload);
+      expect(task.task_id).toBeTruthy();
+      let status = await provider.api.v0.tasks(task.task_id);
+      for (
+        let attempt = 0;
+        attempt < 90 && !["COMPLETED", "FAILED"].includes(status.status);
+        attempt++
+      ) {
+        if (live && lastExchangeWasLive(recording))
+          await new Promise((resolve) => setTimeout(resolve, 5000));
+        status = await provider.api.v0.tasks(task.task_id);
+      }
+      const billing = await provider.api.v0.tasks.billing(task.task_id);
+      const after = await balance(apiKey);
+
+      expect(status.status, status.error_msg ?? "task did not complete").toBe(
+        "COMPLETED"
+      );
+      expect(status.task_output?.image).toMatch(/^https:\/\//);
+
+      const usage = status.usage as MaiUsage | undefined;
+      expect(usage).toMatchObject({
+        num_input_text_tokens: 19,
+        num_input_image_tokens: 768,
+        num_output_tokens: 1017,
+      });
+
+      const estimate = computeEstimate({
+        provider: "machgen",
+        payload: flashPayload,
+        costHints: {
+          inputTokens:
+            usage!.num_input_text_tokens + usage!.num_input_image_tokens,
+          imageInputTokens: usage!.num_input_image_tokens,
+          imageOutputTokens: usage!.num_output_tokens,
+          outputTokens: usage!.num_output_tokens,
+        },
+      });
+      expect(estimate.warnings).toEqual([]);
+      expect(estimate.rateAsOf).toBe("2026-12-07");
+      expect(Math.round(estimate.usd * 1e6)).toBe(RECORDED_FLASH_MICROS);
+      expect(billing.generation_credit_micros).toBe(0);
+      expect(billing.net_cost_micros).toBe(billing.generation_cost_micros);
+      expect(billing.generation_cost_micros).toBe(RECORDED_FLASH_MICROS);
+      expect(before - after).toBe(billing.net_cost_micros);
+    } finally {
+      await teardownPolly(ctx);
+    }
+  }, 520000);
+});

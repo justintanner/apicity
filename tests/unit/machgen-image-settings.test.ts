@@ -98,40 +98,52 @@ describe("MachGen image settings", () => {
     expect(Object.keys(MACHGEN_IMAGE_SURFACES)).toEqual([
       ...MACHGEN_IMAGE_MODELS,
     ]);
-    // Seedream 5.5 was registered from the 2026-11-20 docs page and
-    // MAI-Image-2.7 from the 2026-12-07 model list and /generate contract.
-    // The 2026-11-18 fixture stays the record of the models captured that day.
+    // Seedream 5.5 was registered from the 2026-11-20 docs page, and
+    // MAI-Image-2.7 and MAI-Image-2.7-Flash from the 2026-12-07 model list and
+    // /generate contract. The 2026-11-18 fixture stays the record of the
+    // models captured that day.
     const {
       "Seedream-5.5": seedream,
       "MAI-Image-2.7": maiImage27,
+      "MAI-Image-2.7-Flash": maiImage27Flash,
       ...registered
     } = MACHGEN_IMAGE_SURFACES;
     expect(registered).toEqual(evidence.surfaces);
-    const maiEvidence = JSON.parse(
-      readFileSync(
+    for (const [model, surfaces, file] of [
+      [
+        "MAI-Image-2.7",
+        maiImage27,
         "tests/fixtures/machgen-evidence/machgen-mai-image-2-7-2026-12-07.json",
-        "utf8"
-      )
-    ) as {
-      contract: { safetyIdentifier: boolean };
-      modelList: {
-        "MAI-Image-2.7": Record<"T2I" | "I2I", Record<string, unknown>>;
+      ],
+      [
+        "MAI-Image-2.7-Flash",
+        maiImage27Flash,
+        "tests/fixtures/machgen-evidence/machgen-mai-image-2-7-flash-2026-12-07.json",
+      ],
+    ] as const) {
+      const maiEvidence = JSON.parse(readFileSync(file, "utf8")) as {
+        contract: { modelId: string; safetyIdentifier: boolean };
+        modelList: Record<
+          string,
+          Record<"T2I" | "I2I", Record<string, unknown>>
+        >;
       };
-    };
-    for (const task of ["T2I", "I2I"] as const) {
-      const row = maiEvidence.modelList["MAI-Image-2.7"][task];
-      expect(maiImage27[task]).toEqual({
-        qualities: row.image_qualities,
-        complexities: row.image_complexities,
-        backgrounds: row.image_backgrounds,
-        outputFormats: row.output_formats,
-        defaultOutputFormat: row.default_output_format,
-        autoSize: row.supports_auto_image_size,
-        mask: row.supports_image_mask,
-        markup: row.supports_image_markup,
-        continuation: row.image_continuation !== null,
-        safetyIdentifier: maiEvidence.contract.safetyIdentifier,
-      });
+      expect(maiEvidence.contract.modelId).toBe(model);
+      for (const task of ["T2I", "I2I"] as const) {
+        const row = maiEvidence.modelList[model]![task];
+        expect(surfaces[task], `${model} ${task}`).toEqual({
+          qualities: row.image_qualities,
+          complexities: row.image_complexities,
+          backgrounds: row.image_backgrounds,
+          outputFormats: row.output_formats,
+          defaultOutputFormat: row.default_output_format,
+          autoSize: row.supports_auto_image_size,
+          mask: row.supports_image_mask,
+          markup: row.supports_image_markup,
+          continuation: row.image_continuation !== null,
+          safetyIdentifier: maiEvidence.contract.safetyIdentifier,
+        });
+      }
     }
     expect(seedream.T2I).toEqual(seedream.I2I);
     expect(seedream.T2I).toEqual({
@@ -149,7 +161,12 @@ describe("MachGen image settings", () => {
       resolutionTiers: ["1K", "1.5K", "2K"],
     });
     for (const model of MACHGEN_IMAGE_MODELS) {
-      if (model === "Seedream-5.5" || model === "MAI-Image-2.7") continue;
+      if (
+        model === "Seedream-5.5" ||
+        model === "MAI-Image-2.7" ||
+        model === "MAI-Image-2.7-Flash"
+      )
+        continue;
       for (const task of ["T2I", "I2I"] as const) {
         const row = evidence.modelList.models[model][task];
         expect(MACHGEN_IMAGE_SURFACES[model][task]).toEqual({
@@ -311,76 +328,84 @@ describe("MachGen image settings", () => {
     );
   });
 
-  it("accepts MAI-Image-2.7 settings and refuses unsupported controls", () => {
-    const sources = (count: number) =>
-      Array.from({ length: count }, (_, i) => `https://example.com/${i}.jpg`);
-    const i2iRequest = {
-      ...base,
-      model: "MAI-Image-2.7",
-      task_type: "I2I" as const,
-      src_image_urls: sources(5),
-      image_config: { width: 1024, height: 1024 },
-      image_output: { output_format: "png" as const },
-    };
-    expect(MachGenGenerateRequestSchema.parse(i2iRequest)).toEqual(i2iRequest);
-    const t2iTransparent = {
-      ...base,
-      model: "MAI-Image-2.7",
-      task_type: "T2I" as const,
-      image_config: { width: 1024, height: 1024 },
-      image_output: {
-        output_format: "png" as const,
-        background: "transparent" as const,
-      },
-    };
-    expect(MachGenGenerateRequestSchema.parse(t2iTransparent)).toEqual(
-      t2iTransparent
-    );
+  it.each(["MAI-Image-2.7", "MAI-Image-2.7-Flash"])(
+    "accepts %s settings and refuses unsupported controls",
+    (model) => {
+      const sources = (count: number) =>
+        Array.from({ length: count }, (_, i) => `https://example.com/${i}.jpg`);
+      const i2iRequest = {
+        ...base,
+        model,
+        task_type: "I2I" as const,
+        src_image_urls: sources(5),
+        image_config: { width: 1024, height: 1024 },
+        image_output: { output_format: "png" as const },
+      };
+      expect(MachGenGenerateRequestSchema.parse(i2iRequest)).toEqual(
+        i2iRequest
+      );
+      const t2iTransparent = {
+        ...base,
+        model,
+        task_type: "T2I" as const,
+        image_config: { width: 1024, height: 1024 },
+        image_output: {
+          output_format: "png" as const,
+          background: "transparent" as const,
+        },
+      };
+      expect(MachGenGenerateRequestSchema.parse(t2iTransparent)).toEqual(
+        t2iTransparent
+      );
 
-    const reject = (overrides: Record<string, unknown>, phrase: string) => {
-      const result = MachGenGenerateRequestSchema.safeParse({
-        ...i2iRequest,
-        src_image_urls: sources(1),
-        ...overrides,
-      });
-      expect(result.success, phrase).toBe(false);
-      if (!result.success)
-        expect(
-          result.error.issues.map((issue) => issue.message).join("\n")
-        ).toContain(phrase);
-    };
-    reject({ image_output: { output_format: "jpeg" } }, "output_format='jpeg'");
-    reject(
-      { image_output: { background: "transparent" } },
-      "background='transparent'"
-    );
-    reject(
-      {
-        task_type: "T2I",
-        src_image_urls: undefined,
-        image_output: { background: "opaque" },
-      },
-      "background='opaque'"
-    );
-    reject(
-      { image_config: { size_mode: "auto" } },
-      "Automatic image size requires"
-    );
-    reject(
-      { src_mask_url: "https://example.com/mask.png" },
-      "do not support image masks"
-    );
-    reject(
-      { src_markup_url: "https://example.com/markup.png" },
-      "do not support image markup"
-    );
-    reject(
-      { continuation_task_id: "previous" },
-      "do not support image continuation"
-    );
-    reject({ safety_identifier: "user-1" }, "safety_identifier");
-    reject({ src_image_urls: sources(6) }, "at most 5");
-  });
+      const reject = (overrides: Record<string, unknown>, phrase: string) => {
+        const result = MachGenGenerateRequestSchema.safeParse({
+          ...i2iRequest,
+          src_image_urls: sources(1),
+          ...overrides,
+        });
+        expect(result.success, phrase).toBe(false);
+        if (!result.success)
+          expect(
+            result.error.issues.map((issue) => issue.message).join("\n")
+          ).toContain(phrase);
+      };
+      reject(
+        { image_output: { output_format: "jpeg" } },
+        "output_format='jpeg'"
+      );
+      reject(
+        { image_output: { background: "transparent" } },
+        "background='transparent'"
+      );
+      reject(
+        {
+          task_type: "T2I",
+          src_image_urls: undefined,
+          image_output: { background: "opaque" },
+        },
+        "background='opaque'"
+      );
+      reject(
+        { image_config: { size_mode: "auto" } },
+        "Automatic image size requires"
+      );
+      reject(
+        { src_mask_url: "https://example.com/mask.png" },
+        "do not support image masks"
+      );
+      reject(
+        { src_markup_url: "https://example.com/markup.png" },
+        "do not support image markup"
+      );
+      reject(
+        { continuation_task_id: "previous" },
+        "do not support image continuation"
+      );
+      reject({ safety_identifier: "user-1" }, "safety_identifier");
+      reject({ src_image_urls: sources(6) }, "at most 5");
+    }
+  );
 
   it.each([
     {

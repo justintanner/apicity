@@ -658,6 +658,11 @@ export const FRONTIER = {
             dotPath: "api.v3.microsoft.maiImage2p7Flash.edit",
             pricingKey: "microsoft/mai-image-2.7-flash/edit",
           },
+          {
+            provider: "machgen",
+            dotPath: "api.v0.generate",
+            modelId: "MAI-Image-2.7-Flash",
+          },
         ],
       },
       {

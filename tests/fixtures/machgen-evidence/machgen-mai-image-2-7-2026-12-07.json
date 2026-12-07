@@ -1,0 +1,140 @@
+{
+  "capturedAt": "2026-12-07",
+  "source": "This account's GET https://api.machgen.ai/api/v0/models (model MAI-Image-2.7), GET https://api.machgen.ai/api/v0/billing/pricebook/public, https://www.machgen.ai/pricing, https://www.machgen.ai/pricing.txt, and the https://www.machgen.ai/generate capability bundle (3x02cxvl366od.js), all read 2026-12-07. Absent from /docs/models and llms-full.txt.",
+  "pricingPage": {
+    "url": "https://www.machgen.ai/pricing",
+    "textUrl": "https://www.machgen.ai/pricing.txt",
+    "textInputUsdPerMillion": 5,
+    "imageInputUsdPerMillion": 8,
+    "imageOutputUsdPerMillion": 34
+  },
+  "contract": {
+    "modelId": "MAI-Image-2.7",
+    "private": true,
+    "i2iMaxInputImages": 5,
+    "safetyIdentifier": false,
+    "imageUsagePricing": {
+      "baselineMicros": 35000,
+      "textInputCentsPerMillion": 500,
+      "imageInputCentsPerMillion": 800,
+      "imageOutputCentsPerMillion": 3400,
+      "maxInputTokens": 32000,
+      "maxOutputTokens": 4096,
+      "pixelsPerOutputToken": 1024,
+      "typicalImageTokens": 1024,
+      "maxEstimateOveragePercent": 5
+    }
+  },
+  "modelList": {
+    "MAI-Image-2.7": {
+      "T2I": {
+        "heights": [
+          768, 816, 848, 880, 960, 1024, 1280, 1360, 1536, 2048, 2720
+        ],
+        "aspect_ratios": [
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "3:2",
+          "2:3",
+          "21:9"
+        ],
+        "sizes": [
+          [1360, 768],
+          [1920, 816],
+          [1280, 848],
+          [2048, 880],
+          [1280, 960],
+          [1024, 1024],
+          [848, 1280],
+          [960, 1280],
+          [768, 1360],
+          [2048, 1360],
+          [2048, 1536],
+          [2720, 1536],
+          [1360, 2048],
+          [1536, 2048],
+          [2048, 2048],
+          [1536, 2720]
+        ],
+        "image_qualities": [],
+        "image_complexities": [],
+        "image_backgrounds": ["auto", "transparent"],
+        "output_formats": ["png"],
+        "default_output_format": "png",
+        "supports_auto_image_size": false,
+        "supports_image_mask": false,
+        "supports_image_markup": false,
+        "image_continuation": null,
+        "max_input_images": null
+      },
+      "I2I": {
+        "heights": [
+          768, 816, 848, 880, 960, 1024, 1280, 1360, 1536, 2048, 2720
+        ],
+        "aspect_ratios": [
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "3:2",
+          "2:3",
+          "21:9"
+        ],
+        "sizes": [
+          [1360, 768],
+          [1920, 816],
+          [1280, 848],
+          [2048, 880],
+          [1280, 960],
+          [1024, 1024],
+          [848, 1280],
+          [960, 1280],
+          [768, 1360],
+          [2048, 1360],
+          [2048, 1536],
+          [2720, 1536],
+          [1360, 2048],
+          [1536, 2048],
+          [2048, 2048],
+          [1536, 2720]
+        ],
+        "image_qualities": [],
+        "image_complexities": [],
+        "image_backgrounds": [],
+        "output_formats": ["png"],
+        "default_output_format": "png",
+        "supports_auto_image_size": false,
+        "supports_image_mask": false,
+        "supports_image_markup": false,
+        "image_continuation": null,
+        "max_input_images": 5
+      }
+    }
+  },
+  "pricebook": {
+    "model": "MAI-Image-2.7",
+    "unit": "PER_IMAGE",
+    "unit_price_micros": 35000,
+    "discount_percent": 0,
+    "generation_credit_percent": 0
+  },
+  "recordedReceipt": {
+    "taskId": "95a475f1-f9f6-437d-a03b-bf8a96e16220",
+    "taskType": "I2I",
+    "width": 1024,
+    "height": 1024,
+    "usage": {
+      "num_input_text_tokens": 19,
+      "num_input_image_tokens": 768,
+      "num_output_tokens": 1017,
+      "num_web_calls": 0
+    },
+    "generation_cost_micros": 40817,
+    "generation_credit_micros": 0,
+    "net_cost_micros": 40817
+  }
+}

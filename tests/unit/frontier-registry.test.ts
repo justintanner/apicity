@@ -1770,13 +1770,18 @@ describe("frontier image snapshots", () => {
     expect(machgenRows(i2i.endpointMap)).toEqual(
       machgenGenerate(
         [
+          "MAI-Image-2.7",
           "GPT Image 2.6 Sunburst (max)",
           "GPT Image 2.6 Flare (max)",
           "GPT Image 2.5 Sunburst (max)",
           "GPT Image 2.5 Flare (max)",
           "Seedream 5.5",
         ],
-        { ...MACHGEN_IMAGE_IDS, "Seedream 5.5": "Seedream-5.5" }
+        {
+          ...MACHGEN_IMAGE_IDS,
+          "MAI-Image-2.7": "MAI-Image-2.7",
+          "Seedream 5.5": "Seedream-5.5",
+        }
       )
     );
   });

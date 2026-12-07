@@ -875,6 +875,8 @@ describe("MachGen pricing", () => {
       "Nano-Banana-2.1",
       // Docs page re-read 2026-11-20, not the 2026-10-30 image pricebook.
       "Seedream-5.5",
+      // /pricing and /pricing.txt read 2026-12-07 (token-billed).
+      "MAI-Image-2.7",
     ])
       priced.add(model);
     // Priced from the 2026-11-30 pricebook (the Gemini Omni tests).
@@ -1232,20 +1234,25 @@ describe("MachGen pricing", () => {
               url: "https://www.machgen.ai/docs/rest_api/models/seedream-5-5",
               asOf: "2026-11-20",
             }
-          : row.kind === "perUnit" && row.unit === "images"
+          : model === "MAI-Image-2.7"
             ? {
-                url: "https://api.machgen.ai/api/v0/billing/pricebook/public",
-                asOf: "2026-10-30",
+                url: "https://www.machgen.ai/pricing",
+                asOf: "2026-12-07",
               }
-            : pricebookAsOf[model]
+            : row.kind === "perUnit" && row.unit === "images"
               ? {
                   url: "https://api.machgen.ai/api/v0/billing/pricebook/public",
-                  asOf: pricebookAsOf[model],
+                  asOf: "2026-10-30",
                 }
-              : {
-                  url: "https://www.machgen.ai/pricing",
-                  asOf: "2026-10-25",
-                }
+              : pricebookAsOf[model]
+                ? {
+                    url: "https://api.machgen.ai/api/v0/billing/pricebook/public",
+                    asOf: pricebookAsOf[model],
+                  }
+                : {
+                    url: "https://www.machgen.ai/pricing",
+                    asOf: "2026-10-25",
+                  }
       );
     }
     expect(MODEL_SLUGS.machgen).toEqual({
@@ -1257,6 +1264,7 @@ describe("MachGen pricing", () => {
       "Nano-Banana-2": "nb2",
       "Nano-Banana-2.1": "nb21",
       "Seedream-5.5": "sd5p5",
+      "MAI-Image-2.7": "mai2p7",
       "MiniMax-H3": "mmh3",
       "Seedance-2.5": "sd2p5",
       "Seedance-2.0": "sd2",

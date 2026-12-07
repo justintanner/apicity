@@ -351,6 +351,14 @@ describe("MachGen image tasks", () => {
         };
         generation_cost_micros: number;
       };
+      recordedT2iReceipt: {
+        usage: {
+          num_input_text_tokens: number;
+          num_input_image_tokens: number;
+          num_output_tokens: number;
+        };
+        generation_cost_micros: number;
+      };
     };
     const { pricingPage, contract } = flashEvidence;
     // /pricing.txt and the /generate contract state the same three rates.
@@ -398,12 +406,31 @@ describe("MachGen image tasks", () => {
       12
     );
 
+    const t2iReceipt = flashEvidence.recordedT2iReceipt;
     const t2i = quote(
       { task_type: "T2I", src_image_urls: undefined },
-      { inputTokens: 20, imageInputTokens: 0, imageOutputTokens: 1024 }
+      {
+        inputTokens:
+          t2iReceipt.usage.num_input_text_tokens +
+          t2iReceipt.usage.num_input_image_tokens,
+        imageInputTokens: t2iReceipt.usage.num_input_image_tokens,
+        imageOutputTokens: t2iReceipt.usage.num_output_tokens,
+        outputTokens: t2iReceipt.usage.num_output_tokens,
+      }
     );
     expect(t2i.warnings).toEqual([]);
-    expect(t2i.usd).toBeCloseTo(20 * 1.75e-6 + 1024 * 10e-6, 12);
+    expect(t2i.rateAsOf).toBe("2026-12-07");
+    expect(Math.round(t2i.usd * 1e6)).toBe(t2iReceipt.generation_cost_micros);
+    expect(t2i.usd).toBeCloseTo(
+      (t2iReceipt.usage.num_input_text_tokens *
+        pricingPage.textInputUsdPerMillion +
+        t2iReceipt.usage.num_input_image_tokens *
+          pricingPage.imageInputUsdPerMillion +
+        t2iReceipt.usage.num_output_tokens *
+          pricingPage.imageOutputUsdPerMillion) /
+        1e6,
+      12
+    );
 
     const unpriced = quote({});
     expect(unpriced.usd).toBe(0);

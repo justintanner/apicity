@@ -67,6 +67,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Pin MachGen `MAI-Image-2.7-Flash` text-to-image (`api.v0.generate`, `task_type: "T2I"`) with a recorded 1024×1024 prompt-only generation (task `bd5b540e`, 19 text-in, 0 image-in, 1,024 image-out tokens = 10,273.25 → 10,273 micros = $0.010273, exact match to billing and wallet delta). (ac-p3st0j)
+
 - `@apicity/machgen` `api.v0.generate` accepts `MAI-Image-2.7-Flash` for image-to-image (and text-to-image), with the same settings as `MAI-Image-2.7`: up to 5 public HTTP(S) JPEG or PNG input images, PNG output across 16 fixed sizes, and `auto`/`transparent` backgrounds on T2I. `@apicity/cost` prices it from `/pricing` (read 2026-12-07) by declared token usage at $1.75 per 1M text input tokens, $2.50 per 1M image input tokens, and $10 per 1M image output tokens (`costHints.inputTokens`, `costHints.imageInputTokens`, `costHints.imageOutputTokens`), and maps `machgen` on the frontier `i2i` #7 `MAI-Image-2.7-Flash` row. A recorded 1024×1024 edit of `cat1.jpg` billed 12,123 micros ($0.012123; 19 text-in, 768 image-in, 1,017 image-out tokens; task `18ffda88`). (ac-vc0rbz)
 
 - Map MachGen `MAI-Image-2.7` text-to-image (`api.v0.generate`, `task_type: "T2I"`) beside `fal` and `wavespeed` on the frontier `t2i` #4 `MAI-Image-2.7` row, backed by a recorded 1024×1024 prompt-only generation (task `426da13b`, 19 text-in, 0 image-in, 1,024 image-out tokens = 34,911 micros = $0.034911, exact match to billing and wallet delta). (ac-86b7rr)

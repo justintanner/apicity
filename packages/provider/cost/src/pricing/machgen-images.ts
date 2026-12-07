@@ -219,6 +219,9 @@ const seedreamImage: PerUnitPricing = {
 // 1024x1024 T2I call billed 19 * 5 + 1024 * 34 = 34,911 micros ($0.034911).
 // MAI-Image-2.7-Flash bills the same way at $1.75/1M text input, $2.50/1M
 // image input, and $10/1M image output (pricebook baseline 10,000 micros).
+// A recorded 1024x1024 I2I call billed 19 * 1.75 + 768 * 2.5 + 1017 * 10 =
+// 12,123.25 -> 12,123 micros ($0.012123), and a recorded 1024x1024 T2I call
+// billed 19 * 1.75 + 1024 * 10 = 10,273.25 -> 10,273 micros ($0.010273).
 interface MaiImageUsdPerMillion {
   textInput: number;
   imageInput: number;

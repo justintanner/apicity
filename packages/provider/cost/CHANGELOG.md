@@ -53,6 +53,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Pin the recorded 1024×1024 MachGen `MAI-Image-2.7-Flash` text-to-image (`POST api.v0.generate`, `task_type: "T2I"`) receipt against token-usage pricing (task `bd5b540e`, 19 text-in, 0 image-in, 1,024 image-out tokens = 10,273.25 → 10,273 micros = $0.010273). (ac-p3st0j)
+
 - Price MachGen `MAI-Image-2.7-Flash` (`POST api.v0.generate`, slug `mai2p7f`, display `"MAI Image 2.7 Flash"`, `source.asOf: "2026-12-07"`) by declared token usage at $1.75 per 1M text input tokens, $2.50 per 1M image input tokens, and $10 per 1M image output tokens (passing `costHints.inputTokens`, `costHints.imageInputTokens`, and `costHints.imageOutputTokens`; failing closed without them), and map `machgen` beside `fal` and `wavespeed` on the frontier `i2i` #7 `MAI-Image-2.7-Flash` row. Verified against a recorded 1024×1024 edit (task `18ffda88`, 12,123 micros = $0.012123). (ac-vc0rbz)
 
 - Map MachGen `MAI-Image-2.7` (`POST api.v0.generate`, `task_type: "T2I"`) beside `fal` and `wavespeed` on the frontier `t2i` #4 `MAI-Image-2.7` row, and pin the recorded 1024×1024 text-to-image receipt (task `426da13b`, 19 text-in, 0 image-in, 1,024 image-out tokens = 34,911 micros = $0.034911). (ac-86b7rr)

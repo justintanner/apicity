@@ -226,22 +226,31 @@ describe("MachGen MAI-Image-2.7", () => {
 // input, $2.50/1M image input, and $10/1M image output. The recorded
 // 1024x1024 edit of cat1.jpg used 19 text-input, 768 image-input, and 1,017
 // image-output tokens (19*1.75 + 768*2.5 + 1017*10 = 12,123.25, billed as
-// 12,123 micros = $0.012123; task 18ffda88).
+// 12,123 micros = $0.012123; task 18ffda88). The recorded 1024x1024
+// text-to-image call used 19 text-input, 0 image-input, and 1,024 image-output
+// tokens (19*1.75 + 1024*10 = 10,273.25, billed as 10,273 micros = $0.010273;
+// task bd5b540e).
 const RECORDED_FLASH_MICROS = 12_123;
+const RECORDED_FLASH_T2I_MICROS = 10_273;
 
 const flashPayload: MachGenGenerateRequest = {
   ...payload,
   model: "MAI-Image-2.7-Flash",
 };
 
+const flashT2iPayload: MachGenGenerateRequest = {
+  ...t2iPayload,
+  model: "MAI-Image-2.7-Flash",
+};
+
 describe("MachGen MAI-Image-2.7-Flash", () => {
   it("edits one 1024 image and matches the token-billed receipt", async () => {
-    const recording = "machgen/mai-image-2-7-flash-i2i";
+    const flashI2iRecording = "machgen/mai-image-2-7-flash-i2i";
     const live =
       process.env.POLLY_MODE === "record" ||
       (process.env.POLLY_MODE === "record-missing" &&
-        !recordingExists(recording));
-    const ctx = setupPolly(recording);
+        !recordingExists(flashI2iRecording));
+    const ctx = setupPolly(flashI2iRecording);
     const apiKey = process.env.MACHGEN_API_KEY ?? "test-key";
     const provider = createMachGen({ apiKey, timeout: 120000 });
     try {
@@ -265,7 +274,7 @@ describe("MachGen MAI-Image-2.7-Flash", () => {
         attempt < 90 && !["COMPLETED", "FAILED"].includes(status.status);
         attempt++
       ) {
-        if (live && lastExchangeWasLive(recording))
+        if (live && lastExchangeWasLive(flashI2iRecording))
           await new Promise((resolve) => setTimeout(resolve, 5000));
         status = await provider.api.v0.tasks(task.task_id);
       }
@@ -301,6 +310,78 @@ describe("MachGen MAI-Image-2.7-Flash", () => {
       expect(billing.generation_credit_micros).toBe(0);
       expect(billing.net_cost_micros).toBe(billing.generation_cost_micros);
       expect(billing.generation_cost_micros).toBe(RECORDED_FLASH_MICROS);
+      expect(before - after).toBe(billing.net_cost_micros);
+    } finally {
+      await teardownPolly(ctx);
+    }
+  }, 520000);
+
+  it("generates one 1024 image and matches the token-billed receipt", async () => {
+    const flashT2iRecording = "machgen/mai-image-2-7-flash-t2i";
+    const live =
+      process.env.POLLY_MODE === "record" ||
+      (process.env.POLLY_MODE === "record-missing" &&
+        !recordingExists(flashT2iRecording));
+    const ctx = setupPolly(flashT2iRecording);
+    const apiKey = process.env.MACHGEN_API_KEY ?? "test-key";
+    const provider = createMachGen({ apiKey, timeout: 120000 });
+    try {
+      expect(
+        provider.api.v0.generate.schema.safeParse(flashT2iPayload).success
+      ).toBe(true);
+      const upfront = computeEstimate({
+        provider: "machgen",
+        payload: flashT2iPayload,
+      });
+      expect(upfront.usd).toBe(0);
+      expect(upfront.warnings).toHaveLength(1);
+      expect(upfront.warnings[0]).toContain("costHints.inputTokens");
+
+      const before = await balance(apiKey);
+      const task = await provider.api.v0.generate(flashT2iPayload);
+      expect(task.task_id).toBeTruthy();
+      let status = await provider.api.v0.tasks(task.task_id);
+      for (
+        let attempt = 0;
+        attempt < 90 && !["COMPLETED", "FAILED"].includes(status.status);
+        attempt++
+      ) {
+        if (live && lastExchangeWasLive(flashT2iRecording))
+          await new Promise((resolve) => setTimeout(resolve, 5000));
+        status = await provider.api.v0.tasks(task.task_id);
+      }
+      const billing = await provider.api.v0.tasks.billing(task.task_id);
+      const after = await balance(apiKey);
+
+      expect(status.status, status.error_msg ?? "task did not complete").toBe(
+        "COMPLETED"
+      );
+      expect(status.task_output?.image).toMatch(/^https:\/\//);
+
+      const usage = status.usage as MaiUsage | undefined;
+      expect(usage).toMatchObject({
+        num_input_text_tokens: 19,
+        num_input_image_tokens: 0,
+        num_output_tokens: 1024,
+      });
+
+      const estimate = computeEstimate({
+        provider: "machgen",
+        payload: flashT2iPayload,
+        costHints: {
+          inputTokens:
+            usage!.num_input_text_tokens + usage!.num_input_image_tokens,
+          imageInputTokens: usage!.num_input_image_tokens,
+          imageOutputTokens: usage!.num_output_tokens,
+          outputTokens: usage!.num_output_tokens,
+        },
+      });
+      expect(estimate.warnings).toEqual([]);
+      expect(estimate.rateAsOf).toBe("2026-12-07");
+      expect(Math.round(estimate.usd * 1e6)).toBe(RECORDED_FLASH_T2I_MICROS);
+      expect(billing.generation_credit_micros).toBe(0);
+      expect(billing.net_cost_micros).toBe(billing.generation_cost_micros);
+      expect(billing.generation_cost_micros).toBe(RECORDED_FLASH_T2I_MICROS);
       expect(before - after).toBe(billing.net_cost_micros);
     } finally {
       await teardownPolly(ctx);

@@ -4793,12 +4793,17 @@ export const kie: Record<string, ModelPricing> = {
     rate: { input: 1.4, output: 8.4, cacheRead: 0.14, cacheWrite: 1.75 },
     source: pricePage("https://kie.ai/gpt-5-6?model=gpt-5-6-sol", "2026-11-04"),
   },
+  // gpt-5-6-luna: 20 / 120 / 2 / 25 credits per million tokens for input,
+  // output, cached input and cache writes since the 2026-12-08 feed
+  // (tests/fixtures/kie-pricing-evidence/chat-models-2026-12-08.json). KIE's
+  // list price is unchanged; its discount fell from 72% to 50%, up from
+  // 11.2 / 67.2 / 1.12 / 14 credits on 2026-11-04 (ac-6l0ej0).
   "gpt-5-6-luna": {
     kind: "tokens",
-    rate: { input: 0.056, output: 0.336, cacheRead: 0.0056, cacheWrite: 0.07 },
+    rate: { input: 0.1, output: 0.6, cacheRead: 0.01, cacheWrite: 0.125 },
     source: pricePage(
       "https://kie.ai/gpt-5-6?model=gpt-5-6-luna",
-      "2026-11-04"
+      "2026-12-08"
     ),
   },
   "grok-4-5": {

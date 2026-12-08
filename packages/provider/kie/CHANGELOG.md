@@ -140,6 +140,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The chat model `gpt-5-6-luna` is billed by KIE at 20 / 120 / 2 / 25 credits per million input, output, cached-input and cache-write tokens since 2026-12-08, up from 11.2 / 67.2 / 1.12 / 14 (KIE's discount fell from 72% to 50%); `@apicity/cost` follows. The request and response shapes are unchanged (ac-6l0ej0).
+
 - Widened input limits to the docs as re-read on 2026-11-19: `google/nano-banana` and `google/nano-banana-edit` `prompt` up to 20000 characters (was 5000); `kling-2.6/text-to-video` and `kling-2.6/image-to-video` `prompt` up to 2500 (was 1000); `kling/v2-5-turbo-image-to-video-pro` `negative_prompt` up to 2496 (was 500); `qwen2/text-to-image` `prompt` up to 5000 (was 800); `seedream/5-pro-text-to-image` and `seedream/5-pro-image-to-image` `prompt` up to 5000 (was 3000; minimum stays 3); `grok-imagine/image-to-image` `image_urls` takes 1-5 URLs (was exactly 1), so `GrokImageToImageRequestSchema`'s `image_urls` is now a `string[]` rather than a one-element tuple. The descriptors follow (ac-r04q6v).
 
 - `bytedance/seedance-2-mini` `duration` takes -1 (automatic length; KIE bills the generated length) next to 4-15, as the docs define it on 2026-11-20. The default stays 5, and the descriptor lists `-1, 4-15` as its enum (ac-6n1pli).

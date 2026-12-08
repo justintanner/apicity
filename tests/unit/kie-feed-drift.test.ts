@@ -683,16 +683,16 @@ describe("KIE feed drift", () => {
         JSON.stringify({
           ...JSON.parse(await readFile(FIXTURE, "utf8")),
           records: [
-            row("gpt-5.6-luna, chat, Input", "chat", "11.2", "0.056", luna),
-            row("gpt-5.6-luna, chat, Output", "chat", "67.2", "0.336", luna),
+            row("gpt-5.6-luna, chat, Input", "chat", "20", "0.10", luna),
+            row("gpt-5.6-luna, chat, Output", "chat", "120", "0.60", luna),
+            row("gpt-5.6-luna, chat, Cached Input", "chat", "2", "0.01", luna),
             row(
-              "gpt-5.6-luna, chat, Cached Input",
+              "gpt-5.6-luna, chat, Cache Writes",
               "chat",
-              "1.12",
-              "0.0056",
+              "25",
+              "0.125",
               luna
             ),
-            row("gpt-5.6-luna, chat, Cache Writes", "chat", "14", "0.07", luna),
             // The operation says output. The role is the last clause.
             row(
               "gpt-5-2, SVG output, Input",
@@ -724,7 +724,7 @@ describe("KIE feed drift", () => {
       expect(result.same).toBe(5);
       expect(result.compared).toBe(5);
       expect(PRICING.kie["gpt-5-6-luna"]).toMatchObject({
-        rate: { input: 0.056, output: 0.336 },
+        rate: { input: 0.1, output: 0.6 },
       });
       expect(PRICING.kie["gpt-6-sol"]).toMatchObject({
         rate: { input: 0.6, output: 3 },

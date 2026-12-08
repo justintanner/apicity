@@ -7,6 +7,7 @@ import {
 } from "@apicity/cost";
 import { PRICING } from "../../packages/provider/cost/src/pricing/index";
 import evidence from "../fixtures/kie-pricing-evidence/chat-models-2026-11-04.json";
+import repriced from "../fixtures/kie-pricing-evidence/chat-models-2026-12-08.json";
 
 const counts: CostHints = {
   inputTokens: 1_000_000,
@@ -23,8 +24,34 @@ const estimate = (model: string, costHints?: CostHints, payload = {}) =>
     costHints,
   });
 
+// A model KIE has repriced since the 2026-11-04 capture carries its later
+// rates in a dated file of its own; the earlier capture stays as read.
+const supersededIds = new Set(repriced.models.map(({ id }) => id));
+const publishedModels = [
+  ...evidence.models.filter(({ id }) => !supersededIds.has(id)),
+  ...repriced.models,
+];
+
 describe("KIE published chat rates", () => {
-  it.each(evidence.models)(
+  it("reprices gpt-5-6-luna from the 2026-12-08 feed rows", () => {
+    const [luna] = repriced.models;
+    expect(luna.id).toBe("gpt-5-6-luna");
+    const credits = Object.fromEntries(
+      luna.feedRows.map((row) => [
+        row.modelDescription.split(", ").at(-1),
+        Number(row.creditPrice) * repriced.creditUsd,
+      ])
+    );
+    expect(credits).toEqual({
+      Input: luna.ratesUsdPerMillion.input,
+      Output: luna.ratesUsdPerMillion.output,
+      "Cached Input": luna.ratesUsdPerMillion.cacheRead,
+      "Cache Writes": luna.ratesUsdPerMillion.cacheWrite,
+    });
+    expect(PRICING.kie["gpt-5-6-luna"].source.asOf).toBe("2026-12-08");
+  });
+
+  it.each(publishedModels)(
     "prices $id using the public credit basis",
     (model) => {
       const rate = model.ratesUsdPerMillion;

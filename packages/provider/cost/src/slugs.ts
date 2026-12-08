@@ -90,6 +90,10 @@ export const MODEL_SLUGS = {
     "happyhorse-1-1/image-to-video": "hh1p1",
     "happyhorse-1-1/reference-to-video": "hh1p1",
 
+    // Video — HappyWan. Prime bills its own rates, so its own slug.
+    "happywan/video": "hw",
+    "happywan/video-prime": "hwp",
+
     // Video — MiniMax H3 (Hailuo 03)
     "minimax-h3/text-to-video": "mmh3",
     "minimax-h3/image-to-video": "mmh3",
@@ -1339,6 +1343,8 @@ export const MODEL_DISPLAY = {
     "happyhorse-1-1/text-to-video": "HappyHorse 1.1",
     "happyhorse-1-1/image-to-video": "HappyHorse 1.1",
     "happyhorse-1-1/reference-to-video": "HappyHorse 1.1",
+    "happywan/video": "HappyWan",
+    "happywan/video-prime": "HappyWan Prime",
 
     "minimax-h3/text-to-video": "MiniMax H3",
     "minimax-h3/image-to-video": "MiniMax H3",

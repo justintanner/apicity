@@ -191,6 +191,8 @@ import {
   Ltx25FastAudioToVideoRequestSchema,
   Ltx25ProTextToVideoRequestSchema,
   Ltx25ProImageToVideoRequestSchema,
+  HappyWanVideoRequestSchema,
+  HappyWanVideoPrimeRequestSchema,
   NanoBanana2LiteRequestSchema,
   GptImageToImageRequestSchema,
   GptImage15TextToImageRequestSchema,
@@ -523,6 +525,8 @@ export const CREATE_TASK_GUARDS = {
   "ltx/2-5-fast-audio-to-video": Ltx25FastAudioToVideoRequestSchema,
   "ltx/2-5-pro-text-to-video": Ltx25ProTextToVideoRequestSchema,
   "ltx/2-5-pro-image-to-video": Ltx25ProImageToVideoRequestSchema,
+  "happywan/video": HappyWanVideoRequestSchema,
+  "happywan/video-prime": HappyWanVideoPrimeRequestSchema,
 } as const satisfies Record<KieMediaModel, z.ZodType>;
 
 function validateCreateTaskRequest(req: MediaGenerationRequest): void {

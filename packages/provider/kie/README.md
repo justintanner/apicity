@@ -1314,6 +1314,57 @@ and 20.4 ($0.102) at 1080p; the image adds nothing. A recorded 6 s clip at
 [LTX 2.5 Pro Image-to-Video](https://docs.kie.ai/market/ltx/2-5-pro-image-to-video.md)
 page.
 
+## HappyWan video
+
+`happywan/video` and `happywan/video-prime` take the same inputs. One
+request does text-to-video (`prompt`), first and last frames
+(`first_frame_url`, `last_frame_url`), multi-reference video
+(`reference_image_urls`, `reference_video_urls`, `reference_audio_urls`,
+called Image1, Video1, Audio1 in the prompt), and editing or extending a
+video (`reference_task_type` `edit` or `extend` with `reference_video_urls`
+and `aspect_ratio` `adaptive`; `edit` keeps `duration` at -1). The frame
+inputs cannot be combined with the reference lists. `resolution` is `480P`,
+`720P` or `1080P` (default), and `duration` is 2-45 seconds or -1 (default),
+which lets the model pick the length.
+
+```typescript
+const happyWan = await kie.post.api.v1.jobs.createTask({
+  model: "happywan/video",
+  input: {
+    prompt: "A red paper kite rises over a green hill on a windy morning",
+    resolution: "480P",
+    aspect_ratio: "16:9",
+    duration: 2,
+  },
+});
+
+const happyWanExtend = await kie.post.api.v1.jobs.createTask({
+  model: "happywan/video-prime",
+  input: {
+    prompt: "Continue Video1: the kite climbs into the clouds",
+    reference_video_urls: ["https://example.com/kite.mp4"],
+    reference_task_type: "extend",
+    resolution: "720P",
+    duration: 5,
+  },
+});
+
+console.log(happyWan.data?.taskId, happyWanExtend.data?.taskId);
+```
+
+Both bill per second of video by resolution, including the seconds of the
+`reference_video_urls` clips. HappyWan Video bills 10 / 20 / 40 credits
+($0.05 / $0.10 / $0.20) per second at 480P / 720P / 1080P, input seconds at
+the same rate. Prime bills output video at 13.6 / 28 / 56 credits ($0.068 /
+$0.14 / $0.28) and input video at 8.16 / 16.8 / 33.6 credits ($0.0408 /
+$0.084 / $0.168) per second. With `duration: -1` the length the model picks
+is billed, so `@apicity/cost` needs `costHints.durationSeconds` for it, and
+`costHints.inputDurationSeconds` for reference clips. Recorded 2 s clips at
+480P billed 20 credits ($0.10) and 27.2 credits ($0.136). See KIE's
+[HappyWan Video](https://docs.kie.ai/market/happywan/video.md) and
+[HappyWan Video Prime](https://docs.kie.ai/market/happywan/video-prime.md)
+pages.
+
 ## Real-world example: Kling 3.0 Turbo createTask payloads
 
 KIE's Kling 3.0 Turbo Quick Start exposes two createTask slugs:

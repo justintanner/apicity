@@ -55,6 +55,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- KIE HappyWan Video (`happywan/video`) is priced per second by resolution at
+  0.05 / 0.10 / 0.20 USD (10 / 20 / 40 credits) at 480P / 720P / 1080P, on the
+  output seconds plus the `reference_video_urls` seconds at the same rate.
+  HappyWan Video Prime (`happywan/video-prime`) is priced at 0.068 / 0.14 /
+  0.28 USD (13.6 / 28 / 56 credits) per output second, plus 0.0408 / 0.084 /
+  0.168 USD (8.16 / 16.8 / 33.6 credits) per input video second as an extra.
+  Both default to 1080P. The default `duration: -1` bills the length the model
+  picks, so it needs `costHints.durationSeconds`; reference clips need
+  `costHints.inputDurationSeconds`. Rates from the feed rows and the models API
+  pricingDesc read 2026-12-08, which agree; recorded 2 s clips at 480P billed
+  20 and 27.2 credits (ac-6l0ej0).
+
 - Pin the recorded 1024×1024 MachGen `MAI-Image-2.7-Flash` text-to-image (`POST api.v0.generate`, `task_type: "T2I"`) receipt against token-usage pricing (task `bd5b540e`, 19 text-in, 0 image-in, 1,024 image-out tokens = 10,273.25 → 10,273 micros = $0.010273). (ac-p3st0j)
 
 - Price MachGen `MAI-Image-2.7-Flash` (`POST api.v0.generate`, slug `mai2p7f`, display `"MAI Image 2.7 Flash"`, `source.asOf: "2026-12-07"`) by declared token usage at $1.75 per 1M text input tokens, $2.50 per 1M image input tokens, and $10 per 1M image output tokens (passing `costHints.inputTokens`, `costHints.imageInputTokens`, and `costHints.imageOutputTokens`; failing closed without them), and map `machgen` beside `fal` and `wavespeed` on the frontier `i2i` #7 `MAI-Image-2.7-Flash` row. Verified against a recorded 1024×1024 edit (task `18ffda88`, 12,123 micros = $0.012123). (ac-vc0rbz)

@@ -4,6 +4,10 @@ import {
   Ltx25AspectRatioSchema,
   Ltx25FastResolutionSchema,
   Ltx25ProResolutionSchema,
+  HappyWanAspectRatioSchema,
+  HappyWanOutputFormatSchema,
+  HappyWanReferenceTaskTypeSchema,
+  HappyWanResolutionSchema,
   ElevenLabsTextToSpeechNumericContract,
   GoogleGeminiTtsAccentSchema,
   GoogleGemini38TtsVoiceNameSchema,
@@ -711,6 +715,99 @@ const ltx25SeedField = {
   description: "Random seed 0-2147483647; random when omitted",
 } as const;
 
+// HappyWan Video and Video Prime publish the same inputs
+// (https://docs.kie.ai/market/happywan/video and .../video-prime).
+const happyWanVideoFields = {
+  prompt: {
+    type: "string",
+    maxLength: 20000,
+    description:
+      "Text prompt, up to 20,000 characters; refer to reference media as Image1, Video1, Audio1 in array order. Optional when any image, video or audio input is given",
+  },
+  first_frame_url: {
+    type: "string",
+    description:
+      "First-frame image URL (JPG/PNG/BMP/WEBP/HEIC/HEIF/TIFF/GIF, up to 30 MB, each side 240-8000 px); cannot be combined with any reference_*_urls",
+  },
+  last_frame_url: {
+    type: "string",
+    description:
+      "Last-frame image URL, alone or with first_frame_url; cannot be combined with any reference_*_urls",
+  },
+  reference_image_urls: {
+    type: "array",
+    items: { type: "string" },
+    maxItems: 50,
+    description:
+      "Up to 50 reference images, Image1, Image2 ... in array order; not with first_frame_url / last_frame_url",
+  },
+  reference_video_urls: {
+    type: "array",
+    items: { type: "string" },
+    maxItems: 10,
+    description:
+      "Up to 10 reference videos (MP4/MOV, each 2-45 s, 45 s in total; input plus output at most 90 s), Video1, Video2 ... in array order. Required by edit and extend; their seconds are billed too",
+  },
+  reference_audio_urls: {
+    type: "array",
+    items: { type: "string" },
+    maxItems: 10,
+    description:
+      "Up to 10 reference audio clips (MP3/WAV, each 2-45 s, 45 s in total), Audio1, Audio2 ... in array order",
+  },
+  reference_task_type: {
+    type: "string",
+    enum: HappyWanReferenceTaskTypeSchema.options,
+    default: "auto",
+    description:
+      "How the inputs are used (default auto): reference, edit (edit the input video) or extend (continue it); edit and extend need reference_video_urls and aspect_ratio adaptive, and edit needs duration -1",
+  },
+  resolution: {
+    type: "string",
+    enum: HappyWanResolutionSchema.options,
+    default: "1080P",
+    description:
+      "Output resolution (default 1080P); billing depends on resolution",
+  },
+  aspect_ratio: {
+    type: "string",
+    enum: HappyWanAspectRatioSchema.options,
+    default: "adaptive",
+    description:
+      "Output aspect ratio (default adaptive, picked from the inputs and prompt)",
+  },
+  duration: {
+    type: "integer",
+    minimum: -1,
+    maximum: 45,
+    default: -1,
+    description:
+      "Output seconds: -1 (default, the model picks the length, which is billed) or 2-45",
+  },
+  audio: {
+    type: "boolean",
+    default: true,
+    description: "Whether the output video has sound (default true)",
+  },
+  output_format: {
+    type: "string",
+    enum: HappyWanOutputFormatSchema.options,
+    default: "mp4",
+    description: "Output container (default mp4)",
+  },
+  return_last_frame: {
+    type: "boolean",
+    default: false,
+    description:
+      "Also return the output's last frame as a JPEG, lastFrameUrl (default false)",
+  },
+  nsfw_checker: {
+    type: "boolean",
+    default: false,
+    description: "Extra content filtering (default false)",
+  },
+} as const;
+
 export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
   // https://docs.kie.ai/market/vidu-q4/image-to-video
   "vidu-q4/image-to-video": {
@@ -854,6 +951,16 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
       duration: ltx25ProDurationField,
       seed: ltx25SeedField,
     },
+  },
+  // https://docs.kie.ai/market/happywan/video
+  "happywan/video": {
+    type: "video",
+    fields: happyWanVideoFields,
+  },
+  // https://docs.kie.ai/market/happywan/video-prime
+  "happywan/video-prime": {
+    type: "video",
+    fields: happyWanVideoFields,
   },
   "kling-3.0/video": {
     type: "video",

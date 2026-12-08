@@ -11,6 +11,7 @@ import {
 } from "../../scripts/lib/kie-pricing-evidence-paths.mjs";
 import { buildReconciliationManifest } from "../../scripts/lib/kie-pricing-reconciliation.mjs";
 import { feedDrift } from "../../scripts/lib/kie-feed-drift.mjs";
+import happyWan from "../fixtures/kie-pricing-evidence/happywan-2026-12-08.json";
 
 // scripts/kie-feed-drift.mjs compares the table with a live pull, which CI cannot
 // make. These hold its comparator to the frozen pull and to the rows one live pull
@@ -1059,6 +1060,101 @@ describe("KIE feed drift", () => {
           key: proI2v,
           variant: "1080p",
           tableUsd: 0.102,
+        }),
+      ]);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  // HappyWan rows name the resolution in uppercase ("480P"), and the anchor's
+  // model query maps each row to its key. Prime prints its output video and
+  // its input reference video apart: the output rows are the resolution
+  // cells, and the input rows are the extra, which the representative case
+  // prices for one 5 s clip, so the feed-unit rule scales the per-second row
+  // by five (2026-12-08 feed, ac-6l0ej0).
+  it("compares the HappyWan rows, Prime's input-video extra included", async () => {
+    const row = (
+      {
+        modelDescription,
+        creditPrice,
+        usdPrice,
+        anchor,
+      }: (typeof happyWan.feed.rows)[number],
+      overrides: { creditPrice?: string; usdPrice?: string } = {}
+    ) => ({
+      occurrenceId: `sha256:${modelDescription}#1`,
+      rowHash: `sha256:${modelDescription}`,
+      semanticKey: `sha256:${modelDescription}`,
+      raw: {
+        modelDescription,
+        interfaceType: "video",
+        provider: "Wan",
+        creditPrice: overrides.creditPrice ?? creditPrice,
+        creditUnit: "per second",
+        usdPrice: overrides.usdPrice ?? usdPrice,
+        anchor,
+      },
+    });
+    const rows = happyWan.feed.rows;
+    expect(rows.map(({ modelDescription }) => modelDescription)).toEqual([
+      "HappyWan, video generation, 480P",
+      "HappyWan, video generation, 720P",
+      "HappyWan, video generation, 1080P",
+      "HappyWan Prime, video generation, 480P output video",
+      "HappyWan Prime, video generation, 720P output video",
+      "HappyWan Prime, video generation, 1080P output video",
+      "HappyWan Prime, video generation, 480P input video",
+      "HappyWan Prime, video generation, 720P input video",
+      "HappyWan Prime, video generation, 1080P input video",
+    ]);
+    const dir = await mkdtemp(path.join(tmpdir(), "kie-feed-drift-test-"));
+    try {
+      const write = async (records: ReturnType<typeof row>[]) => {
+        const file = path.join(dir, "snapshot.json");
+        await writeFile(
+          file,
+          JSON.stringify({
+            ...JSON.parse(await readFile(FIXTURE, "utf8")),
+            records,
+          })
+        );
+        return report(
+          await build({ snapshotPath: file, metadataPath: file, live: true })
+        );
+      };
+      const result = await write(rows.map((feedRow) => row(feedRow)));
+      expect(result.differ).toEqual([]);
+      expect(result.same).toBe(9);
+      expect(result.compared).toBe(9);
+      expect(result.notCompared).toEqual([]);
+
+      const moved = await write([
+        row(rows[0]),
+        row(rows[1], { creditPrice: "22", usdPrice: "0.11" }),
+        row(rows[2]),
+        row(rows[3]),
+        row(rows[4]),
+        row(rows[5], { creditPrice: "60", usdPrice: "0.30" }),
+        row(rows[6], { creditPrice: "9", usdPrice: "0.045" }),
+        row(rows[7]),
+        row(rows[8]),
+      ]);
+      expect(moved.differ).toEqual([
+        expect.objectContaining({
+          key: "happywan/video",
+          variant: "720P",
+          tableUsd: 0.1,
+        }),
+        expect.objectContaining({
+          key: "happywan/video-prime",
+          variant: "1080P",
+          tableUsd: 0.28,
+        }),
+        expect.objectContaining({
+          key: "happywan/video-prime",
+          variant: "extra",
+          tableUsd: expect.closeTo(5 * 0.0408, 12),
         }),
       ]);
     } finally {

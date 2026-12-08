@@ -550,6 +550,78 @@ const wan30Video = (
   source: pricePage(url, asOf),
 });
 
+// happywan/video-prime bills output seconds at the output rate and the
+// reference_video_urls clips' seconds at a separate, lower input rate, both by
+// the request's resolution ("generated video ... input reference video ...",
+// models pricingDesc read 2026-12-08). The output side is the units, exactly
+// as wan30Video reads it (-1 resolves through costHints.durationSeconds or
+// fails closed); the input side is the exact `extra`, from the declared
+// costHints.inputDurationSeconds. No video input adds 0; clips without a
+// declared length, or a malformed list, fail the estimate closed.
+const happyWanPrimeInputRates: Record<string, number> = {
+  "480P": 0.0408,
+  "720P": 0.084,
+  "1080P": 0.168,
+};
+
+const happyWanResolution = (p: Record<string, unknown>): string =>
+  inputResolution(p) ?? "1080P";
+
+const happyWanPrimeInputExtra = (
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined => {
+  const video = referenceVideoInput(p);
+  if (video === undefined) return undefined;
+  if (!video) return 0;
+  const input = hintInputSeconds(hints);
+  const rate = happyWanPrimeInputRates[happyWanResolution(p)];
+  return input === undefined || rate === undefined ? undefined : input * rate;
+};
+
+// Names the missing input-side declaration, as inputDurationWarning does for
+// the single-rate rule, with Prime's two-rate wording.
+const happyWanPrimeWarning =
+  (key: string) =>
+  (p: Record<string, unknown>, hints?: CostHints): string[] => {
+    if (wan30Seconds(p, hints) === undefined) return [];
+    const video = referenceVideoInput(p);
+    if (video === undefined) {
+      return [
+        `kie '${key}': reference_video_urls is not an array, so the input ` +
+          "video duration cannot be counted; the page bills input video " +
+          "seconds at the input rate on top of output seconds. Pass the " +
+          "clip URLs as an array and declare their total length as " +
+          "costHints.inputDurationSeconds",
+      ];
+    }
+    if (video && hintInputSeconds(hints) === undefined) {
+      return [
+        `kie '${key}': reference_video_urls carry no clip duration in the ` +
+          "request and the page bills input video seconds at the input " +
+          "rate on top of output seconds; declare the clips' total length " +
+          "as costHints.inputDurationSeconds",
+      ];
+    }
+    return [];
+  };
+
+const happyWanVideoPrime = (
+  key: string,
+  rates: Record<string, number>,
+  url: string,
+  asOf: string
+): ModelPricing => ({
+  kind: "perUnit",
+  unit: "seconds",
+  units: wan30Seconds,
+  select: [{ name: "resolution", pick: happyWanResolution }],
+  rates,
+  extra: happyWanPrimeInputExtra,
+  warn: happyWanPrimeWarning(key),
+  source: pricePage(url, asOf),
+});
+
 const hasVideoListInput = (p: Record<string, unknown>): boolean => {
   const videoList = asObject(p.input)?.video_list;
   return Array.isArray(videoList) && videoList.length > 0;
@@ -2221,6 +2293,33 @@ export const kie: Record<string, ModelPricing> = {
     { "480P": 0.0612, "720P": 0.126, "1080P": 0.252 },
     "https://kie.ai/wan3.0-video-prime",
     "2026-08-25"
+  ),
+
+  // HappyWan (https://docs.kie.ai/market/happywan/video and .../video-prime,
+  // read 2026-12-08). Both bill per second by resolution, 1080P by default.
+  // Evidence: tests/fixtures/kie-pricing-evidence/happywan-2026-12-08.json
+  // (the live feed rows and the models API pricingDesc, which agree).
+  //
+  // happywan/video: 10 / 20 / 40 credits ($0.05 / $0.10 / $0.20) per second
+  // at 480P / 720P / 1080P, on "output video duration + total duration of the
+  // input videos in reference_video_urls" ("input video seconds are billed at
+  // the same rate as output seconds"): Wan 3.0's rule, so wan30Video. The
+  // default `duration: -1` bills the length the model picks, which the
+  // request does not carry, so it needs costHints.durationSeconds.
+  "happywan/video": wan30Video(
+    "happywan/video",
+    { "480P": 0.05, "720P": 0.1, "1080P": 0.2 },
+    "https://kie.ai/happywan?model=happywan%2Fvideo",
+    "2026-12-08"
+  ),
+  // happywan/video-prime: output video 13.6 / 28 / 56 credits ($0.068 /
+  // $0.14 / $0.28) per second, and input reference video 8.16 / 16.8 / 33.6
+  // credits ($0.0408 / $0.084 / $0.168) per second, at 480P / 720P / 1080P.
+  "happywan/video-prime": happyWanVideoPrime(
+    "happywan/video-prime",
+    { "480P": 0.068, "720P": 0.14, "1080P": 0.28 },
+    "https://kie.ai/happywan?model=happywan%2Fvideo-prime",
+    "2026-12-08"
   ),
 
   // wan/2.7 video — resolution-tiered per second as of the 2026-08-06 pull

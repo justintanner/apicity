@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Price a Google Flow extension (`v1.videos.extend`) as Omni 1.2 Flash added seconds: 3 credits a second at 720p and 1 at 360p, for 3 to 10 seconds (default 8). Without `resolution`, pass the source's as `costHints.inputResolution`; with neither the estimate quotes 720p, the upper bound, and warns. `veo-3.1-fast`, `veo-3.1-quality`, `veo-3.1-lite`, `veo-3.1-lite-low-priority`, and `omni-flash` — all of which the provider already refuses with HTTP 400 at zero cost since Google removed Veo extend on 2026-11-18 — estimate as unavailable (ac-fvgduo).
+
+- Value a Google AI Plus credit at $0.025, down from $0.04, after Google cut the plan from $7.99 to $4.99 a month for the same 200 Flow credits (re-read 2026-12-08). Veo 3.1 Fast on Plus is $0.50 (was $0.80) (ac-fvgduo).
+
 - Estimate WaveSpeed Gemini Omni 1.1 Flash text-, image-, and reference-to-video at $0.035 per second for 360p. A three-second clip costs $0.105 (ac-ld1lbt).
 
 - Estimate WaveSpeed Seedream 5.5 edits at `3k` using the $0.079 output rate plus $0.008 per input image (ac-b053jz).

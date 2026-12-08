@@ -193,6 +193,20 @@ const GoogleFlowVeoModelAliasSchema = z
     "Expected a listed model or a versioned Veo alias (e.g. veo-3.1-fast)"
   );
 
+// Omni Flash ids ship on Google's own cadence (omni-flash, then
+// omni-flash-1.2), and POST /videos/extend moves to the newest one, so its
+// model enum stays open through a versioned alias: `omni-flash-<version>`
+// (dotted numeric) plus optional lowercase variant segments, e.g.
+// omni-flash-1.3. A bare `omni-flash` (Omni 1.1 Flash) does not extend and is
+// not matched, and neither is any Veo id.
+// [extend] https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos-extend
+const GoogleFlowOmniFlashModelAliasSchema = z
+  .string()
+  .regex(
+    /^omni-flash-\d+(?:\.\d+)*(?:-[a-z0-9]+)*$/,
+    "Expected omni-flash-1.2 or a versioned Omni Flash alias (e.g. omni-flash-1.3)"
+  );
+
 // Upstream ships new nano-banana point releases before this enum catches up,
 // so the enum below is unioned with a versioned-family alias instead of a bare
 // `.or(z.string())` (which accepted typos like "nano-banna-2"). The hatch
@@ -904,28 +918,62 @@ export const GoogleFlowVideosUpscaleRequestSchema = z
 export const GoogleFlowVideosGifRequestSchema =
   GoogleFlowMediaGenerationIdRequestSchema;
 
+// POST /videos/extend. Omni 1.2 Flash is the default and the only model that
+// extends: Google removed the Veo models from Flow's Extend on 2026-11-18, and
+// a Veo id now answers 400 before anything is charged. It adds 3 to 10 whole
+// seconds to any video shorter than 30 seconds and needs a paid Google AI plan
+// (plan gating is comment-only, REQ-010). `seed` is no longer documented and
+// is no longer declared; like every undeclared field it still passes through.
+// [extend] https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos-extend
 export const GoogleFlowVideosExtendRequestSchema = z
   .object({
     mediaGenerationId: z.string().min(1),
     prompt: z.string().min(1),
-    // Extend supports the Veo variants only (no omni-flash).
     model: z
-      .enum([
-        "veo-3.1-fast",
-        "veo-3.1-quality",
-        "veo-3.1-lite",
-        "veo-3.1-lite-low-priority",
-      ])
-      .or(GoogleFlowVeoModelAliasSchema)
+      .enum(["omni-flash-1.2"])
+      .or(GoogleFlowOmniFlashModelAliasSchema)
       .optional(),
+    // Seconds to add: any whole number from 3 to 10 (default 8).
+    duration: z.number().int().min(3).max(10).optional(),
+    resolution: z
+      .enum(["360p", "720p"])
+      .describe(
+        "Output resolution, 360p or 720p (default: the source video's resolution). 360p costs a third of the credits of 720p."
+      )
+      .optional(),
+    // Up to 3 images in total across referenceImage_* and character_*; the
+    // budget is enforced by the superRefine, not by these declarations.
+    referenceImage_1: z.string().optional(),
+    referenceImage_2: z.string().optional(),
+    referenceImage_3: z.string().optional(),
+    character_1: z.string().optional(),
+    character_2: z.string().optional(),
+    character_3: z.string().optional(),
+    // Voices for new dialogue: a system voice name or a POST /voices ref.
+    referenceAudio_1: z.string().optional(),
+    referenceAudio_2: z.string().optional(),
+    referenceAudio_3: z.string().optional(),
     count: z.number().int().min(1).max(4).optional(),
-    seed: z.number().int().optional(),
+    returnSilentVideos: z.boolean().optional(),
     async: z.boolean().optional(),
     replyUrl: z.string().url().optional(),
     replyRef: z.string().optional(),
     ...GoogleFlowCaptchaFieldsSchema,
   })
-  .passthrough();
+  .passthrough()
+  .superRefine((value, ctx) => {
+    for (const issue of overBudgetReferenceSlotIssues(
+      value as Record<string, unknown>,
+      3,
+      "extend accepts at most referenceImage_1..3 / character_1..3"
+    )) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: issue.path,
+        message: issue.message,
+      });
+    }
+  });
 
 export const GoogleFlowVideosConcatenateRequestSchema = z
   .object({

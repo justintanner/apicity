@@ -174,7 +174,10 @@ export interface CostHints {
   // `Gemini-Omni-1.2-Flash` extend reads it as 360p, 720p, 1080p, 2160p or
   // 4k when `inputWidth` and `inputHeight` are absent. KIE
   // `grok-imagine/upscale` reads it as the source of the upscale, "480p" or
-  // "720p", beside the target in `input.resolution`. The
+  // "720p", beside the target in `input.resolution`. Google Flow
+  // `v1.videos.extend` reads it, as "360p" or "720p", when the request sets no
+  // `resolution`: the extension keeps the source's, and without either the
+  // estimate quotes 720p, the upper bound, and warns. The
   // (string & {}) member keeps autocomplete for the known values while still
   // accepting a runtime-sourced value. Cost-only, like the rest of CostHints:
   // never merged into payload, never canonicalHash'd, never signed.
@@ -199,10 +202,10 @@ export interface CostHints {
     | "9:16"
     | (string & {});
   // Google Flow plan tier that sets the googleflow credit->USD basis: "plus"
-  // (Google AI Plus, $0.04/credit), "pro" (Google AI Pro, $0.02), "ultra-99"
+  // (Google AI Plus, $0.025/credit), "pro" (Google AI Pro, $0.02), "ultra-99"
   // (Google AI Ultra $99, $0.01) or "ultra" (Google AI Ultra $199, $0.008).
   // Omitted => "pro", byte-for-byte the pre-selector output; it under-estimates
-  // a Plus account by half, so a Plus caller passes "plus". The (string & {})
+  // a Plus account by a fifth, so a Plus caller passes "plus". The (string & {})
   // member keeps autocomplete for the four known literals while still accepting
   // a runtime-sourced value: an unrecognized tier warns and falls back to
   // "plus", the highest credit value, rather than being a compile error.

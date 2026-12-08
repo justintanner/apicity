@@ -143,34 +143,133 @@ describe("P10 list comparisons and endpoint rates (sources read 2026-11-04)", ()
       }).warnings.join(" ")
     ).toMatch(/TTL/);
   });
-  it("routes Flow extensions by model including the documented default", () => {
+  it("prices Flow extensions as Omni 1.2 Flash added seconds", () => {
     const base = {
       provider: "googleflow",
       method: "POST",
       dotPath: "v1.videos.extend",
     };
+    const upperBound =
+      "googleflow 'videos/extend': resolution defaults to the source video's, which the request does not carry; without costHints.inputResolution (360p or 720p) this estimate assumes 720p, the upper bound";
+    // No resolution and no hint: the 8 s default at 720p, 24 credits on Pro.
+    expect(estimateEndpoint(base)).toMatchObject({
+      status: "priced",
+      rateAsOf: "2026-12-08",
+      breakdown: { units: 1, unit: "generations" },
+      warnings: [upperBound],
+    });
+    expect(estimateEndpoint(base).usd).toBeCloseTo(0.48, 10);
     expect(
+      estimateEndpoint({ ...base, payload: { model: "omni-flash-1.2" } }).usd
+    ).toBeCloseTo(0.48, 10);
+    // An explicit resolution or the source-resolution hint is exact.
+    const exact = (
+      payload: Record<string, unknown>,
+      costHints?: Record<string, unknown>
+    ) =>
       estimateEndpoint({
         ...base,
-        payload: { model: "veo-3.1-quality", count: 2 },
-      }).usd
-    ).toBe(
-      computeEstimate({
-        provider: "googleflow",
-        endpoint: "veo-3.1-quality",
-        payload: { count: 2 },
-      }).usd
+        payload,
+        ...(costHints ? { costHints } : {}),
+      });
+    expect(exact({ resolution: "720p" }).warnings).toEqual([]);
+    expect(exact({ resolution: "720p", duration: 3 }).usd).toBeCloseTo(
+      0.18,
+      10
     );
+    expect(exact({ resolution: "720p", duration: 8 }).usd).toBeCloseTo(
+      0.48,
+      10
+    );
+    expect(exact({ resolution: "720p", duration: 10 }).usd).toBeCloseTo(
+      0.6,
+      10
+    );
+    expect(exact({ resolution: "360p", duration: 3 }).usd).toBeCloseTo(
+      0.06,
+      10
+    );
+    expect(exact({ resolution: "360p", duration: 8 }).usd).toBeCloseTo(
+      0.16,
+      10
+    );
+    expect(exact({ resolution: "360p", duration: 10 }).usd).toBeCloseTo(
+      0.2,
+      10
+    );
+    expect(exact({}, { inputResolution: "360p" }).usd).toBeCloseTo(0.16, 10);
+    expect(exact({}, { inputResolution: "360p" }).warnings).toEqual([]);
+    expect(exact({}, { inputResolution: "720p" }).usd).toBeCloseTo(0.48, 10);
+    expect(exact({}, { inputResolution: "720p" }).warnings).toEqual([]);
+    // The payload wins over the hint, and an unreadable hint is the upper bound.
     expect(
-      estimateEndpoint({ ...base, payload: { model: "omni-flash" } }).status
-    ).toBe("unavailable");
-    expect(estimateEndpoint(base).usd).toBe(
+      exact({ resolution: "360p" }, { inputResolution: "720p" }).usd
+    ).toBeCloseTo(0.16, 10);
+    expect(exact({}, { inputResolution: "1080p" })).toMatchObject({
+      status: "priced",
+      warnings: [upperBound],
+    });
+    expect(exact({}, { inputResolution: "1080p" }).usd).toBeCloseTo(0.48, 10);
+    // count multiplies, and the plan sets the credit value.
+    expect(exact({ resolution: "720p", count: 2 }).usd).toBeCloseTo(0.96, 10);
+    expect(
+      exact({ resolution: "720p", duration: 10 }, { googleFlowPlan: "plus" })
+        .usd
+    ).toBeCloseTo(0.75, 10);
+    expect(
+      exact(
+        { resolution: "720p", duration: 10 },
+        { googleFlowPlan: "ultra-99" }
+      ).usd
+    ).toBeCloseTo(0.3, 10);
+    expect(
+      exact({ resolution: "720p", duration: 10 }, { googleFlowPlan: "ultra" })
+        .usd
+    ).toBeCloseTo(0.24, 10);
+    const unknownPlan = exact(
+      { resolution: "720p", duration: 10 },
+      { googleFlowPlan: "team" }
+    );
+    expect(unknownPlan.usd).toBeCloseTo(0.75, 10);
+    expect(unknownPlan.warnings).toEqual([
+      "googleflow: unknown plan tier 'team', using Plus basis",
+    ]);
+    // Every other model fails closed: Google removed Veo extend on 2026-11-18.
+    for (const model of [
+      "veo-3.1-fast",
+      "veo-3.1-quality",
+      "veo-3.1-lite",
+      "veo-3.1-lite-low-priority",
+      "omni-flash",
+    ]) {
+      const refused = exact({ model });
+      expect(refused, model).toMatchObject({ usd: 0, status: "unavailable" });
+      expect(refused.warnings, model).toEqual([
+        `googleflow 'videos/extend': model '${model}' does not extend videos; Omni 1.2 Flash (omni-flash-1.2, the default) is the only extend model since Google removed Veo extend on 2026-11-18`,
+      ]);
+    }
+    // Extend adds 3 to 10 whole seconds; 11 to 15 is a generation length.
+    for (const duration of [2, 11, 15, 4.5, "8"]) {
+      const refused = exact({ duration });
+      expect(refused, String(duration)).toMatchObject({
+        usd: 0,
+        status: "unavailable",
+      });
+      expect(refused.warnings[0], String(duration)).toContain("3 to 10");
+    }
+    expect(exact({ resolution: "1080p" })).toMatchObject({
+      usd: 0,
+      status: "unavailable",
+      warnings: ["googleflow 'videos/extend': resolution must be 360p or 720p"],
+    });
+    // The endpoint key prices the same through computeEstimate.
+    expect(
       computeEstimate({
         provider: "googleflow",
-        endpoint: "veo-3.1-fast",
-        payload: {},
+        endpoint: "videos/extend",
+        payload: { resolution: "360p", duration: 5 },
       }).usd
-    );
+    ).toBeCloseTo(0.1, 10);
   });
   it("prices supported Flow upscale tiers and leaves undocumented operations unavailable", () => {
     const base = {

@@ -1052,6 +1052,8 @@ export const MODEL_SLUGS = {
   },
 
   googleflow: {
+    // Same model and operation kie sells as geminiomni1p2fext.
+    "videos/extend": "geminiomni1p2fext",
     "videos/upscale": "flowupscale",
     "veo-3.1-quality": "veo3p1q",
     "veo-3.1-fast": "veo3p1f",
@@ -2314,6 +2316,7 @@ export const MODEL_DISPLAY = {
   },
 
   googleflow: {
+    "videos/extend": "Gemini Omni 1.2 Flash Extend",
     "videos/upscale": "Google Flow Video Upscale",
     "veo-3.1-quality": "Veo 3.1 Quality",
     "veo-3.1-fast": "Veo 3.1 Fast",

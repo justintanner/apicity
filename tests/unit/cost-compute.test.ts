@@ -1844,7 +1844,7 @@ describe("computeEstimate", () => {
       // Plan tiers on 3s 360p (3 credits) and 15s 720p (60 credits)
       expect(
         at({ duration: 3, resolution: "360p" }, { googleFlowPlan: "plus" }).usd
-      ).toBeCloseTo(0.12, 10);
+      ).toBeCloseTo(0.075, 10);
       expect(
         at({ duration: 3, resolution: "360p" }, { googleFlowPlan: "ultra-99" })
           .usd
@@ -2033,37 +2033,39 @@ describe("computeEstimate", () => {
     });
 
     // Plus and Ultra $99 (ac-1zjd41). Each case is
-    // [model, extra, plus USD, ultra-99 USD]; every figure is the overview's
-    // per-plan "est. $/gen" cell (useapi.net, read 2026-10-17). Plus pays the
-    // non-Ultra credit costs at $0.04, Ultra $99 the halved Ultra Veo Lite /
-    // Fast costs at $0.01, and both pay the same omni-flash credits as Pro.
+    // [model, extra, plus USD, ultra-99 USD]. Plus pays the non-Ultra credit
+    // costs at $0.025 since Google cut the plan to $4.99 a month (re-read
+    // 2026-12-08, ac-fvgduo; it was $0.04 at $7.99), Ultra $99 the halved
+    // Ultra Veo Lite / Fast costs at $0.01, and both pay the same omni-flash
+    // credits as Pro. The Plus figures are written as credits x 0.025 because
+    // 7, 12 and 6 credits are not exact doubles at that value.
     const plusAndUltra99: Array<
       [string, Record<string, unknown>, number, number]
     > = [
-      ["veo-3.1-quality", {}, 4, 1],
-      ["veo-3.1-fast", {}, 0.8, 0.1],
-      ["veo-3.1-lite", {}, 0.4, 0.05],
-      ["omni-flash", { duration: 4 }, 0.28, 0.07],
-      ["omni-flash", { duration: 6 }, 0.4, 0.1],
-      ["omni-flash", { duration: 8 }, 0.48, 0.12],
-      ["omni-flash", { duration: 10 }, 0.6, 0.15],
+      ["veo-3.1-quality", {}, 100 * 0.025, 1],
+      ["veo-3.1-fast", {}, 20 * 0.025, 0.1],
+      ["veo-3.1-lite", {}, 10 * 0.025, 0.05],
+      ["omni-flash", { duration: 4 }, 7 * 0.025, 0.07],
+      ["omni-flash", { duration: 6 }, 10 * 0.025, 0.1],
+      ["omni-flash", { duration: 8 }, 12 * 0.025, 0.12],
+      ["omni-flash", { duration: 10 }, 15 * 0.025, 0.15],
       [
         "omni-flash",
         { referenceVideo_1: "https://example.com/in.mp4" },
-        0.8,
+        20 * 0.025,
         0.2,
       ],
-      ["omni-flash", { duration: 4, resolution: "360p" }, 0.16, 0.04],
-      ["omni-flash", { duration: 6, resolution: "360p" }, 0.2, 0.05],
-      ["omni-flash", { duration: 8, resolution: "360p" }, 0.24, 0.06],
-      ["omni-flash", { duration: 10, resolution: "360p" }, 0.28, 0.07],
+      ["omni-flash", { duration: 4, resolution: "360p" }, 4 * 0.025, 0.04],
+      ["omni-flash", { duration: 6, resolution: "360p" }, 5 * 0.025, 0.05],
+      ["omni-flash", { duration: 8, resolution: "360p" }, 6 * 0.025, 0.06],
+      ["omni-flash", { duration: 10, resolution: "360p" }, 7 * 0.025, 0.07],
       [
         "omni-flash",
         {
           referenceVideo_1: "https://example.com/in.mp4",
           resolution: "360p",
         },
-        0.4,
+        10 * 0.025,
         0.1,
       ],
     ];
@@ -2117,7 +2119,7 @@ describe("computeEstimate", () => {
         { count: 3 },
         { googleFlowPlan: "plus" }
       );
-      expect(result.usd).toBeCloseTo(2.4, 10); // 3 * 20 credits * $0.04
+      expect(result.usd).toBeCloseTo(1.5, 10); // 3 * 20 credits * $0.025
       expect(result.breakdown.units).toBe(3);
     });
 
@@ -2148,7 +2150,7 @@ describe("computeEstimate", () => {
       for (const googleFlowPlan of ["platinum", "Pro", "ultra-199", ""]) {
         const result = priceGoogleflow("veo-3.1-fast", {}, { googleFlowPlan });
         // Plus basis: not 0, not the Pro 0.40, not the Ultra 0.08
-        expect(result.usd, googleFlowPlan).toBe(0.8);
+        expect(result.usd, googleFlowPlan).toBe(0.5);
         expect(result.warnings, googleFlowPlan).toEqual([
           `googleflow: unknown plan tier '${googleFlowPlan}', using Plus basis`,
         ]);
@@ -2162,7 +2164,7 @@ describe("computeEstimate", () => {
         { googleFlowPlan: "platinum" }
       );
       // Plus duration-8, not the zero-USD "no rate for variant" path.
-      expect(result.usd).toBe(0.48);
+      expect(result.usd).toBe(12 * 0.025);
       expect(result.warnings).toContain(
         "googleflow: unknown plan tier 'platinum', using Plus basis"
       );

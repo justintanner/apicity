@@ -31,38 +31,6 @@
       "modelId": "gpt-image-2.6-sunburst"
     }
   ],
-  "GPT Image 2.5 Sunburst (max)": [
-    {
-      "provider": "fal",
-      "dotPath": "openai.gptImage2p5.sunburst.textToImage",
-      "pricingKey": "openai/gpt-image-2.5/sunburst/text-to-image"
-    },
-    {
-      "provider": "kie",
-      "dotPath": "api.v1.jobs.createTask",
-      "modelId": "gpt-image-2-5-sunburst-text-to-image"
-    },
-    {
-      "provider": "machgen",
-      "dotPath": "api.v0.generate",
-      "modelId": "GPT-Image-2.5-Sunburst"
-    },
-    {
-      "provider": "openai",
-      "dotPath": "v1.images.generations",
-      "modelId": "gpt-image-2.5-sunburst"
-    },
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.openai.gptImage2p5Sunburst.textToImage",
-      "pricingKey": "openai/gpt-image-2.5-sunburst/text-to-image"
-    },
-    {
-      "provider": "nunchux",
-      "dotPath": "v2.openai.images.generations",
-      "modelId": "gpt-image-2.5-sunburst"
-    }
-  ],
   "GPT Image 2.6 Flare (max)": [
     {
       "provider": "fal",
@@ -93,6 +61,38 @@
       "provider": "nunchux",
       "dotPath": "v2.openai.images.generations",
       "modelId": "gpt-image-2.6-flare"
+    }
+  ],
+  "GPT Image 2.5 Sunburst (max)": [
+    {
+      "provider": "fal",
+      "dotPath": "openai.gptImage2p5.sunburst.textToImage",
+      "pricingKey": "openai/gpt-image-2.5/sunburst/text-to-image"
+    },
+    {
+      "provider": "kie",
+      "dotPath": "api.v1.jobs.createTask",
+      "modelId": "gpt-image-2-5-sunburst-text-to-image"
+    },
+    {
+      "provider": "machgen",
+      "dotPath": "api.v0.generate",
+      "modelId": "GPT-Image-2.5-Sunburst"
+    },
+    {
+      "provider": "openai",
+      "dotPath": "v1.images.generations",
+      "modelId": "gpt-image-2.5-sunburst"
+    },
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.openai.gptImage2p5Sunburst.textToImage",
+      "pricingKey": "openai/gpt-image-2.5-sunburst/text-to-image"
+    },
+    {
+      "provider": "nunchux",
+      "dotPath": "v2.openai.images.generations",
+      "modelId": "gpt-image-2.5-sunburst"
     }
   ],
   "MAI-Image-2.7": [
@@ -177,19 +177,6 @@
       "note": "Nunchux caps gpt-image-2 at medium quality. auto renders at medium, and high is rejected, so the board's high setting cannot be reproduced."
     }
   ],
-  "FLUX 3.1 Image (Quality)": [
-    {
-      "provider": "fal",
-      "dotPath": "blackforestlabs.flux3p1.textToImage",
-      "pricingKey": "blackforestlabs/flux-3.1/text-to-image"
-    },
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.blackForestLabs.flux3p1Image.textToImage",
-      "pricingKey": "black-forest-labs/flux-3.1-image/text-to-image",
-      "note": "WaveSpeed serves Quality and Fast on one endpoint. Omit mode or pass mode=\"quality\" for Quality."
-    }
-  ],
   "FLUX 3.1 Image (Fast)": [
     {
       "provider": "fal",
@@ -201,6 +188,19 @@
       "dotPath": "api.v3.blackForestLabs.flux3p1Image.textToImage",
       "pricingKey": "black-forest-labs/flux-3.1-image/text-to-image",
       "note": "WaveSpeed serves Quality and Fast on one endpoint. Pass mode=\"fast\" for Fast; omitting mode selects Quality."
+    }
+  ],
+  "FLUX 3.1 Image (Quality)": [
+    {
+      "provider": "fal",
+      "dotPath": "blackforestlabs.flux3p1.textToImage",
+      "pricingKey": "blackforestlabs/flux-3.1/text-to-image"
+    },
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.blackForestLabs.flux3p1Image.textToImage",
+      "pricingKey": "black-forest-labs/flux-3.1-image/text-to-image",
+      "note": "WaveSpeed serves Quality and Fast on one endpoint. Omit mode or pass mode=\"quality\" for Quality."
     }
   ],
   "Kling Image 4.0": [

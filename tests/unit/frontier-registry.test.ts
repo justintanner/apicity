@@ -101,86 +101,87 @@ const KIE_IMAGE_INPUT_FIELDS = [
 
 const T2I_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "GPT Image 2.6 Sunburst (max)", "OpenAI", 1266],
-  [2, "GPT Image 2.5 Sunburst (max)", "OpenAI", 1228],
-  [3, "GPT Image 2.6 Flare (max)", "OpenAI", 1227],
-  [4, "MAI-Image-2.7", "Microsoft AI", 1215],
+  [2, "GPT Image 2.6 Flare (max)", "OpenAI", 1228],
+  [3, "GPT Image 2.5 Sunburst (max)", "OpenAI", 1227],
+  [4, "MAI-Image-2.7", "Microsoft AI", 1214],
   [5, "GPT Image 2.5 Flare (max)", "OpenAI", 1212],
-  [6, "GPT Image 2 (high)", "OpenAI", 1195],
-  [7, "FLUX 3.1 Image (Quality)", "Black Forest Labs", 1185],
-  [8, "FLUX 3.1 Image (Fast)", "Black Forest Labs", 1184],
-  [9, "Kling Image 4.0", "KlingAI", 1179],
+  [6, "GPT Image 2 (high)", "OpenAI", 1197],
+  [7, "FLUX 3.1 Image (Fast)", "Black Forest Labs", 1184],
+  [8, "FLUX 3.1 Image (Quality)", "Black Forest Labs", 1183],
+  [9, "Kling Image 4.0", "KlingAI", 1177],
   [10, "Nano Banana 2.1", "Google", 1172],
 ];
 
 const I2I_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "MAI-Image-2.7", "Microsoft AI", 1218],
   [2, "GPT Image 2.6 Sunburst (max)", "OpenAI", 1211],
-  [3, "GPT Image 2.6 Flare (max)", "OpenAI", 1206],
-  [4, "GPT Image 2.5 Sunburst (max)", "OpenAI", 1203],
-  [5, "GPT Image 2.5 Flare (max)", "OpenAI", 1187],
-  [6, "Kling Image 4.0", "KlingAI", 1184],
-  [7, "MAI-Image-2.7-Flash", "Microsoft AI", 1180],
+  [3, "GPT Image 2.6 Flare (max)", "OpenAI", 1207],
+  [4, "GPT Image 2.5 Sunburst (max)", "OpenAI", 1205],
+  [5, "GPT Image 2.5 Flare (max)", "OpenAI", 1188],
+  [6, "Kling Image 4.0", "KlingAI", 1183],
+  [7, "MAI-Image-2.7-Flash", "Microsoft AI", 1178],
   [8, "FLUX 3.1 Image (Quality)", "Black Forest Labs", 1171],
-  [9, "FLUX 3.1 Image (Fast)", "Black Forest Labs", 1163],
-  [10, "Seedream 5.5", "ByteDance Seed", 1159],
+  [9, "FLUX 3.1 Image (Fast)", "Black Forest Labs", 1162],
+  [10, "Seedream 5.5", "ByteDance Seed", 1157],
 ];
 
 const I2I_UNMAPPED: string[] = [];
 
 const I2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "MAGI-2", "Sand.ai", 1163],
-  [2, "Dreamina Seedance 2.5", "ByteDance Seed", 1161],
-  [3, "Utopai X", "Utopai Studios", 1149],
-  [4, "Boreal-H3", "Creatify", 1142],
-  [5, "Dreamina Seedance 2.0", "ByteDance Seed", 1140],
-  [6, "Kling 4.0", "KlingAI", 1137],
-  [7, "MiniMax H3 (768p)", "MiniMax", 1135],
+  [1, "Dreamina Seedance 2.5", "ByteDance Seed", 1163],
+  [2, "MAGI-2", "Sand.ai", 1162],
+  [3, "Utopai X", "Utopai Studios", 1151],
+  [4, "Boreal-H3", "Creatify", 1144],
+  [5, "Dreamina Seedance 2.0", "ByteDance Seed", 1141],
+  [6, "Kling 4.0", "KlingAI", 1140],
+  [7, "MiniMax H3 (768p)", "MiniMax", 1136],
   [8, "Dreamina Seedance 2.5 Flash (720p)", "ByteDance Seed", 1130],
-  [9, "HiDream-O1-Video-1.1", "HiDream", 1128],
-  [10, "SkyReels V4", "Skywork AI", 1124],
+  [9, "HiDream-O1-Video-1.1", "HiDream", 1129],
+  [10, "HeyGen Video 1", "HeyGen", 1125],
 ];
 
 const T2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Wan 3.0", "Alibaba", 1174],
-  [2, "Utopai X", "Utopai Studios", 1173],
-  [3, "MiniMax H3 (768p)", "MiniMax", 1164],
-  [4, "Hyperflow H3", "Video Rebirth", 1158],
-  [5, "Dreamina Seedance 2.5", "ByteDance Seed", 1153],
-  [6, "Gemini Omni Flash 1.2", "Google", 1152],
-  [7, "MAGI-2", "Sand.ai", 1151],
-  [8, "FLUX 3 Max", "Fal", 1151],
-  [9, "HeyGen Video 1", "HeyGen", 1149],
-  [10, "MiniMax H3 Max", "Fal", 1148],
+  [1, "Utopai X", "Utopai Studios", 1172],
+  [2, "Wan 3.0", "Alibaba", 1172],
+  [3, "MiniMax H3 (768p)", "MiniMax", 1163],
+  [4, "Hyperflow H3", "Video Rebirth", 1156],
+  [5, "Dreamina Seedance 2.5", "ByteDance Seed", 1151],
+  [6, "FLUX 3 Max", "Fal", 1151],
+  [7, "Gemini Omni Flash 1.2", "Google", 1150],
+  [8, "MAGI-2", "Sand.ai", 1149],
+  [9, "MiniMax H3 Max", "Fal", 1147],
+  [10, "HeyGen Video 1", "HeyGen", 1147],
 ];
 
 const V2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Wan 3.0", "Alibaba", 1216],
+  [1, "Wan 3.0", "Alibaba", 1215],
   [2, "Gemini Omni Flash 1.2", "Google", 1176],
-  [3, "Hyperflow H3", "Video Rebirth", 1166],
-  [4, "Dreamina Seedance 2.5", "ByteDance Seed", 1165],
-  [5, "Gemini Omni Flash 1.1", "Google", 1159],
-  [6, "MiniMax H3 (768p)", "MiniMax", 1146],
+  [3, "Dreamina Seedance 2.5", "ByteDance Seed", 1166],
+  [4, "Hyperflow H3", "Video Rebirth", 1165],
+  [5, "Gemini Omni Flash 1.1", "Google", 1157],
+  [6, "MiniMax H3 (768p)", "MiniMax", 1148],
   [7, "HappyHorse-1.0", "Alibaba-ATH", 1099],
-  [8, "Wan 2.7", "Alibaba", 1084],
-  [9, "Pika H3 Flex", "Pika Art", 1074],
+  [8, "Wan 2.7", "Alibaba", 1083],
+  [9, "Pika H3 Flex", "Pika Art", 1073],
   [10, "Dreamina Seedance 2.0", "ByteDance Seed", 1066],
 ];
 
 /**
  * Derived: each Elo is the better of the model's t2v and i2v Elos. Equal
- * Elos would keep source order, the t2v model first; this capture has none.
+ * Elos keep source order, the t2v model first (1163: MiniMax H3 (768p)
+ * before Dreamina Seedance 2.5; 1147: MiniMax H3 Max before HeyGen Video 1).
  */
 const R2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Wan 3.0", "Alibaba", 1174],
-  [2, "MiniMax H3 (768p)", "MiniMax", 1164],
-  [3, "MAGI-2", "Sand.ai", 1163],
-  [4, "Dreamina Seedance 2.5", "ByteDance Seed", 1161],
-  [5, "Hyperflow H3", "Video Rebirth", 1158],
-  [6, "Gemini Omni Flash 1.2", "Google", 1152],
-  [7, "HeyGen Video 1", "HeyGen", 1149],
-  [8, "MiniMax H3 Max", "Fal", 1148],
-  [9, "Dreamina Seedance 2.0", "ByteDance Seed", 1140],
-  [10, "Kling 4.0", "KlingAI", 1137],
+  [1, "Wan 3.0", "Alibaba", 1172],
+  [2, "MiniMax H3 (768p)", "MiniMax", 1163],
+  [3, "Dreamina Seedance 2.5", "ByteDance Seed", 1163],
+  [4, "MAGI-2", "Sand.ai", 1162],
+  [5, "Hyperflow H3", "Video Rebirth", 1156],
+  [6, "Gemini Omni Flash 1.2", "Google", 1150],
+  [7, "MiniMax H3 Max", "Fal", 1147],
+  [8, "HeyGen Video 1", "HeyGen", 1147],
+  [9, "Dreamina Seedance 2.0", "ByteDance Seed", 1141],
+  [10, "Kling 4.0", "KlingAI", 1140],
 ];
 
 const T2V_UNMAPPED = ["Utopai X"];
@@ -194,14 +195,12 @@ const R2V_LEFT_OUT = [
   "Boreal-H3",
   "Dreamina Seedance 2.5 Flash (720p)",
   "HiDream-O1-Video-1.1",
-  "SkyReels V4",
 ];
 
-/** Source models below Kling 4.0's reference-to-video cutoff of 1137. */
+/** Source models below Kling 4.0's reference-to-video cutoff of 1140. */
 const R2V_BELOW_CUT = [
   "Dreamina Seedance 2.5 Flash (720p)",
   "HiDream-O1-Video-1.1",
-  "SkyReels V4",
 ];
 
 /** KIE's shared createTask call, which a modelId selects. */
@@ -1157,7 +1156,7 @@ describe("frontier snapshots", () => {
     expect(snapshot.sourceUrl).toBe(
       "https://artificialanalysis.ai/video/leaderboard/image-to-video"
     );
-    expect(snapshot.capturedOn).toBe("2026-12-04");
+    expect(snapshot.capturedOn).toBe("2026-12-08");
     expect(snapshot.methodology).toBe(
       "Elo from blind comparisons by validated private evaluators."
     );
@@ -1238,10 +1237,10 @@ describe("frontier snapshots", () => {
 
   it("requires an explicit endpoint list for every leaderboard model", () => {
     const dropped = { ...endpointMap };
-    delete dropped["SkyReels V4"];
+    delete dropped["HeyGen Video 1"];
     expect(
       endpointMapProblems(snapshot, dropped).some((problem) =>
-        problem.includes("SkyReels V4")
+        problem.includes("HeyGen Video 1")
       )
     ).toBe(true);
     expect(
@@ -1334,7 +1333,7 @@ describe("frontier image snapshots", () => {
     expect(t2i.snapshot.sourceUrl).toBe(
       "https://artificialanalysis.ai/image/leaderboard/text-to-image"
     );
-    expect(t2i.snapshot.capturedOn).toBe("2026-12-04");
+    expect(t2i.snapshot.capturedOn).toBe("2026-12-08");
     expect(t2i.snapshot.methodology).toBe(
       "Models are ranked using an Elo rating system derived from blind comparisons judged by our validated private evaluators."
     );
@@ -1357,7 +1356,7 @@ describe("frontier image snapshots", () => {
     expect(i2i.snapshot.sourceUrl).toBe(
       "https://artificialanalysis.ai/image/leaderboard/editing"
     );
-    expect(i2i.snapshot.capturedOn).toBe("2026-12-04");
+    expect(i2i.snapshot.capturedOn).toBe("2026-12-08");
     expect(i2i.snapshot.methodology).toBe(
       "Ranks image models on editing an image from a text instruction, by Elo from pairwise human preference votes."
     );
@@ -1822,7 +1821,7 @@ describe("frontier video snapshots", () => {
     expect(t2v.snapshot.sourceUrl).toBe(
       "https://artificialanalysis.ai/video/leaderboard/text-to-video"
     );
-    expect(t2v.snapshot.capturedOn).toBe("2026-12-04");
+    expect(t2v.snapshot.capturedOn).toBe("2026-12-08");
     expect(t2v.snapshot.methodology).toBe(
       "Elo from blind comparisons by validated private evaluators."
     );
@@ -1838,7 +1837,7 @@ describe("frontier video snapshots", () => {
     expect(v2v.snapshot.sourceUrl).toBe(
       "https://artificialanalysis.ai/video/leaderboard/video-editing"
     );
-    expect(v2v.snapshot.capturedOn).toBe("2026-12-04");
+    expect(v2v.snapshot.capturedOn).toBe("2026-12-08");
     expect(v2v.snapshot.methodology).toBe(
       "Ranks video models on editing a video from a text instruction, audio kept, by Elo from pairwise human preference votes."
     );
@@ -1857,7 +1856,7 @@ describe("frontier video snapshots", () => {
     ]);
     expect(r2v.snapshot).not.toHaveProperty("leaderboardId");
     expect(r2v.snapshot.sourceUrl).toBe(t2v.snapshot.sourceUrl);
-    expect(r2v.snapshot.capturedOn).toBe("2026-12-04");
+    expect(r2v.snapshot.capturedOn).toBe("2026-12-08");
     expect(r2v.snapshot.methodology).toBe(
       "Derived: models from the text-to-video and image-to-video top 10 with a reference-to-video endpoint, ordered by the better of their two Elos; Artificial Analysis publishes no reference-to-video leaderboard."
     );
@@ -1932,29 +1931,29 @@ describe("frontier video snapshots", () => {
         boards
       );
 
-    // Dreamina Seedance 2.5 (1161) ahead of MAGI-2 (1163).
+    // MAGI-2 (1162) ahead of Dreamina Seedance 2.5 (1163).
     const swapped = [entries[3], entries[2], ...entries.slice(4)];
     expect(
       problemsFor([entries[0], entries[1], ...swapped]).some((problem) =>
         problem.includes("best Elo down")
       )
     ).toBe(true);
-    // MAGI-2 (1163) ahead of MiniMax H3 (768p) (1164).
+    // Dreamina Seedance 2.5 (1163, i2v) ahead of MiniMax H3 (768p) (1163, t2v).
     const tied = [entries[2], entries[1], ...entries.slice(3)];
     expect(
       problemsFor([entries[0], ...tied]).some((problem) =>
         problem.includes("best Elo down")
       )
     ).toBe(true);
-    // Dreamina Seedance 2.5 has 1153 on t2v and its better 1161 on i2v.
+    // Dreamina Seedance 2.5 has 1151 on t2v and its better 1163 on i2v.
     expect(
       problemsFor(
         entries.map((entry) =>
           entry.model === "Dreamina Seedance 2.5"
-            ? { ...entry, elo: 1153 }
+            ? { ...entry, elo: 1151 }
             : entry
         )
-      ).some((problem) => problem.includes("elo must be 1161"))
+      ).some((problem) => problem.includes("elo must be 1163"))
     ).toBe(true);
     // MiniMax H3 Max reaches r2v from t2v alone, so a creator that board
     // does not give it is refused.
@@ -2319,14 +2318,13 @@ describe("frontier video snapshots", () => {
     const belowCut = belowDerivedCut(r2v.snapshot.entries, sources);
     expect([...belowCut]).toEqual(R2V_BELOW_CUT);
     expect(crossTypeProblems(maps, ctx, belowCut)).toEqual([]);
-    // Seedance 2.5 Flash and SkyReels V4 have reference endpoints below the cutoff.
+    // Seedance 2.5 Flash has reference endpoints below the cutoff.
     expect(crossTypeProblems(maps, ctx)).toEqual([
       "Dreamina Seedance 2.5 Flash (720p): i2v kie bytedance/seedance-2-5-flash implies r2v kie bytedance/seedance-2-5-flash",
       "Dreamina Seedance 2.5 Flash (720p): i2v fal bytedance.seedance2p5.flash.imageToVideo implies r2v fal bytedance.seedance2p5.flash.referenceToVideo",
       "Dreamina Seedance 2.5 Flash (720p): i2v wavespeed api.v3.bytedance.seedance2p5Flash.imageToVideo implies r2v wavespeed api.v3.bytedance.seedance2p5Flash.referenceToVideo",
       "Dreamina Seedance 2.5 Flash (720p): i2v machgen Seedance-2.5-Flash implies r2v machgen Seedance-2.5-Flash",
       "Dreamina Seedance 2.5 Flash (720p): i2v nunchux dreamina-seedance-2-5-flash-261115 implies r2v nunchux dreamina-seedance-2-5-flash-261115",
-      "SkyReels V4: i2v wavespeed api.v3.skyworkAi.skyreelsV4.imageToVideo implies r2v wavespeed api.v3.skyworkAi.skyreelsV4.referenceToVideo",
     ]);
 
     const withoutTwin = {
@@ -2398,7 +2396,7 @@ describe("frontier generated registry", () => {
       leaderboardId: "",
       sourceUrl:
         "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-      capturedOn: "2026-12-04",
+      capturedOn: "2026-12-08",
     });
     expect(frontier("video-editing")).toEqual(frontier("v2v"));
     expect(
@@ -2460,11 +2458,11 @@ describe("frontier generated registry", () => {
       "reference-to-video is derived because no leaderboard"
     );
     expect(doc).toContain("leaderboard\nexists.");
-    expect(doc).toContain("image-to-video),\ncaptured 2026-12-04");
-    expect(doc).toContain("text-to-image),\ncaptured 2026-12-04");
-    expect(doc).toContain("editing),\ncaptured 2026-12-04");
-    expect(doc).toContain("text-to-video),\ncaptured 2026-12-04");
-    expect(doc).toContain("video-editing),\ncaptured 2026-12-04");
+    expect(doc).toContain("image-to-video),\ncaptured 2026-12-08");
+    expect(doc).toContain("text-to-image),\ncaptured 2026-12-08");
+    expect(doc).toContain("editing),\ncaptured 2026-12-08");
+    expect(doc).toContain("text-to-video),\ncaptured 2026-12-08");
+    expect(doc).toContain("video-editing),\ncaptured 2026-12-08");
     expect(doc).toContain("not yet in apicity");
     expect(doc).not.toMatch(/^, captured /m);
     expect(doc).not.toContain("no data yet");
@@ -2480,7 +2478,7 @@ describe("frontier generated registry", () => {
     }
     const derived = doc.slice(doc.indexOf("## reference-to-video"));
     expect(derived).toContain(
-      "[AA-Video-T2V v2.1](https://artificialanalysis.ai/video/leaderboard/text-to-video)\nand\n[AA-Video-I2V v2.1](https://artificialanalysis.ai/video/leaderboard/image-to-video),\ncaptured 2026-12-04. Derived:"
+      "[AA-Video-T2V v2.1](https://artificialanalysis.ai/video/leaderboard/text-to-video)\nand\n[AA-Video-I2V v2.1](https://artificialanalysis.ai/video/leaderboard/image-to-video),\ncaptured 2026-12-08. Derived:"
     );
     expect(doc).toContain("fal `minimax.h3.imageToVideo`");
     expect(doc).toContain("kie `minimax-h3/image-to-video`");

@@ -1,0 +1,70 @@
+{
+  "capturedAt": "2026-12-08T19:41:19Z",
+  "creditUsd": 0.005,
+  "source": "POST https://api.kie.ai/client/v1/model-pricing/page (public, no key), pulled 2026-12-08T19:41:19Z, and again by pnpm run check:kie-feed-drift at 2026-12-08T20:19:51Z with the same four rows",
+  "basis": "The four gpt-5.6-luna chat rows, verbatim. KIE's list prices are unchanged since chat-models-2026-11-04.json (falPrice 0.20 / 1.2 / 0.02 / 0.25 USD per million tokens), but its discount fell from 72% to 50%, so the billed rates rose from 11.2 / 67.2 / 1.12 / 14 credits to 20 / 120 / 2 / 25 credits per million tokens: 0.10 / 0.60 / 0.01 / 0.125 USD for input, output, cached input and cache writes (ac-6l0ej0, mayor ruling su-wisp-cjvx3s).",
+  "models": [
+    {
+      "id": "gpt-5-6-luna",
+      "title": "gpt-5.6-luna",
+      "url": "https://kie.ai/gpt-5-6?model=gpt-5-6-luna",
+      "supersedes": "chat-models-2026-11-04.json",
+      "ratesUsdPerMillion": {
+        "input": 0.1,
+        "output": 0.6,
+        "cacheRead": 0.01,
+        "cacheWrite": 0.125
+      },
+      "feedRows": [
+        {
+          "modelDescription": "gpt-5.6-luna, chat, Input",
+          "interfaceType": "chat",
+          "provider": "OpenAI",
+          "creditPrice": "20",
+          "creditUnit": "per million tokens",
+          "usdPrice": "0.10",
+          "falPrice": "0.20",
+          "discountRate": 50.0,
+          "anchor": "https://kie.ai/gpt-5-6?model=gpt-5-6-luna",
+          "discountPrice": false
+        },
+        {
+          "modelDescription": "gpt-5.6-luna, chat, Output",
+          "interfaceType": "chat",
+          "provider": "OpenAI",
+          "creditPrice": "120",
+          "creditUnit": "per million tokens",
+          "usdPrice": "0.60",
+          "falPrice": "1.2",
+          "discountRate": 50.0,
+          "anchor": "https://kie.ai/gpt-5-6?model=gpt-5-6-luna",
+          "discountPrice": false
+        },
+        {
+          "modelDescription": "gpt-5.6-luna, chat, Cached Input",
+          "interfaceType": "chat",
+          "provider": "OpenAI",
+          "creditPrice": "2",
+          "creditUnit": "per million tokens",
+          "usdPrice": "0.01",
+          "falPrice": "0.02",
+          "discountRate": 50.0,
+          "anchor": "https://kie.ai/gpt-5-6?model=gpt-5-6-luna",
+          "discountPrice": false
+        },
+        {
+          "modelDescription": "gpt-5.6-luna, chat, Cache Writes",
+          "interfaceType": "chat",
+          "provider": "OpenAI",
+          "creditPrice": "25",
+          "creditUnit": "per million tokens",
+          "usdPrice": "0.125",
+          "falPrice": "0.25",
+          "discountRate": 50.0,
+          "anchor": "https://kie.ai/gpt-5-6?model=gpt-5-6-luna",
+          "discountPrice": false
+        }
+      ]
+    }
+  ]
+}

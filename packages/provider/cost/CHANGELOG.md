@@ -37,6 +37,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Refresh all six frontier top-10 boards to the December 8 UTC (December 9 in Bangkok) Artificial Analysis rankings. HeyGen Video 1 returns at #10 in image-to-video with its fal (`heygen.heygenVideo.imageToVideo`) and WaveSpeed (`api.v3.heygen.video1p0.imageToVideo`) routes as SkyReels V4 leaves the board. Dreamina Seedance 2.5 leads image-to-video at 1163 Elo ahead of MAGI-2, and Utopai X leads text-to-video tied with Wan 3.0 at 1172 Elo. (ac-lhlpzt)
 
+- KIE `gpt-5-6-luna` is priced at 0.10 / 0.60 / 0.01 / 0.125 USD per million
+  input, output, cached-input and cache-write tokens (20 / 120 / 2 / 25
+  credits), from the 2026-12-08 feed rows, up from 0.056 / 0.336 / 0.0056 /
+  0.07. KIE kept the list price and cut its discount from 72% to 50%. Not a
+  breaking change; the evidence is
+  `tests/fixtures/kie-pricing-evidence/chat-models-2026-12-08.json`
+  (ac-6l0ej0).
+
 - Refresh the frontier rankings from December 4 UTC (December 5 in Bangkok). SkyReels V4 returns at #10 in image-to-video with its WaveSpeed route. Wan 3.0 leads text-to-video at 1174 Elo, one point ahead of Utopai X. HeyGen Video 1 ranks ninth in text-to-video and seventh in reference-to-video. (ac-t48dw6)
 
 - Refresh all six frontier top-10 lists to the 2026-12-03 Artificial Analysis rankings, including video editing v1.2. The Quality and Fast variants of FLUX 3.1 Image enter both image boards, and HiDream-O1-Video-1.1 enters image-to-video. These entries have no mapped endpoints yet. Utopai X takes first in text-to-video, tied with Wan 3.0 at 1175 Elo (ac-n5naf4).
@@ -54,6 +62,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - KIE Gemini 4 Argon (`gemini-4-argon`, `gemini-4-argon-openai`) permanently keeps its `gemini-4-argon-cached-input` disposition without `cacheRead: 0.04` (non-breaking): 2026-11-22 paired cache-hit probes on both OpenAI-compat and native Gemini endpoints (`tests/fixtures/kie-pricing-evidence/gemini-4-argon-cache-probe-2026-11-22.json`) returned no cached token count and billed all 4 calls at the full uncached `160 credits/1M` (`$0.80/1M`) input rate with no cache discount (ac-o8ihgj / ac-pillso).
 
 ### Added
+
+- KIE HappyWan Video (`happywan/video`) is priced per second by resolution at
+  0.05 / 0.10 / 0.20 USD (10 / 20 / 40 credits) at 480P / 720P / 1080P, on the
+  output seconds plus the `reference_video_urls` seconds at the same rate.
+  HappyWan Video Prime (`happywan/video-prime`) is priced at 0.068 / 0.14 /
+  0.28 USD (13.6 / 28 / 56 credits) per output second, plus 0.0408 / 0.084 /
+  0.168 USD (8.16 / 16.8 / 33.6 credits) per input video second as an extra.
+  Both default to 1080P. The default `duration: -1` bills the length the model
+  picks, so it needs `costHints.durationSeconds`; reference clips need
+  `costHints.inputDurationSeconds`. Rates from the feed rows and the models API
+  pricingDesc read 2026-12-08, which agree; recorded 2 s clips at 480P billed
+  20 and 27.2 credits (ac-6l0ej0).
 
 - Pin the recorded 1024×1024 MachGen `MAI-Image-2.7-Flash` text-to-image (`POST api.v0.generate`, `task_type: "T2I"`) receipt against token-usage pricing (task `bd5b540e`, 19 text-in, 0 image-in, 1,024 image-out tokens = 10,273.25 → 10,273 micros = $0.010273). (ac-p3st0j)
 

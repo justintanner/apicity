@@ -461,6 +461,11 @@ export const KIE_MEDIA_MODELS = [
   "ltx/2-5-fast-audio-to-video",
   "ltx/2-5-pro-text-to-video",
   "ltx/2-5-pro-image-to-video",
+  // HappyWan — enum-only vendor (two fixed products, no version grammar; the
+  // Wan alias needs a dashed version after `wan/`). Docs under
+  // https://docs.kie.ai/market/happywan/.
+  "happywan/video",
+  "happywan/video-prime",
 ] as const;
 
 export const KieMediaModelSchema = z
@@ -4912,6 +4917,195 @@ export const Ltx25ProImageToVideoRequestSchema = z.object({
   callBackUrl: z.string().url().optional(),
   input: Ltx25ProImageToVideoInputSchema,
 });
+
+// ---------------------------------------------------------------------------
+// HappyWan video (standard + prime)
+// ---------------------------------------------------------------------------
+
+// Docs: https://docs.kie.ai/market/happywan/video
+// Docs: https://docs.kie.ai/market/happywan/video-prime
+// The two pages publish byte-identical inputs; only the model id and the
+// billing differ (Prime bills input video at its own rate). Resolution is
+// UPPERCASE on the wire, as on Wan 3.0.
+export const HappyWanResolutionSchema = z.enum(["480P", "720P", "1080P"]);
+
+export const HappyWanAspectRatioSchema = z.enum([
+  "adaptive",
+  "21:9",
+  "16:9",
+  "4:3",
+  "1:1",
+  "3:4",
+  "9:16",
+]);
+
+// -1 (the default) lets the model pick the length; otherwise a whole number
+// of seconds from 2 to 45. The sentinel is its own literal, not a widened
+// range, so 0 and 1 stay invalid.
+export const HappyWanDurationSchema = z.union([
+  z.literal(-1),
+  z.number().int().min(2).max(45),
+]);
+
+export const HappyWanReferenceTaskTypeSchema = z.enum([
+  "auto",
+  "reference",
+  "edit",
+  "extend",
+]);
+
+export const HappyWanOutputFormatSchema = z.enum(["mp4", "mov"]);
+
+export const HappyWanVideoInputSchema = z.object({
+  prompt: z
+    .string()
+    .max(20000)
+    .optional()
+    .describe(
+      "Text prompt, up to 20,000 characters; refer to reference media as Image1, Video1, Audio1 in array order. Optional when any image, video or audio input is given"
+    ),
+  first_frame_url: z
+    .string()
+    .optional()
+    .describe(
+      "First-frame image URL; cannot be combined with any reference_*_urls"
+    ),
+  last_frame_url: z
+    .string()
+    .optional()
+    .describe(
+      "Last-frame image URL; cannot be combined with any reference_*_urls"
+    ),
+  reference_image_urls: z
+    .array(z.string())
+    .max(50)
+    .optional()
+    .describe("Up to 50 reference images, Image1, Image2 ... in array order"),
+  reference_video_urls: z
+    .array(z.string())
+    .max(10)
+    .optional()
+    .describe(
+      "Up to 10 reference videos (MP4/MOV, each 2-45 s, 45 s in total; input plus output at most 90 s), Video1, Video2 ... in array order. Required by edit and extend; their seconds are billed too"
+    ),
+  reference_audio_urls: z
+    .array(z.string())
+    .max(10)
+    .optional()
+    .describe(
+      "Up to 10 reference audio clips (MP3/WAV, each 2-45 s, 45 s in total), Audio1, Audio2 ... in array order"
+    ),
+  reference_task_type: HappyWanReferenceTaskTypeSchema.default("auto").describe(
+    "How the inputs are used (default auto): reference, edit (edit the input video) or extend (continue it); edit and extend need reference_video_urls and aspect_ratio adaptive, and edit needs duration -1"
+  ),
+  resolution: HappyWanResolutionSchema.default("1080P").describe(
+    "Output resolution (default 1080P); billing depends on resolution"
+  ),
+  aspect_ratio: HappyWanAspectRatioSchema.default("adaptive").describe(
+    "Output aspect ratio (default adaptive, picked from the inputs and prompt)"
+  ),
+  duration: HappyWanDurationSchema.default(-1).describe(
+    "Output seconds: -1 (default, the model picks the length, which is billed) or 2-45"
+  ),
+  audio: z
+    .boolean()
+    .default(true)
+    .describe("Whether the output video has sound (default true)"),
+  output_format: HappyWanOutputFormatSchema.default("mp4").describe(
+    "Output container (default mp4)"
+  ),
+  return_last_frame: z
+    .boolean()
+    .default(false)
+    .describe(
+      "Also return the output's last frame as a JPEG, lastFrameUrl (default false)"
+    ),
+  nsfw_checker: z
+    .boolean()
+    .default(false)
+    .describe("Extra content filtering (default false)"),
+});
+
+type HappyWanVideoParsedInput = z.output<typeof HappyWanVideoInputSchema>;
+
+// The documented cross-field rules, on the parsed input, whose defaults
+// (auto, adaptive, -1) are KIE's own, so an omitted field never conflicts.
+// The clip-length totals (45 s of reference video or audio, 90 s of input plus
+// output) depend on media the request only links to, so they stay upstream.
+function addHappyWanVideoIssues(
+  input: HappyWanVideoParsedInput,
+  ctx: z.RefinementCtx,
+  model: string
+): void {
+  const references = Boolean(
+    input.reference_image_urls?.length ||
+    input.reference_video_urls?.length ||
+    input.reference_audio_urls?.length
+  );
+  if ((input.first_frame_url || input.last_frame_url) && references) {
+    ctx.addIssue({
+      code: "custom",
+      message: `${model} does not accept first_frame_url or last_frame_url combined with reference_image_urls, reference_video_urls or reference_audio_urls`,
+      path: ["input", "first_frame_url"],
+    });
+  }
+  const task = input.reference_task_type;
+  if (task === "edit" || task === "extend") {
+    if (!input.reference_video_urls?.length) {
+      ctx.addIssue({
+        code: "custom",
+        message: `${model} reference_task_type "${task}" requires reference_video_urls`,
+        path: ["input", "reference_video_urls"],
+      });
+    }
+    if (input.aspect_ratio !== "adaptive") {
+      ctx.addIssue({
+        code: "custom",
+        message: `${model} reference_task_type "${task}" supports only aspect_ratio "adaptive"`,
+        path: ["input", "aspect_ratio"],
+      });
+    }
+  }
+  if (task === "edit" && input.duration !== -1) {
+    ctx.addIssue({
+      code: "custom",
+      message: `${model} reference_task_type "edit" supports only duration -1`,
+      path: ["input", "duration"],
+    });
+  }
+  if (
+    !input.prompt &&
+    !input.first_frame_url &&
+    !input.last_frame_url &&
+    !references
+  ) {
+    ctx.addIssue({
+      code: "custom",
+      message: `${model} requires a prompt or at least one image, video or audio input`,
+      path: ["input", "prompt"],
+    });
+  }
+}
+
+export const HappyWanVideoRequestSchema = z
+  .object({
+    model: z.literal("happywan/video"),
+    callBackUrl: z.string().url().optional(),
+    input: HappyWanVideoInputSchema,
+  })
+  .superRefine((value, ctx) =>
+    addHappyWanVideoIssues(value.input, ctx, "happywan/video")
+  );
+
+export const HappyWanVideoPrimeRequestSchema = z
+  .object({
+    model: z.literal("happywan/video-prime"),
+    callBackUrl: z.string().url().optional(),
+    input: HappyWanVideoInputSchema,
+  })
+  .superRefine((value, ctx) =>
+    addHappyWanVideoIssues(value.input, ctx, "happywan/video-prime")
+  );
 
 // Docs: https://docs.kie.ai/market/google/nanobanana-2-1
 // Same knobs as Nano Banana 2, except image_input accepts at most 10 URLs.
@@ -10695,6 +10889,8 @@ export const MediaGenerationRequestSchema = z.union([
   Ltx25FastAudioToVideoRequestSchema,
   Ltx25ProTextToVideoRequestSchema,
   Ltx25ProImageToVideoRequestSchema,
+  HappyWanVideoRequestSchema,
+  HappyWanVideoPrimeRequestSchema,
   NanoBanana2LiteRequestSchema,
   GptImageToImageRequestSchema,
   GptImage15TextToImageRequestSchema,
@@ -12773,6 +12969,26 @@ export type Ltx25ProImageToVideoRequest = z.input<
 export type Ltx25ProImageToVideoRequestInput = Ltx25ProImageToVideoRequest;
 export type Ltx25ProImageToVideoParsedRequest = z.output<
   typeof Ltx25ProImageToVideoRequestSchema
+>;
+export type HappyWanResolution = z.infer<typeof HappyWanResolutionSchema>;
+export type HappyWanAspectRatio = z.infer<typeof HappyWanAspectRatioSchema>;
+export type HappyWanDuration = z.infer<typeof HappyWanDurationSchema>;
+export type HappyWanReferenceTaskType = z.infer<
+  typeof HappyWanReferenceTaskTypeSchema
+>;
+export type HappyWanOutputFormat = z.infer<typeof HappyWanOutputFormatSchema>;
+export type HappyWanVideoInput = z.infer<typeof HappyWanVideoInputSchema>;
+export type HappyWanVideoRequest = z.input<typeof HappyWanVideoRequestSchema>;
+export type HappyWanVideoRequestInput = HappyWanVideoRequest;
+export type HappyWanVideoParsedRequest = z.output<
+  typeof HappyWanVideoRequestSchema
+>;
+export type HappyWanVideoPrimeRequest = z.input<
+  typeof HappyWanVideoPrimeRequestSchema
+>;
+export type HappyWanVideoPrimeRequestInput = HappyWanVideoPrimeRequest;
+export type HappyWanVideoPrimeParsedRequest = z.output<
+  typeof HappyWanVideoPrimeRequestSchema
 >;
 
 export type ViduQ4ReferenceAspectRatio = z.infer<

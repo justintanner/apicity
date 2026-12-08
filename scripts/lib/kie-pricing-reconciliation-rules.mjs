@@ -428,6 +428,26 @@ export const RUNTIME_VARIANT_EXCEPTIONS = Object.freeze([
       "Kling 4.0 Image was added after the frozen September catalog; the dated feed capture supplies the rates (each output image is billed, and each reference image or element adds 0.5 credits), and the billed recording confirms the 2K cell.",
   })),
 
+  ...["480P", "720P", "1080P"].map((variant) => ({
+    key: "happywan/video",
+    variant,
+    status: "pricing-only",
+    provenance:
+      "tests/fixtures/kie-pricing-evidence/happywan-2026-12-08.json: feed rows and models pricingDesc read 2026-12-08: 10/20/40 credits = 0.05/0.10/0.20 USD per second at 480P/720P/1080P, on output seconds plus reference_video_urls seconds at the same rate",
+    rationale:
+      "HappyWan Video was added after the frozen September catalog; the dated feed capture supplies the rates (seconds of output and of input video by resolution), and the billed recording confirms the 480P cell.",
+  })),
+
+  ...["480P", "720P", "1080P"].map((variant) => ({
+    key: "happywan/video-prime",
+    variant,
+    status: "pricing-only",
+    provenance:
+      "tests/fixtures/kie-pricing-evidence/happywan-2026-12-08.json: feed rows and models pricingDesc read 2026-12-08: output video 13.6/28/56 credits = 0.068/0.14/0.28 USD per second at 480P/720P/1080P, plus input reference video 8.16/16.8/33.6 credits = 0.0408/0.084/0.168 USD per second",
+    rationale:
+      "HappyWan Video Prime was added after the frozen September catalog; the dated feed capture supplies the output rates (the cells) and the input-video rates (the extra), and the billed recording confirms the 480P output cell.",
+  })),
+
   ...["720p", "1080p"].map((variant) => ({
     key: "ltx/2-5-pro-image-to-video",
     variant,
@@ -1408,6 +1428,16 @@ const PAYLOAD_RULES = Object.freeze([
     },
   },
   {
+    // HappyWan Video Prime bills reference_video_urls seconds at their own
+    // rate, so its input-video rows price the extra for one clip.
+    family: "happywan-prime-input-video",
+    matches: (key, text) =>
+      key === "happywan/video-prime" && /input video/i.test(text),
+    apply: (input) => {
+      input.reference_video_urls = ["https://example.com/a.mp4"];
+    },
+  },
+  {
     family: "seedance-reference-video",
     matches: (key, text) =>
       key.startsWith("bytedance/seedance-2") &&
@@ -1952,6 +1982,16 @@ const FEED_UNIT_RULES = Object.freeze([
     matches: (description, key) =>
       /^wan\/2-2-a14b-(?:text|image)-to-video-turbo$/.test(key) &&
       /^Wan 2\.2 A14B Turbo API (?:text|image) to Video,/i.test(description),
+    feedUnitsPerTableUnit: 5,
+  },
+  // HappyWan Video Prime input-video rows print credits/USD per input second,
+  // while the representative case declares a 5 s clip
+  // (costHints.inputDurationSeconds), so the extra holds five feed units.
+  {
+    family: "happywan-prime-input-video",
+    matches: (description, key) =>
+      key === "happywan/video-prime" &&
+      /^HappyWan Prime,.*input video/i.test(description),
     feedUnitsPerTableUnit: 5,
   },
   // Kling 4.0 HDR add-on feed rows print credits/USD per output second, while

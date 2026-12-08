@@ -367,6 +367,16 @@ describe("modelSlug", () => {
       display: "LTX 2.5 Pro",
     },
     {
+      model: "happywan/video",
+      slug: "hw",
+      display: "HappyWan",
+    },
+    {
+      model: "happywan/video-prime",
+      slug: "hwp",
+      display: "HappyWan Prime",
+    },
+    {
       model: "ltx/2-5-pro-image-to-video",
       slug: "ltx2p5pro",
       display: "LTX 2.5 Pro",

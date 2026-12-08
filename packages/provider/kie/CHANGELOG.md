@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `happywan/video` (HappyWan Video) and `happywan/video-prime` (HappyWan Video Prime) on createTask, from the docs read on 2026-12-08. Both take the same input: `prompt` (up to 20,000 characters), `first_frame_url` / `last_frame_url`, `reference_image_urls` (up to 50), `reference_video_urls` and `reference_audio_urls` (up to 10 each), `reference_task_type` (`auto` by default, `reference`, `edit` or `extend`), `resolution` (`480P`, `720P` or `1080P` by default), `aspect_ratio` (`adaptive` by default), `duration` (-1 by default, or 2-45), `audio`, `output_format` (`mp4` or `mov`), `return_last_frame` and `nsfw_checker`. The schemas refuse the frame inputs combined with a reference list, `edit` or `extend` without `reference_video_urls` or with an aspect ratio other than `adaptive`, `edit` with a duration other than -1, and a request with neither a prompt nor any media. `HappyWanVideoInputSchema`, `HappyWanVideoRequestSchema`, `HappyWanVideoPrimeRequestSchema` and the `HappyWan*` enum schemas are exported (ac-6l0ej0).
+
 - `kling-4.0/reference-to-video` and `kling-4.0/keyframe-to-video` accept `resolution: "4k"`, `dynamic_range` (`"sdr"` by default, or `"hdr"`, exported as `Kling40DynamicRangeSchema` and `Kling40DynamicRange`; `"hdr"` requires `resolution` `"1080p"` or `"4k"` and is refused at `"720p"`), and aspect ratios `"4:3"` and `"3:4"`. `kling-4.0/flash-reference-to-video` and `kling-4.0/flash-keyframe-to-video` also accept `"4:3"` and `"3:4"`, matching the KIE docs read 2026-11-21 (ac-91jg63).
 
 - `ltx/2-5-pro-image-to-video` (LTX 2.5 Pro image-to-video) on createTask, from the docs as re-read on 2026-11-20: a required `image_url` (the first frame; no `aspect_ratio` field), a required `prompt` (1-5000 characters), and `resolution`, `fps`, `duration` and `seed` as on `ltx/2-5-pro-text-to-video`. `Ltx25ProImageToVideoInputSchema` and `Ltx25ProImageToVideoRequestSchema` are exported (ac-kevvtj).
@@ -137,6 +139,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   recorded `gpt-6-astra` example. Nothing needs migrating.
 
 ### Changed
+
+- The chat model `gpt-5-6-luna` is billed by KIE at 20 / 120 / 2 / 25 credits per million input, output, cached-input and cache-write tokens since 2026-12-08, up from 11.2 / 67.2 / 1.12 / 14 (KIE's discount fell from 72% to 50%); `@apicity/cost` follows. The request and response shapes are unchanged (ac-6l0ej0).
 
 - Widened input limits to the docs as re-read on 2026-11-19: `google/nano-banana` and `google/nano-banana-edit` `prompt` up to 20000 characters (was 5000); `kling-2.6/text-to-video` and `kling-2.6/image-to-video` `prompt` up to 2500 (was 1000); `kling/v2-5-turbo-image-to-video-pro` `negative_prompt` up to 2496 (was 500); `qwen2/text-to-image` `prompt` up to 5000 (was 800); `seedream/5-pro-text-to-image` and `seedream/5-pro-image-to-image` `prompt` up to 5000 (was 3000; minimum stays 3); `grok-imagine/image-to-image` `image_urls` takes 1-5 URLs (was exactly 1), so `GrokImageToImageRequestSchema`'s `image_urls` is now a `string[]` rather than a one-element tuple. The descriptors follow (ac-r04q6v).
 

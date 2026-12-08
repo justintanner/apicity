@@ -1,0 +1,218 @@
+{
+  "capturedAt": "2026-12-08",
+  "source": "https://kie.ai/happywan?model=happywan%2Fvideo",
+  "models": ["happywan/video", "happywan/video-prime"],
+  "basis": "The pricing-feed rows anchored on https://kie.ai/happywan?model=happywan%2Fvideo and ?model=happywan%2Fvideo-prime and the live GET /api/v1/models pricingDesc agree. HappyWan Video bills 10 / 20 / 40 credits (0.05 / 0.10 / 0.20 USD) per second at 480P / 720P / 1080P, on output seconds plus the seconds of the reference_video_urls clips at the same rate. HappyWan Video Prime bills output video at 13.6 / 28 / 56 credits (0.068 / 0.14 / 0.28 USD) per second and input reference video at 8.16 / 16.8 / 33.6 credits (0.0408 / 0.084 / 0.168 USD) per second. Both docs pages: failed tasks are not charged, and duration -1 (the default) bills the length the model picks. The two recordings below billed 20.0 and 27.2 credits for 2 s at 480P, exactly 2 x 10 and 2 x 13.6, charged at success (0.0 on every waiting poll).",
+  "feed": {
+    "endpoint": "POST https://api.kie.ai/client/v1/model-pricing/page",
+    "fetchedAt": "2026-12-08T19:41:19Z",
+    "rows": [
+      {
+        "modelDescription": "HappyWan, video generation, 480P",
+        "interfaceType": "video",
+        "provider": "Wan",
+        "creditPrice": "10",
+        "creditUnit": "per second",
+        "usdPrice": "0.05",
+        "falPrice": "",
+        "discountRate": 0.0,
+        "anchor": "https://kie.ai/happywan?model=happywan%2Fvideo",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "HappyWan, video generation, 720P",
+        "interfaceType": "video",
+        "provider": "Wan",
+        "creditPrice": "20",
+        "creditUnit": "per second",
+        "usdPrice": "0.10",
+        "falPrice": "",
+        "discountRate": 0.0,
+        "anchor": "https://kie.ai/happywan?model=happywan%2Fvideo",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "HappyWan, video generation, 1080P",
+        "interfaceType": "video",
+        "provider": "Wan",
+        "creditPrice": "40",
+        "creditUnit": "per second",
+        "usdPrice": "0.20",
+        "falPrice": "",
+        "discountRate": 0.0,
+        "anchor": "https://kie.ai/happywan?model=happywan%2Fvideo",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "HappyWan Prime, video generation, 480P output video",
+        "interfaceType": "video",
+        "provider": "Wan",
+        "creditPrice": "13.6",
+        "creditUnit": "per second",
+        "usdPrice": "0.068",
+        "falPrice": "",
+        "discountRate": 0.0,
+        "anchor": "https://kie.ai/happywan?model=happywan%2Fvideo-prime",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "HappyWan Prime, video generation, 720P output video",
+        "interfaceType": "video",
+        "provider": "Wan",
+        "creditPrice": "28",
+        "creditUnit": "per second",
+        "usdPrice": "0.14",
+        "falPrice": "",
+        "discountRate": 0.0,
+        "anchor": "https://kie.ai/happywan?model=happywan%2Fvideo-prime",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "HappyWan Prime, video generation, 1080P output video",
+        "interfaceType": "video",
+        "provider": "Wan",
+        "creditPrice": "56",
+        "creditUnit": "per second",
+        "usdPrice": "0.28",
+        "falPrice": "",
+        "discountRate": 0.0,
+        "anchor": "https://kie.ai/happywan?model=happywan%2Fvideo-prime",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "HappyWan Prime, video generation, 480P input video",
+        "interfaceType": "video",
+        "provider": "Wan",
+        "creditPrice": "8.16",
+        "creditUnit": "per second",
+        "usdPrice": "0.0408",
+        "falPrice": "",
+        "discountRate": 0.0,
+        "anchor": "https://kie.ai/happywan?model=happywan%2Fvideo-prime",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "HappyWan Prime, video generation, 720P input video",
+        "interfaceType": "video",
+        "provider": "Wan",
+        "creditPrice": "16.8",
+        "creditUnit": "per second",
+        "usdPrice": "0.084",
+        "falPrice": "",
+        "discountRate": 0.0,
+        "anchor": "https://kie.ai/happywan?model=happywan%2Fvideo-prime",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "HappyWan Prime, video generation, 1080P input video",
+        "interfaceType": "video",
+        "provider": "Wan",
+        "creditPrice": "33.6",
+        "creditUnit": "per second",
+        "usdPrice": "0.168",
+        "falPrice": "",
+        "discountRate": 0.0,
+        "anchor": "https://kie.ai/happywan?model=happywan%2Fvideo-prime",
+        "discountPrice": false
+      }
+    ]
+  },
+  "models_api": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models",
+    "fetchedAt": "2026-12-08T19:44:06Z",
+    "entries": [
+      {
+        "model": "happywan/video",
+        "slug": "happywan/video",
+        "title": "HappyWan Video",
+        "provider": "Wan",
+        "taskType": ["Text to Video", "Image to Video", "Video to Video"],
+        "description": "",
+        "pricingDesc": "HappyWan Video is billed per second of generated video: 10 credits ($0.05)/s at 480P, 20 credits ($0.10)/s at 720P, 40 credits ($0.20)/s at 1080P. With input videos, input video seconds are billed at the same rate as output seconds.\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%."
+      },
+      {
+        "model": "happywan/video-prime",
+        "slug": "happywan/video-prime",
+        "title": "HappyWan Video Prime",
+        "provider": "Wan",
+        "taskType": ["Text to Video", "Image to Video", "Video to Video"],
+        "description": "",
+        "pricingDesc": "HappyWan Video Prime is billed per second: generated video 13.6 credits ($0.068)/s at 480P, 28 credits ($0.14)/s at 720P, 56 credits ($0.28)/s at 1080P; input reference video 8.16 credits ($0.0408)/s at 480P, 16.8 credits ($0.084)/s at 720P, 33.6 credits ($0.168)/s at 1080P.\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%."
+      }
+    ]
+  },
+  "docs": [
+    {
+      "model": "happywan/video",
+      "url": "https://docs.kie.ai/market/happywan/video.md",
+      "fetchedAt": "2026-12-08T19:40:00Z",
+      "sha256": "1668a2faf897e409d77ace948943c773eafb602c57a4df00817c331143a1493b"
+    },
+    {
+      "model": "happywan/video-prime",
+      "url": "https://docs.kie.ai/market/happywan/video-prime.md",
+      "fetchedAt": "2026-12-08T19:40:00Z",
+      "sha256": "e56fc1dc9a902bb96e1b5ab3fba0d4f5f28940614432a5adac275a859c7fa6ad"
+    }
+  ],
+  "recordingBudgetUsd": 2,
+  "recordings": [
+    {
+      "model": "happywan/video",
+      "har": "tests/recordings/kie_2079838932/happywan-video_2253060587/recording.har",
+      "request": {
+        "prompt": "A red paper kite rises over a green hill on a windy morning",
+        "resolution": "480P",
+        "aspect_ratio": "16:9",
+        "duration": 2,
+        "audio": true
+      },
+      "taskId": "b8b1cc1d6396ea0a3743a7211ad77b4f",
+      "creditsConsumed": 20.0,
+      "creditsConsumedInFlight": [
+        0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+        0.0
+      ],
+      "usd": 0.1,
+      "costTimeSeconds": 153,
+      "output": {
+        "format": "mp4",
+        "width": 854,
+        "height": 480,
+        "durationSeconds": 2.04,
+        "fps": 24,
+        "audioTrack": true
+      }
+    },
+    {
+      "model": "happywan/video-prime",
+      "har": "tests/recordings/kie_2079838932/happywan-video-prime_1777113625/recording.har",
+      "request": {
+        "prompt": "A small sailboat glides across a calm bay at sunrise",
+        "resolution": "480P",
+        "aspect_ratio": "16:9",
+        "duration": 2,
+        "audio": true
+      },
+      "taskId": "3d62cc7445e2151f281c4d60b6a52009",
+      "creditsConsumed": 27.2,
+      "creditsConsumedInFlight": [0.0, 0.0, 0.0, 0.0, 0.0],
+      "usd": 0.136,
+      "costTimeSeconds": 46,
+      "output": {
+        "format": "mp4",
+        "width": 854,
+        "height": 480,
+        "durationSeconds": 2.04,
+        "fps": 24,
+        "audioTrack": true
+      }
+    }
+  ],
+  "balanceCredits": {
+    "before": 13589.39,
+    "after": 13542.19,
+    "note": "Read at 19:44Z and 19:58Z; the 47.2-credit fall is exactly the two tasks' creditsConsumed (20.0 + 27.2)."
+  },
+  "observedTotalUsd": 0.236
+}

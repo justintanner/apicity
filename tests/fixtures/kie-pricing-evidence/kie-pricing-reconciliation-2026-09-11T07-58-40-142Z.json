@@ -1801,10 +1801,10 @@
       "endpoints": 71
     },
     "final": {
-      "models": 187,
-      "pricingKeys": 252,
-      "slugKeys": 254,
-      "displayKeys": 254,
+      "models": 189,
+      "pricingKeys": 254,
+      "slugKeys": 256,
+      "displayKeys": 256,
       "schemaWithoutPricing": 4,
       "pricingOnly": 69,
       "endpoints": 79
@@ -1820,11 +1820,11 @@
       "endpoints": "scripts/endpoint-docs.tsv"
     },
     "hashes": {
-      "packages/provider/kie/src/zod.ts": "sha256:1b78c343144e982e74ad2a7f0d80faca4355ec8e18baed5407a9967c52c19f54",
-      "packages/provider/kie/src/model-schemas.ts": "sha256:54b5cee0da6150997412d0d506037eef80287b49b34ea44c1137f914651fb8c5",
-      "packages/provider/kie/src/kie.ts": "sha256:f27bf9e158cec68a3387e1670d576d7b2373645cc3ac9bf2b7839c77a4885b51",
-      "packages/provider/cost/src/pricing/kie.ts": "sha256:13c5be1a0322dc8f2ce25990e6b688b8b23803b17ffcd5ab9837346302239707",
-      "packages/provider/cost/src/slugs.ts": "sha256:3dce637c3c8b6d48d836cfde67f97ee55fc42b0ca91427590cc774b2202142fc",
+      "packages/provider/kie/src/zod.ts": "sha256:4e9a740bd766bca7e592ba991a6f37038e96882b381f68a664fcd48eeb0b8a78",
+      "packages/provider/kie/src/model-schemas.ts": "sha256:963664feb1b9a8bad3f3ce36cbb76681b89b83b1d357597b88376461bfd7d54d",
+      "packages/provider/kie/src/kie.ts": "sha256:cc85a6bd7bbd5edaa6115c7a0ef55023225ffd77934f206f32b9a174142f6d46",
+      "packages/provider/cost/src/pricing/kie.ts": "sha256:64dfaa13ea249c6a42a66ff7cb32d0af2b56b09a6f53d7a0d690897efc1a0dea",
+      "packages/provider/cost/src/slugs.ts": "sha256:34d6b245d5103085e78efbb77ad2a7911d95c4990de915ec3045fc0ee2f9f547",
       "scripts/endpoint-docs.tsv": "sha256:d1a89a578c3b73c637c9eb8d2714a83f8d6d433a319705db0106e17c85a52566"
     }
   },
@@ -23440,6 +23440,24 @@
         "linkedRows": [],
         "disposition": "upstream-unmappable",
         "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+      },
+      {
+        "id": "happywan/video",
+        "descriptor": true,
+        "guard": true,
+        "pricingKey": "happywan/video",
+        "linkedRows": [],
+        "disposition": "upstream-unmappable",
+        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+      },
+      {
+        "id": "happywan/video-prime",
+        "descriptor": true,
+        "guard": true,
+        "pricingKey": "happywan/video-prime",
+        "linkedRows": [],
+        "disposition": "upstream-unmappable",
+        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
       }
     ],
     "endpoints": [
@@ -24562,6 +24580,18 @@
         ],
         "disposition": "supported",
         "rationale": "Current runtime pricing key is linked to one or more frozen official occurrences."
+      },
+      {
+        "key": "happywan/video",
+        "linkedRows": [],
+        "disposition": "upstream-unmappable",
+        "rationale": "Legacy/current pricing key has no matching row in the frozen official pull and requires a later evidence decision."
+      },
+      {
+        "key": "happywan/video-prime",
+        "linkedRows": [],
+        "disposition": "upstream-unmappable",
+        "rationale": "Legacy/current pricing key has no matching row in the frozen official pull and requires a later evidence decision."
       },
       {
         "key": "wan/2-7-text-to-video",
@@ -26487,6 +26517,14 @@
         "disposition": "supported"
       },
       {
+        "key": "happywan/video",
+        "disposition": "supported"
+      },
+      {
+        "key": "happywan/video-prime",
+        "disposition": "supported"
+      },
+      {
         "key": "minimax-h3/text-to-video",
         "disposition": "supported"
       },
@@ -27502,6 +27540,14 @@
       },
       {
         "key": "happyhorse-1-1/reference-to-video",
+        "disposition": "supported"
+      },
+      {
+        "key": "happywan/video",
+        "disposition": "supported"
+      },
+      {
+        "key": "happywan/video-prime",
         "disposition": "supported"
       },
       {
@@ -28955,16 +29001,16 @@
     },
     "apiCity": {
       "models": {
-        "count": 187,
-        "descriptors": 187,
-        "guards": 187,
+        "count": 189,
+        "descriptors": 189,
+        "guards": 189,
         "withoutPricing": 4,
         "dispositionCounts": {
           "supported": 100,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
-          "upstream-unmappable": 87
+          "upstream-unmappable": 89
         },
         "unclassified": 0
       },
@@ -28982,20 +29028,20 @@
         "unclassified": 0
       },
       "pricingKeys": {
-        "count": 252,
+        "count": 254,
         "dispositionCounts": {
           "supported": 151,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
-          "upstream-unmappable": 101
+          "upstream-unmappable": 103
         },
         "unclassified": 0
       },
       "slugs": {
-        "count": 254,
+        "count": 256,
         "dispositionCounts": {
-          "supported": 254,
+          "supported": 256,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
@@ -29004,9 +29050,9 @@
         "unclassified": 0
       },
       "displays": {
-        "count": 254,
+        "count": 256,
         "dispositionCounts": {
-          "supported": 254,
+          "supported": 256,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
@@ -30066,6 +30112,48 @@
         "status": "pricing-only",
         "provenance": "tests/fixtures/kie-pricing-evidence/kling-4-0-image-2026-11-19.json: feed rows and models pricingDesc read 2026-11-19: 11.3/17/28.3 credits = 0.0565/0.085/0.1415 USD per output image at 2K/4K/8K, plus 0.5 credits per reference image or element",
         "rationale": "Kling 4.0 Image was added after the frozen September catalog; the dated feed capture supplies the rates (each output image is billed, and each reference image or element adds 0.5 credits), and the billed recording confirms the 2K cell."
+      },
+      {
+        "key": "happywan/video",
+        "variant": "480P",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/happywan-2026-12-08.json: feed rows and models pricingDesc read 2026-12-08: 10/20/40 credits = 0.05/0.10/0.20 USD per second at 480P/720P/1080P, on output seconds plus reference_video_urls seconds at the same rate",
+        "rationale": "HappyWan Video was added after the frozen September catalog; the dated feed capture supplies the rates (seconds of output and of input video by resolution), and the billed recording confirms the 480P cell."
+      },
+      {
+        "key": "happywan/video",
+        "variant": "720P",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/happywan-2026-12-08.json: feed rows and models pricingDesc read 2026-12-08: 10/20/40 credits = 0.05/0.10/0.20 USD per second at 480P/720P/1080P, on output seconds plus reference_video_urls seconds at the same rate",
+        "rationale": "HappyWan Video was added after the frozen September catalog; the dated feed capture supplies the rates (seconds of output and of input video by resolution), and the billed recording confirms the 480P cell."
+      },
+      {
+        "key": "happywan/video",
+        "variant": "1080P",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/happywan-2026-12-08.json: feed rows and models pricingDesc read 2026-12-08: 10/20/40 credits = 0.05/0.10/0.20 USD per second at 480P/720P/1080P, on output seconds plus reference_video_urls seconds at the same rate",
+        "rationale": "HappyWan Video was added after the frozen September catalog; the dated feed capture supplies the rates (seconds of output and of input video by resolution), and the billed recording confirms the 480P cell."
+      },
+      {
+        "key": "happywan/video-prime",
+        "variant": "480P",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/happywan-2026-12-08.json: feed rows and models pricingDesc read 2026-12-08: output video 13.6/28/56 credits = 0.068/0.14/0.28 USD per second at 480P/720P/1080P, plus input reference video 8.16/16.8/33.6 credits = 0.0408/0.084/0.168 USD per second",
+        "rationale": "HappyWan Video Prime was added after the frozen September catalog; the dated feed capture supplies the output rates (the cells) and the input-video rates (the extra), and the billed recording confirms the 480P output cell."
+      },
+      {
+        "key": "happywan/video-prime",
+        "variant": "720P",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/happywan-2026-12-08.json: feed rows and models pricingDesc read 2026-12-08: output video 13.6/28/56 credits = 0.068/0.14/0.28 USD per second at 480P/720P/1080P, plus input reference video 8.16/16.8/33.6 credits = 0.0408/0.084/0.168 USD per second",
+        "rationale": "HappyWan Video Prime was added after the frozen September catalog; the dated feed capture supplies the output rates (the cells) and the input-video rates (the extra), and the billed recording confirms the 480P output cell."
+      },
+      {
+        "key": "happywan/video-prime",
+        "variant": "1080P",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/happywan-2026-12-08.json: feed rows and models pricingDesc read 2026-12-08: output video 13.6/28/56 credits = 0.068/0.14/0.28 USD per second at 480P/720P/1080P, plus input reference video 8.16/16.8/33.6 credits = 0.0408/0.084/0.168 USD per second",
+        "rationale": "HappyWan Video Prime was added after the frozen September catalog; the dated feed capture supplies the output rates (the cells) and the input-video rates (the extra), and the billed recording confirms the 480P output cell."
       },
       {
         "key": "ltx/2-5-pro-image-to-video",

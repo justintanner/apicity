@@ -42,12 +42,9 @@ const sweepAsOf = "2026-07-22";
 // its OpenAPI input schema on this date.
 const flux3AsOf = "2026-08-21";
 
-// FLUX 3 Max promotional rates, read from each model's fal.ai
-// pricingInfoOverride and GET /v1/models/pricing on this date. The card's 35%
-// promotion runs through 2026-12-07; list rates of $0.17 at 720p, $0.29 at
-// 1080p, $0.40 at 2K and $0.80 at 4K resume on 2026-12-08 at 00:00 UTC
-// (follow-up ac-9gxmjm).
-const flux3MaxAsOf = "2026-11-24";
+// FLUX 3 Max list rates, read from each model's fal.ai pricingInfoOverride and
+// GET /v1/models/pricing on this date, the day its last promotion ended.
+const flux3MaxAsOf = "2026-12-08";
 
 // Audio endpoints were read directly from each model's fal.ai pricing card on
 // this date.
@@ -1123,20 +1120,21 @@ const FLUX_3_EXTEND_RATES: Record<string, number> = {
   "1080p": 0.53,
 };
 
-// fal has rolled this promotion over twice: 75% off ended 2026-11-07, then
-// 50% off ($0.085/s at 720p, $0.145/s at 1080p) ended 2026-11-22. All three
-// cards, read 2026-11-24, print a 35% one from 2026-11-23 through 2026-12-07:
-// $0.1105/s at 720p, $0.1885/s at 1080p, $0.26/s at 2K and $0.52/s at 4K, then
-// list $0.17 / $0.29 / $0.40 / $0.80. Pricing API the same day: unit_price
-// $0.05525 on all three endpoints, and each recorded 5s 720p clip billed 10
-// units, $0.5525 at that price. The live OpenAPI enum spells the upscaled
-// tiers "2K" (1440p) and "4K" (2160p). Audio and reasoning_level are not
-// separate billing dimensions.
+// List rates. fal ran three promotions in a row: 75% off to 2026-11-07, 50%
+// off to 2026-11-22, then 35% off ($0.1105 / $0.1885 / $0.26 / $0.52) from
+// 2026-11-23 through 2026-12-07. All three cards, read 2026-12-08 at 00:07
+// UTC, say "Regular rates of $0.17/s, $0.29/s, $0.40/s and $0.80/s
+// respectively resume Dec 8 at 00:00 UTC". GET /v1/models/pricing the same
+// minute reports the list unit_price $0.085 on all three endpoints, where
+// it had reported $0.05525 during the 35% promotion. A 720p second bills 2
+// units, and each recorded 5s 720p clip billed 10, so $0.85 at list. The live
+// OpenAPI enum spells the upscaled tiers "2K" (1440p) and "4K" (2160p). Audio
+// and reasoning_level are not separate billing dimensions.
 const FLUX_3_MAX_RATES: Record<string, number> = {
-  "720p": 0.1105,
-  "1080p": 0.1885,
-  "2K": 0.26,
-  "4K": 0.52,
+  "720p": 0.17,
+  "1080p": 0.29,
+  "2K": 0.4,
+  "4K": 0.8,
 };
 
 // GPT Image 1.5 prices per image on a quality × size grid. `quality`

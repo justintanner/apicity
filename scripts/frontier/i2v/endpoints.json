@@ -1,11 +1,4 @@
 {
-  "MAGI-2": [
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.sandAi.magi2.imageToVideo",
-      "pricingKey": "sand-ai/magi-2/image-to-video"
-    }
-  ],
   "Dreamina Seedance 2.5": [
     {
       "provider": "fal",
@@ -36,6 +29,13 @@
       "provider": "nunchux",
       "dotPath": "v1.bytedance.contents.generations.tasks",
       "modelId": "dreamina-seedance-2-5-260628"
+    }
+  ],
+  "MAGI-2": [
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.sandAi.magi2.imageToVideo",
+      "pricingKey": "sand-ai/magi-2/image-to-video"
     }
   ],
   "Utopai X": [],
@@ -175,11 +175,16 @@
     }
   ],
   "HiDream-O1-Video-1.1": [],
-  "SkyReels V4": [
+  "HeyGen Video 1": [
+    {
+      "provider": "fal",
+      "dotPath": "heygen.heygenVideo.imageToVideo",
+      "pricingKey": "heygen/heygen-video/image-to-video"
+    },
     {
       "provider": "wavespeed",
-      "dotPath": "api.v3.skyworkAi.skyreelsV4.imageToVideo",
-      "pricingKey": "skywork-ai/skyreels-v4/image-to-video"
+      "dotPath": "api.v3.heygen.video1p0.imageToVideo",
+      "pricingKey": "heygen/video-1.0/image-to-video"
     }
   ]
 }

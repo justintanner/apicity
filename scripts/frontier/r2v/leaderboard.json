@@ -2,68 +2,68 @@
   "derived": true,
   "sources": ["AA-Video-T2V v2.1", "AA-Video-I2V v2.1"],
   "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-  "capturedOn": "2026-12-04",
+  "capturedOn": "2026-12-08",
   "methodology": "Derived: models from the text-to-video and image-to-video top 10 with a reference-to-video endpoint, ordered by the better of their two Elos; Artificial Analysis publishes no reference-to-video leaderboard.",
   "entries": [
     {
       "rank": 1,
       "model": "Wan 3.0",
       "creator": "Alibaba",
-      "elo": 1174
+      "elo": 1172
     },
     {
       "rank": 2,
       "model": "MiniMax H3 (768p)",
       "creator": "MiniMax",
-      "elo": 1164
+      "elo": 1163
     },
     {
       "rank": 3,
-      "model": "MAGI-2",
-      "creator": "Sand.ai",
+      "model": "Dreamina Seedance 2.5",
+      "creator": "ByteDance Seed",
       "elo": 1163
     },
     {
       "rank": 4,
-      "model": "Dreamina Seedance 2.5",
-      "creator": "ByteDance Seed",
-      "elo": 1161
+      "model": "MAGI-2",
+      "creator": "Sand.ai",
+      "elo": 1162
     },
     {
       "rank": 5,
       "model": "Hyperflow H3",
       "creator": "Video Rebirth",
-      "elo": 1158
+      "elo": 1156
     },
     {
       "rank": 6,
       "model": "Gemini Omni Flash 1.2",
       "creator": "Google",
-      "elo": 1152
+      "elo": 1150
     },
     {
       "rank": 7,
-      "model": "HeyGen Video 1",
-      "creator": "HeyGen",
-      "elo": 1149
+      "model": "MiniMax H3 Max",
+      "creator": "Fal",
+      "elo": 1147
     },
     {
       "rank": 8,
-      "model": "MiniMax H3 Max",
-      "creator": "Fal",
-      "elo": 1148
+      "model": "HeyGen Video 1",
+      "creator": "HeyGen",
+      "elo": 1147
     },
     {
       "rank": 9,
       "model": "Dreamina Seedance 2.0",
       "creator": "ByteDance Seed",
-      "elo": 1140
+      "elo": 1141
     },
     {
       "rank": 10,
       "model": "Kling 4.0",
       "creator": "KlingAI",
-      "elo": 1137
+      "elo": 1140
     }
   ]
 }

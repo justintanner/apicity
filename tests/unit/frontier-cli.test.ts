@@ -41,8 +41,8 @@ describe("apicity frontier", () => {
     expect(table).toContain("9/10");
     expect(table).toContain("10/10");
     expect(table).toContain("derived");
-    expect(table).toContain("2026-12-04");
-    expect(table).toMatch(/derived\s+2026-12-04\s+10\/10/);
+    expect(table).toContain("2026-12-08");
+    expect(table).toMatch(/derived\s+2026-12-08\s+10\/10/);
     expect(table).not.toContain("0/0");
     expect(table).not.toContain("present");
   });
@@ -67,20 +67,20 @@ describe("apicity frontier", () => {
       "r2v",
     ]);
     const i2v = envelope.data.find((row) => row.type === "i2v");
-    expect(i2v).toMatchObject({ models: "7/10", captured: "2026-12-04" });
+    expect(i2v).toMatchObject({ models: "7/10", captured: "2026-12-08" });
     const t2i = envelope.data.find((row) => row.type === "t2i");
-    expect(t2i).toMatchObject({ models: "10/10", captured: "2026-12-04" });
+    expect(t2i).toMatchObject({ models: "10/10", captured: "2026-12-08" });
     const i2i = envelope.data.find((row) => row.type === "i2i");
-    expect(i2i).toMatchObject({ models: "10/10", captured: "2026-12-04" });
+    expect(i2i).toMatchObject({ models: "10/10", captured: "2026-12-08" });
     const t2v = envelope.data.find((row) => row.type === "t2v");
-    expect(t2v).toMatchObject({ models: "9/10", captured: "2026-12-04" });
+    expect(t2v).toMatchObject({ models: "9/10", captured: "2026-12-08" });
     const v2v = envelope.data.find((row) => row.type === "v2v");
-    expect(v2v).toMatchObject({ models: "10/10", captured: "2026-12-04" });
+    expect(v2v).toMatchObject({ models: "10/10", captured: "2026-12-08" });
     const derived = envelope.data.find((row) => row.type === "r2v");
     expect(derived).toMatchObject({
       leaderboard: "derived",
       models: "10/10",
-      captured: "2026-12-04",
+      captured: "2026-12-08",
     });
   });
 
@@ -107,19 +107,19 @@ describe("apicity frontier", () => {
     expect(envelope.data.length).toBeGreaterThan(10);
     expect(envelope.data[0]).toMatchObject({
       rank: 1,
-      model: "MAGI-2",
-      provider: "wavespeed",
-      dotPath: "api.v3.sandAi.magi2.imageToVideo",
-      price: { unit: "seconds", min: 0.08, max: 0.08 },
-    });
-    expect(envelope.data[1]).toMatchObject({
-      rank: 2,
       model: "Dreamina Seedance 2.5",
       provider: "fal",
       dotPath: "bytedance.seedance2p5.imageToVideo",
       modelId: "-",
       price: { unit: "tokens", min: 0.0094 / 1000, max: 0.0234116 / 1000 },
       configured: false,
+    });
+    expect(envelope.data.find((row) => row.model === "MAGI-2")).toMatchObject({
+      rank: 2,
+      model: "MAGI-2",
+      provider: "wavespeed",
+      dotPath: "api.v3.sandAi.magi2.imageToVideo",
+      price: { unit: "seconds", min: 0.08, max: 0.08 },
     });
     expect(
       envelope.data.find(
@@ -133,12 +133,24 @@ describe("apicity frontier", () => {
       configured: false,
     });
     expect(
-      envelope.data.find((row) => row.model === "SkyReels V4")
+      envelope.data.find(
+        (row) => row.model === "HeyGen Video 1" && row.provider === "fal"
+      )
+    ).toMatchObject({
+      rank: 10,
+      provider: "fal",
+      dotPath: "heygen.heygenVideo.imageToVideo",
+      price: { unit: "seconds", min: 0.02, max: 0.06 },
+    });
+    expect(
+      envelope.data.find(
+        (row) => row.model === "HeyGen Video 1" && row.provider === "wavespeed"
+      )
     ).toMatchObject({
       rank: 10,
       provider: "wavespeed",
-      dotPath: "api.v3.skyworkAi.skyreelsV4.imageToVideo",
-      price: { unit: "seconds", min: 0.08, max: 0.35 },
+      dotPath: "api.v3.heygen.video1p0.imageToVideo",
+      price: { unit: "seconds", min: 0.025, max: 0.12 },
     });
     const kie = envelope.data.find((row) => row.provider === "kie");
     expect(kie?.configured).toBe(true);
@@ -330,7 +342,7 @@ describe("apicity frontier", () => {
     );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 3,
+        rank: 4,
         model: "MAGI-2",
         provider: "wavespeed",
         dotPath: "api.v3.sandAi.magi2.referenceToVideo",

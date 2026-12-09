@@ -1063,6 +1063,7 @@ nunchux	v1.videos.generations	POST	prohibitive	Media generation costs depend on 
 nunchux	v2.bytedance.contents.generations.tasks	POST	prohibitive	Media generation costs depend on model and inputs
 nunchux	v2.bytedance.contents.generations.tasks.retrieve	GET	cheap	Free task status poll; no job slot or compute charge
 nunchux	v2.bytedance.images.generations	POST	prohibitive	Media generation costs depend on model and inputs
+nunchux	v2.google.v1beta.interactions	POST	prohibitive	Media generation costs depend on model and inputs
 nunchux	v2.klingai.imageGeneration.klingImage4p0	POST	prohibitive	Media generation costs depend on model and inputs
 nunchux	v2.klingai.imageTasks	GET	cheap	Free task status poll; no job slot or compute charge
 nunchux	v2.klingai.imageToVideo.kling4p0Flash	POST	prohibitive	Media generation costs depend on model and inputs

@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Generate with Nano Banana 3 (`gemini-nano-banana-3`) on `v2.google.v1beta.interactions`. Nunchux serves this model on `/v2` only, so the `/v1` schema refuses it with the route's own message. The request fields are Nano Banana 2.1's; use `image_size` `1K`, `2K` or `4K`, since `512` is refused and an omitted size bills at 4K. The recorded 1K, 1:1 request returned one JPEG for 0.0336 credits (ac-od75ts).
+
 - Generate an image from a text prompt with `dola-seedream-5-5-261028` by omitting `image` on `v2.bytedance.images.generations`. The recorded 1K request returned one PNG for $0.020 (ac-zi9jrv).
 
 - Use `gpt-image-2` on `v2.openai.images.edits` with `low`, `medium` or `auto` quality. The default `auto` renders at `medium`. Omit `complexity` for this model (ac-7hm5sj).

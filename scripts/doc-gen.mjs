@@ -795,6 +795,16 @@ export const ENDPOINT_NOTES = new Map([
     ].join(" "),
   ],
   [
+    "nunchux\tv2.google.v1beta.interactions\tPOST",
+    [
+      "Nano Banana 3 (`gemini-nano-banana-3`) is served on this route only; `/v1`",
+      "refuses it. The request takes the same fields as `v1.google.v1beta.interactions`,",
+      "and the image comes back in the response. Set `image_size` to `1K` ($0.0336),",
+      "`2K` ($0.0504) or `4K` ($0.113). An omitted size bills at 4K, and `512` is refused.",
+      "[Nunchux pricing](https://nunchux.ai/pricing)",
+    ].join(" "),
+  ],
+  [
     "nunchux\tv2.klingai.imageGeneration.klingImage4p0\tPOST",
     [
       "Send one prompt and up to ten named reference images or elements in `contents`.",

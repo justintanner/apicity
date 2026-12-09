@@ -44,6 +44,8 @@ import {
   type NunchuxKling4TextToVideoRequest,
   NunchuxGoogleInteractionsRequestSchema,
   type NunchuxGoogleInteractionsRequest,
+  NunchuxGoogleV2InteractionsRequestSchema,
+  type NunchuxGoogleV2InteractionsRequest,
   NunchuxMinimaxVideoGenerationRequestSchema,
   NunchuxVideosGenerationsRequestSchema,
   type NunchuxMinimaxVideoGenerationRequest,
@@ -397,6 +399,26 @@ export function createNunchux(options: NunchuxOptions = {}): NunchuxProvider {
               }
             ),
           },
+        },
+      },
+      google: {
+        v1beta: {
+          // POST https://api.nunchux.com/v2/google/v1beta/interactions
+          // Docs: https://docs.nunchux.ai/partner-models/nano-banana
+          interactions: Object.assign(
+            async (
+              body: NunchuxGoogleV2InteractionsRequest,
+              signal?: AbortSignal
+            ) => {
+              return request<NunchuxGoogleInteractionsResponse>(
+                "POST",
+                "/v2/google/v1beta/interactions",
+                body,
+                signal
+              );
+            },
+            { schema: NunchuxGoogleV2InteractionsRequestSchema }
+          ),
         },
       },
       klingai: {

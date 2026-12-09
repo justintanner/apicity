@@ -918,6 +918,92 @@ describe("nunchux", () => {
       }).success
     ).toBe(false);
   });
+  it("refuses Nano Banana 3 on /v1 with the upstream /v2-only wording", () => {
+    const { schema } = createNunchux().v1.google.v1beta.interactions;
+    const result = schema.safeParse(
+      examples["POST v2.google.v1beta.interactions"]!.payload
+    );
+    expect(result.success).toBe(false);
+    expect(result.error?.issues).toEqual([
+      expect.objectContaining({
+        path: ["model"],
+        message:
+          "model 'gemini-nano-banana-3' is served on /v2 only: POST /v2/google/v1beta/interactions",
+      }),
+    ]);
+    expect(
+      schema.safeParse(examples["POST v1.google.v1beta.interactions"]!.payload)
+        .success
+    ).toBe(true);
+  });
+  it("parses the recorded Nano Banana 3 request and checks its sizes on /v2", () => {
+    const { schema } = createNunchux().v2.google.v1beta.interactions;
+    const recorded = schema.parse(
+      examples["POST v2.google.v1beta.interactions"]!.payload
+    );
+    expect(recorded.model).toBe("gemini-nano-banana-3");
+    const withSize = (model: string, image_size?: string) =>
+      schema.safeParse({
+        ...recorded,
+        model,
+        response_format: { type: "image", image_size },
+      });
+    for (const size of ["1K", "2K", "4K", undefined])
+      expect(withSize("gemini-nano-banana-3", size).success).toBe(true);
+    // The /v2 route answers 400 invalid_request for 512 on Nano Banana 3.
+    const small = withSize("gemini-nano-banana-3", "512");
+    expect(small.success).toBe(false);
+    expect(small.error?.issues[0]?.path).toEqual([
+      "response_format",
+      "image_size",
+    ]);
+    expect(withSize("gemini-nano-banana-3", "8K").success).toBe(false);
+    expect(withSize("gemini-3.1-flash-image", "512").success).toBe(true);
+    // The other Gemini image models answer on /v2 as on /v1.
+    expect(
+      schema.safeParse(examples["POST v1.google.v1beta.interactions"]!.payload)
+        .success
+    ).toBe(true);
+    const image = { type: "image", data: "YQ==", mime_type: "image/jpeg" };
+    expect(
+      schema.safeParse({
+        ...recorded,
+        input: [...recorded.input, ...Array(14).fill(image)],
+      }).success
+    ).toBe(true);
+    expect(
+      schema.safeParse({
+        ...recorded,
+        input: [...recorded.input, ...Array(15).fill(image)],
+      }).success
+    ).toBe(false);
+  });
+  it("posts a Nano Banana 3 interaction to the v2 route", async () => {
+    const { fetch, requests } = capture({
+      id: "v1_x",
+      model: "gemini-nano-banana-3",
+      status: "completed",
+      steps: [],
+    });
+    const body = {
+      model: "gemini-nano-banana-3",
+      input: [{ type: "text" as const, text: "a red paper boat" }],
+      response_format: { type: "image" as const, image_size: "1K" as const },
+    };
+    const response = await createNunchux({
+      apiKey: "sk-nunchux-test",
+      fetch,
+    }).v2.google.v1beta.interactions(body);
+    expect(response.status).toBe("completed");
+    expect(requests[0]).toMatchObject({
+      url: "https://api.nunchux.com/v2/google/v1beta/interactions",
+      init: {
+        method: "POST",
+        headers: { Authorization: "Bearer sk-nunchux-test" },
+      },
+    });
+    expect(JSON.parse(String(requests[0]?.init.body))).toEqual(body);
+  });
   it("parses the recorded Nano Banana edit with its cat image part", () => {
     const { schema } = createNunchux().v1.google.v1beta.interactions;
     const har = JSON.parse(

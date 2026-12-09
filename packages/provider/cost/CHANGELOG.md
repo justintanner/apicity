@@ -73,6 +73,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Price fal Seedream 5.5 Layerize (`bytedance/seedream/v5.5/layerize`) at $0.012 per request for the input image plus $0.03 per returned output image (base image included) at `auto_1K`/`auto_1.5K` and $0.0405 at `auto_2K`. Under default `auto`, `costHints.inputWidth` and `costHints.inputHeight` select $0.03 up to 2,610,000 source pixels and $0.0405 above (quoting $0.0405 as an upper bound with a warning when omitted); `costHints.outputImages` supplies the returned count within `max_images` (quoting `max_images` as an upper bound with a warning when omitted). Verified against a recorded `auto_1K` call (`max_images: 2`, 2 outputs, `x-fal-billable-units` 2.4 = $0.072). (ac-gj15ft)
 
+- Estimate Nunchux Nano Banana 3 (`gemini-nano-banana-3`, `v2.google.v1beta.interactions`) per image at $0.0336 for 1K, $0.0504 for 2K and $0.113 for 4K, Google's list rates as Nunchux's feed quotes them (read 2026-12-09). An omitted `image_size` prices at 4K; `512` and `8K` find no rate (ac-od75ts).
+
 - KIE HappyWan Video (`happywan/video`) is priced per second by resolution at
   0.05 / 0.10 / 0.20 USD (10 / 20 / 40 credits) at 480P / 720P / 1080P, on the
   output seconds plus the `reference_video_urls` seconds at the same rate.

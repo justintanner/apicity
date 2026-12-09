@@ -23,6 +23,8 @@ import type {
   NunchuxKling4TextToVideoRequestSchema,
   NunchuxGoogleInteractionsRequest,
   NunchuxGoogleInteractionsRequestSchema,
+  NunchuxGoogleV2InteractionsRequest,
+  NunchuxGoogleV2InteractionsRequestSchema,
   NunchuxMinimaxVideoGenerationRequest,
   NunchuxVideosGenerationsRequest,
   NunchuxMinimaxVideoGenerationRequestSchema,
@@ -297,6 +299,20 @@ export interface NunchuxGoogleV1betaNamespace {
 }
 export interface NunchuxGoogleNamespace {
   v1beta: NunchuxGoogleV1betaNamespace;
+}
+
+export interface NunchuxV2GoogleV1betaNamespace {
+  /** Synchronous: the image is in the response. Serves gemini-nano-banana-3, which /v1 refuses. */
+  interactions: {
+    (
+      body: NunchuxGoogleV2InteractionsRequest,
+      signal?: AbortSignal
+    ): Promise<NunchuxGoogleInteractionsResponse>;
+    schema: typeof NunchuxGoogleV2InteractionsRequestSchema;
+  };
+}
+export interface NunchuxV2GoogleNamespace {
+  v1beta: NunchuxV2GoogleV1betaNamespace;
 }
 
 export interface NunchuxKlingTask {
@@ -617,6 +633,7 @@ export interface NunchuxV2KlingaiNamespace {
 
 export interface NunchuxV2Namespace {
   bytedance: NunchuxV2BytedanceNamespace;
+  google: NunchuxV2GoogleNamespace;
   klingai: NunchuxV2KlingaiNamespace;
   openai: NunchuxOpenAiNamespace;
 }

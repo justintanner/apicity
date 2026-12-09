@@ -42,6 +42,7 @@ import type {
   WaveSpeedGoogleNanoBanana2p1EditRequest,
   WaveSpeedGoogleNanoBanana2p1TextToImageRequest,
   WaveSpeedGoogleNanoBanana3TextToImageRequest,
+  WaveSpeedGoogleNanoBanana3EditRequest,
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequest,
   WaveSpeedHeygenVideo1p0ImageToVideoRequest,
   WaveSpeedHeygenVideo1p0TextToVideoRequest,
@@ -134,6 +135,7 @@ import {
   WaveSpeedGoogleNanoBanana2p1EditRequestSchema,
   WaveSpeedGoogleNanoBanana2p1TextToImageRequestSchema,
   WaveSpeedGoogleNanoBanana3TextToImageRequestSchema,
+  WaveSpeedGoogleNanoBanana3EditRequestSchema,
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0ImageToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0TextToVideoRequestSchema,
@@ -1166,6 +1168,22 @@ export function createWaveSpeed(
                 );
               },
               { schema: WaveSpeedGoogleNanoBanana3TextToImageRequestSchema }
+            ),
+            // POST https://api.wavespeed.ai/api/v3/google/nano-banana-3/edit
+            // Docs: https://wavespeed.ai/models/google/nano-banana-3/edit
+            edit: Object.assign(
+              async (
+                body: WaveSpeedGoogleNanoBanana3EditRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/google/nano-banana-3/edit",
+                  body,
+                  signal
+                );
+              },
+              { schema: WaveSpeedGoogleNanoBanana3EditRequestSchema }
             ),
           },
         },

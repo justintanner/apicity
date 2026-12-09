@@ -1,0 +1,195 @@
+{
+  "asOf": "2026-12-09",
+  "model": "google/nano-banana-3/edit",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/google/nano-banana-3/edit",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "aspect_ratio": {
+        "description": "The aspect ratio of the generated image. If not specified, it is determined automatically from the input image.",
+        "enum": [
+          "1:1",
+          "3:2",
+          "2:3",
+          "3:4",
+          "4:3",
+          "4:5",
+          "5:4",
+          "9:16",
+          "16:9",
+          "21:9",
+          "1:4",
+          "4:1",
+          "1:8",
+          "8:1"
+        ],
+        "type": "string",
+        "x-placeholder": "Select aspect ratio"
+      },
+      "background": {
+        "default": "auto",
+        "description": "Background of the output image. transparent returns a PNG with an alpha channel (not available with output_format jpeg); opaque always fills the background; auto lets the model decide from the prompt and the input images.",
+        "enum": ["auto", "transparent", "opaque"],
+        "type": "string"
+      },
+      "enable_image_search": {
+        "default": false,
+        "description": "If enabled, the model will use image search to enhance the generation with real-time information.",
+        "type": "boolean"
+      },
+      "enable_web_search": {
+        "default": false,
+        "description": "If enabled, the model will use web search to enhance the generation with real-time information.",
+        "type": "boolean"
+      },
+      "images": {
+        "description": "List of URLs of input images for editing. The maximum number of images is 14.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 14,
+        "type": "array",
+        "x-accept": "image/*",
+        "x-ui-component": "uploaders"
+      },
+      "output_format": {
+        "default": "png",
+        "description": "The format of the output image.",
+        "enum": ["png", "jpeg"],
+        "type": "string"
+      },
+      "prompt": {
+        "description": "The positive prompt for the generation.",
+        "type": "string"
+      },
+      "resolution": {
+        "default": "1k",
+        "description": "The resolution of the output image.",
+        "enum": ["1k", "2k", "4k", "8k"],
+        "type": "string"
+      }
+    },
+    "required": ["prompt", "images"],
+    "type": "object",
+    "x-order-properties": [
+      "prompt",
+      "images",
+      "aspect_ratio",
+      "resolution",
+      "background",
+      "enable_web_search",
+      "enable_image_search",
+      "output_format"
+    ]
+  },
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 90,
+  "quotes": [
+    {
+      "image_count": 1,
+      "price": 0.055,
+      "discounted_price": 0.0495
+    },
+    {
+      "image_count": 1,
+      "resolution": "1k",
+      "price": 0.055,
+      "discounted_price": 0.0495
+    },
+    {
+      "image_count": 1,
+      "resolution": "2k",
+      "price": 0.075,
+      "discounted_price": 0.0675
+    },
+    {
+      "image_count": 1,
+      "resolution": "4k",
+      "price": 0.145,
+      "discounted_price": 0.1305
+    },
+    {
+      "image_count": 1,
+      "resolution": "8k",
+      "price": 0.405,
+      "discounted_price": 0.3645
+    },
+    {
+      "image_count": 2,
+      "resolution": "1k",
+      "price": 0.06,
+      "discounted_price": 0.054
+    },
+    {
+      "image_count": 14,
+      "resolution": "1k",
+      "price": 0.12,
+      "discounted_price": 0.108
+    },
+    {
+      "image_count": 14,
+      "resolution": "8k",
+      "price": 0.47,
+      "discounted_price": 0.423
+    },
+    {
+      "image_count": 1,
+      "resolution": "1k",
+      "enable_web_search": true,
+      "price": 0.069,
+      "discounted_price": 0.0621
+    },
+    {
+      "image_count": 1,
+      "resolution": "1k",
+      "enable_image_search": true,
+      "price": 0.069,
+      "discounted_price": 0.0621
+    },
+    {
+      "image_count": 1,
+      "resolution": "8k",
+      "enable_web_search": true,
+      "enable_image_search": true,
+      "price": 0.433,
+      "discounted_price": 0.3897
+    },
+    {
+      "image_count": 1,
+      "resolution": "1k",
+      "background": "transparent",
+      "price": 0.055,
+      "discounted_price": 0.0495
+    },
+    {
+      "image_count": 1,
+      "resolution": "1k",
+      "background": "opaque",
+      "output_format": "jpeg",
+      "price": 0.055,
+      "discounted_price": 0.0495
+    },
+    {
+      "image_count": 1,
+      "resolution": "1k",
+      "aspect_ratio": "8:1",
+      "price": 0.055,
+      "discounted_price": 0.0495
+    },
+    {
+      "image_count": 0,
+      "resolution": "1k",
+      "price": 0.05,
+      "discounted_price": 0.045
+    }
+  ],
+  "refused": [
+    {
+      "image_count": 15,
+      "resolution": "1k",
+      "status": 400,
+      "message": "field \"images\" must contain at most 14 item(s), got array of length 15; please remove items"
+    }
+  ]
+}

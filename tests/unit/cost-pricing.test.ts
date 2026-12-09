@@ -1080,11 +1080,13 @@ describe("PRICING data", () => {
     // The Veo credit costs were read on 2026-07-20. The image models'
     // zero-credit entries (ac-j3d6ki.5) were read on 2026-10-17. The three ids
     // Google retired on 2026-12-05 were re-priced to the models they run from
-    // the 2026-12-09 read (ac-w03y60).
-    const retiredOn20261205 = new Set([
+    // the 2026-12-09 read (ac-w03y60), and Nano Banana 3's zero-credit entry
+    // comes from the 2026-12-09 read of the POST /images page (ac-fi1oz2).
+    const readOn20261209 = new Set([
       "veo-3.1-quality",
       "veo-3.1-fast",
       "omni-flash",
+      "nano-banana-3",
     ]);
     const readOn20261017 = new Set([
       "nano-banana-2-lite",
@@ -1099,7 +1101,7 @@ describe("PRICING data", () => {
           ? "2026-11-22"
           : model === "videos/extend"
             ? "2026-12-08"
-            : model === "videos/upscale" || retiredOn20261205.has(model)
+            : model === "videos/upscale" || readOn20261209.has(model)
               ? "2026-12-09"
               : readOn20261017.has(model)
                 ? "2026-10-17"

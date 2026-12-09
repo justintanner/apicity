@@ -2283,12 +2283,17 @@ describe("computeEstimate", () => {
     // every tier: a resolved $0 rate, not the "not found" miss these ids hit
     // before they were priced.
     const imageModels = [
+      "nano-banana-3",
       "nano-banana-2-lite",
       "nano-banana-2",
       "nano-banana-pro",
       "nano-banana",
       "imagen-4",
     ];
+    // Nano Banana 3's zero rate is read from the POST /images page, which
+    // added it on 2026-12-08; the others come from the overview's table.
+    const imageRateAsOf = (model: string): string =>
+      model === "nano-banana-3" ? "2026-12-09" : "2026-10-17";
 
     it("prices every image model at 0 credits on the default Pro basis", () => {
       for (const model of imageModels) {
@@ -2301,8 +2306,30 @@ describe("computeEstimate", () => {
           unit: "images",
           perUnitUsd: 0,
         });
-        expect(result.rateAsOf, model).toBe("2026-10-17");
+        expect(result.rateAsOf, model).toBe(imageRateAsOf(model));
         expect(result.warnings, model).toEqual([]);
+      }
+    });
+
+    // Both Nano Banana 3 sizes and every thinking level are free of Flow
+    // credits, so neither field moves the estimate off 0.
+    it("prices Nano Banana 3 at 0 credits at 1k and 2k and every thinking level", () => {
+      for (const resolution of ["1k", "2k"]) {
+        for (const thinkingLevel of ["low", "medium", "high"]) {
+          const label = `${resolution} ${thinkingLevel}`;
+          const result = priceGoogleflow(
+            "nano-banana-3",
+            { resolution, thinkingLevel, count: 2 },
+            { googleFlowPlan: "plus" }
+          );
+          expect(result.usd, label).toBe(0);
+          expect(result.breakdown, label).toEqual({
+            units: 2,
+            unit: "images",
+            perUnitUsd: 0,
+          });
+          expect(result.warnings, label).toEqual([]);
+        }
       }
     });
 

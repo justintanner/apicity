@@ -1082,6 +1082,7 @@ export const MODEL_SLUGS = {
     // "nano-banana-2" runs Nano Banana 2.1, and the deprecated aliases take
     // the slug of the model they run: nano-banana -> nano-banana-2,
     // imagen-4 -> nano-banana-2-lite.
+    "nano-banana-3": "nb3",
     "nano-banana-2-lite": "nb2l",
     "nano-banana-2": "nb21",
     "nano-banana-pro": "nbp",
@@ -2363,6 +2364,7 @@ export const MODEL_DISPLAY = {
     "veo-3.1-lite-low-priority": "Veo 3.1 Lite Low Priority",
     "omni-flash": "Gemini Omni 1.2 Flash",
     "omni-flash-1.2": "Gemini Omni 1.2 Flash",
+    "nano-banana-3": "Nano Banana 3",
     "nano-banana-2-lite": "Nano Banana 2 Lite",
     "nano-banana-2": "Nano Banana 2.1",
     "nano-banana-pro": "Nano Banana Pro",

@@ -36,6 +36,9 @@ import { asNumber, asString } from "./helpers";
 //   nano-banana-2-lite (default), nano-banana-2 (Nano Banana 2.1),
 //   nano-banana-pro, and the deprecated aliases nano-banana
 //   (-> nano-banana-2) and imagen-4 (-> nano-banana-2-lite)    0
+// Nano Banana 3 joined POST /images on 2026-12-08; the endpoint page says both
+// of its sizes, 1k and 2k, cost no Google Flow credits (read 2026-12-09):
+//   nano-banana-3                                               0
 //
 // Four Google AI plan tiers set the credit -> USD value. The overview's tier
 // table (https://useapi.net/docs/api-google-flow-v1) and Google's own credits
@@ -145,6 +148,13 @@ const imageSource = {
   asOf: "2026-10-17",
 };
 
+// Nano Banana 3's zero rate comes from the POST /images page itself (dated
+// 2026-12-08): "Both sizes cost no Google Flow credits."
+const nanoBanana3Source = {
+  url: "https://useapi.net/docs/api-google-flow-v1/post-google-flow-images",
+  asOf: "2026-12-09",
+};
+
 // `count` is the number of video variations to generate (1-4, default 1);
 // each variation is a separate generation and draws its own credits.
 const generations = (p: Record<string, unknown>): number =>
@@ -206,17 +216,20 @@ const flatVideo = (
 // Per-image rate on the same plan tiers as video. Every Flow image model is
 // included in every plan, so each plan's rate is an explicit 0, a real $0
 // estimate rather than a missing rate.
-const flatImage = (credits: {
-  nonUltra: number;
-  ultra: number;
-}): PerUnitPricing => ({
+const flatImage = (
+  credits: {
+    nonUltra: number;
+    ultra: number;
+  },
+  rateSource: PerUnitPricing["source"] = imageSource
+): PerUnitPricing => ({
   kind: "perUnit",
   unit: "images",
   units: images,
   select: [{ name: "plan", pick: planPick }],
   rates: planRates(credits),
   warn: planWarn,
-  source: imageSource,
+  source: rateSource,
 });
 
 // `resolution` is omni-flash only: 720p (the default) or 360p, which roughly
@@ -705,6 +718,7 @@ export const googleflow: Record<string, ModelPricing> = {
 
   // POST /images models: included in every plan, so zero credits per image
   // on every tier.
+  "nano-banana-3": flatImage({ nonUltra: 0, ultra: 0 }, nanoBanana3Source),
   "nano-banana-2-lite": flatImage({ nonUltra: 0, ultra: 0 }),
   "nano-banana-2": flatImage({ nonUltra: 0, ultra: 0 }),
   "nano-banana-pro": flatImage({ nonUltra: 0, ultra: 0 }),

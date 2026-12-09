@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Estimate fal MiniMax H3 Max insert-video (`minimax/h3-max/insert-video`) at $0.08 per generated second at 768p, up from $0.06, from the card rewritten 2026-12-09. A 5-second 768p scene is a $0.40 lower bound (was $0.30). 480p stays $0.05 per second, and the estimate's `rateAsOf` is 2026-12-09 (ac-wp804n).
+
 - Price Google Flow video upscaling (`v1.videos.upscale`) past 10 seconds from `costHints.inputDurationSeconds`: 720p and 1080p are free for a video of up to 10 s then 1 credit per second above 10, and 4K on Ultra plans is 50 credits up to 10 s then 5 credits per second above 10 (up to 15 s; above 15 s fails closed; without a valid hint quotes the 15 s upper bound and warns; re-read 2026-12-09) (ac-igkhq3).
 
 - Price a Google Flow extension (`v1.videos.extend`) as Omni 1.2 Flash added seconds: 3 credits a second at 720p and 1 at 360p, for 3 to 10 seconds (default 8). Without `resolution`, pass the source's as `costHints.inputResolution`; with neither the estimate quotes 720p, the upper bound, and warns. `veo-3.1-fast`, `veo-3.1-quality`, `veo-3.1-lite`, `veo-3.1-lite-low-priority`, and `omni-flash` — all of which the provider already refuses with HTTP 400 at zero cost since Google removed Veo extend on 2026-11-18 — estimate as unavailable (ac-fvgduo).

@@ -551,6 +551,31 @@ describe("deployment-aware pricing", () => {
     });
     expect(nbActual.derivedUsd).toBeCloseTo(0.0393615, 12);
 
+    const nb3Har = JSON.parse(
+      readFileSync(
+        path.resolve(
+          __dirname,
+          "../recordings/google_2644829574/nano-banana-3_417851083/recording.har"
+        ),
+        "utf8"
+      )
+    ) as { log: { entries: HarEntry[] } };
+    const nb3Actual = extractActual(
+      entryToProviderExchange(nb3Har.log.entries[0], { provider: "google" })
+    );
+    expect(nb3Actual.model).toBe("gemini-nano-banana-3");
+    expect(nb3Actual.basis).toBe("derived");
+    expect(nb3Actual.warnings).toEqual([]);
+    expect(nb3Actual.usage).toMatchObject({
+      inputTokens: 11,
+      reasoningTokens: 181,
+      imageInputTokens: 0,
+      imageOutputTokens: 1120,
+      cacheReadImageInputTokens: 0,
+    });
+    // 11 input x $1.50/1M + 181 thinking x $7.50/1M + 1,120 image x $30/1M.
+    expect(nb3Actual.derivedUsd).toBeCloseTo(0.034974, 9);
+
     const omni12Har = JSON.parse(
       readFileSync(
         path.resolve(

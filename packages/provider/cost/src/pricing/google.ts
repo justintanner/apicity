@@ -190,4 +190,17 @@ export const google: Record<string, ModelPricing> = {
     },
     { hasAudioToggle: false }
   ),
+  // Same token rates as Nano Banana 2.1; 1K/2K/4K/8K outputs consume
+  // 1,120/1,680/3,780/11,340 image tokens. Read 2026-12-09.
+  "gemini-nano-banana-3": {
+    kind: "tokens",
+    rate: { input: 1.5, output: 7.5, cacheRead: 0.15 },
+    modalityRates: {
+      image: { input: 1.5, cacheRead: 0.15, output: 30 },
+    },
+    source: {
+      url: "https://cloud.google.com/model-garden/pricing",
+      asOf: "2026-12-09",
+    },
+  },
 };

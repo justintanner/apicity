@@ -96,7 +96,6 @@ function parseWithSchema<TReq>(schema: z.ZodType<TReq>, req: TReq): TReq {
 }
 
 const GOOGLE_NANO_BANANA_2_1_MODEL_ID = "gemini-nano-banana-2.1";
-const GOOGLE_NANO_BANANA_2_1_MAX_IMAGES = 14;
 const VERTEX_LOCATION_RE = /^[a-z0-9-]+$/;
 
 function assertValidProjectLocationModel(
@@ -117,6 +116,17 @@ function assertValidProjectLocationModel(
     throw new GoogleError("Google Vertex model ID must not be empty", 400);
   }
 }
+const GOOGLE_NANO_BANANA_3_MODEL_ID = "gemini-nano-banana-3";
+// Nano Banana 2.1 and 3 both accept at most 14 input images per prompt.
+const GOOGLE_NANO_BANANA_MAX_IMAGES = 14;
+const GOOGLE_NANO_BANANA_IMAGE_LIMIT_MODELS: ReadonlySet<string> = new Set([
+  GOOGLE_NANO_BANANA_2_1_MODEL_ID,
+  GOOGLE_NANO_BANANA_3_MODEL_ID,
+]);
+// 8K output is documented only for Nano Banana 3.
+const GOOGLE_8K_IMAGE_SIZE_MODELS: ReadonlySet<string> = new Set([
+  GOOGLE_NANO_BANANA_3_MODEL_ID,
+]);
 
 function isImagePart(part: {
   inlineData?: { mimeType: string };
@@ -139,19 +149,28 @@ function assertValidProjectGenerateContentRequest(
   if (!model.trim()) {
     throw new GoogleError("Google Vertex model ID must not be empty", 400);
   }
-  if (model === GOOGLE_NANO_BANANA_2_1_MODEL_ID) {
+  if (GOOGLE_NANO_BANANA_IMAGE_LIMIT_MODELS.has(model)) {
     let imageCount = 0;
     for (const content of req.contents) {
       for (const part of content.parts) {
         if (isImagePart(part)) imageCount++;
       }
     }
-    if (imageCount > GOOGLE_NANO_BANANA_2_1_MAX_IMAGES) {
+    if (imageCount > GOOGLE_NANO_BANANA_MAX_IMAGES) {
       throw new GoogleError(
-        `${GOOGLE_NANO_BANANA_2_1_MODEL_ID} accepts at most ${GOOGLE_NANO_BANANA_2_1_MAX_IMAGES} input images per prompt (received ${imageCount})`,
+        `${model} accepts at most ${GOOGLE_NANO_BANANA_MAX_IMAGES} input images per prompt (received ${imageCount})`,
         400
       );
     }
+  }
+  if (
+    req.generationConfig?.imageConfig?.imageSize === "8K" &&
+    !GOOGLE_8K_IMAGE_SIZE_MODELS.has(model)
+  ) {
+    throw new GoogleError(
+      `imageConfig.imageSize "8K" is only supported by ${GOOGLE_NANO_BANANA_3_MODEL_ID} (received model ${model})`,
+      400
+    );
   }
 }
 

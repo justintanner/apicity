@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `@apicity/google` `v1.projects.locations.global.publishers.google.models.generateContent` supports Gemini Nano Banana 3 (`gemini-nano-banana-3`, GA 2026-12-08, global endpoint only). `imageConfig.imageSize` accepts `"8K"`, which the route refuses before fetch for any other model, and the 14-input-image limit now covers Nano Banana 3 too. `@apicity/cost` prices it at Google's Standard rates, the same as Nano Banana 2.1: $1.50/1M input tokens ($0.15 cached), $7.50/1M text and thinking output, and $30/1M image output tokens, so a 1K image (1,120 tokens) is about $0.034 and an 8K image (11,340 tokens) about $0.34 (ac-lxt0db).
+
 ### Fixed
 
 - `@apicity/googleflow` `v1.videos.upscale` (`GoogleFlowVideosUpscaleRequestSchema`) now accepts `"720p"` alongside `"1080p"` and `"4K"`, and `v1.videos` (`GoogleFlowVideosRequestSchema`) declares `returnSilentVideos` on every model branch. `@apicity/cost` prices Flow video upscaling past 10 seconds from `costHints.inputDurationSeconds` (720p and 1080p: free up to 10 s then 1 credit/s; 4K on Ultra plans: 50 credits up to 10 s then 5 credits/s; fails closed above 15 s; without a valid hint quotes the 15 s upper bound and warns) (ac-igkhq3).

@@ -1148,6 +1148,10 @@ describe("fal display-only names (ac-j3d6ki.6)", () => {
       "Nano Banana 2.1"
     );
     expect(modelSlug("google", "gemini-nano-banana-2.1")).toBe("nb21");
+    expect(modelSlug("google", "gemini-nano-banana-3")).toBe("nb3");
+    expect(modelDisplay("google", "gemini-nano-banana-3")).toBe(
+      "Nano Banana 3"
+    );
     expect(modelDisplay("google", "gemini-nano-banana-2.1")).toBe(
       "Nano Banana 2.1"
     );

@@ -120,7 +120,9 @@ export interface CostHints {
   // from the input, such as KIE Seedream 5 Flash layer decomposition. KIE
   // Seedream 5.5 layer decomposition and fal `bytedance/seedream/v5.5/layerize`
   // read it within their `max_images` cap (base image included) and, without
-  // it, quote the cap as an upper bound with a warning.
+  // it, quote the cap as an upper bound with a warning. KIE Nano Banana 3
+  // layer decomposition has no cap: without it the estimate assumes 6
+  // images, the top of the 3-6 KIE says a request usually returns, and warns.
   // Cost-only: never merged into the generation request.
   outputImages?: number;
   // The source image's width and height in pixels, for kie

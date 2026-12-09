@@ -3006,6 +3006,32 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
     },
   },
 
+  // https://docs.kie.ai/market/google/nano-banana-3-layer-decomposition
+  "nano-banana-3-layer-decomposition": {
+    type: "image",
+    fields: {
+      image_url: {
+        type: "string",
+        required: true,
+        description:
+          "URL of the image to split into layers: exactly one publicly accessible PNG or JPEG, at most 50 MB",
+      },
+      prompt: {
+        type: "string",
+        maxLength: 2000,
+        description:
+          "Optional: which elements to put on separate layers (max 2000 chars). Without a prompt each visual element gets its own layer",
+      },
+      resolution: {
+        type: "string",
+        enum: ["1K", "2K", "4K", "8K"],
+        default: "1K",
+        description:
+          "Resolution tier of each output layer by pixel area (default 1K). Every returned image, the background included, bills at this tier",
+      },
+    },
+  },
+
   // https://docs.kie.ai/market/seedream/seedream (model id bytedance/seedream)
   "bytedance/seedream": {
     type: "image",

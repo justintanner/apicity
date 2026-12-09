@@ -246,6 +246,7 @@ export const MODEL_SLUGS = {
     "nano-banana-2": "nb2",
     "nano-banana-2-1": "nb21",
     "nano-banana-3": "nb3",
+    "nano-banana-3-layer-decomposition": "nb3",
     // Video — Vidu Q4
     "vidu-q4/image-to-video": "viduq4",
     "vidu-q4/reference-to-video": "viduq4",
@@ -1481,6 +1482,7 @@ export const MODEL_DISPLAY = {
     "nano-banana-2": "Nano Banana 2",
     "nano-banana-2-1": "Nano Banana 2.1",
     "nano-banana-3": "Nano Banana 3",
+    "nano-banana-3-layer-decomposition": "Nano Banana 3 Layer Decomposition",
     // Video — Vidu Q4
     "vidu-q4/image-to-video": "Vidu Q4",
     "vidu-q4/reference-to-video": "Vidu Q4",

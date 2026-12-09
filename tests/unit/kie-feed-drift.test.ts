@@ -1410,28 +1410,21 @@ describe("KIE feed drift", () => {
       ]);
     });
 
-    // ac-xxcb9k wraps nano-banana-3, so its four rows compare with the
-    // resolution cells. nano-banana-3-layer-decomposition is not wrapped yet
-    // (ac-7cjr7s), and its rows, which contain the key nano-banana-3, stay
-    // NOT COMPARED rather than reading as moves on it.
-    it("compares Nano Banana 3 rows with nano-banana-3 and leaves layer decomposition uncompared", async () => {
+    // ac-xxcb9k wraps nano-banana-3 and ac-7cjr7s wraps
+    // nano-banana-3-layer-decomposition, so all eight rows compare with
+    // their own model's resolution cells. The layer rows contain the key
+    // nano-banana-3, and the longest-key pick must still land them on the
+    // layer key: a moved layer cell is reported there, not on nano-banana-3.
+    it("compares Nano Banana 3 and its layer decomposition rows with their own cells", async () => {
       const rows = await rowsOf(
         "tests/fixtures/kie-pricing-evidence/nano-banana-3-2026-12-09.json"
       );
       expect(rows).toHaveLength(8);
       const result = await reportFor(rows);
-      expect(result.compared).toBe(4);
-      expect(result.same).toBe(4);
+      expect(result.compared).toBe(8);
+      expect(result.same).toBe(8);
       expect(result.differ).toEqual([]);
-      expect(result.notCompared).toHaveLength(4);
-      for (const cell of result.notCompared) {
-        expect(cell.description).toMatch(
-          /^nano-banana-3-layer-decomposition, /
-        );
-        expect(cell.reason, cell.description).toContain(
-          "Nano Banana 3 Layer Decomposition (nano-banana-3-layer-decomposition) is not wrapped"
-        );
-      }
+      expect(result.notCompared).toEqual([]);
 
       const moved = await reportFor(
         rows.map((row) =>
@@ -1445,6 +1438,22 @@ describe("KIE feed drift", () => {
           key: "nano-banana-3",
           variant: "8K",
           tableUsd: 0.09,
+        }),
+      ]);
+
+      const movedLayer = await reportFor(
+        rows.map((row) =>
+          row.modelDescription ===
+          "nano-banana-3-layer-decomposition, layer-decomposition, 2K"
+            ? { ...row, creditPrice: "7", usdPrice: "0.035" }
+            : row
+        )
+      );
+      expect(movedLayer.differ).toEqual([
+        expect.objectContaining({
+          key: "nano-banana-3-layer-decomposition",
+          variant: "2K",
+          tableUsd: 0.03,
         }),
       ]);
     });

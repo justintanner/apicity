@@ -277,6 +277,7 @@ export const KIE_MEDIA_MODELS = [
   "nano-banana-2",
   "nano-banana-2-1",
   "nano-banana-3",
+  "nano-banana-3-layer-decomposition",
   "nano-banana-2-lite",
   "gpt-image/1.5-image-to-image",
   "gpt-image/1.5-text-to-image",
@@ -5184,6 +5185,24 @@ export const NanoBanana3RequestSchema = z.object({
     aspect_ratio: NanoBanana3AspectRatioSchema.default("auto"),
     resolution: NanoBanana3ResolutionSchema.default("1K"),
     background: NanoBanana3BackgroundSchema.default("auto"),
+  }),
+});
+
+// Docs: https://docs.kie.ai/market/google/nano-banana-3-layer-decomposition
+// Splits one image into a background with the elements removed (usually a
+// JPEG) plus one transparent PNG per element, each at its original position.
+// The model decides the layer count, and KIE bills every returned image, the
+// background included, at the resolution tier. image_url must be exactly one
+// public PNG or JPEG URL of at most 50 MB; a URL does not say its file type
+// or size, so only its form is checked here. Without a prompt every visual
+// element gets its own layer.
+export const NanoBanana3LayerDecompositionRequestSchema = z.object({
+  model: z.literal("nano-banana-3-layer-decomposition"),
+  callBackUrl: z.string().url().optional(),
+  input: z.object({
+    image_url: z.string().url(),
+    prompt: z.string().max(2000).optional(),
+    resolution: NanoBanana3ResolutionSchema.default("1K"),
   }),
 });
 
@@ -10931,6 +10950,7 @@ export const MediaGenerationRequestSchema = z.union([
   NanoBanana2RequestSchema,
   NanoBanana21RequestSchema,
   NanoBanana3RequestSchema,
+  NanoBanana3LayerDecompositionRequestSchema,
   ViduQ4ImageToVideoRequestSchema,
   ViduQ4ReferenceToVideoRequestSchema,
   Ltx25FastTextToVideoRequestSchema,
@@ -11868,6 +11888,14 @@ export type NanoBanana3Request = z.input<typeof NanoBanana3RequestSchema>;
 export type NanoBanana3RequestInput = NanoBanana3Request;
 export type NanoBanana3ParsedRequest = z.output<
   typeof NanoBanana3RequestSchema
+>;
+export type NanoBanana3LayerDecompositionRequest = z.input<
+  typeof NanoBanana3LayerDecompositionRequestSchema
+>;
+export type NanoBanana3LayerDecompositionRequestInput =
+  NanoBanana3LayerDecompositionRequest;
+export type NanoBanana3LayerDecompositionParsedRequest = z.output<
+  typeof NanoBanana3LayerDecompositionRequestSchema
 >;
 export type NanoBanana2LiteAspectRatio = z.infer<
   typeof NanoBanana2LiteAspectRatioSchema

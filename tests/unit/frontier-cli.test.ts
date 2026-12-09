@@ -335,8 +335,8 @@ describe("apicity frontier", () => {
         dotPath: "api.v3.alibaba.wan3p0Prime.referenceToVideo",
         price: expect.objectContaining({
           unit: "seconds",
-          min: 0.075,
-          max: 0.3,
+          min: 0.07,
+          max: 0.28,
         }),
       })
     );

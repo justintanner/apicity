@@ -3873,7 +3873,6 @@ describe("WaveSpeed Kling 4.0 reference-to-video pricing", () => {
 describe.each([
   { model: "kwaivgi-kling-v4.0-flash-video-edit", date: "2026-11-30" },
   { model: "kwaivgi-kling-v4.0-video-edit", date: "2026-12-01" },
-  { model: "alibaba-wan-3.0-prime-video-edit", date: "2026-12-01" },
 ])("WaveSpeed $model pricing", ({ model, date }) => {
   const evidence = JSON.parse(
     readFileSync(
@@ -3939,36 +3938,164 @@ it.each([
   }
 );
 
-describe.each(["image-to-video", "image-to-video-spicy", "text-to-video"])(
-  "WaveSpeed Wan 3.0 Prime %s pricing",
-  (route) => {
-    const evidence = JSON.parse(
-      readFileSync(
-        `tests/fixtures/wavespeed-evidence/alibaba-wan-3.0-prime-${route}-2026-12-01.json`,
-        "utf8"
-      )
-    ) as {
-      model: string;
-      quotes: { inputs: Record<string, unknown>; price: number }[];
-    };
-    it.each(evidence.quotes)(
+// ac-hih2zr: WaveSpeed cut Wan 3.0 Prime list rates from 0.075/0.15/0.30 to
+// 0.07/0.14/0.28 USD/s at 480p/720p/1080p (discount_rate 90 unchanged).
+describe("WaveSpeed Wan 3.0 Prime pricing (re-quoted 2026-12-09)", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/alibaba-wan-3-0-prime-2026-12-09.json",
+      "utf8"
+    )
+  ) as {
+    inputVideoSecondsByUrl: Record<string, number>;
+    models: {
+      id: string;
+      base_price: number;
+      quotes: {
+        inputs: Record<string, unknown> & {
+          video?: string;
+          reference_videos?: string[];
+        };
+        price: number;
+        discounted_price: number;
+        discount_rate: number;
+      }[];
+    }[];
+  };
+  const byModel = new Map(evidence.models.map((m) => [m.id, m]));
+
+  it("records the updated catalog base_price and 2026-12-09 source dates", () => {
+    expect(evidence.models.map((m) => [m.id, m.base_price])).toEqual([
+      ["alibaba/wan-3.0-prime/image-to-video", 0.14],
+      ["alibaba/wan-3.0-prime/image-to-video-spicy", 0.14],
+      ["alibaba/wan-3.0-prime/reference-to-video", 0.42],
+      ["alibaba/wan-3.0-prime/text-to-video", 0.14],
+      ["alibaba/wan-3.0-prime/video-edit", 0.14],
+    ]);
+    for (const model of evidence.models) {
+      expect(PRICING.wavespeed[model.id]?.source, model.id).toEqual({
+        url: `https://wavespeed.ai/models/${model.id}`,
+        asOf: "2026-12-09",
+      });
+    }
+  });
+
+  describe.each(["image-to-video", "image-to-video-spicy", "text-to-video"])(
+    "%s",
+    (route) => {
+      const modelId = `alibaba/wan-3.0-prime/${route}`;
+      const model = byModel.get(modelId)!;
+
+      it.each(model.quotes)(
+        "matches the list quote of $price USD",
+        ({ inputs, price, discounted_price, discount_rate }) => {
+          const result = estimate(modelId, inputs);
+          expect(result.warnings).toEqual([]);
+          expect(result.usd).toBeCloseTo(price, 9);
+          expect(discount_rate).toBe(90);
+          expect(discounted_price).toBeCloseTo(price * 0.9, 9);
+        }
+      );
+
+      it.each([
+        [1, 0.28],
+        [2.5, 0.42],
+        [31, 4.2],
+      ])("rounds and clamps %s seconds at 720p", (duration, usd) => {
+        expect(estimate(modelId, { duration }).usd).toBeCloseTo(usd, 9);
+      });
+    }
+  );
+
+  describe("reference-to-video", () => {
+    const modelId = "alibaba/wan-3.0-prime/reference-to-video";
+    const model = byModel.get(modelId)!;
+
+    it.each(model.quotes)(
       "matches the list quote of $price USD",
-      ({ inputs, price }) => {
-        const result = estimate(evidence.model, inputs);
+      ({ inputs, price, discounted_price, discount_rate }) => {
+        const inputDurationSeconds = inputs.reference_videos?.reduce(
+          (total, url) => total + evidence.inputVideoSecondsByUrl[url],
+          0
+        );
+        const result = estimate(modelId, inputs, { inputDurationSeconds });
         expect(result.warnings).toEqual([]);
         expect(result.usd).toBeCloseTo(price, 9);
+        expect(discount_rate).toBe(90);
+        expect(discounted_price).toBeCloseTo(price * 0.9, 9);
       }
     );
 
-    it.each([
-      [1, 0.3],
-      [2.5, 0.45],
-      [31, 4.5],
-    ])("rounds and clamps %s seconds at 720p", (duration, usd) => {
-      expect(estimate(evidence.model, { duration }).usd).toBeCloseTo(usd, 9);
+    it("requires a video-length hint, caps reference billing and checks the combined limit", () => {
+      const payload = { reference_videos: ["ref.mp4"], duration: 15 };
+      const unknown = estimate(modelId, payload);
+      expect(unknown.usd).toBe(0);
+      expect(unknown.warnings.join(" ")).toContain(
+        "costHints.inputDurationSeconds"
+      );
+      expect(
+        estimate(modelId, payload, { inputDurationSeconds: 16 }).usd
+      ).toBeCloseTo(4.2, 9);
+      expect(
+        estimate(
+          modelId,
+          { ...payload, duration: 16 },
+          { inputDurationSeconds: 15 }
+        ).usd
+      ).toBe(0);
+      expect(
+        estimate(
+          modelId,
+          { ...payload, duration: 2 },
+          { inputDurationSeconds: 0.5 }
+        ).usd
+      ).toBeCloseTo(0.42, 9);
     });
-  }
-);
+  });
+
+  describe("video-edit", () => {
+    const modelId = "alibaba/wan-3.0-prime/video-edit";
+    const model = byModel.get(modelId)!;
+
+    it.each(model.quotes)(
+      "matches the list quote of $price USD",
+      ({ inputs, price, discounted_price, discount_rate }) => {
+        const inputDurationSeconds =
+          evidence.inputVideoSecondsByUrl[inputs.video!];
+        const result = estimate(modelId, inputs, { inputDurationSeconds });
+        expect(result.warnings).toEqual([]);
+        expect(result.usd).toBeCloseTo(price, 9);
+        expect(discount_rate).toBe(90);
+        expect(discounted_price).toBeCloseTo(price * 0.9, 9);
+      }
+    );
+
+    it("requires the input length when estimating an edit", () => {
+      const unknown = estimate(modelId, { video: "clip.mp4", duration: 3 });
+      expect(unknown.usd).toBe(0);
+      expect(unknown.warnings.join(" ")).toContain(
+        "costHints.inputDurationSeconds"
+      );
+    });
+
+    it.each([
+      { sourceSeconds: 0.4, duration: undefined, usd: 0.42 },
+      { sourceSeconds: 16, duration: undefined, usd: 4.2 },
+      { sourceSeconds: 16, duration: 2, usd: 2.38 },
+    ])(
+      "prices the Wan Prime video edit with $sourceSeconds source seconds",
+      ({ sourceSeconds, duration, usd }) => {
+        const result = estimate(
+          modelId,
+          { video: "source.mp4", duration },
+          { inputDurationSeconds: sourceSeconds }
+        );
+        expect(result.warnings).toEqual([]);
+        expect(result.usd).toBeCloseTo(usd, 9);
+      }
+    );
+  });
+});
 
 describe("WaveSpeed Wan 3.0 Spicy image-to-video pricing", () => {
   const evidence = JSON.parse(
@@ -4007,75 +4134,3 @@ describe("WaveSpeed Wan 3.0 Spicy image-to-video pricing", () => {
     );
   });
 });
-
-describe("WaveSpeed Wan 3.0 Prime reference-to-video pricing", () => {
-  const evidence = JSON.parse(
-    readFileSync(
-      "tests/fixtures/wavespeed-evidence/alibaba-wan-3.0-prime-reference-to-video-2026-12-01.json",
-      "utf8"
-    )
-  ) as {
-    model: string;
-    inputVideoSecondsByUrl: Record<string, number>;
-    quotes: {
-      inputs: Record<string, unknown> & { reference_videos?: string[] };
-      price: number;
-    }[];
-  };
-
-  it.each(evidence.quotes)(
-    "matches the list quote of $price USD",
-    ({ inputs, price }) => {
-      const inputDurationSeconds = inputs.reference_videos?.reduce(
-        (total, url) => total + evidence.inputVideoSecondsByUrl[url],
-        0
-      );
-      const result = estimate(evidence.model, inputs, { inputDurationSeconds });
-      expect(result.warnings).toEqual([]);
-      expect(result.usd).toBeCloseTo(price, 9);
-    }
-  );
-
-  it("requires a video-length hint, caps reference billing and checks the combined limit", () => {
-    const payload = { reference_videos: ["ref.mp4"], duration: 15 };
-    const unknown = estimate(evidence.model, payload);
-    expect(unknown.usd).toBe(0);
-    expect(unknown.warnings.join(" ")).toContain(
-      "costHints.inputDurationSeconds"
-    );
-    expect(
-      estimate(evidence.model, payload, { inputDurationSeconds: 16 }).usd
-    ).toBeCloseTo(4.5, 9);
-    expect(
-      estimate(
-        evidence.model,
-        { ...payload, duration: 16 },
-        { inputDurationSeconds: 15 }
-      ).usd
-    ).toBe(0);
-    expect(
-      estimate(
-        evidence.model,
-        { ...payload, duration: 2 },
-        { inputDurationSeconds: 0.5 }
-      ).usd
-    ).toBeCloseTo(0.45, 9);
-  });
-});
-
-it.each([
-  { sourceSeconds: 0.4, duration: undefined, usd: 0.45 },
-  { sourceSeconds: 16, duration: undefined, usd: 4.5 },
-  { sourceSeconds: 16, duration: 2, usd: 2.55 },
-])(
-  "prices the Wan Prime video edit with $sourceSeconds source seconds",
-  ({ sourceSeconds, duration, usd }) => {
-    const result = estimate(
-      "alibaba/wan-3.0-prime/video-edit",
-      { video: "source.mp4", duration },
-      { inputDurationSeconds: sourceSeconds }
-    );
-    expect(result.warnings).toEqual([]);
-    expect(result.usd).toBeCloseTo(usd, 9);
-  }
-);

@@ -645,6 +645,12 @@ export const MODEL_SLUGS = {
     "gemini-omni-1.1-flash-preview": "geminiomni1p1f",
     "gemini-omni-1.2-flash": "geminiomni1p2f",
     "gemini-nano-banana-2.1": "nb21",
+    "veo-3.1-generate-001": "veo3p1",
+    "veo-3.1-fast-generate-001": "veo3p1f",
+    "veo-3.1-lite-generate-001": "veo3p1l",
+    "veo-3.0-generate-001": "veo3",
+    "veo-3.0-fast-generate-001": "veo3f",
+    "veo-2.0-generate-001": "veo2",
   },
 
   alibaba: {
@@ -1819,6 +1825,12 @@ export const MODEL_DISPLAY = {
     "gemini-omni-1.1-flash-preview": "Gemini Omni 1.1 Flash",
     "gemini-omni-1.2-flash": "Gemini Omni 1.2 Flash",
     "gemini-nano-banana-2.1": "Nano Banana 2.1",
+    "veo-3.1-generate-001": "Veo 3.1",
+    "veo-3.1-fast-generate-001": "Veo 3.1 Fast",
+    "veo-3.1-lite-generate-001": "Veo 3.1 Lite",
+    "veo-3.0-generate-001": "Veo 3",
+    "veo-3.0-fast-generate-001": "Veo 3 Fast",
+    "veo-2.0-generate-001": "Veo 2",
   },
 
   alibaba: {

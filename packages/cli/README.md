@@ -386,6 +386,12 @@ becomes `{ savedTo, bytes }`. A JSON response is walked for `https://` strings
 under the media keys `url`, `downloadUrl`, `download_url`, `audio_url`,
 `audioUrl`, `video_url`, `videoUrl`, `image_url`, `imageUrl`, `fileUrl` and
 `file_url`; each is downloaded and a sibling `<key>_savedTo` added next to it.
+Inline base64 media under `bytesBase64Encoded` (such as Vertex AI Veo videos) is
+decoded and written to the output directory with `bytesBase64Encoded_savedTo`
+and `bytesBase64Encoded_bytes`, replacing the raw base64 string with a compact
+`<saved: N bytes>` summary; `gcsUri` (`gs://bucket/object`) values are fetched
+from the GCS JSON media API (using `GOOGLE_OAUTH_TOKEN` as Bearer auth for
+`google` when set) and reported in `gcsUri_savedTo`.
 A URL that answers with a web page (`text/html`), such as a web-search
 citation, is left as sent: the transfer stops at the headers and nothing is
 saved. When one response yields several files, each name ends in its number

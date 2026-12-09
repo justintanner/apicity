@@ -591,6 +591,273 @@ export const GoogleInteractionCreateRequestSchema = z
     }
   });
 
+// -- Vertex AI Veo (predictLongRunning + fetchPredictOperation) ---------------
+// Docs: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/generate-videos-from-text
+
+export const GOOGLE_VEO_MODELS = [
+  "veo-3.1-generate-001",
+  "veo-3.1-fast-generate-001",
+  "veo-3.1-lite-generate-001",
+  "veo-3.0-generate-001",
+  "veo-3.0-fast-generate-001",
+  "veo-2.0-generate-001",
+] as const;
+
+export const GoogleVeoModelAliasSchema = z
+  .string()
+  .regex(
+    /^veo-[a-z0-9]+(?:[.-][a-z0-9]+)*$/,
+    'Expected a Vertex AI Veo model id (e.g. "veo-3.1-lite-generate-001")'
+  );
+
+export const GoogleVeoModelSchema = z
+  .enum(GOOGLE_VEO_MODELS)
+  .or(GoogleVeoModelAliasSchema);
+
+function validateMediaSource(
+  value: { bytesBase64Encoded?: string; gcsUri?: string },
+  ctx: z.RefinementCtx
+): void {
+  if (value.bytesBase64Encoded && value.gcsUri) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["gcsUri"],
+      message: "bytesBase64Encoded and gcsUri are mutually exclusive",
+    });
+  }
+  if (!value.bytesBase64Encoded && !value.gcsUri) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["bytesBase64Encoded"],
+      message: "Either bytesBase64Encoded or gcsUri is required",
+    });
+  }
+}
+
+export const GoogleVeoImageSchema = z
+  .object({
+    mimeType: z
+      .enum(["image/jpeg", "image/png", "image/webp"])
+      .or(z.string().min(1))
+      .optional(),
+    bytesBase64Encoded: z.string().min(1).optional(),
+    gcsUri: z
+      .string()
+      .regex(/^gs:\/\/.+/, 'gcsUri must start with "gs://"')
+      .optional(),
+  })
+  .passthrough()
+  .superRefine(validateMediaSource);
+
+export const GoogleVeoVideoSchema = z
+  .object({
+    mimeType: z
+      .enum([
+        "video/mp4",
+        "video/mov",
+        "video/mpeg",
+        "video/mpg",
+        "video/avi",
+        "video/wmv",
+        "video/mpegps",
+        "video/flv",
+      ])
+      .or(z.string().min(1))
+      .optional(),
+    bytesBase64Encoded: z.string().min(1).optional(),
+    gcsUri: z
+      .string()
+      .regex(/^gs:\/\/.+/, 'gcsUri must start with "gs://"')
+      .optional(),
+  })
+  .passthrough()
+  .superRefine(validateMediaSource);
+
+export const GoogleVeoMaskModeSchema = z.enum([
+  "insert",
+  "remove",
+  "remove_static",
+  "outpaint",
+]);
+
+export const GoogleVeoMaskSchema = z
+  .object({
+    mimeType: z.string().min(1).optional(),
+    maskMode: GoogleVeoMaskModeSchema.optional(),
+    bytesBase64Encoded: z.string().min(1).optional(),
+    gcsUri: z
+      .string()
+      .regex(/^gs:\/\/.+/, 'gcsUri must start with "gs://"')
+      .optional(),
+  })
+  .passthrough()
+  .superRefine(validateMediaSource);
+
+export const GoogleVeoReferenceTypeSchema = z.enum(["asset", "style"]);
+
+export const GoogleVeoReferenceImageSchema = z
+  .object({
+    image: GoogleVeoImageSchema,
+    referenceType: GoogleVeoReferenceTypeSchema,
+  })
+  .passthrough();
+
+export const GoogleVeoCameraControlSchema = z.enum([
+  "fixed",
+  "pan_left",
+  "pan_right",
+  "tilt_up",
+  "tilt_down",
+  "truck_left",
+  "truck_right",
+  "pedestal_up",
+  "pedestal_down",
+  "push_in",
+  "pull_out",
+]);
+
+export const GoogleVeoInstanceSchema = z
+  .object({
+    prompt: z.string().min(1).optional(),
+    image: GoogleVeoImageSchema.optional(),
+    video: GoogleVeoVideoSchema.optional(),
+    lastFrame: GoogleVeoImageSchema.optional(),
+    cameraControl: GoogleVeoCameraControlSchema.optional(),
+    mask: GoogleVeoMaskSchema.optional(),
+    referenceImages: z
+      .array(GoogleVeoReferenceImageSchema)
+      .min(1)
+      .max(3)
+      .optional(),
+  })
+  .passthrough()
+  .superRefine((value, ctx) => {
+    if (!value.prompt && !value.image && !value.video) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["prompt"],
+        message: "At least one of prompt, image, or video is required",
+      });
+    }
+    if (value.image && value.video) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["video"],
+        message: "image and video cannot be combined",
+      });
+    }
+    if (value.image && value.referenceImages) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["referenceImages"],
+        message: "image and referenceImages cannot be combined",
+      });
+    }
+    if (value.video && value.referenceImages) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["referenceImages"],
+        message: "video and referenceImages cannot be combined",
+      });
+    }
+    if (value.lastFrame && !value.image) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["lastFrame"],
+        message: "lastFrame requires image",
+      });
+    }
+    if (value.cameraControl && !value.image) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["cameraControl"],
+        message: "cameraControl requires image",
+      });
+    }
+    if (value.referenceImages && !value.prompt) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["prompt"],
+        message: "prompt is required when referenceImages are provided",
+      });
+    }
+  });
+
+export const GoogleVeoAspectRatioSchema = z
+  .enum(["16:9", "9:16"])
+  .describe("Output video aspect ratio (16:9 landscape or 9:16 portrait).");
+
+export const GoogleVeoResolutionSchema = z
+  .enum(["720p", "1080p", "4k"])
+  .describe(
+    "Output video resolution (720p or 1080p on Veo 3.1 Lite; 720p, 1080p, or 4k on Veo 3.1 / 3.1 Fast)."
+  );
+
+export const GoogleVeoPersonGenerationSchema = z.enum([
+  "dont_allow",
+  "allow_adult",
+  "allowAll",
+  "allow_all",
+]);
+
+export const GoogleVeoCompressionQualitySchema = z.enum([
+  "optimized",
+  "lossless",
+]);
+
+export const GoogleVeoResizeModeSchema = z.enum(["pad", "crop"]);
+
+export const GoogleVeoTaskSchema = z.enum([
+  "textToVideo",
+  "imageToVideo",
+  "referenceToVideo",
+  "edit",
+  "extend",
+  "upscale",
+]);
+
+export const GoogleVeoParametersSchema = z
+  .object({
+    sampleCount: z.number().int().min(1).max(4).optional(),
+    storageUri: z
+      .string()
+      .regex(/^gs:\/\/.+/, 'storageUri must start with "gs://"')
+      .optional(),
+    fps: z.number().int().positive().optional(),
+    durationSeconds: z.number().int().min(4).max(8).optional(),
+    seed: z.number().int().nonnegative().optional(),
+    aspectRatio: GoogleVeoAspectRatioSchema.optional(),
+    resolution: GoogleVeoResolutionSchema.optional(),
+    personGeneration: GoogleVeoPersonGenerationSchema.optional(),
+    pubsubTopic: z.string().min(1).optional(),
+    negativePrompt: z.string().optional(),
+    enhancePrompt: z.boolean().optional(),
+    generateAudio: z.boolean().optional(),
+    compressionQuality: GoogleVeoCompressionQualitySchema.optional(),
+    task: GoogleVeoTaskSchema.optional(),
+    resizeMode: GoogleVeoResizeModeSchema.optional(),
+  })
+  .passthrough();
+
+export const GooglePredictLongRunningRequestSchema = z
+  .object({
+    instances: z.array(GoogleVeoInstanceSchema).min(1),
+    parameters: GoogleVeoParametersSchema.optional(),
+    labels: z.record(z.string(), z.string()).optional(),
+  })
+  .passthrough();
+
+export const GoogleFetchPredictOperationRequestSchema = z
+  .object({
+    operationName: z
+      .string()
+      .min(1)
+      .describe(
+        "Full long-running operation resource name returned by predictLongRunning."
+      ),
+  })
+  .passthrough();
+
 export type GoogleOptions = z.infer<typeof GoogleOptionsSchema>;
 export type GoogleRetrieveUserQuotaRequest = z.input<
   typeof GoogleRetrieveUserQuotaRequestSchema
@@ -685,4 +952,46 @@ export type GoogleInteractionCreateRequestInput =
   GoogleInteractionCreateRequest;
 export type GoogleInteractionCreateParsedRequest = z.output<
   typeof GoogleInteractionCreateRequestSchema
+>;
+export type GoogleVeoModel = z.infer<typeof GoogleVeoModelSchema>;
+export type GoogleVeoImage = z.infer<typeof GoogleVeoImageSchema>;
+export type GoogleVeoVideo = z.infer<typeof GoogleVeoVideoSchema>;
+export type GoogleVeoMaskMode = z.infer<typeof GoogleVeoMaskModeSchema>;
+export type GoogleVeoMask = z.infer<typeof GoogleVeoMaskSchema>;
+export type GoogleVeoReferenceType = z.infer<
+  typeof GoogleVeoReferenceTypeSchema
+>;
+export type GoogleVeoReferenceImage = z.infer<
+  typeof GoogleVeoReferenceImageSchema
+>;
+export type GoogleVeoCameraControl = z.infer<
+  typeof GoogleVeoCameraControlSchema
+>;
+export type GoogleVeoInstance = z.infer<typeof GoogleVeoInstanceSchema>;
+export type GoogleVeoAspectRatio = z.infer<typeof GoogleVeoAspectRatioSchema>;
+export type GoogleVeoResolution = z.infer<typeof GoogleVeoResolutionSchema>;
+export type GoogleVeoPersonGeneration = z.infer<
+  typeof GoogleVeoPersonGenerationSchema
+>;
+export type GoogleVeoCompressionQuality = z.infer<
+  typeof GoogleVeoCompressionQualitySchema
+>;
+export type GoogleVeoResizeMode = z.infer<typeof GoogleVeoResizeModeSchema>;
+export type GoogleVeoTask = z.infer<typeof GoogleVeoTaskSchema>;
+export type GoogleVeoParameters = z.infer<typeof GoogleVeoParametersSchema>;
+export type GooglePredictLongRunningRequest = z.input<
+  typeof GooglePredictLongRunningRequestSchema
+>;
+export type GooglePredictLongRunningRequestInput =
+  GooglePredictLongRunningRequest;
+export type GooglePredictLongRunningParsedRequest = z.output<
+  typeof GooglePredictLongRunningRequestSchema
+>;
+export type GoogleFetchPredictOperationRequest = z.input<
+  typeof GoogleFetchPredictOperationRequestSchema
+>;
+export type GoogleFetchPredictOperationRequestInput =
+  GoogleFetchPredictOperationRequest;
+export type GoogleFetchPredictOperationParsedRequest = z.output<
+  typeof GoogleFetchPredictOperationRequestSchema
 >;

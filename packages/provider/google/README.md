@@ -29,7 +29,7 @@ const google = createGoogle({ apiKey: process.env.GOOGLE_API_KEY! });
 
 ## API Reference
 
-7 endpoints across 3 groups. Each method mirrors an upstream URL path.
+9 endpoints across 3 groups. Each method mirrors an upstream URL path.
 
 ### projects
 
@@ -81,6 +81,65 @@ const res = await google.post.v1.projects.locations.global.interactions("your-pr
     },
   ],
 });
+```
+
+Source: [`packages/provider/google/src/google.ts`](src/google.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>google.v1.projects.locations.publishers.google.models.fetchPredictOperation</code></b></summary>
+
+<code>POST https://{region}-aiplatform.googleapis.com/v1/projects/{project}/locations/{location}/publishers/google/models/{model}:fetchPredictOperation</code>
+
+Cost tier: <code>expensive</code>
+
+[Upstream docs ↗](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/generate-videos-from-text)
+
+Polls a Vertex AI Veo long-running operation returned by `predictLongRunning` until `done: true`, yielding `response.videos[]` with `bytesBase64Encoded` or `gcsUri` plus `mimeType`. When called through `apicity`, inline `bytesBase64Encoded` and `gcsUri` MP4 outputs are saved automatically to the output directory.
+
+```typescript
+const status = await google.post.v1.projects.locations.publishers.google.models.fetchPredictOperation(
+  "your-project-id",
+  "us-central1",
+  "veo-3.1-lite-generate-001",
+  {
+    operationName: "projects/your-project-id/locations/us-central1/publishers/google/models/veo-3.1-lite-generate-001/operations/op-id",
+  }
+);
+```
+
+Source: [`packages/provider/google/src/google.ts`](src/google.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>google.v1.projects.locations.publishers.google.models.predictLongRunning</code></b></summary>
+
+<code>POST https://{region}-aiplatform.googleapis.com/v1/projects/{project}/locations/{location}/publishers/google/models/{model}:predictLongRunning</code>
+
+Cost tier: <code>expensive</code>
+
+[Upstream docs ↗](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/generate-videos-from-text)
+
+Starts an asynchronous Vertex AI Veo video generation job (returns an operation `name` to poll with `fetchPredictOperation`). Routes regional locations (such as `us-central1`) to `{location}-aiplatform.googleapis.com` and `global` to `aiplatform.googleapis.com` unless `baseURL` is overridden. Accepts `x-goog-api-key` on regional hosts or OAuth2 Bearer auth via `oauthToken` on regional and global hosts. Omit `parameters.storageUri` to return inline `bytesBase64Encoded` MP4 bytes, or pass `gs://...` to write to Cloud Storage.
+
+```typescript
+const op = await google.post.v1.projects.locations.publishers.google.models.predictLongRunning(
+  "your-project-id",
+  "us-central1",
+  "veo-3.1-lite-generate-001",
+  {
+    instances: [{ prompt: "A red paper boat drifting across a still pond." }],
+    parameters: {
+      aspectRatio: "16:9",
+      durationSeconds: 4,
+      resolution: "720p",
+      generateAudio: false,
+      sampleCount: 1,
+    },
+  }
+);
 ```
 
 Source: [`packages/provider/google/src/google.ts`](src/google.ts)

@@ -54,6 +54,33 @@
     "tier": "expensive",
     "runByDefault": false
   },
+  "POST v1.projects.locations.publishers.google.models.fetchPredictOperation": {
+    "source": "google/veo-3-1-lite-t2v",
+    "payload": {
+      "operationName": "projects/apicity-youtube/locations/us-central1/publishers/google/models/veo-3.1-lite-generate-001/operations/5dafdd6e-f002-44c1-8625-213f47181ad3"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
+  "POST v1.projects.locations.publishers.google.models.predictLongRunning": {
+    "source": "google/veo-3-1-lite-t2v",
+    "payload": {
+      "instances": [
+        {
+          "prompt": "A red paper boat drifts slowly across a still pond."
+        }
+      ],
+      "parameters": {
+        "sampleCount": 1,
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "generateAudio": false
+      }
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST v1.publishers.google.models.countTokens": {
     "source": "google/count-tokens",
     "payload": {

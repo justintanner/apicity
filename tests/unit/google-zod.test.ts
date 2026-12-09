@@ -2,11 +2,15 @@ import { describe, expect, it } from "vitest";
 import {
   createGoogle,
   GOOGLE_INTERACTION_MODELS,
+  GOOGLE_VEO_MODELS,
   GoogleError,
+  GoogleFetchPredictOperationRequestSchema,
   GoogleGenerateContentRequestSchema,
   GoogleImageConfigSchema,
   GoogleInteractionCreateRequestSchema,
+  GooglePredictLongRunningRequestSchema,
   GoogleThinkingConfigSchema,
+  GoogleVeoModelSchema,
 } from "@apicity/google";
 
 describe("Google Nano Banana 2.1 schemas and global project route", () => {
@@ -394,5 +398,192 @@ describe("Google Vertex Interactions API schemas and global routes", () => {
       method: "GET",
       auth: "Bearer oauth-token-123",
     });
+  });
+});
+
+describe("Google Vertex AI Veo predictLongRunning and fetchPredictOperation", () => {
+  it("lists current Veo models and accepts future Veo model aliases", () => {
+    expect(GOOGLE_VEO_MODELS).toContain("veo-3.1-generate-001");
+    expect(GOOGLE_VEO_MODELS).toContain("veo-3.1-fast-generate-001");
+    expect(GOOGLE_VEO_MODELS).toContain("veo-3.1-lite-generate-001");
+    expect(
+      GoogleVeoModelSchema.safeParse("veo-3.1-lite-generate-001").success
+    ).toBe(true);
+    expect(GoogleVeoModelSchema.safeParse("veo-4.0-generate-001").success).toBe(
+      true
+    );
+    expect(GoogleVeoModelSchema.safeParse("gemini-2.5-flash").success).toBe(
+      false
+    );
+  });
+
+  it("validates Veo instance constraints, parameters, and fetchPredictOperation", () => {
+    // Valid minimal text-to-video request
+    expect(
+      GooglePredictLongRunningRequestSchema.safeParse({
+        instances: [{ prompt: "A red paper boat drifts on a pond." }],
+        parameters: {
+          aspectRatio: "16:9",
+          durationSeconds: 4,
+          resolution: "720p",
+          generateAudio: false,
+          sampleCount: 1,
+        },
+      }).success
+    ).toBe(true);
+
+    // Valid GCS output and image-to-video with lastFrame
+    expect(
+      GooglePredictLongRunningRequestSchema.safeParse({
+        instances: [
+          {
+            prompt: "Smooth camera push in.",
+            image: { gcsUri: "gs://bucket/start.png", mimeType: "image/png" },
+            lastFrame: {
+              bytesBase64Encoded: "AAAA",
+              mimeType: "image/png",
+            },
+            cameraControl: "push_in",
+          },
+        ],
+        parameters: { storageUri: "gs://bucket/out/" },
+      }).success
+    ).toBe(true);
+
+    // Rejects mutually exclusive bytesBase64Encoded + gcsUri
+    expect(
+      GooglePredictLongRunningRequestSchema.safeParse({
+        instances: [
+          {
+            prompt: "test",
+            image: {
+              bytesBase64Encoded: "AAAA",
+              gcsUri: "gs://bucket/start.png",
+            },
+          },
+        ],
+      }).success
+    ).toBe(false);
+
+    // Rejects lastFrame without image
+    expect(
+      GooglePredictLongRunningRequestSchema.safeParse({
+        instances: [
+          {
+            prompt: "test",
+            lastFrame: { bytesBase64Encoded: "AAAA", mimeType: "image/png" },
+          },
+        ],
+      }).success
+    ).toBe(false);
+
+    // Rejects non-gs:// storageUri
+    expect(
+      GooglePredictLongRunningRequestSchema.safeParse({
+        instances: [{ prompt: "test" }],
+        parameters: { storageUri: "https://example.com/out" },
+      }).success
+    ).toBe(false);
+
+    // Validates fetchPredictOperation
+    expect(
+      GoogleFetchPredictOperationRequestSchema.safeParse({
+        operationName:
+          "projects/p/locations/us-central1/publishers/google/models/veo-3.1-lite-generate-001/operations/op-1",
+      }).success
+    ).toBe(true);
+    expect(
+      GoogleFetchPredictOperationRequestSchema.safeParse({
+        operationName: "",
+      }).success
+    ).toBe(false);
+  });
+
+  it("routes regional locations to {location}-aiplatform.googleapis.com with API key or OAuth token", async () => {
+    const calls: Array<{
+      url: string;
+      apiKey: string | null;
+      auth: string | null;
+    }> = [];
+    const mockFetch = (async (
+      input: string | URL | Request,
+      init?: RequestInit
+    ) => {
+      const url = String(
+        typeof input === "string" || input instanceof URL ? input : input.url
+      );
+      const headers = new Headers(init?.headers);
+      calls.push({
+        url,
+        apiKey: headers.get("x-goog-api-key"),
+        auth: headers.get("authorization"),
+      });
+      return new Response(
+        JSON.stringify({
+          name: "projects/p/locations/us-central1/publishers/google/models/veo-3.1-lite-generate-001/operations/op-1",
+          done: true,
+        }),
+        { status: 200, headers: { "content-type": "application/json" } }
+      );
+    }) as typeof fetch;
+
+    // 1. API key only -> x-goog-api-key + regional host
+    const withApiKey = createGoogle({ apiKey: "key-123", fetch: mockFetch });
+    await withApiKey.v1.projects.locations.publishers.google.models.predictLongRunning(
+      "my-project",
+      "us-central1",
+      "veo-3.1-lite-generate-001",
+      { instances: [{ prompt: "A boat" }] }
+    );
+    await withApiKey.v1.projects.locations.publishers.google.models.fetchPredictOperation(
+      "my-project",
+      "us-central1",
+      "veo-3.1-lite-generate-001",
+      {
+        operationName:
+          "projects/my-project/locations/us-central1/publishers/google/models/veo-3.1-lite-generate-001/operations/op-1",
+      }
+    );
+
+    // 2. OAuth token + global location -> Bearer auth + aiplatform.googleapis.com
+    const withOAuth = createGoogle({
+      apiKey: "",
+      oauthToken: "oauth-456",
+      fetch: mockFetch,
+    });
+    await withOAuth.v1.projects.locations.publishers.google.models.predictLongRunning(
+      "my-project",
+      "global",
+      "veo-3.1-lite-generate-001",
+      { instances: [{ prompt: "A boat" }] }
+    );
+
+    // 3. Rejects invalid location characters before fetch
+    await expect(
+      withApiKey.v1.projects.locations.publishers.google.models.predictLongRunning(
+        "my-project",
+        "bad.host/evil",
+        "veo-3.1-lite-generate-001",
+        { instances: [{ prompt: "A boat" }] }
+      )
+    ).rejects.toMatchObject({ name: "GoogleError", status: 400 });
+
+    expect(calls).toEqual([
+      {
+        url: "https://us-central1-aiplatform.googleapis.com/v1/projects/my-project/locations/us-central1/publishers/google/models/veo-3.1-lite-generate-001:predictLongRunning",
+        apiKey: "key-123",
+        auth: null,
+      },
+      {
+        url: "https://us-central1-aiplatform.googleapis.com/v1/projects/my-project/locations/us-central1/publishers/google/models/veo-3.1-lite-generate-001:fetchPredictOperation",
+        apiKey: "key-123",
+        auth: null,
+      },
+      {
+        url: "https://aiplatform.googleapis.com/v1/projects/my-project/locations/global/publishers/google/models/veo-3.1-lite-generate-001:predictLongRunning",
+        apiKey: null,
+        auth: "Bearer oauth-456",
+      },
+    ]);
   });
 });

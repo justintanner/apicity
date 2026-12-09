@@ -1,8 +1,10 @@
 import type { z } from "zod";
 import type {
   GoogleCountTokensRequest,
+  GoogleFetchPredictOperationRequest,
   GoogleGenerateContentRequest,
   GoogleInteractionCreateRequest,
+  GooglePredictLongRunningRequest,
   GoogleRetrieveUserQuotaRequest,
   GoogleRetrieveUserQuotaSummaryRequest,
 } from "./zod";
@@ -52,6 +54,28 @@ export type {
   GoogleInteractionCreateRequest,
   GoogleInteractionCreateRequestInput,
   GoogleInteractionCreateParsedRequest,
+  GoogleVeoModel,
+  GoogleVeoImage,
+  GoogleVeoVideo,
+  GoogleVeoMaskMode,
+  GoogleVeoMask,
+  GoogleVeoReferenceType,
+  GoogleVeoReferenceImage,
+  GoogleVeoCameraControl,
+  GoogleVeoInstance,
+  GoogleVeoAspectRatio,
+  GoogleVeoResolution,
+  GoogleVeoPersonGeneration,
+  GoogleVeoCompressionQuality,
+  GoogleVeoResizeMode,
+  GoogleVeoTask,
+  GoogleVeoParameters,
+  GooglePredictLongRunningRequest,
+  GooglePredictLongRunningRequestInput,
+  GooglePredictLongRunningParsedRequest,
+  GoogleFetchPredictOperationRequest,
+  GoogleFetchPredictOperationRequestInput,
+  GoogleFetchPredictOperationParsedRequest,
 } from "./zod";
 
 export class GoogleError extends Error {
@@ -195,6 +219,59 @@ export interface GoogleProjectInteractionsGetMethod {
   ): Promise<GoogleInteractionResponse>;
 }
 
+export interface GoogleVeoGeneratedVideo {
+  gcsUri?: string;
+  bytesBase64Encoded?: string;
+  mimeType?: string;
+  [key: string]: unknown;
+}
+
+export interface GoogleVeoOperationResponse {
+  "@type"?: string;
+  raiMediaFilteredCount?: number;
+  raiMediaFilteredReasons?: string[];
+  videos?: GoogleVeoGeneratedVideo[];
+  [key: string]: unknown;
+}
+
+export interface GoogleOperationError {
+  code?: number;
+  message?: string;
+  details?: Array<Record<string, unknown>>;
+  [key: string]: unknown;
+}
+
+export interface GoogleLongRunningOperation {
+  name: string;
+  done?: boolean;
+  metadata?: Record<string, unknown>;
+  error?: GoogleOperationError;
+  response?: GoogleVeoOperationResponse;
+  [key: string]: unknown;
+}
+
+export interface GoogleProjectPredictLongRunningMethod {
+  (
+    project: string,
+    location: string,
+    model: string,
+    req: GooglePredictLongRunningRequest,
+    signal?: AbortSignal
+  ): Promise<GoogleLongRunningOperation>;
+  schema: z.ZodType<GooglePredictLongRunningRequest>;
+}
+
+export interface GoogleProjectFetchPredictOperationMethod {
+  (
+    project: string,
+    location: string,
+    model: string,
+    req: GoogleFetchPredictOperationRequest,
+    signal?: AbortSignal
+  ): Promise<GoogleLongRunningOperation>;
+  schema: z.ZodType<GoogleFetchPredictOperationRequest>;
+}
+
 export interface GooglePostV1PublishersGoogleModelsNamespace {
   countTokens: GoogleCountTokensMethod;
   generateContent: GoogleGenerateContentMethod;
@@ -225,8 +302,22 @@ export interface GooglePostV1ProjectsLocationsGlobalNamespace {
   interactions: GoogleProjectInteractionsCreateMethod;
 }
 
+export interface GooglePostV1ProjectsLocationsPublishersGoogleModelsNamespace {
+  predictLongRunning: GoogleProjectPredictLongRunningMethod;
+  fetchPredictOperation: GoogleProjectFetchPredictOperationMethod;
+}
+
+export interface GooglePostV1ProjectsLocationsPublishersGoogleNamespace {
+  models: GooglePostV1ProjectsLocationsPublishersGoogleModelsNamespace;
+}
+
+export interface GooglePostV1ProjectsLocationsPublishersNamespace {
+  google: GooglePostV1ProjectsLocationsPublishersGoogleNamespace;
+}
+
 export interface GooglePostV1ProjectsLocationsNamespace {
   global: GooglePostV1ProjectsLocationsGlobalNamespace;
+  publishers: GooglePostV1ProjectsLocationsPublishersNamespace;
 }
 
 export interface GooglePostV1ProjectsNamespace {

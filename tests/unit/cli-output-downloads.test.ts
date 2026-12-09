@@ -367,3 +367,165 @@ describe("a download that stalls", () => {
     expect(DOWNLOAD_STALL_TIMEOUT_MS).toBe(60_000);
   });
 });
+
+describe("inline base64 and GCS media outputs (Veo)", () => {
+  it("decodes bytesBase64Encoded to an MP4 and replaces the raw base64 payload", async () => {
+    vi.spyOn(Date.prototype, "toISOString").mockReturnValue(
+      "2026-12-09T08:00:00.000Z"
+    );
+    const dir = outputDir();
+    const mp4Bytes = Buffer.from([
+      0x00, 0x00, 0x00, 0x18, 0x66, 0x74, 0x79, 0x70,
+    ]);
+    const payload = {
+      name: "projects/p/locations/us-central1/publishers/google/models/veo-3.1-lite-generate-001/operations/op-1",
+      done: true,
+      response: {
+        videos: [
+          {
+            bytesBase64Encoded: mp4Bytes.toString("base64"),
+            mimeType: "video/mp4",
+          },
+        ],
+      },
+    };
+
+    const result = (await downloadUrlsInResult(
+      payload,
+      dir,
+      "google__v1.projects.locations.publishers.google.models.fetchPredictOperation"
+    )) as {
+      response: {
+        videos: Array<{
+          bytesBase64Encoded: string;
+          bytesBase64Encoded_savedTo: string;
+          bytesBase64Encoded_bytes: number;
+          mimeType: string;
+        }>;
+      };
+    };
+
+    const savedVideo = result.response.videos[0];
+    expect(savedVideo.bytesBase64Encoded).toBe("<saved: 8 bytes>");
+    expect(savedVideo.bytesBase64Encoded_bytes).toBe(8);
+    expect(savedVideo.bytesBase64Encoded_savedTo).toMatch(/\.mp4$/);
+    expect(readFileSync(savedVideo.bytesBase64Encoded_savedTo)).toEqual(
+      mp4Bytes
+    );
+    expect(readdirSync(dir)).toEqual([
+      "google__v1.projects.locations.publishers.google.models.fetchPredictOperation__2026-12-09T08-00-00-000Z.mp4",
+    ]);
+  });
+
+  it("numbers multiple inline bytesBase64Encoded videos in the same response", async () => {
+    vi.spyOn(Date.prototype, "toISOString").mockReturnValue(
+      "2026-12-09T08:00:00.000Z"
+    );
+    const dir = outputDir();
+    const result = (await downloadUrlsInResult(
+      {
+        response: {
+          videos: [
+            {
+              bytesBase64Encoded: Buffer.from([1, 2]).toString("base64"),
+              mimeType: "video/mp4",
+            },
+            {
+              bytesBase64Encoded: Buffer.from([3, 4]).toString("base64"),
+              mimeType: "video/mp4",
+            },
+          ],
+        },
+      },
+      dir,
+      "google__veo"
+    )) as { response: { videos: Array<Record<string, unknown>> } };
+
+    expect(
+      result.response.videos.map((v) => [
+        ...readFileSync(String(v.bytesBase64Encoded_savedTo)),
+      ])
+    ).toEqual([
+      [1, 2],
+      [3, 4],
+    ]);
+    expect(readdirSync(dir).sort()).toEqual([
+      "google__veo__2026-12-09T08-00-00-000Z-1.mp4",
+      "google__veo__2026-12-09T08-00-00-000Z-2.mp4",
+    ]);
+  });
+
+  it("downloads a gcsUri via the GCS JSON media API with optional bearer auth", async () => {
+    const dir = outputDir();
+    const mp4Bytes = new Uint8Array([0x00, 0x00, 0x00, 0x20]);
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(mp4Bytes, {
+        status: 200,
+        headers: { "content-type": "video/mp4" },
+      })
+    );
+
+    const result = (await downloadUrlsInResult(
+      {
+        done: true,
+        response: {
+          videos: [
+            {
+              gcsUri: "gs://my-bucket/veo/out/sample_0.mp4",
+              mimeType: "video/mp4",
+            },
+          ],
+        },
+      },
+      dir,
+      "google__veo",
+      { gcsAuthToken: "oauth-token-123" }
+    )) as { response: { videos: Array<Record<string, string>> } };
+
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    const [calledUrl, calledInit] = fetchSpy.mock.calls[0];
+    expect(calledUrl).toBe(
+      "https://storage.googleapis.com/storage/v1/b/my-bucket/o/veo%2Fout%2Fsample_0.mp4?alt=media"
+    );
+    expect(calledInit?.headers).toEqual({
+      Authorization: "Bearer oauth-token-123",
+    });
+    expect(result.response.videos[0].gcsUri).toBe(
+      "gs://my-bucket/veo/out/sample_0.mp4"
+    );
+    expect(result.response.videos[0].gcsUri_savedTo).toMatch(/\.mp4$/);
+    expect([...readFileSync(result.response.videos[0].gcsUri_savedTo)]).toEqual(
+      [0x00, 0x00, 0x00, 0x20]
+    );
+  });
+
+  it("records gcsUri_savedTo error without throwing when GCS download fails", async () => {
+    const dir = outputDir();
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response("Unauthorized", { status: 401 })
+    );
+
+    const result = (await downloadUrlsInResult(
+      {
+        response: {
+          videos: [
+            {
+              gcsUri: "gs://private-bucket/clip.mp4",
+              mimeType: "video/mp4",
+            },
+          ],
+        },
+      },
+      dir,
+      "google__veo"
+    )) as { response: { videos: Array<Record<string, string>> } };
+
+    expect(result.response.videos[0].gcsUri).toBe(
+      "gs://private-bucket/clip.mp4"
+    );
+    expect(result.response.videos[0].gcsUri_savedTo).toMatch(
+      /^error: HTTP 401/
+    );
+    expect(readdirSync(dir)).toEqual([]);
+  });
+});

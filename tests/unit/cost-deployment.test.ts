@@ -599,4 +599,48 @@ describe("deployment-aware pricing", () => {
     });
     expect(omni11Actual.derivedUsd).toBeCloseTo(0.1297365, 12);
   });
+
+  it("prices Google Vertex AI Veo per second by model, resolution, and generateAudio", () => {
+    const liteSilent = computeEstimate({
+      provider: "google",
+      endpoint: "veo-3.1-lite-generate-001",
+      baseURL: "https://us-central1-aiplatform.googleapis.com/v1",
+      payload: {
+        instances: [{ prompt: "A red paper boat" }],
+        parameters: {
+          durationSeconds: 4,
+          resolution: "720p",
+          generateAudio: false,
+          sampleCount: 1,
+        },
+      },
+    });
+    expect(liteSilent.warnings).toEqual([]);
+    expect(liteSilent.usd).toBeCloseTo(0.12, 12);
+
+    const fastDefault = computeEstimate({
+      provider: "google",
+      endpoint: "veo-3.1-fast-generate-001",
+      payload: {
+        instances: [{ prompt: "A red paper boat" }],
+      },
+    });
+    expect(fastDefault.warnings).toEqual([]);
+    expect(fastDefault.usd).toBeCloseTo(0.8, 12);
+
+    const flagship4k = computeEstimate({
+      provider: "google",
+      endpoint: "veo-3.1-generate-001",
+      payload: {
+        instances: [{ prompt: "A red paper boat" }],
+        parameters: {
+          durationSeconds: 8,
+          resolution: "4k",
+          generateAudio: true,
+        },
+      },
+    });
+    expect(flagship4k.warnings).toEqual([]);
+    expect(flagship4k.usd).toBeCloseTo(4.8, 12);
+  });
 });

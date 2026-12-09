@@ -45,7 +45,12 @@ export const DOWNLOAD_STALL_TIMEOUT_MS = 60_000;
 export interface DownloadOptions {
   /** Overrides {@link DOWNLOAD_STALL_TIMEOUT_MS}. */
   stallTimeoutMs?: number;
+  /** Optional OAuth2 Bearer token used when fetching `gs://` URIs via GCS JSON API. */
+  gcsAuthToken?: string;
 }
+
+const BASE64_MEDIA_KEYS = new Set(["bytesBase64Encoded"]);
+const GCS_URI_KEYS = new Set(["gcsUri"]);
 
 const EXT_BY_HINT: Array<[RegExp, string]> = [
   [/(speech|tts|audio|voice|sound|stt|transcrib|translat)/i, "mp3"],
@@ -83,12 +88,14 @@ export function isBinary(value: unknown): value is ArrayBuffer | Uint8Array {
 }
 
 /**
- * Walk a JSON-shaped result, find URL strings under known keys, and download
+ * Walk a JSON-shaped result, find URL strings under known keys, inline base64
+ * media under `bytesBase64Encoded`, and GCS URIs under `gcsUri`, and persist
  * each into outDir. Returns a deep-cloned result with sibling `_savedTo` keys
- * inserted next to the original URL fields. Best-effort — network failures
- * and stalls leave the URL untouched and don't throw. An upload ticket's URLs
- * are never fetched (see `UPLOAD_TARGET_KEYS`), and a web page is not saved
- * (see `PAGE_CONTENT_TYPES`).
+ * inserted next to the original fields (replacing inline base64 payloads with a
+ * compact `<saved: N bytes>` summary once written). Best-effort — network,
+ * auth, write failures and stalls leave the original field untouched and don't
+ * throw. An upload ticket's URLs are never fetched (see `UPLOAD_TARGET_KEYS`),
+ * and a web page is not saved (see `PAGE_CONTENT_TYPES`).
  */
 export async function downloadUrlsInResult(
   result: unknown,
@@ -98,37 +105,168 @@ export async function downloadUrlsInResult(
 ): Promise<unknown> {
   const stallTimeoutMs = options.stallTimeoutMs ?? DOWNLOAD_STALL_TIMEOUT_MS;
   const cloned = deepClone(result);
-  const found: { parent: Record<string, unknown>; key: string; url: string }[] =
-    [];
+  type PersistTask =
+    | {
+        kind: "http";
+        parent: Record<string, unknown>;
+        key: string;
+        url: string;
+      }
+    | {
+        kind: "base64";
+        parent: Record<string, unknown>;
+        key: string;
+        data: string;
+      }
+    | {
+        kind: "gcs";
+        parent: Record<string, unknown>;
+        key: string;
+        gcsUri: string;
+      };
+  const found: PersistTask[] = [];
   walk(cloned, (parent, key, value) => {
-    if (!URL_KEYS.has(key) || !isHttpUrl(value)) return;
-    if (isUploadTicket(parent)) return;
-    found.push({ parent: parent as Record<string, unknown>, key, url: value });
+    const record = parent as Record<string, unknown>;
+    if (URL_KEYS.has(key) && isHttpUrl(value)) {
+      if (isUploadTicket(parent)) return;
+      found.push({ kind: "http", parent: record, key, url: value });
+      return;
+    }
+    if (
+      BASE64_MEDIA_KEYS.has(key) &&
+      typeof value === "string" &&
+      value.length > 0
+    ) {
+      found.push({ kind: "base64", parent: record, key, data: value });
+      return;
+    }
+    if (GCS_URI_KEYS.has(key) && isGcsUri(value)) {
+      found.push({ kind: "gcs", parent: record, key, gcsUri: value });
+    }
   });
-  // The downloads run at once, so their millisecond timestamps can match:
-  // when there are several, each name also carries the download's number.
+  // The saves run at once, so their millisecond timestamps can match:
+  // when there are several, each name also carries the item's number.
   await Promise.all(
-    found.map(({ parent, key, url }, index) =>
-      downloadOne(
-        url,
-        baseHint,
-        found.length > 1 ? `-${index + 1}` : "",
-        outDir,
-        stallTimeoutMs
-      )
+    found.map((task, index) => {
+      const suffix = found.length > 1 ? `-${index + 1}` : "";
+      if (task.kind === "base64") {
+        return saveBase64One(task.parent, task.data, baseHint, suffix, outDir)
+          .then(({ savedTo, bytes }) => {
+            task.parent[`${task.key}_savedTo`] = savedTo;
+            task.parent[`${task.key}_bytes`] = bytes;
+            task.parent[task.key] = `<saved: ${bytes} bytes>`;
+          })
+          .catch((err) => {
+            task.parent[`${task.key}_savedTo`] =
+              `error: ${(err as Error).message}`;
+          });
+      }
+      if (task.kind === "gcs") {
+        return downloadGcsOne(
+          task.parent,
+          task.gcsUri,
+          baseHint,
+          suffix,
+          outDir,
+          stallTimeoutMs,
+          options.gcsAuthToken
+        )
+          .then((path) => {
+            if (path !== null) task.parent[`${task.key}_savedTo`] = path;
+          })
+          .catch((err) => {
+            task.parent[`${task.key}_savedTo`] =
+              `error: ${(err as Error).message}`;
+          });
+      }
+      return downloadOne(task.url, baseHint, suffix, outDir, stallTimeoutMs)
         .then((path) => {
-          if (path !== null) parent[`${key}_savedTo`] = path;
+          if (path !== null) task.parent[`${task.key}_savedTo`] = path;
         })
         .catch((err) => {
-          parent[`${key}_savedTo`] = `error: ${(err as Error).message}`;
-        })
-    )
+          task.parent[`${task.key}_savedTo`] =
+            `error: ${(err as Error).message}`;
+        });
+    })
   );
   return cloned;
 }
 
 function isHttpUrl(value: unknown): value is string {
   return typeof value === "string" && /^https?:\/\//.test(value);
+}
+
+function isGcsUri(value: unknown): value is string {
+  return typeof value === "string" && /^gs:\/\/[^/]+\/.+/.test(value);
+}
+
+function gcsUriToDownloadUrl(gcsUri: string): string {
+  const withoutScheme = gcsUri.slice("gs://".length);
+  const slash = withoutScheme.indexOf("/");
+  const bucket = withoutScheme.slice(0, slash);
+  const objectPath = withoutScheme.slice(slash + 1);
+  return (
+    `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(bucket)}` +
+    `/o/${encodeURIComponent(objectPath)}?alt=media`
+  );
+}
+
+function extFromGcsUri(gcsUri: string): string | null {
+  const withoutScheme = gcsUri.slice("gs://".length);
+  const slash = withoutScheme.indexOf("/");
+  if (slash < 0) return null;
+  const path = withoutScheme.slice(slash + 1);
+  const dot = path.lastIndexOf(".");
+  if (dot < 0) return null;
+  const ext = path.slice(dot + 1).toLowerCase();
+  return /^[a-z0-9]{2,5}$/.test(ext) ? ext : null;
+}
+
+async function saveBase64One(
+  parent: Record<string, unknown>,
+  data: string,
+  baseHint: string,
+  suffix: string,
+  outDir: string
+): Promise<{ savedTo: string; bytes: number }> {
+  const bytes = Buffer.from(data, "base64");
+  const mimeType =
+    typeof parent.mimeType === "string" ? parent.mimeType : undefined;
+  const ext =
+    (mimeType ? extFromContentType(mimeType) : null) ??
+    guessExtension(baseHint);
+  const ts = new Date().toISOString().replace(/[:.]/g, "-");
+  const baseName = `${baseHint}__${ts}${suffix}.${ext}`;
+  return writeBinary(bytes, baseName, outDir);
+}
+
+async function downloadGcsOne(
+  parent: Record<string, unknown>,
+  gcsUri: string,
+  baseHint: string,
+  suffix: string,
+  outDir: string,
+  stallTimeoutMs: number,
+  gcsAuthToken?: string
+): Promise<string | null> {
+  const url = gcsUriToDownloadUrl(gcsUri);
+  const headers = gcsAuthToken
+    ? { Authorization: `Bearer ${gcsAuthToken}` }
+    : undefined;
+  const body = await fetchBody(url, stallTimeoutMs, headers);
+  if (body === null) return null;
+  const { bytes, contentType } = body;
+  const mimeType =
+    typeof parent.mimeType === "string" ? parent.mimeType : undefined;
+  const ext =
+    extFromContentType(contentType) ??
+    (mimeType ? extFromContentType(mimeType) : null) ??
+    extFromGcsUri(gcsUri) ??
+    "bin";
+  const ts = new Date().toISOString().replace(/[:.]/g, "-");
+  const baseName = `${baseHint}__${ts}${suffix}.${ext}`;
+  const out = await writeBinary(bytes, baseName, outDir);
+  return out.savedTo;
 }
 
 function isUploadTicket(node: object): boolean {
@@ -163,7 +301,8 @@ async function downloadOne(
  */
 async function fetchBody(
   url: string,
-  stallTimeoutMs: number
+  stallTimeoutMs: number,
+  headers?: Record<string, string>
 ): Promise<{ bytes: Buffer; contentType: string } | null> {
   const controller = new AbortController();
   let stalled = false;
@@ -178,7 +317,10 @@ async function fetchBody(
 
   restartStallTimer();
   try {
-    const res = await fetch(url, { signal: controller.signal });
+    const res = await fetch(url, {
+      signal: controller.signal,
+      ...(headers ? { headers } : {}),
+    });
     if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${url}`);
     const contentType = res.headers.get("content-type") ?? "";
     if (isPage(contentType)) {

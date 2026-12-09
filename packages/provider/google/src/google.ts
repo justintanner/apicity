@@ -3,11 +3,14 @@ import type { z } from "zod";
 import type {
   GoogleCountTokensRequest,
   GoogleCountTokensResponse,
+  GoogleFetchPredictOperationRequest,
   GoogleGenerateContentRequest,
   GoogleGenerateContentResponse,
   GoogleInteractionCreateRequest,
   GoogleInteractionResponse,
+  GoogleLongRunningOperation,
   GoogleOptions,
+  GooglePredictLongRunningRequest,
   GoogleProvider,
   GoogleRetrieveUserQuotaRequest,
   GoogleRetrieveUserQuotaResponse,
@@ -16,7 +19,9 @@ import type {
 } from "./types";
 import {
   GoogleCountTokensRequestSchema,
+  GoogleFetchPredictOperationRequestSchema,
   GoogleInteractionCreateRequestSchema,
+  GooglePredictLongRunningRequestSchema,
   GoogleRetrieveUserQuotaRequestSchema,
   GoogleRetrieveUserQuotaSummaryRequestSchema,
   GoogleGenerateContentRequestSchema,
@@ -92,6 +97,26 @@ function parseWithSchema<TReq>(schema: z.ZodType<TReq>, req: TReq): TReq {
 
 const GOOGLE_NANO_BANANA_2_1_MODEL_ID = "gemini-nano-banana-2.1";
 const GOOGLE_NANO_BANANA_2_1_MAX_IMAGES = 14;
+const VERTEX_LOCATION_RE = /^[a-z0-9-]+$/;
+
+function assertValidProjectLocationModel(
+  project: string,
+  location: string,
+  model: string
+): void {
+  if (!project.trim()) {
+    throw new GoogleError("Google Vertex project ID must not be empty", 400);
+  }
+  if (!location.trim() || !VERTEX_LOCATION_RE.test(location)) {
+    throw new GoogleError(
+      "Google Vertex location must be a non-empty region or 'global' (e.g. 'us-central1')",
+      400
+    );
+  }
+  if (!model.trim()) {
+    throw new GoogleError("Google Vertex model ID must not be empty", 400);
+  }
+}
 
 function isImagePart(part: {
   inlineData?: { mimeType: string };
@@ -133,10 +158,13 @@ function assertValidProjectGenerateContentRequest(
 export function createGoogle(opts: GoogleOptions): GoogleProvider {
   const baseURL = opts.baseURL ?? "https://aiplatform.googleapis.com/v1";
   const normalizedBaseURL = baseURL.replace(/\/+$/, "");
+  const hasCustomBaseURL = opts.baseURL !== undefined;
   // Antigravity / Cloud Code usage surface (un-versioned, OAuth-authed).
   const cloudCodeBaseURL = (
     opts.cloudCodeBaseURL ?? "https://cloudcode-pa.googleapis.com"
   ).replace(/\/+$/, "");
+  const hasOAuthToken =
+    typeof opts.oauthToken === "string" && opts.oauthToken.length > 0;
   const oauthToken = opts.oauthToken ?? opts.apiKey;
   const timeout = opts.timeout ?? 30000;
 
@@ -160,6 +188,20 @@ export function createGoogle(opts: GoogleOptions): GoogleProvider {
     parseErrorBody: parseGoogleErrorBody,
     errorClass: GoogleError,
   });
+
+  // Regional publisher-model routes (such as Veo predictLongRunning and
+  // fetchPredictOperation) accept x-goog-api-key on regional hosts
+  // (`{location}-aiplatform.googleapis.com`) and OAuth2 Bearer tokens on both
+  // regional and global hosts. Prefer OAuth when an explicit oauthToken was
+  // provided; otherwise use the API key header.
+  const regionalTransport = hasOAuthToken ? oauthTransport : transport;
+
+  function resolveLocationBaseURL(location: string): string {
+    if (hasCustomBaseURL || location === "global") {
+      return normalizedBaseURL;
+    }
+    return `https://${encodeURIComponent(location)}-aiplatform.googleapis.com/v1`;
+  }
 
   // Cloud Code backend (cloudcode-pa.googleapis.com). Unlike the rest of the
   // factory this authenticates with an OAuth bearer token (the Antigravity
@@ -301,6 +343,64 @@ export function createGoogle(opts: GoogleOptions): GoogleProvider {
               schema: GoogleInteractionCreateRequestSchema,
             }
           ),
+        },
+        publishers: {
+          google: {
+            models: {
+              // sig-ok: aiplatform service host omitted from provider namespace
+              // POST https://{region}-aiplatform.googleapis.com/v1/projects/{project}/locations/{location}/publishers/google/models/{model}:predictLongRunning
+              // Docs: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/generate-videos-from-text
+              predictLongRunning: Object.assign(
+                async (
+                  project: string,
+                  location: string,
+                  model: string,
+                  req: GooglePredictLongRunningRequest,
+                  signal?: AbortSignal
+                ): Promise<GoogleLongRunningOperation> => {
+                  assertValidProjectLocationModel(project, location, model);
+                  const parsed = parseWithSchema(
+                    GooglePredictLongRunningRequestSchema,
+                    req
+                  );
+                  return regionalTransport.postJson<GoogleLongRunningOperation>(
+                    `/projects/${encodeURIComponent(project)}/locations/${encodeURIComponent(location)}/publishers/google/models/${encodeURIComponent(model)}:predictLongRunning`,
+                    parsed,
+                    { signal, baseUrl: resolveLocationBaseURL(location) }
+                  );
+                },
+                {
+                  schema: GooglePredictLongRunningRequestSchema,
+                }
+              ),
+              // sig-ok: aiplatform service host omitted from provider namespace
+              // POST https://{region}-aiplatform.googleapis.com/v1/projects/{project}/locations/{location}/publishers/google/models/{model}:fetchPredictOperation
+              // Docs: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/generate-videos-from-text
+              fetchPredictOperation: Object.assign(
+                async (
+                  project: string,
+                  location: string,
+                  model: string,
+                  req: GoogleFetchPredictOperationRequest,
+                  signal?: AbortSignal
+                ): Promise<GoogleLongRunningOperation> => {
+                  assertValidProjectLocationModel(project, location, model);
+                  const parsed = parseWithSchema(
+                    GoogleFetchPredictOperationRequestSchema,
+                    req
+                  );
+                  return regionalTransport.postJson<GoogleLongRunningOperation>(
+                    `/projects/${encodeURIComponent(project)}/locations/${encodeURIComponent(location)}/publishers/google/models/${encodeURIComponent(model)}:fetchPredictOperation`,
+                    parsed,
+                    { signal, baseUrl: resolveLocationBaseURL(location) }
+                  );
+                },
+                {
+                  schema: GoogleFetchPredictOperationRequestSchema,
+                }
+              ),
+            },
+          },
         },
       },
     },

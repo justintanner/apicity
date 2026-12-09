@@ -13428,6 +13428,117 @@ export type FalNanoBanana3UpsampleParsedRequest = z.output<
   typeof FalNanoBanana3UpsampleRequestSchema
 >;
 
+// Pinned to the live queue OpenAPI read on 2026-12-09
+// (sha256 cc40279228b10fed51e895d6817d791618d69d2b07be3ca9aa17de1da45ce622). Field order follows x-fal-order-properties.
+// Free 422 pairing probes the same day confirmed the field bounds below: a
+// missing image_url, 11 objects, objects as a string, placement "middle" or
+// null, aspect_ratio "2:1", thinking_level "max", safety_tolerance "7" and a
+// 50001-character prompt were refused; 10 objects, an empty objects list and a
+// 50000-character prompt passed. The refinement restates the documented rule
+// that prompt is required when both objects and marked_image_url are omitted;
+// fal's field validation did not report it, so it is documented, not
+// probe-confirmed.
+// Docs: https://fal.ai/models/google/nano-banana-3/segment/api
+export const FalNanoBanana3SegmentRequestSchema = z
+  .object({
+    image_url: z
+      .string()
+      .describe("Clean input image URL to segment objects from."),
+    objects: z
+      .array(z.string())
+      .max(10)
+      .optional()
+      .describe(
+        "One or more target object descriptions to extract onto transparent RGBA PNGs (in order)."
+      ),
+    marked_image_url: z
+      .string()
+      .nullable()
+      .optional()
+      .describe(
+        "Optional copy of `image_url` with bold visual markup (e.g. red box, circle, or arrow) around the target object to disambiguate crowded scenes."
+      ),
+    prompt: z
+      .string()
+      .max(50000)
+      .default("")
+      .describe(
+        "Optional custom segmentation instructions. Required if both `objects` and `marked_image_url` are omitted."
+      ),
+    placement: z
+      .enum(["original", "centered"])
+      .default("original")
+      .describe(
+        "Placement of the extracted cutout: `original` preserves canvas coordinates for recompositing; `centered` centers the cutout with even transparent margins."
+      ),
+    aspect_ratio: z
+      .enum([
+        "auto",
+        "21:9",
+        "16:9",
+        "3:2",
+        "4:3",
+        "5:4",
+        "1:1",
+        "4:5",
+        "3:4",
+        "2:3",
+        "9:16",
+        "4:1",
+        "1:4",
+        "8:1",
+        "1:8",
+      ])
+      .nullable()
+      .default("auto")
+      .describe("Output aspect ratio."),
+    resolution: z
+      .enum(["1K", "2K", "4K", "8K"])
+      .default("2K")
+      .describe(
+        "The resolution of the image to generate. Tiers are by pixel area, so 8K at 16:9 is 10880x6120. An 8K image in the default `png` output format is about 100 MB; `jpeg` is roughly half that and returns sooner. Google notes that 4K and 8K at the `high` thinking level can take several minutes."
+      ),
+    thinking_level: z
+      .enum(["minimal", "medium", "high"])
+      .nullable()
+      .default("medium")
+      .describe(
+        "Reasoning depth. Use `high` when extracting multiple objects in one call."
+      ),
+    seed: z
+      .number()
+      .int()
+      .nullable()
+      .optional()
+      .describe("Optional random seed for reproducibility."),
+    sync_mode: z
+      .boolean()
+      .default(false)
+      .describe(
+        "If `True`, return data URIs directly instead of uploading to CDN."
+      ),
+    safety_tolerance: z
+      .enum(["1", "2", "3", "4", "5", "6"])
+      .default("4")
+      .describe("The safety tolerance level for the request."),
+  })
+  .refine(
+    (value) =>
+      Boolean(value.objects?.length || value.marked_image_url || value.prompt),
+    {
+      message:
+        "Provide objects, marked_image_url, or prompt: prompt is required when both objects and marked_image_url are omitted.",
+      path: ["prompt"],
+    }
+  );
+export type FalNanoBanana3SegmentRequest = z.input<
+  typeof FalNanoBanana3SegmentRequestSchema
+>;
+export type FalNanoBanana3SegmentRequestInput = FalNanoBanana3SegmentRequest;
+export type FalNanoBanana3SegmentParsedRequest = z.output<
+  typeof FalNanoBanana3SegmentRequestSchema
+>;
+
 // Pinned to the live queue OpenAPI read on 2026-10-15
 // (sha256 1c5ec483eb4aa2e6efbd59994755d1afaea973d23cda42c6269f43cd0772253b). Field order follows x-fal-order-properties.
 // Docs: https://fal.ai/models/google/nano-banana-2.1/api
@@ -20572,6 +20683,7 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "google/nano-banana-3": FalNanoBanana3TextToImageRequestSchema,
   "google/nano-banana-3/edit": FalNanoBanana3EditRequestSchema,
   "google/nano-banana-3/upsample": FalNanoBanana3UpsampleRequestSchema,
+  "google/nano-banana-3/segment": FalNanoBanana3SegmentRequestSchema,
   "google/nano-banana-2.1/edit": FalNanoBanana2p1EditRequestSchema,
   "google/nano-banana-2.1": FalNanoBanana2p1TextToImageRequestSchema,
   "mureka/api/generate/podcast": FalMurekaApiGeneratePodcastRequestSchema,

@@ -752,6 +752,7 @@ fal	nanoBanana2Lite.textToImage	POST	metered	units	fal dynamic list: priced afte
 fal	nanoBanana2p1.edit	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	nanoBanana2p1.textToImage	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	nanoBanana3.edit	POST	metered	units	Token-billed at $1.764/1M input text+image, $8.823/1M text+thinking output, and $35.294/1M image output ($1 per billable unit)	https://fal.ai/models/google/nano-banana-3/edit	2026-12-09
+fal	nanoBanana3.segment	POST	metered	units	Token-billed at $1.764/1M input text+image, $8.823/1M text+thinking output, and $35.294/1M image output ($1 per billable unit)	https://fal.ai/models/google/nano-banana-3/segment	2026-12-09
 fal	nanoBanana3.textToImage	POST	metered	units	Token-billed at $1.764/1M input, $8.823/1M text+thinking output, and $35.294/1M image output ($1 per billable unit)	https://fal.ai/models/google/nano-banana-3	2026-12-09
 fal	nanoBanana3.upsample	POST	metered	units	Token-billed at $1.764/1M input image and $35.294/1M output image tokens ($1 per billable unit)	https://fal.ai/models/google/nano-banana-3/upsample	2026-12-09
 fal	nanoBananaPro.edit	POST	metered	images		https://api.fal.ai/v1/models/pricing	2026-11-04

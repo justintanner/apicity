@@ -1723,6 +1723,7 @@ export const FAL_DYNAMIC_PRICING_ENDPOINTS = [
   "google/nano-banana-2.1/edit",
   "google/nano-banana-3",
   "google/nano-banana-3/edit",
+  "google/nano-banana-3/segment",
   "google/nano-banana-3/upsample",
   "google/nano-banana-lite/edit",
   "lightricks/ltx-2.5/image-to-video/fast",
@@ -2047,6 +2048,16 @@ export const FAL_DYNAMIC_BILLED_UNITS = {
   "google/nano-banana-3/upsample": {
     unit: "units of $1, summed from input image ($1.764/1M) and output image ($35.294/1M) tokens",
     why: "only the 2K tier is recorded (1680 output image tokens, no input charge); the card still lists an input image rate and no 4K or 8K call has been billed",
+  },
+  // Card and pricing API read 2026-12-09 (llms.txt; $1/unit): input text+image
+  // $1.764/1M, output text+thinking $8.823/1M, output image $35.294/1M tokens.
+  // Recorded 1K minimal-thinking cutout of one object ("cat") from cat1.jpg
+  // billed x-fal-billable-units 0.044190656: at those rates, the one integer
+  // split with a 1K image's 1120 output image tokens is 1162 input, 296
+  // text+thinking and 1120 output image tokens.
+  "google/nano-banana-3/segment": {
+    unit: "units of $1, summed from input text+image ($1.764/1M), text+thinking ($8.823/1M) and output image ($35.294/1M) tokens",
+    why: "no request field fixes the input image, thinking or output image token counts, and the card says the total varies with the generated cutouts",
   },
   "fal-ai/flux-2-flex": {
     unit: "processed megapixels at $0.05",

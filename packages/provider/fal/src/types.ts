@@ -248,6 +248,9 @@ export type {
   FalNanoBanana3UpsampleRequest,
   FalNanoBanana3UpsampleRequestInput,
   FalNanoBanana3UpsampleParsedRequest,
+  FalNanoBanana3SegmentRequest,
+  FalNanoBanana3SegmentRequestInput,
+  FalNanoBanana3SegmentParsedRequest,
   FalNanoBanana2p1EditRequest,
   FalNanoBanana2p1TextToImageRequest,
   FalNanoBanana2p1EditRequestInput,
@@ -1081,6 +1084,7 @@ import type {
   FalNanoBanana3TextToImageRequest,
   FalNanoBanana3EditRequest,
   FalNanoBanana3UpsampleRequest,
+  FalNanoBanana3SegmentRequest,
   FalNanoBanana2p1EditRequest,
   FalNanoBanana2p1TextToImageRequest,
   FalMurekaApiGeneratePodcastRequest,
@@ -6982,10 +6986,32 @@ type FalNanoBanana3UpsampleFn = ((
   schema: ApicitySchema<FalNanoBanana3UpsampleRequest>;
 };
 
+export interface FalNanoBanana3SegmentResponse {
+  /** The transparent RGBA PNG cutouts, one per extracted object. */
+  images: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+    width?: number | null;
+    height?: number | null;
+  }[];
+  /** The description of the generated images. */
+  description: string;
+}
+
+type FalNanoBanana3SegmentFn = ((
+  params: FalNanoBanana3SegmentRequest,
+  signal?: AbortSignal
+) => Promise<FalNanoBanana3SegmentResponse>) & {
+  schema: ApicitySchema<FalNanoBanana3SegmentRequest>;
+};
+
 export interface FalRunNanoBanana3Namespace {
   textToImage: FalNanoBanana3TextToImageFn;
   edit: FalNanoBanana3EditFn;
   upsample: FalNanoBanana3UpsampleFn;
+  segment: FalNanoBanana3SegmentFn;
 }
 export interface FalRunNamespace {
   nanoBanana3: FalRunNanoBanana3Namespace;

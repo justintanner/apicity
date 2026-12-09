@@ -593,6 +593,15 @@ export const RUNTIME_VARIANT_EXCEPTIONS = Object.freeze([
     rationale:
       "Nano Banana 3 was added after the frozen September catalog; these live rates are backed by the dated supplemental feed capture.",
   })),
+  ...["1K", "2K", "4K", "8K"].map((variant) => ({
+    key: "nano-banana-3-layer-decomposition",
+    variant,
+    status: "pricing-only",
+    provenance:
+      "tests/fixtures/kie-pricing-evidence/nano-banana-3-2026-12-09.json: feed cells at 4 credits ($0.020) for 1K, 6 ($0.030) for 2K, 9 ($0.045) for 4K, 18 ($0.090) for 8K per output image",
+    rationale:
+      "Nano Banana 3 Layer Decomposition was added after the frozen September catalog; these live per-output-image rates are backed by the dated supplemental feed capture.",
+  })),
   ...["1K", "1.5K", "2K"].map((variant) => ({
     key: "seedream/5-flash-text-to-image",
     variant,
@@ -1956,20 +1965,6 @@ const KNOWN_FALSE_MAPPING_RULES = Object.freeze([
       /(?:with|no) video input$/i.test(description.trim()),
     message:
       "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
-  },
-  {
-    // KIE launched Nano Banana 3 on 2026-12-09 with a second model id,
-    // nano-banana-3-layer-decomposition. Its rows ("nano-banana-3-layer-
-    // decomposition, layer-decomposition, 8K") contain the key nano-banana-3,
-    // which ac-xxcb9k wraps, so the longest-key pick would read them as cells
-    // of the text/image-to-image model. That id is not wrapped yet (ac-7cjr7s);
-    // until it is, its four rows stay NOT COMPARED. Not liveComparable, so the
-    // live comparison skips them too.
-    family: "nano-banana-3-layer-decomposition-unwrapped",
-    matches: (description) =>
-      /^nano-banana-3-layer-decomposition,/i.test(description.trim()),
-    message:
-      "Nano Banana 3 Layer Decomposition (nano-banana-3-layer-decomposition) is not wrapped by ApiCity yet; its rows are not the nano-banana-3 key. See tests/fixtures/kie-pricing-evidence/nano-banana-3-2026-12-09.json.",
   },
   {
     family: "wan-2-6-1080p-refreshed",

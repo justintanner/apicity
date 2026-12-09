@@ -429,6 +429,11 @@ describe("modelSlug", () => {
     // The slug and name fal, WaveSpeed, Nunchux and Google already give
     // Nano Banana 3.
     { model: "nano-banana-3", slug: "nb3", display: "Nano Banana 3" },
+    {
+      model: "nano-banana-3-layer-decomposition",
+      slug: "nb3",
+      display: "Nano Banana 3 Layer Decomposition",
+    },
   ])("resolves $model slug and display", ({ model, slug, display }) => {
     expect(modelSlug("kie", model as never)).toBe(slug);
     expect(modelDisplay("kie", model as never)).toBe(display);

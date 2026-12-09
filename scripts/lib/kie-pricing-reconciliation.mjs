@@ -854,7 +854,8 @@ function representativeCostHints(
   if (
     key === "seedream/5-pro-layer-decomposition" ||
     key === "seedream/5-flash-layer-decomposition" ||
-    key === "seedream/5-5-layer-decomposition"
+    key === "seedream/5-5-layer-decomposition" ||
+    key === "nano-banana-3-layer-decomposition"
   ) {
     hints.outputImages = 1;
   }

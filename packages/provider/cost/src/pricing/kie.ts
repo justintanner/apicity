@@ -989,6 +989,39 @@ const outputImageCount = (hints?: CostHints): number | undefined => {
     : undefined;
 };
 
+// Nano Banana 3 layer decomposition bills every returned image, the
+// background included, and the model decides how many it returns: the
+// request has no count field. KIE's models API pricingDesc and product page
+// (2026-12-09) say "a request usually returns 3–6 images". Without
+// costHints.outputImages the estimate assumes 6, the top of that range, and
+// warns; it is not an upper bound. A declared count must be a positive
+// integer, else the estimate fails closed.
+const NANO_BANANA_3_LAYER_ASSUMED_IMAGES = 6;
+
+const nanoBanana3LayerImages = (
+  _payload: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined =>
+  hints?.outputImages === undefined
+    ? NANO_BANANA_3_LAYER_ASSUMED_IMAGES
+    : outputImageCount(hints);
+
+const nanoBanana3LayerWarnings = (
+  _payload: Record<string, unknown>,
+  hints?: CostHints
+): string[] => {
+  if (hints?.outputImages === undefined) {
+    return [
+      `nano-banana-3-layer-decomposition bills each returned image, the background included, and the model decides the count; without costHints.outputImages this estimate assumes ${NANO_BANANA_3_LAYER_ASSUMED_IMAGES}, the top of the 3-6 images KIE says a request usually returns, not an upper bound.`,
+    ];
+  }
+  return outputImageCount(hints) === undefined
+    ? [
+        "nano-banana-3-layer-decomposition needs costHints.outputImages as a positive integer.",
+      ]
+    : [];
+};
+
 const layerDecompositionPage = (
   rates: Record<string, number>,
   url: string,
@@ -3991,6 +4024,28 @@ export const kie: Record<string, ModelPricing> = {
     "1K",
     "2026-12-09"
   ),
+  // Nano Banana 3 layer decomposition — per returned image by
+  // input.resolution, each layer and the background counted: the same
+  // 4/6/9/18 credits ($0.02/$0.03/$0.045/$0.09) at 1K/2K/4K/8K as
+  // nano-banana-3, from the 2026-12-09 feed rows "nano-banana-3-layer-
+  // decomposition, layer-decomposition, <tier>", the models API pricingDesc
+  // and the product page. The source image has no price of its own. The
+  // count comes from costHints.outputImages; without it the default 1K
+  // request is quoted at 6 images, $0.12 (see nanoBanana3LayerImages).
+  "nano-banana-3-layer-decomposition": {
+    kind: "perUnit",
+    unit: "images",
+    units: nanoBanana3LayerImages,
+    warn: nanoBanana3LayerWarnings,
+    select: [
+      {
+        name: "resolution",
+        pick: (p) => asString(asObject(p.input)?.resolution) ?? "1K",
+      },
+    ],
+    rates: { "1K": 0.02, "2K": 0.03, "4K": 0.045, "8K": 0.09 },
+    source: pricePage("https://kie.ai/nano-banana-3", "2026-12-09"),
+  },
 
   // GPT Image 1.5 — per image by `input.quality`: medium $0.02, high $0.11.
   // docs.kie.ai documents the default as "medium" on both models, applied as

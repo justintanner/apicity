@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price KIE Nano Banana 3 Layer Decomposition (`kie` `nano-banana-3-layer-decomposition`) per returned image, the background included, by `input.resolution`: 4 credits ($0.02) at 1K (the default), 6 ($0.03) at 2K, 9 ($0.045) at 4K and 18 ($0.09) at 8K, from the 2026-12-09 feed, models API and product page. The request cannot carry the layer count: pass it as `costHints.outputImages`; without it the estimate assumes 6 images, the top of the 3-6 KIE says a request usually returns, and warns that this is not an upper bound, so the default 1K request is quoted at $0.12. A recorded 1K split returned five images and billed 20 credits ($0.10). `check:kie-feed-drift` now compares the four layer-decomposition rows, which were NOT COMPARED under a false-mapping rule (ac-7cjr7s).
+
 - Price KIE Nano Banana 3 (`kie` `nano-banana-3`) per image by `input.resolution`: 4 credits ($0.02) at 1K (the default), 6 ($0.03) at 2K, 9 ($0.045) at 4K and 18 ($0.09) at 8K, from the 2026-12-09 feed, models API and product page. A recorded 1K image billed 4 credits. `check:kie-feed-drift` now compares the four `nano-banana-3` rows, while the `nano-banana-3-layer-decomposition` rows stay uncompared until that model is wrapped. The frontier T2I (#4) and I2I (#5) Nano Banana 3 rows add the KIE route (ac-xxcb9k).
 
 - Price Google Gemini Nano Banana 3 (`google` `gemini-nano-banana-3`) at the Vertex Standard rates, the same as Nano Banana 2.1: $1.50/1M input tokens ($0.15 cached), $7.50/1M text and thinking output, and $30/1M image output tokens (1K/2K/4K/8K = 1,120/1,680/3,780/11,340 image tokens), read 2026-12-09 (ac-lxt0db).

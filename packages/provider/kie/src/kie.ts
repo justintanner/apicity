@@ -185,6 +185,7 @@ import {
   NanoBanana2RequestSchema,
   NanoBanana21RequestSchema,
   NanoBanana3RequestSchema,
+  NanoBanana3LayerDecompositionRequestSchema,
   ViduQ4ImageToVideoRequestSchema,
   ViduQ4ReferenceToVideoRequestSchema,
   Ltx25FastTextToVideoRequestSchema,
@@ -349,6 +350,8 @@ export const CREATE_TASK_GUARDS = {
   "nano-banana-2": NanoBanana2RequestSchema,
   "nano-banana-2-1": NanoBanana21RequestSchema,
   "nano-banana-3": NanoBanana3RequestSchema,
+  "nano-banana-3-layer-decomposition":
+    NanoBanana3LayerDecompositionRequestSchema,
   "nano-banana-2-lite": NanoBanana2LiteRequestSchema,
   "gpt-image/1.5-image-to-image": GptImageToImageRequestSchema,
   "gpt-image/1.5-text-to-image": GptImage15TextToImageRequestSchema,

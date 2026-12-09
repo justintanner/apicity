@@ -644,6 +644,40 @@ at 2K, 9 ($0.045) at 4K and 18 ($0.09) at 8K. A recorded 1K image billed
 [Nano Banana 3](https://docs.kie.ai/market/google/nano-banana-3.md)
 page.
 
+## Nano Banana 3 layer decomposition
+
+`nano-banana-3-layer-decomposition` splits one image into layers: a
+background with the elements removed (usually a JPEG) plus one
+transparent PNG per element, each at its position in the original.
+`image_url` takes exactly one public PNG or JPEG URL (up to 50 MB), the
+optional `prompt` (up to 2,000 characters) names the elements to
+separate (without it every visual element gets its own layer), and
+`resolution` is `"1K"` (default), `"2K"`, `"4K"` or `"8K"` for each
+layer. The model decides how many layers it returns.
+
+```typescript
+const layersTask = await kie.post.api.v1.jobs.createTask({
+  model: "nano-banana-3-layer-decomposition",
+  input: {
+    image_url: "https://example.com/bakery-window.jpg",
+    prompt: "Put the baker and the shop sign on separate layers.",
+    resolution: "1K",
+  },
+});
+
+console.log(layersTask.data?.taskId);
+```
+
+It bills every returned image, the background included, by
+`resolution`: 4 credits ($0.02) at 1K, 6 ($0.03) at 2K, 9 ($0.045) at
+4K and 18 ($0.09) at 8K. KIE says a request usually returns 3 to 6
+images. Pass the returned count to `@apicity/cost` as
+`costHints.outputImages`; without it the estimate assumes 6 and warns.
+A recorded 1K split of a cat photo returned five images and billed 20
+credits ($0.10) at success. See KIE's
+[Nano Banana 3 Layer Decomposition](https://docs.kie.ai/market/google/nano-banana-3-layer-decomposition.md)
+page.
+
 ## GPT Image 2.6 models
 
 KIE serves GPT Image 2.6 Sunburst and Flare through the shared

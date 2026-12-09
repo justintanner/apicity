@@ -1,6 +1,6 @@
 {
   "name": "@apicity/openai",
-  "version": "0.32.3",
+  "version": "0.32.4",
   "description": "OpenAI / GPT provider for chat completions.",
   "license": "MIT",
   "repository": {

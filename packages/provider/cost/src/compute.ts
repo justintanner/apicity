@@ -1156,6 +1156,16 @@ function computeEstimateBase(req: EstimateRequest): CostEstimate {
       return { ...result, notes: [...(result.notes ?? []), ...scope.notes] };
     }
     case "google": {
+      const model = req.endpoint ?? asString(req.payload.model) ?? "";
+      const googleEntry = PRICING.google[model];
+      if (googleEntry?.kind === "perUnit") {
+        return evaluatePerUnit(
+          "google",
+          req.payload,
+          { keyedBy: "endpoint", endpoint: model },
+          req.costHints
+        );
+      }
       if (req.baseURL !== undefined) {
         let url: URL;
         try {
@@ -1172,8 +1182,6 @@ function computeEstimateBase(req: EstimateRequest): CostEstimate {
             "google: baseURL region is not bundled; only global express mode is priced",
           ]);
       }
-      const model = req.endpoint ?? asString(req.payload.model) ?? "";
-      const googleEntry = PRICING.google[model];
       const modalityRates =
         googleEntry?.kind === "tokens" ? googleEntry.modalityRates : undefined;
       const allowedModalities = {

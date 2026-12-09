@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Persist inline base64 media under `bytesBase64Encoded` (such as Vertex AI Veo MP4s) to the output directory with sibling `bytesBase64Encoded_savedTo` and `bytesBase64Encoded_bytes` fields (replacing the raw base64 string with `<saved: N bytes>`), download `gcsUri` (`gs://bucket/object`) outputs via the GCS JSON media API, and forward optional `GOOGLE_OAUTH_TOKEN` to `@apicity/google` and GCS downloads (jt-h1k8.2).
 - On a host with a pay-gate secret, the operator can mint a provider grant for one provider (`apicity-paygate grant mint --secret-file <path> --provider fal --ttl 4h`, default `1h`, max `24h`) to `$APICITY_PAYGATE_GRANT_DIR/<provider>.grant` (else `~/.config/apicity/paygate-grants/<provider>.grant`). Every `gate: "cli"` endpoint of that provider (584 across 17 billed providers) runs without `--otp` until expiry and appends a line to `uses.jsonl` (`ts`, `grant`, `provider`, `method`, `dotPath`, `requestHash`, `expires`, `cwd`). The 27 `gate: "sdk"` registry endpoints (`kie` 21, `xai` 6) never accept grants and still require a per-request OTP. Exported: `GrantRefusal`, `GrantRefusalCode`, `GRANT_USES_FILE` (ac-upjl0y).
 
 - `apicity frontier <type>` prints an adapter beside the model id when

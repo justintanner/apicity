@@ -3315,6 +3315,35 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
   ...rows(
     "google",
     {
+      kind: "metered",
+      unit: "seconds",
+      reason:
+        "Vertex AI Veo long-running video generation; bills per generated second by model tier, resolution, and audio",
+      source: {
+        url: "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+        asOf: "2026-12-09",
+      },
+    },
+    ["POST v1.projects.locations.publishers.google.models.predictLongRunning"]
+  ),
+  ...rows(
+    "google",
+    {
+      kind: "followup",
+      reason:
+        "Veo long-running operation status/result poll; billed on the predictLongRunning submit it follows",
+      source: {
+        url: "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+        asOf: "2026-12-09",
+      },
+    },
+    [
+      "POST v1.projects.locations.publishers.google.models.fetchPredictOperation",
+    ]
+  ),
+  ...rows(
+    "google",
+    {
       kind: "free",
       reason: "Code Assist quota read; no charge",
       source: {

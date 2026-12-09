@@ -360,6 +360,45 @@ function formatUsageSnippet(
       ");",
     ].join("\n");
   }
+  if (
+    providerName === "google" &&
+    dotPath ===
+      "v1.projects.locations.publishers.google.models.predictLongRunning"
+  ) {
+    return [
+      `const op = await ${call}(`,
+      '  "your-project-id",',
+      '  "us-central1",',
+      '  "veo-3.1-lite-generate-001",',
+      "  {",
+      '    instances: [{ prompt: "A red paper boat drifting across a still pond." }],',
+      "    parameters: {",
+      '      aspectRatio: "16:9",',
+      "      durationSeconds: 4,",
+      '      resolution: "720p",',
+      "      generateAudio: false,",
+      "      sampleCount: 1,",
+      "    },",
+      "  }",
+      ");",
+    ].join("\n");
+  }
+  if (
+    providerName === "google" &&
+    dotPath ===
+      "v1.projects.locations.publishers.google.models.fetchPredictOperation"
+  ) {
+    return [
+      `const status = await ${call}(`,
+      '  "your-project-id",',
+      '  "us-central1",',
+      '  "veo-3.1-lite-generate-001",',
+      "  {",
+      '    operationName: "projects/your-project-id/locations/us-central1/publishers/google/models/veo-3.1-lite-generate-001/operations/op-id",',
+      "  }",
+      ");",
+    ].join("\n");
+  }
   if (providerName === "openligadb" && dotPath === "getavailablesports") {
     return `const sports = await ${call}();`;
   }
@@ -738,6 +777,29 @@ export const ENDPOINT_NOTES = new Map([
       "14 aspect ratios and up to 14 input images, and bills $1.50/1M input",
       "tokens ($0.15 cached), $7.50/1M text/reasoning output tokens, and $30/1M",
       "image output tokens (`usageMetadata`).",
+    ].join(" "),
+  ],
+  [
+    "google\tv1.projects.locations.publishers.google.models.predictLongRunning\tPOST",
+    [
+      "Starts an asynchronous Vertex AI Veo video generation job (returns an",
+      "operation `name` to poll with `fetchPredictOperation`). Routes regional",
+      "locations (such as `us-central1`) to `{location}-aiplatform.googleapis.com`",
+      "and `global` to `aiplatform.googleapis.com` unless `baseURL` is overridden.",
+      "Accepts `x-goog-api-key` on regional hosts or OAuth2 Bearer auth via",
+      "`oauthToken` on regional and global hosts. Omit `parameters.storageUri` to",
+      "return inline `bytesBase64Encoded` MP4 bytes, or pass `gs://...` to write",
+      "to Cloud Storage.",
+    ].join(" "),
+  ],
+  [
+    "google\tv1.projects.locations.publishers.google.models.fetchPredictOperation\tPOST",
+    [
+      "Polls a Vertex AI Veo long-running operation returned by",
+      "`predictLongRunning` until `done: true`, yielding `response.videos[]`",
+      "with `bytesBase64Encoded` or `gcsUri` plus `mimeType`. When called",
+      "through `apicity`, inline `bytesBase64Encoded` and `gcsUri` MP4 outputs",
+      "are saved automatically to the output directory.",
     ].join(" "),
   ],
   [

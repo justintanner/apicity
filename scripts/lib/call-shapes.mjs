@@ -125,6 +125,16 @@ export const OVERRIDES = {
     why: "The URL comment names the local `refPath`, built as `/${req.ref}` when req.ref is set; the caller supplies `ref`.",
     placeholders: { refPath: { kind: "field", property: "ref" } },
   },
+  "google\tPOST\tv1.projects.locations.publishers.google.models.predictLongRunning":
+    {
+      why: "The regional host prefix `{region}` is derived by resolveLocationBaseURL from the `location` path parameter.",
+      placeholders: { region: { kind: "derived" } },
+    },
+  "google\tPOST\tv1.projects.locations.publishers.google.models.fetchPredictOperation":
+    {
+      why: "The regional host prefix `{region}` is derived by resolveLocationBaseURL from the `location` path parameter.",
+      placeholders: { region: { kind: "derived" } },
+    },
 };
 
 /** `{query}` is the query string the endpoint builds itself, never an input. */

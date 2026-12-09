@@ -444,6 +444,9 @@ export async function instantiateProvider(
   }
   const opts: Record<string, unknown> = {};
   if (credential) opts[spec.optionKey] = credential;
+  if (name === "google" && process.env.GOOGLE_OAUTH_TOKEN) {
+    opts.oauthToken = process.env.GOOGLE_OAUTH_TOKEN;
+  }
   // The CLI is the code client: it holds the shared secret to *verify* OTPs,
   // but never mints them. The secret arms the gate; without one, paid
   // endpoints dispatch like free ones. Once armed, a human mints an OTP

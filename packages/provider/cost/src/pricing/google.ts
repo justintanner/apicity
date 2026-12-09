@@ -1,9 +1,70 @@
-import type { ModelPricing, TokenPricing } from "./types";
+import type { ModelPricing, PerUnitPricing, TokenPricing } from "./types";
 
 const source = {
   url: "https://cloud.google.com/vertex-ai/generative-ai/pricing",
   asOf: "2026-11-04",
 };
+const veoSource = {
+  url: "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+  asOf: "2026-12-09",
+};
+
+function veoParams(
+  payload: Record<string, unknown>
+): Record<string, unknown> | undefined {
+  const params = payload.parameters;
+  return params && typeof params === "object" && !Array.isArray(params)
+    ? (params as Record<string, unknown>)
+    : undefined;
+}
+
+function veoSeconds(payload: Record<string, unknown>): number | undefined {
+  const params = veoParams(payload);
+  const rawDuration = params?.durationSeconds ?? payload.durationSeconds;
+  const duration = rawDuration === undefined ? 8 : Number(rawDuration);
+  if (!Number.isFinite(duration) || duration <= 0) return undefined;
+  const rawCount = params?.sampleCount ?? payload.sampleCount;
+  const count = rawCount === undefined ? 1 : Number(rawCount);
+  if (!Number.isFinite(count) || count <= 0) return undefined;
+  return duration * count;
+}
+
+function veoPerSecond(
+  rates: Record<string, number>,
+  opts?: { hasAudioToggle?: boolean }
+): PerUnitPricing {
+  const hasAudioToggle = opts?.hasAudioToggle ?? true;
+  return {
+    kind: "perUnit",
+    unit: "seconds",
+    units: veoSeconds,
+    select: [
+      {
+        name: "resolution",
+        pick: (payload) => {
+          const raw = veoParams(payload)?.resolution ?? payload.resolution;
+          if (raw === undefined) return "720p";
+          return typeof raw === "string" ? raw.toLowerCase() : undefined;
+        },
+      },
+      ...(hasAudioToggle
+        ? [
+            {
+              name: "generateAudio",
+              pick: (payload: Record<string, unknown>) => {
+                const raw =
+                  veoParams(payload)?.generateAudio ?? payload.generateAudio;
+                if (raw === undefined) return "audio";
+                return raw === false ? "video" : "audio";
+              },
+            },
+          ]
+        : []),
+    ],
+    rates,
+    source: veoSource,
+  };
+}
 const tokens = (
   input: number,
   output: number,
@@ -87,4 +148,46 @@ export const google: Record<string, ModelPricing> = {
       asOf: "2026-11-21",
     },
   },
+  // Vertex AI Veo per-second video generation rates, read 2026-12-09.
+  // Default durationSeconds is 8, resolution 720p, generateAudio true (Veo 3/3.1).
+  "veo-3.1-generate-001": veoPerSecond({
+    "720p|audio": 0.4,
+    "1080p|audio": 0.4,
+    "4k|audio": 0.6,
+    "720p|video": 0.2,
+    "1080p|video": 0.2,
+    "4k|video": 0.4,
+  }),
+  "veo-3.1-fast-generate-001": veoPerSecond({
+    "720p|audio": 0.1,
+    "1080p|audio": 0.12,
+    "4k|audio": 0.3,
+    "720p|video": 0.08,
+    "1080p|video": 0.1,
+    "4k|video": 0.25,
+  }),
+  "veo-3.1-lite-generate-001": veoPerSecond({
+    "720p|audio": 0.05,
+    "1080p|audio": 0.08,
+    "720p|video": 0.03,
+    "1080p|video": 0.05,
+  }),
+  "veo-3.0-generate-001": veoPerSecond({
+    "720p|audio": 0.4,
+    "1080p|audio": 0.4,
+    "720p|video": 0.2,
+    "1080p|video": 0.2,
+  }),
+  "veo-3.0-fast-generate-001": veoPerSecond({
+    "720p|audio": 0.1,
+    "1080p|audio": 0.12,
+    "720p|video": 0.08,
+    "1080p|video": 0.1,
+  }),
+  "veo-2.0-generate-001": veoPerSecond(
+    {
+      "720p": 0.5,
+    },
+    { hasAudioToggle: false }
+  ),
 };

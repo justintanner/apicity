@@ -553,7 +553,8 @@ export async function runEndpoint(
     const data = await persistResult(
       entry,
       result,
-      resolveOutputDirectory(flags.outputDir, env, options.cwd)
+      resolveOutputDirectory(flags.outputDir, env, options.cwd),
+      env
     );
     return out.success(data, har ? { meta: { har } } : undefined);
   } catch (err) {
@@ -690,7 +691,8 @@ const LINK_URL_PROVIDERS = new Set(["endless"]);
 async function persistResult(
   entry: CatalogEntry,
   result: unknown,
-  outputDir: string
+  outputDir: string,
+  env: NodeJS.ProcessEnv = process.env
 ): Promise<unknown> {
   if (isBinary(result)) {
     const stamp = new Date().toISOString().replace(/[:.]/g, "-");
@@ -701,10 +703,13 @@ async function persistResult(
   }
   if (result !== null && typeof result === "object") {
     if (LINK_URL_PROVIDERS.has(entry.provider)) return result;
+    const gcsAuthToken =
+      entry.provider === "google" ? env.GOOGLE_OAUTH_TOKEN : undefined;
     return downloadUrlsInResult(
       result,
       outputDir,
-      `${entry.provider}__${entry.dotPath}`
+      `${entry.provider}__${entry.dotPath}`,
+      gcsAuthToken ? { gcsAuthToken } : undefined
     );
   }
   return result;

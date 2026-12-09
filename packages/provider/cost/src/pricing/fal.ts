@@ -1291,12 +1291,13 @@ const gptImagePerImage = (
 //     96 units / $4.80, with no token surcharge. Without both fields the
 //     endpoint stays dynamic. The turbo twin bills continuation seconds
 //     only and stays priced statically below.
-//   - minimax/h3-max/insert-video: the official card (re-read 2026-11-09)
-//     bills only the new scene, $0.05/s at 480p and $0.06/s at 768p, plus
-//     $0.02 per 1,000 reference tokens beyond the included 4,096. Same
-//     floor: requested duration and resolution quote the seconds, and the
-//     tokens stay a warning. The 2026-10-07 note that grouped it with the
-//     extend-video ladder is stale; 768p is $0.06, and there is no 1080p
+//   - minimax/h3-max/insert-video: the official card (re-read 2026-12-09)
+//     bills only the new scene, $0.05/s at 480p and $0.08/s at 768p, plus
+//     $0.02 per 1,000 reference tokens beyond the included 4,096; "A
+//     5-second scene at 768p costs $0.40". Same floor: requested duration
+//     and resolution quote the seconds, and the tokens stay a warning. The
+//     card said $0.06/s at 768p until its 2026-12-09 rewrite; the pricing
+//     API's unit_price stayed the 480p $0.05 throughout. There is no 1080p
 //     or 2K tier.
 //   - minimax/h3-max/reference-to-video: the official card (re-read
 //     2026-11-09) bills the requested seconds at $0.05/$0.08/$0.16 per
@@ -2161,8 +2162,10 @@ export function falDynamicBilledUnit(
  * List rates from the 2026-11-09 H3 Max cards. The November 2026 promotion
  * (0.035 / 0.0175 USD/s at 480P) is the text and image-to-video cards, not
  * these endpoints. Resolution keys are the schema's strings, not folded.
+ * insert-video's card was rewritten on 2026-12-09 and carries its own date.
  */
 const H3_MAX_CARD_AS_OF = "2026-11-09";
+const H3_INSERT_CARD_AS_OF = "2026-12-09";
 
 const H3_EXTEND_RATES: Record<string, number> = {
   "480P": 0.05,
@@ -2179,7 +2182,7 @@ const H3_REFERENCE_RATES: Record<string, number> = {
 
 const H3_INSERT_RATES: Record<string, number> = {
   "480p": 0.05,
-  "768p": 0.06,
+  "768p": 0.08,
 };
 
 function h3LowerBound(endpoint: string, detail: string): string {
@@ -2233,6 +2236,8 @@ function h3LipSyncWarning(endpoint: string, seconds: number): string {
 
 interface H3MaxFloorSpec {
   rates: Record<string, number>;
+  /** The card read the rates come from. Default `H3_MAX_CARD_AS_OF`. */
+  asOf?: string;
   /** Payload `duration`, or `costHints.durationSeconds`. No schema default. */
   lengthFrom: "payload" | "hint";
   /** 3d bills at least this many seconds. */
@@ -2258,6 +2263,7 @@ const H3_MAX_FLOORS: Record<string, H3MaxFloorSpec> = {
   },
   "minimax/h3-max/insert-video": {
     rates: H3_INSERT_RATES,
+    asOf: H3_INSERT_CARD_AS_OF,
     lengthFrom: "payload",
     warning: (endpoint) =>
       h3LowerBound(endpoint, h3RequestedSeconds("$0.02", false)),
@@ -2338,7 +2344,7 @@ export function falH3MaxSecondsFloor(
     currency: "USD",
     source: "per-unit-table",
     breakdown: { units, unit: "seconds", perUnitUsd },
-    rateAsOf: H3_MAX_CARD_AS_OF,
+    rateAsOf: spec.asOf ?? H3_MAX_CARD_AS_OF,
     warnings: [spec.warning(endpoint, seconds, payload)],
   };
 }

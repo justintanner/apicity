@@ -38,13 +38,15 @@ describe("Minimax H3 Max Insert Video", () => {
       endpoint,
       payload,
     });
-    // 5 s at $0.05. 768p is $0.06/s, not the extend-video ladder's $0.08.
+    // 5 s at $0.05. The card rewritten 2026-12-09 moved 768p from $0.06/s
+    // to $0.08/s: "A 5-second scene at 768p costs $0.40".
     expect(estimate.usd).toBeCloseTo(0.25, 12);
     expect(estimate.breakdown).toMatchObject({
       units: 5,
       unit: "seconds",
       perUnitUsd: 0.05,
     });
+    expect(estimate.rateAsOf).toBe("2026-12-09");
     expect(estimate.warnings).toEqual([
       "fal 'minimax/h3-max/insert-video': prices the requested seconds only; reference tokens beyond the included 4,096 ($0.02 per 1,000) are not counted, so this estimate is a lower bound",
     ]);
@@ -53,8 +55,9 @@ describe("Minimax H3 Max Insert Video", () => {
       endpoint,
       payload: { ...payload, resolution: "768p" },
     });
-    expect(at768.usd).toBeCloseTo(0.3, 12);
-    expect(at768.breakdown.perUnitUsd).toBe(0.06);
+    expect(at768.usd).toBeCloseTo(0.4, 12);
+    expect(at768.breakdown.perUnitUsd).toBe(0.08);
+    expect(at768.rateAsOf).toBe("2026-12-09");
   });
 
   it("stays dynamic when duration or resolution is omitted", () => {

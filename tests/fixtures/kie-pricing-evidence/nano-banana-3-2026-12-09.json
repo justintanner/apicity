@@ -1,0 +1,140 @@
+{
+  "capturedAt": "2026-12-09",
+  "source": "https://kie.ai/nano-banana-3",
+  "models": ["nano-banana-3", "nano-banana-3-layer-decomposition"],
+  "basis": "KIE launched Nano Banana 3 on or before 2026-12-09. Its eight feed rows (nano-banana-3 per image by 1K/2K/4K/8K, and nano-banana-3-layer-decomposition per output image at the same tiers) contain the legacy pricing key nano-banana, so check:kie-feed-drift read them as moves on it (six DIFFER, two agreeing only by accident at 4 credits). ApiCity does not wrap either id yet; ac-xxcb9k adds nano-banana-3. Until then the rows are NOT COMPARED under the nano-banana-3-unwrapped false-mapping rule. The models API pricingDesc and the product page print the same figures.",
+  "feed": {
+    "endpoint": "POST https://api.kie.ai/client/v1/model-pricing/page",
+    "fetchedAt": "2026-12-09T19:10:13.229Z",
+    "rows": [
+      {
+        "modelDescription": "nano-banana-3-layer-decomposition, layer-decomposition, 8K",
+        "interfaceType": "image",
+        "provider": "Google",
+        "creditPrice": "18",
+        "creditUnit": "per image",
+        "usdPrice": "0.090",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/nano-banana-3",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "nano-banana-3-layer-decomposition, layer-decomposition, 4K",
+        "interfaceType": "image",
+        "provider": "Google",
+        "creditPrice": "9",
+        "creditUnit": "per image",
+        "usdPrice": "0.045",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/nano-banana-3",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "nano-banana-3-layer-decomposition, layer-decomposition, 2K",
+        "interfaceType": "image",
+        "provider": "Google",
+        "creditPrice": "6",
+        "creditUnit": "per image",
+        "usdPrice": "0.030",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/nano-banana-3",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "nano-banana-3-layer-decomposition, layer-decomposition, 1K",
+        "interfaceType": "image",
+        "provider": "Google",
+        "creditPrice": "4",
+        "creditUnit": "per image",
+        "usdPrice": "0.020",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/nano-banana-3",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "nano-banana-3, 8K",
+        "interfaceType": "image",
+        "provider": "Google",
+        "creditPrice": "18",
+        "creditUnit": "per image",
+        "usdPrice": "0.090",
+        "falPrice": "0.3402",
+        "discountRate": 73.54,
+        "anchor": "https://kie.ai/nano-banana-3",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "nano-banana-3, 4K",
+        "interfaceType": "image",
+        "provider": "Google",
+        "creditPrice": "9",
+        "creditUnit": "per image",
+        "usdPrice": "0.045",
+        "falPrice": "0.113",
+        "discountRate": 60.18,
+        "anchor": "https://kie.ai/nano-banana-3",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "nano-banana-3, 2K",
+        "interfaceType": "image",
+        "provider": "Google",
+        "creditPrice": "6",
+        "creditUnit": "per image",
+        "usdPrice": "0.030",
+        "falPrice": "0.0504",
+        "discountRate": 40.48,
+        "anchor": "https://kie.ai/nano-banana-3",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "nano-banana-3, 1K",
+        "interfaceType": "image",
+        "provider": "Google",
+        "creditPrice": "4",
+        "creditUnit": "per image",
+        "usdPrice": "0.020",
+        "falPrice": "0.0336",
+        "discountRate": 40.48,
+        "anchor": "https://kie.ai/nano-banana-3",
+        "discountPrice": false
+      }
+    ]
+  },
+  "models_api": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models",
+    "fetchedAt": "2026-12-09T19:10:44Z",
+    "entries": [
+      {
+        "model": "nano-banana-3",
+        "slug": "nano-banana-3",
+        "title": "Nano Banana 3",
+        "provider": "Google",
+        "taskType": ["Text to Image", "Image to Image"],
+        "pricingDesc": "4 credits ($0.02) for 1K, 6 credits ($0.03) for 2K, 9 credits ($0.045) for 4K, and 18 credits ($0.09) for 8K — 1K/2K 40%, 4K 60% and 8K 73% below official pricing.\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%."
+      },
+      {
+        "model": "nano-banana-3-layer-decomposition",
+        "slug": "nano-banana-3-layer-decomposition",
+        "title": "Nano Banana 3 Layer Decomposition",
+        "provider": "Google",
+        "taskType": ["Image to Image"],
+        "pricingDesc": "Layer decomposition is billed per output image, with each layer—including the background layer—counted as one image: 4 credits ($0.02) per image at 1K, 6 credits ($0.03) at 2K, 9 credits ($0.045) at 4K, and 18 credits ($0.09) at 8K. A request usually returns 3–6 images. Example: 5 output images at 2K cost 5 × 6 = 30 credits ($0.15).\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%."
+      }
+    ]
+  },
+  "pages": [
+    {
+      "url": "https://kie.ai/nano-banana-3",
+      "fetchedAt": "2026-12-09T19:10:37Z",
+      "pricingDesc": [
+        "4 credits ($0.02) for 1K, 6 credits ($0.03) for 2K, 9 credits ($0.045) for 4K, and 18 credits ($0.09) for 8K — 1K/2K 40%, 4K 60% and 8K 73% below official pricing.\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%.",
+        "Layer decomposition is billed per output image, with each layer—including the background layer—counted as one image: 4 credits ($0.02) per image at 1K, 6 credits ($0.03) at 2K, 9 credits ($0.045) at 4K, and 18 credits ($0.09) at 8K. A request usually returns 3–6 images. Example: 5 output images at 2K cost 5 × 6 = 30 credits ($0.15).\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%."
+      ]
+    }
+  ]
+}

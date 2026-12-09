@@ -627,15 +627,36 @@ const hasVideoListInput = (p: Record<string, unknown>): boolean => {
   return Array.isArray(videoList) && videoList.length > 0;
 };
 
-// Rate-key form of the duration. Resolved through `seconds` so the tier order
-// can never diverge between units derivation and rate selection — including
-// the coerceSeconds (not asNumber) reading that makes a numeric string ("8")
-// select the same rate as the number 8 instead of falling to the default.
-const durationKey = (
+// gemini-omni-video and google/gemini-omni-flash-1-1 (repriced 2026-12-09):
+// seconds of output by resolution, default 720p. Without a `video_list` clip
+// the units are the selected duration (wire `duration`, then the hint). With
+// one, upstream ignores `duration` and bills the input video's length, which
+// the request does not carry: the units come only from
+// costHints.durationSeconds, and without it the estimate fails closed.
+const GEMINI_OMNI_PER_SECOND_AS_OF = "2026-12-09";
+const geminiOmniSeconds = (
   p: Record<string, unknown>,
-  hints: CostHints | undefined,
-  fallback: number
-): string => String(seconds(p, hints) ?? fallback);
+  hints?: CostHints
+): number | undefined =>
+  hasVideoListInput(p) ? hintSeconds(hints) : seconds(p, hints);
+const geminiOmniPerSecond = (
+  key: string,
+  rates: Record<string, number>,
+  url: string
+): ModelPricing => ({
+  kind: "perUnit",
+  unit: "seconds",
+  units: geminiOmniSeconds,
+  select: [{ name: "resolution", pick: (p) => inputResolution(p) ?? "720p" }],
+  rates,
+  warn: (p, hints) =>
+    hasVideoListInput(p) && hintSeconds(hints) === undefined
+      ? [
+          `kie '${key}': video edit ignores duration and bills the input video's length; declare it as costHints.durationSeconds`,
+        ]
+      : [],
+  source: pricePage(url, GEMINI_OMNI_PER_SECOND_AS_OF),
+});
 
 // Images per createTask request. Two batch spellings appear across kie's image
 // schemas: `input.n` (wan/2-7-image*) and `input.num_images`, which the
@@ -4405,115 +4426,28 @@ export const kie: Record<string, ModelPricing> = {
     "https://kie.ai/suno-api?model=ai-music-api%2Fgenerate-midi-from-audio"
   ),
 
-  // gemini-omni-video: restructured against the 2026-08-06 pull. Both halves
-  // changed shape, not just price.
-  //
-  // T2V (no video input) still bills per video by duration × resolution, but
-  // 720p and 1080p are now the SAME price (63/84/105/126 credits for
-  // 4/6/8/10s = $0.315/$0.42/$0.525/$0.63) and 4k is its own column
-  // (147/168/189/210 credits = $0.735/$0.84/$0.945/$1.05). The old table had
-  // 720p cheaper than 1080p and 4k priced at the 1080p column.
-  //
-  // V2V (a video_list clip is present) is now flat PER VIDEO by resolution —
-  // upstream documents `duration` as ignored when video input is provided, and
-  // the page prices it accordingly: 720p and 1080p both 168 credits ($0.84),
-  // 4k 252 credits ($1.26). It used to be keyed by duration alone
-  // ($0.84–$2.10), so a 10s v2v request was quoted 2.5× its actual price.
-  "gemini-omni-video": {
-    kind: "perUnit",
-    unit: "generations",
-    units: () => 1,
-    select: [
-      {
-        name: "mode",
-        pick: (p) => (hasVideoListInput(p) ? "v2v" : "t2v"),
-      },
-      // V2V ignores duration upstream, so the selector yields "" there, which
-      // evaluatePerUnit drops from the joined variant key. The v2v rate keys
-      // therefore carry no empty segment — writing them as "v2v||720p" (or,
-      // in the previous shape, "v2v|4|") makes every V2V request miss the
-      // table and price at zero.
-      {
-        name: "duration",
-        pick: (p, hints) =>
-          hasVideoListInput(p) ? "" : durationKey(p, hints, 4),
-      },
-      // Resolution now applies to BOTH modes: v2v is priced per resolution
-      // too, so this selector no longer blanks itself for video input.
-      {
-        name: "resolution",
-        pick: (p) => inputResolution(p) ?? "720p",
-      },
-    ],
-    rates: {
-      "t2v|4|720p": 0.315,
-      "t2v|6|720p": 0.42,
-      "t2v|8|720p": 0.525,
-      "t2v|10|720p": 0.63,
-      "t2v|4|1080p": 0.315,
-      "t2v|6|1080p": 0.42,
-      "t2v|8|1080p": 0.525,
-      "t2v|10|1080p": 0.63,
-      "t2v|4|4k": 0.735,
-      "t2v|6|4k": 0.84,
-      "t2v|8|4k": 0.945,
-      "t2v|10|4k": 1.05,
-      "v2v|720p": 0.84,
-      "v2v|1080p": 0.84,
-      "v2v|4k": 1.26,
-    },
-    source: pricePage("https://kie.ai/gemini-omni"),
-  },
-
-  // google/gemini-omni-flash-1-1: a clone of gemini-omni-video's selectors
-  // and helpers with a 360p column added to both modes, pulled from the
-  // official feed on 2026-09-11 (63/84/105/126 and 147/168/189/210 credits
-  // t2v, 168 and 252 credits v2v, at $0.005/credit). V2V ignores duration
-  // upstream the same way gemini-omni-video does, so its rate keys carry no
-  // empty duration segment either (see the comment above).
-  "google/gemini-omni-flash-1-1": {
-    kind: "perUnit",
-    unit: "generations",
-    units: () => 1,
-    select: [
-      {
-        name: "mode",
-        pick: (p) => (hasVideoListInput(p) ? "v2v" : "t2v"),
-      },
-      {
-        name: "duration",
-        pick: (p, hints) =>
-          hasVideoListInput(p) ? "" : durationKey(p, hints, 4),
-      },
-      {
-        name: "resolution",
-        pick: (p) => inputResolution(p) ?? "720p",
-      },
-    ],
-    rates: {
-      "t2v|4|360p": 0.315,
-      "t2v|6|360p": 0.42,
-      "t2v|8|360p": 0.525,
-      "t2v|10|360p": 0.63,
-      "t2v|4|720p": 0.315,
-      "t2v|6|720p": 0.42,
-      "t2v|8|720p": 0.525,
-      "t2v|10|720p": 0.63,
-      "t2v|4|1080p": 0.315,
-      "t2v|6|1080p": 0.42,
-      "t2v|8|1080p": 0.525,
-      "t2v|10|1080p": 0.63,
-      "t2v|4|4k": 0.735,
-      "t2v|6|4k": 0.84,
-      "t2v|8|4k": 0.945,
-      "t2v|10|4k": 1.05,
-      "v2v|360p": 0.84,
-      "v2v|720p": 0.84,
-      "v2v|1080p": 0.84,
-      "v2v|4k": 1.26,
-    },
-    source: pricePage("https://kie.ai/gemini-omni-1-1-flash", "2026-09-11"),
-  },
+  // gemini-omni-video and google/gemini-omni-flash-1-1 bill per second of
+  // output by resolution since KIE republished both on 2026-12-09, the shape
+  // google/gemini-omni-flash-1-2 already had. The feed rows ("<model>, video,
+  // <res>") and the GET /api/v1/models pricingDesc of both ids print 9 / 10 /
+  // 22 credits per second at 720p / 1080p / 4k, and Flash 1.1 adds 360p at 4,
+  // at $0.005/credit. They replace the per-video duration x resolution rows of
+  // the 2026-09-11 pull (63 credits for 4 s at 720p, now 36). Text and image
+  // requests bill the selected duration. Video edit (a `video_list` clip)
+  // ignores `duration` upstream and bills the input video's length at the
+  // same rates, so callers declare that length as costHints.durationSeconds
+  // (evidence in
+  // tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json).
+  "gemini-omni-video": geminiOmniPerSecond(
+    "gemini-omni-video",
+    { "720p": 0.045, "1080p": 0.05, "4k": 0.11 },
+    "https://kie.ai/gemini-omni"
+  ),
+  "google/gemini-omni-flash-1-1": geminiOmniPerSecond(
+    "google/gemini-omni-flash-1-1",
+    { "360p": 0.02, "720p": 0.045, "1080p": 0.05, "4k": 0.11 },
+    "https://kie.ai/gemini-omni-1-1-flash"
+  ),
 
   // google/gemini-omni-flash-1-2 bills per second of output by resolution:
   // the feed rows ("google/gemini-omni-flash-1-2, video, <res>", read

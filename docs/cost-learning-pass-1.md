@@ -327,6 +327,19 @@ micros, half of 349200.
 | -------- | ----------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | machgen  | `Gemini-Omni-1.2-Flash` | NO-ACTION | One 360p 3s clip billed 73664 micros on 2026-11-19. A free quote of that body on 2026-11-30 is 34758 micros, half of the list 69516 (3s x 23172) under the 50% promotion. The 3.029s file is neither figure, so the table keeps the list rate. |
 
+- **KIE moved Gemini Omni Video and Gemini Omni Flash 1.1 to per-second billing on
+  2026-12-09.** `check:kie-feed-drift` printed seven cells with no table cell: the feed,
+  both product pages and the models API now bill 9 / 10 / 22 credits per output second at
+  720p / 1080p / 4k (Flash 1.1 adds 360p at 4), the shape Flash 1.2 already had, where the
+  table held the September per-video rows. `ac-8xslvw` re-pinned both keys from the dated
+  pull, `tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json`. The
+  default request, 4 s at 720p, went from 0.315 USD (63 credits) to 0.18 (36). One
+  recording billed at the old price, and that bill was right on its day:
+
+| Provider | Model                          | Verdict   | Why                                                                                                                                                                  |
+| -------- | ------------------------------ | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| kie      | `google/gemini-omni-flash-1-1` | NO-ACTION | Old capture (09-11), billed 63 credits per 4 s video before KIE moved Gemini Omni to per-second billing on 2026-12-09. The feed today prints the table's 9 credits/s |
+
 ## What keeps this honest
 
 `tests/unit/cost-recording-accuracy.test.ts` holds every committed call with a stated

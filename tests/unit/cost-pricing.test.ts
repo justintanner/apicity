@@ -1030,21 +1030,18 @@ describe("PRICING data", () => {
     expect(at720.usd).toBe(at1080.usd);
   });
 
-  // The variant key is built by joining non-empty selector values, so a v2v
-  // key must not carry an empty duration segment — "v2v||720p" can never be
-  // produced and would silently price V2V at zero. Since the 2026-08-06 pull
-  // v2v is flat per video by RESOLUTION, so the surviving segment is the
-  // resolution, not the duration it used to carry.
-  it("kie gemini-omni-video v2v rate keys carry only mode and resolution", () => {
-    const entry = PRICING.kie["gemini-omni-video"];
-    expect(entry.kind).toBe("perUnit");
-    if (entry.kind !== "perUnit") return;
-
-    const v2vKeys = Object.keys(entry.rates).filter((k) => k.startsWith("v2v"));
-    expect(v2vKeys.sort()).toEqual(["v2v|1080p", "v2v|4k", "v2v|720p"]);
-    for (const key of v2vKeys) {
-      expect(key.includes("||"), key).toBe(false);
-      expect(key.endsWith("|"), key).toBe(false);
+  // Since KIE's 2026-12-09 reprice both Gemini Omni keys bill per output
+  // second by resolution alone: no mode or duration segment is left in a key.
+  it("kie gemini-omni-video and flash 1.1 rate keys are resolutions only", () => {
+    for (const [model, keys] of [
+      ["gemini-omni-video", ["1080p", "4k", "720p"]],
+      ["google/gemini-omni-flash-1-1", ["1080p", "360p", "4k", "720p"]],
+    ] as const) {
+      const entry = PRICING.kie[model];
+      expect(entry.kind, model).toBe("perUnit");
+      if (entry.kind !== "perUnit") return;
+      expect(entry.unit, model).toBe("seconds");
+      expect(Object.keys(entry.rates).sort(), model).toEqual(keys);
     }
   });
 
@@ -1505,9 +1502,8 @@ describe("kie costHints.durationSeconds", () => {
     }
   );
 
-  // gemini-omni-video reads the duration twice: once for units and once as a
-  // rate-key selector. The hint must reach both, or a hinted call silently
-  // prices off the 4-second default row.
+  // gemini-omni-video reads its seconds from the wire duration, then the
+  // hint, so a hinted call prices the same seconds as the wire one.
   it("selects the same gemini-omni-video rate row from the hint as from the wire", () => {
     const viaWire = computeEstimate({
       provider: "kie" as const,
@@ -1525,7 +1521,7 @@ describe("kie costHints.durationSeconds", () => {
       costHints: { durationSeconds: 6 },
     });
 
-    expect(viaWire.usd).toBeCloseTo(0.42, 10); // the 6s row, not the 4s 0.315
+    expect(viaWire.usd).toBeCloseTo(0.27, 10); // 6 s x 0.045 at 720p
     expect(viaHint.usd).toBe(viaWire.usd);
     expect(viaHint.breakdown).toEqual(viaWire.breakdown);
     expect(viaHint.warnings).toEqual([]);
@@ -2938,7 +2934,6 @@ describe("kie 2026-08-06 pricing pull provenance", () => {
       "grok-imagine/text-to-video",
       "grok-imagine/image-to-video",
       "grok-imagine/extend",
-      "gemini-omni-video",
       "bytedance/seedance-2",
     ]) {
       const entry = PRICING.kie[model];
@@ -3210,19 +3205,21 @@ describe("kie stale-family refresh (REQ-004)", () => {
     expect(result.warnings).toEqual([]);
   });
 
-  // gemini-omni t2v: 720p and 1080p are the same price now, and 4k is its own
-  // column rather than a copy of the 1080p one.
+  // gemini-omni and gemini-omni-flash-1-1 bill per second of output by
+  // resolution since KIE's 2026-12-09 reprice (9 / 10 / 22 credits per
+  // second at 720p / 1080p / 4k, and 4 at 360p on Flash 1.1). Text and image
+  // requests bill the selected duration.
   it.each([
-    { resolution: "720p", duration: 4, usd: 0.315 },
-    { resolution: "720p", duration: 6, usd: 0.42 },
-    { resolution: "720p", duration: 8, usd: 0.525 },
-    { resolution: "720p", duration: 10, usd: 0.63 },
-    { resolution: "1080p", duration: 4, usd: 0.315 },
-    { resolution: "1080p", duration: 10, usd: 0.63 },
-    { resolution: "4k", duration: 4, usd: 0.735 },
-    { resolution: "4k", duration: 6, usd: 0.84 },
-    { resolution: "4k", duration: 8, usd: 0.945 },
-    { resolution: "4k", duration: 10, usd: 1.05 },
+    { resolution: "720p", duration: 4, usd: 0.18 },
+    { resolution: "720p", duration: 6, usd: 0.27 },
+    { resolution: "720p", duration: 8, usd: 0.36 },
+    { resolution: "720p", duration: 10, usd: 0.45 },
+    { resolution: "1080p", duration: 4, usd: 0.2 },
+    { resolution: "1080p", duration: 10, usd: 0.5 },
+    { resolution: "4k", duration: 4, usd: 0.44 },
+    { resolution: "4k", duration: 6, usd: 0.66 },
+    { resolution: "4k", duration: 8, usd: 0.88 },
+    { resolution: "4k", duration: 10, usd: 1.1 },
   ])(
     "prices gemini-omni t2v $duration s at $resolution as $usd",
     ({ resolution, duration, usd }) => {
@@ -3232,56 +3229,89 @@ describe("kie stale-family refresh (REQ-004)", () => {
       });
 
       expect(result.usd).toBeCloseTo(usd, 10);
-      expect(result.breakdown.units).toBe(1);
+      expect(result.breakdown.units).toBe(duration);
+      expect(result.breakdown.unit).toBe("seconds");
     }
   );
 
-  // gemini-omni v2v: flat per video by resolution. The requirements' worked
-  // example — an 8s 1080p v2v request is $0.84, not the old duration-keyed
-  // $1.68 — plus the pin that duration no longer moves the cell at all.
+  // gemini-omni v2v: upstream ignores `duration` once a clip is supplied and
+  // bills the input video's length, which the caller declares as
+  // costHints.durationSeconds; `duration` no longer moves the price at all.
   it.each([
-    { resolution: "720p", usd: 0.84 },
-    { resolution: "1080p", usd: 0.84 },
-    { resolution: "4k", usd: 1.26 },
+    { resolution: "720p", perSecond: 0.045 },
+    { resolution: "1080p", perSecond: 0.05 },
+    { resolution: "4k", perSecond: 0.11 },
   ])(
-    "prices gemini-omni v2v at $resolution as a flat $usd per video",
-    ({ resolution, usd }) => {
+    "prices gemini-omni v2v at $resolution by the input video's declared length",
+    ({ resolution, perSecond }) => {
       for (const duration of ["4", "6", "8", "10"]) {
-        const result = kieEstimate({
-          model: "gemini-omni-video",
-          input: {
-            prompt: "x",
-            duration,
-            resolution,
-            video_list: [
-              { url: "https://example.com/in.mp4", start: 0, ends: 5 },
-            ],
+        const result = kieEstimate(
+          {
+            model: "gemini-omni-video",
+            input: {
+              prompt: "x",
+              duration,
+              resolution,
+              video_list: [
+                { url: "https://example.com/in.mp4", start: 0, ends: 5 },
+              ],
+            },
           },
-        });
+          { costHints: { durationSeconds: 5 } }
+        );
 
-        expect(result.usd, `${resolution} @ ${duration}s`).toBeCloseTo(usd, 10);
+        expect(result.usd, `${resolution} @ ${duration}s`).toBeCloseTo(
+          5 * perSecond,
+          10
+        );
         expect(result.breakdown).toEqual({
-          units: 1,
-          unit: "generations",
-          perUnitUsd: usd,
+          units: 5,
+          unit: "seconds",
+          perUnitUsd: perSecond,
         });
       }
     }
   );
 
   it("prices gemini-omni v2v off the documented 720p default", () => {
-    const result = kieEstimate({
-      model: "gemini-omni-video",
-      input: {
-        prompt: "x",
-        duration: "8",
-        video_list: [{ url: "https://example.com/in.mp4", start: 0, ends: 5 }],
+    const result = kieEstimate(
+      {
+        model: "gemini-omni-video",
+        input: {
+          prompt: "x",
+          duration: "8",
+          video_list: [
+            { url: "https://example.com/in.mp4", start: 0, ends: 5 },
+          ],
+        },
       },
-    });
+      { costHints: { durationSeconds: 5 } }
+    );
 
-    expect(result.usd).toBeCloseTo(0.84, 10);
+    expect(result.usd).toBeCloseTo(0.225, 10);
     expect(result.warnings).toEqual([]);
   });
+
+  it.each(["gemini-omni-video", "google/gemini-omni-flash-1-1"])(
+    "fails %s v2v closed without the input video's length",
+    (model) => {
+      const result = kieEstimate({
+        model,
+        input: {
+          prompt: "x",
+          duration: "8",
+          video_list: [
+            { url: "https://example.com/in.mp4", start: 0, ends: 5 },
+          ],
+        },
+      });
+
+      expect(result.usd).toBe(0);
+      expect(result.warnings).toEqual([
+        `kie '${model}': video edit ignores duration and bills the input video's length; declare it as costHints.durationSeconds`,
+      ]);
+    }
+  );
 
   // GPT Image 2.5 (flare / sunburst): per image by input.resolution,
   // default 1K, observed 2026-09-11 (plans/ac-1m1js4 REQ-009: the probe
@@ -3323,21 +3353,21 @@ describe("kie stale-family refresh (REQ-004)", () => {
     }
   );
 
-  // google/gemini-omni-flash-1-1: a clone of gemini-omni-video's t2v/v2v
-  // tables with a 360p column added to both modes.
+  // google/gemini-omni-flash-1-1: gemini-omni-video's per-second rates plus
+  // a 360p column (4 credits per second).
   it.each([
-    { resolution: "360p", duration: 4, usd: 0.315 },
-    { resolution: "360p", duration: 6, usd: 0.42 },
-    { resolution: "360p", duration: 8, usd: 0.525 },
-    { resolution: "360p", duration: 10, usd: 0.63 },
-    { resolution: "720p", duration: 4, usd: 0.315 },
-    { resolution: "720p", duration: 10, usd: 0.63 },
-    { resolution: "1080p", duration: 4, usd: 0.315 },
-    { resolution: "1080p", duration: 10, usd: 0.63 },
-    { resolution: "4k", duration: 4, usd: 0.735 },
-    { resolution: "4k", duration: 6, usd: 0.84 },
-    { resolution: "4k", duration: 8, usd: 0.945 },
-    { resolution: "4k", duration: 10, usd: 1.05 },
+    { resolution: "360p", duration: 4, usd: 0.08 },
+    { resolution: "360p", duration: 6, usd: 0.12 },
+    { resolution: "360p", duration: 8, usd: 0.16 },
+    { resolution: "360p", duration: 10, usd: 0.2 },
+    { resolution: "720p", duration: 4, usd: 0.18 },
+    { resolution: "720p", duration: 10, usd: 0.45 },
+    { resolution: "1080p", duration: 4, usd: 0.2 },
+    { resolution: "1080p", duration: 10, usd: 0.5 },
+    { resolution: "4k", duration: 4, usd: 0.44 },
+    { resolution: "4k", duration: 6, usd: 0.66 },
+    { resolution: "4k", duration: 8, usd: 0.88 },
+    { resolution: "4k", duration: 10, usd: 1.1 },
   ])(
     "prices google/gemini-omni-flash-1-1 t2v $duration s at $resolution as $usd",
     ({ resolution, duration, usd }) => {
@@ -3347,35 +3377,39 @@ describe("kie stale-family refresh (REQ-004)", () => {
       });
 
       expect(result.usd).toBeCloseTo(usd, 10);
-      expect(result.breakdown.units).toBe(1);
+      expect(result.breakdown.units).toBe(duration);
+      expect(result.breakdown.unit).toBe("seconds");
     }
   );
 
   it.each([
-    { resolution: "360p", usd: 0.84 },
-    { resolution: "720p", usd: 0.84 },
-    { resolution: "1080p", usd: 0.84 },
-    { resolution: "4k", usd: 1.26 },
+    { resolution: "360p", perSecond: 0.02 },
+    { resolution: "720p", perSecond: 0.045 },
+    { resolution: "1080p", perSecond: 0.05 },
+    { resolution: "4k", perSecond: 0.11 },
   ])(
-    "prices google/gemini-omni-flash-1-1 v2v at $resolution as a flat $usd per video",
-    ({ resolution, usd }) => {
-      const result = kieEstimate({
-        model: "google/gemini-omni-flash-1-1",
-        input: {
-          prompt: "x",
-          duration: "8",
-          resolution,
-          video_list: [
-            { url: "https://example.com/in.mp4", start: 0, ends: 5 },
-          ],
+    "prices google/gemini-omni-flash-1-1 v2v at $resolution by the input video's declared length",
+    ({ resolution, perSecond }) => {
+      const result = kieEstimate(
+        {
+          model: "google/gemini-omni-flash-1-1",
+          input: {
+            prompt: "x",
+            duration: "8",
+            resolution,
+            video_list: [
+              { url: "https://example.com/in.mp4", start: 0, ends: 5 },
+            ],
+          },
         },
-      });
+        { costHints: { durationSeconds: 5 } }
+      );
 
-      expect(result.usd).toBeCloseTo(usd, 10);
+      expect(result.usd).toBeCloseTo(5 * perSecond, 10);
       expect(result.breakdown).toEqual({
-        units: 1,
-        unit: "generations",
-        perUnitUsd: usd,
+        units: 5,
+        unit: "seconds",
+        perUnitUsd: perSecond,
       });
     }
   );
@@ -3386,18 +3420,26 @@ describe("kie stale-family refresh (REQ-004)", () => {
       input: { prompt: "x", duration: "4" },
     });
 
-    expect(result.usd).toBeCloseTo(0.315, 10);
+    expect(result.usd).toBeCloseTo(0.18, 10);
     expect(result.warnings).toEqual([]);
   });
 
+  it.each([
+    ["gemini-omni-video", "https://kie.ai/gemini-omni"],
+    ["google/gemini-omni-flash-1-1", "https://kie.ai/gemini-omni-1-1-flash"],
+  ])("stamps %s with the 2026-12-09 per-second reprice", (model, url) => {
+    const entry = PRICING.kie[model];
+    expect(entry.source).toEqual({ url, asOf: "2026-12-09" });
+  });
+
   // W1 evidence stamp: the five new pricing keys were all pulled fresh on
-  // 2026-09-11 against kie.ai pages.
+  // 2026-09-11 against kie.ai pages. google/gemini-omni-flash-1-1, the fifth,
+  // has carried the 2026-12-09 per-second reprice since (stamped above).
   it.each([
     "gpt-image-2-5-flare-text-to-image",
     "gpt-image-2-5-flare-image-to-image",
     "gpt-image-2-5-sunburst-text-to-image",
     "gpt-image-2-5-sunburst-image-to-image",
-    "google/gemini-omni-flash-1-1",
   ])("stamps %s with the 2026-09-11 kie.ai evidence pull", (model) => {
     const entry = PRICING.kie[model];
     expect(entry.source.asOf, model).toBe("2026-09-11");

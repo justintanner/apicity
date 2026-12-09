@@ -622,7 +622,7 @@ describe("computeEstimate", () => {
 
     // gemini-omni-video's upstream schema types `duration` as a string enum
     // ("4" | "6" | "8" | "10"), so the string form is the shape real callers
-    // send. Both forms must select the same rate.
+    // send. Both forms must count the same seconds.
     it("prices gemini-omni-video identically for string and numeric duration", () => {
       const forDuration = (duration: string | number) =>
         computeEstimate({
@@ -636,17 +636,19 @@ describe("computeEstimate", () => {
       const asText = forDuration("8");
       const asNum = forDuration(8);
 
-      expect(asText.usd).toBe(0.525); // 8s @ 720p, not the 4s rate of 0.315
+      expect(asText.usd).toBeCloseTo(0.36, 10); // 8 s x 0.045, not 4 s
       expect(asText.usd).toBe(asNum.usd);
       expect(asText.breakdown).toEqual(asNum.breakdown);
       expect(asText.warnings).toEqual([]);
     });
 
+    // Per second of output since KIE's 2026-12-09 reprice (9 credits/s at
+    // 720p); the per-video rows of the 2026-09-11 pull read 0.315-0.63.
     it.each([
-      ["4", 0.315],
-      ["6", 0.42],
-      ["8", 0.525],
-      ["10", 0.63],
+      ["4", 0.18],
+      ["6", 0.27],
+      ["8", 0.36],
+      ["10", 0.45],
     ])(
       "prices gemini-omni-video t2v at %s seconds / 720p",
       (duration, expected) => {
@@ -662,33 +664,35 @@ describe("computeEstimate", () => {
       }
     );
 
-    // Regression: v2v rate keys must never carry an empty segment
-    // ("v2v|4|", and after the 2026-08-06 restructure "v2v||720p"), because
-    // evaluatePerUnit's key join drops it — every video-to-video request then
-    // missed the table and silently priced at zero.
-    //
-    // v2v is flat per video by resolution now: upstream ignores `duration`
-    // once a clip is supplied, so every accepted duration prices the same
-    // 720p-default cell.
+    // Video edit: upstream ignores `duration` once a clip is supplied and
+    // bills the input video's length at the same per-second rates, so every
+    // accepted duration prices the declared length, and none prices without it.
     it.each(["4", "6", "8", "10"])(
-      "prices gemini-omni-video v2v flat at every accepted duration (%s seconds)",
+      "prices gemini-omni-video v2v by the declared input length at every accepted duration (%s seconds)",
       (duration) => {
-        const result = computeEstimate({
-          provider: "kie" as const,
-          payload: {
-            model: "gemini-omni-video",
-            input: {
-              prompt: "a cat",
-              duration,
-              video_list: [
-                { url: "https://example.com/a.mp4", start: 0, ends: 5 },
-              ],
-            },
+        const payload = {
+          model: "gemini-omni-video",
+          input: {
+            prompt: "a cat",
+            duration,
+            video_list: [
+              { url: "https://example.com/a.mp4", start: 0, ends: 5 },
+            ],
           },
+        };
+        const hinted = computeEstimate({
+          provider: "kie" as const,
+          payload,
+          costHints: { durationSeconds: 5 },
         });
-        expect(result.usd).toBeCloseTo(0.84, 10);
-        expect(result.usd).toBeGreaterThan(0);
-        expect(result.warnings).toEqual([]);
+        expect(hinted.usd).toBeCloseTo(0.225, 10); // 5 s x 0.045 at 720p
+        expect(hinted.warnings).toEqual([]);
+
+        const bare = computeEstimate({ provider: "kie" as const, payload });
+        expect(bare.usd).toBe(0);
+        expect(bare.warnings).toEqual([
+          "kie 'gemini-omni-video': video edit ignores duration and bills the input video's length; declare it as costHints.durationSeconds",
+        ]);
       }
     );
 

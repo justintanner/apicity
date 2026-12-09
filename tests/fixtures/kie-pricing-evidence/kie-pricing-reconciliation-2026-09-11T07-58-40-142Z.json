@@ -1823,7 +1823,7 @@
       "packages/provider/kie/src/zod.ts": "sha256:4e9a740bd766bca7e592ba991a6f37038e96882b381f68a664fcd48eeb0b8a78",
       "packages/provider/kie/src/model-schemas.ts": "sha256:963664feb1b9a8bad3f3ce36cbb76681b89b83b1d357597b88376461bfd7d54d",
       "packages/provider/kie/src/kie.ts": "sha256:cc85a6bd7bbd5edaa6115c7a0ef55023225ffd77934f206f32b9a174142f6d46",
-      "packages/provider/cost/src/pricing/kie.ts": "sha256:64dfaa13ea249c6a42a66ff7cb32d0af2b56b09a6f53d7a0d690897efc1a0dea",
+      "packages/provider/cost/src/pricing/kie.ts": "sha256:2dc8250a351b46a6fcab4ec987c6c3395f83492803ce99b94b9a055f8d83632f",
       "packages/provider/cost/src/slugs.ts": "sha256:9f365adffa16336c764de09bdfba52c864175a855912797a6cd7c0031207667c",
       "scripts/endpoint-docs.tsv": "sha256:0a97466512954d39d458c3c63d68ae0f3df54abaddab07dff6777019cd714924"
     }
@@ -2559,44 +2559,14 @@
         "anchor": "https://kie.ai/gemini-omni-1-1-flash",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["google/gemini-omni-flash-1-1"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni-1-1-flash",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "168",
-        "creditUnit": "per video",
-        "usdPrice": "0.84",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "360p"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:google/gemini-omni-flash-1-1"
-      },
-      "representativePayload": {
-        "model": "google/gemini-omni-flash-1-1",
-        "input": {
-          "resolution": "360p",
-          "video_list": [
-            {
-              "url": "https://example.com/a.mp4",
-              "start": 0,
-              "ends": 5
-            }
-          ],
-          "duration": "4",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:04cd5376ffe6b0fde91363bc9bb509b4c65c9e1e47b1e683c7dd762c72ca49bc#1",
@@ -2614,44 +2584,14 @@
         "anchor": "https://kie.ai/gemini-omni-1-1-flash",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["google/gemini-omni-flash-1-1"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni-1-1-flash",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "168",
-        "creditUnit": "per video",
-        "usdPrice": "0.84",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "720p"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:google/gemini-omni-flash-1-1"
-      },
-      "representativePayload": {
-        "model": "google/gemini-omni-flash-1-1",
-        "input": {
-          "resolution": "720p",
-          "video_list": [
-            {
-              "url": "https://example.com/a.mp4",
-              "start": 0,
-              "ends": 5
-            }
-          ],
-          "duration": "4",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:02db1d513200f67524af2ddc568965be0344e5c8388505ac636d52caf35a2d3a#1",
@@ -2669,44 +2609,14 @@
         "anchor": "https://kie.ai/gemini-omni-1-1-flash",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["google/gemini-omni-flash-1-1"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni-1-1-flash",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "168",
-        "creditUnit": "per video",
-        "usdPrice": "0.84",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "1080p"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:google/gemini-omni-flash-1-1"
-      },
-      "representativePayload": {
-        "model": "google/gemini-omni-flash-1-1",
-        "input": {
-          "resolution": "1080p",
-          "video_list": [
-            {
-              "url": "https://example.com/a.mp4",
-              "start": 0,
-              "ends": 5
-            }
-          ],
-          "duration": "4",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:391a3439d8baee4f86ae6f59c02e3523b47f72fc15dd52cb3cd860f10a1c46a1#1",
@@ -2724,39 +2634,14 @@
         "anchor": "https://kie.ai/gemini-omni-1-1-flash",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["google/gemini-omni-flash-1-1"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni-1-1-flash",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "126",
-        "creditUnit": "per video",
-        "usdPrice": "0.63",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "360p",
-        "duration": "10"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:google/gemini-omni-flash-1-1",
-        "duration": "modelInputSchemas:google/gemini-omni-flash-1-1"
-      },
-      "representativePayload": {
-        "model": "google/gemini-omni-flash-1-1",
-        "input": {
-          "resolution": "360p",
-          "duration": "10",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:837b2e5021c3ccd2aae716754e1fea1db527e8b811e466294be05ba5df795bf3#1",
@@ -2774,39 +2659,14 @@
         "anchor": "https://kie.ai/gemini-omni-1-1-flash",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["google/gemini-omni-flash-1-1"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni-1-1-flash",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "126",
-        "creditUnit": "per video",
-        "usdPrice": "0.63",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "720p",
-        "duration": "10"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:google/gemini-omni-flash-1-1",
-        "duration": "modelInputSchemas:google/gemini-omni-flash-1-1"
-      },
-      "representativePayload": {
-        "model": "google/gemini-omni-flash-1-1",
-        "input": {
-          "resolution": "720p",
-          "duration": "10",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:cf98aad726c3aa2919f5eca63e5035f4cc6bcd7e72cdf4662ea1ce8702b9c9c2#1",
@@ -2824,39 +2684,14 @@
         "anchor": "https://kie.ai/gemini-omni-1-1-flash",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["google/gemini-omni-flash-1-1"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni-1-1-flash",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "126",
-        "creditUnit": "per video",
-        "usdPrice": "0.63",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "1080p",
-        "duration": "10"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:google/gemini-omni-flash-1-1",
-        "duration": "modelInputSchemas:google/gemini-omni-flash-1-1"
-      },
-      "representativePayload": {
-        "model": "google/gemini-omni-flash-1-1",
-        "input": {
-          "resolution": "1080p",
-          "duration": "10",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:d2cc224a643c44af6da690e64e5179fec1c93f4986743df5869e78117b11aa03#1",
@@ -2874,44 +2709,14 @@
         "anchor": "https://kie.ai/gemini-omni-1-1-flash",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["google/gemini-omni-flash-1-1"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni-1-1-flash",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "252",
-        "creditUnit": "per video",
-        "usdPrice": "1.26",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "4k"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:google/gemini-omni-flash-1-1"
-      },
-      "representativePayload": {
-        "model": "google/gemini-omni-flash-1-1",
-        "input": {
-          "resolution": "4k",
-          "video_list": [
-            {
-              "url": "https://example.com/a.mp4",
-              "start": 0,
-              "ends": 5
-            }
-          ],
-          "duration": "4",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:71cbd357ea978e3ee7a8ee519304213b24343fdb702bae43760774d512eb82dc#1",
@@ -2929,39 +2734,14 @@
         "anchor": "https://kie.ai/gemini-omni-1-1-flash",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["google/gemini-omni-flash-1-1"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni-1-1-flash",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "210",
-        "creditUnit": "per video",
-        "usdPrice": "1.05",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "4k",
-        "duration": "10"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:google/gemini-omni-flash-1-1",
-        "duration": "modelInputSchemas:google/gemini-omni-flash-1-1"
-      },
-      "representativePayload": {
-        "model": "google/gemini-omni-flash-1-1",
-        "input": {
-          "resolution": "4k",
-          "duration": "10",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:88429784886089992326764bb578392746c77f77c300dfa78fe9a4e8a651e93c#1",
@@ -2979,39 +2759,14 @@
         "anchor": "https://kie.ai/gemini-omni-1-1-flash",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["google/gemini-omni-flash-1-1"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni-1-1-flash",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "105",
-        "creditUnit": "per video",
-        "usdPrice": "0.525",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "360p",
-        "duration": "8"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:google/gemini-omni-flash-1-1",
-        "duration": "modelInputSchemas:google/gemini-omni-flash-1-1"
-      },
-      "representativePayload": {
-        "model": "google/gemini-omni-flash-1-1",
-        "input": {
-          "resolution": "360p",
-          "duration": "8",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:bd19f9fe14832fbad2c40ecb279353f097ec5e22f723b59e187afdbc6d464a1c#1",
@@ -3029,39 +2784,14 @@
         "anchor": "https://kie.ai/gemini-omni-1-1-flash",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["google/gemini-omni-flash-1-1"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni-1-1-flash",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "105",
-        "creditUnit": "per video",
-        "usdPrice": "0.525",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "720p",
-        "duration": "8"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:google/gemini-omni-flash-1-1",
-        "duration": "modelInputSchemas:google/gemini-omni-flash-1-1"
-      },
-      "representativePayload": {
-        "model": "google/gemini-omni-flash-1-1",
-        "input": {
-          "resolution": "720p",
-          "duration": "8",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:0b5f2facdb6c10a6fe6c145ddb65bfceb14a456ae36c4f112ed0e49aa775984c#1",
@@ -3079,39 +2809,14 @@
         "anchor": "https://kie.ai/gemini-omni-1-1-flash",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["google/gemini-omni-flash-1-1"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni-1-1-flash",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "105",
-        "creditUnit": "per video",
-        "usdPrice": "0.525",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "1080p",
-        "duration": "8"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:google/gemini-omni-flash-1-1",
-        "duration": "modelInputSchemas:google/gemini-omni-flash-1-1"
-      },
-      "representativePayload": {
-        "model": "google/gemini-omni-flash-1-1",
-        "input": {
-          "resolution": "1080p",
-          "duration": "8",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:d81a2d374e98f5a8bf291ddb9867d93d3a6aed3f3b585463215f60c5a9724294#1",
@@ -3129,39 +2834,14 @@
         "anchor": "https://kie.ai/gemini-omni-1-1-flash",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["google/gemini-omni-flash-1-1"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni-1-1-flash",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "189",
-        "creditUnit": "per video",
-        "usdPrice": "0.945",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "4k",
-        "duration": "8"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:google/gemini-omni-flash-1-1",
-        "duration": "modelInputSchemas:google/gemini-omni-flash-1-1"
-      },
-      "representativePayload": {
-        "model": "google/gemini-omni-flash-1-1",
-        "input": {
-          "resolution": "4k",
-          "duration": "8",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:7ab269b140fb8c22e197c32508b13f564bd59d4f5ee8e4e1f90731ac556497de#1",
@@ -3179,39 +2859,14 @@
         "anchor": "https://kie.ai/gemini-omni-1-1-flash",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["google/gemini-omni-flash-1-1"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni-1-1-flash",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "84",
-        "creditUnit": "per video",
-        "usdPrice": "0.42",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "360p",
-        "duration": "6"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:google/gemini-omni-flash-1-1",
-        "duration": "modelInputSchemas:google/gemini-omni-flash-1-1"
-      },
-      "representativePayload": {
-        "model": "google/gemini-omni-flash-1-1",
-        "input": {
-          "resolution": "360p",
-          "duration": "6",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:f45cb420f19d5e1a2f0ff9aba541598ed870e5fd2cfdf14b567754228e3e5501#1",
@@ -3229,39 +2884,14 @@
         "anchor": "https://kie.ai/gemini-omni-1-1-flash",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["google/gemini-omni-flash-1-1"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni-1-1-flash",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "84",
-        "creditUnit": "per video",
-        "usdPrice": "0.42",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "720p",
-        "duration": "6"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:google/gemini-omni-flash-1-1",
-        "duration": "modelInputSchemas:google/gemini-omni-flash-1-1"
-      },
-      "representativePayload": {
-        "model": "google/gemini-omni-flash-1-1",
-        "input": {
-          "resolution": "720p",
-          "duration": "6",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:f14488a7e2e03306c3b82887c4157b7429989be179d581907c8d2735f853656b#1",
@@ -3279,39 +2909,14 @@
         "anchor": "https://kie.ai/gemini-omni-1-1-flash",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["google/gemini-omni-flash-1-1"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni-1-1-flash",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "84",
-        "creditUnit": "per video",
-        "usdPrice": "0.42",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "1080p",
-        "duration": "6"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:google/gemini-omni-flash-1-1",
-        "duration": "modelInputSchemas:google/gemini-omni-flash-1-1"
-      },
-      "representativePayload": {
-        "model": "google/gemini-omni-flash-1-1",
-        "input": {
-          "resolution": "1080p",
-          "duration": "6",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:3d154743631b23c8161975d51ba2f9fcf09b628a834e6a08db0ecfb9cb3f33e1#1",
@@ -3329,39 +2934,14 @@
         "anchor": "https://kie.ai/gemini-omni-1-1-flash",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["google/gemini-omni-flash-1-1"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni-1-1-flash",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "168",
-        "creditUnit": "per video",
-        "usdPrice": "0.84",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "4k",
-        "duration": "6"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:google/gemini-omni-flash-1-1",
-        "duration": "modelInputSchemas:google/gemini-omni-flash-1-1"
-      },
-      "representativePayload": {
-        "model": "google/gemini-omni-flash-1-1",
-        "input": {
-          "resolution": "4k",
-          "duration": "6",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:c35f72213878c938d543e8bd413ee19c369400fa645a70164adca7165895f43d#1",
@@ -3379,39 +2959,14 @@
         "anchor": "https://kie.ai/gemini-omni-1-1-flash",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["google/gemini-omni-flash-1-1"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni-1-1-flash",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "63",
-        "creditUnit": "per video",
-        "usdPrice": "0.315",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "360p",
-        "duration": "4"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:google/gemini-omni-flash-1-1",
-        "duration": "modelInputSchemas:google/gemini-omni-flash-1-1"
-      },
-      "representativePayload": {
-        "model": "google/gemini-omni-flash-1-1",
-        "input": {
-          "resolution": "360p",
-          "duration": "4",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:a648771205fbfb4c570369e86c3c50c3dbd8c16f5b756ce0919702d3818c588b#1",
@@ -3429,39 +2984,14 @@
         "anchor": "https://kie.ai/gemini-omni-1-1-flash",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["google/gemini-omni-flash-1-1"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni-1-1-flash",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "63",
-        "creditUnit": "per video",
-        "usdPrice": "0.315",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "720p",
-        "duration": "4"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:google/gemini-omni-flash-1-1",
-        "duration": "modelInputSchemas:google/gemini-omni-flash-1-1"
-      },
-      "representativePayload": {
-        "model": "google/gemini-omni-flash-1-1",
-        "input": {
-          "resolution": "720p",
-          "duration": "4",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:8b3454880b27b44a98ea0e6c8d5359b727ff73ba843dfe957560b5da116bb0be#1",
@@ -3479,39 +3009,14 @@
         "anchor": "https://kie.ai/gemini-omni-1-1-flash",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["google/gemini-omni-flash-1-1"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni-1-1-flash",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "63",
-        "creditUnit": "per video",
-        "usdPrice": "0.315",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "1080p",
-        "duration": "4"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:google/gemini-omni-flash-1-1",
-        "duration": "modelInputSchemas:google/gemini-omni-flash-1-1"
-      },
-      "representativePayload": {
-        "model": "google/gemini-omni-flash-1-1",
-        "input": {
-          "resolution": "1080p",
-          "duration": "4",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:dae14eebef53ed1ee704f10d39f1bfe1b85f8e5a92633d2d246faeece10f6999#1",
@@ -3529,39 +3034,14 @@
         "anchor": "https://kie.ai/gemini-omni-1-1-flash",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["google/gemini-omni-flash-1-1"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni-1-1-flash",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "147",
-        "creditUnit": "per video",
-        "usdPrice": "0.735",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "4k",
-        "duration": "4"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:google/gemini-omni-flash-1-1",
-        "duration": "modelInputSchemas:google/gemini-omni-flash-1-1"
-      },
-      "representativePayload": {
-        "model": "google/gemini-omni-flash-1-1",
-        "input": {
-          "resolution": "4k",
-          "duration": "4",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:2c9300ad975e1d00ab97ff2250ed40b281dc7232b2e304173d43190eb811b3cf#1",
@@ -8579,39 +8059,14 @@
         "anchor": "https://kie.ai/gemini-omni",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["gemini-omni-video"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "168",
-        "creditUnit": "per video",
-        "usdPrice": "0.84",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "4k",
-        "duration": "6"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:gemini-omni-video",
-        "duration": "modelInputSchemas:gemini-omni-video"
-      },
-      "representativePayload": {
-        "model": "gemini-omni-video",
-        "input": {
-          "resolution": "4k",
-          "duration": "6",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:279878d141e3e5ce0dcdef3f074fdc20ea8f2cd123772a075b2a85d710f666bf#1",
@@ -8629,44 +8084,14 @@
         "anchor": "https://kie.ai/gemini-omni",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["gemini-omni-video"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "252",
-        "creditUnit": "per video",
-        "usdPrice": "1.26",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "4k"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:gemini-omni-video"
-      },
-      "representativePayload": {
-        "model": "gemini-omni-video",
-        "input": {
-          "resolution": "4k",
-          "video_list": [
-            {
-              "url": "https://example.com/a.mp4",
-              "start": 0,
-              "ends": 5
-            }
-          ],
-          "duration": "4",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:7ad9911fe07fdc88120394dca07ddbdfc0ba2e8a6acf1175499e08376aac63cf#1",
@@ -8684,44 +8109,14 @@
         "anchor": "https://kie.ai/gemini-omni",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["gemini-omni-video"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "168",
-        "creditUnit": "per video",
-        "usdPrice": "0.84",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "1080p"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:gemini-omni-video"
-      },
-      "representativePayload": {
-        "model": "gemini-omni-video",
-        "input": {
-          "resolution": "1080p",
-          "video_list": [
-            {
-              "url": "https://example.com/a.mp4",
-              "start": 0,
-              "ends": 5
-            }
-          ],
-          "duration": "4",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:1ecc492bbe5db7d1726d9bad8f2c8f462d00c178a33630768c3de08851c621f7#1",
@@ -8739,44 +8134,14 @@
         "anchor": "https://kie.ai/gemini-omni",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["gemini-omni-video"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "168",
-        "creditUnit": "per video",
-        "usdPrice": "0.84",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "720p"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:gemini-omni-video"
-      },
-      "representativePayload": {
-        "model": "gemini-omni-video",
-        "input": {
-          "resolution": "720p",
-          "video_list": [
-            {
-              "url": "https://example.com/a.mp4",
-              "start": 0,
-              "ends": 5
-            }
-          ],
-          "duration": "4",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:89412394bfda0b5479a19f9953877ca3612393cfb0ab817466a988825ceefbb7#1",
@@ -8794,39 +8159,14 @@
         "anchor": "https://kie.ai/gemini-omni",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["gemini-omni-video"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "210",
-        "creditUnit": "per video",
-        "usdPrice": "1.05",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "4k",
-        "duration": "10"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:gemini-omni-video",
-        "duration": "modelInputSchemas:gemini-omni-video"
-      },
-      "representativePayload": {
-        "model": "gemini-omni-video",
-        "input": {
-          "resolution": "4k",
-          "duration": "10",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:4f94969fa597ded78286ad23c517b52894d27b4e1d5690e9e4b9cadc6217105c#1",
@@ -8844,39 +8184,14 @@
         "anchor": "https://kie.ai/gemini-omni",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["gemini-omni-video"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "189",
-        "creditUnit": "per video",
-        "usdPrice": "0.945",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "4k",
-        "duration": "8"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:gemini-omni-video",
-        "duration": "modelInputSchemas:gemini-omni-video"
-      },
-      "representativePayload": {
-        "model": "gemini-omni-video",
-        "input": {
-          "resolution": "4k",
-          "duration": "8",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:bf191d25c1d297d146d47a000552f6eb14b6af80f8890d4077d9aa6d609e38be#1",
@@ -8894,39 +8209,14 @@
         "anchor": "https://kie.ai/gemini-omni",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["gemini-omni-video"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "147",
-        "creditUnit": "per video",
-        "usdPrice": "0.735",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "4k",
-        "duration": "4"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:gemini-omni-video",
-        "duration": "modelInputSchemas:gemini-omni-video"
-      },
-      "representativePayload": {
-        "model": "gemini-omni-video",
-        "input": {
-          "resolution": "4k",
-          "duration": "4",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:410b5a9582691e87aaebb21ca09dd42b4d777910ec52b66640e3d0af9ace44d5#1",
@@ -8944,39 +8234,14 @@
         "anchor": "https://kie.ai/gemini-omni",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["gemini-omni-video"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "126",
-        "creditUnit": "per video",
-        "usdPrice": "0.63",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "1080p",
-        "duration": "10"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:gemini-omni-video",
-        "duration": "modelInputSchemas:gemini-omni-video"
-      },
-      "representativePayload": {
-        "model": "gemini-omni-video",
-        "input": {
-          "resolution": "1080p",
-          "duration": "10",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:32b8072826e58b4562d34573d2557f3c8d31ab9030c489cc388d02214818889a#1",
@@ -8994,39 +8259,14 @@
         "anchor": "https://kie.ai/gemini-omni",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["gemini-omni-video"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "105",
-        "creditUnit": "per video",
-        "usdPrice": "0.525",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "1080p",
-        "duration": "8"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:gemini-omni-video",
-        "duration": "modelInputSchemas:gemini-omni-video"
-      },
-      "representativePayload": {
-        "model": "gemini-omni-video",
-        "input": {
-          "resolution": "1080p",
-          "duration": "8",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:b3903e7ded41240ca77fa1f4748ad3bf98029636eec46696f6650e16f09d5cd7#1",
@@ -9044,39 +8284,14 @@
         "anchor": "https://kie.ai/gemini-omni",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["gemini-omni-video"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "84",
-        "creditUnit": "per video",
-        "usdPrice": "0.42",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "1080p",
-        "duration": "6"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:gemini-omni-video",
-        "duration": "modelInputSchemas:gemini-omni-video"
-      },
-      "representativePayload": {
-        "model": "gemini-omni-video",
-        "input": {
-          "resolution": "1080p",
-          "duration": "6",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:3c6c053906584a4e34b3f3434392ae2685c2567d6feb9607a24e27a76c339bc2#1",
@@ -9094,39 +8309,14 @@
         "anchor": "https://kie.ai/gemini-omni",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["gemini-omni-video"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "63",
-        "creditUnit": "per video",
-        "usdPrice": "0.315",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "1080p",
-        "duration": "4"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:gemini-omni-video",
-        "duration": "modelInputSchemas:gemini-omni-video"
-      },
-      "representativePayload": {
-        "model": "gemini-omni-video",
-        "input": {
-          "resolution": "1080p",
-          "duration": "4",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:db28a0e35d3b9466d8a6947cb0186ea22685104c62fca6551ef4bc0ff907d7a5#1",
@@ -9144,38 +8334,14 @@
         "anchor": "https://kie.ai/gemini-omni",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["gemini-omni-video"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "unitAudit": "upstream-typo-per-video",
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "126",
-        "creditUnit": "per vedio",
-        "usdPrice": "0.63",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "720p",
-        "duration": "10"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:gemini-omni-video",
-        "duration": "modelInputSchemas:gemini-omni-video"
-      },
-      "representativePayload": {
-        "model": "gemini-omni-video",
-        "input": {
-          "resolution": "720p",
-          "duration": "10",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:d8454d886385bf5c9568bbe522fbfbf2f6c98cc0bcd42bbcdb5ea779f325dcfd#1",
@@ -9193,38 +8359,14 @@
         "anchor": "https://kie.ai/gemini-omni",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["gemini-omni-video"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "unitAudit": "upstream-typo-per-video",
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "105",
-        "creditUnit": "per vedio",
-        "usdPrice": "0.525",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "720p",
-        "duration": "8"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:gemini-omni-video",
-        "duration": "modelInputSchemas:gemini-omni-video"
-      },
-      "representativePayload": {
-        "model": "gemini-omni-video",
-        "input": {
-          "resolution": "720p",
-          "duration": "8",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:a75e4b738f523ff6065051698a4f5163cd38b546018b8a916620cd6a61f351f1#1",
@@ -9242,38 +8384,14 @@
         "anchor": "https://kie.ai/gemini-omni",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["gemini-omni-video"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "unitAudit": "upstream-typo-per-video",
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "84",
-        "creditUnit": "per vedio",
-        "usdPrice": "0.42",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "720p",
-        "duration": "6"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:gemini-omni-video",
-        "duration": "modelInputSchemas:gemini-omni-video"
-      },
-      "representativePayload": {
-        "model": "gemini-omni-video",
-        "input": {
-          "resolution": "720p",
-          "duration": "6",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:23aa53ad809f2ea8ebada6db1d0fe5b95d61345ae42ae3e9608703b1e522c054#1",
@@ -9291,38 +8409,14 @@
         "anchor": "https://kie.ai/gemini-omni",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["gemini-omni-video"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/gemini-omni",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "unitAudit": "upstream-typo-per-video",
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "63",
-        "creditUnit": "per vedio",
-        "usdPrice": "0.315",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "720p",
-        "duration": "4"
-      },
-      "selectorSources": {
-        "resolution": "modelInputSchemas:gemini-omni-video",
-        "duration": "modelInputSchemas:gemini-omni-video"
-      },
-      "representativePayload": {
-        "model": "gemini-omni-video",
-        "input": {
-          "resolution": "720p",
-          "duration": "4",
-          "prompt": "audit"
-        }
-      }
+      "rationale": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+      "technicalBlocker": "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json."
     },
     {
       "occurrenceId": "sha256:b3b361fb716dce4a33844779069bdbca2f866da3bea18134ee6c38dc16f9480e#1",
@@ -22732,25 +21826,9 @@
         "descriptor": true,
         "guard": true,
         "pricingKey": "gemini-omni-video",
-        "linkedRows": [
-          "sha256:d0a7c677dc4e6002379e542f71e2b0f0dfa39fd0b7ee9ef268ad0309a618d104#1",
-          "sha256:279878d141e3e5ce0dcdef3f074fdc20ea8f2cd123772a075b2a85d710f666bf#1",
-          "sha256:7ad9911fe07fdc88120394dca07ddbdfc0ba2e8a6acf1175499e08376aac63cf#1",
-          "sha256:1ecc492bbe5db7d1726d9bad8f2c8f462d00c178a33630768c3de08851c621f7#1",
-          "sha256:89412394bfda0b5479a19f9953877ca3612393cfb0ab817466a988825ceefbb7#1",
-          "sha256:4f94969fa597ded78286ad23c517b52894d27b4e1d5690e9e4b9cadc6217105c#1",
-          "sha256:bf191d25c1d297d146d47a000552f6eb14b6af80f8890d4077d9aa6d609e38be#1",
-          "sha256:410b5a9582691e87aaebb21ca09dd42b4d777910ec52b66640e3d0af9ace44d5#1",
-          "sha256:32b8072826e58b4562d34573d2557f3c8d31ab9030c489cc388d02214818889a#1",
-          "sha256:b3903e7ded41240ca77fa1f4748ad3bf98029636eec46696f6650e16f09d5cd7#1",
-          "sha256:3c6c053906584a4e34b3f3434392ae2685c2567d6feb9607a24e27a76c339bc2#1",
-          "sha256:db28a0e35d3b9466d8a6947cb0186ea22685104c62fca6551ef4bc0ff907d7a5#1",
-          "sha256:d8454d886385bf5c9568bbe522fbfbf2f6c98cc0bcd42bbcdb5ea779f325dcfd#1",
-          "sha256:a75e4b738f523ff6065051698a4f5163cd38b546018b8a916620cd6a61f351f1#1",
-          "sha256:23aa53ad809f2ea8ebada6db1d0fe5b95d61345ae42ae3e9608703b1e522c054#1"
-        ],
-        "disposition": "supported",
-        "rationale": "Current schema, runtime guard, and pricing key are reconciled to frozen official evidence."
+        "linkedRows": [],
+        "disposition": "upstream-unmappable",
+        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
       },
       {
         "id": "elevenlabs/audio-isolation",
@@ -23001,30 +22079,9 @@
         "descriptor": true,
         "guard": true,
         "pricingKey": "google/gemini-omni-flash-1-1",
-        "linkedRows": [
-          "sha256:234c96edcf05b68e4c6780b7434a076900ab58a4e6ad9057ea28ecea9bf46443#1",
-          "sha256:04cd5376ffe6b0fde91363bc9bb509b4c65c9e1e47b1e683c7dd762c72ca49bc#1",
-          "sha256:02db1d513200f67524af2ddc568965be0344e5c8388505ac636d52caf35a2d3a#1",
-          "sha256:391a3439d8baee4f86ae6f59c02e3523b47f72fc15dd52cb3cd860f10a1c46a1#1",
-          "sha256:837b2e5021c3ccd2aae716754e1fea1db527e8b811e466294be05ba5df795bf3#1",
-          "sha256:cf98aad726c3aa2919f5eca63e5035f4cc6bcd7e72cdf4662ea1ce8702b9c9c2#1",
-          "sha256:d2cc224a643c44af6da690e64e5179fec1c93f4986743df5869e78117b11aa03#1",
-          "sha256:71cbd357ea978e3ee7a8ee519304213b24343fdb702bae43760774d512eb82dc#1",
-          "sha256:88429784886089992326764bb578392746c77f77c300dfa78fe9a4e8a651e93c#1",
-          "sha256:bd19f9fe14832fbad2c40ecb279353f097ec5e22f723b59e187afdbc6d464a1c#1",
-          "sha256:0b5f2facdb6c10a6fe6c145ddb65bfceb14a456ae36c4f112ed0e49aa775984c#1",
-          "sha256:d81a2d374e98f5a8bf291ddb9867d93d3a6aed3f3b585463215f60c5a9724294#1",
-          "sha256:7ab269b140fb8c22e197c32508b13f564bd59d4f5ee8e4e1f90731ac556497de#1",
-          "sha256:f45cb420f19d5e1a2f0ff9aba541598ed870e5fd2cfdf14b567754228e3e5501#1",
-          "sha256:f14488a7e2e03306c3b82887c4157b7429989be179d581907c8d2735f853656b#1",
-          "sha256:3d154743631b23c8161975d51ba2f9fcf09b628a834e6a08db0ecfb9cb3f33e1#1",
-          "sha256:c35f72213878c938d543e8bd413ee19c369400fa645a70164adca7165895f43d#1",
-          "sha256:a648771205fbfb4c570369e86c3c50c3dbd8c16f5b756ce0919702d3818c588b#1",
-          "sha256:8b3454880b27b44a98ea0e6c8d5359b727ff73ba843dfe957560b5da116bb0be#1",
-          "sha256:dae14eebef53ed1ee704f10d39f1bfe1b85f8e5a92633d2d246faeece10f6999#1"
-        ],
-        "disposition": "supported",
-        "rationale": "Current schema, runtime guard, and pricing key are reconciled to frozen official evidence."
+        "linkedRows": [],
+        "disposition": "upstream-unmappable",
+        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
       },
       {
         "id": "google/gemini-omni-flash-1-2",
@@ -25907,52 +24964,15 @@
       },
       {
         "key": "gemini-omni-video",
-        "linkedRows": [
-          "sha256:d0a7c677dc4e6002379e542f71e2b0f0dfa39fd0b7ee9ef268ad0309a618d104#1",
-          "sha256:279878d141e3e5ce0dcdef3f074fdc20ea8f2cd123772a075b2a85d710f666bf#1",
-          "sha256:7ad9911fe07fdc88120394dca07ddbdfc0ba2e8a6acf1175499e08376aac63cf#1",
-          "sha256:1ecc492bbe5db7d1726d9bad8f2c8f462d00c178a33630768c3de08851c621f7#1",
-          "sha256:89412394bfda0b5479a19f9953877ca3612393cfb0ab817466a988825ceefbb7#1",
-          "sha256:4f94969fa597ded78286ad23c517b52894d27b4e1d5690e9e4b9cadc6217105c#1",
-          "sha256:bf191d25c1d297d146d47a000552f6eb14b6af80f8890d4077d9aa6d609e38be#1",
-          "sha256:410b5a9582691e87aaebb21ca09dd42b4d777910ec52b66640e3d0af9ace44d5#1",
-          "sha256:32b8072826e58b4562d34573d2557f3c8d31ab9030c489cc388d02214818889a#1",
-          "sha256:b3903e7ded41240ca77fa1f4748ad3bf98029636eec46696f6650e16f09d5cd7#1",
-          "sha256:3c6c053906584a4e34b3f3434392ae2685c2567d6feb9607a24e27a76c339bc2#1",
-          "sha256:db28a0e35d3b9466d8a6947cb0186ea22685104c62fca6551ef4bc0ff907d7a5#1",
-          "sha256:d8454d886385bf5c9568bbe522fbfbf2f6c98cc0bcd42bbcdb5ea779f325dcfd#1",
-          "sha256:a75e4b738f523ff6065051698a4f5163cd38b546018b8a916620cd6a61f351f1#1",
-          "sha256:23aa53ad809f2ea8ebada6db1d0fe5b95d61345ae42ae3e9608703b1e522c054#1"
-        ],
-        "disposition": "supported",
-        "rationale": "Current runtime pricing key is linked to one or more frozen official occurrences."
+        "linkedRows": [],
+        "disposition": "upstream-unmappable",
+        "rationale": "Legacy/current pricing key has no matching row in the frozen official pull and requires a later evidence decision."
       },
       {
         "key": "google/gemini-omni-flash-1-1",
-        "linkedRows": [
-          "sha256:234c96edcf05b68e4c6780b7434a076900ab58a4e6ad9057ea28ecea9bf46443#1",
-          "sha256:04cd5376ffe6b0fde91363bc9bb509b4c65c9e1e47b1e683c7dd762c72ca49bc#1",
-          "sha256:02db1d513200f67524af2ddc568965be0344e5c8388505ac636d52caf35a2d3a#1",
-          "sha256:391a3439d8baee4f86ae6f59c02e3523b47f72fc15dd52cb3cd860f10a1c46a1#1",
-          "sha256:837b2e5021c3ccd2aae716754e1fea1db527e8b811e466294be05ba5df795bf3#1",
-          "sha256:cf98aad726c3aa2919f5eca63e5035f4cc6bcd7e72cdf4662ea1ce8702b9c9c2#1",
-          "sha256:d2cc224a643c44af6da690e64e5179fec1c93f4986743df5869e78117b11aa03#1",
-          "sha256:71cbd357ea978e3ee7a8ee519304213b24343fdb702bae43760774d512eb82dc#1",
-          "sha256:88429784886089992326764bb578392746c77f77c300dfa78fe9a4e8a651e93c#1",
-          "sha256:bd19f9fe14832fbad2c40ecb279353f097ec5e22f723b59e187afdbc6d464a1c#1",
-          "sha256:0b5f2facdb6c10a6fe6c145ddb65bfceb14a456ae36c4f112ed0e49aa775984c#1",
-          "sha256:d81a2d374e98f5a8bf291ddb9867d93d3a6aed3f3b585463215f60c5a9724294#1",
-          "sha256:7ab269b140fb8c22e197c32508b13f564bd59d4f5ee8e4e1f90731ac556497de#1",
-          "sha256:f45cb420f19d5e1a2f0ff9aba541598ed870e5fd2cfdf14b567754228e3e5501#1",
-          "sha256:f14488a7e2e03306c3b82887c4157b7429989be179d581907c8d2735f853656b#1",
-          "sha256:3d154743631b23c8161975d51ba2f9fcf09b628a834e6a08db0ecfb9cb3f33e1#1",
-          "sha256:c35f72213878c938d543e8bd413ee19c369400fa645a70164adca7165895f43d#1",
-          "sha256:a648771205fbfb4c570369e86c3c50c3dbd8c16f5b756ce0919702d3818c588b#1",
-          "sha256:8b3454880b27b44a98ea0e6c8d5359b727ff73ba843dfe957560b5da116bb0be#1",
-          "sha256:dae14eebef53ed1ee704f10d39f1bfe1b85f8e5a92633d2d246faeece10f6999#1"
-        ],
-        "disposition": "supported",
-        "rationale": "Current runtime pricing key is linked to one or more frozen official occurrences."
+        "linkedRows": [],
+        "disposition": "upstream-unmappable",
+        "rationale": "Legacy/current pricing key has no matching row in the frozen official pull and requires a later evidence decision."
       },
       {
         "key": "google/gemini-omni-flash-1-2",
@@ -28975,13 +27995,13 @@
       "unique": 483,
       "duplicateOccurrences": 0,
       "dispositionCounts": {
-        "implemented": 211,
+        "implemented": 176,
         "canonical-alias": 104,
         "duplicate": 0,
         "free-nonbillable": 3,
         "unsupported-endpoint": 3,
         "token-billed": 80,
-        "upstream-unmappable": 82
+        "upstream-unmappable": 117
       },
       "unclassified": 0,
       "evidenceConflicts": {
@@ -29006,11 +28026,11 @@
         "guards": 189,
         "withoutPricing": 4,
         "dispositionCounts": {
-          "supported": 100,
+          "supported": 98,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
-          "upstream-unmappable": 89
+          "upstream-unmappable": 91
         },
         "unclassified": 0
       },
@@ -29030,11 +28050,11 @@
       "pricingKeys": {
         "count": 254,
         "dispositionCounts": {
-          "supported": 151,
+          "supported": 149,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
-          "upstream-unmappable": 103
+          "upstream-unmappable": 105
         },
         "unclassified": 0
       },
@@ -29091,6 +28111,55 @@
   },
   "runtimeCoverage": {
     "exceptions": [
+      {
+        "key": "gemini-omni-video",
+        "variant": "720p",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json: feed rows and models pricingDesc read 2026-12-09: 9/10/22 credits = 0.045/0.05/0.11 USD per output second at 720p/1080p/4k",
+        "rationale": "KIE moved this model from per-video to per-second billing after the frozen September catalog; the dated feed capture supplies the rates. The September recording shows the old bill."
+      },
+      {
+        "key": "gemini-omni-video",
+        "variant": "1080p",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json: feed rows and models pricingDesc read 2026-12-09: 9/10/22 credits = 0.045/0.05/0.11 USD per output second at 720p/1080p/4k",
+        "rationale": "KIE moved this model from per-video to per-second billing after the frozen September catalog; the dated feed capture supplies the rates. The September recording shows the old bill."
+      },
+      {
+        "key": "gemini-omni-video",
+        "variant": "4k",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json: feed rows and models pricingDesc read 2026-12-09: 9/10/22 credits = 0.045/0.05/0.11 USD per output second at 720p/1080p/4k",
+        "rationale": "KIE moved this model from per-video to per-second billing after the frozen September catalog; the dated feed capture supplies the rates. The September recording shows the old bill."
+      },
+      {
+        "key": "google/gemini-omni-flash-1-1",
+        "variant": "360p",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json: feed rows and models pricingDesc read 2026-12-09: 4/9/10/22 credits = 0.02/0.045/0.05/0.11 USD per output second at 360p/720p/1080p/4k",
+        "rationale": "KIE moved this model from per-video to per-second billing after the frozen September catalog; the dated feed capture supplies the rates. The September recording shows the old bill."
+      },
+      {
+        "key": "google/gemini-omni-flash-1-1",
+        "variant": "720p",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json: feed rows and models pricingDesc read 2026-12-09: 4/9/10/22 credits = 0.02/0.045/0.05/0.11 USD per output second at 360p/720p/1080p/4k",
+        "rationale": "KIE moved this model from per-video to per-second billing after the frozen September catalog; the dated feed capture supplies the rates. The September recording shows the old bill."
+      },
+      {
+        "key": "google/gemini-omni-flash-1-1",
+        "variant": "1080p",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json: feed rows and models pricingDesc read 2026-12-09: 4/9/10/22 credits = 0.02/0.045/0.05/0.11 USD per output second at 360p/720p/1080p/4k",
+        "rationale": "KIE moved this model from per-video to per-second billing after the frozen September catalog; the dated feed capture supplies the rates. The September recording shows the old bill."
+      },
+      {
+        "key": "google/gemini-omni-flash-1-1",
+        "variant": "4k",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json: feed rows and models pricingDesc read 2026-12-09: 4/9/10/22 credits = 0.02/0.045/0.05/0.11 USD per output second at 360p/720p/1080p/4k",
+        "rationale": "KIE moved this model from per-video to per-second billing after the frozen September catalog; the dated feed capture supplies the rates. The September recording shows the old bill."
+      },
       {
         "key": "kling-3.0/video",
         "variant": "std",

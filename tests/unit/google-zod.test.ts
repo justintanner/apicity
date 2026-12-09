@@ -8,10 +8,12 @@ import {
   GoogleGenerateContentRequestSchema,
   GoogleImageConfigSchema,
   GoogleInteractionCreateRequestSchema,
+  GooglePartSchema,
   GooglePredictLongRunningRequestSchema,
   GoogleThinkingConfigSchema,
   GoogleVeoModelSchema,
 } from "@apicity/google";
+import type { GoogleGenerateContentRequest } from "@apicity/google";
 
 describe("Google Nano Banana 2.1 schemas and global project route", () => {
   it("accepts all 14 Nano Banana 2.1 aspect ratios and 1K/2K/4K sizes", () => {
@@ -279,6 +281,397 @@ describe("Google Nano Banana 3 global project route guards", () => {
       "gemini-nano-banana-3 accepts at most 14 input images per prompt (received 15)"
     );
     expect(calls).toHaveLength(1);
+  });
+});
+
+describe("Google Nano Banana 3 background, task and imageMetadata", () => {
+  const NB3 = "gemini-nano-banana-3";
+  const image = (mimeType = "image/png", name = "a.png") => ({
+    fileData: { mimeType, fileUri: `gs://bucket/${name}` },
+  });
+  const base = { ...image("image/png", "base.png") };
+  const tagged = (
+    referenceType: "BASE_IMAGE" | "MASK",
+    part: ReturnType<typeof image> = image()
+  ) => ({ ...part, imageMetadata: { referenceType } });
+
+  function capturingFetch(): {
+    fetch: typeof fetch;
+    bodies: unknown[];
+  } {
+    const bodies: unknown[] = [];
+    return {
+      bodies,
+      fetch: (async (_input: string | URL | Request, init?: RequestInit) => {
+        bodies.push(JSON.parse(String(init?.body)));
+        return new Response(JSON.stringify({ candidates: [] }), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        });
+      }) as typeof fetch,
+    };
+  }
+
+  function generate(
+    model: string,
+    req: GoogleGenerateContentRequest,
+    fetchImpl: typeof fetch
+  ) {
+    const google = createGoogle({ apiKey: "test-key", fetch: fetchImpl });
+    return google.v1.projects.locations.global.publishers.google.models.generateContent(
+      "my-project",
+      model,
+      req
+    );
+  }
+
+  it("accepts the Vertex enum spellings and refuses others", () => {
+    for (const background of ["AUTO", "TRANSPARENT", "OPAQUE"] as const) {
+      expect(GoogleImageConfigSchema.safeParse({ background }).success).toBe(
+        true
+      );
+    }
+    for (const task of ["UPSCALE", "SVG_LAYERING"] as const) {
+      expect(GoogleImageConfigSchema.safeParse({ task }).success).toBe(true);
+    }
+    for (const referenceType of ["BASE_IMAGE", "MASK"] as const) {
+      expect(
+        GooglePartSchema.safeParse({
+          ...image(),
+          imageMetadata: { referenceType },
+        }).success
+      ).toBe(true);
+    }
+    for (const background of ["transparent", "BACKGROUND_UNSPECIFIED"]) {
+      expect(GoogleImageConfigSchema.safeParse({ background }).success).toBe(
+        false
+      );
+    }
+    for (const task of ["upscale", "svg_layering", "TASK_UNSPECIFIED"]) {
+      expect(GoogleImageConfigSchema.safeParse({ task }).success).toBe(false);
+    }
+    expect(
+      GooglePartSchema.safeParse({
+        ...image(),
+        imageMetadata: { referenceType: "mask" },
+      }).success
+    ).toBe(false);
+  });
+
+  it("sends the documented Vertex request bodies unchanged", async () => {
+    const requests: GoogleGenerateContentRequest[] = [
+      // transparent-images: isolated asset as a 4-channel RGBA PNG.
+      {
+        contents: [{ role: "user", parts: [{ text: "A ceramic bonsai pot" }] }],
+        generationConfig: {
+          responseModalities: ["IMAGE"],
+          thinkingConfig: { thinkingLevel: "MEDIUM" },
+          imageConfig: {
+            aspectRatio: "1:1",
+            imageSize: "2K",
+            background: "TRANSPARENT",
+            imageOutputOptions: { mimeType: "image/png" },
+          },
+        },
+      },
+      // upscale-images: one 2K input straight to 8K, no text part.
+      {
+        contents: [{ role: "user", parts: [image("image/png", "in-2k.png")] }],
+        generationConfig: {
+          responseModalities: ["IMAGE"],
+          imageConfig: {
+            task: "UPSCALE",
+            imageSize: "8K",
+            imageOutputOptions: { mimeType: "image/png" },
+          },
+        },
+      },
+      // svg-layering: text-to-SVG at 3:4 2K.
+      {
+        contents: [{ role: "user", parts: [{ text: "A layered poster" }] }],
+        generationConfig: {
+          responseModalities: ["TEXT", "IMAGE"],
+          imageConfig: {
+            task: "SVG_LAYERING",
+            aspectRatio: "3:4",
+            imageSize: "2K",
+          },
+        },
+      },
+      // mask-edit-images: BASE_IMAGE + MASK + edit prompt.
+      {
+        contents: [
+          {
+            role: "user",
+            parts: [
+              tagged("BASE_IMAGE", base),
+              tagged("MASK", image("image/png", "mask.png")),
+              { text: "Replace the masked area with a brass floor lamp." },
+            ],
+          },
+        ],
+        generationConfig: {
+          responseModalities: ["TEXT", "IMAGE"],
+          thinkingConfig: { thinkingLevel: "MEDIUM" },
+          imageConfig: { imageOutputOptions: { mimeType: "image/png" } },
+        },
+      },
+      // A single untagged image beside a MASK is picked as the edit target.
+      {
+        contents: [
+          {
+            role: "user",
+            parts: [base, tagged("MASK"), { text: "Make it brass" }],
+          },
+        ],
+      },
+    ];
+
+    const { fetch, bodies } = capturingFetch();
+    for (const req of requests) {
+      await expect(generate(NB3, req, fetch)).resolves.toEqual({
+        candidates: [],
+      });
+    }
+    expect(bodies).toEqual(requests);
+  });
+
+  const refusals: Array<
+    [
+      name: string,
+      model: string,
+      req: GoogleGenerateContentRequest,
+      message: string,
+    ]
+  > = [
+    [
+      "task on another model",
+      "gemini-nano-banana-2.1",
+      {
+        contents: [{ parts: [image()] }],
+        generationConfig: { imageConfig: { task: "UPSCALE" } },
+      },
+      "imageConfig.task is only supported by gemini-nano-banana-3 (received model gemini-nano-banana-2.1)",
+    ],
+    [
+      "background on another model",
+      "gemini-nano-banana-2.1",
+      {
+        contents: [{ parts: [{ text: "A cup" }] }],
+        generationConfig: { imageConfig: { background: "TRANSPARENT" } },
+      },
+      "imageConfig.background is only supported by gemini-nano-banana-3",
+    ],
+    [
+      "imageMetadata on another model",
+      "gemini-nano-banana-2.1",
+      {
+        contents: [
+          {
+            parts: [tagged("BASE_IMAGE", base), tagged("MASK"), { text: "x" }],
+          },
+        ],
+      },
+      "imageMetadata.referenceType is only supported by gemini-nano-banana-3",
+    ],
+    [
+      "TRANSPARENT with JPEG output",
+      NB3,
+      {
+        contents: [{ parts: [{ text: "A cup" }] }],
+        generationConfig: {
+          imageConfig: {
+            background: "TRANSPARENT",
+            imageOutputOptions: { mimeType: "image/jpeg" },
+          },
+        },
+      },
+      'imageConfig.background "TRANSPARENT" needs PNG output',
+    ],
+    [
+      "imageMetadata on a text part",
+      NB3,
+      {
+        contents: [
+          {
+            parts: [
+              { text: "x", imageMetadata: { referenceType: "MASK" } },
+              base,
+            ],
+          },
+        ],
+      },
+      "imageMetadata.referenceType is only valid on a part that carries an image",
+    ],
+    [
+      "imageMetadata on a PDF part",
+      NB3,
+      {
+        contents: [
+          {
+            parts: [tagged("MASK", image("application/pdf", "a.pdf")), base],
+          },
+        ],
+      },
+      "imageMetadata.referenceType is only valid on a part that carries an image",
+    ],
+    [
+      "mask edit with a task",
+      NB3,
+      {
+        contents: [{ parts: [tagged("BASE_IMAGE", base), tagged("MASK")] }],
+        generationConfig: { imageConfig: { task: "SVG_LAYERING" } },
+      },
+      'binary-mask editing) cannot be combined with imageConfig.task "SVG_LAYERING"',
+    ],
+    [
+      "mask edit with systemInstruction",
+      NB3,
+      {
+        contents: [{ parts: [tagged("BASE_IMAGE", base), tagged("MASK")] }],
+        systemInstruction: { parts: [{ text: "Be precise" }] },
+      },
+      "cannot be combined with systemInstruction",
+    ],
+    [
+      "mask edit at 4K",
+      NB3,
+      {
+        contents: [{ parts: [tagged("BASE_IMAGE", base), tagged("MASK")] }],
+        generationConfig: { imageConfig: { imageSize: "4K" } },
+      },
+      'does not support imageConfig.imageSize "4K"',
+    ],
+    [
+      "two MASK parts in one turn",
+      NB3,
+      {
+        contents: [
+          {
+            parts: [tagged("BASE_IMAGE", base), tagged("MASK"), tagged("MASK")],
+          },
+        ],
+      },
+      "contents[0] accepts at most one BASE_IMAGE and one MASK part per turn (received 1 BASE_IMAGE, 2 MASK)",
+    ],
+    [
+      "BASE_IMAGE without a MASK",
+      NB3,
+      {
+        contents: [
+          { parts: [{ text: "Edit" }] },
+          { parts: [tagged("BASE_IMAGE", base), { text: "x" }] },
+        ],
+      },
+      "contents[1] tags a BASE_IMAGE without a MASK part",
+    ],
+    [
+      "MASK with two untagged images",
+      NB3,
+      {
+        contents: [
+          { parts: [base, image("image/jpeg", "ref.jpg"), tagged("MASK")] },
+        ],
+      },
+      "contents[0] sends a MASK with 2 untagged images; tag the image to edit as BASE_IMAGE",
+    ],
+    [
+      "UPSCALE with no image",
+      NB3,
+      {
+        contents: [{ parts: [{ text: "" }] }],
+        generationConfig: { imageConfig: { task: "UPSCALE" } },
+      },
+      'imageConfig.task "UPSCALE" needs 1 to 14 input images (received 0)',
+    ],
+    [
+      "UPSCALE to 1K",
+      NB3,
+      {
+        contents: [{ parts: [image()] }],
+        generationConfig: { imageConfig: { task: "UPSCALE", imageSize: "1K" } },
+      },
+      'does not support imageConfig.imageSize "1K"',
+    ],
+    [
+      "UPSCALE with aspectRatio",
+      NB3,
+      {
+        contents: [{ parts: [image()] }],
+        generationConfig: {
+          imageConfig: { task: "UPSCALE", aspectRatio: "16:9" },
+        },
+      },
+      "refuses imageConfig.aspectRatio",
+    ],
+    [
+      "UPSCALE with systemInstruction",
+      NB3,
+      {
+        contents: [{ parts: [image()] }],
+        systemInstruction: { parts: [{ text: "Sharpen" }] },
+        generationConfig: { imageConfig: { task: "UPSCALE" } },
+      },
+      'imageConfig.task "UPSCALE" refuses systemInstruction',
+    ],
+    [
+      "UPSCALE with tools",
+      NB3,
+      {
+        contents: [{ parts: [image()] }],
+        tools: [{ googleSearch: {} }],
+        generationConfig: { imageConfig: { task: "UPSCALE" } },
+      },
+      'imageConfig.task "UPSCALE" refuses tools',
+    ],
+    [
+      "UPSCALE with a video input",
+      NB3,
+      {
+        contents: [{ parts: [image(), image("video/mp4", "clip.mp4")] }],
+        generationConfig: { imageConfig: { task: "UPSCALE" } },
+      },
+      'imageConfig.task "UPSCALE" accepts image inputs only (received video/mp4)',
+    ],
+    [
+      "UPSCALE with a text prompt",
+      NB3,
+      {
+        contents: [{ parts: [image(), { text: "make it sharper" }] }],
+        generationConfig: { imageConfig: { task: "UPSCALE" } },
+      },
+      'imageConfig.task "UPSCALE" refuses text prompts',
+    ],
+  ];
+
+  it.each(refusals)(
+    "refuses %s before fetch",
+    async (_name, model, req, message) => {
+      const { fetch, bodies } = capturingFetch();
+      await expect(generate(model, req, fetch)).rejects.toMatchObject({
+        name: "GoogleError",
+        status: 400,
+        message: expect.stringContaining(message),
+      });
+      expect(bodies).toEqual([]);
+    }
+  );
+
+  it("lets UPSCALE take images from a prior turn and a blank text part", async () => {
+    const { fetch, bodies } = capturingFetch();
+    await generate(
+      NB3,
+      {
+        contents: [
+          { role: "user", parts: [{ text: "A red origami crane" }] },
+          { role: "model", parts: [image()] },
+          { role: "user", parts: [{ text: "  " }] },
+        ],
+        generationConfig: { imageConfig: { task: "UPSCALE" } },
+      },
+      fetch
+    );
+    expect(bodies).toHaveLength(1);
   });
 });
 

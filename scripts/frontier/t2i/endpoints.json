@@ -102,6 +102,11 @@
       "pricingKey": "google/nano-banana-3"
     },
     {
+      "provider": "kie",
+      "dotPath": "api.v1.jobs.createTask",
+      "modelId": "nano-banana-3"
+    },
+    {
       "provider": "wavespeed",
       "dotPath": "api.v3.google.nanoBanana3.textToImage",
       "pricingKey": "google/nano-banana-3/text-to-image"

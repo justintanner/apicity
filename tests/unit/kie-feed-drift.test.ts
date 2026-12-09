@@ -1410,20 +1410,43 @@ describe("KIE feed drift", () => {
       ]);
     });
 
-    it("leaves Nano Banana 3 rows uncompared instead of reading them as nano-banana", async () => {
+    // ac-xxcb9k wraps nano-banana-3, so its four rows compare with the
+    // resolution cells. nano-banana-3-layer-decomposition is not wrapped yet
+    // (ac-7cjr7s), and its rows, which contain the key nano-banana-3, stay
+    // NOT COMPARED rather than reading as moves on it.
+    it("compares Nano Banana 3 rows with nano-banana-3 and leaves layer decomposition uncompared", async () => {
       const rows = await rowsOf(
         "tests/fixtures/kie-pricing-evidence/nano-banana-3-2026-12-09.json"
       );
       expect(rows).toHaveLength(8);
       const result = await reportFor(rows);
-      expect(result.compared).toBe(0);
+      expect(result.compared).toBe(4);
+      expect(result.same).toBe(4);
       expect(result.differ).toEqual([]);
-      expect(result.notCompared).toHaveLength(8);
+      expect(result.notCompared).toHaveLength(4);
       for (const cell of result.notCompared) {
+        expect(cell.description).toMatch(
+          /^nano-banana-3-layer-decomposition, /
+        );
         expect(cell.reason, cell.description).toContain(
-          "Nano Banana 3 (nano-banana-3 and nano-banana-3-layer-decomposition) is not wrapped"
+          "Nano Banana 3 Layer Decomposition (nano-banana-3-layer-decomposition) is not wrapped"
         );
       }
+
+      const moved = await reportFor(
+        rows.map((row) =>
+          row.modelDescription === "nano-banana-3, 8K"
+            ? { ...row, creditPrice: "20", usdPrice: "0.100" }
+            : row
+        )
+      );
+      expect(moved.differ).toEqual([
+        expect.objectContaining({
+          key: "nano-banana-3",
+          variant: "8K",
+          tableUsd: 0.09,
+        }),
+      ]);
     });
   });
 

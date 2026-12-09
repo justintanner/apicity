@@ -1912,6 +1912,22 @@ const IMAGE_FAMILY_RATES = [
   { model: "nano-banana-2-1", input: { resolution: "1K" }, usd: 0.02 },
   { model: "nano-banana-2-1", input: { resolution: "2K" }, usd: 0.03 },
   { model: "nano-banana-2-1", input: { resolution: "4K" }, usd: 0.045 },
+  // Nano Banana 3 — the same tiers plus 8K (2026-12-09 feed). Omitted
+  // resolution uses the 1K default; references and background add nothing.
+  { model: "nano-banana-3", input: {}, usd: 0.02 },
+  { model: "nano-banana-3", input: { resolution: "1K" }, usd: 0.02 },
+  { model: "nano-banana-3", input: { resolution: "2K" }, usd: 0.03 },
+  { model: "nano-banana-3", input: { resolution: "4K" }, usd: 0.045 },
+  { model: "nano-banana-3", input: { resolution: "8K" }, usd: 0.09 },
+  {
+    model: "nano-banana-3",
+    input: {
+      resolution: "2K",
+      background: "transparent",
+      image_input: ["https://example.com/a.png", "https://example.com/b.png"],
+    },
+    usd: 0.03,
+  },
   // Flat single-rate families.
   { model: "nano-banana-2-lite", input: {}, usd: 0.02 },
   { model: "google/nano-banana", input: {}, usd: 0.02 },

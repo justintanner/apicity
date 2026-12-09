@@ -4134,3 +4134,49 @@ describe("WaveSpeed Wan 3.0 Spicy image-to-video pricing", () => {
     );
   });
 });
+
+describe("wavespeed google/nano-banana-3/text-to-image", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/google-nano-banana-3-text-to-image-2026-12-09.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    discount_rate: number;
+    quotes: {
+      resolution?: string;
+      background?: string;
+      output_format?: string;
+      aspect_ratio?: string;
+      enable_web_search?: boolean;
+      enable_image_search?: boolean;
+      price: number;
+      discounted_price: number;
+    }[];
+  };
+
+  it.each(evidence.quotes)(
+    "matches the $price list quote for resolution=$resolution background=$background web=$enable_web_search image=$enable_image_search",
+    ({ price, discounted_price, ...settings }) => {
+      const result = estimate(evidence.model, { prompt: PROMPT, ...settings });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+      expect((result.usd * evidence.discount_rate) / 100).toBeCloseTo(
+        discounted_price,
+        9
+      );
+    }
+  );
+
+  it.each([
+    { resolution: "16k" },
+    { resolution: 1024 },
+    { enable_web_search: "true" },
+    { enable_image_search: 1 },
+  ])("fails closed on an unsupported request %o", (change) => {
+    const result = estimate(evidence.model, { prompt: PROMPT, ...change });
+    expect(result.warnings).toHaveLength(1);
+    expect(result.usd).toBe(0);
+  });
+});

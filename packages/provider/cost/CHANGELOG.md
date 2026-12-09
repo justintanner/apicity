@@ -69,6 +69,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed Google Nano Banana 3 text-to-image (`google/nano-banana-3/text-to-image`, slug `nb3`, display `Nano Banana 3`) per image at $0.05 (1K, default), $0.07 (2K), $0.14 (4K), and $0.40 (8K) list, plus $0.014 for each enabled web or image search (`background`, `output_format`, and `aspect_ratio` add nothing; free quotes and `llms.txt` read 2026-12-09). (ac-d6qayc)
+
 - Price fal Seedream 5.5 Layerize (`bytedance/seedream/v5.5/layerize`) at $0.012 per request for the input image plus $0.03 per returned output image (base image included) at `auto_1K`/`auto_1.5K` and $0.0405 at `auto_2K`. Under default `auto`, `costHints.inputWidth` and `costHints.inputHeight` select $0.03 up to 2,610,000 source pixels and $0.0405 above (quoting $0.0405 as an upper bound with a warning when omitted); `costHints.outputImages` supplies the returned count within `max_images` (quoting `max_images` as an upper bound with a warning when omitted). Verified against a recorded `auto_1K` call (`max_images: 2`, 2 outputs, `x-fal-billable-units` 2.4 = $0.072). (ac-gj15ft)
 
 - KIE HappyWan Video (`happywan/video`) is priced per second by resolution at

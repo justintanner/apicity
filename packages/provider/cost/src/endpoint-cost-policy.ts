@@ -537,6 +537,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
       "One edited image lists at $0.015–$0.110 in fast mode or $0.030–$0.280 in quality mode across 1K–4K",
   },
   {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
+      dotPath: "api.v3.google.nanoBanana3.textToImage",
+    },
+    tier: "expensive",
+    rationale:
+      "One generated image lists at $0.050–$0.400 across 1K–8K, plus $0.014 for each enabled search ($0.428 max)",
+  },
+  {
     match: { provider: "wavespeed" },
     tier: "prohibitive",
     rationale:

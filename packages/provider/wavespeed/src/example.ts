@@ -475,6 +475,15 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.google.nanoBanana3.textToImage": {
+    "source": "wavespeed/google-nano-banana-3-text-to-image",
+    "payload": {
+      "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+      "resolution": "1k"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST api.v3.heygen.video1p0.imageToVideo": {
     "source": "wavespeed/heygen-video-1-0-image-to-video",
     "payload": {

@@ -6,7 +6,9 @@ import {
   chunkMessage,
   collectMedia,
   formatTelegramEndpointMessageWithLivePoll,
+  sendTelegramHarnessMessages,
   type EndpointDocRow,
+  type TelegramHarnessMessage,
 } from "../harness-telegram";
 
 const endpointDocs: EndpointDocRow[] = [
@@ -1863,5 +1865,111 @@ describe("harness Telegram live poll-and-wait", () => {
     expect(mediaUrls(message)).not.toContain(
       "https://tempfile.aiquickdraw.com/generated/intermediate.jpg"
     );
+  });
+});
+
+describe("harness Telegram send retry", () => {
+  // CI run 48280407684 (merge of PR 925) failed its endpoint-telegram job on
+  // one connect timeout to api.telegram.org; undici surfaces that as a thrown
+  // `TypeError: fetch failed` with an ETIMEDOUT cause, not as a response.
+  function connectTimeout(): TypeError {
+    const cause = Object.assign(new Error("connect ETIMEDOUT"), {
+      code: "ETIMEDOUT",
+    });
+    return new TypeError("fetch failed", { cause });
+  }
+
+  function oneChunkMessage(): TelegramHarnessMessage {
+    return {
+      provider: "fal",
+      recordingName: "send-retry",
+      recordingPath: "tests/recordings/send-retry.har",
+      endpoint: "POST https://fal.run/example",
+      apicityPath: "fal.example",
+      status: "200",
+      chunks: ["<b>send-retry</b>"],
+      text: "<b>send-retry</b>",
+      media: [],
+      parse_mode: "HTML",
+    };
+  }
+
+  function transport(outcomes: Array<"throw" | number>) {
+    const calls: Array<{ url: string; body: unknown }> = [];
+    const sleeps: number[] = [];
+    const fetchImpl = (async (url: string | URL, init?: RequestInit) => {
+      calls.push({ url: String(url), body: init?.body });
+      const outcome = outcomes[calls.length - 1];
+      // An unplanned call answers, never throws: a throw here would feed a
+      // runaway retry loop that never yields to the test timeout.
+      if (outcome === undefined) {
+        return new Response("unexpected extra fetch", { status: 500 });
+      }
+      if (outcome === "throw") throw connectTimeout();
+      return new Response(JSON.stringify({ ok: outcome === 200 }), {
+        status: outcome,
+        headers: { "content-type": "application/json" },
+      });
+    }) as unknown as typeof fetch;
+    const sleepImpl = async (ms: number) => {
+      sleeps.push(ms);
+    };
+    return { calls, sleeps, fetchImpl, sleepImpl };
+  }
+
+  it("retries a send whose fetch threw once, after a short wait", async () => {
+    const t = transport(["throw", 200]);
+
+    await sendTelegramHarnessMessages(
+      "bot-token",
+      "chat-1",
+      [oneChunkMessage()],
+      { fetchImpl: t.fetchImpl, sleepImpl: t.sleepImpl }
+    );
+
+    expect(t.calls).toHaveLength(2);
+    expect(t.calls[1]).toEqual(t.calls[0]);
+    expect(t.calls[0].url).toBe(
+      "https://api.telegram.org/botbot-token/sendMessage"
+    );
+    expect(JSON.parse(String(t.calls[0].body))).toEqual({
+      chat_id: "chat-1",
+      text: "<b>send-retry</b>",
+      parse_mode: "HTML",
+    });
+    // The wait went through the injected clock: no real sleep in the suite.
+    expect(t.sleeps).toEqual([5_000]);
+  });
+
+  it("fails the run when the one retry throws too", async () => {
+    const t = transport(["throw", "throw"]);
+
+    const sent = sendTelegramHarnessMessages(
+      "bot-token",
+      "chat-1",
+      [oneChunkMessage()],
+      { fetchImpl: t.fetchImpl, sleepImpl: t.sleepImpl }
+    );
+
+    await expect(sent).rejects.toThrow("fetch failed");
+    expect(t.calls).toHaveLength(2);
+    expect(t.sleeps).toEqual([5_000]);
+  });
+
+  it("does not retry a Telegram error response", async () => {
+    const t = transport([400]);
+
+    const sent = sendTelegramHarnessMessages(
+      "bot-token",
+      "chat-1",
+      [oneChunkMessage()],
+      { fetchImpl: t.fetchImpl, sleepImpl: t.sleepImpl }
+    );
+
+    await expect(sent).rejects.toThrow(
+      "Telegram send failed for send-retry: 400"
+    );
+    expect(t.calls).toHaveLength(1);
+    expect(t.sleeps).toEqual([]);
   });
 });

@@ -6,9 +6,17 @@ on:
   pull_request:
     branches: "**"
 
+# Off main, a new push to a ref cancels that ref's stale run. On main, every
+# commit gets its own group and nothing is cancelled: the delivery gate needs a
+# completed, successful push run on each merged commit. With one group per ref
+# and cancel-in-progress, PR 930's main run 48282950056 cancelled the rerun of
+# PR 925's run 48280407684 on 2026-12-09. A shared group without
+# cancel-in-progress would still leave runs pending behind each other, and a
+# second pending run cancels the first. tests/unit/ci-workflow-concurrency.test.ts
+# pins this block.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ case(github.ref == 'refs/heads/main', github.sha, github.ref) }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   test:

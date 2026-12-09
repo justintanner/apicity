@@ -62,6 +62,9 @@ const CHECKED = [
   // Card read 2026-12-09; the recorded 1K minimal-thinking edit of cat1.jpg
   // billed 0.044024801 units.
   "google/nano-banana-3/edit",
+  // Card read 2026-12-09; the recorded 1K minimal-thinking cutout of one
+  // object from cat1.jpg billed 0.044190656 units.
+  "google/nano-banana-3/segment",
   // Card read 2026-12-09; the recorded 2K upsample of cat1.jpg billed
   // 0.059293920 units (1680 output image tokens, no input charge).
   "google/nano-banana-3/upsample",

@@ -66,6 +66,20 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "fal",
     {
       kind: "metered",
+      unit: "units",
+      reason:
+        "Token-billed at $1.764/1M input text+image, $8.823/1M text+thinking output, and $35.294/1M image output ($1 per billable unit)",
+      source: {
+        url: "https://fal.ai/models/google/nano-banana-3/segment",
+        asOf: "2026-12-09",
+      },
+    },
+    ["POST nanoBanana3.segment"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
       unit: "images",
       source: {
         url: "https://fal.ai/models/bytedance/seedream/v5.5/layerize",

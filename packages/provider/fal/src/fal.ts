@@ -149,6 +149,8 @@ import {
   FalNanoBanana3SegmentResponse,
   FalNanoBanana3LayerDecompositionRequest,
   FalNanoBanana3LayerDecompositionResponse,
+  FalNanoBanana3SvgLayeringRequest,
+  FalNanoBanana3SvgLayeringResponse,
   FalNanoBanana2p1EditRequest,
   FalNanoBanana2p1EditResponse,
   FalNanoBanana2p1TextToImageRequest,
@@ -691,6 +693,7 @@ import {
   FalNanoBanana3UpsampleRequestSchema,
   FalNanoBanana3SegmentRequestSchema,
   FalNanoBanana3LayerDecompositionRequestSchema,
+  FalNanoBanana3SvgLayeringRequestSchema,
   FalNanoBanana2p1EditRequestSchema,
   FalNanoBanana2p1TextToImageRequestSchema,
   FalMurekaApiGeneratePodcastRequestSchema,
@@ -4269,6 +4272,19 @@ export function createFal(opts: FalOptions): FalProvider {
   );
 
   // sig-ok: stylistic dotPath divergence from URL
+  // POST https://fal.run/google/nano-banana-3/svg-layering
+  // Docs: https://fal.ai/models/google/nano-banana-3/svg-layering/api
+  const nanoBanana3SvgLayering = jsonBody<
+    FalNanoBanana3SvgLayeringRequest,
+    FalNanoBanana3SvgLayeringResponse
+  >(
+    "POST",
+    "/google/nano-banana-3/svg-layering",
+    FalNanoBanana3SvgLayeringRequestSchema,
+    { base: runBaseURL }
+  );
+
+  // sig-ok: stylistic dotPath divergence from URL
   // POST https://fal.run/google/nano-banana-2.1
   // Docs: https://fal.ai/models/google/nano-banana-2.1/api
   const nanoBanana2p1TextToImage = jsonBody<
@@ -5314,6 +5330,10 @@ export function createFal(opts: FalOptions): FalProvider {
       // POST https://fal.run/google/nano-banana-3/layer-decomposition
       // Docs: https://fal.ai/models/google/nano-banana-3/layer-decomposition/api
       layerDecomposition: nanoBanana3LayerDecomposition,
+      // sig-ok: stylistic dotPath divergence from URL
+      // POST https://fal.run/google/nano-banana-3/svg-layering
+      // Docs: https://fal.ai/models/google/nano-banana-3/svg-layering/api
+      svgLayering: nanoBanana3SvgLayering,
     },
     nanoBanana2p1: {
       // sig-ok: stylistic dotPath divergence from URL

@@ -2871,6 +2871,16 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST nanoBanana3.svgLayering": {
+    "source": "fal/google-nano-banana-3-svg-layering",
+    "payload": {
+      "prompt": "A flat icon of a yellow sun above a blue wave",
+      "resolution": "1K",
+      "thinking_level": "minimal"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST nanoBanana3.textToImage": {
     "source": "fal/google-nano-banana-3",
     "payload": {

@@ -1709,6 +1709,7 @@ describe("fal edit/image pricing estimates", () => {
       "google/nano-banana-3/edit",
       "google/nano-banana-3/layer-decomposition",
       "google/nano-banana-3/segment",
+      "google/nano-banana-3/svg-layering",
       "google/nano-banana-3/upsample",
       "google/nano-banana-lite/edit",
       "lightricks/ltx-2.5/image-to-video/fast",

@@ -114,7 +114,7 @@ console.log(result.video.file_size);
 
 ## API Reference
 
-322 endpoints across 56 groups. Each method mirrors an upstream URL path.
+323 endpoints across 56 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -4479,6 +4479,23 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await fal.run.nanoBanana3.segment({ /* ... */ });
+```
+
+Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>fal.nanoBanana3.svgLayering</code></b></summary>
+
+<code>POST https://fal.run/google/nano-banana-3/svg-layering</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://fal.ai/models/google/nano-banana-3/svg-layering/api)
+
+```typescript
+const res = await fal.run.nanoBanana3.svgLayering({ /* ... */ });
 ```
 
 Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)

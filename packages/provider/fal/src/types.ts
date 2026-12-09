@@ -254,6 +254,9 @@ export type {
   FalNanoBanana3LayerDecompositionRequest,
   FalNanoBanana3LayerDecompositionRequestInput,
   FalNanoBanana3LayerDecompositionParsedRequest,
+  FalNanoBanana3SvgLayeringRequest,
+  FalNanoBanana3SvgLayeringRequestInput,
+  FalNanoBanana3SvgLayeringParsedRequest,
   FalNanoBanana2p1EditRequest,
   FalNanoBanana2p1TextToImageRequest,
   FalNanoBanana2p1EditRequestInput,
@@ -1089,6 +1092,7 @@ import type {
   FalNanoBanana3UpsampleRequest,
   FalNanoBanana3SegmentRequest,
   FalNanoBanana3LayerDecompositionRequest,
+  FalNanoBanana3SvgLayeringRequest,
   FalNanoBanana2p1EditRequest,
   FalNanoBanana2p1TextToImageRequest,
   FalMurekaApiGeneratePodcastRequest,
@@ -7035,12 +7039,41 @@ type FalNanoBanana3LayerDecompositionFn = ((
   schema: ApicitySchema<FalNanoBanana3LayerDecompositionRequest>;
 };
 
+export interface FalNanoBanana3SvgLayeringResponse {
+  /** Self-contained, editable layered SVG (`image/svg+xml`). */
+  svg: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+  };
+  /** Flattened raster PNG preview returned alongside the layered SVG. */
+  preview_image?: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+    width?: number | null;
+    height?: number | null;
+  } | null;
+  /** Optional text description returned by the model (default ""). */
+  description?: string;
+}
+
+type FalNanoBanana3SvgLayeringFn = ((
+  params: FalNanoBanana3SvgLayeringRequest,
+  signal?: AbortSignal
+) => Promise<FalNanoBanana3SvgLayeringResponse>) & {
+  schema: ApicitySchema<FalNanoBanana3SvgLayeringRequest>;
+};
+
 export interface FalRunNanoBanana3Namespace {
   textToImage: FalNanoBanana3TextToImageFn;
   edit: FalNanoBanana3EditFn;
   upsample: FalNanoBanana3UpsampleFn;
   segment: FalNanoBanana3SegmentFn;
   layerDecomposition: FalNanoBanana3LayerDecompositionFn;
+  svgLayering: FalNanoBanana3SvgLayeringFn;
 }
 export interface FalRunNamespace {
   nanoBanana3: FalRunNanoBanana3Namespace;

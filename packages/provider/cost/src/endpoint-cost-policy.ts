@@ -495,6 +495,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     match: {
       provider: "fal",
       method: "POST",
+      dotPath: "nanoBanana3.svgLayering",
+    },
+    tier: "prohibitive",
+    rationale:
+      "Token-billed at $8.823/1M text+thinking output (the SVG markup) and $35.294/1M image output plus $1.764/1M input text+image tokens (up to 14 reference images); a 1K minimal-thinking call billed $0.0156, and high thinking or 4K/8K output is unrecorded",
+  },
+  {
+    match: {
+      provider: "fal",
+      method: "POST",
       dotPath: "kling.v4.imageToImage",
     },
     tier: "prohibitive",

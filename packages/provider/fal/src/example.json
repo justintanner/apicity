@@ -2842,6 +2842,17 @@
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST nanoBanana3.upsample": {
+    "source": "fal/google-nano-banana-3-upsample",
+    "payload": {
+      "image_urls": [
+        "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+      ],
+      "resolution": "2K"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST nanoBananaPro.edit": {
     "source": "fal/nano-banana-pro-edit",
     "payload": {

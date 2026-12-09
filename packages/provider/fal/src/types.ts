@@ -245,6 +245,9 @@ export type {
   FalNanoBanana3EditRequest,
   FalNanoBanana3EditRequestInput,
   FalNanoBanana3EditParsedRequest,
+  FalNanoBanana3UpsampleRequest,
+  FalNanoBanana3UpsampleRequestInput,
+  FalNanoBanana3UpsampleParsedRequest,
   FalNanoBanana2p1EditRequest,
   FalNanoBanana2p1TextToImageRequest,
   FalNanoBanana2p1EditRequestInput,
@@ -1077,6 +1080,7 @@ import type {
   FalViduQ4ImageToVideoRequest,
   FalNanoBanana3TextToImageRequest,
   FalNanoBanana3EditRequest,
+  FalNanoBanana3UpsampleRequest,
   FalNanoBanana2p1EditRequest,
   FalNanoBanana2p1TextToImageRequest,
   FalMurekaApiGeneratePodcastRequest,
@@ -6959,9 +6963,29 @@ type FalNanoBanana3EditFn = ((
   schema: ApicitySchema<FalNanoBanana3EditRequest>;
 };
 
+export interface FalNanoBanana3UpsampleResponse {
+  /** The upscaled images, one per input image in input order. */
+  images: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+    width?: number | null;
+    height?: number | null;
+  }[];
+}
+
+type FalNanoBanana3UpsampleFn = ((
+  params: FalNanoBanana3UpsampleRequest,
+  signal?: AbortSignal
+) => Promise<FalNanoBanana3UpsampleResponse>) & {
+  schema: ApicitySchema<FalNanoBanana3UpsampleRequest>;
+};
+
 export interface FalRunNanoBanana3Namespace {
   textToImage: FalNanoBanana3TextToImageFn;
   edit: FalNanoBanana3EditFn;
+  upsample: FalNanoBanana3UpsampleFn;
 }
 export interface FalRunNamespace {
   nanoBanana3: FalRunNanoBanana3Namespace;

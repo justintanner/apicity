@@ -54,6 +54,7 @@ describe("Nano Banana 3 text-to-image contract", () => {
     expect(Object.keys(provider.run.nanoBanana3)).toEqual([
       "textToImage",
       "edit",
+      "upsample",
     ]);
     expect(leaf.schema).toBe(schema);
     expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);

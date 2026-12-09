@@ -1531,8 +1531,11 @@ Veo extend on 2026-11-18: 3 credits per added second at 720p and 1 at 360p, for
 3 to 10 seconds (default 8). Without `resolution` the extension keeps the
 source's, so pass `costHints.inputResolution` (`360p` or `720p`); with neither
 the estimate quotes 720p, the upper bound, and warns. A Veo model fails closed.
-Video upscale
-prices 720p/1080p at zero credits and 4K at 50 credits on Ultra plans. GIF and
+Video upscale prices 720p and 1080p at zero credits for a video of up to 10 s
+then 1 credit per second above 10, and 4K at 50 credits on Ultra plans up to
+10 s then 5 credits per second above 10 (up to 15 s; above 15 s fails closed).
+Pass the source length as `costHints.inputDurationSeconds`; without a valid hint
+the estimate quotes the 15 s upper bound and warns. GIF and
 concatenate remain unavailable: neither Google nor useapi prices them, and no
 receipt exists (read 2026-11-05, `ac-3y6egd`).
 KIE retired Gemini 2.5 Pro and 3.5 Flash (read 2026-11-05). Those three

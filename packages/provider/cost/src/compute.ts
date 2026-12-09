@@ -1593,7 +1593,7 @@ function computeEstimateBase(req: EstimateRequest): CostEstimate {
         result.warnings.length === 0
       )
         result.zeroReason =
-          "720p and 1080p upscaling consume no Google Flow credits";
+          "720p and 1080p upscaling are free for a video of up to 10 seconds";
       return result;
     }
     case "wavespeed":

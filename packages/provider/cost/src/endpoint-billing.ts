@@ -3483,10 +3483,11 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     {
       kind: "metered",
       unit: "credits",
-      reason: "720p and 1080p are free; 4K costs 50 credits on Ultra plans",
+      reason:
+        "720p and 1080p are free up to 10 s, then 1 credit a second; 4K is 50 credits on Ultra plans, then 5 a second; 15 s at most",
       source: {
         url: "https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos-upscale",
-        asOf: "2026-11-04",
+        asOf: "2026-12-09",
       },
     },
     ["POST v1.videos.upscale"]

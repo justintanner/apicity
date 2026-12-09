@@ -11,6 +11,7 @@ import {
   GoogleFlowImagesRequestSchema,
   GoogleFlowVideosExtendRequestSchema,
   GoogleFlowVideosRequestSchema,
+  GoogleFlowVideosUpscaleRequestSchema,
   GoogleFlowVoicesCreateRequestSchema,
   GoogleFlowVoicesListRequestSchema,
 } from "../../packages/provider/googleflow/src/zod";
@@ -748,6 +749,98 @@ describe("googleflow email requirement split", () => {
         email: EMAIL,
       });
       expect(result.success).toBe(true);
+    });
+  });
+
+  // ac-igkhq3 AC-1: POST /videos/upscale supports 720p, 1080p (default), and 4K.
+  describe("GoogleFlowVideosUpscaleRequestSchema resolution (ac-igkhq3)", () => {
+    const upscaleBase = { mediaGenerationId: "media-1" };
+
+    it.each([undefined, "720p", "1080p", "4K"])(
+      "accepts resolution %j",
+      (resolution) => {
+        const payload =
+          resolution === undefined
+            ? upscaleBase
+            : { ...upscaleBase, resolution };
+        const result = GoogleFlowVideosUpscaleRequestSchema.safeParse(payload);
+        expect(result.success).toBe(true);
+      }
+    );
+
+    it.each(["2K", "480p", 1080])(
+      "rejects resolution %j at path ['resolution']",
+      (resolution) => {
+        const result = GoogleFlowVideosUpscaleRequestSchema.safeParse({
+          ...upscaleBase,
+          resolution,
+        });
+        expect(result.success).toBe(false);
+        expect(result.error?.issues[0]?.path).toEqual(["resolution"]);
+      }
+    );
+
+    it("lists 720p in the JSON Schema built by zodToJsonSchema", () => {
+      const schema = zodToJsonSchema(
+        GoogleFlowVideosUpscaleRequestSchema
+      ) as JsonSchema & { properties: Record<string, JsonSchema> };
+      expect(schema.properties.resolution?.enum).toEqual([
+        "720p",
+        "1080p",
+        "4K",
+      ]);
+    });
+  });
+
+  // ac-igkhq3 AC-2: returnSilentVideos is accepted on every v1.videos model
+  // branch (declared once in videosTailFields).
+  describe("GoogleFlowVideosRequestSchema returnSilentVideos (ac-igkhq3)", () => {
+    const cases: Array<[string, Record<string, unknown>]> = [
+      ["model omitted", {}],
+      ["veo-3.1-fast", { model: "veo-3.1-fast" }],
+      ["veo-3.1-quality", { model: "veo-3.1-quality" }],
+      ["veo-3.1-lite", { model: "veo-3.1-lite" }],
+      ["veo-3.1-lite-low-priority", { model: "veo-3.1-lite-low-priority" }],
+      ["omni-flash", { model: "omni-flash" }],
+      ["omni-flash-1.2", { model: "omni-flash-1.2" }],
+      ["alias veo-3.2-quality", { model: "veo-3.2-quality" }],
+    ];
+
+    it.each(cases)(
+      "accepts boolean returnSilentVideos and rejects 'yes' for %s",
+      (_label, modelField) => {
+        expect(
+          GoogleFlowVideosRequestSchema.safeParse({
+            ...videosBase,
+            ...modelField,
+            returnSilentVideos: true,
+          }).success
+        ).toBe(true);
+        expect(
+          GoogleFlowVideosRequestSchema.safeParse({
+            ...videosBase,
+            ...modelField,
+            returnSilentVideos: false,
+          }).success
+        ).toBe(true);
+        expect(
+          GoogleFlowVideosRequestSchema.safeParse({
+            ...videosBase,
+            ...modelField,
+            returnSilentVideos: "yes",
+          }).success
+        ).toBe(false);
+      }
+    );
+
+    it("exposes returnSilentVideos on every branch in zodToJsonSchema", () => {
+      const schema = zodToJsonSchema(GoogleFlowVideosRequestSchema) as {
+        anyOf?: Array<{ properties?: Record<string, JsonSchema> }>;
+      };
+      expect(schema.anyOf).toHaveLength(7);
+      for (const branch of schema.anyOf ?? []) {
+        expect(branch.properties?.returnSilentVideos?.type).toBe("boolean");
+      }
     });
   });
 });

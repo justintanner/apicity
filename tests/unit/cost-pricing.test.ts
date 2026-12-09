@@ -1097,7 +1097,7 @@ describe("PRICING data", () => {
           : model === "videos/extend"
             ? "2026-12-08"
             : model === "videos/upscale"
-              ? "2026-11-04"
+              ? "2026-12-09"
               : readOn20261017.has(model)
                 ? "2026-10-17"
                 : "2026-07-20"

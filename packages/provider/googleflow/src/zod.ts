@@ -365,9 +365,12 @@ const videosCountSeedFields = {
   seed: z.number().int().optional(),
 };
 
-// Trailing fields (async + reply callbacks + captcha), declared last in the
-// original object order.
+// Trailing fields (returnSilentVideos + async + reply callbacks + captcha),
+// declared last in the original object order. `returnSilentVideos` sits first
+// so the omni-flash-1.2 branch keeps its key order and every recorded request
+// body re-serializes byte for byte.
 const videosTailFields = {
+  returnSilentVideos: z.boolean().optional(),
   async: z.boolean().optional(),
   replyUrl: z.string().url().optional(),
   replyRef: z.string().optional(),
@@ -830,7 +833,6 @@ const omniFlash12VideosSchema = z
     // [videos §Video-to-Video]
     startFrameIndex_1: z.number().int().min(0).max(359).optional(),
     endFrameIndex_1: z.number().int().min(1).max(360).optional(),
-    returnSilentVideos: z.boolean().optional(),
     ...videosTailFields,
   })
   .passthrough()
@@ -907,7 +909,7 @@ export const GoogleFlowVideosRequestSchema = z.union([
 export const GoogleFlowVideosUpscaleRequestSchema = z
   .object({
     mediaGenerationId: z.string().min(1),
-    resolution: z.enum(["1080p", "4K"]).optional(),
+    resolution: z.enum(["720p", "1080p", "4K"]).optional(),
     async: z.boolean().optional(),
     replyUrl: z.string().url().optional(),
     replyRef: z.string().optional(),

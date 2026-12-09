@@ -98,6 +98,34 @@ export const GoogleImageOutputOptionsSchema = z
   })
   .passthrough();
 
+// Nano Banana 3 only. Spellings from Vertex's transparent-images,
+// upscale-images, svg-layering and mask-edit-images pages (REST bodies for
+// locations/global generateContent); the Gemini API discovery document adds
+// a *_UNSPECIFIED member that the Vertex pages do not show.
+export const GoogleImageBackgroundSchema = z
+  .enum(["AUTO", "TRANSPARENT", "OPAQUE"])
+  .describe(
+    'Background transparency for generated images (gemini-nano-banana-3 only). "AUTO" (default) returns a 4-channel RGBA PNG when the output includes transparency, "TRANSPARENT" always returns an RGBA PNG and is refused with imageOutputOptions.mimeType "image/jpeg", and "OPAQUE" returns an RGB image. Leave it unset or "AUTO" for prompt-driven layer decomposition.'
+  );
+
+export const GoogleImageTaskSchema = z
+  .enum(["UPSCALE", "SVG_LAYERING"])
+  .describe(
+    'Optional image task (gemini-nano-banana-3 only); omit it to let the model decide from the prompt. "UPSCALE" upsamples 1 to 14 input images to imageSize "2K" (default), "4K" or "8K" and returns one image per input in order; it takes no text prompt, aspectRatio, systemInstruction, tools or imageMetadata. "SVG_LAYERING" returns a self-contained layered SVG part (image/svg+xml, live text and base64 raster plates) followed by a flattened PNG preview part; it defaults to 2K and supports single-turn requests only.'
+  );
+
+export const GoogleImageReferenceTypeSchema = z
+  .enum(["BASE_IMAGE", "MASK"])
+  .describe(
+    'Binary-mask editing role of an input image (gemini-nano-banana-3 only). "BASE_IMAGE" is the opaque image to edit and "MASK" a same-size lossless binary PNG whose white pixels mark the area to edit. At most one of each per turn; BASE_IMAGE needs a MASK; outputs match the BASE_IMAGE size, so imageSize "4K" and "8K" are refused.'
+  );
+
+export const GoogleImageMetadataSchema = z
+  .object({
+    referenceType: GoogleImageReferenceTypeSchema.optional(),
+  })
+  .passthrough();
+
 export const GoogleImageConfigSchema = z
   .object({
     aspectRatio: GoogleImageAspectRatioSchema.optional(),
@@ -105,6 +133,8 @@ export const GoogleImageConfigSchema = z
     personGeneration: GooglePersonGenerationSchema.optional(),
     prominentPeople: GoogleProminentPeopleSchema.optional(),
     imageOutputOptions: GoogleImageOutputOptionsSchema.optional(),
+    background: GoogleImageBackgroundSchema.optional(),
+    task: GoogleImageTaskSchema.optional(),
   })
   .passthrough();
 
@@ -133,6 +163,8 @@ export const GooglePartSchema = z
     functionResponse: GoogleFunctionResponseSchema.optional(),
     thought: z.boolean().optional(),
     thoughtSignature: z.string().optional(),
+    // Only valid on a part that carries an image (inlineData or fileData).
+    imageMetadata: GoogleImageMetadataSchema.optional(),
   })
   .passthrough();
 
@@ -886,6 +918,12 @@ export type GoogleProminentPeople = z.infer<typeof GoogleProminentPeopleSchema>;
 export type GoogleImageOutputOptions = z.infer<
   typeof GoogleImageOutputOptionsSchema
 >;
+export type GoogleImageBackground = z.infer<typeof GoogleImageBackgroundSchema>;
+export type GoogleImageTask = z.infer<typeof GoogleImageTaskSchema>;
+export type GoogleImageReferenceType = z.infer<
+  typeof GoogleImageReferenceTypeSchema
+>;
+export type GoogleImageMetadata = z.infer<typeof GoogleImageMetadataSchema>;
 export type GoogleImageConfig = z.infer<typeof GoogleImageConfigSchema>;
 export type GoogleThinkingLevel = z.infer<typeof GoogleThinkingLevelSchema>;
 export type GoogleThinkingConfig = z.infer<typeof GoogleThinkingConfigSchema>;

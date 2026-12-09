@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `@apicity/google` Nano Banana 3 request fields on `v1.projects.locations.global.publishers.google.models.generateContent`: `generationConfig.imageConfig.background` (`"AUTO"`, `"TRANSPARENT"`, `"OPAQUE"`) for RGBA PNG output, `imageConfig.task` (`"UPSCALE"` upsamples 1 to 14 images to 2K, 4K or 8K; `"SVG_LAYERING"` returns an editable `image/svg+xml` part and then a flattened PNG preview) and `parts[].imageMetadata.referenceType` (`"BASE_IMAGE"`, `"MASK"`) for binary-mask edits. The route refuses them for every other model, and refuses before fetch the combinations that Google's Vertex pages document as HTTP 400. Pricing is unchanged: each layer or upscaled image bills as a separate image at its rendered tier (ac-8m24kv).
 - `@apicity/google` `v1.projects.locations.global.publishers.google.models.generateContent` supports Gemini Nano Banana 3 (`gemini-nano-banana-3`, GA 2026-12-08, global endpoint only). `imageConfig.imageSize` accepts `"8K"`, which the route refuses before fetch for any other model, and the 14-input-image limit now covers Nano Banana 3 too. `@apicity/cost` prices it at Google's Standard rates, the same as Nano Banana 2.1: $1.50/1M input tokens ($0.15 cached), $7.50/1M text and thinking output, and $30/1M image output tokens, so a 1K image (1,120 tokens) is about $0.034 and an 8K image (11,340 tokens) about $0.34 (ac-lxt0db).
 
 ### Fixed

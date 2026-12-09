@@ -138,6 +138,176 @@ function isImagePart(part: {
   return Boolean(part.fileData?.mimeType?.toLowerCase().startsWith("image/"));
 }
 
+type GoogleRequestPart =
+  GoogleGenerateContentRequest["contents"][number]["parts"][number];
+
+function partMimeType(part: GoogleRequestPart): string | undefined {
+  return (part.inlineData?.mimeType ?? part.fileData?.mimeType)?.toLowerCase();
+}
+
+// A media part whose MIME type is unset (fileData may omit it) can still be
+// an image, so the guards below do not refuse it.
+function isPossibleImagePart(part: GoogleRequestPart): boolean {
+  if (!part.inlineData && !part.fileData) return false;
+  const mimeType = partMimeType(part);
+  return mimeType === undefined || mimeType.startsWith("image/");
+}
+
+function invalidImageRequest(message: string): GoogleError {
+  return new GoogleError(message, 400);
+}
+
+// Transparent backgrounds, direct upsampling, layered SVG and binary-mask
+// editing are documented for gemini-nano-banana-3 only, and each Vertex
+// page lists the requests it answers with HTTP 400 INVALID_ARGUMENT:
+// https://docs.cloud.google.com/gemini/platform/models/capabilities/transparent-images
+// https://docs.cloud.google.com/gemini/platform/models/capabilities/upscale-images
+// https://docs.cloud.google.com/gemini/platform/models/capabilities/svg-layering
+// https://docs.cloud.google.com/gemini/platform/models/capabilities/mask-edit-images
+function assertNanoBanana3ImageFeatures(
+  model: string,
+  req: GoogleGenerateContentRequest
+): void {
+  const imageConfig = req.generationConfig?.imageConfig;
+  const task = imageConfig?.task;
+  const background = imageConfig?.background;
+  const taggedParts = req.contents.flatMap((content) =>
+    content.parts.filter(
+      (part) => part.imageMetadata?.referenceType !== undefined
+    )
+  );
+
+  if (model !== GOOGLE_NANO_BANANA_3_MODEL_ID) {
+    const field =
+      task !== undefined
+        ? "imageConfig.task"
+        : background !== undefined
+          ? "imageConfig.background"
+          : taggedParts.length > 0
+            ? "imageMetadata.referenceType"
+            : undefined;
+    if (field) {
+      throw invalidImageRequest(
+        `${field} is only supported by ${GOOGLE_NANO_BANANA_3_MODEL_ID} (received model ${model})`
+      );
+    }
+    return;
+  }
+
+  if (
+    background === "TRANSPARENT" &&
+    imageConfig?.imageOutputOptions?.mimeType?.toLowerCase() === "image/jpeg"
+  ) {
+    throw invalidImageRequest(
+      'imageConfig.background "TRANSPARENT" needs PNG output; imageOutputOptions.mimeType "image/jpeg" is refused (use "image/png" or leave it unset)'
+    );
+  }
+
+  for (const part of taggedParts) {
+    if (!isPossibleImagePart(part)) {
+      throw invalidImageRequest(
+        "imageMetadata.referenceType is only valid on a part that carries an image (inlineData or fileData)"
+      );
+    }
+  }
+
+  if (taggedParts.length > 0) {
+    if (task !== undefined) {
+      throw invalidImageRequest(
+        `imageMetadata.referenceType (binary-mask editing) cannot be combined with imageConfig.task "${task}"`
+      );
+    }
+    if (req.systemInstruction) {
+      throw invalidImageRequest(
+        "imageMetadata.referenceType (binary-mask editing) cannot be combined with systemInstruction"
+      );
+    }
+    const size = imageConfig?.imageSize;
+    if (size === "4K" || size === "8K") {
+      throw invalidImageRequest(
+        `imageMetadata.referenceType (binary-mask editing) does not support imageConfig.imageSize "${size}"; outputs match the BASE_IMAGE dimensions (up to 2K)`
+      );
+    }
+    req.contents.forEach((content, turn) => {
+      let baseImages = 0;
+      let masks = 0;
+      let untaggedImages = 0;
+      for (const part of content.parts) {
+        const referenceType = part.imageMetadata?.referenceType;
+        if (referenceType === "BASE_IMAGE") baseImages++;
+        else if (referenceType === "MASK") masks++;
+        else if (isImagePart(part)) untaggedImages++;
+      }
+      if (baseImages > 1 || masks > 1) {
+        throw invalidImageRequest(
+          `contents[${turn}] accepts at most one BASE_IMAGE and one MASK part per turn (received ${baseImages} BASE_IMAGE, ${masks} MASK)`
+        );
+      }
+      if (baseImages === 1 && masks === 0) {
+        throw invalidImageRequest(
+          `contents[${turn}] tags a BASE_IMAGE without a MASK part`
+        );
+      }
+      if (masks === 1 && baseImages === 0 && untaggedImages > 1) {
+        throw invalidImageRequest(
+          `contents[${turn}] sends a MASK with ${untaggedImages} untagged images; tag the image to edit as BASE_IMAGE`
+        );
+      }
+    });
+  }
+
+  if (task === "UPSCALE") {
+    const inputImages = req.contents.reduce(
+      (count, content) =>
+        count + content.parts.filter(isPossibleImagePart).length,
+      0
+    );
+    if (inputImages === 0) {
+      throw invalidImageRequest(
+        `imageConfig.task "UPSCALE" needs 1 to ${GOOGLE_NANO_BANANA_MAX_IMAGES} input images (received 0)`
+      );
+    }
+    if (imageConfig?.imageSize === "1K") {
+      throw invalidImageRequest(
+        'imageConfig.task "UPSCALE" does not support imageConfig.imageSize "1K" (use "2K", the default, "4K" or "8K")'
+      );
+    }
+    if (imageConfig?.aspectRatio !== undefined) {
+      throw invalidImageRequest(
+        'imageConfig.task "UPSCALE" keeps the input aspect ratio and refuses imageConfig.aspectRatio'
+      );
+    }
+    if (req.systemInstruction) {
+      throw invalidImageRequest(
+        'imageConfig.task "UPSCALE" refuses systemInstruction'
+      );
+    }
+    if (req.tools && req.tools.length > 0) {
+      throw invalidImageRequest('imageConfig.task "UPSCALE" refuses tools');
+    }
+    for (const content of req.contents) {
+      for (const part of content.parts) {
+        const mimeType = partMimeType(part);
+        if (mimeType !== undefined && !mimeType.startsWith("image/")) {
+          throw invalidImageRequest(
+            `imageConfig.task "UPSCALE" accepts image inputs only (received ${mimeType})`
+          );
+        }
+      }
+    }
+    const upsamplingTurn = req.contents[req.contents.length - 1];
+    if (
+      upsamplingTurn?.parts.some(
+        (part) => typeof part.text === "string" && part.text.trim() !== ""
+      )
+    ) {
+      throw invalidImageRequest(
+        'imageConfig.task "UPSCALE" refuses text prompts; send only the images in the upsampling turn'
+      );
+    }
+  }
+}
+
 function assertValidProjectGenerateContentRequest(
   project: string,
   model: string,
@@ -172,6 +342,7 @@ function assertValidProjectGenerateContentRequest(
       400
     );
   }
+  assertNanoBanana3ImageFeatures(model, req);
 }
 
 export function createGoogle(opts: GoogleOptions): GoogleProvider {

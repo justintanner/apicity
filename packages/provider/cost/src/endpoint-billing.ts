@@ -3393,10 +3393,10 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "credits",
       reason:
-        "Uses the same Veo models and credit table as a generation; model defaults to veo-3.1-fast",
+        "Omni 1.2 Flash, the only extend model since 2026-11-18: 3 credits per added second at 720p and 1 at 360p, times the plan's credit value",
       source: {
         url: "https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos-extend",
-        asOf: "2026-11-04",
+        asOf: "2026-12-08",
       },
     },
     ["POST v1.videos.extend"]

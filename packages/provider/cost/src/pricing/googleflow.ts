@@ -35,13 +35,15 @@ import { asNumber, asString } from "./helpers";
 // Four Google AI plan tiers set the credit -> USD value. The overview's tier
 // table (https://useapi.net/docs/api-google-flow-v1) and Google's own credits
 // page (https://support.google.com/flow/answer/16526234), both read
-// 2026-10-17, give the price and the monthly allowance:
-//   plus      Google AI Plus,       $7.99/mo   for    200 credits => $0.04  / credit
+// 2026-10-17, give the price and the monthly allowance. Plus was re-read on
+// 2026-12-08: Google cut it from $7.99 to $4.99 a month (the overview, dated
+// 2026-12-06), still for 200 credits, so its value fell from $0.04:
+//   plus      Google AI Plus,       $4.99/mo   for    200 credits => $0.025 / credit
 //   pro       Google AI Pro,        $19.99/mo  for  1,000 credits => $0.02  / credit
 //   ultra-99  Google AI Ultra $99,  $99.99/mo  for 10,000 credits => $0.01  / credit
 //   ultra     Google AI Ultra $199, $199.99/mo for 25,000 credits => $0.008 / credit
 // Each value is the quotient rounded up to the overview's "~cost / credit"
-// figure (0.03995, 0.01999, 0.009999 and 0.0079996 exactly), so the rounding
+// figure (0.02495, 0.01999, 0.009999 and 0.0079996 exactly), so the rounding
 // only ever over-estimates. Google prices Pro at $9.99/mo for the first six
 // months; the list price is the basis. Google calls the two Ultra plans
 // "Ultra $100" and "Ultra $200"; `ultra` keeps meaning the $199 plan, as it
@@ -57,12 +59,12 @@ import { asNumber, asString } from "./helpers";
 // the models where the four tiers are not strictly ordered
 // plus > pro > ultra-99 > ultra.
 //
-// | Model                       | Plus x $0.04 | Pro x $0.02 | Ultra $99 x $0.01 | Ultra $199 x $0.008 |
-// | --------------------------- | ------------ | ----------- | ----------------- | ------------------- |
-// | veo-3.1-quality             | 100  $4.00   | 100  $2.00  | 100  $1.00        | 100  $0.80          |
-// | veo-3.1-fast                | 20   $0.80   | 20   $0.40  | 10   $0.10        | 10   $0.08          |
-// | veo-3.1-lite                | 10   $0.40   | 10   $0.20  | 5    $0.05        | 5    $0.04          |
-// | veo-3.1-lite-low-priority   | 0    $0.00   | 0    $0.00  | 0    $0.00        | 0    $0.00          |
+// | Model                       | Plus x $0.025 | Pro x $0.02 | Ultra $99 x $0.01 | Ultra $199 x $0.008 |
+// | --------------------------- | ------------- | ----------- | ----------------- | ------------------- |
+// | veo-3.1-quality             | 100  $2.50    | 100  $2.00  | 100  $1.00        | 100  $0.80          |
+// | veo-3.1-fast                | 20   $0.50    | 20   $0.40  | 10   $0.10        | 10   $0.08          |
+// | veo-3.1-lite                | 10   $0.25    | 10   $0.20  | 5    $0.05        | 5    $0.04          |
+// | veo-3.1-lite-low-priority   | 0    $0.00    | 0    $0.00  | 0    $0.00        | 0    $0.00          |
 // | omni-flash 720p 4/6/8/10s   | 7/10/12/15 credits on every plan                                       |
 // | omni-flash 360p 4/6/8/10s   | 4/5/6/7 credits on every plan                                          |
 // | omni-flash V2V 720p / 360p  | 20 / 10 credits on every plan                                          |
@@ -72,11 +74,11 @@ import { asNumber, asString } from "./helpers";
 // never in the request payload, never merged into it, and never signed.
 // Omitted => "pro", the default since the selector was added (byte-for-byte
 // the pre-selector output); a Plus account must pass "plus", since Pro
-// under-estimates it by half. An unrecognized value => "plus", the highest
+// under-estimates it by a fifth. An unrecognized value => "plus", the highest
 // credit value, so a tier the estimator cannot read is never under-charged,
 // and it warns, naming the value.
 const PLANS = {
-  plus: { creditUsd: 0.04, ultraCredits: false },
+  plus: { creditUsd: 0.025, ultraCredits: false },
   pro: { creditUsd: 0.02, ultraCredits: false },
   "ultra-99": { creditUsd: 0.01, ultraCredits: true },
   ultra: { creditUsd: 0.008, ultraCredits: true },
@@ -358,7 +360,124 @@ const omniFlash12Warn = (
   return warnings;
 };
 
+// POST /videos/extend. Omni 1.2 Flash is the default and the only model that
+// extends since Google removed the Veo models from Flow's Extend on
+// 2026-11-18. It adds 3 to 10 whole seconds (default 8) and bills them like an
+// Omni 1.2 Flash generation of the added length, the same on every plan: 3
+// credits a second at 720p and 1 at 360p. Re-read 2026-12-08 from the endpoint
+// page (updated 2026-12-06) and Google's credits page, and confirmed against
+// the live GET /accounts/{email} videoModels catalog
+// (macaron_cookie_extend_{3..10}s at 9..30 credits and ..._360p at 3..10; no
+// Veo extension model is listed).
+const EXTEND_MODEL = "omni-flash-1.2";
+const EXTEND_DURATIONS = [3, 4, 5, 6, 7, 8, 9, 10] as const;
+
+const extendModelOk = (p: Record<string, unknown>): boolean =>
+  p.model === undefined || p.model === EXTEND_MODEL;
+
+const extendSeconds = (p: Record<string, unknown>): number | undefined => {
+  const raw = p.duration === undefined ? 8 : p.duration;
+  return typeof raw === "number" &&
+    Number.isInteger(raw) &&
+    raw >= 3 &&
+    raw <= 10
+    ? raw
+    : undefined;
+};
+
+const isExtendResolution = (value: unknown): value is "360p" | "720p" =>
+  value === "360p" || value === "720p";
+
+// `resolution` defaults to the source video's, which the request does not
+// carry. The payload wins; then costHints.inputResolution; with neither the
+// estimate quotes 720p, the higher of the only two extend rates, so it is an
+// upper bound and extendWarn says so. A payload value upstream does not
+// offer is "invalid" and fails closed.
+const extendResolution = (
+  p: Record<string, unknown>,
+  hints?: CostHints
+): "360p" | "720p" | "invalid" | undefined => {
+  if (p.resolution !== undefined) {
+    return isExtendResolution(p.resolution) ? p.resolution : "invalid";
+  }
+  return isExtendResolution(hints?.inputResolution)
+    ? hints.inputResolution
+    : undefined;
+};
+
+const extendUnits = (
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined =>
+  extendModelOk(p) &&
+  extendSeconds(p) !== undefined &&
+  extendResolution(p, hints) !== "invalid"
+    ? generations(p)
+    : undefined;
+
+const extendRates = (): Record<string, number> => {
+  const rates: Record<string, number> = {};
+  for (const seconds of EXTEND_DURATIONS) {
+    Object.assign(
+      rates,
+      everyPlan(`duration-${seconds}`, omni12Credits(seconds, "720p")),
+      everyPlan(`duration-${seconds}|360p`, omni12Credits(seconds, "360p"))
+    );
+  }
+  return rates;
+};
+
+const extendWarn = (
+  p: Record<string, unknown>,
+  hints?: CostHints
+): string[] => {
+  if (!extendModelOk(p)) {
+    return [
+      `googleflow 'videos/extend': model '${String(p.model)}' does not extend videos; Omni 1.2 Flash (omni-flash-1.2, the default) is the only extend model since Google removed Veo extend on 2026-11-18`,
+    ];
+  }
+  if (extendSeconds(p) === undefined) {
+    return [
+      "googleflow 'videos/extend': duration is the seconds to add, a whole number from 3 to 10 (default 8)",
+    ];
+  }
+  const resolution = extendResolution(p, hints);
+  if (resolution === "invalid") {
+    return ["googleflow 'videos/extend': resolution must be 360p or 720p"];
+  }
+  const warnings: string[] = [];
+  if (resolution === undefined) {
+    warnings.push(
+      "googleflow 'videos/extend': resolution defaults to the source video's, which the request does not carry; without costHints.inputResolution (360p or 720p) this estimate assumes 720p, the upper bound"
+    );
+  }
+  warnings.push(...planWarn(p, hints));
+  return warnings;
+};
+
 export const googleflow: Record<string, ModelPricing> = {
+  "videos/extend": {
+    kind: "perUnit",
+    unit: "generations",
+    units: extendUnits,
+    // Selector order matches the Omni entries: [variant, resolution, plan],
+    // e.g. "duration-8|pro" at 720p or "duration-3|360p|ultra".
+    select: [
+      { name: "variant", pick: (p) => `duration-${extendSeconds(p)}` },
+      {
+        name: "resolution",
+        pick: (p, hints) =>
+          extendResolution(p, hints) === "360p" ? "360p" : undefined,
+      },
+      { name: "plan", pick: planPick },
+    ],
+    rates: extendRates(),
+    warn: extendWarn,
+    source: {
+      url: "https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos-extend",
+      asOf: "2026-12-08",
+    },
+  },
   "videos/upscale": {
     kind: "perUnit",
     unit: "generations",

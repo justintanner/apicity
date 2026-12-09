@@ -563,7 +563,7 @@ and — where upstream documents it — the per-generation credit cost:
 
 | Tier            | Plan                                             | Credit value    | Notes                                                |
 | --------------- | ------------------------------------------------ | --------------- | ---------------------------------------------------- |
-| `plus`          | Google AI Plus, $7.99/mo, 200 credits            | `$0.04`/credit  | The non-Ultra credit costs.                          |
+| `plus`          | Google AI Plus, $4.99/mo, 200 credits            | `$0.025`/credit | The non-Ultra credit costs.                          |
 | `pro` (default) | Google AI Pro, $19.99/mo, 1,000 credits          | `$0.02`/credit  | The non-Ultra credit costs.                          |
 | `ultra-99`      | Google AI Ultra $99, $99.99/mo, 10,000 credits   | `$0.01`/credit  | Veo Lite/Fast credit costs are halved (10→5, 20→10). |
 | `ultra`         | Google AI Ultra $199, $199.99/mo, 25,000 credits | `$0.008`/credit | Veo Lite/Fast credit costs are halved (10→5, 20→10). |
@@ -576,8 +576,8 @@ meaning the $199 plan, as it did before `ultra-99` existed.
 `costHints.googleFlowPlan` selects the tier. It **defaults to `pro`** when
 omitted, so existing callers get byte-for-byte the same estimate as before this
 field existed. Pro is not the highest basis: it under-estimates a Plus account
-by half, so a Plus caller passes `"plus"`, and a pay-gate that does not know the
-plan can pass `"plus"` for the upper bound:
+by a fifth, so a Plus caller passes `"plus"`, and a pay-gate that does not know
+the plan can pass `"plus"` for the upper bound:
 
 ```ts
 // default (omitted) — Pro basis
@@ -596,19 +596,20 @@ c.estimate({
 
 Per-model USD by tier (Veo `source.asOf: "2026-07-20"`, `omni-flash` and
 images `source.asOf: "2026-10-17"`; the tier credit values were read
-2026-10-17):
+2026-10-17, and Plus again on 2026-12-08, after Google cut it from $7.99 to
+$4.99 a month):
 
-| Model                             | `plus` USD              | `pro` USD               | `ultra-99` USD          | `ultra` USD                |
-| --------------------------------- | ----------------------- | ----------------------- | ----------------------- | -------------------------- |
-| `veo-3.1-quality`                 | $4.00                   | $2.00                   | $1.00                   | $0.80                      |
-| `veo-3.1-fast`                    | $0.80                   | $0.40                   | $0.10                   | $0.08                      |
-| `veo-3.1-lite`                    | $0.40                   | $0.20                   | $0.05                   | $0.04                      |
-| `veo-3.1-lite-low-priority`       | $0.00                   | $0.00                   | $0.00                   | $0.00                      |
-| `omni-flash` 720p (4/6/8/10s)     | $0.28/$0.40/$0.48/$0.60 | $0.14/$0.20/$0.24/$0.30 | $0.07/$0.10/$0.12/$0.15 | $0.056/$0.08/$0.096/$0.12  |
-| `omni-flash` 360p (4/6/8/10s)     | $0.16/$0.20/$0.24/$0.28 | $0.08/$0.10/$0.12/$0.14 | $0.04/$0.05/$0.06/$0.07 | $0.032/$0.04/$0.048/$0.056 |
-| `omni-flash` reference-video 720p | $0.80                   | $0.40                   | $0.20                   | $0.16                      |
-| `omni-flash` reference-video 360p | $0.40                   | $0.20                   | $0.10                   | $0.08                      |
-| image models, per image           | $0.00                   | $0.00                   | $0.00                   | $0.00                      |
+| Model                             | `plus` USD                | `pro` USD               | `ultra-99` USD          | `ultra` USD                |
+| --------------------------------- | ------------------------- | ----------------------- | ----------------------- | -------------------------- |
+| `veo-3.1-quality`                 | $2.50                     | $2.00                   | $1.00                   | $0.80                      |
+| `veo-3.1-fast`                    | $0.50                     | $0.40                   | $0.10                   | $0.08                      |
+| `veo-3.1-lite`                    | $0.25                     | $0.20                   | $0.05                   | $0.04                      |
+| `veo-3.1-lite-low-priority`       | $0.00                     | $0.00                   | $0.00                   | $0.00                      |
+| `omni-flash` 720p (4/6/8/10s)     | $0.175/$0.25/$0.30/$0.375 | $0.14/$0.20/$0.24/$0.30 | $0.07/$0.10/$0.12/$0.15 | $0.056/$0.08/$0.096/$0.12  |
+| `omni-flash` 360p (4/6/8/10s)     | $0.10/$0.125/$0.15/$0.175 | $0.08/$0.10/$0.12/$0.14 | $0.04/$0.05/$0.06/$0.07 | $0.032/$0.04/$0.048/$0.056 |
+| `omni-flash` reference-video 720p | $0.50                     | $0.40                   | $0.20                   | $0.16                      |
+| `omni-flash` reference-video 360p | $0.25                     | $0.20                   | $0.10                   | $0.08                      |
+| image models, per image           | $0.00                     | $0.00                   | $0.00                   | $0.00                      |
 
 `omni-flash` reads `resolution` from the payload: `720p` (the default) or
 `360p`, which upstream prices at roughly half the credits. Any other value
@@ -637,7 +638,7 @@ const est = c.estimate({
   payload: { model: "veo-3.1-fast", prompt: "a cat" },
   costHints: { googleFlowPlan: "platinum" },
 });
-est.usd; // → 0.80  (Plus basis: 20 credits × $0.04)
+est.usd; // → 0.50  (Plus basis: 20 credits × $0.025)
 est.warnings; // → ["googleflow: unknown plan tier 'platinum', using Plus basis"]
 ```
 
@@ -1525,7 +1526,12 @@ The one-hour cache hint remains Anthropic-only.
 Quo SMS estimates use its published 160/70-character segmentation and $0.01
 base rate. Non-GSM text and destinations outside a single US/Canada number
 carry warnings because encoding or country rates can change the charge.
-Flow extensions resolve the Veo model (default `veo-3.1-fast`); video upscale
+Flow extensions run Omni 1.2 Flash, the only extend model since Google removed
+Veo extend on 2026-11-18: 3 credits per added second at 720p and 1 at 360p, for
+3 to 10 seconds (default 8). Without `resolution` the extension keeps the
+source's, so pass `costHints.inputResolution` (`360p` or `720p`); with neither
+the estimate quotes 720p, the upper bound, and warns. A Veo model fails closed.
+Video upscale
 prices 720p/1080p at zero credits and 4K at 50 credits on Ultra plans. GIF and
 concatenate remain unavailable: neither Google nor useapi prices them, and no
 receipt exists (read 2026-11-05, `ac-3y6egd`).

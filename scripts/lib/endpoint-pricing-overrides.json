@@ -168,6 +168,7 @@
     "inference.v1.rerank": "rerank"
   },
   "googleflow": {
+    "v1.videos.extend": "videos/extend",
     "v1.videos.upscale": "videos/upscale"
   },
   "quo": {

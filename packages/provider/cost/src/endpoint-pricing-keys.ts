@@ -468,6 +468,7 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "fireworks POST inference.v1.embeddings": "embeddings",
   "fireworks POST inference.v1.messages": "chat",
   "fireworks POST inference.v1.rerank": "rerank",
+  "googleflow POST v1.videos.extend": "videos/extend",
   "googleflow POST v1.videos.upscale": "videos/upscale",
   "kie GET api.v1.veo.get1080pVideo": "veo/get-1080p-video",
   "kie POST api.v1.generate": "suno/generate",

@@ -32,7 +32,20 @@ const videosModels = [
   "omni-flash-1.2",
 ];
 
-const extendModels = [
+// Omni 1.2 Flash is the only model that extends since Google removed the Veo
+// models from Flow's Extend on 2026-11-18.
+const extendModels = ["omni-flash-1.2"];
+
+// Forward-looking Omni Flash identifiers the extend hatch accepts, so the
+// next Omni point release does not break callers.
+const omniFlashAliases = [
+  "omni-flash-1.3",
+  "omni-flash-2",
+  "omni-flash-1.2-lite",
+];
+
+// Upstream answers 400 for every Veo id on POST /videos/extend.
+const extendRejectedVeoModels = [
   "veo-3.1-fast",
   "veo-3.1-quality",
   "veo-3.1-lite",
@@ -105,13 +118,28 @@ describe("googleflow video model schemas", () => {
       expect(result.success).toBe(true);
     });
 
-    it.each(veoAliases)("should accept the Veo alias %s", (model) => {
-      const result = GoogleFlowVideosExtendRequestSchema.safeParse({
-        ...extendBase,
-        model,
-      });
-      expect(result.success).toBe(true);
-    });
+    it.each(omniFlashAliases)(
+      "should accept the Omni Flash alias %s",
+      (model) => {
+        const result = GoogleFlowVideosExtendRequestSchema.safeParse({
+          ...extendBase,
+          model,
+        });
+        expect(result.success).toBe(true);
+      }
+    );
+
+    it.each([...extendRejectedVeoModels, ...veoAliases])(
+      "should reject the Veo model %s",
+      (model) => {
+        const result = GoogleFlowVideosExtendRequestSchema.safeParse({
+          ...extendBase,
+          model,
+        });
+        expect(result.success).toBe(false);
+        expect(result.error?.issues[0]?.path).toEqual(["model"]);
+      }
+    );
 
     it.each(rejectedModels)("should reject the model %j", (model) => {
       const result = GoogleFlowVideosExtendRequestSchema.safeParse({
@@ -122,14 +150,128 @@ describe("googleflow video model schemas", () => {
       expect(result.error?.issues.length).toBeGreaterThan(0);
     });
 
-    // Extend is Veo-only upstream, and the narrowed hatch no longer lets
-    // omni-flash slip through as a bare string.
+    // Omni 1.1 Flash (bare omni-flash) does not extend.
     it("should reject omni-flash", () => {
       const result = GoogleFlowVideosExtendRequestSchema.safeParse({
         ...extendBase,
         model: "omni-flash",
       });
       expect(result.success).toBe(false);
+    });
+
+    it("should reject a non-string model", () => {
+      const result = GoogleFlowVideosExtendRequestSchema.safeParse({
+        ...extendBase,
+        model: 31,
+      });
+      expect(result.success).toBe(false);
+    });
+
+    it("should still allow model to be omitted", () => {
+      expect(
+        GoogleFlowVideosExtendRequestSchema.safeParse(extendBase).success
+      ).toBe(true);
+    });
+
+    it.each([3, 8, 10])("should accept duration %d", (duration) => {
+      expect(
+        GoogleFlowVideosExtendRequestSchema.safeParse({
+          ...extendBase,
+          duration,
+        }).success
+      ).toBe(true);
+    });
+
+    it.each([2, 11, 15, 4.5, "8"])("should reject duration %j", (duration) => {
+      const result = GoogleFlowVideosExtendRequestSchema.safeParse({
+        ...extendBase,
+        duration,
+      });
+      expect(result.success).toBe(false);
+      expect(result.error?.issues[0]?.path).toEqual(["duration"]);
+    });
+
+    it.each(["360p", "720p"])("should accept resolution %s", (resolution) => {
+      expect(
+        GoogleFlowVideosExtendRequestSchema.safeParse({
+          ...extendBase,
+          resolution,
+        }).success
+      ).toBe(true);
+    });
+
+    it.each(["1080p", "480p", "4K", 720])(
+      "should reject resolution %j",
+      (resolution) => {
+        const result = GoogleFlowVideosExtendRequestSchema.safeParse({
+          ...extendBase,
+          resolution,
+        });
+        expect(result.success).toBe(false);
+        expect(result.error?.issues[0]?.path).toEqual(["resolution"]);
+      }
+    );
+
+    it("should accept the documented references, count and returnSilentVideos", () => {
+      const request = {
+        ...extendBase,
+        model: "omni-flash-1.2",
+        duration: 10,
+        resolution: "360p",
+        referenceImage_1: "image-1",
+        character_2: "character-2",
+        referenceAudio_3: "Charon",
+        count: 2,
+        returnSilentVideos: true,
+        async: true,
+      };
+      const result = GoogleFlowVideosExtendRequestSchema.safeParse(request);
+      expect(result.success).toBe(true);
+      expect(result.data).toEqual(request);
+    });
+
+    it.each(["referenceImage_4", "character_4"])(
+      "should reject the over-budget slot %s",
+      (slot) => {
+        const result = GoogleFlowVideosExtendRequestSchema.safeParse({
+          ...extendBase,
+          [slot]: "media-4",
+        });
+        expect(result.success).toBe(false);
+        expect(result.error?.issues[0]?.path).toEqual([slot]);
+      }
+    );
+
+    // `seed` is no longer documented for extend, so it is no longer declared.
+    // Like every undeclared field it still passes through unchanged.
+    it("should pass an undeclared seed through", () => {
+      const result = GoogleFlowVideosExtendRequestSchema.safeParse({
+        ...extendBase,
+        seed: 7,
+      });
+      expect(result.success).toBe(true);
+      expect(result.data).toMatchObject({ seed: 7 });
+    });
+
+    it("should describe model as the listed id plus the Omni Flash alias", () => {
+      const schema = zodToJsonSchema(
+        GoogleFlowVideosExtendRequestSchema
+      ) as JsonSchema & { properties: Record<string, JsonSchema> };
+      expect(JSON.stringify(schema.properties.model)).toContain(
+        "omni-flash-1.2"
+      );
+      expect(JSON.stringify(schema.properties.model)).not.toContain("veo-");
+      expect(Object.keys(schema.properties)).toEqual(
+        expect.arrayContaining([
+          "duration",
+          "resolution",
+          "referenceImage_3",
+          "character_3",
+          "referenceAudio_3",
+          "returnSilentVideos",
+        ])
+      );
+      expect(Object.keys(schema.properties)).not.toContain("seed");
     });
   });
 

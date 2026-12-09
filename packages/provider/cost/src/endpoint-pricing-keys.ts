@@ -180,6 +180,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "fal POST bytedance.seedream.v5.pro.textToImage":
     "bytedance/seedream/v5/pro/text-to-image",
   "fal POST bytedance.seedream.v5p5.edit": "bytedance/seedream/v5.5/edit",
+  "fal POST bytedance.seedream.v5p5.layerize":
+    "bytedance/seedream/v5.5/layerize",
   "fal POST bytedance.seedream.v5p5.textToImage":
     "bytedance/seedream/v5.5/text-to-image",
   "fal POST creatify.boreal": "creatify/boreal",

@@ -26,6 +26,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "images",
       source: {
+        url: "https://fal.ai/models/bytedance/seedream/v5.5/layerize",
+        asOf: "2026-12-05",
+      },
+    },
+    ["POST bytedance.seedream.v5p5.layerize"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
+      unit: "images",
+      source: {
         url: "https://fal.ai/models/bytedance/seedream/v5.5/text-to-image",
         asOf: "2026-12-04",
       },

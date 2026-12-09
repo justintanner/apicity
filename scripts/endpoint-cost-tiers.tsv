@@ -582,6 +582,7 @@ fal	bytedance.seedream.v5.pro.edit	POST	prohibitive	Media-generation marketplace
 fal	bytedance.seedream.v5.pro.layerize	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	bytedance.seedream.v5.pro.textToImage	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	bytedance.seedream.v5p5.edit	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
+fal	bytedance.seedream.v5p5.layerize	POST	prohibitive	Layer decomposition bills $0.012 for the input image plus $0.03 to $0.0405 per returned image, up to $4.062 for 100 2K outputs
 fal	bytedance.seedream.v5p5.textToImage	POST	expensive	Generation costs $0.03 to $0.1185 per output image, up to $0.711 for six 4K images
 fal	creatify.boreal	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	elevenlabs.music.v2p5	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1

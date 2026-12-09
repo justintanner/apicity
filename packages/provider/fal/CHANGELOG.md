@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add `run.bytedance.seedream.v5p5.layerize` (`POST https://fal.run/bytedance/seedream/v5.5/layerize`) for Seedream 5.5 layer decomposition under `bytedance.seedream.v5p5`, supporting `image_size` (`auto`, `auto_1K`, `auto_1.5K`, `auto_2K`), `max_images` (2–100, default 30), optional `prompt`, `output_format` (`png`/`jpeg`), `enable_text_recognition`, `watermark`, `sync_mode`, and `enable_safety_checker`. A recorded `auto_1K` call with `max_images: 2` on `cat1.jpg` returned 2 PNGs (base + 1 layer) and billed `x-fal-billable-units` 2.4 ($0.072). (ac-gj15ft)
+
 - Add `run.bytedance.seedream.v5p5.textToImage` for one to six images from a prompt, with custom dimensions up to 8,294,400 pixels and optional transparent PNG output. (ac-b8cj9h)
 
 - Add `run.microsoft.maiImage2p7.flash.textToImage` for prompt-based generation at 1K or 2K. The default is a 1K square PNG. (ac-5uiy0s)

@@ -487,7 +487,9 @@ import {
   FalSeedreamV5ProEditRequest,
   FalSeedreamV5ProEditResponse,
   FalSeedreamV55EditRequest,
+  FalSeedreamV55LayerizeRequest,
   FalSeedreamV55EditResponse,
+  FalSeedreamV55LayerizeResponse,
   FalSeedreamV55TextToImageRequest,
   FalSeedreamV55TextToImageResponse,
   FalSeedSpeechTtsV2Request,
@@ -822,6 +824,7 @@ import {
   FalSeedreamV5ProTextToImageRequestSchema,
   FalSeedreamV5ProEditRequestSchema,
   FalSeedreamV55EditRequestSchema,
+  FalSeedreamV55LayerizeRequestSchema,
   FalSeedreamV55TextToImageRequestSchema,
   FalSeedSpeechTtsV2RequestSchema,
   FalMinimaxMusic3RequestSchema,
@@ -2588,6 +2591,19 @@ export function createFal(opts: FalOptions): FalProvider {
   >("POST", "/bytedance/seedream/v5.5/edit", FalSeedreamV55EditRequestSchema, {
     base: runBaseURL,
   });
+  // POST https://fal.run/bytedance/seedream/v5.5/layerize
+  // Docs: https://fal.ai/models/bytedance/seedream/v5.5/layerize/api
+  const seedreamV55Layerize = jsonBody<
+    FalSeedreamV55LayerizeRequest,
+    FalSeedreamV55LayerizeResponse
+  >(
+    "POST",
+    "/bytedance/seedream/v5.5/layerize",
+    FalSeedreamV55LayerizeRequestSchema,
+    {
+      base: runBaseURL,
+    }
+  );
   // POST https://fal.run/bytedance/seedream/v5.5/text-to-image
   // Docs: https://fal.ai/models/bytedance/seedream/v5.5/text-to-image/api
   const seedreamV55TextToImage = jsonBody<
@@ -5728,6 +5744,9 @@ export function createFal(opts: FalOptions): FalProvider {
           // POST https://fal.run/bytedance/seedream/v5.5/edit
           // Docs: https://fal.ai/models/bytedance/seedream/v5.5/edit/api
           edit: seedreamV55Edit,
+          // POST https://fal.run/bytedance/seedream/v5.5/layerize
+          // Docs: https://fal.ai/models/bytedance/seedream/v5.5/layerize/api
+          layerize: seedreamV55Layerize,
           // POST https://fal.run/bytedance/seedream/v5.5/text-to-image
           // Docs: https://fal.ai/models/bytedance/seedream/v5.5/text-to-image/api
           textToImage: seedreamV55TextToImage,

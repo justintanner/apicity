@@ -631,6 +631,7 @@ export type {
   FalSeedreamV5ProTextToImageParams,
   FalSeedreamV5ProEditParams,
   FalSeedreamV55EditParams,
+  FalSeedreamV55LayerizeParams,
   FalSeedreamV55TextToImageParams,
   FalSeedSpeechTtsV2Params,
   FalMinimaxMusic3Params,
@@ -802,8 +803,11 @@ export type {
   FalSeedreamV5ProEditRequestInput,
   FalSeedreamV5ProEditParsedRequest,
   FalSeedreamV55EditRequest,
+  FalSeedreamV55LayerizeRequest,
   FalSeedreamV55EditRequestInput,
+  FalSeedreamV55LayerizeRequestInput,
   FalSeedreamV55EditParsedRequest,
+  FalSeedreamV55LayerizeParsedRequest,
   FalSeedreamV55TextToImageRequest,
   FalSeedreamV55TextToImageRequestInput,
   FalSeedreamV55TextToImageParsedRequest,
@@ -1230,6 +1234,7 @@ import type {
   FalSeedreamV5ProTextToImageRequest,
   FalSeedreamV5ProEditRequest,
   FalSeedreamV55EditRequest,
+  FalSeedreamV55LayerizeRequest,
   FalSeedreamV55TextToImageRequest,
   FalSeedSpeechTtsV2Request,
   FalMinimaxMusic3Request,
@@ -2185,6 +2190,44 @@ export interface FalSeedreamV55EditResponse {
   images: FalSeedreamV55EditImage[];
 }
 
+export interface FalSeedreamV55LayerBoundingBox {
+  absolute: [number, number, number, number];
+  normalized: [number, number, number, number];
+}
+
+export interface FalSeedreamV55TextStyle {
+  foreground_color?: string | null;
+  similar_font_family?: string;
+  bold?: boolean;
+  italic?: boolean;
+  underline?: boolean;
+  shadow?: boolean;
+  strikethrough?: boolean;
+  translucent?: boolean;
+}
+
+export interface FalSeedreamV55TextRecognition {
+  text: string;
+  lines: {
+    bounding_box: FalSeedreamV55LayerBoundingBox;
+    runs: { text: string; style: FalSeedreamV55TextStyle }[];
+  }[];
+}
+
+export interface FalSeedreamV55Layer {
+  image: FalSeedreamV55EditImage;
+  z_index: number;
+  name?: string | null;
+  description?: string | null;
+  bounding_box?: FalSeedreamV55LayerBoundingBox | null;
+  text_recognition?: FalSeedreamV55TextRecognition | null;
+}
+
+export interface FalSeedreamV55LayerizeResponse {
+  images: FalSeedreamV55EditImage[];
+  layers: FalSeedreamV55Layer[];
+}
+
 export type FalSeedreamV55TextToImageImage = FalSeedreamV55EditImage;
 export type FalSeedreamV55TextToImageResponse = FalSeedreamV55EditResponse;
 
@@ -2943,6 +2986,13 @@ type FalSeedreamV55EditFn = ((
   schema: ApicitySchema<FalSeedreamV55EditRequest>;
 };
 
+type FalSeedreamV55LayerizeFn = ((
+  params: FalSeedreamV55LayerizeRequest,
+  signal?: AbortSignal
+) => Promise<FalSeedreamV55LayerizeResponse>) & {
+  schema: ApicitySchema<FalSeedreamV55LayerizeRequest>;
+};
+
 type FalSeedreamV55TextToImageFn = ((
   params: FalSeedreamV55TextToImageRequest,
   signal?: AbortSignal
@@ -2952,6 +3002,7 @@ type FalSeedreamV55TextToImageFn = ((
 
 export interface FalRunBytedanceSeedreamV5p5Namespace {
   edit: FalSeedreamV55EditFn;
+  layerize: FalSeedreamV55LayerizeFn;
   textToImage: FalSeedreamV55TextToImageFn;
 }
 

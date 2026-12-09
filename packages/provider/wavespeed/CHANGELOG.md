@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.google.nanoBanana3.edit` for Google Nano Banana 3 image editing of up to 14 input `images` at `1k`, `2k`, `4k`, or `8k` across 14 aspect ratios, with `auto`, `transparent`, or `opaque` backgrounds (transparent requires PNG output), PNG/JPEG output, and optional web and image search. (ac-eumrz2)
+
 - Add `api.v3.google.nanoBanana3.textToImage` for Google Nano Banana 3 text-to-image generation at `1k`, `2k`, `4k`, or `8k` across 14 aspect ratios, with `auto`, `transparent`, or `opaque` backgrounds (transparent requires PNG output), PNG/JPEG output, and optional web and image search. (ac-d6qayc)
 
 - Add `api.v3.blackForestLabs.flux3p1Image.edit` for FLUX 3.1 Image editing with 1–10 input images (1–9 with a mask), optional `mask_image`, up to 32 placement/reference bounding boxes, `quality` (default) and `fast` modes, 14 aspect ratios, JPEG/PNG output, and 1K, 2K, or 4K resolution. (ac-deg7pa)

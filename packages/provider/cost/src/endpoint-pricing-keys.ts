@@ -691,6 +691,7 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
     "google/nano-banana-2.1/edit",
   "wavespeed POST api.v3.google.nanoBanana2p1.textToImage":
     "google/nano-banana-2.1/text-to-image",
+  "wavespeed POST api.v3.google.nanoBanana3.edit": "google/nano-banana-3/edit",
   "wavespeed POST api.v3.google.nanoBanana3.textToImage":
     "google/nano-banana-3/text-to-image",
   "wavespeed POST api.v3.heygen.video1p0.imageToVideo":

@@ -4180,3 +4180,72 @@ describe("wavespeed google/nano-banana-3/text-to-image", () => {
     expect(result.usd).toBe(0);
   });
 });
+
+describe("wavespeed google/nano-banana-3/edit", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/google-nano-banana-3-edit-2026-12-09.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    discount_rate: number;
+    quotes: {
+      image_count: number;
+      resolution?: string;
+      background?: string;
+      output_format?: string;
+      aspect_ratio?: string;
+      enable_web_search?: boolean;
+      enable_image_search?: boolean;
+      price: number;
+      discounted_price: number;
+    }[];
+  };
+  const image = "https://example.com/cat.jpg";
+
+  // Free quotes (POST /api/v3/model/price) on 2026-12-09, list price.
+  it.each(evidence.quotes)(
+    "matches the $price list quote for $image_count image(s) at resolution=$resolution web=$enable_web_search image=$enable_image_search",
+    ({ price, discounted_price, image_count, ...settings }) => {
+      const result = estimate(evidence.model, {
+        prompt: PROMPT,
+        images: Array(image_count).fill(image),
+        ...settings,
+      });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+      expect((result.usd * evidence.discount_rate) / 100).toBeCloseTo(
+        discounted_price,
+        9
+      );
+    }
+  );
+
+  it("prices the recorded payload at the 0.055 USD list quote", () => {
+    const result = estimate(evidence.model, {
+      prompt: "Give the cat a small red knitted scarf.",
+      images: [image],
+      resolution: "1k",
+    });
+    expect(result.warnings).toEqual([]);
+    expect(result.usd).toBeCloseTo(0.055, 9);
+  });
+
+  it.each([
+    { images: undefined },
+    { images: image },
+    { resolution: "16k" },
+    { resolution: 1024 },
+    { enable_web_search: "true" },
+    { enable_image_search: 1 },
+  ])("fails closed on an unsupported request %o", (change) => {
+    const result = estimate(evidence.model, {
+      prompt: PROMPT,
+      images: [image],
+      ...change,
+    });
+    expect(result.warnings).toHaveLength(1);
+    expect(result.usd).toBe(0);
+  });
+});

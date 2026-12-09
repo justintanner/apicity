@@ -1274,6 +1274,39 @@ export const wavespeed: Record<string, ModelPricing> = {
       asOf: "2026-12-09",
     },
   },
+  // base_price 50000 micros, min_price 55000, discount_rate 90 on 2026-12-09.
+  // The page hides the formula behind formula_shape 09ed149fd5d0cb70; its
+  // price_inputs are images, resolution, enable_web_search and
+  // enable_image_search. Free quotes (POST /api/v3/model/price) read
+  // 2026-12-09, list price: the text-to-image cells (0.05, 0.07, 0.14 and
+  // 0.40 USD at 1k, 2k, 4k and 8k; 1k default) plus 0.005 USD per input image
+  // and 0.014 USD for each enabled search (one image at 1k: 0.055; 14 images
+  // at 8k: 0.47). The survey's 0.002 per image, read earlier that day, no
+  // longer quotes. Background, output_format and aspect_ratio add nothing. One
+  // request returns one image.
+  "google/nano-banana-3/edit": {
+    kind: "perUnit",
+    unit: "images",
+    units: () => 1,
+    select: [
+      {
+        name: "resolution",
+        required: true,
+        pick: (p) =>
+          p.resolution === undefined ? "1k" : asString(p.resolution),
+      },
+    ],
+    rates: { "1k": 0.05, "2k": 0.07, "4k": 0.14, "8k": 0.4 },
+    extra: (p) => {
+      const search = searchSurcharge(p);
+      if (search === undefined || !Array.isArray(p.images)) return undefined;
+      return search + 0.005 * p.images.length;
+    },
+    source: {
+      url: "https://wavespeed.ai/models/google/nano-banana-3/edit",
+      asOf: "2026-12-09",
+    },
+  },
   // base_price 24000 micros, discount_rate 100 on 2026-11-16. The model page
   // carries no formula, only its price inputs (quality, resolution), so the
   // rates are the list prices of free quotes read 2026-11-16 at every quality

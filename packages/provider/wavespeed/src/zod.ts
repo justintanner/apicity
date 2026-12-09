@@ -2299,6 +2299,78 @@ export const WaveSpeedGoogleNanoBanana3TextToImageRequestSchema = z
     }
   );
 
+// google/nano-banana-3/edit, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/google/nano-banana-3/edit, read
+// 2026-12-09). Free /api/v3/model/price quotes the same day refused 15 images
+// and a 16k resolution; that check covers only the price inputs.
+export const WaveSpeedGoogleNanoBanana3EditRequestSchema = z
+  .object({
+    prompt: z
+      .string()
+      .min(1)
+      .describe("The positive prompt for the generation."),
+    images: z
+      .array(z.string())
+      .max(14)
+      .describe("Public URLs of up to 14 input images to edit."),
+    aspect_ratio: z
+      .enum([
+        "1:1",
+        "3:2",
+        "2:3",
+        "3:4",
+        "4:3",
+        "4:5",
+        "5:4",
+        "9:16",
+        "16:9",
+        "21:9",
+        "1:4",
+        "4:1",
+        "1:8",
+        "8:1",
+      ])
+      .optional()
+      .describe(
+        "Aspect ratio of the image. When omitted, it follows the input image."
+      ),
+    resolution: z
+      .enum(["1k", "2k", "4k", "8k"])
+      .optional()
+      .describe("Resolution of the image. WaveSpeed default: `1k`."),
+    background: z
+      .enum(["auto", "transparent", "opaque"])
+      .optional()
+      .describe(
+        'Background of the output image. `transparent` returns a PNG with an alpha channel (not available with `output_format: "jpeg"`); `opaque` fills the background; `auto` lets the model decide from the prompt and the input images. WaveSpeed default: `auto`.'
+      ),
+    enable_web_search: z
+      .boolean()
+      .optional()
+      .describe(
+        "Let the model use web search for real-time information. Costs more. WaveSpeed default: false."
+      ),
+    enable_image_search: z
+      .boolean()
+      .optional()
+      .describe(
+        "Let the model use image search for real-time information. Costs more. WaveSpeed default: false."
+      ),
+    output_format: z
+      .enum(["png", "jpeg"])
+      .optional()
+      .describe("Format of the output image. WaveSpeed default: `png`."),
+  })
+  .refine(
+    ({ background, output_format }) =>
+      background !== "transparent" || output_format !== "jpeg",
+    {
+      path: ["output_format"],
+      message:
+        'background "transparent" returns a PNG and cannot be combined with output_format "jpeg".',
+    }
+  );
+
 // Shared by the four GPT Image 2.5 inputs in the 2026-12-03 model catalog.
 const gptImage2p5Background = z
   .enum(["auto", "transparent", "opaque"])

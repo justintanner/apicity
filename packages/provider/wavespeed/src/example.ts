@@ -475,6 +475,18 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.google.nanoBanana3.edit": {
+    "source": "wavespeed/google-nano-banana-3-edit",
+    "payload": {
+      "prompt": "Give the cat a small red knitted scarf.",
+      "images": [
+        "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+      ],
+      "resolution": "1k"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST api.v3.google.nanoBanana3.textToImage": {
     "source": "wavespeed/google-nano-banana-3-text-to-image",
     "payload": {

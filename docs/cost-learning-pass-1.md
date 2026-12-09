@@ -114,6 +114,16 @@ list rates through its promotion ending 2026-11-30. The card prose that day
 quoted the promotional per-second prices, and the pricing API still reported
 0.0035 USD per unit.
 
+On 2026-12-09 `ac-56i8d6` re-read the HeyGen Video cards. Text- and
+image-to-video now publish 0.02/0.035/0.075/0.075 USD/s at 480p/768p/1080p/2K,
+and reference-to-video 0.025/0.05/0.08/0.095, so the three rows moved off this
+pass's 0.02/0.06 to those rates. `GET /v1/models/pricing` that day, and each
+model page's `endpointBilling`, gave one unit price, 0.02 USD/s, for all three:
+each text- and image-to-video card's 480p rate, but not reference-to-video's
+0.025. No free read showed whether reference-to-video bills 1.25 units a second
+at 480p or the price list lags its card; the table keeps the published card, as
+for H3 Max. The 5 s 480p recordings still billed 5 units each.
+
 **The hand-written KIE cassettes.** `kling-v3-turbo-text-to-video_1058703467` and
 `kling-v3-turbo-text-to-video-1080p_717102705` were written by hand in 4467fd2a: their
 task ids end in `_apicity`, their results are on example.com, and the poll is in the

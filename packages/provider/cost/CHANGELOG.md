@@ -45,6 +45,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Price WaveSpeed Wan 3.0 Prime (`alibaba/wan-3.0-prime/text-to-video`, `image-to-video`, `image-to-video-spicy`, `reference-to-video`, and `video-edit`) at its 2026-12-09 list rates of $0.07/$0.14/$0.28 per second at 480p/720p/1080p, down from $0.075/$0.15/$0.30, verified against 61 free `/api/v3/model/price` quotes (`tests/fixtures/wavespeed-evidence/alibaba-wan-3-0-prime-2026-12-09.json`, `discount_rate` 90 unchanged). Reference-video and video-edit unit rules are unchanged (ac-hih2zr).
 
+- Price fal HeyGen Video (`heygen/heygen-video/text-to-video`, `image-to-video`, and `reference-to-video`) at its 2026-12-09 card rates. Text- and image-to-video: $0.02/$0.035/$0.075/$0.075 per second at 480p/768p/1080p/2K, up from $0.02/$0.02/$0.06/$0.06. Reference-to-video: $0.025/$0.05/$0.08/$0.095, up from the same old rates. The 5 s default at 768p is $0.175 (was $0.10), or $0.25 for reference-to-video. fal's pricing API still gives one unit price of $0.02 per second for all three, which is not reference-to-video's $0.025 at 480p; the table keeps the published card (ac-56i8d6).
+
 - Refresh all six frontier top-10 boards to the December 8 UTC (December 9 in Bangkok) Artificial Analysis rankings. HeyGen Video 1 returns at #10 in image-to-video with its fal (`heygen.heygenVideo.imageToVideo`) and WaveSpeed (`api.v3.heygen.video1p0.imageToVideo`) routes as SkyReels V4 leaves the board. Dreamina Seedance 2.5 leads image-to-video at 1163 Elo ahead of MAGI-2, and Utopai X leads text-to-video tied with Wan 3.0 at 1172 Elo. (ac-lhlpzt)
 
 - KIE `gpt-5-6-luna` is priced at 0.10 / 0.60 / 0.01 / 0.125 USD per million

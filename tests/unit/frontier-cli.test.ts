@@ -140,7 +140,7 @@ describe("apicity frontier", () => {
       rank: 10,
       provider: "fal",
       dotPath: "heygen.heygenVideo.imageToVideo",
-      price: { unit: "seconds", min: 0.02, max: 0.06 },
+      price: { unit: "seconds", min: 0.02, max: 0.075 },
     });
     expect(
       envelope.data.find(

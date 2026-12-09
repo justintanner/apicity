@@ -80,25 +80,6 @@ describe("fal corrections, at header units x the price on 2026-11-04", () => {
       `${FAL}/minimax-h3-t2v-trainer_2342852863`,
       0.005,
     ],
-    // HeyGen's 50% promotion ended on 2026-10-31.
-    [
-      "heygen/heygen-video/text-to-video",
-      "heygen.heygenVideo.textToVideo",
-      `${FAL}/heygen-heygen-video-text-to-video_1533684490`,
-      0.02,
-    ],
-    [
-      "heygen/heygen-video/image-to-video",
-      "heygen.heygenVideo.imageToVideo",
-      `${FAL}/heygen-heygen-video-image-to-video_1809742078`,
-      0.02,
-    ],
-    [
-      "heygen/heygen-video/reference-to-video",
-      "heygen.heygenVideo.referenceToVideo",
-      `${FAL}/heygen-heygen-video-reference-to-video_2977972174`,
-      0.02,
-    ],
     [
       "mureka/api/generate/lyrics",
       "mureka.api.generate.lyrics",
@@ -240,6 +221,64 @@ describe("fal MiniMax H3 Max list rates, read 2026-11-16", () => {
         source: { asOf: "2026-11-16" },
       });
     }
+  });
+});
+
+// ac-56i8d6 re-read these cards on 2026-12-09. The pass had moved them to the
+// 2026-11-04 list ($0.02/s at 480p and 768p, $0.06/s above) after the October
+// promotion. Header units still come from the 5 s 480p recordings, billed at the
+// promo's $0.01; the price is the published 480p list rate today. The pricing
+// API's one unit price, $0.02 a second, is not reference-to-video's $0.025.
+describe("fal HeyGen Video list rates, read 2026-12-09", () => {
+  const T2V_I2V = { "480p": 0.02, "768p": 0.035, "1080p": 0.075, "2k": 0.075 };
+  const R2V = { "480p": 0.025, "768p": 0.05, "1080p": 0.08, "2k": 0.095 };
+
+  it.each([
+    [
+      "heygen/heygen-video/text-to-video",
+      "heygen.heygenVideo.textToVideo",
+      `${FAL}/heygen-heygen-video-text-to-video_1533684490`,
+      T2V_I2V,
+    ],
+    [
+      "heygen/heygen-video/image-to-video",
+      "heygen.heygenVideo.imageToVideo",
+      `${FAL}/heygen-heygen-video-image-to-video_1809742078`,
+      T2V_I2V,
+    ],
+    [
+      "heygen/heygen-video/reference-to-video",
+      "heygen.heygenVideo.referenceToVideo",
+      `${FAL}/heygen-heygen-video-reference-to-video_2977972174`,
+      R2V,
+    ],
+  ])("%s", (key, dotPath, recording, rates) => {
+    const har = read(recording);
+    const payload = payloadOf(har, /fal\.run|fal\.ai/);
+    expect(payload).toMatchObject({ resolution: "480p", duration: 5 });
+    const estimate = estimateEndpoint({
+      provider: "fal",
+      method: "POST",
+      dotPath,
+      payload,
+    });
+    expect(estimate.status).toBe("priced");
+    expect(estimate.usd).toBeCloseTo(billableUnits(har) * rates["480p"], 6);
+    expect(PRICING.fal[key]!.source?.asOf).toBe("2026-12-09");
+    expect(PRICING.fal[key]).toMatchObject({ rates });
+  });
+
+  it("prices the 768p default at 5 s", () => {
+    const usd = (dotPath: string) =>
+      estimateEndpoint({
+        provider: "fal",
+        method: "POST",
+        dotPath,
+        payload: { prompt: "p" },
+      }).usd;
+    expect(usd("heygen.heygenVideo.textToVideo")).toBeCloseTo(0.175, 6);
+    expect(usd("heygen.heygenVideo.imageToVideo")).toBeCloseTo(0.175, 6);
+    expect(usd("heygen.heygenVideo.referenceToVideo")).toBeCloseTo(0.25, 6);
   });
 });
 

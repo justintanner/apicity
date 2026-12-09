@@ -242,6 +242,9 @@ export type {
   FalNanoBanana3TextToImageRequest,
   FalNanoBanana3TextToImageRequestInput,
   FalNanoBanana3TextToImageParsedRequest,
+  FalNanoBanana3EditRequest,
+  FalNanoBanana3EditRequestInput,
+  FalNanoBanana3EditParsedRequest,
   FalNanoBanana2p1EditRequest,
   FalNanoBanana2p1TextToImageRequest,
   FalNanoBanana2p1EditRequestInput,
@@ -1073,6 +1076,7 @@ import type {
   FalViduQ4ReferenceToVideoRequest,
   FalViduQ4ImageToVideoRequest,
   FalNanoBanana3TextToImageRequest,
+  FalNanoBanana3EditRequest,
   FalNanoBanana2p1EditRequest,
   FalNanoBanana2p1TextToImageRequest,
   FalMurekaApiGeneratePodcastRequest,
@@ -6934,8 +6938,30 @@ type FalNanoBanana3TextToImageFn = ((
   schema: ApicitySchema<FalNanoBanana3TextToImageRequest>;
 };
 
+export interface FalNanoBanana3EditResponse {
+  /** The edited images. */
+  images: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+    width?: number | null;
+    height?: number | null;
+  }[];
+  /** The description of the generated images. */
+  description: string;
+}
+
+type FalNanoBanana3EditFn = ((
+  params: FalNanoBanana3EditRequest,
+  signal?: AbortSignal
+) => Promise<FalNanoBanana3EditResponse>) & {
+  schema: ApicitySchema<FalNanoBanana3EditRequest>;
+};
+
 export interface FalRunNanoBanana3Namespace {
   textToImage: FalNanoBanana3TextToImageFn;
+  edit: FalNanoBanana3EditFn;
 }
 export interface FalRunNamespace {
   nanoBanana3: FalRunNanoBanana3Namespace;

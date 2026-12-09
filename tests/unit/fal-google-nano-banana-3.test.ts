@@ -51,7 +51,10 @@ describe("Nano Banana 3 text-to-image contract", () => {
     const provider = createFal({ apiKey: "test-key" });
     const leaf = provider.run.nanoBanana3.textToImage;
     expect(leaf).toBe(provider.post.run.nanoBanana3.textToImage);
-    expect(Object.keys(provider.run.nanoBanana3)).toEqual(["textToImage"]);
+    expect(Object.keys(provider.run.nanoBanana3)).toEqual([
+      "textToImage",
+      "edit",
+    ]);
     expect(leaf.schema).toBe(schema);
     expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
     expectTypeOf<

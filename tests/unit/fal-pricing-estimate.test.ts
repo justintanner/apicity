@@ -1706,6 +1706,7 @@ describe("fal edit/image pricing estimates", () => {
       "google/nano-banana-2.1",
       "google/nano-banana-2.1/edit",
       "google/nano-banana-3",
+      "google/nano-banana-3/edit",
       "google/nano-banana-lite/edit",
       "lightricks/ltx-2.5/image-to-video/fast",
       "lightricks/ltx-2.5/image-to-video/pro",

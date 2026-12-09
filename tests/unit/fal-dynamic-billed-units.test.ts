@@ -59,6 +59,9 @@ const CHECKED = [
   // Card read 2026-12-09; recorded 1K minimal-thinking call billed 0.041770316
   // units.
   "google/nano-banana-3",
+  // Card read 2026-12-09; the recorded 1K minimal-thinking edit of cat1.jpg
+  // billed 0.044024801 units.
+  "google/nano-banana-3/edit",
   // Cards read 2026-11-20; see each recording's x-fal-billable-units.
   "microsoft/mai-image-2.7/edit",
   "microsoft/mai-image-2.7/flash/edit",

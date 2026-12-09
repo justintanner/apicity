@@ -254,7 +254,7 @@ const editSurcharge = (p: Record<string, unknown>): number | undefined => {
   return 0.015 * p.images.length + (guided ? 0.015 : 0);
 };
 
-// Nano Banana 2.1 on WaveSpeed: each enabled search (web, image) adds
+// Nano Banana 2.1 and 3 on WaveSpeed: each enabled search (web, image) adds
 // 0.014 USD. A flag that is present but not a boolean fails closed.
 const searchSurcharge = (p: Record<string, unknown>): number | undefined => {
   const flags = [p.enable_web_search, p.enable_image_search];
@@ -1246,6 +1246,32 @@ export const wavespeed: Record<string, ModelPricing> = {
     source: {
       url: "https://wavespeed.ai/models/google/nano-banana-2.1/edit",
       asOf: "2026-11-16",
+    },
+  },
+  // base_price 50000 micros, discount_rate 90 on 2026-12-09 (re-quoted at
+  // implementation time from 0.04/0.06/0.135/0.40 read earlier on 2026-12-09).
+  // Free quotes (POST /api/v3/model/price) and llms.txt read 2026-12-09, list
+  // price: 0.05, 0.07, 0.14 and 0.40 USD at 1k, 2k, 4k and 8k (1k default),
+  // plus 0.014 USD for each enabled search (both at 1k: 0.078; both at 8k:
+  // 0.428). Background, output_format and aspect_ratio add nothing. One
+  // request returns one image.
+  "google/nano-banana-3/text-to-image": {
+    kind: "perUnit",
+    unit: "images",
+    units: () => 1,
+    select: [
+      {
+        name: "resolution",
+        required: true,
+        pick: (p) =>
+          p.resolution === undefined ? "1k" : asString(p.resolution),
+      },
+    ],
+    rates: { "1k": 0.05, "2k": 0.07, "4k": 0.14, "8k": 0.4 },
+    extra: searchSurcharge,
+    source: {
+      url: "https://wavespeed.ai/models/google/nano-banana-3/text-to-image",
+      asOf: "2026-12-09",
     },
   },
   // base_price 24000 micros, discount_rate 100 on 2026-11-16. The model page

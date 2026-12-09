@@ -38,6 +38,7 @@ import {
   WaveSpeedGoogleGeminiOmni1p2FlashVideoEditRequestSchema,
   WaveSpeedGoogleNanoBanana2p1EditRequestSchema,
   WaveSpeedGoogleNanoBanana2p1TextToImageRequestSchema,
+  WaveSpeedGoogleNanoBanana3TextToImageRequestSchema,
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0TextToVideoRequestSchema,
   WaveSpeedKwaivgiKlingImageV4p0EditRequestSchema,
@@ -5711,4 +5712,123 @@ describe("WaveSpeed Wan 3.0 Prime video edit", () => {
       ).toBe(false);
     }
   );
+});
+
+describe("wavespeed google/nano-banana-3/text-to-image", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/google-nano-banana-3-text-to-image-2026-12-09.json",
+      "utf8"
+    )
+  ) as {
+    request_schema: {
+      required: string[];
+      properties: {
+        aspect_ratio: { enum: string[]; default: string };
+        resolution: { enum: string[]; default: string };
+        background: { enum: string[]; default: string };
+        output_format: { enum: string[]; default: string };
+        enable_web_search: { default: boolean };
+        enable_image_search: { default: boolean };
+        prompt: { type: string };
+      };
+    };
+  };
+  const catalog = evidence.request_schema;
+  const schema = WaveSpeedGoogleNanoBanana3TextToImageRequestSchema;
+  const RECORDED = {
+    prompt: "A red paper boat drifts across a calm pond at sunrise.",
+    resolution: "1k" as const,
+  };
+
+  it("owns nanoBanana3 under api.v3.google and matches the published schema", async () => {
+    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
+    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
+
+    expect(Object.keys(wavespeed.api.v3.google.nanoBanana3)).toEqual([
+      "textToImage",
+    ]);
+    const textToImage = wavespeed.api.v3.google.nanoBanana3.textToImage;
+    expect(textToImage.schema).toBe(schema);
+    expect(Object.keys(schema.shape).sort()).toEqual(
+      Object.keys(catalog.properties).sort()
+    );
+    expect(
+      Object.entries(schema.shape)
+        .filter(([, field]) => !field.safeParse(undefined).success)
+        .map(([key]) => key)
+        .sort()
+    ).toEqual([...catalog.required].sort());
+    expect(schema.shape.aspect_ratio.unwrap().options).toEqual(
+      catalog.properties.aspect_ratio.enum
+    );
+    expect(schema.shape.resolution.unwrap().options).toEqual(
+      catalog.properties.resolution.enum
+    );
+    expect(schema.shape.background.unwrap().options).toEqual(
+      catalog.properties.background.enum
+    );
+    expect(schema.shape.output_format.unwrap().options).toEqual(
+      catalog.properties.output_format.enum
+    );
+    expect(schema.parse(RECORDED)).toEqual(RECORDED);
+
+    await textToImage(RECORDED);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].url).toBe(
+      "https://api.wavespeed.ai/api/v3/google/nano-banana-3/text-to-image"
+    );
+    expect(requests[0].init.method).toBe("POST");
+    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
+  });
+
+  it("takes every documented option and rejects invalid values or transparent JPEG", () => {
+    expect(
+      schema.safeParse({
+        prompt: "A koi pond",
+        aspect_ratio: "8:1",
+        resolution: "8k",
+        background: "transparent",
+        output_format: "png",
+        enable_web_search: true,
+        enable_image_search: true,
+      }).success
+    ).toBe(true);
+    expect(
+      schema.safeParse({
+        prompt: "A koi pond",
+        background: "transparent",
+      }).success
+    ).toBe(true);
+    expect(
+      schema.safeParse({
+        prompt: "A koi pond",
+        background: "opaque",
+        output_format: "jpeg",
+      }).success
+    ).toBe(true);
+    expect(
+      schema.safeParse({
+        prompt: "A koi pond",
+        background: "auto",
+        output_format: "jpeg",
+      }).success
+    ).toBe(true);
+
+    for (const [label, payload] of [
+      ["empty prompt", { prompt: "" }],
+      ["missing prompt", { resolution: "1k" }],
+      ["unsupported resolution", { ...RECORDED, resolution: "16k" }],
+      ["unsupported aspect_ratio", { ...RECORDED, aspect_ratio: "1:2" }],
+      ["unsupported background", { ...RECORDED, background: "clear" }],
+      ["unsupported output_format", { ...RECORDED, output_format: "webp" }],
+      ["non-boolean search", { ...RECORDED, enable_web_search: "yes" }],
+      [
+        "transparent jpeg",
+        { ...RECORDED, background: "transparent", output_format: "jpeg" },
+      ],
+    ] as const) {
+      expect(schema.safeParse(payload).success, label).toBe(false);
+    }
+  });
 });

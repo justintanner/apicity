@@ -43,6 +43,7 @@ import type {
   WaveSpeedGoogleGeminiOmni1p2FlashVideoEditRequestSchema,
   WaveSpeedGoogleNanoBanana2p1EditRequestSchema,
   WaveSpeedGoogleNanoBanana2p1TextToImageRequestSchema,
+  WaveSpeedGoogleNanoBanana3TextToImageRequestSchema,
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0ImageToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0TextToVideoRequestSchema,
@@ -827,10 +828,26 @@ export interface WaveSpeedGoogleNanoBanana2p1Namespace {
   edit: WaveSpeedGoogleNanoBanana2p1EditMethod;
   textToImage: WaveSpeedGoogleNanoBanana2p1TextToImageMethod;
 }
+export type WaveSpeedGoogleNanoBanana3TextToImageRequest = z.input<
+  typeof WaveSpeedGoogleNanoBanana3TextToImageRequestSchema
+>;
+
+/** A model submit answers at once; poll `api.v3.predictions.result`. */
+export interface WaveSpeedGoogleNanoBanana3TextToImageMethod {
+  (
+    request: WaveSpeedGoogleNanoBanana3TextToImageRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedGoogleNanoBanana3TextToImageRequestSchema;
+}
+export interface WaveSpeedGoogleNanoBanana3Namespace {
+  textToImage: WaveSpeedGoogleNanoBanana3TextToImageMethod;
+}
 export interface WaveSpeedGoogleNamespace {
   geminiOmni1p1Flash: WaveSpeedGoogleGeminiOmni1p1FlashNamespace;
   geminiOmni1p2Flash: WaveSpeedGoogleGeminiOmni1p2FlashNamespace;
   nanoBanana2p1: WaveSpeedGoogleNanoBanana2p1Namespace;
+  nanoBanana3: WaveSpeedGoogleNanoBanana3Namespace;
 }
 
 export type WaveSpeedXAiGrokImagineVideoV1p5ImageToVideoRequest = z.input<

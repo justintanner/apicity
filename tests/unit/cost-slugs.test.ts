@@ -724,18 +724,36 @@ describe("googleflow slugs", () => {
     for (const model of models) {
       expect(modelSlug("googleflow", model), model).toBeTruthy();
     }
-    expect(modelSlug("googleflow", "veo-3.1-quality")).toBe("veo3p1q");
-    expect(modelSlug("googleflow", "veo-3.1-fast")).toBe("veo3p1f");
     expect(modelSlug("googleflow", "veo-3.1-lite")).toBe("veo3p1l");
     expect(modelSlug("googleflow", "veo-3.1-lite-low-priority")).toBe(
       "veo3p1llp"
     );
   });
 
-  it("shares the gemini omni slug with kie's gemini-omni-video", () => {
-    expect(modelSlug("googleflow", "omni-flash")).toBe(
-      modelSlug("kie", "gemini-omni-video")
-    );
+  // Google retired Veo 3.1 Quality, Veo 3.1 Fast and Omni 1.1 Flash in Flow
+  // on 2026-12-05; upstream runs each id on a live model, so each takes that
+  // model's slug and name, as the deprecated image aliases do (ac-w03y60).
+  it("names each retired video id for the model it runs", () => {
+    const runs: Array<[(typeof models)[number], (typeof models)[number]]> = [
+      ["veo-3.1-fast", "veo-3.1-lite"],
+      ["veo-3.1-quality", "omni-flash-1.2"],
+      ["omni-flash", "omni-flash-1.2"],
+    ];
+    for (const [retired, live] of runs) {
+      expect(modelSlug("googleflow", retired), retired).toBe(
+        modelSlug("googleflow", live)
+      );
+      expect(modelDisplay("googleflow", retired), retired).toBe(
+        modelDisplay("googleflow", live)
+      );
+    }
+    expect(modelSlug("googleflow", "veo-3.1-fast")).toBe("veo3p1l");
+    expect(modelDisplay("googleflow", "veo-3.1-fast")).toBe("Veo 3.1 Lite");
+    expect(modelSlug("googleflow", "veo-3.1-quality")).toBe("geminiomni1p2f");
+    expect(modelSlug("googleflow", "omni-flash")).toBe("geminiomni1p2f");
+  });
+
+  it("shares the Gemini Omni 1.2 Flash slug with kie", () => {
     expect(modelSlug("googleflow", "omni-flash-1.2")).toBe(
       modelSlug("kie", "google/gemini-omni-flash-1-2")
     );
@@ -771,9 +789,11 @@ describe("googleflow slugs", () => {
       expect(modelDisplay("googleflow", model), model).toBeTruthy();
     }
     expect(modelDisplay("googleflow", "veo-3.1-quality")).toBe(
-      "Veo 3.1 Quality"
+      "Gemini Omni 1.2 Flash"
     );
-    expect(modelDisplay("googleflow", "omni-flash")).toBe("Gemini Omni Flash");
+    expect(modelDisplay("googleflow", "omni-flash")).toBe(
+      "Gemini Omni 1.2 Flash"
+    );
   });
 
   it("keys MODEL_SLUGS.googleflow exactly to MODEL_DISPLAY.googleflow", () => {

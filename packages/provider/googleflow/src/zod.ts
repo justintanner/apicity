@@ -637,12 +637,16 @@ function omniV2VIssues(
   return issues;
 }
 
-// Branch 1 (default): only this branch makes `model` optional, so an omitted
-// model routes solely here (routing invariant 1).
+// Branch 1: veo-3.1-fast. Google retired Veo 3.1 Fast in Flow on 2026-12-05;
+// upstream still takes the id and runs it as veo-3.1-lite (same shape, Lite
+// credits). Kept, since removing a branch would refuse a request upstream
+// still serves. Model required: veo-3.1-lite is the default since the
+// retirement.
+// [videos §Retired models] https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos
 const veoFastVideosSchema = z
   .object({
     ...videosHeadFields,
-    model: z.literal("veo-3.1-fast").optional(),
+    model: z.literal("veo-3.1-fast"),
     aspectRatio: veoAspectRatioSchema.optional(),
     duration: veoFastDurationSchema,
     ...videosCountSeedFields,
@@ -663,7 +667,10 @@ const veoFastVideosSchema = z
   });
 
 // Branch 2: veo-3.1-quality renders 8 s clips only and has no reference-image
-// mode. Model required.
+// mode. Model required. Google retired Veo 3.1 Quality in Flow on 2026-12-05;
+// upstream still takes the id and runs it as omni-flash-1.2 at 720p. Kept, so
+// a request upstream still serves is not refused.
+// [videos §Retired models] https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos
 const veoQualityVideosSchema = z
   .object({
     ...videosHeadFields,
@@ -696,12 +703,15 @@ const veoQualityVideosSchema = z
     }
   });
 
-// Branch 3: veo-3.1-lite. Same shape/constraints as the fast branch; model
-// required.
+// Branch 3 (default): veo-3.1-lite, which upstream runs when model is omitted
+// since Veo 3.1 Fast was retired on 2026-12-05. Same shape/constraints as the
+// fast branch. Only this branch makes `model` optional, so an omitted model
+// routes solely here (routing invariant 1); no default is injected, so the
+// parsed body still has no model.
 const veoLiteVideosSchema = z
   .object({
     ...videosHeadFields,
-    model: z.literal("veo-3.1-lite"),
+    model: z.literal("veo-3.1-lite").optional(),
     aspectRatio: veoAspectRatioSchema.optional(),
     duration: veoFastDurationSchema,
     ...videosCountSeedFields,
@@ -749,6 +759,10 @@ const veoLiteLowPriorityVideosSchema = z
 
 // Branch 5: omni-flash. CLOSED aspectRatio enum (no numeric hatch, rejects
 // "1:1"), 4/6/8/10 duration, referenceImage_1..7, and the V2V trim window.
+// Google retired Omni 1.1 Flash in Flow on 2026-12-05; upstream still takes
+// the id and runs it as omni-flash-1.2 at the same length and resolution.
+// Kept, so a request upstream still serves is not refused.
+// [videos §Retired models] https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos
 const omniFlashVideosSchema = z
   .object({
     ...videosHeadFields,
@@ -757,12 +771,13 @@ const omniFlashVideosSchema = z
     // [videos §Aspect Ratio]
     aspectRatio: z.enum(["landscape", "portrait"]).optional(),
     duration: videosWideDurationSchema,
-    // omni-flash only; Veo models reject 360p (veoResolutionIssues).
+    // Omni models only; Veo models reject 360p (veoResolutionIssues). Since
+    // omni-flash runs as omni-flash-1.2, 360p costs a third of 720p.
     // [videos §resolution]
     resolution: z
       .enum(["360p", "720p"])
       .describe(
-        "Output resolution, 360p or 720p (default 720p). 360p costs about half the credits of 720p."
+        "Output resolution, 360p or 720p (default 720p). 360p costs a third of the credits of 720p."
       )
       .optional(),
     ...videosCountSeedFields,
@@ -894,8 +909,8 @@ const videosAliasFallbackSchema = z
   })
   .passthrough();
 
-// Ordered union: first match wins. Only the fast (default) branch makes `model`
-// optional, so an omitted model routes solely to veo-3.1-fast.
+// Ordered union: first match wins. Only the lite (default) branch makes
+// `model` optional, so an omitted model routes solely to veo-3.1-lite.
 export const GoogleFlowVideosRequestSchema = z.union([
   veoFastVideosSchema,
   veoQualityVideosSchema,

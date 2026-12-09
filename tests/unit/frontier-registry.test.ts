@@ -2399,9 +2399,16 @@ describe("frontier generated registry", () => {
       capturedOn: "2026-12-08",
     });
     expect(frontier("video-editing")).toEqual(frontier("v2v"));
+    // googleflow's omni-flash runs as Omni 1.2 Flash since Google retired
+    // Omni 1.1 Flash on 2026-12-05, so it no longer reaches the 1.1 row.
     expect(
       frontier("v2v", { provider: "googleflow" }).map((row) => row.model)
-    ).toEqual(["Gemini Omni Flash 1.2", "Gemini Omni Flash 1.1"]);
+    ).toEqual(["Gemini Omni Flash 1.2"]);
+    expect(
+      frontier("video-editing", { provider: "googleflow" }).map(
+        (row) => row.model
+      )
+    ).toEqual(["Gemini Omni Flash 1.2"]);
     expect(
       frontier("r2v", { provider: "googleflow" }).map((row) => row.model)
     ).toEqual(["Gemini Omni Flash 1.2"]);

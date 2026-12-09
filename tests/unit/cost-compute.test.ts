@@ -1692,26 +1692,32 @@ describe("computeEstimate", () => {
         provider: "googleflow" as const,
         payload: { model: "veo-3.1-fast", prompt: "a cat" },
       });
-      expect(googleflow.usd).toBe(0.4);
+      // veo-3.1-fast runs as veo-3.1-lite since 2026-12-05: 10 credits.
+      expect(googleflow.usd).toBe(10 * 0.02);
       expect(googleflow.warnings).toEqual([]);
     });
   });
 
   describe("googleflow", () => {
+    // Google retired Veo 3.1 Fast, Veo 3.1 Quality and Omni 1.1 Flash in Flow
+    // on 2026-12-05. useapi.net still takes the ids and runs each on a live
+    // model at that model's credits (endpoint page and changelog, read
+    // 2026-12-09, ac-w03y60).
     it("estimates a Veo request as a non-zero USD amount", () => {
       const req = {
         provider: "googleflow" as const,
         payload: { model: "veo-3.1-fast", prompt: "a cat", duration: 8 },
       };
       const result = computeEstimate(req);
-      expect(result.usd).toBe(0.4); // 20 credits * $0.02
+      // runs as veo-3.1-lite: 10 credits * $0.02 (was 20)
+      expect(result.usd).toBe(10 * 0.02);
       expect(result.source).toBe("per-unit-table");
       expect(result.breakdown).toEqual({
         units: 1,
         unit: "generations",
-        perUnitUsd: 0.4,
+        perUnitUsd: 10 * 0.02,
       });
-      expect(result.rateAsOf).toBe("2026-07-20");
+      expect(result.rateAsOf).toBe("2026-12-09");
       expect(result.warnings).toEqual([]);
     });
 
@@ -1721,7 +1727,9 @@ describe("computeEstimate", () => {
           provider: "googleflow" as const,
           payload: { model, prompt: "a cat", duration },
         }).usd;
-      expect(at("veo-3.1-quality", 8)).toBe(2);
+      // runs as an 8 s 720p omni-flash-1.2 generation: 24 credits (was 100)
+      expect(at("veo-3.1-quality", 8)).toBe(24 * 0.02);
+      expect(at("veo-3.1-fast", 4)).toBe(10 * 0.02);
       expect(at("veo-3.1-lite", 4)).toBe(0.2);
       expect(at("veo-3.1-lite", 8)).toBe(0.2);
       // Ultra $199 only, and free of credits there — $0 is the real rate.
@@ -1733,7 +1741,7 @@ describe("computeEstimate", () => {
         provider: "googleflow" as const,
         payload: { model: "veo-3.1-fast", prompt: "a cat", count: 3 },
       });
-      expect(result.usd).toBeCloseTo(1.2, 10); // 3 * 20 credits * $0.02
+      expect(result.usd).toBeCloseTo(0.6, 10); // 3 * 10 credits * $0.02
       expect(result.breakdown.units).toBe(3);
     });
 
@@ -1742,18 +1750,24 @@ describe("computeEstimate", () => {
         computeEstimate({
           provider: "googleflow" as const,
           payload: { model: "omni-flash", prompt: "a cat", ...payload },
-        }).usd;
-      // 7 / 10 / 12 / 15 credits * $0.02 (useapi.net, read 2026-10-17)
-      expect(at({ duration: 4 })).toBe(0.14);
-      expect(at({ duration: 6 })).toBe(0.2);
-      expect(at({ duration: 8 })).toBe(0.24);
-      expect(at({ duration: 10 })).toBe(0.3);
-      expect(at({})).toBe(0.24); // upstream default duration is 8
+        });
+      // runs as omni-flash-1.2: 12 / 18 / 24 / 30 credits * $0.02 (was
+      // 7 / 10 / 12 / 15)
+      expect(at({ duration: 4 }).usd).toBe(12 * 0.02);
+      expect(at({ duration: 6 }).usd).toBe(18 * 0.02);
+      expect(at({ duration: 8 }).usd).toBe(24 * 0.02);
+      expect(at({ duration: 10 }).usd).toBe(30 * 0.02);
+      expect(at({}).usd).toBe(24 * 0.02); // upstream default duration is 8
       // resolution defaults to 720p, so an explicit 720p is the same price.
-      expect(at({ duration: 8, resolution: "720p" })).toBe(0.24);
+      expect(at({ duration: 8, resolution: "720p" }).usd).toBe(24 * 0.02);
+      expect(at({}).rateAsOf).toBe("2026-12-09");
+      expect(at({}).warnings).toEqual([]);
+      // The duration grid stays 4/6/8/10 for the retired id.
+      expect(at({ duration: 5 }).usd).toBe(0);
+      expect(at({ duration: 5 }).warnings[0]).toContain("no rate for variant");
     });
 
-    it("prices omni-flash at 360p for roughly half the 720p credits", () => {
+    it("prices omni-flash at 360p for a third of the 720p credits", () => {
       const at = (payload: Record<string, unknown>) =>
         computeEstimate({
           provider: "googleflow" as const,
@@ -1764,17 +1778,20 @@ describe("computeEstimate", () => {
             ...payload,
           },
         });
-      // 4 / 5 / 6 / 7 credits * $0.02
-      expect(at({ duration: 4 }).usd).toBe(0.08);
-      expect(at({ duration: 6 }).usd).toBe(0.1);
-      expect(at({ duration: 8 }).usd).toBe(0.12);
-      expect(at({ duration: 10 }).usd).toBe(0.14);
-      expect(at({}).usd).toBe(0.12); // upstream default duration is 8
-      // A 360p video-to-video edit is a flat 10 credits.
-      const edit = at({ referenceVideo_1: "https://example.com/in.mp4" });
-      expect(edit.usd).toBe(0.2);
+      // 4 / 6 / 8 / 10 credits * $0.02 (was 4 / 5 / 6 / 7)
+      expect(at({ duration: 4 }).usd).toBe(4 * 0.02);
+      expect(at({ duration: 6 }).usd).toBe(6 * 0.02);
+      expect(at({ duration: 8 }).usd).toBe(8 * 0.02);
+      expect(at({ duration: 10 }).usd).toBe(10 * 0.02);
+      expect(at({}).usd).toBe(8 * 0.02); // upstream default duration is 8
+      // A 360p edit of a 3 s slice (frames 0-72 at 24 fps) is 3 credits.
+      const edit = at({
+        referenceVideo_1: "https://example.com/in.mp4",
+        endFrameIndex_1: 72,
+      });
+      expect(edit.usd).toBe(3 * 0.02);
       expect(edit.warnings).toEqual([]);
-      expect(edit.rateAsOf).toBe("2026-10-17");
+      expect(edit.rateAsOf).toBe("2026-12-09");
     });
 
     it("fails closed on an omni-flash resolution upstream does not offer", () => {
@@ -1793,18 +1810,103 @@ describe("computeEstimate", () => {
       );
     });
 
-    it("prices omni-flash video-to-video flat, overriding duration", () => {
-      const result = computeEstimate({
-        provider: "googleflow" as const,
-        payload: {
-          model: "omni-flash",
-          prompt: "a cat",
-          duration: 4,
-          referenceVideo_1: "https://example.com/in.mp4",
-        },
-      });
-      expect(result.usd).toBe(0.4); // 20 credits * $0.02 at 720p
-      expect(result.warnings).toEqual([]);
+    // An omni-flash edit bills its slice like omni-flash-1.2 (was a flat 20
+    // credits at 720p and 10 at 360p). Without the slice length it quotes the
+    // longest edit, an upper bound, instead of failing closed, so a request
+    // that had a quote keeps one (R4, R5).
+    const editUpperBound = (model: string, seconds = 15) =>
+      `googleflow '${model}': V2V edit bills the edited slice's seconds; without endFrameIndex_1, costHints.durationSeconds or costHints.inputDurationSeconds this estimate quotes the longest edit (${seconds} s), an upper bound`;
+
+    it("prices an omni-flash or omni-flash-1.2 edit by its slice, or the 15 s upper bound", () => {
+      for (const model of ["omni-flash", "omni-flash-1.2"]) {
+        const at = (
+          payload: Record<string, unknown>,
+          costHints?: {
+            durationSeconds?: number;
+            inputDurationSeconds?: number;
+          }
+        ) =>
+          computeEstimate({
+            provider: "googleflow" as const,
+            payload: {
+              model,
+              prompt: "a cat",
+              referenceVideo_1: "video-media-1",
+              ...payload,
+            },
+            ...(costHints ? { costHints } : {}),
+          });
+        // No slice length: 15 s, 60 credits at 720p and 20 at 360p.
+        const upper720 = at({});
+        expect(upper720.usd, model).toBeCloseTo(1.2, 10);
+        expect(upper720.warnings, model).toEqual([editUpperBound(model)]);
+        const upper360 = at({ resolution: "360p" });
+        expect(upper360.usd, model).toBeCloseTo(0.4, 10);
+        expect(upper360.warnings, model).toEqual([editUpperBound(model)]);
+        // A start frame shortens the longest edit: frames 120-360 are 10 s.
+        const fromStart = at({ startFrameIndex_1: 120 });
+        expect(fromStart.usd, model).toBeCloseTo(30 * 0.02, 10);
+        expect(fromStart.warnings, model).toEqual([editUpperBound(model, 10)]);
+        // Any one of the three inputs makes it exact.
+        expect(
+          at({ resolution: "360p", endFrameIndex_1: 72 }).warnings,
+          model
+        ).toEqual([]);
+        expect(at({}, { durationSeconds: 5 }).usd, model).toBeCloseTo(
+          15 * 0.02,
+          10
+        );
+        expect(at({}, { inputDurationSeconds: 6 }).warnings, model).toEqual([]);
+        expect(at({}, { inputDurationSeconds: 6 }).usd, model).toBeCloseTo(
+          18 * 0.02,
+          10
+        );
+        // A 1 s slice bills its one second at the per-second rate.
+        expect(at({ endFrameIndex_1: 24 }).usd, model).toBeCloseTo(
+          3 * 0.02,
+          10
+        );
+        // An unusable slice (out of order, or a start past the declared
+        // source) fails closed on omni-flash-1.2, as it did before. Every
+        // omni-flash edit had a flat quote, so it keeps one: the upper bound.
+        for (const [payload, costHints] of [
+          [{ startFrameIndex_1: 96, endFrameIndex_1: 48 }, undefined],
+          [{ startFrameIndex_1: 240 }, { inputDurationSeconds: 8 }],
+        ] as const) {
+          const bad = at(payload, costHints);
+          const label = `${model} ${JSON.stringify(payload)}`;
+          if (model === "omni-flash-1.2") {
+            expect(bad.usd, label).toBe(0);
+            expect(bad.warnings, label).toHaveLength(1);
+            expect(bad.warnings[0], label).toContain("out of range");
+          } else {
+            expect(bad.usd, label).toBeCloseTo(1.2, 10);
+            expect(bad.warnings, label).toEqual([
+              `googleflow 'omni-flash': V2V edit slice is out of range: startFrameIndex_1 0-359, endFrameIndex_1 1-360 and after startFrameIndex_1, within the source's length; this estimate quotes the longest edit (15 s), an upper bound`,
+            ]);
+          }
+        }
+      }
+    });
+
+    it("prices an omni-flash edit with a duration by its slice, ignoring the duration", () => {
+      const at = (payload: Record<string, unknown>) =>
+        computeEstimate({
+          provider: "googleflow" as const,
+          payload: {
+            model: "omni-flash",
+            prompt: "a cat",
+            duration: 4,
+            referenceVideo_1: "https://example.com/in.mp4",
+            ...payload,
+          },
+        });
+      // The flat Omni 1.1 Flash price ignored duration, so this request
+      // keeps a quote: the 4 s slice here, the upper bound without one.
+      expect(at({ endFrameIndex_1: 96 }).usd).toBeCloseTo(12 * 0.02, 10);
+      expect(at({ endFrameIndex_1: 96 }).warnings).toEqual([]);
+      expect(at({}).usd).toBeCloseTo(1.2, 10);
+      expect(at({}).warnings).toEqual([editUpperBound("omni-flash")]);
     });
 
     it("prices omni-flash-1.2 per second (3-10s base, 11-15s double) at 720p and 360p", () => {
@@ -1888,10 +1990,11 @@ describe("computeEstimate", () => {
           { inputDurationSeconds: 20 }
         ).usd
       ).toBeCloseTo(0.4, 10); // capped to 15s = 20 cr
-      // V2V edit fails closed without slice length or with explicit duration
+      // V2V edit without a slice length quotes the 15 s upper bound (60 cr)
+      // and warns; with an explicit duration it still fails closed.
       const missingSlice = at({ referenceVideo_1: "video-media-1" });
-      expect(missingSlice.usd).toBe(0);
-      expect(missingSlice.warnings[0]).toContain("endFrameIndex_1");
+      expect(missingSlice.usd).toBeCloseTo(1.2, 10);
+      expect(missingSlice.warnings).toEqual([editUpperBound("omni-flash-1.2")]);
       const v2vWithDuration = at({
         referenceVideo_1: "video-media-1",
         duration: 5,
@@ -1934,34 +2037,36 @@ describe("computeEstimate", () => {
     // AC-1 / REQ-001: every priced entry, with no costHints, returns exactly
     // the pre-selector Pro-basis USD, an empty warnings list, and the same
     // rateAsOf. This is the default-parity sweep across all model entries.
-    // Veo rates were priced from the 2026-07-20 read; omni-flash's from the
-    // 2026-10-17 re-read (ac-yvnmf4).
+    // Veo rates were priced from the 2026-07-20 read; the three ids Google
+    // retired on 2026-12-05 from the 2026-12-09 read of their replacements
+    // (ac-w03y60).
     const videoRateAsOf = (model: string): string =>
-      model === "omni-flash" ? "2026-10-17" : "2026-07-20";
+      ["veo-3.1-quality", "veo-3.1-fast", "omni-flash"].includes(model)
+        ? "2026-12-09"
+        : "2026-07-20";
+    // An edit with a 3 s slice (frames 0-72 at 24 fps), the omni-flash edit
+    // case the sweeps below price exactly.
+    const edit3s = {
+      referenceVideo_1: "https://example.com/in.mp4",
+      endFrameIndex_1: 72,
+    };
 
     it("default (no costHints) prices every entry on the Pro basis", () => {
       const cases: Array<[string, Record<string, unknown>, number]> = [
-        ["veo-3.1-quality", {}, 2],
-        ["veo-3.1-fast", {}, 0.4],
+        ["veo-3.1-quality", {}, 24 * 0.02],
+        ["veo-3.1-fast", {}, 10 * 0.02],
         ["veo-3.1-lite", {}, 0.2],
         ["veo-3.1-lite-low-priority", {}, 0],
-        ["omni-flash", { duration: 4 }, 0.14],
-        ["omni-flash", { duration: 6 }, 0.2],
-        ["omni-flash", { duration: 8 }, 0.24],
-        ["omni-flash", { duration: 10 }, 0.3],
-        ["omni-flash", { referenceVideo_1: "https://example.com/in.mp4" }, 0.4],
-        ["omni-flash", { duration: 4, resolution: "360p" }, 0.08],
-        ["omni-flash", { duration: 6, resolution: "360p" }, 0.1],
-        ["omni-flash", { duration: 8, resolution: "360p" }, 0.12],
-        ["omni-flash", { duration: 10, resolution: "360p" }, 0.14],
-        [
-          "omni-flash",
-          {
-            referenceVideo_1: "https://example.com/in.mp4",
-            resolution: "360p",
-          },
-          0.2,
-        ],
+        ["omni-flash", { duration: 4 }, 12 * 0.02],
+        ["omni-flash", { duration: 6 }, 18 * 0.02],
+        ["omni-flash", { duration: 8 }, 24 * 0.02],
+        ["omni-flash", { duration: 10 }, 30 * 0.02],
+        ["omni-flash", edit3s, 9 * 0.02],
+        ["omni-flash", { duration: 4, resolution: "360p" }, 4 * 0.02],
+        ["omni-flash", { duration: 6, resolution: "360p" }, 6 * 0.02],
+        ["omni-flash", { duration: 8, resolution: "360p" }, 8 * 0.02],
+        ["omni-flash", { duration: 10, resolution: "360p" }, 10 * 0.02],
+        ["omni-flash", { ...edit3s, resolution: "360p" }, 3 * 0.02],
       ];
       for (const [model, extra, expected] of cases) {
         const result = priceGoogleflow(model, extra);
@@ -1981,7 +2086,7 @@ describe("computeEstimate", () => {
       );
       const withoutHint = priceGoogleflow("veo-3.1-fast");
       expect(withHint).toEqual(withoutHint);
-      expect(withHint.usd).toBe(0.4);
+      expect(withHint.usd).toBe(10 * 0.02);
       expect(withHint.warnings).toEqual([]);
     });
 
@@ -1989,30 +2094,19 @@ describe("computeEstimate", () => {
     // source / rateAsOf, and emits no warning.
     it("ultra tier prices on the Ultra basis, strictly below Pro", () => {
       const cases: Array<[string, Record<string, unknown>, number]> = [
-        ["veo-3.1-quality", {}, 0.8],
-        ["veo-3.1-fast", {}, 0.08],
+        ["veo-3.1-quality", {}, 24 * 0.008],
+        ["veo-3.1-fast", {}, 5 * 0.008],
         ["veo-3.1-lite", {}, 0.04],
-        ["omni-flash", { duration: 4 }, 0.056],
-        ["omni-flash", { duration: 6 }, 0.08],
-        ["omni-flash", { duration: 8 }, 0.096],
-        ["omni-flash", { duration: 10 }, 0.12],
-        [
-          "omni-flash",
-          { referenceVideo_1: "https://example.com/in.mp4" },
-          0.16,
-        ],
-        ["omni-flash", { duration: 4, resolution: "360p" }, 0.032],
-        ["omni-flash", { duration: 6, resolution: "360p" }, 0.04],
-        ["omni-flash", { duration: 8, resolution: "360p" }, 0.048],
-        ["omni-flash", { duration: 10, resolution: "360p" }, 0.056],
-        [
-          "omni-flash",
-          {
-            referenceVideo_1: "https://example.com/in.mp4",
-            resolution: "360p",
-          },
-          0.08,
-        ],
+        ["omni-flash", { duration: 4 }, 12 * 0.008],
+        ["omni-flash", { duration: 6 }, 18 * 0.008],
+        ["omni-flash", { duration: 8 }, 24 * 0.008],
+        ["omni-flash", { duration: 10 }, 30 * 0.008],
+        ["omni-flash", edit3s, 9 * 0.008],
+        ["omni-flash", { duration: 4, resolution: "360p" }, 4 * 0.008],
+        ["omni-flash", { duration: 6, resolution: "360p" }, 6 * 0.008],
+        ["omni-flash", { duration: 8, resolution: "360p" }, 8 * 0.008],
+        ["omni-flash", { duration: 10, resolution: "360p" }, 10 * 0.008],
+        ["omni-flash", { ...edit3s, resolution: "360p" }, 3 * 0.008],
       ];
       for (const [model, extra, expectedUltra] of cases) {
         const ultra = priceGoogleflow(model, extra, {
@@ -2036,38 +2130,30 @@ describe("computeEstimate", () => {
     // [model, extra, plus USD, ultra-99 USD]. Plus pays the non-Ultra credit
     // costs at $0.025 since Google cut the plan to $4.99 a month (re-read
     // 2026-12-08, ac-fvgduo; it was $0.04 at $7.99), Ultra $99 the halved
-    // Ultra Veo Lite / Fast costs at $0.01, and both pay the same omni-flash
-    // credits as Pro. The Plus figures are written as credits x 0.025 because
-    // 7, 12 and 6 credits are not exact doubles at that value.
+    // Ultra Veo Lite costs at $0.01, and both pay the same omni-flash credits
+    // as Pro. The figures are written as credits x value because not every
+    // product is an exact double.
     const plusAndUltra99: Array<
       [string, Record<string, unknown>, number, number]
     > = [
-      ["veo-3.1-quality", {}, 100 * 0.025, 1],
-      ["veo-3.1-fast", {}, 20 * 0.025, 0.1],
+      ["veo-3.1-quality", {}, 24 * 0.025, 24 * 0.01],
+      ["veo-3.1-fast", {}, 10 * 0.025, 5 * 0.01],
       ["veo-3.1-lite", {}, 10 * 0.025, 0.05],
-      ["omni-flash", { duration: 4 }, 7 * 0.025, 0.07],
-      ["omni-flash", { duration: 6 }, 10 * 0.025, 0.1],
-      ["omni-flash", { duration: 8 }, 12 * 0.025, 0.12],
-      ["omni-flash", { duration: 10 }, 15 * 0.025, 0.15],
+      ["omni-flash", { duration: 4 }, 12 * 0.025, 12 * 0.01],
+      ["omni-flash", { duration: 6 }, 18 * 0.025, 18 * 0.01],
+      ["omni-flash", { duration: 8 }, 24 * 0.025, 24 * 0.01],
+      ["omni-flash", { duration: 10 }, 30 * 0.025, 30 * 0.01],
+      ["omni-flash", edit3s, 9 * 0.025, 9 * 0.01],
+      ["omni-flash", { duration: 4, resolution: "360p" }, 4 * 0.025, 4 * 0.01],
+      ["omni-flash", { duration: 6, resolution: "360p" }, 6 * 0.025, 6 * 0.01],
+      ["omni-flash", { duration: 8, resolution: "360p" }, 8 * 0.025, 8 * 0.01],
       [
         "omni-flash",
-        { referenceVideo_1: "https://example.com/in.mp4" },
-        20 * 0.025,
-        0.2,
-      ],
-      ["omni-flash", { duration: 4, resolution: "360p" }, 4 * 0.025, 0.04],
-      ["omni-flash", { duration: 6, resolution: "360p" }, 5 * 0.025, 0.05],
-      ["omni-flash", { duration: 8, resolution: "360p" }, 6 * 0.025, 0.06],
-      ["omni-flash", { duration: 10, resolution: "360p" }, 7 * 0.025, 0.07],
-      [
-        "omni-flash",
-        {
-          referenceVideo_1: "https://example.com/in.mp4",
-          resolution: "360p",
-        },
+        { duration: 10, resolution: "360p" },
         10 * 0.025,
-        0.1,
+        10 * 0.01,
       ],
+      ["omni-flash", { ...edit3s, resolution: "360p" }, 3 * 0.025, 3 * 0.01],
     ];
 
     it("plus tier prices on the Plus basis, above Pro", () => {
@@ -2119,7 +2205,7 @@ describe("computeEstimate", () => {
         { count: 3 },
         { googleFlowPlan: "plus" }
       );
-      expect(result.usd).toBeCloseTo(1.5, 10); // 3 * 20 credits * $0.025
+      expect(result.usd).toBeCloseTo(0.75, 10); // 3 * 10 credits * $0.025
       expect(result.breakdown.units).toBe(3);
     });
 
@@ -2149,8 +2235,8 @@ describe("computeEstimate", () => {
     it("unknown plan tier falls back to Plus and warns naming the value", () => {
       for (const googleFlowPlan of ["platinum", "Pro", "ultra-199", ""]) {
         const result = priceGoogleflow("veo-3.1-fast", {}, { googleFlowPlan });
-        // Plus basis: not 0, not the Pro 0.40, not the Ultra 0.08
-        expect(result.usd, googleFlowPlan).toBe(0.5);
+        // Plus basis: not 0, not the Pro 0.20, not the Ultra 0.04
+        expect(result.usd, googleFlowPlan).toBe(10 * 0.025);
         expect(result.warnings, googleFlowPlan).toEqual([
           `googleflow: unknown plan tier '${googleFlowPlan}', using Plus basis`,
         ]);
@@ -2164,7 +2250,7 @@ describe("computeEstimate", () => {
         { googleFlowPlan: "platinum" }
       );
       // Plus duration-8, not the zero-USD "no rate for variant" path.
-      expect(result.usd).toBe(12 * 0.025);
+      expect(result.usd).toBe(24 * 0.025);
       expect(result.warnings).toContain(
         "googleflow: unknown plan tier 'platinum', using Plus basis"
       );
@@ -2182,7 +2268,7 @@ describe("computeEstimate", () => {
           googleFlowPlan: "ultra",
         },
       });
-      expect(inPayload.usd).toBe(0.4); // Pro default; payload field ignored
+      expect(inPayload.usd).toBe(10 * 0.02); // Pro default; payload field ignored
       expect(inPayload.warnings).toEqual([]);
     });
 

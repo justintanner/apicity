@@ -1062,13 +1062,16 @@ export const MODEL_SLUGS = {
     // Same model and operation kie sells as geminiomni1p2fext.
     "videos/extend": "geminiomni1p2fext",
     "videos/upscale": "flowupscale",
-    "veo-3.1-quality": "veo3p1q",
-    "veo-3.1-fast": "veo3p1f",
+    // Google retired Veo 3.1 Quality, Veo 3.1 Fast and Omni 1.1 Flash in Flow
+    // on 2026-12-05; upstream runs each id on a live model, so each takes that
+    // model's slug, as the deprecated image aliases below do:
+    // veo-3.1-quality -> omni-flash-1.2, veo-3.1-fast -> veo-3.1-lite,
+    // omni-flash -> omni-flash-1.2.
+    "veo-3.1-quality": "geminiomni1p2f",
+    "veo-3.1-fast": "veo3p1l",
     "veo-3.1-lite": "veo3p1l",
     "veo-3.1-lite-low-priority": "veo3p1llp",
-    // Same underlying model as kie's "gemini-omni-video" — slug intentionally
-    // matches, as with alibaba's qwen/wan image entries.
-    "omni-flash": "geminiomni",
+    "omni-flash": "geminiomni1p2f",
     // Same model kie, fal, wavespeed, and machgen sell as geminiomni1p2f.
     "omni-flash-1.2": "geminiomni1p2f",
     // Image models share kie's slugs for the same models. Flow's
@@ -2336,13 +2339,14 @@ export const MODEL_DISPLAY = {
   googleflow: {
     "videos/extend": "Gemini Omni 1.2 Flash Extend",
     "videos/upscale": "Google Flow Video Upscale",
-    "veo-3.1-quality": "Veo 3.1 Quality",
-    "veo-3.1-fast": "Veo 3.1 Fast",
+    // Named for the model each id runs, the three ids retired on 2026-12-05
+    // and the image aliases included.
+    "veo-3.1-quality": "Gemini Omni 1.2 Flash",
+    "veo-3.1-fast": "Veo 3.1 Lite",
     "veo-3.1-lite": "Veo 3.1 Lite",
     "veo-3.1-lite-low-priority": "Veo 3.1 Lite Low Priority",
-    "omni-flash": "Gemini Omni Flash",
+    "omni-flash": "Gemini Omni 1.2 Flash",
     "omni-flash-1.2": "Gemini Omni 1.2 Flash",
-    // Named for the model each id runs, aliases included.
     "nano-banana-2-lite": "Nano Banana 2 Lite",
     "nano-banana-2": "Nano Banana 2.1",
     "nano-banana-pro": "Nano Banana Pro",

@@ -1080,10 +1080,15 @@ describe("PRICING data", () => {
 
   it("stamps googleflow rates with their own asOf, ahead of the global", () => {
     // The Veo credit costs were read on 2026-07-20. The image models'
-    // zero-credit entries (ac-j3d6ki.5) and the re-priced omni-flash credits
-    // (ac-yvnmf4) were read on 2026-10-17.
-    const readOn20261017 = new Set([
+    // zero-credit entries (ac-j3d6ki.5) were read on 2026-10-17. The three ids
+    // Google retired on 2026-12-05 were re-priced to the models they run from
+    // the 2026-12-09 read (ac-w03y60).
+    const retiredOn20261205 = new Set([
+      "veo-3.1-quality",
+      "veo-3.1-fast",
       "omni-flash",
+    ]);
+    const readOn20261017 = new Set([
       "nano-banana-2-lite",
       "nano-banana-2",
       "nano-banana-pro",
@@ -1096,7 +1101,7 @@ describe("PRICING data", () => {
           ? "2026-11-22"
           : model === "videos/extend"
             ? "2026-12-08"
-            : model === "videos/upscale"
+            : model === "videos/upscale" || retiredOn20261205.has(model)
               ? "2026-12-09"
               : readOn20261017.has(model)
                 ? "2026-10-17"

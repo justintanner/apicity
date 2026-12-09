@@ -1,4 +1,6 @@
 import {
+  FalSandAiMagi2ImageToVideoRequest,
+  FalSandAiMagi2ImageToVideoResponse,
   FalHeygenV3VideoAgentRequest,
   FalHeygenV3VideoAgentResponse,
   FalHeygenV2VideoAgentRequest,
@@ -622,6 +624,7 @@ import {
   FalRunNamespace,
 } from "./types";
 import {
+  FalSandAiMagi2ImageToVideoRequestSchema,
   FalHeygenV3VideoAgentRequestSchema,
   FalHeygenV2VideoAgentRequestSchema,
   FalKlingV4VideoToVideoEditRequestSchema,
@@ -5115,7 +5118,26 @@ export function createFal(opts: FalOptions): FalProvider {
     { base: runBaseURL }
   );
 
+  // POST https://fal.run/sand-ai/magi-2/image-to-video
+  // Docs: https://fal.ai/models/sand-ai/magi-2/image-to-video/api
+  const sandAiMagi2ImageToVideo = jsonBody<
+    FalSandAiMagi2ImageToVideoRequest,
+    FalSandAiMagi2ImageToVideoResponse
+  >(
+    "POST",
+    "/sand-ai/magi-2/image-to-video",
+    FalSandAiMagi2ImageToVideoRequestSchema,
+    { base: runBaseURL }
+  );
+
   const run: FalRunNamespace = {
+    sandAi: {
+      magi2: {
+        // POST https://fal.run/sand-ai/magi-2/image-to-video
+        // Docs: https://fal.ai/models/sand-ai/magi-2/image-to-video/api
+        imageToVideo: sandAiMagi2ImageToVideo,
+      },
+    },
     kling: {
       v4: {
         // POST https://fal.run/kling/v4/text-to-video

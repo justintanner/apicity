@@ -21,6 +21,12 @@ export type {
 
 // Export all types
 export type {
+  FalSandAiMagi2ImageToVideoRequest,
+  FalSandAiMagi2ImageToVideoRequestInput,
+  FalSandAiMagi2ImageToVideoParsedRequest,
+  FalSandAiMagi2ImageToVideoResponse,
+  FalRunSandAiMagi2Namespace,
+  FalRunSandAiNamespace,
   FalHeygenV3VideoAgentRequest,
   FalHeygenV3VideoAgentRequestInput,
   FalHeygenV3VideoAgentParsedRequest,

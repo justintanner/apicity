@@ -3158,6 +3158,16 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST sandAi.magi2.imageToVideo": {
+    "source": "fal/sand-ai-magi-2-image-to-video",
+    "payload": {
+      "image_url": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+      "prompt": "The cat slowly blinks.",
+      "duration": 4
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST storage.upload.initiate": {
     "source": "fal/storage-upload-initiate",
     "payload": {

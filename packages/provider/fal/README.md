@@ -114,7 +114,7 @@ console.log(result.video.file_size);
 
 ## API Reference
 
-325 endpoints across 56 groups. Each method mirrors an upstream URL path.
+326 endpoints across 57 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -4973,6 +4973,25 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await fal.run.recraft.v4p1.flash.textToImage({ /* ... */ });
+```
+
+Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
+
+</details>
+
+### sandAi
+
+<details>
+<summary><code>POST</code> <b><code>fal.sandAi.magi2.imageToVideo</code></b></summary>
+
+<code>POST https://fal.run/sand-ai/magi-2/image-to-video</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://fal.ai/models/sand-ai/magi-2/image-to-video/api)
+
+```typescript
+const res = await fal.run.sandAi.magi2.imageToVideo({ /* ... */ });
 ```
 
 Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)

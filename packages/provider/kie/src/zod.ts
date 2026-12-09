@@ -276,6 +276,7 @@ export const KIE_MEDIA_MODELS = [
   "nano-banana-pro",
   "nano-banana-2",
   "nano-banana-2-1",
+  "nano-banana-3",
   "nano-banana-2-lite",
   "gpt-image/1.5-image-to-image",
   "gpt-image/1.5-text-to-image",
@@ -5136,6 +5137,53 @@ export const NanoBanana21RequestSchema = z.object({
       .default("auto"),
     resolution: NanoBananaResolutionSchema.default("1K"),
     output_format: NanoBananaOutputFormatSchema.default("jpg"),
+  }),
+});
+
+// Docs: https://docs.kie.ai/market/google/nano-banana-3
+// One id covers text-to-image (prompt only) and image-to-image (references in
+// image_input). Against Nano Banana 2.1 it takes up to 14 references, adds an
+// 8K tier and a `background` field, and drops `output_format`: the result is a
+// PNG with `background: "transparent"` and usually a JPEG otherwise. The docs
+// also accept only PNG or JPEG references when `background` is transparent or
+// opaque; a URL does not say its file type, so that rule is not checked here.
+export const NanoBanana3AspectRatioSchema = z.enum([
+  "1:1",
+  "2:3",
+  "3:2",
+  "1:4",
+  "4:1",
+  "3:4",
+  "4:3",
+  "4:5",
+  "5:4",
+  "1:8",
+  "8:1",
+  "9:16",
+  "16:9",
+  "21:9",
+  "auto",
+]);
+
+export const NanoBanana3ResolutionSchema = z.enum(["1K", "2K", "4K", "8K"]);
+
+export const NanoBanana3BackgroundSchema = z.enum([
+  "auto",
+  "transparent",
+  "opaque",
+]);
+
+export const NanoBanana3RequestSchema = z.object({
+  model: z.literal("nano-banana-3"),
+  callBackUrl: z.string().url().optional(),
+  input: z.object({
+    prompt: z.string().min(1).max(20000),
+    // Up to 10 object images and up to 4 character images; JPEG, PNG or WEBP,
+    // 50 MB each. Omit or [] for text-to-image.
+    image_input: z.array(z.string().url()).max(14).optional(),
+    aspect_ratio: NanoBanana3AspectRatioSchema.default("auto"),
+    resolution: NanoBanana3ResolutionSchema.default("1K"),
+    background: NanoBanana3BackgroundSchema.default("auto"),
   }),
 });
 
@@ -10882,6 +10930,7 @@ export const MediaGenerationRequestSchema = z.union([
   NanoBananaProRequestSchema,
   NanoBanana2RequestSchema,
   NanoBanana21RequestSchema,
+  NanoBanana3RequestSchema,
   ViduQ4ImageToVideoRequestSchema,
   ViduQ4ReferenceToVideoRequestSchema,
   Ltx25FastTextToVideoRequestSchema,
@@ -11809,6 +11858,16 @@ export type NanoBanana21Request = z.input<typeof NanoBanana21RequestSchema>;
 export type NanoBanana21RequestInput = NanoBanana21Request;
 export type NanoBanana21ParsedRequest = z.output<
   typeof NanoBanana21RequestSchema
+>;
+export type NanoBanana3AspectRatio = z.infer<
+  typeof NanoBanana3AspectRatioSchema
+>;
+export type NanoBanana3Resolution = z.infer<typeof NanoBanana3ResolutionSchema>;
+export type NanoBanana3Background = z.infer<typeof NanoBanana3BackgroundSchema>;
+export type NanoBanana3Request = z.input<typeof NanoBanana3RequestSchema>;
+export type NanoBanana3RequestInput = NanoBanana3Request;
+export type NanoBanana3ParsedRequest = z.output<
+  typeof NanoBanana3RequestSchema
 >;
 export type NanoBanana2LiteAspectRatio = z.infer<
   typeof NanoBanana2LiteAspectRatioSchema

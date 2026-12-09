@@ -426,6 +426,9 @@ describe("modelSlug", () => {
       slug: "gi2p6ec",
       display: "GPT Image 2.6 Economy Edit",
     },
+    // The slug and name fal, WaveSpeed, Nunchux and Google already give
+    // Nano Banana 3.
+    { model: "nano-banana-3", slug: "nb3", display: "Nano Banana 3" },
   ])("resolves $model slug and display", ({ model, slug, display }) => {
     expect(modelSlug("kie", model as never)).toBe(slug);
     expect(modelDisplay("kie", model as never)).toBe(display);

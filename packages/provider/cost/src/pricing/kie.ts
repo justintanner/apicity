@@ -3978,6 +3978,19 @@ export const kie: Record<string, ModelPricing> = {
     "1K",
     "2026-10-08"
   ),
+  // Nano Banana 3 — per image by input.resolution. The public pricing feed,
+  // the models API pricingDesc and the product page on 2026-12-09 print
+  // 4 credits ($0.02) at 1K, 6 ($0.03) at 2K, 9 ($0.045) at 4K and 18 ($0.09)
+  // at 8K. Each task returns one image; the documented default is 1K. A
+  // reference image (image_input) or a transparent background has no price
+  // of its own.
+  "nano-banana-3": tieredImagePage(
+    "resolution",
+    { "1K": 0.02, "2K": 0.03, "4K": 0.045, "8K": 0.09 },
+    "https://kie.ai/nano-banana-3",
+    "1K",
+    "2026-12-09"
+  ),
 
   // GPT Image 1.5 — per image by `input.quality`: medium $0.02, high $0.11.
   // docs.kie.ai documents the default as "medium" on both models, applied as

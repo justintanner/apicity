@@ -14,7 +14,7 @@ export const FRONTIER_TYPES = [
     aliases: [],
     leaderboardId: "AA-Image-T2I v2.1",
     sourceUrl: "https://artificialanalysis.ai/image/leaderboard/text-to-image",
-    capturedOn: "2026-12-08",
+    capturedOn: "2026-12-09",
     methodology:
       "Models are ranked using an Elo rating system derived from blind comparisons judged by our validated private evaluators.",
     derived: false,
@@ -25,7 +25,7 @@ export const FRONTIER_TYPES = [
     aliases: ["image-editing"],
     leaderboardId: "AA-Image-Editing v2.1",
     sourceUrl: "https://artificialanalysis.ai/image/leaderboard/editing",
-    capturedOn: "2026-12-08",
+    capturedOn: "2026-12-09",
     methodology:
       "Ranks image models on editing an image from a text instruction, by Elo from pairwise human preference votes.",
     derived: false,
@@ -36,7 +36,7 @@ export const FRONTIER_TYPES = [
     aliases: [],
     leaderboardId: "AA-Video-T2V v2.1",
     sourceUrl: "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-    capturedOn: "2026-12-08",
+    capturedOn: "2026-12-09",
     methodology: "Elo from blind comparisons by validated private evaluators.",
     derived: false,
   },
@@ -46,7 +46,7 @@ export const FRONTIER_TYPES = [
     aliases: [],
     leaderboardId: "AA-Video-I2V v2.1",
     sourceUrl: "https://artificialanalysis.ai/video/leaderboard/image-to-video",
-    capturedOn: "2026-12-08",
+    capturedOn: "2026-12-09",
     methodology: "Elo from blind comparisons by validated private evaluators.",
     derived: false,
   },
@@ -56,7 +56,7 @@ export const FRONTIER_TYPES = [
     aliases: ["video-editing"],
     leaderboardId: "AA-Video-Editing v1.2",
     sourceUrl: "https://artificialanalysis.ai/video/leaderboard/video-editing",
-    capturedOn: "2026-12-08",
+    capturedOn: "2026-12-09",
     methodology:
       "Ranks video models on editing a video from a text instruction, audio kept, by Elo from pairwise human preference votes.",
     derived: false,
@@ -67,7 +67,7 @@ export const FRONTIER_TYPES = [
     aliases: [],
     leaderboardId: "",
     sourceUrl: "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-    capturedOn: "2026-12-08",
+    capturedOn: "2026-12-09",
     methodology:
       "Derived: models from the text-to-video and image-to-video top 10 with a reference-to-video endpoint, ordered by the better of their two Elos; Artificial Analysis publishes no reference-to-video leaderboard.",
     derived: true,
@@ -78,7 +78,7 @@ export const FRONTIER = {
   t2i: {
     leaderboardId: "AA-Image-T2I v2.1",
     sourceUrl: "https://artificialanalysis.ai/image/leaderboard/text-to-image",
-    capturedOn: "2026-12-08",
+    capturedOn: "2026-12-09",
     methodology:
       "Models are ranked using an Elo rating system derived from blind comparisons judged by our validated private evaluators.",
     entries: [
@@ -124,7 +124,7 @@ export const FRONTIER = {
         rank: 2,
         model: "GPT Image 2.6 Flare (max)",
         creator: "OpenAI",
-        elo: 1228,
+        elo: 1227,
         endpoints: [
           {
             provider: "fal",
@@ -198,24 +198,30 @@ export const FRONTIER = {
       },
       {
         rank: 4,
-        model: "MAI-Image-2.7",
-        creator: "Microsoft AI",
-        elo: 1214,
+        model: "Nano Banana 3",
+        creator: "Google",
+        elo: 1212,
         endpoints: [
           {
             provider: "fal",
-            dotPath: "microsoft.maiImage2p7.textToImage",
-            pricingKey: "microsoft/mai-image-2.7/text-to-image",
+            dotPath: "nanoBanana3.textToImage",
+            pricingKey: "google/nano-banana-3",
           },
           {
             provider: "wavespeed",
-            dotPath: "api.v3.microsoft.maiImage2p7.textToImage",
-            pricingKey: "microsoft/mai-image-2.7/text-to-image",
+            dotPath: "api.v3.google.nanoBanana3.textToImage",
+            pricingKey: "google/nano-banana-3/text-to-image",
           },
           {
-            provider: "machgen",
-            dotPath: "api.v0.generate",
-            modelId: "MAI-Image-2.7",
+            provider: "nunchux",
+            dotPath: "v2.google.v1beta.interactions",
+            modelId: "gemini-nano-banana-3",
+          },
+          {
+            provider: "google",
+            dotPath:
+              "v1.projects.locations.global.publishers.google.models.generateContent",
+            modelId: "gemini-nano-banana-3",
           },
         ],
       },
@@ -223,7 +229,7 @@ export const FRONTIER = {
         rank: 5,
         model: "GPT Image 2.5 Flare (max)",
         creator: "OpenAI",
-        elo: 1212,
+        elo: 1211,
         endpoints: [
           {
             provider: "fal",
@@ -259,9 +265,32 @@ export const FRONTIER = {
       },
       {
         rank: 6,
+        model: "MAI-Image-2.7",
+        creator: "Microsoft AI",
+        elo: 1206,
+        endpoints: [
+          {
+            provider: "fal",
+            dotPath: "microsoft.maiImage2p7.textToImage",
+            pricingKey: "microsoft/mai-image-2.7/text-to-image",
+          },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.microsoft.maiImage2p7.textToImage",
+            pricingKey: "microsoft/mai-image-2.7/text-to-image",
+          },
+          {
+            provider: "machgen",
+            dotPath: "api.v0.generate",
+            modelId: "MAI-Image-2.7",
+          },
+        ],
+      },
+      {
+        rank: 7,
         model: "GPT Image 2 (high)",
         creator: "OpenAI",
-        elo: 1197,
+        elo: 1198,
         endpoints: [
           {
             provider: "fal",
@@ -297,10 +326,10 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 7,
+        rank: 8,
         model: "FLUX 3.1 Image (Fast)",
         creator: "Black Forest Labs",
-        elo: 1184,
+        elo: 1186,
         endpoints: [
           {
             provider: "fal",
@@ -316,7 +345,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 8,
+        rank: 9,
         model: "FLUX 3.1 Image (Quality)",
         creator: "Black Forest Labs",
         elo: 1183,
@@ -335,10 +364,10 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 9,
+        rank: 10,
         model: "Kling Image 4.0",
         creator: "KlingAI",
-        elo: 1177,
+        elo: 1178,
         endpoints: [
           {
             provider: "fal",
@@ -374,56 +403,12 @@ export const FRONTIER = {
           },
         ],
       },
-      {
-        rank: 10,
-        model: "Nano Banana 2.1",
-        creator: "Google",
-        elo: 1172,
-        endpoints: [
-          {
-            provider: "fal",
-            dotPath: "nanoBanana2p1.textToImage",
-            pricingKey: "google/nano-banana-2.1",
-          },
-          {
-            provider: "kie",
-            dotPath: "api.v1.jobs.createTask",
-            modelId: "nano-banana-2-1",
-          },
-          {
-            provider: "machgen",
-            dotPath: "api.v0.generate",
-            modelId: "Nano-Banana-2.1",
-          },
-          {
-            provider: "wavespeed",
-            dotPath: "api.v3.google.nanoBanana2p1.textToImage",
-            pricingKey: "google/nano-banana-2.1/text-to-image",
-          },
-          {
-            provider: "nunchux",
-            dotPath: "v1.google.v1beta.interactions",
-            modelId: "gemini-nano-banana-2.1",
-          },
-          {
-            provider: "google",
-            dotPath:
-              "v1.projects.locations.global.publishers.google.models.generateContent",
-            modelId: "gemini-nano-banana-2.1",
-          },
-          {
-            provider: "googleflow",
-            dotPath: "v1.images",
-            modelId: "nano-banana-2",
-          },
-        ],
-      },
     ],
   },
   i2i: {
     leaderboardId: "AA-Image-Editing v2.1",
     sourceUrl: "https://artificialanalysis.ai/image/leaderboard/editing",
-    capturedOn: "2026-12-08",
+    capturedOn: "2026-12-09",
     methodology:
       "Ranks image models on editing an image from a text instruction, by Elo from pairwise human preference votes.",
     entries: [
@@ -431,7 +416,7 @@ export const FRONTIER = {
         rank: 1,
         model: "MAI-Image-2.7",
         creator: "Microsoft AI",
-        elo: 1218,
+        elo: 1217,
         endpoints: [
           {
             provider: "fal",
@@ -566,9 +551,38 @@ export const FRONTIER = {
       },
       {
         rank: 5,
+        model: "Nano Banana 3",
+        creator: "Google",
+        elo: 1189,
+        endpoints: [
+          {
+            provider: "fal",
+            dotPath: "nanoBanana3.edit",
+            pricingKey: "google/nano-banana-3/edit",
+          },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.google.nanoBanana3.edit",
+            pricingKey: "google/nano-banana-3/edit",
+          },
+          {
+            provider: "nunchux",
+            dotPath: "v2.google.v1beta.interactions",
+            modelId: "gemini-nano-banana-3",
+          },
+          {
+            provider: "google",
+            dotPath:
+              "v1.projects.locations.global.publishers.google.models.generateContent",
+            modelId: "gemini-nano-banana-3",
+          },
+        ],
+      },
+      {
+        rank: 6,
         model: "GPT Image 2.5 Flare (max)",
         creator: "OpenAI",
-        elo: 1188,
+        elo: 1189,
         endpoints: [
           {
             provider: "fal",
@@ -603,7 +617,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 6,
+        rank: 7,
         model: "Kling Image 4.0",
         creator: "KlingAI",
         elo: 1183,
@@ -643,10 +657,10 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 7,
+        rank: 8,
         model: "MAI-Image-2.7-Flash",
         creator: "Microsoft AI",
-        elo: 1178,
+        elo: 1179,
         endpoints: [
           {
             provider: "fal",
@@ -666,10 +680,10 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 8,
+        rank: 9,
         model: "FLUX 3.1 Image (Quality)",
         creator: "Black Forest Labs",
-        elo: 1171,
+        elo: 1170,
         endpoints: [
           {
             provider: "fal",
@@ -685,10 +699,10 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 9,
+        rank: 10,
         model: "FLUX 3.1 Image (Fast)",
         creator: "Black Forest Labs",
-        elo: 1162,
+        elo: 1161,
         endpoints: [
           {
             provider: "fal",
@@ -703,62 +717,30 @@ export const FRONTIER = {
           },
         ],
       },
-      {
-        rank: 10,
-        model: "Seedream 5.5",
-        creator: "ByteDance Seed",
-        elo: 1157,
-        endpoints: [
-          {
-            provider: "fal",
-            dotPath: "bytedance.seedream.v5p5.edit",
-            pricingKey: "bytedance/seedream/v5.5/edit",
-          },
-          {
-            provider: "kie",
-            dotPath: "api.v1.jobs.createTask",
-            modelId: "seedream/5-5-image-to-image",
-          },
-          {
-            provider: "wavespeed",
-            dotPath: "api.v3.bytedance.seedreamV5p5.edit",
-            pricingKey: "bytedance/seedream-v5.5/edit",
-          },
-          {
-            provider: "wavespeed",
-            dotPath: "api.v3.bytedance.seedreamV5p5.layerDecomposition",
-            pricingKey: "bytedance/seedream-v5.5/layer-decomposition",
-            note: "Separates a source image into a base and transparent layers. An optional prompt selects the objects or groups to isolate.",
-          },
-          {
-            provider: "machgen",
-            dotPath: "api.v0.generate",
-            modelId: "Seedream-5.5",
-          },
-          {
-            provider: "nunchux",
-            dotPath: "v2.bytedance.images.generations",
-            modelId: "dola-seedream-5-5-261028",
-          },
-        ],
-      },
     ],
   },
   t2v: {
     leaderboardId: "AA-Video-T2V v2.1",
     sourceUrl: "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-    capturedOn: "2026-12-08",
+    capturedOn: "2026-12-09",
     methodology: "Elo from blind comparisons by validated private evaluators.",
     entries: [
       {
         rank: 1,
+        model: "Agnes Video 3.0 Preview",
+        creator: "Sapiens AI",
+        elo: 1178,
+        endpoints: [],
+      },
+      {
+        rank: 2,
         model: "Utopai X",
         creator: "Utopai Studios",
         elo: 1172,
         endpoints: [],
       },
       {
-        rank: 2,
+        rank: 3,
         model: "Wan 3.0",
         creator: "Alibaba",
         elo: 1172,
@@ -822,7 +804,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 3,
+        rank: 4,
         model: "MiniMax H3 (768p)",
         creator: "MiniMax",
         elo: 1163,
@@ -861,7 +843,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 4,
+        rank: 5,
         model: "Hyperflow H3",
         creator: "Video Rebirth",
         elo: 1156,
@@ -876,7 +858,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 5,
+        rank: 6,
         model: "Dreamina Seedance 2.5",
         creator: "ByteDance Seed",
         elo: 1151,
@@ -914,7 +896,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 6,
+        rank: 7,
         model: "FLUX 3 Max",
         creator: "Fal",
         elo: 1151,
@@ -927,7 +909,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 7,
+        rank: 8,
         model: "Gemini Omni Flash 1.2",
         creator: "Google",
         elo: 1150,
@@ -965,7 +947,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 8,
+        rank: 9,
         model: "MAGI-2",
         creator: "Sand.ai",
         elo: 1149,
@@ -978,7 +960,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 9,
+        rank: 10,
         model: "MiniMax H3 Max",
         creator: "Fal",
         elo: 1147,
@@ -995,30 +977,12 @@ export const FRONTIER = {
           },
         ],
       },
-      {
-        rank: 10,
-        model: "HeyGen Video 1",
-        creator: "HeyGen",
-        elo: 1147,
-        endpoints: [
-          {
-            provider: "fal",
-            dotPath: "heygen.heygenVideo.textToVideo",
-            pricingKey: "heygen/heygen-video/text-to-video",
-          },
-          {
-            provider: "wavespeed",
-            dotPath: "api.v3.heygen.video1p0.textToVideo",
-            pricingKey: "heygen/video-1.0/text-to-video",
-          },
-        ],
-      },
     ],
   },
   i2v: {
     leaderboardId: "AA-Video-I2V v2.1",
     sourceUrl: "https://artificialanalysis.ai/video/leaderboard/image-to-video",
-    capturedOn: "2026-12-08",
+    capturedOn: "2026-12-09",
     methodology: "Elo from blind comparisons by validated private evaluators.",
     entries: [
       {
@@ -1274,7 +1238,7 @@ export const FRONTIER = {
   v2v: {
     leaderboardId: "AA-Video-Editing v1.2",
     sourceUrl: "https://artificialanalysis.ai/video/leaderboard/video-editing",
-    capturedOn: "2026-12-08",
+    capturedOn: "2026-12-09",
     methodology:
       "Ranks video models on editing a video from a text instruction, audio kept, by Elo from pairwise human preference votes.",
     entries: [
@@ -1282,7 +1246,7 @@ export const FRONTIER = {
         rank: 1,
         model: "Wan 3.0",
         creator: "Alibaba",
-        elo: 1215,
+        elo: 1216,
         endpoints: [
           {
             provider: "wavespeed",
@@ -1359,7 +1323,7 @@ export const FRONTIER = {
         rank: 3,
         model: "Dreamina Seedance 2.5",
         creator: "ByteDance Seed",
-        elo: 1166,
+        elo: 1167,
         endpoints: [
           {
             provider: "fal",
@@ -1392,7 +1356,7 @@ export const FRONTIER = {
         rank: 4,
         model: "Hyperflow H3",
         creator: "Video Rebirth",
-        elo: 1165,
+        elo: 1163,
         endpoints: [
           {
             provider: "machgen",
@@ -1407,7 +1371,7 @@ export const FRONTIER = {
         rank: 5,
         model: "Gemini Omni Flash 1.1",
         creator: "Google",
-        elo: 1157,
+        elo: 1155,
         endpoints: [
           {
             provider: "fal",
@@ -1435,7 +1399,7 @@ export const FRONTIER = {
         rank: 6,
         model: "MiniMax H3 (768p)",
         creator: "MiniMax",
-        elo: 1148,
+        elo: 1149,
         endpoints: [
           {
             provider: "wavespeed",
@@ -1448,7 +1412,7 @@ export const FRONTIER = {
         rank: 7,
         model: "HappyHorse-1.0",
         creator: "Alibaba-ATH",
-        elo: 1099,
+        elo: 1097,
         endpoints: [
           {
             provider: "fal",
@@ -1481,7 +1445,7 @@ export const FRONTIER = {
         rank: 8,
         model: "Wan 2.7",
         creator: "Alibaba",
-        elo: 1083,
+        elo: 1082,
         endpoints: [
           {
             provider: "fal",
@@ -1514,7 +1478,7 @@ export const FRONTIER = {
         rank: 9,
         model: "Pika H3 Flex",
         creator: "Pika Art",
-        elo: 1073,
+        elo: 1074,
         endpoints: [
           {
             provider: "machgen",
@@ -1548,7 +1512,7 @@ export const FRONTIER = {
   r2v: {
     leaderboardId: "",
     sourceUrl: "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-    capturedOn: "2026-12-08",
+    capturedOn: "2026-12-09",
     methodology:
       "Derived: models from the text-to-video and image-to-video top 10 with a reference-to-video endpoint, ordered by the better of their two Elos; Artificial Analysis publishes no reference-to-video leaderboard.",
     entries: [
@@ -1779,24 +1743,6 @@ export const FRONTIER = {
       },
       {
         rank: 8,
-        model: "HeyGen Video 1",
-        creator: "HeyGen",
-        elo: 1147,
-        endpoints: [
-          {
-            provider: "fal",
-            dotPath: "heygen.heygenVideo.referenceToVideo",
-            pricingKey: "heygen/heygen-video/reference-to-video",
-          },
-          {
-            provider: "wavespeed",
-            dotPath: "api.v3.heygen.video1p0.referenceToVideo",
-            pricingKey: "heygen/video-1.0/reference-to-video",
-          },
-        ],
-      },
-      {
-        rank: 9,
         model: "Dreamina Seedance 2.0",
         creator: "ByteDance Seed",
         elo: 1141,
@@ -1829,7 +1775,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 10,
+        rank: 9,
         model: "Kling 4.0",
         creator: "KlingAI",
         elo: 1140,
@@ -1873,6 +1819,39 @@ export const FRONTIER = {
             provider: "nunchux",
             dotPath: "v2.klingai.omniVideo.kling4p0Flash",
             pricingKey: "klingai/omni-video/kling-4.0-flash",
+          },
+        ],
+      },
+      {
+        rank: 10,
+        model: "Dreamina Seedance 2.5 Flash (720p)",
+        creator: "ByteDance Seed",
+        elo: 1130,
+        endpoints: [
+          {
+            provider: "fal",
+            dotPath: "bytedance.seedance2p5.flash.referenceToVideo",
+            pricingKey: "bytedance/seedance-2.5/flash/reference-to-video",
+          },
+          {
+            provider: "kie",
+            dotPath: "api.v1.jobs.createTask",
+            modelId: "bytedance/seedance-2-5-flash",
+          },
+          {
+            provider: "machgen",
+            dotPath: "api.v0.generate",
+            modelId: "Seedance-2.5-Flash",
+          },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.bytedance.seedance2p5Flash.referenceToVideo",
+            pricingKey: "bytedance/seedance-2.5-flash/reference-to-video",
+          },
+          {
+            provider: "nunchux",
+            dotPath: "v2.bytedance.contents.generations.tasks",
+            modelId: "dreamina-seedance-2-5-flash-261115",
           },
         ],
       },

@@ -38,11 +38,11 @@ describe("apicity frontier", () => {
     expect(table).toContain("i2v");
     expect(table).toContain("image-to-video");
     expect(table).toContain("7/10");
-    expect(table).toContain("9/10");
+    expect(table).toContain("8/10");
     expect(table).toContain("10/10");
     expect(table).toContain("derived");
-    expect(table).toContain("2026-12-08");
-    expect(table).toMatch(/derived\s+2026-12-08\s+10\/10/);
+    expect(table).toContain("2026-12-09");
+    expect(table).toMatch(/derived\s+2026-12-09\s+10\/10/);
     expect(table).not.toContain("0/0");
     expect(table).not.toContain("present");
   });
@@ -67,20 +67,20 @@ describe("apicity frontier", () => {
       "r2v",
     ]);
     const i2v = envelope.data.find((row) => row.type === "i2v");
-    expect(i2v).toMatchObject({ models: "7/10", captured: "2026-12-08" });
+    expect(i2v).toMatchObject({ models: "7/10", captured: "2026-12-09" });
     const t2i = envelope.data.find((row) => row.type === "t2i");
-    expect(t2i).toMatchObject({ models: "10/10", captured: "2026-12-08" });
+    expect(t2i).toMatchObject({ models: "10/10", captured: "2026-12-09" });
     const i2i = envelope.data.find((row) => row.type === "i2i");
-    expect(i2i).toMatchObject({ models: "10/10", captured: "2026-12-08" });
+    expect(i2i).toMatchObject({ models: "10/10", captured: "2026-12-09" });
     const t2v = envelope.data.find((row) => row.type === "t2v");
-    expect(t2v).toMatchObject({ models: "9/10", captured: "2026-12-08" });
+    expect(t2v).toMatchObject({ models: "8/10", captured: "2026-12-09" });
     const v2v = envelope.data.find((row) => row.type === "v2v");
-    expect(v2v).toMatchObject({ models: "10/10", captured: "2026-12-08" });
+    expect(v2v).toMatchObject({ models: "10/10", captured: "2026-12-09" });
     const derived = envelope.data.find((row) => row.type === "r2v");
     expect(derived).toMatchObject({
       leaderboard: "derived",
       models: "10/10",
-      captured: "2026-12-08",
+      captured: "2026-12-09",
     });
   });
 
@@ -218,7 +218,12 @@ describe("apicity frontier", () => {
     expect(table).toContain("GPT Image 2.5 Sunburst (max)");
     expect(table).toContain("openai.gptImage2p5.sunburst.textToImage");
     expect(table).toContain("gpt-image-2-5-sunburst-text-to-image");
-    expect(table).toContain("nano-banana-2");
+    // Nano Banana 3 entered at #4 on 2026-12-09; Nano Banana 2.1 left.
+    expect(table).toContain("nanoBanana3.textToImage");
+    expect(table).toContain("api.v3.google.nanoBanana3.textToImage");
+    expect(table).toContain("v2.google.v1beta.interactions");
+    expect(table).toContain("gemini-nano-banana-3");
+    expect(table).not.toContain("Nano Banana 2.1");
     expect(table).toContain("v1.images");
     expect(table).toContain("openai.gptImage2");
     expect(table).not.toContain("grok-imagine-image-2.0");
@@ -249,7 +254,9 @@ describe("apicity frontier", () => {
     expect(table).toContain("microsoft.maiImage2p7.edit");
     expect(table).toContain("microsoft.maiImage2p7.flash.edit");
     expect(table).toContain("kling.v4.imageToImage");
-    expect(table).toContain("bytedance.seedream.v5p5.edit");
+    // Nano Banana 3 entered at #5 on 2026-12-09; Seedream 5.5 left.
+    expect(table).toContain("nanoBanana3.edit");
+    expect(table).not.toContain("bytedance.seedream.v5p5.edit");
     expect(table).toContain("blackforestlabs.flux3p1.editImage");
     expect(table).toContain("blackforestlabs.flux3p1.fast.editImage");
     expect(table).not.toContain("not yet in apicity");
@@ -273,7 +280,11 @@ describe("apicity frontier", () => {
     expect(table).not.toContain("api.v3.skyworkAi.skyreelsV4.textToVideo");
     expect(table).toContain("MiniMax-H3-Turbo (hyperflow)");
     expect(table).toContain("api.v3.sandAi.magi2.textToVideo");
-    expect(table).toContain("not yet in apicity: Utopai X");
+    // HeyGen Video 1 left the t2v board on 2026-12-09.
+    expect(table).not.toContain("heygen.heygenVideo.textToVideo");
+    expect(table).toContain(
+      "not yet in apicity: Agnes Video 3.0 Preview, Utopai X"
+    );
     expect(table).not.toContain("Pika H3 Flex");
   });
 
@@ -353,14 +364,22 @@ describe("apicity frontier", () => {
         }),
       })
     );
-    expect(
-      envelope.data.some(
-        (row) => row.model === "Dreamina Seedance 2.5 Flash (720p)"
-      )
-    ).toBe(false);
+    // HeyGen Video 1 fell to 1125 (its i2v Elo) when it left t2v on
+    // 2026-12-09, below Dreamina Seedance 2.5 Flash (720p)'s 1130.
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
         rank: 10,
+        model: "Dreamina Seedance 2.5 Flash (720p)",
+        provider: "fal",
+        dotPath: "bytedance.seedance2p5.flash.referenceToVideo",
+      })
+    );
+    expect(envelope.data.some((row) => row.model === "HeyGen Video 1")).toBe(
+      false
+    );
+    expect(envelope.data).toContainEqual(
+      expect.objectContaining({
+        rank: 9,
         model: "Kling 4.0",
         provider: "fal",
         dotPath: "kling.v4.referenceToVideo",
@@ -368,7 +387,7 @@ describe("apicity frontier", () => {
     );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 10,
+        rank: 9,
         model: "Kling 4.0",
         provider: "kie",
         modelId: "kling-4.0/flash-reference-to-video",
@@ -438,11 +457,10 @@ describe("apicity frontier", () => {
         ).toBe(true);
       }
       if (type === "i2i") {
+        // Seedream 5.5 left the i2i board on 2026-12-09.
         expect(
-          envelope.data.some(
-            (row) => row.modelId === "Seedream-5.5" && row.adapter === undefined
-          )
-        ).toBe(true);
+          envelope.data.some((row) => row.modelId === "Seedream-5.5")
+        ).toBe(false);
         expect(
           envelope.data.some(
             (row) =>
@@ -466,7 +484,7 @@ describe("apicity frontier", () => {
       }
       counts[type] = envelope.data.length;
     }
-    expect(counts).toEqual({ t2i: 7, i2i: 7, t2v: 5, i2v: 4, v2v: 4, r2v: 6 });
+    expect(counts).toEqual({ t2i: 6, i2i: 6, t2v: 5, i2v: 4, v2v: 4, r2v: 7 });
   });
 
   it("rejects an unknown type and names the six codes", async () => {

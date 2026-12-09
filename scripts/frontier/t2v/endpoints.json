@@ -1,4 +1,5 @@
 {
+  "Agnes Video 3.0 Preview": [],
   "Utopai X": [],
   "Wan 3.0": [
     {
@@ -188,18 +189,6 @@
       "provider": "fal",
       "dotPath": "minimax.h3MaxTurbo.textToVideo",
       "pricingKey": "minimax/h3-max-turbo/text-to-video"
-    }
-  ],
-  "HeyGen Video 1": [
-    {
-      "provider": "fal",
-      "dotPath": "heygen.heygenVideo.textToVideo",
-      "pricingKey": "heygen/heygen-video/text-to-video"
-    },
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.heygen.video1p0.textToVideo",
-      "pricingKey": "heygen/video-1.0/text-to-video"
     }
   ]
 }

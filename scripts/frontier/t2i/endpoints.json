@@ -95,21 +95,26 @@
       "modelId": "gpt-image-2.5-sunburst"
     }
   ],
-  "MAI-Image-2.7": [
+  "Nano Banana 3": [
     {
       "provider": "fal",
-      "dotPath": "microsoft.maiImage2p7.textToImage",
-      "pricingKey": "microsoft/mai-image-2.7/text-to-image"
+      "dotPath": "nanoBanana3.textToImage",
+      "pricingKey": "google/nano-banana-3"
     },
     {
       "provider": "wavespeed",
-      "dotPath": "api.v3.microsoft.maiImage2p7.textToImage",
-      "pricingKey": "microsoft/mai-image-2.7/text-to-image"
+      "dotPath": "api.v3.google.nanoBanana3.textToImage",
+      "pricingKey": "google/nano-banana-3/text-to-image"
     },
     {
-      "provider": "machgen",
-      "dotPath": "api.v0.generate",
-      "modelId": "MAI-Image-2.7"
+      "provider": "nunchux",
+      "dotPath": "v2.google.v1beta.interactions",
+      "modelId": "gemini-nano-banana-3"
+    },
+    {
+      "provider": "google",
+      "dotPath": "v1.projects.locations.global.publishers.google.models.generateContent",
+      "modelId": "gemini-nano-banana-3"
     }
   ],
   "GPT Image 2.5 Flare (max)": [
@@ -142,6 +147,23 @@
       "provider": "nunchux",
       "dotPath": "v2.openai.images.generations",
       "modelId": "gpt-image-2.5-flare"
+    }
+  ],
+  "MAI-Image-2.7": [
+    {
+      "provider": "fal",
+      "dotPath": "microsoft.maiImage2p7.textToImage",
+      "pricingKey": "microsoft/mai-image-2.7/text-to-image"
+    },
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.microsoft.maiImage2p7.textToImage",
+      "pricingKey": "microsoft/mai-image-2.7/text-to-image"
+    },
+    {
+      "provider": "machgen",
+      "dotPath": "api.v0.generate",
+      "modelId": "MAI-Image-2.7"
     }
   ],
   "GPT Image 2 (high)": [
@@ -235,43 +257,6 @@
       "provider": "nunchux",
       "dotPath": "v2.klingai.imageGeneration.klingImage4p0",
       "pricingKey": "klingai/image-generation/kling-image-4.0"
-    }
-  ],
-  "Nano Banana 2.1": [
-    {
-      "provider": "fal",
-      "dotPath": "nanoBanana2p1.textToImage",
-      "pricingKey": "google/nano-banana-2.1"
-    },
-    {
-      "provider": "kie",
-      "dotPath": "api.v1.jobs.createTask",
-      "modelId": "nano-banana-2-1"
-    },
-    {
-      "provider": "machgen",
-      "dotPath": "api.v0.generate",
-      "modelId": "Nano-Banana-2.1"
-    },
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.google.nanoBanana2p1.textToImage",
-      "pricingKey": "google/nano-banana-2.1/text-to-image"
-    },
-    {
-      "provider": "nunchux",
-      "dotPath": "v1.google.v1beta.interactions",
-      "modelId": "gemini-nano-banana-2.1"
-    },
-    {
-      "provider": "google",
-      "dotPath": "v1.projects.locations.global.publishers.google.models.generateContent",
-      "modelId": "gemini-nano-banana-2.1"
-    },
-    {
-      "provider": "googleflow",
-      "dotPath": "v1.images",
-      "modelId": "nano-banana-2"
     }
   ]
 }

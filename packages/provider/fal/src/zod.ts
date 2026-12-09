@@ -20989,7 +20989,79 @@ export type FalHeygenV3VideoAgentParsedRequest = z.output<
   typeof FalHeygenV3VideoAgentRequestSchema
 >;
 
+// Sand.ai MAGI-2 image-to-video: one 1080p clip from a start frame and an
+// optional end frame. Pinned to the live queue OpenAPI Magi2ImageToVideoInput
+// read on 2026-12-09
+// (sha256 b0d0d6016ffbbd8264280af7fbb727478f19ba4e4717971968c8fdc396a6ba06).
+// Field order follows x-fal-order-properties. Free 422 pairing probes the
+// same day confirmed the bounds below: a missing or null image_url, duration
+// 3, 31, 4.5 or null, a 15001-character prompt, seed -1, 4294967296 or 1.5,
+// aspect_ratio "2:1", "auto" or null, a null generate_audio or
+// enable_safety_checker, and the string "maybe" for any boolean were refused;
+// duration 4 and 30, a 15000-character, empty or null prompt, seed 0,
+// 4294967295 or null, and a null end_image_url or enable_prompt_expansion
+// passed, and an unknown resolution field was ignored. fal coerced the string
+// "5" for duration and accepted an image_url or end_image_url without a URL
+// scheme at validation; the schema keeps the OpenAPI's integer and plain
+// strings. prompt stays optional as the OpenAPI has it, although two
+// prompt-less calls that day failed with a free 500 downstream_service_error
+// and the same call with a prompt succeeded.
+// Docs: https://fal.ai/models/sand-ai/magi-2/image-to-video/api
+export const FalSandAiMagi2ImageToVideoRequestSchema = z.object({
+  prompt: z
+    .string()
+    .max(15000)
+    .nullish()
+    .describe("Optional text prompt describing the motion."),
+  duration: z
+    .number()
+    .int()
+    .min(4)
+    .max(30)
+    .default(5)
+    .describe("Video duration in seconds."),
+  generate_audio: z
+    .boolean()
+    .default(true)
+    .describe("Whether to generate a synchronized audio track."),
+  enable_prompt_expansion: z
+    .boolean()
+    .nullish()
+    .describe(
+      "Let Sand AI rewrite the prompt. Leave unset for the model default."
+    ),
+  seed: z
+    .number()
+    .int()
+    .min(0)
+    .max(4294967295)
+    .nullish()
+    .describe("Random seed. Leave unset for a random seed."),
+  enable_safety_checker: z
+    .boolean()
+    .default(true)
+    .describe("Authorized callers may set false to request relaxed screening."),
+  image_url: z.string().describe("Image used as the first frame of the video."),
+  end_image_url: z
+    .string()
+    .nullish()
+    .describe("Optional image used as the last frame of the video."),
+  aspect_ratio: z
+    .enum(["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"])
+    .default("16:9")
+    .describe("Aspect ratio of the generated video."),
+});
+export type FalSandAiMagi2ImageToVideoRequest = z.input<
+  typeof FalSandAiMagi2ImageToVideoRequestSchema
+>;
+export type FalSandAiMagi2ImageToVideoRequestInput =
+  FalSandAiMagi2ImageToVideoRequest;
+export type FalSandAiMagi2ImageToVideoParsedRequest = z.output<
+  typeof FalSandAiMagi2ImageToVideoRequestSchema
+>;
+
 export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
+  "sand-ai/magi-2/image-to-video": FalSandAiMagi2ImageToVideoRequestSchema,
   "openai/gpt-image-2": FalOpenaiGptImage2RequestSchema,
   "openai/gpt-image-2/edit": FalOpenaiGptImage2EditRequestSchema,
   "fal-ai/heygen/v3/video-agent": FalHeygenV3VideoAgentRequestSchema,

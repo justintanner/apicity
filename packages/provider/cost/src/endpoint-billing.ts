@@ -24,6 +24,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "fal",
     {
       kind: "metered",
+      unit: "seconds",
+      source: {
+        url: "https://api.fal.ai/v1/models/pricing",
+        asOf: "2026-12-09",
+      },
+    },
+    ["POST sandAi.magi2.imageToVideo"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
       unit: "units",
       reason:
         "Token-billed at $1.764/1M input, $8.823/1M text+thinking output, and $35.294/1M image output ($1 per billable unit)",

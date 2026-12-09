@@ -2885,6 +2885,15 @@ export const fal: Record<string, ModelPricing> = {
   "kling/v4/text-to-image": klingV4Image("text-to-image"),
   "kling/v4/reference-to-video": klingV4Video("reference-to-video"),
   "kling/v4/flash/image-to-video": klingV4FlashVideo("image-to-video"),
+  // Sand.ai MAGI-2 renders 1080p only, at $0.10 per output second with or
+  // without the generated audio (card and pricing API, 2026-12-09). Duration
+  // is an integer from 4 to 30 seconds, 5 by default.
+  "sand-ai/magi-2/image-to-video": perSecond(
+    "sand-ai/magi-2/image-to-video",
+    0.1,
+    numericSeconds(5),
+    "2026-12-09"
+  ),
   "kling/v4/flash/text-to-video": klingV4FlashVideo("text-to-video"),
   // The 3 s source-only recording quotes 6 seconds at the card rate. The
   // usage receipt represents the same charge as 4.0213 units at $0.094.

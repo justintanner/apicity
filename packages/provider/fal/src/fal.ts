@@ -143,6 +143,8 @@ import {
   FalNanoBanana3TextToImageResponse,
   FalNanoBanana3EditRequest,
   FalNanoBanana3EditResponse,
+  FalNanoBanana3UpsampleRequest,
+  FalNanoBanana3UpsampleResponse,
   FalNanoBanana2p1EditRequest,
   FalNanoBanana2p1EditResponse,
   FalNanoBanana2p1TextToImageRequest,
@@ -682,6 +684,7 @@ import {
   FalViduQ4ImageToVideoRequestSchema,
   FalNanoBanana3TextToImageRequestSchema,
   FalNanoBanana3EditRequestSchema,
+  FalNanoBanana3UpsampleRequestSchema,
   FalNanoBanana2p1EditRequestSchema,
   FalNanoBanana2p1TextToImageRequestSchema,
   FalMurekaApiGeneratePodcastRequestSchema,
@@ -4221,6 +4224,19 @@ export function createFal(opts: FalOptions): FalProvider {
   });
 
   // sig-ok: stylistic dotPath divergence from URL
+  // POST https://fal.run/google/nano-banana-3/upsample
+  // Docs: https://fal.ai/models/google/nano-banana-3/upsample/api
+  const nanoBanana3Upsample = jsonBody<
+    FalNanoBanana3UpsampleRequest,
+    FalNanoBanana3UpsampleResponse
+  >(
+    "POST",
+    "/google/nano-banana-3/upsample",
+    FalNanoBanana3UpsampleRequestSchema,
+    { base: runBaseURL }
+  );
+
+  // sig-ok: stylistic dotPath divergence from URL
   // POST https://fal.run/google/nano-banana-2.1
   // Docs: https://fal.ai/models/google/nano-banana-2.1/api
   const nanoBanana2p1TextToImage = jsonBody<
@@ -5254,6 +5270,10 @@ export function createFal(opts: FalOptions): FalProvider {
       // POST https://fal.run/google/nano-banana-3/edit
       // Docs: https://fal.ai/models/google/nano-banana-3/edit/api
       edit: nanoBanana3Edit,
+      // sig-ok: stylistic dotPath divergence from URL
+      // POST https://fal.run/google/nano-banana-3/upsample
+      // Docs: https://fal.ai/models/google/nano-banana-3/upsample/api
+      upsample: nanoBanana3Upsample,
     },
     nanoBanana2p1: {
       // sig-ok: stylistic dotPath divergence from URL

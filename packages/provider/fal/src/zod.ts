@@ -13383,6 +13383,51 @@ export type FalNanoBanana3EditParsedRequest = z.output<
   typeof FalNanoBanana3EditRequestSchema
 >;
 
+// Pinned to the live queue OpenAPI read on 2026-12-09
+// (sha256 01c8221baf10abec14e380aef964f7a6e992304ca0eea2f4e97863860e2cea8c). Field order follows x-fal-order-properties.
+// Free 422 pairing probes the same day confirmed every bound below: 0 and 15
+// image_urls, a missing image_urls, resolution "1K" and safety_tolerance "7"
+// were refused, and 14 image_urls passed. Upsampling takes no prompt or
+// thinking level; "8K requires at least a 2K-tier input image" depends on the
+// input's pixels, which no local check can read.
+// Docs: https://fal.ai/models/google/nano-banana-3/upsample/api
+export const FalNanoBanana3UpsampleRequestSchema = z.object({
+  image_urls: z
+    .array(z.string())
+    .min(1)
+    .max(14)
+    .describe(
+      "1 to 14 input images to upscale while preserving composition and aspect ratio."
+    ),
+  resolution: z
+    .enum(["2K", "4K", "8K"])
+    .default("2K")
+    .describe(
+      "Target upscale resolution tier (`2K`, `4K`, or `8K`). `8K` requires at least a `2K`-tier input image."
+    ),
+  output_format: z
+    .enum(["jpeg", "png", "webp"])
+    .default("png")
+    .describe("The format of the upscaled output images."),
+  sync_mode: z
+    .boolean()
+    .default(false)
+    .describe(
+      "If `True`, return data URIs directly instead of uploading to CDN."
+    ),
+  safety_tolerance: z
+    .enum(["1", "2", "3", "4", "5", "6"])
+    .default("4")
+    .describe("The safety tolerance level for the upsampling request."),
+});
+export type FalNanoBanana3UpsampleRequest = z.input<
+  typeof FalNanoBanana3UpsampleRequestSchema
+>;
+export type FalNanoBanana3UpsampleRequestInput = FalNanoBanana3UpsampleRequest;
+export type FalNanoBanana3UpsampleParsedRequest = z.output<
+  typeof FalNanoBanana3UpsampleRequestSchema
+>;
+
 // Pinned to the live queue OpenAPI read on 2026-10-15
 // (sha256 1c5ec483eb4aa2e6efbd59994755d1afaea973d23cda42c6269f43cd0772253b). Field order follows x-fal-order-properties.
 // Docs: https://fal.ai/models/google/nano-banana-2.1/api
@@ -20526,6 +20571,7 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "fal-ai/vidu/q4/image-to-video": FalViduQ4ImageToVideoRequestSchema,
   "google/nano-banana-3": FalNanoBanana3TextToImageRequestSchema,
   "google/nano-banana-3/edit": FalNanoBanana3EditRequestSchema,
+  "google/nano-banana-3/upsample": FalNanoBanana3UpsampleRequestSchema,
   "google/nano-banana-2.1/edit": FalNanoBanana2p1EditRequestSchema,
   "google/nano-banana-2.1": FalNanoBanana2p1TextToImageRequestSchema,
   "mureka/api/generate/podcast": FalMurekaApiGeneratePodcastRequestSchema,

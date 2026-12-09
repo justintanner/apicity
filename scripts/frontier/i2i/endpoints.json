@@ -112,6 +112,28 @@
       "modelId": "gpt-image-2.5-sunburst"
     }
   ],
+  "Nano Banana 3": [
+    {
+      "provider": "fal",
+      "dotPath": "nanoBanana3.edit",
+      "pricingKey": "google/nano-banana-3/edit"
+    },
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.google.nanoBanana3.edit",
+      "pricingKey": "google/nano-banana-3/edit"
+    },
+    {
+      "provider": "nunchux",
+      "dotPath": "v2.google.v1beta.interactions",
+      "modelId": "gemini-nano-banana-3"
+    },
+    {
+      "provider": "google",
+      "dotPath": "v1.projects.locations.global.publishers.google.models.generateContent",
+      "modelId": "gemini-nano-banana-3"
+    }
+  ],
   "GPT Image 2.5 Flare (max)": [
     {
       "provider": "fal",
@@ -219,39 +241,6 @@
       "dotPath": "api.v3.blackForestLabs.flux3p1Image.edit",
       "pricingKey": "black-forest-labs/flux-3.1-image/edit",
       "note": "WaveSpeed serves Quality and Fast on one endpoint. Pass mode=\"fast\" for Fast; omitting mode selects Quality."
-    }
-  ],
-  "Seedream 5.5": [
-    {
-      "provider": "fal",
-      "dotPath": "bytedance.seedream.v5p5.edit",
-      "pricingKey": "bytedance/seedream/v5.5/edit"
-    },
-    {
-      "provider": "kie",
-      "dotPath": "api.v1.jobs.createTask",
-      "modelId": "seedream/5-5-image-to-image"
-    },
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.bytedance.seedreamV5p5.edit",
-      "pricingKey": "bytedance/seedream-v5.5/edit"
-    },
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.bytedance.seedreamV5p5.layerDecomposition",
-      "pricingKey": "bytedance/seedream-v5.5/layer-decomposition",
-      "note": "Separates a source image into a base and transparent layers. An optional prompt selects the objects or groups to isolate."
-    },
-    {
-      "provider": "machgen",
-      "dotPath": "api.v0.generate",
-      "modelId": "Seedream-5.5"
-    },
-    {
-      "provider": "nunchux",
-      "dotPath": "v2.bytedance.images.generations",
-      "modelId": "dola-seedream-5-5-261028"
     }
   ]
 }

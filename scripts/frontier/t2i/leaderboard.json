@@ -1,7 +1,7 @@
 {
   "leaderboardId": "AA-Image-T2I v2.1",
   "sourceUrl": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
-  "capturedOn": "2026-12-08",
+  "capturedOn": "2026-12-09",
   "methodology": "Models are ranked using an Elo rating system derived from blind comparisons judged by our validated private evaluators.",
   "entries": [
     {
@@ -14,7 +14,7 @@
       "rank": 2,
       "model": "GPT Image 2.6 Flare (max)",
       "creator": "OpenAI",
-      "elo": 1228
+      "elo": 1227
     },
     {
       "rank": 3,
@@ -24,45 +24,45 @@
     },
     {
       "rank": 4,
-      "model": "MAI-Image-2.7",
-      "creator": "Microsoft AI",
-      "elo": 1214
+      "model": "Nano Banana 3",
+      "creator": "Google",
+      "elo": 1212
     },
     {
       "rank": 5,
       "model": "GPT Image 2.5 Flare (max)",
       "creator": "OpenAI",
-      "elo": 1212
+      "elo": 1211
     },
     {
       "rank": 6,
-      "model": "GPT Image 2 (high)",
-      "creator": "OpenAI",
-      "elo": 1197
+      "model": "MAI-Image-2.7",
+      "creator": "Microsoft AI",
+      "elo": 1206
     },
     {
       "rank": 7,
-      "model": "FLUX 3.1 Image (Fast)",
-      "creator": "Black Forest Labs",
-      "elo": 1184
+      "model": "GPT Image 2 (high)",
+      "creator": "OpenAI",
+      "elo": 1198
     },
     {
       "rank": 8,
+      "model": "FLUX 3.1 Image (Fast)",
+      "creator": "Black Forest Labs",
+      "elo": 1186
+    },
+    {
+      "rank": 9,
       "model": "FLUX 3.1 Image (Quality)",
       "creator": "Black Forest Labs",
       "elo": 1183
     },
     {
-      "rank": 9,
+      "rank": 10,
       "model": "Kling Image 4.0",
       "creator": "KlingAI",
-      "elo": 1177
-    },
-    {
-      "rank": 10,
-      "model": "Nano Banana 2.1",
-      "creator": "Google",
-      "elo": 1172
+      "elo": 1178
     }
   ]
 }

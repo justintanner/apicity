@@ -257,6 +257,9 @@ export type {
   FalNanoBanana3SvgLayeringRequest,
   FalNanoBanana3SvgLayeringRequestInput,
   FalNanoBanana3SvgLayeringParsedRequest,
+  FalNanoBanana3DensePerceptionRequest,
+  FalNanoBanana3DensePerceptionRequestInput,
+  FalNanoBanana3DensePerceptionParsedRequest,
   FalNanoBanana2p1EditRequest,
   FalNanoBanana2p1TextToImageRequest,
   FalNanoBanana2p1EditRequestInput,
@@ -1093,6 +1096,7 @@ import type {
   FalNanoBanana3SegmentRequest,
   FalNanoBanana3LayerDecompositionRequest,
   FalNanoBanana3SvgLayeringRequest,
+  FalNanoBanana3DensePerceptionRequest,
   FalNanoBanana2p1EditRequest,
   FalNanoBanana2p1TextToImageRequest,
   FalMurekaApiGeneratePodcastRequest,
@@ -7067,6 +7071,29 @@ type FalNanoBanana3SvgLayeringFn = ((
   schema: ApicitySchema<FalNanoBanana3SvgLayeringRequest>;
 };
 
+export interface FalNanoBanana3DensePerceptionResponse {
+  /** Lossless PNG perception map aligned 1:1 with the input image. */
+  image: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+    width?: number | null;
+    height?: number | null;
+  };
+  /** The dense visual perception task that produced this map. */
+  task: "instance_segmentation" | "metric_depth" | "surface_normals";
+  /** Optional text description returned by the model (default ""). */
+  description?: string;
+}
+
+type FalNanoBanana3DensePerceptionFn = ((
+  params: FalNanoBanana3DensePerceptionRequest,
+  signal?: AbortSignal
+) => Promise<FalNanoBanana3DensePerceptionResponse>) & {
+  schema: ApicitySchema<FalNanoBanana3DensePerceptionRequest>;
+};
+
 export interface FalRunNanoBanana3Namespace {
   textToImage: FalNanoBanana3TextToImageFn;
   edit: FalNanoBanana3EditFn;
@@ -7074,6 +7101,7 @@ export interface FalRunNanoBanana3Namespace {
   segment: FalNanoBanana3SegmentFn;
   layerDecomposition: FalNanoBanana3LayerDecompositionFn;
   svgLayering: FalNanoBanana3SvgLayeringFn;
+  densePerception: FalNanoBanana3DensePerceptionFn;
 }
 export interface FalRunNamespace {
   nanoBanana3: FalRunNanoBanana3Namespace;

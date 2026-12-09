@@ -737,6 +737,7 @@ fal	nanoBanana2Lite.edit	POST	prohibitive	Media-generation marketplace (image/vi
 fal	nanoBanana2Lite.textToImage	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	nanoBanana2p1.edit	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	nanoBanana2p1.textToImage	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
+fal	nanoBanana3.densePerception	POST	prohibitive	Token-billed at $35.294/1M image output tokens per perception map (~$0.04 at 1K, ~$0.40 at 8K) plus $1.764/1M input image and $8.823/1M text+thinking tokens; a 1K minimal-thinking map billed $0.0492, and the default high thinking at 2K or 8K is unrecorded
 fal	nanoBanana3.edit	POST	prohibitive	Token-billed at $35.294/1M image output tokens (~$0.04 at 1K, ~$0.40 at 8K per image) plus $1.764/1M input image tokens; up to four 8K images exceed $1.60 before thinking tokens
 fal	nanoBanana3.layerDecomposition	POST	prohibitive	Token-billed at $35.294/1M image output tokens per layer (~$0.04 at 1K, ~$0.40 at 8K per layer) plus $1.764/1M input image tokens; six 8K layers exceed $2.40 before thinking tokens
 fal	nanoBanana3.segment	POST	prohibitive	Token-billed at $35.294/1M image output tokens (~$0.04 at 1K, ~$0.40 at 8K per cutout) plus $1.764/1M input image tokens; up to ten 8K cutouts exceed $4.00 before thinking tokens

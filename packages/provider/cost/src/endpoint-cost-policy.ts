@@ -505,6 +505,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     match: {
       provider: "fal",
       method: "POST",
+      dotPath: "nanoBanana3.densePerception",
+    },
+    tier: "prohibitive",
+    rationale:
+      "Token-billed at $35.294/1M image output tokens per perception map (~$0.04 at 1K, ~$0.40 at 8K) plus $1.764/1M input image and $8.823/1M text+thinking tokens; a 1K minimal-thinking map billed $0.0492, and the default high thinking at 2K or 8K is unrecorded",
+  },
+  {
+    match: {
+      provider: "fal",
+      method: "POST",
       dotPath: "kling.v4.imageToImage",
     },
     tier: "prohibitive",

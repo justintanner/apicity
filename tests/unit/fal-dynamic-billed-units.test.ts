@@ -59,6 +59,9 @@ const CHECKED = [
   // Card read 2026-12-09; recorded 1K minimal-thinking call billed 0.041770316
   // units.
   "google/nano-banana-3",
+  // Card read 2026-12-09; the recorded 1K minimal-thinking metric depth map
+  // of cat1.jpg billed 0.049230278 units.
+  "google/nano-banana-3/dense-perception",
   // Card read 2026-12-09; the recorded 1K minimal-thinking edit of cat1.jpg
   // billed 0.044024801 units.
   "google/nano-banana-3/edit",

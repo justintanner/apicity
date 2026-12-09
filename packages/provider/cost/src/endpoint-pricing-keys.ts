@@ -395,6 +395,7 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "fal POST nanoBanana2Lite.textToImage": "google/nano-banana-2-lite",
   "fal POST nanoBanana2p1.edit": "google/nano-banana-2.1/edit",
   "fal POST nanoBanana2p1.textToImage": "google/nano-banana-2.1",
+  "fal POST nanoBanana3.textToImage": "google/nano-banana-3",
   "fal POST nanoBananaPro.edit": "fal-ai/nano-banana-pro/edit",
   "fal POST nanoBananaPro.textToImage": "fal-ai/nano-banana-pro",
   "fal POST nvidia.cosmos3Super.imageToVideo":

@@ -77,6 +77,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add fal Nano Banana 3 text-to-image (`run.nanoBanana3.textToImage`, `POST https://fal.run/google/nano-banana-3`) with 1K–8K resolution, transparent PNG background support, Google Image Search grounding, and token-based billing ($1.764/1M input, $8.823/1M text+thinking output, $35.294/1M image output; recorded 1K minimal-thinking call billed `0.041770316` units / ~$0.0418). (ac-j18pj4)
+
 - `@apicity/wavespeed` adds Nano Banana 3 text-to-image at `api.v3.google.nanoBanana3.textToImage` (`POST https://api.wavespeed.ai/api/v3/google/nano-banana-3/text-to-image`) with `1k`/`2k`/`4k`/`8k` output, 14 aspect ratios, `auto`/`transparent`/`opaque` backgrounds (guarding transparent PNG against `jpeg` output), PNG/JPEG output, and optional web and image search. `@apicity/cost` prices it at $0.05 (1K), $0.07 (2K), $0.14 (4K), and $0.40 (8K) list per image plus $0.014 for each enabled search (re-quoted 2026-12-09; slug `nb3`, display `Nano Banana 3`). (ac-d6qayc)
 
 - Add fal Seedream 5.5 Layerize (`run.bytedance.seedream.v5p5.layerize`) to decompose a source image into a base image and up to 99 editable PNG layers with optional rich-text OCR, priced at $0.012 for the input image plus $0.03 per returned image at 1K/1.5K or $0.0405 at 2K. (ac-gj15ft)

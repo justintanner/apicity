@@ -13101,6 +13101,124 @@ export type FalMurekaApiGeneratePodcastParsedRequest = z.output<
   typeof FalMurekaApiGeneratePodcastRequestSchema
 >;
 
+// Pinned to the live queue OpenAPI read on 2026-12-09
+// (sha256 591aeb2eb48a882643c31725a1f63eace46a9fa9bc0bfc9295beab616232f7a4). Field order follows x-fal-order-properties.
+// Docs: https://fal.ai/models/google/nano-banana-3/api
+export const FalNanoBanana3TextToImageRequestSchema = z
+  .object({
+    prompt: z
+      .string()
+      .min(3)
+      .max(50000)
+      .describe("The text prompt to generate an image from."),
+    num_images: z
+      .number()
+      .int()
+      .min(1)
+      .max(4)
+      .default(1)
+      .describe("The number of images to generate."),
+    seed: z
+      .number()
+      .int()
+      .nullable()
+      .optional()
+      .describe("The seed for the random number generator."),
+    aspect_ratio: z
+      .enum([
+        "auto",
+        "21:9",
+        "16:9",
+        "3:2",
+        "4:3",
+        "5:4",
+        "1:1",
+        "4:5",
+        "3:4",
+        "2:3",
+        "9:16",
+        "4:1",
+        "1:4",
+        "8:1",
+        "1:8",
+      ])
+      .nullable()
+      .default("auto")
+      .describe(
+        'The aspect ratio of the generated image. Supports extreme ratios: 4:1, 1:4, 8:1, 1:8. Use "auto" to let the model decide based on the prompt.'
+      ),
+    output_format: z
+      .enum(["jpeg", "png", "webp"])
+      .default("png")
+      .describe("The format of the generated image."),
+    safety_tolerance: z
+      .enum(["1", "2", "3", "4", "5", "6"])
+      .default("4")
+      .describe(
+        "The safety tolerance level for content moderation. 1 is the most strict (blocks most content), 6 is the least strict."
+      ),
+    sync_mode: z
+      .boolean()
+      .default(false)
+      .describe(
+        "If true, the media will be returned as a data URI and the output data won't be available in the request history."
+      ),
+    system_prompt: z
+      .string()
+      .max(50000)
+      .default("")
+      .describe(
+        "Optional system instruction that steers the model's persona and output style across the request. Leave blank to omit."
+      ),
+    resolution: z
+      .enum(["1K", "2K", "4K", "8K"])
+      .default("1K")
+      .describe("The resolution of the image to generate."),
+    background: z
+      .enum(["auto", "transparent", "opaque"])
+      .default("auto")
+      .describe(
+        "Background transparency mode (`auto`, `transparent`, or `opaque`). `transparent` requires `output_format='png'` and produces a true RGBA PNG."
+      ),
+    limit_generations: z
+      .boolean()
+      .default(true)
+      .describe(
+        "Experimental: limit each round of prompting to one generation. When true, instructions in the prompt about the number of images are disregarded and intermediate images are ignored. This may affect generation quality."
+      ),
+    enable_web_search: z
+      .boolean()
+      .default(false)
+      .describe(
+        "Let the model use the latest information from the web to generate the image."
+      ),
+    enable_image_search: z
+      .boolean()
+      .default(false)
+      .describe(
+        "Enable Google Image Search grounding alongside or instead of web search."
+      ),
+    thinking_level: z
+      .enum(["minimal", "medium", "high"])
+      .nullable()
+      .default("medium")
+      .describe(
+        "How much the model reasons before generating. Higher levels can improve complex compositions."
+      ),
+  })
+  .refine((p) => p.background !== "transparent" || p.output_format === "png", {
+    path: ["output_format"],
+    message: "Transparent backgrounds require PNG output.",
+  });
+export type FalNanoBanana3TextToImageRequest = z.input<
+  typeof FalNanoBanana3TextToImageRequestSchema
+>;
+export type FalNanoBanana3TextToImageRequestInput =
+  FalNanoBanana3TextToImageRequest;
+export type FalNanoBanana3TextToImageParsedRequest = z.output<
+  typeof FalNanoBanana3TextToImageRequestSchema
+>;
+
 // Pinned to the live queue OpenAPI read on 2026-10-15
 // (sha256 1c5ec483eb4aa2e6efbd59994755d1afaea973d23cda42c6269f43cd0772253b). Field order follows x-fal-order-properties.
 // Docs: https://fal.ai/models/google/nano-banana-2.1/api
@@ -20242,6 +20360,7 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "minimax/h3-max/relight": FalMinimaxH3MaxRelightRequestSchema,
   "fal-ai/vidu/q4/reference-to-video": FalViduQ4ReferenceToVideoRequestSchema,
   "fal-ai/vidu/q4/image-to-video": FalViduQ4ImageToVideoRequestSchema,
+  "google/nano-banana-3": FalNanoBanana3TextToImageRequestSchema,
   "google/nano-banana-2.1/edit": FalNanoBanana2p1EditRequestSchema,
   "google/nano-banana-2.1": FalNanoBanana2p1TextToImageRequestSchema,
   "mureka/api/generate/podcast": FalMurekaApiGeneratePodcastRequestSchema,

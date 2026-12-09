@@ -2264,6 +2264,7 @@ export const MODEL_DISPLAY = {
     "google/nano-banana-2-lite": "Nano Banana 2 Lite",
     "google/nano-banana-2.1": "Nano Banana 2.1",
     "google/nano-banana-2.1/edit": "Nano Banana 2.1 Edit",
+    "google/nano-banana-3": "Nano Banana 3",
     "google/nano-banana-lite/edit": "Nano Banana 2 Lite Edit",
     "lightricks/ltx-2.5/image-to-video/fast": "LTX 2.5 Fast",
     "lightricks/ltx-2.5/image-to-video/pro": "LTX 2.5 Pro",

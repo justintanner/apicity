@@ -77,6 +77,9 @@ const CHECKED = [
   // Card read 2026-12-09; the recorded 2K upsample of cat1.jpg billed
   // 0.059293920 units (1680 output image tokens, no input charge).
   "google/nano-banana-3/upsample",
+  // Card read 2026-12-09; the recorded 1K minimal-thinking image from the 3 s
+  // cat1 clip billed 0.048937988 units.
+  "google/nano-banana-3/video-to-image",
   // Cards read 2026-11-20; see each recording's x-fal-billable-units.
   "microsoft/mai-image-2.7/edit",
   "microsoft/mai-image-2.7/flash/edit",

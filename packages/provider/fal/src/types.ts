@@ -260,6 +260,9 @@ export type {
   FalNanoBanana3DensePerceptionRequest,
   FalNanoBanana3DensePerceptionRequestInput,
   FalNanoBanana3DensePerceptionParsedRequest,
+  FalNanoBanana3VideoToImageRequest,
+  FalNanoBanana3VideoToImageRequestInput,
+  FalNanoBanana3VideoToImageParsedRequest,
   FalNanoBanana2p1EditRequest,
   FalNanoBanana2p1TextToImageRequest,
   FalNanoBanana2p1EditRequestInput,
@@ -1097,6 +1100,7 @@ import type {
   FalNanoBanana3LayerDecompositionRequest,
   FalNanoBanana3SvgLayeringRequest,
   FalNanoBanana3DensePerceptionRequest,
+  FalNanoBanana3VideoToImageRequest,
   FalNanoBanana2p1EditRequest,
   FalNanoBanana2p1TextToImageRequest,
   FalMurekaApiGeneratePodcastRequest,
@@ -7094,6 +7098,27 @@ type FalNanoBanana3DensePerceptionFn = ((
   schema: ApicitySchema<FalNanoBanana3DensePerceptionRequest>;
 };
 
+export interface FalNanoBanana3VideoToImageResponse {
+  /** The generated images. */
+  images: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+    width?: number | null;
+    height?: number | null;
+  }[];
+  /** The description of the generated images. */
+  description: string;
+}
+
+type FalNanoBanana3VideoToImageFn = ((
+  params: FalNanoBanana3VideoToImageRequest,
+  signal?: AbortSignal
+) => Promise<FalNanoBanana3VideoToImageResponse>) & {
+  schema: ApicitySchema<FalNanoBanana3VideoToImageRequest>;
+};
+
 export interface FalRunNanoBanana3Namespace {
   textToImage: FalNanoBanana3TextToImageFn;
   edit: FalNanoBanana3EditFn;
@@ -7102,6 +7127,7 @@ export interface FalRunNanoBanana3Namespace {
   layerDecomposition: FalNanoBanana3LayerDecompositionFn;
   svgLayering: FalNanoBanana3SvgLayeringFn;
   densePerception: FalNanoBanana3DensePerceptionFn;
+  videoToImage: FalNanoBanana3VideoToImageFn;
 }
 export interface FalRunNamespace {
   nanoBanana3: FalRunNanoBanana3Namespace;

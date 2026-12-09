@@ -758,6 +758,7 @@ fal	nanoBanana3.segment	POST	metered	units	Token-billed at $1.764/1M input text+
 fal	nanoBanana3.svgLayering	POST	metered	units	Token-billed at $1.764/1M input text+image, $8.823/1M text+thinking output (including the SVG markup), and $35.294/1M image output ($1 per billable unit)	https://fal.ai/models/google/nano-banana-3/svg-layering	2026-12-09
 fal	nanoBanana3.textToImage	POST	metered	units	Token-billed at $1.764/1M input, $8.823/1M text+thinking output, and $35.294/1M image output ($1 per billable unit)	https://fal.ai/models/google/nano-banana-3	2026-12-09
 fal	nanoBanana3.upsample	POST	metered	units	Token-billed at $1.764/1M input image and $35.294/1M output image tokens ($1 per billable unit)	https://fal.ai/models/google/nano-banana-3/upsample	2026-12-09
+fal	nanoBanana3.videoToImage	POST	metered	units	Token-billed at $1.764/1M input text+image+video, $8.823/1M text+thinking output, and $35.294/1M image output ($1 per billable unit)	https://fal.ai/models/google/nano-banana-3/video-to-image	2026-12-09
 fal	nanoBananaPro.edit	POST	metered	images		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	nanoBananaPro.textToImage	POST	metered	images		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	nvidia.cosmos3Super.imageToVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04

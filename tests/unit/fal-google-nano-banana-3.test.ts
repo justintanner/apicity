@@ -59,6 +59,7 @@ describe("Nano Banana 3 text-to-image contract", () => {
       "layerDecomposition",
       "svgLayering",
       "densePerception",
+      "videoToImage",
     ]);
     expect(leaf.schema).toBe(schema);
     expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);

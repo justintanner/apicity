@@ -1728,6 +1728,7 @@ export const FAL_DYNAMIC_PRICING_ENDPOINTS = [
   "google/nano-banana-3/segment",
   "google/nano-banana-3/svg-layering",
   "google/nano-banana-3/upsample",
+  "google/nano-banana-3/video-to-image",
   "google/nano-banana-lite/edit",
   "lightricks/ltx-2.5/image-to-video/fast",
   "lightricks/ltx-2.5/image-to-video/pro",
@@ -2097,6 +2098,17 @@ export const FAL_DYNAMIC_BILLED_UNITS = {
   "google/nano-banana-3/dense-perception": {
     unit: "units of $1, summed from input text+image ($1.764/1M), text+thinking ($8.823/1M) and output image ($35.294/1M) tokens, the perception map billed as one output image",
     why: "resolution fixes the map's output image tokens, but no request field fixes the input image or thinking token counts (thinking defaults to high), and only the 1K minimal-thinking tier is recorded",
+  },
+  // Card and pricing API read 2026-12-09 (llms.txt; $1/unit): input text+image
+  // $1.764/1M, output text+thinking $8.823/1M, output image $35.294/1M tokens;
+  // the input video bills at the input rate. The recorded 1K minimal-thinking
+  // call (the 3 s cat1 clip, a 27-character prompt, one 832x1248 PNG) billed
+  // x-fal-billable-units 0.048937988: one 1K output image (1120 tokens,
+  // $0.0395) plus 232 input and 1020 text+thinking tokens, the only other
+  // whole-token split being 3173 input with 432.
+  "google/nano-banana-3/video-to-image": {
+    unit: "units of $1, summed from input text+image+video ($1.764/1M), text+thinking ($8.823/1M) and output image ($35.294/1M) tokens",
+    why: "resolution and num_images fix the output image tokens, but no request field fixes the video's input tokens (its length and frames) or the thinking token count, and only the 1K minimal-thinking tier is recorded",
   },
   "fal-ai/flux-2-flex": {
     unit: "processed megapixels at $0.05",

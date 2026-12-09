@@ -515,6 +515,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     match: {
       provider: "fal",
       method: "POST",
+      dotPath: "nanoBanana3.videoToImage",
+    },
+    tier: "prohibitive",
+    rationale:
+      "Token-billed at $35.294/1M image output tokens (~$0.04 at 1K, ~$0.40 at 8K per image) plus $1.764/1M input video, image and text tokens; up to four 8K images exceed $1.60 before the video and thinking tokens, and a 1K minimal-thinking image from a 3 s clip billed $0.0489",
+  },
+  {
+    match: {
+      provider: "fal",
+      method: "POST",
       dotPath: "kling.v4.imageToImage",
     },
     tier: "prohibitive",

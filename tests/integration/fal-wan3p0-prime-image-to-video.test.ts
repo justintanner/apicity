@@ -4,6 +4,7 @@ import path from "path";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalWan3p0ImageToVideoRequestSchema } from "@apicity/fal/zod";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal alibaba wan3p0-prime image-to-video integration", () => {
   let ctx: PollyContext;
@@ -16,36 +17,40 @@ describe("fal alibaba wan3p0-prime image-to-video integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should animate cat1.jpg into a short 480p video", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 900000,
-    });
-    const fixturePath = path.resolve(
-      import.meta.dirname,
-      "..",
-      "fixtures",
-      "legacy",
-      "cat1.jpg"
-    );
-    const imageDataUrl = `data:image/jpeg;base64,${fs
-      .readFileSync(fixturePath)
-      .toString("base64")}`;
+  it(
+    "should animate cat1.jpg into a short 480p video",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 900000,
+      });
+      const fixturePath = path.resolve(
+        import.meta.dirname,
+        "..",
+        "fixtures",
+        "legacy",
+        "cat1.jpg"
+      );
+      const imageDataUrl = `data:image/jpeg;base64,${fs
+        .readFileSync(fixturePath)
+        .toString("base64")}`;
 
-    const result = await provider.run.alibaba.wan3p0Prime.imageToVideo({
-      prompt:
-        "The cat blinks slowly and tilts its head, soft breeze through fur, cinematic close-up.",
-      start_image_url: imageDataUrl,
-      resolution: "480p",
-      aspect_ratio: "1:1",
-      duration: 2,
-      audio: false,
-    });
+      const result = await provider.run.alibaba.wan3p0Prime.imageToVideo({
+        prompt:
+          "The cat blinks slowly and tilts its head, soft breeze through fur, cinematic close-up.",
+        start_image_url: imageDataUrl,
+        resolution: "480p",
+        aspect_ratio: "1:1",
+        duration: 2,
+        audio: false,
+      });
 
-    expect(result.video.url.startsWith("http")).toBe(true);
-    expect(typeof result.seed).toBe("number");
-    expect(typeof result.duration).toBe("number");
-  }, 900000);
+      expect(result.video.url.startsWith("http")).toBe(true);
+      expect(typeof result.seed).toBe("number");
+      expect(typeof result.duration).toBe("number");
+    },
+    scaleTimeout(900000)
+  );
 
   it("should validate a minimal payload", () => {
     const provider = createFal({ apiKey: "fal-test-key" });

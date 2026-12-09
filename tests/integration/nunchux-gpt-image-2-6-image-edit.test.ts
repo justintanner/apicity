@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { createNunchux, NunchuxError } from "@apicity/nunchux";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 const cat = readFileSync(new URL("../fixtures/cat1.jpg", import.meta.url));
 const catImage = {
@@ -37,29 +38,33 @@ describe("nunchux v2.openai.images.edits", () => {
     expect(after.credits_remaining).toBe(before.credits_remaining);
   });
 
-  it("edits the owned cat photo on Flare at low quality", async () => {
-    ctx = setupPolly("nunchux/gpt-image-2-6-flare-image-edit");
-    const client = createNunchux({
-      apiKey: process.env.NUNCHUX_API_KEY ?? "nunchux-test-key",
-      timeout: 120_000,
-    });
-    const before = await client.v1.credits();
-    const response = await client.v2.openai.images.edits({
-      model: "gpt-image-2.6-flare",
-      prompt: "add a small red bow tie",
-      images: [catImage],
-      size: "1024x1024",
-      quality: "low",
-    });
-    const after = await client.v1.credits();
-    expect(response.data).toHaveLength(1);
-    expect(response.data[0]?.b64_json.length).toBeGreaterThan(100);
-    expect(response.size).toBe("1024x1024");
-    expect(response.quality).toBe("low");
-    expect(response.usage?.output_tokens).toBeGreaterThan(0);
-    expect(response.usage?.input_tokens_details?.image_tokens).toBeGreaterThan(
-      0
-    );
-    expect(after.credits_remaining).toBeLessThan(before.credits_remaining);
-  }, 180_000);
+  it(
+    "edits the owned cat photo on Flare at low quality",
+    async () => {
+      ctx = setupPolly("nunchux/gpt-image-2-6-flare-image-edit");
+      const client = createNunchux({
+        apiKey: process.env.NUNCHUX_API_KEY ?? "nunchux-test-key",
+        timeout: 120_000,
+      });
+      const before = await client.v1.credits();
+      const response = await client.v2.openai.images.edits({
+        model: "gpt-image-2.6-flare",
+        prompt: "add a small red bow tie",
+        images: [catImage],
+        size: "1024x1024",
+        quality: "low",
+      });
+      const after = await client.v1.credits();
+      expect(response.data).toHaveLength(1);
+      expect(response.data[0]?.b64_json.length).toBeGreaterThan(100);
+      expect(response.size).toBe("1024x1024");
+      expect(response.quality).toBe("low");
+      expect(response.usage?.output_tokens).toBeGreaterThan(0);
+      expect(
+        response.usage?.input_tokens_details?.image_tokens
+      ).toBeGreaterThan(0);
+      expect(after.credits_remaining).toBeLessThan(before.credits_remaining);
+    },
+    scaleTimeout(180_000)
+  );
 });

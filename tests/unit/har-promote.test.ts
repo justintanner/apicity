@@ -22,6 +22,7 @@ import { PAID_ENDPOINTS } from "../../packages/provider/cost/src/paid-endpoints"
 import { auditFalCredentialWiring } from "../../scripts/lib/fal-credential-hosts.mjs";
 import { runHarCommand } from "../../packages/cli/src/har";
 import * as harness from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 const repo = path.resolve(import.meta.dirname, "../..");
 const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "har-promote-test-"));
@@ -144,7 +145,7 @@ function changed(label: string, mutate: (har: Har) => void, provider = "fal") {
 beforeAll(async () => {
   await fixture("fal");
   await fixture("kie");
-}, 30000);
+}, scaleTimeout(30000));
 afterAll(() => fs.rmSync(scratch, { recursive: true, force: true }));
 
 describe("HAR promotion", () => {
@@ -205,51 +206,55 @@ describe("HAR promotion", () => {
       ).toBe(2);
       expect(duplicate.lines.join()).toContain("(exists)");
     },
-    120000
+    scaleTimeout(120000)
   );
 
-  it("promotes repeated, valueless and reserved query keys with a fragment", async () => {
-    const dir = root("query");
-    const previous = globalThis.fetch;
-    const input = {
-      repeated: ["one", "two"],
-      empty: "",
-      "reserved & key": "a/b + ☀",
-    };
-    globalThis.fetch = async () =>
-      new Response('{"models":[]}', {
-        headers: { "content-type": "application/json" },
+  it(
+    "promotes repeated, valueless and reserved query keys with a fragment",
+    async () => {
+      const dir = root("query");
+      const previous = globalThis.fetch;
+      const input = {
+        repeated: ["one", "two"],
+        empty: "",
+        "reserved & key": "a/b + ☀",
+      };
+      globalThis.fetch = async () =>
+        new Response('{"models":[]}', {
+          headers: { "content-type": "application/json" },
+        });
+      const capture = createHarCapture({
+        dir: path.join(dir, "capture"),
+        mode: "all",
       });
-    const capture = createHarCapture({
-      dir: path.join(dir, "capture"),
-      mode: "all",
-    });
-    try {
-      const client = createFal({ apiKey: "test-key", fetch: capture.fetch });
-      await capture.call(
-        { provider: "fal", endpoint: "v1.models", input },
-        () => client.v1.models(input as never)
-      );
-    } finally {
-      await capture.close();
-      globalThis.fetch = previous;
-    }
-    const file = findHar(path.join(dir, "capture"));
-    const har = read(file);
-    // Polly drops prototype keys and fragments; the generated provider call
-    // therefore has the same identity without this valueless query key.
-    har.log.entries[0].request.url += "&__proto__#fragment";
-    fs.writeFileSync(file, JSON.stringify(scrubHar(har)));
-    const io = logs();
-    expect(
-      await main(
-        [file, "--name", "fal/query-shapes", "--root", root("query-output")],
-        io
-      ),
-      io.lines.join("\n")
-    ).toBe(0);
-    expect(io.lines.join("\n")).toContain("har:promote: replay passed");
-  }, 120000);
+      try {
+        const client = createFal({ apiKey: "test-key", fetch: capture.fetch });
+        await capture.call(
+          { provider: "fal", endpoint: "v1.models", input },
+          () => client.v1.models(input as never)
+        );
+      } finally {
+        await capture.close();
+        globalThis.fetch = previous;
+      }
+      const file = findHar(path.join(dir, "capture"));
+      const har = read(file);
+      // Polly drops prototype keys and fragments; the generated provider call
+      // therefore has the same identity without this valueless query key.
+      har.log.entries[0].request.url += "&__proto__#fragment";
+      fs.writeFileSync(file, JSON.stringify(scrubHar(har)));
+      const io = logs();
+      expect(
+        await main(
+          [file, "--name", "fal/query-shapes", "--root", root("query-output")],
+          io
+        ),
+        io.lines.join("\n")
+      ).toBe(0);
+      expect(io.lines.join("\n")).toContain("har:promote: replay passed");
+    },
+    scaleTimeout(120000)
+  );
 
   it.each(["?flag", "?a=one&a=two", "?q=a%2Fb+%E2%98%80", "#fragment"])(
     "accepts query identity %s before call reconstruction",
@@ -430,46 +435,50 @@ describe("HAR promotion", () => {
       expect(fs.existsSync(path.join(dir, "tests"))).toBe(keep);
       if (!keep) expect(fs.readdirSync(dir)).toEqual([]);
     },
-    120000
+    scaleTimeout(120000)
   );
-  it("restores clean tracked files on forced failure and refuses dirty replacements", async () => {
-    const dir = root("force");
-    const io = logs();
-    const options = { capture: captures.fal, name: "fal/forced", root: dir };
-    const paths = await promote(
-      { ...options, checks: { replay: async () => true } },
-      io
-    );
-    const git = (args: string[]) =>
-      execFileSync("git", args, { cwd: dir, stdio: "pipe" });
-    git(["init"]);
-    git(["add", "."]);
-    git([
-      "-c",
-      "user.name=Test",
-      "-c",
-      "user.email=test@example.invalid",
-      "commit",
-      "-m",
-      "fixture",
-    ]);
-    const before = [paths.recFile, paths.testFile].map((f) =>
-      fs.readFileSync(f, "utf8")
-    );
-    await expect(
-      promote(
-        { ...options, force: true, checks: { replay: async () => false } },
+  it(
+    "restores clean tracked files on forced failure and refuses dirty replacements",
+    async () => {
+      const dir = root("force");
+      const io = logs();
+      const options = { capture: captures.fal, name: "fal/forced", root: dir };
+      const paths = await promote(
+        { ...options, checks: { replay: async () => true } },
         io
-      )
-    ).rejects.toThrow("injected replay failure");
-    expect(
-      [paths.recFile, paths.testFile].map((f) => fs.readFileSync(f, "utf8"))
-    ).toEqual(before);
-    fs.appendFileSync(paths.testFile, "\n// unfinished change\n");
-    await expect(
-      promote({ ...options, force: true }, io)
-    ).rejects.toMatchObject({ code: "force-unrecoverable" });
-  }, 120000);
+      );
+      const git = (args: string[]) =>
+        execFileSync("git", args, { cwd: dir, stdio: "pipe" });
+      git(["init"]);
+      git(["add", "."]);
+      git([
+        "-c",
+        "user.name=Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "-m",
+        "fixture",
+      ]);
+      const before = [paths.recFile, paths.testFile].map((f) =>
+        fs.readFileSync(f, "utf8")
+      );
+      await expect(
+        promote(
+          { ...options, force: true, checks: { replay: async () => false } },
+          io
+        )
+      ).rejects.toThrow("injected replay failure");
+      expect(
+        [paths.recFile, paths.testFile].map((f) => fs.readFileSync(f, "utf8"))
+      ).toEqual(before);
+      fs.appendFileSync(paths.testFile, "\n// unfinished change\n");
+      await expect(
+        promote({ ...options, force: true }, io)
+      ).rejects.toMatchObject({ code: "force-unrecoverable" });
+    },
+    scaleTimeout(120000)
+  );
   it("pins every paid endpoint to an existing helper", () => {
     expect(Object.keys(PAID_OTP_HELPERS).sort()).toEqual(
       PAID_ENDPOINTS.map(

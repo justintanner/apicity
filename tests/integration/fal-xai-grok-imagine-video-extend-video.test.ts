@@ -8,6 +8,7 @@ import {
 } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalXaiGrokImagineVideoExtendVideoRequestSchema } from "@apicity/fal/zod";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal xai/grok-imagine-video extend-video integration", () => {
   let ctx: PollyContext;
@@ -20,33 +21,37 @@ describe("fal xai/grok-imagine-video extend-video integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should extend a video", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 900000,
-    });
+  it(
+    "should extend a video",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 900000,
+      });
 
-    const fixturePath = path.resolve(
-      import.meta.dirname,
-      "..",
-      "fixtures",
-      "jump.mp4"
-    );
-    const b64 = fs.readFileSync(fixturePath).toString("base64");
-    const videoDataUrl = `data:video/mp4;base64,${b64}`;
+      const fixturePath = path.resolve(
+        import.meta.dirname,
+        "..",
+        "fixtures",
+        "jump.mp4"
+      );
+      const b64 = fs.readFileSync(fixturePath).toString("base64");
+      const videoDataUrl = `data:video/mp4;base64,${b64}`;
 
-    const result = await provider.run.xai.grokImagineVideo.extendVideo({
-      prompt:
-        "The camera slowly zooms out to reveal the city skyline at sunset",
-      video_url: videoDataUrl,
-      duration: 4,
-    });
+      const result = await provider.run.xai.grokImagineVideo.extendVideo({
+        prompt:
+          "The camera slowly zooms out to reveal the city skyline at sunset",
+        video_url: videoDataUrl,
+        duration: 4,
+      });
 
-    expect(result).toBeDefined();
-    expect(result.video).toBeDefined();
-    expect(typeof result.video.url).toBe("string");
-    expect(result.video.url.startsWith("http")).toBe(true);
-  }, 900000);
+      expect(result).toBeDefined();
+      expect(result.video).toBeDefined();
+      expect(typeof result.video.url).toBe("string");
+      expect(result.video.url.startsWith("http")).toBe(true);
+    },
+    scaleTimeout(900000)
+  );
 
   it("should validate a valid payload", () => {
     const provider = createFal({ apiKey: "fal-test-key" });

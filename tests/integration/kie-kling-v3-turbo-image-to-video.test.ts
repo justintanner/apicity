@@ -7,6 +7,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 const KLING_V3_TURBO_IMAGE_TO_VIDEO_REQUEST = {
   model: "kling/v3-turbo-image-to-video",
@@ -29,7 +30,7 @@ describe("kie kling/v3-turbo-image-to-video integration", () => {
 
   it(
     "creates a task and polls to a successful media result",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPolly("kie/kling-v3-turbo-image-to-video");
 

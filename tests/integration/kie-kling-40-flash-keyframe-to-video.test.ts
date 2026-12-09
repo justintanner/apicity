@@ -14,6 +14,7 @@ import {
   Kling40FlashKeyframeToVideoRequestSchema,
   Kling40TaskResultJsonSchema,
 } from "@apicity/kie/zod";
+import { scaleTimeout } from "../time-scale";
 
 // Sweep recording (ac-3gah9x C13, ac-ye4q12): one 3 s 720p clip from the
 // cat1.jpg first frame, 3 x 17 = 51 credits ($0.255). Flash takes no middle
@@ -27,7 +28,7 @@ describe("kie kling-4.0/flash-keyframe-to-video integration", () => {
 
   it(
     "animates the uploaded first frame and polls to a successful video",
-    { timeout: 1_900_000 },
+    { timeout: scaleTimeout(1_900_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/kling-40-flash-keyframe-to-video");
 

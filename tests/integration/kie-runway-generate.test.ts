@@ -2,6 +2,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createKie, type RunwayGenerateRequest } from "@apicity/kie";
 import { mintKieRunwayOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 describe("kie runway generate integration", () => {
   let ctx: PollyContext;
@@ -12,7 +13,7 @@ describe("kie runway generate integration", () => {
 
   it(
     "should create a Runway video-generation task",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPolly("kie/runway-generate");
 

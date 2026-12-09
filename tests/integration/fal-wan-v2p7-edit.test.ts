@@ -6,6 +6,7 @@ import {
 } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalWanV2p7EditRequestSchema } from "@apicity/fal/zod";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal wan v2.7 edit integration", () => {
   let ctx: PollyContext;
@@ -18,28 +19,32 @@ describe("fal wan v2.7 edit integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should edit an image from a text prompt", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 300000,
-    });
+  it(
+    "should edit an image from a text prompt",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 300000,
+      });
 
-    const result = await provider.run.wan.v2p7.edit({
-      prompt: "Turn image 1 into a watercolor painting.",
-      image_urls: [
-        "https://storage.googleapis.com/falserverless/model_tests/wan/dragon-warrior.jpg",
-      ],
-      num_images: 1,
-      enable_safety_checker: true,
-    });
+      const result = await provider.run.wan.v2p7.edit({
+        prompt: "Turn image 1 into a watercolor painting.",
+        image_urls: [
+          "https://storage.googleapis.com/falserverless/model_tests/wan/dragon-warrior.jpg",
+        ],
+        num_images: 1,
+        enable_safety_checker: true,
+      });
 
-    expect(result).toBeDefined();
-    expect(Array.isArray(result.images)).toBe(true);
-    expect(result.images.length).toBeGreaterThan(0);
-    expect(typeof result.images[0].url).toBe("string");
-    expect(result.images[0].url.startsWith("http")).toBe(true);
-    expect(typeof result.seed).toBe("number");
-  }, 300000);
+      expect(result).toBeDefined();
+      expect(Array.isArray(result.images)).toBe(true);
+      expect(result.images.length).toBeGreaterThan(0);
+      expect(typeof result.images[0].url).toBe("string");
+      expect(result.images[0].url.startsWith("http")).toBe(true);
+      expect(typeof result.seed).toBe("number");
+    },
+    scaleTimeout(300000)
+  );
 
   it("should validate a valid payload", () => {
     const provider = createFal({ apiKey: "fal-test-key" });

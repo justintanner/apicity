@@ -8,6 +8,7 @@ import {
 } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalSeedreamV5LiteEditRequestSchema } from "@apicity/fal/zod";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal bytedance seedream v5 lite edit integration", () => {
   let ctx: PollyContext;
@@ -20,36 +21,40 @@ describe("fal bytedance seedream v5 lite edit integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should edit images with a prompt", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 300000,
-    });
+  it(
+    "should edit images with a prompt",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 300000,
+      });
 
-    const fixturePath = path.resolve(
-      import.meta.dirname,
-      "..",
-      "fixtures",
-      "man.jpg"
-    );
-    const b64 = fs.readFileSync(fixturePath).toString("base64");
-    const imageDataUrl = `data:image/jpeg;base64,${b64}`;
+      const fixturePath = path.resolve(
+        import.meta.dirname,
+        "..",
+        "fixtures",
+        "man.jpg"
+      );
+      const b64 = fs.readFileSync(fixturePath).toString("base64");
+      const imageDataUrl = `data:image/jpeg;base64,${b64}`;
 
-    const result = await provider.run.bytedance.seedream.v5.lite.edit({
-      prompt:
-        "Change the background to a beautiful sunset beach scene with palm trees",
-      image_urls: [imageDataUrl],
-      num_images: 1,
-      enable_safety_checker: true,
-    });
+      const result = await provider.run.bytedance.seedream.v5.lite.edit({
+        prompt:
+          "Change the background to a beautiful sunset beach scene with palm trees",
+        image_urls: [imageDataUrl],
+        num_images: 1,
+        enable_safety_checker: true,
+      });
 
-    expect(result).toBeDefined();
-    expect(Array.isArray(result.images)).toBe(true);
-    expect(result.images.length).toBeGreaterThan(0);
-    expect(typeof result.images[0].url).toBe("string");
-    expect(result.images[0].url.startsWith("http")).toBe(true);
-    expect(typeof result.seed).toBe("number");
-  }, 300000);
+      expect(result).toBeDefined();
+      expect(Array.isArray(result.images)).toBe(true);
+      expect(result.images.length).toBeGreaterThan(0);
+      expect(typeof result.images[0].url).toBe("string");
+      expect(result.images[0].url.startsWith("http")).toBe(true);
+      expect(typeof result.seed).toBe("number");
+    },
+    scaleTimeout(300000)
+  );
 
   it("should validate a valid payload", () => {
     const provider = createFal({ apiKey: "fal-test-key" });

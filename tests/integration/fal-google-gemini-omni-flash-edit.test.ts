@@ -5,6 +5,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createFal } from "@apicity/fal";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal google gemini-omni-flash edit integration", () => {
   let ctx: PollyContext;
@@ -17,26 +18,30 @@ describe("fal google gemini-omni-flash edit integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should edit a source video from a natural-language instruction", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 300000,
-    });
+  it(
+    "should edit a source video from a natural-language instruction",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 300000,
+      });
 
-    // Cheapest shape the schema offers: the two required fields only, against
-    // upstream's own short documented sample clip. Billing is per token over
-    // the source video, so a shorter input is a cheaper call.
-    const result = await provider.run.geminiOmniFlash.edit({
-      prompt: "Make this video anime. Keep everything else the same.",
-      video_url:
-        "https://storage.googleapis.com/falserverless/model_tests/video_models/mmaudio_input.mp4",
-    });
+      // Cheapest shape the schema offers: the two required fields only, against
+      // upstream's own short documented sample clip. Billing is per token over
+      // the source video, so a shorter input is a cheaper call.
+      const result = await provider.run.geminiOmniFlash.edit({
+        prompt: "Make this video anime. Keep everything else the same.",
+        video_url:
+          "https://storage.googleapis.com/falserverless/model_tests/video_models/mmaudio_input.mp4",
+      });
 
-    expect(result).toBeDefined();
-    expect(result.video).toBeDefined();
-    expect(typeof result.video.url).toBe("string");
-    expect(result.video.url.startsWith("http")).toBe(true);
-  }, 300000);
+      expect(result).toBeDefined();
+      expect(result.video).toBeDefined();
+      expect(typeof result.video.url).toBe("string");
+      expect(result.video.url.startsWith("http")).toBe(true);
+    },
+    scaleTimeout(300000)
+  );
 
   // AC-3: prompt and video_url are both required, and the prompt is capped at
   // the documented 20,000 characters.

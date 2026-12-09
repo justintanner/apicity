@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createXaiProvider } from "../xai-provider";
+import { scaleTimeout } from "../time-scale";
 
 describe("xai batches integration", () => {
   describe("create and list batches", () => {
@@ -65,7 +66,7 @@ describe("xai batches integration", () => {
       await teardownPolly(ctx);
     });
 
-    it("should cancel a batch", { timeout: 60_000 }, async () => {
+    it("should cancel a batch", { timeout: scaleTimeout(60_000) }, async () => {
       const provider = createXaiProvider();
       const created = await provider.post.v1.batches({
         name: "Cancel Test Batch",
@@ -87,27 +88,33 @@ describe("xai batches integration", () => {
       await teardownPolly(ctx);
     });
 
-    it("should add requests and list them", { timeout: 60_000 }, async () => {
-      const provider = createXaiProvider();
-      const created = await provider.post.v1.batches({
-        name: "Requests Test Batch",
-      });
-      await provider.post.v1.batches.requests(created.batch_id, {
-        batch_requests: [
-          {
-            batch_request_id: "test_req_0",
-            batch_request: {
-              chat_get_completion: {
-                messages: [{ role: "user", content: "What is 2+2?" }],
-                model: "grok-3",
+    it(
+      "should add requests and list them",
+      { timeout: scaleTimeout(60_000) },
+      async () => {
+        const provider = createXaiProvider();
+        const created = await provider.post.v1.batches({
+          name: "Requests Test Batch",
+        });
+        await provider.post.v1.batches.requests(created.batch_id, {
+          batch_requests: [
+            {
+              batch_request_id: "test_req_0",
+              batch_request: {
+                chat_get_completion: {
+                  messages: [{ role: "user", content: "What is 2+2?" }],
+                  model: "grok-3",
+                },
               },
             },
-          },
-        ],
-      });
+          ],
+        });
 
-      const requests = await provider.get.v1.batches.requests(created.batch_id);
-      expect(requests.batch_request_metadata.length).toBeGreaterThan(0);
-    });
+        const requests = await provider.get.v1.batches.requests(
+          created.batch_id
+        );
+        expect(requests.batch_request_metadata.length).toBeGreaterThan(0);
+      }
+    );
   });
 });

@@ -9,6 +9,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { PixverseV6MaxTaskResultJsonSchema } from "@apicity/kie/zod";
+import { scaleTimeout } from "../time-scale";
 
 // Paid recording under the ac-hp0emr batch budget: one 1 s 360p clip with
 // native audio, 7.2 credits ($0.036), the cheapest with-audio cell of the
@@ -22,7 +23,7 @@ describe("kie pixverse-v6-max/text-to-video integration", () => {
 
   it(
     "creates a text-to-video task with audio and polls to a successful video",
-    { timeout: 1_500_000 },
+    { timeout: scaleTimeout(1_500_000) },
     async () => {
       ctx = setupPolly("kie/pixverse-v6-max-text-to-video");
 

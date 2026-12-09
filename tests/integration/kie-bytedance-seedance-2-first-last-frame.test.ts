@@ -9,6 +9,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 describe("kie bytedance/seedance-2 first+last-frame integration", () => {
   let ctx: PollyContext;
@@ -19,7 +20,7 @@ describe("kie bytedance/seedance-2 first+last-frame integration", () => {
 
   it(
     "should upload first and last frames, create a seedance-2 task and poll to completion",
-    { timeout: 1200_000 },
+    { timeout: scaleTimeout(1200_000) },
     async () => {
       ctx = setupPollyForFileUploads(
         "kie/bytedance-seedance-2-first-last-frame"

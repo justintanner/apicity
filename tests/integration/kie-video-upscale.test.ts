@@ -14,6 +14,7 @@ import {
   KieVideoUpscaleRequestSchema,
   type MediaGenerationRequest,
 } from "@apicity/kie";
+import { scaleTimeout } from "../time-scale";
 
 describe("kie video/upscale integration", () => {
   let ctx: PollyContext;
@@ -24,7 +25,7 @@ describe("kie video/upscale integration", () => {
 
   it(
     "should upscale the uploaded cat clip to 1080P and poll to completion",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/video-upscale");
 

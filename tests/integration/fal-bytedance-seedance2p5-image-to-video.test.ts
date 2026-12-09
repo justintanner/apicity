@@ -4,6 +4,7 @@ import path from "path";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalSeedance2p5ImageToVideoRequestSchema } from "@apicity/fal/zod";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal bytedance seedance2p5 image-to-video integration", () => {
   let ctx: PollyContext;
@@ -16,38 +17,42 @@ describe("fal bytedance seedance2p5 image-to-video integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should generate a short 480p video from cat1.jpg", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 300000,
-    });
-    const fixturePath = path.resolve(
-      import.meta.dirname,
-      "..",
-      "fixtures",
-      "legacy",
-      "cat1.jpg"
-    );
-    const imageDataUrl = `data:image/jpeg;base64,${fs
-      .readFileSync(fixturePath)
-      .toString("base64")}`;
+  it(
+    "should generate a short 480p video from cat1.jpg",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 300000,
+      });
+      const fixturePath = path.resolve(
+        import.meta.dirname,
+        "..",
+        "fixtures",
+        "legacy",
+        "cat1.jpg"
+      );
+      const imageDataUrl = `data:image/jpeg;base64,${fs
+        .readFileSync(fixturePath)
+        .toString("base64")}`;
 
-    const result = await provider.run.bytedance.seedance2p5.imageToVideo({
-      prompt:
-        "A white odd-eyed cat blinks slowly and tilts its head, soft breeze through fur, cinematic close-up.",
-      image_url: imageDataUrl,
-      resolution: "480p",
-      duration: "4",
-      // The live Input now declares aspect_ratio const "auto". This recording
-      // sent "1:1"; fal accepted it and followed the image's aspect (648x630).
-      // @ts-expect-error recorded before the schema narrowed to "auto"
-      aspect_ratio: "1:1",
-      generate_audio: false,
-    });
+      const result = await provider.run.bytedance.seedance2p5.imageToVideo({
+        prompt:
+          "A white odd-eyed cat blinks slowly and tilts its head, soft breeze through fur, cinematic close-up.",
+        image_url: imageDataUrl,
+        resolution: "480p",
+        duration: "4",
+        // The live Input now declares aspect_ratio const "auto". This recording
+        // sent "1:1"; fal accepted it and followed the image's aspect (648x630).
+        // @ts-expect-error recorded before the schema narrowed to "auto"
+        aspect_ratio: "1:1",
+        generate_audio: false,
+      });
 
-    expect(result.video.url.startsWith("http")).toBe(true);
-    expect(typeof result.seed).toBe("number");
-  }, 300000);
+      expect(result.video.url.startsWith("http")).toBe(true);
+      expect(typeof result.seed).toBe("number");
+    },
+    scaleTimeout(300000)
+  );
 
   it("should validate a minimal payload", () => {
     const provider = createFal({ apiKey: "fal-test-key" });

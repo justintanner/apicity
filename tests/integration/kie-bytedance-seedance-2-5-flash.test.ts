@@ -9,6 +9,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { Seedance25FlashRequestSchema } from "@apicity/kie/zod";
+import { scaleTimeout } from "../time-scale";
 
 // ac-zrziuf: one paid generation (operator approval ac-toif62, cap 1 USD).
 // The shortest duration at the cheaper resolution, with no video input:
@@ -25,7 +26,7 @@ describe("kie bytedance/seedance-2-5-flash integration", () => {
 
   it(
     "creates a 4 s 480p text-to-video task and polls to a successful video",
-    { timeout: 1_900_000 },
+    { timeout: scaleTimeout(1_900_000) },
     async () => {
       ctx = setupPolly("kie/bytedance-seedance-2-5-flash");
 

@@ -237,6 +237,16 @@ scripts/config, package metadata, unit or functional tests, docs, and ambiguous
 paths. Run `pnpm run test:run` directly when you need an explicit full local
 replay.
 
+**Scaling the suite's time limits.** Every wall-clock limit the suite sets on
+itself (the Vitest `testTimeout` / `hookTimeout` defaults, per-test and per-hook
+timeouts, child-process and polling limits) goes through `scaleTimeout()` from
+`tests/time-scale.ts`. `APICITY_TEST_TIME_SCALE` (a number of 1 or more,
+default 1) widens all of them on a loaded machine, e.g.
+`APICITY_TEST_TIME_SCALE=3 pnpm run test:run`; an invalid value fails at
+start-up. CI does not set it. It only widens limits: it never skips a test or
+loosens an assertion. `tests/unit/test-time-limits.test.ts` fails on a new
+fixed limit that bypasses the helper.
+
 **Pitfall:** `pnpm run dev:rerecord` without a file filter will refuse to run (by design). Do not set `POLLY_FORCE_ALL=1` to force it — prefer deleting the specific recording directory and re-running `dev:record` on that one test.
 
 **Resuming an interrupted recording.** Run the same

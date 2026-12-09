@@ -5,6 +5,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createFal } from "@apicity/fal";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal bytedance seedream v5 pro edit integration", () => {
   let ctx: PollyContext;
@@ -17,34 +18,39 @@ describe("fal bytedance seedream v5 pro edit integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should edit a reference image from a prompt", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 300000,
-    });
+  it(
+    "should edit a reference image from a prompt",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 300000,
+      });
 
-    // `square_hd` (1024x1024) is the endpoint's documented min_area, which
-    // puts the call in the cheaper of the two published area tiers, and
-    // `num_images: 1` is the smallest billable count. A single reference
-    // image is the smallest `image_urls` list upstream accepts.
-    const result = await provider.run.bytedance.seedream.v5.pro.edit({
-      prompt: "Change the background to a snowy forest clearing at golden hour",
-      image_urls: [
-        "https://storage.googleapis.com/falserverless/example_inputs/seedreamv45/seedream_v45_edit_input_1.png",
-      ],
-      image_size: "square_hd",
-      num_images: 1,
-      output_format: "jpeg",
-    });
+      // `square_hd` (1024x1024) is the endpoint's documented min_area, which
+      // puts the call in the cheaper of the two published area tiers, and
+      // `num_images: 1` is the smallest billable count. A single reference
+      // image is the smallest `image_urls` list upstream accepts.
+      const result = await provider.run.bytedance.seedream.v5.pro.edit({
+        prompt:
+          "Change the background to a snowy forest clearing at golden hour",
+        image_urls: [
+          "https://storage.googleapis.com/falserverless/example_inputs/seedreamv45/seedream_v45_edit_input_1.png",
+        ],
+        image_size: "square_hd",
+        num_images: 1,
+        output_format: "jpeg",
+      });
 
-    expect(result).toBeDefined();
-    expect(Array.isArray(result.images)).toBe(true);
-    expect(result.images.length).toBe(1);
+      expect(result).toBeDefined();
+      expect(Array.isArray(result.images)).toBe(true);
+      expect(result.images.length).toBe(1);
 
-    const [image] = result.images;
-    expect(typeof image.url).toBe("string");
-    expect(image.url.startsWith("http")).toBe(true);
-  }, 300000);
+      const [image] = result.images;
+      expect(typeof image.url).toBe("string");
+      expect(image.url.startsWith("http")).toBe(true);
+    },
+    scaleTimeout(300000)
+  );
 
   // AC-3: `prompt` and `image_urls` are the required fields and the two enum
   // vocabularies are closed.

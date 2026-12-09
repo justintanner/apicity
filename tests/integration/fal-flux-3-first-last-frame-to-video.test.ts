@@ -8,6 +8,7 @@ import {
 } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalFlux3FirstLastFrameToVideoRequestSchema } from "@apicity/fal/zod";
+import { scaleTimeout } from "../time-scale";
 
 function imageDataUrl(name: string): string {
   const fixturePath = path.resolve(import.meta.dirname, "..", "fixtures", name);
@@ -27,24 +28,28 @@ describe("fal FLUX 3 first-last-frame-to-video integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should generate a video between two frames", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 900000,
-    });
-
-    const result =
-      await provider.run.blackforestlabs.flux3.firstLastFrameToVideo({
-        prompt: "A cat walks across the frame in one continuous shot",
-        start_image_url: imageDataUrl("cat1.jpg"),
-        end_image_url: imageDataUrl("cat2.jpg"),
-        resolution: "720p",
-        duration: 5,
-        generate_audio: false,
+  it(
+    "should generate a video between two frames",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 900000,
       });
 
-    expect(result.video.url.startsWith("http")).toBe(true);
-  }, 900000);
+      const result =
+        await provider.run.blackforestlabs.flux3.firstLastFrameToVideo({
+          prompt: "A cat walks across the frame in one continuous shot",
+          start_image_url: imageDataUrl("cat1.jpg"),
+          end_image_url: imageDataUrl("cat2.jpg"),
+          resolution: "720p",
+          duration: 5,
+          generate_audio: false,
+        });
+
+      expect(result.video.url.startsWith("http")).toBe(true);
+    },
+    scaleTimeout(900000)
+  );
 
   it("should validate a representative payload", () => {
     const result = FalFlux3FirstLastFrameToVideoRequestSchema.safeParse({

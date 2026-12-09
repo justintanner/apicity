@@ -8,6 +8,7 @@ import {
 } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalFlux3ExtendVideoRequestSchema } from "@apicity/fal/zod";
+import { scaleTimeout } from "../time-scale";
 
 function videoDataUrl(name: string): string {
   const fixturePath = path.resolve(import.meta.dirname, "..", "fixtures", name);
@@ -27,22 +28,26 @@ describe("fal FLUX 3 extend-video integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should extend an existing video", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 900000,
-    });
+  it(
+    "should extend an existing video",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 900000,
+      });
 
-    const result = await provider.run.blackforestlabs.flux3.extendVideo({
-      prompt: "The jump continues into a smooth landing",
-      video_url: videoDataUrl("jump.mp4"),
-      resolution: "720p",
-      duration: 5,
-      generate_audio: false,
-    });
+      const result = await provider.run.blackforestlabs.flux3.extendVideo({
+        prompt: "The jump continues into a smooth landing",
+        video_url: videoDataUrl("jump.mp4"),
+        resolution: "720p",
+        duration: 5,
+        generate_audio: false,
+      });
 
-    expect(result.video.url.startsWith("http")).toBe(true);
-  }, 900000);
+      expect(result.video.url.startsWith("http")).toBe(true);
+    },
+    scaleTimeout(900000)
+  );
 
   it("should validate mixed duration values", () => {
     const base = {

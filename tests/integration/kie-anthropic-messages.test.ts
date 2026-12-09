@@ -5,6 +5,7 @@ import {
   KieError,
   type KieAnthropicMessagesRequest,
 } from "@apicity/kie";
+import { scaleTimeout } from "../time-scale";
 
 /**
  * `POST https://api.kie.ai/anthropic/v1/messages`, the Messages endpoint
@@ -48,7 +49,7 @@ describe("kie anthropic v1 messages", () => {
 
   it(
     "answers one minimal turn as an Anthropic Message",
-    { timeout: 150_000 },
+    { timeout: scaleTimeout(150_000) },
     async () => {
       ctx = setupPolly("kie/anthropic-messages");
       const provider = createKie({

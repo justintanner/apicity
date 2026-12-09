@@ -8,6 +8,7 @@ import {
   TEST_PAYGATE_SECRET,
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
+import { scaleTimeout } from "../time-scale";
 
 describe("kie google/gemini-3-8-flash-lite-tts integration", () => {
   let ctx: PollyContext;
@@ -18,7 +19,7 @@ describe("kie google/gemini-3-8-flash-lite-tts integration", () => {
 
   it(
     "should create a text-to-speech task and poll to completion",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPolly("kie/gemini-3-8-flash-lite-tts");
 

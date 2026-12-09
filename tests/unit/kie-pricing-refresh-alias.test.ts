@@ -12,6 +12,7 @@ import {
 } from "../../scripts/lib/kie-pricing-evidence-paths.mjs";
 import { checkReconciliation } from "../../scripts/lib/kie-pricing-reconciliation.mjs";
 import { repoRoot } from "../../scripts/lib/provider-scope.mjs";
+import { scaleTimeout } from "../time-scale";
 
 interface PackageJson {
   scripts: Record<string, string>;
@@ -99,32 +100,36 @@ describe("Kie pricing manifest refresh aliases", () => {
     }
   });
 
-  it("checks regenerated artifacts and rejects a stale artifact", () => {
-    const temporaryRoot = fs.mkdtempSync(
-      path.join(os.tmpdir(), "apicity-kie-pricing-refresh-")
-    );
-    const manifestPath = path.join(temporaryRoot, "manifest.json");
-    const markdownPath = path.join(temporaryRoot, "manifest.md");
-    const artifactOptions = [
-      "--manifest",
-      manifestPath,
-      "--markdown",
-      markdownPath,
-    ];
+  it(
+    "checks regenerated artifacts and rejects a stale artifact",
+    () => {
+      const temporaryRoot = fs.mkdtempSync(
+        path.join(os.tmpdir(), "apicity-kie-pricing-refresh-")
+      );
+      const manifestPath = path.join(temporaryRoot, "manifest.json");
+      const markdownPath = path.join(temporaryRoot, "manifest.md");
+      const artifactOptions = [
+        "--manifest",
+        manifestPath,
+        "--markdown",
+        markdownPath,
+      ];
 
-    try {
-      const generated = runRefresh(...artifactOptions);
-      expect(generated.status, generated.stderr).toBe(0);
+      try {
+        const generated = runRefresh(...artifactOptions);
+        expect(generated.status, generated.stderr).toBe(0);
 
-      const current = runRefresh("--check", ...artifactOptions);
-      expect(current.status, current.stderr).toBe(0);
+        const current = runRefresh("--check", ...artifactOptions);
+        expect(current.status, current.stderr).toBe(0);
 
-      fs.appendFileSync(markdownPath, "\n<!-- stale -->\n");
-      const stale = runRefresh("--check", ...artifactOptions);
-      expect(stale.status, stale.stderr).toBe(1);
-      expect(stale.stderr).toContain('"code": "generated-artifact-stale"');
-    } finally {
-      fs.rmSync(temporaryRoot, { recursive: true, force: true });
-    }
-  }, 120_000);
+        fs.appendFileSync(markdownPath, "\n<!-- stale -->\n");
+        const stale = runRefresh("--check", ...artifactOptions);
+        expect(stale.status, stale.stderr).toBe(1);
+        expect(stale.stderr).toContain('"code": "generated-artifact-stale"');
+      } finally {
+        fs.rmSync(temporaryRoot, { recursive: true, force: true });
+      }
+    },
+    scaleTimeout(120_000)
+  );
 });

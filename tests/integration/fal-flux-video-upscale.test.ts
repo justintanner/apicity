@@ -8,6 +8,7 @@ import {
 } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalFluxVideoUpscaleRequestSchema } from "@apicity/fal/zod";
+import { scaleTimeout } from "../time-scale";
 
 function videoDataUrl(name: string): string {
   const fixturePath = path.resolve(import.meta.dirname, "..", "fixtures", name);
@@ -27,20 +28,24 @@ describe("fal FLUX video upscale integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should upscale an existing video", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 900000,
-    });
+  it(
+    "should upscale an existing video",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 900000,
+      });
 
-    const result = await provider.run.blackforestlabs.fluxVideoUpscale({
-      video_url: videoDataUrl("jump.mp4"),
-      upscale_factor: 1.5,
-      creativity: 0,
-    });
+      const result = await provider.run.blackforestlabs.fluxVideoUpscale({
+        video_url: videoDataUrl("jump.mp4"),
+        upscale_factor: 1.5,
+        creativity: 0,
+      });
 
-    expect(result.video.url.startsWith("http")).toBe(true);
-  }, 900000);
+      expect(result.video.url.startsWith("http")).toBe(true);
+    },
+    scaleTimeout(900000)
+  );
 
   it("should validate a representative payload", () => {
     const result = FalFluxVideoUpscaleRequestSchema.safeParse({

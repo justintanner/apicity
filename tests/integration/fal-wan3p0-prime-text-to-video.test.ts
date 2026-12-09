@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalWan3p0TextToVideoRequestSchema } from "@apicity/fal/zod";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal alibaba wan3p0-prime text-to-video integration", () => {
   let ctx: PollyContext;
@@ -14,25 +15,29 @@ describe("fal alibaba wan3p0-prime text-to-video integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should generate a short 480p video from a text prompt", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 900000,
-    });
+  it(
+    "should generate a short 480p video from a text prompt",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 900000,
+      });
 
-    const result = await provider.run.alibaba.wan3p0Prime.textToVideo({
-      prompt:
-        "A red panda walks slowly through a bamboo forest at sunrise, cinematic close-up.",
-      resolution: "480p",
-      aspect_ratio: "1:1",
-      duration: 2,
-      audio: false,
-    });
+      const result = await provider.run.alibaba.wan3p0Prime.textToVideo({
+        prompt:
+          "A red panda walks slowly through a bamboo forest at sunrise, cinematic close-up.",
+        resolution: "480p",
+        aspect_ratio: "1:1",
+        duration: 2,
+        audio: false,
+      });
 
-    expect(result.video.url.startsWith("http")).toBe(true);
-    expect(typeof result.seed).toBe("number");
-    expect(typeof result.duration).toBe("number");
-  }, 900000);
+      expect(result.video.url.startsWith("http")).toBe(true);
+      expect(typeof result.seed).toBe("number");
+      expect(typeof result.duration).toBe("number");
+    },
+    scaleTimeout(900000)
+  );
 
   it("should validate a minimal payload", () => {
     const provider = createFal({ apiKey: "fal-test-key" });

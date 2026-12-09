@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createElevenLabs } from "@apicity/elevenlabs";
+import { scaleTimeout } from "../time-scale";
 
 function readAudio(): Blob {
   const wavPath = resolve(__dirname, "../fixtures/music-sample.wav");
@@ -29,7 +30,7 @@ describe("elevenlabs v1.music", () => {
 
   it(
     "composes music and returns binary audio",
-    { timeout: 180000 },
+    { timeout: scaleTimeout(180000) },
     async () => {
       ctx = setupPolly("elevenlabs/music-compose");
       const audio = await makeProvider().v1.music({
@@ -45,7 +46,7 @@ describe("elevenlabs v1.music", () => {
 
   it(
     "composes music with a detailed response",
-    { timeout: 180000 },
+    { timeout: scaleTimeout(180000) },
     async () => {
       ctx = setupPolly("elevenlabs/music-detailed");
       const result = await makeProvider().v1.music.detailed({
@@ -59,22 +60,26 @@ describe("elevenlabs v1.music", () => {
     }
   );
 
-  it("generates a composition plan", { timeout: 180000 }, async () => {
-    ctx = setupPolly("elevenlabs/music-plan");
-    const plan = await makeProvider().v1.music.plan({
-      prompt: "calm lo-fi piano loop",
-      music_length_ms: 10000,
-    });
+  it(
+    "generates a composition plan",
+    { timeout: scaleTimeout(180000) },
+    async () => {
+      ctx = setupPolly("elevenlabs/music-plan");
+      const plan = await makeProvider().v1.music.plan({
+        prompt: "calm lo-fi piano loop",
+        music_length_ms: 10000,
+      });
 
-    expect(plan).toBeTruthy();
-    const hasSections = "sections" in plan && Array.isArray(plan.sections);
-    const hasChunks = "chunks" in plan && Array.isArray(plan.chunks);
-    expect(hasSections || hasChunks).toBe(true);
-  });
+      expect(plan).toBeTruthy();
+      const hasSections = "sections" in plan && Array.isArray(plan.sections);
+      const hasChunks = "chunks" in plan && Array.isArray(plan.chunks);
+      expect(hasSections || hasChunks).toBe(true);
+    }
+  );
 
   it(
     "streams composed music as binary audio",
-    { timeout: 180000 },
+    { timeout: scaleTimeout(180000) },
     async () => {
       ctx = setupPolly("elevenlabs/music-stream");
       const audio = await makeProvider().v1.music.stream({
@@ -88,18 +93,22 @@ describe("elevenlabs v1.music", () => {
     }
   );
 
-  it("separates a song into stems", { timeout: 180000 }, async () => {
-    ctx = setupPolly("elevenlabs/music-stem-separation");
-    const zip = await makeProvider().v1.music.stemSeparation({
-      file: readAudio(),
-      stem_variation_id: "two_stems_v1",
-    });
+  it(
+    "separates a song into stems",
+    { timeout: scaleTimeout(180000) },
+    async () => {
+      ctx = setupPolly("elevenlabs/music-stem-separation");
+      const zip = await makeProvider().v1.music.stemSeparation({
+        file: readAudio(),
+        stem_variation_id: "two_stems_v1",
+      });
 
-    expect(zip).toBeInstanceOf(ArrayBuffer);
-    expect(zip.byteLength).toBeGreaterThan(0);
-  });
+      expect(zip).toBeInstanceOf(ArrayBuffer);
+      expect(zip.byteLength).toBeGreaterThan(0);
+    }
+  );
 
-  it("uploads a song", { timeout: 180000 }, async () => {
+  it("uploads a song", { timeout: scaleTimeout(180000) }, async () => {
     ctx = setupPolly("elevenlabs/music-upload");
     const result = await makeProvider().v1.music.upload({
       file: readAudio(),
@@ -111,7 +120,7 @@ describe("elevenlabs v1.music", () => {
 
   it(
     "generates music from a video and returns binary audio",
-    { timeout: 180000 },
+    { timeout: scaleTimeout(180000) },
     async () => {
       ctx = setupPolly("elevenlabs/music-video-to-music");
       const audio = await makeProvider().v1.music.videoToMusic({

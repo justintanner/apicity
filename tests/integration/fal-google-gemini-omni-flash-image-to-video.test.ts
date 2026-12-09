@@ -5,6 +5,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createFal } from "@apicity/fal";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal google gemini-omni-flash image-to-video integration", () => {
   let ctx: PollyContext;
@@ -17,29 +18,33 @@ describe("fal google gemini-omni-flash image-to-video integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should animate a still image from a natural-language prompt", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 300000,
-    });
+  it(
+    "should animate a still image from a natural-language prompt",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 300000,
+      });
 
-    // Cheapest shape the schema offers: upstream's own documented sample image
-    // at the minimum duration the range allows (3s against a default of 8).
-    // Billing is per token over the generated video, so the shortest clip is
-    // the cheapest call.
-    const result = await provider.run.geminiOmniFlash.imageToVideo({
-      prompt: "The dog turns its head and wags its tail in warm sunlight.",
-      image_url:
-        "https://storage.googleapis.com/falserverless/example_inputs/dog.png",
-      aspect_ratio: "16:9",
-      duration: 3,
-    });
+      // Cheapest shape the schema offers: upstream's own documented sample image
+      // at the minimum duration the range allows (3s against a default of 8).
+      // Billing is per token over the generated video, so the shortest clip is
+      // the cheapest call.
+      const result = await provider.run.geminiOmniFlash.imageToVideo({
+        prompt: "The dog turns its head and wags its tail in warm sunlight.",
+        image_url:
+          "https://storage.googleapis.com/falserverless/example_inputs/dog.png",
+        aspect_ratio: "16:9",
+        duration: 3,
+      });
 
-    expect(result).toBeDefined();
-    expect(result.video).toBeDefined();
-    expect(typeof result.video.url).toBe("string");
-    expect(result.video.url.startsWith("http")).toBe(true);
-  }, 300000);
+      expect(result).toBeDefined();
+      expect(result.video).toBeDefined();
+      expect(typeof result.video.url).toBe("string");
+      expect(result.video.url.startsWith("http")).toBe(true);
+    },
+    scaleTimeout(300000)
+  );
 
   // AC-3: prompt and image_url are both required, the prompt is capped at the
   // documented 20,000 characters, and duration is bounded 3..10.

@@ -12,6 +12,7 @@ import {
   Seedream55TextToImageRequestSchema,
   type MediaGenerationRequest,
 } from "@apicity/kie";
+import { scaleTimeout } from "../time-scale";
 
 describe("kie seedream/5-5-text-to-image integration", () => {
   let ctx: PollyContext;
@@ -22,7 +23,7 @@ describe("kie seedream/5-5-text-to-image integration", () => {
 
   it(
     "should create a text-to-image task and poll to completion",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPolly("kie/seedream-5-5-text-to-image");
 

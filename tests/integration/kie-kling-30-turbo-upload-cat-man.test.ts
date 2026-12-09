@@ -9,6 +9,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 // End-to-end Telegram-media check for Kling 3.0 Turbo (`kling-3.0/video`),
 // uploading OUR OWN fixture assets (a cat + a man) and feeding them into the
@@ -63,7 +64,7 @@ describe("kie kling-3.0 turbo upload cat+man e2e", () => {
 
   it(
     "uploads our own cat+man fixtures, runs kling-3.0/video with named kling_elements, and polls to a completed video",
-    { timeout: 1200_000 },
+    { timeout: scaleTimeout(1200_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/kling-30-turbo-upload-cat-man");
 

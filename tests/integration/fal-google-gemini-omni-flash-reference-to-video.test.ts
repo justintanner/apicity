@@ -5,6 +5,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createFal } from "@apicity/fal";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal google gemini-omni-flash reference-to-video integration", () => {
   let ctx: PollyContext;
@@ -19,32 +20,36 @@ describe("fal google gemini-omni-flash reference-to-video integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should generate a video from a reference image and a prompt", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 300000,
-    });
+  it(
+    "should generate a video from a reference image and a prompt",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 300000,
+      });
 
-    // Cheapest shape the schema offers: a single reference image — upstream's
-    // own documented sample — at the minimum duration the range allows (3s
-    // against a default of 8). Billing is per token over both the reference
-    // images and the generated video, so one image and the shortest clip is
-    // the cheapest call.
-    const result = await provider.run.geminiOmniFlash.referenceToVideo({
-      prompt:
-        "<IMAGE_REF_0> walks slowly through a sunlit meadow, camera holding still.",
-      image_urls: [
-        "https://storage.googleapis.com/falserverless/example_inputs/veo31-r2v-input-1.png",
-      ],
-      aspect_ratio: "16:9",
-      duration: 3,
-    });
+      // Cheapest shape the schema offers: a single reference image — upstream's
+      // own documented sample — at the minimum duration the range allows (3s
+      // against a default of 8). Billing is per token over both the reference
+      // images and the generated video, so one image and the shortest clip is
+      // the cheapest call.
+      const result = await provider.run.geminiOmniFlash.referenceToVideo({
+        prompt:
+          "<IMAGE_REF_0> walks slowly through a sunlit meadow, camera holding still.",
+        image_urls: [
+          "https://storage.googleapis.com/falserverless/example_inputs/veo31-r2v-input-1.png",
+        ],
+        aspect_ratio: "16:9",
+        duration: 3,
+      });
 
-    expect(result).toBeDefined();
-    expect(result.video).toBeDefined();
-    expect(typeof result.video.url).toBe("string");
-    expect(result.video.url.startsWith("http")).toBe(true);
-  }, 300000);
+      expect(result).toBeDefined();
+      expect(result.video).toBeDefined();
+      expect(typeof result.video.url).toBe("string");
+      expect(result.video.url.startsWith("http")).toBe(true);
+    },
+    scaleTimeout(300000)
+  );
 
   // AC-3: prompt and image_urls are both required, the prompt is capped at the
   // documented 20,000 characters, image_urls holds 1..10 entries, and duration

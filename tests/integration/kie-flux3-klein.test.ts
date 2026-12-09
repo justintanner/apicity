@@ -8,6 +8,7 @@ import {
   getPollyMode,
   type PollyContext,
 } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 // Operator-approved recordings: one 1K JPEG per model ($0.008 each).
 // Edit uses only our cat1.jpg fixture, uploaded through KIE's file API.
@@ -19,7 +20,7 @@ describe("kie FLUX 3 Klein integration", () => {
 
   it.each(["text-to-image", "edit-image"] as const)(
     "%s returns a completed image",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async (mode) => {
       ctx =
         mode === "text-to-image"

@@ -5,6 +5,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createFal } from "@apicity/fal";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal topaz upscale image precision integration", () => {
   let ctx: PollyContext;
@@ -17,28 +18,32 @@ describe("fal topaz upscale image precision integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should upscale an image with the precision model", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 300000,
-    });
+  it(
+    "should upscale an image with the precision model",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 300000,
+      });
 
-    // Upstream's own sample source, from the endpoint's OpenAPI examples. It
-    // is 400x225 (0.09 MP), so the default 2x factor yields 0.36 MP of output
-    // — one minimum billing block, since fal charges per 24 megapixels of
-    // output (BR-14).
-    const result = await provider.run.topaz.upscale.image.precision({
-      image_url:
-        "https://storage.googleapis.com/falserverless/model_tests/codeformer/codeformer_poor_1.jpeg",
-      model: "Standard V2",
-      upscale_factor: 2,
-      output_format: "jpeg",
-    });
+      // Upstream's own sample source, from the endpoint's OpenAPI examples. It
+      // is 400x225 (0.09 MP), so the default 2x factor yields 0.36 MP of output
+      // — one minimum billing block, since fal charges per 24 megapixels of
+      // output (BR-14).
+      const result = await provider.run.topaz.upscale.image.precision({
+        image_url:
+          "https://storage.googleapis.com/falserverless/model_tests/codeformer/codeformer_poor_1.jpeg",
+        model: "Standard V2",
+        upscale_factor: 2,
+        output_format: "jpeg",
+      });
 
-    expect(result).toBeDefined();
-    expect(typeof result.image.url).toBe("string");
-    expect(result.image.url.startsWith("http")).toBe(true);
-  }, 300000);
+      expect(result).toBeDefined();
+      expect(typeof result.image.url).toBe("string");
+      expect(result.image.url.startsWith("http")).toBe(true);
+    },
+    scaleTimeout(300000)
+  );
 
   // AC-3: image_url is required and rejects the empty string.
   it("should reject a payload missing image_url", () => {

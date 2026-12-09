@@ -9,6 +9,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 // Grok Imagine Video 1.5 Preview (grok-imagine-video-1-5-preview) — a new
 // image-to-video model on the createTask jobs endpoint. Upload a single image,
@@ -27,7 +28,7 @@ describe("kie grok-imagine-video-1-5-preview integration", () => {
 
   it(
     "should upload an image, run grok-imagine-video-1-5-preview, and poll to completion",
-    { timeout: 1200_000 },
+    { timeout: scaleTimeout(1200_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/grok-imagine-video-1-5-preview");
 
@@ -98,7 +99,7 @@ describe("kie grok-imagine-video-1-5-preview integration", () => {
   // to KIE's default.
   it(
     "renders a 1 s 1080p clip from one image",
-    { timeout: 1200_000 },
+    { timeout: scaleTimeout(1200_000) },
     async () => {
       ctx = setupPollyForFileUploads(
         "kie/grok-imagine-video-1-5-preview-1080p"

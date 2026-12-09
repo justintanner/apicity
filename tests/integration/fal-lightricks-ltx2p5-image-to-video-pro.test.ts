@@ -8,6 +8,7 @@ import {
 } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalLtx2p5ImageToVideoProRequestSchema } from "@apicity/fal/zod";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal lightricks ltx-2.5 image-to-video pro integration", () => {
   let ctx: PollyContext;
@@ -20,37 +21,41 @@ describe("fal lightricks ltx-2.5 image-to-video pro integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should generate a video from a start image", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 300000,
-    });
+  it(
+    "should generate a video from a start image",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 300000,
+      });
 
-    const fixturePath = path.resolve(
-      import.meta.dirname,
-      "..",
-      "fixtures",
-      "man.jpg"
-    );
-    const b64 = fs.readFileSync(fixturePath).toString("base64");
-    const imageDataUrl = `data:image/jpeg;base64,${b64}`;
+      const fixturePath = path.resolve(
+        import.meta.dirname,
+        "..",
+        "fixtures",
+        "man.jpg"
+      );
+      const b64 = fs.readFileSync(fixturePath).toString("base64");
+      const imageDataUrl = `data:image/jpeg;base64,${b64}`;
 
-    // Cheapest shape upstream offers: the shortest duration, the lower
-    // resolution tier, the lowest frame rate, and no audio track.
-    const result = await provider.run.lightricks.ltx2p5.imageToVideo.pro({
-      image_url: imageDataUrl,
-      prompt: "the man smiles and turns his head slowly toward the camera",
-      duration: 6,
-      resolution: "720p",
-      fps: 24,
-      generate_audio: false,
-    });
+      // Cheapest shape upstream offers: the shortest duration, the lower
+      // resolution tier, the lowest frame rate, and no audio track.
+      const result = await provider.run.lightricks.ltx2p5.imageToVideo.pro({
+        image_url: imageDataUrl,
+        prompt: "the man smiles and turns his head slowly toward the camera",
+        duration: 6,
+        resolution: "720p",
+        fps: 24,
+        generate_audio: false,
+      });
 
-    expect(result).toBeDefined();
-    expect(result.video).toBeDefined();
-    expect(typeof result.video.url).toBe("string");
-    expect(result.video.url.startsWith("http")).toBe(true);
-  }, 300000);
+      expect(result).toBeDefined();
+      expect(result.video).toBeDefined();
+      expect(typeof result.video.url).toBe("string");
+      expect(result.video.url.startsWith("http")).toBe(true);
+    },
+    scaleTimeout(300000)
+  );
 
   it("should validate a minimal payload", () => {
     const provider = createFal({ apiKey: "fal-test-key" });

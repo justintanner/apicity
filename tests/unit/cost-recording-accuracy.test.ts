@@ -6,6 +6,7 @@ import {
   harCostCalls,
   type HarCostCall,
 } from "../../packages/cli/src/har-cost";
+import { scaleTimeout } from "../time-scale";
 
 // A rate edit that contradicts a recorded bill fails here. Every committed call
 // where a provider stated a charge and the tables price the request must agree
@@ -238,7 +239,7 @@ describe("committed recordings against the tables", () => {
 
   beforeAll(async () => {
     calls = await harCostCalls(statedChargeFiles());
-  }, 120_000);
+  }, scaleTimeout(120_000));
 
   it("reads the recorded bills, so a broken walk cannot pass", () => {
     const compared = calls.filter(
@@ -254,26 +255,30 @@ describe("committed recordings against the tables", () => {
     expect(review(calls, ALLOWED)).toEqual({ unlisted: [], stale: [] });
   });
 
-  it("fails on a rate that contradicts a bill, naming the recording and the ratio", async () => {
-    const recording =
-      "kie_2079838932/pixverse-v6-reference-to-video_2396754018";
-    const row = PRICING.kie["pixverse-v6/reference-to-video"] as unknown as {
-      rates: Record<string, number>;
-    };
-    const rate = row.rates["360p|no-audio"]!;
-    row.rates["360p|no-audio"] = rate * 2;
-    try {
-      const moved = await harCostCalls([
-        join(RECORDINGS, recording, "recording.har"),
-      ]);
-      const { unlisted } = review(moved, []);
-      expect(unlisted).toHaveLength(1);
-      expect(unlisted[0]).toContain(recording);
-      expect(unlisted[0]).toContain("ratio 2.000");
-    } finally {
-      row.rates["360p|no-audio"] = rate;
-    }
-  }, 60_000);
+  it(
+    "fails on a rate that contradicts a bill, naming the recording and the ratio",
+    async () => {
+      const recording =
+        "kie_2079838932/pixverse-v6-reference-to-video_2396754018";
+      const row = PRICING.kie["pixverse-v6/reference-to-video"] as unknown as {
+        rates: Record<string, number>;
+      };
+      const rate = row.rates["360p|no-audio"]!;
+      row.rates["360p|no-audio"] = rate * 2;
+      try {
+        const moved = await harCostCalls([
+          join(RECORDINGS, recording, "recording.har"),
+        ]);
+        const { unlisted } = review(moved, []);
+        expect(unlisted).toHaveLength(1);
+        expect(unlisted[0]).toContain(recording);
+        expect(unlisted[0]).toContain("ratio 2.000");
+      } finally {
+        row.rates["360p|no-audio"] = rate;
+      }
+    },
+    scaleTimeout(60_000)
+  );
 
   it("quotes each listed call's reason from its row in the learning pass", () => {
     const rows = readFileSync("docs/cost-learning-pass-1.md", "utf8").split(

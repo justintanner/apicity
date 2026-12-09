@@ -3,6 +3,7 @@ import type { XaiResponseRequest } from "@apicity/xai";
 import { XaiResponseRequestSchema } from "../../packages/provider/xai/src/zod";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createXaiProvider } from "../xai-provider";
+import { scaleTimeout } from "../time-scale";
 
 describe("xai grok 4.6 responses API", () => {
   let ctx: PollyContext;
@@ -13,7 +14,7 @@ describe("xai grok 4.6 responses API", () => {
 
   it(
     "returns a completed response with output text",
-    { timeout: 120_000 },
+    { timeout: scaleTimeout(120_000) },
     async () => {
       ctx = setupPolly("xai/grok-4-6-responses");
       const provider = createXaiProvider();

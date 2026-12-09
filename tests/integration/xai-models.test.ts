@@ -1,6 +1,7 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createXaiProvider } from "../xai-provider";
+import { scaleTimeout } from "../time-scale";
 
 describe("xai models integration", () => {
   let ctx: PollyContext;
@@ -97,7 +98,7 @@ describe("xai models integration", () => {
   // GET /v1/image-generation-models/{model_id}
   it(
     "should get a single image generation model by id",
-    { timeout: 60_000 },
+    { timeout: scaleTimeout(60_000) },
     async () => {
       ctx = setupPolly("xai/image-generation-models-get");
       const provider = createXaiProvider();

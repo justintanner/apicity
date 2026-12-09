@@ -9,6 +9,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createGoogleFlow } from "@apicity/googleflow";
+import { scaleTimeout } from "../time-scale";
 
 const RECORDING_NAME = "google-flow/omni-i2v";
 const PORT = 18183;
@@ -89,56 +90,60 @@ describe("googleflow omni image-to-video integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should generate a video from an image with the omni-flash model", async () => {
-    const useFixtureServer = shouldStartServer(ctx);
-    if (useFixtureServer) {
-      server = await startFixtureServer();
-    }
+  it(
+    "should generate a video from an image with the omni-flash model",
+    async () => {
+      const useFixtureServer = shouldStartServer(ctx);
+      if (useFixtureServer) {
+        server = await startFixtureServer();
+      }
 
-    const provider = createGoogleFlow({
-      apiKey: process.env.GOOGLE_FLOW_API_KEY ?? "googleflow-test-key",
-      baseURL: LOCAL_FLOW_BASE_URL,
-      timeout: 900000,
-    });
+      const provider = createGoogleFlow({
+        apiKey: process.env.GOOGLE_FLOW_API_KEY ?? "googleflow-test-key",
+        baseURL: LOCAL_FLOW_BASE_URL,
+        timeout: 900000,
+      });
 
-    const fixturePath = path.resolve(
-      import.meta.dirname,
-      "..",
-      "fixtures",
-      "cat1.jpg"
-    );
-    const buffer = fs.readFileSync(fixturePath);
-    const blob = new Blob([buffer], { type: "image/jpeg" });
+      const fixturePath = path.resolve(
+        import.meta.dirname,
+        "..",
+        "fixtures",
+        "cat1.jpg"
+      );
+      const buffer = fs.readFileSync(fixturePath);
+      const blob = new Blob([buffer], { type: "image/jpeg" });
 
-    const uploadResult = await provider.post.v1.assets({
-      body: blob,
-      contentType: "image/jpeg",
-    });
+      const uploadResult = await provider.post.v1.assets({
+        body: blob,
+        contentType: "image/jpeg",
+      });
 
-    expect(uploadResult).toBeDefined();
-    expect(uploadResult.media).toBeDefined();
-    const uploadMedia = uploadResult.media as {
-      mediaGenerationId: { mediaGenerationId: string };
-    }[];
-    const startImageId = uploadMedia[0].mediaGenerationId.mediaGenerationId;
+      expect(uploadResult).toBeDefined();
+      expect(uploadResult.media).toBeDefined();
+      const uploadMedia = uploadResult.media as {
+        mediaGenerationId: { mediaGenerationId: string };
+      }[];
+      const startImageId = uploadMedia[0].mediaGenerationId.mediaGenerationId;
 
-    const videoRequest = {
-      prompt: "The cat slowly blinks and tilts its head toward the camera",
-      model: "omni-flash",
-      startImage: startImageId,
-      aspectRatio: "landscape",
-    };
+      const videoRequest = {
+        prompt: "The cat slowly blinks and tilts its head toward the camera",
+        model: "omni-flash",
+        startImage: startImageId,
+        aspectRatio: "landscape",
+      };
 
-    expect(provider.post.v1.videos.schema.safeParse(videoRequest).success).toBe(
-      true
-    );
+      expect(
+        provider.post.v1.videos.schema.safeParse(videoRequest).success
+      ).toBe(true);
 
-    const videoResult = await provider.post.v1.videos(videoRequest);
+      const videoResult = await provider.post.v1.videos(videoRequest);
 
-    expect(videoResult).toBeDefined();
-    expect(videoResult.media).toBeDefined();
-    const videoMedia = videoResult.media as { url: string }[];
-    expect(videoMedia.length).toBeGreaterThan(0);
-    expect(typeof videoMedia[0].url).toBe("string");
-  }, 900000);
+      expect(videoResult).toBeDefined();
+      expect(videoResult.media).toBeDefined();
+      const videoMedia = videoResult.media as { url: string }[];
+      expect(videoMedia.length).toBeGreaterThan(0);
+      expect(typeof videoMedia[0].url).toBe("string");
+    },
+    scaleTimeout(900000)
+  );
 });

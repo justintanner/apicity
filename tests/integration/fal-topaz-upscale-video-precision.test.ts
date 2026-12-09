@@ -5,6 +5,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createFal } from "@apicity/fal";
+import { scaleTimeout } from "../time-scale";
 
 // This endpoint downloads `video_url` server-side and rejects data URLs
 // outright ("Failed to download the assets: Invalid URL: URL too long"), so
@@ -26,26 +27,30 @@ describe("fal topaz upscale video precision integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should upscale a video with the precision model", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 300000,
-    });
+  it(
+    "should upscale a video with the precision model",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 300000,
+      });
 
-    // At 1.25x the output is 900x720 — the cheapest published tier ("$0.10
-    // per 10 seconds of output at 720p") and a single billing block, since
-    // the clip is well under ten seconds (BR-14). `target_fps` is left unset
-    // so Apollo frame interpolation stays off.
-    const result = await provider.run.topaz.upscale.video.precision({
-      video_url: SOURCE_VIDEO_URL,
-      model: "Proteus",
-      upscale_factor: 1.25,
-    });
+      // At 1.25x the output is 900x720 — the cheapest published tier ("$0.10
+      // per 10 seconds of output at 720p") and a single billing block, since
+      // the clip is well under ten seconds (BR-14). `target_fps` is left unset
+      // so Apollo frame interpolation stays off.
+      const result = await provider.run.topaz.upscale.video.precision({
+        video_url: SOURCE_VIDEO_URL,
+        model: "Proteus",
+        upscale_factor: 1.25,
+      });
 
-    expect(result).toBeDefined();
-    expect(typeof result.video.url).toBe("string");
-    expect(result.video.url.startsWith("http")).toBe(true);
-  }, 300000);
+      expect(result).toBeDefined();
+      expect(typeof result.video.url).toBe("string");
+      expect(result.video.url.startsWith("http")).toBe(true);
+    },
+    scaleTimeout(300000)
+  );
 
   // AC-3: video_url is the only required field.
   it("should reject a payload missing video_url", () => {

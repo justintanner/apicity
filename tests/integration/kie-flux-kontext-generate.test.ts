@@ -2,6 +2,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createKie, type FluxKontextGenerateRequest } from "@apicity/kie";
 import { mintKieFluxKontextOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 describe("kie flux-kontext generate integration", () => {
   let ctx: PollyContext;
@@ -12,7 +13,7 @@ describe("kie flux-kontext generate integration", () => {
 
   it(
     "should create a Flux Kontext image-generation task",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPolly("kie/flux-kontext-generate");
 

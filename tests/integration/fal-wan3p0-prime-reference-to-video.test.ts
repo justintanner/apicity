@@ -4,6 +4,7 @@ import path from "path";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalWan3p0ReferenceToVideoRequestSchema } from "@apicity/fal/zod";
+import { scaleTimeout } from "../time-scale";
 
 const fixtureDataUrl = (fileName: string, contentType: string) => {
   const fixturePath = path.resolve(
@@ -28,26 +29,30 @@ describe("fal alibaba wan3p0-prime reference-to-video integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should generate a short video from an image reference", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 900000,
-    });
+  it(
+    "should generate a short video from an image reference",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 900000,
+      });
 
-    const result = await provider.run.alibaba.wan3p0Prime.referenceToVideo({
-      prompt:
-        "The cat in Image 1 blinks slowly and tilts its head, cinematic close-up.",
-      reference_image_urls: [fixtureDataUrl("legacy/cat1.jpg", "image/jpeg")],
-      resolution: "480p",
-      aspect_ratio: "1:1",
-      duration: 2,
-      audio: false,
-    });
+      const result = await provider.run.alibaba.wan3p0Prime.referenceToVideo({
+        prompt:
+          "The cat in Image 1 blinks slowly and tilts its head, cinematic close-up.",
+        reference_image_urls: [fixtureDataUrl("legacy/cat1.jpg", "image/jpeg")],
+        resolution: "480p",
+        aspect_ratio: "1:1",
+        duration: 2,
+        audio: false,
+      });
 
-    expect(result.video.url.startsWith("http")).toBe(true);
-    expect(typeof result.seed).toBe("number");
-    expect(typeof result.duration).toBe("number");
-  }, 900000);
+      expect(result.video.url.startsWith("http")).toBe(true);
+      expect(typeof result.seed).toBe("number");
+      expect(typeof result.duration).toBe("number");
+    },
+    scaleTimeout(900000)
+  );
 
   it("should validate an image-reference payload", () => {
     const provider = createFal({ apiKey: "fal-test-key" });

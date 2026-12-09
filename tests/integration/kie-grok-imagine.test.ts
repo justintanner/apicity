@@ -7,6 +7,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 describe("kie grok-imagine full lifecycle", () => {
   let ctx: PollyContext;
@@ -17,7 +18,7 @@ describe("kie grok-imagine full lifecycle", () => {
 
   it(
     "step 1: text-to-image generation with credits check and poll",
-    { timeout: 660_000 },
+    { timeout: scaleTimeout(660_000) },
     async () => {
       ctx = setupPolly("kie/grok-imagine-lifecycle/step-1-text-to-image");
       const provider = createKie({
@@ -74,7 +75,7 @@ describe("kie grok-imagine full lifecycle", () => {
 
   it(
     "step 2: image-to-image transform with public reference image and poll",
-    { timeout: 660_000 },
+    { timeout: scaleTimeout(660_000) },
     async () => {
       ctx = setupPolly("kie/grok-imagine-lifecycle/step-2-image-to-image");
       const provider = createKie({

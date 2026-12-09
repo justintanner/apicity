@@ -5,6 +5,7 @@ import {
   teardownPolly,
   type PollyContext,
 } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 describe("openai gpt-image-2.6 integration", () => {
   let ctx: PollyContext | undefined;
@@ -31,7 +32,7 @@ describe("openai gpt-image-2.6 integration", () => {
 
   it(
     "generates a minimal low 1024x1024 image with gpt-image-2.6-flare",
-    { timeout: 120_000 },
+    { timeout: scaleTimeout(120_000) },
     async () => {
       ctx = setupPollyIgnoringBody("openai/gpt-image-2-6");
       const provider = createOpenAi({

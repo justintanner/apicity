@@ -6,6 +6,7 @@ import {
 } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalXaiGrokImagineImageV2p0TextToImageRequestSchema } from "@apicity/fal/zod";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal xai grok-imagine-image v2.0 text-to-image integration", () => {
   let ctx: PollyContext;
@@ -20,23 +21,27 @@ describe("fal xai grok-imagine-image v2.0 text-to-image integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should generate an image from a text prompt", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 300000,
-    });
+  it(
+    "should generate an image from a text prompt",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 300000,
+      });
 
-    const result = await provider.run.xai.grokImagineImage.v2p0.textToImage({
-      prompt: "A serene mountain landscape at sunrise.",
-    });
+      const result = await provider.run.xai.grokImagineImage.v2p0.textToImage({
+        prompt: "A serene mountain landscape at sunrise.",
+      });
 
-    expect(result).toBeDefined();
-    expect(Array.isArray(result.images)).toBe(true);
-    expect(result.images.length).toBeGreaterThan(0);
-    expect(typeof result.images[0].url).toBe("string");
-    expect(result.images[0].url.startsWith("http")).toBe(true);
-    expect(result.revised_prompt).toBeNull();
-  }, 300000);
+      expect(result).toBeDefined();
+      expect(Array.isArray(result.images)).toBe(true);
+      expect(result.images.length).toBeGreaterThan(0);
+      expect(typeof result.images[0].url).toBe("string");
+      expect(result.images[0].url.startsWith("http")).toBe(true);
+      expect(result.revised_prompt).toBeNull();
+    },
+    scaleTimeout(300000)
+  );
 
   it("should accept a minimal payload", () => {
     expect(

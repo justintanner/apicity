@@ -69,6 +69,7 @@ import {
   stringArguments,
   takesNoArgument,
 } from "../../scripts/doc-gen.mjs";
+import { scaleTimeout } from "../time-scale";
 
 interface WalkedEndpoint {
   provider: string;
@@ -329,7 +330,7 @@ describe("doc-gen endpoint labels", () => {
     }
     docsRows = loadDocsRows();
     docs = buildDocsIndex(docsRows);
-  }, 120_000);
+  }, scaleTimeout(120_000));
 
   it("renders each (label, method) pair at most once per provider", () => {
     const collisions: string[] = [];
@@ -736,7 +737,7 @@ describe("kie usage snippets name a callable path", () => {
       endpoints.push(ep as WalkedEndpoint);
     }
     kieReadme = renderApiReference("kie", endpoints).text;
-  }, 120_000);
+  }, scaleTimeout(120_000));
 
   // The snippet is copy-pasteable source, so it must name a function on the
   // object `createKie` returns. The responses.ts leaves printed
@@ -793,7 +794,7 @@ describe("usage snippets name a callable path", () => {
       endpoints.push(ep as WalkedEndpoint);
     }
     falReadme = renderApiReference("fal", endpoints).text;
-  }, 120_000);
+  }, scaleTimeout(120_000));
 
   const renderFalApiReference = (): string => falReadme;
 
@@ -937,46 +938,52 @@ describe("usage snippets name a function on every provider factory", () => {
         renderApiReference(provider, endpoints).text,
       ])
     );
-  }, 300_000);
+  }, scaleTimeout(300_000));
 
-  it("resolves every rendered snippet to a function", () => {
-    const misses: string[] = [];
-    const seen = new Set<string>();
-    for (const provider of Object.keys(PROVIDER_FACTORIES) as ProviderName[]) {
-      // b2 is docs-only in the endpoint walk, so its README is the snippet
-      // source. Every walked provider uses the text doc-gen is about to write.
-      const readmePath = path.join(
-        repoRoot,
-        "packages/provider",
-        provider,
-        "README.md"
-      );
-      const text =
-        rendered.get(provider) ??
-        (existsSync(readmePath) ? readFileSync(readmePath, "utf8") : "");
-      if (!text) {
-        misses.push(`no API reference for ${provider}`);
-        continue;
-      }
-      seen.add(provider);
-      const instance = providerInstance(provider);
-      const calls = snippetCalls(provider, text);
-      if (calls.length === 0) {
-        misses.push(`no snippets for ${provider}`);
-        continue;
-      }
-      for (const call of calls) {
-        const resolved = resolveCallPath(instance, call);
-        if (typeof resolved !== "function") {
-          misses.push(`${typeof resolved} ${call}`);
+  it(
+    "resolves every rendered snippet to a function",
+    () => {
+      const misses: string[] = [];
+      const seen = new Set<string>();
+      for (const provider of Object.keys(
+        PROVIDER_FACTORIES
+      ) as ProviderName[]) {
+        // b2 is docs-only in the endpoint walk, so its README is the snippet
+        // source. Every walked provider uses the text doc-gen is about to write.
+        const readmePath = path.join(
+          repoRoot,
+          "packages/provider",
+          provider,
+          "README.md"
+        );
+        const text =
+          rendered.get(provider) ??
+          (existsSync(readmePath) ? readFileSync(readmePath, "utf8") : "");
+        if (!text) {
+          misses.push(`no API reference for ${provider}`);
+          continue;
+        }
+        seen.add(provider);
+        const instance = providerInstance(provider);
+        const calls = snippetCalls(provider, text);
+        if (calls.length === 0) {
+          misses.push(`no snippets for ${provider}`);
+          continue;
+        }
+        for (const call of calls) {
+          const resolved = resolveCallPath(instance, call);
+          if (typeof resolved !== "function") {
+            misses.push(`${typeof resolved} ${call}`);
+          }
         }
       }
-    }
-    for (const provider of rendered.keys()) {
-      if (!seen.has(provider)) misses.push(`untested provider ${provider}`);
-    }
-    expect(misses).toEqual([]);
-  }, 120_000);
+      for (const provider of rendered.keys()) {
+        if (!seen.has(provider)) misses.push(`untested provider ${provider}`);
+      }
+      expect(misses).toEqual([]);
+    },
+    scaleTimeout(120_000)
+  );
 
   it("restores the verb on a verb-only factory and the leaf on a namespace", () => {
     const openai = rendered.get("openai") ?? "";

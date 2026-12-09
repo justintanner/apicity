@@ -8,6 +8,7 @@ import {
   type WaveSpeedPredictionResponse,
 } from "@apicity/wavespeed";
 import { lastExchangeWasLive } from "./harness";
+import { scaleTimeout } from "./time-scale";
 
 // Media inputs are public URLs that WaveSpeed fetches. Pinned to commit
 // ba051bee, so a recorded request body stays byte-identical.
@@ -38,7 +39,9 @@ const liveDelayMs = (elapsedMs: number) =>
 const MAX_REPLAY_POLLS = 2000;
 
 /** A recording test's timeout: the live window plus room for the submit. */
-export const WAVESPEED_TEST_TIMEOUT_MS = LIVE_WINDOW_MS + 5 * 60_000;
+export const WAVESPEED_TEST_TIMEOUT_MS = scaleTimeout(
+  LIVE_WINDOW_MS + 5 * 60_000
+);
 
 /** The operator's key while recording; replay never sends a real one. */
 export function wavespeedClient() {

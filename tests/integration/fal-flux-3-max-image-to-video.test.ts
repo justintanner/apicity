@@ -8,6 +8,7 @@ import {
 } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalFlux3MaxImageToVideoRequestSchema } from "@apicity/fal/zod";
+import { scaleTimeout } from "../time-scale";
 
 // Pinned against the live queue OpenAPI read on 2026-10-21.
 describe("fal FLUX 3 Max image-to-video integration", () => {
@@ -21,31 +22,35 @@ describe("fal FLUX 3 Max image-to-video integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should generate a video from an image", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 900000,
-    });
-    const fixturePath = path.resolve(
-      import.meta.dirname,
-      "..",
-      "fixtures",
-      "cat1.jpg"
-    );
-    const imageDataUrl = `data:image/jpeg;base64,${fs
-      .readFileSync(fixturePath)
-      .toString("base64")}`;
+  it(
+    "should generate a video from an image",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 900000,
+      });
+      const fixturePath = path.resolve(
+        import.meta.dirname,
+        "..",
+        "fixtures",
+        "cat1.jpg"
+      );
+      const imageDataUrl = `data:image/jpeg;base64,${fs
+        .readFileSync(fixturePath)
+        .toString("base64")}`;
 
-    const result = await provider.run.blackforestlabs.flux3Max.imageToVideo({
-      prompt: "The cat turns its head and blinks",
-      image_url: imageDataUrl,
-      resolution: "720p",
-      duration: 5,
-      generate_audio: false,
-    });
+      const result = await provider.run.blackforestlabs.flux3Max.imageToVideo({
+        prompt: "The cat turns its head and blinks",
+        image_url: imageDataUrl,
+        resolution: "720p",
+        duration: 5,
+        generate_audio: false,
+      });
 
-    expect(result.video.url.startsWith("http")).toBe(true);
-  }, 900000);
+      expect(result.video.url.startsWith("http")).toBe(true);
+    },
+    scaleTimeout(900000)
+  );
 
   it("should validate a representative payload", () => {
     const result = FalFlux3MaxImageToVideoRequestSchema.safeParse({

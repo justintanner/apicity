@@ -5,6 +5,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createFal } from "@apicity/fal";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal minimax music-3 integration", () => {
   let ctx: PollyContext;
@@ -17,30 +18,34 @@ describe("fal minimax music-3 integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should generate a song from a prompt and lyrics", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 300000,
-    });
+  it(
+    "should generate a song from a prompt and lyrics",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 300000,
+      });
 
-    // Music generation is long-running, and compute seconds are what fal
-    // bills, so this asks for the shortest useful clip (one 8-second
-    // denoising chunk) at a low step count.
-    const result = await provider.run.minimax.music3({
-      prompt:
-        "Genre: acoustic pop. BPM: 96. Key: C major. Warm and intimate. Vocals: soft female lead. Arrangement: fingerpicked guitar and soft piano.",
-      lyrics: "[verse]\nMorning light filtering through the pine\n",
-      duration: 8,
-      num_inference_steps: 8,
-      seed: 42,
-    });
+      // Music generation is long-running, and compute seconds are what fal
+      // bills, so this asks for the shortest useful clip (one 8-second
+      // denoising chunk) at a low step count.
+      const result = await provider.run.minimax.music3({
+        prompt:
+          "Genre: acoustic pop. BPM: 96. Key: C major. Warm and intimate. Vocals: soft female lead. Arrangement: fingerpicked guitar and soft piano.",
+        lyrics: "[verse]\nMorning light filtering through the pine\n",
+        duration: 8,
+        num_inference_steps: 8,
+        seed: 42,
+      });
 
-    expect(result).toBeDefined();
-    expect(typeof result.audio.url).toBe("string");
-    expect(result.audio.url.startsWith("http")).toBe(true);
-    expect(typeof result.seed).toBe("number");
-    expect(typeof result.duration).toBe("number");
-  }, 300000);
+      expect(result).toBeDefined();
+      expect(typeof result.audio.url).toBe("string");
+      expect(result.audio.url.startsWith("http")).toBe(true);
+      expect(typeof result.seed).toBe("number");
+      expect(typeof result.duration).toBe("number");
+    },
+    scaleTimeout(300000)
+  );
 
   // AC-3: prompt and lyrics are required, and duration,
   // num_inference_steps and guidance_scale are bounded upstream.

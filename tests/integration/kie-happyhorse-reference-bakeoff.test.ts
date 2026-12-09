@@ -9,6 +9,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 // Reference-video bake-off: HappyHorse (fifth column).
 // Companion to the grok / wan / seedance / kling bake-off tests. Same four
@@ -54,7 +55,7 @@ describe("kie happyhorse/reference-to-video bake-off", () => {
 
   it(
     "should upload cat+man references, run happyhorse/reference-to-video with characterN syntax, and poll to completion",
-    { timeout: 1800_000 },
+    { timeout: scaleTimeout(1800_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/happyhorse-reference-bakeoff");
 

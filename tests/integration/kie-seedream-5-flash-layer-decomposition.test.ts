@@ -8,6 +8,7 @@ import {
   TEST_PAYGATE_SECRET,
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
+import { scaleTimeout } from "../time-scale";
 
 describe("kie seedream/5-flash-layer-decomposition integration", () => {
   let ctx: PollyContext;
@@ -18,7 +19,7 @@ describe("kie seedream/5-flash-layer-decomposition integration", () => {
 
   it(
     "should create a layer-decomposition task and poll to completion",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPolly("kie/seedream-5-flash-layer-decomposition");
 

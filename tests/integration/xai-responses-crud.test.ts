@@ -1,6 +1,7 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createXaiProvider } from "../xai-provider";
+import { scaleTimeout } from "../time-scale";
 
 describe("xAI responses CRUD integration", () => {
   let ctx: PollyContext;
@@ -47,19 +48,23 @@ describe("xAI responses CRUD integration", () => {
     expect(result.id).toBe(created.id);
   });
 
-  it("should delete a response", { timeout: 60_000 }, async () => {
-    ctx = setupPolly("xai/responses-crud-delete");
-    const provider = createXaiProvider();
-    // Create
-    const created = await provider.post.v1.responses({
-      model: "grok-4-fast",
-      input: "Delete this",
-    });
+  it(
+    "should delete a response",
+    { timeout: scaleTimeout(60_000) },
+    async () => {
+      ctx = setupPolly("xai/responses-crud-delete");
+      const provider = createXaiProvider();
+      // Create
+      const created = await provider.post.v1.responses({
+        model: "grok-4-fast",
+        input: "Delete this",
+      });
 
-    // Delete
-    const result = await provider.delete.v1.responses(created.id);
-    expect(result.id).toBe(created.id);
-    expect(result.deleted).toBe(true);
-    createdResponseId = null; // Already deleted
-  });
+      // Delete
+      const result = await provider.delete.v1.responses(created.id);
+      expect(result.id).toBe(created.id);
+      expect(result.deleted).toBe(true);
+      createdResponseId = null; // Already deleted
+    }
+  );
 });

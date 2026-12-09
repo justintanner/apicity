@@ -7,6 +7,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 describe("kie kling-3.0-omni/text-to-video integration", () => {
   let ctx: PollyContext;
@@ -17,7 +18,7 @@ describe("kie kling-3.0-omni/text-to-video integration", () => {
 
   it(
     "creates a text-to-video task and polls to a successful media result",
-    { timeout: 900_000 },
+    { timeout: scaleTimeout(900_000) },
     async () => {
       ctx = setupPolly("kie/kling-30-omni-text-to-video");
 

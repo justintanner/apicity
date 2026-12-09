@@ -6,6 +6,7 @@ import {
 } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalKlingVideoO3p4kTextToVideoRequestSchema } from "@apicity/fal/zod";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal kling-video o3/4k text-to-video integration", () => {
   let ctx: PollyContext;
@@ -18,25 +19,29 @@ describe("fal kling-video o3/4k text-to-video integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should generate a video from a text prompt", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 900000,
-    });
+  it(
+    "should generate a video from a text prompt",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 900000,
+      });
 
-    const result = await provider.run.klingVideo.o3p4k.textToVideo({
-      prompt:
-        'A mecha lands on the ground to save the city, and says "I\'m here", in anime style',
-      aspect_ratio: "16:9",
-      duration: "5",
-      generate_audio: false,
-    });
+      const result = await provider.run.klingVideo.o3p4k.textToVideo({
+        prompt:
+          'A mecha lands on the ground to save the city, and says "I\'m here", in anime style',
+        aspect_ratio: "16:9",
+        duration: "5",
+        generate_audio: false,
+      });
 
-    expect(result).toBeDefined();
-    expect(result.video).toBeDefined();
-    expect(typeof result.video.url).toBe("string");
-    expect(result.video.url.startsWith("http")).toBe(true);
-  }, 900000);
+      expect(result).toBeDefined();
+      expect(result.video).toBeDefined();
+      expect(typeof result.video.url).toBe("string");
+      expect(result.video.url.startsWith("http")).toBe(true);
+    },
+    scaleTimeout(900000)
+  );
 
   it("should validate a valid payload", () => {
     const provider = createFal({ apiKey: "fal-test-key" });

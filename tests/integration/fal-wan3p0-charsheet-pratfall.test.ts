@@ -9,6 +9,7 @@ import {
   CHARSHEET_MIME_TYPE,
   CHARSHEET_PRATFALL_PROMPT,
 } from "../charsheet-pratfall-helpers";
+import { scaleTimeout } from "../time-scale";
 
 // Charsheet umbrella-pratfall bake-off (ac-gupjgo), R01 = ac-byit6h:
 // Wan 3.0 reference-to-video on the shared spec. The character sheet goes in
@@ -40,27 +41,31 @@ describe("fal alibaba wan3p0 charsheet pratfall reference-to-video", () => {
     await teardownPolly(ctx);
   });
 
-  it("should stage the umbrella pratfall from the character sheet", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 900000,
-    });
-    const endpoint = provider.run.alibaba.wan3p0.referenceToVideo;
+  it(
+    "should stage the umbrella pratfall from the character sheet",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 900000,
+      });
+      const endpoint = provider.run.alibaba.wan3p0.referenceToVideo;
 
-    const request: FalWan3p0ReferenceToVideoRequest = {
-      prompt: CHARSHEET_PRATFALL_PROMPT,
-      reference_image_urls: [charsheetDataUrl()],
-      resolution: "720p",
-      duration: 5,
-      aspect_ratio: "9:16",
-      audio: false,
-    };
-    expect(endpoint.schema.safeParse(request).success).toBe(true);
+      const request: FalWan3p0ReferenceToVideoRequest = {
+        prompt: CHARSHEET_PRATFALL_PROMPT,
+        reference_image_urls: [charsheetDataUrl()],
+        resolution: "720p",
+        duration: 5,
+        aspect_ratio: "9:16",
+        audio: false,
+      };
+      expect(endpoint.schema.safeParse(request).success).toBe(true);
 
-    const result = await endpoint(request);
+      const result = await endpoint(request);
 
-    expect(result.video.url.startsWith("https://")).toBe(true);
-    expect(typeof result.seed).toBe("number");
-    expect(typeof result.duration).toBe("number");
-  }, 900000);
+      expect(result.video.url.startsWith("https://")).toBe(true);
+      expect(typeof result.seed).toBe("number");
+      expect(typeof result.duration).toBe("number");
+    },
+    scaleTimeout(900000)
+  );
 });

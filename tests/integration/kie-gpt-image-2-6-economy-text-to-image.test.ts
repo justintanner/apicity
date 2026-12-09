@@ -12,6 +12,7 @@ import {
   GptImage26EconomyTextToImageRequestSchema,
   type GptImage26EconomyTextToImageRequest,
 } from "@apicity/kie";
+import { scaleTimeout } from "../time-scale";
 
 // The economy channel bills a flat 5 credits per 1K image, its only size.
 // Kie fails a task sent without `aspect_ratio` upstream (failCode 500,
@@ -74,7 +75,7 @@ describe("kie gpt-image-2-6/economy-text-to-image integration", () => {
 
   it(
     "should create a task with every documented default and poll to completion",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPolly("kie/gpt-image-2-6-economy-text-to-image");
       await createAndPoll({
@@ -93,7 +94,7 @@ describe("kie gpt-image-2-6/economy-text-to-image integration", () => {
 
   it(
     "should create a task with aspect_ratio alone and poll to completion",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPolly(
         "kie/gpt-image-2-6-economy-text-to-image-aspect-ratio-only"

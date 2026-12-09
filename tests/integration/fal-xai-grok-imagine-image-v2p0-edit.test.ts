@@ -8,6 +8,7 @@ import {
 } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalXaiGrokImagineImageV2p0EditRequestSchema } from "@apicity/fal/zod";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal xai grok-imagine-image v2.0 edit integration", () => {
   let ctx: PollyContext;
@@ -20,33 +21,37 @@ describe("fal xai grok-imagine-image v2.0 edit integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should edit an image from an input image and prompt", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 300000,
-    });
+  it(
+    "should edit an image from an input image and prompt",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 300000,
+      });
 
-    const fixturePath = path.resolve(
-      import.meta.dirname,
-      "..",
-      "fixtures",
-      "cat1.jpg"
-    );
-    const b64 = fs.readFileSync(fixturePath).toString("base64");
-    const imageDataUrl = `data:image/jpeg;base64,${b64}`;
+      const fixturePath = path.resolve(
+        import.meta.dirname,
+        "..",
+        "fixtures",
+        "cat1.jpg"
+      );
+      const b64 = fs.readFileSync(fixturePath).toString("base64");
+      const imageDataUrl = `data:image/jpeg;base64,${b64}`;
 
-    const result = await provider.run.xai.grokImagineImage.v2p0.edit({
-      prompt: "Turn this cat into a watercolor painting.",
-      image_urls: [imageDataUrl],
-    });
+      const result = await provider.run.xai.grokImagineImage.v2p0.edit({
+        prompt: "Turn this cat into a watercolor painting.",
+        image_urls: [imageDataUrl],
+      });
 
-    expect(result).toBeDefined();
-    expect(Array.isArray(result.images)).toBe(true);
-    expect(result.images.length).toBeGreaterThan(0);
-    expect(typeof result.images[0].url).toBe("string");
-    expect(result.images[0].url.startsWith("http")).toBe(true);
-    expect(result.revised_prompt).toBeNull();
-  }, 300000);
+      expect(result).toBeDefined();
+      expect(Array.isArray(result.images)).toBe(true);
+      expect(result.images.length).toBeGreaterThan(0);
+      expect(typeof result.images[0].url).toBe("string");
+      expect(result.images[0].url.startsWith("http")).toBe(true);
+      expect(result.revised_prompt).toBeNull();
+    },
+    scaleTimeout(300000)
+  );
 
   it("should accept a minimal payload", () => {
     expect(

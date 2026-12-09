@@ -6,6 +6,7 @@ import {
 } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalGptImage1p5RequestSchema } from "@apicity/fal/zod";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal gpt-image-1.5 text-to-image integration", () => {
   let ctx: PollyContext;
@@ -18,27 +19,31 @@ describe("fal gpt-image-1.5 text-to-image integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should generate an image from a text prompt", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 600000,
-    });
+  it(
+    "should generate an image from a text prompt",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 600000,
+      });
 
-    const result = await provider.run.gptImage1p5({
-      prompt:
-        "An action shot of a black lab swimming in an inground suburban swimming pool.",
-      num_images: 1,
-      image_size: "1024x1024",
-      output_format: "png",
-      quality: "low",
-    });
+      const result = await provider.run.gptImage1p5({
+        prompt:
+          "An action shot of a black lab swimming in an inground suburban swimming pool.",
+        num_images: 1,
+        image_size: "1024x1024",
+        output_format: "png",
+        quality: "low",
+      });
 
-    expect(result).toBeDefined();
-    expect(Array.isArray(result.images)).toBe(true);
-    expect(result.images.length).toBeGreaterThan(0);
-    expect(typeof result.images[0].url).toBe("string");
-    expect(result.images[0].url.startsWith("http")).toBe(true);
-  }, 600000);
+      expect(result).toBeDefined();
+      expect(Array.isArray(result.images)).toBe(true);
+      expect(result.images.length).toBeGreaterThan(0);
+      expect(typeof result.images[0].url).toBe("string");
+      expect(result.images[0].url.startsWith("http")).toBe(true);
+    },
+    scaleTimeout(600000)
+  );
 
   it("should validate a valid payload", () => {
     const provider = createFal({ apiKey: "fal-test-key" });

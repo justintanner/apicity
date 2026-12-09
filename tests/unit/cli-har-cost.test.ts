@@ -22,6 +22,7 @@ import type {
   CostHelperActual,
   CostHelperHints,
 } from "../../packages/cli/src/cost";
+import { scaleTimeout } from "../time-scale";
 
 const root = "tests/fixtures/har-cost";
 const corpus = `${root}/corpus`;
@@ -230,7 +231,7 @@ describe("apicity har cost", () => {
       if (process.env.UPDATE_HAR_COST === "1") writeFileSync(file, actual);
       expect(actual).toBe(readFileSync(file, "utf8"));
     },
-    120_000
+    scaleTimeout(120_000)
   );
 
   it("wraps JSON in the versioned envelope", async () => {

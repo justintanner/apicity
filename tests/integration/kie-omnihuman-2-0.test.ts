@@ -11,6 +11,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { Omnihuman20TaskResultJsonSchema } from "@apicity/kie/zod";
+import { scaleTimeout } from "../time-scale";
 
 // Paid recording under the ac-bdsciv batch budget: the man.jpg portrait
 // driven by the 6.008 s dialog.mp3 speech. OmniHuman 2.0 bills 14 credits
@@ -26,7 +27,7 @@ describe("kie omnihuman-2-0 integration", () => {
 
   it(
     "uploads a portrait and speech, creates a task and polls to a successful video",
-    { timeout: 1_500_000 },
+    { timeout: scaleTimeout(1_500_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/omnihuman-2-0");
 

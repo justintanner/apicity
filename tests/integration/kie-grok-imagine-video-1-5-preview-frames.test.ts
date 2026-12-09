@@ -10,6 +10,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
+import { scaleTimeout } from "../time-scale";
 
 // Grok Imagine Video 1.5 Preview frame controls (KIE, 2026-10-22): pinned
 // first and last frames, mid-video keyframes, and a loop image. Each clip is
@@ -76,7 +77,7 @@ describe("kie grok-imagine-video-1-5-preview frame controls", () => {
 
   it(
     "pins the first frame, a keyframe and the last frame",
-    { timeout: 1_900_000 },
+    { timeout: scaleTimeout(1_900_000) },
     async () => {
       ctx = setupPollyForFileUploads(
         "kie/grok-imagine-video-1-5-preview-keyframes"
@@ -125,7 +126,7 @@ describe("kie grok-imagine-video-1-5-preview frame controls", () => {
 
   it(
     "loops one image as the first and last frame without audio",
-    { timeout: 1_900_000 },
+    { timeout: scaleTimeout(1_900_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/grok-imagine-video-1-5-preview-loop");
 

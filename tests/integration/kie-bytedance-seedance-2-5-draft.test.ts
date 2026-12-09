@@ -8,6 +8,7 @@ import {
   TEST_PAYGATE_SECRET,
   type PollyContext,
 } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 describe("kie Seedance 2.5 draft render", () => {
   let ctx: PollyContext;
@@ -15,7 +16,7 @@ describe("kie Seedance 2.5 draft render", () => {
 
   it(
     "creates a four-second draft then renders it at 1080p",
-    { timeout: 1_200_000 },
+    { timeout: scaleTimeout(1_200_000) },
     async () => {
       ctx = setupPolly("kie/bytedance-seedance-2-5-draft");
       const provider = createKie({

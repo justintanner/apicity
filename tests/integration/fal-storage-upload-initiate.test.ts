@@ -8,6 +8,7 @@ import {
 } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalStorageUploadInitiateRequestSchema } from "@apicity/fal/zod";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal storage upload initiate integration", () => {
   let ctx: PollyContext;
@@ -20,35 +21,39 @@ describe("fal storage upload initiate integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should initiate an upload, PUT bytes, and return a usable CDN url", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 120000,
-    });
+  it(
+    "should initiate an upload, PUT bytes, and return a usable CDN url",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 120000,
+      });
 
-    const fixturePath = path.resolve(
-      import.meta.dirname,
-      "..",
-      "fixtures",
-      "cat1.jpg"
-    );
-    const bytes = fs.readFileSync(fixturePath);
+      const fixturePath = path.resolve(
+        import.meta.dirname,
+        "..",
+        "fixtures",
+        "cat1.jpg"
+      );
+      const bytes = fs.readFileSync(fixturePath);
 
-    const initiated = await provider.storage.upload.initiate({
-      file_name: "cat1.jpg",
-      content_type: "image/jpeg",
-    });
+      const initiated = await provider.storage.upload.initiate({
+        file_name: "cat1.jpg",
+        content_type: "image/jpeg",
+      });
 
-    expect(initiated.file_url).toMatch(/^https:\/\/v3b?\.fal\.media\//);
-    expect(initiated.upload_url.startsWith("https://")).toBe(true);
+      expect(initiated.file_url).toMatch(/^https:\/\/v3b?\.fal\.media\//);
+      expect(initiated.upload_url.startsWith("https://")).toBe(true);
 
-    const putRes = await fetch(initiated.upload_url, {
-      method: "PUT",
-      headers: { "Content-Type": "image/jpeg" },
-      body: bytes,
-    });
-    expect(putRes.ok).toBe(true);
-  }, 120000);
+      const putRes = await fetch(initiated.upload_url, {
+        method: "PUT",
+        headers: { "Content-Type": "image/jpeg" },
+        body: bytes,
+      });
+      expect(putRes.ok).toBe(true);
+    },
+    scaleTimeout(120000)
+  );
 
   it("should validate a valid payload", () => {
     const provider = createFal({ apiKey: "fal-test-key" });

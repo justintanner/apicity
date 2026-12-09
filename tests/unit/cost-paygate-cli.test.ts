@@ -24,6 +24,7 @@ import {
   verifyOtp,
   canonicalHash,
 } from "@apicity/cost";
+import { scaleTimeout } from "../time-scale";
 
 const SECRET = "test-shared-hmac-secret-value";
 
@@ -266,7 +267,7 @@ describe("CLI subprocess", () => {
         cwd: join(dirname(fileURLToPath(import.meta.url)), "../.."),
       });
     }
-  }, 120000);
+  }, scaleTimeout(120000));
 
   beforeEach(() => {
     testDir = makeTestDir();

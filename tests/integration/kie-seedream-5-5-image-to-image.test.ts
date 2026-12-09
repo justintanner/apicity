@@ -14,6 +14,7 @@ import {
   Seedream55ImageToImageRequestSchema,
   type MediaGenerationRequest,
 } from "@apicity/kie";
+import { scaleTimeout } from "../time-scale";
 
 describe("kie seedream/5-5-image-to-image integration", () => {
   let ctx: PollyContext;
@@ -24,7 +25,7 @@ describe("kie seedream/5-5-image-to-image integration", () => {
 
   it(
     "should edit the uploaded cat and poll to completion",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/seedream-5-5-image-to-image");
 

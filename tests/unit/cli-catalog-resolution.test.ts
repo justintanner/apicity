@@ -24,6 +24,7 @@ import {
   validateBodies,
   validateCapture,
 } from "../../scripts/lib/har-promote-plan.mjs";
+import { scaleTimeout } from "../time-scale";
 
 // Every catalog row must reach a function through the CLI's own resolver, so
 // `apicity describe` has a schema and `apicity <provider> <dotPath>` can call
@@ -73,31 +74,35 @@ function instance(provider: string): Promise<unknown> {
 }
 
 describe("catalog resolution", () => {
-  it("resolves every endpoint-docs.tsv row, or names the reason", async () => {
-    const unresolved: string[] = [];
-    const viaSubProvider: string[] = [];
-    for (const row of await loadTsv()) {
-      const key = `${row.provider} ${row.method} ${row.dotPath}`;
-      const result = resolveEndpoint(
-        (await instance(row.provider)) as Record<string, unknown>,
-        row.method,
-        row.dotPath
-      );
-      if (result.fn === null) {
-        if (!UNRESOLVED_ALLOWLIST.has(key))
-          unresolved.push(`${key} (${result.reason})`);
-        continue;
-      }
-      if (result.via === "sub-provider")
-        viaSubProvider.push(
-          `${row.provider} ${result.root} ${row.method} ${row.dotPath}`
+  it(
+    "resolves every endpoint-docs.tsv row, or names the reason",
+    async () => {
+      const unresolved: string[] = [];
+      const viaSubProvider: string[] = [];
+      for (const row of await loadTsv()) {
+        const key = `${row.provider} ${row.method} ${row.dotPath}`;
+        const result = resolveEndpoint(
+          (await instance(row.provider)) as Record<string, unknown>,
+          row.method,
+          row.dotPath
         );
-    }
-    expect(unresolved).toEqual([]);
-    expect(viaSubProvider.sort()).toEqual(
-      SUNO_ROOT_ROWS.map((row) => `kie suno ${row}`).sort()
-    );
-  }, 60_000);
+        if (result.fn === null) {
+          if (!UNRESOLVED_ALLOWLIST.has(key))
+            unresolved.push(`${key} (${result.reason})`);
+          continue;
+        }
+        if (result.via === "sub-provider")
+          viaSubProvider.push(
+            `${row.provider} ${result.root} ${row.method} ${row.dotPath}`
+          );
+      }
+      expect(unresolved).toEqual([]);
+      expect(viaSubProvider.sort()).toEqual(
+        SUNO_ROOT_ROWS.map((row) => `kie suno ${row}`).sort()
+      );
+    },
+    scaleTimeout(60_000)
+  );
 
   it("refuses two sub-providers that serve one path, in either key order", () => {
     const first = Object.assign(async () => "a", {});

@@ -8,6 +8,7 @@ import {
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { modelInputSchemas } from "../../packages/provider/kie/src/model-schemas";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 describe("kie wan/2-7-image integration", () => {
   let ctx: PollyContext;
@@ -18,7 +19,7 @@ describe("kie wan/2-7-image integration", () => {
 
   it(
     "should create an image generation task and poll to completion",
-    { timeout: 660_000 },
+    { timeout: scaleTimeout(660_000) },
     async () => {
       ctx = setupPolly("kie/wan-27-image");
 

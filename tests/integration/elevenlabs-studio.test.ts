@@ -1,6 +1,7 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createElevenLabs, ElevenLabsError } from "@apicity/elevenlabs";
+import { scaleTimeout } from "../time-scale";
 
 describe("elevenlabs v1.studio", () => {
   let ctx: PollyContext;
@@ -16,7 +17,7 @@ describe("elevenlabs v1.studio", () => {
   // asserting the gated error is surfaced as an ElevenLabsError.
   it(
     "wires the Studio surface and surfaces the whitelist gate",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPolly("elevenlabs/studio");
 

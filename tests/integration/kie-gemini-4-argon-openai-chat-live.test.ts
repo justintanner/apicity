@@ -7,6 +7,7 @@ import {
   type KieGemini4ArgonOpenaiChatCompletionsRequest,
   type KieGemini4ArgonOpenaiChatCompletionsResult,
 } from "@apicity/kie";
+import { scaleTimeout } from "../time-scale";
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -63,7 +64,7 @@ describe("kie gemini 4 argon openai chat live", () => {
 
   it(
     "answers one minimal paid turn with assistant text",
-    { timeout: 150_000 },
+    { timeout: scaleTimeout(150_000) },
     async () => {
       ctx = setupPolly("kie/gemini-4-argon-openai-chat");
       const provider = createKie({

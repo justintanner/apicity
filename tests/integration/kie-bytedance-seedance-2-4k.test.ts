@@ -7,6 +7,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 // Recorded evidence that upstream accepts the 4K tier for bytedance/seedance-2,
 // spelled `"4k"` — lowercase, matching the enum kie documents at
@@ -43,7 +44,7 @@ describe("kie bytedance/seedance-2 4K integration", () => {
 
   it(
     "should create a 4K image-to-video task and poll to completion",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPolly("kie/bytedance-seedance-2-4k");
 

@@ -4,6 +4,7 @@ import {
   type FalIdeogramVectorImageToVectorRequest,
 } from "@apicity/fal";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 // tests/fixtures/cat1.jpg, uploaded once to fal storage with our key: this
 // endpoint refused the fixture as a data URL ("Could not download the image",
@@ -19,19 +20,24 @@ describe("fal Ideogram Vector image-to-vector", () => {
   afterEach(async () => {
     await teardownPolly(ctx);
   });
-  it("converts our cat fixture into one SVG", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 900000,
-    });
-    const input = {
-      image_url: CAT1_URL,
-    } satisfies FalIdeogramVectorImageToVectorRequest;
-    expect(
-      provider.run.ideogram.vector.imageToVector.schema.safeParse(input).success
-    ).toBe(true);
-    const result = await provider.run.ideogram.vector.imageToVector(input);
-    expect(result.images).toHaveLength(1);
-    expect(result.images[0].url).toMatch(/^https:\/\//);
-  }, 900000);
+  it(
+    "converts our cat fixture into one SVG",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 900000,
+      });
+      const input = {
+        image_url: CAT1_URL,
+      } satisfies FalIdeogramVectorImageToVectorRequest;
+      expect(
+        provider.run.ideogram.vector.imageToVector.schema.safeParse(input)
+          .success
+      ).toBe(true);
+      const result = await provider.run.ideogram.vector.imageToVector(input);
+      expect(result.images).toHaveLength(1);
+      expect(result.images[0].url).toMatch(/^https:\/\//);
+    },
+    scaleTimeout(900000)
+  );
 });

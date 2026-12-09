@@ -5,6 +5,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createFal } from "@apicity/fal";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal google gemini-omni-flash integration", () => {
   let ctx: PollyContext;
@@ -17,23 +18,27 @@ describe("fal google gemini-omni-flash integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should generate a video with synchronized audio from a prompt", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 300000,
-    });
+  it(
+    "should generate a video with synchronized audio from a prompt",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 300000,
+      });
 
-    // Cheapest shape the schema offers: the documented minimum duration.
-    const result = await provider.run.geminiOmniFlash({
-      prompt: "A calico cat naps on a sunlit windowsill, purring softly.",
-      duration: 3,
-    });
+      // Cheapest shape the schema offers: the documented minimum duration.
+      const result = await provider.run.geminiOmniFlash({
+        prompt: "A calico cat naps on a sunlit windowsill, purring softly.",
+        duration: 3,
+      });
 
-    expect(result).toBeDefined();
-    expect(result.video).toBeDefined();
-    expect(typeof result.video.url).toBe("string");
-    expect(result.video.url.startsWith("http")).toBe(true);
-  }, 300000);
+      expect(result).toBeDefined();
+      expect(result.video).toBeDefined();
+      expect(typeof result.video.url).toBe("string");
+      expect(result.video.url.startsWith("http")).toBe(true);
+    },
+    scaleTimeout(300000)
+  );
 
   // AC-3: prompt is required; duration is bounded to 3-10 inclusive and
   // aspect_ratio is a closed vocabulary of the two documented values.

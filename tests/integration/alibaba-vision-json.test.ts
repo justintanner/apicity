@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createAlibaba } from "@apicity/alibaba";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 const SHOT_PATTERN =
   /^(extreme close-up|close-up|medium close-up|medium shot|medium long shot|long shot|extreme long shot), (eye-level|low-angle|high-angle|overhead|dutch)$/;
@@ -25,71 +26,75 @@ describe("alibaba vision JSON integration", () => {
       ctx = undefined;
     }
   });
-  it("should analyze an image as videocity-style structured JSON", async () => {
-    ctx = setupPolly("alibaba/vision-analysis-json");
+  it(
+    "should analyze an image as videocity-style structured JSON",
+    async () => {
+      ctx = setupPolly("alibaba/vision-analysis-json");
 
-    const imagePath = resolve(__dirname, "../fixtures/legacy/man.jpg");
-    const image = readFileSync(imagePath);
-    const base64 = image.toString("base64");
+      const imagePath = resolve(__dirname, "../fixtures/legacy/man.jpg");
+      const image = readFileSync(imagePath);
+      const base64 = image.toString("base64");
 
-    const provider = createAlibaba({
-      apiKey: process.env.DASHSCOPE_API_KEY ?? "test-key",
-      timeout: 60_000,
-    });
+      const provider = createAlibaba({
+        apiKey: process.env.DASHSCOPE_API_KEY ?? "test-key",
+        timeout: 60_000,
+      });
 
-    const result = await provider.post.compatibleMode.v1.chat.completions({
-      model: "qwen3.5-plus",
-      messages: [
-        {
-          role: "system",
-          content: VIDEOCITY_STYLE_SYSTEM_PROMPT,
-        },
-        {
-          role: "user",
-          content: [
-            {
-              type: "image_url",
-              image_url: {
-                url: `data:image/jpeg;base64,${base64}`,
-                detail: "high",
+      const result = await provider.post.compatibleMode.v1.chat.completions({
+        model: "qwen3.5-plus",
+        messages: [
+          {
+            role: "system",
+            content: VIDEOCITY_STYLE_SYSTEM_PROMPT,
+          },
+          {
+            role: "user",
+            content: [
+              {
+                type: "image_url",
+                image_url: {
+                  url: `data:image/jpeg;base64,${base64}`,
+                  detail: "high",
+                },
               },
-            },
-            {
-              type: "text",
-              text: [
-                "Analyze this image and produce a reproduction-ready JSON description.",
-                'Return only JSON with keys "prompt", "shot", and "pose".',
-                "The shot field must be lowercase cinematography terms in the form size, angle.",
-                "The pose field must describe only body geometry.",
-              ].join(" "),
-            },
-          ],
-        },
-      ],
-      response_format: { type: "json_object" },
-      temperature: 0,
-      max_tokens: 300,
-    });
+              {
+                type: "text",
+                text: [
+                  "Analyze this image and produce a reproduction-ready JSON description.",
+                  'Return only JSON with keys "prompt", "shot", and "pose".',
+                  "The shot field must be lowercase cinematography terms in the form size, angle.",
+                  "The pose field must describe only body geometry.",
+                ].join(" "),
+              },
+            ],
+          },
+        ],
+        response_format: { type: "json_object" },
+        temperature: 0,
+        max_tokens: 300,
+      });
 
-    const content = result.choices[0].message.content;
-    expect(content).toBeTruthy();
+      const content = result.choices[0].message.content;
+      expect(content).toBeTruthy();
 
-    const parsed = JSON.parse(content!) as Record<string, unknown>;
+      const parsed = JSON.parse(content!) as Record<string, unknown>;
 
-    expect(parsed.prompt).toEqual(expect.any(String));
-    expect(String(parsed.prompt)).not.toContain("\n");
-    expect(String(parsed.prompt).length).toBeGreaterThan(80);
-    expect(String(parsed.prompt).length).toBeLessThanOrEqual(1900);
-    expect(parsed.shot).toEqual(expect.any(String));
-    expect(String(parsed.shot)).toMatch(SHOT_PATTERN);
-    expect(parsed.pose).toEqual(expect.any(String));
-    expect(String(parsed.pose)).not.toHaveLength(0);
-    expect(String(parsed.pose)).toMatch(
-      /\b(head|shoulder|torso|lean|forward|seated|camera)\b/i
-    );
-    expect(String(parsed.pose)).not.toMatch(
-      /\b(suit|tie|shirt|jacket|hair|background|light|lighting|blue)\b/i
-    );
-    expect(result.usage?.total_tokens).toBeGreaterThan(0);
-  }, 120_000);
+      expect(parsed.prompt).toEqual(expect.any(String));
+      expect(String(parsed.prompt)).not.toContain("\n");
+      expect(String(parsed.prompt).length).toBeGreaterThan(80);
+      expect(String(parsed.prompt).length).toBeLessThanOrEqual(1900);
+      expect(parsed.shot).toEqual(expect.any(String));
+      expect(String(parsed.shot)).toMatch(SHOT_PATTERN);
+      expect(parsed.pose).toEqual(expect.any(String));
+      expect(String(parsed.pose)).not.toHaveLength(0);
+      expect(String(parsed.pose)).toMatch(
+        /\b(head|shoulder|torso|lean|forward|seated|camera)\b/i
+      );
+      expect(String(parsed.pose)).not.toMatch(
+        /\b(suit|tie|shirt|jacket|hair|background|light|lighting|blue)\b/i
+      );
+      expect(result.usage?.total_tokens).toBeGreaterThan(0);
+    },
+    scaleTimeout(120_000)
+  );
 });

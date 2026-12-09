@@ -5,6 +5,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createFal } from "@apicity/fal";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal minimax h3 reference-to-video integration", () => {
   let ctx: PollyContext;
@@ -17,35 +18,39 @@ describe("fal minimax h3 reference-to-video integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should generate a video from a subject reference image", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 300000,
-    });
+  it(
+    "should generate a video from a subject reference image",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 300000,
+      });
 
-    // Cheapest shape upstream offers: the shortest duration (5s), the lowest
-    // native resolution (480P — 2K and 4K upscale a 768P base instead), a
-    // single reference asset, and no prompt expansion.
-    const result = await provider.run.minimax.h3.referenceToVideo({
-      prompt:
-        "Image 1 is the subject. Keep it consistent while the camera drifts slowly forward through soft afternoon light.",
-      reference_image_urls: [
-        "https://storage.googleapis.com/falserverless/example_inputs/hailuo23/pro_i2v_in.jpg",
-      ],
-      duration: 5,
-      resolution: "480P",
-      prompt_expansion_mode: "disabled",
-    });
+      // Cheapest shape upstream offers: the shortest duration (5s), the lowest
+      // native resolution (480P — 2K and 4K upscale a 768P base instead), a
+      // single reference asset, and no prompt expansion.
+      const result = await provider.run.minimax.h3.referenceToVideo({
+        prompt:
+          "Image 1 is the subject. Keep it consistent while the camera drifts slowly forward through soft afternoon light.",
+        reference_image_urls: [
+          "https://storage.googleapis.com/falserverless/example_inputs/hailuo23/pro_i2v_in.jpg",
+        ],
+        duration: 5,
+        resolution: "480P",
+        prompt_expansion_mode: "disabled",
+      });
 
-    expect(result).toBeDefined();
-    expect(typeof result.video.url).toBe("string");
-    expect(result.video.url.startsWith("http")).toBe(true);
-    if (result.video.content_type != null) {
-      expect(result.video.content_type).toContain("video/");
-    }
-    // Expansion was disabled, so upstream reports no rewritten prompt.
-    expect(result.expanded_prompt ?? null).toBeNull();
-  }, 300000);
+      expect(result).toBeDefined();
+      expect(typeof result.video.url).toBe("string");
+      expect(result.video.url.startsWith("http")).toBe(true);
+      if (result.video.content_type != null) {
+        expect(result.video.content_type).toContain("video/");
+      }
+      // Expansion was disabled, so upstream reports no rewritten prompt.
+      expect(result.expanded_prompt ?? null).toBeNull();
+    },
+    scaleTimeout(300000)
+  );
 
   // AC-3: prompt is the only required field and every vocabulary is closed.
   it("should reject a payload missing prompt", () => {

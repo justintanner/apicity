@@ -9,6 +9,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { Kling40ImageRequestSchema } from "@apicity/kie/zod";
+import { scaleTimeout } from "../time-scale";
 
 // ac-i4vebc: one paid generation under the operator's KIE pre-approval of
 // 2026-11-19. The minimal request: one 2k image in default mode with no
@@ -23,7 +24,7 @@ describe("kie kling-4-0/image integration", () => {
 
   it(
     "creates a 2k text-to-image task and polls to a successful image",
-    { timeout: 1_200_000 },
+    { timeout: scaleTimeout(1_200_000) },
     async () => {
       ctx = setupPolly("kie/kling-4-0-image");
 

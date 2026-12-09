@@ -9,6 +9,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 const PROMPT =
   "The two reference images show the same white cat with mismatched yellow and blue eyes in close-up and full-body views. Preserve that cat's identity as it bats a small red ball across a sunlit floor, chases it, and catches it between its front paws.";
@@ -17,8 +18,9 @@ const LIVE_POLL_DELAY_MS = 10_000;
 const MAX_POLL_ATTEMPTS = 200;
 // Covers uploads, task creation, live poll requests, and Polly teardown.
 const TEST_SETUP_AND_TEARDOWN_ALLOWANCE_MS = 5 * 60_000;
-const TEST_TIMEOUT_MS =
-  MAX_POLL_ATTEMPTS * LIVE_POLL_DELAY_MS + TEST_SETUP_AND_TEARDOWN_ALLOWANCE_MS;
+const TEST_TIMEOUT_MS = scaleTimeout(
+  MAX_POLL_ATTEMPTS * LIVE_POLL_DELAY_MS + TEST_SETUP_AND_TEARDOWN_ALLOWANCE_MS
+);
 
 async function uploadFixture(
   provider: ReturnType<typeof createKie>,

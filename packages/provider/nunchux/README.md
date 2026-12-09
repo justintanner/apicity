@@ -31,7 +31,7 @@ const nunchux = createNunchux({ apiKey: process.env.NUNCHUX_API_KEY! });
 
 ## API Reference
 
-24 endpoints across 8 groups. Each method mirrors an upstream URL path.
+25 endpoints across 8 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -192,6 +192,25 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await nunchux.v1.google.v1beta.interactions({ /* ... */ });
+```
+
+Source: [`packages/provider/nunchux/src/nunchux.ts`](src/nunchux.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>nunchux.v2.google.v1beta.interactions</code></b></summary>
+
+<code>POST https://api.nunchux.com/v2/google/v1beta/interactions</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://docs.nunchux.ai/partner-models/nano-banana)
+
+Nano Banana 3 (`gemini-nano-banana-3`) is served on this route only; `/v1` refuses it. The request takes the same fields as `v1.google.v1beta.interactions`, and the image comes back in the response. Set `image_size` to `1K` ($0.0336), `2K` ($0.0504) or `4K` ($0.113). An omitted size bills at 4K, and `512` is refused. [Nunchux pricing](https://nunchux.ai/pricing)
+
+```typescript
+const res = await nunchux.v2.google.v1beta.interactions({ /* ... */ });
 ```
 
 Source: [`packages/provider/nunchux/src/nunchux.ts`](src/nunchux.ts)

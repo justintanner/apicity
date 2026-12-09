@@ -976,6 +976,52 @@ describe("Nunchux Nano Banana 2.1 pricing", () => {
   });
 });
 
+describe("Nunchux Nano Banana 3 pricing", () => {
+  const recorded = JSON.parse(
+    (
+      JSON.parse(
+        readFileSync(
+          "tests/recordings/nunchux_350094952/nano-banana-3-text-to-image_2647669525/recording.har",
+          "utf8"
+        )
+      ) as { log: { entries: HarEntry[] } }
+    ).log.entries[0]!.request.postData!.text!
+  ) as Record<string, unknown>;
+  const nb3 = (response_format: Record<string, unknown>) =>
+    computeEstimate({
+      provider: "nunchux",
+      payload: { ...recorded, response_format },
+    });
+
+  it("prices the recorded 1K image at the 0.0336 credits it billed", () => {
+    expect(recorded.model).toBe("gemini-nano-banana-3");
+    const request = { provider: "nunchux" as const, payload: recorded };
+    expect(computeEstimate(request)).toMatchObject({
+      usd: 0.0336,
+      warnings: [],
+    });
+    expect(
+      estimateEndpoint({
+        ...request,
+        method: "POST",
+        dotPath: "v2.google.v1beta.interactions",
+      })
+    ).toMatchObject({ status: "priced", usd: 0.0336 });
+  });
+  it("prices the feed's 2K and 4K rows and bills an omitted size at 4K", () => {
+    expect(nb3({ type: "image", image_size: "2K" }).usd).toBe(0.0504);
+    expect(nb3({ type: "image", image_size: "4K" }).usd).toBe(0.113);
+    expect(nb3({ type: "image" }).usd).toBe(0.113);
+  });
+  it("finds no rate for 512 or 8K, which Nunchux does not offer", () => {
+    for (const image_size of ["512", "8K"]) {
+      const estimate = nb3({ type: "image", image_size });
+      expect(estimate.usd).toBe(0);
+      expect(estimate.warnings.length).toBeGreaterThan(0);
+    }
+  });
+});
+
 describe("Nunchux MiniMax H3 pricing", () => {
   const body = JSON.parse(
     (

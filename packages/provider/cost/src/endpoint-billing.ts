@@ -353,6 +353,15 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "nunchux",
     {
       kind: "metered",
+      unit: "images",
+      source: { url: "https://api.nunchux.com/pricing", asOf: "2026-12-09" },
+    },
+    ["POST v2.google.v1beta.interactions"]
+  ),
+  ...rows(
+    "nunchux",
+    {
+      kind: "metered",
       unit: "seconds",
       reason:
         "Kling 4.0 image-to-video bills requested output seconds at the selected resolution. Audio is included.",

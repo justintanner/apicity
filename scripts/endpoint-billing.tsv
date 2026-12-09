@@ -1065,6 +1065,7 @@ nunchux	v1.minimax.v2.videoGeneration	POST	metered	seconds		https://nunchux.ai/p
 nunchux	v1.videos.generations	POST	metered	seconds	Bills requested video seconds at the performance tier and short edge. Reference clip seconds use the output rate. Frame images, reference audio and five reference images are included. Each additional reference image has a tier- and size-specific charge.	https://docs.nunchux.ai/nunchux-optimized/minimax-h3-fast	2026-12-01
 nunchux	v2.bytedance.contents.generations.tasks	POST	metered	tokens		https://api.nunchux.com/pricing	2026-12-01
 nunchux	v2.bytedance.images.generations	POST	metered	images	Bills one output image by size plus $0.008 per input image.	https://nunchux.ai/pricing	2026-12-04
+nunchux	v2.google.v1beta.interactions	POST	metered	images		https://api.nunchux.com/pricing	2026-12-09
 nunchux	v2.klingai.imageGeneration.klingImage4p0	POST	metered	images	Bills each output image at its resolution rate plus $0.003 per reference image or element.	https://api.nunchux.com/pricing	2026-12-04
 nunchux	v2.klingai.imageToVideo.kling4p0Flash	POST	metered	seconds	Kling 4.0 Flash image-to-video bills requested output seconds at 720p. Audio is included.	https://api.nunchux.com/pricing	2026-12-01
 nunchux	v2.klingai.omniVideo.kling4p0Flash	POST	metered	seconds	Kling 4.0 Flash Omni bills requested output seconds at 720p. Video inputs have a separate rate and native or original audio is included.	https://api.nunchux.com/pricing	2026-12-01

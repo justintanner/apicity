@@ -606,6 +606,25 @@ export const nunchux: Record<string, ModelPricing> = {
     rates: { "1K": 0.0336, "2K": 0.0504, "4K": 0.113 },
     source: { url: "https://nunchux.ai/pricing", asOf: "2026-11-18" },
   },
+  // Served on /v2 only. The feed quotes Google's list price for each size,
+  // with no 512 or 8K row; an omitted image_size bills at 4K.
+  "gemini-nano-banana-3": {
+    kind: "perUnit",
+    unit: "images",
+    units: () => 1,
+    select: [
+      {
+        name: "image_size",
+        required: true,
+        pick: (p) => {
+          const size = asObject(p.response_format)?.image_size;
+          return size === undefined ? "4K" : asString(size);
+        },
+      },
+    ],
+    rates: { "1K": 0.0336, "2K": 0.0504, "4K": 0.113 },
+    source: { url: "https://api.nunchux.com/pricing", asOf: "2026-12-09" },
+  },
   "dola-seedream-5-5-261028": {
     kind: "perUnit",
     unit: "images",

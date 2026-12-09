@@ -219,6 +219,25 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST v2.google.v1beta.interactions": {
+    "source": "nunchux/nano-banana-3-text-to-image",
+    "payload": {
+      "model": "gemini-nano-banana-3",
+      "input": [
+        {
+          "type": "text",
+          "text": "A red paper boat on a calm pond at sunrise, soft morning light, photographic."
+        }
+      ],
+      "response_format": {
+        "type": "image",
+        "image_size": "1K",
+        "aspect_ratio": "1:1"
+      }
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST v2.klingai.imageGeneration.klingImage4p0": {
     "source": "nunchux/kling-image-4-text-to-image",
     "payload": {

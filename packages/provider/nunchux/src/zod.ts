@@ -280,7 +280,7 @@ const NunchuxGeminiImageModelAliasSchema = z
   .string()
   .regex(/^gemini-[a-z0-9.-]+$/);
 
-export const NunchuxGoogleInteractionsRequestSchema = z.object({
+const NunchuxGoogleInteractionsBodySchema = z.object({
   model: z
     .enum([
       "gemini-3.1-flash-image",
@@ -289,7 +289,7 @@ export const NunchuxGoogleInteractionsRequestSchema = z.object({
     ])
     .or(NunchuxGeminiImageModelAliasSchema)
     .describe(
-      "Gemini image model. Nunchux lists gemini-3.1-flash-image as the default."
+      "Gemini image model. Nunchux lists gemini-3.1-flash-image as the default. gemini-nano-banana-3 is served on /v2 only."
     ),
   input: z
     .array(
@@ -341,8 +341,55 @@ export const NunchuxGoogleInteractionsRequestSchema = z.object({
       ),
   }),
 });
+
+const NUNCHUX_V2_ONLY_GEMINI_IMAGE_MODEL = "gemini-nano-banana-3";
+
+export const NunchuxGoogleInteractionsRequestSchema =
+  NunchuxGoogleInteractionsBodySchema.refine(
+    ({ model }) => model !== NUNCHUX_V2_ONLY_GEMINI_IMAGE_MODEL,
+    {
+      path: ["model"],
+      message: `model '${NUNCHUX_V2_ONLY_GEMINI_IMAGE_MODEL}' is served on /v2 only: POST /v2/google/v1beta/interactions`,
+    }
+  );
 export type NunchuxGoogleInteractionsRequest = z.input<
   typeof NunchuxGoogleInteractionsRequestSchema
+>;
+
+export const NunchuxGoogleV2InteractionsRequestSchema =
+  NunchuxGoogleInteractionsBodySchema.extend({
+    model: z
+      .enum([
+        NUNCHUX_V2_ONLY_GEMINI_IMAGE_MODEL,
+        "gemini-3.1-flash-image",
+        "gemini-nano-banana-2.1",
+        "gemini-3-pro-image",
+      ])
+      .or(NunchuxGeminiImageModelAliasSchema)
+      .describe(
+        "Gemini image model. gemini-nano-banana-3 (Nano Banana 3) is served on this route only. The other models answer here as on /v1."
+      ),
+    response_format:
+      NunchuxGoogleInteractionsBodySchema.shape.response_format.extend({
+        image_size:
+          NunchuxGoogleInteractionsBodySchema.shape.response_format.shape.image_size.describe(
+            "Omitting image_size bills at 4K, the most expensive tier, on Nano Banana 3 and 2.1. Only gemini-3.1-flash-image accepts 512. Nunchux offers no 8K for Nano Banana 3."
+          ),
+      }),
+  }).refine(
+    ({ model, response_format }) =>
+      !(
+        model === NUNCHUX_V2_ONLY_GEMINI_IMAGE_MODEL &&
+        response_format.image_size === "512"
+      ),
+    {
+      path: ["response_format", "image_size"],
+      message:
+        "gemini-nano-banana-3 does not accept image_size 512. Use 1K, 2K or 4K.",
+    }
+  );
+export type NunchuxGoogleV2InteractionsRequest = z.input<
+  typeof NunchuxGoogleV2InteractionsRequestSchema
 >;
 
 const NunchuxMinimaxVideoModelAliasSchema = z

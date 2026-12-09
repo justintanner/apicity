@@ -2289,6 +2289,7 @@ export const MODEL_DISPLAY = {
     "google/nano-banana-3/layer-decomposition":
       "Nano Banana 3 Layer Decomposition",
     "google/nano-banana-3/svg-layering": "Nano Banana 3 SVG Layering",
+    "google/nano-banana-3/dense-perception": "Nano Banana 3 Dense Perception",
     "google/nano-banana-lite/edit": "Nano Banana 2 Lite Edit",
     "lightricks/ltx-2.5/image-to-video/fast": "LTX 2.5 Fast",
     "lightricks/ltx-2.5/image-to-video/pro": "LTX 2.5 Pro",

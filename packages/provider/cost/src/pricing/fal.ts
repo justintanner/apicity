@@ -1722,6 +1722,7 @@ export const FAL_DYNAMIC_PRICING_ENDPOINTS = [
   "google/nano-banana-2.1",
   "google/nano-banana-2.1/edit",
   "google/nano-banana-3",
+  "google/nano-banana-3/dense-perception",
   "google/nano-banana-3/edit",
   "google/nano-banana-3/layer-decomposition",
   "google/nano-banana-3/segment",
@@ -2085,6 +2086,17 @@ export const FAL_DYNAMIC_BILLED_UNITS = {
   "google/nano-banana-3/svg-layering": {
     unit: "units of $1, summed from input text+image ($1.764/1M), text+thinking ($8.823/1M, including the SVG markup) and output image ($35.294/1M) tokens",
     why: "no request field fixes the input, thinking or SVG token counts, and the recorded 1K call billed less than one 1K output image, so the PNG preview is no fixed image charge",
+  },
+  // Card and pricing API read 2026-12-09 (llms.txt; $1/unit): input text+image
+  // $1.764/1M, output text+thinking $8.823/1M, output image $35.294/1M tokens.
+  // The recorded 1K minimal-thinking metric depth map of cat1.jpg (an 864x1152
+  // PNG) billed x-fal-billable-units 0.049230278 (the wallet fell by exactly
+  // that USD): one 1K output image (1120 tokens, $0.0395) plus 1288 input and
+  // 842 text+thinking tokens, the only other whole-token split being 4229
+  // input with 254.
+  "google/nano-banana-3/dense-perception": {
+    unit: "units of $1, summed from input text+image ($1.764/1M), text+thinking ($8.823/1M) and output image ($35.294/1M) tokens, the perception map billed as one output image",
+    why: "resolution fixes the map's output image tokens, but no request field fixes the input image or thinking token counts (thinking defaults to high), and only the 1K minimal-thinking tier is recorded",
   },
   "fal-ai/flux-2-flex": {
     unit: "processed megapixels at $0.05",

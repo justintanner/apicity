@@ -13734,6 +13734,104 @@ export type FalNanoBanana3SvgLayeringParsedRequest = z.output<
   typeof FalNanoBanana3SvgLayeringRequestSchema
 >;
 
+// Pinned to the live queue OpenAPI read on 2026-12-09
+// (sha256 7cbfe8cfc53d77fd2630e893647e661fd72e635aa2a7656a87bcf51e57c5bd6c). Field order follows x-fal-order-properties.
+// Free 422 pairing probes the same day confirmed the field bounds below: a
+// missing or null image_url, a missing or null task, task "depth", a
+// 5001-character or null target, a 50001-character or null prompt,
+// aspect_ratio "2:1", resolution null, thinking_level "max", seed 1.5,
+// sync_mode "maybe" and safety_tolerance "7" or the number 4 were refused;
+// all three tasks, a 5000-character target, a 50000-character prompt,
+// resolution "8K", safety_tolerance "6", and a null aspect_ratio,
+// thinking_level or seed passed; unknown output_format and background fields
+// were ignored. fal also refused an image_url without an http(s) or data:
+// scheme, as it does for every fal image input.
+// Docs: https://fal.ai/models/google/nano-banana-3/dense-perception/api
+export const FalNanoBanana3DensePerceptionRequestSchema = z.object({
+  image_url: z
+    .string()
+    .describe(
+      "Input image URL to analyze into a pixel-aligned lossless PNG perception map."
+    ),
+  task: z
+    .enum(["instance_segmentation", "metric_depth", "surface_normals"])
+    .describe(
+      "Dense visual perception task: `instance_segmentation` (flat-color masks), `metric_depth` (rainbow gradient 0m->inf), or `surface_normals` (camera-space RGB normal map)."
+    ),
+  target: z
+    .string()
+    .max(5000)
+    .default("")
+    .describe(
+      "Target object category for `instance_segmentation` (e.g. `corn kernel`, `car`, `person`)."
+    ),
+  prompt: z
+    .string()
+    .max(50000)
+    .default("")
+    .describe(
+      "Optional natural-language steering instruction (e.g. treating glass as opaque vs transparent for `metric_depth`, or ignoring paper creases for `surface_normals`)."
+    ),
+  aspect_ratio: z
+    .enum([
+      "auto",
+      "21:9",
+      "16:9",
+      "3:2",
+      "4:3",
+      "5:4",
+      "1:1",
+      "4:5",
+      "3:4",
+      "2:3",
+      "9:16",
+      "4:1",
+      "1:4",
+      "8:1",
+      "1:8",
+    ])
+    .nullable()
+    .default("auto")
+    .describe("Output aspect ratio."),
+  resolution: z
+    .enum(["1K", "2K", "4K", "8K"])
+    .default("2K")
+    .describe(
+      "The resolution of the image to generate. Tiers are by pixel area, so 8K at 16:9 is 10880x6120. An 8K image in the default `png` output format is about 100 MB; `jpeg` is roughly half that and returns sooner. Google notes that 4K and 8K at the `high` thinking level can take several minutes."
+    ),
+  thinking_level: z
+    .enum(["minimal", "medium", "high"])
+    .nullable()
+    .default("high")
+    .describe(
+      "Reasoning depth. `high` is recommended for dense visual perception."
+    ),
+  seed: z
+    .number()
+    .int()
+    .nullable()
+    .optional()
+    .describe("Optional random seed for reproducibility."),
+  sync_mode: z
+    .boolean()
+    .default(false)
+    .describe(
+      "If `True`, return data URIs directly instead of uploading to CDN."
+    ),
+  safety_tolerance: z
+    .enum(["1", "2", "3", "4", "5", "6"])
+    .default("4")
+    .describe("The safety tolerance level for the request."),
+});
+export type FalNanoBanana3DensePerceptionRequest = z.input<
+  typeof FalNanoBanana3DensePerceptionRequestSchema
+>;
+export type FalNanoBanana3DensePerceptionRequestInput =
+  FalNanoBanana3DensePerceptionRequest;
+export type FalNanoBanana3DensePerceptionParsedRequest = z.output<
+  typeof FalNanoBanana3DensePerceptionRequestSchema
+>;
+
 // Pinned to the live queue OpenAPI read on 2026-10-15
 // (sha256 1c5ec483eb4aa2e6efbd59994755d1afaea973d23cda42c6269f43cd0772253b). Field order follows x-fal-order-properties.
 // Docs: https://fal.ai/models/google/nano-banana-2.1/api
@@ -20882,6 +20980,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "google/nano-banana-3/layer-decomposition":
     FalNanoBanana3LayerDecompositionRequestSchema,
   "google/nano-banana-3/svg-layering": FalNanoBanana3SvgLayeringRequestSchema,
+  "google/nano-banana-3/dense-perception":
+    FalNanoBanana3DensePerceptionRequestSchema,
   "google/nano-banana-2.1/edit": FalNanoBanana2p1EditRequestSchema,
   "google/nano-banana-2.1": FalNanoBanana2p1TextToImageRequestSchema,
   "mureka/api/generate/podcast": FalMurekaApiGeneratePodcastRequestSchema,

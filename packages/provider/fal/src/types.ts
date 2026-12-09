@@ -251,6 +251,9 @@ export type {
   FalNanoBanana3SegmentRequest,
   FalNanoBanana3SegmentRequestInput,
   FalNanoBanana3SegmentParsedRequest,
+  FalNanoBanana3LayerDecompositionRequest,
+  FalNanoBanana3LayerDecompositionRequestInput,
+  FalNanoBanana3LayerDecompositionParsedRequest,
   FalNanoBanana2p1EditRequest,
   FalNanoBanana2p1TextToImageRequest,
   FalNanoBanana2p1EditRequestInput,
@@ -1085,6 +1088,7 @@ import type {
   FalNanoBanana3EditRequest,
   FalNanoBanana3UpsampleRequest,
   FalNanoBanana3SegmentRequest,
+  FalNanoBanana3LayerDecompositionRequest,
   FalNanoBanana2p1EditRequest,
   FalNanoBanana2p1TextToImageRequest,
   FalMurekaApiGeneratePodcastRequest,
@@ -7007,11 +7011,36 @@ type FalNanoBanana3SegmentFn = ((
   schema: ApicitySchema<FalNanoBanana3SegmentRequest>;
 };
 
+export interface FalNanoBanana3LayerDecompositionResponse {
+  /**
+   * Full-canvas registered PNG layers in z-order (index 0 = inpainted
+   * background; 1..N = transparent RGBA foreground layers).
+   */
+  layers: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+    width?: number | null;
+    height?: number | null;
+  }[];
+  /** Optional text description returned by the model (default ""). */
+  description?: string;
+}
+
+type FalNanoBanana3LayerDecompositionFn = ((
+  params: FalNanoBanana3LayerDecompositionRequest,
+  signal?: AbortSignal
+) => Promise<FalNanoBanana3LayerDecompositionResponse>) & {
+  schema: ApicitySchema<FalNanoBanana3LayerDecompositionRequest>;
+};
+
 export interface FalRunNanoBanana3Namespace {
   textToImage: FalNanoBanana3TextToImageFn;
   edit: FalNanoBanana3EditFn;
   upsample: FalNanoBanana3UpsampleFn;
   segment: FalNanoBanana3SegmentFn;
+  layerDecomposition: FalNanoBanana3LayerDecompositionFn;
 }
 export interface FalRunNamespace {
   nanoBanana3: FalRunNanoBanana3Namespace;

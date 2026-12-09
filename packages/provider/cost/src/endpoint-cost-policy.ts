@@ -485,6 +485,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     match: {
       provider: "fal",
       method: "POST",
+      dotPath: "nanoBanana3.layerDecomposition",
+    },
+    tier: "prohibitive",
+    rationale:
+      "Token-billed at $35.294/1M image output tokens per layer (~$0.04 at 1K, ~$0.40 at 8K per layer) plus $1.764/1M input image tokens; six 8K layers exceed $2.40 before thinking tokens",
+  },
+  {
+    match: {
+      provider: "fal",
+      method: "POST",
       dotPath: "kling.v4.imageToImage",
     },
     tier: "prohibitive",

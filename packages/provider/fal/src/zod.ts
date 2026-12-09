@@ -13539,6 +13539,109 @@ export type FalNanoBanana3SegmentParsedRequest = z.output<
   typeof FalNanoBanana3SegmentRequestSchema
 >;
 
+// Pinned to the live queue OpenAPI read on 2026-12-09
+// (sha256 612dc144f81f6099b50b4e60ce87d4cc8ca157954d2d5e69ba42e9afde84b4e6). Field order follows x-fal-order-properties.
+// Free 422 pairing probes the same day confirmed the field bounds below: a
+// missing image_url, num_layers 2, 7, 3.5 or null, layers of 0, 2 or 7 items
+// or a bare string, a 50001-character or null prompt, aspect_ratio "2:1",
+// thinking_level "max", safety_tolerance "7" and seed 1.5 were refused;
+// num_layers 3 and 6, layers of 3 or 6 items or null, a 50000-character
+// prompt, a null aspect_ratio, thinking_level or seed, and layers of 3 items
+// beside num_layers 5 passed; an unknown output_format was ignored.
+// Docs: https://fal.ai/models/google/nano-banana-3/layer-decomposition/api
+export const FalNanoBanana3LayerDecompositionRequestSchema = z.object({
+  image_url: z
+    .string()
+    .describe(
+      "Input image URL to decompose into 3 to 6 full-canvas registered PNG layers."
+    ),
+  layers: z
+    .array(z.string())
+    .min(3)
+    .max(6)
+    .nullable()
+    .optional()
+    .describe(
+      "Optional ordered layer descriptions (3 to 6 items), starting with Layer 0 (the clean inpainted background) followed by each transparent foreground layer. Overrides `num_layers` when provided."
+    ),
+  num_layers: z
+    .number()
+    .int()
+    .min(3)
+    .max(6)
+    .default(4)
+    .describe(
+      "Number of layers to decompose the image into (3 to 6) when `layers` descriptions are not explicitly specified."
+    ),
+  prompt: z
+    .string()
+    .max(50000)
+    .default("")
+    .describe(
+      "Optional extra decomposition instructions (e.g. omitting text from foreground layers)."
+    ),
+  aspect_ratio: z
+    .enum([
+      "auto",
+      "21:9",
+      "16:9",
+      "3:2",
+      "4:3",
+      "5:4",
+      "1:1",
+      "4:5",
+      "3:4",
+      "2:3",
+      "9:16",
+      "4:1",
+      "1:4",
+      "8:1",
+      "1:8",
+    ])
+    .nullable()
+    .default("auto")
+    .describe(
+      "Output aspect ratio. Match the source image's aspect ratio to prevent spatial drift."
+    ),
+  resolution: z
+    .enum(["1K", "2K", "4K", "8K"])
+    .default("2K")
+    .describe(
+      "The resolution of the image to generate. Tiers are by pixel area, so 8K at 16:9 is 10880x6120. An 8K image in the default `png` output format is about 100 MB; `jpeg` is roughly half that and returns sooner. Google notes that 4K and 8K at the `high` thinking level can take several minutes."
+    ),
+  thinking_level: z
+    .enum(["minimal", "medium", "high"])
+    .nullable()
+    .default("high")
+    .describe(
+      "Reasoning depth. `high` is recommended for tight spatial registration across layers."
+    ),
+  seed: z
+    .number()
+    .int()
+    .nullable()
+    .optional()
+    .describe("Optional random seed for reproducibility."),
+  sync_mode: z
+    .boolean()
+    .default(false)
+    .describe(
+      "If `True`, return data URIs directly instead of uploading to CDN."
+    ),
+  safety_tolerance: z
+    .enum(["1", "2", "3", "4", "5", "6"])
+    .default("4")
+    .describe("The safety tolerance level for the request."),
+});
+export type FalNanoBanana3LayerDecompositionRequest = z.input<
+  typeof FalNanoBanana3LayerDecompositionRequestSchema
+>;
+export type FalNanoBanana3LayerDecompositionRequestInput =
+  FalNanoBanana3LayerDecompositionRequest;
+export type FalNanoBanana3LayerDecompositionParsedRequest = z.output<
+  typeof FalNanoBanana3LayerDecompositionRequestSchema
+>;
+
 // Pinned to the live queue OpenAPI read on 2026-10-15
 // (sha256 1c5ec483eb4aa2e6efbd59994755d1afaea973d23cda42c6269f43cd0772253b). Field order follows x-fal-order-properties.
 // Docs: https://fal.ai/models/google/nano-banana-2.1/api
@@ -20684,6 +20787,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "google/nano-banana-3/edit": FalNanoBanana3EditRequestSchema,
   "google/nano-banana-3/upsample": FalNanoBanana3UpsampleRequestSchema,
   "google/nano-banana-3/segment": FalNanoBanana3SegmentRequestSchema,
+  "google/nano-banana-3/layer-decomposition":
+    FalNanoBanana3LayerDecompositionRequestSchema,
   "google/nano-banana-2.1/edit": FalNanoBanana2p1EditRequestSchema,
   "google/nano-banana-2.1": FalNanoBanana2p1TextToImageRequestSchema,
   "mureka/api/generate/podcast": FalMurekaApiGeneratePodcastRequestSchema,

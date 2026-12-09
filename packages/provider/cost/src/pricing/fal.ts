@@ -1723,6 +1723,7 @@ export const FAL_DYNAMIC_PRICING_ENDPOINTS = [
   "google/nano-banana-2.1/edit",
   "google/nano-banana-3",
   "google/nano-banana-3/edit",
+  "google/nano-banana-3/layer-decomposition",
   "google/nano-banana-3/segment",
   "google/nano-banana-3/upsample",
   "google/nano-banana-lite/edit",
@@ -2058,6 +2059,18 @@ export const FAL_DYNAMIC_BILLED_UNITS = {
   "google/nano-banana-3/segment": {
     unit: "units of $1, summed from input text+image ($1.764/1M), text+thinking ($8.823/1M) and output image ($35.294/1M) tokens",
     why: "no request field fixes the input image, thinking or output image token counts, and the card says the total varies with the generated cutouts",
+  },
+  // Card and pricing API read 2026-12-09 (llms.txt; $1/unit): input text+image
+  // $1.764/1M, output text+thinking $8.823/1M, output image $35.294/1M tokens.
+  // Google counts each layer as a separate output image. The recorded 1K
+  // minimal-thinking split of cat1.jpg into num_layers 3 returned three
+  // 864x1152 PNG layers and billed x-fal-billable-units 0.127531866 (the
+  // wallet fell by exactly that USD): three 1K layers are 3360 output image
+  // tokens ($0.1186), and the whole-token splits of the rest are 1219 input
+  // with 770 text+thinking, or 4160 input with 182 text+thinking tokens.
+  "google/nano-banana-3/layer-decomposition": {
+    unit: "units of $1, summed from input text+image ($1.764/1M), text+thinking ($8.823/1M) and output image ($35.294/1M) tokens, each layer billed as one output image",
+    why: "num_layers or layers fixes the layer count, but no request field fixes the input image or thinking token counts, and only the 1K tier with three layers is recorded",
   },
   "fal-ai/flux-2-flex": {
     unit: "processed megapixels at $0.05",

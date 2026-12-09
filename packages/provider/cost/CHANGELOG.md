@@ -39,6 +39,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Price WaveSpeed Wan 3.0 Prime (`alibaba/wan-3.0-prime/text-to-video`, `image-to-video`, `image-to-video-spicy`, `reference-to-video`, and `video-edit`) at its 2026-12-09 list rates of $0.07/$0.14/$0.28 per second at 480p/720p/1080p, down from $0.075/$0.15/$0.30, verified against 61 free `/api/v3/model/price` quotes (`tests/fixtures/wavespeed-evidence/alibaba-wan-3-0-prime-2026-12-09.json`, `discount_rate` 90 unchanged). Reference-video and video-edit unit rules are unchanged (ac-hih2zr).
+
 - Refresh all six frontier top-10 boards to the December 8 UTC (December 9 in Bangkok) Artificial Analysis rankings. HeyGen Video 1 returns at #10 in image-to-video with its fal (`heygen.heygenVideo.imageToVideo`) and WaveSpeed (`api.v3.heygen.video1p0.imageToVideo`) routes as SkyReels V4 leaves the board. Dreamina Seedance 2.5 leads image-to-video at 1163 Elo ahead of MAGI-2, and Utopai X leads text-to-video tied with Wan 3.0 at 1172 Elo. (ac-lhlpzt)
 
 - KIE `gpt-5-6-luna` is priced at 0.10 / 0.60 / 0.01 / 0.125 USD per million

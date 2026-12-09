@@ -1,0 +1,849 @@
+{
+  "asOf": "2026-12-09",
+  "readAt": "2026-12-09T08:51:00Z",
+  "note": "Free reads only (ac-hih2zr). base_price is each model's GET /api/v3/models entry; quotes are POST /api/v3/model/price responses, which create no task: price is the list amount and discounted_price is the promotional payable amount (discount_rate 90). Every 2026-12-01 Wan 3.0 Prime quote input was re-quoted live and moved from 0.075/0.15/0.30 to 0.07/0.14/0.28 USD/s at 480p/720p/1080p.",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "inputVideoSecondsByUrl": {
+    "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4": 3,
+    "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4": 4,
+    "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4": 8.041667
+  },
+  "models": [
+    {
+      "id": "alibaba/wan-3.0-prime/image-to-video",
+      "base_price": 0.14,
+      "quotes": [
+        {
+          "inputs": {
+            "prompt": "The cat blinks and looks toward the window.",
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "resolution": "480p",
+            "duration": 2,
+            "generate_audio": false
+          },
+          "model_id": "alibaba/wan-3.0-prime/image-to-video",
+          "price": 0.14,
+          "discounted_price": 0.126,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat blinks and looks toward the window.",
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+          },
+          "model_id": "alibaba/wan-3.0-prime/image-to-video",
+          "price": 0.7,
+          "discounted_price": 0.63,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat blinks and looks toward the window.",
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "resolution": "480p",
+            "duration": 2
+          },
+          "model_id": "alibaba/wan-3.0-prime/image-to-video",
+          "price": 0.14,
+          "discounted_price": 0.126,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat blinks and looks toward the window.",
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "resolution": "480p",
+            "duration": 5
+          },
+          "model_id": "alibaba/wan-3.0-prime/image-to-video",
+          "price": 0.35,
+          "discounted_price": 0.315,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat blinks and looks toward the window.",
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "resolution": "480p",
+            "duration": 30
+          },
+          "model_id": "alibaba/wan-3.0-prime/image-to-video",
+          "price": 2.1,
+          "discounted_price": 1.89,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat blinks and looks toward the window.",
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "resolution": "720p",
+            "duration": 2
+          },
+          "model_id": "alibaba/wan-3.0-prime/image-to-video",
+          "price": 0.28,
+          "discounted_price": 0.252,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat blinks and looks toward the window.",
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "resolution": "720p",
+            "duration": 5
+          },
+          "model_id": "alibaba/wan-3.0-prime/image-to-video",
+          "price": 0.7,
+          "discounted_price": 0.63,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat blinks and looks toward the window.",
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "resolution": "720p",
+            "duration": 30
+          },
+          "model_id": "alibaba/wan-3.0-prime/image-to-video",
+          "price": 4.2,
+          "discounted_price": 3.78,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat blinks and looks toward the window.",
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "resolution": "1080p",
+            "duration": 2
+          },
+          "model_id": "alibaba/wan-3.0-prime/image-to-video",
+          "price": 0.56,
+          "discounted_price": 0.504,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat blinks and looks toward the window.",
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "resolution": "1080p",
+            "duration": 5
+          },
+          "model_id": "alibaba/wan-3.0-prime/image-to-video",
+          "price": 1.4,
+          "discounted_price": 1.26,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat blinks and looks toward the window.",
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "resolution": "1080p",
+            "duration": 30
+          },
+          "model_id": "alibaba/wan-3.0-prime/image-to-video",
+          "price": 8.4,
+          "discounted_price": 7.56,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat blinks and looks toward the window.",
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "last_image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "enable_prompt_expansion": true,
+            "aspect_ratio": "4:3",
+            "seed": -1,
+            "generate_audio": true
+          },
+          "model_id": "alibaba/wan-3.0-prime/image-to-video",
+          "price": 0.7,
+          "discounted_price": 0.63,
+          "discount_rate": 90,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "id": "alibaba/wan-3.0-prime/image-to-video-spicy",
+      "base_price": 0.14,
+      "quotes": [
+        {
+          "inputs": {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "resolution": "480p",
+            "duration": 2,
+            "generate_audio": false
+          },
+          "model_id": "alibaba/wan-3.0-prime/image-to-video-spicy",
+          "price": 0.14,
+          "discounted_price": 0.126,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+          },
+          "model_id": "alibaba/wan-3.0-prime/image-to-video-spicy",
+          "price": 0.7,
+          "discounted_price": 0.63,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "resolution": "480p",
+            "duration": 2
+          },
+          "model_id": "alibaba/wan-3.0-prime/image-to-video-spicy",
+          "price": 0.14,
+          "discounted_price": 0.126,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "resolution": "480p",
+            "duration": 5
+          },
+          "model_id": "alibaba/wan-3.0-prime/image-to-video-spicy",
+          "price": 0.35,
+          "discounted_price": 0.315,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "resolution": "480p",
+            "duration": 30
+          },
+          "model_id": "alibaba/wan-3.0-prime/image-to-video-spicy",
+          "price": 2.1,
+          "discounted_price": 1.89,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "resolution": "720p",
+            "duration": 2
+          },
+          "model_id": "alibaba/wan-3.0-prime/image-to-video-spicy",
+          "price": 0.28,
+          "discounted_price": 0.252,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "resolution": "720p",
+            "duration": 5
+          },
+          "model_id": "alibaba/wan-3.0-prime/image-to-video-spicy",
+          "price": 0.7,
+          "discounted_price": 0.63,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "resolution": "720p",
+            "duration": 30
+          },
+          "model_id": "alibaba/wan-3.0-prime/image-to-video-spicy",
+          "price": 4.2,
+          "discounted_price": 3.78,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "resolution": "1080p",
+            "duration": 2
+          },
+          "model_id": "alibaba/wan-3.0-prime/image-to-video-spicy",
+          "price": 0.56,
+          "discounted_price": 0.504,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "resolution": "1080p",
+            "duration": 5
+          },
+          "model_id": "alibaba/wan-3.0-prime/image-to-video-spicy",
+          "price": 1.4,
+          "discounted_price": 1.26,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "resolution": "1080p",
+            "duration": 30
+          },
+          "model_id": "alibaba/wan-3.0-prime/image-to-video-spicy",
+          "price": 8.4,
+          "discounted_price": 7.56,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat blinks and looks toward the window.",
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "last_image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "enable_prompt_expansion": true,
+            "aspect_ratio": "4:3",
+            "seed": -1,
+            "generate_audio": true
+          },
+          "model_id": "alibaba/wan-3.0-prime/image-to-video-spicy",
+          "price": 0.7,
+          "discounted_price": 0.63,
+          "discount_rate": 90,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "id": "alibaba/wan-3.0-prime/reference-to-video",
+      "base_price": 0.42,
+      "quotes": [
+        {
+          "inputs": {
+            "prompt": "The cat from Image 1 walks across a sunlit wooden floor.",
+            "reference_images": [
+              "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+            ],
+            "duration": 2,
+            "resolution": "480p",
+            "generate_audio": false
+          },
+          "model_id": "alibaba/wan-3.0-prime/reference-to-video",
+          "price": 0.14,
+          "discounted_price": 0.126,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat from Image 1 walks across a sunlit wooden floor.",
+            "reference_images": [
+              "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+            ]
+          },
+          "model_id": "alibaba/wan-3.0-prime/reference-to-video",
+          "price": 0.7,
+          "discounted_price": 0.63,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat from Image 1 walks across a sunlit wooden floor.",
+            "reference_images": [
+              "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+            ],
+            "resolution": "480p",
+            "duration": 2
+          },
+          "model_id": "alibaba/wan-3.0-prime/reference-to-video",
+          "price": 0.14,
+          "discounted_price": 0.126,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat from Image 1 walks across a sunlit wooden floor.",
+            "reference_images": [
+              "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+            ],
+            "resolution": "480p",
+            "duration": 30
+          },
+          "model_id": "alibaba/wan-3.0-prime/reference-to-video",
+          "price": 2.1,
+          "discounted_price": 1.89,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat from Image 1 walks across a sunlit wooden floor.",
+            "reference_images": [
+              "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+            ],
+            "resolution": "720p",
+            "duration": 2
+          },
+          "model_id": "alibaba/wan-3.0-prime/reference-to-video",
+          "price": 0.28,
+          "discounted_price": 0.252,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat from Image 1 walks across a sunlit wooden floor.",
+            "reference_images": [
+              "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+            ],
+            "resolution": "720p",
+            "duration": 30
+          },
+          "model_id": "alibaba/wan-3.0-prime/reference-to-video",
+          "price": 4.2,
+          "discounted_price": 3.78,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat from Image 1 walks across a sunlit wooden floor.",
+            "reference_images": [
+              "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+            ],
+            "resolution": "1080p",
+            "duration": 2
+          },
+          "model_id": "alibaba/wan-3.0-prime/reference-to-video",
+          "price": 0.56,
+          "discounted_price": 0.504,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat from Image 1 walks across a sunlit wooden floor.",
+            "reference_images": [
+              "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+            ],
+            "resolution": "1080p",
+            "duration": 30
+          },
+          "model_id": "alibaba/wan-3.0-prime/reference-to-video",
+          "price": 8.4,
+          "discounted_price": 7.56,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat from Image 1 walks across a sunlit wooden floor.",
+            "reference_videos": [
+              "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+            ],
+            "duration": 2,
+            "resolution": "480p"
+          },
+          "model_id": "alibaba/wan-3.0-prime/reference-to-video",
+          "price": 0.35,
+          "discounted_price": 0.315,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat from Image 1 walks across a sunlit wooden floor.",
+            "reference_videos": [
+              "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+            ],
+            "duration": 2,
+            "resolution": "720p"
+          },
+          "model_id": "alibaba/wan-3.0-prime/reference-to-video",
+          "price": 0.7,
+          "discounted_price": 0.63,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat from Image 1 walks across a sunlit wooden floor.",
+            "reference_videos": [
+              "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+            ],
+            "duration": 2,
+            "resolution": "1080p"
+          },
+          "model_id": "alibaba/wan-3.0-prime/reference-to-video",
+          "price": 1.4,
+          "discounted_price": 1.26,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat from Image 1 walks across a sunlit wooden floor.",
+            "reference_videos": [
+              "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4",
+              "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4"
+            ],
+            "resolution": "720p",
+            "duration": 5
+          },
+          "model_id": "alibaba/wan-3.0-prime/reference-to-video",
+          "price": 2.52,
+          "discounted_price": 2.268,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "The cat from Image 1 walks across a sunlit wooden floor.",
+            "reference_audios": [
+              "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3"
+            ],
+            "generate_audio": true,
+            "seed": -1,
+            "enable_prompt_expansion": true,
+            "aspect_ratio": "4:3"
+          },
+          "model_id": "alibaba/wan-3.0-prime/reference-to-video",
+          "price": 0.7,
+          "discounted_price": 0.63,
+          "discount_rate": 90,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "id": "alibaba/wan-3.0-prime/text-to-video",
+      "base_price": 0.14,
+      "quotes": [
+        {
+          "inputs": {
+            "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+            "resolution": "480p",
+            "duration": 2,
+            "generate_audio": false
+          },
+          "model_id": "alibaba/wan-3.0-prime/text-to-video",
+          "price": 0.14,
+          "discounted_price": 0.126,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "A red paper boat drifts across a calm pond at sunrise."
+          },
+          "model_id": "alibaba/wan-3.0-prime/text-to-video",
+          "price": 0.7,
+          "discounted_price": 0.63,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+            "resolution": "480p",
+            "duration": 2
+          },
+          "model_id": "alibaba/wan-3.0-prime/text-to-video",
+          "price": 0.14,
+          "discounted_price": 0.126,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+            "resolution": "480p",
+            "duration": 5
+          },
+          "model_id": "alibaba/wan-3.0-prime/text-to-video",
+          "price": 0.35,
+          "discounted_price": 0.315,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+            "resolution": "480p",
+            "duration": 30
+          },
+          "model_id": "alibaba/wan-3.0-prime/text-to-video",
+          "price": 2.1,
+          "discounted_price": 1.89,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+            "resolution": "720p",
+            "duration": 2
+          },
+          "model_id": "alibaba/wan-3.0-prime/text-to-video",
+          "price": 0.28,
+          "discounted_price": 0.252,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+            "resolution": "720p",
+            "duration": 5
+          },
+          "model_id": "alibaba/wan-3.0-prime/text-to-video",
+          "price": 0.7,
+          "discounted_price": 0.63,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+            "resolution": "720p",
+            "duration": 30
+          },
+          "model_id": "alibaba/wan-3.0-prime/text-to-video",
+          "price": 4.2,
+          "discounted_price": 3.78,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+            "resolution": "1080p",
+            "duration": 2
+          },
+          "model_id": "alibaba/wan-3.0-prime/text-to-video",
+          "price": 0.56,
+          "discounted_price": 0.504,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+            "resolution": "1080p",
+            "duration": 5
+          },
+          "model_id": "alibaba/wan-3.0-prime/text-to-video",
+          "price": 1.4,
+          "discounted_price": 1.26,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+            "resolution": "1080p",
+            "duration": 30
+          },
+          "model_id": "alibaba/wan-3.0-prime/text-to-video",
+          "price": 8.4,
+          "discounted_price": 7.56,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+            "enable_prompt_expansion": true,
+            "aspect_ratio": "4:3",
+            "seed": -1,
+            "generate_audio": true
+          },
+          "model_id": "alibaba/wan-3.0-prime/text-to-video",
+          "price": 0.7,
+          "discounted_price": 0.63,
+          "discount_rate": 90,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "id": "alibaba/wan-3.0-prime/video-edit",
+      "base_price": 0.14,
+      "quotes": [
+        {
+          "inputs": {
+            "prompt": "Make the cat's fur bright orange.",
+            "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+            "duration": 2,
+            "resolution": "480p",
+            "generate_audio": false
+          },
+          "model_id": "alibaba/wan-3.0-prime/video-edit",
+          "price": 0.35,
+          "discounted_price": 0.315,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "Make the cat's fur bright orange.",
+            "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+          },
+          "model_id": "alibaba/wan-3.0-prime/video-edit",
+          "price": 0.84,
+          "discounted_price": 0.756,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "Make the cat's fur bright orange.",
+            "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+            "resolution": "480p",
+            "duration": 2
+          },
+          "model_id": "alibaba/wan-3.0-prime/video-edit",
+          "price": 0.35,
+          "discounted_price": 0.315,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "Make the cat's fur bright orange.",
+            "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+            "resolution": "480p",
+            "duration": 15
+          },
+          "model_id": "alibaba/wan-3.0-prime/video-edit",
+          "price": 1.26,
+          "discounted_price": 1.134,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "Make the cat's fur bright orange.",
+            "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+            "resolution": "480p"
+          },
+          "model_id": "alibaba/wan-3.0-prime/video-edit",
+          "price": 1.26,
+          "discounted_price": 1.134,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "Make the cat's fur bright orange.",
+            "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+            "resolution": "720p",
+            "duration": 2
+          },
+          "model_id": "alibaba/wan-3.0-prime/video-edit",
+          "price": 0.7,
+          "discounted_price": 0.63,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "Make the cat's fur bright orange.",
+            "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+            "resolution": "720p",
+            "duration": 15
+          },
+          "model_id": "alibaba/wan-3.0-prime/video-edit",
+          "price": 2.52,
+          "discounted_price": 2.268,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "Make the cat's fur bright orange.",
+            "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+            "resolution": "720p"
+          },
+          "model_id": "alibaba/wan-3.0-prime/video-edit",
+          "price": 2.52,
+          "discounted_price": 2.268,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "Make the cat's fur bright orange.",
+            "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+            "resolution": "1080p",
+            "duration": 2
+          },
+          "model_id": "alibaba/wan-3.0-prime/video-edit",
+          "price": 1.4,
+          "discounted_price": 1.26,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "Make the cat's fur bright orange.",
+            "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+            "resolution": "1080p",
+            "duration": 15
+          },
+          "model_id": "alibaba/wan-3.0-prime/video-edit",
+          "price": 5.04,
+          "discounted_price": 4.536,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "Make the cat's fur bright orange.",
+            "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+            "resolution": "1080p"
+          },
+          "model_id": "alibaba/wan-3.0-prime/video-edit",
+          "price": 5.04,
+          "discounted_price": 4.536,
+          "discount_rate": 90,
+          "currency": "USD"
+        },
+        {
+          "inputs": {
+            "prompt": "Make the cat's fur bright orange.",
+            "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4",
+            "reference_images": [
+              "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+            ],
+            "reference_audios": [
+              "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3"
+            ],
+            "generate_audio": true,
+            "seed": -1,
+            "enable_prompt_expansion": true
+          },
+          "model_id": "alibaba/wan-3.0-prime/video-edit",
+          "price": 1.12,
+          "discounted_price": 1.008,
+          "discount_rate": 90,
+          "currency": "USD"
+        }
+      ]
+    }
+  ]
+}

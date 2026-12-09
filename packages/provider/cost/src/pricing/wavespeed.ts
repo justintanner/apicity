@@ -160,9 +160,13 @@ const wan3p0VideoPricing = {
   rates: { "480p": 0.05, "720p": 0.1, "1080p": 0.2 },
 } satisfies Omit<PerUnitPricing, "source">;
 
+// Free quotes (POST /api/v3/model/price, discount_rate 90) read 2026-12-09
+// across all five Wan 3.0 Prime routes cut list rates from
+// 0.075/0.15/0.30 to 0.07/0.14/0.28 USD/s (5 s list 0.35/0.70/1.40 USD;
+// catalog base_price 0.14, or 0.42 on reference-to-video).
 const wan3p0PrimeVideoPricing = {
   ...wan3p0VideoPricing,
-  rates: { "480p": 0.075, "720p": 0.15, "1080p": 0.3 },
+  rates: { "480p": 0.07, "720p": 0.14, "1080p": 0.28 },
 } satisfies Omit<PerUnitPricing, "source">;
 
 // Kling 4.0 text- and image-to-video bill the same list rate per output second.
@@ -513,14 +517,14 @@ export const wavespeed: Record<string, ModelPricing> = {
     ...wan3p0PrimeVideoPricing,
     source: {
       ...source("alibaba/wan-3.0-prime/image-to-video"),
-      asOf: "2026-12-01",
+      asOf: "2026-12-09",
     },
   },
   "alibaba/wan-3.0-prime/image-to-video-spicy": {
     ...wan3p0PrimeVideoPricing,
     source: {
       ...source("alibaba/wan-3.0-prime/image-to-video-spicy"),
-      asOf: "2026-12-01",
+      asOf: "2026-12-09",
     },
   },
   "alibaba/wan-3.0-prime/reference-to-video": {
@@ -539,14 +543,14 @@ export const wavespeed: Record<string, ModelPricing> = {
     warn: referenceVideosWarn("alibaba/wan-3.0-prime/reference-to-video"),
     source: {
       ...source("alibaba/wan-3.0-prime/reference-to-video"),
-      asOf: "2026-12-01",
+      asOf: "2026-12-09",
     },
   },
   "alibaba/wan-3.0-prime/text-to-video": {
     ...wan3p0PrimeVideoPricing,
     source: {
       ...source("alibaba/wan-3.0-prime/text-to-video"),
-      asOf: "2026-12-01",
+      asOf: "2026-12-09",
     },
   },
   // base_price 240000 micros, discount_rate 90 on 2026-11-02. Formula:
@@ -663,7 +667,7 @@ export const wavespeed: Record<string, ModelPricing> = {
     warn: editedVideoWarn("alibaba/wan-3.0-prime/video-edit"),
     source: {
       ...source("alibaba/wan-3.0-prime/video-edit"),
-      asOf: "2026-12-01",
+      asOf: "2026-12-09",
     },
   },
   // base_price 300000 micros, discount_rate 95 on 2026-11-02. Formula:

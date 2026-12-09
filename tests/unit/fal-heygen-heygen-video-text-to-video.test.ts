@@ -150,7 +150,7 @@ describe("HeyGen Video text-to-video contract", () => {
     expect(max.duration).toBe(30);
     expect(usd({ ...recorded, duration: 30 })).toBeCloseTo(0.6, 10);
     expect(usd({ prompt: "x", resolution: "2k", duration: 30 })).toBeCloseTo(
-      1.8,
+      2.25,
       10
     );
   });
@@ -164,13 +164,13 @@ describe("HeyGen Video text-to-video contract", () => {
     expect(estimate.usd).toBeCloseTo(0.1, 10);
     expect(estimate.breakdown).toMatchObject({ units: 5, unit: "seconds" });
     expect(estimate.warnings).toEqual([]);
-    expect(usd({ prompt: "x" })).toBeCloseTo(0.1, 10);
+    expect(usd({ prompt: "x" })).toBeCloseTo(0.175, 10);
     expect(usd({ prompt: "x", resolution: "1080p", duration: 10 })).toBeCloseTo(
-      0.6,
+      0.75,
       10
     );
     expect(usd({ prompt: "x", resolution: "2k", duration: 15 })).toBeCloseTo(
-      0.9,
+      1.125,
       10
     );
   });
@@ -179,7 +179,7 @@ describe("HeyGen Video text-to-video contract", () => {
     expect(FAL_DYNAMIC_PRICING_ENDPOINTS).not.toContain(endpoint);
     expect(falPricing[endpoint]?.source).toEqual({
       url: "https://fal.ai/models/heygen/heygen-video/text-to-video",
-      asOf: "2026-11-04",
+      asOf: "2026-12-09",
     });
     expect((MODEL_SLUGS.fal as Record<string, string>)[endpoint]).toBe(
       "heygenvideo"

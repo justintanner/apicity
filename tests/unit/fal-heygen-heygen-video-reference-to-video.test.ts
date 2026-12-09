@@ -158,7 +158,7 @@ describe("HeyGen Video reference-to-video contract", () => {
     expect(accepts({ duration: "30" })).toBe(false);
     const max = schema.parse({ ...recorded, duration: 30 });
     expect(max.duration).toBe(30);
-    expect(usd({ ...recorded, duration: 30 })).toBeCloseTo(0.6, 10);
+    expect(usd({ ...recorded, duration: 30 })).toBeCloseTo(0.75, 10);
     expect(
       usd({
         prompt: "x",
@@ -166,7 +166,7 @@ describe("HeyGen Video reference-to-video contract", () => {
         resolution: "2k",
         duration: 30,
       })
-    ).toBeCloseTo(1.8, 10);
+    ).toBeCloseTo(2.85, 10);
   });
 
   it("requires a reference image or video, as fal's field validator does", () => {
@@ -198,11 +198,11 @@ describe("HeyGen Video reference-to-video contract", () => {
       endpoint,
       payload: recorded,
     });
-    expect(estimate.usd).toBeCloseTo(0.1, 10);
+    expect(estimate.usd).toBeCloseTo(0.125, 10);
     expect(estimate.breakdown).toMatchObject({ units: 5, unit: "seconds" });
     expect(estimate.warnings).toEqual([]);
     expect(usd({ prompt: "x", reference_video_urls: ["v"] })).toBeCloseTo(
-      0.1,
+      0.25,
       10
     );
     expect(
@@ -212,7 +212,7 @@ describe("HeyGen Video reference-to-video contract", () => {
         resolution: "1080p",
         duration: 10,
       })
-    ).toBeCloseTo(0.6, 10);
+    ).toBeCloseTo(0.8, 10);
     expect(
       usd({
         prompt: "x",
@@ -220,14 +220,14 @@ describe("HeyGen Video reference-to-video contract", () => {
         resolution: "2k",
         duration: 15,
       })
-    ).toBeCloseTo(0.9, 10);
+    ).toBeCloseTo(1.425, 10);
   });
 
   it("is statically priced, with a slug and a display name", () => {
     expect(FAL_DYNAMIC_PRICING_ENDPOINTS).not.toContain(endpoint);
     expect(falPricing[endpoint]?.source).toEqual({
       url: "https://fal.ai/models/heygen/heygen-video/reference-to-video",
-      asOf: "2026-11-04",
+      asOf: "2026-12-09",
     });
     expect((MODEL_SLUGS.fal as Record<string, string>)[endpoint]).toBe(
       "heygenvideo"

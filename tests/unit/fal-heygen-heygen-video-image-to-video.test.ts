@@ -156,7 +156,7 @@ describe("HeyGen Video image-to-video contract", () => {
     expect(usd({ ...recorded, duration: 30 })).toBeCloseTo(0.6, 10);
     expect(
       usd({ prompt: "x", image_url: "u", resolution: "2k", duration: 30 })
-    ).toBeCloseTo(1.8, 10);
+    ).toBeCloseTo(2.25, 10);
   });
 
   it("prices requested seconds by resolution tier from the card", () => {
@@ -168,20 +168,20 @@ describe("HeyGen Video image-to-video contract", () => {
     expect(estimate.usd).toBeCloseTo(0.1, 10);
     expect(estimate.breakdown).toMatchObject({ units: 5, unit: "seconds" });
     expect(estimate.warnings).toEqual([]);
-    expect(usd({ prompt: "x", image_url: "u" })).toBeCloseTo(0.1, 10);
+    expect(usd({ prompt: "x", image_url: "u" })).toBeCloseTo(0.175, 10);
     expect(
       usd({ prompt: "x", image_url: "u", resolution: "1080p", duration: 10 })
-    ).toBeCloseTo(0.6, 10);
+    ).toBeCloseTo(0.75, 10);
     expect(
       usd({ prompt: "x", image_url: "u", resolution: "2k", duration: 15 })
-    ).toBeCloseTo(0.9, 10);
+    ).toBeCloseTo(1.125, 10);
   });
 
   it("is statically priced, with a slug and a display name", () => {
     expect(FAL_DYNAMIC_PRICING_ENDPOINTS).not.toContain(endpoint);
     expect(falPricing[endpoint]?.source).toEqual({
       url: "https://fal.ai/models/heygen/heygen-video/image-to-video",
-      asOf: "2026-11-04",
+      asOf: "2026-12-09",
     });
     expect((MODEL_SLUGS.fal as Record<string, string>)[endpoint]).toBe(
       "heygenvideo"

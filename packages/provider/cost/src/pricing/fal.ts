@@ -46,6 +46,10 @@ const flux3AsOf = "2026-08-21";
 // GET /v1/models/pricing on this date, the day its last promotion ended.
 const flux3MaxAsOf = "2026-12-08";
 
+// HeyGen Video list rates, read from each card's llms.txt, the model page's
+// pricingInfoOverride and GET /v1/models/pricing on this date (ac-56i8d6).
+const heygenVideoAsOf = "2026-12-09";
+
 // Audio endpoints were read directly from each model's fal.ai pricing card on
 // this date.
 const audioAsOf = "2026-08-22";
@@ -2877,30 +2881,36 @@ export const fal: Record<string, ModelPricing> = {
   "kling/v4/image-to-video": klingV4Video("image-to-video"),
   "kling/v4/text-to-video": klingV4Video("text-to-video"),
   "kling/v4/video-to-video/edit": klingV4Video("video-to-video/edit"),
-  // HeyGen Video, all three operations, one card (read 2026-11-04): the 50% promo
-  // ended 2026-10-31, and list is $0.02/s at 480p and 768p and $0.06/s at 1080p and
-  // 2K, which the pricing API confirms. The 5 s 480p recording billed exactly 5
-  // units, then at the promo's $0.01. No reference surcharge.
+  // HeyGen Video list rates, per second (cards read 2026-12-09). Text- and
+  // image-to-video: $0.02 at 480p, $0.035 at 768p and $0.075 at 1080p and 2K.
+  // Reference-to-video: $0.025, $0.05, $0.08 and $0.095. The 2026-11-04 cards
+  // gave $0.02 at 480p and 768p and $0.06 above for all three. No reference
+  // surcharge. GET /v1/models/pricing, and the model page's endpointBilling,
+  // give one unit price, $0.02 a second, for all three. That is each T2V and
+  // I2V card's 480p rate but not R2V's $0.025, and no free read says whether
+  // R2V bills 1.25 units a second at 480p or the price list lags the card; the
+  // table keeps the published card. The 5 s 480p recordings billed exactly 5
+  // units, at the October promo's $0.01.
   "heygen/heygen-video/reference-to-video": perSecondTiered(
     "heygen/heygen-video/reference-to-video",
     [resolutionTier("768p")],
-    { "480p": 0.02, "768p": 0.02, "1080p": 0.06, "2k": 0.06 },
+    { "480p": 0.025, "768p": 0.05, "1080p": 0.08, "2k": 0.095 },
     numericSeconds(5),
-    learningPass1AsOf
+    heygenVideoAsOf
   ),
   "heygen/heygen-video/image-to-video": perSecondTiered(
     "heygen/heygen-video/image-to-video",
     [resolutionTier("768p")],
-    { "480p": 0.02, "768p": 0.02, "1080p": 0.06, "2k": 0.06 },
+    { "480p": 0.02, "768p": 0.035, "1080p": 0.075, "2k": 0.075 },
     numericSeconds(5),
-    learningPass1AsOf
+    heygenVideoAsOf
   ),
   "heygen/heygen-video/text-to-video": perSecondTiered(
     "heygen/heygen-video/text-to-video",
     [resolutionTier("768p")],
-    { "480p": 0.02, "768p": 0.02, "1080p": 0.06, "2k": 0.06 },
+    { "480p": 0.02, "768p": 0.035, "1080p": 0.075, "2k": 0.075 },
     numericSeconds(5),
-    learningPass1AsOf
+    heygenVideoAsOf
   ),
   // Ideogram Vector text-to-vector bills each generated SVG by quality: low
   // $0.13, medium $0.16, high $0.20, and high with reference images $0.32

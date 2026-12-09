@@ -1718,6 +1718,7 @@ export const FAL_DYNAMIC_PRICING_ENDPOINTS = [
   "google/nano-banana-2.1",
   "google/nano-banana-2.1/edit",
   "google/nano-banana-3",
+  "google/nano-banana-3/edit",
   "google/nano-banana-lite/edit",
   "lightricks/ltx-2.5/image-to-video/fast",
   "lightricks/ltx-2.5/image-to-video/pro",
@@ -2025,6 +2026,14 @@ export const FAL_DYNAMIC_BILLED_UNITS = {
   "google/nano-banana-3": {
     unit: "units of $1, summed from input ($1.764/1M), text+thinking ($8.823/1M) and output image ($35.294/1M) tokens",
     why: "no request field fixes the thinking or output image token counts",
+  },
+  // Card and pricing API read 2026-12-09 (llms.txt; $1/unit): input text+image
+  // $1.764/1M, output text+thinking $8.823/1M, output image $35.294/1M tokens.
+  // Recorded 1K minimal-thinking edit of one cat1.jpg billed
+  // x-fal-billable-units 0.044024801.
+  "google/nano-banana-3/edit": {
+    unit: "units of $1, summed from input text+image ($1.764/1M), text+thinking ($8.823/1M) and output image ($35.294/1M) tokens",
+    why: "no request field fixes the input image, thinking or output image token counts",
   },
   "fal-ai/flux-2-flex": {
     unit: "processed megapixels at $0.05",

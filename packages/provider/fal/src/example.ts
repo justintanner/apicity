@@ -2833,6 +2833,20 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST nanoBanana3.edit": {
+    "source": "fal/google-nano-banana-3-edit",
+    "payload": {
+      "prompt": "Give the cat in image 1 a small red knitted scarf.",
+      "image_urls": [
+        "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+      ],
+      "num_images": 1,
+      "resolution": "1K",
+      "thinking_level": "minimal"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST nanoBanana3.textToImage": {
     "source": "fal/google-nano-banana-3",
     "payload": {

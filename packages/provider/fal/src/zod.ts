@@ -21060,8 +21060,117 @@ export type FalSandAiMagi2ImageToVideoParsedRequest = z.output<
   typeof FalSandAiMagi2ImageToVideoRequestSchema
 >;
 
+// Sand.ai MAGI-2 reference-to-video: one 1080p clip guided by reference
+// images, videos and audio clips. Pinned to the live queue OpenAPI
+// Magi2ReferenceToVideoInput read on 2026-12-09
+// (sha256 0680e91100535c29cd0682811da93a4c7d35dd002dd978ab80926eddd90ada07).
+// Field order follows x-fal-order-properties. Free 422 pairing probes the
+// same day confirmed the bounds below: 11 reference images, 6 reference videos
+// or 6 reference audio clips, a null or string-valued reference list, a
+// non-string list item, duration 3, 31, 4.5 or null, a 15001-character prompt,
+// seed -1, 4294967296 or 1.5, aspect_ratio "2:1", "auto" or null, a null
+// generate_audio or enable_safety_checker, and the string "maybe" for any
+// boolean were refused; 10 images, 5 videos, 5 audio clips, empty lists,
+// duration 4 and 30, a 15000-character, empty or null prompt, seed 0,
+// 4294967295 or null, and a null enable_prompt_expansion passed, and an
+// unknown image_url field was ignored. fal accepted a reference URL without a
+// scheme at validation; the schema keeps plain strings. The refinement
+// restates the OpenAPI's rule that prompt is optional only when at least one
+// reference is given; fal's field validation did not report it for an empty
+// body, so it is documented, not probe-confirmed. The per-clip 2-30 s and 30 s
+// combined limits on reference videos and audio depend on the media and stay
+// in the descriptions.
+// Docs: https://fal.ai/models/sand-ai/magi-2/reference-to-video/api
+export const FalSandAiMagi2ReferenceToVideoRequestSchema = z
+  .object({
+    prompt: z
+      .string()
+      .max(15000)
+      .nullish()
+      .describe(
+        "Text prompt. Optional when at least one reference is provided."
+      ),
+    duration: z
+      .number()
+      .int()
+      .min(4)
+      .max(30)
+      .default(5)
+      .describe("Video duration in seconds."),
+    generate_audio: z
+      .boolean()
+      .default(true)
+      .describe("Whether to generate a synchronized audio track."),
+    enable_prompt_expansion: z
+      .boolean()
+      .nullish()
+      .describe(
+        "Let Sand AI rewrite the prompt. Leave unset for the model default."
+      ),
+    seed: z
+      .number()
+      .int()
+      .min(0)
+      .max(4294967295)
+      .nullish()
+      .describe("Random seed. Leave unset for a random seed."),
+    enable_safety_checker: z
+      .boolean()
+      .default(true)
+      .describe(
+        "Authorized callers may set false to request relaxed screening."
+      ),
+    reference_image_urls: z
+      .array(z.string())
+      .max(10)
+      .optional()
+      .describe("Up to 10 reference images."),
+    reference_video_urls: z
+      .array(z.string())
+      .max(5)
+      .optional()
+      .describe(
+        "Up to 5 reference videos (MP4/MOV, 2-30 s each, 30 s combined)."
+      ),
+    reference_audio_urls: z
+      .array(z.string())
+      .max(5)
+      .optional()
+      .describe(
+        "Up to 5 reference audio clips (WAV/MP3, 2-30 s each, 30 s combined)."
+      ),
+    aspect_ratio: z
+      .enum(["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"])
+      .default("16:9")
+      .describe("Aspect ratio of the generated video."),
+  })
+  .refine(
+    (value) =>
+      Boolean(
+        value.prompt ||
+        value.reference_image_urls?.length ||
+        value.reference_video_urls?.length ||
+        value.reference_audio_urls?.length
+      ),
+    {
+      message:
+        "Provide a prompt or at least one reference image, video or audio clip: prompt is optional only when a reference is given.",
+      path: ["prompt"],
+    }
+  );
+export type FalSandAiMagi2ReferenceToVideoRequest = z.input<
+  typeof FalSandAiMagi2ReferenceToVideoRequestSchema
+>;
+export type FalSandAiMagi2ReferenceToVideoRequestInput =
+  FalSandAiMagi2ReferenceToVideoRequest;
+export type FalSandAiMagi2ReferenceToVideoParsedRequest = z.output<
+  typeof FalSandAiMagi2ReferenceToVideoRequestSchema
+>;
+
 export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "sand-ai/magi-2/image-to-video": FalSandAiMagi2ImageToVideoRequestSchema,
+  "sand-ai/magi-2/reference-to-video":
+    FalSandAiMagi2ReferenceToVideoRequestSchema,
   "openai/gpt-image-2": FalOpenaiGptImage2RequestSchema,
   "openai/gpt-image-2/edit": FalOpenaiGptImage2EditRequestSchema,
   "fal-ai/heygen/v3/video-agent": FalHeygenV3VideoAgentRequestSchema,

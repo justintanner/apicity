@@ -30,7 +30,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
         asOf: "2026-12-09",
       },
     },
-    ["POST sandAi.magi2.imageToVideo"]
+    ["POST sandAi.magi2.imageToVideo", "POST sandAi.magi2.referenceToVideo"]
   ),
   ...rows(
     "fal",

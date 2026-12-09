@@ -228,6 +228,11 @@ export const FRONTIER = {
               "v1.projects.locations.global.publishers.google.models.generateContent",
             modelId: "gemini-nano-banana-3",
           },
+          {
+            provider: "googleflow",
+            dotPath: "v1.images",
+            modelId: "nano-banana-3",
+          },
         ],
       },
       {
@@ -585,6 +590,11 @@ export const FRONTIER = {
             dotPath:
               "v1.projects.locations.global.publishers.google.models.generateContent",
             modelId: "gemini-nano-banana-3",
+          },
+          {
+            provider: "googleflow",
+            dotPath: "v1.images",
+            modelId: "nano-banana-3",
           },
         ],
       },

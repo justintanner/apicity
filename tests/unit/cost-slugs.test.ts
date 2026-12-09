@@ -721,6 +721,7 @@ describe("googleflow slugs", () => {
     "veo-3.1-lite-low-priority",
     "omni-flash",
     "omni-flash-1.2",
+    "nano-banana-3",
     "nano-banana-2-lite",
     "nano-banana-2",
     "nano-banana-pro",
@@ -774,6 +775,7 @@ describe("googleflow slugs", () => {
   // takes the slug and name of the model it runs.
   it("shares kie's slugs and names for the models each image id runs", () => {
     const runs: Array<[(typeof models)[number], SlugModelId<"kie">]> = [
+      ["nano-banana-3", "nano-banana-3"],
       ["nano-banana-2-lite", "nano-banana-2-lite"],
       ["nano-banana-2", "nano-banana-2-1"],
       ["nano-banana-pro", "nano-banana-pro"],
@@ -790,6 +792,8 @@ describe("googleflow slugs", () => {
     }
     expect(modelSlug("googleflow", "nano-banana-2")).toBe("nb21");
     expect(modelDisplay("googleflow", "imagen-4")).toBe("Nano Banana 2 Lite");
+    expect(modelSlug("googleflow", "nano-banana-3")).toBe("nb3");
+    expect(modelDisplay("googleflow", "nano-banana-3")).toBe("Nano Banana 3");
   });
 
   it("resolves a display name for every registered Google Flow model", () => {

@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price Google Flow Nano Banana 3 (`googleflow` `nano-banana-3`) at 0 credits per image on every plan, at both `1k` and `2k`, from the POST /images page read on 2026-12-09 ("Both sizes cost no Google Flow credits"). Slug `nb3` and display `"Nano Banana 3"`, shared with KIE. The recorded 1k image left the account's 10050 Flow credits unchanged. The frontier T2I and I2I Nano Banana 3 rows add the Google Flow route (ac-fi1oz2).
+
 - Price fal `sand-ai/magi-2/image-to-video` at $0.10 per output second at 1080p, with or without the generated audio ($0.50 for the default five seconds), from the card and the pricing API read on 2026-12-09. Slug `magi2`, display `"MAGI-2"`. The recorded 4 s call billed 4 units, and the wallet fell by exactly $0.40. The fal row joins WaveSpeed's on MAGI-2 in the image-to-video frontier registry. (ac-oedyv3)
 
 - Price KIE Nano Banana 3 Layer Decomposition (`kie` `nano-banana-3-layer-decomposition`) per returned image, the background included, by `input.resolution`: 4 credits ($0.02) at 1K (the default), 6 ($0.03) at 2K, 9 ($0.045) at 4K and 18 ($0.09) at 8K, from the 2026-12-09 feed, models API and product page. The request cannot carry the layer count: pass it as `costHints.outputImages`; without it the estimate assumes 6 images, the top of the 3-6 KIE says a request usually returns, and warns that this is not an upper bound, so the default 1K request is quoted at $0.12. A recorded 1K split returned five images and billed 20 credits ($0.10). `check:kie-feed-drift` now compares the four layer-decomposition rows, which were NOT COMPARED under a false-mapping rule (ac-7cjr7s).

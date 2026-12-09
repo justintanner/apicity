@@ -1521,8 +1521,9 @@ describe("frontier image snapshots", () => {
     ]);
   });
 
-  // No Google Flow image row is on either board since Nano Banana 2.1 left
-  // t2i on 2026-12-09, so a synthetic row keeps the v1.images enum read live.
+  // Nano Banana 2.1 left t2i on 2026-12-09; Nano Banana 3's Flow rows
+  // (ac-fi1oz2) keep the board read live, and this synthetic row keeps an
+  // off-board v1.images id resolving through the enum read too.
   it("resolves a Google Flow image id on t2i and i2i", () => {
     const ctx = liveRegistry();
     for (const type of ["t2i", "i2i"] as const) {

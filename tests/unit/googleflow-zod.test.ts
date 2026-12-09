@@ -670,6 +670,120 @@ describe("GoogleFlowImagesRequestSchema strictness (GF-S2)", () => {
   });
 });
 
+// Nano Banana 3 (ac-fi1oz2, docs dated 2026-12-08): `resolution` is
+// nano-banana-3 only, `thinkingLevel` is nano-banana-2 and nano-banana-3 only,
+// and reference_11..reference_14 are nano-banana-3 only. Each guard names the
+// field and, for an omitted model, the default it falls back to.
+const fourteenReferences = Object.fromEntries(
+  Array.from({ length: 14 }, (_, i) => [`reference_${i + 1}`, `m${i + 1}`])
+);
+
+describe("GoogleFlowImagesRequestSchema Nano Banana 3 fields", () => {
+  const issues = (input: Record<string, unknown>) => {
+    const result = GoogleFlowImagesRequestSchema.safeParse(input);
+    return result.success
+      ? []
+      : result.error.issues.map((issue) => ({
+          path: issue.path.join("."),
+          message: issue.message,
+        }));
+  };
+
+  it("accepts nano-banana-3 with every field it adds", () => {
+    for (const resolution of ["1k", "2k"]) {
+      for (const thinkingLevel of ["low", "medium", "high"]) {
+        expect(
+          issues({
+            prompt: "x",
+            model: "nano-banana-3",
+            resolution,
+            thinkingLevel,
+            ...fourteenReferences,
+          })
+        ).toEqual([]);
+      }
+    }
+  });
+
+  it("rejects a resolution or thinkingLevel outside the documented values", () => {
+    expect(
+      issues({ prompt: "x", model: "nano-banana-3", resolution: "4k" })
+    ).toHaveLength(1);
+    expect(
+      issues({ prompt: "x", model: "nano-banana-3", thinkingLevel: "max" })
+    ).toHaveLength(1);
+  });
+
+  it.each([
+    ["nano-banana-2-lite", "nano-banana-2-lite"],
+    ["nano-banana-2", "nano-banana-2"],
+    ["nano-banana-pro", "nano-banana-pro"],
+    ["nano-banana", "nano-banana"],
+    ["imagen-4", "imagen-4"],
+    [undefined, "nano-banana-2-lite (the default)"],
+  ])("refuses resolution on %s", (model, label) => {
+    expect(issues({ prompt: "x", model, resolution: "1k" })).toEqual([
+      {
+        path: "resolution",
+        message: `resolution is supported by model 'nano-banana-3' only, not ${label}`,
+      },
+    ]);
+  });
+
+  it.each([
+    ["nano-banana-2-lite", "nano-banana-2-lite"],
+    ["nano-banana-pro", "nano-banana-pro"],
+    ["imagen-4", "imagen-4"],
+    [undefined, "nano-banana-2-lite (the default)"],
+  ])("refuses thinkingLevel on %s", (model, label) => {
+    expect(issues({ prompt: "x", model, thinkingLevel: "high" })).toEqual([
+      {
+        path: "thinkingLevel",
+        message: `thinkingLevel is supported by models 'nano-banana-2' and 'nano-banana-3' only, not ${label}`,
+      },
+    ]);
+  });
+
+  // nano-banana runs nano-banana-2, which takes thinkingLevel.
+  it.each(["nano-banana-2", "nano-banana-3", "nano-banana"])(
+    "accepts thinkingLevel on %s",
+    (model) => {
+      expect(issues({ prompt: "x", model, thinkingLevel: "high" })).toEqual([]);
+    }
+  );
+
+  it.each([
+    ["nano-banana-2-lite", "nano-banana-2-lite"],
+    ["nano-banana-2", "nano-banana-2"],
+    ["nano-banana-pro", "nano-banana-pro"],
+    [undefined, "nano-banana-2-lite (the default)"],
+  ])("refuses reference_11..reference_14 on %s", (model, label) => {
+    expect(issues({ prompt: "x", model, ...fourteenReferences })).toEqual(
+      [11, 12, 13, 14].map((n) => ({
+        path: `reference_${n}`,
+        message: `reference_${n} needs nano-banana-3: ${label} takes up to 10 references (reference_1..reference_10)`,
+      }))
+    );
+    const ten = Object.fromEntries(
+      Object.entries(fourteenReferences).slice(0, 10)
+    );
+    expect(issues({ prompt: "x", model, ...ten })).toEqual([]);
+  });
+
+  // A well-formed alias the enum does not list yet is left to upstream.
+  it("leaves an unlisted nano-banana alias to upstream", () => {
+    expect(
+      issues({
+        prompt: "x",
+        model: "nano-banana-3.1",
+        resolution: "2k",
+        thinkingLevel: "low",
+        ...fourteenReferences,
+      })
+    ).toEqual([]);
+  });
+});
+
 const EMAIL = "user@example.com";
 
 describe("googleflow email requirement split", () => {

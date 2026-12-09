@@ -222,6 +222,36 @@ const GoogleFlowNanoBananaModelAliasSchema = z
     "Expected a listed model or a well-formed nano-banana alias (e.g. nano-banana-2)"
   );
 
+// POST /images per-model limits for the fields only some models take. Each
+// guard fires only for a model the docs list as refusing the field: the
+// listed ids, the deprecated imagen-4 alias (it runs nano-banana-2-lite), and
+// an omitted model (the default, nano-banana-2-lite). A well-formed alias the
+// enum does not list yet is left to upstream. The deprecated `nano-banana`
+// alias runs nano-banana-2, so it is not guarded for thinkingLevel.
+// [images] https://useapi.net/docs/api-google-flow-v1/post-google-flow-images
+const IMAGES_REFUSE_THINKING_LEVEL = new Set([
+  "nano-banana-2-lite",
+  "nano-banana-pro",
+  "imagen-4",
+]);
+// Every listed id but nano-banana-3: each refuses `resolution` and takes up
+// to 10 references. nano-banana-pro is here too, although Flow runs it as
+// nano-banana-3 off Ultra: the docs give Pro neither field.
+const IMAGES_PRE_NB3_MODELS = new Set([
+  "nano-banana-2-lite",
+  "nano-banana-2",
+  "nano-banana-pro",
+  "nano-banana",
+  "imagen-4",
+]);
+const IMAGES_NANO_BANANA_3_REFERENCES = [
+  "reference_11",
+  "reference_12",
+  "reference_13",
+  "reference_14",
+] as const;
+const IMAGES_DEFAULT_MODEL = "nano-banana-2-lite";
+
 export const GoogleFlowImagesRequestSchema = z
   .object({
     prompt: z.string().min(1),
@@ -230,16 +260,20 @@ export const GoogleFlowImagesRequestSchema = z
     // API load balances on image-generation stats; supplying reference_* also
     // pins the account the references were uploaded to.
     email: z.string().optional(),
-    // Docs enumerate nano-banana-2-lite | nano-banana-2 | nano-banana-pro. Two
-    // deprecated aliases are still accepted and stay enumerated for agent
-    // autocomplete in `apicity describe`: `nano-banana` (maps to
-    // nano-banana-2) and `imagen-4` (maps to nano-banana-2-lite; Google
-    // removed Imagen from Flow in July 2026).
+    // Docs enumerate nano-banana-3 | nano-banana-2-lite (default) |
+    // nano-banana-2 | nano-banana-pro. Nano Banana 3 (added 2026-12-08)
+    // replaces Nano Banana Pro: Flow offers Pro on Google AI Ultra only,
+    // retires it there on 2026-12-22, and runs nano-banana-pro as
+    // nano-banana-3 on every other plan. Two deprecated aliases are still
+    // accepted and stay enumerated for agent autocomplete in `apicity
+    // describe`: `nano-banana` (maps to nano-banana-2) and `imagen-4` (maps to
+    // nano-banana-2-lite; Google removed Imagen from Flow in July 2026).
     // `imagen-4` does not match the nano-banana grammar, so it must be listed
     // explicitly.
     // [images] https://useapi.net/docs/api-googleflow-v1/post-google-flow-images
     model: z
       .enum([
+        "nano-banana-3",
         "nano-banana-2-lite",
         "nano-banana-2",
         "nano-banana-pro",
@@ -264,6 +298,20 @@ export const GoogleFlowImagesRequestSchema = z
     count: z.number().int().min(1).max(4).optional(),
     // Upstream documents seed as an integer >= 0. [images]
     seed: z.number().int().min(0).optional(),
+    // nano-banana-3 only; 1k (the default) or 2k, both free of Flow credits.
+    // 2k needs Google AI Plus or higher: a free account answers 400 before
+    // any captcha is solved. Any other model answers 400 "resolution is
+    // supported by model 'nano-banana-3' only". [images]
+    resolution: z.enum(["1k", "2k"]).optional(),
+    // nano-banana-2 (default high) and nano-banana-3 (default medium) only.
+    // On nano-banana-3, low and high need Google AI Plus or higher; on
+    // nano-banana-2, low and medium do. Any other model answers 400
+    // "thinkingLevel is supported by models 'nano-banana-2' and
+    // 'nano-banana-3' only". [images]
+    thinkingLevel: z.enum(["low", "medium", "high"]).optional(),
+    // reference_1..reference_14 take a mediaGenerationId from POST /assets.
+    // nano-banana-3 takes up to 14 references, the other models up to 10.
+    // [images]
     reference_1: z.string().optional(),
     reference_2: z.string().optional(),
     reference_3: z.string().optional(),
@@ -274,6 +322,10 @@ export const GoogleFlowImagesRequestSchema = z
     reference_8: z.string().optional(),
     reference_9: z.string().optional(),
     reference_10: z.string().optional(),
+    reference_11: z.string().optional(),
+    reference_12: z.string().optional(),
+    reference_13: z.string().optional(),
+    reference_14: z.string().optional(),
     character_1: z.string().optional(),
     character_2: z.string().optional(),
     character_3: z.string().optional(),
@@ -287,6 +339,36 @@ export const GoogleFlowImagesRequestSchema = z
   })
   .passthrough()
   .superRefine((value, ctx) => {
+    const model = value.model ?? IMAGES_DEFAULT_MODEL;
+    const modelLabel =
+      value.model === undefined ? `${model} (the default)` : model;
+    if (value.resolution !== undefined && IMAGES_PRE_NB3_MODELS.has(model)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["resolution"],
+        message: `resolution is supported by model 'nano-banana-3' only, not ${modelLabel}`,
+      });
+    }
+    if (
+      value.thinkingLevel !== undefined &&
+      IMAGES_REFUSE_THINKING_LEVEL.has(model)
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["thinkingLevel"],
+        message: `thinkingLevel is supported by models 'nano-banana-2' and 'nano-banana-3' only, not ${modelLabel}`,
+      });
+    }
+    if (IMAGES_PRE_NB3_MODELS.has(model)) {
+      for (const key of IMAGES_NANO_BANANA_3_REFERENCES) {
+        if (value[key] === undefined) continue;
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: [key],
+          message: `${key} needs nano-banana-3: ${modelLabel} takes up to 10 references (reference_1..reference_10)`,
+        });
+      }
+    }
     if (value.aspectRatio !== "auto") return;
     const hasReference = Object.entries(value).some(
       ([key, v]) =>
@@ -1326,8 +1408,10 @@ export const GoogleFlowImageMediaEntrySchema = z
             mediaVisibility: z.string().optional(),
             prompt: z.string().optional(),
             // Internal, upstream-volatile response model id (describe-only).
-            // known values: HARBOR_SEAL | GEM_PIX_2 | NARWHAL (current), plus
-            // IMAGEN_3_5 | R2I | GEM_PIX on older jobs.
+            // known values: HARBOR_SEAL | GEM_PIX_2 | NARWHAL (current),
+            // BELUGA_THINKING_MED (nano-banana-3 at thinkingLevel medium,
+            // recorded 2026-12-09), plus IMAGEN_3_5 | R2I | GEM_PIX on older
+            // jobs.
             modelNameType: z.string().optional(),
             workflowId: z.string().optional(),
             fifeUrl: z.string().optional(),

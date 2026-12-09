@@ -373,8 +373,12 @@ describe("xai Grok Imagine billing", () => {
         duration: 1 as const,
         resolution: "480p" as const,
       };
+      const started = Date.now();
       const result = await billVideo(req);
       expect(result.usage?.cost_in_usd_ticks).toBe(estimatedTicks(req));
+      // This file replays 62 calls. Replay must not take the 60 RPM slot,
+      // or the calls after the first minute's worth wait out the window.
+      expect(Date.now() - started).toBeLessThan(10_000);
     }
   );
 });

@@ -10,7 +10,7 @@
  */
 import { createXai, createRateLimiter, XAI_RATE_LIMITS } from "@apicity/xai";
 import type { RateLimiter } from "@apicity/xai";
-import { TEST_PAYGATE_SECRET } from "./harness";
+import { getPollyMode, TEST_PAYGATE_SECRET } from "./harness";
 
 const limiter: RateLimiter & {
   _acquire: (signal?: AbortSignal, maxQueueMs?: number) => Promise<void>;
@@ -24,6 +24,10 @@ function rateLimitedFetch(
   input: RequestInfo | URL,
   init?: RequestInit
 ): Promise<Response> {
+  // Replay never contacts xAI. The tier-1 window is 60 requests per minute,
+  // and this suite replays more than that back to back, so leaving the
+  // limiter on makes the last call sit until the window slides.
+  if (getPollyMode() === "replay") return fetch(input, init);
   // Don't pass the signal to acquire — the provider's internal timeout
   // would cancel queued requests before the rate limit window slides.
   return limiter

@@ -239,6 +239,9 @@ export type {
   FalViduQ4ImageToVideoRequest,
   FalViduQ4ImageToVideoRequestInput,
   FalViduQ4ImageToVideoParsedRequest,
+  FalNanoBanana3TextToImageRequest,
+  FalNanoBanana3TextToImageRequestInput,
+  FalNanoBanana3TextToImageParsedRequest,
   FalNanoBanana2p1EditRequest,
   FalNanoBanana2p1TextToImageRequest,
   FalNanoBanana2p1EditRequestInput,
@@ -1069,6 +1072,7 @@ import type {
   FalMinimaxH3MaxReframeVideoRequest,
   FalViduQ4ReferenceToVideoRequest,
   FalViduQ4ImageToVideoRequest,
+  FalNanoBanana3TextToImageRequest,
   FalNanoBanana2p1EditRequest,
   FalNanoBanana2p1TextToImageRequest,
   FalMurekaApiGeneratePodcastRequest,
@@ -6907,6 +6911,34 @@ type FalMurekaApiGeneratePodcastFn = ((
 
 export interface FalRunMurekaApiGenerateNamespace {
   podcast: FalMurekaApiGeneratePodcastFn;
+}
+
+export interface FalNanoBanana3TextToImageResponse {
+  /** The generated images. */
+  images: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+    width?: number | null;
+    height?: number | null;
+  }[];
+  /** The description of the generated images. */
+  description: string;
+}
+
+type FalNanoBanana3TextToImageFn = ((
+  params: FalNanoBanana3TextToImageRequest,
+  signal?: AbortSignal
+) => Promise<FalNanoBanana3TextToImageResponse>) & {
+  schema: ApicitySchema<FalNanoBanana3TextToImageRequest>;
+};
+
+export interface FalRunNanoBanana3Namespace {
+  textToImage: FalNanoBanana3TextToImageFn;
+}
+export interface FalRunNamespace {
+  nanoBanana3: FalRunNanoBanana3Namespace;
 }
 
 export interface FalNanoBanana2p1TextToImageResponse {

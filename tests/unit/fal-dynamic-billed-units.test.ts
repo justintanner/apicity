@@ -56,6 +56,9 @@ const CHECKED = [
   "google/gemini-omni-flash/v1.2/upscale",
   "google/nano-banana-2.1",
   "google/nano-banana-2.1/edit",
+  // Card read 2026-12-09; recorded 1K minimal-thinking call billed 0.041770316
+  // units.
+  "google/nano-banana-3",
   // Cards read 2026-11-20; see each recording's x-fal-billable-units.
   "microsoft/mai-image-2.7/edit",
   "microsoft/mai-image-2.7/flash/edit",

@@ -155,7 +155,7 @@ Cost tier: <code>expensive</code>
 
 [Upstream docs ↗](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/reference/rest/v1/projects.locations.publishers.models/generateContent)
 
-Project-scoped global Vertex AI route, required by global-only models such as `gemini-nano-banana-2.1` (express mode routes to `europe-west1` and returns 404). Nano Banana 2.1 supports 1K/2K/4K image outputs across 14 aspect ratios and up to 14 input images, and bills $1.50/1M input tokens ($0.15 cached), $7.50/1M text/reasoning output tokens, and $30/1M image output tokens (`usageMetadata`).
+Project-scoped global Vertex AI route, required by global-only models such as `gemini-nano-banana-2.1` and `gemini-nano-banana-3` (express mode routes to `europe-west1` and returns 404). Nano Banana 2.1 supports 1K/2K/4K image outputs and Nano Banana 3 adds 8K, across 14 aspect ratios and up to 14 input images. Both bill $1.50/1M input tokens ($0.15 cached), $7.50/1M text/reasoning output tokens, and $30/1M image output tokens (`usageMetadata`).
 
 ```typescript
 const res = await google.v1.projects.locations.global.publishers.google.models.generateContent(

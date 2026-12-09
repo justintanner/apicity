@@ -577,7 +577,8 @@ describe("PRICING data", () => {
           (provider === "openai" &&
             ["gpt-image-1-mini", "chatgpt-image-latest"].includes(model)) ||
           (provider === "kie" && model.startsWith("gpt-image-2-6/")) ||
-          (provider === "google" && model === "gemini-nano-banana-2.1")
+          (provider === "google" &&
+            ["gemini-nano-banana-2.1", "gemini-nano-banana-3"].includes(model))
         ) {
           expect(entry.modalityRates.image?.output, label).toBeGreaterThan(0);
         } else expect(entry.modalityRates.image?.output, label).toBeUndefined();

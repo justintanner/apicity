@@ -69,13 +69,13 @@ export const GoogleImageAspectRatioSchema = z
     "21:9",
   ])
   .describe(
-    "Output aspect ratio for generated images. Nano Banana 2.1 supports all 14 ratios."
+    "Output aspect ratio for generated images. Nano Banana 2.1 and 3 support all 14 ratios."
   );
 
 export const GoogleImageSizeSchema = z
-  .enum(["1K", "2K", "4K"])
+  .enum(["1K", "2K", "4K", "8K"])
   .describe(
-    "Output resolution tier for Vertex ImageConfig (1K default, 2K, or 4K)."
+    "Output resolution tier for Vertex ImageConfig (1K default, 2K, 4K, or 8K; 8K is Nano Banana 3 only)."
   );
 
 export const GooglePersonGenerationSchema = z.enum([

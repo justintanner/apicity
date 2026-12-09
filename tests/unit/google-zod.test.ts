@@ -53,9 +53,6 @@ describe("Google Nano Banana 2.1 schemas and global project route", () => {
     expect(
       GoogleImageConfigSchema.safeParse({ imageSize: "512" }).success
     ).toBe(false);
-    expect(GoogleImageConfigSchema.safeParse({ imageSize: "8K" }).success).toBe(
-      false
-    );
     expect(
       GoogleImageConfigSchema.safeParse({ aspectRatio: "16:10" }).success
     ).toBe(false);
@@ -168,6 +165,120 @@ describe("Google Nano Banana 2.1 schemas and global project route", () => {
       status: 400,
     } satisfies Partial<GoogleError>);
     expect(called).toBe(false);
+  });
+});
+
+describe("Google Nano Banana 3 global project route guards", () => {
+  function recordingFetch(): { fetch: typeof fetch; calls: string[] } {
+    const calls: string[] = [];
+    return {
+      calls,
+      fetch: (async (input: string | URL | Request) => {
+        calls.push(
+          String(
+            typeof input === "string" || input instanceof URL
+              ? input
+              : input.url
+          )
+        );
+        return new Response(JSON.stringify({ candidates: [] }), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        });
+      }) as typeof fetch,
+    };
+  }
+
+  it("accepts the 8K image size in the shared ImageConfig schema", () => {
+    expect(GoogleImageConfigSchema.safeParse({ imageSize: "8K" }).success).toBe(
+      true
+    );
+  });
+
+  it("routes gemini-nano-banana-3 with 8K output to locations/global", async () => {
+    const { fetch, calls } = recordingFetch();
+    const google = createGoogle({ apiKey: "test-key", fetch });
+
+    await google.v1.projects.locations.global.publishers.google.models.generateContent(
+      "my-project",
+      "gemini-nano-banana-3",
+      {
+        contents: [{ role: "user", parts: [{ text: "A red origami crane" }] }],
+        generationConfig: {
+          responseModalities: ["IMAGE"],
+          imageConfig: { aspectRatio: "21:9", imageSize: "8K" },
+          thinkingConfig: { thinkingLevel: "MINIMAL" },
+        },
+      }
+    );
+
+    expect(calls).toEqual([
+      "https://aiplatform.googleapis.com/v1/projects/my-project/locations/global/publishers/google/models/gemini-nano-banana-3:generateContent",
+    ]);
+  });
+
+  it("rejects 8K output for models other than gemini-nano-banana-3 before fetch", async () => {
+    const { fetch, calls } = recordingFetch();
+    const google = createGoogle({ apiKey: "test-key", fetch });
+
+    await expect(
+      google.v1.projects.locations.global.publishers.google.models.generateContent(
+        "my-project",
+        "gemini-nano-banana-2.1",
+        {
+          contents: [
+            { role: "user", parts: [{ text: "A red origami crane" }] },
+          ],
+          generationConfig: {
+            responseModalities: ["IMAGE"],
+            imageConfig: { imageSize: "8K" },
+          },
+        }
+      )
+    ).rejects.toMatchObject({
+      name: "GoogleError",
+      status: 400,
+    } satisfies Partial<GoogleError>);
+    expect(calls).toEqual([]);
+  });
+
+  it("enforces the 14 input-image limit for gemini-nano-banana-3 before fetch", async () => {
+    const { fetch, calls } = recordingFetch();
+    const google = createGoogle({ apiKey: "test-key", fetch });
+    const imagePart = {
+      fileData: { mimeType: "image/png", fileUri: "gs://bucket/a.png" },
+    };
+    const request = (count: number) => ({
+      contents: [
+        {
+          role: "user",
+          parts: [
+            { text: "Combine these" },
+            ...Array.from({ length: count }, () => imagePart),
+          ],
+        },
+      ],
+    });
+
+    await expect(
+      google.v1.projects.locations.global.publishers.google.models.generateContent(
+        "my-project",
+        "gemini-nano-banana-3",
+        request(14)
+      )
+    ).resolves.toEqual({ candidates: [] });
+    expect(calls).toHaveLength(1);
+
+    await expect(
+      google.v1.projects.locations.global.publishers.google.models.generateContent(
+        "my-project",
+        "gemini-nano-banana-3",
+        request(15)
+      )
+    ).rejects.toThrow(
+      "gemini-nano-banana-3 accepts at most 14 input images per prompt (received 15)"
+    );
+    expect(calls).toHaveLength(1);
   });
 });
 

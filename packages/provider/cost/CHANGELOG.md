@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Price Google Gemini Nano Banana 3 (`google` `gemini-nano-banana-3`) at the Vertex Standard rates, the same as Nano Banana 2.1: $1.50/1M input tokens ($0.15 cached), $7.50/1M text and thinking output, and $30/1M image output tokens (1K/2K/4K/8K = 1,120/1,680/3,780/11,340 image tokens), read 2026-12-09 (ac-lxt0db).
+
 ### Fixed
 
 - Price Google Flow video upscaling (`v1.videos.upscale`) past 10 seconds from `costHints.inputDurationSeconds`: 720p and 1080p are free for a video of up to 10 s then 1 credit per second above 10, and 4K on Ultra plans is 50 credits up to 10 s then 5 credits per second above 10 (up to 15 s; above 15 s fails closed; without a valid hint quotes the 15 s upper bound and warns; re-read 2026-12-09) (ac-igkhq3).

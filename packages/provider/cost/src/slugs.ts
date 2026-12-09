@@ -651,6 +651,7 @@ export const MODEL_SLUGS = {
     "veo-3.0-generate-001": "veo3",
     "veo-3.0-fast-generate-001": "veo3f",
     "veo-2.0-generate-001": "veo2",
+    "gemini-nano-banana-3": "nb3",
   },
 
   alibaba: {
@@ -1835,6 +1836,7 @@ export const MODEL_DISPLAY = {
     "veo-3.0-generate-001": "Veo 3",
     "veo-3.0-fast-generate-001": "Veo 3 Fast",
     "veo-2.0-generate-001": "Veo 2",
+    "gemini-nano-banana-3": "Nano Banana 3",
   },
 
   alibaba: {

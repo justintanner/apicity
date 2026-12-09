@@ -1,6 +1,6 @@
 {
   "name": "@apicity/tiktok-creative-center",
-  "version": "0.32.4",
+  "version": "0.32.5",
   "description": "TikTok Creative Center trending videos provider (unofficial, undocumented endpoints).",
   "license": "MIT",
   "repository": {

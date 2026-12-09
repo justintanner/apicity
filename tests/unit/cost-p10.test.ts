@@ -277,16 +277,150 @@ describe("P10 list comparisons and endpoint rates (sources read 2026-11-04)", ()
       method: "POST",
       dotPath: "v1.videos.upscale",
     };
-    expect(estimateEndpoint(base)).toMatchObject({ usd: 0, status: "zero" });
+    // AC-4: without a valid inputDurationSeconds hint, 720p/1080p/omitted
+    // quote the 15 s upper bound (5 credits) with one warning naming the hint.
+    for (const payload of [
+      undefined,
+      {},
+      { resolution: "1080p" },
+      { resolution: "720p" },
+    ]) {
+      const unhinted = estimateEndpoint({ ...base, payload });
+      expect(unhinted.status).toBe("priced");
+      expect(unhinted.usd).toBeCloseTo(0.1, 10);
+      expect(unhinted.warnings).toHaveLength(1);
+      expect(unhinted.warnings[0]).toContain("costHints.inputDurationSeconds");
+    }
+    for (const [googleFlowPlan, expectedUsd] of [
+      ["plus", 0.125],
+      ["pro", 0.1],
+      ["ultra-99", 0.05],
+      ["ultra", 0.04],
+    ] as const) {
+      const planUpper = estimateEndpoint({
+        ...base,
+        costHints: { googleFlowPlan },
+      });
+      expect(planUpper.status, googleFlowPlan).toBe("priced");
+      expect(planUpper.usd, googleFlowPlan).toBeCloseTo(expectedUsd, 10);
+      expect(planUpper.warnings, googleFlowPlan).toHaveLength(1);
+      expect(planUpper.warnings[0], googleFlowPlan).toContain(
+        "costHints.inputDurationSeconds"
+      );
+    }
+    // 0, negative, or NaN hint counts as no hint.
+    for (const badHint of [0, -1, Number.NaN]) {
+      const fallback = estimateEndpoint({
+        ...base,
+        costHints: { inputDurationSeconds: badHint },
+      });
+      expect(fallback.status, String(badHint)).toBe("priced");
+      expect(fallback.usd, String(badHint)).toBeCloseTo(0.1, 10);
+      expect(fallback.warnings, String(badHint)).toHaveLength(1);
+      expect(fallback.warnings[0], String(badHint)).toContain(
+        "costHints.inputDurationSeconds"
+      );
+    }
+    // Valid hint <= 10 s: 720p and 1080p are free (status zero + zeroReason).
+    for (const inputDurationSeconds of [8, 10]) {
+      for (const payload of [
+        undefined,
+        { resolution: "1080p" },
+        { resolution: "720p" },
+      ]) {
+        const free = estimateEndpoint({
+          ...base,
+          payload,
+          costHints: { inputDurationSeconds },
+        });
+        expect(free).toMatchObject({
+          usd: 0,
+          status: "zero",
+          warnings: [],
+        });
+        expect(free.zeroReason).toContain("10 seconds");
+      }
+    }
+    // Valid hint 10 < d <= 15: ceil(d - 10) credits at 720p/1080p, no warnings.
+    for (const [inputDurationSeconds, expectedUsd] of [
+      [10.2, 0.02],
+      [12, 0.04],
+      [15, 0.1],
+    ] as const) {
+      const metered = estimateEndpoint({
+        ...base,
+        payload: { resolution: "720p" },
+        costHints: { inputDurationSeconds },
+      });
+      expect(metered.status, String(inputDurationSeconds)).toBe("priced");
+      expect(metered.usd, String(inputDurationSeconds)).toBeCloseTo(
+        expectedUsd,
+        10
+      );
+      expect(metered.warnings, String(inputDurationSeconds)).toEqual([]);
+    }
+    // Above 15 s fails closed with a warning naming 15 seconds.
+    const tooLong = estimateEndpoint({
+      ...base,
+      costHints: { inputDurationSeconds: 16 },
+    });
+    expect(tooLong).toMatchObject({ usd: 0, status: "unavailable" });
+    expect(tooLong.warnings).toHaveLength(1);
+    expect(tooLong.warnings[0]).toContain("15 seconds");
+    // 4K on Ultra plans: 50 credits up to 10 s, +5 cr/s above 10 (75 at 15 s).
+    for (const [googleFlowPlan, at8, at15] of [
+      ["ultra", 0.4, 0.6],
+      ["ultra-99", 0.5, 0.75],
+    ] as const) {
+      const fourK8 = estimateEndpoint({
+        ...base,
+        payload: { resolution: "4K" },
+        costHints: { googleFlowPlan, inputDurationSeconds: 8 },
+      });
+      expect(fourK8.status, `${googleFlowPlan} 8s`).toBe("priced");
+      expect(fourK8.usd, `${googleFlowPlan} 8s`).toBeCloseTo(at8, 10);
+      expect(fourK8.warnings, `${googleFlowPlan} 8s`).toEqual([]);
+
+      const fourK15 = estimateEndpoint({
+        ...base,
+        payload: { resolution: "4K" },
+        costHints: { googleFlowPlan, inputDurationSeconds: 15 },
+      });
+      expect(fourK15.status, `${googleFlowPlan} 15s`).toBe("priced");
+      expect(fourK15.usd, `${googleFlowPlan} 15s`).toBeCloseTo(at15, 10);
+      expect(fourK15.warnings, `${googleFlowPlan} 15s`).toEqual([]);
+
+      const fourKNoHint = estimateEndpoint({
+        ...base,
+        payload: { resolution: "4K" },
+        costHints: { googleFlowPlan },
+      });
+      expect(fourKNoHint.status, `${googleFlowPlan} no hint`).toBe("priced");
+      expect(fourKNoHint.usd, `${googleFlowPlan} no hint`).toBeCloseTo(
+        at15,
+        10
+      );
+      expect(fourKNoHint.warnings, `${googleFlowPlan} no hint`).toHaveLength(1);
+      expect(fourKNoHint.warnings[0], `${googleFlowPlan} no hint`).toContain(
+        "costHints.inputDurationSeconds"
+      );
+    }
+    // 4K on Pro and Plus, and unrecognized plans, remain unavailable.
+    expect(
+      estimateEndpoint({ ...base, payload: { resolution: "4K" } }).status
+    ).toBe("unavailable");
     expect(
       estimateEndpoint({
         ...base,
         payload: { resolution: "4K" },
-        costHints: { googleFlowPlan: "ultra" },
-      }).usd
-    ).toBeGreaterThan(0);
+        costHints: { googleFlowPlan: "plus", inputDurationSeconds: 8 },
+      }).status
+    ).toBe("unavailable");
     expect(
-      estimateEndpoint({ ...base, payload: { resolution: "4K" } }).status
+      estimateEndpoint({
+        ...base,
+        costHints: { googleFlowPlan: "enterprise", inputDurationSeconds: 8 },
+      }).status
     ).toBe("unavailable");
     for (const operation of ["gif", "concatenate"])
       expect(

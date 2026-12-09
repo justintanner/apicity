@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Price Google Flow video upscaling (`v1.videos.upscale`) past 10 seconds from `costHints.inputDurationSeconds`: 720p and 1080p are free for a video of up to 10 s then 1 credit per second above 10, and 4K on Ultra plans is 50 credits up to 10 s then 5 credits per second above 10 (up to 15 s; above 15 s fails closed; without a valid hint quotes the 15 s upper bound and warns; re-read 2026-12-09) (ac-igkhq3).
+
 - Price a Google Flow extension (`v1.videos.extend`) as Omni 1.2 Flash added seconds: 3 credits a second at 720p and 1 at 360p, for 3 to 10 seconds (default 8). Without `resolution`, pass the source's as `costHints.inputResolution`; with neither the estimate quotes 720p, the upper bound, and warns. `veo-3.1-fast`, `veo-3.1-quality`, `veo-3.1-lite`, `veo-3.1-lite-low-priority`, and `omni-flash` — all of which the provider already refuses with HTTP 400 at zero cost since Google removed Veo extend on 2026-11-18 — estimate as unavailable (ac-fvgduo).
 
 - Value a Google AI Plus credit at $0.025, down from $0.04, after Google cut the plan from $7.99 to $4.99 a month for the same 200 Flow credits (re-read 2026-12-08). Veo 3.1 Fast on Plus is $0.50 (was $0.80) (ac-fvgduo).

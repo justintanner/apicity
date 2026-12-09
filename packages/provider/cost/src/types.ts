@@ -166,7 +166,11 @@ export interface CostHints {
   // Fal `xai/grok-imagine-video/extend-video` reads it as the length of its
   // required source `video_url`, billed beside the output, with
   // `inputResolution`. Alibaba `wan2.7-videoedit` reads it as the length of its
-  // source video, billed beside the output that keeps that length.
+  // source video, billed beside the output that keeps that length. Google Flow
+  // `v1.videos.upscale` reads it as the source video length (up to 15 s): 720p
+  // and 1080p are free up to 10 s then 1 credit/s, 4K is 50 credits on Ultra
+  // plans then 5 credits/s, above 15 s fails closed, and without a valid hint
+  // the estimate quotes the 15 s upper bound and warns.
   // Cost-only, like the rest of CostHints: never merged into payload, never
   // canonicalHash'd, never signed.
   inputDurationSeconds?: number;

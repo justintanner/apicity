@@ -455,6 +455,70 @@ const extendWarn = (
   return warnings;
 };
 
+// POST /videos/upscale. 720p and 1080p (default) are free for videos up to 10 s
+// on paid plans, then 1 credit per second above 10 (max 15 s = 5 credits). 4K
+// (Ultra $99 / Ultra $199 only) is 50 credits up to 10 s, then 5 credits per
+// second above 10 (max 15 s = 75 credits). Google refuses videos longer than
+// 15 s with HTTP 400 before solving a captcha. Because the request carries no
+// duration, source length is read from costHints.inputDurationSeconds; without
+// a valid hint, the estimate quotes the 15 s upper bound and warns. Re-read
+// 2026-12-09 from the endpoint page (updated 2026-12-06).
+const UPSCALE_FREE_SECONDS = 10;
+const UPSCALE_MAX_SECONDS = 15;
+
+const upscaleInputDuration = (hints?: CostHints): number | undefined => {
+  const d = hints?.inputDurationSeconds;
+  return typeof d === "number" && Number.isFinite(d) && d > 0 ? d : undefined;
+};
+
+const upscaleUnits = (
+  _p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined => {
+  const d = upscaleInputDuration(hints);
+  return d !== undefined && d > UPSCALE_MAX_SECONDS ? undefined : 1;
+};
+
+const upscaleExtra = (
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined => {
+  const planName = hints?.googleFlowPlan ?? "pro";
+  if (!isKnownPlan(planName)) return undefined;
+  const d = upscaleInputDuration(hints);
+  if (d !== undefined && d > UPSCALE_MAX_SECONDS) return undefined;
+  const extraSeconds =
+    d === undefined
+      ? UPSCALE_MAX_SECONDS - UPSCALE_FREE_SECONDS
+      : d > UPSCALE_FREE_SECONDS
+        ? Math.ceil(d - UPSCALE_FREE_SECONDS)
+        : 0;
+  if (extraSeconds === 0) return 0;
+  const resolution = asString(p.resolution) ?? "1080p";
+  const creditsPerSecond = resolution === "4K" ? 5 : 1;
+  return extraSeconds * creditsPerSecond * PLANS[planName].creditUsd;
+};
+
+const upscaleWarn = (
+  p: Record<string, unknown>,
+  hints?: CostHints
+): string[] => {
+  const d = upscaleInputDuration(hints);
+  if (d !== undefined && d > UPSCALE_MAX_SECONDS) {
+    return [
+      `googleflow 'videos/upscale': Google upscales videos of up to ${UPSCALE_MAX_SECONDS} seconds (costHints.inputDurationSeconds was ${d})`,
+    ];
+  }
+  const warnings: string[] = [];
+  if (d === undefined) {
+    warnings.push(
+      "googleflow 'videos/upscale': credits past 10 s depend on source length (up to 15 s); without costHints.inputDurationSeconds this estimate quotes the 15 s upper bound"
+    );
+  }
+  warnings.push(...planWarn(p, hints));
+  return warnings;
+};
+
 export const googleflow: Record<string, ModelPricing> = {
   "videos/extend": {
     kind: "perUnit",
@@ -481,7 +545,7 @@ export const googleflow: Record<string, ModelPricing> = {
   "videos/upscale": {
     kind: "perUnit",
     unit: "generations",
-    units: () => 1,
+    units: upscaleUnits,
     select: [
       { name: "resolution", pick: (p) => asString(p.resolution) ?? "1080p" },
       { name: "plan", pick: (_p, hints) => hints?.googleFlowPlan ?? "pro" },
@@ -492,10 +556,11 @@ export const googleflow: Record<string, ModelPricing> = {
       "4K|ultra": 50 * PLANS.ultra.creditUsd,
       "4K|ultra-99": 50 * PLANS["ultra-99"].creditUsd,
     },
-    warn: planWarn,
+    extra: upscaleExtra,
+    warn: upscaleWarn,
     source: {
       url: "https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos-upscale",
-      asOf: "2026-11-04",
+      asOf: "2026-12-09",
     },
   },
   "veo-3.1-quality": flatVideo({ nonUltra: 100, ultra: 100 }),

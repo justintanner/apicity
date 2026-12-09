@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { setupPollyForFileUploads, teardownPolly } from "../harness";
 import type { PollyContext } from "../harness";
 import { createElevenLabs, ElevenLabsError } from "@apicity/elevenlabs";
+import { scaleTimeout } from "../time-scale";
 
 // The ElevenProductions (Orders) API is gated behind a workspace entitlement.
 // This workspace does not have it enabled, so every endpoint returns
@@ -44,7 +45,7 @@ describe("elevenlabs v1.productions.orders", () => {
 
   it(
     "routes every productions order endpoint",
-    { timeout: 60000 },
+    { timeout: scaleTimeout(60000) },
     async () => {
       const provider = makeProvider();
 

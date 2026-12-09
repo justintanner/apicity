@@ -9,6 +9,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 // Reference-video bake-off: Wan 2.7 half of the pair.
 // Companion to kie-grok-imagine-reference-bakeoff.test.ts. Both tests use the
@@ -53,7 +54,7 @@ describe("kie wan/2-7-r2v reference bake-off", () => {
 
   it(
     "should upload cat/man/beach references, run wan/2-7-r2v with positional references, and poll to completion",
-    { timeout: 1200_000 },
+    { timeout: scaleTimeout(1200_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/wan-27-r2v-reference-bakeoff");
 

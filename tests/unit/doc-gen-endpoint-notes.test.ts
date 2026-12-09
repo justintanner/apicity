@@ -24,6 +24,7 @@ import {
   ENDPOINT_NOTES,
 } from "../../scripts/doc-gen.mjs";
 import { repoRoot } from "../../scripts/lib/provider-scope.mjs";
+import { scaleTimeout } from "../time-scale";
 
 // A sixth native gemini leaf that the kie factory does not mount: the shape
 // of the ac-tf4365 rename.
@@ -62,7 +63,7 @@ function runDocGenWithPlantedKey(key: string, argv: string[]) {
   return spawnSync(
     process.execPath,
     ["--input-type=module", "--eval", script],
-    { cwd: repoRoot, encoding: "utf8", timeout: 110_000 }
+    { cwd: repoRoot, encoding: "utf8", timeout: scaleTimeout(110_000) }
   );
 }
 
@@ -71,7 +72,7 @@ describe("doc-gen ENDPOINT_NOTES keys", () => {
 
   beforeAll(async () => {
     endpointsByProvider = await collectEndpointsByProvider();
-  }, 120_000);
+  }, scaleTimeout(120_000));
 
   it("matches a rendered block for every key in the current map", () => {
     expect(ENDPOINT_NOTES.size).toBeGreaterThan(0);
@@ -143,26 +144,34 @@ describe("doc-gen exit status with an unmatched ENDPOINT_NOTES key", () => {
   // polymarket key that a check scoped to the rendered README would.
   const ONE_UNMATCHED = "1 ENDPOINT_NOTES key matches no generated endpoint";
 
-  it("exits 1 in check mode, naming the key, before checking any README", () => {
-    const result = runDocGenWithPlantedKey(UNMOUNTED_LEAF_KEY, [
-      "fal",
-      "--check",
-    ]);
+  it(
+    "exits 1 in check mode, naming the key, before checking any README",
+    () => {
+      const result = runDocGenWithPlantedKey(UNMOUNTED_LEAF_KEY, [
+        "fal",
+        "--check",
+      ]);
 
-    expect(result.error).toBeUndefined();
-    expect(result.status, result.stderr).toBe(1);
-    expect(result.stderr).toContain(ONE_UNMATCHED);
-    expect(result.stderr).toContain(unmatchedLine("kie", UNMOUNTED_LEAF_KEY));
-    expect(result.stdout).not.toContain("up to date");
-  }, 120_000);
+      expect(result.error).toBeUndefined();
+      expect(result.status, result.stderr).toBe(1);
+      expect(result.stderr).toContain(ONE_UNMATCHED);
+      expect(result.stderr).toContain(unmatchedLine("kie", UNMOUNTED_LEAF_KEY));
+      expect(result.stdout).not.toContain("up to date");
+    },
+    scaleTimeout(120_000)
+  );
 
-  it("exits 1 in write mode, naming the key, before writing any README", () => {
-    const result = runDocGenWithPlantedKey(UNMOUNTED_LEAF_KEY, ["kie"]);
+  it(
+    "exits 1 in write mode, naming the key, before writing any README",
+    () => {
+      const result = runDocGenWithPlantedKey(UNMOUNTED_LEAF_KEY, ["kie"]);
 
-    expect(result.error).toBeUndefined();
-    expect(result.status, result.stderr).toBe(1);
-    expect(result.stderr).toContain(ONE_UNMATCHED);
-    expect(result.stderr).toContain(unmatchedLine("kie", UNMOUNTED_LEAF_KEY));
-    expect(result.stdout).not.toContain("Generated");
-  }, 120_000);
+      expect(result.error).toBeUndefined();
+      expect(result.status, result.stderr).toBe(1);
+      expect(result.stderr).toContain(ONE_UNMATCHED);
+      expect(result.stderr).toContain(unmatchedLine("kie", UNMOUNTED_LEAF_KEY));
+      expect(result.stdout).not.toContain("Generated");
+    },
+    scaleTimeout(120_000)
+  );
 });

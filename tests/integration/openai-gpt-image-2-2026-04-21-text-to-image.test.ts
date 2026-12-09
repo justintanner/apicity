@@ -5,6 +5,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createOpenAi } from "@apicity/openai";
+import { scaleTimeout } from "../time-scale";
 
 describe("openai gpt-image-2-2026-04-21 text-to-image integration", () => {
   let ctx: PollyContext;
@@ -19,7 +20,7 @@ describe("openai gpt-image-2-2026-04-21 text-to-image integration", () => {
 
   it(
     "should generate an image from the cat2 reference prompt",
-    { timeout: 120_000 },
+    { timeout: scaleTimeout(120_000) },
     async () => {
       const provider = createOpenAi({
         apiKey: process.env.OPENAI_API_KEY ?? "sk-test-key",

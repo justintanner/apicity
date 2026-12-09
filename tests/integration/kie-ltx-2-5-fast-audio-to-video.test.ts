@@ -12,6 +12,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { Ltx25FastAudioToVideoRequestSchema } from "@apicity/kie/zod";
+import { scaleTimeout } from "../time-scale";
 
 // ac-ium3f4: one paid generation under the operator's pre-approval of
 // 2026-11-19 (survey ac-vmq3cy). The minimal request: the uploaded 6.008 s
@@ -28,7 +29,7 @@ describe("kie ltx/2-5-fast-audio-to-video integration", () => {
 
   it(
     "makes a 2 s 720p video from the uploaded audio and polls to a successful video",
-    { timeout: 1_900_000 },
+    { timeout: scaleTimeout(1_900_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/ltx-2-5-fast-audio-to-video");
 

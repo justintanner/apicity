@@ -9,6 +9,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { Ltx25FastTextToVideoRequestSchema } from "@apicity/kie/zod";
+import { scaleTimeout } from "../time-scale";
 
 // ac-ujmlmh: one paid generation under the operator's pre-approval of
 // 2026-11-19 (survey ac-vmq3cy). The minimal request: 720p and 6 s set
@@ -24,7 +25,7 @@ describe("kie ltx/2-5-fast-text-to-video integration", () => {
 
   it(
     "creates a 6 s 720p text-to-video task and polls to a successful video",
-    { timeout: 1_900_000 },
+    { timeout: scaleTimeout(1_900_000) },
     async () => {
       ctx = setupPolly("kie/ltx-2-5-fast-text-to-video");
 

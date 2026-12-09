@@ -12,6 +12,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { GrokImagineImage2SegmentMapRequestSchema } from "@apicity/kie/zod";
+import { scaleTimeout } from "../time-scale";
 
 // ac-mtdgxe: segment-map takes a direct image_url as well as a task_id
 // (https://docs.kie.ai/market/grok-imagine-image-2-0/segment-map, read
@@ -35,7 +36,7 @@ describe("kie grok-imagine-image-2-0/segment-map image_url integration", () => {
 
   it(
     "segments an uploaded image by URL and polls to named mask layers",
-    { timeout: 1_200_000 },
+    { timeout: scaleTimeout(1_200_000) },
     async () => {
       ctx = setupPollyForFileUploads(
         "kie/grok-imagine-image-2-segment-map-image-url"

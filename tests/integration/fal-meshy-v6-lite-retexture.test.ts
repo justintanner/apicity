@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createFal } from "@apicity/fal";
+import { scaleTimeout } from "../time-scale";
 
 // The GLB our own meshy v7.1 text-to-3d recording generated (see
 // tests/recordings/fal_2801268556/meshy-v7-1-text-to-3d_3859015023).
@@ -18,20 +19,24 @@ describe("fal meshy v6-lite retexture integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should retexture our own GLB from a text style", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 900000,
-    });
+  it(
+    "should retexture our own GLB from a text style",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 900000,
+      });
 
-    const result = await provider.run.meshy.v6Lite.retexture({
-      model_url: OWNED_MODEL_GLB,
-      text_style_prompt: "watercolor painting",
-    });
+      const result = await provider.run.meshy.v6Lite.retexture({
+        model_url: OWNED_MODEL_GLB,
+        text_style_prompt: "watercolor painting",
+      });
 
-    expect(result).toBeDefined();
-    expect(typeof result.model_glb.url).toBe("string");
-    expect(result.model_glb.url.startsWith("http")).toBe(true);
-    expect(result.model_urls).toBeDefined();
-  }, 900000);
+      expect(result).toBeDefined();
+      expect(typeof result.model_glb.url).toBe("string");
+      expect(result.model_glb.url.startsWith("http")).toBe(true);
+      expect(result.model_urls).toBeDefined();
+    },
+    scaleTimeout(900000)
+  );
 });

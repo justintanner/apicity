@@ -12,6 +12,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { Kling40LongImageRequestSchema } from "@apicity/kie/zod";
+import { scaleTimeout } from "../time-scale";
 
 // ac-zakqnf: one paid generation under the operator's KIE pre-approval of
 // 2026-11-19. The cheapest page: ecommerce, Short, 1K, from one product
@@ -26,7 +27,7 @@ describe("kie kling-4-0/long-image integration", () => {
 
   it(
     "builds a short 1K ecommerce page from an uploaded image and polls to success",
-    { timeout: 1_900_000 },
+    { timeout: scaleTimeout(1_900_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/kling-4-0-long-image");
 

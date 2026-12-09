@@ -14,6 +14,7 @@ import {
   KieImageUpscaleRequestSchema,
   type MediaGenerationRequest,
 } from "@apicity/kie";
+import { scaleTimeout } from "../time-scale";
 
 describe("kie kie/image-upscale integration", () => {
   let ctx: PollyContext;
@@ -24,7 +25,7 @@ describe("kie kie/image-upscale integration", () => {
 
   it(
     "should upscale the uploaded cat 2x and poll to completion",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/kie-image-upscale");
 

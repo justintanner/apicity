@@ -10,6 +10,7 @@ import {
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { Seedance2MiniTaskResultJsonSchema } from "@apicity/kie/zod";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 describe("kie bytedance/seedance-2-mini i2v integration", () => {
   let ctx: PollyContext;
@@ -20,7 +21,7 @@ describe("kie bytedance/seedance-2-mini i2v integration", () => {
 
   it(
     "should upload an image reference, create a seedance-2-mini i2v task, and poll to completion",
-    { timeout: 1200_000 },
+    { timeout: scaleTimeout(1200_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/bytedance-seedance-2-mini-i2v");
 

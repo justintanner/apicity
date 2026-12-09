@@ -9,6 +9,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 // Reference-video bake-off: Seedance 2 (the non-fast tier) as a separate
 // column from Seedance 2 Fast. Same fixtures, same scene, same prompt — only
@@ -52,7 +53,7 @@ describe("kie bytedance/seedance-2 reference bake-off", () => {
 
   it(
     "should upload cat/man/beach references, run bytedance/seedance-2 with natural-language prompt, and poll to completion",
-    { timeout: 1500_000 },
+    { timeout: scaleTimeout(1500_000) },
     async () => {
       ctx = setupPollyForFileUploads(
         "kie/bytedance-seedance-2-reference-bakeoff"

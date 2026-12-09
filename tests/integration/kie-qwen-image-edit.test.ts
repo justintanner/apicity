@@ -10,6 +10,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
+import { scaleTimeout } from "../time-scale";
 
 // Qwen Image edit (`qwen/image-edit`, KIE market) fed with OUR OWN fixture:
 // cat1.jpg (686x667) is uploaded through fileStreamUpload and edited once per
@@ -111,7 +112,7 @@ describe("kie qwen/image-edit integration", () => {
 
   it(
     "edits our cat fixture at square_hd and polls to a completed image",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/qwen-image-edit-square-hd");
       await editCatAt("square_hd");
@@ -120,7 +121,7 @@ describe("kie qwen/image-edit integration", () => {
 
   it(
     "edits our cat fixture at landscape_4_3 and polls to a completed image",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/qwen-image-edit-landscape-4-3");
       await editCatAt("landscape_4_3");
@@ -129,7 +130,7 @@ describe("kie qwen/image-edit integration", () => {
 
   it(
     "edits our cat fixture at square and polls to a completed image",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/qwen-image-edit-square");
       await editCatAt("square");
@@ -138,7 +139,7 @@ describe("kie qwen/image-edit integration", () => {
 
   it(
     "edits our cat fixture at portrait_4_3 and polls to a completed image",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/qwen-image-edit-portrait-4-3");
       await editCatAt("portrait_4_3");
@@ -147,7 +148,7 @@ describe("kie qwen/image-edit integration", () => {
 
   it(
     "edits our cat fixture at portrait_16_9 and polls to a completed image",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/qwen-image-edit-portrait-16-9");
       await editCatAt("portrait_16_9");
@@ -156,7 +157,7 @@ describe("kie qwen/image-edit integration", () => {
 
   it(
     "edits our cat fixture at landscape_16_9 and polls to a completed image",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/qwen-image-edit-landscape-16-9");
       await editCatAt("landscape_16_9");

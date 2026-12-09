@@ -8,6 +8,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
+import { scaleTimeout } from "../time-scale";
 
 // `grok-imagine-image-2-0/segment-edit` is documented on the page whose slug
 // says image-edit — https://docs.kie.ai/market/grok-imagine-image-2-0/image-edit
@@ -95,7 +96,7 @@ describe("kie Grok Imagine Image 2.0 segment-edit", () => {
 
   it(
     "edits a segmented cat seed through grok-imagine-image-2-0/segment-edit",
-    { timeout: 1_200_000 },
+    { timeout: scaleTimeout(1_200_000) },
     async () => {
       ctx = setupPolly("kie/grok-imagine-image-2-segment-edit");
 

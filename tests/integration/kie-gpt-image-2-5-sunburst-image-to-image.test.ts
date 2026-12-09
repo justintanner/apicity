@@ -12,6 +12,7 @@ import {
   GptImage25SunburstImageToImageRequestSchema,
   type MediaGenerationRequest,
 } from "@apicity/kie";
+import { scaleTimeout } from "../time-scale";
 
 describe("kie gpt-image-2-5-sunburst-image-to-image integration", () => {
   let ctx: PollyContext;
@@ -22,7 +23,7 @@ describe("kie gpt-image-2-5-sunburst-image-to-image integration", () => {
 
   it(
     "should create an image-to-image task and poll to completion",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPolly("kie/gpt-image-2-5-sunburst-image-to-image");
 

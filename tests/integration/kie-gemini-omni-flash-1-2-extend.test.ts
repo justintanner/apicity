@@ -9,6 +9,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { GoogleGeminiOmniFlash12ExtendRequestSchema } from "@apicity/kie/zod";
+import { scaleTimeout } from "../time-scale";
 
 // ac-20k2yx: one paid recording under the operator's KIE pre-approval of
 // 2026-11-19. An extend needs a completed 360p or 720p source task, so the
@@ -59,7 +60,7 @@ describe("kie google/gemini-omni-flash-1-2-extend integration", () => {
 
   it(
     "extends a fresh 3 s 360p source by 3 s and polls to a successful video",
-    { timeout: 1_900_000 },
+    { timeout: scaleTimeout(1_900_000) },
     async () => {
       ctx = setupPolly("kie/gemini-omni-flash-1-2-extend");
 

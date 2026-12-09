@@ -9,6 +9,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 describe("kie happyhorse/image-to-video integration", () => {
   let ctx: PollyContext;
@@ -19,7 +20,7 @@ describe("kie happyhorse/image-to-video integration", () => {
 
   it(
     "should upload an image, create a happyhorse image-to-video task and poll to completion",
-    { timeout: 1200_000 },
+    { timeout: scaleTimeout(1200_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/happyhorse-image-to-video");
 

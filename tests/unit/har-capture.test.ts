@@ -24,6 +24,7 @@ import { createDropbox } from "@apicity/dropbox";
 import { createKie, KieError } from "@apicity/kie";
 import { createXOAuth } from "@apicity/x";
 import { runHarCommand } from "../../packages/cli/src/har";
+import { scaleTimeout } from "../time-scale";
 
 const dirs: string[] = [];
 const captures: HarCapture[] = [];
@@ -910,49 +911,55 @@ describe("a body that fails mid-read", () => {
     expect(hars[0]!.log._apicity?.error?.name).toBe("TimeoutError");
   });
 
-  it("passes the caller's abort to a body once its Request copies could be collected", async () => {
-    const server = createServer((_, res) => {
-      res.writeHead(200, { "content-type": "application/json" });
-      res.write('{"partial":'); // and never finishes
-    });
-    await new Promise<void>((resolve) =>
-      server.listen(0, "127.0.0.1", resolve)
-    );
-    v8.setFlagsFromString("--expose-gc");
-    const gc = runInNewContext("gc") as () => void;
-    v8.setFlagsFromString("--no-expose-gc");
-    try {
-      const { port } = server.address() as AddressInfo;
-      const url = `http://127.0.0.1:${port}/`;
-      for (const input of [url, new Request(url)]) {
-        const controller = new AbortController();
-        const { capture } = await setup();
-        const response = await capture.call(meta, () =>
-          input instanceof Request
-            ? capture.fetch(new Request(input, { signal: controller.signal }))
-            : capture.fetch(input, { signal: controller.signal })
-        );
-        for (let i = 0; i < 4; i += 1) {
-          gc();
-          await new Promise((resolve) => setImmediate(resolve));
+  it(
+    "passes the caller's abort to a body once its Request copies could be collected",
+    async () => {
+      const server = createServer((_, res) => {
+        res.writeHead(200, { "content-type": "application/json" });
+        res.write('{"partial":'); // and never finishes
+      });
+      await new Promise<void>((resolve) =>
+        server.listen(0, "127.0.0.1", resolve)
+      );
+      v8.setFlagsFromString("--expose-gc");
+      const gc = runInNewContext("gc") as () => void;
+      v8.setFlagsFromString("--no-expose-gc");
+      try {
+        const { port } = server.address() as AddressInfo;
+        const url = `http://127.0.0.1:${port}/`;
+        for (const input of [url, new Request(url)]) {
+          const controller = new AbortController();
+          const { capture } = await setup();
+          const response = await capture.call(meta, () =>
+            input instanceof Request
+              ? capture.fetch(new Request(input, { signal: controller.signal }))
+              : capture.fetch(input, { signal: controller.signal })
+          );
+          for (let i = 0; i < 4; i += 1) {
+            gc();
+            await new Promise((resolve) => setImmediate(resolve));
+          }
+          const reading = response.text().then(
+            () => "finished",
+            (error: Error) => error.name
+          );
+          controller.abort();
+          const outcome = await Promise.race([
+            reading,
+            new Promise((resolve) =>
+              setTimeout(() => resolve("pending"), 3000)
+            ),
+          ]);
+          expect(outcome).toBe("AbortError");
+          await capture.flush();
         }
-        const reading = response.text().then(
-          () => "finished",
-          (error: Error) => error.name
-        );
-        controller.abort();
-        const outcome = await Promise.race([
-          reading,
-          new Promise((resolve) => setTimeout(() => resolve("pending"), 3000)),
-        ]);
-        expect(outcome).toBe("AbortError");
-        await capture.flush();
+      } finally {
+        server.closeAllConnections();
+        await new Promise((resolve) => server.close(resolve));
       }
-    } finally {
-      server.closeAllConnections();
-      await new Promise((resolve) => server.close(resolve));
-    }
-  }, 30_000);
+    },
+    scaleTimeout(30_000)
+  );
 
   // Its copy is read once the fetch has settled, and a stream drops what nobody has
   // read when it errors, so this one may keep nothing. It is still flagged and saved.
@@ -1070,54 +1077,58 @@ describe("a body that fails mid-read", () => {
     }
   });
 
-  it("leaves captures the CLI reads, whichever body died", async () => {
-    let call = 0;
-    const bodies: Array<[string, string]> = [
-      [
-        "text/event-stream",
-        'data: {"type":"response.output_text.delta"}\n\nda',
-      ],
-      ["application/json", '{"model":"gpt-5","usage":{"input_tokens":1'],
-      ["text/plain", "words"],
-      ["image/png", "bytes"],
-      ["multipart/form-data; boundary=X", "--X\r\ncut"],
-      ["text/event-stream", ""],
-    ];
-    vi.stubGlobal("fetch", async () => {
-      const [contentType, arrived] = bodies[call++]!;
-      return new Response(dyingBody(arrived ? [arrived] : []), {
-        headers: { "content-type": contentType },
+  it(
+    "leaves captures the CLI reads, whichever body died",
+    async () => {
+      let call = 0;
+      const bodies: Array<[string, string]> = [
+        [
+          "text/event-stream",
+          'data: {"type":"response.output_text.delta"}\n\nda',
+        ],
+        ["application/json", '{"model":"gpt-5","usage":{"input_tokens":1'],
+        ["text/plain", "words"],
+        ["image/png", "bytes"],
+        ["multipart/form-data; boundary=X", "--X\r\ncut"],
+        ["text/event-stream", ""],
+      ];
+      vi.stubGlobal("fetch", async () => {
+        const [contentType, arrived] = bodies[call++]!;
+        return new Response(dyingBody(arrived ? [arrived] : []), {
+          headers: { "content-type": contentType },
+        });
       });
-    });
-    const { dir, capture } = await setup();
-    for (let i = 0; i < bodies.length; i += 1) {
-      await capture.call(
-        { provider: "openai", endpoint: "v1.responses", input: {} },
-        async () => {
-          const response = await capture.fetch(
-            "https://api.openai.com/v1/responses",
-            { method: "POST", body: "{}" }
-          );
-          await response.text().catch(() => undefined);
-        }
-      );
-    }
-    await capture.flush();
-    const { lines } = await read(dir);
-    expect(lines).toHaveLength(bodies.length);
-    const out: string[] = [];
-    const writer = {
-      out: (line: string) => out.push(line),
-      err: (line: string) => out.push(line),
-    };
-    for (const line of lines) {
-      const file = join(dir, line.file);
-      expect(await runHarCommand(["scrub", "--check", file], writer)).toBe(0);
-    }
-    expect(await runHarCommand(["report", dir, "--json"], writer)).toBe(0);
-    expect(JSON.parse(out.at(-1)!).data.inputs.files).toBe(bodies.length);
-    expect(await runHarCommand(["cost", dir, "--json"], writer)).toBe(0);
-  }, 120_000);
+      const { dir, capture } = await setup();
+      for (let i = 0; i < bodies.length; i += 1) {
+        await capture.call(
+          { provider: "openai", endpoint: "v1.responses", input: {} },
+          async () => {
+            const response = await capture.fetch(
+              "https://api.openai.com/v1/responses",
+              { method: "POST", body: "{}" }
+            );
+            await response.text().catch(() => undefined);
+          }
+        );
+      }
+      await capture.flush();
+      const { lines } = await read(dir);
+      expect(lines).toHaveLength(bodies.length);
+      const out: string[] = [];
+      const writer = {
+        out: (line: string) => out.push(line),
+        err: (line: string) => out.push(line),
+      };
+      for (const line of lines) {
+        const file = join(dir, line.file);
+        expect(await runHarCommand(["scrub", "--check", file], writer)).toBe(0);
+      }
+      expect(await runHarCommand(["report", dir, "--json"], writer)).toBe(0);
+      expect(JSON.parse(out.at(-1)!).data.inputs.files).toBe(bodies.length);
+      expect(await runHarCommand(["cost", dir, "--json"], writer)).toBe(0);
+    },
+    scaleTimeout(120_000)
+  );
 
   it("still disables the capture for a failure of its own", async () => {
     vi.stubGlobal("fetch", async () => json({ ok: true }));
@@ -1435,11 +1446,15 @@ describe("media in a call's input", () => {
   });
 
   // Past about 8 million of them a regex overflows its stack, not merely slows down.
-  it("does not fail on a run of semicolons after data:", async () => {
-    const value = `data:${"1;".repeat(8_000_000)}`;
-    const { stored } = await captured({ value });
-    expect(stored).toEqual({ value });
-  }, 30_000);
+  it(
+    "does not fail on a run of semicolons after data:",
+    async () => {
+      const value = `data:${"1;".repeat(8_000_000)}`;
+      const { stored } = await captured({ value });
+      expect(stored).toEqual({ value });
+    },
+    scaleTimeout(30_000)
+  );
 
   it("writes nothing for a call failures mode discards", async () => {
     vi.stubGlobal("fetch", async () => json({ ok: true }));

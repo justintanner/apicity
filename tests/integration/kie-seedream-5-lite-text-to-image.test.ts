@@ -7,6 +7,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 describe("kie seedream/5-lite-text-to-image integration", () => {
   let ctx: PollyContext;
@@ -17,7 +18,7 @@ describe("kie seedream/5-lite-text-to-image integration", () => {
 
   it(
     "should create a text-to-image task and poll to completion",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPolly("kie/seedream-5-lite-text-to-image");
 

@@ -12,6 +12,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { GrokImagineImage2ImageEditRequestSchema } from "@apicity/kie/zod";
+import { scaleTimeout } from "../time-scale";
 
 // ac-sb6m5h: KIE re-pointed grok-imagine-image-2-0/image-edit to image_urls
 // (https://docs.kie.ai/market/grok-imagine-image-2-0/image-to-image, read
@@ -28,7 +29,7 @@ describe("kie grok-imagine-image-2-0/image-edit integration", () => {
 
   it(
     "edits an uploaded image and polls to a successful result",
-    { timeout: 1_200_000 },
+    { timeout: scaleTimeout(1_200_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/grok-imagine-image-2-image-edit");
 

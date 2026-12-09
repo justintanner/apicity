@@ -6,6 +6,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createGoogle } from "@apicity/google";
+import { scaleTimeout } from "../time-scale";
 
 const RECORDING_NAME = "google/generate-content";
 
@@ -31,34 +32,38 @@ describe("google generateContent", () => {
     await teardownPolly(ctx);
   });
 
-  it("should generate text content", async () => {
-    ctx = setupPolly(RECORDING_NAME);
-    const google = createGoogle({
-      apiKey: apiKeyForMode(ctx),
-      timeout: 90000,
-    });
+  it(
+    "should generate text content",
+    async () => {
+      ctx = setupPolly(RECORDING_NAME);
+      const google = createGoogle({
+        apiKey: apiKeyForMode(ctx),
+        timeout: 90000,
+      });
 
-    const result = await google.v1.publishers.google.models.generateContent(
-      "gemini-2.5-flash",
-      {
-        contents: [
-          {
-            role: "user",
-            parts: [{ text: "Say hello in one short sentence." }],
+      const result = await google.v1.publishers.google.models.generateContent(
+        "gemini-2.5-flash",
+        {
+          contents: [
+            {
+              role: "user",
+              parts: [{ text: "Say hello in one short sentence." }],
+            },
+          ],
+          generationConfig: {
+            temperature: 0,
+            thinkingConfig: { thinkingBudget: 0 },
+            maxOutputTokens: 32,
           },
-        ],
-        generationConfig: {
-          temperature: 0,
-          thinkingConfig: { thinkingBudget: 0 },
-          maxOutputTokens: 32,
-        },
-      }
-    );
+        }
+      );
 
-    const text = result.candidates?.[0]?.content?.parts?.find(
-      (part) => typeof part.text === "string"
-    )?.text;
-    expect(text).toBeTruthy();
-    expect(result.usageMetadata?.totalTokenCount).toBeGreaterThan(0);
-  }, 90000);
+      const text = result.candidates?.[0]?.content?.parts?.find(
+        (part) => typeof part.text === "string"
+      )?.text;
+      expect(text).toBeTruthy();
+      expect(result.usageMetadata?.totalTokenCount).toBeGreaterThan(0);
+    },
+    scaleTimeout(90000)
+  );
 });

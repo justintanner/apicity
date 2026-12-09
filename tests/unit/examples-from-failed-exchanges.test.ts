@@ -15,6 +15,7 @@ import {
   exchangeSucceeded,
   responseObject,
 } from "../../scripts/lib/exchange-succeeded.mjs";
+import { scaleTimeout } from "../time-scale";
 
 interface Example {
   source: string;
@@ -101,50 +102,54 @@ function recordedCarriers(sources: Set<string>): Map<string, Carrier[]> {
 describe("example provenance", () => {
   // A whole-corpus scan: under a parallel full-suite replay it ran past the
   // default 30 s, so it carries its own timeout (ac-i7tk8h).
-  it("derives each recorded example from its own successful exchange", () => {
-    const sources = new Set(
-      examples.flatMap(({ entries }) =>
-        Object.values(entries)
-          .map(({ source }) => source)
-          .filter((source) => !source.startsWith("static:"))
-      )
-    );
-    const index = recordedCarriers(sources);
-    const problems: string[] = [];
-    for (const { provider, entries } of examples) {
-      for (const [key, example] of Object.entries(entries)) {
-        if (example.source.startsWith("static:")) continue;
-        const matches = (index.get(example.source) ?? []).filter(
-          (carrier) =>
-            carrier.provider === provider &&
-            carrier.key === key &&
-            isDeepStrictEqual(carrier.payload, example.payload)
-        );
-        if (matches.some(({ entry }) => exchangeSucceeded(provider, entry)))
-          continue;
-        const statuses = matches
-          .map(({ entry }) => {
-            const body = responseObject(entry);
-            return (
-              "HTTP " +
-              entry.response.status +
-              (body?.code === undefined ? "" : ", code " + body.code)
-            );
-          })
-          .join("; ");
-        problems.push(
-          provider +
-            " " +
-            key +
-            " <- " +
-            example.source +
-            ": " +
-            (statuses || "no matching payload carrier")
-        );
+  it(
+    "derives each recorded example from its own successful exchange",
+    () => {
+      const sources = new Set(
+        examples.flatMap(({ entries }) =>
+          Object.values(entries)
+            .map(({ source }) => source)
+            .filter((source) => !source.startsWith("static:"))
+        )
+      );
+      const index = recordedCarriers(sources);
+      const problems: string[] = [];
+      for (const { provider, entries } of examples) {
+        for (const [key, example] of Object.entries(entries)) {
+          if (example.source.startsWith("static:")) continue;
+          const matches = (index.get(example.source) ?? []).filter(
+            (carrier) =>
+              carrier.provider === provider &&
+              carrier.key === key &&
+              isDeepStrictEqual(carrier.payload, example.payload)
+          );
+          if (matches.some(({ entry }) => exchangeSucceeded(provider, entry)))
+            continue;
+          const statuses = matches
+            .map(({ entry }) => {
+              const body = responseObject(entry);
+              return (
+                "HTTP " +
+                entry.response.status +
+                (body?.code === undefined ? "" : ", code " + body.code)
+              );
+            })
+            .join("; ");
+          problems.push(
+            provider +
+              " " +
+              key +
+              " <- " +
+              example.source +
+              ": " +
+              (statuses || "no matching payload carrier")
+          );
+        }
       }
-    }
-    expect(problems, problems.join("\n")).toEqual([]);
-  }, 120_000);
+      expect(problems, problems.join("\n")).toEqual([]);
+    },
+    scaleTimeout(120_000)
+  );
 
   it("attaches every static example and validates its endpoint schema", () => {
     // Explicit map: adding a static provider without a factory must fail.

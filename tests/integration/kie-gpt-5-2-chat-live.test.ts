@@ -7,6 +7,7 @@ import {
   type KieGpt52ChatCompletionsRequest,
   type KieGpt52ChatCompletionsResult,
 } from "@apicity/kie";
+import { scaleTimeout } from "../time-scale";
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -56,7 +57,7 @@ describe("kie gpt 5.2 chat live", () => {
 
   it(
     "answers one minimal paid turn with assistant text",
-    { timeout: 150_000 },
+    { timeout: scaleTimeout(150_000) },
     async () => {
       ctx = setupPolly("kie/gpt-5-2-chat");
       const provider = createKie({

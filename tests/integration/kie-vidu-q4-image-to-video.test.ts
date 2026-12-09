@@ -9,6 +9,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 async function uploadFixture(
   provider: ReturnType<typeof createKie>,
@@ -37,7 +38,7 @@ describe("kie vidu-q4/image-to-video integration", () => {
 
   it(
     "uploads a first frame, creates a task, and polls to a successful media result",
-    { timeout: 900_000 },
+    { timeout: scaleTimeout(900_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/vidu-q4-image-to-video");
 

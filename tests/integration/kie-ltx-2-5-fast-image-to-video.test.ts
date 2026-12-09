@@ -12,6 +12,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { Ltx25FastImageToVideoRequestSchema } from "@apicity/kie/zod";
+import { scaleTimeout } from "../time-scale";
 
 // ac-ey3b9p: one paid generation under the operator's pre-approval of
 // 2026-11-19 (survey ac-vmq3cy). The minimal request: the uploaded cat1.jpg as
@@ -28,7 +29,7 @@ describe("kie ltx/2-5-fast-image-to-video integration", () => {
 
   it(
     "animates the uploaded first frame at 720p for 6 s and polls to a successful video",
-    { timeout: 1_900_000 },
+    { timeout: scaleTimeout(1_900_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/ltx-2-5-fast-image-to-video");
 

@@ -9,6 +9,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { HappyWanVideoPrimeRequestSchema } from "@apicity/kie/zod";
+import { scaleTimeout } from "../time-scale";
 
 // ac-6l0ej0: one paid generation under the operator's standing KIE
 // pre-approval (2026-11-19). The minimal request: prompt only, 480P and 2 s
@@ -25,7 +26,7 @@ describe("kie happywan/video-prime integration", () => {
 
   it(
     "creates a 2 s 480P text-to-video task and polls to a successful video",
-    { timeout: 1_900_000 },
+    { timeout: scaleTimeout(1_900_000) },
     async () => {
       ctx = setupPolly("kie/happywan-video-prime");
 

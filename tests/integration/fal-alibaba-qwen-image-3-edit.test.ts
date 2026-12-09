@@ -4,6 +4,7 @@ import path from "path";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalAlibabaQwenImage3EditRequestSchema } from "@apicity/fal/zod";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal alibaba qwen-image-3 edit integration", () => {
   let ctx: PollyContext;
@@ -16,35 +17,39 @@ describe("fal alibaba qwen-image-3 edit integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should edit cat1.jpg from a text instruction", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 300000,
-    });
-    const fixturePath = path.resolve(
-      import.meta.dirname,
-      "..",
-      "fixtures",
-      "legacy",
-      "cat1.jpg"
-    );
-    const imageDataUrl = `data:image/jpeg;base64,${fs
-      .readFileSync(fixturePath)
-      .toString("base64")}`;
+  it(
+    "should edit cat1.jpg from a text instruction",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 300000,
+      });
+      const fixturePath = path.resolve(
+        import.meta.dirname,
+        "..",
+        "fixtures",
+        "legacy",
+        "cat1.jpg"
+      );
+      const imageDataUrl = `data:image/jpeg;base64,${fs
+        .readFileSync(fixturePath)
+        .toString("base64")}`;
 
-    const result = await provider.run.alibaba.qwenImage3.edit({
-      prompt: "Give the cat in image 1 a small red knitted scarf.",
-      image_urls: [imageDataUrl],
-      image_size: "square",
-      num_images: 1,
-      output_format: "png",
-    });
+      const result = await provider.run.alibaba.qwenImage3.edit({
+        prompt: "Give the cat in image 1 a small red knitted scarf.",
+        image_urls: [imageDataUrl],
+        image_size: "square",
+        num_images: 1,
+        output_format: "png",
+      });
 
-    expect(Array.isArray(result.images)).toBe(true);
-    expect(result.images.length).toBeGreaterThan(0);
-    expect(result.images[0].url.startsWith("http")).toBe(true);
-    expect(typeof result.seed).toBe("number");
-  }, 300000);
+      expect(Array.isArray(result.images)).toBe(true);
+      expect(result.images.length).toBeGreaterThan(0);
+      expect(result.images[0].url.startsWith("http")).toBe(true);
+      expect(typeof result.seed).toBe("number");
+    },
+    scaleTimeout(300000)
+  );
 
   it("should validate a minimal payload", () => {
     const provider = createFal({ apiKey: "fal-test-key" });

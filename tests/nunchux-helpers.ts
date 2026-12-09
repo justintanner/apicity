@@ -10,6 +10,7 @@ import {
   type NunchuxBytedanceTaskResponse,
 } from "@apicity/nunchux";
 import type { PollyContext } from "./harness";
+import { scaleTimeout } from "./time-scale";
 
 const fixtures =
   "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures";
@@ -18,7 +19,9 @@ export const NUNCHUX_MAN_IMAGE = fixtures + "/man.jpg";
 export const NUNCHUX_VIDEO = fixtures + "/cat1-kling-o3-3s.mp4";
 
 const LIVE_WINDOW_MS = 60 * 60_000;
-export const NUNCHUX_TEST_TIMEOUT_MS = LIVE_WINDOW_MS + 5 * 60_000;
+export const NUNCHUX_TEST_TIMEOUT_MS = scaleTimeout(
+  LIVE_WINDOW_MS + 5 * 60_000
+);
 
 export function nunchuxClient(timeout?: number) {
   return createNunchux({

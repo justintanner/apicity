@@ -78,6 +78,9 @@ const RECORDING_ACCURACY_TESTS = [
   "tests/unit/cost-recording-accuracy.test.ts",
 ] as const;
 
+// Test-time-limit guard (every suite wall-clock limit behind the scale knob).
+const TIME_LIMIT_TESTS = ["tests/unit/test-time-limits.test.ts"] as const;
+
 // Captured-failure suites (a provider rejection is caught locally or listed).
 const CAPTURED_FAILURE_TESTS = [
   "tests/integration/captured-failures.test.ts",
@@ -153,6 +156,11 @@ const CATEGORY_DOC_KEYWORDS = [
     name: "RECORDING_ACCURACY_TESTS",
     tests: RECORDING_ACCURACY_TESTS,
     keyword: "recording accuracy",
+  },
+  {
+    name: "TIME_LIMIT_TESTS",
+    tests: TIME_LIMIT_TESTS,
+    keyword: "test time limits",
   },
 ] as const;
 

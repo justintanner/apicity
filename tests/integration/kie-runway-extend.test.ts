@@ -2,6 +2,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createKie, KieError, type RunwayExtendRequest } from "@apicity/kie";
 import { mintKieRunwayOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 describe("kie runway extend integration", () => {
   let ctx: PollyContext;
@@ -12,7 +13,7 @@ describe("kie runway extend integration", () => {
 
   it(
     "submits an extend task through the pay-gate and returns the envelope",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       // Exercises the live endpoint + pay-gate dispatch end to end. The upstream
       // accepts the extend submission and returns a standard TaskResponse

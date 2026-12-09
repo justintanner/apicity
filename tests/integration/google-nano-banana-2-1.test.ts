@@ -6,6 +6,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createGoogle, GoogleError } from "@apicity/google";
+import { scaleTimeout } from "../time-scale";
 
 const RECORDING_NOT_FOUND = "google/nano-banana-2-1-not-found";
 const RECORDING_IMAGE = "google/nano-banana-2-1";
@@ -62,43 +63,47 @@ describe("google Nano Banana 2.1 global generateContent", () => {
     expect(caught).toMatchObject({ status: 404, code: "NOT_FOUND" });
   });
 
-  it("generates a 1K 1:1 image with gemini-nano-banana-2.1", async () => {
-    ctx = setupPolly(RECORDING_IMAGE);
-    const google = createGoogle({
-      apiKey: apiKeyForMode(ctx, RECORDING_IMAGE),
-      timeout: 120000,
-    });
+  it(
+    "generates a 1K 1:1 image with gemini-nano-banana-2.1",
+    async () => {
+      ctx = setupPolly(RECORDING_IMAGE);
+      const google = createGoogle({
+        apiKey: apiKeyForMode(ctx, RECORDING_IMAGE),
+        timeout: 120000,
+      });
 
-    const result =
-      await google.v1.projects.locations.global.publishers.google.models.generateContent(
-        projectForMode(ctx, RECORDING_IMAGE),
-        "gemini-nano-banana-2.1",
-        {
-          contents: [
-            {
-              role: "user",
-              parts: [
-                {
-                  text: "A single red origami crane centered on plain white paper.",
-                },
-              ],
+      const result =
+        await google.v1.projects.locations.global.publishers.google.models.generateContent(
+          projectForMode(ctx, RECORDING_IMAGE),
+          "gemini-nano-banana-2.1",
+          {
+            contents: [
+              {
+                role: "user",
+                parts: [
+                  {
+                    text: "A single red origami crane centered on plain white paper.",
+                  },
+                ],
+              },
+            ],
+            generationConfig: {
+              responseModalities: ["IMAGE"],
+              imageConfig: { aspectRatio: "1:1", imageSize: "1K" },
             },
-          ],
-          generationConfig: {
-            responseModalities: ["IMAGE"],
-            imageConfig: { aspectRatio: "1:1", imageSize: "1K" },
-          },
-        }
-      );
+          }
+        );
 
-    const imagePart = result.candidates?.[0]?.content?.parts?.find(
-      (part) =>
-        part.inlineData?.mimeType?.startsWith("image/") &&
-        typeof part.inlineData.data === "string" &&
-        part.inlineData.data.length > 100
-    );
-    expect(imagePart?.inlineData?.mimeType).toMatch(/^image\//);
-    expect(result.usageMetadata?.candidatesTokenCount).toBeGreaterThan(0);
-    expect(result.usageMetadata?.totalTokenCount).toBeGreaterThan(0);
-  }, 120000);
+      const imagePart = result.candidates?.[0]?.content?.parts?.find(
+        (part) =>
+          part.inlineData?.mimeType?.startsWith("image/") &&
+          typeof part.inlineData.data === "string" &&
+          part.inlineData.data.length > 100
+      );
+      expect(imagePart?.inlineData?.mimeType).toMatch(/^image\//);
+      expect(result.usageMetadata?.candidatesTokenCount).toBeGreaterThan(0);
+      expect(result.usageMetadata?.totalTokenCount).toBeGreaterThan(0);
+    },
+    scaleTimeout(120000)
+  );
 });

@@ -12,6 +12,7 @@ import {
   UNCHECKED_DOCUMENTS,
 } from "../../scripts/lib/readme-types.mjs";
 import { REPO_ROOT } from "../../scripts/lib/provider-inventory.mjs";
+import { scaleTimeout } from "../time-scale";
 
 /**
  * `pnpm run check:readme-types` turns README blocks into modules and
@@ -289,50 +290,54 @@ describe("documents and module paths", () => {
 });
 
 describe("checkReadmeTypes", () => {
-  it("reports each failing sample once, against its README line", () => {
-    const documents = [
-      {
-        path: "ok.md",
-        text: readme(
-          [
+  it(
+    "reports each failing sample once, against its README line",
+    () => {
+      const documents = [
+        {
+          path: "ok.md",
+          text: readme(
+            [
+              "API Reference",
+              "const res = await youtube.channels.list({ /* ... */ });",
+            ],
+            ["Flow", "const id = 1;", "console.log(id);"]
+          ),
+        },
+        {
+          path: "option.md",
+          text: readme().replace(
+            "accessToken: process.env.TOKEN!",
+            "apiKey: process.env.KEY!"
+          ),
+        },
+        {
+          path: "path.md",
+          text: readme([
             "API Reference",
-            "const res = await youtube.channels.list({ /* ... */ });",
-          ],
-          ["Flow", "const id = 1;", "console.log(id);"]
-        ),
-      },
-      {
-        path: "option.md",
-        text: readme().replace(
-          "accessToken: process.env.TOKEN!",
-          "apiKey: process.env.KEY!"
-        ),
-      },
-      {
-        path: "path.md",
-        text: readme([
-          "API Reference",
-          "const res = await youtube.v3.channels.list({ /* ... */ });",
-        ]),
-      },
-      {
-        path: "scope.md",
-        text: readme(
-          ["API Reference", "const a = 1;", "console.log(a);"],
-          ["Other", "console.log(a);"]
-        ),
-      },
-    ];
-    const { blocks, problems } = checkReadmeTypes({ documents });
-    expect(blocks).toBe(11);
-    const found = problems.map(
-      (p) => `${p.document}:${p.line} TS${p.code} ${p.source.trim()}`
-    );
-    expect(found).toEqual([
-      "option.md:8 TS2353 const youtube = createYouTube({ apiKey: process.env.KEY! });",
-      "path.md:14 TS2339 const res = await youtube.v3.channels.list({ /* ... */ });",
-      "scope.md:18 TS2304 console.log(a);",
-      "scope.md:25 TS2304 console.log(a);",
-    ]);
-  }, 60_000);
+            "const res = await youtube.v3.channels.list({ /* ... */ });",
+          ]),
+        },
+        {
+          path: "scope.md",
+          text: readme(
+            ["API Reference", "const a = 1;", "console.log(a);"],
+            ["Other", "console.log(a);"]
+          ),
+        },
+      ];
+      const { blocks, problems } = checkReadmeTypes({ documents });
+      expect(blocks).toBe(11);
+      const found = problems.map(
+        (p) => `${p.document}:${p.line} TS${p.code} ${p.source.trim()}`
+      );
+      expect(found).toEqual([
+        "option.md:8 TS2353 const youtube = createYouTube({ apiKey: process.env.KEY! });",
+        "path.md:14 TS2339 const res = await youtube.v3.channels.list({ /* ... */ });",
+        "scope.md:18 TS2304 console.log(a);",
+        "scope.md:25 TS2304 console.log(a);",
+      ]);
+    },
+    scaleTimeout(60_000)
+  );
 });

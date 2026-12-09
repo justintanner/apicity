@@ -9,6 +9,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 // Reference-video bake-off: Kling 3.0 in **4K mode** (separate column from
 // the cheapest-settings `mode: "std"` test). Same fixtures, same scene,
@@ -48,7 +49,7 @@ describe("kie kling-3.0 4K reference bake-off", () => {
 
   it(
     "should upload cat/man/beach references, run kling-3.0/video in 4K mode, and poll to completion",
-    { timeout: 1500_000 },
+    { timeout: scaleTimeout(1500_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/kling-30-4k-reference-bakeoff");
 

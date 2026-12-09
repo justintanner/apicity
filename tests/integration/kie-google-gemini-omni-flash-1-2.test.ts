@@ -12,6 +12,7 @@ import {
   GoogleGeminiOmniFlash12RequestSchema,
   type MediaGenerationRequest,
 } from "@apicity/kie";
+import { scaleTimeout } from "../time-scale";
 
 describe("kie google/gemini-omni-flash-1-2 integration", () => {
   let ctx: PollyContext;
@@ -22,7 +23,7 @@ describe("kie google/gemini-omni-flash-1-2 integration", () => {
 
   it(
     "creates a text-to-video task and polls to a successful media result",
-    { timeout: 900_000 },
+    { timeout: scaleTimeout(900_000) },
     async () => {
       ctx = setupPolly("kie/google-gemini-omni-flash-1-2");
 

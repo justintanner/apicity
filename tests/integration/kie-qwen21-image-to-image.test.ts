@@ -9,6 +9,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 // Qwen Image 2.1 image-to-image (`qwen2-1/image-to-image`, KIE market) fed
 // with OUR OWN fixture assets, not third-party example URLs: cat1.jpg and
@@ -46,7 +47,7 @@ describe("kie qwen2-1/image-to-image integration", () => {
 
   it(
     "uploads our own cat+man fixtures, runs qwen2-1/image-to-image, and polls to a completed image",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/qwen21-image-to-image");
 

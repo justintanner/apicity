@@ -6,6 +6,7 @@ import {
 } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalSeedreamV5LiteTextToImageRequestSchema } from "@apicity/fal/zod";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal bytedance seedream v5 lite text-to-image integration", () => {
   let ctx: PollyContext;
@@ -20,26 +21,30 @@ describe("fal bytedance seedream v5 lite text-to-image integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should generate an image from a text prompt", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 300000,
-    });
+  it(
+    "should generate an image from a text prompt",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 300000,
+      });
 
-    const result = await provider.run.bytedance.seedream.v5.lite.textToImage({
-      prompt:
-        "A photorealistic red fox sitting in a snowy forest clearing at golden hour",
-      num_images: 1,
-      enable_safety_checker: true,
-    });
+      const result = await provider.run.bytedance.seedream.v5.lite.textToImage({
+        prompt:
+          "A photorealistic red fox sitting in a snowy forest clearing at golden hour",
+        num_images: 1,
+        enable_safety_checker: true,
+      });
 
-    expect(result).toBeDefined();
-    expect(Array.isArray(result.images)).toBe(true);
-    expect(result.images.length).toBeGreaterThan(0);
-    expect(typeof result.images[0].url).toBe("string");
-    expect(result.images[0].url.startsWith("http")).toBe(true);
-    expect(typeof result.seed).toBe("number");
-  }, 300000);
+      expect(result).toBeDefined();
+      expect(Array.isArray(result.images)).toBe(true);
+      expect(result.images.length).toBeGreaterThan(0);
+      expect(typeof result.images[0].url).toBe("string");
+      expect(result.images[0].url.startsWith("http")).toBe(true);
+      expect(typeof result.seed).toBe("number");
+    },
+    scaleTimeout(300000)
+  );
 
   it("should validate a valid payload", () => {
     const provider = createFal({ apiKey: "fal-test-key" });

@@ -7,6 +7,7 @@ import {
   zodToJsonSchema,
   type JsonSchema,
 } from "../../packages/cli/src/schema";
+import { scaleTimeout } from "../time-scale";
 
 interface ChildProcessError {
   message?: string;
@@ -49,9 +50,9 @@ describe("Zod runtime compatibility", () => {
         "run",
         "build",
       ],
-      120000
+      scaleTimeout(120000)
     );
-  }, 120000);
+  }, scaleTimeout(120000));
 
   it("validates built provider schemas through the unified Zod 4 runtime", async () => {
     // dist/ exists only after the beforeAll build, so the static tests/
@@ -99,29 +100,33 @@ describe("Zod runtime compatibility", () => {
     ).toBe(true);
   });
 
-  it("compiles built declaration schema surfaces for consumers", () => {
-    runAndReport(
-      process.execPath,
-      [
-        resolve("node_modules/typescript/bin/tsc"),
-        "--noEmit",
-        "--target",
-        "ES2022",
-        "--module",
-        "ESNext",
-        "--moduleResolution",
-        "Node",
-        "--lib",
-        "ES2022,DOM",
-        "--strict",
-        "--skipLibCheck",
-        "false",
-        "--esModuleInterop",
-        "tests/fixtures/zod-compat-consumer.ts",
-      ],
-      90000
-    );
-  }, 90000);
+  it(
+    "compiles built declaration schema surfaces for consumers",
+    () => {
+      runAndReport(
+        process.execPath,
+        [
+          resolve("node_modules/typescript/bin/tsc"),
+          "--noEmit",
+          "--target",
+          "ES2022",
+          "--module",
+          "ESNext",
+          "--moduleResolution",
+          "Node",
+          "--lib",
+          "ES2022,DOM",
+          "--strict",
+          "--skipLibCheck",
+          "false",
+          "--esModuleInterop",
+          "tests/fixtures/zod-compat-consumer.ts",
+        ],
+        scaleTimeout(90000)
+      );
+    },
+    scaleTimeout(90000)
+  );
 
   it("discovers and converts unified Zod provider schemas to JSON Schema", async () => {
     const endpoints = await withEnv(

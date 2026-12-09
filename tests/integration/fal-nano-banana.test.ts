@@ -5,6 +5,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createFal } from "@apicity/fal";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal nano-banana text-to-image integration", () => {
   let ctx: PollyContext;
@@ -17,26 +18,30 @@ describe("fal nano-banana text-to-image integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should generate an image from a text prompt", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 600000,
-    });
+  it(
+    "should generate an image from a text prompt",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 600000,
+      });
 
-    const result = await provider.run.nanoBanana.textToImage({
-      prompt:
-        "An action shot of a black lab swimming in an inground suburban swimming pool.",
-      num_images: 1,
-      aspect_ratio: "1:1",
-      output_format: "png",
-      safety_tolerance: "4",
-    });
+      const result = await provider.run.nanoBanana.textToImage({
+        prompt:
+          "An action shot of a black lab swimming in an inground suburban swimming pool.",
+        num_images: 1,
+        aspect_ratio: "1:1",
+        output_format: "png",
+        safety_tolerance: "4",
+      });
 
-    expect(result).toBeDefined();
-    expect(Array.isArray(result.images)).toBe(true);
-    expect(result.images.length).toBeGreaterThan(0);
-    expect(typeof result.images[0].url).toBe("string");
-    expect(result.images[0].url.startsWith("http")).toBe(true);
-    expect(typeof result.description).toBe("string");
-  }, 600000);
+      expect(result).toBeDefined();
+      expect(Array.isArray(result.images)).toBe(true);
+      expect(result.images.length).toBeGreaterThan(0);
+      expect(typeof result.images[0].url).toBe("string");
+      expect(result.images[0].url.startsWith("http")).toBe(true);
+      expect(typeof result.description).toBe("string");
+    },
+    scaleTimeout(600000)
+  );
 });

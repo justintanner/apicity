@@ -6,6 +6,7 @@ import type {
   OpenAiRealtimeConnection,
   OpenAiRealtimeServerEvent,
 } from "../../packages/provider/openai/src/realtime";
+import { scaleTimeout } from "../time-scale";
 
 it.runIf(process.env.OPENAI_RUN_REALTIME_LIVE === "1")(
   "controls an actual OpenAI WebRTC call over its sideband",
@@ -45,7 +46,7 @@ it.runIf(process.env.OPENAI_RUN_REALTIME_LIVE === "1")(
       });
       await expect
         .poll(() => events.some((event) => event.type === "session.updated"), {
-          timeout: 10_000,
+          timeout: scaleTimeout(10_000),
         })
         .toBe(true);
       expect(errors).toEqual([]);

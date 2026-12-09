@@ -6,6 +6,7 @@ import {
 } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalXaiGrokImagineImageRequestSchema } from "@apicity/fal/zod";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal xai grok-imagine-image integration", () => {
   let ctx: PollyContext;
@@ -18,28 +19,32 @@ describe("fal xai grok-imagine-image integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should generate an image from a text prompt", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 300000,
-    });
+  it(
+    "should generate an image from a text prompt",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 300000,
+      });
 
-    const result = await provider.run.xai.grokImagineImage({
-      prompt:
-        "Abstract human silhouette, golden particles ready to burst outward representing joy, data visualization style, emotional expression through particles, artistic scientific",
-      num_images: 1,
-      aspect_ratio: "1:1",
-      resolution: "1k",
-      output_format: "jpeg",
-    });
+      const result = await provider.run.xai.grokImagineImage({
+        prompt:
+          "Abstract human silhouette, golden particles ready to burst outward representing joy, data visualization style, emotional expression through particles, artistic scientific",
+        num_images: 1,
+        aspect_ratio: "1:1",
+        resolution: "1k",
+        output_format: "jpeg",
+      });
 
-    expect(result).toBeDefined();
-    expect(Array.isArray(result.images)).toBe(true);
-    expect(result.images.length).toBeGreaterThan(0);
-    expect(typeof result.images[0].url).toBe("string");
-    expect(result.images[0].url.startsWith("http")).toBe(true);
-    expect(typeof result.revised_prompt).toBe("string");
-  }, 300000);
+      expect(result).toBeDefined();
+      expect(Array.isArray(result.images)).toBe(true);
+      expect(result.images.length).toBeGreaterThan(0);
+      expect(typeof result.images[0].url).toBe("string");
+      expect(result.images[0].url.startsWith("http")).toBe(true);
+      expect(typeof result.revised_prompt).toBe("string");
+    },
+    scaleTimeout(300000)
+  );
 
   it("should validate a valid payload", () => {
     const provider = createFal({ apiKey: "fal-test-key" });

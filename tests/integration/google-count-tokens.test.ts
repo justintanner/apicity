@@ -6,6 +6,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createGoogle } from "@apicity/google";
+import { scaleTimeout } from "../time-scale";
 
 const RECORDING_NAME = "google/count-tokens";
 
@@ -31,25 +32,29 @@ describe("google countTokens", () => {
     await teardownPolly(ctx);
   });
 
-  it("should count prompt tokens", async () => {
-    ctx = setupPolly(RECORDING_NAME);
-    const google = createGoogle({
-      apiKey: apiKeyForMode(ctx),
-      timeout: 90000,
-    });
+  it(
+    "should count prompt tokens",
+    async () => {
+      ctx = setupPolly(RECORDING_NAME);
+      const google = createGoogle({
+        apiKey: apiKeyForMode(ctx),
+        timeout: 90000,
+      });
 
-    const result = await google.v1.publishers.google.models.countTokens(
-      "gemini-2.5-flash",
-      {
-        contents: [
-          {
-            role: "user",
-            parts: [{ text: "Count the tokens in this short prompt." }],
-          },
-        ],
-      }
-    );
+      const result = await google.v1.publishers.google.models.countTokens(
+        "gemini-2.5-flash",
+        {
+          contents: [
+            {
+              role: "user",
+              parts: [{ text: "Count the tokens in this short prompt." }],
+            },
+          ],
+        }
+      );
 
-    expect(result.totalTokens).toBeGreaterThan(0);
-  }, 90000);
+      expect(result.totalTokens).toBeGreaterThan(0);
+    },
+    scaleTimeout(90000)
+  );
 });

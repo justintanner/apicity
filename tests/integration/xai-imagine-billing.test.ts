@@ -15,6 +15,7 @@ import type {
   XaiVideoGenerateRequest,
   XaiVideoResult,
 } from "@apicity/xai";
+import { scaleTimeout } from "../time-scale";
 
 // Billing probes for PRICING.xai (ac-k7qv4n, 2026-10-31). Each response
 // carries usage.cost_in_usd_ticks (1 USD = 1e10 ticks), the amount xAI billed
@@ -75,7 +76,7 @@ describe("xai Grok Imagine billing", () => {
 
   it(
     "I1: bills a grok-imagine-image-2.0 low edit of one input",
-    { timeout: 120_000 },
+    { timeout: scaleTimeout(120_000) },
     async () => {
       ctx = setupPolly("xai/imagine-billing-2-0-edit-low-one-input");
       const req = {
@@ -94,7 +95,7 @@ describe("xai Grok Imagine billing", () => {
 
   it(
     "I2: bills a grok-imagine-image-2.0 low edit of two inputs",
-    { timeout: 120_000 },
+    { timeout: scaleTimeout(120_000) },
     async () => {
       ctx = setupPolly("xai/imagine-billing-2-0-edit-low-two-inputs");
       const req = {
@@ -114,7 +115,7 @@ describe("xai Grok Imagine billing", () => {
 
   it(
     "I3: bills a grok-imagine-image-2.0 edit at the default quality",
-    { timeout: 120_000 },
+    { timeout: scaleTimeout(120_000) },
     async () => {
       ctx = setupPolly("xai/imagine-billing-2-0-edit-auto-one-input");
       const req = {
@@ -132,7 +133,7 @@ describe("xai Grok Imagine billing", () => {
 
   it(
     "I4: bills a grok-imagine-image-2.0 low edit at 2k",
-    { timeout: 120_000 },
+    { timeout: scaleTimeout(120_000) },
     async () => {
       ctx = setupPolly("xai/imagine-billing-2-0-edit-low-2k");
       const req = {
@@ -152,7 +153,7 @@ describe("xai Grok Imagine billing", () => {
 
   it(
     "I5: bills a grok-imagine-image-2.0 low edit with two outputs",
-    { timeout: 120_000 },
+    { timeout: scaleTimeout(120_000) },
     async () => {
       ctx = setupPolly("xai/imagine-billing-2-0-edit-low-n2");
       const req = {
@@ -174,7 +175,7 @@ describe("xai Grok Imagine billing", () => {
   // default timeout, and xAI billed nothing for the aborted call.
   it(
     "I6: bills a grok-imagine-image-2.0 medium generation at 2k",
-    { timeout: 360_000 },
+    { timeout: scaleTimeout(360_000) },
     async () => {
       ctx = setupPolly("xai/imagine-billing-2-0-generate-medium-2k");
       const req = {
@@ -195,7 +196,7 @@ describe("xai Grok Imagine billing", () => {
 
   it(
     "I7: bills a grok-imagine-image-2.0 generation at the defaults",
-    { timeout: 120_000 },
+    { timeout: scaleTimeout(120_000) },
     async () => {
       ctx = setupPolly("xai/imagine-billing-2-0-generate-defaults");
       const req = {
@@ -212,7 +213,7 @@ describe("xai Grok Imagine billing", () => {
 
   it(
     "I8: bills a grok-imagine-image edit of two inputs",
-    { timeout: 120_000 },
+    { timeout: scaleTimeout(120_000) },
     async () => {
       ctx = setupPolly("xai/imagine-billing-1-0-edit-two-inputs");
       const req = {
@@ -231,7 +232,7 @@ describe("xai Grok Imagine billing", () => {
 
   it(
     "V1: bills a one-second grok-imagine-video-1.5 clip at 720p",
-    { timeout: 900_000 },
+    { timeout: scaleTimeout(900_000) },
     async () => {
       ctx = setupPolly("xai/imagine-billing-video-1-5-720p");
       const req = {
@@ -248,7 +249,7 @@ describe("xai Grok Imagine billing", () => {
   // ac-9jsawg: the other resolution tiers and the image input charges.
   it(
     "V2: bills a one-second grok-imagine-video clip at 720p",
-    { timeout: 900_000 },
+    { timeout: scaleTimeout(900_000) },
     async () => {
       ctx = setupPolly("xai/imagine-billing-video-1-0-720p");
       const req = {
@@ -264,7 +265,7 @@ describe("xai Grok Imagine billing", () => {
 
   it(
     "V3: bills a one-second grok-imagine-video-1.5-lite clip at 720p",
-    { timeout: 900_000 },
+    { timeout: scaleTimeout(900_000) },
     async () => {
       ctx = setupPolly("xai/imagine-billing-video-1-5-lite-720p");
       const req = {
@@ -280,7 +281,7 @@ describe("xai Grok Imagine billing", () => {
 
   it(
     "V4: bills a one-second grok-imagine-video-1.5 clip at 1080p",
-    { timeout: 900_000 },
+    { timeout: scaleTimeout(900_000) },
     async () => {
       ctx = setupPolly("xai/imagine-billing-video-1-5-1080p");
       const req: XaiVideoGenerateRequest = {
@@ -296,7 +297,7 @@ describe("xai Grok Imagine billing", () => {
 
   it(
     "V5: bills a one-second grok-imagine-video-1.5-lite clip at 1080p",
-    { timeout: 900_000 },
+    { timeout: scaleTimeout(900_000) },
     async () => {
       ctx = setupPolly("xai/imagine-billing-video-1-5-lite-1080p");
       const req: XaiVideoGenerateRequest = {
@@ -312,7 +313,7 @@ describe("xai Grok Imagine billing", () => {
 
   it(
     "V6: bills a one-second grok-imagine-video-1.5 image-to-video clip",
-    { timeout: 900_000 },
+    { timeout: scaleTimeout(900_000) },
     async () => {
       ctx = setupPolly("xai/imagine-billing-video-1-5-i2v-480p");
       const req = {
@@ -329,7 +330,7 @@ describe("xai Grok Imagine billing", () => {
 
   it(
     "V7: bills a one-second grok-imagine-video-1.5 clip from two references",
-    { timeout: 900_000 },
+    { timeout: scaleTimeout(900_000) },
     async () => {
       ctx = setupPolly("xai/imagine-billing-video-1-5-r2v-two-480p");
       const req = {
@@ -346,7 +347,7 @@ describe("xai Grok Imagine billing", () => {
 
   it(
     "V8: bills a one-second grok-imagine-video image-to-video clip",
-    { timeout: 900_000 },
+    { timeout: scaleTimeout(900_000) },
     async () => {
       ctx = setupPolly("xai/imagine-billing-video-1-0-i2v-480p");
       const req = {
@@ -363,7 +364,7 @@ describe("xai Grok Imagine billing", () => {
 
   it(
     "V9: bills a one-second grok-imagine-video-1.5-lite image-to-video clip",
-    { timeout: 900_000 },
+    { timeout: scaleTimeout(900_000) },
     async () => {
       ctx = setupPolly("xai/imagine-billing-video-1-5-lite-i2v-480p");
       const req = {

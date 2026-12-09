@@ -8,6 +8,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
+import { scaleTimeout } from "../time-scale";
 
 // Qwen Image text-to-image (`qwen/text-to-image`, KIE market): createTask ->
 // poll recordInfo to a completed image, once per image_size preset. These
@@ -77,7 +78,7 @@ describe("kie qwen/text-to-image integration", () => {
 
   it(
     "generates one square_hd image and polls it to completion",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPolly("kie/qwen-text-to-image-square-hd");
 
@@ -100,7 +101,7 @@ describe("kie qwen/text-to-image integration", () => {
 
   it(
     "generates one landscape_4_3 image and polls it to completion",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPolly("kie/qwen-text-to-image-landscape-4-3");
 
@@ -123,7 +124,7 @@ describe("kie qwen/text-to-image integration", () => {
 
   it(
     "generates one square image and polls it to completion",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPolly("kie/qwen-text-to-image-square");
 
@@ -146,7 +147,7 @@ describe("kie qwen/text-to-image integration", () => {
 
   it(
     "generates one portrait_4_3 image and polls it to completion",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPolly("kie/qwen-text-to-image-portrait-4-3");
 
@@ -169,7 +170,7 @@ describe("kie qwen/text-to-image integration", () => {
 
   it(
     "generates one portrait_16_9 image and polls it to completion",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPolly("kie/qwen-text-to-image-portrait-16-9");
 
@@ -192,7 +193,7 @@ describe("kie qwen/text-to-image integration", () => {
 
   it(
     "generates one landscape_16_9 image and polls it to completion",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPolly("kie/qwen-text-to-image-landscape-16-9");
 

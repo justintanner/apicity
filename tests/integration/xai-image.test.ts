@@ -13,6 +13,7 @@ import type {
   XaiImageEditRequest,
   XaiImageGenerateRequest,
 } from "@apicity/xai";
+import { scaleTimeout } from "../time-scale";
 
 const cat1Base64 = readFileSync(
   resolve(__dirname, "../fixtures/legacy/cat1.jpg")
@@ -117,7 +118,7 @@ describe("xai image generation integration", () => {
 
   it(
     "should edit an image with a single image reference",
-    { timeout: 60_000 },
+    { timeout: scaleTimeout(60_000) },
     async () => {
       ctx = setupPolly("xai/image-edit-single");
       const provider = createXaiProvider();

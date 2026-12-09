@@ -5,6 +5,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createFal } from "@apicity/fal";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal bytedance seedream v5 pro layerize integration", () => {
   let ctx: PollyContext;
@@ -17,46 +18,50 @@ describe("fal bytedance seedream v5 pro layerize integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should decompose an image into a base image and layers", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 300000,
-    });
+  it(
+    "should decompose an image into a base image and layers",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 300000,
+      });
 
-    // Upstream's own sample image, from the endpoint's OpenAPI examples.
-    // `auto_1K` is the cheapest resolution tier and `fast` the cheapest
-    // prompt-optimization mode.
-    const result = await provider.run.bytedance.seedream.v5.pro.layerize({
-      image_url:
-        "https://storage.googleapis.com/falserverless/example_inputs/kontext_example_input.webp",
-      image_size: "auto_1K",
-      enhance_prompt_mode: "fast",
-    });
+      // Upstream's own sample image, from the endpoint's OpenAPI examples.
+      // `auto_1K` is the cheapest resolution tier and `fast` the cheapest
+      // prompt-optimization mode.
+      const result = await provider.run.bytedance.seedream.v5.pro.layerize({
+        image_url:
+          "https://storage.googleapis.com/falserverless/example_inputs/kontext_example_input.webp",
+        image_size: "auto_1K",
+        enhance_prompt_mode: "fast",
+      });
 
-    expect(result).toBeDefined();
-    expect(Array.isArray(result.images)).toBe(true);
-    expect(Array.isArray(result.layers)).toBe(true);
-    expect(result.layers.length).toBeGreaterThan(0);
-    expect(result.images.length).toBe(result.layers.length);
+      expect(result).toBeDefined();
+      expect(Array.isArray(result.images)).toBe(true);
+      expect(Array.isArray(result.layers)).toBe(true);
+      expect(result.layers.length).toBeGreaterThan(0);
+      expect(result.images.length).toBe(result.layers.length);
 
-    // The base image is always z_index 0 and carries no layer metadata.
-    const base = result.layers[0];
-    expect(base.z_index).toBe(0);
-    expect(typeof base.image.url).toBe("string");
-    expect(base.image.url.startsWith("http")).toBe(true);
+      // The base image is always z_index 0 and carries no layer metadata.
+      const base = result.layers[0];
+      expect(base.z_index).toBe(0);
+      expect(typeof base.image.url).toBe("string");
+      expect(base.image.url.startsWith("http")).toBe(true);
 
-    // z_index is bounded to [0, 16] and increases down the array.
-    for (const [i, layer] of result.layers.entries()) {
-      expect(typeof layer.image.url).toBe("string");
-      expect(layer.z_index).toBeGreaterThanOrEqual(0);
-      expect(layer.z_index).toBeLessThanOrEqual(16);
-      if (i > 0) {
-        expect(layer.z_index).toBeGreaterThanOrEqual(
-          result.layers[i - 1].z_index
-        );
+      // z_index is bounded to [0, 16] and increases down the array.
+      for (const [i, layer] of result.layers.entries()) {
+        expect(typeof layer.image.url).toBe("string");
+        expect(layer.z_index).toBeGreaterThanOrEqual(0);
+        expect(layer.z_index).toBeLessThanOrEqual(16);
+        if (i > 0) {
+          expect(layer.z_index).toBeGreaterThanOrEqual(
+            result.layers[i - 1].z_index
+          );
+        }
       }
-    }
-  }, 300000);
+    },
+    scaleTimeout(300000)
+  );
 
   // AC-3: image_url is the only required field, and the two enum vocabularies
   // are closed.

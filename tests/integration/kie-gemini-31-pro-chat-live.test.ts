@@ -7,6 +7,7 @@ import {
   type KieGemini31ProChatCompletionsRequest,
   type KieGemini31ProChatCompletionsResult,
 } from "@apicity/kie";
+import { scaleTimeout } from "../time-scale";
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -60,7 +61,7 @@ describe("kie gemini 3.1 pro chat live", () => {
 
   it(
     "answers one minimal paid turn with assistant text",
-    { timeout: 330_000 },
+    { timeout: scaleTimeout(330_000) },
     async () => {
       ctx = setupPolly("kie/gemini-31-pro-chat");
       const provider = createKie({

@@ -43,6 +43,7 @@ import {
   type PersistedHarRecording,
   type PollyContext,
 } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 // A stand-in provider: one paid submit, then free polls of the task. Every
 // request is counted, so a second submit cannot hide. It answers "processing"
@@ -221,7 +222,7 @@ async function child(
   };
 }
 
-const CHILD_TIMEOUT_MS = 120_000;
+const CHILD_TIMEOUT_MS = scaleTimeout(120_000);
 
 describe("an interrupted recording", () => {
   it(

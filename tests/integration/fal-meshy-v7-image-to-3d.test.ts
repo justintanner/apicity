@@ -5,6 +5,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createFal } from "@apicity/fal";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal meshy v7 image-to-3d integration", () => {
   let ctx: PollyContext;
@@ -17,28 +18,32 @@ describe("fal meshy v7 image-to-3d integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should convert an image into a 3D model", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 300000,
-    });
+  it(
+    "should convert an image into a 3D model",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 300000,
+      });
 
-    // Upstream's own sample image, from the endpoint's OpenAPI examples.
-    // Billing is per compute second, so texturing — the expensive second
-    // phase — plus PBR, rigging and animation are all left off.
-    const result = await provider.run.meshy.v7.imageTo3d({
-      image_url:
-        "https://v3b.fal.media/files/b/zebra/3osHJDI8IZ2wl6sGtEUeB_image.png",
-      model_type: "standard",
-      should_texture: false,
-    });
+      // Upstream's own sample image, from the endpoint's OpenAPI examples.
+      // Billing is per compute second, so texturing — the expensive second
+      // phase — plus PBR, rigging and animation are all left off.
+      const result = await provider.run.meshy.v7.imageTo3d({
+        image_url:
+          "https://v3b.fal.media/files/b/zebra/3osHJDI8IZ2wl6sGtEUeB_image.png",
+        model_type: "standard",
+        should_texture: false,
+      });
 
-    expect(result).toBeDefined();
-    expect(typeof result.model_glb.url).toBe("string");
-    expect(result.model_glb.url.startsWith("http")).toBe(true);
-    expect(result.model_urls).toBeDefined();
-    expect(typeof result.model_urls.glb?.url).toBe("string");
-  }, 300000);
+      expect(result).toBeDefined();
+      expect(typeof result.model_glb.url).toBe("string");
+      expect(result.model_glb.url.startsWith("http")).toBe(true);
+      expect(result.model_urls).toBeDefined();
+      expect(typeof result.model_urls.glb?.url).toBe("string");
+    },
+    scaleTimeout(300000)
+  );
 
   it("should reject a payload missing image_url", () => {
     const provider = createFal({ apiKey: "fal-test-key" });

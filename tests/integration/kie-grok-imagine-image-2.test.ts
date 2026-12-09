@@ -8,6 +8,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
+import { scaleTimeout } from "../time-scale";
 
 // The preferred cat-asset seed was tested first: cat1.jpg was uploaded and
 // transformed by the 1.x `grok-imagine/image-to-image` model. Passing that
@@ -94,7 +95,7 @@ describe("kie Grok Imagine Image 2.0 lifecycle", () => {
 
   it(
     "chains a cat seed through text-to-image and segment-map",
-    { timeout: 1_200_000 },
+    { timeout: scaleTimeout(1_200_000) },
     async () => {
       ctx = setupPolly("kie/grok-imagine-image-2-lifecycle");
 

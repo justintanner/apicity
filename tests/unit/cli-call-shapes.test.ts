@@ -14,6 +14,7 @@ import {
   classifyPlaceholders,
   urlPlaceholders,
 } from "../../scripts/lib/call-shapes.mjs";
+import { scaleTimeout } from "../time-scale";
 
 // The generated binding table is what stops the CLI guessing a placeholder's
 // binding from the URL — a guess that is wrong for more than half of the rows
@@ -216,12 +217,16 @@ describe("call-shape rules", () => {
 });
 
 describe("generated call-shape table", () => {
-  it("matches a fresh generation from the current endpoint sources", async () => {
-    const { stdout } = await execFileAsync("node", [
-      "scripts/gen-call-shapes.mjs",
-      "--check",
-    ]);
+  it(
+    "matches a fresh generation from the current endpoint sources",
+    async () => {
+      const { stdout } = await execFileAsync("node", [
+        "scripts/gen-call-shapes.mjs",
+        "--check",
+      ]);
 
-    expect(stdout).toContain("up to date");
-  }, 120_000);
+      expect(stdout).toContain("up to date");
+    },
+    scaleTimeout(120_000)
+  );
 });

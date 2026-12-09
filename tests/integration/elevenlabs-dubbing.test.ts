@@ -8,6 +8,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createElevenLabs } from "@apicity/elevenlabs";
+import { scaleTimeout } from "../time-scale";
 
 describe("elevenlabs v1.dubbing", () => {
   let ctx: PollyContext;
@@ -18,7 +19,7 @@ describe("elevenlabs v1.dubbing", () => {
 
   it(
     "dubs an audio file, then reads, lists, fetches and deletes it",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPolly("elevenlabs/dubbing");
 

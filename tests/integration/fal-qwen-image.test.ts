@@ -6,6 +6,7 @@ import {
 } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalQwenImageRequestSchema } from "@apicity/fal/zod";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal qwen-image text-to-image integration", () => {
   let ctx: PollyContext;
@@ -18,29 +19,33 @@ describe("fal qwen-image text-to-image integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should generate an image from a text prompt", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 300000,
-    });
+  it(
+    "should generate an image from a text prompt",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 300000,
+      });
 
-    const result = await provider.run.qwenImage({
-      prompt:
-        "An action shot of a black lab swimming in an inground suburban swimming pool.",
-      num_images: 1,
-      image_size: "square_hd",
-      output_format: "png",
-      num_inference_steps: 30,
-    });
+      const result = await provider.run.qwenImage({
+        prompt:
+          "An action shot of a black lab swimming in an inground suburban swimming pool.",
+        num_images: 1,
+        image_size: "square_hd",
+        output_format: "png",
+        num_inference_steps: 30,
+      });
 
-    expect(result).toBeDefined();
-    expect(Array.isArray(result.images)).toBe(true);
-    expect(result.images.length).toBeGreaterThan(0);
-    expect(typeof result.images[0].url).toBe("string");
-    expect(result.images[0].url.startsWith("http")).toBe(true);
-    expect(typeof result.prompt).toBe("string");
-    expect(typeof result.seed).toBe("number");
-  }, 300000);
+      expect(result).toBeDefined();
+      expect(Array.isArray(result.images)).toBe(true);
+      expect(result.images.length).toBeGreaterThan(0);
+      expect(typeof result.images[0].url).toBe("string");
+      expect(result.images[0].url.startsWith("http")).toBe(true);
+      expect(typeof result.prompt).toBe("string");
+      expect(typeof result.seed).toBe("number");
+    },
+    scaleTimeout(300000)
+  );
 
   it("should validate a valid payload", () => {
     const provider = createFal({ apiKey: "fal-test-key" });

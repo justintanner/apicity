@@ -181,6 +181,16 @@ import { repoRoot } from "./provider-scope.mjs";
  * provider's. It reads only recordings holding a stated-charge field, 190 of
  * 1,057, to stay inside the block's budget (ac-ikcpvf).
  *
+ * The test-time-limits guard keeps every wall-clock limit the suite sets on
+ * itself behind `APICITY_TEST_TIME_SCALE`. `tests/unit/test-time-limits.test.ts`
+ * parses every TypeScript source under `tests/` and fails a test, hook,
+ * child-process, polling or config limit above one second that does not go
+ * through `scaleTimeout()` from `tests/time-scale.ts`, under an allowlist that
+ * names a reason per entry. A new integration test is a provider-scoped diff
+ * and the file is named after no provider, so without this entry a bare
+ * `{ timeout: 900_000 }` would pass the fast gate and fail only in full CI
+ * (ac-uqr6dv).
+ *
  * The fast gates run these guards so a broken repo-wide invariant cannot pass
  * the local merge gate. They are filesystem- and source-parse-only (no Polly
  * replay, no network); `CROSS_CUTTING_COST_SECONDS` records their measured
@@ -332,6 +342,7 @@ export const CROSS_CUTTING_TESTS = [
   "tests/unit/har-report-golden.test.ts",
   "tests/integration/captured-failures.test.ts",
   "tests/unit/cost-recording-accuracy.test.ts",
+  "tests/unit/test-time-limits.test.ts",
 ];
 
 /**

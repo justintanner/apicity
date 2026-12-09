@@ -14,6 +14,7 @@ import {
   MiniMaxH3ImageEditRequestSchema,
   type MediaGenerationRequest,
 } from "@apicity/kie";
+import { scaleTimeout } from "../time-scale";
 
 describe("kie minimax-h3/image-edit integration", () => {
   let ctx: PollyContext;
@@ -24,7 +25,7 @@ describe("kie minimax-h3/image-edit integration", () => {
 
   it(
     "should edit the uploaded cat and poll to completion",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/minimax-h3-image-edit");
 

@@ -9,6 +9,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 // Reference-video bake-off: Grok Imagine half of the pair.
 // Companion to kie-wan-27-r2v-reference-bakeoff.test.ts. Both tests use the
@@ -53,7 +54,7 @@ describe("kie grok-imagine reference bake-off", () => {
 
   it(
     "should upload cat/man/beach references, run grok-imagine/image-to-video with @ImageN syntax, and poll to completion",
-    { timeout: 1200_000 },
+    { timeout: scaleTimeout(1200_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/grok-imagine-reference-bakeoff");
 

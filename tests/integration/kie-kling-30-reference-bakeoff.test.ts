@@ -9,6 +9,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 // Reference-video bake-off: Kling 3.0 (fourth column).
 // Companion to kie-grok-imagine-reference-bakeoff.test.ts,
@@ -56,7 +57,7 @@ describe("kie kling-3.0 reference bake-off", () => {
 
   it(
     "should upload cat/man/beach references, run kling-3.0/video with named kling_elements, and poll to completion",
-    { timeout: 1200_000 },
+    { timeout: scaleTimeout(1200_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/kling-30-reference-bakeoff");
 

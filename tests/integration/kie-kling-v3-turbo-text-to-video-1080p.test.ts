@@ -7,6 +7,7 @@ import {
 } from "../harness";
 import { createKie } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 const KLING_V3_TURBO_TEXT_TO_VIDEO_1080P_REQUEST = {
   model: "kling/v3-turbo-text-to-video",
@@ -27,7 +28,7 @@ describe("kie kling/v3-turbo-text-to-video 1080p/10s integration", () => {
 
   it(
     "creates a 1080p/10s task and polls to a successful media result",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPolly("kie/kling-v3-turbo-text-to-video-1080p");
 

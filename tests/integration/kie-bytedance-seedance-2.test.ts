@@ -8,6 +8,7 @@ import {
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { modelInputSchemas } from "../../packages/provider/kie/src/model-schemas";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 describe("kie bytedance/seedance-2 integration", () => {
   let ctx: PollyContext;
@@ -18,7 +19,7 @@ describe("kie bytedance/seedance-2 integration", () => {
 
   it(
     "should create a text-to-video task and poll to completion",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPolly("kie/bytedance-seedance-2");
 

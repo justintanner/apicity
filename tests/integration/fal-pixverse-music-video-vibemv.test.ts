@@ -5,6 +5,7 @@ import {
   teardownPolly,
   type PollyContext,
 } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 // This endpoint downloads `audio_url` server-side and refuses a data URL
 // (422 file_download_error, "Failed to download the file"), so the source is
@@ -22,15 +23,19 @@ describe("fal PixVerse VibeMV music video", () => {
   afterEach(async () => {
     await teardownPolly(ctx);
   });
-  it("turns our music fixture into a music video", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 900000,
-    });
-    // No prompt field: the owned audio above is the whole input.
-    const result = await provider.run.pixverse.musicVideo.vibemv({
-      audio_url: SOURCE_AUDIO_URL,
-    });
-    expect(result.video.url).toMatch(/^https?:\/\//);
-  }, 900000);
+  it(
+    "turns our music fixture into a music video",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 900000,
+      });
+      // No prompt field: the owned audio above is the whole input.
+      const result = await provider.run.pixverse.musicVideo.vibemv({
+        audio_url: SOURCE_AUDIO_URL,
+      });
+      expect(result.video.url).toMatch(/^https?:\/\//);
+    },
+    scaleTimeout(900000)
+  );
 });

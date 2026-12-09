@@ -12,6 +12,7 @@ import {
 import { buildReconciliationManifest } from "../../scripts/lib/kie-pricing-reconciliation.mjs";
 import { feedDrift } from "../../scripts/lib/kie-feed-drift.mjs";
 import happyWan from "../fixtures/kie-pricing-evidence/happywan-2026-12-08.json";
+import { scaleTimeout } from "../time-scale";
 
 // scripts/kie-feed-drift.mjs compares the table with a live pull, which CI cannot
 // make. These hold its comparator to the frozen pull and to the rows one live pull
@@ -1500,7 +1501,7 @@ describe("KIE feed drift", () => {
       promisify(execFile)(
         process.execPath,
         ["--import", "tsx", "scripts/kie-feed-drift.mjs", ...args],
-        { timeout: 25_000 }
+        { timeout: scaleTimeout(25_000) }
       ).then(
         ({ stdout }) => ({ code: 0, stdout }),
         (error: { code: number; stdout: string; stderr: string }) => ({
@@ -1509,81 +1510,97 @@ describe("KIE feed drift", () => {
         })
       );
 
-    it("exits 0 when every cell agrees", async () => {
-      const { code, stdout } = await run([
-        "--snapshot",
-        FIXTURE,
-        "--metadata",
-        FIXTURE,
-      ]);
-      expect(stdout).toContain("142 agree, 0 differ");
-      expect(code).toBe(0);
-    }, 30_000);
-
-    it("exits 1 and names the cell when one differs", async () => {
-      const dir = await mkdtemp(path.join(tmpdir(), "kie-feed-drift-test-"));
-      try {
-        const snapshot = JSON.parse(await readFile(FIXTURE, "utf8")) as {
-          records: Array<{ raw: Row["official"] }>;
-        };
-        const row = snapshot.records.find(
-          ({ raw }) =>
-            raw.modelDescription.trim() === "Vidu Q4, image-to-video, 540p"
-        );
-        if (!row) throw new Error("fixture lost its Vidu Q4 row");
-        row.raw.usdPrice = "0.05";
-        row.raw.creditPrice = "10";
-        const file = path.join(dir, "snapshot.json");
-        await writeFile(file, JSON.stringify(snapshot));
+    it(
+      "exits 0 when every cell agrees",
+      async () => {
         const { code, stdout } = await run([
           "--snapshot",
-          file,
+          FIXTURE,
           "--metadata",
-          file,
+          FIXTURE,
         ]);
-        expect(stdout).toContain(
-          "DIFFER Vidu Q4, image-to-video, 540p | vidu-q4/image-to-video 540p | table 0.036 | feed 0.05"
-        );
-        expect(code).toBe(1);
-      } finally {
-        await rm(dir, { recursive: true, force: true });
-      }
-    }, 30_000);
-
-    it("prints a notice and exits 0 when a watched row is gone", async () => {
-      const dir = await mkdtemp(path.join(tmpdir(), "kie-feed-drift-test-"));
-      try {
-        const argon =
-          "tests/fixtures/kie-pricing-evidence/feed-drift-2026-11-19.json";
-        const snapshot = JSON.parse(await readFile(argon, "utf8")) as {
-          records: Array<{ raw: Row["official"] }>;
-        };
-        snapshot.records = snapshot.records.filter(
-          ({ raw }) =>
-            raw.modelDescription !== "Gemini 4 Argon, Chat, Cached Input"
-        );
-        const file = path.join(dir, "snapshot.json");
-        await writeFile(file, JSON.stringify(snapshot));
-        const { code, stdout } = await run([
-          "--snapshot",
-          file,
-          "--metadata",
-          file,
-        ]);
-        expect(stdout).toContain("2 agree, 0 differ");
-        expect(stdout).toContain(
-          "NOTICE gemini-4-argon-cached-input matched no row of this pull"
-        );
+        expect(stdout).toContain("142 agree, 0 differ");
         expect(code).toBe(0);
-      } finally {
-        await rm(dir, { recursive: true, force: true });
-      }
-    }, 30_000);
+      },
+      scaleTimeout(30_000)
+    );
 
-    it("exits 2 when it cannot run", async () => {
-      const { code, stdout } = await run(["--snapshot", FIXTURE]);
-      expect(stdout).toContain("--snapshot and --metadata go together");
-      expect(code).toBe(2);
-    }, 30_000);
+    it(
+      "exits 1 and names the cell when one differs",
+      async () => {
+        const dir = await mkdtemp(path.join(tmpdir(), "kie-feed-drift-test-"));
+        try {
+          const snapshot = JSON.parse(await readFile(FIXTURE, "utf8")) as {
+            records: Array<{ raw: Row["official"] }>;
+          };
+          const row = snapshot.records.find(
+            ({ raw }) =>
+              raw.modelDescription.trim() === "Vidu Q4, image-to-video, 540p"
+          );
+          if (!row) throw new Error("fixture lost its Vidu Q4 row");
+          row.raw.usdPrice = "0.05";
+          row.raw.creditPrice = "10";
+          const file = path.join(dir, "snapshot.json");
+          await writeFile(file, JSON.stringify(snapshot));
+          const { code, stdout } = await run([
+            "--snapshot",
+            file,
+            "--metadata",
+            file,
+          ]);
+          expect(stdout).toContain(
+            "DIFFER Vidu Q4, image-to-video, 540p | vidu-q4/image-to-video 540p | table 0.036 | feed 0.05"
+          );
+          expect(code).toBe(1);
+        } finally {
+          await rm(dir, { recursive: true, force: true });
+        }
+      },
+      scaleTimeout(30_000)
+    );
+
+    it(
+      "prints a notice and exits 0 when a watched row is gone",
+      async () => {
+        const dir = await mkdtemp(path.join(tmpdir(), "kie-feed-drift-test-"));
+        try {
+          const argon =
+            "tests/fixtures/kie-pricing-evidence/feed-drift-2026-11-19.json";
+          const snapshot = JSON.parse(await readFile(argon, "utf8")) as {
+            records: Array<{ raw: Row["official"] }>;
+          };
+          snapshot.records = snapshot.records.filter(
+            ({ raw }) =>
+              raw.modelDescription !== "Gemini 4 Argon, Chat, Cached Input"
+          );
+          const file = path.join(dir, "snapshot.json");
+          await writeFile(file, JSON.stringify(snapshot));
+          const { code, stdout } = await run([
+            "--snapshot",
+            file,
+            "--metadata",
+            file,
+          ]);
+          expect(stdout).toContain("2 agree, 0 differ");
+          expect(stdout).toContain(
+            "NOTICE gemini-4-argon-cached-input matched no row of this pull"
+          );
+          expect(code).toBe(0);
+        } finally {
+          await rm(dir, { recursive: true, force: true });
+        }
+      },
+      scaleTimeout(30_000)
+    );
+
+    it(
+      "exits 2 when it cannot run",
+      async () => {
+        const { code, stdout } = await run(["--snapshot", FIXTURE]);
+        expect(stdout).toContain("--snapshot and --metadata go together");
+        expect(code).toBe(2);
+      },
+      scaleTimeout(30_000)
+    );
   });
 });

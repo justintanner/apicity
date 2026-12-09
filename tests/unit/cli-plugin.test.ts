@@ -15,6 +15,7 @@ import { tmpdir } from "node:os";
 import { delimiter, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { scaleTimeout } from "../time-scale";
 
 // AC-11 / REQ-012 / EX-13: the committed `.claude-plugin/` tree. Everything
 // here reads the repository's own files and runs the hook as Claude Code
@@ -380,7 +381,7 @@ describe("claude plugin validate", () => {
       expect(plugin.json.success).toBe(true);
       expect(plugin.code).toBe(0);
     },
-    30_000
+    scaleTimeout(30_000)
   );
 });
 

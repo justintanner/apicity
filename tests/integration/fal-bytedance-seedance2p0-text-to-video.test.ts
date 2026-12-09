@@ -6,6 +6,7 @@ import {
 } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalSeedance2p0TextToVideoRequestSchema } from "@apicity/fal/zod";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal bytedance seedance2p0 text-to-video integration", () => {
   let ctx: PollyContext;
@@ -18,27 +19,31 @@ describe("fal bytedance seedance2p0 text-to-video integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should generate a short 480p video from a text prompt", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 300000,
-    });
+  it(
+    "should generate a short 480p video from a text prompt",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 300000,
+      });
 
-    const result = await provider.run.bytedance.seedance2p0.textToVideo({
-      prompt:
-        "A white odd-eyed cat blinks slowly and tilts its head, soft breeze through fur, cinematic close-up.",
-      resolution: "480p",
-      duration: "4",
-      aspect_ratio: "1:1",
-      generate_audio: false,
-    });
+      const result = await provider.run.bytedance.seedance2p0.textToVideo({
+        prompt:
+          "A white odd-eyed cat blinks slowly and tilts its head, soft breeze through fur, cinematic close-up.",
+        resolution: "480p",
+        duration: "4",
+        aspect_ratio: "1:1",
+        generate_audio: false,
+      });
 
-    expect(result).toBeDefined();
-    expect(result.video).toBeDefined();
-    expect(typeof result.video.url).toBe("string");
-    expect(result.video.url.startsWith("http")).toBe(true);
-    expect(typeof result.seed).toBe("number");
-  }, 300000);
+      expect(result).toBeDefined();
+      expect(result.video).toBeDefined();
+      expect(typeof result.video.url).toBe("string");
+      expect(result.video.url.startsWith("http")).toBe(true);
+      expect(typeof result.seed).toBe("number");
+    },
+    scaleTimeout(300000)
+  );
 
   it("should validate a valid payload", () => {
     const provider = createFal({ apiKey: "fal-test-key" });

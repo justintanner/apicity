@@ -8,6 +8,7 @@ import {
 } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalXaiGrokImagineVideoEditVideoRequestSchema } from "@apicity/fal/zod";
+import { scaleTimeout } from "../time-scale";
 
 describe("fal xai/grok-imagine-video edit-video integration", () => {
   let ctx: PollyContext;
@@ -20,32 +21,36 @@ describe("fal xai/grok-imagine-video edit-video integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should edit a video", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 900000,
-    });
+  it(
+    "should edit a video",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 900000,
+      });
 
-    const fixturePath = path.resolve(
-      import.meta.dirname,
-      "..",
-      "fixtures",
-      "jump.mp4"
-    );
-    const b64 = fs.readFileSync(fixturePath).toString("base64");
-    const videoDataUrl = `data:video/mp4;base64,${b64}`;
+      const fixturePath = path.resolve(
+        import.meta.dirname,
+        "..",
+        "fixtures",
+        "jump.mp4"
+      );
+      const b64 = fs.readFileSync(fixturePath).toString("base64");
+      const videoDataUrl = `data:video/mp4;base64,${b64}`;
 
-    const result = await provider.run.xai.grokImagineVideo.editVideo({
-      prompt: "Colorize the video with warm sunset tones",
-      video_url: videoDataUrl,
-      resolution: "480p",
-    });
+      const result = await provider.run.xai.grokImagineVideo.editVideo({
+        prompt: "Colorize the video with warm sunset tones",
+        video_url: videoDataUrl,
+        resolution: "480p",
+      });
 
-    expect(result).toBeDefined();
-    expect(result.video).toBeDefined();
-    expect(typeof result.video.url).toBe("string");
-    expect(result.video.url.startsWith("http")).toBe(true);
-  }, 900000);
+      expect(result).toBeDefined();
+      expect(result.video).toBeDefined();
+      expect(typeof result.video.url).toBe("string");
+      expect(result.video.url.startsWith("http")).toBe(true);
+    },
+    scaleTimeout(900000)
+  );
 
   it("should validate a valid payload", () => {
     const provider = createFal({ apiKey: "fal-test-key" });

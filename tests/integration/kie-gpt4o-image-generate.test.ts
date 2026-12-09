@@ -2,6 +2,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createKie, type Gpt4oImageGenerateRequest } from "@apicity/kie";
 import { mintKieGpt4oImageOtp, TEST_PAYGATE_SECRET } from "../harness";
+import { scaleTimeout } from "../time-scale";
 
 describe("kie gpt4o-image generate integration", () => {
   let ctx: PollyContext;
@@ -12,7 +13,7 @@ describe("kie gpt4o-image generate integration", () => {
 
   it(
     "should create a 4o Image generation task",
-    { timeout: 600_000 },
+    { timeout: scaleTimeout(600_000) },
     async () => {
       ctx = setupPolly("kie/gpt4o-image-generate");
 

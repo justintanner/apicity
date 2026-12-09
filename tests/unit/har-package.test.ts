@@ -11,6 +11,7 @@ import {
   type Har,
   type PersistedHarRecording,
 } from "@apicity/har";
+import { scaleTimeout } from "../time-scale";
 
 const timing = { startedAt: "2026-10-24T00:00:00.000Z", durationMs: 7 };
 const request = (body: BodyInit, contentType = "application/json") =>
@@ -370,21 +371,25 @@ const files = readdirSync(root, { recursive: true }).filter(
 describe("committed corpus parity", () => {
   // A whole-corpus scan: under a parallel full-suite replay it took half the
   // default 30 s, so it carries its own timeout (ac-zpa6nt).
-  it("is idempotent across the committed corpus and leaves clean recordings unchanged", () => {
-    let unchanged = 0;
-    for (const file of files) {
-      const har = JSON.parse(
-        readFileSync(path.join(root, file), "utf8")
-      ) as Har;
-      const before = JSON.stringify(har);
-      scrubHar(har);
-      const after = JSON.stringify(har);
-      if (before === after) unchanged++;
-      scrubHar(har);
-      expect(JSON.stringify(har), file).toBe(after);
-    }
-    expect(unchanged).toBeGreaterThan(3);
-  }, 120_000);
+  it(
+    "is idempotent across the committed corpus and leaves clean recordings unchanged",
+    () => {
+      let unchanged = 0;
+      for (const file of files) {
+        const har = JSON.parse(
+          readFileSync(path.join(root, file), "utf8")
+        ) as Har;
+        const before = JSON.stringify(har);
+        scrubHar(har);
+        const after = JSON.stringify(har);
+        if (before === after) unchanged++;
+        scrubHar(har);
+        expect(JSON.stringify(har), file).toBe(after);
+      }
+      expect(unchanged).toBeGreaterThan(3);
+    },
+    scaleTimeout(120_000)
+  );
   it("matches identity and directory names for three committed recordings", () => {
     const matches = [
       "anthropic_2966493235/batches-list_981440878/recording.har",
@@ -674,18 +679,22 @@ describe("generic credential body keys", () => {
       scrubEntry(entry);
       expect(entry.response.content.text).toBe(text);
     });
-    it("stays linear on a long document", () => {
-      const text = JSON.stringify({
-        a: "x".repeat(32_000_000),
-        b: '"'.repeat(4_000_000),
-        items: Array.from({ length: 200_000 }, (_, i) => ({ key: `v${i}` })),
-      });
-      const entry = { response: { content: { text } } };
-      const started = performance.now();
-      scrubEntry(entry);
-      expect(performance.now() - started).toBeLessThan(20_000);
-      expect(entry.response.content.text).toBe(text);
-    }, 30_000);
+    it(
+      "stays linear on a long document",
+      () => {
+        const text = JSON.stringify({
+          a: "x".repeat(32_000_000),
+          b: '"'.repeat(4_000_000),
+          items: Array.from({ length: 200_000 }, (_, i) => ({ key: `v${i}` })),
+        });
+        const entry = { response: { content: { text } } };
+        const started = performance.now();
+        scrubEntry(entry);
+        expect(performance.now() - started).toBeLessThan(20_000);
+        expect(entry.response.content.text).toBe(text);
+      },
+      scaleTimeout(30_000)
+    );
   });
   describe("in a form-encoded body", () => {
     const FORM = "application/x-www-form-urlencoded";
@@ -841,12 +850,16 @@ describe("generic credential body keys", () => {
       expect(JSON.stringify(har)).toBe(once);
     });
 
-    it("stays linear on a form with millions of fields", () => {
-      const text = "a=1&".repeat(4_000_000);
-      const started = performance.now();
-      expect(scrubbed(text, FORM)).toBe(text);
-      expect(performance.now() - started).toBeLessThan(20_000);
-    }, 30_000);
+    it(
+      "stays linear on a form with millions of fields",
+      () => {
+        const text = "a=1&".repeat(4_000_000);
+        const started = performance.now();
+        expect(scrubbed(text, FORM)).toBe(text);
+        expect(performance.now() - started).toBeLessThan(20_000);
+      },
+      scaleTimeout(30_000)
+    );
   });
   it("redacts input/context for local failures with no exchange", () => {
     const har: Har = {

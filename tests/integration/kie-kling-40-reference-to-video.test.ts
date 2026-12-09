@@ -11,6 +11,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { Kling40TaskResultJsonSchema } from "@apicity/kie/zod";
+import { scaleTimeout } from "../time-scale";
 
 async function uploadFixture(
   provider: ReturnType<typeof createKie>,
@@ -40,7 +41,7 @@ describe("kie kling-4.0/reference-to-video integration", () => {
 
   it(
     "animates an image subject and polls to a successful video",
-    { timeout: 1_900_000 },
+    { timeout: scaleTimeout(1_900_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/kling-40-reference-to-video");
 

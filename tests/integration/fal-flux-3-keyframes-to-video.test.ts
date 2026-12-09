@@ -8,6 +8,7 @@ import {
 } from "../harness";
 import { createFal } from "@apicity/fal";
 import { FalFlux3KeyframesToVideoRequestSchema } from "@apicity/fal/zod";
+import { scaleTimeout } from "../time-scale";
 
 function imageDataUrl(name: string): string {
   const fixturePath = path.resolve(import.meta.dirname, "..", "fixtures", name);
@@ -27,26 +28,30 @@ describe("fal FLUX 3 keyframes-to-video integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("should generate a video guided by ordered keyframes", async () => {
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-      timeout: 900000,
-    });
+  it(
+    "should generate a video guided by ordered keyframes",
+    async () => {
+      const provider = createFal({
+        apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+        timeout: 900000,
+      });
 
-    const result = await provider.run.blackforestlabs.flux3.keyframesToVideo({
-      prompt: "A person transforms into a cat in one continuous shot",
-      keyframes: [
-        { image_url: imageDataUrl("man.jpg"), frame_index: 0 },
-        { image_url: imageDataUrl("cat1.jpg"), frame_index: 48 },
-        { image_url: imageDataUrl("cat2.jpg"), frame_index: 96 },
-      ],
-      resolution: "720p",
-      duration: 5,
-      generate_audio: false,
-    });
+      const result = await provider.run.blackforestlabs.flux3.keyframesToVideo({
+        prompt: "A person transforms into a cat in one continuous shot",
+        keyframes: [
+          { image_url: imageDataUrl("man.jpg"), frame_index: 0 },
+          { image_url: imageDataUrl("cat1.jpg"), frame_index: 48 },
+          { image_url: imageDataUrl("cat2.jpg"), frame_index: 96 },
+        ],
+        resolution: "720p",
+        duration: 5,
+        generate_audio: false,
+      });
 
-    expect(result.video.url.startsWith("http")).toBe(true);
-  }, 900000);
+      expect(result.video.url.startsWith("http")).toBe(true);
+    },
+    scaleTimeout(900000)
+  );
 
   it("should validate a representative payload", () => {
     const result = FalFlux3KeyframesToVideoRequestSchema.safeParse({

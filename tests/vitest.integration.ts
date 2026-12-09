@@ -1,6 +1,7 @@
 /// <reference types="vitest" />
 import { defineConfig } from "vitest/config";
 import path from "path";
+import { scaleTimeout } from "./time-scale";
 
 export default defineConfig({
   test: {
@@ -12,7 +13,12 @@ export default defineConfig({
       "tests/unit/**/*.test.{ts,tsx}",
     ],
     exclude: ["node_modules", "dist"],
-    testTimeout: 30000,
+    // Both limits go through APICITY_TEST_TIME_SCALE (tests/time-scale.ts).
+    // At the default scale of 1 they are exactly what they were before the
+    // knob existed: 30000 for a test and Vitest's own 10000 default for a
+    // hook, written out here so the hook limit is visible and scaled too.
+    testTimeout: scaleTimeout(30000),
+    hookTimeout: scaleTimeout(10000),
     fileParallelism: true,
     setupFiles: ["tests/integration-setup.ts"],
     alias: {

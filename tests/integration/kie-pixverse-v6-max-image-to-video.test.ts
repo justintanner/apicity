@@ -11,6 +11,7 @@ import {
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { PixverseV6MaxTaskResultJsonSchema } from "@apicity/kie/zod";
+import { scaleTimeout } from "../time-scale";
 
 // Paid recording under the ac-hp0emr batch budget: one 1 s 360p clip without
 // audio from the cat1.jpg first frame, 4.8 credits ($0.024), the cheapest
@@ -24,7 +25,7 @@ describe("kie pixverse-v6-max/image-to-video integration", () => {
 
   it(
     "uploads a first frame, creates an image-to-video task and polls to a successful video",
-    { timeout: 1_500_000 },
+    { timeout: scaleTimeout(1_500_000) },
     async () => {
       ctx = setupPollyForFileUploads("kie/pixverse-v6-max-image-to-video");
 

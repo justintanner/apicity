@@ -19,6 +19,7 @@ import {
 } from "@apicity/har";
 import { runHarCommand } from "../../packages/cli/src/har";
 import { main as promote } from "../../scripts/har-promote.mjs";
+import { scaleTimeout } from "../time-scale";
 
 const dirs: string[] = [];
 const captures: HarCapture[] = [];
@@ -1266,22 +1267,28 @@ describe("the CLI reads old and new captures", () => {
     expect(await readdir(root)).toEqual([]);
   });
 
-  it("har report reads every shape", async () => {
-    const files = await capturedFiles();
-    const dir = await mkdtemp(join(tmpdir(), "apicity-cost-evidence-report-"));
-    dirs.push(dir);
-    let n = 0;
-    for (const file of files) {
-      await writeFile(join(dir, `${++n}.har`), await readFile(file));
-    }
-    expect(await readdir(dir)).toHaveLength(4);
-    const { writer: w, out, err } = writer();
-    const exit = await runHarCommand(["report", dir, "--json"], w, {
-      env: {},
-    } as never);
-    expect(exit, err.join("")).toBe(0);
-    const report = JSON.parse(out.join(""));
-    expect(report.ok).toBe(true);
-    expect(report.data.inputs).toMatchObject({ files: 4, annotatedFiles: 4 });
-  }, 120_000);
+  it(
+    "har report reads every shape",
+    async () => {
+      const files = await capturedFiles();
+      const dir = await mkdtemp(
+        join(tmpdir(), "apicity-cost-evidence-report-")
+      );
+      dirs.push(dir);
+      let n = 0;
+      for (const file of files) {
+        await writeFile(join(dir, `${++n}.har`), await readFile(file));
+      }
+      expect(await readdir(dir)).toHaveLength(4);
+      const { writer: w, out, err } = writer();
+      const exit = await runHarCommand(["report", dir, "--json"], w, {
+        env: {},
+      } as never);
+      expect(exit, err.join("")).toBe(0);
+      const report = JSON.parse(out.join(""));
+      expect(report.ok).toBe(true);
+      expect(report.data.inputs).toMatchObject({ files: 4, annotatedFiles: 4 });
+    },
+    scaleTimeout(120_000)
+  );
 });

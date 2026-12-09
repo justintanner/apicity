@@ -43,6 +43,10 @@ const MAX_MEDIA_BYTES = 45 * 1024 * 1024;
 const MEDIA_DOWNLOAD_TIMEOUT_MS = 30_000;
 // Telegram allows ~1 message/second per chat.
 const SEND_SPACING_MS = 1100;
+// One retry, after this wait, for a Bot API call whose fetch threw (the request
+// got no HTTP response: DNS, connect timeout, reset). CI run 48280407684 failed
+// its endpoint-telegram job on one such connect timeout to api.telegram.org.
+const NETWORK_RETRY_DELAY_MS = 5_000;
 
 const CREDIT_URL_PATTERNS = [
   /\/credit/i,
@@ -160,6 +164,13 @@ interface LivePollOptions {
   fetchImpl: typeof fetch;
   sleepImpl: (ms: number) => Promise<void>;
   now: () => number;
+}
+
+// The send path's network and clock, injectable so a test can drive the retry
+// without a real request or a real wait.
+export interface TelegramSendOptions {
+  fetchImpl: typeof fetch;
+  sleepImpl: (ms: number) => Promise<void>;
 }
 
 function escapeHtml(text: string): string {
@@ -1869,11 +1880,18 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+// A fetch that throws gets ONE retry after NETWORK_RETRY_DELAY_MS; a second
+// throw propagates and fails the run. An HTTP error response is not retried
+// here (429 has its own retry_after loop below). The request may have reached
+// Telegram before the connection broke, so the retry can duplicate a message:
+// acceptable for a notification, and the observed failure was a connect timeout.
 async function telegramApi(
   botToken: string,
   method: string,
   payload: FormData | Record<string, unknown>,
-  attempt = 0
+  options: TelegramSendOptions,
+  attempt = 0,
+  networkRetried = false
 ): Promise<Response> {
   const url = `https://api.telegram.org/bot${botToken}/${method}`;
   const init: RequestInit =
@@ -1885,15 +1903,36 @@ async function telegramApi(
           body: JSON.stringify(payload),
         };
 
-  const response = await fetch(url, init);
+  // Called unbound, as the default global fetch expects.
+  const { fetchImpl } = options;
+  let response: Response;
+  try {
+    response = await fetchImpl(url, init);
+  } catch (error) {
+    if (networkRetried) throw error;
+    console.warn(
+      `Telegram ${method} got no response ` +
+        `(${error instanceof Error ? error.message : String(error)}); ` +
+        `retrying once in ${NETWORK_RETRY_DELAY_MS} ms`
+    );
+    await options.sleepImpl(NETWORK_RETRY_DELAY_MS);
+    return telegramApi(botToken, method, payload, options, attempt, true);
+  }
 
   if (response.status === 429 && attempt < 2) {
     const body = (await response.json().catch(() => null)) as {
       parameters?: { retry_after?: number };
     } | null;
     const retryAfter = body?.parameters?.retry_after ?? 5;
-    await sleep((retryAfter + 1) * 1000);
-    return telegramApi(botToken, method, payload, attempt + 1);
+    await options.sleepImpl((retryAfter + 1) * 1000);
+    return telegramApi(
+      botToken,
+      method,
+      payload,
+      options,
+      attempt + 1,
+      networkRetried
+    );
   }
 
   return response;
@@ -1903,13 +1942,19 @@ async function sendChunk(
   botToken: string,
   chatId: string,
   recordingName: string,
-  chunk: string
+  chunk: string,
+  options: TelegramSendOptions
 ): Promise<void> {
-  const response = await telegramApi(botToken, "sendMessage", {
-    chat_id: chatId,
-    text: chunk,
-    parse_mode: "HTML",
-  });
+  const response = await telegramApi(
+    botToken,
+    "sendMessage",
+    {
+      chat_id: chatId,
+      text: chunk,
+      parse_mode: "HTML",
+    },
+    options
+  );
 
   if (!response.ok) {
     const body = await response.text();
@@ -1919,12 +1964,15 @@ async function sendChunk(
   }
 }
 
-async function resolveMediaBuffer(item: TelegramMediaItem): Promise<Buffer> {
+async function resolveMediaBuffer(
+  item: TelegramMediaItem,
+  fetchImpl: typeof fetch
+): Promise<Buffer> {
   if (item.source.type === "base64") {
     return Buffer.from(item.source.data, "base64");
   }
 
-  const response = await fetch(item.source.url, {
+  const response = await fetchImpl(item.source.url, {
     signal: AbortSignal.timeout(MEDIA_DOWNLOAD_TIMEOUT_MS),
   });
   if (!response.ok) {
@@ -1950,9 +1998,10 @@ const SEND_METHOD_BY_KIND: Record<TelegramMediaItem["kind"], string> = {
 async function sendMediaItem(
   botToken: string,
   chatId: string,
-  item: TelegramMediaItem
+  item: TelegramMediaItem,
+  options: TelegramSendOptions
 ): Promise<void> {
-  const bytes = await resolveMediaBuffer(item);
+  const bytes = await resolveMediaBuffer(item, options.fetchImpl);
   const form = new FormData();
   form.append("chat_id", chatId);
   form.append("caption", item.caption);
@@ -1965,7 +2014,8 @@ async function sendMediaItem(
   const response = await telegramApi(
     botToken,
     SEND_METHOD_BY_KIND[item.kind],
-    form
+    form,
+    options
   );
   if (!response.ok) {
     throw new Error(`${response.status} ${await response.text()}`);
@@ -1978,10 +2028,11 @@ async function sendMediaWithFallback(
   botToken: string,
   chatId: string,
   recordingName: string,
-  item: TelegramMediaItem
+  item: TelegramMediaItem,
+  options: TelegramSendOptions
 ): Promise<void> {
   try {
-    await sendMediaItem(botToken, chatId, item);
+    await sendMediaItem(botToken, chatId, item, options);
     return;
   } catch (error) {
     console.warn(
@@ -1996,7 +2047,7 @@ async function sendMediaWithFallback(
       : `${escapeHtml(item.caption)}\n<i>(${escapeHtml(item.mime)} attachment could not be uploaded)</i>`;
 
   try {
-    await sendChunk(botToken, chatId, recordingName, fallback);
+    await sendChunk(botToken, chatId, recordingName, fallback, options);
   } catch (error) {
     console.warn(
       `Media fallback message failed for ${recordingName}: ` +
@@ -2008,22 +2059,28 @@ async function sendMediaWithFallback(
 export async function sendTelegramHarnessMessages(
   botToken: string,
   chatId: string,
-  messages: TelegramHarnessMessage[]
+  messages: TelegramHarnessMessage[],
+  overrides: Partial<TelegramSendOptions> = {}
 ): Promise<void> {
+  const options: TelegramSendOptions = {
+    fetchImpl: overrides.fetchImpl ?? fetch,
+    sleepImpl: overrides.sleepImpl ?? sleep,
+  };
   let first = true;
   for (const message of messages) {
     for (const chunk of message.chunks) {
-      if (!first) await sleep(SEND_SPACING_MS);
+      if (!first) await options.sleepImpl(SEND_SPACING_MS);
       first = false;
-      await sendChunk(botToken, chatId, message.recordingName, chunk);
+      await sendChunk(botToken, chatId, message.recordingName, chunk, options);
     }
     for (const item of message.media) {
-      await sleep(SEND_SPACING_MS);
+      await options.sleepImpl(SEND_SPACING_MS);
       await sendMediaWithFallback(
         botToken,
         chatId,
         message.recordingName,
-        item
+        item,
+        options
       );
     }
   }

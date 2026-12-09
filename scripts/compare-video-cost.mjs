@@ -1493,9 +1493,11 @@ export const lineup = [
     },
     audio: "yes",
   },
-  // gemini-omni video-to-video — flat per video by resolution. `duration` is
-  // required by the schema but ignored upstream when a video clip is supplied,
-  // so these rows keep it pinned and stay flat across the duration columns.
+  // gemini-omni video-to-video — per second of the INPUT video by resolution
+  // since KIE's 2026-12-09 reprice. `duration` is required by the schema but
+  // ignored upstream when a video clip is supplied, so these rows keep it
+  // pinned and pass each column's seconds as costHints.durationSeconds, the
+  // input video's length (see durationHints below).
   {
     ...createTaskEndpointAssociation,
     label: "gemini-omni v2v 720p",
@@ -1557,8 +1559,9 @@ const HINT_DURATION_MODELS = new Set([
   "wan/2-2-animate-replace",
 ]);
 
-// Models that bill PER VIDEO off a fixed duration enum ("5" | "10" for Kling,
-// "6" | "10" for Hailuo, "4" | "6" | "8" | "10" as strings for gemini-omni):
+// Models that bill off a fixed duration enum ("5" | "10" for Kling, "6" |
+// "10" for Hailuo, "4" | "6" | "8" | "10" as strings for gemini-omni, whose
+// v2v rows bill the input video's length instead; see durationHints):
 // an 8s numeric request is not one upstream accepts, so patching the column's
 // duration in would produce a payload the schema rejects. Each row keeps the
 // tier its own payload names, which makes its columns flat by design — the
@@ -1617,11 +1620,17 @@ export function withDuration(payload, sec) {
 // clips' length too, because their entries bill (input video duration + output
 // video duration) x rate and fail closed without it — each such row declares
 // a clip as long as the column's output, so its cell reads (sec + sec) x rate.
-// Returns undefined for every other row, which `estimate` treats as absent.
+// The gemini-omni v2v rows bill the input video's length, which the column's
+// seconds declare. Returns undefined for every other row, which `estimate`
+// treats as absent.
 export function durationHints(payload, sec) {
   const clips = payload.input?.reference_video_urls;
+  const videoList = payload.input?.video_list;
   const hints = {
-    ...(HINT_DURATION_MODELS.has(payload.model)
+    ...(HINT_DURATION_MODELS.has(payload.model) ||
+    (payload.model === "gemini-omni-video" &&
+      Array.isArray(videoList) &&
+      videoList.length > 0)
       ? { durationSeconds: sec }
       : {}),
     ...(Array.isArray(clips) && clips.length > 0

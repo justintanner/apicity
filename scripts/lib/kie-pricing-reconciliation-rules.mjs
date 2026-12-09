@@ -127,7 +127,33 @@ const KLING_REPRICED_2026_11_05 = Object.freeze({
 const KLING_REPRICE_PROVENANCE =
   "tests/fixtures/kie-pricing-evidence/feed-drift-2026-11-05.json: the feed and page read 2026-11-05 print the new credit figures";
 
+// KIE republished gemini-omni-video and google/gemini-omni-flash-1-1 per second
+// of output by resolution on 2026-12-09, the shape google/gemini-omni-flash-1-2
+// has, so their frozen September per-video rows no longer say what KIE bills
+// (ac-8xslvw).
+const GEMINI_OMNI_PER_SECOND_2026_12_09 = Object.freeze({
+  "gemini-omni-video": ["720p", "1080p", "4k"],
+  "google/gemini-omni-flash-1-1": ["360p", "720p", "1080p", "4k"],
+});
+const GEMINI_OMNI_PER_SECOND_PROVENANCE = Object.freeze({
+  "gemini-omni-video":
+    "tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json: feed rows and models pricingDesc read 2026-12-09: 9/10/22 credits = 0.045/0.05/0.11 USD per output second at 720p/1080p/4k",
+  "google/gemini-omni-flash-1-1":
+    "tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json: feed rows and models pricingDesc read 2026-12-09: 4/9/10/22 credits = 0.02/0.045/0.05/0.11 USD per output second at 360p/720p/1080p/4k",
+});
+
 export const RUNTIME_VARIANT_EXCEPTIONS = Object.freeze([
+  ...Object.entries(GEMINI_OMNI_PER_SECOND_2026_12_09).flatMap(
+    ([key, variants]) =>
+      variants.map((variant) => ({
+        key,
+        variant,
+        status: "pricing-only",
+        provenance: GEMINI_OMNI_PER_SECOND_PROVENANCE[key],
+        rationale:
+          "KIE moved this model from per-video to per-second billing after the frozen September catalog; the dated feed capture supplies the rates. The September recording shows the old bill.",
+      }))
+  ),
   ...Object.entries(KLING_REPRICED_2026_11_05).flatMap(([key, variants]) =>
     variants.map((variant) => ({
       key,
@@ -1912,6 +1938,28 @@ const KNOWN_FALSE_MAPPING_RULES = Object.freeze([
       Object.hasOwn(KLING_REPRICED_2026_11_05, key ?? ""),
     message:
       "The frozen September Kling rates are superseded by the 2026-11-05 feed and product pages, after a promotion ended; see tests/fixtures/kie-pricing-evidence/feed-drift-2026-11-05.json.",
+  },
+  {
+    family: "gemini-omni-per-second-2026-12-09",
+    liveComparable: true,
+    matches: (description, key) =>
+      Object.hasOwn(GEMINI_OMNI_PER_SECOND_2026_12_09, key ?? "") &&
+      /(?:with|no) video input$/i.test(description.trim()),
+    message:
+      "The frozen September per-video Gemini Omni rows are superseded by the 2026-12-09 feed, product pages and models pricingDesc, which bill per output second by resolution; see tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json.",
+  },
+  {
+    // KIE launched Nano Banana 3 on 2026-12-09. Its rows ("nano-banana-3, 2K",
+    // "nano-banana-3-layer-decomposition, layer-decomposition, 8K") contain the
+    // legacy key nano-banana, so the longest-key pick read all eight as moves
+    // on it. Neither id is wrapped yet: ac-xxcb9k adds nano-banana-3 and
+    // replaces this entry with real cells. Not liveComparable, so the live
+    // comparison skips these rows too.
+    family: "nano-banana-3-unwrapped",
+    matches: (description) =>
+      /^nano-banana-3(?:-layer-decomposition)?,/i.test(description.trim()),
+    message:
+      "Nano Banana 3 (nano-banana-3 and nano-banana-3-layer-decomposition) is not wrapped by ApiCity yet; its rows are not the legacy nano-banana key. See tests/fixtures/kie-pricing-evidence/nano-banana-3-2026-12-09.json.",
   },
   {
     family: "wan-2-6-1080p-refreshed",

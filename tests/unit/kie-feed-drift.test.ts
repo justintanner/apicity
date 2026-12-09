@@ -1345,6 +1345,88 @@ describe("KIE feed drift", () => {
     }
   });
 
+  // KIE moved gemini-omni-video and google/gemini-omni-flash-1-1 to per-second
+  // billing by resolution on 2026-12-09, and launched Nano Banana 3, whose rows
+  // contain the legacy key nano-banana (ac-8xslvw). The dated pull holds both.
+  describe("the 2026-12-09 Gemini Omni reprice and Nano Banana 3 launch", () => {
+    interface FeedRow {
+      modelDescription: string;
+      creditPrice: string;
+      usdPrice: string;
+    }
+    const rowsOf = async (file: string): Promise<FeedRow[]> =>
+      (
+        JSON.parse(await readFile(file, "utf8")) as {
+          feed: { rows: FeedRow[] };
+        }
+      ).feed.rows;
+    const reportFor = async (rows: FeedRow[]) => {
+      const dir = await mkdtemp(path.join(tmpdir(), "kie-feed-drift-test-"));
+      try {
+        const file = path.join(dir, "snapshot.json");
+        await writeFile(
+          file,
+          JSON.stringify({
+            ...JSON.parse(await readFile(FIXTURE, "utf8")),
+            records: rows.map((raw) => ({
+              occurrenceId: `sha256:${raw.modelDescription}#1`,
+              rowHash: `sha256:${raw.modelDescription}`,
+              semanticKey: `sha256:${raw.modelDescription}`,
+              raw,
+            })),
+          })
+        );
+        return report(
+          await build({ snapshotPath: file, metadataPath: file, live: true })
+        );
+      } finally {
+        await rm(dir, { recursive: true, force: true });
+      }
+    };
+
+    it("compares every per-second Gemini Omni row with its resolution cell", async () => {
+      const rows = await rowsOf(
+        "tests/fixtures/kie-pricing-evidence/gemini-omni-per-second-2026-12-09.json"
+      );
+      expect(rows).toHaveLength(7);
+      const result = await reportFor(rows);
+      expect(result.differ).toEqual([]);
+      expect(result.notCompared).toEqual([]);
+      expect(result.same).toBe(7);
+
+      const moved = await reportFor(
+        rows.map((row) =>
+          row.modelDescription === "gemini-omni-video, video, 720p"
+            ? { ...row, creditPrice: "10", usdPrice: "0.05" }
+            : row
+        )
+      );
+      expect(moved.differ).toEqual([
+        expect.objectContaining({
+          key: "gemini-omni-video",
+          variant: "720p",
+          tableUsd: 0.045,
+        }),
+      ]);
+    });
+
+    it("leaves Nano Banana 3 rows uncompared instead of reading them as nano-banana", async () => {
+      const rows = await rowsOf(
+        "tests/fixtures/kie-pricing-evidence/nano-banana-3-2026-12-09.json"
+      );
+      expect(rows).toHaveLength(8);
+      const result = await reportFor(rows);
+      expect(result.compared).toBe(0);
+      expect(result.differ).toEqual([]);
+      expect(result.notCompared).toHaveLength(8);
+      for (const cell of result.notCompared) {
+        expect(cell.reason, cell.description).toContain(
+          "Nano Banana 3 (nano-banana-3 and nano-banana-3-layer-decomposition) is not wrapped"
+        );
+      }
+    });
+  });
+
   // Kie Image Upscale bills one tier by output pixels, which the request
   // cannot carry. Each row's representative case is the docs table's 1024 x
   // 1024 input at the factor that reaches its tier, so every row compares

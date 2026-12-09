@@ -561,12 +561,12 @@ the input image's aspect.
 `credits x the plan's credit value`. Four Google AI plan tiers set that value,
 and — where upstream documents it — the per-generation credit cost:
 
-| Tier            | Plan                                             | Credit value    | Notes                                                |
-| --------------- | ------------------------------------------------ | --------------- | ---------------------------------------------------- |
-| `plus`          | Google AI Plus, $4.99/mo, 200 credits            | `$0.025`/credit | The non-Ultra credit costs.                          |
-| `pro` (default) | Google AI Pro, $19.99/mo, 1,000 credits          | `$0.02`/credit  | The non-Ultra credit costs.                          |
-| `ultra-99`      | Google AI Ultra $99, $99.99/mo, 10,000 credits   | `$0.01`/credit  | Veo Lite/Fast credit costs are halved (10→5, 20→10). |
-| `ultra`         | Google AI Ultra $199, $199.99/mo, 25,000 credits | `$0.008`/credit | Veo Lite/Fast credit costs are halved (10→5, 20→10). |
+| Tier            | Plan                                             | Credit value    | Notes                                    |
+| --------------- | ------------------------------------------------ | --------------- | ---------------------------------------- |
+| `plus`          | Google AI Plus, $4.99/mo, 200 credits            | `$0.025`/credit | The non-Ultra credit costs.              |
+| `pro` (default) | Google AI Pro, $19.99/mo, 1,000 credits          | `$0.02`/credit  | The non-Ultra credit costs.              |
+| `ultra-99`      | Google AI Ultra $99, $99.99/mo, 10,000 credits   | `$0.01`/credit  | Veo Lite credit costs are halved (10→5). |
+| `ultra`         | Google AI Ultra $199, $199.99/mo, 25,000 credits | `$0.008`/credit | Veo Lite credit costs are halved (10→5). |
 
 Each credit value is the plan price divided by its monthly credits, rounded up
 as useapi.net rounds it, so the rounding only ever over-estimates. Google's own
@@ -583,39 +583,61 @@ the plan can pass `"plus"` for the upper bound:
 // default (omitted) — Pro basis
 c.estimate({
   provider: "googleflow",
-  payload: { model: "veo-3.1-fast", prompt: "a cat" },
-}).usd; // → 0.40  (20 credits × $0.02)
+  payload: { model: "veo-3.1-lite", prompt: "a cat" },
+}).usd; // → 0.20  (10 credits × $0.02)
 
 // Ultra $199 account
 c.estimate({
   provider: "googleflow",
-  payload: { model: "veo-3.1-fast", prompt: "a cat" },
+  payload: { model: "veo-3.1-lite", prompt: "a cat" },
   costHints: { googleFlowPlan: "ultra" },
-}).usd; // → 0.08  (10 credits × $0.008)
+}).usd; // → 0.04  (5 credits × $0.008)
 ```
 
-Per-model USD by tier (Veo `source.asOf: "2026-07-20"`, `omni-flash` and
-images `source.asOf: "2026-10-17"`; the tier credit values were read
-2026-10-17, and Plus again on 2026-12-08, after Google cut it from $7.99 to
-$4.99 a month):
+Per-model USD by tier (Veo Lite `source.asOf: "2026-07-20"`, images
+`source.asOf: "2026-10-17"`, and the three retired ids `source.asOf:
+"2026-12-09"`; the tier credit values were read 2026-10-17, and Plus again on
+2026-12-08, after Google cut it from $7.99 to $4.99 a month):
 
-| Model                             | `plus` USD                | `pro` USD               | `ultra-99` USD          | `ultra` USD                |
-| --------------------------------- | ------------------------- | ----------------------- | ----------------------- | -------------------------- |
-| `veo-3.1-quality`                 | $2.50                     | $2.00                   | $1.00                   | $0.80                      |
-| `veo-3.1-fast`                    | $0.50                     | $0.40                   | $0.10                   | $0.08                      |
-| `veo-3.1-lite`                    | $0.25                     | $0.20                   | $0.05                   | $0.04                      |
-| `veo-3.1-lite-low-priority`       | $0.00                     | $0.00                   | $0.00                   | $0.00                      |
-| `omni-flash` 720p (4/6/8/10s)     | $0.175/$0.25/$0.30/$0.375 | $0.14/$0.20/$0.24/$0.30 | $0.07/$0.10/$0.12/$0.15 | $0.056/$0.08/$0.096/$0.12  |
-| `omni-flash` 360p (4/6/8/10s)     | $0.10/$0.125/$0.15/$0.175 | $0.08/$0.10/$0.12/$0.14 | $0.04/$0.05/$0.06/$0.07 | $0.032/$0.04/$0.048/$0.056 |
-| `omni-flash` reference-video 720p | $0.50                     | $0.40                   | $0.20                   | $0.16                      |
-| `omni-flash` reference-video 360p | $0.25                     | $0.20                   | $0.10                   | $0.08                      |
-| image models, per image           | $0.00                     | $0.00                   | $0.00                   | $0.00                      |
+| Model                         | `plus` USD              | `pro` USD               | `ultra-99` USD          | `ultra` USD                |
+| ----------------------------- | ----------------------- | ----------------------- | ----------------------- | -------------------------- |
+| `veo-3.1-quality` (retired)   | $0.60                   | $0.48                   | $0.24                   | $0.192                     |
+| `veo-3.1-fast` (retired)      | $0.25                   | $0.20                   | $0.05                   | $0.04                      |
+| `veo-3.1-lite`                | $0.25                   | $0.20                   | $0.05                   | $0.04                      |
+| `veo-3.1-lite-low-priority`   | $0.00                   | $0.00                   | $0.00                   | $0.00                      |
+| `omni-flash` 720p (4/6/8/10s) | $0.30/$0.45/$0.60/$0.75 | $0.24/$0.36/$0.48/$0.60 | $0.12/$0.18/$0.24/$0.30 | $0.096/$0.144/$0.192/$0.24 |
+| `omni-flash` 360p (4/6/8/10s) | $0.10/$0.15/$0.20/$0.25 | $0.08/$0.12/$0.16/$0.20 | $0.04/$0.06/$0.08/$0.10 | $0.032/$0.048/$0.064/$0.08 |
+| image models, per image       | $0.00                   | $0.00                   | $0.00                   | $0.00                      |
 
-`omni-flash` reads `resolution` from the payload: `720p` (the default) or
-`360p`, which upstream prices at roughly half the credits. Any other value
-fails the estimate with a "no rate for variant" warning, since upstream
-rejects it. A reference-video (`referenceVideo_1`) edit is a flat price per
-resolution, whatever the duration.
+Google retired Veo 3.1 Fast, Veo 3.1 Quality and Omni 1.1 Flash in Flow on
+2026-12-05. useapi.net still takes the three ids and runs each on a live model,
+which bills its own credits (endpoint page and changelog, read 2026-12-09):
+`veo-3.1-fast` runs as `veo-3.1-lite` (10 credits, 5 on Ultra; was 20 and 10),
+`veo-3.1-quality` as an 8 s `omni-flash-1.2` generation at 720p (24 credits;
+was 100), and `omni-flash` as `omni-flash-1.2` at the same length and
+resolution (12/18/24/30 credits at 720p and 4/6/8/10 at 360p for 4/6/8/10 s;
+was 7/10/12/15 and 4/5/6/7). `veo-3.1-lite` is also the model upstream runs
+when `model` is omitted, and `estimateEndpoint` prices `POST v1.videos` with no
+model as `veo-3.1-lite`; `computeEstimate` still needs a model or an endpoint.
+
+`omni-flash` and `omni-flash-1.2` read `resolution` from the payload: `720p`
+(the default) or `360p`, which upstream prices at a third of the credits. Any
+other value fails the estimate with a "no rate for variant" warning, since
+upstream rejects it.
+
+A video edit (`referenceVideo_1`) on either id bills the edited slice like an
+`omni-flash-1.2` generation of the slice's length, 3 credits a second at 720p
+and 1 at 360p (twice that past 10 s). The slice is read from
+`startFrameIndex_1` / `endFrameIndex_1` on the 24 fps timeline, else
+`costHints.durationSeconds`, else `costHints.inputDurationSeconds`. With none
+of the three the estimate quotes the longest edit from the start frame, 15 s
+from frame 0 (60 credits at 720p, 20 at 360p), and warns that it is an upper
+bound. An `omni-flash-1.2` edit that upstream refuses (an explicit `duration`,
+a slice out of range or out of order, a start past the declared source) fails
+closed. `omni-flash` priced every edit at a flat 20 credits (10 at 360p) before
+the retirement, so every `omni-flash` edit keeps a quote: it ignores
+`duration`, and an unusable slice quotes the 15 s upper bound with a warning
+that names the slice.
 
 The image models are the `POST /images` ids `nano-banana-2-lite`,
 `nano-banana-2`, `nano-banana-pro`, and the deprecated aliases `nano-banana`
@@ -635,10 +657,10 @@ Matching is exact, so `"Plus"` or `"ultra-199"` is unrecognized too:
 ```ts
 const est = c.estimate({
   provider: "googleflow",
-  payload: { model: "veo-3.1-fast", prompt: "a cat" },
+  payload: { model: "veo-3.1-lite", prompt: "a cat" },
   costHints: { googleFlowPlan: "platinum" },
 });
-est.usd; // → 0.50  (Plus basis: 20 credits × $0.025)
+est.usd; // → 0.25  (Plus basis: 10 credits × $0.025)
 est.warnings; // → ["googleflow: unknown plan tier 'platinum', using Plus basis"]
 ```
 

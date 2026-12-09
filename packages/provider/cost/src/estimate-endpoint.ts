@@ -22,6 +22,20 @@ export interface EndpointEstimateRequest {
   mode?: "strict" | "forecast";
 }
 
+// Endpoints whose upstream picks a model when the payload names none: the
+// endpoint estimate prices that default, while computeEstimate keeps
+// requiring a model or an endpoint. googleflow POST /videos runs veo-3.1-lite
+// when model is omitted (veo-3.1-fast until Google retired it on 2026-12-05;
+// useapi.net endpoint page, read 2026-12-09).
+const DEFAULT_MODEL_KEYS: Readonly<Record<string, string>> = {
+  "googleflow POST v1.videos": "veo-3.1-lite",
+};
+
+function defaultModelKey(req: EndpointEstimateRequest): string | undefined {
+  if (req.payload?.model !== undefined) return undefined;
+  return DEFAULT_MODEL_KEYS[`${req.provider} ${req.method} ${req.dotPath}`];
+}
+
 type RoutedProvider = Exclude<EstimateRequest["provider"], "free-media-upload">;
 function isRoutedProvider(provider: string): provider is RoutedProvider {
   return Object.hasOwn(PRICING, provider);
@@ -263,7 +277,8 @@ function estimateEndpointInternal(
             req.endpoint ??
             ENDPOINT_PRICING_KEYS[
               `${req.provider} ${req.method} ${req.dotPath}`
-            ],
+            ] ??
+            defaultModelKey(req),
         });
   return {
     ...estimate,

@@ -1415,11 +1415,6 @@ export const FRONTIER = {
             pricingKey: "google/gemini-omni-flash/v1.1/edit",
           },
           {
-            provider: "googleflow",
-            dotPath: "v1.videos",
-            modelId: "omni-flash",
-          },
-          {
             provider: "wavespeed",
             dotPath: "api.v3.google.geminiOmni1p1Flash.videoEdit",
             pricingKey: "google/gemini-omni-1.1-flash/video-edit",

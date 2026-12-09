@@ -271,6 +271,80 @@ describe("P10 list comparisons and endpoint rates (sources read 2026-11-04)", ()
       }).usd
     ).toBeCloseTo(0.1, 10);
   });
+  // ac-w03y60 AC-2: upstream runs veo-3.1-lite when POST /videos names no
+  // model (veo-3.1-fast until Google retired it on 2026-12-05), and the
+  // endpoint estimate prices that default. computeEstimate still needs a model.
+  it("prices a Flow video with no model as the veo-3.1-lite default", () => {
+    const base = {
+      provider: "googleflow",
+      method: "POST",
+      dotPath: "v1.videos",
+    };
+    const pro = estimateEndpoint({ ...base, payload: { prompt: "a cat" } });
+    expect(pro).toMatchObject({
+      status: "priced",
+      rateAsOf: "2026-07-20",
+      breakdown: { units: 1, unit: "generations" },
+      warnings: [],
+    });
+    expect(pro.usd).toBeCloseTo(0.2, 10);
+    expect(
+      estimateEndpoint({
+        ...base,
+        payload: { prompt: "a cat" },
+        costHints: { googleFlowPlan: "ultra" },
+      }).usd
+    ).toBeCloseTo(0.04, 10);
+    expect(estimateEndpoint(base).usd).toBeCloseTo(0.2, 10);
+    // A named model is priced as itself, never as the default.
+    expect(
+      estimateEndpoint({
+        ...base,
+        payload: { model: "omni-flash-1.2", prompt: "a cat" },
+      }).usd
+    ).toBeCloseTo(0.48, 10);
+    expect(
+      computeEstimate({ provider: "googleflow", payload: { prompt: "a cat" } })
+    ).toMatchObject({
+      usd: 0,
+      warnings: ["googleflow: endpoint or payload.model is required"],
+    });
+  });
+  // ac-w03y60 AC-1: an edit without a slice length is priced through the
+  // endpoint estimate at the 15 s upper bound on both Omni ids, with one
+  // warning naming the three inputs that make it exact.
+  it("prices a Flow edit without a slice length at the 15 s upper bound", () => {
+    for (const model of ["omni-flash", "omni-flash-1.2"]) {
+      const at = (resolution: string) =>
+        estimateEndpoint({
+          provider: "googleflow",
+          method: "POST",
+          dotPath: "v1.videos",
+          payload: {
+            model,
+            prompt: "a cat",
+            referenceVideo_1: "m",
+            resolution,
+          },
+        });
+      for (const [resolution, usd] of [
+        ["720p", 1.2],
+        ["360p", 0.4],
+      ] as const) {
+        const result = at(resolution);
+        expect(result.status, `${model} ${resolution}`).toBe("priced");
+        expect(result.usd, `${model} ${resolution}`).toBeCloseTo(usd, 10);
+        expect(result.warnings, `${model} ${resolution}`).toHaveLength(1);
+        for (const input of [
+          "endFrameIndex_1",
+          "costHints.durationSeconds",
+          "costHints.inputDurationSeconds",
+        ]) {
+          expect(result.warnings[0], `${model} ${input}`).toContain(input);
+        }
+      }
+    }
+  });
   it("prices supported Flow upscale tiers and leaves undocumented operations unavailable", () => {
     const base = {
       provider: "googleflow",

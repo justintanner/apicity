@@ -9,20 +9,25 @@ import { asNumber, asString } from "./helpers";
 // Credit costs per generation come from the upstream endpoint docs:
 //   Veo 3.1 Lite                 non-Ultra 10 / Ultra 5
 //   Veo 3.1 Lite Lower Priority  0 (Google AI Ultra $199 only)
-//   Veo 3.1 Fast                 non-Ultra 20 / Ultra 10
-//   Veo 3.1 Quality              100 (flat; 8s max)
 //   Omni 1.2 Flash, 720p         3-10s: 3 cr/s (9..30), 11-15s: +6 cr/s (36..60)
 //   Omni 1.2 Flash, 360p         3-10s: 1 cr/s (3..10), 11-15s: +2 cr/s (12..20)
 //   Omni 1.2 Flash + V2V         same as generation of the edited slice length
-//   Omni 1.1 Flash, 720p         4s 7 / 6s 10 / 8s 12 / 10s 15
-//   Omni 1.1 Flash, 360p         4s 4 / 6s 5 / 8s 6 / 10s 7
-//   Omni 1.1 Flash + V2V         720p 20 / 360p 10
-// The Omni 1.1 figures are from the 2026-10-17 re-read of the endpoint page and
-// the overview's per-plan table, which lists the same Omni credits on every
-// plan. They replaced the 2026-07-20 figures (4s 15 / 6s 20 / 8s 25 / 10s 30,
-// V2V 40), which upstream had cut by about half. The Omni 1.2 Flash figures are
-// from the 2026-11-22 read of the endpoint page and confirmed against the live
-// GET /accounts/{email} videoModels catalog (macaron_cookie_*).
+// The Omni 1.2 Flash figures are from the 2026-11-22 read of the endpoint page
+// and confirmed against the live GET /accounts/{email} videoModels catalog
+// (macaron_cookie_*).
+//
+// Google retired Veo 3.1 Fast, Veo 3.1 Quality and Omni 1.1 Flash in Flow on
+// 2026-12-05. useapi.net still takes the three ids and runs each on a live
+// model, which then bills its own credits (endpoint page "Retired models" and
+// changelog of 2026-12-07, read 2026-12-09):
+//   veo-3.1-fast     runs as veo-3.1-lite: non-Ultra 10 / Ultra 5 (was 20 / 10)
+//   veo-3.1-quality  runs as omni-flash-1.2 at 720p; its schema takes 8 s
+//                    only, so 24 credits on every plan (was 100)
+//   omni-flash       runs as omni-flash-1.2 at the same length and resolution:
+//                    720p 4s 12 / 6s 18 / 8s 24 / 10s 30 (was 7/10/12/15),
+//                    360p 4s 4 / 6s 6 / 8s 8 / 10s 10 (was 4/5/6/7), and an
+//                    edit bills its slice like omni-flash-1.2 (was a flat 20
+//                    at 720p and 10 at 360p)
 //
 // Image generation draws no credits on any plan. The Google Flow overview
 // lists Nano Banana Pro, Nano Banana 2.1 and Nano Banana 2 Lite as
@@ -50,9 +55,9 @@ import { asNumber, asString } from "./helpers";
 // did when it was the only Ultra tier.
 //
 // The credit *costs* also differ by tier, but only where upstream documents a
-// halved Ultra cost: Veo Lite 10 -> 5 and Veo Fast 20 -> 10, on both Ultra
-// plans. Veo Quality (100) and every omni-flash cost are the same on every
-// plan, so for those only the credit *value* changes.
+// halved Ultra cost: Veo Lite 10 -> 5 on both Ultra plans, which veo-3.1-fast
+// now takes too. Every Omni cost, veo-3.1-quality's included, is the same on
+// every plan, so for those only the credit *value* changes.
 // veo-3.1-lite-low-priority runs only on Ultra $199, for zero credits; every
 // other plan is refused upstream before any credit is drawn, so it is $0 on
 // every plan. The image models are zero-credit on every plan too. Those are
@@ -61,13 +66,13 @@ import { asNumber, asString } from "./helpers";
 //
 // | Model                       | Plus x $0.025 | Pro x $0.02 | Ultra $99 x $0.01 | Ultra $199 x $0.008 |
 // | --------------------------- | ------------- | ----------- | ----------------- | ------------------- |
-// | veo-3.1-quality             | 100  $2.50    | 100  $2.00  | 100  $1.00        | 100  $0.80          |
-// | veo-3.1-fast                | 20   $0.50    | 20   $0.40  | 10   $0.10        | 10   $0.08          |
+// | veo-3.1-quality (retired)   | 24   $0.60    | 24   $0.48  | 24   $0.24        | 24   $0.192         |
+// | veo-3.1-fast (retired)      | 10   $0.25    | 10   $0.20  | 5    $0.05        | 5    $0.04          |
 // | veo-3.1-lite                | 10   $0.25    | 10   $0.20  | 5    $0.05        | 5    $0.04          |
 // | veo-3.1-lite-low-priority   | 0    $0.00    | 0    $0.00  | 0    $0.00        | 0    $0.00          |
-// | omni-flash 720p 4/6/8/10s   | 7/10/12/15 credits on every plan                                       |
-// | omni-flash 360p 4/6/8/10s   | 4/5/6/7 credits on every plan                                          |
-// | omni-flash V2V 720p / 360p  | 20 / 10 credits on every plan                                          |
+// | omni-flash 720p 4/6/8/10s   | 12/18/24/30 credits on every plan (retired; Omni 1.2 Flash credits)    |
+// | omni-flash 360p 4/6/8/10s   | 4/6/8/10 credits on every plan (retired; Omni 1.2 Flash credits)       |
+// | omni-flash(-1.2) V2V edit   | the slice's seconds at the Omni 1.2 Flash rate; 15 s bound unknown     |
 // | each image model, /image    | 0    $0.00   | 0    $0.00  | 0    $0.00        | 0    $0.00          |
 //
 // The tier is a COST-ONLY selector read from costHints.googleFlowPlan; it is
@@ -118,11 +123,12 @@ const source = {
   asOf: "2026-07-20",
 };
 
-// The omni-flash credits were re-priced from a later read of the same page,
-// so they carry that read's stamp; the Veo entries keep the 2026-07-20 one.
-const omniFlashSource = {
+// The three ids Google retired on 2026-12-05 were re-priced to the models
+// they now run, from the 2026-12-09 read of the endpoint page's "Retired models"
+// table and the useapi.net changelog entry of 2026-12-07.
+const retiredSource = {
   url: "https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos",
-  asOf: "2026-10-17",
+  asOf: "2026-12-09",
 };
 
 // Omni 1.2 Flash credit schedule read 2026-11-22 from the endpoint page and
@@ -181,17 +187,20 @@ const planWarn = (
 // of duration, but both the credit *value* and (for Lite/Fast) the credit
 // *cost* depend on the plan tier. `nonUltra` / `ultra` are the credit costs;
 // the `plan` selector picks among the four resolved USD rates.
-const flatVideo = (credits: {
-  nonUltra: number;
-  ultra: number;
-}): PerUnitPricing => ({
+const flatVideo = (
+  credits: {
+    nonUltra: number;
+    ultra: number;
+  },
+  rateSource: PerUnitPricing["source"] = source
+): PerUnitPricing => ({
   kind: "perUnit",
   unit: "generations",
   units: generations,
   select: [{ name: "plan", pick: planPick }],
   rates: planRates(credits),
   warn: planWarn,
-  source,
+  source: rateSource,
 });
 
 // Per-image rate on the same plan tiers as video. Every Flow image model is
@@ -209,14 +218,6 @@ const flatImage = (credits: {
   warn: planWarn,
   source: imageSource,
 });
-
-// Omni Flash is the only duration-tiered model, and a video-to-video request
-// (referenceVideo_1 set) overrides the duration tier with a flat edit price.
-// One selector emits the whole variant key so the two axes stay in one place.
-const omniFlashVariant = (p: Record<string, unknown>): string =>
-  asString(p.referenceVideo_1)
-    ? "reference-video"
-    : `duration-${asNumber(p.duration) ?? 8}`;
 
 // `resolution` is omni-flash only: 720p (the default) or 360p, which roughly
 // halves the credits on omni-flash and cuts them to a third on omni-flash-1.2.
@@ -253,28 +254,63 @@ const omni12Rates = (): Record<string, number> => {
       everyPlan(`duration-${seconds}|360p`, omni12Credits(seconds, "360p"))
     );
   }
-  return rates;
+  return { ...rates, ...omniEditRates() };
 };
 
-// On omni-flash-1.2, V2V edit (referenceVideo_1) rejects an explicit duration
-// and bills the same credits as a generation of the edited slice length on a
-// 24 fps virtual timeline (max 15 s = 360 frames). When endFrameIndex_1 is
-// omitted, the slice runs to the end of the source clip (capped at 15 s), so
-// callers declare it via costHints.durationSeconds or inputDurationSeconds.
-const omniFlash12SliceSeconds = (
+// A video edit (referenceVideo_1) on omni-flash-1.2, and on omni-flash, which
+// runs as omni-flash-1.2 since 2026-12-05, takes no duration: it re-renders a
+// slice of the source on a 24 fps timeline of at most 360 frames (15 s) and
+// bills the same credits as a generation of the slice's length, the same per
+// second rate below 3 s ("at 360p that is 1 credit a second of the slice").
+// The slice comes from startFrameIndex_1 / endFrameIndex_1; without
+// endFrameIndex_1 it runs to the end of the source, so the caller declares it
+// as costHints.durationSeconds or the source length as
+// costHints.inputDurationSeconds. With none of the three the estimate quotes
+// the longest edit from the start frame (15 s from frame 0), an upper bound,
+// and omniEditWarn says so. On omni-flash-1.2 a request upstream refuses (an
+// explicit duration, a frame index out of range or out of order, a start past
+// the declared source) is "invalid" and fails closed. On omni-flash every
+// edit had a quote while it was a flat price, and keeps one: the duration is
+// ignored, as the flat price ignored it, and an unusable slice quotes the
+// 15 s upper bound with a warning that names the slice.
+const OMNI_EDIT_FRAMES = 360;
+const OMNI_EDIT_FPS = 24;
+const OMNI_EDIT_SECONDS = OMNI_EDIT_FRAMES / OMNI_EDIT_FPS;
+
+type OmniEditSlice =
+  | { seconds: number; bound: boolean; outOfRange?: true }
+  | { invalid: "duration" | "slice" };
+
+type OmniModel = "omni-flash" | "omni-flash-1.2";
+
+const omniEditSlice = (
+  model: OmniModel,
   p: Record<string, unknown>,
   hints?: CostHints
-): number | undefined => {
-  if (p.duration !== undefined) return undefined;
+): OmniEditSlice => {
+  const slice = readOmniEditSlice(model, p, hints);
+  return model === "omni-flash" && "invalid" in slice
+    ? { seconds: OMNI_EDIT_SECONDS, bound: true, outOfRange: true }
+    : slice;
+};
+
+const readOmniEditSlice = (
+  model: OmniModel,
+  p: Record<string, unknown>,
+  hints?: CostHints
+): OmniEditSlice => {
+  if (model === "omni-flash-1.2" && p.duration !== undefined) {
+    return { invalid: "duration" };
+  }
   const rawStart =
     p.startFrameIndex_1 === undefined ? 0 : asNumber(p.startFrameIndex_1);
   if (
     rawStart === undefined ||
     !Number.isInteger(rawStart) ||
     rawStart < 0 ||
-    rawStart > 359
+    rawStart >= OMNI_EDIT_FRAMES
   ) {
-    return undefined;
+    return { invalid: "slice" };
   }
   if (p.endFrameIndex_1 !== undefined) {
     const rawEnd = asNumber(p.endFrameIndex_1);
@@ -282,12 +318,15 @@ const omniFlash12SliceSeconds = (
       rawEnd === undefined ||
       !Number.isInteger(rawEnd) ||
       rawEnd < 1 ||
-      rawEnd > 360 ||
+      rawEnd > OMNI_EDIT_FRAMES ||
       rawEnd <= rawStart
     ) {
-      return undefined;
+      return { invalid: "slice" };
     }
-    return Math.ceil((rawEnd - rawStart) / 24);
+    return {
+      seconds: Math.ceil((rawEnd - rawStart) / OMNI_EDIT_FPS),
+      bound: false,
+    };
   }
   const declared = hints?.durationSeconds;
   if (
@@ -295,7 +334,7 @@ const omniFlash12SliceSeconds = (
     Number.isFinite(declared) &&
     declared > 0
   ) {
-    return Math.ceil(declared);
+    return { seconds: Math.ceil(declared), bound: false };
   }
   const inputSeconds = hints?.inputDurationSeconds;
   if (
@@ -303,34 +342,82 @@ const omniFlash12SliceSeconds = (
     Number.isFinite(inputSeconds) &&
     inputSeconds > 0
   ) {
-    const slice = Math.min(15, inputSeconds) - rawStart / 24;
-    return slice > 0 ? Math.ceil(slice) : undefined;
+    const slice =
+      Math.min(OMNI_EDIT_SECONDS, inputSeconds) - rawStart / OMNI_EDIT_FPS;
+    return slice > 0
+      ? { seconds: Math.ceil(slice), bound: false }
+      : { invalid: "slice" };
   }
-  return undefined;
+  return {
+    seconds: Math.ceil((OMNI_EDIT_FRAMES - rawStart) / OMNI_EDIT_FPS),
+    bound: true,
+  };
 };
 
-const omniFlash12Units = (
+const omniEditRates = (): Record<string, number> => {
+  const rates: Record<string, number> = {};
+  for (let seconds = 1; seconds <= OMNI_EDIT_SECONDS; seconds++) {
+    Object.assign(
+      rates,
+      everyPlan(`edit-${seconds}`, omni12Credits(seconds, "720p")),
+      everyPlan(`edit-${seconds}|360p`, omni12Credits(seconds, "360p"))
+    );
+  }
+  return rates;
+};
+
+// Edits key on `edit-<seconds>`, apart from the generation `duration-<n>`
+// keys, so a 1 or 2 s slice is priced without pricing a 1 or 2 s generation,
+// which upstream refuses.
+const omniEditVariant = (
+  model: OmniModel,
   p: Record<string, unknown>,
   hints?: CostHints
-): number | undefined => {
-  if (
-    asString(p.referenceVideo_1) &&
-    omniFlash12SliceSeconds(p, hints) === undefined
-  ) {
-    return undefined;
-  }
-  return generations(p);
+): string => {
+  const slice = omniEditSlice(model, p, hints);
+  return "invalid" in slice ? "edit-invalid" : `edit-${slice.seconds}`;
 };
+
+const omniUnits =
+  (model: OmniModel) =>
+  (p: Record<string, unknown>, hints?: CostHints): number | undefined =>
+    asString(p.referenceVideo_1) && "invalid" in omniEditSlice(model, p, hints)
+      ? undefined
+      : generations(p);
+
+const omniEditWarn =
+  (model: OmniModel) =>
+  (p: Record<string, unknown>, hints?: CostHints): string[] => {
+    const warnings: string[] = [];
+    if (asString(p.referenceVideo_1)) {
+      const slice = omniEditSlice(model, p, hints);
+      const outOfRange = `googleflow '${model}': V2V edit slice is out of range: startFrameIndex_1 0-359, endFrameIndex_1 1-360 and after startFrameIndex_1, within the source's length`;
+      if ("invalid" in slice) {
+        warnings.push(
+          slice.invalid === "duration"
+            ? `googleflow '${model}': V2V edit (referenceVideo_1) does not accept an explicit duration`
+            : outOfRange
+        );
+      } else if (slice.outOfRange) {
+        warnings.push(
+          `${outOfRange}; this estimate quotes the longest edit (${slice.seconds} s), an upper bound`
+        );
+      } else if (slice.bound) {
+        warnings.push(
+          `googleflow '${model}': V2V edit bills the edited slice's seconds; without endFrameIndex_1, costHints.durationSeconds or costHints.inputDurationSeconds this estimate quotes the longest edit (${slice.seconds} s), an upper bound`
+        );
+      }
+    }
+    warnings.push(...planWarn(p, hints));
+    return warnings;
+  };
 
 const omniFlash12Variant = (
   p: Record<string, unknown>,
   hints?: CostHints
 ): string => {
   if (asString(p.referenceVideo_1)) {
-    const seconds = omniFlash12SliceSeconds(p, hints);
-    return seconds === undefined
-      ? "reference-video-unknown"
-      : `duration-${seconds}`;
+    return omniEditVariant("omni-flash-1.2", p, hints);
   }
   const raw = p.duration === undefined ? 8 : asNumber(p.duration);
   if (raw === undefined) return `duration-${String(p.duration)}`;
@@ -340,24 +427,30 @@ const omniFlash12Variant = (
   return `duration-${raw}`;
 };
 
-const omniFlash12Warn = (
+// omni-flash (Omni 1.1 Flash, retired 2026-12-05) runs as omni-flash-1.2 at
+// the same length and resolution, so it takes the Omni 1.2 Flash credits.
+// Its duration grid stays 4/6/8/10 (default 8): the endpoint page lists no
+// other length for the retired id.
+const OMNI_FLASH_DURATIONS = [4, 6, 8, 10] as const;
+
+const omniFlashVariant = (
   p: Record<string, unknown>,
   hints?: CostHints
-): string[] => {
-  const warnings: string[] = [];
-  if (asString(p.referenceVideo_1)) {
-    if (p.duration !== undefined) {
-      warnings.push(
-        "googleflow 'omni-flash-1.2': V2V edit (referenceVideo_1) does not accept an explicit duration"
-      );
-    } else if (omniFlash12SliceSeconds(p, hints) === undefined) {
-      warnings.push(
-        "googleflow 'omni-flash-1.2': V2V edit bills the edited slice length (3-15 s); pass endFrameIndex_1 or costHints.durationSeconds (or costHints.inputDurationSeconds)"
-      );
-    }
+): string =>
+  asString(p.referenceVideo_1)
+    ? omniEditVariant("omni-flash", p, hints)
+    : `duration-${asNumber(p.duration) ?? 8}`;
+
+const omniFlashRates = (): Record<string, number> => {
+  const rates: Record<string, number> = {};
+  for (const seconds of OMNI_FLASH_DURATIONS) {
+    Object.assign(
+      rates,
+      everyPlan(`duration-${seconds}`, omni12Credits(seconds, "720p")),
+      everyPlan(`duration-${seconds}|360p`, omni12Credits(seconds, "360p"))
+    );
   }
-  warnings.push(...planWarn(p, hints));
-  return warnings;
+  return { ...rates, ...omniEditRates() };
 };
 
 // POST /videos/extend. Omni 1.2 Flash is the default and the only model that
@@ -563,8 +656,12 @@ export const googleflow: Record<string, ModelPricing> = {
       asOf: "2026-12-09",
     },
   },
-  "veo-3.1-quality": flatVideo({ nonUltra: 100, ultra: 100 }),
-  "veo-3.1-fast": flatVideo({ nonUltra: 20, ultra: 10 }),
+  // Retired 2026-12-05: runs as omni-flash-1.2 at 720p. Its schema takes 8 s
+  // only, so it bills an 8 s Omni 1.2 Flash generation, 24 credits.
+  "veo-3.1-quality": flatVideo({ nonUltra: 24, ultra: 24 }, retiredSource),
+  // Retired 2026-12-05: runs as veo-3.1-lite, at the Lite credits.
+  "veo-3.1-fast": flatVideo({ nonUltra: 10, ultra: 5 }, retiredSource),
+  // The default when model is omitted (estimateEndpoint prices that case).
   "veo-3.1-lite": flatVideo({ nonUltra: 10, ultra: 5 }),
   // Ultra $199 only, and free of credits there — a real $0 estimate, not a
   // missing rate. Every other plan is refused upstream before any credit is
@@ -572,39 +669,28 @@ export const googleflow: Record<string, ModelPricing> = {
   // ultra.
   "veo-3.1-lite-low-priority": flatVideo({ nonUltra: 0, ultra: 0 }),
 
+  // Retired 2026-12-05: runs as omni-flash-1.2 at the same length and
+  // resolution, and an edit bills its slice the same way.
   "omni-flash": {
     kind: "perUnit",
     unit: "generations",
-    units: generations,
+    units: omniUnits("omni-flash"),
     // Selector order is [variant, resolution, plan], so the variant key is
-    // e.g. "duration-8|pro" at 720p or "reference-video|360p|ultra-99".
+    // e.g. "duration-8|pro" at 720p or "edit-3|360p|ultra-99".
     select: [
       { name: "variant", pick: omniFlashVariant },
       { name: "resolution", pick: omniFlashResolution },
       { name: "plan", pick: planPick },
     ],
-    rates: {
-      // 720p, the default
-      ...everyPlan("duration-4", 7),
-      ...everyPlan("duration-6", 10),
-      ...everyPlan("duration-8", 12),
-      ...everyPlan("duration-10", 15),
-      ...everyPlan("reference-video", 20),
-      // 360p
-      ...everyPlan("duration-4|360p", 4),
-      ...everyPlan("duration-6|360p", 5),
-      ...everyPlan("duration-8|360p", 6),
-      ...everyPlan("duration-10|360p", 7),
-      ...everyPlan("reference-video|360p", 10),
-    },
-    warn: planWarn,
-    source: omniFlashSource,
+    rates: omniFlashRates(),
+    warn: omniEditWarn("omni-flash"),
+    source: retiredSource,
   },
 
   "omni-flash-1.2": {
     kind: "perUnit",
     unit: "generations",
-    units: omniFlash12Units,
+    units: omniUnits("omni-flash-1.2"),
     // Selector order matches omni-flash: [variant, resolution, plan], e.g.
     // "duration-3|360p|pro" or "duration-15|ultra".
     select: [
@@ -613,7 +699,7 @@ export const googleflow: Record<string, ModelPricing> = {
       { name: "plan", pick: planPick },
     ],
     rates: omni12Rates(),
-    warn: omniFlash12Warn,
+    warn: omniEditWarn("omni-flash-1.2"),
     source: omniFlash12Source,
   },
 

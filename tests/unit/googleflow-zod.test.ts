@@ -276,12 +276,13 @@ describe("googleflow video model schemas", () => {
     });
   });
 
-  // GF-S3: with `model` omitted the request routes to the veo-3.1-fast default
-  // branch, which accepts 4/6/8 and rejects 10. duration 10 is omni-only among
-  // the enumerated models.
+  // GF-S3: with `model` omitted the request routes to the default branch,
+  // veo-3.1-lite since Google retired Veo 3.1 Fast on 2026-12-05 (ac-w03y60),
+  // which accepts 4/6/8 and rejects 10. duration 10 is omni-only among the
+  // enumerated models.
   describe("GoogleFlowVideosRequestSchema duration", () => {
     it.each([4, 6, 8])(
-      "accepts duration %i when model is omitted (routes to veo-3.1-fast)",
+      "accepts duration %i when model is omitted (routes to veo-3.1-lite)",
       (duration) => {
         const result = GoogleFlowVideosRequestSchema.safeParse({
           ...videosBase,
@@ -291,7 +292,7 @@ describe("googleflow video model schemas", () => {
       }
     );
 
-    it("rejects duration 10 when model is omitted (fast branch caps at 8)", () => {
+    it("rejects duration 10 when model is omitted (lite branch caps at 8)", () => {
       const result = GoogleFlowVideosRequestSchema.safeParse({
         ...videosBase,
         duration: 10,
@@ -327,7 +328,7 @@ const videosMatrix: Array<[Record<string, unknown>, boolean]> = [
   // duration truth table
   [{ model: "veo-3.1-quality", duration: 8 }, true],
   [{ model: "veo-3.1-quality", duration: 4 }, false],
-  [{ duration: 10 }, false], // model omitted ⇒ fast default rejects 10
+  [{ duration: 10 }, false], // model omitted ⇒ lite default rejects 10
   [{ model: "omni-flash", duration: 10 }, true],
   // aspectRatio: omni-flash closed enum vs the Veo numeric hatch
   [{ model: "omni-flash", aspectRatio: "1:1" }, false],
@@ -541,6 +542,42 @@ describe("GoogleFlowVideosRequestSchema per-model union (GF-S3)", () => {
     );
   });
 
+  // ac-w03y60 AC-3: Google retired veo-3.1-fast, veo-3.1-quality and
+  // omni-flash on 2026-12-05, and upstream still runs all three, so their
+  // branches stay. The default moved to veo-3.1-lite: its branch is the only
+  // one whose model is optional (routing invariant 1), and nothing injects it.
+  it("makes model optional on the veo-3.1-lite branch only", () => {
+    const json = zodToJsonSchema(GoogleFlowVideosRequestSchema);
+    const branches = (json.anyOf as JsonSchema[] | undefined) ?? [];
+    const optional = branches
+      .filter(
+        (branch) => !((branch.required ?? []) as string[]).includes("model")
+      )
+      .map((branch) => {
+        const props = (branch.properties ?? {}) as Record<string, JsonSchema>;
+        return props.model?.const;
+      });
+    expect(optional).toEqual(["veo-3.1-lite"]);
+    const parsed = GoogleFlowVideosRequestSchema.parse({ prompt: "a cat" });
+    expect(parsed).toEqual({ prompt: "a cat" });
+    expect("model" in parsed).toBe(false);
+    for (const model of [
+      "veo-3.1-fast",
+      "veo-3.1-quality",
+      "veo-3.1-lite",
+      "veo-3.1-lite-low-priority",
+      "omni-flash",
+      "omni-flash-1.2",
+      "veo-3.2-fast",
+    ]) {
+      expect(
+        GoogleFlowVideosRequestSchema.safeParse({ prompt: "a cat", model })
+          .success,
+        model
+      ).toBe(true);
+    }
+  });
+
   // ac-benilg / ac-5kldja: `apicity describe` shows resolution on the Omni
   // branches only, with its values and each model's documented cost note.
   it("describes resolution on the omni-flash and omni-flash-1.2 branches only", () => {
@@ -555,7 +592,8 @@ describe("GoogleFlowVideosRequestSchema per-model union (GF-S3)", () => {
     const omni = byModel.get("omni-flash");
     expect(omni?.resolution?.enum).toEqual(["360p", "720p"]);
     expect(omni?.resolution?.description).toContain("default 720p");
-    expect(omni?.resolution?.description).toContain("about half the credits");
+    // omni-flash runs as omni-flash-1.2 since 2026-12-05 (ac-w03y60).
+    expect(omni?.resolution?.description).toContain("a third of the credits");
     const omni12 = byModel.get("omni-flash-1.2");
     expect(omni12?.resolution?.enum).toEqual(["360p", "720p"]);
     expect(omni12?.resolution?.description).toContain("default 720p");

@@ -404,6 +404,7 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "fal POST nanoBanana3.svgLayering": "google/nano-banana-3/svg-layering",
   "fal POST nanoBanana3.textToImage": "google/nano-banana-3",
   "fal POST nanoBanana3.upsample": "google/nano-banana-3/upsample",
+  "fal POST nanoBanana3.videoToImage": "google/nano-banana-3/video-to-image",
   "fal POST nanoBananaPro.edit": "fal-ai/nano-banana-pro/edit",
   "fal POST nanoBananaPro.textToImage": "fal-ai/nano-banana-pro",
   "fal POST nvidia.cosmos3Super.imageToVideo":

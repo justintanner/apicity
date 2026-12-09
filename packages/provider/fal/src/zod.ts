@@ -13832,6 +13832,131 @@ export type FalNanoBanana3DensePerceptionParsedRequest = z.output<
   typeof FalNanoBanana3DensePerceptionRequestSchema
 >;
 
+// Pinned to the live queue OpenAPI read on 2026-12-09
+// (sha256 fb08675d352177abec95f4c9058b432568f9dcf654e91a106bda43d305af1ecb). Field order follows x-fal-order-properties.
+// Free 422 pairing probes the same day confirmed the field bounds below: a
+// missing or null prompt, a 2- or 50001-character prompt, a missing or null
+// video_url, num_images 0, 5, 1.5 or null, seed 1.5, aspect_ratio "2:1",
+// output_format "gif" or null, sync_mode "maybe", 15 or null image_urls, a
+// 50001-character or null system_prompt, resolution null, limit_generations
+// "maybe" or null, enable_web_search "maybe" and thinking_level "max" were
+// refused; a 3- and a 50000-character prompt, num_images 4, 14 or no
+// image_urls, a 50000-character system_prompt, resolution "8K",
+// safety_tolerance "6", and a null seed, aspect_ratio or thinking_level
+// passed; unknown background and enable_image_search fields were ignored.
+// fal also refused a video_url without an http(s) or data: scheme, and it
+// coerced the number 4 for safety_tolerance; the schema keeps the OpenAPI's
+// string enum. The 15 MB video cap is a property of the file, which no local
+// check can read.
+// Docs: https://fal.ai/models/google/nano-banana-3/video-to-image/api
+export const FalNanoBanana3VideoToImageRequestSchema = z.object({
+  prompt: z
+    .string()
+    .min(3)
+    .max(50000)
+    .describe(
+      "The prompt describing the image to generate from the video context."
+    ),
+  num_images: z
+    .number()
+    .int()
+    .min(1)
+    .max(4)
+    .default(1)
+    .describe("The number of images to generate."),
+  seed: z
+    .number()
+    .int()
+    .nullable()
+    .optional()
+    .describe("The seed for the random number generator."),
+  aspect_ratio: z
+    .enum([
+      "auto",
+      "21:9",
+      "16:9",
+      "3:2",
+      "4:3",
+      "5:4",
+      "1:1",
+      "4:5",
+      "3:4",
+      "2:3",
+      "9:16",
+      "4:1",
+      "1:4",
+      "8:1",
+      "1:8",
+    ])
+    .nullable()
+    .default("auto")
+    .describe(
+      "The aspect ratio of the generated image. Supports extreme ratios: 4:1, 1:4, 8:1, 1:8."
+    ),
+  output_format: z
+    .enum(["jpeg", "png", "webp"])
+    .default("png")
+    .describe("The format of the generated image."),
+  safety_tolerance: z
+    .enum(["1", "2", "3", "4", "5", "6"])
+    .default("4")
+    .describe(
+      "The safety tolerance level for content moderation. 1 is the most strict (blocks most content), 6 is the least strict."
+    ),
+  sync_mode: z
+    .boolean()
+    .default(false)
+    .describe(
+      "If true, the media will be returned as a data URI and the output data won't be available in the request history."
+    ),
+  image_urls: z
+    .array(z.string())
+    .max(14)
+    .optional()
+    .describe(
+      "Optional reference image URLs (up to 14) to combine with the video context."
+    ),
+  video_url: z
+    .string()
+    .describe(
+      "Video to use as multimodal input context. Accepts an http(s)/data URL to a video file (max 15MB) or a YouTube URL."
+    ),
+  system_prompt: z
+    .string()
+    .max(50000)
+    .default("")
+    .describe(
+      "Optional system instruction that steers the model's persona and output style."
+    ),
+  resolution: z
+    .enum(["1K", "2K", "4K", "8K"])
+    .default("1K")
+    .describe(
+      "The resolution of the image to generate. Tiers are by pixel area, so 8K at 16:9 is 10880x6120. An 8K image in the default `png` output format is about 100 MB; `jpeg` is roughly half that and returns sooner. Google notes that 4K and 8K at the `high` thinking level can take several minutes."
+    ),
+  limit_generations: z
+    .boolean()
+    .default(true)
+    .describe("Limit generations per round to 1 image."),
+  enable_web_search: z
+    .boolean()
+    .default(false)
+    .describe("Enable web search grounding for the generation."),
+  thinking_level: z
+    .enum(["minimal", "medium", "high"])
+    .nullable()
+    .default("medium")
+    .describe("How much the model reasons before generating."),
+});
+export type FalNanoBanana3VideoToImageRequest = z.input<
+  typeof FalNanoBanana3VideoToImageRequestSchema
+>;
+export type FalNanoBanana3VideoToImageRequestInput =
+  FalNanoBanana3VideoToImageRequest;
+export type FalNanoBanana3VideoToImageParsedRequest = z.output<
+  typeof FalNanoBanana3VideoToImageRequestSchema
+>;
+
 // Pinned to the live queue OpenAPI read on 2026-10-15
 // (sha256 1c5ec483eb4aa2e6efbd59994755d1afaea973d23cda42c6269f43cd0772253b). Field order follows x-fal-order-properties.
 // Docs: https://fal.ai/models/google/nano-banana-2.1/api
@@ -20982,6 +21107,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "google/nano-banana-3/svg-layering": FalNanoBanana3SvgLayeringRequestSchema,
   "google/nano-banana-3/dense-perception":
     FalNanoBanana3DensePerceptionRequestSchema,
+  "google/nano-banana-3/video-to-image":
+    FalNanoBanana3VideoToImageRequestSchema,
   "google/nano-banana-2.1/edit": FalNanoBanana2p1EditRequestSchema,
   "google/nano-banana-2.1": FalNanoBanana2p1TextToImageRequestSchema,
   "mureka/api/generate/podcast": FalMurekaApiGeneratePodcastRequestSchema,

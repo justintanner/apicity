@@ -1276,14 +1276,16 @@ export const wavespeed: Record<string, ModelPricing> = {
   },
   // base_price 50000 micros, min_price 55000, discount_rate 90 on 2026-12-09.
   // The page hides the formula behind formula_shape 09ed149fd5d0cb70; its
-  // price_inputs are images, resolution, enable_web_search and
+  // price_inputs are images, mask_image, resolution, enable_web_search and
   // enable_image_search. Free quotes (POST /api/v3/model/price) read
-  // 2026-12-09, list price: the text-to-image cells (0.05, 0.07, 0.14 and
-  // 0.40 USD at 1k, 2k, 4k and 8k; 1k default) plus 0.005 USD per input image
-  // and 0.014 USD for each enabled search (one image at 1k: 0.055; 14 images
-  // at 8k: 0.47). The survey's 0.002 per image, read earlier that day, no
-  // longer quotes. Background, output_format and aspect_ratio add nothing. One
-  // request returns one image.
+  // 2026-12-09 and re-verified 2026-12-10, list price: the text-to-image cells
+  // (0.05, 0.07, 0.14 and 0.40 USD at 1k, 2k, 4k and 8k; 1k default) plus
+  // 0.005 USD per input image (a non-empty mask_image counts as one more input
+  // image; empty string "" adds nothing) and 0.014 USD for each enabled search
+  // (one image at 1k: 0.055; one image + mask at 1k: 0.06; 13 images + mask or
+  // 14 images at 8k: 0.47; with both searches: 0.498). The survey's 0.002 per
+  // image, read earlier on 2026-12-09, no longer quotes. Background,
+  // output_format and aspect_ratio add nothing. One request returns one image.
   "google/nano-banana-3/edit": {
     kind: "perUnit",
     unit: "images",
@@ -1300,11 +1302,15 @@ export const wavespeed: Record<string, ModelPricing> = {
     extra: (p) => {
       const search = searchSurcharge(p);
       if (search === undefined || !Array.isArray(p.images)) return undefined;
-      return search + 0.005 * p.images.length;
+      if (p.mask_image !== undefined && typeof p.mask_image !== "string")
+        return undefined;
+      const maskCount =
+        typeof p.mask_image === "string" && p.mask_image.length > 0 ? 1 : 0;
+      return search + 0.005 * (p.images.length + maskCount);
     },
     source: {
       url: "https://wavespeed.ai/models/google/nano-banana-3/edit",
-      asOf: "2026-12-09",
+      asOf: "2026-12-10",
     },
   },
   // base_price 160000 micros, min_price 160000, discount_rate 90 on

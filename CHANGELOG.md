@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `@apicity/wavespeed` `api.v3.google.nanoBanana3.edit` (`WaveSpeedGoogleNanoBanana3EditRequestSchema`) accepts optional `mask_image` for masked editing of the first input image (counts toward the 14-image limit, so at most 13 entries in `images` when set, and cannot be combined with `aspect_ratio`). `@apicity/cost` counts a non-empty `mask_image` as one additional input image (+$0.005 list across 1K–8K, verified via free quotes on 2026-12-10). (ac-ry1nw2)
+
 - `@apicity/fal` adds Sand.ai MAGI-2 text-to-video (`run.sandAi.magi2.textToVideo`, `POST https://fal.run/sand-ai/magi-2/text-to-video`): one 1080p clip of 4 to 30 seconds from a required prompt, with generated audio by default. `@apicity/cost` prices it at $0.10 per output second, and MAGI-2's text-to-video frontier row now lists fal beside WaveSpeed. The recorded 4 s clip billed `x-fal-billable-units` 4 ($0.40). (ac-8cgusg)
 
 - `@apicity/wavespeed` adds Nano Banana 3 upscale at `api.v3.google.nanoBanana3.upscale` (`POST https://api.wavespeed.ai/api/v3/google/nano-banana-3/upscale`), which upscales one `image` to `2k` (default), `4k` or `8k` as `png` (default) or `jpeg`, keeping any transparency. `@apicity/cost` prices one upscaled image at $0.06 (2K, default), $0.14 (4K) or $0.40 (8K) list, whatever the output format (free quotes on 2026-12-10 matched at every resolution; slug `nb3`, display `Nano Banana 3 Upscale`). The recorded default call on `cat1.jpg` returned one 1774x2366 PNG and billed $0.054 ($0.06 list at discount_rate 90). (ac-7k143w)

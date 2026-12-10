@@ -3841,6 +3841,30 @@ describe("wavespeed google/nano-banana-3/edit", () => {
       }).success
     ).toBe(true);
     expect(
+      schema.safeParse({
+        ...RECORDED,
+        images: Array.from({ length: 14 }, () => image),
+      }).success
+    ).toBe(true);
+    expect(
+      schema.safeParse({
+        ...RECORDED,
+        mask_image: "https://example.com/mask.png",
+      }).success
+    ).toBe(true);
+    expect(
+      schema.safeParse({
+        ...RECORDED,
+        images: Array.from({ length: 13 }, () => image),
+        mask_image: "https://example.com/mask.png",
+        resolution: "8k",
+        background: "transparent",
+        output_format: "png",
+        enable_web_search: true,
+        enable_image_search: true,
+      }).success
+    ).toBe(true);
+    expect(
       schema.safeParse({ ...RECORDED, background: "transparent" }).success
     ).toBe(true);
     for (const background of ["opaque", "auto"])
@@ -3854,6 +3878,27 @@ describe("wavespeed google/nano-banana-3/edit", () => {
       ["missing prompt", { images: [image] }],
       ["missing images", { prompt: "A koi pond" }],
       ["images as a string", { ...RECORDED, images: image }],
+      [
+        "15 images",
+        { ...RECORDED, images: Array.from({ length: 15 }, () => image) },
+      ],
+      ["empty mask_image", { ...RECORDED, mask_image: "" }],
+      [
+        "mask_image with 14 images",
+        {
+          ...RECORDED,
+          images: Array.from({ length: 14 }, () => image),
+          mask_image: "https://example.com/mask.png",
+        },
+      ],
+      [
+        "mask_image with aspect_ratio",
+        {
+          ...RECORDED,
+          mask_image: "https://example.com/mask.png",
+          aspect_ratio: "16:9",
+        },
+      ],
       ["unsupported resolution", { ...RECORDED, resolution: "16k" }],
       ["unsupported aspect_ratio", { ...RECORDED, aspect_ratio: "1:2" }],
       ["unsupported background", { ...RECORDED, background: "clear" }],
@@ -3865,6 +3910,26 @@ describe("wavespeed google/nano-banana-3/edit", () => {
       ],
     ] as const) {
       expect(schema.safeParse(payload).success, label).toBe(false);
+    }
+
+    const maskPlusFourteen = schema.safeParse({
+      ...RECORDED,
+      images: Array.from({ length: 14 }, () => image),
+      mask_image: "https://example.com/mask.png",
+    });
+    expect(maskPlusFourteen.success).toBe(false);
+    if (!maskPlusFourteen.success) {
+      expect(maskPlusFourteen.error.issues[0]?.path).toEqual(["images"]);
+    }
+
+    const maskPlusAspect = schema.safeParse({
+      ...RECORDED,
+      mask_image: "https://example.com/mask.png",
+      aspect_ratio: "16:9",
+    });
+    expect(maskPlusAspect.success).toBe(false);
+    if (!maskPlusAspect.success) {
+      expect(maskPlusAspect.error.issues[0]?.path).toEqual(["aspect_ratio"]);
     }
   });
 });

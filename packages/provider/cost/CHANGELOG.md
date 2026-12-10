@@ -30,6 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Count a non-empty `mask_image` as one additional input image (+$0.005 list, +$0.0045 at `discount_rate: 90`) when estimating WaveSpeed Google Nano Banana 3 edit (`google/nano-banana-3/edit`) across 1K–8K, matching live free quotes read on 2026-12-10 (`source.asOf: "2026-12-10"`). Non-string `mask_image` values fail closed. (ac-ry1nw2)
+
 - Price KIE `veo/extend` `lite` at $0.15 per extension (30 credits; the live feed and `GET /api/v1/models/veo/extend/price`, read 2026-12-10) and price an omitted extend tier as `lite`, KIE's default since it retired Veo 3.1 Fast and Quality on 2026-12-09, instead of `fast` ($0.30). The `quality` ($1.25) and `fast` ($0.30) rates and the `veo3` / `veo3_fast` rows stay for existing callers. The feed's Extend Lite row now reconciles against `veo/extend` (`check:kie-feed-drift`: 646 cells agree), backed by `tests/fixtures/kie-pricing-evidence/veo-extend-lite-2026-12-10.json`. (ac-50eo2h)
 
 - Estimate fal MiniMax H3 Max insert-video (`minimax/h3-max/insert-video`) at $0.08 per generated second at 768p, up from $0.06, from the card rewritten 2026-12-09. A 5-second 768p scene is a $0.40 lower bound (was $0.30). 480p stays $0.05 per second, and the estimate's `rateAsOf` is 2026-12-09 (ac-wp804n).

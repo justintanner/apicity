@@ -1792,6 +1792,80 @@ describe("wavespeed google/nano-banana-3/edit", () => {
       });
       expect(result.warnings).toEqual([]);
       expect(result.usd).toBeCloseTo(price, 9);
+      expect(result.rateAsOf).toBe("2026-12-10");
+      expect((result.usd * evidence.discount_rate) / 100).toBeCloseTo(
+        discounted_price,
+        9
+      );
+    }
+  );
+
+  // Free quotes (POST /api/v3/model/price) read 2026-12-10: a non-empty
+  // mask_image adds +$0.005 list (+$0.0045 at discount_rate 90), the same as
+  // one additional input image, while an empty string "" adds nothing.
+  it.each([
+    {
+      image_count: 1,
+      mask_image: image,
+      resolution: "1k",
+      price: 0.06,
+      discounted_price: 0.054,
+    },
+    {
+      image_count: 1,
+      mask_image: "",
+      resolution: "1k",
+      price: 0.055,
+      discounted_price: 0.0495,
+    },
+    {
+      image_count: 1,
+      mask_image: image,
+      resolution: "2k",
+      price: 0.08,
+      discounted_price: 0.072,
+    },
+    {
+      image_count: 2,
+      mask_image: image,
+      resolution: "4k",
+      price: 0.155,
+      discounted_price: 0.1395,
+    },
+    {
+      image_count: 1,
+      mask_image: image,
+      resolution: "8k",
+      price: 0.41,
+      discounted_price: 0.369,
+    },
+    {
+      image_count: 13,
+      mask_image: image,
+      resolution: "1k",
+      price: 0.12,
+      discounted_price: 0.108,
+    },
+    {
+      image_count: 13,
+      mask_image: image,
+      resolution: "8k",
+      enable_web_search: true,
+      enable_image_search: true,
+      price: 0.498,
+      discounted_price: 0.4482,
+    },
+  ])(
+    "matches the 2026-12-10 $price list quote with mask_image ($image_count image(s) at $resolution)",
+    ({ price, discounted_price, image_count, ...settings }) => {
+      const result = estimate(evidence.model, {
+        prompt: PROMPT,
+        images: Array(image_count).fill(image),
+        ...settings,
+      });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+      expect(result.rateAsOf).toBe("2026-12-10");
       expect((result.usd * evidence.discount_rate) / 100).toBeCloseTo(
         discounted_price,
         9
@@ -1802,6 +1876,9 @@ describe("wavespeed google/nano-banana-3/edit", () => {
   it.each([
     { images: undefined },
     { images: image },
+    { mask_image: 123 },
+    { mask_image: true },
+    { mask_image: null },
     { resolution: "16k" },
     { resolution: 1024 },
     { enable_web_search: "true" },

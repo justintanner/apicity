@@ -2299,10 +2299,11 @@ export const WaveSpeedGoogleNanoBanana3TextToImageRequestSchema = z
     }
   );
 
-// google/nano-banana-3/edit, from WaveSpeed's model schema
-// (GET /center/default/api/v1/model_schema/google/nano-banana-3/edit, read
-// 2026-12-09). Free /api/v3/model/price quotes the same day refused 15 images
-// and a 16k resolution; that check covers only the price inputs.
+// google/nano-banana-3/edit, from WaveSpeed's model schema and catalog
+// (GET /center/default/api/v1/model_schema/google/nano-banana-3/edit and
+// GET /api/v3/models, read 2026-12-09; mask_image added 2026-12-10). Free
+// /api/v3/model/price quotes refused 15 images and a 16k resolution; that
+// check covers only the price inputs.
 export const WaveSpeedGoogleNanoBanana3EditRequestSchema = z
   .object({
     prompt: z
@@ -2312,7 +2313,16 @@ export const WaveSpeedGoogleNanoBanana3EditRequestSchema = z
     images: z
       .array(z.string())
       .max(14)
-      .describe("Public URLs of up to 14 input images to edit."),
+      .describe(
+        "Public URLs of up to 14 input images to edit (at most 13 when mask_image is set, since the mask counts toward the 14-image limit)."
+      ),
+    mask_image: z
+      .string()
+      .min(1)
+      .optional()
+      .describe(
+        "Optional mask for the first input image: white areas are redrawn, black areas are kept. It must have the first image's aspect ratio. Counts as one of the 14 input images (at most 13 in images with a mask), and aspect_ratio cannot be set together with mask_image."
+      ),
     aspect_ratio: z
       .enum([
         "1:1",
@@ -2332,7 +2342,7 @@ export const WaveSpeedGoogleNanoBanana3EditRequestSchema = z
       ])
       .optional()
       .describe(
-        "Aspect ratio of the image. When omitted, it follows the input image."
+        "Aspect ratio of the image. When omitted, it follows the input image. Cannot be set together with mask_image."
       ),
     resolution: z
       .enum(["1k", "2k", "4k", "8k"])
@@ -2368,6 +2378,17 @@ export const WaveSpeedGoogleNanoBanana3EditRequestSchema = z
       path: ["output_format"],
       message:
         'background "transparent" returns a PNG and cannot be combined with output_format "jpeg".',
+    }
+  )
+  .refine(({ mask_image, images }) => !mask_image || images.length <= 13, {
+    path: ["images"],
+    message: "With a mask_image, at most 13 input images may be provided.",
+  })
+  .refine(
+    ({ mask_image, aspect_ratio }) => !mask_image || aspect_ratio === undefined,
+    {
+      path: ["aspect_ratio"],
+      message: "aspect_ratio cannot be set together with mask_image.",
     }
   );
 

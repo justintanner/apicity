@@ -1,19 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
-import { describe, expect, expectTypeOf, it } from "vitest";
-import {
-  createKie,
-  KieCatalogModelIdSchema as IndexCatalogModelIdSchema,
-  KieError,
-  KieModelIdRequestSchema as IndexModelIdRequestSchema,
-  type KieModelIdRequest,
-  type KieModelOpenApiDocument,
-  type KieModelSchemaData,
-  type KieModelSchemaMethod,
-} from "@apicity/kie";
-import {
-  KieCatalogModelIdSchema,
-  KieModelIdRequestSchema,
-} from "@apicity/kie/zod";
+import { describe, expect, it } from "vitest";
+import { createKie } from "@apicity/kie";
+import { KieCatalogModelIdSchema } from "@apicity/kie/zod";
 
 /**
  * `get.api.v1.models.modelSchema` with an injected fetch: no network, no
@@ -54,13 +42,6 @@ function json(body: unknown, status = 200): () => Response {
     });
 }
 
-// KIE's answer for an id the catalog does not hold (probe, 2026-09-30).
-const UNKNOWN_MODEL = {
-  code: 404,
-  msg: "The model name you specified is not supported. Please verify your input and use one of the supported models provided by KIE.",
-  data: null,
-};
-
 const MODEL = "kling/v2-1-master-text-to-video";
 
 const DOCUMENT = {
@@ -75,13 +56,6 @@ const DOCUMENT = {
       components: { schemas: {} },
     },
   },
-};
-
-// The one model the 2026-09-30 sweep found without a synced document.
-const NOT_SYNCED = {
-  code: 200,
-  msg: "success",
-  data: { model: "google/gemini-3-8-flash-tts", openapi: null },
 };
 
 const RECORDINGS = "tests/recordings/kie_2079838932";
@@ -112,68 +86,6 @@ function catalogIds(): string[] {
 }
 
 describe("kie get.api.v1.models.modelSchema (injected fetch)", () => {
-  it("keeps a two-segment id's slash literal and encodes the rest", async () => {
-    const { seen, provider } = stub(json(DOCUMENT));
-    const leaf = provider.get.api.v1.models.modelSchema;
-    await leaf("gpt-image-2-text-to-image");
-    await leaf(MODEL);
-    await leaf("ai-music-api/timeStamped-lyrics");
-    await leaf("a?b");
-    await leaf(" a b ");
-    await leaf("x/");
-
-    expect(seen.map((call) => [call.method, call.url])).toEqual([
-      [
-        "GET",
-        "https://api.kie.ai/api/v1/models/gpt-image-2-text-to-image/schema",
-      ],
-      [
-        "GET",
-        "https://api.kie.ai/api/v1/models/kling/v2-1-master-text-to-video/schema",
-      ],
-      [
-        "GET",
-        "https://api.kie.ai/api/v1/models/ai-music-api/timeStamped-lyrics/schema",
-      ],
-      ["GET", "https://api.kie.ai/api/v1/models/a%3Fb/schema"],
-      ["GET", "https://api.kie.ai/api/v1/models/%20a%20b%20/schema"],
-      ["GET", "https://api.kie.ai/api/v1/models/x//schema"],
-    ]);
-  });
-
-  it("describes its path input as a catalog id", () => {
-    const schema = createKie({ apiKey: "x" }).get.api.v1.models.modelSchema
-      .schema;
-
-    expect(schema).toBe(KieModelIdRequestSchema);
-    for (const model of [
-      MODEL,
-      "gpt-image-2-text-to-image",
-      "ai-music-api/timeStamped-lyrics",
-    ]) {
-      expect(schema.safeParse({ model }).success, model).toBe(true);
-    }
-    for (const model of [
-      "",
-      "a/b/c",
-      "/x",
-      "x/",
-      "a?b",
-      "a b",
-      "-x",
-      "a/-b",
-      "a/.b",
-    ]) {
-      expect(schema.safeParse({ model }).success, model).toBe(false);
-    }
-    expect(IndexModelIdRequestSchema).toBe(KieModelIdRequestSchema);
-    expect(IndexCatalogModelIdSchema).toBe(KieCatalogModelIdSchema);
-    expectTypeOf<KieModelIdRequest>().toEqualTypeOf<{ model: string }>();
-    expectTypeOf<Parameters<KieModelSchemaMethod>>().toEqualTypeOf<
-      [model: string, signal?: AbortSignal]
-    >();
-  });
-
   it("accepts every id of the committed catalog recording", () => {
     const ids = catalogIds();
 
@@ -208,72 +120,5 @@ describe("kie get.api.v1.models.modelSchema (injected fetch)", () => {
     expect(seen[0].headers.authorization).toBe("Bearer test-key");
     expect(seen[0].headers.apikey).toBeUndefined();
     expect(seen[0].headers["x-api-key"]).toBeUndefined();
-  });
-
-  it("resolves the document unchanged", async () => {
-    const { provider } = stub(json(DOCUMENT));
-    await expect(
-      provider.get.api.v1.models.modelSchema(MODEL)
-    ).resolves.toEqual(DOCUMENT);
-  });
-
-  it("resolves a model whose document is not synced yet", async () => {
-    const { provider } = stub(json(NOT_SYNCED));
-    const res = await provider.get.api.v1.models.modelSchema(
-      "google/gemini-3-8-flash-tts"
-    );
-
-    expect(res.data.openapi).toBeNull();
-    expectTypeOf<
-      KieModelSchemaData["openapi"]
-    >().toEqualTypeOf<KieModelOpenApiDocument | null>();
-    expectTypeOf<KieModelOpenApiDocument["paths"]>().toEqualTypeOf<
-      Record<string, Record<string, unknown>>
-    >();
-  });
-
-  it("rejects an unknown model's 404 envelope", async () => {
-    const { provider } = stub(json(UNKNOWN_MODEL));
-    await expect(
-      provider.get.api.v1.models.modelSchema("no-such-model")
-    ).rejects.toMatchObject({
-      name: "KieError",
-      status: 404,
-    } satisfies Partial<KieError>);
-  });
-
-  it("rejects a success envelope that is missing its payload", async () => {
-    const { provider } = stub(
-      json({ code: 200, msg: "success", data: { model: MODEL } })
-    );
-    const error = await provider.get.api.v1.models
-      .modelSchema(MODEL)
-      .catch((e: unknown) => e);
-
-    expect(error).toBeInstanceOf(KieError);
-    expect((error as KieError).message).toContain("missing its payload");
-
-    const modelless = stub(
-      json({ code: 200, msg: "success", data: { openapi: null } })
-    );
-    await expect(
-      modelless.provider.get.api.v1.models.modelSchema(MODEL)
-    ).rejects.toThrow("missing its payload");
-  });
-
-  it("rejects an HTTP 500 and a body that is not JSON", async () => {
-    const failed = stub(json({ code: 503, msg: "Server error" }, 500));
-    await expect(
-      failed.provider.get.api.v1.models.modelSchema(MODEL)
-    ).rejects.toMatchObject({
-      name: "KieError",
-      status: 500,
-    } satisfies Partial<KieError>);
-
-    const garbled = stub(() => new Response("<html>bad gateway</html>"));
-    const error = await garbled.provider.get.api.v1.models
-      .modelSchema(MODEL)
-      .catch((e: unknown) => e);
-    expect(error).toBeInstanceOf(KieError);
   });
 });

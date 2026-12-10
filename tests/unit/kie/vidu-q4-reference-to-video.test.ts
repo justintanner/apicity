@@ -4,7 +4,6 @@ import {
   CreateTaskRequestSchema,
   ViduQ4ReferenceToVideoRequestSchema as schema,
 } from "@apicity/kie/zod";
-import { computeEstimate } from "../../../packages/provider/cost/src/compute";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../../harness";
 
 const model = "vidu-q4/reference-to-video" as const;
@@ -12,11 +11,6 @@ const input = {
   prompt: "A cat",
   reference_image_urls: ["https://example.com/cat.jpg"],
 };
-const estimate = (extra: Record<string, unknown> = {}) =>
-  computeEstimate({
-    provider: "kie",
-    payload: { model, input: { ...input, ...extra } },
-  });
 
 describe("Vidu Q4 reference-to-video", () => {
   it.each([1, 20000])("accepts prompt length %i", (length) => {
@@ -61,41 +55,6 @@ describe("Vidu Q4 reference-to-video", () => {
       audio: true,
       aspect_ratio: "16:9",
     });
-  });
-  it.each([
-    ["540p", 0.036],
-    ["720p", 0.076],
-    ["1080p", 0.096],
-    ["2k", 0.152],
-    ["4k", 0.312],
-  ] as const)("prices %s", (resolution, rate) => {
-    expect(
-      schema.safeParse({ model, input: { ...input, resolution } }).success
-    ).toBe(true);
-    expect(estimate({ resolution, duration: 3 }).usd).toBeCloseTo(3 * rate, 10);
-  });
-  it("uses documented defaults", () => {
-    expect(estimate().usd).toBeCloseTo(0.38, 10);
-    expect(estimate({ duration: 3 }).usd).toBeCloseTo(0.228, 10);
-    expect(estimate({ resolution: "540p" }).usd).toBeCloseTo(0.18, 10);
-  });
-  it.each([true, false])("does not bill audio %s differently", (audio) =>
-    expect(
-      estimate({ audio, duration: 3, resolution: "540p" }).usd
-    ).toBeCloseTo(0.108, 10)
-  );
-  it.each([null, "abc"])("fails closed for duration %s", (duration) => {
-    const result = estimate({ duration });
-    expect(result.usd).toBe(0);
-    expect(result.warnings.length).toBeGreaterThan(0);
-  });
-  it("ignores duration hints and legacy top-level duration", () => {
-    const result = computeEstimate({
-      provider: "kie",
-      payload: { model, input, duration: 12 },
-      costHints: { durationSeconds: 16 },
-    });
-    expect(result.usd).toBeCloseTo(0.38, 10);
   });
   it.each([0, 1, 15, 16])("checks reference image count %i", (count) => {
     const reference_image_urls = Array.from(

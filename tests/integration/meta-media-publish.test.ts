@@ -7,7 +7,6 @@ import {
   type PollyContext,
 } from "../harness";
 import { createMeta } from "@apicity/meta";
-import { MetaMediaPublishRequestSchema } from "@apicity/meta/zod";
 
 const recordingName = "meta/media-publish";
 
@@ -41,30 +40,5 @@ describe("meta post.v25.mediaPublish", () => {
 
     expect(typeof res.id).toBe("string");
     expect(res.id).toMatch(/^[0-9]+$/);
-  });
-
-  it("exposes a Zod schema with safeParse", () => {
-    const provider = createMeta({ accessToken: "ig-test-token" });
-    const endpoint = provider.post.v25.mediaPublish;
-    // Bind the identity, not just presence: `apicity describe`
-    // derives this endpoint's request JSON Schema from `.schema`, so
-    // attaching a sibling's schema here would ship a wrong contract silently.
-    expect(endpoint.schema).toBe(MetaMediaPublishRequestSchema);
-    expect(typeof endpoint.schema.safeParse).toBe("function");
-
-    const valid = endpoint.schema.safeParse({
-      creation_id: "17841400000000000",
-    });
-    expect(valid.success).toBe(true);
-
-    // creation_id must be a numeric string
-    const badId = endpoint.schema.safeParse({
-      creation_id: "not-numeric",
-    });
-    expect(badId.success).toBe(false);
-
-    // creation_id is required
-    const missing = endpoint.schema.safeParse({});
-    expect(missing.success).toBe(false);
   });
 });

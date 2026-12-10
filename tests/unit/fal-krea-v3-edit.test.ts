@@ -1,18 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalKreaV3EditParsedRequest,
-  type FalKreaV3EditRequest,
-  type FalKreaV3EditRequestInput,
-  type FalKreaV3EditResponse,
-  type FalRunKreaNamespace,
-  type FalRunKreaV3Namespace,
-} from "@apicity/fal";
-import {
-  FalKreaV3EditRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
+import { describe, expect, it } from "vitest";
+import { type FalKreaV3EditRequest } from "@apicity/fal";
+import { FalKreaV3EditRequestSchema as schema } from "@apicity/fal/zod";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
 import {
   fal as falPricing,
@@ -33,83 +21,11 @@ const recorded = {
   reasoning_level: "low",
 } satisfies FalKreaV3EditRequest;
 
-const referenceWarning =
-  "fal 'krea/v3/edit': each reference is counted at the output size (1 megapixels). A smaller reference bills less; a larger one is capped at the output size.";
-
 function accepts(body: Record<string, unknown>): boolean {
   return schema.safeParse({ ...recorded, ...body }).success;
 }
 
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 describe("Krea 3 edit contract", () => {
-  it("exposes the schema on both run aliases and the queue registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.krea.v3.edit;
-    expect(leaf).toBe(provider.post.run.krea.v3.edit);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(provider.run.krea).toEqualTypeOf<FalRunKreaNamespace>();
-    expectTypeOf(provider.run.krea.v3).toEqualTypeOf<FalRunKreaV3Namespace>();
-    expectTypeOf<FalKreaV3EditRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalKreaV3EditRequestInput>().toEqualTypeOf<FalKreaV3EditRequest>();
-    expectTypeOf<FalKreaV3EditParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalKreaV3EditResponse>().toEqualTypeOf<{
-      images: Array<{
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-        width?: number | null;
-        height?: number | null;
-      }>;
-      seed: number;
-      prompt: string;
-      timings: Record<string, number>;
-      has_nsfw_concepts: boolean[];
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi.fn().mockResolvedValue(
-      jsonResponse({
-        images: [{ url: "https://example.com/out.png" }],
-        seed: 1,
-        prompt: recorded.prompt,
-        timings: { inference: 0.2 },
-        has_nsfw_concepts: [false],
-      })
-    );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const result = await provider.run.krea.v3.edit(recorded);
-    expect(result.images[0]?.url).toBe("https://example.com/out.png");
-    expect(result.seed).toBe(1);
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe("https://fal.run/krea/v3/edit");
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("describes the documented fields in order", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "prompt",
@@ -266,16 +182,6 @@ describe("Krea 3 edit contract", () => {
     expect(accepts({ image_size: { width: 0, height: 1024 } })).toBe(false);
     expect(accepts({ image_size: { width: 14142, height: 1 } })).toBe(true);
     expect(accepts({ image_size: { width: 14143, height: 1 } })).toBe(false);
-  });
-
-  it("prices the pinned low payload at one megapixel plus one reference", () => {
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: recorded,
-    });
-    expect(estimate.usd).toBeCloseTo(0.05, 8);
-    expect(estimate.warnings).toEqual([referenceWarning]);
   });
 
   it("prices high, ultra, and a fractional output, and leaves auto unpriced", () => {

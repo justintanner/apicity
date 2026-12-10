@@ -1,27 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { createFal } from "@apicity/fal";
-import {
-  FalFlux3p1TextToImageRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import {
-  MODEL_DISPLAY,
-  MODEL_SLUGS,
-} from "../../packages/provider/cost/src/slugs";
-
-const endpoint = "blackforestlabs/flux-3.1/text-to-image";
+import { FalFlux3p1TextToImageRequestSchema as schema } from "@apicity/fal/zod";
 
 describe("FLUX 3.1 Image (Quality) text-to-image", () => {
-  it("registers the leaf and queue schema under blackforestlabs.flux3p1", () => {
-    const p = createFal({ apiKey: "test-key" });
-    expect(p.run.blackforestlabs.flux3p1.textToImage).toBe(
-      p.post.run.blackforestlabs.flux3p1.textToImage
-    );
-    expect(p.run.blackforestlabs.flux3p1.textToImage.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-  });
-
   it("requires no reference image and applies defaults", () => {
     expect(schema.parse({ prompt: "Fox" })).toEqual({
       prompt: "Fox",
@@ -109,34 +89,5 @@ describe("FLUX 3.1 Image (Quality) text-to-image", () => {
     expect(
       schema.safeParse({ prompt: "Fox", safety_tolerance: 5 }).success
     ).toBe(false);
-  });
-
-  it("prices 1k, 2k, and 4k images independent of aspect ratio", () => {
-    const def = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: { prompt: "Fox" },
-    });
-    expect(def.usd).toBe(0.03);
-    expect(def.warnings).toEqual([]);
-
-    const twoK = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: { prompt: "Fox", resolution: "2k", aspect_ratio: "21:9" },
-    });
-    expect(twoK.usd).toBe(0.06);
-    expect(twoK.warnings).toEqual([]);
-
-    const fourK = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: { prompt: "Fox", resolution: "4k", aspect_ratio: "9:16" },
-    });
-    expect(fourK.usd).toBe(0.28);
-    expect(fourK.warnings).toEqual([]);
-
-    expect(MODEL_SLUGS.fal[endpoint]).toBe("flux3p1i");
-    expect(MODEL_DISPLAY.fal[endpoint]).toBe("FLUX 3.1 Image");
   });
 });

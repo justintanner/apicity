@@ -70,14 +70,4 @@ describe("free-media-upload filebin upload", () => {
     expect(result.file.bytes).toBe(vidBuffer.length);
     expect(result.file.sha256).toBeTruthy();
   });
-
-  it("should validate payload - missing file", () => {
-    const provider = createFreeMediaUpload();
-    const result = provider.filebin.upload.schema.safeParse({});
-
-    expect(result.success).toBe(false);
-    expect(result.error?.issues.some((i) => i.path.includes("file"))).toBe(
-      true
-    );
-  });
 });

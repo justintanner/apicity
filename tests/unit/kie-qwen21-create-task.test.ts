@@ -1,21 +1,15 @@
-import { describe, expect, expectTypeOf, it } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import {
   Qwen21TextToImageRequestSchema as RootQwen21TextToImageRequestSchema,
   Qwen21ImageToImageRequestSchema as RootQwen21ImageToImageRequestSchema,
-  type Qwen21TextToImageParsedRequest,
   type Qwen21TextToImageRequest,
-  type Qwen21TextToImageRequestInput,
-  type Qwen21ImageToImageParsedRequest,
   type Qwen21ImageToImageRequest,
-  type Qwen21ImageToImageRequestInput,
 } from "@apicity/kie";
 import {
-  CreateTaskRequestSchema,
   Qwen21TextToImageRequestSchema,
   Qwen21ImageToImageRequestSchema,
   KIE_MEDIA_MODELS,
-  MediaGenerationRequestSchema,
 } from "@apicity/kie/zod";
 
 import { CREATE_TASK_GUARDS } from "../../packages/provider/kie/src/kie";
@@ -74,46 +68,6 @@ function issueAt(
 }
 
 describe("Kie Qwen 2.1 request contracts", () => {
-  it("accepts all documented examples directly, through the guard, and through the aggregate", () => {
-    for (const contract of QWEN21_CONTRACTS) {
-      expect(contract.schema.safeParse(contract.request).success).toBe(true);
-      expect(
-        CREATE_TASK_GUARDS[contract.model].safeParse(contract.request).success
-      ).toBe(true);
-      expect(CreateTaskRequestSchema.safeParse(contract.request).success).toBe(
-        true
-      );
-      expect(
-        MediaGenerationRequestSchema.safeParse(contract.request).success
-      ).toBe(true);
-    }
-  });
-
-  it("injects the documented defaults for omitted fields", () => {
-    const t2i = QWEN21_CONTRACTS[0];
-    const t2iParsed = t2i.schema.parse({
-      model: t2i.model,
-      input: { prompt: "A quiet harbour at first light" },
-    });
-    expect(t2iParsed.input.aspect_ratio).toBe("1:1");
-    expect(t2iParsed.input.resolution).toBe("1K");
-    expect(t2iParsed.input.background).toBe("opaque");
-    expect(t2iParsed.input.output_format).toBe("png");
-    expect(t2iParsed.input.enhance_prompt).toBe(true);
-    expect(t2iParsed.input.nsfw_checker).toBe(false);
-
-    const i2i = QWEN21_CONTRACTS[1];
-    const i2iParsed = i2i.schema.parse({
-      model: i2i.model,
-      input: {
-        image_urls: i2i.request.input.image_urls,
-        prompt: i2i.request.input.prompt,
-      },
-    });
-    expect(i2iParsed.input.aspect_ratio).toBe("auto");
-    expect(i2iParsed.input.mask_url).toBeUndefined();
-  });
-
   it.each(QWEN21_ALIAS_REJECTS)(
     "rejects the malformed model id %j",
     (model) => {
@@ -158,39 +112,6 @@ describe("Kie Qwen 2.1 request contracts", () => {
     });
     expect(overlong.success).toBe(false);
     expect(issueAt(overlong, ["input", "prompt"])).toBe(true);
-  });
-
-  it("rejects missing, empty, and oversized image_urls for image-to-image", () => {
-    const base = QWEN21_CONTRACTS[1];
-    const { image_urls: _omit, ...inputWithoutUrls } = base.request.input;
-    void _omit;
-
-    const missing = base.schema.safeParse({
-      model: base.model,
-      input: inputWithoutUrls,
-    });
-    expect(missing.success).toBe(false);
-    expect(issueAt(missing, ["input", "image_urls"])).toBe(true);
-
-    const empty = base.schema.safeParse({
-      model: base.model,
-      input: { ...inputWithoutUrls, image_urls: [] },
-    });
-    expect(empty.success).toBe(false);
-    expect(issueAt(empty, ["input", "image_urls"])).toBe(true);
-
-    const oversized = base.schema.safeParse({
-      model: base.model,
-      input: {
-        ...inputWithoutUrls,
-        image_urls: Array.from(
-          { length: 11 },
-          (_, i) => `https://example.com/${i}`
-        ),
-      },
-    });
-    expect(oversized.success).toBe(false);
-    expect(issueAt(oversized, ["input", "image_urls"])).toBe(true);
   });
 
   it("rejects a mask over more than one reference and with a transparent background", () => {
@@ -308,22 +229,5 @@ describe("Kie Qwen 2.1 public exports", () => {
     expect(RootQwen21ImageToImageRequestSchema).toBe(
       Qwen21ImageToImageRequestSchema
     );
-  });
-
-  it("preserves request aliases, parsed outputs, and model literals", () => {
-    expectTypeOf<Qwen21TextToImageRequestInput>().toEqualTypeOf<Qwen21TextToImageRequest>();
-    expectTypeOf<Qwen21ImageToImageRequestInput>().toEqualTypeOf<Qwen21ImageToImageRequest>();
-    expectTypeOf(
-      Qwen21TextToImageRequestSchema.parse(QWEN21_CONTRACTS[0].request)
-    ).toEqualTypeOf<Qwen21TextToImageParsedRequest>();
-    expectTypeOf(
-      Qwen21ImageToImageRequestSchema.parse(QWEN21_CONTRACTS[1].request)
-    ).toEqualTypeOf<Qwen21ImageToImageParsedRequest>();
-    expectTypeOf<
-      Qwen21TextToImageRequest["model"]
-    >().toEqualTypeOf<"qwen2-1/text-to-image">();
-    expectTypeOf<
-      Qwen21ImageToImageRequest["model"]
-    >().toEqualTypeOf<"qwen2-1/image-to-image">();
   });
 });

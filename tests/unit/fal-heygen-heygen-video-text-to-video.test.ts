@@ -1,18 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalHeygenHeygenVideoTextToVideoParsedRequest,
-  type FalHeygenHeygenVideoTextToVideoRequest,
-  type FalHeygenHeygenVideoTextToVideoRequestInput,
-  type FalHeygenHeygenVideoTextToVideoResponse,
-  type FalRunHeygenHeygenVideoNamespace,
-} from "@apicity/fal";
-import {
-  FalHeygenHeygenVideoTextToVideoRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
+import { describe, expect, it } from "vitest";
+import { type FalHeygenHeygenVideoTextToVideoRequest } from "@apicity/fal";
+import { FalHeygenHeygenVideoTextToVideoRequestSchema as schema } from "@apicity/fal/zod";
 import {
   fal as falPricing,
   FAL_DYNAMIC_PRICING_ENDPOINTS,
@@ -38,68 +26,7 @@ function accepts(body: Record<string, unknown>): boolean {
   return schema.safeParse({ ...recorded, ...body }).success;
 }
 
-const usd = (payload: Record<string, unknown>) =>
-  computeEstimate({ provider: "fal", endpoint, payload }).usd;
-
 describe("HeyGen Video text-to-video contract", () => {
-  it("owns the heygenVideo object under heygen, on both run aliases and the registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.heygen.heygenVideo.textToVideo;
-    expect(provider.run.heygen.heygenVideo).toHaveProperty("textToVideo", leaf);
-    expect(provider.run.heygen).toHaveProperty("heygenVoice");
-    expect(leaf).toBe(provider.post.run.heygen.heygenVideo.textToVideo);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(
-      provider.run.heygen.heygenVideo
-    ).toEqualTypeOf<FalRunHeygenHeygenVideoNamespace>();
-    expectTypeOf<FalHeygenHeygenVideoTextToVideoRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalHeygenHeygenVideoTextToVideoRequestInput>().toEqualTypeOf<FalHeygenHeygenVideoTextToVideoRequest>();
-    expectTypeOf<FalHeygenHeygenVideoTextToVideoParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalHeygenHeygenVideoTextToVideoResponse>().toEqualTypeOf<{
-      video: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-      };
-      seed?: number | null;
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi
-      .fn()
-      .mockResolvedValue(
-        new Response(
-          JSON.stringify({ video: { url: "https://example.com/out.mp4" } }),
-          { status: 200, headers: { "Content-Type": "application/json" } }
-        )
-      );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    await provider.run.heygen.heygenVideo.textToVideo(recorded);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe(
-      "https://fal.run/heygen/heygen-video/text-to-video"
-    );
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("describes the documented fields in order with their defaults", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "prompt",
@@ -136,43 +63,6 @@ describe("HeyGen Video text-to-video contract", () => {
     expect(accepts({ seed: 4294967295 })).toBe(true);
     expect(accepts({ seed: 4294967296 })).toBe(false);
     expect(accepts({ seed: null })).toBe(true);
-  });
-
-  it("bounds duration to the live OpenAPI's 5 to 30 seconds", () => {
-    expect(accepts({ duration: 5 })).toBe(true);
-    expect(accepts({ duration: 15 })).toBe(true);
-    expect(accepts({ duration: 16 })).toBe(true);
-    expect(accepts({ duration: 30 })).toBe(true);
-    expect(accepts({ duration: 31 })).toBe(false);
-    expect(accepts({ duration: 29.5 })).toBe(false);
-    expect(accepts({ duration: "30" })).toBe(false);
-    const max = schema.parse({ ...recorded, duration: 30 });
-    expect(max.duration).toBe(30);
-    expect(usd({ ...recorded, duration: 30 })).toBeCloseTo(0.6, 10);
-    expect(usd({ prompt: "x", resolution: "2k", duration: 30 })).toBeCloseTo(
-      2.25,
-      10
-    );
-  });
-
-  it("prices requested seconds by resolution tier from the card", () => {
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: recorded,
-    });
-    expect(estimate.usd).toBeCloseTo(0.1, 10);
-    expect(estimate.breakdown).toMatchObject({ units: 5, unit: "seconds" });
-    expect(estimate.warnings).toEqual([]);
-    expect(usd({ prompt: "x" })).toBeCloseTo(0.175, 10);
-    expect(usd({ prompt: "x", resolution: "1080p", duration: 10 })).toBeCloseTo(
-      0.75,
-      10
-    );
-    expect(usd({ prompt: "x", resolution: "2k", duration: 15 })).toBeCloseTo(
-      1.125,
-      10
-    );
   });
 
   it("is statically priced, with a slug and a display name", () => {

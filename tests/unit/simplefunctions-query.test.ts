@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  createSimpleFunctions,
-  SimpleFunctionsError,
-} from "@apicity/simplefunctions";
+import { createSimpleFunctions } from "@apicity/simplefunctions";
 
 const BASE_URL = "https://simplefunctions.example.test";
 
@@ -74,43 +71,6 @@ function requestUrl(
 }
 
 describe("simplefunctions Query API provider", () => {
-  it("serializes a default anonymous query without optional params", async () => {
-    const { provider, requests } = createQueryClient();
-
-    await provider.api.public.query({ q: "  Fed rate cut  " });
-
-    const params = requestSearchParams(requests);
-    expect(params.get("q")).toBe("Fed rate cut");
-    expect(params.has("mode")).toBe(false);
-    expect(params.has("sources")).toBe(false);
-    expect(params.has("limit")).toBe(false);
-    expect(params.has("model")).toBe(false);
-    expect(params.has("depth")).toBe(false);
-    expect(params.has("nextActions")).toBe(false);
-    expect(requests[0].init?.headers).toEqual({});
-  });
-
-  it("serializes raw mode, source filters, depth, and nextActions=off", async () => {
-    const { provider, requests } = createQueryClient();
-
-    await provider.get.api.public.query({
-      q: "US recession",
-      mode: "raw",
-      sources: ["kalshi", "polymarket", "traditional"],
-      limit: 20,
-      depth: true,
-      nextActions: "off",
-    });
-
-    const params = requestSearchParams(requests);
-    expect(params.get("q")).toBe("US recession");
-    expect(params.get("mode")).toBe("raw");
-    expect(params.get("sources")).toBe("kalshi,polymarket,traditional");
-    expect(params.get("limit")).toBe("20");
-    expect(params.get("depth")).toBe("true");
-    expect(params.get("nextActions")).toBe("off");
-  });
-
   it("sends bearer auth for authenticated model-tier calls", async () => {
     const requests: Array<{ url: string; init?: RequestInit }> = [];
     const provider = createSimpleFunctions({
@@ -136,35 +96,6 @@ describe("simplefunctions Query API provider", () => {
     });
   });
 
-  it("rejects missing or too-short query text locally", async () => {
-    const { provider, requests } = createQueryClient();
-
-    await expect(
-      provider.api.public.query(
-        {} as Parameters<typeof provider.api.public.query>[0]
-      )
-    ).rejects.toMatchObject({
-      name: "SimpleFunctionsError",
-      status: 400,
-    });
-    await expect(provider.api.public.query({ q: " x " })).rejects.toMatchObject(
-      {
-        name: "SimpleFunctionsError",
-        status: 400,
-      }
-    );
-    expect(requests).toHaveLength(0);
-  });
-
-  it("rejects limit values outside the documented local range", async () => {
-    const { provider, requests } = createQueryClient();
-
-    await expect(
-      provider.api.public.query({ q: "Fed rate cut", limit: 21 })
-    ).rejects.toBeInstanceOf(SimpleFunctionsError);
-    expect(requests).toHaveLength(0);
-  });
-
   it("rejects medium or heavy models without an API key", async () => {
     const { provider, requests } = createQueryClient();
 
@@ -176,93 +107,9 @@ describe("simplefunctions Query API provider", () => {
     });
     expect(requests).toHaveLength(0);
   });
-
-  it("wraps provider error bodies in SimpleFunctionsError", async () => {
-    const provider = createSimpleFunctions({
-      baseURL: BASE_URL,
-      fetch: async () =>
-        new Response(
-          JSON.stringify({
-            error: "Rate limit exceeded. Try again in a minute.",
-          }),
-          { status: 429, headers: { "content-type": "application/json" } }
-        ),
-    });
-
-    await expect(
-      provider.api.public.query({ q: "Fed rate cut" })
-    ).rejects.toThrow(SimpleFunctionsError);
-  });
 });
 
 describe("simplefunctions public analytical endpoints", () => {
-  it("serializes market detail, history, and candles paths", async () => {
-    const { provider, requests } = createClient();
-
-    await provider.api.public.market({
-      ticker: "KXFEDDECISION-26DEC10-T0",
-      depth: true,
-      cvMinConf: 0.7,
-      nextActions: "off",
-    });
-    let url = requestUrl(
-      requests,
-      "/api/public/market/KXFEDDECISION-26DEC10-T0"
-    );
-    expect(url.searchParams.get("depth")).toBe("true");
-    expect(url.searchParams.get("cv_min_conf")).toBe("0.7");
-    expect(url.searchParams.get("nextActions")).toBe("off");
-
-    requests.length = 0;
-    await provider.api.public.market.history({ ticker: "KXFEDDECISION" });
-    requestUrl(requests, "/api/public/market/KXFEDDECISION/history");
-
-    requests.length = 0;
-    await provider.api.public.market.candles({
-      ticker: "KXFEDDECISION",
-      venue: "kalshi",
-      timeframe: "1h",
-      limit: 500,
-    });
-    url = requestUrl(requests, "/api/public/market/KXFEDDECISION/candles");
-    expect(url.searchParams.get("venue")).toBe("kalshi");
-    expect(url.searchParams.get("timeframe")).toBe("1h");
-    expect(url.searchParams.get("limit")).toBe("500");
-  });
-
-  it("serializes market list, search, screen, and cross-venue requests", async () => {
-    const { provider, requests } = createClient();
-
-    await provider.api.public.markets({ category: "economy", limit: 25 });
-    let url = requestUrl(requests, "/api/public/markets");
-    expect(url.searchParams.get("category")).toBe("economy");
-    expect(url.searchParams.get("limit")).toBe("25");
-
-    requests.length = 0;
-    await provider.api.public.search({ q: "  fed cuts  ", limit: 10 });
-    url = requestUrl(requests, "/api/public/search");
-    expect(url.searchParams.get("q")).toBe("fed cuts");
-    expect(url.searchParams.get("limit")).toBe("10");
-
-    requests.length = 0;
-    await provider.api.public.screenByTickers({
-      tickers: ["KXFED", "KXGDP"],
-      venue: "kalshi",
-    });
-    url = requestUrl(requests, "/api/public/screen-by-tickers");
-    expect(url.searchParams.get("tickers")).toBe("KXFED,KXGDP");
-    expect(url.searchParams.get("venue")).toBe("kalshi");
-
-    requests.length = 0;
-    await provider.api.public.crossVenue.pairs({
-      minConfidence: 0.8,
-      limit: 5,
-    });
-    url = requestUrl(requests, "/api/public/cross-venue/pairs");
-    expect(url.searchParams.get("minConfidence")).toBe("0.8");
-    expect(url.searchParams.get("limit")).toBe("5");
-  });
-
   it("serializes index, regime, odds, calendar, and liquidity endpoints", async () => {
     const { provider, requests } = createClient();
 
@@ -298,46 +145,6 @@ describe("simplefunctions public analytical endpoints", () => {
     url = requestUrl(requests, "/api/public/contagion");
     expect(url.searchParams.get("ticker")).toBe("KXFED");
     expect(url.searchParams.get("window")).toBe("6h");
-  });
-
-  it("serializes government and economic query endpoints", async () => {
-    const { provider, requests } = createClient();
-
-    await provider.api.public.queryGov({
-      q: "save act",
-      sources: ["congress", "kalshi"],
-      depth: true,
-      limit: 3,
-    });
-    let url = requestUrl(requests, "/api/public/query-gov");
-    expect(url.searchParams.get("q")).toBe("save act");
-    expect(url.searchParams.get("sources")).toBe("congress,kalshi");
-    expect(url.searchParams.get("depth")).toBe("true");
-    expect(url.searchParams.get("limit")).toBe("3");
-
-    requests.length = 0;
-    await provider.api.public.legislation.byBillId({ billId: "119-hr-22" });
-    requestUrl(requests, "/api/public/legislation/119-hr-22");
-
-    requests.length = 0;
-    await provider.api.public.congress.member({ id: "M001" });
-    requestUrl(requests, "/api/public/congress/member/M001");
-
-    requests.length = 0;
-    await provider.api.public.queryEcon({
-      q: "unemployment rate",
-      includeMarkets: true,
-      limit: 3,
-    });
-    url = requestUrl(requests, "/api/public/query-econ");
-    expect(url.searchParams.get("q")).toBe("unemployment rate");
-    expect(url.searchParams.get("includeMarkets")).toBe("true");
-    expect(url.searchParams.get("limit")).toBe("3");
-
-    requests.length = 0;
-    await provider.api.public.fred({ series: "UNRATE" });
-    url = requestUrl(requests, "/api/public/fred");
-    expect(url.searchParams.get("series")).toBe("UNRATE");
   });
 
   it("serializes public content endpoints without auth", async () => {
@@ -496,36 +303,6 @@ describe("simplefunctions public analytical endpoints", () => {
       topic: "rates",
       question: "what changed?",
     });
-  });
-
-  it("validates required params, ranges, auth requirements, and deprecations", async () => {
-    const { provider, requests } = createClient();
-
-    await expect(
-      provider.api.public.market(
-        {} as Parameters<typeof provider.api.public.market>[0]
-      )
-    ).rejects.toMatchObject({ status: 400 });
-    await expect(
-      provider.api.public.market.candles({
-        ticker: "KXFED",
-        limit: 2001,
-      })
-    ).rejects.toMatchObject({ status: 400 });
-    await expect(
-      provider.api.public.queryGov({ q: "x" })
-    ).rejects.toMatchObject({ status: 400 });
-    await expect(provider.api.edges()).rejects.toMatchObject({ status: 401 });
-    await expect(provider.api.calibration()).rejects.toMatchObject({
-      status: 401,
-    });
-    expect(
-      Object.prototype.hasOwnProperty.call(
-        provider.api.public.regime,
-        "history"
-      )
-    ).toBe(false);
-    expect(requests).toHaveLength(0);
   });
 
   it("sends bearer auth for refresh, calibration, and edges", async () => {

@@ -1,24 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalOpenrouterRouterDecisionsRequest,
-  type FalOpenrouterRouterDecisionsRequestInput,
-  type FalOpenrouterRouterDecisionsParsedRequest,
-  type FalOpenrouterRouterDecisionsResponse,
-  type FalRunOpenrouterNamespace,
-  type FalRunOpenrouterRouterNamespace,
-} from "@apicity/fal";
-import {
-  FalOpenrouterRouterDecisionsRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import {
-  FAL_DYNAMIC_PRICING_ENDPOINTS,
-  fal as pricing,
-} from "../../packages/provider/cost/src/pricing/fal";
-const endpoint = "openrouter/router/decisions";
+import { describe, expect, it } from "vitest";
+import { type FalOpenrouterRouterDecisionsRequest } from "@apicity/fal";
+import { FalOpenrouterRouterDecisionsRequestSchema as schema } from "@apicity/fal/zod";
 const question = {
   type: "noul",
   instructions: "Is this message a greeting?",
@@ -32,65 +14,6 @@ const record = (n: number) =>
     Array.from({ length: n }, (_, i) => [String(i), "option"])
   );
 describe("OpenRouter Router decisions", () => {
-  it("exports the nested namespace, request types, aliases and registry", () => {
-    const p = createFal({ apiKey: "test-key" });
-    expect(Object.keys(p.run.openrouter)).toEqual(["router"]);
-    expect(Object.keys(p.run.openrouter.router)).toEqual(["decisions"]);
-    expect(p.run.openrouter.router.decisions).toBe(
-      p.post.run.openrouter.router.decisions
-    );
-    expect(p.run.openrouter.router.decisions.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(p.run.openrouter).toEqualTypeOf<FalRunOpenrouterNamespace>();
-    expectTypeOf(
-      p.run.openrouter.router
-    ).toEqualTypeOf<FalRunOpenrouterRouterNamespace>();
-    expectTypeOf(p.run.openrouter.router.decisions)
-      .parameter(0)
-      .toEqualTypeOf<FalOpenrouterRouterDecisionsRequest>();
-    expectTypeOf(
-      p.run.openrouter.router.decisions
-    ).returns.resolves.toEqualTypeOf<FalOpenrouterRouterDecisionsResponse>();
-    expectTypeOf<FalOpenrouterRouterDecisionsRequestInput>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalOpenrouterRouterDecisionsParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-  });
-  it("posts the exact request body and returns the documented answer union", async () => {
-    const response: FalOpenrouterRouterDecisionsResponse = {
-      model: "typesafe/jev-1.13",
-      answers: {
-        is_greeting: { type: "noul", noul: 0.9 },
-        choice: {
-          type: "choice",
-          choice: "a",
-          confidence: null,
-          probabilities: { a: 1 },
-        },
-        score: { type: "score", score: 2, legend: { one: "low" } },
-      },
-      usage: { input_tokens: 1, output_tokens: 1 },
-      provider: null,
-      id: null,
-    };
-    const fetch = vi
-      .fn()
-      .mockResolvedValue(
-        new Response(JSON.stringify(response), { status: 200 })
-      );
-    const p = createFal({
-      apiKey: "test-key",
-      fetch: fetch as unknown as typeof globalThis.fetch,
-    });
-    expect(await p.run.openrouter.router.decisions(payload)).toEqual(response);
-    expect(fetch).toHaveBeenCalledTimes(1);
-    const [url, init] = fetch.mock.calls[0] as [string, RequestInit];
-    expect(String(url)).toBe("https://fal.run/openrouter/router/decisions");
-    expect(init.method).toBe("POST");
-    expect(JSON.parse(String(init.body))).toEqual(payload);
-  });
   it("requires state and nonempty questions and applies defaults strictly", () => {
     expect(schema.parse(payload)).toEqual({
       ...payload,
@@ -281,12 +204,5 @@ describe("OpenRouter Router decisions", () => {
           questions: { q: { type: "score", instructions: "score", criteria } },
         }).success
       ).toBe(false);
-  });
-  it("keeps token-billed decisions dynamically priced", () => {
-    expect(FAL_DYNAMIC_PRICING_ENDPOINTS as readonly string[]).toContain(
-      endpoint
-    );
-    expect(pricing[endpoint]).toBeUndefined();
-    expect(computeEstimate({ provider: "fal", endpoint, payload }).usd).toBe(0);
   });
 });

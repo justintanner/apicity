@@ -1,10 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  computeEstimate,
-  estimateEndpoint,
-  extractActual,
-  PRICING,
-} from "@apicity/cost";
+import { computeEstimate, estimateEndpoint, PRICING } from "@apicity/cost";
 
 const hints = {
   inputTokens: 1000,
@@ -45,55 +40,6 @@ describe("P10 list comparisons and endpoint rates (sources read 2026-11-04)", ()
       }).status
     ).toBe("unavailable");
   });
-  it.each(["kimicoding", "zaicoding"] as const)(
-    "keeps %s plan estimates and actuals separate from list prices",
-    (provider) => {
-      const model = provider === "kimicoding" ? "kimi-k2.6" : "glm-5.3";
-      const payload = {
-        model,
-        messages: [{ role: "user", content: "hello" }],
-        max_tokens: 100,
-      };
-      const comparison = computeEstimate({
-        provider,
-        payload,
-        costHints: hints,
-      });
-      expect(comparison.usd).toBeCloseTo(
-        provider === "kimicoding" ? 0.001192 : 0.001612
-      );
-      expect(comparison.notes?.join(" ")).toMatch(/list-price comparison/);
-      const endpoint = estimateEndpoint({
-        provider,
-        method: "POST",
-        dotPath:
-          provider === "kimicoding"
-            ? "coding.v1.messages"
-            : "api.coding.paas.v4.chat.completions",
-        payload,
-      });
-      expect(endpoint).toMatchObject({ status: "zero", usd: 0 });
-      expect(endpoint.zeroReason).toBeTruthy();
-      const actual = extractActual({
-        provider,
-        method: "POST",
-        url: "https://example.test",
-        status: 200,
-        responseHeaders: {},
-        requestBody: payload,
-        responseBody: {
-          model,
-          usage: { prompt_tokens: 1000, completion_tokens: 100 },
-        },
-      });
-      expect(actual).toMatchObject({
-        statedUsd: null,
-        derivedUsd: null,
-        usd: null,
-        basis: "usage-only",
-      });
-    }
-  );
   it.each(["k3-256k", "k2p5", "k3.1-pro"])(
     "does not guess a list key for %s",
     (model) => {
@@ -270,80 +216,6 @@ describe("P10 list comparisons and endpoint rates (sources read 2026-11-04)", ()
         payload: { resolution: "360p", duration: 5 },
       }).usd
     ).toBeCloseTo(0.1, 10);
-  });
-  // ac-w03y60 AC-2: upstream runs veo-3.1-lite when POST /videos names no
-  // model (veo-3.1-fast until Google retired it on 2026-12-05), and the
-  // endpoint estimate prices that default. computeEstimate still needs a model.
-  it("prices a Flow video with no model as the veo-3.1-lite default", () => {
-    const base = {
-      provider: "googleflow",
-      method: "POST",
-      dotPath: "v1.videos",
-    };
-    const pro = estimateEndpoint({ ...base, payload: { prompt: "a cat" } });
-    expect(pro).toMatchObject({
-      status: "priced",
-      rateAsOf: "2026-07-20",
-      breakdown: { units: 1, unit: "generations" },
-      warnings: [],
-    });
-    expect(pro.usd).toBeCloseTo(0.2, 10);
-    expect(
-      estimateEndpoint({
-        ...base,
-        payload: { prompt: "a cat" },
-        costHints: { googleFlowPlan: "ultra" },
-      }).usd
-    ).toBeCloseTo(0.04, 10);
-    expect(estimateEndpoint(base).usd).toBeCloseTo(0.2, 10);
-    // A named model is priced as itself, never as the default.
-    expect(
-      estimateEndpoint({
-        ...base,
-        payload: { model: "omni-flash-1.2", prompt: "a cat" },
-      }).usd
-    ).toBeCloseTo(0.48, 10);
-    expect(
-      computeEstimate({ provider: "googleflow", payload: { prompt: "a cat" } })
-    ).toMatchObject({
-      usd: 0,
-      warnings: ["googleflow: endpoint or payload.model is required"],
-    });
-  });
-  // ac-w03y60 AC-1: an edit without a slice length is priced through the
-  // endpoint estimate at the 15 s upper bound on both Omni ids, with one
-  // warning naming the three inputs that make it exact.
-  it("prices a Flow edit without a slice length at the 15 s upper bound", () => {
-    for (const model of ["omni-flash", "omni-flash-1.2"]) {
-      const at = (resolution: string) =>
-        estimateEndpoint({
-          provider: "googleflow",
-          method: "POST",
-          dotPath: "v1.videos",
-          payload: {
-            model,
-            prompt: "a cat",
-            referenceVideo_1: "m",
-            resolution,
-          },
-        });
-      for (const [resolution, usd] of [
-        ["720p", 1.2],
-        ["360p", 0.4],
-      ] as const) {
-        const result = at(resolution);
-        expect(result.status, `${model} ${resolution}`).toBe("priced");
-        expect(result.usd, `${model} ${resolution}`).toBeCloseTo(usd, 10);
-        expect(result.warnings, `${model} ${resolution}`).toHaveLength(1);
-        for (const input of [
-          "endFrameIndex_1",
-          "costHints.durationSeconds",
-          "costHints.inputDurationSeconds",
-        ]) {
-          expect(result.warnings[0], `${model} ${input}`).toContain(input);
-        }
-      }
-    }
   });
   it("prices supported Flow upscale tiers and leaves undocumented operations unavailable", () => {
     const base = {

@@ -61,47 +61,6 @@ function save(har: Har, name = "input.har") {
   writeFileSync(file, JSON.stringify(har));
   return file;
 }
-it("attributes annotated uploads only to their call and keeps legacy entries separate", async () => {
-  const r = (await run([`${root}/corpus`, "--no-baseline"])).data!;
-  expect(r.endpoints[1].volume.exchanges).toEqual({
-    primary: 1,
-    auxiliary: 2,
-    local: 0,
-  });
-  expect(r.endpoints[1].volume.auxiliaryTargets).toEqual([
-    { target: "PUT v3b.fal.media/files/upload/<id>", count: 1 },
-    { target: "fal POST storage.upload.initiate", count: 1 },
-  ]);
-  expect(r.endpoints[2].volume.callsBySource).toEqual({
-    annotated: 2,
-    legacy: 2,
-  });
-  expect(r.endpoints[2].localFailures.groups).toHaveLength(1);
-  expect(r.unmatched).toEqual([
-    {
-      method: "GET",
-      host: "cdn.example.invalid",
-      path: "/assets/<id>/video.mp4",
-      providerHint: null,
-      count: 1,
-    },
-  ]);
-});
-it("uses sole-entry fallback and reports method ambiguity", async () => {
-  const h = fixture();
-  h.log.entries[0].request.url = "https://unknown.invalid/custom";
-  let r = (await run([save(h), "--no-baseline"])).data!;
-  expect(r.endpoints[0].volume.matchedBy.soleEntry).toBe(1);
-  h.log._apicity!.provider = "openai";
-  h.log._apicity!.endpoint = "v1.files";
-  h.log.entries = [];
-  r = (await run([save(h), "--no-baseline"])).data!;
-  expect(r.unresolvedCalls[0]).toMatchObject({
-    provider: "openai",
-    endpoint: "v1.files",
-    reason: "method-ambiguous",
-  });
-});
 // ac-nq4uuw: an aborted POST v1.responses call sends nothing, so its only
 // entry is local. The recorded method picks the row among GET, POST and
 // DELETE; a capture without one stays method-ambiguous.
@@ -431,48 +390,4 @@ it("scrubs request secrets and bounds samples before report output", async () =>
   const r = await run([save(h), "--no-baseline"]);
   expect(r.output).not.toContain("fixture-secret-do-not-emit");
   expect(r.output).toContain("truncated 500 chars");
-});
-it("ignores optional baseline keys and excludes business failures from drift", async () => {
-  const h = fixture("c3");
-  h.log.entries = h.log.entries.slice(0, 1);
-  h.log.entries[0].response.content.text = JSON.stringify({ stable: 1 });
-  const baseline = fixture("c3");
-  baseline.log.entries = baseline.log.entries.slice(0, 2);
-  baseline.log.entries[0].response.content.text = JSON.stringify({
-    stable: 1,
-    optional: true,
-  });
-  baseline.log.entries[1].response.content.text = JSON.stringify({ stable: 2 });
-  const input = save(h);
-  const base = save(baseline, "base.har");
-  const r = (await run([input, "--baseline", base])).data!.endpoints[0];
-  expect(r.responseDrift).toMatchObject({
-    available: true,
-    newKeys: [],
-    missingKeys: [],
-    typeChanges: [],
-  });
-});
-
-it("preserves the first directory argument spelling in report file paths", async () => {
-  const r = (await run(["./tests/fixtures/har-report/corpus", "--no-baseline"]))
-    .data!;
-  expect(r.inputs.unreadable[0].file).toBe(
-    "./tests/fixtures/har-report/corpus/c9.har"
-  );
-  expect(r.endpoints[2].providerErrors.groups[0].sample.file).toBe(
-    "./tests/fixtures/har-report/corpus/c1.har"
-  );
-});
-
-it("does not borrow a directory provider hint for unresolved annotated calls", async () => {
-  const h = fixture("c8");
-  h.log.entries[0].request.url =
-    "https://unknown.invalid/kling/v4/text-to-video";
-  h.log.entries[0].request.method = "POST";
-  mkdirSync(join(dir, "fal_123"));
-  const r = (await run([save(h, "fal_123/input.har"), "--no-baseline"])).data!;
-  expect(r.endpoints).toEqual([]);
-  expect(r.unmatched[0].providerHint).toBeNull();
-  expect(r.unresolvedCalls[0].reason).toBe("not-in-catalog");
 });

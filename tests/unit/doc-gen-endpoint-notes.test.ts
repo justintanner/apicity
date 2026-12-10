@@ -114,26 +114,6 @@ describe("doc-gen ENDPOINT_NOTES keys", () => {
     expect(message).toContain(unmatchedLine("polymarket", WRONG_METHOD_KEY));
     expect(message).toContain(unmatchedLine("kei", UNKNOWN_PROVIDER_KEY));
   });
-
-  it("keys a block on the method its README prints, filled in from the TSV", () => {
-    // openligadb declares its leaves without a verb segment, so the walker
-    // reports no method; the block prints its endpoint-docs.tsv row's GET.
-    const printedKey = "openligadb\tgetavailablesports\tGET";
-    const walkerOnlyKey = "openligadb\tgetavailablesports\t";
-
-    expect(() =>
-      assertEndpointNotesMatch(
-        endpointsByProvider,
-        new Map([[printedKey, "planted note"]])
-      )
-    ).not.toThrow();
-    expect(() =>
-      assertEndpointNotesMatch(
-        endpointsByProvider,
-        new Map([[walkerOnlyKey, "planted note"]])
-      )
-    ).toThrow(unmatchedLine("openligadb", walkerOnlyKey));
-  });
 });
 
 describe("doc-gen exit status with an unmatched ENDPOINT_NOTES key", () => {

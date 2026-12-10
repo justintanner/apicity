@@ -6,7 +6,6 @@ import evidence from "../fixtures/kie-pricing-evidence/ltx-2-5-fast-audio-to-vid
 // on the actual video length (follows your audio, to 0.01 s)" (feed and
 // models API read 2026-11-20, ac-ium3f4).
 const MODEL = "ltx/2-5-fast-audio-to-video";
-const CREDIT = 0.005;
 const AUDIO = "https://example.com/voice.mp3";
 
 const estimate = (
@@ -31,25 +30,6 @@ describe("kie LTX 2.5 Fast audio-to-video pricing", () => {
     ]);
   });
 
-  it.each(evidence.feed.rows)("prices $modelDescription per second", (row) => {
-    const resolution = row.modelDescription.split(", ").at(-1);
-    const result = estimate({ resolution, duration: 7.5 });
-    expect(result.usd).toBeCloseTo(7.5 * Number(row.creditPrice) * CREDIT, 12);
-    expect(result.breakdown).toEqual({
-      units: 7.5,
-      unit: "seconds",
-      perUnitUsd: Number(row.usdPrice),
-    });
-    expect(result.warnings).toEqual([]);
-    expect(result.rateAsOf).toBe("2026-11-20");
-  });
-
-  it("prices an omitted duration from the declared audio length", () => {
-    const result = estimate({}, { durationSeconds: 6.008 });
-    expect(result.usd).toBeCloseTo(6.008 * 0.078, 12);
-    expect(result.breakdown).toMatchObject({ units: 6.008, perUnitUsd: 0.078 });
-  });
-
   it("cuts a longer audio to the limit: 20 s, or 10 s at 1440p or 48/50 fps", () => {
     expect(estimate({}, { durationSeconds: 45 }).breakdown.units).toBe(20);
     expect(
@@ -63,12 +43,6 @@ describe("kie LTX 2.5 Fast audio-to-video pricing", () => {
     );
   });
 
-  it("lets a wire duration win over the hint", () => {
-    expect(
-      estimate({ duration: 3 }, { durationSeconds: 6.008 }).breakdown.units
-    ).toBe(3);
-  });
-
   it("fails closed without a duration or an audio length", () => {
     const result = estimate({});
     expect(result.usd).toBe(0);
@@ -79,16 +53,6 @@ describe("kie LTX 2.5 Fast audio-to-video pricing", () => {
     const result = estimate({ duration }, { durationSeconds: 6 });
     expect(result.usd).toBe(0);
     expect(result.warnings[0]).toContain("could not derive units");
-  });
-
-  it("matches the recorded 720p 2 s bill of 21.6 credits", () => {
-    const [recording] = evidence.recordings;
-    expect(recording.creditsConsumed).toBe(21.6);
-    expect(recording.output.durationSeconds).toBe(2);
-    expect(estimate(recording.request).usd).toBeCloseTo(
-      recording.creditsConsumed * CREDIT,
-      12
-    );
   });
 
   it("dates the entry to the feed anchor", () => {

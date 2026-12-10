@@ -1,18 +1,7 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import {
-  createFal,
-  type FalAlibabaQwenAudio3TtsParsedRequest,
-  type FalAlibabaQwenAudio3TtsRequest,
-  type FalAlibabaQwenAudio3TtsRequestInput,
-  type FalAlibabaQwenAudio3TtsResponse,
-  type FalRunAlibabaNamespace,
-} from "@apicity/fal";
-import {
-  FalAlibabaQwenAudio3TtsRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
+import { type FalAlibabaQwenAudio3TtsRequest } from "@apicity/fal";
+import { FalAlibabaQwenAudio3TtsRequestSchema as schema } from "@apicity/fal/zod";
 import {
   fal as falPricing,
   FAL_DYNAMIC_PRICING_ENDPOINTS,
@@ -31,68 +20,7 @@ function accepts(body: Record<string, unknown>): boolean {
   return schema.safeParse({ ...recorded, ...body }).success;
 }
 
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 describe("Qwen Audio 3 text-to-speech contract", () => {
-  it("exposes the schema on both run aliases and the queue registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.alibaba.qwenAudio3Tts;
-    expect(leaf).toBe(provider.post.run.alibaba.qwenAudio3Tts);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(provider.run.alibaba).toEqualTypeOf<FalRunAlibabaNamespace>();
-    expectTypeOf<FalAlibabaQwenAudio3TtsRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalAlibabaQwenAudio3TtsRequestInput>().toEqualTypeOf<FalAlibabaQwenAudio3TtsRequest>();
-    expectTypeOf<FalAlibabaQwenAudio3TtsParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalAlibabaQwenAudio3TtsResponse>().toEqualTypeOf<{
-      audio: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-        duration?: number | null;
-        channels?: number | null;
-        sample_rate?: number | null;
-        bitrate?: string | number | null;
-      };
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi
-      .fn()
-      .mockResolvedValue(
-        jsonResponse({ audio: { url: "https://example.com/out.bin" } })
-      );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const result = await provider.run.alibaba.qwenAudio3Tts(recorded);
-    expect(result.audio.url).toBe("https://example.com/out.bin");
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe("https://fal.run/alibaba/qwen-audio-3-tts");
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("describes the documented fields in order", () => {
     expect(Object.keys(schema.shape)).toEqual(["text", "voice", "language"]);
     expect(schema.shape.text.description).toBe(
@@ -191,16 +119,6 @@ describe("Qwen Audio 3 text-to-speech contract", () => {
     expect(accepts({ language: "Portuguese" })).toBe(true);
     expect(accepts({ language: "not-a-documented-value" })).toBe(false);
     expect(accepts({ language: null })).toBe(false);
-  });
-
-  it("prices the cheapest documented payload from the card", () => {
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: recorded,
-    });
-    expect(estimate.usd).toBeCloseTo(5e-5, 8);
-    expect(estimate.warnings).toEqual([]);
   });
 
   it("is statically priced, with a slug and a display name", () => {

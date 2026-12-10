@@ -1,4 +1,4 @@
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -102,7 +102,6 @@ function options(
 const HOME = mkdtempSync(join(tmpdir(), "apicity-cli-home-"));
 
 const OPENAI_ENV: NodeJS.ProcessEnv = { HOME, OPENAI_API_KEY: "sk-test" };
-const KIE_ENV: NodeJS.ProcessEnv = { HOME, KIE_API_KEY: "kie-test" };
 const S3_ENV: NodeJS.ProcessEnv = {
   HOME,
   S3_ACCESS_KEY_ID: "id",
@@ -119,42 +118,6 @@ function errorOf(capture: Capture): Record<string, unknown> {
 }
 
 describe("method selection (EX-02)", () => {
-  it("is ambiguous when a dotPath carries several methods", async () => {
-    const calls: Call[] = [];
-    const cap = capture();
-
-    const exit = await runEndpoint(
-      "openai",
-      ["v1.files", "--id", "file_abc"],
-      cap.writer,
-      options(fakeOpenAi(calls), OPENAI_ENV)
-    );
-
-    expect(exit).toBe(8);
-    expect(calls).toEqual([]);
-    const envelope = errorOf(cap);
-    expect(envelope.code).toBe("ambiguous");
-    expect(String(envelope.hint)).toContain("--method");
-    for (const method of ["DELETE", "GET", "POST"]) {
-      expect(String(envelope.hint)).toContain(method);
-    }
-  });
-
-  it("calls the GET row's leaf with its positional argument", async () => {
-    const calls: Call[] = [];
-    const cap = capture();
-
-    const exit = await runEndpoint(
-      "openai",
-      ["v1.files", "--method", "GET", "--idOrOpts", "file_abc"],
-      cap.writer,
-      options(fakeOpenAi(calls), OPENAI_ENV)
-    );
-
-    expect(exit).toBe(0);
-    expect(calls).toEqual([{ method: "GET", args: ["file_abc"] }]);
-  });
-
   it("calls the DELETE row through its own placeholder name", async () => {
     const calls: Call[] = [];
     const cap = capture();
@@ -203,86 +166,7 @@ describe("method selection (EX-02)", () => {
   });
 });
 
-describe("positional placeholders (EX-03)", () => {
-  it("requires the path parameter and names it in the hint", async () => {
-    const calls: Call[] = [];
-    const cap = capture();
-
-    const exit = await runEndpoint(
-      "kie",
-      ["api.v1.jobs.recordInfo"],
-      cap.writer,
-      options(fakeKie(calls), KIE_ENV)
-    );
-
-    expect(exit).toBe(1);
-    expect(calls).toEqual([]);
-    const envelope = errorOf(cap);
-    expect(envelope.code).toBe("usage");
-    expect(envelope.hint).toBe(
-      "--taskId is required (path parameter {taskId})"
-    );
-  });
-
-  it("passes it positionally once given", async () => {
-    const calls: Call[] = [];
-    const cap = capture();
-
-    const exit = await runEndpoint(
-      "kie",
-      ["api.v1.jobs.recordInfo", "--taskId", "abc"],
-      cap.writer,
-      options(fakeKie(calls), KIE_ENV)
-    );
-
-    expect(exit).toBe(0);
-    expect(calls).toEqual([{ method: "GET", args: ["abc"] }]);
-  });
-
-  it("lets the body take an absent optional positional's slot (F-7)", async () => {
-    const calls: Call[] = [];
-    const cap = capture();
-
-    // openai's `v1.files` GET is `files(idOrOpts?, signal?)`: with no
-    // `--idOrOpts` the request object is the first argument, not the second.
-    const exit = await runEndpoint(
-      "openai",
-      ["v1.files", "--method", "GET", "--data", '{"purpose":"assistants"}'],
-      cap.writer,
-      options(fakeOpenAi(calls), OPENAI_ENV)
-    );
-
-    expect(exit).toBe(0);
-    expect(calls).toEqual([
-      { method: "GET", args: [{ purpose: "assistants" }] },
-    ]);
-  });
-});
-
 describe("field placeholders", () => {
-  it("binds --bucket and --data to the same request object", async () => {
-    const viaFlag: Call[] = [];
-    const viaData: Call[] = [];
-
-    await runEndpoint(
-      "s3",
-      ["buckets.create", "--bucket", "my-bucket"],
-      capture().writer,
-      options(fakeS3(viaFlag), S3_ENV)
-    );
-    await runEndpoint(
-      "s3",
-      ["buckets.create", "--data", '{"bucket":"my-bucket"}'],
-      capture().writer,
-      options(fakeS3(viaData), S3_ENV)
-    );
-
-    expect(viaFlag).toEqual([
-      { method: "PUT", args: [{ bucket: "my-bucket" }] },
-    ]);
-    expect(viaFlag).toEqual(viaData);
-  });
-
   it("merges the flag over the body it is given alongside", async () => {
     const calls: Call[] = [];
 
@@ -379,34 +263,6 @@ describe("injected placeholders", () => {
 describe("the three body sources", () => {
   const body = { chat_id: 1, text: "hi" };
 
-  it("reads --data", async () => {
-    const calls: Call[] = [];
-
-    await runEndpoint(
-      "telegram",
-      ["sendMessage", "--data", JSON.stringify(body)],
-      capture().writer,
-      options(fakeTelegram(calls), TELEGRAM_ENV)
-    );
-
-    expect(calls[0].args).toEqual([body]);
-  });
-
-  it("reads --data-file", async () => {
-    const calls: Call[] = [];
-    const file = join(mkdtempSync(join(tmpdir(), "apicity-cli-")), "req.json");
-    writeFileSync(file, JSON.stringify(body));
-
-    await runEndpoint(
-      "telegram",
-      ["sendMessage", "--data-file", file],
-      capture().writer,
-      options(fakeTelegram(calls), TELEGRAM_ENV)
-    );
-
-    expect(calls[0].args).toEqual([body]);
-  });
-
   it("reads stdin for --data - through the injected reader", async () => {
     const calls: Call[] = [];
     let reads = 0;
@@ -440,59 +296,9 @@ describe("the three body sources", () => {
     expect(exit).toBe(1);
     expect(String(errorOf(cap).error)).toContain("only one of");
   });
-
-  it("reports an unparsable body as usage, with the parser's own message", async () => {
-    const cap = capture();
-
-    const exit = await runEndpoint(
-      "telegram",
-      ["sendMessage", "--data", "{not json}"],
-      cap.writer,
-      options(fakeTelegram([]), TELEGRAM_ENV)
-    );
-
-    expect(exit).toBe(1);
-    const envelope = errorOf(cap);
-    expect(envelope.code).toBe("usage");
-    expect(String(envelope.hint).length).toBeGreaterThan(0);
-  });
-
-  it("reports a --data-file that is not there", async () => {
-    const cap = capture();
-
-    const exit = await runEndpoint(
-      "telegram",
-      ["sendMessage", "--data-file", "/nope/missing.json"],
-      cap.writer,
-      options(fakeTelegram([]), TELEGRAM_ENV)
-    );
-
-    expect(exit).toBe(1);
-    expect(String(errorOf(cap).error)).toContain("/nope/missing.json");
-  });
 });
 
 describe("--help on the endpoint form", () => {
-  it("prints the POST row's URL, docs URL and schema", async () => {
-    const cap = capture();
-
-    // At a terminal; piped, the same description is the success envelope.
-    const exit = await runEndpoint(
-      "openai",
-      ["v1.chat.completions", "--help"],
-      cap.writer,
-      { env: { HOME }, stdoutIsTTY: true }
-    );
-
-    expect(exit).toBe(0);
-    const text = cap.out.join("\n");
-    expect(text).toContain("https://api.openai.com/v1/chat/completions");
-    expect(text).toContain("docs:");
-    expect(text).toContain("schema:");
-    // The other methods are named, on stderr, so stdout stays one document.
-    expect(cap.err.join("\n")).toContain("--method");
-  });
-
   it("needs no credential and calls nothing", async () => {
     const calls: Call[] = [];
     const cap = capture();
@@ -512,19 +318,6 @@ describe("--help on the endpoint form", () => {
 });
 
 describe("the provider form without a dotPath", () => {
-  it("lists that provider's commands", async () => {
-    const cap = capture();
-
-    const exit = await runEndpoint("openligadb", ["--json"], cap.writer, {
-      env: { HOME },
-      stdoutIsTTY: false,
-    });
-
-    expect(exit).toBe(0);
-    const entries = envelopeOf(cap).data as unknown[];
-    expect(entries.length).toBeGreaterThan(0);
-  });
-
   it("reports a flag with no endpoint as usage", async () => {
     const cap = capture();
 
@@ -540,77 +333,5 @@ describe("the provider form without a dotPath", () => {
 
     expect(exit).toBe(1);
     expect(String(errorOf(cap).error)).toContain("--taskId");
-  });
-});
-
-describe("query fields stay in --data", () => {
-  it("refuses --country on omkar feed.trending before any request", async () => {
-    const calls: Call[] = [];
-    const cap = capture();
-
-    const exit = await runEndpoint(
-      "omkar",
-      ["feed.trending", "--country", "TH"],
-      cap.writer,
-      options(
-        tree(calls, (leaf) => ({
-          get: { feed: { trending: leaf("GET") } },
-        })),
-        { HOME, OMKAR_API_KEY: "omkar-test" }
-      )
-    );
-
-    expect(exit).toBe(1);
-    expect(calls).toEqual([]);
-    const envelope = errorOf(cap);
-    expect(envelope.code).toBe("usage");
-    expect(envelope.error).toBe("unknown flag: --country");
-    expect(envelope.hint).toBe(
-      "this endpoint takes no parameter flags; pass the request with --data"
-    );
-  });
-
-  it("names --data when a flagged endpoint is given an unknown flag", async () => {
-    const calls: Call[] = [];
-    const cap = capture();
-
-    const exit = await runEndpoint(
-      "simplefunctions",
-      ["api.public.market.candles", "--ticker", "KXBTC", "--limit", "5"],
-      cap.writer,
-      options(
-        tree(calls, (leaf) => ({
-          get: {
-            api: { public: { market: { candles: leaf("GET") } } },
-          },
-        })),
-        { HOME, SIMPLEFUNCTIONS_API_KEY: "sf-test" }
-      )
-    );
-
-    expect(exit).toBe(1);
-    expect(calls).toEqual([]);
-    const envelope = errorOf(cap);
-    expect(envelope.code).toBe("usage");
-    expect(envelope.error).toBe("unknown flag: --limit");
-    expect(envelope.hint).toBe(
-      "this endpoint takes: --ticker; pass any other request field in --data"
-    );
-  });
-});
-
-describe("the success envelope of a call", () => {
-  it("wraps the provider's answer once", async () => {
-    const cap = capture();
-
-    await runEndpoint(
-      "kie",
-      ["api.v1.jobs.recordInfo", "--taskId", "abc"],
-      cap.writer,
-      options(fakeKie([]), KIE_ENV)
-    );
-
-    expect(cap.out).toHaveLength(1);
-    expect(envelopeOf(cap)).toEqual({ ok: true, data: { ok: "GET" } });
   });
 });

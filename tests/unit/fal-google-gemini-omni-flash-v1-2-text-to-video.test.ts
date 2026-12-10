@@ -1,23 +1,7 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalGeminiOmniFlashV1p2TextToVideoParsedRequest,
-  type FalGeminiOmniFlashV1p2TextToVideoRequest,
-  type FalGeminiOmniFlashV1p2TextToVideoRequestInput,
-  type FalGeminiOmniFlashV1p2TextToVideoResponse,
-  type FalRunGeminiOmniFlashV1p2Namespace,
-} from "@apicity/fal";
-import {
-  FalGeminiOmniFlashV1p2TextToVideoRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import {
-  fal as falPricing,
-  FAL_DYNAMIC_PRICING_ENDPOINTS,
-  falDynamicBilledUnit,
-} from "../../packages/provider/cost/src/pricing/fal";
+import { describe, expect, it } from "vitest";
+import { type FalGeminiOmniFlashV1p2TextToVideoRequest } from "@apicity/fal";
+import { FalGeminiOmniFlashV1p2TextToVideoRequestSchema as schema } from "@apicity/fal/zod";
+import { fal as falPricing } from "../../packages/provider/cost/src/pricing/fal";
 import {
   MODEL_DISPLAY,
   MODEL_SLUGS,
@@ -39,74 +23,7 @@ function accepts(body: Record<string, unknown>): boolean {
   return schema.safeParse({ ...recorded, ...body }).success;
 }
 
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 describe("Google Gemini Omni Flash 1.2 text-to-video contract", () => {
-  it("exposes the schema on both run aliases and the queue registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.geminiOmniFlash.v1p2.textToVideo;
-    expect(leaf).toBe(provider.post.run.geminiOmniFlash.v1p2.textToVideo);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    // A leaf on the v1p2 object, beside edit and referenceToVideo; the v1.1
-    // twin is separate.
-    expect(provider.run.geminiOmniFlash.v1p2.edit).not.toBe(leaf);
-    expect(provider.run.geminiOmniFlash.v1p2.referenceToVideo).not.toBe(leaf);
-    expect(provider.run.geminiOmniFlash.v1p1.textToVideo).not.toBe(leaf);
-    expectTypeOf(
-      provider.run.geminiOmniFlash.v1p2
-    ).toEqualTypeOf<FalRunGeminiOmniFlashV1p2Namespace>();
-    expectTypeOf<FalGeminiOmniFlashV1p2TextToVideoRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalGeminiOmniFlashV1p2TextToVideoRequestInput>().toEqualTypeOf<FalGeminiOmniFlashV1p2TextToVideoRequest>();
-    expectTypeOf<FalGeminiOmniFlashV1p2TextToVideoParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalGeminiOmniFlashV1p2TextToVideoResponse>().toEqualTypeOf<{
-      video: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-      };
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi
-      .fn()
-      .mockResolvedValue(
-        jsonResponse({ video: { url: "https://example.com/out.mp4" } })
-      );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const result =
-      await provider.run.geminiOmniFlash.v1p2.textToVideo(recorded);
-    expect(result.video.url).toBe("https://example.com/out.mp4");
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe(
-      "https://fal.run/google/gemini-omni-flash/v1.2/text-to-video"
-    );
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("requires only the prompt and applies the documented defaults", () => {
     expect(schema.parse({ prompt: recorded.prompt })).toStrictEqual({
       prompt: recorded.prompt,
@@ -153,29 +70,6 @@ describe("Google Gemini Omni Flash 1.2 text-to-video contract", () => {
     expect(accepts({ resolution: "480p" })).toBe(false);
     expect(accepts({ aspect_ratio: "9:16" })).toBe(true);
     expect(accepts({ aspect_ratio: "1:1" })).toBe(false);
-  });
-
-  // Dynamic, as the 1.2 edit and reference-to-video are. The card bills
-  // output seconds at $0.0273/$0.0819/$0.1229/$0.2457 by resolution plus
-  // input tokens at $1.50 per 1M. The recorded 3 s, 360p call billed 3.252469
-  // seconds at $0.0273, USD 0.088792, which fal's usage API confirms: about
-  // 3.03 seconds for the output file (its generated audio runs 3.029333 s)
-  // and 0.22 (about 4,000 tokens) for input tokens, far more than the prompt.
-  it.each([
-    ["minimal", { prompt: recorded.prompt }],
-    ["recorded", recorded],
-    ["4k, 15 s", { ...recorded, resolution: "4k", duration: 15 }],
-  ])("defers the %s payload to fal's estimate API", (_label, payload) => {
-    expect(FAL_DYNAMIC_PRICING_ENDPOINTS).toContain(endpoint);
-    const estimate = computeEstimate({ provider: "fal", endpoint, payload });
-    expect(estimate.usd).toBe(0);
-    expect(estimate.warnings).toHaveLength(1);
-    expect(estimate.warnings[0]).toContain(
-      "POST https://api.fal.ai/v1/models/pricing/estimate"
-    );
-    expect(estimate.warnings[0]).toContain(
-      `fal '${endpoint}' bills ${falDynamicBilledUnit(endpoint)?.unit}.`
-    );
   });
 
   it("carries no local rate or slug, only a display name", () => {

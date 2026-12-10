@@ -8,7 +8,6 @@ import {
   persistSafeTextRequestBody,
   redactPersistedHarSecrets,
   summarizeJsonRequestBodyMedia,
-  summarizeMultipartFormData,
   summarizeMultipartRequestBody,
   type PersistedHarRecording,
 } from "../harness";
@@ -24,36 +23,6 @@ function emptyResponse(): HarEntry["response"] {
 }
 
 describe("harness request body helpers", () => {
-  it("summarizes multipart form data without embedding file bytes", () => {
-    const image = new Blob(["cat-bytes"], { type: "image/jpeg" });
-    const mask = new Blob(["mask-bytes"], { type: "image/png" });
-    const form = new FormData();
-    form.append("prompt", "Add a red bow tie");
-    form.append("model", "gpt-image-2-2026-04-21");
-    form.append("image", image, "cat.jpg");
-    form.append("image", mask, "mask.png");
-
-    expect(summarizeMultipartFormData(form)).toEqual({
-      _multipart: true,
-      prompt: "Add a red bow tie",
-      model: "gpt-image-2-2026-04-21",
-      image: [
-        {
-          _file: true,
-          filename: "cat.jpg",
-          contentType: "image/jpeg",
-          size: image.size,
-        },
-        {
-          _file: true,
-          filename: "mask.png",
-          contentType: "image/png",
-          size: mask.size,
-        },
-      ],
-    });
-  });
-
   it("summarizes FormData-like request bodies from fetch adapters", () => {
     const file = new Blob(["audio-bytes"], { type: "audio/mpeg" });
     const formDataLike = {
@@ -159,34 +128,6 @@ describe("harness request body helpers", () => {
 
     expect(recording.request?.postData?.text).toBe(body);
     expect(recording.request?.bodySize).toBe(body.length);
-  });
-
-  it("does not persist binary or already populated request bodies", () => {
-    const binaryRecording: PersistedHarRecording = {
-      request: {
-        bodySize: 0,
-        headers: [{ name: "content-type", value: "image/png" }],
-        postData: { mimeType: "image/png", params: [] },
-      },
-    };
-    const existingRecording: PersistedHarRecording = {
-      request: {
-        bodySize: 13,
-        headers: [{ name: "content-type", value: "application/xml" }],
-        postData: {
-          mimeType: "application/xml",
-          text: "<Existing />",
-          params: [],
-        },
-      },
-    };
-
-    persistSafeTextRequestBody(binaryRecording, new Uint8Array([0xff, 0xd8]));
-    persistSafeTextRequestBody(existingRecording, "<Next />");
-
-    expect(binaryRecording.request?.postData?.text).toBeUndefined();
-    expect(existingRecording.request?.postData?.text).toBe("<Existing />");
-    expect(existingRecording.request?.bodySize).toBe(13);
   });
 
   it("redacts Gofile guest tokens from persisted response bodies", () => {

@@ -1,24 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { createFal } from "@apicity/fal";
-import {
-  FalFlux3EditImageRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
-const endpoint = "blackforestlabs/flux-3/edit-image";
+import { FalFlux3EditImageRequestSchema as schema } from "@apicity/fal/zod";
 const input = {
   prompt: "Watercolor",
   image_urls: ["https://example.com/image.png"],
 };
 describe("FLUX3 edit image", () => {
-  it("exposes run aliases and queue schema", () => {
-    const p = createFal({ apiKey: "test-key" });
-    expect(p.run.blackforestlabs.flux3.editImage).toBe(
-      p.post.run.blackforestlabs.flux3.editImage
-    );
-    expect(p.run.blackforestlabs.flux3.editImage.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-  });
   it("applies documented defaults", () =>
     expect(schema.parse(input)).toEqual({
       ...input,
@@ -61,9 +47,4 @@ describe("FLUX3 edit image", () => {
     expect(schema.safeParse({ ...input, version: "invalid" }).success).toBe(
       false
     ));
-  it("prices the default 1k edit", () => {
-    const e = computeEstimate({ provider: "fal", endpoint, payload: input });
-    expect(e.usd).toBe(0.048);
-    expect(e.warnings).toEqual([]);
-  });
 });

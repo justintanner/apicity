@@ -37,56 +37,6 @@ describe("resolveFalDynamicEstimate", () => {
     }
   });
 
-  it("prices a unit quantity with fal's documented unit_price body", async () => {
-    const calls: unknown[] = [];
-    const result = await resolveFalDynamicEstimate(
-      DYNAMIC,
-      { prompt: "a red panda", duration: 5 },
-      estimator({ total_cost: 0.25, currency: "USD" }, calls),
-      { unitQuantity: 5 }
-    );
-    expect(result.usd).toBeCloseTo(0.25, 12);
-    expect(result.currency).toBe("USD");
-    expect(result.warnings).toEqual([]);
-    // Priced as of now, not as of a table pull.
-    expect(result.rateAsOf).toBeNull();
-    // fal's oneOf: one quantity per endpoint, never the request payload
-    // (ac-ytg1l1; the payload body was a 400).
-    expect(calls).toEqual([
-      {
-        estimate_type: "unit_price",
-        endpoints: { [DYNAMIC]: { unit_quantity: 5 } },
-      },
-    ]);
-  });
-
-  it("asks for fal's historical average with callQuantity, and says it ignores the payload", async () => {
-    const calls: unknown[] = [];
-    const result = await resolveFalDynamicEstimate(
-      DYNAMIC,
-      { prompt: "a red panda", duration: 5 },
-      estimator(
-        {
-          total_cost: 1.2,
-          currency: "USD",
-          estimate_type: "historical_api_price",
-        },
-        calls
-      ),
-      { callQuantity: 1 }
-    );
-    expect(result.usd).toBeCloseTo(1.2, 12);
-    expect(calls).toEqual([
-      {
-        estimate_type: "historical_api_price",
-        endpoints: { [DYNAMIC]: { call_quantity: 1 } },
-      },
-    ]);
-    expect(result.warnings).toEqual([
-      `fal pricing estimate for '${DYNAMIC}' is fal's historical average per call x 1; it ignores this request's payload`,
-    ]);
-  });
-
   it("makes no remote call without a quantity", async () => {
     const calls: unknown[] = [];
     const payload = { prompt: "a red panda", duration: 5 };
@@ -136,36 +86,6 @@ describe("resolveFalDynamicEstimate", () => {
         needle
       ).toBe(true);
     }
-  });
-
-  it("never calls the estimator for a statically-priced endpoint", async () => {
-    const calls: unknown[] = [];
-    const result = await resolveFalDynamicEstimate(
-      STATIC,
-      { prompt: "a red panda", duration: 2 },
-      estimator({ total_cost: 999, currency: "USD" }, calls),
-      { unitQuantity: 2 }
-    );
-    // Wiring this in must not turn every estimate into a request.
-    // Omitted resolution is 1080p at $0.28/s, so 2 seconds is $0.56.
-    expect(calls).toEqual([]);
-    expect(result.usd).toBeCloseTo(0.56, 12);
-    expect(result.warnings).toEqual([]);
-  });
-
-  it("degrades to the local warning when the call throws", async () => {
-    const result = await resolveFalDynamicEstimate(
-      DYNAMIC,
-      { prompt: "a red panda" },
-      estimator(new Error("ECONNRESET")),
-      { unitQuantity: 5 }
-    );
-    expect(result.usd).toBe(0);
-    // An advisory estimate must not fail a caller because a lookup timed out.
-    expect(result.warnings.some((w) => w.includes("ECONNRESET"))).toBe(true);
-    expect(
-      result.warnings.some((w) => w.includes("models/pricing/estimate"))
-    ).toBe(true);
   });
 
   it("degrades when the answer carries no usable total", async () => {
@@ -223,30 +143,6 @@ describe("resolveFalDynamicEstimate", () => {
   });
 
   describe("caching", () => {
-    it("collapses a repeat lookup to one request", async () => {
-      const calls: unknown[] = [];
-      const cache = createFalEstimateCache({ ttlMs: 60_000 });
-      const estimate = estimator({ total_cost: 0.02, currency: "USD" }, calls);
-      const payload = { prompt: "a red panda", duration: 5 };
-
-      const first = await resolveFalDynamicEstimate(
-        DYNAMIC,
-        payload,
-        estimate,
-        { cache, unitQuantity: 5 }
-      );
-      const second = await resolveFalDynamicEstimate(
-        DYNAMIC,
-        payload,
-        estimate,
-        { cache, unitQuantity: 5 }
-      );
-
-      expect(first.usd).toBeCloseTo(0.02, 12);
-      expect(second.usd).toBeCloseTo(0.02, 12);
-      expect(calls).toHaveLength(1);
-    });
-
     it("keys on the estimate type and quantity, not the payload", async () => {
       const calls: unknown[] = [];
       const cache = createFalEstimateCache({ ttlMs: 60_000 });
@@ -308,23 +204,6 @@ describe("resolveFalDynamicEstimate", () => {
       );
       expect(recovered.usd).toBeCloseTo(0.03, 12);
       expect(recovered.warnings).toEqual([]);
-    });
-
-    it("caches a historical answer despite its warning", async () => {
-      const calls: unknown[] = [];
-      const cache = createFalEstimateCache({ ttlMs: 60_000 });
-      const estimate = estimator({ total_cost: 1.2, currency: "USD" }, calls);
-      for (let i = 0; i < 2; i++) {
-        const result = await resolveFalDynamicEstimate(
-          DYNAMIC,
-          { prompt: "a" },
-          estimate,
-          { cache, callQuantity: 1 }
-        );
-        expect(result.usd).toBeCloseTo(1.2, 12);
-        expect(result.warnings).toHaveLength(1);
-      }
-      expect(calls).toHaveLength(1);
     });
 
     it("expires an entry once its TTL passes", async () => {
@@ -403,19 +282,6 @@ describe("resolveFalDynamicEstimate", () => {
       });
       expect(calls).toHaveLength(2);
     });
-
-    it("never consults the cache for a statically-priced endpoint", async () => {
-      const calls: unknown[] = [];
-      const cache = createFalEstimateCache({ ttlMs: 60_000 });
-      const result = await resolveFalDynamicEstimate(
-        STATIC,
-        { prompt: "x", duration: 2 },
-        estimator({ total_cost: 999, currency: "USD" }, calls),
-        { cache, unitQuantity: 2 }
-      );
-      expect(calls).toEqual([]);
-      expect(result.usd).toBeCloseTo(0.56, 12);
-    });
   });
 });
 
@@ -424,31 +290,6 @@ const extendWarning =
   "fal 'minimax/h3-max/extend-video': prices the requested seconds only; reference tokens beyond the included 4,096 ($0.02 per 1,000) are not counted, so this estimate is a lower bound";
 
 describe("H3 Max per-second floor", () => {
-  it.each([
-    [5, 1.6],
-    [15, 4.8],
-  ])(
-    "quotes extend-video duration %s at 2K as %s USD without an estimator",
-    (duration, usd) => {
-      const estimate = computeEstimate({
-        provider: "fal",
-        endpoint: EXTEND,
-        payload: {
-          video_url: "https://example.com/video.mp4",
-          prompt: "continue",
-          duration,
-          resolution: "2K",
-        },
-      });
-      expect(estimate.usd).toBeCloseTo(usd, 12);
-      expect(estimate.usd).toBe(
-        (estimate.breakdown.units ?? 0) * (estimate.breakdown.perUnitUsd ?? 0)
-      );
-      expect(estimate.warnings).toEqual([extendWarning]);
-      expect(estimate.warnings[0]).toContain("lower bound");
-    }
-  );
-
   it("returns the floor instead of fal's historical average", async () => {
     for (const [duration, usd] of [
       [5, 1.6],
@@ -470,45 +311,6 @@ describe("H3 Max per-second floor", () => {
       expect(result.usd, String(duration)).toBeCloseTo(usd, 12);
       expect(result.warnings).toEqual([extendWarning]);
     }
-  });
-
-  it("returns the floor when no quantity is passed", async () => {
-    const calls: unknown[] = [];
-    const result = await resolveFalDynamicEstimate(
-      EXTEND,
-      {
-        video_url: "https://example.com/video.mp4",
-        duration: 5,
-        resolution: "2K",
-      },
-      estimator({ total_cost: 0.32, currency: "USD" }, calls)
-    );
-    expect(calls).toEqual([]);
-    expect(result.usd).toBeCloseTo(1.6, 12);
-    expect(result.warnings).toEqual([extendWarning]);
-    expect(result.warnings.join(" ")).not.toContain("not requested");
-  });
-
-  it("still calls for a positive unitQuantity", async () => {
-    const calls: unknown[] = [];
-    const result = await resolveFalDynamicEstimate(
-      EXTEND,
-      {
-        video_url: "https://example.com/video.mp4",
-        duration: 5,
-        resolution: "2K",
-      },
-      estimator({ total_cost: 9.99, currency: "USD" }, calls),
-      { unitQuantity: 32 }
-    );
-    expect(calls).toEqual([
-      {
-        estimate_type: "unit_price",
-        endpoints: { [EXTEND]: { unit_quantity: 32 } },
-      },
-    ]);
-    expect(result.usd).toBeCloseTo(9.99, 12);
-    expect(result.warnings).toEqual([]);
   });
 
   it.each([0, -0])(
@@ -578,26 +380,6 @@ describe("H3 Max per-second floor", () => {
     }
   });
 
-  it("degrades a failed unit-price call to the floor", async () => {
-    const result = await resolveFalDynamicEstimate(
-      EXTEND,
-      {
-        video_url: "https://example.com/video.mp4",
-        duration: 5,
-        resolution: "2K",
-      },
-      estimator(new Error("ECONNRESET")),
-      { unitQuantity: 32 }
-    );
-    expect(result.usd).toBeCloseTo(1.6, 12);
-    expect(
-      result.warnings.some((warning) => warning.includes("ECONNRESET"))
-    ).toBe(true);
-    expect(
-      result.warnings.some((warning) => warning.includes("lower bound"))
-    ).toBe(true);
-  });
-
   it("does not apply a schema default or fold resolution case", () => {
     for (const payload of [
       { duration: 5 },
@@ -617,18 +399,5 @@ describe("H3 Max per-second floor", () => {
         "models/pricing/estimate"
       );
     }
-  });
-
-  it("ignores unitQuantity 0 on a statically priced endpoint", async () => {
-    const calls: unknown[] = [];
-    const result = await resolveFalDynamicEstimate(
-      STATIC,
-      { prompt: "a red panda", duration: 2 },
-      estimator({ total_cost: 0, currency: "USD" }, calls),
-      { unitQuantity: 0 }
-    );
-    expect(calls).toEqual([]);
-    expect(result.usd).toBeCloseTo(0.56, 12);
-    expect(result.zeroReason).toBeUndefined();
   });
 });

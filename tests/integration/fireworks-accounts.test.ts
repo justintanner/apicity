@@ -145,61 +145,6 @@ describe("fireworks accounts integration", () => {
   });
 
   describe("payload validation", () => {
-    it("should validate create user payload", () => {
-      const provider = createFireworks({ apiKey: "test-key" });
-      const valid =
-        provider.inference.v1.accounts.users.create.schema.safeParse({
-          role: "user",
-          email: "test@example.com",
-        });
-      expect(valid.success).toBe(true);
-      // errors checked via success;
-    });
-
-    it("should reject create user without role", () => {
-      const provider = createFireworks({ apiKey: "test-key" });
-      const result =
-        provider.inference.v1.accounts.users.create.schema.safeParse({
-          email: "test@example.com",
-        });
-      expect(result.success).toBe(false);
-      expect(result.success).toBe(false);
-    });
-
-    it("should expose create user schema", () => {
-      const provider = createFireworks({ apiKey: "test-key" });
-      const schema = provider.inference.v1.accounts.users.create.schema;
-      expect(typeof schema.safeParse).toBe("function");
-      expect(typeof schema.safeParse).toBe("function");
-    });
-
-    it("should validate update user payload", () => {
-      const provider = createFireworks({ apiKey: "test-key" });
-      const valid =
-        provider.inference.v1.accounts.users.update.schema.safeParse({
-          role: "admin",
-        });
-      expect(valid.success).toBe(true);
-    });
-
-    it("should reject update user without role", () => {
-      const provider = createFireworks({ apiKey: "test-key" });
-      const result =
-        provider.inference.v1.accounts.users.update.schema.safeParse({
-          displayName: "New Name",
-        });
-      expect(result.success).toBe(false);
-      expect(result.success).toBe(false);
-    });
-
-    it("should expose update user schema", () => {
-      const provider = createFireworks({ apiKey: "test-key" });
-      const schema = provider.inference.v1.accounts.users.update.schema;
-      expect(typeof schema.safeParse).toBe("function");
-      expect(typeof schema.safeParse).toBe("function");
-      expect(typeof schema.safeParse).toBe("function");
-    });
-
     it("should validate create api key payload", () => {
       const provider = createFireworks({ apiKey: "test-key" });
       const valid =

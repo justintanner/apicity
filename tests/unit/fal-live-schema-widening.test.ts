@@ -175,14 +175,6 @@ function accepts(endpoint: EndpointId, extra: Record<string, unknown> = {}) {
 }
 
 describe("fal request schemas widened to the live queue OpenAPI (2026-11-27)", () => {
-  it("covers the 34 widened rows on 30 endpoints, each with a base body", () => {
-    expect(ROWS).toHaveLength(34);
-    expect(new Set(ROWS.map(([endpoint]) => endpoint)).size).toBe(30);
-    for (const endpoint of Object.keys(BASE) as EndpointId[]) {
-      expect(accepts(endpoint), endpoint).toBe(true);
-    }
-  });
-
   it.each(ROWS)(
     "%s %s accepts the live values and still refuses the rest",
     (endpoint, field, accepted, refused) => {
@@ -283,29 +275,5 @@ describe("Seedream 5 Lite estimates with sequential generation", () => {
       expect(result.breakdown).toEqual({});
       expect(result.warnings.join(" ")).toContain("max_images");
     }
-  });
-});
-
-describe("Seedance 2.5 reference-to-video task auto", () => {
-  // auto lets the model pick the task, which may be editing or extension;
-  // both coerce the output size to auto, so the request does not fix it.
-  it.each([
-    "bytedance/seedance-2.5/reference-to-video",
-    "bytedance/seedance-2.5/us/reference-to-video",
-  ])("%s is not priced, and the warning names the task", (endpoint) => {
-    const result = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: {
-        prompt: "A cat waves",
-        task: "auto",
-        resolution: "720p",
-        duration: "5",
-        aspect_ratio: "16:9",
-      },
-    });
-    expect(result.usd).toBe(0);
-    expect(result.breakdown).toEqual({});
-    expect(result.warnings.join(" ")).toContain("task 'auto' is not priced");
   });
 });

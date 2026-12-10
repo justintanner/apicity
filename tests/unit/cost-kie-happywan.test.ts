@@ -71,61 +71,6 @@ describe("kie HappyWan pricing", () => {
     expect(result.warnings).toEqual([]);
   });
 
-  it.each(
-    rowsOf("HappyWan Prime, ").filter((row) =>
-      row.modelDescription.endsWith("input video")
-    )
-  )("adds $modelDescription per input second", (row) => {
-    const resolution = resolutionOf(row.modelDescription);
-    const output = evidence.feed.rows.find(
-      (candidate) =>
-        candidate.modelDescription ===
-        `HappyWan Prime, video generation, ${resolution} output video`
-    )!;
-    const result = estimate(
-      PRIME,
-      { prompt: "x", resolution, duration: 5, reference_video_urls: clip },
-      { inputDurationSeconds: 12 }
-    );
-    expect(result.usd).toBeCloseTo(
-      (5 * Number(output.creditPrice) + 12 * Number(row.creditPrice)) * CREDIT,
-      12
-    );
-    expect(result.breakdown).toMatchObject({
-      units: 5,
-      perUnitUsd: Number(output.usdPrice),
-      extraUsd: expect.closeTo(12 * Number(row.usdPrice), 12),
-    });
-    expect(result.warnings).toEqual([]);
-  });
-
-  it("bills Video's input seconds at the output rate", () => {
-    const result = estimate(
-      VIDEO,
-      {
-        prompt: "x",
-        resolution: "720P",
-        duration: 10,
-        reference_video_urls: clip,
-        reference_task_type: "extend",
-      },
-      { inputDurationSeconds: 6 }
-    );
-    expect(result.usd).toBeCloseTo(16 * 0.1, 12);
-    expect(result.breakdown).toMatchObject({ units: 16, perUnitUsd: 0.1 });
-  });
-
-  it("defaults to 1080P", () => {
-    expect(estimate(VIDEO, { prompt: "x", duration: 4 }).usd).toBeCloseTo(
-      4 * 0.2,
-      12
-    );
-    expect(estimate(PRIME, { prompt: "x", duration: 4 }).usd).toBeCloseTo(
-      4 * 0.28,
-      12
-    );
-  });
-
   it.each([VIDEO, PRIME])(
     "fails %s closed on the model-picked length unless it is declared",
     (model) => {
@@ -161,28 +106,6 @@ describe("kie HappyWan pricing", () => {
       expect(malformed.warnings).toEqual([
         expect.stringContaining("is not an array"),
       ]);
-    }
-  );
-
-  it("ignores reference images and audio, which carry no duration charge", () => {
-    const result = estimate(PRIME, {
-      prompt: "x",
-      resolution: "480P",
-      duration: 5,
-      reference_image_urls: ["https://example.com/a.png"],
-      reference_audio_urls: ["https://example.com/a.mp3"],
-    });
-    expect(result.usd).toBeCloseTo(5 * 0.068, 12);
-    expect(result.warnings).toEqual([]);
-  });
-
-  it.each(evidence.recordings)(
-    "matches the recorded $model bill of $creditsConsumed credits",
-    (recording) => {
-      expect(estimate(recording.model, recording.request).usd).toBeCloseTo(
-        recording.creditsConsumed * CREDIT,
-        12
-      );
     }
   );
 

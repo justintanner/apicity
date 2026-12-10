@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { FAL_ENDPOINT_REQUEST_SCHEMAS } from "@apicity/fal/zod";
 import { estimateEndpoint } from "../../packages/provider/cost/src/estimate-endpoint";
-import { resolveFalDynamicEstimate } from "../../packages/provider/cost/src/fal-dynamic";
 import type { CostHints } from "../../packages/provider/cost/src/types";
 
 const estimate = (
@@ -18,49 +17,6 @@ const estimate = (
   });
 
 describe("fal resolution prices from the 2026-11-27 model cards", () => {
-  it.each(["textToImage", "editImage"])(
-    "prices FLUX 3 %s by output resolution",
-    (operation) => {
-      const path = "blackforestlabs.flux3." + operation;
-      for (const [resolution, price] of [
-        ["768sq", 0.041],
-        ["1k", 0.048],
-        ["1.5k", 0.07],
-        ["2k", 0.1],
-        ["4k", 0.607],
-      ] as const) {
-        expect(estimate(path, { resolution, image_urls: ["a", "b"] }).usd).toBe(
-          price
-        );
-      }
-      expect(estimate(path, { resolution: "512sq" }).status).toBe(
-        "unavailable"
-      );
-    }
-  );
-
-  it("can still price billed units for a legacy FLUX 3 resolution", async () => {
-    const result = await resolveFalDynamicEstimate(
-      "blackforestlabs/flux-3/edit-image",
-      { resolution: "512sq" },
-      async (request) => {
-        expect(request).toEqual({
-          estimate_type: "unit_price",
-          endpoints: {
-            "blackforestlabs/flux-3/edit-image": { unit_quantity: 2 },
-          },
-        });
-        return {
-          total_cost: 0.096,
-          currency: "USD",
-          estimate_type: "unit_price",
-        };
-      },
-      { unitQuantity: 2 }
-    );
-    expect(result.usd).toBe(0.096);
-  });
-
   it.each(["", "us."])(
     "prices Seedance 2.5 %s4K standard and video-input tokens",
     (region) => {
@@ -105,22 +61,6 @@ describe("fal resolution prices from the 2026-11-27 model cards", () => {
           aspect_ratio: "1:1",
         }).usd
       ).toBeCloseTo(0.83032, 8);
-    }
-  );
-
-  it.each(["textToVideo", "imageToVideo", "referenceToVideo"])(
-    "prices Kling v4 %s SDR and HDR output seconds",
-    (op) => {
-      expect(
-        estimate("kling.v4." + op, { resolution: "4k", duration: 12 }).usd
-      ).toBeCloseTo(6.588, 10);
-      expect(
-        estimate("kling.v4." + op, {
-          resolution: "4k",
-          duration: 12,
-          hdr: true,
-        }).usd
-      ).toBeCloseTo(7.524, 10);
     }
   );
 

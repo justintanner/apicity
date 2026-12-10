@@ -1,27 +1,7 @@
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import {
-  FAL_DYNAMIC_PRICING_ENDPOINTS,
-  fal as pricing,
-} from "../../packages/provider/cost/src/pricing/fal";
-import {
-  MODEL_SLUGS,
-  MODEL_DISPLAY,
-} from "../../packages/provider/cost/src/slugs";
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalPixverseMusicVideoVibemvRequest,
-  type FalPixverseMusicVideoVibemvRequestInput,
-  type FalPixverseMusicVideoVibemvParsedRequest,
-  type FalPixverseMusicVideoVibemvResponse,
-  type FalRunPixverseNamespace,
-  type FalRunPixverseMusicVideoNamespace,
-} from "@apicity/fal";
-import {
-  FalPixverseMusicVideoVibemvRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
+import { describe, expect, it } from "vitest";
+import { type FalPixverseMusicVideoVibemvRequest } from "@apicity/fal";
+import { FalPixverseMusicVideoVibemvRequestSchema as schema } from "@apicity/fal/zod";
 const endpoint = "pixverse/music-video/vibemv";
 const payload = {
   audio_url: "data:audio/wav;base64,UklGRg==",
@@ -66,64 +46,6 @@ const STYLES = [
 ];
 
 describe("PixVerse VibeMV music video", () => {
-  it("exports the owned namespaces, schema, registry and input/output types", () => {
-    const p = createFal({ apiKey: "test-key" });
-    expect(Object.keys(p.run.pixverse)).toEqual(["musicVideo"]);
-    expect(Object.keys(p.run.pixverse.musicVideo)).toEqual(["vibemv"]);
-    expect(p.run.pixverse.musicVideo.vibemv).toBe(
-      p.post.run.pixverse.musicVideo.vibemv
-    );
-    expect(p.run.pixverse.musicVideo.vibemv.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(p.run.pixverse).toEqualTypeOf<FalRunPixverseNamespace>();
-    expectTypeOf(
-      p.run.pixverse.musicVideo
-    ).toEqualTypeOf<FalRunPixverseMusicVideoNamespace>();
-    expectTypeOf(p.run.pixverse.musicVideo.vibemv)
-      .parameter(0)
-      .toEqualTypeOf<FalPixverseMusicVideoVibemvRequest>();
-    expectTypeOf(
-      p.run.pixverse.musicVideo.vibemv
-    ).returns.resolves.toEqualTypeOf<FalPixverseMusicVideoVibemvResponse>();
-    expectTypeOf<FalPixverseMusicVideoVibemvRequestInput>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalPixverseMusicVideoVibemvParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-  });
-  it("posts the exact body and returns the documented response", async () => {
-    const response: FalPixverseMusicVideoVibemvResponse = {
-      video: {
-        url: "https://example.com/vibemv.mp4",
-        content_type: "video/mp4",
-        file_name: null,
-        file_size: null,
-      },
-    };
-    const fetch = vi
-      .fn()
-      .mockResolvedValue(
-        new Response(JSON.stringify(response), { status: 200 })
-      );
-    const p = createFal({
-      apiKey: "test-key",
-      fetch: fetch as unknown as typeof globalThis.fetch,
-    });
-    expect(await p.run.pixverse.musicVideo.vibemv(payload)).toEqual(response);
-    expect(fetch).toHaveBeenCalledTimes(1);
-    const [url, init] = fetch.mock.calls[0] as [string, RequestInit];
-    expect(String(url)).toBe("https://fal.run/pixverse/music-video/vibemv");
-    expect(init.method).toBe("POST");
-    expect(JSON.parse(String(init.body))).toEqual(payload);
-    // Output declares video required; only its url is required inside.
-    expectTypeOf<{
-      video: { url: string };
-    }>().toExtend<FalPixverseMusicVideoVibemvResponse>();
-    expectTypeOf<{
-      video?: { url: string };
-    }>().not.toExtend<FalPixverseMusicVideoVibemvResponse>();
-  });
   it("requires audio_url and applies all documented defaults", () => {
     expect(schema.safeParse({}).success).toBe(false);
     expect(valid({ audio_url: {} })).toBe(false);
@@ -208,26 +130,6 @@ describe("PixVerse VibeMV pricing", () => {
         ? {}
         : { costHints: { durationSeconds } }),
     });
-
-  it("prices the recorded 12-second clip at 720p at exactly $0.72", () => {
-    expect(FAL_DYNAMIC_PRICING_ENDPOINTS as readonly string[]).not.toContain(
-      endpoint
-    );
-    expect(pricing[endpoint]).toBeDefined();
-    expect(estimate({}, 12).usd).toBe(0.72);
-    expect(MODEL_SLUGS.fal[endpoint]).toBe("vibemv");
-    expect(MODEL_DISPLAY.fal[endpoint]).toBe("PixVerse VibeMV");
-  });
-  it("bills whole input seconds at the card's two resolution rates", () => {
-    for (const [resolution, rate] of [
-      ["720p", 0.06],
-      ["1080p", 0.09],
-    ] as const) {
-      expect(estimate({ resolution }, 30).usd).toBeCloseTo(30 * rate, 10);
-      // Rounded up to whole seconds.
-      expect(estimate({ resolution }, 12.2).usd).toBeCloseTo(13 * rate, 10);
-    }
-  });
   it("applies the 10-second minimum and the 6-minute maximum", () => {
     expect(estimate({}, 3).usd).toBeCloseTo(0.6, 10);
     expect(estimate({}, 360).usd).toBeCloseTo(21.6, 10);

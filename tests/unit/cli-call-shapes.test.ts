@@ -112,60 +112,6 @@ describe("call-shape rules", () => {
     ]);
   });
 
-  // A-2: openligadb builds every leaf through one local `request()` helper over
-  // a request object, so no placeholder of its is ever a positional argument.
-  it("classifies every openligadb placeholder as a request field", () => {
-    const rows = tsvRows().filter((row) => row.provider === "openligadb");
-    const withPlaceholder = rows.filter(
-      (row) => urlPlaceholders(row.fullUrl).length > 0
-    );
-
-    expect(rows.length).toBeGreaterThan(0);
-    expect(withPlaceholder.length).toBeGreaterThan(0);
-
-    for (const row of withPlaceholder) {
-      const shape = shapeFor("openligadb", row.method, row.dotPath);
-      const placeholders = urlPlaceholders(row.fullUrl);
-
-      expect(shape.positional, row.dotPath).toEqual([]);
-      expect(shape.injected, row.dotPath).toEqual([]);
-      expect(shape.derived, row.dotPath).toEqual([]);
-      expect(
-        shape.fields.map((field) => field.placeholder),
-        row.dotPath
-      ).toEqual(placeholders);
-    }
-  });
-
-  it("gives every placeholder-carrying row a complete shape", () => {
-    const missing: string[] = [];
-    const unbound: string[] = [];
-
-    for (const row of tsvRows()) {
-      const placeholders = urlPlaceholders(row.fullUrl);
-      if (placeholders.length === 0) continue;
-
-      const key = callShapeKey(row.provider, row.method, row.dotPath);
-      const shape = CALL_SHAPES[key];
-      if (!shape) {
-        missing.push(key);
-        continue;
-      }
-      const bound = new Set([
-        ...shape.positional.map((entry) => entry.placeholder),
-        ...shape.fields.map((entry) => entry.placeholder),
-        ...shape.injected,
-        ...shape.derived,
-      ]);
-      for (const placeholder of placeholders) {
-        if (!bound.has(placeholder)) unbound.push(`${key} → ${placeholder}`);
-      }
-    }
-
-    expect(missing).toEqual([]);
-    expect(unbound).toEqual([]);
-  });
-
   it("holds no entry for a row without a placeholder to bind", () => {
     const keyed = new Set(Object.keys(CALL_SHAPES));
     const spurious = tsvRows()

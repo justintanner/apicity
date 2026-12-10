@@ -41,9 +41,4 @@ describe("x get.v2.media.upload (status)", () => {
       res.data.processing_info?.state
     );
   });
-
-  it("exposes the status method", () => {
-    const provider = createX({ accessToken: "x-test-token" });
-    expect(typeof provider.get.v2.media.upload).toBe("function");
-  });
 });

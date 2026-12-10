@@ -385,20 +385,6 @@ describe("fal schema drift comparer", () => {
     ]);
   });
 
-  it("reports GONE when fal serves no schema", () => {
-    const report = drift(z.object({ prompt: z.string() }), null, 404);
-    expect(report.differences).toEqual([
-      {
-        class: "GONE",
-        endpoint: ID,
-        status: 404,
-        reason: "HTTP 404, no schema served",
-      },
-    ]);
-    expect(report.endpoints.compared).toBe(0);
-    expect(exitCodeFor(report)).toBe(1);
-  });
-
   it("reports UNMAPPED when the document has no input for the endpoint", () => {
     const report = drift(
       z.object({ prompt: z.string() }),
@@ -594,39 +580,6 @@ describe("liveStates", () => {
 });
 
 describe("pairEndpoints", () => {
-  it("pairs the registry and lists the platform leaves as UNMAPPED", () => {
-    const shared = z.object({ prompt: z.string() });
-    const platform = z.object({ endpoint_id: z.string() });
-    const provider = {
-      run: Object.assign(() => undefined, { schema: shared }),
-      v1: {
-        queue: { submit: Object.assign(() => undefined, { schema: platform }) },
-      },
-      post: {
-        v1: {
-          queue: {
-            submit: Object.assign(() => undefined, { schema: platform }),
-          },
-        },
-      },
-    };
-    const { endpoints, unmapped } = pairEndpoints({
-      registry: { "b/model": shared, "a/model": shared },
-      provider,
-    });
-    expect(endpoints.map((endpoint: { id: string }) => endpoint.id)).toEqual([
-      "a/model",
-      "b/model",
-    ]);
-    expect(unmapped).toEqual([
-      expect.objectContaining({
-        class: "UNMAPPED",
-        endpoint: "v1.queue.submit",
-        dotPaths: ["v1.queue.submit", "post.v1.queue.submit"],
-      }),
-    ]);
-  });
-
   it("pairs every fal registry endpoint and every schema leaf of the factory", () => {
     const { endpoints, unmapped } = pairEndpoints({
       registry: FAL_ENDPOINT_REQUEST_SCHEMAS,

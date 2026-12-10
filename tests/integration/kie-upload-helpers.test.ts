@@ -77,34 +77,4 @@ describe("kie helper functions", () => {
       expect(result.data?.downloadUrl).toMatch(/^https:\/\//);
     });
   });
-
-  describe("payload validation", () => {
-    it("should validate payload schema for createTask", async () => {
-      const provider = createKie({
-        apiKey: process.env.KIE_API_KEY ?? "test-key",
-        paygate: { secret: TEST_PAYGATE_SECRET },
-      });
-      const result = provider.post.api.v1.jobs.createTask.schema.safeParse({
-        model: "grok-imagine/text-to-image",
-        input: {
-          prompt: "test",
-          aspect_ratio: "1:1",
-        },
-      });
-      expect(result.success).toBe(true);
-    });
-
-    it("should validate payload schema for file uploads", async () => {
-      const provider = createKie({
-        apiKey: process.env.KIE_API_KEY ?? "test-key",
-        paygate: { secret: TEST_PAYGATE_SECRET },
-      });
-      const result = provider.post.api.fileStreamUpload.schema.safeParse({
-        file: new Blob(["test"]),
-        filename: "test.png",
-        uploadPath: "uploads",
-      });
-      expect(result.success).toBe(true);
-    });
-  });
 });

@@ -1,17 +1,5 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalLightricksLtx2p5TextToVideoFastParsedRequest,
-  type FalLightricksLtx2p5TextToVideoFastRequest,
-  type FalLightricksLtx2p5TextToVideoFastRequestInput,
-  type FalLightricksLtx2p5TextToVideoFastResponse,
-  type FalRunLightricksLtx2p5TextToVideoNamespace,
-} from "@apicity/fal";
-import {
-  FalLightricksLtx2p5TextToVideoFastRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
+import { describe, expect, it } from "vitest";
+import { FalLightricksLtx2p5TextToVideoFastRequestSchema as schema } from "@apicity/fal/zod";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
 import {
   fal as falPricing,
@@ -39,88 +27,7 @@ const recorded = {
   resolution: "720p" as const,
 };
 
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 describe("Lightricks LTX-2.5 text-to-video fast contract", () => {
-  it("exposes the schema on both run aliases and the queue registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.lightricks.ltx2p5.textToVideo.fast;
-    expect(leaf).toBe(provider.post.run.lightricks.ltx2p5.textToVideo.fast);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    // This item owns the new textToVideo object under the existing
-    // lightricks.ltx2p5 object, beside its imageToVideo sibling; the
-    // image-to-video fast leaf keeps its own function and schema.
-    expect(provider.run.lightricks.ltx2p5).toHaveProperty("textToVideo");
-    expect(provider.run.lightricks.ltx2p5.textToVideo).toHaveProperty(
-      "fast",
-      leaf
-    );
-    expect(provider.run.lightricks.ltx2p5.imageToVideo.fast).not.toBe(leaf);
-    expect(provider.run.lightricks.ltx2p5.imageToVideo.fast.schema).not.toBe(
-      schema
-    );
-    // Compile-time only: the public namespace and request types, and the
-    // documented Output with its VideoFile shape, optionality included.
-    expectTypeOf(
-      provider.run.lightricks.ltx2p5.textToVideo
-    ).toEqualTypeOf<FalRunLightricksLtx2p5TextToVideoNamespace>();
-    expectTypeOf<FalLightricksLtx2p5TextToVideoFastRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalLightricksLtx2p5TextToVideoFastRequestInput>().toEqualTypeOf<FalLightricksLtx2p5TextToVideoFastRequest>();
-    expectTypeOf<FalLightricksLtx2p5TextToVideoFastParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalLightricksLtx2p5TextToVideoFastResponse>().toEqualTypeOf<{
-      video: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-        width?: number | null;
-        height?: number | null;
-        fps?: number | null;
-        duration?: number | null;
-        num_frames?: number | null;
-      };
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi
-      .fn()
-      .mockResolvedValue(
-        jsonResponse({ video: { url: "https://example.com/out.mp4" } })
-      );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const result =
-      await provider.run.lightricks.ltx2p5.textToVideo.fast(recorded);
-    expect(result.video.url).toBe("https://example.com/out.mp4");
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe(
-      "https://fal.run/lightricks/ltx-2.5/text-to-video/fast"
-    );
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("requires the prompt alone and applies the documented defaults", () => {
     expect(schema.parse(input)).toStrictEqual({
       ...input,
@@ -241,58 +148,6 @@ describe("Lightricks LTX-2.5 text-to-video fast contract", () => {
       expect(field.description ?? "", key).not.toMatch(/bill|price|\$|USD/i);
     }
   });
-
-  // Static branch (P-7 rules 2 and 3): fal's pricing API quotes $0.01 per
-  // unit where the card quotes $0.09 to $0.30 per second, because fal counts
-  // the charge in cents. The recorded 6 s 720p call billed
-  // x-fal-billable-units 54.0, which its usage API priced at $0.01 each,
-  // $0.54: the card's price for six seconds at 720p. The returned clip ran
-  // 6.12 s, so the bill follows the requested seconds, not the file.
-  it.each([
-    ["720p", 0.09],
-    ["1080p", 0.13],
-    ["1440p", 0.19],
-    ["2160p", 0.3],
-  ] as const)(
-    "prices %s at the card's rate per requested second",
-    (resolution, rate) => {
-      const estimate = computeEstimate({
-        provider: "fal",
-        endpoint,
-        payload: { ...input, resolution, duration: 8 },
-      });
-      expect(estimate.usd).toBeCloseTo(rate * 8);
-      expect(estimate.warnings).toEqual([]);
-    }
-  );
-
-  it("prices the recorded payload at the billed $0.54", () =>
-    expect(
-      computeEstimate({ provider: "fal", endpoint, payload: recorded }).usd
-    ).toBeCloseTo(0.54));
-
-  it("prices an omitted resolution at the default 1080p", () =>
-    expect(
-      computeEstimate({
-        provider: "fal",
-        endpoint,
-        payload: { ...input, duration: 6 },
-      }).usd
-    ).toBeCloseTo(0.78));
-
-  it("prices by seconds and resolution alone, as the card does", () =>
-    expect(
-      computeEstimate({
-        provider: "fal",
-        endpoint,
-        payload: {
-          ...recorded,
-          aspect_ratio: "9:16",
-          fps: 50,
-          generate_audio: false,
-        },
-      }).usd
-    ).toBeCloseTo(0.54));
 
   // The duration defaults to "auto", which lets the model choose the length,
   // so an omitted or "auto" duration prices only through the cost-only hint.

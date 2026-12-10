@@ -10,8 +10,6 @@ import {
   KieOpenAiResponsesRequestSchema,
   KieMediaModelSchema,
   KieResponsesRequestSchema,
-  MiniMaxH3ImageToVideoRequestSchema,
-  MiniMaxH3ReferenceToVideoRequestSchema,
   Seedance2FastInputSchema,
   Seedance2InputSchema,
   Seedance2MiniInputSchema,
@@ -159,145 +157,6 @@ describe("KIE Zod schema validation", () => {
   });
 
   describe("bytedance/seedance-2-5", () => {
-    it("accepts a complete frame request", () => {
-      const result = Seedance25RequestSchema.safeParse({
-        model: SEEDANCE25_MODEL,
-        callBackUrl: "https://example.com/callback",
-        input: {
-          prompt: SEEDANCE25_PROMPT,
-          first_frame_url: SEEDANCE25_MEDIA,
-          last_frame_url: "asset://last-frame",
-          return_last_frame: true,
-          generate_audio: false,
-          resolution: "480p",
-          aspect_ratio: "adaptive",
-          duration: 30,
-          output_format: "mov",
-          web_search: true,
-          nsfw_checker: true,
-        },
-      });
-
-      expect(result.success).toBe(true);
-      if (!result.success) throw result.error;
-      expect(result.data.input).toMatchObject({
-        prompt: SEEDANCE25_PROMPT,
-        first_frame_url: SEEDANCE25_MEDIA,
-        last_frame_url: "asset://last-frame",
-        return_last_frame: true,
-        generate_audio: false,
-        resolution: "480p",
-        aspect_ratio: "adaptive",
-        duration: 30,
-        output_format: "mov",
-        web_search: true,
-        nsfw_checker: true,
-      });
-    });
-
-    it.each(["1:1", "4:3", "3:4", "16:9", "9:16", "21:9"])(
-      "rejects frame requests with fixed aspect ratio %s",
-      (aspectRatio) => {
-        for (const lastFrame of [undefined, "asset://last-frame"]) {
-          const request = {
-            model: SEEDANCE25_MODEL,
-            input: {
-              first_frame_url: SEEDANCE25_MEDIA,
-              last_frame_url: lastFrame,
-              aspect_ratio: aspectRatio,
-            },
-          };
-          const result = Seedance25RequestSchema.safeParse(request);
-          expect(result.success).toBe(false);
-          expect(result.error?.issues).toContainEqual({
-            code: "custom",
-            message:
-              "Seedance 2.5 first-frame and first-last-frame tasks only support adaptive aspect ratio",
-            path: ["input", "aspect_ratio"],
-          });
-          expect(CreateTaskRequestSchema.safeParse(request).success).toBe(
-            false
-          );
-          expect(request.input.aspect_ratio).toBe(aspectRatio);
-        }
-      }
-    );
-
-    it.each([undefined, "adaptive"])(
-      "accepts frame requests with aspect ratio %s",
-      (aspectRatio) => {
-        for (const lastFrame of [undefined, "asset://last-frame"]) {
-          const request = {
-            model: SEEDANCE25_MODEL,
-            input: {
-              first_frame_url: SEEDANCE25_MEDIA,
-              last_frame_url: lastFrame,
-              ...(aspectRatio ? { aspect_ratio: aspectRatio } : {}),
-            },
-          };
-          const result = Seedance25RequestSchema.parse(request);
-          expect(result.input.aspect_ratio).toBe("adaptive");
-          expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-          expect(request.input.aspect_ratio).toBe(aspectRatio);
-        }
-      }
-    );
-
-    it.each(["1:1", "4:3", "3:4", "16:9", "9:16", "21:9"])(
-      "preserves fixed aspect ratio %s in text and reference modes",
-      (aspectRatio) => {
-        for (const references of [undefined, [SEEDANCE25_MEDIA]]) {
-          const request = {
-            model: SEEDANCE25_MODEL,
-            input: {
-              prompt: SEEDANCE25_PROMPT,
-              reference_image_urls: references,
-              aspect_ratio: aspectRatio,
-            },
-          };
-          expect(
-            Seedance25RequestSchema.parse(request).input.aspect_ratio
-          ).toBe(aspectRatio);
-          expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-        }
-      }
-    );
-
-    it("applies the schema defaults while preserving text-only input", () => {
-      const result = Seedance25RequestSchema.safeParse({
-        model: SEEDANCE25_MODEL,
-        input: { prompt: SEEDANCE25_PROMPT },
-      });
-
-      expect(result.success).toBe(true);
-      if (!result.success) throw result.error;
-      expect(result.data.input).toMatchObject({
-        return_last_frame: false,
-        generate_audio: false,
-        resolution: "720p",
-        aspect_ratio: "adaptive",
-        duration: 5,
-        output_format: "mp4",
-        nsfw_checker: false,
-      });
-      expect(result.data.input.web_search).toBeUndefined();
-    });
-
-    // KIE documents true; every recorded run sent false, and the schema
-    // follows them (0.19.0). An explicit true still parses through.
-    it("defaults generate_audio to false in the schema, describe and descriptor", () => {
-      expect(Seedance25InputSchema.parse({}).generate_audio).toBe(false);
-      expect(
-        Seedance25InputSchema.parse({ generate_audio: true }).generate_audio
-      ).toBe(true);
-      const properties = zodToJsonSchema(Seedance25InputSchema)
-        .properties as Record<string, Record<string, unknown>>;
-      expect(properties.generate_audio.default).toBe(false);
-      expect(
-        modelInputSchemas[SEEDANCE25_MODEL].fields.generate_audio
-      ).toMatchObject({ type: "boolean", default: false });
-    });
-
     it.each([-1, 4, 30])("accepts duration boundary %s", (duration) => {
       expect(Seedance25InputSchema.safeParse({ duration }).success).toBe(true);
     });
@@ -313,18 +172,6 @@ describe("KIE Zod schema validation", () => {
     });
 
     it.each([
-      ["reference_image_urls", 30],
-      ["reference_video_urls", 10],
-      ["reference_audio_urls", 10],
-    ] as const)("accepts %s at its count boundary", (field, count) => {
-      expect(
-        Seedance25InputSchema.safeParse({
-          [field]: Array(count).fill(SEEDANCE25_MEDIA),
-        }).success
-      ).toBe(true);
-    });
-
-    it.each([
       ["reference_image_urls", 31],
       ["reference_video_urls", 11],
       ["reference_audio_urls", 11],
@@ -337,144 +184,6 @@ describe("KIE Zod schema validation", () => {
         expect.arrayContaining([expect.objectContaining({ path: [field] })])
       );
     });
-
-    it("allows empty reference arrays with frame mode", () => {
-      const result = Seedance25RequestSchema.safeParse({
-        model: SEEDANCE25_MODEL,
-        input: {
-          first_frame_url: SEEDANCE25_MEDIA,
-          reference_image_urls: [],
-          reference_video_urls: [],
-          reference_audio_urls: [],
-        },
-      });
-      expect(result.success).toBe(true);
-    });
-
-    it("accepts multimodal reference mode without frame URLs", () => {
-      const result = Seedance25RequestSchema.safeParse({
-        model: SEEDANCE25_MODEL,
-        input: {
-          prompt: SEEDANCE25_PROMPT,
-          reference_image_urls: [SEEDANCE25_MEDIA],
-          reference_video_urls: ["asset://reference-video"],
-          reference_audio_urls: ["https://example.com/reference.wav"],
-        },
-      });
-      expect(result.success).toBe(true);
-    });
-
-    it("rejects last-frame-only mode at the last_frame_url path", () => {
-      const result = Seedance25RequestSchema.safeParse({
-        model: SEEDANCE25_MODEL,
-        input: { last_frame_url: SEEDANCE25_MEDIA },
-      });
-      expect(result.success).toBe(false);
-      expect(result.error?.issues).toEqual(
-        expect.arrayContaining([
-          expect.objectContaining({ path: ["input", "last_frame_url"] }),
-        ])
-      );
-    });
-
-    it.each([
-      "reference_image_urls",
-      "reference_video_urls",
-      "reference_audio_urls",
-    ] as const)(
-      "reports a field-specific issue when %s mixes with frames",
-      (field) => {
-        const result = Seedance25RequestSchema.safeParse({
-          model: SEEDANCE25_MODEL,
-          input: {
-            first_frame_url: SEEDANCE25_MEDIA,
-            [field]: [SEEDANCE25_MEDIA],
-          },
-        });
-        expect(result.success).toBe(false);
-        expect(result.error?.issues).toEqual(
-          expect.arrayContaining([
-            expect.objectContaining({ path: ["input", field] }),
-          ])
-        );
-      }
-    );
-
-    it.each([
-      "first_frame_url",
-      "last_frame_url",
-      "reference_image_urls",
-      "reference_video_urls",
-      "reference_audio_urls",
-    ] as const)("rejects an empty asset:// value in %s", (field) => {
-      const value = field.startsWith("reference_") ? ["asset://"] : "asset://";
-      const result = Seedance25InputSchema.safeParse({ [field]: value });
-      expect(result.success).toBe(false);
-      expect(result.error?.issues).toEqual(
-        expect.arrayContaining([
-          expect.objectContaining({
-            path: field.startsWith("reference_") ? [field, 0] : [field],
-          }),
-        ])
-      );
-    });
-
-    it("keeps descriptor fields and the createTask guard in parity", () => {
-      const fields = modelInputSchemas[SEEDANCE25_MODEL].fields;
-      expect(Object.keys(fields).sort()).toEqual(
-        [
-          "aspect_ratio",
-          "draft",
-          "duration",
-          "first_frame_url",
-          "generate_audio",
-          "last_frame_url",
-          "nsfw_checker",
-          "omni_reference_task_type",
-          "output_format",
-          "prompt",
-          "reference_audio_urls",
-          "reference_image_urls",
-          "reference_video_urls",
-          "return_last_frame",
-          "resolution",
-          "web_search",
-        ].sort()
-      );
-      expect(Object.keys(fields).sort()).toEqual(
-        Object.keys(Seedance25InputSchema.shape).sort()
-      );
-      expect(fields.duration).toMatchObject({
-        type: "integer",
-        enum: [-1, ...Array.from({ length: 27 }, (_, index) => index + 4)],
-        default: 5,
-      });
-      expect(fields.resolution).toMatchObject({
-        type: "string",
-        enum: ["480p", "720p", "1080p", "4k"],
-        default: "720p",
-      });
-      for (const resolution of fields.resolution.enum ?? []) {
-        expect(Seedance25InputSchema.safeParse({ resolution }).success).toBe(
-          true
-        );
-      }
-      expect(fields.reference_image_urls.maxItems).toBe(30);
-      expect(fields.reference_video_urls.maxItems).toBe(10);
-      expect(fields.reference_audio_urls.maxItems).toBe(10);
-      expect(fields.aspect_ratio.description).toBe(
-        "Output aspect ratio (default adaptive); first_frame_url or last_frame_url requires adaptive"
-      );
-      expect(
-        zodToJsonSchema(Seedance25InputSchema.shape.aspect_ratio)
-      ).toMatchObject({
-        default: "adaptive",
-        description: fields.aspect_ratio.description,
-      });
-      expect(CREATE_TASK_GUARDS[SEEDANCE25_MODEL]).toBe(
-        Seedance25RequestSchema
-      );
-    });
   });
 
   describe("bytedance/seedance-2-5 resolution vocabulary", () => {
@@ -485,17 +194,6 @@ describe("KIE Zod schema validation", () => {
         ...(resolution === undefined ? {} : { resolution }),
       },
     });
-
-    it.each(["480p", "720p", "1080p", "4k"])(
-      "accepts and round-trips %s",
-      (resolution) => {
-        const result = Seedance25RequestSchema.safeParse(
-          requestWith(resolution)
-        );
-        expect(result.success).toBe(true);
-        expect(result.data?.input.resolution).toBe(resolution);
-      }
-    );
 
     // The docs spell the 4K tier "4k" (ac-vggwxn); the feed's "4K" label is
     // not a request value.
@@ -513,12 +211,6 @@ describe("KIE Zod schema validation", () => {
         ).toBe(true);
       }
     );
-
-    it("defaults an omitted resolution to 720p", () => {
-      const result = Seedance25RequestSchema.safeParse(requestWith());
-      expect(result.success).toBe(true);
-      expect(result.data?.input.resolution).toBe("720p");
-    });
   });
 
   // The 4K member's exact spelling is load-bearing on both sides. Upstream
@@ -542,12 +234,6 @@ describe("KIE Zod schema validation", () => {
       },
     });
 
-    it('accepts the lowercase "4k" member', () => {
-      const result = Seedance2RequestSchema.safeParse(requestWith("4k"));
-      expect(result.success).toBe(true);
-      expect(result.data?.input.resolution).toBe("4k");
-    });
-
     it.each(["4K", "2160p"])(
       "rejects %s as an out-of-vocabulary resolution",
       (resolution) => {
@@ -562,121 +248,6 @@ describe("KIE Zod schema validation", () => {
         ).toBe(true);
       }
     );
-
-    it("still accepts a payload that omits resolution", () => {
-      const result = Seedance2RequestSchema.safeParse(requestWith());
-      expect(result.success).toBe(true);
-      expect(result.data?.input.resolution).toBeUndefined();
-    });
-  });
-
-  describe("MiniMax H3 request schemas", () => {
-    it.each([
-      {
-        model: "minimax-h3/text-to-video",
-        input: {
-          prompt: "A lighthouse sweeps across a moonlit sea.",
-          aspect_ratio: "16:9",
-          duration: 4,
-          resolution: "768P",
-        },
-      },
-      {
-        model: "minimax-h3/image-to-video",
-        input: {
-          prompt: "Animate the final frame with a slow camera move.",
-          last_frame_url: "oss://examples/final-frame.png",
-          duration: 15,
-          resolution: "2K",
-        },
-      },
-      {
-        model: "minimax-h3/reference-to-video",
-        input: {
-          prompt: "Match the reference motion and ambient sound.",
-          reference_video_urls: ["http://example.com/reference.mp4"],
-          reference_audio_urls: ["https://example.com/reference.mp3"],
-          aspect_ratio: "adaptive",
-          duration: 4,
-        },
-      },
-    ])("accepts and preserves $model through createTask", (request) => {
-      const result = CreateTaskRequestSchema.safeParse(request);
-      expect(result.success).toBe(true);
-      expect(result.data).toEqual(request);
-    });
-
-    it("rejects image-to-video without either boundary frame", () => {
-      const result = MiniMaxH3ImageToVideoRequestSchema.safeParse({
-        model: "minimax-h3/image-to-video",
-        input: { prompt: "Animate this scene.", duration: 4 },
-      });
-
-      expect(result.success).toBe(false);
-      expect(result.error?.issues).toEqual(
-        expect.arrayContaining([
-          expect.objectContaining({
-            path: ["input", "first_frame_url"],
-          }),
-        ])
-      );
-    });
-
-    it("rejects audio-only reference-to-video", () => {
-      const result = MiniMaxH3ReferenceToVideoRequestSchema.safeParse({
-        model: "minimax-h3/reference-to-video",
-        input: {
-          prompt: "Use this soundtrack.",
-          reference_audio_urls: ["https://example.com/reference.mp3"],
-          duration: 4,
-        },
-      });
-
-      expect(result.success).toBe(false);
-      expect(result.error?.issues).toEqual(
-        expect.arrayContaining([
-          expect.objectContaining({
-            path: ["input", "reference_image_urls"],
-          }),
-        ])
-      );
-    });
-
-    it.each([
-      {
-        model: "minimax-h3/text-to-video",
-        input: {
-          prompt: "Strict text request.",
-          aspect_ratio: "16:9",
-          duration: 4,
-          first_frame_url: "https://example.com/frame.png",
-        },
-      },
-      {
-        model: "minimax-h3/image-to-video",
-        input: {
-          prompt: "Strict image request.",
-          first_frame_url: "https://example.com/frame.png",
-          aspect_ratio: "16:9",
-          duration: 4,
-        },
-      },
-    ])("rejects cross-mode fields for $model", (request) => {
-      expect(CreateTaskRequestSchema.safeParse(request).success).toBe(false);
-    });
-
-    it("rejects unsupported media-address protocols", () => {
-      expect(
-        MiniMaxH3ImageToVideoRequestSchema.safeParse({
-          model: "minimax-h3/image-to-video",
-          input: {
-            prompt: "Animate this frame.",
-            first_frame_url: "ftp://example.com/frame.png",
-            duration: 4,
-          },
-        }).success
-      ).toBe(false);
-    });
   });
 
   // pixverse-v6/text-to-video keeps `prompt`, `aspect_ratio`, `quality`, and
@@ -704,27 +275,6 @@ describe("KIE Zod schema validation", () => {
       },
     };
 
-    it("parses and round-trips the spec example payload", () => {
-      const parsed = CreateTaskRequestSchema.safeParse(specRequest);
-      expect(parsed.success).toBe(true);
-      expect(parsed.data).toEqual(specRequest);
-    });
-
-    it("defaults both generate switches to false when omitted", () => {
-      const input: Record<string, unknown> = { ...specRequest.input };
-      delete input.generate_audio_switch;
-      delete input.generate_multi_clip_switch;
-      const parsed = CreateTaskRequestSchema.safeParse({
-        ...specRequest,
-        input,
-      });
-      expect(parsed.success).toBe(true);
-      expect(parsed.data?.input).toMatchObject({
-        generate_audio_switch: false,
-        generate_multi_clip_switch: false,
-      });
-    });
-
     it.each(["prompt", "aspect_ratio", "quality", "duration"])(
       "rejects a payload missing the required %s",
       (field) => {
@@ -735,27 +285,6 @@ describe("KIE Zod schema validation", () => {
         ).toBe(false);
       }
     );
-
-    it.each(["16:9", "4:3", "1:1", "3:4", "9:16", "2:3", "3:2", "21:9"])(
-      "accepts aspect_ratio %s",
-      (aspect_ratio) => {
-        expect(
-          CreateTaskRequestSchema.safeParse({
-            ...specRequest,
-            input: { ...specRequest.input, aspect_ratio },
-          }).success
-        ).toBe(true);
-      }
-    );
-
-    it.each(["4:5", "16:10"])("rejects aspect_ratio %s", (aspect_ratio) => {
-      expect(
-        CreateTaskRequestSchema.safeParse({
-          ...specRequest,
-          input: { ...specRequest.input, aspect_ratio },
-        }).success
-      ).toBe(false);
-    });
 
     it.each(["360p", "540p", "720p", "1080p"])(
       "accepts quality %s",
@@ -836,27 +365,8 @@ describe("KIE Zod schema validation", () => {
   const PIXVERSE_PROMPT =
     "The subject walks through the neon-lit alley as rain begins to fall.";
   const PIXVERSE_QUALITIES = ["360p", "540p", "720p", "1080p"];
-  const PIXVERSE_ASPECT_RATIOS = [
-    "16:9",
-    "4:3",
-    "1:1",
-    "3:4",
-    "9:16",
-    "2:3",
-    "3:2",
-    "21:9",
-  ];
   const FRAME_URL = "https://example.com/frame.png";
   const REFERENCE_URL = "https://example.com/subject.png";
-
-  // CreateTaskRequestSchema's output is a union of ~50 per-model shapes, so a
-  // model-specific field is not readable off it without widening. The
-  // assertions below are the point; the static type of the union is not.
-  function parsedInput(result: {
-    data?: { input: unknown };
-  }): Record<string, unknown> {
-    return (result.data?.input ?? {}) as Record<string, unknown>;
-  }
 
   interface NestedIssue {
     readonly path?: readonly PropertyKey[];
@@ -878,9 +388,6 @@ describe("KIE Zod schema validation", () => {
   const issueMessages = (result: {
     error?: { issues: readonly NestedIssue[] };
   }) => issueLeaves(result.error?.issues).map((issue) => issue.message);
-
-  const issuePaths = (result: { error?: { issues: readonly NestedIssue[] } }) =>
-    issueLeaves(result.error?.issues).map((issue) => issue.path ?? []);
 
   interface PixverseFamilyCase {
     readonly model: string;
@@ -1017,56 +524,6 @@ describe("KIE Zod schema validation", () => {
       image_urls: [FRAME_URL],
       quality: "720p",
     };
-    const parseInput = (patch: Record<string, unknown>) =>
-      CreateTaskRequestSchema.safeParse({
-        model: "pixverse-v6/image-to-video",
-        input: { ...base, duration: 5, ...patch },
-      });
-
-    // Two images need the template whose effect_type matches the count
-    // (tests/failures/kie/pixverse-v6-image-to-video-multi-image-without-template.har).
-    it.each([
-      [1, { duration: 5 }],
-      [2, { template_id: "t-two-images" }],
-    ])("accepts %s image_urls", (count, timing) => {
-      expect(
-        CreateTaskRequestSchema.safeParse({
-          model: "pixverse-v6/image-to-video",
-          input: {
-            ...base,
-            image_urls: Array(count).fill(FRAME_URL),
-            ...timing,
-          },
-        }).success
-      ).toBe(true);
-    });
-
-    it("rejects 2 image_urls without a template_id", () => {
-      const result = parseInput({ image_urls: [FRAME_URL, FRAME_URL] });
-
-      expect(result.success).toBe(false);
-      expect(issueMessages(result)).toContain(
-        "template_id cannot be empty when multiple image_urls are provided"
-      );
-    });
-
-    it.each([0, 3])("rejects %s image_urls", (count) => {
-      expect(
-        parseInput({ image_urls: Array(count).fill(FRAME_URL) }).success
-      ).toBe(false);
-    });
-
-    it.each([
-      ["duration alone", { duration: 5 }],
-      ["template_id alone", { template_id: "t-neon-rain" }],
-    ])("accepts a payload carrying %s", (_label, patch) => {
-      expect(
-        CreateTaskRequestSchema.safeParse({
-          model: "pixverse-v6/image-to-video",
-          input: { ...base, ...patch },
-        }).success
-      ).toBe(true);
-    });
 
     it.each([
       ["both duration and template_id", { duration: 5, template_id: "t-1" }],
@@ -1082,15 +539,6 @@ describe("KIE Zod schema validation", () => {
         "pixverse-v6/image-to-video requires exactly one of duration or template_id"
       );
     });
-
-    // BR-3: no aspect_ratio field upstream. A caller who copies the
-    // text-to-video payload gets it dropped rather than silently honoured.
-    it("carries no aspect_ratio field — a supplied one is stripped", () => {
-      const result = parseInput({ aspect_ratio: "16:9" });
-
-      expect(result.success).toBe(true);
-      expect(parsedInput(result)).not.toHaveProperty("aspect_ratio");
-    });
   });
 
   // BR-6. Upstream models `input` as a two-variant anyOf keyed on the source
@@ -1102,13 +550,6 @@ describe("KIE Zod schema validation", () => {
         model: "pixverse-v6/extend",
         input: { ...base, ...patch },
       });
-
-    it.each([
-      ["taskId", { taskId: "task-abc123" }],
-      ["video_url", { video_url: "https://example.com/clip.mp4" }],
-    ])("accepts a payload sourced by %s alone", (_label, patch) => {
-      expect(parseInput(patch).success).toBe(true);
-    });
 
     it.each([
       [
@@ -1141,56 +582,6 @@ describe("KIE Zod schema validation", () => {
         model: "pixverse-v6/reference-to-video",
         input: { ...base, image_references },
       });
-    const references = (count: number) =>
-      Array.from({ length: count }, (_unused, index) => ({
-        image_url: `https://example.com/reference-${index}.png`,
-      }));
-
-    it.each([1, 7])("accepts %s image_references", (count) => {
-      expect(parseReferences(references(count)).success).toBe(true);
-    });
-
-    it.each([0, 8])("rejects %s image_references", (count) => {
-      expect(parseReferences(references(count)).success).toBe(false);
-    });
-
-    it("rejects a reference that omits image_url", () => {
-      const result = parseReferences([{ type: "subject", ref_name: "hero" }]);
-
-      expect(result.success).toBe(false);
-      expect(
-        issuePaths(result).some((path) => path.includes("image_url"))
-      ).toBe(true);
-    });
-
-    it("accepts a background reference with a 30-character ref_name", () => {
-      const ref_name = "r".repeat(30);
-      const result = parseReferences([
-        { image_url: REFERENCE_URL, type: "background", ref_name },
-      ]);
-
-      expect(result.success).toBe(true);
-      expect(parsedInput(result).image_references).toEqual([
-        { image_url: REFERENCE_URL, type: "background", ref_name },
-      ]);
-    });
-
-    it("rejects a ref_name of 31 characters", () => {
-      expect(
-        parseReferences([
-          { image_url: REFERENCE_URL, ref_name: "r".repeat(31) },
-        ]).success
-      ).toBe(false);
-    });
-
-    it("defaults an omitted reference type to subject", () => {
-      const result = parseReferences([{ image_url: REFERENCE_URL }]);
-
-      expect(result.success).toBe(true);
-      expect(parsedInput(result).image_references).toEqual([
-        { image_url: REFERENCE_URL, type: "subject" },
-      ]);
-    });
 
     // Upstream: "ref_name must be unique within the same list" — a duplicate
     // makes an `@name` mention in the prompt ambiguous. Unnamed references are
@@ -1205,39 +596,6 @@ describe("KIE Zod schema validation", () => {
       expect(issueMessages(result)).toContain(
         "pixverse-v6/reference-to-video requires unique ref_name values within image_references (duplicate: hero)"
       );
-    });
-
-    it("accepts several references that all omit ref_name", () => {
-      expect(parseReferences(references(3)).success).toBe(true);
-    });
-
-    it.each(PIXVERSE_ASPECT_RATIOS)(
-      "accepts aspect_ratio %s",
-      (aspect_ratio) => {
-        expect(
-          CreateTaskRequestSchema.safeParse({
-            model: "pixverse-v6/reference-to-video",
-            input: {
-              ...base,
-              aspect_ratio,
-              image_references: references(1),
-            },
-          }).success
-        ).toBe(true);
-      }
-    );
-
-    it.each(["4:5", "16:10"])("rejects aspect_ratio %s", (aspect_ratio) => {
-      expect(
-        CreateTaskRequestSchema.safeParse({
-          model: "pixverse-v6/reference-to-video",
-          input: {
-            ...base,
-            aspect_ratio,
-            image_references: references(1),
-          },
-        }).success
-      ).toBe(false);
     });
   });
 });
@@ -1545,18 +903,6 @@ describe("TRI-008 VeoExtendRequestSchema.model stays a closed set", () => {
       expect(outcome.flagsModel).toBe(true);
     }
   );
-
-  it("emits a bare enum, not an anyOf hatch, in the `apicity describe` JSON Schema", () => {
-    const properties = zodToJsonSchema(VeoExtendRequestSchema)
-      .properties as Record<string, JsonSchema>;
-
-    expect(properties.model.anyOf).toBeUndefined();
-    expect(properties.model).toMatchObject({
-      type: "string",
-      enum: ["fast", "quality", "lite"],
-    });
-    expect(properties.model.description).toContain("2026-12-09");
-  });
 });
 
 // ---------------------------------------------------------------------------

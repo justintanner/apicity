@@ -1,17 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalMireloAiSfx2p0VideoToVideoRequest,
-  type FalMireloAiSfx2p0VideoToVideoParsedRequest,
-  type FalMireloAiSfx2p0VideoToVideoResponse,
-  type FalRunMireloAiNamespace,
-  type FalRunMireloAiSfx2p0Namespace,
-} from "@apicity/fal";
-import {
-  FalMireloAiSfx2p0VideoToVideoRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
+import { describe, expect, it } from "vitest";
+import { type FalMireloAiSfx2p0VideoToVideoRequest } from "@apicity/fal";
+import { FalMireloAiSfx2p0VideoToVideoRequestSchema as schema } from "@apicity/fal/zod";
 import {
   FAL_DYNAMIC_PRICING_ENDPOINTS,
   fal as pricing,
@@ -33,51 +22,6 @@ const accepts = (body: Record<string, unknown>) =>
   schema.safeParse({ ...recorded, ...body }).success;
 
 describe("Mirelo SFX 2.0 video-to-video", () => {
-  it("exports both namespaces, aliases and the queue schema", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.mireloAi.sfx2p0.videoToVideo;
-    expect(leaf).toBe(provider.post.run.mireloAi.sfx2p0.videoToVideo);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(
-      provider.run.mireloAi
-    ).toEqualTypeOf<FalRunMireloAiNamespace>();
-    expectTypeOf(
-      provider.run.mireloAi.sfx2p0
-    ).toEqualTypeOf<FalRunMireloAiSfx2p0Namespace>();
-    expectTypeOf(leaf)
-      .parameter(0)
-      .toEqualTypeOf<FalMireloAiSfx2p0VideoToVideoRequest>();
-    expectTypeOf(
-      leaf
-    ).returns.resolves.toEqualTypeOf<FalMireloAiSfx2p0VideoToVideoResponse>();
-    expectTypeOf<FalMireloAiSfx2p0VideoToVideoRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalMireloAiSfx2p0VideoToVideoParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-  });
-  it("posts the unchanged body to the exact endpoint", async () => {
-    const response = {
-      model: "sfx-2.0",
-      video: [{ url: "https://example.com/video.mp4" }],
-    };
-    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(
-      new Response(JSON.stringify(response), {
-        headers: { "Content-Type": "application/json" },
-      })
-    );
-    const provider = createFal({ apiKey: "fal-test-key", fetch: fetcher });
-    expect(await provider.run.mireloAi.sfx2p0.videoToVideo(recorded)).toEqual(
-      response
-    );
-    expect(fetcher).toHaveBeenCalledTimes(1);
-    const [url, init] = fetcher.mock.calls[0];
-    expect(String(url)).toBe("https://fal.run/" + endpoint);
-    expect(init?.method).toBe("POST");
-    expect(JSON.parse(String(init?.body))).toEqual(recorded);
-  });
   it("mirrors the live Input's fields, without the upload audio pair", () => {
     expect(Object.keys(schema.shape).sort()).toEqual([
       "duration",

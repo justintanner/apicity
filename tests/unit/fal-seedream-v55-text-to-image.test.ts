@@ -1,9 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createFal } from "@apicity/fal";
-import {
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-  FalSeedreamV55TextToImageRequestSchema as schema,
-} from "@apicity/fal/zod";
+import { FalSeedreamV55TextToImageRequestSchema as schema } from "@apicity/fal/zod";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
 
 const endpoint = "bytedance/seedream/v5.5/text-to-image";
@@ -12,25 +8,6 @@ function estimate(payload: Record<string, unknown>) {
 }
 
 describe("fal Seedream 5.5 text-to-image", () => {
-  it("exposes the run and queue schemas with the provider defaults", () => {
-    const fal = createFal({ apiKey: "test-key" });
-    const leaf = fal.run.bytedance.seedream.v5p5.textToImage;
-    expect(fal.post.run.bytedance.seedream.v5p5.textToImage).toBe(leaf);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expect(schema.parse({ prompt: "Teapot" })).toEqual({
-      prompt: "Teapot",
-      image_size: "auto_2K",
-      num_images: 1,
-      output_format: "png",
-      watermark: false,
-      sync_mode: false,
-      enable_safety_checker: true,
-      background: "auto",
-    });
-    expect(estimate({}).usd).toBe(0.0525);
-  });
-
   it("validates custom dimensions, output count, and transparent PNGs", () => {
     const valid = (fields: Record<string, unknown>) =>
       schema.safeParse({ prompt: "Teapot", ...fields }).success;

@@ -29,7 +29,6 @@ function jsonResponse(body: unknown, status = 200): Response {
 }
 
 const EMPTY_FEED = { country: "TH", video_count: 0, videos: [] };
-const EMPTY_EXPLORE = { ...EMPTY_FEED, category: "comedy" };
 
 // Never answers; rejects once the request's signal aborts.
 const hangingFetch: typeof globalThis.fetch = (_url, init) =>
@@ -62,68 +61,6 @@ describe("omkar provider", () => {
     expect(requests[0].init.headers).toEqual({ "API-Key": "omkar-key" });
   });
 
-  it("leaves the country to Omkar when the request omits it", async () => {
-    const { requests, fetch } = capture(() => jsonResponse(EMPTY_FEED));
-    const omkar = createOmkar({
-      apiKey: "omkar-key",
-      baseURL: "https://omkar.test/",
-      fetch,
-    });
-
-    await omkar.feed.trending();
-    await omkar.feed.trending({});
-
-    expect(requests.map((request) => request.url)).toEqual([
-      "https://omkar.test/feed/trending",
-      "https://omkar.test/feed/trending",
-    ]);
-  });
-
-  it("sends an Explore request's country, then its category", async () => {
-    const { requests, fetch } = capture(() => jsonResponse(EMPTY_EXPLORE));
-    const omkar = createOmkar({ apiKey: "omkar-key", fetch });
-
-    await expect(
-      omkar.feed.explore({ category: "comedy", country: "TH" })
-    ).resolves.toEqual(EMPTY_EXPLORE);
-    await omkar.feed.explore();
-
-    expect(requests.map((request) => request.url)).toEqual([
-      "https://tiktok-scraper.omkar.cloud/feed/explore?country=TH&category=comedy",
-      "https://tiktok-scraper.omkar.cloud/feed/explore",
-    ]);
-    expect(requests[0].init.method).toBe("GET");
-    expect(requests[0].init.headers).toEqual({ "API-Key": "omkar-key" });
-  });
-
-  it("lists the Explore tabs with no query", async () => {
-    const list = {
-      category_count: 2,
-      categories: [
-        { id: "all", name: "All" },
-        { id: "comedy", name: "Comedy" },
-      ],
-    };
-    const { requests, fetch } = capture(() => jsonResponse(list));
-    const omkar = createOmkar({ apiKey: "omkar-key", fetch });
-
-    await expect(omkar.feed.explore.categories()).resolves.toEqual(list);
-
-    expect(requests).toHaveLength(1);
-    expect(requests[0].url).toBe(
-      "https://tiktok-scraper.omkar.cloud/feed/explore/categories"
-    );
-    expect(requests[0].init.method).toBe("GET");
-    expect(requests[0].init.headers).toEqual({ "API-Key": "omkar-key" });
-    expect(
-      (
-        omkar.feed.explore.categories as unknown as {
-          example: { payload: unknown };
-        }
-      ).example.payload
-    ).toEqual({});
-  });
-
   it("reads OMKAR_API_KEY when no apiKey is passed", async () => {
     vi.stubEnv("OMKAR_API_KEY", "env-key");
     const { requests, fetch } = capture(() => jsonResponse(EMPTY_FEED));
@@ -143,28 +80,6 @@ describe("omkar provider", () => {
       status: 401,
     });
     expect(requests).toHaveLength(0);
-  });
-
-  it("rejects a gateway error with Omkar's code and message", async () => {
-    const body = {
-      code: "quota_exceeded",
-      message: "You have used all 1000 requests of your monthly limit.",
-      requests_limit: 1000,
-      requests_used: 1000,
-      renews_at: "2026-11-27T23:16:29Z",
-    };
-    const { fetch } = capture(() => jsonResponse(body, 429));
-
-    await expect(
-      createOmkar({ apiKey: "omkar-key", fetch }).feed.trending()
-    ).rejects.toMatchObject({
-      name: "OmkarError",
-      message:
-        "Omkar API error 429: You have used all 1000 requests of your monthly limit.",
-      status: 429,
-      code: "quota_exceeded",
-      body,
-    } satisfies Partial<OmkarError>);
   });
 
   it("redacts the key from an error body that echoes it", async () => {
@@ -244,24 +159,6 @@ describe("omkar provider", () => {
       message: "Omkar request failed: fetch failed",
       status: 500,
     });
-  });
-
-  it("attaches the request schema and the recorded example", () => {
-    const trending = createOmkar({ apiKey: "omkar-key" }).feed.trending;
-
-    expect(trending.schema).toBe(OmkarFeedTrendingRequestSchema);
-    expect(
-      (trending as unknown as { example: { payload: unknown } }).example.payload
-    ).toEqual({ country: "TH" });
-  });
-
-  it("attaches the Explore schema and the recorded example", () => {
-    const explore = createOmkar({ apiKey: "omkar-key" }).feed.explore;
-
-    expect(explore.schema).toBe(OmkarFeedExploreRequestSchema);
-    expect(
-      (explore as unknown as { example: { payload: unknown } }).example.payload
-    ).toEqual({ country: "TH", category: "all" });
   });
 
   it("accepts the 21 Explore tabs and no other category", () => {

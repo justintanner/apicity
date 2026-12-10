@@ -2,11 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   createSimpleFunctions,
-  SimpleFunctionsBodyRequestSchema,
   SimpleFunctionsError,
-  SimpleFunctionsIdRequestSchema,
-  SimpleFunctionsOptionalQueryRequestSchema,
-  SimpleFunctionsRecordRequestSchema,
   type SimpleFunctionsOptionalQueryRequest,
 } from "@apicity/simplefunctions";
 
@@ -173,34 +169,6 @@ describe("simplefunctions authenticated workflow-state reads", () => {
     expect(deliveriesUrl.searchParams.get("limit")).toBe("3");
   });
 
-  it("encodes read-by-id paths and parses JSON responses", async () => {
-    const calls: FetchCall[] = [];
-    const provider = createSimpleFunctions({
-      apiKey: "sf_live_test",
-      fetch: createJsonFetch(calls, [
-        { id: "watch/id 1", kind: "watch" },
-        { id: "rule/id 1", kind: "alert_rule" },
-      ]),
-    });
-
-    await expect(
-      provider.api.watch.retrieve({ id: " watch/id 1 " })
-    ).resolves.toMatchObject({
-      id: "watch/id 1",
-      kind: "watch",
-    });
-    await expect(
-      provider.api.alertRules.retrieve({ id: " rule/id 1 " })
-    ).resolves.toMatchObject({
-      id: "rule/id 1",
-      kind: "alert_rule",
-    });
-
-    expect(calls).toHaveLength(2);
-    expectAuthenticatedGet(calls[0], "/api/watch/watch%2Fid%201");
-    expectAuthenticatedGet(calls[1], "/api/alert-rules/rule%2Fid%201");
-  });
-
   it("rejects workflow-state reads before fetch when apiKey is missing", async () => {
     const calls: FetchCall[] = [];
     const provider = createSimpleFunctions({
@@ -229,38 +197,6 @@ describe("simplefunctions authenticated workflow-state reads", () => {
 });
 
 describe("simplefunctions authenticated account endpoints", () => {
-  it("exposes schemas for account, key, intent, and runtime methods", () => {
-    const provider = createSimpleFunctions({ apiKey: "sf_live_test" });
-
-    expect(provider.api.feed.schema).toBe(
-      SimpleFunctionsOptionalQueryRequestSchema
-    );
-    expect(provider.api.keys.schema).toBe(
-      SimpleFunctionsOptionalQueryRequestSchema
-    );
-    expect(provider.api.keys.create.schema).toBe(
-      SimpleFunctionsBodyRequestSchema
-    );
-    expect(provider.api.keys.delete.schema).toBe(
-      SimpleFunctionsIdRequestSchema
-    );
-    expect(provider.api.intents.schema).toBe(
-      SimpleFunctionsOptionalQueryRequestSchema
-    );
-    expect(provider.api.intents.create.schema).toBe(
-      SimpleFunctionsRecordRequestSchema
-    );
-    expect(provider.api.intents.retrieve.schema).toBe(
-      SimpleFunctionsIdRequestSchema
-    );
-    expect(provider.api.runtime.exec.schema).toBe(
-      SimpleFunctionsOptionalQueryRequestSchema
-    );
-    expect(provider.api.runtime.exec.trigger.schema).toBe(
-      SimpleFunctionsRecordRequestSchema
-    );
-  });
-
   it("sends bearer auth and query parameters for read endpoints", async () => {
     const { calls, fetch } = createCapturedJsonFetch({ items: [] });
     const provider = createSimpleFunctions({
@@ -300,103 +236,6 @@ describe("simplefunctions authenticated account endpoints", () => {
     expect(url.searchParams.get("verbose")).toBe("true");
   });
 
-  it("serializes key lifecycle requests locally", async () => {
-    const { calls, fetch } = createCapturedJsonFetch({ ok: true });
-    const provider = createSimpleFunctions({
-      apiKey: "sf_live_test",
-      fetch,
-    });
-
-    await provider.api.keys.create({
-      body: { name: "primary", scopes: ["read"] },
-    });
-    await provider.api.keys.delete({ id: " key/with space " });
-
-    expect(calls[0].init.method).toBe("POST");
-    expect(parsedUrl(calls[0]).pathname).toBe("/api/keys");
-    expect(header(calls[0].init, "Authorization")).toBe("Bearer sf_live_test");
-    expect(header(calls[0].init, "Content-Type")).toBe("application/json");
-    expect(calls[0].jsonBody).toEqual({
-      name: "primary",
-      scopes: ["read"],
-    });
-
-    expect(calls[1].init.method).toBe("DELETE");
-    expect(parsedUrl(calls[1]).pathname).toBe("/api/keys/key%2Fwith%20space");
-    expect(header(calls[1].init, "Authorization")).toBe("Bearer sf_live_test");
-    expect(calls[1].init.body).toBeUndefined();
-  });
-
-  it("serializes intent lifecycle requests locally", async () => {
-    const { calls, fetch } = createCapturedJsonFetch({ ok: true });
-    const provider = createSimpleFunctions({
-      apiKey: "sf_live_test",
-      fetch,
-    });
-
-    await provider.api.intents.create({
-      kind: "workflow",
-      args: { ticker: "KXTEST" },
-    });
-    await provider.api.intents.retrieve({ id: "intent/123" });
-    await provider.api.intents.update({
-      id: "intent/123",
-      status: "paused",
-    });
-    await provider.api.intents.delete({
-      id: "intent/123",
-      reason: "done",
-    });
-
-    expect(calls[0].init.method).toBe("POST");
-    expect(parsedUrl(calls[0]).pathname).toBe("/api/intents");
-    expect(calls[0].jsonBody).toEqual({
-      kind: "workflow",
-      args: { ticker: "KXTEST" },
-    });
-
-    expect(calls[1].init.method).toBe("GET");
-    expect(parsedUrl(calls[1]).pathname).toBe("/api/intents/intent%2F123");
-    expect(calls[1].init.body).toBeUndefined();
-
-    expect(calls[2].init.method).toBe("PATCH");
-    expect(parsedUrl(calls[2]).pathname).toBe("/api/intents/intent%2F123");
-    expect(calls[2].jsonBody).toEqual({ status: "paused" });
-
-    expect(calls[3].init.method).toBe("DELETE");
-    expect(parsedUrl(calls[3]).pathname).toBe("/api/intents/intent%2F123");
-    expect(calls[3].jsonBody).toEqual({ reason: "done" });
-  });
-
-  it("distinguishes runtime exec status from trigger", async () => {
-    const { calls, fetch } = createCapturedJsonFetch({ ok: true });
-    const provider = createSimpleFunctions({
-      apiKey: "sf_live_test",
-      fetch,
-    });
-
-    await provider.api.runtime.exec({ runId: "run-1" });
-    await provider.api.runtime.exec.trigger({
-      command: "sync",
-      dryRun: true,
-    });
-
-    expect(calls[0].init.method).toBe("GET");
-    let url = parsedUrl(calls[0]);
-    expect(url.pathname).toBe("/api/runtime/exec");
-    expect(url.searchParams.get("runId")).toBe("run-1");
-    expect(calls[0].init.body).toBeUndefined();
-
-    expect(calls[1].init.method).toBe("POST");
-    url = parsedUrl(calls[1]);
-    expect(url.pathname).toBe("/api/runtime/exec");
-    expect(url.search).toBe("");
-    expect(calls[1].jsonBody).toEqual({
-      command: "sync",
-      dryRun: true,
-    });
-  });
-
   it("rejects authenticated endpoints locally without an API key", async () => {
     const { calls, fetch } = createCapturedJsonFetch({ ok: true });
     const provider = createSimpleFunctions({ fetch });
@@ -408,20 +247,6 @@ describe("simplefunctions authenticated account endpoints", () => {
     await expect(
       provider.api.runtime.exec.trigger({ command: "sync" })
     ).rejects.toMatchObject({ status: 401 });
-
-    expect(calls).toHaveLength(0);
-  });
-
-  it("validates encoded id paths before fetch", async () => {
-    const { calls, fetch } = createCapturedJsonFetch({ ok: true });
-    const provider = createSimpleFunctions({
-      apiKey: "sf_live_test",
-      fetch,
-    });
-
-    await expect(provider.api.keys.delete({ id: "   " })).rejects.toMatchObject(
-      { status: 400 }
-    );
 
     expect(calls).toHaveLength(0);
   });

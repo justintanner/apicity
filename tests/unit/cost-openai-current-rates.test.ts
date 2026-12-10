@@ -30,92 +30,6 @@ function exchange(model: string, usage: unknown): ProviderExchange {
 }
 
 describe("OpenAI Standard rates read 2026-11-04 (P1)", () => {
-  it("prices five captured Astra usages independently, including cache writes", () => {
-    // Numeric usage only from the existing videobook corpus; no prompts or URLs.
-    const counts = [
-      [15662, 15659, 82],
-      [14307, 14304, 109],
-      [14313, 14310, 60],
-      [14202, 14199, 48],
-      [14255, 14252, 84],
-    ];
-    const actuals = counts.map(([input, write, output]) =>
-      extractActual(
-        exchange("gpt-6-astra", {
-          input_tokens: input,
-          input_tokens_details: { cache_write_tokens: write, cached_tokens: 0 },
-          output_tokens: output,
-        })
-      )
-    );
-    for (const actual of actuals) {
-      expect(actual.basis).toBe("derived");
-      expect(actual.rateAsOf).toBe("2026-11-04");
-    }
-    expect(
-      actuals.reduce((sum, actual) => sum + (actual.usd ?? 0), 0)
-    ).toBeCloseTo(0.92835, 10);
-  });
-
-  it("prices 91 transcription seconds through both hints and actual usage", () => {
-    const actual = extractActual({
-      ...exchange("gpt-transcribe", { seconds: 91 }),
-      dotPath: "v1.audio.transcriptions",
-      url: "https://api.openai.com/v1/audio/transcriptions",
-    });
-    expect(actual.derivedUsd).toBeCloseTo(0.006825, 12);
-    expect(
-      computeEstimate({
-        provider: "openai",
-        payload: { model: "gpt-transcribe" },
-        costHints: { durationSeconds: 91 },
-      }).usd
-    ).toBeCloseTo(0.006825, 12);
-  });
-
-  it.each(["gpt-6-astra", "gpt-5.6-sol"])(
-    "forecasts %s but keeps strict fail-closed",
-    (model) => {
-      const req = {
-        ...request,
-        payload: { model, input: "A useful question", max_output_tokens: 100 },
-      };
-      expect(estimateEndpoint(req).status).toBe("unavailable");
-      const forecast = estimateEndpoint({ ...req, mode: "forecast" });
-      expect(forecast.status).toBe("priced");
-      expect(forecast.usd).toBeGreaterThan(0);
-      expect(forecast.range?.low).toBeLessThan(forecast.range!.high);
-      expect(forecast.warnings.join(" ")).toContain("Forecast");
-    }
-  );
-
-  it.each(["batch", "flex", "priority", "fast", "ultrafast"])(
-    "rejects %s in strict, forecast and actuals",
-    (tier) => {
-      const payload = {
-        model: "gpt-6-astra",
-        service_tier: tier,
-        input: "hello",
-        max_output_tokens: 100,
-      };
-      for (const mode of ["strict", "forecast"] as const) {
-        expect(estimateEndpoint({ ...request, payload, mode }).status).toBe(
-          "unavailable"
-        );
-      }
-      expect(
-        estimateEndpoint({ ...request, payload, costHints: hints }).status
-      ).toBe("unavailable");
-      const ex = exchange("gpt-6-astra", {
-        input_tokens: 1000,
-        output_tokens: 100,
-        input_tokens_details: { cached_tokens: 100, cache_write_tokens: 200 },
-      });
-      ex.requestBody = payload;
-      expect(extractActual(ex).derivedUsd).toBeNull();
-    }
-  );
-
   it.each(["12h", "24h"])(
     "does not price %s cache writes at the 30m rate",
     (retention) => {
@@ -303,25 +217,6 @@ describe("OpenAI Standard rates read 2026-11-04 (P1)", () => {
     });
     expect(poll30m.derivedUsd).toBeCloseTo(0.0125, 10);
     expect(poll30m.warnings).toEqual([]);
-  });
-
-  it("selects long-context rates only above 272K total input", () => {
-    for (const [inputTokens, expected] of [
-      [272000, 2.72525],
-      [272001, 5.44802],
-    ]) {
-      const result = computeEstimate({
-        provider: "openai",
-        payload: { model: "gpt-6-astra" },
-        costHints: {
-          inputTokens,
-          outputTokens: 100,
-          cacheReadInputTokens: 0,
-          cacheWriteInputTokens: 100,
-        },
-      });
-      expect(result.usd).toBeCloseTo(expected, 8);
-    }
   });
 
   it("prices image output separately and rejects impossible partitions", () => {

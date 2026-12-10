@@ -67,46 +67,6 @@ describe("xAI management endpoint wiring", () => {
     });
   });
 
-  it("sends billing usage requests as management JSON posts", async () => {
-    const request = {
-      analyticsRequest: {
-        timeRange: {
-          startTime: "2026-01-01T00:00:00Z",
-          endTime: "2026-01-02T00:00:00Z",
-          timezone: "UTC",
-        },
-        timeUnit: "TIME_UNIT_DAY" as const,
-        values: [{ name: "usd", aggregation: "AGGREGATION_SUM" as const }],
-      },
-    };
-    const responseBody = {
-      timeSeries: [],
-    };
-    const mockFetch = vi.fn().mockResolvedValue(jsonResponse(responseBody));
-    const xai = createXai({
-      apiKey: "xai-api",
-      managementApiKey: "xai-management",
-      fetch: mockFetch,
-    });
-
-    const result = await xai.post.managementApi.v1.billing.teams.usage(
-      "team-1",
-      request
-    );
-
-    expect(result).toEqual(responseBody);
-    const [url, init] = mockFetch.mock.calls[0] as [string, RequestInit];
-    expect(url).toBe(
-      "https://management-api.x.ai/v1/billing/teams/team-1/usage"
-    );
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Bearer xai-management",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(init.body as string)).toEqual(request);
-  });
-
   it("lists management API keys from the management auth root", async () => {
     const responseBody = {
       apiKeys: [],

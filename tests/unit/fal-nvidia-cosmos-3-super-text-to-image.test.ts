@@ -1,17 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalNvidiaCosmos3SuperTextToImageParsedRequest,
-  type FalNvidiaCosmos3SuperTextToImageRequest,
-  type FalNvidiaCosmos3SuperTextToImageRequestInput,
-  type FalNvidiaCosmos3SuperTextToImageResponse,
-  type FalRunNvidiaCosmos3SuperNamespace,
-} from "@apicity/fal";
-import {
-  FalNvidiaCosmos3SuperTextToImageRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
+import { describe, expect, it } from "vitest";
+import { type FalNvidiaCosmos3SuperTextToImageRequest } from "@apicity/fal";
+import { FalNvidiaCosmos3SuperTextToImageRequestSchema as schema } from "@apicity/fal/zod";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
 import {
   fal as falPricing,
@@ -34,72 +23,7 @@ function accepts(body: Record<string, unknown>): boolean {
   return schema.safeParse({ ...recorded, ...body }).success;
 }
 
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 describe("Cosmos 3 Super text-to-image contract", () => {
-  it("exposes the schema on both run aliases and the queue registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.nvidia.cosmos3Super.textToImage;
-    expect(leaf).toBe(provider.post.run.nvidia.cosmos3Super.textToImage);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(
-      provider.run.nvidia.cosmos3Super
-    ).toEqualTypeOf<FalRunNvidiaCosmos3SuperNamespace>();
-    expectTypeOf<FalNvidiaCosmos3SuperTextToImageRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalNvidiaCosmos3SuperTextToImageRequestInput>().toEqualTypeOf<FalNvidiaCosmos3SuperTextToImageRequest>();
-    expectTypeOf<FalNvidiaCosmos3SuperTextToImageParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalNvidiaCosmos3SuperTextToImageResponse>().toEqualTypeOf<{
-      images: Array<{
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-        width?: number | null;
-        height?: number | null;
-      }>;
-      seed: number;
-      has_nsfw_concepts: Array<boolean>;
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi
-      .fn()
-      .mockResolvedValue(
-        jsonResponse({ images: [{ url: "https://example.com/out.bin" }] })
-      );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const result = await provider.run.nvidia.cosmos3Super.textToImage(recorded);
-    expect(result.images[0].url).toBe("https://example.com/out.bin");
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe(
-      "https://fal.run/nvidia/cosmos-3-super/text-to-image"
-    );
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("describes the documented fields in order", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "prompt",

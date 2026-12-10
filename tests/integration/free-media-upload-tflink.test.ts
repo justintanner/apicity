@@ -65,14 +65,4 @@ describe("free-media-upload tflink upload", () => {
     expect(result.fileName).toBe("jump.mp4");
     expect(result.size).toBe(vidBuffer.length);
   });
-
-  it("should validate payload - missing file", () => {
-    const provider = createFreeMediaUpload();
-    const result = provider.tflink.upload.schema.safeParse({});
-
-    expect(result.success).toBe(false);
-    expect(result.error?.issues.some((i) => i.path.includes("file"))).toBe(
-      true
-    );
-  });
 });

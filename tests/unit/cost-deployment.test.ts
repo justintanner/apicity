@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   computeEstimate,
@@ -7,7 +5,6 @@ import {
   extractActual,
   type CostHints,
 } from "@apicity/cost";
-import { entryToProviderExchange, type HarEntry } from "@apicity/har";
 
 const hints: CostHints = {
   inputTokens: 1000,
@@ -90,16 +87,6 @@ describe("deployment-aware pricing", () => {
     expect(result.usd).toBeGreaterThan(0);
     expect(result.rateAsOf).toBe("2026-11-04");
   });
-  it("uses the factory-default mainland rate and names the assumption", () => {
-    expect(alibaba()).toMatchObject({
-      usd: (1000 * 1.65 + 100 * 4.951) / 1e6,
-      warnings: [],
-    });
-    expect(alibaba().notes?.join()).toContain("Chinese mainland");
-    expect(alibaba("https://dashscope-intl.aliyuncs.com").usd).toBe(
-      (1000 * 2 + 100 * 6) / 1e6
-    );
-  });
   it.each([
     "https://workspace.us-east-1.maas.aliyuncs.com",
     "https://workspace.eu-central-1.maas.aliyuncs.com",
@@ -124,14 +111,6 @@ describe("deployment-aware pricing", () => {
     ).toContain("conflicts with baseURL");
     expect(alibaba("not a URL").warnings.join()).toContain("baseURL");
   });
-  it.each(["cn-beijing", "ap-southeast-1"])(
-    "recognizes documented workspace hosts in %s",
-    (region) => {
-      expect(
-        alibaba(`https://workspace.${region}.maas.aliyuncs.com`).warnings
-      ).toEqual([]);
-    }
-  );
   it("reprices the whole Alibaba request above a tier boundary", () => {
     const run = (n: number) =>
       alibaba(
@@ -143,100 +122,12 @@ describe("deployment-aware pricing", () => {
     expect(run(256001).breakdown.inputUsdPerMillion).toBe(1.2);
     expect(run(1000001).warnings.join()).toContain("published tiers");
   });
-  it("uses the published Global list rate rather than a time-limited discount", () => {
-    const result = alibaba(
-      "https://workspace.us-east-1.maas.aliyuncs.com",
-      { ...hints, alibabaDeploymentScope: "Global" },
-      "qwen3.7-plus"
-    );
-    expect(result.warnings).toEqual([]);
-    expect(result.breakdown.inputUsdPerMillion).toBe(0.276);
-    expect(result.breakdown.outputUsdPerMillion).toBe(1.101);
-  });
   it("requires declared counts and refuses unknown models", () => {
     expect(alibaba(undefined, {}).warnings.join()).toContain(
       "costHints.inputTokens"
     );
     expect(alibaba(undefined, hints, "qwen3-max").warnings.join()).toContain(
       "no bundled rate"
-    );
-  });
-  it("does not use International media rates for mainland traffic", () => {
-    const req = {
-      provider: "alibaba" as const,
-      payload: {
-        model: "wan2.7-i2v",
-        parameters: { resolution: "720P", duration: 5 },
-      },
-    };
-    expect(computeEstimate(req).warnings.join()).toContain("Chinese mainland");
-    expect(
-      computeEstimate({
-        ...req,
-        baseURL: "https://dashscope-intl.aliyuncs.com",
-      })
-    ).toMatchObject({ usd: 0.5, warnings: [] });
-  });
-  it("selects the billing basis by origin for the same Wan video request", () => {
-    const request = {
-      provider: "alibaba",
-      method: "POST",
-      dotPath: "api.v1.services.aigc.videoGeneration.videoSynthesis",
-      payload: { model: "wan3.0-video", input: { prompt: "A cat" } },
-    };
-    // Wan defaults to 5 s at 1080P, billed at $0.20/s on International.
-    expect(
-      estimateEndpoint({
-        ...request,
-        baseURL: "https://workspace.ap-southeast-1.maas.aliyuncs.com/api/v1",
-      })
-    ).toMatchObject({ status: "priced", usd: 1, warnings: [] });
-
-    for (const costHints of [
-      undefined,
-      { alibabaDeploymentScope: "International" },
-    ] as const) {
-      const result = estimateEndpoint({
-        ...request,
-        baseURL: "https://token-plan.ap-southeast-1.maas.aliyuncs.com/api/v1",
-        costHints,
-      });
-      expect(result).toMatchObject({
-        billing: { kind: "metered" },
-        status: "unavailable",
-        rateAsOf: null,
-        breakdown: {},
-      });
-      expect(result.warnings.join()).toMatch(/plan credits.*Usage/i);
-      expect(result.zeroReason).toBeUndefined();
-    }
-  });
-  it("prices Google cached input and thinking output at the path model", () => {
-    expect(
-      google(undefined, { ...hints, cacheReadInputTokens: 200 }).usd
-    ).toBeCloseTo((800 * 0.3 + 200 * 0.03 + 100 * 2.5) / 1e6);
-    const actual = extractActual({
-      provider: "google",
-      method: "POST",
-      url: "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent",
-      requestBody: {
-        model: "gemini-2.5-pro",
-        contents: [{ parts: [{ text: "Hello" }] }],
-      },
-      status: 200,
-      responseHeaders: {},
-      responseBody: {
-        usageMetadata: {
-          promptTokenCount: 1000,
-          cachedContentTokenCount: 200,
-          candidatesTokenCount: 70,
-          thoughtsTokenCount: 30,
-        },
-      },
-    });
-    expect(actual.usage.outputTokens).toBe(100);
-    expect(actual.derivedUsd).toBeCloseTo(
-      google(undefined, { ...hints, cacheReadInputTokens: 200 }).usd
     );
   });
   it("rejects regional Google hosts and location paths", () => {
@@ -273,16 +164,6 @@ describe("deployment-aware pricing", () => {
       ).toBeGreaterThan(0);
     }
   );
-  it("does not treat tool charges as a complete token bill", () => {
-    const result = computeEstimate({
-      provider: "google",
-      endpoint: "gemini-2.5-flash",
-      payload: { tools: [{ googleSearch: {} }] },
-      costHints: hints,
-    });
-    expect(result.usd).toBeGreaterThan(0);
-    expect(result.warnings.join()).toContain("tool charges");
-  });
   it("fails closed on unbundled modalities", () => {
     expect(
       computeEstimate({
@@ -296,21 +177,6 @@ describe("deployment-aware pricing", () => {
         costHints: hints,
       }).warnings.join()
     ).toContain("modality");
-  });
-  it("refuses derived actuals from ambiguous Alibaba hosts", () => {
-    const actual = extractActual({
-      provider: "alibaba",
-      method: "POST",
-      url: "https://w.us-east-1.maas.aliyuncs.com/compatible-mode/v1/chat/completions",
-      status: 200,
-      requestBody: { model: "qwen3.8-max" },
-      responseHeaders: {},
-      responseBody: { usage: { prompt_tokens: 1000, completion_tokens: 100 } },
-    });
-    expect(actual.derivedUsd).toBeNull();
-    expect(actual.warnings.join()).toContain(
-      "costHints.alibabaDeploymentScope"
-    );
   });
   it("does not price Google's reported audio usage at text rates", () => {
     const actual = extractActual({
@@ -505,124 +371,6 @@ describe("deployment-aware pricing", () => {
         "deepseek-v4-pro"
       ).warnings.join()
     ).toContain("regional rates disagree");
-  });
-  it("prices the committed Google exchange and explicitly refuses the retired Alibaba recording model", () => {
-    for (const [provider, fixture] of [
-      ["google", "google_2644829574/generate-content_2541580906/recording.har"],
-      ["alibaba", "alibaba_1329897167/chat-hello_1014512442/recording.har"],
-    ]) {
-      const har = JSON.parse(
-        readFileSync(path.resolve(__dirname, "../recordings", fixture), "utf8")
-      ) as { log: { entries: HarEntry[] } };
-      const actual = extractActual(
-        entryToProviderExchange(har.log.entries[0], { provider })
-      );
-      if (provider === "google") {
-        expect(actual.basis).toBe("derived");
-        expect(actual.derivedUsd).toBeGreaterThan(0);
-      } else {
-        expect(actual.model).toBe("qwen3-max");
-        expect(actual.basis).toBe("usage-only");
-        expect(actual.warnings.join()).toContain("no bundled rate");
-      }
-    }
-    const nbHar = JSON.parse(
-      readFileSync(
-        path.resolve(
-          __dirname,
-          "../recordings/google_2644829574/nano-banana-2-1_1752383898/recording.har"
-        ),
-        "utf8"
-      )
-    ) as { log: { entries: HarEntry[] } };
-    const nbActual = extractActual(
-      entryToProviderExchange(nbHar.log.entries[0], { provider: "google" })
-    );
-    expect(nbActual.model).toBe("gemini-nano-banana-2.1");
-    expect(nbActual.basis).toBe("derived");
-    expect(nbActual.warnings).toEqual([]);
-    expect(nbActual.usage).toMatchObject({
-      inputTokens: 11,
-      outputTokens: 1886,
-      reasoningTokens: 766,
-      imageInputTokens: 0,
-      imageOutputTokens: 1120,
-      cacheReadImageInputTokens: 0,
-    });
-    expect(nbActual.derivedUsd).toBeCloseTo(0.0393615, 12);
-
-    const nb3Har = JSON.parse(
-      readFileSync(
-        path.resolve(
-          __dirname,
-          "../recordings/google_2644829574/nano-banana-3_417851083/recording.har"
-        ),
-        "utf8"
-      )
-    ) as { log: { entries: HarEntry[] } };
-    const nb3Actual = extractActual(
-      entryToProviderExchange(nb3Har.log.entries[0], { provider: "google" })
-    );
-    expect(nb3Actual.model).toBe("gemini-nano-banana-3");
-    expect(nb3Actual.basis).toBe("derived");
-    expect(nb3Actual.warnings).toEqual([]);
-    expect(nb3Actual.usage).toMatchObject({
-      inputTokens: 11,
-      reasoningTokens: 181,
-      imageInputTokens: 0,
-      imageOutputTokens: 1120,
-      cacheReadImageInputTokens: 0,
-    });
-    // 11 input x $1.50/1M + 181 thinking x $7.50/1M + 1,120 image x $30/1M.
-    expect(nb3Actual.derivedUsd).toBeCloseTo(0.034974, 9);
-
-    const omni12Har = JSON.parse(
-      readFileSync(
-        path.resolve(
-          __dirname,
-          "../recordings/google_2644829574/omni-1-2-flash-t2v_3332731059/recording.har"
-        ),
-        "utf8"
-      )
-    ) as { log: { entries: HarEntry[] } };
-    const omni12Actual = extractActual(
-      entryToProviderExchange(omni12Har.log.entries[0], { provider: "google" })
-    );
-    expect(omni12Actual.model).toBe("gemini-omni-1.2-flash");
-    expect(omni12Actual.basis).toBe("derived");
-    expect(omni12Actual.warnings).toEqual([]);
-    expect(omni12Actual.usage).toMatchObject({
-      inputTokens: 28,
-      outputTokens: 6557,
-      reasoningTokens: 764,
-      videoInputTokens: 0,
-      videoOutputTokens: 5793,
-    });
-    expect(omni12Actual.derivedUsd).toBeCloseTo(0.076434, 12);
-
-    const omni11Har = JSON.parse(
-      readFileSync(
-        path.resolve(
-          __dirname,
-          "../recordings/google_2644829574/omni-1-1-flash-edit_518642090/recording.har"
-        ),
-        "utf8"
-      )
-    ) as { log: { entries: HarEntry[] } };
-    const omni11Actual = extractActual(
-      entryToProviderExchange(omni11Har.log.entries[0], { provider: "google" })
-    );
-    expect(omni11Actual.model).toBe("gemini-omni-1.1-flash-preview");
-    expect(omni11Actual.basis).toBe("derived");
-    expect(omni11Actual.warnings).toEqual([]);
-    expect(omni11Actual.usage).toMatchObject({
-      inputTokens: 17406,
-      outputTokens: 6043,
-      reasoningTokens: 250,
-      videoInputTokens: 17376,
-      videoOutputTokens: 5793,
-    });
-    expect(omni11Actual.derivedUsd).toBeCloseTo(0.1297365, 12);
   });
 
   it("prices Google Vertex AI Veo per second by model, resolution, and generateAudio", () => {

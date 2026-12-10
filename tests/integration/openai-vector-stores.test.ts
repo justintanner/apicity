@@ -1,10 +1,7 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createOpenAi } from "@apicity/openai";
-import {
-  OpenAiVectorStoreCreateRequestSchema,
-  OpenAiVectorStoreSearchRequestSchema,
-} from "@apicity/openai/zod";
+import { OpenAiVectorStoreSearchRequestSchema } from "@apicity/openai/zod";
 
 describe("openai vector stores integration", () => {
   let ctx: PollyContext;
@@ -128,31 +125,6 @@ describe("openai vector stores integration", () => {
   });
 
   describe("payload validation", () => {
-    it("should expose schema on create method", () => {
-      const provider = createOpenAi({ apiKey: "sk-test-key" });
-
-      // Bind the identity, not just presence: `apicity describe`
-      // derives this endpoint's request JSON Schema from `.schema`, so
-      // attaching a sibling's schema here would ship a wrong contract silently.
-      expect(provider.post.v1.vectorStores.schema).toBe(
-        OpenAiVectorStoreCreateRequestSchema
-      );
-      expect(typeof provider.post.v1.vectorStores.schema.safeParse).toBe(
-        "function"
-      );
-    });
-
-    it("should expose schema on search method", () => {
-      const provider = createOpenAi({ apiKey: "sk-test-key" });
-
-      expect(provider.post.v1.vectorStores.search.schema).toBe(
-        OpenAiVectorStoreSearchRequestSchema
-      );
-      expect(typeof provider.post.v1.vectorStores.search.schema.safeParse).toBe(
-        "function"
-      );
-    });
-
     it("should validate search payloads", () => {
       const validPayloads = [
         { query: "return policy" },
@@ -188,34 +160,6 @@ describe("openai vector stores integration", () => {
       expect(OpenAiVectorStoreSearchRequestSchema.safeParse({}).success).toBe(
         false
       );
-    });
-
-    it("should validate a static chunking payload", () => {
-      const provider = createOpenAi({ apiKey: "sk-test-key" });
-
-      const result = provider.post.v1.vectorStores.schema.safeParse({
-        chunking_strategy: {
-          type: "static",
-          static: {
-            chunk_overlap_tokens: 0,
-            max_chunk_size_tokens: 100,
-          },
-        },
-        file_ids: ["file-abc123"],
-        name: "Support FAQ",
-      });
-
-      expect(result.success).toBe(true);
-    });
-
-    it("should reject an invalid expiration window", () => {
-      const provider = createOpenAi({ apiKey: "sk-test-key" });
-
-      const result = provider.post.v1.vectorStores.schema.safeParse({
-        expires_after: { anchor: "last_active_at", days: 366 },
-      });
-
-      expect(result.success).toBe(false);
     });
   });
 });

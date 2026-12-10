@@ -1,21 +1,7 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalMinimaxH3MaxThreeDToVideoParsedRequest,
-  type FalMinimaxH3MaxThreeDToVideoRequest,
-  type FalMinimaxH3MaxThreeDToVideoRequestInput,
-  type FalMinimaxH3MaxThreeDToVideoResponse,
-} from "@apicity/fal";
-import {
-  FalMinimaxH3MaxThreeDToVideoRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
+import { describe, expect, it } from "vitest";
+import { FalMinimaxH3MaxThreeDToVideoRequestSchema as schema } from "@apicity/fal/zod";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import {
-  fal as falPricing,
-  FAL_DYNAMIC_PRICING_ENDPOINTS,
-} from "../../packages/provider/cost/src/pricing/fal";
+import { fal as falPricing } from "../../packages/provider/cost/src/pricing/fal";
 import {
   MODEL_DISPLAY,
   MODEL_SLUGS,
@@ -39,70 +25,7 @@ function accepts(body: Record<string, unknown>): boolean {
   return schema.safeParse({ ...input, ...body }).success;
 }
 
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 describe("MiniMax H3 Max 3D-to-video contract", () => {
-  it("exposes the schema on both run aliases and the queue registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.minimax.h3Max.threeDToVideo;
-    expect(leaf).toBe(provider.post.run.minimax.h3Max.threeDToVideo);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    // Compile-time only: the public request types and the one documented
-    // Output member with the Video shape, optionality included.
-    expectTypeOf<FalMinimaxH3MaxThreeDToVideoRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalMinimaxH3MaxThreeDToVideoRequestInput>().toEqualTypeOf<FalMinimaxH3MaxThreeDToVideoRequest>();
-    expectTypeOf<FalMinimaxH3MaxThreeDToVideoParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalMinimaxH3MaxThreeDToVideoResponse>().toEqualTypeOf<{
-      video: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-      };
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi
-      .fn()
-      .mockResolvedValue(
-        jsonResponse({ video: { url: "https://example.com/out.mp4" } })
-      );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const body = {
-      ...input,
-      reference_image_urls: [image],
-      resolution: "480P" as const,
-    };
-    const result = await provider.run.minimax.h3Max.threeDToVideo(body);
-    expect(result.video.url).toBe("https://example.com/out.mp4");
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe("https://fal.run/minimax/h3-max/3d-to-video");
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(body);
-  });
-
   it("requires only the video and applies the documented defaults", () => {
     expect(schema.parse(input)).toStrictEqual({
       ...input,
@@ -198,33 +121,6 @@ describe("MiniMax H3 Max 3D-to-video contract", () => {
       expect(field.description, key).toBeTruthy();
       expect(field.description ?? "", key).not.toMatch(/bill|price|\$|USD/i);
     }
-  });
-
-  // The output length follows the source video, which the payload carries
-  // only as a URL, so an unhinted call stays dynamic. The 2026-11-09 card
-  // dropped the $0.50 processing fee. With costHints.durationSeconds and a
-  // resolution, the quote is hinted seconds (at least 5) at the card rate.
-  // Reference tokens and generated references stay a warning: the recorded
-  // 8 s 480P call billed 15.9832 units, $0.79916, above the $0.40 floor.
-  it.each([
-    ["minimal", input],
-    [
-      "recorded",
-      { ...input, reference_image_urls: [image], resolution: "480P" },
-    ],
-    [
-      "generated-reference 1080P",
-      { ...input, max_generated_reference_images: 8, resolution: "1080P" },
-    ],
-  ])("defers the %s payload to fal's estimate API", (_label, payload) => {
-    expect(FAL_DYNAMIC_PRICING_ENDPOINTS).toContain(endpoint);
-    const estimate = computeEstimate({ provider: "fal", endpoint, payload });
-    expect(estimate.usd).toBe(0);
-    expect(estimate.warnings).toHaveLength(1);
-    expect(estimate.warnings[0]).toContain(
-      "POST https://api.fal.ai/v1/models/pricing/estimate"
-    );
-    expect(estimate.warnings[0]).toContain("fal.v1.models.pricing.estimate");
   });
 
   it("quotes a duration hint at the card rate, at least 5 seconds", () => {

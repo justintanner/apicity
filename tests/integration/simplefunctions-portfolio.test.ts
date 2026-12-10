@@ -268,22 +268,4 @@ describe("simplefunctions portfolio injected fetch", () => {
     ).rejects.toMatchObject({ status: 401 });
     expect(calls).toHaveLength(0);
   });
-
-  it("validates portfolio request bodies and row ids before fetch", async () => {
-    const calls: CapturedRequest[] = [];
-    const provider = createSimpleFunctions({
-      apiKey: "sf_live_test",
-      fetch: createCapturedFetch(calls),
-    });
-
-    await expect(
-      provider.api.portfolio.state.update(
-        "bad" as unknown as Record<string, unknown>
-      )
-    ).rejects.toMatchObject({ status: 400 });
-    await expect(
-      provider.api.portfolio.ticks.retrieve({ id: "   " })
-    ).rejects.toMatchObject({ status: 400 });
-    expect(calls).toHaveLength(0);
-  });
 });

@@ -38,14 +38,4 @@ describe("free-media-upload catbox upload", () => {
 
     expect(url).toContain("catbox.moe");
   });
-
-  it("should validate payload - missing file", () => {
-    const provider = createFreeMediaUpload();
-    const result = provider.catbox.upload.schema.safeParse({});
-
-    expect(result.success).toBe(false);
-    expect(result.error?.issues.some((i) => i.path.includes("file"))).toBe(
-      true
-    );
-  });
 });

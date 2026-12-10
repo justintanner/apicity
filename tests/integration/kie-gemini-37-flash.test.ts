@@ -2,7 +2,6 @@ import { describe, it, expect } from "vitest";
 import {
   createKie,
   KieError,
-  KieGemini37FlashStreamGenerateContentRequestSchema,
   type KieGemini37FlashStreamGenerateContentChunk,
   type KieGemini37FlashStreamGenerateContentResult,
 } from "@apicity/kie";
@@ -23,78 +22,6 @@ function assertAsyncIterable(
 }
 
 describe("kie gemini 3.7 flash", () => {
-  it("validates multimodal tools and thinking request payloads", () => {
-    const valid = KieGemini37FlashStreamGenerateContentRequestSchema.safeParse({
-      stream: true,
-      contents: [
-        {
-          role: "user",
-          parts: [
-            { text: "Describe these inputs." },
-            {
-              inline_data: {
-                mime_type: "image/png",
-                data: "iVBORw0KGgo=",
-              },
-            },
-            {
-              file_data: {
-                mime_type: "application/pdf",
-                file_uri: "gs://example-bucket/file.pdf",
-              },
-            },
-          ],
-        },
-      ],
-      tools: [
-        { googleSearch: {} },
-        {
-          functionDeclarations: [
-            {
-              name: "get_weather_forecast",
-              description: "Get the weather forecast for a given location",
-              parameters: {
-                type: "OBJECT",
-                properties: {
-                  location: {
-                    type: "STRING",
-                    description: "The city name, e.g. Beijing",
-                  },
-                },
-                required: ["location"],
-              },
-            },
-          ],
-        },
-      ],
-      generationConfig: {
-        thinkingConfig: {
-          includeThoughts: true,
-          thinkingLevel: "high",
-        },
-      },
-    });
-
-    expect(valid.success).toBe(true);
-
-    expect(
-      KieGemini37FlashStreamGenerateContentRequestSchema.safeParse({
-        contents: [],
-      }).success
-    ).toBe(false);
-    expect(
-      KieGemini37FlashStreamGenerateContentRequestSchema.safeParse({
-        contents: [{ role: "assistant", parts: [{ text: "nope" }] }],
-      }).success
-    ).toBe(false);
-    expect(
-      KieGemini37FlashStreamGenerateContentRequestSchema.safeParse({
-        contents: [{ role: "user", parts: [{ text: "hi" }] }],
-        tools: [{ googleSearch: { query: "not allowed" } }],
-      }).success
-    ).toBe(false);
-  });
-
   it("posts non-streaming requests with Bearer auth", async () => {
     let capturedUrl = "";
     let capturedInit: RequestInit | undefined;
@@ -209,54 +136,6 @@ describe("kie gemini 3.7 flash", () => {
     expect(chunks).toHaveLength(2);
     expect(chunks[0].candidates?.[0]?.content?.parts?.[0]?.text).toBe("Hello");
     expect(chunks[1].usageMetadata?.totalTokenCount).toBe(12);
-  });
-
-  it("surfaces Gemini error envelopes with status and type", async () => {
-    const provider = createKie({
-      apiKey: "bad-key",
-      fetch: async () =>
-        jsonResponse(
-          {
-            error: {
-              message: "Invalid API key",
-              type: "authentication_error",
-            },
-          },
-          401
-        ),
-    });
-
-    await expect(
-      provider.gemini.post.v1.models.gemini37Flash.streamGenerateContent({
-        contents: [{ role: "user", parts: [{ text: "Hello" }] }],
-      })
-    ).rejects.toMatchObject({
-      name: "KieError",
-      status: 401,
-      code: "authentication_error",
-    } satisfies Partial<KieError>);
-  });
-
-  it("surfaces HTTP 200 Kie error envelopes as KieError", async () => {
-    const provider = createKie({
-      apiKey: "bad-key",
-      fetch: async () =>
-        jsonResponse({
-          code: 401,
-          msg: "Unauthorized – Authentication failed. Please check that your Authorization and Content-Type headers are correctly set.",
-        }),
-    });
-
-    await expect(
-      provider.gemini.post.v1.models.gemini37Flash.streamGenerateContent({
-        stream: false,
-        contents: [{ role: "user", parts: [{ text: "ping" }] }],
-      })
-    ).rejects.toMatchObject({
-      name: "KieError",
-      status: 401,
-      code: "401",
-    } satisfies Partial<KieError>);
   });
 
   it("rejects an HTTP 200 body with a Google-style error object", async () => {

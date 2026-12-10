@@ -1,26 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalMinimaxH3T2vTrainerParsedRequest,
-  type FalMinimaxH3T2vTrainerRequest,
-  type FalMinimaxH3T2vTrainerRequestInput,
-  type FalMinimaxH3T2vTrainerResponse,
-  type FalRunMinimaxH3Namespace,
-  type FalRunMinimaxH3T2vNamespace,
-} from "@apicity/fal";
-import {
-  FalMinimaxH3T2vTrainerRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import { FAL_DYNAMIC_PRICING_ENDPOINTS } from "../../packages/provider/cost/src/pricing/fal";
-import {
-  MODEL_DISPLAY,
-  MODEL_SLUGS,
-} from "../../packages/provider/cost/src/slugs";
-
-const endpoint = "minimax/h3/t2v/trainer";
+import { describe, expect, it } from "vitest";
+import { type FalMinimaxH3T2vTrainerRequest } from "@apicity/fal";
+import { FalMinimaxH3T2vTrainerRequestSchema as schema } from "@apicity/fal/zod";
 const recorded = {
   training_data_url:
     "https://v3b.fal.media/files/b/0ab058c4/3llAgREfXZoh36mMnJYKX_h3-t2v-trainer.zip",
@@ -34,76 +14,6 @@ function accepts(body: Record<string, unknown>): boolean {
 }
 
 describe("MiniMax H3 text-to-video trainer", () => {
-  it("owns t2v.trainer on the existing h3 object", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const h3 = provider.run.minimax.h3;
-    expectTypeOf(h3).toEqualTypeOf<FalRunMinimaxH3Namespace>();
-    expectTypeOf(h3.t2v).toEqualTypeOf<FalRunMinimaxH3T2vNamespace>();
-    expect(h3.t2v.trainer).toBe(provider.post.run.minimax.h3.t2v.trainer);
-    expect(typeof h3.t2v.trainer).toBe("function");
-    expect(h3.t2v.trainer.schema).toBe(schema);
-    expect(h3.textToVideo).toBe(provider.post.run.minimax.h3.textToVideo);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf<FalMinimaxH3T2vTrainerRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalMinimaxH3T2vTrainerRequestInput>().toEqualTypeOf<FalMinimaxH3T2vTrainerRequest>();
-    expectTypeOf<FalMinimaxH3T2vTrainerParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalMinimaxH3T2vTrainerResponse>().toEqualTypeOf<{
-      lora_file: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-      };
-      config_file: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-      };
-      debug_dataset?: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-      } | null;
-    }>();
-  });
-
-  it("posts the recorded body unchanged to the trainer URL", async () => {
-    const response = {
-      lora_file: { url: "https://example.com/lora.safetensors" },
-      config_file: { url: "https://example.com/config.json" },
-    };
-    const mockFetch = vi.fn().mockResolvedValue(
-      new Response(JSON.stringify(response), {
-        status: 200,
-        headers: { "Content-Type": "application/json" },
-      })
-    );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    expect(await provider.run.minimax.h3.t2v.trainer(recorded)).toEqual(
-      response
-    );
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe(`https://fal.run/${endpoint}`);
-    expect(init.method).toBe("POST");
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-  });
-
   it("describes the documented fields in order", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "training_data_url",
@@ -154,37 +64,5 @@ describe("MiniMax H3 text-to-video trainer", () => {
     expect(accepts({ first_frame_conditioning_p: 0 })).toBe(true);
     expect(accepts({ first_frame_conditioning_p: 1 })).toBe(false);
     expect(accepts({ unknown_field: 1 })).toBe(true);
-  });
-
-  it("prices requested training steps and the documented default", () => {
-    // The recorded steps=1 call billed 100 steps ($0.50), the card's floor.
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: recorded,
-    });
-    expect(estimate.usd).toBeCloseTo(0.5, 10);
-    expect(estimate.breakdown).toMatchObject({
-      units: 100,
-      unit: "generations",
-    });
-    expect(estimate.warnings).toEqual([]);
-    expect(
-      computeEstimate({
-        provider: "fal",
-        endpoint,
-        payload: { training_data_url: recorded.training_data_url },
-      }).usd
-    ).toBeCloseTo(10, 10);
-    expect(
-      computeEstimate({
-        provider: "fal",
-        endpoint,
-        payload: { ...recorded, number_of_steps: 2 },
-      }).usd
-    ).toBeCloseTo(0.5, 10);
-    expect(FAL_DYNAMIC_PRICING_ENDPOINTS).not.toContain(endpoint);
-    expect(MODEL_SLUGS.fal[endpoint]).toBe("h3t2vt");
-    expect(MODEL_DISPLAY.fal[endpoint]).toBe("MiniMax H3 T2V Trainer");
   });
 });

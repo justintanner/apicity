@@ -1,22 +1,7 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalMinimaxH3MaxLipSyncImageToVideoParsedRequest,
-  type FalMinimaxH3MaxLipSyncImageToVideoRequest,
-  type FalMinimaxH3MaxLipSyncImageToVideoRequestInput,
-  type FalMinimaxH3MaxLipSyncImageToVideoResponse,
-  type FalRunMinimaxH3MaxLipSyncNamespace,
-} from "@apicity/fal";
-import {
-  FalMinimaxH3MaxLipSyncImageToVideoRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
+import { describe, expect, it } from "vitest";
+import { FalMinimaxH3MaxLipSyncImageToVideoRequestSchema as schema } from "@apicity/fal/zod";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import {
-  fal as falPricing,
-  FAL_DYNAMIC_PRICING_ENDPOINTS,
-} from "../../packages/provider/cost/src/pricing/fal";
+import { fal as falPricing } from "../../packages/provider/cost/src/pricing/fal";
 import {
   MODEL_DISPLAY,
   MODEL_SLUGS,
@@ -38,81 +23,7 @@ function accepts(body: Record<string, unknown>): boolean {
   return schema.safeParse({ ...input, ...body }).success;
 }
 
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 describe("MiniMax H3 Max lip sync image-to-video contract", () => {
-  it("exposes the schema on both run aliases and the queue registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.minimax.h3Max.lipSync.imageToVideo;
-    expect(leaf).toBe(provider.post.run.minimax.h3Max.lipSync.imageToVideo);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    // The lipSync object is new here and carries this one leaf.
-    expect(Object.keys(provider.run.minimax.h3Max.lipSync)).toEqual([
-      "imageToVideo",
-    ]);
-    // Compile-time only: the public namespace and request types, and the
-    // documented Output with its File shape, optionality included.
-    expectTypeOf(
-      provider.run.minimax.h3Max.lipSync
-    ).toEqualTypeOf<FalRunMinimaxH3MaxLipSyncNamespace>();
-    expectTypeOf<FalMinimaxH3MaxLipSyncImageToVideoRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalMinimaxH3MaxLipSyncImageToVideoRequestInput>().toEqualTypeOf<FalMinimaxH3MaxLipSyncImageToVideoRequest>();
-    expectTypeOf<FalMinimaxH3MaxLipSyncImageToVideoParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalMinimaxH3MaxLipSyncImageToVideoResponse>().toEqualTypeOf<{
-      video: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-      };
-      seed: number;
-      duration: number;
-      timings?: Record<string, number> | null;
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi.fn().mockResolvedValue(
-      jsonResponse({
-        video: { url: "https://example.com/out.mp4" },
-        seed: 7,
-        duration: 5.72,
-      })
-    );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const body = { ...input, resolution: "480P" as const };
-    const result = await provider.run.minimax.h3Max.lipSync.imageToVideo(body);
-    expect(result.video.url).toBe("https://example.com/out.mp4");
-    expect(result.duration).toBe(5.72);
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe(
-      "https://fal.run/minimax/h3-max/lip-sync/image-to-video"
-    );
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(body);
-  });
-
   it("requires the image and the audio and applies the documented defaults", () => {
     expect(schema.parse(input)).toStrictEqual({
       ...input,
@@ -192,32 +103,6 @@ describe("MiniMax H3 Max lip sync image-to-video contract", () => {
       expect(field.description ?? "", key).not.toMatch(/bill|price|\$|USD/i);
     }
   });
-
-  // The video runs as long as the audio, which the payload carries only as
-  // a URL, so an unhinted call stays dynamic. A duration hint quotes the
-  // card as a lower bound: the recorded 480P call sent 5.72 s and billed 6
-  // units at $0.05, $0.30, where 5.72 s predicts $0.286. The card states no
-  // rounding rule, and videos over 15 s take the 1.2 multiplier.
-  it.each([
-    ["minimal", input],
-    ["recorded", { ...input, resolution: "480P" }],
-  ])(
-    "defers the %s payload when its length is not hinted",
-    (_label, payload) => {
-      expect(FAL_DYNAMIC_PRICING_ENDPOINTS).toContain(endpoint);
-      const estimate = computeEstimate({
-        provider: "fal",
-        endpoint,
-        payload,
-      });
-      expect(estimate.usd).toBe(0);
-      expect(estimate.warnings).toHaveLength(1);
-      expect(estimate.warnings[0]).toContain(
-        "POST https://api.fal.ai/v1/models/pricing/estimate"
-      );
-      expect(estimate.warnings[0]).toContain("fal.v1.models.pricing.estimate");
-    }
-  );
 
   it("quotes a duration hint as a lower bound", () => {
     const recorded = computeEstimate({

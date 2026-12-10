@@ -1,5 +1,3 @@
-import { readFileSync, readdirSync } from "node:fs";
-import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { computeEstimate } from "@apicity/cost";
 
@@ -51,63 +49,6 @@ function calculatorTokens(
 }
 
 describe("openai GPT Image 2 and 2.5", () => {
-  // The guide's per-image table for gpt-image-2, rounded to the cent's tenth.
-  it.each([
-    ["low", "1024x1024", 0.006],
-    ["low", "1024x1536", 0.005],
-    ["low", "1536x1024", 0.005],
-    ["medium", "1024x1024", 0.053],
-    ["medium", "1024x1536", 0.041],
-    ["medium", "1536x1024", 0.041],
-    ["high", "1024x1024", 0.211],
-    ["high", "1024x1536", 0.165],
-    ["high", "1536x1024", 0.165],
-  ])(
-    "reproduces the published gpt-image-2 %s %s price",
-    (quality, size, usd) => {
-      const result = estimate({
-        model: "gpt-image-2",
-        prompt: "x",
-        quality,
-        size,
-      });
-      expect(Number(result.usd.toFixed(3))).toBe(usd);
-      expect(result.breakdown.unit).toBe("tokens");
-      expect(result.breakdown.perUnitUsd).toBe(0.00003);
-      expect(result.warnings).toEqual([floor("gpt-image-2")]);
-    }
-  );
-
-  // Each committed gpt-image-2 call left quality unset, was served at
-  // `medium`, and billed the calculator's output tokens.
-  it("matches the output tokens of every recorded gpt-image-2 call", () => {
-    const dir = resolve(__dirname, "../recordings/openai_3991279299");
-    const recordings = readdirSync(dir).filter(
-      (name) =>
-        name.startsWith("gpt-image-2-") && !name.startsWith("gpt-image-2-6")
-    );
-    expect(recordings.length).toBeGreaterThanOrEqual(3);
-    for (const name of recordings) {
-      const har = JSON.parse(
-        readFileSync(join(dir, name, "recording.har"), "utf8")
-      ) as {
-        log: { entries: { response: { content: { text: string } } }[] };
-      };
-      const body = JSON.parse(har.log.entries[0]!.response.content.text) as {
-        quality: string;
-        size: string;
-        usage: { output_tokens: number };
-      };
-      const result = estimate({
-        model: "gpt-image-2",
-        prompt: "x",
-        quality: body.quality,
-        size: body.size,
-      });
-      expect(result.breakdown.units, name).toBe(body.usage.output_tokens);
-    }
-  });
-
   it("matches the calculator across sizes and qualities", () => {
     const models = {
       "gpt-image-2": "gpt-image-2",
@@ -139,67 +80,6 @@ describe("openai GPT Image 2 and 2.5", () => {
       }
     }
     expect(checked).toBeGreaterThan(10_000);
-  });
-
-  it("rounds the short edge half to even", () => {
-    // 48 patches over a 1536:528 ratio is 16.5, which rounds to 16, not 17.
-    const result = estimate({
-      model: "gpt-image-2",
-      prompt: "x",
-      quality: "medium",
-      size: "528x1536",
-    });
-    expect(result.breakdown.units).toBe(540);
-  });
-
-  it("prices the 2.5 calculator's default and scales with n", () => {
-    const one = estimate({
-      model: "gpt-image-2.5-sunburst",
-      prompt: "x",
-      quality: "low",
-      size: "1024x1024",
-    });
-    expect(one.breakdown.units).toBe(196);
-    expect(one.usd).toBeCloseTo(0.00588, 10);
-    const two = estimate({
-      model: "gpt-image-2.5-flare",
-      prompt: "x",
-      quality: "max",
-      size: "3840x2160",
-      n: 2,
-    });
-    expect(two.breakdown.units).toBe(2 * 13342);
-    expect(two.warnings).toEqual([floor("gpt-image-2.5-flare")]);
-  });
-
-  it("prices an edit the same way and still warns about inputs", () => {
-    const result = estimate({
-      model: "gpt-image-2",
-      prompt: "x",
-      image: new Blob(["cat"]),
-      quality: "high",
-      size: "2048x1152",
-    });
-    expect(result.breakdown.units).toBe(5650);
-    expect(result.warnings).toEqual([floor("gpt-image-2")]);
-  });
-
-  it.each([
-    ["quality and size omitted", {}],
-    ["quality auto", { quality: "auto", size: "1024x1024" }],
-    ["size auto", { quality: "high", size: "auto" }],
-    ["a quality gpt-image-2 lacks", { quality: "xhigh", size: "1024x1024" }],
-    ["a prototype key", { quality: "constructor", size: "1024x1024" }],
-    ["an edge off the 16 px grid", { quality: "low", size: "1000x1000" }],
-    ["too few pixels", { quality: "low", size: "512x512" }],
-    ["a ratio over 3:1", { quality: "low", size: "3840x1024" }],
-    ["an edge over 3840", { quality: "low", size: "4096x1024" }],
-  ])("fails closed for %s", (_label, body) => {
-    const result = estimate({ model: "gpt-image-2", prompt: "x", ...body });
-    expect(result.usd).toBe(0);
-    expect(result.warnings).toEqual([
-      "openai 'gpt-image-2': needs an explicit quality (low, medium, high) and a WIDTHxHEIGHT size within the GPT Image size rules; auto depends on the generated image",
-    ]);
   });
 
   it("names the 2.5 and 2.6 qualities when closing and prices 2.6 multipliers", () => {

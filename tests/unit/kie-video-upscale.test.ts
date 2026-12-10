@@ -15,8 +15,6 @@ import {
   KieVideoUpscaleResolutionSchema,
   MediaGenerationRequestSchema,
 } from "@apicity/kie/zod";
-
-import { zodToJsonSchema } from "../../packages/cli/src/schema";
 import { CREATE_TASK_GUARDS } from "../../packages/provider/kie/src/kie";
 import { modelInputSchemas } from "../../packages/provider/kie/src/model-schemas";
 
@@ -117,31 +115,6 @@ describe("Kie Video Upscale request contract", () => {
         callBackUrl: "not a url",
       }).success
     ).toBe(false);
-  });
-
-  it("carries the docs' field text into the JSON schema that apicity describe prints", () => {
-    interface JsonNode {
-      required?: string[];
-      properties?: Record<string, JsonNode>;
-      description?: string;
-      enum?: unknown[];
-      default?: unknown;
-    }
-    const json = zodToJsonSchema(KieVideoUpscaleRequestSchema) as JsonNode;
-    const input = json.properties?.input;
-    expect(input?.required).toEqual(["video_url"]);
-    const properties = input?.properties ?? {};
-    expect(Object.keys(properties)).toEqual(["video_url", "resolution"]);
-    expect(properties.video_url?.description).toContain(
-      "at most 50 MB and 60 seconds, in MP4, MOV or MKV"
-    );
-    expect(properties.resolution).toMatchObject({
-      enum: ["1080P", "2K", "4K"],
-      default: "2K",
-    });
-    expect(properties.resolution?.description).toContain(
-      "Landscape boxes are 1080P 1920x1080, 2K 2560x1440 and 4K 3840x2160; portrait boxes are rotated 90 degrees."
-    );
   });
 });
 

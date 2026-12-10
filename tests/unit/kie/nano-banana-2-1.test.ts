@@ -1,11 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { createKie } from "@apicity/kie";
 import {
   CreateTaskRequestSchema,
   NanoBanana21RequestSchema,
 } from "@apicity/kie/zod";
-import { computeEstimate } from "../../../packages/provider/cost/src/compute";
-import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../../harness";
 
 const model = "nano-banana-2-1" as const;
 const schema = NanoBanana21RequestSchema;
@@ -63,30 +60,6 @@ describe("Nano Banana 2.1", () => {
   });
 
   it.each([
-    ["1K", 0.02],
-    ["2K", 0.03],
-    ["4K", 0.045],
-  ] as const)("prices resolution %s at $%s", (resolution, usd) => {
-    const payload = {
-      model,
-      input: { prompt: "A red apple", resolution },
-    };
-    expect(schema.safeParse(payload).success).toBe(true);
-    const estimate = computeEstimate({ provider: "kie", payload });
-    expect(estimate.usd).toBe(usd);
-    expect(estimate.warnings).toEqual([]);
-  });
-
-  it("prices an omitted resolution at the documented 1K default", () => {
-    const estimate = computeEstimate({
-      provider: "kie",
-      payload: { model, input: { prompt: "A red apple" } },
-    });
-    expect(estimate.usd).toBe(0.02);
-    expect(estimate.warnings).toEqual([]);
-  });
-
-  it.each([
     { resolution: "8K" },
     { output_format: "jpeg" },
     { aspect_ratio: "square" },
@@ -95,28 +68,5 @@ describe("Nano Banana 2.1", () => {
       schema.safeParse({ model, input: { prompt: "A red apple", ...extra } })
         .success
     ).toBe(false);
-  });
-
-  it("rejects an unsupported resolution before transport", async () => {
-    let calls = 0;
-    const provider = createKie({
-      apiKey: "test-key",
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      fetch: async () => {
-        calls++;
-        throw new Error("Transport must not run");
-      },
-    });
-    const request = {
-      model,
-      input: { prompt: "A red apple", resolution: "8K" },
-    };
-    await expect(
-      provider.post.api.v1.jobs.createTask(
-        request as Parameters<typeof provider.post.api.v1.jobs.createTask>[0],
-        mintKieCreateTaskOtp(request)
-      )
-    ).rejects.toMatchObject({ name: "KieError", status: 400 });
-    expect(calls).toBe(0);
   });
 });

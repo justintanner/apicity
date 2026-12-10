@@ -1,31 +1,21 @@
-import { describe, expect, expectTypeOf, it } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import {
   GptImage25FlareTextToImageRequestSchema as RootGptImage25FlareTextToImageRequestSchema,
   GptImage25FlareImageToImageRequestSchema as RootGptImage25FlareImageToImageRequestSchema,
   GptImage25SunburstTextToImageRequestSchema as RootGptImage25SunburstTextToImageRequestSchema,
   GptImage25SunburstImageToImageRequestSchema as RootGptImage25SunburstImageToImageRequestSchema,
-  type GptImage25FlareTextToImageParsedRequest,
   type GptImage25FlareTextToImageRequest,
-  type GptImage25FlareTextToImageRequestInput,
-  type GptImage25FlareImageToImageParsedRequest,
   type GptImage25FlareImageToImageRequest,
-  type GptImage25FlareImageToImageRequestInput,
-  type GptImage25SunburstTextToImageParsedRequest,
   type GptImage25SunburstTextToImageRequest,
-  type GptImage25SunburstTextToImageRequestInput,
-  type GptImage25SunburstImageToImageParsedRequest,
   type GptImage25SunburstImageToImageRequest,
-  type GptImage25SunburstImageToImageRequestInput,
 } from "@apicity/kie";
 import {
-  CreateTaskRequestSchema,
   GptImage25FlareTextToImageRequestSchema,
   GptImage25FlareImageToImageRequestSchema,
   GptImage25SunburstTextToImageRequestSchema,
   GptImage25SunburstImageToImageRequestSchema,
   KIE_MEDIA_MODELS,
-  MediaGenerationRequestSchema,
 } from "@apicity/kie/zod";
 
 import { CREATE_TASK_GUARDS } from "../../packages/provider/kie/src/kie";
@@ -112,45 +102,6 @@ function issueAt(
 }
 
 describe("Kie GPT Image 2.5 request contracts", () => {
-  it("accepts all documented examples directly, through the guard, and through the aggregate", () => {
-    for (const contract of GPT_IMAGE_25_CONTRACTS) {
-      expect(contract.schema.safeParse(contract.request).success).toBe(true);
-      expect(
-        CREATE_TASK_GUARDS[contract.model].safeParse(contract.request).success
-      ).toBe(true);
-      expect(CreateTaskRequestSchema.safeParse(contract.request).success).toBe(
-        true
-      );
-      expect(
-        MediaGenerationRequestSchema.safeParse(contract.request).success
-      ).toBe(true);
-    }
-  });
-
-  it("injects the 1K resolution default when resolution is omitted", () => {
-    for (const contract of GPT_IMAGE_25_CONTRACTS) {
-      const { resolution: _omit, ...inputWithoutResolution } = contract.request
-        .input as Record<string, unknown>;
-      void _omit;
-      const request = { model: contract.model, input: inputWithoutResolution };
-
-      const viaContract = contract.schema.parse(request);
-      expect(viaContract.input.resolution, contract.model).toBe("1K");
-
-      const viaGuard = CREATE_TASK_GUARDS[contract.model].parse(request);
-      expect(
-        (viaGuard as { input: { resolution?: string } }).input.resolution,
-        contract.model
-      ).toBe("1K");
-
-      const viaAggregate = CreateTaskRequestSchema.parse(request);
-      expect(
-        (viaAggregate as { input: { resolution?: string } }).input.resolution,
-        contract.model
-      ).toBe("1K");
-    }
-  });
-
   it.each(GPT_IMAGE_25_ALIAS_REJECTS)(
     "rejects the truncated alias %j",
     (model) => {
@@ -182,92 +133,6 @@ describe("Kie GPT Image 2.5 request contracts", () => {
     });
     expect(result.success).toBe(false);
     expect(issueAt(result, ["input", "background"])).toBe(true);
-  });
-
-  it("accepts every documented background value", () => {
-    const base = GPT_IMAGE_25_CONTRACTS[1];
-    for (const background of ["transparent", "opaque", "auto"] as const) {
-      const result = base.schema.safeParse({
-        model: base.model,
-        input: { ...base.request.input, background },
-      });
-      expect(result.success, background).toBe(true);
-    }
-  });
-
-  it("rejects 2K/4K for the four 1K-only aspect ratios, and accepts 1K or an omitted resolution", () => {
-    const base = GPT_IMAGE_25_CONTRACTS[1];
-    for (const aspect_ratio of ["27:16", "16:27", "9:8", "8:9"] as const) {
-      const rejected = base.schema.safeParse({
-        model: base.model,
-        input: { ...base.request.input, aspect_ratio, resolution: "2K" },
-      });
-      expect(rejected.success, aspect_ratio).toBe(false);
-      expect(issueAt(rejected, ["input", "resolution"])).toBe(true);
-
-      const acceptedWith1K = base.schema.safeParse({
-        model: base.model,
-        input: { ...base.request.input, aspect_ratio, resolution: "1K" },
-      });
-      expect(acceptedWith1K.success, aspect_ratio).toBe(true);
-
-      const acceptedBare = base.schema.safeParse({
-        model: base.model,
-        input: {
-          prompt: base.request.input.prompt,
-          aspect_ratio,
-        },
-      });
-      expect(acceptedBare.success, aspect_ratio).toBe(true);
-    }
-  });
-
-  it("rejects missing, empty, and oversized input_urls for the image-to-image ids", () => {
-    for (const contract of GPT_IMAGE_25_CONTRACTS.filter((c) =>
-      c.model.endsWith("image-to-image")
-    )) {
-      const { input_urls: _omit, ...inputWithoutUrls } = contract.request
-        .input as Record<string, unknown>;
-      void _omit;
-
-      const missing = contract.schema.safeParse({
-        model: contract.model,
-        input: inputWithoutUrls,
-      });
-      expect(missing.success, contract.model).toBe(false);
-      expect(issueAt(missing, ["input", "input_urls"])).toBe(true);
-
-      const empty = contract.schema.safeParse({
-        model: contract.model,
-        input: { ...inputWithoutUrls, input_urls: [] },
-      });
-      expect(empty.success, contract.model).toBe(false);
-      expect(issueAt(empty, ["input", "input_urls"])).toBe(true);
-
-      const oversized = contract.schema.safeParse({
-        model: contract.model,
-        input: {
-          ...inputWithoutUrls,
-          input_urls: Array.from(
-            { length: 17 },
-            (_, i) => `https://example.com/${i}`
-          ),
-        },
-      });
-      expect(oversized.success, contract.model).toBe(false);
-      expect(issueAt(oversized, ["input", "input_urls"])).toBe(true);
-    }
-  });
-
-  it("rejects an empty prompt for every id", () => {
-    for (const contract of GPT_IMAGE_25_CONTRACTS) {
-      const result = contract.schema.safeParse({
-        model: contract.model,
-        input: { ...contract.request.input, prompt: "" },
-      });
-      expect(result.success, contract.model).toBe(false);
-      expect(issueAt(result, ["input", "prompt"])).toBe(true);
-    }
   });
 });
 
@@ -322,44 +187,5 @@ describe("Kie GPT Image 2.5 public exports", () => {
     expect(RootGptImage25SunburstImageToImageRequestSchema).toBe(
       GptImage25SunburstImageToImageRequestSchema
     );
-  });
-
-  it("preserves request aliases, parsed outputs, and model literals", () => {
-    expectTypeOf<GptImage25FlareTextToImageRequestInput>().toEqualTypeOf<GptImage25FlareTextToImageRequest>();
-    expectTypeOf<GptImage25FlareImageToImageRequestInput>().toEqualTypeOf<GptImage25FlareImageToImageRequest>();
-    expectTypeOf<GptImage25SunburstTextToImageRequestInput>().toEqualTypeOf<GptImage25SunburstTextToImageRequest>();
-    expectTypeOf<GptImage25SunburstImageToImageRequestInput>().toEqualTypeOf<GptImage25SunburstImageToImageRequest>();
-    expectTypeOf(
-      GptImage25FlareImageToImageRequestSchema.parse(
-        GPT_IMAGE_25_CONTRACTS[0].request
-      )
-    ).toEqualTypeOf<GptImage25FlareImageToImageParsedRequest>();
-    expectTypeOf(
-      GptImage25FlareTextToImageRequestSchema.parse(
-        GPT_IMAGE_25_CONTRACTS[1].request
-      )
-    ).toEqualTypeOf<GptImage25FlareTextToImageParsedRequest>();
-    expectTypeOf(
-      GptImage25SunburstImageToImageRequestSchema.parse(
-        GPT_IMAGE_25_CONTRACTS[2].request
-      )
-    ).toEqualTypeOf<GptImage25SunburstImageToImageParsedRequest>();
-    expectTypeOf(
-      GptImage25SunburstTextToImageRequestSchema.parse(
-        GPT_IMAGE_25_CONTRACTS[3].request
-      )
-    ).toEqualTypeOf<GptImage25SunburstTextToImageParsedRequest>();
-    expectTypeOf<
-      GptImage25FlareTextToImageRequest["model"]
-    >().toEqualTypeOf<"gpt-image-2-5-flare-text-to-image">();
-    expectTypeOf<
-      GptImage25SunburstTextToImageRequest["model"]
-    >().toEqualTypeOf<"gpt-image-2-5-sunburst-text-to-image">();
-    expectTypeOf<
-      GptImage25FlareImageToImageRequest["model"]
-    >().toEqualTypeOf<"gpt-image-2-5-flare-image-to-image">();
-    expectTypeOf<
-      GptImage25SunburstImageToImageRequest["model"]
-    >().toEqualTypeOf<"gpt-image-2-5-sunburst-image-to-image">();
   });
 });

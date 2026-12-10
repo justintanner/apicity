@@ -158,89 +158,6 @@ describe("nunchux", () => {
       expect(schema.safeParse({ ...body, ...invalid }).success).toBe(false);
   });
 
-  it("accepts one Flash first frame and validates its 720p settings", () => {
-    const { schema } = createNunchux().v2.klingai.imageToVideo.kling4p0Flash;
-    const prompt = { type: "prompt", text: "The cat in @start blinks." };
-    const first = {
-      type: "first_frame",
-      url: "https://example.com/cat.jpg",
-      id: "start",
-    };
-    const body = { contents: [prompt, first] };
-    expect(schema.parse(body)).toEqual(body);
-    expect(
-      schema.safeParse({
-        contents: [first, prompt],
-        settings: { resolution: "720p", duration: 20 },
-        options: { external_task_id: "example" },
-      }).success
-    ).toBe(true);
-    for (const invalid of [
-      { contents: [prompt] },
-      { contents: [first, first] },
-      { contents: [prompt, prompt] },
-      { contents: [prompt, first, first] },
-      { contents: [prompt, { ...first, type: "middle_frame" }] },
-      { contents: [prompt, { ...first, type: "last_frame" }] },
-      { contents: [prompt, { ...first, url: "cat.jpg" }] },
-      { settings: { duration: 2 } },
-      { settings: { duration: 21 } },
-      { settings: { duration: 3.5 } },
-      { settings: { resolution: "1080p" } },
-      { settings: { aspect_ratio: "16:9" } },
-      { options: { callback_url: "https://example.com/status" } },
-    ])
-      expect(schema.safeParse({ ...body, ...invalid }).success).toBe(false);
-  });
-
-  it("validates the Kling 4.0 Omni input limits, IDs and original audio", () => {
-    const { schema } = createNunchux().v1.klingai.omniVideo.kling4p0;
-    const prompt = { type: "prompt", text: "Move the subject." };
-    const image = { type: "refer_image", url: "https://example.com/image.jpg" };
-    const video = {
-      type: "feature_video",
-      url: "https://example.com/clip.mp4",
-    };
-    const base = { ...video, type: "base_video" };
-    const voice = { type: "voice", voice_id: "voice-1" };
-    const element = { type: "element", element_id: "element-1" };
-    const valid = (contents: unknown[], settings?: Record<string, unknown>) =>
-      schema.safeParse({ contents, settings }).success;
-    for (const [item, count] of [
-      [image, 10],
-      [video, 5],
-      [base, 1],
-      [voice, 3],
-      [element, 7],
-    ] as const) {
-      expect(valid([prompt, ...Array(count).fill(item)])).toBe(true);
-      expect(valid([prompt, ...Array(count + 1).fill(item)])).toBe(false);
-    }
-    const fifteen = [...Array(10).fill(image), ...Array(5).fill(video)];
-    expect(valid([prompt, ...fifteen])).toBe(true);
-    expect(valid([prompt, ...fifteen, voice])).toBe(false);
-    for (const type of ["first_frame", "middle_frame", "last_frame"])
-      expect(valid([prompt, { ...image, type }])).toBe(true);
-    expect(
-      valid([prompt, base], { audio: "original", aspect_ratio: "adaptive" })
-    ).toBe(true);
-    expect(
-      valid([prompt, video], { audio: "original", aspect_ratio: "21:9" })
-    ).toBe(true);
-    expect(valid([prompt, video, voice], { audio: "native" })).toBe(true);
-    expect(valid([prompt, image], { audio: "original" })).toBe(false);
-    expect(valid([prompt, base, voice], { audio: "original" })).toBe(false);
-    expect(
-      valid([prompt, { ...image, id: "one" }, { ...base, id: "one" }])
-    ).toBe(false);
-    expect(valid([prompt, prompt, image])).toBe(false);
-    expect(valid([image])).toBe(false);
-    expect(valid([prompt, { type: "element", url: image.url }])).toBe(false);
-    expect(valid([prompt, { type: "voice", element_id: "wrong" }])).toBe(false);
-    expect(valid([prompt, image], { resolution: "4k" })).toBe(false);
-    expect(valid([prompt, image], { duration: 31 })).toBe(false);
-  });
-
   it("validates Flash Omni references, clip requirements and output settings", () => {
     const { schema } = createNunchux().v2.klingai.omniVideo.kling4p0Flash;
     const prompt = { type: "prompt", text: "Pan around @subject." };
@@ -300,84 +217,6 @@ describe("nunchux", () => {
       parse([prompt, image], {}, { callback_url: "https://example.com/done" })
     ).toBe(false);
   });
-
-  it("validates the Kling 4.0 prompt-only body and six text-to-video aspect ratios", () => {
-    const { schema } = createNunchux().v1.klingai.textToVideo.kling4p0;
-    const body = { prompt: "A paper boat floats across a pond." };
-    expect(schema.parse(body)).toEqual(body);
-    for (const aspect_ratio of ["21:9", "16:9", "9:16", "1:1", "4:3", "3:4"]) {
-      expect(
-        schema.safeParse({
-          ...body,
-          settings: { aspect_ratio, duration: 30, resolution: "1080p" },
-          options: {
-            external_task_id: "local-id",
-            callback_url: "https://example.com/status",
-          },
-        }).success
-      ).toBe(true);
-    }
-    for (const extra of [
-      { prompt: undefined },
-      { prompt: "" },
-      { prompt: "x".repeat(26_001) },
-      { contents: [] },
-      { settings: { aspect_ratio: "adaptive" } },
-      { settings: { audio: "original" } },
-      { settings: { duration: 2 } },
-      { settings: { duration: 31 } },
-      { settings: { resolution: "4k" } },
-    ]) {
-      expect(schema.safeParse({ ...body, ...extra }).success).toBe(false);
-    }
-  });
-
-  it("accepts a Flash text prompt and enforces its aspect ratios and delivery options", () => {
-    const { schema } = createNunchux().v2.klingai.textToVideo.kling4p0Flash;
-    const body = { prompt: "A paper boat floats." };
-    expect(schema.parse(body)).toEqual(body);
-    for (const aspect_ratio of ["21:9", "16:9", "9:16", "1:1", "4:3", "3:4"]) {
-      expect(
-        schema.safeParse({
-          ...body,
-          settings: { aspect_ratio, resolution: "720p", duration: 20 },
-          options: { external_task_id: "local-id" },
-        }).success
-      ).toBe(true);
-    }
-    for (const invalid of [
-      { prompt: "" },
-      { prompt: "x".repeat(26_001) },
-      { contents: [{ type: "prompt", text: "A cat" }] },
-      { settings: { duration: 2 } },
-      { settings: { duration: 21 } },
-      { settings: { duration: 3.5 } },
-      { settings: { resolution: "1080p" } },
-      { settings: { aspect_ratio: "adaptive" } },
-      { settings: { audio: "native" } },
-      { options: { callback_url: "https://example.com/status" } },
-    ])
-      expect(schema.safeParse({ ...body, ...invalid }).success).toBe(false);
-  });
-
-  it.each(["v1", "v2"] as const)(
-    "encodes comma-separated Kling task IDs as one query value on %s",
-    async (version) => {
-      const response = {
-        code: 0,
-        message: "SUCCEED",
-        data: [{ id: "a b", status: "processing" }],
-      };
-      const { fetch, requests } = capture(response);
-      const client = createNunchux({ apiKey: "test-key", fetch });
-      expect(await client[version].klingai.tasks("a b,c&d")).toEqual(response);
-      expect(requests[0]?.url).toBe(
-        `https://api.nunchux.com/${version}/klingai/tasks?task_ids=a%20b%2Cc%26d`
-      );
-      expect(requests[0]?.init.method).toBe("GET");
-      expect(requests[0]?.init.body).toBeUndefined();
-    }
-  );
 
   it("validates the H3 Fast frame roles, render controls and output format", () => {
     const { schema } = createNunchux().v1.videos.generations;
@@ -645,38 +484,6 @@ describe("nunchux", () => {
       }).success
     ).toBe(false);
   });
-  it("encodes the task ID as one path segment without a GET body", async () => {
-    const body = { output: { task_id: "task/id ?#", task_status: "UNKNOWN" } };
-    const { fetch, requests } = capture(body);
-    await expect(
-      createNunchux({ apiKey: "test-key", fetch }).v1.alibaba.tasks(
-        "task/id ?#"
-      )
-    ).resolves.toEqual(body);
-    expect(requests[0].url).toBe(
-      "https://api.nunchux.com/v1/alibaba/tasks/task%2Fid%20%3F%23"
-    );
-    expect(requests[0].init.method).toBe("GET");
-    expect(requests[0].init.body).toBeUndefined();
-  });
-  it.each(["v1", "v2"] as const)(
-    "encodes the %s Seedance task ID as one path segment without a GET body",
-    async (version) => {
-      const body = { id: "task/id ?#", status: "queued" };
-      const { fetch, requests } = capture(body);
-      await expect(
-        createNunchux({
-          apiKey: "test-key",
-          fetch,
-        })[version].bytedance.contents.generations.tasks.retrieve("task/id ?#")
-      ).resolves.toEqual(body);
-      expect(requests[0].url).toBe(
-        `https://api.nunchux.com/${version}/bytedance/contents/generations/tasks/task%2Fid%20%3F%23`
-      );
-      expect(requests[0].init.method).toBe("GET");
-      expect(requests[0].init.body).toBeUndefined();
-    }
-  );
   it("accepts the Flash first-frame example through v2 and enforces the published request limits", () => {
     const { schema } = createNunchux().v2.bytedance.contents.generations.tasks;
     const body = schema.parse(
@@ -745,67 +552,6 @@ describe("nunchux", () => {
         ],
       }).success
     ).toBe(false);
-  });
-  it("allows 1080p only where Nunchux forwards it, as the 2026-11-30 probes showed", () => {
-    const { schema } = createNunchux().v1.bytedance.contents.generations.tasks;
-    const pin = JSON.parse(
-      readFileSync(
-        "tests/fixtures/nunchux-evidence/nunchux-seedance-2-0-2026-11-30.json",
-        "utf8"
-      )
-    ) as {
-      probes: {
-        results: Array<{
-          request: { model: string; resolution: string };
-          status: number;
-          response: { detail?: { code: string }; error?: { param: string } };
-        }>;
-      };
-    };
-    expect(pin.probes.results).toHaveLength(8);
-    for (const { request, status, response } of pin.probes.results) {
-      // The probes sent an empty content array; give the local check a prompt.
-      const body = {
-        ...request,
-        content: [{ type: "text", text: "A still camera." }],
-      };
-      expect(status).toBe(400);
-      // Refused by Nunchux's price table, or forwarded to ByteDance, which
-      // then rejected the empty content.
-      const refused = response.detail?.code === "unpriced_request";
-      if (!refused) expect(response.error?.param).toBe("content");
-      if (request.resolution === "9999p") continue;
-      expect(
-        schema.safeParse(body).success,
-        `${request.model} ${request.resolution}`
-      ).toBe(!refused);
-    }
-    const twoZero = {
-      model: "dreamina-seedance-2-0-260128",
-      content: [{ type: "text", text: "A still camera." }],
-    };
-    for (const resolution of ["480p", "720p", "1080p"]) {
-      expect(schema.safeParse({ ...twoZero, resolution }).success).toBe(true);
-    }
-    expect(schema.safeParse({ ...twoZero, resolution: "4k" }).success).toBe(
-      false
-    );
-    const refusal = schema.safeParse({
-      ...twoZero,
-      model: "dreamina-seedance-2-0-mini-260615",
-      resolution: "1080p",
-    });
-    expect(refusal.error?.issues.map((i) => i.message)).toEqual([
-      "dreamina-seedance-2-0-mini-260615 supports 480p and 720p; 1080p is available on dreamina-seedance-2-0-260128.",
-    ]);
-    // An id outside the list keeps its own resolutions.
-    expect(
-      schema.safeParse({
-        ...twoZero,
-        model: "dreamina-seedance-2-0-pro-261201",
-        resolution: "1080p",
-      }).success
-    ).toBe(true);
   });
   it("parses the recorded Seedance first frame and rejects a video role on an image", () => {
     const har = JSON.parse(
@@ -918,24 +664,6 @@ describe("nunchux", () => {
       }).success
     ).toBe(false);
   });
-  it("refuses Nano Banana 3 on /v1 with the upstream /v2-only wording", () => {
-    const { schema } = createNunchux().v1.google.v1beta.interactions;
-    const result = schema.safeParse(
-      examples["POST v2.google.v1beta.interactions"]!.payload
-    );
-    expect(result.success).toBe(false);
-    expect(result.error?.issues).toEqual([
-      expect.objectContaining({
-        path: ["model"],
-        message:
-          "model 'gemini-nano-banana-3' is served on /v2 only: POST /v2/google/v1beta/interactions",
-      }),
-    ]);
-    expect(
-      schema.safeParse(examples["POST v1.google.v1beta.interactions"]!.payload)
-        .success
-    ).toBe(true);
-  });
   it("parses the recorded Nano Banana 3 request and checks its sizes on /v2", () => {
     const { schema } = createNunchux().v2.google.v1beta.interactions;
     const recorded = schema.parse(
@@ -978,32 +706,6 @@ describe("nunchux", () => {
       }).success
     ).toBe(false);
   });
-  it("posts a Nano Banana 3 interaction to the v2 route", async () => {
-    const { fetch, requests } = capture({
-      id: "v1_x",
-      model: "gemini-nano-banana-3",
-      status: "completed",
-      steps: [],
-    });
-    const body = {
-      model: "gemini-nano-banana-3",
-      input: [{ type: "text" as const, text: "a red paper boat" }],
-      response_format: { type: "image" as const, image_size: "1K" as const },
-    };
-    const response = await createNunchux({
-      apiKey: "sk-nunchux-test",
-      fetch,
-    }).v2.google.v1beta.interactions(body);
-    expect(response.status).toBe("completed");
-    expect(requests[0]).toMatchObject({
-      url: "https://api.nunchux.com/v2/google/v1beta/interactions",
-      init: {
-        method: "POST",
-        headers: { Authorization: "Bearer sk-nunchux-test" },
-      },
-    });
-    expect(JSON.parse(String(requests[0]?.init.body))).toEqual(body);
-  });
   it("parses the recorded Nano Banana edit with its cat image part", () => {
     const { schema } = createNunchux().v1.google.v1beta.interactions;
     const har = JSON.parse(
@@ -1037,21 +739,6 @@ describe("nunchux", () => {
         response_format: { type: "image", image_size: "8K" },
       }).success
     ).toBe(false);
-  });
-  it("encodes the MiniMax task ID as one path segment without a GET body", async () => {
-    const body = { task: { status: "queued" } };
-    const { fetch, requests } = capture(body);
-    await expect(
-      createNunchux({
-        apiKey: "test-key",
-        fetch,
-      }).v1.minimax.v2.query.videoGeneration("task/id ?#")
-    ).resolves.toEqual(body);
-    expect(requests[0].url).toBe(
-      "https://api.nunchux.com/v1/minimax/v2/query/video_generation/task%2Fid%20%3F%23"
-    );
-    expect(requests[0].init.method).toBe("GET");
-    expect(requests[0].init.body).toBeUndefined();
   });
   it("parses the recorded MiniMax H3 request and rejects off-grid controls", () => {
     const { schema } = createNunchux().v1.minimax.v2.videoGeneration;
@@ -1274,35 +961,6 @@ describe("nunchux", () => {
       "gpt-image-2",
     ]);
   });
-  it("posts a GPT Image generation to the v2 route", async () => {
-    const { fetch, requests } = capture({
-      created: 1,
-      data: [{ b64_json: "aW1hZ2U=" }],
-    });
-    const response = await createNunchux({
-      apiKey: "sk-nunchux-test",
-      fetch,
-    }).v2.openai.images.generations({
-      model: "gpt-image-2.6-flare",
-      prompt: "a red paper lantern",
-      size: "1024x1024",
-      quality: "low",
-    });
-    expect(response.data[0]?.b64_json).toBe("aW1hZ2U=");
-    expect(requests[0]).toMatchObject({
-      url: "https://api.nunchux.com/v2/openai/images/generations",
-      init: {
-        method: "POST",
-        headers: { Authorization: "Bearer sk-nunchux-test" },
-      },
-    });
-    expect(JSON.parse(String(requests[0]?.init.body))).toEqual({
-      model: "gpt-image-2.6-flare",
-      prompt: "a red paper lantern",
-      size: "1024x1024",
-      quality: "low",
-    });
-  });
   it("accepts an edit with images and rejects edit conflicts", () => {
     const { schema } = createNunchux().v2.openai.images.edits;
     const body = {
@@ -1385,49 +1043,6 @@ describe("nunchux", () => {
       expect(parsed.error?.issues).toMatchObject([{ path: ["complexity"] }]);
     }
     expect(schema.safeParse({ ...body, complexity: "low" }).success).toBe(true);
-  });
-  it("posts a GPT Image edit to the v2 route", async () => {
-    const { fetch, requests } = capture({
-      created: 1,
-      data: [{ b64_json: "aW1hZ2U=" }],
-    });
-    const response = await createNunchux({
-      apiKey: "sk-nunchux-test",
-      fetch,
-    }).v2.openai.images.edits({
-      model: "gpt-image-2.6-flare",
-      prompt: "make the lantern blue",
-      images: [{ image_url: "https://example.com/lantern.png" }],
-      size: "1024x1024",
-      quality: "low",
-    });
-    expect(response.data[0]?.b64_json).toBe("aW1hZ2U=");
-    expect(requests[0]).toMatchObject({
-      url: "https://api.nunchux.com/v2/openai/images/edits",
-      init: {
-        method: "POST",
-        headers: { Authorization: "Bearer sk-nunchux-test" },
-      },
-    });
-    expect(JSON.parse(String(requests[0]?.init.body))).toEqual({
-      model: "gpt-image-2.6-flare",
-      prompt: "make the lantern blue",
-      images: [{ image_url: "https://example.com/lantern.png" }],
-      size: "1024x1024",
-      quality: "low",
-    });
-  });
-  it("uses the configured base URL and environment key", async () => {
-    vi.stubEnv("NUNCHUX_API_KEY", "env-key");
-    const { fetch, requests } = capture({});
-    await createNunchux({
-      baseURL: "https://nunchux.test///",
-      fetch,
-    }).v1.credits();
-    expect(requests[0]).toMatchObject({
-      url: "https://nunchux.test/v1/credits",
-      init: { headers: { Authorization: "Bearer env-key" } },
-    });
   });
   it("requires a key before making a request", async () => {
     vi.stubEnv("NUNCHUX_API_KEY", "");

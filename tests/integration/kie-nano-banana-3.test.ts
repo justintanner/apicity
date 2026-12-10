@@ -76,35 +76,4 @@ describe("kie nano-banana-3 integration", () => {
       expect(creditsConsumed).toBe(4);
     }
   );
-
-  it("should validate payload via schema", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-
-    const ok = provider.post.api.v1.jobs.createTask.schema.safeParse({
-      model: "nano-banana-3",
-      input: {
-        prompt: "A red apple on a white table",
-        image_input: ["https://example.com/apple.png"],
-        aspect_ratio: "16:9",
-        resolution: "8K",
-        background: "transparent",
-      },
-    });
-    expect(ok.success).toBe(true);
-
-    const tooMany = provider.post.api.v1.jobs.createTask.schema.safeParse({
-      model: "nano-banana-3",
-      input: {
-        prompt: "A red apple on a white table",
-        image_input: Array.from(
-          { length: 15 },
-          (_, index) => `https://example.com/reference-${index}.png`
-        ),
-      },
-    });
-    expect(tooMany.success).toBe(false);
-  });
 });

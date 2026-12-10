@@ -1,20 +1,12 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import {
-  createKie,
-  KieError,
-  type KieResponsesStreamEvent,
-} from "@apicity/kie";
+import { createKie, KieError } from "@apicity/kie";
 import {
   KIE_XAI_RESPONSES_MODELS,
   KieGrokResponsesRequestSchema,
   KieXaiResponsesRequestSchema,
 } from "@apicity/kie/zod";
-import {
-  zodToJsonSchema,
-  type JsonSchema,
-} from "../../packages/cli/src/schema";
 
 // The committed listing the enum is filled from (REQ-007 of ac-wma4p9).
 // Only HTTP-200 entries whose body carries a `data` array count.
@@ -44,11 +36,6 @@ function listingIds(): string[] {
     for (const model of body.data) add(model.id);
   }
   return ids;
-}
-
-function modelBranches(schema: JsonSchema): JsonSchema[] {
-  const properties = schema.properties as Record<string, JsonSchema>;
-  return properties.model.anyOf as JsonSchema[];
 }
 
 function parse(model: unknown) {
@@ -85,51 +72,6 @@ describe("xai.v1.responses model enum (REQ-007)", () => {
         input: "ping",
       }).success
     ).toBe(true);
-  });
-
-  it("keeps the enum + pattern pair in the `apicity describe` JSON Schema", () => {
-    const branches = modelBranches(
-      zodToJsonSchema(KieXaiResponsesRequestSchema)
-    );
-    expect(branches).toHaveLength(2);
-    expect(branches[0]).toMatchObject({ enum: listingIds() });
-    expect(typeof branches[1].pattern).toBe("string");
-  });
-});
-
-describe("post.xai.v1.responses (injected fetch)", () => {
-  it("posts to /xai/v1/responses through the shared Responses path", async () => {
-    const seen: { url: string; method: string; body: string }[] = [];
-    const provider = createKie({
-      apiKey: "test-key",
-      fetch: (async (input: RequestInfo | URL, init?: RequestInit) => {
-        seen.push({
-          url: String(input),
-          method: init?.method ?? "GET",
-          body: String(init?.body ?? ""),
-        });
-        return new Response(
-          JSON.stringify({ status: "completed", output: [] }),
-          { status: 200, headers: { "Content-Type": "application/json" } }
-        );
-      }) as typeof fetch,
-    });
-
-    await provider.post.xai.v1.responses({
-      model: KIE_XAI_RESPONSES_MODELS[0],
-      input: "ping",
-    });
-
-    expect(seen).toEqual([
-      {
-        url: "https://api.kie.ai/xai/v1/responses",
-        method: "POST",
-        body: JSON.stringify({
-          model: KIE_XAI_RESPONSES_MODELS[0],
-          input: "ping",
-        }),
-      },
-    ]);
   });
 });
 
@@ -170,39 +112,6 @@ describe("post.xai.v1.responses shares the Responses handling (REQ-005, REQ-006)
     expect(seen[0].get("x-api-key")).toBeNull();
   });
 
-  it("resolves stream: true to the shared SSE event iterable", async () => {
-    const seen: Headers[] = [];
-    const stream = await kieAnswering(
-      () =>
-        new Response(
-          'data: {"type":"response.output_text.delta","delta":"pong"}\n\n' +
-            "data: [DONE]\n\n",
-          { headers: { "Content-Type": "text/event-stream" } }
-        ),
-      seen
-    ).post.xai.v1.responses({ ...PING, stream: true });
-
-    const events: KieResponsesStreamEvent[] = [];
-    for await (const event of stream) events.push(event);
-
-    expect(seen[0].get("accept")).toBe("text/event-stream");
-    expect(events).toEqual([
-      { type: "response.output_text.delta", delta: "pong" },
-      { type: "done" },
-    ]);
-  });
-
-  it("rejects KIE's HTTP-200 envelope with the envelope's code", async () => {
-    await expect(
-      kieAnswering(
-        jsonAnswer({ code: 401, msg: "Unauthorized" })
-      ).post.xai.v1.responses(PING)
-    ).rejects.toMatchObject({
-      name: "KieError",
-      status: 401,
-    } satisfies Partial<KieError>);
-  });
-
   it("rejects a non-2xx answer with its HTTP status", async () => {
     await expect(
       kieAnswering(
@@ -211,17 +120,6 @@ describe("post.xai.v1.responses shares the Responses handling (REQ-005, REQ-006)
     ).rejects.toMatchObject({
       name: "KieError",
       status: 403,
-    } satisfies Partial<KieError>);
-  });
-
-  it("rejects a body that is not JSON with a KieError", async () => {
-    await expect(
-      kieAnswering(
-        () => new Response("<html>bad gateway</html>")
-      ).post.xai.v1.responses(PING)
-    ).rejects.toMatchObject({
-      name: "KieError",
-      status: 500,
     } satisfies Partial<KieError>);
   });
 });

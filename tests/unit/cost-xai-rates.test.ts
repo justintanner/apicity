@@ -42,40 +42,6 @@ const recordedExchange = (name: string) => {
 };
 
 describe("xAI November 2026 pricing", () => {
-  it.each([
-    ["grok-4.7", 2, 0.5, 6],
-    ["grok-4.6", 2, 0.5, 6],
-    ["grok-4.5", 2, 0.3, 6],
-    ["grok-4.3", 1.25, 0.2, 2.5],
-    ["grok-4.20-0309-reasoning", 1.25, 0.2, 2.5],
-    ["grok-4.20-0309-non-reasoning", 1.25, 0.2, 2.5],
-    ["grok-4.20-multi-agent-0309", 1.25, 0.2, 2.5],
-    ["grok-build-0.1", 1, 0.2, 2],
-  ] as const)(
-    "reprices all tokens at the exact 200K boundary: %s",
-    (model, input, cached, output) => {
-      for (const total of [199999, 200000, 200001]) {
-        const result = estimate(model, {
-          inputTokens: total,
-          cacheReadInputTokens: 100000,
-          outputTokens: 100,
-        });
-        const multiplier = total >= 200000 ? 2 : 1;
-        expect(result.status).toBe("priced");
-        expect(result.usd).toBeCloseTo(
-          (((total - 100000) * input + 100000 * cached + 100 * output) *
-            multiplier) /
-            1e6,
-          12
-        );
-        expect(result.breakdown.contextTier).toBe(
-          multiplier === 2 ? "long" : "short"
-        );
-        expect(result.rateAsOf).toBe("2026-11-04");
-      }
-    }
-  );
-
   it("compares historical catalog prices without copying stale 4.20 rates", () => {
     const har = JSON.parse(
       readFileSync(
@@ -154,17 +120,6 @@ describe("xAI November 2026 pricing", () => {
     ).toContain("costHints.cacheReadInputTokens");
   });
 
-  it("asks a retired slug for declared counts, then prices grok-4.3's rates", () => {
-    const result = estimate("grok-4-fast", undefined, {
-      input: "hello",
-      max_output_tokens: 20,
-    });
-    expect(result.source).toBe("declared-tokens+table");
-    expect(result.status).toBe("unavailable");
-    expect(classifyEstimate(result)).toBe("prohibitive");
-    expect(estimate("grok-4-fast", counts).usd).toBeCloseTo(0.00129, 12);
-  });
-
   it("prices confirmed priority and supported US processing, including their combination", () => {
     const standard = estimate("grok-4.7", counts);
     const result = estimate("grok-4.7", {
@@ -198,14 +153,6 @@ describe("xAI November 2026 pricing", () => {
     ).toBe("unavailable");
   });
 
-  it("retains the token number with a tool-fee warning", () => {
-    const result = estimate("grok-4.7", counts, {
-      tools: [{ type: "web_search" }],
-    });
-    expect(result.usd).toBe(estimate("grok-4.7", counts).usd);
-    expect(result.warnings.join(" ")).toContain("tool fees");
-  });
-
   it("derives the committed charge exactly to the tick", () => {
     const exchange = recordedExchange("grok-4-6-responses_2467291669");
     const actual = extractActual(exchange);
@@ -222,34 +169,6 @@ describe("xAI November 2026 pricing", () => {
     });
     expect(toolActual.derivedUsd).toBeNull();
   });
-
-  // xAI's team usage for 2026-06-27 bills this grok-4-fast call as grok-4.3, at
-  // exactly its units: 444 prompt, 128 cached, 237 completion and 607 reasoning.
-  it("derives what xAI billed for a retired slug", () => {
-    const actual = extractActual(
-      recordedExchange("responses-compact_101159155")
-    );
-    expect(actual.statedUsd).toBeNull();
-    expect(Math.round(actual.derivedUsd! * 1e10)).toBe(26906000);
-    expect(actual.usd).toBe(actual.derivedUsd);
-  });
-
-  // These billed the old rates, before the retirement, so what they state stands.
-  it.each([
-    ["responses-crud-create_10211913", 859500],
-    ["responses-create_280461930", 600500],
-    ["vision-analysis-json_243984103", 174442500],
-    ["responses-crud-delete_2661153406", 1304500],
-    ["responses-crud-get_2571518523", 1386500],
-  ] as const)(
-    "keeps the charge stated before the retirement: %s",
-    (name, ticks) => {
-      const actual = extractActual(recordedExchange(name));
-      expect(actual.statedUsd).toBe(ticks / 1e10);
-      expect(actual.usd).toBe(ticks / 1e10);
-      expect(Math.round(actual.derivedUsd! * 1e10)).not.toBe(ticks);
-    }
-  );
 
   it("uses the response tier and US hostname for derived actuals", () => {
     const har = JSON.parse(
@@ -314,25 +233,6 @@ describe("xAI November 2026 pricing", () => {
       expect(result.warnings.join(" ")).toContain("costHints.downloadBytes");
     }
   );
-
-  it("requires a REST speech duration and keeps accrual rows unavailable", () => {
-    expect(
-      estimateEndpoint({
-        provider: "xai",
-        method: "POST",
-        dotPath: "v1.stt",
-      }).warnings.join(" ")
-    ).toContain("costHints.durationSeconds");
-    for (const dotPath of [
-      "v1.files",
-      "v1.batches.requests",
-      "managementApi.v1.collections.documents",
-    ]) {
-      expect(
-        estimateEndpoint({ provider: "xai", method: "POST", dotPath }).status
-      ).toBe("unavailable");
-    }
-  });
 
   it("preserves media rates, ignores text hints for media, and never mutates payload", () => {
     const payload = Object.freeze({

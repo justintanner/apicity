@@ -9,11 +9,7 @@ import {
   TEST_PAYGATE_SECRET,
   type PollyContext,
 } from "../harness";
-import {
-  createKie,
-  Seedream55LayerDecompositionRequestSchema,
-  type MediaGenerationRequest,
-} from "@apicity/kie";
+import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 
 describe("kie seedream/5-5-layer-decomposition integration", () => {
   let ctx: PollyContext;
@@ -98,44 +94,4 @@ describe("kie seedream/5-5-layer-decomposition integration", () => {
       }
     }
   );
-
-  it("should validate payload via schema", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-    const schema = provider.post.api.v1.jobs.createTask.schema;
-
-    const ok = schema.safeParse({
-      model: "seedream/5-5-layer-decomposition",
-      input: {
-        image_url: "https://example.com/a.png",
-        prompt: "Separate the parrot <bbox>330 274 641 991</bbox>",
-        max_images: 100,
-      },
-    });
-    expect(ok.success).toBe(true);
-
-    // The max_images bounds are asserted on the model schema: createTask.schema
-    // is a plain z.union, and a union failure nests every member's issues
-    // under one invalid_union issue.
-    const oneImage = {
-      model: "seedream/5-5-layer-decomposition",
-      input: { image_url: "https://example.com/a.png", max_images: 1 },
-    };
-    const model = Seedream55LayerDecompositionRequestSchema.safeParse(oneImage);
-    expect(model.success).toBe(false);
-    expect(
-      model.error?.issues.some(
-        (issue) => issue.path.join(".") === "input.max_images"
-      )
-    ).toBe(true);
-    expect(schema.safeParse(oneImage).success).toBe(false);
-
-    const noImage = schema.safeParse({
-      model: "seedream/5-5-layer-decomposition",
-      input: { prompt: "Separate the parrot" },
-    });
-    expect(noImage.success).toBe(false);
-  });
 });

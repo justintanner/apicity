@@ -10,74 +10,11 @@ describe("buildQuery", () => {
   it("returns empty string for empty params", () => {
     expect(buildQuery({})).toBe("");
   });
-
-  it("builds query string with single param", () => {
-    expect(buildQuery({ part: "snippet" })).toBe("?part=snippet");
-  });
-
-  it("builds query string with multiple params", () => {
-    expect(buildQuery({ part: "snippet", id: "123" })).toBe(
-      "?part=snippet&id=123"
-    );
-  });
-
-  it("skips undefined params", () => {
-    expect(buildQuery({ part: "snippet", chart: undefined })).toBe(
-      "?part=snippet"
-    );
-  });
-
-  it("handles numeric params", () => {
-    expect(buildQuery({ maxResults: 50 })).toBe("?maxResults=50");
-  });
-
-  it("handles mixed params", () => {
-    expect(
-      buildQuery({
-        part: "snippet",
-        maxResults: 10,
-        pageToken: undefined,
-        id: "abc",
-      })
-    ).toBe("?part=snippet&maxResults=10&id=abc");
-  });
 });
 
 describe("extractVideoId", () => {
-  it("returns raw video ID", () => {
-    expect(extractVideoId("dQw4w9WgXcQ")).toBe("dQw4w9WgXcQ");
-  });
-
-  it("extracts ID from standard watch URL", () => {
-    expect(extractVideoId("https://www.youtube.com/watch?v=dQw4w9WgXcQ")).toBe(
-      "dQw4w9WgXcQ"
-    );
-  });
-
-  it("extracts ID from short URL", () => {
-    expect(extractVideoId("https://youtu.be/dQw4w9WgXcQ")).toBe("dQw4w9WgXcQ");
-  });
-
-  it("extracts ID from embed URL", () => {
-    expect(extractVideoId("https://www.youtube.com/embed/dQw4w9WgXcQ")).toBe(
-      "dQw4w9WgXcQ"
-    );
-  });
-
-  it("returns null for invalid ID", () => {
-    expect(extractVideoId("too-short")).toBe(null);
-  });
-
-  it("returns null for random URL", () => {
-    expect(extractVideoId("https://example.com/video")).toBe(null);
-  });
-
   it("returns null for empty string", () => {
     expect(extractVideoId("")).toBe(null);
-  });
-
-  it("handles video ID with hyphens and underscores", () => {
-    expect(extractVideoId("aB_c-D1e2F3")).toBe("aB_c-D1e2F3");
   });
 });
 

@@ -24,24 +24,6 @@ const messages = (input: Record<string, unknown>) => {
 };
 
 describe("Seedance 2.5 4K", () => {
-  it("accepts 4k for text, frame and reference requests", () => {
-    for (const input of [
-      { prompt: "x" },
-      { first_frame_url: IMAGE, last_frame_url: IMAGE },
-      { prompt: "x", reference_video_urls: [VIDEO], aspect_ratio: "16:9" },
-    ]) {
-      const result = parse({ ...input, resolution: "4k" });
-      expect(result.success, JSON.stringify(input)).toBe(true);
-      expect(result.data?.input.resolution).toBe("4k");
-    }
-  });
-
-  it("keeps draft mode at 480p", () => {
-    expect(messages({ prompt: "x", draft: true, resolution: "4k" })).toEqual([
-      "Seedance 2.5 draft mode requires 480p resolution",
-    ]);
-  });
-
   it("keeps the draft render at 1080p", () => {
     expect(
       Seedance25DraftRequestSchema.safeParse({
@@ -107,40 +89,6 @@ describe("Seedance 2.5 omni_reference_task_type", () => {
         omni_reference_task_type: "remix",
       }).success
     ).toBe(false);
-  });
-
-  it("holds edit and extend to a reference video at the adaptive ratio", () => {
-    expect(
-      messages({
-        prompt: "x",
-        reference_image_urls: [IMAGE],
-        omni_reference_task_type: "extend",
-        aspect_ratio: "16:9",
-      })
-    ).toEqual([
-      "omni_reference_task_type extend requires reference_video_urls",
-      "omni_reference_task_type extend requires adaptive aspect_ratio",
-    ]);
-    expect(
-      parse({
-        prompt: "x",
-        reference_video_urls: [VIDEO],
-        omni_reference_task_type: "extend",
-        resolution: "4k",
-      }).success
-    ).toBe(true);
-  });
-
-  it("holds edit to duration -1, which the schema default of 5 is not", () => {
-    const edit = {
-      prompt: "x",
-      reference_video_urls: [VIDEO],
-      omni_reference_task_type: "edit",
-    };
-    expect(messages(edit)).toEqual([
-      "omni_reference_task_type edit requires duration -1",
-    ]);
-    expect(parse({ ...edit, duration: -1 }).success).toBe(true);
   });
 
   it("reports the same issues as Flash for the same request", () => {

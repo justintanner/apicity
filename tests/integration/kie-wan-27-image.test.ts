@@ -6,7 +6,6 @@ import {
   type PollyContext,
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
-import { modelInputSchemas } from "../../packages/provider/kie/src/model-schemas";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
 
 describe("kie wan/2-7-image integration", () => {
@@ -70,61 +69,4 @@ describe("kie wan/2-7-image integration", () => {
       expect(state).toBe("success");
     }
   );
-
-  it("should validate wan/2-7-image payload", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-
-    const valid = provider.post.api.v1.jobs.createTask.schema.safeParse({
-      model: "wan/2-7-image",
-      input: {
-        prompt: "A cat sitting on a windowsill",
-        resolution: "2K",
-      },
-    });
-    expect(valid.success).toBe(true);
-
-    // Missing required model field
-    const invalid = provider.post.api.v1.jobs.createTask.schema.safeParse({
-      input: {},
-    });
-    expect(invalid.success).toBe(false);
-    if (invalid.success) throw new Error("expected failure");
-    expect(invalid.error?.issues.length).toBeGreaterThan(0);
-  });
-
-  it("should expose model input schema for wan/2-7-image", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-    const schema = provider.modelInputSchemas["wan/2-7-image"];
-
-    // Bind the identity, not just presence: consumers build this model's
-    // payloads from its modelInputSchemas descriptor, so attaching a
-    // sibling model's descriptor here would misstate the input contract.
-    expect(schema).toBe(modelInputSchemas["wan/2-7-image"]);
-    expect(schema.type).toBe("image");
-    expect(schema.fields.prompt.required).toBe(true);
-    expect(schema.fields.prompt.type).toBe("string");
-    expect(schema.fields.input_urls.type).toBe("array");
-    expect(schema.fields.aspect_ratio.enum).toContain("1:1");
-    expect(schema.fields.aspect_ratio.enum).toContain("16:9");
-    expect(schema.fields.aspect_ratio.enum).toContain("21:9");
-    expect(schema.fields.aspect_ratio.enum).toContain("8:1");
-    expect(schema.fields.aspect_ratio.enum).toContain("1:8");
-    expect(schema.fields.enable_sequential.type).toBe("boolean");
-    expect(schema.fields.n.type).toBe("integer");
-    expect(schema.fields.resolution.enum).toContain("1K");
-    expect(schema.fields.resolution.enum).toContain("2K");
-    expect(schema.fields.resolution.enum).toContain("4K");
-    expect(schema.fields.thinking_mode.type).toBe("boolean");
-    expect(schema.fields.color_palette.type).toBe("array");
-    expect(schema.fields.bbox_list.type).toBe("array");
-    expect(schema.fields.watermark.type).toBe("boolean");
-    expect(schema.fields.seed.type).toBe("integer");
-    expect(schema.fields.nsfw_checker.type).toBe("boolean");
-  });
 });

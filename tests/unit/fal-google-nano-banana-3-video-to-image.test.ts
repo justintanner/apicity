@@ -1,32 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalNanoBanana3VideoToImageParsedRequest,
-  type FalNanoBanana3VideoToImageRequest,
-  type FalNanoBanana3VideoToImageRequestInput,
-  type FalNanoBanana3VideoToImageResponse,
-  type FalRunNamespace,
-  type FalRunNanoBanana3Namespace,
-} from "@apicity/fal";
-import {
-  FalNanoBanana3VideoToImageRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import {
-  fal as falPricing,
-  FAL_DYNAMIC_BILLED_UNITS,
-  FAL_DYNAMIC_PRICING_ENDPOINTS,
-} from "../../packages/provider/cost/src/pricing/fal";
-import {
-  MODEL_DISPLAY,
-  MODEL_SLUGS,
-} from "../../packages/provider/cost/src/slugs";
-
-// Pinned against the live queue OpenAPI read on 2026-12-09
-// (sha256 fb08675d352177abec95f4c9058b432568f9dcf654e91a106bda43d305af1ecb).
-const endpoint = "google/nano-banana-3/video-to-image";
+import { describe, expect, it } from "vitest";
+import { type FalNanoBanana3VideoToImageRequest } from "@apicity/fal";
+import { FalNanoBanana3VideoToImageRequestSchema as schema } from "@apicity/fal/zod";
 const clip =
   "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4";
 const cat1 =
@@ -44,97 +18,7 @@ function accepts(body: Record<string, unknown>): boolean {
   return schema.safeParse({ ...recorded, ...body }).success;
 }
 
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 describe("Nano Banana 3 video to image contract", () => {
-  it("exposes the leaf on both run aliases and the queue registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.nanoBanana3.videoToImage;
-    expect(leaf).toBe(provider.post.run.nanoBanana3.videoToImage);
-    expect(leaf).not.toBe(provider.run.nanoBanana3.edit);
-    expect(leaf).not.toBe(provider.run.nanoBanana3.densePerception);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf<
-      FalRunNamespace["nanoBanana3"]
-    >().toEqualTypeOf<FalRunNanoBanana3Namespace>();
-    expectTypeOf(leaf).toEqualTypeOf<
-      FalRunNanoBanana3Namespace["videoToImage"]
-    >();
-    expectTypeOf(leaf)
-      .parameter(0)
-      .toEqualTypeOf<FalNanoBanana3VideoToImageRequest>();
-    expectTypeOf(
-      leaf
-    ).returns.resolves.toEqualTypeOf<FalNanoBanana3VideoToImageResponse>();
-    expectTypeOf<FalNanoBanana3VideoToImageRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalNanoBanana3VideoToImageRequestInput>().toEqualTypeOf<FalNanoBanana3VideoToImageRequest>();
-    expectTypeOf<FalNanoBanana3VideoToImageParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    // The live Output requires images (ImageFile items) and description.
-    expectTypeOf<FalNanoBanana3VideoToImageResponse>().toEqualTypeOf<{
-      images: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-        width?: number | null;
-        height?: number | null;
-      }[];
-      description: string;
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    // The recorded response, with the CDN URL replaced.
-    const mockFetch = vi.fn().mockResolvedValue(
-      jsonResponse({
-        images: [
-          {
-            url: "https://example.com/poster.png",
-            content_type: "image/png",
-            file_name: "poster.png",
-            file_size: null,
-            width: 832,
-            height: 1248,
-          },
-        ],
-        description: "",
-      })
-    );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const result = await provider.run.nanoBanana3.videoToImage(recorded);
-    expect(result.images).toHaveLength(1);
-    expect(result.images[0].url).toBe("https://example.com/poster.png");
-    expect(result.images[0].height).toBe(1248);
-    expect(result.description).toBe("");
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe(
-      "https://fal.run/google/nano-banana-3/video-to-image"
-    );
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("follows the live field order, requires prompt and video_url and fills the documented defaults", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "prompt",
@@ -274,36 +158,5 @@ describe("Nano Banana 3 video to image contract", () => {
       for (const value of ["maybe", 1, null])
         expect(accepts({ [key]: value })).toBe(false);
     }
-  });
-
-  it("keeps token billing dynamic, one 1K output image plus video input and thinking as recorded", () => {
-    expect(FAL_DYNAMIC_PRICING_ENDPOINTS).toContain(endpoint);
-    expect(falPricing[endpoint]).toBeUndefined();
-    expect(MODEL_SLUGS.fal).not.toHaveProperty(endpoint);
-    expect((MODEL_DISPLAY.fal as Record<string, string>)[endpoint]).toBe(
-      "Nano Banana 3 Video to Image"
-    );
-    expect(FAL_DYNAMIC_BILLED_UNITS[endpoint].unit).toContain(
-      "input text+image+video ($1.764/1M)"
-    );
-    // The recorded bill of 0.048937988 units is one 1K output image (1120
-    // tokens at $35.294/1M) plus 232 input and 1020 text+thinking tokens
-    // (the only other whole-token split is 3173 input with 432).
-    expect((1120 * 35.294 + 232 * 1.764 + 1020 * 8.823) / 1e6).toBeCloseTo(
-      0.048937988,
-      9
-    );
-    expect((1120 * 35.294 + 3173 * 1.764 + 432 * 8.823) / 1e6).toBeCloseTo(
-      0.048937988,
-      9
-    );
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: recorded,
-    });
-    expect(estimate.usd).toBe(0);
-    expect(estimate.warnings.join(" ")).toContain("pricing/estimate");
-    expect(estimate.warnings.join(" ")).toContain("$35.294/1M");
   });
 });

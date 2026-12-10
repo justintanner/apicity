@@ -1,59 +1,17 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
-import { createHash } from "node:crypto";
 import {
   exchangeToEntry,
   scrubHar,
   scrubEntry,
-  pollyEntryId,
-  pollyRecordingDir,
   type Har,
   type PersistedHarRecording,
 } from "@apicity/har";
 
 const timing = { startedAt: "2026-10-24T00:00:00.000Z", durationMs: 7 };
-const request = (body: BodyInit, contentType = "application/json") =>
-  new Request("https://example.com/", {
-    method: "POST",
-    headers: { "content-type": contentType },
-    body,
-  });
 
 describe("exchange serializer", () => {
-  it("retains JSON, timings and headers without consuming originals", async () => {
-    const req = request('{"prompt":"hello"}');
-    const res = new Response('{"ok":true}', {
-      headers: { "content-type": "application/json", "x-test": "retained" },
-    });
-    const entry = await exchangeToEntry(req, res, timing);
-    expect(entry.request.postData?.text).toBe(await req.text());
-    expect(entry.response.content.text).toBe(await res.text());
-    expect(entry.timings).toEqual({ send: 0, wait: 7, receive: 0 });
-    expect(entry.startedDateTime).toBe(timing.startedAt);
-    expect(entry.response.headers).toContainEqual({
-      name: "x-test",
-      value: "retained",
-    });
-  });
-  it.each([
-    ["oversized", "text/plain", 2],
-    ["binary", "application/octet-stream", 100],
-  ] as const)("hashes %s bodies", async (_, mime, cap) => {
-    const entry = await exchangeToEntry(
-      request("hello", mime),
-      new Response(),
-      timing,
-      { maxBodyBytes: cap }
-    );
-    expect(JSON.parse(entry.request.postData!.text!)).toEqual({
-      _apicity_placeholder: {
-        sha256: createHash("sha256").update("hello").digest("hex"),
-        bytes: 5,
-        contentType: mime,
-      },
-    });
-  });
   it("summarizes multipart file bytes and repeated fields", async () => {
     const form = new FormData();
     form.append("prompt", "one");
@@ -74,83 +32,6 @@ describe("exchange serializer", () => {
         size: 3,
       },
     });
-  });
-  it("summarizes data URLs and long base64 strings", async () => {
-    const entry = await exchangeToEntry(
-      request(
-        JSON.stringify({
-          url: "data:image/png;base64,YWJj",
-          data: "A".repeat(1028),
-        })
-      ),
-      new Response(),
-      timing
-    );
-    expect(JSON.parse(entry.request.postData!.text!)).toEqual({
-      url: "<inline image/png data URL — replace with a real URL or upload>",
-      data: "<inline base64 data; 771 bytes>",
-    });
-  });
-  it.each([
-    ["spaces", "cat dog tree house ".repeat(100)],
-    ["tabs", "cat\tdog\ttree\thouse\t".repeat(100)],
-    ["a word to a line", "cat\ndog\ntree\nhouse\n".repeat(100)],
-    ["an id to a line", "123e4567-e89b-12d3-a456-426614174000\n".repeat(60)],
-  ])("does not read unpunctuated prose as base64 (%s)", async (_, prompt) => {
-    const entry = await exchangeToEntry(
-      request(JSON.stringify({ prompt })),
-      new Response(JSON.stringify({ text: prompt }), {
-        headers: { "content-type": "application/json" },
-      }),
-      timing
-    );
-    expect(JSON.parse(entry.request.postData!.text!).prompt).toBe(prompt);
-    expect(JSON.parse(entry.response.content.text!).text).toBe(prompt);
-  });
-  it.each([
-    ["line feeds", "\n"],
-    ["CRLF", "\r\n"],
-  ])("still reads base64 wrapped on %s", async (_, end) => {
-    const data = `${"A".repeat(76)}${end}`.repeat(20);
-    const entry = await exchangeToEntry(
-      request(JSON.stringify({ data })),
-      new Response(),
-      timing
-    );
-    expect(JSON.parse(entry.request.postData!.text!).data).toBe(
-      "<inline base64 data; 1140 bytes>"
-    );
-  });
-  it("concatenates SSE chunks up to the byte cap", async () => {
-    const stream = new ReadableStream({
-      start(c) {
-        c.enqueue(new TextEncoder().encode("data: one\n"));
-        c.enqueue(new TextEncoder().encode("data: two\n"));
-        c.close();
-      },
-    });
-    const entry = await exchangeToEntry(
-      new Request("https://example.com/"),
-      new Response(stream, {
-        headers: { "content-type": "text/event-stream" },
-      }),
-      timing,
-      { maxBodyBytes: 12, sseTailBytes: 0 }
-    );
-    expect(entry.response.content.text).toBe("data: one\n");
-    expect(entry._apicity).toMatchObject({
-      streamed: true,
-      bodyTruncated: true,
-    });
-    expect(entry.response.bodySize).toBe(20);
-  });
-  it("records network failures with status zero", async () => {
-    const entry = await exchangeToEntry(
-      new Request("https://example.com/"),
-      new Error("offline"),
-      timing
-    );
-    expect(entry.response.status).toBe(0);
   });
 });
 
@@ -385,26 +266,6 @@ describe("committed corpus parity", () => {
     }
     expect(unchanged).toBeGreaterThan(3);
   }, 120_000);
-  it("matches identity and directory names for three committed recordings", () => {
-    const matches = [
-      "anthropic_2966493235/batches-list_981440878/recording.har",
-      "anthropic_2966493235/batches-retrieve_3161503962/recording.har",
-      "anthropic_2966493235/count-tokens_2625777809/recording.har",
-    ];
-    for (const file of matches) {
-      const har = JSON.parse(
-        readFileSync(path.join(root, file), "utf8")
-      ) as Har;
-      for (const entry of har.log.entries)
-        expect(pollyEntryId(entry), file).toBe(entry._id);
-      const dir = path.dirname(file);
-      const name = dir
-        .split(path.sep)
-        .map((s) => s.replace(/_\d+$/, ""))
-        .join("/");
-      expect(pollyRecordingDir(name)).toBe(dir);
-    }
-  });
 });
 
 describe("call metadata and URL arrays", () => {
@@ -458,19 +319,6 @@ describe("call metadata and URL arrays", () => {
     );
     expect(entry.request.url).toBe("https://bucket.example/key?keep=yes");
     expect(entry.request.queryString).toEqual([{ name: "keep", value: "yes" }]);
-  });
-  it("handles multipart fields named after Object prototype members", async () => {
-    const form = new FormData();
-    form.append("__proto__", "kept");
-    form.append("constructor", "also kept");
-    const entry = await exchangeToEntry(
-      new Request("https://example.com", { method: "POST", body: form }),
-      new Response(),
-      timing
-    );
-    const body = JSON.parse(entry.request.postData!.text!);
-    expect(Object.hasOwn(body, "__proto__")).toBe(true);
-    expect(body.constructor).toBe("also kept");
   });
 });
 

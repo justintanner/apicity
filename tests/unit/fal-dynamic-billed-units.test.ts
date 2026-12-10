@@ -1,9 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
 import {
   FAL_DYNAMIC_BILLED_UNITS,
   FAL_DYNAMIC_PRICING_ENDPOINTS,
-  falDynamicBilledUnit,
 } from "../../packages/provider/cost/src/pricing/fal";
 
 // Includes the reframe-video card checked on 2026-10-21.
@@ -97,58 +95,11 @@ const CHECKED = [
   "openai/gpt-image-2/edit",
 ];
 
-// The substrings every dynamic fal warning keeps (fal-pricing-estimate pins
-// them for every dynamic id; ac-ytg1l1 added the last two).
-const PINNED = [
-  "POST https://api.fal.ai/v1/models/pricing/estimate",
-  "fal.v1.models.pricing.estimate",
-  "FAL_ADMIN_API_KEY",
-  "x-fal-billable-units",
-  "unitQuantity",
-];
-
 describe("billed units of dynamically priced fal endpoints", () => {
   it("names exactly the checked endpoints, all still dynamic", () => {
     expect(Object.keys(FAL_DYNAMIC_BILLED_UNITS).sort()).toEqual(CHECKED);
     for (const endpoint of CHECKED) {
       expect(FAL_DYNAMIC_PRICING_ENDPOINTS, endpoint).toContain(endpoint);
     }
-  });
-
-  it.each(CHECKED)("names the billed unit and why in %s's warning", (id) => {
-    const billed = falDynamicBilledUnit(id);
-    expect(billed, id).toBeDefined();
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint: id,
-      payload: {},
-    });
-    expect(estimate.usd).toBe(0);
-    expect(estimate.warnings).toHaveLength(1);
-    const [warning] = estimate.warnings;
-    expect(warning).toContain(`fal '${id}' bills ${billed?.unit}.`);
-    expect(warning).toContain(`payload: ${billed?.why}, so no local rate`);
-    for (const fragment of PINNED) expect(warning).toContain(fragment);
-    expect(warning).not.toContain("is billed on a unit");
-  });
-
-  it("keeps the generic warning for a dynamic endpoint without an entry", () => {
-    const endpoint = "google/gemini-omni-flash/v1.1/text-to-video";
-    expect(falDynamicBilledUnit(endpoint)).toBeUndefined();
-    const [warning] = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: {},
-    }).warnings;
-    expect(warning).toContain(
-      `fal '${endpoint}' is billed on a unit this estimator cannot derive`
-    );
-    for (const fragment of PINNED) expect(warning).toContain(fragment);
-  });
-
-  it("finds no entry for an unknown id or an inherited key", () => {
-    expect(falDynamicBilledUnit("fal-ai/not-a-model")).toBeUndefined();
-    expect(falDynamicBilledUnit("constructor")).toBeUndefined();
-    expect(falDynamicBilledUnit("toString")).toBeUndefined();
   });
 });

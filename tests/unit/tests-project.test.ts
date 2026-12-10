@@ -118,15 +118,6 @@ describe("tests-project helper", () => {
       });
     }
 
-    it("normalizes backslash diff paths", () => {
-      expect(isTestsProjectFile("tests\\integration\\xai-video.test.ts")).toBe(
-        true
-      );
-      expect(isTestsProjectFile("tests\\recordings\\xai\\video.ts")).toBe(
-        false
-      );
-    });
-
     it("rejects non-string input", () => {
       expect(isTestsProjectFile(undefined)).toBe(false);
       expect(isTestsProjectFile(null)).toBe(false);

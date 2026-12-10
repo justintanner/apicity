@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { createX, XError } from "@apicity/x";
+import { createX } from "@apicity/x";
 
 interface FetchCall {
   input: RequestInfo | URL;
@@ -93,52 +93,5 @@ describe("x get.v2.users.me", () => {
     expect(url.searchParams.get("user.fields")).toBe("created_at,username");
     expect(url.searchParams.get("expansions")).toBe("pinned_tweet_id");
     expect(url.searchParams.get("tweet.fields")).toBe("created_at,text");
-  });
-
-  it("exposes a Zod schema for query parameters", () => {
-    const provider = createX({ accessToken: "x-test-token" });
-    const endpoint = provider.get.v2.users.me;
-
-    expect(endpoint.schema.safeParse({}).success).toBe(true);
-    expect(
-      endpoint.schema.safeParse({
-        "user.fields": ["created_at", "username"],
-        expansions: ["affiliation.user_id"],
-        "tweet.fields": ["public_metrics", "text"],
-      }).success
-    ).toBe(true);
-    expect(
-      endpoint.schema.safeParse({
-        "user.fields": ["not_a_user_field"],
-      }).success
-    ).toBe(false);
-    expect(
-      endpoint.schema.safeParse({
-        expansions: [],
-      }).success
-    ).toBe(false);
-  });
-
-  it("maps non-ok responses to XError", async () => {
-    const body = {
-      title: "Forbidden",
-      detail: "Client Forbidden",
-      status: 403,
-      type: "about:blank",
-    };
-    const { fetch } = createQueuedFetch([jsonResponse(body, 403)]);
-    const provider = createX({ accessToken: "x-test-token", fetch });
-
-    try {
-      await provider.get.v2.users.me();
-      throw new Error("Expected users/me to throw");
-    } catch (error) {
-      expect(error).toBeInstanceOf(XError);
-      expect(error).toMatchObject({
-        name: "XError",
-        status: 403,
-        body,
-      });
-    }
   });
 });

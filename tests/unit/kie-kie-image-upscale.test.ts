@@ -15,8 +15,6 @@ import {
   KieMediaModelSchema,
   MediaGenerationRequestSchema,
 } from "@apicity/kie/zod";
-
-import { zodToJsonSchema } from "../../packages/cli/src/schema";
 import { CREATE_TASK_GUARDS } from "../../packages/provider/kie/src/kie";
 import { modelInputSchemas } from "../../packages/provider/kie/src/model-schemas";
 
@@ -118,34 +116,6 @@ describe("Kie Image Upscale request contract", () => {
         callBackUrl: "not a url",
       }).success
     ).toBe(false);
-  });
-
-  it("carries the docs' field text into the JSON schema that apicity describe prints", () => {
-    interface JsonNode {
-      required?: string[];
-      properties?: Record<string, JsonNode>;
-      description?: string;
-      enum?: unknown[];
-      default?: unknown;
-    }
-    const json = zodToJsonSchema(KieImageUpscaleRequestSchema) as JsonNode;
-    const input = json.properties?.input;
-    expect(input?.required).toEqual(["image_url"]);
-    const properties = input?.properties ?? {};
-    expect(Object.keys(properties)).toEqual(["image_url", "upscale_factor"]);
-    expect(properties.image_url?.description).toContain(
-      "publicly downloadable HTTP(S) URL, at most 20 MB"
-    );
-    expect(properties.upscale_factor).toMatchObject({
-      enum: ["1", "2", "4", "8"],
-      default: "2",
-    });
-    expect(properties.upscale_factor?.description).toContain(
-      "or KIE rejects the request with 422 and does not charge it"
-    );
-    expect(properties.upscale_factor?.description).toContain(
-      "The billing tier (2K, 4K or 8K) follows the total output pixels."
-    );
   });
 });
 

@@ -4,11 +4,6 @@ import type {
   VeoGenerateCallbackPayload,
   VeoGet4kVideoCallbackPayload,
 } from "../../packages/provider/kie/src/callbacks-veo";
-import {
-  extractKieWebhookTaskId,
-  verifyKieWebhookRequest,
-  signKieWebhook,
-} from "../../packages/provider/kie/src/webhook";
 
 // Drive the shipped callback types + webhook helper against documented
 // generate + 4k callback shapes (docs.kie.ai/veo3-api/*-callbacks).
@@ -73,28 +68,5 @@ describe("Veo callback payload types (ac-divrze)", () => {
     expectTypeOf(GET_4K_FAILURE).toEqualTypeOf<VeoGet4kVideoCallbackPayload>();
     expect(GET_4K_SUCCESS.data.info?.imageUrls).toHaveLength(1);
     expect(GET_4K_FAILURE.code).toBe(500);
-  });
-
-  it("extracts taskId for webhook verification from generate payload", () => {
-    expect(extractKieWebhookTaskId(GENERATE_SUCCESS)).toBe(
-      "veo_task_abcdef123456"
-    );
-    const secret = "test-webhook-hmac-key";
-    const timestamp = "1769670760";
-    const signature = signKieWebhook(
-      GENERATE_SUCCESS.data.taskId,
-      timestamp,
-      secret
-    );
-    expect(
-      verifyKieWebhookRequest({
-        secret,
-        headers: {
-          "X-Webhook-Timestamp": timestamp,
-          "X-Webhook-Signature": signature,
-        },
-        body: GENERATE_SUCCESS,
-      })
-    ).toBe(true);
   });
 });

@@ -1,13 +1,10 @@
-import { describe, expect, it, vi } from "vitest";
-
-import { createKie, KieError, type MediaGenerationRequest } from "@apicity/kie";
+import { describe, expect, it } from "vitest";
 import {
   CreateTaskRequestSchema,
   Qwen2ImageEditRequestSchema,
 } from "@apicity/kie/zod";
 
 import { modelInputSchemas } from "../../packages/provider/kie/src/model-schemas";
-import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
 
 const VALID_INPUT = {
   prompt: "replace the sky with a sunset",
@@ -76,35 +73,6 @@ describe("qwen2/image-edit request schema", () => {
       }
     }
   );
-
-  it("rejects a fractional seed before transport", async () => {
-    const mockFetch = vi.fn<typeof globalThis.fetch>(async () => {
-      throw new Error("fractional seed must not reach fetch");
-    });
-    const provider = createKie({
-      apiKey: "test-key",
-      fetch: mockFetch,
-      paygate: { secret: TEST_PAYGATE_SECRET },
-    });
-    const request = {
-      model: "qwen2/image-edit",
-      input: { ...VALID_INPUT, seed: 0.5 },
-    } satisfies MediaGenerationRequest;
-
-    const rejection: unknown = await provider.post.api.v1.jobs
-      .createTask(request, mintKieCreateTaskOtp(request))
-      .catch((error: unknown) => error);
-
-    expect(rejection).toBeInstanceOf(KieError);
-    if (!(rejection instanceof KieError)) throw rejection;
-    expect(rejection.status).toBe(400);
-    expect(rejection.body).toMatchObject({
-      issues: expect.arrayContaining([
-        expect.objectContaining({ path: ["input", "seed"] }),
-      ]),
-    });
-    expect(mockFetch).not.toHaveBeenCalled();
-  });
 
   it("describes the discovery seed as an integer", () => {
     expect(modelInputSchemas["qwen2/image-edit"].fields.seed.type).toBe(

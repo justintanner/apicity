@@ -66,28 +66,4 @@ describe("kie seedream/5-lite-image-to-image integration", () => {
       expect(state).toBe("success");
     }
   );
-
-  it("should validate payload via schema", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-
-    const ok = provider.post.api.v1.jobs.createTask.schema.safeParse({
-      model: "seedream/5-lite-image-to-image",
-      input: {
-        prompt: "Recolor the dress to translucent water",
-        image_urls: ["https://example.com/input.webp"],
-        aspect_ratio: "16:9",
-        quality: "high",
-      },
-    });
-    expect(ok.success).toBe(true);
-
-    const badModel = provider.post.api.v1.jobs.createTask.schema.safeParse({
-      model: "not-a-real-model",
-      input: { prompt: "hello world" },
-    });
-    expect(badModel.success).toBe(false);
-  });
 });

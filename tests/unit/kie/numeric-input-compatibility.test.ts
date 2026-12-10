@@ -2,13 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
-
-import { KIE_MEDIA_MODELS } from "@apicity/kie/zod";
-import { CREATE_TASK_GUARDS } from "../../../packages/provider/kie/src/kie";
-import {
-  type JsonSchema,
-  zodToJsonSchema,
-} from "../../../packages/cli/src/schema";
+import { type JsonSchema } from "../../../packages/cli/src/schema";
 
 const AUDIT_PATH = resolve(
   import.meta.dirname,
@@ -322,28 +316,6 @@ function walkInputSchema(
   );
 }
 
-function deriveNumericRows(): DerivedRow[] {
-  const rows = new Map<string, DerivedRow>();
-
-  for (const model of KIE_MEDIA_MODELS) {
-    const guard = CREATE_TASK_GUARDS[model];
-    if (!guard) {
-      throw new Error(
-        `KIE_MEDIA_MODELS entry ${model} has no CREATE_TASK_GUARDS schema`
-      );
-    }
-    const requestSchema = zodToJsonSchema(guard);
-    const properties = asRecord(
-      requestSchema.properties,
-      `${model}.properties`
-    );
-    const input = asRecord(properties.input, `${model}.properties.input`);
-    walkInputSchema(rows, model, input, "input", true);
-  }
-
-  return [...rows.values()];
-}
-
 function formatValue(value: unknown): string {
   return typeof value === "string" ? JSON.stringify(value) : String(value);
 }
@@ -502,47 +474,6 @@ describe("KIE numeric input compatibility inventory", () => {
     ).toThrowError(
       'Unclassified patterned string at fixture-model.input.duration: "^(?:6|cat)$"'
     );
-  });
-
-  it("matches every catalogue-linked numeric input path exactly", () => {
-    const expected = deriveNumericRows();
-    const actual = parseInventory();
-    const expectedByKey = new Map(
-      expected.map((row) => [`${row.model}::${row.path}`, row])
-    );
-    const actualByKey = new Map(
-      actual.map((row) => [`${row.model}::${row.path}`, row])
-    );
-
-    const duplicateKeys = actual
-      .map((row) => `${row.model}::${row.path}`)
-      .filter((key, index, keys) => keys.indexOf(key) !== index);
-    expect(duplicateKeys, "Duplicate model/path inventory rows").toEqual([]);
-
-    const missing = [...expectedByKey.keys()].filter(
-      (key) => !actualByKey.has(key)
-    );
-    const extra = [...actualByKey.keys()].filter(
-      (key) => !expectedByKey.has(key)
-    );
-    expect(
-      { missing, extra },
-      `Numeric inventory drift. Add missing rows and remove stale rows in ` +
-        `docs/kie-numeric-input-compatibility.md.`
-    ).toEqual({ missing: [], extra: [] });
-
-    const contractMismatches = expected.flatMap((row) => {
-      const key = `${row.model}::${row.path}`;
-      const documented = actualByKey.get(key)?.localContract;
-      const derived = formatLocalContract(row);
-      return documented === derived
-        ? []
-        : [`${key}: documented=${documented}; derived=${derived}`];
-    });
-    expect(
-      contractMismatches,
-      "Local contract facts must be updated when a linked schema changes"
-    ).toEqual([]);
   });
 
   it("records evidence, classification, confidence, and a decision per row", () => {

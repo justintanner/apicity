@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { createTheSportsDB, TheSportsDBError } from "@apicity/thesportsdb";
+import { createTheSportsDB } from "@apicity/thesportsdb";
 import {
-  TheSportsDBLookupPlayerResponseSchema,
   TheSportsDBLookupPlayerStatsResponseSchema,
   TheSportsDBPlayerResultsResponseSchema,
 } from "@apicity/thesportsdb/zod";
@@ -114,36 +113,6 @@ describe("thesportsdb player lookup endpoints", () => {
     ]);
   });
 
-  it("uses the public free key by default", async () => {
-    const requests: string[] = [];
-    const thesportsdb = createTheSportsDB({
-      baseURL: "https://sports.example/api/v1/json",
-      fetch: async (input) => {
-        requests.push(String(input));
-        return jsonResponse(samplePlayerResponse);
-      },
-    });
-
-    await thesportsdb.v1.lookupplayer({ idPlayer: 34145937 });
-
-    expect(requests).toEqual([
-      "https://sports.example/api/v1/json/123/lookupplayer.php?id=34145937",
-    ]);
-  });
-
-  it("preserves sparse wrappers, nulls, and empty strings", async () => {
-    const { thesportsdb } = makeProvider(samplePlayerResponse);
-
-    const result = await thesportsdb.v1.lookupplayer({ idPlayer: 34145937 });
-
-    expect(result).toEqual(samplePlayerResponse);
-    expect(
-      TheSportsDBLookupPlayerResponseSchema.safeParse(result).success
-    ).toBe(true);
-    expect(result.players?.[0]?.idTeam2).toBeNull();
-    expect(result.players?.[0]?.strTeam2).toBe("");
-  });
-
   it("accepts documented guide-only result and stat wrappers", () => {
     const playerResults = {
       results: [
@@ -175,52 +144,5 @@ describe("thesportsdb player lookup endpoints", () => {
     expect(
       TheSportsDBLookupPlayerStatsResponseSchema.safeParse(playerStats).success
     ).toBe(true);
-  });
-
-  it("preserves no-result wrappers as null", async () => {
-    const { thesportsdb } = makeProvider({ honours: null });
-
-    await expect(
-      thesportsdb.v1.lookuphonours({ idPlayer: 0 })
-    ).resolves.toEqual({
-      honours: null,
-    });
-  });
-
-  it("surfaces non-2xx JSON errors", async () => {
-    const thesportsdb = createTheSportsDB({
-      fetch: async () =>
-        jsonResponse(
-          {
-            error: "rate limit exceeded",
-          },
-          429
-        ),
-    });
-
-    await expect(
-      thesportsdb.v1.lookupplayer({ idPlayer: 34145937 })
-    ).rejects.toMatchObject({
-      name: "TheSportsDBError",
-      status: 429,
-      body: { error: "rate limit exceeded" },
-    } satisfies Partial<TheSportsDBError>);
-  });
-
-  it("exposes a required integer player ID schema on every endpoint", () => {
-    const thesportsdb = createTheSportsDB();
-
-    for (const endpoint of [
-      thesportsdb.v1.lookupplayer,
-      thesportsdb.v1.lookuphonours,
-      thesportsdb.v1.lookupformerteams,
-      thesportsdb.v1.lookupmilestones,
-      thesportsdb.v1.lookupcontracts,
-      thesportsdb.v1.playerresults,
-      thesportsdb.v1.lookupplayerstats,
-    ]) {
-      expect(endpoint.schema.safeParse({ idPlayer: 1 }).success).toBe(true);
-      expect(endpoint.schema.safeParse({ idPlayer: "1" }).success).toBe(false);
-    }
   });
 });

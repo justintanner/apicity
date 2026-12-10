@@ -7,11 +7,7 @@ import {
   TEST_PAYGATE_SECRET,
   type PollyContext,
 } from "../harness";
-import {
-  createKie,
-  MiniMaxH3TextToImageRequestSchema,
-  type MediaGenerationRequest,
-} from "@apicity/kie";
+import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 
 describe("kie minimax-h3/text-to-image integration", () => {
   let ctx: PollyContext;
@@ -82,39 +78,4 @@ describe("kie minimax-h3/text-to-image integration", () => {
       }
     }
   );
-
-  it("should validate payload via schema", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-    const schema = provider.post.api.v1.jobs.createTask.schema;
-
-    const ok = schema.safeParse({
-      model: "minimax-h3/text-to-image",
-      input: { prompt: "A red balloon.", width: 1920, height: 1080 },
-    });
-    expect(ok.success).toBe(true);
-
-    // The size rule is asserted on the model schema: createTask.schema is a
-    // plain z.union, and a union failure nests every member's issues under
-    // one invalid_union issue.
-    const customWithTier = {
-      model: "minimax-h3/text-to-image",
-      input: {
-        prompt: "A red balloon.",
-        resolution: "2K",
-        width: 1920,
-        height: 1080,
-      },
-    };
-    const model = MiniMaxH3TextToImageRequestSchema.safeParse(customWithTier);
-    expect(model.success).toBe(false);
-    expect(
-      model.error?.issues.some(
-        (issue) => issue.path.join(".") === "input.resolution"
-      )
-    ).toBe(true);
-    expect(schema.safeParse(customWithTier).success).toBe(false);
-  });
 });

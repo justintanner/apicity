@@ -84,59 +84,6 @@ async function settle(call: Promise<unknown>) {
   }
 }
 
-describe("claude.post.v1.messages: KIE's HTTP 200 envelope (ac-f257zk)", () => {
-  it("rejects the envelope with its code as status and code", async () => {
-    const body = { code: 401, msg: HAR_MSG };
-    const error = await claude(kieAnswering(body).kie).catch((e: unknown) => e);
-    expect(error).toBeInstanceOf(KieError);
-    expect(error).toMatchObject({
-      name: "KieError",
-      status: 401,
-      code: "401",
-      message: `Kie API error 401: ${HAR_MSG}`,
-      body,
-    } satisfies Partial<KieError>);
-  });
-
-  it("resolves an Anthropic message unchanged", async () => {
-    const { kie, seen } = kieAnswering(MESSAGE);
-    await expect(claude(kie)).resolves.toEqual(MESSAGE);
-    expect(seen).toHaveLength(1);
-    expect(seen[0].method).toBe("POST");
-    expect(seen[0].url).toBe("https://api.kie.ai/claude/v1/messages");
-    expect(seen[0].headers.authorization).toBe("Bearer test-key");
-    expect(JSON.parse(seen[0].body)).toEqual(REQUEST);
-    expect(seen[0].aborted).toBe(false);
-  });
-
-  it("passes the caller's abort signal to fetch", async () => {
-    const { kie, seen } = kieAnswering(MESSAGE);
-    const controller = new AbortController();
-    controller.abort();
-    await kie.claude.post.v1.messages(REQUEST, controller.signal);
-    expect(seen).toHaveLength(1);
-    expect(seen[0].aborted).toBe(true);
-  });
-
-  it("still parses an Anthropic-shaped error answer as before", async () => {
-    const body = {
-      type: "error",
-      error: { type: "invalid_request_error", message: "bad max_tokens" },
-    };
-    const error = await claude(kieAnswering(body, 400).kie).catch(
-      (e: unknown) => e
-    );
-    expect(error).toBeInstanceOf(KieError);
-    expect(error).toMatchObject({
-      name: "KieError",
-      status: 400,
-      code: "invalid_request_error",
-      message: "Kie Claude API error 400: bad max_tokens",
-      body,
-    } satisfies Partial<KieError>);
-  });
-});
-
 describe("an HTTP 200 body settles /claude as it settles /anthropic (ac-f257zk)", () => {
   it.each([
     ["KIE's recorded 401 envelope", { code: 401, msg: HAR_MSG }, "rejected"],

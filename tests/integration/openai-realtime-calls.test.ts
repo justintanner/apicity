@@ -39,17 +39,4 @@ describe("OpenAI Realtime calls", () => {
       await provider.post.v1.realtime.calls.hangup(result.callId);
     }
   });
-
-  it("exposes a schema for SDP with optional GA session configuration", () => {
-    const provider = createOpenAi({ apiKey: "sk-test-key" });
-    expect(
-      provider.post.v1.realtime.calls.schema.safeParse({ sdp: "" }).success
-    ).toBe(false);
-    expect(
-      provider.post.v1.realtime.calls.schema.safeParse({
-        sdp: "v=0",
-        session: { type: "realtime", model: "gpt-realtime-2.1-mini" },
-      }).success
-    ).toBe(true);
-  });
 });

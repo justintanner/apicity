@@ -1,10 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createFireworks, FireworksError } from "@apicity/fireworks";
-import {
-  FireworksEmptySchema,
-  FireworksValidateUploadRequestSchema,
-} from "@apicity/fireworks/zod";
 
 describe("fireworks models download endpoint and validate upload", () => {
   let ctx: PollyContext;
@@ -60,75 +56,6 @@ describe("fireworks models download endpoint and validate upload", () => {
 
       expect(err).toBeInstanceOf(FireworksError);
       expect((err as FireworksError).status).toBe(403);
-    });
-  });
-
-  describe("payload validation", () => {
-    it("should validate getDownloadEndpoint request", () => {
-      const provider = createFireworks({ apiKey: "test" });
-      const valid =
-        provider.inference.v1.accounts.models.getDownloadEndpoint.schema.safeParse(
-          {
-            readMask: "url,expiration",
-          }
-        );
-      expect(valid.success).toBe(true);
-
-      const empty =
-        provider.inference.v1.accounts.models.getDownloadEndpoint.schema.safeParse(
-          {}
-        );
-      expect(empty.success).toBe(true);
-    });
-
-    it("should validate validateUpload request", () => {
-      const provider = createFireworks({ apiKey: "test" });
-      const valid =
-        provider.inference.v1.accounts.models.validateUpload.schema.safeParse({
-          readMask: "status",
-        });
-      expect(valid.success).toBe(true);
-
-      const empty =
-        provider.inference.v1.accounts.models.validateUpload.schema.safeParse(
-          {}
-        );
-      expect(empty.success).toBe(true);
-    });
-  });
-
-  describe("namespace structure", () => {
-    it("should expose getDownloadEndpoint and validateUpload methods", () => {
-      const provider = createFireworks({ apiKey: "test" });
-      const models = provider.inference.v1.accounts.models;
-
-      expect(typeof models.getDownloadEndpoint).toBe("function");
-      expect(typeof models.validateUpload).toBe("function");
-    });
-
-    it("should expose payload schemas on methods", () => {
-      const provider = createFireworks({ apiKey: "test" });
-      const models = provider.inference.v1.accounts.models;
-
-      // Bind the identity, not just presence: `apicity describe`
-      // derives each endpoint's request JSON Schema from `.schema`, so
-      // attaching a sibling's schema here would ship a wrong contract silently.
-      // getDownloadEndpoint takes no payload, so it intentionally shares the
-      // provider-wide FireworksEmptySchema with the other body-less GETs.
-      expect(models.getDownloadEndpoint.schema).toBe(FireworksEmptySchema);
-      expect(models.validateUpload.schema).toBe(
-        FireworksValidateUploadRequestSchema
-      );
-    });
-
-    it("should expose schema.safeParse on methods", () => {
-      const provider = createFireworks({ apiKey: "test" });
-      const models = provider.inference.v1.accounts.models;
-
-      expect(typeof models.getDownloadEndpoint.schema.safeParse).toBe(
-        "function"
-      );
-      expect(typeof models.validateUpload.schema.safeParse).toBe("function");
     });
   });
 });

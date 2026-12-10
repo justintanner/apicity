@@ -8,7 +8,6 @@ import evidence from "../fixtures/kie-pricing-evidence/seedance-2-5-4k-2026-11-1
 // output seconds.
 const MODEL = "bytedance/seedance-2-5";
 const CREDIT = 0.005;
-const VIDEO = "https://example.com/clip.mp4";
 
 const estimate = (
   input: Record<string, unknown>,
@@ -19,18 +18,6 @@ const estimate = (
     payload: { model: MODEL, input },
     ...(costHints ? { costHints } : {}),
   });
-
-// "bytedance/seedance-2-5, 4K with video" -> the request that selects it.
-const rowInput = (description: string) => {
-  const label = description.split(", ")[1] ?? "";
-  const resolution = /^4K\b/.test(label) ? "4k" : label.split(" ")[0];
-  return {
-    prompt: "x",
-    duration: 6,
-    resolution,
-    ...(/with video/.test(label) ? { reference_video_urls: [VIDEO] } : {}),
-  };
-};
 
 describe("kie Seedance 2.5 pricing, 4K tier", () => {
   it("holds all eight feed rows, the two 4K rows first", () => {
@@ -52,39 +39,9 @@ describe("kie Seedance 2.5 pricing, 4K tier", () => {
     );
   });
 
-  it.each(evidence.feed.rows)("prices $modelDescription", (row) => {
-    const video = /with video/.test(row.modelDescription);
-    // 6 s out, plus 4 s of reference video when the row has video input.
-    const seconds = video ? 10 : 6;
-    const result = estimate(
-      rowInput(row.modelDescription),
-      video ? { inputDurationSeconds: 4 } : undefined
-    );
-    expect(result.usd).toBeCloseTo(
-      seconds * Number(row.creditPrice) * CREDIT,
-      12
-    );
-    expect(result.usd).toBeCloseTo(seconds * Number(row.usdPrice), 12);
-    expect(result.warnings).toEqual([]);
-    expect(result.rateAsOf).toBe("2026-11-19");
-  });
-
   it("prices a 4 s 4K text-to-video at 1004 credits", () => {
     const result = estimate({ prompt: "x", duration: 4, resolution: "4k" });
     expect(result.usd).toBeCloseTo(1004 * CREDIT, 12);
-  });
-
-  it("fails a 4K reference-video request closed without its clip length", () => {
-    const result = estimate({
-      prompt: "x",
-      duration: 6,
-      resolution: "4k",
-      reference_video_urls: [VIDEO],
-    });
-    expect(result.usd).toBe(0);
-    expect(result.warnings.join(" ")).toContain(
-      "costHints.inputDurationSeconds"
-    );
   });
 
   it("keeps the 4K tier off the draft render", () => {

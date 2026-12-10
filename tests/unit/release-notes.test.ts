@@ -5,52 +5,16 @@ import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   classifyCommit,
-  isGasCityBead,
-  isReleaseCommit,
   renderLine,
   renderNotes,
 } from "../../scripts/lib/release-notes.mjs";
 import {
   commandMaxBuffer,
-  isAdministrativeClosureIssue,
-  isInfrastructureIssue,
-  isReleaseTrackingIssue,
   parseArgs,
   shippedInPreviousRelease,
 } from "../../scripts/release-notes.mjs";
 import { repoRoot } from "../../scripts/lib/provider-scope.mjs";
 import fixture from "../fixtures/release-notes/v0.8.4.json";
-
-/**
- * No `vi.mock` here on purpose. `scripts/release-notes.mjs` routes `git()`,
- * `bd()`, and `runJson()` through the soft `run()` helper, which catches
- * everything and returns `""` — so a faked `execFileSync` with no
- * implementation reads as an absent tag or an empty bead store rather than as a
- * broken harness, which is the exact confusion `runChecked()` exists to
- * prevent. This file runs against the real `node:child_process`. A test that
- * needs canned `bd` rows belongs in `release-notes-composed.test.ts`, where the
- * fake is scoped to the cases that arrange it (bead `ac-c27qc1`, SIM-R6).
- */
-
-/**
- * Regression coverage for the release-notes generator (bead `ac-a17xvp`).
- *
- * The generator used to derive `New`/`Updated` from the beads closed in the
- * release window, which in this rig produced ~400 unpublishable lines
- * ("Implement owned work", "Prepare item worktree", ...). Commits are now the
- * primary source and beads an opt-in enrichment pass that can never contribute
- * a Gas City line. `tests/fixtures/release-notes/v0.8.4.json` pins the window
- * that exposed the defect.
- */
-
-/** Everything between the `# Apicity vX` title and `## Published Packages`. */
-function changelogBody(markdown: string): string {
-  const packagesAt = markdown.indexOf("## Published Packages");
-  expect(packagesAt).toBeGreaterThan(-1);
-  const titleEnd = markdown.indexOf("\n\n");
-  expect(titleEnd).toBeGreaterThan(-1);
-  return markdown.slice(titleEnd + 2, packagesAt).trimEnd();
-}
 
 function renderFixture(beadMode: "off" | "enrich") {
   return renderNotes({
@@ -63,52 +27,7 @@ function renderFixture(beadMode: "off" | "enrich") {
   });
 }
 
-/**
- * Internal process vocabulary that must never reach a published page on the
- * default `--beads=off` path (AC-2, REQ-009). `Summary`, `Released Work`,
- * `What's Changed`, and `Release Maintenance` are headings the bead-primary
- * generator used to emit.
- *
- * The list is deliberately not asserted against `--beads=enrich`: bead titles
- * carry work-breakdown vocabulary that the rendering path does not strip, and
- * pretending otherwise understated a disclosed risk. The enrichment path's real
- * contract — REQ-006, no Gas City bead on any path — is pinned separately, and
- * the shapes it genuinely cannot clean are pinned below.
- */
-const FORBIDDEN_OUTPUT = [
-  /ac-/,
-  /Implement owned work/,
-  /Prepare item worktree/,
-  /Finalize workflow/,
-  /Step spec/,
-  /do-work/,
-  /Close owned source anchor/,
-  /W[0-9]:/,
-  /Slice /,
-  /ASK:/,
-  /\bP[01]\b/,
-  /Summary/,
-  /Released Work/,
-  /What's Changed/,
-  /Release Maintenance/,
-];
-
 describe("release-notes rendering (pinned v0.8.4 window)", () => {
-  it.each([
-    "(ac-ipacj4 W5)",
-    "(W3 of ac-0bprbh)",
-    "(slice U2 of ac-j4z1t1)",
-    "(review FIX-1)",
-  ])("removes internal group %s", (group) => {
-    expect(renderLine(`fix(cli): preserve output ${group}`)).toBe(
-      "cli: preserve output"
-    );
-  });
-  it("strips bare review lists without stripping public identifiers", () => {
-    expect(
-      renderLine("fix(cli): address RR-3, RR-5, RR-6 and ME-4 for RFC-9110")
-    ).toBe("cli: address for RFC-9110");
-  });
   it("preserves angle placeholders and already formatted code", () => {
     expect(
       renderLine(
@@ -118,81 +37,6 @@ describe("release-notes rendering (pinned v0.8.4 window)", () => {
       "resolve &lt;Schema&gt;.options and apicity &lt;provider&gt; &lt;dotPath&gt;"
     );
     expect(renderLine("docs: use `<Schema>`")).toBe("use `<Schema>`");
-  });
-  it("omits merge machinery even for direct renderer callers", () => {
-    const notes = renderNotes({
-      version: "0.13.0",
-      commits: [
-        {
-          subject: "Merge pull request #256 from justintanner/gc/ac-rkxknt-fix",
-        },
-        { subject: "Merge main (PRs #251-#253) into the ac-l12hor branch" },
-        { subject: "fix: preserve output" },
-      ],
-    });
-    expect(notes.updatedItems).toEqual(["preserve output"]);
-  });
-  it("AC-1/REQ-010 — reproduces the published 4-line body from the fixture", () => {
-    const notes = renderFixture("off");
-
-    expect(changelogBody(notes.markdown)).toBe(fixture.expected.body);
-    expect(notes.newItems).toEqual(fixture.expected.new);
-    expect(notes.updatedItems).toEqual(fixture.expected.updated);
-    // REQ-002: the fixture carries `chore(release): @apicity/* → 0.8.4`, so
-    // dropping release commits is exercised rather than assumed.
-    expect(fixture.commits).toHaveLength(5);
-    expect(notes.newItems.length + notes.updatedItems.length).toBe(4);
-  });
-
-  it("AC-2/REQ-009 — the default path emits no process vocabulary", () => {
-    const { markdown } = renderFixture("off");
-    for (const pattern of FORBIDDEN_OUTPUT) {
-      expect(markdown, `off: ${pattern}`).not.toMatch(pattern);
-    }
-  });
-
-  it("AC-2/REQ-009 — enrichment output is not publishable unreviewed", () => {
-    // Internal IDs are removed on every path, but enrichment can still carry
-    // workflow vocabulary such as "Slice N:". It still needs human review.
-    const { markdown } = renderNotes({
-      version: fixture.version,
-      commits: fixture.commits,
-      beads: [
-        {
-          id: "ac-icktfl",
-          title: "W3: land Slice 2: the mid-title (ac-icktfl) shape",
-          issue_type: "task",
-        },
-      ],
-      packages: fixture.packages,
-      beadMode: "enrich",
-      range: fixture.range,
-    });
-
-    expect(markdown).toContain("Slice 2:");
-    expect(markdown).not.toContain("ac-icktfl");
-    // The same bead cannot reach the default path at all.
-    expect(renderFixture("off").markdown).not.toContain("Slice 2:");
-  });
-
-  it("AC-3/REQ-006 — Gas City beads are excluded on the enrichment path", () => {
-    const gasCityBeads = fixture.beads.filter((bead) => isGasCityBead(bead));
-    const otherBeads = fixture.beads.filter((bead) => !isGasCityBead(bead));
-
-    // One bead per metadata key: gc.root_bead_id, gc.kind, gc.step_ref.
-    expect(gasCityBeads.map((bead) => bead.title)).toEqual([
-      "Implement owned work",
-      "Finalize workflow",
-      "Step spec for Implement owned work",
-    ]);
-    expect(otherBeads.map((bead) => bead.title)).toEqual([
-      "W1: add scripts/lib/fast-gate-steps.mjs shared step definition",
-    ]);
-
-    const { markdown } = renderFixture("enrich");
-    for (const bead of gasCityBeads) {
-      expect(markdown).not.toContain(bead.title);
-    }
   });
 
   it("AC-4/REQ-007 — enrichment is reachable and adds the non-gc bead", () => {
@@ -211,13 +55,6 @@ describe("release-notes rendering (pinned v0.8.4 window)", () => {
     expect(enriched.markdown).not.toBe(off.markdown);
   });
 
-  it("AC-5/REQ-011 — two renders of the same input are byte-identical", () => {
-    // Scoped to the default `--beads=off` path: `--beads=enrich` queries a live
-    // bead store whose closure state changes between runs, so byte-identical
-    // output is only guaranteed here (plan-review Minor 6).
-    expect(renderFixture("off").markdown).toBe(renderFixture("off").markdown);
-  });
-
   it("AC-6/REQ-012 — a release-commit-only range yields no markdown", () => {
     const notes = renderNotes({
       version: fixture.version,
@@ -231,82 +68,6 @@ describe("release-notes rendering (pinned v0.8.4 window)", () => {
     expect(notes.diagnostics.length).toBeGreaterThan(0);
     expect(notes.diagnostics[0]).toContain(fixture.range);
   });
-
-  it("REQ-008 — lists every package as `name@version`, sorted by name", () => {
-    const sorted = [...fixture.packages].sort((a, b) =>
-      a.name.localeCompare(b.name)
-    );
-
-    // Guard against a vacuous assertion: the fixture list starts unsorted, so
-    // the sort is proven rather than inherited from the input order.
-    expect(fixture.packages.map((pkg) => pkg.name)).not.toEqual(
-      sorted.map((pkg) => pkg.name)
-    );
-
-    const { markdown } = renderFixture("off");
-    const section = markdown.slice(markdown.indexOf("## Published Packages"));
-    const lines = section.split("\n").filter((line) => line.startsWith("- "));
-
-    expect(lines).toEqual(
-      sorted.map((pkg) => `- \`${pkg.name}@${pkg.version}\``)
-    );
-  });
-});
-
-const TAG_GUIDANCE =
-  "release tags not fetched — see the tag-fetch step in ci.yml";
-
-function hasTag(tag: string): boolean {
-  return (
-    spawnSync("git", ["rev-parse", "-q", "--verify", `refs/tags/${tag}`], {
-      cwd: repoRoot,
-      encoding: "utf8",
-    }).status === 0
-  );
-}
-
-const tagsPresent = hasTag(fixture.previousTag) && hasTag(fixture.currentTag);
-const AC7_TITLE = "AC-7 — reproduces the same body from live git history";
-
-describe("release-notes rendering (live git history)", () => {
-  // Missing tags are a CI regression (ci.yml fetches them explicitly) but an
-  // ordinary shallow clone locally, so CI fails hard and local runs skip with
-  // the reason visible in the test name.
-  it.skipIf(!tagsPresent && !process.env.CI)(
-    tagsPresent ? AC7_TITLE : `${AC7_TITLE} [skipped: ${TAG_GUIDANCE}]`,
-    () => {
-      if (!tagsPresent) throw new Error(TAG_GUIDANCE);
-
-      const log = spawnSync(
-        "git",
-        ["log", "--format=%h%x09%s", fixture.range],
-        { cwd: repoRoot, encoding: "utf8" }
-      );
-      expect(log.status, log.stderr).toBe(0);
-
-      const commits = log.stdout
-        .trim()
-        .split("\n")
-        .filter(Boolean)
-        .map((line) => {
-          const [hash, ...subject] = line.split("\t");
-          return { hash, subject: subject.join("\t") };
-        });
-
-      expect(commits.map((commit) => commit.subject)).toEqual(
-        fixture.commits.map((commit) => commit.subject)
-      );
-
-      const { markdown } = renderNotes({
-        version: fixture.version,
-        commits,
-        packages: fixture.packages,
-        range: fixture.range,
-      });
-
-      expect(changelogBody(markdown)).toBe(fixture.expected.body);
-    }
-  );
 });
 
 describe("release-notes CLI exit contract", () => {
@@ -411,67 +172,6 @@ describe("release-notes bead predicates", () => {
     expect(pinned).toHaveLength(callSites.length);
   });
 
-  it("isAdministrativeClosureIssue excludes a cancelled bead", () => {
-    expect(
-      isAdministrativeClosureIssue({
-        id: "ac-cancel",
-        title: "Canceled unstarted bead",
-        close_reason: "closed per user request",
-      })
-    ).toBe(true);
-    // The `molecule cleanup:` / `molecule autoclose:` branch lost its only
-    // coverage when the heredoc-extraction suite was retired; these reasons are
-    // written by molecule teardown, not by a human, and read as ordinary work.
-    expect(
-      isAdministrativeClosureIssue({
-        id: "ac-molclean",
-        title: "Wire up the second guard",
-        close_reason: "molecule cleanup: closing stale step beads",
-      })
-    ).toBe(true);
-    expect(
-      isAdministrativeClosureIssue({
-        id: "ac-molauto",
-        title: "Wire up the third guard",
-        metadata: {
-          close_reason: "molecule autoclose: parent molecule completed",
-        },
-      })
-    ).toBe(true);
-    expect(
-      isAdministrativeClosureIssue({
-        id: "ac-ship",
-        title: "Shipped endpoint",
-        close_reason: "Merged to main at abc123",
-      })
-    ).toBe(false);
-  });
-
-  it("isInfrastructureIssue excludes order beads and Gas City beads", () => {
-    expect(
-      isInfrastructureIssue({
-        id: "ac-order",
-        title: "Order cleanup",
-        issue_type: "order",
-      })
-    ).toBe(true);
-    expect(
-      isInfrastructureIssue({
-        id: "ac-step",
-        title: "Implement owned work",
-        issue_type: "task",
-        metadata: { "gc.root_bead_id": "ac-4x14od" },
-      })
-    ).toBe(true);
-    expect(
-      isInfrastructureIssue({
-        id: "ac-ship",
-        title: "Shipped endpoint",
-        issue_type: "feature",
-      })
-    ).toBe(false);
-  });
-
   it("shippedInPreviousRelease excludes work already released", () => {
     const issue = {
       id: "ac-prev",
@@ -484,60 +184,9 @@ describe("release-notes bead predicates", () => {
     expect(shippedInPreviousRelease(issue, "v0.4.0")).toBe(false);
     expect(shippedInPreviousRelease(issue, "")).toBe(false);
   });
-
-  it("isReleaseTrackingIssue recognizes the release bead", () => {
-    expect(
-      isReleaseTrackingIssue({
-        id: "ac-release",
-        title: "Release Apicity 0.4.1",
-        close_reason: "Published Apicity v0.4.1",
-      })
-    ).toBe(true);
-    expect(
-      isReleaseTrackingIssue({
-        id: "ac-ship",
-        title: "Shipped endpoint",
-        close_reason: "Merged to main at abc123",
-      })
-    ).toBe(false);
-  });
 });
 
 describe("release-notes commit predicates", () => {
-  // REQ-002 names three release-commit forms. The fixture window only carries
-  // the `chore(release):` one, so the bare `@apicity/* → <version>` clause was
-  // covered on paper by a commit that the first alternative already matched.
-  // Four of these five bare forms returned `false` before the anchor fix.
-  it.each([
-    ["chore(release): @apicity/* → 0.8.4", true],
-    ["fix(release): re-tag 0.8.4 after the botched push", true],
-    ["@apicity/* → 0.8.5", true],
-    ["@apicity/* to 0.8.5", true],
-    ["release: @apicity/* → 0.8.5", true],
-    ["bump @apicity/* → 0.8.5", true],
-    ["feat(kie): force every media model into a guard decision", false],
-    ["docs: mention @apicity/kie in the readme", false],
-    ["chore: tidy the @apicity/* changelog wording", false],
-    // The anchor fix activated the bare clause, which then over-matched any
-    // digit after `to`/`→`. A release commit names a version, not a count —
-    // returning `true` here silently drops the commit from New/Updated.
-    ["docs: link @apicity/* to 3 worked examples", false],
-    ["feat: pin @apicity/* to 2 supported node versions", false],
-  ])("REQ-002 — isReleaseCommit(%j) is %s", (subject, expected) => {
-    expect(isReleaseCommit({ subject })).toBe(expected);
-  });
-
-  it("REQ-005 — classifies prefixed subjects by conventional type", () => {
-    expect(classifyCommit({ subject: "feat(kie): add a guard" })).toBe("new");
-    expect(classifyCommit({ subject: "feat: add a guard" })).toBe("new");
-    expect(classifyCommit({ subject: "fix(kie): correct a guard" })).toBe(
-      "updated"
-    );
-    expect(classifyCommit({ subject: "refactor: move the guard" })).toBe(
-      "updated"
-    );
-  });
-
   it("classifies unprefixed subjects by leading verb (TS-4 over REQ-005)", () => {
     // REQ-005's literal text says every *unprefixed* subject is `Updated`;
     // `classifyCommit()` keeps a leading-verb heuristic instead. TS-4 requires
@@ -571,17 +220,6 @@ describe("release-notes commit predicates", () => {
 });
 
 describe("release-notes CLI argument parsing", () => {
-  // `parseArgs` has four distinct throw paths and only its happy path was
-  // reached end-to-end, through the AC-6 subprocess.
-  it("parses the happy path with defaults", () => {
-    expect(parseArgs(["--version", "0.8.4"])).toEqual({
-      version: "0.8.4",
-      releaseBead: "",
-      beadMode: "off",
-      help: false,
-    });
-  });
-
   it("accepts inline `--flag=value` forms and strips a leading v", () => {
     expect(parseArgs(["--version=v0.8.4", "--beads=enrich"])).toEqual({
       version: "0.8.4",

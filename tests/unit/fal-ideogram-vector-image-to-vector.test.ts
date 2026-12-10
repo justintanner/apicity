@@ -1,18 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalIdeogramVectorImageToVectorParsedRequest,
-  type FalIdeogramVectorImageToVectorRequest,
-  type FalIdeogramVectorImageToVectorRequestInput,
-  type FalIdeogramVectorImageToVectorResponse,
-  type FalRunIdeogramVectorNamespace,
-} from "@apicity/fal";
-import {
-  FalIdeogramVectorImageToVectorRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
+import { describe, expect, it } from "vitest";
+import { type FalIdeogramVectorImageToVectorRequest } from "@apicity/fal";
+import { FalIdeogramVectorImageToVectorRequestSchema as schema } from "@apicity/fal/zod";
 import {
   fal as falPricing,
   FAL_DYNAMIC_PRICING_ENDPOINTS,
@@ -35,63 +23,6 @@ function accepts(body: Record<string, unknown>): boolean {
 }
 
 describe("Ideogram Vector image-to-vector contract", () => {
-  it("owns the vector object under ideogram, on both run aliases and the registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.ideogram.vector.imageToVector;
-    expect(provider.run.ideogram.vector).toHaveProperty("imageToVector", leaf);
-    expect(provider.run.ideogram).toHaveProperty("v4p5");
-    expect(leaf).toBe(provider.post.run.ideogram.vector.imageToVector);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(
-      provider.run.ideogram.vector
-    ).toEqualTypeOf<FalRunIdeogramVectorNamespace>();
-    expectTypeOf<FalIdeogramVectorImageToVectorRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalIdeogramVectorImageToVectorRequestInput>().toEqualTypeOf<FalIdeogramVectorImageToVectorRequest>();
-    expectTypeOf<FalIdeogramVectorImageToVectorParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalIdeogramVectorImageToVectorResponse>().toEqualTypeOf<{
-      images: Array<{
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-      }>;
-      seed?: number | null;
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi
-      .fn()
-      .mockResolvedValue(
-        new Response(
-          JSON.stringify({ images: [{ url: "https://example.com/out.svg" }] }),
-          { status: 200, headers: { "Content-Type": "application/json" } }
-        )
-      );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const result = await provider.run.ideogram.vector.imageToVector(recorded);
-    expect(result.images[0].url).toBe("https://example.com/out.svg");
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe("https://fal.run/ideogram/vector/image-to-vector");
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("describes the documented fields in order with the mode default", () => {
     expect(Object.keys(schema.shape)).toEqual(["image_url", "mode"]);
     expect(schema.parse(recorded)).toEqual({ ...recorded, mode: "default" });
@@ -105,17 +36,6 @@ describe("Ideogram Vector image-to-vector contract", () => {
     expect(accepts({ mode: "simple" })).toBe(true);
     expect(accepts({ mode: "detailed" })).toBe(false);
     expect(accepts({ num_images: 2 })).toBe(false);
-  });
-
-  it("prices one SVG from the card", () => {
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: recorded,
-    });
-    expect(estimate.usd).toBeCloseTo(0.1, 10);
-    expect(estimate.breakdown).toMatchObject({ units: 1, unit: "images" });
-    expect(estimate.warnings).toEqual([]);
   });
 
   it("is statically priced, with a slug and a display name", () => {

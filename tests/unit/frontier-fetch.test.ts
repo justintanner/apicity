@@ -8,9 +8,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  decodeFlightPayload,
   deriveEntries,
-  extractBoards,
   pageLeaderboardIds,
   parseLeaderboardEntries,
   reconcileEndpointMap,
@@ -65,24 +63,6 @@ const HTML = pageHtml([
 ]);
 
 describe("frontier leaderboard page parsing", () => {
-  it("joins the flight chunks and finds the boards", () => {
-    const boards = extractBoards(decodeFlightPayload(HTML)) as unknown[][];
-    expect(boards.map((board) => board[0])).toEqual([null, "anime"]);
-  });
-
-  it("reads the overall board, not a category, with displayed Elos", () => {
-    expect(parseLeaderboardEntries(HTML)).toEqual([
-      { rank: 1, model: 'Alpha "One" [beta]', creator: "Acme", elo: 1161 },
-      { rank: 2, model: "Bravo", creator: "Bolt", elo: 1151 },
-      { rank: 3, model: "Charlie", creator: "Cog", elo: 999 },
-    ]);
-  });
-
-  it("stops at the requested number of ranks", () => {
-    const entries = parseLeaderboardEntries(HTML, 2) as Entry[];
-    expect(entries.map((entry) => entry.rank)).toEqual([1, 2]);
-  });
-
   it("produces entries the snapshot validator accepts", () => {
     const snapshot = refreshedSnapshot(
       {

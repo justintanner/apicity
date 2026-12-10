@@ -7,11 +7,7 @@ import {
   TEST_PAYGATE_SECRET,
   type PollyContext,
 } from "../harness";
-import {
-  createKie,
-  GoogleGeminiOmniFlash12RequestSchema,
-  type MediaGenerationRequest,
-} from "@apicity/kie";
+import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 
 describe("kie google/gemini-omni-flash-1-2 integration", () => {
   let ctx: PollyContext;
@@ -85,44 +81,4 @@ describe("kie google/gemini-omni-flash-1-2 integration", () => {
       }
     }
   );
-
-  it("should validate payload via schema", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-    const schema = provider.post.api.v1.jobs.createTask.schema;
-
-    const ok = schema.safeParse({
-      model: "google/gemini-omni-flash-1-2",
-      input: {
-        prompt: "Restyle the clip as a watercolor.",
-        video_list: ["https://example.com/clip.mp4"],
-        image_urls: ["https://example.com/ref.png"],
-        resolution: "1080p",
-      },
-    });
-    expect(ok.success).toBe(true);
-
-    // The mode rules are asserted on the model schema: createTask.schema is
-    // a plain z.union, and a union failure nests every member's issues under
-    // one invalid_union issue.
-    const durationOnEdit = {
-      model: "google/gemini-omni-flash-1-2",
-      input: {
-        prompt: "An edit.",
-        duration: 5,
-        video_list: ["https://example.com/clip.mp4"],
-      },
-    };
-    const model =
-      GoogleGeminiOmniFlash12RequestSchema.safeParse(durationOnEdit);
-    expect(model.success).toBe(false);
-    expect(
-      model.error?.issues.some(
-        (issue) => issue.path.join(".") === "input.duration"
-      )
-    ).toBe(true);
-    expect(schema.safeParse(durationOnEdit).success).toBe(false);
-  });
 });

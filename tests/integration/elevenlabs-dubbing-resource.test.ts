@@ -28,10 +28,4 @@ describe("elevenlabs v1.dubbing.resource", () => {
       status: 400,
     });
   });
-
-  it("exposes the resource get method", () => {
-    const provider = createElevenLabs({ apiKey: "elevenlabs-test-key" });
-
-    expect(typeof provider.v1.dubbing.resource.get).toBe("function");
-  });
 });

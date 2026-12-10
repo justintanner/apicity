@@ -65,39 +65,4 @@ describe("kie gpt-image-2-image-to-image integration", () => {
       expect(state).toBe("success");
     }
   );
-
-  it("should validate payload via schema", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-
-    const ok = provider.post.api.v1.jobs.createTask.schema.safeParse({
-      model: "gpt-image-2-image-to-image",
-      input: {
-        prompt: "Recolor the dress to translucent water",
-        input_urls: ["https://example.com/input.webp"],
-        aspect_ratio: "16:9",
-        resolution: "2K",
-      },
-    });
-    expect(ok.success).toBe(true);
-
-    const fourThree = provider.post.api.v1.jobs.createTask.schema.safeParse({
-      model: "gpt-image-2-image-to-image",
-      input: {
-        prompt: "Frame the subject in landscape",
-        input_urls: ["https://example.com/input.webp"],
-        aspect_ratio: "4:3",
-        resolution: "4K",
-      },
-    });
-    expect(fourThree.success).toBe(true);
-
-    const badModel = provider.post.api.v1.jobs.createTask.schema.safeParse({
-      model: "not-a-real-model",
-      input: { prompt: "hello world" },
-    });
-    expect(badModel.success).toBe(false);
-  });
 });

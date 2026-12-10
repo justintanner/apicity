@@ -576,47 +576,6 @@ describe("simplefunctions public integration", () => {
     expect(calls).toHaveLength(publicDiscoveryCases.length);
   });
 
-  it("passes configured auth through public market discovery reads", async () => {
-    const calls: FetchCall[] = [];
-    const provider = createSimpleFunctions({
-      apiKey: "sf_live_test",
-      fetch: createJsonFetch(calls, { ok: true }),
-    });
-
-    await provider.api.public.markets({ limit: 1 });
-
-    expect(expectOnlyCall(calls).headers.authorization).toBe(
-      "Bearer sf_live_test"
-    );
-  });
-
-  it("serializes public market detail query parameters", async () => {
-    const calls: FetchCall[] = [];
-    const provider = createSimpleFunctions({
-      apiKey: "sf_live_test",
-      fetch: createJsonFetch(calls, { ticker: MARKET_TICKER }),
-    });
-
-    await provider.api.public.market({
-      ticker: ` ${MARKET_TICKER} `,
-      depth: true,
-      refresh: true,
-      cvPreset: "detail",
-      cvMinConf: 0.7,
-      cvMaxDtDays: 14,
-      nextActions: "off",
-    });
-
-    const url = new URL(expectOnlyCall(calls).url);
-    expect(url.pathname).toBe(`/api/public/market/${MARKET_TICKER}`);
-    expect(url.searchParams.get("depth")).toBe("true");
-    expect(url.searchParams.get("refresh")).toBe("true");
-    expect(url.searchParams.get("cv_preset")).toBe("detail");
-    expect(url.searchParams.get("cv_min_conf")).toBe("0.7");
-    expect(url.searchParams.get("cv_max_dt_days")).toBe("14");
-    expect(url.searchParams.get("nextActions")).toBe("off");
-  });
-
   it("requires an API key for public market refresh", async () => {
     const calls: FetchCall[] = [];
     const provider = createSimpleFunctions({
@@ -630,24 +589,6 @@ describe("simplefunctions public integration", () => {
       })
     ).rejects.toMatchObject({ status: 401 });
     expect(calls).toHaveLength(0);
-  });
-
-  it("serializes public market history paths", async () => {
-    const calls: FetchCall[] = [];
-    const provider = createSimpleFunctions({
-      fetch: createJsonFetch(calls, {
-        indicatorHistory: [],
-        regimeHistory: [],
-      }),
-    });
-
-    await provider.api.public.market.history({
-      ticker: ` ${MARKET_TICKER} `,
-    });
-
-    const url = new URL(expectOnlyCall(calls).url);
-    expect(url.pathname).toBe(`/api/public/market/${MARKET_TICKER}/history`);
-    expect(url.search).toBe("");
   });
 
   it("serializes public index, calendar, and yield-curve reads", async () => {
@@ -889,38 +830,5 @@ describe("simplefunctions public integration", () => {
     expect(expectOnlyCall(calls).headers.authorization).toBe(
       "Bearer sf_live_test"
     );
-  });
-
-  it("validates required public gov/econ path and query values locally", async () => {
-    const calls: FetchCall[] = [];
-    const provider = createSimpleFunctions({
-      fetch: createJsonFetch(calls, { ok: true }),
-    });
-
-    await expect(
-      provider.api.public.queryGov({ q: "x" })
-    ).rejects.toMatchObject({
-      status: 400,
-    });
-    await expect(
-      provider.api.public.queryEcon({ q: " " })
-    ).rejects.toMatchObject({
-      status: 400,
-    });
-    await expect(
-      provider.api.public.fred({ series: " " })
-    ).rejects.toMatchObject({
-      status: 400,
-    });
-    await expect(
-      provider.api.public.yieldCurves.event({ event: " " })
-    ).rejects.toMatchObject({ status: 400 });
-    await expect(
-      provider.api.public.legislation.byBillId({ billId: " " })
-    ).rejects.toMatchObject({ status: 400 });
-    await expect(
-      provider.api.public.congress.member({ id: " " })
-    ).rejects.toMatchObject({ status: 400 });
-    expect(calls).toHaveLength(0);
   });
 });

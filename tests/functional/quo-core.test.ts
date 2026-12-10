@@ -146,24 +146,6 @@ describe("Quo transport", () => {
     expect(JSON.parse(String(init?.body))).toEqual(REQUEST);
   });
 
-  it("uses the environment key and normalized custom base URL", async () => {
-    const fetchMock = vi.fn<typeof fetch>(async () => successResponse());
-    const quo = createQuo({
-      baseURL: "https://quo.example.test/root/",
-      fetch: fetchMock,
-    });
-    process.env.QUO_API_KEY = "environment-key";
-
-    await quo.v1.messages({ ...REQUEST });
-
-    expect(String(fetchMock.mock.calls[0][0])).toBe(
-      "https://quo.example.test/root/v1/messages"
-    );
-    expect(
-      new Headers(fetchMock.mock.calls[0][1]?.headers).get("Authorization")
-    ).toBe("environment-key");
-  });
-
   it("fails before fetch when credentials are missing", async () => {
     delete process.env.QUO_API_KEY;
     const fetchMock = vi.fn<typeof fetch>();

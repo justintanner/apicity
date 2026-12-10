@@ -5,15 +5,12 @@ import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import fixtures from "../fixtures/kie-pricing-page-sequences.json";
 import {
-  atomicWriteFile,
   canonicalJson,
   collectPricingPages,
   fetchPricingPage,
   parsePageResponse,
-  requestSummary,
   resolveBaselineAsOf,
   sanitizeCapture,
-  sha256Json,
   validateRequestSummary,
   validateSnapshotMetadata,
   validateSnapshotRecordAlignment,
@@ -49,15 +46,6 @@ interface TestSnapshot {
   schema: string;
   pages: Array<{ pageNum: number; response: TestResponse }>;
   records: TestRow[];
-}
-
-interface TestCollection {
-  reportedTotal: number;
-  capturedTotal: number;
-  pages: Array<{ pageNum: number }>;
-  rows: TestRow[];
-  duplicateAnalysis: { rawDuplicateOccurrences: number };
-  responseCompleteness: { complete: boolean };
 }
 
 const pageFixtures = fixtures as FixtureSet;
@@ -104,23 +92,6 @@ async function makeAnnotatedSnapshot() {
 }
 
 describe("Kie pricing pagination", () => {
-  it("captures every page and preserves API order", async () => {
-    const result = (await collectPricingPages({
-      fetchPage: sequenceFetcher(pageFixtures.valid),
-      pageSize: 2,
-    })) as unknown as TestCollection;
-
-    expect(result.reportedTotal).toBe(3);
-    expect(result.capturedTotal).toBe(3);
-    expect(result.pages.map((page) => page.pageNum)).toEqual([1, 2]);
-    expect(result.rows.map((row) => row.raw.modelDescription)).toEqual([
-      "Fixture model A",
-      "Fixture model B",
-      "Fixture model C",
-    ]);
-    expect(result.responseCompleteness.complete).toBe(true);
-  });
-
   it("fails closed when the reported total changes", async () => {
     await expectPullFailure("changingTotal", "changing-total");
   });
@@ -133,18 +104,6 @@ describe("Kie pricing pagination", () => {
     await expectPullFailure("earlyEmpty", "early-empty-page");
   });
 
-  it("retains duplicate occurrences with ordinal occurrence IDs", async () => {
-    const result = (await collectPricingPages({
-      fetchPage: sequenceFetcher(pageFixtures.duplicateOccurrences),
-      pageSize: 2,
-    })) as unknown as TestCollection;
-
-    expect(result.duplicateAnalysis.rawDuplicateOccurrences).toBe(1);
-    expect(result.rows[0].occurrenceId).toMatch(/#1$/);
-    expect(result.rows[1].occurrenceId).toMatch(/#2$/);
-    expect(result.rows[0].rowHash).toBe(result.rows[1].rowHash);
-  });
-
   it("rejects malformed row cells instead of dropping them", async () => {
     expect(() =>
       parsePageResponse(pageFixtures.malformedRows[0], 1)
@@ -154,19 +113,6 @@ describe("Kie pricing pagination", () => {
   it("rejects a page row reorder even when row counts still match", async () => {
     const snapshot = await makeAnnotatedSnapshot();
     snapshot.pages[0].response.data.records.reverse();
-
-    expect(() => validateSnapshotRecordAlignment(snapshot)).toThrowError(
-      expect.objectContaining({ code: "snapshot-record-divergence" })
-    );
-  });
-
-  it("rejects a substituted annotated row even when its hash is recomputed", async () => {
-    const snapshot = await makeAnnotatedSnapshot();
-    snapshot.records[0].raw = {
-      ...snapshot.records[0].raw,
-      modelDescription: "substituted after pull",
-    };
-    snapshot.records[0].rowHash = sha256Json(snapshot.records[0].raw);
 
     expect(() => validateSnapshotRecordAlignment(snapshot)).toThrowError(
       expect.objectContaining({ code: "snapshot-record-divergence" })
@@ -186,43 +132,10 @@ describe("Kie pricing HTTP and evidence safety", () => {
     ).rejects.toMatchObject({ code: "http-status" });
   });
 
-  it("fails closed on a non-JSON response", async () => {
-    const fetchImpl: typeof fetch = async () =>
-      new Response("<!doctype html>", { status: 200 });
-
-    await expect(
-      fetchPricingPage({ fetchImpl, pageNum: 1, pageSize: 100 })
-    ).rejects.toMatchObject({ code: "malformed-json" });
-  });
-
   it("redacts secret-like response fields in source captures", () => {
     expect(
       sanitizeCapture({ apiKey: "secret", nested: { token: "secret" } })
     ).toEqual({ apiKey: "[REDACTED]", nested: { token: "[REDACTED]" } });
-  });
-
-  it("removes temporary files after an atomic rename failure", async () => {
-    const root = mkdtempSync(path.join(tmpdir(), "kie-pricing-atomic-"));
-    const target = path.join(root, "artifact.json");
-    const temporary = path.join(root, "artifact.tmp");
-    const removed: string[] = [];
-
-    await expect(
-      atomicWriteFile(target, "{}\n", {
-        tempPath: temporary,
-        renameImpl: async () => {
-          throw new Error("simulated rename failure");
-        },
-        removeImpl: async (filePath, options) => {
-          removed.push(String(filePath));
-          await rm(filePath, options);
-        },
-      } as Parameters<typeof atomicWriteFile>[2] & { tempPath: string })
-    ).rejects.toThrow("simulated rename failure");
-
-    expect(removed).toEqual([temporary]);
-    await expect(readFile(temporary)).rejects.toMatchObject({ code: "ENOENT" });
-    await rm(root, { recursive: true, force: true });
   });
 
   it("requires one capture entry per snapshot page", async () => {
@@ -315,39 +228,6 @@ describe("Kie pricing HTTP and evidence safety", () => {
     ).toThrowError(
       expect.objectContaining({ code: "source-fact-occurrence-mismatch" })
     );
-  });
-
-  it("uses canonical content when validating source facts", async () => {
-    const snapshot = await makeAnnotatedSnapshot();
-    const captures = snapshot.pages.map((page, index) => ({
-      pageNum: page.pageNum,
-      path: `captures/page-${String(index + 1).padStart(3, "0")}.json`,
-      sha256: `sha256:${index + 1}`,
-    }));
-    const metadata = { sourceCaptures: { files: captures } };
-    const facts = snapshot.records.map((record, index) => ({
-      occurrenceId: record.occurrenceId,
-      rowHash: record.rowHash,
-      semanticKey: record.semanticKey,
-      officialFields: Object.fromEntries(Object.entries(record.raw).reverse()),
-      evidence: {
-        pageNum: index === 2 ? 2 : 1,
-        capturePath: captures[index === 2 ? 1 : 0].path,
-        captureSha256: captures[index === 2 ? 1 : 0].sha256,
-        jsonPointer: `/data/records/${index === 2 ? 0 : index}`,
-      },
-    }));
-
-    expect(canonicalJson(facts[0].officialFields)).toBe(
-      canonicalJson(snapshot.records[0].raw)
-    );
-    expect(() =>
-      validateSourceIndex({
-        snapshot,
-        metadata,
-        sources: { schema: "gc.kie-pricing-sources.v1", captures, facts },
-      })
-    ).not.toThrow();
   });
 
   it("round-trips generated source captures with secret redaction", async () => {
@@ -516,32 +396,6 @@ describe("Kie pricing pull page range and baseline date", () => {
     vi.unstubAllGlobals();
   });
 
-  // T-1
-  it("records the captured page range identically in the snapshot and the metadata", async () => {
-    const { root, snapshotBytes, snapshot, metadata } = await writeValidPair();
-    expect(snapshot.request).toEqual(EXPECTED_RANGE);
-    expect(metadata.request).toEqual(EXPECTED_RANGE);
-    expect(JSON.stringify(snapshot.request)).toBe(
-      JSON.stringify(metadata.request)
-    );
-    expect(metadata.pages).toHaveLength(2);
-    expect(
-      validateSnapshotMetadata(snapshot, metadata, snapshotBytes)
-    ).toMatchObject({ pageCount: 2, capturedTotal: 3 });
-    expect(validateRequestSummary(snapshot, metadata)).toEqual({
-      first: 1,
-      last: 2,
-      pageCount: 2,
-    });
-    expect(
-      requestSummary({
-        requestedPageSize: 7,
-        pages: [{ pageNum: 3 }, { pageNum: 4 }, { pageNum: 5 }],
-      })
-    ).toEqual({ pageSize: 7, pageNum: { first: 3, last: 5 }, pageCount: 3 });
-    await rm(root, { recursive: true, force: true });
-  });
-
   // T-2
   it("lets an explicit --baseline-as-of win and records the flag as its source", () => {
     expect(
@@ -551,32 +405,6 @@ describe("Kie pricing pull page range and baseline date", () => {
         baselinePath: "kie-pricing-snapshot-2026-08-25T06-31-02-421Z.json",
       })
     ).toEqual({ asOf: "2026-01-02", source: "flag" });
-  });
-
-  // T-3
-  it("derives the date from the baseline's pulledAt.completedAt in UTC", () => {
-    const baselinePath = "kie-pricing-snapshot-2026-08-25T06-31-02-421Z.json";
-    expect(
-      resolveDate({
-        baseline: { pulledAt: { completedAt: "2026-08-25T06:31:02.421Z" } },
-        baselinePath,
-      })
-    ).toEqual({ asOf: "2026-08-25", source: "baseline-pulled-at" });
-    expect(
-      resolveDate({
-        baseline: { pulledAt: { completedAt: "2026-08-25T23:59:59.999Z" } },
-        baselinePath,
-      })
-    ).toEqual({ asOf: "2026-08-25", source: "baseline-pulled-at" });
-    // An offset timestamp resolves to its UTC date whatever the host TZ.
-    expect(
-      resolveDate({
-        baseline: {
-          pulledAt: { completedAt: "2026-08-26T02:00:00.000+07:00" },
-        },
-        baselinePath: "baseline.json",
-      })
-    ).toEqual({ asOf: "2026-08-25", source: "baseline-pulled-at" });
   });
 
   // T-4

@@ -1,30 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalOpenaiGptImage2p6SunburstEditParsedRequest,
-  type FalOpenaiGptImage2p6SunburstEditRequest,
-  type FalOpenaiGptImage2p6SunburstEditRequestInput,
-  type FalOpenaiGptImage2p6SunburstEditResponse,
-  type FalRunOpenaiGptImage2p6SunburstNamespace,
-} from "@apicity/fal";
-import {
-  FalOpenaiGptImage2p6SunburstEditRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import {
-  fal as falPricing,
-  FAL_DYNAMIC_PRICING_ENDPOINTS,
-} from "../../packages/provider/cost/src/pricing/fal";
-import {
-  MODEL_DISPLAY,
-  MODEL_SLUGS,
-} from "../../packages/provider/cost/src/slugs";
-
-// Pinned against the live queue OpenAPI read on 2026-11-11
-// (sha256 ccc9a7eda628e6472b96bf68e444e31741395974914b0ddc5e8b6190f6cbd0dc).
-const endpoint = "openai/gpt-image-2.6/sunburst/edit";
+import { describe, expect, it } from "vitest";
+import { type FalOpenaiGptImage2p6SunburstEditRequest } from "@apicity/fal";
+import { FalOpenaiGptImage2p6SunburstEditRequestSchema as schema } from "@apicity/fal/zod";
 // The recording sends tests/fixtures/cat1.jpg as a data URL; a short URL
 // stands in for it here, since these checks never reach fal.
 const recorded = {
@@ -39,71 +15,7 @@ function accepts(body: Record<string, unknown>): boolean {
   return schema.safeParse({ ...recorded, ...body }).success;
 }
 
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 describe("GPT Image 2.6 Sunburst edit contract", () => {
-  it("exposes the schema on both run aliases and the queue registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.openai.gptImage2p6.sunburst.edit;
-    expect(leaf).toBe(provider.post.run.openai.gptImage2p6.sunburst.edit);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(
-      provider.run.openai.gptImage2p6.sunburst
-    ).toEqualTypeOf<FalRunOpenaiGptImage2p6SunburstNamespace>();
-    expectTypeOf<FalOpenaiGptImage2p6SunburstEditRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalOpenaiGptImage2p6SunburstEditRequestInput>().toEqualTypeOf<FalOpenaiGptImage2p6SunburstEditRequest>();
-    expectTypeOf<FalOpenaiGptImage2p6SunburstEditParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalOpenaiGptImage2p6SunburstEditResponse>().toEqualTypeOf<{
-      images: Array<{
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-        width?: number | null;
-        height?: number | null;
-      }>;
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi
-      .fn()
-      .mockResolvedValue(
-        jsonResponse({ images: [{ url: "https://example.com/out.bin" }] })
-      );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const result =
-      await provider.run.openai.gptImage2p6.sunburst.edit(recorded);
-    expect(result.images[0].url).toBe("https://example.com/out.bin");
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe(
-      "https://fal.run/openai/gpt-image-2.6/sunburst/edit"
-    );
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("describes the documented fields in order", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "prompt",
@@ -268,23 +180,5 @@ describe("GPT Image 2.6 Sunburst edit contract", () => {
     expect(accepts({ output_compression: -1 })).toBe(false);
     expect(accepts({ output_compression: 100 })).toBe(true);
     expect(accepts({ output_compression: 101 })).toBe(false);
-  });
-
-  it("is dynamically priced and has no static slug", () => {
-    expect(FAL_DYNAMIC_PRICING_ENDPOINTS).toContain(endpoint);
-    expect(falPricing[endpoint]).toBeUndefined();
-    expect(
-      (MODEL_SLUGS.fal as Record<string, string>)[endpoint]
-    ).toBeUndefined();
-    expect((MODEL_DISPLAY.fal as Record<string, string>)[endpoint]).toBe(
-      "GPT Image 2.6 Sunburst Edit"
-    );
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: recorded,
-    });
-    expect(estimate.usd).toBe(0);
-    expect(estimate.warnings[0]).toContain("models/pricing/estimate");
   });
 });

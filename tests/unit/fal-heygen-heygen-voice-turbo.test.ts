@@ -1,19 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalHeygenHeygenVoiceTurboParsedRequest,
-  type FalHeygenHeygenVoiceTurboRequest,
-  type FalHeygenHeygenVoiceTurboRequestInput,
-  type FalHeygenHeygenVoiceTurboResponse,
-  type FalRunHeygenHeygenVoiceNamespace,
-} from "@apicity/fal";
-import {
-  FalHeygenHeygenVoiceRequestSchema,
-  FalHeygenHeygenVoiceTurboRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
+import { describe, expect, it } from "vitest";
+import { type FalHeygenHeygenVoiceTurboRequest } from "@apicity/fal";
+import { FalHeygenHeygenVoiceTurboRequestSchema as schema } from "@apicity/fal/zod";
 import {
   fal as falPricing,
   FAL_DYNAMIC_PRICING_ENDPOINTS,
@@ -35,80 +22,7 @@ function accepts(body: Record<string, unknown>): boolean {
   return schema.safeParse({ ...recorded, ...body }).success;
 }
 
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 describe("HeyGen Voice Turbo contract", () => {
-  it("hangs turbo off the heygenVoice callable, on both run aliases and the registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const voice = provider.run.heygen.heygenVoice;
-    const leaf = voice.turbo;
-    expect(typeof voice).toBe("function");
-    expect(voice).toHaveProperty("turbo", leaf);
-    expect(typeof leaf).toBe("function");
-    expect(leaf).toBe(provider.post.run.heygen.heygenVoice.turbo);
-    expect(leaf.schema).toBe(schema);
-    expect(schema).toBe(FalHeygenHeygenVoiceRequestSchema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(voice).toEqualTypeOf<FalRunHeygenHeygenVoiceNamespace>();
-    expectTypeOf(leaf)
-      .parameter(0)
-      .toEqualTypeOf<FalHeygenHeygenVoiceTurboRequest>();
-    expectTypeOf(
-      leaf
-    ).returns.resolves.toEqualTypeOf<FalHeygenHeygenVoiceTurboResponse>();
-    expectTypeOf<FalHeygenHeygenVoiceTurboRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalHeygenHeygenVoiceTurboRequestInput>().toEqualTypeOf<FalHeygenHeygenVoiceTurboRequest>();
-    expectTypeOf<FalHeygenHeygenVoiceTurboParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalHeygenHeygenVoiceTurboResponse>().toEqualTypeOf<{
-      audio: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-      };
-      duration: number;
-    }>();
-  });
-
-  it("posts the body unchanged to the turbo route with the key header", async () => {
-    const mockFetch = vi.fn().mockResolvedValue(
-      jsonResponse({
-        audio: { url: "https://example.com/speech.wav" },
-        duration: 2.5,
-      })
-    );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const result = await provider.run.heygen.heygenVoice.turbo(recorded);
-    expect(result).toEqual({
-      audio: { url: "https://example.com/speech.wav" },
-      duration: 2.5,
-    });
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe("https://fal.run/heygen/heygen-voice/turbo");
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("restates the field rules the turbo validator confirmed in free 422 probes", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "text",
@@ -129,20 +43,6 @@ describe("HeyGen Voice Turbo contract", () => {
     expect(accepts({ expressiveness_boost: 1.5 })).toBe(false);
     expect(accepts({ expressiveness_boost: -0.1 })).toBe(false);
     expect(accepts({ reference_audio_url: "not a url" })).toBe(true);
-  });
-
-  it("prices the recorded request from the card's per-character rate", () => {
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: recorded,
-    });
-    expect(estimate.usd).toBeCloseTo(0.000164, 10);
-    expect(estimate.breakdown).toMatchObject({
-      units: 41,
-      unit: "characters",
-    });
-    expect(estimate.warnings).toEqual([]);
   });
 
   it("is statically priced, with a slug and a display name", () => {

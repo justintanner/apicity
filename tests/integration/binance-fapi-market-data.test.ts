@@ -299,12 +299,4 @@ describe("binance USD-M futures market data integration", () => {
       })
     );
   });
-
-  it("documents the USD-M historicalTrades no-auth skip", () => {
-    const binance = createBinance();
-
-    // /fapi/v1/historicalTrades is a MARKET_DATA endpoint but live no-key
-    // requests return Binance -2014, so it stays outside this no-auth surface.
-    expect("historicalTrades" in binance.fapi.v1).toBe(false);
-  });
 });

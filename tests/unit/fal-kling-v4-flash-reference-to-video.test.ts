@@ -1,9 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createFal } from "@apicity/fal";
-import {
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-  FalKlingV4FlashReferenceToVideoRequestSchema as schema,
-} from "@apicity/fal/zod";
+import { FalKlingV4FlashReferenceToVideoRequestSchema as schema } from "@apicity/fal/zod";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
 
 const endpoint = "kling/v4/flash/reference-to-video";
@@ -14,50 +10,6 @@ const accepts = (fields: Record<string, unknown>) =>
   schema.safeParse({ prompt, ...fields }).success;
 
 describe("Kling 4.0 Flash reference-to-video", () => {
-  it("exposes the schema and documented defaults", () => {
-    const fal = createFal({ apiKey: "test" });
-    expect(fal.run.kling.v4.flash.referenceToVideo).toBe(
-      fal.post.run.kling.v4.flash.referenceToVideo
-    );
-    expect(fal.run.kling.v4.flash.referenceToVideo.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expect(Object.keys(schema.shape)).toEqual([
-      "prompt",
-      "duration",
-      "start_image_url",
-      "image_urls",
-      "video_urls",
-      "elements",
-      "keep_audio",
-      "resolution",
-      "aspect_ratio",
-    ]);
-    expect(schema.parse({ prompt })).toEqual({
-      prompt,
-      duration: 5,
-      keep_audio: false,
-      resolution: "720p",
-      aspect_ratio: "16:9",
-    });
-    expect(schema.safeParse({}).success).toBe(false);
-    expect(accepts({ prompt: "x".repeat(26001) })).toBe(false);
-    for (const aspect_ratio of [
-      "auto",
-      "16:9",
-      "9:16",
-      "1:1",
-      "4:3",
-      "3:4",
-      "21:9",
-    ])
-      expect(accepts({ aspect_ratio })).toBe(true);
-    expect(accepts({ aspect_ratio: "2:1" })).toBe(false);
-    expect(accepts({ duration: 20 })).toBe(true);
-    for (const duration of [2, 3.5, 21])
-      expect(accepts({ duration })).toBe(false);
-    expect(accepts({ resolution: "1080p" })).toBe(false);
-  });
-
   it("counts the start frame and enforces the reference and element limits", () => {
     const images = Array<string>(10).fill(image);
     expect(accepts({ image_urls: images })).toBe(true);

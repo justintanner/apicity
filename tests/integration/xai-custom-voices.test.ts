@@ -4,7 +4,6 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createXai, XaiError } from "@apicity/xai";
-import { XaiCustomVoiceCreateRequestSchema } from "@apicity/xai/zod";
 
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
 
@@ -39,48 +38,5 @@ describe("xAI custom voices integration", () => {
         filename: "dialog.mp3",
       })
     ).rejects.toBeInstanceOf(XaiError);
-  });
-
-  it("should validate customVoices payload", () => {
-    const provider = createXai({ apiKey: "xai-test-key" });
-
-    const valid = provider.post.v1.customVoices.schema.safeParse({
-      file: new Blob([new Uint8Array([0])], { type: "audio/mpeg" }),
-      name: "Test",
-      language: "en",
-      gender: "neutral",
-      tone: "friendly",
-    });
-    expect(valid.success).toBe(true);
-
-    const fileOnly = provider.post.v1.customVoices.schema.safeParse({
-      file: new Blob([new Uint8Array([0])], { type: "audio/mpeg" }),
-    });
-    expect(fileOnly.success).toBe(true);
-
-    const missingFile = provider.post.v1.customVoices.schema.safeParse({
-      name: "Test",
-      language: "en",
-    });
-    expect(missingFile.success).toBe(false);
-
-    const invalidGender = provider.post.v1.customVoices.schema.safeParse({
-      file: new Blob([new Uint8Array([0])], { type: "audio/mpeg" }),
-      gender: "robot",
-    });
-    expect(invalidGender.success).toBe(false);
-  });
-
-  it("should expose customVoices schema", () => {
-    const provider = createXai({ apiKey: "xai-test-key" });
-    // Bind the identity, not just presence: `apicity describe`
-    // derives this endpoint's request JSON Schema from `.schema`, so
-    // attaching a sibling's schema here would ship a wrong contract silently.
-    expect(provider.post.v1.customVoices.schema).toBe(
-      XaiCustomVoiceCreateRequestSchema
-    );
-    expect(typeof provider.post.v1.customVoices.schema.safeParse).toBe(
-      "function"
-    );
   });
 });

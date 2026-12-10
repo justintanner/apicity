@@ -1,16 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalSeedreamV55EditParsedRequest,
-  type FalSeedreamV55EditRequest,
-  type FalSeedreamV55EditRequestInput,
-  type FalSeedreamV55EditResponse,
-} from "@apicity/fal";
-import {
-  FalSeedreamV55EditRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
+import { describe, expect, it } from "vitest";
+import { type FalSeedreamV55EditRequest } from "@apicity/fal";
+import { FalSeedreamV55EditRequestSchema as schema } from "@apicity/fal/zod";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
 import { fal as falPricing } from "../../packages/provider/cost/src/pricing/fal";
 import {
@@ -32,57 +22,6 @@ function estimate(payload: Record<string, unknown>) {
 }
 
 describe("Seedream 5.5 edit contract", () => {
-  it("exposes the edit leaf on seedream.v5p5", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.bytedance.seedream.v5p5.edit;
-    expect(provider.run.bytedance.seedream.v5).toHaveProperty("pro");
-    expect(leaf).toBe(provider.post.run.bytedance.seedream.v5p5.edit);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf<FalSeedreamV55EditRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalSeedreamV55EditRequestInput>().toEqualTypeOf<FalSeedreamV55EditRequest>();
-    expectTypeOf<FalSeedreamV55EditParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalSeedreamV55EditResponse>().toEqualTypeOf<{
-      images: Array<{
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-        width?: number | null;
-        height?: number | null;
-      }>;
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi.fn().mockResolvedValue(
-      new Response(
-        JSON.stringify({ images: [{ url: "https://example.com/out.png" }] }),
-        {
-          status: 200,
-          headers: { "Content-Type": "application/json" },
-        }
-      )
-    );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    await provider.run.bytedance.seedream.v5p5.edit(recorded);
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [string, RequestInit];
-    expect(url).toBe("https://fal.run/bytedance/seedream/v5.5/edit");
-    expect(init.method).toBe("POST");
-    expect(new Headers(init.headers).get("Authorization")).toBe(
-      "Key fal-test-key"
-    );
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("keeps the OpenAPI field order and non-billing descriptions", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "prompt",

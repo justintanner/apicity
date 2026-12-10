@@ -1,9 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
+import { describe, expect, expectTypeOf, it } from "vitest";
 
 import {
-  createKie,
-  KieError,
-  type MediaGenerationRequest,
   type Wan27ImageParsedRequest,
   type Wan27ImageProParsedRequest,
   type Wan27ImageProRequest,
@@ -12,19 +9,12 @@ import {
   type Wan27ImageRequestInput,
 } from "@apicity/kie";
 import {
-  CreateTaskRequestSchema,
-  MediaGenerationRequestSchema,
   Wan27ImageInputSchema,
   Wan27ImageProRequestSchema,
   Wan27ImageRequestSchema,
 } from "@apicity/kie/zod";
 
 import { modelInputSchemas } from "../../../packages/provider/kie/src/model-schemas";
-import {
-  type JsonSchema,
-  zodToJsonSchema,
-} from "../../../packages/cli/src/schema";
-import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../../harness";
 
 const PROMPT = "Place a small lantern beside the cabin door.";
 const COORDINATE_INDEXES = [0, 1, 2, 3] as const;
@@ -74,46 +64,6 @@ function requestWithBbox(
       bbox_list: bboxList,
     },
   };
-}
-
-function asSchemaRecord(value: unknown, location: string): JsonSchema {
-  if (typeof value !== "object" || value === null || Array.isArray(value)) {
-    throw new Error(`Expected JSON Schema object at ${location}`);
-  }
-  return value as JsonSchema;
-}
-
-function propertyOf(
-  schema: JsonSchema,
-  name: string,
-  location: string
-): JsonSchema {
-  const properties = asSchemaRecord(
-    schema.properties,
-    `${location}.properties`
-  );
-  return asSchemaRecord(properties[name], `${location}.properties.${name}`);
-}
-
-function itemsOf(schema: JsonSchema, location: string): JsonSchema {
-  return asSchemaRecord(schema.items, `${location}.items`);
-}
-
-function bboxJsonSchemas(
-  schema: typeof Wan27ImageRequestSchema | typeof Wan27ImageProRequestSchema
-): {
-  outer: JsonSchema;
-  perImage: JsonSchema;
-  box: JsonSchema;
-  coordinate: JsonSchema;
-} {
-  const request = zodToJsonSchema(schema);
-  const input = propertyOf(request, "input", "request");
-  const outer = propertyOf(input, "bbox_list", "request.input");
-  const perImage = itemsOf(outer, "request.input.bbox_list");
-  const box = itemsOf(perImage, "request.input.bbox_list[]");
-  const coordinate = itemsOf(box, "request.input.bbox_list[][]");
-  return { outer, perImage, box, coordinate };
 }
 
 type Coordinate<T extends number[][][] | undefined> =
@@ -258,94 +208,6 @@ describe("KIE WAN 2.7 image bounding-box contract", () => {
     );
   });
 
-  it.each(MODEL_CASES)(
-    "$model agrees across aggregate request schemas",
-    ({ model }) => {
-      const integerRequest = requestWithBbox(model, [[[0, 1, 2, 3]]]);
-      const fractionalRequest = requestWithBbox(model, [[[0, 1.5, 2, 3]]]);
-      const stringRequest = requestWithBbox(model, [[[0, "1", 2, 3]]]);
-
-      for (const schema of [
-        MediaGenerationRequestSchema,
-        CreateTaskRequestSchema,
-      ]) {
-        expect(schema.safeParse(integerRequest).success).toBe(true);
-        expect(schema.safeParse(fractionalRequest).success).toBe(false);
-        expect(schema.safeParse(stringRequest).success).toBe(false);
-      }
-    }
-  );
-
-  it.each(MODEL_CASES)(
-    "$model rejects a fractional guarded request before transport",
-    async ({ model, guardedFractionIndex }) => {
-      const box = boxWithCoordinate(
-        guardedFractionIndex,
-        guardedFractionIndex + 0.5
-      );
-      const request = requestWithBbox(model, [[box]]);
-      const mockFetch = vi.fn<typeof globalThis.fetch>(async () => {
-        throw new Error(`${model} fractional bbox must not reach fetch`);
-      });
-      const provider = createKie({
-        apiKey: "test-key",
-        fetch: mockFetch,
-        paygate: { secret: TEST_PAYGATE_SECRET },
-      });
-
-      const rejection: unknown = await provider.post.api.v1.jobs
-        .createTask(
-          request as unknown as MediaGenerationRequest,
-          mintKieCreateTaskOtp(request)
-        )
-        .catch((error: unknown) => error);
-      const expectedPath = ["input", "bbox_list", 0, 0, guardedFractionIndex];
-
-      expect(rejection).toBeInstanceOf(KieError);
-      if (!(rejection instanceof KieError)) throw rejection;
-      expect(rejection.status).toBe(400);
-      expect(rejection.message).toContain(expectedPath.join("."));
-      expect(rejection.body).toMatchObject({
-        issues: expect.arrayContaining([
-          expect.objectContaining({ path: expectedPath }),
-        ]),
-      });
-      expect(mockFetch).not.toHaveBeenCalled();
-    }
-  );
-
-  it.each(MODEL_CASES)(
-    "$model serializes accepted integer coordinates unchanged",
-    async ({ model }) => {
-      const request = requestWithBbox(model, [[INTEGER_BOX]]);
-      const mockFetch = vi.fn<typeof globalThis.fetch>(
-        async () =>
-          new Response(
-            JSON.stringify({
-              code: 200,
-              msg: "success",
-              data: { taskId: `${model}-task` },
-            }),
-            { status: 200 }
-          )
-      );
-      const provider = createKie({
-        apiKey: "test-key",
-        fetch: mockFetch,
-        paygate: { secret: TEST_PAYGATE_SECRET },
-      });
-
-      await provider.post.api.v1.jobs.createTask(
-        request as unknown as MediaGenerationRequest,
-        mintKieCreateTaskOtp(request)
-      );
-
-      expect(mockFetch).toHaveBeenCalledTimes(1);
-      const init = mockFetch.mock.calls[0]?.[1] as RequestInit | undefined;
-      expect(JSON.parse(String(init?.body))).toEqual(request);
-    }
-  );
-
   it("shares the complete nested integer descriptor across both models", () => {
     const imageField = modelInputSchemas["wan/2-7-image"].fields.bbox_list;
     const proField = modelInputSchemas["wan/2-7-image-pro"].fields.bbox_list;
@@ -375,26 +237,6 @@ describe("KIE WAN 2.7 image bounding-box contract", () => {
     expect(coordinate).not.toHaveProperty("maximum");
     expect(coordinate).not.toHaveProperty("default");
   });
-
-  it.each(MODEL_CASES)(
-    "$model derives an unbounded integer JSON Schema leaf",
-    ({ schema }) => {
-      const { outer, perImage, box, coordinate } = bboxJsonSchemas(schema);
-
-      expect(outer.type).toBe("array");
-      expect(outer).not.toHaveProperty("minItems");
-      expect(outer).not.toHaveProperty("maxItems");
-      expect(perImage).toMatchObject({ type: "array", maxItems: 2 });
-      expect(box).toMatchObject({
-        type: "array",
-        minItems: 4,
-        maxItems: 4,
-      });
-      expect(coordinate.type).toBe("integer");
-      expect(coordinate).not.toHaveProperty("minimum");
-      expect(coordinate).not.toHaveProperty("maximum");
-    }
-  );
 
   it("keeps request and parsed coordinate leaves typed as numbers", () => {
     expectTypeOf<

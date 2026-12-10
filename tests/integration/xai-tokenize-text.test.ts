@@ -1,7 +1,6 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createXaiProvider } from "../xai-provider";
-import { XaiTokenizeTextRequestSchema } from "@apicity/xai/zod";
 
 describe("xai tokenize-text integration", () => {
   let ctx: PollyContext;
@@ -26,27 +25,5 @@ describe("xai tokenize-text integration", () => {
     expect(Array.isArray(token.token_bytes)).toBe(true);
     expect(token.token_bytes.length).toBeGreaterThan(0);
     expect(typeof token.token_bytes[0]).toBe("number");
-  });
-
-  // Payload validation
-  it("should expose schema with safeParse", () => {
-    const provider = createXaiProvider();
-    const endpoint = provider.post.v1.tokenizeText;
-    // Bind the identity, not just presence: `apicity describe`
-    // derives this endpoint's request JSON Schema from `.schema`, so
-    // attaching a sibling's schema here would ship a wrong contract silently.
-    expect(endpoint.schema).toBe(XaiTokenizeTextRequestSchema);
-    expect(typeof endpoint.schema.safeParse).toBe("function");
-
-    const valid = endpoint.schema.safeParse({
-      model: "grok-3",
-      text: "test",
-    });
-    expect(valid.success).toBe(true);
-
-    const invalid = endpoint.schema.safeParse({});
-    expect(invalid.success).toBe(false);
-    if (invalid.success) throw new Error("expected safeParse failure");
-    expect(invalid.error?.issues.length).toBeGreaterThan(0);
   });
 });

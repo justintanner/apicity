@@ -1,19 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { createFal } from "@apicity/fal";
-import {
-  FalXaiGrokImagineVideoV1p5LiteTextToVideoRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
+import { FalXaiGrokImagineVideoV1p5LiteTextToVideoRequestSchema as schema } from "@apicity/fal/zod";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
 const endpoint = "xai/grok-imagine-video/v1.5/lite/text-to-video";
 describe("Grok 1.5 Lite text-to-video", () => {
-  it("registers the leaf, aliases, and queue schema", () => {
-    const p = createFal({ apiKey: "test-key" });
-    const leaf = p.run.xai.grokImagineVideo.v1p5.lite.textToVideo;
-    expect(leaf).toBe(p.post.run.xai.grokImagineVideo.v1p5.lite.textToVideo);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-  });
   it("uses six seconds, 720p, and 16:9 by default", () =>
     expect(schema.parse({ prompt: "Panda" })).toEqual({
       prompt: "Panda",

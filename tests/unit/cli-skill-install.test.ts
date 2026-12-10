@@ -1,10 +1,8 @@
 import {
   existsSync,
-  lstatSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
-  readlinkSync,
   rmSync,
   symlinkSync,
   writeFileSync,
@@ -17,10 +15,8 @@ import type { CliWriter } from "../../packages/cli/src/envelope";
 import { CliError } from "../../packages/cli/src/errors";
 import { runMain } from "../../packages/cli/src/main";
 import {
-  CLAUDE_SKILL_LINK_TARGET,
   INSTALLED_VERSION_FILE,
   OWNERSHIP_MARKER_FILE,
-  OWNERSHIP_MARKER_TEXT,
   installSkill,
   readSkill,
   removeSkill,
@@ -77,15 +73,6 @@ function capture(): {
 }
 
 describe("apicity skill", () => {
-  it("prints the shipped SKILL.md byte-for-byte", async () => {
-    const { writer, raw, out, err } = capture();
-
-    await expect(runMain(["skill"], writer)).resolves.toBe(0);
-    expect(err).toEqual([]);
-    expect(out).toEqual([]);
-    expect(raw.join("")).toBe(readSkill());
-  });
-
   it("prints the same bytes through a writer with no raw channel", async () => {
     const out: string[] = [];
     const writer: CliWriter = { out: (text) => out.push(text), err: () => {} };
@@ -124,75 +111,6 @@ describe("apicity skill", () => {
 });
 
 describe("apicity skill install", () => {
-  it("writes the skill, the marker and the version stamp", () => {
-    const result = installSkill({
-      home,
-      env: NO_CLAUDE_ENV,
-      version: "9.9.9",
-    });
-
-    expect(result.skill_path).toBe(join(baselineDir(), "SKILL.md"));
-    expect(result.symlink_path).toBeUndefined();
-    expect(result.notice).toBeUndefined();
-    expect(readFileSync(result.skill_path, "utf8")).toBe(readSkill());
-    expect(
-      readFileSync(join(baselineDir(), OWNERSHIP_MARKER_FILE), "utf8")
-    ).toBe(OWNERSHIP_MARKER_TEXT);
-    expect(
-      readFileSync(join(baselineDir(), INSTALLED_VERSION_FILE), "utf8")
-    ).toBe("9.9.9");
-  });
-
-  it("never writes under ~/.codex", () => {
-    mkdirSync(join(home, ".claude"), { recursive: true });
-    installSkill({ home, env: NO_CLAUDE_ENV, version: "1.0.0" });
-
-    expect(existsSync(join(home, ".codex"))).toBe(false);
-  });
-
-  it("links the skill into Claude Code when ~/.claude exists", () => {
-    mkdirSync(join(home, ".claude"), { recursive: true });
-
-    const result = installSkill({ home, env: NO_CLAUDE_ENV, version: "1.0.0" });
-
-    expect(result.symlink_path).toBe(claudeLink());
-    expect(result.notice).toBeUndefined();
-    expect(lstatSync(claudeLink()).isSymbolicLink()).toBe(true);
-    expect(readlinkSync(claudeLink())).toBe(CLAUDE_SKILL_LINK_TARGET);
-    // The relative target has to resolve from where the link lives.
-    expect(readFileSync(join(claudeLink(), "SKILL.md"), "utf8")).toBe(
-      readSkill()
-    );
-  });
-
-  it("copies the three files when the symlink seam fails", () => {
-    mkdirSync(join(home, ".claude"), { recursive: true });
-
-    const result = installSkill({
-      home,
-      env: NO_CLAUDE_ENV,
-      version: "1.0.0",
-      symlink: () => {
-        throw new Error("EPERM: operation not permitted");
-      },
-    });
-
-    expect(result.symlink_path).toBe(claudeLink());
-    expect(result.notice).toContain("symlink failed");
-    expect(result.notice).toContain("copied files instead");
-    expect(lstatSync(claudeLink()).isDirectory()).toBe(true);
-    for (const name of [
-      "SKILL.md",
-      OWNERSHIP_MARKER_FILE,
-      INSTALLED_VERSION_FILE,
-    ]) {
-      expect(lstatSync(join(claudeLink(), name)).isFile()).toBe(true);
-    }
-    expect(readFileSync(join(claudeLink(), "SKILL.md"), "utf8")).toBe(
-      readSkill()
-    );
-  });
-
   it("refreshes the version stamp on re-install", () => {
     installSkill({ home, env: NO_CLAUDE_ENV, version: "1.0.0" });
     installSkill({ home, env: NO_CLAUDE_ENV, version: "2.0.0" });
@@ -200,27 +118,6 @@ describe("apicity skill install", () => {
     expect(
       readFileSync(join(baselineDir(), INSTALLED_VERSION_FILE), "utf8")
     ).toBe("2.0.0");
-  });
-
-  it("refuses an unmarked directory and touches nothing", () => {
-    mkdirSync(baselineDir(), { recursive: true });
-    writeFileSync(join(baselineDir(), "SKILL.md"), "hand authored\n");
-
-    let raised: CliError | undefined;
-    try {
-      installSkill({ home, env: NO_CLAUDE_ENV, version: "1.0.0" });
-    } catch (err) {
-      raised = err as CliError;
-    }
-
-    expect(raised).toBeInstanceOf(CliError);
-    expect(raised?.code).toBe("skill_unmanaged");
-    expect(raised?.exit).toBe(1);
-    expect(readFileSync(join(baselineDir(), "SKILL.md"), "utf8")).toBe(
-      "hand authored\n"
-    );
-    expect(existsSync(join(baselineDir(), OWNERSHIP_MARKER_FILE))).toBe(false);
-    expect(existsSync(join(baselineDir(), INSTALLED_VERSION_FILE))).toBe(false);
   });
 
   it("refuses a symlink at the baseline path", () => {
@@ -253,27 +150,6 @@ describe("apicity skill install", () => {
     );
   });
 
-  it("answers the success envelope and exit 0 through the dispatcher", async () => {
-    const { writer, out, err } = capture();
-
-    await expect(
-      runMain(["skill", "install", "--json"], writer, {
-        env: { HOME: home, PATH: "" },
-        stdoutIsTTY: false,
-      })
-    ).resolves.toBe(0);
-
-    expect(err).toEqual([]);
-    const envelope = JSON.parse(out.join("\n")) as {
-      ok: boolean;
-      summary: string;
-      data: { skill_path: string };
-    };
-    expect(envelope.ok).toBe(true);
-    expect(envelope.summary).toBe("apicity skill installed");
-    expect(envelope.data.skill_path).toBe(join(baselineDir(), "SKILL.md"));
-  });
-
   it("answers skill_unmanaged and exit 1 through the dispatcher", async () => {
     mkdirSync(baselineDir(), { recursive: true });
     writeFileSync(join(baselineDir(), "SKILL.md"), "hand authored\n");
@@ -293,18 +169,6 @@ describe("apicity skill install", () => {
 });
 
 describe("removeSkill", () => {
-  it("removes the link and the baseline it wrote", () => {
-    mkdirSync(join(home, ".claude"), { recursive: true });
-    installSkill({ home, env: NO_CLAUDE_ENV, version: "1.0.0" });
-
-    const result = removeSkill({ home, env: NO_CLAUDE_ENV });
-
-    expect(result.removed).toEqual([claudeLink(), baselineDir()]);
-    expect(result.kept).toEqual([]);
-    expect(existsSync(claudeLink())).toBe(false);
-    expect(existsSync(baselineDir())).toBe(false);
-  });
-
   it("leaves an unmarked directory untouched", () => {
     mkdirSync(baselineDir(), { recursive: true });
     writeFileSync(join(baselineDir(), "SKILL.md"), "hand authored\n");

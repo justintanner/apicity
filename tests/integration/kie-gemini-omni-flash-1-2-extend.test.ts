@@ -120,33 +120,4 @@ describe("kie google/gemini-omni-flash-1-2-extend integration", () => {
     expect(info.msg).toBe("recordInfo is null");
     expect(info.data).toBeNull();
   });
-
-  it("should validate payload via schema", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-    const schema = provider.post.api.v1.jobs.createTask.schema;
-
-    expect(
-      schema.safeParse({
-        model: "google/gemini-omni-flash-1-2-extend",
-        input: {
-          task_id: "task-source",
-          prompt: "Then it rains.",
-          duration: 3,
-        },
-      }).success
-    ).toBe(true);
-
-    // duration is the added seconds, 3-10.
-    const tooLong = {
-      model: "google/gemini-omni-flash-1-2-extend",
-      input: { task_id: "task-source", prompt: "Then it rains.", duration: 11 },
-    };
-    expect(
-      GoogleGeminiOmniFlash12ExtendRequestSchema.safeParse(tooLong).success
-    ).toBe(false);
-    expect(schema.safeParse(tooLong).success).toBe(false);
-  });
 });

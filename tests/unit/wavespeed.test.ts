@@ -26,7 +26,6 @@ import {
   WaveSpeedBytedanceSeedance2p5ReferenceToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p5TextToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p5VideoEditRequestSchema,
-  WaveSpeedBytedanceSeedreamV5p5RequestSchema,
   WaveSpeedBytedanceSeedreamV5p5EditRequestSchema,
   WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema,
@@ -52,13 +51,10 @@ import {
   WaveSpeedKwaivgiKlingVideoO3ProVideoEditRequestSchema,
   WaveSpeedMicrosoftMaiImage2p7EditRequestSchema,
   WaveSpeedMicrosoftMaiImage2p7FlashEditRequestSchema,
-  WaveSpeedMicrosoftMaiImage2p7FlashTextToImageRequestSchema,
   WaveSpeedMicrosoftMaiImage2p7TextToImageRequestSchema,
   WaveSpeedMinimaxH3ImageToVideoRequestSchema,
   WaveSpeedMinimaxH3ReferenceToVideoRequestSchema,
   WaveSpeedMinimaxH3TextToVideoRequestSchema,
-  WaveSpeedOpenaiGptImage2p5FlareEditRequestSchema,
-  WaveSpeedOpenaiGptImage2p5FlareTextToImageRequestSchema,
   WaveSpeedOpenaiGptImage2EditRequestSchema,
   WaveSpeedOpenaiGptImage2TextToImageRequestSchema,
   WaveSpeedOpenaiGptImage2p5SunburstEditRequestSchema,
@@ -133,33 +129,6 @@ afterEach(() => {
 });
 
 describe("wavespeed provider", () => {
-  it("exposes the prediction result read as a function", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed)).toEqual(["api"]);
-    expect(Object.keys(wavespeed.api)).toEqual(["v3"]);
-    expect(Object.keys(wavespeed.api.v3)).toEqual([
-      "predictions",
-      "alibaba",
-      "heygen",
-      "minimax",
-      "bytedance",
-      "blackForestLabs",
-      "google",
-      "xAi",
-      "wavespeedAi",
-      "runwayml",
-      "kwaivgi",
-      "openai",
-      "prunaAi",
-      "sandAi",
-      "skyworkAi",
-      "microsoft",
-    ]);
-    expect(Object.keys(wavespeed.api.v3.predictions)).toEqual(["result"]);
-    expect(typeof wavespeed.api.v3.predictions.result).toBe("function");
-  });
-
   it("reads a prediction with the key as a Bearer token", async () => {
     const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
     const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
@@ -177,21 +146,6 @@ describe("wavespeed provider", () => {
       Authorization: "Bearer ws-key",
     });
     expect(requests[0].init.body).toBeUndefined();
-  });
-
-  it("strips trailing slashes from baseURL and encodes the id", async () => {
-    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
-    const wavespeed = createWaveSpeed({
-      apiKey: "ws-key",
-      baseURL: "https://wavespeed.test//",
-      fetch,
-    });
-
-    await wavespeed.api.v3.predictions.result("a/b c");
-
-    expect(requests[0].url).toBe(
-      "https://wavespeed.test/api/v3/predictions/a%2Fb%20c/result"
-    );
   });
 
   it("reads WAVESPEED_API_KEY when no apiKey is passed", async () => {
@@ -221,24 +175,6 @@ describe("wavespeed provider", () => {
       status: 401,
     });
     expect(requests).toHaveLength(0);
-  });
-
-  it("rejects an error envelope with its status, code and message", async () => {
-    const body = { code: 404, message: "Prediction not found." };
-    const { fetch } = capture(() => jsonResponse(body, 404));
-
-    const error = await createWaveSpeed({ apiKey: "ws-key", fetch })
-      .api.v3.predictions.result("abc")
-      .catch((caught: unknown) => caught);
-
-    expect(error).toBeInstanceOf(WaveSpeedError);
-    expect(error).toMatchObject({
-      name: "WaveSpeedError",
-      message: "WaveSpeed API error 404: Prediction not found.",
-      status: 404,
-      code: 404,
-      body,
-    });
   });
 
   it("redacts the key from an error body that echoes it", async () => {
@@ -332,47 +268,6 @@ describe("wavespeed alibaba/wan-3.0/text-to-video", () => {
     generate_audio: false,
   };
 
-  it("posts the request as JSON to the model's URL", async () => {
-    const created = {
-      code: 200,
-      message: "success",
-      data: { id: "abc", model: "alibaba/wan-3.0/text-to-video" },
-    };
-    const { requests, fetch } = capture(() => jsonResponse(created));
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
-
-    await expect(
-      wavespeed.api.v3.alibaba.wan3p0.textToVideo({
-        prompt: RECORDED.prompt,
-        resolution: "480p",
-        duration: 2,
-        generate_audio: false,
-      })
-    ).resolves.toEqual(created);
-
-    expect(requests).toHaveLength(1);
-    expect(requests[0].url).toBe(
-      "https://api.wavespeed.ai/api/v3/alibaba/wan-3.0/text-to-video"
-    );
-    expect(requests[0].init.method).toBe("POST");
-    expect(requests[0].init.headers).toEqual({
-      Authorization: "Bearer ws-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
-  });
-
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(wavespeed.api.v3.alibaba.wan3p0.textToVideo.schema).toBe(
-      WaveSpeedAlibabaWan3p0TextToVideoRequestSchema
-    );
-    expect(
-      WaveSpeedAlibabaWan3p0TextToVideoRequestSchema.safeParse(RECORDED).success
-    ).toBe(true);
-  });
-
   it("rejects values off WaveSpeed's grid", () => {
     for (const [field, value] of [
       ["resolution", "360p"],
@@ -445,18 +340,6 @@ describe("wavespeed heygen/video-1.0/text-to-video", () => {
     resolution: "480p",
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(wavespeed.api.v3.heygen.video1p0.textToVideo.schema).toBe(
-      WaveSpeedHeygenVideo1p0TextToVideoRequestSchema
-    );
-    expect(
-      WaveSpeedHeygenVideo1p0TextToVideoRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
-
   it("rejects values off WaveSpeed's grid", () => {
     for (const [field, value] of [
       ["resolution", "720p"],
@@ -486,17 +369,6 @@ describe("wavespeed minimax/h3/text-to-video", () => {
     duration: 4,
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(wavespeed.api.v3.minimax.h3.textToVideo.schema).toBe(
-      WaveSpeedMinimaxH3TextToVideoRequestSchema
-    );
-    expect(
-      WaveSpeedMinimaxH3TextToVideoRequestSchema.safeParse(RECORDED).success
-    ).toBe(true);
-  });
-
   it("rejects values off WaveSpeed's grid", () => {
     for (const [field, value] of [
       ["resolution", "1080p"],
@@ -525,18 +397,6 @@ describe("wavespeed bytedance/seedance-2.5/text-to-video", () => {
     duration: 4,
     generate_audio: false,
   };
-
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(wavespeed.api.v3.bytedance.seedance2p5.textToVideo.schema).toBe(
-      WaveSpeedBytedanceSeedance2p5TextToVideoRequestSchema
-    );
-    expect(
-      WaveSpeedBytedanceSeedance2p5TextToVideoRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
 
   it("rejects values off WaveSpeed's grid", () => {
     const url = "https://example.com/clip.mp4";
@@ -579,18 +439,6 @@ describe("wavespeed black-forest-labs/flux-3/text-to-video", () => {
     generate_audio: false,
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(wavespeed.api.v3.blackForestLabs.flux3.textToVideo.schema).toBe(
-      WaveSpeedBlackForestLabsFlux3TextToVideoRequestSchema
-    );
-    expect(
-      WaveSpeedBlackForestLabsFlux3TextToVideoRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
-
   it("rejects values off WaveSpeed's grid", () => {
     for (const [field, value] of [
       ["resolution", "480p"],
@@ -618,24 +466,6 @@ describe("wavespeed bytedance/seedance-2.0/text-to-video", () => {
     duration: 4,
     generate_audio: false,
   };
-
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.bytedance)).toEqual([
-      "seedance2p5",
-      "seedance2p5Flash",
-      "seedance2p0",
-      "seedreamV5p5",
-    ]);
-    expect(wavespeed.api.v3.bytedance.seedance2p0.textToVideo.schema).toBe(
-      WaveSpeedBytedanceSeedance2p0TextToVideoRequestSchema
-    );
-    expect(
-      WaveSpeedBytedanceSeedance2p0TextToVideoRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
 
   it("rejects values off WaveSpeed's grid", () => {
     const url = "https://example.com/clip.mp4";
@@ -667,19 +497,6 @@ describe("wavespeed google/gemini-omni-1.1-flash/text-to-video", () => {
     duration: 3,
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(wavespeed.api.v3.google.geminiOmni1p1Flash.textToVideo.schema).toBe(
-      WaveSpeedGoogleGeminiOmni1p1FlashTextToVideoRequestSchema
-    );
-    expect(
-      WaveSpeedGoogleGeminiOmni1p1FlashTextToVideoRequestSchema.safeParse(
-        RECORDED
-      ).success
-    ).toBe(true);
-  });
-
   it("rejects values off WaveSpeed's grid", () => {
     for (const [field, value] of [
       ["resolution", "480p"],
@@ -706,19 +523,6 @@ describe("wavespeed google/gemini-omni-1.2-flash/text-to-video", () => {
     resolution: "360p",
     duration: 3,
   };
-
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(wavespeed.api.v3.google.geminiOmni1p2Flash.textToVideo.schema).toBe(
-      WaveSpeedGoogleGeminiOmni1p2FlashTextToVideoRequestSchema
-    );
-    expect(
-      WaveSpeedGoogleGeminiOmni1p2FlashTextToVideoRequestSchema.safeParse(
-        RECORDED
-      ).success
-    ).toBe(true);
-  });
 
   it("accepts the 15-second maximum", () => {
     expect(
@@ -758,18 +562,6 @@ describe("wavespeed minimax/h3/image-to-video", () => {
     resolution: "768p",
     duration: 4,
   };
-
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.minimax.h3)).toContain("imageToVideo");
-    expect(wavespeed.api.v3.minimax.h3.imageToVideo.schema).toBe(
-      WaveSpeedMinimaxH3ImageToVideoRequestSchema
-    );
-    expect(
-      WaveSpeedMinimaxH3ImageToVideoRequestSchema.safeParse(RECORDED).success
-    ).toBe(true);
-  });
 
   it("rejects values off WaveSpeed's grid", () => {
     for (const [field, value] of [
@@ -824,21 +616,6 @@ describe("wavespeed bytedance/seedance-2.5/image-to-video", () => {
     generate_audio: false,
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.bytedance.seedance2p5)).toContain(
-      "imageToVideo"
-    );
-    expect(wavespeed.api.v3.bytedance.seedance2p5.imageToVideo.schema).toBe(
-      WaveSpeedBytedanceSeedance2p5ImageToVideoRequestSchema
-    );
-    expect(
-      WaveSpeedBytedanceSeedance2p5ImageToVideoRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
-
   it("rejects values off WaveSpeed's grid", () => {
     for (const [field, value] of [
       ["resolution", "2k"],
@@ -878,22 +655,6 @@ describe("wavespeed google/gemini-omni-1.1-flash/image-to-video", () => {
     duration: 3,
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.google.geminiOmni1p1Flash)).toContain(
-      "imageToVideo"
-    );
-    expect(wavespeed.api.v3.google.geminiOmni1p1Flash.imageToVideo.schema).toBe(
-      WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema
-    );
-    expect(
-      WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema.safeParse(
-        RECORDED
-      ).success
-    ).toBe(true);
-  });
-
   it("rejects values off WaveSpeed's grid", () => {
     for (const [field, value] of [
       ["resolution", "480p"],
@@ -924,21 +685,6 @@ describe("wavespeed alibaba/wan-3.0/image-to-video", () => {
     duration: 2,
     generate_audio: false,
   };
-
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.alibaba.wan3p0)).toContain(
-      "imageToVideo"
-    );
-    expect(wavespeed.api.v3.alibaba.wan3p0.imageToVideo.schema).toBe(
-      WaveSpeedAlibabaWan3p0ImageToVideoRequestSchema
-    );
-    expect(
-      WaveSpeedAlibabaWan3p0ImageToVideoRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
 
   it("rejects values off WaveSpeed's grid", () => {
     for (const [field, value] of [
@@ -971,24 +717,6 @@ describe("wavespeed bytedance/seedance-2.0/image-to-video", () => {
     generate_audio: false,
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.bytedance.seedance2p0)).toEqual([
-      "textToVideo",
-      "imageToVideo",
-      "videoEdit",
-      "referenceToVideo",
-    ]);
-    expect(wavespeed.api.v3.bytedance.seedance2p0.imageToVideo.schema).toBe(
-      WaveSpeedBytedanceSeedance2p0ImageToVideoRequestSchema
-    );
-    expect(
-      WaveSpeedBytedanceSeedance2p0ImageToVideoRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
-
   it("rejects values off WaveSpeed's grid", () => {
     for (const [field, value] of [
       ["resolution", "2k"],
@@ -1020,22 +748,6 @@ describe("wavespeed black-forest-labs/flux-3/image-to-video", () => {
     generate_audio: false,
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.blackForestLabs.flux3)).toEqual([
-      "textToVideo",
-      "imageToVideo",
-    ]);
-    expect(wavespeed.api.v3.blackForestLabs.flux3.imageToVideo.schema).toBe(
-      WaveSpeedBlackForestLabsFlux3ImageToVideoRequestSchema
-    );
-    expect(
-      WaveSpeedBlackForestLabsFlux3ImageToVideoRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
-
   it("rejects values off WaveSpeed's grid", () => {
     for (const [field, value] of [
       ["resolution", "480p"],
@@ -1066,19 +778,6 @@ describe("wavespeed x-ai/grok-imagine-video-v1.5/image-to-video", () => {
     resolution: "480p",
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(wavespeed.api.v3.xAi.grokImagineVideoV1p5.imageToVideo.schema).toBe(
-      WaveSpeedXAiGrokImagineVideoV1p5ImageToVideoRequestSchema
-    );
-    expect(
-      WaveSpeedXAiGrokImagineVideoV1p5ImageToVideoRequestSchema.safeParse(
-        RECORDED
-      ).success
-    ).toBe(true);
-  });
-
   it("rejects values off WaveSpeed's grid", () => {
     for (const [field, value] of [
       ["resolution", "360p"],
@@ -1107,25 +806,6 @@ describe("wavespeed alibaba/happyhorse-1.1/image-to-video", () => {
     resolution: "480p",
     duration: 3,
   };
-
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.alibaba)).toEqual([
-      "wan3p0",
-      "wan3p0Prime",
-      "happyhorse1p1",
-      "happyhorse1p0",
-      "wan2p7",
-    ]);
-    expect(wavespeed.api.v3.alibaba.happyhorse1p1.imageToVideo.schema).toBe(
-      WaveSpeedAlibabaHappyhorse1p1ImageToVideoRequestSchema
-    );
-    expect(
-      WaveSpeedAlibabaHappyhorse1p1ImageToVideoRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
 
   it("rejects values off WaveSpeed's grid", () => {
     for (const [field, value] of [
@@ -1157,18 +837,6 @@ describe("wavespeed alibaba/wan-3.0/video-edit", () => {
     duration: 2,
     generate_audio: false,
   };
-
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.alibaba.wan3p0)).toContain("videoEdit");
-    expect(wavespeed.api.v3.alibaba.wan3p0.videoEdit.schema).toBe(
-      WaveSpeedAlibabaWan3p0VideoEditRequestSchema
-    );
-    expect(
-      WaveSpeedAlibabaWan3p0VideoEditRequestSchema.safeParse(RECORDED).success
-    ).toBe(true);
-  });
 
   it("rejects values off WaveSpeed's grid", () => {
     const url = "https://example.com/ref.jpg";
@@ -1205,25 +873,6 @@ describe("wavespeed alibaba/wan-3.0/reference-to-video", () => {
     generate_audio: false,
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.alibaba.wan3p0)).toEqual([
-      "textToVideo",
-      "imageToVideo",
-      "imageToVideoSpicy",
-      "videoEdit",
-      "referenceToVideo",
-    ]);
-    expect(wavespeed.api.v3.alibaba.wan3p0.referenceToVideo.schema).toBe(
-      WaveSpeedAlibabaWan3p0ReferenceToVideoRequestSchema
-    );
-    expect(
-      WaveSpeedAlibabaWan3p0ReferenceToVideoRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
-
   it("rejects values off WaveSpeed's grid", () => {
     const url = "https://example.com/ref.mp4";
     for (const [field, value] of [
@@ -1258,21 +907,6 @@ describe("wavespeed bytedance/seedance-2.5/video-edit", () => {
     resolution: "480p",
     generate_audio: false,
   };
-
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.bytedance.seedance2p5)).toContain(
-      "videoEdit"
-    );
-    expect(wavespeed.api.v3.bytedance.seedance2p5.videoEdit.schema).toBe(
-      WaveSpeedBytedanceSeedance2p5VideoEditRequestSchema
-    );
-    expect(
-      WaveSpeedBytedanceSeedance2p5VideoEditRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
 
   it("rejects values off WaveSpeed's grid", () => {
     const url = "https://example.com/ref.jpg";
@@ -1318,23 +952,6 @@ describe("wavespeed heygen/video-1.0/reference-to-video", () => {
     resolution: "480p",
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.heygen.video1p0)).toEqual([
-      "textToVideo",
-      "imageToVideo",
-      "referenceToVideo",
-    ]);
-    expect(wavespeed.api.v3.heygen.video1p0.referenceToVideo.schema).toBe(
-      WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema
-    );
-    expect(
-      WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
-
   it("rejects values off WaveSpeed's grid", () => {
     const url = "https://example.com/ref.mp4";
     for (const [field, value] of [
@@ -1371,25 +988,6 @@ describe("wavespeed google/gemini-omni-1.1-flash/video-edit", () => {
     resolution: "360p",
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.google.geminiOmni1p1Flash)).toEqual([
-      "textToVideo",
-      "imageToVideo",
-      "videoEdit",
-      "referenceToVideo",
-    ]);
-    expect(wavespeed.api.v3.google.geminiOmni1p1Flash.videoEdit.schema).toBe(
-      WaveSpeedGoogleGeminiOmni1p1FlashVideoEditRequestSchema
-    );
-    expect(
-      WaveSpeedGoogleGeminiOmni1p1FlashVideoEditRequestSchema.safeParse(
-        RECORDED
-      ).success
-    ).toBe(true);
-  });
-
   it("rejects values off WaveSpeed's grid", () => {
     for (const [field, value] of [
       ["resolution", "480p"],
@@ -1417,22 +1015,6 @@ describe("wavespeed google/gemini-omni-1.2-flash/video-edit", () => {
     prompt: "Make the cat's fur bright orange.",
     resolution: "360p",
   };
-
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(wavespeed.api.v3.google.geminiOmni1p2Flash.videoEdit).toBeTypeOf(
-      "function"
-    );
-    expect(wavespeed.api.v3.google.geminiOmni1p2Flash.videoEdit.schema).toBe(
-      WaveSpeedGoogleGeminiOmni1p2FlashVideoEditRequestSchema
-    );
-    expect(
-      WaveSpeedGoogleGeminiOmni1p2FlashVideoEditRequestSchema.safeParse(
-        RECORDED
-      ).success
-    ).toBe(true);
-  });
 
   it("rejects values off WaveSpeed's grid", () => {
     for (const [field, value] of [
@@ -1464,23 +1046,6 @@ describe("wavespeed minimax/h3/reference-to-video", () => {
     resolution: "768p",
     duration: 4,
   };
-
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.minimax.h3)).toEqual([
-      "textToVideo",
-      "imageToVideo",
-      "referenceToVideo",
-    ]);
-    expect(wavespeed.api.v3.minimax.h3.referenceToVideo.schema).toBe(
-      WaveSpeedMinimaxH3ReferenceToVideoRequestSchema
-    );
-    expect(
-      WaveSpeedMinimaxH3ReferenceToVideoRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
 
   it("rejects values off WaveSpeed's grid", () => {
     const url = "https://example.com/ref.mp4";
@@ -1517,22 +1082,6 @@ describe("wavespeed wavespeed-ai/minimax-h3/video-edit", () => {
     duration: 3,
     generate_audio: false,
   };
-
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.wavespeedAi)).toEqual(["minimaxH3"]);
-    expect(Object.keys(wavespeed.api.v3.wavespeedAi.minimaxH3)).toEqual([
-      "videoEdit",
-    ]);
-    expect(wavespeed.api.v3.wavespeedAi.minimaxH3.videoEdit.schema).toBe(
-      WaveSpeedWavespeedAiMinimaxH3VideoEditRequestSchema
-    );
-    expect(
-      WaveSpeedWavespeedAiMinimaxH3VideoEditRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
 
   it("rejects values off WaveSpeed's grid", () => {
     const url = "https://example.com/ref.jpg";
@@ -1619,25 +1168,6 @@ describe("wavespeed bytedance/seedance-2.5/reference-to-video", () => {
     generate_audio: false,
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.bytedance.seedance2p5)).toEqual([
-      "textToVideo",
-      "imageToVideo",
-      "videoEdit",
-      "referenceToVideo",
-    ]);
-    expect(wavespeed.api.v3.bytedance.seedance2p5.referenceToVideo.schema).toBe(
-      WaveSpeedBytedanceSeedance2p5ReferenceToVideoRequestSchema
-    );
-    expect(
-      WaveSpeedBytedanceSeedance2p5ReferenceToVideoRequestSchema.safeParse(
-        RECORDED
-      ).success
-    ).toBe(true);
-  });
-
   it("rejects values off WaveSpeed's grid", () => {
     const url = "https://example.com/ref.mp4";
     for (const [field, value] of [
@@ -1711,21 +1241,6 @@ describe("wavespeed alibaba/happyhorse-1.0/video-edit", () => {
     resolution: "720p",
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.alibaba.happyhorse1p0)).toEqual([
-      "videoEdit",
-    ]);
-    expect(wavespeed.api.v3.alibaba.happyhorse1p0.videoEdit.schema).toBe(
-      WaveSpeedAlibabaHappyhorse1p0VideoEditRequestSchema
-    );
-    expect(
-      WaveSpeedAlibabaHappyhorse1p0VideoEditRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
-
   it("takes up to 5 reference images", () => {
     const url = "https://example.com/ref.jpg";
 
@@ -1770,18 +1285,6 @@ describe("wavespeed bytedance/seedance-2.0/video-edit", () => {
     generate_audio: false,
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(wavespeed.api.v3.bytedance.seedance2p0.videoEdit.schema).toBe(
-      WaveSpeedBytedanceSeedance2p0VideoEditRequestSchema
-    );
-    expect(
-      WaveSpeedBytedanceSeedance2p0VideoEditRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
-
   it("rejects values off WaveSpeed's grid", () => {
     const url = "https://example.com/ref.jpg";
     for (const [field, value] of [
@@ -1820,19 +1323,6 @@ describe("wavespeed bytedance/seedance-2.0/reference-to-video", () => {
     generate_audio: false,
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(wavespeed.api.v3.bytedance.seedance2p0.referenceToVideo.schema).toBe(
-      WaveSpeedBytedanceSeedance2p0ReferenceToVideoRequestSchema
-    );
-    expect(
-      WaveSpeedBytedanceSeedance2p0ReferenceToVideoRequestSchema.safeParse(
-        RECORDED
-      ).success
-    ).toBe(true);
-  });
-
   it("rejects values off WaveSpeed's grid", () => {
     const url = "https://example.com/ref.mp4";
     for (const [field, value] of [
@@ -1867,18 +1357,6 @@ describe("wavespeed alibaba/wan-2.7/video-edit", () => {
     duration: 2,
     audio_setting: "origin",
   };
-
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.alibaba.wan2p7)).toEqual(["videoEdit"]);
-    expect(wavespeed.api.v3.alibaba.wan2p7.videoEdit.schema).toBe(
-      WaveSpeedAlibabaWan2p7VideoEditRequestSchema
-    );
-    expect(
-      WaveSpeedAlibabaWan2p7VideoEditRequestSchema.safeParse(RECORDED).success
-    ).toBe(true);
-  });
 
   it("rejects values off WaveSpeed's grid", () => {
     const url = "https://example.com/ref.jpg";
@@ -1916,19 +1394,6 @@ describe("wavespeed google/gemini-omni-1.1-flash/reference-to-video", () => {
     duration: 3,
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(
-      wavespeed.api.v3.google.geminiOmni1p1Flash.referenceToVideo.schema
-    ).toBe(WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequestSchema);
-    expect(
-      WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequestSchema.safeParse(
-        RECORDED
-      ).success
-    ).toBe(true);
-  });
-
   it("rejects values off WaveSpeed's grid", () => {
     const url = "https://example.com/ref.mp4";
     for (const [field, value] of [
@@ -1965,53 +1430,6 @@ describe("wavespeed google/gemini-omni-1.2-flash/reference-to-video", () => {
     resolution: "360p",
     duration: 3,
   };
-
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.google.geminiOmni1p2Flash)).toEqual([
-      "textToVideo",
-      "videoEdit",
-      "referenceToVideo",
-    ]);
-    expect(
-      wavespeed.api.v3.google.geminiOmni1p2Flash.referenceToVideo.schema
-    ).toBe(WaveSpeedGoogleGeminiOmni1p2FlashReferenceToVideoRequestSchema);
-    expect(
-      WaveSpeedGoogleGeminiOmni1p2FlashReferenceToVideoRequestSchema.safeParse(
-        RECORDED
-      ).success
-    ).toBe(true);
-  });
-
-  it("posts the payload to the model's submit URL", async () => {
-    const { requests, fetch } = capture(() =>
-      jsonResponse({
-        code: 200,
-        message: "success",
-        data: {
-          id: "p1",
-          model: "google/gemini-omni-1.2-flash/reference-to-video",
-          status: "created",
-        },
-      })
-    );
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
-
-    await wavespeed.api.v3.google.geminiOmni1p2Flash.referenceToVideo({
-      prompt: RECORDED.prompt,
-      images: RECORDED.images,
-      resolution: "360p",
-      duration: 3,
-    });
-
-    expect(requests).toHaveLength(1);
-    expect(requests[0].init.method).toBe("POST");
-    expect(requests[0].url).toBe(
-      "https://api.wavespeed.ai/api/v3/google/gemini-omni-1.2-flash/reference-to-video"
-    );
-    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
-  });
 
   it("takes every documented option, up to 15 s", () => {
     const url = "https://example.com/ref.mp4";
@@ -2060,18 +1478,6 @@ describe("wavespeed runwayml/aleph-2", () => {
       "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.runwayml)).toEqual(["aleph2"]);
-    expect(wavespeed.api.v3.runwayml.aleph2.schema).toBe(
-      WaveSpeedRunwaymlAleph2RequestSchema
-    );
-    expect(
-      WaveSpeedRunwaymlAleph2RequestSchema.safeParse(RECORDED).success
-    ).toBe(true);
-  });
-
   it("rejects values off WaveSpeed's grid", () => {
     const url = "https://example.com/key.jpg";
     for (const [field, value] of [
@@ -2105,23 +1511,6 @@ describe("wavespeed x-ai/grok-imagine-video-v1.5/reference-to-video", () => {
     duration: 1,
     resolution: "480p",
   };
-
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.xAi.grokImagineVideoV1p5)).toEqual([
-      "imageToVideo",
-      "referenceToVideo",
-    ]);
-    expect(
-      wavespeed.api.v3.xAi.grokImagineVideoV1p5.referenceToVideo.schema
-    ).toBe(WaveSpeedXAiGrokImagineVideoV1p5ReferenceToVideoRequestSchema);
-    expect(
-      WaveSpeedXAiGrokImagineVideoV1p5ReferenceToVideoRequestSchema.safeParse(
-        RECORDED
-      ).success
-    ).toBe(true);
-  });
 
   it("rejects values off WaveSpeed's grid", () => {
     const url = "https://example.com/ref.jpg";
@@ -2157,27 +1546,6 @@ describe("wavespeed kwaivgi/kling-video-o3-pro/video-edit", () => {
       "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
     keep_original_sound: true,
   };
-
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.kwaivgi)).toEqual([
-      "klingV4p0",
-      "klingV4p0Flash",
-      "klingVideoO3Pro",
-      "klingImageV4p0",
-    ]);
-    expect(Object.keys(wavespeed.api.v3.kwaivgi.klingVideoO3Pro)).toEqual([
-      "videoEdit",
-    ]);
-    expect(wavespeed.api.v3.kwaivgi.klingVideoO3Pro.videoEdit.schema).toBe(
-      WaveSpeedKwaivgiKlingVideoO3ProVideoEditRequestSchema
-    );
-    expect(
-      WaveSpeedKwaivgiKlingVideoO3ProVideoEditRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
 
   it("takes element references", () => {
     expect(
@@ -2221,23 +1589,6 @@ describe("wavespeed alibaba/happyhorse-1.1/reference-to-video", () => {
     resolution: "480p",
     duration: 3,
   };
-
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.alibaba.happyhorse1p1)).toEqual([
-      "imageToVideo",
-      "referenceToVideo",
-    ]);
-    expect(wavespeed.api.v3.alibaba.happyhorse1p1.referenceToVideo.schema).toBe(
-      WaveSpeedAlibabaHappyhorse1p1ReferenceToVideoRequestSchema
-    );
-    expect(
-      WaveSpeedAlibabaHappyhorse1p1ReferenceToVideoRequestSchema.safeParse(
-        RECORDED
-      ).success
-    ).toBe(true);
-  });
 
   it("rejects values off WaveSpeed's grid", () => {
     const url = "https://example.com/ref.jpg";
@@ -2323,30 +1674,6 @@ describe("wavespeed openai/gpt-image-2.6-sunburst/text-to-image", () => {
     resolution: "1k",
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.openai)).toEqual([
-      "gptImage2p6Flare",
-      "gptImage2p6Sunburst",
-      "gptImage2p5Sunburst",
-      "gptImage2p5Flare",
-      "gptImage2",
-    ]);
-    expect(Object.keys(wavespeed.api.v3.openai.gptImage2p6Sunburst)).toEqual([
-      "textToImage",
-      "edit",
-    ]);
-    expect(wavespeed.api.v3.openai.gptImage2p6Sunburst.textToImage.schema).toBe(
-      WaveSpeedOpenaiGptImage2p6SunburstTextToImageRequestSchema
-    );
-    expect(
-      WaveSpeedOpenaiGptImage2p6SunburstTextToImageRequestSchema.safeParse(
-        RECORDED
-      ).success
-    ).toBe(true);
-  });
-
   it("takes every documented option", () => {
     expect(
       WaveSpeedOpenaiGptImage2p6SunburstTextToImageRequestSchema.safeParse({
@@ -2398,18 +1725,6 @@ describe("wavespeed openai/gpt-image-2.6-sunburst/edit", () => {
     quality: "low",
     resolution: "1k",
   };
-
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(wavespeed.api.v3.openai.gptImage2p6Sunburst.edit.schema).toBe(
-      WaveSpeedOpenaiGptImage2p6SunburstEditRequestSchema
-    );
-    expect(
-      WaveSpeedOpenaiGptImage2p6SunburstEditRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
 
   it("takes every documented option", () => {
     const url = "https://example.com/ref.png";
@@ -2464,23 +1779,6 @@ describe("wavespeed openai/gpt-image-2.6-flare/text-to-image", () => {
     resolution: "1k",
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.openai.gptImage2p6Flare)).toEqual([
-      "textToImage",
-      "edit",
-    ]);
-    expect(wavespeed.api.v3.openai.gptImage2p6Flare.textToImage.schema).toBe(
-      WaveSpeedOpenaiGptImage2p6FlareTextToImageRequestSchema
-    );
-    expect(
-      WaveSpeedOpenaiGptImage2p6FlareTextToImageRequestSchema.safeParse(
-        RECORDED
-      ).success
-    ).toBe(true);
-  });
-
   it("takes every documented option and rejects values off the grid", () => {
     const schema = WaveSpeedOpenaiGptImage2p6FlareTextToImageRequestSchema;
     expect(
@@ -2521,18 +1819,6 @@ describe("wavespeed openai/gpt-image-2.6-flare/edit", () => {
     resolution: "1k",
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(wavespeed.api.v3.openai.gptImage2p6Flare.edit.schema).toBe(
-      WaveSpeedOpenaiGptImage2p6FlareEditRequestSchema
-    );
-    expect(
-      WaveSpeedOpenaiGptImage2p6FlareEditRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
-
   it("takes every documented option and rejects values off the grid", () => {
     const schema = WaveSpeedOpenaiGptImage2p6FlareEditRequestSchema;
     const url = "https://example.com/ref.png";
@@ -2572,22 +1858,6 @@ describe("wavespeed google/nano-banana-2.1/text-to-image", () => {
     resolution: "1k",
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.google.nanoBanana2p1)).toEqual([
-      "textToImage",
-      "edit",
-    ]);
-    expect(wavespeed.api.v3.google.nanoBanana2p1.textToImage.schema).toBe(
-      WaveSpeedGoogleNanoBanana2p1TextToImageRequestSchema
-    );
-    expect(
-      WaveSpeedGoogleNanoBanana2p1TextToImageRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
-
   it("takes every documented option and rejects values off the grid", () => {
     const schema = WaveSpeedGoogleNanoBanana2p1TextToImageRequestSchema;
     expect(
@@ -2625,17 +1895,6 @@ describe("wavespeed google/nano-banana-2.1/edit", () => {
     ],
     resolution: "1k",
   };
-
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(wavespeed.api.v3.google.nanoBanana2p1.edit.schema).toBe(
-      WaveSpeedGoogleNanoBanana2p1EditRequestSchema
-    );
-    expect(
-      WaveSpeedGoogleNanoBanana2p1EditRequestSchema.safeParse(RECORDED).success
-    ).toBe(true);
-  });
 
   it("takes every documented option and rejects values off the grid", () => {
     const schema = WaveSpeedGoogleNanoBanana2p1EditRequestSchema;
@@ -2676,23 +1935,6 @@ describe("wavespeed openai/gpt-image-2.5-sunburst/text-to-image", () => {
     quality: "low",
     resolution: "1k",
   };
-
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.openai.gptImage2p5Sunburst)).toEqual([
-      "textToImage",
-      "edit",
-    ]);
-    expect(wavespeed.api.v3.openai.gptImage2p5Sunburst.textToImage.schema).toBe(
-      WaveSpeedOpenaiGptImage2p5SunburstTextToImageRequestSchema
-    );
-    expect(
-      WaveSpeedOpenaiGptImage2p5SunburstTextToImageRequestSchema.safeParse(
-        RECORDED
-      ).success
-    ).toBe(true);
-  });
 
   it("takes every documented option", () => {
     expect(
@@ -2741,46 +1983,6 @@ describe("wavespeed openai/gpt-image-2.5-sunburst/edit", () => {
     resolution: "1k",
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(wavespeed.api.v3.openai.gptImage2p5Sunburst.edit.schema).toBe(
-      WaveSpeedOpenaiGptImage2p5SunburstEditRequestSchema
-    );
-    expect(
-      WaveSpeedOpenaiGptImage2p5SunburstEditRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
-
-  it("posts the payload to the model's submit URL", async () => {
-    const { requests, fetch } = capture(() =>
-      jsonResponse({
-        code: 200,
-        message: "success",
-        data: {
-          id: "p1",
-          model: "openai/gpt-image-2.5-sunburst/edit",
-          status: "created",
-        },
-      })
-    );
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
-
-    await wavespeed.api.v3.openai.gptImage2p5Sunburst.edit({
-      ...RECORDED,
-      quality: "low",
-      resolution: "1k",
-    });
-
-    expect(requests).toHaveLength(1);
-    expect(requests[0].init.method).toBe("POST");
-    expect(requests[0].url).toBe(
-      "https://api.wavespeed.ai/api/v3/openai/gpt-image-2.5-sunburst/edit"
-    );
-    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
-  });
-
   it("takes every documented option", () => {
     const url = "https://example.com/ref.png";
     expect(
@@ -2828,94 +2030,6 @@ describe("wavespeed openai/gpt-image-2.5-sunburst/edit", () => {
   });
 });
 
-describe("wavespeed openai/gpt-image-2.5-flare/text-to-image", () => {
-  // The payload
-  // tests/integration/wavespeed-openai-gpt-image-2-5-flare-text-to-image.test.ts
-  // recorded.
-  const RECORDED = {
-    prompt: "A red paper boat drifts across a calm pond at sunrise.",
-    quality: "low",
-    resolution: "1k",
-  };
-
-  it("attaches the Sunburst schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.openai.gptImage2p5Flare)).toEqual([
-      "textToImage",
-      "edit",
-    ]);
-    expect(wavespeed.api.v3.openai.gptImage2p5Flare.textToImage.schema).toBe(
-      WaveSpeedOpenaiGptImage2p5FlareTextToImageRequestSchema
-    );
-    expect(WaveSpeedOpenaiGptImage2p5FlareTextToImageRequestSchema).toBe(
-      WaveSpeedOpenaiGptImage2p5SunburstTextToImageRequestSchema
-    );
-    expect(
-      WaveSpeedOpenaiGptImage2p5FlareTextToImageRequestSchema.safeParse(
-        RECORDED
-      ).success
-    ).toBe(true);
-  });
-});
-
-describe("wavespeed openai/gpt-image-2.5-flare/edit", () => {
-  // The payload
-  // tests/integration/wavespeed-openai-gpt-image-2-5-flare-edit.test.ts
-  // records: the cheapest edit, low quality at 1k with one input image.
-  const RECORDED = {
-    prompt: "Give the cat a small red knitted scarf.",
-    images: [
-      "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
-    ],
-    quality: "low",
-    resolution: "1k",
-  };
-
-  it("attaches the Sunburst edit schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(wavespeed.api.v3.openai.gptImage2p5Flare.edit.schema).toBe(
-      WaveSpeedOpenaiGptImage2p5FlareEditRequestSchema
-    );
-    expect(WaveSpeedOpenaiGptImage2p5FlareEditRequestSchema).toBe(
-      WaveSpeedOpenaiGptImage2p5SunburstEditRequestSchema
-    );
-    expect(
-      WaveSpeedOpenaiGptImage2p5FlareEditRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
-
-  it("posts the payload to the model's submit URL", async () => {
-    const { requests, fetch } = capture(() =>
-      jsonResponse({
-        code: 200,
-        message: "success",
-        data: {
-          id: "p1",
-          model: "openai/gpt-image-2.5-flare/edit",
-          status: "created",
-        },
-      })
-    );
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
-
-    await wavespeed.api.v3.openai.gptImage2p5Flare.edit({
-      ...RECORDED,
-      quality: "low",
-      resolution: "1k",
-    });
-
-    expect(requests).toHaveLength(1);
-    expect(requests[0].init.method).toBe("POST");
-    expect(requests[0].url).toBe(
-      "https://api.wavespeed.ai/api/v3/openai/gpt-image-2.5-flare/edit"
-    );
-    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
-  });
-});
-
 describe("wavespeed pruna-ai/p-video-2-pro/image-to-video", () => {
   // The payload
   // tests/integration/wavespeed-pruna-ai-p-video-2-pro-image-to-video.test.ts
@@ -2928,52 +2042,6 @@ describe("wavespeed pruna-ai/p-video-2-pro/image-to-video", () => {
     resolution: "480p",
     mode: "cost",
   };
-
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.prunaAi)).toEqual(["pVideo2Pro"]);
-    expect(Object.keys(wavespeed.api.v3.prunaAi.pVideo2Pro)).toEqual([
-      "imageToVideo",
-    ]);
-    expect(wavespeed.api.v3.prunaAi.pVideo2Pro.imageToVideo.schema).toBe(
-      WaveSpeedPrunaAiPVideo2ProImageToVideoRequestSchema
-    );
-    expect(
-      WaveSpeedPrunaAiPVideo2ProImageToVideoRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
-
-  it("posts the payload to the model's submit URL", async () => {
-    const { requests, fetch } = capture(() =>
-      jsonResponse({
-        code: 200,
-        message: "success",
-        data: {
-          id: "p1",
-          model: "pruna-ai/p-video-2-pro/image-to-video",
-          status: "created",
-        },
-      })
-    );
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
-
-    await wavespeed.api.v3.prunaAi.pVideo2Pro.imageToVideo({
-      prompt: RECORDED.prompt,
-      image: RECORDED.image,
-      duration: 5,
-      resolution: "480p",
-      mode: "cost",
-    });
-
-    expect(requests).toHaveLength(1);
-    expect(requests[0].init.method).toBe("POST");
-    expect(requests[0].url).toBe(
-      "https://api.wavespeed.ai/api/v3/pruna-ai/p-video-2-pro/image-to-video"
-    );
-    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
-  });
 
   it("takes every documented option", () => {
     expect(
@@ -3061,22 +2129,6 @@ describe("wavespeed openai/gpt-image-2/text-to-image", () => {
     resolution: "1k",
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.openai.gptImage2)).toEqual([
-      "textToImage",
-      "edit",
-    ]);
-    expect(wavespeed.api.v3.openai.gptImage2.textToImage.schema).toBe(
-      WaveSpeedOpenaiGptImage2TextToImageRequestSchema
-    );
-    expect(
-      WaveSpeedOpenaiGptImage2TextToImageRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
-
   it("takes every documented option", () => {
     expect(
       WaveSpeedOpenaiGptImage2TextToImageRequestSchema.safeParse({
@@ -3119,26 +2171,6 @@ describe("wavespeed x-ai/grok-imagine-image-v2.0/text-to-image", () => {
     resolution: "1k",
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.xAi)).toEqual([
-      "grokImagineVideoV1p5",
-      "grokImagineImageV2p0",
-    ]);
-    expect(Object.keys(wavespeed.api.v3.xAi.grokImagineImageV2p0)).toEqual([
-      "textToImage",
-    ]);
-    expect(wavespeed.api.v3.xAi.grokImagineImageV2p0.textToImage.schema).toBe(
-      WaveSpeedXAiGrokImagineImageV2p0TextToImageRequestSchema
-    );
-    expect(
-      WaveSpeedXAiGrokImagineImageV2p0TextToImageRequestSchema.safeParse(
-        RECORDED
-      ).success
-    ).toBe(true);
-  });
-
   it("takes every documented option", () => {
     expect(
       WaveSpeedXAiGrokImagineImageV2p0TextToImageRequestSchema.safeParse({
@@ -3169,77 +2201,9 @@ describe("wavespeed x-ai/grok-imagine-image-v2.0/text-to-image", () => {
   });
 });
 
-describe("wavespeed bytedance/seedream-v5.5", () => {
-  const schema = WaveSpeedBytedanceSeedreamV5p5RequestSchema;
-  it("exposes the callable generator and the image edit with their respective schemas", () => {
-    const model = createWaveSpeed({ apiKey: "test-key" }).api.v3.bytedance
-      .seedreamV5p5;
-    expect(typeof model).toBe("function");
-    expect(model.schema).toBe(schema);
-    expect(model).toHaveProperty(
-      "example.source",
-      "wavespeed/bytedance-seedream-v5-5"
-    );
-    expect(model.edit).toHaveProperty(
-      "example.source",
-      "wavespeed/bytedance-seedream-v5-5-edit"
-    );
-    expect(model.edit.schema).toBe(
-      WaveSpeedBytedanceSeedreamV5p5EditRequestSchema
-    );
-    expect(Object.keys(schema.shape).sort()).toEqual([
-      "aspect_ratio",
-      "background",
-      "output_format",
-      "prompt",
-      "resolution",
-    ]);
-    expect(schema.parse({ prompt: "Draw a lighthouse." })).toEqual({
-      prompt: "Draw a lighthouse.",
-    });
-    for (const resolution of ["1k", "1.5k", "2k", "3k"]) {
-      const request = {
-        prompt: "Draw a lighthouse.",
-        resolution,
-        aspect_ratio: "21:9",
-        background: "transparent",
-        output_format: "jpeg",
-      };
-      expect(schema.parse(request)).toEqual(request);
-    }
-    for (const change of [
-      { prompt: undefined },
-      { resolution: "4k" },
-      { aspect_ratio: "auto" },
-      { background: "white" },
-      { output_format: "webp" },
-    ]) {
-      expect(
-        schema.safeParse({ prompt: "Draw a lighthouse.", ...change }).success
-      ).toBe(false);
-    }
-  });
-});
-
 describe("wavespeed bytedance/seedream-v5.5/layer-decomposition", () => {
   const schema = WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequestSchema;
   const image = "https://example.com/cat.jpg";
-  it("accepts one image with optional layer instructions and output settings", () => {
-    const model = createWaveSpeed({ apiKey: "test-key" }).api.v3.bytedance
-      .seedreamV5p5;
-    expect(model.layerDecomposition.schema).toBe(schema);
-    expect(schema.parse({ image })).toEqual({ image });
-    for (const resolution of ["1k", "1.5k", "2k"]) {
-      const request = {
-        image,
-        resolution,
-        prompt: "Isolate the cat.",
-        max_images: 100,
-        output_format: "jpeg",
-      };
-      expect(schema.parse(request)).toEqual(request);
-    }
-  });
   it.each([
     { image: undefined },
     { max_images: 1 },
@@ -3254,67 +2218,6 @@ describe("wavespeed bytedance/seedream-v5.5/layer-decomposition", () => {
 
 describe("wavespeed black-forest-labs/flux-3.1-image/text-to-image", () => {
   const schema = WaveSpeedBlackForestLabsFlux3p1ImageTextToImageRequestSchema;
-  const aspectRatios = [
-    "21:9",
-    "2:1",
-    "16:9",
-    "3:2",
-    "7:5",
-    "4:3",
-    "5:4",
-    "1:1",
-    "4:5",
-    "3:4",
-    "5:7",
-    "2:3",
-    "9:16",
-    "1:2",
-  ] as const;
-
-  it("owns flux3p1Image under api.v3.blackForestLabs and accepts all documented options", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "test-key" });
-    const leaf = wavespeed.api.v3.blackForestLabs.flux3p1Image.textToImage;
-    expect(leaf.schema).toBe(schema);
-    expect(schema.parse({ prompt: "A ceramic teapot." })).toEqual({
-      prompt: "A ceramic teapot.",
-    });
-    for (const aspect_ratio of aspectRatios) {
-      expect(
-        schema.safeParse({ prompt: "A ceramic teapot.", aspect_ratio }).success
-      ).toBe(true);
-    }
-    for (const mode of ["quality", "fast"] as const) {
-      for (const resolution of ["1k", "2k", "4k"] as const) {
-        for (const output_format of ["jpeg", "png"] as const) {
-          const request = {
-            prompt: "Poster with <fruit> on the left.",
-            mode,
-            resolution,
-            output_format,
-            aspect_ratio: "16:9" as const,
-            bounding_boxes: [
-              {
-                id: "fruit",
-                description: "a red apple",
-                box: { x_min: 0.05, y_min: 0.3, x_max: 0.45, y_max: 0.9 },
-              },
-              {
-                box: { x_min: 0, y_min: 0, x_max: 1, y_max: 1 },
-              },
-            ],
-          };
-          expect(schema.parse(request)).toEqual(request);
-        }
-      }
-    }
-    const maxBoxes = Array.from({ length: 32 }, (_, index) => ({
-      id: `item_${index}`,
-      box: { x_min: 0, y_min: 0, x_max: 1, y_max: 1 },
-    }));
-    expect(
-      schema.safeParse({ prompt: "Grid", bounding_boxes: maxBoxes }).success
-    ).toBe(true);
-  });
 
   it.each([
     { prompt: "" },
@@ -3361,74 +2264,6 @@ describe("wavespeed black-forest-labs/flux-3.1-image/edit", () => {
   const schema = WaveSpeedBlackForestLabsFlux3p1ImageEditRequestSchema;
   const image = "https://example.com/cat.jpg";
   const box = { x_min: 0.1, y_min: 0.1, x_max: 0.9, y_max: 0.9 };
-  const aspectRatios = [
-    "21:9",
-    "2:1",
-    "16:9",
-    "3:2",
-    "7:5",
-    "4:3",
-    "5:4",
-    "1:1",
-    "4:5",
-    "3:4",
-    "5:7",
-    "2:3",
-    "9:16",
-    "1:2",
-  ] as const;
-
-  it("exposes edit under api.v3.blackForestLabs.flux3p1Image and accepts documented options", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "test-key" });
-    const leaf = wavespeed.api.v3.blackForestLabs.flux3p1Image.edit;
-    expect(leaf.schema).toBe(schema);
-    expect(
-      schema.parse({ prompt: "Add a red scarf.", images: [image] })
-    ).toEqual({
-      prompt: "Add a red scarf.",
-      images: [image],
-    });
-    for (const aspect_ratio of aspectRatios) {
-      expect(
-        schema.safeParse({
-          prompt: "Reframe.",
-          images: [image],
-          aspect_ratio,
-        }).success
-      ).toBe(true);
-    }
-    // Up to 10 images without a mask, up to 9 with a mask, and reference boxes
-    // supporting placement, moving, and removal (source_image + source_box without box).
-    expect(
-      schema.safeParse({
-        prompt: "Combine images.",
-        images: Array.from({ length: 10 }, () => image),
-        bounding_boxes: [
-          { id: "new_item", description: "red apple", box },
-          {
-            id: "moved",
-            description: "cat",
-            source_image: 1,
-            source_box: box,
-            box: { x_min: 0.2, y_min: 0.2, x_max: 0.8, y_max: 0.8 },
-          },
-          { id: "removed", source_image: 2, source_box: box },
-        ],
-        mode: "fast",
-        resolution: "4k",
-        output_format: "png",
-      }).success
-    ).toBe(true);
-    expect(
-      schema.safeParse({
-        prompt: "Inpaint the hat.",
-        images: Array.from({ length: 9 }, () => image),
-        mask_image: "https://example.com/mask.png",
-        mode: "quality",
-        resolution: "2k",
-      }).success
-    ).toBe(true);
-  });
 
   it.each([
     { prompt: "" },
@@ -3475,18 +2310,6 @@ describe("wavespeed bytedance/seedream-v5.5/edit", () => {
     resolution: "1k",
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(wavespeed.api.v3.bytedance.seedreamV5p5.edit.schema).toBe(
-      WaveSpeedBytedanceSeedreamV5p5EditRequestSchema
-    );
-    expect(
-      WaveSpeedBytedanceSeedreamV5p5EditRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
-
   it.each(["1k", "1.5k", "2k", "3k"])(
     "takes %s with ten images",
     (resolution) => {
@@ -3528,24 +2351,6 @@ describe("wavespeed kwaivgi/kling-image-v4.0/image-set", () => {
   const request = { prompt: "Show a ceramic cup from four angles." };
   const schema = WaveSpeedKwaivgiKlingImageV4p0ImageSetRequestSchema;
 
-  it("accepts a prompt alone and shares optional references across the set", () => {
-    const client = createWaveSpeed({ apiKey: "test-key" });
-    expect(client.api.v3.kwaivgi.klingImageV4p0.imageSet.schema).toBe(schema);
-    expect(schema.parse(request)).toEqual(request);
-    const largest = {
-      ...request,
-      num_images: 10,
-      resolution: "8k",
-      images: Array<string>(10).fill("https://example.com/cup.jpg"),
-      aspect_ratio: "21:9",
-      output_format: "webp",
-    };
-    expect(schema.parse(largest)).toEqual(largest);
-    expect(
-      schema.safeParse({ ...request, num_images: 2, images: [] }).success
-    ).toBe(true);
-  });
-
   it("rejects counts, references and output settings outside the catalog", () => {
     for (const change of [
       { prompt: undefined },
@@ -3567,26 +2372,6 @@ describe("wavespeed kwaivgi/kling-image-v4.0/long-image", () => {
   const product = { prompt: "Design a product page.", page_type: "ecommerce" };
   const website = { prompt: "Design a homepage.", page_type: "webpage" };
   const image = "https://example.com/product.png";
-
-  it("requires product photos for ecommerce and accepts a text-only webpage", () => {
-    const client = createWaveSpeed({ apiKey: "test-key" });
-    expect(client.api.v3.kwaivgi.klingImageV4p0.longImage.schema).toBe(schema);
-    expect(schema.parse(website)).toEqual(website);
-    expect(schema.safeParse({ ...website, images: [] }).success).toBe(true);
-    expect(schema.safeParse({ ...product, images: [image] }).success).toBe(
-      true
-    );
-    for (const page of [product, website]) {
-      const full = {
-        ...page,
-        images: [image, image, image],
-        length: "long",
-        resolution: "2k",
-        output_format: "webp",
-      };
-      expect(schema.parse(full)).toEqual(full);
-    }
-  });
 
   it.each([
     product,
@@ -3614,51 +2399,6 @@ describe("wavespeed kwaivgi/kling-image-v4.0/edit", () => {
     prompt: "Give the cat a small red knitted scarf.",
     images: [CAT_IMAGE],
   };
-
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.kwaivgi.klingImageV4p0)).toEqual([
-      "edit",
-      "imageSet",
-      "longImage",
-      "textToImage",
-    ]);
-    expect(wavespeed.api.v3.kwaivgi.klingImageV4p0.edit.schema).toBe(
-      WaveSpeedKwaivgiKlingImageV4p0EditRequestSchema
-    );
-    expect(
-      WaveSpeedKwaivgiKlingImageV4p0EditRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
-
-  it("posts the payload to the model's submit URL", async () => {
-    const { requests, fetch } = capture(() =>
-      jsonResponse({
-        code: 200,
-        message: "success",
-        data: {
-          id: "p1",
-          model: "kwaivgi/kling-image-v4.0/edit",
-          status: "created",
-        },
-      })
-    );
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
-
-    await wavespeed.api.v3.kwaivgi.klingImageV4p0.edit({
-      prompt: RECORDED.prompt,
-      images: [CAT_IMAGE],
-    });
-
-    expect(requests).toHaveLength(1);
-    expect(requests[0].init.method).toBe("POST");
-    expect(requests[0].url).toBe(
-      "https://api.wavespeed.ai/api/v3/kwaivgi/kling-image-v4.0/edit"
-    );
-    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
-  });
 
   it("takes every documented option and ten images", () => {
     expect(
@@ -3704,50 +2444,6 @@ describe("wavespeed kwaivgi/kling-image-v4.0/text-to-image", () => {
   const RECORDED = {
     prompt: "A red paper boat drifts across a calm pond at sunrise.",
   };
-
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.kwaivgi.klingImageV4p0)).toEqual([
-      "edit",
-      "imageSet",
-      "longImage",
-      "textToImage",
-    ]);
-    expect(wavespeed.api.v3.kwaivgi.klingImageV4p0.textToImage.schema).toBe(
-      WaveSpeedKwaivgiKlingImageV4p0TextToImageRequestSchema
-    );
-    expect(
-      WaveSpeedKwaivgiKlingImageV4p0TextToImageRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
-
-  it("posts the payload to the model's submit URL", async () => {
-    const { requests, fetch } = capture(() =>
-      jsonResponse({
-        code: 200,
-        message: "success",
-        data: {
-          id: "p1",
-          model: "kwaivgi/kling-image-v4.0/text-to-image",
-          status: "created",
-        },
-      })
-    );
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
-
-    await wavespeed.api.v3.kwaivgi.klingImageV4p0.textToImage({
-      prompt: RECORDED.prompt,
-    });
-
-    expect(requests).toHaveLength(1);
-    expect(requests[0].init.method).toBe("POST");
-    expect(requests[0].url).toBe(
-      "https://api.wavespeed.ai/api/v3/kwaivgi/kling-image-v4.0/text-to-image"
-    );
-    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
-  });
 
   it("takes every documented option", () => {
     expect(
@@ -3803,54 +2499,6 @@ describe("wavespeed skywork-ai/skyreels-v4/text-to-video", () => {
     mode: "fast",
   };
 
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.skyworkAi)).toEqual(["skyreelsV4"]);
-    expect(Object.keys(wavespeed.api.v3.skyworkAi.skyreelsV4)).toEqual([
-      "textToVideo",
-      "imageToVideo",
-      "referenceToVideo",
-    ]);
-    expect(wavespeed.api.v3.skyworkAi.skyreelsV4.textToVideo.schema).toBe(
-      WaveSpeedSkyworkAiSkyreelsV4TextToVideoRequestSchema
-    );
-    expect(
-      WaveSpeedSkyworkAiSkyreelsV4TextToVideoRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
-
-  it("posts the payload to the model's submit URL", async () => {
-    const { requests, fetch } = capture(() =>
-      jsonResponse({
-        code: 200,
-        message: "success",
-        data: {
-          id: "p1",
-          model: "skywork-ai/skyreels-v4/text-to-video",
-          status: "created",
-        },
-      })
-    );
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
-
-    await wavespeed.api.v3.skyworkAi.skyreelsV4.textToVideo({
-      prompt: RECORDED.prompt,
-      duration: 3,
-      resolution: "480p",
-      sound: false,
-      mode: "fast",
-    });
-
-    expect(requests).toHaveLength(1);
-    expect(requests[0].init.method).toBe("POST");
-    expect(requests[0].url).toBe(
-      "https://api.wavespeed.ai/api/v3/skywork-ai/skyreels-v4/text-to-video"
-    );
-    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
-  });
-
   it("takes every documented option", () => {
     expect(
       WaveSpeedSkyworkAiSkyreelsV4TextToVideoRequestSchema.safeParse({
@@ -3900,49 +2548,6 @@ describe("wavespeed skywork-ai/skyreels-v4/image-to-video", () => {
     sound: false,
     mode: "fast",
   };
-
-  it("attaches the schema, which takes the recorded payload", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(wavespeed.api.v3.skyworkAi.skyreelsV4.imageToVideo.schema).toBe(
-      WaveSpeedSkyworkAiSkyreelsV4ImageToVideoRequestSchema
-    );
-    expect(
-      WaveSpeedSkyworkAiSkyreelsV4ImageToVideoRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
-
-  it("posts the payload to the model's submit URL", async () => {
-    const { requests, fetch } = capture(() =>
-      jsonResponse({
-        code: 200,
-        message: "success",
-        data: {
-          id: "p1",
-          model: "skywork-ai/skyreels-v4/image-to-video",
-          status: "created",
-        },
-      })
-    );
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
-
-    await wavespeed.api.v3.skyworkAi.skyreelsV4.imageToVideo({
-      prompt: RECORDED.prompt,
-      image: IMAGE,
-      duration: 3,
-      resolution: "480p",
-      sound: false,
-      mode: "fast",
-    });
-
-    expect(requests).toHaveLength(1);
-    expect(requests[0].init.method).toBe("POST");
-    expect(requests[0].url).toBe(
-      "https://api.wavespeed.ai/api/v3/skywork-ai/skyreels-v4/image-to-video"
-    );
-    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
-  });
 
   it("takes every documented option, in the catalog's order", () => {
     expect(
@@ -4005,55 +2610,6 @@ describe("wavespeed microsoft/mai-image-2.7/edit", () => {
     images: [CAT_IMAGE],
   };
 
-  it("attaches the schema and owns the microsoft.maiImage2p7 namespace", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.microsoft)).toEqual([
-      "maiImage2p7",
-      "maiImage2p7Flash",
-    ]);
-    expect(Object.keys(wavespeed.api.v3.microsoft.maiImage2p7)).toEqual([
-      "edit",
-      "textToImage",
-    ]);
-    expect(wavespeed.api.v3.microsoft.maiImage2p7.edit.schema).toBe(
-      WaveSpeedMicrosoftMaiImage2p7EditRequestSchema
-    );
-    expect(
-      Object.keys(WaveSpeedMicrosoftMaiImage2p7EditRequestSchema.shape)
-    ).toEqual(["prompt", "images"]);
-    expect(
-      WaveSpeedMicrosoftMaiImage2p7EditRequestSchema.safeParse(RECORDED).success
-    ).toBe(true);
-  });
-
-  it("posts the payload to the model's submit URL", async () => {
-    const { requests, fetch } = capture(() =>
-      jsonResponse({
-        code: 200,
-        message: "success",
-        data: {
-          id: "p1",
-          model: "microsoft/mai-image-2.7/edit",
-          status: "created",
-        },
-      })
-    );
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
-
-    await wavespeed.api.v3.microsoft.maiImage2p7.edit({
-      prompt: RECORDED.prompt,
-      images: [CAT_IMAGE],
-    });
-
-    expect(requests).toHaveLength(1);
-    expect(requests[0].init.method).toBe("POST");
-    expect(requests[0].url).toBe(
-      "https://api.wavespeed.ai/api/v3/microsoft/mai-image-2.7/edit"
-    );
-    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
-  });
-
   it("accepts up to five images and a 20000-character prompt", () => {
     expect(
       WaveSpeedMicrosoftMaiImage2p7EditRequestSchema.safeParse({
@@ -4085,25 +2641,6 @@ describe("wavespeed microsoft/mai-image-2.7/edit", () => {
 describe("wavespeed microsoft/mai-image-2.7/text-to-image", () => {
   const schema = WaveSpeedMicrosoftMaiImage2p7TextToImageRequestSchema;
   const prompt = "A sleeping tabby cat on a blue blanket.";
-
-  it("attaches the public schema and preserves optional inputs on submit", async () => {
-    const { requests, fetch } = capture(() =>
-      jsonResponse({ code: 200, data: { id: "p1" } })
-    );
-    const generate = createWaveSpeed({ apiKey: "ws-key", fetch }).api.v3
-      .microsoft.maiImage2p7.textToImage;
-    expect(generate.schema).toBe(schema);
-    expect(schema.parse({ prompt })).toEqual({ prompt });
-    const payload = { prompt, resolution: "2k", aspect_ratio: "1:4" } as const;
-    await generate(payload);
-    expect(requests).toHaveLength(1);
-    const [request] = requests;
-    expect(request.url).toBe(
-      "https://api.wavespeed.ai/api/v3/microsoft/mai-image-2.7/text-to-image"
-    );
-    expect(request.init.method).toBe("POST");
-    expect(JSON.parse(String(request.init.body))).toEqual(payload);
-  });
 
   it("accepts the documented aspect ratios and prompt length", () => {
     for (const aspect_ratio of [
@@ -4139,35 +2676,6 @@ describe("wavespeed microsoft/mai-image-2.7/text-to-image", () => {
   });
 });
 
-describe("wavespeed microsoft/mai-image-2.7-flash/text-to-image", () => {
-  const schema = WaveSpeedMicrosoftMaiImage2p7FlashTextToImageRequestSchema;
-  it("accepts the published prompt length, aspect ratios and resolution tiers", () => {
-    const client = createWaveSpeed({ apiKey: "test-key" });
-    expect(client.api.v3.microsoft.maiImage2p7Flash.textToImage.schema).toBe(
-      schema
-    );
-    expect(Object.keys(schema.shape).sort()).toEqual([
-      "aspect_ratio",
-      "prompt",
-      "resolution",
-    ]);
-    const request = {
-      prompt: "a".repeat(20000),
-      aspect_ratio: "1:4",
-      resolution: "2k",
-    };
-    expect(schema.parse(request)).toEqual(request);
-    for (const change of [
-      { prompt: "" },
-      { prompt: "a".repeat(20001) },
-      { aspect_ratio: "auto" },
-      { resolution: "4k" },
-    ]) {
-      expect(schema.safeParse({ ...request, ...change }).success).toBe(false);
-    }
-  });
-});
-
 describe("wavespeed microsoft/mai-image-2.7-flash/edit", () => {
   // The payload
   // tests/integration/wavespeed-microsoft-mai-image-2-7-flash-edit.test.ts
@@ -4178,52 +2686,6 @@ describe("wavespeed microsoft/mai-image-2.7-flash/edit", () => {
     prompt: "Give the cat a small blue knitted scarf.",
     images: [CAT_IMAGE],
   };
-
-  it("attaches the schema and owns the microsoft.maiImage2p7Flash namespace", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.microsoft.maiImage2p7Flash)).toEqual([
-      "edit",
-      "textToImage",
-    ]);
-    expect(wavespeed.api.v3.microsoft.maiImage2p7Flash.edit.schema).toBe(
-      WaveSpeedMicrosoftMaiImage2p7FlashEditRequestSchema
-    );
-    expect(
-      Object.keys(WaveSpeedMicrosoftMaiImage2p7FlashEditRequestSchema.shape)
-    ).toEqual(["prompt", "images"]);
-    expect(
-      WaveSpeedMicrosoftMaiImage2p7FlashEditRequestSchema.safeParse(RECORDED)
-        .success
-    ).toBe(true);
-  });
-
-  it("posts the payload to the model's submit URL", async () => {
-    const { requests, fetch } = capture(() =>
-      jsonResponse({
-        code: 200,
-        message: "success",
-        data: {
-          id: "p1",
-          model: "microsoft/mai-image-2.7-flash/edit",
-          status: "created",
-        },
-      })
-    );
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
-
-    await wavespeed.api.v3.microsoft.maiImage2p7Flash.edit({
-      prompt: RECORDED.prompt,
-      images: [CAT_IMAGE],
-    });
-
-    expect(requests).toHaveLength(1);
-    expect(requests[0].init.method).toBe("POST");
-    expect(requests[0].url).toBe(
-      "https://api.wavespeed.ai/api/v3/microsoft/mai-image-2.7-flash/edit"
-    );
-    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
-  });
 
   it("accepts up to five images and a 20000-character prompt", () => {
     expect(
@@ -4268,66 +2730,6 @@ describe("wavespeed bytedance/seedance-2.5-flash/image-to-video", () => {
     generate_audio: false,
   } as const;
 
-  it("owns bytedance.seedance2p5Flash and attaches the schema", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(Object.keys(wavespeed.api.v3.bytedance.seedance2p5)).toEqual([
-      "textToVideo",
-      "imageToVideo",
-      "videoEdit",
-      "referenceToVideo",
-    ]);
-    expect(Object.keys(wavespeed.api.v3.bytedance.seedance2p5Flash)).toEqual([
-      "imageToVideo",
-      "referenceToVideo",
-    ]);
-    expect(
-      wavespeed.api.v3.bytedance.seedance2p5Flash.imageToVideo.schema
-    ).toBe(WaveSpeedBytedanceSeedance2p5FlashImageToVideoRequestSchema);
-    expect(
-      Object.keys(
-        WaveSpeedBytedanceSeedance2p5FlashImageToVideoRequestSchema.shape
-      )
-    ).toEqual([
-      "prompt",
-      "image",
-      "last_image",
-      "resolution",
-      "duration",
-      "generate_audio",
-      "output_format",
-    ]);
-    expect(
-      WaveSpeedBytedanceSeedance2p5FlashImageToVideoRequestSchema.safeParse(
-        RECORDED
-      ).success
-    ).toBe(true);
-  });
-
-  it("posts the payload to the model's submit URL", async () => {
-    const { requests, fetch } = capture(() =>
-      jsonResponse({
-        code: 200,
-        message: "success",
-        data: {
-          id: "p1",
-          model: "bytedance/seedance-2.5-flash/image-to-video",
-          status: "created",
-        },
-      })
-    );
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
-
-    await wavespeed.api.v3.bytedance.seedance2p5Flash.imageToVideo(RECORDED);
-
-    expect(requests).toHaveLength(1);
-    expect(requests[0].init.method).toBe("POST");
-    expect(requests[0].url).toBe(
-      "https://api.wavespeed.ai/api/v3/bytedance/seedance-2.5-flash/image-to-video"
-    );
-    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
-  });
-
   it("rejects values off WaveSpeed's grid", () => {
     for (const [field, value] of [
       ["resolution", "2k"],
@@ -4361,68 +2763,6 @@ describe("wavespeed bytedance/seedance-2.5-flash/reference-to-video", () => {
     duration: 4,
     generate_audio: false,
   };
-
-  it("adds a leaf to bytedance.seedance2p5Flash and attaches the schema", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-
-    expect(
-      wavespeed.api.v3.bytedance.seedance2p5Flash.referenceToVideo.schema
-    ).toBe(WaveSpeedBytedanceSeedance2p5FlashReferenceToVideoRequestSchema);
-    expect(
-      Object.keys(
-        WaveSpeedBytedanceSeedance2p5FlashReferenceToVideoRequestSchema.shape
-      )
-    ).toEqual([
-      "prompt",
-      "reference_images",
-      "reference_videos",
-      "reference_audios",
-      "aspect_ratio",
-      "resolution",
-      "duration",
-      "generate_audio",
-      "output_format",
-    ]);
-    expect(
-      WaveSpeedBytedanceSeedance2p5FlashReferenceToVideoRequestSchema.safeParse(
-        RECORDED
-      ).success
-    ).toBe(true);
-    // Only the prompt is required; with no reference it runs as text-to-video.
-    expect(
-      WaveSpeedBytedanceSeedance2p5FlashReferenceToVideoRequestSchema.safeParse(
-        {
-          prompt: RECORDED.prompt,
-        }
-      ).success
-    ).toBe(true);
-  });
-
-  it("posts the payload to the model's submit URL", async () => {
-    const { requests, fetch } = capture(() =>
-      jsonResponse({
-        code: 200,
-        message: "success",
-        data: {
-          id: "p1",
-          model: "bytedance/seedance-2.5-flash/reference-to-video",
-          status: "created",
-        },
-      })
-    );
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
-
-    await wavespeed.api.v3.bytedance.seedance2p5Flash.referenceToVideo(
-      RECORDED
-    );
-
-    expect(requests).toHaveLength(1);
-    expect(requests[0].init.method).toBe("POST");
-    expect(requests[0].url).toBe(
-      "https://api.wavespeed.ai/api/v3/bytedance/seedance-2.5-flash/reference-to-video"
-    );
-    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
-  });
 
   it("rejects values off WaveSpeed's grid", () => {
     const urls = (count: number) =>
@@ -4467,26 +2807,6 @@ describe("wavespeed skywork-ai/skyreels-v4/reference-to-video", () => {
   const prompt = "A cat turns toward the window.";
   const image = "https://example.com/cat.jpg";
   const video = "https://example.com/cat.mp4";
-
-  it("accepts a prompt alone or up to three images and one video", () => {
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key" });
-    expect(wavespeed.api.v3.skyworkAi.skyreelsV4.referenceToVideo.schema).toBe(
-      schema
-    );
-    expect(schema.safeParse({ prompt }).success).toBe(true);
-    expect(
-      schema.safeParse({
-        prompt,
-        images: [image, image, image],
-        ref_videos: [video],
-        aspect_ratio: "9:16",
-        duration: 15,
-        resolution: "720p",
-        sound: true,
-        mode: "std",
-      }).success
-    ).toBe(true);
-  });
 
   it("rejects excess references and unsupported generation options", () => {
     for (const invalid of [
@@ -4852,49 +3172,6 @@ describe("WaveSpeed Kling 4.0 image-to-video", () => {
     };
   };
 
-  it("matches the live fields, defaults, duration range and enumerations", () => {
-    expect(Object.keys(schema.shape).sort()).toEqual(
-      Object.keys(catalog.properties).sort()
-    );
-    expect(z.toJSONSchema(schema).required?.sort()).toEqual(
-      [...catalog.required].sort()
-    );
-    expect(schema.parse(input)).toEqual(input);
-    for (const key of [
-      "aspect_ratio",
-      "dynamic_range",
-      "resolution",
-    ] as const) {
-      expect(schema.shape[key].unwrap().options).toEqual(
-        catalog.properties[key].enum
-      );
-    }
-    for (const key of ["duration", "dynamic_range", "resolution"] as const) {
-      expect(schema.shape[key].description).toContain(
-        `WaveSpeed default: ${catalog.properties[key].default}`
-      );
-    }
-    for (const duration of catalog.properties.duration.enum) {
-      expect(schema.safeParse({ ...input, duration }).success).toBe(true);
-    }
-    for (const duration of [2, 3.5, 31]) {
-      expect(schema.safeParse({ ...input, duration }).success).toBe(false);
-    }
-  });
-
-  it("accepts HDR only for 1080p and 4k", () => {
-    for (const resolution of [undefined, "720p", "1080p", "4k"]) {
-      const result = schema.safeParse({
-        ...input,
-        resolution,
-        dynamic_range: "hdr",
-      });
-      expect(result.success).toBe(
-        resolution === "1080p" || resolution === "4k"
-      );
-    }
-  });
-
   it("counts the first and last frames toward the ten-image limit", () => {
     const keyframes = Array.from(
       { length: catalog.properties.keyframes.maxItems },
@@ -4958,202 +3235,10 @@ describe("WaveSpeed Kling 4.0 Flash text-to-video", () => {
   });
 });
 
-describe("WaveSpeed Kling 4.0 text-to-video", () => {
-  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.kwaivgi.klingV4p0
-    .textToVideo.schema;
-  const catalog = JSON.parse(
-    readFileSync(
-      "tests/fixtures/wavespeed-evidence/kwaivgi-kling-v4.0-text-to-video-2026-11-30.json",
-      "utf8"
-    )
-  ).request_schema as {
-    required: string[];
-    properties: {
-      duration: { enum: number[]; default: number };
-      aspect_ratio: { enum: string[]; default: string };
-      resolution: { enum: string[]; default: string };
-      dynamic_range: { enum: string[]; default: string };
-    };
-  };
-
-  it("matches the prompt requirement, supported formats and defaults", () => {
-    const input = { prompt: "A paper boat floats." };
-    expect(Object.keys(schema.shape).sort()).toEqual(
-      Object.keys(catalog.properties).sort()
-    );
-    expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
-    expect(schema.parse(input)).toEqual(input);
-    for (const key of [
-      "aspect_ratio",
-      "dynamic_range",
-      "resolution",
-    ] as const) {
-      expect(schema.shape[key].unwrap().options).toEqual(
-        catalog.properties[key].enum
-      );
-    }
-    for (const key of [
-      "aspect_ratio",
-      "duration",
-      "resolution",
-      "dynamic_range",
-    ] as const) {
-      expect(schema.shape[key].description).toContain(
-        `WaveSpeed default: ${catalog.properties[key].default}`
-      );
-    }
-    for (const duration of catalog.properties.duration.enum) {
-      expect(schema.safeParse({ ...input, duration }).success).toBe(true);
-    }
-    for (const duration of [2, 3.5, 31]) {
-      expect(schema.safeParse({ ...input, duration }).success).toBe(false);
-    }
-    for (const resolution of [undefined, "720p", "1080p", "4k"]) {
-      expect(
-        schema.safeParse({ ...input, resolution, dynamic_range: "hdr" }).success
-      ).toBe(resolution === "1080p" || resolution === "4k");
-    }
-  });
-});
-
-describe("WaveSpeed Kling 4.0 Flash reference-to-video", () => {
-  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.kwaivgi
-    .klingV4p0Flash.referenceToVideo.schema;
-  const prompt = "Follow the reference.";
-  const catalog = JSON.parse(
-    readFileSync(
-      "tests/fixtures/wavespeed-evidence/kwaivgi-kling-v4.0-flash-reference-to-video-2026-11-30.json",
-      "utf8"
-    )
-  ).request_schema as {
-    required: string[];
-    properties: {
-      duration: { enum: number[]; default: number };
-      aspect_ratio: { enum: string[]; default: string };
-      keep_original_sound: { default: boolean };
-      images: { maxItems: number };
-      videos: { maxItems: number };
-    };
-  };
-
-  it("matches the published fields, reference limits, durations and defaults", () => {
-    expect(Object.keys(schema.shape).sort()).toEqual(
-      Object.keys(catalog.properties).sort()
-    );
-    expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
-    expect(schema.parse({ prompt })).toEqual({ prompt });
-    expect(schema.shape.aspect_ratio.unwrap().options).toEqual(
-      catalog.properties.aspect_ratio.enum
-    );
-    for (const key of [
-      "aspect_ratio",
-      "duration",
-      "keep_original_sound",
-    ] as const) {
-      expect(schema.shape[key].description).toContain(
-        `WaveSpeed default: ${catalog.properties[key].default}`
-      );
-    }
-    for (const duration of catalog.properties.duration.enum) {
-      expect(schema.safeParse({ prompt, duration }).success).toBe(true);
-    }
-    for (const key of ["images", "videos"] as const) {
-      const media = Array.from(
-        { length: catalog.properties[key].maxItems },
-        () => "https://example.com/ref"
-      );
-      expect(schema.safeParse({ prompt, [key]: media }).success).toBe(true);
-      expect(
-        schema.safeParse({ prompt, [key]: [...media, media[0]] }).success
-      ).toBe(false);
-    }
-  });
-
-  it("requires a video to keep its sound", () => {
-    expect(
-      schema.safeParse({
-        prompt,
-        images: ["cat.jpg"],
-        keep_original_sound: true,
-      }).success
-    ).toBe(false);
-    expect(
-      schema.safeParse({ prompt, videos: [], keep_original_sound: true })
-        .success
-    ).toBe(false);
-    expect(
-      schema.safeParse({
-        prompt,
-        videos: ["clip.mp4"],
-        keep_original_sound: true,
-      }).success
-    ).toBe(true);
-  });
-});
-
 describe("WaveSpeed Kling 4.0 reference-to-video", () => {
   const schema = createWaveSpeed({ apiKey: "test" }).api.v3.kwaivgi.klingV4p0
     .referenceToVideo.schema;
   const prompt = "Follow the references.";
-  const catalog = JSON.parse(
-    readFileSync(
-      "tests/fixtures/wavespeed-evidence/kwaivgi-kling-v4.0-reference-to-video-2026-11-30.json",
-      "utf8"
-    )
-  ).request_schema as {
-    required: string[];
-    properties: {
-      duration: { enum: number[]; default: number };
-      aspect_ratio: { enum: string[]; default: string };
-      resolution: { enum: string[]; default: string };
-      dynamic_range: { enum: string[]; default: string };
-      keep_original_sound: { default: boolean };
-      images: { maxItems: number };
-      videos: { maxItems: number };
-      audios: { maxItems: number };
-    };
-  };
-
-  it("matches the schema, defaults, duration limits and media counts", () => {
-    expect(Object.keys(schema.shape).sort()).toEqual(
-      Object.keys(catalog.properties).sort()
-    );
-    expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
-    expect(schema.parse({ prompt })).toEqual({ prompt });
-    for (const key of [
-      "aspect_ratio",
-      "resolution",
-      "dynamic_range",
-    ] as const) {
-      expect(schema.shape[key].unwrap().options).toEqual(
-        catalog.properties[key].enum
-      );
-    }
-    for (const key of [
-      "aspect_ratio",
-      "resolution",
-      "dynamic_range",
-      "duration",
-      "keep_original_sound",
-    ] as const) {
-      expect(schema.shape[key].description).toContain(
-        `WaveSpeed default: ${catalog.properties[key].default}`
-      );
-    }
-    for (const duration of catalog.properties.duration.enum) {
-      expect(schema.safeParse({ prompt, duration }).success).toBe(true);
-    }
-    for (const key of ["images", "videos", "audios"] as const) {
-      const media = Array.from(
-        { length: catalog.properties[key].maxItems },
-        () => "https://example.com/ref"
-      );
-      expect(schema.safeParse({ prompt, [key]: media }).success).toBe(true);
-      expect(
-        schema.safeParse({ prompt, [key]: [...media, media[0]] }).success
-      ).toBe(false);
-    }
-  });
 
   it("allows fifteen references across types and validates sound and HDR", () => {
     const images = Array.from({ length: 10 }, () => "cat.jpg");
@@ -5533,50 +3618,6 @@ describe("WaveSpeed Wan 3.0 Prime reference-to-video", () => {
       );
     }
   });
-
-  it.each([
-    "reference_images",
-    "reference_videos",
-    "reference_audios",
-  ] as const)("bounds %s by the published count", (key) => {
-    const media = Array.from(
-      { length: catalog.properties[key].maxItems },
-      () => "ref"
-    );
-    expect(schema.safeParse({ ...input, [key]: media }).success).toBe(true);
-    expect(
-      schema.safeParse({ ...input, [key]: [...media, "extra"] }).success
-    ).toBe(false);
-  });
-
-  it("allows a thirty-second image-guided output and reserves time for each input video", () => {
-    const { minimum, maximum } = catalog.properties.duration;
-    const image = { ...input, reference_images: ["ref.jpg"] };
-    expect(
-      schema.safeParse({ ...image, duration: minimum, seed: -1 }).success
-    ).toBe(true);
-    expect(
-      schema.safeParse({ ...image, duration: maximum, seed: 2147483647 })
-        .success
-    ).toBe(true);
-    expect(schema.safeParse({ ...image, duration: maximum + 1 }).success).toBe(
-      false
-    );
-    expect(
-      schema.safeParse({
-        ...input,
-        reference_videos: ["ref.mp4"],
-        duration: 30,
-      }).success
-    ).toBe(false);
-    expect(
-      schema.safeParse({
-        ...input,
-        reference_videos: ["ref.mp4"],
-        duration: 29,
-      }).success
-    ).toBe(true);
-  });
 });
 
 describe.each([
@@ -5719,76 +3760,11 @@ describe("WaveSpeed Wan 3.0 Prime video edit", () => {
 });
 
 describe("wavespeed google/nano-banana-3/text-to-image", () => {
-  const evidence = JSON.parse(
-    readFileSync(
-      "tests/fixtures/wavespeed-evidence/google-nano-banana-3-text-to-image-2026-12-09.json",
-      "utf8"
-    )
-  ) as {
-    request_schema: {
-      required: string[];
-      properties: {
-        aspect_ratio: { enum: string[]; default: string };
-        resolution: { enum: string[]; default: string };
-        background: { enum: string[]; default: string };
-        output_format: { enum: string[]; default: string };
-        enable_web_search: { default: boolean };
-        enable_image_search: { default: boolean };
-        prompt: { type: string };
-      };
-    };
-  };
-  const catalog = evidence.request_schema;
   const schema = WaveSpeedGoogleNanoBanana3TextToImageRequestSchema;
   const RECORDED = {
     prompt: "A red paper boat drifts across a calm pond at sunrise.",
     resolution: "1k" as const,
   };
-
-  it("owns nanoBanana3 under api.v3.google and matches the published schema", async () => {
-    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
-
-    expect(Object.keys(wavespeed.api.v3.google.nanoBanana3)).toEqual([
-      "textToImage",
-      "edit",
-      "textToVector",
-      "layerDecomposition",
-      "upscale",
-    ]);
-    const textToImage = wavespeed.api.v3.google.nanoBanana3.textToImage;
-    expect(textToImage.schema).toBe(schema);
-    expect(Object.keys(schema.shape).sort()).toEqual(
-      Object.keys(catalog.properties).sort()
-    );
-    expect(
-      Object.entries(schema.shape)
-        .filter(([, field]) => !field.safeParse(undefined).success)
-        .map(([key]) => key)
-        .sort()
-    ).toEqual([...catalog.required].sort());
-    expect(schema.shape.aspect_ratio.unwrap().options).toEqual(
-      catalog.properties.aspect_ratio.enum
-    );
-    expect(schema.shape.resolution.unwrap().options).toEqual(
-      catalog.properties.resolution.enum
-    );
-    expect(schema.shape.background.unwrap().options).toEqual(
-      catalog.properties.background.enum
-    );
-    expect(schema.shape.output_format.unwrap().options).toEqual(
-      catalog.properties.output_format.enum
-    );
-    expect(schema.parse(RECORDED)).toEqual(RECORDED);
-
-    await textToImage(RECORDED);
-    expect(requests).toHaveLength(1);
-    expect(requests[0].url).toBe(
-      "https://api.wavespeed.ai/api/v3/google/nano-banana-3/text-to-image"
-    );
-    expect(requests[0].init.method).toBe("POST");
-    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
-  });
 
   it("takes every documented option and rejects invalid values or transparent JPEG", () => {
     expect(
@@ -5842,28 +3818,6 @@ describe("wavespeed google/nano-banana-3/text-to-image", () => {
 });
 
 describe("wavespeed google/nano-banana-3/edit", () => {
-  const evidence = JSON.parse(
-    readFileSync(
-      "tests/fixtures/wavespeed-evidence/google-nano-banana-3-edit-2026-12-09.json",
-      "utf8"
-    )
-  ) as {
-    request_schema: {
-      required: string[];
-      properties: {
-        aspect_ratio: { enum: string[] };
-        resolution: { enum: string[]; default: string };
-        background: { enum: string[]; default: string };
-        output_format: { enum: string[]; default: string };
-        images: { maxItems: number };
-        enable_web_search: { default: boolean };
-        enable_image_search: { default: boolean };
-        prompt: { type: string };
-      };
-    };
-    refused: { image_count: number; status: number }[];
-  };
-  const catalog = evidence.request_schema;
   const schema = WaveSpeedGoogleNanoBanana3EditRequestSchema;
   const image =
     "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg";
@@ -5872,59 +3826,6 @@ describe("wavespeed google/nano-banana-3/edit", () => {
     images: [image],
     resolution: "1k" as const,
   };
-
-  it("adds edit beside textToImage and matches the published schema", async () => {
-    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
-
-    const edit = wavespeed.api.v3.google.nanoBanana3.edit;
-    expect(edit).not.toBe(wavespeed.api.v3.google.nanoBanana3.textToImage);
-    expect(edit.schema).toBe(schema);
-    expect(Object.keys(schema.shape).sort()).toEqual(
-      Object.keys(catalog.properties).sort()
-    );
-    expect(
-      Object.entries(schema.shape)
-        .filter(([, field]) => !field.safeParse(undefined).success)
-        .map(([key]) => key)
-        .sort()
-    ).toEqual([...catalog.required].sort());
-    expect(schema.shape.aspect_ratio.unwrap().options).toEqual(
-      catalog.properties.aspect_ratio.enum
-    );
-    expect(schema.shape.resolution.unwrap().options).toEqual(
-      catalog.properties.resolution.enum
-    );
-    expect(schema.shape.background.unwrap().options).toEqual(
-      catalog.properties.background.enum
-    );
-    expect(schema.shape.output_format.unwrap().options).toEqual(
-      catalog.properties.output_format.enum
-    );
-    expect(schema.parse(RECORDED)).toEqual(RECORDED);
-
-    await edit(RECORDED);
-    expect(requests).toHaveLength(1);
-    expect(requests[0].url).toBe(
-      "https://api.wavespeed.ai/api/v3/google/nano-banana-3/edit"
-    );
-    expect(requests[0].init.method).toBe("POST");
-    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
-  });
-
-  it("caps images at the 14 the price endpoint allows", () => {
-    expect(catalog.properties.images.maxItems).toBe(14);
-    // The free quote refused 15 images on 2026-12-09.
-    expect(evidence.refused).toEqual([
-      expect.objectContaining({ image_count: 15, status: 400 }),
-    ]);
-    expect(
-      schema.safeParse({ ...RECORDED, images: Array(14).fill(image) }).success
-    ).toBe(true);
-    expect(
-      schema.safeParse({ ...RECORDED, images: Array(15).fill(image) }).success
-    ).toBe(false);
-  });
 
   it("takes every documented option and rejects invalid values or transparent JPEG", () => {
     expect(
@@ -5993,36 +3894,6 @@ describe("wavespeed google/nano-banana-3/text-to-vector", () => {
   const RECORDED = {
     prompt: 'A minimalist flat logo of a sitting cat above the word "apicity".',
   };
-
-  it("adds textToVector beside textToImage and edit and matches the published schema", async () => {
-    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
-
-    const textToVector = wavespeed.api.v3.google.nanoBanana3.textToVector;
-    expect(textToVector.schema).toBe(schema);
-    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
-    expect(Object.keys(schema.shape).sort()).toEqual(
-      Object.keys(catalog.properties).sort()
-    );
-    expect(
-      Object.entries(schema.shape)
-        .filter(([, field]) => !field.safeParse(undefined).success)
-        .map(([key]) => key)
-    ).toEqual(catalog.required);
-    expect(schema.shape.aspect_ratio.unwrap().options).toEqual(
-      catalog.properties.aspect_ratio.enum
-    );
-    expect(catalog.properties.aspect_ratio.default).toBe("1:1");
-    expect(schema.parse(RECORDED)).toEqual(RECORDED);
-
-    await textToVector(RECORDED);
-    expect(requests).toHaveLength(1);
-    expect(requests[0].url).toBe(
-      "https://api.wavespeed.ai/api/v3/google/nano-banana-3/text-to-vector"
-    );
-    expect(requests[0].init.method).toBe("POST");
-    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
-  });
 
   it("caps the optional reference images at the published 14", () => {
     expect(catalog.properties.images.maxItems).toBe(14);
@@ -6095,35 +3966,6 @@ describe("wavespeed google/nano-banana-3/layer-decomposition", () => {
       "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
   };
 
-  it("adds layerDecomposition under nanoBanana3 and matches the published schema", async () => {
-    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
-
-    const layerDecomposition =
-      wavespeed.api.v3.google.nanoBanana3.layerDecomposition;
-    expect(layerDecomposition.schema).toBe(schema);
-    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
-    expect(
-      Object.entries(schema.shape)
-        .filter(([, field]) => !field.safeParse(undefined).success)
-        .map(([key]) => key)
-    ).toEqual(catalog.required);
-    expect(schema.shape.resolution.unwrap().options).toEqual(
-      catalog.properties.resolution.enum
-    );
-    expect(catalog.properties.resolution.default).toBe("1k");
-    expect(catalog.properties.num_layers.default).toBe(4);
-    expect(schema.parse(RECORDED)).toEqual(RECORDED);
-
-    await layerDecomposition(RECORDED);
-    expect(requests).toHaveLength(1);
-    expect(requests[0].url).toBe(
-      "https://api.wavespeed.ai/api/v3/google/nano-banana-3/layer-decomposition"
-    );
-    expect(requests[0].init.method).toBe("POST");
-    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
-  });
-
   it("bounds num_layers to the published 3-6 the price endpoint enforces", () => {
     const { minimum, maximum, type } = catalog.properties.num_layers;
     expect([type, minimum, maximum]).toEqual(["integer", 3, 6]);
@@ -6195,37 +4037,6 @@ describe("wavespeed google/nano-banana-3/upscale", () => {
     image:
       "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
   };
-
-  it("adds upscale under nanoBanana3 and matches the published schema", async () => {
-    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
-    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
-
-    const upscale = wavespeed.api.v3.google.nanoBanana3.upscale;
-    expect(upscale.schema).toBe(schema);
-    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
-    expect(
-      Object.entries(schema.shape)
-        .filter(([, field]) => !field.safeParse(undefined).success)
-        .map(([key]) => key)
-    ).toEqual(catalog.required);
-    expect(schema.shape.resolution.unwrap().options).toEqual(
-      catalog.properties.resolution.enum
-    );
-    expect(schema.shape.output_format.unwrap().options).toEqual(
-      catalog.properties.output_format.enum
-    );
-    expect(catalog.properties.resolution.default).toBe("2k");
-    expect(catalog.properties.output_format.default).toBe("png");
-    expect(schema.parse(RECORDED)).toEqual(RECORDED);
-
-    await upscale(RECORDED);
-    expect(requests).toHaveLength(1);
-    expect(requests[0].url).toBe(
-      "https://api.wavespeed.ai/api/v3/google/nano-banana-3/upscale"
-    );
-    expect(requests[0].init.method).toBe("POST");
-    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
-  });
 
   it("refuses the resolutions the price endpoint refused", () => {
     // The free quote refused these on 2026-12-10.

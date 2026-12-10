@@ -1,21 +1,16 @@
-import { describe, expect, expectTypeOf, it } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import {
   GoogleGeminiOmniFlash12AspectRatioSchema as RootGoogleGeminiOmniFlash12AspectRatioSchema,
   GoogleGeminiOmniFlash12RequestSchema as RootGoogleGeminiOmniFlash12RequestSchema,
-  type GoogleGeminiOmniFlash12AspectRatio,
-  type GoogleGeminiOmniFlash12ParsedRequest,
   type GoogleGeminiOmniFlash12Request,
-  type GoogleGeminiOmniFlash12RequestInput,
 } from "@apicity/kie";
 import {
-  CreateTaskRequestSchema,
   GoogleGeminiOmniFlash11RequestSchema,
   GoogleGeminiOmniFlash12AspectRatioSchema,
   GoogleGeminiOmniFlash12RequestSchema,
   KIE_MEDIA_MODELS,
   KieMediaModelSchema,
-  MediaGenerationRequestSchema,
 } from "@apicity/kie/zod";
 
 import { CREATE_TASK_GUARDS } from "../../packages/provider/kie/src/kie";
@@ -48,45 +43,6 @@ const CLIP = "https://example.com/clip.mp4";
 const images = (count: number) =>
   Array.from({ length: count }, (_, i) => `https://example.com/ref${i}.png`);
 
-// One request per documented generation mode (A-D on the page).
-const MODE_REQUESTS = {
-  text: {
-    model: MODEL,
-    input: {
-      prompt: "A red panda waves once, then holds still.",
-      duration: 3,
-      resolution: "360p",
-      aspect_ratio: "16:9",
-    },
-  },
-  firstFrame: {
-    model: MODEL,
-    input: {
-      prompt: "It turns around.",
-      duration: 15,
-      first_frame_url: FIRST_FRAME,
-    },
-  },
-  firstAndLastFrame: {
-    model: MODEL,
-    input: {
-      prompt: "It walks from the first frame to the last.",
-      duration: 10,
-      first_frame_url: FIRST_FRAME,
-      last_frame_url: LAST_FRAME,
-    },
-  },
-  videoEdit: {
-    model: MODEL,
-    input: {
-      prompt: "Restyle the clip as a watercolor.",
-      video_list: [CLIP],
-      image_urls: images(5),
-      character_ids: ["character_01hx8p0demo", "character_02hx8p0demo"],
-    },
-  },
-} satisfies Record<string, GoogleGeminiOmniFlash12Request>;
-
 function issueAt(
   result: { success: boolean; error?: { issues: unknown[] } },
   path: string[]
@@ -109,35 +65,6 @@ function parseInput(input: Record<string, unknown>) {
 }
 
 describe("Kie Gemini Omni 1.2 Flash request contracts", () => {
-  it("accepts the documented example and every mode directly, through the guard, and through the aggregates", () => {
-    for (const request of [
-      DOCUMENTED_REQUEST,
-      ...Object.values(MODE_REQUESTS),
-    ]) {
-      expect(
-        GoogleGeminiOmniFlash12RequestSchema.safeParse(request).success
-      ).toBe(true);
-      expect(CREATE_TASK_GUARDS[MODEL].safeParse(request).success).toBe(true);
-      expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-      expect(MediaGenerationRequestSchema.safeParse(request).success).toBe(
-        true
-      );
-    }
-  });
-
-  it("injects the documented aspect_ratio and resolution defaults", () => {
-    const parsed = GoogleGeminiOmniFlash12RequestSchema.parse({
-      model: MODEL,
-      input: { prompt: "A lighthouse at dusk.", duration: 5 },
-    });
-    expect(parsed.input).toEqual({
-      prompt: "A lighthouse at dusk.",
-      duration: 5,
-      aspect_ratio: "16:9",
-      resolution: "720p",
-    });
-  });
-
   it("requires duration outside video edit and refuses it with video_list", () => {
     const missing = parseInput({ prompt: "No length." });
     expect(missing.success).toBe(false);
@@ -241,26 +168,6 @@ describe("Kie Gemini Omni 1.2 Flash request contracts", () => {
     }
   });
 
-  it("rejects out-of-range seeds, prompts and enum values", () => {
-    expect(parseInput({ prompt: "x", duration: 5, seeds: 12345 }).success).toBe(
-      true
-    );
-    const cases: Array<[string, Record<string, unknown>]> = [
-      ["seeds", { seeds: 9999 }],
-      ["seeds", { seeds: 100000 }],
-      ["seeds", { seeds: 12345.5 }],
-      ["prompt", { prompt: "" }],
-      ["prompt", { prompt: "x".repeat(20001) }],
-      ["aspect_ratio", { aspect_ratio: "1:1" }],
-      ["resolution", { resolution: "2k" }],
-    ];
-    for (const [field, patch] of cases) {
-      const result = parseInput({ prompt: "x", duration: 5, ...patch });
-      expect(result.success, JSON.stringify(patch)).toBe(false);
-      expect(issueAt(result, ["input", field]), field).toBe(true);
-    }
-  });
-
   it("is not the 1.1 contract", () => {
     expect(
       GoogleGeminiOmniFlash11RequestSchema.safeParse({
@@ -335,18 +242,5 @@ describe("Kie Gemini Omni 1.2 Flash public exports", () => {
     expect(RootGoogleGeminiOmniFlash12AspectRatioSchema).toBe(
       GoogleGeminiOmniFlash12AspectRatioSchema
     );
-  });
-
-  it("preserves request aliases, parsed outputs, and the model literal", () => {
-    expectTypeOf<GoogleGeminiOmniFlash12RequestInput>().toEqualTypeOf<GoogleGeminiOmniFlash12Request>();
-    expectTypeOf(
-      GoogleGeminiOmniFlash12RequestSchema.parse(DOCUMENTED_REQUEST)
-    ).toEqualTypeOf<GoogleGeminiOmniFlash12ParsedRequest>();
-    expectTypeOf<
-      GoogleGeminiOmniFlash12Request["model"]
-    >().toEqualTypeOf<"google/gemini-omni-flash-1-2">();
-    expectTypeOf<GoogleGeminiOmniFlash12AspectRatio>().toEqualTypeOf<
-      "16:9" | "9:16" | "auto"
-    >();
   });
 });

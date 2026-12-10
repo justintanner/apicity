@@ -8,7 +8,6 @@ import {
   type PollyContext,
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
-import { HappyWanVideoPrimeRequestSchema } from "@apicity/kie/zod";
 
 // ac-6l0ej0: one paid generation under the operator's standing KIE
 // pre-approval (2026-11-19). The minimal request: prompt only, 480P and 2 s
@@ -99,38 +98,5 @@ describe("kie happywan/video-prime integration", () => {
     expect(info.code).toBe(422);
     expect(info.msg).toBe("recordInfo is null");
     expect(info.data).toBeNull();
-  });
-
-  it("should validate payload via schema", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-    const schema = provider.post.api.v1.jobs.createTask.schema;
-
-    expect(
-      schema.safeParse({
-        model: "happywan/video-prime",
-        input: { prompt: "A paper boat drifts down a rainy street." },
-      }).success
-    ).toBe(true);
-
-    // No 240P tier, no 1 s clip, and edit keeps the model-picked length.
-    for (const input of [
-      { prompt: "A paper boat", resolution: "240P" },
-      { prompt: "A paper boat", duration: 1 },
-      {
-        prompt: "Make it winter",
-        reference_video_urls: ["https://example.com/a.mp4"],
-        reference_task_type: "edit",
-        duration: 5,
-      },
-    ]) {
-      const request = { model: "happywan/video-prime", input };
-      expect(HappyWanVideoPrimeRequestSchema.safeParse(request).success).toBe(
-        false
-      );
-      expect(schema.safeParse(request).success).toBe(false);
-    }
   });
 });

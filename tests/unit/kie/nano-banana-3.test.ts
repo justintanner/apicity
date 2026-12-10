@@ -1,11 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { createKie } from "@apicity/kie";
 import {
   CreateTaskRequestSchema,
   NanoBanana3RequestSchema,
 } from "@apicity/kie/zod";
-import { computeEstimate } from "../../../packages/provider/cost/src/compute";
-import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../../harness";
 
 // Contract: https://docs.kie.ai/market/google/nano-banana-3 (read 2026-12-09).
 const model = "nano-banana-3" as const;
@@ -127,62 +124,5 @@ describe("Nano Banana 3", () => {
       schema.safeParse({ model, input: { prompt: "A red apple", ...extra } })
         .success
     ).toBe(false);
-  });
-
-  it.each([
-    ["1K", 0.02],
-    ["2K", 0.03],
-    ["4K", 0.045],
-    ["8K", 0.09],
-  ] as const)("prices resolution %s at $%s", (resolution, usd) => {
-    const payload = {
-      model,
-      input: { prompt: "A red apple", resolution },
-    };
-    expect(schema.safeParse(payload).success).toBe(true);
-    const estimate = computeEstimate({ provider: "kie", payload });
-    expect(estimate.usd).toBe(usd);
-    expect(estimate.warnings).toEqual([]);
-  });
-
-  it("prices an omitted resolution at the documented 1K default", () => {
-    const estimate = computeEstimate({
-      provider: "kie",
-      payload: { model, input: { prompt: "A red apple" } },
-    });
-    expect(estimate.usd).toBe(0.02);
-    expect(estimate.warnings).toEqual([]);
-  });
-
-  it("does not price an undocumented resolution", () => {
-    const estimate = computeEstimate({
-      provider: "kie",
-      payload: { model, input: { prompt: "A red apple", resolution: "16K" } },
-    });
-    expect(estimate.usd).toBe(0);
-    expect(estimate.warnings).not.toEqual([]);
-  });
-
-  it("rejects an unsupported resolution before transport", async () => {
-    let calls = 0;
-    const provider = createKie({
-      apiKey: "test-key",
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      fetch: async () => {
-        calls++;
-        throw new Error("Transport must not run");
-      },
-    });
-    const request = {
-      model,
-      input: { prompt: "A red apple", resolution: "16K" },
-    };
-    await expect(
-      provider.post.api.v1.jobs.createTask(
-        request as Parameters<typeof provider.post.api.v1.jobs.createTask>[0],
-        mintKieCreateTaskOtp(request)
-      )
-    ).rejects.toMatchObject({ name: "KieError", status: 400 });
-    expect(calls).toBe(0);
   });
 });

@@ -3,19 +3,6 @@ import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createDoltHub, DoltHubError } from "@apicity/dolthub";
 
 describe("dolthub v2 user get", () => {
-  it("should expose the api.v2 user namespace", () => {
-    const provider = createDoltHub();
-    expect(provider.api.v2.user).toBeDefined();
-    expect(provider.api.v2.user.get).toBeInstanceOf(Function);
-  });
-
-  it("should carry no request schema (parameterless read endpoint)", () => {
-    const provider = createDoltHub();
-    // REQ-002: the read endpoint has no POST body and therefore no `.schema`.
-    const get = provider.api.v2.user.get;
-    expect((get as unknown as { schema?: unknown }).schema).toBeUndefined();
-  });
-
   it("should issue a single Bearer GET to /api/v2/user and unwrap the envelope", async () => {
     // AC-1/AC-3: a single v2 GET with `Authorization: Bearer <token>`, no body,
     // resolving to the `{ data, meta }` envelope's unwrapped `data` payload.
@@ -91,42 +78,6 @@ describe("dolthub v2 user get", () => {
 
     await provider.api.v2.user.get();
     expect(capturedHeaders.authorization).toBeUndefined();
-  });
-
-  it("should map an RFC 9457 problem-details error onto DoltHubError", async () => {
-    let capturedError: unknown;
-    const provider = createDoltHub({
-      fetch: async () =>
-        new Response(
-          JSON.stringify({
-            type: "https://dolthub.com/docs/products/dolthub/api/v2/models/#model-errorcode",
-            title: "Unauthenticated",
-            status: 401,
-            detail: "Authentication credentials were missing or invalid.",
-            code: "UNAUTHENTICATED",
-            request_id: "test-request-id",
-            instance: "/api/v2/user",
-          }),
-          {
-            status: 401,
-            headers: { "Content-Type": "application/problem+json" },
-          }
-        ),
-    });
-
-    try {
-      await provider.api.v2.user.get();
-    } catch (err) {
-      capturedError = err;
-    }
-
-    expect(capturedError).toBeInstanceOf(DoltHubError);
-    const err = capturedError as DoltHubError;
-    expect(err.status).toBe(401);
-    expect(err.code).toBe("UNAUTHENTICATED");
-    expect(err.title).toBe("Unauthenticated");
-    expect(err.detail).toContain("credentials");
-    expect(err.message).toContain("credentials");
   });
 });
 

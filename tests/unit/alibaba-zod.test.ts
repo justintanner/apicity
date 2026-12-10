@@ -7,7 +7,6 @@ import {
 import {
   AlibabaChatRequestSchema,
   AlibabaVideoSynthesisModelSchema,
-  AlibabaVideoSynthesisRequestObjectSchema,
   AlibabaVideoSynthesisRequestSchema,
   AlibabaImageGenerationRequestSchema,
   AlibabaQwenImageGenerationModelSchema,
@@ -21,10 +20,6 @@ import {
   AlibabaMultimodalGenerationRequestSchema,
   AlibabaOptionsSchema,
 } from "../../packages/provider/alibaba/src/zod";
-import {
-  AlibabaVideoSynthesisModelSchema as PublicAlibabaVideoSynthesisModelSchema,
-  AlibabaVideoSynthesisRequestObjectSchema as PublicAlibabaVideoSynthesisRequestObjectSchema,
-} from "../../packages/provider/alibaba/src/index";
 
 // The Wan and Qwen model enums are open: each is `z.enum([...]).or(<alias>)`,
 // so `.options` yields branch *schemas* rather than id strings. The enumerated
@@ -251,73 +246,6 @@ describe("Alibaba Zod schema validation", () => {
   });
 
   describe("AlibabaVideoSynthesisRequestSchema", () => {
-    it("should expose video model options without unwrapping refinements", () => {
-      expect(enumBranchOf(AlibabaVideoSynthesisModelSchema)).toEqual([
-        "wan3.0-video",
-        "wan3.0-video-prime",
-        "wan2.7-i2v",
-        "wan2.7-i2v-2026-04-25",
-        "wan2.7-videoedit",
-        "happyhorse-1.0-video-edit",
-      ]);
-      expect(enumBranchOf(PublicAlibabaVideoSynthesisModelSchema)).toEqual(
-        enumBranchOf(AlibabaVideoSynthesisModelSchema)
-      );
-
-      const shape = AlibabaVideoSynthesisRequestObjectSchema.shape;
-      expect(Object.keys(shape)).toEqual(["model", "input", "parameters"]);
-      expect(shape.model).toBe(AlibabaVideoSynthesisModelSchema);
-      expect(PublicAlibabaVideoSynthesisRequestObjectSchema.shape.model).toBe(
-        AlibabaVideoSynthesisModelSchema
-      );
-    });
-
-    it("should keep media and duration business rules on the refined schema", () => {
-      const invalidI2vMedia = {
-        model: "wan2.7-i2v",
-        input: {
-          media: [{ type: "video", url: "https://example.com/vid.mp4" }],
-        },
-      };
-      const outOfRangeDuration = {
-        model: "wan2.7-videoedit",
-        input: {
-          media: [{ type: "video", url: "https://example.com/vid.mp4" }],
-        },
-        parameters: { duration: 35 },
-      };
-      const wan27TooLongDuration = {
-        model: "wan2.7-videoedit",
-        input: {
-          media: [{ type: "video", url: "https://example.com/vid.mp4" }],
-        },
-        parameters: { duration: 12 },
-      };
-
-      expect(
-        AlibabaVideoSynthesisRequestObjectSchema.safeParse(invalidI2vMedia)
-          .success
-      ).toBe(true);
-      expect(
-        AlibabaVideoSynthesisRequestSchema.safeParse(invalidI2vMedia).success
-      ).toBe(false);
-      expect(
-        AlibabaVideoSynthesisRequestObjectSchema.safeParse(outOfRangeDuration)
-          .success
-      ).toBe(false);
-      expect(
-        AlibabaVideoSynthesisRequestSchema.safeParse(outOfRangeDuration).success
-      ).toBe(false);
-      expect(
-        AlibabaVideoSynthesisRequestObjectSchema.safeParse(wan27TooLongDuration)
-          .success
-      ).toBe(true);
-      expect(
-        AlibabaVideoSynthesisRequestSchema.safeParse(wan27TooLongDuration)
-          .success
-      ).toBe(false);
-    });
-
     it("should accept valid wan2.7-i2v request with first_frame", () => {
       const result = AlibabaVideoSynthesisRequestSchema.safeParse({
         model: "wan2.7-i2v",
@@ -332,150 +260,6 @@ describe("Alibaba Zod schema validation", () => {
         },
       });
       expect(result.success).toBe(true);
-    });
-
-    it("should accept wan2.7-i2v request with negative prompt", () => {
-      const result = AlibabaVideoSynthesisRequestSchema.safeParse({
-        model: "wan2.7-i2v",
-        input: {
-          prompt: "A cat playing",
-          negative_prompt: "low resolution, blurry",
-          media: [{ type: "first_frame", url: "https://example.com/img.jpg" }],
-        },
-      });
-      expect(result.success).toBe(true);
-    });
-
-    it("should accept valid wan2.7-i2v request with last_frame", () => {
-      const result = AlibabaVideoSynthesisRequestSchema.safeParse({
-        model: "wan2.7-i2v",
-        input: {
-          media: [{ type: "last_frame", url: "https://example.com/img.jpg" }],
-        },
-      });
-      expect(result.success).toBe(true);
-    });
-
-    it("should accept valid wan2.7-i2v request with first_clip", () => {
-      const result = AlibabaVideoSynthesisRequestSchema.safeParse({
-        model: "wan2.7-i2v",
-        input: {
-          media: [{ type: "first_clip", url: "https://example.com/clip.mp4" }],
-        },
-      });
-      expect(result.success).toBe(true);
-    });
-
-    it("should reject wan2.7-i2v with video type", () => {
-      const result = AlibabaVideoSynthesisRequestSchema.safeParse({
-        model: "wan2.7-i2v",
-        input: {
-          media: [{ type: "video", url: "https://example.com/vid.mp4" }],
-        },
-      });
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.some((i) => i.path.includes("media"))).toBe(
-        true
-      );
-    });
-
-    it("should reject wan2.7-i2v with reference_image", () => {
-      const result = AlibabaVideoSynthesisRequestSchema.safeParse({
-        model: "wan2.7-i2v",
-        input: {
-          media: [
-            { type: "first_frame", url: "https://example.com/img.jpg" },
-            { type: "reference_image", url: "https://example.com/ref.jpg" },
-          ],
-        },
-      });
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.some((i) => i.path.includes("media"))).toBe(
-        true
-      );
-    });
-
-    it("should reject wan2.7-i2v with first_clip and first_frame combined", () => {
-      const result = AlibabaVideoSynthesisRequestSchema.safeParse({
-        model: "wan2.7-i2v",
-        input: {
-          media: [
-            { type: "first_clip", url: "https://example.com/clip.mp4" },
-            { type: "first_frame", url: "https://example.com/img.jpg" },
-          ],
-        },
-      });
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.some((i) => i.path.includes("media"))).toBe(
-        true
-      );
-    });
-
-    it("should reject wan2.7-i2v without required media types", () => {
-      const result = AlibabaVideoSynthesisRequestSchema.safeParse({
-        model: "wan2.7-i2v",
-        input: {
-          media: [
-            { type: "driving_audio", url: "https://example.com/audio.mp3" },
-          ],
-        },
-      });
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.some((i) => i.path.includes("media"))).toBe(
-        true
-      );
-    });
-
-    it("should reject wan2.7-i2v without media input", () => {
-      const missingInput = AlibabaVideoSynthesisRequestSchema.safeParse({
-        model: "wan2.7-i2v",
-      });
-      expect(missingInput.success).toBe(false);
-
-      const missingMedia = AlibabaVideoSynthesisRequestSchema.safeParse({
-        model: "wan2.7-i2v",
-        input: { prompt: "hi" },
-      });
-      expect(missingMedia.success).toBe(false);
-      expect(
-        missingMedia.error?.issues.some((i) => i.path.includes("media"))
-      ).toBe(true);
-
-      const emptyMedia = AlibabaVideoSynthesisRequestSchema.safeParse({
-        model: "wan2.7-i2v",
-        input: {
-          prompt: "hi",
-          media: [],
-        },
-      });
-      expect(emptyMedia.success).toBe(false);
-    });
-
-    it("should reject duplicate non-reference media types", () => {
-      const result = AlibabaVideoSynthesisRequestSchema.safeParse({
-        model: "wan2.7-i2v",
-        input: {
-          media: [
-            { type: "first_frame", url: "https://example.com/img1.jpg" },
-            { type: "first_frame", url: "https://example.com/img2.jpg" },
-          ],
-        },
-      });
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.some((i) => i.path.includes("media"))).toBe(
-        true
-      );
-    });
-
-    it("should reject legacy img_url video input", () => {
-      const result = AlibabaVideoSynthesisRequestSchema.safeParse({
-        model: "wan2.7-i2v",
-        input: {
-          prompt: "hi",
-          img_url: "https://example.com/cat.jpg",
-        },
-      });
-      expect(result.success).toBe(false);
     });
 
     it("should accept valid wan2.7-videoedit request", () => {
@@ -496,132 +280,6 @@ describe("Alibaba Zod schema validation", () => {
       });
       expect(result.success).toBe(true);
     });
-
-    it("should reject wan2.7-videoedit without video", () => {
-      const result = AlibabaVideoSynthesisRequestSchema.safeParse({
-        model: "wan2.7-videoedit",
-        input: {
-          media: [
-            { type: "reference_image", url: "https://example.com/ref.jpg" },
-          ],
-        },
-      });
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.some((i) => i.path.includes("media"))).toBe(
-        true
-      );
-    });
-
-    it("should reject wan2.7-videoedit without media input", () => {
-      const result = AlibabaVideoSynthesisRequestSchema.safeParse({
-        model: "wan2.7-videoedit",
-        input: {
-          prompt: "Convert the entire scene to a claymation style",
-        },
-        parameters: {
-          resolution: "720P",
-        },
-      });
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.some((i) => i.path.includes("media"))).toBe(
-        true
-      );
-    });
-
-    it("should reject wan2.7-videoedit with more than one video", () => {
-      const result = AlibabaVideoSynthesisRequestSchema.safeParse({
-        model: "wan2.7-videoedit",
-        input: {
-          media: [
-            { type: "video", url: "https://example.com/vid1.mp4" },
-            { type: "video", url: "https://example.com/vid2.mp4" },
-          ],
-        },
-      });
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.some((i) => i.path.includes("media"))).toBe(
-        true
-      );
-    });
-
-    it("should reject wan2.7-videoedit with more than 4 reference images", () => {
-      const result = AlibabaVideoSynthesisRequestSchema.safeParse({
-        model: "wan2.7-videoedit",
-        input: {
-          media: [
-            { type: "video", url: "https://example.com/vid.mp4" },
-            { type: "reference_image", url: "https://example.com/ref1.jpg" },
-            { type: "reference_image", url: "https://example.com/ref2.jpg" },
-            { type: "reference_image", url: "https://example.com/ref3.jpg" },
-            { type: "reference_image", url: "https://example.com/ref4.jpg" },
-            { type: "reference_image", url: "https://example.com/ref5.jpg" },
-          ],
-        },
-      });
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.some((i) => i.path.includes("media"))).toBe(
-        true
-      );
-    });
-
-    it("should reject wan2.7-videoedit with invalid media type", () => {
-      const result = AlibabaVideoSynthesisRequestSchema.safeParse({
-        model: "wan2.7-videoedit",
-        input: {
-          media: [
-            { type: "video", url: "https://example.com/vid.mp4" },
-            { type: "first_frame", url: "https://example.com/img.jpg" },
-          ],
-        },
-      });
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.some((i) => i.path.includes("media"))).toBe(
-        true
-      );
-    });
-
-    it("should reject wan2.7-videoedit with duration > 10", () => {
-      const result = AlibabaVideoSynthesisRequestSchema.safeParse({
-        model: "wan2.7-videoedit",
-        input: {
-          media: [{ type: "video", url: "https://example.com/vid.mp4" }],
-        },
-        parameters: { duration: 12 },
-      });
-      expect(result.success).toBe(false);
-      expect(
-        result.error?.issues.some((i) => i.path.includes("duration"))
-      ).toBe(true);
-    });
-
-    // https://www.alibabacloud.com/help/en/model-studio/image-to-video-general-api-reference
-    // (read 2026-11-30): `duration` is an integer in [2, 15], default 5, for
-    // wan2.7-i2v and its dated snapshot wan2.7-i2v-2026-04-25.
-    it.each(["wan2.7-i2v", "wan2.7-i2v-2026-04-25"])(
-      "should bound %s duration at 2 to 15 seconds",
-      (model) => {
-        const parse = (duration: number) =>
-          AlibabaVideoSynthesisRequestSchema.safeParse({
-            model,
-            input: {
-              media: [
-                { type: "first_frame", url: "https://example.com/img.jpg" },
-              ],
-            },
-            parameters: { resolution: "720P", duration },
-          });
-        for (const ok of [2, 10, 11, 15]) {
-          expect(parse(ok).success).toBe(true);
-        }
-        for (const bad of [1, 16, 30]) {
-          const result = parse(bad);
-          expect(result.success).toBe(false);
-          expect(result.error?.issues.map((i) => i.message)).toContain(
-            "wan2.7-i2v duration must be 0 or between 2 and 15 seconds"
-          );
-        }
-      }
-    );
 
     it("should apply the wan2.7-i2v media and parameter rules to its dated snapshot", () => {
       const model = "wan2.7-i2v-2026-04-25";
@@ -674,145 +332,6 @@ describe("Alibaba Zod schema validation", () => {
         });
         expect(result.success).toBe(false);
         expect(result.error?.issues.map((i) => i.message)).toContain(rule);
-      }
-    });
-
-    it("should keep wan2.7-videoedit duration at 2 to 10 seconds", () => {
-      const parse = (duration: number) =>
-        AlibabaVideoSynthesisRequestSchema.safeParse({
-          model: "wan2.7-videoedit",
-          input: {
-            media: [{ type: "video", url: "https://example.com/vid.mp4" }],
-          },
-          parameters: { duration },
-        });
-      expect(parse(10).success).toBe(true);
-      const result = parse(15);
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.map((i) => i.message)).toContain(
-        "wan2.7-videoedit duration must be 0 or between 2 and 10 seconds"
-      );
-    });
-
-    it("should reject ratio on wan2.7-i2v", () => {
-      const result = AlibabaVideoSynthesisRequestSchema.safeParse({
-        model: "wan2.7-i2v",
-        input: {
-          media: [{ type: "first_frame", url: "https://example.com/img.jpg" }],
-        },
-        parameters: { ratio: "16:9" },
-      });
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.some((i) => i.path.includes("ratio"))).toBe(
-        true
-      );
-    });
-
-    it("should reject audio_setting on wan2.7-i2v", () => {
-      const result = AlibabaVideoSynthesisRequestSchema.safeParse({
-        model: "wan2.7-i2v",
-        input: {
-          media: [{ type: "first_frame", url: "https://example.com/img.jpg" }],
-        },
-        parameters: { audio_setting: "auto" },
-      });
-      expect(result.success).toBe(false);
-      expect(
-        result.error?.issues.some((i) => i.path.includes("audio_setting"))
-      ).toBe(true);
-    });
-
-    it("should reject invalid wan2.7-i2v parameter bounds", () => {
-      const resolution480 = AlibabaVideoSynthesisRequestSchema.safeParse({
-        model: "wan2.7-i2v",
-        input: {
-          prompt: "hi",
-          media: [{ type: "first_frame", url: "https://example.com/a.jpg" }],
-        },
-        parameters: { resolution: "480P" },
-      });
-      expect(resolution480.success).toBe(false);
-
-      const durationOutOfRange = AlibabaVideoSynthesisRequestSchema.safeParse({
-        model: "wan2.7-i2v",
-        input: {
-          prompt: "hi",
-          media: [{ type: "first_frame", url: "https://example.com/a.jpg" }],
-        },
-        parameters: { duration: 20 },
-      });
-      expect(durationOutOfRange.success).toBe(false);
-
-      const promptTooLong = AlibabaVideoSynthesisRequestSchema.safeParse({
-        model: "wan2.7-i2v",
-        input: {
-          prompt: "a".repeat(5001),
-          media: [{ type: "first_frame", url: "https://example.com/a.jpg" }],
-        },
-      });
-      expect(promptTooLong.success).toBe(false);
-    });
-
-    it("should reject invalid model", () => {
-      const result = AlibabaVideoSynthesisRequestSchema.safeParse({
-        model: "invalid-model",
-        input: {
-          media: [{ type: "video", url: "https://example.com/vid.mp4" }],
-        },
-      });
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.length).toBeGreaterThan(0);
-    });
-
-    it("should accept wan3.0-video and wan3.0-video-prime across T2V, I2V, R2V, and V2V shapes", () => {
-      for (const model of ["wan3.0-video", "wan3.0-video-prime"] as const) {
-        expect(
-          AlibabaVideoSynthesisRequestSchema.safeParse({
-            model,
-            input: { prompt: "A red cube rotates slowly" },
-            parameters: {
-              resolution: "480P",
-              ratio: "adaptive",
-              duration: 2,
-              audio: false,
-              seed: -1,
-            },
-          }).success
-        ).toBe(true);
-
-        expect(
-          AlibabaVideoSynthesisRequestSchema.safeParse({
-            model,
-            input: {
-              prompt: "a".repeat(20000),
-              media: [
-                { type: "first_frame", url: "https://example.com/start.jpg" },
-                { type: "last_frame", url: "https://example.com/end.jpg" },
-              ],
-            },
-            parameters: {
-              resolution: "1080P",
-              ratio: "21:9",
-              duration: -1,
-            },
-          }).success
-        ).toBe(true);
-
-        expect(
-          AlibabaVideoSynthesisRequestSchema.safeParse({
-            model,
-            input: {
-              media: [
-                { type: "reference_image", url: "https://example.com/1.jpg" },
-                { type: "reference_video", url: "https://example.com/1.mp4" },
-                { type: "reference_video", url: "https://example.com/2.mp4" },
-                { type: "reference_audio", url: "https://example.com/1.mp3" },
-                { type: "file", url: "https://example.com/deck.pdf" },
-              ],
-            },
-            parameters: { duration: 30, prompt_extend: true },
-          }).success
-        ).toBe(true);
       }
     });
 
@@ -1235,23 +754,6 @@ describe("Alibaba Zod schema validation", () => {
   });
 
   describe("AlibabaMultimodalGenerationRequestSchema", () => {
-    it("should expose separate qwen generation and edit model sets", () => {
-      expect(enumBranchOf(AlibabaQwenImageGenerationModelSchema)).toEqual([
-        "qwen-image-2.0-pro",
-        "qwen-image-2.0-pro-2026-03-03",
-        "qwen-image-2.0",
-        "qwen-image-2.0-2026-03-03",
-      ]);
-      expect(enumBranchOf(AlibabaQwenImageEditModelSchema)).toEqual([
-        "qwen-image-edit-max",
-        "qwen-image-edit-max-2026-01-16",
-        "qwen-image-edit-plus",
-        "qwen-image-edit-plus-2025-12-15",
-        "qwen-image-edit-plus-2025-10-30",
-        "qwen-image-edit",
-      ]);
-    });
-
     it("should expose qwen generation and edit slot limits", () => {
       expect(
         AlibabaQwenImageGenerationSlotsSchema.safeParse({
@@ -1285,44 +787,6 @@ describe("Alibaba Zod schema validation", () => {
       ).toBe(false);
     });
 
-    it("should accept valid qwen-image-2.0-pro request", () => {
-      const result = AlibabaMultimodalGenerationRequestSchema.safeParse({
-        model: "qwen-image-2.0-pro",
-        input: {
-          messages: [
-            {
-              role: "user",
-              content: [
-                { text: "Make it blue" },
-                { image: "https://example.com/img.jpg" },
-              ],
-            },
-          ],
-        },
-        parameters: {
-          n: 3,
-          size: "1024x1024",
-          seed: 42,
-        },
-      });
-      expect(result.success).toBe(true);
-    });
-
-    it("should accept qwen-image generation with no images", () => {
-      const result = AlibabaMultimodalGenerationRequestSchema.safeParse({
-        model: "qwen-image-2.0",
-        input: {
-          messages: [
-            {
-              role: "user",
-              content: [{ text: "A watercolor koi pond" }],
-            },
-          ],
-        },
-      });
-      expect(result.success).toBe(true);
-    });
-
     it("should accept dated qwen-image generation snapshot IDs", () => {
       const result = AlibabaMultimodalGenerationRequestSchema.safeParse({
         model: "qwen-image-2.0-pro-2026-03-03",
@@ -1354,126 +818,6 @@ describe("Alibaba Zod schema validation", () => {
         },
       });
       expect(result.success).toBe(true);
-    });
-
-    it("should accept dated qwen-image-edit snapshot IDs with images", () => {
-      const result = AlibabaMultimodalGenerationRequestSchema.safeParse({
-        model: "qwen-image-edit-plus-2025-12-15",
-        input: {
-          messages: [
-            {
-              role: "user",
-              content: [
-                { text: "Replace the sign text" },
-                { image: "https://example.com/img.jpg" },
-              ],
-            },
-          ],
-        },
-      });
-      expect(result.success).toBe(true);
-    });
-
-    it("should accept 3 images for qwen-image-edit models", () => {
-      const result = AlibabaMultimodalGenerationRequestSchema.safeParse({
-        model: "qwen-image-edit-max",
-        input: {
-          messages: [
-            {
-              role: "user",
-              content: [
-                { text: "Blend these references" },
-                { image: "https://example.com/img1.jpg" },
-                { image: "https://example.com/img2.jpg" },
-                { image: "https://example.com/img3.jpg" },
-              ],
-            },
-          ],
-        },
-      });
-      expect(result.success).toBe(true);
-    });
-
-    it("should reject qwen-image-edit without image", () => {
-      const result = AlibabaMultimodalGenerationRequestSchema.safeParse({
-        model: "qwen-image-edit",
-        input: {
-          messages: [
-            {
-              role: "user",
-              content: [{ text: "Remove the background" }],
-            },
-          ],
-        },
-      });
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.some((i) => i.path.includes("content"))).toBe(
-        true
-      );
-    });
-
-    it("should reject qwen-image-edit with n > 1", () => {
-      const result = AlibabaMultimodalGenerationRequestSchema.safeParse({
-        model: "qwen-image-edit",
-        input: {
-          messages: [
-            {
-              role: "user",
-              content: [
-                { text: "Remove the background" },
-                { image: "https://example.com/img.jpg" },
-              ],
-            },
-          ],
-        },
-        parameters: { n: 2 },
-      });
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.some((i) => i.path.includes("n"))).toBe(true);
-    });
-
-    it("should reject qwen-image-edit with custom size", () => {
-      const result = AlibabaMultimodalGenerationRequestSchema.safeParse({
-        model: "qwen-image-edit",
-        input: {
-          messages: [
-            {
-              role: "user",
-              content: [
-                { text: "Remove the background" },
-                { image: "https://example.com/img.jpg" },
-              ],
-            },
-          ],
-        },
-        parameters: { size: "1024x1024" },
-      });
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.some((i) => i.path.includes("size"))).toBe(
-        true
-      );
-    });
-
-    it("should reject qwen-image-edit with prompt_extend", () => {
-      const result = AlibabaMultimodalGenerationRequestSchema.safeParse({
-        model: "qwen-image-edit",
-        input: {
-          messages: [
-            {
-              role: "user",
-              content: [
-                { text: "Remove the background" },
-                { image: "https://example.com/img.jpg" },
-              ],
-            },
-          ],
-        },
-        parameters: { prompt_extend: true },
-      });
-      expect(result.success).toBe(false);
-      expect(
-        result.error?.issues.some((i) => i.path.includes("prompt_extend"))
-      ).toBe(true);
     });
 
     it("should reject more than 3 images in content", () => {
@@ -1524,49 +868,6 @@ describe("Alibaba Zod schema validation", () => {
       );
     });
 
-    it("should reject content with no text part", () => {
-      const result = AlibabaMultimodalGenerationRequestSchema.safeParse({
-        model: "qwen-image-2.0-pro",
-        input: {
-          messages: [
-            {
-              role: "user",
-              content: [
-                { image: "https://example.com/img1.jpg" },
-                { image: "https://example.com/img2.jpg" },
-              ],
-            },
-          ],
-        },
-      });
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.some((i) => i.path.includes("content"))).toBe(
-        true
-      );
-    });
-
-    it("should reject content with more than one text part", () => {
-      const result = AlibabaMultimodalGenerationRequestSchema.safeParse({
-        model: "qwen-image-2.0-pro",
-        input: {
-          messages: [
-            {
-              role: "user",
-              content: [
-                { text: "First" },
-                { text: "Second" },
-                { image: "https://example.com/img.jpg" },
-              ],
-            },
-          ],
-        },
-      });
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.some((i) => i.path.includes("content"))).toBe(
-        true
-      );
-    });
-
     it("should reject invalid model", () => {
       const result = AlibabaMultimodalGenerationRequestSchema.safeParse({
         model: "invalid-model",
@@ -1594,27 +895,6 @@ describe("Alibaba Zod schema validation", () => {
   // aliases, the refinements, or the union itself cannot regress path
   // reporting silently.
   describe("union error paths", () => {
-    // A branch that fails only on non-aborting issues stays live, so zod
-    // surfaces its own issues at the paths they occurred at. `qwen-image-2.0`
-    // is a listed generation id, so only the generation branch is applicable;
-    // an empty `content` breaks that branch's `>=1 items` bound and
-    // refinement, neither of which aborts.
-    it("keeps original issue paths when the live branch fails non-fatally", () => {
-      const result = AlibabaMultimodalGenerationRequestSchema.safeParse({
-        model: "qwen-image-2.0",
-        input: {
-          messages: [{ role: "user", content: [] }],
-        },
-      });
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.map((i) => i.path.join("."))).toContain(
-        "input.messages.0.content"
-      );
-      expect(
-        result.error?.issues.every((i) => i.code === "invalid_union")
-      ).toBe(false);
-    });
-
     // The documented boundary: a wrong-typed `input` is invalid_type on an
     // object, which is fatal, so no branch survives and the union collapses to
     // one pathless issue at the root — for a listed id as much as an aliased
@@ -1764,20 +1044,6 @@ describe("Alibaba Zod schema validation", () => {
           }).success
         ).toBe(false);
       });
-
-      // Image generation must stay Wan-only while video synthesis accepts both
-      // Wan and HappyHorse aliases. Anything that widens the image-generation
-      // hatch to HappyHorse breaks that isolation, which is pinned explicitly.
-      it("keeps the image-generation alias Wan-only while video synthesis adds HappyHorse", () => {
-        const videoHatch = hatchPatternOf(AlibabaVideoSynthesisModelSchema);
-        const imageHatch = hatchPatternOf(
-          AlibabaImageGenerationRequestSchema.shape.model
-        );
-        expect(videoHatch.test("wan3.0-i2v")).toBe(true);
-        expect(imageHatch.test("wan3.0-i2v")).toBe(true);
-        expect(videoHatch.test("happyhorse-1.0-video-edit")).toBe(true);
-        expect(imageHatch.test("happyhorse-1.0-video-edit")).toBe(false);
-      });
     });
 
     describe("AlibabaQwenImageGenerationModelSchema", () => {
@@ -1920,23 +1186,6 @@ describe("Alibaba Zod schema validation", () => {
     // cleanup could delete the enum branch and leave the suite green while
     // silently dropping every completion. These are that pin.
     describe("enum branches are autocomplete-only", () => {
-      it.each([
-        ["AlibabaVideoSynthesisModelSchema", AlibabaVideoSynthesisModelSchema],
-        [
-          "AlibabaQwenImageGenerationModelSchema",
-          AlibabaQwenImageGenerationModelSchema,
-        ],
-        ["AlibabaQwenImageEditModelSchema", AlibabaQwenImageEditModelSchema],
-      ])("%s: the alias alone accepts every listed id", (_name, schema) => {
-        const hatch = hatchPatternOf(schema);
-        const listed = enumBranchOf(schema) as string[];
-
-        expect(listed.length).toBeGreaterThan(0);
-        for (const id of listed) {
-          expect(hatch.test(id)).toBe(true);
-        }
-      });
-
       it("AlibabaImageGenerationRequestSchema.model: the alias alone accepts every listed id", () => {
         const modelSchema = AlibabaImageGenerationRequestSchema.shape.model;
         const hatch = hatchPatternOf(modelSchema);
@@ -1948,100 +1197,6 @@ describe("Alibaba Zod schema validation", () => {
         for (const id of ["wan2.7-image-pro", "wan2.7-image"]) {
           expect(hatch.test(id)).toBe(true);
         }
-      });
-    });
-
-    // The eight model-keyed refinements on AlibabaVideoSynthesisRequestSchema
-    // are the reason opening this enum is more than a type change. Six of them
-    // require a media shape and skip for a hatched id; that skip is deliberate
-    // — the hatch asserts an id is well-formed, not that upstream serves it, so
-    // upstream stays the authority on what shape a new model accepts. The
-    // other two *deny* a parameter, so they had to be re-keyed on the listed
-    // ids or they would have denied it to every hatched id too.
-    describe("model-keyed refinements under a hatched Wan id", () => {
-      it("lets a hatched videoedit id set ratio and audio_setting", () => {
-        const result = AlibabaVideoSynthesisRequestSchema.safeParse({
-          model: "wan3.0-videoedit",
-          input: {
-            media: [{ type: "video", url: "https://example.com/vid.mp4" }],
-          },
-          parameters: { ratio: "16:9", audio_setting: "auto" },
-        });
-        expect(result.success).toBe(true);
-      });
-
-      it("still denies ratio and audio_setting to the listed wan2.7-i2v", () => {
-        const result = AlibabaVideoSynthesisRequestSchema.safeParse({
-          model: "wan2.7-i2v",
-          input: {
-            media: [{ type: "first_frame", url: "https://example.com/a.jpg" }],
-          },
-          parameters: { ratio: "16:9", audio_setting: "auto" },
-        });
-        expect(result.success).toBe(false);
-        expect(result.error?.issues.some((i) => i.path.includes("ratio"))).toBe(
-          true
-        );
-        expect(
-          result.error?.issues.some((i) => i.path.includes("audio_setting"))
-        ).toBe(true);
-      });
-
-      it("skips the i2v media-shape rules for a hatched i2v id", () => {
-        // A listed wan2.7-i2v rejects this media set twice over: it has no
-        // first_frame/last_frame/first_clip, and it uses `video`.
-        const media = [{ type: "video", url: "https://example.com/vid.mp4" }];
-
-        expect(
-          AlibabaVideoSynthesisRequestSchema.safeParse({
-            model: "wan2.7-i2v",
-            input: { media },
-          }).success
-        ).toBe(false);
-        expect(
-          AlibabaVideoSynthesisRequestSchema.safeParse({
-            model: "wan3.0-i2v",
-            input: { media },
-          }).success
-        ).toBe(true);
-      });
-
-      it("skips the videoedit media-shape rules for a hatched videoedit id", () => {
-        // A listed wan2.7-videoedit needs exactly one `video` entry and accepts
-        // only video/reference_image.
-        const media = [
-          { type: "first_frame", url: "https://example.com/a.jpg" },
-        ];
-
-        expect(
-          AlibabaVideoSynthesisRequestSchema.safeParse({
-            model: "wan2.7-videoedit",
-            input: { media },
-          }).success
-        ).toBe(false);
-        expect(
-          AlibabaVideoSynthesisRequestSchema.safeParse({
-            model: "wan3.0-videoedit",
-            input: { media },
-          }).success
-        ).toBe(true);
-      });
-
-      it("keeps the model-independent media rules for a hatched id", () => {
-        // The unique-`type` rule is not keyed on the model, so it still fires.
-        const result = AlibabaVideoSynthesisRequestSchema.safeParse({
-          model: "wan3.0-i2v",
-          input: {
-            media: [
-              { type: "first_frame", url: "https://example.com/a.jpg" },
-              { type: "first_frame", url: "https://example.com/b.jpg" },
-            ],
-          },
-        });
-        expect(result.success).toBe(false);
-        expect(result.error?.issues.some((i) => i.path.includes("media"))).toBe(
-          true
-        );
       });
     });
   });

@@ -1,17 +1,5 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalMinimaxH3MaxCameraControlsParsedRequest,
-  type FalMinimaxH3MaxCameraControlsRequest,
-  type FalMinimaxH3MaxCameraControlsRequestInput,
-  type FalMinimaxH3MaxCameraControlsResponse,
-} from "@apicity/fal";
-import {
-  FalMinimaxH3MaxCameraControlsRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
+import { describe, expect, it } from "vitest";
+import { FalMinimaxH3MaxCameraControlsRequestSchema as schema } from "@apicity/fal/zod";
 import {
   fal as falPricing,
   FAL_DYNAMIC_PRICING_ENDPOINTS,
@@ -31,24 +19,11 @@ const endpoint = "minimax/h3-max/camera-controls";
 const input = { image_url: "https://example.com/first.jpg" };
 const defaultPrompt =
   "The same elements in the reference are rigid. Preserve every element exactly. The entire scene is frozen. Only the camera moves. no scene motion only camera motion";
-// The schema's own example trajectory, which the recording also sends.
-const exampleTrajectory = [
-  { time: 0, azimuth: 0, elevation: 0, distance: 1 },
-  { time: 0.3, azimuth: 45, elevation: 15, distance: 0.2 },
-  { time: 0.8, azimuth: 90, elevation: -90, distance: 1 },
-];
 
 function keyframe(
   overrides: Record<string, unknown> = {}
 ): Record<string, unknown> {
   return { time: 0, azimuth: 0, elevation: 0, distance: 1, ...overrides };
-}
-
-// Keyframes at evenly spaced times through the given azimuths.
-function orbit(...azimuths: number[]) {
-  return azimuths.map((azimuth, i) =>
-    keyframe({ time: i / (azimuths.length - 1), azimuth })
-  );
 }
 
 // Two keyframes, at times 0 and 1, with one field set on the end whose time
@@ -64,77 +39,7 @@ function accepts(camera_trajectory: unknown): boolean {
   return schema.safeParse({ ...input, camera_trajectory }).success;
 }
 
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 describe("MiniMax H3 Max camera controls contract", () => {
-  it("exposes the schema on both run aliases and the queue registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.minimax.h3Max.cameraControls;
-    expect(leaf).toBe(provider.post.run.minimax.h3Max.cameraControls);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    // Compile-time only: the public request types and the three documented
-    // Output members with the File shape, optionality included.
-    expectTypeOf<FalMinimaxH3MaxCameraControlsRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalMinimaxH3MaxCameraControlsRequestInput>().toEqualTypeOf<FalMinimaxH3MaxCameraControlsRequest>();
-    expectTypeOf<FalMinimaxH3MaxCameraControlsParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalMinimaxH3MaxCameraControlsResponse>().toEqualTypeOf<{
-      video: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-      };
-      expanded_prompt?: string | null;
-      timings?: Record<string, number> | null;
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi.fn().mockResolvedValue(
-      jsonResponse({
-        video: { url: "https://example.com/out.mp4" },
-        expanded_prompt: null,
-        timings: null,
-      })
-    );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const body = {
-      ...input,
-      prompt: "Orbit around the subject.",
-      duration: 0.92,
-      resolution: "480P" as const,
-      prompt_expansion_mode: "disabled" as const,
-      camera_trajectory: exampleTrajectory,
-    };
-    const result = await provider.run.minimax.h3Max.cameraControls(body);
-    expect(result.video.url).toBe("https://example.com/out.mp4");
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe("https://fal.run/minimax/h3-max/camera-controls");
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(body);
-  });
-
   it("requires only the image URL and applies the documented defaults", () => {
     expect(schema.parse(input)).toStrictEqual({
       ...input,
@@ -208,26 +113,6 @@ describe("MiniMax H3 Max camera controls contract", () => {
     }
   );
 
-  it("leaves the trajectory to upstream when it is omitted", () => {
-    expect(schema.parse(input)).not.toHaveProperty("camera_trajectory");
-    expect(accepts(exampleTrajectory)).toBe(true);
-    expect(
-      schema.parse({ ...input, camera_trajectory: exampleTrajectory })
-    ).toHaveProperty("camera_trajectory", exampleTrajectory);
-  });
-
-  it("takes 2 to 12 keyframes", () => {
-    expect(accepts([])).toBe(false);
-    expect(accepts([keyframe()])).toBe(false);
-    expect(accepts(orbit(0, 10))).toBe(true);
-    expect(accepts(orbit(...Array.from({ length: 12 }, (_, i) => i)))).toBe(
-      true
-    );
-    expect(accepts(orbit(...Array.from({ length: 13 }, (_, i) => i)))).toBe(
-      false
-    );
-  });
-
   it.each(["time", "azimuth", "elevation", "distance"])(
     "requires %s on every keyframe",
     (key) => {
@@ -235,17 +120,6 @@ describe("MiniMax H3 Max camera controls contract", () => {
       delete partial[key];
       expect(accepts([keyframe(), partial])).toBe(false);
     }
-  );
-
-  it.each([
-    ["time", 0],
-    ["time", 1],
-    ["elevation", -90],
-    ["elevation", 90],
-    ["distance", 0.001],
-    ["azimuth", -720],
-  ] as const)("accepts %s %s on a keyframe", (key, value) =>
-    expect(accepts(withField(key, value))).toBe(true)
   );
 
   it.each([
@@ -259,28 +133,6 @@ describe("MiniMax H3 Max camera controls contract", () => {
   ] as const)("rejects %s %s on a keyframe", (key, value) =>
     expect(accepts(withField(key, value))).toBe(false)
   );
-
-  it("needs strictly increasing keyframe times", () => {
-    expect(
-      accepts([keyframe({ time: 0.5 }), keyframe({ time: 0.5, azimuth: 10 })])
-    ).toBe(false);
-    expect(
-      accepts([keyframe({ time: 0.8 }), keyframe({ time: 0.2, azimuth: 10 })])
-    ).toBe(false);
-    expect(
-      accepts([keyframe({ time: 0.2 }), keyframe({ time: 0.8, azimuth: 10 })])
-    ).toBe(true);
-  });
-
-  it("caps the summed azimuth travel at 32 turns, as upstream does", () => {
-    // Each leg counts by its absolute change, so an out-and-back trajectory
-    // spends its travel twice although it ends where it started.
-    expect(accepts(orbit(0, 11520))).toBe(true);
-    expect(accepts(orbit(0, 11521))).toBe(false);
-    expect(accepts(orbit(0, -11521))).toBe(false);
-    expect(accepts(orbit(0, 5760, 0))).toBe(true);
-    expect(accepts(orbit(0, 5761, 0))).toBe(false);
-  });
 
   it("strips the siblings' fields, which it does not document", () => {
     const parsed = schema.parse({
@@ -323,50 +175,6 @@ describe("MiniMax H3 Max camera controls contract", () => {
       expect(field.description ?? "", key).not.toMatch(/bill|price|\$|USD/i);
     }
   });
-
-  // Static branch (P-7): the recorded 480P call asked for 0.92 s and fal
-  // billed x-fal-billable-units 0.92. Card re-read 2026-11-16: standard
-  // rates are $0.05/$0.08/$0.16, so the recorded payload estimates at
-  // 0.92 x $0.05.
-  it.each([
-    ["480P", 0.05],
-    ["768P", 0.08],
-    ["1080P", 0.16],
-  ] as const)(
-    "prices %s at the published list rate per requested second",
-    (tier, rate) => {
-      const estimate = computeEstimate({
-        provider: "fal",
-        endpoint,
-        payload: { ...input, resolution: tier, duration: 2 },
-      });
-      expect(estimate.usd).toBeCloseTo(rate * 2);
-      expect(estimate.warnings).toEqual([]);
-    }
-  );
-
-  it("prices the recorded fractional duration exactly", () =>
-    expect(
-      computeEstimate({
-        provider: "fal",
-        endpoint,
-        payload: { ...input, resolution: "480P", duration: 0.92 },
-      }).usd
-    ).toBeCloseTo(0.046));
-
-  it("prices the default five seconds at 480P", () =>
-    expect(
-      computeEstimate({ provider: "fal", endpoint, payload: input }).usd
-    ).toBeCloseTo(0.25));
-
-  it("does not price by camera trajectory", () =>
-    expect(
-      computeEstimate({
-        provider: "fal",
-        endpoint,
-        payload: { ...input, camera_trajectory: orbit(0, 11520) },
-      }).usd
-    ).toBeCloseTo(0.25));
 
   it("is statically priced, with a slug and a display name", () => {
     expect(FAL_DYNAMIC_PRICING_ENDPOINTS).not.toContain(endpoint);

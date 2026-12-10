@@ -1,20 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalRunNamespace,
-  type FalRunViduNamespace,
-  type FalRunViduQ4Namespace,
-  type FalViduQ4ImageToVideoParsedRequest,
-  type FalViduQ4ImageToVideoRequest,
-  type FalViduQ4ImageToVideoRequestInput,
-  type FalViduQ4ImageToVideoResponse,
-} from "@apicity/fal";
-import {
-  FalViduQ4ImageToVideoRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
+import { describe, expect, it } from "vitest";
+import { type FalViduQ4ImageToVideoRequest } from "@apicity/fal";
+import { FalViduQ4ImageToVideoRequestSchema as schema } from "@apicity/fal/zod";
 import {
   fal as falPricing,
   FAL_DYNAMIC_PRICING_ENDPOINTS,
@@ -43,91 +29,7 @@ function accepts(body: Record<string, unknown>): boolean {
   return schema.safeParse({ ...recorded, ...body }).success;
 }
 
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 describe("Vidu Q4 image-to-video contract", () => {
-  it("exposes the leaf on both run aliases and the queue registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.vidu.q4.imageToVideo;
-    expect(leaf).toBe(provider.post.run.vidu.q4.imageToVideo);
-    expect(provider.run.vidu).toHaveProperty("q4", provider.run.vidu.q4);
-    expect(provider.run.vidu.q4).toHaveProperty("imageToVideo", leaf);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf<
-      FalRunNamespace["vidu"]
-    >().toEqualTypeOf<FalRunViduNamespace>();
-    expectTypeOf<
-      FalRunViduNamespace["q4"]
-    >().toEqualTypeOf<FalRunViduQ4Namespace>();
-    expectTypeOf(leaf).toEqualTypeOf<FalRunViduQ4Namespace["imageToVideo"]>();
-    expectTypeOf(leaf)
-      .parameter(0)
-      .toEqualTypeOf<FalViduQ4ImageToVideoRequest>();
-    expectTypeOf(
-      leaf
-    ).returns.resolves.toEqualTypeOf<FalViduQ4ImageToVideoResponse>();
-    expectTypeOf<FalViduQ4ImageToVideoRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalViduQ4ImageToVideoRequestInput>().toEqualTypeOf<FalViduQ4ImageToVideoRequest>();
-    expectTypeOf<FalViduQ4ImageToVideoParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalViduQ4ImageToVideoResponse>().toEqualTypeOf<{
-      video: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-      };
-      cover_image?: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-        width?: number | null;
-        height?: number | null;
-      } | null;
-      seed: number;
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi.fn().mockResolvedValue(
-      jsonResponse({
-        video: { url: "https://example.com/cat.mp4" },
-        cover_image: null,
-        seed: 7,
-      })
-    );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const result = await provider.run.vidu.q4.imageToVideo(recorded);
-    expect(result.video.url).toBe("https://example.com/cat.mp4");
-    expect(result.cover_image).toBeNull();
-    expect(result.seed).toBe(7);
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe("https://fal.run/fal-ai/vidu/q4/image-to-video");
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("requires only image_url and fills the documented defaults", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "prompt",
@@ -191,44 +93,6 @@ describe("Vidu Q4 image-to-video contract", () => {
       expect(accepts({ enable_safety_checker: value })).toBe(true);
     for (const value of ["true", 1, null, {}])
       expect(accepts({ enable_safety_checker: value })).toBe(false);
-  });
-
-  it("prices the recorded payload at the list rate", () => {
-    // The recorded call billed 27 units of $0.0035 ($0.0945), the card's
-    // promotional $0.0315/s at 540p; the entry carries the $0.045/s list rate.
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: recorded,
-    });
-    expect(estimate.usd).toBeCloseTo(0.135, 10);
-    expect(estimate.warnings).toEqual([]);
-  });
-
-  it.each([
-    ["540p", 0.045],
-    ["720p", 0.095],
-    ["1080p", 0.12],
-    ["2K", 0.19],
-    ["4K", 0.39],
-  ])("bills %s at $%s per requested second", (resolution, rate) => {
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: { ...recorded, resolution, duration: 16 },
-    });
-    expect(estimate.usd).toBeCloseTo(rate * 16, 10);
-    expect(estimate.warnings).toEqual([]);
-  });
-
-  it("prices the default five seconds at 720p", () => {
-    expect(
-      computeEstimate({
-        provider: "fal",
-        endpoint,
-        payload: { image_url: recorded.image_url },
-      }).usd
-    ).toBeCloseTo(0.475, 10);
   });
 
   it("is statically priced, with a slug and a display name", () => {

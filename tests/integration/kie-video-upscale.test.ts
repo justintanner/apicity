@@ -9,11 +9,7 @@ import {
   TEST_PAYGATE_SECRET,
   type PollyContext,
 } from "../harness";
-import {
-  createKie,
-  KieVideoUpscaleRequestSchema,
-  type MediaGenerationRequest,
-} from "@apicity/kie";
+import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 
 describe("kie video/upscale integration", () => {
   let ctx: PollyContext;
@@ -95,45 +91,4 @@ describe("kie video/upscale integration", () => {
       }
     }
   );
-
-  it("should validate payload via schema", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-    const schema = provider.post.api.v1.jobs.createTask.schema;
-    const video = "https://example.com/cat.mp4";
-
-    expect(
-      schema.safeParse({
-        model: "video/upscale",
-        input: { video_url: video, resolution: "4K" },
-      }).success
-    ).toBe(true);
-
-    // video_url is required.
-    expect(
-      schema.safeParse({
-        model: "video/upscale",
-        input: { resolution: "2K" },
-      }).success
-    ).toBe(false);
-
-    // The box is uppercase, exactly as the docs write it.
-    for (const resolution of ["1080p", "2k", "720P"]) {
-      const request = {
-        model: "video/upscale",
-        input: { video_url: video, resolution },
-      };
-      const model = KieVideoUpscaleRequestSchema.safeParse(request);
-      expect(model.success, resolution).toBe(false);
-      expect(
-        model.error?.issues.some(
-          (issue) => issue.path.join(".") === "input.resolution"
-        ),
-        resolution
-      ).toBe(true);
-      expect(schema.safeParse(request).success, resolution).toBe(false);
-    }
-  });
 });

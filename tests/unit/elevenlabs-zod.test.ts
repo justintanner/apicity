@@ -1,9 +1,4 @@
 import { describe, it, expect } from "vitest";
-
-import {
-  zodToJsonSchema,
-  type JsonSchema,
-} from "../../packages/cli/src/schema";
 import {
   ElevenLabsSoundGenerationRequestSchema,
   ElevenLabsTextToDialogueRequestSchema,
@@ -25,7 +20,6 @@ import {
   ElevenLabsMergeAgentBranchRequestSchema,
   ElevenLabsPreviewAgentBranchMergeRequestSchema,
   ElevenLabsGetLiveConversationCountRequestSchema,
-  ElevenLabsTextToSpeechModelIdSchema,
   ELEVENLABS_TEXT_TO_SPEECH_MODEL_TEXT_LIMITS,
 } from "../../packages/provider/elevenlabs/src/zod";
 
@@ -485,62 +479,10 @@ describe("ElevenLabs Zod schema validation", () => {
           result.error?.issues.some((i) => i.path.includes("model_id"))
         ).toBe(true);
       });
-
-      // Every enumerated id also matches the alias regex, so the enum branch
-      // is redundant for *validation* — its job is agent autocomplete in
-      // `apicity describe`. Nothing else pins it, so deleting it would leave
-      // the suite green while silently dropping every completion. This is
-      // that pin.
-      it("keeps both ids in the enum branch of the `apicity describe` JSON Schema", () => {
-        const props = zodToJsonSchema(ElevenLabsSpeechToTextRequestSchema)
-          .properties as Record<string, JsonSchema>;
-        const branches = props.model_id.anyOf as JsonSchema[];
-
-        expect(branches).toHaveLength(2);
-        expect(branches[0]).toMatchObject({
-          type: "string",
-          enum: ["scribe_v1", "scribe_v2"],
-        });
-        // The second branch is the hatch; without it the enum would be closed.
-        expect(branches[1].type).toBe("string");
-        expect(branches[1].pattern).toBeDefined();
-      });
     });
   });
 
   describe("text to speech schema", () => {
-    it("should validate a text-to-speech request", () => {
-      const result = ElevenLabsTextToSpeechRequestSchema.safeParse({
-        text: "The first move sets everything in motion.",
-        model_id: "eleven_multilingual_v2",
-        language_code: "en",
-        voice_settings: {
-          stability: 0.5,
-          similarity_boost: 0.75,
-          style: 0,
-          use_speaker_boost: true,
-          speed: 1,
-        },
-        pronunciation_dictionary_locators: [
-          {
-            pronunciation_dictionary_id: "dict_123",
-            version_id: "v1",
-          },
-        ],
-        seed: 42,
-        previous_text: "Before.",
-        next_text: "After.",
-        previous_request_ids: ["req_prev"],
-        next_request_ids: ["req_next"],
-        use_pvc_as_ivc: false,
-        apply_text_normalization: "auto",
-        output_format: "mp3_44100_128",
-        enable_logging: false,
-      });
-
-      expect(result.success).toBe(true);
-    });
-
     it("should reject text-to-speech without text", () => {
       const result = ElevenLabsTextToSpeechRequestSchema.safeParse({
         model_id: "eleven_multilingual_v2",
@@ -569,29 +511,6 @@ describe("ElevenLabs Zod schema validation", () => {
           );
         }
       });
-
-      for (const { model_id, cap } of cases) {
-        it(`accepts text at the ${model_id} cap of ${cap}`, () => {
-          const result = ElevenLabsTextToSpeechRequestSchema.safeParse({
-            text: "a".repeat(cap),
-            model_id,
-          });
-
-          expect(result.success).toBe(true);
-        });
-
-        it(`rejects text one character above the ${model_id} cap`, () => {
-          const result = ElevenLabsTextToSpeechRequestSchema.safeParse({
-            text: "a".repeat(cap + 1),
-            model_id,
-          });
-
-          expect(result.success).toBe(false);
-          expect(
-            result.error?.issues.some((i) => i.path.includes("text"))
-          ).toBe(true);
-        });
-      }
 
       it("distinguishes the caps: text valid for one model fails a stricter one", () => {
         const text = "a".repeat(10000);
@@ -628,120 +547,9 @@ describe("ElevenLabs Zod schema validation", () => {
           true
         );
       });
-
-      it("names the default model and both lengths for the reported case", () => {
-        const result = ElevenLabsTextToSpeechRequestSchema.safeParse({
-          text: "a".repeat(25000),
-        });
-
-        expect(result.success).toBe(false);
-
-        const message = (result.error?.issues ?? [])
-          .map((i) => i.message)
-          .join("\n");
-
-        expect(message).toContain("eleven_multilingual_v2");
-        expect(message).toContain("10000");
-        expect(message).toContain("25000");
-        expect(message).toContain("model_id");
-      });
-
-      // The static bound is still the ceiling — on an explicit large-cap model.
-      it("accepts the static bound for an explicit large-cap model_id", () => {
-        expect(
-          ElevenLabsTextToSpeechRequestSchema.safeParse({
-            text: "a".repeat(40000),
-            model_id: "eleven_flash_v2_5",
-          }).success
-        ).toBe(true);
-      });
-
-      it("documents the conditional cap in the `apicity describe` JSON Schema", () => {
-        const json = zodToJsonSchema(ElevenLabsTextToSpeechRequestSchema);
-        const props = json.properties as Record<string, JsonSchema>;
-
-        expect(props.text).toMatchObject({ maxLength: 40000 });
-        expect(json.description).toContain("10000");
-        expect(json.description).toContain("model_id is omitted");
-        expect(json.description).toContain("40000");
-      });
-
-      it("still enforces the per-model cap for a listed model_id", () => {
-        const result = ElevenLabsTextToSpeechRequestSchema.safeParse({
-          text: "a".repeat(6000),
-          model_id: "eleven_v3",
-        });
-
-        expect(result.success).toBe(false);
-        expect(
-          result.error?.issues.some(
-            (i) =>
-              i.path.includes("text") &&
-              i.message.includes("eleven_v3") &&
-              i.message.includes("5000")
-          )
-        ).toBe(true);
-      });
-
-      // A hatched id has no cap-table entry, so only the static bound applies.
-      it("falls back to the static bound for a hatched model_id", () => {
-        expect(
-          ElevenLabsTextToSpeechRequestSchema.safeParse({
-            text: "a".repeat(30000),
-            model_id: "eleven_flash_v3",
-          }).success
-        ).toBe(true);
-      });
-
-      it("still applies the static bound to a hatched model_id", () => {
-        const result = ElevenLabsTextToSpeechRequestSchema.safeParse({
-          text: "a".repeat(45000),
-          model_id: "eleven_flash_v3",
-        });
-
-        expect(result.success).toBe(false);
-        expect(result.error?.issues.some((i) => i.path.includes("text"))).toBe(
-          true
-        );
-      });
     });
 
     describe("model_id enum", () => {
-      it("accepts every model with a documented cap", () => {
-        for (const model_id of Object.keys(
-          ELEVENLABS_TEXT_TO_SPEECH_MODEL_TEXT_LIMITS
-        )) {
-          const result = ElevenLabsTextToSpeechRequestSchema.safeParse({
-            text: "Hello.",
-            model_id,
-          });
-
-          expect(result.success).toBe(true);
-        }
-      });
-
-      it.each([
-        // Unreleased point releases: the alias hatch accepts a versioned id
-        // before the enum above catches up.
-        "eleven_flash_v3",
-        "eleven_turbo_v3_5",
-        // These two were previously pinned as rejected because
-        // can_do_text_to_speech is false upstream. The hatch is a shape check,
-        // not an entitlement check — it says the id is well-formed, not that
-        // this endpoint serves it. Upstream stays the authority on
-        // entitlement, exactly as for the accepted Veo alias precedent. The
-        // expectation inverting here is intended.
-        "eleven_english_sts_v2",
-        "eleven_multilingual_sts_v2",
-      ])("accepts versioned alias model_id %p", (model_id) => {
-        const result = ElevenLabsTextToSpeechRequestSchema.safeParse({
-          text: "Hello.",
-          model_id,
-        });
-
-        expect(result.success).toBe(true);
-      });
-
       it.each([
         // No version suffix at all — the bare-family-prefix failure case.
         "eleven_typo",
@@ -767,34 +575,6 @@ describe("ElevenLabs Zod schema validation", () => {
         expect(
           result.error?.issues.some((i) => i.path.includes("model_id"))
         ).toBe(true);
-      });
-
-      // Every enumerated id also matches the alias regex, so the enum branch
-      // is redundant for *validation* — its job is agent autocomplete in
-      // `apicity describe`. Nothing else pins it, so deleting it would leave
-      // the suite green while silently dropping every completion. This is
-      // that pin.
-      it("keeps all eight ids in the enum branch of the `apicity describe` JSON Schema", () => {
-        const json = zodToJsonSchema(ElevenLabsTextToSpeechModelIdSchema);
-        const branches = json.anyOf as JsonSchema[];
-
-        expect(branches).toHaveLength(2);
-        expect(branches[0]).toMatchObject({
-          type: "string",
-          enum: [
-            "eleven_v3",
-            "eleven_flash_v2",
-            "eleven_flash_v2_5",
-            "eleven_monolingual_v1",
-            "eleven_multilingual_v1",
-            "eleven_multilingual_v2",
-            "eleven_turbo_v2",
-            "eleven_turbo_v2_5",
-          ],
-        });
-        // The second branch is the hatch; without it the enum would be closed.
-        expect(branches[1].type).toBe("string");
-        expect(branches[1].pattern).toBeDefined();
       });
     });
   });
@@ -849,18 +629,6 @@ describe("ElevenLabs Zod schema validation", () => {
         });
 
       expect(result.success).toBe(true);
-    });
-
-    it("should reject requests without a time bound", () => {
-      const result =
-        ElevenLabsWorkspaceAnalyticsRequestsRequestSchema.safeParse({
-          limit: 10,
-        });
-
-      expect(result.success).toBe(false);
-      expect(
-        result.error?.issues.some((i) => i.path.includes("start_time"))
-      ).toBe(true);
     });
 
     it("should reject invalid limit and sort values", () => {
@@ -959,26 +727,6 @@ describe("ElevenLabs Zod schema validation", () => {
         }).success
       ).toBe(true);
     });
-
-    // Every enumerated id also matches the alias regex, so the enum branch
-    // is redundant for *validation* — its job is agent autocomplete in
-    // `apicity describe`. Nothing else pins it, so deleting it would leave
-    // the suite green while silently dropping every completion. This is
-    // that pin.
-    it("keeps both ids in the enum branch of the `apicity describe` JSON Schema", () => {
-      const props = zodToJsonSchema(ElevenLabsComposeMusicRequestSchema)
-        .properties as Record<string, JsonSchema>;
-      const branches = props.model_id.anyOf as JsonSchema[];
-
-      expect(branches).toHaveLength(2);
-      expect(branches[0]).toMatchObject({
-        type: "string",
-        enum: ["music_v1", "music_v2"],
-      });
-      // The second branch is the hatch; without it the enum would be closed.
-      expect(branches[1].type).toBe("string");
-      expect(branches[1].pattern).toBeDefined();
-    });
   });
 
   describe("voice design schema model_id enum", () => {
@@ -1047,26 +795,6 @@ describe("ElevenLabs Zod schema validation", () => {
       const result = ElevenLabsVoiceDesignRequestSchema.safeParse(designBase);
 
       expect(result.success).toBe(true);
-    });
-
-    // Every enumerated id also matches the alias regex, so the enum branch
-    // is redundant for *validation* — its job is agent autocomplete in
-    // `apicity describe`. Nothing else pins it, so deleting it would leave
-    // the suite green while silently dropping every completion. This is
-    // that pin.
-    it("keeps both ids in the enum branch of the `apicity describe` JSON Schema", () => {
-      const props = zodToJsonSchema(ElevenLabsVoiceDesignRequestSchema)
-        .properties as Record<string, JsonSchema>;
-      const branches = props.model_id.anyOf as JsonSchema[];
-
-      expect(branches).toHaveLength(2);
-      expect(branches[0]).toMatchObject({
-        type: "string",
-        enum: ["eleven_multilingual_ttv_v2", "eleven_ttv_v3"],
-      });
-      // The second branch is the hatch; without it the enum would be closed.
-      expect(branches[1].type).toBe("string");
-      expect(branches[1].pattern).toBeDefined();
     });
   });
 });

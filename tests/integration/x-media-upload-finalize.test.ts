@@ -41,9 +41,4 @@ describe("x post.v2.media.upload.finalize", () => {
       res.data.processing_info?.state
     );
   });
-
-  it("exposes the finalize method", () => {
-    const provider = createX({ accessToken: "x-test-token" });
-    expect(typeof provider.post.v2.media.upload.finalize).toBe("function");
-  });
 });

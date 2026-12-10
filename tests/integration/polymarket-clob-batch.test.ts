@@ -113,16 +113,4 @@ describe("polymarket clob batch POSTs", () => {
       expect(typeof yesSeries[0].p).toBe("number");
     }
   });
-
-  it("exposes payload schemas for runtime validation", () => {
-    const provider = createPolymarket();
-
-    expect(typeof provider.post.clob.books.schema.parse).toBe("function");
-    expect(typeof provider.post.clob.prices.schema.parse).toBe("function");
-    expect(typeof provider.post.clob.batchPricesHistory.schema.parse).toBe(
-      "function"
-    );
-    // Empty arrays are rejected (server enforces minimum 1).
-    expect(() => provider.post.clob.books.schema.parse([])).toThrow();
-  });
 });

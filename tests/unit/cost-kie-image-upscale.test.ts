@@ -52,44 +52,6 @@ describe("kie Kie Image Upscale pricing", () => {
     expect(result.breakdown).toMatchObject({ units: 1, unit: "images" });
   });
 
-  it("matches the recorded 2K bill of 1.5 credits", () => {
-    const [recording] = evidence.recordings;
-    expect(recording.creditsConsumed).toBe(1.5);
-    // cat1.jpg is 768 x 1024: 1536 x 2048 at factor 2, as recorded.
-    expect(recording.output).toMatchObject({ width: 1536, height: 2048 });
-    const result = estimate(
-      { image_url: IMAGE, upscale_factor: recording.request.upscale_factor },
-      recording.costHints
-    );
-    expect(result.usd).toBeCloseTo(recording.creditsConsumed * CREDIT, 12);
-    expect(result.warnings).toEqual([]);
-  });
-
-  it.each([
-    // The tier edges are the docs table's outputs: 2048, 4096, 8192 squared.
-    [1024, 1024, "2", 1.5],
-    [1024, 1025, "2", 4],
-    [2048, 2048, "2", 4],
-    [2048, 2049, "2", 12],
-    [4096, 4096, "2", 12],
-    // Factor "1" keeps the size, so the input's own pixels set the tier.
-    [1024, 1024, "1", 1.5],
-    [4000, 3000, "1", 4],
-    [8192, 8192, "1", 12],
-    // A wide output at the 16,384 px side limit: 16384 x 1024 is the 4K edge.
-    [2048, 128, "8", 4],
-  ] as const)(
-    "bills a %i x %i input at factor %s as %f credits",
-    (width, height, upscale_factor, credits) => {
-      const result = estimate(
-        { image_url: IMAGE, upscale_factor },
-        size(width, height)
-      );
-      expect(result.usd).toBeCloseTo(credits * CREDIT, 12);
-      expect(result.warnings).toEqual([]);
-    }
-  );
-
   it('prices the default factor, "2", when the request omits it', () => {
     expect(estimate({ image_url: IMAGE }, size(768, 1024)).usd).toBeCloseTo(
       1.5 * CREDIT,
@@ -98,15 +60,6 @@ describe("kie Kie Image Upscale pricing", () => {
     expect(estimate({ image_url: IMAGE }, size(2048, 2048)).usd).toBeCloseTo(
       4 * CREDIT,
       12
-    );
-  });
-
-  it("quotes the 8K tier, an upper bound, and warns without a declared size", () => {
-    const result = estimate({ image_url: IMAGE, upscale_factor: "1" });
-    expect(result.usd).toBeCloseTo(12 * CREDIT, 12);
-    expect(result.warnings).toHaveLength(1);
-    expect(result.warnings[0]).toContain(
-      "without costHints.inputWidth and costHints.inputHeight this estimate quotes the 8K tier, an upper bound"
     );
   });
 

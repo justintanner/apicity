@@ -9,11 +9,7 @@ import {
   TEST_PAYGATE_SECRET,
   type PollyContext,
 } from "../harness";
-import {
-  createKie,
-  MiniMaxH3ImageEditRequestSchema,
-  type MediaGenerationRequest,
-} from "@apicity/kie";
+import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 
 describe("kie minimax-h3/image-edit integration", () => {
   let ctx: PollyContext;
@@ -95,53 +91,4 @@ describe("kie minimax-h3/image-edit integration", () => {
       }
     }
   );
-
-  it("should validate payload via schema", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-    const schema = provider.post.api.v1.jobs.createTask.schema;
-    const image = "https://example.com/cat.jpg";
-
-    const ok = schema.safeParse({
-      model: "minimax-h3/image-edit",
-      input: {
-        prompt: "Add a small red scarf to the cat in <Picture 1>.",
-        image_urls: [image],
-        width: 1920,
-        height: 1080,
-      },
-    });
-    expect(ok.success).toBe(true);
-
-    // image_urls is required here, unlike text-to-image.
-    const noImages = schema.safeParse({
-      model: "minimax-h3/image-edit",
-      input: { prompt: "Add a small red scarf to the cat." },
-    });
-    expect(noImages.success).toBe(false);
-
-    // The size rule is asserted on the model schema: createTask.schema is a
-    // plain z.union, and a union failure nests every member's issues under
-    // one invalid_union issue.
-    const customWithRatio = {
-      model: "minimax-h3/image-edit",
-      input: {
-        prompt: "Add a small red scarf to the cat in <Picture 1>.",
-        image_urls: [image],
-        aspect_ratio: "16:9",
-        width: 1920,
-        height: 1080,
-      },
-    };
-    const model = MiniMaxH3ImageEditRequestSchema.safeParse(customWithRatio);
-    expect(model.success).toBe(false);
-    expect(
-      model.error?.issues.some(
-        (issue) => issue.path.join(".") === "input.aspect_ratio"
-      )
-    ).toBe(true);
-    expect(schema.safeParse(customWithRatio).success).toBe(false);
-  });
 });

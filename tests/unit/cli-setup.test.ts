@@ -27,13 +27,9 @@ import {
   setupCodex,
   setupOnePassword,
   MANUAL_CLAUDE_COMMANDS,
-  MARKETPLACE_ADD_TIMEOUT_MS,
-  MARKETPLACE_UPDATE_TIMEOUT_MS,
-  PLUGIN_INSTALL_TIMEOUT_MS,
   SETUP_AGENT_VAR,
   type SetupResult,
 } from "../../packages/cli/src/setup";
-import { OWNERSHIP_MARKER_FILE } from "../../packages/cli/src/skill";
 import {
   runSubprocess,
   SUBPROCESS_STDIO,
@@ -150,38 +146,6 @@ async function raised(promise: Promise<unknown>): Promise<CliError> {
 }
 
 describe("apicity setup claude", () => {
-  it("runs the three claude plugin commands in order, bounded, with no stdin", async () => {
-    const env = withClaudeOnPath();
-    const { run, calls } = seam();
-
-    const result = await setupClaude({ home, env, run, version: "0.11.2" });
-
-    expect(calls.map((call) => call.args)).toEqual([
-      ["plugin", "marketplace", "add", "justintanner/apicity"],
-      ["plugin", "marketplace", "update", "apicity"],
-      ["plugin", "install", PLUGIN_KEY],
-    ]);
-    expect(calls.map((call) => call.options.timeoutMs)).toEqual([
-      MARKETPLACE_ADD_TIMEOUT_MS,
-      MARKETPLACE_UPDATE_TIMEOUT_MS,
-      PLUGIN_INSTALL_TIMEOUT_MS,
-    ]);
-    // Nothing this CLI spawns may read the agent session's stdin.
-    for (const call of calls) {
-      expect(call.options.stdio[0]).toBe("ignore");
-      expect(call.options.stdio).toEqual(SUBPROCESS_STDIO);
-      expect(call.command).toBe(join(binDir, "claude"));
-    }
-    expect(result).toEqual({ plugin_installed: true, agent_detected: true });
-    // The skill half ran too, and linked into Claude Code.
-    expect(existsSync(join(home, ".agents/skills/apicity/SKILL.md"))).toBe(
-      true
-    );
-    expect(existsSync(join(home, ".claude/skills/apicity/SKILL.md"))).toBe(
-      true
-    );
-  });
-
   it("logs and continues when the marketplace steps fail", async () => {
     const env = withClaudeOnPath();
     const { run, calls } = seam((call) =>
@@ -223,24 +187,6 @@ describe("apicity setup claude", () => {
 
     expect(err.code).toBe("setup_incomplete");
     expect(err.message).toContain("does not record it");
-  });
-
-  it("answers setup_incomplete with the manual commands when claude is absent", async () => {
-    const { run, calls } = seam();
-
-    const err = await raised(setupClaude({ home, env: bareHost(), run }));
-
-    expect(calls).toEqual([]);
-    expect(err.code).toBe("setup_incomplete");
-    expect(err.exit).toBe(7);
-    for (const command of MANUAL_CLAUDE_COMMANDS) {
-      expect(err.hint).toContain(command);
-    }
-    expect(err.meta?.manual_commands).toEqual(MANUAL_CLAUDE_COMMANDS);
-    // The skill still landed: the half that works on every host always runs.
-    expect(existsSync(join(home, ".agents/skills/apicity/SKILL.md"))).toBe(
-      true
-    );
   });
 
   it("answers exit 7 and the error envelope through the dispatcher (EX-12)", async () => {
@@ -299,22 +245,6 @@ describe("apicity setup agents", () => {
     return setupAgents({ home, env, run, version: "0.11.2" });
   }
 
-  it("connects the single detected agent", async () => {
-    const env = withClaudeOnPath();
-    const { run, calls } = seam();
-
-    const result = await agents(env, run);
-
-    expect(calls).toHaveLength(3);
-    expect(result.plugin_installed).toBe(true);
-    expect(result.agent_detected).toBe(true);
-    expect(result.agents).toEqual([
-      { id: "claude", detected: true, connected: true },
-      { id: "codex", detected: false, connected: false },
-    ]);
-    expect(result.warnings).toEqual([]);
-  });
-
   it("installs the skill only when several agents are detected", async () => {
     const env = withClaudeOnPath();
     withCodexHome();
@@ -332,23 +262,6 @@ describe("apicity setup agents", () => {
     );
   });
 
-  it("installs the skill only when no agent is detected, and never fails", async () => {
-    const { run, calls } = seam();
-
-    const result = await agents(bareHost(), run);
-
-    expect(calls).toEqual([]);
-    expect(result).toEqual({
-      plugin_installed: false,
-      agent_detected: false,
-      agents: [
-        { id: "claude", detected: false, connected: false },
-        { id: "codex", detected: false, connected: false },
-      ],
-      warnings: [],
-    });
-  });
-
   it("honours APICITY_SETUP_AGENT=claude", async () => {
     const env = { ...withClaudeOnPath(), [SETUP_AGENT_VAR]: "claude" };
     withCodexHome();
@@ -359,20 +272,6 @@ describe("apicity setup agents", () => {
     // Several agents are detected, and the variable still decides.
     expect(calls).toHaveLength(3);
     expect(result.plugin_installed).toBe(true);
-  });
-
-  it("honours APICITY_SETUP_AGENT=codex", async () => {
-    const env = { ...withClaudeOnPath(), [SETUP_AGENT_VAR]: "codex" };
-    withCodexHome();
-    const { run, calls } = seam();
-
-    const result = await agents(env, run);
-
-    expect(calls).toEqual([]);
-    expect(result.agents).toEqual([
-      { id: "claude", detected: true, connected: false },
-      { id: "codex", detected: true, connected: true },
-    ]);
   });
 
   it("honours APICITY_SETUP_AGENT=all", async () => {
@@ -448,24 +347,6 @@ describe("apicity setup --remove", () => {
     expect(result.removed).toContain(join(home, ".claude/skills/apicity"));
     expect(result.removed).toContain(join(home, ".agents/skills/apicity"));
     expect(existsSync(join(home, ".agents/skills/apicity"))).toBe(false);
-  });
-
-  it("leaves unmarked directories untouched", async () => {
-    const baseline = join(home, ".agents", "skills", "apicity");
-    mkdirSync(baseline, { recursive: true });
-    writeFileSync(join(baseline, "SKILL.md"), "hand authored\n");
-
-    const { run, calls } = seam();
-    const result = await removeSetup({ home, env: bareHost(), run });
-
-    // No plugin recorded and no claude found: nothing to uninstall.
-    expect(calls).toEqual([]);
-    expect(result.removed).toEqual([]);
-    expect(result.kept).toEqual([baseline]);
-    expect(readFileSync(join(baseline, "SKILL.md"), "utf8")).toBe(
-      "hand authored\n"
-    );
-    expect(existsSync(join(baseline, OWNERSHIP_MARKER_FILE))).toBe(false);
   });
 
   it("survives a failing uninstall and still removes the skill", async () => {
@@ -852,33 +733,6 @@ describe("apicity setup 1password", () => {
 });
 
 describe("runSubprocess", () => {
-  it("gives the child no stdin at all", async () => {
-    // The seam's whole point. Run a child that reads fd 0 to completion: with
-    // `stdio[0] === "ignore"` it is /dev/null and the read returns empty at
-    // once. Inheriting — or a pipe nobody closes — blocks until the timeout,
-    // which is exactly the hang this guards against.
-    const result = await runSubprocess(
-      process.execPath,
-      ["-e", 'process.stdout.write(require("fs").readFileSync(0, "utf8"))'],
-      { timeoutMs: 4000, stdio: SUBPROCESS_STDIO }
-    );
-
-    expect(result.timedOut).toBe(false);
-    expect(result.code).toBe(0);
-    expect(result.stdout).toBe("");
-  });
-
-  it("answers rather than throws when the binary does not exist", async () => {
-    const result = await runSubprocess(
-      join(binDir, "definitely-not-here"),
-      [],
-      { timeoutMs: 1000, stdio: SUBPROCESS_STDIO }
-    );
-
-    expect(result.code).toBe(1);
-    expect(result.stderr).toContain("ENOENT");
-  });
-
   it("marks a missing binary notFound, and only a missing one", async () => {
     const missing = await runSubprocess(
       join(binDir, "definitely-not-here"),

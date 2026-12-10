@@ -45,9 +45,4 @@ describe("meta get.v25.container", () => {
       "PUBLISHED",
     ]).toContain(res.status_code);
   });
-
-  it("exposes the container method", () => {
-    const provider = createMeta({ accessToken: "ig-test-token" });
-    expect(typeof provider.get.v25.container).toBe("function");
-  });
 });

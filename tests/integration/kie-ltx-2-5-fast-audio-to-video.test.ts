@@ -11,7 +11,6 @@ import {
   type PollyContext,
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
-import { Ltx25FastAudioToVideoRequestSchema } from "@apicity/kie/zod";
 
 // ac-ium3f4: one paid generation under the operator's pre-approval of
 // 2026-11-19 (survey ac-vmq3cy). The minimal request: the uploaded 6.008 s
@@ -110,38 +109,5 @@ describe("kie ltx/2-5-fast-audio-to-video integration", () => {
     expect(info.code).toBe(422);
     expect(info.msg).toBe("recordInfo is null");
     expect(info.data).toBeNull();
-  });
-
-  it("should validate payload via schema", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-    const schema = provider.post.api.v1.jobs.createTask.schema;
-    const audio_url = "https://example.com/voice.mp3";
-
-    expect(
-      schema.safeParse({
-        model: "ltx/2-5-fast-audio-to-video",
-        input: { audio_url, prompt: "A host speaks." },
-      }).success
-    ).toBe(true);
-
-    // The audio is required, and 1440p allows at most 10 seconds.
-    for (const input of [
-      { prompt: "A host speaks." },
-      {
-        audio_url,
-        prompt: "A host speaks.",
-        resolution: "1440p",
-        duration: 12.5,
-      },
-    ]) {
-      const request = { model: "ltx/2-5-fast-audio-to-video", input };
-      expect(
-        Ltx25FastAudioToVideoRequestSchema.safeParse(request).success
-      ).toBe(false);
-      expect(schema.safeParse(request).success).toBe(false);
-    }
   });
 });

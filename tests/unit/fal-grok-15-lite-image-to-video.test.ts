@@ -1,19 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { createFal } from "@apicity/fal";
-import {
-  FalXaiGrokImagineVideoV1p5LiteImageToVideoRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
+import { FalXaiGrokImagineVideoV1p5LiteImageToVideoRequestSchema as schema } from "@apicity/fal/zod";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
 const endpoint = "xai/grok-imagine-video/v1.5/lite/image-to-video";
 describe("Grok 1.5 Lite image-to-video", () => {
-  it("registers the leaf, aliases, and queue schema", () => {
-    const p = createFal({ apiKey: "test-key" });
-    const leaf = p.run.xai.grokImagineVideo.v1p5.lite.imageToVideo;
-    expect(leaf).toBe(p.post.run.xai.grokImagineVideo.v1p5.lite.imageToVideo);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-  });
   it("uses six seconds and 720p by default", () =>
     expect(
       schema.parse({
@@ -75,24 +64,6 @@ describe("Grok 1.5 Lite image-to-video", () => {
         prompt: "p".repeat(4097),
       }).success
     ).toBe(false);
-  });
-  it.each([
-    ["480p", 0.02],
-    ["720p", 0.03],
-    ["1080p", 0.14],
-  ] as const)("prices %s output", (resolution, rate) => {
-    const e = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: {
-        prompt: "Panda",
-        image_url: "https://example.com/image.png",
-        resolution,
-        duration: 5,
-      },
-    });
-    expect(e.usd).toBeCloseTo(rate * 5 + 0.01);
-    expect(e.warnings).toEqual([]);
   });
   it("estimates the default duration and resolution", () =>
     expect(

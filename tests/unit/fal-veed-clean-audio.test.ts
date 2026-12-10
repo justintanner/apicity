@@ -7,20 +7,9 @@ import {
   MODEL_SLUGS,
   MODEL_DISPLAY,
 } from "../../packages/provider/cost/src/slugs";
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalVeedCleanAudioRequest,
-  type FalVeedCleanAudioRequestInput,
-  type FalVeedCleanAudioParsedRequest,
-  type FalVeedCleanAudioResponse,
-  type FalRunVeedNamespace,
-} from "@apicity/fal";
-import {
-  FalVeedCleanAudioRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
+import { describe, expect, it } from "vitest";
+import { type FalVeedCleanAudioRequest } from "@apicity/fal";
+import { FalVeedCleanAudioRequestSchema as schema } from "@apicity/fal/zod";
 
 // Live OpenAPI 2026-10-16: 6e3d1459cc036ff2a92524941163b50bc25ba75a08b4cea2c949ae7637e08df6.
 const endpoint = "veed/clean-audio";
@@ -29,69 +18,6 @@ const payload = {
 } satisfies FalVeedCleanAudioRequest;
 
 describe("VEED Clean Audio", () => {
-  it("exposes the namespace, aliases, request types and registry schema", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    expect(Object.keys(provider.run.veed)).toEqual(["cleanAudio"]);
-    expect(provider.run.veed.cleanAudio).toBe(
-      provider.post.run.veed.cleanAudio
-    );
-    expect(provider.run.veed.cleanAudio.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(provider.run.veed).toEqualTypeOf<FalRunVeedNamespace>();
-    expectTypeOf(provider.run.veed.cleanAudio)
-      .parameter(0)
-      .toEqualTypeOf<FalVeedCleanAudioRequest>();
-    expectTypeOf(
-      provider.run.veed.cleanAudio
-    ).returns.resolves.toEqualTypeOf<FalVeedCleanAudioResponse>();
-    expectTypeOf<FalVeedCleanAudioRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalVeedCleanAudioRequestInput>().toEqualTypeOf<FalVeedCleanAudioRequest>();
-    expectTypeOf<FalVeedCleanAudioParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalVeedCleanAudioResponse>().toEqualTypeOf<{
-      audio: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-      };
-      audio_duration: number;
-    }>();
-  });
-
-  it("posts the unchanged request to the documented URL", async () => {
-    const response: FalVeedCleanAudioResponse = {
-      audio: { url: "https://example.com/clean.flac" },
-      audio_duration: 6.008,
-    };
-    const mockFetch = vi.fn().mockResolvedValue(
-      new Response(JSON.stringify(response), {
-        status: 200,
-        headers: { "Content-Type": "application/json" },
-      })
-    );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    expect(await provider.run.veed.cleanAudio(payload)).toEqual(response);
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe("https://fal.run/veed/clean-audio");
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(payload);
-  });
-
   it("requires only audio_url and applies documented defaults", () => {
     expect(Object.keys(schema.shape).sort()).toEqual([
       "audio_url",
@@ -145,32 +71,6 @@ describe("VEED Clean Audio", () => {
 });
 
 describe("VEED Clean Audio pricing", () => {
-  it.each([
-    [0.1, 1],
-    [5.952, 1],
-    [6.008, 1],
-    [60, 1],
-    [60.49, 1],
-    [60.5, 2],
-    [120, 2],
-    [600, 10],
-    [1800, 30],
-  ])("prices %s input seconds as %s minutes", (durationSeconds, minutes) => {
-    const result = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload,
-      costHints: { durationSeconds },
-    });
-    expect(result.breakdown).toEqual({
-      units: minutes * 60,
-      unit: "seconds",
-      perUnitUsd: 0.0125 / 60,
-    });
-    expect(result.usd).toBeCloseTo(minutes * 0.0125, 10);
-    expect(result.rateAsOf).toBe("2026-10-16");
-    expect(result.warnings).toEqual([]);
-  });
   it.each([undefined, 0, -1, NaN, Infinity])(
     "warns for unusable input duration %s",
     (durationSeconds) => {

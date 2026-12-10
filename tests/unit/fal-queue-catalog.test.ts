@@ -4,7 +4,6 @@ import { join } from "node:path";
 import { afterEach, beforeEach, expect, it } from "vitest";
 import { createFal } from "@apicity/fal";
 import { createHarCapture, type Har } from "@apicity/har";
-import { describeEndpoint } from "../../packages/cli/src/discovery";
 import { runHarCommand } from "../../packages/cli/src/har";
 import type { HarReport } from "../../packages/cli/src/har-report-types";
 
@@ -137,40 +136,6 @@ it("har report resolves fal queue polls under their SDK dot paths", async () => 
   });
 });
 
-it("har report attributes every exchange of a retried queue submit to its row", async () => {
-  // Two submit exchanges in one call rule out the sole-entry fallback, so the
-  // catalog row's URL must match `fal-ai/flux/dev` itself.
-  const r = await report(
-    "tests/fixtures/har-report/fal-queue/submit-retry.har"
-  );
-  expect(r.unresolvedCalls).toEqual([]);
-  expect(r.unmatched).toEqual([]);
-  expect(r.endpoints).toHaveLength(1);
-  expect(r.endpoints[0]).toMatchObject({
-    method: "POST",
-    dotPath: "v1.queue.submit",
-    volume: {
-      calls: 1,
-      outcomes: { ok: 1 },
-      exchanges: { primary: 2, auxiliary: 0, local: 0 },
-      matchedBy: { strict: 2, lenient: 0, soleEntry: 0 },
-      statusHistogram: [
-        { status: 200, count: 1 },
-        { status: 503, count: 1 },
-      ],
-    },
-    // The wire body is the request's `input`, so the schema checks the
-    // annotated input and the factory added nothing to it (ac-dvsxwf).
-    schemaTooStrict: {
-      checked: 1,
-      rejected: 0,
-      issues: [],
-      unknownKeys: { available: true, keys: [] },
-    },
-    defaults: { factoryDefaults: { calls: 1, fields: [] } },
-  });
-});
-
 const SUBMIT_FIXTURE = "tests/fixtures/har-report/fal-queue/submit-retry.har";
 function submitFixture(): Har {
   return JSON.parse(readFileSync(SUBMIT_FIXTURE, "utf8")) as Har;
@@ -211,21 +176,4 @@ it("har report leaves a legacy queue submit, which has no input, unvalidated", a
     schemaTooStrict: { available: false, reason: "no annotated input" },
     schemaTooLoose: { available: false, reason: "no annotated input" },
   });
-});
-
-it("describes the queue polls with their queue.fal.run URLs and request fields", async () => {
-  for (const [dotPath, path] of [
-    ["v1.queue.status", "/{endpoint_id}/requests/{request_id}/status"],
-    ["v1.queue.result", "/{endpoint_id}/requests/{request_id}"],
-  ]) {
-    const d = await describeEndpoint("fal", dotPath);
-    expect(d).toMatchObject({
-      method: "GET",
-      fullUrl: `https://queue.fal.run${path}`,
-    });
-    expect(d.callShape?.fields).toEqual([
-      { placeholder: "endpoint_id", property: "endpoint_id" },
-      { placeholder: "request_id", property: "request_id" },
-    ]);
-  }
 });

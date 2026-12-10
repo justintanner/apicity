@@ -6,7 +6,6 @@ import {
   type PollyContext,
 } from "../harness";
 import { createOpenAi } from "@apicity/openai";
-import { OpenAiChatRequestSchema } from "@apicity/openai/zod";
 import type {
   OpenAiStoredCompletionListResponse,
   OpenAiStoredCompletionMessageListResponse,
@@ -83,40 +82,5 @@ describe("openai stored completions integration", () => {
 
     // Clean up
     await provider.delete.v1.chat.completions(created.id);
-  });
-});
-
-describe("openai stored completions payload validation", () => {
-  it("should expose schema on post method", () => {
-    const provider = createOpenAi({ apiKey: "sk-test-key" });
-    // Bind the identity, not just presence: `apicity describe`
-    // derives this endpoint's request JSON Schema from `.schema`, so
-    // attaching a sibling's schema here would ship a wrong contract silently.
-    expect(provider.post.v1.chat.completions.schema).toBe(
-      OpenAiChatRequestSchema
-    );
-    expect(typeof provider.post.v1.chat.completions.schema.safeParse).toBe(
-      "function"
-    );
-  });
-
-  it("should validate a valid chat completion payload", () => {
-    const provider = createOpenAi({ apiKey: "sk-test-key" });
-    const result = provider.post.v1.chat.completions.schema.safeParse({
-      messages: [{ role: "user", content: "Hello" }],
-    });
-    expect(result.success).toBe(true);
-  });
-
-  it("should reject payload missing messages", () => {
-    const provider = createOpenAi({ apiKey: "sk-test-key" });
-    const result = provider.post.v1.chat.completions.schema.safeParse({});
-    expect(result.success).toBe(false);
-    expect(result.error?.issues.length).toBeGreaterThan(0);
-  });
-
-  it("should expose delete endpoint as a plain function", () => {
-    const provider = createOpenAi({ apiKey: "sk-test-key" });
-    expect(typeof provider.delete.v1.chat.completions).toBe("function");
   });
 });

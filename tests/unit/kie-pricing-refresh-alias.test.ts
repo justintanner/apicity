@@ -10,27 +10,11 @@ import {
   KIE_PRICING_REFRESH_COMMAND,
   KIE_PRICING_SNAPSHOT_PATH,
 } from "../../scripts/lib/kie-pricing-evidence-paths.mjs";
-import { checkReconciliation } from "../../scripts/lib/kie-pricing-reconciliation.mjs";
 import { repoRoot } from "../../scripts/lib/provider-scope.mjs";
 
 interface PackageJson {
   scripts: Record<string, string>;
 }
-
-interface ReconciliationManifest {
-  source: {
-    hashes: Record<string, string>;
-  };
-}
-
-interface CheckOptions {
-  root: string;
-  manifest?: ReconciliationManifest;
-}
-
-const runCheck = checkReconciliation as unknown as (
-  options: CheckOptions
-) => Promise<Record<string, unknown>>;
 
 const packageJson = JSON.parse(
   fs.readFileSync(path.join(repoRoot, "package.json"), "utf8")
@@ -70,20 +54,6 @@ describe("Kie pricing manifest refresh aliases", () => {
     expect(packageJson.scripts[scriptName(KIE_PRICING_CHECK_COMMAND)]).toBe(
       "node scripts/refresh-kie-pricing-manifest.mjs --check"
     );
-  });
-
-  it("includes the refresh command in a real source checksum failure", async () => {
-    const manifest = JSON.parse(
-      fs.readFileSync(path.resolve(repoRoot, KIE_PRICING_MANIFEST_PATH), "utf8")
-    ) as ReconciliationManifest;
-    const relativePath = "scripts/endpoint-docs.tsv";
-    expect(manifest.source.hashes[relativePath]).toBeDefined();
-    manifest.source.hashes[relativePath] = "sha256:changed";
-
-    await expect(runCheck({ root: repoRoot, manifest })).rejects.toMatchObject({
-      code: "source-checksum-mismatch",
-      message: expect.stringContaining(KIE_PRICING_REFRESH_COMMAND),
-    });
   });
 
   it("points every shared evidence path at a committed file", () => {

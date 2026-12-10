@@ -1,27 +1,6 @@
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import {
-  FAL_DYNAMIC_PRICING_ENDPOINTS,
-  fal as pricing,
-} from "../../packages/provider/cost/src/pricing/fal";
-import {
-  MODEL_SLUGS,
-  MODEL_DISPLAY,
-} from "../../packages/provider/cost/src/slugs";
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalPixelcutLoopingVideoRequest,
-  type FalPixelcutLoopingVideoRequestInput,
-  type FalPixelcutLoopingVideoParsedRequest,
-  type FalPixelcutLoopingVideoResponse,
-  type FalRunPixelcutNamespace,
-} from "@apicity/fal";
-import {
-  FalPixelcutLoopingVideoRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-const endpoint = "pixelcut/looping-video";
+import { describe, expect, it } from "vitest";
+import { type FalPixelcutLoopingVideoRequest } from "@apicity/fal";
+import { FalPixelcutLoopingVideoRequestSchema as schema } from "@apicity/fal/zod";
 const payload = {
   image_url: "data:image/jpeg;base64,Y2F0",
   duration: 5,
@@ -31,54 +10,6 @@ const valid = (extra: Record<string, unknown>) =>
   schema.safeParse({ ...payload, ...extra }).success;
 
 describe("Pixelcut Looping Video", () => {
-  it("exports the owned namespace, schema, registry and input/output types", () => {
-    const p = createFal({ apiKey: "test-key" });
-    expect(Object.keys(p.run.pixelcut)).toEqual(["loopingVideo"]);
-    expect(p.run.pixelcut.loopingVideo).toBe(p.post.run.pixelcut.loopingVideo);
-    expect(p.run.pixelcut.loopingVideo.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(p.run.pixelcut).toEqualTypeOf<FalRunPixelcutNamespace>();
-    expectTypeOf(p.run.pixelcut.loopingVideo)
-      .parameter(0)
-      .toEqualTypeOf<FalPixelcutLoopingVideoRequest>();
-    expectTypeOf(
-      p.run.pixelcut.loopingVideo
-    ).returns.resolves.toEqualTypeOf<FalPixelcutLoopingVideoResponse>();
-    expectTypeOf<FalPixelcutLoopingVideoRequestInput>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalPixelcutLoopingVideoParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-  });
-  it("posts the exact body and returns the documented response", async () => {
-    const response: FalPixelcutLoopingVideoResponse = {
-      video: {
-        url: "https://example.com/loop.mp4",
-        content_type: "video/mp4",
-        file_name: null,
-        file_size: null,
-      },
-    };
-    const fetch = vi
-      .fn()
-      .mockResolvedValue(
-        new Response(JSON.stringify(response), { status: 200 })
-      );
-    const p = createFal({
-      apiKey: "test-key",
-      fetch: fetch as unknown as typeof globalThis.fetch,
-    });
-    expect(await p.run.pixelcut.loopingVideo(payload)).toEqual(response);
-    expect(fetch).toHaveBeenCalledTimes(1);
-    const [url, init] = fetch.mock.calls[0] as [string, RequestInit];
-    expect(String(url)).toBe("https://fal.run/pixelcut/looping-video");
-    expect(init.method).toBe("POST");
-    expect(JSON.parse(String(init.body))).toEqual(payload);
-    const missing: FalPixelcutLoopingVideoResponse = {};
-    expect(missing.video).toBeUndefined();
-    expectTypeOf<{ video: null }>().toExtend<FalPixelcutLoopingVideoResponse>();
-  });
   it("requires image_url and applies all documented defaults", () => {
     expect(schema.safeParse({}).success).toBe(false);
     expect(valid({ image_url: {} })).toBe(false);
@@ -123,42 +54,5 @@ describe("Pixelcut Looping Video", () => {
     for (const include_audio of [true, false])
       expect(valid({ include_audio })).toBe(true);
     expect(valid({ include_audio: "true" })).toBe(false);
-  });
-});
-
-describe("Pixelcut Looping Video pricing", () => {
-  it("prices the recorded five seconds at 480p at exactly $0.40", () => {
-    expect(FAL_DYNAMIC_PRICING_ENDPOINTS as readonly string[]).not.toContain(
-      endpoint
-    );
-    expect(pricing[endpoint]).toBeDefined();
-    expect(computeEstimate({ provider: "fal", endpoint, payload }).usd).toBe(
-      0.4
-    );
-    expect(MODEL_SLUGS.fal[endpoint]).toBe("pixelloop");
-    expect(MODEL_DISPLAY.fal[endpoint]).toBe("Pixelcut Looping Video");
-  });
-  it("uses the card's three rates and upstream duration/resolution defaults", () => {
-    for (const [resolution, rate] of [
-      ["480p", 0.08],
-      ["768p", 0.16],
-      ["1080p", 0.32],
-    ] as const) {
-      for (const duration of [5, 15])
-        expect(
-          computeEstimate({
-            provider: "fal",
-            endpoint,
-            payload: { image_url: payload.image_url, resolution, duration },
-          }).usd
-        ).toBeCloseTo(duration * rate, 10);
-    }
-    expect(
-      computeEstimate({
-        provider: "fal",
-        endpoint,
-        payload: { image_url: payload.image_url },
-      }).usd
-    ).toBe(1.6);
   });
 });

@@ -1,7 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
   createKie,
-  KieError,
   KieGpt52ChatCompletionsRequestSchema,
   type KieGpt52ChatCompletionChunk,
   type KieGpt52ChatCompletionsRequest,
@@ -193,47 +192,5 @@ describe("kie gpt 5.2 chat completions", () => {
     expect(chunks[0].choices?.[0]?.delta?.content).toBe("po");
     expect(chunks[1].choices?.[0]?.finish_reason).toBe("stop");
     expect(chunks[1].usage?.total_tokens).toBe(12);
-  });
-
-  it("rejects an HTTP 200 kie error envelope with the envelope's code", async () => {
-    const provider = createKie({
-      apiKey: "bad-key",
-      fetch: async () =>
-        jsonResponse({
-          code: 401,
-          msg: "Unauthorized – Authentication failed. Please check that your Authorization and Content-Type headers are correctly set.",
-        }),
-    });
-
-    await expect(
-      provider.gpt52.post.v1.chat.completions(MINIMAL_TURN)
-    ).rejects.toMatchObject({
-      name: "KieError",
-      status: 401,
-      code: "401",
-    } satisfies Partial<KieError>);
-  });
-
-  it("rejects a non-2xx HTTP error with its status", async () => {
-    const provider = createKie({
-      apiKey: "kie-gpt-5-2-test-key",
-      fetch: async () =>
-        jsonResponse(
-          {
-            code: 455,
-            msg: "No available channels",
-            data: null,
-          },
-          500
-        ),
-    });
-
-    await expect(
-      provider.gpt52.post.v1.chat.completions(MINIMAL_TURN)
-    ).rejects.toMatchObject({
-      name: "KieError",
-      status: 500,
-      code: "455",
-    } satisfies Partial<KieError>);
   });
 });

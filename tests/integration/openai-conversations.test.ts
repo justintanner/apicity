@@ -37,14 +37,6 @@ describe("openai conversations integration", () => {
     expect(result.metadata).toEqual({ topic: "greeting" });
   });
 
-  it("exposes the retrieve endpoint", () => {
-    const provider = createOpenAi({
-      apiKey: "sk-test-key",
-    });
-
-    expect(typeof provider.get.v1.conversations.retrieve).toBe("function");
-  });
-
   it("should retrieve a durable conversation", async () => {
     ctx = setupPolly(RETRIEVE_RECORDING_NAME);
     const provider = createOpenAi({

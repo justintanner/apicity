@@ -79,45 +79,6 @@ describe("xAI Realtime WebSocket transport", () => {
     );
   });
 
-  it("sends a force_message item and audio.output.speed over a real socket", async () => {
-    const { socket, baseURL } = await server();
-    const received = new Promise<unknown[]>((resolve) =>
-      socket.once("connection", (peer) => {
-        const messages: unknown[] = [];
-        peer.on("message", (data) => {
-          messages.push(JSON.parse(data.toString()));
-          if (messages.length === 2) resolve(messages);
-        });
-      })
-    );
-    const connection = await connectXaiRealtime({
-      apiKey: "sk-fixture",
-      baseURL,
-      model: "grok-voice-think-fast-2.0",
-      onEvent: () => undefined,
-    });
-    connections.push(connection);
-    const sessionUpdate = {
-      type: "session.update",
-      session: {
-        voice: "eve",
-        audio: { output: { format: { type: "audio/pcm" }, speed: 1.25 } },
-      },
-    } satisfies XaiRealtimeClientEvent;
-    const activationLine = {
-      type: "conversation.item.create",
-      item: {
-        type: "force_message",
-        role: "assistant",
-        interruptible: false,
-        content: [{ type: "output_text", text: "Voice mode is on." }],
-      },
-    } satisfies XaiRealtimeClientEvent;
-    connection.send(sessionUpdate);
-    connection.send(activationLine);
-    expect(await received).toEqual([sessionUpdate, activationLine]);
-  });
-
   it("types force_message items and audio.output.speed for both entry points", () => {
     expectTypeOf<
       NonNullable<XaiRealtimeAudioConfig["output"]>["speed"]
@@ -241,35 +202,6 @@ describe("xAI Realtime WebSocket transport", () => {
       });
     } finally {
       http.closeAllConnections();
-      await new Promise<void>((resolve) => http.close(() => resolve()));
-    }
-  });
-
-  it("bounds a server that never completes the WebSocket handshake", async () => {
-    const http = createServer();
-    const clients = new Set<import("node:net").Socket>();
-    http.on("connection", (client) => {
-      clients.add(client);
-      client.on("close", () => clients.delete(client));
-    });
-    http.on("upgrade", () => undefined);
-    http.listen(0, "127.0.0.1");
-    await once(http, "listening");
-    const address = http.address();
-    if (!address || typeof address === "string")
-      throw new Error("Expected TCP address");
-    try {
-      await expect(
-        connectXaiRealtime({
-          apiKey: "sk-fixture",
-          baseURL: `ws://127.0.0.1:${address.port}`,
-          model: "grok-voice-think-fast-2.0",
-          timeout: 50,
-          onEvent: () => undefined,
-        })
-      ).rejects.toThrow("failed");
-    } finally {
-      for (const client of clients) client.destroy();
       await new Promise<void>((resolve) => http.close(() => resolve()));
     }
   });

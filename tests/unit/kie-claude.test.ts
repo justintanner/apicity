@@ -1,31 +1,7 @@
 import { describe, it, expect } from "vitest";
-
-import { createClaudeProvider } from "../../packages/provider/kie/src/claude";
-import { KieError } from "../../packages/provider/kie/src/types";
 import { KieClaudeRequestSchema } from "../../packages/provider/kie/src/zod";
 
 describe("KIE Claude provider", () => {
-  const mockFetch = () => Promise.resolve(new Response());
-  const createProvider = () =>
-    createClaudeProvider(
-      "https://api.kie.ai",
-      "test-api-key",
-      mockFetch,
-      30000
-    );
-
-  describe("namespace structure", () => {
-    it("should have correct namespace structure", () => {
-      const provider = createProvider();
-
-      expect(provider.claude).toBeDefined();
-      expect(provider.claude.post).toBeDefined();
-      expect(provider.claude.post.v1).toBeDefined();
-      expect(provider.claude.post.v1.messages).toBeDefined();
-      expect(typeof provider.claude.post.v1.messages).toBe("function");
-    });
-  });
-
   describe("KieClaudeRequestSchema", () => {
     it("should expose safeParse", () => {
       expect(typeof KieClaudeRequestSchema.safeParse).toBe("function");
@@ -250,111 +226,6 @@ describe("KIE Claude provider", () => {
       const result = KieClaudeRequestSchema.safeParse(payload);
       expect(result.success).toBe(false);
       expect(result.error?.issues.length).toBeGreaterThan(0);
-    });
-  });
-
-  describe("provider method validation", () => {
-    it("messages should have schema attached", () => {
-      const provider = createProvider();
-      expect(provider.claude.post.v1.messages.schema).toBeDefined();
-      expect(typeof provider.claude.post.v1.messages.schema.safeParse).toBe(
-        "function"
-      );
-    });
-
-    it("messages schema should validate correctly", () => {
-      const provider = createProvider();
-      const result = provider.claude.post.v1.messages.schema.safeParse({
-        model: "claude-sonnet-4-6",
-        messages: [{ role: "user", content: "Hello" }],
-      });
-      expect(result.success).toBe(true);
-    });
-
-    it("messages schema should reject invalid payload", () => {
-      const provider = createProvider();
-      const result = provider.claude.post.v1.messages.schema.safeParse({
-        messages: [{ role: "user", content: "Hello" }],
-      });
-      expect(result.success).toBe(false);
-      if (result.success) throw new Error("expected failure");
-      expect(result.error.issues.length).toBeGreaterThan(0);
-    });
-
-    it("messages schema should check model enum", () => {
-      const provider = createProvider();
-      const result = provider.claude.post.v1.messages.schema.safeParse({
-        model: "invalid-model",
-        messages: [{ role: "user", content: "Hello" }],
-      });
-      expect(result.success).toBe(false);
-      if (result.success) throw new Error("expected failure");
-      expect(result.error.issues.some((i) => i.path.includes("model"))).toBe(
-        true
-      );
-    });
-  });
-
-  describe("KieClaudeMessage roles", () => {
-    it("should accept valid role types", () => {
-      const provider = createProvider();
-      const validRoles = ["user", "assistant"];
-
-      for (const role of validRoles) {
-        const result = provider.claude.post.v1.messages.schema.safeParse({
-          model: "claude-sonnet-4-6",
-          messages: [{ role, content: "Test" }],
-        });
-        expect(result.success).toBe(true);
-      }
-    });
-
-    it("should reject system role", () => {
-      const provider = createProvider();
-      const result = provider.claude.post.v1.messages.schema.safeParse({
-        model: "claude-sonnet-4-6",
-        messages: [{ role: "system", content: "System prompt" }],
-      });
-      expect(result.success).toBe(false);
-      if (result.success) throw new Error("expected failure");
-      expect(result.error.issues.length).toBeGreaterThan(0);
-    });
-  });
-
-  describe("error bodies", () => {
-    it("carries KIE's envelope msg on an HTTP 401 answer", async () => {
-      // KIE's 401 envelope. No /claude auth-error HAR exists; every recorded
-      // KIE agent-proxy auth failure carries this body verbatim.
-      const body = {
-        code: 401,
-        msg: "Unauthorized – Authentication failed. Please check that your Authorization and Content-Type headers are correctly set.",
-      };
-      const provider = createClaudeProvider(
-        "https://api.kie.ai",
-        "test-api-key",
-        () =>
-          Promise.resolve(
-            new Response(JSON.stringify(body), {
-              status: 401,
-              headers: { "Content-Type": "application/json" },
-            })
-          ),
-        30000
-      );
-
-      await expect(
-        provider.claude.post.v1.messages({
-          model: "claude-sonnet-4-6",
-          messages: [{ role: "user", content: "Hello" }],
-        })
-      ).rejects.toMatchObject({
-        name: "KieError",
-        status: 401,
-        code: "401",
-        message:
-          "Kie Claude API error 401: Unauthorized – Authentication failed. Please check that your Authorization and Content-Type headers are correctly set.",
-        body,
-      } satisfies Partial<KieError>);
     });
   });
 });

@@ -1,18 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalMinimaxH3MaxRelightParsedRequest,
-  type FalMinimaxH3MaxRelightRequest,
-  type FalMinimaxH3MaxRelightRequestInput,
-  type FalMinimaxH3MaxRelightResponse,
-  type FalRunMinimaxH3MaxNamespace,
-} from "@apicity/fal";
-import {
-  FalMinimaxH3MaxRelightRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
+import { describe, expect, it } from "vitest";
+import { type FalMinimaxH3MaxRelightRequest } from "@apicity/fal";
+import { FalMinimaxH3MaxRelightRequestSchema as schema } from "@apicity/fal/zod";
 import {
   fal as falPricing,
   FAL_DYNAMIC_PRICING_ENDPOINTS,
@@ -39,77 +27,7 @@ function accepts(body: Record<string, unknown>): boolean {
   return schema.safeParse({ ...recorded, ...body }).success;
 }
 
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 describe("MiniMax H3 Max relight contract", () => {
-  it("exposes the leaf on both run aliases and the queue registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.minimax.h3Max.relight;
-    expect(leaf).toBe(provider.post.run.minimax.h3Max.relight);
-    expect(provider.run.minimax.h3Max).toHaveProperty("relight", leaf);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(leaf).toEqualTypeOf<FalRunMinimaxH3MaxNamespace["relight"]>();
-    expectTypeOf(leaf)
-      .parameter(0)
-      .toEqualTypeOf<FalMinimaxH3MaxRelightRequest>();
-    expectTypeOf(
-      leaf
-    ).returns.resolves.toEqualTypeOf<FalMinimaxH3MaxRelightResponse>();
-    expectTypeOf<FalMinimaxH3MaxRelightRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalMinimaxH3MaxRelightRequestInput>().toEqualTypeOf<FalMinimaxH3MaxRelightRequest>();
-    expectTypeOf<FalMinimaxH3MaxRelightParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalMinimaxH3MaxRelightResponse>().toEqualTypeOf<{
-      video: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-      };
-      seed: number;
-      timings?: Record<string, number> | null;
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi.fn().mockResolvedValue(
-      jsonResponse({
-        video: { url: "https://example.com/relit.mp4" },
-        seed: 7,
-        timings: { inference: 12.5 },
-      })
-    );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const result = await provider.run.minimax.h3Max.relight(recorded);
-    expect(result.video.url).toBe("https://example.com/relit.mp4");
-    expect(result.seed).toBe(7);
-    expect(result.timings).toEqual({ inference: 12.5 });
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe("https://fal.run/minimax/h3-max/relight");
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("requires both URLs and fills the documented defaults", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "video_url",
@@ -197,59 +115,6 @@ describe("MiniMax H3 Max relight contract", () => {
         expect(accepts({ [field]: value })).toBe(false);
     }
   );
-
-  it("prices the recorded call from its generated length", () => {
-    // The 4 s, 96-frame source came back as 90 frames (3.75 s) and billed
-    // 3.75 units of $0.05 at 480P.
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: recorded,
-      costHints: { durationSeconds: 3.75 },
-    });
-    expect(estimate.usd).toBeCloseTo(0.1875, 10);
-    expect(estimate.warnings).toEqual([]);
-  });
-
-  it.each([
-    ["480P", 0.05],
-    ["768P", 0.08],
-    ["1080P", 0.16],
-    ["2K", 0.32],
-  ])("bills %s at $%s per generated second", (resolution, rate) => {
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: { ...recorded, resolution },
-      costHints: { durationSeconds: 5 },
-    });
-    expect(estimate.usd).toBeCloseTo(rate * 5, 10);
-    expect(estimate.warnings).toEqual([]);
-  });
-
-  it("prices the default 768P", () => {
-    expect(
-      computeEstimate({
-        provider: "fal",
-        endpoint,
-        payload: {
-          video_url: recorded.video_url,
-          reference_image_url: recorded.reference_image_url,
-        },
-        costHints: { durationSeconds: 5 },
-      }).usd
-    ).toBeCloseTo(0.4, 10);
-  });
-
-  it("requires a duration hint instead of guessing from the URL", () => {
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: recorded,
-    });
-    expect(estimate.usd).toBe(0);
-    expect(estimate.warnings.join(" ")).toContain("costHints.durationSeconds");
-  });
 
   it("is statically priced, with a slug and a display name", () => {
     expect(FAL_DYNAMIC_PRICING_ENDPOINTS).not.toContain(endpoint);

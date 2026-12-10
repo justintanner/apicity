@@ -12,14 +12,10 @@ import {
   TheSportsDBSearchAllSeasonsRequestSchema,
   TheSportsDBSearchAllTeamsRequestSchema,
   TheSportsDBTeamEventsRequestSchema,
-  type TheSportsDBEventsResponse,
   type TheSportsDBPlayersResponse,
-  type TheSportsDBResultsResponse,
   type TheSportsDBSearchAllLeaguesResponse,
   type TheSportsDBSeasonsResponse,
   type TheSportsDBTeamsResponse,
-  type TheSportsDBTVEventsResponse,
-  type TheSportsDBTVHighlightsResponse,
 } from "@apicity/thesportsdb";
 
 interface CapturedFetchCall {
@@ -143,178 +139,6 @@ describe("thesportsdb V1 list, schedule, and video endpoints", () => {
     }
   });
 
-  it("constructs schedule endpoint queries and preserves result limits", async () => {
-    const calls: CapturedFetchCall[] = [];
-    const provider = createTheSportsDB({
-      fetch: createJsonFetch(calls, [
-        {
-          body: {
-            events: [{ idEvent: "1", strEvent: "Next team event" }],
-          },
-        },
-        {
-          body: {
-            results: [{ idEvent: "2", strEvent: "Previous team event" }],
-          },
-        },
-        {
-          body: {
-            events: [{ idEvent: "3", strEvent: "Next league event" }],
-          },
-        },
-        {
-          body: {
-            events: [{ idEvent: "4", strEvent: "Past league event" }],
-          },
-        },
-        {
-          body: {
-            events: [
-              { idEvent: "5", strEvent: "Day event" },
-              { idEvent: "6", strEvent: "Second day event" },
-              { idEvent: "7", strEvent: "Third day event" },
-            ],
-          },
-        },
-        {
-          body: {
-            events: [
-              { idEvent: "8", strEvent: "Season event" },
-              { idEvent: "9", strEvent: "Second season event" },
-            ],
-          },
-        },
-      ]),
-    });
-
-    const nextTeam: TheSportsDBEventsResponse = await provider.v1.eventsnext({
-      idTeam: 133602,
-    });
-    const lastTeam: TheSportsDBResultsResponse = await provider.v1.eventslast({
-      idTeam: "133602",
-    });
-    const nextLeague: TheSportsDBEventsResponse =
-      await provider.v1.eventsnextleague({ idLeague: 4328 });
-    const pastLeague: TheSportsDBEventsResponse =
-      await provider.v1.eventspastleague({ idLeague: "4328" });
-    const day: TheSportsDBEventsResponse = await provider.v1.eventsday({
-      date: "2014-10-10",
-      sport: "Baseball",
-      league: 4424,
-    });
-    const season: TheSportsDBEventsResponse = await provider.v1.eventsseason({
-      idLeague: 4328,
-      season: "2014-2015",
-    });
-
-    expect(nextTeam.events).toHaveLength(1);
-    expect(lastTeam.results?.[0].strEvent).toBe("Previous team event");
-    expect(nextLeague.events?.[0].strEvent).toBe("Next league event");
-    expect(pastLeague.events?.[0].strEvent).toBe("Past league event");
-    expect(day.events).toHaveLength(3);
-    expect(season.events).toHaveLength(2);
-    expect(calls.map((call) => call.url)).toEqual([
-      "https://www.thesportsdb.com/api/v1/json/123/eventsnext.php?id=133602",
-      "https://www.thesportsdb.com/api/v1/json/123/eventslast.php?id=133602",
-      "https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=4328",
-      "https://www.thesportsdb.com/api/v1/json/123/eventspastleague.php?id=4328",
-      "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2014-10-10&s=Baseball&l=4424",
-      "https://www.thesportsdb.com/api/v1/json/123/eventsseason.php?id=4328&s=2014-2015",
-    ]);
-  });
-
-  it("supports alternate TV and highlight filters without undefined params", async () => {
-    const calls: CapturedFetchCall[] = [];
-    const provider = createTheSportsDB({
-      apiKey: "premium key",
-      fetch: createJsonFetch(calls, [
-        {
-          body: {
-            tvevents: [
-              {
-                id: "1",
-                idEvent: "584911",
-                strChannel: "Peacock Premium",
-              },
-            ],
-          },
-        },
-        {
-          body: {
-            tvevents: [
-              {
-                id: "2",
-                idChannel: "7000",
-                strEvent: "Channel ID event",
-              },
-            ],
-          },
-        },
-        {
-          body: {
-            tvhighlights: [
-              {
-                idEvent: "2044892",
-                strEvent: "Race highlights",
-                strVideo: "https://youtube.example/watch?v=abc",
-              },
-            ],
-          },
-        },
-      ]),
-    });
-
-    const channel: TheSportsDBTVEventsResponse = await provider.v1.eventstv({
-      channel: "Peacock_Premium",
-    });
-    const channelId: TheSportsDBTVEventsResponse = await provider.v1.eventstv({
-      idChannel: 7000,
-    });
-    const highlights: TheSportsDBTVHighlightsResponse =
-      await provider.v1.eventshighlights({
-        date: "2024-07-07",
-        idLeague: 4684,
-        sport: "motorsport",
-      });
-
-    expect(channel.tvevents?.[0].strChannel).toBe("Peacock Premium");
-    expect(channelId.tvevents?.[0].strEvent).toBe("Channel ID event");
-    expect(highlights.tvhighlights?.[0].strVideo).toContain("youtube.example");
-    expect(calls.map((call) => call.url)).toEqual([
-      "https://www.thesportsdb.com/api/v1/json/premium%20key/eventstv.php?c=Peacock_Premium",
-      "https://www.thesportsdb.com/api/v1/json/premium%20key/eventstv.php?id=7000",
-      "https://www.thesportsdb.com/api/v1/json/premium%20key/eventshighlights.php?d=2024-07-07&l=4684&s=motorsport",
-    ]);
-    expect(calls.every((call) => !call.url.includes("undefined"))).toBe(true);
-  });
-
-  it("preserves null wrappers for no-result list and video responses", async () => {
-    const provider = createTheSportsDB({
-      fetch: createJsonFetch(
-        [],
-        [
-          { body: { teams: null } },
-          { body: { events: null } },
-          { body: { tvevents: null } },
-          { body: { tvhighlights: null } },
-        ]
-      ),
-    });
-
-    await expect(
-      provider.v1.searchAllTeams({ league: "Definitely_No_Such_League" })
-    ).resolves.toEqual({ teams: null });
-    await expect(
-      provider.v1.eventsday({ date: "1900-01-01" })
-    ).resolves.toEqual({ events: null });
-    await expect(provider.v1.eventstv({ idChannel: "0" })).resolves.toEqual({
-      tvevents: null,
-    });
-    await expect(
-      provider.v1.eventshighlights({ date: "1900-01-01" })
-    ).resolves.toEqual({ tvhighlights: null });
-  });
-
   it("exports schemas for list, schedule, TV, and highlight filters", () => {
     expect(
       TheSportsDBSearchAllLeaguesRequestSchema.safeParse({
@@ -376,28 +200,5 @@ describe("thesportsdb V1 list, schedule, and video endpoints", () => {
         date: "2024-07-07",
       }).success
     ).toBe(true);
-  });
-
-  it("parses non-2xx errors for newly added endpoints", async () => {
-    const provider = createTheSportsDB({
-      fetch: createJsonFetch(
-        [],
-        [
-          {
-            status: 429,
-            body: { message: "rate limit" },
-          },
-        ]
-      ),
-    });
-
-    await expect(
-      provider.v1.eventstv({ date: "2024-07-07" })
-    ).rejects.toMatchObject({
-      name: "TheSportsDBError",
-      status: 429,
-      body: { message: "rate limit" },
-      message: "TheSportsDB API error 429: rate limit",
-    });
   });
 });

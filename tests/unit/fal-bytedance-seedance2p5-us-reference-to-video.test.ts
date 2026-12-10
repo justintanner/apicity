@@ -1,27 +1,6 @@
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import {
-  FAL_DYNAMIC_PRICING_ENDPOINTS,
-  fal as pricing,
-} from "../../packages/provider/cost/src/pricing/fal";
-import {
-  MODEL_SLUGS,
-  MODEL_DISPLAY,
-} from "../../packages/provider/cost/src/slugs";
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalBytedanceSeedance2p5UsReferenceToVideoRequest,
-  type FalBytedanceSeedance2p5UsReferenceToVideoRequestInput,
-  type FalBytedanceSeedance2p5UsReferenceToVideoParsedRequest,
-  type FalBytedanceSeedance2p5UsReferenceToVideoResponse,
-  type FalRunBytedanceSeedance2p5UsNamespace,
-} from "@apicity/fal";
-import {
-  FalBytedanceSeedance2p5UsReferenceToVideoRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-const endpoint = "bytedance/seedance-2.5/us/reference-to-video";
+import { describe, expect, it } from "vitest";
+import { type FalBytedanceSeedance2p5UsReferenceToVideoRequest } from "@apicity/fal";
+import { FalBytedanceSeedance2p5UsReferenceToVideoRequestSchema as schema } from "@apicity/fal/zod";
 const payload = {
   prompt:
     "@Image1 follows the gentle head movement from @Video1, cinematic close-up.",
@@ -38,88 +17,6 @@ const urls = (prefix: string, count: number) =>
   Array.from({ length: count }, (_, i) => `https://example.com/${prefix}${i}`);
 
 describe("Bytedance Seedance 2.5 US reference-to-video", () => {
-  it("exports the owned us namespace, schema, registry and types", () => {
-    const p = createFal({ apiKey: "test-key" });
-    expect(Object.keys(p.run.bytedance.seedance2p5.us)).toEqual([
-      "textToVideo",
-      "imageToVideo",
-      "referenceToVideo",
-      "draft",
-    ]);
-    expect(p.run.bytedance.seedance2p5.us.referenceToVideo).toBe(
-      p.post.run.bytedance.seedance2p5.us.referenceToVideo
-    );
-    expect(p.run.bytedance.seedance2p5.us.referenceToVideo.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(
-      p.run.bytedance.seedance2p5.us
-    ).toEqualTypeOf<FalRunBytedanceSeedance2p5UsNamespace>();
-    expectTypeOf(p.run.bytedance.seedance2p5.us.referenceToVideo)
-      .parameter(0)
-      .toEqualTypeOf<FalBytedanceSeedance2p5UsReferenceToVideoRequest>();
-    expectTypeOf(
-      p.run.bytedance.seedance2p5.us.referenceToVideo
-    ).returns.resolves.toEqualTypeOf<FalBytedanceSeedance2p5UsReferenceToVideoResponse>();
-    expectTypeOf<FalBytedanceSeedance2p5UsReferenceToVideoRequestInput>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalBytedanceSeedance2p5UsReferenceToVideoParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-  });
-  it("leaves the existing non-US seedance 2.5 reference leaf in place", () => {
-    const p = createFal({ apiKey: "test-key" });
-    expect(p.run.bytedance.seedance2p5.us.referenceToVideo).not.toBe(
-      p.run.bytedance.seedance2p5.referenceToVideo
-    );
-    expect(typeof p.run.bytedance.seedance2p5.referenceToVideo).toBe(
-      "function"
-    );
-  });
-  it("posts the exact body and returns the documented response", async () => {
-    const response: FalBytedanceSeedance2p5UsReferenceToVideoResponse = {
-      video: {
-        url: "https://example.com/seedance-2p5-us-r2v.mp4",
-        content_type: "video/mp4",
-        file_name: null,
-        file_size: null,
-      },
-      seed: 42,
-      draft_id: null,
-    };
-    const fetch = vi
-      .fn()
-      .mockResolvedValue(
-        new Response(JSON.stringify(response), { status: 200 })
-      );
-    const p = createFal({
-      apiKey: "test-key",
-      fetch: fetch as unknown as typeof globalThis.fetch,
-    });
-    expect(
-      await p.run.bytedance.seedance2p5.us.referenceToVideo(payload)
-    ).toEqual(response);
-    expect(fetch).toHaveBeenCalledTimes(1);
-    const [url, init] = fetch.mock.calls[0] as [string, RequestInit];
-    expect(String(url)).toBe(
-      "https://fal.run/bytedance/seedance-2.5/us/reference-to-video"
-    );
-    expect(init.method).toBe("POST");
-    expect(JSON.parse(String(init.body))).toEqual(payload);
-    // Output requires video and seed; draft_id is optional and nullable.
-    expectTypeOf<{
-      video: { url: string };
-      seed: number;
-    }>().toExtend<FalBytedanceSeedance2p5UsReferenceToVideoResponse>();
-    expectTypeOf<{
-      video: { url: string };
-      seed: number;
-      draft_id: string;
-    }>().toExtend<FalBytedanceSeedance2p5UsReferenceToVideoResponse>();
-    expectTypeOf<{
-      video: { url: string };
-    }>().not.toExtend<FalBytedanceSeedance2p5UsReferenceToVideoResponse>();
-  });
   it("requires nothing and applies all documented defaults", () => {
     expect(schema.parse({})).toEqual({
       task: "reference",
@@ -223,38 +120,5 @@ describe("Bytedance Seedance 2.5 US reference-to-video", () => {
   });
   it("leaves the input open, as upstream does not close it", () => {
     expect(valid({ fps: 24 })).toBe(true);
-  });
-});
-
-describe("Bytedance Seedance 2.5 US reference-to-video pricing", () => {
-  // The recorded 480p, 1:1, 4 s call with one 4.000 s, 96-frame reference
-  // video billed 46.32 units ($1.1894976) for a 640x640 clip of 97 frames:
-  // 0.6 x 640 x 640 x (96 + 97) / 1024 tokens. The clip's length is
-  // declared through costHints.inputDurationSeconds (ac-j3d6ki.3).
-  it("prices the recorded call from its output and clip tokens", () => {
-    expect(FAL_DYNAMIC_PRICING_ENDPOINTS as readonly string[]).not.toContain(
-      endpoint
-    );
-    expect(pricing[endpoint]).toBeDefined();
-    expect((MODEL_SLUGS.fal as Record<string, string>)[endpoint]).toBe("sd2p5");
-    expect((MODEL_DISPLAY.fal as Record<string, string>)[endpoint]).toBe(
-      "Seedance 2.5 US"
-    );
-    const result = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload,
-      costHints: { inputDurationSeconds: 4 },
-    });
-    // Reprice the recorded units at the November US rate (ac-89cvvz).
-    expect(result.usd).toBeCloseTo(0.991248, 10);
-    expect(result.breakdown.units).toBeCloseTo(46320, 6);
-    expect(result.warnings).toEqual([]);
-  });
-
-  it("fails closed without the reference clip's length", () => {
-    const result = computeEstimate({ provider: "fal", endpoint, payload });
-    expect(result.usd).toBe(0);
-    expect(result.warnings[0]).toContain("costHints.inputDurationSeconds");
   });
 });

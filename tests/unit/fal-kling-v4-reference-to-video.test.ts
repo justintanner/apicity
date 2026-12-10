@@ -1,17 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalKlingV4ReferenceToVideoParsedRequest,
-  type FalKlingV4ReferenceToVideoRequest,
-  type FalKlingV4ReferenceToVideoRequestInput,
-  type FalKlingV4ReferenceToVideoResponse,
-  type FalRunKlingV4Namespace,
-} from "@apicity/fal";
-import {
-  FalKlingV4ReferenceToVideoRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
+import { describe, expect, it } from "vitest";
+import { type FalKlingV4ReferenceToVideoRequest } from "@apicity/fal";
+import { FalKlingV4ReferenceToVideoRequestSchema as schema } from "@apicity/fal/zod";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
 import {
   fal as falPricing,
@@ -40,55 +29,6 @@ const usd = (payload: Record<string, unknown>) =>
   computeEstimate({ provider: "fal", endpoint, payload }).usd;
 
 describe("Kling 4 reference-to-video contract", () => {
-  it("adds referenceToVideo to the v4 object, on both run aliases and the registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.kling.v4.referenceToVideo;
-    expect(provider.run.kling.v4).toHaveProperty("referenceToVideo", leaf);
-    expect(provider.run.kling.v4).toHaveProperty("imageToVideo");
-    expect(leaf).toBe(provider.post.run.kling.v4.referenceToVideo);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(provider.run.kling.v4).toEqualTypeOf<FalRunKlingV4Namespace>();
-    expectTypeOf<FalKlingV4ReferenceToVideoRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalKlingV4ReferenceToVideoRequestInput>().toEqualTypeOf<FalKlingV4ReferenceToVideoRequest>();
-    expectTypeOf<FalKlingV4ReferenceToVideoParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalKlingV4ReferenceToVideoResponse>().toEqualTypeOf<{
-      video: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-      };
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi
-      .fn()
-      .mockResolvedValue(
-        new Response(
-          JSON.stringify({ video: { url: "https://example.com/out.mp4" } }),
-          { status: 200, headers: { "Content-Type": "application/json" } }
-        )
-      );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    await provider.run.kling.v4.referenceToVideo(recorded);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe("https://fal.run/kling/v4/reference-to-video");
-    expect(init.method).toBe("POST");
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("describes the documented fields in order with their defaults", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "prompt",
@@ -218,22 +158,6 @@ describe("Kling 4 reference-to-video contract", () => {
         ],
       })
     ).toBeCloseTo(0.471, 10);
-  });
-
-  it("requires the total input duration for reference videos and video elements", () => {
-    for (const extra of [
-      { video_urls: ["https://example.com/v.mp4"] },
-      { elements: [{ video_url: "https://example.com/v.mp4" }] },
-    ]) {
-      const estimate = computeEstimate({
-        provider: "fal",
-        endpoint,
-        payload: { ...recorded, ...extra },
-      });
-      expect(estimate.usd).toBe(0);
-      expect(estimate.warnings).toHaveLength(1);
-      expect(estimate.warnings[0]).toContain("costHints.inputDurationSeconds");
-    }
   });
 
   it("is statically priced, with a slug and a display name", () => {

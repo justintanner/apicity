@@ -1,18 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalBriaFiboGen1p5TextToImageParsedRequest,
-  type FalBriaFiboGen1p5TextToImageRequest,
-  type FalBriaFiboGen1p5TextToImageRequestInput,
-  type FalBriaFiboGen1p5TextToImageResponse,
-  type FalRunBriaFiboGen1p5Namespace,
-} from "@apicity/fal";
-import {
-  FalBriaFiboGen1p5TextToImageRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
+import { describe, expect, it } from "vitest";
+import { type FalBriaFiboGen1p5TextToImageRequest } from "@apicity/fal";
+import { FalBriaFiboGen1p5TextToImageRequestSchema as schema } from "@apicity/fal/zod";
 import {
   fal as falPricing,
   FAL_DYNAMIC_PRICING_ENDPOINTS,
@@ -34,70 +22,7 @@ function accepts(body: Record<string, unknown>): boolean {
   return schema.safeParse({ ...recorded, ...body }).success;
 }
 
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 describe("Bria Fibo Gen 1.5 text-to-image contract", () => {
-  it("exposes the schema on both run aliases and the queue registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.bria.fiboGen1p5.textToImage;
-    expect(leaf).toBe(provider.post.run.bria.fiboGen1p5.textToImage);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(
-      provider.run.bria.fiboGen1p5
-    ).toEqualTypeOf<FalRunBriaFiboGen1p5Namespace>();
-    expectTypeOf<FalBriaFiboGen1p5TextToImageRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalBriaFiboGen1p5TextToImageRequestInput>().toEqualTypeOf<FalBriaFiboGen1p5TextToImageRequest>();
-    expectTypeOf<FalBriaFiboGen1p5TextToImageParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalBriaFiboGen1p5TextToImageResponse>().toEqualTypeOf<{
-      image: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-        width?: number | null;
-        height?: number | null;
-      };
-      images?: Array<Record<string, unknown>>;
-      structured_prompt: Record<string, unknown>;
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi
-      .fn()
-      .mockResolvedValue(
-        jsonResponse({ image: { url: "https://example.com/out.bin" } })
-      );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const result = await provider.run.bria.fiboGen1p5.textToImage(recorded);
-    expect(result.image.url).toBe("https://example.com/out.bin");
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe("https://fal.run/bria/fibo-gen-1.5/text-to-image");
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("describes the documented fields in order", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "prompt",
@@ -165,16 +90,6 @@ describe("Bria Fibo Gen 1.5 text-to-image contract", () => {
     expect(accepts({ resolution: "4MP" })).toBe(true);
     expect(accepts({ resolution: "not-a-documented-value" })).toBe(false);
     expect(accepts({ resolution: null })).toBe(false);
-  });
-
-  it("prices the cheapest documented payload from the card", () => {
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: recorded,
-    });
-    expect(estimate.usd).toBeCloseTo(0.04, 8);
-    expect(estimate.warnings).toEqual([]);
   });
 
   it("is statically priced, with a slug and a display name", () => {

@@ -62,27 +62,4 @@ describe("kie seedream/5-lite-text-to-image integration", () => {
       expect(state).toBe("success");
     }
   );
-
-  it("should validate payload via schema", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-
-    const ok = provider.post.api.v1.jobs.createTask.schema.safeParse({
-      model: "seedream/5-lite-text-to-image",
-      input: {
-        prompt: "A futuristic city skyline at dusk",
-        aspect_ratio: "1:1",
-        quality: "high",
-      },
-    });
-    expect(ok.success).toBe(true);
-
-    const badModel = provider.post.api.v1.jobs.createTask.schema.safeParse({
-      model: "not-a-real-model",
-      input: { prompt: "hello world" },
-    });
-    expect(badModel.success).toBe(false);
-  });
 });

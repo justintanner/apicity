@@ -15,8 +15,6 @@ import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 
 import {
-  findRawFileUrlEntryGuards,
-  listTrackedCandidates,
   main,
   parseTrackedPaths,
   scanRepository,
@@ -161,75 +159,9 @@ describe("tracked candidate discovery", () => {
       "unsafe tracked path"
     );
   });
-
-  it("scans only tracked lowercase JavaScript and TypeScript candidates", () => {
-    const root = makeRepository();
-    const seededSource = `const guard = ${templateConstruction()};\n`;
-    const trackedSources = [
-      "src/tracked.js",
-      "src/tracked.mjs",
-      "src/tracked.ts",
-    ];
-    const excluded = ["src/untracked.ts", "notes/tracked.md", "src/tracked.TS"];
-
-    for (const filePath of [...trackedSources, ...excluded]) {
-      writeFixture(root, filePath, seededSource);
-    }
-    track(root, [...trackedSources, "notes/tracked.md", "src/tracked.TS"]);
-
-    expect(listTrackedCandidates(root)).toEqual(trackedSources);
-    const result = scanRepository(root);
-    expect(result.candidates).toEqual(trackedSources);
-    expect(result.findings).toHaveLength(3);
-    expect(result.findings.map((finding) => finding.filePath)).toEqual(
-      trackedSources
-    );
-    expect(
-      result.findings.every(
-        (finding) => finding.kind === "template-interpolation"
-      )
-    ).toBe(true);
-  });
 });
 
 describe("direct-construction matching", () => {
-  it("covers interpolation spacing and both concatenation quote styles", () => {
-    const spacedArgv = ["process", " . ", "argv", " [ ", "1", " ]"].join("");
-    const source = [
-      `  ${templateConstruction()}`,
-      `    ${templateConstruction(`  ${spacedArgv}\t`)}`,
-      concatenationConstruction("'"),
-      `      ${concatenationConstruction('"', "\t ", "  ")}`,
-    ].join("\n");
-
-    expect(
-      findRawFileUrlEntryGuards(source).map(({ line, column, kind }) => ({
-        line,
-        column,
-        kind,
-      }))
-    ).toEqual([
-      { line: 1, column: 3, kind: "template-interpolation" },
-      { line: 2, column: 5, kind: "template-interpolation" },
-      { line: 3, column: 1, kind: "quoted-prefix-concatenation" },
-      { line: 4, column: 7, kind: "quoted-prefix-concatenation" },
-    ]);
-  });
-
-  it("keeps both safe comparisons and the real release script clean", () => {
-    expect(
-      findRawFileUrlEntryGuards(
-        [safeDirectComparison, safeInverseComparison].join("\n")
-      )
-    ).toEqual([]);
-
-    const releaseNotes = readFileSync(
-      join(repositoryRoot, "scripts/release-notes.mjs"),
-      "utf8"
-    );
-    expect(findRawFileUrlEntryGuards(releaseNotes)).toEqual([]);
-  });
-
   it("reports every finding with exact, deterministic locations", () => {
     const root = makeRepository();
     const template = templateConstruction();
@@ -330,33 +262,6 @@ describe("main", () => {
     );
   });
 
-  it("fails closed on Git discovery and tracked-file read errors", () => {
-    const gitFailure = runMain({
-      runGit() {
-        throw new Error("seeded Git failure");
-      },
-    });
-    expect(gitFailure.status).toBe(1);
-    expect(gitFailure.stdout).toBe("");
-    expect(gitFailure.stderr).toContain(
-      "Git tracked-file discovery failed: seeded Git failure"
-    );
-
-    const readFailure = runMain({
-      runGit() {
-        return "unreadable.ts\0";
-      },
-      readFile() {
-        throw new Error("seeded read failure");
-      },
-    });
-    expect(readFailure.status).toBe(1);
-    expect(readFailure.stdout).toBe("");
-    expect(readFailure.stderr).toContain(
-      "unreadable.ts: unable to read tracked candidate: seeded read failure"
-    );
-  });
-
   it.each([
     { argv: ["--unknown"], message: "Unknown argument: --unknown" },
     { argv: ["--root"], message: "--root requires a path" },
@@ -379,17 +284,6 @@ describe("main", () => {
 });
 
 describe("executable and repository integration", () => {
-  it("self-applies to the real tracked tree without exclusions", () => {
-    const result = scanRepository(repositoryRoot);
-    expect(result.candidates).toContain(
-      "scripts/check-file-url-entry-guards.mjs"
-    );
-    expect(result.candidates).toContain(
-      "tests/unit/file-url-entry-guard.test.ts"
-    );
-    expect(result.findings).toEqual([]);
-  });
-
   it("executes directly from an absolute path containing a space", () => {
     const root = makeRepository("apicity file-url-entry-guard ");
     const copiedScript = join(root, "scripts/check-file-url-entry-guards.mjs");

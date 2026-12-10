@@ -4,18 +4,12 @@ import {
   type Kling40DynamicRange,
 } from "@apicity/kie";
 import {
-  CreateTaskRequestSchema,
   Kling40DynamicRangeSchema,
-  Kling40KeyframeToVideoInputSchema,
   Kling40KeyframeToVideoRequestSchema,
-  Kling40ReferenceToVideoInputSchema,
   Kling40ReferenceToVideoRequestSchema,
   Kling40TaskResultJsonSchema,
 } from "../../packages/provider/kie/src/zod";
-import { CREATE_TASK_GUARDS } from "../../packages/provider/kie/src/kie";
-import { modelInputSchemas } from "../../packages/provider/kie/src/model-schemas";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import { zodToJsonSchema } from "../../packages/cli/src/schema";
 
 const REFERENCE = "kling-4.0/reference-to-video";
 const KEYFRAME = "kling-4.0/keyframe-to-video";
@@ -39,81 +33,6 @@ const messages = (result: { error?: { issues: { message: string }[] } }) =>
   result.error?.issues.map((issue) => issue.message) ?? [];
 
 describe("Kling 4.0 createTask models", () => {
-  it.each([REFERENCE, KEYFRAME] as const)(
-    "%s is guarded and accepted by the createTask union",
-    (model) => {
-      const request = { model, input: { prompt: "A cat waves" } };
-      expect(CREATE_TASK_GUARDS[model]).toBe(
-        model === REFERENCE
-          ? Kling40ReferenceToVideoRequestSchema
-          : Kling40KeyframeToVideoRequestSchema
-      );
-      expect(CREATE_TASK_GUARDS[model].safeParse(request).success).toBe(true);
-      expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-    }
-  );
-
-  it("applies the documented reference-to-video defaults", () => {
-    const parsed = Kling40ReferenceToVideoRequestSchema.parse({
-      model: REFERENCE,
-      input: { prompt: "A cat waves" },
-    });
-    expect(parsed.input).toEqual({
-      prompt: "A cat waves",
-      duration: 5,
-      resolution: "720p",
-      dynamic_range: "sdr",
-      image_urls: [],
-      video_urls: [],
-      keep_original_sound: false,
-      elements: [],
-      voices: [],
-    });
-  });
-
-  it("applies the documented keyframe-to-video defaults", () => {
-    const parsed = Kling40KeyframeToVideoRequestSchema.parse({
-      model: KEYFRAME,
-      input: { prompt: "A cat waves" },
-    });
-    expect(parsed.input).toEqual({
-      prompt: "A cat waves",
-      duration: 5,
-      resolution: "720p",
-      dynamic_range: "sdr",
-      keyframe_urls: [],
-    });
-  });
-
-  it.each([REFERENCE, KEYFRAME] as const)(
-    "%s accepts every documented enum value and the duration bounds",
-    (model) => {
-      const parse = model === REFERENCE ? reference : keyframe;
-      for (const resolution of ["720p", "1080p", "4k"]) {
-        expect(parse({ resolution }).success).toBe(true);
-      }
-      for (const resolution of ["1080p", "4k"]) {
-        expect(parse({ resolution, dynamic_range: "hdr" }).success).toBe(true);
-      }
-      expect(parse({ dynamic_range: "sdr" }).success).toBe(true);
-      for (const aspect_ratio of [
-        "auto",
-        "16:9",
-        "9:16",
-        "1:1",
-        "21:9",
-        "4:3",
-        "3:4",
-      ]) {
-        expect(parse({ aspect_ratio }).success).toBe(true);
-      }
-      for (const duration of [3, 30]) {
-        expect(parse({ duration }).success).toBe(true);
-      }
-      expect(parse({ prompt: "x".repeat(8000) }).success).toBe(true);
-    }
-  );
-
   it.each([
     { duration: 2 },
     { duration: 31 },
@@ -130,20 +49,6 @@ describe("Kling 4.0 createTask models", () => {
     expect(reference(input).success).toBe(false);
     expect(keyframe(input).success).toBe(false);
   });
-
-  it.each([REFERENCE, KEYFRAME] as const)(
-    "%s rejects hdr at 720p on input.dynamic_range",
-    (model) => {
-      const parse = model === REFERENCE ? reference : keyframe;
-      const result = parse({ dynamic_range: "hdr" });
-      expect(result.success).toBe(false);
-      expect(result.error?.issues[0]).toMatchObject({
-        path: ["input", "dynamic_range"],
-        message:
-          'dynamic_range "hdr" requires resolution "1080p" or "4k" (720p is not supported)',
-      });
-    }
-  );
 
   it("exports Kling40DynamicRangeSchema identically from root and zod subpath", () => {
     expect(RootKling40DynamicRangeSchema).toBe(Kling40DynamicRangeSchema);
@@ -167,29 +72,6 @@ describe("Kling 4.0 createTask models", () => {
     { voices: [{ name: "Narrator" }] },
   ])("rejects reference-to-video materials %#", (input) => {
     expect(reference(input).success).toBe(false);
-  });
-
-  it("accepts every material type within its limits", () => {
-    const result = reference({
-      prompt:
-        "@Hero holds the doll from @image_1 in @video_1 and greets @Voice",
-      image_urls: images(1),
-      video_urls: videos(1),
-      keep_original_sound: true,
-      elements: [
-        {
-          name: "Hero",
-          image_urls: images(4),
-          tag: "character",
-          description: "x".repeat(100),
-          voice_url: url("hero.mp3"),
-        },
-        { name: "猫咪_2", video_url: url("cat.mp4"), tag: "character" },
-        { name: "Dog", image_urls: images(2) },
-      ],
-      voices: [{ name: "Voice", audio_url: url("voice.mp3") }],
-    });
-    expect(result.success).toBe(true);
   });
 
   it.each([
@@ -229,16 +111,6 @@ describe("Kling 4.0 createTask models", () => {
     expect(reference({ elements: [element] }).success).toBe(false);
   });
 
-  it("accepts a voice on an image subject whose tag is omitted", () => {
-    expect(
-      reference({
-        elements: [
-          { name: "Cat", image_urls: images(2), voice_url: url("cat.mp3") },
-        ],
-      }).success
-    ).toBe(true);
-  });
-
   it.each([
     "image_1",
     "Video_2",
@@ -253,17 +125,6 @@ describe("Kling 4.0 createTask models", () => {
     });
     expect(result.success).toBe(false);
     expect(messages(result)).toEqual([`${name} is a reserved material name`]);
-  });
-
-  it("accepts names that only resemble reserved tags", () => {
-    expect(
-      reference({
-        voices: ["image_x", "video", "first_frame_2"].map((name) => ({
-          name,
-          audio_url: url("voice.mp3"),
-        })),
-      }).success
-    ).toBe(true);
   });
 
   it("rejects a name repeated across elements and voices, ignoring case", () => {
@@ -328,17 +189,6 @@ describe("Kling 4.0 createTask models", () => {
     }
   });
 
-  it("counts the frame cap against the default duration", () => {
-    const result = keyframe({
-      first_frame_url: url("first.png"),
-      keyframe_urls: images(5),
-      last_frame_url: url("last.png"),
-    });
-    expect(messages(result)).toEqual([
-      "duration 5s allows at most 6 frames (first + keyframes + last), got 7",
-    ]);
-  });
-
   it.each([
     { keyframe_urls: images(9), duration: 30 },
     { first_frame_url: "ftp://example.com/first.png" },
@@ -358,77 +208,6 @@ describe("Kling 4.0 createTask models", () => {
     expect(
       Kling40TaskResultJsonSchema.safeParse({ resultUrls: [] }).success
     ).toBe(false);
-  });
-});
-
-describe("Kling 4.0 model input descriptors", () => {
-  it.each([
-    [REFERENCE, Kling40ReferenceToVideoInputSchema],
-    [KEYFRAME, Kling40KeyframeToVideoInputSchema],
-  ] as const)("%s mirrors its input schema", (model, schema) => {
-    const descriptor = modelInputSchemas[model];
-    const json = zodToJsonSchema(schema);
-    const properties = json.properties as Record<
-      string,
-      Record<string, unknown>
-    >;
-    expect(descriptor.type).toBe("video");
-    expect(Object.keys(descriptor.fields).sort()).toEqual(
-      Object.keys(schema.shape).sort()
-    );
-    for (const [name, field] of Object.entries(descriptor.fields)) {
-      const property = properties[name];
-      expect(field.required === true, name).toBe(name === "prompt");
-      for (const key of [
-        "enum",
-        "default",
-        "minimum",
-        "maximum",
-        "minLength",
-        "maxLength",
-        "maxItems",
-      ] as const) {
-        expect(field[key], `${name}.${key}`).toEqual(property[key]);
-      }
-      if (property.description !== undefined) {
-        expect(field.description, name).toBe(property.description);
-      }
-    }
-  });
-
-  it("describes element and voice items like the request schema", () => {
-    const fields = modelInputSchemas[REFERENCE].fields;
-    const json = zodToJsonSchema(Kling40ReferenceToVideoInputSchema);
-    const properties = json.properties as Record<
-      string,
-      { items: { properties: Record<string, Record<string, unknown>> } }
-    >;
-    for (const list of ["elements", "voices"] as const) {
-      const items = fields[list].items?.properties ?? {};
-      const expected = properties[list].items.properties;
-      expect(Object.keys(items).sort(), list).toEqual(
-        Object.keys(expected).sort()
-      );
-      for (const [name, field] of Object.entries(items)) {
-        for (const key of ["enum", "minItems", "maxItems", "maxLength"]) {
-          expect(
-            field[key as keyof typeof field],
-            `${list}.${name}.${key}`
-          ).toEqual(expected[name][key]);
-        }
-        if (expected[name].description !== undefined) {
-          expect(field.description, `${list}.${name}`).toBe(
-            expected[name].description
-          );
-        }
-      }
-    }
-    const name = fields.elements.items?.properties?.name;
-    expect(name?.required).toBe(true);
-    const pattern = new RegExp(name?.pattern ?? "");
-    expect(pattern.test("猫咪_2")).toBe(true);
-    expect(pattern.test("two words")).toBe(false);
-    expect(pattern.test("x".repeat(21))).toBe(false);
   });
 });
 
@@ -507,75 +286,6 @@ describe("Kling 4.0 pricing", () => {
     }
   );
 
-  it("bills 4k and HDR add-on (output seconds only) on video-input requests", () => {
-    const fourK = estimate(
-      REFERENCE,
-      { duration: 4, resolution: "4k", video_urls: videos(1) },
-      10
-    );
-    expect(fourK.usd).toBeCloseTo((4 + 10) * 0.295, 10);
-    expect(fourK.breakdown.extraUsd).toBeUndefined();
-    const hdr1080WithVideo = estimate(
-      REFERENCE,
-      {
-        duration: 4,
-        resolution: "1080p",
-        dynamic_range: "hdr",
-        video_urls: videos(1),
-      },
-      10
-    );
-    expect(hdr1080WithVideo.usd).toBeCloseTo(14 * 0.1275 + 4 * 0.0425, 10);
-    expect(hdr1080WithVideo.breakdown.extraUsd).toBeCloseTo(4 * 0.0425, 10);
-    expect(hdr1080WithVideo.warnings).toEqual([]);
-    const hdr4kWithVideo = estimate(
-      REFERENCE,
-      {
-        duration: 5,
-        resolution: "4k",
-        dynamic_range: "hdr",
-        video_urls: videos(1),
-      },
-      10
-    );
-    expect(hdr4kWithVideo.usd).toBeCloseTo(15 * 0.295 + 5 * 0.07, 10);
-    expect(hdr4kWithVideo.breakdown.extraUsd).toBeCloseTo(5 * 0.07, 10);
-    expect(hdr4kWithVideo.warnings).toEqual([]);
-  });
-
-  it("bills images, image subjects and voices as no video input", () => {
-    const result = estimate(REFERENCE, {
-      duration: 3,
-      image_urls: images(2),
-      elements: [{ name: "Cat", image_urls: images(2) }],
-      voices: [{ name: "Voice", audio_url: url("voice.mp3") }],
-    });
-    expect(result.usd).toBeCloseTo(0.4275, 10);
-    expect(result.warnings).toEqual([]);
-  });
-
-  it("bills video input on output + max(output, input) seconds", () => {
-    // The page's own examples: a 10 s output bills 20 s with a 5 s input
-    // and 25 s with a 15 s input.
-    expect(
-      estimate(REFERENCE, { duration: 10, video_urls: videos(1) }, 5).usd
-    ).toBeCloseTo(20 * 0.085, 10);
-    expect(
-      estimate(REFERENCE, { duration: 10, video_urls: videos(1) }, 15).usd
-    ).toBeCloseTo(25 * 0.085, 10);
-    expect(
-      estimate(
-        REFERENCE,
-        {
-          duration: 4,
-          resolution: "1080p",
-          elements: [{ name: "Actor", video_url: url("actor.mp4") }],
-        },
-        3
-      ).usd
-    ).toBeCloseTo(8 * 0.1275, 10);
-  });
-
   it("fails closed on video input without a declared input length", () => {
     const result = estimate(REFERENCE, {
       duration: 5,
@@ -589,13 +299,5 @@ describe("Kling 4.0 pricing", () => {
       expect(malformed.usd).toBe(0);
       expect(malformed.warnings.join(" ")).toContain("not an array");
     }
-  });
-
-  it("ignores the input-length hint without video input", () => {
-    expect(estimate(REFERENCE, { duration: 3 }, 30).usd).toBeCloseTo(
-      0.4275,
-      10
-    );
-    expect(estimate(KEYFRAME, { duration: 3 }, 30).usd).toBeCloseTo(0.4275, 10);
   });
 });

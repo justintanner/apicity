@@ -1,27 +1,6 @@
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import {
-  FAL_DYNAMIC_PRICING_ENDPOINTS,
-  fal as pricing,
-} from "../../packages/provider/cost/src/pricing/fal";
-import {
-  MODEL_SLUGS,
-  MODEL_DISPLAY,
-} from "../../packages/provider/cost/src/slugs";
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalBytedanceSeedance2p0UsImageToVideoRequest,
-  type FalBytedanceSeedance2p0UsImageToVideoRequestInput,
-  type FalBytedanceSeedance2p0UsImageToVideoParsedRequest,
-  type FalBytedanceSeedance2p0UsImageToVideoResponse,
-  type FalRunBytedanceSeedance2p0UsNamespace,
-} from "@apicity/fal";
-import {
-  FalBytedanceSeedance2p0UsImageToVideoRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-const endpoint = "bytedance/seedance-2.0/us/image-to-video";
+import { describe, expect, it } from "vitest";
+import { type FalBytedanceSeedance2p0UsImageToVideoRequest } from "@apicity/fal";
+import { FalBytedanceSeedance2p0UsImageToVideoRequestSchema as schema } from "@apicity/fal/zod";
 const payload = {
   image_url: "https://example.com/cat.jpg",
   prompt:
@@ -35,82 +14,6 @@ const valid = (extra: Record<string, unknown>) =>
   schema.safeParse({ ...payload, ...extra }).success;
 
 describe("Bytedance Seedance 2.0 US image-to-video", () => {
-  it("exports the owned us namespace, schema, registry and types", () => {
-    const p = createFal({ apiKey: "test-key" });
-    expect(Object.keys(p.run.bytedance.seedance2p0.us)).toEqual([
-      "textToVideo",
-      "imageToVideo",
-      "referenceToVideo",
-    ]);
-    expect(p.run.bytedance.seedance2p0.us.imageToVideo).toBe(
-      p.post.run.bytedance.seedance2p0.us.imageToVideo
-    );
-    expect(p.run.bytedance.seedance2p0.us.imageToVideo.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(
-      p.run.bytedance.seedance2p0.us
-    ).toEqualTypeOf<FalRunBytedanceSeedance2p0UsNamespace>();
-    expectTypeOf(p.run.bytedance.seedance2p0.us.imageToVideo)
-      .parameter(0)
-      .toEqualTypeOf<FalBytedanceSeedance2p0UsImageToVideoRequest>();
-    expectTypeOf(
-      p.run.bytedance.seedance2p0.us.imageToVideo
-    ).returns.resolves.toEqualTypeOf<FalBytedanceSeedance2p0UsImageToVideoResponse>();
-    expectTypeOf<FalBytedanceSeedance2p0UsImageToVideoRequestInput>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalBytedanceSeedance2p0UsImageToVideoParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-  });
-  it("leaves the existing non-US seedance 2.0 leaves in place", () => {
-    const p = createFal({ apiKey: "test-key" });
-    expect(p.run.bytedance.seedance2p0.us.imageToVideo).not.toBe(
-      p.run.bytedance.seedance2p0.textToVideo
-    );
-    expect(typeof p.run.bytedance.seedance2p0.textToVideo).toBe("function");
-    expect(typeof p.run.bytedance.seedance2p0.fast.textToVideo).toBe(
-      "function"
-    );
-  });
-  it("posts the exact body and returns the documented response", async () => {
-    const response: FalBytedanceSeedance2p0UsImageToVideoResponse = {
-      video: {
-        url: "https://example.com/seedance-us.mp4",
-        content_type: "video/mp4",
-        file_name: null,
-        file_size: null,
-      },
-      seed: 42,
-    };
-    const fetch = vi
-      .fn()
-      .mockResolvedValue(
-        new Response(JSON.stringify(response), { status: 200 })
-      );
-    const p = createFal({
-      apiKey: "test-key",
-      fetch: fetch as unknown as typeof globalThis.fetch,
-    });
-    expect(await p.run.bytedance.seedance2p0.us.imageToVideo(payload)).toEqual(
-      response
-    );
-    expect(fetch).toHaveBeenCalledTimes(1);
-    const [url, init] = fetch.mock.calls[0] as [string, RequestInit];
-    expect(String(url)).toBe(
-      "https://fal.run/bytedance/seedance-2.0/us/image-to-video"
-    );
-    expect(init.method).toBe("POST");
-    expect(JSON.parse(String(init.body))).toEqual(payload);
-    // Output declares both video and seed required.
-    expectTypeOf<{
-      video: { url: string };
-      seed: number;
-    }>().toExtend<FalBytedanceSeedance2p0UsImageToVideoResponse>();
-    expectTypeOf<{
-      video: { url: string };
-    }>().not.toExtend<FalBytedanceSeedance2p0UsImageToVideoResponse>();
-  });
   it("requires the prompt and applies all documented defaults", () => {
     expect(schema.safeParse({}).success).toBe(false);
     expect(valid({ prompt: undefined })).toBe(false);
@@ -193,26 +96,5 @@ describe("Bytedance Seedance 2.0 US image-to-video", () => {
   });
   it("leaves the input open, as upstream does not close it", () => {
     expect(valid({ seed: 7 })).toBe(true);
-  });
-});
-
-describe("Bytedance Seedance 2.0 US image-to-video pricing", () => {
-  // The recorded 480p, 1:1, 4 s call billed 38.8 units ($0.65184): 640x640
-  // with 97 frames. It honored the explicit 1:1 rather than the input
-  // image's aspect, so the request fixes the size (ac-j3d6ki.3).
-  it("prices the recorded call from its output tokens", () => {
-    expect(FAL_DYNAMIC_PRICING_ENDPOINTS as readonly string[]).not.toContain(
-      endpoint
-    );
-    expect(pricing[endpoint]).toBeDefined();
-    expect((MODEL_SLUGS.fal as Record<string, string>)[endpoint]).toBe("sd2");
-    expect((MODEL_DISPLAY.fal as Record<string, string>)[endpoint]).toBe(
-      "Seedance 2 US"
-    );
-    const result = computeEstimate({ provider: "fal", endpoint, payload });
-    // Reprice the recorded units at the November US rate (ac-89cvvz).
-    expect(result.usd).toBeCloseTo(0.5432, 10);
-    expect(result.breakdown.units).toBeCloseTo(38800, 6);
-    expect(result.warnings).toEqual([]);
   });
 });

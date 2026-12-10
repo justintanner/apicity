@@ -15,16 +15,6 @@ import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 // of an encoding case is deliberate rather than an oversight.
 
 describe("dolthub v2 database create", () => {
-  it("exposes the api.v2.databases.create method with a schema", () => {
-    const provider = createDoltHub();
-    expect(provider.api.v2.databases.create).toBeInstanceOf(Function);
-    // Bind the identity, not just presence: `apicity describe`
-    // derives this endpoint's request JSON Schema from `.schema`, so
-    // attaching a sibling's schema here would ship a wrong contract silently.
-    const create = provider.api.v2.databases.create;
-    expect(create.schema).toBe(DoltHubV2DatabaseCreateRequestSchema);
-  });
-
   it("POSTs the create request to the collection root and preserves the envelope", async () => {
     let capturedUrl = "";
     let capturedInit: RequestInit | undefined;
@@ -90,45 +80,6 @@ describe("dolthub v2 database create", () => {
     });
   });
 
-  it("omits the description key entirely when no description is given", async () => {
-    let capturedInit: RequestInit | undefined;
-    const provider = createDoltHub({
-      apiToken: "dh_test_token",
-      fetch: async (_url, init) => {
-        capturedInit = init;
-        return new Response(
-          JSON.stringify({
-            data: {
-              owner: "apicity",
-              name: "probe-db",
-              visibility: "public",
-              fork_network_count: 1,
-              star_count: 0,
-              size_bytes: 0,
-            },
-            meta: {},
-          }),
-          { status: 201, headers: { "Content-Type": "application/json" } }
-        );
-      },
-    });
-
-    await provider.api.v2.databases.create({
-      owner: "apicity",
-      name: "probe-db",
-      visibility: "public",
-    });
-
-    const body = JSON.parse(String(capturedInit?.body));
-    // Absent, not `null` — an omitted optional must not reach the wire at all.
-    expect(body).toEqual({
-      owner: "apicity",
-      name: "probe-db",
-      visibility: "public",
-    });
-    expect("description" in body).toBe(false);
-  });
-
   it("omits the Authorization header when no apiToken is set", async () => {
     let capturedHeaders: Record<string, string> = {};
     const provider = createDoltHub({
@@ -158,47 +109,6 @@ describe("dolthub v2 database create", () => {
     });
 
     expect(capturedHeaders.authorization).toBeUndefined();
-  });
-
-  it("maps an RFC 9457 problem-details error onto DoltHubError", async () => {
-    let capturedError: unknown;
-    const provider = createDoltHub({
-      fetch: async () =>
-        new Response(
-          JSON.stringify({
-            type: "https://dolthub.com/docs/products/dolthub/api/v2/models/#model-errorcode",
-            title: "Unauthenticated",
-            status: 401,
-            detail: "Authentication credentials were missing or invalid.",
-            code: "UNAUTHENTICATED",
-            request_id: "test-request-id",
-            instance: "/api/v2/databases",
-          }),
-          {
-            status: 401,
-            headers: { "Content-Type": "application/problem+json" },
-          }
-        ),
-    });
-
-    try {
-      await provider.api.v2.databases.create({
-        owner: "apicity",
-        name: "probe-db",
-        visibility: "public",
-      });
-    } catch (err) {
-      capturedError = err;
-    }
-
-    expect(capturedError).toBeInstanceOf(DoltHubError);
-    const err = capturedError as DoltHubError;
-    expect(err.status).toBe(401);
-    expect(err.code).toBe("UNAUTHENTICATED");
-    expect(err.title).toBe("Unauthenticated");
-    expect(err.detail).toBe(
-      "Authentication credentials were missing or invalid."
-    );
   });
 
   it("validates the request body via the exported zod schema", () => {

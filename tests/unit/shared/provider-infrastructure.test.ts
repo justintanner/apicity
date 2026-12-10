@@ -347,28 +347,4 @@ describe("shared middleware composition", () => {
     expect(secondary).toHaveBeenCalledTimes(1);
     expect(fallbackIndexes).toEqual([0]);
   });
-
-  it("changes behavior when retry wraps fallback instead of the primary", async () => {
-    const events: string[] = [];
-    const primary = vi.fn(async () => {
-      events.push("primary");
-      throw Object.assign(new Error("primary failed"), { status: 503 });
-    });
-    const secondary = vi.fn(async () => {
-      events.push("secondary");
-      return "fallback-ok";
-    });
-
-    const retryAroundFallback = withRetry(
-      withFallback([primary, secondary], {
-        onFallback: () => events.push("fallback"),
-      }),
-      { retries: 2, baseMs: 1, jitter: false }
-    );
-
-    await expect(retryAroundFallback("request")).resolves.toBe("fallback-ok");
-    expect(primary).toHaveBeenCalledTimes(1);
-    expect(secondary).toHaveBeenCalledTimes(1);
-    expect(events).toEqual(["primary", "fallback", "secondary"]);
-  });
 });

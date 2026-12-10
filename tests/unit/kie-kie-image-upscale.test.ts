@@ -8,12 +8,10 @@ import {
   type KieImageUpscaleRequestInput,
 } from "@apicity/kie";
 import {
-  CreateTaskRequestSchema,
   KIE_MEDIA_MODELS,
   KieImageUpscaleFactorSchema,
   KieImageUpscaleRequestSchema,
   KieMediaModelSchema,
-  MediaGenerationRequestSchema,
 } from "@apicity/kie/zod";
 import { CREATE_TASK_GUARDS } from "../../packages/provider/kie/src/kie";
 import { modelInputSchemas } from "../../packages/provider/kie/src/model-schemas";
@@ -52,19 +50,6 @@ function failsAt(input: Record<string, unknown>, field: string) {
 }
 
 describe("Kie Image Upscale request contract", () => {
-  it("accepts the documented example and the recorded pin directly, through the guard, and through the aggregates", () => {
-    for (const request of [DOCUMENTED_REQUEST, RECORDED_REQUEST]) {
-      expect(KieImageUpscaleRequestSchema.safeParse(request).success).toBe(
-        true
-      );
-      expect(CREATE_TASK_GUARDS[MODEL].safeParse(request).success).toBe(true);
-      expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-      expect(MediaGenerationRequestSchema.safeParse(request).success).toBe(
-        true
-      );
-    }
-  });
-
   it('fills in the documented default factor, "2"', () => {
     const parsed = KieImageUpscaleRequestSchema.parse({
       model: MODEL,

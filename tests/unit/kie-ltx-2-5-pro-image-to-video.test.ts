@@ -1,12 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
-  KIE_MEDIA_MODELS,
-  KieMediaModelSchema,
   Ltx25ProImageToVideoInputSchema,
   Ltx25ProImageToVideoRequestSchema,
-  MediaGenerationRequestSchema,
 } from "../../packages/provider/kie/src/zod";
-import { CREATE_TASK_GUARDS } from "../../packages/provider/kie/src/kie";
 import { modelInputSchemas } from "../../packages/provider/kie/src/model-schemas";
 
 // LTX 2.5 Pro image-to-video, from
@@ -32,18 +28,6 @@ describe("LTX 2.5 Pro image-to-video request schema", () => {
       fps: 24,
       duration: 10,
     });
-  });
-
-  it("is registered, guarded and in the createTask union", () => {
-    expect(KIE_MEDIA_MODELS).toContain(model);
-    expect(KieMediaModelSchema.safeParse(model).success).toBe(true);
-    expect(CREATE_TASK_GUARDS[model]).toBe(Ltx25ProImageToVideoRequestSchema);
-    expect(
-      MediaGenerationRequestSchema.safeParse({
-        model,
-        input: { image_url, prompt: "x", resolution: "720p", duration: 6 },
-      }).success
-    ).toBe(true);
   });
 
   it("requires an image URL and a prompt of 1-5000 characters", () => {

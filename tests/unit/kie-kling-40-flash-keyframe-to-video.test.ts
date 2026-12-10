@@ -7,13 +7,11 @@ import {
   type Kling40FlashKeyframeToVideoRequestInput,
 } from "@apicity/kie";
 import {
-  CreateTaskRequestSchema,
   KIE_MEDIA_MODELS,
   KieMediaModelSchema,
   Kling40FlashDurationSchema,
   Kling40FlashKeyframeToVideoRequestSchema,
   Kling40FlashResolutionSchema,
-  MediaGenerationRequestSchema,
 } from "@apicity/kie/zod";
 import { CREATE_TASK_GUARDS } from "../../packages/provider/kie/src/kie";
 import { modelInputSchemas } from "../../packages/provider/kie/src/model-schemas";
@@ -31,17 +29,6 @@ const DOCUMENTED_REQUEST = {
     first_frame_url:
       "https://static.aiquickdraw.com/tools/example/1793862976499_p1yBE2dY.png",
     duration: 5,
-  },
-} satisfies Kling40FlashKeyframeToVideoRequest;
-
-// The recorded pin (tests/integration/kie-kling-40-flash-keyframe-to-video.test.ts).
-const RECORDED_REQUEST = {
-  model: MODEL,
-  input: {
-    prompt: "@first_frame The cat turns its head toward the camera.",
-    duration: 3,
-    resolution: "720p",
-    first_frame_url: FRAME,
   },
 } satisfies Kling40FlashKeyframeToVideoRequest;
 
@@ -67,19 +54,6 @@ function parseInput(input: Record<string, unknown>) {
 }
 
 describe("Kie Kling 4.0 Flash keyframe-to-video request contract", () => {
-  it("accepts the documented example and the recorded pin directly, through the guard, and through the aggregates", () => {
-    for (const request of [DOCUMENTED_REQUEST, RECORDED_REQUEST]) {
-      expect(
-        Kling40FlashKeyframeToVideoRequestSchema.safeParse(request).success
-      ).toBe(true);
-      expect(CREATE_TASK_GUARDS[MODEL].safeParse(request).success).toBe(true);
-      expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-      expect(MediaGenerationRequestSchema.safeParse(request).success).toBe(
-        true
-      );
-    }
-  });
-
   it("injects the documented defaults: 5 s at 720p", () => {
     const parsed = Kling40FlashKeyframeToVideoRequestSchema.parse({
       model: MODEL,

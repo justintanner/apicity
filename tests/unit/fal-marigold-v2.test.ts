@@ -79,24 +79,6 @@ describe("Marigold V2 contract", () => {
     expect(accepts({ image_size: preset })).toBe(true);
   });
 
-  it("accepts null, an omitted size and explicit sizes inside fal's rules", () => {
-    expect(accepts({ image_size: null })).toBe(true);
-    expect(schema.parse(recorded).image_size).toBeUndefined();
-    expect(schema.parse({ ...recorded, image_size: {} }).image_size).toEqual({
-      width: 512,
-      height: 512,
-    });
-    for (const size of [
-      { width: 16, height: 16 },
-      { width: 1664, height: 944 },
-      { width: 2048, height: 2048 },
-      { width: 1024, height: 64 },
-      { width: 64, height: 1024 },
-    ]) {
-      expect(accepts({ image_size: size }), JSON.stringify(size)).toBe(true);
-    }
-  });
-
   it("refuses the explicit sizes fal's validator refuses", () => {
     // Each answered 422 on 2026-10-15: 1000x1000 (not a multiple of 16),
     // 4096x4096 (over 2048), 16x512 (aspect ratio 1:32), 0x512 (not

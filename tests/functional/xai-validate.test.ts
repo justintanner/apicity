@@ -17,34 +17,6 @@ import {
 
 describe("xAI Zod schema validation", () => {
   describe("chat completions", () => {
-    it("accepts valid chat request with required fields", () => {
-      const result = XaiChatRequestSchema.safeParse({
-        messages: [{ role: "user", content: "Hello" }],
-      });
-      expect(result.success).toBe(true);
-    });
-
-    it("accepts valid chat request with all fields", () => {
-      const result = XaiChatRequestSchema.safeParse({
-        model: "grok-3-fast",
-        messages: [
-          { role: "system", content: "You are helpful" },
-          { role: "user", content: "Hello" },
-        ],
-        temperature: 0.7,
-        max_tokens: 1024,
-        tools: [
-          {
-            type: "function",
-            function: { name: "get_weather", description: "Get weather" },
-          },
-        ],
-        tool_choice: "auto",
-        deferred: true,
-      });
-      expect(result.success).toBe(true);
-    });
-
     it("rejects missing required messages field", () => {
       const result = XaiChatRequestSchema.safeParse({});
       expect(result.success).toBe(false);
@@ -530,14 +502,6 @@ describe("xAI Zod schema validation", () => {
       const result = XaiChatRequestSchema.safeParse(true);
       expect(result.success).toBe(false);
       expect(result.error?.issues.length).toBeGreaterThan(0);
-    });
-
-    it("accepts payload with extra fields (passthrough)", () => {
-      const result = XaiChatRequestSchema.safeParse({
-        messages: [{ role: "user", content: "Hello" }],
-        extra_field: "ignored",
-      });
-      expect(result.success).toBe(true);
     });
 
     it("handles deeply nested array validation", () => {

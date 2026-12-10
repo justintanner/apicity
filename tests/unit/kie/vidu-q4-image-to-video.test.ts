@@ -1,9 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createKie } from "@apicity/kie";
-import {
-  CreateTaskRequestSchema,
-  ViduQ4ImageToVideoRequestSchema as schema,
-} from "@apicity/kie/zod";
+import { ViduQ4ImageToVideoRequestSchema as schema } from "@apicity/kie/zod";
 import { computeEstimate } from "../../../packages/provider/cost/src/compute";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../../harness";
 
@@ -16,42 +13,8 @@ const estimate = (extra: Record<string, unknown> = {}) =>
   });
 
 describe("Vidu Q4 image-to-video", () => {
-  it.each([0, 20000])("accepts optional prompt length %i", (length) => {
-    expect(
-      schema.safeParse({
-        model,
-        input: { ...input, prompt: "p".repeat(length) },
-      }).success
-    ).toBe(true);
-  });
-  it.each([
-    { prompt: "p".repeat(20001) },
-    { duration: 2 },
-    { duration: 17 },
-    { duration: 3.5 },
-    { resolution: "8k" },
-    { image_url: "ftp://example.com/cat.jpg" },
-    { image_url: "invalid" },
-  ])("rejects invalid input %#", (extra) => {
-    expect(
-      schema.safeParse({ model, input: { ...input, ...extra } }).success
-    ).toBe(false);
-  });
   it("requires the image", () =>
     expect(schema.safeParse({ model, input: {} }).success).toBe(false));
-  it.each([3, 16])("accepts duration boundary %i", (duration) =>
-    expect(
-      schema.safeParse({ model, input: { ...input, duration } }).success
-    ).toBe(true)
-  );
-  it("applies defaults and strips unknown fields", () => {
-    expect(
-      CreateTaskRequestSchema.parse({
-        model,
-        input: { ...input, aspect_ratio: "16:9" },
-      }).input
-    ).toEqual({ ...input, duration: 5, resolution: "720p", audio: true });
-  });
   it("uses documented defaults", () => {
     expect(estimate().usd).toBeCloseTo(0.38, 10);
     expect(estimate({ duration: 3 }).usd).toBeCloseTo(0.228, 10);

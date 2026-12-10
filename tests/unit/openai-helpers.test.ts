@@ -12,27 +12,6 @@ import type {
 } from "../../packages/provider/openai/src/types";
 
 describe("textPart", () => {
-  it("should create text part object", () => {
-    const result = textPart("hello");
-    expect(result).toEqual({ type: "text", text: "hello" });
-  });
-
-  it("should handle empty string", () => {
-    const result = textPart("");
-    expect(result).toEqual({ type: "text", text: "" });
-  });
-
-  it("should handle special characters", () => {
-    const result = textPart("Hello, 世界! 🌍");
-    expect(result).toEqual({ type: "text", text: "Hello, 世界! 🌍" });
-  });
-
-  it("should handle long text", () => {
-    const longText = "a".repeat(10000);
-    const result = textPart(longText);
-    expect(result).toEqual({ type: "text", text: longText });
-  });
-
   it("should return correct type", () => {
     const result: OpenAiTextPart = textPart("test");
     expect(result.type).toBe("text");

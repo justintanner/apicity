@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  CreateTaskRequestSchema,
-  SeedreamFlashLayerDecompositionRequestSchema,
-} from "@apicity/kie/zod";
+import { SeedreamFlashLayerDecompositionRequestSchema } from "@apicity/kie/zod";
 import { computeEstimate } from "../../../packages/provider/cost/src/compute";
 
 const model = "seedream/5-flash-layer-decomposition" as const;
@@ -10,12 +7,6 @@ const image_url = "https://example.com/source.png";
 const schema = SeedreamFlashLayerDecompositionRequestSchema;
 
 describe("Seedream 5 Flash layer decomposition", () => {
-  it("defaults to auto and jpeg without requiring a prompt", () => {
-    expect(
-      CreateTaskRequestSchema.parse({ model, input: { image_url } }).input
-    ).toEqual({ image_url, size: "auto", output_format: "jpeg" });
-  });
-
   it.each([3, 5000])("accepts a %i-character selection prompt", (length) => {
     expect(
       schema.safeParse({

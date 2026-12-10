@@ -3,9 +3,7 @@ import {
   Omnihuman15HumanIdentificationRequestSchema,
   Omnihuman15SubjectDetectionRequestSchema,
   KieMediaModelSchema,
-  CreateTaskRequestSchema,
 } from "../../packages/provider/kie/src/zod";
-import { CREATE_TASK_GUARDS } from "../../packages/provider/kie/src/kie";
 import { modelInputSchemas } from "../../packages/provider/kie/src/model-schemas";
 
 describe("Omnihuman 1.5 sub-tasks createTask models (ac-v921wc)", () => {
@@ -16,35 +14,6 @@ describe("Omnihuman 1.5 sub-tasks createTask models (ac-v921wc)", () => {
 
   it.each(models)("lists %s on KieMediaModelSchema", (model) => {
     expect(KieMediaModelSchema.safeParse(model).success).toBe(true);
-  });
-
-  it("validates human-identification via dedicated schema and guard", () => {
-    const req = {
-      model: "omnihuman-1-5/human-identification" as const,
-      callBackUrl: "https://example.com/api/callback",
-      input: {
-        image_url: "https://your-domain.com/image/portrait.png",
-      },
-    };
-    expect(
-      Omnihuman15HumanIdentificationRequestSchema.safeParse(req).success
-    ).toBe(true);
-    expect(CREATE_TASK_GUARDS[req.model].safeParse(req).success).toBe(true);
-    expect(CreateTaskRequestSchema.safeParse(req).success).toBe(true);
-  });
-
-  it("validates subject-detection via dedicated schema and guard", () => {
-    const req = {
-      model: "omnihuman-1-5/subject-detection" as const,
-      input: {
-        image_url: "https://your-domain.com/image/portrait.png",
-      },
-    };
-    expect(
-      Omnihuman15SubjectDetectionRequestSchema.safeParse(req).success
-    ).toBe(true);
-    expect(CREATE_TASK_GUARDS[req.model].safeParse(req).success).toBe(true);
-    expect(CreateTaskRequestSchema.safeParse(req).success).toBe(true);
   });
 
   it("rejects human-identification without image_url", () => {

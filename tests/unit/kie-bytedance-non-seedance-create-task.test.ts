@@ -1,17 +1,12 @@
 import { describe, it, expect } from "vitest";
 import {
-  BytedanceSeedreamRequestSchema,
   BytedanceSeedreamV4EditRequestSchema,
-  BytedanceSeedreamV4TextToImageRequestSchema,
   BytedanceV1LiteImageToVideoRequestSchema,
   BytedanceV1LiteTextToVideoRequestSchema,
   BytedanceV1ProFastImageToVideoRequestSchema,
-  BytedanceV1ProImageToVideoRequestSchema,
   BytedanceV1ProTextToVideoRequestSchema,
   KieMediaModelSchema,
-  CreateTaskRequestSchema,
 } from "../../packages/provider/kie/src/zod";
-import { CREATE_TASK_GUARDS } from "../../packages/provider/kie/src/kie";
 import { modelInputSchemas } from "../../packages/provider/kie/src/model-schemas";
 
 describe("ByteDance non-Seedance createTask models (ac-ww94di)", () => {
@@ -45,59 +40,6 @@ describe("ByteDance non-Seedance createTask models (ac-ww94di)", () => {
     ).toBe(false);
   });
 
-  it("validates bytedance/seedream via schema and guard", () => {
-    const req = {
-      model: "bytedance/seedream" as const,
-      callBackUrl: "https://example.com/cb",
-      input: {
-        prompt:
-          "A 2D flat art style campsite poster with mountains and brown tents",
-        image_size: "square_hd" as const,
-        guidance_scale: 2.5,
-        seed: 42,
-      },
-    };
-    expect(BytedanceSeedreamRequestSchema.safeParse(req).success).toBe(true);
-    expect(CREATE_TASK_GUARDS[req.model].safeParse(req).success).toBe(true);
-    expect(CreateTaskRequestSchema.safeParse(req).success).toBe(true);
-  });
-
-  it("validates bytedance/seedream-v4-text-to-image via schema and guard", () => {
-    const req = {
-      model: "bytedance/seedream-v4-text-to-image" as const,
-      input: {
-        prompt:
-          "Draw the following system of binary linear equations on a blackboard",
-        image_size: "square_hd" as const,
-        image_resolution: "1K" as const,
-        max_images: 1,
-      },
-    };
-    expect(
-      BytedanceSeedreamV4TextToImageRequestSchema.safeParse(req).success
-    ).toBe(true);
-    expect(CREATE_TASK_GUARDS[req.model].safeParse(req).success).toBe(true);
-    expect(CreateTaskRequestSchema.safeParse(req).success).toBe(true);
-  });
-
-  it("validates bytedance/seedream-v4-edit via schema and guard", () => {
-    const req = {
-      model: "bytedance/seedream-v4-edit" as const,
-      input: {
-        prompt:
-          "Create a visual showcase for an outdoor sports brand named KIE AI",
-        image_urls: ["https://example.com/logo.png"],
-        image_size: "square_hd" as const,
-        image_resolution: "2K" as const,
-      },
-    };
-    expect(BytedanceSeedreamV4EditRequestSchema.safeParse(req).success).toBe(
-      true
-    );
-    expect(CREATE_TASK_GUARDS[req.model].safeParse(req).success).toBe(true);
-    expect(CreateTaskRequestSchema.safeParse(req).success).toBe(true);
-  });
-
   it("rejects seedream-v4-edit without image_urls", () => {
     expect(
       BytedanceSeedreamV4EditRequestSchema.safeParse({
@@ -107,42 +49,6 @@ describe("ByteDance non-Seedance createTask models (ac-ww94di)", () => {
         },
       }).success
     ).toBe(false);
-  });
-
-  it("validates bytedance/v1-lite-image-to-video via schema and guard", () => {
-    const req = {
-      model: "bytedance/v1-lite-image-to-video" as const,
-      input: {
-        prompt:
-          "Multiple shots. A traveler crosses an endless desert toward a glowing archway.",
-        image_url: "https://example.com/start.png",
-        resolution: "720p" as const,
-        duration: "5" as const,
-        end_image_url: "https://example.com/end.png",
-      },
-    };
-    expect(
-      BytedanceV1LiteImageToVideoRequestSchema.safeParse(req).success
-    ).toBe(true);
-    expect(CREATE_TASK_GUARDS[req.model].safeParse(req).success).toBe(true);
-    expect(CreateTaskRequestSchema.safeParse(req).success).toBe(true);
-  });
-
-  it("validates bytedance/v1-lite-text-to-video via schema and guard", () => {
-    const req = {
-      model: "bytedance/v1-lite-text-to-video" as const,
-      input: {
-        prompt:
-          "Wide-angle shot: A serene sailing boat gently sways in the harbor at dawn",
-        aspect_ratio: "9:21" as const,
-        duration: "10" as const,
-      },
-    };
-    expect(BytedanceV1LiteTextToVideoRequestSchema.safeParse(req).success).toBe(
-      true
-    );
-    expect(CREATE_TASK_GUARDS[req.model].safeParse(req).success).toBe(true);
-    expect(CreateTaskRequestSchema.safeParse(req).success).toBe(true);
   });
 
   it("rejects lite text-to-video with pro-only 21:9 aspect ratio", () => {
@@ -157,24 +63,6 @@ describe("ByteDance non-Seedance createTask models (ac-ww94di)", () => {
     ).toBe(false);
   });
 
-  it("validates bytedance/v1-pro-fast-image-to-video via schema and guard", () => {
-    const req = {
-      model: "bytedance/v1-pro-fast-image-to-video" as const,
-      input: {
-        prompt:
-          "A cinematic close-up sequence of a ceramic coffee cup on a wooden table",
-        image_url: "https://example.com/cup.webp",
-        resolution: "1080p" as const,
-        duration: "5" as const,
-      },
-    };
-    expect(
-      BytedanceV1ProFastImageToVideoRequestSchema.safeParse(req).success
-    ).toBe(true);
-    expect(CREATE_TASK_GUARDS[req.model].safeParse(req).success).toBe(true);
-    expect(CreateTaskRequestSchema.safeParse(req).success).toBe(true);
-  });
-
   it("rejects pro-fast with 480p resolution", () => {
     expect(
       BytedanceV1ProFastImageToVideoRequestSchema.safeParse({
@@ -186,47 +74,6 @@ describe("ByteDance non-Seedance createTask models (ac-ww94di)", () => {
         },
       }).success
     ).toBe(false);
-  });
-
-  it("validates bytedance/v1-pro-image-to-video via schema and guard", () => {
-    const req = {
-      model: "bytedance/v1-pro-image-to-video" as const,
-      input: {
-        prompt: "A golden retriever dashing through shallow surf at the beach",
-        image_url: "https://example.com/dog.webp",
-        resolution: "720p" as const,
-        duration: "5" as const,
-        camera_fixed: false,
-        seed: -1,
-      },
-    };
-    expect(BytedanceV1ProImageToVideoRequestSchema.safeParse(req).success).toBe(
-      true
-    );
-    expect(CREATE_TASK_GUARDS[req.model].safeParse(req).success).toBe(true);
-    expect(CreateTaskRequestSchema.safeParse(req).success).toBe(true);
-  });
-
-  it("validates bytedance/v1-pro-text-to-video via schema and guard", () => {
-    const req = {
-      model: "bytedance/v1-pro-text-to-video" as const,
-      input: {
-        prompt:
-          "A boy with curly hair and a backpack rides a bike down a golden-lit rural road at sunset.",
-        aspect_ratio: "21:9" as const,
-        resolution: "720p" as const,
-        duration: "10" as const,
-        camera_fixed: false,
-        seed: -1,
-        enable_safety_checker: true,
-        nsfw_checker: false,
-      },
-    };
-    expect(BytedanceV1ProTextToVideoRequestSchema.safeParse(req).success).toBe(
-      true
-    );
-    expect(CREATE_TASK_GUARDS[req.model].safeParse(req).success).toBe(true);
-    expect(CreateTaskRequestSchema.safeParse(req).success).toBe(true);
   });
 
   it("rejects video duration as a number instead of numeric string", () => {

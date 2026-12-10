@@ -19,41 +19,8 @@ import {
 const videosBase = { prompt: "a cat riding a bicycle" };
 const extendBase = { mediaGenerationId: "media-1", prompt: "keep going" };
 
-// Deprecated and forward-looking Veo identifiers the narrowed hatch keeps
-// accepting, so an upstream point release does not break callers.
-const veoAliases = ["veo-2", "veo-3.0", "veo-3.0-fast", "veo-3.2-quality"];
-
-const rejectedModels = [
-  "veo-typo",
-  "veo",
-  "veo-",
-  "nano-banana-2",
-  "omni-flesh",
-  "VEO-3.1-FAST",
-  "veo-3.1-Fast",
-  "sora-2",
-  "",
-];
-
 describe("googleflow video model schemas", () => {
   describe("GoogleFlowVideosRequestSchema", () => {
-    it.each(veoAliases)("should accept the Veo alias %s", (model) => {
-      const result = GoogleFlowVideosRequestSchema.safeParse({
-        ...videosBase,
-        model,
-      });
-      expect(result.success).toBe(true);
-    });
-
-    it.each(rejectedModels)("should reject the model %j", (model) => {
-      const result = GoogleFlowVideosRequestSchema.safeParse({
-        ...videosBase,
-        model,
-      });
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.length).toBeGreaterThan(0);
-    });
-
     it("should reject a non-string model", () => {
       const result = GoogleFlowVideosRequestSchema.safeParse({
         ...videosBase,

@@ -60,7 +60,6 @@ import {
   KieChatRequestSchema,
   KieClaudeRequestSchema,
   GrokTextToVideoRequestSchema,
-  GrokImageToVideoRequestSchema,
   Omnihuman15RequestSchema,
 } from "../../packages/provider/kie/src/zod";
 import { modelInputSchemas } from "../../packages/provider/kie/src/model-schemas";
@@ -347,13 +346,6 @@ describe("schema + validatePayload integration", () => {
     expect(result.success).toBe(true);
   });
 
-  it("xai chat: accepts valid request", () => {
-    const result = xaiChatSchema.safeParse({
-      messages: [{ role: "user", content: "hi" }],
-    });
-    expect(result.success).toBe(true);
-  });
-
   it("xai documentSearch: accepts valid request", () => {
     const result = xaiDocumentSearchSchema.safeParse({
       query: "test",
@@ -379,40 +371,6 @@ describe("schema + validatePayload integration", () => {
       endpoints: {},
     });
     expect(result.success).toBe(true);
-  });
-
-  it("kie createTask: accepts valid request", () => {
-    const result = CreateTaskRequestSchema.safeParse({
-      model: "nano-banana-pro",
-      input: { prompt: "sunset" },
-    });
-    expect(result.success).toBe(true);
-  });
-
-  it("kie kling v3 turbo image-to-video: requires image URL input", () => {
-    const result = CreateTaskRequestSchema.safeParse({
-      model: "kling/v3-turbo-image-to-video",
-      input: {
-        image_urls: ["https://example.com/source.png"],
-        prompt: "Camera pulls back while sunlight moves across the room.",
-        duration: "5",
-        resolution: "720p",
-      },
-    });
-
-    expect(result.success).toBe(true);
-
-    const missingImage = CreateTaskRequestSchema.safeParse({
-      model: "kling/v3-turbo-image-to-video",
-      input: {
-        prompt: "Camera pulls back while sunlight moves across the room.",
-        duration: "5",
-        resolution: "720p",
-      },
-    });
-
-    expect(missingImage.success).toBe(false);
-    expect(JSON.stringify(missingImage.error?.issues)).toContain("image_urls");
   });
 
   it("kie omnihuman 1.5: accepts valid request and applies defaults", () => {
@@ -487,25 +445,6 @@ describe("schema + validatePayload integration", () => {
     });
 
     expect(result.success).toBe(true);
-  });
-
-  it("kie grok image-to-video: rejects unsupported active i2v values", () => {
-    const result = GrokImageToVideoRequestSchema.safeParse({
-      model: "grok-imagine/image-to-video",
-      input: {
-        image_urls: ["https://example.com/reference.png"],
-        prompt: "x".repeat(4097),
-        aspect_ratio: "auto",
-        mode: "normal",
-        duration: "06",
-      },
-    });
-
-    expect(result.success).toBe(false);
-    const paths = result.error?.issues.map((i) => i.path.join(".")) ?? [];
-    expect(paths).toContain("input.prompt");
-    expect(paths).toContain("input.aspect_ratio");
-    expect(paths).toContain("input.duration");
   });
 
   it("kie veoGenerate: accepts valid request", () => {

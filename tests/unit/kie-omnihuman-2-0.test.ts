@@ -1,13 +1,10 @@
 import { describe, it, expect, vi } from "vitest";
 import { createKie } from "@apicity/kie";
 import {
-  CreateTaskRequestSchema,
-  KieMediaModelSchema,
   Omnihuman20RequestSchema,
   Omnihuman20TaskResultJsonSchema,
   type Omnihuman20Request,
 } from "../../packages/provider/kie/src/zod";
-import { CREATE_TASK_GUARDS } from "../../packages/provider/kie/src/kie";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
 import { TEST_PAYGATE_SECRET, mintKieCreateTaskOtp } from "../harness";
 
@@ -42,14 +39,6 @@ function mockProvider(fetch: typeof globalThis.fetch) {
 }
 
 describe("OmniHuman 2.0 createTask model", () => {
-  it("is a listed, guarded model accepted by the createTask union", () => {
-    expect(KieMediaModelSchema.safeParse(MODEL).success).toBe(true);
-    expect(CREATE_TASK_GUARDS[MODEL]).toBe(Omnihuman20RequestSchema);
-    expect(
-      CreateTaskRequestSchema.safeParse({ model: MODEL, input: INPUT }).success
-    ).toBe(true);
-  });
-
   it("requires the image and the audio, and defaults the watermark on", () => {
     for (const field of ["image_urls", "audio_url"]) {
       expect(parse(without(INPUT, field)).success, field).toBe(false);

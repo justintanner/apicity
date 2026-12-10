@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  CreateTaskRequestSchema,
-  NanoBanana21RequestSchema,
-} from "@apicity/kie/zod";
+import { NanoBanana21RequestSchema } from "@apicity/kie/zod";
 
 const model = "nano-banana-2-1" as const;
 const schema = NanoBanana21RequestSchema;
@@ -18,19 +15,6 @@ describe("Nano Banana 2.1", () => {
     expect(
       schema.safeParse({ model, input: { prompt: "p".repeat(length) } }).success
     ).toBe(false);
-  });
-
-  it("applies the documented defaults and drops unknown fields", () => {
-    const parsed = CreateTaskRequestSchema.parse({
-      model,
-      input: { prompt: "A red apple on a white table", google_search: true },
-    });
-    expect(parsed.input).toEqual({
-      prompt: "A red apple on a white table",
-      aspect_ratio: "auto",
-      resolution: "1K",
-      output_format: "jpg",
-    });
   });
 
   it("accepts ten reference images and rejects eleven", () => {

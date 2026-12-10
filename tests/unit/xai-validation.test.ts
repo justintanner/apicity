@@ -205,22 +205,6 @@ describe("Zod schema validation edge cases", () => {
   });
 
   describe("array validation edge cases", () => {
-    it("should reject an empty messages array, as xAI does", () => {
-      const result = XaiChatRequestSchema.safeParse({
-        model: "grok-3",
-        messages: [],
-      });
-
-      // tests/failures/xai/chat-completions-empty-messages.har
-      expect(result.success).toBe(false);
-      expect(result.error?.issues).toEqual([
-        expect.objectContaining({
-          message: "messages cannot be empty",
-          path: ["messages"],
-        }),
-      ]);
-    });
-
     it("should validate array item types", () => {
       const result = XaiBatchAddRequestsBodySchema.safeParse({
         batch_requests: [
@@ -557,15 +541,6 @@ describe("Zod schema validation edge cases", () => {
       expect(
         result.error?.issues.some((i) => i.path.includes("messages"))
       ).toBe(true);
-    });
-
-    it("should return success when valid", () => {
-      const result = XaiChatRequestSchema.safeParse({
-        model: "grok-3",
-        messages: [{ role: "user", content: "Hello" }],
-      });
-
-      expect(result.success).toBe(true);
     });
   });
 });

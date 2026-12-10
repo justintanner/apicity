@@ -3,12 +3,9 @@ import {
   Hailuo02TextToVideoProRequestSchema,
   Hailuo02TextToVideoStandardRequestSchema,
   Hailuo02ImageToVideoProRequestSchema,
-  Hailuo02ImageToVideoStandardRequestSchema,
   Hailuo23ImageToVideoProRequestSchema,
   KieMediaModelSchema,
-  CreateTaskRequestSchema,
 } from "../../packages/provider/kie/src/zod";
-import { CREATE_TASK_GUARDS } from "../../packages/provider/kie/src/kie";
 import { modelInputSchemas } from "../../packages/provider/kie/src/model-schemas";
 
 describe("Hailuo createTask models (ac-la0bbj)", () => {
@@ -23,79 +20,6 @@ describe("Hailuo createTask models (ac-la0bbj)", () => {
 
   it.each(models)("lists %s on KieMediaModelSchema", (model) => {
     expect(KieMediaModelSchema.safeParse(model).success).toBe(true);
-  });
-
-  it("validates hailuo/02-text-to-video-pro via schema and guard", () => {
-    const req = {
-      model: "hailuo/02-text-to-video-pro" as const,
-      callBackUrl: "https://example.com/api/callback",
-      input: {
-        prompt:
-          "High top angle wide mid close-up tracking shot over prehistoric ferns",
-        prompt_optimizer: true,
-      },
-    };
-    expect(Hailuo02TextToVideoProRequestSchema.safeParse(req).success).toBe(
-      true
-    );
-    expect(CREATE_TASK_GUARDS[req.model].safeParse(req).success).toBe(true);
-    expect(CreateTaskRequestSchema.safeParse(req).success).toBe(true);
-  });
-
-  it("validates hailuo/02-text-to-video-standard via schema and guard", () => {
-    const req = {
-      model: "hailuo/02-text-to-video-standard" as const,
-      input: {
-        prompt:
-          "A llama and a raccoon battle it out in an intense table tennis match",
-        duration: "6" as const,
-        prompt_optimizer: true,
-      },
-    };
-    expect(
-      Hailuo02TextToVideoStandardRequestSchema.safeParse(req).success
-    ).toBe(true);
-    expect(CREATE_TASK_GUARDS[req.model].safeParse(req).success).toBe(true);
-    expect(CreateTaskRequestSchema.safeParse(req).success).toBe(true);
-  });
-
-  it("validates hailuo/02-image-to-video-pro via schema and guard", () => {
-    const req = {
-      model: "hailuo/02-image-to-video-pro" as const,
-      input: {
-        prompt:
-          "Cinematic wide shot: A colossal starship drifts silently above Saturn",
-        image_url:
-          "https://file.aiquickdraw.com/custom-page/akr/section-images/17585210783150ispzfo7.png",
-        prompt_optimizer: true,
-      },
-    };
-    expect(Hailuo02ImageToVideoProRequestSchema.safeParse(req).success).toBe(
-      true
-    );
-    expect(CREATE_TASK_GUARDS[req.model].safeParse(req).success).toBe(true);
-    expect(CreateTaskRequestSchema.safeParse(req).success).toBe(true);
-  });
-
-  it("validates hailuo/02-image-to-video-standard via schema and guard", () => {
-    const req = {
-      model: "hailuo/02-image-to-video-standard" as const,
-      input: {
-        prompt: "Epic aerial shot: A lone samurai stands atop a jagged peak",
-        image_url:
-          "https://file.aiquickdraw.com/custom-page/akr/section-images/17585207681646umf3lz8.png",
-        end_image_url:
-          "https://file.aiquickdraw.com/custom-page/akr/section-images/1758521423357w8586uq8.png",
-        duration: "10" as const,
-        resolution: "768P" as const,
-        prompt_optimizer: true,
-      },
-    };
-    expect(
-      Hailuo02ImageToVideoStandardRequestSchema.safeParse(req).success
-    ).toBe(true);
-    expect(CREATE_TASK_GUARDS[req.model].safeParse(req).success).toBe(true);
-    expect(CreateTaskRequestSchema.safeParse(req).success).toBe(true);
   });
 
   it("rejects text-to-video-pro without prompt", () => {

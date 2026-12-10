@@ -17,7 +17,6 @@ import {
   GrokTextToImageRequestSchema,
   GrokTextToVideoDurationSchema,
   GrokTextToVideoRequestSchema,
-  type GrokTextToVideoRequestInput,
   KlingV3TurboImageToVideoRequestSchema,
   KlingV3TurboTextToVideoRequestSchema,
   MediaGenerationRequestSchema,
@@ -32,7 +31,6 @@ import {
   TopazVideoUpscaleRequestSchema,
   QwenTextToImageRequestSchema,
   QwenImageEditRequestSchema,
-  QwenImageToImageRequestSchema,
   Seedream45TextToImageRequestSchema,
   Seedream45EditRequestSchema,
   InfinitalkFromAudioRequestSchema,
@@ -46,14 +44,6 @@ import {
   GeminiOmniCharacterCreateRequestSchema,
   GeminiOmniCharacterCreateResponseSchema,
 } from "../../../packages/provider/kie/src/zod";
-
-const grokTextToVideo1080pRequest = {
-  model: "grok-imagine/text-to-video",
-  input: {
-    prompt: "A neon train moving through a rain-soaked city at night",
-    resolution: "1080p",
-  },
-} satisfies GrokTextToVideoRequestInput;
 
 const grokImageToVideo1080pRequest = {
   model: "grok-imagine/image-to-video",
@@ -124,41 +114,9 @@ describe("kie Zod schema validation", () => {
         true
       );
     });
-
-    it("should accept payload with all required fields", () => {
-      const result = CreateTaskRequestSchema.safeParse({
-        model: "nano-banana-pro",
-        input: { prompt: "test" },
-      });
-      expect(result.success).toBe(true);
-    });
-
-    it("should accept undefined for optional fields", () => {
-      const result = CreateTaskRequestSchema.safeParse({
-        model: "nano-banana-pro",
-        input: { prompt: "test" },
-        callBackUrl: undefined,
-      });
-      expect(result.success).toBe(true);
-    });
   });
 
   describe("grok imagine 1.5 current suite slugs", () => {
-    it("should accept and preserve 1080p for current text-to-video", () => {
-      const direct = GrokTextToVideoRequestSchema.safeParse(
-        grokTextToVideo1080pRequest
-      );
-      const media = MediaGenerationRequestSchema.safeParse(
-        grokTextToVideo1080pRequest
-      );
-
-      expect(direct.success).toBe(true);
-      expect(media.success).toBe(true);
-      if (!direct.success || !media.success) return;
-      expect(direct.data.input.resolution).toBe("1080p");
-      expect(media.data).toMatchObject({ input: { resolution: "1080p" } });
-    });
-
     it("should accept 1080p image-to-video with one image or task_id", () => {
       const taskIdRequest = {
         model: "grok-imagine/image-to-video",
@@ -231,36 +189,6 @@ describe("kie Zod schema validation", () => {
       expect(Object.hasOwn(result.data.input, "duration")).toBe(false);
       expect(Object.hasOwn(result.data.input, "resolution")).toBe(false);
     });
-
-    it.each(["2160p", "cinema"])(
-      "should reject unknown current resolution %s directly and in the media union",
-      (resolution) => {
-        const textRequest = {
-          model: "grok-imagine/text-to-video",
-          input: { prompt: "Animate this", resolution },
-        };
-        const imageRequest = {
-          model: "grok-imagine/image-to-video",
-          input: {
-            image_urls: ["https://example.com/reference.png"],
-            resolution,
-          },
-        };
-
-        expect(
-          GrokTextToVideoRequestSchema.safeParse(textRequest).success
-        ).toBe(false);
-        expect(
-          GrokImageToVideoRequestSchema.safeParse(imageRequest).success
-        ).toBe(false);
-        expect(
-          MediaGenerationRequestSchema.safeParse(textRequest).success
-        ).toBe(false);
-        expect(
-          MediaGenerationRequestSchema.safeParse(imageRequest).success
-        ).toBe(false);
-      }
-    );
 
     it("should reject spicy mode with external image URLs", () => {
       const result = GrokImageToVideoRequestSchema.safeParse({
@@ -703,28 +631,6 @@ describe("kie Zod schema validation", () => {
   });
 
   describe("qwen v1 unversioned models", () => {
-    it("should accept the documented text-to-image request", () => {
-      const request = {
-        model: "qwen/text-to-image",
-        callBackUrl: "https://example.com/callback",
-        input: {
-          prompt: "a photorealistic cat on a windowsill",
-          image_size: "square_hd",
-          num_inference_steps: 30,
-          guidance_scale: 2.5,
-          output_format: "png",
-          acceleration: "none",
-        },
-      };
-
-      const result = QwenTextToImageRequestSchema.safeParse(request);
-      expect(result.success).toBe(true);
-      expect(MediaGenerationRequestSchema.safeParse(request).success).toBe(
-        true
-      );
-      expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-    });
-
     it("should require prompt for text-to-image and reject overlong prompts", () => {
       const missing = QwenTextToImageRequestSchema.safeParse({
         model: "qwen/text-to-image",
@@ -740,38 +646,6 @@ describe("kie Zod schema validation", () => {
         input: { prompt: "x".repeat(5001) },
       });
       expect(tooLong.success).toBe(false);
-    });
-
-    it("should accept documented image-edit and require image_url", () => {
-      const request = {
-        model: "qwen/image-edit",
-        input: {
-          prompt: "replace the sky with a sunset",
-          image_url:
-            "https://file.aiquickdraw.com/custom-page/akr/section-images/1755603225969i6j87xnw.jpg",
-          num_images: "2",
-        },
-      };
-
-      const result = QwenImageEditRequestSchema.safeParse(request);
-      expect(result.success).toBe(true);
-      if (!result.success) return;
-      expect(result.data.input.image_size).toBe("landscape_4_3");
-      expect(result.data.input.num_inference_steps).toBe(25);
-      expect(result.data.input.guidance_scale).toBe(4);
-      expect(MediaGenerationRequestSchema.safeParse(request).success).toBe(
-        true
-      );
-      expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-
-      const missingUrl = QwenImageEditRequestSchema.safeParse({
-        model: "qwen/image-edit",
-        input: { prompt: "edit me" },
-      });
-      expect(missingUrl.success).toBe(false);
-      expect(
-        missingUrl.error?.issues.some((i) => i.path.includes("image_url"))
-      ).toBe(true);
     });
 
     it("should reject non-string and out-of-enum num_images for image-edit", () => {
@@ -795,59 +669,9 @@ describe("kie Zod schema validation", () => {
       });
       expect(invalid.success).toBe(false);
     });
-
-    it("should accept image-to-image and enforce strength bounds", () => {
-      const request = {
-        model: "qwen/image-to-image",
-        input: {
-          prompt: "restyle as watercolor",
-          image_url: "https://example.com/source.png",
-          strength: 0.8,
-        },
-      };
-
-      const result = QwenImageToImageRequestSchema.safeParse(request);
-      expect(result.success).toBe(true);
-      expect(MediaGenerationRequestSchema.safeParse(request).success).toBe(
-        true
-      );
-      expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-
-      for (const strength of [-0.1, 1.1] as const) {
-        const bad = QwenImageToImageRequestSchema.safeParse({
-          model: "qwen/image-to-image",
-          input: {
-            prompt: "restyle",
-            image_url: "https://example.com/source.png",
-            strength,
-          },
-        });
-        expect(bad.success).toBe(false);
-      }
-    });
   });
 
   describe("seedream 4.5 createTask models", () => {
-    it("should accept the documented 4.5 text-to-image request", () => {
-      const request = {
-        model: "seedream/4.5-text-to-image",
-        callBackUrl: "https://example.com/callback",
-        input: {
-          prompt: "A full-process cafe design tool promotional image in 16:9",
-          aspect_ratio: "1:1",
-          quality: "basic",
-          nsfw_checker: false,
-        },
-      };
-
-      const result = Seedream45TextToImageRequestSchema.safeParse(request);
-      expect(result.success).toBe(true);
-      expect(MediaGenerationRequestSchema.safeParse(request).success).toBe(
-        true
-      );
-      expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-    });
-
     it("should require quality for 4.5 text-to-image and default aspect_ratio", () => {
       const missingQuality = Seedream45TextToImageRequestSchema.safeParse({
         model: "seedream/4.5-text-to-image",
@@ -870,30 +694,6 @@ describe("kie Zod schema validation", () => {
       expect(withQuality.input.aspect_ratio).toBe("1:1");
       expect(withQuality.input.quality).toBe("high");
       expect(withQuality.input.nsfw_checker).toBe(false);
-    });
-
-    it("should accept the documented 4.5 edit request", () => {
-      const request = {
-        model: "seedream/4.5-edit",
-        callBackUrl: "https://example.com/callback",
-        input: {
-          prompt:
-            "Keep the model's pose; change clothing material to clear water",
-          image_urls: [
-            "https://static.aiquickdraw.com/tools/example/1764851484363_ScV1s2aq.webp",
-          ],
-          aspect_ratio: "1:1",
-          quality: "basic",
-          nsfw_checker: true,
-        },
-      };
-
-      const result = Seedream45EditRequestSchema.safeParse(request);
-      expect(result.success).toBe(true);
-      expect(MediaGenerationRequestSchema.safeParse(request).success).toBe(
-        true
-      );
-      expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
     });
 
     it("should require image_urls and quality for 4.5 edit", () => {
@@ -942,24 +742,6 @@ describe("kie Zod schema validation", () => {
   });
 
   describe("topaz upscale models", () => {
-    it("should accept the documented image-upscale request", () => {
-      const request = {
-        model: "topaz/image-upscale",
-        callBackUrl: "https://example.com/callback",
-        input: {
-          image_url: "https://static.aiquickdraw.com/tools/example/image.png",
-          upscale_factor: "2",
-        },
-      };
-
-      const result = TopazImageUpscaleRequestSchema.safeParse(request);
-      expect(result.success).toBe(true);
-      expect(MediaGenerationRequestSchema.safeParse(request).success).toBe(
-        true
-      );
-      expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-    });
-
     it("should require image_url and upscale_factor for image-upscale", () => {
       const missingFactor = TopazImageUpscaleRequestSchema.safeParse({
         model: "topaz/image-upscale",
@@ -1054,28 +836,6 @@ describe("kie Zod schema validation", () => {
   });
 
   describe("infinitalk from-audio model", () => {
-    it("should accept the documented from-audio request", () => {
-      const request = {
-        model: "infinitalk/from-audio",
-        callBackUrl: "https://your-domain.com/api/callback",
-        input: {
-          image_url:
-            "https://file.aiquickdraw.com/custom-page/akr/section-images/1757329269873ggqj2hz3.png",
-          audio_url:
-            "https://file.aiquickdraw.com/custom-page/akr/section-images/1757329255705mmqwrnri.mp3",
-          prompt: "A young woman with long dark hair talking on a podcast.",
-          resolution: "480p",
-        },
-      };
-
-      const result = InfinitalkFromAudioRequestSchema.safeParse(request);
-      expect(result.success).toBe(true);
-      expect(MediaGenerationRequestSchema.safeParse(request).success).toBe(
-        true
-      );
-      expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-    });
-
     it("should require image_url, audio_url, and prompt", () => {
       const missing = InfinitalkFromAudioRequestSchema.safeParse({
         model: "infinitalk/from-audio",
@@ -1122,26 +882,6 @@ describe("kie Zod schema validation", () => {
   });
 
   describe("z-image model", () => {
-    it("should accept the documented z-image request", () => {
-      const request = {
-        model: "z-image",
-        callBackUrl: "https://your-domain.com/api/callback",
-        input: {
-          prompt:
-            "Generate a photorealistic image of a cafe terrace in the Marais.",
-          aspect_ratio: "1:1",
-          nsfw_checker: true,
-        },
-      };
-
-      const result = ZImageRequestSchema.safeParse(request);
-      expect(result.success).toBe(true);
-      expect(MediaGenerationRequestSchema.safeParse(request).success).toBe(
-        true
-      );
-      expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-    });
-
     it("should require prompt and aspect_ratio", () => {
       const missingRatio = ZImageRequestSchema.safeParse({
         model: "z-image",

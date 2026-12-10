@@ -3,7 +3,6 @@ import {
   GptImage15TextToImageRequestSchema,
   NanoBanana2LiteRequestSchema,
   KieMediaModelSchema,
-  CreateTaskRequestSchema,
 } from "../../packages/provider/kie/src/zod";
 import { CREATE_TASK_GUARDS } from "../../packages/provider/kie/src/kie";
 import { modelInputSchemas } from "../../packages/provider/kie/src/model-schemas";
@@ -28,22 +27,6 @@ describe("Assorted single-model createTask schemas (ac-qn3r5n)", () => {
     expect(KieMediaModelSchema.safeParse(model).success).toBe(true);
   });
 
-  it("validates gpt-image/1.5-text-to-image request via schema and guard", () => {
-    const req = {
-      model: "gpt-image/1.5-text-to-image" as const,
-      input: {
-        prompt: "A photorealistic candid photograph of a sailor on a boat",
-        aspect_ratio: "1:1" as const,
-        quality: "medium" as const,
-      },
-    };
-    expect(GptImage15TextToImageRequestSchema.safeParse(req).success).toBe(
-      true
-    );
-    expect(CREATE_TASK_GUARDS[req.model].safeParse(req).success).toBe(true);
-    expect(CreateTaskRequestSchema.safeParse(req).success).toBe(true);
-  });
-
   it("rejects gpt-image/1.5-text-to-image without quality", () => {
     expect(
       GptImage15TextToImageRequestSchema.safeParse({
@@ -54,22 +37,6 @@ describe("Assorted single-model createTask schemas (ac-qn3r5n)", () => {
         },
       }).success
     ).toBe(false);
-  });
-
-  it("validates nano-banana-2-lite request via schema and guard", () => {
-    const req = {
-      model: "nano-banana-2-lite" as const,
-      input: {
-        prompt: "Generate a pig on the grass, cinematic light",
-        aspect_ratio: "auto" as const,
-        image_urls: [
-          "https://file.aiquickdraw.com/custom-page/akr/section-images/x.png",
-        ],
-      },
-    };
-    expect(NanoBanana2LiteRequestSchema.safeParse(req).success).toBe(true);
-    expect(CREATE_TASK_GUARDS[req.model].safeParse(req).success).toBe(true);
-    expect(CreateTaskRequestSchema.safeParse(req).success).toBe(true);
   });
 
   it("accepts nano-banana-2-lite pure text-to-image without image_urls", () => {

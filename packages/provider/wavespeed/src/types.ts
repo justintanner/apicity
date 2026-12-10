@@ -47,6 +47,7 @@ import type {
   WaveSpeedGoogleNanoBanana3EditRequestSchema,
   WaveSpeedGoogleNanoBanana3TextToVectorRequestSchema,
   WaveSpeedGoogleNanoBanana3LayerDecompositionRequestSchema,
+  WaveSpeedGoogleNanoBanana3UpscaleRequestSchema,
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0ImageToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0TextToVideoRequestSchema,
@@ -885,11 +886,27 @@ export interface WaveSpeedGoogleNanoBanana3LayerDecompositionMethod {
   ): Promise<WaveSpeedPredictionResponse>;
   schema: typeof WaveSpeedGoogleNanoBanana3LayerDecompositionRequestSchema;
 }
+export type WaveSpeedGoogleNanoBanana3UpscaleRequest = z.input<
+  typeof WaveSpeedGoogleNanoBanana3UpscaleRequestSchema
+>;
+
+/**
+ * A model submit answers at once; poll `api.v3.predictions.result`, whose
+ * completed `outputs` hold the URL of the upscaled image.
+ */
+export interface WaveSpeedGoogleNanoBanana3UpscaleMethod {
+  (
+    request: WaveSpeedGoogleNanoBanana3UpscaleRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedGoogleNanoBanana3UpscaleRequestSchema;
+}
 export interface WaveSpeedGoogleNanoBanana3Namespace {
   textToImage: WaveSpeedGoogleNanoBanana3TextToImageMethod;
   edit: WaveSpeedGoogleNanoBanana3EditMethod;
   textToVector: WaveSpeedGoogleNanoBanana3TextToVectorMethod;
   layerDecomposition: WaveSpeedGoogleNanoBanana3LayerDecompositionMethod;
+  upscale: WaveSpeedGoogleNanoBanana3UpscaleMethod;
 }
 export interface WaveSpeedGoogleNamespace {
   geminiOmni1p1Flash: WaveSpeedGoogleGeminiOmni1p1FlashNamespace;

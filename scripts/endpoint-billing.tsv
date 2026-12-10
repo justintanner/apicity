@@ -1913,6 +1913,7 @@ wavespeed	api.v3.google.nanoBanana3.edit	POST	metered	images		https://wavespeed.
 wavespeed	api.v3.google.nanoBanana3.layerDecomposition	POST	metered	images		https://wavespeed.ai/models/google/nano-banana-3/layer-decomposition	2026-12-10
 wavespeed	api.v3.google.nanoBanana3.textToImage	POST	metered	images		https://wavespeed.ai/models/google/nano-banana-3/text-to-image	2026-12-09
 wavespeed	api.v3.google.nanoBanana3.textToVector	POST	metered	images		https://wavespeed.ai/models/google/nano-banana-3/text-to-vector	2026-12-10
+wavespeed	api.v3.google.nanoBanana3.upscale	POST	metered	images		https://wavespeed.ai/models/google/nano-banana-3/upscale	2026-12-10
 wavespeed	api.v3.heygen.video1p0.imageToVideo	POST	metered	seconds		https://wavespeed.ai/models/heygen/video-1.0/image-to-video	2026-11-18
 wavespeed	api.v3.heygen.video1p0.referenceToVideo	POST	metered	seconds		https://wavespeed.ai/models/heygen/video-1.0/reference-to-video	2026-11-04
 wavespeed	api.v3.heygen.video1p0.textToVideo	POST	metered	seconds		https://wavespeed.ai/models/heygen/video-1.0/text-to-video	2026-11-04

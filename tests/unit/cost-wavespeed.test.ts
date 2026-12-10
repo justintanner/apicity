@@ -4375,3 +4375,65 @@ describe("wavespeed google/nano-banana-3/layer-decomposition", () => {
     expect(result.usd).toBe(0);
   });
 });
+
+describe("wavespeed google/nano-banana-3/upscale", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/google-nano-banana-3-upscale-2026-12-10.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    discount_rate: number;
+    page: { base_price: number; price_inputs: string[] };
+    quotes: {
+      resolution?: string;
+      output_format?: string;
+      price: number;
+      discounted_price: number;
+    }[];
+  };
+  const image = "https://example.com/cat.jpg";
+
+  it("prices the page's one price input from the published 2k base", () => {
+    expect(evidence.page.price_inputs).toEqual(["resolution"]);
+    expect(evidence.page.base_price / 1e6).toBe(0.06);
+    expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
+      url: "https://wavespeed.ai/models/google/nano-banana-3/upscale",
+      asOf: "2026-12-10",
+    });
+  });
+
+  // Free quotes (POST /api/v3/model/price) on 2026-12-10, list price.
+  it.each(evidence.quotes)(
+    "matches the $price list quote at resolution=$resolution output_format=$output_format",
+    ({ price, discounted_price, ...settings }) => {
+      const result = estimate(evidence.model, { image, ...settings });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+      expect((result.usd * evidence.discount_rate) / 100).toBeCloseTo(
+        discounted_price,
+        9
+      );
+    }
+  );
+
+  it("prices the recorded payload at the 0.06 USD list quote", () => {
+    const result = estimate(evidence.model, {
+      image:
+        "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+    });
+    expect(result.warnings).toEqual([]);
+    expect(result.usd).toBeCloseTo(0.06, 9);
+    expect((result.usd * evidence.discount_rate) / 100).toBeCloseTo(0.054, 9);
+  });
+
+  it.each([{ resolution: "1k" }, { resolution: "16k" }, { resolution: 4 }])(
+    "fails closed on an unsupported request %o",
+    (change) => {
+      const result = estimate(evidence.model, { image, ...change });
+      expect(result.warnings).toHaveLength(1);
+      expect(result.usd).toBe(0);
+    }
+  );
+});

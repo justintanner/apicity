@@ -1,0 +1,120 @@
+{
+  "asOf": "2026-12-10",
+  "model": "google/nano-banana-3/upscale",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/google/nano-banana-3/upscale",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "image": {
+        "description": "The image to upscale. Transparency is kept.",
+        "type": "string",
+        "x-accept": "image/*",
+        "x-ui-component": "uploader"
+      },
+      "output_format": {
+        "default": "png",
+        "description": "The format of the output image. Use png to keep transparency.",
+        "enum": ["png", "jpeg"],
+        "type": "string"
+      },
+      "resolution": {
+        "default": "2k",
+        "description": "The target resolution.",
+        "enum": ["2k", "4k", "8k"],
+        "type": "string"
+      }
+    },
+    "required": ["image"],
+    "type": "object",
+    "x-order-properties": ["image", "resolution", "output_format"]
+  },
+  "pageUrl": "https://wavespeed.ai/models/google/nano-banana-3/upscale",
+  "page": {
+    "model_uuid": "google/nano-banana-3/upscale",
+    "base_price": 60000,
+    "min_price": 60000,
+    "discount_rate": 90,
+    "formula_shape": "6ba184f74bc3e162",
+    "variable_price": true,
+    "price_unit": "run",
+    "price_inputs": ["resolution"]
+  },
+  "llmsPricing": "## Pricing\n\n| Resolution | Cost |\n|",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 90,
+  "quotes": [
+    {
+      "price": 0.06,
+      "discounted_price": 0.054
+    },
+    {
+      "resolution": "2k",
+      "price": 0.06,
+      "discounted_price": 0.054
+    },
+    {
+      "resolution": "4k",
+      "price": 0.14,
+      "discounted_price": 0.126
+    },
+    {
+      "resolution": "8k",
+      "price": 0.4,
+      "discounted_price": 0.36
+    },
+    {
+      "resolution": "2k",
+      "output_format": "png",
+      "price": 0.06,
+      "discounted_price": 0.054
+    },
+    {
+      "resolution": "2k",
+      "output_format": "jpeg",
+      "price": 0.06,
+      "discounted_price": 0.054
+    },
+    {
+      "resolution": "8k",
+      "output_format": "png",
+      "price": 0.4,
+      "discounted_price": 0.36
+    },
+    {
+      "resolution": "8k",
+      "output_format": "jpeg",
+      "price": 0.4,
+      "discounted_price": 0.36
+    }
+  ],
+  "refused": [
+    {
+      "resolution": "1k",
+      "status": 400,
+      "message": "field \"resolution\" must be one of [\"2k\", \"4k\", \"8k\"], got string \"1k\"; please use one of the allowed values"
+    },
+    {
+      "resolution": "16k",
+      "status": 400,
+      "message": "field \"resolution\" must be one of [\"2k\", \"4k\", \"8k\"], got string \"16k\"; please use one of the allowed values"
+    },
+    {
+      "resolution": "4K",
+      "status": 400,
+      "message": "field \"resolution\" must be one of [\"2k\", \"4k\", \"8k\"], got string \"4K\"; please use one of the allowed values"
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "no image",
+      "status": 200,
+      "price": 0.06
+    },
+    {
+      "case": "output_format webp",
+      "status": 200,
+      "price": 0.06
+    }
+  ]
+}

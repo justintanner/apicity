@@ -65,6 +65,7 @@ const pricebookAsOf: Record<string, string> = {
   "GPT-Image-2.6-Flare": "2026-11-18",
   "Seedance-2.5": "2026-11-25",
   "Seedance-2.0": "2026-10-29",
+  "MiniMax-H3": "2026-12-10",
   "MiniMax-H3-Turbo": "2026-11-19",
   "Gemini-Omni-1.2-Flash": "2026-11-30",
   "Seedance-2.5-Flash": "2026-11-25",
@@ -473,10 +474,81 @@ describe("MachGen pricing", () => {
       ).usd
     ).toBeCloseTo(1.05);
   });
+  it("prices every MiniMax-H3 T2V, I2V and R2V row of the 2026-12-10 pricebook", () => {
+    const pricebook = JSON.parse(
+      readFileSync(
+        "tests/fixtures/machgen-evidence/machgen-h3-pricebook-2026-12-10.json",
+        "utf8"
+      )
+    ) as {
+      prices: Array<
+        PricebookRow & {
+          height: number;
+          duration_start: number;
+          duration_end: number;
+        }
+      >;
+    };
+    // Three modes, with and without an adapter, three heights, two windows.
+    expect(pricebook.prices).toHaveLength(36);
+    for (const row of pricebook.prices) {
+      expect(row.discount_percent).toBe(0);
+      expect(row.discounted_unit_price_micros).toBeNull();
+      expect(row.generation_credit_percent).toBe(0);
+    }
+    // The micro-USD rate the pricebook bills for second `second`.
+    const rate = (
+      task: "T2V" | "I2V" | "R2V",
+      adapter: boolean,
+      height: number,
+      second: number
+    ) => {
+      const rows = pricebook.prices.filter(
+        (r) =>
+          r.task_type === (task === "R2V" ? null : task) &&
+          (task === "R2V" ? r.has_input_video === false : true) &&
+          r.uses_adapter === (adapter ? true : null) &&
+          r.height === height &&
+          r.duration_start <= second &&
+          second <= r.duration_end
+      );
+      expect(rows, `${task} ${adapter} ${height}p s${second}`).toHaveLength(1);
+      return rows[0]!.unit_price_micros;
+    };
+    const h3 = (
+      task: "T2V" | "I2V" | "R2V",
+      adapter: boolean,
+      height: number,
+      seconds: number
+    ) =>
+      estimate({
+        task_type: task,
+        ...(task === "T2V" ? {} : { src_image_urls: ["https://x.test/a.jpg"] }),
+        ...(adapter ? { adapter: "example-adapter" } : {}),
+        video_config: { height, duration_secs: seconds },
+      });
+    for (const task of ["T2V", "I2V", "R2V"] as const)
+      for (const adapter of [false, true])
+        for (const height of [480, 768, 1440])
+          for (let seconds = 1; seconds <= 30; seconds++) {
+            let micros = 0;
+            for (let second = 1; second <= seconds; second++)
+              micros += rate(task, adapter, height, second);
+            const result = h3(task, adapter, height, seconds);
+            const label = `${task} adapter=${adapter} ${height}p ${seconds}s`;
+            expect(result.usd, label).toBeCloseTo(micros / 1e6, 8);
+            expect(result.warnings, label).toEqual([]);
+          }
+    // 1440p keeps its 1-15 s rate through 30 s; it was unpriced past 15 s.
+    expect(h3("T2V", false, 1440, 30).usd).toBeCloseTo(3);
+    expect(h3("I2V", true, 1440, 30).usd).toBeCloseTo(3.75);
+    expect(h3("R2V", false, 1440, 16).usd).toBeCloseTo(1.92);
+    expect(h3("R2V", true, 1440, 30).usd).toBeCloseTo(4.5);
+  });
   it("fails closed for unpriced and unknowable charges", () => {
     for (const overrides of [
       { video_config: { height: 1080, duration_secs: 1 } },
-      { video_config: { height: 1440, duration_secs: 16 } },
+      { video_config: { height: 1440, duration_secs: 31 } },
       { video_config: { height: 480, duration_secs: 31 } },
       { video_config: { height: 480, duration_secs: 1, sharpen: true } },
       { src_task_ids: ["opaque"] },

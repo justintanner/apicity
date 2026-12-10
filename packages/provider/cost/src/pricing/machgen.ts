@@ -271,6 +271,9 @@ const h3Mode = (p: Record<string, unknown>): string | undefined => {
   if (p.task_type === "I2V" || p.task_type === "T2V") return "t2v-i2v";
   return undefined;
 };
+// Rates for 480, 768 and 1440: seconds 1-15, then the extra rate for seconds
+// 16-30. 480p and 768p drop to about half after 15 s; 1440p keeps its 1-15 s
+// rate (public pricebook rows added by 2026-12-10, re-read that day).
 const h3Rates: Record<string, number> = {};
 const h3ExtraRates: Record<string, number> = {};
 for (const [mode, normal, adapter, extra, adapterExtra] of [
@@ -278,15 +281,15 @@ for (const [mode, normal, adapter, extra, adapterExtra] of [
     "t2v-i2v",
     [0.035, 0.04, 0.1],
     [0.044, 0.05, 0.125],
-    [0.0175, 0.02],
-    [0.022, 0.025],
+    [0.0175, 0.02, 0.1],
+    [0.022, 0.025, 0.125],
   ],
   [
     "r2v-f2f",
     [0.05, 0.06, 0.12],
     [0.063, 0.075, 0.15],
-    [0.025, 0.03],
-    [0.032, 0.038],
+    [0.025, 0.03, 0.12],
+    [0.032, 0.038, 0.15],
   ],
   ["r2v-video", [0.05, 0.06, 0.12], [0.063, 0.075, 0.15], [], []],
 ] as const) {
@@ -466,7 +469,8 @@ export const machgen: Record<string, ModelPricing> = {
       return rate === undefined || s > 30 ? undefined : (s - 15) * rate;
     },
     warn,
-    source,
+    // Every H3 rate above matches the public pricebook re-read 2026-12-10.
+    source: { ...pricebookSource, asOf: "2026-12-10" },
   },
   // Public pricebook micros / 1e6, re-read 2026-11-25. 480/720/1080
   // match the 2026-10-29 rows (themselves above the 2026-10-25 page

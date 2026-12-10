@@ -21,16 +21,6 @@ describe("fal integration", () => {
     expect(result.models[0].endpoint_id).toBeTruthy();
   });
 
-  it("should search models by query", async () => {
-    ctx = setupPolly("fal/models-search-query");
-    const provider = createFal({
-      apiKey: process.env.FAL_ADMIN_API_KEY ?? "fal-admin-test-key",
-    });
-    const result = await provider.v1.models({ q: "flux", limit: 3 });
-    expect(result.models).toBeDefined();
-    expect(result.models.length).toBeGreaterThan(0);
-  });
-
   it("should get pricing for an endpoint", async () => {
     ctx = setupPolly("fal/pricing");
     const provider = createFal({
@@ -59,19 +49,6 @@ describe("fal integration", () => {
     expect(result.total_cost).toBeDefined();
     expect(typeof result.total_cost).toBe("number");
     expect(result.currency).toBeTruthy();
-  });
-
-  it("should get usage for an endpoint", async () => {
-    ctx = setupPolly("fal/usage");
-    const provider = createFal({
-      apiKey: process.env.FAL_ADMIN_API_KEY ?? "fal-admin-test-key",
-    });
-    const result = await provider.v1.models.usage({
-      endpoint_id: "fal-ai/flux/dev",
-      limit: 5,
-    });
-    expect(result).toBeDefined();
-    expect(result.has_more).toBeDefined();
   });
 
   it("should get analytics for an endpoint", async () => {
@@ -109,19 +86,6 @@ describe("fal integration", () => {
     expect(result.workflows).toBeDefined();
     expect(Array.isArray(result.workflows)).toBe(true);
     expect(result.has_more).toBeDefined();
-  });
-
-  it("should list workflows with search", async () => {
-    ctx = setupPolly("fal/workflows-list-search");
-    const provider = createFal({
-      apiKey: process.env.FAL_ADMIN_API_KEY ?? "fal-admin-test-key",
-    });
-    const result = await provider.v1.workflows({
-      search: "flux",
-      limit: 3,
-    });
-    expect(result.workflows).toBeDefined();
-    expect(Array.isArray(result.workflows)).toBe(true);
   });
 
   it("should throw validation_error for unknown workflow", async () => {

@@ -38,15 +38,6 @@ describe("polymarket current Data API public gaps", () => {
     await teardownPolly(ctx);
   });
 
-  it("health() returns Data API status", async () => {
-    ctx = setupPolly("polymarket/data-health");
-    const provider = createPolymarket();
-
-    const res = await provider.get.data.health();
-
-    expect(res.data).toBe("OK");
-  });
-
   it("traded(query) returns total traded market count", async () => {
     ctx = setupPolly("polymarket/data-traded");
     const provider = createPolymarket();

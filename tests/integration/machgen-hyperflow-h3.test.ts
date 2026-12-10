@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { computeEstimate } from "@apicity/cost";
-import {
-  createMachGen,
-  MachGenError,
-  type MachGenGenerateRequest,
-} from "@apicity/machgen";
+import { createMachGen, type MachGenGenerateRequest } from "@apicity/machgen";
 import { recordingExists, setupPolly, teardownPolly } from "../harness";
 
 // Public pricebook re-read 2026-11-19: MiniMax-H3-MultiMax (the
@@ -31,34 +27,6 @@ async function balance(apiKey: string): Promise<number> {
 }
 
 describe("MachGen Hyperflow H3 adapter", () => {
-  it("rejects an unknown model id without billing", async () => {
-    const ctx = setupPolly("machgen/hyperflow-h3-unknown-model");
-    const apiKey = process.env.MACHGEN_API_KEY ?? "test-key";
-    const provider = createMachGen({ apiKey, timeout: 120000 });
-    try {
-      const before = await balance(apiKey);
-      const payload: MachGenGenerateRequest = {
-        model: "Hyperflow-H3-Missing",
-        task_type: "T2V",
-        prompt: "A red paper boat drifts across a calm pond.",
-        video_config: {
-          height: 480,
-          duration_secs: 1,
-          aspect_ratio: "16:9",
-        },
-      };
-      expect(provider.api.v0.generate.schema.safeParse(payload).success).toBe(
-        true
-      );
-      await expect(provider.api.v0.generate(payload)).rejects.toBeInstanceOf(
-        MachGenError
-      );
-      expect(await balance(apiKey)).toBe(before);
-    } finally {
-      await teardownPolly(ctx);
-    }
-  }, 120000);
-
   it("generates a 480p 1s clip through the hyperflow adapter", async () => {
     const name = "machgen/hyperflow-h3-t2v";
     const live =

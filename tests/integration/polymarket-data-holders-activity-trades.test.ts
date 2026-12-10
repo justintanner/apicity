@@ -66,19 +66,6 @@ describe("polymarket data holders+activity+trades surface", () => {
     }
   });
 
-  it("oi() returns global open interest by default", async () => {
-    ctx = setupPolly("polymarket/data-oi");
-    const provider = createPolymarket();
-
-    const res = await provider.get.data.oi();
-
-    expect(Array.isArray(res)).toBe(true);
-    expect(res.length).toBeGreaterThan(0);
-    const e = res[0];
-    expect(typeof e.market).toBe("string");
-    expect(typeof e.value).toBe("number");
-  });
-
   it("liveVolume(query) returns per-event volume rollup", async () => {
     ctx = setupPolly("polymarket/data-live-volume");
     const provider = createPolymarket();

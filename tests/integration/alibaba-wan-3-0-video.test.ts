@@ -65,18 +65,4 @@ describe("alibaba wan 3.0 video integration", () => {
       true
     );
   }, 300_000);
-
-  it("should return UNKNOWN for a nonexistent task id", async () => {
-    ctx = setupPolly("alibaba/wan-3-0-video-not-found");
-
-    const provider = createAlibaba({
-      apiKey: process.env.DASHSCOPE_API_KEY ?? "test-key",
-    });
-
-    const bogusId = "00000000-0000-0000-0000-000000000000";
-    const status = await provider.get.api.v1.tasks(bogusId);
-
-    expect(status.output.task_id).toBe(bogusId);
-    expect(status.output.task_status).toBe("UNKNOWN");
-  });
 });

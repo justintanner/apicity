@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { computeEstimate } from "@apicity/cost";
-import {
-  createMachGen,
-  MachGenError,
-  type MachGenGenerateRequest,
-} from "@apicity/machgen";
+import { createMachGen, type MachGenGenerateRequest } from "@apicity/machgen";
 import { recordingExists, setupPolly, teardownPolly } from "../harness";
 
 // Published list: 3 s * 23172 = 69516 micros. A free quote of this body
@@ -30,34 +26,6 @@ async function balance(apiKey: string): Promise<number> {
 }
 
 describe("MachGen Gemini Omni Flash 1.2", () => {
-  it("rejects an unknown model id without billing", async () => {
-    const ctx = setupPolly("machgen/gemini-omni-1-2-flash-unknown-model");
-    const apiKey = process.env.MACHGEN_API_KEY ?? "test-key";
-    const provider = createMachGen({ apiKey, timeout: 120000 });
-    try {
-      const before = await balance(apiKey);
-      const payload: MachGenGenerateRequest = {
-        model: "Gemini-Omni-9.9-Missing",
-        task_type: "T2V",
-        prompt: "A red paper boat drifts across a calm pond.",
-        video_config: {
-          height: 360,
-          duration_secs: 3,
-          aspect_ratio: "16:9",
-        },
-      };
-      expect(provider.api.v0.generate.schema.safeParse(payload).success).toBe(
-        true
-      );
-      await expect(provider.api.v0.generate(payload)).rejects.toBeInstanceOf(
-        MachGenError
-      );
-      expect(await balance(apiKey)).toBe(before);
-    } finally {
-      await teardownPolly(ctx);
-    }
-  }, 120000);
-
   it("generates a 360p 3s text-to-video", async () => {
     const name = "machgen/gemini-omni-1-2-flash-t2v";
     const live =

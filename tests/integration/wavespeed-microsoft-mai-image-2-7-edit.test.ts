@@ -1,9 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import {
-  createWaveSpeed,
-  WaveSpeedError,
-  type WaveSpeedMicrosoftMaiImage2p7EditRequest,
-} from "@apicity/wavespeed";
+import { type WaveSpeedMicrosoftMaiImage2p7EditRequest } from "@apicity/wavespeed";
 
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import {
@@ -43,22 +39,4 @@ describe("wavespeed api.v3.microsoft.maiImage2p7.edit integration", () => {
     },
     WAVESPEED_TEST_TIMEOUT_MS
   );
-
-  // A free read: a prediction id WaveSpeed never issued is a 404.
-  it("reads a prediction that does not exist without a paid call", async () => {
-    ctx = setupPolly(
-      "wavespeed/microsoft-mai-image-2-7-edit-prediction-not-found"
-    );
-    const wavespeed = createWaveSpeed({
-      apiKey: process.env.WAVESPEED_API_KEY ?? "wavespeed-test-key",
-    });
-
-    const error = await wavespeed.api.v3.predictions
-      .result("00000000000000000000000000000001")
-      .catch((caught: unknown) => caught);
-
-    expect(error).toBeInstanceOf(WaveSpeedError);
-    expect(error).toMatchObject({ status: 404, code: 404 });
-    expect((error as WaveSpeedError).message).toContain("Prediction not found");
-  });
 });

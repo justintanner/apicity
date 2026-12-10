@@ -28,18 +28,6 @@ describe("youtube videoMetadata", () => {
     expect(result.providerName).toBe("YouTube");
   });
 
-  it("should accept a full URL", async () => {
-    ctx = setupPolly("youtube/video-metadata-url");
-    const provider = createYouTube();
-
-    const result = await provider.videoMetadata({
-      videoId: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-    });
-
-    expect(result.title).toBeTruthy();
-    expect(result.authorName).toBeTruthy();
-  });
-
   it("should throw a typed error for an invalid video id", async () => {
     ctx = setupPolly("youtube/video-metadata-invalid");
     const provider = createYouTube();

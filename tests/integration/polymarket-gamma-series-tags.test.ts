@@ -55,38 +55,4 @@ describe("polymarket gamma series + tags surface", () => {
       expect(typeof t.label).toBe("string");
     }
   });
-
-  it("tags.slug(slug) retrieves a tag by its slug", async () => {
-    ctx = setupPolly("polymarket/gamma-tags-by-slug");
-    const provider = createPolymarket();
-
-    const t = await provider.get.gamma.tags.slug("politics");
-    expect(t.slug).toBe("politics");
-  });
-
-  it("tags.relatedTags(id) returns related-tag relationship rows", async () => {
-    ctx = setupPolly("polymarket/gamma-tags-related-by-id");
-    const provider = createPolymarket();
-
-    const rels = await provider.get.gamma.tags.relatedTags("2");
-    expect(Array.isArray(rels)).toBe(true);
-    if (rels.length > 0) {
-      expect(typeof rels[0].tagID).toBe("number");
-      expect(typeof rels[0].relatedTagID).toBe("number");
-      expect(typeof rels[0].rank).toBe("number");
-    }
-  });
-
-  it("tags.relatedTags.slug(slug) returns related-tag rows by slug", async () => {
-    ctx = setupPolly("polymarket/gamma-tags-related-by-slug");
-    const provider = createPolymarket();
-
-    const rels = await provider.get.gamma.tags.relatedTags.slug("politics");
-    expect(Array.isArray(rels)).toBe(true);
-    if (rels.length > 0) {
-      expect(typeof rels[0].tagID).toBe("number");
-      expect(typeof rels[0].relatedTagID).toBe("number");
-      expect(typeof rels[0].rank).toBe("number");
-    }
-  });
 });

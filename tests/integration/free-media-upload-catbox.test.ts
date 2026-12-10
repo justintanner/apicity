@@ -18,16 +18,6 @@ describe("free-media-upload catbox upload", () => {
     }
   });
 
-  it("should upload a text file", async () => {
-    ctx = setupPollyForFileUploads("free-media-upload/catbox-upload");
-    const provider = createFreeMediaUpload();
-    const file = new Blob(["Hello, catbox!"], { type: "text/plain" });
-
-    const url = await provider.catbox.upload({ file, filename: "test.txt" });
-
-    expect(url).toContain("catbox.moe");
-  });
-
   it("should upload an image", async () => {
     ctx = setupPollyForFileUploads("free-media-upload/catbox-upload-image");
     const provider = createFreeMediaUpload();

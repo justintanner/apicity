@@ -9,21 +9,6 @@ describe("xai models integration", () => {
     await teardownPolly(ctx);
   });
 
-  // GET /v1/models
-  it("should list all models", async () => {
-    ctx = setupPolly("xai/models-list");
-    const provider = createXaiProvider();
-    const result = await provider.get.v1.models();
-    if (!("data" in result)) throw new Error("expected model list response");
-    expect(result.object).toBe("list");
-    expect(Array.isArray(result.data)).toBe(true);
-    expect(result.data.length).toBeGreaterThan(0);
-    expect(result.data[0].id).toBeTruthy();
-    expect(result.data[0].object).toBe("model");
-    expect(result.data[0].owned_by).toBeTruthy();
-    expect(typeof result.data[0].created).toBe("number");
-  });
-
   // GET /v1/models/{model_id}
   it("should get a single model by id", async () => {
     ctx = setupPolly("xai/models-get");

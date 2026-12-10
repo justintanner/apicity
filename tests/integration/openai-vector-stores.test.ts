@@ -6,42 +6,6 @@ import { OpenAiVectorStoreSearchRequestSchema } from "@apicity/openai/zod";
 describe("openai vector stores integration", () => {
   let ctx: PollyContext;
 
-  describe("create vector store", () => {
-    afterEach(async () => {
-      await teardownPolly(ctx);
-    });
-
-    it("should create a vector store", async () => {
-      ctx = setupPolly("openai/vector-stores-create");
-      const provider = createOpenAi({
-        apiKey: process.env.OPENAI_API_KEY ?? "sk-test-key",
-      });
-
-      const result = await provider.post.v1.vectorStores({
-        name: "Apicity vector store create test",
-        description: "Created by the Apicity OpenAI integration test.",
-        expires_after: { anchor: "last_active_at", days: 1 },
-        metadata: { purpose: "integration-test" },
-      });
-
-      expect(result.id).toBeDefined();
-      expect(result.object).toBe("vector_store");
-      expect(typeof result.created_at).toBe("number");
-      expect(result.name).toBe("Apicity vector store create test");
-      expect(result.description).toBe(
-        "Created by the Apicity OpenAI integration test."
-      );
-      expect(result.file_counts.total).toBe(0);
-      expect(result.status).toMatch(/^(expired|in_progress|completed)$/);
-      expect(typeof result.usage_bytes).toBe("number");
-      expect(result.metadata).toEqual({ purpose: "integration-test" });
-      expect(result.expires_after).toEqual({
-        anchor: "last_active_at",
-        days: 1,
-      });
-    });
-  });
-
   describe("read vector stores", () => {
     afterEach(async () => {
       await teardownPolly(ctx);

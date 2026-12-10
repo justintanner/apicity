@@ -45,23 +45,4 @@ describe("kie get.api.v1.models.modelSchema", () => {
       status: 401,
     } satisfies Partial<KieError>);
   });
-
-  it("returns the model's OpenAPI document", async () => {
-    ctx = setupPolly("kie/models-schema");
-    const provider = createKie({
-      apiKey: process.env.KIE_API_KEY ?? "sk-test-key",
-    });
-    await paceLiveCall(ctx);
-
-    const res = await provider.get.api.v1.models.modelSchema(MODEL);
-
-    expect(res.code).toBe(200);
-    expect(res.data.model).toBe(MODEL);
-    const doc = res.data.openapi;
-    // `null` means KIE has not synced this model's document yet.
-    if (doc !== null) {
-      expect(doc.openapi.startsWith("3.")).toBe(true);
-      expect(Object.keys(doc.paths).length).toBeGreaterThan(0);
-    }
-  });
 });

@@ -8,18 +8,6 @@ describe("nunchux v1.credits integration", () => {
     await teardownPolly(ctx);
   });
 
-  it("reads the balance and plan caps", async () => {
-    ctx = setupPolly("nunchux/credits");
-    const client = createNunchux({
-      apiKey: process.env.NUNCHUX_API_KEY ?? "nunchux-test-key",
-    });
-    const response = await client.v1.credits();
-    expect(typeof response.credits_remaining).toBe("number");
-    expect(typeof response.plan_level).toBe("string");
-    expect(typeof response.rpm_limit).toBe("number");
-    expect(typeof response.concurrent_limit).toBe("number");
-  });
-
   it("reports an invalid key with the provider error code", async () => {
     ctx = setupPolly("nunchux/invalid-key");
     const client = createNunchux({

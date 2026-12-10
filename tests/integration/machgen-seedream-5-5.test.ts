@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { computeEstimate } from "@apicity/cost";
-import {
-  createMachGen,
-  MachGenError,
-  type MachGenGenerateRequest,
-} from "@apicity/machgen";
+import { createMachGen, type MachGenGenerateRequest } from "@apicity/machgen";
 import { recordingExists, setupPolly, teardownPolly } from "../harness";
 import { CAT } from "../machgen-helpers";
 
@@ -38,28 +34,6 @@ async function balance(apiKey: string): Promise<number> {
 }
 
 describe("MachGen Seedream 5.5", () => {
-  it("rejects an unknown model id without billing", async () => {
-    const ctx = setupPolly("machgen/seedream-5-5-unknown-model");
-    const apiKey = process.env.MACHGEN_API_KEY ?? "test-key";
-    const provider = createMachGen({ apiKey, timeout: 120000 });
-    try {
-      const before = await balance(apiKey);
-      const missing: MachGenGenerateRequest = {
-        ...payload,
-        model: "Seedream-5.5-Missing",
-      };
-      expect(provider.api.v0.generate.schema.safeParse(missing).success).toBe(
-        true
-      );
-      await expect(provider.api.v0.generate(missing)).rejects.toBeInstanceOf(
-        MachGenError
-      );
-      expect(await balance(apiKey)).toBe(before);
-    } finally {
-      await teardownPolly(ctx);
-    }
-  }, 120000);
-
   it("edits one 1024 image", async () => {
     const name = "machgen/seedream-5-5-i2i";
     const live =

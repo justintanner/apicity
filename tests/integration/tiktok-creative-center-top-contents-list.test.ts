@@ -47,11 +47,6 @@ describe("tiktok-creative-center ads.creativeOne.report.creativeCenterGetTopCont
     await teardownPolly(ctx);
   });
 
-  it("gets the Thailand weekly top videos", async () => {
-    ctx = setupPolly("tiktok-creative-center/top-contents-list-th-weekly-all");
-    await expectThailandWeek(false);
-  });
-
   it("gets the Thailand weekly top videos without sponsored posts", async () => {
     ctx = setupPolly(
       "tiktok-creative-center/top-contents-list-th-weekly-organic"

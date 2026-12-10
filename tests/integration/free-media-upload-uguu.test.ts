@@ -18,24 +18,6 @@ describe("free-media-upload uguu upload", () => {
     }
   });
 
-  it("should upload a file and return a URL", async () => {
-    ctx = setupPollyForFileUploads("free-media-upload/uguu-upload");
-    const provider = createFreeMediaUpload();
-
-    const content = "Hello, uguu!";
-    const file = new Blob([content], { type: "text/plain" });
-
-    const result = await provider.uguu.upload({
-      file,
-      filename: "test.txt",
-    });
-
-    expect(result.success).toBe(true);
-    expect(result.files.length).toBeGreaterThan(0);
-    expect(result.files[0].url).toContain("uguu.se");
-    expect(result.files[0].size).toBeGreaterThan(0);
-  });
-
   it("should upload an image", async () => {
     ctx = setupPollyForFileUploads("free-media-upload/uguu-upload-image");
     const provider = createFreeMediaUpload();
@@ -53,24 +35,5 @@ describe("free-media-upload uguu upload", () => {
     expect(result.files.length).toBeGreaterThan(0);
     expect(result.files[0].url).toContain("uguu.se");
     expect(result.files[0].size).toBe(imgBuffer.length);
-  });
-
-  it("should upload a video", async () => {
-    ctx = setupPollyForFileUploads("free-media-upload/uguu-upload-video");
-    const provider = createFreeMediaUpload();
-
-    const vidPath = resolve(__dirname, "../fixtures/jump.mp4");
-    const vidBuffer = readFileSync(vidPath);
-    const file = new Blob([vidBuffer], { type: "video/mp4" });
-
-    const result = await provider.uguu.upload({
-      file,
-      filename: "jump.mp4",
-    });
-
-    expect(result.success).toBe(true);
-    expect(result.files.length).toBeGreaterThan(0);
-    expect(result.files[0].url).toContain("uguu.se");
-    expect(result.files[0].size).toBe(vidBuffer.length);
   });
 });

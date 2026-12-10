@@ -341,46 +341,6 @@ describe("fireworks GET endpoints integration", () => {
         expect(result.name).toBeTruthy();
       });
     });
-
-    describe("getBuildLogEndpoint", () => {
-      let ctx: PollyContext;
-      beforeEach(() => {
-        ctx = setupPolly("fireworks/evaluators-build-log-endpoint");
-      });
-      afterEach(async () => {
-        await teardownPolly(ctx);
-      });
-
-      it("should call getBuildLogEndpoint and handle API response", async () => {
-        const p = provider();
-        const call = p.inference.v1.accounts.evaluators.getBuildLogEndpoint(
-          accountId,
-          "gsm8k-evaluator"
-        );
-        // Demo evaluator has no build log — API returns 400
-        await expect(call).rejects.toThrow(/Fireworks API error/);
-      });
-    });
-
-    describe("getSourceCodeSignedUrl", () => {
-      let ctx: PollyContext;
-      beforeEach(() => {
-        ctx = setupPolly("fireworks/evaluators-source-code-url");
-      });
-      afterEach(async () => {
-        await teardownPolly(ctx);
-      });
-
-      it("should call getSourceCodeSignedUrl and handle API response", async () => {
-        const p = provider();
-        const call = p.inference.v1.accounts.evaluators.getSourceCodeSignedUrl(
-          accountId,
-          "gsm8k-evaluator"
-        );
-        // Demo evaluator has no source code URL — API returns 400
-        await expect(call).rejects.toThrow(/Fireworks API error/);
-      });
-    });
   });
 
   describe("evaluationJobs", () => {

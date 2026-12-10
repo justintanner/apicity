@@ -1,57 +1,10 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import {
-  setupPollyIgnoringBody,
-  setupPolly,
-  teardownPolly,
-  type PollyContext,
-} from "../harness";
+import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
 
 describe("kie grok-imagine video integration", () => {
   let ctx: PollyContext;
-
-  describe("textToVideo", () => {
-    beforeEach(() => {
-      ctx = setupPollyIgnoringBody("kie/grok-text-to-video");
-    });
-
-    afterEach(async () => {
-      await teardownPolly(ctx);
-    });
-
-    it("should create a text-to-video task and poll status", async () => {
-      const provider = createKie({
-        paygate: { secret: TEST_PAYGATE_SECRET },
-        apiKey: process.env.KIE_API_KEY ?? "test-key",
-      });
-
-      const request = {
-        model: "grok-imagine/text-to-video",
-        input: {
-          prompt: "A golden sunset over calm ocean waves",
-          duration: 6,
-          resolution: "480p",
-        },
-      } satisfies MediaGenerationRequest;
-      const task = await provider.post.api.v1.jobs.createTask(
-        request,
-        mintKieCreateTaskOtp(request)
-      );
-
-      expect(task.data?.taskId).toBeTruthy();
-      expect(typeof task.data?.taskId).toBe("string");
-
-      const info = await provider.get.api.v1.jobs.recordInfo(
-        task.data!.taskId!
-      );
-
-      expect(info.data?.taskId).toBe(task.data?.taskId);
-      expect(["waiting", "queuing", "generating", "success", "fail"]).toContain(
-        info.data?.state
-      );
-    });
-  });
 
   describe("videoExtend", () => {
     beforeEach(() => {

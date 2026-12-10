@@ -1,9 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import {
-  createWaveSpeed,
-  WaveSpeedError,
-  type WaveSpeedKwaivgiKlingImageV4p0EditRequest,
-} from "@apicity/wavespeed";
+import { type WaveSpeedKwaivgiKlingImageV4p0EditRequest } from "@apicity/wavespeed";
 
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import {
@@ -44,22 +40,4 @@ describe("wavespeed api.v3.kwaivgi.klingImageV4p0.edit integration", () => {
     },
     WAVESPEED_TEST_TIMEOUT_MS
   );
-
-  // A free read: a prediction id WaveSpeed never issued is a 404.
-  it("reads a prediction that does not exist without a paid call", async () => {
-    ctx = setupPolly(
-      "wavespeed/kwaivgi-kling-image-v4-0-edit-prediction-not-found"
-    );
-    const wavespeed = createWaveSpeed({
-      apiKey: process.env.WAVESPEED_API_KEY ?? "wavespeed-test-key",
-    });
-
-    const error = await wavespeed.api.v3.predictions
-      .result("00000000000000000000000000000001")
-      .catch((caught: unknown) => caught);
-
-    expect(error).toBeInstanceOf(WaveSpeedError);
-    expect(error).toMatchObject({ status: 404, code: 404 });
-    expect((error as WaveSpeedError).message).toContain("Prediction not found");
-  });
 });

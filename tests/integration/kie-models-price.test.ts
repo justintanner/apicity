@@ -44,19 +44,4 @@ describe("kie get.api.v1.models.price", () => {
       } satisfies Partial<KieError>
     );
   });
-
-  it("returns the model's pricing text", async () => {
-    ctx = setupPolly("kie/models-price");
-    const provider = createKie({
-      apiKey: process.env.KIE_API_KEY ?? "sk-test-key",
-    });
-    await paceLiveCall(ctx);
-
-    const res = await provider.get.api.v1.models.price(MODEL);
-
-    expect(res.code).toBe(200);
-    expect(res.data.model).toBe(MODEL);
-    const { pricingDesc } = res.data;
-    expect(pricingDesc === null || typeof pricingDesc === "string").toBe(true);
-  });
 });

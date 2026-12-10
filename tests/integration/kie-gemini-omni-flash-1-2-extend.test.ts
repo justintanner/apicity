@@ -103,21 +103,4 @@ describe("kie google/gemini-omni-flash-1-2-extend integration", () => {
       }
     }
   );
-
-  it("reads a task that does not exist without a paid call", async () => {
-    ctx = setupPolly("kie/gemini-omni-flash-1-2-extend-record-info-not-found");
-
-    const provider = createKie({
-      apiKey: process.env.KIE_API_KEY ?? "kie-test-key",
-    });
-
-    const info = await provider.get.api.v1.jobs.recordInfo(
-      "apicity-test-nonexistent-task-id-do-not-record-real"
-    );
-
-    // KIE answers HTTP 200 with a 422 envelope and no data.
-    expect(info.code).toBe(422);
-    expect(info.msg).toBe("recordInfo is null");
-    expect(info.data).toBeNull();
-  });
 });

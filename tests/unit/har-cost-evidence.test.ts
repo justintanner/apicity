@@ -274,6 +274,24 @@ describe("an oversized SSE response", () => {
     expect(text).toContain(usageFrame.trim());
   });
 
+  it("does not let a string left open in raw text hide the tail's first field", async () => {
+    const words = "data: words\n\n";
+    const open = 'data: {"name":"Jo\n';
+    const secret = 'data: {"api_key":"LIVE-raw-secret"}\n\n';
+    const head = words.repeat(20) + open;
+    const text = `${head}data: hn","z":1}\n\n${words.repeat(200)}${secret}`;
+    const entry = await exchangeToEntry(
+      new Request("https://api.openai.com/v1/responses"),
+      streamOf(text),
+      timing,
+      {
+        maxBodyBytes: Buffer.byteLength(head) + 3,
+        sseTailBytes: Buffer.byteLength(secret) + 1,
+      }
+    );
+    expect(entry.response.content.text).not.toContain("LIVE-raw-secret");
+  });
+
   it("discards an unframed head rather than persisting a cut field", async () => {
     for (const [text, contentType] of [
       ["x".repeat(400_000), "text/plain"],

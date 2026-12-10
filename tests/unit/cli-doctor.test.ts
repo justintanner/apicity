@@ -2,6 +2,9 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+
+import { providerNames } from "../../packages/cli/src/credentials";
+import { isCredentialOptional } from "../../packages/cli/src/providers";
 import {
   collectDoctorRows,
   humanReport,
@@ -136,6 +139,74 @@ function opSeam(
 }
 
 describe("apicity doctor", () => {
+  it("answers the thirteen rows in order, whatever the host", async () => {
+    const bare = await rows();
+    withClaudeHome();
+    mkdirSync(join(home, ".codex"), { recursive: true });
+    installSkill({ home, env: bareEnv(), version: CLI_VERSION });
+    writeInstalledPlugins(CLI_VERSION);
+    const equipped = await rows();
+
+    for (const set of [bare, equipped]) {
+      expect(set.map((each) => each.name)).toEqual([...DOCTOR_ROW_NAMES]);
+      for (const each of set) {
+        expect(ALLOWED_STATUSES).toContain(each.status);
+        expect(each.message.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("reports a bare host: no variables, no skill, nothing installed", async () => {
+    const all = await rows();
+
+    expect(row(all, "CLI Version").message).toBe(CLI_VERSION);
+    expect(row(all, "Node Version").message).toBe(process.version);
+    expect(row(all, "Env File")).toMatchObject({
+      status: "ok",
+      message: "not found, using environment",
+    });
+    expect(row(all, "1Password CLI")).toMatchObject({
+      status: "ok",
+      message: "not configured",
+    });
+    expect(row(all, "Paygate Secret File")).toMatchObject({
+      status: "ok",
+      message:
+        "not set; the pay gate is off and paid endpoints call upstream directly",
+    });
+    expect(row(all, "Paygate Secret File").hint).toBeUndefined();
+    expect(row(all, "Agent Skill")).toMatchObject({
+      status: "warning",
+      message: "Not installed",
+      hint: "apicity skill install",
+    });
+    // No Claude Code and no Codex on this host: the rows stay, and say so.
+    expect(row(all, "Claude Code Plugin").message).toBe(
+      "Claude Code not detected"
+    );
+    expect(row(all, "Claude Code Skill").message).toBe(
+      "Claude Code not detected"
+    );
+    expect(row(all, "Codex Skill").message).toBe("Codex not detected");
+  });
+
+  it("counts providers in the N of M configured shape", async () => {
+    const providers = row(await rows(), "Providers");
+
+    // ac-w7vzap REQ-017 keeps this shape. The SessionStart hook no longer
+    // parses it — it reads `apicity providers --json`, which answers offline —
+    // but a caller reading the row still gets exactly this.
+    const match = /^(\d+) of (\d+) configured(.*)$/.exec(providers.message);
+    expect(match).not.toBeNull();
+    expect(Number(match?.[2])).toBe(providerNames().length);
+    const configured = Number(match?.[1]);
+    expect(configured).toBeGreaterThanOrEqual(0);
+    expect(configured).toBeLessThanOrEqual(providerNames().length);
+    expect(providers.status).toBe(
+      configured === providerNames().length ? "ok" : "warning"
+    );
+  });
+
   it("reports a stale skill against the CLI version", async () => {
     installSkill({ home, env: bareEnv(), version: CLI_VERSION });
     writeFileSync(
@@ -146,6 +217,33 @@ describe("apicity doctor", () => {
     expect(row(await rows(), "Agent Skill")).toMatchObject({
       status: "warning",
       message: `Installed 0.9.0, CLI ${CLI_VERSION}`,
+      hint: "apicity skill install",
+    });
+  });
+
+  it("reports an unmanaged skill as an error, and says how to repair it", async () => {
+    const dir = join(home, ".agents", "skills", "apicity");
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, "SKILL.md"), "hand authored\n");
+
+    const skill = row(await rows(), "Agent Skill");
+    expect(skill.status).toBe("error");
+    expect(skill.message).toContain("was not written by the apicity CLI");
+    expect(skill.hint).toBe("Move it aside, then run: apicity skill install");
+  });
+
+  // A-3 (ac-yrwwpi): a row must not throw on a path it can report as absent.
+  // `~/.agents` here is a regular file, so every stat under it fails with
+  // ENOTDIR — the one failure injection that works when the suite runs as
+  // root, where chmod-based EACCES never fires. Before the shared `lstat`,
+  // the doctor's own copy passed `throwIfNoEntry: false`, which suppresses
+  // ENOENT alone, and this call escaped as `[apicity] fatal:`.
+  it("reports a skill path whose parent is a file as not installed", async () => {
+    writeFileSync(join(home, ".agents"), "not a directory\n");
+
+    expect(row(await rows(), "Agent Skill")).toMatchObject({
+      status: "warning",
+      message: "Not installed",
       hint: "apicity skill install",
     });
   });
@@ -288,6 +386,24 @@ describe("apicity doctor", () => {
     expect(row(bare, "1Password CLI")).toEqual(row(all, "1Password CLI"));
   });
 
+  it("reports a token reference to an unset variable without spawning", async () => {
+    const { run, calls } = opSeam();
+
+    const all = await rows({
+      env: bareEnv({
+        APICITY_OP_VAULT: "Apicity",
+        APICITY_OP_SERVICE_TOKEN: "env:OP_TEST_TOKEN",
+      }),
+      run,
+    });
+
+    expect(calls).toEqual([]);
+    expect(row(all, "1Password CLI")).toMatchObject({
+      status: "error",
+      message: "--op-token env reference OP_TEST_TOKEN is not set.",
+    });
+  });
+
   it("lists the vault once, with the token only in op's environment", async () => {
     const { run, calls } = opSeam({ titles: getProviderEnvVars() });
     writeEnvFile(
@@ -317,6 +433,43 @@ describe("apicity doctor", () => {
         "op 2.39.0; vault Apicity; token from env file (env:OP_TEST_TOKEN)",
     });
     expect(JSON.stringify(all)).not.toContain("ops_test_value");
+  });
+
+  it("warns, naming the variables the vault lacks", async () => {
+    const { run } = opSeam({ titles: ["KIE_API_KEY"] });
+    writeEnvFile(
+      "APICITY_OP_VAULT=Apicity\nAPICITY_OP_SERVICE_TOKEN=env:OP_TEST_TOKEN\n"
+    );
+
+    const doctor = row(
+      await rows({ env: bareEnv({ OP_TEST_TOKEN: "ops_test_value" }), run }),
+      "1Password CLI"
+    );
+
+    expect(doctor.status).toBe("warning");
+    expect(doctor.message).toContain("Apicity");
+    expect(doctor.message).toContain("env file");
+    expect(doctor.message).toContain("op 2.39.0");
+    const lacking = /; no vault item for (.+)$/.exec(doctor.message)?.[1];
+    expect(lacking?.split(", ")).toEqual(
+      getProviderEnvVars()
+        .filter((name) => name !== "KIE_API_KEY")
+        .map((name) =>
+          getProviderEnvVars(
+            providerNames().filter(
+              (provider) => !isCredentialOptional(provider)
+            )
+          ).includes(name)
+            ? name
+            : `${name} (optional)`
+        )
+    );
+    expect(lacking).toContain("OPENAI_API_KEY");
+    expect(lacking).toContain("THESPORTSDB_API_KEY (optional)");
+    expect(doctor.hint).toBe(
+      "add those items, or supply the variables another way; see " +
+        "apicity providers"
+    );
   });
 
   it("never asks the vault for a variable a literal or reference supplies", async () => {
@@ -382,6 +535,25 @@ describe("apicity doctor", () => {
     });
     expect(JSON.stringify(all)).not.toContain(token);
     expect(humanReport(all).join("\n")).not.toContain(token);
+  });
+
+  it("counts the env file toward the Providers row, offline", async () => {
+    writeEnvFile(
+      [
+        "OPENAI_API_KEY=sk-file-sentinel",
+        "FIREWORKS_API_KEY=op://Apicity/FIREWORKS_AI_API_KEY/password",
+        "",
+      ].join("\n")
+    );
+    const { run, calls } = opSeam();
+
+    const providers = row(await rows({ run }), "Providers");
+
+    expect(calls).toEqual([]);
+    expect(providers.message).toMatch(/^\d+ of \d+ configured \(.*\)$/);
+    expect(providers.message).toContain("openai");
+    expect(providers.message).toContain("fireworks");
+    expect(providers.message).not.toContain("sentinel");
   });
 
   it("reports an unusable op as an error", async () => {
@@ -529,6 +701,31 @@ describe("apicity doctor output", () => {
     expect(printed).not.toContain("sk-test-SECRET");
     const envelope = JSON.parse(printed) as { data: DoctorRow[] };
     expect(envelope.data.some((each) => each.status === "error")).toBe(true);
+  });
+
+  it("prints one marked line per row for a human, with its hints", async () => {
+    const report = humanReport([
+      { name: "CLI Version", status: "ok", message: "0.11.2" },
+      {
+        name: "Agent Skill",
+        status: "warning",
+        message: "Not installed",
+        hint: "apicity skill install",
+      },
+      {
+        name: "Claude Code Skill",
+        status: "error",
+        message: "Skill not linked",
+      },
+    ]);
+
+    expect(report).toEqual([
+      "[ok] CLI Version: 0.11.2",
+      "[!!] Agent Skill: Not installed",
+      "     hint: apicity skill install",
+      "[XX] Claude Code Skill: Skill not linked",
+    ]);
+    expect(report).not.toContain("All checks passed.");
   });
 
   it("says so when every row is ok", async () => {

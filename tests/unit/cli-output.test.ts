@@ -1,4 +1,4 @@
-import { mkdtempSync, statSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -334,7 +334,22 @@ describe("persisting what a call returned", () => {
   });
 });
 
+// The README's exit table and `apicity help exit-codes` have to be the same
+// bytes. W6 writes that README section; until it does, this guard reports
+// itself as waiting rather than passing on an absent file.
+const README = "packages/cli/README.md";
+const TABLE_TITLE = "the exit table in packages/cli/README.md is byte-equal";
+const readmeText = existsSync(README) ? readFileSync(README, "utf8") : "";
+const armed = readmeText.includes(exitCodeTable().split("\n")[0]);
+
 describe("apicity help exit-codes", () => {
+  it.skipIf(!armed)(
+    armed ? TABLE_TITLE : `${TABLE_TITLE} [skipped: W6 writes that table]`,
+    () => {
+      expect(readFileSync(README, "utf8")).toContain(exitCodeTable());
+    }
+  );
+
   it("names every code the CLI can raise", () => {
     const table = exitCodeTable();
     for (const code of Object.keys(EXIT_CODES)) {

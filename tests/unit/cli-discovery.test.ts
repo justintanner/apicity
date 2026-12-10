@@ -2,6 +2,7 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readFileSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -24,6 +25,8 @@ import {
   type ProviderLoader,
 } from "../../packages/cli/src/discovery";
 import { instantiateForIntrospection } from "../../packages/cli/src/discovery";
+import { providerEnvVars } from "../../packages/cli/src/credentials";
+import type { JsonSchema } from "../../packages/cli/src/schema";
 import {
   runSubprocess,
   SUBPROCESS_STDIO,
@@ -56,6 +59,30 @@ function capture(): Capture {
   };
 }
 
+/** Every model id a createTask-style union offers, across const and enum branches. */
+function modelIds(variants: JsonSchema[]): string[] {
+  const out: string[] = [];
+  for (const variant of variants) {
+    const model = (variant.properties as Record<string, JsonSchema>)?.model;
+    if (!model) continue;
+    for (const branch of (model.anyOf as JsonSchema[]) ?? [model]) {
+      if (typeof branch?.const === "string") out.push(branch.const);
+      for (const value of (branch?.enum as unknown[]) ?? []) {
+        if (typeof value === "string") out.push(value);
+      }
+    }
+  }
+  return out;
+}
+
+function tsvRowCount(provider: string): number {
+  return readFileSync("scripts/endpoint-docs.tsv", "utf8")
+    .trim()
+    .split("\n")
+    .slice(1)
+    .filter((line) => line.split("\t")[0] === provider).length;
+}
+
 /** A loader that records every call, so a test can assert it was never used. */
 function countingLoader(): { loader: ProviderLoader; calls: string[] } {
   const calls: string[] = [];
@@ -69,6 +96,32 @@ function countingLoader(): { loader: ProviderLoader; calls: string[] } {
 }
 
 describe("apicity commands", () => {
+  it("reports one entry per tsv row for a single provider", async () => {
+    const { writer, out } = capture();
+
+    await expect(
+      runCommands(writer, {
+        provider: "openligadb",
+        json: true,
+        env: EMPTY_ENV,
+      })
+    ).resolves.toBe(0);
+
+    const { data } = JSON.parse(out.join("\n")) as {
+      data: Array<{
+        paid: boolean;
+        gated: boolean;
+        gate: string;
+        billing: string;
+      }>;
+    };
+    expect(data).toHaveLength(tsvRowCount("openligadb"));
+    for (const row of data) {
+      expect(["sdk", "cli", "none"]).toContain(row.gate);
+      expect(row.gated).toBe(row.paid);
+    }
+  });
+
   it("prints a table with both parameter kinds in human mode", async () => {
     const { writer, out } = capture();
 
@@ -84,9 +137,34 @@ describe("apicity commands", () => {
     // A positional reads as `<taskId>`; a request property reads bare.
     expect(table).toContain("<taskId>");
   });
+
+  it("reports an unknown provider as not_found", async () => {
+    const { writer } = capture();
+
+    await expect(
+      runCommands(writer, { provider: "nope", env: EMPTY_ENV })
+    ).rejects.toMatchObject({ code: "not_found" });
+  });
 });
 
 describe("apicity providers", () => {
+  it("lists env var names and status, never a value", async () => {
+    const summaries = await listProviders({
+      env: { OPENAI_API_KEY: "sk-secret-value" },
+    });
+    const openai = summaries.find((s) => s.provider === "openai");
+    const binance = summaries.find((s) => s.provider === "binance");
+
+    expect(openai).toMatchObject({
+      envVars: ["OPENAI_API_KEY"],
+      configured: true,
+    });
+    expect(openai?.endpoints).toBe(tsvRowCount("openai"));
+    // A provider that needs no credential is always usable.
+    expect(binance).toMatchObject({ envVars: [], configured: true });
+    expect(JSON.stringify(summaries)).not.toContain("sk-secret-value");
+  });
+
   it("prints no credential value in human mode either", async () => {
     const { writer, out } = capture();
 
@@ -101,6 +179,26 @@ describe("apicity providers", () => {
 });
 
 describe("apicity describe", () => {
+  it("answers the schema, call shape and paid flag for a paid endpoint", async () => {
+    const description = await describeEndpoint(
+      "kie",
+      "api.v1.jobs.createTask",
+      { method: "POST", env: EMPTY_ENV }
+    );
+
+    expect(description.paid).toBe(true);
+    expect(description.gated).toBe(true);
+    expect(description.gate).toBe("sdk");
+    expect(description.method).toBe("POST");
+    expect(description.callShape).toBeUndefined(); // no URL placeholder
+    // createTask is a discriminated union: one variant per model, each pinning
+    // its `model` to a const or an open enum branch, exactly as
+    // `cli-schema.test.ts` pins for the JSON Schema `apicity describe` prints.
+    const variants = (description.schema as JsonSchema).anyOf as JsonSchema[];
+    expect(variants.length).toBeGreaterThan(0);
+    expect(modelIds(variants)).toContain("grok-imagine/text-to-video");
+  });
+
   it("needs no credential in the environment", async () => {
     const description = await describeEndpoint(
       "openai",
@@ -117,6 +215,26 @@ describe("apicity describe", () => {
         alias: "vector_store_id",
       },
     ]);
+  });
+
+  // A workspace checkout without `pnpm run build`, or an install missing a
+  // provider package, must read as setup rather than as a crashed CLI.
+  it("reports an unloadable provider package as setup_incomplete", async () => {
+    await expect(
+      describeEndpoint("openligadb", "getcurrentgroup", {
+        env: EMPTY_ENV,
+        loadProvider: () => Promise.reject(new Error("ERR_MODULE_NOT_FOUND")),
+      })
+    ).rejects.toThrow("ERR_MODULE_NOT_FOUND");
+
+    await expect(
+      instantiateForIntrospection("openligadb", {
+        envVar: "",
+        optionKey: "apiKey",
+        importPath: "@apicity/does-not-exist",
+        factoryName: "createNothing",
+      })
+    ).rejects.toMatchObject({ code: "setup_incomplete" });
   });
 
   // RR-5 (ac-yrwwpi): a factory that throws while building — validating a
@@ -149,6 +267,53 @@ describe("apicity describe", () => {
       rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  it("is ambiguous without --method on a multi-method dotPath", async () => {
+    await expect(
+      describeEndpoint("openai", "v1.chat.completions", { env: EMPTY_ENV })
+    ).rejects.toMatchObject({ code: "ambiguous" });
+  });
+});
+
+// The import seam. `commands` and `providers` answer from the generated table;
+// only `describe` may pay for a provider import, and only once.
+describe("provider-import seam", () => {
+  it("never loads a provider for commands", async () => {
+    const { writer } = capture();
+    const { loader, calls } = countingLoader();
+
+    await runCommands(writer, {
+      json: true,
+      env: EMPTY_ENV,
+      loadProvider: loader,
+    });
+
+    expect(calls).toEqual([]);
+  });
+
+  it("never loads a provider for providers", async () => {
+    const { writer } = capture();
+    const { loader, calls } = countingLoader();
+
+    await runProviders(writer, {
+      json: true,
+      env: EMPTY_ENV,
+      loadProvider: loader,
+    });
+
+    expect(calls).toEqual([]);
+  });
+
+  it("loads exactly one provider for describe", async () => {
+    const { loader, calls } = countingLoader();
+
+    await describeEndpoint("openligadb", "getcurrentgroup", {
+      env: EMPTY_ENV,
+      loadProvider: loader,
+    });
+
+    expect(calls).toEqual(["openligadb"]);
+  });
 });
 
 // D-5 (ac-w7vzap): "configured" means the CLI knows where each credential
@@ -176,6 +341,15 @@ describe("configured counts the env file and the vault convention", () => {
     );
   }
 
+  it("counts an env-file literal", async () => {
+    const found = await configured(
+      homeWithEnvFile("OPENAI_API_KEY=sk-file-literal\n")
+    );
+
+    expect(found.openai).toBe(true);
+    expect(found.xai).toBe(false);
+  });
+
   it("counts an env-file op:// reference, unresolved", async () => {
     const found = await configured(
       homeWithEnvFile(
@@ -196,6 +370,15 @@ describe("configured counts the env file and the vault convention", () => {
     );
 
     expect(Object.values(found).every(Boolean)).toBe(true);
+  });
+
+  it("does not count a vault without a token", async () => {
+    const found = await configured(
+      homeWithEnvFile("APICITY_OP_VAULT=Apicity\n")
+    );
+
+    expect(found.openai).toBe(false);
+    expect(found.binance).toBe(true);
   });
 
   it("reads the env file and 1Password flags a command line gives", async () => {
@@ -285,6 +468,40 @@ describe("configured counts the env file and the vault convention", () => {
     expect(rows.every((row) => row.configured === expected)).toBe(true);
   });
 
+  // ac-w7vzap A-2: the two alias paths forward the same flags.
+  it("forwards the flags on the apicity <provider> and --help paths", async () => {
+    const env = { HOME: sandboxHome() };
+    const flags = ["--op-vault", "Apicity", "--op-token", "env:T", "--json"];
+
+    const alias = capture();
+    await expect(
+      runMain(["kie", ...flags], alias.writer, { env, stdoutIsTTY: false })
+    ).resolves.toBe(0);
+    const rows = (
+      JSON.parse(alias.out.join("\n")) as {
+        data: Array<{ configured: boolean }>;
+      }
+    ).data;
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows.every((row) => row.configured)).toBe(true);
+
+    const help = capture();
+    await expect(
+      runMain(
+        ["kie", "api.v1.jobs.createTask", "--help", ...flags],
+        help.writer,
+        {
+          env,
+          stdoutIsTTY: false,
+        }
+      )
+    ).resolves.toBe(0);
+    expect(
+      (JSON.parse(help.out.join("\n")) as { data: { configured: boolean } })
+        .data.configured
+    ).toBe(true);
+  });
+
   // ac-w7vzap A3 (REQ-017): discovery stays offline under a vault and a token.
   // A fake `op` first on PATH leaves a marker when anything runs it; the three
   // discovery calls must leave none, and the positive control proves the fake
@@ -337,6 +554,17 @@ describe("configured counts the env file and the vault convention", () => {
       rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  it("names every variable a provider reads, with no value", async () => {
+    const summaries = await listProviders({
+      env: homeWithEnvFile("S3_ACCESS_KEY_ID=AKIA-file-sentinel\n"),
+    });
+    const s3 = summaries.find((summary) => summary.provider === "s3");
+
+    expect(s3?.envVars).toEqual(providerEnvVars("s3"));
+    expect(s3?.configured).toBe(false);
+    expect(JSON.stringify(summaries)).not.toContain("sentinel");
+  });
 });
 
 // Routing: every command this slice adds has to be reachable from argv, and a
@@ -352,11 +580,107 @@ describe("dispatcher routing", () => {
     }
   });
 
+  // ac-98i46v: the environment topic names exactly the providers that
+  // `apicity providers` reports configured when nothing is set anywhere.
+  it("names the always-configured providers in the environment topic", async () => {
+    const summaries = await listProviders({ env: { HOME: sandboxHome() } });
+    const text = helpTopicText("environment");
+    const named = (provider: string): boolean =>
+      new RegExp(`(^|[^a-z0-9-])${provider}([^a-z0-9-]|$)`, "m").test(text);
+
+    expect(summaries.filter((row) => row.configured)).not.toEqual([]);
+    for (const { provider, configured } of summaries) {
+      expect(named(provider), provider).toBe(configured);
+    }
+
+    // Each row's label is true of every provider on it, by the variables
+    // discovery reports, and the closing sentence keeps both its claims.
+    const rowOf = (label: string): string[] => {
+      const match = new RegExp(`^  ${label} +(\\S.*)$`, "m").exec(text);
+      return match ? match[1].split(", ").sort() : [];
+    };
+    const always = summaries.filter((row) => row.configured);
+    const names = (rows: typeof always): string[] =>
+      rows.map((row) => row.provider).sort();
+    expect(rowOf("no credential")).toEqual(
+      names(always.filter((row) => row.envVars.length === 0))
+    );
+    expect(rowOf("optional credential")).toEqual(
+      names(always.filter((row) => row.envVars.length > 0))
+    );
+    expect(text).not.toContain("no credential at all");
+    expect(text).toContain("Any other provider is reported as configured");
+    expect(text).toContain("That check never runs `op`.");
+
+    // Nor any provider's credential variable: `named` sees lower-case
+    // provider words only, so an upper-case KIE_API_KEY would pass it.
+    for (const { provider, envVars } of summaries) {
+      for (const name of envVars) {
+        expect(
+          new RegExp(`(^|[^A-Z0-9_])${name}([^A-Z0-9_]|$)`, "m").test(text),
+          `${provider}: ${name}`
+        ).toBe(false);
+      }
+    }
+  });
+
+  // ac-8cvcs0: SKILL.md says this topic lists the other variables the CLI
+  // reads, so every variable that sentence names has to appear here.
+  it("lists every variable SKILL.md says the environment topic lists", () => {
+    const skill = readFileSync("skills/apicity/SKILL.md", "utf8");
+    const sentence =
+      /Other variables the CLI reads:[\s\S]*?`apicity help environment` lists them\./.exec(
+        skill
+      )?.[0] ?? "";
+    const variables = [...sentence.matchAll(/`\$([A-Z][A-Z0-9_]*)`/g)].map(
+      ([, name]) => name
+    );
+    const text = helpTopicText("environment");
+
+    expect(variables).not.toEqual([]);
+    for (const variable of variables) {
+      expect(
+        new RegExp(`(^|[^A-Z0-9_])${variable}([^A-Z0-9_]|$)`, "m").test(text),
+        variable
+      ).toBe(true);
+    }
+  });
+
+  it("names every exit code in the exit-codes topic", async () => {
+    const { writer, out } = capture();
+
+    await runMain(["help", "exit-codes"], writer);
+    const text = out.join("\n");
+
+    for (const code of ["usage", "not_found", "ambiguous", "paygate"]) {
+      expect(text, code).toContain(code);
+    }
+  });
+
   it("answers an unknown help topic with not_found", async () => {
     const { writer, err } = capture();
 
     await expect(runMain(["help", "nosuch"], writer)).resolves.toBe(2);
     expect(JSON.parse(err[0])).toMatchObject({ ok: false, code: "not_found" });
+  });
+
+  it("routes a bare provider name to its command list", async () => {
+    const direct = capture();
+    const viaFlag = capture();
+
+    await expect(
+      runMain(["openligadb", "--json"], direct.writer)
+    ).resolves.toBe(0);
+    await expect(
+      runMain(
+        ["commands", "--provider", "openligadb", "--json"],
+        viaFlag.writer
+      )
+    ).resolves.toBe(0);
+
+    expect(direct.out).toEqual(viaFlag.out);
+    const { data } = JSON.parse(direct.out.join("\n")) as { data: unknown[] };
+    expect(data).toHaveLength(tsvRowCount("openligadb"));
   });
 
   it("reports a describe call with no arguments as usage", async () => {
@@ -366,6 +690,18 @@ describe("dispatcher routing", () => {
       runMain(["describe"], writer, { stdoutIsTTY: false })
     ).resolves.toBe(1);
     expect(JSON.parse(err[0])).toMatchObject({ ok: false, code: "usage" });
+  });
+
+  it("puts a discovery failure in the error envelope, not a stack", async () => {
+    const { writer, out, err } = capture();
+
+    await expect(
+      runMain(["commands", "--provider", "nosuchprovider"], writer, {
+        stdoutIsTTY: false,
+      })
+    ).resolves.toBe(2);
+    expect(out).toEqual([]);
+    expect(JSON.parse(err[0])).toMatchObject({ ok: false, code: "not_found" });
   });
 });
 
@@ -486,6 +822,20 @@ const ALIAS_MODES: [string, string[]][] = [
 
 describe("the discovery aliases under the one output rule", () => {
   for (const [mode, flags] of ALIAS_MODES) {
+    it(`prints for apicity <provider> what commands --provider prints, under ${mode}`, async () => {
+      const alias = await runCli(["openligadb", ...flags], false);
+      const builtin = await runCli(
+        ["commands", "--provider", "openligadb", ...flags],
+        false
+      );
+
+      expect(builtin.exit).toBe(0);
+      expect(alias.exit).toBe(0);
+      expect(alias.out).toBe(builtin.out);
+    });
+  }
+
+  for (const [mode, flags] of ALIAS_MODES) {
     it(`prints for --help what describe --method POST prints, under ${mode}`, async () => {
       const alias = await runCli(
         ["openai", "v1.chat.completions", "--help", ...flags],
@@ -529,6 +879,17 @@ describe("discovery failures and flags under the one output rule", () => {
     ]);
   });
 
+  it("keeps the error envelope for an ambiguous describe", async () => {
+    const { exit, out, err } = await runCli(
+      ["describe", "openai", "v1.chat.completions", "--json"],
+      false
+    );
+
+    expect(exit).toBe(8);
+    expect(out).toBe("");
+    expect(JSON.parse(err[0])).toMatchObject({ ok: false, code: "ambiguous" });
+  });
+
   it("still refuses a flag the discovery parser does not know", async () => {
     const { exit, out, err } = await runCli(["commands", "--verbose"], false);
 
@@ -537,6 +898,16 @@ describe("discovery failures and flags under the one output rule", () => {
     expect(err).toEqual([
       '{"ok":false,"error":"--verbose needs a value","code":"usage"}',
     ]);
+  });
+
+  it("reads --quiet as a flag wherever it sits after the command", async () => {
+    const { exit, out } = await runCli(
+      ["describe", "kie", "--quiet", "api.v1.jobs.createTask", "--json"],
+      false
+    );
+
+    expect(exit).toBe(0);
+    expect(JSON.parse(out)).toMatchObject({ method: "POST", paid: true });
   });
 
   it("shows the success envelope in the output help topic", () => {

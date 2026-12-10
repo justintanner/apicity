@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
 import type { CostHints } from "../../packages/provider/cost/src/types";
+import { canonicalHash } from "../../packages/provider/cost/src/paygate";
 
 describe("computeEstimate", () => {
   describe("token-billed providers", () => {
@@ -573,6 +574,183 @@ describe("computeEstimate", () => {
       expect(unknownPlan.warnings).toEqual([
         "googleflow: unknown plan tier 'platinum', using Plus basis",
       ]);
+    });
+  });
+
+  // A hint is a cost-only input: it must never reach the bytes the caller
+  // POSTs upstream, and therefore never the bytes canonicalHash / mintOtp
+  // sign. If estimating with a hint could change either, an OTP minted for a
+  // payload before the estimate would stop verifying after it.
+  describe("cost hints stay off the wire", () => {
+    const buildPayload = () => ({
+      model: "omnihuman-1-5",
+      input: {
+        image_url: "https://example.com/a.png",
+        audio_url: "https://example.com/a.mp3",
+      },
+    });
+
+    it("leaves canonicalHash(payload) byte-identical with and without a hint", () => {
+      const payload = buildPayload();
+      const before = canonicalHash(payload);
+
+      computeEstimate({ provider: "kie" as const, payload });
+      const withoutHint = canonicalHash(payload);
+
+      const hinted = computeEstimate({
+        provider: "kie" as const,
+        payload,
+        costHints: { durationSeconds: 8 },
+      });
+      const withHint = canonicalHash(payload);
+
+      // The hint did bound the estimate — otherwise this test would pass
+      // trivially on a code path that never reads costHints at all.
+      expect(hinted.usd).toBeCloseTo(1.08, 10); // 8 * 0.135
+
+      expect(before).toMatch(/^sha256:[0-9a-f]{64}$/);
+      expect(withoutHint).toBe(before);
+      expect(withHint).toBe(before);
+    });
+
+    it("does not mutate the caller's payload or add own keys", () => {
+      const payload = buildPayload();
+      const snapshot = structuredClone(payload);
+      const keysBefore = Object.keys(payload);
+
+      computeEstimate({
+        provider: "kie" as const,
+        payload,
+        costHints: { durationSeconds: 8 },
+      });
+
+      expect(payload).toEqual(snapshot);
+      expect(Object.keys(payload)).toEqual(keysBefore);
+      expect("costHints" in payload).toBe(false);
+      expect("durationSeconds" in payload).toBe(false);
+    });
+    it("keeps inputDurationSeconds off the wire for a wan 3.0 reference-video payload", () => {
+      const payload = {
+        model: "wan/3-0-video",
+        input: {
+          prompt: "x",
+          resolution: "720P",
+          duration: 5,
+          reference_video_urls: ["https://example.com/clip.mp4"],
+        },
+      };
+      const snapshot = structuredClone(payload);
+      const before = canonicalHash(payload);
+
+      const unhinted = computeEstimate({ provider: "kie" as const, payload });
+      const hinted = computeEstimate({
+        provider: "kie" as const,
+        payload,
+        costHints: { inputDurationSeconds: 10 },
+      });
+      const after = canonicalHash(payload);
+
+      // The hint did change the figure — otherwise this test would pass on a
+      // path that never reads costHints.inputDurationSeconds at all.
+      expect(unhinted.usd).toBe(0);
+      expect(hinted.usd).toBeCloseTo(1.2, 10); // (5 + 10) * 0.08
+
+      expect(after).toBe(before);
+      expect(payload).toEqual(snapshot);
+      expect("costHints" in payload).toBe(false);
+      expect("inputDurationSeconds" in payload.input).toBe(false);
+    });
+
+    // The same guarantee for each family that adopted the input-duration rule
+    // after Wan 3.0 (ac-u8y5xg). Each case proves the hint changed the figure
+    // first, so a path that never read costHints could not pass it.
+    const expectInputHintOffTheWire = (
+      payload: { model: string; input: Record<string, unknown> },
+      costHints: { durationSeconds?: number; inputDurationSeconds: number },
+      hintedUsd: number
+    ) => {
+      const snapshot = structuredClone(payload);
+      const before = canonicalHash(payload);
+
+      const unhinted = computeEstimate({ provider: "kie" as const, payload });
+      const hinted = computeEstimate({
+        provider: "kie" as const,
+        payload,
+        costHints,
+      });
+      const after = canonicalHash(payload);
+
+      expect(unhinted.usd).not.toBeCloseTo(hintedUsd, 10);
+      expect(hinted.usd).toBeCloseTo(hintedUsd, 10);
+
+      expect(after).toBe(before);
+      expect(payload).toEqual(snapshot);
+      expect("costHints" in payload).toBe(false);
+      expect("inputDurationSeconds" in payload.input).toBe(false);
+      expect("durationSeconds" in payload.input).toBe(false);
+    };
+
+    it("keeps inputDurationSeconds off the wire for a seedance-2 reference-video payload", () => {
+      expectInputHintOffTheWire(
+        {
+          model: "bytedance/seedance-2",
+          input: {
+            prompt: "x",
+            resolution: "720p",
+            duration: 5,
+            reference_video_urls: ["https://example.com/clip.mp4"],
+          },
+        },
+        { inputDurationSeconds: 10 },
+        1.875 // (5 + 10) * 0.125
+      );
+    });
+
+    it("keeps inputDurationSeconds off the wire for a seedance-2-5 reference-video payload", () => {
+      expectInputHintOffTheWire(
+        {
+          model: "bytedance/seedance-2-5",
+          input: {
+            prompt: "x",
+            resolution: "720p",
+            duration: 6,
+            reference_video_urls: ["https://example.com/clip.mp4"],
+          },
+        },
+        { inputDurationSeconds: 6 },
+        2.28 // (6 + 6) * 0.19
+      );
+    });
+
+    it("keeps inputDurationSeconds off the wire for a minimax-h3 reference-video payload", () => {
+      expectInputHintOffTheWire(
+        {
+          model: "minimax-h3/reference-to-video",
+          input: {
+            prompt: "x",
+            resolution: "2K",
+            duration: 6,
+            reference_video_urls: ["https://example.com/clip.mp4"],
+          },
+        },
+        { inputDurationSeconds: 4 },
+        0.65 // (6 + 4) * 0.065
+      );
+    });
+
+    it("keeps both hints off the wire for a happyhorse/video-edit payload", () => {
+      expectInputHintOffTheWire(
+        {
+          model: "happyhorse/video-edit",
+          input: {
+            prompt: "x",
+            resolution: "720p",
+            video_url: "https://example.com/in.mp4",
+          },
+        },
+        { durationSeconds: 6, inputDurationSeconds: 10 },
+        2.24 // (6 + 10) * 0.14
+      );
     });
   });
 });

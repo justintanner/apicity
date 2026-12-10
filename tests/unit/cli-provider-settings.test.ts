@@ -180,3 +180,18 @@ it("does not add settings to required credentials or vault-convention lookup", a
   expect(ctx.env.S3_REGION).toBeUndefined();
   expect(ctx.env.S3_ENDPOINT).toBeUndefined();
 });
+
+it.each([
+  ["fireworks", "FIREWORKS_ACCOUNT_ID"],
+  ["xai", "XAI_MANAGEMENT_API_KEY"],
+])("does not introduce a new %s input", async (provider, name) => {
+  const ctx = context(`${name}=op://V/item/field\n`);
+  await resolveCredentials({
+    provider,
+    ...ctx,
+    injectSecrets: async () => {
+      throw new Error("unexpected op call");
+    },
+  });
+  expect(ctx.env[name]).toBeUndefined();
+});

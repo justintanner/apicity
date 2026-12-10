@@ -2409,6 +2409,39 @@ export const WaveSpeedGoogleNanoBanana3TextToVectorRequestSchema = z.object({
     .describe("Aspect ratio of the SVG canvas. WaveSpeed default: `1:1`."),
 });
 
+// google/nano-banana-3/layer-decomposition, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/google/nano-banana-3/layer-decomposition,
+// read 2026-12-10). The outputs are a filled-in background plus one
+// transparent PNG per object. Free /api/v3/model/price quotes the same day
+// refused 2, 7 and 3.5 layers and an 8k resolution, the model's two price
+// inputs; the quote does not check image or prompt.
+export const WaveSpeedGoogleNanoBanana3LayerDecompositionRequestSchema =
+  z.object({
+    image: z
+      .string()
+      .min(1)
+      .describe("URL of the image to decompose into layers."),
+    prompt: z
+      .string()
+      .optional()
+      .describe(
+        "Optional guidance for the split, for example which objects or text should get a layer of their own. Leave it out to let the model decide."
+      ),
+    num_layers: z
+      .number()
+      .int()
+      .min(3)
+      .max(6)
+      .optional()
+      .describe(
+        "How many layers to split the image into, the background included, from 3 to 6. Billed per layer. WaveSpeed default: 4."
+      ),
+    resolution: z
+      .enum(["1k", "2k", "4k"])
+      .optional()
+      .describe("Resolution of the layers. WaveSpeed default: `1k`."),
+  });
+
 // Shared by the four GPT Image 2.5 inputs in the 2026-12-03 model catalog.
 const gptImage2p5Background = z
   .enum(["auto", "transparent", "opaque"])

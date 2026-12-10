@@ -6221,6 +6221,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "images",
       source: {
+        url: "https://wavespeed.ai/models/google/nano-banana-3/layer-decomposition",
+        asOf: "2026-12-10",
+      },
+    },
+    ["POST api.v3.google.nanoBanana3.layerDecomposition"]
+  ),
+  ...rows(
+    "wavespeed",
+    {
+      kind: "metered",
+      unit: "images",
+      source: {
         url: "https://wavespeed.ai/models/openai/gpt-image-2.5-sunburst/text-to-image",
         asOf: "2026-11-16",
       },

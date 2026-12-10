@@ -1325,6 +1325,40 @@ export const wavespeed: Record<string, ModelPricing> = {
       asOf: "2026-12-10",
     },
   },
+  // base_price 50000 micros, min_price 150000, discount_rate 90 on 2026-12-10.
+  // The page hides the formula behind formula_shape cf4f13c88d44e6a0 with
+  // price_inputs num_layers and resolution, and its llms.txt prices each
+  // requested layer at 0.05 (1k), 0.07 (2k) or 0.14 (4k) USD list. Free quotes
+  // (POST /api/v3/model/price) read 2026-12-10 matched at 3 to 6 layers at
+  // every resolution (the default 4 layers at 1k: 0.20; 6 at 4k: 0.84). An
+  // omitted num_layers is 4 and an omitted resolution 1k; the image and prompt
+  // add nothing.
+  "google/nano-banana-3/layer-decomposition": {
+    kind: "perUnit",
+    unit: "images",
+    units: (p) => {
+      const count = p.num_layers === undefined ? 4 : asNumber(p.num_layers);
+      return count !== undefined &&
+        Number.isInteger(count) &&
+        count >= 3 &&
+        count <= 6
+        ? count
+        : undefined;
+    },
+    select: [
+      {
+        name: "resolution",
+        required: true,
+        pick: (p) =>
+          p.resolution === undefined ? "1k" : asString(p.resolution),
+      },
+    ],
+    rates: { "1k": 0.05, "2k": 0.07, "4k": 0.14 },
+    source: {
+      url: "https://wavespeed.ai/models/google/nano-banana-3/layer-decomposition",
+      asOf: "2026-12-10",
+    },
+  },
   // base_price 24000 micros, discount_rate 100 on 2026-11-16. The model page
   // carries no formula, only its price inputs (quality, resolution), so the
   // rates are the list prices of free quotes read 2026-11-16 at every quality

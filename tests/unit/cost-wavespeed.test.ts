@@ -4309,3 +4309,69 @@ describe("wavespeed google/nano-banana-3/text-to-vector", () => {
     expect((result.usd * evidence.discount_rate) / 100).toBeCloseTo(0.144, 9);
   });
 });
+
+describe("wavespeed google/nano-banana-3/layer-decomposition", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/google-nano-banana-3-layer-decomposition-2026-12-10.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    discount_rate: number;
+    page: { base_price: number; price_inputs: string[] };
+    quotes: {
+      num_layers?: number;
+      resolution?: string;
+      price: number;
+      discounted_price: number;
+    }[];
+  };
+  const image = "https://example.com/cat.jpg";
+
+  it("prices the page's two price inputs from the published 1k base", () => {
+    expect(evidence.page.price_inputs).toEqual(["num_layers", "resolution"]);
+    expect(evidence.page.base_price / 1e6).toBe(0.05);
+    expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
+      url: "https://wavespeed.ai/models/google/nano-banana-3/layer-decomposition",
+      asOf: "2026-12-10",
+    });
+  });
+
+  // Free quotes (POST /api/v3/model/price) on 2026-12-10, list price.
+  it.each(evidence.quotes)(
+    "matches the $price list quote at num_layers=$num_layers resolution=$resolution",
+    ({ price, discounted_price, ...settings }) => {
+      const result = estimate(evidence.model, { image, ...settings });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+      expect((result.usd * evidence.discount_rate) / 100).toBeCloseTo(
+        discounted_price,
+        9
+      );
+    }
+  );
+
+  it("prices the recorded payload at the 0.20 USD list quote", () => {
+    const result = estimate(evidence.model, {
+      image:
+        "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+    });
+    expect(result.warnings).toEqual([]);
+    expect(result.usd).toBeCloseTo(0.2, 9);
+    expect((result.usd * evidence.discount_rate) / 100).toBeCloseTo(0.18, 9);
+  });
+
+  it.each([
+    { num_layers: 2 },
+    { num_layers: 7 },
+    { num_layers: 3.5 },
+    { num_layers: "four" },
+    { resolution: "8k" },
+    { resolution: 1024 },
+  ])("fails closed on an unsupported request %o", (change) => {
+    const result = estimate(evidence.model, { image, ...change });
+    expect(result.warnings).toHaveLength(1);
+    expect(result.usd).toBe(0);
+  });
+});

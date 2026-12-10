@@ -44,6 +44,7 @@ import type {
   WaveSpeedGoogleNanoBanana3TextToImageRequest,
   WaveSpeedGoogleNanoBanana3EditRequest,
   WaveSpeedGoogleNanoBanana3TextToVectorRequest,
+  WaveSpeedGoogleNanoBanana3LayerDecompositionRequest,
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequest,
   WaveSpeedHeygenVideo1p0ImageToVideoRequest,
   WaveSpeedHeygenVideo1p0TextToVideoRequest,
@@ -138,6 +139,7 @@ import {
   WaveSpeedGoogleNanoBanana3TextToImageRequestSchema,
   WaveSpeedGoogleNanoBanana3EditRequestSchema,
   WaveSpeedGoogleNanoBanana3TextToVectorRequestSchema,
+  WaveSpeedGoogleNanoBanana3LayerDecompositionRequestSchema,
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0ImageToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0TextToVideoRequestSchema,
@@ -1202,6 +1204,25 @@ export function createWaveSpeed(
                 );
               },
               { schema: WaveSpeedGoogleNanoBanana3TextToVectorRequestSchema }
+            ),
+            // POST https://api.wavespeed.ai/api/v3/google/nano-banana-3/layer-decomposition
+            // Docs: https://wavespeed.ai/models/google/nano-banana-3/layer-decomposition
+            layerDecomposition: Object.assign(
+              async (
+                body: WaveSpeedGoogleNanoBanana3LayerDecompositionRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/google/nano-banana-3/layer-decomposition",
+                  body,
+                  signal
+                );
+              },
+              {
+                schema:
+                  WaveSpeedGoogleNanoBanana3LayerDecompositionRequestSchema,
+              }
             ),
           },
         },

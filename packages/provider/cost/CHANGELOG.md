@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed Google Nano Banana 3 layer decomposition (`google/nano-banana-3/layer-decomposition`, slug `nb3`, display `Nano Banana 3 Layer Decomposition`) per requested layer at $0.05 (1K, default), $0.07 (2K), or $0.14 (4K) list, with `num_layers` 3 to 6 and a default of 4 ($0.20 at the defaults). Free quotes read 2026-12-10 matched every layer count at every resolution; an off-range or non-integer `num_layers` or an unknown resolution fails closed. The recorded default call billed $0.18 ($0.20 list). (ac-2ixqcs)
+
 - Price WaveSpeed Google Nano Banana 3 text-to-vector (`google/nano-banana-3/text-to-vector`, slug `nb3`, display `Nano Banana 3 Text to Vector`) at a flat $0.16 list per SVG: the model page lists no price inputs (`base_price` 160000 micros, `discount_rate` 90), and free quotes read 2026-12-10 returned $0.16 with 0, 1, 2 and 14 reference images and for each of the 14 aspect ratios. The recorded prompt-only call billed $0.144 ($0.16 list). (ac-4rjc0z)
 
 - Price fal `sand-ai/magi-2/reference-to-video` at $0.10 per output second at 1080p, with or without the generated audio and with no charge for reference images, videos or audio ($0.50 for the default five seconds), from the card and the pricing API read on 2026-12-09. Slug `magi2`, display `"MAGI-2"`. The recorded 4 s call billed 4 units, and the wallet fell by exactly $0.40. The fal row joins WaveSpeed's on MAGI-2 in the reference-to-video frontier registry. (ac-lc0yi2)

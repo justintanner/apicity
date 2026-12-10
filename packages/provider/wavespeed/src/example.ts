@@ -496,6 +496,14 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "expensive",
     "runByDefault": false
   },
+  "POST api.v3.google.nanoBanana3.textToVector": {
+    "source": "wavespeed/google-nano-banana-3-text-to-vector",
+    "payload": {
+      "prompt": "A minimalist flat logo of a sitting cat above the word \"apicity\"."
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST api.v3.heygen.video1p0.imageToVideo": {
     "source": "wavespeed/heygen-video-1-0-image-to-video",
     "payload": {

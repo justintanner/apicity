@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed Google Nano Banana 3 text-to-vector (`google/nano-banana-3/text-to-vector`, slug `nb3`, display `Nano Banana 3 Text to Vector`) at a flat $0.16 list per SVG: the model page lists no price inputs (`base_price` 160000 micros, `discount_rate` 90), and free quotes read 2026-12-10 returned $0.16 with 0, 1, 2 and 14 reference images and for each of the 14 aspect ratios. The recorded prompt-only call billed $0.144 ($0.16 list). (ac-4rjc0z)
+
 - Price fal `sand-ai/magi-2/reference-to-video` at $0.10 per output second at 1080p, with or without the generated audio and with no charge for reference images, videos or audio ($0.50 for the default five seconds), from the card and the pricing API read on 2026-12-09. Slug `magi2`, display `"MAGI-2"`. The recorded 4 s call billed 4 units, and the wallet fell by exactly $0.40. The fal row joins WaveSpeed's on MAGI-2 in the reference-to-video frontier registry. (ac-lc0yi2)
 
 - Price Google Flow Nano Banana 3 (`googleflow` `nano-banana-3`) at 0 credits per image on every plan, at both `1k` and `2k`, from the POST /images page read on 2026-12-09 ("Both sizes cost no Google Flow credits"). Slug `nb3` and display `"Nano Banana 3"`, shared with KIE. The recorded 1k image left the account's 10050 Flow credits unchanged. The frontier T2I and I2I Nano Banana 3 rows add the Google Flow route (ac-fi1oz2).

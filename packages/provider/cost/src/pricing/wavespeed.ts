@@ -1307,6 +1307,24 @@ export const wavespeed: Record<string, ModelPricing> = {
       asOf: "2026-12-09",
     },
   },
+  // base_price 160000 micros, min_price 160000, discount_rate 90 on
+  // 2026-12-10. The page hides the formula behind formula_shape
+  // c438d13b1645e782 with no price_inputs, and its llms.txt prices one SVG at
+  // 0.16 USD list (0.144 payable). Free quotes (POST /api/v3/model/price) read
+  // 2026-12-10 returned 0.16 list for a bare prompt, for 0, 1, 2 and 14
+  // reference images and for each of the 14 aspect ratios. One request
+  // returns one SVG.
+  "google/nano-banana-3/text-to-vector": {
+    kind: "perUnit",
+    unit: "images",
+    units: () => 1,
+    select: [],
+    rates: { "": 0.16 },
+    source: {
+      url: "https://wavespeed.ai/models/google/nano-banana-3/text-to-vector",
+      asOf: "2026-12-10",
+    },
+  },
   // base_price 24000 micros, discount_rate 100 on 2026-11-16. The model page
   // carries no formula, only its price inputs (quality, resolution), so the
   // rates are the list prices of free quotes read 2026-11-16 at every quality

@@ -40,6 +40,7 @@ import {
   WaveSpeedGoogleNanoBanana2p1TextToImageRequestSchema,
   WaveSpeedGoogleNanoBanana3TextToImageRequestSchema,
   WaveSpeedGoogleNanoBanana3EditRequestSchema,
+  WaveSpeedGoogleNanoBanana3TextToVectorRequestSchema,
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0TextToVideoRequestSchema,
   WaveSpeedKwaivgiKlingImageV4p0EditRequestSchema,
@@ -5749,6 +5750,7 @@ describe("wavespeed google/nano-banana-3/text-to-image", () => {
     expect(Object.keys(wavespeed.api.v3.google.nanoBanana3)).toEqual([
       "textToImage",
       "edit",
+      "textToVector",
     ]);
     const textToImage = wavespeed.api.v3.google.nanoBanana3.textToImage;
     expect(textToImage.schema).toBe(schema);
@@ -5956,6 +5958,98 @@ describe("wavespeed google/nano-banana-3/edit", () => {
         "transparent jpeg",
         { ...RECORDED, background: "transparent", output_format: "jpeg" },
       ],
+    ] as const) {
+      expect(schema.safeParse(payload).success, label).toBe(false);
+    }
+  });
+});
+
+describe("wavespeed google/nano-banana-3/text-to-vector", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/google-nano-banana-3-text-to-vector-2026-12-10.json",
+      "utf8"
+    )
+  ) as {
+    request_schema: {
+      required: string[];
+      properties: {
+        prompt: { type: string };
+        images: { type: string; maxItems: number; items: { type: string } };
+        aspect_ratio: { enum: string[]; default: string };
+      };
+      "x-order-properties": string[];
+    };
+    unvalidated: { case: string; status: number }[];
+  };
+  const catalog = evidence.request_schema;
+  const schema = WaveSpeedGoogleNanoBanana3TextToVectorRequestSchema;
+  const image =
+    "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg";
+  const RECORDED = {
+    prompt: 'A minimalist flat logo of a sitting cat above the word "apicity".',
+  };
+
+  it("adds textToVector beside textToImage and edit and matches the published schema", async () => {
+    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
+    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
+
+    const textToVector = wavespeed.api.v3.google.nanoBanana3.textToVector;
+    expect(textToVector.schema).toBe(schema);
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(Object.keys(schema.shape).sort()).toEqual(
+      Object.keys(catalog.properties).sort()
+    );
+    expect(
+      Object.entries(schema.shape)
+        .filter(([, field]) => !field.safeParse(undefined).success)
+        .map(([key]) => key)
+    ).toEqual(catalog.required);
+    expect(schema.shape.aspect_ratio.unwrap().options).toEqual(
+      catalog.properties.aspect_ratio.enum
+    );
+    expect(catalog.properties.aspect_ratio.default).toBe("1:1");
+    expect(schema.parse(RECORDED)).toEqual(RECORDED);
+
+    await textToVector(RECORDED);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].url).toBe(
+      "https://api.wavespeed.ai/api/v3/google/nano-banana-3/text-to-vector"
+    );
+    expect(requests[0].init.method).toBe("POST");
+    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
+  });
+
+  it("caps the optional reference images at the published 14", () => {
+    expect(catalog.properties.images.maxItems).toBe(14);
+    // The price takes no inputs, so the free quote accepted all of these on
+    // 2026-12-10; the published schema is the only source of the limits.
+    expect(evidence.unvalidated.map(({ status }) => status)).toEqual([
+      200, 200, 200,
+    ]);
+    expect(schema.safeParse({ ...RECORDED, images: [] }).success).toBe(true);
+    expect(
+      schema.safeParse({ ...RECORDED, images: Array(14).fill(image) }).success
+    ).toBe(true);
+    expect(
+      schema.safeParse({ ...RECORDED, images: Array(15).fill(image) }).success
+    ).toBe(false);
+  });
+
+  it("takes every documented option and rejects invalid values", () => {
+    for (const aspect_ratio of catalog.properties.aspect_ratio.enum)
+      expect(
+        schema.safeParse({ ...RECORDED, images: [image, image], aspect_ratio })
+          .success,
+        aspect_ratio
+      ).toBe(true);
+
+    for (const [label, payload] of [
+      ["empty prompt", { prompt: "" }],
+      ["missing prompt", { images: [image] }],
+      ["images as a string", { ...RECORDED, images: image }],
+      ["non-string image", { ...RECORDED, images: [1] }],
+      ["unsupported aspect_ratio", { ...RECORDED, aspect_ratio: "1:2" }],
     ] as const) {
       expect(schema.safeParse(payload).success, label).toBe(false);
     }

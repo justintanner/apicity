@@ -2371,6 +2371,44 @@ export const WaveSpeedGoogleNanoBanana3EditRequestSchema = z
     }
   );
 
+// google/nano-banana-3/text-to-vector, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/google/nano-banana-3/text-to-vector,
+// read 2026-12-10). The output is one SVG. The model's price takes no inputs,
+// so the free /api/v3/model/price quote validates none of these fields (it
+// quoted 15 images and an off-list aspect_ratio).
+export const WaveSpeedGoogleNanoBanana3TextToVectorRequestSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .describe("Describe the graphic, including any text to set in quotes."),
+  images: z
+    .array(z.string())
+    .max(14)
+    .optional()
+    .describe(
+      "Public URLs of up to 14 optional reference images for style, subject or layout."
+    ),
+  aspect_ratio: z
+    .enum([
+      "1:1",
+      "3:2",
+      "2:3",
+      "3:4",
+      "4:3",
+      "4:5",
+      "5:4",
+      "9:16",
+      "16:9",
+      "21:9",
+      "1:4",
+      "4:1",
+      "1:8",
+      "8:1",
+    ])
+    .optional()
+    .describe("Aspect ratio of the SVG canvas. WaveSpeed default: `1:1`."),
+});
+
 // Shared by the four GPT Image 2.5 inputs in the 2026-12-03 model catalog.
 const gptImage2p5Background = z
   .enum(["auto", "transparent", "opaque"])

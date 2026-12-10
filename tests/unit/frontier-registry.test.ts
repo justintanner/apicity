@@ -86,10 +86,10 @@ const KIE_IMAGE_INPUT_FIELDS = [
 ] as const;
 
 const I2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Dreamina Seedance 2.5", "ByteDance Seed", 1163],
-  [2, "MAGI-2", "Sand.ai", 1162],
-  [3, "Utopai X", "Utopai Studios", 1151],
-  [4, "Boreal-H3", "Creatify", 1144],
+  [1, "MAGI-2", "Sand.ai", 1162],
+  [2, "Dreamina Seedance 2.5", "ByteDance Seed", 1160],
+  [3, "Utopai X", "Utopai Studios", 1150],
+  [4, "Boreal-H3", "Creatify", 1145],
   [5, "Dreamina Seedance 2.0", "ByteDance Seed", 1141],
   [6, "Kling 4.0", "KlingAI", 1140],
   [7, "MiniMax H3 (768p)", "MiniMax", 1136],
@@ -100,17 +100,17 @@ const I2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
 
 /**
  * Derived: each Elo is the better of the model's t2v and i2v Elos. Equal
- * Elos keep source order, the t2v model first (1163: MiniMax H3 (768p)
- * before Dreamina Seedance 2.5).
+ * Elos keep source order, the t2v model first (1162: MiniMax H3 (768p)
+ * before MAGI-2).
  */
 const R2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Wan 3.0", "Alibaba", 1172],
-  [2, "MiniMax H3 (768p)", "MiniMax", 1163],
-  [3, "Dreamina Seedance 2.5", "ByteDance Seed", 1163],
-  [4, "MAGI-2", "Sand.ai", 1162],
+  [1, "Wan 3.0", "Alibaba", 1171],
+  [2, "MiniMax H3 (768p)", "MiniMax", 1162],
+  [3, "MAGI-2", "Sand.ai", 1162],
+  [4, "Dreamina Seedance 2.5", "ByteDance Seed", 1160],
   [5, "Hyperflow H3", "Video Rebirth", 1156],
-  [6, "Gemini Omni Flash 1.2", "Google", 1150],
-  [7, "MiniMax H3 Max", "Fal", 1147],
+  [6, "Gemini Omni Flash 1.2", "Google", 1149],
+  [7, "HeyGen Video 1", "HeyGen", 1148],
   [8, "Dreamina Seedance 2.0", "ByteDance Seed", 1141],
   [9, "Kling 4.0", "KlingAI", 1140],
   [10, "Dreamina Seedance 2.5 Flash (720p)", "ByteDance Seed", 1130],
@@ -1312,36 +1312,34 @@ describe("frontier video snapshots", () => {
         boards
       );
 
-    // MAGI-2 (1162) ahead of Dreamina Seedance 2.5 (1163).
+    // Dreamina Seedance 2.5 (1160) ahead of MAGI-2 (1162).
     const swapped = [entries[3], entries[2], ...entries.slice(4)];
     expect(
       problemsFor([entries[0], entries[1], ...swapped]).some((problem) =>
         problem.includes("best Elo down")
       )
     ).toBe(true);
-    // Dreamina Seedance 2.5 (1163, i2v) ahead of MiniMax H3 (768p) (1163, t2v).
+    // MAGI-2 (1162, i2v) ahead of MiniMax H3 (768p) (1162, t2v).
     const tied = [entries[2], entries[1], ...entries.slice(3)];
     expect(
       problemsFor([entries[0], ...tied]).some((problem) =>
         problem.includes("best Elo down")
       )
     ).toBe(true);
-    // Dreamina Seedance 2.5 has 1151 on t2v and its better 1163 on i2v.
+    // Dreamina Seedance 2.5 has 1150 on t2v and its better 1160 on i2v.
     expect(
       problemsFor(
         entries.map((entry) =>
           entry.model === "Dreamina Seedance 2.5"
-            ? { ...entry, elo: 1151 }
+            ? { ...entry, elo: 1150 }
             : entry
         )
-      ).some((problem) => problem.includes("elo must be 1163"))
+      ).some((problem) => problem.includes("elo must be 1160"))
     ).toBe(true);
-    // MiniMax H3 Max reaches r2v from t2v alone, so a creator that board
-    // does not give it is refused.
+    // Hyperflow H3 reaches r2v from t2v alone, so a creator that board
+    // does not give it (here MiniMax, whose H3 it is built on) is refused.
     const creditMiniMax = (entry: (typeof entries)[number]) =>
-      entry.model === "MiniMax H3 Max"
-        ? { ...entry, creator: "MiniMax" }
-        : entry;
+      entry.model === "Hyperflow H3" ? { ...entry, creator: "MiniMax" } : entry;
     expect(
       problemsFor(
         entries.map(creditMiniMax),
@@ -1361,7 +1359,7 @@ describe("frontier video snapshots", () => {
       ]).some((problem) => problem.includes("is in no source snapshot"))
     ).toBe(true);
     expect(
-      problemsFor(entries, { ...r2v.endpointMap, "MiniMax H3 Max": [] }).some(
+      problemsFor(entries, { ...r2v.endpointMap, "HeyGen Video 1": [] }).some(
         (problem) => problem.includes("has no endpoint")
       )
     ).toBe(true);
@@ -1580,7 +1578,7 @@ describe("frontier generated registry", () => {
       leaderboardId: "",
       sourceUrl:
         "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-      capturedOn: "2026-12-09",
+      capturedOn: "2026-12-10",
     });
     expect(frontier("video-editing")).toEqual(frontier("v2v"));
     // googleflow's omni-flash runs as Omni 1.2 Flash since Google retired
@@ -1649,11 +1647,11 @@ describe("frontier generated registry", () => {
       "reference-to-video is derived because no leaderboard"
     );
     expect(doc).toContain("leaderboard\nexists.");
-    expect(doc).toContain("image-to-video),\ncaptured 2026-12-09");
-    expect(doc).toContain("text-to-image),\ncaptured 2026-12-09");
-    expect(doc).toContain("editing),\ncaptured 2026-12-09");
-    expect(doc).toContain("text-to-video),\ncaptured 2026-12-09");
-    expect(doc).toContain("video-editing),\ncaptured 2026-12-09");
+    expect(doc).toContain("image-to-video),\ncaptured 2026-12-10");
+    expect(doc).toContain("text-to-image),\ncaptured 2026-12-10");
+    expect(doc).toContain("editing),\ncaptured 2026-12-10");
+    expect(doc).toContain("text-to-video),\ncaptured 2026-12-10");
+    expect(doc).toContain("video-editing),\ncaptured 2026-12-10");
     expect(doc).toContain("not yet in apicity");
     expect(doc).not.toMatch(/^, captured /m);
     expect(doc).not.toContain("no data yet");
@@ -1669,7 +1667,7 @@ describe("frontier generated registry", () => {
     }
     const derived = doc.slice(doc.indexOf("## reference-to-video"));
     expect(derived).toContain(
-      "[AA-Video-T2V v2.1](https://artificialanalysis.ai/video/leaderboard/text-to-video)\nand\n[AA-Video-I2V v2.1](https://artificialanalysis.ai/video/leaderboard/image-to-video),\ncaptured 2026-12-09. Derived:"
+      "[AA-Video-T2V v2.1](https://artificialanalysis.ai/video/leaderboard/text-to-video)\nand\n[AA-Video-I2V v2.1](https://artificialanalysis.ai/video/leaderboard/image-to-video),\ncaptured 2026-12-10. Derived:"
     );
     expect(doc).toContain("fal `minimax.h3.imageToVideo`");
     expect(doc).toContain("kie `minimax-h3/image-to-video`");

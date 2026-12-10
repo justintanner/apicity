@@ -1,32 +1,32 @@
 {
   "leaderboardId": "AA-Video-T2V v2.1",
   "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-  "capturedOn": "2026-12-09",
+  "capturedOn": "2026-12-10",
   "methodology": "Elo from blind comparisons by validated private evaluators.",
   "entries": [
     {
       "rank": 1,
       "model": "Agnes Video 3.0 Preview",
       "creator": "Sapiens AI",
-      "elo": 1178
+      "elo": 1176
     },
     {
       "rank": 2,
       "model": "Utopai X",
       "creator": "Utopai Studios",
-      "elo": 1172
+      "elo": 1173
     },
     {
       "rank": 3,
       "model": "Wan 3.0",
       "creator": "Alibaba",
-      "elo": 1172
+      "elo": 1171
     },
     {
       "rank": 4,
       "model": "MiniMax H3 (768p)",
       "creator": "MiniMax",
-      "elo": 1163
+      "elo": 1162
     },
     {
       "rank": 5,
@@ -38,31 +38,31 @@
       "rank": 6,
       "model": "Dreamina Seedance 2.5",
       "creator": "ByteDance Seed",
-      "elo": 1151
+      "elo": 1150
     },
     {
       "rank": 7,
-      "model": "FLUX 3 Max",
-      "creator": "Fal",
-      "elo": 1151
+      "model": "MAGI-2",
+      "creator": "Sand.ai",
+      "elo": 1150
     },
     {
       "rank": 8,
-      "model": "Gemini Omni Flash 1.2",
-      "creator": "Google",
+      "model": "FLUX 3 Max",
+      "creator": "Fal",
       "elo": 1150
     },
     {
       "rank": 9,
-      "model": "MAGI-2",
-      "creator": "Sand.ai",
+      "model": "Gemini Omni Flash 1.2",
+      "creator": "Google",
       "elo": 1149
     },
     {
       "rank": 10,
-      "model": "MiniMax H3 Max",
-      "creator": "Fal",
-      "elo": 1147
+      "model": "HeyGen Video 1",
+      "creator": "HeyGen",
+      "elo": 1148
     }
   ]
 }

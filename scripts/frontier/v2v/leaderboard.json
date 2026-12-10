@@ -1,20 +1,20 @@
 {
   "leaderboardId": "AA-Video-Editing v1.2",
   "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/video-editing",
-  "capturedOn": "2026-12-09",
+  "capturedOn": "2026-12-10",
   "methodology": "Ranks video models on editing a video from a text instruction, audio kept, by Elo from pairwise human preference votes.",
   "entries": [
     {
       "rank": 1,
       "model": "Wan 3.0",
       "creator": "Alibaba",
-      "elo": 1216
+      "elo": 1217
     },
     {
       "rank": 2,
       "model": "Gemini Omni Flash 1.2",
       "creator": "Google",
-      "elo": 1176
+      "elo": 1177
     },
     {
       "rank": 3,
@@ -56,7 +56,7 @@
       "rank": 9,
       "model": "Pika H3 Flex",
       "creator": "Pika Art",
-      "elo": 1074
+      "elo": 1075
     },
     {
       "rank": 10,

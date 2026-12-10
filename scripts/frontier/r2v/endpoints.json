@@ -90,6 +90,18 @@
       "note": "Nunchux serves MiniMax H3 Fast on its own engine at 480 or 768 pixels."
     }
   ],
+  "MAGI-2": [
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.sandAi.magi2.referenceToVideo",
+      "pricingKey": "sand-ai/magi-2/reference-to-video"
+    },
+    {
+      "provider": "fal",
+      "dotPath": "sandAi.magi2.referenceToVideo",
+      "pricingKey": "sand-ai/magi-2/reference-to-video"
+    }
+  ],
   "Dreamina Seedance 2.5": [
     {
       "provider": "fal",
@@ -120,18 +132,6 @@
       "provider": "nunchux",
       "dotPath": "v1.bytedance.contents.generations.tasks",
       "modelId": "dreamina-seedance-2-5-260628"
-    }
-  ],
-  "MAGI-2": [
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.sandAi.magi2.referenceToVideo",
-      "pricingKey": "sand-ai/magi-2/reference-to-video"
-    },
-    {
-      "provider": "fal",
-      "dotPath": "sandAi.magi2.referenceToVideo",
-      "pricingKey": "sand-ai/magi-2/reference-to-video"
     }
   ],
   "Hyperflow H3": [
@@ -175,16 +175,16 @@
       "modelId": "gemini-omni-1.2-flash"
     }
   ],
-  "MiniMax H3 Max": [
+  "HeyGen Video 1": [
     {
       "provider": "fal",
-      "dotPath": "minimax.h3Max.referenceToVideo",
-      "pricingKey": "minimax/h3-max/reference-to-video"
+      "dotPath": "heygen.heygenVideo.referenceToVideo",
+      "pricingKey": "heygen/heygen-video/reference-to-video"
     },
     {
-      "provider": "fal",
-      "dotPath": "minimax.h3MaxTurbo.referenceToVideo",
-      "pricingKey": "minimax/h3-max-turbo/reference-to-video"
+      "provider": "wavespeed",
+      "dotPath": "api.v3.heygen.video1p0.referenceToVideo",
+      "pricingKey": "heygen/video-1.0/reference-to-video"
     }
   ],
   "Dreamina Seedance 2.0": [

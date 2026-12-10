@@ -321,17 +321,6 @@ describe("KIE Claude provider", () => {
     });
   });
 
-  describe("claudeHaikuMessagesSchema", () => {
-    it("should validate haiku model using KieClaudeRequestSchema", () => {
-      // Both sonnet and haiku are validated by the same schema
-      const result = KieClaudeRequestSchema.safeParse({
-        model: "claude-haiku-4-5",
-        messages: [{ role: "user", content: "Hello" }],
-      });
-      expect(result.success).toBe(true);
-    });
-  });
-
   describe("error bodies", () => {
     it("carries KIE's envelope msg on an HTTP 401 answer", async () => {
       // KIE's 401 envelope. No /claude auth-error HAR exists; every recorded

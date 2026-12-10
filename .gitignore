@@ -44,6 +44,8 @@ lib-cov
 
 # Coverage directory used by tools like istanbul
 coverage
+# pnpm run coverage:overlap output (per-test coverage map)
+/coverage-overlap/
 *.lcov
 
 # nyc test coverage

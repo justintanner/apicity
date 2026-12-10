@@ -261,11 +261,6 @@ describe("anthropic zod schemas", () => {
       expect(result.success).toBe(true);
     });
 
-    it("should reject payload missing requests", () => {
-      const result = AnthropicBatchCreateRequestSchema.safeParse({});
-      expect(result.success).toBe(false);
-    });
-
     it("should accept payload with multiple requests", () => {
       const result = AnthropicBatchCreateRequestSchema.safeParse({
         requests: [
@@ -288,20 +283,6 @@ describe("anthropic zod schemas", () => {
         ],
       });
       expect(result.success).toBe(true);
-    });
-  });
-
-  describe("AnthropicFileUploadRequestSchema", () => {
-    it("should accept valid payload", () => {
-      const result = AnthropicFileUploadRequestSchema.safeParse({
-        file: new Blob(["test"]),
-      });
-      expect(result.success).toBe(true);
-    });
-
-    it("should reject payload missing file", () => {
-      const result = AnthropicFileUploadRequestSchema.safeParse({});
-      expect(result.success).toBe(false);
     });
   });
 

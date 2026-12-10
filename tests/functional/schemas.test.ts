@@ -285,15 +285,6 @@ describe("fireworks shared chat fragments", () => {
 });
 
 describe("schema + validatePayload integration", () => {
-  it("kimicoding messages: accepts valid request", () => {
-    const result = KimiChatRequestSchema.safeParse({
-      model: "k2p5",
-      messages: [{ role: "user", content: "Hello" }],
-      max_tokens: 1024,
-    });
-    expect(result.success).toBe(true);
-  });
-
   it("kimicoding messages: rejects missing required fields", () => {
     const result = KimiChatRequestSchema.safeParse({});
     expect(result.success).toBe(false);
@@ -642,14 +633,6 @@ describe("schema + validatePayload integration", () => {
     ).toBe(true);
   });
 
-  it("kie claude: accepts valid request", () => {
-    const result = KieClaudeRequestSchema.safeParse({
-      model: "claude-sonnet-4-6",
-      messages: [{ role: "user", content: "Hello" }],
-    });
-    expect(result.success).toBe(true);
-  });
-
   it("openai filesUpload: accepts valid request", () => {
     const result = OpenAiFileUploadRequestSchema.safeParse({
       file: new Blob(["test"]),
@@ -882,14 +865,6 @@ describe("schema + validatePayload integration", () => {
     expect(
       result.error?.issues.some((i) => i.path.includes("project_ids"))
     ).toBe(true);
-  });
-
-  it("fireworks chat: accepts valid request", () => {
-    const result = FireworksChatRequestSchema.safeParse({
-      model: "accounts/fireworks/models/llama-v3p1-70b-instruct",
-      messages: [{ role: "user", content: "Hello" }],
-    });
-    expect(result.success).toBe(true);
   });
 
   it("fireworks chat: rejects missing required fields", () => {

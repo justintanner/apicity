@@ -59,11 +59,6 @@ describe("Zod schema validation edge cases", () => {
       expect(result.success).toBe(true);
     });
 
-    it("should accept empty object for database create (all optional)", () => {
-      const result = DoltHubDatabaseCreateRequestSchema.safeParse({});
-      expect(result.success).toBe(true);
-    });
-
     it("should reject empty object when required fields missing", () => {
       const result = DoltHubSqlReadRequestSchema.safeParse({});
       expect(result.success).toBe(false);
@@ -606,15 +601,6 @@ describe("Zod schema validation edge cases", () => {
       expect(result.error?.issues.some((i) => i.path.includes("query"))).toBe(
         true
       );
-    });
-
-    it("should return success when valid", () => {
-      const result = DoltHubSqlReadRequestSchema.safeParse({
-        owner: "dolthub",
-        database: "test",
-        query: "SELECT 1",
-      });
-      expect(result.success).toBe(true);
     });
   });
 });

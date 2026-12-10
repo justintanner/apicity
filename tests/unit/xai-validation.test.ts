@@ -7,7 +7,6 @@ import {
   XaiVideoGenerateRequestSchema,
   XaiVideoEditRequestSchema,
   XaiVideoExtendRequestSchema,
-  XaiBatchCreateRequestSchema,
   XaiBatchAddRequestsBodySchema,
   XaiCollectionCreateRequestSchema,
   XaiCollectionUpdateRequestSchema,
@@ -21,13 +20,6 @@ import {
 
 describe("Zod schema validation edge cases", () => {
   describe("null and undefined handling", () => {
-    it("should reject null payload", () => {
-      const result = XaiChatRequestSchema.safeParse(null);
-
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.length).toBeGreaterThan(0);
-    });
-
     it("should reject undefined payload", () => {
       const result = XaiChatRequestSchema.safeParse(undefined);
 
@@ -35,29 +27,8 @@ describe("Zod schema validation edge cases", () => {
       expect(result.error?.issues.length).toBeGreaterThan(0);
     });
 
-    it("should reject array as payload", () => {
-      const result = XaiChatRequestSchema.safeParse([]);
-
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.length).toBeGreaterThan(0);
-    });
-
     it("should reject string as payload", () => {
       const result = XaiChatRequestSchema.safeParse("string");
-
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.length).toBeGreaterThan(0);
-    });
-
-    it("should reject number as payload", () => {
-      const result = XaiChatRequestSchema.safeParse(123);
-
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.length).toBeGreaterThan(0);
-    });
-
-    it("should reject boolean as payload", () => {
-      const result = XaiChatRequestSchema.safeParse(true);
 
       expect(result.success).toBe(false);
       expect(result.error?.issues.length).toBeGreaterThan(0);
@@ -70,24 +41,6 @@ describe("Zod schema validation edge cases", () => {
       const result = XaiDocumentAddRequestSchema.safeParse({});
 
       expect(result.success).toBe(true);
-    });
-
-    it("should reject empty object when required fields missing", () => {
-      const result = XaiChatRequestSchema.safeParse({});
-
-      expect(result.success).toBe(false);
-      expect(
-        result.error?.issues.some((i) => i.path.includes("messages"))
-      ).toBe(true);
-    });
-
-    it("should reject empty object for batch creation", () => {
-      const result = XaiBatchCreateRequestSchema.safeParse({});
-
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.some((i) => i.path.includes("name"))).toBe(
-        true
-      );
     });
   });
 
@@ -586,16 +539,6 @@ describe("Zod schema validation edge cases", () => {
       expect(result.success).toBe(true);
     });
 
-    it("should validate tokenize text with optional user field", () => {
-      const result = XaiTokenizeTextRequestSchema.safeParse({
-        model: "grok-4-0709",
-        text: "Hello world",
-        user: "user-123",
-      });
-
-      expect(result.success).toBe(true);
-    });
-
     it("should reject tokenize text missing model", () => {
       const result = XaiTokenizeTextRequestSchema.safeParse({
         text: "Hello world",
@@ -603,17 +546,6 @@ describe("Zod schema validation edge cases", () => {
 
       expect(result.success).toBe(false);
       expect(result.error?.issues.some((i) => i.path.includes("model"))).toBe(
-        true
-      );
-    });
-
-    it("should reject tokenize text missing text", () => {
-      const result = XaiTokenizeTextRequestSchema.safeParse({
-        model: "grok-4-0709",
-      });
-
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.some((i) => i.path.includes("text"))).toBe(
         true
       );
     });

@@ -86,15 +86,6 @@ describe("SSE utilities", () => {
       expect(events[0].data).toBe("has data");
     });
 
-    it("should handle empty response body", async () => {
-      const response = new Response(null);
-      const events: SSEEvent[] = [];
-      for await (const event of sseToIterable(response)) {
-        events.push(event);
-      }
-      expect(events).toHaveLength(0);
-    });
-
     it("should handle trailing incomplete event", async () => {
       const response = createMockResponse(["data: incomplete"]);
       const events: SSEEvent[] = [];

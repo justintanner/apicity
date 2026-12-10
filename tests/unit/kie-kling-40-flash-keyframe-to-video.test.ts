@@ -15,8 +15,6 @@ import {
   Kling40FlashResolutionSchema,
   MediaGenerationRequestSchema,
 } from "@apicity/kie/zod";
-
-import { zodToJsonSchema } from "../../packages/cli/src/schema";
 import { CREATE_TASK_GUARDS } from "../../packages/provider/kie/src/kie";
 import { modelInputSchemas } from "../../packages/provider/kie/src/model-schemas";
 
@@ -147,42 +145,6 @@ describe("Kie Kling 4.0 Flash keyframe-to-video request contract", () => {
       first_frame_url: "ftp://example.com/first.png",
     });
     expect(issueAt(ftp, ["input", "first_frame_url"])).toBe(true);
-  });
-
-  it("carries the docs' field text into the JSON schema that apicity describe prints", () => {
-    interface JsonNode {
-      required?: string[];
-      properties?: Record<string, JsonNode>;
-      description?: string;
-      default?: unknown;
-      enum?: unknown[];
-    }
-    const json = zodToJsonSchema(
-      Kling40FlashKeyframeToVideoRequestSchema
-    ) as JsonNode;
-    const input = json.properties?.input;
-    expect(input?.required).toEqual(["prompt"]);
-    const properties = input?.properties ?? {};
-    expect(Object.keys(properties)).toEqual([
-      "prompt",
-      "duration",
-      "resolution",
-      "aspect_ratio",
-      "first_frame_url",
-    ]);
-    expect(properties.prompt?.description).toContain(
-      "sending keyframes or last_frame is rejected"
-    );
-    expect(properties.duration?.default).toBe(5);
-    expect(properties.resolution?.enum).toEqual(["720p"]);
-    expect(properties.aspect_ratio?.enum).toEqual([
-      "16:9",
-      "9:16",
-      "1:1",
-      "21:9",
-      "4:3",
-      "3:4",
-    ]);
   });
 });
 

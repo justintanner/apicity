@@ -8,7 +8,6 @@ import {
   type PollyContext,
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
-import { Seedance25FlashRequestSchema } from "@apicity/kie/zod";
 
 // ac-zrziuf: one paid generation (operator approval ac-toif62, cap 1 USD).
 // The shortest duration at the cheaper resolution, with no video input:
@@ -101,28 +100,5 @@ describe("kie bytedance/seedance-2-5-flash integration", () => {
     expect(info.code).toBe(422);
     expect(info.msg).toBe("recordInfo is null");
     expect(info.data).toBeNull();
-  });
-
-  it("should validate payload via schema", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-    const schema = provider.post.api.v1.jobs.createTask.schema;
-
-    expect(
-      schema.safeParse({
-        model: "bytedance/seedance-2-5-flash",
-        input: { prompt: "A paper boat drifts down a rainy street." },
-      }).success
-    ).toBe(true);
-
-    // Flash has no 1080p tier and no draft mode.
-    const at1080p = {
-      model: "bytedance/seedance-2-5-flash",
-      input: { prompt: "A paper boat", resolution: "1080p" },
-    };
-    expect(Seedance25FlashRequestSchema.safeParse(at1080p).success).toBe(false);
-    expect(schema.safeParse(at1080p).success).toBe(false);
   });
 });

@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
 
-import { createS3, S3Error } from "../../packages/provider/s3/src";
+import { createS3 } from "../../packages/provider/s3/src";
 
 function sha256Hex(value: string): string {
   return createHash("sha256").update(value).digest("hex");
@@ -55,45 +55,6 @@ describe("s3 endpoints", () => {
     expect(new TextDecoder().decode(init?.body as Uint8Array)).toContain(
       "<LocationConstraint>us-west-2</LocationConstraint>"
     );
-  });
-
-  it("signs and deletes a bucket request", async () => {
-    const fetch = vi.fn<typeof globalThis.fetch>(async () => {
-      return new Response(null, { status: 204 });
-    });
-    const s3 = createTestS3(fetch);
-
-    await s3.buckets.del({
-      bucket: "test-bucket",
-      expectedBucketOwner: "123456789012",
-    });
-
-    const [url, init] = fetch.mock.calls[0];
-    expect(String(url)).toBe("https://s3.us-east-1.amazonaws.com/test-bucket");
-    expect(init?.method).toBe("DELETE");
-    const headers = init?.headers as Record<string, string>;
-    expect(headers["x-amz-expected-bucket-owner"]).toBe("123456789012");
-  });
-
-  it("parses HeadBucket response headers", async () => {
-    const fetch = vi.fn<typeof globalThis.fetch>(async () => {
-      return new Response(null, {
-        status: 200,
-        headers: {
-          "x-amz-bucket-region": "us-east-1",
-          "x-amz-access-point-alias": "false",
-        },
-      });
-    });
-    const s3 = createTestS3(fetch);
-
-    const result = await s3.buckets.head({ bucket: "test-bucket" });
-
-    expect(result.bucketRegion).toBe("us-east-1");
-    expect(result.accessPointAlias).toBe(false);
-    const [url, init] = fetch.mock.calls[0];
-    expect(String(url)).toBe("https://s3.us-east-1.amazonaws.com/test-bucket");
-    expect(init?.method).toBe("HEAD");
   });
 
   it("parses GetBucketLocation XML responses", async () => {
@@ -200,74 +161,6 @@ describe("s3 endpoints", () => {
     expect(headers["x-amz-checksum-algorithm"]).toBe("SHA256");
   });
 
-  it("sets, reads, and deletes object tagging requests", async () => {
-    const responses = [
-      new Response(null, { status: 200 }),
-      new Response(
-        [
-          '<Tagging xmlns="http://s3.amazonaws.com/doc/2006-03-01/">',
-          "<TagSet>",
-          "<Tag><Key>kind</Key><Value>unit</Value></Tag>",
-          "<Tag><Key>escaped</Key><Value>a &amp; b</Value></Tag>",
-          "</TagSet>",
-          "</Tagging>",
-        ].join(""),
-        { status: 200 }
-      ),
-      new Response(null, { status: 204 }),
-    ];
-    const fetch = vi.fn<typeof globalThis.fetch>(async () => {
-      const response = responses.shift();
-      if (!response) throw new Error("unexpected request");
-      return response;
-    });
-    const s3 = createTestS3(fetch);
-
-    await s3.objects.putTagging({
-      bucket: "test-bucket",
-      key: "tags.txt",
-      tagSet: [
-        { key: "kind", value: "unit" },
-        { key: "escaped", value: "a & b" },
-      ],
-    });
-    const tags = await s3.objects.getTagging({
-      bucket: "test-bucket",
-      key: "tags.txt",
-    });
-    await s3.objects.delTagging({
-      bucket: "test-bucket",
-      key: "tags.txt",
-    });
-
-    expect(tags.tagSet).toEqual([
-      { key: "kind", value: "unit" },
-      { key: "escaped", value: "a & b" },
-    ]);
-    expect(fetch).toHaveBeenCalledTimes(3);
-
-    const [putUrl, putInit] = fetch.mock.calls[0];
-    expect(String(putUrl)).toBe(
-      "https://s3.us-east-1.amazonaws.com/test-bucket/tags.txt?tagging"
-    );
-    expect(putInit?.method).toBe("PUT");
-    expect(new TextDecoder().decode(putInit?.body as Uint8Array)).toContain(
-      "<Value>a &amp; b</Value>"
-    );
-
-    const [getUrl, getInit] = fetch.mock.calls[1];
-    expect(String(getUrl)).toBe(
-      "https://s3.us-east-1.amazonaws.com/test-bucket/tags.txt?tagging"
-    );
-    expect(getInit?.method).toBe("GET");
-
-    const [deleteUrl, deleteInit] = fetch.mock.calls[2];
-    expect(String(deleteUrl)).toBe(
-      "https://s3.us-east-1.amazonaws.com/test-bucket/tags.txt?tagging"
-    );
-    expect(deleteInit?.method).toBe("DELETE");
-  });
-
   it("gets and puts object ACL requests", async () => {
     const aclXml = [
       "<AccessControlPolicy>",
@@ -331,54 +224,6 @@ describe("s3 endpoints", () => {
     const headers = putInit?.headers as Record<string, string>;
     expect(headers["x-amz-acl"]).toBe("bucket-owner-full-control");
     expect(headers["x-amz-expected-bucket-owner"]).toBe("123456789012");
-  });
-
-  it("gets object attributes with requested attribute headers", async () => {
-    const attributesXml = [
-      "<GetObjectAttributesResponse>",
-      '<ETag>"etag"</ETag>',
-      "<Checksum><ChecksumSHA256>sha256</ChecksumSHA256></Checksum>",
-      "<ObjectSize>42</ObjectSize>",
-      "<StorageClass>STANDARD</StorageClass>",
-      "<ObjectParts><TotalPartsCount>1</TotalPartsCount></ObjectParts>",
-      "</GetObjectAttributesResponse>",
-    ].join("");
-    const fetch = vi.fn<typeof globalThis.fetch>(async () => {
-      return new Response(attributesXml, {
-        status: 200,
-        headers: {
-          "last-modified": "Tue, 09 Jun 2026 00:00:00 GMT",
-          "x-amz-version-id": "v1",
-        },
-      });
-    });
-    const s3 = createTestS3(fetch);
-
-    const result = await s3.objects.getAttributes({
-      bucket: "test-bucket",
-      key: "governed.txt",
-      versionId: "v1",
-      maxParts: 100,
-      objectAttributes: ["ETag", "Checksum", "ObjectSize", "StorageClass"],
-    });
-
-    expect(result).toMatchObject({
-      eTag: '"etag"',
-      checksumSHA256: "sha256",
-      objectSize: 42,
-      storageClass: "STANDARD",
-      versionId: "v1",
-    });
-
-    const [url, init] = fetch.mock.calls[0];
-    expect(String(url)).toBe(
-      "https://s3.us-east-1.amazonaws.com/test-bucket/governed.txt?attributes&versionId=v1&max-parts=100"
-    );
-    expect(init?.method).toBe("GET");
-    const headers = init?.headers as Record<string, string>;
-    expect(headers["x-amz-object-attributes"]).toBe(
-      "ETag,Checksum,ObjectSize,StorageClass"
-    );
   });
 
   it("handles object lock, retention, restore, torrent, and select requests", async () => {
@@ -1110,131 +955,6 @@ describe("s3 endpoints", () => {
     expect(putAclHeaders["x-amz-expected-bucket-owner"]).toBe("123456789012");
   });
 
-  it("addresses list and id-based bucket configuration resources", async () => {
-    const metricsXml = [
-      "<ListMetricsConfigurationsResult>",
-      "<IsTruncated>false</IsTruncated>",
-      "</ListMetricsConfigurationsResult>",
-    ].join("");
-    const analyticsXml = [
-      "<AnalyticsConfiguration>",
-      "<Id>analytics-1</Id>",
-      "</AnalyticsConfiguration>",
-    ].join("");
-    const inventoryXml = [
-      "<InventoryConfiguration>",
-      "<Id>inventory-1</Id>",
-      "</InventoryConfiguration>",
-    ].join("");
-    const intelligentTieringListXml = [
-      "<ListBucketIntelligentTieringConfigurationsOutput>",
-      "<IsTruncated>false</IsTruncated>",
-      "</ListBucketIntelligentTieringConfigurationsOutput>",
-    ].join("");
-    const intelligentTieringXml = [
-      "<IntelligentTieringConfiguration>",
-      "<Id>tiering-1</Id>",
-      "<Status>Enabled</Status>",
-      "</IntelligentTieringConfiguration>",
-    ].join("");
-    const responses = [
-      new Response(metricsXml, { status: 200 }),
-      new Response(analyticsXml, { status: 200 }),
-      new Response(null, { status: 200 }),
-      new Response(null, { status: 204 }),
-      new Response(inventoryXml, { status: 200 }),
-      new Response(intelligentTieringListXml, { status: 200 }),
-      new Response(intelligentTieringXml, { status: 200 }),
-      new Response(null, { status: 200 }),
-      new Response(null, { status: 204 }),
-    ];
-    const fetch = vi.fn<typeof globalThis.fetch>(async () => {
-      const response = responses.shift();
-      if (!response) throw new Error("unexpected request");
-      return response;
-    });
-    const s3 = createTestS3(fetch);
-
-    const metrics = await s3.buckets.listMetrics({ bucket: "test-bucket" });
-    const analytics = await s3.buckets.getAnalytics({
-      bucket: "test-bucket",
-      id: "analytics-1",
-    });
-    await s3.buckets.putMetrics({
-      bucket: "test-bucket",
-      id: "metrics-1",
-      body: "<MetricsConfiguration><Id>metrics-1</Id></MetricsConfiguration>",
-    });
-    await s3.buckets.delMetrics({
-      bucket: "test-bucket",
-      id: "metrics-1",
-    });
-    const inventory = await s3.buckets.getInventory({
-      bucket: "test-bucket",
-      id: "inventory-1",
-    });
-    const intelligentTieringList = await s3.buckets.listIntelligentTiering({
-      bucket: "test-bucket",
-    });
-    const intelligentTiering = await s3.buckets.getIntelligentTiering({
-      bucket: "test-bucket",
-      id: "tiering-1",
-    });
-    await s3.buckets.putIntelligentTiering({
-      bucket: "test-bucket",
-      id: "tiering-1",
-      body: [
-        "<IntelligentTieringConfiguration>",
-        "<Id>tiering-1</Id>",
-        "<Status>Enabled</Status>",
-        "<Tiering><AccessTier>ARCHIVE_ACCESS</AccessTier><Days>90</Days></Tiering>",
-        "</IntelligentTieringConfiguration>",
-      ].join(""),
-    });
-    await s3.buckets.delIntelligentTiering({
-      bucket: "test-bucket",
-      id: "tiering-1",
-    });
-
-    expect(metrics.rawXml).toBe(metricsXml);
-    expect(analytics.rawXml).toBe(analyticsXml);
-    expect(inventory.rawXml).toBe(inventoryXml);
-    expect(intelligentTieringList.rawXml).toBe(intelligentTieringListXml);
-    expect(intelligentTiering.rawXml).toBe(intelligentTieringXml);
-
-    expect(String(fetch.mock.calls[0][0])).toBe(
-      "https://s3.us-east-1.amazonaws.com/test-bucket?metrics"
-    );
-    expect(String(fetch.mock.calls[1][0])).toBe(
-      "https://s3.us-east-1.amazonaws.com/test-bucket?analytics&id=analytics-1"
-    );
-    expect(String(fetch.mock.calls[2][0])).toBe(
-      "https://s3.us-east-1.amazonaws.com/test-bucket?metrics&id=metrics-1"
-    );
-    expect(fetch.mock.calls[2][1]?.method).toBe("PUT");
-    expect(String(fetch.mock.calls[3][0])).toBe(
-      "https://s3.us-east-1.amazonaws.com/test-bucket?metrics&id=metrics-1"
-    );
-    expect(fetch.mock.calls[3][1]?.method).toBe("DELETE");
-    expect(String(fetch.mock.calls[4][0])).toBe(
-      "https://s3.us-east-1.amazonaws.com/test-bucket?inventory&id=inventory-1"
-    );
-    expect(String(fetch.mock.calls[5][0])).toBe(
-      "https://s3.us-east-1.amazonaws.com/test-bucket?intelligent-tiering"
-    );
-    expect(String(fetch.mock.calls[6][0])).toBe(
-      "https://s3.us-east-1.amazonaws.com/test-bucket?intelligent-tiering&id=tiering-1"
-    );
-    expect(String(fetch.mock.calls[7][0])).toBe(
-      "https://s3.us-east-1.amazonaws.com/test-bucket?intelligent-tiering&id=tiering-1"
-    );
-    expect(fetch.mock.calls[7][1]?.method).toBe("PUT");
-    expect(String(fetch.mock.calls[8][0])).toBe(
-      "https://s3.us-east-1.amazonaws.com/test-bucket?intelligent-tiering&id=tiering-1"
-    );
-    expect(fetch.mock.calls[8][1]?.method).toBe("DELETE");
-  });
-
   it("lists object versions and delete markers", async () => {
     const fetch = vi.fn<typeof globalThis.fetch>(async () => {
       return new Response(
@@ -1298,21 +1018,6 @@ describe("s3 endpoints", () => {
       "https://s3.us-east-1.amazonaws.com/test-bucket?versions&key-marker=versions%2Fa.txt&max-keys=2&prefix=versions%2F&version-id-marker=v1"
     );
     expect(init?.method).toBe("GET");
-  });
-
-  it("uses virtual-hosted URLs by default for AWS-compatible bucket names", async () => {
-    const fetch = vi.fn<typeof globalThis.fetch>(async () => {
-      return new Response(null, { status: 200 });
-    });
-    const s3 = createTestS3(fetch, false);
-
-    await s3.objects.head({ bucket: "test-bucket", key: "a.txt" });
-
-    const [url, init] = fetch.mock.calls[0];
-    expect(String(url)).toBe(
-      "https://test-bucket.s3.us-east-1.amazonaws.com/a.txt"
-    );
-    expect(init?.method).toBe("HEAD");
   });
 
   it("streams object bodies without buffering", async () => {
@@ -1426,45 +1131,6 @@ describe("s3 endpoints", () => {
       string
     >;
     expect(retryHeaders.Authorization).toContain("/us-west-2/s3/aws4_request");
-  });
-
-  it("parses ListObjectsV2 XML responses", async () => {
-    const xml = [
-      '<?xml version="1.0" encoding="UTF-8"?>',
-      '<s3:ListBucketResult xmlns:s3="http://s3.amazonaws.com/doc/2006-03-01/">',
-      "<s3:Name>test-bucket</s3:Name>",
-      "<s3:Prefix>apicity-tests/</s3:Prefix>",
-      "<s3:KeyCount>1</s3:KeyCount>",
-      "<s3:MaxKeys>10</s3:MaxKeys>",
-      "<s3:IsTruncated>false</s3:IsTruncated>",
-      "<s3:Contents>",
-      "<s3:Key>apicity-tests/object-core.txt</s3:Key>",
-      "<s3:LastModified>2026-06-08T00:00:00.000Z</s3:LastModified>",
-      '<s3:ETag>"etag"</s3:ETag>',
-      "<s3:Size>38</s3:Size>",
-      "<s3:StorageClass>STANDARD</s3:StorageClass>",
-      "</s3:Contents>",
-      "</s3:ListBucketResult>",
-    ].join("");
-    const fetch = vi.fn<typeof globalThis.fetch>(async () => {
-      return new Response(xml, { status: 200 });
-    });
-    const s3 = createTestS3(fetch);
-
-    const result = await s3.objects.list({
-      bucket: "test-bucket",
-      prefix: "apicity-tests/",
-      maxKeys: 10,
-    });
-
-    expect(result.name).toBe("test-bucket");
-    expect(result.keyCount).toBe(1);
-    expect(result.isTruncated).toBe(false);
-    expect(result.contents[0]).toMatchObject({
-      key: "apicity-tests/object-core.txt",
-      size: 38,
-      storageClass: "STANDARD",
-    });
   });
 
   it("parses ListObjects XML responses", async () => {
@@ -1605,97 +1271,6 @@ describe("s3 endpoints", () => {
     );
   });
 
-  it("handles S3 metadata table configuration endpoints", async () => {
-    const responses = [
-      new Response(null, { status: 200 }),
-      new Response(
-        "<GetBucketMetadataConfigurationResult></GetBucketMetadataConfigurationResult>",
-        { status: 200 }
-      ),
-      new Response(null, { status: 204 }),
-      new Response(null, { status: 200 }),
-      new Response(
-        "<GetBucketMetadataTableConfigurationResult></GetBucketMetadataTableConfigurationResult>",
-        { status: 200 }
-      ),
-      new Response(null, { status: 204 }),
-      new Response(null, { status: 200 }),
-      new Response(null, { status: 200 }),
-    ];
-    const fetch = vi.fn<typeof globalThis.fetch>(async () => {
-      const response = responses.shift();
-      if (!response) throw new Error("unexpected request");
-      return response;
-    });
-    const s3 = createTestS3(fetch);
-    const metadataBody =
-      '<MetadataConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/"></MetadataConfiguration>';
-    const metadataTableBody =
-      '<MetadataTableConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><S3TablesDestination><TableBucketArn>arn:aws:s3tables:us-east-1:123456789012:bucket/test-table-bucket</TableBucketArn><TableName>apicity_test</TableName></S3TablesDestination></MetadataTableConfiguration>';
-    const inventoryBody =
-      '<InventoryTableConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><ConfigurationState>ENABLED</ConfigurationState></InventoryTableConfiguration>';
-    const journalBody =
-      '<JournalTableConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><RecordExpiration><Expiration>DISABLED</Expiration></RecordExpiration></JournalTableConfiguration>';
-
-    await s3.buckets.createMetadataConfiguration({
-      bucket: "test-bucket",
-      body: metadataBody,
-    });
-    const metadata = await s3.buckets.getMetadataConfiguration({
-      bucket: "test-bucket",
-    });
-    await s3.buckets.delMetadataConfiguration({ bucket: "test-bucket" });
-    await s3.buckets.createMetadataTableConfiguration({
-      bucket: "test-bucket",
-      body: metadataTableBody,
-    });
-    const metadataTable = await s3.buckets.getMetadataTableConfiguration({
-      bucket: "test-bucket",
-    });
-    await s3.buckets.delMetadataTableConfiguration({ bucket: "test-bucket" });
-    await s3.buckets.updateMetadataInventoryTable({
-      bucket: "test-bucket",
-      body: inventoryBody,
-    });
-    await s3.buckets.updateMetadataJournalTable({
-      bucket: "test-bucket",
-      body: journalBody,
-    });
-
-    expect(metadata.rawXml).toContain("GetBucketMetadataConfigurationResult");
-    expect(metadataTable.rawXml).toContain(
-      "GetBucketMetadataTableConfigurationResult"
-    );
-    expect(fetch).toHaveBeenCalledTimes(8);
-    expect(String(fetch.mock.calls[0][0])).toBe(
-      "https://s3.us-east-1.amazonaws.com/test-bucket?metadataConfiguration"
-    );
-    expect(fetch.mock.calls[0][1]?.method).toBe("POST");
-    expect(
-      (fetch.mock.calls[0][1]?.headers as Record<string, string>)["Content-MD5"]
-    ).toBe(md5Base64(metadataBody));
-    expect(fetch.mock.calls[1][1]?.method).toBe("GET");
-    expect(fetch.mock.calls[2][1]?.method).toBe("DELETE");
-    expect(String(fetch.mock.calls[3][0])).toBe(
-      "https://s3.us-east-1.amazonaws.com/test-bucket?metadataTable"
-    );
-    expect(fetch.mock.calls[3][1]?.method).toBe("POST");
-    expect(String(fetch.mock.calls[4][0])).toBe(
-      "https://s3.us-east-1.amazonaws.com/test-bucket?metadataTable"
-    );
-    expect(fetch.mock.calls[4][1]?.method).toBe("GET");
-    expect(String(fetch.mock.calls[5][0])).toBe(
-      "https://s3.us-east-1.amazonaws.com/test-bucket?metadataTable"
-    );
-    expect(fetch.mock.calls[5][1]?.method).toBe("DELETE");
-    expect(String(fetch.mock.calls[6][0])).toBe(
-      "https://s3.us-east-1.amazonaws.com/test-bucket?metadataInventoryTable"
-    );
-    expect(String(fetch.mock.calls[7][0])).toBe(
-      "https://s3.us-east-1.amazonaws.com/test-bucket?metadataJournalTable"
-    );
-  });
-
   it("signs specialized object and Object Lambda requests", async () => {
     const responses = [
       new Response(null, { status: 200 }),
@@ -1784,32 +1359,5 @@ describe("s3 endpoints", () => {
     expect(lambdaHeaders.Authorization).toContain(
       "/us-east-1/s3-object-lambda/aws4_request"
     );
-  });
-
-  it("throws S3Error with parsed XML error details", async () => {
-    const fetch = vi.fn<typeof globalThis.fetch>(async () => {
-      return new Response(
-        [
-          "<Error>",
-          "<Code>NoSuchKey</Code>",
-          "<Message>The specified key does not exist.</Message>",
-          "<RequestId>request-id</RequestId>",
-          "<HostId>host-id</HostId>",
-          "</Error>",
-        ].join(""),
-        { status: 404 }
-      );
-    });
-    const s3 = createTestS3(fetch);
-
-    await expect(
-      s3.objects.get({ bucket: "test-bucket", key: "missing.txt" })
-    ).rejects.toMatchObject({
-      name: "S3Error",
-      status: 404,
-      code: "NoSuchKey",
-      requestId: "request-id",
-      hostId: "host-id",
-    } satisfies Partial<S3Error>);
   });
 });

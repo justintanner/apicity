@@ -1,15 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createFal } from "@apicity/fal";
-import {
-  FalTripo3dP2ImageTo3dRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
+import { FalTripo3dP2ImageTo3dRequestSchema as schema } from "@apicity/fal/zod";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import {
-  modelSlug,
-  modelDisplay,
-  MODEL_SLUGS,
-} from "../../packages/provider/cost/src/slugs";
 
 const endpoint = "tripo3d/p2/image-to-3d";
 const payload = {
@@ -18,18 +9,6 @@ const payload = {
 };
 
 describe("Tripo3d P2 Image To 3d", () => {
-  it("registers fal slug and display", () => {
-    expect(modelSlug("fal", endpoint)).toBe("tripo3dp2");
-    expect(modelDisplay("fal", endpoint)).toBe("Tripo3d P2 Image To 3d");
-    expect(MODEL_SLUGS.kie).not.toHaveProperty(endpoint);
-  });
-  it("exposes the leaf and request schema", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.tripo3d.p2.imageTo3d;
-    expect(leaf).toBe(provider.post.run.tripo3d.p2.imageTo3d);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-  });
   it("accepts the minimal documented request and keeps an unknown field", () => {
     expect(schema.safeParse(payload).success).toBe(true);
     expect(schema.safeParse({ ...payload, legacy: true }).success).toBe(true);

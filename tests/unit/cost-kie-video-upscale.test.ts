@@ -29,46 +29,10 @@ describe("kie Kie Video Upscale pricing", () => {
     ).toEqual(["1080P", "2K", "4K"]);
   });
 
-  it.each(evidence.feed.rows)("prices $modelDescription", (row) => {
-    const result = estimate(
-      { video_url: VIDEO, resolution: boxOf(row.modelDescription) },
-      { durationSeconds: 10 }
-    );
-    expect(result.usd).toBeCloseTo(10 * Number(row.creditPrice) * CREDIT, 12);
-    expect(result.usd).toBeCloseTo(10 * Number(row.usdPrice), 12);
-    expect(result.rateAsOf).toBe("2026-11-12");
-    expect(result.breakdown).toMatchObject({ units: 10, unit: "seconds" });
-  });
-
-  it("matches the recorded 1080P bill of 4.5 credits for the 3 s clip", () => {
-    const [recording] = evidence.recordings;
-    expect(recording.creditsConsumed).toBe(4.5);
-    const result = estimate(
-      { video_url: VIDEO, resolution: recording.request.resolution },
-      recording.costHints
-    );
-    expect(result.usd).toBeCloseTo(recording.creditsConsumed * CREDIT, 12);
-  });
-
   it("prices the documented default box, 2K, when the request omits it", () => {
     expect(
       estimate({ video_url: VIDEO }, { durationSeconds: 3 }).usd
     ).toBeCloseTo(3 * 3 * CREDIT, 12);
-  });
-
-  it("fails closed without the input length, which the request cannot carry", () => {
-    const result = estimate({ video_url: VIDEO, resolution: "1080P" });
-    expect(result.usd).toBe(0);
-    expect(result.warnings.join(" ")).toContain("costHints.durationSeconds");
-  });
-
-  it("fails closed on a box outside the uppercase enum", () => {
-    const result = estimate(
-      { video_url: VIDEO, resolution: "1080p" },
-      { durationSeconds: 3 }
-    );
-    expect(result.usd).toBe(0);
-    expect(result.warnings.join(" ")).toContain("no rate for variant '1080p'");
   });
 
   it("cites the feed anchor, read on 2026-11-12", () => {

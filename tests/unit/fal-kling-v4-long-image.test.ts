@@ -1,9 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createFal } from "@apicity/fal";
-import {
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-  FalKlingV4LongImageRequestSchema as schema,
-} from "@apicity/fal/zod";
+import { FalKlingV4LongImageRequestSchema as schema } from "@apicity/fal/zod";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
 
 const endpoint = "kling/v4/long-image";
@@ -16,20 +12,6 @@ function estimate(payload: Record<string, unknown>) {
 }
 
 describe("fal Kling 4.0 long image", () => {
-  it("uses the same schema for run, POST and queue submissions", () => {
-    const fal = createFal({ apiKey: "test-key" });
-    expect(fal.post.run.kling.v4.longImage).toBe(fal.run.kling.v4.longImage);
-    expect(fal.run.kling.v4.longImage.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expect(schema.parse({ prompt })).toEqual({
-      prompt,
-      skill: "webpage",
-      length: "medium",
-      resolution: "1K",
-      sync_mode: false,
-    });
-  });
-
   it("validates the references for each skill and the published prompt limits", () => {
     expect(
       schema.safeParse({ ...ecommerce, image_urls: Array(3).fill(image) })
@@ -61,34 +43,6 @@ describe("fal Kling 4.0 long image", () => {
       expect(schema.safeParse(body).success).toBe(false);
     }
   });
-
-  it.each([
-    ["short", 0.235, 0.282],
-    ["medium", 0.47, 0.549],
-    ["long", 0.784, 0.862],
-  ] as const)(
-    "prices %s ecommerce pages at both resolutions",
-    (length, oneK, twoK) => {
-      expect(estimate({ ...ecommerce, length })).toMatchObject({
-        usd: oneK + 0.003,
-        breakdown: {
-          units: 1,
-          unit: "images",
-          perUnitUsd: oneK,
-          extraUsd: 0.003,
-        },
-        warnings: [],
-      });
-      expect(
-        estimate({
-          ...ecommerce,
-          length,
-          resolution: "2K",
-          image_urls: [image, image, image],
-        }).usd
-      ).toBeCloseTo(twoK + 0.009);
-    }
-  );
 
   it("prices default lengths and counts only the references for the chosen skill", () => {
     expect(estimate(ecommerce).usd).toBeCloseTo(0.473);

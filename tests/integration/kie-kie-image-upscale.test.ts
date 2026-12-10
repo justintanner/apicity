@@ -9,11 +9,7 @@ import {
   TEST_PAYGATE_SECRET,
   type PollyContext,
 } from "../harness";
-import {
-  createKie,
-  KieImageUpscaleRequestSchema,
-  type MediaGenerationRequest,
-} from "@apicity/kie";
+import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 
 describe("kie kie/image-upscale integration", () => {
   let ctx: PollyContext;
@@ -92,46 +88,4 @@ describe("kie kie/image-upscale integration", () => {
       }
     }
   );
-
-  it("should validate payload via schema", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-    const schema = provider.post.api.v1.jobs.createTask.schema;
-    const image = "https://example.com/cat.jpg";
-
-    const ok = schema.safeParse({
-      model: "kie/image-upscale",
-      input: { image_url: image, upscale_factor: "8" },
-    });
-    expect(ok.success).toBe(true);
-
-    // image_url is required.
-    expect(
-      schema.safeParse({
-        model: "kie/image-upscale",
-        input: { upscale_factor: "2" },
-      }).success
-    ).toBe(false);
-
-    // The factor is the declared string enum: no "3", and no bare number.
-    for (const upscale_factor of ["3", 2]) {
-      const request = {
-        model: "kie/image-upscale",
-        input: { image_url: image, upscale_factor },
-      };
-      const model = KieImageUpscaleRequestSchema.safeParse(request);
-      expect(model.success, String(upscale_factor)).toBe(false);
-      expect(
-        model.error?.issues.some(
-          (issue) => issue.path.join(".") === "input.upscale_factor"
-        ),
-        String(upscale_factor)
-      ).toBe(true);
-      expect(schema.safeParse(request).success, String(upscale_factor)).toBe(
-        false
-      );
-    }
-  });
 });

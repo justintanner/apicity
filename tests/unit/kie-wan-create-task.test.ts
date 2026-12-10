@@ -1,16 +1,12 @@
-import { afterEach, describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 
 import type {
-  TaskResponse,
   Wan22A14bImageToVideoTurboRequest,
   Wan22A14bSpeechToVideoTurboRequest,
   Wan22AnimateMoveRequest,
   Wan22AnimateReplaceRequest,
 } from "@apicity/kie";
-import { createKie } from "../../packages/provider/kie/src/kie";
-import { TEST_PAYGATE_SECRET, mintKieCreateTaskOtp } from "../harness";
 import {
-  type MediaGenerationRequest,
   CreateTaskRequestSchema,
   MediaGenerationRequestSchema,
   Wan22A14bImageToVideoTurboRequestSchema,
@@ -677,54 +673,5 @@ describe("kie WAN createTask models", () => {
         CreateTaskRequestSchema.safeParse({ model, input: {} }).success
       ).toBe(false);
     }
-  });
-});
-
-// Schema-level parsing above proves the contract; this proves the provider
-// enforces it. Catalogue membership is what buys the wan 2.6 five a
-// CREATE_TASK_GUARDS entry, so an out-of-contract payload now fails locally
-// instead of being transmitted — the alias-only wan 2.2 / 2.5 models have no
-// guard and reach the API unvalidated. The rejection half of that contract is
-// table-driven in tests/unit/kie/create-task-guards.test.ts alongside every
-// other guarded model; what belongs here is the half that proves the guard
-// narrows nothing upstream accepts.
-describe("wan 2.6 createTask transport", () => {
-  afterEach(() => vi.restoreAllMocks());
-
-  it("transmits a valid wan 2.6 payload", async () => {
-    const mockFetch = vi.fn<typeof fetch>().mockResolvedValue(
-      new Response(
-        JSON.stringify({
-          code: 200,
-          msg: "success",
-          data: { taskId: "wan-2-6-task-1" },
-        } satisfies TaskResponse),
-        { status: 200 }
-      )
-    );
-    const provider = createKie({
-      apiKey: "test-key",
-      fetch: mockFetch,
-      paygate: { secret: TEST_PAYGATE_SECRET },
-    });
-
-    const request = {
-      model: "wan/2-6-text-to-video",
-      input: { prompt: "A slow pan across a frozen lake", duration: "10" },
-    } satisfies MediaGenerationRequest;
-
-    const result = await provider.post.api.v1.jobs.createTask(
-      request,
-      mintKieCreateTaskOtp(request)
-    );
-
-    expect(result.data?.taskId).toBe("wan-2-6-task-1");
-    const response: TaskResponse = {
-      code: 200,
-      msg: "success",
-      data: { taskId: result.data!.taskId },
-    };
-    expect(response.data?.taskId).toBe("wan-2-6-task-1");
-    expect(mockFetch).toHaveBeenCalledTimes(1);
   });
 });

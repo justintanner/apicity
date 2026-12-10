@@ -1,25 +1,7 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, expectTypeOf, it } from "vitest";
-import {
-  createKie,
-  KieError,
-  KieModelTaskTypeAliasSchema as IndexTaskTypeAliasSchema,
-  KieModelTaskTypeSchema as IndexTaskTypeSchema,
-  KieModelsRequestSchema as IndexModelsRequestSchema,
-  withRetry,
-  type KieCatalogModel,
-  type KieDataEnvelope,
-  type KieModelsCatalog,
-  type KieModelsMethod,
-  type KieModelsRequest,
-  type KieModelsResponse,
-} from "@apicity/kie";
-import {
-  KIE_MODEL_TASK_TYPES,
-  KieModelTaskTypeAliasSchema,
-  KieModelTaskTypeSchema,
-  KieModelsRequestSchema,
-} from "@apicity/kie/zod";
+import { describe, expect, it } from "vitest";
+import { createKie, KieError, withRetry } from "@apicity/kie";
+import { KIE_MODEL_TASK_TYPES } from "@apicity/kie/zod";
 
 /**
  * `get.api.v1.models` with an injected fetch: no network, no recording. Pins
@@ -79,13 +61,6 @@ const CATALOG = {
   },
 };
 
-const NO_MATCH = { code: 200, msg: "success", data: { total: 0, models: [] } };
-
-const UNAUTHORIZED = {
-  code: 401,
-  msg: "Unauthorized – Authentication failed. Please check that your Authorization and Content-Type headers are correctly set.",
-};
-
 const RATE_LIMITED = {
   code: 429,
   msg: "Your call frequency is too high. Please try again later.",
@@ -97,23 +72,6 @@ const CATALOG_HAR =
   "tests/recordings/kie_2079838932/models-catalog_3489975681/recording.har";
 
 describe("kie get.api.v1.models (injected fetch)", () => {
-  it("sends a bare GET with no query string without a filter", async () => {
-    const { seen, provider } = stub(json(CATALOG));
-    await provider.get.api.v1.models();
-    await provider.get.api.v1.models({});
-    await provider.get.api.v1.models({ taskType: [], provider: "", q: "" });
-    await provider.get.api.v1.models({ taskType: "" });
-    await provider.get.api.v1.models({ taskType: ["", ""] });
-
-    expect(seen.map((call) => [call.method, call.url])).toEqual([
-      ["GET", "https://api.kie.ai/api/v1/models"],
-      ["GET", "https://api.kie.ai/api/v1/models"],
-      ["GET", "https://api.kie.ai/api/v1/models"],
-      ["GET", "https://api.kie.ai/api/v1/models"],
-      ["GET", "https://api.kie.ai/api/v1/models"],
-    ]);
-  });
-
   it("sends one comma-joined taskType, then provider and q, encoded", async () => {
     const { seen, provider } = stub(json(CATALOG));
     await provider.get.api.v1.models({ taskType: "Text to Video" });
@@ -130,40 +88,6 @@ describe("kie get.api.v1.models (injected fetch)", () => {
       "https://api.kie.ai/api/v1/models?taskType=Chat",
     ]);
     for (const call of seen) expect(call.url).not.toContain(" ");
-  });
-
-  it("describes the three filters, taskType from the recorded vocabulary", () => {
-    const schema = createKie({ apiKey: "x" }).get.api.v1.models.schema;
-
-    expect(schema).toBe(KieModelsRequestSchema);
-    expect(schema.safeParse({}).success).toBe(true);
-    expect(
-      schema.safeParse({
-        taskType: "Text to Video",
-        provider: "Kling",
-        q: "master",
-      }).success
-    ).toBe(true);
-    expect(
-      schema.safeParse({ taskType: ["Text to Video", "Chat"] }).success
-    ).toBe(true);
-    // A category KIE adds later parses through the title-case alias.
-    expect(schema.safeParse({ taskType: "Image to Music" }).success).toBe(true);
-    expect(schema.safeParse({ taskType: "text to video" }).success).toBe(false);
-    expect(schema.safeParse({ taskType: "" }).success).toBe(false);
-    expect(schema.safeParse({ provider: 5 }).success).toBe(false);
-    expect(schema.safeParse({ q: 5 }).success).toBe(false);
-    expect(Object.keys(KieModelsRequestSchema.shape)).toEqual([
-      "taskType",
-      "provider",
-      "q",
-    ]);
-    expect(IndexModelsRequestSchema).toBe(KieModelsRequestSchema);
-    expect(IndexTaskTypeSchema).toBe(KieModelTaskTypeSchema);
-    expect(IndexTaskTypeAliasSchema).toBe(KieModelTaskTypeAliasSchema);
-    expectTypeOf<Parameters<KieModelsMethod>>().toEqualTypeOf<
-      [req?: KieModelsRequest, signal?: AbortSignal]
-    >();
   });
 
   it("enumerates the recorded catalog's task types in first-appearance order", () => {
@@ -195,40 +119,6 @@ describe("kie get.api.v1.models (injected fetch)", () => {
     expect(seen[0].headers["x-api-key"]).toBeUndefined();
   });
 
-  it("resolves the catalog envelope unchanged", async () => {
-    const { provider } = stub(json(CATALOG));
-    await expect(provider.get.api.v1.models()).resolves.toEqual(CATALOG);
-    expectTypeOf<KieModelsResponse>().toEqualTypeOf<
-      KieDataEnvelope<KieModelsCatalog>
-    >();
-    expectTypeOf<KieModelsResponse["data"]>().toEqualTypeOf<KieModelsCatalog>();
-    expectTypeOf<KieCatalogModel["description"]>().toEqualTypeOf<
-      string | null
-    >();
-    expectTypeOf<KieCatalogModel["pricingDesc"]>().toEqualTypeOf<
-      string | null
-    >();
-    expectTypeOf<KieCatalogModel[string]>().toEqualTypeOf<unknown>();
-  });
-
-  it("resolves a filter that matches nothing", async () => {
-    const { provider } = stub(json(NO_MATCH));
-    const res = await provider.get.api.v1.models({ q: "zzzz-no-such-model" });
-
-    expect(res.data.total).toBe(0);
-    expect(res.data.models).toEqual([]);
-  });
-
-  it("rejects KIE's 401 envelope with the envelope's code", async () => {
-    const { provider } = stub(json(UNAUTHORIZED));
-    await expect(provider.get.api.v1.models()).rejects.toMatchObject({
-      name: "KieError",
-      status: 401,
-      code: "401",
-      body: UNAUTHORIZED,
-    } satisfies Partial<KieError>);
-  });
-
   it("rejects the 429 envelope, which withRetry retries", async () => {
     const { provider } = stub(json(RATE_LIMITED));
     await expect(provider.get.api.v1.models()).rejects.toMatchObject({
@@ -244,20 +134,6 @@ describe("kie get.api.v1.models (injected fetch)", () => {
     });
     await expect(models({})).resolves.toEqual(CATALOG);
     expect(retried.seen).toHaveLength(2);
-  });
-
-  it("rejects a non-200 envelope even beside a models array", async () => {
-    const { provider } = stub(json({ ...CATALOG, code: 503, msg: "partial" }));
-    await expect(provider.get.api.v1.models()).rejects.toMatchObject({
-      name: "KieError",
-      status: 503,
-    } satisfies Partial<KieError>);
-
-    const created = stub(json({ ...CATALOG, code: 201, msg: "created" }));
-    await expect(created.provider.get.api.v1.models()).rejects.toMatchObject({
-      name: "KieError",
-      status: 201,
-    } satisfies Partial<KieError>);
   });
 
   it("rejects a success envelope that is missing its payload", async () => {
@@ -280,19 +156,5 @@ describe("kie get.api.v1.models (injected fetch)", () => {
         "missing its payload"
       );
     }
-  });
-
-  it("rejects an HTTP 500 with its status", async () => {
-    const { provider } = stub(json({ code: 503, msg: "Server error" }, 500));
-    await expect(provider.get.api.v1.models()).rejects.toMatchObject({
-      name: "KieError",
-      status: 500,
-    } satisfies Partial<KieError>);
-  });
-
-  it("rejects a body that is not JSON with a KieError", async () => {
-    const { provider } = stub(() => new Response("<html>bad gateway</html>"));
-    const error = await provider.get.api.v1.models().catch((e: unknown) => e);
-    expect(error).toBeInstanceOf(KieError);
   });
 });

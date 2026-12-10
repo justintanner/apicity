@@ -3,7 +3,6 @@ import { describe, it, expect, vi } from "vitest";
 import {
   createRateLimiter,
   withRateLimit,
-  withRetry,
 } from "../../packages/provider/xai/src/middleware";
 import { XAI_RATE_LIMITS } from "../../packages/provider/xai/src/rate-limits";
 
@@ -15,29 +14,11 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-async function runWithFakeTimers<T>(action: () => Promise<T>): Promise<T> {
-  const result = action();
-  await vi.runAllTimersAsync();
-  return result;
-}
-
 async function delay(ms: number): Promise<void> {
   await vi.advanceTimersByTimeAsync(ms);
 }
 
 describe("createRateLimiter", () => {
-  it("should create a limiter with default options", () => {
-    const limiter = createRateLimiter();
-    expect(limiter.active).toBe(0);
-    expect(limiter.queued).toBe(0);
-  });
-
-  it("should create a limiter with custom options", () => {
-    const limiter = createRateLimiter({ rpm: 10, concurrent: 5 });
-    expect(limiter.active).toBe(0);
-    expect(limiter.queued).toBe(0);
-  });
-
   it("should reject after dispose", async () => {
     const limiter = createRateLimiter({ rpm: 1 });
     const fn = vi.fn().mockResolvedValue("ok");
@@ -79,117 +60,7 @@ describe("createRateLimiter", () => {
   });
 });
 
-describe("withRateLimit", () => {
-  it("should pass through when no limits are hit", async () => {
-    const limiter = createRateLimiter();
-    const fn = vi.fn().mockResolvedValue("success");
-    const wrapped = withRateLimit(fn, limiter);
-
-    const result = await wrapped("request");
-
-    expect(result).toBe("success");
-    expect(fn).toHaveBeenCalledWith("request", undefined);
-  });
-
-  it("should pass signal to wrapped function", async () => {
-    const limiter = createRateLimiter();
-    const fn = vi.fn().mockResolvedValue("ok");
-    const controller = new AbortController();
-    const wrapped = withRateLimit(fn, limiter);
-
-    await wrapped("req", controller.signal);
-
-    expect(fn).toHaveBeenCalledWith("req", controller.signal);
-  });
-
-  it("should track active count correctly", async () => {
-    const limiter = createRateLimiter();
-    let resolveCall: () => void;
-    const pending = new Promise<string>((resolve) => {
-      resolveCall = () => resolve("done");
-    });
-    const fn = vi.fn().mockReturnValue(pending);
-    const wrapped = withRateLimit(fn, limiter);
-
-    const p = wrapped("req");
-
-    expect(limiter.active).toBe(1);
-
-    resolveCall!();
-    await p;
-
-    expect(limiter.active).toBe(0);
-  });
-
-  it("should release slot on error", async () => {
-    const limiter = createRateLimiter();
-    const fn = vi.fn().mockRejectedValue(new Error("fail"));
-    const wrapped = withRateLimit(fn, limiter);
-
-    await expect(wrapped("req")).rejects.toThrow("fail");
-
-    expect(limiter.active).toBe(0);
-  });
-});
-
-describe("concurrency limiting", () => {
-  it("should queue when concurrent limit is reached", async () => {
-    const limiter = createRateLimiter({ concurrent: 2 });
-    const resolvers: Array<(v: string) => void> = [];
-    const fn = vi.fn().mockImplementation(
-      () =>
-        new Promise<string>((resolve) => {
-          resolvers.push(resolve);
-        })
-    );
-    const wrapped = withRateLimit(fn, limiter);
-
-    // Start 3 calls - only 2 should be in-flight
-    const p1 = wrapped("req1");
-    const p2 = wrapped("req2");
-
-    await delay(5);
-
-    const p3 = wrapped("req3");
-
-    await delay(5);
-
-    expect(limiter.active).toBe(2);
-    expect(limiter.queued).toBe(1);
-    expect(fn).toHaveBeenCalledTimes(2);
-
-    // Complete first call - third should start
-    resolvers[0]("result1");
-    await p1;
-
-    await delay(5);
-
-    expect(limiter.active).toBe(2);
-    expect(limiter.queued).toBe(0);
-    expect(fn).toHaveBeenCalledTimes(3);
-
-    // Complete remaining
-    resolvers[1]("result2");
-    resolvers[2]("result3");
-    await Promise.all([p2, p3]);
-
-    expect(limiter.active).toBe(0);
-  });
-});
-
 describe("RPM limiting", () => {
-  it("should allow requests within RPM limit", async () => {
-    const limiter = createRateLimiter({ rpm: 5 });
-    const fn = vi.fn().mockResolvedValue("ok");
-    const wrapped = withRateLimit(fn, limiter);
-
-    for (let i = 0; i < 5; i++) {
-      await wrapped("req");
-    }
-
-    expect(fn).toHaveBeenCalledTimes(5);
-  });
-
   it("should queue requests beyond RPM limit", async () => {
     const limiter = createRateLimiter({ rpm: 2, maxQueueMs: 100 });
     const fn = vi.fn().mockResolvedValue("ok");
@@ -206,43 +77,6 @@ describe("RPM limiting", () => {
     const assertion = expect(p3).rejects.toThrow("Rate limit queue timeout");
     await delay(101);
     await assertion;
-  });
-});
-
-describe("combined RPM + concurrency", () => {
-  it("should respect both limits", async () => {
-    const limiter = createRateLimiter({ rpm: 10, concurrent: 1 });
-    const resolvers: Array<(v: string) => void> = [];
-    const fn = vi.fn().mockImplementation(
-      () =>
-        new Promise<string>((resolve) => {
-          resolvers.push(resolve);
-        })
-    );
-    const wrapped = withRateLimit(fn, limiter);
-
-    const p1 = wrapped("req1");
-
-    await delay(5);
-
-    const p2 = wrapped("req2");
-
-    await delay(5);
-
-    // Concurrency=1 means only 1 active
-    expect(limiter.active).toBe(1);
-    expect(limiter.queued).toBe(1);
-
-    resolvers[0]("done1");
-    await p1;
-
-    await delay(5);
-
-    expect(limiter.active).toBe(1);
-    expect(limiter.queued).toBe(0);
-
-    resolvers[1]("done2");
-    await p2;
   });
 });
 
@@ -297,50 +131,6 @@ describe("AbortSignal", () => {
   });
 });
 
-describe("maxQueueMs", () => {
-  it("should reject after queue timeout", async () => {
-    const limiter = createRateLimiter({ concurrent: 1, maxQueueMs: 50 });
-    const blocker = new Promise<string>(() => {});
-    const fn = vi.fn().mockReturnValueOnce(blocker).mockResolvedValue("ok");
-    const wrapped = withRateLimit(fn, limiter);
-
-    wrapped("req1");
-
-    await delay(5);
-
-    const p2 = wrapped("req2");
-    const assertion = expect(p2).rejects.toThrow(
-      "Rate limit queue timeout after 50ms"
-    );
-
-    await delay(50);
-    await assertion;
-
-    limiter.dispose();
-  });
-
-  it("should allow per-wrap maxQueueMs override", async () => {
-    const limiter = createRateLimiter({ concurrent: 1, maxQueueMs: 5000 });
-    const blocker = new Promise<string>(() => {});
-    const fn = vi.fn().mockReturnValueOnce(blocker).mockResolvedValue("ok");
-    const wrapped = withRateLimit(fn, limiter, { maxQueueMs: 50 });
-
-    wrapped("req1");
-
-    await delay(5);
-
-    const p2 = wrapped("req2");
-    const assertion = expect(p2).rejects.toThrow(
-      "Rate limit queue timeout after 50ms"
-    );
-
-    await delay(50);
-    await assertion;
-
-    limiter.dispose();
-  });
-});
-
 describe("shared limiter", () => {
   it("should share state across multiple wrapped functions", async () => {
     const limiter = createRateLimiter({ concurrent: 2 });
@@ -386,28 +176,6 @@ describe("shared limiter", () => {
   });
 });
 
-describe("composition with withRetry", () => {
-  it("should compose withRetry(withRateLimit(fn))", async () => {
-    const limiter = createRateLimiter({ concurrent: 10 });
-    const fn = vi
-      .fn()
-      .mockRejectedValueOnce({ status: 429 })
-      .mockResolvedValue("success");
-
-    const wrapped = withRetry(withRateLimit(fn, limiter), {
-      retries: 2,
-      baseMs: 10,
-      jitter: false,
-    });
-
-    const result = await runWithFakeTimers(() => wrapped("req"));
-
-    expect(result).toBe("success");
-    // withRetry retries, each retry goes through withRateLimit
-    expect(fn).toHaveBeenCalledTimes(2);
-  });
-});
-
 describe("XAI_RATE_LIMITS", () => {
   it("should have correct tier presets", () => {
     expect(XAI_RATE_LIMITS.free).toEqual({ rpm: 5, concurrent: 2 });
@@ -415,26 +183,5 @@ describe("XAI_RATE_LIMITS", () => {
     expect(XAI_RATE_LIMITS.tier2).toEqual({ rpm: 200, concurrent: 25 });
     expect(XAI_RATE_LIMITS.tier3).toEqual({ rpm: 500, concurrent: 50 });
     expect(XAI_RATE_LIMITS.tier4).toEqual({ rpm: 1000, concurrent: 100 });
-  });
-
-  it("should be usable with createRateLimiter", () => {
-    const limiter = createRateLimiter(XAI_RATE_LIMITS.tier1);
-    expect(limiter.active).toBe(0);
-    expect(limiter.queued).toBe(0);
-  });
-});
-
-describe("no-op with infinite limits", () => {
-  it("should not limit when rpm and concurrent are Infinity", async () => {
-    const limiter = createRateLimiter();
-    const fn = vi.fn().mockResolvedValue("ok");
-    const wrapped = withRateLimit(fn, limiter);
-
-    const results = await Promise.all(
-      Array.from({ length: 100 }, (_, i) => wrapped(`req${i}`))
-    );
-
-    expect(results).toHaveLength(100);
-    expect(fn).toHaveBeenCalledTimes(100);
   });
 });

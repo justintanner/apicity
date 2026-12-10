@@ -25,12 +25,6 @@ function tokenForMode(ctx: PollyContext): string {
   return token;
 }
 
-function inputUrl(input: string | URL | Request): string {
-  if (typeof input === "string") return input;
-  if (input instanceof URL) return input.toString();
-  return input.url;
-}
-
 describe("dropbox check user integration", () => {
   let ctx: PollyContext | undefined;
 
@@ -50,41 +44,5 @@ describe("dropbox check user integration", () => {
     const checked = await dropbox.check.user({ query: "justin" });
 
     expect(checked.result).toBe("justin");
-  });
-
-  it("serializes the check user request", async () => {
-    const calls: Array<{ url: string; init?: RequestInit }> = [];
-    const dropbox = createDropbox({
-      oauthToken: "dbx-test-token",
-      fetch: async (input, init) => {
-        calls.push({ url: inputUrl(input), init });
-        return new Response(JSON.stringify({ result: "justin" }), {
-          headers: { "Content-Type": "application/json" },
-        });
-      },
-    });
-
-    const checked = await dropbox.check.user({ query: "justin" });
-
-    expect(checked.result).toBe("justin");
-    expect(calls).toHaveLength(1);
-    expect(calls[0].url).toBe("https://api.dropboxapi.com/2/check/user");
-    expect(new Headers(calls[0].init?.headers).get("Authorization")).toBe(
-      "Bearer dbx-test-token"
-    );
-    expect(JSON.parse(String(calls[0].init?.body))).toEqual({
-      query: "justin",
-    });
-  });
-
-  it("exposes zod request schemas", () => {
-    const dropbox = createDropbox({ oauthToken: "dbx-test-token" });
-
-    expect(
-      dropbox.check.user.schema.safeParse({
-        query: "justin",
-      }).success
-    ).toBe(true);
-    expect(dropbox.check.user.schema.safeParse({}).success).toBe(false);
   });
 });

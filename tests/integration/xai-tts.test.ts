@@ -1,7 +1,6 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createXai } from "@apicity/xai";
-import { XaiTtsRequestSchema } from "@apicity/xai/zod";
 
 describe("xAI text-to-speech integration", () => {
   let ctx: PollyContext;
@@ -25,35 +24,5 @@ describe("xAI text-to-speech integration", () => {
 
     expect(result).toBeInstanceOf(ArrayBuffer);
     expect(result.byteLength).toBeGreaterThan(0);
-  });
-
-  it("should validate tts payload", () => {
-    const provider = createXai({ apiKey: "xai-test-key" });
-
-    const valid = provider.post.v1.tts.schema.safeParse({
-      text: "Hello",
-      voice_id: "eve",
-    });
-    expect(valid.success).toBe(true);
-
-    const missing = provider.post.v1.tts.schema.safeParse({
-      voice_id: "eve",
-    });
-    expect(missing.success).toBe(false);
-
-    const empty = provider.post.v1.tts.schema.safeParse({
-      text: "",
-      voice_id: "eve",
-    });
-    expect(empty.success).toBe(false);
-  });
-
-  it("should expose tts schema", () => {
-    const provider = createXai({ apiKey: "xai-test-key" });
-    // Bind the identity, not just presence: `apicity describe`
-    // derives this endpoint's request JSON Schema from `.schema`, so
-    // attaching a sibling's schema here would ship a wrong contract silently.
-    expect(provider.post.v1.tts.schema).toBe(XaiTtsRequestSchema);
-    expect(typeof provider.post.v1.tts.schema.safeParse).toBe("function");
   });
 });

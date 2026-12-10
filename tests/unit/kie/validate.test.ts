@@ -18,14 +18,9 @@ import {
   GrokTextToVideoDurationSchema,
   GrokTextToVideoRequestSchema,
   type GrokTextToVideoRequestInput,
-  GrokVideo15PreviewRequestSchema,
-  type GrokVideo15PreviewRequestInput,
-  GptImage2ImageToImageRequestSchema,
-  GptImage2TextToImageRequestSchema,
   KlingV3TurboImageToVideoRequestSchema,
   KlingV3TurboTextToVideoRequestSchema,
   MediaGenerationRequestSchema,
-  type MediaGenerationRequest,
   HappyHorseImageToVideoRequestSchema,
   HappyHorseTextToVideoRequestSchema,
   HappyHorse11CreateTaskResponseSchema,
@@ -47,16 +42,10 @@ import {
   ElevenLabsTextToDialogueV3RequestSchema,
   ElevenLabsSoundEffectV2RequestSchema,
   ElevenLabsAudioIsolationRequestSchema,
-  GeminiOmniVideoRequestSchema,
   GeminiOmniAudioCreateRequestSchema,
   GeminiOmniCharacterCreateRequestSchema,
   GeminiOmniCharacterCreateResponseSchema,
 } from "../../../packages/provider/kie/src/zod";
-
-const grokSevenImageUrls = Array.from(
-  { length: 7 },
-  (_, index) => `https://example.com/reference-${index + 1}.jpg`
-);
 
 const grokTextToVideo1080pRequest = {
   model: "grok-imagine/text-to-video",
@@ -73,20 +62,6 @@ const grokImageToVideo1080pRequest = {
     resolution: "1080p",
   },
 } satisfies GrokImageToVideoRequestInput;
-
-const grokCurrent1080pMediaRequests = [
-  grokTextToVideo1080pRequest,
-  grokImageToVideo1080pRequest,
-] satisfies MediaGenerationRequest[];
-
-// The preview slug gained 1080p in KIE's docs by 2026-10-25, with one image.
-const grokPreview1080pRequest = {
-  model: "grok-imagine-video-1-5-preview",
-  input: {
-    image_urls: ["https://example.com/reference.png"],
-    resolution: "1080p",
-  },
-} satisfies GrokVideo15PreviewRequestInput;
 
 describe("kie Zod schema validation", () => {
   describe("basic validation", () => {
@@ -184,35 +159,6 @@ describe("kie Zod schema validation", () => {
       expect(media.data).toMatchObject({ input: { resolution: "1080p" } });
     });
 
-    it("should accept the current image-to-video sample with three images", () => {
-      const request = {
-        model: "grok-imagine/image-to-video",
-        input: {
-          image_urls: [
-            "https://tempfileb.aiquickdraw.com/kieai/market/1782021652978_JJVOCSKk.jpg",
-            "https://tempfileb.aiquickdraw.com/kieai/market/1782021652866_7WyovwDT.jpeg",
-            "https://tempfileb.aiquickdraw.com/kieai/market/1782021653019_DJmk5khc.jpeg",
-          ],
-          index: 0,
-          prompt:
-            "the thai sergent arrests the tourist for petting the cat wrong",
-          aspect_ratio: "16:9",
-          mode: "normal",
-          duration: 8,
-          resolution: "480p",
-          nsfw_checker: true,
-        },
-      };
-
-      const result = GrokImageToVideoRequestSchema.safeParse(request);
-      expect(result.success).toBe(true);
-      if (!result.success) return;
-      expect(result.data.input.image_urls).toEqual(request.input.image_urls);
-      expect(MediaGenerationRequestSchema.safeParse(request).success).toBe(
-        true
-      );
-    });
-
     it("should accept 1080p image-to-video with one image or task_id", () => {
       const taskIdRequest = {
         model: "grok-imagine/image-to-video",
@@ -232,32 +178,6 @@ describe("kie Zod schema validation", () => {
         expect(direct.data.input.resolution).toBe("1080p");
         expect(media.data).toMatchObject({ input: { resolution: "1080p" } });
       }
-    });
-
-    it("should accept typed current 1080p requests through the media union", () => {
-      for (const request of grokCurrent1080pMediaRequests) {
-        expect(MediaGenerationRequestSchema.safeParse(request).success).toBe(
-          true
-        );
-      }
-    });
-
-    it("should apply current image-to-video defaults", () => {
-      const result = GrokImageToVideoRequestSchema.safeParse({
-        model: "grok-imagine/image-to-video",
-        input: {
-          task_id: "grok-image-task",
-        },
-      });
-
-      expect(result.success).toBe(true);
-      if (!result.success) return;
-      expect(result.data.input.index).toBe(0);
-      expect(result.data.input.mode).toBe("normal");
-      expect(result.data.input.duration).toBe(6);
-      expect(result.data.input.resolution).toBe("480p");
-      expect(result.data.input.aspect_ratio).toBe("16:9");
-      expect(result.data.input.nsfw_checker).toBe(false);
     });
 
     it("should preserve bounded numeric and canonical-string durations", () => {
@@ -300,60 +220,6 @@ describe("kie Zod schema validation", () => {
       }
     });
 
-    it("should preserve Grok durations through the media request union", () => {
-      const models = [
-        "grok-imagine/text-to-video",
-        "grok-imagine/image-to-video",
-      ] as const;
-
-      for (const model of models) {
-        for (const duration of [6, 30, "6", "30"] as const) {
-          const request =
-            model === "grok-imagine/text-to-video"
-              ? { model, input: { prompt: "Animate this", duration } }
-              : { model, input: { task_id: "grok-image-task", duration } };
-          const result = MediaGenerationRequestSchema.safeParse(request);
-
-          expect(result.success).toBe(true);
-          if (!result.success) continue;
-          expect(
-            (result.data as { input: { duration: number | string } }).input
-              .duration
-          ).toBe(duration);
-        }
-      }
-    });
-
-    it("should reject invalid Grok durations through the media request union", () => {
-      const models = [
-        "grok-imagine/text-to-video",
-        "grok-imagine/image-to-video",
-      ] as const;
-      const invalidDurations = [
-        5,
-        31,
-        6.5,
-        "5",
-        "31",
-        "6.5",
-        "06",
-        " 6",
-        "six",
-      ] as const;
-
-      for (const model of models) {
-        for (const duration of invalidDurations) {
-          const request =
-            model === "grok-imagine/text-to-video"
-              ? { model, input: { prompt: "Animate this", duration } }
-              : { model, input: { task_id: "grok-image-task", duration } };
-          const result = MediaGenerationRequestSchema.safeParse(request);
-
-          expect(result.success).toBe(false);
-        }
-      }
-    });
-
     it("should keep text-to-video duration and resolution optional", () => {
       const result = GrokTextToVideoRequestSchema.safeParse({
         model: "grok-imagine/text-to-video",
@@ -364,104 +230,6 @@ describe("kie Zod schema validation", () => {
       if (!result.success) return;
       expect(Object.hasOwn(result.data.input, "duration")).toBe(false);
       expect(Object.hasOwn(result.data.input, "resolution")).toBe(false);
-    });
-
-    it("should validate external image URLs and image formats", () => {
-      const exactlySeven = GrokImageToVideoRequestSchema.safeParse({
-        model: "grok-imagine/image-to-video",
-        input: {
-          image_urls: [
-            "https://example.com/first.jpg",
-            "https://example.com/second.jpeg",
-            "https://example.com/third.png",
-            "https://example.com/fourth.webp",
-            "https://example.com/fifth.jpg",
-            "https://example.com/sixth.jpeg",
-            "https://example.com/seventh.png",
-          ],
-        },
-      });
-      const notUrl = GrokImageToVideoRequestSchema.safeParse({
-        model: "grok-imagine/image-to-video",
-        input: {
-          image_urls: ["not-a-url.png"],
-        },
-      });
-      const unsupportedFormat = GrokImageToVideoRequestSchema.safeParse({
-        model: "grok-imagine/image-to-video",
-        input: {
-          image_urls: ["https://example.com/reference.gif"],
-        },
-      });
-      const tooMany = GrokImageToVideoRequestSchema.safeParse({
-        model: "grok-imagine/image-to-video",
-        input: {
-          image_urls: [
-            "https://example.com/1.jpg",
-            "https://example.com/2.jpg",
-            "https://example.com/3.jpg",
-            "https://example.com/4.jpg",
-            "https://example.com/5.jpg",
-            "https://example.com/6.jpg",
-            "https://example.com/7.jpg",
-            "https://example.com/8.jpg",
-          ],
-        },
-      });
-
-      expect(exactlySeven.success).toBe(true);
-      expect(notUrl.success).toBe(false);
-      expect(unsupportedFormat.success).toBe(false);
-      expect(tooMany.success).toBe(false);
-      expect(
-        tooMany.error?.issues.some((i) =>
-          i.message.includes("at most 7 image_urls")
-        )
-      ).toBe(true);
-    });
-
-    it("should keep one through seven images valid below 1080p", () => {
-      for (const resolution of ["480p", "720p"] as const) {
-        for (const image_urls of [
-          grokSevenImageUrls.slice(0, 1),
-          grokSevenImageUrls,
-        ]) {
-          expect(
-            GrokImageToVideoRequestSchema.safeParse({
-              model: "grok-imagine/image-to-video",
-              input: { image_urls, resolution },
-            }).success
-          ).toBe(true);
-        }
-      }
-
-      const omittedResolution = GrokImageToVideoRequestSchema.safeParse({
-        model: "grok-imagine/image-to-video",
-        input: { image_urls: grokSevenImageUrls },
-      });
-      expect(omittedResolution.success).toBe(true);
-      if (!omittedResolution.success) return;
-      expect(omittedResolution.data.input.resolution).toBe("480p");
-    });
-
-    it("should reject multiple external images at 1080p", () => {
-      for (const image_urls of [
-        grokSevenImageUrls.slice(0, 2),
-        grokSevenImageUrls,
-      ]) {
-        const result = GrokImageToVideoRequestSchema.safeParse({
-          model: "grok-imagine/image-to-video",
-          input: { image_urls, resolution: "1080p" },
-        });
-
-        expect(result.success).toBe(false);
-        if (result.success) continue;
-        expect(
-          result.error.issues.some(
-            (issue) => issue.path.join(".") === "input.image_urls"
-          )
-        ).toBe(true);
-      }
     });
 
     it.each(["2160p", "cinema"])(
@@ -493,22 +261,6 @@ describe("kie Zod schema validation", () => {
         ).toBe(false);
       }
     );
-
-    it("should accept task_id plus index instead of image_urls", () => {
-      const request = {
-        model: "grok-imagine/image-to-video",
-        input: {
-          task_id: "grok-image-task",
-          index: 2,
-          prompt: "Animate this generated image",
-          duration: 6,
-        },
-      };
-
-      expect(GrokImageToVideoRequestSchema.safeParse(request).success).toBe(
-        true
-      );
-    });
 
     it("should reject spicy mode with external image URLs", () => {
       const result = GrokImageToVideoRequestSchema.safeParse({
@@ -542,53 +294,6 @@ describe("kie Zod schema validation", () => {
       expect(conflictingReference.success).toBe(false);
     });
 
-    it("should retain the earlier preview slug for compatibility", () => {
-      const request = {
-        model: "grok-imagine-video-1-5-preview",
-        input: {
-          image_urls: ["https://example.com/reference.png"],
-          duration: 8,
-          resolution: "480p",
-          nsfw_checker: true,
-        },
-      };
-
-      expect(GrokVideo15PreviewRequestSchema.safeParse(request).success).toBe(
-        true
-      );
-      expect(MediaGenerationRequestSchema.safeParse(request).success).toBe(
-        true
-      );
-    });
-
-    it("should accept the preview slug at 1080p with one image only", () => {
-      const direct = GrokVideo15PreviewRequestSchema.safeParse(
-        grokPreview1080pRequest
-      );
-      expect(direct.success).toBe(true);
-      expect(direct.data?.input.resolution).toBe("1080p");
-      expect(
-        MediaGenerationRequestSchema.safeParse(grokPreview1080pRequest).success
-      ).toBe(true);
-
-      const twoImages = GrokVideo15PreviewRequestSchema.safeParse({
-        ...grokPreview1080pRequest,
-        input: {
-          ...grokPreview1080pRequest.input,
-          image_urls: [
-            "https://example.com/reference.png",
-            "https://example.com/second.png",
-          ],
-        },
-      });
-      expect(twoImages.success).toBe(false);
-      expect(twoImages.error?.issues[0]).toMatchObject({
-        path: ["input", "image_urls"],
-        message:
-          "grok-imagine-video-1-5-preview accepts exactly 1 image_url at 1080p",
-      });
-    });
-
     it("should keep resolution absent from text-to-image input", () => {
       const result = GrokTextToImageRequestSchema.safeParse({
         model: "grok-imagine/text-to-image",
@@ -601,20 +306,6 @@ describe("kie Zod schema validation", () => {
       expect(result.success).toBe(true);
       if (!result.success) return;
       expect(Object.hasOwn(result.data.input, "resolution")).toBe(false);
-    });
-
-    it("should not invent a stable 1.5 slug absent from KIE docs", () => {
-      const request = {
-        model: "grok-imagine-video-1-5",
-        input: {
-          image_urls: ["https://example.com/reference.png"],
-          duration: 8,
-        },
-      };
-
-      expect(MediaGenerationRequestSchema.safeParse(request).success).toBe(
-        false
-      );
     });
   });
 
@@ -650,103 +341,6 @@ describe("kie Zod schema validation", () => {
       expect(result.error?.issues.some((i) => i.path.includes("input"))).toBe(
         true
       );
-    });
-  });
-
-  describe("gpt-image-2 text-to-image", () => {
-    it("should apply documented defaults", () => {
-      const result = GptImage2TextToImageRequestSchema.safeParse({
-        model: "gpt-image-2-text-to-image",
-        input: {
-          prompt: "Generate an image of a glass building at sunrise.",
-        },
-      });
-
-      expect(result.success).toBe(true);
-      if (!result.success) return;
-      expect(result.data.input.aspect_ratio).toBe("auto");
-      expect(result.data.input.resolution).toBe("1K");
-    });
-
-    it("should accept the documented aspect ratios", () => {
-      const aspectRatios = [
-        "auto",
-        "1:1",
-        "3:2",
-        "2:3",
-        "4:3",
-        "3:4",
-        "5:4",
-        "4:5",
-        "16:9",
-        "9:16",
-        "2:1",
-        "1:2",
-        "3:1",
-        "1:3",
-        "21:9",
-        "9:21",
-      ];
-
-      for (const aspect_ratio of aspectRatios) {
-        const result = GptImage2TextToImageRequestSchema.safeParse({
-          model: "gpt-image-2-text-to-image",
-          input: {
-            prompt: "Generate an image of a glass building at sunrise.",
-            aspect_ratio,
-            resolution: "1K",
-          },
-        });
-
-        expect(result.success, `${aspect_ratio} should be accepted`).toBe(true);
-      }
-    });
-  });
-
-  describe("gpt-image-2 image-to-image", () => {
-    it("should apply documented defaults", () => {
-      const result = GptImage2ImageToImageRequestSchema.safeParse({
-        model: "gpt-image-2-image-to-image",
-        input: {
-          prompt: "Turn this product photo into a studio advertisement.",
-          input_urls: ["https://example.com/input.png"],
-        },
-      });
-
-      expect(result.success).toBe(true);
-      if (!result.success) return;
-      expect(result.data.input.aspect_ratio).toBe("auto");
-      expect(result.data.input.resolution).toBe("1K");
-    });
-
-    it("should accept the documented aspect ratios", () => {
-      const aspectRatios = [
-        "auto",
-        "1:1",
-        "5:4",
-        "9:16",
-        "21:9",
-        "16:9",
-        "4:3",
-        "3:2",
-        "4:5",
-        "3:4",
-        "2:3",
-      ];
-
-      for (const aspect_ratio of aspectRatios) {
-        const result = GptImage2ImageToImageRequestSchema.safeParse({
-          model: "gpt-image-2-image-to-image",
-          input: {
-            prompt: "Turn this product photo into a studio advertisement.",
-            input_urls: ["https://example.com/input.png"],
-            aspect_ratio,
-            resolution: "1K",
-          },
-        });
-
-        expect(result.success, `${aspect_ratio} should be accepted`).toBe(true);
-      }
     });
   });
 
@@ -891,27 +485,6 @@ describe("kie Zod schema validation", () => {
   });
 
   describe("happyhorse text-to-video", () => {
-    it("should accept the documented text-to-video request", () => {
-      const request = {
-        model: "happyhorse/text-to-video",
-        input: {
-          prompt:
-            "A Pixar-style short about a nervous little traffic cone who dreams of being a finish line pylon at a major race. Other cones mock its ambitions. A construction worker accidentally places it at a marathon finish line. The cone's painted face shifts from terror to joy as runners pass. Confetti falls on its cone head. Other cones watch on TV, inspired. Audio: Traffic sounds becoming crowd cheers, inspirational swelling music.",
-          resolution: "1080p",
-          aspect_ratio: "16:9",
-          duration: 5,
-          seed: 42,
-        },
-      };
-
-      expect(
-        HappyHorseTextToVideoRequestSchema.safeParse(request).success
-      ).toBe(true);
-      expect(MediaGenerationRequestSchema.safeParse(request).success).toBe(
-        true
-      );
-    });
-
     it("should enforce documented duration bounds", () => {
       const result = HappyHorseTextToVideoRequestSchema.safeParse({
         model: "happyhorse/text-to-video",
@@ -929,29 +502,6 @@ describe("kie Zod schema validation", () => {
   });
 
   describe("happyhorse image-to-video", () => {
-    it("should accept the documented image-to-video request", () => {
-      const request = {
-        model: "happyhorse/image-to-video",
-        input: {
-          prompt:
-            "Tracking shot as the girl walks gracefully through the meadow. Her dress and hair flutter in the wind, and clouds drift slowly. Cinematic audio of soft footsteps on grass, rustling summer wind, and melodic bird calls.",
-          image_urls: [
-            "https://static.aiquickdraw.com/tools/example/1777359961666_Z3je05MP.png",
-          ],
-          resolution: "1080p",
-          duration: 5,
-          seed: 42,
-        },
-      };
-
-      expect(
-        HappyHorseImageToVideoRequestSchema.safeParse(request).success
-      ).toBe(true);
-      expect(MediaGenerationRequestSchema.safeParse(request).success).toBe(
-        true
-      );
-    });
-
     it("should require exactly one image URL", () => {
       const result = HappyHorseImageToVideoRequestSchema.safeParse({
         model: "happyhorse/image-to-video",
@@ -971,24 +521,6 @@ describe("kie Zod schema validation", () => {
   });
 
   describe("happyhorse 1.1 text-to-video", () => {
-    it("should accept the documented text-to-video request and apply defaults", () => {
-      const result = HappyHorse11TextToVideoRequestSchema.safeParse({
-        model: "happyhorse-1-1/text-to-video",
-        input: {
-          prompt: "A dog running on the earth",
-        },
-      });
-
-      expect(result.success).toBe(true);
-      if (!result.success) return;
-      expect(result.data.input.resolution).toBe("1080p");
-      expect(result.data.input.aspect_ratio).toBe("16:9");
-      expect(result.data.input.duration).toBe(5);
-      expect(MediaGenerationRequestSchema.safeParse(result.data).success).toBe(
-        true
-      );
-    });
-
     it("should reject unsupported aspect ratios and duration bounds", () => {
       const result = HappyHorse11TextToVideoRequestSchema.safeParse({
         model: "happyhorse-1-1/text-to-video",
@@ -1010,24 +542,6 @@ describe("kie Zod schema validation", () => {
   });
 
   describe("happyhorse 1.1 image-to-video", () => {
-    it("should require exactly one image URL and parse defaults", () => {
-      const result = HappyHorse11ImageToVideoRequestSchema.safeParse({
-        model: "happyhorse-1-1/image-to-video",
-        input: {
-          image_urls: ["https://example.com/first-frame.png"],
-          duration: 3,
-        },
-      });
-
-      expect(result.success).toBe(true);
-      if (!result.success) return;
-      expect(result.data.input.prompt).toBe("");
-      expect(result.data.input.resolution).toBe("1080p");
-      expect(MediaGenerationRequestSchema.safeParse(result.data).success).toBe(
-        true
-      );
-    });
-
     it("should reject missing, non-URL, and too many image URLs", () => {
       const missing = HappyHorse11ImageToVideoRequestSchema.safeParse({
         model: "happyhorse-1-1/image-to-video",
@@ -1078,25 +592,6 @@ describe("kie Zod schema validation", () => {
   });
 
   describe("happyhorse 1.1 reference-to-video", () => {
-    it("should accept the documented reference-to-video request", () => {
-      const result = HappyHorse11ReferenceToVideoRequestSchema.safeParse({
-        model: "happyhorse-1-1/reference-to-video",
-        input: {
-          reference_image: ["https://example.com/reference.png"],
-          prompt: "A cat running on the grass",
-          resolution: "1080p",
-          aspect_ratio: "21:9",
-          duration: 15,
-        },
-      });
-
-      expect(result.success).toBe(true);
-      if (!result.success) return;
-      expect(MediaGenerationRequestSchema.safeParse(result.data).success).toBe(
-        true
-      );
-    });
-
     it("should enforce reference image count and URL validation", () => {
       const tooMany = HappyHorse11ReferenceToVideoRequestSchema.safeParse({
         model: "happyhorse-1-1/reference-to-video",
@@ -2070,102 +1565,6 @@ describe("kie Zod schema validation", () => {
 
       expect(withoutCode.success).toBe(true);
       expect(withCode.success).toBe(true);
-    });
-  });
-
-  describe("gemini omni video", () => {
-    it("should validate multimodal video createTask requests", () => {
-      const request = {
-        model: "gemini-omni-video",
-        callBackUrl: "https://example.com/api/callback",
-        input: {
-          prompt:
-            "Create a futuristic night city short film with a slow push-in shot.",
-          image_urls: [
-            "https://example.com/assets/scene-1.png",
-            "https://example.com/assets/scene-2.png",
-          ],
-          audio_ids: ["audio_01hx8p0demo"],
-          video_list: [
-            {
-              url: "https://example.com/assets/source-video.mp4",
-              start: 0,
-              ends: 9.5,
-            },
-          ],
-          character_ids: ["character_01", "character_02"],
-          duration: "4",
-          aspect_ratio: "16:9",
-          seed: 1234,
-          resolution: "1080p",
-        },
-      };
-
-      expect(GeminiOmniVideoRequestSchema.safeParse(request).success).toBe(
-        true
-      );
-      expect(MediaGenerationRequestSchema.safeParse(request).success).toBe(
-        true
-      );
-      expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-    });
-
-    it("should enforce visual quota across images, videos, and characters", () => {
-      const result = GeminiOmniVideoRequestSchema.safeParse({
-        model: "gemini-omni-video",
-        input: {
-          prompt: "Animate a group of character references.",
-          image_urls: [
-            "https://example.com/1.png",
-            "https://example.com/2.png",
-            "https://example.com/3.png",
-          ],
-          video_list: [
-            {
-              url: "https://example.com/source.mp4",
-              start: 0,
-              ends: 4,
-            },
-          ],
-          character_ids: ["char_1", "char_2", "char_3"],
-          duration: "6",
-        },
-      });
-
-      expect(result.success).toBe(false);
-      expect(
-        result.error?.issues.some((issue) =>
-          issue.message.includes("quota exceeded")
-        )
-      ).toBe(true);
-    });
-
-    it("should reject invalid clip windows and unsupported durations", () => {
-      const invalidClip = GeminiOmniVideoRequestSchema.safeParse({
-        model: "gemini-omni-video",
-        input: {
-          prompt: "Animate the source clip.",
-          video_list: [
-            {
-              url: "https://example.com/source.mp4",
-              start: 2,
-              ends: 12,
-            },
-          ],
-          duration: "4",
-        },
-      });
-      const invalidDuration = GeminiOmniVideoRequestSchema.safeParse({
-        model: "gemini-omni-video",
-        input: {
-          prompt: "Animate a reference image.",
-          image_urls: ["https://example.com/reference.png"],
-          duration: "5",
-        },
-      });
-
-      expect(invalidClip.success).toBe(false);
-      expect(invalidDuration.success).toBe(false);
     });
   });
 

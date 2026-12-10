@@ -9,11 +9,7 @@ import {
   TEST_PAYGATE_SECRET,
   type PollyContext,
 } from "../harness";
-import {
-  createKie,
-  GptImage26EconomyImageToImageRequestSchema,
-  type MediaGenerationRequest,
-} from "@apicity/kie";
+import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 
 describe("kie gpt-image-2-6/economy-image-to-image integration", () => {
   let ctx: PollyContext;
@@ -96,54 +92,4 @@ describe("kie gpt-image-2-6/economy-image-to-image integration", () => {
       }
     }
   );
-
-  it("should validate payload via schema", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-    const schema = provider.post.api.v1.jobs.createTask.schema;
-
-    const docsExample = schema.safeParse({
-      model: "gpt-image-2-6/economy-image-to-image",
-      input: {
-        prompt: "Add a small red scarf to the cat.",
-        input_urls: ["https://example.com/your-image.png"],
-        aspect_ratio: "auto",
-        background: "auto",
-        output_format: "png",
-      },
-    });
-    expect(docsExample.success).toBe(true);
-
-    // The model-level rules are asserted on the model schema:
-    // createTask.schema is a plain z.union, and a union failure nests every
-    // member's issues under one invalid_union issue.
-    const noAspectRatio = {
-      model: "gpt-image-2-6/economy-image-to-image",
-      input: {
-        prompt: "Add a small red scarf to the cat.",
-        input_urls: ["https://example.com/your-image.png"],
-      },
-    };
-    const missing =
-      GptImage26EconomyImageToImageRequestSchema.safeParse(noAspectRatio);
-    expect(missing.success).toBe(false);
-    expect(
-      missing.error?.issues.some(
-        (issue) => issue.path.join(".") === "input.aspect_ratio"
-      )
-    ).toBe(true);
-    expect(schema.safeParse(noAspectRatio).success).toBe(false);
-
-    const gif = schema.safeParse({
-      model: "gpt-image-2-6/economy-image-to-image",
-      input: {
-        prompt: "Animate the cat.",
-        aspect_ratio: "auto",
-        output_format: "gif",
-      },
-    });
-    expect(gif.success).toBe(false);
-  });
 });

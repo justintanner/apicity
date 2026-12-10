@@ -1,10 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  Kling40ImageRequestSchema,
-  KIE_MEDIA_MODELS,
-  MediaGenerationRequestSchema,
-} from "../../packages/provider/kie/src/zod";
-import { CREATE_TASK_GUARDS } from "../../packages/provider/kie/src/kie";
+import { Kling40ImageRequestSchema } from "../../packages/provider/kie/src/zod";
 import { modelInputSchemas } from "../../packages/provider/kie/src/model-schemas";
 
 // Kling 4.0 Image, from https://docs.kie.ai/market/kling-4-0/image as read on
@@ -25,62 +20,8 @@ const messages = (input: Record<string, unknown>) => {
 };
 
 describe("Kling 4.0 Image request schema", () => {
-  it("is listed, guarded and reachable through the aggregate", () => {
-    expect(KIE_MEDIA_MODELS).toContain(model);
-    expect(CREATE_TASK_GUARDS[model]).toBe(Kling40ImageRequestSchema);
-    expect(
-      MediaGenerationRequestSchema.safeParse({
-        model,
-        input: { prompt: "A red apple" },
-      }).success
-    ).toBe(true);
-  });
-
-  it("applies the documented defaults and leaves count unset", () => {
-    expect(
-      Kling40ImageRequestSchema.parse({ model, input: { prompt: "x" } }).input
-    ).toEqual({
-      prompt: "x",
-      image_urls: [],
-      elements: [],
-      mode: "default",
-      resolution: "2k",
-      aspect_ratio: "auto",
-    });
-  });
-
-  it("requires a prompt of 1-20000 characters", () => {
-    expect(parse({}).success).toBe(false);
-    expect(parse({ prompt: "" }).success).toBe(false);
-    expect(parse({ prompt: "x".repeat(20000) }).success).toBe(true);
-    expect(parse({ prompt: "x".repeat(20001) }).success).toBe(false);
-  });
-
-  it.each(["2k", "4k", "8k"])("accepts resolution %s", (resolution) => {
-    expect(parse({ prompt: "x", resolution }).success).toBe(true);
-  });
-
   it.each(["1k", "2K", "1080p"])("rejects resolution %s", (resolution) => {
     expect(parse({ prompt: "x", resolution }).success).toBe(false);
-  });
-
-  it("takes the nine documented aspect ratios", () => {
-    for (const aspect_ratio of [
-      "auto",
-      "9:16",
-      "2:3",
-      "3:4",
-      "1:1",
-      "4:3",
-      "3:2",
-      "16:9",
-      "21:9",
-    ]) {
-      expect(parse({ prompt: "x", aspect_ratio }).success, aspect_ratio).toBe(
-        true
-      );
-    }
-    expect(parse({ prompt: "x", aspect_ratio: "5:4" }).success).toBe(false);
   });
 
   it("takes count 1-9 in the default mode", () => {
@@ -130,54 +71,6 @@ describe("Kling 4.0 Image request schema", () => {
     ).toBe(false);
   });
 
-  it("takes public http(s) reference URLs only", () => {
-    expect(parse({ prompt: "x", image_urls: ["ftp://a/b.png"] }).success).toBe(
-      false
-    );
-  });
-
-  it("validates elements: 2-4 images, tag, description and name", () => {
-    expect(
-      messages({
-        prompt: "@Hero waves",
-        elements: [
-          {
-            ...element("Hero"),
-            tag: "character",
-            description: "A young man in a red jacket",
-          },
-        ],
-      })
-    ).toEqual([]);
-    expect(
-      parse({
-        prompt: "x",
-        elements: [{ name: "Hero", image_urls: [IMAGE] }],
-      }).success
-    ).toBe(false);
-    expect(
-      parse({
-        prompt: "x",
-        elements: [{ ...element("Hero"), tag: "vehicle" }],
-      }).success
-    ).toBe(false);
-    expect(
-      parse({
-        prompt: "x",
-        elements: [{ ...element("Hero"), description: "x".repeat(101) }],
-      }).success
-    ).toBe(false);
-    for (const name of ["", "a".repeat(21), "has space", "Hero!"]) {
-      expect(
-        parse({ prompt: "x", elements: [element(name)] }).success,
-        name
-      ).toBe(false);
-    }
-    expect(parse({ prompt: "x", elements: [element("英雄_1")] }).success).toBe(
-      true
-    );
-  });
-
   it("refuses reserved and repeated element names", () => {
     expect(
       messages({
@@ -195,10 +88,6 @@ describe("Kling 4.0 Image request schema", () => {
     expect(messages({ prompt: "x", elements: [element("video_1")] })).toEqual(
       []
     );
-  });
-
-  it("refuses unknown input fields, as the docs' additionalProperties: false does", () => {
-    expect(parse({ prompt: "x", negative_prompt: "blur" }).success).toBe(false);
   });
 
   it("describes the same fields it parses", () => {

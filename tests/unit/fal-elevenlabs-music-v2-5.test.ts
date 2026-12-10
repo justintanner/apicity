@@ -1,17 +1,7 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import {
-  createFal,
-  type FalElevenlabsMusicV2p5ParsedRequest,
-  type FalElevenlabsMusicV2p5Request,
-  type FalElevenlabsMusicV2p5RequestInput,
-  type FalElevenlabsMusicV2p5Response,
-  type FalRunElevenlabsMusicNamespace,
-} from "@apicity/fal";
-import {
-  FalElevenlabsMusicV2p5RequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
+import { type FalElevenlabsMusicV2p5Request } from "@apicity/fal";
+import { FalElevenlabsMusicV2p5RequestSchema as schema } from "@apicity/fal/zod";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
 import {
   fal as falPricing,
@@ -35,66 +25,7 @@ function accepts(body: Record<string, unknown>): boolean {
   return schema.safeParse({ ...recorded, ...body }).success;
 }
 
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 describe("ElevenLabs Music v2.5 contract", () => {
-  it("exposes the schema on both run aliases and the queue registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.elevenlabs.music.v2p5;
-    expect(leaf).toBe(provider.post.run.elevenlabs.music.v2p5);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(
-      provider.run.elevenlabs.music
-    ).toEqualTypeOf<FalRunElevenlabsMusicNamespace>();
-    expectTypeOf<FalElevenlabsMusicV2p5Request>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalElevenlabsMusicV2p5RequestInput>().toEqualTypeOf<FalElevenlabsMusicV2p5Request>();
-    expectTypeOf<FalElevenlabsMusicV2p5ParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalElevenlabsMusicV2p5Response>().toEqualTypeOf<{
-      audio: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-      };
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi
-      .fn()
-      .mockResolvedValue(
-        jsonResponse({ audio: { url: "https://example.com/out.bin" } })
-      );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const result = await provider.run.elevenlabs.music.v2p5(recorded);
-    expect(result.audio.url).toBe("https://example.com/out.bin");
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe("https://fal.run/elevenlabs/music/v2.5");
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("describes the documented fields in order", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "prompt",

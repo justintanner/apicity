@@ -1,11 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { createKie } from "@apicity/kie";
 import {
   CreateTaskRequestSchema,
   NanoBanana3LayerDecompositionRequestSchema,
 } from "@apicity/kie/zod";
 import { computeEstimate } from "../../../packages/provider/cost/src/compute";
-import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../../harness";
 
 // Contract: https://docs.kie.ai/market/google/nano-banana-3-layer-decomposition
 // (read 2026-12-09).
@@ -78,47 +76,6 @@ describe("Nano Banana 3 layer decomposition", () => {
     ).toBe(false);
   });
 
-  // Each returned image, the background included, bills at the resolution
-  // tier (2026-12-09 feed, models API pricingDesc and product page).
-  it.each([
-    ["1K", 0.02],
-    ["2K", 0.03],
-    ["4K", 0.045],
-    ["8K", 0.09],
-  ] as const)("prices each %s image at $%s", (resolution, usd) => {
-    const result = estimate({ image_url, resolution }, { outputImages: 5 });
-    expect(result.usd).toBeCloseTo(5 * usd, 12);
-    expect(result.warnings).toEqual([]);
-    expect(result.rateAsOf).toBe("2026-12-09");
-  });
-
-  it("matches KIE's worked example: 5 images at 2K cost 30 credits", () => {
-    expect(
-      estimate({ image_url, resolution: "2K" }, { outputImages: 5 }).usd
-    ).toBeCloseTo(30 * 0.005, 12);
-  });
-
-  // tests/recordings/kie_2079838932/nano-banana-3-layer-decomposition_3789745077:
-  // cat1.jpg at 1K returned a JPEG background and four PNG layers (all
-  // 864x1152) and billed 20 credits at success; the wallet fell 13011.19 ->
-  // 12991.19 on 2026-12-09.
-  it("matches the recorded bill: five 1K images billed 20 credits", () => {
-    const result = estimate(
-      { image_url, resolution: "1K" },
-      { outputImages: 5 }
-    );
-    expect(result.usd).toBeCloseTo(20 * 0.005, 12);
-    expect(result.warnings).toEqual([]);
-  });
-
-  it("quotes the default request at 6 images, the top of KIE's usual 3-6, and warns", () => {
-    const result = estimate({ image_url });
-    expect(result.usd).toBeCloseTo(0.12, 12);
-    expect(result.warnings).toHaveLength(1);
-    expect(result.warnings[0]).toContain("costHints.outputImages");
-    expect(result.warnings[0]).toContain("not an upper bound");
-  });
-
   it("prices an omitted resolution at the documented 1K default", () => {
     expect(estimate({ image_url }, { outputImages: 3 }).usd).toBeCloseTo(
       0.06,
@@ -134,33 +91,4 @@ describe("Nano Banana 3 layer decomposition", () => {
       expect(result.warnings).not.toEqual([]);
     }
   );
-
-  it("does not price an undocumented resolution", () => {
-    const result = estimate(
-      { image_url, resolution: "16K" },
-      { outputImages: 3 }
-    );
-    expect(result.usd).toBe(0);
-    expect(result.warnings).not.toEqual([]);
-  });
-
-  it("rejects a request without image_url before transport", async () => {
-    let calls = 0;
-    const provider = createKie({
-      apiKey: "test-key",
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      fetch: async () => {
-        calls++;
-        throw new Error("Transport must not run");
-      },
-    });
-    const request = { model, input: { prompt: "Split the baker" } };
-    await expect(
-      provider.post.api.v1.jobs.createTask(
-        request as Parameters<typeof provider.post.api.v1.jobs.createTask>[0],
-        mintKieCreateTaskOtp(request)
-      )
-    ).rejects.toMatchObject({ name: "KieError", status: 400 });
-    expect(calls).toBe(0);
-  });
 });

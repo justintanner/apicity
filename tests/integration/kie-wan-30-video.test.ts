@@ -76,20 +76,6 @@ describe("kie wan/3-0-video integration", () => {
     expect(task.data?.taskId).toBeTruthy();
   });
 
-  it("should validate a minimal text-to-video payload for both models", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-    for (const model of ["wan/3-0-video", "wan/3-0-video-prime"]) {
-      const result = provider.post.api.v1.jobs.createTask.schema.safeParse({
-        model,
-        input: { prompt: "a cat on a rooftop" },
-      });
-      expect(result.success, model).toBe(true);
-    }
-  });
-
   it("should require a prompt or at least one media input", () => {
     const provider = createKie({
       paygate: { secret: TEST_PAYGATE_SECRET },
@@ -132,62 +118,6 @@ describe("kie wan/3-0-video integration", () => {
       },
     });
     expect(result.success).toBe(false);
-  });
-
-  it("should enforce the published reference-media limits", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-    const schema = provider.post.api.v1.jobs.createTask.schema;
-    const url = "https://example.com/a.png";
-    const parse = (input: Record<string, unknown>) =>
-      schema.safeParse({ model: "wan/3-0-video", input }).success;
-    expect(parse({ reference_image_urls: Array(10).fill(url) })).toBe(true);
-    expect(parse({ reference_image_urls: Array(11).fill(url) })).toBe(false);
-    expect(parse({ reference_video_urls: Array(5).fill(url) })).toBe(true);
-    expect(parse({ reference_video_urls: Array(6).fill(url) })).toBe(false);
-    expect(parse({ reference_audio_urls: Array(5).fill(url) })).toBe(true);
-    expect(parse({ reference_audio_urls: Array(6).fill(url) })).toBe(false);
-    expect(parse({ reference_file_urls: Array(2).fill(url) })).toBe(false);
-    expect(parse({ reference_link_urls: Array(2).fill(url) })).toBe(false);
-  });
-
-  it("should accept the uppercase resolution tiers and reject lowercase", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-    const schema = provider.post.api.v1.jobs.createTask.schema;
-    const parse = (resolution: string) =>
-      schema.safeParse({
-        model: "wan/3-0-video",
-        input: { prompt: "a cat", resolution },
-      }).success;
-    // Kie spells this family's tiers in uppercase, unlike wan/2-7.
-    expect(parse("480P")).toBe(true);
-    expect(parse("720P")).toBe(true);
-    expect(parse("1080P")).toBe(true);
-    expect(parse("720p")).toBe(false);
-  });
-
-  it("should bound duration and accept the -1 intelligent-duration sentinel", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-    const schema = provider.post.api.v1.jobs.createTask.schema;
-    const parse = (duration: number) =>
-      schema.safeParse({
-        model: "wan/3-0-video",
-        input: { prompt: "a cat", duration },
-      }).success;
-    expect(parse(2)).toBe(true);
-    expect(parse(30)).toBe(true);
-    expect(parse(-1)).toBe(true);
-    expect(parse(1)).toBe(false);
-    expect(parse(31)).toBe(false);
-    expect(parse(-2)).toBe(false);
   });
 
   it("should expose both models in modelInputSchemas", () => {

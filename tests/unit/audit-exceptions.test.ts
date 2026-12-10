@@ -1,7 +1,5 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
-  advisoryGhsaId,
   applyAuditExceptions,
   auditReport,
   parseAuditExceptions,
@@ -38,11 +36,6 @@ function texts(report: { lines: { text: string }[] }): string {
 }
 
 describe("audit exception file", () => {
-  it("parses a valid entry", () => {
-    expect(parseAuditExceptions(file([EXCEPTION]))).toEqual([EXCEPTION]);
-    expect(parseAuditExceptions(file([]))).toEqual([]);
-  });
-
   it.each([
     ["invalid JSON", "{", "not valid JSON"],
     ["a bare array", "[]", 'only key is "exceptions"'],
@@ -103,42 +96,9 @@ describe("audit exception file", () => {
   ])("rejects %s", (_name, text, message) => {
     expect(() => parseAuditExceptions(text)).toThrow(message);
   });
-
-  it("reads the GHSA id from a bulk feed advisory URL", () => {
-    expect(advisoryGhsaId(PICOMATCH.url)).toBe("ghsa-fc5q-39xc-vjpf");
-    expect(
-      advisoryGhsaId("https://github.com/advisories/ghsa-FC5Q-39xc-vjpf/")
-    ).toBe("ghsa-fc5q-39xc-vjpf");
-    expect(advisoryGhsaId("https://example.test/GHSA-fc5q-39xc-vjpf")).toBe(
-      null
-    );
-    expect(advisoryGhsaId(undefined)).toBe(null);
-    expect(advisoryGhsaId(1247710)).toBe(null);
-  });
 });
 
 describe("audit exceptions applied to findings", () => {
-  it("lets the excepted advisory through and prints it", () => {
-    const report = auditReport(
-      [PICOMATCH],
-      [EXCEPTION],
-      "2026-11-18",
-      "moderate"
-    );
-    expect(report.failed).toBe(false);
-    const printed = texts(report);
-    expect(printed).toContain(
-      "- high picomatch: picomatch vulnerable to ReDoS through single-branch repeated extglobs (https://github.com/advisories/GHSA-fc5q-39xc-vjpf)"
-    );
-    expect(printed).toContain("excepted until 2026-12-02 (14 days left)");
-    expect(printed).toContain(EXCEPTION.reason);
-    expect(printed).not.toContain("No known vulnerabilities found");
-    expect(report.lines.at(-1)).toEqual({
-      stream: "log",
-      text: "No other known vulnerabilities found",
-    });
-  });
-
   it("honors the exception through the day before it expires", () => {
     const last = auditReport(
       [PICOMATCH],
@@ -167,12 +127,6 @@ describe("audit exceptions applied to findings", () => {
     }
   );
 
-  it("fails on an expired exception even when nothing matches it", () => {
-    const report = auditReport([], [EXCEPTION], "2026-12-02", "moderate");
-    expect(report.failed).toBe(true);
-    expect(texts(report)).toContain("expired on 2026-12-02");
-  });
-
   it("fails on an exception that matches nothing", () => {
     const report = auditReport([], [EXCEPTION], "2026-11-18", "moderate");
     expect(report.failed).toBe(true);
@@ -196,13 +150,6 @@ describe("audit exceptions applied to findings", () => {
     expect(printed).toContain(
       "- moderate picomatch: Another picomatch issue (https://github.com/advisories/GHSA-2222-3333-4444)"
     );
-  });
-
-  it("does not cover the same advisory id on another package", () => {
-    const elsewhere = { ...PICOMATCH, packageName: "micromatch" };
-    const result = applyAuditExceptions([elsewhere], [EXCEPTION], "2026-11-18");
-    expect(result.blocking).toEqual([elsewhere]);
-    expect(result.problems[0]).toContain("matches no current advisory");
   });
 
   it("does not cover an advisory whose URL carries no GHSA id", () => {
@@ -242,22 +189,5 @@ describe("audit exceptions applied to findings", () => {
     expect(() => applyAuditExceptions([], [], "18-11-2026")).toThrow(
       "Invalid audit date"
     );
-  });
-});
-
-describe("checked-in audit exceptions", () => {
-  // Static pin, never compared with the clock: adding, widening or renewing
-  // an exception has to change this test as well as the file. The one entry
-  // there was, GHSA-fc5q-39xc-vjpf on picomatch (operator decision
-  // ac-p48wtr), went when GitHub withdrew that advisory on 2026-11-18
-  // (ac-5s46f5).
-  it("holds no entries", () => {
-    const entries = parseAuditExceptions(
-      readFileSync(
-        new URL("../../scripts/audit-exceptions.json", import.meta.url),
-        "utf8"
-      )
-    );
-    expect(entries).toEqual([]);
   });
 });

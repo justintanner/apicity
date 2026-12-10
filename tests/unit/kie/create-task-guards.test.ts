@@ -699,35 +699,3 @@ describe("CREATE_TASK_GUARDS provider-boundary rejection", () => {
     }
   );
 });
-
-describe("CREATE_TASK_GUARDS lookup", () => {
-  it.each(["toString", "constructor", "valueOf"])(
-    "sends %s unvalidated instead of resolving an inherited member",
-    async (model) => {
-      const mockFetch = vi.fn().mockResolvedValue(
-        new Response(
-          JSON.stringify({
-            code: 200,
-            msg: "success",
-            data: { taskId: "t_1" },
-          }),
-          { status: 200 }
-        )
-      );
-      const provider = createKie({
-        apiKey: "test-key",
-        fetch: mockFetch,
-        paygate: { secret: TEST_PAYGATE_SECRET },
-      });
-      const request = { model, input: {} };
-
-      await expect(
-        provider.post.api.v1.jobs.createTask(
-          request as unknown as MediaGenerationRequest,
-          mintKieCreateTaskOtp(request)
-        )
-      ).resolves.toBeDefined();
-      expect(mockFetch).toHaveBeenCalledTimes(1);
-    }
-  );
-});

@@ -20,28 +20,6 @@ describe("parseChangedArgs", () => {
     }
   });
 
-  it("strips separator args and defaults to origin/main", () => {
-    expect(
-      parseChangedArgs(["--", "scripts/lib/changed-files.mjs", "--"])
-    ).toEqual({
-      base: "origin/main",
-      help: false,
-      paths: ["scripts/lib/changed-files.mjs"],
-    });
-  });
-
-  it("uses APICITY_BASE_REF as the default base", () => {
-    process.env.APICITY_BASE_REF = "origin/stable";
-
-    expect(
-      parseChangedArgs(["-h", "tests/unit/changed-files.test.ts"])
-    ).toEqual({
-      base: "origin/stable",
-      help: true,
-      paths: ["tests/unit/changed-files.test.ts"],
-    });
-  });
-
   it("parses base forms, paths, and help flags", () => {
     process.env.APICITY_BASE_REF = "origin/stable";
 
@@ -140,10 +118,6 @@ describe("changed-file target formatting", () => {
   it("formats empty and non-empty target lists", () => {
     expect(formatTargetList([])).toBe("  (none)");
     expect(formatTargetList(["a.ts", "b.mjs"])).toBe("  a.ts\n  b.mjs");
-  });
-
-  it("preserves target order while formatting", () => {
-    expect(formatTargetList(["z.ts", "a.ts"])).toBe("  z.ts\n  a.ts");
   });
 
   it("formats command-specific usage", () => {

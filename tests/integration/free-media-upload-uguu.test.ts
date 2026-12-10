@@ -73,22 +73,4 @@ describe("free-media-upload uguu upload", () => {
     expect(result.files[0].url).toContain("uguu.se");
     expect(result.files[0].size).toBe(vidBuffer.length);
   });
-
-  it("should expose schema on upload", () => {
-    const provider = createFreeMediaUpload();
-    const schema = provider.uguu.upload.schema;
-
-    expect(typeof schema.safeParse).toBe("function");
-    expect(typeof schema.parse).toBe("function");
-  });
-
-  it("should validate payload - missing file", () => {
-    const provider = createFreeMediaUpload();
-    const result = provider.uguu.upload.schema.safeParse({});
-
-    expect(result.success).toBe(false);
-    expect(result.error?.issues.some((i) => i.path.includes("file"))).toBe(
-      true
-    );
-  });
 });

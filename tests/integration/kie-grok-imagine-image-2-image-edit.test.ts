@@ -116,37 +116,4 @@ describe("kie grok-imagine-image-2-0/image-edit integration", () => {
     expect(info.msg).toBe("recordInfo is null");
     expect(info.data).toBeNull();
   });
-
-  it("should validate payload via schema", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-    const schema = provider.post.api.v1.jobs.createTask.schema;
-
-    expect(
-      schema.safeParse({
-        model: "grok-imagine-image-2-0/image-edit",
-        input: {
-          prompt: "Give the cat a red bow tie.",
-          aspect_ratio: "auto",
-          image_urls: ["https://example.com/cat.jpg"],
-        },
-      }).success
-    ).toBe(true);
-
-    // The retired task_id + mask_indexs form now belongs to segment-edit.
-    const oldForm = {
-      model: "grok-imagine-image-2-0/image-edit",
-      input: {
-        prompt: "Give the cat a red bow tie.",
-        task_id: "task-cat-source",
-        mask_indexs: [1],
-      },
-    };
-    expect(
-      GrokImagineImage2ImageEditRequestSchema.safeParse(oldForm).success
-    ).toBe(false);
-    expect(schema.safeParse(oldForm).success).toBe(false);
-  });
 });

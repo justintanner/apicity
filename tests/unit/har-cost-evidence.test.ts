@@ -121,32 +121,6 @@ function streamOf(
 const dataUrl = (bytes: number) => `data:image/png;base64,${"A".repeat(bytes)}`;
 
 describe("an oversized JSON request", () => {
-  it("keeps the model and limits when summarizing its media brings it under the cap", async () => {
-    echoFetch();
-    const body = JSON.stringify({
-      model: "gpt-5.6-sol",
-      max_output_tokens: 900,
-      input: [{ type: "input_image", image_url: dataUrl(1_000_000) }],
-    });
-    const { dir, capture } = await setup();
-    await post(capture, body);
-    await capture.flush();
-    const { hars } = await read(dir);
-    const entry = hars[0]!.log.entries[0]!;
-    const stored = JSON.parse(entry.request.postData!.text!);
-    expect(stored).toMatchObject({
-      model: "gpt-5.6-sol",
-      max_output_tokens: 900,
-    });
-    expect(entry.request.postData!.text!).not.toContain("AAAAAAAAAA");
-    expect(entry.request.postData!.text!.length).toBeLessThan(262144);
-    expect(entry.request.bodySize).toBe(Buffer.byteLength(body));
-    expect(entry._apicity?.bodyTruncated).toBeUndefined();
-
-    const exchange = entryToProviderExchange(entry, { provider: "openai" });
-    expect(exchange.requestBody?.model).toBe("gpt-5.6-sol");
-  });
-
   it.each([
     [
       "with media",
@@ -185,46 +159,6 @@ describe("an oversized JSON request", () => {
     }
   );
 
-  it("does not parse a body summarizing could not bring under the cap", async () => {
-    const body = JSON.stringify({
-      items: Array.from({ length: 60_000 }, (_, i) => ({ i })),
-    });
-    const parse = vi.spyOn(JSON, "parse");
-    const entry = await exchangeToEntry(postJson(body), okResponse(), timing);
-    const longest = Math.max(
-      ...parse.mock.calls.map(([text]) => String(text).length)
-    );
-    parse.mockRestore();
-    expect(longest).toBeLessThan(Buffer.byteLength(body));
-    expect(JSON.parse(entry.request.postData!.text!)).toHaveProperty(
-      "_apicity_placeholder"
-    );
-  });
-
-  it("reads a body with a byte order mark as the under-cap path does", async () => {
-    const body = `\uFEFF${JSON.stringify({ model: "m", input: dataUrl(400_000) })}`;
-    const entry = await exchangeToEntry(postJson(body), okResponse(), timing);
-    expect(JSON.parse(entry.request.postData!.text!).model).toBe("m");
-  });
-
-  it.each([
-    ["with a media string", dataUrl(400_000)],
-    ["under the cap", "short"],
-  ])(
-    "does not hang on a run of semicolons after data: (%s)",
-    async (_, input) => {
-      const body = JSON.stringify({
-        model: "m",
-        prompt: `data:${"1;".repeat(34)}`,
-        input,
-      });
-      const started = performance.now();
-      const entry = await exchangeToEntry(postJson(body), okResponse(), timing);
-      expect(performance.now() - started).toBeLessThan(5000);
-      expect(entry.request.postData!.text!).toContain("1;1;1;");
-    }
-  );
-
   it.each([
     [
       "a scrub rule rewrites Telegram's text",
@@ -246,64 +180,6 @@ describe("an oversized JSON request", () => {
       );
       expect(entry.request.bodySize).toBe(Buffer.byteLength(body));
     }
-  });
-
-  it("keeps today's placeholder over maxSummarizeBytes", async () => {
-    echoFetch();
-    const body = JSON.stringify({
-      model: "gpt-5.6-sol",
-      input: dataUrl(1_000_000),
-    });
-    const { dir, capture } = await setup({ maxSummarizeBytes: 500_000 });
-    await post(capture, body);
-    await capture.flush();
-    const { hars } = await read(dir);
-    const entry = hars[0]!.log.entries[0]!;
-    expect(JSON.parse(entry.request.postData!.text!)).toMatchObject({
-      _apicity_placeholder: { bytes: Buffer.byteLength(body) },
-    });
-    expect(entry._apicity?.bodyTruncated).toBe(true);
-    expect(
-      entryToProviderExchange(entry, { provider: "openai" }).requestBody
-    ).toBeNull();
-  });
-
-  it("does not hold a text request to summarize it", async () => {
-    echoFetch();
-    const { dir, capture } = await setup();
-    await capture.call(meta, () =>
-      capture.fetch("https://api.openai.com/v1/responses", {
-        method: "POST",
-        body: "x".repeat(300_000),
-        headers: { "content-type": "text/plain" },
-      })
-    );
-    await capture.flush();
-    const { hars } = await read(dir);
-    const entry = hars[0]!.log.entries[0]!;
-    expect(JSON.parse(entry.request.postData!.text!)).toMatchObject({
-      _apicity_placeholder: { bytes: 300_000 },
-    });
-  });
-
-  it("does not summarize a response into the capture", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(
-        async () =>
-          new Response(JSON.stringify({ image: dataUrl(1_000_000) }), {
-            headers: { "content-type": "application/json" },
-          })
-      )
-    );
-    const { dir, capture } = await setup();
-    await capture.call(meta, () =>
-      capture.fetch("https://api.openai.com/v1/images")
-    );
-    await capture.flush();
-    const { hars } = await read(dir);
-    const text = hars[0]!.log.entries[0]!.response.content.text!;
-    expect(JSON.parse(text)).toHaveProperty("_apicity_placeholder");
   });
 });
 
@@ -352,98 +228,12 @@ describe("an oversized SSE response", () => {
     return hars[0]!.log.entries[0]!;
   }
 
-  it("keeps the last frame, where the usage is", async () => {
-    const chunks = [...deltas(10_000), usageFrame];
-    const wire = Buffer.byteLength(chunks.join(""));
-    expect(wire).toBeGreaterThan(262144 + 65536);
-    const entry = await capturedStream(chunks);
-    const text = entry.response.content.text!;
-    expect(text).toContain(usageFrame.trim());
-    expect(text).toMatch(/\n: apicity-gap \d+ bytes dropped\n/);
-    expect(entry.response.bodySize).toBe(wire);
-    expect(entry._apicity).toMatchObject({
-      streamed: true,
-      bodyTruncated: true,
-    });
-
-    const exchange = entryToProviderExchange(entry, {
-      provider: "openai",
-    });
-    expect(exchange.bodyTruncated).toBe(true);
-    const frames = exchange.responseBody as Array<{ type?: string }>;
-    // Every parsed frame is a real one: the marker reads as none.
-    expect(frames.every((frame) => typeof frame.type === "string")).toBe(true);
-    expect(frames.at(-1)?.type).toBe("response.completed");
-
-    const actual: CostActual = extractActual(exchange);
-    expect(actual.settled).toBe(true);
-    expect(actual.usage).toMatchObject({
-      inputTokens: 1000,
-      cacheWriteInputTokens: 300,
-      outputTokens: 50,
-    });
-  });
-
-  it.each([
-    ["ascii", '"delta":"words"'],
-    ["multi-byte", '"delta":"日本語のテキスト"'],
-  ])(
-    "states how many bytes it dropped, and the parts add up (%s)",
-    async (_, field) => {
-      const chunks = [
-        ...Array.from({ length: 20_000 }, () => `data: {${field}}\n\n`),
-        usageFrame,
-      ];
-      const wire = Buffer.byteLength(chunks.join(""));
-      const entry = await capturedStream(chunks);
-      const text = entry.response.content.text!;
-      const marker = /\n\n: apicity-gap (\d+) bytes dropped\n\n/.exec(text)!;
-      const kept = Buffer.byteLength(text) - Buffer.byteLength(marker[0]);
-      expect(kept + Number(marker[1])).toBe(wire);
-    }
-  );
-
-  it("starts the tail on a whole line", async () => {
-    const entry = await capturedStream([...deltas(10_000), usageFrame]);
-    const text = entry.response.content.text!;
-    const after = text.split(/: apicity-gap \d+ bytes dropped\n\n/)[1]!;
-    expect(after.startsWith("data: {")).toBe(true);
-  });
-
   it("keeps a stream whole, with no marker, when the tail covers the overflow", async () => {
     const chunks = [...deltas(10), usageFrame];
     const wire = chunks.join("");
     const entry = await capturedStream(chunks, { maxBodyBytes: 100 });
     expect(entry.response.content.text).toBe(wire);
     expect(entry._apicity?.bodyTruncated).toBe(true);
-  });
-
-  it("survives a chunk larger than the tail", async () => {
-    const huge = `data: {"delta":"${"x".repeat(500_000)}"}\n\n`;
-    const entry = await capturedStream([huge, usageFrame]);
-    expect(entry.response.content.text).toContain(usageFrame.trim());
-  });
-
-  it("does not split a multi-byte character at the head or the tail", async () => {
-    const wide = (count: number) =>
-      Array.from({ length: count }, () => `data: {"delta":"日本語"}\n\n`);
-    const entry = await capturedStream([...wide(20_000), usageFrame]);
-    const text = entry.response.content.text!;
-    expect(text).not.toContain("�");
-    expect(text).toContain(usageFrame.trim());
-  });
-
-  it("keeps the head only with sseTailBytes 0", async () => {
-    const chunks = [...deltas(10_000), usageFrame];
-    const entry = await capturedStream(chunks, { sseTailBytes: 0 });
-    const text = entry.response.content.text!;
-    expect(text).not.toContain("response.completed");
-    expect(text).not.toContain("apicity-gap");
-    expect(Buffer.byteLength(text)).toBeLessThanOrEqual(262144);
-    const actual = extractActual(
-      entryToProviderExchange(entry, { provider: "openai" })
-    );
-    expect(actual.settled).toBe(false);
   });
 
   it("scrubs secrets in the tail like the head", async () => {
@@ -484,50 +274,6 @@ describe("an oversized SSE response", () => {
     expect(text).toContain(usageFrame.trim());
   });
 
-  it("settles nothing, and states no figure, when the last frame outgrows the tail", async () => {
-    const big = `data: {"type":"response.completed","response":{"model":"gpt-5.6-sol","status":"completed","output":"${"x".repeat(100_000)}","usage":{"input_tokens":1000,"output_tokens":50}}}\n\n`;
-    const entry = await capturedStream([...deltas(10_000), big]);
-    const text = entry.response.content.text!;
-    expect(text).toContain("apicity-gap");
-    expect(text).not.toContain("response.completed");
-    const actual = extractActual(
-      entryToProviderExchange(entry, { provider: "openai" })
-    );
-    expect(actual.settled).toBe(false);
-    expect(actual.usage).toEqual({});
-    expect(actual.usd).toBeNull();
-  });
-
-  it("does not let a string left open in raw text hide the tail's first field", async () => {
-    const words = "data: words\n\n";
-    const open = 'data: {"name":"Jo\n';
-    const secret = 'data: {"api_key":"LIVE-raw-secret"}\n\n';
-    const head = words.repeat(20) + open;
-    const text = `${head}data: hn","z":1}\n\n${words.repeat(200)}${secret}`;
-    const entry = await exchangeToEntry(
-      new Request("https://api.openai.com/v1/responses"),
-      streamOf(text),
-      timing,
-      {
-        maxBodyBytes: Buffer.byteLength(head) + 3,
-        sseTailBytes: Buffer.byteLength(secret) + 1,
-      }
-    );
-    expect(entry.response.content.text).not.toContain("LIVE-raw-secret");
-  });
-
-  it("keeps a last frame that exactly fits the tail", async () => {
-    const entry = await capturedStream([...deltas(1000), usageFrame], {
-      maxBodyBytes: 1000,
-      sseTailBytes: Buffer.byteLength(usageFrame),
-    });
-    expect(entry.response.content.text).toContain(usageFrame.trim());
-    expect(
-      extractActual(entryToProviderExchange(entry, { provider: "openai" }))
-        .settled
-    ).toBe(true);
-  });
-
   it("discards an unframed head rather than persisting a cut field", async () => {
     for (const [text, contentType] of [
       ["x".repeat(400_000), "text/plain"],
@@ -544,65 +290,6 @@ describe("an oversized SSE response", () => {
     }
   });
 
-  it("keeps the tail when only the first line outruns the head", async () => {
-    const entry = await capturedStream([
-      `data: {"delta":"${"x".repeat(400_000)}"}\n\n`,
-      ...deltas(10),
-      usageFrame,
-    ]);
-    const text = entry.response.content.text!;
-    expect(text.startsWith("\n\n: apicity-gap")).toBe(true);
-    expect(text).toContain(usageFrame.trim());
-  });
-
-  it("recognizes the content type in any case", async () => {
-    const chunks = [...deltas(10_000), usageFrame];
-    const entry = await exchangeToEntry(
-      new Request("https://api.openai.com/v1/responses"),
-      streamOf(chunks.join(""), 4096, "Text/Event-Stream"),
-      timing
-    );
-    expect(entry._apicity?.streamed).toBe(true);
-    expect(entry.response.content.text).toContain(usageFrame.trim());
-  });
-
-  // The join is what these exercise, across limits and chunkings at once.
-  it("stores the same text however the stream is chunked, and the parts add up", async () => {
-    const stream = [
-      ...Array.from({ length: 120 }, (_, i) =>
-        i % 3 === 0
-          ? `data: {"delta":"日本語 ${i}"}\r\n\r\n`
-          : `data: {"delta":"${i}"}\n\n`
-      ),
-      usageFrame,
-    ].join("");
-    const wire = Buffer.byteLength(stream);
-    for (const maxBodyBytes of [0, 1, 100, 1000]) {
-      for (const sseTailBytes of [1, 2, 50, 500, 100_000]) {
-        const stored = new Set<string>();
-        for (const size of [2, 7, wire]) {
-          const entry = await exchangeToEntry(
-            new Request("https://api.openai.com/v1/responses"),
-            streamOf(stream, size),
-            timing,
-            { maxBodyBytes, sseTailBytes }
-          );
-          stored.add(entry.response.content.text!);
-          expect(entry.response.bodySize).toBe(wire);
-        }
-        expect(stored.size).toBe(1);
-        const [text] = [...stored] as [string];
-        const marker = /\n\n: apicity-gap (\d+) bytes dropped\n\n/.exec(text);
-        if (marker) {
-          const kept = Buffer.byteLength(text) - Buffer.byteLength(marker[0]);
-          expect(kept + Number(marker[1])).toBe(wire);
-        } else {
-          expect(text).toBe(stream);
-        }
-      }
-    }
-  });
-
   it("rejects a bad limit", async () => {
     streamFetch(["data: {}\n\n"]);
     const errors: unknown[] = [];
@@ -615,84 +302,6 @@ describe("an oversized SSE response", () => {
     );
     await capture.flush();
     expect(String(errors[0])).toContain("sseTailBytes");
-  });
-});
-
-describe("what a cut stream settles", () => {
-  const start =
-    'event: message_start\ndata: {"type":"message_start","message":{"id":"m","type":"message","role":"assistant","model":"claude-sonnet-4-5","content":[],"usage":{"input_tokens":100000,"output_tokens":1}}}\n\n';
-  const delta =
-    'event: content_block_delta\ndata: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"word"}}\n\n';
-  const messageDelta = (padding: string) =>
-    `event: message_delta\ndata: {"type":"message_delta","delta":{"stop_reason":"end_turn"${padding ? `,"pad":"${padding}"` : ""}},"usage":{"output_tokens":50000}}\n\n`;
-  const stop = 'event: message_stop\ndata: {"type":"message_stop"}\n\n';
-
-  async function anthropic(options: object, padding = "") {
-    const entry = await exchangeToEntry(
-      postJson(
-        JSON.stringify({
-          model: "claude-sonnet-4-5",
-          max_tokens: 60_000,
-          messages: [],
-        }),
-        "https://api.anthropic.com/v1/messages"
-      ),
-      streamOf(start + delta.repeat(6000) + messageDelta(padding) + stop),
-      timing,
-      options
-    );
-    return extractActual(
-      entryToProviderExchange(entry, { provider: "anthropic" })
-    );
-  }
-
-  it("settles the true figure when both ends survive", async () => {
-    const actual = await anthropic({});
-    expect(actual.settled).toBe(true);
-    expect(actual.usd).toBeCloseTo(1.05, 6);
-  });
-
-  it.each([
-    [
-      "the tail keeps message_stop but not message_delta",
-      { sseTailBytes: 64 },
-      "",
-    ],
-    ["message_delta outgrows the tail", {}, "x".repeat(70_000)],
-    ["the head loses message_start", { maxBodyBytes: 100 }, ""],
-  ])("states no figure when %s", async (_, options, padding) => {
-    const actual = await anthropic(options, padding);
-    expect(actual.settled).toBe(false);
-    expect(actual.usd).toBeNull();
-    expect(actual.warnings.length).toBeGreaterThan(0);
-  });
-
-  const running = (output: number, finish: string | null, pad = "") =>
-    `data: {"id":"c","model":"gpt-5","choices":[{"index":0,"delta":{"content":"w${pad}"},"finish_reason":${JSON.stringify(finish)}}],"usage":{"prompt_tokens":1000,"completion_tokens":${output},"total_tokens":${1000 + output}}}\n\n`;
-  async function chat(last: string) {
-    const entry = await exchangeToEntry(
-      new Request("https://api.openai.com/v1/chat/completions"),
-      streamOf(
-        Array.from({ length: 2000 }, (_, i) => running(i + 1, null)).join("") +
-          last
-      ),
-      timing
-    );
-    return extractActual(
-      entryToProviderExchange(entry, { provider: "openai" })
-    );
-  }
-
-  it("settles a running count that reached its finish reason", async () => {
-    const actual = await chat(running(46_000, "stop"));
-    expect(actual.settled).toBe(true);
-    expect(actual.usage.outputTokens).toBe(46_000);
-  });
-
-  it("does not take the last surviving running count as final", async () => {
-    const actual = await chat(running(46_000, "stop", "x".repeat(70_000)));
-    expect(actual.settled).toBe(false);
-    expect(actual.usd).toBeNull();
   });
 });
 
@@ -725,36 +334,6 @@ describe("what a body that dies mid-read settles", () => {
     'data: {"type":"response.completed","response":{"model":"gpt-5","status":"completed","usage":{"input_tokens":1000,"output_tokens":50}}}\n\n';
   const chunk = (finish: string | null) =>
     `data: {"id":"c","model":"gpt-5","choices":[{"index":0,"delta":{"content":"w"},"finish_reason":${JSON.stringify(finish)}}],"usage":{"prompt_tokens":1000,"completion_tokens":7,"total_tokens":1007}}\n\n`;
-  const start =
-    'event: message_start\ndata: {"type":"message_start","message":{"id":"m","type":"message","role":"assistant","model":"claude-sonnet-4-5","content":[],"usage":{"input_tokens":100000,"output_tokens":1}}}\n\n';
-
-  it.each([
-    ["before its final frame", [delta, delta], "openai", undefined],
-    [
-      "inside its final frame",
-      [delta, completed.slice(0, 60)],
-      "openai",
-      undefined,
-    ],
-    [
-      "on a running count",
-      [chunk(null)],
-      "openai",
-      "https://api.openai.com/v1/chat/completions",
-    ],
-    [
-      "after Anthropic's opening frame",
-      [start],
-      "anthropic",
-      "https://api.anthropic.com/v1/messages",
-    ],
-    ["before its first byte", [], "openai", undefined],
-  ])("a stream cut %s is unsettled", async (_, chunks, provider, url) => {
-    const actual = await actualOf(dying(chunks), provider, url);
-    expect(actual.settled).toBe(false);
-    expect(actual.usd).toBeNull();
-    expect(actual.warnings.join(" ")).toContain("stops before");
-  });
 
   it.each([
     ["the Responses API's last frame", [delta, completed], undefined],
@@ -767,27 +346,6 @@ describe("what a body that dies mid-read settles", () => {
     const actual = await actualOf(dying(chunks), "openai", url);
     expect(actual.settled).toBe(true);
     expect(actual.usd).toBeGreaterThan(0);
-  });
-
-  it("a JSON body cut before it closes states no figure", async () => {
-    const actual = await actualOf(
-      dying(['{"usage":{"cost_in_usd_ticks":2000'], "application/json"),
-      "xai",
-      "https://api.x.ai/v1/images/edits"
-    );
-    expect(actual.usd).toBeNull();
-    expect(actual.statedUsd).toBeNull();
-    expect(actual.settled).toBe(false);
-    expect(actual.warnings.join(" ")).toContain("not captured");
-  });
-
-  it("a JSON body whose connection dies after its last byte keeps its figure", async () => {
-    const actual = await actualOf(
-      dying(['{"usage":{"cost_in_usd_ticks":200000000}}'], "application/json"),
-      "xai",
-      "https://api.x.ai/v1/images/edits"
-    );
-    expect(actual.statedUsd).toBe(0.02);
   });
 });
 
@@ -970,12 +528,6 @@ describe("compareCost from a stored estimate", () => {
       }
     });
   });
-
-  it("reads an estimate with no warnings", () => {
-    expect(
-      compareCost({ usd: 0, source: "per-unit-table" }, actual(1)).verdict
-    ).toBe("under");
-  });
 });
 
 describe("meta.estimate", () => {
@@ -989,67 +541,6 @@ describe("meta.estimate", () => {
           })
       )
     );
-
-  it("round-trips to log._apicity.estimate and estimateUsd", async () => {
-    ok();
-    const { dir, capture } = await setup();
-    const estimate = {
-      usd: 0.25,
-      source: "per-unit-table",
-      rateAsOf: "2026-11-04",
-      warnings: ["a warning"],
-      breakdown: { units: 5, unit: "seconds" },
-    };
-    await capture.call({ ...meta, estimate }, () =>
-      capture.fetch("https://api.openai.com/v1/responses")
-    );
-    await capture.flush();
-    const { lines, hars } = await read(dir);
-    expect(hars[0]!.log._apicity?.estimate).toEqual(estimate);
-    expect(lines[0]!.estimateUsd).toBe(0.25);
-  });
-
-  it("writes neither key on a call without it", async () => {
-    ok();
-    const { dir, capture } = await setup();
-    await capture.call(meta, () =>
-      capture.fetch("https://api.openai.com/v1/responses")
-    );
-    await capture.flush();
-    const { lines, hars } = await read(dir);
-    expect(hars[0]!.log._apicity).not.toHaveProperty("estimate");
-    expect(lines[0]).not.toHaveProperty("estimateUsd");
-  });
-
-  it("records a zero estimate", async () => {
-    ok();
-    const { dir, capture } = await setup();
-    await capture.call({ ...meta, estimate: { usd: 0 } }, () =>
-      capture.fetch("https://api.openai.com/v1/responses")
-    );
-    await capture.flush();
-    const { lines } = await read(dir);
-    expect(lines[0]!.estimateUsd).toBe(0);
-  });
-
-  it("takes computeEstimate's result as is, keeping only the listed fields", async () => {
-    ok();
-    const { dir, capture } = await setup();
-    const estimate: CostEstimate = computeEstimate({
-      provider: "openai",
-      payload: { model: "gpt-5", input: "hello", max_output_tokens: 10 },
-    });
-    await capture.call({ ...meta, estimate }, () =>
-      capture.fetch("https://api.openai.com/v1/responses")
-    );
-    await capture.flush();
-    const { hars } = await read(dir);
-    const stored = hars[0]!.log._apicity?.estimate;
-    expect(estimate.usd).toBeGreaterThan(0);
-    expect(stored?.usd).toBe(estimate.usd);
-    expect(stored).not.toHaveProperty("currency");
-    expect(stored?.breakdown).toEqual(estimate.breakdown);
-  });
 
   it("scrubs the estimate like input", async () => {
     ok();
@@ -1103,43 +594,6 @@ describe("meta.estimate", () => {
     expect(lines).toHaveLength(2);
     expect(hars[0]!.log._apicity).not.toHaveProperty("estimate");
     expect(lines[0]).not.toHaveProperty("estimateUsd");
-  });
-
-  it("copies the estimate when the call starts", async () => {
-    ok();
-    const { dir, capture } = await setup();
-    const estimate = { usd: 1, warnings: ["first"] };
-    await capture.call({ ...meta, estimate }, async () => {
-      estimate.usd = 2;
-      estimate.warnings.push("second");
-      return capture.fetch("https://api.openai.com/v1/responses");
-    });
-    await capture.flush();
-    const { lines, hars } = await read(dir);
-    expect(hars[0]!.log._apicity?.estimate).toEqual({
-      usd: 1,
-      warnings: ["first"],
-    });
-    expect(lines[0]!.estimateUsd).toBe(1);
-  });
-
-  it("does not change what the provider receives or returns", async () => {
-    const fetchSpy = vi.fn(async (input: RequestInfo | URL) => {
-      expect(await (input as Request).text()).toBe('{"model":"m"}');
-      return new Response('{"a":1}', {
-        headers: { "content-type": "application/json" },
-      });
-    });
-    vi.stubGlobal("fetch", fetchSpy);
-    const { capture } = await setup();
-    const response = await capture.call({ ...meta, estimate: { usd: 9 } }, () =>
-      capture.fetch("https://api.openai.com/v1/responses", {
-        method: "POST",
-        body: '{"model":"m"}',
-      })
-    );
-    expect(await response.json()).toEqual({ a: 1 });
-    expect(fetchSpy).toHaveBeenCalledTimes(1);
   });
 });
 

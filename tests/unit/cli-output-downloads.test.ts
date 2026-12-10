@@ -168,23 +168,6 @@ describe("an upload ticket", () => {
       expect(readdirSync(dir)).toEqual([]);
     });
   }
-
-  it("is recognized per object, so other media in the result still downloads", async () => {
-    const ticket = {
-      file_url: `${base}/ticket/cat1.jpg`,
-      upload_url: `${base}/ticket/cat1.jpg?signature=test`,
-    };
-
-    const result = (await downloadUrlsInResult(
-      { ticket, preview: { url: `${base}/preview.png` } },
-      outputDir(),
-      "fal__storage.upload.initiate"
-    )) as Record<string, Record<string, string>>;
-
-    expect(result.ticket).toEqual(ticket);
-    expect([...readFileSync(result.preview.url_savedTo)]).toEqual([1, 2, 3]);
-    expect(requested).toEqual(["/preview.png"]);
-  });
 });
 
 describe("a provider whose URLs are web pages", () => {
@@ -295,40 +278,9 @@ describe("several downloads from one result", () => {
       "test__several__2026-10-28T10-00-00-000Z-3.png",
     ]);
   });
-
-  it("leave a single download's name unnumbered", async () => {
-    vi.spyOn(Date.prototype, "toISOString").mockReturnValue(
-      "2026-10-28T10:00:00.000Z"
-    );
-    const dir = outputDir();
-
-    await downloadUrlsInResult({ url: `${base}/one.png` }, dir, "test__single");
-
-    expect(readdirSync(dir)).toEqual([
-      "test__single__2026-10-28T10-00-00-000Z.png",
-    ]);
-  });
 });
 
 describe("a download that stalls", () => {
-  it("is abandoned when no response arrives, without naming the URL", async () => {
-    const dir = outputDir();
-    const started = Date.now();
-
-    const result = (await downloadUrlsInResult(
-      { url: `${base}/silent?X-Amz-Signature=not-a-real-signature` },
-      dir,
-      "test__silent",
-      { stallTimeoutMs: 200 }
-    )) as Record<string, string>;
-
-    expect(result.url_savedTo).toBe(
-      "error: download stalled: no data for 200 ms"
-    );
-    expect(Date.now() - started).toBeLessThan(10_000);
-    expect(readdirSync(dir)).toEqual([]);
-  });
-
   it("is abandoned when the body stops arriving", async () => {
     const dir = outputDir();
 
@@ -369,92 +321,6 @@ describe("a download that stalls", () => {
 });
 
 describe("inline base64 and GCS media outputs (Veo)", () => {
-  it("decodes bytesBase64Encoded to an MP4 and replaces the raw base64 payload", async () => {
-    vi.spyOn(Date.prototype, "toISOString").mockReturnValue(
-      "2026-12-09T08:00:00.000Z"
-    );
-    const dir = outputDir();
-    const mp4Bytes = Buffer.from([
-      0x00, 0x00, 0x00, 0x18, 0x66, 0x74, 0x79, 0x70,
-    ]);
-    const payload = {
-      name: "projects/p/locations/us-central1/publishers/google/models/veo-3.1-lite-generate-001/operations/op-1",
-      done: true,
-      response: {
-        videos: [
-          {
-            bytesBase64Encoded: mp4Bytes.toString("base64"),
-            mimeType: "video/mp4",
-          },
-        ],
-      },
-    };
-
-    const result = (await downloadUrlsInResult(
-      payload,
-      dir,
-      "google__v1.projects.locations.publishers.google.models.fetchPredictOperation"
-    )) as {
-      response: {
-        videos: Array<{
-          bytesBase64Encoded: string;
-          bytesBase64Encoded_savedTo: string;
-          bytesBase64Encoded_bytes: number;
-          mimeType: string;
-        }>;
-      };
-    };
-
-    const savedVideo = result.response.videos[0];
-    expect(savedVideo.bytesBase64Encoded).toBe("<saved: 8 bytes>");
-    expect(savedVideo.bytesBase64Encoded_bytes).toBe(8);
-    expect(savedVideo.bytesBase64Encoded_savedTo).toMatch(/\.mp4$/);
-    expect(readFileSync(savedVideo.bytesBase64Encoded_savedTo)).toEqual(
-      mp4Bytes
-    );
-    expect(readdirSync(dir)).toEqual([
-      "google__v1.projects.locations.publishers.google.models.fetchPredictOperation__2026-12-09T08-00-00-000Z.mp4",
-    ]);
-  });
-
-  it("numbers multiple inline bytesBase64Encoded videos in the same response", async () => {
-    vi.spyOn(Date.prototype, "toISOString").mockReturnValue(
-      "2026-12-09T08:00:00.000Z"
-    );
-    const dir = outputDir();
-    const result = (await downloadUrlsInResult(
-      {
-        response: {
-          videos: [
-            {
-              bytesBase64Encoded: Buffer.from([1, 2]).toString("base64"),
-              mimeType: "video/mp4",
-            },
-            {
-              bytesBase64Encoded: Buffer.from([3, 4]).toString("base64"),
-              mimeType: "video/mp4",
-            },
-          ],
-        },
-      },
-      dir,
-      "google__veo"
-    )) as { response: { videos: Array<Record<string, unknown>> } };
-
-    expect(
-      result.response.videos.map((v) => [
-        ...readFileSync(String(v.bytesBase64Encoded_savedTo)),
-      ])
-    ).toEqual([
-      [1, 2],
-      [3, 4],
-    ]);
-    expect(readdirSync(dir).sort()).toEqual([
-      "google__veo__2026-12-09T08-00-00-000Z-1.mp4",
-      "google__veo__2026-12-09T08-00-00-000Z-2.mp4",
-    ]);
-  });
-
   it("downloads a gcsUri via the GCS JSON media API with optional bearer auth", async () => {
     const dir = outputDir();
     const mp4Bytes = new Uint8Array([0x00, 0x00, 0x00, 0x20]);

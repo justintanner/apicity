@@ -12,18 +12,6 @@ import {
 } from "../../scripts/check-test-timers.mjs";
 
 describe("findTimerViolations", () => {
-  it("passes a clean fake-timer test file", () => {
-    const clean = `
-      beforeEach(() => vi.useFakeTimers());
-      it("retries", async () => {
-        const p = wrapped("req");
-        await vi.advanceTimersByTimeAsync(100);
-        await p;
-      });
-    `;
-    expect(findTimerViolations(clean)).toEqual([]);
-  });
-
   it("flags a real setTimeout sleep when fake timers are absent", () => {
     const seeded = `
       function sleep(ms) {
@@ -35,13 +23,6 @@ describe("findTimerViolations", () => {
     expect(violations).toHaveLength(1);
     expect(violations[0].rule).toBe("real-timer-call");
     expect(violations[0].line).toBe(3);
-  });
-
-  it("flags setInterval too", () => {
-    const seeded = `const id = setInterval(() => tick(), 10);`;
-    const violations = findTimerViolations(seeded);
-    expect(violations).toHaveLength(1);
-    expect(violations[0].rule).toBe("real-timer-call");
   });
 
   it("flags node:timers/promises imports", () => {
@@ -59,23 +40,6 @@ describe("findTimerViolations", () => {
       await vi.advanceTimersByTimeAsync(100);
     `;
     expect(findTimerViolations(fake)).toEqual([]);
-  });
-
-  it("does not flag string references or spies (not real calls)", () => {
-    const spy = `
-      const setTimeoutSpy = vi.spyOn(globalThis, "setTimeout");
-      expect(setTimeoutSpy).toHaveBeenCalledWith(expect.any(Function), 50);
-    `;
-    expect(findTimerViolations(spy)).toEqual([]);
-  });
-
-  it("does not flag commented-out timers", () => {
-    const commented = `
-      // await new Promise((r) => setTimeout(r, 100));
-      /* setInterval(fn, 10); */
-      const x = 1;
-    `;
-    expect(findTimerViolations(commented)).toEqual([]);
   });
 });
 

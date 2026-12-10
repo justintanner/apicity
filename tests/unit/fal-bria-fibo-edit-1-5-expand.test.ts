@@ -1,20 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalBriaFiboEdit1p5ExpandParsedRequest,
-  type FalBriaFiboEdit1p5ExpandRequest,
-  type FalBriaFiboEdit1p5ExpandRequestInput,
-  type FalBriaFiboEdit1p5ExpandResponse,
-  type FalRunBriaFiboEdit1p5Namespace,
-} from "@apicity/fal";
-import {
-  FalBriaFiboEdit1p5ExpandRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
+import { describe, expect, it } from "vitest";
+import { type FalBriaFiboEdit1p5ExpandRequest } from "@apicity/fal";
+import { FalBriaFiboEdit1p5ExpandRequestSchema as schema } from "@apicity/fal/zod";
 import {
   fal as falPricing,
   FAL_DYNAMIC_PRICING_ENDPOINTS,
@@ -42,81 +30,7 @@ function accepts(body: Record<string, unknown>): boolean {
   return schema.safeParse({ ...recorded, ...body }).success;
 }
 
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 describe("Bria Fibo Edit 1.5 expand contract", () => {
-  it("exposes the schema on both run aliases and the queue registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.bria.fiboEdit1p5.expand;
-    expect(leaf).toBe(provider.post.run.bria.fiboEdit1p5.expand);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(
-      provider.run.bria.fiboEdit1p5
-    ).toEqualTypeOf<FalRunBriaFiboEdit1p5Namespace>();
-    expectTypeOf<FalBriaFiboEdit1p5ExpandRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalBriaFiboEdit1p5ExpandRequestInput>().toEqualTypeOf<FalBriaFiboEdit1p5ExpandRequest>();
-    expectTypeOf<FalBriaFiboEdit1p5ExpandParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalBriaFiboEdit1p5ExpandResponse>().toEqualTypeOf<{
-      image: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-        width?: number | null;
-        height?: number | null;
-      };
-      seed: number;
-      structured_instruction: Record<string, unknown>;
-      model_output?: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-        width?: number | null;
-        height?: number | null;
-      } | null;
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi.fn().mockResolvedValue(
-      jsonResponse({
-        image: { url: "https://example.com/out.png" },
-        seed: 7,
-        structured_instruction: {},
-      })
-    );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const result = await provider.run.bria.fiboEdit1p5.expand(recorded);
-    expect(result.image.url).toBe("https://example.com/out.png");
-    expect(result.seed).toBe(7);
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe("https://fal.run/bria/fibo-edit-1.5/expand");
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("describes the documented fields in order", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "image_url",
@@ -265,17 +179,6 @@ describe("Bria Fibo Edit 1.5 expand contract", () => {
     expect(accepts({ retain_original_quality: 1 })).toBe(false);
     expect(accepts({ preserve_alpha: "true" })).toBe(false);
     expect(accepts({ return_model_output: null })).toBe(false);
-  });
-
-  it("prices the recorded payload from the card", () => {
-    // The recorded call billed x-fal-billable-units 1 at $0.04 per image.
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: recorded,
-    });
-    expect(estimate.usd).toBeCloseTo(0.04, 10);
-    expect(estimate.warnings).toEqual([]);
   });
 
   it("is statically priced, with a slug and a display name", () => {

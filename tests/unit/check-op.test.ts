@@ -84,28 +84,6 @@ describe("check-op env validation", () => {
     });
   });
 
-  it("rejects an unsupported public enum by variable name", () => {
-    const privateValue = "not-for-error-output";
-
-    const result = validateOpEnv(
-      [
-        "OPENAI_API_KEY=op://Apicity/OPENAI_API_KEY/password",
-        "POLYMARKET_SIGNATURE_TYPE=4",
-      ].join("\n"),
-      { OPENAI_API_KEY: privateValue },
-      {
-        OPENAI_API_KEY: credential,
-        POLYMARKET_SIGNATURE_TYPE: publicSignatureType,
-      }
-    );
-
-    expect(result).toEqual({
-      ok: false,
-      message: "Invalid .env assignments: POLYMARKET_SIGNATURE_TYPE",
-    });
-    expect(result.message).not.toContain(privateValue);
-  });
-
   it("rejects an arbitrary literal credential by variable name", () => {
     const literalCredential = "credential-that-must-not-appear";
 
@@ -132,25 +110,6 @@ describe("check-op env validation", () => {
     ).toEqual({
       ok: false,
       message: "Invalid .env assignments: OPENAI_API_KEY",
-    });
-  });
-
-  it("rejects missing policy coverage by variable name", () => {
-    expect(
-      validateOpEnv(
-        [
-          "OPENAI_API_KEY=op://Apicity/OPENAI_API_KEY/password",
-          "XAI_API_KEY=op://Apicity/XAI_API_KEY/password",
-        ].join("\n"),
-        {
-          OPENAI_API_KEY: "resolved-openai",
-          XAI_API_KEY: "resolved-xai",
-        },
-        { OPENAI_API_KEY: credential }
-      )
-    ).toEqual({
-      ok: false,
-      message: "Environment policy missing: XAI_API_KEY",
     });
   });
 

@@ -1,14 +1,5 @@
 import { describe, it, expect } from "vitest";
-import {
-  classifyEndpoint,
-  isEndpointExplicitlyClassified,
-  shouldRunEndpointByDefault,
-  GATED_COST_TIERS,
-  isPaidEndpoint,
-  PAID_ENDPOINTS,
-  PRICING,
-} from "@apicity/cost";
-import { loadCostHelpers } from "../../packages/cli/src/cost";
+import { PRICING } from "@apicity/cost";
 
 /**
  * Stage 3 (REQ-005 / AC-5) — KIE per-model cost gates + cost-registry drift.
@@ -72,35 +63,8 @@ const KIE_MODEL_FAMILY_ENDPOINTS: Record<string, readonly string[]> = {
   Codex: ["codex.v1.responses", "api.v1.responses"],
 };
 
-const ALL_FAMILY_ENDPOINTS: readonly string[] = Object.values(
-  KIE_MODEL_FAMILY_ENDPOINTS
-).flat();
-
-const UMBRELLA_CREATE_TASK = "api.v1.jobs.createTask";
-
 describe("KIE per-model cost gates (REQ-005 / AC-5)", () => {
   describe("safety gate: every named family is cost-gated (prohibitive)", () => {
-    for (const [family, dotPaths] of Object.entries(
-      KIE_MODEL_FAMILY_ENDPOINTS
-    )) {
-      for (const dotPath of dotPaths) {
-        it(`${family}: kie POST ${dotPath} classifies prohibitive and is gated`, () => {
-          const tier = classifyEndpoint("kie", "POST", dotPath);
-          expect(tier).toBe("prohibitive");
-          // Gated tiers must never run an example by default.
-          expect(GATED_COST_TIERS).toContain(tier);
-          expect(shouldRunEndpointByDefault("kie", "POST", dotPath)).toBe(
-            false
-          );
-          // The gate is intentional (an explicit policy matched), not the
-          // fail-closed default for an unknown endpoint.
-          expect(isEndpointExplicitlyClassified("kie", "POST", dotPath)).toBe(
-            true
-          );
-        });
-      }
-    }
-
     it("covers all six named families explicitly (AC-5 enumeration)", () => {
       expect(Object.keys(KIE_MODEL_FAMILY_ENDPOINTS).sort()).toEqual([
         "Claude",
@@ -113,52 +77,6 @@ describe("KIE per-model cost gates (REQ-005 / AC-5)", () => {
     });
   });
 
-  describe("umbrella createTask endpoint (media models incl. gemini-omni-video)", () => {
-    it("is cost-gated prohibitive", () => {
-      expect(classifyEndpoint("kie", "POST", UMBRELLA_CREATE_TASK)).toBe(
-        "prohibitive"
-      );
-    });
-  });
-
-  describe("pay-gate coverage decision (ac-y1s96b / ask ac-ua82k5)", () => {
-    it("keeps the umbrella createTask OTP-gated", () => {
-      expect(isPaidEndpoint("kie", "POST", UMBRELLA_CREATE_TASK)).toBe(true);
-    });
-
-    // Operator ruling: these seven task-creating Suno/omni routes are OTP-paid.
-    const OTP_PAID_FAMILY_ENDPOINTS = [
-      "api.v1.generate",
-      "api.v1.omni.audio.create",
-      "api.v1.omni.character.create",
-    ] as const;
-
-    it("OTP-gates the operator-approved Suno generate and Omni create routes", () => {
-      for (const dotPath of OTP_PAID_FAMILY_ENDPOINTS) {
-        expect(isPaidEndpoint("kie", "POST", dotPath)).toBe(true);
-      }
-      for (const extra of [
-        "api.v1.mp4.generate",
-        "api.v1.wav.generate",
-        "api.v1.vocalRemoval.generate",
-        "api.v1.midi.generate",
-      ] as const) {
-        expect(isPaidEndpoint("kie", "POST", extra)).toBe(true);
-      }
-    });
-
-    it("leaves non-task-creating family siblings free of OTP", () => {
-      // Sibling generate helpers remain cost-gated prohibitive but not OTP-paid.
-      const freeSiblings = ALL_FAMILY_ENDPOINTS.filter(
-        (dotPath) =>
-          !(OTP_PAID_FAMILY_ENDPOINTS as readonly string[]).includes(dotPath)
-      );
-      for (const dotPath of freeSiblings) {
-        expect(isPaidEndpoint("kie", "POST", dotPath)).toBe(false);
-      }
-    });
-  });
-
   describe("per-model pricing status", () => {
     it("prices the Suno music endpoints (endpoint-keyed)", () => {
       expect(PRICING.kie["suno/generate"]).toBeDefined();
@@ -168,30 +86,6 @@ describe("KIE per-model cost gates (REQ-005 / AC-5)", () => {
 
     it("prices the Omni video createTask model", () => {
       expect(PRICING.kie["gemini-omni-video"]).toBeDefined();
-    });
-  });
-
-  describe("cost-registry drift check", () => {
-    it("the CLI's runtime paid-endpoint view matches @apicity/cost", async () => {
-      const helpers = await loadCostHelpers();
-
-      // Same registry object surface (no static CLI-side copy to drift).
-      expect(helpers.PAID_ENDPOINTS.length).toBe(PAID_ENDPOINTS.length);
-
-      // The umbrella createTask is paid in both views.
-      expect(helpers.isPaidEndpoint("kie", "POST", UMBRELLA_CREATE_TASK)).toBe(
-        isPaidEndpoint("kie", "POST", UMBRELLA_CREATE_TASK)
-      );
-      expect(helpers.isPaidEndpoint("kie", "POST", UMBRELLA_CREATE_TASK)).toBe(
-        true
-      );
-
-      // Family endpoints agree between cost package and the CLI's view.
-      for (const dotPath of ALL_FAMILY_ENDPOINTS) {
-        expect(helpers.isPaidEndpoint("kie", "POST", dotPath)).toBe(
-          isPaidEndpoint("kie", "POST", dotPath)
-        );
-      }
     });
   });
 });

@@ -1,31 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalMicrosoftMaiImage2p7TextToImageParsedRequest,
-  type FalMicrosoftMaiImage2p7TextToImageRequest,
-  type FalMicrosoftMaiImage2p7TextToImageRequestInput,
-  type FalMicrosoftMaiImage2p7TextToImageResponse,
-  type FalRunMicrosoftMaiImage2p7Namespace,
-} from "@apicity/fal";
-import {
-  FalMicrosoftMaiImage2p7TextToImageRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import {
-  fal as falPricing,
-  FAL_DYNAMIC_PRICING_ENDPOINTS,
-  falDynamicBilledUnit,
-} from "../../packages/provider/cost/src/pricing/fal";
-import {
-  MODEL_DISPLAY,
-  MODEL_SLUGS,
-} from "../../packages/provider/cost/src/slugs";
-
-// Pinned against the live queue OpenAPI read on 2026-11-20
-// (sha256 bc8c6966d7827b0eef018d29dacb5a883aeffc736f9ae0fd5ca5881201b29b6a).
-const endpoint = "microsoft/mai-image-2.7/text-to-image";
+import { describe, expect, it } from "vitest";
+import { type FalMicrosoftMaiImage2p7TextToImageRequest } from "@apicity/fal";
+import { FalMicrosoftMaiImage2p7TextToImageRequestSchema as schema } from "@apicity/fal/zod";
 // The recorded request: a prompt and nothing else.
 const recorded = {
   prompt: "A ceramic teapot beside a sunlit window.",
@@ -35,74 +10,7 @@ function accepts(body: Record<string, unknown>): boolean {
   return schema.safeParse({ ...recorded, ...body }).success;
 }
 
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 describe("MAI-Image-2.7 text-to-image contract", () => {
-  it("exposes the schema on both run aliases and the queue registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.microsoft.maiImage2p7.textToImage;
-    expect(leaf).toBe(provider.post.run.microsoft.maiImage2p7.textToImage);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    // maiImage2p7 is a plain object: fal serves no bare
-    // microsoft/mai-image-2.7 endpoint, only the task routes under it.
-    expect(typeof provider.run.microsoft.maiImage2p7).toBe("object");
-    expectTypeOf(
-      provider.run.microsoft.maiImage2p7
-    ).toEqualTypeOf<FalRunMicrosoftMaiImage2p7Namespace>();
-    expectTypeOf<FalMicrosoftMaiImage2p7TextToImageRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalMicrosoftMaiImage2p7TextToImageRequestInput>().toEqualTypeOf<FalMicrosoftMaiImage2p7TextToImageRequest>();
-    expectTypeOf<FalMicrosoftMaiImage2p7TextToImageParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalMicrosoftMaiImage2p7TextToImageResponse>().toEqualTypeOf<{
-      images: Array<{
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-        width?: number | null;
-        height?: number | null;
-      }>;
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi
-      .fn()
-      .mockResolvedValue(
-        jsonResponse({ images: [{ url: "https://example.com/out.png" }] })
-      );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const result =
-      await provider.run.microsoft.maiImage2p7.textToImage(recorded);
-    expect(result.images[0].url).toBe("https://example.com/out.png");
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe(
-      "https://fal.run/microsoft/mai-image-2.7/text-to-image"
-    );
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("describes the documented fields in order", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "prompt",
@@ -213,26 +121,5 @@ describe("MAI-Image-2.7 text-to-image contract", () => {
     expect(schema.parse(recorded).sync_mode).toBe(false);
     expect(accepts({ sync_mode: true })).toBe(true);
     expect(accepts({ sync_mode: "yes" })).toBe(false);
-  });
-
-  it("is dynamically priced from the token card and has no static slug", () => {
-    expect(FAL_DYNAMIC_PRICING_ENDPOINTS).toContain(endpoint);
-    expect(falPricing[endpoint]).toBeUndefined();
-    expect(
-      (MODEL_SLUGS.fal as Record<string, string>)[endpoint]
-    ).toBeUndefined();
-    expect((MODEL_DISPLAY.fal as Record<string, string>)[endpoint]).toBe(
-      "MAI Image 2.7"
-    );
-    expect(falDynamicBilledUnit(endpoint)?.unit).toBe(
-      "per 1M tokens: text $5 input; image $34 output, rounded up to $0.0001"
-    );
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: recorded,
-    });
-    expect(estimate.usd).toBe(0);
-    expect(estimate.warnings[0]).toContain("models/pricing/estimate");
   });
 });

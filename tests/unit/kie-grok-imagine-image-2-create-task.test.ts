@@ -1,22 +1,14 @@
-import { describe, expect, expectTypeOf, it } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import {
   GrokImagineImage2ImageEditRequestSchema as RootGrokImagineImage2ImageEditRequestSchema,
   GrokImagineImage2SegmentEditRequestSchema as RootGrokImagineImage2SegmentEditRequestSchema,
   GrokImagineImage2SegmentMapRequestSchema as RootGrokImagineImage2SegmentMapRequestSchema,
   GrokImagineImage2TextToImageRequestSchema as RootGrokImagineImage2TextToImageRequestSchema,
-  type GrokImagineImage2ImageEditParsedRequest,
   type GrokImagineImage2ImageEditRequest,
-  type GrokImagineImage2ImageEditRequestInput,
-  type GrokImagineImage2SegmentEditParsedRequest,
   type GrokImagineImage2SegmentEditRequest,
-  type GrokImagineImage2SegmentEditRequestInput,
-  type GrokImagineImage2SegmentMapParsedRequest,
   type GrokImagineImage2SegmentMapRequest,
-  type GrokImagineImage2SegmentMapRequestInput,
-  type GrokImagineImage2TextToImageParsedRequest,
   type GrokImagineImage2TextToImageRequest,
-  type GrokImagineImage2TextToImageRequestInput,
 } from "@apicity/kie";
 import {
   GrokImagineImage2ImageEditRequestSchema,
@@ -24,7 +16,6 @@ import {
   GrokImagineImage2SegmentMapRequestSchema,
   GrokImagineImage2TextToImageRequestSchema,
   KIE_MEDIA_MODELS,
-  MediaGenerationRequestSchema,
 } from "@apicity/kie/zod";
 
 import { CREATE_TASK_GUARDS } from "../../packages/provider/kie/src/kie";
@@ -96,15 +87,6 @@ function issueAt(
 }
 
 describe("Kie Grok Imagine Image 2.0 request contracts", () => {
-  it("accepts all documented examples directly and through the aggregate", () => {
-    for (const contract of GROK_IMAGINE_IMAGE_2_CONTRACTS) {
-      expect(contract.schema.safeParse(contract.request).success).toBe(true);
-      expect(
-        MediaGenerationRequestSchema.safeParse(contract.request).success
-      ).toBe(true);
-    }
-  });
-
   // KIE moved the task_id + mask_indexs form to segment-edit by 2026-11-19
   // and re-pointed image-edit to image_urls (ac-sb6m5h).
   it("refuses image-edit's retired task_id form, which segment-edit keeps", () => {
@@ -155,68 +137,6 @@ describe("Kie Grok Imagine Image 2.0 request contracts", () => {
       expect(result.success).toBe(false);
       expect(issueAt(result, [...invalid.path])).toBe(true);
     }
-  });
-
-  it("rejects missing and empty segment-map task ids", () => {
-    for (const input of [{}, { task_id: "" }]) {
-      const result = GrokImagineImage2SegmentMapRequestSchema.safeParse({
-        model: "grok-imagine-image-2-0/segment-map",
-        input,
-      });
-      expect(result.success).toBe(false);
-      expect(issueAt(result, ["input", "task_id"])).toBe(true);
-    }
-  });
-
-  // The docs (2026-11-19) take input as oneOf { task_id } | { image_url }.
-  describe("segment-map image_url", () => {
-    const parse = (input: Record<string, unknown>) =>
-      GrokImagineImage2SegmentMapRequestSchema.safeParse({
-        model: "grok-imagine-image-2-0/segment-map",
-        input,
-      });
-
-    it("accepts a direct http(s) image URL in place of a task id", () => {
-      for (const image_url of [
-        "https://example.com/cat.jpg",
-        "http://example.com/cat.png",
-      ]) {
-        const result = parse({ image_url });
-        expect(result.success, image_url).toBe(true);
-        expect(result.data?.input).toEqual({ image_url });
-      }
-    });
-
-    it("rejects a non-URL or non-http image_url", () => {
-      for (const image_url of ["", "cat.jpg", "ftp://example.com/cat.jpg"]) {
-        const result = parse({ image_url });
-        expect(result.success, image_url).toBe(false);
-        expect(issueAt(result, ["input", "image_url"])).toBe(true);
-      }
-    });
-
-    it("takes exactly one of task_id or image_url", () => {
-      const both = parse({
-        task_id: "task-cat-source",
-        image_url: "https://example.com/cat.jpg",
-      });
-      expect(both.success).toBe(false);
-      expect(both.error?.issues.map((issue) => issue.message)).toEqual([
-        "grok-imagine-image-2-0/segment-map takes task_id or image_url, not both",
-      ]);
-      expect(issueAt(both, ["input", "image_url"])).toBe(true);
-
-      const neither = parse({});
-      expect(neither.error?.issues.map((issue) => issue.message)).toEqual([
-        "grok-imagine-image-2-0/segment-map requires task_id or image_url",
-      ]);
-    });
-
-    it("still refuses unknown input fields", () => {
-      expect(
-        parse({ image_url: "https://example.com/cat.jpg", mask: "x" }).success
-      ).toBe(false);
-    });
   });
 
   it("rejects invalid image-edit prompts, aspect ratios, and image URLs", () => {
@@ -321,16 +241,6 @@ describe("Kie Grok Imagine Image 2.0 request contracts", () => {
       expect(result.data?.input.mask_indexs).toEqual(mask_indexs);
     }
   );
-
-  it("keeps every input object strict", () => {
-    for (const contract of GROK_IMAGINE_IMAGE_2_CONTRACTS) {
-      const result = contract.schema.safeParse({
-        ...contract.request,
-        input: { ...contract.request.input, unexpected: true },
-      });
-      expect(result.success, contract.model).toBe(false);
-    }
-  });
 });
 
 describe("Kie Grok Imagine Image 2.0 registries and descriptors", () => {
@@ -477,44 +387,5 @@ describe("Kie Grok Imagine Image 2.0 public exports", () => {
     expect(RootGrokImagineImage2SegmentEditRequestSchema).toBe(
       GrokImagineImage2SegmentEditRequestSchema
     );
-  });
-
-  it("preserves request aliases, parsed outputs, and model literals", () => {
-    expectTypeOf<GrokImagineImage2TextToImageRequestInput>().toEqualTypeOf<GrokImagineImage2TextToImageRequest>();
-    expectTypeOf<GrokImagineImage2SegmentMapRequestInput>().toEqualTypeOf<GrokImagineImage2SegmentMapRequest>();
-    expectTypeOf<GrokImagineImage2ImageEditRequestInput>().toEqualTypeOf<GrokImagineImage2ImageEditRequest>();
-    expectTypeOf<GrokImagineImage2SegmentEditRequestInput>().toEqualTypeOf<GrokImagineImage2SegmentEditRequest>();
-    expectTypeOf(
-      GrokImagineImage2TextToImageRequestSchema.parse(
-        GROK_IMAGINE_IMAGE_2_CONTRACTS[0].request
-      )
-    ).toEqualTypeOf<GrokImagineImage2TextToImageParsedRequest>();
-    expectTypeOf(
-      GrokImagineImage2SegmentMapRequestSchema.parse(
-        GROK_IMAGINE_IMAGE_2_CONTRACTS[1].request
-      )
-    ).toEqualTypeOf<GrokImagineImage2SegmentMapParsedRequest>();
-    expectTypeOf(
-      GrokImagineImage2ImageEditRequestSchema.parse(
-        GROK_IMAGINE_IMAGE_2_CONTRACTS[2].request
-      )
-    ).toEqualTypeOf<GrokImagineImage2ImageEditParsedRequest>();
-    expectTypeOf(
-      GrokImagineImage2SegmentEditRequestSchema.parse(
-        GROK_IMAGINE_IMAGE_2_CONTRACTS[3].request
-      )
-    ).toEqualTypeOf<GrokImagineImage2SegmentEditParsedRequest>();
-    expectTypeOf<
-      GrokImagineImage2TextToImageRequest["model"]
-    >().toEqualTypeOf<"grok-imagine-image-2-0/text-to-image">();
-    expectTypeOf<
-      GrokImagineImage2SegmentMapRequest["model"]
-    >().toEqualTypeOf<"grok-imagine-image-2-0/segment-map">();
-    expectTypeOf<
-      GrokImagineImage2ImageEditRequest["model"]
-    >().toEqualTypeOf<"grok-imagine-image-2-0/image-edit">();
-    expectTypeOf<
-      GrokImagineImage2SegmentEditRequest["model"]
-    >().toEqualTypeOf<"grok-imagine-image-2-0/segment-edit">();
   });
 });

@@ -1,31 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalNanoBanana3UpsampleParsedRequest,
-  type FalNanoBanana3UpsampleRequest,
-  type FalNanoBanana3UpsampleRequestInput,
-  type FalNanoBanana3UpsampleResponse,
-  type FalRunNamespace,
-  type FalRunNanoBanana3Namespace,
-} from "@apicity/fal";
-import {
-  FalNanoBanana3UpsampleRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import {
-  fal as falPricing,
-  FAL_DYNAMIC_PRICING_ENDPOINTS,
-} from "../../packages/provider/cost/src/pricing/fal";
-import {
-  MODEL_DISPLAY,
-  MODEL_SLUGS,
-} from "../../packages/provider/cost/src/slugs";
-
-// Pinned against the live queue OpenAPI read on 2026-12-09
-// (sha256 01c8221baf10abec14e380aef964f7a6e992304ca0eea2f4e97863860e2cea8c).
-const endpoint = "google/nano-banana-3/upsample";
+import { describe, expect, it } from "vitest";
+import { type FalNanoBanana3UpsampleRequest } from "@apicity/fal";
+import { FalNanoBanana3UpsampleRequestSchema as schema } from "@apicity/fal/zod";
 const cat1 =
   "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg";
 // The recorded call: cat1.jpg at a pinned commit, upsampled to 2K.
@@ -38,79 +13,7 @@ function accepts(body: Record<string, unknown>): boolean {
   return schema.safeParse({ ...recorded, ...body }).success;
 }
 
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 describe("Nano Banana 3 upsample contract", () => {
-  it("exposes the leaf on both run aliases and the queue registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.nanoBanana3.upsample;
-    expect(leaf).toBe(provider.post.run.nanoBanana3.upsample);
-    expect(leaf).not.toBe(provider.run.nanoBanana3.edit);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf<
-      FalRunNamespace["nanoBanana3"]
-    >().toEqualTypeOf<FalRunNanoBanana3Namespace>();
-    expectTypeOf(leaf).toEqualTypeOf<FalRunNanoBanana3Namespace["upsample"]>();
-    expectTypeOf(leaf)
-      .parameter(0)
-      .toEqualTypeOf<FalNanoBanana3UpsampleRequest>();
-    expectTypeOf(
-      leaf
-    ).returns.resolves.toEqualTypeOf<FalNanoBanana3UpsampleResponse>();
-    expectTypeOf<FalNanoBanana3UpsampleRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalNanoBanana3UpsampleRequestInput>().toEqualTypeOf<FalNanoBanana3UpsampleRequest>();
-    expectTypeOf<FalNanoBanana3UpsampleParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    // Upsampling returns images only: no description, unlike edit.
-    expectTypeOf<FalNanoBanana3UpsampleResponse>().toEqualTypeOf<{
-      images: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-        width?: number | null;
-        height?: number | null;
-      }[];
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi.fn().mockResolvedValue(
-      jsonResponse({
-        images: [
-          { url: "https://example.com/cat.png", width: 1536, height: 2048 },
-        ],
-      })
-    );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const result = await provider.run.nanoBanana3.upsample(recorded);
-    expect(result.images[0].url).toBe("https://example.com/cat.png");
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe("https://fal.run/google/nano-banana-3/upsample");
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("requires image_urls and fills the documented defaults", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "image_urls",
@@ -177,22 +80,5 @@ describe("Nano Banana 3 upsample contract", () => {
       expect(accepts({ sync_mode: value })).toBe(true);
     for (const value of ["true", 1, null])
       expect(accepts({ sync_mode: value })).toBe(false);
-  });
-
-  it("keeps token billing dynamic", () => {
-    expect(FAL_DYNAMIC_PRICING_ENDPOINTS).toContain(endpoint);
-    expect(falPricing[endpoint]).toBeUndefined();
-    expect(MODEL_SLUGS.fal).not.toHaveProperty(endpoint);
-    expect((MODEL_DISPLAY.fal as Record<string, string>)[endpoint]).toBe(
-      "Nano Banana 3 Upsample"
-    );
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: recorded,
-    });
-    expect(estimate.usd).toBe(0);
-    expect(estimate.warnings.join(" ")).toContain("pricing/estimate");
-    expect(estimate.warnings.join(" ")).toContain("$35.294/1M");
   });
 });

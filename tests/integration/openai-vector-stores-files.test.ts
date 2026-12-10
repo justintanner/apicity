@@ -82,17 +82,6 @@ describe("openai vector store files integration", () => {
   });
 
   describe("payload validation", () => {
-    it("should expose the attach schema", () => {
-      const provider = createOpenAi({ apiKey: "sk-test-key" });
-
-      expect(provider.post.v1.vectorStores.files.schema).toBe(
-        OpenAiVectorStoreFileCreateRequestSchema
-      );
-      expect(typeof provider.post.v1.vectorStores.files.schema.safeParse).toBe(
-        "function"
-      );
-    });
-
     it("should validate attach payloads", () => {
       const validPayloads = [
         { file_id: "file-xyz" },

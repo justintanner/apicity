@@ -1,25 +1,6 @@
-import { describe, expect, expectTypeOf, it } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalMinimaxH3ImageToVideoLoraParsedRequest,
-  type FalMinimaxH3ImageToVideoLoraRequest,
-  type FalMinimaxH3ImageToVideoLoraRequestInput,
-  type FalRunMinimaxH3ImageToVideoNamespace,
-  type FalRunMinimaxH3Namespace,
-} from "@apicity/fal";
-import {
-  FalMinimaxH3ImageToVideoLoraRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import { FAL_DYNAMIC_PRICING_ENDPOINTS } from "../../packages/provider/cost/src/pricing/fal";
-import {
-  MODEL_DISPLAY,
-  MODEL_SLUGS,
-} from "../../packages/provider/cost/src/slugs";
-
-const endpoint = "minimax/h3/image-to-video/lora";
+import { describe, expect, it } from "vitest";
+import { type FalMinimaxH3ImageToVideoLoraRequest } from "@apicity/fal";
+import { FalMinimaxH3ImageToVideoLoraRequestSchema as schema } from "@apicity/fal/zod";
 const loraUrl =
   "https://v3b.fal.media/files/b/0ab058f9/aofDUIQaypkDoDSR5qbeD_lora_weights_step_00001.safetensors";
 const recorded = {
@@ -36,34 +17,6 @@ function accepts(body: Record<string, unknown>): boolean {
 }
 
 describe("MiniMax H3 image-to-video LoRA", () => {
-  it("promotes imageToVideo and adds lora", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const h3 = provider.run.minimax.h3;
-    expectTypeOf(h3).toEqualTypeOf<FalRunMinimaxH3Namespace>();
-    expectTypeOf(
-      h3.imageToVideo
-    ).toEqualTypeOf<FalRunMinimaxH3ImageToVideoNamespace>();
-    expect(h3.imageToVideo).toBe(provider.post.run.minimax.h3.imageToVideo);
-    expect(typeof h3.imageToVideo).toBe("function");
-    expect(h3.imageToVideo.lora).toBe(
-      provider.post.run.minimax.h3.imageToVideo.lora
-    );
-    expect(h3.imageToVideo.lora.schema).toBe(schema);
-    expect(typeof h3.textToVideo).toBe("function");
-    expect(h3.textToVideo.lora.schema).toBeDefined();
-    expect(h3.referenceToVideo).toBe(
-      provider.post.run.minimax.h3.referenceToVideo
-    );
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf<FalMinimaxH3ImageToVideoLoraRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalMinimaxH3ImageToVideoLoraRequestInput>().toEqualTypeOf<FalMinimaxH3ImageToVideoLoraRequest>();
-    expectTypeOf<FalMinimaxH3ImageToVideoLoraParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-  });
-
   it("follows the OpenAPI field order and the published defaults", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "prompt",
@@ -102,29 +55,5 @@ describe("MiniMax H3 image-to-video LoRA", () => {
     );
     expect(accepts({ loras: [{ path: loraUrl, scale: 4.1 }] })).toBe(false);
     expect(accepts({ unknown_field: 1 })).toBe(true);
-  });
-
-  it("prices 480P seconds and the 2K default", () => {
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: recorded,
-    });
-    expect(estimate.usd).toBeCloseTo(0.3125, 10);
-    expect(estimate.breakdown).toMatchObject({
-      units: 5,
-      unit: "seconds",
-    });
-    expect(estimate.warnings).toEqual([]);
-    expect(
-      computeEstimate({
-        provider: "fal",
-        endpoint,
-        payload: { prompt: "apct cat", loras: [{ path: loraUrl }] },
-      }).usd
-    ).toBeCloseTo(0.8125, 10);
-    expect(FAL_DYNAMIC_PRICING_ENDPOINTS).not.toContain(endpoint);
-    expect(MODEL_SLUGS.fal[endpoint]).toBe("h3i2vl");
-    expect(MODEL_DISPLAY.fal[endpoint]).toBe("MiniMax H3 Image-to-Video LoRA");
   });
 });

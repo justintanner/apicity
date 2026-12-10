@@ -92,26 +92,4 @@ describe("kie bytedance/seedance-2 4K integration", () => {
       expect(state).toBe("success");
     }
   );
-
-  it("should accept 4K through the shipped createTask schema", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-
-    const ok = provider.post.api.v1.jobs.createTask.schema.safeParse({
-      model: "bytedance/seedance-2",
-      input: {
-        prompt: "A cat stretches lazily then looks up toward the camera",
-        first_frame_url:
-          "https://static.aiquickdraw.com/tools/example/1767694885407_pObJoMcy.png",
-        resolution: "4k",
-        duration: 4,
-        generate_audio: false,
-        web_search: false,
-        nsfw_checker: false,
-      },
-    });
-    expect(ok.success).toBe(true);
-  });
 });

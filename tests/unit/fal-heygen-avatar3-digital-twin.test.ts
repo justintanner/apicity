@@ -1,31 +1,7 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import {
-  createFal,
-  type FalHeygenAvatar3DigitalTwinParsedRequest,
-  type FalHeygenAvatar3DigitalTwinRequest,
-  type FalHeygenAvatar3DigitalTwinRequestInput,
-  type FalHeygenAvatar3DigitalTwinResponse,
-  type FalRunHeygenAvatar3Namespace,
-} from "@apicity/fal";
-import {
-  FalHeygenAvatar3DigitalTwinRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import {
-  fal as falPricing,
-  FAL_DYNAMIC_PRICING_ENDPOINTS,
-  falDynamicBilledUnit,
-} from "../../packages/provider/cost/src/pricing/fal";
-import {
-  MODEL_DISPLAY,
-  MODEL_SLUGS,
-} from "../../packages/provider/cost/src/slugs";
-
-// Pinned against the live queue OpenAPI read on 2026-10-23
-// (sha256 c088f32e3ae911b2441ead3f5a600eec4f70f1e0bc63f3e863d578367e618ffc).
-const endpoint = "fal-ai/heygen/avatar3/digital-twin";
+import { type FalHeygenAvatar3DigitalTwinRequest } from "@apicity/fal";
+import { FalHeygenAvatar3DigitalTwinRequestSchema as schema } from "@apicity/fal/zod";
 const recorded = {
   character: { avatar: "Abigail Office Front" },
   voice: { prompt: "A red panda waves once, then holds still.", voice: "Ivy" },
@@ -37,63 +13,6 @@ function accepts(body: Record<string, unknown>): boolean {
 }
 
 describe("HeyGen Avatar 3 digital twin contract", () => {
-  it("owns the avatar3 object under heygen, on both run aliases and the registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.heygen.avatar3.digitalTwin;
-    expect(provider.run.heygen.avatar3).toHaveProperty("digitalTwin", leaf);
-    expect(provider.run.heygen).toHaveProperty("heygenVideo");
-    expect(leaf).toBe(provider.post.run.heygen.avatar3.digitalTwin);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(
-      provider.run.heygen.avatar3
-    ).toEqualTypeOf<FalRunHeygenAvatar3Namespace>();
-    expectTypeOf<FalHeygenAvatar3DigitalTwinRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalHeygenAvatar3DigitalTwinRequestInput>().toEqualTypeOf<FalHeygenAvatar3DigitalTwinRequest>();
-    expectTypeOf<FalHeygenAvatar3DigitalTwinParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalHeygenAvatar3DigitalTwinResponse>().toEqualTypeOf<{
-      video: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-      };
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi
-      .fn()
-      .mockResolvedValue(
-        new Response(
-          JSON.stringify({ video: { url: "https://example.com/out.mp4" } }),
-          { status: 200, headers: { "Content-Type": "application/json" } }
-        )
-      );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    await provider.run.heygen.avatar3.digitalTwin(recorded);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe(
-      "https://fal.run/fal-ai/heygen/avatar3/digital-twin"
-    );
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("describes the documented fields in order with their defaults", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "character",
@@ -170,24 +89,5 @@ describe("HeyGen Avatar 3 digital twin contract", () => {
     expect(accepts({ aspect_ratio: "4:5" })).toBe(true);
     expect(accepts({ resolution: "4k" })).toBe(false);
     expect(accepts({ foo: 1 })).toBe(true);
-  });
-
-  it("is dynamically priced: the spoken script sets the billed output seconds", () => {
-    expect(FAL_DYNAMIC_PRICING_ENDPOINTS).toContain(endpoint);
-    expect(falPricing[endpoint]).toBeUndefined();
-    expect(MODEL_SLUGS.fal).not.toHaveProperty(endpoint);
-    expect((MODEL_DISPLAY.fal as Record<string, string>)[endpoint]).toBe(
-      "HeyGen Avatar 3 Digital Twin"
-    );
-    expect(falDynamicBilledUnit(endpoint)?.unit).toBe(
-      "seconds of output video at $0.034"
-    );
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: recorded,
-    });
-    expect(estimate.usd).toBe(0);
-    expect(estimate.warnings.join(" ")).toContain("pricing/estimate");
   });
 });

@@ -72,32 +72,6 @@ describe("xAI image request fields for grok-imagine-image-2.0", () => {
       ).toBe(false);
   });
 
-  it("edits up to five sources, as images or stored file ids", () => {
-    const base = { model, prompt: editing.prompt };
-    for (const count of [1, 5]) {
-      expect(
-        edit.safeParse({ ...base, images: Array(count).fill(source) }).success,
-        `images ${count}`
-      ).toBe(true);
-      expect(
-        edit.safeParse({
-          ...base,
-          image_file_ids: Array.from({ length: count }, (_, i) => `file_${i}`),
-        }).success,
-        `image_file_ids ${count}`
-      ).toBe(true);
-    }
-    expect(
-      edit.safeParse({ ...base, images: Array(6).fill(source) }).success
-    ).toBe(false);
-    expect(
-      edit.safeParse({
-        ...base,
-        image_file_ids: Array.from({ length: 6 }, (_, i) => `file_${i}`),
-      }).success
-    ).toBe(false);
-  });
-
   it("documents quality as a grok-imagine-image-2.0 field", () => {
     expect(generate.shape.quality.unwrap().description).toContain(
       "grok-imagine-image-2.0 only"

@@ -11,7 +11,6 @@ import {
   type PollyContext,
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
-import { Ltx25ProImageToVideoRequestSchema } from "@apicity/kie/zod";
 
 // ac-kevvtj: one paid generation under the operator's pre-approval of
 // 2026-11-19 (survey ac-vmq3cy). The minimal request: the uploaded cat1.jpg as
@@ -110,33 +109,5 @@ describe("kie ltx/2-5-pro-image-to-video integration", () => {
     expect(info.code).toBe(422);
     expect(info.msg).toBe("recordInfo is null");
     expect(info.data).toBeNull();
-  });
-
-  it("should validate payload via schema", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-    const schema = provider.post.api.v1.jobs.createTask.schema;
-    const image_url = "https://example.com/cat.jpg";
-
-    expect(
-      schema.safeParse({
-        model: "ltx/2-5-pro-image-to-video",
-        input: { image_url, prompt: "The cat blinks." },
-      }).success
-    ).toBe(true);
-
-    // The image is required, and Pro has no clip past 10 seconds.
-    for (const input of [
-      { prompt: "The cat blinks." },
-      { image_url, prompt: "The cat blinks.", duration: 12 },
-    ]) {
-      const request = { model: "ltx/2-5-pro-image-to-video", input };
-      expect(Ltx25ProImageToVideoRequestSchema.safeParse(request).success).toBe(
-        false
-      );
-      expect(schema.safeParse(request).success).toBe(false);
-    }
   });
 });

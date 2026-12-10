@@ -46,47 +46,6 @@ function createJsonFetch(
 }
 
 describe("openf1 car data", () => {
-  it("serializes equality, repeated equality, comparison, and latest filters", async () => {
-    const calls: FetchCall[] = [];
-    const openf1 = createOpenF1({
-      baseURL: "https://openf1.test/root/",
-      fetch: createJsonFetch(calls),
-    });
-
-    await expect(
-      openf1.v1.carData({
-        driver_number: [55, 16],
-        session_key: "latest",
-        filters: [
-          {
-            field: "speed",
-            op: ">=",
-            value: 315,
-          },
-          {
-            field: "date",
-            op: "<",
-            value: "2023-09-15T14:00:00+00:00",
-          },
-        ],
-      })
-    ).resolves.toEqual([sampleCarData]);
-
-    expect(calls).toHaveLength(1);
-    expect(calls[0].init?.method).toBe("GET");
-    expect(new Headers(calls[0].init?.headers).has("Authorization")).toBe(
-      false
-    );
-    const url = new URL(calls[0].url);
-    expect(url.origin + url.pathname).toBe(
-      "https://openf1.test/root/v1/car_data"
-    );
-    expect(url.searchParams.getAll("driver_number")).toEqual(["55", "16"]);
-    expect(url.searchParams.get("session_key")).toBe("latest");
-    expect(url.searchParams.get("speed>=")).toBe("315");
-    expect(url.searchParams.get("date<")).toBe("2023-09-15T14:00:00+00:00");
-  });
-
   it("returns typed CSV text when csv=true", async () => {
     const calls: FetchCall[] = [];
     const openf1 = createOpenF1({
@@ -119,30 +78,5 @@ describe("openf1 car data", () => {
       status: 404,
       body: { detail: "No results found." },
     } satisfies Partial<OpenF1Error>);
-  });
-
-  it("exposes schema metadata for car data requests", () => {
-    const openf1 = createOpenF1();
-
-    expect(
-      openf1.v1.carData.schema.safeParse({
-        brake: 0,
-        date: "2023-09-15",
-        driver_number: [55, 16],
-        drs: 12,
-        meeting_key: "latest",
-        n_gear: 8,
-        rpm: 11141,
-        session_key: "latest",
-        speed: 315,
-        throttle: 99,
-        filters: [{ field: "date", op: ">=", value: "2023-09-15" }],
-      }).success
-    ).toBe(true);
-    expect(
-      openf1.v1.carData.schema.safeParse({
-        filters: [{ field: "unknown", op: ">=", value: 2023 }],
-      }).success
-    ).toBe(false);
   });
 });

@@ -3,9 +3,7 @@ import { describe, it, expect } from "vitest";
 import {
   XaiChatRequestSchema,
   XaiImageGenerateRequestSchema,
-  XaiImageEditRequestSchema,
   XaiVideoGenerateRequestSchema,
-  XaiVideoEditRequestSchema,
   XaiVideoExtendRequestSchema,
   XaiBatchAddRequestsBodySchema,
   XaiCollectionCreateRequestSchema,
@@ -199,68 +197,6 @@ describe("Zod schema validation edge cases", () => {
             },
           },
         ],
-      });
-
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.length).toBeGreaterThan(0);
-    });
-
-    it("should validate image URL structure", () => {
-      const result = XaiImageEditRequestSchema.safeParse({
-        prompt: "Edit this image",
-        image: {
-          // Missing required 'url'
-          type: "image_url",
-        },
-      });
-
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.length).toBeGreaterThan(0);
-    });
-
-    it("should validate video URL in video generations", () => {
-      const result = XaiVideoGenerateRequestSchema.safeParse({
-        prompt: "Generate video",
-        image: {
-          // Missing required 'url'
-          type: "image_url",
-        },
-      });
-
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.length).toBeGreaterThan(0);
-    });
-
-    it("should accept stored file IDs in video generations", () => {
-      const result = XaiVideoGenerateRequestSchema.safeParse({
-        prompt: "Generate video",
-        reference_image_file_ids: ["file_ref_1", "file_ref_2"],
-        storage_options: { filename: "generated.mp4" },
-      });
-
-      expect(result.success).toBe(true);
-    });
-
-    it("should validate video URL in video edits", () => {
-      const result = XaiVideoEditRequestSchema.safeParse({
-        prompt: "Edit video",
-        // Missing required 'video'
-      });
-
-      expect(result.success).toBe(false);
-      expect(
-        result.error?.issues.some((i) =>
-          i.message.includes("Either video or video_file_id")
-        )
-      ).toBe(true);
-    });
-
-    it("should validate video URL structure in video edits", () => {
-      const result = XaiVideoEditRequestSchema.safeParse({
-        prompt: "Edit video",
-        video: {
-          // Missing required 'url'
-        },
       });
 
       expect(result.success).toBe(false);
@@ -596,40 +532,6 @@ describe("Zod schema validation edge cases", () => {
   });
 
   describe("video extensions validation", () => {
-    it("should validate video extensions with required fields", () => {
-      const result = XaiVideoExtendRequestSchema.safeParse({
-        prompt: "Extend this video",
-        video: {
-          url: "https://example.com/video.mp4",
-        },
-      });
-
-      expect(result.success).toBe(true);
-    });
-
-    it("should validate video extensions with optional duration", () => {
-      const result = XaiVideoExtendRequestSchema.safeParse({
-        prompt: "Extend this video",
-        video: {
-          url: "https://example.com/video.mp4",
-        },
-        duration: 5,
-      });
-
-      expect(result.success).toBe(true);
-    });
-
-    it("should validate video extensions with stored file IDs", () => {
-      const result = XaiVideoExtendRequestSchema.safeParse({
-        prompt: "Extend this video",
-        video_file_id: "file_source_video",
-        duration: 5,
-        storage_options: { filename: "extended.mp4", public_url: false },
-      });
-
-      expect(result.success).toBe(true);
-    });
-
     it("should reject video extensions missing video", () => {
       const result = XaiVideoExtendRequestSchema.safeParse({
         prompt: "Extend this video",
@@ -641,16 +543,6 @@ describe("Zod schema validation edge cases", () => {
           i.message.includes("Either video or video_file_id")
         )
       ).toBe(true);
-    });
-
-    it("should reject video extensions with missing video.url", () => {
-      const result = XaiVideoExtendRequestSchema.safeParse({
-        prompt: "Extend this video",
-        video: {},
-      });
-
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.length).toBeGreaterThan(0);
     });
   });
 

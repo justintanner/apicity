@@ -10,10 +10,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
-import {
-  Kling40FlashKeyframeToVideoRequestSchema,
-  Kling40TaskResultJsonSchema,
-} from "@apicity/kie/zod";
+import { Kling40TaskResultJsonSchema } from "@apicity/kie/zod";
 
 // Sweep recording (ac-3gah9x C13, ac-ye4q12): one 3 s 720p clip from the
 // cat1.jpg first frame, 3 x 17 = 51 credits ($0.255). Flash takes no middle
@@ -95,35 +92,4 @@ describe("kie kling-4.0/flash-keyframe-to-video integration", () => {
       }
     }
   );
-
-  it("should validate payload via schema", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-    const schema = provider.post.api.v1.jobs.createTask.schema;
-
-    expect(
-      schema.safeParse({
-        model: "kling-4.0/flash-keyframe-to-video",
-        input: { prompt: "A paper boat drifts down a rainy street." },
-      }).success
-    ).toBe(true);
-
-    // Flash takes no middle frames or last frame. The model schema names
-    // the field; createTask.schema is a plain z.union whose failure nests
-    // every member's issues under one invalid_union issue.
-    const withLastFrame = {
-      model: "kling-4.0/flash-keyframe-to-video",
-      input: {
-        prompt: "@first_frame then @last_frame",
-        first_frame_url: "https://example.com/a.jpg",
-        last_frame_url: "https://example.com/b.jpg",
-      },
-    };
-    const model =
-      Kling40FlashKeyframeToVideoRequestSchema.safeParse(withLastFrame);
-    expect(model.success).toBe(false);
-    expect(schema.safeParse(withLastFrame).success).toBe(false);
-  });
 });

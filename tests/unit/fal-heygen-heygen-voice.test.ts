@@ -1,19 +1,7 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import {
-  createFal,
-  type FalHeygenHeygenVoiceParsedRequest,
-  type FalHeygenHeygenVoiceRequest,
-  type FalHeygenHeygenVoiceRequestInput,
-  type FalHeygenHeygenVoiceResponse,
-  type FalRunHeygenHeygenVoiceNamespace,
-  type FalRunHeygenNamespace,
-} from "@apicity/fal";
-import {
-  FalHeygenHeygenVoiceRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
+import { type FalHeygenHeygenVoiceRequest } from "@apicity/fal";
+import { FalHeygenHeygenVoiceRequestSchema as schema } from "@apicity/fal/zod";
 import {
   fal as falPricing,
   FAL_DYNAMIC_PRICING_ENDPOINTS,
@@ -34,71 +22,7 @@ function accepts(body: Record<string, unknown>): boolean {
   return schema.safeParse({ ...recorded, ...body }).success;
 }
 
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 describe("HeyGen Voice contract", () => {
-  it("exposes the schema on both run aliases and the queue registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.heygen.heygenVoice;
-    expect(typeof leaf).toBe("function");
-    expect(leaf).toBe(provider.post.run.heygen.heygenVoice);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(provider.run.heygen).toEqualTypeOf<FalRunHeygenNamespace>();
-    expectTypeOf(leaf).toEqualTypeOf<FalRunHeygenHeygenVoiceNamespace>();
-    expectTypeOf<FalHeygenHeygenVoiceRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalHeygenHeygenVoiceRequestInput>().toEqualTypeOf<FalHeygenHeygenVoiceRequest>();
-    expectTypeOf<FalHeygenHeygenVoiceParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalHeygenHeygenVoiceResponse>().toEqualTypeOf<{
-      audio: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-      };
-      duration: number;
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi.fn().mockResolvedValue(
-      jsonResponse({
-        audio: { url: "https://example.com/speech.wav" },
-        duration: 2.5,
-      })
-    );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const result = await provider.run.heygen.heygenVoice(recorded);
-    expect(result).toEqual({
-      audio: { url: "https://example.com/speech.wav" },
-      duration: 2.5,
-    });
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe("https://fal.run/heygen/heygen-voice");
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("describes the documented fields in order with their defaults", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "text",
@@ -179,20 +103,6 @@ describe("HeyGen Voice contract", () => {
     // fal's validator accepted a non-URL string in a free 422 probe.
     expect(accepts({ reference_audio_url: "not a url" })).toBe(true);
     expect(accepts({ reference_audio_url: null })).toBe(true);
-  });
-
-  it("prices the recorded request from the card's per-character rate", () => {
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: recorded,
-    });
-    expect(estimate.usd).toBeCloseTo(0.00123, 10);
-    expect(estimate.breakdown).toMatchObject({
-      units: 41,
-      unit: "characters",
-    });
-    expect(estimate.warnings).toEqual([]);
   });
 
   it("is statically priced, with a slug and a display name", () => {

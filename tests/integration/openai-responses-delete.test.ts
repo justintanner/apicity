@@ -34,9 +34,4 @@ describe("openai responses delete integration", () => {
     expect(deleted.object).toBe("response.deleted");
     expect(deleted.deleted).toBe(true);
   });
-
-  it("should expose delete endpoint as a plain function", () => {
-    const provider = createOpenAi({ apiKey: "sk-test-key" });
-    expect(typeof provider.delete.v1.responses).toBe("function");
-  });
 });

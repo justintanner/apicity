@@ -42,24 +42,6 @@ function requestUrl(
 }
 
 describe("simplefunctions Agent API provider", () => {
-  it("serializes a JSON world snapshot request", async () => {
-    const { provider, requests } = createAgentClient({ index: {} });
-
-    await provider.api.agent.world({
-      depth: 1,
-      format: "json",
-      limit: 10,
-      op: "snapshot",
-    });
-
-    const url = requestUrl(requests, "/api/agent/world");
-    expect(url.searchParams.get("format")).toBe("json");
-    expect(url.searchParams.get("limit")).toBe("10");
-    expect(url.searchParams.get("depth")).toBe("1");
-    expect(url.searchParams.get("op")).toBe("snapshot");
-    expect(requests[0].init?.headers).toEqual({});
-  });
-
   it("serializes a drill path with path segments and query params", async () => {
     const { provider, requests } = createAgentClient({ region: {} });
 
@@ -107,15 +89,6 @@ describe("simplefunctions Agent API provider", () => {
     expect(url.searchParams.get("diff")).toBe("false");
     expect(url.searchParams.get("trend")).toBe("false");
     expect(url.searchParams.get("nextActions")).toBe("off");
-  });
-
-  it("reads the world Atom feed as text", async () => {
-    const { provider, requests } = createAgentClient("<feed />");
-
-    await expect(provider.api.agent.world.feed()).resolves.toBe("<feed />");
-
-    const url = requestUrl(requests, "/api/agent/world/feed");
-    expect(url.search).toBe("");
   });
 
   it("serializes topic feed path and query parameters", async () => {

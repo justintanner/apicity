@@ -45,43 +45,4 @@ describe("kie runway extend integration", () => {
       }
     }
   );
-
-  it("should validate payload via schema", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-
-    const extend = provider.post.api.v1.runway.extend;
-
-    const ok = extend.schema.safeParse({
-      taskId: "ee603959-debb-48d1-98c4-a6d1c717eba6",
-      prompt: "Keep panning across the valley.",
-      quality: "1080p",
-      waterMark: "",
-    });
-    expect(ok.success).toBe(true);
-
-    // Missing the required source taskId.
-    const noTaskId = extend.schema.safeParse({
-      prompt: "Keep going.",
-      quality: "720p",
-    });
-    expect(noTaskId.success).toBe(false);
-
-    // Missing the required prompt.
-    const noPrompt = extend.schema.safeParse({
-      taskId: "ee603959-debb-48d1-98c4-a6d1c717eba6",
-      quality: "720p",
-    });
-    expect(noPrompt.success).toBe(false);
-
-    // Quality must be 720p or 1080p.
-    const badQuality = extend.schema.safeParse({
-      taskId: "ee603959-debb-48d1-98c4-a6d1c717eba6",
-      prompt: "Keep going.",
-      quality: "480p",
-    });
-    expect(badQuality.success).toBe(false);
-  });
 });

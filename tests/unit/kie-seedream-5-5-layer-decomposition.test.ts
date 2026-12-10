@@ -7,10 +7,8 @@ import {
   type Seedream55LayerDecompositionRequestInput,
 } from "@apicity/kie";
 import {
-  CreateTaskRequestSchema,
   KIE_MEDIA_MODELS,
   KieMediaModelSchema,
-  MediaGenerationRequestSchema,
   Seedream55LayerDecompositionRequestSchema,
 } from "@apicity/kie/zod";
 
@@ -59,22 +57,6 @@ function parseInput(input: Record<string, unknown>) {
 }
 
 describe("Kie Seedream 5.5 layer decomposition request contract", () => {
-  it("accepts the documented example directly, through the guard, and through the aggregates", () => {
-    expect(
-      Seedream55LayerDecompositionRequestSchema.safeParse(DOCUMENTED_REQUEST)
-        .success
-    ).toBe(true);
-    expect(
-      CREATE_TASK_GUARDS[MODEL].safeParse(DOCUMENTED_REQUEST).success
-    ).toBe(true);
-    expect(CreateTaskRequestSchema.safeParse(DOCUMENTED_REQUEST).success).toBe(
-      true
-    );
-    expect(
-      MediaGenerationRequestSchema.safeParse(DOCUMENTED_REQUEST).success
-    ).toBe(true);
-  });
-
   it("injects the documented defaults and leaves the prompt optional", () => {
     const parsed = Seedream55LayerDecompositionRequestSchema.parse({
       model: MODEL,

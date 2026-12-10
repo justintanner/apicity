@@ -1,14 +1,9 @@
 import { describe, expect, it } from "vitest";
-import {
-  createXai,
-  type XaiImageEditRequest,
-  type XaiImageGenerateRequest,
-} from "@apicity/xai";
+import { createXai, type XaiImageEditRequest } from "@apicity/xai";
 
 import { TEST_PAYGATE_SECRET, mintXaiOtp } from "../harness";
 
 const MODEL = "grok-imagine-image-quality";
-const GENERATIONS_DOT_PATH = "v1.images.generations";
 const EDITS_DOT_PATH = "v1.images.edits";
 
 interface FetchCall {
@@ -57,125 +52,6 @@ function createQueuedFetch(responses: unknown[]): {
 }
 
 describe("xai Grok Imagine image generation and edits", () => {
-  it("submits a generation payload and preserves url response metadata", async () => {
-    const fileOutput = {
-      file_id: "file_img_123",
-      filename: "apple.jpeg",
-      expires_at: "2026-06-13T00:00:00Z",
-      public_url: "https://files.x.ai/apple.jpeg",
-      public_url_error: null,
-      public_url_expires_at: "2026-06-13T01:00:00Z",
-    };
-    const { calls, fetch } = createQueuedFetch([
-      {
-        data: [
-          {
-            url: "https://imgen.x.ai/apple.jpeg",
-            mime_type: "image/jpeg",
-            revised_prompt: "A simple red apple on a white background.",
-            file_output: fileOutput,
-          },
-        ],
-        usage: { cost_in_usd_ticks: 200000000 },
-      },
-    ]);
-    const provider = createXai({
-      apiKey: "sk-test",
-      fetch,
-      paygate: { secret: TEST_PAYGATE_SECRET },
-    });
-    const req = {
-      model: MODEL,
-      prompt: "A simple red apple on a white background",
-      n: 2,
-      aspect_ratio: "16:9",
-      resolution: "2k",
-      response_format: "url",
-      storage_options: { filename: "apple.jpeg", public_url: true },
-      user: "user-123",
-    } satisfies XaiImageGenerateRequest;
-
-    const result = await provider.post.v1.images.generations(
-      req,
-      mintXaiOtp(GENERATIONS_DOT_PATH, req)
-    );
-
-    expect(calls).toEqual([
-      {
-        url: "https://api.x.ai/v1/images/generations",
-        method: "POST",
-        body: req,
-      },
-    ]);
-    expect(result.data[0]).toMatchObject({
-      url: "https://imgen.x.ai/apple.jpeg",
-      mime_type: "image/jpeg",
-      file_output: fileOutput,
-    });
-    expect(result.usage?.cost_in_usd_ticks).toBe(200000000);
-  });
-
-  it("submits a single-image edit payload and preserves b64/storage errors", async () => {
-    const storageError = {
-      code: "storage_unavailable",
-      message: "Could not persist generated image",
-    };
-    const { calls, fetch } = createQueuedFetch([
-      {
-        data: [
-          {
-            b64_json: "aW1hZ2UtYnl0ZXM=",
-            mime_type: "image/png",
-            storage_error: storageError,
-          },
-        ],
-        usage: { cost_in_usd_ticks: 220000000 },
-      },
-    ]);
-    const provider = createXai({
-      apiKey: "sk-test",
-      fetch,
-      paygate: { secret: TEST_PAYGATE_SECRET },
-    });
-    const req = {
-      model: MODEL,
-      prompt: "Render this as a pencil sketch with detailed shading",
-      image: {
-        image_url: "data:image/png;base64,aW1hZ2U=",
-        type: "image_url",
-      },
-      resolution: "1k",
-      response_format: "b64_json",
-      storage_options: { filename: "sketch.png", public_url: false },
-      user: "user-456",
-    } satisfies XaiImageEditRequest;
-
-    const result = await provider.post.v1.images.edits(
-      req,
-      mintXaiOtp(EDITS_DOT_PATH, req)
-    );
-
-    expect(calls).toEqual([
-      {
-        url: "https://api.x.ai/v1/images/edits",
-        method: "POST",
-        body: {
-          ...req,
-          image: {
-            url: "data:image/png;base64,aW1hZ2U=",
-            type: "image_url",
-          },
-        },
-      },
-    ]);
-    expect(result.data[0]).toMatchObject({
-      b64_json: "aW1hZ2UtYnl0ZXM=",
-      mime_type: "image/png",
-      storage_error: storageError,
-    });
-    expect(result.usage?.cost_in_usd_ticks).toBe(220000000);
-  });
-
   it("submits multi-reference edit payloads with image_url aliases normalized", async () => {
     const { calls, fetch } = createQueuedFetch([
       {

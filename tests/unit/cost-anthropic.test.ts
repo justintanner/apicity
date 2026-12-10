@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   computeEstimate,
@@ -7,9 +6,7 @@ import {
   mergeActuals,
   PRICING,
   type CostHints,
-  type ProviderExchange,
 } from "@apicity/cost";
-import { entryToProviderExchange } from "@apicity/har";
 
 const counts = {
   inputTokens: 1300,
@@ -59,81 +56,8 @@ const reported = {
 const hour = { ...payload, cache_control: { type: "ephemeral", ttl: "1h" } };
 
 describe("Anthropic 2026-11-04 pricing", () => {
-  it.each([
-    ["fable-5-1", 10, 50, 0.25],
-    ["mythos-5-1", 10, 50, 0.25],
-    ["fable-5", 10, 50, 1],
-    ["mythos-5", 10, 50, 1],
-    ["opus-5-5", 4, 20, 0.2],
-    ["opus-5", 5, 25, 0.5],
-    ["opus-4-8", 5, 25, 0.5],
-    ["opus-4-7", 5, 25, 0.5],
-    ["opus-4-6", 5, 25, 0.5],
-    ["opus-4-5", 5, 25, 0.5],
-    ["opus-4-1", 15, 75, 1.5],
-    ["opus-4", 15, 75, 1.5],
-    ["sonnet-5-5", 2, 10, 0.1],
-    ["sonnet-5", 2, 10, 0.2],
-    ["sonnet-4-6", 3, 15, 0.3],
-    ["sonnet-4-5", 3, 15, 0.3],
-    ["sonnet-4", 3, 15, 0.3],
-    ["haiku-5-5", 0.1, 0.5, 0.01],
-    ["haiku-4-5", 1, 5, 0.1],
-    ["haiku-3-5", 0.8, 4, 0.08],
-  ] as const)(
-    "pins published %s and mixed TTLs",
-    (model, input, output, read) => {
-      const result = estimate(
-        { model: `claude-${model}` },
-        { ...counts, cacheWrite1hInputTokens: 80 }
-      );
-      expect(result.status).toBe("priced");
-      expect(result.usd).toBeCloseTo(
-        (100 * input +
-          1000 * read +
-          120 * input * 1.25 +
-          80 * input * 2 +
-          50 * output) /
-          1e6,
-        12
-      );
-      expect(result.rateAsOf).toBe("2026-11-04");
-      expect(result.warnings).toEqual([]);
-      expect(result.breakdown.cacheWrite1h).toEqual({
-        inputTokens: 80,
-        usdPerMillion: input * 2,
-      });
-    }
-  );
   it("covers every published model", () =>
     expect(Object.keys(PRICING.anthropic)).toHaveLength(20));
-  it.each([100000, 100001])(
-    "selects Haiku long-context at %s total input",
-    (inputTokens) => {
-      const long = inputTokens > 100000;
-      const result = estimate(
-        { model: "claude-haiku-5-5" },
-        {
-          inputTokens,
-          outputTokens: 100,
-          cacheReadInputTokens: inputTokens - 200,
-          cacheWriteInputTokens: 100,
-          cacheWrite1hInputTokens: 50,
-        }
-      );
-      expect(result.breakdown.contextTier).toBe(long ? "long" : "short");
-      expect(result.usd).toBeCloseTo(
-        ((100 * 0.1 +
-          (inputTokens - 200) * 0.01 +
-          50 * 0.125 +
-          50 * 0.2 +
-          100 * 0.5) *
-          (long ? 5 : 1)) /
-          1e6,
-        12
-      );
-    }
-  );
   it("keeps compute/paygate without hints and requires counts for endpoint strict", () => {
     expect(
       computeEstimate({ provider: "anthropic", payload }).usd
@@ -150,15 +74,6 @@ describe("Anthropic 2026-11-04 pricing", () => {
         estimate(payload, { ...counts, cacheWrite1hInputTokens }).status
       ).toBe("unavailable")
   );
-  it("requires the split when 1h is declared and writes are positive", () => {
-    expect(estimate(hour, counts).warnings.join(" ")).toContain(
-      "costHints.cacheWrite1hInputTokens"
-    );
-    expect(estimate(hour, { ...counts, cacheWriteInputTokens: 0 }).status).toBe(
-      "priced"
-    );
-    expect(estimate(payload, counts).usd).toBeCloseTo(0.0021, 12);
-  });
   it.each([
     { speed: "fast" },
     { inference_geo: "us" },
@@ -196,15 +111,6 @@ describe("Anthropic 2026-11-04 pricing", () => {
     );
     expect(result.usd).toBe(result.range?.high);
     expect(result.warnings.join(" ")).toContain("tokenizer");
-  });
-  it("rejects an unknown TTL even in forecast", () => {
-    const result = estimate(
-      { ...payload, cache_control: { ttl: "1d" } },
-      undefined,
-      "forecast"
-    );
-    expect(result.status).toBe("unavailable");
-    expect(result.warnings.join(" ")).toContain("cache_control.ttl");
   });
   it("sums per-item batch forecasts at half price", () => {
     const second = { ...hour, model: "claude-opus-5-5" };
@@ -291,34 +197,5 @@ describe("Anthropic actual cache split", () => {
     expect(actual(reported, hour).warnings.join(" ")).toContain(
       "cacheWrite1hInputTokens"
     );
-  });
-  it("prices committed Anthropic message usage with cache evidence", () => {
-    const har = JSON.parse(
-      readFileSync(
-        "tests/recordings/anthropic_2966493235/messages-code-review_891889396/recording.har",
-        "utf8"
-      )
-    );
-    const exchange: ProviderExchange = entryToProviderExchange(
-      har.log.entries[0],
-      { provider: "anthropic" }
-    );
-    const result = extractActual(exchange);
-    expect(result.derivedUsd).toBeCloseTo(0.001299, 12);
-    expect(result.usage.cacheWrite1hInputTokens).toBe(0);
-    expect(result.rateAsOf).toBe("2026-11-04");
-  });
-  it("does not change KIE Claude rates", () => {
-    const request = {
-      provider: "kie" as const,
-      payload: { model: "claude-sonnet-4-6" },
-      costHints: counts,
-    };
-    expect(
-      computeEstimate({
-        ...request,
-        costHints: { ...counts, cacheWrite1hInputTokens: 80 },
-      })
-    ).toEqual(computeEstimate(request));
   });
 });

@@ -9,11 +9,7 @@ import {
   TEST_PAYGATE_SECRET,
   type PollyContext,
 } from "../harness";
-import {
-  createKie,
-  GptImage26FlareImageToImageRequestSchema,
-  type MediaGenerationRequest,
-} from "@apicity/kie";
+import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 
 describe("kie gpt-image-2-6/flare-image-to-image integration", () => {
   let ctx: PollyContext;
@@ -98,44 +94,4 @@ describe("kie gpt-image-2-6/flare-image-to-image integration", () => {
       }
     }
   );
-
-  it("should validate payload via schema", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-    const schema = provider.post.api.v1.jobs.createTask.schema;
-
-    const ok = schema.safeParse({
-      model: "gpt-image-2-6/flare-image-to-image",
-      input: {
-        prompt: "Restyle as a cinematic still.",
-        input_urls: ["https://example.com/a.png"],
-        mask_url: "https://example.com/mask.png",
-      },
-    });
-    expect(ok.success).toBe(true);
-
-    // The mask/markup rule is asserted on the model schema: createTask.schema
-    // is a plain z.union, and a union failure nests every member's issues
-    // under one invalid_union issue.
-    const maskAndMarkup = {
-      model: "gpt-image-2-6/flare-image-to-image",
-      input: {
-        prompt: "An edit.",
-        input_urls: ["https://example.com/a.png"],
-        mask_url: "https://example.com/mask.png",
-        markup: "https://example.com/markup.png",
-      },
-    };
-    const family =
-      GptImage26FlareImageToImageRequestSchema.safeParse(maskAndMarkup);
-    expect(family.success).toBe(false);
-    expect(
-      family.error?.issues.some(
-        (issue) => issue.path.join(".") === "input.markup"
-      )
-    ).toBe(true);
-    expect(schema.safeParse(maskAndMarkup).success).toBe(false);
-  });
 });

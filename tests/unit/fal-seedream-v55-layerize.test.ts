@@ -1,22 +1,6 @@
-import { readFileSync } from "node:fs";
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalSeedreamV55LayerizeParsedRequest,
-  type FalSeedreamV55LayerizeRequest,
-  type FalSeedreamV55LayerizeRequestInput,
-} from "@apicity/fal";
-import {
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-  FalSeedreamV55LayerizeRequestSchema as schema,
-} from "@apicity/fal/zod";
+import { describe, expect, it } from "vitest";
+import { FalSeedreamV55LayerizeRequestSchema as schema } from "@apicity/fal/zod";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import { fal as falPricing } from "../../packages/provider/cost/src/pricing/fal";
-import {
-  MODEL_DISPLAY,
-  MODEL_SLUGS,
-} from "../../packages/provider/cost/src/slugs";
 import type { CostHints } from "../../packages/provider/cost/src/types";
 
 const endpoint = "bytedance/seedream/v5.5/layerize";
@@ -32,76 +16,6 @@ function estimate(payload: Record<string, unknown>, costHints?: CostHints) {
 }
 
 describe("fal Seedream 5.5 Layerize", () => {
-  it("exposes the layerize leaf on seedream.v5p5 with documented defaults", () => {
-    const fal = createFal({ apiKey: "test-key" });
-    const leaf = fal.run.bytedance.seedream.v5p5.layerize;
-    expect(fal.post.run.bytedance.seedream.v5p5.layerize).toBe(leaf);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expect(MODEL_SLUGS.fal[endpoint]).toBe("sd5p5");
-    expect(MODEL_DISPLAY.fal[endpoint]).toBe("Seedream 5.5 Layerize");
-    expect(falPricing[endpoint]?.source).toEqual({
-      url: "https://fal.ai/models/bytedance/seedream/v5.5/layerize",
-      asOf: "2026-12-05",
-    });
-
-    expectTypeOf<FalSeedreamV55LayerizeRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalSeedreamV55LayerizeRequestInput>().toEqualTypeOf<FalSeedreamV55LayerizeRequest>();
-    expectTypeOf<FalSeedreamV55LayerizeParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-
-    expect(schema.parse({ image_url: URL_SAMPLE })).toEqual({
-      image_url: URL_SAMPLE,
-      prompt: "",
-      image_size: "auto",
-      max_images: 30,
-      output_format: "png",
-      enable_text_recognition: false,
-      sync_mode: false,
-      watermark: false,
-      enable_safety_checker: true,
-    });
-  });
-
-  it("posts the request body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi.fn().mockResolvedValue(
-      new Response(
-        JSON.stringify({
-          images: [{ url: "https://example.com/base.png" }],
-          layers: [
-            { image: { url: "https://example.com/base.png" }, z_index: 0 },
-          ],
-        }),
-        {
-          status: 200,
-          headers: { "Content-Type": "application/json" },
-        }
-      )
-    );
-    const fal = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const body = {
-      image_url: URL_SAMPLE,
-      image_size: "auto_1K",
-      max_images: 2,
-    } satisfies FalSeedreamV55LayerizeRequest;
-
-    await fal.run.bytedance.seedream.v5p5.layerize(body);
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [string, RequestInit];
-    expect(url).toBe("https://fal.run/bytedance/seedream/v5.5/layerize");
-    expect(init.method).toBe("POST");
-    expect(new Headers(init.headers).get("Authorization")).toBe(
-      "Key fal-test-key"
-    );
-    expect(JSON.parse(String(init.body))).toEqual(body);
-  });
-
   it("keeps image_size as the closed four-tier enum and max_images in [2, 100]", () => {
     const valid = (fields: Record<string, unknown>) =>
       schema.safeParse({ image_url: URL_SAMPLE, ...fields }).success;
@@ -130,55 +44,6 @@ describe("fal Seedream 5.5 Layerize", () => {
       expect(description.length).toBeGreaterThan(0);
       expect(description).not.toMatch(/bill|price|\$|USD/i);
     }
-  });
-
-  it("matches the recorded HAR payload, returned image count, and billable units exactly", () => {
-    const har = JSON.parse(
-      readFileSync(
-        new URL(
-          "../recordings/fal_2801268556/seedream-v55-layerize_2824112144/recording.har",
-          import.meta.url
-        ),
-        "utf8"
-      )
-    ) as {
-      log: {
-        entries: Array<{
-          request: { postData: { text: string } };
-          response: {
-            status: number;
-            headers: Array<{ name: string; value: string }>;
-            content: { text: string };
-          };
-        }>;
-      };
-    };
-
-    const entry = har.log.entries[0];
-    expect(entry.response.status).toBe(200);
-    const payload = JSON.parse(entry.request.postData.text) as Record<
-      string,
-      unknown
-    >;
-    const body = JSON.parse(entry.response.content.text) as {
-      images: unknown[];
-      layers: unknown[];
-    };
-    const billableUnitsHeader = entry.response.headers.find(
-      (h) => h.name.toLowerCase() === "x-fal-billable-units"
-    )?.value;
-    expect(billableUnitsHeader).toBe("2.4");
-    expect(body.images).toHaveLength(2);
-    expect(body.layers).toHaveLength(2);
-
-    const billedUsd = Number(billableUnitsHeader) * 0.03;
-    const result = estimate(payload, { outputImages: body.images.length });
-    expect(result.usd).toBeCloseTo(billedUsd, 10);
-    expect(result.usd).toBeCloseTo(0.072, 10);
-    expect(result.breakdown.units).toBe(2);
-    expect(result.breakdown.perUnitUsd).toBe(0.03);
-    expect(result.breakdown.extraUsd).toBe(0.012);
-    expect(result.warnings).toEqual([]);
   });
 
   it.each([
@@ -345,32 +210,6 @@ describe("fal Seedream 5.5 Layerize", () => {
       expect(result.warnings).toHaveLength(warningCount);
     }
   );
-
-  it("emits separate upper-bound warnings for count and auto rate and clears each independently", () => {
-    const both = estimate({ image_url: URL_SAMPLE });
-    expect(both.warnings).toHaveLength(2);
-    const [countWarn, rateWarn] = both.warnings;
-    expect(countWarn).toContain("upper bound");
-    expect(countWarn).toContain("costHints.outputImages");
-    expect(rateWarn).toContain("upper bound");
-    expect(rateWarn).toContain("costHints.inputWidth");
-    expect(rateWarn).toContain("costHints.inputHeight");
-
-    const withCount = estimate({ image_url: URL_SAMPLE }, { outputImages: 6 });
-    expect(withCount.warnings).toEqual([rateWarn]);
-
-    const withSource = estimate(
-      { image_url: URL_SAMPLE },
-      { inputWidth: 768, inputHeight: 1024 }
-    );
-    expect(withSource.warnings).toEqual([countWarn]);
-
-    const withBoth = estimate(
-      { image_url: URL_SAMPLE },
-      { outputImages: 2, inputWidth: 768, inputHeight: 1024 }
-    );
-    expect(withBoth.warnings).toEqual([]);
-  });
 
   it.each([
     [

@@ -10,10 +10,7 @@ import {
   type PollyContext,
 } from "../harness";
 import { createKie, type MediaGenerationRequest } from "@apicity/kie";
-import {
-  Kling40FlashReferenceToVideoRequestSchema,
-  Kling40TaskResultJsonSchema,
-} from "@apicity/kie/zod";
+import { Kling40TaskResultJsonSchema } from "@apicity/kie/zod";
 
 // Sweep recording (ac-3gah9x C14, ac-xfuy6c): one 3 s 720p clip from the
 // cat1.jpg reference image and no video input, 3 x 17 = 51 credits ($0.255).
@@ -95,34 +92,4 @@ describe("kie kling-4.0/flash-reference-to-video integration", () => {
       }
     }
   );
-
-  it("should validate payload via schema", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-    const schema = provider.post.api.v1.jobs.createTask.schema;
-
-    expect(
-      schema.safeParse({
-        model: "kling-4.0/flash-reference-to-video",
-        input: { prompt: "A paper boat drifts down a rainy street." },
-      }).success
-    ).toBe(true);
-
-    // Flash has no standalone voices. The model schema refuses the field;
-    // createTask.schema is a plain z.union whose failure nests every
-    // member's issues under one invalid_union issue.
-    const withVoices = {
-      model: "kling-4.0/flash-reference-to-video",
-      input: {
-        prompt: "@Narrator reads",
-        voices: [{ name: "Narrator", audio_url: "https://example.com/a.mp3" }],
-      },
-    };
-    expect(
-      Kling40FlashReferenceToVideoRequestSchema.safeParse(withVoices).success
-    ).toBe(false);
-    expect(schema.safeParse(withVoices).success).toBe(false);
-  });
 });

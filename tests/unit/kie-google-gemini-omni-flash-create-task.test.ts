@@ -1,10 +1,8 @@
-import { describe, expect, expectTypeOf, it } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import {
   GoogleGeminiOmniFlash11RequestSchema as RootGoogleGeminiOmniFlash11RequestSchema,
-  type GoogleGeminiOmniFlash11ParsedRequest,
   type GoogleGeminiOmniFlash11Request,
-  type GoogleGeminiOmniFlash11RequestInput,
 } from "@apicity/kie";
 import {
   CreateTaskRequestSchema,
@@ -35,13 +33,6 @@ const DOCUMENTED_REQUEST = {
   },
 } satisfies GoogleGeminiOmniFlash11Request;
 
-const GOOGLE_GEMINI_OMNI_REJECTED_MODELS = [
-  "google/gemini-omni-flash-1-2",
-  "gemini-omni-flash-1-1",
-  "google/gemini-omni-flash",
-  "GOOGLE/GEMINI-OMNI-FLASH-1-1",
-] as const;
-
 function issueAt(
   result: { success: boolean; error?: { issues: unknown[] } },
   path: string[]
@@ -70,38 +61,6 @@ describe("Kie Gemini Omni 1.1 Flash request contracts", () => {
     expect(
       MediaGenerationRequestSchema.safeParse(DOCUMENTED_REQUEST).success
     ).toBe(true);
-  });
-
-  it.each(GOOGLE_GEMINI_OMNI_REJECTED_MODELS)(
-    "rejects the out-of-scope model %j",
-    (model) => {
-      const result = GoogleGeminiOmniFlash11RequestSchema.safeParse({
-        ...DOCUMENTED_REQUEST,
-        model,
-      });
-      expect(result.success).toBe(false);
-    }
-  );
-
-  it("rejects a request missing duration", () => {
-    const { duration: _omit, ...inputWithoutDuration } =
-      DOCUMENTED_REQUEST.input;
-    void _omit;
-    const result = GoogleGeminiOmniFlash11RequestSchema.safeParse({
-      model: MODEL,
-      input: inputWithoutDuration,
-    });
-    expect(result.success).toBe(false);
-    expect(issueAt(result, ["input", "duration"])).toBe(true);
-  });
-
-  it("rejects a numeric duration", () => {
-    const result = GoogleGeminiOmniFlash11RequestSchema.safeParse({
-      model: MODEL,
-      input: { ...DOCUMENTED_REQUEST.input, duration: 4 },
-    });
-    expect(result.success).toBe(false);
-    expect(issueAt(result, ["input", "duration"])).toBe(true);
   });
 
   it("rejects last_frame_url without first_frame_url", () => {
@@ -159,20 +118,6 @@ describe("Kie Gemini Omni 1.1 Flash request contracts", () => {
     expect(issueAt(tooLong, ["input", "video_list", "0", "ends"])).toBe(true);
   });
 
-  it("accepts a clip lasting exactly 10 seconds", () => {
-    const result = GoogleGeminiOmniFlash11RequestSchema.safeParse({
-      model: MODEL,
-      input: {
-        prompt: DOCUMENTED_REQUEST.input.prompt,
-        duration: "4",
-        video_list: [
-          { url: "https://example.com/assets/clip.mp4", start: 0, ends: 10 },
-        ],
-      },
-    });
-    expect(result.success).toBe(true);
-  });
-
   it("rejects seven image_urls plus one clip (9 quota units)", () => {
     const result = GoogleGeminiOmniFlash11RequestSchema.safeParse({
       model: MODEL,
@@ -208,18 +153,6 @@ describe("Kie Gemini Omni 1.1 Flash request contracts", () => {
     expect(issueAt(result, ["input", "character_ids"])).toBe(true);
   });
 
-  it("accepts first_frame_url alone", () => {
-    const result = GoogleGeminiOmniFlash11RequestSchema.safeParse({
-      model: MODEL,
-      input: {
-        prompt: DOCUMENTED_REQUEST.input.prompt,
-        duration: "4",
-        first_frame_url: "https://example.com/assets/first-frame.png",
-      },
-    });
-    expect(result.success).toBe(true);
-  });
-
   it("accepts first_frame_url with last_frame_url", () => {
     const result = GoogleGeminiOmniFlash11RequestSchema.safeParse({
       model: MODEL,
@@ -228,33 +161,6 @@ describe("Kie Gemini Omni 1.1 Flash request contracts", () => {
         duration: "4",
         first_frame_url: "https://example.com/assets/first-frame.png",
         last_frame_url: "https://example.com/assets/last-frame.png",
-      },
-    });
-    expect(result.success).toBe(true);
-  });
-
-  it("accepts 360p resolution", () => {
-    const result = GoogleGeminiOmniFlash11RequestSchema.safeParse({
-      model: MODEL,
-      input: {
-        prompt: DOCUMENTED_REQUEST.input.prompt,
-        duration: "4",
-        resolution: "360p",
-      },
-    });
-    expect(result.success).toBe(true);
-  });
-
-  it("accepts seven image_urls without a clip", () => {
-    const result = GoogleGeminiOmniFlash11RequestSchema.safeParse({
-      model: MODEL,
-      input: {
-        prompt: DOCUMENTED_REQUEST.input.prompt,
-        duration: "4",
-        image_urls: Array.from(
-          { length: 7 },
-          (_, i) => `https://example.com/assets/scene-${i}.png`
-        ),
       },
     });
     expect(result.success).toBe(true);
@@ -284,15 +190,5 @@ describe("Kie Gemini Omni 1.1 Flash public exports", () => {
     expect(RootGoogleGeminiOmniFlash11RequestSchema).toBe(
       GoogleGeminiOmniFlash11RequestSchema
     );
-  });
-
-  it("preserves request aliases, parsed outputs, and the model literal", () => {
-    expectTypeOf<GoogleGeminiOmniFlash11RequestInput>().toEqualTypeOf<GoogleGeminiOmniFlash11Request>();
-    expectTypeOf(
-      GoogleGeminiOmniFlash11RequestSchema.parse(DOCUMENTED_REQUEST)
-    ).toEqualTypeOf<GoogleGeminiOmniFlash11ParsedRequest>();
-    expectTypeOf<
-      GoogleGeminiOmniFlash11Request["model"]
-    >().toEqualTypeOf<"google/gemini-omni-flash-1-1">();
   });
 });

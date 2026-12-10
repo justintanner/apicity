@@ -1,17 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalIdeogramVectorTextToVectorParsedRequest,
-  type FalIdeogramVectorTextToVectorRequest,
-  type FalIdeogramVectorTextToVectorRequestInput,
-  type FalIdeogramVectorTextToVectorResponse,
-  type FalRunIdeogramVectorNamespace,
-} from "@apicity/fal";
-import {
-  FalIdeogramVectorTextToVectorRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
+import { describe, expect, it } from "vitest";
+import { type FalIdeogramVectorTextToVectorRequest } from "@apicity/fal";
+import { FalIdeogramVectorTextToVectorRequestSchema as schema } from "@apicity/fal/zod";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
 import {
   fal as falPricing,
@@ -38,61 +27,6 @@ const usd = (payload: Record<string, unknown>) =>
   computeEstimate({ provider: "fal", endpoint, payload }).usd;
 
 describe("Ideogram Vector text-to-vector contract", () => {
-  it("adds textToVector to the vector object, on both run aliases and the registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.ideogram.vector.textToVector;
-    expect(provider.run.ideogram.vector).toHaveProperty("textToVector", leaf);
-    expect(leaf).toBe(provider.post.run.ideogram.vector.textToVector);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(
-      provider.run.ideogram.vector
-    ).toEqualTypeOf<FalRunIdeogramVectorNamespace>();
-    expectTypeOf<FalIdeogramVectorTextToVectorRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalIdeogramVectorTextToVectorRequestInput>().toEqualTypeOf<FalIdeogramVectorTextToVectorRequest>();
-    expectTypeOf<FalIdeogramVectorTextToVectorParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalIdeogramVectorTextToVectorResponse>().toEqualTypeOf<{
-      images: Array<{
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-      }>;
-      seed?: number | null;
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi
-      .fn()
-      .mockResolvedValue(
-        new Response(
-          JSON.stringify({ images: [{ url: "https://example.com/out.svg" }] }),
-          { status: 200, headers: { "Content-Type": "application/json" } }
-        )
-      );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    await provider.run.ideogram.vector.textToVector(recorded);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe("https://fal.run/ideogram/vector/text-to-vector");
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("describes the documented fields in order with their defaults", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "prompt",

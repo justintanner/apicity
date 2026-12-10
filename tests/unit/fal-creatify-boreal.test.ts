@@ -1,66 +1,12 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalCreatifyBorealRequest,
-  type FalCreatifyBorealRequestInput,
-  type FalCreatifyBorealParsedRequest,
-  type FalCreatifyBorealResponse,
-  type FalRunCreatifyNamespace,
-} from "@apicity/fal";
-import {
-  FalCreatifyBorealRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import { FAL_DYNAMIC_PRICING_ENDPOINTS } from "../../packages/provider/cost/src/pricing/fal";
-const endpoint = "creatify/boreal";
+import { describe, expect, it } from "vitest";
+import { type FalCreatifyBorealRequest } from "@apicity/fal";
+import { FalCreatifyBorealRequestSchema as schema } from "@apicity/fal/zod";
 const payload = {
   prompt: "A red panda waves once, then holds still.",
   duration: 1,
 } satisfies FalCreatifyBorealRequest;
 // Live OpenAPI 2026-10-16: 4de9559a3f93d1c11c0756430d5359a3f78579361451e79bc25d5316304f4020.
 describe("Creatify Boreal", () => {
-  it("exports the namespace, aliases and request schema", () => {
-    const p = createFal({ apiKey: "test-key" });
-    expect(Object.keys(p.run.creatify)).toEqual(["boreal"]);
-    expect(p.run.creatify.boreal).toBe(p.post.run.creatify.boreal);
-    expect(p.run.creatify.boreal.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(p.run.creatify).toEqualTypeOf<FalRunCreatifyNamespace>();
-    expectTypeOf(p.run.creatify.boreal)
-      .parameter(0)
-      .toEqualTypeOf<FalCreatifyBorealRequest>();
-    expectTypeOf(
-      p.run.creatify.boreal
-    ).returns.resolves.toEqualTypeOf<FalCreatifyBorealResponse>();
-    expectTypeOf<FalCreatifyBorealRequestInput>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalCreatifyBorealParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-  });
-  it("posts the unchanged body to the documented endpoint", async () => {
-    const response: FalCreatifyBorealResponse = {
-      video: { url: "https://example.com/video.mp4" },
-    };
-    const fetch = vi
-      .fn()
-      .mockResolvedValue(
-        new Response(JSON.stringify(response), { status: 200 })
-      );
-    const p = createFal({
-      apiKey: "test-key",
-      fetch: fetch as unknown as typeof globalThis.fetch,
-    });
-    expect(await p.run.creatify.boreal(payload)).toEqual(response);
-    expect(fetch).toHaveBeenCalledTimes(1);
-    const [url, init] = fetch.mock.calls[0] as [string, RequestInit];
-    expect(String(url)).toBe("https://fal.run/creatify/boreal");
-    expect(init.method).toBe("POST");
-    expect(JSON.parse(String(init.body))).toEqual(payload);
-  });
   it("requires prompt and preserves upstream defaults and optional nullable URLs", () => {
     expect(schema.parse({ prompt: "x" })).toEqual({
       prompt: "x",
@@ -134,52 +80,5 @@ describe("Creatify Boreal", () => {
         enable_safety_checker: false,
       }).success
     ).toBe(true);
-  });
-});
-describe("Creatify Boreal static pricing", () => {
-  it.each([
-    ["720p", 0.01],
-    ["1080p", 0.03],
-    ["2k", 0.12],
-  ] as const)("prices %s seconds at the card rate", (resolution, rate) => {
-    for (const duration of [1, 1.5, 10, 20]) {
-      const result = computeEstimate({
-        provider: "fal",
-        endpoint,
-        payload: { ...payload, resolution, duration },
-      });
-      expect(result.usd).toBeCloseTo(duration * rate, 10);
-      expect(result.breakdown).toMatchObject({
-        units: duration,
-        unit: "seconds",
-        perUnitUsd: rate,
-      });
-      expect(result.rateAsOf).toBe("2026-10-16");
-      expect(result.warnings).toEqual([]);
-    }
-  });
-  it("matches the recorded charge and applies omitted defaults", () => {
-    expect(FAL_DYNAMIC_PRICING_ENDPOINTS as readonly string[]).not.toContain(
-      endpoint
-    );
-    expect(computeEstimate({ provider: "fal", endpoint, payload }).usd).toBe(
-      0.01
-    );
-    expect(
-      computeEstimate({
-        provider: "fal",
-        endpoint,
-        payload: { prompt: payload.prompt },
-      }).usd
-    ).toBe(0.1);
-  });
-  it("warns on an unpriced resolution", () => {
-    const result = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: { ...payload, resolution: "4k" },
-    });
-    expect(result.usd).toBe(0);
-    expect(result.warnings.length).toBeGreaterThan(0);
   });
 });

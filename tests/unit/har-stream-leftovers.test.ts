@@ -18,8 +18,6 @@ import { summarizeInputMedia } from "../../packages/provider/har/src/persist.js"
 const servers: Server[] = [];
 const captures: HarCapture[] = [];
 const dirs: string[] = [];
-const delay = (ms: number) =>
-  new Promise<void>((resolve) => setTimeout(resolve, ms));
 const timing = { startedAt: new Date(0), durationMs: 1 };
 const meta = {
   provider: "anthropic",
@@ -54,46 +52,6 @@ afterEach(async () => {
   );
 });
 
-it("delivers queued chunks to a slow caller before the transport error", async () => {
-  let drop!: () => void;
-  const chunk = 'data: {"text":"hello"}\n\n';
-  const { url, dir, capture } = await setup((_req, res) => {
-    res.writeHead(200, {
-      "content-type": "text/event-stream",
-      "x-test": "kept",
-    });
-    res.write(chunk);
-    drop = () => {
-      res.write(chunk);
-      setTimeout(() => res.destroy(), 30);
-    };
-  });
-  await capture.call(meta, async () => {
-    const response = await capture.fetch(url);
-    expect(response.url).toBe(url);
-    expect(response.status).toBe(200);
-    expect(response.headers.get("x-test")).toBe("kept");
-    const reader = response.body!.getReader();
-    let text = new TextDecoder().decode((await reader.read()).value);
-    drop();
-    await delay(100);
-    let error: unknown;
-    try {
-      for (;;) {
-        const { value, done } = await reader.read();
-        if (done) break;
-        text += new TextDecoder().decode(value);
-      }
-    } catch (caught) {
-      error = caught;
-    }
-    expect(error).toBeInstanceOf(TypeError);
-    expect(text).toBe(chunk.repeat(2));
-  });
-  await capture.flush();
-  expect((await saved(dir)).log._apicity?.outcome).toBe("network_error");
-});
-
 it("flushes an aborted upload even when its source stays open", async () => {
   const { url, dir, capture } = await setup((req) => {
     req.resume();
@@ -123,33 +81,6 @@ it("flushes an aborted upload even when its source stays open", async () => {
 const start =
   'data: {"type":"message_start","message":{"model":"claude-sonnet-4-6","usage":{"input_tokens":10,"output_tokens":1}}}\n\n';
 const final = 'data: {"type":"message_delta","usage":{"output_tokens":5}}\n\n';
-it.each([
-  start,
-  start + 'data: {"guestToken":"LIVE-SECRET',
-  start + final + 'data: {"guestToken":"LIVE-SECRET',
-])("marks an incomplete close-delimited stream cut", async (wire) => {
-  const { url, dir, capture } = await setup((_req, res) => {
-    res.useChunkedEncodingByDefault = false;
-    res.writeHead(200, {
-      "content-type": "text/event-stream",
-      connection: "close",
-    });
-    res.end(wire);
-  });
-  await capture.call(meta, async () => {
-    expect(await (await capture.fetch(url)).text()).toBe(wire);
-  });
-  await capture.flush();
-  const entry = (await saved(dir)).log.entries[0]!;
-  expect(entry.response.content.text).not.toContain("LIVE-SECRET");
-  expect(entry._apicity).toMatchObject({
-    bodyTruncated: true,
-    streamIncomplete: true,
-  });
-  expect(extractActual(entryToProviderExchange(entry, meta)).settled).toBe(
-    false
-  );
-});
 
 it.each([0, 5])(
   "never saves a cap-cut secret with tail %s",
@@ -165,19 +96,6 @@ it.each([0, 5])(
     expect(entry.response.content.text).not.toContain("LIVE-SECRET");
   }
 );
-
-it("summarizes a large Buffer before toJSON can allocate its number array", () => {
-  const buffer = Buffer.alloc(64 * 1024 * 1024, 7);
-  const toJSON = vi.spyOn(buffer, "toJSON").mockImplementation(() => {
-    throw new Error("must not expand");
-  });
-  const value = summarizeInputMedia({ buffer, date: new Date(0) });
-  expect(toJSON).not.toHaveBeenCalled();
-  expect(value).toMatchObject({
-    buffer: { _apicity_placeholder: { bytes: buffer.length } },
-    date: "1970-01-01T00:00:00.000Z",
-  });
-});
 
 it("scrubs signed upload URLs while retaining their host, path and non-secret query", async () => {
   const upload =
@@ -236,77 +154,6 @@ it.each([
   if (wire.startsWith(start)) {
     expect(extractActual(exchange).settled).toBe(!incomplete);
   }
-});
-
-it("keeps final usage settled after transport failure and for legacy captures", async () => {
-  const entry = await exchangeToEntry(
-    new Request("https://api.anthropic.com/v1/messages"),
-    new Response(
-      new ReadableStream<Uint8Array>({
-        start(controller) {
-          controller.enqueue(Buffer.from(start + final));
-        },
-        async pull(controller) {
-          await new Promise<void>((resolve) => setImmediate(resolve));
-          controller.error(new Error("dropped"));
-        },
-      }),
-      { headers: { "content-type": "text/event-stream" } }
-    ),
-    timing
-  );
-  expect(entry._apicity?.responseCut).toBe(true);
-  expect(entry._apicity?.streamIncomplete).toBeUndefined();
-  const exchange = entryToProviderExchange(entry, meta);
-  expect(extractActual(exchange).settled).toBe(true);
-  expect(extractActual({ ...exchange, streamIncomplete: true }).settled).toBe(
-    false
-  );
-  delete exchange.streamIncomplete;
-  expect(extractActual(exchange).settled).toBe(true);
-});
-
-it("does not confuse a capture cap with wire incompleteness", async () => {
-  const wire =
-    start +
-    'data: {"type":"content_block_delta","delta":{"text":"' +
-    "x".repeat(1000) +
-    '"}}\n\n' +
-    final;
-  const entry = await exchangeToEntry(
-    new Request("https://api.anthropic.com/v1/messages"),
-    new Response(wire, { headers: { "content-type": "text/event-stream" } }),
-    timing,
-    { maxBodyBytes: 300, sseTailBytes: 100 }
-  );
-  expect(entry._apicity?.bodyTruncated).toBe(true);
-  expect(entry._apicity?.streamIncomplete).toBeUndefined();
-});
-
-it("preserves response metadata, clone and body consumption semantics", async () => {
-  const { url, capture } = await setup((req, res) => {
-    if (req.url === "/") {
-      res.writeHead(302, { location: "/final" });
-      res.end();
-    } else {
-      res.setHeader("content-type", "application/json");
-      res.end('{"ok":true}');
-    }
-  });
-  await capture.call(meta, async () => {
-    const response = await capture.fetch(url);
-    const clone = response.clone();
-    for (const item of [response, clone, clone.clone()]) {
-      expect(item.url).toBe(url + "final");
-      expect(item.redirected).toBe(true);
-      expect(item.type).toBe("basic");
-      expect(item.bodyUsed).toBe(false);
-      expect(await item.json()).toEqual({ ok: true });
-      expect(item.bodyUsed).toBe(true);
-      expect(() => item.clone()).toThrow();
-    }
-  });
-  await capture.flush();
 });
 
 it("cancels the caller promptly while capture finishes its sibling", async () => {

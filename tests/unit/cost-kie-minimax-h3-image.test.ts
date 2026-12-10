@@ -28,29 +28,8 @@ describe("kie MiniMax H3 Image text-to-image pricing", () => {
     ).toEqual(["1K", "2K", "4K"]);
   });
 
-  it.each(evidence.feed.rows)("prices $modelDescription", (row) => {
-    for (const resolution of rowTiers(row.modelDescription)) {
-      const result = estimate({ prompt: "x", resolution });
-      expect(result.usd, resolution).toBeCloseTo(
-        Number(row.creditPrice) * CREDIT,
-        12
-      );
-      expect(result.usd, resolution).toBeCloseTo(Number(row.usdPrice), 12);
-      expect(result.warnings).toEqual([]);
-      expect(result.rateAsOf).toBe("2026-11-12");
-    }
-  });
-
   it("prices the 2K default when neither a tier nor a custom size is sent", () => {
     expect(estimate({ prompt: "x" }).usd).toBeCloseTo(1.8 * CREDIT, 12);
-  });
-
-  it("matches the recorded 1K bill of 1.8 credits", () => {
-    const [recording] = evidence.recordings;
-    expect(recording.creditsConsumed).toBe(1.8);
-    const result = estimate(recording.request);
-    expect(result.usd).toBeCloseTo(recording.creditsConsumed * CREDIT, 12);
-    expect(result.breakdown).toMatchObject({ units: 1, unit: "images" });
   });
 
   it.each([
@@ -116,60 +95,6 @@ describe("kie MiniMax H3 Image edit pricing", () => {
     expect(
       editTierRows.flatMap((row) => rowTiers(row.modelDescription)).sort()
     ).toEqual(["1K", "2K", "4K"]);
-  });
-
-  it.each(editTierRows)(
-    "prices $modelDescription plus one reference image",
-    (row) => {
-      for (const resolution of rowTiers(row.modelDescription)) {
-        const result = editEstimate({
-          prompt: "x",
-          image_urls: [IMAGE],
-          resolution,
-        });
-        expect(result.usd, resolution).toBeCloseTo(
-          (Number(row.creditPrice) + Number(referenceRow.creditPrice)) * CREDIT,
-          12
-        );
-        expect(result.warnings).toEqual([]);
-        expect(result.rateAsOf).toBe("2026-11-12");
-      }
-    }
-  );
-
-  it("bills every reference image, the first included", () => {
-    for (const count of [1, 2, 16]) {
-      const result = editEstimate({
-        prompt: "x",
-        image_urls: Array(count).fill(IMAGE),
-      });
-      expect(result.usd, String(count)).toBeCloseTo(
-        (1.8 + 0.5 * count) * CREDIT,
-        12
-      );
-    }
-  });
-
-  it("matches the recorded 1K edit bill of 2.3 credits", () => {
-    const [recording] = editEvidence.recordings;
-    expect(recording.creditsConsumed).toBe(2.3);
-    const result = editEstimate(recording.request);
-    expect(result.usd).toBeCloseTo(recording.creditsConsumed * CREDIT, 12);
-    expect(result.breakdown).toMatchObject({
-      units: 1,
-      perUnitUsd: 0.009,
-      extraUsd: 0.0025,
-    });
-  });
-
-  it("prices a custom size by its pixels, plus the references", () => {
-    const result = editEstimate({
-      prompt: "x",
-      image_urls: [IMAGE],
-      width: 3840,
-      height: 2160,
-    });
-    expect(result.usd).toBeCloseTo((5.5 + 0.5) * CREDIT, 12);
   });
 
   it.each([

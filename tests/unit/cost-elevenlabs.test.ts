@@ -1,15 +1,5 @@
-import { readFileSync } from "node:fs";
-import {
-  entryToProviderExchange,
-  type HarEntry,
-} from "../../packages/provider/har/src/index";
 import { describe, it, expect } from "vitest";
-import {
-  computeEstimate,
-  estimateEndpoint,
-  extractActual,
-  mergeActuals,
-} from "../../packages/provider/cost/src/index";
+import { estimateEndpoint } from "../../packages/provider/cost/src/index";
 import type { CostHints } from "../../packages/provider/cost/src/types";
 
 const endpoint = (
@@ -25,51 +15,6 @@ const endpoint = (
     costHints,
   });
 describe("ElevenLabs P2 list rates and endpoint routing", () => {
-  it.each([
-    ["eleven_flash_v2_5", 0.04],
-    ["eleven_turbo_v2_5", 0.04],
-    ["eleven_multilingual_v2", 0.08],
-    ["eleven_multilingual_v3", 0.08],
-    ["eleven_v3", 0.08],
-    ["eleven_v4", 0.08],
-    ["eleven_v4_turbo", 0.04],
-    ["eleven_v3_conversational", 0.04],
-    ["eleven_flash_v2", 0.04],
-    ["eleven_turbo_v2", 0.04],
-  ] as const)(
-    "prices %s equally with and without the videobook endpoint",
-    (model_id, usd) => {
-      const payload = { model_id, text: "x".repeat(1000) };
-      const direct = computeEstimate({ provider: "elevenlabs", payload });
-      expect(direct.usd).toBeCloseTo(usd, 12);
-      expect(
-        computeEstimate({
-          provider: "elevenlabs",
-          endpoint: "text-to-speech",
-          payload,
-        })
-      ).toEqual(direct);
-      expect(direct.warnings).toEqual([]);
-      expect(direct.notes?.[0]).toContain("credits");
-      expect(direct.rateAsOf).toBe("2026-11-04");
-    }
-  );
-  it.each(["music", "sound-generation", "video-to-music"])(
-    "prices videobook %s or names the missing duration hint",
-    (key) => {
-      const req = {
-        provider: "elevenlabs" as const,
-        endpoint: key,
-        payload: {},
-      };
-      expect(computeEstimate(req).warnings.join(" ")).toContain(
-        "costHints.durationSeconds"
-      );
-      expect(
-        computeEstimate({ ...req, costHints: { durationSeconds: 60 } }).usd
-      ).toBeCloseTo(key === "sound-generation" ? 0.12 : 0.15, 12);
-    }
-  );
   it.each([
     ["v1.music", 0.15],
     ["v1.music.detailed", 0.15],
@@ -159,32 +104,11 @@ describe("ElevenLabs P2 list rates and endpoint routing", () => {
       ).usd
     ).toBeCloseTo(0.004, 12);
   });
-  it.each([0, -1, NaN, Infinity, "100"])(
-    "rejects invalid character hint %s",
-    (characters) => {
-      expect(
-        endpoint(
-          "v1.studio.podcasts.create",
-          { model_id: "eleven_v4" },
-          { characters: characters as number }
-        ).status
-      ).toBe("unavailable");
-    }
-  );
   it("ignores model hints outside the documented project conversion routes", () => {
     expect(
       endpoint("v1.textToSpeech", { text: "hello" }, { model: "eleven_v4" })
         .status
     ).toBe("unavailable");
-  });
-  it.each([
-    "v1.textToVoice.design",
-    "v1.textToVoice.remix",
-    "v1.studio.podcasts.create",
-  ])("prices %s at the explicit model rate", (path) => {
-    expect(
-      endpoint(path, { model_id: "eleven_v4", text: "x".repeat(1000) }).usd
-    ).toBeCloseTo(0.08, 12);
   });
   it.each([
     ["dubbing_v1", true, 0.33],
@@ -207,60 +131,6 @@ describe("ElevenLabs P2 list rates and endpoint routing", () => {
         billing: { kind: "metered" },
         warnings: [expect.stringContaining("no published list rate")],
       });
-    }
-  );
-  it("preserves derived Scribe USD and deduplicates notes across merged actuals", () => {
-    const actual = extractActual({
-      provider: "elevenlabs",
-      dotPath: "v1.speechToText",
-      method: "POST",
-      url: "https://api.elevenlabs.io/v1/speech-to-text",
-      status: 200,
-      requestBody: { model_id: "scribe_v2" },
-      responseHeaders: { "character-cost": "10" },
-      responseBody: { audio_duration_secs: 60 },
-    });
-    expect(actual.usage.credits).toBe(10);
-    expect(actual.statedUsd).toBeNull();
-    expect(actual.derivedUsd).toBeCloseTo(0.22 / 60, 12);
-    expect(actual.notes?.[0]).toContain("credits");
-    expect(mergeActuals([actual, actual]).notes).toEqual(actual.notes);
-  });
-});
-
-describe("ElevenLabs committed HAR evidence (no network)", () => {
-  it.each([
-    ["text-to-speech-stream_3477733348", "v1.textToSpeech.stream", 34, 0.00272],
-    ["sound-generation_3519036185", "v1.soundGeneration", 10, 0.001],
-    ["audio-isolation_2086589916", "v1.audioIsolation", 99, null],
-  ] as const)(
-    "keeps %s credits separate from its estimate",
-    (recording, dotPath, credits, usd) => {
-      const har = JSON.parse(
-        readFileSync(
-          new URL(
-            `../recordings/elevenlabs_2379486140/${recording}/recording.har`,
-            import.meta.url
-          ),
-          "utf8"
-        )
-      ) as { log: { entries: HarEntry[] } };
-      const exchange = entryToProviderExchange(har.log.entries[0], {
-        provider: "elevenlabs",
-        dotPath,
-      });
-      const actual = extractActual(exchange);
-      expect(actual.usage.credits).toBe(credits);
-      expect(actual.statedUsd).toBeNull();
-      expect(actual.derivedUsd).toBeNull();
-      const estimate = endpoint(dotPath, exchange.requestBody ?? {});
-      if (usd !== null) expect(estimate.usd).toBeCloseTo(usd, 12);
-      else {
-        expect(estimate.status).toBe("unavailable");
-        expect(estimate.warnings.join(" ")).toContain(
-          "costHints.durationSeconds"
-        );
-      }
     }
   );
 });

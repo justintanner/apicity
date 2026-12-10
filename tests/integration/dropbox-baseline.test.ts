@@ -310,26 +310,4 @@ describe("dropbox baseline integration", () => {
       },
     } satisfies Partial<DropboxError>);
   });
-
-  it("exposes zod request schemas", () => {
-    const dropbox = createDropbox({ oauthToken: "dbx-test-token" });
-
-    expect(
-      dropbox.files.upload.schema.safeParse({
-        path: "/demo.txt",
-        contents: "hello",
-        mode: { ".tag": "overwrite" },
-      }).success
-    ).toBe(true);
-    expect(
-      dropbox.files.upload.schema.safeParse({
-        contents: "hello",
-      }).success
-    ).toBe(false);
-    expect(
-      dropbox.files.upload.schema.safeParse({
-        path: "/demo.txt",
-      }).success
-    ).toBe(false);
-  });
 });

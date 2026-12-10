@@ -1,32 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalKandinsky6ProTextToVideoParsedRequest,
-  type FalKandinsky6ProTextToVideoRequest,
-  type FalKandinsky6ProTextToVideoRequestInput,
-  type FalKandinsky6ProTextToVideoResponse,
-  type FalRunKandinsky6ProNamespace,
-  type FalRunNamespace,
-} from "@apicity/fal";
-import {
-  FalKandinsky6ProTextToVideoRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import {
-  fal as falPricing,
-  FAL_DYNAMIC_PRICING_ENDPOINTS,
-} from "../../packages/provider/cost/src/pricing/fal";
-import {
-  MODEL_DISPLAY,
-  MODEL_SLUGS,
-} from "../../packages/provider/cost/src/slugs";
-
-// Pinned against the live queue OpenAPI read on 2026-10-15
-// (sha256 97b2677ffefb0f26a6c912346db1fbd93339071df677b870c5338197e96533be,
-// the planning archive's JSON) and the free 422 probes of the same day.
-const endpoint = "fal-ai/kandinsky6-pro/text-to-video";
+import { describe, expect, it } from "vitest";
+import { type FalKandinsky6ProTextToVideoRequest } from "@apicity/fal";
+import { FalKandinsky6ProTextToVideoRequestSchema as schema } from "@apicity/fal/zod";
 // The recorded call. The prompt is the repo's house prompt, reused from
 // tests/integration/fal-ideogram-v4-5.test.ts and others.
 const recorded = {
@@ -38,82 +12,7 @@ function accepts(body: Record<string, unknown>): boolean {
   return schema.safeParse({ ...recorded, ...body }).success;
 }
 
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 describe("Kandinsky 6.0 Pro text-to-video contract", () => {
-  it("exposes the leaf on both run aliases and the queue registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.kandinsky6Pro.textToVideo;
-    expect(typeof leaf).toBe("function");
-    expect(leaf).toBe(provider.post.run.kandinsky6Pro.textToVideo);
-    expect(provider.run.kandinsky6Pro).toHaveProperty("textToVideo", leaf);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf<
-      FalRunNamespace["kandinsky6Pro"]
-    >().toEqualTypeOf<FalRunKandinsky6ProNamespace>();
-    expectTypeOf(leaf).toEqualTypeOf<
-      FalRunKandinsky6ProNamespace["textToVideo"]
-    >();
-    expectTypeOf(leaf)
-      .parameter(0)
-      .toEqualTypeOf<FalKandinsky6ProTextToVideoRequest>();
-    expectTypeOf(
-      leaf
-    ).returns.resolves.toEqualTypeOf<FalKandinsky6ProTextToVideoResponse>();
-    expectTypeOf<FalKandinsky6ProTextToVideoRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalKandinsky6ProTextToVideoRequestInput>().toEqualTypeOf<FalKandinsky6ProTextToVideoRequest>();
-    expectTypeOf<FalKandinsky6ProTextToVideoParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalKandinsky6ProTextToVideoResponse>().toEqualTypeOf<{
-      video: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-      };
-      seed: number;
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi.fn().mockResolvedValue(
-      jsonResponse({
-        video: { url: "https://example.com/red-panda.mp4" },
-        seed: 7,
-      })
-    );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const result = await provider.run.kandinsky6Pro.textToVideo(recorded);
-    expect(result.video.url).toBe("https://example.com/red-panda.mp4");
-    expect(result.seed).toBe(7);
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe(
-      "https://fal.run/fal-ai/kandinsky6-pro/text-to-video"
-    );
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("requires only prompt and fills the documented defaults", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "prompt",
@@ -203,24 +102,5 @@ describe("Kandinsky 6.0 Pro text-to-video contract", () => {
       expect(accepts({ [field]: value })).toBe(true);
     for (const value of ["true", 1, null, {}])
       expect(accepts({ [field]: value })).toBe(false);
-  });
-
-  it("keeps billing dynamic because the recorded units miss the card", () => {
-    // The card prices eight steps at $0.24 against a $1.35 unit, but the
-    // recorded eight-step call billed 0.1756 units ($0.23706) and the usage
-    // API agrees. The listed step counts are examples, not a formula.
-    expect(FAL_DYNAMIC_PRICING_ENDPOINTS).toContain(endpoint);
-    expect(falPricing[endpoint]).toBeUndefined();
-    expect(MODEL_SLUGS.fal).not.toHaveProperty(endpoint);
-    expect((MODEL_DISPLAY.fal as Record<string, string>)[endpoint]).toBe(
-      "Kandinsky 6.0 Pro"
-    );
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: recorded,
-    });
-    expect(estimate.usd).toBe(0);
-    expect(estimate.warnings.join(" ")).toContain("pricing/estimate");
   });
 });

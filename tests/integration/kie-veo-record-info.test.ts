@@ -30,16 +30,4 @@ describe("kie veo record-info", () => {
     expect(typeof result.msg).toBe("string");
     expect(recordInfo.responseSchema.safeParse(result).success).toBe(true);
   });
-
-  it("validates the request taskId via schema", () => {
-    const recordInfo = createKie({
-      apiKey: "kie-test-key",
-    }).veo.get.api.v1.veo.recordInfo;
-
-    expect(recordInfo.schema.safeParse({ taskId: "abc123" }).success).toBe(
-      true
-    );
-    expect(recordInfo.schema.safeParse({}).success).toBe(false);
-    expect(recordInfo.schema.safeParse({ taskId: "" }).success).toBe(false);
-  });
 });

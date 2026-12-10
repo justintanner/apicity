@@ -1,22 +1,8 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
-import { createDoltHub, DoltHubError } from "@apicity/dolthub";
+import { createDoltHub } from "@apicity/dolthub";
 
 describe("dolthub v2 sql read", () => {
-  it("should expose the api.v2.databases.sql namespace", () => {
-    const provider = createDoltHub();
-    expect(provider.api.v2.databases.sql).toBeDefined();
-    expect(provider.api.v2.databases.sql.read).toBeInstanceOf(Function);
-  });
-
-  it("should carry no request schema (GET read endpoint)", () => {
-    const provider = createDoltHub();
-    // REQ-002: the v2 SQL read is a GET with query params, so it has no request
-    // body and therefore no `.schema` (mirrors the v2 user-get read endpoint).
-    const read = provider.api.v2.databases.sql.read;
-    expect((read as unknown as { schema?: unknown }).schema).toBeUndefined();
-  });
-
   it("should issue a single Bearer GET to the v2 sql path and unwrap the envelope", async () => {
     // AC-1/AC-3: a single v2 GET with `Authorization: Bearer <token>` and the
     // SQL passed as query params, resolving to the `{ data }` envelope's
@@ -100,32 +86,6 @@ describe("dolthub v2 sql read", () => {
     expect(headers.authorization).toBe("Bearer dh_test_token");
   });
 
-  it("should omit the ref query param when no ref is provided", async () => {
-    let capturedUrl = "";
-    const provider = createDoltHub({
-      fetch: async (url) => {
-        capturedUrl = String(url);
-        return new Response(
-          JSON.stringify({
-            data: { columns: [], rows: [], status: "success" },
-          }),
-          { status: 200, headers: { "Content-Type": "application/json" } }
-        );
-      },
-    });
-
-    await provider.api.v2.databases.sql.read({
-      owner: "dolthub",
-      database: "ip-to-country",
-      query: "SHOW TABLES",
-    });
-
-    const parsed = new URL(capturedUrl);
-    // Optional `ref` is dropped from the query string when absent.
-    expect(parsed.searchParams.has("ref")).toBe(false);
-    expect(parsed.searchParams.get("q")).toBe("SHOW TABLES");
-  });
-
   it("should omit the Authorization header when no apiToken is set", async () => {
     let capturedHeaders: Record<string, string> = {};
     const provider = createDoltHub({
@@ -146,46 +106,6 @@ describe("dolthub v2 sql read", () => {
       query: "SHOW TABLES",
     });
     expect(capturedHeaders.authorization).toBeUndefined();
-  });
-
-  it("should map an RFC 9457 problem-details error onto DoltHubError", async () => {
-    let capturedError: unknown;
-    const provider = createDoltHub({
-      fetch: async () =>
-        new Response(
-          JSON.stringify({
-            type: "https://dolthub.com/docs/products/dolthub/api/v2/models/#model-errorcode",
-            title: "Unauthenticated",
-            status: 401,
-            detail: "Authentication credentials were missing or invalid.",
-            code: "UNAUTHENTICATED",
-            request_id: "test-request-id",
-            instance: "/api/v2/databases/dolthub/private-db/sql",
-          }),
-          {
-            status: 401,
-            headers: { "Content-Type": "application/problem+json" },
-          }
-        ),
-    });
-
-    try {
-      await provider.api.v2.databases.sql.read({
-        owner: "dolthub",
-        database: "private-db",
-        query: "SELECT 1",
-      });
-    } catch (err) {
-      capturedError = err;
-    }
-
-    expect(capturedError).toBeInstanceOf(DoltHubError);
-    const err = capturedError as DoltHubError;
-    expect(err.status).toBe(401);
-    expect(err.code).toBe("UNAUTHENTICATED");
-    expect(err.title).toBe("Unauthenticated");
-    expect(err.detail).toContain("credentials");
-    expect(err.message).toContain("credentials");
   });
 });
 

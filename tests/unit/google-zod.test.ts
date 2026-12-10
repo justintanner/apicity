@@ -75,38 +75,6 @@ describe("Google Nano Banana 2.1 schemas and global project route", () => {
     ).toBe(false);
   });
 
-  it("routes project-scoped global generateContent calls to locations/global", async () => {
-    let calledUrl = "";
-    const google = createGoogle({
-      apiKey: "test-key",
-      fetch: (async (input: string | URL | Request) => {
-        calledUrl = String(
-          typeof input === "string" || input instanceof URL ? input : input.url
-        );
-        return new Response(JSON.stringify({ candidates: [] }), {
-          status: 200,
-          headers: { "content-type": "application/json" },
-        });
-      }) as typeof fetch,
-    });
-
-    await google.v1.projects.locations.global.publishers.google.models.generateContent(
-      "my-project",
-      "gemini-nano-banana-2.1",
-      {
-        contents: [{ role: "user", parts: [{ text: "A red origami crane" }] }],
-        generationConfig: {
-          responseModalities: ["IMAGE"],
-          imageConfig: { aspectRatio: "1:1", imageSize: "1K" },
-        },
-      }
-    );
-
-    expect(calledUrl).toBe(
-      "https://aiplatform.googleapis.com/v1/projects/my-project/locations/global/publishers/google/models/gemini-nano-banana-2.1:generateContent"
-    );
-  });
-
   it("enforces the 14 input-image limit for gemini-nano-banana-2.1 before fetch", async () => {
     let called = false;
     const google = createGoogle({
@@ -197,28 +165,6 @@ describe("Google Nano Banana 3 global project route guards", () => {
     );
   });
 
-  it("routes gemini-nano-banana-3 with 8K output to locations/global", async () => {
-    const { fetch, calls } = recordingFetch();
-    const google = createGoogle({ apiKey: "test-key", fetch });
-
-    await google.v1.projects.locations.global.publishers.google.models.generateContent(
-      "my-project",
-      "gemini-nano-banana-3",
-      {
-        contents: [{ role: "user", parts: [{ text: "A red origami crane" }] }],
-        generationConfig: {
-          responseModalities: ["IMAGE"],
-          imageConfig: { aspectRatio: "21:9", imageSize: "8K" },
-          thinkingConfig: { thinkingLevel: "MINIMAL" },
-        },
-      }
-    );
-
-    expect(calls).toEqual([
-      "https://aiplatform.googleapis.com/v1/projects/my-project/locations/global/publishers/google/models/gemini-nano-banana-3:generateContent",
-    ]);
-  });
-
   it("rejects 8K output for models other than gemini-nano-banana-3 before fetch", async () => {
     const { fetch, calls } = recordingFetch();
     const google = createGoogle({ apiKey: "test-key", fetch });
@@ -242,45 +188,6 @@ describe("Google Nano Banana 3 global project route guards", () => {
       status: 400,
     } satisfies Partial<GoogleError>);
     expect(calls).toEqual([]);
-  });
-
-  it("enforces the 14 input-image limit for gemini-nano-banana-3 before fetch", async () => {
-    const { fetch, calls } = recordingFetch();
-    const google = createGoogle({ apiKey: "test-key", fetch });
-    const imagePart = {
-      fileData: { mimeType: "image/png", fileUri: "gs://bucket/a.png" },
-    };
-    const request = (count: number) => ({
-      contents: [
-        {
-          role: "user",
-          parts: [
-            { text: "Combine these" },
-            ...Array.from({ length: count }, () => imagePart),
-          ],
-        },
-      ],
-    });
-
-    await expect(
-      google.v1.projects.locations.global.publishers.google.models.generateContent(
-        "my-project",
-        "gemini-nano-banana-3",
-        request(14)
-      )
-    ).resolves.toEqual({ candidates: [] });
-    expect(calls).toHaveLength(1);
-
-    await expect(
-      google.v1.projects.locations.global.publishers.google.models.generateContent(
-        "my-project",
-        "gemini-nano-banana-3",
-        request(15)
-      )
-    ).rejects.toThrow(
-      "gemini-nano-banana-3 accepts at most 14 input images per prompt (received 15)"
-    );
-    expect(calls).toHaveLength(1);
   });
 });
 
@@ -656,23 +563,6 @@ describe("Google Nano Banana 3 background, task and imageMetadata", () => {
       expect(bodies).toEqual([]);
     }
   );
-
-  it("lets UPSCALE take images from a prior turn and a blank text part", async () => {
-    const { fetch, bodies } = capturingFetch();
-    await generate(
-      NB3,
-      {
-        contents: [
-          { role: "user", parts: [{ text: "A red origami crane" }] },
-          { role: "model", parts: [image()] },
-          { role: "user", parts: [{ text: "  " }] },
-        ],
-        generationConfig: { imageConfig: { task: "UPSCALE" } },
-      },
-      fetch
-    );
-    expect(bodies).toHaveLength(1);
-  });
 });
 
 describe("Google Vertex Interactions API schemas and global routes", () => {

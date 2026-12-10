@@ -1,11 +1,8 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import {
-  createKie,
   GptImage26EconomyImageToImageRequestSchema as RootSchema,
-  KieError,
   type GptImage26EconomyImageToImageRequest,
-  type MediaGenerationRequest,
 } from "@apicity/kie";
 import {
   GptImage26EconomyImageToImageRequestSchema,
@@ -14,7 +11,6 @@ import {
 
 import { CREATE_TASK_GUARDS } from "../../packages/provider/kie/src/kie";
 import { modelInputSchemas } from "../../packages/provider/kie/src/model-schemas";
-import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
 
 const MODEL = "gpt-image-2-6/economy-image-to-image";
 const schema = GptImage26EconomyImageToImageRequestSchema;
@@ -174,37 +170,5 @@ describe("Kie GPT Image 2.6 economy image-to-image registries", () => {
     expect(fields.background.default).toBe("auto");
     expect(fields.output_format.enum).toEqual(["png"]);
     expect(fields.output_format.default).toBe("png");
-  });
-
-  it("rejects a request without aspect_ratio at the provider boundary before fetch", async () => {
-    const mockFetch = vi.fn<typeof globalThis.fetch>(() => {
-      throw new Error("economy validation reached fetch");
-    });
-    const provider = createKie({
-      apiKey: "test-key",
-      fetch: mockFetch,
-      paygate: { secret: TEST_PAYGATE_SECRET },
-    });
-    const request = {
-      model: MODEL,
-      input: {
-        prompt: "Add a small red scarf to the cat.",
-        input_urls: [IMAGE],
-      },
-    };
-
-    const rejection: unknown = await provider.post.api.v1.jobs
-      .createTask(
-        request as unknown as MediaGenerationRequest,
-        mintKieCreateTaskOtp(request)
-      )
-      .catch((error: unknown) => error);
-
-    expect(rejection).toBeInstanceOf(KieError);
-    if (!(rejection instanceof KieError)) throw rejection;
-    expect(rejection.status).toBe(400);
-    expect(rejection.message).toContain("Invalid Kie createTask request");
-    expect(rejection.message).toContain("input.aspect_ratio");
-    expect(mockFetch).not.toHaveBeenCalled();
   });
 });

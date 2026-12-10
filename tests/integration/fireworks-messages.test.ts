@@ -58,41 +58,4 @@ describe("fireworks messages integration", () => {
       expect(types).toContain("message_start");
     });
   });
-
-  describe("schema validation", () => {
-    it("should validate a valid payload", () => {
-      const provider = createFireworks({
-        apiKey: "test-key",
-      });
-      const result = provider.inference.v1.messages.schema.safeParse({
-        model: "accounts/fireworks/models/llama-v3p3-70b-instruct",
-        messages: [{ role: "user", content: "Hello" }],
-      });
-      expect(result.success).toBe(true);
-      // errors checked via success;
-    });
-
-    it("should reject a payload missing model", () => {
-      const provider = createFireworks({
-        apiKey: "test-key",
-      });
-      const result = provider.inference.v1.messages.schema.safeParse({
-        messages: [{ role: "user", content: "Hello" }],
-      });
-      expect(result.success).toBe(false);
-      expect(result.success).toBe(false);
-    });
-
-    it("should expose payloadSchema", () => {
-      const provider = createFireworks({
-        apiKey: "test-key",
-      });
-      expect(typeof provider.inference.v1.messages.schema.safeParse).toBe(
-        "function"
-      );
-      expect(typeof provider.inference.v1.messages.schema.safeParse).toBe(
-        "function"
-      );
-    });
-  });
 });

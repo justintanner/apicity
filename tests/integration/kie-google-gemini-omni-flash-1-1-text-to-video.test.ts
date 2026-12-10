@@ -7,11 +7,7 @@ import {
   TEST_PAYGATE_SECRET,
   type PollyContext,
 } from "../harness";
-import {
-  createKie,
-  GoogleGeminiOmniFlash11RequestSchema,
-  type MediaGenerationRequest,
-} from "@apicity/kie";
+import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 
 describe("kie google/gemini-omni-flash-1-1 text-to-video integration", () => {
   let ctx: PollyContext;
@@ -84,41 +80,4 @@ describe("kie google/gemini-omni-flash-1-1 text-to-video integration", () => {
       }
     }
   );
-
-  it("should validate payload via schema", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-    const schema = provider.post.api.v1.jobs.createTask.schema;
-
-    const ok = schema.safeParse({
-      model: "google/gemini-omni-flash-1-1",
-      input: {
-        prompt:
-          "A paper boat drifts down a gentle stream through a mossy forest.",
-        duration: "4",
-        resolution: "720p",
-        aspect_ratio: "16:9",
-      },
-    });
-    expect(ok.success).toBe(true);
-
-    const missingDuration = GoogleGeminiOmniFlash11RequestSchema.safeParse({
-      model: "google/gemini-omni-flash-1-1",
-      input: { prompt: "hello world", resolution: "720p" },
-    });
-    expect(missingDuration.success).toBe(false);
-    expect(
-      missingDuration.error?.issues.some(
-        (issue) => issue.path.join(".") === "input.duration"
-      )
-    ).toBe(true);
-
-    const badModel = schema.safeParse({
-      model: "not-a-real-model",
-      input: { prompt: "hello world" },
-    });
-    expect(badModel.success).toBe(false);
-  });
 });

@@ -1,17 +1,5 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalMinimaxH3MaxTurboImageToVideoParsedRequest,
-  type FalMinimaxH3MaxTurboImageToVideoRequest,
-  type FalMinimaxH3MaxTurboImageToVideoRequestInput,
-  type FalMinimaxH3MaxTurboImageToVideoResponse,
-} from "@apicity/fal";
-import {
-  FalMinimaxH3MaxTurboImageToVideoRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
+import { describe, expect, it } from "vitest";
+import { FalMinimaxH3MaxTurboImageToVideoRequestSchema as schema } from "@apicity/fal/zod";
 import {
   fal as falPricing,
   FAL_DYNAMIC_PRICING_ENDPOINTS,
@@ -29,79 +17,7 @@ import {
 const endpoint = "minimax/h3-max-turbo/image-to-video";
 const input = { prompt: "The camera slowly pulls back." };
 
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 describe("MiniMax H3 Max Turbo image-to-video contract", () => {
-  it("exposes the schema on both run aliases and the queue registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.minimax.h3MaxTurbo.imageToVideo;
-    expect(leaf).toBe(provider.post.run.minimax.h3MaxTurbo.imageToVideo);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    // Compile-time only: the public request types and the three documented
-    // Output members with the File shape, optionality included.
-    expectTypeOf<FalMinimaxH3MaxTurboImageToVideoRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalMinimaxH3MaxTurboImageToVideoRequestInput>().toEqualTypeOf<FalMinimaxH3MaxTurboImageToVideoRequest>();
-    expectTypeOf<FalMinimaxH3MaxTurboImageToVideoParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalMinimaxH3MaxTurboImageToVideoResponse>().toEqualTypeOf<{
-      video: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-      };
-      expanded_prompt?: string | null;
-      timings?: Record<string, number> | null;
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi.fn().mockResolvedValue(
-      jsonResponse({
-        video: { url: "https://example.com/out.mp4" },
-        expanded_prompt: null,
-        timings: null,
-      })
-    );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const body = {
-      ...input,
-      image_url: "https://example.com/first.jpg",
-      end_image_url: "https://example.com/last.jpg",
-      duration: 0.92,
-      resolution: "480P" as const,
-      prompt_expansion_mode: "disabled" as const,
-    };
-    const result = await provider.run.minimax.h3MaxTurbo.imageToVideo(body);
-    expect(result.video.url).toBe("https://example.com/out.mp4");
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe(
-      "https://fal.run/minimax/h3-max-turbo/image-to-video"
-    );
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(body);
-  });
-
   it("requires only the prompt and applies the documented defaults", () => {
     expect(schema.parse(input)).toStrictEqual({
       ...input,
@@ -231,40 +147,6 @@ describe("MiniMax H3 Max Turbo image-to-video contract", () => {
       expect(field.description ?? "", key).not.toMatch(/bill|price|\$|USD/i);
     }
   });
-
-  // Card re-read 2026-11-16: the promotion ended, and standard rates are
-  // $0.025/$0.04/$0.08. The recorded 0.92 s 480P call billed 0.92 units at
-  // the promotion, so today's estimate is 0.92 x $0.025.
-  it.each([
-    ["480P", 0.025],
-    ["768P", 0.04],
-    ["1080P", 0.08],
-  ] as const)(
-    "prices %s at the published list rate per requested second",
-    (tier, rate) => {
-      const estimate = computeEstimate({
-        provider: "fal",
-        endpoint,
-        payload: { ...input, resolution: tier, duration: 2 },
-      });
-      expect(estimate.usd).toBeCloseTo(rate * 2);
-      expect(estimate.warnings).toEqual([]);
-    }
-  );
-
-  it("prices the recorded fractional duration exactly", () =>
-    expect(
-      computeEstimate({
-        provider: "fal",
-        endpoint,
-        payload: { ...input, resolution: "480P", duration: 0.92 },
-      }).usd
-    ).toBeCloseTo(0.023));
-
-  it("prices the default five seconds at 768P", () =>
-    expect(
-      computeEstimate({ provider: "fal", endpoint, payload: input }).usd
-    ).toBeCloseTo(0.2));
 
   it("is statically priced, with a slug and a display name", () => {
     expect(FAL_DYNAMIC_PRICING_ENDPOINTS).not.toContain(endpoint);

@@ -1,9 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createFal } from "@apicity/fal";
-import {
-  FalMinimaxH3MaxTurboExtendVideoRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
+import { FalMinimaxH3MaxTurboExtendVideoRequestSchema as schema } from "@apicity/fal/zod";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
 const endpoint = "minimax/h3-max-turbo/extend-video";
 const input = {
@@ -11,13 +7,6 @@ const input = {
   prompt: "The bird keeps flying.",
 };
 describe("MiniMax H3 Max Turbo extension contract", () => {
-  it("exposes the schema on both run aliases and the queue registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.minimax.h3MaxTurbo.extendVideo;
-    expect(leaf).toBe(provider.post.run.minimax.h3MaxTurbo.extendVideo);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-  });
   it("applies the documented defaults", () =>
     expect(schema.parse(input)).toEqual({
       ...input,

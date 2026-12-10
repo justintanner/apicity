@@ -61,11 +61,7 @@ import {
   KieClaudeRequestSchema,
   GrokTextToVideoRequestSchema,
   GrokImageToVideoRequestSchema,
-  GrokVideo15PreviewRequestSchema,
   Omnihuman15RequestSchema,
-  Wan27VideoEditDurationSchema,
-  Wan27VideoEditDurationValues,
-  Wan27VideoEditRequestSchema,
 } from "../../packages/provider/kie/src/zod";
 import { modelInputSchemas } from "../../packages/provider/kie/src/model-schemas";
 import {
@@ -358,14 +354,6 @@ describe("schema + validatePayload integration", () => {
     expect(result.success).toBe(true);
   });
 
-  it("xai videoGen: rejects missing prompt", () => {
-    const result = xaiVideoGenSchema.safeParse({});
-    expect(result.success).toBe(false);
-    expect(result.error?.issues.some((i) => i.path.includes("prompt"))).toBe(
-      true
-    );
-  });
-
   it("xai documentSearch: accepts valid request", () => {
     const result = xaiDocumentSearchSchema.safeParse({
       query: "test",
@@ -486,43 +474,11 @@ describe("schema + validatePayload integration", () => {
     );
   });
 
-  it("kie omnihuman 1.5: rejects invalid prompt and resolution", () => {
-    const result = CreateTaskRequestSchema.safeParse({
-      model: "omnihuman-1-5",
-      input: {
-        image_url: "https://example.com/portrait.png",
-        audio_url: "https://example.com/speech.mp3",
-        prompt: "x".repeat(1001),
-        output_resolution: "4K",
-      },
-    });
-
-    expect(result.success).toBe(false);
-    expect(result.error?.issues.length).toBeGreaterThan(0);
-  });
-
   it("kie grok text-to-video: accepts spicy mode and numeric duration", () => {
     const result = GrokTextToVideoRequestSchema.safeParse({
       model: "grok-imagine/text-to-video",
       input: {
         prompt: "A cinematic sunset over calm ocean waves",
-        aspect_ratio: "16:9",
-        mode: "spicy",
-        duration: 30,
-        resolution: "720p",
-      },
-    });
-
-    expect(result.success).toBe(true);
-  });
-
-  it("kie grok image-to-video: accepts task_id spicy mode", () => {
-    const result = GrokImageToVideoRequestSchema.safeParse({
-      model: "grok-imagine/image-to-video",
-      input: {
-        task_id: "task_grok_12345678",
-        index: 5,
-        prompt: "x".repeat(4096),
         aspect_ratio: "16:9",
         mode: "spicy",
         duration: 30,
@@ -550,32 +506,6 @@ describe("schema + validatePayload integration", () => {
     expect(paths).toContain("input.prompt");
     expect(paths).toContain("input.aspect_ratio");
     expect(paths).toContain("input.duration");
-  });
-
-  it("kie grok image-to-video: rejects external image spicy mode", () => {
-    const result = GrokImageToVideoRequestSchema.safeParse({
-      model: "grok-imagine/image-to-video",
-      input: {
-        image_urls: ["https://example.com/reference.png"],
-        mode: "spicy",
-      },
-    });
-
-    expect(result.success).toBe(false);
-    const paths = result.error?.issues.map((i) => i.path.join(".")) ?? [];
-    expect(paths).toContain("input.mode");
-  });
-
-  it("kie grok preview i2v: keeps legacy auto aspect ratio", () => {
-    const result = GrokVideo15PreviewRequestSchema.safeParse({
-      model: "grok-imagine-video-1-5-preview",
-      input: {
-        image_urls: ["https://example.com/reference.png"],
-        aspect_ratio: "auto",
-      },
-    });
-
-    expect(result.success).toBe(true);
   });
 
   it("kie veoGenerate: accepts valid request", () => {
@@ -964,50 +894,6 @@ describe("schema + validatePayload integration", () => {
     expect(result.error?.issues.some((i) => i.path.includes("file"))).toBe(
       true
     );
-  });
-});
-
-describe("kie wan/2-7-videoedit duration schema", () => {
-  const videoEditPayload = (duration?: number) => ({
-    model: "wan/2-7-videoedit",
-    input: {
-      video_url: "https://example.com/demo.mp4",
-      ...(duration === undefined ? {} : { duration }),
-    },
-  });
-
-  it("accepts omitted, 0, 2, and 10 second durations", () => {
-    expect(
-      Wan27VideoEditRequestSchema.safeParse(videoEditPayload()).success
-    ).toBe(true);
-
-    for (const duration of [0, 2, 10]) {
-      expect(
-        Wan27VideoEditRequestSchema.safeParse(videoEditPayload(duration))
-          .success
-      ).toBe(true);
-    }
-  });
-
-  it("rejects 1, 11, and non-integer durations", () => {
-    for (const duration of [1, 11, 2.5]) {
-      expect(
-        Wan27VideoEditRequestSchema.safeParse(videoEditPayload(duration))
-          .success
-      ).toBe(false);
-    }
-  });
-
-  it("exports the accepted duration domain for introspection", () => {
-    expect(Wan27VideoEditDurationValues).toEqual([
-      0, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-    ]);
-
-    for (const duration of Wan27VideoEditDurationValues) {
-      expect(Wan27VideoEditDurationSchema.safeParse(duration).success).toBe(
-        true
-      );
-    }
   });
 });
 

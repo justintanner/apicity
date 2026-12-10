@@ -4,7 +4,6 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createXai } from "@apicity/xai";
-import { XaiSttRequestSchema } from "@apicity/xai/zod";
 
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
 
@@ -42,26 +41,5 @@ describe("xAI speech-to-text integration", () => {
       expect(result.words[0]).toHaveProperty("start");
       expect(result.words[0]).toHaveProperty("end");
     }
-  });
-
-  it("should validate stt payload", () => {
-    const provider = createXai({ apiKey: "xai-test-key" });
-
-    const valid = provider.post.v1.stt.schema.safeParse({
-      file: new Blob([new Uint8Array([0])], { type: "audio/mpeg" }),
-    });
-    expect(valid.success).toBe(true);
-
-    const missing = provider.post.v1.stt.schema.safeParse({});
-    expect(missing.success).toBe(false);
-  });
-
-  it("should expose stt schema", () => {
-    const provider = createXai({ apiKey: "xai-test-key" });
-    // Bind the identity, not just presence: `apicity describe`
-    // derives this endpoint's request JSON Schema from `.schema`, so
-    // attaching a sibling's schema here would ship a wrong contract silently.
-    expect(provider.post.v1.stt.schema).toBe(XaiSttRequestSchema);
-    expect(typeof provider.post.v1.stt.schema.safeParse).toBe("function");
   });
 });

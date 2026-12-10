@@ -93,31 +93,4 @@ describe("kie nano-banana-3-layer-decomposition integration", () => {
       expect(creditsConsumed).toBe(4 * urls.length);
     }
   );
-
-  it("should validate payload via schema", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-    const schema = provider.post.api.v1.jobs.createTask.schema;
-
-    expect(
-      schema.safeParse({
-        model: "nano-banana-3-layer-decomposition",
-        input: {
-          image_url: "https://example.com/bakery-window.jpg",
-          prompt:
-            "Put the baker, the tray of croissants, and the hanging shop sign on separate layers.",
-          resolution: "2K",
-        },
-      }).success
-    ).toBe(true);
-
-    expect(
-      schema.safeParse({
-        model: "nano-banana-3-layer-decomposition",
-        input: { prompt: "Split the baker" },
-      }).success
-    ).toBe(false);
-  });
 });

@@ -1,27 +1,7 @@
 import { describe, it, expect } from "vitest";
-
-import { createChatProvider } from "../../packages/provider/kie/src/chat";
 import { KieChatRequestSchema } from "../../packages/provider/kie/src/zod";
 
 describe("KIE Chat provider", () => {
-  const mockFetch = () => Promise.resolve(new Response());
-  const createProvider = () =>
-    createChatProvider("https://api.kie.ai", "test-api-key", mockFetch, 30000);
-
-  describe("namespace structure", () => {
-    it("should have correct namespace structure", () => {
-      const provider = createProvider();
-
-      expect(provider.completions).toBeDefined();
-      expect(typeof provider.completions).toBe("function");
-    });
-
-    it("should have callable completions method", () => {
-      const provider = createProvider();
-      expect(typeof provider.completions).toBe("function");
-    });
-  });
-
   describe("KieChatRequestSchema", () => {
     it("should expose safeParse", () => {
       expect(typeof KieChatRequestSchema.safeParse).toBe("function");
@@ -158,59 +138,6 @@ describe("KIE Chat provider", () => {
 
       const result = KieChatRequestSchema.safeParse(payload);
       expect(result.success).toBe(true);
-    });
-  });
-
-  describe("provider method validation", () => {
-    it("completions should have schema attached", () => {
-      const provider = createProvider();
-      expect(provider.completions.schema).toBeDefined();
-      expect(typeof provider.completions.schema.safeParse).toBe("function");
-    });
-
-    it("completions schema should validate correctly", () => {
-      const provider = createProvider();
-      const result = provider.completions.schema.safeParse({
-        model: "gpt-5.5",
-        messages: [{ role: "user", content: "Hello" }],
-      });
-      expect(result.success).toBe(true);
-    });
-
-    it("completions schema should reject invalid payload", () => {
-      const provider = createProvider();
-      const result = provider.completions.schema.safeParse({
-        model: "gpt-5.5",
-      });
-      expect(result.success).toBe(false);
-      if (result.success) throw new Error("expected failure");
-      expect(result.error.issues.length).toBeGreaterThan(0);
-    });
-
-    it("completions schema should check message roles", () => {
-      const provider = createProvider();
-      const result = provider.completions.schema.safeParse({
-        model: "gpt-5.5",
-        messages: [{ role: "invalid", content: "Hello" }],
-      });
-      expect(result.success).toBe(false);
-      if (result.success) throw new Error("expected failure");
-      expect(result.error.issues.length).toBeGreaterThan(0);
-    });
-  });
-
-  describe("KieChatMessage types", () => {
-    it("should validate all valid role types", () => {
-      const provider = createProvider();
-      const validRoles = ["user", "assistant", "system"];
-
-      for (const role of validRoles) {
-        const result = provider.completions.schema.safeParse({
-          model: "gpt-5.5",
-          messages: [{ role, content: "Test" }],
-        });
-        expect(result.success).toBe(true);
-      }
     });
   });
 

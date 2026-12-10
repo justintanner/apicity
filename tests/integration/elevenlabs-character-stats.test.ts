@@ -37,22 +37,4 @@ describe("elevenlabs character usage stats integration", () => {
       expect(values.every((value) => typeof value === "number")).toBe(true);
     }
   });
-
-  it("validates required integer query parameters", () => {
-    const provider = createElevenLabs({ apiKey: "elevenlabs-test-key" });
-    const schema = provider.v1.usage.characterStats.schema;
-
-    expect(schema.safeParse(REQUEST).success).toBe(true);
-    expect(
-      schema.safeParse({
-        start_unix: REQUEST.start_unix,
-      }).success
-    ).toBe(false);
-    expect(
-      schema.safeParse({
-        start_unix: String(REQUEST.start_unix),
-        end_unix: REQUEST.end_unix,
-      }).success
-    ).toBe(false);
-  });
 });

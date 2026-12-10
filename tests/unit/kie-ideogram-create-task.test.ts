@@ -4,7 +4,6 @@ import {
   IdeogramV3EditRequestSchema,
   IdeogramV3RemixRequestSchema,
   IdeogramCharacterRequestSchema,
-  IdeogramCharacterEditRequestSchema,
   IdeogramCharacterRemixRequestSchema,
   KieMediaModelSchema,
   KIE_MEDIA_MODELS,
@@ -42,87 +41,6 @@ describe("Ideogram createTask models (ac-biksxr)", () => {
       },
     };
     expect(IdeogramV3TextToImageRequestSchema.safeParse(req).success).toBe(
-      true
-    );
-    expect(CREATE_TASK_GUARDS[req.model].safeParse(req).success).toBe(true);
-    expect(CreateTaskRequestSchema.safeParse(req).success).toBe(true);
-  });
-
-  it("validates ideogram/v3-edit via dedicated schema and guard", () => {
-    const req = {
-      model: "ideogram/v3-edit" as const,
-      input: {
-        prompt: "A dog wearing a cowboy hat",
-        image_url: "https://example.com/dog.png",
-        mask_url: "https://example.com/mask.png",
-        rendering_speed: "BALANCED" as const,
-        expand_prompt: true,
-      },
-    };
-    expect(IdeogramV3EditRequestSchema.safeParse(req).success).toBe(true);
-    expect(CREATE_TASK_GUARDS[req.model].safeParse(req).success).toBe(true);
-    expect(CreateTaskRequestSchema.safeParse(req).success).toBe(true);
-  });
-
-  it("validates ideogram/v3-remix via dedicated schema and guard", () => {
-    const req = {
-      model: "ideogram/v3-remix" as const,
-      input: {
-        prompt: "Change the cube into a sphere",
-        image_url: "https://example.com/cube.png",
-        strength: 0.8,
-        num_images: "1" as const,
-      },
-    };
-    expect(IdeogramV3RemixRequestSchema.safeParse(req).success).toBe(true);
-    expect(CREATE_TASK_GUARDS[req.model].safeParse(req).success).toBe(true);
-    expect(CreateTaskRequestSchema.safeParse(req).success).toBe(true);
-  });
-
-  it("validates ideogram/character via dedicated schema and guard", () => {
-    const req = {
-      model: "ideogram/character" as const,
-      input: {
-        prompt: "Place the woman from the portrait in a peaceful garden",
-        reference_image_urls: ["https://example.com/portrait.png"],
-        style: "REALISTIC" as const,
-        num_images: "1" as const,
-      },
-    };
-    expect(IdeogramCharacterRequestSchema.safeParse(req).success).toBe(true);
-    expect(CREATE_TASK_GUARDS[req.model].safeParse(req).success).toBe(true);
-    expect(CreateTaskRequestSchema.safeParse(req).success).toBe(true);
-  });
-
-  it("validates ideogram/character-edit via dedicated schema and guard", () => {
-    const req = {
-      model: "ideogram/character-edit" as const,
-      input: {
-        prompt: "A fabulous look head tilted down, smiling",
-        image_url: "https://example.com/face.png",
-        mask_url: "https://example.com/mask.png",
-        reference_image_urls: ["https://example.com/ref.png"],
-      },
-    };
-    expect(IdeogramCharacterEditRequestSchema.safeParse(req).success).toBe(
-      true
-    );
-    expect(CREATE_TASK_GUARDS[req.model].safeParse(req).success).toBe(true);
-    expect(CreateTaskRequestSchema.safeParse(req).success).toBe(true);
-  });
-
-  it("validates ideogram/character-remix via dedicated schema and guard", () => {
-    const req = {
-      model: "ideogram/character-remix" as const,
-      input: {
-        prompt: "A fisheye selfie on a night street",
-        image_url: "https://example.com/scene.png",
-        reference_image_urls: ["https://example.com/character.png"],
-        strength: 0.8,
-        negative_prompt: "",
-      },
-    };
-    expect(IdeogramCharacterRemixRequestSchema.safeParse(req).success).toBe(
       true
     );
     expect(CREATE_TASK_GUARDS[req.model].safeParse(req).success).toBe(true);

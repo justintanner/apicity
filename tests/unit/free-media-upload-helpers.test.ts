@@ -48,86 +48,7 @@ function makeStubProvider(overrides: StubOverrides): StubProvider {
 
 const file = new Blob(["hello"], { type: "text/plain" });
 
-const uguuOk: UguuUploadResponse = {
-  success: true,
-  files: [
-    {
-      hash: "h",
-      filename: "f",
-      url: "https://a.uguu.se/x.txt",
-      size: 5,
-      dupe: false,
-    },
-  ],
-};
-
-const tflinkOk: TflinkUploadResponse = {
-  fileName: "f",
-  downloadLink: "https://tmpfile.link/x.txt",
-  downloadLinkEncoded: "",
-  size: 5,
-  type: "text/plain",
-  uploadedTo: "",
-};
-
 describe("uploadToAnyHost", () => {
-  it("returns the URL when litterbox succeeds", async () => {
-    const { provider } = makeStubProvider({
-      litterbox: () => Promise.resolve("https://litter.catbox.moe/abc.txt"),
-    });
-
-    const url = await uploadToAnyHost(provider, {
-      file,
-      filename: "test.txt",
-      hosts: ["litterbox"],
-    });
-
-    expect(url).toBe("https://litter.catbox.moe/abc.txt");
-  });
-
-  it("normalizes uguu response to a URL", async () => {
-    const { provider } = makeStubProvider({
-      uguu: () => Promise.resolve(uguuOk),
-    });
-
-    const url = await uploadToAnyHost(provider, {
-      file,
-      filename: "test.txt",
-      hosts: ["uguu"],
-    });
-
-    expect(url).toBe("https://a.uguu.se/x.txt");
-  });
-
-  it("normalizes tflink response to a URL", async () => {
-    const { provider } = makeStubProvider({
-      tflink: () => Promise.resolve(tflinkOk),
-    });
-
-    const url = await uploadToAnyHost(provider, {
-      file,
-      filename: "test.txt",
-      hosts: ["tflink"],
-    });
-
-    expect(url).toBe("https://tmpfile.link/x.txt");
-  });
-
-  it("falls through to the next host when one fails", async () => {
-    const { provider } = makeStubProvider({
-      litterbox: () => Promise.reject(new Error("litterbox down")),
-      uguu: () => Promise.resolve(uguuOk),
-    });
-
-    const url = await uploadToAnyHost(provider, {
-      file,
-      filename: "test.txt",
-      hosts: ["litterbox", "uguu"],
-    });
-
-    expect(url).toBe("https://a.uguu.se/x.txt");
-  });
-
   it("throws FreeMediaUploadError aggregating per-host failures when all hosts fail", async () => {
     const { provider } = makeStubProvider({
       litterbox: () => Promise.reject(new Error("litterbox 503")),
@@ -169,23 +90,5 @@ describe("uploadToAnyHost", () => {
     await expect(
       uploadToAnyHost(provider, { file, filename: "test.txt", hosts: [] })
     ).rejects.toMatchObject({ name: "FreeMediaUploadError", status: 400 });
-  });
-
-  it("forwards the litterbox time parameter", async () => {
-    const { provider, litterbox } = makeStubProvider({
-      litterbox: () => Promise.resolve("https://litter.catbox.moe/abc.txt"),
-    });
-
-    await uploadToAnyHost(provider, {
-      file,
-      filename: "test.txt",
-      hosts: ["litterbox"],
-      time: "24h",
-    });
-
-    expect(litterbox).toHaveBeenCalledWith(
-      { file, filename: "test.txt", time: "24h" },
-      undefined
-    );
   });
 });

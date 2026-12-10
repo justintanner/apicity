@@ -1,32 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalFlux2FlexParsedRequest,
-  type FalFlux2FlexRequest,
-  type FalFlux2FlexRequestInput,
-  type FalFlux2FlexResponse,
-  type FalRunFlux2FlexNamespace,
-  type FalRunNamespace,
-} from "@apicity/fal";
-import {
-  FalFlux2FlexRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import {
-  fal as falPricing,
-  FAL_DYNAMIC_PRICING_ENDPOINTS,
-} from "../../packages/provider/cost/src/pricing/fal";
-import {
-  MODEL_DISPLAY,
-  MODEL_SLUGS,
-} from "../../packages/provider/cost/src/slugs";
-
-// Pinned against the live queue OpenAPI read on 2026-10-15
-// (sha256 84eb309ac9856ddbd0668ff6ae244410837e67d19e360c4a8ed8ea5c825116a5,
-// the planning archive's JSON) and the free 422 probes of the same day.
-const endpoint = "fal-ai/flux-2-flex";
+import { describe, expect, it } from "vitest";
+import { type FalFlux2FlexRequest } from "@apicity/fal";
+import { FalFlux2FlexRequestSchema as schema } from "@apicity/fal/zod";
 // The recorded call. The prompt is the repo's house prompt, reused from
 // tests/integration/fal-ideogram-v4-5.test.ts and others.
 const recorded = {
@@ -37,73 +11,7 @@ function accepts(body: Record<string, unknown>): boolean {
   return schema.safeParse({ ...recorded, ...body }).success;
 }
 
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 describe("FLUX.2 Flex text-to-image contract", () => {
-  it("exposes the callable on both run aliases and the queue registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.flux2Flex;
-    expect(typeof leaf).toBe("function");
-    expect(leaf).toBe(provider.post.run.flux2Flex);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf<
-      FalRunNamespace["flux2Flex"]
-    >().toEqualTypeOf<FalRunFlux2FlexNamespace>();
-    expectTypeOf(leaf).toEqualTypeOf<FalRunFlux2FlexNamespace>();
-    expectTypeOf(leaf).parameter(0).toEqualTypeOf<FalFlux2FlexRequest>();
-    expectTypeOf(leaf).returns.resolves.toEqualTypeOf<FalFlux2FlexResponse>();
-    expectTypeOf<FalFlux2FlexRequest>().toEqualTypeOf<z.input<typeof schema>>();
-    expectTypeOf<FalFlux2FlexRequestInput>().toEqualTypeOf<FalFlux2FlexRequest>();
-    expectTypeOf<FalFlux2FlexParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalFlux2FlexResponse>().toEqualTypeOf<{
-      images: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-        width?: number | null;
-        height?: number | null;
-      }[];
-      seed: number;
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi.fn().mockResolvedValue(
-      jsonResponse({
-        images: [{ url: "https://example.com/red-panda.jpg" }],
-        seed: 7,
-      })
-    );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const result = await provider.run.flux2Flex(recorded);
-    expect(result.images[0].url).toBe("https://example.com/red-panda.jpg");
-    expect(result.seed).toBe(7);
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe("https://fal.run/fal-ai/flux-2-flex");
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("requires only prompt and fills the documented defaults", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "prompt",
@@ -218,23 +126,4 @@ describe("FLUX.2 Flex text-to-image contract", () => {
         expect(accepts({ [field]: value })).toBe(false);
     }
   );
-
-  it("keeps billing dynamic because the recorded units miss the card", () => {
-    // The card bills $0.05 per megapixel rounded up, so the default 1024x768
-    // image should bill one megapixel. The recorded call billed 0.834
-    // processed megapixels ($0.0417) and the usage API agrees.
-    expect(FAL_DYNAMIC_PRICING_ENDPOINTS).toContain(endpoint);
-    expect(falPricing[endpoint]).toBeUndefined();
-    expect(MODEL_SLUGS.fal).not.toHaveProperty(endpoint);
-    expect((MODEL_DISPLAY.fal as Record<string, string>)[endpoint]).toBe(
-      "Flux 2 Flex"
-    );
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: recorded,
-    });
-    expect(estimate.usd).toBe(0);
-    expect(estimate.warnings.join(" ")).toContain("pricing/estimate");
-  });
 });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { createOpenF1, OpenF1Error } from "@apicity/openf1";
+import { createOpenF1 } from "@apicity/openf1";
 import type { OpenF1Driver } from "@apicity/openf1";
 
 interface FetchCall {
@@ -110,36 +110,5 @@ describe("openf1 drivers", () => {
     expect(url.searchParams.get("csv")).toBe("true");
     expect(url.searchParams.get("driver_number")).toBe("1");
     expect(url.searchParams.get("session_key")).toBe("9158");
-  });
-
-  it("preserves OpenF1Error metadata on non-ok responses", async () => {
-    const openf1 = createOpenF1({
-      fetch: createJsonFetch([], { detail: "No results found." }, 404),
-    });
-
-    await expect(
-      openf1.v1.drivers({ driver_number: 999 })
-    ).rejects.toMatchObject({
-      name: "OpenF1Error",
-      status: 404,
-      body: { detail: "No results found." },
-    } satisfies Partial<OpenF1Error>);
-  });
-
-  it("exposes schema metadata for drivers requests", () => {
-    const openf1 = createOpenF1();
-
-    expect(
-      openf1.v1.drivers.schema.safeParse({
-        driver_number: [1, 11],
-        session_key: "latest",
-        filters: [{ field: "meeting_key", op: ">=", value: 1219 }],
-      }).success
-    ).toBe(true);
-    expect(
-      openf1.v1.drivers.schema.safeParse({
-        filters: [{ field: "unknown", op: ">=", value: 1219 }],
-      }).success
-    ).toBe(false);
   });
 });

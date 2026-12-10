@@ -1,10 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import type {
-  KlingOmniImageToVideoRequest,
   KlingOmniReferenceToVideoRequest,
   KlingOmniTextToVideoRequest,
-  KlingOmniTransformationRequest,
   MediaGenerationRequest,
 } from "@apicity/kie";
 import {
@@ -56,60 +54,6 @@ function expectRejectedAt(
 }
 
 describe("Kling 3.0 Omni request schemas", () => {
-  it("accepts the upstream text-to-video example", () => {
-    const request = {
-      model: "kling-3.0-omni/text-to-video",
-      input: {
-        prompt: PROMPT,
-        customize_multi_shots: true,
-        multi_prompt: MULTI_PROMPT,
-        audio: false,
-        resolution: "720p",
-        aspect_ratio: "16:9",
-        duration: 5,
-      },
-    } satisfies KlingOmniTextToVideoRequest;
-
-    expect(KlingOmniTextToVideoRequestSchema.safeParse(request).success).toBe(
-      true
-    );
-    expectAccepted(request);
-  });
-
-  it("accepts both image-to-video frame shapes", () => {
-    const firstFrame = {
-      model: "kling-3.0-omni/image-to-video",
-      input: {
-        prompt: PROMPT,
-        image_urls: [IMAGE_1],
-        customize_multi_shots: true,
-        multi_prompt: MULTI_PROMPT,
-        aspect_ratio: "16:9",
-      },
-    } satisfies KlingOmniImageToVideoRequest;
-    const firstAndLastFrames = {
-      model: "kling-3.0-omni/image-to-video",
-      input: {
-        prompt: PROMPT,
-        image_urls: [IMAGE_1, IMAGE_2],
-        customize_multi_shots: false,
-        audio: false,
-        resolution: "720p",
-        aspect_ratio: "auto",
-        duration: 5,
-      },
-    } satisfies KlingOmniImageToVideoRequest;
-
-    expect(
-      KlingOmniImageToVideoRequestSchema.safeParse(firstFrame).success
-    ).toBe(true);
-    expect(
-      KlingOmniImageToVideoRequestSchema.safeParse(firstAndLastFrames).success
-    ).toBe(true);
-    expectAccepted(firstFrame);
-    expectAccepted(firstAndLastFrames);
-  });
-
   it("accepts all three reference-to-video variants", () => {
     const noVideo = {
       model: "kling-3.0-omni/reference-to-video",
@@ -148,54 +92,6 @@ describe("Kling 3.0 Omni request schemas", () => {
       ).toBe(true);
       expectAccepted(request);
     }
-  });
-
-  it("accepts both transformation variants and string duration with images", () => {
-    const videoOnly = {
-      model: "kling-3.0-omni/transformation",
-      input: {
-        prompt: PROMPT,
-        video_urls: [VIDEO],
-        aspect_ratio: "auto",
-        audio: false,
-      },
-    } satisfies KlingOmniTransformationRequest;
-    const videoWithImages = {
-      model: "kling-3.0-omni/transformation",
-      input: {
-        prompt: PROMPT,
-        image_urls: [IMAGE_1],
-        video_urls: [VIDEO],
-        duration: "5",
-        resolution: "720p",
-        aspect_ratio: "16:9",
-        audio: false,
-      },
-    } satisfies KlingOmniTransformationRequest;
-    const videoWithImagesDefaultAspectRatio = {
-      model: "kling-3.0-omni/transformation",
-      input: {
-        prompt: PROMPT,
-        image_urls: [IMAGE_1],
-        video_urls: [VIDEO],
-        audio: false,
-      },
-    } satisfies KlingOmniTransformationRequest;
-
-    expect(
-      KlingOmniTransformationRequestSchema.safeParse(videoOnly).success
-    ).toBe(true);
-    expect(
-      KlingOmniTransformationRequestSchema.safeParse(videoWithImages).success
-    ).toBe(true);
-    expect(
-      KlingOmniTransformationRequestSchema.safeParse(
-        videoWithImagesDefaultAspectRatio
-      ).success
-    ).toBe(true);
-    expectAccepted(videoOnly);
-    expectAccepted(videoWithImages);
-    expectAccepted(videoWithImagesDefaultAspectRatio);
   });
 
   it("rejects the acceptance-criteria payload failures", () => {

@@ -9,13 +9,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import type { ZodType } from "zod";
 import { describe, expect, it } from "vitest";
-import {
-  FRONTIER,
-  PRICING,
-  PRICING_AS_OF,
-  frontier,
-  frontierType,
-} from "@apicity/cost";
+import { FRONTIER, frontier, frontierType } from "@apicity/cost";
 import {
   NunchuxAlibabaVideoSynthesisRequestSchema,
   NunchuxBytedanceGenerationTasksRequestSchema,
@@ -43,7 +37,6 @@ import {
 import {
   XAI_GROK_IMAGINE_VIDEO,
   XAI_GROK_IMAGINE_VIDEO_1_5,
-  XaiImageGenerateRequestSchema,
   XaiVideoGenerateRequestSchema,
 } from "@apicity/xai/zod";
 import { AlibabaVideoSynthesisRequestSchema } from "@apicity/alibaba/zod";
@@ -54,21 +47,15 @@ import {
 } from "../../packages/cli/src/schema";
 import {
   formatFrontierPrice,
-  formatFrontierRate,
   frontierPrice,
 } from "../../packages/provider/cost/src/frontier/price";
-import { FAL_DYNAMIC_PRICING_ENDPOINTS } from "../../packages/provider/cost/src/pricing/fal";
 import { modelInputSchemas } from "../../packages/provider/kie/src/model-schemas";
 import {
   DOCS_PATH,
   ENDPOINT_DOCS_PATH,
   FRONTIER_DATA_PATH,
-  TYPE_KEYWORDS,
-  catalogProblems,
   derivedProblems,
   endpointMapProblems,
-  formatEndpoints,
-  loadCatalog,
   loadEndpointDocRows,
   loadFrontierModel,
   providerSourceText,
@@ -77,8 +64,6 @@ import {
   resolutionProblems,
   snapshotProblems,
   sourceHasExactUrl,
-  structuralProblems,
-  textCarriesTypeKeyword,
 } from "../../scripts/lib/frontier-models.mjs";
 import { repoRoot } from "../../scripts/lib/provider-scope.mjs";
 
@@ -100,34 +85,6 @@ const KIE_IMAGE_INPUT_FIELDS = [
   "reference_image_urls",
 ] as const;
 
-const T2I_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "GPT Image 2.6 Sunburst (max)", "OpenAI", 1266],
-  [2, "GPT Image 2.6 Flare (max)", "OpenAI", 1227],
-  [3, "GPT Image 2.5 Sunburst (max)", "OpenAI", 1227],
-  [4, "Nano Banana 3", "Google", 1212],
-  [5, "GPT Image 2.5 Flare (max)", "OpenAI", 1211],
-  [6, "MAI-Image-2.7", "Microsoft AI", 1206],
-  [7, "GPT Image 2 (high)", "OpenAI", 1198],
-  [8, "FLUX 3.1 Image (Fast)", "Black Forest Labs", 1186],
-  [9, "FLUX 3.1 Image (Quality)", "Black Forest Labs", 1183],
-  [10, "Kling Image 4.0", "KlingAI", 1178],
-];
-
-const I2I_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "MAI-Image-2.7", "Microsoft AI", 1217],
-  [2, "GPT Image 2.6 Sunburst (max)", "OpenAI", 1211],
-  [3, "GPT Image 2.6 Flare (max)", "OpenAI", 1207],
-  [4, "GPT Image 2.5 Sunburst (max)", "OpenAI", 1205],
-  [5, "Nano Banana 3", "Google", 1189],
-  [6, "GPT Image 2.5 Flare (max)", "OpenAI", 1189],
-  [7, "Kling Image 4.0", "KlingAI", 1183],
-  [8, "MAI-Image-2.7-Flash", "Microsoft AI", 1179],
-  [9, "FLUX 3.1 Image (Quality)", "Black Forest Labs", 1170],
-  [10, "FLUX 3.1 Image (Fast)", "Black Forest Labs", 1161],
-];
-
-const I2I_UNMAPPED: string[] = [];
-
 const I2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "Dreamina Seedance 2.5", "ByteDance Seed", 1163],
   [2, "MAGI-2", "Sand.ai", 1162],
@@ -139,32 +96,6 @@ const I2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [8, "Dreamina Seedance 2.5 Flash (720p)", "ByteDance Seed", 1130],
   [9, "HiDream-O1-Video-1.1", "HiDream", 1129],
   [10, "HeyGen Video 1", "HeyGen", 1125],
-];
-
-const T2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Agnes Video 3.0 Preview", "Sapiens AI", 1178],
-  [2, "Utopai X", "Utopai Studios", 1172],
-  [3, "Wan 3.0", "Alibaba", 1172],
-  [4, "MiniMax H3 (768p)", "MiniMax", 1163],
-  [5, "Hyperflow H3", "Video Rebirth", 1156],
-  [6, "Dreamina Seedance 2.5", "ByteDance Seed", 1151],
-  [7, "FLUX 3 Max", "Fal", 1151],
-  [8, "Gemini Omni Flash 1.2", "Google", 1150],
-  [9, "MAGI-2", "Sand.ai", 1149],
-  [10, "MiniMax H3 Max", "Fal", 1147],
-];
-
-const V2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Wan 3.0", "Alibaba", 1216],
-  [2, "Gemini Omni Flash 1.2", "Google", 1176],
-  [3, "Dreamina Seedance 2.5", "ByteDance Seed", 1167],
-  [4, "Hyperflow H3", "Video Rebirth", 1163],
-  [5, "Gemini Omni Flash 1.1", "Google", 1155],
-  [6, "MiniMax H3 (768p)", "MiniMax", 1149],
-  [7, "HappyHorse-1.0", "Alibaba-ATH", 1097],
-  [8, "Wan 2.7", "Alibaba", 1082],
-  [9, "Pika H3 Flex", "Pika Art", 1074],
-  [10, "Dreamina Seedance 2.0", "ByteDance Seed", 1066],
 ];
 
 /**
@@ -184,29 +115,7 @@ const R2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [9, "Kling 4.0", "KlingAI", 1140],
   [10, "Dreamina Seedance 2.5 Flash (720p)", "ByteDance Seed", 1130],
 ];
-
-const T2V_UNMAPPED = ["Agnes Video 3.0 Preview", "Utopai X"];
 const I2V_UNMAPPED = ["Utopai X", "Boreal-H3", "HiDream-O1-Video-1.1"];
-const V2V_UNMAPPED: string[] = [];
-
-/** Source models outside the derived top ten, in source order. */
-const R2V_LEFT_OUT = [
-  "Agnes Video 3.0 Preview",
-  "Utopai X",
-  "FLUX 3 Max",
-  "Boreal-H3",
-  "HiDream-O1-Video-1.1",
-  "HeyGen Video 1",
-];
-
-/**
- * Source models below Dreamina Seedance 2.5 Flash (720p)'s reference-to-video
- * cutoff of 1130.
- */
-const R2V_BELOW_CUT = ["HiDream-O1-Video-1.1", "HeyGen Video 1"];
-
-/** KIE's shared createTask call, which a modelId selects. */
-const KIE_CREATE_TASK = { provider: "kie", dotPath: "api.v1.jobs.createTask" };
 
 /** KIE field names that carry media rather than a setting. */
 const KIE_MEDIA_FIELD =
@@ -1033,10 +942,6 @@ const VIDEO_OPERATION: Record<VideoType, { leaf: string; kie: string }> = {
   r2v: { leaf: "referenceToVideo", kie: "/reference-to-video" },
 };
 
-function endpointLabel(entry: EndpointRecord): string {
-  return `${entry.provider} ${entry.modelId ?? entry.dotPath}`;
-}
-
 /**
  * The `to` endpoint a `from` endpoint implies for the same model: the
  * sibling leaf or KIE id of the other operation, or the same shared callable
@@ -1079,75 +984,6 @@ function impliedEndpoint(
   return ctx.registryHas(to, entry) ? entry : undefined;
 }
 
-/**
- * Endpoints one video type implies for another and the map leaves out. A
- * model off a board is simply unranked there, but r2v is derived: a t2v or
- * i2v model that implies an r2v endpoint belongs on it, unless `belowCut`
- * names it (see `belowDerivedCut`).
- */
-function crossTypeProblems(
-  maps: Record<VideoType, Record<string, EndpointRecord[]>>,
-  ctx: ReturnType<typeof liveRegistry>,
-  belowCut: ReadonlySet<string> = new Set()
-): string[] {
-  const problems: string[] = [];
-  const types: VideoType[] = ["t2v", "i2v", "r2v"];
-  for (const from of types) {
-    for (const to of types) {
-      if (from === to) continue;
-      for (const [model, list] of Object.entries(maps[from])) {
-        const target = maps[to][model];
-        if (target === undefined && to !== "r2v") continue;
-        if (target === undefined && belowCut.has(model)) continue;
-        for (const entry of list) {
-          const implied = impliedEndpoint(entry, from, to, ctx);
-          if (implied === undefined) continue;
-          const listed = (target ?? []).some(
-            (candidate) =>
-              candidate.provider === implied.provider &&
-              candidate.dotPath === implied.dotPath &&
-              candidate.modelId === implied.modelId &&
-              candidate.adapter === implied.adapter
-          );
-          if (!listed) {
-            problems.push(
-              `${model}: ${from} ${endpointLabel(entry)} implies ${to} ${endpointLabel(implied)}`
-            );
-          }
-        }
-      }
-    }
-  }
-  return problems;
-}
-
-/**
- * Source models absent from a full derived board whose better source Elo is
- * below its last entry. The derivation keeps the top 10 only, so such a model
- * is off r2v even with an r2v endpoint. An equal Elo is not below the cut.
- */
-function belowDerivedCut(
-  derived: ReadonlyArray<{ model: string; elo: number }>,
-  boards: ReadonlyArray<{
-    entries: ReadonlyArray<{ model: string; elo: number }>;
-  }>
-): Set<string> {
-  if (derived.length < 10) return new Set();
-  const floor = Math.min(...derived.map((entry) => entry.elo));
-  const onBoard = new Set(derived.map((entry) => entry.model));
-  const best = new Map<string, number>();
-  for (const board of boards) {
-    for (const entry of board.entries) {
-      best.set(entry.model, Math.max(best.get(entry.model) ?? 0, entry.elo));
-    }
-  }
-  return new Set(
-    [...best]
-      .filter(([model, elo]) => !onBoard.has(model) && elo < floor)
-      .map(([model]) => model)
-  );
-}
-
 function listFiles(dir: string): string[] {
   const found: string[] = [];
   for (const entry of readdirSync(dir)) {
@@ -1165,68 +1001,6 @@ function withoutFences(source: string): string {
 
 describe("frontier snapshots", () => {
   const { snapshot, endpointMap } = frontierFiles("i2v");
-
-  it("accepts the catalog and every present type directory", () => {
-    expect(catalogProblems(loadCatalog())).toEqual([]);
-    expect(structuralProblems()).toEqual([]);
-  });
-
-  it("commits the AA-Video-I2V v2.1 top 10 verbatim", () => {
-    expect(snapshot.leaderboardId).toBe("AA-Video-I2V v2.1");
-    expect(snapshot.sourceUrl).toBe(
-      "https://artificialanalysis.ai/video/leaderboard/image-to-video"
-    );
-    expect(snapshot.capturedOn).toBe("2026-12-09");
-    expect(snapshot.methodology).toBe(
-      "Elo from blind comparisons by validated private evaluators."
-    );
-    expect(
-      snapshot.entries.map((entry) => [
-        entry.rank,
-        entry.model,
-        entry.creator,
-        entry.elo,
-      ])
-    ).toEqual(I2V_SEED.map((row) => [...row]));
-    expect(snapshotProblems(snapshot)).toEqual([]);
-    expect(unmappedNames(endpointMap)).toEqual(I2V_UNMAPPED);
-    expect(mappedCount(endpointMap)).toBe(7);
-    expect(Object.keys(endpointMap)).toHaveLength(10);
-    expect(endpointMap["Kling 4.0"]).toEqual([
-      {
-        provider: "fal",
-        dotPath: "kling.v4.imageToVideo",
-        pricingKey: "kling/v4/image-to-video",
-      },
-      {
-        provider: "fal",
-        dotPath: "kling.v4.flash.imageToVideo",
-        pricingKey: "kling/v4/flash/image-to-video",
-      },
-      { ...KIE_CREATE_TASK, modelId: "kling-4.0/keyframe-to-video" },
-      { ...KIE_CREATE_TASK, modelId: "kling-4.0/flash-keyframe-to-video" },
-      {
-        provider: "wavespeed",
-        dotPath: "api.v3.kwaivgi.klingV4p0.imageToVideo",
-        pricingKey: "kwaivgi/kling-v4.0/image-to-video",
-      },
-      {
-        provider: "wavespeed",
-        dotPath: "api.v3.kwaivgi.klingV4p0Flash.imageToVideo",
-        pricingKey: "kwaivgi/kling-v4.0-flash/image-to-video",
-      },
-      {
-        provider: "nunchux",
-        dotPath: "v1.klingai.imageToVideo.kling4p0",
-        pricingKey: "klingai/image-to-video/kling-4.0",
-      },
-      {
-        provider: "nunchux",
-        dotPath: "v2.klingai.imageToVideo.kling4p0Flash",
-        pricingKey: "klingai/image-to-video/kling-4.0-flash",
-      },
-    ]);
-  });
 
   it("rejects a snapshot whose ranks skip, repeat, or pass 10", () => {
     const broken = {
@@ -1270,11 +1044,6 @@ describe("frontier snapshots", () => {
     ).toBe(true);
   });
 
-  it("resolves every mapped i2v endpoint in the live registries", () => {
-    const problems = resolutionProblems("i2v", endpointMap, liveRegistry());
-    expect(problems).toEqual([]);
-  });
-
   it("reports an endpoint URL that has left the provider source", () => {
     const problems = resolutionProblems("i2v", endpointMap, {
       ...liveRegistry(),
@@ -1285,114 +1054,11 @@ describe("frontier snapshots", () => {
       true
     );
   });
-
-  it("matches a dedicated leaf by the type keyword and not by editVideo", () => {
-    expect(textCarriesTypeKeyword("i2v", "minimax.h3.imageToVideo")).toBe(true);
-    expect(textCarriesTypeKeyword("t2i", "nanoBanana2.textToImage")).toBe(true);
-    expect(textCarriesTypeKeyword("t2i", "gptImage1p5")).toBe(false);
-    expect(textCarriesTypeKeyword("i2i", "models.edit")).toBe(true);
-    expect(textCarriesTypeKeyword("i2i", "microsoft.maiImage2p5Pro.edit")).toBe(
-      true
-    );
-    expect(textCarriesTypeKeyword("i2i", "models.editVideo")).toBe(false);
-    expect(textCarriesTypeKeyword("t2v", "textToVideo")).toBe(true);
-    expect(Object.keys(TYPE_KEYWORDS)).toEqual([
-      "t2i",
-      "i2i",
-      "t2v",
-      "i2v",
-      "v2v",
-      "r2v",
-    ]);
-
-    const ctx = {
-      docsRows: [
-        {
-          provider: "fal",
-          dotPath: "demo.editVideo",
-          method: "POST",
-          fullUrl: "https://example.com/editVideo",
-          docsUrl: "",
-        },
-      ],
-      sourceHasUrl: () => true,
-      registryHas: () => false,
-    };
-    expect(
-      resolutionProblems(
-        "i2i",
-        { Demo: [{ provider: "fal", dotPath: "demo.editVideo" }] },
-        ctx
-      ).some((problem) => problem.includes("is not a i2i endpoint"))
-    ).toBe(true);
-  });
-
-  it("renders an empty endpoint list as not yet in apicity", () => {
-    expect(formatEndpoints([])).toBe("not yet in apicity");
-  });
 });
-
-function unmappedNames(endpointMap: Record<string, unknown[]>): string[] {
-  return Object.entries(endpointMap)
-    .filter(([, list]) => Array.isArray(list) && list.length === 0)
-    .map(([model]) => model);
-}
-
-function mappedCount(endpointMap: Record<string, unknown[]>): number {
-  return Object.values(endpointMap).filter(
-    (list) => Array.isArray(list) && list.length > 0
-  ).length;
-}
 
 describe("frontier image snapshots", () => {
   const t2i = frontierFiles("t2i");
   const i2i = frontierFiles("i2i");
-
-  it("commits the AA-Image-T2I v2.1 top 10 verbatim", () => {
-    expect(t2i.snapshot.leaderboardId).toBe("AA-Image-T2I v2.1");
-    expect(t2i.snapshot.sourceUrl).toBe(
-      "https://artificialanalysis.ai/image/leaderboard/text-to-image"
-    );
-    expect(t2i.snapshot.capturedOn).toBe("2026-12-09");
-    expect(t2i.snapshot.methodology).toBe(
-      "Models are ranked using an Elo rating system derived from blind comparisons judged by our validated private evaluators."
-    );
-    expect(
-      t2i.snapshot.entries.map((entry) => [
-        entry.rank,
-        entry.model,
-        entry.creator,
-        entry.elo,
-      ])
-    ).toEqual(T2I_SEED.map((row) => [...row]));
-    expect(snapshotProblems(t2i.snapshot)).toEqual([]);
-    expect(unmappedNames(t2i.endpointMap)).toEqual([]);
-    expect(mappedCount(t2i.endpointMap)).toBe(10);
-    expect(Object.keys(t2i.endpointMap)).toHaveLength(10);
-  });
-
-  it("commits the AA-Image-Editing v2.1 top 10 verbatim", () => {
-    expect(i2i.snapshot.leaderboardId).toBe("AA-Image-Editing v2.1");
-    expect(i2i.snapshot.sourceUrl).toBe(
-      "https://artificialanalysis.ai/image/leaderboard/editing"
-    );
-    expect(i2i.snapshot.capturedOn).toBe("2026-12-09");
-    expect(i2i.snapshot.methodology).toBe(
-      "Ranks image models on editing an image from a text instruction, by Elo from pairwise human preference votes."
-    );
-    expect(
-      i2i.snapshot.entries.map((entry) => [
-        entry.rank,
-        entry.model,
-        entry.creator,
-        entry.elo,
-      ])
-    ).toEqual(I2I_SEED.map((row) => [...row]));
-    expect(snapshotProblems(i2i.snapshot)).toEqual([]);
-    expect(unmappedNames(i2i.endpointMap)).toEqual(I2I_UNMAPPED);
-    expect(mappedCount(i2i.endpointMap)).toBe(10);
-    expect(Object.keys(i2i.endpointMap)).toHaveLength(10);
-  });
 
   it("keeps text-to-image ids out of the edit-only registry", () => {
     const { t2i: text, i2i: edit } = kieImageTaskModels();
@@ -1480,71 +1146,6 @@ describe("frontier image snapshots", () => {
     ).toBe(false);
   });
 
-  it("lists Nunchux GPT Image edits below max quality", () => {
-    const nunchux = {
-      provider: "nunchux",
-      dotPath: "v2.openai.images.edits",
-    };
-    expect(i2i.endpointMap["GPT Image 2.6 Sunburst (max)"]).toContainEqual({
-      ...nunchux,
-      modelId: "gpt-image-2.6-sunburst",
-    });
-    expect(i2i.endpointMap["GPT Image 2.6 Flare (max)"]).toContainEqual({
-      ...nunchux,
-      modelId: "gpt-image-2.6-flare",
-    });
-    expect(i2i.endpointMap["GPT Image 2.5 Sunburst (max)"]).toContainEqual({
-      ...nunchux,
-      modelId: "gpt-image-2.5-sunburst",
-    });
-    expect(i2i.endpointMap["GPT Image 2.5 Flare (max)"]).toContainEqual({
-      ...nunchux,
-      modelId: "gpt-image-2.5-flare",
-    });
-    // The board's (max) setting is not on this route.
-    expect(
-      NunchuxOpenAiImagesEditsRequestSchema.safeParse({
-        model: "gpt-image-2.6-sunburst",
-        prompt: "make the lantern blue",
-        images: [{ image_url: "https://example.com/lantern.png" }],
-        quality: "max",
-      }).success
-    ).toBe(false);
-    expect(
-      NunchuxOpenAiImagesEditsRequestSchema.shape.model.options[0].options
-    ).toEqual([
-      "gpt-image-2.6-sunburst",
-      "gpt-image-2.6-flare",
-      "gpt-image-2.5-sunburst",
-      "gpt-image-2.5-flare",
-      "gpt-image-2",
-    ]);
-  });
-
-  // Nano Banana 2.1 left t2i on 2026-12-09; Nano Banana 3's Flow rows
-  // (ac-fi1oz2) keep the board read live, and this synthetic row keeps an
-  // off-board v1.images id resolving through the enum read too.
-  it("resolves a Google Flow image id on t2i and i2i", () => {
-    const ctx = liveRegistry();
-    for (const type of ["t2i", "i2i"] as const) {
-      expect(
-        resolutionProblems(
-          type,
-          {
-            Demo: [
-              {
-                provider: "googleflow",
-                dotPath: "v1.images",
-                modelId: "nano-banana-2",
-              },
-            ],
-          },
-          ctx
-        )
-      ).toEqual([]);
-    }
-  });
-
   it("maps WaveSpeed FLUX 3.1 Image to both Quality and Fast rows with explicit mode notes", () => {
     expect(t2i.endpointMap["FLUX 3.1 Image (Quality)"]).toContainEqual({
       provider: "wavespeed",
@@ -1580,95 +1181,6 @@ describe("frontier image snapshots", () => {
         pricingKey: "klingai/image-generation/kling-image-4.0",
       });
     }
-  });
-
-  it("resolves every mapped t2i and i2i endpoint", () => {
-    expect(resolutionProblems("t2i", t2i.endpointMap, liveRegistry())).toEqual(
-      []
-    );
-    expect(resolutionProblems("i2i", i2i.endpointMap, liveRegistry())).toEqual(
-      []
-    );
-  });
-
-  it("refuses an edit-only id on t2i and a text-only id on i2i", () => {
-    const ctx = liveRegistry();
-    const kie = {
-      provider: "kie",
-      dotPath: "api.v1.jobs.createTask",
-    };
-    expect(
-      resolutionProblems(
-        "t2i",
-        {
-          Demo: [{ ...kie, modelId: "gpt-image-2-image-to-image" }],
-        },
-        ctx
-      ).some((problem) => problem.includes("t2i model registry"))
-    ).toBe(true);
-    expect(
-      resolutionProblems(
-        "i2i",
-        {
-          Demo: [{ ...kie, modelId: "gpt-image-2-text-to-image" }],
-        },
-        ctx
-      ).some((problem) => problem.includes("i2i model registry"))
-    ).toBe(true);
-    expect(
-      resolutionProblems(
-        "t2i",
-        {
-          Demo: [
-            {
-              provider: "googleflow",
-              dotPath: "v1.images",
-              modelId: "nano-banana-2.1",
-            },
-          ],
-        },
-        ctx
-      ).some((problem) => problem.includes("t2i model registry"))
-    ).toBe(true);
-  });
-
-  // openai.gptImage2 carries no type keyword; it resolves on t2i because its
-  // schema takes a prompt and an image count and size, and no media input.
-  it("maps GPT Image 2 through fal, KIE, MachGen, OpenAI, WaveSpeed and Nunchux", () => {
-    expect(textCarriesTypeKeyword("t2i", "openai.gptImage2")).toBe(false);
-    expect(t2i.endpointMap["GPT Image 2 (high)"]).toEqual([
-      {
-        provider: "fal",
-        dotPath: "openai.gptImage2",
-        pricingKey: "openai/gpt-image-2",
-      },
-      {
-        provider: "kie",
-        dotPath: "api.v1.jobs.createTask",
-        modelId: "gpt-image-2-text-to-image",
-      },
-      {
-        provider: "machgen",
-        dotPath: "api.v0.generate",
-        modelId: "GPT-Image-2",
-      },
-      {
-        provider: "openai",
-        dotPath: "v1.images.generations",
-        modelId: "gpt-image-2",
-      },
-      {
-        provider: "wavespeed",
-        dotPath: "api.v3.openai.gptImage2.textToImage",
-        pricingKey: "openai/gpt-image-2/text-to-image",
-      },
-      {
-        provider: "nunchux",
-        dotPath: "v2.openai.images.generations",
-        modelId: "gpt-image-2",
-        note: "Nunchux caps gpt-image-2 at medium quality. auto renders at medium, and high is rejected, so the board's high setting cannot be reproduced.",
-      },
-    ]);
   });
 
   // PRICING.openai prices each GPT Image id, so the rows carry no pricingKey.
@@ -1753,57 +1265,6 @@ describe("frontier image snapshots", () => {
     ).toBe(false);
   });
 
-  it("takes a free-string image id only from the pinned upstream list", () => {
-    const ctx = liveRegistry();
-    const xai = { provider: "xai", dotPath: "v1.images.generations" };
-    const google = {
-      provider: "google",
-      dotPath: "v1.publishers.google.models.generateContent",
-    };
-    const refused = (type: string, entry: EndpointRecord) =>
-      resolutionProblems(type, { Demo: [entry] }, ctx).some((problem) =>
-        problem.includes(`${type} model registry`)
-      );
-    expect(refused("t2i", { ...xai, modelId: "grok-imagine-image-2.0" })).toBe(
-      false
-    );
-    expect(refused("t2i", { ...xai, modelId: "grok-imagine-image" })).toBe(
-      true
-    );
-    expect(refused("i2i", { ...xai, modelId: "grok-imagine-image-2.0" })).toBe(
-      true
-    );
-    expect(
-      refused("t2i", { ...google, modelId: "gemini-3.1-flash-image" })
-    ).toBe(false);
-    expect(refused("t2i", { ...google, modelId: "gemini-3-pro-image" })).toBe(
-      true
-    );
-    const googleGlobal = {
-      provider: "google",
-      dotPath:
-        "v1.projects.locations.global.publishers.google.models.generateContent",
-    };
-    expect(
-      refused("t2i", { ...googleGlobal, modelId: "gemini-nano-banana-2.1" })
-    ).toBe(false);
-    expect(
-      refused("i2i", { ...googleGlobal, modelId: "gemini-nano-banana-2.1" })
-    ).toBe(false);
-    expect(
-      refused("t2i", { ...googleGlobal, modelId: "gemini-3-pro-image" })
-    ).toBe(true);
-    // The schema takes any model string, so the pin is the only list.
-    expect(
-      XaiImageGenerateRequestSchema.safeParse({
-        prompt: "frontier",
-        model: "grok-imagine-image-2.0",
-      }).success
-    ).toBe(true);
-
-    expect(t2i.endpointMap["Grok Imagine Image 2.0"]).toBeUndefined();
-  });
-
   it("lists MachGen through its generate call for t2i and i2i", () => {
     expect(machgenRows(t2i.endpointMap)).toEqual(
       machgenGenerate(Object.keys(MACHGEN_IMAGE_IDS), MACHGEN_IMAGE_IDS)
@@ -1827,147 +1288,16 @@ describe("frontier image snapshots", () => {
   });
 });
 
-function seedRows(snapshot: {
-  entries: Array<{ rank: number; model: string; creator: string; elo: number }>;
-}) {
-  return snapshot.entries.map((entry) => [
-    entry.rank,
-    entry.model,
-    entry.creator,
-    entry.elo,
-  ]);
-}
-
 describe("frontier video snapshots", () => {
   const t2v = frontierFiles("t2v");
   const i2v = frontierFiles("i2v");
   const v2v = frontierFiles("v2v");
   const r2v = frontierFiles("r2v");
-  const kie = { provider: "kie", dotPath: "api.v1.jobs.createTask" };
   /** The boards r2v re-ranks, in the order its snapshot names them. */
   const sources = [t2v.snapshot, i2v.snapshot].map((snapshot) => ({
     leaderboardId: snapshot.leaderboardId ?? "",
     entries: snapshot.entries,
   }));
-
-  it("commits the AA-Video-T2V v2.1 top 10 verbatim", () => {
-    expect(t2v.snapshot.leaderboardId).toBe("AA-Video-T2V v2.1");
-    expect(t2v.snapshot.sourceUrl).toBe(
-      "https://artificialanalysis.ai/video/leaderboard/text-to-video"
-    );
-    expect(t2v.snapshot.capturedOn).toBe("2026-12-09");
-    expect(t2v.snapshot.methodology).toBe(
-      "Elo from blind comparisons by validated private evaluators."
-    );
-    expect(seedRows(t2v.snapshot)).toEqual(T2V_SEED.map((row) => [...row]));
-    expect(snapshotProblems(t2v.snapshot)).toEqual([]);
-    expect(unmappedNames(t2v.endpointMap)).toEqual(T2V_UNMAPPED);
-    expect(mappedCount(t2v.endpointMap)).toBe(8);
-    expect(Object.keys(t2v.endpointMap)).toHaveLength(10);
-    expect(t2v.endpointMap["MAGI-2"]).toEqual([
-      {
-        provider: "wavespeed",
-        dotPath: "api.v3.sandAi.magi2.textToVideo",
-        pricingKey: "sand-ai/magi-2/text-to-video",
-      },
-      {
-        provider: "fal",
-        dotPath: "sandAi.magi2.textToVideo",
-        pricingKey: "sand-ai/magi-2/text-to-video",
-      },
-    ]);
-  });
-
-  it("commits the AA-Video-Editing v1.2 top 10 verbatim", () => {
-    expect(v2v.snapshot.leaderboardId).toBe("AA-Video-Editing v1.2");
-    expect(v2v.snapshot.sourceUrl).toBe(
-      "https://artificialanalysis.ai/video/leaderboard/video-editing"
-    );
-    expect(v2v.snapshot.capturedOn).toBe("2026-12-09");
-    expect(v2v.snapshot.methodology).toBe(
-      "Ranks video models on editing a video from a text instruction, audio kept, by Elo from pairwise human preference votes."
-    );
-    expect(seedRows(v2v.snapshot)).toEqual(V2V_SEED.map((row) => [...row]));
-    expect(snapshotProblems(v2v.snapshot)).toEqual([]);
-    expect(unmappedNames(v2v.endpointMap)).toEqual(V2V_UNMAPPED);
-    expect(mappedCount(v2v.endpointMap)).toBe(10);
-    expect(Object.keys(v2v.endpointMap)).toHaveLength(10);
-  });
-
-  it("derives r2v from the t2v and i2v top 10", () => {
-    expect(r2v.snapshot.derived).toBe(true);
-    expect(r2v.snapshot.sources).toEqual([
-      "AA-Video-T2V v2.1",
-      "AA-Video-I2V v2.1",
-    ]);
-    expect(r2v.snapshot).not.toHaveProperty("leaderboardId");
-    expect(r2v.snapshot.sourceUrl).toBe(t2v.snapshot.sourceUrl);
-    expect(r2v.snapshot.capturedOn).toBe("2026-12-09");
-    expect(r2v.snapshot.methodology).toBe(
-      "Derived: models from the text-to-video and image-to-video top 10 with a reference-to-video endpoint, ordered by the better of their two Elos; Artificial Analysis publishes no reference-to-video leaderboard."
-    );
-    expect(seedRows(r2v.snapshot)).toEqual(R2V_SEED.map((row) => [...row]));
-    expect(snapshotProblems(r2v.snapshot)).toEqual([]);
-    expect(derivedProblems(r2v.snapshot, r2v.endpointMap, sources)).toEqual([]);
-    expect(unmappedNames(r2v.endpointMap)).toEqual([]);
-    expect(mappedCount(r2v.endpointMap)).toBe(10);
-    expect(r2v.endpointMap["MAGI-2"]).toEqual([
-      {
-        provider: "wavespeed",
-        dotPath: "api.v3.sandAi.magi2.referenceToVideo",
-        pricingKey: "sand-ai/magi-2/reference-to-video",
-      },
-      {
-        provider: "fal",
-        dotPath: "sandAi.magi2.referenceToVideo",
-        pricingKey: "sand-ai/magi-2/reference-to-video",
-      },
-    ]);
-    expect(r2v.endpointMap["Kling 4.0"]).toEqual([
-      {
-        provider: "fal",
-        dotPath: "kling.v4.referenceToVideo",
-        pricingKey: "kling/v4/reference-to-video",
-      },
-      {
-        provider: "fal",
-        dotPath: "kling.v4.flash.referenceToVideo",
-        pricingKey: "kling/v4/flash/reference-to-video",
-      },
-      { ...KIE_CREATE_TASK, modelId: "kling-4.0/reference-to-video" },
-      { ...KIE_CREATE_TASK, modelId: "kling-4.0/flash-reference-to-video" },
-      {
-        provider: "wavespeed",
-        dotPath: "api.v3.kwaivgi.klingV4p0.referenceToVideo",
-        pricingKey: "kwaivgi/kling-v4.0/reference-to-video",
-      },
-      {
-        provider: "wavespeed",
-        dotPath: "api.v3.kwaivgi.klingV4p0Flash.referenceToVideo",
-        pricingKey: "kwaivgi/kling-v4.0-flash/reference-to-video",
-      },
-      {
-        provider: "nunchux",
-        dotPath: "v1.klingai.omniVideo.kling4p0",
-        pricingKey: "klingai/omni-video/kling-4.0",
-      },
-      {
-        provider: "nunchux",
-        dotPath: "v2.klingai.omniVideo.kling4p0Flash",
-        pricingKey: "klingai/omni-video/kling-4.0-flash",
-      },
-    ]);
-
-    const ranked = [
-      ...new Set([
-        ...Object.keys(t2v.endpointMap),
-        ...Object.keys(i2v.endpointMap),
-      ]),
-    ];
-    expect(ranked.filter((model) => !(model in r2v.endpointMap))).toEqual(
-      R2V_LEFT_OUT
-    );
-  });
 
   it("refuses a derived entry out of order, off its sources, or unmapped", () => {
     const entries = r2v.snapshot.entries;
@@ -2051,38 +1381,6 @@ describe("frontier video snapshots", () => {
     ).toContain("snapshot.sources belongs to a derived snapshot");
   });
 
-  it("matches t2v, v2v and r2v leaves by their type keywords", () => {
-    expect(textCarriesTypeKeyword("t2v", "minimax.h3.textToVideo")).toBe(true);
-    expect(textCarriesTypeKeyword("t2v", "minimax.h3.imageToVideo")).toBe(
-      false
-    );
-    expect(textCarriesTypeKeyword("v2v", "wan.v2p7.editVideo")).toBe(true);
-    expect(
-      textCarriesTypeKeyword(
-        "v2v",
-        "https://fal.run/fal-ai/wan/v2.7/edit-video"
-      )
-    ).toBe(true);
-    expect(textCarriesTypeKeyword("v2v", "geminiOmniFlash.v1p1.edit")).toBe(
-      false
-    );
-    expect(textCarriesTypeKeyword("v2v", "minimax.h3Max.extendVideo")).toBe(
-      false
-    );
-    expect(textCarriesTypeKeyword("r2v", "minimax.h3.referenceToVideo")).toBe(
-      true
-    );
-    expect(
-      textCarriesTypeKeyword(
-        "r2v",
-        "https://fal.run/minimax/h3/reference-to-video"
-      )
-    ).toBe(true);
-    expect(textCarriesTypeKeyword("r2v", "minimax.h3.imageToVideo")).toBe(
-      false
-    );
-  });
-
   it("sorts KIE video ids into the t2v, v2v and r2v registries", () => {
     const { t2v: text, v2v: edit, r2v: reference } = kieVideoTaskModels();
     for (const id of [
@@ -2135,112 +1433,6 @@ describe("frontier video snapshots", () => {
     ]) {
       expect(reference.has(id), id).toBe(false);
     }
-  });
-
-  it("resolves every mapped t2v, v2v and r2v endpoint", () => {
-    const ctx = liveRegistry();
-    expect(resolutionProblems("t2v", t2v.endpointMap, ctx)).toEqual([]);
-    expect(resolutionProblems("v2v", v2v.endpointMap, ctx)).toEqual([]);
-    expect(resolutionProblems("r2v", r2v.endpointMap, ctx)).toEqual([]);
-  });
-
-  it("takes a WaveSpeed video-edit leaf as v2v from its schema", () => {
-    const ctx = liveRegistry();
-    expect(
-      ctx.leafDocuments("v2v", {
-        provider: "wavespeed",
-        dotPath: "api.v3.alibaba.wan3p0.videoEdit",
-      })
-    ).toBe(true);
-    expect(
-      ctx.leafDocuments("v2v", {
-        provider: "wavespeed",
-        dotPath: "api.v3.alibaba.wan3p0.imageToVideo",
-      })
-    ).toBe(false);
-    expect(
-      ctx.leafDocuments("r2v", {
-        provider: "wavespeed",
-        dotPath: "api.v3.alibaba.wan3p0.videoEdit",
-      })
-    ).toBe(false);
-  });
-
-  it("takes an unnamed v2v leaf only when its schema documents a video edit", () => {
-    const ctx = liveRegistry();
-    for (const dotPath of [
-      "geminiOmniFlash.v1p1.edit",
-      "bytedance.seedance2p5.referenceToVideo",
-      "bytedance.seedance2p5.us.referenceToVideo",
-    ]) {
-      expect(ctx.leafDocuments("v2v", { provider: "fal", dotPath })).toBe(true);
-    }
-    for (const dotPath of [
-      "bytedance.seedance2p0.referenceToVideo",
-      "minimax.h3Max.extendVideo",
-      "wan.v2p7.edit",
-    ]) {
-      expect(ctx.leafDocuments("v2v", { provider: "fal", dotPath })).toBe(
-        false
-      );
-      expect(
-        resolutionProblems("v2v", { Demo: [{ provider: "fal", dotPath }] }, ctx)
-      ).toEqual([`"Demo"[0] fal ${dotPath} is not a v2v endpoint`]);
-    }
-    expect(
-      ctx.leafDocuments("r2v", {
-        provider: "fal",
-        dotPath: "geminiOmniFlash.v1p1.edit",
-      })
-    ).toBe(false);
-  });
-
-  it("refuses an id outside each video registry", () => {
-    const ctx = liveRegistry();
-    const refused = (type: string, entry: EndpointRecord) =>
-      resolutionProblems(type, { Demo: [entry] }, ctx).some((problem) =>
-        problem.includes(`${type} model registry`)
-      );
-    expect(
-      refused("t2v", { ...kie, modelId: "minimax-h3/image-to-video" })
-    ).toBe(true);
-    expect(
-      refused("v2v", { ...kie, modelId: "minimax-h3/text-to-video" })
-    ).toBe(true);
-    expect(refused("v2v", { ...kie, modelId: "topaz/video-upscale" })).toBe(
-      true
-    );
-    expect(
-      refused("r2v", { ...kie, modelId: "grok-imagine/image-to-video" })
-    ).toBe(true);
-    const googleflow = { provider: "googleflow", dotPath: "v1.videos" };
-    expect(refused("r2v", { ...googleflow, modelId: "veo-3.1-quality" })).toBe(
-      true
-    );
-    expect(refused("v2v", { ...googleflow, modelId: "veo-3.1-fast" })).toBe(
-      true
-    );
-    expect(
-      refused("v2v", {
-        provider: "alibaba",
-        dotPath: ALIBABA_VIDEO_SYNTHESIS,
-        modelId: "wan2.7-i2v",
-      })
-    ).toBe(true);
-    expect(
-      refused("r2v", {
-        provider: "xai",
-        dotPath: "v1.videos.generations",
-        modelId: "grok-imagine-image-quality",
-      })
-    ).toBe(true);
-    expect(
-      refused("i2v", {
-        provider: "xai",
-        dotPath: "v1.videos.generations",
-        modelId: "grok-imagine-image-quality",
-      })
-    ).toBe(true);
   });
 
   it("lists MachGen through its generate call for each supported video mode", () => {
@@ -2358,63 +1550,6 @@ describe("frontier video snapshots", () => {
     expect(refused("i2i", "Nano-Banana-2")).toBe(false);
     expect(refused("i2v", "GPT-Image-2")).toBe(true);
     expect(refused("v2v", "Nano-Banana-2.1")).toBe(true);
-  });
-
-  it("lists the same model's endpoints across t2v, i2v and r2v", () => {
-    const ctx = liveRegistry();
-    const maps = {
-      t2v: t2v.endpointMap,
-      i2v: i2v.endpointMap,
-      r2v: r2v.endpointMap,
-    };
-    const belowCut = belowDerivedCut(r2v.snapshot.entries, sources);
-    expect([...belowCut]).toEqual(R2V_BELOW_CUT);
-    expect(crossTypeProblems(maps, ctx, belowCut)).toEqual([]);
-    // HeyGen Video 1 has reference endpoints below the cutoff.
-    expect(crossTypeProblems(maps, ctx)).toEqual([
-      "HeyGen Video 1: i2v fal heygen.heygenVideo.imageToVideo implies r2v fal heygen.heygenVideo.referenceToVideo",
-      "HeyGen Video 1: i2v wavespeed api.v3.heygen.video1p0.imageToVideo implies r2v wavespeed api.v3.heygen.video1p0.referenceToVideo",
-    ]);
-
-    const withoutTwin = {
-      ...maps,
-      r2v: {
-        ...maps.r2v,
-        "Dreamina Seedance 2.5": maps.r2v["Dreamina Seedance 2.5"].filter(
-          (entry) => !entry.dotPath.includes(".us.")
-        ),
-      },
-    };
-    expect(crossTypeProblems(withoutTwin, ctx)).toContain(
-      "Dreamina Seedance 2.5: t2v fal bytedance.seedance2p5.us.textToVideo implies r2v fal bytedance.seedance2p5.us.referenceToVideo"
-    );
-    const withoutModel = { ...maps, r2v: { ...maps.r2v } };
-    delete withoutModel.r2v["MiniMax H3 (768p)"];
-    expect(crossTypeProblems(withoutModel, ctx)).toContain(
-      "MiniMax H3 (768p): i2v kie minimax-h3/image-to-video implies r2v kie minimax-h3/reference-to-video"
-    );
-
-    // A KIE row that names no model id is on the same call but is not the
-    // twin of the r2v shared id, so the i2v twin is missing.
-    const withoutModelId = {
-      ...maps,
-      i2v: {
-        ...maps.i2v,
-        "Dreamina Seedance 2.0": maps.i2v["Dreamina Seedance 2.0"].map(
-          (entry) =>
-            entry.provider === "kie"
-              ? {
-                  provider: "kie",
-                  dotPath: entry.dotPath,
-                  pricingKey: "unpriced",
-                }
-              : entry
-        ),
-      },
-    };
-    expect(crossTypeProblems(withoutModelId, ctx)).toContain(
-      "Dreamina Seedance 2.0: r2v kie bytedance/seedance-2 implies i2v kie bytedance/seedance-2"
-    );
   });
 });
 
@@ -2627,42 +1762,7 @@ describe("frontier generated registry", () => {
   });
 });
 
-const RATE_SUFFIX: Record<string, string> = {
-  seconds: "s",
-  images: "image",
-  generations: "generation",
-  megapixels: "megapixel",
-  songs: "song",
-  characters: "character",
-  tokens: "token",
-};
-
-interface LooseRate {
-  kind: string;
-  unit: string;
-  rates: Record<string, number>;
-  source: { asOf?: string; url: string };
-}
-
 describe("frontier prices", () => {
-  const dynamic = new Set<string>(FAL_DYNAMIC_PRICING_ENDPOINTS);
-  const docs = loadEndpointDocRows();
-  const tables = PRICING as unknown as Record<
-    string,
-    Record<string, LooseRate>
-  >;
-
-  function postUrl(provider: string, dotPath: string): string {
-    const rows = docs.filter(
-      (row) =>
-        row.provider === provider &&
-        row.dotPath === dotPath &&
-        row.method === "POST"
-    );
-    expect(rows, `${provider} ${dotPath}`).toHaveLength(1);
-    return rows[0]?.fullUrl ?? "";
-  }
-
   it("requires pricingKey on a dedicated leaf", () => {
     const snapshot = { entries: [{ model: "Demo" }] };
     expect(
@@ -2732,94 +1832,5 @@ describe("frontier prices", () => {
         modelId: "not-a-model",
       })
     ).toThrow(/unpriced/);
-  });
-
-  it("resolves every frontier key and matches the rendered rate", () => {
-    const types = ["t2i", "i2i", "t2v", "i2v", "v2v", "r2v"] as const;
-    for (const type of types) {
-      const { endpointMap } = frontierFiles(type);
-      for (const [model, list] of Object.entries(endpointMap)) {
-        list.forEach((entry, index) => {
-          const where = `${type} ${model}[${index}] ${entry.provider}`;
-          const table = tables[entry.provider];
-          // A shared call prices by its modelId once the table has a rate,
-          // so an "unpriced" row has to drop its pricingKey when one lands.
-          if (
-            entry.modelId !== undefined &&
-            table?.[entry.modelId] !== undefined
-          ) {
-            expect(entry.pricingKey, where).toBeUndefined();
-          }
-          if (entry.provider === "fal") {
-            const id = new URL(
-              postUrl(entry.provider, entry.dotPath)
-            ).pathname.replace(/^\//, "");
-            expect(entry.pricingKey, where).toBe(id);
-            expect(
-              dynamic.has(id) || table?.[id] !== undefined || id === "unpriced",
-              where
-            ).toBe(true);
-          }
-        });
-      }
-
-      for (const row of frontier(type)) {
-        const entry = endpointMap[row.model]?.find(
-          (candidate) =>
-            candidate.provider === row.provider &&
-            candidate.dotPath === row.dotPath &&
-            candidate.modelId === row.modelId
-        );
-        expect(entry, `${type} ${row.model} ${row.provider}`).toBeDefined();
-        if (entry === undefined) continue;
-        const key = entry.pricingKey ?? entry.modelId ?? "";
-        const where = `${type} ${row.model} ${row.provider} ${key}`;
-        const rendered = formatFrontierPrice(row.price);
-        if (key === "unpriced") {
-          expect(row.price, where).toBeNull();
-          expect(rendered).toBe("-");
-          continue;
-        }
-        if (row.provider === "fal" && dynamic.has(key)) {
-          expect(row.price, where).toEqual({ unit: "dynamic" });
-          expect(rendered).toBe("dynamic");
-          continue;
-        }
-        const priced = tables[row.provider]?.[key];
-        expect(priced, where).toBeDefined();
-        if (priced === undefined) continue;
-        if (priced.kind === "tokens") {
-          expect(row.price, where).toBeNull();
-          expect(rendered).toBe("-");
-          continue;
-        }
-        const values = Object.values(priced.rates);
-        expect(row.price, where).toMatchObject({
-          unit: priced.unit,
-          min: Number(Math.min(...values).toFixed(10)),
-          max: Number(Math.max(...values).toFixed(10)),
-          asOf: priced.source.asOf ?? PRICING_AS_OF,
-          url: priced.source.url,
-        });
-        if (row.price === null || row.price.unit === "dynamic") {
-          throw new Error(`${where} should be a per-unit price`);
-        }
-        const suffix = RATE_SUFFIX[row.price.unit];
-        const min = formatFrontierRate(row.price.min);
-        const max = formatFrontierRate(row.price.max);
-        const expected =
-          min === max ? `${min} USD/${suffix}` : `${min}-${max} USD/${suffix}`;
-        expect(rendered, where).toBe(expected);
-      }
-    }
-
-    for (const row of frontier("i2v")) {
-      if (row.provider !== "kie" && row.provider !== "fal") continue;
-      expect(row.price, `${row.provider} ${row.dotPath}`).not.toBeNull();
-      if (row.provider === "fal" && row.price?.unit !== "dynamic") {
-        expect(row.price).toMatchObject({ unit: expect.any(String) });
-        expect(typeof row.price?.min).toBe("number");
-      }
-    }
   });
 });

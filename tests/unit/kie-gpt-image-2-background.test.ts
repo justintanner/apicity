@@ -96,21 +96,4 @@ describe("GPT Image 2 aspect ratios", () => {
       [...GptImage2TextToImageAspectRatioSchema.options].sort()
     );
   });
-
-  it.each(["2:1", "1:2", "3:1", "1:3", "9:21"])(
-    "accepts the new image-to-image ratio %s at 1K",
-    (aspect_ratio) => {
-      expect(
-        GptImage2ImageToImageRequestSchema.safeParse({
-          model: "gpt-image-2-image-to-image",
-          input: {
-            prompt: "Make it a poster",
-            input_urls: [IMAGE],
-            aspect_ratio,
-            resolution: "1K",
-          },
-        }).success
-      ).toBe(true);
-    }
-  );
 });

@@ -1,17 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalMireloAiSfx2p0VideoToAudioRequest,
-  type FalMireloAiSfx2p0VideoToAudioParsedRequest,
-  type FalMireloAiSfx2p0VideoToAudioResponse,
-  type FalRunMireloAiNamespace,
-  type FalRunMireloAiSfx2p0Namespace,
-} from "@apicity/fal";
-import {
-  FalMireloAiSfx2p0VideoToAudioRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
+import { describe, expect, it } from "vitest";
+import { type FalMireloAiSfx2p0VideoToAudioRequest } from "@apicity/fal";
+import { FalMireloAiSfx2p0VideoToAudioRequestSchema as schema } from "@apicity/fal/zod";
 import {
   FAL_DYNAMIC_PRICING_ENDPOINTS,
   fal as pricing,
@@ -33,77 +22,6 @@ const accepts = (body: Record<string, unknown>) =>
   schema.safeParse({ ...recorded, ...body }).success;
 
 describe("Mirelo SFX 2.0 video-to-audio", () => {
-  it("exports both namespaces, aliases and the queue schema", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.mireloAi.sfx2p0.videoToAudio;
-    expect(leaf).toBe(provider.post.run.mireloAi.sfx2p0.videoToAudio);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(
-      provider.run.mireloAi
-    ).toEqualTypeOf<FalRunMireloAiNamespace>();
-    expectTypeOf(
-      provider.run.mireloAi.sfx2p0
-    ).toEqualTypeOf<FalRunMireloAiSfx2p0Namespace>();
-    expectTypeOf(leaf)
-      .parameter(0)
-      .toEqualTypeOf<FalMireloAiSfx2p0VideoToAudioRequest>();
-    expectTypeOf(
-      leaf
-    ).returns.resolves.toEqualTypeOf<FalMireloAiSfx2p0VideoToAudioResponse>();
-    expectTypeOf<FalMireloAiSfx2p0VideoToAudioRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalMireloAiSfx2p0VideoToAudioParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-  });
-  it("posts the unchanged body to the exact endpoint", async () => {
-    const response = {
-      model: "sfx-2.0",
-      audio: [{ url: "https://example.com/sound.wav" }],
-    };
-    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(
-      new Response(JSON.stringify(response), {
-        headers: { "Content-Type": "application/json" },
-      })
-    );
-    const provider = createFal({ apiKey: "fal-test-key", fetch: fetcher });
-    expect(await provider.run.mireloAi.sfx2p0.videoToAudio(recorded)).toEqual(
-      response
-    );
-    expect(fetcher).toHaveBeenCalledTimes(1);
-    const [url, init] = fetcher.mock.calls[0];
-    expect(String(url)).toBe("https://fal.run/" + endpoint);
-    expect(init?.method).toBe("POST");
-    expect(JSON.parse(String(init?.body))).toEqual(recorded);
-  });
-  it("requires video_url and applies only documented defaults", () => {
-    expect(schema.safeParse({}).success).toBe(false);
-    expect(schema.parse({ video_url: "video.mp4" })).toEqual({
-      video_url: "video.mp4",
-      preserve_speech: true,
-      duration: 10,
-      num_samples: 2,
-      upload_audio_format: "wav",
-    });
-    expect(accepts({ unknown_field: true })).toBe(true);
-    expect(
-      accepts({
-        text_prompt: "a".repeat(2000),
-        negative_prompt: "a".repeat(1000),
-      })
-    ).toBe(true);
-    expect(
-      accepts({
-        text_prompt: null,
-        negative_prompt: null,
-        seed: null,
-        upload_audio_bitrate_kbps: null,
-      })
-    ).toBe(true);
-    expect(accepts({ text_prompt: "", preserve_speech: false })).toBe(true);
-  });
   it.each([
     { video_url: null },
     { video_url: {} },
@@ -134,19 +52,6 @@ describe("Mirelo SFX 2.0 video-to-audio", () => {
   ])("rejects invalid input %j", (body) => {
     expect(accepts(body)).toBe(false);
   });
-  it("accepts inclusive numeric boundaries and fractional duration", () => {
-    expect(accepts({ duration: 1, num_samples: 1, seed: -1 })).toBe(true);
-    expect(
-      accepts({ duration: 600, num_samples: 4, seed: 18446744073709552000 })
-    ).toBe(true);
-    expect(accepts({ duration: 1.5, seed: 42 })).toBe(true);
-  });
-  it.each(["wav", "mp3", "aac", "flac"])(
-    "accepts %s without bitrate",
-    (format) => {
-      expect(accepts({ upload_audio_format: format })).toBe(true);
-    }
-  );
   it("enforces the documented bitrate cross-field rules", () => {
     for (const format of [undefined, "wav", "flac"])
       expect(

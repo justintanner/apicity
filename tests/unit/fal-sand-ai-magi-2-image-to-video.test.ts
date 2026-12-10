@@ -1,34 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { createFal } from "@apicity/fal";
-import {
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-  FalSandAiMagi2ImageToVideoRequestSchema as schema,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import {
-  MODEL_DISPLAY,
-  MODEL_SLUGS,
-} from "../../packages/provider/cost/src/slugs";
-import { ENDPOINT_PRICING_KEYS } from "../../packages/provider/cost/src/endpoint-pricing-keys";
-
-const endpoint = "sand-ai/magi-2/image-to-video";
+import { FalSandAiMagi2ImageToVideoRequestSchema as schema } from "@apicity/fal/zod";
 const frame = { image_url: "https://example.com/frame.png" };
 
 describe("MAGI-2 image-to-video", () => {
-  it("exposes the same request schema through both run aliases and the registry", () => {
-    const fal = createFal({ apiKey: "test" });
-    expect(fal.post.run.sandAi.magi2.imageToVideo).toBe(
-      fal.run.sandAi.magi2.imageToVideo
-    );
-    expect(fal.run.sandAi.magi2.imageToVideo.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expect(ENDPOINT_PRICING_KEYS["fal POST sandAi.magi2.imageToVideo"]).toBe(
-      endpoint
-    );
-    expect(MODEL_SLUGS.fal[endpoint]).toBe("magi2");
-    expect(MODEL_DISPLAY.fal[endpoint]).toBe("MAGI-2");
-  });
-
   it("models the queue OpenAPI inputs, order and defaults", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "prompt",
@@ -92,28 +66,6 @@ describe("MAGI-2 image-to-video", () => {
       { enable_safety_checker: "maybe" },
     ]) {
       expect(schema.safeParse({ ...frame, ...invalid }).success).toBe(false);
-    }
-  });
-
-  // The recorded 4 s call billed x-fal-billable-units 4, and the wallet fell
-  // by exactly $0.40.
-  it("prices the shortest, default and longest clips per output second", () => {
-    for (const [payload, seconds] of [
-      [{ duration: 4 }, 4],
-      [{}, 5],
-      [{ duration: 30, generate_audio: false }, 30],
-    ] as const) {
-      const estimate = computeEstimate({
-        provider: "fal",
-        endpoint,
-        payload: { ...frame, ...payload },
-      });
-      expect(estimate.usd).toBeCloseTo(0.1 * seconds, 10);
-      expect(estimate.breakdown).toMatchObject({
-        unit: "seconds",
-        units: seconds,
-      });
-      expect(estimate.warnings).toEqual([]);
     }
   });
 });

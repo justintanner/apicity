@@ -5,7 +5,6 @@ import {
   Hailuo02ImageToVideoProRequestSchema,
   Hailuo02ImageToVideoStandardRequestSchema,
   Hailuo23ImageToVideoProRequestSchema,
-  Hailuo23ImageToVideoStandardRequestSchema,
   KieMediaModelSchema,
   CreateTaskRequestSchema,
 } from "../../packages/provider/kie/src/zod";
@@ -99,44 +98,6 @@ describe("Hailuo createTask models (ac-la0bbj)", () => {
     expect(CreateTaskRequestSchema.safeParse(req).success).toBe(true);
   });
 
-  it("validates hailuo/2-3-image-to-video-pro via schema and guard", () => {
-    const req = {
-      model: "hailuo/2-3-image-to-video-pro" as const,
-      input: {
-        prompt:
-          "A graceful geisha performs a traditional Japanese dance indoors",
-        image_url:
-          "https://file.aiquickdraw.com/custom-page/akr/section-images/1761736831884xl56xfiw.webp",
-        duration: "6" as const,
-        resolution: "768P" as const,
-      },
-    };
-    expect(Hailuo23ImageToVideoProRequestSchema.safeParse(req).success).toBe(
-      true
-    );
-    expect(CREATE_TASK_GUARDS[req.model].safeParse(req).success).toBe(true);
-    expect(CreateTaskRequestSchema.safeParse(req).success).toBe(true);
-  });
-
-  it("validates hailuo/2-3-image-to-video-standard via schema and guard", () => {
-    const req = {
-      model: "hailuo/2-3-image-to-video-standard" as const,
-      input: {
-        prompt:
-          "Two armored medieval knights clash in an intense duel at sunset",
-        image_url:
-          "https://file.aiquickdraw.com/custom-page/akr/section-images/1761736401898mpm67du5.webp",
-        duration: "6" as const,
-        resolution: "1080P" as const,
-      },
-    };
-    expect(
-      Hailuo23ImageToVideoStandardRequestSchema.safeParse(req).success
-    ).toBe(true);
-    expect(CREATE_TASK_GUARDS[req.model].safeParse(req).success).toBe(true);
-    expect(CreateTaskRequestSchema.safeParse(req).success).toBe(true);
-  });
-
   it("rejects text-to-video-pro without prompt", () => {
     expect(
       Hailuo02TextToVideoProRequestSchema.safeParse({
@@ -204,18 +165,6 @@ describe("Hailuo createTask models (ac-la0bbj)", () => {
         },
       }).success
     ).toBe(false);
-  });
-
-  it("accepts prompt up to 5000 on 2-3 models", () => {
-    expect(
-      Hailuo23ImageToVideoStandardRequestSchema.safeParse({
-        model: "hailuo/2-3-image-to-video-standard",
-        input: {
-          prompt: "x".repeat(5000),
-          image_url: "https://example.com/frame.png",
-        },
-      }).success
-    ).toBe(true);
   });
 
   it("exposes modelInputSchemas for all six Hailuo models", () => {

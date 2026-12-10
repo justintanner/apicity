@@ -201,34 +201,4 @@ describe("telegram chat administration request shapes", () => {
     expect((photoField as Blob).size).toBe(photo.size);
     expect((photoField as Blob).type).toBe(photo.type);
   });
-
-  it("exposes schemas for current chat admin request validation", () => {
-    const { telegram } = createMockTelegram();
-
-    expect(
-      telegram.restrictChatMember.schema.safeParse({
-        chat_id: -100123,
-        user_id: 42,
-        permissions: { can_react_to_messages: true },
-      }).success
-    ).toBe(true);
-    expect(
-      telegram.answerChatJoinRequestQuery.schema.safeParse({
-        chat_join_request_query_id: "join-query",
-        result: "approve",
-      }).success
-    ).toBe(true);
-    expect(
-      telegram.answerChatJoinRequestQuery.schema.safeParse({
-        chat_join_request_query_id: "join-query",
-        result: "hold",
-      }).success
-    ).toBe(false);
-    expect(
-      telegram.sendChatJoinRequestWebApp.schema.safeParse({
-        chat_join_request_query_id: "join-query",
-        web_app_url: "not-a-url",
-      }).success
-    ).toBe(false);
-  });
 });

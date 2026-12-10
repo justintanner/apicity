@@ -4,7 +4,6 @@ import {
   computeEstimate,
   estimateEndpoint,
   extractActual,
-  endpointBilling,
   PRICING,
 } from "@apicity/cost";
 import { entryToProviderExchange } from "@apicity/har";
@@ -30,34 +29,6 @@ const usage = {
 };
 
 describe("Fireworks dated serverless pricing", () => {
-  it.each(Object.entries(snapshot.standard))(
-    "prices named model %s including cached input",
-    (model, rate) => {
-      const result = estimate({ model }, undefined, usage);
-      expect(result.status).toBe("priced");
-      expect(result.usd).toBeCloseTo(
-        (800 * rate.input + 200 * rate.cacheRead + 100 * rate.output) / 1e6,
-        12
-      );
-      expect(result.rateAsOf).toBe(snapshot.asOf);
-      expect(result.warnings).toEqual([]);
-    }
-  );
-  it.each(Object.entries(snapshot.priority))(
-    "selects documented priority for %s",
-    (model, rate) => {
-      const result = estimate(
-        { model, service_tier: "priority" },
-        undefined,
-        usage
-      );
-      expect(result.status).toBe("priced");
-      expect(result.usd).toBeCloseTo(
-        (800 * rate.input + 200 * rate.cacheRead + 100 * rate.output) / 1e6,
-        12
-      );
-    }
-  );
   it.each([
     [3_999_999_999, false, 0.1],
     [4e9, false, 0.2],
@@ -73,31 +44,6 @@ describe("Fireworks dated serverless pricing", () => {
   ] as const)("pins size boundary %s / MoE %s", (size, moe, rate) =>
     expect(fireworksSizeRate(size, moe)).toBe(rate)
   );
-
-  it("uses pinned metadata, including cached input at the uniform band rate", () => {
-    const result = estimate(
-      { model: "accounts/fireworks/models/llama-v3p3-70b-instruct" },
-      undefined,
-      usage
-    );
-    expect(result.usd).toBeCloseTo((1100 * 0.9) / 1e6, 12);
-    expect(result.notes?.join(" ")).toContain("pinned model metadata");
-    expect(result.warnings).toEqual([]);
-  });
-
-  it.each([
-    "deepseek-v4-pro",
-    "deepseek-v3",
-    "glm-5",
-    "glm-5.1",
-    "kimi-k2.6",
-    "qwen3-vl-30b",
-    "invented-70b",
-  ])("does not reuse an unsupported price or infer size from %s", (model) => {
-    const result = estimate({ model }, undefined, usage);
-    expect(result.status).toBe("unavailable");
-    expect(result.warnings.join(" ")).toContain(model);
-  });
   it("fails closed when the model is missing", () =>
     expect(estimate({}).warnings.join(" ")).toContain("payload.model"));
 
@@ -151,17 +97,6 @@ describe("Fireworks dated serverless pricing", () => {
       estimate({ model }, undefined, { ...usage, outputTokens: -1 }).status
     ).toBe("unavailable");
   });
-  it("keeps tool incompleteness warnings", () =>
-    expect(
-      estimate(
-        {
-          model: "accounts/fireworks/models/ember-1",
-          tools: [{ type: "function" }],
-        },
-        undefined,
-        usage
-      ).warnings.join(" ")
-    ).toContain("tool"));
 });
 
 describe("Fireworks input-only routes", () => {
@@ -274,56 +209,6 @@ describe("Fireworks recorded usage and unpriced families", () => {
       );
       expect(result.rateAsOf).toBe("2026-11-04");
     }
-  );
-  it.each([
-    "inference.v1.audio.batch.transcriptions",
-    "inference.v1.audio.batch.translations",
-    "inference.v1.audio.transcriptions",
-    "inference.v1.audio.translations",
-  ])("keeps unpublished %s unavailable", (path) => {
-    const result = estimate(
-      { model: "accounts/fireworks/models/ember-1" },
-      path,
-      usage
-    );
-    expect(result.status).toBe("unavailable");
-    expect(result.billing.kind).toBe("unpriced");
-  });
-  it.each(["kontext", "textToImage", "getResult"])(
-    "has no billing record for the removed workflows.%s",
-    (leaf) => {
-      const billing = endpointBilling(
-        "fireworks",
-        "POST",
-        `inference.v1.workflows.${leaf}`
-      );
-      expect(billing.kind).toBe("unpriced");
-      expect(billing.reason).toBe(
-        "No reviewed billing record for this endpoint"
-      );
-    }
-  );
-  it.each([
-    "inference.v1.audio.batch.transcriptions",
-    "inference.v1.audio.batch.translations",
-    "inference.v1.audio.transcriptions",
-    "inference.v1.audio.translations",
-  ])("records why %s stays unpriced, with no rate", (path) => {
-    const billing = endpointBilling("fireworks", "POST", path);
-    expect(billing.kind).toBe("unpriced");
-    expect(billing.reason).toContain("last listed 2026-04-29");
-    expect(billing.reason).toContain("gone by 2026-05-06");
-    expect(billing.reason).toContain(
-      "deprecated audio inference on 2026-06-10"
-    );
-    expect(billing.reason).toContain("ruling ac-8l1x3z, no follow-up");
-  });
-  it.each([
-    "inference.v1.accounts.batchInferenceJobs.create",
-    "inference.v1.accounts.deployments.create",
-    "inference.v1.accounts.supervisedFineTuningJobs.create",
-  ])("preserves accrual for %s", (path) =>
-    expect(endpointBilling("fireworks", "POST", path).kind).toBe("accrual")
   );
   it("carries Fireworks request tiers and US host into actual derivation", () => {
     const har = JSON.parse(

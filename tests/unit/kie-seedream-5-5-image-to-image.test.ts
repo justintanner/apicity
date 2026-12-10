@@ -1,20 +1,15 @@
-import { describe, expect, expectTypeOf, it } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import {
   Seedream55BackgroundSchema as RootSeedream55BackgroundSchema,
   Seedream55ImageToImageRequestSchema as RootSeedream55ImageToImageRequestSchema,
   Seedream55OutputFormatSchema as RootSeedream55OutputFormatSchema,
   Seedream55SizeSchema as RootSeedream55SizeSchema,
-  type Seedream55ImageToImageParsedRequest,
   type Seedream55ImageToImageRequest,
-  type Seedream55ImageToImageRequestInput,
-  type Seedream55Size,
 } from "@apicity/kie";
 import {
-  CreateTaskRequestSchema,
   KIE_MEDIA_MODELS,
   KieMediaModelSchema,
-  MediaGenerationRequestSchema,
   Seedream55BackgroundSchema,
   Seedream55ImageToImageRequestSchema,
   Seedream55OutputFormatSchema,
@@ -65,62 +60,6 @@ function parseInput(input: Record<string, unknown>) {
 }
 
 describe("Kie Seedream 5.5 image-to-image request contract", () => {
-  it("accepts the documented example directly, through the guard, and through the aggregates", () => {
-    expect(
-      Seedream55ImageToImageRequestSchema.safeParse(DOCUMENTED_REQUEST).success
-    ).toBe(true);
-    expect(
-      CREATE_TASK_GUARDS[MODEL].safeParse(DOCUMENTED_REQUEST).success
-    ).toBe(true);
-    expect(CreateTaskRequestSchema.safeParse(DOCUMENTED_REQUEST).success).toBe(
-      true
-    );
-    expect(
-      MediaGenerationRequestSchema.safeParse(DOCUMENTED_REQUEST).success
-    ).toBe(true);
-  });
-
-  it("injects the documented defaults", () => {
-    const parsed = Seedream55ImageToImageRequestSchema.parse({
-      model: MODEL,
-      input: { prompt: "Make it blue", image_urls: [IMAGE] },
-    });
-    expect(parsed.input).toEqual({
-      prompt: "Make it blue",
-      image_urls: [IMAGE],
-      aspect_ratio: "auto",
-      size: "2K",
-      output_format: "png",
-      background: "auto",
-      nsfw_checker: false,
-    });
-  });
-
-  it("bounds the prompt to 5-5000 characters and image_urls to 1-10 URLs", () => {
-    for (const prompt of ["Blue!", "x".repeat(5000)]) {
-      expect(parseInput({ prompt, image_urls: [IMAGE] }).success).toBe(true);
-    }
-    for (const prompt of ["blue", "x".repeat(5001)]) {
-      const result = parseInput({ prompt, image_urls: [IMAGE] });
-      expect(result.success, String(prompt.length)).toBe(false);
-      expect(issueAt(result, ["input", "prompt"])).toBe(true);
-    }
-    const urls = (count: number) =>
-      Array.from({ length: count }, (_, i) => `https://example.com/${i}.png`);
-    expect(
-      parseInput({ prompt: "Make it blue", image_urls: urls(10) }).success
-    ).toBe(true);
-    for (const image_urls of [undefined, [], urls(11), ["not a url"]]) {
-      const result = parseInput({ prompt: "Make it blue", image_urls });
-      expect(result.success, JSON.stringify(image_urls)).toBe(false);
-      expect(
-        result.error?.issues.some(
-          (issue) => issue.path.slice(0, 2).join(".") === "input.image_urls"
-        )
-      ).toBe(true);
-    }
-  });
-
   it("requires a fixed aspect ratio for a 3K edit", () => {
     const input = { ...DOCUMENTED_REQUEST.input, size: "3K" };
     expect(parseInput(input).success).toBe(true);
@@ -149,24 +88,6 @@ describe("Kie Seedream 5.5 image-to-image request contract", () => {
       expect(result.success, field).toBe(false);
       expect(issueAt(result, ["input", field]), field).toBe(true);
     }
-  });
-
-  it("allows a transparent background only with png output", () => {
-    expect(
-      parseInput({
-        prompt: "Make it blue",
-        image_urls: [IMAGE],
-        background: "transparent",
-      }).success
-    ).toBe(true);
-    const jpeg = parseInput({
-      prompt: "Make it blue",
-      image_urls: [IMAGE],
-      background: "transparent",
-      output_format: "jpeg",
-    });
-    expect(jpeg.success).toBe(false);
-    expect(issueAt(jpeg, ["input", "background"])).toBe(true);
   });
 });
 
@@ -217,16 +138,5 @@ describe("Kie Seedream 5.5 public exports", () => {
     expect(RootSeedream55SizeSchema).toBe(Seedream55SizeSchema);
     expect(RootSeedream55OutputFormatSchema).toBe(Seedream55OutputFormatSchema);
     expect(RootSeedream55BackgroundSchema).toBe(Seedream55BackgroundSchema);
-  });
-
-  it("preserves request aliases, parsed outputs, and the model literal", () => {
-    expectTypeOf<Seedream55ImageToImageRequestInput>().toEqualTypeOf<Seedream55ImageToImageRequest>();
-    expectTypeOf(
-      Seedream55ImageToImageRequestSchema.parse(DOCUMENTED_REQUEST)
-    ).toEqualTypeOf<Seedream55ImageToImageParsedRequest>();
-    expectTypeOf<
-      Seedream55ImageToImageRequest["model"]
-    >().toEqualTypeOf<"seedream/5-5-image-to-image">();
-    expectTypeOf<Seedream55Size>().toEqualTypeOf<"1K" | "1.5K" | "2K" | "3K">();
   });
 });

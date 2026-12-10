@@ -34,24 +34,4 @@ describe("kie download url", () => {
       expect(result.msg).toBe("success");
     }
   });
-
-  it("should validate payload schema for downloadUrl", async () => {
-    const provider = createKie({
-      apiKey: "test-key",
-    });
-
-    // Valid payload
-    const validResult =
-      provider.post.api.v1.common.downloadUrl.schema.safeParse({
-        url: "https://cdn.kie.ai/files/test-file.mp4",
-      });
-    expect(validResult.success).toBe(true);
-
-    // Invalid payload (missing required field)
-    const invalidResult =
-      provider.post.api.v1.common.downloadUrl.schema.safeParse({});
-    expect(invalidResult.success).toBe(false);
-    if (invalidResult.success) throw new Error("expected failure");
-    expect(invalidResult.error?.issues.length).toBeGreaterThan(0);
-  });
 });

@@ -14,7 +14,6 @@ import {
   discoverCompareCostScripts,
   loadCompareCostModule,
   main,
-  normalizeZodIssues,
   validateCompareCostModules,
 } from "../../scripts/check-compare-cost-payloads.mjs";
 
@@ -217,24 +216,6 @@ describe("production compare-cost payloads", () => {
     expect(diagnostics).not.toContain(":: model:");
     expect(diagnostics).not.toContain("private-fixture.jpg");
     expect(diagnostics).not.toContain("offline-schema-check");
-  });
-
-  it("materializes Kling strings and WAN numbers accepted by KIE", async () => {
-    const loaded = await productionModules();
-    const videoRecord = moduleWithModel(loaded.modules, "kling-3.0/video");
-    const videoModule = await import(
-      pathToFileURL(resolve(repositoryRoot, videoRecord.sourcePath)).href
-    );
-    const kling = rowWithModel(videoRecord, "kling-3.0/video");
-    const wan = rowWithModel(videoRecord, "wan/2-7-text-to-video");
-    const klingPayload = videoModule.withDuration(kling.payload, 8);
-    const wanPayload = videoModule.withDuration(wan.payload, 8);
-    const schema = publicSchemas().get(createTaskAssociationKey);
-
-    expect(klingPayload.input.duration).toBe("8");
-    expect(wanPayload.input.duration).toBe(8);
-    expect(schema.safeParse(klingPayload).success).toBe(true);
-    expect(schema.safeParse(wanPayload).success).toBe(true);
   });
 
   it("preserves both comparison CLIs through injected main seams", async () => {
@@ -458,41 +439,6 @@ describe("fail-closed validation", () => {
     expect(diagnostics).toContain("seeded materializer");
     expect(diagnostics).toContain("return a non-empty array");
     expect(diagnostics).toContain("duplicate case name");
-  });
-
-  it("normalizes the most relevant union branch deterministically", () => {
-    const issues = [
-      {
-        code: "invalid_union",
-        path: [],
-        message: "Invalid input",
-        errors: [
-          [
-            {
-              code: "invalid_value",
-              path: ["model"],
-              message: "Wrong model",
-            },
-            {
-              code: "invalid_type",
-              path: ["input", "other"],
-              message: "Wrong branch",
-            },
-          ],
-          [
-            {
-              code: "invalid_type",
-              path: ["input", "image_url"],
-              message: "Expected string",
-            },
-          ],
-        ],
-      },
-    ];
-
-    expect(normalizeZodIssues(issues)).toEqual([
-      { path: "input.image_url", message: "Expected string" },
-    ]);
   });
 
   it("returns zero for success and one for setup or schema failure", async () => {

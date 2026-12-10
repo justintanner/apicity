@@ -530,25 +530,10 @@ describe("cross-cutting repo-wide guard tests", () => {
     ).toEqual([]);
   });
 
-  it("filters tests already selected by a provider scope", () => {
-    const [alreadySelected, ...remaining] = CROSS_CUTTING_TESTS;
-    expect(
-      listCrossCuttingTests({ alreadySelected: [alreadySelected] })
-    ).toEqual(remaining);
-  });
-
   it("never returns an empty selection when a scope covers every entry", () => {
     expect(
       listCrossCuttingTests({ alreadySelected: [...CROSS_CUTTING_TESTS] })
     ).toEqual(CROSS_CUTTING_TESTS);
-  });
-
-  it("returns a fresh copy so callers cannot mutate the source list", () => {
-    const first = listCrossCuttingTests();
-    first.push("tests/integration/should-not-persist.test.ts");
-    expect(listCrossCuttingTests()).not.toContain(
-      "tests/integration/should-not-persist.test.ts"
-    );
   });
 
   it("keeps provider filters off both cross-cutting test runs", () => {

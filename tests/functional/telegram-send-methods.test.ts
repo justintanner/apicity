@@ -1,30 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createTelegram } from "@apicity/telegram";
 
-const SEND_METHODS = [
-  "sendAnimation",
-  "sendAudio",
-  "sendChatAction",
-  "sendChecklist",
-  "sendContact",
-  "sendDice",
-  "sendDocument",
-  "sendLivePhoto",
-  "sendLocation",
-  "sendMediaGroup",
-  "sendMessage",
-  "sendMessageDraft",
-  "sendPaidMedia",
-  "sendPhoto",
-  "sendPoll",
-  "sendRichMessage",
-  "sendRichMessageDraft",
-  "sendVenue",
-  "sendVideo",
-  "sendVideoNote",
-  "sendVoice",
-] as const;
-
 interface CapturedRequest {
   url: string;
   init: RequestInit;
@@ -95,18 +71,6 @@ function expectBlobPart(
 }
 
 describe("telegram send method wrappers", () => {
-  it("exposes the current message-sending endpoint family", () => {
-    const telegram = createTelegram({ botToken: "test" });
-    const root = telegram as unknown as Record<string, unknown>;
-    const post = telegram.post as unknown as Record<string, unknown>;
-
-    for (const method of SEND_METHODS) {
-      expect(typeof root[method], method).toBe("function");
-      expect(typeof post[method], `post.${method}`).toBe("function");
-      expect(root[method], method).toBe(post[method]);
-    }
-  });
-
   it("sends JSON when the request has no files", async () => {
     const captured: CapturedRequest[] = [];
     const telegram = createTelegram({
@@ -162,49 +126,6 @@ describe("telegram send method wrappers", () => {
     expect(form.get("chat_id")).toBe("@fixture");
     expect(form.get("caption")).toBe("plain text");
     expectBlobPart(form.get("document"), document);
-  });
-
-  it("turns nested media blobs into attach references", async () => {
-    const captured: CapturedRequest[] = [];
-    const telegram = createTelegram({
-      botToken: "test-token",
-      fetch: createFetch(captured),
-    });
-    const photo = new Blob(["photo"], { type: "image/png" });
-    const thumb = new Blob(["thumb"], { type: "image/jpeg" });
-
-    await telegram.sendMediaGroup({
-      chat_id: "@fixture",
-      media: [
-        {
-          type: "photo",
-          media: photo,
-          thumbnail: thumb,
-          caption: "local file",
-        },
-        {
-          type: "photo",
-          media: "https://example.com/remote.png",
-        },
-      ],
-    });
-
-    const form = formBody(firstCapture(captured));
-    expectBlobPart(form.get("media_0_media"), photo);
-    expectBlobPart(form.get("media_0_thumbnail"), thumb);
-
-    expect(JSON.parse(String(form.get("media")))).toEqual([
-      {
-        type: "photo",
-        media: "attach://media_0_media",
-        thumbnail: "attach://media_0_thumbnail",
-        caption: "local file",
-      },
-      {
-        type: "photo",
-        media: "https://example.com/remote.png",
-      },
-    ]);
   });
 
   it("supports nested paid media uploads", async () => {

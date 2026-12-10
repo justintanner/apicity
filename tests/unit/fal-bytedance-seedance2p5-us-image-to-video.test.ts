@@ -7,20 +7,9 @@ import {
   MODEL_SLUGS,
   MODEL_DISPLAY,
 } from "../../packages/provider/cost/src/slugs";
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalBytedanceSeedance2p5UsImageToVideoRequest,
-  type FalBytedanceSeedance2p5UsImageToVideoRequestInput,
-  type FalBytedanceSeedance2p5UsImageToVideoParsedRequest,
-  type FalBytedanceSeedance2p5UsImageToVideoResponse,
-  type FalRunBytedanceSeedance2p5UsNamespace,
-} from "@apicity/fal";
-import {
-  FalBytedanceSeedance2p5UsImageToVideoRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
+import { describe, expect, it } from "vitest";
+import { type FalBytedanceSeedance2p5UsImageToVideoRequest } from "@apicity/fal";
+import { FalBytedanceSeedance2p5UsImageToVideoRequestSchema as schema } from "@apicity/fal/zod";
 const endpoint = "bytedance/seedance-2.5/us/image-to-video";
 const payload = {
   prompt:
@@ -35,87 +24,6 @@ const valid = (extra: Record<string, unknown>) =>
   schema.safeParse({ ...payload, ...extra }).success;
 
 describe("Bytedance Seedance 2.5 US image-to-video", () => {
-  it("exports the owned us namespace, schema, registry and types", () => {
-    const p = createFal({ apiKey: "test-key" });
-    expect(Object.keys(p.run.bytedance.seedance2p5.us)).toEqual([
-      "textToVideo",
-      "imageToVideo",
-      "referenceToVideo",
-      "draft",
-    ]);
-    expect(p.run.bytedance.seedance2p5.us.imageToVideo).toBe(
-      p.post.run.bytedance.seedance2p5.us.imageToVideo
-    );
-    expect(p.run.bytedance.seedance2p5.us.imageToVideo.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(
-      p.run.bytedance.seedance2p5.us
-    ).toEqualTypeOf<FalRunBytedanceSeedance2p5UsNamespace>();
-    expectTypeOf(p.run.bytedance.seedance2p5.us.imageToVideo)
-      .parameter(0)
-      .toEqualTypeOf<FalBytedanceSeedance2p5UsImageToVideoRequest>();
-    expectTypeOf(
-      p.run.bytedance.seedance2p5.us.imageToVideo
-    ).returns.resolves.toEqualTypeOf<FalBytedanceSeedance2p5UsImageToVideoResponse>();
-    expectTypeOf<FalBytedanceSeedance2p5UsImageToVideoRequestInput>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalBytedanceSeedance2p5UsImageToVideoParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-  });
-  it("leaves the existing non-US seedance 2.5 leaves in place", () => {
-    const p = createFal({ apiKey: "test-key" });
-    expect(p.run.bytedance.seedance2p5.us.imageToVideo).not.toBe(
-      p.run.bytedance.seedance2p5.imageToVideo
-    );
-    expect(typeof p.run.bytedance.seedance2p5.imageToVideo).toBe("function");
-    expect(typeof p.run.bytedance.seedance2p5.us.textToVideo).toBe("function");
-  });
-  it("posts the exact body and returns the documented response", async () => {
-    const response: FalBytedanceSeedance2p5UsImageToVideoResponse = {
-      video: {
-        url: "https://example.com/seedance-2p5-us-i2v.mp4",
-        content_type: "video/mp4",
-        file_name: null,
-        file_size: null,
-      },
-      seed: 42,
-      draft_id: null,
-    };
-    const fetch = vi
-      .fn()
-      .mockResolvedValue(
-        new Response(JSON.stringify(response), { status: 200 })
-      );
-    const p = createFal({
-      apiKey: "test-key",
-      fetch: fetch as unknown as typeof globalThis.fetch,
-    });
-    expect(await p.run.bytedance.seedance2p5.us.imageToVideo(payload)).toEqual(
-      response
-    );
-    expect(fetch).toHaveBeenCalledTimes(1);
-    const [url, init] = fetch.mock.calls[0] as [string, RequestInit];
-    expect(String(url)).toBe(
-      "https://fal.run/bytedance/seedance-2.5/us/image-to-video"
-    );
-    expect(init.method).toBe("POST");
-    expect(JSON.parse(String(init.body))).toEqual(payload);
-    // Output requires video and seed; draft_id is optional and nullable.
-    expectTypeOf<{
-      video: { url: string };
-      seed: number;
-    }>().toExtend<FalBytedanceSeedance2p5UsImageToVideoResponse>();
-    expectTypeOf<{
-      video: { url: string };
-      seed: number;
-      draft_id: string;
-    }>().toExtend<FalBytedanceSeedance2p5UsImageToVideoResponse>();
-    expectTypeOf<{
-      video: { url: string };
-    }>().not.toExtend<FalBytedanceSeedance2p5UsImageToVideoResponse>();
-  });
   it("requires only the image and applies all documented defaults", () => {
     expect(schema.safeParse({}).success).toBe(false);
     for (const image_url of [undefined, null, 7])

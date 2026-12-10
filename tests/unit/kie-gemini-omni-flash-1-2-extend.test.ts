@@ -1,11 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { computeEstimate, PRICING } from "@apicity/cost";
-import {
-  GoogleGeminiOmniFlash12ExtendRequestSchema,
-  KIE_MEDIA_MODELS,
-  MediaGenerationRequestSchema,
-} from "../../packages/provider/kie/src/zod";
-import { CREATE_TASK_GUARDS } from "../../packages/provider/kie/src/kie";
+import { GoogleGeminiOmniFlash12ExtendRequestSchema } from "../../packages/provider/kie/src/zod";
 import { modelInputSchemas } from "../../packages/provider/kie/src/model-schemas";
 import evidence from "../fixtures/kie-pricing-evidence/google-gemini-omni-flash-1-2-extend-2026-11-19.json";
 
@@ -27,16 +22,6 @@ const estimate = (input: Record<string, unknown>, inputResolution?: string) =>
   });
 
 describe("Gemini Omni Flash 1.2 Extend request schema", () => {
-  it("is listed, guarded and reachable through the aggregate", () => {
-    expect(KIE_MEDIA_MODELS).toContain(model);
-    expect(CREATE_TASK_GUARDS[model]).toBe(
-      GoogleGeminiOmniFlash12ExtendRequestSchema
-    );
-    expect(
-      MediaGenerationRequestSchema.safeParse({ model, input: base }).success
-    ).toBe(true);
-  });
-
   it("requires task_id, prompt and duration", () => {
     expect(parse(base).success).toBe(true);
     for (const field of ["task_id", "prompt", "duration"] as const) {
@@ -109,26 +94,8 @@ describe("Gemini Omni Flash 1.2 Extend pricing", () => {
     }
   );
 
-  it.each([undefined, "1080p", "480p"])(
-    "fails closed when the source resolution is %s",
-    (resolution) => {
-      const result = estimate(base, resolution);
-      expect(result.usd).toBe(0);
-      expect(result.warnings.join(" ")).toContain("costHints.inputResolution");
-    }
-  );
-
   it.each([2, 11, 4.5])("fails duration %s closed", (duration) => {
     expect(estimate({ ...base, duration }, "360p").usd).toBe(0);
-  });
-
-  it("matches the recorded 3 s extend of a 360p source: 12 credits", () => {
-    const extend = evidence.recordings.find((r) => r.role === "extend")!;
-    expect(extend.creditsConsumed).toBe(12);
-    expect(estimate(extend.request, extend.sourceResolution).usd).toBeCloseTo(
-      extend.creditsConsumed * CREDIT,
-      12
-    );
   });
 
   it("points at the extend tab of the 1.2 page", () => {

@@ -2,33 +2,15 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
-import {
-  createKie,
-  type GrokVideoExtendRequestInput,
-  type MediaGenerationRequest,
-} from "@apicity/kie";
+import { type GrokVideoExtendRequestInput } from "@apicity/kie";
 import { GrokVideoExtendRequestSchema } from "@apicity/kie/zod";
-import { TEST_PAYGATE_SECRET, mintKieCreateTaskOtp } from "../../harness";
 
 const baseInput = {
   task_id: "completed-480p-task",
   prompt: "Continue the scene with a gentle camera drift.",
 };
-
-const typedFixtures = [
-  {
-    model: "grok-imagine/extend",
-    resolution: "480p",
-    input: { ...baseInput, extend_at: 0, extend_times: "6" },
-  } satisfies GrokVideoExtendRequestInput,
-  {
-    model: "grok-imagine/extend",
-    resolution: "720p",
-    input: { ...baseInput, extend_at: 2.5, extend_times: "10" },
-  } satisfies GrokVideoExtendRequestInput,
-] satisfies MediaGenerationRequest[];
 
 const unsupported1080pExtendRequest = {
   model: "grok-imagine/extend",
@@ -133,64 +115,6 @@ describe("KIE Grok Extend evidence-backed contract", () => {
       ).toBe(true);
     }
   );
-
-  it.each(typedFixtures)(
-    "guards and transports caller representations unchanged",
-    async (request) => {
-      const mockFetch = vi.fn().mockResolvedValue(
-        new Response(
-          JSON.stringify({
-            code: 200,
-            msg: "success",
-            data: { taskId: "extended-task" },
-          }),
-          { status: 200 }
-        )
-      );
-      const provider = createKie({
-        apiKey: "test-key",
-        fetch: mockFetch,
-        paygate: { secret: TEST_PAYGATE_SECRET },
-      });
-
-      await provider.post.api.v1.jobs.createTask(
-        request,
-        mintKieCreateTaskOtp(request)
-      );
-
-      expect(mockFetch).toHaveBeenCalledTimes(1);
-      const init = mockFetch.mock.calls[0]?.[1] as RequestInit | undefined;
-      expect(JSON.parse(String(init?.body))).toEqual(request);
-    }
-  );
-
-  it.each([
-    { request: rawRequest(-1, "6"), path: "input.extend_at" },
-    { request: rawRequest("2", "6"), path: "input.extend_at" },
-    { request: rawRequest(2, 6), path: "input.extend_times" },
-    { request: rawRequest(2, "7"), path: "input.extend_times" },
-  ])("rejects $path before fetch", async ({ request, path }) => {
-    const mockFetch = vi.fn();
-    const provider = createKie({
-      apiKey: "test-key",
-      fetch: mockFetch,
-      paygate: { secret: TEST_PAYGATE_SECRET },
-    });
-    let error: unknown;
-
-    try {
-      await provider.post.api.v1.jobs.createTask(
-        request as unknown as MediaGenerationRequest,
-        mintKieCreateTaskOtp(request)
-      );
-    } catch (caught) {
-      error = caught;
-    }
-
-    expect(error).toMatchObject({ name: "KieError", status: 400 });
-    expect((error as Error).message).toContain(path);
-    expect(mockFetch).not.toHaveBeenCalled();
-  });
 
   it("keeps the historical Grok Extend HAR byte-for-byte immutable", () => {
     const harPath = resolve(

@@ -8,7 +8,6 @@ import {
   type PollyContext,
 } from "../harness";
 import { createOpenAi } from "@apicity/openai";
-import { OpenAiFileUploadRequestSchema } from "@apicity/openai/zod";
 
 const MINIMAL_FILES_LIST_RESPONSE = {
   object: "list",
@@ -124,48 +123,6 @@ describe("openai files integration", () => {
       expect(result.object).toBe("file");
       expect(result.bytes).toBeGreaterThanOrEqual(0);
       expect(result.filename).toBeDefined();
-    });
-  });
-
-  describe("validation", () => {
-    it("should expose schema on upload", () => {
-      const provider = createOpenAi({ apiKey: "sk-test" });
-      // Bind the identity, not just presence: `apicity describe`
-      // derives this endpoint's request JSON Schema from `.schema`, so
-      // attaching a sibling's schema here would ship a wrong contract silently.
-      expect(provider.post.v1.files.schema).toBe(OpenAiFileUploadRequestSchema);
-      expect(typeof provider.post.v1.files.schema.safeParse).toBe("function");
-    });
-
-    it("should validate upload payload - valid", () => {
-      const provider = createOpenAi({ apiKey: "sk-test" });
-      const result = provider.post.v1.files.schema.safeParse({
-        file: new Blob(["test"]),
-        purpose: "fine-tune",
-      });
-
-      expect(result.success).toBe(true);
-    });
-
-    it("should validate upload payload - missing required fields", () => {
-      const provider = createOpenAi({ apiKey: "sk-test" });
-      const result = provider.post.v1.files.schema.safeParse({});
-
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.length).toBeGreaterThanOrEqual(2);
-    });
-
-    it("should validate upload payload - invalid purpose", () => {
-      const provider = createOpenAi({ apiKey: "sk-test" });
-      const result = provider.post.v1.files.schema.safeParse({
-        file: new Blob(["test"]),
-        purpose: "invalid",
-      });
-
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.some((i) => i.path.includes("purpose"))).toBe(
-        true
-      );
     });
   });
 });

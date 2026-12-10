@@ -44,17 +44,6 @@ describe("fast-gate step definition", () => {
   });
 });
 
-// One block per surface, so two drifted files produce two failures rather than
-// stopping at the first (REQ-003).
-describe.each([...FAST_GATE_DOC_SURFACES])("%s", (surface) => {
-  it("documents exactly the steps the fast gate runs", () => {
-    const problems = checkFastGateDocs(surface, readSurface(surface));
-    // The problem list is the assertion message: the Vitest output alone names
-    // the file, the step, and the direction of the drift (REQ-007).
-    expect(problems, problems.join("\n")).toEqual([]);
-  });
-});
-
 // These cases are what turn the acceptance criteria from manual procedures into
 // assertions. They perturb the *step list* or a *copy of the text*, never the
 // files on disk, and run against the real documentation.

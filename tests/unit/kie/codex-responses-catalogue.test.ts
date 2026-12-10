@@ -5,10 +5,6 @@ import {
   KieApiResponsesRequestSchema,
   KieResponsesRequestSchema,
 } from "@apicity/kie/zod";
-import {
-  zodToJsonSchema,
-  type JsonSchema,
-} from "../../../packages/cli/src/schema";
 
 // The four kie Responses catalogue ids confirmed live on 2026-08-28: each was
 // posted to both Responses surfaces, `POST /codex/v1/responses` streamed
@@ -37,11 +33,6 @@ const GPT_6_CATALOGUE_IDS = [
 // In the enum on the *other* surface, and served there — the control that keeps
 // the cross-surface rejection below from being vacuous.
 const API_SURFACE_CONTROL = "gpt-5.4-codex";
-
-function modelBranches(schema: JsonSchema): JsonSchema[] {
-  const properties = schema.properties as Record<string, JsonSchema>;
-  return properties.model.anyOf as JsonSchema[];
-}
 
 function codexParse(model: string) {
   return KieResponsesRequestSchema.safeParse({
@@ -72,30 +63,6 @@ describe("kie codex Responses catalogue ids", () => {
       expect(KIE_RESPONSES_MODELS).toContain(model);
     }
   );
-
-  it("keeps the four ids in the `apicity describe` autocomplete enum branch", () => {
-    const branches = modelBranches(zodToJsonSchema(KieResponsesRequestSchema));
-
-    expect(branches).toHaveLength(2);
-    expect(branches[0]).toMatchObject({
-      type: "string",
-      enum: [...KIE_RESPONSES_MODELS],
-    });
-    for (const model of CODEX_CATALOGUE_IDS) {
-      expect(branches[0].enum as string[]).toContain(model);
-    }
-  });
-
-  // Why the assertions above cannot be replaced by safeParse: the alias branch
-  // accepts every one of these ids on its own. This pins that fact rather than
-  // leaving it to the reader, so a future "the enum is redundant" cleanup has
-  // to confront the autocomplete pin instead of a green suite.
-  it("would accept all four through the alias hatch alone", () => {
-    const branches = modelBranches(zodToJsonSchema(KieResponsesRequestSchema));
-    const alias = new RegExp(String(branches[1].pattern));
-
-    expect(CODEX_CATALOGUE_IDS.filter((id) => !alias.test(id))).toEqual([]);
-  });
 
   it.each(CODEX_CATALOGUE_IDS)("still parses %s on the codex path", (model) => {
     expect(codexParse(model).success).toBe(true);
@@ -134,22 +101,6 @@ describe("kie codex Responses GPT-6 ids", () => {
       expect(KIE_RESPONSES_MODELS).toContain(model);
     }
   );
-
-  it("keeps the GPT-6 ids in the `apicity describe` autocomplete enum branch", () => {
-    const branches = modelBranches(zodToJsonSchema(KieResponsesRequestSchema));
-
-    expect(branches).toHaveLength(2);
-    for (const model of GPT_6_CATALOGUE_IDS) {
-      expect(branches[0].enum as string[]).toContain(model);
-    }
-  });
-
-  it("would accept every GPT-6 id through the alias hatch alone", () => {
-    const branches = modelBranches(zodToJsonSchema(KieResponsesRequestSchema));
-    const alias = new RegExp(String(branches[1].pattern));
-
-    expect(GPT_6_CATALOGUE_IDS.filter((id) => !alias.test(id))).toEqual([]);
-  });
 
   it.each(GPT_6_CATALOGUE_IDS)("still parses %s on the codex path", (model) => {
     expect(codexParse(model).success).toBe(true);

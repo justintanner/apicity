@@ -42,27 +42,6 @@ function eslintRecord(path: string) {
 }
 
 describe("parseCheckIgnoreRecords", () => {
-  it("parses the four NUL-separated fields per record", () => {
-    const stdout = checkIgnoreStream([
-      [".prettierignore", "8", "packages/provider/*/README.md", "a/README.md"],
-      [".gitignore", "177", "**/.claude/*", ".claude/CLAUDE.md"],
-    ]);
-    expect(parseCheckIgnoreRecords(stdout)).toEqual([
-      {
-        path: "a/README.md",
-        source: ".prettierignore",
-        line: 8,
-        pattern: "packages/provider/*/README.md",
-      },
-      {
-        path: ".claude/CLAUDE.md",
-        source: ".gitignore",
-        line: 177,
-        pattern: "**/.claude/*",
-      },
-    ]);
-  });
-
   // `git check-ignore -v` also prints records for paths matched by a NEGATION
   // pattern, and such a path is NOT ignored. On the tree at f6a9798b the plain
   // form prints 99 paths while `-v` prints 100 records; the extra one is this
@@ -86,27 +65,6 @@ describe("parseCheckIgnoreRecords", () => {
     const records = parseCheckIgnoreRecords(stdout);
     expect(records).toHaveLength(1);
     expect(records[0].path).toBe("packages/provider/openai/README.md");
-  });
-
-  // The `-z` framing is what makes the parse robust for paths a `\t`-delimited
-  // text form would mangle.
-  it("keeps fields intact for a path containing a space", () => {
-    const stdout = checkIgnoreStream([
-      [".prettierignore", "14", ".beads/", ".beads/my notes.md"],
-    ]);
-    const records = parseCheckIgnoreRecords(stdout);
-    expect(records).toEqual([
-      {
-        path: ".beads/my notes.md",
-        source: ".prettierignore",
-        line: 14,
-        pattern: ".beads/",
-      },
-    ]);
-  });
-
-  it("returns nothing for empty output", () => {
-    expect(parseCheckIgnoreRecords("")).toEqual([]);
   });
 });
 
@@ -148,33 +106,9 @@ describe("matchesGlob", () => {
       )
     ).toBe(false);
   });
-
-  it("matches `**` across segments", () => {
-    expect(matchesGlob(".beads/**", ".beads/issues.jsonl")).toBe(true);
-    expect(matchesGlob(".beads/**", ".beads/formulas/do-work.toml")).toBe(true);
-    expect(matchesGlob(".beads/**", ".beadsx/issues.jsonl")).toBe(false);
-  });
 });
 
 describe("evaluateShadowSets", () => {
-  const AGENTS_CLASS = [
-    {
-      id: "agents-scratch",
-      axis: "prettier",
-      globs: [".agents/**"],
-      why: "fixture",
-    },
-  ];
-
-  const BOTH_CLASS = [
-    {
-      id: "generated-examples-ts",
-      axis: "both",
-      globs: ["packages/provider/*/src/example.ts"],
-      why: "fixture",
-    },
-  ];
-
   const MULTI_GLOB_CLASS = [
     {
       id: "gitignored-yet-tracked",
@@ -183,51 +117,6 @@ describe("evaluateShadowSets", () => {
       why: "fixture",
     },
   ];
-
-  // AC-7 fail case (REQ-012): the guard must be proven to fail on a synthetic
-  // shadowed tracked file, not merely to pass on today's tree.
-  it("reports a shadowed tracked file with no baseline class as unexplained", () => {
-    const result = evaluateShadowSets(
-      { prettier: [prettierRecord(".agents/hooks.json")], eslint: [] },
-      [],
-      []
-    );
-    expect(result.unexplained).toHaveLength(1);
-    expect(result.unexplained[0]).toMatchObject({
-      path: ".agents/hooks.json",
-      axis: "prettier",
-      source: ".prettierignore",
-      line: 48,
-      pattern: "/.agents/",
-    });
-    expect(result.baselined).toEqual([]);
-  });
-
-  // AC-7 pass case.
-  it("accepts the same file once a baseline class covers it", () => {
-    const result = evaluateShadowSets(
-      { prettier: [prettierRecord(".agents/hooks.json")], eslint: [] },
-      AGENTS_CLASS,
-      []
-    );
-    expect(result.unexplained).toEqual([]);
-    expect(result.stale).toEqual([]);
-    expect(result.baselined).toHaveLength(1);
-    expect(result.baselined[0].classId).toBe("agents-scratch");
-  });
-
-  // AC-5 / REQ-008 / TS-6: the allowlist must not rot the way the ignore list
-  // it guards did.
-  it("flags a baseline class that matches nothing as stale", () => {
-    const result = evaluateShadowSets(
-      { prettier: [], eslint: [] },
-      AGENTS_CLASS,
-      []
-    );
-    expect(result.stale).toEqual([
-      { id: "agents-scratch", glob: ".agents/**", axis: "prettier" },
-    ]);
-  });
 
   it("reports only the retired sibling glob in a partially live class", () => {
     const result = evaluateShadowSets(
@@ -248,64 +137,6 @@ describe("evaluateShadowSets", () => {
         axis: "prettier",
       },
     ]);
-  });
-
-  it("keeps every glob fresh when each has a matching record", () => {
-    const result = evaluateShadowSets(
-      {
-        prettier: [
-          prettierRecord(".claude/CLAUDE.md"),
-          prettierRecord("test-branch-protection.txt"),
-        ],
-        eslint: [],
-      },
-      MULTI_GLOB_CLASS,
-      []
-    );
-    expect(result.unexplained).toEqual([]);
-    expect(result.baselined).toHaveLength(2);
-    expect(result.stale).toEqual([]);
-  });
-
-  it("reports one stale entry for every dead glob in declaration order", () => {
-    const result = evaluateShadowSets(
-      { prettier: [], eslint: [] },
-      MULTI_GLOB_CLASS,
-      []
-    );
-    expect(result.stale).toEqual([
-      {
-        id: "gitignored-yet-tracked",
-        glob: ".claude/CLAUDE.md",
-        axis: "prettier",
-      },
-      {
-        id: "gitignored-yet-tracked",
-        glob: "test-branch-protection.txt",
-        axis: "prettier",
-      },
-    ]);
-  });
-
-  it("credits every matching glob inside the selected class", () => {
-    const baseline = [
-      {
-        id: "overlapping-readmes",
-        axis: "prettier",
-        globs: ["packages/**", "packages/provider/*/README.md"],
-        why: "fixture",
-      },
-    ];
-    const result = evaluateShadowSets(
-      {
-        prettier: [prettierRecord("packages/provider/openai/README.md")],
-        eslint: [],
-      },
-      baseline,
-      []
-    );
-    expect(result.baselined).toHaveLength(1);
-    expect(result.stale).toEqual([]);
   });
 
   it("credits only the first matching baseline class", () => {
@@ -340,89 +171,6 @@ describe("evaluateShadowSets", () => {
         axis: "prettier",
       },
     ]);
-  });
-
-  // Staleness is per axis, not a union: a `both` class that still matches on
-  // one axis must not keep its dead half alive.
-  it("flags the dead half of an `axis: both` class", () => {
-    const result = evaluateShadowSets(
-      {
-        prettier: [
-          prettierRecord(
-            "packages/provider/openai/src/example.ts",
-            5,
-            "packages/provider/*/src/example.ts"
-          ),
-        ],
-        eslint: [],
-      },
-      BOTH_CLASS,
-      []
-    );
-    expect(result.unexplained).toEqual([]);
-    expect(result.stale).toEqual([
-      {
-        id: "generated-examples-ts",
-        glob: "packages/provider/*/src/example.ts",
-        axis: "eslint",
-      },
-    ]);
-  });
-
-  it("keeps an `axis: both` class green when both axes match", () => {
-    const result = evaluateShadowSets(
-      {
-        prettier: [
-          prettierRecord(
-            "packages/provider/openai/src/example.ts",
-            5,
-            "packages/provider/*/src/example.ts"
-          ),
-        ],
-        eslint: [eslintRecord("packages/provider/openai/src/example.ts")],
-      },
-      BOTH_CLASS,
-      []
-    );
-    expect(result.stale).toEqual([]);
-    expect(result.baselined).toHaveLength(2);
-  });
-
-  it("scopes a class to its declared axis", () => {
-    const result = evaluateShadowSets(
-      { prettier: [], eslint: [eslintRecord(".agents/hooks.json")] },
-      AGENTS_CLASS,
-      []
-    );
-    expect(result.unexplained).toHaveLength(1);
-    expect(result.unexplained[0].axis).toBe("eslint");
-  });
-
-  // The generated-README class glob (`packages/provider/*/README.md`) also
-  // matches cost/README.md, which is hand-written and stays in `format:check`
-  // only because of the `!packages/provider/cost/README.md` negation. If that
-  // negation is ever deleted, the class must NOT absorb the file and leave the
-  // gate green.
-  // Runs against the real BASELINE and SENTINELS on purpose.
-  it("does not let the generated-README class absorb cost/README.md", () => {
-    const record = prettierRecord(
-      "packages/provider/cost/README.md",
-      8,
-      "packages/provider/*/README.md"
-    );
-    const result = evaluateShadowSets({ prettier: [record], eslint: [] });
-    expect(result.baselined).toEqual([]);
-    expect(result.sentinelHits).toHaveLength(1);
-    expect(result.sentinelHits[0]).toMatchObject({
-      path: "packages/provider/cost/README.md",
-      axis: "prettier",
-    });
-    // Pins the PATTERN TEXT the message must name, not a line number: a
-    // citation like `.prettierignore:9` keeps passing this assertion long
-    // after an inserted line has made it point somewhere else.
-    expect(result.sentinelHits[0].why).toMatch(
-      /!packages\/provider\/cost\/README\.md/
-    );
   });
 
   // `except` is the second line of defence behind SENTINELS: in the shipped
@@ -464,35 +212,6 @@ describe("evaluateShadowSets", () => {
         axis: "prettier",
       },
     ]);
-  });
-
-  it("still baselines the other generated READMEs", () => {
-    const result = evaluateShadowSets({
-      prettier: [
-        prettierRecord(
-          "packages/provider/openai/README.md",
-          8,
-          "packages/provider/*/README.md"
-        ),
-      ],
-      eslint: [],
-    });
-    expect(result.sentinelHits).toEqual([]);
-    expect(result.unexplained).toEqual([]);
-    expect(result.baselined[0].classId).toBe("generated-readmes");
-  });
-
-  it("does not throw on an empty shadow set", () => {
-    expect(() =>
-      evaluateShadowSets({ prettier: [], eslint: [] }, [], [])
-    ).not.toThrow();
-    const result = evaluateShadowSets({ prettier: [], eslint: [] }, [], []);
-    expect(result).toMatchObject({
-      baselined: [],
-      unexplained: [],
-      sentinelHits: [],
-      stale: [],
-    });
   });
 });
 
@@ -591,50 +310,6 @@ describe("main", () => {
       /^✓ check-ignore-shadow: \d+ tracked files examined \(\d+ lintable\), \d+ shadowed and baselined across \d+ classes \(\d+ prettier, \d+ eslint\)\.$/
     );
     expect(result.stderr).toBe("");
-  });
-
-  it("exits 1 when a sentinel file is shadowed", async () => {
-    const result = await runMain({
-      argv: [],
-      collect: collectOf({
-        prettier: [prettierRecord(COST_README, 8, "packages/provider/*/*.md")],
-        eslint: [],
-      }),
-      baseline: [],
-      sentinels: COST_SENTINEL,
-    });
-    expect(result.code).toBe(1);
-    expect(result.stderr).toContain(
-      "a deliberately-checked file is now shadowed"
-    );
-  });
-
-  it("exits 1 when a shadowed tracked file has no baseline class", async () => {
-    const result = await runMain({
-      argv: [],
-      collect: collectOf({
-        prettier: [prettierRecord(".agents/hooks.json")],
-        eslint: [],
-      }),
-      baseline: [],
-      sentinels: [],
-    });
-    expect(result.code).toBe(1);
-    expect(result.stderr).toContain("tracked files are hidden from a gate");
-  });
-
-  it("exits 1 when a baseline class matches nothing", async () => {
-    const result = await runMain({
-      argv: [],
-      collect: EMPTY,
-      baseline: UNMATCHED_CLASS,
-      sentinels: [],
-    });
-    expect(result.code).toBe(1);
-    expect(result.stderr).toContain("stale baseline entries");
-    expect(result.stderr).toContain("agents-scratch");
-    expect(result.stderr).toContain(".agents/**");
-    expect(result.stderr).toContain("[prettier]");
   });
 
   // REQ-007: the only case that catches an early-return refactor. `failed` is

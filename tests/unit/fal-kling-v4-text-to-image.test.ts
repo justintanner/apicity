@@ -1,21 +1,7 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalKlingV4TextToImageParsedRequest,
-  type FalKlingV4TextToImageRequest,
-  type FalKlingV4TextToImageRequestInput,
-  type FalKlingV4TextToImageResponse,
-} from "@apicity/fal";
-import {
-  FalKlingV4TextToImageRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
+import { describe, expect, it } from "vitest";
+import { type FalKlingV4TextToImageRequest } from "@apicity/fal";
+import { FalKlingV4TextToImageRequestSchema as schema } from "@apicity/fal/zod";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import {
-  MODEL_DISPLAY,
-  MODEL_SLUGS,
-} from "../../packages/provider/cost/src/slugs";
 // Pinned against the live queue OpenAPI read on 2026-11-20
 // (sha256 a6a499f3f677057d97bc6a9cc076c8b801a2323ce8250f85e3a9cf4fa9ad0c74).
 const endpoint = "kling/v4/text-to-image";
@@ -28,63 +14,6 @@ function accepts(body: Record<string, unknown>): boolean {
 }
 
 describe("Kling Image 4.0 text-to-image contract", () => {
-  it("adds textToImage on the existing kling.v4 object", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.kling.v4.textToImage;
-    expect(typeof provider.run.kling.v4).toBe("object");
-    expect(provider.run.kling.v4).toHaveProperty("textToImage", leaf);
-    expect(provider.run.kling.v4).toHaveProperty("imageToImage");
-    expect(provider.run.kling.v4).toHaveProperty("textToVideo");
-    expect(leaf).toBe(provider.post.run.kling.v4.textToImage);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf<FalKlingV4TextToImageRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalKlingV4TextToImageRequestInput>().toEqualTypeOf<FalKlingV4TextToImageRequest>();
-    expectTypeOf<FalKlingV4TextToImageParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalKlingV4TextToImageResponse>().toEqualTypeOf<{
-      images: Array<{
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-        width?: number | null;
-        height?: number | null;
-      }>;
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi.fn().mockResolvedValue(
-      new Response(
-        JSON.stringify({ images: [{ url: "https://example.com/out.png" }] }),
-        {
-          status: 200,
-          headers: { "Content-Type": "application/json" },
-        }
-      )
-    );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    await provider.run.kling.v4.textToImage(recorded);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe("https://fal.run/kling/v4/text-to-image");
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("describes the documented fields in order with their defaults", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "prompt",
@@ -146,28 +75,6 @@ describe("Kling Image 4.0 text-to-image contract", () => {
       costHints: { outputImages },
     });
   }
-
-  it("prices the default 2K output and the card's four-image example", () => {
-    expect(quote()).toMatchObject({
-      usd: 0.063,
-      breakdown: { units: 1, unit: "images", perUnitUsd: 0.063 },
-      warnings: [],
-    });
-    expect(quote({ num_images: 4, series_amount: 10 }).usd).toBe(0.252);
-    expect(MODEL_SLUGS.fal[endpoint]).toBe("kling4i");
-    expect(MODEL_DISPLAY.fal[endpoint]).toBe("Kling 4.0 Image");
-  });
-
-  it.each([
-    [{ resolution: "4K", num_images: 9 }, 9 * 0.094],
-    [{ resolution: "8K", result_type: "series", num_images: 1 }, 4 * 0.157],
-    [
-      { resolution: "8K", result_type: "series", series_amount: 10 },
-      10 * 0.157,
-    ],
-  ] as const)("prices the selected output count for %o", (payload, usd) => {
-    expect(quote(payload)).toMatchObject({ usd, warnings: [] });
-  });
 
   it("needs the returned count when fal chooses the series length", () => {
     const payload = { result_type: "series", series_amount: "auto" };

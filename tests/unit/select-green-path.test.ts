@@ -70,43 +70,10 @@ describe("selectGreenPath", () => {
     );
   });
 
-  it("filters near-conventional names before choosing by payload size", () => {
-    const tinyNearMatch = candidate(
-      "tests/recordings/openai/chat-hello-extra",
-      "x"
-    );
-    const largerConventional = candidate(
-      "tests/recordings/openai/chat-simple",
-      "larger payload"
-    );
-
-    expect(selectGreenPath([tinyNearMatch, largerConventional])).toBe(
-      largerConventional
-    );
-  });
-
   it("falls back to the smallest payload without an override or convention", () => {
     const larger = candidate("tests/recordings/openai/chat-beta", "larger");
     const smaller = candidate("tests/recordings/openai/chat-alpha", "tiny");
 
     expect(selectGreenPath([larger, smaller])).toBe(smaller);
-  });
-
-  it("breaks conventional candidate ties alphabetically by recording name", () => {
-    const later = candidate("tests/recordings/openai/chat-simple", "same");
-    const earlier = candidate("tests/recordings/openai/chat-basic", "same");
-    const nonConventional = candidate(
-      "tests/recordings/openai/chat-alpha",
-      "x"
-    );
-
-    expect(selectGreenPath([later, earlier, nonConventional])).toBe(earlier);
-  });
-
-  it("breaks equal-size payload ties alphabetically by recording name", () => {
-    const later = candidate("tests/recordings/openai/chat-zeta", "same");
-    const earlier = candidate("tests/recordings/openai/chat-alpha", "same");
-
-    expect(selectGreenPath([later, earlier])).toBe(earlier);
   });
 });

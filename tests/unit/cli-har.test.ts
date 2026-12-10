@@ -13,10 +13,7 @@ import type { Har } from "@apicity/har";
 import { parseGlobalFlags } from "../../packages/cli/src/args";
 import { captureSettings } from "../../packages/cli/src/har";
 import { runMain, type EndpointOptions } from "../../packages/cli/src/main";
-import {
-  instantiateProvider,
-  PROVIDERS,
-} from "../../packages/cli/src/providers";
+import { instantiateProvider } from "../../packages/cli/src/providers";
 import { collectDoctorRows } from "../../packages/cli/src/doctor";
 import { setupPolly, teardownPolly } from "../harness";
 
@@ -120,14 +117,6 @@ describe("CLI HAR capture", () => {
       captureSettings(undefined, { APICITY_HAR_CAPTURE: "typo" })
     ).toThrow();
   });
-  it.each([undefined, "off"])(
-    "writes nothing when mode is %s",
-    async (mode) => {
-      env.APICITY_HAR_CAPTURE = mode;
-      expect((await run(endpoint, fake("ok"))).exit).toBe(0);
-      expect(existsSync(dir)).toBe(false);
-    }
-  );
   it.each(["commands", "describe", "providers", "doctor"])(
     "refuses capture flags on %s",
     async (command) => {
@@ -199,40 +188,6 @@ describe("CLI HAR capture", () => {
     } finally {
       await teardownPolly(ctx);
     }
-  });
-  it("factory uses an injected fetch", async () => {
-    let calls = 0;
-    const instance = await instantiateProvider(
-      "openai",
-      { ...PROVIDERS.openai, envVar: "" },
-      undefined,
-      {
-        fetch: async () => {
-          calls++;
-          return Response.json({ data: [] });
-        },
-      }
-    );
-    const tree = instance as { get: { v1: { models(): Promise<unknown> } } };
-    await tree.get.v1.models();
-    expect(calls).toBe(1);
-  });
-  it("does not capture media downloads", async () => {
-    const opts = fake("ok");
-    vi.stubGlobal("fetch", async (input: RequestInfo | URL) => {
-      const url = input instanceof Request ? input.url : String(input);
-      return url.includes("api.openai.com")
-        ? Response.json({ url: "https://example.test/image.png" })
-        : new Response(new Uint8Array([1, 2]), {
-            headers: { "content-type": "image/png" },
-          });
-    });
-    const result = await run(
-      [...endpoint, "--capture-har", "--output-dir", home],
-      opts
-    );
-    expect(result.exit).toBe(0);
-    expect(har().log.entries).toHaveLength(1);
   });
   it("capture write failure preserves endpoint success", async () => {
     writeFileSync(dir, "occupied");

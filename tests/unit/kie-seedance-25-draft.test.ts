@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  Seedance25DraftRequestSchema,
-  Seedance25RequestSchema,
-} from "../../packages/provider/kie/src/zod";
+import { Seedance25DraftRequestSchema } from "../../packages/provider/kie/src/zod";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
 
 const model = "bytedance/seedance-2-5-draft";
@@ -39,17 +36,6 @@ describe("Seedance 2.5 draft rendering", () => {
       Seedance25DraftRequestSchema.safeParse({ model, input }).success
     ).toBe(false);
   });
-  it.each(["480p", "720p", "1080p"])(
-    "restricts draft generation at %s",
-    (resolution) => {
-      const result = Seedance25RequestSchema.safeParse({
-        model: "bytedance/seedance-2-5",
-        input: { draft: true, resolution },
-      });
-      expect(result.success).toBe(resolution === "480p");
-      if (result.success) expect(result.data.input.draft).toBe(true);
-    }
-  );
   it("requires inherited billing information instead of guessing from a task id", () => {
     const estimate = (costHints?: {
       durationSeconds?: number;

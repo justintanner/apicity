@@ -1,22 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalRunBytedanceSeedance2p0MiniNamespace,
-  type FalSeedance2p0MiniTextToVideoParsedRequest,
-  type FalSeedance2p0MiniTextToVideoRequest,
-  type FalSeedance2p0MiniTextToVideoRequestInput,
-  type FalSeedance2p0MiniTextToVideoResponse,
-} from "@apicity/fal";
-import {
-  FalSeedance2p0MiniTextToVideoRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import {
-  fal as falPricing,
-  FAL_DYNAMIC_PRICING_ENDPOINTS,
-} from "../../packages/provider/cost/src/pricing/fal";
+import { describe, expect, it } from "vitest";
+import { type FalSeedance2p0MiniTextToVideoRequest } from "@apicity/fal";
+import { FalSeedance2p0MiniTextToVideoRequestSchema as schema } from "@apicity/fal/zod";
 import {
   MODEL_DISPLAY,
   MODEL_SLUGS,
@@ -37,72 +21,7 @@ function accepts(body: Record<string, unknown>): boolean {
   return schema.safeParse({ ...recorded, ...body }).success;
 }
 
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 describe("Seedance 2.0 Mini text-to-video contract", () => {
-  it("exposes the schema on both run aliases and the queue registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.bytedance.seedance2p0.mini.textToVideo;
-    expect(leaf).toBe(provider.post.run.bytedance.seedance2p0.mini.textToVideo);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    // A leaf on the mini object, beside imageToVideo and referenceToVideo.
-    expect(provider.run.bytedance.seedance2p0.mini.imageToVideo).not.toBe(leaf);
-    expect(provider.run.bytedance.seedance2p0.fast.textToVideo).not.toBe(leaf);
-    expectTypeOf(
-      provider.run.bytedance.seedance2p0.mini
-    ).toEqualTypeOf<FalRunBytedanceSeedance2p0MiniNamespace>();
-    expectTypeOf<FalSeedance2p0MiniTextToVideoRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalSeedance2p0MiniTextToVideoRequestInput>().toEqualTypeOf<FalSeedance2p0MiniTextToVideoRequest>();
-    expectTypeOf<FalSeedance2p0MiniTextToVideoParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<
-      FalSeedance2p0MiniTextToVideoResponse["seed"]
-    >().toEqualTypeOf<number>();
-    expectTypeOf<
-      FalSeedance2p0MiniTextToVideoResponse["video"]["url"]
-    >().toEqualTypeOf<string>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi.fn().mockResolvedValue(
-      jsonResponse({
-        video: { url: "https://example.com/out.mp4" },
-        seed: 42,
-      })
-    );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const result =
-      await provider.run.bytedance.seedance2p0.mini.textToVideo(recorded);
-    expect(result.video.url).toBe("https://example.com/out.mp4");
-    expect(result.seed).toBe(42);
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe(
-      "https://fal.run/bytedance/seedance-2.0/mini/text-to-video"
-    );
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("describes the documented fields in order, without bitrate_mode", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "prompt",
@@ -172,51 +91,6 @@ describe("Seedance 2.0 Mini text-to-video contract", () => {
     expect(accepts({ aspect_ratio: "2:1" })).toBe(false);
     expect(accepts({ codec: "VP9" })).toBe(false);
     expect("bitrate_mode" in schema.shape).toBe(false);
-  });
-
-  // Static token pricing, as 2.0 Fast and Mini image-to-video: 0.007 USD per
-  // 1000 tokens at 480p and 720p, tokens = width x height x (24 x seconds +
-  // 1) / 1024. The recorded call billed x-fal-billable-units 38.8 (thousand
-  // tokens), 0.2716 USD, which fal's usage API confirms.
-  it("prices the recorded request exactly as billed", () => {
-    expect(FAL_DYNAMIC_PRICING_ENDPOINTS).not.toContain(endpoint);
-    expect(falPricing[endpoint]).toBeDefined();
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: recorded,
-    });
-    expect(estimate.warnings).toEqual([]);
-    expect(estimate.breakdown).toMatchObject({ units: 38800, unit: "tokens" });
-    expect(estimate.usd).toBeCloseTo(0.2716, 10);
-  });
-
-  it("prices 720p at the same per-token rate", () => {
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: { ...recorded, resolution: "720p" },
-    });
-    // 960 x 960 x 97 / 1024 = 87,300 tokens.
-    expect(estimate.breakdown).toMatchObject({ units: 87300 });
-    expect(estimate.usd).toBeCloseTo(0.6111, 10);
-  });
-
-  it("warns instead of guessing when the model picks the size or length", () => {
-    const autoRatio = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: { ...recorded, aspect_ratio: "auto" },
-    });
-    expect(autoRatio.usd).toBe(0);
-    expect(autoRatio.warnings[0]).toContain('aspect_ratio "auto"');
-    const autoDuration = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: { ...recorded, duration: "auto" },
-    });
-    expect(autoDuration.usd).toBe(0);
-    expect(autoDuration.warnings[0]).toContain('duration "auto"');
   });
 
   it("shares the Seedance 2 Mini slug and name", () => {

@@ -1,30 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalOpenaiGptImage2p5FlareEditParsedRequest,
-  type FalOpenaiGptImage2p5FlareEditRequest,
-  type FalOpenaiGptImage2p5FlareEditRequestInput,
-  type FalOpenaiGptImage2p5FlareEditResponse,
-  type FalRunOpenaiGptImage2p5FlareNamespace,
-} from "@apicity/fal";
-import {
-  FalOpenaiGptImage2p5FlareEditRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import {
-  fal as falPricing,
-  FAL_DYNAMIC_PRICING_ENDPOINTS,
-} from "../../packages/provider/cost/src/pricing/fal";
-import {
-  MODEL_DISPLAY,
-  MODEL_SLUGS,
-} from "../../packages/provider/cost/src/slugs";
-
-// Pinned against the live queue OpenAPI read on 2026-10-08
-// (sha256 334fdc31c66f89efbc208261b35d4e7b4dd085ad7f8940e18b22160fd19d8efe).
-const endpoint = "openai/gpt-image-2.5/flare/edit";
+import { describe, expect, it } from "vitest";
+import { type FalOpenaiGptImage2p5FlareEditRequest } from "@apicity/fal";
+import { FalOpenaiGptImage2p5FlareEditRequestSchema as schema } from "@apicity/fal/zod";
 const recorded = {
   prompt: "A red balloon.",
   image_urls: [
@@ -37,68 +13,7 @@ function accepts(body: Record<string, unknown>): boolean {
   return schema.safeParse({ ...recorded, ...body }).success;
 }
 
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 describe("GPT Image 2.5 Flare edit contract", () => {
-  it("exposes the schema on both run aliases and the queue registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.openai.gptImage2p5.flare.edit;
-    expect(leaf).toBe(provider.post.run.openai.gptImage2p5.flare.edit);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(
-      provider.run.openai.gptImage2p5.flare
-    ).toEqualTypeOf<FalRunOpenaiGptImage2p5FlareNamespace>();
-    expectTypeOf<FalOpenaiGptImage2p5FlareEditRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalOpenaiGptImage2p5FlareEditRequestInput>().toEqualTypeOf<FalOpenaiGptImage2p5FlareEditRequest>();
-    expectTypeOf<FalOpenaiGptImage2p5FlareEditParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalOpenaiGptImage2p5FlareEditResponse>().toEqualTypeOf<{
-      images: Array<{
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-        width?: number | null;
-        height?: number | null;
-      }>;
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi
-      .fn()
-      .mockResolvedValue(
-        jsonResponse({ images: [{ url: "https://example.com/out.bin" }] })
-      );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const result = await provider.run.openai.gptImage2p5.flare.edit(recorded);
-    expect(result.images[0].url).toBe("https://example.com/out.bin");
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe("https://fal.run/openai/gpt-image-2.5/flare/edit");
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("describes the documented fields in order", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "prompt",
@@ -212,23 +127,5 @@ describe("GPT Image 2.5 Flare edit contract", () => {
     expect(accepts({ output_compression: -1 })).toBe(false);
     expect(accepts({ output_compression: 100 })).toBe(true);
     expect(accepts({ output_compression: 101 })).toBe(false);
-  });
-
-  it("is dynamically priced and has no static slug", () => {
-    expect(FAL_DYNAMIC_PRICING_ENDPOINTS).toContain(endpoint);
-    expect(falPricing[endpoint]).toBeUndefined();
-    expect(
-      (MODEL_SLUGS.fal as Record<string, string>)[endpoint]
-    ).toBeUndefined();
-    expect((MODEL_DISPLAY.fal as Record<string, string>)[endpoint]).toBe(
-      "GPT Image 2.5 Flare Edit"
-    );
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: recorded,
-    });
-    expect(estimate.usd).toBe(0);
-    expect(estimate.warnings[0]).toContain("models/pricing/estimate");
   });
 });

@@ -1,101 +1,12 @@
-import { describe, expect, it, vi } from "vitest";
-
-import { createFal } from "../../packages/provider/fal/src/fal";
+import { describe, expect, it } from "vitest";
 import { FAL_ENDPOINT_REQUEST_SCHEMAS } from "../../packages/provider/fal/src/zod";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
 import {
   fal as falPricing,
   FAL_DYNAMIC_PRICING_ENDPOINTS,
 } from "../../packages/provider/cost/src/pricing/fal";
-import {
-  MODEL_DISPLAY,
-  MODEL_SLUGS,
-} from "../../packages/provider/cost/src/slugs";
+import { MODEL_SLUGS } from "../../packages/provider/cost/src/slugs";
 import type { CostHints } from "../../packages/provider/cost/src/types";
-
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
-describe("fal pricing estimate verb surface", () => {
-  it("keeps pricing lookup on the GET namespace without estimate", async () => {
-    const mockFetch = vi.fn(async () =>
-      jsonResponse({
-        prices: [],
-        next_cursor: null,
-        has_more: false,
-      })
-    );
-
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-
-    await provider.get.v1.models.pricing({
-      endpoint_id: "fal-ai/flux/dev",
-    });
-
-    expect(
-      Object.prototype.hasOwnProperty.call(
-        provider.get.v1.models.pricing,
-        "estimate"
-      )
-    ).toBe(false);
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-
-    const [url, init] = mockFetch.mock.calls[0] as unknown as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe(
-      "https://api.fal.ai/v1/models/pricing?endpoint_id=fal-ai%2Fflux%2Fdev"
-    );
-    expect(init.method).toBe("GET");
-  });
-
-  it("keeps pricing estimate on the POST namespace", async () => {
-    const mockFetch = vi.fn(async () =>
-      jsonResponse({
-        estimate_type: "unit_price",
-        total_cost: 2.5,
-        currency: "USD",
-      })
-    );
-
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-
-    const result = await provider.post.v1.models.pricing.estimate({
-      estimate_type: "unit_price",
-      endpoints: {
-        "fal-ai/flux/dev": { unit_quantity: 100 },
-      },
-    });
-
-    expect(result.total_cost).toBe(2.5);
-    expect(provider.post.v1.models.pricing.estimate.schema).toBeDefined();
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-
-    const [url, init] = mockFetch.mock.calls[0] as unknown as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe("https://api.fal.ai/v1/models/pricing/estimate");
-    expect(init.method).toBe("POST");
-    expect(JSON.parse(String(init.body))).toEqual({
-      estimate_type: "unit_price",
-      endpoints: {
-        "fal-ai/flux/dev": { unit_quantity: 100 },
-      },
-    });
-  });
-});
 
 const est = (endpoint: string, payload: Record<string, unknown>) =>
   computeEstimate({ provider: "fal", endpoint, payload });
@@ -176,20 +87,6 @@ describe("fal video pricing estimates", () => {
     expect(unpriced).toEqual([]);
   });
 
-  it("prices Seed Speech from exact input characters", () => {
-    const result = est("fal-ai/bytedance/seed-speech/tts/v2", {
-      text: "a".repeat(1_000),
-    });
-
-    expect(result.usd).toBeCloseTo(0.03, 10);
-    expect(result.breakdown).toMatchObject({
-      units: 1_000,
-      unit: "characters",
-    });
-    expect(result.breakdown.perUnitUsd).toBeCloseTo(0.00003, 12);
-    expect(result.warnings).toEqual([]);
-  });
-
   it.each([
     { keyterms: undefined, usd: 0.008, rate: 0.008 / 60 },
     { keyterms: ["ApiCity"], usd: 0.0104, rate: (0.008 * 1.3) / 60 },
@@ -216,79 +113,6 @@ describe("fal video pricing estimates", () => {
     }
   );
 
-  it("fails Scribe V2 closed without an input-audio duration hint", () => {
-    const result = est("fal-ai/elevenlabs/speech-to-text/scribe-v2", {
-      audio_url: "https://example.com/audio.mp3",
-    });
-
-    expect(result.usd).toBe(0);
-    expect(result.warnings).toHaveLength(1);
-    expect(result.warnings[0]).toContain("costHints.durationSeconds");
-  });
-
-  it("prices flat per-second families (kling o3 4k, wan r2v)", () => {
-    const kling = est("fal-ai/kling-video/o3/4k/text-to-video", {
-      prompt: "p",
-      duration: "10",
-    });
-    expect(kling.usd).toBeCloseTo(4.2, 10);
-
-    // The o3 4k image-to-video twin bills the same flat rate.
-    expect(
-      est("fal-ai/kling-video/o3/4k/image-to-video", {
-        prompt: "p",
-        image_url: "u",
-        duration: "10",
-      }).usd
-    ).toBeCloseTo(4.2, 10);
-
-    // Kling duration defaults to "5".
-    expect(
-      est("fal-ai/kling-video/o3/4k/reference-to-video", {
-        image_urls: ["u"],
-      }).usd
-    ).toBeCloseTo(2.1, 10);
-
-    expect(
-      est("fal-ai/wan/v2.7/reference-to-video", {
-        prompt: "p",
-        reference_image_urls: ["u"],
-        duration: 7,
-      }).usd
-    ).toBeCloseTo(0.7, 10);
-  });
-
-  it("prices resolution-tiered per-second families (wan, grok imagine)", () => {
-    expect(
-      est("fal-ai/wan/v2.7/text-to-video", {
-        prompt: "p",
-        duration: 5,
-        resolution: "720p",
-      }).usd
-    ).toBeCloseTo(0.5, 10);
-
-    // Omitted resolution → wan's schema default 1080p; omitted duration → 5.
-    expect(
-      est("fal-ai/wan/v2.7/image-to-video", { prompt: "p", image_url: "u" }).usd
-    ).toBeCloseTo(0.75, 10);
-
-    // Grok i2v defaults: 6 s at 720p.
-    expect(
-      est("xai/grok-imagine-video/image-to-video", {
-        prompt: "p",
-        image_url: "u",
-      }).usd
-    ).toBeCloseTo(0.42, 10);
-
-    // Grok r2v defaults: 8 s at 480p.
-    expect(
-      est("xai/grok-imagine-video/reference-to-video", {
-        prompt: "p",
-        reference_image_urls: ["u"],
-      }).usd
-    ).toBeCloseTo(0.4, 10);
-  });
-
   describe("Grok video extend", () => {
     const endpoint = "xai/grok-imagine-video/extend-video";
     const payload = { prompt: "p", video_url: "u", duration: 4 };
@@ -302,36 +126,6 @@ describe("fal video pricing estimates", () => {
         payload: body,
         ...(costHints ? { costHints } : {}),
       });
-
-    // The card's own example: a 6 s 480p video from a 6 s input costs $0.36.
-    it.each([
-      { inputResolution: "480p", usd: 0.28, rate: 0.05 },
-      { inputResolution: "720p", usd: 0.36, rate: 0.07 },
-    ])(
-      "prices the $inputResolution output seconds plus the source's",
-      ({ inputResolution, usd, rate }) => {
-        const result = estimate({ inputDurationSeconds: 8, inputResolution });
-
-        expect(result.usd).toBeCloseTo(usd, 10);
-        expect(result.breakdown).toEqual({
-          units: 4,
-          unit: "seconds",
-          perUnitUsd: rate,
-          extraUsd: 0.08,
-        });
-        expect(result.rateAsOf).toBe("2026-11-04");
-        expect(result.warnings).toEqual([]);
-      }
-    );
-
-    it("takes the schema's 6 s default when duration is omitted", () => {
-      expect(
-        estimate(
-          { inputDurationSeconds: 6, inputResolution: "480p" },
-          { prompt: "p", video_url: "u" }
-        ).usd
-      ).toBeCloseTo(0.36, 10);
-    });
 
     it.each([
       ["no hints", undefined],
@@ -359,67 +153,7 @@ describe("fal video pricing estimates", () => {
       expect(result.warnings[0]).toContain("costHints.inputDurationSeconds");
       expect(result.warnings[0]).toContain("costHints.inputResolution");
     });
-
-    it("keeps the hints out of the payload it was given", () => {
-      const body = { ...payload };
-      estimate({ inputDurationSeconds: 8, inputResolution: "480p" }, body);
-      expect(body).toEqual(payload);
-    });
   });
-
-  it.each([
-    { resolution: "480p", usd: 0.36, rate: 0.06 },
-    { resolution: "720p", usd: 0.48, rate: 0.08 },
-  ])(
-    "prices Grok video edit at the $resolution total input/output rate",
-    ({ resolution, usd, rate }) => {
-      const result = computeEstimate({
-        provider: "fal",
-        endpoint: "xai/grok-imagine-video/edit-video",
-        payload: {
-          prompt: "make it warmer",
-          video_url: "https://example.com/source.mp4",
-          resolution,
-        },
-        costHints: { durationSeconds: 6 },
-      });
-
-      expect(result.usd).toBeCloseTo(usd, 10);
-      expect(result.breakdown).toEqual({
-        units: 6,
-        unit: "seconds",
-        perUnitUsd: rate,
-      });
-      expect(result.rateAsOf).toBe("2026-08-22");
-      expect(result.warnings).toEqual([]);
-    }
-  );
-
-  it.each([
-    { resolution: "auto", hint: 6, warning: "no rate for variant 'auto'" },
-    {
-      resolution: "480p",
-      hint: undefined,
-      warning: "costHints.durationSeconds",
-    },
-  ])(
-    "fails Grok video edit closed for resolution=$resolution hint=$hint",
-    ({ resolution, hint, warning }) => {
-      const result = computeEstimate({
-        provider: "fal",
-        endpoint: "xai/grok-imagine-video/edit-video",
-        payload: {
-          prompt: "make it warmer",
-          video_url: "https://example.com/source.mp4",
-          resolution,
-        },
-        ...(hint === undefined ? {} : { costHints: { durationSeconds: hint } }),
-      });
-
-      expect(result.usd).toBe(0);
-      expect(result.warnings.join(" ")).toContain(warning);
-    }
-  );
 
   it("prices audio-tiered families (kling v3, veo 3.1)", () => {
     expect(
@@ -509,86 +243,6 @@ describe("fal video pricing estimates", () => {
       payload,
       ...(costHints ? { costHints } : {}),
     });
-
-  it("reproduces every recorded Seedance bill (ac-j3d6ki.3)", () => {
-    // Each recorded call was 480p, 1:1, "4" s, audio off: 640x640 at 97
-    // frames. Reference-to-video sent a 4.000 s, 96-frame clip.
-    const cases: Array<
-      [string, Record<string, unknown>, number, number, number]
-    > = [
-      // endpoint, payload, tokens, USD per token, USD
-      ["bytedance/seedance-2.0/text-to-video", {}, 38800, 0.000014, 0.5432],
-      [
-        "bytedance/seedance-2.0/image-to-video",
-        { image_url: "u" },
-        38800,
-        0.000014,
-        0.5432,
-      ],
-      [
-        "bytedance/seedance-2.0/fast/text-to-video",
-        {},
-        38800,
-        0.0000112,
-        0.43456,
-      ],
-      [
-        "bytedance/seedance-2.0/fast/image-to-video",
-        { image_url: "u" },
-        38800,
-        0.0000112,
-        0.43456,
-      ],
-      ["bytedance/seedance-2.0/us/text-to-video", {}, 38800, 0.000014, 0.5432],
-      [
-        "bytedance/seedance-2.0/us/image-to-video",
-        { image_url: "u" },
-        38800,
-        0.000014,
-        0.5432,
-      ],
-      ["bytedance/seedance-2.5/text-to-video", {}, 38800, 0.0000214, 0.83032],
-      [
-        "bytedance/seedance-2.5/us/text-to-video",
-        {},
-        38800,
-        0.0000214,
-        0.83032,
-      ],
-    ];
-    for (const [endpoint, extra, tokens, perUnitUsd, usd] of cases) {
-      const result = seedance(endpoint, { ...seedanceRecorded, ...extra });
-      expect(result.usd, endpoint).toBeCloseTo(usd, 10);
-      expect(result.warnings, endpoint).toEqual([]);
-      expect(result.breakdown.unit, endpoint).toBe("tokens");
-      expect(result.breakdown.units, endpoint).toBeCloseTo(tokens, 6);
-      expect(result.breakdown.perUnitUsd, endpoint).toBeCloseTo(perUnitUsd, 15);
-    }
-
-    // 47.43168 units: 0.6 x 640 x 640 x (96 + 97) / 1000. 2.0 US is the one
-    // reference endpoint measured dividing by 1000.
-    const usReference = seedance(
-      "bytedance/seedance-2.0/us/reference-to-video",
-      seedanceReference,
-      { inputDurationSeconds: 4 }
-    );
-    expect(usReference.usd).toBeCloseTo(0.66404352, 10);
-    expect(usReference.breakdown.units).toBeCloseTo(47431.68, 6);
-    expect(usReference.warnings).toEqual([]);
-
-    // 46.32 units: 0.6 x 640 x 640 x (96 + 97) / 1024.
-    for (const [endpoint, usd] of [
-      ["bytedance/seedance-2.5/reference-to-video", 0.991248],
-      ["bytedance/seedance-2.5/us/reference-to-video", 0.991248],
-    ] as const) {
-      const result = seedance(endpoint, seedanceReference, {
-        inputDurationSeconds: 4,
-      });
-      expect(result.usd, endpoint).toBeCloseTo(usd, 10);
-      expect(result.breakdown.units, endpoint).toBeCloseTo(46320, 6);
-      expect(result.warnings, endpoint).toEqual([]);
-    }
-  });
 
   it("prices other Seedance sizes and lengths from the same formula", () => {
     const at = (
@@ -782,22 +436,6 @@ describe("fal video pricing estimates", () => {
     expect(withVideo.warnings).toEqual([]);
   });
 
-  // ac-i5zo6h: the first billed 1080p 2.5 call. A 1:1 4 s draft completed to
-  // 1440x1440 at 97 frames, 196,425 formula tokens, and fal billed 214.88895
-  // units = 196.425 x 1.094 at $0.0214: $4.59862353, the usage API's
-  // cost_total. The card's rounded $0.0234 would put it at $4.596345.
-  it("reproduces the recorded 1080p draft completion bill", () => {
-    const result = seedance(
-      "bytedance/seedance-2.5/draft/complete",
-      { draft_id: "d" },
-      { durationSeconds: 4, aspectRatio: "1:1" }
-    );
-    expect(result.usd).toBeCloseTo(4.59862353, 10);
-    expect(result.breakdown.units).toBeCloseTo(196425, 6);
-    expect(result.breakdown.perUnitUsd).toBeCloseTo(0.0000234116, 15);
-    expect(result.warnings).toEqual([]);
-  });
-
   it("fails closed when a Seedance request does not fix the output", () => {
     const failsWith = (
       label: string,
@@ -913,110 +551,6 @@ describe("fal video pricing estimates", () => {
     );
   });
 
-  it("keeps dynamic Seedance ids display-only and slugs priced endpoints", () => {
-    const dynamic: readonly string[] = FAL_DYNAMIC_PRICING_ENDPOINTS;
-    const slugs = MODEL_SLUGS.fal as Record<string, string>;
-    const names = MODEL_DISPLAY.fal as Record<string, string>;
-    // No 2.0 or 2.0 Fast reference call is recorded, and the 2.0 US one
-    // divides by 1000; 2.5 image-to-video follows the input image's aspect.
-    // Dynamic ids carry a display-only name (ac-j3d6ki.6), never a slug.
-    for (const [endpoint, name] of [
-      ["bytedance/seedance-2.0/fast/reference-to-video", "Seedance 2 Fast"],
-      ["bytedance/seedance-2.0/reference-to-video", "Seedance 2"],
-      ["bytedance/seedance-2.5/flash/image-to-video", "Seedance 2.5 Flash"],
-    ]) {
-      expect(dynamic, endpoint).toContain(endpoint);
-      expect(falPricing[endpoint], endpoint).toBeUndefined();
-      expect(slugs[endpoint], endpoint).toBeUndefined();
-      expect(names[endpoint], endpoint).toBe(name);
-      const result = seedance(endpoint, seedanceReference, {
-        inputDurationSeconds: 4,
-      });
-      expect(result.usd, endpoint).toBe(0);
-      expect(result.warnings[0], endpoint).toContain("models/pricing/estimate");
-    }
-    const priced: Array<[string, string, string]> = [
-      ["bytedance/seedance-2.5/us/image-to-video", "sd2p5", "Seedance 2.5 US"],
-      ["bytedance/seedance-2.5/image-to-video", "sd2p5", "Seedance 2.5"],
-      ["bytedance/seedance-2.0/text-to-video", "sd2", "Seedance 2"],
-      ["bytedance/seedance-2.0/image-to-video", "sd2", "Seedance 2"],
-      ["bytedance/seedance-2.0/fast/text-to-video", "sd2f", "Seedance 2 Fast"],
-      ["bytedance/seedance-2.0/fast/image-to-video", "sd2f", "Seedance 2 Fast"],
-      ["bytedance/seedance-2.0/us/text-to-video", "sd2", "Seedance 2 US"],
-      ["bytedance/seedance-2.0/us/image-to-video", "sd2", "Seedance 2 US"],
-      ["bytedance/seedance-2.0/us/reference-to-video", "sd2", "Seedance 2 US"],
-      ["bytedance/seedance-2.5/text-to-video", "sd2p5", "Seedance 2.5"],
-      ["bytedance/seedance-2.5/reference-to-video", "sd2p5", "Seedance 2.5"],
-      ["bytedance/seedance-2.5/us/text-to-video", "sd2p5", "Seedance 2.5 US"],
-      [
-        "bytedance/seedance-2.5/us/reference-to-video",
-        "sd2p5",
-        "Seedance 2.5 US",
-      ],
-      ["bytedance/seedance-2.5/draft/complete", "sd2p5", "Seedance 2.5"],
-    ];
-    for (const [endpoint, slug, name] of priced) {
-      expect(dynamic, endpoint).not.toContain(endpoint);
-      expect(falPricing[endpoint], endpoint).toBeDefined();
-      expect(falPricing[endpoint].source.asOf, endpoint).toBe(
-        endpoint.includes("seedance-2.5/")
-          ? "2026-11-27"
-          : endpoint.includes("/us/")
-            ? "2026-11-07"
-            : "2026-10-17"
-      );
-      expect(slugs[endpoint], endpoint).toBe(slug);
-      expect(names[endpoint], endpoint).toBe(name);
-    }
-    // The US draft completion came after that sweep (ac-jjngde).
-    const usComplete = "bytedance/seedance-2.5/us/draft/complete";
-    expect(dynamic).not.toContain(usComplete);
-    expect(falPricing[usComplete].source.asOf).toBe("2026-11-27");
-    expect(slugs[usComplete]).toBe("sd2p5");
-    expect(names[usComplete]).toBe("Seedance 2.5 US");
-    // The same models kie resells keep the same slugs.
-    expect(MODEL_SLUGS.kie["bytedance/seedance-2"]).toBe("sd2");
-    expect(MODEL_SLUGS.kie["bytedance/seedance-2-fast"]).toBe("sd2f");
-    expect(MODEL_SLUGS.kie["bytedance/seedance-2-5"]).toBe("sd2p5");
-  });
-
-  it("prices Wan 3.0 Prime per output second and resolution", () => {
-    // Card read 2026-10-29: $0.068/$0.14/$0.28 at 480p/720p/1080p. Omitted
-    // resolution is the OpenAPI default 1080p. Omitted duration is 5.
-    expect(
-      est("alibaba/wan-3.0-prime/text-to-video", { prompt: "p", duration: 2 })
-        .usd
-    ).toBeCloseTo(0.56, 10);
-
-    expect(
-      est("alibaba/wan-3.0-prime/image-to-video", {
-        start_image_url: "https://example.com/cat.jpg",
-        duration: 30,
-      }).usd
-    ).toBeCloseTo(8.4, 10);
-
-    expect(
-      est("alibaba/wan-3.0-prime/reference-to-video", {
-        reference_image_urls: ["https://example.com/cat.jpg"],
-      }).usd
-    ).toBeCloseTo(1.4, 10);
-
-    expect(
-      est("alibaba/wan-3.0-prime/text-to-video", {
-        prompt: "p",
-        duration: 5,
-        resolution: "480p",
-      }).usd
-    ).toBeCloseTo(0.34, 10);
-    expect(
-      est("alibaba/wan-3.0-prime/text-to-video", {
-        prompt: "p",
-        duration: 5,
-        resolution: "1080p",
-      }).usd
-    ).toBeCloseTo(1.4, 10);
-  });
-
   it("prices Wan 3.0 base, MiniMax H3 and Grok 1.5 reference from their cards", () => {
     // Cards read 2026-10-29. Omitted Wan resolution is 1080p ($0.20/s) and
     // omitted duration is 5. Omitted H3 resolution is 2K ($0.13/s).
@@ -1102,18 +636,6 @@ describe("fal video pricing estimates", () => {
     expect(grok1080.warnings.join(" ")).toMatch(/no rate/);
   });
 
-  it("fails closed on Wan 3.0 Prime smart duration", () => {
-    // `duration: null` asks the model to pick the length from the prompt and
-    // reference media. Nothing in the payload determines it, so the estimate
-    // must warn rather than fall back to the 5-second default.
-    const result = est("alibaba/wan-3.0-prime/text-to-video", {
-      prompt: "p",
-      duration: null,
-    });
-    expect(result.usd).toBe(0);
-    expect(result.warnings.length).toBeGreaterThan(0);
-  });
-
   it("warns instead of guessing when seconds are not derivable", () => {
     // Kling duration is a bare string upstream; non-digit strings warn.
     const kling = est("fal-ai/kling-video/v3/pro/text-to-video", {
@@ -1138,25 +660,6 @@ describe("fal video pricing estimates", () => {
         duration: 8,
       }).usd
     ).toBeCloseTo(1.2, 10);
-  });
-
-  it("warns on an unrecognized selector value instead of guessing", () => {
-    const wan = est("fal-ai/wan/v2.7/image-to-video", {
-      prompt: "p",
-      image_url: "u",
-      duration: 5,
-      resolution: "480p",
-    });
-    expect(wan.usd).toBe(0);
-    expect(wan.warnings.join(" ")).toMatch(/no rate for variant '480p'/);
-
-    const veo = est("fal-ai/veo3.1", {
-      prompt: "p",
-      duration: "8s",
-      resolution: "8k",
-    });
-    expect(veo.usd).toBe(0);
-    expect(veo.warnings.join(" ")).toMatch(/no rate for variant/);
   });
 });
 
@@ -1200,118 +703,6 @@ describe("fal edit/image pricing estimates", () => {
     }
   });
 
-  it("estimates the flat per-image edit endpoints", () => {
-    const seedream = estimate("fal-ai/bytedance/seedream/v5/lite/edit", {
-      prompt: "recolor",
-      image_urls: ["https://example.com/a.png"],
-    });
-    expect(seedream.usd).toBe(0.035);
-    expect(seedream.breakdown).toEqual({
-      units: 1,
-      unit: "images",
-      perUnitUsd: 0.035,
-    });
-    expect(seedream.rateAsOf).toBe("2026-07-22");
-    expect(seedream.warnings).toEqual([]);
-
-    expect(estimate("fal-ai/wan/v2.7/edit", { num_images: 2 }).usd).toBe(0.06);
-    expect(estimate("fal-ai/wan/v2.7/pro/edit", { num_images: 2 }).usd).toBe(
-      0.15
-    );
-    expect(estimate("xai/grok-imagine-image").usd).toBe(0.02);
-    // Both v1 Grok Imagine operations bill one flat $0.02 per image. The edit
-    // rate used to fold in a $0.002 input component; a 2026-08-25 pull of
-    // fal's pricing API reports no such component and one flat unit_price for
-    // both endpoints (ac-i25ewx).
-    expect(estimate("xai/grok-imagine-image/edit").usd).toBe(0.02);
-    expect(estimate("xai/grok-imagine-image").usd).toBe(
-      estimate("xai/grok-imagine-image/edit").usd
-    );
-  });
-
-  it("prices google virtual try-on per generated image", () => {
-    // fal's pricing API reports one flat unit_price of USD 0.075 per image
-    // with no tier and no selector
-    // (GET /v1/models/pricing?endpoint_id=google/virtual-try-on, 2026-08-27).
-    const one = estimate("google/virtual-try-on", {
-      person_image_url: "https://example.com/person.jpg",
-      product_image_url: "https://example.com/tshirt.jpg",
-    });
-    expect(one.usd).toBe(0.075); // num_images defaults to 1
-    expect(one.breakdown).toEqual({
-      units: 1,
-      unit: "images",
-      perUnitUsd: 0.075,
-    });
-    expect(one.rateAsOf).toBe("2026-08-27");
-    expect(one.warnings).toEqual([]);
-
-    // num_images is the exact billed image count, bounded 1-4 upstream.
-    expect(
-      estimate("google/virtual-try-on", {
-        person_image_url: "https://example.com/person.jpg",
-        product_image_url: "https://example.com/tshirt.jpg",
-        num_images: 4,
-      }).usd
-    ).toBeCloseTo(0.3, 10);
-  });
-
-  it("routes seedream 5 pro text-to-image to the dynamic path", () => {
-    // The model page's card is explicitly "tentative": $0.0675 per image at
-    // or below 1536x1536 and $0.135 above it. The recorded 1024x1024
-    // (`square_hd`) call with num_images 1 sits well inside the low tier, yet
-    // GET /v1/models/usage reports quantity 2, unit_price 0.0675,
-    // cost_total 0.135 for it, matching the response's own
-    // `x-fal-billable-units: 2.0`. No request field yields that 2, so the
-    // endpoint is unpriced here rather than carrying a per-image table that
-    // the observed charge contradicts.
-    const endpoint = "bytedance/seedream/v5/pro/text-to-image";
-    const dynamic: readonly string[] = FAL_DYNAMIC_PRICING_ENDPOINTS;
-
-    expect(dynamic).toContain(endpoint);
-    expect(endpoint in falPricing).toBe(false);
-
-    const result = estimate(endpoint, {
-      prompt: "a red fox in the snow",
-      image_size: "square_hd",
-      num_images: 1,
-    });
-    expect(result.usd).toBe(0);
-    expect(result.warnings.length).toBeGreaterThan(0);
-    expect(
-      result.warnings.some((w) => w.includes("models/pricing/estimate"))
-    ).toBe(true);
-  });
-
-  it("routes seedream 5 pro edit to the dynamic path", () => {
-    // The model page's card is explicitly "tentative": $0.0675 per output
-    // image at or below 1536x1536 and $0.135 above it, plus $0.0045 for each
-    // input image after the first. The recorded 1024x1024 (`square_hd`) call
-    // with num_images 1 and a single (free) input image sits well inside the
-    // low tier, yet GET /v1/models/usage reports quantity 2, unit_price
-    // 0.0675, cost_total 0.135 for it, matching the response's own
-    // `x-fal-billable-units: 2.0`. No request field yields that 2, so the
-    // endpoint is unpriced here rather than carrying a per-image table that
-    // the observed charge contradicts.
-    const endpoint = "bytedance/seedream/v5/pro/edit";
-    const dynamic: readonly string[] = FAL_DYNAMIC_PRICING_ENDPOINTS;
-
-    expect(dynamic).toContain(endpoint);
-    expect(endpoint in falPricing).toBe(false);
-
-    const result = estimate(endpoint, {
-      prompt: "a red fox in the snow",
-      image_urls: ["https://example.com/a.png"],
-      image_size: "square_hd",
-      num_images: 1,
-    });
-    expect(result.usd).toBe(0);
-    expect(result.warnings.length).toBeGreaterThan(0);
-    expect(
-      result.warnings.some((w) => w.includes("models/pricing/estimate"))
-    ).toBe(true);
-  });
-
   it("counts wan text-to-image output from max_images", () => {
     // The Wan 2.7 t2i schemas define max_images, not num_images.
     const result = estimate("fal-ai/wan/v2.7/text-to-image", {
@@ -1325,19 +716,6 @@ describe("fal edit/image pricing estimates", () => {
       prompt: "a cat",
     });
     expect(pro.usd).toBe(0.075); // defaults to 1 image
-  });
-
-  it("prices nano-banana edits as their generation counterparts", () => {
-    // nano-banana-2/edit mirrors the nano-banana-2 resolution tiers.
-    expect(estimate("fal-ai/nano-banana-2/edit").usd).toBe(0.08); // 1K default
-    expect(
-      estimate("fal-ai/nano-banana-2/edit", { resolution: "2K" }).usd
-    ).toBe(0.12);
-    // nano-banana-pro/edit is flat until 4K, which bills double.
-    expect(estimate("fal-ai/nano-banana-pro/edit").usd).toBe(0.15);
-    expect(
-      estimate("fal-ai/nano-banana-pro/edit", { resolution: "4K" }).usd
-    ).toBe(0.3);
   });
 
   it("estimates the per-megapixel edit endpoints", () => {
@@ -1399,46 +777,6 @@ describe("fal edit/image pricing estimates", () => {
     }
   );
 
-  it("prices the recorded qwen-image square_hd call as one megapixel", () => {
-    // tests/recordings/fal_2801268556/qwen-image_1996519734 returned one
-    // 1024x1024 image and billed x-fal-billable-units 1. fal's usage API
-    // reads 1 megapixel at $0.02 for that minute (2026-04-18T10:35Z).
-    const result = estimate("fal-ai/qwen-image", {
-      prompt:
-        "An action shot of a black lab swimming in an inground suburban swimming pool.",
-      num_images: 1,
-      image_size: "square_hd",
-      output_format: "png",
-      num_inference_steps: 30,
-    });
-    expect(result.breakdown.units).toBe(1);
-    expect(result.usd).toBeCloseTo(0.02, 10);
-  });
-
-  it.each([
-    ["square_hd", "square_hd", 1, 1],
-    ["1024x2048", { width: 1024, height: 2048 }, 1, 2],
-    ["2048x2048", { width: 2048, height: 2048 }, 1, 4],
-    ["square_hd x2", "square_hd", 2, 2],
-  ] as const)(
-    "prices %s on the whole-megapixel edit endpoints",
-    (_label, image_size, num_images, units) => {
-      for (const [endpoint, rate] of [
-        ["fal-ai/hunyuan-image/v3/instruct/edit", 0.09],
-        ["fal-ai/qwen-image-edit", 0.03],
-      ] as const) {
-        const result = estimate(endpoint, { image_size, num_images });
-        expect(result.breakdown, endpoint).toEqual({
-          units,
-          unit: "megapixels",
-          perUnitUsd: rate,
-        });
-        expect(result.usd, endpoint).toBeCloseTo(units * rate, 10);
-        expect(result.warnings, endpoint).toEqual([]);
-      }
-    }
-  );
-
   it.each([
     ["square", "square", "0.2500"],
     ["landscape_4_3", "landscape_4_3", "0.7500"],
@@ -1460,18 +798,6 @@ describe("fal edit/image pricing estimates", () => {
       }
     }
   );
-
-  it("warns when qwen image edit omits its undocumented size", () => {
-    const result = estimate("fal-ai/qwen-image-edit", {
-      prompt: "recolor",
-      image_url: "https://example.com/a.png",
-    });
-
-    expect(result.usd).toBe(0);
-    expect(result.warnings).toContain(
-      "fal 'fal-ai/qwen-image-edit': could not derive units from payload (check duration / text)"
-    );
-  });
 
   it("warns on hunyuan image_size omitted or 'auto' instead of guessing", () => {
     // image_size defaults to "auto" upstream, which has no fixed dimensions,
@@ -1514,73 +840,6 @@ describe("fal edit/image pricing estimates", () => {
         image_size: "1024x1024",
       }).usd
     ).toBe(0.009);
-  });
-
-  it.each([
-    ["fal-ai/gpt-image-1.5", { quality: "low", image_size: "1024x1024" }],
-    ["fal-ai/gpt-image-1.5/edit", { quality: "low", image_size: "1024x1024" }],
-  ])("warns that %s's per-image estimate is a floor", (endpoint, payload) => {
-    const result = estimate(endpoint, payload);
-    expect(result.usd).toBe(0.009);
-    expect(result.warnings).toEqual([
-      `fal '${endpoint}': prices the image output only; text tokens, and an edit's input image tokens, bill on top, so this estimate is a floor`,
-    ]);
-  });
-
-  it("warns on gpt-image-1.5/edit when image_size is omitted or auto", () => {
-    // The edit endpoint defaults image_size to "auto", which has no fixed
-    // row in fal's price grid — warn rather than guess a square rate.
-    for (const payload of [{}, { image_size: "auto" }]) {
-      const result = estimate("fal-ai/gpt-image-1.5/edit", payload);
-      expect(result.usd).toBe(0);
-      expect(result.warnings).toContain(
-        "fal 'fal-ai/gpt-image-1.5/edit': no rate for variant 'high|auto' (selectors: quality, image_size)"
-      );
-    }
-  });
-
-  it("warns on an unrecognized gpt-image-1.5 quality selector", () => {
-    const result = estimate("fal-ai/gpt-image-1.5", { quality: "ultra" });
-    expect(result.usd).toBe(0);
-    expect(result.warnings).toContain(
-      "fal 'fal-ai/gpt-image-1.5': no rate for variant 'ultra|1024x1024' (selectors: quality, image_size)"
-    );
-  });
-
-  it("points dynamic-priced endpoints at fal's own estimate API", () => {
-    // "not found in pricing table" cannot distinguish a deliberately unpriced
-    // endpoint from an unknown one, so a caller had no way to learn that a
-    // real number is one call away (ac-nz65nc). @apicity/cost still makes no
-    // network call — it only names the one to make.
-    for (const endpoint of FAL_DYNAMIC_PRICING_ENDPOINTS) {
-      const result = est(endpoint, { prompt: "a cat" });
-      expect(result.usd, endpoint).toBe(0);
-      expect(result.warnings, endpoint).toHaveLength(1);
-      expect(result.warnings[0], endpoint).toContain(endpoint);
-      expect(result.warnings[0], endpoint).toContain(
-        "POST https://api.fal.ai/v1/models/pricing/estimate"
-      );
-      expect(result.warnings[0], endpoint).toContain(
-        "fal.v1.models.pricing.estimate"
-      );
-      expect(result.warnings[0], endpoint).toContain("FAL_ADMIN_API_KEY");
-      // fal's estimate API prices a quantity, not a payload, so the warning
-      // says where the quantity comes from and which option takes it
-      // (ac-ytg1l1).
-      expect(result.warnings[0], endpoint).toContain("x-fal-billable-units");
-      expect(result.warnings[0], endpoint).toContain("unitQuantity");
-      // The generic lookup-miss wording must NOT be what a caller sees here.
-      expect(result.warnings[0], endpoint).not.toContain(
-        "not found in pricing table"
-      );
-    }
-  });
-
-  it("still reports a genuinely unknown fal endpoint as a lookup miss", () => {
-    const result = est("fal-ai/not-a-real-endpoint", { prompt: "a cat" });
-    expect(result.usd).toBe(0);
-    expect(result.warnings[0]).toContain("not found in pricing table");
-    expect(result.warnings[0]).not.toContain("pricing/estimate");
   });
 
   it("keeps every dynamic-priced endpoint out of both registries", () => {

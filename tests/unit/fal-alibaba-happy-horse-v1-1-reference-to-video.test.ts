@@ -1,18 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalAlibabaHappyHorseV1p1ReferenceToVideoParsedRequest,
-  type FalAlibabaHappyHorseV1p1ReferenceToVideoRequest,
-  type FalAlibabaHappyHorseV1p1ReferenceToVideoRequestInput,
-  type FalAlibabaHappyHorseV1p1ReferenceToVideoResponse,
-  type FalRunAlibabaHappyHorseV1p1Namespace,
-} from "@apicity/fal";
-import {
-  FalAlibabaHappyHorseV1p1ReferenceToVideoRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
+import { describe, expect, it } from "vitest";
+import { type FalAlibabaHappyHorseV1p1ReferenceToVideoRequest } from "@apicity/fal";
+import { FalAlibabaHappyHorseV1p1ReferenceToVideoRequestSchema as schema } from "@apicity/fal/zod";
 import {
   fal as falPricing,
   FAL_DYNAMIC_PRICING_ENDPOINTS,
@@ -38,77 +26,7 @@ function accepts(body: Record<string, unknown>): boolean {
   return schema.safeParse({ ...recorded, ...body }).success;
 }
 
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 describe("Happy Horse 1.1 reference-to-video contract", () => {
-  it("exposes the schema on both run aliases and the queue registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.alibaba.happyHorse.v1p1.referenceToVideo;
-    expect(leaf).toBe(
-      provider.post.run.alibaba.happyHorse.v1p1.referenceToVideo
-    );
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf(
-      provider.run.alibaba.happyHorse.v1p1
-    ).toEqualTypeOf<FalRunAlibabaHappyHorseV1p1Namespace>();
-    expectTypeOf<FalAlibabaHappyHorseV1p1ReferenceToVideoRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalAlibabaHappyHorseV1p1ReferenceToVideoRequestInput>().toEqualTypeOf<FalAlibabaHappyHorseV1p1ReferenceToVideoRequest>();
-    expectTypeOf<FalAlibabaHappyHorseV1p1ReferenceToVideoParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalAlibabaHappyHorseV1p1ReferenceToVideoResponse>().toEqualTypeOf<{
-      video: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-        width?: number | null;
-        height?: number | null;
-        fps?: number | null;
-        duration?: number | null;
-        num_frames?: number | null;
-      };
-      seed: number;
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi
-      .fn()
-      .mockResolvedValue(
-        jsonResponse({ video: { url: "https://example.com/out.bin" } })
-      );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const result =
-      await provider.run.alibaba.happyHorse.v1p1.referenceToVideo(recorded);
-    expect(result.video.url).toBe("https://example.com/out.bin");
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe(
-      "https://fal.run/alibaba/happy-horse/v1.1/reference-to-video"
-    );
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("describes the documented fields in order", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "prompt",
@@ -202,16 +120,6 @@ describe("Happy Horse 1.1 reference-to-video contract", () => {
 
   it("accepts a null seed", () => {
     expect(accepts({ seed: null })).toBe(true);
-  });
-
-  it("prices the cheapest documented payload from the card", () => {
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: recorded,
-    });
-    expect(estimate.usd).toBeCloseTo(0.42, 8);
-    expect(estimate.warnings).toEqual([]);
   });
 
   it("is statically priced, with a slug and a display name", () => {

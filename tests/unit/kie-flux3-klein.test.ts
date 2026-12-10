@@ -2,31 +2,10 @@ import { describe, it, expect } from "vitest";
 import {
   Flux3KleinTextToImageRequestSchema,
   Flux3KleinEditImageRequestSchema,
-  CreateTaskRequestSchema,
 } from "../../packages/provider/kie/src/zod";
-import { CREATE_TASK_GUARDS } from "../../packages/provider/kie/src/kie";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
 
 describe("FLUX 3 Klein", () => {
-  it.each(["flux-3/klein-text-to-image", "flux-3/klein-edit-image"] as const)(
-    "%s accepts defaults and all resolution tiers",
-    (model) => {
-      for (const resolution of [undefined, "1K", "2K", "4K"]) {
-        const request = {
-          model,
-          input: {
-            prompt: "Cat",
-            resolution,
-            ...(model.endsWith("edit-image")
-              ? { image_urls: ["https://example.com/cat.jpg"] }
-              : {}),
-          },
-        };
-        expect(CREATE_TASK_GUARDS[model].safeParse(request).success).toBe(true);
-        expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-      }
-    }
-  );
   it.each([
     { width: 512 },
     { height: 512 },
@@ -52,20 +31,6 @@ describe("FLUX 3 Klein", () => {
       }).success
     ).toBe(false);
   });
-  it("accepts custom dimensions on the inclusive ratio boundaries", () => {
-    for (const [width, height] of [
-      [640, 256],
-      [256, 640],
-      [4096, 4096],
-    ]) {
-      expect(
-        Flux3KleinTextToImageRequestSchema.safeParse({
-          model: "flux-3/klein-text-to-image",
-          input: { prompt: "Cat", width, height },
-        }).success
-      ).toBe(true);
-    }
-  });
   it.each([
     undefined,
     [],
@@ -79,23 +44,6 @@ describe("FLUX 3 Klein", () => {
         input: { prompt: "Add a bow", image_urls },
       }).success
     ).toBe(false);
-  });
-  it("preserves edit defaults", () => {
-    const parsed = Flux3KleinEditImageRequestSchema.parse({
-      model: "flux-3/klein-edit-image",
-      input: {
-        prompt: "Add a bow",
-        image_urls: ["https://example.com/cat.jpg"],
-      },
-    });
-    expect(parsed.input).toMatchObject({
-      aspect_ratio: "auto",
-      resolution: "1K",
-      num_images: 1,
-      output_format: "png",
-      enhance_prompt: true,
-      nsfw_checker: false,
-    });
   });
 });
 

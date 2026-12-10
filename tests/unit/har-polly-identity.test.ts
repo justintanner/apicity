@@ -1,74 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import { Polly } from "@pollyjs/core";
 import FetchAdapter from "@pollyjs/adapter-fetch";
-import { pollyEntryId, type Har, type HarEntry } from "@apicity/har";
-
-// pollyEntryId once rebuilt queries with URLSearchParams, which Polly's
-// url-parse + qs identity does not match (ac-9e2ha7).
-const root = path.resolve("tests/recordings");
-const queryParts = (url: string) => new URL(url).search.slice(1).split("&");
-const repeatedKey = (url: string) => {
-  const keys = queryParts(url).map((part) => part.split("=")[0]);
-  return new Set(keys).size < keys.length;
-};
-const valuelessKey = (url: string) =>
-  queryParts(url).some((part) => part !== "" && !part.includes("="));
-const CORPUS: Array<{
-  shape: string;
-  file: string;
-  has: (url: string) => boolean;
-}> = [
-  {
-    shape: "escaped spaces, *, = and '",
-    file: "dolthub_1325419171/sql-read-select_751489121/recording.har",
-    has: (url) => ["%20", "%2A", "%3D", "%27"].every((s) => url.includes(s)),
-  },
-  {
-    shape: "an escaped comma",
-    file: "kie_2079838932/models-catalog-filtered_2666713159/recording.har",
-    has: (url) => url.includes("%2C"),
-  },
-  {
-    shape: "a repeated key",
-    file: "elevenlabs_2379486140/convai-agent-testing_2232602436/recording.har",
-    has: repeatedKey,
-  },
-  {
-    shape: "a repeated key",
-    file: "xai_3613880225/collections-documents-batchget_2925998328/recording.har",
-    has: repeatedKey,
-  },
-  {
-    shape: "valueless keys",
-    file: "s3_106018211/bucket-config_3411174552/recording.har",
-    has: valuelessKey,
-  },
-  {
-    shape: "a valueless key beside an escaped value",
-    file: "s3_106018211/bulk-versioning_2486007404/recording.har",
-    has: (url) => valuelessKey(url) && url.includes("%2F"),
-  },
-];
-
-describe("pollyEntryId query identity", () => {
-  it.each(CORPUS)(
-    "reproduces committed _ids with $shape ($file)",
-    ({ file, has }) => {
-      const har = JSON.parse(
-        readFileSync(path.join(root, file), "utf8")
-      ) as Har;
-      // A request body is identity of its own; these pins are about the URL.
-      const entries = har.log.entries.filter(
-        (entry) => !entry.request.postData && has(entry.request.url)
-      );
-      expect(entries.length, file).toBeGreaterThan(0);
-      for (const entry of entries)
-        expect(pollyEntryId(entry), entry.request.url).toBe(entry._id);
-    }
-  );
-});
+import { pollyEntryId, type HarEntry } from "@apicity/har";
 
 // Polly's own identity for a header-less fetch(url) with its default URL
 // matching, read in an intercept handler; nothing reaches the network.

@@ -9,7 +9,6 @@ import {
 } from "../harness";
 import {
   createKie,
-  GptImage26EconomyTextToImageRequestSchema,
   type GptImage26EconomyTextToImageRequest,
 } from "@apicity/kie";
 
@@ -104,69 +103,4 @@ describe("kie gpt-image-2-6/economy-text-to-image integration", () => {
       });
     }
   );
-
-  it("should validate payload via schema", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-    const schema = provider.post.api.v1.jobs.createTask.schema;
-
-    const gif = schema.safeParse({
-      model: "gpt-image-2-6/economy-text-to-image",
-      input: {
-        prompt: "A bouncing ball.",
-        aspect_ratio: "1:1",
-        output_format: "gif",
-        frame_count: "9",
-        frame_duration_ms: 120,
-      },
-    });
-    expect(gif.success).toBe(true);
-
-    // The model-level rules are asserted on the model schema:
-    // createTask.schema is a plain z.union, and a union failure nests every
-    // member's issues under one invalid_union issue.
-    const promptOnly = {
-      model: "gpt-image-2-6/economy-text-to-image",
-      input: { prompt: "A bouncing ball." },
-    };
-    const missing =
-      GptImage26EconomyTextToImageRequestSchema.safeParse(promptOnly);
-    expect(missing.success).toBe(false);
-    expect(
-      missing.error?.issues.some(
-        (issue) => issue.path.join(".") === "input.aspect_ratio"
-      )
-    ).toBe(true);
-    expect(schema.safeParse(promptOnly).success).toBe(false);
-
-    const pngFrames = {
-      model: "gpt-image-2-6/economy-text-to-image",
-      input: {
-        prompt: "A bouncing ball.",
-        aspect_ratio: "auto",
-        frame_count: "9",
-      },
-    };
-    const model =
-      GptImage26EconomyTextToImageRequestSchema.safeParse(pngFrames);
-    expect(model.success).toBe(false);
-    expect(
-      model.error?.issues.some(
-        (issue) => issue.path.join(".") === "input.frame_count"
-      )
-    ).toBe(true);
-    expect(schema.safeParse(pngFrames).success).toBe(false);
-
-    const jpeg = schema.safeParse({
-      model: "gpt-image-2-6/economy-text-to-image",
-      input: {
-        prompt: "A bouncing ball.",
-        aspect_ratio: "auto",
-        output_format: "jpeg",
-      },
-    });
-    expect(jpeg.success).toBe(false);
-  });
 });

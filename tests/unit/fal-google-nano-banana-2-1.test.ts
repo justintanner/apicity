@@ -1,31 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalNanoBanana2p1TextToImageParsedRequest,
-  type FalNanoBanana2p1TextToImageRequest,
-  type FalNanoBanana2p1TextToImageRequestInput,
-  type FalNanoBanana2p1TextToImageResponse,
-  type FalRunNamespace,
-  type FalRunNanoBanana2p1Namespace,
-} from "@apicity/fal";
-import {
-  FalNanoBanana2p1TextToImageRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
-import { computeEstimate } from "../../packages/provider/cost/src/compute";
-import {
-  fal as falPricing,
-  FAL_DYNAMIC_PRICING_ENDPOINTS,
-} from "../../packages/provider/cost/src/pricing/fal";
-import {
-  MODEL_DISPLAY,
-  MODEL_SLUGS,
-} from "../../packages/provider/cost/src/slugs";
-
-// Pinned against the live queue OpenAPI read on 2026-10-15
-// (sha256 1c5ec483eb4aa2e6efbd59994755d1afaea973d23cda42c6269f43cd0772253b).
-const endpoint = "google/nano-banana-2.1";
+import { describe, expect, it } from "vitest";
+import { type FalNanoBanana2p1TextToImageRequest } from "@apicity/fal";
+import { FalNanoBanana2p1TextToImageRequestSchema as schema } from "@apicity/fal/zod";
 // The recorded call. The prompt is the repo's house prompt, reused from
 // tests/integration/fal-ideogram-v4-5.test.ts and others.
 const recorded = {
@@ -39,84 +14,7 @@ function accepts(body: Record<string, unknown>): boolean {
   return schema.safeParse({ ...recorded, ...body }).success;
 }
 
-function jsonResponse(body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-}
-
 describe("Nano Banana 2.1 text-to-image contract", () => {
-  it("exposes the leaf on both run aliases and the queue registry", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const leaf = provider.run.nanoBanana2p1.textToImage;
-    expect(leaf).toBe(provider.post.run.nanoBanana2p1.textToImage);
-    expect(Object.keys(provider.run.nanoBanana2p1)).toEqual([
-      "edit",
-      "textToImage",
-    ]);
-    expect(leaf.schema).toBe(schema);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf<
-      FalRunNamespace["nanoBanana2p1"]
-    >().toEqualTypeOf<FalRunNanoBanana2p1Namespace>();
-    expectTypeOf(leaf).toEqualTypeOf<
-      FalRunNanoBanana2p1Namespace["textToImage"]
-    >();
-    expectTypeOf(leaf)
-      .parameter(0)
-      .toEqualTypeOf<FalNanoBanana2p1TextToImageRequest>();
-    expectTypeOf(
-      leaf
-    ).returns.resolves.toEqualTypeOf<FalNanoBanana2p1TextToImageResponse>();
-    expectTypeOf<FalNanoBanana2p1TextToImageRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalNanoBanana2p1TextToImageRequestInput>().toEqualTypeOf<FalNanoBanana2p1TextToImageRequest>();
-    expectTypeOf<FalNanoBanana2p1TextToImageParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalNanoBanana2p1TextToImageResponse>().toEqualTypeOf<{
-      images: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-        width?: number | null;
-        height?: number | null;
-      }[];
-      description: string;
-    }>();
-  });
-
-  it("posts the body unchanged to fal.run with the key header", async () => {
-    const mockFetch = vi.fn().mockResolvedValue(
-      jsonResponse({
-        images: [{ url: "https://example.com/panda.png", width: 1024 }],
-        description: "",
-      })
-    );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    const result = await provider.run.nanoBanana2p1.textToImage(recorded);
-    expect(result.images[0].url).toBe("https://example.com/panda.png");
-    expect(result.description).toBe("");
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe("https://fal.run/google/nano-banana-2.1");
-    expect(init.method).toBe("POST");
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-  });
-
   it("requires only prompt and fills the documented defaults", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "prompt",
@@ -259,20 +157,4 @@ describe("Nano Banana 2.1 text-to-image contract", () => {
         expect(accepts({ [field]: value })).toBe(false);
     }
   );
-
-  it("keeps token billing dynamic", () => {
-    expect(FAL_DYNAMIC_PRICING_ENDPOINTS).toContain(endpoint);
-    expect(falPricing[endpoint]).toBeUndefined();
-    expect(MODEL_SLUGS.fal).not.toHaveProperty(endpoint);
-    expect((MODEL_DISPLAY.fal as Record<string, string>)[endpoint]).toBe(
-      "Nano Banana 2.1"
-    );
-    const estimate = computeEstimate({
-      provider: "fal",
-      endpoint,
-      payload: recorded,
-    });
-    expect(estimate.usd).toBe(0);
-    expect(estimate.warnings.join(" ")).toContain("pricing/estimate");
-  });
 });

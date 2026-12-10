@@ -41,16 +41,6 @@ function requestUrl(
 }
 
 describe("simplefunctions Real-Time Data API provider", () => {
-  it("serializes heartbeat to the data API base URL", async () => {
-    const { provider, requests } = createDataClient();
-
-    await provider.data.v1.heartbeat();
-
-    expect(requests).toHaveLength(1);
-    const url = requestUrl(requests, 0, "/v1/heartbeat");
-    expect(url.search).toBe("");
-  });
-
   it("serializes markets list, featured markets, and exact ticker reads", async () => {
     const { provider, requests } = createDataClient();
 

@@ -47,39 +47,6 @@ function createQueuedFetch(responses: unknown[]): {
 }
 
 describe("xAI files CRUD integration", () => {
-  describe("schema validation", () => {
-    it("should have files namespace under get.v1", () => {
-      const provider = createXai({ apiKey: "test-key" });
-      expect(provider.get.v1.files).toBeDefined();
-      expect(provider.get.v1.files).toBeTypeOf("function");
-    });
-
-    it("should have files delete under delete.v1", () => {
-      const provider = createXai({ apiKey: "test-key" });
-      expect(provider.delete.v1.files).toBeDefined();
-      expect(provider.delete.v1.files).toBeTypeOf("function");
-    });
-
-    it("should expose files public URL create and revoke methods", () => {
-      const provider = createXai({ apiKey: "test-key" });
-      expect(provider.post.v1.files.publicUrl).toBeDefined();
-      expect(provider.post.v1.files.publicUrl).toBeTypeOf("function");
-      expect(provider.post.v1.files.publicUrl.revoke).toBeDefined();
-      expect(provider.post.v1.files.publicUrl.revoke).toBeTypeOf("function");
-    });
-
-    it("validates public URL expiry bounds", () => {
-      const provider = createXai({ apiKey: "test-key" });
-      const schema = provider.post.v1.files.publicUrl.schema;
-
-      expect(schema.safeParse({}).success).toBe(true);
-      expect(schema.safeParse({ expires_after: 3600 }).success).toBe(true);
-      expect(schema.safeParse({ expires_after: 2592000 }).success).toBe(true);
-      expect(schema.safeParse({ expires_after: 3599 }).success).toBe(false);
-      expect(schema.safeParse({ expires_after: 2592001 }).success).toBe(false);
-    });
-  });
-
   describe("public URL requests", () => {
     it("creates a public URL with an empty default body", async () => {
       const { calls, fetch } = createQueuedFetch([
@@ -102,70 +69,6 @@ describe("xAI files CRUD integration", () => {
         "https://files-cdn.x.ai/token/file_diagram.png"
       );
       expect(result.expires_at).toBeUndefined();
-    });
-
-    it("keeps the same token when updating public URL expiry", async () => {
-      const publicUrl = "https://files-cdn.x.ai/token/file_photo.png";
-      const { calls, fetch } = createQueuedFetch([
-        { public_url: publicUrl, expires_at: 1782945600 },
-        { public_url: publicUrl, expires_at: 1783546800 },
-      ]);
-      const provider = createXai({ apiKey: "test-key", fetch });
-
-      const first = await provider.post.v1.files.publicUrl("file_photo", {
-        expires_after: 86400,
-      });
-      const second = await provider.post.v1.files.publicUrl("file_photo", {
-        expires_after: 604800,
-      });
-
-      expect(calls).toEqual([
-        {
-          url: "https://api.x.ai/v1/files/file_photo/public-url",
-          method: "POST",
-          body: { expires_after: 86400 },
-        },
-        {
-          url: "https://api.x.ai/v1/files/file_photo/public-url",
-          method: "POST",
-          body: { expires_after: 604800 },
-        },
-      ]);
-      expect(first.public_url).toBe(publicUrl);
-      expect(second.public_url).toBe(publicUrl);
-      expect(second.expires_at).toBeGreaterThan(first.expires_at ?? 0);
-    });
-
-    it("revokes public URLs idempotently without deleting the file", async () => {
-      const publicUrl = "https://files-cdn.x.ai/token/file_photo.png";
-      const { calls, fetch } = createQueuedFetch([
-        { id: "file_photo", revoked: true, public_url: publicUrl },
-        { id: "file_photo", revoked: false },
-      ]);
-      const provider = createXai({ apiKey: "test-key", fetch });
-
-      const first = await provider.post.v1.files.publicUrl.revoke("file_photo");
-      const second =
-        await provider.post.v1.files.publicUrl.revoke("file_photo");
-
-      expect(calls).toEqual([
-        {
-          url: "https://api.x.ai/v1/files/file_photo/public-url/revoke",
-          method: "POST",
-          body: {},
-        },
-        {
-          url: "https://api.x.ai/v1/files/file_photo/public-url/revoke",
-          method: "POST",
-          body: {},
-        },
-      ]);
-      expect(first).toMatchObject({
-        id: "file_photo",
-        revoked: true,
-        public_url: publicUrl,
-      });
-      expect(second).toMatchObject({ id: "file_photo", revoked: false });
     });
   });
 

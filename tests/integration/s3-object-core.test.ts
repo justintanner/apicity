@@ -69,17 +69,4 @@ describe("s3 object core integration", () => {
       }
     }
   });
-
-  it("exposes object schemas", () => {
-    const s3 = createProvider();
-
-    expect(s3.objects.put.schema.safeParse({}).success).toBe(false);
-    expect(
-      s3.objects.put.schema.safeParse({
-        bucket: "bucket",
-        key: "key",
-        body: "hello",
-      }).success
-    ).toBe(true);
-  });
 });

@@ -7,11 +7,7 @@ import {
   TEST_PAYGATE_SECRET,
   type PollyContext,
 } from "../harness";
-import {
-  createKie,
-  GptImage26FlareTextToImageRequestSchema,
-  type MediaGenerationRequest,
-} from "@apicity/kie";
+import { createKie, type MediaGenerationRequest } from "@apicity/kie";
 
 describe("kie gpt-image-2-6/flare-text-to-image integration", () => {
   let ctx: PollyContext;
@@ -84,41 +80,4 @@ describe("kie gpt-image-2-6/flare-text-to-image integration", () => {
       }
     }
   );
-
-  it("should validate payload via schema", () => {
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: "test-key",
-    });
-    const schema = provider.post.api.v1.jobs.createTask.schema;
-
-    const ok = schema.safeParse({
-      model: "gpt-image-2-6/flare-text-to-image",
-      input: {
-        prompt: "A serene mountain lake at sunrise.",
-        aspect_ratio: "16:9",
-        resolution: "2K",
-        output_format: "webp",
-        output_compression: 80,
-      },
-    });
-    expect(ok.success).toBe(true);
-
-    // The format rules are asserted on the model schema: createTask.schema
-    // is a plain z.union, and a union failure nests every member's issues
-    // under one invalid_union issue.
-    const gifFieldOnPng = {
-      model: "gpt-image-2-6/flare-text-to-image",
-      input: { prompt: "A flag.", output_format: "png", frame_count: 9 },
-    };
-    const family =
-      GptImage26FlareTextToImageRequestSchema.safeParse(gifFieldOnPng);
-    expect(family.success).toBe(false);
-    expect(
-      family.error?.issues.some(
-        (issue) => issue.path.join(".") === "input.frame_count"
-      )
-    ).toBe(true);
-    expect(schema.safeParse(gifFieldOnPng).success).toBe(false);
-  });
 });

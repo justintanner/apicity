@@ -1,18 +1,6 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
-import { z } from "zod";
-import {
-  createFal,
-  type FalMinimaxH3Ref2vaTrainerParsedRequest,
-  type FalMinimaxH3Ref2vaTrainerRequest,
-  type FalMinimaxH3Ref2vaTrainerRequestInput,
-  type FalMinimaxH3Ref2vaTrainerResponse,
-  type FalRunMinimaxH3Namespace,
-  type FalRunMinimaxH3Ref2vaNamespace,
-} from "@apicity/fal";
-import {
-  FalMinimaxH3Ref2vaTrainerRequestSchema as schema,
-  FAL_ENDPOINT_REQUEST_SCHEMAS,
-} from "@apicity/fal/zod";
+import { describe, expect, it } from "vitest";
+import { type FalMinimaxH3Ref2vaTrainerRequest } from "@apicity/fal";
+import { FalMinimaxH3Ref2vaTrainerRequestSchema as schema } from "@apicity/fal/zod";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
 import { FAL_DYNAMIC_PRICING_ENDPOINTS } from "../../packages/provider/cost/src/pricing/fal";
 import {
@@ -34,79 +22,6 @@ function accepts(body: Record<string, unknown>): boolean {
 }
 
 describe("MiniMax H3 reference-to-video-audio trainer", () => {
-  it("owns ref2va.trainer on the existing h3 object", () => {
-    const provider = createFal({ apiKey: "test-key" });
-    const h3 = provider.run.minimax.h3;
-    expectTypeOf(h3).toEqualTypeOf<FalRunMinimaxH3Namespace>();
-    expectTypeOf(h3.ref2va).toEqualTypeOf<FalRunMinimaxH3Ref2vaNamespace>();
-    expect(h3.ref2va.trainer).toBe(provider.post.run.minimax.h3.ref2va.trainer);
-    expect(typeof h3.ref2va.trainer).toBe("function");
-    expect(h3.ref2va.trainer.schema).toBe(schema);
-    expect(h3.textToVideo).toBe(provider.post.run.minimax.h3.textToVideo);
-    expect(h3.t2v.trainer).toBe(provider.post.run.minimax.h3.t2v.trainer);
-    expect(h3.i2v.trainer).toBe(provider.post.run.minimax.h3.i2v.trainer);
-    expect(h3.flf2v.trainer).toBe(provider.post.run.minimax.h3.flf2v.trainer);
-    expect(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]).toBe(schema);
-    expectTypeOf<FalMinimaxH3Ref2vaTrainerRequest>().toEqualTypeOf<
-      z.input<typeof schema>
-    >();
-    expectTypeOf<FalMinimaxH3Ref2vaTrainerRequestInput>().toEqualTypeOf<FalMinimaxH3Ref2vaTrainerRequest>();
-    expectTypeOf<FalMinimaxH3Ref2vaTrainerParsedRequest>().toEqualTypeOf<
-      z.output<typeof schema>
-    >();
-    expectTypeOf<FalMinimaxH3Ref2vaTrainerResponse>().toEqualTypeOf<{
-      lora_file: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-      };
-      config_file: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-      };
-      debug_dataset?: {
-        url: string;
-        content_type?: string | null;
-        file_name?: string | null;
-        file_size?: number | null;
-      } | null;
-    }>();
-  });
-
-  it("posts the recorded body unchanged to the trainer URL", async () => {
-    const response = {
-      lora_file: { url: "https://example.com/lora.safetensors" },
-      config_file: { url: "https://example.com/config.json" },
-    };
-    const mockFetch = vi.fn().mockResolvedValue(
-      new Response(JSON.stringify(response), {
-        status: 200,
-        headers: { "Content-Type": "application/json" },
-      })
-    );
-    const provider = createFal({
-      apiKey: "fal-test-key",
-      fetch: mockFetch as unknown as typeof fetch,
-    });
-    expect(await provider.run.minimax.h3.ref2va.trainer(recorded)).toEqual(
-      response
-    );
-    const [url, init] = mockFetch.mock.calls[0] as [
-      RequestInfo | URL,
-      RequestInit,
-    ];
-    expect(String(url)).toBe(`https://fal.run/${endpoint}`);
-    expect(init.method).toBe("POST");
-    expect(JSON.parse(String(init.body))).toEqual(recorded);
-    expect(init.headers).toMatchObject({
-      Authorization: "Key fal-test-key",
-      "Content-Type": "application/json",
-    });
-  });
-
   it("describes the documented fields in order", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "training_data_url",

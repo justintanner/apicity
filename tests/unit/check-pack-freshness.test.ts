@@ -4,8 +4,11 @@ import {
   PACK_CONTENT_PATHS,
   PACK_FRESHNESS_VERDICT,
   PACK_IMPORT_NAME,
+  REFRESH_COMMAND,
+  REGISTER_COMMAND,
   classifyPackFreshness,
   installedComparisonPath,
+  renderPackFreshnessMessage,
   selectImport,
 } from "../../scripts/lib/check-pack-freshness.mjs";
 
@@ -37,6 +40,9 @@ const classify = (overrides: Record<string, unknown>) =>
     pinReachable: true,
     ...overrides,
   });
+
+const messageOf = (overrides: Record<string, unknown>): string =>
+  renderPackFreshnessMessage(classify(overrides));
 
 // `selectImport` returns `Record<string, unknown> | null`, so narrow once here
 // rather than asserting non-null at each property access below.
@@ -81,6 +87,12 @@ describe("PACK_CONTENT_PATHS", () => {
 });
 
 describe("selectImport", () => {
+  it("finds the entry in the documented envelope", () => {
+    expect(
+      selectOrThrow({ imports: [STALE_ENTRY] }, PACK_IMPORT_NAME).name
+    ).toBe(PACK_IMPORT_NAME);
+  });
+
   it("finds the entry in a bare array", () => {
     expect(selectOrThrow([STALE_ENTRY], PACK_IMPORT_NAME).name).toBe(
       PACK_IMPORT_NAME
@@ -165,6 +177,106 @@ describe("classifyPackFreshness", () => {
       expect(result.exitCode).toBe(exitCode);
     });
   }
+
+  it("decides an unreachable pin before it decides freshness", () => {
+    // A comparison that could not be performed must never render as `fresh`.
+    expect(classify({ entry: FRESH_ENTRY, pinReachable: false }).verdict).toBe(
+      PACK_FRESHNESS_VERDICT.PIN_UNREACHABLE
+    );
+  });
+
+  it("carries the compared commits back to the caller", () => {
+    const result = classify({});
+
+    expect(result.pinnedCommit).toBe(STALE_PIN_COMMIT);
+    expect(result.headCommit).toBe(MAIN_COMMIT);
+    expect(result.changedPaths).toEqual([CHANGED_PACK_PATH]);
+  });
+});
+
+describe("renderPackFreshnessMessage", () => {
+  // Asserting only the exit code would pass for a check that reports stale
+  // unconditionally, so the stale messages are asserted on content: an
+  // operator who cannot see both commits and the fix cannot act on the report.
+  it("names both commits and the refresh command when content is stale", () => {
+    const message = messageOf({});
+
+    expect(message).toContain(PACK_FRESHNESS_VERDICT.STALE_CONTENT);
+    expect(message).toContain(STALE_PIN_COMMIT);
+    expect(message).toContain(MAIN_COMMIT);
+    expect(message).toContain(REFRESH_COMMAND);
+    expect(message).toContain(`version = "sha:${MAIN_COMMIT}"`);
+    expect(message).toContain(CHANGED_PACK_PATH);
+  });
+
+  it("names both commits and the refresh command when only the pin is stale", () => {
+    const message = messageOf({ changedPaths: [] });
+
+    expect(message).toContain(PACK_FRESHNESS_VERDICT.STALE_PIN);
+    expect(message).toContain(STALE_PIN_COMMIT);
+    expect(message).toContain(MAIN_COMMIT);
+    expect(message).toContain(REFRESH_COMMAND);
+    expect(message).toContain(`version = "sha:${MAIN_COMMIT}"`);
+    expect(message).toContain("content is unchanged");
+    expect(message).not.toContain(CHANGED_PACK_PATH);
+  });
+
+  it("says the fresh verdict verified the pin and not the installed bytes", () => {
+    const message = messageOf({ entry: FRESH_ENTRY });
+
+    expect(message).toContain(PACK_FRESHNESS_VERDICT.FRESH);
+    expect(message).toContain(MAIN_COMMIT);
+    expect(message).toContain("not the installed bytes");
+    expect(message).toContain("gc import check");
+  });
+
+  it("says a skip is not a pass", () => {
+    const message = messageOf({ gcAvailable: false });
+
+    expect(message).toContain(PACK_FRESHNESS_VERDICT.SKIPPED);
+    expect(message).toContain("NOT verified");
+    expect(message).toContain("not a pass");
+  });
+
+  it("names the pack and the fix when the import is missing entirely", () => {
+    const message = messageOf({ entry: null });
+
+    expect(message).toContain(PACK_IMPORT_NAME);
+    // `gc import add` is the right verb here and only here: it refuses an
+    // existing import, which is precisely what this branch does not have.
+    expect(message).toContain(REGISTER_COMMAND);
+  });
+
+  it("names the unresolvable commit when the pin is unreachable", () => {
+    const message = messageOf({ pinReachable: false });
+
+    expect(message).toContain(STALE_PIN_COMMIT);
+    expect(message).toContain("local history");
+  });
+
+  // The whole point of this check is to hand the operator one line to paste
+  // into `/gc/pack.toml`. With `main` unresolvable it used to render
+  // `version = "sha:null"`, and following that instruction breaks the import.
+  // Reachable wherever `RELEASE.md` sends the operator: a release worktree cut
+  // from `stable`, a `--single-branch` clone or a shallow checkout can hold the
+  // pinned history with no local `main` ref.
+  for (const [label, changedPaths] of [
+    ["watched content changed", [CHANGED_PACK_PATH]],
+    ["no watched path changed", []],
+  ] as Array<[string, string[]]>) {
+    it(`prints no repair line for an unresolvable main, with ${label}`, () => {
+      const message = messageOf({ headCommit: null, changedPaths });
+
+      expect(message).toContain(PACK_FRESHNESS_VERDICT.HEAD_UNKNOWN);
+      expect(message).toContain(STALE_PIN_COMMIT);
+      expect(message).not.toContain(`version = "sha:null"`);
+      // Not just the `sha:null` spelling: no placeholder the operator cannot
+      // paste either, and no bare `null` standing in for a commit anywhere.
+      expect(message).not.toContain("sha:");
+      expect(message).not.toContain("null");
+      expect(message).not.toContain(REFRESH_COMMAND);
+    });
+  }
 });
 
 describe("installedComparisonPath", () => {
@@ -174,6 +286,21 @@ describe("installedComparisonPath", () => {
         `/root/.gc/cache/repos/c5dea1ea/${CHANGED_PACK_PATH}`
       )
     ).toBe(CHANGED_PACK_PATH);
+  });
+
+  it("anchors on the earliest watched entry, not a later one", () => {
+    // `.beads/formulas/` contains a second anchor. Anchoring on the later one
+    // drops the `.beads/` directory and yields `formulas/...`, which resolves
+    // only because `formulas` holds a symlink into `.beads/formulas/` — the
+    // comparison would silently read the wrong file for anything else.
+    expect(
+      installedComparisonPath(
+        `/root/.gc/cache/repos/c5dea1ea/${CHANGED_PACK_PATH}`
+      )
+    ).not.toBe("formulas/mol-apicity-release.formula.toml");
+    expect(installedComparisonPath("/tmp/x/.beads/hooks/post-merge")).toBe(
+      ".beads/hooks/post-merge"
+    );
   });
 
   it("returns null for a path under no watched entry", () => {

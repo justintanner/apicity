@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { classifyEndpoint, shouldRunEndpointByDefault } from "@apicity/cost";
 
 /**
  * Cost-tier gating of generated examples.
@@ -69,6 +70,15 @@ describe("example cost-tier gating", () => {
     expect(missing).toEqual([]);
   });
 
+  it("every example carries the canonical tier for its endpoint", () => {
+    const wrong = EXAMPLES.filter(
+      (e) => e.tier !== classifyEndpoint(e.provider, e.method, e.dotPath)
+    ).map((e) => `${e.provider} ${e.method} ${e.dotPath}: ${e.tier}`);
+    expect(wrong, `examples with a stale tier: ${wrong.slice(0, 10)}`).toEqual(
+      []
+    );
+  });
+
   it("marks runByDefault true only for cheap endpoints", () => {
     const wrong = EXAMPLES.filter(
       (e) => e.runByDefault !== (e.tier === "cheap")
@@ -81,5 +91,13 @@ describe("example cost-tier gating", () => {
       (e) => e.runByDefault === true && e.tier !== "cheap"
     ).map((e) => `${e.provider} ${e.method} ${e.dotPath}`);
     expect(leaked).toEqual([]);
+  });
+
+  it("shouldRunEndpointByDefault agrees with each example's gate", () => {
+    for (const e of EXAMPLES) {
+      expect(shouldRunEndpointByDefault(e.provider, e.method, e.dotPath)).toBe(
+        e.runByDefault
+      );
+    }
   });
 });

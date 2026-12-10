@@ -6,11 +6,14 @@ import { join } from "node:path";
 import { expect, it } from "vitest";
 import {
   createHarCapture,
+  exchangeToEntry,
   entryToProviderExchange,
   scrubHar,
   type Har,
 } from "@apicity/har";
 import { extractActual } from "@apicity/cost";
+
+const timing = { startedAt: new Date(0), durationMs: 1 };
 const meta = {
   provider: "anthropic",
   endpoint: "v1.messages",
@@ -73,3 +76,22 @@ it.each([
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+it.each(["application/json", "application/problem+json", "text/json"])(
+  "marks invalid JSON incomplete for %s",
+  async (contentType) => {
+    const entry = await exchangeToEntry(
+      new Request("https://example.com"),
+      new Response('{"guestToken":"LIVE-SECRET', {
+        headers: { "content-type": contentType },
+      }),
+      timing
+    );
+    expect(entry._apicity).toMatchObject({
+      bodyTruncated: true,
+      streamIncomplete: true,
+    });
+    expect(entry._apicity?.responseCut).toBeUndefined();
+    expect(entry.response.content.text).not.toContain("LIVE-SECRET");
+  }
+);

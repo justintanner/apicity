@@ -3,6 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 
+import { endpointBilling, isPaidEndpoint } from "@apicity/cost";
+
 import {
   loadCatalog,
   findEntries,
@@ -38,6 +40,14 @@ function tsvRows(): TsvRow[] {
       const [provider, dotPath, method] = line.split("\t");
       return { provider, dotPath, method };
     });
+}
+
+function tsvCountsByProvider(): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const row of tsvRows()) {
+    counts.set(row.provider, (counts.get(row.provider) ?? 0) + 1);
+  }
+  return counts;
 }
 
 /** Every env var any provider reads, so a fixture can clear the whole surface. */
@@ -89,6 +99,47 @@ afterEach(() => {
 });
 
 describe("apicity catalog", () => {
+  it("reports every tsv row, per provider and in total", async () => {
+    const catalog = await loadCatalog({ env: fullEnv() });
+    const expected = tsvCountsByProvider();
+
+    expect(catalog).toHaveLength(tsvRows().length);
+    expect(expected.size).toBe(providerNames().length);
+
+    for (const [provider, count] of expected) {
+      const entries = catalog.filter((entry) => entry.provider === provider);
+      expect(entries.length, provider).toBe(count);
+    }
+  });
+
+  // The whole point of reading a generated table rather than the provider
+  // objects: discovery must not depend on what the caller has configured.
+  it("reports the same endpoints with nothing configured", async () => {
+    const configured = await loadCatalog({ env: fullEnv() });
+    const bare = await loadCatalog({ env: EMPTY_ENV });
+
+    expect(
+      bare.map(
+        (entry) => `${entry.provider}\t${entry.method}\t${entry.dotPath}`
+      )
+    ).toEqual(
+      configured.map(
+        (entry) => `${entry.provider}\t${entry.method}\t${entry.dotPath}`
+      )
+    );
+    expect(bare.some((entry) => entry.configured)).toBe(true);
+    expect(bare.some((entry) => !entry.configured)).toBe(true);
+  });
+
+  it("preserves tsv order", async () => {
+    const catalog = await loadCatalog({ env: EMPTY_ENV });
+    const rows = tsvRows();
+
+    expect(catalog.map((entry) => entry.dotPath)).toEqual(
+      rows.map((row) => row.dotPath)
+    );
+  });
+
   it("reports both parameter kinds, and neither for a credential", async () => {
     const catalog = await loadCatalog({ env: fullEnv() });
     const find = (provider: string, dotPath: string, method: string) =>
@@ -114,6 +165,115 @@ describe("apicity catalog", () => {
     });
   });
 
+  it("marks paid endpoints", async () => {
+    const catalog = await loadCatalog({ env: fullEnv() });
+    const paid = catalog.filter((entry) => entry.paid);
+
+    expect(paid.length).toBeGreaterThan(0);
+    expect(
+      catalog.find(
+        (entry) =>
+          entry.provider === "kie" && entry.dotPath === "api.v1.jobs.createTask"
+      )?.paid
+    ).toBe(true);
+  });
+
+  // ac-e65yyk + ac-cbun15: `paid` is disclosure and comes from the reviewed
+  // billing record (plus the registry); on an armed host every paid row is
+  // `gated`; `gate` says whether the provider package ("sdk") or the CLI
+  // ("cli") enforces it, or "none". Derived per row, so a new endpoint is
+  // covered the moment its tsv row and billing record land.
+  it("derives billing, paid, gated and gate for every row", async () => {
+    const catalog = await loadCatalog({ env: fullEnv() });
+    const unbilled = new Set(["free", "followup", "subscription"]);
+    const wrong: string[] = [];
+
+    for (const entry of catalog) {
+      const { provider, method, dotPath } = entry;
+      const billing = endpointBilling(provider, method, dotPath).kind;
+      const inRegistry = isPaidEndpoint(provider, method, dotPath);
+      const paid = inRegistry || !unbilled.has(billing);
+      const gated = paid;
+      const gate = inRegistry ? "sdk" : paid ? "cli" : "none";
+      if (
+        entry.billing !== billing ||
+        entry.paid !== paid ||
+        entry.gated !== gated ||
+        entry.gate !== gate
+      ) {
+        wrong.push(`${provider} ${method} ${dotPath}`);
+      }
+    }
+
+    expect(wrong).toEqual([]);
+  });
+
+  it.each([
+    // sdk-gated and billed: the pay-gate registry
+    ["kie", "POST", "api.v1.jobs.createTask", true, true, "sdk", "metered"],
+    // sdk-gated, documented free (ruling ac-qky8c5): still shown as paid
+    ["kie", "POST", "api.v1.voice.generate", true, true, "sdk", "free"],
+    // billed outside the registry: cli-gated
+    ["openai", "POST", "v1.embeddings", true, true, "cli", "metered"],
+    ["fal", "POST", "veo3p1.textToVideo", true, true, "cli", "metered"],
+    ["s3", "PUT", "objects.put", true, true, "cli", "metered"],
+    [
+      "fireworks",
+      "POST",
+      "inference.v1.accounts.deployments.create",
+      true,
+      true,
+      "cli",
+      "accrual",
+    ],
+    ["telegram", "POST", "sendGift", true, true, "cli", "unpriced"],
+    // the first billed Nunchux submit (N04), metered per image
+    [
+      "nunchux",
+      "POST",
+      "v1.google.v1beta.interactions",
+      true,
+      true,
+      "cli",
+      "metered",
+    ],
+    // no charge at the call
+    ["kie", "GET", "api.v1.jobs.recordInfo", false, false, "none", "followup"],
+    [
+      "kimicoding",
+      "POST",
+      "coding.v1.messages",
+      false,
+      false,
+      "none",
+      "subscription",
+    ],
+    ["nunchux", "GET", "v1.credits", false, false, "none", "free"],
+    ["nunchux", "GET", "v1.alibaba.tasks", false, false, "none", "free"],
+    [
+      "nunchux",
+      "GET",
+      "v1.bytedance.contents.generations.tasks.retrieve",
+      false,
+      false,
+      "none",
+      "free",
+    ],
+  ] as const)(
+    "%s %s %s reads paid=%s gated=%s gate=%s billing=%s",
+    async (provider, method, dotPath, paid, gated, gate, billing) => {
+      const catalog = await loadCatalog({ env: fullEnv() });
+      const entry = catalog.find(
+        (e) =>
+          e.provider === provider &&
+          e.method === method &&
+          e.dotPath === dotPath
+      );
+
+      expect(entry).toMatchObject({ paid, gated, gate, billing });
+    }
+  );
+
   it("shows a kind it has never heard of as paid", async () => {
     const { isBilledKind } = await import("../../packages/cli/src/catalog");
 
@@ -128,6 +288,28 @@ describe("apicity catalog", () => {
 });
 
 describe("endpoint selection", () => {
+  it("finds every method at one dotPath", async () => {
+    const catalog = await loadCatalog({ env: EMPTY_ENV });
+    const entries = findEntries(catalog, "openai", "v1.chat.completions");
+
+    expect(entries.length).toBeGreaterThan(1);
+    expect(selectEntry(entries, "post").method).toBe("POST");
+  });
+
+  it("is ambiguous, not arbitrary, when a dotPath carries several methods", async () => {
+    const catalog = await loadCatalog({ env: EMPTY_ENV });
+    const entries = findEntries(catalog, "openai", "v1.chat.completions");
+
+    try {
+      selectEntry(entries);
+      expect.unreachable("expected an ambiguous error");
+    } catch (err) {
+      expect(err).toBeInstanceOf(CliError);
+      expect((err as CliError).code).toBe("ambiguous");
+      expect((err as CliError).exit).toBe(8);
+    }
+  });
+
   it("reports an unknown endpoint as not_found", async () => {
     const catalog = await loadCatalog({ env: EMPTY_ENV });
 
@@ -138,6 +320,30 @@ describe("endpoint selection", () => {
       expect(err).toBeInstanceOf(CliError);
       expect((err as CliError).code).toBe("not_found");
       expect((err as CliError).exit).toBe(2);
+    }
+  });
+
+  // RR-3 (ac-yrwwpi): a `--method` the dotPath does not answer is `not_found`
+  // (exit 2), and the README's "Raised when" table says so. `v1.models`
+  // answers no POST, so it is the absent-method case; `v1.chat.completions`
+  // answers DELETE, GET and POST and must not be used as one.
+  it("reports a method the dotPath does not answer as not_found", async () => {
+    const catalog = await loadCatalog({ env: EMPTY_ENV });
+    const entries = findEntries(catalog, "openai", "v1.models");
+    expect(entries.length).toBeGreaterThan(0);
+    expect(entries.map((entry) => entry.method)).not.toContain("POST");
+
+    try {
+      selectEntry(entries, "POST");
+      expect.unreachable("expected a not_found error");
+    } catch (err) {
+      expect(err).toBeInstanceOf(CliError);
+      expect((err as CliError).code).toBe("not_found");
+      expect((err as CliError).exit).toBe(2);
+      expect((err as CliError).message).toBe(
+        "no POST endpoint at openai v1.models"
+      );
+      expect((err as CliError).hint).toContain("available: ");
     }
   });
 

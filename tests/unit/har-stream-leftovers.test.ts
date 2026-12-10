@@ -81,6 +81,33 @@ it("flushes an aborted upload even when its source stays open", async () => {
 const start =
   'data: {"type":"message_start","message":{"model":"claude-sonnet-4-6","usage":{"input_tokens":10,"output_tokens":1}}}\n\n';
 const final = 'data: {"type":"message_delta","usage":{"output_tokens":5}}\n\n';
+it.each([
+  start,
+  start + 'data: {"guestToken":"LIVE-SECRET',
+  start + final + 'data: {"guestToken":"LIVE-SECRET',
+])("marks an incomplete close-delimited stream cut", async (wire) => {
+  const { url, dir, capture } = await setup((_req, res) => {
+    res.useChunkedEncodingByDefault = false;
+    res.writeHead(200, {
+      "content-type": "text/event-stream",
+      connection: "close",
+    });
+    res.end(wire);
+  });
+  await capture.call(meta, async () => {
+    expect(await (await capture.fetch(url)).text()).toBe(wire);
+  });
+  await capture.flush();
+  const entry = (await saved(dir)).log.entries[0]!;
+  expect(entry.response.content.text).not.toContain("LIVE-SECRET");
+  expect(entry._apicity).toMatchObject({
+    bodyTruncated: true,
+    streamIncomplete: true,
+  });
+  expect(extractActual(entryToProviderExchange(entry, meta)).settled).toBe(
+    false
+  );
+});
 
 it.each([0, 5])(
   "never saves a cap-cut secret with tail %s",

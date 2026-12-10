@@ -313,6 +313,21 @@ describe("a body that fails mid-read", () => {
     return { line: lines[0], har: hars[0]!, entry: hars[0]!.log.entries[0]! };
   }
 
+  it.each(["xmlX", "jsonX", "textX"])(
+    "reads a cut form as a form, with %s for a boundary",
+    async (boundary) => {
+      const contentType = `multipart/form-data; boundary=${boundary}`;
+      const arrived = `--${boundary}\r\nContent-Disposition: form-data; name="password"\r\n\r\nLIVE-SECRET\r\n--${boundary}\r\nContent-Disposition: form-data; name="file"; filename="a.png"\r\nContent-Type: image/png\r\n\r\nRAWFILEBYTES`;
+      const { entry } = await firstDies(dyingBody([arrived]), contentType);
+      expect(entry.response.content.text).not.toMatch(
+        /LIVE-SECRET|RAWFILEBYTES/
+      );
+      expect(JSON.parse(entry.response.content.text!)).toHaveProperty(
+        "_apicity_placeholder"
+      );
+    }
+  );
+
   it.each(["multipart/form-data; boundary=xmlX", "image/png; name=a.json"])(
     "does not take a type from a parameter, whole or cut: %s",
     async (contentType) => {

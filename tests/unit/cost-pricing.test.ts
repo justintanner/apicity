@@ -35,6 +35,7 @@ import {
   PixverseV6TextToVideoRequestSchema,
   PixverseV6ImageToVideoRequestSchema,
   PixverseV6ExtendRequestSchema,
+  VeoExtendRequestSchema,
   PixverseV6ReferenceToVideoRequestSchema,
   PixverseV6TransitionRequestSchema,
   SeedreamProTextToImageRequestSchema,
@@ -1677,6 +1678,7 @@ describe("kie veo auxiliary endpoints", () => {
   it.each([
     { model: "quality", usd: 1.25 },
     { model: "fast", usd: 0.3 },
+    { model: "lite", usd: 0.15 },
   ])("prices veo/extend $model per video", ({ model, usd }) => {
     const result = kieEstimate(
       { taskId: "t", prompt: "keep going", model },
@@ -1693,23 +1695,26 @@ describe("kie veo auxiliary endpoints", () => {
   });
 
   // Unlike the model-keyed generate entries, the endpoint key resolves without
-  // `payload.model`, so the documented "fast" default is reachable here.
-  it("applies the documented fast default when veo/extend omits model", () => {
+  // `payload.model`, so the documented default is reachable here. KIE's
+  // default became "lite" when it retired fast and quality on 2026-12-09.
+  it("applies the documented lite default when veo/extend omits model", () => {
     const result = kieEstimate(
       { taskId: "t", prompt: "keep going" },
       { endpoint: "veo/extend" }
     );
 
-    expect(result.usd).toBeCloseTo(0.3, 10);
+    expect(result.usd).toBeCloseTo(0.15, 10);
+    expect(result.warnings).toEqual([]);
   });
 
-  // The page's Extend Lite row ($0.15) is unreachable: VeoExtendRequestSchema
-  // has no lite value, so it is recorded in the entry comment, not as a rate.
-  it("has no veo/extend lite rate while the schema enum lacks it", () => {
+  // Every tier VeoExtendRequestSchema accepts has a rate, and no other.
+  it("prices exactly the veo/extend tiers the schema accepts", () => {
     const entry = PRICING.kie["veo/extend"];
     expect(entry.kind).toBe("perUnit");
     if (entry.kind !== "perUnit") throw new Error("expected a per-unit entry");
-    expect(Object.keys(entry.rates).sort()).toEqual(["fast", "quality"]);
+    expect(Object.keys(entry.rates).sort()).toEqual(
+      [...VeoExtendRequestSchema.shape.model.unwrap().options].sort()
+    );
   });
 
   it.each([

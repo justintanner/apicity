@@ -9008,10 +9008,17 @@ export const VeoDurationSchema = z.union([
 
 export const VeoGenerateRequestSchema = z.object({
   prompt: z.string().min(1),
+  // KIE retired veo3 and veo3_fast on 2026-12-09 (docs: "veo3_fast and veo3
+  // are no longer available as of 2026-12-09; please use veo3_lite."). They
+  // stay listed so existing callers and recordings keep validating; removing
+  // them is a Breaking change for a minor release.
   model: z
     .enum(["veo3", "veo3_fast", "veo3_lite"])
     .or(KieVeoModelAliasSchema)
-    .optional(),
+    .optional()
+    .describe(
+      "Veo 3.1 tier. KIE serves only `veo3_lite` (its default when omitted) since 2026-12-09: `veo3` (Quality) and `veo3_fast` were retired that day."
+    ),
   aspectRatio: z.enum(["16:9", "9:16", "Auto"]).optional(),
   generationType: z
     .enum([
@@ -9035,12 +9042,21 @@ export const VeoGenerateRequestSchema = z.object({
 export const VeoExtendRequestSchema = z.object({
   taskId: z.string().min(1),
   prompt: z.string().min(1),
-  // Deliberately closed: `fast | quality` is a rendering-tier vocabulary, not
-  // a model registry — the same counterexample class .claude/CLAUDE.md names
-  // alongside `quality` and SimpleFunctionsModelSchema. Upstream does not ship
-  // new tiers on its own cadence, so no alias hatch belongs here; a new tier is
-  // an explicit enum addition.
-  model: z.enum(["fast", "quality"]).optional(),
+  // Deliberately closed: `fast | quality | lite` is a rendering-tier
+  // vocabulary, not a model registry — the same counterexample class
+  // .claude/CLAUDE.md names alongside `quality` and SimpleFunctionsModelSchema.
+  // Upstream does not ship new tiers on its own cadence, so no alias hatch
+  // belongs here; a new tier is an explicit enum addition (`lite`, 2026-12-10).
+  // KIE retired `fast` and `quality` on 2026-12-09: the route answers them
+  // with code 505 "fast and quality are no longer available. Please use
+  // lite." They stay listed so existing callers keep validating; removing
+  // them is a Breaking change for a minor release.
+  model: z
+    .enum(["fast", "quality", "lite"])
+    .optional()
+    .describe(
+      'Extension tier. KIE serves only `lite` (its default when omitted) since 2026-12-09: `fast` and `quality` were retired that day and are refused with code 505 "fast and quality are no longer available. Please use lite."'
+    ),
   seeds: z.number().optional(),
   watermark: z.string().optional(),
   // Docs: https://docs.kie.ai/veo3-api/extend-video

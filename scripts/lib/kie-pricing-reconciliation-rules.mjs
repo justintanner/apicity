@@ -143,6 +143,15 @@ const GEMINI_OMNI_PER_SECOND_PROVENANCE = Object.freeze({
 });
 
 export const RUNTIME_VARIANT_EXCEPTIONS = Object.freeze([
+  {
+    key: "veo/extend",
+    variant: "lite",
+    status: "pricing-only",
+    provenance:
+      "tests/fixtures/kie-pricing-evidence/veo-extend-lite-2026-12-10.json: the feed and GET /api/v1/models/veo/extend/price read 2026-12-10 print Extend Lite at 30 credits = 0.15 USD per extension",
+    rationale:
+      "The frozen September feed printed the same 30 credits but spelled the unit 'per vedio', so its cell cannot be reconciled. KIE retired fast and quality on 2026-12-09, leaving lite its only extension tier. No recording bills this cell.",
+  },
   ...Object.entries(GEMINI_OMNI_PER_SECOND_2026_12_09).flatMap(
     ([key, variants]) =>
       variants.map((variant) => ({
@@ -1268,6 +1277,7 @@ const SELECTOR_RULES = Object.freeze([
     apply: (_key, text, candidates) => {
       if (/quality/i.test(text)) candidates.model = "quality";
       else if (/fast/i.test(text)) candidates.model = "fast";
+      else if (/lite/i.test(text)) candidates.model = "lite";
     },
   },
   {
@@ -1844,13 +1854,6 @@ export const CACHED_INPUT_CLAUSE =
 // the rule, check:kie-feed-drift prints that notice. It never fails the check,
 // so a row KIE drops or renames cannot turn a release red on its own.
 const KNOWN_FALSE_MAPPING_RULES = Object.freeze([
-  {
-    family: "veo-extend-lite",
-    matches: (description) =>
-      /Google veo 3\.1,\s*Extend,\s*Lite/i.test(description),
-    message:
-      "Veo Extend Lite is published upstream but is unreachable because the callable Veo Extend schema only accepts fast|quality; it must not be treated as a callable rate.",
-  },
   {
     family: "topaz-image-upscale",
     matches: (description) => /Topaz Image Upscaler/i.test(description),

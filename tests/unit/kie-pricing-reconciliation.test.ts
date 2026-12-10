@@ -1086,6 +1086,7 @@ describe("Kie pricing reconciliation", () => {
     const expected = [
       ["Google veo 3.1, Extend, Quality", "veo/extend"],
       ["Google veo 3.1, Extend, Fast", "veo/extend"],
+      ["Google veo 3.1, Extend, Lite", "veo/extend"],
       ["Google veo 3.1, Get 1080P Video", "veo/get-1080p-video"],
       ["google imagen4, text-to-image, Fast", "google/imagen4-fast"],
       ["google imagen4, text-to-image, Ultra", "google/imagen4-ultra"],
@@ -1100,14 +1101,6 @@ describe("Kie pricing reconciliation", () => {
       );
       expect(row?.mappedApiCityKeys, description).toEqual([key]);
     }
-    const veoLite = manifest.rows.find(
-      (candidate) =>
-        candidate.official.modelDescription === "Google veo 3.1, Extend, Lite"
-    );
-    expect(veoLite).toMatchObject({
-      disposition: "upstream-unmappable",
-      mappedApiCityKeys: [],
-    });
 
     const conflicts = manifest.rows.filter(
       (row) =>

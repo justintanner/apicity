@@ -261,6 +261,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `post.api.v1.veo.extend` accepts `model: "lite"` (`VeoExtendRequestSchema`, `VeoExtendRequest`), the only extension tier KIE still serves. KIE retired `fast` and `quality` on 2026-12-09 and answers them with code 505 "fast and quality are no longer available. Please use lite."; on generate it retired `veo3` and `veo3_fast` the same day and serves only `veo3_lite`. The `model` descriptions on both schemas, the `VeoModel` and `VeoExtendRequest` JSDoc and the README notes on both endpoints record the retirement. The retired values stay accepted so existing callers keep validating. (ac-50eo2h)
+
 - `GrokImagineImage2SegmentEditRequestSchema` (`grok-imagine-image-2-0/segment-edit`) accepts mask index 0: `mask_indexs` items take a minimum of 0, as the docs read on 2026-11-19 say ("0-based"), so the segment-map `index` values pass unchanged. A recorded edit sent `[0]` (the "white cat") and KIE applied it. The descriptor and README now count the indexes from 0 (ac-4asuok).
 
 - Published `.d.ts` files give every relative import an explicit `.js`

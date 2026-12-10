@@ -1,0 +1,48 @@
+{
+  "capturedAt": "2026-12-10",
+  "source": "https://kie.ai/veo-3-1?model=veo%2Fextend and https://docs.kie.ai/veo3-api/extend-video",
+  "models": ["veo/extend"],
+  "basis": "KIE retired the Veo 3.1 Fast and Quality tiers on 2026-12-09, so Lite is the only extension tier it serves and its default. The live pricing feed carries one Extend row, 'Google veo 3.1, Extend, Lite', at 30 credits = 0.15 USD per video, and no Fast or Quality row; GET /api/v1/models/veo/extend/price agrees. The extend docs read 2026-12-10 enumerate fast, quality and lite with default lite and say: \"fast and quality are no longer available as of 2026-12-09; please use lite.\" A free probe (ac-qx16g3: a nonexistent taskId, so no task can be created) got code 505 for fast and quality and 'Original task not found' for lite. The frozen 2026-09-11 pull printed the same 30 credits / 0.15 USD for Extend Lite but spelled its unit 'per vedio', so that cell cannot be reconciled. No recording bills a Lite extension.",
+  "feed": {
+    "endpoint": "POST https://api.kie.ai/client/v1/model-pricing/page",
+    "fetchedAt": "2026-12-10T02:05:50.732Z",
+    "rows": [
+      {
+        "modelDescription": "Google veo 3.1, Extend, Lite",
+        "interfaceType": "video",
+        "provider": "Google",
+        "creditPrice": "30",
+        "creditUnit": "per video",
+        "usdPrice": "0.15",
+        "falPrice": "",
+        "discountRate": 95.31,
+        "anchor": "https://kie.ai/veo-3-1?model=veo%2Fextend",
+        "discountPrice": false
+      }
+    ]
+  },
+  "modelsPrice": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models/veo/extend/price",
+    "pricingDesc": "Lite mode 30 credits ($0.15 ) per extension. \nHigh-tier top-ups include 10% bonus credits, making the effective cost approximately 90% of the listed prices."
+  },
+  "docs": {
+    "url": "https://docs.kie.ai/veo3-api/extend-video.md",
+    "enum": ["fast", "quality", "lite"],
+    "default": "lite",
+    "quote": "fast and quality are no longer available as of 2026-12-09; please use lite."
+  },
+  "probe": {
+    "bead": "ac-qx16g3",
+    "request": "POST https://api.kie.ai/api/v1/veo/extend {taskId: <nonexistent>, prompt, model}",
+    "fast": {
+      "code": 505,
+      "msg": "fast and quality are no longer available. Please use lite.",
+      "data": null
+    },
+    "lite": {
+      "code": 422,
+      "msg": "Original task not found",
+      "data": null
+    }
+  }
+}

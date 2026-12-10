@@ -974,6 +974,27 @@ export const ENDPOINT_NOTES = new Map([
     KIE_GEMINI_HTTP_200_ERROR_NOTE,
   ],
   [
+    "kie\tveo.post.api.v1.veo.generate\tPOST",
+    [
+      "> **Retired tiers:** KIE serves only `veo3_lite` (its default when",
+      '`model` is omitted) since 2026-12-09. Its docs say: "veo3_fast and',
+      "veo3 are no longer available as of 2026-12-09; please use",
+      'veo3_lite." The schema still lists `veo3` and `veo3_fast` so',
+      "existing callers keep validating.",
+    ].join(" "),
+  ],
+  [
+    "kie\tveo.post.api.v1.veo.extend\tPOST",
+    [
+      "> **Retired tiers:** KIE serves only `lite` (its default when `model`",
+      "is omitted, $0.15 per extension) since 2026-12-09. Its docs say:",
+      '"fast and quality are no longer available as of 2026-12-09; please',
+      'use lite." The route refuses both with code 505 "fast and quality',
+      'are no longer available. Please use lite." The schema still lists',
+      "`fast` and `quality` so existing callers keep validating.",
+    ].join(" "),
+  ],
+  [
     "kie\tpost.anthropic.v1.messages\tPOST",
     [
       "> **Latency:** this method uses the `createKie` `timeout`, which",

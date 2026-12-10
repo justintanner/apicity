@@ -1102,8 +1102,9 @@ const happyHorse11Video = (variant: string): ModelPricing => ({
 // columns, while the provider model ids stay veo3 / veo3_fast / veo3_lite —
 // veo3 is the page's Quality column. These entries are model-keyed, so an
 // omitted `payload.model` yields no pricing key at all and the estimate fails
-// by engine rule; upstream's documented default model (`veo3_fast`) is
-// recorded here but is never applied by the estimate.
+// by engine rule; upstream's documented default model (`veo3_lite` since KIE
+// retired veo3 and veo3_fast on 2026-12-09) is recorded here but is never
+// applied by the estimate.
 const veoPerVideo = (rates: Record<string, number>): ModelPricing => ({
   kind: "perUnit",
   unit: "generations",
@@ -1715,19 +1716,17 @@ export const kie: Record<string, ModelPricing> = {
   // suno rows below use, and the upstream payload stays untouched.
   //
   // veo/extend prices per video by the extend request's own top-level `model`
-  // tier, defaulting to the documented upstream default "fast"
-  // (docs.kie.ai/veo3-api/extend-video).
-  // GAP: the page also publishes an Extend Lite row at $0.15 and the live
-  // docs now enumerate `lite` for this field, but VeoExtendRequestSchema is
-  // `z.enum(["fast", "quality"])` — it has no lite value. Schema changes are
-  // out of scope here, so the Lite rate is recorded in this comment rather
-  // than added as an unreachable rate key; it belongs with the enum addition.
+  // tier, defaulting to the documented upstream default "lite"
+  // (docs.kie.ai/veo3-api/extend-video, read 2026-12-10; Extend Lite is 30
+  // credits = $0.15 in the 2026-12-10 feed). KIE retired fast and quality on
+  // 2026-12-09 and refuses them with code 505; their rates stay for existing
+  // callers and recordings.
   "veo/extend": {
     kind: "perUnit",
     unit: "generations",
     units: () => 1,
-    select: [{ name: "model", pick: (p) => asString(p.model) ?? "fast" }],
-    rates: { quality: 1.25, fast: 0.3 },
+    select: [{ name: "model", pick: (p) => asString(p.model) ?? "lite" }],
+    rates: { quality: 1.25, fast: 0.3, lite: 0.15 },
     source: pricePage("https://kie.ai/veo-3-1?model=veo%2Fextend"),
   },
 

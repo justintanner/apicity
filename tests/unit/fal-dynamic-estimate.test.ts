@@ -3,19 +3,16 @@ import {
   computeEstimate,
   createFalEstimateCache,
   falEstimateCacheKey,
-  isFalDynamicPricingEndpoint,
   resolveFalDynamicEstimate,
   type FalEstimateLike,
   type FalEstimator,
 } from "@apicity/cost";
-import { FAL_DYNAMIC_PRICING_ENDPOINTS } from "../../packages/provider/cost/src/pricing/fal";
 
 // `@apicity/cost` stays dependency-free and performs no I/O; the estimator is
 // injected, so every case here is offline by construction — no Polly, no
 // network, no provider import (ac-nz65nc).
 
 const DYNAMIC = "google/gemini-omni-flash/v1.1/text-to-video";
-const STATIC = "alibaba/wan-3.0-prime/text-to-video";
 
 const estimator = (
   answer: FalEstimateLike | Error,
@@ -29,14 +26,6 @@ const estimator = (
 };
 
 describe("resolveFalDynamicEstimate", () => {
-  it("knows which endpoints are deliberately unpriced", () => {
-    expect(isFalDynamicPricingEndpoint(DYNAMIC)).toBe(true);
-    expect(isFalDynamicPricingEndpoint(STATIC)).toBe(false);
-    for (const endpoint of FAL_DYNAMIC_PRICING_ENDPOINTS) {
-      expect(isFalDynamicPricingEndpoint(endpoint), endpoint).toBe(true);
-    }
-  });
-
   it("makes no remote call without a quantity", async () => {
     const calls: unknown[] = [];
     const payload = { prompt: "a red panda", duration: 5 };

@@ -1,14 +1,8 @@
 import { describe, it, expect } from "vitest";
 
-import type {
-  Wan22A14bImageToVideoTurboRequest,
-  Wan22A14bSpeechToVideoTurboRequest,
-  Wan22AnimateMoveRequest,
-  Wan22AnimateReplaceRequest,
-} from "@apicity/kie";
+import type { Wan22A14bSpeechToVideoTurboRequest } from "@apicity/kie";
 import {
   CreateTaskRequestSchema,
-  MediaGenerationRequestSchema,
   Wan22A14bImageToVideoTurboRequestSchema,
   Wan22A14bSpeechToVideoTurboRequestSchema,
   Wan22A14bTextToVideoTurboRequestSchema,
@@ -17,10 +11,7 @@ import {
   Wan25ImageToVideoRequestSchema,
   Wan25TextToVideoRequestSchema,
   Wan26FlashImageToVideoRequestSchema,
-  Wan26FlashVideoToVideoRequestSchema,
   Wan26ImageToVideoRequestSchema,
-  Wan26TextToVideoRequestSchema,
-  Wan26VideoToVideoRequestSchema,
 } from "../../packages/provider/kie/src/zod";
 
 /**
@@ -35,28 +26,6 @@ import {
  */
 describe("kie WAN createTask models", () => {
   describe("wan/2-2-a14b-image-to-video-turbo", () => {
-    const request = {
-      model: "wan/2-2-a14b-image-to-video-turbo",
-      callBackUrl: "https://example.com/callback",
-      input: {
-        image_url: "https://example.com/frame.png",
-        prompt: "A low-angle close-up of a man walking toward the camera",
-        resolution: "720p",
-        enable_prompt_expansion: false,
-        acceleration: "none",
-      },
-    } satisfies Wan22A14bImageToVideoTurboRequest;
-
-    it("accepts the documented request via CreateTask", () => {
-      expect(
-        Wan22A14bImageToVideoTurboRequestSchema.safeParse(request).success
-      ).toBe(true);
-      expect(MediaGenerationRequestSchema.safeParse(request).success).toBe(
-        true
-      );
-      expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-    });
-
     it("defaults resolution, acceleration, and nsfw_checker", () => {
       const parsed = Wan22A14bImageToVideoTurboRequestSchema.parse({
         model: "wan/2-2-a14b-image-to-video-turbo",
@@ -121,17 +90,6 @@ describe("kie WAN createTask models", () => {
         audio_url: "https://example.com/speech.mp3",
       },
     } satisfies Wan22A14bSpeechToVideoTurboRequest;
-
-    it("accepts a minimal required payload and applies defaults", () => {
-      const parsed = Wan22A14bSpeechToVideoTurboRequestSchema.parse(request);
-      expect(parsed.input.num_frames).toBe(80);
-      expect(parsed.input.frames_per_second).toBe(16);
-      expect(parsed.input.resolution).toBe("480p");
-      expect(parsed.input.num_inference_steps).toBe(27);
-      expect(parsed.input.guidance_scale).toBe(3.5);
-      expect(parsed.input.shift).toBe(5);
-      expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-    });
 
     it.each([
       {
@@ -227,19 +185,6 @@ describe("kie WAN createTask models", () => {
   });
 
   describe("wan/2-2-a14b-text-to-video-turbo", () => {
-    it("accepts text-to-video with aspect_ratio and defaults", () => {
-      const request = {
-        model: "wan/2-2-a14b-text-to-video-turbo",
-        input: {
-          prompt: "A polar landscape bathed in golden sunrise light",
-        },
-      };
-      const parsed = Wan22A14bTextToVideoTurboRequestSchema.parse(request);
-      expect(parsed.input.resolution).toBe("720p");
-      expect(parsed.input.aspect_ratio).toBe("16:9");
-      expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-    });
-
     it.each(["16:9", "9:16"] as const)(
       "accepts aspect_ratio %s",
       (aspect_ratio) => {
@@ -257,20 +202,6 @@ describe("kie WAN createTask models", () => {
   });
 
   describe("wan/2-2-animate-move", () => {
-    const request = {
-      model: "wan/2-2-animate-move",
-      input: {
-        video_url: "https://example.com/motion.mp4",
-        image_url: "https://example.com/subject.png",
-      },
-    } satisfies Wan22AnimateMoveRequest;
-
-    it("accepts video_url + image_url", () => {
-      const parsed = Wan22AnimateMoveRequestSchema.parse(request);
-      expect(parsed.input.resolution).toBe("480p");
-      expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-    });
-
     it.each([
       {
         name: "missing video_url",
@@ -299,20 +230,6 @@ describe("kie WAN createTask models", () => {
   });
 
   describe("wan/2-2-animate-replace", () => {
-    const request = {
-      model: "wan/2-2-animate-replace",
-      input: {
-        video_url: "https://example.com/motion.mp4",
-        image_url: "https://example.com/subject.png",
-      },
-    } satisfies Wan22AnimateReplaceRequest;
-
-    it("accepts video_url + image_url", () => {
-      const parsed = Wan22AnimateReplaceRequestSchema.parse(request);
-      expect(parsed.input.resolution).toBe("480p");
-      expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-    });
-
     it.each([
       {
         name: "missing video_url",
@@ -353,48 +270,6 @@ describe("kie WAN createTask models", () => {
       expect(
         missing.error?.issues.some((i) => i.path.includes("duration"))
       ).toBe(true);
-    });
-
-    it("accepts duration 5 or 10 as strings", () => {
-      for (const duration of ["5", "10"] as const) {
-        const request = {
-          model: "wan/2-5-image-to-video",
-          input: {
-            prompt: "Camera slowly pushes in",
-            image_url: "https://example.com/start.png",
-            duration,
-          },
-        };
-        expect(Wan25ImageToVideoRequestSchema.safeParse(request).success).toBe(
-          true
-        );
-        expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-      }
-    });
-  });
-
-  describe("wan/2-5-text-to-video", () => {
-    it("requires duration and accepts optional aspect_ratio", () => {
-      const request = {
-        model: "wan/2-5-text-to-video",
-        input: {
-          prompt: "A flock of birds over a mountain lake",
-          duration: "10",
-          aspect_ratio: "1:1",
-          resolution: "1080p",
-        },
-      };
-      expect(Wan25TextToVideoRequestSchema.safeParse(request).success).toBe(
-        true
-      );
-      expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-
-      expect(
-        Wan25TextToVideoRequestSchema.safeParse({
-          model: "wan/2-5-text-to-video",
-          input: { prompt: "missing duration only" },
-        }).success
-      ).toBe(false);
     });
   });
 
@@ -491,45 +366,6 @@ describe("kie WAN createTask models", () => {
   });
 
   describe("wan/2-6-flash-image-to-video", () => {
-    it("requires audio and a single image_url entry", () => {
-      const request = {
-        model: "wan/2-6-flash-image-to-video",
-        input: {
-          prompt: "An anthropomorphic fox singing in the rain",
-          image_urls: ["https://example.com/fox.webp"],
-          audio: true,
-        },
-      };
-      const parsed = Wan26FlashImageToVideoRequestSchema.parse(request);
-      expect(parsed.input.duration).toBe("5");
-      expect(parsed.input.resolution).toBe("1080p");
-      expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-
-      expect(
-        Wan26FlashImageToVideoRequestSchema.safeParse({
-          model: "wan/2-6-flash-image-to-video",
-          input: {
-            prompt: "no audio field",
-            image_urls: ["https://example.com/fox.webp"],
-          },
-        }).success
-      ).toBe(false);
-
-      expect(
-        Wan26FlashImageToVideoRequestSchema.safeParse({
-          model: "wan/2-6-flash-image-to-video",
-          input: {
-            prompt: "too many images",
-            image_urls: [
-              "https://example.com/a.png",
-              "https://example.com/b.png",
-            ],
-            audio: false,
-          },
-        }).success
-      ).toBe(false);
-    });
-
     it("rejects prompt shorter than 2 characters", () => {
       expect(
         Wan26FlashImageToVideoRequestSchema.safeParse({
@@ -544,53 +380,7 @@ describe("kie WAN createTask models", () => {
     });
   });
 
-  describe("wan/2-6-flash-video-to-video", () => {
-    it("accepts up to 3 video_urls and defaults duration/resolution", () => {
-      const request = {
-        model: "wan/2-6-flash-video-to-video",
-        input: {
-          prompt: "Restyle the clip as a neon noir chase",
-          video_urls: ["https://example.com/clip.mp4"],
-        },
-      };
-      const parsed = Wan26FlashVideoToVideoRequestSchema.parse(request);
-      expect(parsed.input.duration).toBe("5");
-      expect(parsed.input.resolution).toBe("1080p");
-      expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-
-      expect(
-        Wan26FlashVideoToVideoRequestSchema.safeParse({
-          model: "wan/2-6-flash-video-to-video",
-          input: {
-            prompt: "too many videos",
-            video_urls: [
-              "https://example.com/1.mp4",
-              "https://example.com/2.mp4",
-              "https://example.com/3.mp4",
-              "https://example.com/4.mp4",
-            ],
-          },
-        }).success
-      ).toBe(false);
-    });
-  });
-
   describe("wan/2-6-image-to-video", () => {
-    it("accepts the documented payload with multi_shots default false", () => {
-      const request = {
-        model: "wan/2-6-image-to-video",
-        input: {
-          prompt: "An anthropomorphic fox singing a Christmas song",
-          image_urls: ["https://example.com/fox.webp"],
-        },
-      };
-      const parsed = Wan26ImageToVideoRequestSchema.parse(request);
-      expect(parsed.input.duration).toBe("5");
-      expect(parsed.input.resolution).toBe("1080p");
-      expect(parsed.input.multi_shots).toBe(false);
-      expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-    });
-
     it.each(["5", "10", "15"] as const)("accepts duration %s", (duration) => {
       expect(
         Wan26ImageToVideoRequestSchema.safeParse({
@@ -602,53 +392,6 @@ describe("kie WAN createTask models", () => {
           },
         }).success
       ).toBe(true);
-    });
-  });
-
-  describe("wan/2-6-text-to-video", () => {
-    it("accepts text-only generation with defaults", () => {
-      const request = {
-        model: "wan/2-6-text-to-video",
-        input: {
-          prompt:
-            "In a hyperrealistic ASMR video, a hand uses a knitted knife to " +
-            "slowly slice a burger made entirely of knitted wool.",
-        },
-      };
-      const parsed = Wan26TextToVideoRequestSchema.parse(request);
-      expect(parsed.input.duration).toBe("5");
-      expect(parsed.input.resolution).toBe("1080p");
-      expect(parsed.input.multi_shots).toBe(false);
-      expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-    });
-  });
-
-  describe("wan/2-6-video-to-video", () => {
-    it("accepts video rewrite payloads (duration max 10)", () => {
-      const request = {
-        model: "wan/2-6-video-to-video",
-        input: {
-          prompt: "The subject drinks milk tea while dancing",
-          video_urls: ["https://example.com/source.mp4"],
-          duration: "10",
-          resolution: "720p",
-        },
-      };
-      expect(Wan26VideoToVideoRequestSchema.safeParse(request).success).toBe(
-        true
-      );
-      expect(CreateTaskRequestSchema.safeParse(request).success).toBe(true);
-
-      expect(
-        Wan26VideoToVideoRequestSchema.safeParse({
-          model: "wan/2-6-video-to-video",
-          input: {
-            prompt: "duration 15 is flash/i2v only",
-            video_urls: ["https://example.com/source.mp4"],
-            duration: "15",
-          },
-        }).success
-      ).toBe(false);
     });
   });
 

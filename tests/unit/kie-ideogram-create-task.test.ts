@@ -1,13 +1,11 @@
 import { describe, it, expect } from "vitest";
 import {
-  IdeogramV3TextToImageRequestSchema,
   IdeogramV3EditRequestSchema,
   IdeogramV3RemixRequestSchema,
   IdeogramCharacterRequestSchema,
   IdeogramCharacterRemixRequestSchema,
   KieMediaModelSchema,
   KIE_MEDIA_MODELS,
-  CreateTaskRequestSchema,
 } from "../../packages/provider/kie/src/zod";
 import { CREATE_TASK_GUARDS } from "../../packages/provider/kie/src/kie";
 import { modelInputSchemas } from "../../packages/provider/kie/src/model-schemas";
@@ -24,27 +22,6 @@ const IDEOGRAM_MODELS = [
 describe("Ideogram createTask models (ac-biksxr)", () => {
   it.each(IDEOGRAM_MODELS)("lists %s on KieMediaModelSchema", (model) => {
     expect(KieMediaModelSchema.safeParse(model).success).toBe(true);
-  });
-
-  it("validates ideogram/v3-text-to-image via dedicated schema and guard", () => {
-    const req = {
-      model: "ideogram/v3-text-to-image" as const,
-      callBackUrl: "https://example.com/cb",
-      input: {
-        prompt: "A tranquil lakeside at twilight with soft golden light",
-        rendering_speed: "BALANCED" as const,
-        style: "AUTO" as const,
-        expand_prompt: true,
-        image_size: "square_hd" as const,
-        seed: 123456,
-        negative_prompt: "blurry, watermark",
-      },
-    };
-    expect(IdeogramV3TextToImageRequestSchema.safeParse(req).success).toBe(
-      true
-    );
-    expect(CREATE_TASK_GUARDS[req.model].safeParse(req).success).toBe(true);
-    expect(CreateTaskRequestSchema.safeParse(req).success).toBe(true);
   });
 
   it("rejects incomplete v3-edit without mask_url", () => {

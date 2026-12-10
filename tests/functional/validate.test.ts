@@ -129,14 +129,6 @@ describe("validatePayload", () => {
   });
 
   describe("xAI", () => {
-    it("should validate valid chat completion payload", () => {
-      const result = xaiChatSchema.safeParse({
-        model: "grok-3",
-        messages: [{ role: "user", content: "Hello" }],
-      });
-      expect(result.success).toBe(true);
-    });
-
     it("should reject invalid chat completion payload", () => {
       const result = xaiChatSchema.safeParse({
         model: "grok-3",

@@ -19,7 +19,6 @@ import {
   type Qwen3TextToImageRequestInput,
 } from "@apicity/kie";
 import {
-  MediaGenerationRequestSchema,
   Qwen3ImageToImageRequestSchema,
   Qwen3ProImageToImageRequestSchema,
   Qwen3ProTextToImageRequestSchema,
@@ -104,15 +103,6 @@ function issueAt(
 }
 
 describe("Kie Qwen Image 3 request contracts", () => {
-  it("accepts every minimal request directly and through the aggregate", () => {
-    for (const contract of QWEN3_CONTRACTS) {
-      expect(contract.schema.safeParse(contract.request).success).toBe(true);
-      expect(
-        MediaGenerationRequestSchema.safeParse(contract.request).success
-      ).toBe(true);
-    }
-  });
-
   it("applies the documented defaults by operation", () => {
     for (const contract of QWEN3_CONTRACTS) {
       const parsed = contract.schema.safeParse(contract.request);

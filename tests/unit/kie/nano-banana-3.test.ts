@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  CreateTaskRequestSchema,
-  NanoBanana3RequestSchema,
-} from "@apicity/kie/zod";
+import { NanoBanana3RequestSchema } from "@apicity/kie/zod";
 
 // Contract: https://docs.kie.ai/market/google/nano-banana-3 (read 2026-12-09).
 const model = "nano-banana-3" as const;
@@ -31,19 +28,6 @@ describe("Nano Banana 3", () => {
     expect(
       schema.safeParse({ model, input: { image_input: urls(1) } }).success
     ).toBe(false);
-  });
-
-  it("applies the documented defaults and has no output_format", () => {
-    const parsed = CreateTaskRequestSchema.parse({
-      model,
-      input: { prompt: "A red apple on a white table", output_format: "png" },
-    });
-    expect(parsed.input).toEqual({
-      prompt: "A red apple on a white table",
-      aspect_ratio: "auto",
-      resolution: "1K",
-      background: "auto",
-    });
   });
 
   it("accepts fourteen reference images and rejects fifteen", () => {

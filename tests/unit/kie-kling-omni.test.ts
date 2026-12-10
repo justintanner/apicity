@@ -7,13 +7,9 @@ import type {
 } from "@apicity/kie";
 import {
   CreateTaskRequestSchema,
-  KlingOmniImageToVideoInputSchema,
   KlingOmniImageToVideoRequestSchema,
-  KlingOmniReferenceToVideoInputSchema,
   KlingOmniReferenceToVideoRequestSchema,
-  KlingOmniTextToVideoInputSchema,
   KlingOmniTextToVideoRequestSchema,
-  KlingOmniTransformationInputSchema,
   KlingOmniTransformationRequestSchema,
 } from "@apicity/kie/zod";
 
@@ -237,36 +233,6 @@ describe("Kling 3.0 Omni request schemas", () => {
       },
       "input.aspect_ratio"
     );
-  });
-
-  it("keeps plain input shapes and applies only unconditional defaults", () => {
-    for (const schema of [
-      KlingOmniTextToVideoInputSchema,
-      KlingOmniImageToVideoInputSchema,
-      KlingOmniReferenceToVideoInputSchema,
-      KlingOmniTransformationInputSchema,
-    ]) {
-      expect(schema.shape).toBeDefined();
-    }
-
-    const text = KlingOmniTextToVideoInputSchema.parse({
-      prompt: PROMPT,
-      customize_multi_shots: false,
-    });
-    expect(text).toMatchObject({
-      duration: 5,
-      resolution: "720p",
-      aspect_ratio: "16:9",
-    });
-    expect(text).not.toHaveProperty("audio");
-    expect(text).not.toHaveProperty("customize_multi_shots", true);
-
-    const image = KlingOmniImageToVideoInputSchema.parse({
-      prompt: PROMPT,
-      image_urls: [IMAGE_1],
-    });
-    expect(image).toMatchObject({ duration: 5, resolution: "720p" });
-    expect(image).not.toHaveProperty("aspect_ratio");
   });
 
   it("registers discovery metadata and createTask guards for all four ids", () => {

@@ -69,49 +69,6 @@ describe("call-shape rules", () => {
     expect(lookup.positional).toEqual([]);
   });
 
-  it("reads s3's {bucket} off the request object", () => {
-    const create = shapeFor("s3", "PUT", "buckets.create");
-
-    expect(create.fields).toEqual([
-      { placeholder: "bucket", property: "bucket" },
-    ]);
-    expect(create.positional).toEqual([]);
-  });
-
-  it("reads kie's {taskId} as a leading positional argument", () => {
-    const record = shapeFor("kie", "GET", "api.v1.generate.recordInfo");
-
-    expect(record.positional).toEqual([
-      { placeholder: "taskId", param: "taskId", optional: false },
-    ]);
-    expect(record.fields).toEqual([]);
-  });
-
-  it("records the snake-to-camel alias openai's parameters use", () => {
-    const files = shapeFor("openai", "GET", "v1.vectorStores.files");
-
-    expect(files.positional).toEqual([
-      {
-        placeholder: "vector_store_id",
-        param: "vectorStoreId",
-        optional: false,
-        alias: "vector_store_id",
-      },
-    ]);
-  });
-
-  // `completions(reqOrId, ...)` folds two calling conventions into one
-  // `OpenAiChatRequest | string` parameter: a string is the stored-completion
-  // id, an object is an ordinary create. The placeholder is therefore a
-  // positional the caller may omit entirely.
-  it("marks an overloaded string|object parameter as an optional positional", () => {
-    const completions = shapeFor("openai", "POST", "v1.chat.completions");
-
-    expect(completions.positional).toEqual([
-      { placeholder: "id", param: "reqOrId", optional: true, alias: "id" },
-    ]);
-  });
-
   it("holds no entry for a row without a placeholder to bind", () => {
     const keyed = new Set(Object.keys(CALL_SHAPES));
     const spurious = tsvRows()

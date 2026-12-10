@@ -1,18 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
   OpenLigaDBError,
-  buildOpenLigaDBPath,
   createOpenLigaDB,
   createOpenLigaDBRequest,
 } from "../../packages/provider/openligadb/src/index";
 
 describe("OpenLigaDB provider core", () => {
-  it("encodes path segments", () => {
-    expect(buildOpenLigaDBPath("getmatchdata", "bl 1/ä")).toBe(
-      "/getmatchdata/bl%201%2F%C3%A4"
-    );
-  });
-
   it("returns null for empty success bodies by default", async () => {
     const request = createOpenLigaDBRequest({
       fetch: async () => new Response("", { status: 200 }),

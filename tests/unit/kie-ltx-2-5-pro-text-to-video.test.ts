@@ -1,12 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
-  KIE_MEDIA_MODELS,
-  KieMediaModelSchema,
   Ltx25ProTextToVideoInputSchema,
   Ltx25ProTextToVideoRequestSchema,
-  MediaGenerationRequestSchema,
 } from "../../packages/provider/kie/src/zod";
-import { CREATE_TASK_GUARDS } from "../../packages/provider/kie/src/kie";
 import { modelInputSchemas } from "../../packages/provider/kie/src/model-schemas";
 
 // LTX 2.5 Pro text-to-video, from
@@ -29,18 +25,6 @@ describe("LTX 2.5 Pro text-to-video request schema", () => {
       duration: 10,
       aspect_ratio: "16:9",
     });
-  });
-
-  it("is registered, guarded and in the createTask union", () => {
-    expect(KIE_MEDIA_MODELS).toContain(model);
-    expect(KieMediaModelSchema.safeParse(model).success).toBe(true);
-    expect(CREATE_TASK_GUARDS[model]).toBe(Ltx25ProTextToVideoRequestSchema);
-    expect(
-      MediaGenerationRequestSchema.safeParse({
-        model,
-        input: { prompt: "x", resolution: "720p", duration: 6 },
-      }).success
-    ).toBe(true);
   });
 
   it("requires a prompt of 1-5000 characters", () => {

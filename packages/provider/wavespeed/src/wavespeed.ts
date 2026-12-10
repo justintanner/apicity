@@ -45,6 +45,7 @@ import type {
   WaveSpeedGoogleNanoBanana3EditRequest,
   WaveSpeedGoogleNanoBanana3TextToVectorRequest,
   WaveSpeedGoogleNanoBanana3LayerDecompositionRequest,
+  WaveSpeedGoogleNanoBanana3UpscaleRequest,
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequest,
   WaveSpeedHeygenVideo1p0ImageToVideoRequest,
   WaveSpeedHeygenVideo1p0TextToVideoRequest,
@@ -140,6 +141,7 @@ import {
   WaveSpeedGoogleNanoBanana3EditRequestSchema,
   WaveSpeedGoogleNanoBanana3TextToVectorRequestSchema,
   WaveSpeedGoogleNanoBanana3LayerDecompositionRequestSchema,
+  WaveSpeedGoogleNanoBanana3UpscaleRequestSchema,
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0ImageToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0TextToVideoRequestSchema,
@@ -1223,6 +1225,22 @@ export function createWaveSpeed(
                 schema:
                   WaveSpeedGoogleNanoBanana3LayerDecompositionRequestSchema,
               }
+            ),
+            // POST https://api.wavespeed.ai/api/v3/google/nano-banana-3/upscale
+            // Docs: https://wavespeed.ai/models/google/nano-banana-3/upscale
+            upscale: Object.assign(
+              async (
+                body: WaveSpeedGoogleNanoBanana3UpscaleRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/google/nano-banana-3/upscale",
+                  body,
+                  signal
+                );
+              },
+              { schema: WaveSpeedGoogleNanoBanana3UpscaleRequestSchema }
             ),
           },
         },

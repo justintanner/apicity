@@ -1359,6 +1359,31 @@ export const wavespeed: Record<string, ModelPricing> = {
       asOf: "2026-12-10",
     },
   },
+  // base_price 60000 micros, min_price 60000, discount_rate 90 on 2026-12-10.
+  // The page hides the formula behind formula_shape 6ba184f74bc3e162 with one
+  // price input, resolution, and its llms.txt prices one upscaled image at
+  // 0.06 (2k), 0.14 (4k) or 0.40 (8k) USD list. Free quotes (POST
+  // /api/v3/model/price) read 2026-12-10 matched at every resolution and at
+  // the default (2k: 0.06); output_format png or jpeg adds nothing, and the
+  // quote refused 1k, 16k and 4K. One request returns one image.
+  "google/nano-banana-3/upscale": {
+    kind: "perUnit",
+    unit: "images",
+    units: () => 1,
+    select: [
+      {
+        name: "resolution",
+        required: true,
+        pick: (p) =>
+          p.resolution === undefined ? "2k" : asString(p.resolution),
+      },
+    ],
+    rates: { "2k": 0.06, "4k": 0.14, "8k": 0.4 },
+    source: {
+      url: "https://wavespeed.ai/models/google/nano-banana-3/upscale",
+      asOf: "2026-12-10",
+    },
+  },
   // base_price 24000 micros, discount_rate 100 on 2026-11-16. The model page
   // carries no formula, only its price inputs (quality, resolution), so the
   // rates are the list prices of free quotes read 2026-11-16 at every quality

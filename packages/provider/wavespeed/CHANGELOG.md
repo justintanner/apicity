@@ -4,6 +4,7 @@
 
 ### Added
 
+- Add `api.v3.google.nanoBanana3.upscale` for Google Nano Banana 3 upscale: one `image` upscaled to `2k` (default), `4k` or `8k`, returned as `png` (default, keeps transparency) or `jpeg`. (ac-7k143w)
 - Add `api.v3.google.nanoBanana3.layerDecomposition` for Google Nano Banana 3 layer decomposition: one `image` split into 3 to 6 aligned layers (`num_layers`, default 4, the filled-in background included) at `1k`, `2k`, or `4k`, with an optional `prompt` to guide the split. (ac-2ixqcs)
 
 - Add `api.v3.google.nanoBanana3.textToVector` for Google Nano Banana 3 text-to-vector: one editable layered SVG from a prompt, with up to 14 optional reference `images` and 14 aspect ratios for the canvas (default `1:1`). (ac-4rjc0z)

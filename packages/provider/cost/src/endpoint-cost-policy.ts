@@ -657,6 +657,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
       "Each requested layer (3–6, default 4) lists at $0.050 (1K), $0.070 (2K) or $0.140 (4K): $0.150–$0.840 per call",
   },
   {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
+      dotPath: "api.v3.google.nanoBanana3.upscale",
+    },
+    tier: "expensive",
+    rationale:
+      "One upscaled image lists at $0.060 (2K, default), $0.140 (4K) or $0.400 (8K), whatever the output format",
+  },
+  {
     match: { provider: "wavespeed" },
     tier: "prohibitive",
     rationale:

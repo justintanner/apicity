@@ -2442,6 +2442,30 @@ export const WaveSpeedGoogleNanoBanana3LayerDecompositionRequestSchema =
       .describe("Resolution of the layers. WaveSpeed default: `1k`."),
   });
 
+// google/nano-banana-3/upscale, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/google/nano-banana-3/upscale, read
+// 2026-12-10). Free /api/v3/model/price quotes the same day refused a 1k, 16k
+// and 4K resolution, the model's one price input; the quote does not check
+// image or output_format.
+export const WaveSpeedGoogleNanoBanana3UpscaleRequestSchema = z.object({
+  image: z
+    .string()
+    .min(1)
+    .describe("URL of the image to upscale. Transparency is kept."),
+  resolution: z
+    .enum(["2k", "4k", "8k"])
+    .optional()
+    .describe(
+      "Target resolution. Billed per resolution. WaveSpeed default: `2k`."
+    ),
+  output_format: z
+    .enum(["png", "jpeg"])
+    .optional()
+    .describe(
+      "Format of the output image; `png` keeps transparency. WaveSpeed default: `png`."
+    ),
+});
+
 // Shared by the four GPT Image 2.5 inputs in the 2026-12-03 model catalog.
 const gptImage2p5Background = z
   .enum(["auto", "transparent", "opaque"])

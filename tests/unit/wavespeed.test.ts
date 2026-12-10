@@ -42,6 +42,7 @@ import {
   WaveSpeedGoogleNanoBanana3EditRequestSchema,
   WaveSpeedGoogleNanoBanana3TextToVectorRequestSchema,
   WaveSpeedGoogleNanoBanana3LayerDecompositionRequestSchema,
+  WaveSpeedGoogleNanoBanana3UpscaleRequestSchema,
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0TextToVideoRequestSchema,
   WaveSpeedKwaivgiKlingImageV4p0EditRequestSchema,
@@ -5753,6 +5754,7 @@ describe("wavespeed google/nano-banana-3/text-to-image", () => {
       "edit",
       "textToVector",
       "layerDecomposition",
+      "upscale",
     ]);
     const textToImage = wavespeed.api.v3.google.nanoBanana3.textToImage;
     expect(textToImage.schema).toBe(schema);
@@ -6163,6 +6165,96 @@ describe("wavespeed google/nano-banana-3/layer-decomposition", () => {
       ["num_layers as a string", { ...RECORDED, num_layers: "4" }],
       ["unsupported resolution", { ...RECORDED, resolution: "8k" }],
       ["non-string prompt", { ...RECORDED, prompt: 1 }],
+    ] as const) {
+      expect(schema.safeParse(payload).success, label).toBe(false);
+    }
+  });
+});
+
+describe("wavespeed google/nano-banana-3/upscale", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/google-nano-banana-3-upscale-2026-12-10.json",
+      "utf8"
+    )
+  ) as {
+    request_schema: {
+      required: string[];
+      properties: {
+        image: { type: string };
+        resolution: { enum: string[]; default: string };
+        output_format: { enum: string[]; default: string };
+      };
+      "x-order-properties": string[];
+    };
+    refused: { resolution?: string; status: number }[];
+  };
+  const catalog = evidence.request_schema;
+  const schema = WaveSpeedGoogleNanoBanana3UpscaleRequestSchema;
+  const RECORDED = {
+    image:
+      "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+  };
+
+  it("adds upscale under nanoBanana3 and matches the published schema", async () => {
+    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
+    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
+
+    const upscale = wavespeed.api.v3.google.nanoBanana3.upscale;
+    expect(upscale.schema).toBe(schema);
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(
+      Object.entries(schema.shape)
+        .filter(([, field]) => !field.safeParse(undefined).success)
+        .map(([key]) => key)
+    ).toEqual(catalog.required);
+    expect(schema.shape.resolution.unwrap().options).toEqual(
+      catalog.properties.resolution.enum
+    );
+    expect(schema.shape.output_format.unwrap().options).toEqual(
+      catalog.properties.output_format.enum
+    );
+    expect(catalog.properties.resolution.default).toBe("2k");
+    expect(catalog.properties.output_format.default).toBe("png");
+    expect(schema.parse(RECORDED)).toEqual(RECORDED);
+
+    await upscale(RECORDED);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].url).toBe(
+      "https://api.wavespeed.ai/api/v3/google/nano-banana-3/upscale"
+    );
+    expect(requests[0].init.method).toBe("POST");
+    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
+  });
+
+  it("refuses the resolutions the price endpoint refused", () => {
+    // The free quote refused these on 2026-12-10.
+    expect(evidence.refused).toEqual([
+      expect.objectContaining({ resolution: "1k", status: 400 }),
+      expect.objectContaining({ resolution: "16k", status: 400 }),
+      expect.objectContaining({ resolution: "4K", status: 400 }),
+    ]);
+    for (const { resolution } of evidence.refused)
+      expect(
+        schema.safeParse({ ...RECORDED, resolution }).success,
+        String(resolution)
+      ).toBe(false);
+  });
+
+  it("takes every documented option and rejects invalid values", () => {
+    for (const resolution of catalog.properties.resolution.enum)
+      for (const output_format of catalog.properties.output_format.enum)
+        expect(
+          schema.safeParse({ ...RECORDED, resolution, output_format }).success,
+          `${resolution} ${output_format}`
+        ).toBe(true);
+
+    for (const [label, payload] of [
+      ["missing image", { resolution: "4k" }],
+      ["empty image", { image: "" }],
+      ["image as an array", { image: [RECORDED.image] }],
+      ["unsupported output_format", { ...RECORDED, output_format: "webp" }],
+      ["resolution as a number", { ...RECORDED, resolution: 4 }],
     ] as const) {
       expect(schema.safeParse(payload).success, label).toBe(false);
     }

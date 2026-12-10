@@ -62,6 +62,7 @@ export function segmentsOf(result, inScope) {
     for (let i = 0; i < painted.length; i += 1) sum[i] += painted[i];
     byUrl.set(entry.url, sum);
   }
+  /** @type {Record<string, number[][]>} */
   const out = {};
   for (const [url, painted] of byUrl) out[url] = toSegments(painted);
   return out;

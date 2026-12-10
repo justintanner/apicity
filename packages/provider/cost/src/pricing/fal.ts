@@ -2902,6 +2902,14 @@ export const fal: Record<string, ModelPricing> = {
     numericSeconds(5),
     "2026-12-09"
   ),
+  // Text-to-video bills the same $0.10 per output second (card and pricing
+  // API read on 2026-12-10).
+  "sand-ai/magi-2/text-to-video": perSecond(
+    "sand-ai/magi-2/text-to-video",
+    0.1,
+    numericSeconds(5),
+    "2026-12-10"
+  ),
   "kling/v4/flash/text-to-video": klingV4FlashVideo("text-to-video"),
   // The 3 s source-only recording quotes 6 seconds at the card rate. The
   // usage receipt represents the same charge as 4.0213 units at $0.094.

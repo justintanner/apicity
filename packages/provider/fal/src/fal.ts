@@ -3,6 +3,8 @@ import {
   FalSandAiMagi2ImageToVideoResponse,
   FalSandAiMagi2ReferenceToVideoRequest,
   FalSandAiMagi2ReferenceToVideoResponse,
+  FalSandAiMagi2TextToVideoRequest,
+  FalSandAiMagi2TextToVideoResponse,
   FalHeygenV3VideoAgentRequest,
   FalHeygenV3VideoAgentResponse,
   FalHeygenV2VideoAgentRequest,
@@ -628,6 +630,7 @@ import {
 import {
   FalSandAiMagi2ImageToVideoRequestSchema,
   FalSandAiMagi2ReferenceToVideoRequestSchema,
+  FalSandAiMagi2TextToVideoRequestSchema,
   FalHeygenV3VideoAgentRequestSchema,
   FalHeygenV2VideoAgentRequestSchema,
   FalKlingV4VideoToVideoEditRequestSchema,
@@ -5145,6 +5148,18 @@ export function createFal(opts: FalOptions): FalProvider {
     { base: runBaseURL }
   );
 
+  // POST https://fal.run/sand-ai/magi-2/text-to-video
+  // Docs: https://fal.ai/models/sand-ai/magi-2/text-to-video/api
+  const sandAiMagi2TextToVideo = jsonBody<
+    FalSandAiMagi2TextToVideoRequest,
+    FalSandAiMagi2TextToVideoResponse
+  >(
+    "POST",
+    "/sand-ai/magi-2/text-to-video",
+    FalSandAiMagi2TextToVideoRequestSchema,
+    { base: runBaseURL }
+  );
+
   const run: FalRunNamespace = {
     sandAi: {
       magi2: {
@@ -5154,6 +5169,9 @@ export function createFal(opts: FalOptions): FalProvider {
         // POST https://fal.run/sand-ai/magi-2/reference-to-video
         // Docs: https://fal.ai/models/sand-ai/magi-2/reference-to-video/api
         referenceToVideo: sandAiMagi2ReferenceToVideo,
+        // POST https://fal.run/sand-ai/magi-2/text-to-video
+        // Docs: https://fal.ai/models/sand-ai/magi-2/text-to-video/api
+        textToVideo: sandAiMagi2TextToVideo,
       },
     },
     kling: {

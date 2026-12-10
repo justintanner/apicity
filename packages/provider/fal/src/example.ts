@@ -3180,6 +3180,15 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST sandAi.magi2.textToVideo": {
+    "source": "fal/sand-ai-magi-2-text-to-video",
+    "payload": {
+      "prompt": "A cat slowly blinks.",
+      "duration": 4
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST storage.upload.initiate": {
     "source": "fal/storage-upload-initiate",
     "payload": {

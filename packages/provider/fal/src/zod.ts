@@ -21167,10 +21167,71 @@ export type FalSandAiMagi2ReferenceToVideoParsedRequest = z.output<
   typeof FalSandAiMagi2ReferenceToVideoRequestSchema
 >;
 
+// Sand.ai MAGI-2 text-to-video: one 1080p clip from a text prompt. Pinned to
+// the live queue OpenAPI Magi2TextToVideoInput read on 2026-12-10
+// (sha256 7aadf1780aba918e1e712e23b51e175c4ac1af4de546d35242d4bdeb0014421c).
+// Field order follows x-fal-order-properties. Free 422 pairing probes the
+// same day confirmed the bounds below: a missing, null, empty, numeric or
+// 15001-character prompt, duration 3, 31, 4.5 or null, seed -1, 4294967296 or
+// 1.5, aspect_ratio "2:1", "auto" or null, a null generate_audio or
+// enable_safety_checker, and the string "maybe" for any boolean were refused;
+// a 1- or 15000-character prompt, duration 4 and 30, seed 0, 4294967295 or
+// null, and a null enable_prompt_expansion passed, and an unknown image_url
+// field was ignored.
+// Docs: https://fal.ai/models/sand-ai/magi-2/text-to-video/api
+export const FalSandAiMagi2TextToVideoRequestSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .max(15000)
+    .describe("Text prompt describing the video to generate."),
+  duration: z
+    .number()
+    .int()
+    .min(4)
+    .max(30)
+    .default(5)
+    .describe("Video duration in seconds."),
+  generate_audio: z
+    .boolean()
+    .default(true)
+    .describe("Whether to generate a synchronized audio track."),
+  enable_prompt_expansion: z
+    .boolean()
+    .nullish()
+    .describe(
+      "Let Sand AI rewrite the prompt. Leave unset for the model default."
+    ),
+  seed: z
+    .number()
+    .int()
+    .min(0)
+    .max(4294967295)
+    .nullish()
+    .describe("Random seed. Leave unset for a random seed."),
+  enable_safety_checker: z
+    .boolean()
+    .default(true)
+    .describe("Authorized callers may set false to request relaxed screening."),
+  aspect_ratio: z
+    .enum(["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"])
+    .default("16:9")
+    .describe("Aspect ratio of the generated video."),
+});
+export type FalSandAiMagi2TextToVideoRequest = z.input<
+  typeof FalSandAiMagi2TextToVideoRequestSchema
+>;
+export type FalSandAiMagi2TextToVideoRequestInput =
+  FalSandAiMagi2TextToVideoRequest;
+export type FalSandAiMagi2TextToVideoParsedRequest = z.output<
+  typeof FalSandAiMagi2TextToVideoRequestSchema
+>;
+
 export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "sand-ai/magi-2/image-to-video": FalSandAiMagi2ImageToVideoRequestSchema,
   "sand-ai/magi-2/reference-to-video":
     FalSandAiMagi2ReferenceToVideoRequestSchema,
+  "sand-ai/magi-2/text-to-video": FalSandAiMagi2TextToVideoRequestSchema,
   "openai/gpt-image-2": FalOpenaiGptImage2RequestSchema,
   "openai/gpt-image-2/edit": FalOpenaiGptImage2EditRequestSchema,
   "fal-ai/heygen/v3/video-agent": FalHeygenV3VideoAgentRequestSchema,

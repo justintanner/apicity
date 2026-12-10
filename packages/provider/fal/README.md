@@ -114,7 +114,7 @@ console.log(result.video.file_size);
 
 ## API Reference
 
-327 endpoints across 57 groups. Each method mirrors an upstream URL path.
+328 endpoints across 57 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -5009,6 +5009,23 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await fal.run.sandAi.magi2.referenceToVideo({ /* ... */ });
+```
+
+Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>fal.sandAi.magi2.textToVideo</code></b></summary>
+
+<code>POST https://fal.run/sand-ai/magi-2/text-to-video</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://fal.ai/models/sand-ai/magi-2/text-to-video/api)
+
+```typescript
+const res = await fal.run.sandAi.magi2.textToVideo({ /* ... */ });
 ```
 
 Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)

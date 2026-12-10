@@ -29,6 +29,9 @@ export type {
   FalSandAiMagi2ReferenceToVideoRequest,
   FalSandAiMagi2ReferenceToVideoRequestInput,
   FalSandAiMagi2ReferenceToVideoParsedRequest,
+  FalSandAiMagi2TextToVideoRequest,
+  FalSandAiMagi2TextToVideoRequestInput,
+  FalSandAiMagi2TextToVideoParsedRequest,
   FalHeygenV3VideoAgentRequest,
   FalHeygenV3VideoAgentRequestInput,
   FalHeygenV3VideoAgentParsedRequest,
@@ -1029,6 +1032,7 @@ export type {
 import type {
   FalSandAiMagi2ImageToVideoRequest,
   FalSandAiMagi2ReferenceToVideoRequest,
+  FalSandAiMagi2TextToVideoRequest,
   FalHeygenV3VideoAgentRequest,
   FalHeygenV2VideoAgentRequest,
   FalKlingV4VideoToVideoEditRequest,
@@ -8838,9 +8842,29 @@ type FalSandAiMagi2ReferenceToVideoFn = ((
   schema: ApicitySchema<FalSandAiMagi2ReferenceToVideoRequest>;
 };
 
+export interface FalSandAiMagi2TextToVideoResponse {
+  /** The generated video. */
+  video: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+  };
+  /** The seed used for generation. */
+  seed: number;
+}
+
+type FalSandAiMagi2TextToVideoFn = ((
+  params: FalSandAiMagi2TextToVideoRequest,
+  signal?: AbortSignal
+) => Promise<FalSandAiMagi2TextToVideoResponse>) & {
+  schema: ApicitySchema<FalSandAiMagi2TextToVideoRequest>;
+};
+
 export interface FalRunSandAiMagi2Namespace {
   imageToVideo: FalSandAiMagi2ImageToVideoFn;
   referenceToVideo: FalSandAiMagi2ReferenceToVideoFn;
+  textToVideo: FalSandAiMagi2TextToVideoFn;
 }
 
 export interface FalRunSandAiNamespace {

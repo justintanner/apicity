@@ -1864,6 +1864,18 @@ describe("frontier video snapshots", () => {
     expect(unmappedNames(t2v.endpointMap)).toEqual(T2V_UNMAPPED);
     expect(mappedCount(t2v.endpointMap)).toBe(8);
     expect(Object.keys(t2v.endpointMap)).toHaveLength(10);
+    expect(t2v.endpointMap["MAGI-2"]).toEqual([
+      {
+        provider: "wavespeed",
+        dotPath: "api.v3.sandAi.magi2.textToVideo",
+        pricingKey: "sand-ai/magi-2/text-to-video",
+      },
+      {
+        provider: "fal",
+        dotPath: "sandAi.magi2.textToVideo",
+        pricingKey: "sand-ai/magi-2/text-to-video",
+      },
+    ]);
   });
 
   it("commits the AA-Video-Editing v1.2 top 10 verbatim", () => {

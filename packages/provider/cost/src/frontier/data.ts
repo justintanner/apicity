@@ -977,6 +977,11 @@ export const FRONTIER = {
             dotPath: "api.v3.sandAi.magi2.textToVideo",
             pricingKey: "sand-ai/magi-2/text-to-video",
           },
+          {
+            provider: "fal",
+            dotPath: "sandAi.magi2.textToVideo",
+            pricingKey: "sand-ai/magi-2/text-to-video",
+          },
         ],
       },
       {

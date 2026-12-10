@@ -2031,3 +2031,4 @@ fal	kling.v4.flash.referenceToVideo	POST	https://fal.run/kling/v4/flash/referenc
 fal	kling.v4.flash.videoToVideo	POST	https://fal.run/kling/v4/flash/video-to-video	https://fal.ai/models/kling/v4/flash/video-to-video/api
 fal	sandAi.magi2.imageToVideo	POST	https://fal.run/sand-ai/magi-2/image-to-video	https://fal.ai/models/sand-ai/magi-2/image-to-video/api
 fal	sandAi.magi2.referenceToVideo	POST	https://fal.run/sand-ai/magi-2/reference-to-video	https://fal.ai/models/sand-ai/magi-2/reference-to-video/api
+fal	sandAi.magi2.textToVideo	POST	https://fal.run/sand-ai/magi-2/text-to-video	https://fal.ai/models/sand-ai/magi-2/text-to-video/api

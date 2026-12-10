@@ -136,6 +136,7 @@
     "test:integration:record-missing": "node tests/record.mjs --mode=record-missing",
     "test:integration:record": "node tests/record.mjs --mode=record",
     "test:coverage": "vitest run --config tests/vitest.integration.ts --coverage",
+    "coverage:overlap": "node scripts/coverage-overlap.mjs",
     "harness": "tsx tests/harness-serve.ts tests/recordings/",
     "harness:compare": "tsx tests/harness-serve.ts --compare tests/recordings/",
     "harness:report": "tsx tests/harness-report.ts",

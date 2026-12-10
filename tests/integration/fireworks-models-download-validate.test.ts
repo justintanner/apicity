@@ -130,15 +130,5 @@ describe("fireworks models download endpoint and validate upload", () => {
       );
       expect(typeof models.validateUpload.schema.safeParse).toBe("function");
     });
-
-    it("should have correct HTTP methods in schemas", () => {
-      const provider = createFireworks({ apiKey: "test" });
-      const models = provider.inference.v1.accounts.models;
-
-      expect(typeof models.getDownloadEndpoint.schema.safeParse).toBe(
-        "function"
-      );
-      expect(typeof models.validateUpload.schema.safeParse).toBe("function");
-    });
   });
 });

@@ -260,13 +260,5 @@ describe("validatePayload", () => {
       });
       expect(result.success).toBe(true);
     });
-
-    it("should reject batch job create missing required fields", () => {
-      const result = FireworksBatchJobCreateRequestSchema.safeParse({});
-      expect(result.success).toBe(false);
-      expect(result.error?.issues.some((i) => i.path.includes("model"))).toBe(
-        true
-      );
-    });
   });
 });

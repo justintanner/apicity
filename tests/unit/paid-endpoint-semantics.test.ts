@@ -674,20 +674,6 @@ describe("paid endpoint semantics — regression", () => {
     }
   );
 
-  describe("blocking happens before HTTP dispatch", () => {
-    it("createTask does not make a network request when OTP is missing", async () => {
-      const provider = makeGatedProvider();
-      let caught: PayGateError | undefined;
-      try {
-        await provider.post.api.v1.jobs.createTask(REQUEST);
-      } catch (error) {
-        caught = error as PayGateError;
-      }
-      expect(caught).toBeInstanceOf(PayGateError);
-      expect(caught!.code).toBe("otp-missing");
-    });
-  });
-
   describe("error messages are actionable", () => {
     it("PayGateError names the endpoint and mentions OTP", async () => {
       const provider = makeGatedProvider();

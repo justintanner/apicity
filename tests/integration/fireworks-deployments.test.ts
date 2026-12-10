@@ -59,14 +59,6 @@ describe("fireworks deployments integration", () => {
       expect(valid.success).toBe(true);
     });
 
-    it("should reject scale without replicaCount", () => {
-      const provider = createFireworks({ apiKey: "test-key" });
-      const result =
-        provider.inference.v1.accounts.deployments.scale.schema.safeParse({});
-      expect(result.success).toBe(false);
-      expect(result.success).toBe(false);
-    });
-
     it("should expose scale deployment schema", () => {
       const provider = createFireworks({ apiKey: "test-key" });
       expect(

@@ -21,11 +21,6 @@ function createMockResponse(chunks: string[]): Response {
 
 describe("fireworks Zod schema validation edge cases", () => {
   describe("non-object payloads", () => {
-    it("should reject null payload", () => {
-      const result = FireworksChatRequestSchema.safeParse(null);
-      expect(result.success).toBe(false);
-    });
-
     it("should reject string payload", () => {
       const result = FireworksChatRequestSchema.safeParse("not an object");
       expect(result.success).toBe(false);

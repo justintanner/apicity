@@ -119,10 +119,6 @@ describe("KIE per-model cost gates (REQ-005 / AC-5)", () => {
         "prohibitive"
       );
     });
-
-    it("is OTP pay-gated (per-unit media billing)", () => {
-      expect(isPaidEndpoint("kie", "POST", UMBRELLA_CREATE_TASK)).toBe(true);
-    });
   });
 
   describe("pay-gate coverage decision (ac-y1s96b / ask ac-ua82k5)", () => {

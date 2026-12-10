@@ -4,6 +4,8 @@
 
 ### Added
 
+- `api.v3.google.nanoBanana3.edit` (`WaveSpeedGoogleNanoBanana3EditRequestSchema`) accepts optional `mask_image` for masked editing of the first input image: the mask counts toward the 14-image limit (at most 13 entries in `images` with a mask), and `aspect_ratio` cannot be set together with `mask_image`. (ac-ry1nw2)
+
 - Add `api.v3.google.nanoBanana3.upscale` for Google Nano Banana 3 upscale: one `image` upscaled to `2k` (default), `4k` or `8k`, returned as `png` (default, keeps transparency) or `jpeg`. (ac-7k143w)
 - Add `api.v3.google.nanoBanana3.layerDecomposition` for Google Nano Banana 3 layer decomposition: one `image` split into 3 to 6 aligned layers (`num_layers`, default 4, the filled-in background included) at `1k`, `2k`, or `4k`, with an optional `prompt` to guide the split. (ac-2ixqcs)
 

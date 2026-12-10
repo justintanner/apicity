@@ -1,6 +1,8 @@
 import {
   FalSandAiMagi2ImageToVideoRequest,
   FalSandAiMagi2ImageToVideoResponse,
+  FalSandAiMagi2ReferenceToVideoRequest,
+  FalSandAiMagi2ReferenceToVideoResponse,
   FalHeygenV3VideoAgentRequest,
   FalHeygenV3VideoAgentResponse,
   FalHeygenV2VideoAgentRequest,
@@ -625,6 +627,7 @@ import {
 } from "./types";
 import {
   FalSandAiMagi2ImageToVideoRequestSchema,
+  FalSandAiMagi2ReferenceToVideoRequestSchema,
   FalHeygenV3VideoAgentRequestSchema,
   FalHeygenV2VideoAgentRequestSchema,
   FalKlingV4VideoToVideoEditRequestSchema,
@@ -5130,12 +5133,27 @@ export function createFal(opts: FalOptions): FalProvider {
     { base: runBaseURL }
   );
 
+  // POST https://fal.run/sand-ai/magi-2/reference-to-video
+  // Docs: https://fal.ai/models/sand-ai/magi-2/reference-to-video/api
+  const sandAiMagi2ReferenceToVideo = jsonBody<
+    FalSandAiMagi2ReferenceToVideoRequest,
+    FalSandAiMagi2ReferenceToVideoResponse
+  >(
+    "POST",
+    "/sand-ai/magi-2/reference-to-video",
+    FalSandAiMagi2ReferenceToVideoRequestSchema,
+    { base: runBaseURL }
+  );
+
   const run: FalRunNamespace = {
     sandAi: {
       magi2: {
         // POST https://fal.run/sand-ai/magi-2/image-to-video
         // Docs: https://fal.ai/models/sand-ai/magi-2/image-to-video/api
         imageToVideo: sandAiMagi2ImageToVideo,
+        // POST https://fal.run/sand-ai/magi-2/reference-to-video
+        // Docs: https://fal.ai/models/sand-ai/magi-2/reference-to-video/api
+        referenceToVideo: sandAiMagi2ReferenceToVideo,
       },
     },
     kling: {

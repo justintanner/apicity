@@ -291,10 +291,38 @@ function compare(options) {
     throw new Error("compare needs --before and --after");
   const before = readMap(options.before);
   const after = readMap(options.after);
-  const mismatched = Object.keys(before.scripts).filter(
+  const differing = Object.keys(before.scripts).filter(
     (p) =>
       after.scripts[p] && after.scripts[p].digest !== before.scripts[p].digest
   );
+  // Units are keyed by their index in the file's tables, so two tables that
+  // agree on every unit's kind and start may be compared even when an end
+  // column moved: Vite rewrites a dynamic import() of a file that exists
+  // differently from one that does not, which shifts the source-mapped end of
+  // the enclosing expression without changing the source.
+  const starts = {
+    statements: (u) => u.slice(0, 2),
+    functions: (u) => u.slice(0, 3),
+    branches: (u) => [...u.slice(0, 3), u[5]],
+  };
+  const sameUnits = (x, y) =>
+    Object.entries(starts).every(
+      ([kind, start]) =>
+        x[kind].length === y[kind].length &&
+        x[kind].every(
+          (u, i) =>
+            JSON.stringify(start(u)) === JSON.stringify(start(y[kind][i]))
+        )
+    );
+  const mismatched = differing.filter(
+    (p) => !sameUnits(before.scripts[p], after.scripts[p])
+  );
+  const shifted = differing.filter((p) => !mismatched.includes(p));
+  if (shifted.length) {
+    console.error(
+      `coverage-overlap: same units, end positions moved (no source change): ${shifted.join(", ")}`
+    );
+  }
   if (mismatched.length) {
     console.error(
       `coverage-overlap: source changed between the maps: ${mismatched.join(", ")}`
@@ -358,7 +386,9 @@ function compare(options) {
   return lost.length ? 1 : 0;
 }
 
-const [command, ...rest] = process.argv.slice(2);
+// `pnpm run coverage:overlap -- compare …` passes the `--` through.
+const argv = process.argv.slice(2);
+const [command, ...rest] = argv[0] === "--" ? argv.slice(1) : argv;
 const options = parseArgs(rest);
 const commands = { measure, analyze, compare };
 if (!commands[command]) {

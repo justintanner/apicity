@@ -1,32 +1,32 @@
 {
   "leaderboardId": "AA-Video-I2V v2.1",
   "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
-  "capturedOn": "2026-12-09",
+  "capturedOn": "2026-12-10",
   "methodology": "Elo from blind comparisons by validated private evaluators.",
   "entries": [
     {
       "rank": 1,
-      "model": "Dreamina Seedance 2.5",
-      "creator": "ByteDance Seed",
-      "elo": 1163
-    },
-    {
-      "rank": 2,
       "model": "MAGI-2",
       "creator": "Sand.ai",
       "elo": 1162
     },
     {
+      "rank": 2,
+      "model": "Dreamina Seedance 2.5",
+      "creator": "ByteDance Seed",
+      "elo": 1160
+    },
+    {
       "rank": 3,
       "model": "Utopai X",
       "creator": "Utopai Studios",
-      "elo": 1151
+      "elo": 1150
     },
     {
       "rank": 4,
       "model": "Boreal-H3",
       "creator": "Creatify",
-      "elo": 1144
+      "elo": 1145
     },
     {
       "rank": 5,

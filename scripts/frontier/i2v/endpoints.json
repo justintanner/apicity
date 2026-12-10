@@ -1,4 +1,16 @@
 {
+  "MAGI-2": [
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.sandAi.magi2.imageToVideo",
+      "pricingKey": "sand-ai/magi-2/image-to-video"
+    },
+    {
+      "provider": "fal",
+      "dotPath": "sandAi.magi2.imageToVideo",
+      "pricingKey": "sand-ai/magi-2/image-to-video"
+    }
+  ],
   "Dreamina Seedance 2.5": [
     {
       "provider": "fal",
@@ -29,18 +41,6 @@
       "provider": "nunchux",
       "dotPath": "v1.bytedance.contents.generations.tasks",
       "modelId": "dreamina-seedance-2-5-260628"
-    }
-  ],
-  "MAGI-2": [
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.sandAi.magi2.imageToVideo",
-      "pricingKey": "sand-ai/magi-2/image-to-video"
-    },
-    {
-      "provider": "fal",
-      "dotPath": "sandAi.magi2.imageToVideo",
-      "pricingKey": "sand-ai/magi-2/image-to-video"
     }
   ],
   "Utopai X": [],

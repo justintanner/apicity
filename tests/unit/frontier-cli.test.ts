@@ -41,8 +41,8 @@ describe("apicity frontier", () => {
     expect(table).toContain("8/10");
     expect(table).toContain("10/10");
     expect(table).toContain("derived");
-    expect(table).toContain("2026-12-09");
-    expect(table).toMatch(/derived\s+2026-12-09\s+10\/10/);
+    expect(table).toContain("2026-12-10");
+    expect(table).toMatch(/derived\s+2026-12-10\s+10\/10/);
     expect(table).not.toContain("0/0");
     expect(table).not.toContain("present");
   });
@@ -65,8 +65,11 @@ describe("apicity frontier", () => {
     expect(table).not.toContain("api.v3.skyworkAi.skyreelsV4.textToVideo");
     expect(table).toContain("MiniMax-H3-Turbo (hyperflow)");
     expect(table).toContain("api.v3.sandAi.magi2.textToVideo");
-    // HeyGen Video 1 left the t2v board on 2026-12-09.
-    expect(table).not.toContain("heygen.heygenVideo.textToVideo");
+    // HeyGen Video 1 left the t2v board on 2026-12-09 and came back on
+    // 2026-12-10, when MiniMax H3 Max left it.
+    expect(table).toContain("heygen.heygenVideo.textToVideo");
+    expect(table).toContain("api.v3.heygen.video1p0.textToVideo");
+    expect(table).not.toContain("minimax.h3Max.textToVideo");
     expect(table).toContain(
       "not yet in apicity: Agnes Video 3.0 Preview, Utopai X"
     );
@@ -109,7 +112,7 @@ describe("apicity frontier", () => {
     );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 4,
+        rank: 3,
         model: "MAGI-2",
         provider: "wavespeed",
         dotPath: "api.v3.sandAi.magi2.referenceToVideo",
@@ -120,8 +123,27 @@ describe("apicity frontier", () => {
         }),
       })
     );
-    // HeyGen Video 1 fell to 1125 (its i2v Elo) when it left t2v on
-    // 2026-12-09, below Dreamina Seedance 2.5 Flash (720p)'s 1130.
+    // HeyGen Video 1 is back at #7 with its t2v Elo (1148) since it
+    // returned to that board on 2026-12-10; MiniMax H3 Max left both.
+    expect(envelope.data).toContainEqual(
+      expect.objectContaining({
+        rank: 7,
+        model: "HeyGen Video 1",
+        provider: "fal",
+        dotPath: "heygen.heygenVideo.referenceToVideo",
+      })
+    );
+    expect(envelope.data).toContainEqual(
+      expect.objectContaining({
+        rank: 7,
+        model: "HeyGen Video 1",
+        provider: "wavespeed",
+        dotPath: "api.v3.heygen.video1p0.referenceToVideo",
+      })
+    );
+    expect(envelope.data.some((row) => row.model === "MiniMax H3 Max")).toBe(
+      false
+    );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
         rank: 10,
@@ -129,9 +151,6 @@ describe("apicity frontier", () => {
         provider: "fal",
         dotPath: "bytedance.seedance2p5.flash.referenceToVideo",
       })
-    );
-    expect(envelope.data.some((row) => row.model === "HeyGen Video 1")).toBe(
-      false
     );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({

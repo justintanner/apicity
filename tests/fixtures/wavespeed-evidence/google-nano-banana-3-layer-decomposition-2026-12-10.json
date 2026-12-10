@@ -1,0 +1,176 @@
+{
+  "asOf": "2026-12-10",
+  "model": "google/nano-banana-3/layer-decomposition",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/google/nano-banana-3/layer-decomposition",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "image": {
+        "description": "The image to decompose into layers.",
+        "type": "string",
+        "x-accept": "image/*",
+        "x-ui-component": "uploader"
+      },
+      "num_layers": {
+        "default": 4,
+        "description": "How many layers to split the image into, the background included (3-6). Billed per layer.",
+        "maximum": 6,
+        "minimum": 3,
+        "type": "integer",
+        "x-ui-component": "slider"
+      },
+      "prompt": {
+        "description": "Optional guidance for the split, for example which objects or text should get a layer of their own. Leave empty to let the model decide.",
+        "type": "string",
+        "x-rows": 3,
+        "x-ui-component": "textarea"
+      },
+      "resolution": {
+        "default": "1k",
+        "description": "The resolution of the layers.",
+        "enum": ["1k", "2k", "4k"],
+        "type": "string"
+      }
+    },
+    "required": ["image"],
+    "type": "object",
+    "x-order-properties": ["image", "prompt", "num_layers", "resolution"]
+  },
+  "pageUrl": "https://wavespeed.ai/models/google/nano-banana-3/layer-decomposition",
+  "page": {
+    "model_uuid": "google/nano-banana-3/layer-decomposition",
+    "base_price": 50000,
+    "min_price": 150000,
+    "discount_rate": 90,
+    "formula_shape": "cf4f13c88d44e6a0",
+    "variable_price": true,
+    "price_unit": "run",
+    "price_inputs": ["num_layers", "resolution"]
+  },
+  "llmsPricing": "## Pricing\n\nThe price is per layer asked for (num_layers), at the price of the resolution.\n\n| Resolution | Per layer | 3 layers | 4 layers (default) | 6 layers |\n|",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 90,
+  "quotes": [
+    {
+      "price": 0.2,
+      "discounted_price": 0.18
+    },
+    {
+      "num_layers": 3,
+      "resolution": "1k",
+      "price": 0.15,
+      "discounted_price": 0.135
+    },
+    {
+      "num_layers": 4,
+      "resolution": "1k",
+      "price": 0.2,
+      "discounted_price": 0.18
+    },
+    {
+      "num_layers": 5,
+      "resolution": "1k",
+      "price": 0.25,
+      "discounted_price": 0.225
+    },
+    {
+      "num_layers": 6,
+      "resolution": "1k",
+      "price": 0.3,
+      "discounted_price": 0.27
+    },
+    {
+      "num_layers": 3,
+      "resolution": "2k",
+      "price": 0.21,
+      "discounted_price": 0.189
+    },
+    {
+      "num_layers": 4,
+      "resolution": "2k",
+      "price": 0.28,
+      "discounted_price": 0.252
+    },
+    {
+      "num_layers": 5,
+      "resolution": "2k",
+      "price": 0.35,
+      "discounted_price": 0.315
+    },
+    {
+      "num_layers": 6,
+      "resolution": "2k",
+      "price": 0.42,
+      "discounted_price": 0.378
+    },
+    {
+      "num_layers": 3,
+      "resolution": "4k",
+      "price": 0.42,
+      "discounted_price": 0.378
+    },
+    {
+      "num_layers": 4,
+      "resolution": "4k",
+      "price": 0.56,
+      "discounted_price": 0.504
+    },
+    {
+      "num_layers": 5,
+      "resolution": "4k",
+      "price": 0.7,
+      "discounted_price": 0.63
+    },
+    {
+      "num_layers": 6,
+      "resolution": "4k",
+      "price": 0.84,
+      "discounted_price": 0.756
+    },
+    {
+      "resolution": "2k",
+      "price": 0.28,
+      "discounted_price": 0.252
+    },
+    {
+      "num_layers": 6,
+      "price": 0.3,
+      "discounted_price": 0.27
+    }
+  ],
+  "refused": [
+    {
+      "num_layers": 2,
+      "status": 400,
+      "message": "field \"num_layers\" must be at least 3, got number 2; please send a value within range"
+    },
+    {
+      "num_layers": 7,
+      "status": 400,
+      "message": "field \"num_layers\" must be at most 6, got number 7; please send a value within range"
+    },
+    {
+      "num_layers": 3.5,
+      "status": 400,
+      "message": "field \"num_layers\" must be an integer, got number 3.5; please send an integer"
+    },
+    {
+      "resolution": "8k",
+      "status": 400,
+      "message": "field \"resolution\" must be one of [\"1k\", \"2k\", \"4k\"], got string \"8k\"; please use one of the allowed values"
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "no image",
+      "status": 200,
+      "price": 0.2
+    },
+    {
+      "case": "prompt only",
+      "status": 200,
+      "price": 0.2
+    }
+  ]
+}

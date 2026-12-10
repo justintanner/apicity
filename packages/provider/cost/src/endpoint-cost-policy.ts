@@ -647,6 +647,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
       "One SVG lists at a flat $0.160, whatever the reference images or aspect ratio",
   },
   {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
+      dotPath: "api.v3.google.nanoBanana3.layerDecomposition",
+    },
+    tier: "expensive",
+    rationale:
+      "Each requested layer (3–6, default 4) lists at $0.050 (1K), $0.070 (2K) or $0.140 (4K): $0.150–$0.840 per call",
+  },
+  {
     match: { provider: "wavespeed" },
     tier: "prohibitive",
     rationale:

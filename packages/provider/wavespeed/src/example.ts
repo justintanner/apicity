@@ -487,6 +487,14 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "expensive",
     "runByDefault": false
   },
+  "POST api.v3.google.nanoBanana3.layerDecomposition": {
+    "source": "wavespeed/google-nano-banana-3-layer-decomposition",
+    "payload": {
+      "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST api.v3.google.nanoBanana3.textToImage": {
     "source": "wavespeed/google-nano-banana-3-text-to-image",
     "payload": {

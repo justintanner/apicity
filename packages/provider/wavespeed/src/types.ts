@@ -46,6 +46,7 @@ import type {
   WaveSpeedGoogleNanoBanana3TextToImageRequestSchema,
   WaveSpeedGoogleNanoBanana3EditRequestSchema,
   WaveSpeedGoogleNanoBanana3TextToVectorRequestSchema,
+  WaveSpeedGoogleNanoBanana3LayerDecompositionRequestSchema,
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0ImageToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0TextToVideoRequestSchema,
@@ -869,10 +870,26 @@ export interface WaveSpeedGoogleNanoBanana3TextToVectorMethod {
   ): Promise<WaveSpeedPredictionResponse>;
   schema: typeof WaveSpeedGoogleNanoBanana3TextToVectorRequestSchema;
 }
+export type WaveSpeedGoogleNanoBanana3LayerDecompositionRequest = z.input<
+  typeof WaveSpeedGoogleNanoBanana3LayerDecompositionRequestSchema
+>;
+
+/**
+ * A model submit answers at once; poll `api.v3.predictions.result`, whose
+ * completed `outputs` hold one URL per layer, the background included.
+ */
+export interface WaveSpeedGoogleNanoBanana3LayerDecompositionMethod {
+  (
+    request: WaveSpeedGoogleNanoBanana3LayerDecompositionRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedGoogleNanoBanana3LayerDecompositionRequestSchema;
+}
 export interface WaveSpeedGoogleNanoBanana3Namespace {
   textToImage: WaveSpeedGoogleNanoBanana3TextToImageMethod;
   edit: WaveSpeedGoogleNanoBanana3EditMethod;
   textToVector: WaveSpeedGoogleNanoBanana3TextToVectorMethod;
+  layerDecomposition: WaveSpeedGoogleNanoBanana3LayerDecompositionMethod;
 }
 export interface WaveSpeedGoogleNamespace {
   geminiOmni1p1Flash: WaveSpeedGoogleGeminiOmni1p1FlashNamespace;

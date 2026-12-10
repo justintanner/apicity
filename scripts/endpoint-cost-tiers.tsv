@@ -1910,6 +1910,7 @@ wavespeed	api.v3.google.nanoBanana2p1.edit	POST	prohibitive	Per-model media-gene
 wavespeed	api.v3.google.nanoBanana2p1.textToImage	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy
 wavespeed	api.v3.google.nanoBanana3.edit	POST	expensive	One edited image lists at $0.050–$0.400 across 1K–8K, plus $0.005 per input image and $0.014 for each enabled search ($0.498 max with 14 images at 8K)
 wavespeed	api.v3.google.nanoBanana3.textToImage	POST	expensive	One generated image lists at $0.050–$0.400 across 1K–8K, plus $0.014 for each enabled search ($0.428 max)
+wavespeed	api.v3.google.nanoBanana3.textToVector	POST	expensive	One SVG lists at a flat $0.160, whatever the reference images or aspect ratio
 wavespeed	api.v3.heygen.video1p0.imageToVideo	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy
 wavespeed	api.v3.heygen.video1p0.referenceToVideo	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy
 wavespeed	api.v3.heygen.video1p0.textToVideo	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy

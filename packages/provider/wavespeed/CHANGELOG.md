@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.google.nanoBanana3.textToVector` for Google Nano Banana 3 text-to-vector: one editable layered SVG from a prompt, with up to 14 optional reference `images` and 14 aspect ratios for the canvas (default `1:1`). (ac-4rjc0z)
+
 - Add `api.v3.google.nanoBanana3.edit` for Google Nano Banana 3 image editing of up to 14 input `images` at `1k`, `2k`, `4k`, or `8k` across 14 aspect ratios, with `auto`, `transparent`, or `opaque` backgrounds (transparent requires PNG output), PNG/JPEG output, and optional web and image search. (ac-eumrz2)
 
 - Add `api.v3.google.nanoBanana3.textToImage` for Google Nano Banana 3 text-to-image generation at `1k`, `2k`, `4k`, or `8k` across 14 aspect ratios, with `auto`, `transparent`, or `opaque` backgrounds (transparent requires PNG output), PNG/JPEG output, and optional web and image search. (ac-d6qayc)

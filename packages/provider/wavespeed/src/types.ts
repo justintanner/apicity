@@ -45,6 +45,7 @@ import type {
   WaveSpeedGoogleNanoBanana2p1TextToImageRequestSchema,
   WaveSpeedGoogleNanoBanana3TextToImageRequestSchema,
   WaveSpeedGoogleNanoBanana3EditRequestSchema,
+  WaveSpeedGoogleNanoBanana3TextToVectorRequestSchema,
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0ImageToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0TextToVideoRequestSchema,
@@ -853,9 +854,25 @@ export interface WaveSpeedGoogleNanoBanana3EditMethod {
   ): Promise<WaveSpeedPredictionResponse>;
   schema: typeof WaveSpeedGoogleNanoBanana3EditRequestSchema;
 }
+export type WaveSpeedGoogleNanoBanana3TextToVectorRequest = z.input<
+  typeof WaveSpeedGoogleNanoBanana3TextToVectorRequestSchema
+>;
+
+/**
+ * A model submit answers at once; poll `api.v3.predictions.result`, whose
+ * completed `outputs` hold the URL of one SVG.
+ */
+export interface WaveSpeedGoogleNanoBanana3TextToVectorMethod {
+  (
+    request: WaveSpeedGoogleNanoBanana3TextToVectorRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedGoogleNanoBanana3TextToVectorRequestSchema;
+}
 export interface WaveSpeedGoogleNanoBanana3Namespace {
   textToImage: WaveSpeedGoogleNanoBanana3TextToImageMethod;
   edit: WaveSpeedGoogleNanoBanana3EditMethod;
+  textToVector: WaveSpeedGoogleNanoBanana3TextToVectorMethod;
 }
 export interface WaveSpeedGoogleNamespace {
   geminiOmni1p1Flash: WaveSpeedGoogleGeminiOmni1p1FlashNamespace;

@@ -4249,3 +4249,63 @@ describe("wavespeed google/nano-banana-3/edit", () => {
     expect(result.usd).toBe(0);
   });
 });
+
+describe("wavespeed google/nano-banana-3/text-to-vector", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/google-nano-banana-3-text-to-vector-2026-12-10.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    discount_rate: number;
+    page: { base_price: number; price_inputs: string[] };
+    quotes: {
+      image_count: number;
+      empty_images?: boolean;
+      aspect_ratio?: string;
+      price: number;
+      discounted_price: number;
+    }[];
+  };
+  const image = "https://example.com/cat.jpg";
+
+  it("prices one SVG at the page's flat base price", () => {
+    expect(evidence.page.price_inputs).toEqual([]);
+    expect(evidence.page.base_price / 1e6).toBe(0.16);
+    expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
+      url: "https://wavespeed.ai/models/google/nano-banana-3/text-to-vector",
+      asOf: "2026-12-10",
+    });
+  });
+
+  // Free quotes (POST /api/v3/model/price) on 2026-12-10, list price.
+  it.each(evidence.quotes)(
+    "matches the $price list quote for $image_count image(s) at aspect_ratio=$aspect_ratio",
+    ({ price, discounted_price, image_count, empty_images, aspect_ratio }) => {
+      const result = estimate(evidence.model, {
+        prompt: PROMPT,
+        ...(image_count > 0 || empty_images
+          ? { images: Array(image_count).fill(image) }
+          : {}),
+        ...(aspect_ratio === undefined ? {} : { aspect_ratio }),
+      });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+      expect((result.usd * evidence.discount_rate) / 100).toBeCloseTo(
+        discounted_price,
+        9
+      );
+    }
+  );
+
+  it("prices the recorded payload at the 0.16 USD list quote", () => {
+    const result = estimate(evidence.model, {
+      prompt:
+        'A minimalist flat logo of a sitting cat above the word "apicity".',
+    });
+    expect(result.warnings).toEqual([]);
+    expect(result.usd).toBeCloseTo(0.16, 9);
+    expect((result.usd * evidence.discount_rate) / 100).toBeCloseTo(0.144, 9);
+  });
+});

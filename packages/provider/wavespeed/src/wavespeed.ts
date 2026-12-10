@@ -43,6 +43,7 @@ import type {
   WaveSpeedGoogleNanoBanana2p1TextToImageRequest,
   WaveSpeedGoogleNanoBanana3TextToImageRequest,
   WaveSpeedGoogleNanoBanana3EditRequest,
+  WaveSpeedGoogleNanoBanana3TextToVectorRequest,
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequest,
   WaveSpeedHeygenVideo1p0ImageToVideoRequest,
   WaveSpeedHeygenVideo1p0TextToVideoRequest,
@@ -136,6 +137,7 @@ import {
   WaveSpeedGoogleNanoBanana2p1TextToImageRequestSchema,
   WaveSpeedGoogleNanoBanana3TextToImageRequestSchema,
   WaveSpeedGoogleNanoBanana3EditRequestSchema,
+  WaveSpeedGoogleNanoBanana3TextToVectorRequestSchema,
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0ImageToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0TextToVideoRequestSchema,
@@ -1184,6 +1186,22 @@ export function createWaveSpeed(
                 );
               },
               { schema: WaveSpeedGoogleNanoBanana3EditRequestSchema }
+            ),
+            // POST https://api.wavespeed.ai/api/v3/google/nano-banana-3/text-to-vector
+            // Docs: https://wavespeed.ai/models/google/nano-banana-3/text-to-vector
+            textToVector: Object.assign(
+              async (
+                body: WaveSpeedGoogleNanoBanana3TextToVectorRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/google/nano-banana-3/text-to-vector",
+                  body,
+                  signal
+                );
+              },
+              { schema: WaveSpeedGoogleNanoBanana3TextToVectorRequestSchema }
             ),
           },
         },

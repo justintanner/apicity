@@ -62,6 +62,7 @@ wavespeed	api.v3.google.nanoBanana2p1.textToImage	POST	https://api.wavespeed.ai/
 wavespeed	api.v3.google.nanoBanana2p1.edit	POST	https://api.wavespeed.ai/api/v3/google/nano-banana-2.1/edit	https://wavespeed.ai/models/google/nano-banana-2.1/edit
 wavespeed	api.v3.google.nanoBanana3.textToImage	POST	https://api.wavespeed.ai/api/v3/google/nano-banana-3/text-to-image	https://wavespeed.ai/models/google/nano-banana-3/text-to-image
 wavespeed	api.v3.google.nanoBanana3.edit	POST	https://api.wavespeed.ai/api/v3/google/nano-banana-3/edit	https://wavespeed.ai/models/google/nano-banana-3/edit
+wavespeed	api.v3.google.nanoBanana3.textToVector	POST	https://api.wavespeed.ai/api/v3/google/nano-banana-3/text-to-vector	https://wavespeed.ai/models/google/nano-banana-3/text-to-vector
 wavespeed	api.v3.openai.gptImage2p5Sunburst.textToImage	POST	https://api.wavespeed.ai/api/v3/openai/gpt-image-2.5-sunburst/text-to-image	https://wavespeed.ai/models/openai/gpt-image-2.5-sunburst/text-to-image
 wavespeed	api.v3.openai.gptImage2p5Sunburst.edit	POST	https://api.wavespeed.ai/api/v3/openai/gpt-image-2.5-sunburst/edit	https://wavespeed.ai/models/openai/gpt-image-2.5-sunburst/edit
 wavespeed	api.v3.openai.gptImage2p5Flare.textToImage	POST	https://api.wavespeed.ai/api/v3/openai/gpt-image-2.5-flare/text-to-image	https://wavespeed.ai/models/openai/gpt-image-2.5-flare/text-to-image

@@ -637,6 +637,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
       "One edited image lists at $0.050–$0.400 across 1K–8K, plus $0.005 per input image and $0.014 for each enabled search ($0.498 max with 14 images at 8K)",
   },
   {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
+      dotPath: "api.v3.google.nanoBanana3.textToVector",
+    },
+    tier: "expensive",
+    rationale:
+      "One SVG lists at a flat $0.160, whatever the reference images or aspect ratio",
+  },
+  {
     match: { provider: "wavespeed" },
     tier: "prohibitive",
     rationale:

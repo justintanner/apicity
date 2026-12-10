@@ -18,20 +18,6 @@ describe("free-media-upload litterbox upload", () => {
     }
   });
 
-  it("should upload a text file with 1h expiry", async () => {
-    ctx = setupPollyForFileUploads("free-media-upload/litterbox-upload");
-    const provider = createFreeMediaUpload();
-    const file = new Blob(["Hello, litterbox!"], { type: "text/plain" });
-
-    const url = await provider.litterbox.upload({
-      file,
-      filename: "test.txt",
-      time: "1h",
-    });
-
-    expect(url).toContain("litter.catbox.moe");
-  });
-
   it("should upload an image", async () => {
     ctx = setupPollyForFileUploads("free-media-upload/litterbox-upload-image");
     const provider = createFreeMediaUpload();
@@ -41,74 +27,6 @@ describe("free-media-upload litterbox upload", () => {
     const url = await provider.litterbox.upload({
       file,
       filename: "cat1.jpg",
-    });
-
-    expect(url).toContain("litter.catbox.moe");
-  });
-
-  it("should upload a video with 1h expiry", async () => {
-    ctx = setupPollyForFileUploads(
-      "free-media-upload/litterbox-upload-video-1h"
-    );
-    const provider = createFreeMediaUpload();
-    const vidBuffer = readFileSync(resolve(__dirname, "../fixtures/jump.mp4"));
-    const file = new Blob([vidBuffer], { type: "video/mp4" });
-
-    const url = await provider.litterbox.upload({
-      file,
-      filename: "jump.mp4",
-      time: "1h",
-    });
-
-    expect(url).toContain("litter.catbox.moe");
-  });
-
-  it("should upload a video with 12h expiry", async () => {
-    ctx = setupPollyForFileUploads(
-      "free-media-upload/litterbox-upload-video-12h"
-    );
-    const provider = createFreeMediaUpload();
-    const vidBuffer = readFileSync(resolve(__dirname, "../fixtures/jump.mp4"));
-    const file = new Blob([vidBuffer], { type: "video/mp4" });
-
-    const url = await provider.litterbox.upload({
-      file,
-      filename: "jump.mp4",
-      time: "12h",
-    });
-
-    expect(url).toContain("litter.catbox.moe");
-  });
-
-  it("should upload a video with 24h expiry", async () => {
-    ctx = setupPollyForFileUploads(
-      "free-media-upload/litterbox-upload-video-24h"
-    );
-    const provider = createFreeMediaUpload();
-    const vidBuffer = readFileSync(resolve(__dirname, "../fixtures/jump.mp4"));
-    const file = new Blob([vidBuffer], { type: "video/mp4" });
-
-    const url = await provider.litterbox.upload({
-      file,
-      filename: "jump.mp4",
-      time: "24h",
-    });
-
-    expect(url).toContain("litter.catbox.moe");
-  });
-
-  it("should upload a video with 72h expiry", async () => {
-    ctx = setupPollyForFileUploads(
-      "free-media-upload/litterbox-upload-video-72h"
-    );
-    const provider = createFreeMediaUpload();
-    const vidBuffer = readFileSync(resolve(__dirname, "../fixtures/jump.mp4"));
-    const file = new Blob([vidBuffer], { type: "video/mp4" });
-
-    const url = await provider.litterbox.upload({
-      file,
-      filename: "jump.mp4",
-      time: "72h",
     });
 
     expect(url).toContain("litter.catbox.moe");

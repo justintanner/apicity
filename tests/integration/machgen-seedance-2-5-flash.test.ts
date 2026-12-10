@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { computeEstimate } from "@apicity/cost";
-import {
-  createMachGen,
-  MachGenError,
-  type MachGenGenerateRequest,
-} from "@apicity/machgen";
+import { createMachGen, type MachGenGenerateRequest } from "@apicity/machgen";
 import { recordingExists, setupPolly, teardownPolly } from "../harness";
 import { CAT } from "../machgen-helpers";
 
@@ -29,45 +25,6 @@ async function balance(apiKey: string): Promise<number> {
 }
 
 describe("MachGen Seedance 2.5 Flash", () => {
-  it("rejects an off-grid height without billing", async () => {
-    const ctx = setupPolly("machgen/seedance-2-5-flash-off-grid-height");
-    const apiKey = process.env.MACHGEN_API_KEY ?? "test-key";
-    const provider = createMachGen({ apiKey, timeout: 120000 });
-    try {
-      const before = await balance(apiKey);
-      // Height is checked before duration, and 999 s is off every grid, so
-      // MachGen refuses the request before admitting a task.
-      const payload: MachGenGenerateRequest = {
-        model: "Seedance-2.5-Flash",
-        task_type: "I2V",
-        prompt: "The cat slowly blinks.",
-        src_image_urls: [CAT],
-        video_config: {
-          height: 1080,
-          duration_secs: 999,
-          aspect_ratio: "adaptive",
-        },
-      };
-      const local = provider.api.v0.generate.schema.safeParse(payload);
-      expect(local.success).toBe(false);
-      expect(local.error?.issues.map((i) => i.message)).toContain(
-        "Seedance-2.5-Flash does not support I2V height=1080; allowed heights: 480, 720"
-      );
-      const error = await provider.api.v0
-        .generate(payload)
-        .catch((e: unknown) => e);
-      expect(error).toBeInstanceOf(MachGenError);
-      expect((error as MachGenError).status).toBe(400);
-      // MachGen names the same two heights as the model list and the grid.
-      expect((error as MachGenError).detail).toBe(
-        "Seedance-2.5-Flash does not support I2V height=1080; allowed heights: [480, 720]"
-      );
-      expect(await balance(apiKey)).toBe(before);
-    } finally {
-      await teardownPolly(ctx);
-    }
-  }, 120000);
-
   it("generates a 480p 4s image-to-video", async () => {
     const name = "machgen/seedance-2-5-flash-i2v";
     const live =

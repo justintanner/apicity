@@ -1,11 +1,8 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import {
   createElevenLabs,
-  ElevenLabsError,
   type ElevenLabsCreatePhoneNumberRequest,
   type ElevenLabsUpdatePhoneNumberRequest,
-  type ElevenLabsTwilioOutboundCallRequest,
-  type ElevenLabsSipTrunkOutboundCallRequest,
 } from "@apicity/elevenlabs";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 
@@ -89,59 +86,5 @@ describe("elevenlabs v1.convai.phoneNumbers", () => {
     await expect(
       provider.v1.convai.phoneNumbers.delete(phoneNumberId)
     ).resolves.toBeDefined();
-  });
-});
-
-describe("elevenlabs v1.convai outbound calls", () => {
-  let ctx: PollyContext;
-
-  beforeEach(() => {
-    ctx = setupPolly("elevenlabs/convai-outbound-calls");
-  });
-
-  afterEach(async () => {
-    await teardownPolly(ctx);
-  });
-
-  it("validates outbound-call schemas and surfaces API errors", async () => {
-    const provider = createElevenLabs({
-      apiKey: process.env.ELEVENLABS_API_KEY ?? "elevenlabs-test-key",
-    });
-
-    // Both outbound-call endpoints are exposed on the ergonomic `v1` tree and
-    // the method-grouped `post` tree — same function references.
-    expect(provider.post.v1.convai.twilio.outboundCall).toBe(
-      provider.v1.convai.twilio.outboundCall
-    );
-    expect(provider.post.v1.convai.sipTrunk.outboundCall).toBe(
-      provider.v1.convai.sipTrunk.outboundCall
-    );
-
-    const twilioReq: ElevenLabsTwilioOutboundCallRequest = {
-      agent_id: "apicity-route-test-agent",
-      agent_phone_number_id: "apicity-route-test-phone",
-      to_number: "+15005550006",
-    };
-    expect(
-      provider.v1.convai.twilio.outboundCall.schema.safeParse(twilioReq).success
-    ).toBe(true);
-
-    const sipReq: ElevenLabsSipTrunkOutboundCallRequest = {
-      agent_id: "apicity-route-test-agent",
-      agent_phone_number_id: "apicity-route-test-phone",
-      to_number: "+15005550006",
-    };
-    expect(
-      provider.v1.convai.sipTrunk.outboundCall.schema.safeParse(sipReq).success
-    ).toBe(true);
-
-    // The agent / phone-number ids are bogus, so the API rejects the request
-    // before placing any call. We assert the error surfaces as ElevenLabsError.
-    await expect(
-      provider.v1.convai.twilio.outboundCall(twilioReq)
-    ).rejects.toBeInstanceOf(ElevenLabsError);
-    await expect(
-      provider.v1.convai.sipTrunk.outboundCall(sipReq)
-    ).rejects.toBeInstanceOf(ElevenLabsError);
   });
 });

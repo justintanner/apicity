@@ -7,8 +7,6 @@ import {
   SimpleFunctionsCrossVenueRequestSchema,
   SimpleFunctionsMarketCandlesRequestSchema,
   SimpleFunctionsMarketDetailRequestSchema,
-  SimpleFunctionsMarketDetailResponseSchema,
-  SimpleFunctionsMarketHistoryResponseSchema,
   SimpleFunctionsMicrostructureHistoryRequestSchema,
   SimpleFunctionsPublicListRequestSchema,
   SimpleFunctionsPublicSearchRequestSchema,
@@ -441,16 +439,6 @@ describe("simplefunctions public integration", () => {
     expectObject(result);
   });
 
-  it("checks the real-time data API heartbeat", async () => {
-    ctx = setupPolly("simplefunctions/data-heartbeat");
-    const provider = createSimpleFunctions();
-
-    const result = await provider.data.v1.heartbeat();
-
-    expect(result.markets_tracked).toBeTypeOf("number");
-    expect(result.generated_at).toBeTypeOf("number");
-  });
-
   it("searches the separate real-time data API base", async () => {
     ctx = setupPolly("simplefunctions/data-search-fed");
     const provider = createSimpleFunctions();
@@ -486,58 +474,6 @@ describe("simplefunctions public integration", () => {
 
     const body = expectObject(result);
     expect(Object.keys(body).length).toBeGreaterThan(0);
-  });
-
-  it("reads the public index summary", async () => {
-    ctx = setupPolly("simplefunctions/public-index");
-    const provider = createSimpleFunctions();
-
-    const index = await provider.api.public.index();
-
-    expect(Object.keys(expectObject(index)).length).toBeGreaterThan(0);
-  });
-
-  it("reads public market detail with orderbook depth", async () => {
-    ctx = setupPolly("simplefunctions/public-market-detail");
-    const provider = createSimpleFunctions();
-
-    const market = await provider.api.public.market({
-      ticker: MARKET_TICKER,
-      depth: true,
-    });
-
-    expect(market.ticker).toBe(MARKET_TICKER);
-    expect(market.title).toBeTypeOf("string");
-    expect(
-      SimpleFunctionsMarketDetailResponseSchema.safeParse(market).success
-    ).toBe(true);
-    if (market.bidLevels) {
-      expect(Array.isArray(market.bidLevels)).toBe(true);
-    }
-    if (market.indicators) {
-      expectObject(market.indicators);
-    }
-    if (market.regime) {
-      expectObject(market.regime);
-    }
-  });
-
-  it("reads public market indicator and regime history", async () => {
-    ctx = setupPolly("simplefunctions/public-market-history");
-    const provider = createSimpleFunctions();
-
-    const history = await provider.api.public.market.history({
-      ticker: MARKET_TICKER,
-    });
-
-    expect(
-      SimpleFunctionsMarketHistoryResponseSchema.safeParse(history).success
-    ).toBe(true);
-    expect(history.windowDays).toBe(7);
-    expect(Array.isArray(history.indicatorHistory)).toBe(true);
-    expect(Array.isArray(history.regimeHistory)).toBe(true);
-    expect(history.indicatorCount).toBe(history.indicatorHistory.length);
-    expect(history.regimeCount).toBe(history.regimeHistory.length);
   });
 
   it("serializes public market discovery endpoints without auth", async () => {

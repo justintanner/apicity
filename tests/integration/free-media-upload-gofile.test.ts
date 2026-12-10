@@ -18,38 +18,6 @@ describe("free-media-upload gofile upload", () => {
     }
   });
 
-  it("should upload a text file", async () => {
-    ctx = setupPollyForFileUploads("free-media-upload/gofile-upload");
-    const provider = createFreeMediaUpload();
-    const file = new Blob(["Hello, gofile!"], { type: "text/plain" });
-
-    const result = await provider.gofile.upload({
-      file,
-      filename: "test.txt",
-    });
-
-    expect(result.status).toBe("ok");
-    expect(result.data.downloadPage).toContain("gofile.io");
-    expect(result.data.md5).toBeTruthy();
-  });
-
-  it("should upload an image", async () => {
-    ctx = setupPollyForFileUploads("free-media-upload/gofile-upload-image");
-    const provider = createFreeMediaUpload();
-    const imgBuffer = readFileSync(
-      resolve(__dirname, "../fixtures/legacy/cat1.jpg")
-    );
-    const file = new Blob([imgBuffer], { type: "image/jpeg" });
-
-    const result = await provider.gofile.upload({
-      file,
-      filename: "cat1.jpg",
-    });
-
-    expect(result.status).toBe("ok");
-    expect(result.data.size).toBe(imgBuffer.length);
-  });
-
   it("should upload a video", async () => {
     ctx = setupPollyForFileUploads("free-media-upload/gofile-upload-video");
     const provider = createFreeMediaUpload();

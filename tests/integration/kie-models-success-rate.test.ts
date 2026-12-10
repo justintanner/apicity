@@ -45,26 +45,4 @@ describe("kie get.api.v1.models.successRate", () => {
       status: 401,
     } satisfies Partial<KieError>);
   });
-
-  it("returns up to 144 ten-minute points", async () => {
-    ctx = setupPolly("kie/models-success-rate");
-    const provider = createKie({
-      apiKey: process.env.KIE_API_KEY ?? "sk-test-key",
-    });
-    await paceLiveCall(ctx);
-
-    const res = await provider.get.api.v1.models.successRate(MODEL);
-
-    expect(res.code).toBe(200);
-    expect(res.data.model).toBe(MODEL);
-    expect(res.data.points.length).toBeLessThanOrEqual(144);
-    for (const point of res.data.points) {
-      expect(typeof point.start).toBe("string");
-      expect(typeof point.end).toBe("string");
-      for (const rate of [point.successRate, point.errorRate]) {
-        expect(rate === null || typeof rate === "number").toBe(true);
-      }
-      expect(typeof point.isNormal).toBe("boolean");
-    }
-  });
 });

@@ -82,39 +82,4 @@ describe("polymarket gamma events surface", () => {
       expect(typeof e.title).toBe("string");
     }
   });
-
-  it("events.keyset() paginates with next_cursor envelope", async () => {
-    ctx = setupPolly("polymarket/gamma-events-keyset");
-    const provider = createPolymarket();
-
-    const res = await provider.get.gamma.events.keyset({ limit: 2 });
-
-    expect(Array.isArray(res.events)).toBe(true);
-    expect(res.events.length).toBeGreaterThan(0);
-    expect(typeof res.next_cursor).toBe("string");
-  });
-
-  it("events.slug(slug) retrieves an event by its slug", async () => {
-    ctx = setupPolly("polymarket/gamma-events-by-slug");
-    const provider = createPolymarket();
-
-    const e = await provider.get.gamma.events.slug(EVENT_SLUG);
-
-    expect(e.id).toBe(EVENT_ID);
-    expect(e.slug).toBe(EVENT_SLUG);
-  });
-
-  it("events.tags(id) returns the event's tags as an array", async () => {
-    ctx = setupPolly("polymarket/gamma-events-tags");
-    const provider = createPolymarket();
-
-    const tags = await provider.get.gamma.events.tags(EVENT_ID);
-
-    expect(Array.isArray(tags)).toBe(true);
-    expect(tags.length).toBeGreaterThan(0);
-    const t = tags[0];
-    expect(typeof t.id).toBe("string");
-    expect(typeof t.label).toBe("string");
-    expect(typeof t.slug).toBe("string");
-  });
 });

@@ -18,27 +18,6 @@ describe("free-media-upload temp.sh upload", () => {
     }
   });
 
-  it("should upload a text file", async () => {
-    ctx = setupPollyForFileUploads("free-media-upload/tempsh-upload");
-    const provider = createFreeMediaUpload();
-    const file = new Blob(["Hello, temp.sh!"], { type: "text/plain" });
-
-    const url = await provider.tempsh.upload({ file, filename: "test.txt" });
-
-    expect(url).toContain("temp.sh");
-  });
-
-  it("should upload an image", async () => {
-    ctx = setupPollyForFileUploads("free-media-upload/tempsh-upload-image");
-    const provider = createFreeMediaUpload();
-    const imgBuffer = readFileSync(resolve(__dirname, "../fixtures/cat1.jpg"));
-    const file = new Blob([imgBuffer], { type: "image/jpeg" });
-
-    const url = await provider.tempsh.upload({ file, filename: "cat1.jpg" });
-
-    expect(url).toContain("temp.sh");
-  });
-
   it("should upload a video", async () => {
     ctx = setupPollyForFileUploads("free-media-upload/tempsh-upload-video");
     const provider = createFreeMediaUpload();

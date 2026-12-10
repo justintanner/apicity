@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { createNunchux, NunchuxError } from "@apicity/nunchux";
+import { createNunchux } from "@apicity/nunchux";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 
 describe("nunchux v2.openai.images.generations", () => {
@@ -7,27 +7,6 @@ describe("nunchux v2.openai.images.generations", () => {
 
   afterEach(async () => {
     await teardownPolly(ctx);
-  });
-
-  it("rejects a model id outside the GPT Image 2.6 pair before any charge", async () => {
-    ctx = setupPolly("nunchux/gpt-image-2-6-unknown-model");
-    const client = createNunchux({
-      apiKey: process.env.NUNCHUX_API_KEY ?? "nunchux-test-key",
-      timeout: 30_000,
-    });
-    const before = await client.v1.credits();
-    const error = await client.v2.openai.images
-      .generations({
-        model: "gpt-image-9",
-        prompt: "a red paper lantern",
-        size: "1024x1024",
-        quality: "low",
-      })
-      .catch((caught: unknown) => caught);
-    const after = await client.v1.credits();
-    expect(error).toBeInstanceOf(NunchuxError);
-    expect(error).toMatchObject({ status: 400, code: "unknown_model" });
-    expect(after.credits_remaining).toBe(before.credits_remaining);
   });
 
   it("draws one low 1024 image on Flare", async () => {

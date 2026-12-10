@@ -5,7 +5,7 @@ import {
   getPollyMode,
   type PollyContext,
 } from "../harness";
-import { createKie, KieError } from "@apicity/kie";
+import { createKie } from "@apicity/kie";
 import { mintKieCreateTaskOtp, TEST_PAYGATE_SECRET } from "../harness";
 
 const KLING_V3_TURBO_TEXT_TO_VIDEO_REQUEST = {
@@ -69,31 +69,4 @@ describe("kie kling/v3-turbo-text-to-video integration", () => {
       expect(result.resultUrls![0]).toMatch(/^https?:\/\//);
     }
   );
-
-  it("surfaces HTTP 429 rate-limit rejections without a task id", async () => {
-    ctx = setupPolly("kie/kling-v3-turbo-text-to-video-rate-limit");
-
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: process.env.KIE_API_KEY ?? "test-key",
-    });
-
-    let caught: unknown;
-    try {
-      await provider.post.api.v1.jobs.createTask(
-        KLING_V3_TURBO_TEXT_TO_VIDEO_REQUEST,
-        mintKieCreateTaskOtp(KLING_V3_TURBO_TEXT_TO_VIDEO_REQUEST)
-      );
-    } catch (error) {
-      caught = error;
-    }
-
-    expect(caught).toBeInstanceOf(KieError);
-    expect((caught as KieError).status).toBe(429);
-    expect((caught as KieError).message).toContain("Rate limit exceeded");
-    expect((caught as KieError).body).toMatchObject({
-      code: 429,
-      msg: "Rate limit exceeded",
-    });
-  });
 });

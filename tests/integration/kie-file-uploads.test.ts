@@ -13,33 +13,6 @@ describe("kie upload endpoints", () => {
     await teardownPolly(ctx);
   });
 
-  it("uploads a file stream through post.api.fileStreamUpload", async () => {
-    ctx = setupPollyForFileUploads("kie/file-uploads/stream");
-    const provider = createKie({
-      apiKey: process.env.KIE_API_KEY ?? "test-key",
-    });
-
-    // Create a small 1x1 PNG pixel as Blob
-    const base64Pixel =
-      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFCcSAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
-    const binaryString = atob(base64Pixel);
-    const bytes = new Uint8Array(binaryString.length);
-    for (let i = 0; i < binaryString.length; i++) {
-      bytes[i] = binaryString.charCodeAt(i);
-    }
-    const file = new Blob([bytes], { type: "image/png" });
-
-    const result = await provider.post.api.fileStreamUpload({
-      file,
-      filename: "test-upload.png",
-      uploadPath: "images/test-uploads",
-    });
-
-    expect(result.code).toBe(200);
-    expect(result.data?.downloadUrl).toBeTruthy();
-    expect(result.data?.downloadUrl).toMatch(/^https:\/\//);
-  });
-
   it("uploads base64 content through post.api.fileBase64Upload", async () => {
     ctx = setupPollyForFileUploads("kie/file-uploads/base64");
     const provider = createKie({

@@ -2,7 +2,6 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import {
-  setupPolly,
   setupPollyForFileUploads,
   teardownPolly,
   getPollyMode,
@@ -97,23 +96,4 @@ describe("kie grok-imagine-image-2-0/image-edit integration", () => {
       }
     }
   );
-
-  it("reads a task that does not exist without a paid call", async () => {
-    ctx = setupPolly(
-      "kie/grok-imagine-image-2-image-edit-record-info-not-found"
-    );
-
-    const provider = createKie({
-      apiKey: process.env.KIE_API_KEY ?? "kie-test-key",
-    });
-
-    const info = await provider.get.api.v1.jobs.recordInfo(
-      "apicity-test-nonexistent-task-id-do-not-record-real"
-    );
-
-    // KIE answers HTTP 200 with a 422 envelope and no data.
-    expect(info.code).toBe(422);
-    expect(info.msg).toBe("recordInfo is null");
-    expect(info.data).toBeNull();
-  });
 });

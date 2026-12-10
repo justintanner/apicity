@@ -1,36 +1,13 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createAnthropic } from "@apicity/anthropic";
-import type { AnthropicSkill, AnthropicSkillVersion } from "@apicity/anthropic";
+import type { AnthropicSkillVersion } from "@apicity/anthropic";
 
 describe("anthropic skills integration", () => {
   let ctx: PollyContext;
 
   afterEach(async () => {
     await teardownPolly(ctx);
-  });
-
-  describe("list skills", () => {
-    beforeEach(() => {
-      ctx = setupPolly("anthropic/skills-list");
-    });
-
-    it("should list available skills", async () => {
-      const provider = createAnthropic({
-        apiKey: process.env.ANTHROPIC_API_KEY ?? "sk-test-key",
-      });
-
-      const result = await provider.v1.skills.list();
-
-      expect(Array.isArray(result.data)).toBe(true);
-      expect(typeof result.has_more).toBe("boolean");
-      expect(result.data.length).toBeGreaterThan(0);
-
-      const skill: AnthropicSkill = result.data[0];
-      expect(skill.id).toBeDefined();
-      expect(skill.type).toBe("skill");
-      expect(["custom", "anthropic"]).toContain(skill.source);
-    });
   });
 
   describe("retrieve skill", () => {

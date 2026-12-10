@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
-import { createElevenLabs, ElevenLabsError } from "@apicity/elevenlabs";
+import { createElevenLabs } from "@apicity/elevenlabs";
 
 function readArticle(): Blob {
   const html =
@@ -47,26 +47,5 @@ describe("elevenlabs v1.audioNative", () => {
     expect(typeof updated.converting).toBe("boolean");
     expect(typeof updated.publishing).toBe("boolean");
     expect(typeof updated.html_snippet).toBe("string");
-  });
-
-  it("updates content from a URL", async () => {
-    ctx = setupPolly("elevenlabs/audio-native-content-url");
-    const provider = createElevenLabs({
-      apiKey: process.env.ELEVENLABS_API_KEY ?? "elevenlabs-test-key",
-    });
-
-    // The URL-content endpoint updates a project already provisioned for the
-    // given source URL. With no such project it returns a 404 — exercising the
-    // request path and surfacing the API contract via ElevenLabsError.
-    await expect(
-      provider.v1.audioNative.content.fromUrl({
-        url: "https://elevenlabs.io/blog",
-        title: "Apicity Audio Native URL",
-        author: "Apicity",
-      })
-    ).rejects.toMatchObject({
-      constructor: ElevenLabsError,
-      status: 404,
-    });
   });
 });

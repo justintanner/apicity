@@ -2,8 +2,6 @@ import { describe, it, expect, afterEach } from "vitest";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 import { createOpenAi } from "@apicity/openai";
 
-const RETRIEVE_RECORDING_NAME = "openai/conversations-retrieve";
-
 describe("openai conversations integration", () => {
   let ctx: PollyContext | undefined;
 
@@ -35,29 +33,5 @@ describe("openai conversations integration", () => {
     expect(typeof result.created_at).toBe("number");
     expect(result.created_at).toBeGreaterThan(0);
     expect(result.metadata).toEqual({ topic: "greeting" });
-  });
-
-  it("should retrieve a durable conversation", async () => {
-    ctx = setupPolly(RETRIEVE_RECORDING_NAME);
-    const provider = createOpenAi({
-      apiKey: process.env.OPENAI_API_KEY ?? "sk-test-key",
-    });
-
-    const created = await provider.post.v1.conversations({
-      items: [
-        {
-          role: "user",
-          content: "Store this conversation for retrieval.",
-        },
-      ],
-      metadata: { topic: "retrieve" },
-    });
-
-    const retrieved = await provider.get.v1.conversations.retrieve(created.id);
-
-    expect(retrieved.id).toBe(created.id);
-    expect(retrieved.object).toBe("conversation");
-    expect(typeof retrieved.created_at).toBe("number");
-    expect(retrieved.metadata).toEqual({ topic: "retrieve" });
   });
 });

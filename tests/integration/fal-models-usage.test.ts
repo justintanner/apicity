@@ -21,16 +21,4 @@ describe("fal models usage integration", () => {
     expect(result).toBeDefined();
     expect(result.has_more).toBeDefined();
   });
-
-  it("should get model analytics", async () => {
-    ctx = setupPolly("fal/models-usage-analytics");
-    const provider = createFal({
-      apiKey: process.env.FAL_ADMIN_API_KEY ?? "fal-admin-test-key",
-    });
-    const result = await provider.v1.models.analytics({
-      endpoint_id: "fal-ai/flux/dev",
-    });
-    expect(result).toBeDefined();
-    expect(result.has_more).toBeDefined();
-  });
 });

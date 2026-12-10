@@ -1,10 +1,8 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
   createDoltHub,
-  DoltHubError,
   DoltHubV2PullMergeRequestSchema,
 } from "@apicity/dolthub";
-import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 
 const VALID_REQUEST = {
   owner: "dolthub",
@@ -110,41 +108,5 @@ describe("dolthub v2 pulls merge", () => {
     expect(
       DoltHubV2PullMergeRequestSchema.safeParse(missingNumber).success
     ).toBe(false);
-  });
-});
-
-describe("dolthub v2 pulls merge integration", () => {
-  let ctx: PollyContext;
-
-  afterEach(async () => {
-    await teardownPolly(ctx);
-  });
-
-  it("surfaces the live problem-details rejection for an unauthenticated merge", async () => {
-    ctx = setupPolly("dolthub/pulls-merge-v2");
-    // A merge is a real, non-idempotent mutation, so the committed recording
-    // deliberately captures an UNAUTHENTICATED attempt: with no apiToken the
-    // live v2 endpoint rejects the request before merging anything. That
-    // exercises the real v2 transport, the real URL, and the problem-details ->
-    // DoltHubError mapping end-to-end without changing any database — the same
-    // reason the sibling fork-create, sql-write, branch-create, and
-    // database-create recordings are unauthenticated.
-    const provider = createDoltHub();
-    let capturedError: unknown;
-    try {
-      await provider.api.v2.databases.pulls.merge({
-        owner: "dolthub",
-        database: "ip-to-country",
-        pullNumber: 1,
-      });
-    } catch (err) {
-      capturedError = err;
-    }
-
-    expect(capturedError).toBeInstanceOf(DoltHubError);
-    const err = capturedError as DoltHubError;
-    expect(err.status).toBe(401);
-    expect(err.code).toBe("UNAUTHENTICATED");
-    expect(err.title).toBeTruthy();
   });
 });

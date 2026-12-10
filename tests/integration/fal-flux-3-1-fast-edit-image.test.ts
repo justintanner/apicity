@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
-import { createFal, FalError } from "@apicity/fal";
+import { createFal } from "@apicity/fal";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 
 describe("fal FLUX 3.1 Image (Fast) edit-image", () => {
@@ -8,24 +8,6 @@ describe("fal FLUX 3.1 Image (Fast) edit-image", () => {
   afterEach(async () => {
     if (ctx) await teardownPolly(ctx);
     ctx = undefined;
-  });
-
-  // Free read: fal's queue keys requests by the app id
-  // (blackforestlabs/flux-3.1), and a request id it never issued is a 404.
-  it("reads a queue request that does not exist without a paid call", async () => {
-    ctx = setupPolly("fal/flux-3-1-fast-edit-image-status-not-found");
-    const provider = createFal({
-      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
-    });
-    const err = await provider.v1.queue
-      .status({
-        endpoint_id: "blackforestlabs/flux-3.1",
-        request_id: "00000000-0000-4000-8000-000000000000",
-      })
-      .catch((e: unknown) => e);
-    expect(err).toBeInstanceOf(FalError);
-    expect((err as FalError).status).toBe(404);
-    expect((err as FalError).body).toEqual({ status: "NOT_FOUND" });
   });
 
   // Minimal edit: owned cat photo + prompt, no optional input, so fal

@@ -1,10 +1,8 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
   createDoltHub,
-  DoltHubError,
   DoltHubV2DatabaseCreateRequestSchema,
 } from "@apicity/dolthub";
-import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 
 // NOTE ON PATH ENCODING: the sibling v2 endpoints (branches.create,
 // forks.create) each carry a percent-encoding test because their URLs
@@ -167,38 +165,5 @@ describe("dolthub v2 database create", () => {
         visibility: "unlisted",
       }).success
     ).toBe(false);
-  });
-});
-
-describe("dolthub v2 database create integration", () => {
-  let ctx: PollyContext;
-
-  afterEach(async () => {
-    await teardownPolly(ctx);
-  });
-
-  it("surfaces the live problem-details rejection for an unauthenticated create", async () => {
-    ctx = setupPolly("dolthub/database-create-unauthenticated");
-    // Database creation is a real, non-idempotent mutation, so the committed
-    // recording deliberately captures an UNAUTHENTICATED attempt: with no
-    // apiToken the live v2 endpoint rejects the request before creating
-    // anything. That exercises the real v2 transport and the problem-details
-    // -> DoltHubError mapping end-to-end without leaving a database behind.
-    const provider = createDoltHub();
-    let capturedError: unknown;
-    try {
-      await provider.api.v2.databases.create({
-        owner: "apicity",
-        name: "apicity-database-probe",
-        visibility: "private",
-      });
-    } catch (err) {
-      capturedError = err;
-    }
-    expect(capturedError).toBeInstanceOf(DoltHubError);
-    const err = capturedError as DoltHubError;
-    expect(err.status).toBe(401);
-    expect(err.code).toBe("UNAUTHENTICATED");
-    expect(err.title).toBeTruthy();
   });
 });

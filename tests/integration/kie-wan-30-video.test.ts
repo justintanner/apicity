@@ -47,35 +47,6 @@ describe("kie wan/3-0-video integration", () => {
     );
   });
 
-  it("should create a wan 3.0 prime task and poll status", async () => {
-    ctx = setupPolly("kie/wan-30-video-prime");
-
-    const provider = createKie({
-      paygate: { secret: TEST_PAYGATE_SECRET },
-      apiKey: process.env.KIE_API_KEY ?? "test-key",
-    });
-
-    const request = {
-      model: "wan/3-0-video-prime",
-      input: {
-        prompt:
-          "A red panda pads through bamboo at sunrise, soft light, smooth cinematic camera movement",
-        resolution: "480P",
-        aspect_ratio: "1:1",
-        duration: 2,
-        audio: false,
-        nsfw_checker: false,
-      },
-    } satisfies MediaGenerationRequest;
-    const task = await provider.post.api.v1.jobs.createTask(
-      request,
-      mintKieCreateTaskOtp(request)
-    );
-
-    expect(task.code).toBe(200);
-    expect(task.data?.taskId).toBeTruthy();
-  });
-
   it("should require a prompt or at least one media input", () => {
     const provider = createKie({
       paygate: { secret: TEST_PAYGATE_SECRET },

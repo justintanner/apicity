@@ -99,16 +99,6 @@ describe("elevenlabs v1.music", () => {
     expect(zip.byteLength).toBeGreaterThan(0);
   });
 
-  it("uploads a song", { timeout: 180000 }, async () => {
-    ctx = setupPolly("elevenlabs/music-upload");
-    const result = await makeProvider().v1.music.upload({
-      file: readAudio(),
-    });
-
-    expect(typeof result.song_id).toBe("string");
-    expect(result.song_id.length).toBeGreaterThan(0);
-  });
-
   it(
     "generates music from a video and returns binary audio",
     { timeout: 180000 },

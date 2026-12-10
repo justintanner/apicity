@@ -1820,10 +1820,10 @@
       "endpoints": "scripts/endpoint-docs.tsv"
     },
     "hashes": {
-      "packages/provider/kie/src/zod.ts": "sha256:cd71168bbd38d8a44e3814b3c3a190cb953767b728b5316b7440fa74dd4ff5df",
+      "packages/provider/kie/src/zod.ts": "sha256:14f98cd48474b97136f48f3428a22f46b1bd4abf0eafdd5fe6fed5f67344b856",
       "packages/provider/kie/src/model-schemas.ts": "sha256:5064cf706572b6293adccd02fbd7e39ac56038b5500d85da02baf4882f5a84d8",
       "packages/provider/kie/src/kie.ts": "sha256:cd5d0be8a1e66b06c18281f641bed0e77842f8f7a381d17a2c36df673baff911",
-      "packages/provider/cost/src/pricing/kie.ts": "sha256:f13b62c64e86cfe08e7d5c0447f22eef49de69706295e8217cc7cd75f52753bf",
+      "packages/provider/cost/src/pricing/kie.ts": "sha256:316c9f2633851ca7f1f2580e99c432be9c7857dd0bc75cfe7520c884c61473f9",
       "packages/provider/cost/src/slugs.ts": "sha256:5c913705d5d952f94fdb09d2e619349626218dc574addbf9271587216426c6ea",
       "scripts/endpoint-docs.tsv": "sha256:70948ede1faeee4ecaf157a7399393bfd86cd7005c4dd75494d2d9b3dfccda25"
     }
@@ -14433,14 +14433,15 @@
         "discountPrice": false
       },
       "disposition": "upstream-unmappable",
-      "mappedApiCityKeys": [],
+      "mappedApiCityKeys": ["veo/extend"],
       "evidence": {
         "url": "https://kie.ai/veo-3-1?model=veo%2Fextend",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "Veo Extend Lite is published upstream but is unreachable because the callable Veo Extend schema only accepts fast|quality; it must not be treated as a callable rate.",
+      "rationale": "The official row is retained, but its pricing cell needs upstream clarification (credit-unit-format).",
       "officialCellIssues": ["credit-unit-format"],
-      "technicalBlocker": "Veo Extend Lite is published upstream but is unreachable because the callable Veo Extend schema only accepts fast|quality; it must not be treated as a callable rate."
+      "technicalBlocker": "The official pricing cell cannot be reconciled until upstream fixes or documents: credit-unit-format.",
+      "canonicalKey": "veo/extend"
     },
     {
       "occurrenceId": "sha256:e8944bf4bb0326c69120ef21643666010149427b0d319c1f70c41625d9ead032#1",
@@ -23418,6 +23419,7 @@
       {
         "key": "veo/extend",
         "linkedRows": [
+          "sha256:7b46121fc782b19680aa1847f1c04c910a2c26a66709af6de5a5a2a352b6469e#1",
           "sha256:7d42286fc4944993fe39c639c551f6ee028b8bd2e8bb02b524ebf566e162ef6c#1",
           "sha256:ce492c08f642a62d464a1c0bfd7b6916522043850177dc38637dcc6d127999c9#1"
         ],
@@ -27500,6 +27502,7 @@
       {
         "key": "veo/extend",
         "linkedRows": [
+          "sha256:7b46121fc782b19680aa1847f1c04c910a2c26a66709af6de5a5a2a352b6469e#1",
           "sha256:7d42286fc4944993fe39c639c551f6ee028b8bd2e8bb02b524ebf566e162ef6c#1",
           "sha256:ce492c08f642a62d464a1c0bfd7b6916522043850177dc38637dcc6d127999c9#1"
         ],
@@ -28157,6 +28160,13 @@
   },
   "runtimeCoverage": {
     "exceptions": [
+      {
+        "key": "veo/extend",
+        "variant": "lite",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/veo-extend-lite-2026-12-10.json: the feed and GET /api/v1/models/veo/extend/price read 2026-12-10 print Extend Lite at 30 credits = 0.15 USD per extension",
+        "rationale": "The frozen September feed printed the same 30 credits but spelled the unit 'per vedio', so its cell cannot be reconciled. KIE retired fast and quality on 2026-12-09, leaving lite its only extension tier. No recording bills this cell."
+      },
       {
         "key": "gemini-omni-video",
         "variant": "720p",

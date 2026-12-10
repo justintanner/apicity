@@ -1519,19 +1519,23 @@ describe.each(OPENED_MODEL_FIELDS)(
   }
 );
 
-// TRI-008. `fast | quality` is a rendering-tier vocabulary, not a model
-// registry — the counterexample class .claude/CLAUDE.md names alongside
+// TRI-008. `fast | quality | lite` is a rendering-tier vocabulary, not a
+// model registry — the counterexample class .claude/CLAUDE.md names alongside
 // `quality` and SimpleFunctionsModelSchema. BR-5: opening the sibling Veo
 // generate field must not loosen this one, directly or through a shared alias.
+// `lite` joined on 2026-12-10, when it became the only tier KIE serves.
 describe("TRI-008 VeoExtendRequestSchema.model stays a closed set", () => {
   const extendBase = { taskId: "task-123", prompt: "extend the video" };
 
-  it.each(["fast", "quality"])("accepts the listed tier %s", (model) => {
-    const result = VeoExtendRequestSchema.safeParse({ ...extendBase, model });
-    expect(result.success).toBe(true);
-  });
+  it.each(["fast", "quality", "lite"])(
+    "accepts the listed tier %s",
+    (model) => {
+      const result = VeoExtendRequestSchema.safeParse({ ...extendBase, model });
+      expect(result.success).toBe(true);
+    }
+  );
 
-  it.each(["veo3", "veo3_fast", "veo4_fast", "medium", "invalid"])(
+  it.each(["veo3", "veo3_fast", "veo3_lite", "veo4_fast", "medium", "invalid"])(
     "still rejects %j",
     (model) => {
       const outcome = modelOutcome(
@@ -1549,8 +1553,9 @@ describe("TRI-008 VeoExtendRequestSchema.model stays a closed set", () => {
     expect(properties.model.anyOf).toBeUndefined();
     expect(properties.model).toMatchObject({
       type: "string",
-      enum: ["fast", "quality"],
+      enum: ["fast", "quality", "lite"],
     });
+    expect(properties.model.description).toContain("2026-12-09");
   });
 });
 

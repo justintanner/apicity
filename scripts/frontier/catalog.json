@@ -5,7 +5,13 @@
     "aliases": [],
     "leaderboardId": "AA-Image-T2I v2.1",
     "sourceUrl": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
-    "derived": false
+    "derived": false,
+    "parser": "arena-boards",
+    "metric": {
+      "key": "elo",
+      "label": "Elo",
+      "higherIsBetter": true
+    }
   },
   {
     "type": "i2i",
@@ -13,7 +19,13 @@
     "aliases": ["image-editing"],
     "leaderboardId": "AA-Image-Editing v2.1",
     "sourceUrl": "https://artificialanalysis.ai/image/leaderboard/editing",
-    "derived": false
+    "derived": false,
+    "parser": "arena-boards",
+    "metric": {
+      "key": "elo",
+      "label": "Elo",
+      "higherIsBetter": true
+    }
   },
   {
     "type": "t2v",
@@ -21,7 +33,13 @@
     "aliases": [],
     "leaderboardId": "AA-Video-T2V v2.1",
     "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-    "derived": false
+    "derived": false,
+    "parser": "arena-boards",
+    "metric": {
+      "key": "elo",
+      "label": "Elo",
+      "higherIsBetter": true
+    }
   },
   {
     "type": "i2v",
@@ -29,7 +47,13 @@
     "aliases": [],
     "leaderboardId": "AA-Video-I2V v2.1",
     "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
-    "derived": false
+    "derived": false,
+    "parser": "arena-boards",
+    "metric": {
+      "key": "elo",
+      "label": "Elo",
+      "higherIsBetter": true
+    }
   },
   {
     "type": "v2v",
@@ -37,7 +61,13 @@
     "aliases": ["video-editing"],
     "leaderboardId": "AA-Video-Editing v1.2",
     "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/video-editing",
-    "derived": false
+    "derived": false,
+    "parser": "arena-boards",
+    "metric": {
+      "key": "elo",
+      "label": "Elo",
+      "higherIsBetter": true
+    }
   },
   {
     "type": "r2v",
@@ -45,6 +75,118 @@
     "aliases": [],
     "leaderboardId": "",
     "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-    "derived": true
+    "derived": true,
+    "metric": {
+      "key": "elo",
+      "label": "Elo",
+      "higherIsBetter": true
+    }
+  },
+  {
+    "type": "stt",
+    "name": "speech-to-text",
+    "aliases": ["asr", "stt-non-streaming"],
+    "leaderboardId": "AA-WER v2.2",
+    "sourceUrl": "https://artificialanalysis.ai/speech-to-text/non-streaming",
+    "derived": false,
+    "parser": "stt-non-streaming",
+    "pageMarker": "AA-WER v2.2",
+    "metric": {
+      "key": "wer",
+      "label": "WER (%)",
+      "unit": "%",
+      "higherIsBetter": false
+    }
+  },
+  {
+    "type": "stt-streaming",
+    "name": "speech-to-text-streaming",
+    "aliases": ["asr-streaming", "streaming-stt"],
+    "leaderboardId": "AA-WER Streaming",
+    "sourceUrl": "https://artificialanalysis.ai/speech-to-text/streaming",
+    "derived": false,
+    "parser": "stt-streaming",
+    "pageMarker": "AA-WER Streaming",
+    "metric": {
+      "key": "wer",
+      "label": "WER (%)",
+      "unit": "%",
+      "higherIsBetter": false
+    }
+  },
+  {
+    "type": "tts",
+    "name": "text-to-speech",
+    "aliases": ["tts-provider-voice", "speech-arena"],
+    "leaderboardId": "AA-Speech-Arena Provider Voice",
+    "sourceUrl": "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
+    "derived": false,
+    "parser": "arena-boards",
+    "pageMarker": "Provider Voice Leaderboard",
+    "metric": {
+      "key": "elo",
+      "label": "Elo",
+      "higherIsBetter": true
+    }
+  },
+  {
+    "type": "tts-clone",
+    "name": "text-to-speech-controlled-voice",
+    "aliases": ["voice-cloning", "controlled-voice", "tts-controlled-voice"],
+    "leaderboardId": "AA-Speech-Arena Controlled Voice",
+    "sourceUrl": "https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice",
+    "derived": false,
+    "parser": "arena-boards",
+    "pageMarker": "Controlled Voice Leaderboard",
+    "metric": {
+      "key": "elo",
+      "label": "Elo",
+      "higherIsBetter": true
+    }
+  },
+  {
+    "type": "s2s",
+    "name": "speech-to-speech",
+    "aliases": ["realtime-voice", "sts"],
+    "leaderboardId": "AA-Speech-to-Speech Index v2",
+    "sourceUrl": "https://artificialanalysis.ai/speech-to-speech",
+    "derived": false,
+    "parser": "s2s-index",
+    "pageMarker": "Speech to Speech Index",
+    "metric": {
+      "key": "index",
+      "label": "Index",
+      "higherIsBetter": true
+    }
+  },
+  {
+    "type": "music-vocal",
+    "name": "music-generation-vocal",
+    "aliases": ["music", "t2m", "music-vocals"],
+    "leaderboardId": "AA-Music-Vocal v1.1",
+    "sourceUrl": "https://artificialanalysis.ai/music/leaderboard/vocals",
+    "derived": false,
+    "parser": "music-initial-data",
+    "pageMarker": "AA-Music-Vocal v1.1",
+    "metric": {
+      "key": "elo",
+      "label": "Elo",
+      "higherIsBetter": true
+    }
+  },
+  {
+    "type": "music-instrumental",
+    "name": "music-generation-instrumental",
+    "aliases": ["instrumental", "music-inst"],
+    "leaderboardId": "AA-Music-Instrumental v1.1",
+    "sourceUrl": "https://artificialanalysis.ai/music/leaderboard/instrumental",
+    "derived": false,
+    "parser": "music-initial-data",
+    "pageMarker": "AA-Music-Instrumental v1.1",
+    "metric": {
+      "key": "elo",
+      "label": "Elo",
+      "higherIsBetter": true
+    }
   }
 ]

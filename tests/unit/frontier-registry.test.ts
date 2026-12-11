@@ -5,11 +5,28 @@
  * registry and docs/frontier.md have to match a fresh render. Nothing here
  * contacts the network.
  */
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import type { ZodType } from "zod";
 import { describe, expect, it } from "vitest";
-import { FRONTIER, frontier, frontierType } from "@apicity/cost";
+import {
+  FRONTIER,
+  FRONTIER_TYPES,
+  FRONTIER_TYPE_CODES,
+  formatFrontierScore,
+  frontier,
+  frontierType,
+} from "@apicity/cost";
 import {
   NunchuxAlibabaVideoSynthesisRequestSchema,
   NunchuxBytedanceGenerationTasksRequestSchema,
@@ -54,6 +71,9 @@ import {
   DOCS_PATH,
   ENDPOINT_DOCS_PATH,
   FRONTIER_DATA_PATH,
+  FRONTIER_METRICS,
+  TYPE_IDENTITY,
+  catalogProblems,
   derivedProblems,
   endpointMapProblems,
   loadEndpointDocRows,
@@ -64,6 +84,8 @@ import {
   resolutionProblems,
   snapshotProblems,
   sourceHasExactUrl,
+  structuralProblems,
+  textCarriesTypeKeyword,
 } from "../../scripts/lib/frontier-models.mjs";
 import { repoRoot } from "../../scripts/lib/provider-scope.mjs";
 
@@ -1632,10 +1654,84 @@ describe("frontier generated registry", () => {
     expect(frontierType("image-editing")).toBe("i2i");
     expect(frontierType("nope")).toBeUndefined();
     expect(() => frontier("nope")).toThrow(RangeError);
-    expect(() => frontier("nope")).toThrow(/t2i, i2i, t2v, i2v, v2v, r2v/);
+    expect(() => frontier("nope")).toThrow(
+      "expected one of t2i, i2i, t2v, i2v, v2v, r2v, stt, stt-streaming, tts, tts-clone, s2s, music-vocal, music-instrumental"
+    );
 
     const model = loadFrontierModel();
     expect(model.frontier.i2v.entries).toEqual(FRONTIER.i2v.entries);
+  });
+
+  it("lists thirteen types, each with its metric, and keeps Elo boards' elo", () => {
+    expect([...FRONTIER_TYPE_CODES]).toEqual([
+      "t2i",
+      "i2i",
+      "t2v",
+      "i2v",
+      "v2v",
+      "r2v",
+      "stt",
+      "stt-streaming",
+      "tts",
+      "tts-clone",
+      "s2s",
+      "music-vocal",
+      "music-instrumental",
+    ]);
+    expect(TYPE_IDENTITY.map((identity) => identity.type)).toEqual([
+      ...FRONTIER_TYPE_CODES,
+    ]);
+    expect(
+      Object.fromEntries(
+        FRONTIER_TYPES.map((info) => [info.type, info.metric.key])
+      )
+    ).toEqual({
+      t2i: "elo",
+      i2i: "elo",
+      t2v: "elo",
+      i2v: "elo",
+      v2v: "elo",
+      r2v: "elo",
+      stt: "wer",
+      "stt-streaming": "wer",
+      tts: "elo",
+      "tts-clone": "elo",
+      s2s: "index",
+      "music-vocal": "elo",
+      "music-instrumental": "elo",
+    });
+    for (const info of FRONTIER_TYPES) {
+      expect(FRONTIER[info.type].metric).toEqual(info.metric);
+    }
+    for (const type of ["t2i", "i2i", "t2v", "i2v", "v2v", "r2v"] as const) {
+      const { snapshot } = frontierFiles(type);
+      expect(
+        FRONTIER[type].entries.map((entry) => [entry.score, entry.elo])
+      ).toEqual(snapshot.entries.map((entry) => [entry.elo, entry.elo]));
+      for (const row of frontier(type)) expect(row.score).toBe(row.elo);
+    }
+    // The audio and music types are empty slots until their snapshots land.
+    const empty = [
+      "stt",
+      "stt-streaming",
+      "tts",
+      "tts-clone",
+      "s2s",
+      "music-vocal",
+      "music-instrumental",
+    ] as const;
+    for (const type of empty) {
+      expect(FRONTIER[type]).toMatchObject({ capturedOn: "", entries: [] });
+      expect(frontier(type)).toEqual([]);
+    }
+    expect(frontierType("asr")).toBe("stt");
+    expect(frontierType("streaming-stt")).toBe("stt-streaming");
+    expect(frontierType("speech-arena")).toBe("tts");
+    expect(frontierType("voice-cloning")).toBe("tts-clone");
+    expect(frontierType("realtime-voice")).toBe("s2s");
+    expect(frontierType("music")).toBe("music-vocal");
+    expect(frontierType("music-inst")).toBe("music-instrumental");
+    expect(frontierType("text-to-speech-controlled-voice")).toBe("tts-clone");
   });
 
   it("keeps docs/frontier.md equal to a fresh render", async () => {
@@ -1654,7 +1750,6 @@ describe("frontier generated registry", () => {
     expect(doc).toContain("video-editing),\ncaptured 2026-12-10");
     expect(doc).toContain("not yet in apicity");
     expect(doc).not.toMatch(/^, captured /m);
-    expect(doc).not.toContain("no data yet");
     for (const heading of [
       "## text-to-image (`t2i`)",
       "## image-to-image (`i2i`)",
@@ -1664,6 +1759,42 @@ describe("frontier generated registry", () => {
       "## reference-to-video (`r2v`)",
     ]) {
       expect(doc).toContain(heading);
+    }
+    // Image and video boards have data; the seven audio and music slots
+    // link their leaderboard and say there is no data yet.
+    const images = doc.slice(0, doc.indexOf("## speech-to-text (`stt`)"));
+    expect(images).not.toContain("no data yet");
+    for (const [heading, link] of [
+      [
+        "## speech-to-text (`stt`)",
+        "[AA-WER v2.2](https://artificialanalysis.ai/speech-to-text/non-streaming)",
+      ],
+      [
+        "## speech-to-text-streaming (`stt-streaming`)",
+        "[AA-WER Streaming](https://artificialanalysis.ai/speech-to-text/streaming)",
+      ],
+      [
+        "## text-to-speech (`tts`)",
+        "[AA-Speech-Arena Provider Voice](https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice)",
+      ],
+      [
+        "## text-to-speech-controlled-voice (`tts-clone`)",
+        "[AA-Speech-Arena Controlled Voice](https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice)",
+      ],
+      [
+        "## speech-to-speech (`s2s`)",
+        "[AA-Speech-to-Speech Index v2](https://artificialanalysis.ai/speech-to-speech)",
+      ],
+      [
+        "## music-generation-vocal (`music-vocal`)",
+        "[AA-Music-Vocal v1.1](https://artificialanalysis.ai/music/leaderboard/vocals)",
+      ],
+      [
+        "## music-generation-instrumental (`music-instrumental`)",
+        "[AA-Music-Instrumental v1.1](https://artificialanalysis.ai/music/leaderboard/instrumental)",
+      ],
+    ]) {
+      expect(doc).toContain(`${heading}\n\n${link}\n\nno data yet\n`);
     }
     const derived = doc.slice(doc.indexOf("## reference-to-video"));
     expect(derived).toContain(
@@ -1687,7 +1818,9 @@ describe("frontier generated registry", () => {
     expect(doc).toContain(
       "0.05-0.16 USD/s, 0.04-0.065 USD/s, 0.015-0.15 USD/s"
     );
-    expect(doc).toContain("or a price");
+    expect(doc.replace(/\s+/g, " ")).toContain(
+      "nothing in the build, tests, or CI may download a leaderboard or a price"
+    );
   });
 
   it("points the root README at the doc and drops the old table", () => {
@@ -1756,6 +1889,422 @@ describe("frontier generated registry", () => {
       } else {
         expect(text, file).not.toContain("artificialanalysis.ai");
       }
+    }
+  });
+});
+
+/** A snapshot of `entries` with a valid identity, for the score checks. */
+function boardOf(entries: object[]) {
+  return {
+    leaderboardId: "AA-Test v1.0",
+    sourceUrl: "https://example.com/board",
+    capturedOn: "2026-12-11",
+    methodology: "Synthetic.",
+    entries,
+  };
+}
+
+/**
+ * A scratch repository root holding the real catalog plus the given type
+ * directories, so a WER or index board renders without committing data.
+ */
+function scratchFrontier(
+  types: Record<string, { snapshot: object; endpointMap: object }>
+): string {
+  const root = mkdtempSync(path.join(os.tmpdir(), "frontier-"));
+  const dir = path.join(root, "scripts", "frontier");
+  mkdirSync(dir, { recursive: true });
+  cpSync(
+    path.join(repoRoot, "scripts/frontier/catalog.json"),
+    path.join(dir, "catalog.json")
+  );
+  for (const [type, files] of Object.entries(types)) {
+    mkdirSync(path.join(dir, type));
+    writeFileSync(
+      path.join(dir, type, "leaderboard.json"),
+      JSON.stringify(files.snapshot)
+    );
+    writeFileSync(
+      path.join(dir, type, "endpoints.json"),
+      JSON.stringify(files.endpointMap)
+    );
+  }
+  return root;
+}
+
+const REALTIME_NOTE =
+  "Mints a client secret for a Realtime WebSocket session; connect with connectOpenAiRealtime.";
+
+describe("frontier metrics, scores and transport", () => {
+  it("pins each catalog metric, parser and page marker", () => {
+    const catalog = JSON.parse(
+      readFileSync(path.join(repoRoot, "scripts/frontier/catalog.json"), "utf8")
+    ) as Array<Record<string, unknown>>;
+    expect(catalogProblems(catalog)).toEqual([]);
+    const at = (type: string) =>
+      catalog.findIndex((item) => item.type === type);
+    const edit = (type: string, change: Record<string, unknown>) =>
+      catalog.map((item, index) =>
+        index === at(type) ? { ...item, ...change } : item
+      );
+    const problems = (type: string, change: Record<string, unknown>) =>
+      catalogProblems(edit(type, change)).join("\n");
+
+    expect(problems("stt", { metric: FRONTIER_METRICS.elo })).toContain(
+      `catalog[${at("stt")}].metric must be`
+    );
+    expect(
+      problems("s2s", { metric: { ...FRONTIER_METRICS.index, extra: 1 } })
+    ).toContain("metric must be");
+    expect(
+      problems("tts", { metric: { ...FRONTIER_METRICS.elo, unit: "%" } })
+    ).toContain("metric must be");
+    expect(problems("music-vocal", { parser: "nope" })).toContain(
+      "parser must be one of arena-boards, music-initial-data, stt-non-streaming, stt-streaming, s2s-index"
+    );
+    expect(problems("t2i", { parser: undefined })).toContain("parser must be");
+    expect(problems("r2v", { parser: "arena-boards" })).toContain(
+      "is derived and names no parser or pageMarker"
+    );
+    expect(problems("tts", { pageMarker: " " })).toContain(
+      "pageMarker must be a non-empty string"
+    );
+    expect(catalogProblems(catalog.slice(0, 6)).join("\n")).toContain(
+      "catalog must list 13 types"
+    );
+  });
+
+  it("checks an Elo board's elo and any score beside it", () => {
+    const elo = [
+      { rank: 1, model: "A", creator: "X", elo: 1200 },
+      { rank: 2, model: "B", creator: "Y", elo: 1210, score: 1210 },
+    ];
+    // Elo boards keep the page's rank order; Elo is not re-sorted.
+    expect(snapshotProblems(boardOf(elo))).toEqual([]);
+    expect(snapshotProblems(boardOf(elo), FRONTIER_METRICS.elo)).toEqual([]);
+    expect(
+      snapshotProblems(
+        boardOf([{ rank: 1, model: "A", creator: "X", elo: 1200, score: 1 }])
+      )
+    ).toEqual(["snapshot.entries[0].score must equal its elo on an Elo board"]);
+    expect(
+      snapshotProblems(
+        boardOf([{ rank: 1, model: "A", creator: "X", score: 1200 }])
+      )
+    ).toEqual(["snapshot.entries[0].elo must be an integer"]);
+  });
+
+  it("checks a WER board's scores, lowest first, with no elo", () => {
+    const wer = FRONTIER_METRICS.wer;
+    const rows = [
+      { rank: 1, model: "A", creator: "X", score: 1.73 },
+      { rank: 2, model: "B", creator: "Y", score: 1.95 },
+      { rank: 3, model: "C", creator: "Z", score: 1.95 },
+    ];
+    expect(snapshotProblems(boardOf(rows), wer)).toEqual([]);
+    expect(
+      snapshotProblems(
+        boardOf([
+          { rank: 1, model: "A", creator: "X", score: 2.1 },
+          { rank: 2, model: "B", creator: "Y", score: 1.95 },
+        ]),
+        wer
+      )
+    ).toEqual([
+      "snapshot wer scores must rise or hold from rank 1; rank 2 (1.95) beats rank 1 (2.1)",
+    ]);
+    // Ranks, not file order, decide the direction.
+    expect(snapshotProblems(boardOf([rows[1], rows[0], rows[2]]), wer)).toEqual(
+      []
+    );
+    expect(
+      snapshotProblems(
+        boardOf([{ rank: 1, model: "A", creator: "X", score: 1.7, elo: 1 }]),
+        wer
+      )
+    ).toEqual(["snapshot.entries[0].elo belongs to an Elo board, not wer"]);
+    for (const score of [-0.1, 100.5, Number.NaN, "1.7"]) {
+      expect(
+        snapshotProblems(
+          boardOf([{ rank: 1, model: "A", creator: "X", score }]),
+          wer
+        )
+      ).toEqual(["snapshot.entries[0].score must be a number from 0 to 100"]);
+    }
+  });
+
+  it("checks an index board's scores, highest first, with no elo", () => {
+    const index = FRONTIER_METRICS.index;
+    expect(
+      snapshotProblems(
+        boardOf([
+          { rank: 1, model: "A", creator: "X", score: 90.1 },
+          { rank: 2, model: "B", creator: "Y", score: 90.1 },
+          { rank: 3, model: "C", creator: "Z", score: 76 },
+        ]),
+        index
+      )
+    ).toEqual([]);
+    expect(
+      snapshotProblems(
+        boardOf([
+          { rank: 1, model: "A", creator: "X", score: 76 },
+          { rank: 2, model: "B", creator: "Y", score: 90.1 },
+        ]),
+        index
+      )
+    ).toEqual([
+      "snapshot index scores must fall or hold from rank 1; rank 2 (90.1) beats rank 1 (76)",
+    ]);
+  });
+
+  it("formats a score in its metric", () => {
+    expect(formatFrontierScore(1162, FRONTIER_METRICS.elo)).toBe("1162");
+    expect(formatFrontierScore(1.73, FRONTIER_METRICS.wer)).toBe("1.73%");
+    expect(formatFrontierScore(2, FRONTIER_METRICS.wer)).toBe("2.00%");
+    expect(formatFrontierScore(90.1, FRONTIER_METRICS.index)).toBe("90.1");
+    expect(formatFrontierScore(76, FRONTIER_METRICS.index)).toBe("76.0");
+    for (const info of FRONTIER_TYPES) {
+      expect(info.metric).toEqual(
+        FRONTIER_METRICS[info.metric.key as keyof typeof FRONTIER_METRICS]
+      );
+    }
+  });
+
+  it("validates the optional transport field", () => {
+    const snapshot = { entries: [{ model: "Live" }] };
+    const leaf = {
+      provider: "openai",
+      dotPath: "v1.realtime.clientSecrets",
+      pricingKey: "unpriced",
+    };
+    expect(
+      endpointMapProblems(snapshot, {
+        Live: [{ ...leaf, transport: "websocket", note: REALTIME_NOTE }],
+      })
+    ).toEqual([]);
+    expect(
+      endpointMapProblems(snapshot, {
+        Live: [{ ...leaf, transport: "http" }],
+      })
+    ).toEqual([]);
+    expect(
+      endpointMapProblems(snapshot, {
+        Live: [{ ...leaf, transport: "websocket" }],
+      })
+    ).toEqual([
+      'endpoint map "Live"[0] has transport "websocket" and needs a note',
+    ]);
+    expect(
+      endpointMapProblems(snapshot, {
+        Live: [{ ...leaf, transport: "grpc", note: REALTIME_NOTE }],
+      })
+    ).toEqual([
+      'endpoint map "Live"[0].transport must be "http" or "websocket"',
+    ]);
+  });
+
+  it("resolves a WebSocket session endpoint like any other row", () => {
+    const map = {
+      "GPT-Live-1": [
+        {
+          provider: "openai",
+          dotPath: "v1.realtime.clientSecrets",
+          pricingKey: "unpriced",
+          transport: "websocket",
+          note: REALTIME_NOTE,
+        },
+      ],
+      "Grok Voice 3.0": [
+        {
+          provider: "xai",
+          dotPath: "v1.realtime.clientSecrets",
+          pricingKey: "unpriced",
+          transport: "websocket",
+          note: "Mints a client secret for a Realtime WebSocket session; connect with connectXaiRealtime.",
+        },
+      ],
+    };
+    const ctx = liveRegistry();
+    expect(resolutionProblems("s2s", map, ctx)).toEqual([]);
+    expect(resolutionProblems("stt-streaming", map, ctx)).toEqual([]);
+    expect(resolutionProblems("tts", map, ctx)).toEqual([
+      '"GPT-Live-1"[0] openai v1.realtime.clientSecrets is not a tts endpoint',
+      '"Grok Voice 3.0"[0] xai v1.realtime.clientSecrets is not a tts endpoint',
+    ]);
+  });
+
+  it("recognizes the audio and music leaves by path or URL", () => {
+    const rows = loadEndpointDocRows();
+    const carries = (type: string, provider: string, dotPath: string) => {
+      const row = rows.find(
+        (item) =>
+          item.provider === provider &&
+          item.dotPath === dotPath &&
+          item.method === "POST"
+      );
+      expect(row, `${provider} ${dotPath}`).toBeDefined();
+      return (
+        textCarriesTypeKeyword(type, dotPath) ||
+        textCarriesTypeKeyword(type, row?.fullUrl ?? "")
+      );
+    };
+    const cases: Array<[string, string, string, boolean]> = [
+      ["stt", "openai", "v1.audio.transcriptions", true],
+      ["stt", "xai", "v1.stt", true],
+      ["stt", "elevenlabs", "v1.speechToText", true],
+      ["stt", "openai", "v1.audio.speech", false],
+      ["stt-streaming", "openai", "v1.realtime.clientSecrets", true],
+      ["stt-streaming", "fal", "falAi.elevenlabs.speechToText.scribeV2", true],
+      ["tts", "openai", "v1.audio.speech", true],
+      ["tts", "elevenlabs", "v1.textToSpeech", true],
+      ["tts", "xai", "v1.tts", true],
+      ["tts", "fal", "google.gemini3p8FlashTts", true],
+      ["tts", "openai", "v1.audio.transcriptions", false],
+      ["tts-clone", "xai", "v1.customVoices", true],
+      ["tts-clone", "fal", "heygen.heygenVoice", true],
+      ["tts-clone", "elevenlabs", "v1.music", false],
+      ["s2s", "elevenlabs", "v1.speechToSpeech", true],
+      ["s2s", "xai", "v1.realtime.clientSecrets", true],
+      ["s2s", "elevenlabs", "v1.textToSpeech", false],
+      ["music-vocal", "elevenlabs", "v1.music", true],
+      ["music-vocal", "fal", "google.lyria3p5", true],
+      ["music-vocal", "fal", "mureka.api.generate.song", true],
+      ["music-vocal", "elevenlabs", "v1.soundGeneration", false],
+      ["music-instrumental", "fal", "elevenlabs.music.v2p5", true],
+      ["music-instrumental", "kie", "api.v1.generate.addInstrumental", true],
+      ["music-instrumental", "openai", "v1.audio.speech", false],
+    ];
+    for (const [type, provider, dotPath, expected] of cases) {
+      expect(carries(type, provider, dotPath), `${type} ${dotPath}`).toBe(
+        expected
+      );
+    }
+  });
+
+  it("renders WER and index boards with their own score column", async () => {
+    const root = scratchFrontier({
+      stt: {
+        snapshot: {
+          leaderboardId: "AA-WER v2.2",
+          sourceUrl:
+            "https://artificialanalysis.ai/speech-to-text/non-streaming",
+          capturedOn: "2026-12-11",
+          methodology: "Word error rate across three datasets.",
+          entries: [
+            {
+              rank: 1,
+              model: "Fun-Realtime-ASR-preview",
+              creator: "Alibaba",
+              score: 1.73,
+            },
+            { rank: 2, model: "Scribe v2", creator: "ElevenLabs", score: 2.2 },
+          ],
+        },
+        endpointMap: {
+          "Fun-Realtime-ASR-preview": [],
+          "Scribe v2": [
+            {
+              provider: "elevenlabs",
+              dotPath: "v1.speechToText",
+              modelId: "scribe_v2",
+            },
+          ],
+        },
+      },
+      s2s: {
+        snapshot: {
+          leaderboardId: "AA-Speech-to-Speech Index v2",
+          sourceUrl: "https://artificialanalysis.ai/speech-to-speech",
+          capturedOn: "2026-12-11",
+          methodology:
+            "Composite of reasoning, agentic, arena and task scores.",
+          entries: [
+            { rank: 1, model: "GPT-Live-1", creator: "OpenAI", score: 83.3 },
+            { rank: 2, model: "Gemini 3.8 Live", creator: "Google", score: 76 },
+          ],
+        },
+        endpointMap: {
+          "GPT-Live-1": [
+            {
+              provider: "openai",
+              dotPath: "v1.realtime.clientSecrets",
+              modelId: "gpt-realtime-2.1",
+              transport: "websocket",
+              note: REALTIME_NOTE,
+            },
+          ],
+          "Gemini 3.8 Live": [],
+        },
+      },
+    });
+    try {
+      expect(structuralProblems(root)).toEqual([]);
+      const model = loadFrontierModel(root);
+      expect(model.frontier.stt.metric).toEqual(FRONTIER_METRICS.wer);
+      expect(model.frontier.stt.entries[0]).toEqual({
+        rank: 1,
+        model: "Fun-Realtime-ASR-preview",
+        creator: "Alibaba",
+        score: 1.73,
+        endpoints: [],
+      });
+      expect(model.frontier.s2s.entries[0]).not.toHaveProperty("elo");
+
+      const module = await renderFrontierModule(root);
+      expect(module).toContain('key: "wer"');
+      expect(module).toMatch(
+        /model: "Scribe v2",\n\s+creator: "ElevenLabs",\n\s+score: 2.2,\n\s+endpoints:/
+      );
+
+      const doc = await renderFrontierDocument(root);
+      const stt = doc.slice(
+        doc.indexOf("## speech-to-text (`stt`)"),
+        doc.indexOf("## speech-to-text-streaming")
+      );
+      expect(stt).toMatch(
+        /\| Rank \| Model +\| Creator +\| WER \(%\) \| Price +\| apicity endpoints +\|/
+      );
+      expect(stt).toMatch(
+        /\| 1 +\| Fun-Realtime-ASR-preview \| Alibaba +\| 1\.73% +\| - +\| not yet in apicity +\|/
+      );
+      expect(stt).toMatch(
+        /\| 2 +\| Scribe v2 +\| ElevenLabs \| 2\.20% +\| 0\.0000611111 USD\/s \| \[elevenlabs `scribe_v2`\]/
+      );
+      const s2s = doc.slice(
+        doc.indexOf("## speech-to-speech (`s2s`)"),
+        doc.indexOf("## music-generation-vocal")
+      );
+      expect(s2s).toMatch(
+        /\| Rank \| Model +\| Creator \| Index \| Price \| apicity endpoints +\|/
+      );
+      expect(s2s).toMatch(
+        /\| 1 +\| GPT-Live-1 +\| OpenAI +\| 83\.3 +\| - +\| \[openai `gpt-realtime-2\.1`\]\(\.\.\/packages\/provider\/openai\/README\.md\) \(WebSocket\) \|/
+      );
+      expect(s2s).toMatch(/\| 2 +\| Gemini 3\.8 Live \| Google +\| 76\.0 +\|/);
+      expect(s2s.replace(/\s+/g, " ")).toContain(
+        `GPT-Live-1: ${REALTIME_NOTE}`
+      );
+
+      // A WER board's leaderboard.json may not carry an elo.
+      writeFileSync(
+        path.join(root, "scripts/frontier/stt/leaderboard.json"),
+        JSON.stringify({
+          leaderboardId: "AA-WER v2.2",
+          sourceUrl:
+            "https://artificialanalysis.ai/speech-to-text/non-streaming",
+          capturedOn: "2026-12-11",
+          methodology: "Word error rate.",
+          entries: [
+            { rank: 1, model: "Scribe v2", creator: "ElevenLabs", elo: 1100 },
+          ],
+        })
+      );
+      expect(structuralProblems(root)).toContain(
+        "stt: snapshot.entries[0].score must be a number from 0 to 100"
+      );
+    } finally {
+      rmSync(root, { recursive: true, force: true });
     }
   });
 });
@@ -1830,5 +2379,52 @@ describe("frontier prices", () => {
         modelId: "not-a-model",
       })
     ).toThrow(/unpriced/);
+  });
+
+  it("ranges audio per-unit rates and leaves token-priced models null", () => {
+    const characters = frontierPrice({
+      provider: "elevenlabs",
+      dotPath: "v1.textToSpeech",
+      modelId: "eleven_v4",
+    });
+    expect(characters).toMatchObject({ unit: "characters" });
+    expect(formatFrontierPrice(characters)).toMatch(/^[\d.-]+ USD\/character$/);
+    const seconds = frontierPrice({
+      provider: "elevenlabs",
+      dotPath: "v1.speechToText",
+      modelId: "scribe_v2",
+    });
+    expect(seconds).toMatchObject({ unit: "seconds" });
+    expect(formatFrontierPrice(seconds)).toMatch(/^[\d.-]+ USD\/s$/);
+    const generations = frontierPrice({
+      provider: "fal",
+      dotPath: "google.lyria3p5",
+      pricingKey: "google/lyria-3.5",
+    });
+    expect(formatFrontierPrice(generations)).toMatch(
+      /^[\d.-]+ USD\/generation$/
+    );
+    const rate = { asOf: "2026-01-01", url: "https://example.invalid" };
+    expect(
+      formatFrontierPrice({ unit: "songs", min: 0.5, max: 0.5, ...rate })
+    ).toBe("0.5 USD/song");
+    expect(
+      formatFrontierPrice({ unit: "requests", min: 0.01, max: 0.02, ...rate })
+    ).toBe("0.01-0.02 USD/request");
+    // Token rule: realtime speech and token-billed TTS have no unit range.
+    expect(
+      frontierPrice({
+        provider: "openai",
+        dotPath: "v1.realtime.clientSecrets",
+        modelId: "gpt-realtime-2.1",
+      })
+    ).toBeNull();
+    expect(
+      frontierPrice({
+        provider: "kie",
+        dotPath: "api.v1.jobs.createTask",
+        modelId: "google/gemini-3-8-flash-tts",
+      })
+    ).toBeNull();
   });
 });

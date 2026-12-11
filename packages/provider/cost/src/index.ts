@@ -143,6 +143,7 @@ export {
   FRONTIER_TYPES,
   FRONTIER_TYPE_CODES,
   formatFrontierPrice,
+  formatFrontierScore,
   frontier,
   frontierType,
 } from "./frontier/index";
@@ -150,11 +151,14 @@ export type {
   FrontierDynamicPrice,
   FrontierEndpoint,
   FrontierEntry,
+  FrontierMetric,
+  FrontierMetricKey,
   FrontierOptions,
   FrontierPrice,
   FrontierRatePrice,
   FrontierRow,
   FrontierSnapshot,
+  FrontierTransport,
   FrontierType,
   FrontierTypeInfo,
 } from "./frontier/index";

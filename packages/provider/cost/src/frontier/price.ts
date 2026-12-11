@@ -81,6 +81,13 @@ export function formatFrontierPrice(price: FrontierPrice | null): string {
  * `pricingKey` wins. Otherwise a shared callable uses `modelId`. A dedicated
  * leaf with neither throws. `"unpriced"` and a token-priced model are null.
  * A fal id on the dynamic list is `{ unit: "dynamic" }`.
+ *
+ * Token rule: a `kind: "tokens"` table (a chat, realtime speech or
+ * token-billed TTS model) is always null, modality rates included. Its bill
+ * depends on the tokens one call uses, so no per-unit range describes it;
+ * `createCost().estimate()` prices such a call. Every per-unit table, audio
+ * units (characters, seconds, songs, generations, requests) included, is a
+ * min-max range.
  */
 export function frontierPrice(
   entry: FrontierPricedEndpoint
@@ -103,7 +110,7 @@ export function frontierPrice(
         `is not in PRICING or "unpriced"`
     );
   }
-  // Token tables have no per-unit range. Image and video rows are per-unit.
+  // Token rule: token tables have no per-unit range (see above).
   if (priced.kind === "tokens") return null;
   const values = Object.values(priced.rates);
   if (values.length === 0) {

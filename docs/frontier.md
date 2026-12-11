@@ -196,6 +196,48 @@ MiniMax H3 (768p): Nunchux serves MiniMax H3 Fast on its own engine at 480 or
 Hyperflow H3: The open weights are the product, reached through MiniMax-H3-Turbo
 at 480p and 768p. Video-to-video is reference-to-video with a video reference.
 
+## speech-to-text (`stt`)
+
+[AA-WER v2.2](https://artificialanalysis.ai/speech-to-text/non-streaming)
+
+no data yet
+
+## speech-to-text-streaming (`stt-streaming`)
+
+[AA-WER Streaming](https://artificialanalysis.ai/speech-to-text/streaming)
+
+no data yet
+
+## text-to-speech (`tts`)
+
+[AA-Speech-Arena Provider Voice](https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice)
+
+no data yet
+
+## text-to-speech-controlled-voice (`tts-clone`)
+
+[AA-Speech-Arena Controlled Voice](https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice)
+
+no data yet
+
+## speech-to-speech (`s2s`)
+
+[AA-Speech-to-Speech Index v2](https://artificialanalysis.ai/speech-to-speech)
+
+no data yet
+
+## music-generation-vocal (`music-vocal`)
+
+[AA-Music-Vocal v1.1](https://artificialanalysis.ai/music/leaderboard/vocals)
+
+no data yet
+
+## music-generation-instrumental (`music-instrumental`)
+
+[AA-Music-Instrumental v1.1](https://artificialanalysis.ai/music/leaderboard/instrumental)
+
+no data yet
+
 ## Refresh
 
 Run `pnpm run fetch:frontier` to download every leaderboard into
@@ -212,8 +254,15 @@ registry and this file. A `t2v` or `i2v` refresh also re-derives `r2v`, which
 the script does from the models already in the `r2v` endpoint map: list the
 models of both top 10 that have a reference-to-video endpoint, better Elo first,
 each with that Elo and that board's creator. The generator refuses a derived
-list that no longer matches its sources. `pnpm run fetch:frontier` is the only
-code that downloads a leaderboard, and only when a person runs it: nothing in
-the build, tests, or CI may download a leaderboard or a price. An adapter row
-sets adapter to the upstream selector and note to the limitation that selector
-carries.
+list that no longer matches its sources. Each catalog entry names its metric and
+the parser that reads its page. Elo boards keep `elo` on every entry; the
+speech-to-text boards rank by word error rate, lowest first, and the
+speech-to-speech board by a 0-100 index, highest first, and their entries carry
+`score` and no `elo`. A type with no directory yet shows no data. A full refresh
+skips it; naming the type, as in `pnpm run fetch:frontier -- tts`, starts its
+snapshot, and its methodology needs a review before the commit. `pnpm run
+fetch:frontier` is the only code that downloads a leaderboard, and only when a
+person runs it: nothing in the build, tests, or CI may download a leaderboard or
+a price. An adapter row sets adapter to the upstream selector and note to the
+limitation that selector carries. A row whose call opens a realtime session sets
+transport to "websocket" and note to how the session is used.

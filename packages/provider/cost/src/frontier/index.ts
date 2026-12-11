@@ -6,6 +6,7 @@
  */
 import { FRONTIER as FRONTIER_DATA, FRONTIER_TYPES as TYPE_DATA } from "./data";
 import { frontierPrice, type FrontierPrice } from "./price";
+import type { FrontierMetric } from "./score";
 
 export type {
   FrontierDynamicPrice,
@@ -13,6 +14,8 @@ export type {
   FrontierRatePrice,
 } from "./price";
 export { formatFrontierPrice } from "./price";
+export type { FrontierMetric, FrontierMetricKey } from "./score";
+export { formatFrontierScore } from "./score";
 
 export const FRONTIER_TYPE_CODES = [
   "t2i",
@@ -21,9 +24,23 @@ export const FRONTIER_TYPE_CODES = [
   "i2v",
   "v2v",
   "r2v",
+  "stt",
+  "stt-streaming",
+  "tts",
+  "tts-clone",
+  "s2s",
+  "music-vocal",
+  "music-instrumental",
 ] as const;
 
 export type FrontierType = (typeof FRONTIER_TYPE_CODES)[number];
+
+/**
+ * How a mapped endpoint is reached. Absent means a plain HTTP call.
+ * `"websocket"` marks a call that opens a realtime session (for example a
+ * client secret for a WebSocket connection); its `note` says how.
+ */
+export type FrontierTransport = "http" | "websocket";
 
 export interface FrontierEndpoint {
   provider: string;
@@ -41,13 +58,17 @@ export interface FrontierEndpoint {
   adapter?: string;
   /** Limitation of this mapping. It is not a second price. */
   note?: string;
+  transport?: FrontierTransport;
 }
 
 export interface FrontierEntry {
   rank: number;
   model: string;
   creator: string;
-  elo: number;
+  /** The board's score in its `metric`: Elo, WER percentage, or index. */
+  score: number;
+  /** Set on Elo boards only, where it equals `score`. */
+  elo?: number;
   endpoints: readonly FrontierEndpoint[];
 }
 
@@ -56,6 +77,7 @@ export interface FrontierSnapshot {
   sourceUrl: string;
   capturedOn: string;
   methodology: string;
+  metric: FrontierMetric;
   entries: readonly FrontierEntry[];
 }
 
@@ -68,6 +90,7 @@ export interface FrontierTypeInfo {
   capturedOn: string;
   methodology: string;
   derived: boolean;
+  metric: FrontierMetric;
 }
 
 /** One mapped endpoint, in leaderboard order. */
@@ -76,12 +99,16 @@ export interface FrontierRow {
   rank: number;
   model: string;
   creator: string;
-  elo: number;
+  /** The board's score in its `metric`: Elo, WER percentage, or index. */
+  score: number;
+  /** Set on Elo boards only, where it equals `score`. */
+  elo?: number;
   provider: string;
   dotPath: string;
   modelId?: string;
   adapter?: string;
   note?: string;
+  transport?: FrontierTransport;
   /** Bundled per-unit range, `{ unit: "dynamic" }`, or null. */
   price: FrontierPrice | null;
 }
@@ -114,10 +141,11 @@ export function frontierType(input: string): FrontierType | undefined {
 /**
  * Mapped endpoints for one task type, in rank order.
  *
- * An unknown type throws a `RangeError` that names the six codes. Models
- * with an empty endpoint list are omitted. `modelId` is set only for a
- * shared callable. `adapter` and `note` are set only when the row carries
- * them. `price` comes from the bundled tables.
+ * An unknown type throws a `RangeError` that names every code. Models
+ * with an empty endpoint list are omitted, so a type with no snapshot yet
+ * returns no rows. `elo` is set only on an Elo board. `modelId` is set only
+ * for a shared callable. `adapter`, `note` and `transport` are set only when
+ * the row carries them. `price` comes from the bundled tables.
  */
 export function frontier(
   type: string,
@@ -140,7 +168,8 @@ export function frontier(
         rank: entry.rank,
         model: entry.model,
         creator: entry.creator,
-        elo: entry.elo,
+        score: entry.score,
+        ...(entry.elo !== undefined ? { elo: entry.elo } : {}),
         provider: endpoint.provider,
         dotPath: endpoint.dotPath,
         price: frontierPrice(endpoint),
@@ -148,6 +177,9 @@ export function frontier(
       if (endpoint.modelId !== undefined) row.modelId = endpoint.modelId;
       if (endpoint.adapter !== undefined) row.adapter = endpoint.adapter;
       if (endpoint.note !== undefined) row.note = endpoint.note;
+      if (endpoint.transport !== undefined) {
+        row.transport = endpoint.transport;
+      }
       rows.push(row);
     }
   }

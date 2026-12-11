@@ -18,6 +18,11 @@ export const FRONTIER_TYPES = [
     methodology:
       "Models are ranked using an Elo rating system derived from blind comparisons judged by our validated private evaluators.",
     derived: false,
+    metric: {
+      key: "elo",
+      label: "Elo",
+      higherIsBetter: true,
+    },
   },
   {
     type: "i2i",
@@ -29,6 +34,11 @@ export const FRONTIER_TYPES = [
     methodology:
       "Ranks image models on editing an image from a text instruction, by Elo from pairwise human preference votes.",
     derived: false,
+    metric: {
+      key: "elo",
+      label: "Elo",
+      higherIsBetter: true,
+    },
   },
   {
     type: "t2v",
@@ -39,6 +49,11 @@ export const FRONTIER_TYPES = [
     capturedOn: "2026-12-10",
     methodology: "Elo from blind comparisons by validated private evaluators.",
     derived: false,
+    metric: {
+      key: "elo",
+      label: "Elo",
+      higherIsBetter: true,
+    },
   },
   {
     type: "i2v",
@@ -49,6 +64,11 @@ export const FRONTIER_TYPES = [
     capturedOn: "2026-12-10",
     methodology: "Elo from blind comparisons by validated private evaluators.",
     derived: false,
+    metric: {
+      key: "elo",
+      label: "Elo",
+      higherIsBetter: true,
+    },
   },
   {
     type: "v2v",
@@ -60,6 +80,11 @@ export const FRONTIER_TYPES = [
     methodology:
       "Ranks video models on editing a video from a text instruction, audio kept, by Elo from pairwise human preference votes.",
     derived: false,
+    metric: {
+      key: "elo",
+      label: "Elo",
+      higherIsBetter: true,
+    },
   },
   {
     type: "r2v",
@@ -71,6 +96,120 @@ export const FRONTIER_TYPES = [
     methodology:
       "Derived: models from the text-to-video and image-to-video top 10 with a reference-to-video endpoint, ordered by the better of their two Elos; Artificial Analysis publishes no reference-to-video leaderboard.",
     derived: true,
+    metric: {
+      key: "elo",
+      label: "Elo",
+      higherIsBetter: true,
+    },
+  },
+  {
+    type: "stt",
+    name: "speech-to-text",
+    aliases: ["asr", "stt-non-streaming"],
+    leaderboardId: "AA-WER v2.2",
+    sourceUrl: "https://artificialanalysis.ai/speech-to-text/non-streaming",
+    capturedOn: "",
+    methodology: "",
+    derived: false,
+    metric: {
+      key: "wer",
+      label: "WER (%)",
+      unit: "%",
+      higherIsBetter: false,
+    },
+  },
+  {
+    type: "stt-streaming",
+    name: "speech-to-text-streaming",
+    aliases: ["asr-streaming", "streaming-stt"],
+    leaderboardId: "AA-WER Streaming",
+    sourceUrl: "https://artificialanalysis.ai/speech-to-text/streaming",
+    capturedOn: "",
+    methodology: "",
+    derived: false,
+    metric: {
+      key: "wer",
+      label: "WER (%)",
+      unit: "%",
+      higherIsBetter: false,
+    },
+  },
+  {
+    type: "tts",
+    name: "text-to-speech",
+    aliases: ["tts-provider-voice", "speech-arena"],
+    leaderboardId: "AA-Speech-Arena Provider Voice",
+    sourceUrl:
+      "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
+    capturedOn: "",
+    methodology: "",
+    derived: false,
+    metric: {
+      key: "elo",
+      label: "Elo",
+      higherIsBetter: true,
+    },
+  },
+  {
+    type: "tts-clone",
+    name: "text-to-speech-controlled-voice",
+    aliases: ["voice-cloning", "controlled-voice", "tts-controlled-voice"],
+    leaderboardId: "AA-Speech-Arena Controlled Voice",
+    sourceUrl:
+      "https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice",
+    capturedOn: "",
+    methodology: "",
+    derived: false,
+    metric: {
+      key: "elo",
+      label: "Elo",
+      higherIsBetter: true,
+    },
+  },
+  {
+    type: "s2s",
+    name: "speech-to-speech",
+    aliases: ["realtime-voice", "sts"],
+    leaderboardId: "AA-Speech-to-Speech Index v2",
+    sourceUrl: "https://artificialanalysis.ai/speech-to-speech",
+    capturedOn: "",
+    methodology: "",
+    derived: false,
+    metric: {
+      key: "index",
+      label: "Index",
+      higherIsBetter: true,
+    },
+  },
+  {
+    type: "music-vocal",
+    name: "music-generation-vocal",
+    aliases: ["music", "t2m", "music-vocals"],
+    leaderboardId: "AA-Music-Vocal v1.1",
+    sourceUrl: "https://artificialanalysis.ai/music/leaderboard/vocals",
+    capturedOn: "",
+    methodology: "",
+    derived: false,
+    metric: {
+      key: "elo",
+      label: "Elo",
+      higherIsBetter: true,
+    },
+  },
+  {
+    type: "music-instrumental",
+    name: "music-generation-instrumental",
+    aliases: ["instrumental", "music-inst"],
+    leaderboardId: "AA-Music-Instrumental v1.1",
+    sourceUrl: "https://artificialanalysis.ai/music/leaderboard/instrumental",
+    capturedOn: "",
+    methodology: "",
+    derived: false,
+    metric: {
+      key: "elo",
+      label: "Elo",
+      higherIsBetter: true,
+    },
   },
 ];
 
@@ -81,11 +220,17 @@ export const FRONTIER = {
     capturedOn: "2026-12-10",
     methodology:
       "Models are ranked using an Elo rating system derived from blind comparisons judged by our validated private evaluators.",
+    metric: {
+      key: "elo",
+      label: "Elo",
+      higherIsBetter: true,
+    },
     entries: [
       {
         rank: 1,
         model: "GPT Image 2.6 Sunburst (max)",
         creator: "OpenAI",
+        score: 1266,
         elo: 1266,
         endpoints: [
           {
@@ -124,6 +269,7 @@ export const FRONTIER = {
         rank: 2,
         model: "GPT Image 2.6 Flare (max)",
         creator: "OpenAI",
+        score: 1227,
         elo: 1227,
         endpoints: [
           {
@@ -162,6 +308,7 @@ export const FRONTIER = {
         rank: 3,
         model: "GPT Image 2.5 Sunburst (max)",
         creator: "OpenAI",
+        score: 1227,
         elo: 1227,
         endpoints: [
           {
@@ -200,6 +347,7 @@ export const FRONTIER = {
         rank: 4,
         model: "Nano Banana 3",
         creator: "Google",
+        score: 1212,
         elo: 1212,
         endpoints: [
           {
@@ -239,6 +387,7 @@ export const FRONTIER = {
         rank: 5,
         model: "GPT Image 2.5 Flare (max)",
         creator: "OpenAI",
+        score: 1211,
         elo: 1211,
         endpoints: [
           {
@@ -277,6 +426,7 @@ export const FRONTIER = {
         rank: 6,
         model: "MAI-Image-2.7",
         creator: "Microsoft AI",
+        score: 1206,
         elo: 1206,
         endpoints: [
           {
@@ -300,6 +450,7 @@ export const FRONTIER = {
         rank: 7,
         model: "GPT Image 2 (high)",
         creator: "OpenAI",
+        score: 1198,
         elo: 1198,
         endpoints: [
           {
@@ -339,6 +490,7 @@ export const FRONTIER = {
         rank: 8,
         model: "FLUX 3.1 Image (Fast)",
         creator: "Black Forest Labs",
+        score: 1186,
         elo: 1186,
         endpoints: [
           {
@@ -358,6 +510,7 @@ export const FRONTIER = {
         rank: 9,
         model: "FLUX 3.1 Image (Quality)",
         creator: "Black Forest Labs",
+        score: 1183,
         elo: 1183,
         endpoints: [
           {
@@ -377,6 +530,7 @@ export const FRONTIER = {
         rank: 10,
         model: "Kling Image 4.0",
         creator: "KlingAI",
+        score: 1178,
         elo: 1178,
         endpoints: [
           {
@@ -421,11 +575,17 @@ export const FRONTIER = {
     capturedOn: "2026-12-10",
     methodology:
       "Ranks image models on editing an image from a text instruction, by Elo from pairwise human preference votes.",
+    metric: {
+      key: "elo",
+      label: "Elo",
+      higherIsBetter: true,
+    },
     entries: [
       {
         rank: 1,
         model: "MAI-Image-2.7",
         creator: "Microsoft AI",
+        score: 1217,
         elo: 1217,
         endpoints: [
           {
@@ -449,6 +609,7 @@ export const FRONTIER = {
         rank: 2,
         model: "GPT Image 2.6 Sunburst (max)",
         creator: "OpenAI",
+        score: 1211,
         elo: 1211,
         endpoints: [
           {
@@ -487,6 +648,7 @@ export const FRONTIER = {
         rank: 3,
         model: "GPT Image 2.6 Flare (max)",
         creator: "OpenAI",
+        score: 1207,
         elo: 1207,
         endpoints: [
           {
@@ -525,6 +687,7 @@ export const FRONTIER = {
         rank: 4,
         model: "GPT Image 2.5 Sunburst (max)",
         creator: "OpenAI",
+        score: 1205,
         elo: 1205,
         endpoints: [
           {
@@ -563,6 +726,7 @@ export const FRONTIER = {
         rank: 5,
         model: "Nano Banana 3",
         creator: "Google",
+        score: 1189,
         elo: 1189,
         endpoints: [
           {
@@ -602,6 +766,7 @@ export const FRONTIER = {
         rank: 6,
         model: "GPT Image 2.5 Flare (max)",
         creator: "OpenAI",
+        score: 1189,
         elo: 1189,
         endpoints: [
           {
@@ -640,6 +805,7 @@ export const FRONTIER = {
         rank: 7,
         model: "Kling Image 4.0",
         creator: "KlingAI",
+        score: 1183,
         elo: 1183,
         endpoints: [
           {
@@ -680,6 +846,7 @@ export const FRONTIER = {
         rank: 8,
         model: "MAI-Image-2.7-Flash",
         creator: "Microsoft AI",
+        score: 1179,
         elo: 1179,
         endpoints: [
           {
@@ -703,6 +870,7 @@ export const FRONTIER = {
         rank: 9,
         model: "FLUX 3.1 Image (Quality)",
         creator: "Black Forest Labs",
+        score: 1170,
         elo: 1170,
         endpoints: [
           {
@@ -722,6 +890,7 @@ export const FRONTIER = {
         rank: 10,
         model: "FLUX 3.1 Image (Fast)",
         creator: "Black Forest Labs",
+        score: 1161,
         elo: 1161,
         endpoints: [
           {
@@ -744,11 +913,17 @@ export const FRONTIER = {
     sourceUrl: "https://artificialanalysis.ai/video/leaderboard/text-to-video",
     capturedOn: "2026-12-10",
     methodology: "Elo from blind comparisons by validated private evaluators.",
+    metric: {
+      key: "elo",
+      label: "Elo",
+      higherIsBetter: true,
+    },
     entries: [
       {
         rank: 1,
         model: "Agnes Video 3.0 Preview",
         creator: "Sapiens AI",
+        score: 1176,
         elo: 1176,
         endpoints: [],
       },
@@ -756,6 +931,7 @@ export const FRONTIER = {
         rank: 2,
         model: "Utopai X",
         creator: "Utopai Studios",
+        score: 1173,
         elo: 1173,
         endpoints: [],
       },
@@ -763,6 +939,7 @@ export const FRONTIER = {
         rank: 3,
         model: "Wan 3.0",
         creator: "Alibaba",
+        score: 1171,
         elo: 1171,
         endpoints: [
           {
@@ -827,6 +1004,7 @@ export const FRONTIER = {
         rank: 4,
         model: "MiniMax H3 (768p)",
         creator: "MiniMax",
+        score: 1162,
         elo: 1162,
         endpoints: [
           {
@@ -866,6 +1044,7 @@ export const FRONTIER = {
         rank: 5,
         model: "Hyperflow H3",
         creator: "Video Rebirth",
+        score: 1156,
         elo: 1156,
         endpoints: [
           {
@@ -881,6 +1060,7 @@ export const FRONTIER = {
         rank: 6,
         model: "Dreamina Seedance 2.5",
         creator: "ByteDance Seed",
+        score: 1150,
         elo: 1150,
         endpoints: [
           {
@@ -919,6 +1099,7 @@ export const FRONTIER = {
         rank: 7,
         model: "MAGI-2",
         creator: "Sand.ai",
+        score: 1150,
         elo: 1150,
         endpoints: [
           {
@@ -937,6 +1118,7 @@ export const FRONTIER = {
         rank: 8,
         model: "FLUX 3 Max",
         creator: "Fal",
+        score: 1150,
         elo: 1150,
         endpoints: [
           {
@@ -950,6 +1132,7 @@ export const FRONTIER = {
         rank: 9,
         model: "Gemini Omni Flash 1.2",
         creator: "Google",
+        score: 1149,
         elo: 1149,
         endpoints: [
           {
@@ -988,6 +1171,7 @@ export const FRONTIER = {
         rank: 10,
         model: "HeyGen Video 1",
         creator: "HeyGen",
+        score: 1148,
         elo: 1148,
         endpoints: [
           {
@@ -1009,11 +1193,17 @@ export const FRONTIER = {
     sourceUrl: "https://artificialanalysis.ai/video/leaderboard/image-to-video",
     capturedOn: "2026-12-10",
     methodology: "Elo from blind comparisons by validated private evaluators.",
+    metric: {
+      key: "elo",
+      label: "Elo",
+      higherIsBetter: true,
+    },
     entries: [
       {
         rank: 1,
         model: "MAGI-2",
         creator: "Sand.ai",
+        score: 1162,
         elo: 1162,
         endpoints: [
           {
@@ -1032,6 +1222,7 @@ export const FRONTIER = {
         rank: 2,
         model: "Dreamina Seedance 2.5",
         creator: "ByteDance Seed",
+        score: 1160,
         elo: 1160,
         endpoints: [
           {
@@ -1070,6 +1261,7 @@ export const FRONTIER = {
         rank: 3,
         model: "Utopai X",
         creator: "Utopai Studios",
+        score: 1150,
         elo: 1150,
         endpoints: [],
       },
@@ -1077,6 +1269,7 @@ export const FRONTIER = {
         rank: 4,
         model: "Boreal-H3",
         creator: "Creatify",
+        score: 1145,
         elo: 1145,
         endpoints: [],
       },
@@ -1084,6 +1277,7 @@ export const FRONTIER = {
         rank: 5,
         model: "Dreamina Seedance 2.0",
         creator: "ByteDance Seed",
+        score: 1141,
         elo: 1141,
         endpoints: [
           {
@@ -1122,6 +1316,7 @@ export const FRONTIER = {
         rank: 6,
         model: "Kling 4.0",
         creator: "KlingAI",
+        score: 1140,
         elo: 1140,
         endpoints: [
           {
@@ -1170,6 +1365,7 @@ export const FRONTIER = {
         rank: 7,
         model: "MiniMax H3 (768p)",
         creator: "MiniMax",
+        score: 1136,
         elo: 1136,
         endpoints: [
           {
@@ -1209,6 +1405,7 @@ export const FRONTIER = {
         rank: 8,
         model: "Dreamina Seedance 2.5 Flash (720p)",
         creator: "ByteDance Seed",
+        score: 1130,
         elo: 1130,
         endpoints: [
           {
@@ -1242,6 +1439,7 @@ export const FRONTIER = {
         rank: 9,
         model: "HiDream-O1-Video-1.1",
         creator: "HiDream",
+        score: 1129,
         elo: 1129,
         endpoints: [],
       },
@@ -1249,6 +1447,7 @@ export const FRONTIER = {
         rank: 10,
         model: "HeyGen Video 1",
         creator: "HeyGen",
+        score: 1125,
         elo: 1125,
         endpoints: [
           {
@@ -1271,11 +1470,17 @@ export const FRONTIER = {
     capturedOn: "2026-12-10",
     methodology:
       "Ranks video models on editing a video from a text instruction, audio kept, by Elo from pairwise human preference votes.",
+    metric: {
+      key: "elo",
+      label: "Elo",
+      higherIsBetter: true,
+    },
     entries: [
       {
         rank: 1,
         model: "Wan 3.0",
         creator: "Alibaba",
+        score: 1217,
         elo: 1217,
         endpoints: [
           {
@@ -1315,6 +1520,7 @@ export const FRONTIER = {
         rank: 2,
         model: "Gemini Omni Flash 1.2",
         creator: "Google",
+        score: 1177,
         elo: 1177,
         endpoints: [
           {
@@ -1353,6 +1559,7 @@ export const FRONTIER = {
         rank: 3,
         model: "Dreamina Seedance 2.5",
         creator: "ByteDance Seed",
+        score: 1167,
         elo: 1167,
         endpoints: [
           {
@@ -1386,6 +1593,7 @@ export const FRONTIER = {
         rank: 4,
         model: "Hyperflow H3",
         creator: "Video Rebirth",
+        score: 1163,
         elo: 1163,
         endpoints: [
           {
@@ -1401,6 +1609,7 @@ export const FRONTIER = {
         rank: 5,
         model: "Gemini Omni Flash 1.1",
         creator: "Google",
+        score: 1155,
         elo: 1155,
         endpoints: [
           {
@@ -1429,6 +1638,7 @@ export const FRONTIER = {
         rank: 6,
         model: "MiniMax H3 (768p)",
         creator: "MiniMax",
+        score: 1149,
         elo: 1149,
         endpoints: [
           {
@@ -1442,6 +1652,7 @@ export const FRONTIER = {
         rank: 7,
         model: "HappyHorse-1.0",
         creator: "Alibaba-ATH",
+        score: 1097,
         elo: 1097,
         endpoints: [
           {
@@ -1475,6 +1686,7 @@ export const FRONTIER = {
         rank: 8,
         model: "Wan 2.7",
         creator: "Alibaba",
+        score: 1082,
         elo: 1082,
         endpoints: [
           {
@@ -1508,6 +1720,7 @@ export const FRONTIER = {
         rank: 9,
         model: "Pika H3 Flex",
         creator: "Pika Art",
+        score: 1075,
         elo: 1075,
         endpoints: [
           {
@@ -1523,6 +1736,7 @@ export const FRONTIER = {
         rank: 10,
         model: "Dreamina Seedance 2.0",
         creator: "ByteDance Seed",
+        score: 1066,
         elo: 1066,
         endpoints: [
           {
@@ -1545,11 +1759,17 @@ export const FRONTIER = {
     capturedOn: "2026-12-10",
     methodology:
       "Derived: models from the text-to-video and image-to-video top 10 with a reference-to-video endpoint, ordered by the better of their two Elos; Artificial Analysis publishes no reference-to-video leaderboard.",
+    metric: {
+      key: "elo",
+      label: "Elo",
+      higherIsBetter: true,
+    },
     entries: [
       {
         rank: 1,
         model: "Wan 3.0",
         creator: "Alibaba",
+        score: 1171,
         elo: 1171,
         endpoints: [
           {
@@ -1614,6 +1834,7 @@ export const FRONTIER = {
         rank: 2,
         model: "MiniMax H3 (768p)",
         creator: "MiniMax",
+        score: 1162,
         elo: 1162,
         endpoints: [
           {
@@ -1653,6 +1874,7 @@ export const FRONTIER = {
         rank: 3,
         model: "MAGI-2",
         creator: "Sand.ai",
+        score: 1162,
         elo: 1162,
         endpoints: [
           {
@@ -1671,6 +1893,7 @@ export const FRONTIER = {
         rank: 4,
         model: "Dreamina Seedance 2.5",
         creator: "ByteDance Seed",
+        score: 1160,
         elo: 1160,
         endpoints: [
           {
@@ -1709,6 +1932,7 @@ export const FRONTIER = {
         rank: 5,
         model: "Hyperflow H3",
         creator: "Video Rebirth",
+        score: 1156,
         elo: 1156,
         endpoints: [
           {
@@ -1724,6 +1948,7 @@ export const FRONTIER = {
         rank: 6,
         model: "Gemini Omni Flash 1.2",
         creator: "Google",
+        score: 1149,
         elo: 1149,
         endpoints: [
           {
@@ -1762,6 +1987,7 @@ export const FRONTIER = {
         rank: 7,
         model: "HeyGen Video 1",
         creator: "HeyGen",
+        score: 1148,
         elo: 1148,
         endpoints: [
           {
@@ -1780,6 +2006,7 @@ export const FRONTIER = {
         rank: 8,
         model: "Dreamina Seedance 2.0",
         creator: "ByteDance Seed",
+        score: 1141,
         elo: 1141,
         endpoints: [
           {
@@ -1813,6 +2040,7 @@ export const FRONTIER = {
         rank: 9,
         model: "Kling 4.0",
         creator: "KlingAI",
+        score: 1140,
         elo: 1140,
         endpoints: [
           {
@@ -1861,6 +2089,7 @@ export const FRONTIER = {
         rank: 10,
         model: "Dreamina Seedance 2.5 Flash (720p)",
         creator: "ByteDance Seed",
+        score: 1130,
         elo: 1130,
         endpoints: [
           {
@@ -1891,5 +2120,93 @@ export const FRONTIER = {
         ],
       },
     ],
+  },
+  stt: {
+    leaderboardId: "AA-WER v2.2",
+    sourceUrl: "https://artificialanalysis.ai/speech-to-text/non-streaming",
+    capturedOn: "",
+    methodology: "",
+    metric: {
+      key: "wer",
+      label: "WER (%)",
+      unit: "%",
+      higherIsBetter: false,
+    },
+    entries: [],
+  },
+  "stt-streaming": {
+    leaderboardId: "AA-WER Streaming",
+    sourceUrl: "https://artificialanalysis.ai/speech-to-text/streaming",
+    capturedOn: "",
+    methodology: "",
+    metric: {
+      key: "wer",
+      label: "WER (%)",
+      unit: "%",
+      higherIsBetter: false,
+    },
+    entries: [],
+  },
+  tts: {
+    leaderboardId: "AA-Speech-Arena Provider Voice",
+    sourceUrl:
+      "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
+    capturedOn: "",
+    methodology: "",
+    metric: {
+      key: "elo",
+      label: "Elo",
+      higherIsBetter: true,
+    },
+    entries: [],
+  },
+  "tts-clone": {
+    leaderboardId: "AA-Speech-Arena Controlled Voice",
+    sourceUrl:
+      "https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice",
+    capturedOn: "",
+    methodology: "",
+    metric: {
+      key: "elo",
+      label: "Elo",
+      higherIsBetter: true,
+    },
+    entries: [],
+  },
+  s2s: {
+    leaderboardId: "AA-Speech-to-Speech Index v2",
+    sourceUrl: "https://artificialanalysis.ai/speech-to-speech",
+    capturedOn: "",
+    methodology: "",
+    metric: {
+      key: "index",
+      label: "Index",
+      higherIsBetter: true,
+    },
+    entries: [],
+  },
+  "music-vocal": {
+    leaderboardId: "AA-Music-Vocal v1.1",
+    sourceUrl: "https://artificialanalysis.ai/music/leaderboard/vocals",
+    capturedOn: "",
+    methodology: "",
+    metric: {
+      key: "elo",
+      label: "Elo",
+      higherIsBetter: true,
+    },
+    entries: [],
+  },
+  "music-instrumental": {
+    leaderboardId: "AA-Music-Instrumental v1.1",
+    sourceUrl: "https://artificialanalysis.ai/music/leaderboard/instrumental",
+    capturedOn: "",
+    methodology: "",
+    metric: {
+      key: "elo",
+      label: "Elo",
+      higherIsBetter: true,
+    },
+    entries: [],
   },
 };

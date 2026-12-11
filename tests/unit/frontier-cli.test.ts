@@ -26,25 +26,145 @@ function capture(): Capture {
 const QUIET_ENV = { KIE_API_KEY: "present" };
 
 describe("apicity frontier", () => {
-  it("prints the six types as a table at a terminal", async () => {
+  it("prints all thirteen types as a table at a terminal", async () => {
     const { writer, out, err } = capture();
     await expect(
       runMain(["frontier"], writer, { stdoutIsTTY: true, env: QUIET_ENV })
     ).resolves.toBe(0);
     expect(err).toEqual([]);
     const table = out.join("\n");
-    expect(table.split("\n")[0]).toContain("type");
-    expect(table).toContain("leaderboard");
-    expect(table).toContain("i2v");
+    const lines = table.split("\n");
+    expect(lines[0]).toMatch(
+      /^type\s+name\s+leaderboard\s+captured\s+models\s+metric$/
+    );
+    expect(lines.slice(1).map((line) => line.split(/\s+/)[0])).toEqual([
+      "t2i",
+      "i2i",
+      "t2v",
+      "i2v",
+      "v2v",
+      "r2v",
+      "stt",
+      "stt-streaming",
+      "tts",
+      "tts-clone",
+      "s2s",
+      "music-vocal",
+      "music-instrumental",
+    ]);
     expect(table).toContain("image-to-video");
     expect(table).toContain("7/10");
     expect(table).toContain("8/10");
     expect(table).toContain("10/10");
-    expect(table).toContain("derived");
-    expect(table).toContain("2026-12-10");
-    expect(table).toMatch(/derived\s+2026-12-10\s+10\/10/);
-    expect(table).not.toContain("0/0");
+    expect(table).toMatch(/derived\s+2026-12-10\s+10\/10\s+elo$/m);
+    // The image and video boards all have data.
+    for (const line of lines.slice(1, 7)) {
+      expect(line).not.toContain("0/0");
+      expect(line).toMatch(/\selo$/);
+    }
+    // The audio and music boards are empty slots until their snapshots land.
+    expect(table).toMatch(
+      /^stt\s+speech-to-text\s+AA-WER v2\.2\s+-\s+0\/0\s+wer \(%\)$/m
+    );
+    expect(table).toMatch(
+      /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+-\s+0\/0\s+wer \(%\)$/m
+    );
+    expect(table).toMatch(
+      /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+-\s+0\/0\s+elo$/m
+    );
+    expect(table).toMatch(
+      /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+-\s+0\/0\s+index$/m
+    );
+    expect(table).toMatch(
+      /^music-instrumental\s+music-generation-instrumental\s+AA-Music-Instrumental v1\.1\s+-\s+0\/0\s+elo$/m
+    );
     expect(table).not.toContain("present");
+  });
+
+  it("carries each type's metric in the type list's JSON", async () => {
+    const { writer, out } = capture();
+    await expect(
+      runMain(["frontier", "--json"], writer, { stdoutIsTTY: true, env: {} })
+    ).resolves.toBe(0);
+    const envelope = JSON.parse(out.join("\n")) as {
+      data: Array<{
+        type: string;
+        models: string;
+        metric: { key: string; label: string; higherIsBetter: boolean };
+      }>;
+    };
+    expect(envelope.data).toHaveLength(13);
+    expect(envelope.data.find((row) => row.type === "i2v")).toMatchObject({
+      metric: { key: "elo", label: "Elo", higherIsBetter: true },
+    });
+    expect(envelope.data.find((row) => row.type === "stt")).toMatchObject({
+      models: "0/0",
+      metric: {
+        key: "wer",
+        label: "WER (%)",
+        unit: "%",
+        higherIsBetter: false,
+      },
+    });
+    expect(envelope.data.find((row) => row.type === "s2s")).toMatchObject({
+      metric: { key: "index", label: "Index", higherIsBetter: true },
+    });
+  });
+
+  it("prints an empty board's metric column and says it has no data", async () => {
+    const table = capture();
+    await expect(
+      runMain(["frontier", "asr"], table.writer, {
+        stdoutIsTTY: true,
+        env: {},
+      })
+    ).resolves.toBe(0);
+    const text = table.out.join("\n");
+    expect(text.split("\n")[0]).toMatch(
+      /^rank\s+model\s+wer \(%\)\s+provider\s+dotPath\s+modelId\s+price\s+configured$/
+    );
+    expect(text).toContain("no data yet");
+
+    const json = capture();
+    await expect(
+      runMain(["frontier", "speech-to-speech", "--json"], json.writer, {
+        stdoutIsTTY: true,
+        env: {},
+      })
+    ).resolves.toBe(0);
+    expect(
+      (JSON.parse(json.out.join("\n")) as { data: unknown[] }).data
+    ).toEqual([]);
+  });
+
+  it("keeps elo and adds score and metric to Elo board rows", async () => {
+    const { writer, out } = capture();
+    await expect(
+      runMain(["frontier", "i2v", "--json"], writer, {
+        stdoutIsTTY: true,
+        env: {},
+      })
+    ).resolves.toBe(0);
+    const envelope = JSON.parse(out.join("\n")) as {
+      data: Array<{ score: number; elo?: number; metric: string }>;
+    };
+    expect(envelope.data.length).toBeGreaterThan(0);
+    for (const row of envelope.data) {
+      expect(row.metric).toBe("elo");
+      expect(Number.isInteger(row.elo)).toBe(true);
+      expect(row.score).toBe(row.elo);
+    }
+
+    const table = capture();
+    await expect(
+      runMain(["frontier", "i2v"], table.writer, {
+        stdoutIsTTY: true,
+        env: {},
+      })
+    ).resolves.toBe(0);
+    const text = table.out.join("\n");
+    expect(text.split("\n")[0]).toMatch(/^rank\s+model\s+elo\s+provider/);
+    expect(text).toMatch(/^1\s+MAGI-2\s+1162\s/m);
   });
 
   it("prints t2v rows and names the unmapped video models", async () => {
@@ -188,7 +308,7 @@ describe("apicity frontier", () => {
     expect(table.out.join("\n")).not.toContain("not yet in apicity");
   });
 
-  it("rejects an unknown type and names the six codes", async () => {
+  it("rejects an unknown type and names every code", async () => {
     const { writer, out, err } = capture();
     await expect(
       runMain(["frontier", "audio"], writer, { stdoutIsTTY: false, env: {} })
@@ -201,7 +321,9 @@ describe("apicity frontier", () => {
     };
     expect(envelope.ok).toBe(false);
     expect(envelope.code).toBe("not_found");
-    expect(envelope.hint).toContain("t2i, i2i, t2v, i2v, v2v, r2v");
+    expect(envelope.hint).toBe(
+      "types: t2i, i2i, t2v, i2v, v2v, r2v, stt, stt-streaming, tts, tts-clone, s2s, music-vocal, music-instrumental"
+    );
   });
 
   it("rejects a provider filter that leaves no rows", async () => {

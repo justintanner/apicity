@@ -124,6 +124,19 @@ each text- and image-to-video card's 480p rate, but not reference-to-video's
 at 480p or the price list lags its card; the table keeps the published card, as
 for H3 Max. The 5 s 480p recordings still billed 5 units each.
 
+On 2026-12-11 `ac-vthzvr` re-read the MiniMax H3 Max Turbo reference-to-video
+card. It now publishes 0.025/0.04/0.08 USD/s at 480p/768p/1080p, the Turbo
+text- and image-to-video rates, and 0.024 USD per 1,000 reference tokens beyond
+the 4,096 included. The 2026-12-10 card said 0.05/0.08/0.16 and 0.016, and
+the new one names no promotion or end date. `GET /v1/models/pricing` that day
+still returned 0.05 USD/s, so the floor follows the card, as for the Turbo
+text-to-video row. The 2 s 480P recording
+`minimax-h3-max-turbo-reference-to-video_3556569972` (2026-10-31) billed
+`x-fal-billable-units` 2, 0.10 USD at the old card's 0.05 USD/s. The floor now
+quotes it at 0.05 USD. fal states units, not a charge, so
+`tests/unit/cost-recording-accuracy.test.ts` does not read that recording and
+lists nothing for it.
+
 **The hand-written KIE cassettes.** `kling-v3-turbo-text-to-video_1058703467` and
 `kling-v3-turbo-text-to-video-1080p_717102705` were written by hand in 4467fd2a: their
 task ids end in `_apicity`, their results are on example.com, and the poll is in the

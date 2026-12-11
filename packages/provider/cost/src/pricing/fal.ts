@@ -1310,12 +1310,19 @@ const gptImagePerImage = (
 //     recorded 0.92 s 480P call with one square reference image billed
 //     0.92 units, $0.046, which is the floor.
 //   - minimax/h3-max-turbo/reference-to-video: the official card (re-read
-//     2026-11-09) bills each second of output video at $0.05/$0.08/$0.16
-//     at 480p/768p/1080p, plus $0.016 per 1,000 reference tokens beyond
-//     the 4,096 included. The output can run about 0.7 s past the
-//     request. The floor quotes the requested seconds and warns about
+//     2026-12-11) bills each second of output video at $0.025/$0.04/$0.08
+//     at 480p/768p/1080p, the Turbo text- and image-to-video rates, plus
+//     $0.024 per 1,000 reference tokens beyond the 4,096 included. "A
+//     5-second 768p clip costs $0.20" before reference charges. The card
+//     read on 2026-12-10 still said $0.05/$0.08/$0.16 and $0.016 per 1,000,
+//     and it names no promotion or end date for the change. GET
+//     /v1/models/pricing on 2026-12-11 still returns unit_price $0.05 per
+//     second, the old 480p rate, so the table keeps the published card, as
+//     for the Turbo text-to-video row. The output can run about 0.7 s past
+//     the request. The floor quotes the requested seconds and warns about
 //     both, the same treatment as H3 Max reference-to-video. The recorded
-//     2 s 480P call billed 2 units, $0.10, which is the floor.
+//     2 s 480P call (2026-10-31) billed 2 units, $0.10, at the old card's
+//     $0.05; the floor now quotes it at $0.05.
 //   - minimax/h3-max/3d-to-video: the official card (re-read 2026-11-09)
 //     bills every output second at $0.05/$0.08/$0.16 at 480p/768p/1080p
 //     (5 s minimum), plus input-video and reference-image tokens priced
@@ -2162,10 +2169,12 @@ export function falDynamicBilledUnit(
  * List rates from the 2026-11-09 H3 Max cards. The November 2026 promotion
  * (0.035 / 0.0175 USD/s at 480P) is the text and image-to-video cards, not
  * these endpoints. Resolution keys are the schema's strings, not folded.
- * insert-video's card was rewritten on 2026-12-09 and carries its own date.
+ * insert-video's card was rewritten on 2026-12-09 and Turbo
+ * reference-to-video's on 2026-12-11; each carries its own date.
  */
 const H3_MAX_CARD_AS_OF = "2026-11-09";
 const H3_INSERT_CARD_AS_OF = "2026-12-09";
+const H3_TURBO_REFERENCE_CARD_AS_OF = "2026-12-11";
 
 const H3_EXTEND_RATES: Record<string, number> = {
   "480P": 0.05,
@@ -2178,6 +2187,12 @@ const H3_REFERENCE_RATES: Record<string, number> = {
   "480P": 0.05,
   "768P": 0.08,
   "1080P": 0.16,
+};
+
+const H3_TURBO_REFERENCE_RATES: Record<string, number> = {
+  "480P": 0.025,
+  "768P": 0.04,
+  "1080P": 0.08,
 };
 
 const H3_INSERT_RATES: Record<string, number> = {
@@ -2275,10 +2290,11 @@ const H3_MAX_FLOORS: Record<string, H3MaxFloorSpec> = {
       h3LowerBound(endpoint, h3RequestedSeconds("$0.02", true)),
   },
   "minimax/h3-max-turbo/reference-to-video": {
-    rates: H3_REFERENCE_RATES,
+    rates: H3_TURBO_REFERENCE_RATES,
+    asOf: H3_TURBO_REFERENCE_CARD_AS_OF,
     lengthFrom: "payload",
     warning: (endpoint) =>
-      h3LowerBound(endpoint, h3RequestedSeconds("$0.016", true)),
+      h3LowerBound(endpoint, h3RequestedSeconds("$0.024", true)),
   },
   "minimax/h3-max/3d-to-video": {
     rates: H3_REFERENCE_RATES,

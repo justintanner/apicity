@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `frontier()`, `FRONTIER` and `FRONTIER_TYPES` cover 13 task types. The seven audio and music types (`stt`, `stt-streaming`, `tts`, `tts-clone`, `s2s`, `music-vocal`, `music-instrumental`) are empty until their snapshots land. New exports: `FrontierMetric`, `FrontierMetricKey`, `FrontierTransport` and `formatFrontierScore(score, metric)`. That function prints Elo whole (`1162`), WER with two decimals and `%` (`1.73%`), and the index with one decimal (`90.1`). Each type, snapshot, entry and row carries the board's `metric` and a `score`. `FrontierEndpoint` and `FrontierRow` take an optional `transport` (`"http"` or `"websocket"`). The token rule is unchanged and now documented: `frontierPrice()` returns null for any `kind: "tokens"` table, realtime speech and token-billed TTS included, and returns a min-max range for every per-unit table, the audio units included (ac-7hs25l).
+
 - Price fal `sand-ai/magi-2/text-to-video` at $0.10 per output second at 1080p, with or without the generated audio ($0.50 for the default five seconds), from the card and the pricing API read on 2026-12-10. Slug `magi2`, display `"MAGI-2"`. The recorded 4 s call billed 4 units, and the wallet fell by exactly $0.40. The fal row joins WaveSpeed's on MAGI-2 in the text-to-video frontier registry. (ac-8cgusg)
 
 - Price WaveSpeed Google Nano Banana 3 upscale (`google/nano-banana-3/upscale`, slug `nb3`, display `Nano Banana 3 Upscale`) per image by `resolution` at $0.06 (2K, default), $0.14 (4K) or $0.40 (8K) list; the output format adds nothing. Free quotes read 2026-12-10 matched at every resolution and output format; an unknown resolution fails closed. The recorded default call billed $0.054 ($0.06 list). (ac-7k143w)
@@ -69,6 +71,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Guard OpenAI Responses request-level `prompt_cache_options.ttl` and per-breakpoint `prompt_cache_breakpoint.ttl` (including mixed-retention requests and `cache_write_tokens_details.ttl_12h_tokens` in `extractActual`) so 12-hour cache writes fail closed instead of pricing at the 30-minute write rate (ac-k0mwj9).
 
 ### Changed
+
+- **Breaking:** `FrontierEntry.elo` and `FrontierRow.elo` are optional. They are set (equal to `score`) on Elo boards and absent on the `wer` and `index` boards. `FrontierType` gains seven codes, and `FrontierTypeInfo` and `FrontierSnapshot` gain `metric`. Read `score`, or check `elo !== undefined`, and handle the new codes (ac-7hs25l).
 
 - Refresh the frontier boards to the December 10 UTC (December 11 in Bangkok) Artificial Analysis rankings. HeyGen Video 1 returns to text-to-video at #10 (1148 Elo) with its fal (`heygen.heygenVideo.textToVideo`) and WaveSpeed (`api.v3.heygen.video1p0.textToVideo`) routes, and MiniMax H3 Max leaves that board; its fal endpoints are unchanged. MAGI-2 rises to #7 on text-to-video (1150) and takes image-to-video #1 (1162) from Dreamina Seedance 2.5 (1160). Reference-to-video re-derives with MAGI-2 at #3, HeyGen Video 1 back at #7 with its text-to-video 1148 on its fal (`heygen.heygenVideo.referenceToVideo`) and WaveSpeed (`api.v3.heygen.video1p0.referenceToVideo`) reference routes, and MiniMax H3 Max out. Text-to-image and image editing keep their order and Elo, and video editing moves by Elo only. (ac-r564ie)
 

@@ -4,13 +4,16 @@
  * The catalog and the per-type snapshots are hand-maintained JSON. This
  * module renders them into the cost registry and docs/frontier.md. It never
  * downloads a leaderboard or a price. The price column is the bundled
- * `@apicity/cost` table, read by scripts/lib/frontier-price-catalog.ts.
+ * `@apicity/cost` table and the score column `formatFrontierScore`, both
+ * read by scripts/lib/frontier-price-catalog.ts.
  */
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as prettier from "prettier";
+
+import { LEADERBOARD_PARSERS } from "./frontier-leaderboard-parse.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
@@ -39,28 +42,127 @@ export const ENDPOINT_DOCS_PATH = path.join(
   "endpoint-docs.tsv"
 );
 
-/** Closed type list. Names and aliases are pinned; URLs stay in the JSON. */
+/**
+ * @typedef {{
+ *   key: "elo" | "wer" | "index",
+ *   label: string,
+ *   unit?: "%",
+ *   higherIsBetter: boolean,
+ * }} FrontierMetricShape
+ */
+
+/**
+ * How a board scores its models. Elo and the index rank highest first; a
+ * word error rate ranks lowest first. `@apicity/cost` declares the same
+ * shape as `FrontierMetric`.
+ *
+ * @type {Record<"elo" | "wer" | "index", FrontierMetricShape>}
+ */
+export const FRONTIER_METRICS = {
+  elo: { key: "elo", label: "Elo", higherIsBetter: true },
+  wer: { key: "wer", label: "WER (%)", unit: "%", higherIsBetter: false },
+  index: { key: "index", label: "Index", higherIsBetter: true },
+};
+
+const ELO = FRONTIER_METRICS.elo;
+const WER = FRONTIER_METRICS.wer;
+const INDEX = FRONTIER_METRICS.index;
+
+/**
+ * Closed type list. Names, aliases and metrics are pinned; URLs, parsers and
+ * page markers stay in the JSON.
+ */
 export const TYPE_IDENTITY = [
-  { type: "t2i", name: "text-to-image", aliases: [], derived: false },
+  {
+    type: "t2i",
+    name: "text-to-image",
+    aliases: [],
+    derived: false,
+    metric: ELO,
+  },
   {
     type: "i2i",
     name: "image-to-image",
     aliases: ["image-editing"],
     derived: false,
+    metric: ELO,
   },
-  { type: "t2v", name: "text-to-video", aliases: [], derived: false },
-  { type: "i2v", name: "image-to-video", aliases: [], derived: false },
+  {
+    type: "t2v",
+    name: "text-to-video",
+    aliases: [],
+    derived: false,
+    metric: ELO,
+  },
+  {
+    type: "i2v",
+    name: "image-to-video",
+    aliases: [],
+    derived: false,
+    metric: ELO,
+  },
   {
     type: "v2v",
     name: "video-to-video",
     aliases: ["video-editing"],
     derived: false,
+    metric: ELO,
   },
   {
     type: "r2v",
     name: "reference-to-video",
     aliases: [],
     derived: true,
+    metric: ELO,
+  },
+  {
+    type: "stt",
+    name: "speech-to-text",
+    aliases: ["asr", "stt-non-streaming"],
+    derived: false,
+    metric: WER,
+  },
+  {
+    type: "stt-streaming",
+    name: "speech-to-text-streaming",
+    aliases: ["asr-streaming", "streaming-stt"],
+    derived: false,
+    metric: WER,
+  },
+  {
+    type: "tts",
+    name: "text-to-speech",
+    aliases: ["tts-provider-voice", "speech-arena"],
+    derived: false,
+    metric: ELO,
+  },
+  {
+    type: "tts-clone",
+    name: "text-to-speech-controlled-voice",
+    aliases: ["voice-cloning", "controlled-voice", "tts-controlled-voice"],
+    derived: false,
+    metric: ELO,
+  },
+  {
+    type: "s2s",
+    name: "speech-to-speech",
+    aliases: ["realtime-voice", "sts"],
+    derived: false,
+    metric: INDEX,
+  },
+  {
+    type: "music-vocal",
+    name: "music-generation-vocal",
+    aliases: ["music", "t2m", "music-vocals"],
+    derived: false,
+    metric: ELO,
+  },
+  {
+    type: "music-instrumental",
+    name: "music-generation-instrumental",
+    aliases: ["instrumental", "music-inst"],
+    derived: false,
+    metric: ELO,
   },
 ];
 
@@ -100,6 +202,54 @@ export const TYPE_KEYWORDS = {
     include: ["reference-to-video", "referenceToVideo"],
     exclude: [],
   },
+  stt: {
+    include: [
+      "speech-to-text",
+      "speechToText",
+      "transcriptions",
+      "transcribe",
+      "stt",
+    ],
+    exclude: [],
+  },
+  "stt-streaming": {
+    include: [
+      "speech-to-text",
+      "speechToText",
+      "transcriptions",
+      "transcribe",
+      "stt",
+      "realtime",
+    ],
+    exclude: [],
+  },
+  tts: {
+    include: ["text-to-speech", "textToSpeech", "audio/speech", "tts"],
+    exclude: [],
+  },
+  "tts-clone": {
+    include: [
+      "text-to-speech",
+      "textToSpeech",
+      "audio/speech",
+      "tts",
+      "voice",
+      "Voice",
+    ],
+    exclude: [],
+  },
+  s2s: {
+    include: ["speech-to-speech", "speechToSpeech", "realtime"],
+    exclude: [],
+  },
+  "music-vocal": {
+    include: ["music", "Music", "song", "lyria", "suno"],
+    exclude: [],
+  },
+  "music-instrumental": {
+    include: ["music", "Music", "song", "lyria", "suno", "instrumental"],
+    exclude: [],
+  },
 };
 
 const DATA_HEADER = `// Generated by pnpm run gen:frontier. Do not edit.
@@ -120,7 +270,12 @@ const ENDPOINT_FIELDS = new Set([
   "pricingKey",
   "adapter",
   "note",
+  "transport",
 ]);
+
+const TRANSPORTS = new Set(["http", "websocket"]);
+
+const METRIC_FIELDS = new Set(["key", "label", "unit", "higherIsBetter"]);
 
 function isObject(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -231,6 +386,19 @@ export function sourceHasExactUrl(source, url) {
   return new RegExp(`${escaped}(?![A-Za-z0-9_./-])`).test(source);
 }
 
+/** Same key, label, unit and direction, and no other field. */
+function sameMetric(left, right) {
+  return (
+    isObject(left) &&
+    isObject(right) &&
+    Object.keys(left).every((key) => METRIC_FIELDS.has(key)) &&
+    left.key === right.key &&
+    left.label === right.label &&
+    left.unit === right.unit &&
+    left.higherIsBetter === right.higherIsBetter
+  );
+}
+
 export function catalogProblems(catalog) {
   const problems = [];
   if (!Array.isArray(catalog)) return ["catalog must be an array"];
@@ -274,6 +442,27 @@ export function catalogProblems(catalog) {
     } else if (!item.sourceUrl.startsWith("https://")) {
       problems.push(`${where}.sourceUrl must be an https URL`);
     }
+    if (!sameMetric(item.metric, identity.metric)) {
+      problems.push(
+        `${where}.metric must be ${JSON.stringify(identity.metric)}`
+      );
+    }
+    // A derived type has no page, so it names no parser or page marker.
+    if (identity.derived) {
+      if (item.parser !== undefined || item.pageMarker !== undefined) {
+        problems.push(`${where} is derived and names no parser or pageMarker`);
+      }
+    } else if (!Object.hasOwn(LEADERBOARD_PARSERS, item.parser ?? "")) {
+      problems.push(
+        `${where}.parser must be one of ${Object.keys(LEADERBOARD_PARSERS).join(", ")}`
+      );
+    }
+    if (
+      item.pageMarker !== undefined &&
+      (typeof item.pageMarker !== "string" || item.pageMarker.trim() === "")
+    ) {
+      problems.push(`${where}.pageMarker must be a non-empty string`);
+    }
   });
   return problems;
 }
@@ -284,8 +473,13 @@ export function catalogProblems(catalog) {
  * A derived snapshot (`derived: true`) names the leaderboards it re-ranks in
  * `sources` instead of a `leaderboardId`. `derivedProblems` checks its
  * entries against those boards.
+ *
+ * `metric` is the board's catalog metric. An Elo board's entries carry an
+ * integer `elo` (and `score`, if given, equal to it). A `wer` or `index`
+ * board's entries carry a `score` from 0 to 100 and no `elo`, best first:
+ * WER rises down the ranks and the index falls.
  */
-export function snapshotProblems(snapshot) {
+export function snapshotProblems(snapshot, metric = ELO) {
   const problems = [];
   if (!isObject(snapshot)) return ["snapshot must be an object"];
   if (snapshot.derived !== undefined && typeof snapshot.derived !== "boolean") {
@@ -374,21 +568,71 @@ export function snapshotProblems(snapshot) {
     if (typeof entry.creator !== "string" || entry.creator.trim() === "") {
       problems.push(`${where}.creator must be a non-empty string`);
     }
-    if (!Number.isInteger(entry.elo)) {
-      problems.push(`${where}.elo must be an integer`);
-    }
+    problems.push(...entryScoreProblems(entry, where, metric));
   });
 
   const count = snapshot.entries.length;
+  let contiguous = true;
   for (let rank = 1; rank <= count; rank++) {
     if (!seenRanks.has(rank)) {
       problems.push(`snapshot ranks must be contiguous; missing ${rank}`);
+      contiguous = false;
     }
   }
   for (const rank of seenRanks) {
     if (rank > count) {
       problems.push(
         `snapshot ranks must be contiguous 1..${count}; found ${rank}`
+      );
+      contiguous = false;
+    }
+  }
+  if (contiguous && metric?.key !== "elo") {
+    problems.push(...scoreOrderProblems(snapshot.entries, metric));
+  }
+  return problems;
+}
+
+function entryScoreProblems(entry, where, metric) {
+  if (metric?.key === "elo") {
+    if (!Number.isInteger(entry.elo))
+      return [`${where}.elo must be an integer`];
+    if (entry.score !== undefined && entry.score !== entry.elo) {
+      return [`${where}.score must equal its elo on an Elo board`];
+    }
+    return [];
+  }
+  const problems = [];
+  if (
+    typeof entry.score !== "number" ||
+    !Number.isFinite(entry.score) ||
+    entry.score < 0 ||
+    entry.score > 100
+  ) {
+    problems.push(`${where}.score must be a number from 0 to 100`);
+  }
+  if (entry.elo !== undefined) {
+    problems.push(`${where}.elo belongs to an Elo board, not ${metric?.key}`);
+  }
+  return problems;
+}
+
+/** Best first: WER may not fall down the ranks, an index may not rise. */
+function scoreOrderProblems(entries, metric) {
+  const ranked = [...entries]
+    .filter((entry) => typeof entry.score === "number")
+    .sort((a, b) => a.rank - b.rank);
+  const problems = [];
+  for (let index = 1; index < ranked.length; index++) {
+    const before = ranked[index - 1];
+    const after = ranked[index];
+    const worse = metric.higherIsBetter
+      ? after.score > before.score
+      : after.score < before.score;
+    if (worse) {
+      const order = metric.higherIsBetter ? "fall" : "rise";
+      problems.push(
+        `snapshot ${metric.key} scores must ${order} or hold from rank 1; rank ${after.rank} (${after.score}) beats rank ${before.rank} (${before.score})`
       );
     }
   }
@@ -520,6 +764,12 @@ function endpointRecordProblems(entry, where) {
     (typeof entry.note !== "string" || entry.note === "")
   ) {
     problems.push(`${where}.note must be a non-empty string when present`);
+  }
+  if (entry.transport !== undefined && !TRANSPORTS.has(entry.transport)) {
+    problems.push(`${where}.transport must be "http" or "websocket"`);
+  } else if (entry.transport === "websocket" && entry.note === undefined) {
+    // The call returns a session or secret, not the result: say how to use it.
+    problems.push(`${where} has transport "websocket" and needs a note`);
   }
   return problems;
 }
@@ -703,7 +953,7 @@ export function structuralProblems(repoRoot = REPO_ROOT) {
     const snapshot = readJson(leaderboardPath);
     const endpointMap = readJson(endpointPath);
     const prefix = identity.type;
-    for (const problem of snapshotProblems(snapshot)) {
+    for (const problem of snapshotProblems(snapshot, identity.metric)) {
       problems.push(`${prefix}: ${problem}`);
     }
     for (const problem of endpointMapProblems(snapshot, endpointMap)) {
@@ -805,6 +1055,26 @@ function derivedSourceProblems(snapshot, endpointMap, catalog, repoRoot) {
   return problems;
 }
 
+/**
+ * One registry entry. `score` is the board's metric; an Elo board keeps its
+ * snapshot's `elo` and repeats it as `score`.
+ */
+export function entryScore(entry, metric) {
+  return metric.key === "elo" ? entry.elo : entry.score;
+}
+
+function registryEntry(entry, metric, endpointMap) {
+  const row = {
+    rank: entry.rank,
+    model: entry.model,
+    creator: entry.creator,
+    score: entryScore(entry, metric),
+  };
+  if (metric.key === "elo") row.elo = entry.elo;
+  row.endpoints = endpointMap[entry.model] ?? [];
+  return row;
+}
+
 function loadPresent(repoRoot) {
   const present = new Map();
   for (const identity of TYPE_IDENTITY) {
@@ -819,14 +1089,17 @@ function loadPresent(repoRoot) {
 }
 
 /**
- * The six types, with entries filled only where a directory exists.
+ * Every type, with entries filled only where a directory exists.
  *
  * `sources` lists, for a derived type, the leaderboards it re-ranks. The docs
  * link them; the registry does not carry them.
  *
  * @returns {{
  *   types: object[],
- *   frontier: Record<string, { entries: object[] }>,
+ *   frontier: Record<
+ *     string,
+ *     { metric: FrontierMetricShape, entries: object[] }
+ *   >,
  *   sources: Record<string, Array<{ leaderboardId: string, sourceUrl: string }>>,
  * }}
  */
@@ -854,21 +1127,19 @@ export function loadFrontierModel(repoRoot = REPO_ROOT) {
       capturedOn,
       methodology,
       derived: identity.derived,
+      metric: identity.metric,
     });
     const entries = loaded
-      ? loaded.snapshot.entries.map((entry) => ({
-          rank: entry.rank,
-          model: entry.model,
-          creator: entry.creator,
-          elo: entry.elo,
-          endpoints: loaded.endpointMap[entry.model] ?? [],
-        }))
+      ? loaded.snapshot.entries.map((entry) =>
+          registryEntry(entry, identity.metric, loaded.endpointMap)
+        )
       : [];
     frontier[identity.type] = {
       leaderboardId,
       sourceUrl,
       capturedOn,
       methodology,
+      metric: identity.metric,
       entries,
     };
     if (identity.derived && Array.isArray(loaded?.snapshot.sources)) {
@@ -932,7 +1203,8 @@ function endpointLink(entry, readmes) {
   const name = entry.modelId ?? entry.dotPath;
   const label = entry.adapter ? `${name} adapter=${entry.adapter}` : name;
   const href = endpointHref(entry.provider, entry.dotPath, readmes);
-  return `[${entry.provider} \`${label}\`](${href})`;
+  const link = `[${entry.provider} \`${label}\`](${href})`;
+  return entry.transport === "websocket" ? `${link} (WebSocket)` : link;
 }
 
 export function formatEndpoints(endpoints, readmes = new Map()) {
@@ -960,26 +1232,36 @@ function providerReadmes(providers, repoRoot) {
   return readmes;
 }
 
-let priceCatalog;
+const priceCatalogs = new Map();
 
 /**
- * Prices for the current endpoints.json files, keyed by type, model, index.
+ * Prices for the current endpoints.json files, keyed by type, model, index,
+ * and score text for the current snapshots, keyed by type and model.
  *
- * One tsx process. The renderer and `frontier()` share frontierPrice.
+ * One tsx process. The renderer, `frontier()` and `apicity frontier` share
+ * frontierPrice and formatFrontierScore.
+ *
+ * @returns {{
+ *   prices: Record<string, { price: object | null, text: string }>,
+ *   scores: Record<string, string>,
+ * }}
  */
-function loadFrontierPrices() {
-  if (priceCatalog !== undefined) return priceCatalog;
+function loadFrontierPrices(repoRoot = REPO_ROOT) {
+  const cached = priceCatalogs.get(repoRoot);
+  if (cached !== undefined) return cached;
   const script = path.join(HERE, "frontier-price-catalog.ts");
-  const result = spawnSync(process.execPath, ["--import", "tsx", script], {
-    cwd: REPO_ROOT,
-    encoding: "utf8",
-  });
+  const result = spawnSync(
+    process.execPath,
+    ["--import", "tsx", script, repoRoot],
+    { cwd: REPO_ROOT, encoding: "utf8" }
+  );
   if (result.status !== 0) {
     const detail = result.stderr || result.stdout || "no output";
     throw new Error(`frontier price catalog failed:\n${detail}`);
   }
-  priceCatalog = JSON.parse(result.stdout);
-  return priceCatalog;
+  const catalog = JSON.parse(result.stdout);
+  priceCatalogs.set(repoRoot, catalog);
+  return catalog;
 }
 
 function joinList(items) {
@@ -1004,7 +1286,7 @@ function pricedCells(type, entry, catalog) {
   const dates = [];
   entry.endpoints.forEach((endpoint, index) => {
     const key = `${type}\t${entry.model}\t${index}`;
-    const hit = catalog[key];
+    const hit = catalog.prices[key];
     if (hit === undefined) {
       throw new Error(`frontier price catalog is missing ${key}`);
     }
@@ -1057,22 +1339,29 @@ function typeSection(info, snapshot, sources, readmes, catalog) {
   const rows = snapshot.entries.map((entry) => {
     const price = pricedCells(info.type, entry, catalog);
     dates.push(...price.dates);
-    return { entry, price: price.text };
+    const score = catalog.scores[`${info.type}\t${entry.model}`];
+    if (score === undefined) {
+      throw new Error(
+        `frontier score catalog is missing ${info.type} ${entry.model}`
+      );
+    }
+    return { entry, score, price: price.text };
   });
   const prose = wrapProse(
     `${boards}, captured ${info.capturedOn}. ${info.methodology}${priceAsOfSentence(dates, info.capturedOn)}`
   );
+  const label = info.metric.label;
   const lines = [
     heading,
     "",
     prose,
     "",
-    "| Rank | Model | Creator | Elo | Price | apicity endpoints |",
-    "| ---- | ----- | ------- | --- | ----- | ----------------- |",
+    `| Rank | Model | Creator | ${label} | Price | apicity endpoints |`,
+    `| ---- | ----- | ------- | ${"-".repeat(label.length)} | ----- | ----------------- |`,
   ];
   for (const row of rows) {
     lines.push(
-      `| ${row.entry.rank} | ${row.entry.model} | ${row.entry.creator} | ${row.entry.elo} | ${row.price} | ${formatEndpoints(row.entry.endpoints, readmes)} |`
+      `| ${row.entry.rank} | ${row.entry.model} | ${row.entry.creator} | ${row.score} | ${row.price} | ${formatEndpoints(row.entry.endpoints, readmes)} |`
     );
   }
   const limitations = limitationLines(snapshot.entries);
@@ -1100,7 +1389,7 @@ export async function renderFrontierDocument(repoRoot = REPO_ROOT) {
     }
   }
   const readmes = providerReadmes(providers, repoRoot);
-  const catalog = loadFrontierPrices();
+  const catalog = loadFrontierPrices(repoRoot);
   const sections = types.map((info) =>
     typeSection(
       info,
@@ -1111,7 +1400,7 @@ export async function renderFrontierDocument(repoRoot = REPO_ROOT) {
     )
   );
   const refresh = wrapProse(
-    'Run `pnpm run fetch:frontier` to download every leaderboard into `scripts/frontier/<type>/leaderboard.json` (name types to refresh only those, `--dry-run` to preview), or paste a new leaderboard by hand. The script gives a new model an empty list in `scripts/frontier/<type>/endpoints.json` and drops a model that left the board; fill in the empty lists so every model has an endpoint list or an explicit empty list. A dedicated leaf sets pricingKey to its PRICING key (for fal, the upstream endpoint id) or "unpriced". A shared callable prices by modelId. Keep ranks contiguous from 1 and stop at 10, or list every model when the board has fewer than 10. Bump the capture date, run `pnpm run gen:frontier` and `pnpm run doc-gen`, and commit the JSON with the regenerated registry and this file. A `t2v` or `i2v` refresh also re-derives `r2v`, which the script does from the models already in the `r2v` endpoint map: list the models of both top 10 that have a reference-to-video endpoint, better Elo first, each with that Elo and that board\'s creator. The generator refuses a derived list that no longer matches its sources. `pnpm run fetch:frontier` is the only code that downloads a leaderboard, and only when a person runs it: nothing in the build, tests, or CI may download a leaderboard or a price. An adapter row sets adapter to the upstream selector and note to the limitation that selector carries.'
+    'Run `pnpm run fetch:frontier` to download every leaderboard into `scripts/frontier/<type>/leaderboard.json` (name types to refresh only those, `--dry-run` to preview), or paste a new leaderboard by hand. The script gives a new model an empty list in `scripts/frontier/<type>/endpoints.json` and drops a model that left the board; fill in the empty lists so every model has an endpoint list or an explicit empty list. A dedicated leaf sets pricingKey to its PRICING key (for fal, the upstream endpoint id) or "unpriced". A shared callable prices by modelId. Keep ranks contiguous from 1 and stop at 10, or list every model when the board has fewer than 10. Bump the capture date, run `pnpm run gen:frontier` and `pnpm run doc-gen`, and commit the JSON with the regenerated registry and this file. A `t2v` or `i2v` refresh also re-derives `r2v`, which the script does from the models already in the `r2v` endpoint map: list the models of both top 10 that have a reference-to-video endpoint, better Elo first, each with that Elo and that board\'s creator. The generator refuses a derived list that no longer matches its sources. Each catalog entry names its metric and the parser that reads its page. Elo boards keep `elo` on every entry; the speech-to-text boards rank by word error rate, lowest first, and the speech-to-speech board by a 0-100 index, highest first, and their entries carry `score` and no `elo`. A type with no directory yet shows no data. A full refresh skips it; naming the type, as in `pnpm run fetch:frontier -- tts`, starts its snapshot, and its methodology needs a review before the commit. `pnpm run fetch:frontier` is the only code that downloads a leaderboard, and only when a person runs it: nothing in the build, tests, or CI may download a leaderboard or a price. An adapter row sets adapter to the upstream selector and note to the limitation that selector carries. A row whose call opens a realtime session sets transport to "websocket" and note to how the session is used.'
   );
   const source = [
     "# Frontier models",

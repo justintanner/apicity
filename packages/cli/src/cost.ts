@@ -14,14 +14,24 @@ export interface FrontierHelperEndpoint {
   modelId?: string;
   adapter?: string;
   note?: string;
+  transport?: "http" | "websocket";
 }
 
 export interface FrontierHelperEntry {
   rank: number;
   model: string;
   creator: string;
-  elo: number;
+  score: number;
+  /** Elo boards only. */
+  elo?: number;
   endpoints: FrontierHelperEndpoint[];
+}
+
+export interface FrontierHelperMetric {
+  key: "elo" | "wer" | "index";
+  label: string;
+  unit?: "%";
+  higherIsBetter: boolean;
 }
 
 export interface FrontierHelperType {
@@ -33,6 +43,7 @@ export interface FrontierHelperType {
   capturedOn: string;
   methodology: string;
   derived: boolean;
+  metric: FrontierHelperMetric;
 }
 
 export type FrontierHelperPrice =
@@ -51,12 +62,15 @@ export interface FrontierHelperRow {
   rank: number;
   model: string;
   creator: string;
-  elo: number;
+  score: number;
+  /** Elo boards only. */
+  elo?: number;
   provider: string;
   dotPath: string;
   modelId?: string;
   adapter?: string;
   note?: string;
+  transport?: "http" | "websocket";
   price: FrontierHelperPrice;
 }
 
@@ -225,6 +239,7 @@ export interface CostHelpers {
     options?: { provider?: string }
   ) => FrontierHelperRow[];
   formatFrontierPrice: (price: FrontierHelperPrice) => string;
+  formatFrontierScore: (score: number, metric: FrontierHelperMetric) => string;
   FRONTIER_TYPES: FrontierHelperType[];
   /**
    * Snapshots, including models with an empty endpoint list.
@@ -276,6 +291,7 @@ export function loadCostHelpers(): Promise<CostHelpers> {
     const endpointBilling = exports.endpointBilling;
     const frontier = exports.frontier;
     const formatFrontierPrice = exports.formatFrontierPrice;
+    const formatFrontierScore = exports.formatFrontierScore;
     const frontierTypes = exports.FRONTIER_TYPES;
     const frontierData = exports.FRONTIER;
 
@@ -334,6 +350,11 @@ export function loadCostHelpers(): Promise<CostHelpers> {
         "Expected @apicity/cost to export formatFrontierPrice as a function"
       );
     }
+    if (typeof formatFrontierScore !== "function") {
+      throw new Error(
+        "Expected @apicity/cost to export formatFrontierScore as a function"
+      );
+    }
     if (!Array.isArray(frontierTypes)) {
       throw new Error(
         "Expected @apicity/cost to export FRONTIER_TYPES as an array"
@@ -360,6 +381,8 @@ export function loadCostHelpers(): Promise<CostHelpers> {
       frontier: frontier as CostHelpers["frontier"],
       formatFrontierPrice:
         formatFrontierPrice as CostHelpers["formatFrontierPrice"],
+      formatFrontierScore:
+        formatFrontierScore as CostHelpers["formatFrontierScore"],
       FRONTIER_TYPES: frontierTypes as CostHelpers["FRONTIER_TYPES"],
       FRONTIER: frontierData as CostHelpers["FRONTIER"],
     };

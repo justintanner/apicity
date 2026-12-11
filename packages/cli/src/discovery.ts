@@ -9,6 +9,7 @@ import { CALL_SHAPES, callShapeKey, type CallShape } from "./call-shapes.js";
 import {
   loadCostHelpers,
   type FrontierHelperEntry,
+  type FrontierHelperMetric,
   type FrontierHelperPrice,
 } from "./cost.js";
 import { createWriter, type CliWriter } from "./envelope.js";
@@ -405,7 +406,7 @@ function providersTable(summaries: ProviderSummary[]): string {
 
 export interface FrontierCommandOptions
   extends DiscoveryOptions, OutputOptions {
-  /** A type code, long name, or alias. Absent lists the six types. */
+  /** A type code, long name, or alias. Absent lists every type. */
   type?: string;
   provider?: string;
 }
@@ -416,16 +417,24 @@ interface FrontierTypeSummary {
   leaderboard: string;
   captured: string;
   models: string;
+  metric: FrontierHelperMetric;
 }
 
+/**
+ * One `apicity frontier <type>` row. `score` is in the board's `metric`
+ * (`elo`, `wer` or `index`); `elo` repeats it on an Elo board only.
+ */
 interface FrontierDetailRow {
   rank: number;
   model: string;
-  elo: number;
+  score: number;
+  metric: FrontierHelperMetric["key"];
+  elo?: number;
   provider: string;
   dotPath: string;
   modelId: string;
   adapter?: string;
+  transport?: "http" | "websocket";
   note?: string;
   price: FrontierHelperPrice;
   configured: boolean;
@@ -460,6 +469,7 @@ export async function runFrontier(
           leaderboard: info.derived ? "derived" : info.leaderboardId,
           captured: info.capturedOn === "" ? "-" : info.capturedOn,
           models: `${mappedCount(entries)}/${entries.length}`,
+          metric: info.metric,
         };
       }
     );
@@ -500,7 +510,9 @@ export async function runFrontier(
     const detail: FrontierDetailRow = {
       rank: row.rank,
       model: row.model,
-      elo: row.elo,
+      score: row.score,
+      metric: info.metric.key,
+      ...(row.elo !== undefined ? { elo: row.elo } : {}),
       provider: row.provider,
       dotPath: row.dotPath,
       modelId: row.modelId ?? "-",
@@ -508,17 +520,25 @@ export async function runFrontier(
       configured,
     };
     if (row.adapter !== undefined) detail.adapter = row.adapter;
+    if (row.transport !== undefined) detail.transport = row.transport;
     if (row.note !== undefined) detail.note = row.note;
     return detail;
   });
 
-  const unmapped = (helpers.FRONTIER[info.type]?.entries ?? [])
+  const entries = helpers.FRONTIER[info.type]?.entries ?? [];
+  const unmapped = entries
     .filter((entry) => entry.endpoints.length === 0)
     .map((entry) => entry.model);
 
   return respond(writer, options, rows, () => {
-    const table = frontierRowsTable(rows, helpers.formatFrontierPrice);
+    const table = frontierRowsTable(
+      rows,
+      info.metric,
+      helpers.formatFrontierScore,
+      helpers.formatFrontierPrice
+    );
     const lines = [table];
+    if (entries.length === 0) lines.push("no data yet");
     if (unmapped.length > 0) {
       lines.push(`not yet in apicity: ${unmapped.join(", ")}`);
     }
@@ -541,23 +561,30 @@ function frontierTypesTable(summaries: FrontierTypeSummary[]): string {
     summary.leaderboard,
     summary.captured,
     summary.models,
+    summary.metric.label.toLowerCase(),
   ]);
   return renderTable([
-    ["type", "name", "leaderboard", "captured", "models"],
+    ["type", "name", "leaderboard", "captured", "models", "metric"],
     ...rows,
   ]);
 }
 
+/**
+ * The rows of one type. Column 3 is the board's metric (`elo`, `wer (%)` or
+ * `index`) with each score formatted the way docs/frontier.md prints it.
+ */
 function frontierRowsTable(
   rows: FrontierDetailRow[],
+  metric: FrontierHelperMetric,
+  formatScore: (score: number, metric: FrontierHelperMetric) => string,
   formatPrice: (price: FrontierHelperPrice) => string
 ): string {
   const body = rows.map((row) => [
     String(row.rank),
     row.model,
-    String(row.elo),
+    formatScore(row.score, metric),
     row.provider,
-    row.dotPath,
+    row.transport === "websocket" ? `${row.dotPath} (websocket)` : row.dotPath,
     row.adapter ? `${row.modelId} (${row.adapter})` : row.modelId,
     formatPrice(row.price),
     row.configured ? "yes" : "no",
@@ -566,7 +593,7 @@ function frontierRowsTable(
     [
       "rank",
       "model",
-      "elo",
+      metric.label.toLowerCase(),
       "provider",
       "dotPath",
       "modelId",

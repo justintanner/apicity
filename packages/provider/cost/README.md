@@ -168,7 +168,7 @@ const e = c.estimate({
 });
 
 // elevenlabs speech-to-text — the body has no duration. 600 s is 10 minutes
-// of Scribe v2 at $0.22/hour.
+// of Scribe v2 at $0.20/hour.
 const stt = c.estimate({
   provider: "elevenlabs",
   payload: { model_id: "scribe_v2" },

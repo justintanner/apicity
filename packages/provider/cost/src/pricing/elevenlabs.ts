@@ -2,7 +2,7 @@ import type { ModelPricing, PerUnitPricing } from "./types";
 import type { CostHints } from "../types";
 import { asString, asNumber, asObject, hintSeconds } from "./helpers";
 
-const source = { url: "https://elevenlabs.io/pricing/api", asOf: "2026-11-04" };
+const source = { url: "https://elevenlabs.io/pricing/api", asOf: "2026-12-11" };
 export const ELEVENLABS_LIST_NOTE =
   "ElevenLabs bills API usage at the list rate in USD; a plan's included credits may cost less";
 const positive = (n: unknown): number | undefined => {
@@ -53,9 +53,9 @@ export const elevenlabs: Record<string, ModelPricing> = {
   eleven_flash_v2: flat(0.00004),
   eleven_turbo_v2: flat(0.00004),
   // Keyterm prompting and transcript editing are separate, excluded add-ons.
-  scribe_v2: seconds(0.22 / 3600),
-  scribe_v2_medical: seconds(0.22 / 3600),
-  scribe_v2_realtime: seconds(0.39 / 3600),
+  scribe_v2: seconds(0.2 / 3600),
+  scribe_v2_medical: seconds(0.2 / 3600),
+  scribe_v2_realtime: seconds(0.22 / 3600),
   music: seconds(0.15 / 60, (p, h) => {
     const ms = positive(p.music_length_ms);
     return ms === undefined ? hintSeconds(h) : ms / 1000;
@@ -67,7 +67,8 @@ export const elevenlabs: Record<string, ModelPricing> = {
   ),
   "voice-changer": seconds(0.12 / 60),
   "voice-isolator": seconds(0.12 / 60),
-  "forced-alignment": seconds(0.22 / 3600),
+  // Docs: forced alignment bills at the batch speech-to-text rate.
+  "forced-alignment": seconds(0.2 / 3600),
   dubbing: {
     ...seconds(0),
     select: [

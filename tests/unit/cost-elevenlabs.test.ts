@@ -26,7 +26,7 @@ describe("ElevenLabs P2 list rates and endpoint routing", () => {
     ["v1.audioIsolation.stream", 0.12],
     ["v1.speechToSpeech", 0.12],
     ["v1.speechToSpeech.stream", 0.12],
-    ["v1.forcedAlignment", 0.22 / 60],
+    ["v1.forcedAlignment", 0.2 / 60],
   ] as const)("maps %s to its rate", (path, usd) => {
     expect(endpoint(path, {}, { durationSeconds: 60 })).toMatchObject({
       status: "priced",

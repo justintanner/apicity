@@ -206,7 +206,7 @@ at 480p and 768p. Video-to-video is reference-to-video with a video reference.
 [AA-WER v2.2](https://artificialanalysis.ai/speech-to-text/non-streaming),
 captured 2026-12-11. Ranks non-streaming speech-to-text models by word error
 rate (%) across the Artificial Analysis AA-WER v2.2 transcription datasets;
-lower is better. Prices as of 2026-08-22 and 2026-11-04.
+lower is better. Prices as of 2026-08-22 and 2026-12-11.
 
 | Rank | Model                      | Creator          | WER (%) | Price                                               | apicity endpoints                                                                                                                                                          |
 | ---- | -------------------------- | ---------------- | ------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -217,7 +217,7 @@ lower is better. Prices as of 2026-08-22 and 2026-11-04.
 | 5    | MAI-Transcribe-2           | Microsoft AI     | 2.04%   | -                                                   | not yet in apicity                                                                                                                                                         |
 | 6    | Zoom Scribe V2.1 Pro       | Zoom             | 2.06%   | -                                                   | not yet in apicity                                                                                                                                                         |
 | 7    | Voxtral Small Transcribe 3 | Mistral          | 2.09%   | -                                                   | not yet in apicity                                                                                                                                                         |
-| 8    | Scribe v2                  | ElevenLabs       | 2.18%   | 0.0000611111 USD/s, 0.0001333333-0.0001733333 USD/s | [elevenlabs `scribe_v2`](../packages/provider/elevenlabs/README.md#speechtotext), [fal `falAi.elevenlabs.speechToText.scribeV2`](../packages/provider/fal/README.md#falai) |
+| 8    | Scribe v2                  | ElevenLabs       | 2.18%   | 0.0000555556 USD/s, 0.0001333333-0.0001733333 USD/s | [elevenlabs `scribe_v2`](../packages/provider/elevenlabs/README.md#speechtotext), [fal `falAi.elevenlabs.speechToText.scribeV2`](../packages/provider/fal/README.md#falai) |
 | 9    | Gemini Transcribe 1        | Google           | 2.18%   | -                                                   | not yet in apicity                                                                                                                                                         |
 | 10   | Voxtral Mini Transcribe 3  | Mistral          | 2.22%   | -                                                   | not yet in apicity                                                                                                                                                         |
 
@@ -246,7 +246,7 @@ model); lower is better.
 [AA-Speech-Arena Provider Voice](https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice),
 captured 2026-12-11. Ranks text-to-speech models using each provider's own
 voices, by Elo from blind pairwise user comparisons in the Speech Arena. Prices
-as of 2026-10-05 and 2026-11-04.
+as of 2026-10-05 and 2026-12-11.
 
 | Rank | Model                         | Creator     | Elo  | Price                                        | apicity endpoints                                                                                                                                                |
 | ---- | ----------------------------- | ----------- | ---- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -266,7 +266,7 @@ as of 2026-10-05 and 2026-11-04.
 [AA-Speech-Arena Controlled Voice](https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice),
 captured 2026-12-11. Ranks voice cloning models on speaking from a controlled
 reference voice, by Elo from blind pairwise user comparisons in the Speech
-Arena. Prices as of 2026-10-23 and 2026-11-04.
+Arena. Prices as of 2026-10-23 and 2026-12-11.
 
 | Rank | Model                    | Creator        | Elo  | Price                  | apicity endpoints                                                                |
 | ---- | ------------------------ | -------------- | ---- | ---------------------- | -------------------------------------------------------------------------------- |
@@ -322,7 +322,7 @@ Grok Voice agent; not a multi-turn WebSocket session.
 captured 2026-12-11. Ranks music generation models on tracks with singing or
 vocal elements, by Elo from blind pairwise comparisons of two tracks generated
 from the same prompt, judged by validated private evaluators. Prices as of
-2026-10-05, 2026-10-08 and 2026-11-04.
+2026-10-05, 2026-10-08, 2026-11-04 and 2026-12-11.
 
 | Rank | Model             | Creator    | Elo  | Price                   | apicity endpoints                                                            |
 | ---- | ----------------- | ---------- | ---- | ----------------------- | ---------------------------------------------------------------------------- |
@@ -350,7 +350,7 @@ no lyrics field.
 captured 2026-12-11. Ranks music generation models on tracks without vocals, by
 Elo from blind pairwise comparisons of two tracks generated from the same
 prompt, judged by validated private evaluators. Prices as of 2026-10-05 and
-2026-11-04.
+2026-12-11.
 
 | Rank | Model                | Creator      | Elo  | Price              | apicity endpoints                                                                   |
 | ---- | -------------------- | ------------ | ---- | ------------------ | ----------------------------------------------------------------------------------- |

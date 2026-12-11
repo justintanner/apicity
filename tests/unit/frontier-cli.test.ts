@@ -62,7 +62,7 @@ describe("apicity frontier", () => {
       expect(line).not.toContain("0/0");
       expect(line).toMatch(/\selo$/);
     }
-    // The audio and music boards are empty slots until their snapshots land.
+    // TTS boards have data; the remaining audio and music boards are empty slots.
     expect(table).toMatch(
       /^stt\s+speech-to-text\s+AA-WER v2\.2\s+-\s+0\/0\s+wer \(%\)$/m
     );
@@ -70,7 +70,10 @@ describe("apicity frontier", () => {
       /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+-\s+0\/0\s+wer \(%\)$/m
     );
     expect(table).toMatch(
-      /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+-\s+0\/0\s+elo$/m
+      /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+2026-12-11\s+3\/10\s+elo$/m
+    );
+    expect(table).toMatch(
+      /^tts-clone\s+text-to-speech-controlled-voice\s+AA-Speech-Arena Controlled Voice\s+2026-12-11\s+3\/10\s+elo$/m
     );
     expect(table).toMatch(
       /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+-\s+0\/0\s+index$/m
@@ -306,6 +309,231 @@ describe("apicity frontier", () => {
       })
     ).resolves.toBe(0);
     expect(table.out.join("\n")).not.toContain("not yet in apicity");
+  });
+
+  it("prints tts rows in a table and JSON, naming the unmapped models", async () => {
+    const tty = capture();
+    await expect(
+      runMain(["frontier", "tts"], tty.writer, {
+        stdoutIsTTY: true,
+        env: QUIET_ENV,
+      })
+    ).resolves.toBe(0);
+    expect(tty.err).toEqual([]);
+    const table = tty.out.join("\n");
+    expect(table.split("\n")[0]).toMatch(
+      /^rank\s+model\s+elo\s+provider\s+dotPath\s+modelId\s+price\s+configured$/
+    );
+    expect(table).toMatch(
+      /^2\s+Eleven v4 Turbo\s+1346\s+fal\s+elevenlabs\.tts\.elevenV4Turbo\s+-\s+0\.00004 USD\/character/m
+    );
+    expect(table).toMatch(
+      /^3\s+Eleven v4\s+1341\s+fal\s+elevenlabs\.tts\.elevenV4\s+-\s+0\.00008 USD\/character/m
+    );
+    expect(table).toMatch(
+      /^3\s+Eleven v4\s+1341\s+elevenlabs\s+v1\.textToSpeech\s+eleven_v4\s+0\.00008 USD\/character/m
+    );
+    expect(table).toMatch(
+      /^8\s+Gemini 3\.8 Flash TTS\s+1286\s+fal\s+google\.gemini3p8FlashTts\s+-\s+0\.000045 USD\/character/m
+    );
+    expect(table).toMatch(
+      /^8\s+Gemini 3\.8 Flash TTS\s+1286\s+kie\s+api\.v1\.jobs\.createTask\s+google\/gemini-3-8-flash-tts\s+-\s+yes$/m
+    );
+    expect(table).toContain(
+      "not yet in apicity: Qwen-Audio-3.1-TTS-Plus, Fish Audio S3 Pro, StepAudio 3 TTS, Sonic 3.6, Simba 3.5, Lightning V3.1 Pro (Oct 2026), Fish Audio Drama 3"
+    );
+
+    const json = capture();
+    await expect(
+      runMain(["frontier", "tts", "--json"], json.writer, {
+        stdoutIsTTY: true,
+        env: QUIET_ENV,
+      })
+    ).resolves.toBe(0);
+    expect(json.err).toEqual([]);
+    const envelope = JSON.parse(json.out.join("\n")) as {
+      ok: boolean;
+      data: Array<{
+        rank: number;
+        model: string;
+        score: number;
+        elo?: number;
+        metric: string;
+        provider: string;
+        dotPath: string;
+        modelId?: string;
+        price: { unit: string; min: number; max: number } | null;
+      }>;
+    };
+    expect(envelope.ok).toBe(true);
+    expect(envelope.data).toHaveLength(5);
+    expect([...new Set(envelope.data.map((row) => row.model))]).toEqual([
+      "Eleven v4 Turbo",
+      "Eleven v4",
+      "Gemini 3.8 Flash TTS",
+    ]);
+    for (const row of envelope.data) {
+      expect(row.metric).toBe("elo");
+      expect(row.score).toBe(row.elo);
+    }
+    expect(envelope.data).toContainEqual(
+      expect.objectContaining({
+        rank: 2,
+        model: "Eleven v4 Turbo",
+        elo: 1346,
+        provider: "fal",
+        dotPath: "elevenlabs.tts.elevenV4Turbo",
+        price: expect.objectContaining({
+          unit: "characters",
+          min: 0.00004,
+          max: 0.00004,
+        }),
+      })
+    );
+    expect(envelope.data).toContainEqual(
+      expect.objectContaining({
+        rank: 3,
+        model: "Eleven v4",
+        elo: 1341,
+        provider: "elevenlabs",
+        dotPath: "v1.textToSpeech",
+        modelId: "eleven_v4",
+        price: expect.objectContaining({
+          unit: "characters",
+          min: 0.00008,
+          max: 0.00008,
+        }),
+      })
+    );
+    expect(envelope.data).toContainEqual(
+      expect.objectContaining({
+        rank: 8,
+        model: "Gemini 3.8 Flash TTS",
+        elo: 1286,
+        provider: "kie",
+        dotPath: "api.v1.jobs.createTask",
+        modelId: "google/gemini-3-8-flash-tts",
+        price: null,
+      })
+    );
+  });
+
+  it("prints tts-clone and its voice-cloning alias as a table and JSON with unmapped footer", async () => {
+    const canonical = capture();
+    const alias = capture();
+    await expect(
+      runMain(["frontier", "tts-clone"], canonical.writer, {
+        stdoutIsTTY: true,
+        env: {},
+      })
+    ).resolves.toBe(0);
+    await expect(
+      runMain(["frontier", "voice-cloning"], alias.writer, {
+        stdoutIsTTY: true,
+        env: {},
+      })
+    ).resolves.toBe(0);
+    expect(canonical.err).toEqual([]);
+    expect(alias.err).toEqual([]);
+    expect(alias.out).toEqual(canonical.out);
+
+    const table = canonical.out.join("\n");
+    expect(table.split("\n")[0]).toMatch(
+      /^rank\s+model\s+elo\s+provider\s+dotPath\s+modelId\s+price\s+configured$/
+    );
+    expect(table).toMatch(
+      /^3\s+HeyGen Voice\s+1187\s+fal\s+heygen\.heygenVoice\s+-\s+0\.00003 USD\/character/m
+    );
+    expect(table).toMatch(
+      /^4\s+HeyGen Voice Turbo\s+1184\s+fal\s+heygen\.heygenVoice\.turbo\s+-\s+0\.000004 USD\/character/m
+    );
+    expect(table).toMatch(
+      /^8\s+Eleven v4\s+1157\s+elevenlabs\s+v1\.textToSpeech\s+eleven_v4\s+0\.00008 USD\/character/m
+    );
+    expect(table).toContain(
+      "not yet in apicity: Qwen-Audio-3.1-TTS-Plus, Seed TTS 3.0, Qwen-Audio-3.1-TTS-Flash, Simba 3.5, Fish Audio S3 Pro, Sonic 3.6, Eleven v4 Turbo"
+    );
+
+    const canonicalJson = capture();
+    const aliasJson = capture();
+    await expect(
+      runMain(["frontier", "tts-clone", "--json"], canonicalJson.writer, {
+        stdoutIsTTY: true,
+        env: {},
+      })
+    ).resolves.toBe(0);
+    await expect(
+      runMain(["frontier", "voice-cloning", "--json"], aliasJson.writer, {
+        stdoutIsTTY: true,
+        env: {},
+      })
+    ).resolves.toBe(0);
+    expect(aliasJson.out).toEqual(canonicalJson.out);
+
+    const envelope = JSON.parse(canonicalJson.out.join("\n")) as {
+      ok: boolean;
+      data: Array<{
+        rank: number;
+        model: string;
+        score: number;
+        elo?: number;
+        metric: string;
+        provider: string;
+        dotPath: string;
+        modelId?: string;
+        note?: string;
+        price: { unit: string; min: number; max: number } | null;
+      }>;
+    };
+    expect(envelope.ok).toBe(true);
+    expect(envelope.data).toHaveLength(3);
+    expect(envelope.data.map((row) => row.model)).toEqual([
+      "HeyGen Voice",
+      "HeyGen Voice Turbo",
+      "Eleven v4",
+    ]);
+    for (const row of envelope.data) {
+      expect(row.metric).toBe("elo");
+      expect(row.score).toBe(row.elo);
+      expect(row.note).toBeTruthy();
+    }
+    expect(envelope.data[0]).toMatchObject({
+      rank: 3,
+      model: "HeyGen Voice",
+      elo: 1187,
+      provider: "fal",
+      dotPath: "heygen.heygenVoice",
+      price: expect.objectContaining({
+        unit: "characters",
+        min: 0.00003,
+        max: 0.00003,
+      }),
+    });
+    expect(envelope.data[1]).toMatchObject({
+      rank: 4,
+      model: "HeyGen Voice Turbo",
+      elo: 1184,
+      provider: "fal",
+      dotPath: "heygen.heygenVoice.turbo",
+      price: expect.objectContaining({
+        unit: "characters",
+        min: 0.000004,
+        max: 0.000004,
+      }),
+    });
+    expect(envelope.data[2]).toMatchObject({
+      rank: 8,
+      model: "Eleven v4",
+      elo: 1157,
+      provider: "elevenlabs",
+      dotPath: "v1.textToSpeech",
+      modelId: "eleven_v4",
+      price: expect.objectContaining({
+        unit: "characters",
+        min: 0.00008,
+        max: 0.00008,
+      }),
+    });
   });
 
   it("rejects an unknown type and names every code", async () => {

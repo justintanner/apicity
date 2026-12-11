@@ -1,0 +1,40 @@
+{
+  "Qwen-Audio-3.1-TTS-Plus": [],
+  "Eleven v4 Turbo": [
+    {
+      "provider": "fal",
+      "dotPath": "elevenlabs.tts.elevenV4Turbo",
+      "pricingKey": "elevenlabs/tts/eleven-v4-turbo"
+    }
+  ],
+  "Eleven v4": [
+    {
+      "provider": "fal",
+      "dotPath": "elevenlabs.tts.elevenV4",
+      "pricingKey": "elevenlabs/tts/eleven-v4"
+    },
+    {
+      "provider": "elevenlabs",
+      "dotPath": "v1.textToSpeech",
+      "modelId": "eleven_v4"
+    }
+  ],
+  "Fish Audio S3 Pro": [],
+  "StepAudio 3 TTS": [],
+  "Sonic 3.6": [],
+  "Simba 3.5": [],
+  "Gemini 3.8 Flash TTS": [
+    {
+      "provider": "fal",
+      "dotPath": "google.gemini3p8FlashTts",
+      "pricingKey": "google/gemini-3.8-flash-tts"
+    },
+    {
+      "provider": "kie",
+      "dotPath": "api.v1.jobs.createTask",
+      "modelId": "google/gemini-3-8-flash-tts"
+    }
+  ],
+  "Lightning V3.1 Pro (Oct 2026)": [],
+  "Fish Audio Drama 3": []
+}

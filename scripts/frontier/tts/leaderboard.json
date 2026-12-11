@@ -1,0 +1,68 @@
+{
+  "leaderboardId": "AA-Speech-Arena Provider Voice",
+  "sourceUrl": "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
+  "capturedOn": "2026-12-11",
+  "methodology": "Ranks text-to-speech models using each provider's own voices, by Elo from blind pairwise user comparisons in the Speech Arena.",
+  "entries": [
+    {
+      "rank": 1,
+      "model": "Qwen-Audio-3.1-TTS-Plus",
+      "creator": "Alibaba",
+      "elo": 1355
+    },
+    {
+      "rank": 2,
+      "model": "Eleven v4 Turbo",
+      "creator": "ElevenLabs",
+      "elo": 1346
+    },
+    {
+      "rank": 3,
+      "model": "Eleven v4",
+      "creator": "ElevenLabs",
+      "elo": 1341
+    },
+    {
+      "rank": 4,
+      "model": "Fish Audio S3 Pro",
+      "creator": "Fish Audio",
+      "elo": 1337
+    },
+    {
+      "rank": 5,
+      "model": "StepAudio 3 TTS",
+      "creator": "StepFun",
+      "elo": 1308
+    },
+    {
+      "rank": 6,
+      "model": "Sonic 3.6",
+      "creator": "Cartesia",
+      "elo": 1296
+    },
+    {
+      "rank": 7,
+      "model": "Simba 3.5",
+      "creator": "SpeechifyAI",
+      "elo": 1296
+    },
+    {
+      "rank": 8,
+      "model": "Gemini 3.8 Flash TTS",
+      "creator": "Google",
+      "elo": 1286
+    },
+    {
+      "rank": 9,
+      "model": "Lightning V3.1 Pro (Oct 2026)",
+      "creator": "Smallest.ai",
+      "elo": 1282
+    },
+    {
+      "rank": 10,
+      "model": "Fish Audio Drama 3",
+      "creator": "Fish Audio",
+      "elo": 1280
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "Qwen-Audio-3.1-TTS-Plus": [],
+  "Seed TTS 3.0": [],
+  "HeyGen Voice": [
+    {
+      "provider": "fal",
+      "dotPath": "heygen.heygenVoice",
+      "pricingKey": "heygen/heygen-voice",
+      "note": "Pass reference_audio_url to clone a single speaker (only the first 3 minutes are used); omitting it selects a public voice."
+    }
+  ],
+  "HeyGen Voice Turbo": [
+    {
+      "provider": "fal",
+      "dotPath": "heygen.heygenVoice.turbo",
+      "pricingKey": "heygen/heygen-voice/turbo",
+      "note": "Pass reference_audio_url to clone a single speaker (only the first 3 minutes are used); omitting it selects a public voice."
+    }
+  ],
+  "Qwen-Audio-3.1-TTS-Flash": [],
+  "Simba 3.5": [],
+  "Fish Audio S3 Pro": [],
+  "Eleven v4": [
+    {
+      "provider": "elevenlabs",
+      "dotPath": "v1.textToSpeech",
+      "modelId": "eleven_v4",
+      "note": "Two-step cloning: create a cloned voice with v1.voices.add (instant) or v1.voices.pvc (professional), then pass its voiceId to v1.textToSpeech."
+    }
+  ],
+  "Sonic 3.6": [],
+  "Eleven v4 Turbo": []
+}

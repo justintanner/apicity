@@ -10,10 +10,10 @@
 > **apicity is pre-alpha.** Endpoints, schemas and command output still change
 > between releases. Try it, and pin exact versions if you build on it.
 
-One command and one function per upstream endpoint, for AI image and video
-generation, LLMs, social posting, storage and market data. TypeScript, ESM,
-providers that depend only on zod, a cost estimate for every call, and an
-opt-in pay gate for paid endpoints.
+One command and one function per upstream endpoint, for AI image, video,
+speech and music generation, LLMs, social posting, storage and market data.
+TypeScript, ESM, providers that depend only on zod, a cost estimate for every
+call, and an opt-in pay gate for paid endpoints.
 
 <p align="center"><img src="docs/images/readme/terminal.svg" alt="A terminal running two commands: apicity frontier lists the model leaderboards apicity tracks, and apicity describe prints one endpoint with its method, URL, billing and pay gate" width="760"></p>
 
@@ -58,9 +58,10 @@ registry rows (`kie`, `xai`) take a per-request OTP: [docs/paygate.md](docs/payg
 ## Frontier models
 
 ```bash
-apicity frontier                    # the types: t2i, i2i, t2v, i2v, v2v, r2v
+apicity frontier                    # 13 types: t2i, i2i, t2v, i2v, v2v, r2v, stt, stt-streaming,
+                                    # tts, tts-clone, s2s, music-vocal, music-instrumental
 apicity frontier i2v                # top 10 image-to-video models, the call, and the price
-apicity frontier t2i --provider kie
+apicity frontier tts --provider elevenlabs
 ```
 
 ```ts

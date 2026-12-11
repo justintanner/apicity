@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { FalMinimaxH3MaxTurboReferenceToVideoRequestSchema as schema } from "@apicity/fal/zod";
+import { computeEstimate } from "../../packages/provider/cost/src/compute";
 import { fal as falPricing } from "../../packages/provider/cost/src/pricing/fal";
 import {
   MODEL_DISPLAY,
@@ -68,6 +69,44 @@ describe("MiniMax H3 Max Turbo reference-to-video contract", () => {
       expect(field.description, key).toBeTruthy();
       expect(field.description ?? "", key).not.toMatch(/bill|price|\$|USD/i);
     }
+  });
+
+  // The card re-read on 2026-12-11 halved the per-second rates (the Turbo
+  // text- and image-to-video rates) and raised the reference-token overage
+  // from $0.016 to $0.024 per 1,000. The pricing API still said $0.05/s.
+  it("quotes the requested seconds at the 2026-12-11 card rates", () => {
+    for (const [resolution, duration, usd, perUnitUsd] of [
+      ["480P", 2, 0.05, 0.025],
+      ["768P", 5, 0.2, 0.04],
+      ["1080P", 15, 1.2, 0.08],
+    ] as const) {
+      const result = computeEstimate({
+        provider: "fal",
+        endpoint,
+        payload: { ...input, duration, resolution },
+      });
+      expect(result.usd, resolution).toBeCloseTo(usd, 12);
+      expect(result.breakdown, resolution).toEqual({
+        units: duration,
+        unit: "seconds",
+        perUnitUsd,
+      });
+      expect(result.rateAsOf, resolution).toBe("2026-12-11");
+      expect(result.warnings, resolution).toEqual([
+        "fal 'minimax/h3-max-turbo/reference-to-video': prices the requested seconds only; the output can run about 0.7 s longer, and reference tokens beyond the included 4,096 ($0.024 per 1,000) are not counted, so this estimate is a lower bound",
+      ]);
+    }
+  });
+
+  it("keeps the H3 Max sibling on its own unchanged card", () => {
+    const sibling = computeEstimate({
+      provider: "fal",
+      endpoint: "minimax/h3-max/reference-to-video",
+      payload: { ...input, duration: 2, resolution: "480P" },
+    });
+    expect(sibling.usd).toBeCloseTo(0.1, 12);
+    expect(sibling.rateAsOf).toBe("2026-11-09");
+    expect(sibling.warnings[0]).toContain("($0.02 per 1,000)");
   });
 
   it("carries no local rate or slug, only a display name", () => {

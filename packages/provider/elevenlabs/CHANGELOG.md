@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `@apicity/cost` now estimates `v1.speechToText` with `scribe_v2` or
+  `scribe_v2_medical` at $0.20 per hour (was $0.22), realtime `scribe_v2_realtime`
+  at $0.22 per hour (was $0.39), and `v1.forcedAlignment` at $0.20 per hour,
+  matching https://elevenlabs.io/pricing/api on 2026-12-11. The request schemas
+  are unchanged (ac-m0g8bm).
 - The request schema shared by the four text-to-speech endpoints
   (`v1.textToSpeech.schema`, `.stream.schema`, `.withTimestamps.schema`, and
   `.stream.withTimestamps.schema` — `ElevenLabsTextToSpeechRequestSchema`) now

@@ -155,7 +155,7 @@ describe("apicity frontier", () => {
     );
     expect(table).not.toContain("no data yet");
     expect(table).toMatch(
-      /^8\s+Scribe v2\s+2\.18%\s+elevenlabs\s+v1\.speechToText\s+scribe_v2\s+0\.0000611111 USD\/s\s+no$/m
+      /^8\s+Scribe v2\s+2\.18%\s+elevenlabs\s+v1\.speechToText\s+scribe_v2\s+0\.0000555556 USD\/s\s+no$/m
     );
     expect(table).toMatch(
       /^8\s+Scribe v2\s+2\.18%\s+fal\s+falAi\.elevenlabs\.speechToText\.scribeV2\s+-\s+0\.0001333333-0\.0001733333 USD\/s\s+no$/m

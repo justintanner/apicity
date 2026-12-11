@@ -795,28 +795,29 @@ describe("PRICING data", () => {
     });
   });
 
-  // Hourly list prices from https://elevenlabs.io/pricing/api on 2026-11-04,
+  // Hourly list prices from https://elevenlabs.io/pricing/api on 2026-12-11
+  // (0.20 USD batch, 0.22 USD realtime; 0.22 and 0.39 on 2026-11-04),
   // stored per second. 10 minutes is an exact fraction of the hour.
   it("elevenlabs prices published Scribe models per audio second", () => {
     expect(PRICING.elevenlabs.scribe_v2).toMatchObject({
       kind: "perUnit",
       unit: "seconds",
-      rates: { "": 0.22 / 3600 },
+      rates: { "": 0.2 / 3600 },
       source: {
         url: "https://elevenlabs.io/pricing/api",
-        asOf: "2026-11-04",
+        asOf: "2026-12-11",
       },
     });
     expect(PRICING.elevenlabs.scribe_v2_medical).toMatchObject({
       kind: "perUnit",
       unit: "seconds",
-      rates: { "": 0.22 / 3600 },
+      rates: { "": 0.2 / 3600 },
     });
     expect(PRICING.elevenlabs.scribe_v2_realtime).toMatchObject({
       kind: "perUnit",
       unit: "seconds",
-      rates: { "": 0.39 / 3600 },
-      source: { asOf: "2026-11-04" },
+      rates: { "": 0.22 / 3600 },
+      source: { asOf: "2026-12-11" },
     });
   });
 

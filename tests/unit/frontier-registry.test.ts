@@ -23,6 +23,7 @@ import {
   FRONTIER,
   FRONTIER_TYPES,
   FRONTIER_TYPE_CODES,
+  PRICING,
   formatFrontierScore,
   frontier,
   frontierType,
@@ -43,9 +44,17 @@ import {
   NunchuxOpenAiImagesGenerationsRequestSchema,
 } from "@apicity/nunchux";
 import { createFal } from "@apicity/fal";
+import {
+  FalMurekaApiGenerateInstrumentalRequestSchema,
+  FalMurekaApiGenerateSongRequestSchema,
+} from "@apicity/fal/zod";
+import { GOOGLE_INTERACTION_MODELS } from "@apicity/google";
 import { createWaveSpeed } from "@apicity/wavespeed";
 import { GoogleFlowVideosRequestSchema } from "@apicity/googleflow/zod";
-import { VeoGenerateRequestSchema } from "@apicity/kie/zod";
+import {
+  SunoGenerateRequestSchema,
+  VeoGenerateRequestSchema,
+} from "@apicity/kie/zod";
 import {
   MACHGEN_IMAGE_MODELS,
   MACHGEN_VIDEO_GRIDS,
@@ -57,7 +66,10 @@ import {
   XaiVideoGenerateRequestSchema,
 } from "@apicity/xai/zod";
 import { AlibabaVideoSynthesisRequestSchema } from "@apicity/alibaba/zod";
-import { ElevenLabsTextToSpeechRequestSchema } from "@apicity/elevenlabs/zod";
+import {
+  ElevenLabsComposeMusicRequestSchema,
+  ElevenLabsTextToSpeechRequestSchema,
+} from "@apicity/elevenlabs/zod";
 import { resolveEndpointFn } from "../../packages/cli/src/registry";
 import {
   zodToJsonSchema,
@@ -184,6 +196,60 @@ const TTS_CLONE_UNMAPPED = [
   "Sonic 3.6",
   "Eleven v4 Turbo",
 ];
+
+const MUSIC_VOCAL_SEED: ReadonlyArray<
+  readonly [number, string, string, number]
+> = [
+  [1, "ACE Music v1", "ACE Studio", 1159],
+  [2, "Suno v6", "Suno", 1148],
+  [3, "Suno v6-mini", "Suno", 1139],
+  [4, "Mureka V9.5", "Mureka", 1104],
+  [5, "Migu Music v1.0", "Migu", 1088],
+  [6, "Mureka V9", "Mureka", 1061],
+  [7, "Lyria 3.5", "Google", 1056],
+  [8, "Lyria 3 Pro", "Google", 1051],
+  [9, "Eleven Music v2.5", "ElevenLabs", 1023],
+  [10, "Eleven Music v2", "ElevenLabs", 1007],
+];
+const MUSIC_VOCAL_UNMAPPED = [
+  "ACE Music v1",
+  "Suno v6",
+  "Suno v6-mini",
+  "Migu Music v1.0",
+  "Lyria 3 Pro",
+];
+
+const MUSIC_INSTRUMENTAL_SEED: ReadonlyArray<
+  readonly [number, string, string, number]
+> = [
+  [1, "Suno v6", "Suno", 1142],
+  [2, "Suno v6-mini", "Suno", 1108],
+  [3, "Mureka V9.5", "Mureka", 1081],
+  [4, "Mureka V9", "Mureka", 1077],
+  [5, "Lyria 3 Pro", "Google", 1075],
+  [6, "Lyria 3.5", "Google", 1071],
+  [7, "Eleven Music", "ElevenLabs", 1016],
+  [8, "Eleven Music v2", "ElevenLabs", 1007],
+  [9, "Stable Audio 3 Large", "Stability.ai", 1006],
+  [10, "MiniMax Music 2.5+", "MiniMax", 1003],
+];
+const MUSIC_INSTRUMENTAL_UNMAPPED = [
+  "Suno v6",
+  "Suno v6-mini",
+  "Lyria 3 Pro",
+  "Stable Audio 3 Large",
+  "MiniMax Music 2.5+",
+];
+
+/**
+ * ElevenLabs music ids the compose schema lists by name. The schema's alias
+ * hatch also accepts any versioned `music_vN` id, which is a grammar, not
+ * evidence that ElevenLabs serves that id, so the frontier registry reads
+ * only the listed ones.
+ */
+const ELEVENLABS_MUSIC_MODELS = new Set<string>(
+  ElevenLabsComposeMusicRequestSchema.shape.model_id.unwrap().options[0].options
+);
 
 /** KIE field names that carry media rather than a setting. */
 const KIE_MEDIA_FIELD =
@@ -567,6 +633,26 @@ function falLeafClonesVoice(
   );
 }
 
+/**
+ * A fal music leaf takes a prompt. A vocal row may not be a dedicated
+ * instrumental leaf, and an instrumental row may not take lyrics to sing.
+ */
+function falLeafComposesMusic(
+  fal: Record<string, unknown>,
+  dotPath: string,
+  type: "music-vocal" | "music-instrumental"
+): boolean {
+  const schema = resolveEndpointFn(fal, "POST", dotPath)?.schema;
+  if (schema === undefined) return false;
+  const inputs = Object.keys(
+    (zodToJsonSchema(schema).properties ?? {}) as JsonSchema
+  );
+  if (!inputs.includes("prompt")) return false;
+  return type === "music-vocal"
+    ? !/instrumental/i.test(dotPath)
+    : !inputs.includes("lyrics");
+}
+
 function liveRegistry() {
   const kieZod = readFileSync(
     path.join(repoRoot, "packages/provider/kie/src/zod.ts"),
@@ -904,6 +990,22 @@ function liveRegistry() {
           text: "frontier",
           model_id: entry.modelId,
         }).success;
+      }
+      return false;
+    }
+    if (type === "music-vocal" || type === "music-instrumental") {
+      if (entry.modelId === undefined) return false;
+      if (entry.provider === "elevenlabs" && entry.dotPath === "v1.music") {
+        return (
+          ELEVENLABS_MUSIC_MODELS.has(entry.modelId) &&
+          ElevenLabsComposeMusicRequestSchema.safeParse({
+            prompt: "frontier",
+            model_id: entry.modelId,
+            ...(type === "music-instrumental"
+              ? { force_instrumental: true }
+              : {}),
+          }).success
+        );
       }
       return false;
     }
@@ -1901,6 +2003,290 @@ describe("frontier speech snapshots", () => {
   });
 });
 
+describe("frontier music snapshots", () => {
+  const vocal = frontierFiles("music-vocal");
+  const instrumental = frontierFiles("music-instrumental");
+  const fal = createFal({ apiKey: "frontier" }) as unknown as Record<
+    string,
+    unknown
+  >;
+  const MUREKA_DEFAULT = 'Leave model at its default, "mureka-9.5".';
+  const MUREKA_9 = 'Set model to "mureka-9"; the default is "mureka-9.5".';
+  const FORCE_INSTRUMENTAL =
+    "Set force_instrumental to true; without it the track may include vocals.";
+
+  it("pins the music-vocal and music-instrumental top-10 snapshots and unmapped models", () => {
+    expect(structuralProblems()).toEqual([]);
+    expect(vocal.snapshot.capturedOn).toBe("2026-12-11");
+    expect(instrumental.snapshot.capturedOn).toBe("2026-12-11");
+    expect(vocal.snapshot.leaderboardId).toBe("AA-Music-Vocal v1.1");
+    expect(instrumental.snapshot.leaderboardId).toBe(
+      "AA-Music-Instrumental v1.1"
+    );
+    expect(
+      vocal.snapshot.entries.map((entry) => [
+        entry.rank,
+        entry.model,
+        entry.creator,
+        entry.elo,
+      ])
+    ).toEqual(MUSIC_VOCAL_SEED);
+    expect(
+      instrumental.snapshot.entries.map((entry) => [
+        entry.rank,
+        entry.model,
+        entry.creator,
+        entry.elo,
+      ])
+    ).toEqual(MUSIC_INSTRUMENTAL_SEED);
+
+    const unmappedOf = (map: Record<string, EndpointRecord[]>) =>
+      Object.entries(map)
+        .filter(([, list]) => list.length === 0)
+        .map(([model]) => model);
+    expect(unmappedOf(vocal.endpointMap)).toEqual(MUSIC_VOCAL_UNMAPPED);
+    expect(unmappedOf(instrumental.endpointMap)).toEqual(
+      MUSIC_INSTRUMENTAL_UNMAPPED
+    );
+  });
+
+  it("resolves every mapped music endpoint against live provider registries and pricing", () => {
+    const ctx = liveRegistry();
+    expect(resolutionProblems("music-vocal", vocal.endpointMap, ctx)).toEqual(
+      []
+    );
+    expect(
+      resolutionProblems("music-instrumental", instrumental.endpointMap, ctx)
+    ).toEqual([]);
+
+    for (const [type, files] of [
+      ["music-vocal", vocal],
+      ["music-instrumental", instrumental],
+    ] as const) {
+      for (const entries of Object.values(files.endpointMap)) {
+        for (const entry of entries) {
+          if (entry.provider === "fal") {
+            expect(
+              falLeafComposesMusic(fal, entry.dotPath, type),
+              `${type} ${entry.dotPath}`
+            ).toBe(true);
+          }
+          expect(() => frontierPrice(entry)).not.toThrow();
+        }
+      }
+    }
+
+    // The song leaf takes lyrics, so it stays off the instrumental board;
+    // the instrumental leaf stays off the vocal board.
+    expect(
+      falLeafComposesMusic(
+        fal,
+        "mureka.api.generate.song",
+        "music-instrumental"
+      )
+    ).toBe(false);
+    expect(
+      falLeafComposesMusic(
+        fal,
+        "mureka.api.generate.instrumental",
+        "music-vocal"
+      )
+    ).toBe(false);
+    expect(
+      frontierPrice({
+        provider: "fal",
+        dotPath: "mureka.api.generate.instrumental",
+        pricingKey: "mureka/api/generate/instrumental",
+      })
+    ).toEqual({ unit: "dynamic" });
+  });
+
+  it("selects Mureka V9 and V9.5 by the fal leaves' listed model ids", () => {
+    // Both leaves list mureka-9 and mureka-9.5 by name (not only through the
+    // version alias) and default to mureka-9.5, which the notes rely on.
+    for (const schema of [
+      FalMurekaApiGenerateSongRequestSchema,
+      FalMurekaApiGenerateInstrumentalRequestSchema,
+    ]) {
+      const listed: readonly string[] =
+        schema.shape.model.unwrap().options[0].options;
+      expect(listed).toContain("mureka-9");
+      expect(listed).toContain("mureka-9.5");
+      expect(schema.parse({ prompt: "frontier" }).model).toBe("mureka-9.5");
+    }
+    // The song table prices both models in both modes.
+    const song = PRICING.fal["mureka/api/generate/song"];
+    expect(song?.kind).toBe("perUnit");
+    const songRates = song?.kind === "perUnit" ? song.rates : {};
+    expect(Object.keys(songRates)).toEqual(
+      expect.arrayContaining([
+        "mureka-9|lyrics",
+        "mureka-9|prompt",
+        "mureka-9.5|lyrics",
+        "mureka-9.5|prompt",
+      ])
+    );
+
+    for (const [files, dotPath, pricingKey] of [
+      [vocal, "mureka.api.generate.song", "mureka/api/generate/song"],
+      [
+        instrumental,
+        "mureka.api.generate.instrumental",
+        "mureka/api/generate/instrumental",
+      ],
+    ] as const) {
+      expect(files.endpointMap["Mureka V9.5"]).toEqual([
+        { provider: "fal", dotPath, pricingKey, note: MUREKA_DEFAULT },
+      ]);
+      expect(files.endpointMap["Mureka V9"]).toEqual([
+        { provider: "fal", dotPath, pricingKey, note: MUREKA_9 },
+      ]);
+    }
+  });
+
+  it("reads ElevenLabs music ids from the listed enum, not the version alias", () => {
+    expect([...ELEVENLABS_MUSIC_MODELS]).toEqual(["music_v1", "music_v2"]);
+    // music_v2_5 passes only the alias grammar, so it stays off the
+    // registry; fal's elevenlabs.music.v2p5 leaf serves Eleven Music v2.5.
+    expect(
+      ElevenLabsComposeMusicRequestSchema.safeParse({
+        prompt: "frontier",
+        model_id: "music_v2_5",
+      }).success
+    ).toBe(true);
+    const ctx = liveRegistry();
+    expect(
+      resolutionProblems(
+        "music-vocal",
+        {
+          "Eleven Music v2.5": [
+            {
+              provider: "elevenlabs",
+              dotPath: "v1.music",
+              modelId: "music_v2_5",
+              pricingKey: "music",
+            },
+          ],
+        },
+        ctx
+      )
+    ).toEqual([
+      '"Eleven Music v2.5"[0] elevenlabs v1.music model music_v2_5 is not in the elevenlabs music-vocal model registry',
+    ]);
+    // The compose call takes force_instrumental, which the instrumental
+    // rows' note names.
+    expect(
+      Object.keys(
+        (zodToJsonSchema(ElevenLabsComposeMusicRequestSchema).properties ??
+          {}) as JsonSchema
+      )
+    ).toContain("force_instrumental");
+    // v1.music bills by output length through PRICING.elevenlabs.music, not
+    // by model id, so its rows carry that key.
+    expect(PRICING.elevenlabs["music_v2"]).toBeUndefined();
+    expect(
+      frontierPrice({
+        provider: "elevenlabs",
+        dotPath: "v1.music",
+        modelId: "music_v2",
+        pricingKey: "music",
+      })
+    ).toMatchObject({ unit: "seconds", min: 0.0025, max: 0.0025 });
+
+    expect(vocal.endpointMap["Eleven Music v2.5"]).toEqual([
+      {
+        provider: "fal",
+        dotPath: "elevenlabs.music.v2p5",
+        pricingKey: "elevenlabs/music/v2.5",
+      },
+    ]);
+    expect(vocal.endpointMap["Eleven Music v2"]).toEqual([
+      {
+        provider: "elevenlabs",
+        dotPath: "v1.music",
+        modelId: "music_v2",
+        pricingKey: "music",
+      },
+    ]);
+    // Eleven Music, with no version, is the original model, released on
+    // 2025-08-05 by the Artificial Analysis page: music_v1.
+    expect(instrumental.endpointMap["Eleven Music"]).toEqual([
+      {
+        provider: "elevenlabs",
+        dotPath: "v1.music",
+        modelId: "music_v1",
+        pricingKey: "music",
+        note: FORCE_INSTRUMENTAL,
+      },
+    ]);
+    expect(instrumental.endpointMap["Eleven Music v2"]).toEqual([
+      {
+        provider: "elevenlabs",
+        dotPath: "v1.music",
+        modelId: "music_v2",
+        pricingKey: "music",
+        note: FORCE_INSTRUMENTAL,
+      },
+    ]);
+  });
+
+  it("maps Lyria 3.5 on both boards and keeps other versions unmapped", () => {
+    // Lyria 3.5 is prompt only: no lyrics field and no instrumental switch.
+    const lyria = resolveEndpointFn(fal, "POST", "google.lyria3p5")?.schema;
+    expect(lyria).toBeDefined();
+    const lyriaInputs = Object.keys(
+      (zodToJsonSchema(lyria as ZodType).properties ?? {}) as JsonSchema
+    );
+    expect(lyriaInputs).toContain("prompt");
+    expect(lyriaInputs).not.toContain("lyrics");
+    expect(lyriaInputs.some((name) => /instrumental/.test(name))).toBe(false);
+    expect(vocal.endpointMap["Lyria 3.5"]).toEqual([
+      {
+        provider: "fal",
+        dotPath: "google.lyria3p5",
+        pricingKey: "google/lyria-3.5",
+        note: "Prompt only: describe the vocals and lyrics in the prompt; there is no lyrics field.",
+      },
+    ]);
+    expect(instrumental.endpointMap["Lyria 3.5"]).toEqual([
+      {
+        provider: "fal",
+        dotPath: "google.lyria3p5",
+        pricingKey: "google/lyria-3.5",
+        note: "No instrumental switch: ask for no vocals in the prompt.",
+      },
+    ]);
+
+    // google lists lyria-3-pro-preview on its interactions call, but no
+    // PRICING.google key prices it, so Lyria 3 Pro stays unmapped.
+    expect(GOOGLE_INTERACTION_MODELS).toContain("lyria-3-pro-preview");
+    expect(() =>
+      frontierPrice({
+        provider: "google",
+        dotPath: "v1.projects.locations.global.interactions",
+        modelId: "lyria-3-pro-preview",
+      })
+    ).toThrow("is not in PRICING");
+    expect(vocal.endpointMap["Lyria 3 Pro"]).toEqual([]);
+    expect(instrumental.endpointMap["Lyria 3 Pro"]).toEqual([]);
+
+    // KIE's Suno call lists versions through V5_5; V6 passes only the alias.
+    const suno: readonly string[] =
+      SunoGenerateRequestSchema.shape.model.options[0].options;
+    expect(suno).not.toContain("V6");
+    expect(vocal.endpointMap["Suno v6"]).toEqual([]);
+    expect(instrumental.endpointMap["Suno v6"]).toEqual([]);
+
+    // fal wraps MiniMax Music 3, a different version from Music 2.5+.
+    expect(
+      loadEndpointDocRows().some(
+        (row) => row.provider === "fal" && row.dotPath === "minimax.music3"
+      )
+    ).toBe(true);
+    expect(instrumental.endpointMap["MiniMax Music 2.5+"]).toEqual([]);
+  });
+});
+
 describe("frontier generated registry", () => {
   it("keeps data.ts equal to a fresh render and FRONTIER equal to the JSON", async () => {
     const rendered = await renderFrontierModule();
@@ -1923,6 +2309,8 @@ describe("frontier generated registry", () => {
       "r2v",
       "tts",
       "tts-clone",
+      "music-vocal",
+      "music-instrumental",
     ] as const) {
       const files = frontierFiles(type);
       expect(FRONTIER[type].entries.map((entry) => entry.model)).toEqual(
@@ -2048,6 +2436,8 @@ describe("frontier generated registry", () => {
       "r2v",
       "tts",
       "tts-clone",
+      "music-vocal",
+      "music-instrumental",
     ] as const) {
       const { snapshot } = frontierFiles(type);
       expect(
@@ -2055,14 +2445,8 @@ describe("frontier generated registry", () => {
       ).toEqual(snapshot.entries.map((entry) => [entry.elo, entry.elo]));
       for (const row of frontier(type)) expect(row.score).toBe(row.elo);
     }
-    // The remaining audio and music types are empty slots until their snapshots land.
-    const empty = [
-      "stt",
-      "stt-streaming",
-      "s2s",
-      "music-vocal",
-      "music-instrumental",
-    ] as const;
+    // The remaining speech types are empty slots until their snapshots land.
+    const empty = ["stt", "stt-streaming", "s2s"] as const;
     for (const type of empty) {
       expect(FRONTIER[type]).toMatchObject({ capturedOn: "", entries: [] });
       expect(frontier(type)).toEqual([]);
@@ -2103,8 +2487,8 @@ describe("frontier generated registry", () => {
     ]) {
       expect(doc).toContain(heading);
     }
-    // Image, video, and TTS boards have data; the remaining five audio and
-    // music slots link their leaderboard and say there is no data yet.
+    // Image, video, TTS, and music boards have data; the remaining three
+    // speech slots link their leaderboard and say there is no data yet.
     const images = doc.slice(0, doc.indexOf("## speech-to-text (`stt`)"));
     expect(images).not.toContain("no data yet");
     for (const [heading, link] of [
@@ -2119,14 +2503,6 @@ describe("frontier generated registry", () => {
       [
         "## speech-to-speech (`s2s`)",
         "[AA-Speech-to-Speech Index v2](https://artificialanalysis.ai/speech-to-speech)",
-      ],
-      [
-        "## music-generation-vocal (`music-vocal`)",
-        "[AA-Music-Vocal v1.1](https://artificialanalysis.ai/music/leaderboard/vocals)",
-      ],
-      [
-        "## music-generation-instrumental (`music-instrumental`)",
-        "[AA-Music-Instrumental v1.1](https://artificialanalysis.ai/music/leaderboard/instrumental)",
       ],
     ]) {
       expect(doc).toContain(`${heading}\n\n${link}\n\nno data yet\n`);
@@ -2152,6 +2528,30 @@ describe("frontier generated registry", () => {
     expect(ttsSection).toContain("0.000004 USD/character");
     expect(ttsSection).toContain("reference_audio_url");
     expect(ttsSection).toContain("v1.voices.add");
+    const musicSection = doc.slice(
+      doc.indexOf("## music-generation-vocal (`music-vocal`)"),
+      doc.indexOf("## Refresh")
+    );
+    expect(musicSection).not.toContain("no data yet");
+    expect(musicSection).toContain(
+      "[AA-Music-Vocal v1.1](https://artificialanalysis.ai/music/leaderboard/vocals),\ncaptured 2026-12-11"
+    );
+    expect(musicSection).toContain(
+      "[AA-Music-Instrumental v1.1](https://artificialanalysis.ai/music/leaderboard/instrumental),\ncaptured 2026-12-11"
+    );
+    expect(musicSection).toContain("fal `mureka.api.generate.song`");
+    expect(musicSection).toContain("fal `mureka.api.generate.instrumental`");
+    expect(musicSection).toContain("fal `google.lyria3p5`");
+    expect(musicSection).toContain("fal `elevenlabs.music.v2p5`");
+    expect(musicSection).toContain("elevenlabs `music_v1`");
+    expect(musicSection).toContain("elevenlabs `music_v2`");
+    expect(musicSection).toContain("0.03-0.5 USD/generation");
+    expect(musicSection).toContain("0.1 USD/generation");
+    expect(musicSection).toContain("0.6 USD/generation");
+    expect(musicSection).toContain("0.0025 USD/s");
+    expect(musicSection).toContain("| dynamic ");
+    expect(musicSection).toContain('Mureka V9: Set model to "mureka-9"');
+    expect(musicSection).toContain("force_instrumental");
     const derived = doc.slice(doc.indexOf("## reference-to-video"));
     expect(derived).toContain(
       "[AA-Video-T2V v2.1](https://artificialanalysis.ai/video/leaderboard/text-to-video)\nand\n[AA-Video-I2V v2.1](https://artificialanalysis.ai/video/leaderboard/image-to-video),\ncaptured 2026-12-10. Derived:"

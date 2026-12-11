@@ -1,0 +1,46 @@
+{
+  "ACE Music v1": [],
+  "Suno v6": [],
+  "Suno v6-mini": [],
+  "Mureka V9.5": [
+    {
+      "provider": "fal",
+      "dotPath": "mureka.api.generate.song",
+      "pricingKey": "mureka/api/generate/song",
+      "note": "Leave model at its default, \"mureka-9.5\"."
+    }
+  ],
+  "Migu Music v1.0": [],
+  "Mureka V9": [
+    {
+      "provider": "fal",
+      "dotPath": "mureka.api.generate.song",
+      "pricingKey": "mureka/api/generate/song",
+      "note": "Set model to \"mureka-9\"; the default is \"mureka-9.5\"."
+    }
+  ],
+  "Lyria 3.5": [
+    {
+      "provider": "fal",
+      "dotPath": "google.lyria3p5",
+      "pricingKey": "google/lyria-3.5",
+      "note": "Prompt only: describe the vocals and lyrics in the prompt; there is no lyrics field."
+    }
+  ],
+  "Lyria 3 Pro": [],
+  "Eleven Music v2.5": [
+    {
+      "provider": "fal",
+      "dotPath": "elevenlabs.music.v2p5",
+      "pricingKey": "elevenlabs/music/v2.5"
+    }
+  ],
+  "Eleven Music v2": [
+    {
+      "provider": "elevenlabs",
+      "dotPath": "v1.music",
+      "modelId": "music_v2",
+      "pricingKey": "music"
+    }
+  ]
+}

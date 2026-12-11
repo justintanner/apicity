@@ -1782,3 +1782,76 @@ describe("WI-3 Kie createTask registry parity", () => {
     }
   });
 });
+
+describe("Nano Banana 3 createTask schema updates (ac-eakfa0)", () => {
+  it("accepts video_url, mask_url, and output_format on nano-banana-3 and enforces mask refines", () => {
+    expect(
+      CreateTaskRequestSchema.safeParse({
+        model: "nano-banana-3",
+        input: {
+          prompt: "Paint a scene from this clip",
+          video_url: "https://youtu.be/dQw4w9WgXcQ",
+          image_input: [HTTPS_URL],
+          output_format: "webp",
+        },
+      }).success
+    ).toBe(true);
+
+    expect(
+      CreateTaskRequestSchema.safeParse({
+        model: "nano-banana-3",
+        input: {
+          prompt: "Replace only the masked region",
+          image_input: [HTTPS_URL],
+          mask_url: "https://example.com/mask.png",
+          output_format: "png",
+        },
+      }).success
+    ).toBe(true);
+
+    expect(
+      CreateTaskRequestSchema.safeParse({
+        model: "nano-banana-3",
+        input: {
+          prompt: "Conflicting video and mask",
+          image_input: [HTTPS_URL],
+          video_url: "https://example.com/clip.mp4",
+          mask_url: "https://example.com/mask.png",
+        },
+      }).success
+    ).toBe(false);
+  });
+
+  it("accepts aspect_ratio, num_layers, and layer_prompts on nano-banana-3-layer-decomposition and rejects mismatched counts", () => {
+    expect(
+      CreateTaskRequestSchema.safeParse({
+        model: "nano-banana-3-layer-decomposition",
+        input: {
+          image_url: HTTPS_URL,
+          aspect_ratio: "4:3",
+          num_layers: 3,
+          layer_prompts: [
+            "Bakery window background",
+            "The baker",
+            "Tray of croissants",
+          ],
+        },
+      }).success
+    ).toBe(true);
+
+    expect(
+      CreateTaskRequestSchema.safeParse({
+        model: "nano-banana-3-layer-decomposition",
+        input: {
+          image_url: HTTPS_URL,
+          num_layers: 4,
+          layer_prompts: [
+            "Bakery window background",
+            "The baker",
+            "Tray of croissants",
+          ],
+        },
+      }).success
+    ).toBe(false);
+  });
+});

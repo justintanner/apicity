@@ -2964,7 +2964,7 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
         type: "array",
         maxItems: 14,
         description:
-          "Reference image URLs (max 14: up to 10 object and 4 character images; JPEG, PNG or WEBP, 50 MB each; only PNG or JPEG when background is transparent or opaque). Omit for text-to-image",
+          "Reference image URLs (max 14: up to 10 object and 4 character images; max 13 when mask_url is set, with the first image edited and the rest as references; JPEG, PNG or WEBP, 50 MB each; only PNG or JPEG when background is transparent or opaque; can be combined with video_url). Omit for text-to-image",
         items: { type: "string" },
       },
       aspect_ratio: {
@@ -2988,7 +2988,7 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
         ],
         default: "auto",
         description:
-          "Output aspect ratio (default auto: the input image's ratio, else 1:1)",
+          "Output aspect ratio (default auto: the input image's ratio, else 1:1; must be auto when mask_url is set)",
       },
       resolution: {
         type: "string",
@@ -3001,7 +3001,24 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
         enum: ["auto", "transparent", "opaque"],
         default: "auto",
         description:
-          "Output background (default auto); transparent returns a PNG with an alpha channel",
+          "Output background (default auto); transparent returns a PNG with an alpha channel (or WebP when output_format is webp). transparent and opaque cannot be used with mask_url",
+      },
+      video_url: {
+        type: "string",
+        description:
+          "Optional http(s) URL of a reference video: a public YouTube link (youtube.com or youtu.be) or an MP4, MOV or WebM file (max 100 MB, 10 minutes, must carry duration metadata). Can be combined with image_input; cannot be combined with mask_url",
+      },
+      mask_url: {
+        type: "string",
+        description:
+          "Optional http(s) URL of a PNG mask image (max 50 MB, same dimensions as the first image_input image; white = editable, black = keep). Requires image_input (max 13 images), aspect_ratio auto, background auto, and no video_url",
+      },
+      output_format: {
+        type: "string",
+        enum: ["auto", "png", "jpeg", "jpg", "webp"],
+        default: "auto",
+        description:
+          "Output file format (default auto: usually a JPEG, or a PNG when background is transparent); with a transparent background use png or webp (jpg and jpeg both return a JPEG)",
       },
     },
   },
@@ -3028,6 +3045,50 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
         default: "1K",
         description:
           "Resolution tier of each output layer by pixel area (default 1K). Every returned image, the background included, bills at this tier",
+      },
+      aspect_ratio: {
+        type: "string",
+        enum: [
+          "1:1",
+          "2:3",
+          "3:2",
+          "1:4",
+          "4:1",
+          "3:4",
+          "4:3",
+          "4:5",
+          "5:4",
+          "1:8",
+          "8:1",
+          "9:16",
+          "16:9",
+          "21:9",
+          "auto",
+        ],
+        default: "auto",
+        description:
+          "Aspect ratio of each output layer (default auto: usually follows the source image)",
+      },
+      num_layers: {
+        type: "integer",
+        acceptedTypes: ["integer", "string"],
+        minimum: 3,
+        maximum: 6,
+        default: "auto",
+        description:
+          'Total layers including the background: integer 3-6 or "auto" (default auto: the model decides). Billing follows the layers actually returned; when layer_prompts is also set, must be "auto" or equal to layer_prompts.length',
+      },
+      layer_prompts: {
+        type: "array",
+        minItems: 3,
+        maxItems: 6,
+        items: {
+          type: "string",
+          minLength: 1,
+          maxLength: 500,
+        },
+        description:
+          "Descriptions of the layers to separate (3-6 non-blank items, 1-500 chars each; first = background layer, rest = element layers in order). When num_layers is also set, num_layers must be auto or equal to the item count",
       },
     },
   },

@@ -684,6 +684,8 @@ export type {
   NanoBanana3AspectRatio,
   NanoBanana3Resolution,
   NanoBanana3Background,
+  NanoBanana3OutputFormat,
+  NanoBanana3LayerDecompositionNumLayers,
   GptImageQuality,
   GptImage2Background,
   GptImage2ImageToImageAspectRatio,

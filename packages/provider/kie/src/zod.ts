@@ -5141,13 +5141,19 @@ export const NanoBanana21RequestSchema = z.object({
   }),
 });
 
-// Docs: https://docs.kie.ai/market/google/nano-banana-3
-// One id covers text-to-image (prompt only) and image-to-image (references in
-// image_input). Against Nano Banana 2.1 it takes up to 14 references, adds an
-// 8K tier and a `background` field, and drops `output_format`: the result is a
-// PNG with `background: "transparent"` and usually a JPEG otherwise. The docs
-// also accept only PNG or JPEG references when `background` is transparent or
-// opaque; a URL does not say its file type, so that rule is not checked here.
+// Docs: https://docs.kie.ai/market/google/nano-banana-3 (re-read 2026-12-11)
+// One id covers text-to-image (prompt only), image-to-image (up to 14
+// references in image_input), video-referenced generation (video_url), and
+// mask editing (mask_url). Against Nano Banana 2.1 it takes up to 14
+// references, adds an 8K tier, `background`, `video_url`, `mask_url`, and
+// `output_format` (`auto` by default: usually a JPEG, or a PNG when
+// `background` is `"transparent"`; with a transparent background, use `"png"`
+// or `"webp"` to keep transparency). The docs also restrict reference images to
+// PNG or JPEG when `background` is transparent or opaque, require `mask_url` to
+// be a PNG of at most 50 MB matching the first `image_input` image's displayed
+// dimensions, and cap `video_url` files to MP4/MOV/WebM of at most 100 MB and
+// 10 minutes with duration metadata; a URL does not say its file type, size,
+// dimensions or duration, so those file-level rules are not checked here.
 export const NanoBanana3AspectRatioSchema = z.enum([
   "1:1",
   "2:3",
@@ -5174,37 +5180,177 @@ export const NanoBanana3BackgroundSchema = z.enum([
   "opaque",
 ]);
 
-export const NanoBanana3RequestSchema = z.object({
-  model: z.literal("nano-banana-3"),
-  callBackUrl: z.string().url().optional(),
-  input: z.object({
-    prompt: z.string().min(1).max(20000),
-    // Up to 10 object images and up to 4 character images; JPEG, PNG or WEBP,
-    // 50 MB each. Omit or [] for text-to-image.
-    image_input: z.array(z.string().url()).max(14).optional(),
-    aspect_ratio: NanoBanana3AspectRatioSchema.default("auto"),
-    resolution: NanoBanana3ResolutionSchema.default("1K"),
-    background: NanoBanana3BackgroundSchema.default("auto"),
-  }),
-});
+export const NanoBanana3OutputFormatSchema = z.enum([
+  "auto",
+  "png",
+  "jpeg",
+  "jpg",
+  "webp",
+]);
+
+const NanoBanana3HttpUrlSchema = z
+  .string()
+  .url()
+  .regex(/^https?:\/\/.+/i, "Expected an http or https URL");
+
+const refineNanoBanana3 = (
+  value: {
+    input: {
+      image_input?: string[];
+      aspect_ratio: string;
+      background: string;
+      video_url?: string;
+      mask_url?: string;
+    };
+  },
+  ctx: z.RefinementCtx
+) => {
+  const { input } = value;
+  if (input.mask_url === undefined) return;
+  const imageCount = input.image_input?.length ?? 0;
+  if (imageCount === 0) {
+    ctx.addIssue({
+      code: "custom",
+      message:
+        "mask_url requires at least one image in image_input (the first image is edited)",
+      path: ["input", "image_input"],
+    });
+  } else if (imageCount > 13) {
+    ctx.addIssue({
+      code: "custom",
+      message: "image_input accepts at most 13 images when mask_url is set",
+      path: ["input", "image_input"],
+    });
+  }
+  if (input.aspect_ratio !== "auto") {
+    ctx.addIssue({
+      code: "custom",
+      message: "aspect_ratio must be auto when mask_url is set",
+      path: ["input", "aspect_ratio"],
+    });
+  }
+  if (input.background === "transparent" || input.background === "opaque") {
+    ctx.addIssue({
+      code: "custom",
+      message:
+        "background cannot be transparent or opaque when mask_url is set",
+      path: ["input", "background"],
+    });
+  }
+  if (input.video_url !== undefined) {
+    ctx.addIssue({
+      code: "custom",
+      message: "mask_url cannot be combined with video_url",
+      path: ["input", "mask_url"],
+    });
+  }
+};
+
+export const NanoBanana3RequestSchema = z
+  .object({
+    model: z.literal("nano-banana-3"),
+    callBackUrl: z.string().url().optional(),
+    input: z.object({
+      prompt: z.string().min(1).max(20000),
+      // Up to 10 object images and up to 4 character images; JPEG, PNG or WEBP,
+      // 50 MB each (at most 13 images when mask_url is set, with the first
+      // image edited and the rest used as references). Omit or [] for
+      // text-to-image.
+      image_input: z.array(z.string().url()).max(14).optional(),
+      aspect_ratio: NanoBanana3AspectRatioSchema.default("auto"),
+      resolution: NanoBanana3ResolutionSchema.default("1K"),
+      background: NanoBanana3BackgroundSchema.default("auto"),
+      video_url: NanoBanana3HttpUrlSchema.optional().describe(
+        "Optional http(s) URL of a reference video: a public YouTube link (youtube.com or youtu.be) or an MP4, MOV or WebM file (max 100 MB and 10 minutes; must carry duration metadata). Can be combined with image_input; cannot be combined with mask_url."
+      ),
+      mask_url: NanoBanana3HttpUrlSchema.optional().describe(
+        "Optional http(s) URL of a PNG mask image (max 50 MB, same width and height as the first image_input image; white = editable, black = keep). Requires image_input (max 13 images), aspect_ratio auto, background auto, and no video_url."
+      ),
+      output_format: NanoBanana3OutputFormatSchema.default("auto").describe(
+        "Output file format (default auto: usually a JPEG, or a PNG when background is transparent). With a transparent background use png or webp (WebP keeps transparency); jpg and jpeg both return a JPEG."
+      ),
+    }),
+  })
+  .superRefine(refineNanoBanana3);
 
 // Docs: https://docs.kie.ai/market/google/nano-banana-3-layer-decomposition
-// Splits one image into a background with the elements removed (usually a
-// JPEG) plus one transparent PNG per element, each at its original position.
-// The model decides the layer count, and KIE bills every returned image, the
-// background included, at the resolution tier. image_url must be exactly one
-// public PNG or JPEG URL of at most 50 MB; a URL does not say its file type
-// or size, so only its form is checked here. Without a prompt every visual
-// element gets its own layer.
-export const NanoBanana3LayerDecompositionRequestSchema = z.object({
-  model: z.literal("nano-banana-3-layer-decomposition"),
-  callBackUrl: z.string().url().optional(),
-  input: z.object({
-    image_url: z.string().url(),
-    prompt: z.string().max(2000).optional(),
-    resolution: NanoBanana3ResolutionSchema.default("1K"),
-  }),
-});
+// (re-read 2026-12-11)
+// Splits one image into PNG layers: an opaque background layer with the
+// elements removed plus one transparent PNG per element, each at its original
+// position. By default (`num_layers: "auto"`) the model decides the layer
+// count; `num_layers` (integer 3-6, including the background) requests a
+// specific total, and `layer_prompts` (3-6 non-blank descriptions of 1-500
+// characters, the first for the background) splits layers item by item. When
+// both are set, `num_layers` must be `"auto"` or equal to
+// `layer_prompts.length`. KIE bills every returned image, the background
+// included, at the `resolution` tier. `image_url` must be exactly one public
+// PNG or JPEG URL of at most 50 MB; a URL does not say its file type or size,
+// so only its form is checked here. Without a prompt every visual element gets
+// its own layer.
+export const NanoBanana3LayerDecompositionNumLayersSchema = z.union([
+  z.number().int().min(3).max(6),
+  z.literal("auto"),
+]);
+
+const NanoBanana3LayerPromptSchema = z
+  .string()
+  .min(1)
+  .max(500)
+  .refine((value) => value.trim().length > 0, {
+    message: "layer_prompts items cannot be blank",
+  });
+
+const refineNanoBanana3LayerDecomposition = (
+  value: {
+    input: {
+      num_layers: number | "auto";
+      layer_prompts?: string[];
+    };
+  },
+  ctx: z.RefinementCtx
+) => {
+  const { num_layers, layer_prompts } = value.input;
+  if (
+    layer_prompts !== undefined &&
+    typeof num_layers === "number" &&
+    num_layers !== layer_prompts.length
+  ) {
+    ctx.addIssue({
+      code: "custom",
+      message:
+        "num_layers must be auto or equal to layer_prompts.length when both are set",
+      path: ["input", "num_layers"],
+    });
+  }
+};
+
+export const NanoBanana3LayerDecompositionRequestSchema = z
+  .object({
+    model: z.literal("nano-banana-3-layer-decomposition"),
+    callBackUrl: z.string().url().optional(),
+    input: z.object({
+      image_url: z.string().url(),
+      prompt: z.string().max(2000).optional(),
+      resolution: NanoBanana3ResolutionSchema.default("1K"),
+      aspect_ratio: NanoBanana3AspectRatioSchema.default("auto").describe(
+        "Aspect ratio of each output layer (default auto: usually follows the source image)."
+      ),
+      num_layers: NanoBanana3LayerDecompositionNumLayersSchema.default(
+        "auto"
+      ).describe(
+        'Total layers including the background: integer 3-6 or "auto" (default auto: the model decides). Billing follows the number of layers actually returned. When layer_prompts is also set, must be "auto" or equal to layer_prompts.length.'
+      ),
+      layer_prompts: z
+        .array(NanoBanana3LayerPromptSchema)
+        .min(3)
+        .max(6)
+        .optional()
+        .describe(
+          "Descriptions of the layers to separate (3-6 non-blank items, 1-500 chars each): the first describes the background layer and each following item describes one element layer. When num_layers is also set, num_layers must be auto or equal to the item count."
+        ),
+    }),
+  })
+  .superRefine(refineNanoBanana3LayerDecomposition);
 
 // Docs: https://docs.kie.ai/market/google/nano-banana-2-lite
 // Lite uses `image_urls` (not `image_input`) and has no resolution/output_format.
@@ -11900,10 +12046,16 @@ export type NanoBanana3AspectRatio = z.infer<
 >;
 export type NanoBanana3Resolution = z.infer<typeof NanoBanana3ResolutionSchema>;
 export type NanoBanana3Background = z.infer<typeof NanoBanana3BackgroundSchema>;
+export type NanoBanana3OutputFormat = z.infer<
+  typeof NanoBanana3OutputFormatSchema
+>;
 export type NanoBanana3Request = z.input<typeof NanoBanana3RequestSchema>;
 export type NanoBanana3RequestInput = NanoBanana3Request;
 export type NanoBanana3ParsedRequest = z.output<
   typeof NanoBanana3RequestSchema
+>;
+export type NanoBanana3LayerDecompositionNumLayers = z.infer<
+  typeof NanoBanana3LayerDecompositionNumLayersSchema
 >;
 export type NanoBanana3LayerDecompositionRequest = z.input<
   typeof NanoBanana3LayerDecompositionRequestSchema

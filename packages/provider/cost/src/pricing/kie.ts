@@ -990,36 +990,139 @@ const outputImageCount = (hints?: CostHints): number | undefined => {
 };
 
 // Nano Banana 3 layer decomposition bills every returned image, the
-// background included, and the model decides how many it returns: the
-// request has no count field. KIE's models API pricingDesc and product page
-// (2026-12-09) say "a request usually returns 3–6 images". Without
-// costHints.outputImages the estimate assumes 6, the top of that range, and
-// warns; it is not an upper bound. A declared count must be a positive
-// integer, else the estimate fails closed.
+// background included, at the resolution tier. Without costHints.outputImages,
+// an integer input.num_layers (3-6) or an input.layer_prompts array (3-6
+// non-blank strings) gives the requested layer count, while still warning that
+// billing follows the layers actually returned. When neither specifies a count
+// (omitted or num_layers: "auto"), KIE's models API pricingDesc and product
+// page say "a request usually returns 3–6 images", so the estimate assumes 6,
+// the top of that range, and warns that it is not an upper bound. Any invalid
+// count, malformed layer_prompts, conflicting num_layers vs layer_prompts, or
+// non-positive costHints.outputImages fails closed.
 const NANO_BANANA_3_LAYER_ASSUMED_IMAGES = 6;
 
+type NanoBanana3LayerRequestCount =
+  | { kind: "auto" }
+  | { kind: "requested"; count: number; source: string }
+  | { kind: "invalid"; reason: string };
+
+const isValidNanoBanana3LayerCount = (value: unknown): value is number =>
+  typeof value === "number" &&
+  Number.isInteger(value) &&
+  value >= 3 &&
+  value <= 6;
+
+const isValidNanoBanana3LayerPrompts = (value: unknown): value is string[] =>
+  Array.isArray(value) &&
+  value.length >= 3 &&
+  value.length <= 6 &&
+  value.every(
+    (item) =>
+      typeof item === "string" && item.length <= 500 && item.trim().length > 0
+  );
+
+const resolveNanoBanana3LayerRequestCount = (
+  payload: Record<string, unknown>
+): NanoBanana3LayerRequestCount => {
+  const input = asObject(payload.input);
+  const rawNumLayers = input?.num_layers;
+  const rawLayerPrompts = input?.layer_prompts;
+
+  let numLayers: number | undefined;
+  if (rawNumLayers !== undefined && rawNumLayers !== "auto") {
+    if (!isValidNanoBanana3LayerCount(rawNumLayers)) {
+      return {
+        kind: "invalid",
+        reason:
+          'nano-banana-3-layer-decomposition expects input.num_layers to be "auto" or an integer from 3 to 6.',
+      };
+    }
+    numLayers = rawNumLayers;
+  }
+
+  let promptCount: number | undefined;
+  if (rawLayerPrompts !== undefined) {
+    if (!isValidNanoBanana3LayerPrompts(rawLayerPrompts)) {
+      return {
+        kind: "invalid",
+        reason:
+          "nano-banana-3-layer-decomposition expects input.layer_prompts to be 3-6 non-blank strings (max 500 chars each).",
+      };
+    }
+    promptCount = rawLayerPrompts.length;
+  }
+
+  if (
+    numLayers !== undefined &&
+    promptCount !== undefined &&
+    numLayers !== promptCount
+  ) {
+    return {
+      kind: "invalid",
+      reason: `nano-banana-3-layer-decomposition requires input.num_layers (${numLayers}) to be "auto" or equal to input.layer_prompts.length (${promptCount}).`,
+    };
+  }
+
+  if (numLayers !== undefined && promptCount !== undefined) {
+    return {
+      kind: "requested",
+      count: numLayers,
+      source: "input.num_layers and input.layer_prompts",
+    };
+  }
+  if (numLayers !== undefined) {
+    return {
+      kind: "requested",
+      count: numLayers,
+      source: "input.num_layers",
+    };
+  }
+  if (promptCount !== undefined) {
+    return {
+      kind: "requested",
+      count: promptCount,
+      source: "input.layer_prompts",
+    };
+  }
+  return { kind: "auto" };
+};
+
 const nanoBanana3LayerImages = (
-  _payload: Record<string, unknown>,
+  payload: Record<string, unknown>,
   hints?: CostHints
-): number | undefined =>
-  hints?.outputImages === undefined
-    ? NANO_BANANA_3_LAYER_ASSUMED_IMAGES
-    : outputImageCount(hints);
+): number | undefined => {
+  if (hints?.outputImages !== undefined) {
+    return outputImageCount(hints);
+  }
+  const requested = resolveNanoBanana3LayerRequestCount(payload);
+  if (requested.kind === "requested") return requested.count;
+  if (requested.kind === "invalid") return undefined;
+  return NANO_BANANA_3_LAYER_ASSUMED_IMAGES;
+};
 
 const nanoBanana3LayerWarnings = (
-  _payload: Record<string, unknown>,
+  payload: Record<string, unknown>,
   hints?: CostHints
 ): string[] => {
-  if (hints?.outputImages === undefined) {
+  if (hints?.outputImages !== undefined) {
+    return outputImageCount(hints) === undefined
+      ? [
+          "nano-banana-3-layer-decomposition needs costHints.outputImages as a positive integer.",
+        ]
+      : [];
+  }
+  const requested = resolveNanoBanana3LayerRequestCount(payload);
+  if (requested.kind === "invalid") {
+    return [requested.reason];
+  }
+  if (requested.kind === "requested") {
     return [
-      `nano-banana-3-layer-decomposition bills each returned image, the background included, and the model decides the count; without costHints.outputImages this estimate assumes ${NANO_BANANA_3_LAYER_ASSUMED_IMAGES}, the top of the 3-6 images KIE says a request usually returns, not an upper bound.`,
+      `nano-banana-3-layer-decomposition bills each returned image, the background included; this estimate uses the ${requested.count} layers requested via ${requested.source}, but the bill follows the layers actually returned (pass costHints.outputImages once known).`,
     ];
   }
-  return outputImageCount(hints) === undefined
-    ? [
-        "nano-banana-3-layer-decomposition needs costHints.outputImages as a positive integer.",
-      ]
-    : [];
+  return [
+    `nano-banana-3-layer-decomposition bills each returned image, the background included, and the model decides the count; without costHints.outputImages, an integer input.num_layers, or input.layer_prompts this estimate assumes ${NANO_BANANA_3_LAYER_ASSUMED_IMAGES}, the top of the 3-6 images KIE says a request usually returns, not an upper bound.`,
+  ];
 };
 
 const layerDecompositionPage = (
@@ -4011,26 +4114,29 @@ export const kie: Record<string, ModelPricing> = {
     "2026-10-08"
   ),
   // Nano Banana 3 — per image by input.resolution. The public pricing feed,
-  // the models API pricingDesc and the product page on 2026-12-09 print
+  // the models API pricingDesc and the product page (re-read 2026-12-11) print
   // 4 credits ($0.02) at 1K, 6 ($0.03) at 2K, 9 ($0.045) at 4K and 18 ($0.09)
-  // at 8K. Each task returns one image; the documented default is 1K. A
-  // reference image (image_input) or a transparent background has no price
-  // of its own.
+  // at 8K. Each task returns one image; the documented default is 1K. KIE
+  // publishes no surcharge for image_input, background, video_url, mask_url or
+  // output_format.
   "nano-banana-3": tieredImagePage(
     "resolution",
     { "1K": 0.02, "2K": 0.03, "4K": 0.045, "8K": 0.09 },
     "https://kie.ai/nano-banana-3",
     "1K",
-    "2026-12-09"
+    "2026-12-11"
   ),
   // Nano Banana 3 layer decomposition — per returned image by
   // input.resolution, each layer and the background counted: the same
   // 4/6/9/18 credits ($0.02/$0.03/$0.045/$0.09) at 1K/2K/4K/8K as
-  // nano-banana-3, from the 2026-12-09 feed rows "nano-banana-3-layer-
-  // decomposition, layer-decomposition, <tier>", the models API pricingDesc
-  // and the product page. The source image has no price of its own. The
-  // count comes from costHints.outputImages; without it the default 1K
-  // request is quoted at 6 images, $0.12 (see nanoBanana3LayerImages).
+  // nano-banana-3, from the feed rows "nano-banana-3-layer-decomposition,
+  // layer-decomposition, <tier>", the models API pricingDesc and the product
+  // page (re-read 2026-12-11). The source image and aspect_ratio have no price
+  // of their own. Returned count comes from costHints.outputImages; without it,
+  // an integer input.num_layers (3-6) or input.layer_prompts (3-6 items) sets
+  // the requested count (still warning that billing follows returned layers),
+  // and otherwise the default 1K request is quoted at 6 images, $0.12 (see
+  // nanoBanana3LayerImages).
   "nano-banana-3-layer-decomposition": {
     kind: "perUnit",
     unit: "images",
@@ -4043,7 +4149,7 @@ export const kie: Record<string, ModelPricing> = {
       },
     ],
     rates: { "1K": 0.02, "2K": 0.03, "4K": 0.045, "8K": 0.09 },
-    source: pricePage("https://kie.ai/nano-banana-3", "2026-12-09"),
+    source: pricePage("https://kie.ai/nano-banana-3", "2026-12-11"),
   },
 
   // GPT Image 1.5 — per image by `input.quality`: medium $0.02, high $0.11.

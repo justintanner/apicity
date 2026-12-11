@@ -205,8 +205,11 @@ The directory is `--output-dir`, else
    call shape. Read `pathParams` and `requestParams`: both are passed as
    `--<name>` flags, and everything else belongs in `--data`.
 4. **Call it.** `apicity <provider> <dotPath> [--<param> <value>] --data '{…}'`.
-   If the dotPath answers more than one method you get `ambiguous` (8) until
-   you add `--method`.
+   If the dotPath answers more than one HTTP method you get `ambiguous` (8)
+   until you add `--method`. A `WS` row describes a WebSocket-only endpoint that
+   the CLI refuses with `usage` (1) rather than opening a socket: run
+   `apicity describe <provider> <dotPath>` (with `--method WS` when the path
+   also answers HTTP) for the message schema, then open the session from code.
 5. **Read the result.** `data` holds it on every command above: the
    provider's response on a call, the rows or the endpoint on discovery. Media
    is already on disk — use the `savedTo` path or the `<key>_savedTo` sibling

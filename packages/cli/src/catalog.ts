@@ -180,8 +180,10 @@ export function findEntries(
  * Narrow a dotPath's entries to the one to call.
  *
  * No `(provider, dotPath, method)` triple repeats in the tsv, so `--method`
- * always resolves an ambiguity; without it, a dotPath carrying more than one
- * method is `ambiguous` rather than a silent pick.
+ * always resolves an ambiguity; without it, a `WS` entry is chosen only when
+ * the dotPath has no other entry (so adding a `WS` row beside an HTTP row does
+ * not make an existing command ambiguous), while two HTTP methods remain
+ * `ambiguous` rather than a silent pick.
  */
 export function selectEntry(
   entries: CatalogEntry[],
@@ -209,7 +211,10 @@ export function selectEntry(
     return match;
   }
 
-  if (entries.length > 1) {
+  const nonWs = entries.filter((entry) => entry.method !== "WS");
+  const candidates = nonWs.length > 0 ? nonWs : entries;
+
+  if (candidates.length > 1) {
     throw new CliError(
       "ambiguous",
       `${entries[0].provider} ${entries[0].dotPath} has ${entries.length} methods`,
@@ -220,5 +225,5 @@ export function selectEntry(
     );
   }
 
-  return entries[0];
+  return candidates[0];
 }

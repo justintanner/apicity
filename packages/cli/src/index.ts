@@ -192,6 +192,7 @@ export {
   type DoctorStatus,
 } from "./doctor.js";
 export {
+  assertCallableEntry,
   runEndpoint,
   runMain,
   type EndpointOptions,

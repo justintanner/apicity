@@ -18,6 +18,7 @@ import {
   TSV_ONLY_PROVIDERS,
 } from "./lib/endpoint-walk.mjs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 // Per-provider allow-list of hostnames that may appear in `// Docs:` lines.
 // Keeps reviewers from accidentally pasting e.g. an openai docs URL onto an
@@ -72,9 +73,29 @@ const DOCS_HOSTNAME_ALLOWLIST = {
   nunchux: ["docs.nunchux.ai"],
 };
 
+// A WebSocket leaf is commented `// WS wss://…`; every other leaf names an
+// HTTP method and an http(s) URL.
 const METHOD_LINE_RE =
-  /^\s*\/\/\s+(GET|POST|PUT|DELETE|PATCH|HEAD)\s+(https?:\/\/\S+)\s*$/;
+  /^\s*\/\/\s+(?:(GET|POST|PUT|DELETE|PATCH|HEAD)\s+(https?:\/\/\S+)|(WS)\s+(wss:\/\/\S+))\s*$/;
 const DOCS_LINE_RE = /^\s*\/\/\s+Docs:\s+(https?:\/\/\S+)\s*$/;
+
+/**
+ * Parse the first line of an endpoint's 2-line URL comment.
+ *
+ * Accepts HTTP verbs paired with `http(s)://` URLs and `WS` paired with
+ * `wss://` URLs; returns `null` for any other pairing or syntax.
+ *
+ * @param {string} line
+ * @returns {{ method: string, url: string } | null}
+ */
+export function parseMethodCommentLine(line) {
+  const match = line.match(METHOD_LINE_RE);
+  if (!match) return null;
+  return {
+    method: match[1] ?? match[3],
+    url: match[2] ?? match[4],
+  };
+}
 
 function parseArgs(argv) {
   const options = {
@@ -207,9 +228,9 @@ async function main() {
       continue;
     }
     const [methodLine, docsLine] = lastTwo;
-    const methodMatch = methodLine.match(METHOD_LINE_RE);
+    const parsedMethod = parseMethodCommentLine(methodLine);
     const docsMatch = docsLine.match(DOCS_LINE_RE);
-    if (!methodMatch) {
+    if (!parsedMethod) {
       errors.push(
         `${relFile}: ${label}: first comment line must match \`// <METHOD> <url>\` — got: ${methodLine.trim()}`
       );
@@ -221,7 +242,7 @@ async function main() {
       );
       continue;
     }
-    const [, commentMethod, commentUrl] = methodMatch;
+    const { method: commentMethod, url: commentUrl } = parsedMethod;
     const [, commentDocs] = docsMatch;
 
     if (ep.method && commentMethod !== ep.method) {
@@ -260,7 +281,12 @@ async function main() {
   );
 }
 
-main().catch((e) => {
-  console.error(e instanceof Error ? e.message : e);
-  process.exit(1);
-});
+if (
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
+  main().catch((e) => {
+    console.error(e instanceof Error ? e.message : e);
+    process.exit(1);
+  });
+}

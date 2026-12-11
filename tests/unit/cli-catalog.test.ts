@@ -9,6 +9,7 @@ import {
   loadCatalog,
   findEntries,
   selectEntry,
+  type CatalogEntry,
 } from "../../packages/cli/src/catalog";
 import {
   isProviderConfigured,
@@ -357,6 +358,53 @@ describe("endpoint selection", () => {
     }
 
     expect(duplicates).toEqual([]);
+  });
+
+  it("selects WS only when alone or asked for explicitly, without making POST+WS ambiguous", () => {
+    const entry = (method: string, fullUrl: string): CatalogEntry => ({
+      provider: "xai",
+      dotPath: "v1.stt",
+      method,
+      fullUrl,
+      docsUrl: "https://docs.x.ai/stt",
+      pathParams: [],
+      requestParams: [],
+      paid: true,
+      gated: true,
+      gate: "cli",
+      billing: "metered",
+      configured: false,
+    });
+    const post = entry("POST", "https://api.x.ai/v1/stt");
+    const get = entry("GET", "https://api.x.ai/v1/stt");
+    const ws = entry("WS", "wss://api.x.ai/v1/stt");
+
+    // POST + WS without --method picks POST regardless of order
+    expect(selectEntry([post, ws])).toBe(post);
+    expect(selectEntry([ws, post])).toBe(post);
+
+    // WS alone without --method picks WS
+    expect(selectEntry([ws])).toBe(ws);
+
+    // Explicit --method WS selects the socket row even beside POST
+    expect(selectEntry([post, ws], "WS")).toBe(ws);
+    expect(selectEntry([post, ws], "ws")).toBe(ws);
+    expect(selectEntry([ws], "WS")).toBe(ws);
+
+    // Two HTTP methods stay ambiguous (with or without WS alongside)
+    for (const group of [
+      [get, post],
+      [get, post, ws],
+    ]) {
+      try {
+        selectEntry(group);
+        expect.unreachable("expected an ambiguous error");
+      } catch (err) {
+        expect(err).toBeInstanceOf(CliError);
+        expect((err as CliError).code).toBe("ambiguous");
+        expect((err as CliError).exit).toBe(8);
+      }
+    }
   });
 });
 

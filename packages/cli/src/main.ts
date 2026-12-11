@@ -340,6 +340,8 @@ export interface EndpointOptions {
   stdoutIsTTY?: boolean;
   readStdin?: StdinReader;
   instantiate?: ProviderInstantiator;
+  /** Seam: a preloaded catalog, so tests can exercise synthetic entries. */
+  catalog?: CatalogEntry[];
   /** Seam: the 1Password read, so a test never spawns `op`. */
   readSecret?: (ref: string) => Promise<string>;
   /** Seam: the vault listing of the 1Password convention batch. */
@@ -348,6 +350,25 @@ export interface EndpointOptions {
   injectSecrets?: OpInject;
   installVerbose?: (log: (line: string) => void) => void;
   cwd?: string;
+}
+
+/**
+ * Refuse endpoints the CLI cannot invoke.
+ *
+ * A `WS` catalog row documents a WebSocket-only endpoint (`describe`,
+ * `commands`, and `--help` still work on it), but the CLI never opens a live
+ * socket session.
+ */
+export function assertCallableEntry(entry: CatalogEntry): void {
+  if (entry.method === "WS") {
+    throw new CliError(
+      "usage",
+      `${entry.provider} ${entry.dotPath} is a WebSocket endpoint; the CLI does not open sessions`,
+      {
+        hint: `run: apicity describe ${entry.provider} ${entry.dotPath} for the message schema, then open the session from code`,
+      }
+    );
+  }
 }
 
 /**
@@ -410,7 +431,7 @@ export async function runEndpoint(
     context.dotPath = dotPath;
     context.dataFile = flags.dataFile;
 
-    const catalog = await loadCatalog({ env });
+    const catalog = options.catalog ?? (await loadCatalog({ env }));
     const entries = findEntries(catalog, provider, dotPath);
     if (entries.length === 0) {
       throw new CliError("not_found", `no endpoint at ${provider} ${dotPath}`, {
@@ -428,6 +449,7 @@ export async function runEndpoint(
     const entry = selectEntry(entries, flags.method);
     context.provider = entry.provider;
     context.method = entry.method;
+    assertCallableEntry(entry);
     const shape = CALL_SHAPES[callShapeKey(provider, entry.method, dotPath)];
     const bound = parseEndpointFlags(endpointArgv, shape);
     const body = await resolveRequestBody(flags, options.readStdin);
@@ -622,7 +644,8 @@ function credentialFlags(flags: GlobalFlags): CredentialFlags {
 function preferredHelpMethod(entries: CatalogEntry[]): string | undefined {
   if (entries.length <= 1) return undefined;
   const post = entries.find((entry) => entry.method === "POST");
-  return (post ?? entries[0]).method;
+  const nonWs = entries.find((entry) => entry.method !== "WS");
+  return (post ?? nonWs ?? entries[0]).method;
 }
 
 function factoryOverrides(flags: GlobalFlags): ProviderOverrides {

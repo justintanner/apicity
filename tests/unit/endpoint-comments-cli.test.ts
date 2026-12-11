@@ -1,5 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
+import { parseMethodCommentLine } from "../../scripts/check-endpoint-comments.mjs";
 import { repoRoot } from "../../scripts/lib/provider-scope.mjs";
 
 function runEndpointComments(args: string[]) {
@@ -12,6 +13,35 @@ function runEndpointComments(args: string[]) {
     }
   );
 }
+
+describe("parseMethodCommentLine", () => {
+  it("parses WS comments with wss:// URLs and HTTP comments with http(s):// URLs", () => {
+    expect(parseMethodCommentLine("// WS wss://host/a/b")).toEqual({
+      method: "WS",
+      url: "wss://host/a/b",
+    });
+    expect(parseMethodCommentLine("  // WS wss://host/a/b  ")).toEqual({
+      method: "WS",
+      url: "wss://host/a/b",
+    });
+    expect(parseMethodCommentLine("// POST https://host/a")).toEqual({
+      method: "POST",
+      url: "https://host/a",
+    });
+    expect(parseMethodCommentLine("// GET http://host/a")).toEqual({
+      method: "GET",
+      url: "http://host/a",
+    });
+  });
+
+  it("rejects mismatched schemes for WS and HTTP methods", () => {
+    expect(parseMethodCommentLine("// WS https://host/a")).toBeNull();
+    expect(parseMethodCommentLine("// WS http://host/a")).toBeNull();
+    expect(parseMethodCommentLine("// WS ws://host/a")).toBeNull();
+    expect(parseMethodCommentLine("// POST wss://host/a")).toBeNull();
+    expect(parseMethodCommentLine("// GET wss://host/a")).toBeNull();
+  });
+});
 
 describe("check-endpoint-comments CLI", () => {
   it("accepts TSV-only providers", () => {

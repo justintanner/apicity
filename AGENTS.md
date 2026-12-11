@@ -205,9 +205,15 @@ Telegram message → run the gates → open the PR (one endpoint per PR).
 
 Two invariants worth knowing:
 
-- **URL comment (lint-enforced)** — a 2-line comment immediately above each endpoint property in the factory (`// {METHOD} {full upstream URL}` then `// Docs: {docs URL}`). Checked by `pnpm run lint:endpoints`; the docs hostname must be on the provider's allow-list in `scripts/check-endpoint-comments.mjs`. For overloaded endpoints, comment the default path.
+- **URL comment (lint-enforced)** — a 2-line comment immediately above each endpoint property in the factory (`// {METHOD} {full upstream URL}` then `// Docs: {docs URL}`, or `// WS wss://{host}/{path}` then `// Docs: {docs URL}` for a WebSocket leaf; `WS` pairs only with `wss://`, and HTTP verbs only with `http(s)://`). Checked by `pnpm run lint:endpoints`; the docs hostname must be on the provider's allow-list in `scripts/check-endpoint-comments.mjs`. For overloaded endpoints, comment the default path.
 - **endpoint-docs.tsv row (docs inventory, not lint-enforced)** — also add a matching `(provider, dotPath, method, fullUrl, docsUrl)` row in `scripts/endpoint-docs.tsv` (via `pnpm run endpoint-map`). Missing rows do not fail lint/CI; they degrade the generated README API Reference.
 - **Call shape (generated)** — a new tsv row also needs `pnpm run gen:call-shapes`, which re-derives `packages/cli/src/call-shapes.ts` (how the CLI binds each flag). When the generator cannot classify a placeholder it names the row and refuses: read the leaf and add an `OVERRIDES` entry — with a `why` — in `scripts/lib/call-shapes.mjs`, then regenerate. `pnpm run gen:call-shapes:check` runs inside `ci:local`.
+- **WebSocket-only endpoints** (no HTTP call at all):
+  1. Add one hand-written row in `scripts/endpoint-docs.tsv`: `provider`, `dotPath`, `WS`, `wss://host/path`, docs URL. The `dotPath` mirrors the URL path (kebab-case to camelCase) with no query string. Never run `pnpm run endpoint-map` for it: that script rewrites method and URL to `?` for any leaf it cannot derive.
+  2. Expose an async callable at `provider.ws.<dotPath>` with `.schema`: the zod schema of the client message that names the model, carrying `// WS wss://host/path` and `// Docs: <url>` above it. The CLI resolver maps a `WS` row to the `ws` key (refusing invocation with `usage`, while `describe`, `commands`, and `--help` work), and the endpoint walker walks an async leaf under `ws`.
+  3. Complete the ordinary new-row chain: an exact `ENDPOINT_BILLING` record keyed `"WS <dotPath>"`, the two regenerated artifacts, the KIE manifest re-pin, and `doc-gen:<provider>`.
+  4. Add a frontier row with `"transport": "websocket"` and a `note` saying how the session is used (resolves against the `WS` row at its `dotPath` when there is one, else against its `POST` row).
+  5. No HAR. Polly does not record WebSocket frames: tests run against a local `WebSocketServer` and replay a committed transcript of real server events.
 - **One endpoint per PR.**
 
 ## Integration Test Recording

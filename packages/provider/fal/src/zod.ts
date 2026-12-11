@@ -5591,6 +5591,8 @@ export type FalMinimaxH3MaxInsertVideoParsedRequest = z.output<
   typeof FalMinimaxH3MaxInsertVideoRequestSchema
 >;
 
+// enable_safety_checker re-read from the live queue OpenAPI on 2026-12-11
+// (sha256 90a2d1bbdda29dd29928ca6dac1288be5f270d0347ec477fbc9b93e4d379e5bf).
 // Docs: https://fal.ai/models/elevenlabs/tts/eleven-v4-turbo/api
 export const FalElevenlabsTtsElevenV4TurboRequestSchema = z.object({
   text: z
@@ -5663,6 +5665,12 @@ export const FalElevenlabsTtsElevenV4TurboRequestSchema = z.object({
     .describe(
       "Output format of the generated audio. Formatted as codec_sample_rate_bitrate."
     ),
+  enable_safety_checker: z
+    .boolean()
+    .default(true)
+    .describe(
+      "Check input content for safety. Disabling requires account authorization."
+    ),
   apply_text_normalization: z
     .enum(["auto", "on", "off"])
     .default("auto")
@@ -5685,6 +5693,8 @@ export type FalElevenlabsTtsElevenV4TurboParsedRequest = z.output<
   typeof FalElevenlabsTtsElevenV4TurboRequestSchema
 >;
 
+// enable_safety_checker re-read from the live queue OpenAPI on 2026-12-11
+// (sha256 9f2c7653cee5a1b9b7a0a94b397ede4fe6e7b9ed0975640fd52351e92da8b180).
 // Docs: https://fal.ai/models/elevenlabs/tts/eleven-v4/api
 export const FalElevenlabsTtsElevenV4RequestSchema = z.object({
   text: z
@@ -5757,6 +5767,12 @@ export const FalElevenlabsTtsElevenV4RequestSchema = z.object({
     .describe(
       "Output format of the generated audio. Formatted as codec_sample_rate_bitrate."
     ),
+  enable_safety_checker: z
+    .boolean()
+    .default(true)
+    .describe(
+      "Check input content for safety. Disabling requires account authorization."
+    ),
   apply_text_normalization: z
     .enum(["auto", "on", "off"])
     .default("auto")
@@ -5779,6 +5795,8 @@ export type FalElevenlabsTtsElevenV4ParsedRequest = z.output<
   typeof FalElevenlabsTtsElevenV4RequestSchema
 >;
 
+// enable_safety_checker re-read from the live queue OpenAPI on 2026-12-11
+// (sha256 e469219bb70fb3272a2af863cafbafddef9a9d6f803f3202b63d9928b612f385).
 // Docs: https://fal.ai/models/google/gemini-3.8-flash-tts/api
 export const FalGoogleGemini3p8FlashTtsRequestSchema = z
   .object({
@@ -5894,6 +5912,12 @@ export const FalGoogleGemini3p8FlashTtsRequestSchema = z
       .describe(
         "Ordered dialogue turns, each identifying a configured speaker."
       ),
+    enable_safety_checker: z
+      .boolean()
+      .default(true)
+      .describe(
+        "Authorized callers may set false to request relaxed screening."
+      ),
   })
   .strict();
 export type FalGoogleGemini3p8FlashTtsRequest = z.input<
@@ -5905,6 +5929,8 @@ export type FalGoogleGemini3p8FlashTtsParsedRequest = z.output<
   typeof FalGoogleGemini3p8FlashTtsRequestSchema
 >;
 
+// enable_safety_checker re-read from the live queue OpenAPI on 2026-12-11
+// (sha256 0c0d9fd7653d6a2a20bda38ea2ef6917cae0783cc1ffa074aa5372690f83c165).
 // Docs: https://fal.ai/models/google/gemini-3.8-flash-lite-tts/api
 export const FalGoogleGemini3p8FlashLiteTtsRequestSchema = z
   .object({
@@ -6019,6 +6045,12 @@ export const FalGoogleGemini3p8FlashLiteTtsRequestSchema = z
       .optional()
       .describe(
         "Ordered dialogue turns, each identifying a configured speaker."
+      ),
+    enable_safety_checker: z
+      .boolean()
+      .default(true)
+      .describe(
+        "Authorized callers may set false to request relaxed screening."
       ),
   })
   .strict();
@@ -6814,6 +6846,8 @@ export type FalMeshyV7p1MultiImageTo3dParsedRequest = z.output<
   typeof FalMeshyV7p1MultiImageTo3dRequestSchema
 >;
 
+// enable_safety_checker re-read from the live queue OpenAPI on 2026-12-11
+// (sha256 44afcd659aeae75d88efb84b649fb44bb6df88d0774a388059d8573ee00cf6c0).
 // Docs: https://fal.ai/models/google/lyria-3.5/api
 export const FalGoogleLyria3p5RequestSchema = z.object({
   prompt: z
@@ -6834,6 +6868,10 @@ export const FalGoogleLyria3p5RequestSchema = z.object({
     .describe(
       "Optional image URL to use as visual inspiration for music generation. The model will create music that matches the mood and theme of the image."
     ),
+  enable_safety_checker: z
+    .boolean()
+    .default(true)
+    .describe("Authorized callers may set false to request relaxed screening."),
 });
 export type FalGoogleLyria3p5Request = z.input<
   typeof FalGoogleLyria3p5RequestSchema
@@ -10024,6 +10062,8 @@ const FalElevenlabsMusicV2p5MusicV2CompositionPlanSchema = z.object({
 
 // Pinned to the live queue OpenAPI read on 2026-10-08
 // (sha256 ba750092e132d055203a8475ce3aaddeee1683cc9ec0153368a476a9319a7ee3). Field order follows x-fal-order-properties.
+// enable_safety_checker re-read on 2026-12-11
+// (sha256 cefcb146201c013de7770adb10c2e89c4de3fee004a38a7dfa3138047b17d303).
 // Docs: https://fal.ai/models/elevenlabs/music/v2.5/api
 export const FalElevenlabsMusicV2p5RequestSchema = z.object({
   prompt: z
@@ -10032,6 +10072,12 @@ export const FalElevenlabsMusicV2p5RequestSchema = z.object({
     .nullable()
     .optional()
     .describe("The text prompt describing the music to generate"),
+  enable_safety_checker: z
+    .boolean()
+    .default(true)
+    .describe(
+      "Check input content for safety. Disabling requires account authorization."
+    ),
   composition_plan:
     FalElevenlabsMusicV2p5MusicV2CompositionPlanSchema.nullable()
       .optional()
@@ -12925,7 +12971,10 @@ const FalMurekaModelAliasSchema = z
     "Expected a listed model or a versioned Mureka alias (e.g. mureka-10)"
   );
 
-// Mureka instrumental generation.
+// Mureka instrumental generation. output_format and enable_safety_checker
+// re-read from the live queue OpenAPI on 2026-12-11
+// (sha256 f6fce2d02e1f890305e88c96928a817643d2d1bcfb37b93e759b961d814ebe06).
+// Docs: https://fal.ai/models/mureka/api/generate/instrumental/api
 export const FalMurekaApiGenerateInstrumentalRequestSchema = z
   .object({
     model: z
@@ -12950,6 +12999,18 @@ export const FalMurekaApiGenerateInstrumentalRequestSchema = z
       .describe(
         "Instrumental ID returned by /files/upload with purpose='instrumental'. Provide exactly one of instrumental_id or prompt."
       ),
+    output_format: z
+      .enum(["mp3", "wav", "flac"])
+      .default("mp3")
+      .describe(
+        "Audio format of the returned file. mp3 is compressed; wav and flac are lossless and much larger."
+      ),
+    enable_safety_checker: z
+      .boolean()
+      .default(true)
+      .describe(
+        "Authorized callers may set false to request relaxed screening."
+      ),
   })
   .refine((p) => (p.prompt != null) !== (p.instrumental_id != null), {
     path: ["prompt"],
@@ -12964,7 +13025,12 @@ export type FalMurekaApiGenerateInstrumentalParsedRequest = z.output<
   typeof FalMurekaApiGenerateInstrumentalRequestSchema
 >;
 
-// Mureka song generation.
+// Mureka song generation. output_format, enable_safety_checker and duration
+// re-read from the live queue OpenAPI on 2026-12-11
+// (sha256 7051040d90849766a6403de8e8573537ac13cf4d22002621dd74d7286748d7d5).
+// The duration's mureka-9.5-only rule is prose upstream, so it stays in the
+// description rather than a refinement.
+// Docs: https://fal.ai/models/mureka/api/generate/song/api
 export const FalMurekaApiGenerateSongRequestSchema = z
   .object({
     model: z
@@ -13042,6 +13108,28 @@ export const FalMurekaApiGenerateSongRequestSchema = z
       .optional()
       .describe(
         "Melody ID returned by /files/upload with purpose='melody'. This cannot be combined with prompt, reference_id, or vocal_id."
+      ),
+    output_format: z
+      .enum(["mp3", "wav", "flac"])
+      .default("mp3")
+      .describe(
+        "Audio format of the returned file. mp3 is compressed; wav and flac are lossless and much larger."
+      ),
+    enable_safety_checker: z
+      .boolean()
+      .default(true)
+      .describe(
+        "Authorized callers may set false to request relaxed screening."
+      ),
+    duration: z
+      .number()
+      .int()
+      .min(120)
+      .max(300)
+      .nullable()
+      .optional()
+      .describe(
+        "Target song duration in seconds. Supported only by model 9.5. If omitted, the model determines the duration automatically. The length of the lyrics also affects the target duration."
       ),
   })
   .refine((p) => p.lyrics != null || p.prompt != null, {

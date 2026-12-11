@@ -12,6 +12,8 @@ import {
 } from "../../packages/provider/cost/src/slugs";
 
 // Live OpenAPI 2026-10-15: enable_safety_checker removed from the archived input.
+// Live OpenAPI 2026-12-11: enable_safety_checker is back, with output_format and
+// duration (tests/unit/fal-audio-live-schema-widening.test.ts).
 const endpoint = "mureka/api/generate/song";
 // The recorded call. Prompt reused from
 // tests/integration/fal-minimax-music-3.test.ts; mureka-7.6 is the cheapest

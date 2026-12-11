@@ -616,6 +616,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Widen eight audio and music request schemas to the optional inputs fal's live queue OpenAPI lists, re-read on 2026-12-11 (ac-38j59r). `run.mureka.api.generate.song` takes `output_format` (`mp3`, the default, `wav` or `flac`), `duration` (whole seconds from 120 to 300; upstream documents it for `mureka-9.5` only, which the schema leaves to its description) and `enable_safety_checker`. `run.mureka.api.generate.instrumental` takes `output_format` and `enable_safety_checker`. `run.google.gemini3p8FlashTts`, `run.google.gemini3p8FlashLiteTts`, `run.elevenlabs.tts.elevenV4Turbo`, `run.elevenlabs.tts.elevenV4`, `run.google.lyria3p5` and `run.elevenlabs.music.v2p5` take `enable_safety_checker` (default `true`). Both Gemini TTS schemas are strict, so their `.schema` rejected the field before. `pnpm run check:fal-schema-drift` reports no MISSING field on any of the eight. Not breaking: every new field is optional.
+
 - **Breaking:** `bria/guided-remove-background` requires `image_url`
   (ac-j3d6ki.1). fal's live queue OpenAPI Input defaults it to Bria's own
   sample photo, and the schema mirrored that default, so a request without a

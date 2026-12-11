@@ -13,7 +13,8 @@ import {
 } from "../../packages/provider/cost/src/slugs";
 
 // Pinned against the live queue OpenAPI read on 2026-10-08
-// (sha256 ba750092e132d055203a8475ce3aaddeee1683cc9ec0153368a476a9319a7ee3).
+// (sha256 ba750092e132d055203a8475ce3aaddeee1683cc9ec0153368a476a9319a7ee3);
+// enable_safety_checker re-read on 2026-12-11.
 const endpoint = "elevenlabs/music/v2.5";
 const recorded = {
   prompt:
@@ -29,6 +30,7 @@ describe("ElevenLabs Music v2.5 contract", () => {
   it("describes the documented fields in order", () => {
     expect(Object.keys(schema.shape)).toEqual([
       "prompt",
+      "enable_safety_checker",
       "composition_plan",
       "music_length_ms",
       "force_instrumental",
@@ -37,6 +39,9 @@ describe("ElevenLabs Music v2.5 contract", () => {
     ]);
     expect(schema.shape.prompt.description).toBe(
       "The text prompt describing the music to generate"
+    );
+    expect(schema.shape.enable_safety_checker.description).toBe(
+      "Check input content for safety. Disabling requires account authorization."
     );
     expect(schema.shape.composition_plan.description).toBe(
       "The chunk-based composition plan for the music"
@@ -61,6 +66,7 @@ describe("ElevenLabs Music v2.5 contract", () => {
 
   it("accepts an empty body and fills documented defaults", () => {
     expect(schema.parse({})).toEqual({
+      enable_safety_checker: true,
       force_instrumental: false,
       output_format: "mp3_48000_192",
     });

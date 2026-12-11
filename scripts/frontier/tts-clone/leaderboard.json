@@ -1,0 +1,68 @@
+{
+  "leaderboardId": "AA-Speech-Arena Controlled Voice",
+  "sourceUrl": "https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice",
+  "capturedOn": "2026-12-11",
+  "methodology": "Ranks voice cloning models on speaking from a controlled reference voice, by Elo from blind pairwise user comparisons in the Speech Arena.",
+  "entries": [
+    {
+      "rank": 1,
+      "model": "Qwen-Audio-3.1-TTS-Plus",
+      "creator": "Alibaba",
+      "elo": 1214
+    },
+    {
+      "rank": 2,
+      "model": "Seed TTS 3.0",
+      "creator": "ByteDance Seed",
+      "elo": 1213
+    },
+    {
+      "rank": 3,
+      "model": "HeyGen Voice",
+      "creator": "HeyGen",
+      "elo": 1187
+    },
+    {
+      "rank": 4,
+      "model": "HeyGen Voice Turbo",
+      "creator": "HeyGen",
+      "elo": 1184
+    },
+    {
+      "rank": 5,
+      "model": "Qwen-Audio-3.1-TTS-Flash",
+      "creator": "Alibaba",
+      "elo": 1183
+    },
+    {
+      "rank": 6,
+      "model": "Simba 3.5",
+      "creator": "SpeechifyAI",
+      "elo": 1180
+    },
+    {
+      "rank": 7,
+      "model": "Fish Audio S3 Pro",
+      "creator": "Fish Audio",
+      "elo": 1176
+    },
+    {
+      "rank": 8,
+      "model": "Eleven v4",
+      "creator": "ElevenLabs",
+      "elo": 1157
+    },
+    {
+      "rank": 9,
+      "model": "Sonic 3.6",
+      "creator": "Cartesia",
+      "elo": 1157
+    },
+    {
+      "rank": 10,
+      "model": "Eleven v4 Turbo",
+      "creator": "ElevenLabs",
+      "elo": 1156
+    }
+  ]
+}

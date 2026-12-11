@@ -57,6 +57,7 @@ import {
   XaiVideoGenerateRequestSchema,
 } from "@apicity/xai/zod";
 import { AlibabaVideoSynthesisRequestSchema } from "@apicity/alibaba/zod";
+import { ElevenLabsTextToSpeechRequestSchema } from "@apicity/elevenlabs/zod";
 import { resolveEndpointFn } from "../../packages/cli/src/registry";
 import {
   zodToJsonSchema,
@@ -138,6 +139,51 @@ const R2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [10, "Dreamina Seedance 2.5 Flash (720p)", "ByteDance Seed", 1130],
 ];
 const I2V_UNMAPPED = ["Utopai X", "Boreal-H3", "HiDream-O1-Video-1.1"];
+
+const TTS_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
+  [1, "Qwen-Audio-3.1-TTS-Plus", "Alibaba", 1355],
+  [2, "Eleven v4 Turbo", "ElevenLabs", 1346],
+  [3, "Eleven v4", "ElevenLabs", 1341],
+  [4, "Fish Audio S3 Pro", "Fish Audio", 1337],
+  [5, "StepAudio 3 TTS", "StepFun", 1308],
+  [6, "Sonic 3.6", "Cartesia", 1296],
+  [7, "Simba 3.5", "SpeechifyAI", 1296],
+  [8, "Gemini 3.8 Flash TTS", "Google", 1286],
+  [9, "Lightning V3.1 Pro (Oct 2026)", "Smallest.ai", 1282],
+  [10, "Fish Audio Drama 3", "Fish Audio", 1280],
+];
+const TTS_UNMAPPED = [
+  "Qwen-Audio-3.1-TTS-Plus",
+  "Fish Audio S3 Pro",
+  "StepAudio 3 TTS",
+  "Sonic 3.6",
+  "Simba 3.5",
+  "Lightning V3.1 Pro (Oct 2026)",
+  "Fish Audio Drama 3",
+];
+
+const TTS_CLONE_SEED: ReadonlyArray<readonly [number, string, string, number]> =
+  [
+    [1, "Qwen-Audio-3.1-TTS-Plus", "Alibaba", 1214],
+    [2, "Seed TTS 3.0", "ByteDance Seed", 1213],
+    [3, "HeyGen Voice", "HeyGen", 1187],
+    [4, "HeyGen Voice Turbo", "HeyGen", 1184],
+    [5, "Qwen-Audio-3.1-TTS-Flash", "Alibaba", 1183],
+    [6, "Simba 3.5", "SpeechifyAI", 1180],
+    [7, "Fish Audio S3 Pro", "Fish Audio", 1176],
+    [8, "Eleven v4", "ElevenLabs", 1157],
+    [9, "Sonic 3.6", "Cartesia", 1157],
+    [10, "Eleven v4 Turbo", "ElevenLabs", 1156],
+  ];
+const TTS_CLONE_UNMAPPED = [
+  "Qwen-Audio-3.1-TTS-Plus",
+  "Seed TTS 3.0",
+  "Qwen-Audio-3.1-TTS-Flash",
+  "Simba 3.5",
+  "Fish Audio S3 Pro",
+  "Sonic 3.6",
+  "Eleven v4 Turbo",
+];
 
 /** KIE field names that carry media rather than a setting. */
 const KIE_MEDIA_FIELD =
@@ -388,6 +434,27 @@ function kieVideoTaskModels(): Record<"t2v" | "v2v" | "r2v", Set<string>> {
 }
 
 /**
+ * KIE audio ids that synthesize speech from text or dialogue turns, excluding
+ * audio isolation and sound-effect endpoints. None currently accept a
+ * reference audio clip for controlled voice cloning.
+ */
+function kieAudioTtsModels(): Set<string> {
+  const tts = new Set<string>();
+  for (const [id, schema] of Object.entries(modelInputSchemas)) {
+    if (schema.type !== "audio") continue;
+    if (id.includes("sound-effect") || "audio_url" in schema.fields) continue;
+    if (
+      "text" in schema.fields ||
+      "dialogue_turns" in schema.fields ||
+      "dialogue" in schema.fields
+    ) {
+      tts.add(id);
+    }
+  }
+  return tts;
+}
+
+/**
  * Google Flow models whose POST /videos branch declares a reference image
  * slot (R2V) or a source video slot (the Omni Flash V2V edit).
  */
@@ -460,6 +527,46 @@ function falLeafMakesImageFromText(
   );
 }
 
+/**
+ * A fal TTS leaf accepts spoken text (or dialogue prompt/turns) to synthesize
+ * speech.
+ */
+function falLeafSynthesizesSpeech(
+  fal: Record<string, unknown>,
+  dotPath: string
+): boolean {
+  const schema = resolveEndpointFn(fal, "POST", dotPath)?.schema;
+  if (schema === undefined) return false;
+  const inputs = Object.keys(
+    (zodToJsonSchema(schema).properties ?? {}) as JsonSchema
+  );
+  return (
+    inputs.includes("text") ||
+    (inputs.includes("prompt") && inputs.includes("voice"))
+  );
+}
+
+/**
+ * A fal controlled-voice / voice-cloning leaf declares a reference audio input
+ * to clone a target speaker directly.
+ */
+function falLeafClonesVoice(
+  fal: Record<string, unknown>,
+  dotPath: string
+): boolean {
+  const schema = resolveEndpointFn(fal, "POST", dotPath)?.schema;
+  if (schema === undefined) return false;
+  const inputs = Object.keys(
+    (zodToJsonSchema(schema).properties ?? {}) as JsonSchema
+  );
+  return (
+    inputs.includes("text") &&
+    inputs.some((name) =>
+      /reference_audio|speaker_audio|voice_audio/.test(name)
+    )
+  );
+}
+
 function liveRegistry() {
   const kieZod = readFileSync(
     path.join(repoRoot, "packages/provider/kie/src/zod.ts"),
@@ -488,6 +595,7 @@ function liveRegistry() {
   const kieCreateTask = kieCreateTaskModels();
   const kieImage = kieImageTaskModels();
   const kieVideo = kieVideoTaskModels();
+  const kieTts = kieAudioTtsModels();
   const googleflowVideos = new Set(
     readConstArray(googleflowZod, "VIDEOS_ENUMERATED_MODELS")
   );
@@ -777,6 +885,25 @@ function liveRegistry() {
           entry.modelId === "gemini-omni-1.2-flash" ||
           entry.modelId === "gemini-omni-1.1-flash-preview"
         );
+      }
+      return false;
+    }
+    if (type === "tts" || type === "tts-clone") {
+      if (entry.modelId === undefined) return false;
+      if (
+        entry.provider === "kie" &&
+        entry.dotPath === "api.v1.jobs.createTask"
+      ) {
+        return type === "tts" && kieTts.has(entry.modelId);
+      }
+      if (
+        entry.provider === "elevenlabs" &&
+        entry.dotPath === "v1.textToSpeech"
+      ) {
+        return ElevenLabsTextToSpeechRequestSchema.safeParse({
+          text: "frontier",
+          model_id: entry.modelId,
+        }).success;
       }
       return false;
     }
@@ -1573,6 +1700,207 @@ describe("frontier video snapshots", () => {
   });
 });
 
+describe("frontier speech snapshots", () => {
+  const tts = frontierFiles("tts");
+  const ttsClone = frontierFiles("tts-clone");
+
+  it("pins the tts and tts-clone top-10 snapshots and unmapped models", () => {
+    expect(structuralProblems()).toEqual([]);
+    expect(tts.snapshot.capturedOn).toBe("2026-12-11");
+    expect(ttsClone.snapshot.capturedOn).toBe("2026-12-11");
+    expect(
+      tts.snapshot.entries.map((entry) => [
+        entry.rank,
+        entry.model,
+        entry.creator,
+        entry.elo,
+      ])
+    ).toEqual(TTS_SEED);
+    expect(
+      ttsClone.snapshot.entries.map((entry) => [
+        entry.rank,
+        entry.model,
+        entry.creator,
+        entry.elo,
+      ])
+    ).toEqual(TTS_CLONE_SEED);
+
+    const unmappedOf = (map: Record<string, EndpointRecord[]>) =>
+      Object.entries(map)
+        .filter(([, list]) => list.length === 0)
+        .map(([model]) => model);
+    expect(unmappedOf(tts.endpointMap)).toEqual(TTS_UNMAPPED);
+    expect(unmappedOf(ttsClone.endpointMap)).toEqual(TTS_CLONE_UNMAPPED);
+  });
+
+  it("resolves every mapped tts and tts-clone endpoint against live provider registries and pricing", () => {
+    const ctx = liveRegistry();
+    expect(resolutionProblems("tts", tts.endpointMap, ctx)).toEqual([]);
+    expect(resolutionProblems("tts-clone", ttsClone.endpointMap, ctx)).toEqual(
+      []
+    );
+
+    const fal = createFal({ apiKey: "frontier" }) as unknown as Record<
+      string,
+      unknown
+    >;
+    for (const entries of Object.values(tts.endpointMap)) {
+      for (const entry of entries) {
+        if (entry.provider === "fal") {
+          expect(
+            falLeafSynthesizesSpeech(fal, entry.dotPath),
+            entry.dotPath
+          ).toBe(true);
+        }
+        expect(() => frontierPrice(entry)).not.toThrow();
+      }
+    }
+    for (const entries of Object.values(ttsClone.endpointMap)) {
+      for (const entry of entries) {
+        if (entry.provider === "fal") {
+          expect(falLeafClonesVoice(fal, entry.dotPath), entry.dotPath).toBe(
+            true
+          );
+        }
+        expect(() => frontierPrice(entry)).not.toThrow();
+      }
+    }
+
+    // fal ElevenLabs TTS leaves accept only preset voice names, not reference
+    // audio clips, so they stay off tts-clone.
+    expect(falLeafClonesVoice(fal, "elevenlabs.tts.elevenV4")).toBe(false);
+    expect(falLeafClonesVoice(fal, "elevenlabs.tts.elevenV4Turbo")).toBe(false);
+    expect(falLeafClonesVoice(fal, "heygen.heygenVoice")).toBe(true);
+    expect(falLeafClonesVoice(fal, "heygen.heygenVoice.turbo")).toBe(true);
+  });
+
+  it("sorts KIE audio ids into the tts registry and checks ElevenLabs TTS schema support", () => {
+    const kieTts = kieAudioTtsModels();
+    expect(kieTts.has("google/gemini-3-8-flash-tts")).toBe(true);
+    expect(kieTts.has("elevenlabs/text-to-speech-multilingual-v2")).toBe(true);
+    expect(kieTts.has("elevenlabs/audio-isolation")).toBe(false);
+    expect(kieTts.has("elevenlabs/sound-effect-v2")).toBe(false);
+
+    // ElevenLabs v1.textToSpeech accepts eleven_v4 via its versioned alias
+    // hatch, while eleven_v4_turbo is currently rejected by the schema.
+    expect(
+      ElevenLabsTextToSpeechRequestSchema.safeParse({
+        text: "Hello",
+        model_id: "eleven_v4",
+      }).success
+    ).toBe(true);
+    expect(
+      ElevenLabsTextToSpeechRequestSchema.safeParse({
+        text: "Hello",
+        model_id: "eleven_v4_turbo",
+      }).success
+    ).toBe(false);
+
+    const ctx = liveRegistry();
+    expect(
+      resolutionProblems(
+        "tts",
+        {
+          "Eleven v4 Turbo": [
+            {
+              provider: "elevenlabs",
+              dotPath: "v1.textToSpeech",
+              modelId: "eleven_v4_turbo",
+            },
+          ],
+        },
+        ctx
+      )
+    ).toEqual([
+      '"Eleven v4 Turbo"[0] elevenlabs v1.textToSpeech model eleven_v4_turbo is not in the elevenlabs tts model registry',
+    ]);
+    expect(
+      resolutionProblems(
+        "tts-clone",
+        {
+          "Gemini 3.8 Flash TTS": [
+            {
+              provider: "kie",
+              dotPath: "api.v1.jobs.createTask",
+              modelId: "google/gemini-3-8-flash-tts",
+            },
+          ],
+        },
+        ctx
+      )
+    ).toEqual([
+      '"Gemini 3.8 Flash TTS"[0] kie api.v1.jobs.createTask model google/gemini-3-8-flash-tts is not in the kie tts-clone model registry',
+    ]);
+  });
+
+  it("maps exact tts and tts-clone endpoints and keeps older model versions unmapped", () => {
+    expect(tts.endpointMap["Eleven v4 Turbo"]).toEqual([
+      {
+        provider: "fal",
+        dotPath: "elevenlabs.tts.elevenV4Turbo",
+        pricingKey: "elevenlabs/tts/eleven-v4-turbo",
+      },
+    ]);
+    expect(tts.endpointMap["Eleven v4"]).toEqual([
+      {
+        provider: "fal",
+        dotPath: "elevenlabs.tts.elevenV4",
+        pricingKey: "elevenlabs/tts/eleven-v4",
+      },
+      {
+        provider: "elevenlabs",
+        dotPath: "v1.textToSpeech",
+        modelId: "eleven_v4",
+      },
+    ]);
+    expect(tts.endpointMap["Gemini 3.8 Flash TTS"]).toEqual([
+      {
+        provider: "fal",
+        dotPath: "google.gemini3p8FlashTts",
+        pricingKey: "google/gemini-3.8-flash-tts",
+      },
+      {
+        provider: "kie",
+        dotPath: "api.v1.jobs.createTask",
+        modelId: "google/gemini-3-8-flash-tts",
+      },
+    ]);
+
+    expect(ttsClone.endpointMap["HeyGen Voice"]).toEqual([
+      {
+        provider: "fal",
+        dotPath: "heygen.heygenVoice",
+        pricingKey: "heygen/heygen-voice",
+        note: "Pass reference_audio_url to clone a single speaker (only the first 3 minutes are used); omitting it selects a public voice.",
+      },
+    ]);
+    expect(ttsClone.endpointMap["HeyGen Voice Turbo"]).toEqual([
+      {
+        provider: "fal",
+        dotPath: "heygen.heygenVoice.turbo",
+        pricingKey: "heygen/heygen-voice/turbo",
+        note: "Pass reference_audio_url to clone a single speaker (only the first 3 minutes are used); omitting it selects a public voice.",
+      },
+    ]);
+    expect(ttsClone.endpointMap["Eleven v4"]).toEqual([
+      {
+        provider: "elevenlabs",
+        dotPath: "v1.textToSpeech",
+        modelId: "eleven_v4",
+        note: "Two-step cloning: create a cloned voice with v1.voices.add (instant) or v1.voices.pvc (professional), then pass its voiceId to v1.textToSpeech.",
+      },
+    ]);
+
+    // Older versions (fal alibaba.qwenAudio3Tts = 3.0 Flash; fal
+    // bytedance.seedSpeech.tts.v2 = v2) are never aliased as 3.1 or 3.0.
+    expect(tts.endpointMap["Qwen-Audio-3.1-TTS-Plus"]).toEqual([]);
+    expect(ttsClone.endpointMap["Qwen-Audio-3.1-TTS-Plus"]).toEqual([]);
+    expect(ttsClone.endpointMap["Qwen-Audio-3.1-TTS-Flash"]).toEqual([]);
+    expect(ttsClone.endpointMap["Seed TTS 3.0"]).toEqual([]);
+    expect(ttsClone.endpointMap["Eleven v4 Turbo"]).toEqual([]);
+  });
+});
+
 describe("frontier generated registry", () => {
   it("keeps data.ts equal to a fresh render and FRONTIER equal to the JSON", async () => {
     const rendered = await renderFrontierModule();
@@ -1587,7 +1915,15 @@ describe("frontier generated registry", () => {
     for (const entry of FRONTIER.i2v.entries) {
       expect(entry.endpoints).toEqual(endpointMap[entry.model]);
     }
-    for (const type of ["t2i", "i2i", "t2v", "v2v", "r2v"] as const) {
+    for (const type of [
+      "t2i",
+      "i2i",
+      "t2v",
+      "v2v",
+      "r2v",
+      "tts",
+      "tts-clone",
+    ] as const) {
       const files = frontierFiles(type);
       expect(FRONTIER[type].entries.map((entry) => entry.model)).toEqual(
         files.snapshot.entries.map((entry) => entry.model)
@@ -1703,19 +2039,26 @@ describe("frontier generated registry", () => {
     for (const info of FRONTIER_TYPES) {
       expect(FRONTIER[info.type].metric).toEqual(info.metric);
     }
-    for (const type of ["t2i", "i2i", "t2v", "i2v", "v2v", "r2v"] as const) {
+    for (const type of [
+      "t2i",
+      "i2i",
+      "t2v",
+      "i2v",
+      "v2v",
+      "r2v",
+      "tts",
+      "tts-clone",
+    ] as const) {
       const { snapshot } = frontierFiles(type);
       expect(
         FRONTIER[type].entries.map((entry) => [entry.score, entry.elo])
       ).toEqual(snapshot.entries.map((entry) => [entry.elo, entry.elo]));
       for (const row of frontier(type)) expect(row.score).toBe(row.elo);
     }
-    // The audio and music types are empty slots until their snapshots land.
+    // The remaining audio and music types are empty slots until their snapshots land.
     const empty = [
       "stt",
       "stt-streaming",
-      "tts",
-      "tts-clone",
       "s2s",
       "music-vocal",
       "music-instrumental",
@@ -1760,8 +2103,8 @@ describe("frontier generated registry", () => {
     ]) {
       expect(doc).toContain(heading);
     }
-    // Image and video boards have data; the seven audio and music slots
-    // link their leaderboard and say there is no data yet.
+    // Image, video, and TTS boards have data; the remaining five audio and
+    // music slots link their leaderboard and say there is no data yet.
     const images = doc.slice(0, doc.indexOf("## speech-to-text (`stt`)"));
     expect(images).not.toContain("no data yet");
     for (const [heading, link] of [
@@ -1772,14 +2115,6 @@ describe("frontier generated registry", () => {
       [
         "## speech-to-text-streaming (`stt-streaming`)",
         "[AA-WER Streaming](https://artificialanalysis.ai/speech-to-text/streaming)",
-      ],
-      [
-        "## text-to-speech (`tts`)",
-        "[AA-Speech-Arena Provider Voice](https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice)",
-      ],
-      [
-        "## text-to-speech-controlled-voice (`tts-clone`)",
-        "[AA-Speech-Arena Controlled Voice](https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice)",
       ],
       [
         "## speech-to-speech (`s2s`)",
@@ -1796,6 +2131,27 @@ describe("frontier generated registry", () => {
     ]) {
       expect(doc).toContain(`${heading}\n\n${link}\n\nno data yet\n`);
     }
+    const ttsSection = doc.slice(
+      doc.indexOf("## text-to-speech (`tts`)"),
+      doc.indexOf("## speech-to-speech (`s2s`)")
+    );
+    expect(ttsSection).not.toContain("no data yet");
+    expect(ttsSection).toContain("provider-voice),\ncaptured 2026-12-11");
+    expect(ttsSection).toContain("controlled-voice),\ncaptured 2026-12-11");
+    expect(ttsSection).toContain("fal `elevenlabs.tts.elevenV4Turbo`");
+    expect(ttsSection).toContain("fal `elevenlabs.tts.elevenV4`");
+    expect(ttsSection).toContain("elevenlabs `eleven_v4`");
+    expect(ttsSection).toContain("fal `google.gemini3p8FlashTts`");
+    expect(ttsSection).toContain("kie `google/gemini-3-8-flash-tts`");
+    expect(ttsSection).toContain("fal `heygen.heygenVoice`");
+    expect(ttsSection).toContain("fal `heygen.heygenVoice.turbo`");
+    expect(ttsSection).toContain("0.00004 USD/character");
+    expect(ttsSection).toContain("0.00008 USD/character");
+    expect(ttsSection).toContain("0.000045 USD/character");
+    expect(ttsSection).toContain("0.00003 USD/character");
+    expect(ttsSection).toContain("0.000004 USD/character");
+    expect(ttsSection).toContain("reference_audio_url");
+    expect(ttsSection).toContain("v1.voices.add");
     const derived = doc.slice(doc.indexOf("## reference-to-video"));
     expect(derived).toContain(
       "[AA-Video-T2V v2.1](https://artificialanalysis.ai/video/leaderboard/text-to-video)\nand\n[AA-Video-I2V v2.1](https://artificialanalysis.ai/video/leaderboard/image-to-video),\ncaptured 2026-12-10. Derived:"

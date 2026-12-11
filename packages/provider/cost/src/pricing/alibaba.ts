@@ -28,6 +28,7 @@ const wan30VideoSource = { ...source, asOf: "2026-11-21" };
 // rule: a Chinese character (Han script, which also covers Japanese kanji and
 // Korean hanja) counts as 2, any other character as 1, and SSML tags are not
 // counted. A request with no text falls back to costHints.characters.
+const HAN = /\p{Script=Han}/u;
 const ttsCharacters = (
   p: Record<string, unknown>,
   hints?: CostHints
@@ -38,10 +39,24 @@ const ttsCharacters = (
     const declared = asNumber(hints?.characters);
     return declared !== undefined && declared > 0 ? declared : undefined;
   }
-  const spoken =
-    input?.enable_ssml === true ? text.replace(/<[^>]*>/g, "") : text;
+  // One linear pass; with enable_ssml, characters from "<" to the next ">"
+  // belong to a tag and are skipped.
+  const ssml = input?.enable_ssml === true;
   let count = 0;
-  for (const ch of spoken) count += /\p{Script=Han}/u.test(ch) ? 2 : 1;
+  let inTag = false;
+  for (const ch of text) {
+    if (ssml) {
+      if (inTag) {
+        if (ch === ">") inTag = false;
+        continue;
+      }
+      if (ch === "<") {
+        inTag = true;
+        continue;
+      }
+    }
+    count += HAN.test(ch) ? 2 : 1;
+  }
   return count > 0 ? count : undefined;
 };
 

@@ -58,26 +58,21 @@ registry rows (`kie`, `xai`) take a per-request OTP: [docs/paygate.md](docs/payg
 ## Frontier models
 
 ```bash
-apicity frontier                    # the 13 types: t2i, i2i, t2v, i2v, v2v, r2v,
-                                    # stt, stt-streaming, tts, tts-clone, s2s,
-                                    # music-vocal, music-instrumental
+apicity frontier                    # 13 types: t2i, i2i, t2v, i2v, v2v, r2v, stt, stt-streaming,
+                                    # tts, tts-clone, s2s, music-vocal, music-instrumental
 apicity frontier i2v                # top 10 image-to-video models, the call, and the price
-apicity frontier tts                # top 10 text-to-speech models
-apicity frontier t2i --provider kie
+apicity frontier tts --provider elevenlabs
 ```
 
 ```ts
 import { frontier } from "@apicity/cost";
 frontier("i2v");
-frontier("music-vocal");
 frontier("t2i", { provider: "fal" });
 ```
 
 A committed snapshot of the Artificial Analysis leaderboards, top 10 per type,
-never fetched at runtime. Image, video, text-to-speech and music boards rank by
-Elo, speech-to-text by word error rate (lower is better), speech-to-speech by a
-0-100 index. [docs/frontier.md](docs/frontier.md) has the current ranking and
-the refresh procedure.
+never fetched at runtime. [docs/frontier.md](docs/frontier.md) has the current
+ranking and the refresh procedure.
 
 ## Library
 

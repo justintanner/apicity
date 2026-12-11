@@ -1,0 +1,68 @@
+{
+  "leaderboardId": "AA-WER v2.2",
+  "sourceUrl": "https://artificialanalysis.ai/speech-to-text/non-streaming",
+  "capturedOn": "2026-12-11",
+  "methodology": "Ranks non-streaming speech-to-text models by word error rate (%) across the Artificial Analysis AA-WER v2.2 transcription datasets; lower is better.",
+  "entries": [
+    {
+      "rank": 1,
+      "model": "Fun-Realtime-ASR-preview",
+      "creator": "Alibaba",
+      "score": 1.73
+    },
+    {
+      "rank": 2,
+      "model": "MAI-Transcribe-2.5",
+      "creator": "Microsoft AI",
+      "score": 1.95
+    },
+    {
+      "rank": 3,
+      "model": "Scribe v3",
+      "creator": "ElevenLabs",
+      "score": 1.95
+    },
+    {
+      "rank": 4,
+      "model": "Xing Audio ASR",
+      "creator": "China Telecom AI",
+      "score": 2
+    },
+    {
+      "rank": 5,
+      "model": "MAI-Transcribe-2",
+      "creator": "Microsoft AI",
+      "score": 2.04
+    },
+    {
+      "rank": 6,
+      "model": "Zoom Scribe V2.1 Pro",
+      "creator": "Zoom",
+      "score": 2.06
+    },
+    {
+      "rank": 7,
+      "model": "Voxtral Small Transcribe 3",
+      "creator": "Mistral",
+      "score": 2.09
+    },
+    {
+      "rank": 8,
+      "model": "Scribe v2",
+      "creator": "ElevenLabs",
+      "score": 2.18
+    },
+    {
+      "rank": 9,
+      "model": "Gemini Transcribe 1",
+      "creator": "Google",
+      "score": 2.18
+    },
+    {
+      "rank": 10,
+      "model": "Voxtral Mini Transcribe 3",
+      "creator": "Mistral",
+      "score": 2.22
+    }
+  ]
+}

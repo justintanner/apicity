@@ -57,17 +57,18 @@ describe("apicity frontier", () => {
     expect(table).toContain("8/10");
     expect(table).toContain("10/10");
     expect(table).toMatch(/derived\s+2026-12-10\s+10\/10\s+elo$/m);
-    // The image and video boards all have data.
-    for (const line of lines.slice(1, 7)) {
+    // All thirteen boards now have committed top-10 snapshots.
+    for (const line of lines.slice(1)) {
       expect(line).not.toContain("0/0");
+    }
+    for (const line of lines.slice(1, 7)) {
       expect(line).toMatch(/\selo$/);
     }
-    // TTS and music boards have data; the remaining speech boards are empty slots.
     expect(table).toMatch(
-      /^stt\s+speech-to-text\s+AA-WER v2\.2\s+-\s+0\/0\s+wer \(%\)$/m
+      /^stt\s+speech-to-text\s+AA-WER v2\.2\s+2026-12-11\s+1\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
-      /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+-\s+0\/0\s+wer \(%\)$/m
+      /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+2026-12-11\s+0\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
       /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+2026-12-11\s+3\/10\s+elo$/m
@@ -76,7 +77,7 @@ describe("apicity frontier", () => {
       /^tts-clone\s+text-to-speech-controlled-voice\s+AA-Speech-Arena Controlled Voice\s+2026-12-11\s+3\/10\s+elo$/m
     );
     expect(table).toMatch(
-      /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+-\s+0\/0\s+index$/m
+      /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+2026-12-11\s+1\/10\s+index$/m
     );
     expect(table).toMatch(
       /^music-vocal\s+music-generation-vocal\s+AA-Music-Vocal v1\.1\s+2026-12-11\s+5\/10\s+elo$/m
@@ -104,7 +105,18 @@ describe("apicity frontier", () => {
       metric: { key: "elo", label: "Elo", higherIsBetter: true },
     });
     expect(envelope.data.find((row) => row.type === "stt")).toMatchObject({
-      models: "0/0",
+      models: "1/10",
+      metric: {
+        key: "wer",
+        label: "WER (%)",
+        unit: "%",
+        higherIsBetter: false,
+      },
+    });
+    expect(
+      envelope.data.find((row) => row.type === "stt-streaming")
+    ).toMatchObject({
+      models: "0/10",
       metric: {
         key: "wer",
         label: "WER (%)",
@@ -113,27 +125,122 @@ describe("apicity frontier", () => {
       },
     });
     expect(envelope.data.find((row) => row.type === "s2s")).toMatchObject({
+      models: "1/10",
       metric: { key: "index", label: "Index", higherIsBetter: true },
     });
   });
 
-  it("prints an empty board's metric column and says it has no data", async () => {
-    const table = capture();
+  it("prints stt and its asr alias with WER (%) scores, JSON fields, and unmapped models", async () => {
+    const canonical = capture();
+    const alias = capture();
     await expect(
-      runMain(["frontier", "asr"], table.writer, {
+      runMain(["frontier", "stt"], canonical.writer, {
         stdoutIsTTY: true,
         env: {},
       })
     ).resolves.toBe(0);
-    const text = table.out.join("\n");
-    expect(text.split("\n")[0]).toMatch(
+    await expect(
+      runMain(["frontier", "asr"], alias.writer, {
+        stdoutIsTTY: true,
+        env: {},
+      })
+    ).resolves.toBe(0);
+    expect(canonical.err).toEqual([]);
+    expect(alias.err).toEqual([]);
+    expect(alias.out).toEqual(canonical.out);
+
+    const table = canonical.out.join("\n");
+    expect(table.split("\n")[0]).toMatch(
       /^rank\s+model\s+wer \(%\)\s+provider\s+dotPath\s+modelId\s+price\s+configured$/
     );
-    expect(text).toContain("no data yet");
+    expect(table).not.toContain("no data yet");
+    expect(table).toMatch(
+      /^8\s+Scribe v2\s+2\.18%\s+elevenlabs\s+v1\.speechToText\s+scribe_v2\s+0\.0000611111 USD\/s\s+no$/m
+    );
+    expect(table).toMatch(
+      /^8\s+Scribe v2\s+2\.18%\s+fal\s+falAi\.elevenlabs\.speechToText\.scribeV2\s+-\s+0\.0001333333-0\.0001733333 USD\/s\s+no$/m
+    );
+    expect(table).toContain(
+      "not yet in apicity: Fun-Realtime-ASR-preview, MAI-Transcribe-2.5, Scribe v3, Xing Audio ASR, MAI-Transcribe-2, Zoom Scribe V2.1 Pro, Voxtral Small Transcribe 3, Gemini Transcribe 1, Voxtral Mini Transcribe 3"
+    );
 
     const json = capture();
     await expect(
-      runMain(["frontier", "speech-to-speech", "--json"], json.writer, {
+      runMain(["frontier", "asr", "--json"], json.writer, {
+        stdoutIsTTY: true,
+        env: {},
+      })
+    ).resolves.toBe(0);
+    expect(json.err).toEqual([]);
+    const envelope = JSON.parse(json.out.join("\n")) as {
+      ok: boolean;
+      data: Array<{
+        rank: number;
+        model: string;
+        score: number;
+        elo?: number;
+        metric: string;
+        provider: string;
+        dotPath: string;
+        modelId: string;
+        price: { unit: string; min?: number; max?: number } | null;
+      }>;
+    };
+    expect(envelope.ok).toBe(true);
+    expect(envelope.data).toHaveLength(2);
+    for (const row of envelope.data) {
+      expect(row.metric).toBe("wer");
+      expect(row.score).toBe(2.18);
+      expect(row).not.toHaveProperty("elo");
+    }
+    expect(envelope.data[0]).toMatchObject({
+      rank: 8,
+      model: "Scribe v2",
+      provider: "elevenlabs",
+      dotPath: "v1.speechToText",
+      modelId: "scribe_v2",
+      price: expect.objectContaining({ unit: "seconds" }),
+    });
+    expect(envelope.data[1]).toMatchObject({
+      rank: 8,
+      model: "Scribe v2",
+      provider: "fal",
+      dotPath: "falAi.elevenlabs.speechToText.scribeV2",
+      modelId: "-",
+      price: expect.objectContaining({ unit: "seconds" }),
+    });
+  });
+
+  it("prints stt-streaming with its WER (%) column and all ten unmapped models", async () => {
+    const tty = capture();
+    const alias = capture();
+    await expect(
+      runMain(["frontier", "stt-streaming"], tty.writer, {
+        stdoutIsTTY: true,
+        env: {},
+      })
+    ).resolves.toBe(0);
+    await expect(
+      runMain(["frontier", "streaming-stt"], alias.writer, {
+        stdoutIsTTY: true,
+        env: {},
+      })
+    ).resolves.toBe(0);
+    expect(tty.err).toEqual([]);
+    expect(alias.out).toEqual(tty.out);
+
+    const text = tty.out.join("\n");
+    expect(text.split("\n")[0]).toMatch(
+      /^rank\s+model\s+wer \(%\)\s+provider\s+dotPath\s+modelId\s+price\s+configured$/
+    );
+    expect(text).not.toContain("no data yet");
+    expect(text).toContain(
+      "not yet in apicity: Zoom Scribe V2.1 Pro Live, MAI-Transcribe-2-Streaming, Gemini Transcribe Live 1, Grok Voice Transcribe 2.0 (Streaming), ElevenLabs Scribe v3 Live, Rumble-2 Realtime, Muse Voice Transcribe, Cartesia Ink Preview (external endpoints), Cartesia Ink-2 (external endpoints), Cartesia Ink Preview (semantic endpoints)"
+    );
+
+    const json = capture();
+    await expect(
+      runMain(["frontier", "stt-streaming", "--json"], json.writer, {
         stdoutIsTTY: true,
         env: {},
       })
@@ -141,6 +248,95 @@ describe("apicity frontier", () => {
     expect(
       (JSON.parse(json.out.join("\n")) as { data: unknown[] }).data
     ).toEqual([]);
+  });
+
+  it("prints s2s and its realtime-voice alias with index scores, websocket transport, notes, and unmapped models", async () => {
+    const canonical = capture();
+    const alias = capture();
+    await expect(
+      runMain(["frontier", "s2s"], canonical.writer, {
+        stdoutIsTTY: true,
+        env: {},
+      })
+    ).resolves.toBe(0);
+    await expect(
+      runMain(["frontier", "realtime-voice"], alias.writer, {
+        stdoutIsTTY: true,
+        env: {},
+      })
+    ).resolves.toBe(0);
+    expect(canonical.err).toEqual([]);
+    expect(alias.err).toEqual([]);
+    expect(alias.out).toEqual(canonical.out);
+
+    const table = canonical.out.join("\n");
+    expect(table.split("\n")[0]).toMatch(
+      /^rank\s+model\s+index\s+provider\s+dotPath\s+modelId\s+price\s+configured$/
+    );
+    expect(table).not.toContain("no data yet");
+    expect(table).toMatch(
+      /^3\s+Grok Voice 3\.0\s+85\.5\s+xai\s+v1\.realtime\.clientSecrets \(websocket\)\s+grok-voice-3\.0\s+-\s+no$/m
+    );
+    expect(table).toMatch(
+      /^3\s+Grok Voice 3\.0\s+85\.5\s+fal\s+xai\.grokVoice\s+-\s+dynamic\s+no$/m
+    );
+    expect(table).toContain(
+      "not yet in apicity: Phonic 1.1 (High), Phonic 1 (High), Gemini 4 Live (High), GPT-Live-1 (Astra, medium), GPT-Live-1 (Sol, low), Eleven Realtime v1 Max, Gemini 3.8 Live Extended Thinking (High), Gemini 3.8 Live, Qwen Audio 3.0 Realtime Plus"
+    );
+    expect(table).toContain("connectXaiRealtime");
+    expect(table).toContain("One-shot HTTP turn");
+
+    const json = capture();
+    await expect(
+      runMain(["frontier", "realtime-voice", "--json"], json.writer, {
+        stdoutIsTTY: true,
+        env: {},
+      })
+    ).resolves.toBe(0);
+    expect(json.err).toEqual([]);
+    const envelope = JSON.parse(json.out.join("\n")) as {
+      ok: boolean;
+      data: Array<{
+        rank: number;
+        model: string;
+        score: number;
+        elo?: number;
+        metric: string;
+        provider: string;
+        dotPath: string;
+        modelId: string;
+        transport?: string;
+        note?: string;
+        price: { unit: string; min?: number; max?: number } | null;
+      }>;
+    };
+    expect(envelope.ok).toBe(true);
+    expect(envelope.data).toHaveLength(2);
+    for (const row of envelope.data) {
+      expect(row.metric).toBe("index");
+      expect(row.score).toBe(85.5);
+      expect(row).not.toHaveProperty("elo");
+    }
+    expect(envelope.data[0]).toMatchObject({
+      rank: 3,
+      model: "Grok Voice 3.0",
+      provider: "xai",
+      dotPath: "v1.realtime.clientSecrets",
+      modelId: "grok-voice-3.0",
+      transport: "websocket",
+      price: null,
+    });
+    expect(envelope.data[0].note).toContain("connectXaiRealtime");
+    expect(envelope.data[1]).toMatchObject({
+      rank: 3,
+      model: "Grok Voice 3.0",
+      provider: "fal",
+      dotPath: "xai.grokVoice",
+      modelId: "-",
+      price: { unit: "dynamic" },
+    });
+    expect(envelope.data[1]).not.toHaveProperty("transport");
+    expect(envelope.data[1].note).toContain("One-shot HTTP turn");
   });
 
   it("keeps elo and adds score and metric to Elo board rows", async () => {

@@ -1,0 +1,27 @@
+{
+  "Phonic 1.1 (High)": [],
+  "Phonic 1 (High)": [],
+  "Grok Voice 3.0": [
+    {
+      "provider": "xai",
+      "dotPath": "v1.realtime.clientSecrets",
+      "modelId": "grok-voice-3.0",
+      "pricingKey": "unpriced",
+      "transport": "websocket",
+      "note": "Mints a client secret for browser Realtime WebSocket sessions; server callers connect with connectXaiRealtime from @apicity/xai/realtime (model \"grok-voice-3.0\")."
+    },
+    {
+      "provider": "fal",
+      "dotPath": "xai.grokVoice",
+      "pricingKey": "xai/grok-voice",
+      "note": "One-shot HTTP turn (audio_url in, WAV reply out) backed by xAI's Grok Voice agent; not a multi-turn WebSocket session."
+    }
+  ],
+  "Gemini 4 Live (High)": [],
+  "GPT-Live-1 (Astra, medium)": [],
+  "GPT-Live-1 (Sol, low)": [],
+  "Eleven Realtime v1 Max": [],
+  "Gemini 3.8 Live Extended Thinking (High)": [],
+  "Gemini 3.8 Live": [],
+  "Qwen Audio 3.0 Realtime Plus": []
+}

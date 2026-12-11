@@ -1,0 +1,23 @@
+{
+  "Fun-Realtime-ASR-preview": [],
+  "MAI-Transcribe-2.5": [],
+  "Scribe v3": [],
+  "Xing Audio ASR": [],
+  "MAI-Transcribe-2": [],
+  "Zoom Scribe V2.1 Pro": [],
+  "Voxtral Small Transcribe 3": [],
+  "Scribe v2": [
+    {
+      "provider": "elevenlabs",
+      "dotPath": "v1.speechToText",
+      "modelId": "scribe_v2"
+    },
+    {
+      "provider": "fal",
+      "dotPath": "falAi.elevenlabs.speechToText.scribeV2",
+      "pricingKey": "fal-ai/elevenlabs/speech-to-text/scribe-v2"
+    }
+  ],
+  "Gemini Transcribe 1": [],
+  "Voxtral Mini Transcribe 3": []
+}

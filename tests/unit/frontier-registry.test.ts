@@ -47,6 +47,7 @@ import { createFal } from "@apicity/fal";
 import {
   FalMurekaApiGenerateInstrumentalRequestSchema,
   FalMurekaApiGenerateSongRequestSchema,
+  FalXaiGrokVoiceRequestSchema,
 } from "@apicity/fal/zod";
 import { GOOGLE_INTERACTION_MODELS } from "@apicity/google";
 import { createWaveSpeed } from "@apicity/wavespeed";
@@ -60,14 +61,17 @@ import {
   MACHGEN_VIDEO_GRIDS,
   MACHGEN_VIDEO_MODEL_TASK_TYPES,
 } from "@apicity/machgen";
+import { OpenAiRealtimeClientSecretRequestSchema } from "@apicity/openai/zod";
 import {
   XAI_GROK_IMAGINE_VIDEO,
   XAI_GROK_IMAGINE_VIDEO_1_5,
+  XaiRealtimeClientSecretRequestSchema,
   XaiVideoGenerateRequestSchema,
 } from "@apicity/xai/zod";
 import { AlibabaVideoSynthesisRequestSchema } from "@apicity/alibaba/zod";
 import {
   ElevenLabsComposeMusicRequestSchema,
+  ElevenLabsSpeechToTextRequestSchema,
   ElevenLabsTextToSpeechRequestSchema,
 } from "@apicity/elevenlabs/zod";
 import { resolveEndpointFn } from "../../packages/cli/src/registry";
@@ -80,6 +84,7 @@ import {
   frontierPrice,
 } from "../../packages/provider/cost/src/frontier/price";
 import { modelInputSchemas } from "../../packages/provider/kie/src/model-schemas";
+import { connectXaiRealtime } from "../../packages/provider/xai/src/realtime";
 import {
   DOCS_PATH,
   ENDPOINT_DOCS_PATH,
@@ -241,6 +246,70 @@ const MUSIC_INSTRUMENTAL_UNMAPPED = [
   "MiniMax Music 2.5+",
 ];
 
+const STT_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
+  [1, "Fun-Realtime-ASR-preview", "Alibaba", 1.73],
+  [2, "MAI-Transcribe-2.5", "Microsoft AI", 1.95],
+  [3, "Scribe v3", "ElevenLabs", 1.95],
+  [4, "Xing Audio ASR", "China Telecom AI", 2],
+  [5, "MAI-Transcribe-2", "Microsoft AI", 2.04],
+  [6, "Zoom Scribe V2.1 Pro", "Zoom", 2.06],
+  [7, "Voxtral Small Transcribe 3", "Mistral", 2.09],
+  [8, "Scribe v2", "ElevenLabs", 2.18],
+  [9, "Gemini Transcribe 1", "Google", 2.18],
+  [10, "Voxtral Mini Transcribe 3", "Mistral", 2.22],
+];
+const STT_UNMAPPED = [
+  "Fun-Realtime-ASR-preview",
+  "MAI-Transcribe-2.5",
+  "Scribe v3",
+  "Xing Audio ASR",
+  "MAI-Transcribe-2",
+  "Zoom Scribe V2.1 Pro",
+  "Voxtral Small Transcribe 3",
+  "Gemini Transcribe 1",
+  "Voxtral Mini Transcribe 3",
+];
+
+const STT_STREAMING_SEED: ReadonlyArray<
+  readonly [number, string, string, number]
+> = [
+  [1, "Zoom Scribe V2.1 Pro Live", "Zoom", 2.44],
+  [2, "MAI-Transcribe-2-Streaming", "Microsoft AI", 2.51],
+  [3, "Gemini Transcribe Live 1", "Google", 2.58],
+  [4, "Grok Voice Transcribe 2.0 (Streaming)", "SpaceXAI", 2.73],
+  [5, "ElevenLabs Scribe v3 Live", "ElevenLabs", 2.86],
+  [6, "Rumble-2 Realtime", "Reson8", 2.89],
+  [7, "Muse Voice Transcribe", "Meta", 3.06],
+  [8, "Cartesia Ink Preview (external endpoints)", "Cartesia", 3.11],
+  [9, "Cartesia Ink-2 (external endpoints)", "Cartesia", 3.17],
+  [10, "Cartesia Ink Preview (semantic endpoints)", "Cartesia", 3.21],
+];
+const STT_STREAMING_UNMAPPED = STT_STREAMING_SEED.map(([, model]) => model);
+
+const S2S_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
+  [1, "Phonic 1.1 (High)", "Phonic", 90.1],
+  [2, "Phonic 1 (High)", "Phonic", 88.9],
+  [3, "Grok Voice 3.0", "SpaceXAI", 85.5],
+  [4, "Gemini 4 Live (High)", "Google", 84.7],
+  [5, "GPT-Live-1 (Astra, medium)", "OpenAI", 83.3],
+  [6, "GPT-Live-1 (Sol, low)", "OpenAI", 82.5],
+  [7, "Eleven Realtime v1 Max", "ElevenLabs", 80.1],
+  [8, "Gemini 3.8 Live Extended Thinking (High)", "Google", 79.1],
+  [9, "Gemini 3.8 Live", "Google", 76],
+  [10, "Qwen Audio 3.0 Realtime Plus", "Alibaba Cloud", 75.7],
+];
+const S2S_UNMAPPED = [
+  "Phonic 1.1 (High)",
+  "Phonic 1 (High)",
+  "Gemini 4 Live (High)",
+  "GPT-Live-1 (Astra, medium)",
+  "GPT-Live-1 (Sol, low)",
+  "Eleven Realtime v1 Max",
+  "Gemini 3.8 Live Extended Thinking (High)",
+  "Gemini 3.8 Live",
+  "Qwen Audio 3.0 Realtime Plus",
+];
+
 /**
  * ElevenLabs music ids the compose schema lists by name. The schema's alias
  * hatch also accepts any versioned `music_vN` id, which is a grammar, not
@@ -250,6 +319,39 @@ const MUSIC_INSTRUMENTAL_UNMAPPED = [
 const ELEVENLABS_MUSIC_MODELS = new Set<string>(
   ElevenLabsComposeMusicRequestSchema.shape.model_id.unwrap().options[0].options
 );
+
+/**
+ * ElevenLabs STT ids the speech-to-text schema lists by name. The schema's
+ * alias hatch accepts any versioned `scribe_vN` id, which is a grammar, not
+ * evidence that ElevenLabs serves or prices that id, so the frontier registry
+ * reads only the listed ones.
+ */
+const ELEVENLABS_STT_MODELS = new Set<string>(
+  ElevenLabsSpeechToTextRequestSchema.shape.model_id.options[0].options
+);
+
+/**
+ * Speech-to-speech ids on shared realtime session calls whose model is a free
+ * string. Each id is pinned from the upstream realtime spec that serves it on
+ * the wrapped endpoint. OpenAI's `gpt-live-1` is deliberately omitted: OpenAI
+ * serves it on `v1/live/sessions` and marks `v1/realtime` unsupported, and
+ * `@apicity/openai` wraps only `v1/realtime`.
+ */
+const FREE_STRING_S2S_MODELS: ReadonlyArray<{
+  provider: string;
+  dotPath: string;
+  modelId: string;
+}> = [
+  // https://docs.x.ai/voice-realtime.ws.json (read 2026-12-11) enumerates
+  // `grok-voice-3.0` on wss://api.x.ai/v1/realtime; browsers mint an ephemeral
+  // secret via POST /v1/realtime/client_secrets and servers connect through
+  // connectXaiRealtime from @apicity/xai/realtime.
+  {
+    provider: "xai",
+    dotPath: "v1.realtime.clientSecrets",
+    modelId: "grok-voice-3.0",
+  },
+];
 
 /** KIE field names that carry media rather than a setting. */
 const KIE_MEDIA_FIELD =
@@ -653,6 +755,44 @@ function falLeafComposesMusic(
     : !inputs.includes("lyrics");
 }
 
+/**
+ * A fal speech-to-text leaf takes `audio_url` without a text-to-speech `text`
+ * field or spoken-reply agent schema (`xai/grok-voice` is S2S, not STT).
+ */
+function falLeafTranscribesSpeech(
+  fal: Record<string, unknown>,
+  dotPath: string
+): boolean {
+  const schema = resolveEndpointFn(fal, "POST", dotPath)?.schema;
+  if (schema === undefined) return false;
+  const json = zodToJsonSchema(schema);
+  const inputs = Object.keys((json.properties ?? {}) as JsonSchema);
+  return (
+    inputs.includes("audio_url") &&
+    !inputs.includes("text") &&
+    !/replies with speech|speech-to-speech/i.test(JSON.stringify(json))
+  );
+}
+
+/**
+ * A fal speech-to-speech leaf takes spoken audio (`audio_url`) and documents a
+ * spoken reply (`xai/grok-voice` carries no `speech-to-speech` keyword in its
+ * path). STT-only and TTS-only leaves do not pass.
+ */
+function falLeafSpeaksReply(
+  fal: Record<string, unknown>,
+  dotPath: string
+): boolean {
+  const schema = resolveEndpointFn(fal, "POST", dotPath)?.schema;
+  if (schema === undefined) return false;
+  const json = zodToJsonSchema(schema);
+  const inputs = Object.keys((json.properties ?? {}) as JsonSchema);
+  return (
+    inputs.includes("audio_url") &&
+    /replies with speech|speech-to-speech/i.test(JSON.stringify(json))
+  );
+}
+
 function liveRegistry() {
   const kieZod = readFileSync(
     path.join(repoRoot, "packages/provider/kie/src/zod.ts"),
@@ -1009,6 +1149,42 @@ function liveRegistry() {
       }
       return false;
     }
+    if (type === "stt") {
+      if (entry.modelId === undefined) return false;
+      if (
+        entry.provider === "elevenlabs" &&
+        entry.dotPath === "v1.speechToText"
+      ) {
+        return (
+          ELEVENLABS_STT_MODELS.has(entry.modelId) &&
+          ElevenLabsSpeechToTextRequestSchema.safeParse({
+            model_id: entry.modelId,
+          }).success
+        );
+      }
+      return false;
+    }
+    if (type === "stt-streaming") {
+      return false;
+    }
+    if (type === "s2s") {
+      if (entry.modelId === undefined) return false;
+      if (
+        entry.provider === "xai" &&
+        entry.dotPath === "v1.realtime.clientSecrets"
+      ) {
+        return (
+          XaiRealtimeClientSecretRequestSchema.safeParse({}).success &&
+          FREE_STRING_S2S_MODELS.some(
+            (pinned) =>
+              pinned.provider === entry.provider &&
+              pinned.dotPath === entry.dotPath &&
+              pinned.modelId === entry.modelId
+          )
+        );
+      }
+      return false;
+    }
     if (type !== "i2v" || entry.modelId === undefined) return false;
     if (
       entry.provider === "kie" &&
@@ -1102,7 +1278,8 @@ function liveRegistry() {
       }).success) ||
     (entry.provider === "fal" &&
       ((type === "v2v" && falLeafEditsVideo(fal, entry.dotPath)) ||
-        (type === "t2i" && falLeafMakesImageFromText(fal, entry.dotPath)))) ||
+        (type === "t2i" && falLeafMakesImageFromText(fal, entry.dotPath)) ||
+        (type === "s2s" && falLeafSpeaksReply(fal, entry.dotPath)))) ||
     (entry.provider === "wavespeed" &&
       type === "v2v" &&
       wavespeedLeafEditsVideo(
@@ -1123,6 +1300,7 @@ interface EndpointRecord {
   modelId?: string;
   pricingKey?: string;
   adapter?: string;
+  transport?: "http" | "websocket";
   note?: string;
 }
 
@@ -1175,7 +1353,8 @@ function frontierFiles(type: string) {
         rank: number;
         model: string;
         creator: string;
-        elo: number;
+        elo?: number;
+        score?: number;
       }>;
     },
     endpointMap: JSON.parse(
@@ -2287,6 +2466,283 @@ describe("frontier music snapshots", () => {
   });
 });
 
+describe("frontier speech-to-text and speech-to-speech snapshots", () => {
+  const stt = frontierFiles("stt");
+  const sttStreaming = frontierFiles("stt-streaming");
+  const s2s = frontierFiles("s2s");
+  const fal = createFal({ apiKey: "frontier" }) as unknown as Record<
+    string,
+    unknown
+  >;
+  const XAI_REALTIME_NOTE =
+    'Mints a client secret for browser Realtime WebSocket sessions; server callers connect with connectXaiRealtime from @apicity/xai/realtime (model "grok-voice-3.0").';
+  const FAL_GROK_VOICE_NOTE =
+    "One-shot HTTP turn (audio_url in, WAV reply out) backed by xAI's Grok Voice agent; not a multi-turn WebSocket session.";
+
+  it("pins the stt, stt-streaming, and s2s top-10 snapshots, score directions, and unmapped models", () => {
+    expect(structuralProblems()).toEqual([]);
+    expect(stt.snapshot.capturedOn).toBe("2026-12-11");
+    expect(sttStreaming.snapshot.capturedOn).toBe("2026-12-11");
+    expect(s2s.snapshot.capturedOn).toBe("2026-12-11");
+    expect(stt.snapshot.leaderboardId).toBe("AA-WER v2.2");
+    expect(sttStreaming.snapshot.leaderboardId).toBe("AA-WER Streaming");
+    expect(s2s.snapshot.leaderboardId).toBe("AA-Speech-to-Speech Index v2");
+
+    expect(
+      stt.snapshot.entries.map((entry) => [
+        entry.rank,
+        entry.model,
+        entry.creator,
+        entry.score,
+      ])
+    ).toEqual(STT_SEED);
+    expect(
+      sttStreaming.snapshot.entries.map((entry) => [
+        entry.rank,
+        entry.model,
+        entry.creator,
+        entry.score,
+      ])
+    ).toEqual(STT_STREAMING_SEED);
+    expect(
+      s2s.snapshot.entries.map((entry) => [
+        entry.rank,
+        entry.model,
+        entry.creator,
+        entry.score,
+      ])
+    ).toEqual(S2S_SEED);
+
+    // WER rises or holds from rank 1 to 10; Index falls or holds; none carry elo.
+    for (const entries of [
+      stt.snapshot.entries,
+      sttStreaming.snapshot.entries,
+    ]) {
+      for (let i = 0; i < entries.length; i++) {
+        expect(entries[i].elo).toBeUndefined();
+        if (i > 0) {
+          expect(entries[i].score).toBeGreaterThanOrEqual(
+            entries[i - 1].score as number
+          );
+        }
+      }
+    }
+    for (let i = 0; i < s2s.snapshot.entries.length; i++) {
+      expect(s2s.snapshot.entries[i].elo).toBeUndefined();
+      if (i > 0) {
+        expect(s2s.snapshot.entries[i].score).toBeLessThanOrEqual(
+          s2s.snapshot.entries[i - 1].score as number
+        );
+      }
+    }
+
+    const unmappedOf = (map: Record<string, EndpointRecord[]>) =>
+      Object.entries(map)
+        .filter(([, list]) => list.length === 0)
+        .map(([model]) => model);
+    expect(unmappedOf(stt.endpointMap)).toEqual(STT_UNMAPPED);
+    expect(unmappedOf(sttStreaming.endpointMap)).toEqual(
+      STT_STREAMING_UNMAPPED
+    );
+    expect(unmappedOf(s2s.endpointMap)).toEqual(S2S_UNMAPPED);
+  });
+
+  it("resolves mapped stt and s2s endpoints against live provider registries and pricing", () => {
+    const ctx = liveRegistry();
+    expect(resolutionProblems("stt", stt.endpointMap, ctx)).toEqual([]);
+    expect(
+      resolutionProblems("stt-streaming", sttStreaming.endpointMap, ctx)
+    ).toEqual([]);
+    expect(resolutionProblems("s2s", s2s.endpointMap, ctx)).toEqual([]);
+
+    for (const entries of Object.values(stt.endpointMap)) {
+      for (const entry of entries) {
+        if (entry.provider === "fal") {
+          expect(
+            falLeafTranscribesSpeech(fal, entry.dotPath),
+            entry.dotPath
+          ).toBe(true);
+        }
+        expect(() => frontierPrice(entry)).not.toThrow();
+      }
+    }
+    for (const entries of Object.values(s2s.endpointMap)) {
+      for (const entry of entries) {
+        if (entry.provider === "fal") {
+          expect(falLeafSpeaksReply(fal, entry.dotPath), entry.dotPath).toBe(
+            true
+          );
+        }
+        expect(() => frontierPrice(entry)).not.toThrow();
+      }
+    }
+
+    // STT and TTS fal leaves stay off s2s, and s2s/TTS leaves stay off stt.
+    expect(
+      falLeafSpeaksReply(fal, "falAi.elevenlabs.speechToText.scribeV2")
+    ).toBe(false);
+    expect(falLeafSpeaksReply(fal, "elevenlabs.tts.elevenV4")).toBe(false);
+    expect(falLeafSpeaksReply(fal, "heygen.heygenVoice")).toBe(false);
+    expect(falLeafTranscribesSpeech(fal, "xai.grokVoice")).toBe(false);
+    expect(falLeafTranscribesSpeech(fal, "elevenlabs.tts.elevenV4")).toBe(
+      false
+    );
+    expect(
+      resolutionProblems(
+        "s2s",
+        {
+          "Eleven v4": [
+            {
+              provider: "fal",
+              dotPath: "elevenlabs.tts.elevenV4",
+              pricingKey: "elevenlabs/tts/eleven-v4",
+            },
+          ],
+        },
+        ctx
+      )
+    ).toEqual([
+      '"Eleven v4"[0] fal elevenlabs.tts.elevenV4 is not a s2s endpoint',
+    ]);
+  });
+
+  it("maps Scribe v2 on stt and rejects unlisted scribe_v3 alias ids", () => {
+    expect([...ELEVENLABS_STT_MODELS]).toEqual(["scribe_v1", "scribe_v2"]);
+    // scribe_v3 passes only the alias grammar and has no PRICING.elevenlabs key.
+    expect(
+      ElevenLabsSpeechToTextRequestSchema.safeParse({
+        model_id: "scribe_v3",
+      }).success
+    ).toBe(true);
+    expect(PRICING.elevenlabs["scribe_v3"]).toBeUndefined();
+    const ctx = liveRegistry();
+    expect(
+      resolutionProblems(
+        "stt",
+        {
+          "Scribe v3": [
+            {
+              provider: "elevenlabs",
+              dotPath: "v1.speechToText",
+              modelId: "scribe_v3",
+            },
+          ],
+        },
+        ctx
+      )
+    ).toEqual([
+      '"Scribe v3"[0] elevenlabs v1.speechToText model scribe_v3 is not in the elevenlabs stt model registry',
+    ]);
+
+    expect(stt.endpointMap["Scribe v2"]).toEqual([
+      {
+        provider: "elevenlabs",
+        dotPath: "v1.speechToText",
+        modelId: "scribe_v2",
+      },
+      {
+        provider: "fal",
+        dotPath: "falAi.elevenlabs.speechToText.scribeV2",
+        pricingKey: "fal-ai/elevenlabs/speech-to-text/scribe-v2",
+      },
+    ]);
+    expect(stt.endpointMap["Scribe v3"]).toEqual([]);
+
+    expect(
+      frontierPrice({
+        provider: "elevenlabs",
+        dotPath: "v1.speechToText",
+        modelId: "scribe_v2",
+      })
+    ).toMatchObject({ unit: "seconds", min: 0.0000611111, max: 0.0000611111 });
+    expect(
+      frontierPrice({
+        provider: "fal",
+        dotPath: "falAi.elevenlabs.speechToText.scribeV2",
+        pricingKey: "fal-ai/elevenlabs/speech-to-text/scribe-v2",
+      })
+    ).toMatchObject({
+      unit: "seconds",
+      min: 0.0001333333,
+      max: 0.0001733333,
+    });
+  });
+
+  it("maps Grok Voice 3.0 on xAI realtime and fal S2S, and keeps OpenAI GPT-Live-1 unmapped on v1/realtime", () => {
+    expect(typeof connectXaiRealtime).toBe("function");
+    expect(XaiRealtimeClientSecretRequestSchema.safeParse({}).success).toBe(
+      true
+    );
+    // fal xai.grokVoice is an audio-in/audio-out S2S endpoint exposing the 28
+    // Grok Voice 3.0 voices (carina..liora + ara/eve/leo/rex/sal).
+    const falVoices = FalXaiGrokVoiceRequestSchema.shape.voice
+      .unwrap()
+      .unwrap().options;
+    expect(falVoices).toHaveLength(28);
+    expect(falVoices).toContain("carina");
+    expect(falVoices).toContain("ara");
+
+    expect(s2s.endpointMap["Grok Voice 3.0"]).toEqual([
+      {
+        provider: "xai",
+        dotPath: "v1.realtime.clientSecrets",
+        modelId: "grok-voice-3.0",
+        pricingKey: "unpriced",
+        transport: "websocket",
+        note: XAI_REALTIME_NOTE,
+      },
+      {
+        provider: "fal",
+        dotPath: "xai.grokVoice",
+        pricingKey: "xai/grok-voice",
+        note: FAL_GROK_VOICE_NOTE,
+      },
+    ]);
+    expect(frontierPrice(s2s.endpointMap["Grok Voice 3.0"][0])).toBeNull();
+    expect(frontierPrice(s2s.endpointMap["Grok Voice 3.0"][1])).toEqual({
+      unit: "dynamic",
+    });
+
+    // OpenAI documents gpt-live-1 on v1/live/sessions and marks v1/realtime
+    // unsupported. Even though PRICING.openai prices gpt-live-1 and the
+    // Realtime schema accepts any model string, the s2s registry refuses
+    // mapping gpt-live-1 onto v1.realtime.clientSecrets.
+    expect(PRICING.openai["gpt-live-1"]).toBeDefined();
+    expect(
+      OpenAiRealtimeClientSecretRequestSchema.safeParse({
+        session: { type: "realtime", model: "gpt-live-1" },
+      }).success
+    ).toBe(true);
+    expect(
+      loadEndpointDocRows().some(
+        (row) => row.provider === "openai" && row.fullUrl.includes("/v1/live/")
+      )
+    ).toBe(false);
+    const ctx = liveRegistry();
+    expect(
+      resolutionProblems(
+        "s2s",
+        {
+          "GPT-Live-1 (Astra, medium)": [
+            {
+              provider: "openai",
+              dotPath: "v1.realtime.clientSecrets",
+              modelId: "gpt-live-1",
+              transport: "websocket",
+              note: REALTIME_NOTE,
+            },
+          ],
+        },
+        ctx
+      )
+    ).toEqual([
+      '"GPT-Live-1 (Astra, medium)"[0] openai v1.realtime.clientSecrets model gpt-live-1 is not in the openai s2s model registry',
+    ]);
+    expect(s2s.endpointMap["GPT-Live-1 (Astra, medium)"]).toEqual([]);
+    expect(s2s.endpointMap["GPT-Live-1 (Sol, low)"]).toEqual([]);
+  });
+});
+
 describe("frontier generated registry", () => {
   it("keeps data.ts equal to a fresh render and FRONTIER equal to the JSON", async () => {
     const rendered = await renderFrontierModule();
@@ -2307,8 +2763,11 @@ describe("frontier generated registry", () => {
       "t2v",
       "v2v",
       "r2v",
+      "stt",
+      "stt-streaming",
       "tts",
       "tts-clone",
+      "s2s",
       "music-vocal",
       "music-instrumental",
     ] as const) {
@@ -2445,12 +2904,59 @@ describe("frontier generated registry", () => {
       ).toEqual(snapshot.entries.map((entry) => [entry.elo, entry.elo]));
       for (const row of frontier(type)) expect(row.score).toBe(row.elo);
     }
-    // The remaining speech types are empty slots until their snapshots land.
-    const empty = ["stt", "stt-streaming", "s2s"] as const;
-    for (const type of empty) {
-      expect(FRONTIER[type]).toMatchObject({ capturedOn: "", entries: [] });
-      expect(frontier(type)).toEqual([]);
+    // WER and index boards carry score only, with elo absent.
+    for (const type of ["stt", "stt-streaming", "s2s"] as const) {
+      const { snapshot } = frontierFiles(type);
+      expect(FRONTIER[type].capturedOn).toBe("2026-12-11");
+      expect(
+        FRONTIER[type].entries.map((entry) => [entry.score, entry.elo])
+      ).toEqual(snapshot.entries.map((entry) => [entry.score, undefined]));
+      for (const row of frontier(type)) {
+        expect(row.elo).toBeUndefined();
+      }
     }
+    expect(frontier("stt")).toMatchObject([
+      {
+        type: "stt",
+        rank: 8,
+        model: "Scribe v2",
+        score: 2.18,
+        provider: "elevenlabs",
+        dotPath: "v1.speechToText",
+        modelId: "scribe_v2",
+      },
+      {
+        type: "stt",
+        rank: 8,
+        model: "Scribe v2",
+        score: 2.18,
+        provider: "fal",
+        dotPath: "falAi.elevenlabs.speechToText.scribeV2",
+      },
+    ]);
+    expect(frontier("stt-streaming")).toEqual([]);
+    expect(frontier("s2s")).toMatchObject([
+      {
+        type: "s2s",
+        rank: 3,
+        model: "Grok Voice 3.0",
+        score: 85.5,
+        provider: "xai",
+        dotPath: "v1.realtime.clientSecrets",
+        modelId: "grok-voice-3.0",
+        transport: "websocket",
+        price: null,
+      },
+      {
+        type: "s2s",
+        rank: 3,
+        model: "Grok Voice 3.0",
+        score: 85.5,
+        provider: "fal",
+        dotPath: "xai.grokVoice",
+        price: { unit: "dynamic" },
+      },
+    ]);
     expect(frontierType("asr")).toBe("stt");
     expect(frontierType("streaming-stt")).toBe("stt-streaming");
     expect(frontierType("speech-arena")).toBe("tts");
@@ -2487,26 +2993,53 @@ describe("frontier generated registry", () => {
     ]) {
       expect(doc).toContain(heading);
     }
-    // Image, video, TTS, and music boards have data; the remaining three
-    // speech slots link their leaderboard and say there is no data yet.
-    const images = doc.slice(0, doc.indexOf("## speech-to-text (`stt`)"));
-    expect(images).not.toContain("no data yet");
-    for (const [heading, link] of [
-      [
-        "## speech-to-text (`stt`)",
-        "[AA-WER v2.2](https://artificialanalysis.ai/speech-to-text/non-streaming)",
-      ],
-      [
-        "## speech-to-text-streaming (`stt-streaming`)",
-        "[AA-WER Streaming](https://artificialanalysis.ai/speech-to-text/streaming)",
-      ],
-      [
-        "## speech-to-speech (`s2s`)",
-        "[AA-Speech-to-Speech Index v2](https://artificialanalysis.ai/speech-to-speech)",
-      ],
-    ]) {
-      expect(doc).toContain(`${heading}\n\n${link}\n\nno data yet\n`);
-    }
+    // All thirteen boards now carry committed top-10 snapshots.
+    expect(doc).not.toContain("no data yet");
+    const sttSection = doc.slice(
+      doc.indexOf("## speech-to-text (`stt`)"),
+      doc.indexOf("## text-to-speech (`tts`)")
+    );
+    expect(sttSection).toContain(
+      "[AA-WER v2.2](https://artificialanalysis.ai/speech-to-text/non-streaming),\ncaptured 2026-12-11"
+    );
+    expect(sttSection).toContain(
+      "[AA-WER Streaming](https://artificialanalysis.ai/speech-to-text/streaming),\ncaptured 2026-12-11"
+    );
+    expect(sttSection).toMatch(
+      /\| Rank \| Model +\| Creator +\| WER \(%\) \| Price +\| apicity endpoints +\|/
+    );
+    expect(sttSection).toContain("1.73%");
+    expect(sttSection).toContain("2.00%");
+    expect(sttSection).toContain("2.18%");
+    expect(sttSection).toContain("elevenlabs `scribe_v2`");
+    expect(sttSection).toContain(
+      "fal `falAi.elevenlabs.speechToText.scribeV2`"
+    );
+    expect(sttSection).toContain("0.0000611111 USD/s");
+    expect(sttSection).toContain("0.0001333333-0.0001733333 USD/s");
+    expect(sttSection).toContain("2.44%");
+    expect(sttSection).toContain("Zoom Scribe V2.1 Pro Live");
+    expect(sttSection).toContain("3.21%");
+    const s2sSection = doc.slice(
+      doc.indexOf("## speech-to-speech (`s2s`)"),
+      doc.indexOf("## music-generation-vocal (`music-vocal`)")
+    );
+    expect(s2sSection).toContain(
+      "[AA-Speech-to-Speech Index v2](https://artificialanalysis.ai/speech-to-speech),\ncaptured 2026-12-11"
+    );
+    expect(s2sSection).toMatch(
+      /\| Rank \| Model +\| Creator +\| Index \| Price +\| apicity endpoints +\|/
+    );
+    expect(s2sSection).toContain("90.1");
+    expect(s2sSection).toContain("85.5");
+    expect(s2sSection).toContain("76.0");
+    expect(s2sSection).toContain(
+      "[xai `grok-voice-3.0`](../packages/provider/xai/README.md#realtime) (WebSocket)"
+    );
+    expect(s2sSection).toContain("fal `xai.grokVoice`");
+    expect(s2sSection).toContain("-, dynamic");
+    expect(s2sSection).toContain("connectXaiRealtime");
+    expect(s2sSection).toContain("One-shot HTTP turn");
     const ttsSection = doc.slice(
       doc.indexOf("## text-to-speech (`tts`)"),
       doc.indexOf("## speech-to-speech (`s2s`)")

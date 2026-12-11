@@ -198,15 +198,43 @@ at 480p and 768p. Video-to-video is reference-to-video with a video reference.
 
 ## speech-to-text (`stt`)
 
-[AA-WER v2.2](https://artificialanalysis.ai/speech-to-text/non-streaming)
+[AA-WER v2.2](https://artificialanalysis.ai/speech-to-text/non-streaming),
+captured 2026-12-11. Ranks non-streaming speech-to-text models by word error
+rate (%) across the Artificial Analysis AA-WER v2.2 transcription datasets;
+lower is better. Prices as of 2026-08-22 and 2026-11-04.
 
-no data yet
+| Rank | Model                      | Creator          | WER (%) | Price                                               | apicity endpoints                                                                                                                                                          |
+| ---- | -------------------------- | ---------------- | ------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Fun-Realtime-ASR-preview   | Alibaba          | 1.73%   | -                                                   | not yet in apicity                                                                                                                                                         |
+| 2    | MAI-Transcribe-2.5         | Microsoft AI     | 1.95%   | -                                                   | not yet in apicity                                                                                                                                                         |
+| 3    | Scribe v3                  | ElevenLabs       | 1.95%   | -                                                   | not yet in apicity                                                                                                                                                         |
+| 4    | Xing Audio ASR             | China Telecom AI | 2.00%   | -                                                   | not yet in apicity                                                                                                                                                         |
+| 5    | MAI-Transcribe-2           | Microsoft AI     | 2.04%   | -                                                   | not yet in apicity                                                                                                                                                         |
+| 6    | Zoom Scribe V2.1 Pro       | Zoom             | 2.06%   | -                                                   | not yet in apicity                                                                                                                                                         |
+| 7    | Voxtral Small Transcribe 3 | Mistral          | 2.09%   | -                                                   | not yet in apicity                                                                                                                                                         |
+| 8    | Scribe v2                  | ElevenLabs       | 2.18%   | 0.0000611111 USD/s, 0.0001333333-0.0001733333 USD/s | [elevenlabs `scribe_v2`](../packages/provider/elevenlabs/README.md#speechtotext), [fal `falAi.elevenlabs.speechToText.scribeV2`](../packages/provider/fal/README.md#falai) |
+| 9    | Gemini Transcribe 1        | Google           | 2.18%   | -                                                   | not yet in apicity                                                                                                                                                         |
+| 10   | Voxtral Mini Transcribe 3  | Mistral          | 2.22%   | -                                                   | not yet in apicity                                                                                                                                                         |
 
 ## speech-to-text-streaming (`stt-streaming`)
 
-[AA-WER Streaming](https://artificialanalysis.ai/speech-to-text/streaming)
+[AA-WER Streaming](https://artificialanalysis.ai/speech-to-text/streaming),
+captured 2026-12-11. Ranks streaming speech-to-text models by final word error
+rate (%) across the Artificial Analysis AA-WER Streaming datasets (best host per
+model); lower is better.
 
-no data yet
+| Rank | Model                                     | Creator      | WER (%) | Price | apicity endpoints  |
+| ---- | ----------------------------------------- | ------------ | ------- | ----- | ------------------ |
+| 1    | Zoom Scribe V2.1 Pro Live                 | Zoom         | 2.44%   | -     | not yet in apicity |
+| 2    | MAI-Transcribe-2-Streaming                | Microsoft AI | 2.51%   | -     | not yet in apicity |
+| 3    | Gemini Transcribe Live 1                  | Google       | 2.58%   | -     | not yet in apicity |
+| 4    | Grok Voice Transcribe 2.0 (Streaming)     | SpaceXAI     | 2.73%   | -     | not yet in apicity |
+| 5    | ElevenLabs Scribe v3 Live                 | ElevenLabs   | 2.86%   | -     | not yet in apicity |
+| 6    | Rumble-2 Realtime                         | Reson8       | 2.89%   | -     | not yet in apicity |
+| 7    | Muse Voice Transcribe                     | Meta         | 3.06%   | -     | not yet in apicity |
+| 8    | Cartesia Ink Preview (external endpoints) | Cartesia     | 3.11%   | -     | not yet in apicity |
+| 9    | Cartesia Ink-2 (external endpoints)       | Cartesia     | 3.17%   | -     | not yet in apicity |
+| 10   | Cartesia Ink Preview (semantic endpoints) | Cartesia     | 3.21%   | -     | not yet in apicity |
 
 ## text-to-speech (`tts`)
 
@@ -259,9 +287,29 @@ or v1.voices.pvc (professional), then pass its voiceId to v1.textToSpeech.
 
 ## speech-to-speech (`s2s`)
 
-[AA-Speech-to-Speech Index v2](https://artificialanalysis.ai/speech-to-speech)
+[AA-Speech-to-Speech Index v2](https://artificialanalysis.ai/speech-to-speech),
+captured 2026-12-11. Ranks real-time speech-to-speech models on the Artificial
+Analysis Speech-to-Speech Index v2 (0-100 composite score); higher is better.
 
-no data yet
+| Rank | Model                                    | Creator       | Index | Price      | apicity endpoints                                                                                                                              |
+| ---- | ---------------------------------------- | ------------- | ----- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Phonic 1.1 (High)                        | Phonic        | 90.1  | -          | not yet in apicity                                                                                                                             |
+| 2    | Phonic 1 (High)                          | Phonic        | 88.9  | -          | not yet in apicity                                                                                                                             |
+| 3    | Grok Voice 3.0                           | SpaceXAI      | 85.5  | -, dynamic | [xai `grok-voice-3.0`](../packages/provider/xai/README.md#realtime) (WebSocket), [fal `xai.grokVoice`](../packages/provider/fal/README.md#xai) |
+| 4    | Gemini 4 Live (High)                     | Google        | 84.7  | -          | not yet in apicity                                                                                                                             |
+| 5    | GPT-Live-1 (Astra, medium)               | OpenAI        | 83.3  | -          | not yet in apicity                                                                                                                             |
+| 6    | GPT-Live-1 (Sol, low)                    | OpenAI        | 82.5  | -          | not yet in apicity                                                                                                                             |
+| 7    | Eleven Realtime v1 Max                   | ElevenLabs    | 80.1  | -          | not yet in apicity                                                                                                                             |
+| 8    | Gemini 3.8 Live Extended Thinking (High) | Google        | 79.1  | -          | not yet in apicity                                                                                                                             |
+| 9    | Gemini 3.8 Live                          | Google        | 76.0  | -          | not yet in apicity                                                                                                                             |
+| 10   | Qwen Audio 3.0 Realtime Plus             | Alibaba Cloud | 75.7  | -          | not yet in apicity                                                                                                                             |
+
+Grok Voice 3.0: Mints a client secret for browser Realtime WebSocket sessions;
+server callers connect with connectXaiRealtime from @apicity/xai/realtime (model
+"grok-voice-3.0").
+
+Grok Voice 3.0: One-shot HTTP turn (audio_url in, WAV reply out) backed by xAI's
+Grok Voice agent; not a multi-turn WebSocket session.
 
 ## music-generation-vocal (`music-vocal`)
 

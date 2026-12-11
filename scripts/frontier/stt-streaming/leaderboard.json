@@ -1,0 +1,68 @@
+{
+  "leaderboardId": "AA-WER Streaming",
+  "sourceUrl": "https://artificialanalysis.ai/speech-to-text/streaming",
+  "capturedOn": "2026-12-11",
+  "methodology": "Ranks streaming speech-to-text models by final word error rate (%) across the Artificial Analysis AA-WER Streaming datasets (best host per model); lower is better.",
+  "entries": [
+    {
+      "rank": 1,
+      "model": "Zoom Scribe V2.1 Pro Live",
+      "creator": "Zoom",
+      "score": 2.44
+    },
+    {
+      "rank": 2,
+      "model": "MAI-Transcribe-2-Streaming",
+      "creator": "Microsoft AI",
+      "score": 2.51
+    },
+    {
+      "rank": 3,
+      "model": "Gemini Transcribe Live 1",
+      "creator": "Google",
+      "score": 2.58
+    },
+    {
+      "rank": 4,
+      "model": "Grok Voice Transcribe 2.0 (Streaming)",
+      "creator": "SpaceXAI",
+      "score": 2.73
+    },
+    {
+      "rank": 5,
+      "model": "ElevenLabs Scribe v3 Live",
+      "creator": "ElevenLabs",
+      "score": 2.86
+    },
+    {
+      "rank": 6,
+      "model": "Rumble-2 Realtime",
+      "creator": "Reson8",
+      "score": 2.89
+    },
+    {
+      "rank": 7,
+      "model": "Muse Voice Transcribe",
+      "creator": "Meta",
+      "score": 3.06
+    },
+    {
+      "rank": 8,
+      "model": "Cartesia Ink Preview (external endpoints)",
+      "creator": "Cartesia",
+      "score": 3.11
+    },
+    {
+      "rank": 9,
+      "model": "Cartesia Ink-2 (external endpoints)",
+      "creator": "Cartesia",
+      "score": 3.17
+    },
+    {
+      "rank": 10,
+      "model": "Cartesia Ink Preview (semantic endpoints)",
+      "creator": "Cartesia",
+      "score": 3.21
+    }
+  ]
+}

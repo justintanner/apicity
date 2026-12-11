@@ -128,3 +128,30 @@ export type {
   AlibabaProvider,
 } from "./types";
 export type { AlibabaMultimodalGenerationRequestInput } from "./zod";
+
+export {
+  AlibabaFunAsrRealtimeModelSchema,
+  AlibabaFunAsrRealtimeParametersSchema,
+  AlibabaInferenceRunTaskRequestSchema,
+} from "./zod";
+export type {
+  AlibabaFunAsrRealtimeModel,
+  AlibabaFunAsrRealtimeFormat,
+  AlibabaFunAsrRealtimeParameters,
+  AlibabaFunAsrRealtimeContextMessage,
+  AlibabaFunAsrRealtimeInput,
+  AlibabaInferenceRunTaskRequest,
+} from "./zod";
+export type {
+  AlibabaInferenceFinishTaskRequest,
+  AlibabaInferenceClientEvent,
+  AlibabaInferenceSentence,
+  AlibabaInferenceServerEvent,
+  AlibabaInferenceConnection,
+  AlibabaInferenceSessionOptions,
+  AlibabaInferenceConnectOptions,
+  AlibabaInferenceMethod,
+  AlibabaWsApiWsV1Namespace,
+  AlibabaWsApiWsNamespace,
+  AlibabaWsNamespace,
+} from "./types";

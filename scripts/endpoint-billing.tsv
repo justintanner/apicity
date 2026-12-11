@@ -6,6 +6,7 @@ alibaba	api.v1.services.aigc.imageGeneration.generation	POST	metered	images		htt
 alibaba	api.v1.services.aigc.multimodalGeneration.generation	POST	metered	images		https://www.alibabacloud.com/help/en/model-studio/model-pricing	2026-11-04
 alibaba	api.v1.services.aigc.videoGeneration.videoSynthesis	POST	metered	seconds or plan credits	International pay-as-you-go bills video seconds. Token Plan meters credits and reports consumption in Usage.	https://www.alibabacloud.com/help/en/model-studio/token-plan-video-generation	2026-11-30
 alibaba	compatibleMode.v1.chat.completions	POST	metered	tokens	Dated model rates selected by deployment scope and input-token tier	https://www.alibabacloud.com/help/en/model-studio/model-pricing	2026-11-04
+alibaba	apiWs.v1.inference	WS	metered	seconds	WebSocket session: bills the seconds of input audio; each final result states them in usage.duration	https://www.alibabacloud.com/help/en/model-studio/model-pricing	2026-12-11
 anthropic	v1.files.del	DELETE	free		Docs: Files API operations are free	https://platform.claude.com/docs/en/build-with-claude/files.md	2026-11-04
 anthropic	v1.messages.batches.del	DELETE	free		Model list or batch list, cancel or delete; the pricing page bills none of these	https://platform.claude.com/docs/en/about-claude/pricing.md	2026-11-04
 anthropic	v1.skills.del	DELETE	free		Skill management has no pricing row; execution bills as code execution and tokens	https://platform.claude.com/docs/en/build-with-claude/skills-guide.md	2026-11-04

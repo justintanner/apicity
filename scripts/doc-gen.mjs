@@ -5002,6 +5002,71 @@ function renderAlibabaExample() {
   ].join("\n");
 }
 
+function renderAlibabaInferenceServerTransport() {
+  return [
+    "## Inference WebSocket transport",
+    "",
+    "`@apicity/alibaba/realtime` exports `connectAlibabaInference` and",
+    "`alibabaInferenceURL`, a WebSocket transport for DashScope's duplex",
+    "inference socket (`/api-ws/v1/inference`, Fun-ASR-Realtime) built on `ws`.",
+    "It sends your API key in an `Authorization: Bearer` header, so run it on",
+    "the server. You can also open a session through the factory leaf",
+    "`alibaba.ws.apiWs.v1.inference(options)`, which lazy-loads `./realtime`",
+    "so the main `@apicity/alibaba` entry point never imports `ws`.",
+    "",
+    "```typescript",
+    'import { randomUUID } from "node:crypto";',
+    'import { connectAlibabaInference } from "@apicity/alibaba/realtime";',
+    "",
+    'const taskId = randomUUID().replace(/-/g, "");',
+    "const connection = await connectAlibabaInference({",
+    "  apiKey: process.env.DASHSCOPE_API_KEY!,",
+    "  onEvent: (event) => {",
+    '    if (event.header.event === "result-generated") {',
+    "      console.log(event.payload?.output?.sentence?.text);",
+    "    }",
+    "  },",
+    "});",
+    "",
+    "connection.send({",
+    '  header: { action: "run-task", task_id: taskId, streaming: "duplex" },',
+    "  payload: {",
+    '    task_group: "audio",',
+    '    task: "asr",',
+    '    function: "recognition",',
+    '    model: "fun-asr-realtime",',
+    '    parameters: { format: "mp3", sample_rate: 22050 },',
+    "    input: {},",
+    "  },",
+    "});",
+    "",
+    "// Wait for `task-started`, stream mono binary audio chunks with",
+    "// `connection.sendAudio(chunk)`, then close the task:",
+    "connection.send({",
+    '  header: { action: "finish-task", task_id: taskId, streaming: "duplex" },',
+    "  payload: { input: {} },",
+    "});",
+    "",
+    "connection.close();",
+    "await connection.closed;",
+    "```",
+    "",
+    "- `baseURL` accepts an `http(s)://` API origin (legacy or workspace host)",
+    "  and maps it to `ws(s)://<host>/api-ws/v1/inference`; a `ws(s)://` URL",
+    "  with an explicit path is used as given.",
+    "- `timeout` bounds the handshake (default 15 s) and `signal` aborts it or",
+    "  an open connection. A rejected handshake rejects with `AlibabaError`",
+    "  carrying the HTTP status and parsed body.",
+    "- A server frame that is not a JSON text event with `header.event` closes",
+    "  the connection and reports `Invalid inference event` through `onError`.",
+    "",
+    "See Alibaba Cloud's",
+    "[Fun-ASR-Realtime WebSocket API](https://www.alibabacloud.com/help/en/model-studio/fun-asr-realtime-websocket-api)",
+    "docs for client/server events and audio format limits.",
+    "",
+  ].join("\n");
+}
+
 // Mined from
 // tests/recordings/anthropic_2966493235/messages-code-review_891889396/
 // (POST /v1/messages against claude-sonnet-4-6 with a system prompt and a
@@ -6019,6 +6084,9 @@ const DEP_NOTES = {
 };
 
 const PROVIDER_DEP_NOTES = {
+  alibaba: {
+    ws: "authenticated server WebSocket transport exported from `@apicity/alibaba/realtime`",
+  },
   nunchux: {
     zod: "request schemas attached to POST endpoints as `.schema`; the credits read takes no parameters",
   },
@@ -6301,6 +6369,7 @@ async function generateReadme(providerDir, providerName, endpoints) {
 
   if (providerName === "alibaba") {
     sections.push(renderAlibabaExample());
+    sections.push(renderAlibabaInferenceServerTransport());
   }
 
   if (providerName === "anthropic") {

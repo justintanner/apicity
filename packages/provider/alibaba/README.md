@@ -1,13 +1,14 @@
 # @apicity/alibaba
 
 [![npm](https://img.shields.io/npm/v/@apicity/alibaba?color=cb0000)](https://www.npmjs.com/package/@apicity/alibaba)
-[![dependencies](https://img.shields.io/badge/dependencies-1-blue)](package.json)
+[![dependencies](https://img.shields.io/badge/dependencies-2-blue)](package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue?logo=typescript&logoColor=white)](tsconfig.json)
 
 Alibaba Cloud Model Studio provider for chat completions, image generation, and streaming.
 
 Runtime dependencies:
 
+- `ws@^8.23.0` — authenticated server WebSocket transport exported from `@apicity/alibaba/realtime`
 - `zod@^4.6.6` — request schemas attached to every POST endpoint as `.schema`
 
 ## Installation
@@ -201,9 +202,88 @@ console.log(
   `429` / `503`, but skip retries on `code === "DataInspectionFailed"`
   / `"InvalidParameter"` since those are deterministic rejects.
 
+## Inference WebSocket transport
+
+`@apicity/alibaba/realtime` exports `connectAlibabaInference` and
+`alibabaInferenceURL`, a WebSocket transport for DashScope's duplex
+inference socket (`/api-ws/v1/inference`, Fun-ASR-Realtime) built on `ws`.
+It sends your API key in an `Authorization: Bearer` header, so run it on
+the server. You can also open a session through the factory leaf
+`alibaba.ws.apiWs.v1.inference(options)`, which lazy-loads `./realtime`
+so the main `@apicity/alibaba` entry point never imports `ws`.
+
+```typescript
+import { randomUUID } from "node:crypto";
+import { connectAlibabaInference } from "@apicity/alibaba/realtime";
+
+const taskId = randomUUID().replace(/-/g, "");
+const connection = await connectAlibabaInference({
+  apiKey: process.env.DASHSCOPE_API_KEY!,
+  onEvent: (event) => {
+    if (event.header.event === "result-generated") {
+      console.log(event.payload?.output?.sentence?.text);
+    }
+  },
+});
+
+connection.send({
+  header: { action: "run-task", task_id: taskId, streaming: "duplex" },
+  payload: {
+    task_group: "audio",
+    task: "asr",
+    function: "recognition",
+    model: "fun-asr-realtime",
+    parameters: { format: "mp3", sample_rate: 22050 },
+    input: {},
+  },
+});
+
+// Wait for `task-started`, stream mono binary audio chunks with
+// `connection.sendAudio(chunk)`, then close the task:
+connection.send({
+  header: { action: "finish-task", task_id: taskId, streaming: "duplex" },
+  payload: { input: {} },
+});
+
+connection.close();
+await connection.closed;
+```
+
+- `baseURL` accepts an `http(s)://` API origin (legacy or workspace host)
+  and maps it to `ws(s)://<host>/api-ws/v1/inference`; a `ws(s)://` URL
+  with an explicit path is used as given.
+- `timeout` bounds the handshake (default 15 s) and `signal` aborts it or
+  an open connection. A rejected handshake rejects with `AlibabaError`
+  carrying the HTTP status and parsed body.
+- A server frame that is not a JSON text event with `header.event` closes
+  the connection and reports `Invalid inference event` through `onError`.
+
+See Alibaba Cloud's
+[Fun-ASR-Realtime WebSocket API](https://www.alibabacloud.com/help/en/model-studio/fun-asr-realtime-websocket-api)
+docs for client/server events and audio format limits.
+
 ## API Reference
 
-7 endpoints across 4 groups. Each method mirrors an upstream URL path.
+8 endpoints across 5 groups. Each method mirrors an upstream URL path.
+
+### apiWs
+
+<details>
+<summary><code>WS</code> <b><code>alibaba.apiWs.v1.inference</code></b></summary>
+
+<code>WS wss://dashscope.aliyuncs.com/api-ws/v1/inference</code>
+
+Cost tier: <code>expensive</code>
+
+[Upstream docs ↗](https://www.alibabacloud.com/help/en/model-studio/fun-asr-realtime-websocket-api)
+
+```typescript
+const res = await alibaba.ws.apiWs.v1.inference({ /* ... */ });
+```
+
+Source: [`packages/provider/alibaba/src/alibaba.ts`](src/alibaba.ts)
+
+</details>
 
 ### compatibleMode
 

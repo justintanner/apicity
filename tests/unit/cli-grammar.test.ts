@@ -9,6 +9,7 @@ import { CliError } from "../../packages/cli/src/errors";
 import {
   assertCallableEntry,
   runEndpoint,
+  runMain,
   type EndpointOptions,
   type ProviderInstantiator,
 } from "../../packages/cli/src/main";
@@ -488,6 +489,52 @@ describe("WebSocket endpoint refusal", () => {
       error:
         "xai v1.stt is a WebSocket endpoint; the CLI does not open sessions",
       hint: "run: apicity describe xai v1.stt for the message schema, then open the session from code",
+    });
+  });
+
+  it("describes the real alibaba apiWs.v1.inference row and refuses CLI invocation end to end", async () => {
+    const descCap = capture();
+    const descExit = await runMain(
+      ["describe", "alibaba", "apiWs.v1.inference"],
+      descCap.writer,
+      { stdoutIsTTY: false, env: { HOME } }
+    );
+    expect(descExit).toBe(0);
+    expect(descCap.err).toEqual([]);
+    const described = JSON.parse(descCap.out.join("\n")) as {
+      ok: boolean;
+      data: {
+        provider: string;
+        dotPath: string;
+        method: string;
+        fullUrl: string;
+        schema?: Record<string, unknown>;
+      };
+    };
+    expect(described.ok).toBe(true);
+    expect(described.data).toMatchObject({
+      provider: "alibaba",
+      dotPath: "apiWs.v1.inference",
+      method: "WS",
+      fullUrl: "wss://dashscope.aliyuncs.com/api-ws/v1/inference",
+    });
+    expect(JSON.stringify(described.data.schema)).toContain("fun-asr-realtime");
+    expect(JSON.stringify(described.data.schema)).toContain("run-task");
+
+    const callCap = capture();
+    const callExit = await runMain(
+      ["alibaba", "apiWs.v1.inference", "--data", "{}"],
+      callCap.writer,
+      { stdoutIsTTY: false, env: { HOME } }
+    );
+    expect(callExit).toBe(1);
+    expect(callCap.out).toEqual([]);
+    expect(errorOf(callCap)).toEqual({
+      ok: false,
+      code: "usage",
+      error:
+        "alibaba apiWs.v1.inference is a WebSocket endpoint; the CLI does not open sessions",
+      hint: "run: apicity describe alibaba apiWs.v1.inference for the message schema, then open the session from code",
     });
   });
 });

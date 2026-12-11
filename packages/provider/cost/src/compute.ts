@@ -19,7 +19,7 @@ import {
   falH3MaxSecondsFloor,
 } from "./pricing/fal";
 import { ELEVENLABS_LIST_NOTE } from "./pricing/elevenlabs";
-import { asString } from "./pricing/helpers";
+import { asObject, asString } from "./pricing/helpers";
 
 import type {
   CostEstimate,
@@ -1103,7 +1103,9 @@ function computeEstimateBase(req: EstimateRequest): CostEstimate {
         return failed("declared-tokens+table", [
           scope.warning ?? "alibaba: missing deployment scope",
         ]);
-      const model = asString(req.payload.model) ?? "";
+      const nestedPayload = asObject(req.payload.payload);
+      const model =
+        asString(req.payload.model) ?? asString(nestedPayload?.model) ?? "";
       if (!model)
         return failed("declared-tokens+table", [
           "alibaba: payload.model is required",
@@ -1122,9 +1124,13 @@ function computeEstimateBase(req: EstimateRequest): CostEstimate {
           return failed("per-unit-table", [
             `alibaba '${model}': no bundled media rate for scope '${scope.scope}'`,
           ]);
+        const perUnitPayload =
+          asString(req.payload.model) !== undefined
+            ? req.payload
+            : (nestedPayload ?? req.payload);
         result = evaluatePerUnit(
           "alibaba",
-          req.payload,
+          perUnitPayload,
           { keyedBy: "model" },
           req.costHints
         );

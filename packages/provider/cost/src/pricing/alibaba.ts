@@ -230,6 +230,22 @@ export const alibaba: Record<string, ModelPricing> = {
     "1080P": 0.28,
   }),
 
+  // Speech recognition — Fun-ASR-Realtime over the inference WebSocket,
+  // International (Singapore) list rate per second of input audio; output is
+  // not billed. The call states the billed seconds in `usage.duration`, and
+  // the request carries no audio length, so the caller passes
+  // costHints.durationSeconds. China (Beijing) lists $0.000047/s for this id
+  // and for the snapshot fun-asr-realtime-2026-02-28, which has no
+  // International row and so no entry here.
+  "fun-asr-realtime": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (_p, hints) => hintSeconds(hints),
+    select: [],
+    rates: { "": 0.00009 },
+    source: { ...source, asOf: "2026-12-11" },
+  },
+
   // Video Edit — HappyHorse 1.0 (`happyhorse-1.0-video-edit`), International
   // (Singapore) list rates per second: $0.14 at 720P, $0.24 at 1080P (default).
   // Both input video seconds and output video seconds are billed at the output

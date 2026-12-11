@@ -435,6 +435,81 @@ describe("PRICING data", () => {
     expect(invalid480p.usd).toBe(0);
   });
 
+  it("alibaba prices fun-asr-realtime per second at International rates for flat and nested run-task payloads", () => {
+    expect(PRICING.alibaba["fun-asr-realtime"]).toMatchObject({
+      kind: "perUnit",
+      unit: "seconds",
+      rates: { "": 0.00009 },
+      source: { asOf: "2026-12-11" },
+    });
+
+    const intlHttpBase = "https://dashscope-intl.aliyuncs.com/api/v1";
+    const intlWsBase = "wss://dashscope-intl.aliyuncs.com/api-ws/v1/inference";
+    const runTaskPayload = {
+      header: {
+        action: "run-task",
+        task_id: "0123456789abcdef0123456789abcdef",
+        streaming: "duplex",
+      },
+      payload: {
+        task_group: "audio",
+        task: "asr",
+        function: "recognition",
+        model: "fun-asr-realtime",
+        parameters: { format: "mp3", sample_rate: 22050 },
+        input: {},
+      },
+    };
+
+    const flatEstimate = computeEstimate({
+      provider: "alibaba",
+      baseURL: intlHttpBase,
+      payload: { model: "fun-asr-realtime" },
+      costHints: { durationSeconds: 6 },
+    });
+    expect(flatEstimate.usd).toBeCloseTo(0.00054, 10);
+    expect(flatEstimate.breakdown).toEqual({
+      units: 6,
+      unit: "seconds",
+      perUnitUsd: 0.00009,
+    });
+    expect(flatEstimate.warnings).toEqual([]);
+
+    const nestedEstimate = computeEstimate({
+      provider: "alibaba",
+      baseURL: intlWsBase,
+      payload: runTaskPayload,
+      costHints: { durationSeconds: 6 },
+    });
+    expect(nestedEstimate.usd).toBeCloseTo(0.00054, 10);
+    expect(nestedEstimate.breakdown).toEqual({
+      units: 6,
+      unit: "seconds",
+      perUnitUsd: 0.00009,
+    });
+    expect(nestedEstimate.warnings).toEqual([]);
+
+    const missingHint = computeEstimate({
+      provider: "alibaba",
+      baseURL: intlWsBase,
+      payload: runTaskPayload,
+    });
+    expect(missingHint.usd).toBe(0);
+    expect(missingHint.warnings.join(" ")).toContain(
+      "costHints.durationSeconds"
+    );
+
+    const mainlandEstimate = computeEstimate({
+      provider: "alibaba",
+      payload: runTaskPayload,
+      costHints: { durationSeconds: 6 },
+    });
+    expect(mainlandEstimate.usd).toBe(0);
+    expect(mainlandEstimate.warnings).toEqual([
+      "alibaba 'fun-asr-realtime': no bundled media rate for scope 'Chinese mainland'",
+    ]);
+  });
+
   // apicity har cost reads a capture older than a rate's asOf as a price change,
   // so a row with no real date of its own would weaken that gate. RateSource makes
   // the field required, and this holds it to a date at runtime too, for any row the

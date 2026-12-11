@@ -15,12 +15,15 @@ import {
   AlibabaMultimodalGenerationResponse,
   AlibabaUploadPolicyParams,
   AlibabaUploadPolicyResponse,
+  AlibabaInferenceConnection,
+  AlibabaInferenceSessionOptions,
 } from "./types";
 import {
   AlibabaChatRequestSchema,
   AlibabaVideoSynthesisRequestSchema,
   AlibabaImageGenerationRequestSchema,
   AlibabaMultimodalGenerationRequestSchema,
+  AlibabaInferenceRunTaskRequestSchema,
 } from "./zod";
 import { sseToIterable } from "./sse";
 import { attachExamples } from "./example";
@@ -308,6 +311,25 @@ export function createAlibaba(opts: AlibabaOptions): AlibabaProvider {
     },
   };
 
+  const wsApiWsV1 = {
+    // WS wss://dashscope.aliyuncs.com/api-ws/v1/inference
+    // Docs: https://www.alibabacloud.com/help/en/model-studio/fun-asr-realtime-websocket-api
+    inference: Object.assign(
+      async (
+        options: AlibabaInferenceSessionOptions
+      ): Promise<AlibabaInferenceConnection> => {
+        // Loaded on first use so the main entry point never imports `ws`.
+        const { connectAlibabaInference } = await import("./realtime");
+        return connectAlibabaInference({
+          ...options,
+          apiKey: opts.apiKey,
+          baseURL,
+        });
+      },
+      { schema: AlibabaInferenceRunTaskRequestSchema }
+    ),
+  };
+
   providerFetch.set(getApiV1.uploads, opts.fetch ?? fetch);
   return attachExamples({
     post: {
@@ -318,6 +340,9 @@ export function createAlibaba(opts: AlibabaOptions): AlibabaProvider {
     get: {
       compatibleMode: { v1: getV1 },
       api: { v1: getApiV1 },
+    },
+    ws: {
+      apiWs: { v1: wsApiWsV1 },
     },
   });
 }

@@ -1463,3 +1463,92 @@ export type AlibabaUploadPolicyData = z.infer<
 export type AlibabaUploadPolicyResponse = z.infer<
   typeof AlibabaUploadPolicyResponseSchema
 >;
+
+// ---------------------------------------------------------------------------
+// DashScope WebSocket inference: wss://dashscope.aliyuncs.com/api-ws/v1/inference
+// Fun-ASR-Realtime (task_group audio, task asr, function recognition)
+// ---------------------------------------------------------------------------
+
+// Dated snapshots and variants ship on DashScope's own cadence, so the id
+// stays open to the family grammar; `fun-asr` (file transcription) is not
+// served on this socket and does not match.
+export const AlibabaFunAsrRealtimeModelAliasSchema = z
+  .string()
+  .regex(/^fun-asr(?:-[a-z0-9]+)*-realtime(?:-\d{4}-\d{2}-\d{2})?$/);
+
+export const AlibabaFunAsrRealtimeModelSchema = z
+  .enum([
+    "fun-asr-realtime",
+    "fun-asr-realtime-2026-02-28",
+    "fun-asr-flash-8k-realtime",
+    "fun-asr-flash-8k-realtime-2026-01-28",
+  ])
+  .or(AlibabaFunAsrRealtimeModelAliasSchema);
+
+export const AlibabaFunAsrRealtimeFormatSchema = z.enum([
+  "pcm",
+  "wav",
+  "mp3",
+  "opus",
+  "speex",
+  "aac",
+  "amr",
+]);
+
+export const AlibabaFunAsrRealtimeParametersSchema = z.object({
+  format: AlibabaFunAsrRealtimeFormatSchema,
+  sample_rate: z.number().int().positive(),
+  vocabulary_id: z.string().optional(),
+  language_hints: z.array(z.string()).optional(),
+  max_sentence_silence: z.number().int().min(200).max(6000).optional(),
+  multi_threshold_mode_enabled: z.boolean().optional(),
+  heartbeat: z.boolean().optional(),
+  speech_noise_threshold: z.number().min(-1).max(1).optional(),
+  special_word_filter: z.string().optional(),
+});
+
+export const AlibabaFunAsrRealtimeContextMessageSchema = z.object({
+  role: z.enum(["user", "assistant"]),
+  content: z.array(
+    z.object({ type: z.enum(["input_text", "text"]), text: z.string() })
+  ),
+});
+
+export const AlibabaFunAsrRealtimeInputSchema = z.object({
+  context: z.array(AlibabaFunAsrRealtimeContextMessageSchema).optional(),
+});
+
+export const AlibabaInferenceRunTaskRequestSchema = z.object({
+  header: z.object({
+    action: z.literal("run-task"),
+    task_id: z.string().min(1),
+    streaming: z.literal("duplex"),
+  }),
+  payload: z.object({
+    task_group: z.literal("audio"),
+    task: z.literal("asr"),
+    function: z.literal("recognition"),
+    model: AlibabaFunAsrRealtimeModelSchema,
+    parameters: AlibabaFunAsrRealtimeParametersSchema,
+    input: AlibabaFunAsrRealtimeInputSchema,
+  }),
+});
+
+export type AlibabaFunAsrRealtimeModel = z.infer<
+  typeof AlibabaFunAsrRealtimeModelSchema
+>;
+export type AlibabaFunAsrRealtimeFormat = z.infer<
+  typeof AlibabaFunAsrRealtimeFormatSchema
+>;
+export type AlibabaFunAsrRealtimeParameters = z.infer<
+  typeof AlibabaFunAsrRealtimeParametersSchema
+>;
+export type AlibabaFunAsrRealtimeContextMessage = z.infer<
+  typeof AlibabaFunAsrRealtimeContextMessageSchema
+>;
+export type AlibabaFunAsrRealtimeInput = z.infer<
+  typeof AlibabaFunAsrRealtimeInputSchema
+>;
+export type AlibabaInferenceRunTaskRequest = z.infer<
+  typeof AlibabaInferenceRunTaskRequestSchema
+>;

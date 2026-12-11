@@ -3,8 +3,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
+import type { CatalogEntry } from "../../packages/cli/src/catalog";
 import type { CliWriter } from "../../packages/cli/src/envelope";
+import { CliError } from "../../packages/cli/src/errors";
 import {
+  assertCallableEntry,
   runEndpoint,
   type EndpointOptions,
   type ProviderInstantiator,
@@ -333,5 +336,158 @@ describe("the provider form without a dotPath", () => {
 
     expect(exit).toBe(1);
     expect(String(errorOf(cap).error)).toContain("--taskId");
+  });
+});
+
+describe("WebSocket endpoint refusal", () => {
+  const wsEntry: CatalogEntry = {
+    provider: "alibaba",
+    dotPath: "apiWs.v1.inference",
+    method: "WS",
+    fullUrl: "wss://dashscope.aliyuncs.com/api-ws/v1/inference",
+    docsUrl: "https://www.alibabacloud.com/help/en/model-studio/",
+    pathParams: [],
+    requestParams: [],
+    paid: true,
+    gated: true,
+    gate: "cli",
+    billing: "metered",
+    configured: false,
+  };
+
+  it("raises a usage CliError with exit 1, message, and hint for a WS entry", () => {
+    try {
+      assertCallableEntry(wsEntry);
+      expect.unreachable("expected a usage CliError");
+    } catch (err) {
+      expect(err).toBeInstanceOf(CliError);
+      const cliErr = err as CliError;
+      expect(cliErr.code).toBe("usage");
+      expect(cliErr.exit).toBe(1);
+      expect(cliErr.message).toBe(
+        "alibaba apiWs.v1.inference is a WebSocket endpoint; the CLI does not open sessions"
+      );
+      expect(cliErr.hint).toBe(
+        "run: apicity describe alibaba apiWs.v1.inference for the message schema, then open the session from code"
+      );
+    }
+  });
+
+  it("refuses a synthetic WS entry in runEndpoint before reading body or resolving credentials", async () => {
+    const cap = capture();
+    let touchedStdin = false;
+    let touchedCredentials = false;
+    let touchedInstantiate = false;
+
+    const exit = await runEndpoint(
+      "alibaba",
+      [
+        "apiWs.v1.inference",
+        "--data",
+        "-",
+        "--op-vault",
+        "Apicity",
+        "--op-token",
+        "tok",
+      ],
+      cap.writer,
+      {
+        catalog: [wsEntry],
+        // An op:// reference plus --op-vault guarantees resolveCredentials would
+        // invoke injectSecrets/listItemTitles if it were reached.
+        env: {
+          HOME,
+          DASHSCOPE_API_KEY: "op://Apicity/DASHSCOPE_API_KEY/password",
+        },
+        stdoutIsTTY: false,
+        readStdin: () => {
+          touchedStdin = true;
+          return Promise.resolve("{}");
+        },
+        readSecret: () => {
+          touchedCredentials = true;
+          return Promise.reject(new Error("resolveCredentials must not run"));
+        },
+        listItemTitles: () => {
+          touchedCredentials = true;
+          return Promise.reject(new Error("resolveCredentials must not run"));
+        },
+        injectSecrets: () => {
+          touchedCredentials = true;
+          return Promise.reject(new Error("resolveCredentials must not run"));
+        },
+        instantiate: () => {
+          touchedInstantiate = true;
+          return Promise.reject(new Error("instantiate must not run"));
+        },
+      }
+    );
+
+    expect(exit).toBe(1);
+    expect(cap.out).toEqual([]);
+    expect(touchedStdin).toBe(false);
+    expect(touchedCredentials).toBe(false);
+    expect(touchedInstantiate).toBe(false);
+    expect(errorOf(cap)).toEqual({
+      ok: false,
+      code: "usage",
+      error:
+        "alibaba apiWs.v1.inference is a WebSocket endpoint; the CLI does not open sessions",
+      hint: "run: apicity describe alibaba apiWs.v1.inference for the message schema, then open the session from code",
+    });
+  });
+
+  it("calls POST on a POST+WS dotPath without --method and refuses --method WS", async () => {
+    const postEntry: CatalogEntry = {
+      ...wsEntry,
+      provider: "xai",
+      dotPath: "v1.stt",
+      method: "POST",
+      fullUrl: "https://api.x.ai/v1/stt",
+    };
+    const socketEntry: CatalogEntry = {
+      ...postEntry,
+      method: "WS",
+      fullUrl: "wss://api.x.ai/v1/stt",
+    };
+    const calls: Call[] = [];
+    const fakeXai = tree(calls, (leaf) => ({
+      post: { v1: { stt: leaf("POST") } },
+    }));
+
+    const okCap = capture();
+    const okExit = await runEndpoint(
+      "xai",
+      ["v1.stt", "--data", '{"model":"grok"}'],
+      okCap.writer,
+      {
+        catalog: [postEntry, socketEntry],
+        env: { HOME, XAI_API_KEY: "xai-test" },
+        stdoutIsTTY: false,
+        instantiate: instantiator(fakeXai),
+      }
+    );
+    expect(okExit).toBe(0);
+    expect(calls).toEqual([{ method: "POST", args: [{ model: "grok" }] }]);
+
+    const wsCap = capture();
+    const wsExit = await runEndpoint(
+      "xai",
+      ["v1.stt", "--method", "WS"],
+      wsCap.writer,
+      {
+        catalog: [postEntry, socketEntry],
+        env: { HOME },
+        stdoutIsTTY: false,
+      }
+    );
+    expect(wsExit).toBe(1);
+    expect(errorOf(wsCap)).toEqual({
+      ok: false,
+      code: "usage",
+      error:
+        "xai v1.stt is a WebSocket endpoint; the CLI does not open sessions",
+      hint: "run: apicity describe xai v1.stt for the message schema, then open the session from code",
+    });
   });
 });

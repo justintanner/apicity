@@ -19,9 +19,10 @@ Each task type lives in its own directory under `scripts/frontier/<type>/`.
   which is the pricing key when that id is in the table. `adapter` is an
   upstream selector on that shared call, and `note` is the limitation that
   selector carries. `transport` is `"http"` (the default) or `"websocket"`
-  for a call that opens a realtime session, such as a Realtime client secret;
-  a `"websocket"` row needs a `note` that says how the session is used. Its
-  POST row still has to resolve like any other.
+  for a call that opens a realtime session, such as a Realtime client secret
+  or a WebSocket-only endpoint; a `"websocket"` row needs a `note` that says
+  how the session is used, and resolves against the `WS` row at its `dotPath`
+  when there is one, else against its `POST` row.
 - `catalog.json` — the thirteen type codes, names, aliases, metrics, and
   leaderboard identities, in `FRONTIER_TYPE_CODES` order. Each board with a
   page names the `parser` that reads it and may name a `pageMarker`, the text

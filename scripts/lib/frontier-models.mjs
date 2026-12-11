@@ -836,13 +836,17 @@ export function endpointMapProblems(snapshot, endpointMap) {
   return problems;
 }
 
-function findDocRow(docsRows, provider, dotPath) {
-  return docsRows.filter(
-    (row) =>
-      row.provider === provider &&
-      row.dotPath === dotPath &&
-      row.method === "POST"
+function findDocRow(docsRows, provider, dotPath, transport) {
+  const at = docsRows.filter(
+    (row) => row.provider === provider && row.dotPath === dotPath
   );
+  // A websocket entry means the socket: it resolves to the WS row when the
+  // path has one (an HTTP call may share the path), else to the POST row.
+  if (transport === "websocket") {
+    const sockets = at.filter((row) => row.method === "WS");
+    if (sockets.length > 0) return sockets;
+  }
+  return at.filter((row) => row.method === "POST");
 }
 
 /**
@@ -875,14 +879,23 @@ export function resolutionProblems(type, endpointMap, ctx) {
       const where =
         `${JSON.stringify(model)}[${index}] ${entry.provider} ` +
         `${entry.dotPath}`;
-      const rows = findDocRow(docsRows, entry.provider, entry.dotPath);
+      const rows = findDocRow(
+        docsRows,
+        entry.provider,
+        entry.dotPath,
+        entry.transport
+      );
       if (rows.length !== 1) {
+        const methods = entry.transport === "websocket" ? "POST or WS" : "POST";
         problems.push(
-          `${where} expected one POST endpoint-docs row for ${entry.dotPath}, found ${rows.length}`
+          `${where} expected one ${methods} endpoint-docs row for ${entry.dotPath}, found ${rows.length}`
         );
         return;
       }
       const fullUrl = rows[0].fullUrl ?? "";
+      if (rows[0].method === "WS" && !/^wss:\/\//.test(fullUrl)) {
+        problems.push(`${where} WS row URL ${fullUrl} must start with wss://`);
+      }
       if (!sourceHasUrl(entry.provider, fullUrl)) {
         problems.push(
           `${where} URL ${fullUrl} is not in packages/provider/${entry.provider}/src`

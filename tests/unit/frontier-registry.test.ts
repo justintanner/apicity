@@ -3498,6 +3498,114 @@ describe("frontier metrics, scores and transport", () => {
     ]);
   });
 
+  it("resolves WebSocket-only WS rows and shared POST+WS dotPaths", () => {
+    const wsUrl = "wss://api.x.ai/v1/stt";
+    const postUrl = "https://api.x.ai/v1/stt";
+    const wsRow = {
+      provider: "xai",
+      dotPath: "v1.stt",
+      method: "WS",
+      fullUrl: wsUrl,
+      docsUrl: "https://docs.x.ai/stt",
+    };
+    const postRow = {
+      provider: "xai",
+      dotPath: "v1.stt",
+      method: "POST",
+      fullUrl: postUrl,
+      docsUrl: "https://docs.x.ai/stt",
+    };
+    const wsEntry = {
+      provider: "xai",
+      dotPath: "v1.stt",
+      modelId: "grok-voice-transcribe-2.0",
+      transport: "websocket",
+      note: "Streams audio over WebSocket.",
+    };
+    const makeCtx = (
+      docsRows: Array<typeof wsRow>,
+      allowedUrls: ReadonlySet<string>
+    ) => ({
+      docsRows,
+      registryHas: () => true,
+      sourceHasUrl: (provider: string, url: string) =>
+        provider === "xai" && allowedUrls.has(url),
+    });
+
+    // transport: "websocket" with only a WS wss:// row present in source -> ok
+    expect(
+      resolutionProblems(
+        "stt-streaming",
+        { StreamModel: [wsEntry] },
+        makeCtx([wsRow], new Set([wsUrl]))
+      )
+    ).toEqual([]);
+
+    // Same WS-only row without transport, or with "http", expects POST and finds 0
+    for (const transport of [undefined, "http"] as const) {
+      const entry =
+        transport === undefined
+          ? { provider: "xai", dotPath: "v1.stt", modelId: "m" }
+          : { provider: "xai", dotPath: "v1.stt", modelId: "m", transport };
+      expect(
+        resolutionProblems(
+          "stt-streaming",
+          { HttpModel: [entry] },
+          makeCtx([wsRow], new Set([wsUrl]))
+        )
+      ).toEqual([
+        '"HttpModel"[0] xai v1.stt expected one POST endpoint-docs row for v1.stt, found 0',
+      ]);
+    }
+
+    // POST + WS at one dotPath: websocket checks wss://, http checks https://
+    expect(
+      resolutionProblems(
+        "stt-streaming",
+        { StreamModel: [wsEntry] },
+        makeCtx([postRow, wsRow], new Set([wsUrl]))
+      )
+    ).toEqual([]);
+    expect(
+      resolutionProblems(
+        "stt",
+        {
+          BatchModel: [
+            {
+              provider: "xai",
+              dotPath: "v1.stt",
+              modelId: "m",
+              transport: "http",
+            },
+          ],
+        },
+        makeCtx([postRow, wsRow], new Set([postUrl]))
+      )
+    ).toEqual([]);
+
+    // WS row with an https:// URL is rejected
+    expect(
+      resolutionProblems(
+        "stt-streaming",
+        { StreamModel: [wsEntry] },
+        makeCtx([{ ...wsRow, fullUrl: postUrl }], new Set([postUrl]))
+      )
+    ).toEqual([
+      `"StreamModel"[0] xai v1.stt WS row URL ${postUrl} must start with wss://`,
+    ]);
+
+    // Two WS rows at one dotPath report "expected one POST or WS ... found 2"
+    expect(
+      resolutionProblems(
+        "stt-streaming",
+        { StreamModel: [wsEntry] },
+        makeCtx([wsRow, wsRow], new Set([wsUrl]))
+      )
+    ).toEqual([
+      '"StreamModel"[0] xai v1.stt expected one POST or WS endpoint-docs row for v1.stt, found 2',
+    ]);
+  });
+
   it("recognizes the audio and music leaves by path or URL", () => {
     const rows = loadEndpointDocRows();
     const carries = (type: string, provider: string, dotPath: string) => {

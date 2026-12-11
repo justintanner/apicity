@@ -62,7 +62,7 @@ describe("apicity frontier", () => {
       expect(line).not.toContain("0/0");
       expect(line).toMatch(/\selo$/);
     }
-    // TTS boards have data; the remaining audio and music boards are empty slots.
+    // TTS and music boards have data; the remaining speech boards are empty slots.
     expect(table).toMatch(
       /^stt\s+speech-to-text\s+AA-WER v2\.2\s+-\s+0\/0\s+wer \(%\)$/m
     );
@@ -79,7 +79,10 @@ describe("apicity frontier", () => {
       /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+-\s+0\/0\s+index$/m
     );
     expect(table).toMatch(
-      /^music-instrumental\s+music-generation-instrumental\s+AA-Music-Instrumental v1\.1\s+-\s+0\/0\s+elo$/m
+      /^music-vocal\s+music-generation-vocal\s+AA-Music-Vocal v1\.1\s+2026-12-11\s+5\/10\s+elo$/m
+    );
+    expect(table).toMatch(
+      /^music-instrumental\s+music-generation-instrumental\s+AA-Music-Instrumental v1\.1\s+2026-12-11\s+5\/10\s+elo$/m
     );
     expect(table).not.toContain("present");
   });
@@ -533,6 +536,213 @@ describe("apicity frontier", () => {
         min: 0.00008,
         max: 0.00008,
       }),
+    });
+  });
+
+  it("prints music-vocal and its music alias as a table and JSON with unmapped footer", async () => {
+    const canonical = capture();
+    const alias = capture();
+    await expect(
+      runMain(["frontier", "music-vocal"], canonical.writer, {
+        stdoutIsTTY: true,
+        env: {},
+      })
+    ).resolves.toBe(0);
+    await expect(
+      runMain(["frontier", "music"], alias.writer, {
+        stdoutIsTTY: true,
+        env: {},
+      })
+    ).resolves.toBe(0);
+    expect(canonical.err).toEqual([]);
+    expect(alias.err).toEqual([]);
+    expect(alias.out).toEqual(canonical.out);
+
+    const table = canonical.out.join("\n");
+    expect(table.split("\n")[0]).toMatch(
+      /^rank\s+model\s+elo\s+provider\s+dotPath\s+modelId\s+price\s+configured$/
+    );
+    expect(table).toMatch(
+      /^4\s+Mureka V9\.5\s+1104\s+fal\s+mureka\.api\.generate\.song\s+-\s+0\.03-0\.5 USD\/generation\s+no$/m
+    );
+    expect(table).toMatch(
+      /^6\s+Mureka V9\s+1061\s+fal\s+mureka\.api\.generate\.song\s+-\s+0\.03-0\.5 USD\/generation\s+no$/m
+    );
+    expect(table).toMatch(
+      /^7\s+Lyria 3\.5\s+1056\s+fal\s+google\.lyria3p5\s+-\s+0\.1 USD\/generation\s+no$/m
+    );
+    expect(table).toMatch(
+      /^9\s+Eleven Music v2\.5\s+1023\s+fal\s+elevenlabs\.music\.v2p5\s+-\s+0\.6 USD\/generation\s+no$/m
+    );
+    expect(table).toMatch(
+      /^10\s+Eleven Music v2\s+1007\s+elevenlabs\s+v1\.music\s+music_v2\s+0\.0025 USD\/s\s+no$/m
+    );
+    expect(table).toContain(
+      "not yet in apicity: ACE Music v1, Suno v6, Suno v6-mini, Migu Music v1.0, Lyria 3 Pro"
+    );
+    expect(table).toContain(
+      'Mureka V9: Set model to "mureka-9"; the default is "mureka-9.5".'
+    );
+
+    const json = capture();
+    const aliasJson = capture();
+    await expect(
+      runMain(["frontier", "music-vocal", "--json"], json.writer, {
+        stdoutIsTTY: true,
+        env: {},
+      })
+    ).resolves.toBe(0);
+    await expect(
+      runMain(["frontier", "music", "--json"], aliasJson.writer, {
+        stdoutIsTTY: true,
+        env: {},
+      })
+    ).resolves.toBe(0);
+    expect(json.err).toEqual([]);
+    expect(aliasJson.out).toEqual(json.out);
+    const envelope = JSON.parse(json.out.join("\n")) as {
+      ok: boolean;
+      data: Array<{
+        rank: number;
+        model: string;
+        score: number;
+        elo?: number;
+        metric: string;
+        provider: string;
+        dotPath: string;
+        modelId?: string;
+        note?: string;
+        price: { unit: string; min?: number; max?: number } | null;
+      }>;
+    };
+    expect(envelope.ok).toBe(true);
+    expect(envelope.data.map((row) => row.model)).toEqual([
+      "Mureka V9.5",
+      "Mureka V9",
+      "Lyria 3.5",
+      "Eleven Music v2.5",
+      "Eleven Music v2",
+    ]);
+    for (const row of envelope.data) {
+      expect(row.metric).toBe("elo");
+      expect(row.score).toBe(row.elo);
+    }
+    expect(envelope.data[1]).toMatchObject({
+      rank: 6,
+      model: "Mureka V9",
+      elo: 1061,
+      provider: "fal",
+      dotPath: "mureka.api.generate.song",
+      note: 'Set model to "mureka-9"; the default is "mureka-9.5".',
+      price: expect.objectContaining({
+        unit: "generations",
+        min: 0.03,
+        max: 0.5,
+      }),
+    });
+    expect(envelope.data[4]).toMatchObject({
+      rank: 10,
+      model: "Eleven Music v2",
+      elo: 1007,
+      provider: "elevenlabs",
+      dotPath: "v1.music",
+      modelId: "music_v2",
+      price: expect.objectContaining({
+        unit: "seconds",
+        min: 0.0025,
+        max: 0.0025,
+      }),
+    });
+  });
+
+  it("prints music-instrumental in a table and JSON, naming the unmapped models", async () => {
+    const tty = capture();
+    const alias = capture();
+    await expect(
+      runMain(["frontier", "music-instrumental"], tty.writer, {
+        stdoutIsTTY: true,
+        env: {},
+      })
+    ).resolves.toBe(0);
+    await expect(
+      runMain(["frontier", "instrumental"], alias.writer, {
+        stdoutIsTTY: true,
+        env: {},
+      })
+    ).resolves.toBe(0);
+    expect(tty.err).toEqual([]);
+    expect(alias.out).toEqual(tty.out);
+    const table = tty.out.join("\n");
+    expect(table).toMatch(
+      /^3\s+Mureka V9\.5\s+1081\s+fal\s+mureka\.api\.generate\.instrumental\s+-\s+dynamic\s+no$/m
+    );
+    expect(table).toMatch(
+      /^6\s+Lyria 3\.5\s+1071\s+fal\s+google\.lyria3p5\s+-\s+0\.1 USD\/generation\s+no$/m
+    );
+    expect(table).toMatch(
+      /^7\s+Eleven Music\s+1016\s+elevenlabs\s+v1\.music\s+music_v1\s+0\.0025 USD\/s\s+no$/m
+    );
+    expect(table).toMatch(
+      /^8\s+Eleven Music v2\s+1007\s+elevenlabs\s+v1\.music\s+music_v2\s+0\.0025 USD\/s\s+no$/m
+    );
+    expect(table).toContain(
+      "not yet in apicity: Suno v6, Suno v6-mini, Lyria 3 Pro, Stable Audio 3 Large, MiniMax Music 2.5+"
+    );
+    expect(table).toContain(
+      "Eleven Music: Set force_instrumental to true; without it the track may include vocals."
+    );
+
+    const json = capture();
+    await expect(
+      runMain(["frontier", "music-instrumental", "--json"], json.writer, {
+        stdoutIsTTY: true,
+        env: {},
+      })
+    ).resolves.toBe(0);
+    expect(json.err).toEqual([]);
+    const envelope = JSON.parse(json.out.join("\n")) as {
+      ok: boolean;
+      data: Array<{
+        rank: number;
+        model: string;
+        score: number;
+        elo?: number;
+        metric: string;
+        provider: string;
+        dotPath: string;
+        modelId?: string;
+        note?: string;
+        price: { unit: string; min?: number; max?: number } | null;
+      }>;
+    };
+    expect(envelope.ok).toBe(true);
+    expect(envelope.data.map((row) => row.model)).toEqual([
+      "Mureka V9.5",
+      "Mureka V9",
+      "Lyria 3.5",
+      "Eleven Music",
+      "Eleven Music v2",
+    ]);
+    for (const row of envelope.data) {
+      expect(row.metric).toBe("elo");
+      expect(row.score).toBe(row.elo);
+      expect(row.note).toBeTruthy();
+    }
+    expect(envelope.data[0]).toMatchObject({
+      rank: 3,
+      model: "Mureka V9.5",
+      elo: 1081,
+      provider: "fal",
+      dotPath: "mureka.api.generate.instrumental",
+      price: { unit: "dynamic" },
+    });
+    expect(envelope.data[3]).toMatchObject({
+      rank: 7,
+      model: "Eleven Music",
+      elo: 1016,
+      provider: "elevenlabs",
+      dotPath: "v1.music",
+      modelId: "music_v1",
     });
   });
 

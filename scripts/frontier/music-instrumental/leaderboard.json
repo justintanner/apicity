@@ -1,0 +1,68 @@
+{
+  "leaderboardId": "AA-Music-Instrumental v1.1",
+  "sourceUrl": "https://artificialanalysis.ai/music/leaderboard/instrumental",
+  "capturedOn": "2026-12-11",
+  "methodology": "Ranks music generation models on tracks without vocals, by Elo from blind pairwise comparisons of two tracks generated from the same prompt, judged by validated private evaluators.",
+  "entries": [
+    {
+      "rank": 1,
+      "model": "Suno v6",
+      "creator": "Suno",
+      "elo": 1142
+    },
+    {
+      "rank": 2,
+      "model": "Suno v6-mini",
+      "creator": "Suno",
+      "elo": 1108
+    },
+    {
+      "rank": 3,
+      "model": "Mureka V9.5",
+      "creator": "Mureka",
+      "elo": 1081
+    },
+    {
+      "rank": 4,
+      "model": "Mureka V9",
+      "creator": "Mureka",
+      "elo": 1077
+    },
+    {
+      "rank": 5,
+      "model": "Lyria 3 Pro",
+      "creator": "Google",
+      "elo": 1075
+    },
+    {
+      "rank": 6,
+      "model": "Lyria 3.5",
+      "creator": "Google",
+      "elo": 1071
+    },
+    {
+      "rank": 7,
+      "model": "Eleven Music",
+      "creator": "ElevenLabs",
+      "elo": 1016
+    },
+    {
+      "rank": 8,
+      "model": "Eleven Music v2",
+      "creator": "ElevenLabs",
+      "elo": 1007
+    },
+    {
+      "rank": 9,
+      "model": "Stable Audio 3 Large",
+      "creator": "Stability.ai",
+      "elo": 1006
+    },
+    {
+      "rank": 10,
+      "model": "MiniMax Music 2.5+",
+      "creator": "MiniMax",
+      "elo": 1003
+    }
+  ]
+}

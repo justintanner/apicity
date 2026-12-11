@@ -265,15 +265,64 @@ no data yet
 
 ## music-generation-vocal (`music-vocal`)
 
-[AA-Music-Vocal v1.1](https://artificialanalysis.ai/music/leaderboard/vocals)
+[AA-Music-Vocal v1.1](https://artificialanalysis.ai/music/leaderboard/vocals),
+captured 2026-12-11. Ranks music generation models on tracks with singing or
+vocal elements, by Elo from blind pairwise comparisons of two tracks generated
+from the same prompt, judged by validated private evaluators. Prices as of
+2026-10-05, 2026-10-08 and 2026-11-04.
 
-no data yet
+| Rank | Model             | Creator    | Elo  | Price                   | apicity endpoints                                                            |
+| ---- | ----------------- | ---------- | ---- | ----------------------- | ---------------------------------------------------------------------------- |
+| 1    | ACE Music v1      | ACE Studio | 1159 | -                       | not yet in apicity                                                           |
+| 2    | Suno v6           | Suno       | 1148 | -                       | not yet in apicity                                                           |
+| 3    | Suno v6-mini      | Suno       | 1139 | -                       | not yet in apicity                                                           |
+| 4    | Mureka V9.5       | Mureka     | 1104 | 0.03-0.5 USD/generation | [fal `mureka.api.generate.song`](../packages/provider/fal/README.md#mureka)  |
+| 5    | Migu Music v1.0   | Migu       | 1088 | -                       | not yet in apicity                                                           |
+| 6    | Mureka V9         | Mureka     | 1061 | 0.03-0.5 USD/generation | [fal `mureka.api.generate.song`](../packages/provider/fal/README.md#mureka)  |
+| 7    | Lyria 3.5         | Google     | 1056 | 0.1 USD/generation      | [fal `google.lyria3p5`](../packages/provider/fal/README.md#google)           |
+| 8    | Lyria 3 Pro       | Google     | 1051 | -                       | not yet in apicity                                                           |
+| 9    | Eleven Music v2.5 | ElevenLabs | 1023 | 0.6 USD/generation      | [fal `elevenlabs.music.v2p5`](../packages/provider/fal/README.md#elevenlabs) |
+| 10   | Eleven Music v2   | ElevenLabs | 1007 | 0.0025 USD/s            | [elevenlabs `music_v2`](../packages/provider/elevenlabs/README.md#music)     |
+
+Mureka V9.5: Leave model at its default, "mureka-9.5".
+
+Mureka V9: Set model to "mureka-9"; the default is "mureka-9.5".
+
+Lyria 3.5: Prompt only: describe the vocals and lyrics in the prompt; there is
+no lyrics field.
 
 ## music-generation-instrumental (`music-instrumental`)
 
-[AA-Music-Instrumental v1.1](https://artificialanalysis.ai/music/leaderboard/instrumental)
+[AA-Music-Instrumental v1.1](https://artificialanalysis.ai/music/leaderboard/instrumental),
+captured 2026-12-11. Ranks music generation models on tracks without vocals, by
+Elo from blind pairwise comparisons of two tracks generated from the same
+prompt, judged by validated private evaluators. Prices as of 2026-10-05 and
+2026-11-04.
 
-no data yet
+| Rank | Model                | Creator      | Elo  | Price              | apicity endpoints                                                                   |
+| ---- | -------------------- | ------------ | ---- | ------------------ | ----------------------------------------------------------------------------------- |
+| 1    | Suno v6              | Suno         | 1142 | -                  | not yet in apicity                                                                  |
+| 2    | Suno v6-mini         | Suno         | 1108 | -                  | not yet in apicity                                                                  |
+| 3    | Mureka V9.5          | Mureka       | 1081 | dynamic            | [fal `mureka.api.generate.instrumental`](../packages/provider/fal/README.md#mureka) |
+| 4    | Mureka V9            | Mureka       | 1077 | dynamic            | [fal `mureka.api.generate.instrumental`](../packages/provider/fal/README.md#mureka) |
+| 5    | Lyria 3 Pro          | Google       | 1075 | -                  | not yet in apicity                                                                  |
+| 6    | Lyria 3.5            | Google       | 1071 | 0.1 USD/generation | [fal `google.lyria3p5`](../packages/provider/fal/README.md#google)                  |
+| 7    | Eleven Music         | ElevenLabs   | 1016 | 0.0025 USD/s       | [elevenlabs `music_v1`](../packages/provider/elevenlabs/README.md#music)            |
+| 8    | Eleven Music v2      | ElevenLabs   | 1007 | 0.0025 USD/s       | [elevenlabs `music_v2`](../packages/provider/elevenlabs/README.md#music)            |
+| 9    | Stable Audio 3 Large | Stability.ai | 1006 | -                  | not yet in apicity                                                                  |
+| 10   | MiniMax Music 2.5+   | MiniMax      | 1003 | -                  | not yet in apicity                                                                  |
+
+Mureka V9.5: Leave model at its default, "mureka-9.5".
+
+Mureka V9: Set model to "mureka-9"; the default is "mureka-9.5".
+
+Lyria 3.5: No instrumental switch: ask for no vocals in the prompt.
+
+Eleven Music: Set force_instrumental to true; without it the track may include
+vocals.
+
+Eleven Music v2: Set force_instrumental to true; without it the track may
+include vocals.
 
 ## Refresh
 

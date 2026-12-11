@@ -1,0 +1,49 @@
+{
+  "Suno v6": [],
+  "Suno v6-mini": [],
+  "Mureka V9.5": [
+    {
+      "provider": "fal",
+      "dotPath": "mureka.api.generate.instrumental",
+      "pricingKey": "mureka/api/generate/instrumental",
+      "note": "Leave model at its default, \"mureka-9.5\"."
+    }
+  ],
+  "Mureka V9": [
+    {
+      "provider": "fal",
+      "dotPath": "mureka.api.generate.instrumental",
+      "pricingKey": "mureka/api/generate/instrumental",
+      "note": "Set model to \"mureka-9\"; the default is \"mureka-9.5\"."
+    }
+  ],
+  "Lyria 3 Pro": [],
+  "Lyria 3.5": [
+    {
+      "provider": "fal",
+      "dotPath": "google.lyria3p5",
+      "pricingKey": "google/lyria-3.5",
+      "note": "No instrumental switch: ask for no vocals in the prompt."
+    }
+  ],
+  "Eleven Music": [
+    {
+      "provider": "elevenlabs",
+      "dotPath": "v1.music",
+      "modelId": "music_v1",
+      "pricingKey": "music",
+      "note": "Set force_instrumental to true; without it the track may include vocals."
+    }
+  ],
+  "Eleven Music v2": [
+    {
+      "provider": "elevenlabs",
+      "dotPath": "v1.music",
+      "modelId": "music_v2",
+      "pricingKey": "music",
+      "note": "Set force_instrumental to true; without it the track may include vocals."
+    }
+  ],
+  "Stable Audio 3 Large": [],
+  "MiniMax Music 2.5+": []
+}

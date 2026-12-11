@@ -117,6 +117,8 @@ export type {
   AlibabaPostApiV1ImageGenerationNamespace,
   AlibabaPostApiV1MultimodalGenerationNamespace,
   AlibabaPostApiV1AigcNamespace,
+  AlibabaPostApiV1AudioTtsNamespace,
+  AlibabaPostApiV1AudioNamespace,
   AlibabaPostApiV1ServicesNamespace,
   AlibabaPostApiV1Namespace,
   AlibabaPostApiNamespace,
@@ -155,3 +157,23 @@ export type {
   AlibabaWsApiWsNamespace,
   AlibabaWsNamespace,
 } from "./types";
+
+export {
+  AlibabaQwenAudioTtsModelSchema,
+  AlibabaSpeechSynthesizerInputSchema,
+  AlibabaSpeechSynthesizerRequestSchema,
+} from "./zod";
+export type {
+  AlibabaQwenAudioTtsModel,
+  AlibabaSpeechSynthesizerFormat,
+  AlibabaSpeechSynthesizerSampleRate,
+  AlibabaSpeechSynthesizerHotFix,
+  AlibabaSpeechSynthesizerInput,
+  AlibabaSpeechSynthesizerRequest,
+  AlibabaSpeechSynthesizerParsedRequest,
+  AlibabaSpeechSynthesizerAudio,
+  AlibabaSpeechSynthesizerOutput,
+  AlibabaSpeechSynthesizerUsage,
+  AlibabaSpeechSynthesizerResponse,
+} from "./zod";
+export type { AlibabaSpeechSynthesizerMethod } from "./types";

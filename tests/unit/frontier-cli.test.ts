@@ -71,7 +71,7 @@ describe("apicity frontier", () => {
       /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+2026-12-11\s+0\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
-      /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+2026-12-11\s+3\/10\s+elo$/m
+      /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+2026-12-11\s+4\/10\s+elo$/m
     );
     expect(table).toMatch(
       /^tts-clone\s+text-to-speech-controlled-voice\s+AA-Speech-Arena Controlled Voice\s+2026-12-11\s+3\/10\s+elo$/m
@@ -542,6 +542,9 @@ describe("apicity frontier", () => {
       /^rank\s+model\s+elo\s+provider\s+dotPath\s+modelId\s+price\s+configured$/
     );
     expect(table).toMatch(
+      /^1\s+Qwen-Audio-3\.1-TTS-Plus\s+1355\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-3\.1-tts-plus\s+0\.00003 USD\/character/m
+    );
+    expect(table).toMatch(
       /^2\s+Eleven v4 Turbo\s+1346\s+fal\s+elevenlabs\.tts\.elevenV4Turbo\s+-\s+0\.00004 USD\/character/m
     );
     expect(table).toMatch(
@@ -557,7 +560,7 @@ describe("apicity frontier", () => {
       /^8\s+Gemini 3\.8 Flash TTS\s+1286\s+kie\s+api\.v1\.jobs\.createTask\s+google\/gemini-3-8-flash-tts\s+-\s+yes$/m
     );
     expect(table).toContain(
-      "not yet in apicity: Qwen-Audio-3.1-TTS-Plus, Fish Audio S3 Pro, StepAudio 3 TTS, Sonic 3.6, Simba 3.5, Lightning V3.1 Pro (Oct 2026), Fish Audio Drama 3"
+      "not yet in apicity: Fish Audio S3 Pro, StepAudio 3 TTS, Sonic 3.6, Simba 3.5, Lightning V3.1 Pro (Oct 2026), Fish Audio Drama 3"
     );
 
     const json = capture();
@@ -583,8 +586,9 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(5);
+    expect(envelope.data).toHaveLength(6);
     expect([...new Set(envelope.data.map((row) => row.model))]).toEqual([
+      "Qwen-Audio-3.1-TTS-Plus",
       "Eleven v4 Turbo",
       "Eleven v4",
       "Gemini 3.8 Flash TTS",
@@ -593,6 +597,21 @@ describe("apicity frontier", () => {
       expect(row.metric).toBe("elo");
       expect(row.score).toBe(row.elo);
     }
+    expect(envelope.data).toContainEqual(
+      expect.objectContaining({
+        rank: 1,
+        model: "Qwen-Audio-3.1-TTS-Plus",
+        elo: 1355,
+        provider: "alibaba",
+        dotPath: "api.v1.services.audio.tts.speechSynthesizer",
+        modelId: "qwen-audio-3.1-tts-plus",
+        price: expect.objectContaining({
+          unit: "characters",
+          min: 0.00003,
+          max: 0.00003,
+        }),
+      })
+    );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
         rank: 2,

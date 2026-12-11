@@ -978,6 +978,20 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
   ...rows(
     "alibaba",
     {
+      kind: "metered",
+      unit: "characters",
+      reason:
+        "Bills input text characters (a Chinese character counts as 2); output audio is not billed. usage.characters states the count.",
+      source: {
+        url: "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+        asOf: "2026-12-11",
+      },
+    },
+    ["POST api.v1.services.audio.tts.speechSynthesizer"]
+  ),
+  ...rows(
+    "alibaba",
+    {
       kind: "free",
       reason: "Model list; no charge",
       source: {

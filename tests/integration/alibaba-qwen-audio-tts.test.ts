@@ -1,0 +1,57 @@
+import { afterEach, describe, expect, it } from "vitest";
+import { AlibabaError, createAlibaba } from "@apicity/alibaba";
+import { setupPolly, teardownPolly, type PollyContext } from "../harness";
+
+describe("alibaba qwen-audio-3.1-tts-plus speech synthesis integration", () => {
+  let ctx: PollyContext | undefined;
+
+  afterEach(async () => {
+    if (ctx) {
+      await teardownPolly(ctx);
+      ctx = undefined;
+    }
+  });
+
+  it("rejects an unknown model id with InvalidParameter before synthesizing", async () => {
+    ctx = setupPolly("alibaba/qwen-audio-tts-not-found");
+
+    const provider = createAlibaba({
+      apiKey: process.env.DASHSCOPE_API_KEY ?? "test-key",
+    });
+
+    const error = await provider.post.api.v1.services.audio.tts
+      .speechSynthesizer({
+        model: "qwen-audio-3.1-tts-plus-bogus",
+        input: { text: "Hello.", voice: "longanhuan_v3.1" },
+      })
+      .then(
+        () => undefined,
+        (e: unknown) => e
+      );
+
+    expect(error).toBeInstanceOf(AlibabaError);
+    const apiError = error as AlibabaError;
+    expect(apiError.status).toBe(400);
+    expect(apiError.code).toBe("InvalidParameter");
+    expect(apiError.message).toContain("Model not exist");
+  });
+
+  it("synthesizes a short phrase and returns the audio URL and billed characters", async () => {
+    ctx = setupPolly("alibaba/qwen-audio-3-1-tts-plus");
+
+    const provider = createAlibaba({
+      apiKey: process.env.DASHSCOPE_API_KEY ?? "test-key",
+    });
+
+    const response =
+      await provider.post.api.v1.services.audio.tts.speechSynthesizer({
+        model: "qwen-audio-3.1-tts-plus",
+        input: { text: "Hello.", voice: "longanhuan_v3.1" },
+      });
+
+    expect(response.request_id).toBeTruthy();
+    expect(response.output.finish_reason).toBe("stop");
+    expect(response.output.audio?.url).toMatch(/^https?:\/\//);
+    expect(response.usage?.characters).toBe(6);
+  }, 120_000);
+});

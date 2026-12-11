@@ -2336,7 +2336,14 @@ export const FRONTIER = {
         creator: "Alibaba",
         score: 1355,
         elo: 1355,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "alibaba",
+            dotPath: "api.v1.services.audio.tts.speechSynthesizer",
+            modelId: "qwen-audio-3.1-tts-plus",
+            note: "Pass a system voice listed for the model (e.g. longanhuan_v3.1) as input.voice; the response returns an audio URL valid for 24 hours. Price is the International (Singapore) list rate ($0.3 per 10,000 characters, a Chinese character counting as 2); China (Beijing) lists $0.2 per 10,000 characters.",
+          },
+        ],
       },
       {
         rank: 2,

@@ -258,7 +258,7 @@ as of 2026-10-05 and 2026-12-11.
 
 | Rank | Model                         | Creator     | Elo  | Price                                        | apicity endpoints                                                                                                                                                |
 | ---- | ----------------------------- | ----------- | ---- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1    | Qwen-Audio-3.1-TTS-Plus       | Alibaba     | 1355 | -                                            | not yet in apicity                                                                                                                                               |
+| 1    | Qwen-Audio-3.1-TTS-Plus       | Alibaba     | 1355 | 0.00003 USD/character                        | [alibaba `qwen-audio-3.1-tts-plus`](../packages/provider/alibaba/README.md#services)                                                                             |
 | 2    | Eleven v4 Turbo               | ElevenLabs  | 1346 | 0.00004 USD/character                        | [fal `elevenlabs.tts.elevenV4Turbo`](../packages/provider/fal/README.md#elevenlabs)                                                                              |
 | 3    | Eleven v4                     | ElevenLabs  | 1341 | 0.00008 USD/character, 0.00008 USD/character | [fal `elevenlabs.tts.elevenV4`](../packages/provider/fal/README.md#elevenlabs), [elevenlabs `eleven_v4`](../packages/provider/elevenlabs/README.md#texttospeech) |
 | 4    | Fish Audio S3 Pro             | Fish Audio  | 1337 | -                                            | not yet in apicity                                                                                                                                               |
@@ -268,6 +268,12 @@ as of 2026-10-05 and 2026-12-11.
 | 8    | Gemini 3.8 Flash TTS          | Google      | 1286 | 0.000045 USD/character, -                    | [fal `google.gemini3p8FlashTts`](../packages/provider/fal/README.md#google), [kie `google/gemini-3-8-flash-tts`](../packages/provider/kie/README.md#jobs)        |
 | 9    | Lightning V3.1 Pro (Oct 2026) | Smallest.ai | 1282 | -                                            | not yet in apicity                                                                                                                                               |
 | 10   | Fish Audio Drama 3            | Fish Audio  | 1280 | -                                            | not yet in apicity                                                                                                                                               |
+
+Qwen-Audio-3.1-TTS-Plus: Pass a system voice listed for the model (e.g.
+longanhuan_v3.1) as input.voice; the response returns an audio URL valid for 24
+hours. Price is the International (Singapore) list rate ($0.3 per 10,000
+characters, a Chinese character counting as 2); China (Beijing) lists $0.2 per
+10,000 characters.
 
 ## text-to-speech-controlled-voice (`tts-clone`)
 

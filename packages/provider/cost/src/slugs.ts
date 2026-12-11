@@ -752,6 +752,8 @@ export const MODEL_SLUGS = {
     "happyhorse-1.0-video-edit": "hh",
     // Real-time speech recognition via DashScope WebSocket inference.
     "fun-asr-realtime": "funasrrealtime",
+    // Non-real-time speech synthesis (SpeechSynthesizer).
+    "qwen-audio-3.1-tts-plus": "qwenaudio3p1ttsplus",
   },
 
   fireworks: {
@@ -1943,6 +1945,7 @@ export const MODEL_DISPLAY = {
     "wan2.7-videoedit": "Wan 2.7 Edit",
     "happyhorse-1.0-video-edit": "HappyHorse Edit",
     "fun-asr-realtime": "Fun-ASR-Realtime",
+    "qwen-audio-3.1-tts-plus": "Qwen-Audio-3.1-TTS-Plus",
   },
 
   fireworks: {

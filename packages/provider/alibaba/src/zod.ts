@@ -1552,3 +1552,143 @@ export type AlibabaFunAsrRealtimeInput = z.infer<
 export type AlibabaInferenceRunTaskRequest = z.infer<
   typeof AlibabaInferenceRunTaskRequestSchema
 >;
+
+// ---------------------------------------------------------------------------
+// Non-real-time speech synthesis (native DashScope /api/v1)
+// POST /api/v1/services/audio/tts/SpeechSynthesizer — Qwen-Audio-TTS
+// ---------------------------------------------------------------------------
+
+// Qwen-Audio-TTS ids ship on DashScope's own cadence (3.0 and 3.1 tiers, plus
+// dated snapshots), so the id stays open to the family grammar. CosyVoice and
+// Qwen3-TTS share the route but not this request shape and do not match.
+export const AlibabaQwenAudioTtsModelAliasSchema = z
+  .string()
+  .regex(
+    /^qwen-audio-\d+(?:\.\d+)?-tts(?:-[a-z0-9]+)*(?:-\d{4}-\d{2}-\d{2})?$/
+  );
+
+export const AlibabaQwenAudioTtsModelSchema = z
+  .enum(["qwen-audio-3.1-tts-plus"])
+  .or(AlibabaQwenAudioTtsModelAliasSchema);
+
+export const AlibabaSpeechSynthesizerFormatSchema = z.enum([
+  "mp3",
+  "pcm",
+  "wav",
+  "opus",
+]);
+
+// opus accepts 8000, 12000, 16000, 24000 and 48000 only.
+export const AlibabaSpeechSynthesizerSampleRateSchema = z.union([
+  z.literal(8000),
+  z.literal(12000),
+  z.literal(16000),
+  z.literal(22050),
+  z.literal(24000),
+  z.literal(44100),
+  z.literal(48000),
+]);
+
+export const AlibabaSpeechSynthesizerHotFixSchema = z.object({
+  // Each entry maps a word to its Pinyin pronunciation.
+  pronunciation: z.array(z.record(z.string(), z.string())).optional(),
+  // Each entry maps source text to the text read in its place.
+  replace: z.array(z.record(z.string(), z.string())).optional(),
+});
+
+export const AlibabaSpeechSynthesizerInputSchema = z.object({
+  // Billed per character: a Chinese character counts as 2, any other as 1;
+  // SSML tags are not counted.
+  text: z.string().min(1),
+  // A system voice listed for the model, or a cloned or designed voice id
+  // created for this same target model.
+  voice: z.string().min(1),
+  format: AlibabaSpeechSynthesizerFormatSchema.optional(),
+  sample_rate: AlibabaSpeechSynthesizerSampleRateSchema.optional(),
+  // kbps; applies only when format is opus.
+  bit_rate: z.number().int().min(6).max(510).optional(),
+  volume: z.number().int().min(0).max(100).optional(),
+  rate: z.number().min(0.5).max(2).optional(),
+  pitch: z.number().min(0.5).max(2).optional(),
+  enable_ssml: z.boolean().optional(),
+  // Streaming (SSE) output only.
+  word_timestamp_enabled: z.boolean().optional(),
+  seed: z.number().int().min(0).max(65535).optional(),
+  // Only the first code takes effect, e.g. ["en"].
+  language_hints: z.array(z.string()).optional(),
+  instruction: z.string().optional(),
+  enable_aigc_tag: z.boolean().optional(),
+  // Apply only when enable_aigc_tag is true.
+  aigc_propagator: z.string().optional(),
+  aigc_propagate_id: z.string().optional(),
+  hot_fix: AlibabaSpeechSynthesizerHotFixSchema.optional(),
+  enable_markdown_filter: z.boolean().optional(),
+});
+
+export const AlibabaSpeechSynthesizerRequestSchema = z.object({
+  model: AlibabaQwenAudioTtsModelSchema,
+  input: AlibabaSpeechSynthesizerInputSchema,
+});
+
+export const AlibabaSpeechSynthesizerAudioSchema = z.object({
+  // Empty in a non-streaming response; download the audio from `url`.
+  data: z.string().optional(),
+  // The complete audio file, valid for 24 hours.
+  url: z.string().optional(),
+  id: z.string().optional(),
+  expires_at: z.number().int().optional(),
+});
+
+export const AlibabaSpeechSynthesizerOutputSchema = z.object({
+  finish_reason: z.string().optional(),
+  audio: AlibabaSpeechSynthesizerAudioSchema.optional(),
+});
+
+// Character-billed models (qwen-audio-3.1-tts-plus) bill `characters`; the
+// token fields are reported alongside.
+export const AlibabaSpeechSynthesizerUsageSchema = z.object({
+  input_tokens: z.number().int().optional(),
+  output_tokens: z.number().int().optional(),
+  total_tokens: z.number().int().optional(),
+  characters: z.number().int().optional(),
+});
+
+export const AlibabaSpeechSynthesizerResponseSchema = z.object({
+  output: AlibabaSpeechSynthesizerOutputSchema,
+  usage: AlibabaSpeechSynthesizerUsageSchema.optional(),
+  request_id: z.string(),
+});
+
+export type AlibabaQwenAudioTtsModel = z.infer<
+  typeof AlibabaQwenAudioTtsModelSchema
+>;
+export type AlibabaSpeechSynthesizerFormat = z.infer<
+  typeof AlibabaSpeechSynthesizerFormatSchema
+>;
+export type AlibabaSpeechSynthesizerSampleRate = z.infer<
+  typeof AlibabaSpeechSynthesizerSampleRateSchema
+>;
+export type AlibabaSpeechSynthesizerHotFix = z.infer<
+  typeof AlibabaSpeechSynthesizerHotFixSchema
+>;
+export type AlibabaSpeechSynthesizerInput = z.infer<
+  typeof AlibabaSpeechSynthesizerInputSchema
+>;
+export type AlibabaSpeechSynthesizerRequest = z.input<
+  typeof AlibabaSpeechSynthesizerRequestSchema
+>;
+export type AlibabaSpeechSynthesizerParsedRequest = z.output<
+  typeof AlibabaSpeechSynthesizerRequestSchema
+>;
+export type AlibabaSpeechSynthesizerAudio = z.infer<
+  typeof AlibabaSpeechSynthesizerAudioSchema
+>;
+export type AlibabaSpeechSynthesizerOutput = z.infer<
+  typeof AlibabaSpeechSynthesizerOutputSchema
+>;
+export type AlibabaSpeechSynthesizerUsage = z.infer<
+  typeof AlibabaSpeechSynthesizerUsageSchema
+>;
+export type AlibabaSpeechSynthesizerResponse = z.infer<
+  typeof AlibabaSpeechSynthesizerResponseSchema
+>;

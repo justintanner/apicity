@@ -24,6 +24,27 @@ const wan27VideoSource = { ...source, asOf: "2026-11-05" };
 const wan27I2vSource = { ...source, asOf: "2026-11-30" };
 const wan30VideoSource = { ...source, asOf: "2026-11-21" };
 
+// Speech synthesis bills input characters under the pricing page's counting
+// rule: a Chinese character (Han script, which also covers Japanese kanji and
+// Korean hanja) counts as 2, any other character as 1, and SSML tags are not
+// counted. A request with no text falls back to costHints.characters.
+const ttsCharacters = (
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined => {
+  const input = asObject(p.input);
+  const text = asString(input?.text);
+  if (text === undefined) {
+    const declared = asNumber(hints?.characters);
+    return declared !== undefined && declared > 0 ? declared : undefined;
+  }
+  const spoken =
+    input?.enable_ssml === true ? text.replace(/<[^>]*>/g, "") : text;
+  let count = 0;
+  for (const ch of spoken) count += /\p{Script=Han}/u.test(ch) ? 2 : 1;
+  return count > 0 ? count : undefined;
+};
+
 const wan30OutputSeconds = (
   p: Record<string, unknown>,
   hints?: CostHints
@@ -243,6 +264,20 @@ export const alibaba: Record<string, ModelPricing> = {
     units: (_p, hints) => hintSeconds(hints),
     select: [],
     rates: { "": 0.00009 },
+    source: { ...source, asOf: "2026-12-11" },
+  },
+
+  // Speech synthesis — Qwen-Audio-TTS Plus over
+  // /api/v1/services/audio/tts/SpeechSynthesizer, International (Singapore)
+  // list rate of $0.3 per 10,000 input characters; output audio is not billed
+  // and the response states the billed count in `usage.characters`. China
+  // (Beijing) lists $0.2 per 10,000 characters.
+  "qwen-audio-3.1-tts-plus": {
+    kind: "perUnit",
+    unit: "characters",
+    units: ttsCharacters,
+    select: [],
+    rates: { "": 0.00003 },
     source: { ...source, asOf: "2026-12-11" },
   },
 

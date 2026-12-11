@@ -179,7 +179,6 @@
       "modelId": "dreamina-seedance-2-5-flash-261115"
     }
   ],
-  "HiDream-O1-Video-1.1": [],
   "HeyGen Video 1": [
     {
       "provider": "fal",
@@ -191,5 +190,6 @@
       "dotPath": "api.v3.heygen.video1p0.imageToVideo",
       "pricingKey": "heygen/video-1.0/image-to-video"
     }
-  ]
+  ],
+  "HiDream-O1-Video-1.1": []
 }

@@ -1,7 +1,7 @@
 {
   "leaderboardId": "AA-Video-Editing v1.2",
   "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/video-editing",
-  "capturedOn": "2026-12-10",
+  "capturedOn": "2026-12-11",
   "methodology": "Ranks video models on editing a video from a text instruction, audio kept, by Elo from pairwise human preference votes.",
   "entries": [
     {
@@ -14,19 +14,19 @@
       "rank": 2,
       "model": "Gemini Omni Flash 1.2",
       "creator": "Google",
-      "elo": 1177
+      "elo": 1178
     },
     {
       "rank": 3,
       "model": "Dreamina Seedance 2.5",
       "creator": "ByteDance Seed",
-      "elo": 1167
+      "elo": 1169
     },
     {
       "rank": 4,
       "model": "Hyperflow H3",
       "creator": "Video Rebirth",
-      "elo": 1163
+      "elo": 1164
     },
     {
       "rank": 5,
@@ -44,7 +44,7 @@
       "rank": 7,
       "model": "HappyHorse-1.0",
       "creator": "Alibaba-ATH",
-      "elo": 1097
+      "elo": 1098
     },
     {
       "rank": 8,

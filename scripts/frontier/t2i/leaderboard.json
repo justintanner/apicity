@@ -1,7 +1,7 @@
 {
   "leaderboardId": "AA-Image-T2I v2.1",
   "sourceUrl": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
-  "capturedOn": "2026-12-10",
+  "capturedOn": "2026-12-11",
   "methodology": "Models are ranked using an Elo rating system derived from blind comparisons judged by our validated private evaluators.",
   "entries": [
     {
@@ -14,7 +14,7 @@
       "rank": 2,
       "model": "GPT Image 2.6 Flare (max)",
       "creator": "OpenAI",
-      "elo": 1227
+      "elo": 1228
     },
     {
       "rank": 3,
@@ -24,15 +24,15 @@
     },
     {
       "rank": 4,
-      "model": "Nano Banana 3",
-      "creator": "Google",
-      "elo": 1212
+      "model": "GPT Image 2.5 Flare (max)",
+      "creator": "OpenAI",
+      "elo": 1213
     },
     {
       "rank": 5,
-      "model": "GPT Image 2.5 Flare (max)",
-      "creator": "OpenAI",
-      "elo": 1211
+      "model": "Nano Banana 3",
+      "creator": "Google",
+      "elo": 1212
     },
     {
       "rank": 6,
@@ -62,7 +62,7 @@
       "rank": 10,
       "model": "Kling Image 4.0",
       "creator": "KlingAI",
-      "elo": 1178
+      "elo": 1177
     }
   ]
 }

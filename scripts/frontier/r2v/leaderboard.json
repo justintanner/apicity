@@ -2,7 +2,7 @@
   "derived": true,
   "sources": ["AA-Video-T2V v2.1", "AA-Video-I2V v2.1"],
   "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-  "capturedOn": "2026-12-10",
+  "capturedOn": "2026-12-11",
   "methodology": "Derived: models from the text-to-video and image-to-video top 10 with a reference-to-video endpoint, ordered by the better of their two Elos; Artificial Analysis publishes no reference-to-video leaderboard.",
   "entries": [
     {
@@ -21,18 +21,18 @@
       "rank": 3,
       "model": "MAGI-2",
       "creator": "Sand.ai",
-      "elo": 1162
+      "elo": 1158
     },
     {
       "rank": 4,
-      "model": "Dreamina Seedance 2.5",
-      "creator": "ByteDance Seed",
-      "elo": 1160
+      "model": "Hyperflow H3",
+      "creator": "Video Rebirth",
+      "elo": 1156
     },
     {
       "rank": 5,
-      "model": "Hyperflow H3",
-      "creator": "Video Rebirth",
+      "model": "Dreamina Seedance 2.5",
+      "creator": "ByteDance Seed",
       "elo": 1156
     },
     {
@@ -51,19 +51,19 @@
       "rank": 8,
       "model": "Dreamina Seedance 2.0",
       "creator": "ByteDance Seed",
-      "elo": 1141
+      "elo": 1139
     },
     {
       "rank": 9,
       "model": "Kling 4.0",
       "creator": "KlingAI",
-      "elo": 1140
+      "elo": 1137
     },
     {
       "rank": 10,
       "model": "Dreamina Seedance 2.5 Flash (720p)",
       "creator": "ByteDance Seed",
-      "elo": 1130
+      "elo": 1126
     }
   ]
 }

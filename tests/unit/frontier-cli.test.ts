@@ -56,7 +56,7 @@ describe("apicity frontier", () => {
     expect(table).toContain("7/10");
     expect(table).toContain("8/10");
     expect(table).toContain("10/10");
-    expect(table).toMatch(/derived\s+2026-12-10\s+10\/10\s+elo$/m);
+    expect(table).toMatch(/derived\s+2026-12-11\s+10\/10\s+elo$/m);
     // All thirteen boards now have committed top-10 snapshots.
     for (const line of lines.slice(1)) {
       expect(line).not.toContain("0/0");
@@ -384,7 +384,7 @@ describe("apicity frontier", () => {
     ).resolves.toBe(0);
     const text = table.out.join("\n");
     expect(text.split("\n")[0]).toMatch(/^rank\s+model\s+elo\s+provider/);
-    expect(text).toMatch(/^1\s+MAGI-2\s+1162\s/m);
+    expect(text).toMatch(/^1\s+MAGI-2\s+1158\s/m);
   });
 
   it("prints t2v rows and names the unmapped video models", async () => {

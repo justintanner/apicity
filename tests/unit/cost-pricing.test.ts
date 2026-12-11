@@ -720,6 +720,10 @@ describe("PRICING data", () => {
           },
         ])
       ),
+      "grok-voice-3.0": {
+        url: "https://docs.x.ai/developers/pricing.md",
+        asOf: "2026-12-11",
+      },
       "grok-imagine-image-2.0": {
         url: "https://docs.x.ai/developers/rest-api-reference/inference/models",
         asOf: "2026-10-31",
@@ -766,9 +770,49 @@ describe("PRICING data", () => {
       "grok-imagine-video-1.5",
       "grok-imagine-video-1.5-lite",
       "grok-imagine-video-1.5-preview",
+      "grok-voice-3.0",
       "speech-to-text",
       "text-to-speech",
     ]);
+  });
+
+  // Voice pricing from https://docs.x.ai/developers/pricing.md on 2026-12-11:
+  // $0.08/min ($4.80/hr) connected audio + $0.004 per text input.
+  it("prices xai grok-voice-3.0 per connected audio second with a text-input floor warning", () => {
+    expect(PRICING.xai["grok-voice-3.0"]).toMatchObject({
+      kind: "perUnit",
+      unit: "seconds",
+      rates: { "": 0.08 / 60 },
+      source: {
+        url: "https://docs.x.ai/developers/pricing.md",
+        asOf: "2026-12-11",
+      },
+    });
+    const priced = computeEstimate({
+      provider: "xai",
+      payload: { model: "grok-voice-3.0" },
+      costHints: { durationSeconds: 60 },
+    });
+    expect(priced.usd).toBeCloseTo(0.08, 12);
+    expect(priced.breakdown).toMatchObject({
+      unit: "seconds",
+      units: 60,
+      perUnitUsd: 0.08 / 60,
+    });
+    expect(priced.rateAsOf).toBe("2026-12-11");
+    expect(priced.warnings).toEqual([
+      "xai 'grok-voice-3.0': prices connected audio at 0.08 USD/min (0.0013333333 USD/s); text inputs bill 0.004 USD each on top, so this estimate is a floor",
+    ]);
+
+    const missingDuration = computeEstimate({
+      provider: "xai",
+      payload: { model: "grok-voice-3.0" },
+    });
+    expect(missingDuration.usd).toBe(0);
+    expect(classifyEstimate(missingDuration)).toBe("prohibitive");
+    expect(missingDuration.warnings.join(" ")).toContain(
+      "costHints.durationSeconds"
+    );
   });
 
   it("kimicoding has token-priced models", () => {

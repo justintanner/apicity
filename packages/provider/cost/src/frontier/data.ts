@@ -2584,7 +2584,6 @@ export const FRONTIER = {
             provider: "xai",
             dotPath: "v1.realtime.clientSecrets",
             modelId: "grok-voice-3.0",
-            pricingKey: "unpriced",
             transport: "websocket",
             note: 'Mints a client secret for browser Realtime WebSocket sessions; server callers connect with connectXaiRealtime from @apicity/xai/realtime (model "grok-voice-3.0").',
           },

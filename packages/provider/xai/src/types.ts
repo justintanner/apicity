@@ -106,6 +106,8 @@ export type {
   XaiTtsRequest,
   XaiTtsRequestInput,
   XaiTtsParsedRequest,
+  XaiSttAudioFormat,
+  XaiSttSampleRate,
   XaiSttRequest,
   XaiSttRequestInput,
   XaiSttParsedRequest,
@@ -1013,6 +1015,16 @@ export interface XaiSttWord {
   text: string;
   start: number;
   end: number;
+  speaker?: number;
+  redacted_text?: string;
+}
+
+// Per-channel transcript returned when multichannel=true
+export interface XaiSttChannel {
+  index: number;
+  language?: string;
+  text: string;
+  words?: XaiSttWord[];
 }
 
 // Speech-to-text response
@@ -1021,6 +1033,7 @@ export interface XaiSttResponse {
   language?: string;
   duration?: number;
   words?: XaiSttWord[];
+  channels?: XaiSttChannel[];
 }
 
 // Custom voice creation response

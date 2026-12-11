@@ -275,7 +275,7 @@ describe("apicity frontier", () => {
     );
     expect(table).not.toContain("no data yet");
     expect(table).toMatch(
-      /^3\s+Grok Voice 3\.0\s+85\.5\s+xai\s+v1\.realtime\.clientSecrets \(websocket\)\s+grok-voice-3\.0\s+-\s+no$/m
+      /^3\s+Grok Voice 3\.0\s+85\.5\s+xai\s+v1\.realtime\.clientSecrets \(websocket\)\s+grok-voice-3\.0\s+0\.0013333333 USD\/s\s+no$/m
     );
     expect(table).toMatch(
       /^3\s+Grok Voice 3\.0\s+85\.5\s+fal\s+xai\.grokVoice\s+-\s+dynamic\s+no$/m
@@ -324,7 +324,11 @@ describe("apicity frontier", () => {
       dotPath: "v1.realtime.clientSecrets",
       modelId: "grok-voice-3.0",
       transport: "websocket",
-      price: null,
+      price: {
+        unit: "seconds",
+        min: 0.0013333333,
+        max: 0.0013333333,
+      },
     });
     expect(envelope.data[0].note).toContain("connectXaiRealtime");
     expect(envelope.data[1]).toMatchObject({

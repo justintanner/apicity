@@ -389,6 +389,7 @@ then `costHints.durationSeconds`; only `v1/videos/edits`, which has no
 | `kie`        | `omnihuman-2-0`                            | driving audio                            |
 | `kie`        | `volcengine/video-to-video-lip-sync`       | source video                             |
 | `xai`        | `v1/videos/edits`                          | source video                             |
+| `xai`        | `grok-voice-3.0`                           | connected audio                          |
 | `fal`        | `fal-ai/wan/v2.7/edit-video`               | source video                             |
 | `fal`        | Seedance 2.0 / 2.5, duration `"auto"`      | the model's pick                         |
 | `fal`        | `bytedance/seedance-2.5/draft/complete`    | the draft, with `aspectRatio`            |
@@ -966,18 +967,16 @@ module in `src/pricing/`, and set the entry's `source.asOf` to that date.
 | `kie`                                                              | `per-unit-table`         | per second of video / per image / per generation; `endpoint` discriminator for Suno                                                                                                    |
 | `free`                                                             | `free`                   | always $0                                                                                                                                                                              |
 
-**xAI voice is unpriced.** `grok-voice-think-fast-2.0` has no bundled rate.
-As of 2026-10-19, xAI's [pricing](https://docs.x.ai/developers/pricing) and
-[models](https://docs.x.ai/developers/models) pages, its voice API reference
-and its realtime schema list only `grok-voice-latest` (an alias of
-`grok-voice-3.0`), `grok-voice-3.0` and the deprecated `grok-voice-2.0`. Those
-bill $0.08 per minute plus $0.004 per text input, with no stated clock,
-rounding or text-input unit, and a realtime `response.done` reports tokens
-only. Its estimate is `usd: 0` with a model-not-found warning (`prohibitive`),
-and no other voice id's rate is copied onto it. Where xAI reports
-`cost_in_usd_ticks` (USD = ticks / 1e10), that is the actual charge: record
-it as the cost and never add an estimate to it. `@apicity/cost` never reads
-ticks.
+**xAI voice pricing.** `grok-voice-3.0` is priced per connected audio second at
+$0.08 per minute ($4.80 per hour, stored as `0.08 / 60` USD/s) from xAI's
+[pricing page](https://docs.x.ai/developers/pricing.md) (read 2026-12-11),
+requiring `costHints.durationSeconds`. Text inputs bill $0.004 each on top
+outside the per-second rate, so the estimate warns that it is a floor.
+`grok-voice-think-fast-2.0` stays deliberately unpriced: its estimate is
+`usd: 0` with a model-not-found warning (`prohibitive`), and no other voice
+id's rate is copied onto it. Where xAI reports `cost_in_usd_ticks`
+(USD = ticks / 1e10), that is the actual charge: record it as the cost and
+never add an estimate to it. `@apicity/cost` never reads ticks.
 
 ## Dynamically priced fal endpoints
 

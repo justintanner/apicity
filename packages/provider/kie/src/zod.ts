@@ -279,6 +279,7 @@ export const KIE_MEDIA_MODELS = [
   "nano-banana-3",
   "nano-banana-3-layer-decomposition",
   "nano-banana-3-upscale",
+  "nano-banana-3-segment",
   "nano-banana-2-lite",
   "gpt-image/1.5-image-to-image",
   "gpt-image/1.5-text-to-image",
@@ -5394,6 +5395,91 @@ export const NanoBanana3UpscaleRequestSchema = z.object({
     ),
   }),
 });
+
+// Docs: https://docs.kie.ai/market/google/nano-banana-3-segment
+// (read 2026-12-11)
+// Cuts out objects from one source image and returns one transparent PNG per
+// item in `objects` (in the same order), or one image of the marked object
+// when `marked_image_url` is sent alone. At least one of `objects` (1-6
+// non-blank strings of 1-200 characters) and `marked_image_url` (a marked copy
+// of `image_url` with the same dimensions) is required; when both are set,
+// `objects` describes the marked objects. `image_url` and `marked_image_url`
+// must be publicly accessible PNG or JPEG URLs of at most 50 MB; a URL does
+// not carry its file type, size or dimensions, so only its http(s) form is
+// checked here. `placement` defaults to `"original"` (same aspect ratio, object
+// at original position) vs `"centered"` (centered, tightly cropped, redrawn as
+// a cleaner version); `resolution` defaults to `"1K"` (`1K`/`2K`/`4K`/`8K`).
+// KIE bills each output image at the `resolution` tier.
+export const NanoBanana3SegmentPlacementSchema = z.enum([
+  "original",
+  "centered",
+]);
+
+const NanoBanana3SegmentObjectSchema = z
+  .string()
+  .min(1)
+  .max(200)
+  .refine((value) => value.trim().length > 0, {
+    message: "objects items cannot be blank",
+  });
+
+const refineNanoBanana3Segment = (
+  value: {
+    input: {
+      objects?: string[];
+      marked_image_url?: string;
+    };
+  },
+  ctx: z.RefinementCtx
+) => {
+  if (
+    value.input.objects === undefined &&
+    value.input.marked_image_url === undefined
+  ) {
+    ctx.addIssue({
+      code: "custom",
+      message:
+        "At least one of input.objects or input.marked_image_url is required",
+      path: ["input", "objects"],
+    });
+  }
+};
+
+export const NanoBanana3SegmentRequestSchema = z
+  .object({
+    model: z.literal("nano-banana-3-segment"),
+    callBackUrl: z.string().url().optional(),
+    input: z.object({
+      image_url: NanoBanana3HttpUrlSchema.describe(
+        "Public http(s) URL of the source image (PNG or JPEG, max 50 MB)."
+      ),
+      objects: z
+        .array(NanoBanana3SegmentObjectSchema)
+        .min(1)
+        .max(6)
+        .optional()
+        .describe(
+          "Objects to cut out (1-6 non-blank strings, 1-200 chars each; one transparent PNG per item, in order). At least one of objects or marked_image_url is required; when both are set, items describe the marked objects."
+        ),
+      marked_image_url: NanoBanana3HttpUrlSchema.optional().describe(
+        "Public http(s) URL of a marked copy of image_url (PNG or JPEG, max 50 MB, same dimensions) with the target object marked by a red box or circle. At least one of objects or marked_image_url is required; when used alone, one image of the marked object is returned."
+      ),
+      placement: NanoBanana3SegmentPlacementSchema.default("original").describe(
+        'How each cutout is placed in its output (default "original": source aspect ratio with object at its original position and transparent surroundings; "centered": centered, tightly cropped, and redrawn as a cleaner version).'
+      ),
+      resolution: NanoBanana3ResolutionSchema.default("1K").describe(
+        'Resolution tier of each output image by pixel area ("1K", "2K", "4K", or "8K"; default "1K").'
+      ),
+      prompt: z
+        .string()
+        .max(500)
+        .optional()
+        .describe(
+          "Optional additional instructions for the cutout (max 500 chars)."
+        ),
+    }),
+  })
+  .superRefine(refineNanoBanana3Segment);
 
 // Docs: https://docs.kie.ai/market/google/nano-banana-2-lite
 // Lite uses `image_urls` (not `image_input`) and has no resolution/output_format.
@@ -11651,6 +11737,7 @@ export const MediaGenerationRequestSchema = z.union([
   NanoBanana3RequestSchema,
   NanoBanana3LayerDecompositionRequestSchema,
   NanoBanana3UpscaleRequestSchema,
+  NanoBanana3SegmentRequestSchema,
   ViduQ4ImageToVideoRequestSchema,
   ViduQ4ReferenceToVideoRequestSchema,
   Ltx25FastTextToVideoRequestSchema,
@@ -12618,6 +12705,16 @@ export type NanoBanana3UpscaleRequest = z.input<
 export type NanoBanana3UpscaleRequestInput = NanoBanana3UpscaleRequest;
 export type NanoBanana3UpscaleParsedRequest = z.output<
   typeof NanoBanana3UpscaleRequestSchema
+>;
+export type NanoBanana3SegmentPlacement = z.infer<
+  typeof NanoBanana3SegmentPlacementSchema
+>;
+export type NanoBanana3SegmentRequest = z.input<
+  typeof NanoBanana3SegmentRequestSchema
+>;
+export type NanoBanana3SegmentRequestInput = NanoBanana3SegmentRequest;
+export type NanoBanana3SegmentParsedRequest = z.output<
+  typeof NanoBanana3SegmentRequestSchema
 >;
 export type NanoBanana2LiteAspectRatio = z.infer<
   typeof NanoBanana2LiteAspectRatioSchema

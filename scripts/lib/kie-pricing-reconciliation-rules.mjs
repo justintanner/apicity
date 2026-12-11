@@ -647,6 +647,15 @@ export const RUNTIME_VARIANT_EXCEPTIONS = Object.freeze([
     rationale:
       "Nano Banana 3 Upscale was added after the frozen September catalog; these live per-upscaled-image rates are backed by the dated supplemental feed capture.",
   })),
+  ...["1K", "2K", "4K", "8K"].map((variant) => ({
+    key: "nano-banana-3-segment",
+    variant,
+    status: "pricing-only",
+    provenance:
+      "tests/fixtures/kie-pricing-evidence/nano-banana-3-segment-2026-12-11.json: feed cells at 4 credits ($0.020) for 1K, 6 ($0.030) for 2K, 9 ($0.045) for 4K, 18 ($0.090) for 8K per output image",
+    rationale:
+      "Nano Banana 3 Segment was added after the frozen September catalog; these live per-output-image rates are backed by the dated supplemental feed capture.",
+  })),
   ...["1K", "1.5K", "2K"].map((variant) => ({
     key: "seedream/5-flash-text-to-image",
     variant,
@@ -1833,6 +1842,15 @@ const PAYLOAD_RULES = Object.freeze([
       input.quality = "basic";
       if (key.includes("image-to-image")) {
         input.image_urls = ["https://example.com/a.png"];
+      }
+    },
+  },
+  {
+    family: "nano-banana-3-segment-objects",
+    matches: (key) => key === "nano-banana-3-segment",
+    apply: (input) => {
+      if (!Object.hasOwn(input, "objects")) {
+        input.objects = ["audit object"];
       }
     },
   },

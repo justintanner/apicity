@@ -3207,6 +3207,56 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
     },
   },
 
+  // https://docs.kie.ai/market/google/nano-banana-3-segment
+  "nano-banana-3-segment": {
+    type: "image",
+    fields: {
+      image_url: {
+        type: "string",
+        required: true,
+        description:
+          "Public http(s) URL of the source image: exactly one PNG or JPEG, at most 50 MB",
+      },
+      objects: {
+        type: "array",
+        minItems: 1,
+        maxItems: 6,
+        items: {
+          type: "string",
+          minLength: 1,
+          maxLength: 200,
+        },
+        description:
+          "Objects to cut out (1-6 non-blank strings, 1-200 chars each; one transparent PNG returned per item, in order). At least one of objects or marked_image_url is required; when both are set, items describe the marked objects",
+      },
+      marked_image_url: {
+        type: "string",
+        description:
+          "Public http(s) URL of a marked copy of image_url (PNG or JPEG, max 50 MB, same dimensions) with the target object marked by a red box or circle. At least one of objects or marked_image_url is required; when used alone, one image of the marked object is returned",
+      },
+      placement: {
+        type: "string",
+        enum: ["original", "centered"],
+        default: "original",
+        description:
+          "How each cutout is placed in its output (default original: same aspect ratio as the source image with the object at its original position and everything else transparent; centered: centered, tightly cropped, and redrawn as a cleaner version)",
+      },
+      resolution: {
+        type: "string",
+        enum: ["1K", "2K", "4K", "8K"],
+        default: "1K",
+        description:
+          "Resolution tier of each output image by pixel area (default 1K). Every returned image bills at this tier",
+      },
+      prompt: {
+        type: "string",
+        maxLength: 500,
+        description:
+          "Optional additional instructions for the cutout (max 500 chars)",
+      },
+    },
+  },
+
   // https://docs.kie.ai/market/seedream/seedream (model id bytedance/seedream)
   "bytedance/seedream": {
     type: "image",

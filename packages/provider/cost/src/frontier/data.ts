@@ -2146,7 +2146,15 @@ export const FRONTIER = {
         model: "Fun-Realtime-ASR-preview",
         creator: "Alibaba",
         score: 1.73,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "alibaba",
+            dotPath: "apiWs.v1.inference",
+            modelId: "fun-asr-realtime",
+            transport: "websocket",
+            note: 'WebSocket-only: open the session with connectAlibabaInference from @apicity/alibaba/realtime (or alibaba.ws.apiWs.v1.inference), send a run-task event for model "fun-asr-realtime", stream binary mono audio frames after task-started, then send finish-task; the CLI describes this row and does not open sessions. Price is the International (Singapore) list rate ($0.00009/s); China (Beijing) lists 0.000047 USD/s.',
+          },
+        ],
       },
       {
         rank: 2,

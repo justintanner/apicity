@@ -168,6 +168,7 @@ import type {
   AlibabaModelListResponse,
   AlibabaTaskStatusResponse,
   AlibabaUploadPolicyResponse,
+  AlibabaInferenceRunTaskRequest,
 } from "./zod";
 
 export interface AlibabaChatCompletionsMethod {
@@ -285,7 +286,98 @@ export interface AlibabaGetNamespace {
   api: AlibabaGetApiNamespace;
 }
 
+// -- WebSocket inference (wss://.../api-ws/v1/inference) --------------------
+
+export interface AlibabaInferenceFinishTaskRequest {
+  header: { action: "finish-task"; task_id: string; streaming: "duplex" };
+  payload: { input: Record<string, never> };
+}
+
+export type AlibabaInferenceClientEvent =
+  | AlibabaInferenceRunTaskRequest
+  | AlibabaInferenceFinishTaskRequest;
+
+export interface AlibabaInferenceSentence {
+  begin_time?: number | null;
+  end_time?: number | null;
+  text?: string;
+  channel_id?: number;
+  speaker_id?: string | number | null;
+  heartbeat?: boolean;
+  sentence_begin?: boolean;
+  sentence_end?: boolean;
+  sentence_id?: number;
+  words?: Array<{
+    begin_time?: number;
+    end_time?: number;
+    text?: string;
+    punctuation?: string;
+    fixed?: boolean;
+    speaker_id?: string | number | null;
+  }>;
+}
+
+// One open shape keyed by `header.event` (task-started, result-generated,
+// task-finished, task-failed): a new upstream event must not stop callers
+// compiling.
+export interface AlibabaInferenceServerEvent {
+  header: {
+    event: string;
+    task_id?: string;
+    task_uuid?: string;
+    error_code?: string;
+    error_message?: string;
+    attributes?: Record<string, unknown>;
+  };
+  payload?: {
+    output?: { sentence?: AlibabaInferenceSentence; [key: string]: unknown };
+    usage?: { duration?: number; [key: string]: unknown } | null;
+    [key: string]: unknown;
+  };
+}
+
+export interface AlibabaInferenceConnection {
+  send(event: AlibabaInferenceClientEvent): void;
+  sendAudio(chunk: Uint8Array): void;
+  close(): void;
+  readonly closed: Promise<void>;
+}
+
+export interface AlibabaInferenceSessionOptions {
+  headers?: Record<string, string>;
+  timeout?: number;
+  signal?: AbortSignal;
+  onEvent: (event: AlibabaInferenceServerEvent) => void;
+  onError?: (error: Error) => void;
+  onClose?: () => void;
+}
+
+export interface AlibabaInferenceConnectOptions extends AlibabaInferenceSessionOptions {
+  apiKey: string;
+  baseURL?: string;
+}
+
+export interface AlibabaInferenceMethod {
+  (
+    options: AlibabaInferenceSessionOptions
+  ): Promise<AlibabaInferenceConnection>;
+  schema: ApicitySchema<AlibabaInferenceRunTaskRequest>;
+}
+
+export interface AlibabaWsApiWsV1Namespace {
+  inference: AlibabaInferenceMethod;
+}
+
+export interface AlibabaWsApiWsNamespace {
+  v1: AlibabaWsApiWsV1Namespace;
+}
+
+export interface AlibabaWsNamespace {
+  apiWs: AlibabaWsApiWsNamespace;
+}
+
 export interface AlibabaProvider {
   post: AlibabaPostNamespace;
   get: AlibabaGetNamespace;
+  ws: AlibabaWsNamespace;
 }

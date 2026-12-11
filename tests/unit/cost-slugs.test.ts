@@ -214,7 +214,12 @@ describe("MODEL_SLUGS", () => {
       "wan2.7-i2v": "wan2p7",
       "wan2.7-i2v-2026-04-25": "wan2p7",
       "wan2.7-videoedit": "wan2p7",
+      "fun-asr-realtime": "funasrrealtime",
     });
+    expect(modelSlug("alibaba", "fun-asr-realtime")).toBe("funasrrealtime");
+    expect(modelDisplay("alibaba", "fun-asr-realtime")).toBe(
+      "Fun-ASR-Realtime"
+    );
   });
 
   it("has fireworks models", () => {

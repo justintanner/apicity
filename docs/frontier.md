@@ -210,7 +210,7 @@ lower is better. Prices as of 2026-08-22 and 2026-12-11.
 
 | Rank | Model                      | Creator          | WER (%) | Price                                               | apicity endpoints                                                                                                                                                          |
 | ---- | -------------------------- | ---------------- | ------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1    | Fun-Realtime-ASR-preview   | Alibaba          | 1.73%   | -                                                   | not yet in apicity                                                                                                                                                         |
+| 1    | Fun-Realtime-ASR-preview   | Alibaba          | 1.73%   | 0.00009 USD/s                                       | [alibaba `fun-asr-realtime`](../packages/provider/alibaba/README.md#apiws) (WebSocket)                                                                                     |
 | 2    | MAI-Transcribe-2.5         | Microsoft AI     | 1.95%   | -                                                   | not yet in apicity                                                                                                                                                         |
 | 3    | Scribe v3                  | ElevenLabs       | 1.95%   | -                                                   | not yet in apicity                                                                                                                                                         |
 | 4    | Xing Audio ASR             | China Telecom AI | 2.00%   | -                                                   | not yet in apicity                                                                                                                                                         |
@@ -220,6 +220,14 @@ lower is better. Prices as of 2026-08-22 and 2026-12-11.
 | 8    | Scribe v2                  | ElevenLabs       | 2.18%   | 0.0000555556 USD/s, 0.0001333333-0.0001733333 USD/s | [elevenlabs `scribe_v2`](../packages/provider/elevenlabs/README.md#speechtotext), [fal `falAi.elevenlabs.speechToText.scribeV2`](../packages/provider/fal/README.md#falai) |
 | 9    | Gemini Transcribe 1        | Google           | 2.18%   | -                                                   | not yet in apicity                                                                                                                                                         |
 | 10   | Voxtral Mini Transcribe 3  | Mistral          | 2.22%   | -                                                   | not yet in apicity                                                                                                                                                         |
+
+Fun-Realtime-ASR-preview: WebSocket-only: open the session with
+connectAlibabaInference from @apicity/alibaba/realtime (or
+alibaba.ws.apiWs.v1.inference), send a run-task event for model
+"fun-asr-realtime", stream binary mono audio frames after task-started, then
+send finish-task; the CLI describes this row and does not open sessions. Price
+is the International (Singapore) list rate ($0.00009/s); China (Beijing) lists
+0.000047 USD/s.
 
 ## speech-to-text-streaming (`stt-streaming`)
 

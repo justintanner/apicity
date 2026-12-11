@@ -750,6 +750,8 @@ export const MODEL_SLUGS = {
     "wan2.7-i2v-2026-04-25": "wan2p7",
     "wan2.7-videoedit": "wan2p7",
     "happyhorse-1.0-video-edit": "hh",
+    // Real-time speech recognition via DashScope WebSocket inference.
+    "fun-asr-realtime": "funasrrealtime",
   },
 
   fireworks: {
@@ -1940,6 +1942,7 @@ export const MODEL_DISPLAY = {
     "wan2.7-i2v-2026-04-25": "Wan 2.7",
     "wan2.7-videoedit": "Wan 2.7 Edit",
     "happyhorse-1.0-video-edit": "HappyHorse Edit",
+    "fun-asr-realtime": "Fun-ASR-Realtime",
   },
 
   fireworks: {

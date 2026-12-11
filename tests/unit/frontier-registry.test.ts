@@ -68,7 +68,11 @@ import {
   XaiRealtimeClientSecretRequestSchema,
   XaiVideoGenerateRequestSchema,
 } from "@apicity/xai/zod";
-import { AlibabaVideoSynthesisRequestSchema } from "@apicity/alibaba/zod";
+import {
+  AlibabaFunAsrRealtimeModelSchema,
+  AlibabaInferenceRunTaskRequestSchema,
+  AlibabaVideoSynthesisRequestSchema,
+} from "@apicity/alibaba/zod";
 import {
   ElevenLabsComposeMusicRequestSchema,
   ElevenLabsSpeechToTextRequestSchema,
@@ -260,7 +264,6 @@ const STT_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [10, "Voxtral Mini Transcribe 3", "Mistral", 2.22],
 ];
 const STT_UNMAPPED = [
-  "Fun-Realtime-ASR-preview",
   "MAI-Transcribe-2.5",
   "Scribe v3",
   "Xing Audio ASR",
@@ -329,6 +332,15 @@ const ELEVENLABS_MUSIC_MODELS = new Set<string>(
  */
 const ELEVENLABS_STT_MODELS = new Set<string>(
   ElevenLabsSpeechToTextRequestSchema.shape.model_id.options[0].options
+);
+
+/**
+ * Alibaba Fun-ASR-Realtime ids listed by name in the DashScope inference
+ * schema. Its alias hatch accepts dated snapshots and variants matching the
+ * family grammar, so the frontier registry checks only the listed ones.
+ */
+const ALIBABA_FUN_ASR_REALTIME_MODELS = new Set<string>(
+  AlibabaFunAsrRealtimeModelSchema.options[0].options
 );
 
 /**
@@ -1160,6 +1172,29 @@ function liveRegistry() {
           ELEVENLABS_STT_MODELS.has(entry.modelId) &&
           ElevenLabsSpeechToTextRequestSchema.safeParse({
             model_id: entry.modelId,
+          }).success
+        );
+      }
+      if (
+        entry.provider === "alibaba" &&
+        entry.dotPath === "apiWs.v1.inference"
+      ) {
+        return (
+          ALIBABA_FUN_ASR_REALTIME_MODELS.has(entry.modelId) &&
+          AlibabaInferenceRunTaskRequestSchema.safeParse({
+            header: {
+              action: "run-task",
+              task_id: "frontier",
+              streaming: "duplex",
+            },
+            payload: {
+              task_group: "audio",
+              task: "asr",
+              function: "recognition",
+              model: entry.modelId,
+              parameters: { format: "pcm", sample_rate: 16000 },
+              input: {},
+            },
           }).success
         );
       }
@@ -2922,6 +2957,16 @@ describe("frontier generated registry", () => {
       }
     }
     expect(frontier("stt")).toMatchObject([
+      {
+        type: "stt",
+        rank: 1,
+        model: "Fun-Realtime-ASR-preview",
+        score: 1.73,
+        provider: "alibaba",
+        dotPath: "apiWs.v1.inference",
+        modelId: "fun-asr-realtime",
+        transport: "websocket",
+      },
       {
         type: "stt",
         rank: 8,

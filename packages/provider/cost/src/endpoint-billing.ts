@@ -964,6 +964,20 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
   ...rows(
     "alibaba",
     {
+      kind: "metered",
+      unit: "seconds",
+      reason:
+        "WebSocket session: bills the seconds of input audio; each final result states them in usage.duration",
+      source: {
+        url: "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+        asOf: "2026-12-11",
+      },
+    },
+    ["WS apiWs.v1.inference"]
+  ),
+  ...rows(
+    "alibaba",
+    {
       kind: "free",
       reason: "Model list; no charge",
       source: {

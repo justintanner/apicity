@@ -1,0 +1,57 @@
+{
+  "source": "wss://dashscope.aliyuncs.com/api-ws/v1/inference",
+  "capturedOn": "2026-12-11",
+  "model": "fun-asr-realtime-bogus",
+  "audio": null,
+  "client": [
+    {
+      "header": {
+        "action": "run-task",
+        "task_id": "3873bf2b0ac242949811ab188b85d14f",
+        "streaming": "duplex"
+      },
+      "payload": {
+        "task_group": "audio",
+        "task": "asr",
+        "function": "recognition",
+        "model": "fun-asr-realtime-bogus",
+        "parameters": {
+          "format": "mp3",
+          "sample_rate": 22050
+        },
+        "input": {}
+      }
+    },
+    {
+      "header": {
+        "action": "finish-task",
+        "task_id": "3873bf2b0ac242949811ab188b85d14f",
+        "streaming": "duplex"
+      },
+      "payload": {
+        "input": {}
+      }
+    }
+  ],
+  "server": [
+    {
+      "header": {
+        "task_id": "3873bf2b0ac242949811ab188b85d14f",
+        "task_uuid": "58c93fce57404ce8965bb04577832115",
+        "event": "task-started",
+        "attributes": {}
+      },
+      "payload": {}
+    },
+    {
+      "header": {
+        "task_id": "3873bf2b0ac242949811ab188b85d14f",
+        "event": "task-failed",
+        "error_code": "InvalidParameter",
+        "error_message": "Model not exist."
+      },
+      "payload": {}
+    }
+  ],
+  "scrubbed": []
+}

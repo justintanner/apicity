@@ -177,3 +177,22 @@ export type {
   AlibabaSpeechSynthesizerResponse,
 } from "./zod";
 export type { AlibabaSpeechSynthesizerMethod } from "./types";
+
+export {
+  AlibabaVoiceEnrollmentInputSchema,
+  AlibabaVoiceEnrollmentRequestSchema,
+} from "./zod";
+export type {
+  AlibabaVoiceEnrollmentCreateInput,
+  AlibabaVoiceEnrollmentListInput,
+  AlibabaVoiceEnrollmentQueryInput,
+  AlibabaVoiceEnrollmentUpdateInput,
+  AlibabaVoiceEnrollmentDeleteInput,
+  AlibabaVoiceEnrollmentInput,
+  AlibabaVoiceEnrollmentRequest,
+  AlibabaVoiceEnrollmentParsedRequest,
+  AlibabaVoiceEnrollmentVoice,
+  AlibabaVoiceEnrollmentOutput,
+  AlibabaVoiceEnrollmentResponse,
+} from "./zod";
+export type { AlibabaVoiceEnrollmentMethod } from "./types";

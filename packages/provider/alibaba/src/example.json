@@ -72,6 +72,19 @@
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v1.services.audio.tts.customization": {
+    "source": "alibaba/voice-enrollment-basic",
+    "payload": {
+      "model": "voice-enrollment",
+      "input": {
+        "action": "list_voice",
+        "prefix": "apicity",
+        "page_size": 10
+      }
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST api.v1.services.audio.tts.speechSynthesizer": {
     "source": "alibaba/qwen-audio-3-1-tts-plus",
     "payload": {

@@ -19,6 +19,8 @@ import {
   AlibabaInferenceSessionOptions,
   AlibabaSpeechSynthesizerRequest,
   AlibabaSpeechSynthesizerResponse,
+  AlibabaVoiceEnrollmentRequest,
+  AlibabaVoiceEnrollmentResponse,
 } from "./types";
 import {
   AlibabaChatRequestSchema,
@@ -27,6 +29,7 @@ import {
   AlibabaMultimodalGenerationRequestSchema,
   AlibabaInferenceRunTaskRequestSchema,
   AlibabaSpeechSynthesizerRequestSchema,
+  AlibabaVoiceEnrollmentRequestSchema,
 } from "./zod";
 import { sseToIterable } from "./sse";
 import { attachExamples } from "./example";
@@ -302,6 +305,25 @@ export function createAlibaba(opts: AlibabaOptions): AlibabaProvider {
             },
             {
               schema: AlibabaSpeechSynthesizerRequestSchema,
+            }
+          ),
+          // sig-ok: dashscope subdomain hoisted by walker
+          // POST https://dashscope.aliyuncs.com/api/v1/services/audio/tts/customization
+          // Docs: https://www.alibabacloud.com/help/en/model-studio/voice-clone-design-http-api
+          customization: Object.assign(
+            async (
+              req: AlibabaVoiceEnrollmentRequest,
+              signal?: AbortSignal
+            ): Promise<AlibabaVoiceEnrollmentResponse> => {
+              return makeRequest<AlibabaVoiceEnrollmentResponse>(
+                "/services/audio/tts/customization",
+                req,
+                signal,
+                { baseOverride: nativeBaseURL }
+              );
+            },
+            {
+              schema: AlibabaVoiceEnrollmentRequestSchema,
             }
           ),
         },

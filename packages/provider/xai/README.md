@@ -1208,7 +1208,7 @@ Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)
 
 Cost tier: <code>expensive</code>
 
-[Upstream docs ↗](https://docs.x.ai/docs/api-reference)
+[Upstream docs ↗](https://docs.x.ai/developers/model-capabilities/audio/speech-to-text)
 
 ```typescript
 const res = await xai.post.v1.stt({ /* ... */ });

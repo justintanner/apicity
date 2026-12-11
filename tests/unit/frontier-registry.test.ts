@@ -2688,7 +2688,6 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
         provider: "xai",
         dotPath: "v1.realtime.clientSecrets",
         modelId: "grok-voice-3.0",
-        pricingKey: "unpriced",
         transport: "websocket",
         note: XAI_REALTIME_NOTE,
       },
@@ -2699,7 +2698,13 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
         note: FAL_GROK_VOICE_NOTE,
       },
     ]);
-    expect(frontierPrice(s2s.endpointMap["Grok Voice 3.0"][0])).toBeNull();
+    expect(frontierPrice(s2s.endpointMap["Grok Voice 3.0"][0])).toEqual({
+      unit: "seconds",
+      min: 0.0013333333,
+      max: 0.0013333333,
+      asOf: "2026-12-11",
+      url: "https://docs.x.ai/developers/pricing.md",
+    });
     expect(frontierPrice(s2s.endpointMap["Grok Voice 3.0"][1])).toEqual({
       unit: "dynamic",
     });
@@ -2946,7 +2951,13 @@ describe("frontier generated registry", () => {
         dotPath: "v1.realtime.clientSecrets",
         modelId: "grok-voice-3.0",
         transport: "websocket",
-        price: null,
+        price: {
+          unit: "seconds",
+          min: 0.0013333333,
+          max: 0.0013333333,
+          asOf: "2026-12-11",
+          url: "https://docs.x.ai/developers/pricing.md",
+        },
       },
       {
         type: "s2s",
@@ -3038,7 +3049,7 @@ describe("frontier generated registry", () => {
       "[xai `grok-voice-3.0`](../packages/provider/xai/README.md#realtime) (WebSocket)"
     );
     expect(s2sSection).toContain("fal `xai.grokVoice`");
-    expect(s2sSection).toContain("-, dynamic");
+    expect(s2sSection).toContain("0.0013333333 USD/s, dynamic");
     expect(s2sSection).toContain("connectXaiRealtime");
     expect(s2sSection).toContain("One-shot HTTP turn");
     const ttsSection = doc.slice(

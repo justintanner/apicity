@@ -9,6 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `post.v1.stt` (`XaiSttRequestSchema`, `XaiSttResponse`, `XaiSttWord`, and new
+  `XaiSttChannel`) now supports xAI's documented `grok-voice-transcribe-2.0`
+  REST speech-to-text fields (re-verified 2026-12-11 against
+  https://docs.x.ai/developers/model-capabilities/audio/speech-to-text.md and
+  https://docs.x.ai/developers/rest-api-reference/inference/voice.md): optional
+  server-side `url` (either `file` or `url` is required), `model` (default
+  `"grok-voice-transcribe-2.0"`, exported as `XAI_GROK_VOICE_TRANSCRIBE_2_0`),
+  `audio_format`, `sample_rate`, `format`, `multichannel`, `channels`,
+  `diarize`, repeated `keyterm` (up to 100 terms of up to 50 chars),
+  `filler_words`, `vad_threshold`, repeated `redact` (string or string array),
+  and `show_redacted_text`. Multipart serialization appends option fields
+  before `file` as required by xAI. Response types add optional `speaker` and
+  `redacted_text` on `XaiSttWord` and `channels` on `XaiSttResponse`
+  (ac-f0ks3u).
+
 - `v1.videos.generations` takes the `21:9` and `5:2` aspect ratios (so does
   the `imageToVideo` leaf) and the optional `generate_audio` (boolean),
   `output: { upload_url }` and `user` fields. The REST reference and the

@@ -320,6 +320,28 @@ export const xai: Record<string, ModelPricing> = {
     rates: { "": 0.1 / 3600 },
     source,
   },
+  // Speech-to-speech Realtime voice (https://docs.x.ai/developers/pricing.md,
+  // read 2026-12-11): $0.08 / min ($4.80 / hr) connected audio plus $0.004 per
+  // text input. Connected duration comes from costHints.durationSeconds; text
+  // inputs bill on top outside the per-second rate, so the estimate warns that
+  // it is a floor.
+  "grok-voice-3.0": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (_p, hints) => hintSeconds(hints),
+    select: [],
+    rates: { "": 0.08 / 60 },
+    warn: (_p, hints) =>
+      hintSeconds(hints) !== undefined
+        ? [
+            "xai 'grok-voice-3.0': prices connected audio at 0.08 USD/min (0.0013333333 USD/s); text inputs bill 0.004 USD each on top, so this estimate is a floor",
+          ]
+        : [],
+    source: {
+      url: "https://docs.x.ai/developers/pricing.md",
+      asOf: "2026-12-11",
+    },
+  },
   "collections-search": {
     kind: "perUnit",
     unit: "requests",

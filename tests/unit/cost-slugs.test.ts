@@ -200,6 +200,7 @@ describe("MODEL_SLUGS", () => {
       "grok-3": "grok3",
       "grok-4": "grok4",
       "grok-4-fast": "grok4f",
+      "grok-voice-3.0": "grokvoice3p0",
     });
   });
 
@@ -592,6 +593,7 @@ describe("MODEL_DISPLAY", () => {
       "grok-3": "Grok 3",
       "grok-4": "Grok 4",
       "grok-4-fast": "Grok 4 Fast",
+      "grok-voice-3.0": "Grok Voice 3.0",
     });
   });
 

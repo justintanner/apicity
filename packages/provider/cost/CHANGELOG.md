@@ -78,6 +78,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Price xAI `grok-voice-3.0` per connected audio second at $0.08 per minute ($4.80 per hour, stored as `0.08 / 60` USD/s), from https://docs.x.ai/developers/pricing.md on 2026-12-11, requiring `costHints.durationSeconds` and warning that $0.004 per text input bills on top (floor estimate). Add slug `grokvoice3p0` and display name `Grok Voice 3.0`, remove `pricingKey: "unpriced"` on frontier `s2s` #3 (`xai` `v1.realtime.clientSecrets` `grok-voice-3.0`), and keep `grok-voice-think-fast-2.0` deliberately unpriced. Frontier `s2s` #3 now displays `0.0013333333 USD/s`. Existing `speech-to-text` REST pricing ($0.10/hr) is unchanged (ac-f0ks3u).
+
 - Price ElevenLabs `scribe_v2` and `scribe_v2_medical` at $0.20 per hour (was $0.22) and `scribe_v2_realtime` at $0.22 per hour (was $0.39), stored per second, from https://elevenlabs.io/pricing/api on 2026-12-11. `forced-alignment` follows the batch speech-to-text rate to $0.20 per hour. The table's `asOf` is 2026-12-11 for every ElevenLabs entry; the text-to-speech, music, sound-effects, voice-changer, voice-isolator, dubbing and dialogue rates are unchanged. Frontier `stt` #8 (Scribe v2) on `elevenlabs` `v1.speechToText` prices at 0.0000555556 USD/s (ac-m0g8bm).
 
 - **Breaking:** `FrontierEntry.elo` and `FrontierRow.elo` are optional. They are set (equal to `score`) on Elo boards and absent on the `wer` and `index` boards. `FrontierType` gains seven codes, and `FrontierTypeInfo` and `FrontierSnapshot` gain `metric`. Read `score`, or check `elo !== undefined`, and handle the new codes (ac-7hs25l).

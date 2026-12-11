@@ -1372,16 +1372,64 @@ export function createXai(opts: XaiOptions): XaiProvider {
               }
             ),
             // POST https://api.x.ai/v1/stt
-            // Docs: https://docs.x.ai/docs/api-reference
+            // Docs: https://docs.x.ai/developers/model-capabilities/audio/speech-to-text
             stt: Object.assign(
               async function stt(
                 req: XaiSttRequest,
                 signal?: AbortSignal
               ): Promise<XaiSttResponse> {
+                if (req.file === undefined && req.url === undefined) {
+                  throw new XaiError("Either file or url is required", 400);
+                }
                 const form = new FormData();
-                form.append("file", req.file, req.filename ?? "audio");
-                if (req.language !== undefined) {
-                  form.append("language", req.language);
+                appendOptionalFormField(form, "url", req.url);
+                appendOptionalFormField(form, "model", req.model);
+                appendOptionalFormField(form, "audio_format", req.audio_format);
+                if (req.sample_rate !== undefined) {
+                  form.append("sample_rate", String(req.sample_rate));
+                }
+                appendOptionalFormField(form, "language", req.language);
+                if (req.format !== undefined) {
+                  form.append("format", String(req.format));
+                }
+                if (req.multichannel !== undefined) {
+                  form.append("multichannel", String(req.multichannel));
+                }
+                if (req.channels !== undefined) {
+                  form.append("channels", String(req.channels));
+                }
+                if (req.diarize !== undefined) {
+                  form.append("diarize", String(req.diarize));
+                }
+                if (req.keyterm !== undefined) {
+                  for (const term of req.keyterm) {
+                    form.append("keyterm", term);
+                  }
+                }
+                if (req.filler_words !== undefined) {
+                  form.append("filler_words", String(req.filler_words));
+                }
+                if (req.vad_threshold !== undefined) {
+                  form.append("vad_threshold", String(req.vad_threshold));
+                }
+                if (req.redact !== undefined) {
+                  const values = Array.isArray(req.redact)
+                    ? req.redact
+                    : [req.redact];
+                  for (const value of values) {
+                    form.append("redact", value);
+                  }
+                }
+                if (req.show_redacted_text !== undefined) {
+                  form.append(
+                    "show_redacted_text",
+                    String(req.show_redacted_text)
+                  );
+                }
+                // xAI requires `file` to be the last field in the multipart
+                // form so option fields are read before streaming audio.
+                if (req.file !== undefined) {
+                  form.append("file", req.file, req.filename ?? "audio");
                 }
                 return await makeMultipartRequest<XaiSttResponse>(
                   "/stt",

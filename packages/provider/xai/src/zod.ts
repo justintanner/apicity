@@ -5,6 +5,7 @@ export const XAI_GROK_IMAGINE_VIDEO_1_5 = "grok-imagine-video-1.5";
 export const XAI_GROK_IMAGINE_VIDEO_1_5_PREVIEW = `${XAI_GROK_IMAGINE_VIDEO_1_5}-preview`;
 export const XAI_GROK_IMAGINE_VIDEO_1_5_PREFIX = XAI_GROK_IMAGINE_VIDEO_1_5;
 export const XAI_GROK_IMAGINE_VIDEO_1_5_LITE = `${XAI_GROK_IMAGINE_VIDEO_1_5}-lite`;
+export const XAI_GROK_VOICE_TRANSCRIBE_2_0 = "grok-voice-transcribe-2.0";
 /**
  * @deprecated xAI retired `grok-imagine-image-quality` on 2026-11-02. The
  * slug still resolves: `grok-imagine-image-2.0` serves it with
@@ -1148,11 +1149,66 @@ export const XaiTtsRequestSchema = z.object({
   language: z.string().optional(),
 });
 
-export const XaiSttRequestSchema = z.object({
-  file: z.instanceof(Blob),
-  filename: z.string().optional(),
-  language: z.string().optional(),
-});
+// Documented REST POST /v1/stt options from
+// https://docs.x.ai/developers/model-capabilities/audio/speech-to-text.md and
+// https://docs.x.ai/developers/rest-api-reference/inference/voice.md (read
+// 2026-12-11). `audio_format` is only required for raw/headerless formats
+// (`pcm`, `mulaw`, `alaw`); container formats are auto-detected.
+export const XaiSttAudioFormatSchema = z.enum([
+  "pcm",
+  "mulaw",
+  "alaw",
+  "wav",
+  "mp3",
+  "ogg",
+  "opus",
+  "flac",
+  "aac",
+  "mp4",
+  "m4a",
+  "mkv",
+  "webm",
+  "avi",
+  "mov",
+]);
+
+export const XaiSttSampleRateSchema = z.union([
+  z.literal(8000),
+  z.literal(16000),
+  z.literal(22050),
+  z.literal(24000),
+  z.literal(44100),
+  z.literal(48000),
+]);
+
+export const XaiSttRequestSchema = z
+  .object({
+    file: z.instanceof(Blob).optional(),
+    url: z.string().min(1).optional(),
+    filename: z.string().optional(),
+    model: z
+      .enum([XAI_GROK_VOICE_TRANSCRIBE_2_0])
+      .or(z.string().min(1))
+      .optional()
+      .describe(
+        'Speech-to-text model ID. Defaults to "grok-voice-transcribe-2.0" when omitted.'
+      ),
+    audio_format: XaiSttAudioFormatSchema.optional(),
+    sample_rate: XaiSttSampleRateSchema.optional(),
+    language: z.string().optional(),
+    format: z.boolean().optional(),
+    multichannel: z.boolean().optional(),
+    channels: z.number().int().min(2).max(8).optional(),
+    diarize: z.boolean().optional(),
+    keyterm: z.array(z.string().min(1).max(50)).max(100).optional(),
+    filler_words: z.boolean().optional(),
+    vad_threshold: z.number().min(0).max(1).optional(),
+    redact: z.union([z.string().min(1), z.array(z.string().min(1))]).optional(),
+    show_redacted_text: z.boolean().optional(),
+  })
+  .refine((value) => value.file !== undefined || value.url !== undefined, {
+    message: "Either file or url is required",
+  });
 
 export const XaiCustomVoiceCreateRequestSchema = z.object({
   file: z.instanceof(Blob),
@@ -1470,6 +1526,8 @@ export type XaiRealtimeClientSecretParsedRequest = z.output<
 export type XaiTtsRequest = z.input<typeof XaiTtsRequestSchema>;
 export type XaiTtsRequestInput = XaiTtsRequest;
 export type XaiTtsParsedRequest = z.output<typeof XaiTtsRequestSchema>;
+export type XaiSttAudioFormat = z.infer<typeof XaiSttAudioFormatSchema>;
+export type XaiSttSampleRate = z.infer<typeof XaiSttSampleRateSchema>;
 export type XaiSttRequest = z.input<typeof XaiSttRequestSchema>;
 export type XaiSttRequestInput = XaiSttRequest;
 export type XaiSttParsedRequest = z.output<typeof XaiSttRequestSchema>;

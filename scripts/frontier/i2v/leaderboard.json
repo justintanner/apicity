@@ -1,67 +1,67 @@
 {
   "leaderboardId": "AA-Video-I2V v2.1",
   "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
-  "capturedOn": "2026-12-10",
+  "capturedOn": "2026-12-11",
   "methodology": "Elo from blind comparisons by validated private evaluators.",
   "entries": [
     {
       "rank": 1,
       "model": "MAGI-2",
       "creator": "Sand.ai",
-      "elo": 1162
+      "elo": 1158
     },
     {
       "rank": 2,
       "model": "Dreamina Seedance 2.5",
       "creator": "ByteDance Seed",
-      "elo": 1160
+      "elo": 1156
     },
     {
       "rank": 3,
       "model": "Utopai X",
       "creator": "Utopai Studios",
-      "elo": 1150
+      "elo": 1148
     },
     {
       "rank": 4,
       "model": "Boreal-H3",
       "creator": "Creatify",
-      "elo": 1145
+      "elo": 1141
     },
     {
       "rank": 5,
       "model": "Dreamina Seedance 2.0",
       "creator": "ByteDance Seed",
-      "elo": 1141
+      "elo": 1139
     },
     {
       "rank": 6,
       "model": "Kling 4.0",
       "creator": "KlingAI",
-      "elo": 1140
+      "elo": 1137
     },
     {
       "rank": 7,
       "model": "MiniMax H3 (768p)",
       "creator": "MiniMax",
-      "elo": 1136
+      "elo": 1135
     },
     {
       "rank": 8,
       "model": "Dreamina Seedance 2.5 Flash (720p)",
       "creator": "ByteDance Seed",
-      "elo": 1130
+      "elo": 1126
     },
     {
       "rank": 9,
-      "model": "HiDream-O1-Video-1.1",
-      "creator": "HiDream",
-      "elo": 1129
+      "model": "HeyGen Video 1",
+      "creator": "HeyGen",
+      "elo": 1126
     },
     {
       "rank": 10,
-      "model": "HeyGen Video 1",
-      "creator": "HeyGen",
+      "model": "HiDream-O1-Video-1.1",
+      "creator": "HiDream",
       "elo": 1125
     }
   ]

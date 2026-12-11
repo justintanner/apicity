@@ -102,6 +102,15 @@
       "pricingKey": "sand-ai/magi-2/reference-to-video"
     }
   ],
+  "Hyperflow H3": [
+    {
+      "provider": "machgen",
+      "dotPath": "api.v0.generate",
+      "modelId": "MiniMax-H3-Turbo",
+      "adapter": "hyperflow",
+      "note": "The open weights are the product, reached through MiniMax-H3-Turbo at 480p and 768p. Video-to-video is reference-to-video with a video reference."
+    }
+  ],
   "Dreamina Seedance 2.5": [
     {
       "provider": "fal",
@@ -132,15 +141,6 @@
       "provider": "nunchux",
       "dotPath": "v1.bytedance.contents.generations.tasks",
       "modelId": "dreamina-seedance-2-5-260628"
-    }
-  ],
-  "Hyperflow H3": [
-    {
-      "provider": "machgen",
-      "dotPath": "api.v0.generate",
-      "modelId": "MiniMax-H3-Turbo",
-      "adapter": "hyperflow",
-      "note": "The open weights are the product, reached through MiniMax-H3-Turbo at 480p and 768p. Video-to-video is reference-to-video with a video reference."
     }
   ],
   "Gemini Omni Flash 1.2": [

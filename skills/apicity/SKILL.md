@@ -33,9 +33,14 @@ apicity describe anthropic v1.messages     # one endpoint, in full
 apicity anthropic v1.messages --data '{"model":"claude-sonnet-4-5","max_tokens":1024,"messages":[{"role":"user","content":"hi"}]}'
 ```
 
-To pick an image or video model, run `apicity frontier <type>` and call the
-dotPath it prints with the model id it prints. `price` is the bundled rate
-(`0.04-0.16 USD/s`, `0.08 USD/image`, `dynamic`, or `-`).
+To pick an image, video, speech or music model, run `apicity frontier <type>`
+and call the dotPath it prints with the model id it prints. The types are image
+(`t2i`, `i2i`), video (`t2v`, `i2v`, `v2v`, `r2v`), speech (`stt`,
+`stt-streaming`, `tts`, `tts-clone`, `s2s`) and music (`music-vocal`,
+`music-instrumental`); bare `apicity frontier` lists them. The score column is
+`elo` or `index` (higher is better) or `wer (%)` (lower is better). `price` is
+the bundled rate (`0.04-0.16 USD/s`, `0.08 USD/image`, `dynamic`, or `-`). A
+`(websocket)` dotPath opens a realtime session: read the note under the table.
 
 The shape never changes: **`apicity <provider> <dotPath> [flags]`**, where
 `<dotPath>` mirrors the upstream URL path (`/v1/chat/completions` is

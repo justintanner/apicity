@@ -4,6 +4,11 @@ Coverage policy (2026-10-22): each type lists the top 10 of its Artificial
 Analysis leaderboard; reference-to-video is derived because no leaderboard
 exists.
 
+The 13 types rank by their board's metric: Elo, highest first, for `t2i`, `i2i`,
+`t2v`, `i2v`, `v2v`, `r2v`, `tts`, `tts-clone`, `music-vocal` and
+`music-instrumental`; word error rate, lowest first, for `stt` and
+`stt-streaming`; and a 0-100 index, highest first, for `s2s`.
+
 ## text-to-image (`t2i`)
 
 [AA-Image-T2I v2.1](https://artificialanalysis.ai/image/leaderboard/text-to-image),
@@ -392,11 +397,11 @@ list that no longer matches its sources. Each catalog entry names its metric and
 the parser that reads its page. Elo boards keep `elo` on every entry; the
 speech-to-text boards rank by word error rate, lowest first, and the
 speech-to-speech board by a 0-100 index, highest first, and their entries carry
-`score` and no `elo`. A type with no directory yet shows no data. A full refresh
-skips it; naming the type, as in `pnpm run fetch:frontier -- tts`, starts its
-snapshot, and its methodology needs a review before the commit. `pnpm run
-fetch:frontier` is the only code that downloads a leaderboard, and only when a
-person runs it: nothing in the build, tests, or CI may download a leaderboard or
-a price. An adapter row sets adapter to the upstream selector and note to the
+`score` and no `elo`. A new type with no directory yet shows no data. A full
+refresh skips it; naming the type, as in `pnpm run fetch:frontier -- <type>`,
+starts its snapshot, and its methodology needs a review before the commit. `pnpm
+run fetch:frontier` is the only code that downloads a leaderboard, and only when
+a person runs it: nothing in the build, tests, or CI may download a leaderboard
+or a price. An adapter row sets adapter to the upstream selector and note to the
 limitation that selector carries. A row whose call opens a realtime session sets
 transport to "websocket" and note to how the session is used.

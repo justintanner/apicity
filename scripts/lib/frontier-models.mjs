@@ -171,6 +171,18 @@ export const COVERAGE_SENTENCE =
   "Artificial Analysis leaderboard; reference-to-video is derived because " +
   "no leaderboard exists.";
 
+/**
+ * How docs/frontier.md says each metric ranks, in the sentence under the
+ * coverage policy. A new metric key needs its phrase here.
+ *
+ * @type {Record<"elo" | "wer" | "index", string>}
+ */
+const METRIC_RANKING_PHRASES = {
+  elo: "Elo, highest first",
+  wer: "word error rate, lowest first",
+  index: "a 0-100 index, highest first",
+};
+
 const MAX_RANKS = 10;
 const PROSE_WIDTH = 80;
 const UNMAPPED_LABEL = "not yet in apicity";
@@ -1271,6 +1283,36 @@ function joinList(items) {
 }
 
 /**
+ * The sentence under the coverage policy: every type, grouped by the metric
+ * its board ranks by, in catalog order. Derived from the type list, so a new
+ * type or metric cannot leave it stale.
+ *
+ * @param {readonly object[]} types each `{ type, metric: { key } }`, as
+ *   `loadFrontierModel` returns them
+ * @returns {string}
+ */
+export function metricsSentence(types) {
+  /** @type {Map<string, string[]>} */
+  const groups = new Map();
+  for (const info of types) {
+    const codes = groups.get(info.metric.key) ?? [];
+    codes.push(`\`${info.type}\``);
+    groups.set(info.metric.key, codes);
+  }
+  const clauses = [...groups].map(([key, codes]) => {
+    const phrase = METRIC_RANKING_PHRASES[key];
+    if (phrase === undefined) {
+      throw new Error(`no ranking phrase for frontier metric ${key}`);
+    }
+    return `${phrase}, for ${joinList(codes)}`;
+  });
+  const last = clauses.pop() ?? "";
+  const list =
+    clauses.length === 0 ? last : `${clauses.join("; ")}; and ${last}`;
+  return `The ${types.length} types rank by their board's metric: ${list}.`;
+}
+
+/**
  * Mention rate dates when they are not exactly the leaderboard capture date.
  * Dynamic and unpriced rows have no date.
  */
@@ -1400,12 +1442,14 @@ export async function renderFrontierDocument(repoRoot = REPO_ROOT) {
     )
   );
   const refresh = wrapProse(
-    'Run `pnpm run fetch:frontier` to download every leaderboard into `scripts/frontier/<type>/leaderboard.json` (name types to refresh only those, `--dry-run` to preview), or paste a new leaderboard by hand. The script gives a new model an empty list in `scripts/frontier/<type>/endpoints.json` and drops a model that left the board; fill in the empty lists so every model has an endpoint list or an explicit empty list. A dedicated leaf sets pricingKey to its PRICING key (for fal, the upstream endpoint id) or "unpriced". A shared callable prices by modelId. Keep ranks contiguous from 1 and stop at 10, or list every model when the board has fewer than 10. Bump the capture date, run `pnpm run gen:frontier` and `pnpm run doc-gen`, and commit the JSON with the regenerated registry and this file. A `t2v` or `i2v` refresh also re-derives `r2v`, which the script does from the models already in the `r2v` endpoint map: list the models of both top 10 that have a reference-to-video endpoint, better Elo first, each with that Elo and that board\'s creator. The generator refuses a derived list that no longer matches its sources. Each catalog entry names its metric and the parser that reads its page. Elo boards keep `elo` on every entry; the speech-to-text boards rank by word error rate, lowest first, and the speech-to-speech board by a 0-100 index, highest first, and their entries carry `score` and no `elo`. A type with no directory yet shows no data. A full refresh skips it; naming the type, as in `pnpm run fetch:frontier -- tts`, starts its snapshot, and its methodology needs a review before the commit. `pnpm run fetch:frontier` is the only code that downloads a leaderboard, and only when a person runs it: nothing in the build, tests, or CI may download a leaderboard or a price. An adapter row sets adapter to the upstream selector and note to the limitation that selector carries. A row whose call opens a realtime session sets transport to "websocket" and note to how the session is used.'
+    'Run `pnpm run fetch:frontier` to download every leaderboard into `scripts/frontier/<type>/leaderboard.json` (name types to refresh only those, `--dry-run` to preview), or paste a new leaderboard by hand. The script gives a new model an empty list in `scripts/frontier/<type>/endpoints.json` and drops a model that left the board; fill in the empty lists so every model has an endpoint list or an explicit empty list. A dedicated leaf sets pricingKey to its PRICING key (for fal, the upstream endpoint id) or "unpriced". A shared callable prices by modelId. Keep ranks contiguous from 1 and stop at 10, or list every model when the board has fewer than 10. Bump the capture date, run `pnpm run gen:frontier` and `pnpm run doc-gen`, and commit the JSON with the regenerated registry and this file. A `t2v` or `i2v` refresh also re-derives `r2v`, which the script does from the models already in the `r2v` endpoint map: list the models of both top 10 that have a reference-to-video endpoint, better Elo first, each with that Elo and that board\'s creator. The generator refuses a derived list that no longer matches its sources. Each catalog entry names its metric and the parser that reads its page. Elo boards keep `elo` on every entry; the speech-to-text boards rank by word error rate, lowest first, and the speech-to-speech board by a 0-100 index, highest first, and their entries carry `score` and no `elo`. A new type with no directory yet shows no data. A full refresh skips it; naming the type, as in `pnpm run fetch:frontier -- <type>`, starts its snapshot, and its methodology needs a review before the commit. `pnpm run fetch:frontier` is the only code that downloads a leaderboard, and only when a person runs it: nothing in the build, tests, or CI may download a leaderboard or a price. An adapter row sets adapter to the upstream selector and note to the limitation that selector carries. A row whose call opens a realtime session sets transport to "websocket" and note to how the session is used.'
   );
   const source = [
     "# Frontier models",
     "",
     wrapProse(COVERAGE_SENTENCE),
+    "",
+    wrapProse(metricsSentence(types)),
     "",
     ...sections,
     "## Refresh",

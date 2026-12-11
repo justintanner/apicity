@@ -96,6 +96,7 @@ import {
   endpointMapProblems,
   loadEndpointDocRows,
   loadFrontierModel,
+  metricsSentence,
   providerSourceText,
   renderFrontierDocument,
   renderFrontierModule,
@@ -3112,6 +3113,30 @@ describe("frontier generated registry", () => {
     );
   });
 
+  // ac-bc91yf: the sentence under the coverage policy is derived from the
+  // type list, so it names every type once under its board's metric.
+  it("groups every type under its board's metric below the coverage policy", () => {
+    const { types } = loadFrontierModel();
+    const sentence = metricsSentence(types);
+    expect(sentence.startsWith(`The ${types.length} types rank by`)).toBe(true);
+    expect(types).toHaveLength(TYPE_IDENTITY.length);
+    for (const { type } of TYPE_IDENTITY) {
+      expect(sentence.split(`\`${type}\``), type).toHaveLength(2);
+    }
+    expect(sentence).toContain(
+      "word error rate, lowest first, for `stt` and `stt-streaming`;"
+    );
+    expect(sentence).toContain("and a 0-100 index, highest first, for `s2s`.");
+    const doc = readFileSync(DOCS_PATH, "utf8");
+    expect(doc.replace(/\s+/g, " ")).toContain(sentence);
+  });
+
+  it("refuses a metric with no ranking phrase", () => {
+    expect(() =>
+      metricsSentence([{ type: "t2x", metric: { key: "bleu" } }])
+    ).toThrow("no ranking phrase for frontier metric bleu");
+  });
+
   it("points the root README at the doc and drops the old table", () => {
     const readme = readFileSync(path.join(repoRoot, "README.md"), "utf8");
     const using = readme.indexOf("## Using the CLI");
@@ -3129,6 +3154,45 @@ describe("frontier generated registry", () => {
     expect(readme).not.toContain("frontier-models:");
     expect(readme).not.toContain("| Rank |");
     expect(readme).not.toContain("Frontier image-to-video models");
+  });
+
+  // ac-bc91yf: every surface that lists the frontier types names all of them,
+  // not the six image and video types the first release shipped.
+  it("names every frontier type in the README, CLI README and skill", () => {
+    const named = (text: string, type: string): boolean =>
+      new RegExp(`\`${type}\`|[ (,]${type}[,)\\s]`).test(text);
+    const between = (text: string, start: string, end: string): string => {
+      const from = text.indexOf(start);
+      const to = text.indexOf(end, from + start.length);
+      expect(from, start).toBeGreaterThan(-1);
+      expect(to, end).toBeGreaterThan(from);
+      return text.slice(from, to);
+    };
+    const read = (file: string): string =>
+      readFileSync(path.join(repoRoot, file), "utf8");
+    const surfaces = {
+      "README.md": between(
+        read("README.md"),
+        "## Frontier models",
+        "\n## Library\n"
+      ),
+      "packages/cli/README.md": between(
+        read("packages/cli/README.md"),
+        "## Frontier models",
+        "\n## "
+      ),
+      "skills/apicity/SKILL.md": between(
+        read("skills/apicity/SKILL.md"),
+        "To pick an image, video, speech or music model",
+        "\n\n"
+      ),
+    };
+    for (const [file, text] of Object.entries(surfaces)) {
+      expect(text, file).not.toMatch(/six image and video/);
+      for (const { type } of TYPE_IDENTITY) {
+        expect(named(text, type), `${file}: ${type}`).toBe(true);
+      }
+    }
   });
 
   it("does not download the leaderboard from authored code", () => {

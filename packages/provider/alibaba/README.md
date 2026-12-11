@@ -264,7 +264,7 @@ docs for client/server events and audio format limits.
 
 ## API Reference
 
-9 endpoints across 5 groups. Each method mirrors an upstream URL path.
+10 endpoints across 5 groups. Each method mirrors an upstream URL path.
 
 ### apiWs
 
@@ -366,6 +366,23 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await alibaba.post.api.v1.services.aigc.videoGeneration.videoSynthesis({ /* ... */ });
+```
+
+Source: [`packages/provider/alibaba/src/alibaba.ts`](src/alibaba.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>alibaba.api.v1.services.audio.tts.customization</code></b></summary>
+
+<code>POST https://dashscope.aliyuncs.com/api/v1/services/audio/tts/customization</code>
+
+Cost tier: <code>expensive</code>
+
+[Upstream docs ↗](https://www.alibabacloud.com/help/en/model-studio/voice-clone-design-http-api)
+
+```typescript
+const res = await alibaba.post.api.v1.services.audio.tts.customization({ /* ... */ });
 ```
 
 Source: [`packages/provider/alibaba/src/alibaba.ts`](src/alibaba.ts)

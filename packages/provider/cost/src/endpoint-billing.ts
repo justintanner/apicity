@@ -993,6 +993,19 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "alibaba",
     {
       kind: "free",
+      reason:
+        "Voice enrollment (create, list, query, update, delete voices); creating a voice is free and synthesis with it bills on SpeechSynthesizer",
+      source: {
+        url: "https://www.alibabacloud.com/help/en/model-studio/voice-cloning-user-guide",
+        asOf: "2026-12-11",
+      },
+    },
+    ["POST api.v1.services.audio.tts.customization"]
+  ),
+  ...rows(
+    "alibaba",
+    {
+      kind: "free",
       reason: "Model list; no charge",
       source: {
         url: "https://www.alibabacloud.com/help/en/model-studio/model-pricing",

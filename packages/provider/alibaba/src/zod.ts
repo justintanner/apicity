@@ -1692,3 +1692,160 @@ export type AlibabaSpeechSynthesizerUsage = z.infer<
 export type AlibabaSpeechSynthesizerResponse = z.infer<
   typeof AlibabaSpeechSynthesizerResponseSchema
 >;
+
+// ---------------------------------------------------------------------------
+// Voice enrollment (native DashScope /api/v1)
+// POST /api/v1/services/audio/tts/customization — Qwen-Audio / CosyVoice
+// voice cloning: create, list, query, update and delete custom voices.
+// ---------------------------------------------------------------------------
+
+// A reference recording: a public URL or a Base64 data URI
+// (`data:audio/wav;base64,...`). WAV (16-bit), MP3 or M4A, at most 10 MB,
+// 16 kHz or more, 10–20 s recommended (at most 60 s) with at least 5 s of
+// continuous single-speaker reading.
+export const AlibabaVoiceEnrollmentAudioSchema = z.string().min(1);
+
+export const AlibabaVoiceEnrollmentCreateInputSchema = z.object({
+  action: z.literal("create_voice"),
+  // The model that will use the voice (a Qwen-Audio-TTS, Qwen-Audio-Realtime
+  // or CosyVoice model); synthesis with the voice must name the same model.
+  target_model: z.string().min(1),
+  // Letters and digits only, up to 10 characters. The voice id becomes
+  // `{target_model}-{prefix}-{unique id}`.
+  prefix: z.string().regex(/^[A-Za-z0-9]{1,10}$/),
+  // Required unless the legacy `url` is given.
+  audio: AlibabaVoiceEnrollmentAudioSchema.optional(),
+  // Legacy alias of `audio`, being deprecated upstream.
+  url: AlibabaVoiceEnrollmentAudioSchema.optional(),
+  // The language of the reference audio, e.g. ["en"]; one entry. Default ["zh"].
+  language_hints: z.array(z.string()).length(1).optional(),
+  // Seconds of reference audio kept after preprocessing. Default 10.
+  max_prompt_audio_length: z.number().min(3).max(30).optional(),
+  // Noise reduction, enhancement and volume leveling. Default false.
+  enable_preprocess: z.boolean().optional(),
+  // A string flag upstream, not a boolean. Default "false".
+  enable_volume_normalization: z.enum(["true", "false"]).optional(),
+});
+
+export const AlibabaVoiceEnrollmentListInputSchema = z.object({
+  action: z.literal("list_voice"),
+  // Filters the list by voice-name prefix.
+  prefix: z.string().optional(),
+  page_index: z.number().int().min(0).optional(),
+  page_size: z.number().int().min(1).optional(),
+});
+
+export const AlibabaVoiceEnrollmentQueryInputSchema = z.object({
+  action: z.literal("query_voice"),
+  voice_id: z.string().min(1),
+});
+
+export const AlibabaVoiceEnrollmentUpdateInputSchema = z.object({
+  action: z.literal("update_voice"),
+  voice_id: z.string().min(1),
+  // The new reference recording; required unless the legacy `url` is given.
+  audio: AlibabaVoiceEnrollmentAudioSchema.optional(),
+  url: AlibabaVoiceEnrollmentAudioSchema.optional(),
+});
+
+export const AlibabaVoiceEnrollmentDeleteInputSchema = z.object({
+  action: z.literal("delete_voice"),
+  voice_id: z.string().min(1),
+});
+
+export const AlibabaVoiceEnrollmentInputSchema = z.discriminatedUnion(
+  "action",
+  [
+    AlibabaVoiceEnrollmentCreateInputSchema,
+    AlibabaVoiceEnrollmentListInputSchema,
+    AlibabaVoiceEnrollmentQueryInputSchema,
+    AlibabaVoiceEnrollmentUpdateInputSchema,
+    AlibabaVoiceEnrollmentDeleteInputSchema,
+  ]
+);
+
+export const AlibabaVoiceEnrollmentRequestSchema = z
+  .object({
+    model: z.literal("voice-enrollment"),
+    input: AlibabaVoiceEnrollmentInputSchema,
+  })
+  .refine(
+    (v) =>
+      (v.input.action !== "create_voice" &&
+        v.input.action !== "update_voice") ||
+      v.input.audio !== undefined ||
+      v.input.url !== undefined,
+    {
+      message: "create_voice and update_voice need audio (or the legacy url)",
+      path: ["input", "audio"],
+    }
+  );
+
+// Status values documented upstream: DEPLOYING (in review), OK (usable),
+// UNDEPLOYED (review failed). Left open so a new upstream status is not a
+// breaking change.
+export const AlibabaVoiceEnrollmentVoiceSchema = z.object({
+  voice_id: z.string(),
+  target_model: z.string().optional(),
+  gmt_create: z.string().optional(),
+  gmt_modified: z.string().optional(),
+  status: z.string().optional(),
+});
+
+// Fields depend on the action: create returns voice_id; list returns
+// voice_list with paging; query returns the voice's details; update and
+// delete return an empty object.
+export const AlibabaVoiceEnrollmentOutputSchema = z.object({
+  voice_id: z.string().optional(),
+  // Returned by create_voice; empty ({}) in the 2026-12-11 recording.
+  preview_audio: z.record(z.string(), z.unknown()).optional(),
+  voice_list: z.array(AlibabaVoiceEnrollmentVoiceSchema).optional(),
+  page_index: z.number().int().optional(),
+  page_size: z.number().int().optional(),
+  total_count: z.number().int().optional(),
+  resource_link: z.string().optional(),
+  target_model: z.string().optional(),
+  gmt_create: z.string().optional(),
+  gmt_modified: z.string().optional(),
+  status: z.string().optional(),
+});
+
+export const AlibabaVoiceEnrollmentResponseSchema = z.object({
+  output: AlibabaVoiceEnrollmentOutputSchema,
+  usage: z.object({ count: z.number().int().optional() }).optional(),
+  request_id: z.string(),
+});
+
+export type AlibabaVoiceEnrollmentCreateInput = z.infer<
+  typeof AlibabaVoiceEnrollmentCreateInputSchema
+>;
+export type AlibabaVoiceEnrollmentListInput = z.infer<
+  typeof AlibabaVoiceEnrollmentListInputSchema
+>;
+export type AlibabaVoiceEnrollmentQueryInput = z.infer<
+  typeof AlibabaVoiceEnrollmentQueryInputSchema
+>;
+export type AlibabaVoiceEnrollmentUpdateInput = z.infer<
+  typeof AlibabaVoiceEnrollmentUpdateInputSchema
+>;
+export type AlibabaVoiceEnrollmentDeleteInput = z.infer<
+  typeof AlibabaVoiceEnrollmentDeleteInputSchema
+>;
+export type AlibabaVoiceEnrollmentInput = z.infer<
+  typeof AlibabaVoiceEnrollmentInputSchema
+>;
+export type AlibabaVoiceEnrollmentRequest = z.input<
+  typeof AlibabaVoiceEnrollmentRequestSchema
+>;
+export type AlibabaVoiceEnrollmentParsedRequest = z.output<
+  typeof AlibabaVoiceEnrollmentRequestSchema
+>;
+export type AlibabaVoiceEnrollmentVoice = z.infer<
+  typeof AlibabaVoiceEnrollmentVoiceSchema
+>;
+export type AlibabaVoiceEnrollmentOutput = z.infer<
+  typeof AlibabaVoiceEnrollmentOutputSchema
+>;
+export type AlibabaVoiceEnrollmentResponse = z.infer<
+  typeof AlibabaVoiceEnrollmentResponseSchema
+>;

@@ -282,18 +282,26 @@ captured 2026-12-11. Ranks voice cloning models on speaking from a controlled
 reference voice, by Elo from blind pairwise user comparisons in the Speech
 Arena. Prices as of 2026-10-23 and 2026-12-11.
 
-| Rank | Model                    | Creator        | Elo  | Price                  | apicity endpoints                                                                |
-| ---- | ------------------------ | -------------- | ---- | ---------------------- | -------------------------------------------------------------------------------- |
-| 1    | Qwen-Audio-3.1-TTS-Plus  | Alibaba        | 1214 | -                      | not yet in apicity                                                               |
-| 2    | Seed TTS 3.0             | ByteDance Seed | 1213 | -                      | not yet in apicity                                                               |
-| 3    | HeyGen Voice             | HeyGen         | 1187 | 0.00003 USD/character  | [fal `heygen.heygenVoice`](../packages/provider/fal/README.md#heygen)            |
-| 4    | HeyGen Voice Turbo       | HeyGen         | 1184 | 0.000004 USD/character | [fal `heygen.heygenVoice.turbo`](../packages/provider/fal/README.md#heygen)      |
-| 5    | Qwen-Audio-3.1-TTS-Flash | Alibaba        | 1183 | -                      | not yet in apicity                                                               |
-| 6    | Simba 3.5                | SpeechifyAI    | 1180 | -                      | not yet in apicity                                                               |
-| 7    | Fish Audio S3 Pro        | Fish Audio     | 1176 | -                      | not yet in apicity                                                               |
-| 8    | Eleven v4                | ElevenLabs     | 1157 | 0.00008 USD/character  | [elevenlabs `eleven_v4`](../packages/provider/elevenlabs/README.md#texttospeech) |
-| 9    | Sonic 3.6                | Cartesia       | 1157 | -                      | not yet in apicity                                                               |
-| 10   | Eleven v4 Turbo          | ElevenLabs     | 1156 | -                      | not yet in apicity                                                               |
+| Rank | Model                    | Creator        | Elo  | Price                  | apicity endpoints                                                                    |
+| ---- | ------------------------ | -------------- | ---- | ---------------------- | ------------------------------------------------------------------------------------ |
+| 1    | Qwen-Audio-3.1-TTS-Plus  | Alibaba        | 1214 | 0.00003 USD/character  | [alibaba `qwen-audio-3.1-tts-plus`](../packages/provider/alibaba/README.md#services) |
+| 2    | Seed TTS 3.0             | ByteDance Seed | 1213 | -                      | not yet in apicity                                                                   |
+| 3    | HeyGen Voice             | HeyGen         | 1187 | 0.00003 USD/character  | [fal `heygen.heygenVoice`](../packages/provider/fal/README.md#heygen)                |
+| 4    | HeyGen Voice Turbo       | HeyGen         | 1184 | 0.000004 USD/character | [fal `heygen.heygenVoice.turbo`](../packages/provider/fal/README.md#heygen)          |
+| 5    | Qwen-Audio-3.1-TTS-Flash | Alibaba        | 1183 | -                      | not yet in apicity                                                                   |
+| 6    | Simba 3.5                | SpeechifyAI    | 1180 | -                      | not yet in apicity                                                                   |
+| 7    | Fish Audio S3 Pro        | Fish Audio     | 1176 | -                      | not yet in apicity                                                                   |
+| 8    | Eleven v4                | ElevenLabs     | 1157 | 0.00008 USD/character  | [elevenlabs `eleven_v4`](../packages/provider/elevenlabs/README.md#texttospeech)     |
+| 9    | Sonic 3.6                | Cartesia       | 1157 | -                      | not yet in apicity                                                                   |
+| 10   | Eleven v4 Turbo          | ElevenLabs     | 1156 | -                      | not yet in apicity                                                                   |
+
+Qwen-Audio-3.1-TTS-Plus: Two-step cloning: create a voice with
+api.v1.services.audio.tts.customization (model voice-enrollment, action
+create_voice, target_model qwen-audio-3.1-tts-plus, a 10-20 s reference
+recording as audio; free), poll query_voice until status is OK, then pass its
+voice_id as input.voice to api.v1.services.audio.tts.speechSynthesizer. Price is
+the International (Singapore) list rate ($0.3 per 10,000 characters); China
+(Beijing) lists $0.2.
 
 HeyGen Voice: Pass reference_audio_url to clone a single speaker (only the first
 3 minutes are used); omitting it selects a public voice.

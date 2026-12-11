@@ -138,6 +138,18 @@ export type {
   AlibabaSpeechSynthesizerOutput,
   AlibabaSpeechSynthesizerUsage,
   AlibabaSpeechSynthesizerResponse,
+  // Voice enrollment (voice cloning)
+  AlibabaVoiceEnrollmentCreateInput,
+  AlibabaVoiceEnrollmentListInput,
+  AlibabaVoiceEnrollmentQueryInput,
+  AlibabaVoiceEnrollmentUpdateInput,
+  AlibabaVoiceEnrollmentDeleteInput,
+  AlibabaVoiceEnrollmentInput,
+  AlibabaVoiceEnrollmentRequest,
+  AlibabaVoiceEnrollmentParsedRequest,
+  AlibabaVoiceEnrollmentVoice,
+  AlibabaVoiceEnrollmentOutput,
+  AlibabaVoiceEnrollmentResponse,
 } from "./zod";
 
 // ---------------------------------------------------------------------------
@@ -183,6 +195,8 @@ import type {
   AlibabaInferenceRunTaskRequest,
   AlibabaSpeechSynthesizerRequest,
   AlibabaSpeechSynthesizerResponse,
+  AlibabaVoiceEnrollmentRequest,
+  AlibabaVoiceEnrollmentResponse,
 } from "./zod";
 
 export interface AlibabaChatCompletionsMethod {
@@ -230,6 +244,14 @@ export interface AlibabaSpeechSynthesizerMethod {
   schema: ApicitySchema<AlibabaSpeechSynthesizerRequest>;
 }
 
+export interface AlibabaVoiceEnrollmentMethod {
+  (
+    req: AlibabaVoiceEnrollmentRequest,
+    signal?: AbortSignal
+  ): Promise<AlibabaVoiceEnrollmentResponse>;
+  schema: ApicitySchema<AlibabaVoiceEnrollmentRequest>;
+}
+
 // -- Namespace interfaces ---------------------------------------------------
 
 export interface AlibabaPostV1ChatNamespace {
@@ -268,6 +290,7 @@ export interface AlibabaPostApiV1AigcNamespace {
 
 export interface AlibabaPostApiV1AudioTtsNamespace {
   speechSynthesizer: AlibabaSpeechSynthesizerMethod;
+  customization: AlibabaVoiceEnrollmentMethod;
 }
 
 export interface AlibabaPostApiV1AudioNamespace {

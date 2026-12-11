@@ -199,7 +199,6 @@ const TTS_CLONE_SEED: ReadonlyArray<readonly [number, string, string, number]> =
     [10, "Eleven v4 Turbo", "ElevenLabs", 1156],
   ];
 const TTS_CLONE_UNMAPPED = [
-  "Qwen-Audio-3.1-TTS-Plus",
   "Seed TTS 3.0",
   "Qwen-Audio-3.1-TTS-Flash",
   "Simba 3.5",
@@ -2239,9 +2238,17 @@ describe("frontier speech snapshots", () => {
       },
     ]);
 
+    expect(ttsClone.endpointMap["Qwen-Audio-3.1-TTS-Plus"]).toEqual([
+      {
+        provider: "alibaba",
+        dotPath: "api.v1.services.audio.tts.speechSynthesizer",
+        modelId: "qwen-audio-3.1-tts-plus",
+        note: "Two-step cloning: create a voice with api.v1.services.audio.tts.customization (model voice-enrollment, action create_voice, target_model qwen-audio-3.1-tts-plus, a 10-20 s reference recording as audio; free), poll query_voice until status is OK, then pass its voice_id as input.voice to api.v1.services.audio.tts.speechSynthesizer. Price is the International (Singapore) list rate ($0.3 per 10,000 characters); China (Beijing) lists $0.2.",
+      },
+    ]);
+
     // Older versions (fal alibaba.qwenAudio3Tts = 3.0 Flash; fal
     // bytedance.seedSpeech.tts.v2 = v2) are never aliased as 3.1 or 3.0.
-    expect(ttsClone.endpointMap["Qwen-Audio-3.1-TTS-Plus"]).toEqual([]);
     expect(ttsClone.endpointMap["Qwen-Audio-3.1-TTS-Flash"]).toEqual([]);
     expect(ttsClone.endpointMap["Seed TTS 3.0"]).toEqual([]);
     expect(ttsClone.endpointMap["Eleven v4 Turbo"]).toEqual([]);

@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Record Alibaba `POST api.v1.services.audio.tts.customization` (voice enrollment) as free, and map `Qwen-Audio-3.1-TTS-Plus` (tts-clone #1) in the frontier `tts-clone` registry on `api.v1.services.audio.tts.speechSynthesizer` with a two-step cloning note (create the voice, poll until `OK`, synthesize with its `voice_id`), priced at the same $0.3 per 10,000 characters International rate (ac-j2dtm1).
+
 - Price Alibaba `qwen-audio-3.1-tts-plus` at $0.3 per 10,000 input characters (International/Singapore list rate; a Chinese character counts as 2 and SSML tags are not counted when `enable_ssml` is set; falls back to `costHints.characters` without text; fails closed outside International scope; slug `qwenaudio3p1ttsplus`, display `Qwen-Audio-3.1-TTS-Plus`), record exact billing for `POST api.v1.services.audio.tts.speechSynthesizer`, and map `Qwen-Audio-3.1-TTS-Plus` (TTS #1) in the frontier `tts` registry. China (Beijing) lists $0.2 per 10,000 characters; the live 6-character capture on Beijing billed `usage.characters` 6 (ac-jfcchc).
 
 - Price Alibaba `fun-asr-realtime` at $0.00009/s of input audio (International/Singapore list rate, `costHints.durationSeconds`; supports both top-level `{ model }` and nested DashScope `run-task` payloads, fails closed outside International scope; slug `funasrrealtime`, display `Fun-ASR-Realtime`), record exact billing for `WS apiWs.v1.inference`, and map `Fun-Realtime-ASR-preview` (STT #1) in the frontier `stt` registry (`transport: "websocket"`). China (Beijing) lists $0.000047/s; the live 6.03 s capture on Beijing billed `usage.duration` 6 s (ac-z6wrqi).

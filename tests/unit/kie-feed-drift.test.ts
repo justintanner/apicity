@@ -1457,6 +1457,38 @@ describe("KIE feed drift", () => {
         }),
       ]);
     });
+
+    // ac-b0zm89 wraps nano-banana-3-upscale. Its three rows contain the key
+    // nano-banana-3 too, so before the wrap they compared with that model's
+    // 2K/4K/8K cells and agreed only because both charge 6/9/18 credits. The
+    // longest-key pick must now land them on the upscale key: a moved upscale
+    // cell is reported there, not on nano-banana-3.
+    it("compares Nano Banana 3 Upscale rows with their own cells", async () => {
+      const rows = await rowsOf(
+        "tests/fixtures/kie-pricing-evidence/nano-banana-3-upscale-2026-12-11.json"
+      );
+      expect(rows).toHaveLength(3);
+      const result = await reportFor(rows);
+      expect(result.compared).toBe(3);
+      expect(result.same).toBe(3);
+      expect(result.differ).toEqual([]);
+      expect(result.notCompared).toEqual([]);
+
+      const moved = await reportFor(
+        rows.map((row) =>
+          row.modelDescription === "nano-banana-3-upscale, image-upscale, 4K"
+            ? { ...row, creditPrice: "10", usdPrice: "0.050" }
+            : row
+        )
+      );
+      expect(moved.differ).toEqual([
+        expect.objectContaining({
+          key: "nano-banana-3-upscale",
+          variant: "4K",
+          tableUsd: 0.045,
+        }),
+      ]);
+    });
   });
 
   // Kie Image Upscale bills one tier by output pixels, which the request

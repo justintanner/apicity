@@ -3180,6 +3180,33 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
     },
   },
 
+  // https://docs.kie.ai/market/google/nano-banana-3-upscale
+  "nano-banana-3-upscale": {
+    type: "image",
+    fields: {
+      image_url: {
+        type: "string",
+        required: true,
+        description:
+          "URL of the image to upscale: exactly one publicly accessible PNG or JPEG, at most 50 MB, each side 16-16384 px, at most 8192x8192 pixels in total, aspect ratio between 1:8 and 8:1",
+      },
+      resolution: {
+        type: "string",
+        enum: ["2K", "4K", "8K"],
+        default: "2K",
+        description:
+          "Target resolution of the upscaled image (default 2K); billed by this tier. 8K works best with a source at 2K or above",
+      },
+      output_format: {
+        type: "string",
+        enum: ["auto", "jpeg", "png", "webp"],
+        default: "auto",
+        description:
+          "File format of the upscaled image (default auto, which returns a JPEG)",
+      },
+    },
+  },
+
   // https://docs.kie.ai/market/seedream/seedream (model id bytedance/seedream)
   "bytedance/seedream": {
     type: "image",

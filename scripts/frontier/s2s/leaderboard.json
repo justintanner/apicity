@@ -1,0 +1,68 @@
+{
+  "leaderboardId": "AA-Speech-to-Speech Index v2",
+  "sourceUrl": "https://artificialanalysis.ai/speech-to-speech",
+  "capturedOn": "2026-12-11",
+  "methodology": "Ranks real-time speech-to-speech models on the Artificial Analysis Speech-to-Speech Index v2 (0-100 composite score); higher is better.",
+  "entries": [
+    {
+      "rank": 1,
+      "model": "Phonic 1.1 (High)",
+      "creator": "Phonic",
+      "score": 90.1
+    },
+    {
+      "rank": 2,
+      "model": "Phonic 1 (High)",
+      "creator": "Phonic",
+      "score": 88.9
+    },
+    {
+      "rank": 3,
+      "model": "Grok Voice 3.0",
+      "creator": "SpaceXAI",
+      "score": 85.5
+    },
+    {
+      "rank": 4,
+      "model": "Gemini 4 Live (High)",
+      "creator": "Google",
+      "score": 84.7
+    },
+    {
+      "rank": 5,
+      "model": "GPT-Live-1 (Astra, medium)",
+      "creator": "OpenAI",
+      "score": 83.3
+    },
+    {
+      "rank": 6,
+      "model": "GPT-Live-1 (Sol, low)",
+      "creator": "OpenAI",
+      "score": 82.5
+    },
+    {
+      "rank": 7,
+      "model": "Eleven Realtime v1 Max",
+      "creator": "ElevenLabs",
+      "score": 80.1
+    },
+    {
+      "rank": 8,
+      "model": "Gemini 3.8 Live Extended Thinking (High)",
+      "creator": "Google",
+      "score": 79.1
+    },
+    {
+      "rank": 9,
+      "model": "Gemini 3.8 Live",
+      "creator": "Google",
+      "score": 76
+    },
+    {
+      "rank": 10,
+      "model": "Qwen Audio 3.0 Realtime Plus",
+      "creator": "Alibaba Cloud",
+      "score": 75.7
+    }
+  ]
+}

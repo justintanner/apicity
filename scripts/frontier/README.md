@@ -39,8 +39,7 @@ Each task type lives in its own directory under `scripts/frontier/<type>/`.
 | `stt-streaming`      | host models with `aaWerStreamingIndex`, best host per model    | `stt-streaming`                                 |
 | `s2s-index`          | the Speech to Speech Index chart, creators from `arenaResults` | `s2s`                                           |
 
-The image, video, text-to-speech, and music types have directories; `stt`,
-`stt-streaming`, and `s2s` do not yet.
+All thirteen task types have directories.
 `r2v` is derived, because Artificial Analysis publishes no
 reference-to-video leaderboard. Its `leaderboard.json` carries
 `derived: true` and `sources` (the `t2v` and `i2v` leaderboard ids) in place of

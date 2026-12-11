@@ -17,6 +17,8 @@ import {
   AlibabaUploadPolicyResponse,
   AlibabaInferenceConnection,
   AlibabaInferenceSessionOptions,
+  AlibabaSpeechSynthesizerRequest,
+  AlibabaSpeechSynthesizerResponse,
 } from "./types";
 import {
   AlibabaChatRequestSchema,
@@ -24,6 +26,7 @@ import {
   AlibabaImageGenerationRequestSchema,
   AlibabaMultimodalGenerationRequestSchema,
   AlibabaInferenceRunTaskRequestSchema,
+  AlibabaSpeechSynthesizerRequestSchema,
 } from "./zod";
 import { sseToIterable } from "./sse";
 import { attachExamples } from "./example";
@@ -276,6 +279,29 @@ export function createAlibaba(opts: AlibabaOptions): AlibabaProvider {
             },
             {
               schema: AlibabaMultimodalGenerationRequestSchema,
+            }
+          ),
+        },
+      },
+      audio: {
+        tts: {
+          // sig-ok: dashscope subdomain hoisted by walker
+          // POST https://dashscope.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer
+          // Docs: https://www.alibabacloud.com/help/en/model-studio/qwen-audio-tts-http-api
+          speechSynthesizer: Object.assign(
+            async (
+              req: AlibabaSpeechSynthesizerRequest,
+              signal?: AbortSignal
+            ): Promise<AlibabaSpeechSynthesizerResponse> => {
+              return makeRequest<AlibabaSpeechSynthesizerResponse>(
+                "/services/audio/tts/SpeechSynthesizer",
+                req,
+                signal,
+                { baseOverride: nativeBaseURL }
+              );
+            },
+            {
+              schema: AlibabaSpeechSynthesizerRequestSchema,
             }
           ),
         },

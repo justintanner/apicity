@@ -2,6 +2,7 @@ provider	dotPath	method	tier	rationale
 alibaba	api.v1.services.aigc.imageGeneration.generation	POST	expensive	Metered Qwen LLM provider; per-call token cost bills real money
 alibaba	api.v1.services.aigc.multimodalGeneration.generation	POST	expensive	Metered Qwen LLM provider; per-call token cost bills real money
 alibaba	api.v1.services.aigc.videoGeneration.videoSynthesis	POST	prohibitive	Video generation bills by duration and resolution on pay-as-you-go deployments or consumes plan credits on Token Plan
+alibaba	api.v1.services.audio.tts.speechSynthesizer	POST	expensive	Metered Qwen LLM provider; per-call token cost bills real money
 alibaba	api.v1.tasks	GET	expensive	Metered Qwen LLM provider; per-call token cost bills real money
 alibaba	api.v1.uploads	GET	expensive	Metered Qwen LLM provider; per-call token cost bills real money
 alibaba	apiWs.v1.inference	WS	expensive	Metered Qwen LLM provider; per-call token cost bills real money

@@ -510,6 +510,59 @@ describe("PRICING data", () => {
     ]);
   });
 
+  it("alibaba prices qwen-audio-3.1-tts-plus per input character at International rates, counting a Chinese character as 2", () => {
+    expect(PRICING.alibaba["qwen-audio-3.1-tts-plus"]).toMatchObject({
+      kind: "perUnit",
+      unit: "characters",
+      rates: { "": 0.00003 },
+      source: { asOf: "2026-12-11" },
+    });
+
+    const intlBase = "https://dashscope-intl.aliyuncs.com/api/v1";
+    const estimate = (input: Record<string, unknown>) =>
+      computeEstimate({
+        provider: "alibaba",
+        baseURL: intlBase,
+        payload: { model: "qwen-audio-3.1-tts-plus", input },
+      });
+
+    const hello = estimate({ text: "Hello.", voice: "longanhuan_v3.1" });
+    expect(hello.usd).toBeCloseTo(0.00018, 10);
+    expect(hello.breakdown).toEqual({
+      units: 6,
+      unit: "characters",
+      perUnitUsd: 0.00003,
+    });
+    expect(hello.warnings).toEqual([]);
+
+    // The pricing page's own example: two Chinese characters and a period
+    // count as 5 characters (2+2+1).
+    expect(
+      estimate({ text: "你好。", voice: "longanhuan_v3.1" }).breakdown
+    ).toMatchObject({ units: 5 });
+
+    // SSML tags are not counted when enable_ssml is set.
+    expect(
+      estimate({
+        text: '<speak>Hi<break time="1s"/>.</speak>',
+        voice: "longanhuan_v3.1",
+        enable_ssml: true,
+      }).breakdown
+    ).toMatchObject({ units: 3 });
+
+    const mainland = computeEstimate({
+      provider: "alibaba",
+      payload: {
+        model: "qwen-audio-3.1-tts-plus",
+        input: { text: "Hello.", voice: "longanhuan_v3.1" },
+      },
+    });
+    expect(mainland.usd).toBe(0);
+    expect(mainland.warnings).toEqual([
+      "alibaba 'qwen-audio-3.1-tts-plus': no bundled media rate for scope 'Chinese mainland'",
+    ]);
+  });
+
   // apicity har cost reads a capture older than a rate's asOf as a price change,
   // so a row with no real date of its own would weaken that gate. RateSource makes
   // the field required, and this holds it to a date at runtime too, for any row the

@@ -71,6 +71,8 @@ import {
 import {
   AlibabaFunAsrRealtimeModelSchema,
   AlibabaInferenceRunTaskRequestSchema,
+  AlibabaQwenAudioTtsModelSchema,
+  AlibabaSpeechSynthesizerRequestSchema,
   AlibabaVideoSynthesisRequestSchema,
 } from "@apicity/alibaba/zod";
 import {
@@ -175,7 +177,6 @@ const TTS_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [10, "Fish Audio Drama 3", "Fish Audio", 1280],
 ];
 const TTS_UNMAPPED = [
-  "Qwen-Audio-3.1-TTS-Plus",
   "Fish Audio S3 Pro",
   "StepAudio 3 TTS",
   "Sonic 3.6",
@@ -341,6 +342,15 @@ const ELEVENLABS_STT_MODELS = new Set<string>(
  */
 const ALIBABA_FUN_ASR_REALTIME_MODELS = new Set<string>(
   AlibabaFunAsrRealtimeModelSchema.options[0].options
+);
+
+/**
+ * Alibaba Qwen-Audio-TTS ids listed by name in the SpeechSynthesizer schema.
+ * Its alias hatch accepts the family grammar, so the frontier registry checks
+ * only the listed ones.
+ */
+const ALIBABA_QWEN_AUDIO_TTS_MODELS = new Set<string>(
+  AlibabaQwenAudioTtsModelSchema.options[0].options
 );
 
 /**
@@ -1143,6 +1153,18 @@ function liveRegistry() {
           text: "frontier",
           model_id: entry.modelId,
         }).success;
+      }
+      if (
+        entry.provider === "alibaba" &&
+        entry.dotPath === "api.v1.services.audio.tts.speechSynthesizer"
+      ) {
+        return (
+          ALIBABA_QWEN_AUDIO_TTS_MODELS.has(entry.modelId) &&
+          AlibabaSpeechSynthesizerRequestSchema.safeParse({
+            model: entry.modelId,
+            input: { text: "frontier", voice: "longanhuan_v3.1" },
+          }).success
+        );
       }
       return false;
     }
@@ -2208,9 +2230,17 @@ describe("frontier speech snapshots", () => {
       },
     ]);
 
+    expect(tts.endpointMap["Qwen-Audio-3.1-TTS-Plus"]).toEqual([
+      {
+        provider: "alibaba",
+        dotPath: "api.v1.services.audio.tts.speechSynthesizer",
+        modelId: "qwen-audio-3.1-tts-plus",
+        note: "Pass a system voice listed for the model (e.g. longanhuan_v3.1) as input.voice; the response returns an audio URL valid for 24 hours. Price is the International (Singapore) list rate ($0.3 per 10,000 characters, a Chinese character counting as 2); China (Beijing) lists $0.2 per 10,000 characters.",
+      },
+    ]);
+
     // Older versions (fal alibaba.qwenAudio3Tts = 3.0 Flash; fal
     // bytedance.seedSpeech.tts.v2 = v2) are never aliased as 3.1 or 3.0.
-    expect(tts.endpointMap["Qwen-Audio-3.1-TTS-Plus"]).toEqual([]);
     expect(ttsClone.endpointMap["Qwen-Audio-3.1-TTS-Plus"]).toEqual([]);
     expect(ttsClone.endpointMap["Qwen-Audio-3.1-TTS-Flash"]).toEqual([]);
     expect(ttsClone.endpointMap["Seed TTS 3.0"]).toEqual([]);

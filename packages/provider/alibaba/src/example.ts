@@ -88,6 +88,18 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v1.services.audio.tts.speechSynthesizer": {
+    "source": "alibaba/qwen-audio-3-1-tts-plus",
+    "payload": {
+      "model": "qwen-audio-3.1-tts-plus",
+      "input": {
+        "text": "Hello.",
+        "voice": "longanhuan_v3.1"
+      }
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST compatibleMode.v1.chat.completions": {
     "source": "alibaba/chat-hello",
     "payload": {

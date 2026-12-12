@@ -2353,8 +2353,8 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "seconds",
       reason:
-        "Scribe v2 rows exist; character-cost and fiat-cost-before-overages come back in headers",
-      source: { url: "https://elevenlabs.io/pricing/api", asOf: "2026-11-04" },
+        "Scribe v2 and v3 rows exist; character-cost and fiat-cost-before-overages come back in headers",
+      source: { url: "https://elevenlabs.io/pricing/api", asOf: "2026-12-11" },
     },
     ["POST v1.speechToText"]
   ),

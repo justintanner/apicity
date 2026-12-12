@@ -12,6 +12,17 @@ import {
 } from "./zod";
 import type { ElevenLabsContext } from "./transport";
 
+// POST /v1/speech-to-text reads these string lists as one repeated multipart
+// field per item, as ElevenLabs' own SDK (@elevenlabs/elevenlabs-js 2.82.0)
+// sends them. `additional_formats` is a list of objects that upstream reads as
+// a JSON string, so it stays on the default JSON encoding.
+const SPEECH_TO_TEXT_LIST_FIELDS: ReadonlySet<string> = new Set([
+  "secondary_language_codes",
+  "keyterms",
+  "entity_detection",
+  "entity_redaction",
+]);
+
 export function createSpeechToTextEndpoints(ctx: ElevenLabsContext) {
   const {
     makeJsonRequest,
@@ -91,7 +102,11 @@ export function createSpeechToTextEndpoints(ctx: ElevenLabsContext) {
 
       const form = new FormData();
       for (const [key, value] of Object.entries(body)) {
-        appendFormField(form, key, value);
+        if (Array.isArray(value) && SPEECH_TO_TEXT_LIST_FIELDS.has(key)) {
+          for (const item of value) appendFormField(form, key, item);
+        } else {
+          appendFormField(form, key, value);
+        }
       }
 
       return makeMultipartJsonRequest<ElevenLabsSpeechToTextResponse>(

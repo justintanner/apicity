@@ -2168,7 +2168,13 @@ export const FRONTIER = {
         model: "Scribe v3",
         creator: "ElevenLabs",
         score: 1.95,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "elevenlabs",
+            dotPath: "v1.speechToText",
+            modelId: "scribe_v3",
+          },
+        ],
       },
       {
         rank: 4,

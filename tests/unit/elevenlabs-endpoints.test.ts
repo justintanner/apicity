@@ -816,4 +816,52 @@ describe("ElevenLabs endpoint wiring", () => {
       scope: "agent",
     });
   });
+
+  it("sends speech-to-text string lists as repeated form fields", async () => {
+    const mockFetch = vi
+      .fn()
+      .mockResolvedValue(
+        new Response(
+          JSON.stringify({ text: "", words: [], language_code: "eng" }),
+          { status: 200, headers: { "Content-Type": "application/json" } }
+        )
+      );
+    const provider = createElevenLabs({
+      apiKey: "el-test",
+      baseURL: "https://api.elevenlabs.io",
+      fetch: mockFetch,
+    });
+
+    await provider.v1.speechToText({
+      file: new Blob(["x"], { type: "audio/mpeg" }),
+      model_id: "scribe_v3",
+      secondary_language_codes: ["spa", "fra"],
+      numbers_format: "words",
+      keyterms: ["Api City", "Scribe"],
+      entity_detection: ["pii", "phi"],
+      entity_redaction: "pii",
+      additional_formats: [{ format: "srt" }],
+      enable_logging: false,
+    });
+
+    const [url, init] = mockFetch.mock.calls[0];
+    expect(url).toBe(
+      "https://api.elevenlabs.io/v1/speech-to-text?enable_logging=false"
+    );
+    const form = init.body as FormData;
+    expect(form).toBeInstanceOf(FormData);
+    // ElevenLabs' own SDK appends one field per list item; a JSON string such
+    // as '["spa","fra"]' would arrive as a single bracketed value.
+    expect(form.getAll("secondary_language_codes")).toEqual(["spa", "fra"]);
+    expect(form.getAll("keyterms")).toEqual(["Api City", "Scribe"]);
+    expect(form.getAll("entity_detection")).toEqual(["pii", "phi"]);
+    expect(form.getAll("entity_redaction")).toEqual(["pii"]);
+    expect(form.get("numbers_format")).toBe("words");
+    expect(form.get("model_id")).toBe("scribe_v3");
+    // A list of objects stays one JSON-encoded field.
+    expect(form.getAll("additional_formats")).toEqual([
+      JSON.stringify([{ format: "srt" }]),
+    ]);
+    expect(form.has("enable_logging")).toBe(false);
+  });
 });

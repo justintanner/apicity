@@ -53,6 +53,7 @@ export const elevenlabs: Record<string, ModelPricing> = {
   eleven_flash_v2: flat(0.00004),
   eleven_turbo_v2: flat(0.00004),
   // Keyterm prompting and transcript editing are separate, excluded add-ons.
+  scribe_v3: seconds(0.2 / 3600),
   scribe_v2: seconds(0.2 / 3600),
   scribe_v2_medical: seconds(0.2 / 3600),
   scribe_v2_realtime: seconds(0.22 / 3600),

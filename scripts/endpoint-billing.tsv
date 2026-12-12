@@ -452,7 +452,7 @@ elevenlabs	v1.soundGeneration	POST	metered	seconds	0.12 USD per minute; duration
 elevenlabs	v1.speechEngine.create	POST	free		Speech Engine management; sessions bill per minute on the socket	https://elevenlabs.io/pricing/api	2026-11-04
 elevenlabs	v1.speechToSpeech	POST	metered	seconds	0.12 USD per minute	https://elevenlabs.io/pricing/api	2026-11-04
 elevenlabs	v1.speechToSpeech.stream	POST	metered	seconds	0.12 USD per minute	https://elevenlabs.io/pricing/api	2026-11-04
-elevenlabs	v1.speechToText	POST	metered	seconds	Scribe v2 rows exist; character-cost and fiat-cost-before-overages come back in headers	https://elevenlabs.io/pricing/api	2026-11-04
+elevenlabs	v1.speechToText	POST	metered	seconds	Scribe v2 and v3 rows exist; character-cost and fiat-cost-before-overages come back in headers	https://elevenlabs.io/pricing/api	2026-12-11
 elevenlabs	v1.studio.podcasts.create	POST	metered	characters	Docs: audio generation is charged, LLM cost is covered for now; auto-converts on create	https://elevenlabs.io/docs/api-reference/studio/create-podcast.md	2026-11-04
 elevenlabs	v1.studio.projects.chapters.convert	POST	metered	characters	Converting bills the generated audio at the project's TTS model; up to two regenerations of unchanged text are free	https://elevenlabs.io/docs/api-reference/studio-api-information.md	2026-11-04
 elevenlabs	v1.studio.projects.chapters.create	POST	free		Studio project management or read; conversion is what bills	https://elevenlabs.io/docs/api-reference/studio-api-information.md	2026-11-04

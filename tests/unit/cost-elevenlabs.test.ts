@@ -110,6 +110,27 @@ describe("ElevenLabs P2 list rates and endpoint routing", () => {
         .status
     ).toBe("unavailable");
   });
+  it("prices v1.speechToText for scribe_v3 at the $0.20/hour batch rate", () => {
+    const hour = endpoint(
+      "v1.speechToText",
+      { model_id: "scribe_v3" },
+      { durationSeconds: 3600 }
+    );
+    expect(hour).toMatchObject({ status: "priced", rateAsOf: "2026-12-11" });
+    expect(hour.usd).toBeCloseTo(0.2, 12);
+    // The recorded 5.952 s dialog.mp3 call (speech-to-text-scribe-v3): its
+    // list-rate equivalent; the account was charged 3 plan credits.
+    expect(
+      endpoint(
+        "v1.speechToText",
+        { model_id: "scribe_v3" },
+        { durationSeconds: 5.9520625 }
+      ).usd
+    ).toBeCloseTo(0.000330670138889, 12);
+    expect(endpoint("v1.speechToText", { model_id: "scribe_v3" }).status).toBe(
+      "unavailable"
+    );
+  });
   it("prices v1.textToSpeech for eleven_v4 and eleven_v4_turbo per character", () => {
     const turbo = endpoint("v1.textToSpeech", {
       text: "Hello.",

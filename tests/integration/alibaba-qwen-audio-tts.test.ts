@@ -54,4 +54,28 @@ describe("alibaba qwen-audio-3.1-tts-plus speech synthesis integration", () => {
     expect(response.output.audio?.url).toMatch(/^https?:\/\//);
     expect(response.usage?.characters).toBe(6);
   }, 120_000);
+
+  it("rejects an unknown qwen-audio-3.1-tts-flash model id with InvalidParameter", async () => {
+    ctx = setupPolly("alibaba/qwen-audio-3-1-tts-flash-not-found");
+
+    const provider = createAlibaba({
+      apiKey: process.env.DASHSCOPE_API_KEY ?? "test-key",
+    });
+
+    const error = await provider.post.api.v1.services.audio.tts
+      .speechSynthesizer({
+        model: "qwen-audio-3.1-tts-flash-bogus",
+        input: { text: "Hello.", voice: "longanhuan_v3.1" },
+      })
+      .then(
+        () => undefined,
+        (e: unknown) => e
+      );
+
+    expect(error).toBeInstanceOf(AlibabaError);
+    const apiError = error as AlibabaError;
+    expect(apiError.status).toBe(400);
+    expect(apiError.code).toBe("InvalidParameter");
+    expect(apiError.message).toContain("Model not exist");
+  });
 });

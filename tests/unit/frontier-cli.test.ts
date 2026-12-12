@@ -75,7 +75,7 @@ describe("apicity frontier", () => {
       /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+2026-12-11\s+4\/10\s+elo$/m
     );
     expect(table).toMatch(
-      /^tts-clone\s+text-to-speech-controlled-voice\s+AA-Speech-Arena Controlled Voice\s+2026-12-11\s+5\/10\s+elo$/m
+      /^tts-clone\s+text-to-speech-controlled-voice\s+AA-Speech-Arena Controlled Voice\s+2026-12-11\s+6\/10\s+elo$/m
     );
     expect(table).toMatch(
       /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+2026-12-11\s+1\/10\s+index$/m
@@ -894,13 +894,16 @@ describe("apicity frontier", () => {
       /^4\s+HeyGen Voice Turbo\s+1184\s+wavespeed\s+api\.v3\.heygen\.voice\.turbo\s+-\s+0\.000005 USD\/character/m
     );
     expect(table).toMatch(
+      /^5\s+Qwen-Audio-3\.1-TTS-Flash\s+1183\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-3\.1-tts-flash\s+-/m
+    );
+    expect(table).toMatch(
       /^8\s+Eleven v4\s+1157\s+elevenlabs\s+v1\.textToSpeech\s+eleven_v4\s+0\.00008 USD\/character/m
     );
     expect(table).toMatch(
       /^10\s+Eleven v4 Turbo\s+1156\s+elevenlabs\s+v1\.textToSpeech\s+eleven_v4_turbo\s+0\.00004 USD\/character/m
     );
     expect(table).toContain(
-      "not yet in apicity: Seed TTS 3.0, Qwen-Audio-3.1-TTS-Flash, Simba 3.5, Fish Audio S3 Pro, Sonic 3.6"
+      "not yet in apicity: Seed TTS 3.0, Simba 3.5, Fish Audio S3 Pro, Sonic 3.6"
     );
 
     const canonicalJson = capture();
@@ -935,13 +938,14 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(7);
+    expect(envelope.data).toHaveLength(8);
     expect(envelope.data.map((row) => row.model)).toEqual([
       "Qwen-Audio-3.1-TTS-Plus",
       "HeyGen Voice",
       "HeyGen Voice",
       "HeyGen Voice Turbo",
       "HeyGen Voice Turbo",
+      "Qwen-Audio-3.1-TTS-Flash",
       "Eleven v4",
       "Eleven v4 Turbo",
     ]);
@@ -1012,6 +1016,15 @@ describe("apicity frontier", () => {
       }),
     });
     expect(envelope.data[5]).toMatchObject({
+      rank: 5,
+      model: "Qwen-Audio-3.1-TTS-Flash",
+      elo: 1183,
+      provider: "alibaba",
+      dotPath: "api.v1.services.audio.tts.speechSynthesizer",
+      modelId: "qwen-audio-3.1-tts-flash",
+      price: null,
+    });
+    expect(envelope.data[6]).toMatchObject({
       rank: 8,
       model: "Eleven v4",
       elo: 1157,
@@ -1024,7 +1037,7 @@ describe("apicity frontier", () => {
         max: 0.00008,
       }),
     });
-    expect(envelope.data[6]).toMatchObject({
+    expect(envelope.data[7]).toMatchObject({
       rank: 10,
       model: "Eleven v4 Turbo",
       elo: 1156,

@@ -18,6 +18,8 @@ import {
   AlibabaQwenImageGenerationSlotsSchema,
   AlibabaQwenImageEditSlotsSchema,
   AlibabaMultimodalGenerationRequestSchema,
+  AlibabaQwenAudioTtsModelSchema,
+  AlibabaSpeechSynthesizerRequestSchema,
   AlibabaOptionsSchema,
 } from "../../packages/provider/alibaba/src/zod";
 
@@ -1196,6 +1198,36 @@ describe("Alibaba Zod schema validation", () => {
         ]);
         for (const id of ["wan2.7-image-pro", "wan2.7-image"]) {
           expect(hatch.test(id)).toBe(true);
+        }
+      });
+      it("AlibabaQwenAudioTtsModelSchema: lists plus and flash alongside the family alias hatch", () => {
+        const hatch = hatchPatternOf(AlibabaQwenAudioTtsModelSchema);
+
+        expect(enumBranchOf(AlibabaQwenAudioTtsModelSchema)).toEqual([
+          "qwen-audio-3.1-tts-plus",
+          "qwen-audio-3.1-tts-flash",
+        ]);
+        for (const id of [
+          "qwen-audio-3.1-tts-plus",
+          "qwen-audio-3.1-tts-flash",
+          "qwen-audio-3.0-tts-flash",
+          "qwen-audio-3.1-tts-flash-2026-12-01",
+        ]) {
+          expect(hatch.test(id)).toBe(true);
+          expect(AlibabaQwenAudioTtsModelSchema.safeParse(id).success).toBe(
+            true
+          );
+        }
+        expect(
+          AlibabaSpeechSynthesizerRequestSchema.safeParse({
+            model: "qwen-audio-3.1-tts-flash",
+            input: { text: "Hello.", voice: "longanhuan_v3.1" },
+          }).success
+        ).toBe(true);
+        for (const bad of ["cosyvoice-v3-flash", "qwen3-tts-flash", ""]) {
+          expect(AlibabaQwenAudioTtsModelSchema.safeParse(bad).success).toBe(
+            false
+          );
         }
       });
     });

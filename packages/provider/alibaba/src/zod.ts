@@ -1568,7 +1568,7 @@ export const AlibabaQwenAudioTtsModelAliasSchema = z
   );
 
 export const AlibabaQwenAudioTtsModelSchema = z
-  .enum(["qwen-audio-3.1-tts-plus"])
+  .enum(["qwen-audio-3.1-tts-plus", "qwen-audio-3.1-tts-flash"])
   .or(AlibabaQwenAudioTtsModelAliasSchema);
 
 export const AlibabaSpeechSynthesizerFormatSchema = z.enum([
@@ -1597,8 +1597,9 @@ export const AlibabaSpeechSynthesizerHotFixSchema = z.object({
 });
 
 export const AlibabaSpeechSynthesizerInputSchema = z.object({
-  // Billed per character: a Chinese character counts as 2, any other as 1;
-  // SSML tags are not counted.
+  // qwen-audio-3.1-tts-flash bills input and output tokens; character-billed
+  // models (qwen-audio-3.1-tts-plus) bill characters (a Chinese character
+  // counts as 2, any other as 1; SSML tags are not counted).
   text: z.string().min(1),
   // A system voice listed for the model, or a cloned or designed voice id
   // created for this same target model.
@@ -1644,8 +1645,9 @@ export const AlibabaSpeechSynthesizerOutputSchema = z.object({
   audio: AlibabaSpeechSynthesizerAudioSchema.optional(),
 });
 
-// Character-billed models (qwen-audio-3.1-tts-plus) bill `characters`; the
-// token fields are reported alongside.
+// qwen-audio-3.1-tts-flash bills `input_tokens` and `output_tokens`;
+// character-billed models (qwen-audio-3.1-tts-plus) bill `characters` and
+// report the token fields alongside.
 export const AlibabaSpeechSynthesizerUsageSchema = z.object({
   input_tokens: z.number().int().optional(),
   output_tokens: z.number().int().optional(),

@@ -15,6 +15,7 @@ import {
   type SlugProviderId,
 } from "../../packages/provider/cost/src/slugs";
 import { computeEstimate } from "../../packages/provider/cost/src/compute";
+import { extractActual } from "../../packages/provider/cost/src/actual";
 import { classifyEstimate } from "../../packages/provider/cost/src/cost-tier";
 import { lookupPaidEndpoint } from "../../packages/provider/cost/src/paid-endpoints";
 import type {
@@ -561,6 +562,118 @@ describe("PRICING data", () => {
     expect(mainland.warnings).toEqual([
       "alibaba 'qwen-audio-3.1-tts-plus': no bundled media rate for scope 'Chinese mainland'",
     ]);
+  });
+
+  it("alibaba prices qwen-audio-3.1-tts-flash per input and output token across Beijing, International, and EU scopes", () => {
+    expect(PRICING.alibaba["qwen-audio-3.1-tts-flash"]).toMatchObject({
+      kind: "tokens",
+      rate: { input: 0.212, output: 1.696 },
+      source: { asOf: "2026-12-11" },
+    });
+
+    const payload = {
+      model: "qwen-audio-3.1-tts-flash",
+      input: { text: "Hello.", voice: "longanhuan_v3.1" },
+    };
+
+    // Default scope (Chinese mainland / Beijing): $0.212 / $1.696 per 1M tokens.
+    const beijing = computeEstimate({
+      provider: "alibaba",
+      payload,
+      costHints: { inputTokens: 2, outputTokens: 10 },
+    });
+    expect(beijing.warnings).toEqual([]);
+    expect(beijing.rateAsOf).toBe("2026-12-11");
+    expect(beijing.usd).toBeCloseTo((2 * 0.212 + 10 * 1.696) / 1_000_000, 12);
+    expect(beijing.breakdown).toMatchObject({
+      inputTokens: 2,
+      outputTokens: 10,
+      unit: "tokens",
+      inputUsdPerMillion: 0.212,
+      outputUsdPerMillion: 1.696,
+    });
+
+    // International (Singapore): $0.23 / $1.87 per 1M tokens.
+    const intl = computeEstimate({
+      provider: "alibaba",
+      baseURL: "https://dashscope-intl.aliyuncs.com/api/v1",
+      payload,
+      costHints: { inputTokens: 1000, outputTokens: 5000 },
+    });
+    expect(intl.warnings).toEqual([]);
+    expect(intl.rateAsOf).toBe("2026-12-11");
+    expect(intl.usd).toBeCloseTo((1000 * 0.23 + 5000 * 1.87) / 1_000_000, 12);
+
+    // EU (Frankfurt): $0.23 / $1.87 per 1M tokens with explicit scope hint.
+    const eu = computeEstimate({
+      provider: "alibaba",
+      baseURL: "https://ws.eu-central-1.maas.aliyuncs.com/api/v1",
+      payload,
+      costHints: {
+        alibabaDeploymentScope: "EU",
+        inputTokens: 1000,
+        outputTokens: 5000,
+      },
+    });
+    expect(eu.warnings).toEqual([]);
+    expect(eu.usd).toBeCloseTo((1000 * 0.23 + 5000 * 1.87) / 1_000_000, 12);
+
+    // Unbundled scope fails closed.
+    const us = computeEstimate({
+      provider: "alibaba",
+      payload,
+      costHints: {
+        alibabaDeploymentScope: "US",
+        inputTokens: 2,
+        outputTokens: 10,
+      },
+    });
+    expect(us.usd).toBe(0);
+    expect(us.warnings).toEqual([
+      "alibaba 'qwen-audio-3.1-tts-flash': no bundled rate for scope 'US'",
+    ]);
+
+    // Missing declared token usage fails closed instead of guessing chars/4.
+    const missingCounts = computeEstimate({
+      provider: "alibaba",
+      payload,
+    });
+    expect(missingCounts.usd).toBe(0);
+    expect(missingCounts.warnings.join(" ")).toContain("costHints.inputTokens");
+    expect(missingCounts.warnings.join(" ")).toContain(
+      "costHints.outputTokens"
+    );
+
+    // Actual extraction derives Beijing USD directly from usage.input_tokens
+    // and usage.output_tokens on SpeechSynthesizer responses.
+    const actual = extractActual({
+      provider: "alibaba",
+      method: "POST",
+      url: "https://dashscope.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer",
+      status: 200,
+      requestBody: payload,
+      responseHeaders: {},
+      responseBody: {
+        output: {
+          finish_reason: "stop",
+          audio: { url: "https://example/a.wav" },
+        },
+        usage: {
+          characters: 6,
+          input_tokens: 2,
+          output_tokens: 10,
+          total_tokens: 12,
+        },
+        request_id: "req-1",
+      },
+    });
+    expect(actual.warnings).toEqual([]);
+    expect(actual.basis).toBe("derived");
+    expect(actual.rateAsOf).toBe("2026-12-11");
+    expect(actual.derivedUsd).toBeCloseTo(
+      (2 * 0.212 + 10 * 1.696) / 1_000_000,
+      12
+    );
   });
 
   // apicity har cost reads a capture older than a rate's asOf as a price change,

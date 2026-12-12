@@ -2021,3 +2021,78 @@ describe("wavespeed google/nano-banana-3/upscale", () => {
     }
   );
 });
+
+describe("wavespeed elevenlabs/eleven-v4-turbo", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/elevenlabs-eleven-v4-turbo-2026-12-12.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    asOf: string;
+    discount_rate: number;
+    page: { base_price: number; price_inputs: string[] };
+    quotes: {
+      text?: string;
+      repeat?: string;
+      characters: number;
+      voice_id: string;
+      stability?: number;
+      similarity?: number;
+      price: number;
+      discounted_price: number;
+    }[];
+  };
+
+  it("prices the page's sole price input at $0.04 per 1,000 characters", () => {
+    expect(evidence.page.price_inputs).toEqual(["text"]);
+    expect(evidence.page.base_price / 1e6).toBe(0.04);
+    expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
+      url: "https://wavespeed.ai/models/elevenlabs/eleven-v4-turbo",
+      asOf: "2026-12-11",
+    });
+  });
+
+  // Free quotes (POST /api/v3/model/price) read 2026-12-12, list price.
+  it.each(evidence.quotes)(
+    "matches the $price quote for $characters character(s) with voice_id=$voice_id",
+    ({ text, repeat, characters, price, discounted_price, ...rest }) => {
+      const resolvedText = text ?? repeat!.repeat(characters);
+      const result = estimate(evidence.model, {
+        text: resolvedText,
+        ...rest,
+      });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+      expect((result.usd * evidence.discount_rate) / 100).toBeCloseTo(
+        discounted_price,
+        9
+      );
+    }
+  );
+
+  it("prices the recorded payload at $0.00024 (matching the wallet delta)", () => {
+    const result = estimate(evidence.model, {
+      text: "Hello.",
+      voice_id: "Alicia",
+    });
+    expect(result.warnings).toEqual([]);
+    expect(result.usd).toBeCloseTo(0.00024, 9);
+  });
+
+  it.each([
+    ["missing text", { voice_id: "Alicia" }],
+    ["empty text", { text: "", voice_id: "Alicia" }],
+    ["non-string text", { text: 42, voice_id: "Alicia" }],
+    ["10001 ASCII chars", { text: "a".repeat(10001), voice_id: "Alicia" }],
+    [
+      "10001 emoji code points",
+      { text: "😀".repeat(10001), voice_id: "Alicia" },
+    ],
+  ])("fails closed on %s", (_label, payload) => {
+    const result = estimate(evidence.model, payload);
+    expect(result.warnings).toHaveLength(1);
+    expect(result.usd).toBe(0);
+  });
+});

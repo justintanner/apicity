@@ -554,6 +554,9 @@ describe("apicity frontier", () => {
       /^2\s+Eleven v4 Turbo\s+1346\s+kie\s+api\.v1\.jobs\.createTask\s+elevenlabs\/text-to-speech-v4-turbo\s+0\.000028 USD\/character/m
     );
     expect(table).toMatch(
+      /^2\s+Eleven v4 Turbo\s+1346\s+wavespeed\s+api\.v3\.elevenlabs\.elevenV4Turbo\s+-\s+0\.00004 USD\/character/m
+    );
+    expect(table).toMatch(
       /^3\s+Eleven v4\s+1341\s+fal\s+elevenlabs\.tts\.elevenV4\s+-\s+0\.00008 USD\/character/m
     );
     expect(table).toMatch(
@@ -592,7 +595,7 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(9);
+    expect(envelope.data).toHaveLength(10);
     expect([...new Set(envelope.data.map((row) => row.model))]).toEqual([
       "Qwen-Audio-3.1-TTS-Plus",
       "Eleven v4 Turbo",
@@ -673,6 +676,20 @@ describe("apicity frontier", () => {
           unit: "characters",
           min: 0.000028,
           max: 0.000028,
+        }),
+      })
+    );
+    expect(envelope.data).toContainEqual(
+      expect.objectContaining({
+        rank: 2,
+        model: "Eleven v4 Turbo",
+        elo: 1346,
+        provider: "wavespeed",
+        dotPath: "api.v3.elevenlabs.elevenV4Turbo",
+        price: expect.objectContaining({
+          unit: "characters",
+          min: 0.00004,
+          max: 0.00004,
         }),
       })
     );

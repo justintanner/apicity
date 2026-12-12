@@ -2372,6 +2372,11 @@ export const FRONTIER = {
             dotPath: "api.v1.jobs.createTask",
             modelId: "elevenlabs/text-to-speech-v4-turbo",
           },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.elevenlabs.elevenV4Turbo",
+            pricingKey: "elevenlabs/eleven-v4-turbo",
+          },
         ],
       },
       {

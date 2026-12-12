@@ -690,6 +690,46 @@ function wavespeedLeafEditsVideo(
 }
 
 /**
+ * A WaveSpeed TTS leaf documents speech synthesis from `text` (`elevenlabs/
+ * eleven-v4-turbo` carries no `tts` or `text-to-speech` keyword in its path).
+ */
+function wavespeedLeafSynthesizesSpeech(
+  wavespeed: Record<string, unknown>,
+  dotPath: string
+): boolean {
+  const schema = resolveEndpointFn(wavespeed, "POST", dotPath)?.schema;
+  if (schema === undefined) return false;
+  const json = zodToJsonSchema(schema);
+  const inputs = Object.keys((json.properties ?? {}) as JsonSchema);
+  return (
+    inputs.includes("text") &&
+    /\bspeech\b/i.test(JSON.stringify(json)) &&
+    !inputs.some((name) => /^(image|images|video|videos)$/.test(name))
+  );
+}
+
+/**
+ * A WaveSpeed voice-cloning leaf declares a reference audio input alongside
+ * `text` to clone a target speaker directly.
+ */
+function wavespeedLeafClonesVoice(
+  wavespeed: Record<string, unknown>,
+  dotPath: string
+): boolean {
+  const schema = resolveEndpointFn(wavespeed, "POST", dotPath)?.schema;
+  if (schema === undefined) return false;
+  const inputs = Object.keys(
+    (zodToJsonSchema(schema).properties ?? {}) as JsonSchema
+  );
+  return (
+    inputs.includes("text") &&
+    inputs.some((name) =>
+      /reference_audio|speaker_audio|voice_audio/.test(name)
+    )
+  );
+}
+
+/**
  * A fal leaf documents text-to-image when the request schema `apicity
  * describe` prints takes a prompt and an image count or size, and no media
  * input: GPT Image 2's `openai/gpt-image-2` names no type in its path.
@@ -1359,11 +1399,16 @@ function liveRegistry() {
         (type === "t2i" && falLeafMakesImageFromText(fal, entry.dotPath)) ||
         (type === "s2s" && falLeafSpeaksReply(fal, entry.dotPath)))) ||
     (entry.provider === "wavespeed" &&
-      type === "v2v" &&
-      wavespeedLeafEditsVideo(
-        wavespeed as unknown as Record<string, unknown>,
-        entry.dotPath
-      ));
+      ((type === "v2v" &&
+        wavespeedLeafEditsVideo(
+          wavespeed as unknown as Record<string, unknown>,
+          entry.dotPath
+        )) ||
+        (type === "tts" &&
+          wavespeedLeafSynthesizesSpeech(
+            wavespeed as unknown as Record<string, unknown>,
+            entry.dotPath
+          ))));
   return {
     docsRows: loadEndpointDocRows(),
     sourceHasUrl,
@@ -2103,11 +2148,20 @@ describe("frontier speech snapshots", () => {
       string,
       unknown
     >;
+    const wavespeed = createWaveSpeed({
+      apiKey: "frontier",
+    }) as unknown as Record<string, unknown>;
     for (const entries of Object.values(tts.endpointMap)) {
       for (const entry of entries) {
         if (entry.provider === "fal") {
           expect(
             falLeafSynthesizesSpeech(fal, entry.dotPath),
+            entry.dotPath
+          ).toBe(true);
+        }
+        if (entry.provider === "wavespeed") {
+          expect(
+            wavespeedLeafSynthesizesSpeech(wavespeed, entry.dotPath),
             entry.dotPath
           ).toBe(true);
         }
@@ -2121,14 +2175,23 @@ describe("frontier speech snapshots", () => {
             true
           );
         }
+        if (entry.provider === "wavespeed") {
+          expect(
+            wavespeedLeafClonesVoice(wavespeed, entry.dotPath),
+            entry.dotPath
+          ).toBe(true);
+        }
         expect(() => frontierPrice(entry)).not.toThrow();
       }
     }
 
-    // fal ElevenLabs TTS leaves accept only preset voice names, not reference
-    // audio clips, so they stay off tts-clone.
+    // fal and WaveSpeed ElevenLabs TTS leaves accept only preset voice names or
+    // voice IDs, not reference audio clips, so they stay off tts-clone.
     expect(falLeafClonesVoice(fal, "elevenlabs.tts.elevenV4")).toBe(false);
     expect(falLeafClonesVoice(fal, "elevenlabs.tts.elevenV4Turbo")).toBe(false);
+    expect(
+      wavespeedLeafClonesVoice(wavespeed, "api.v3.elevenlabs.elevenV4Turbo")
+    ).toBe(false);
     expect(falLeafClonesVoice(fal, "heygen.heygenVoice")).toBe(true);
     expect(falLeafClonesVoice(fal, "heygen.heygenVoice.turbo")).toBe(true);
   });
@@ -2230,6 +2293,11 @@ describe("frontier speech snapshots", () => {
         provider: "kie",
         dotPath: "api.v1.jobs.createTask",
         modelId: "elevenlabs/text-to-speech-v4-turbo",
+      },
+      {
+        provider: "wavespeed",
+        dotPath: "api.v3.elevenlabs.elevenV4Turbo",
+        pricingKey: "elevenlabs/eleven-v4-turbo",
       },
     ]);
     expect(tts.endpointMap["Eleven v4"]).toEqual([
@@ -3226,6 +3294,7 @@ describe("frontier generated registry", () => {
     expect(ttsSection).toContain("controlled-voice),\ncaptured 2026-12-11");
     expect(ttsSection).toContain("fal `elevenlabs.tts.elevenV4Turbo`");
     expect(ttsSection).toContain("elevenlabs `eleven_v4_turbo`");
+    expect(ttsSection).toContain("wavespeed `api.v3.elevenlabs.elevenV4Turbo`");
     expect(ttsSection).toContain("fal `elevenlabs.tts.elevenV4`");
     expect(ttsSection).toContain("elevenlabs `eleven_v4`");
     expect(ttsSection).toContain("fal `google.gemini3p8FlashTts`");

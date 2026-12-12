@@ -1143,6 +1143,9 @@ describe("apicity frontier", () => {
       /^8\s+Lyria 3 Pro\s+1051\s+fal\s+falAi\.lyria3\.pro\s+-\s+0\.08 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
+      /^8\s+Lyria 3 Pro\s+1051\s+wavespeed\s+api\.v3\.google\.lyria3Pro\.music\s+-\s+0\.08 USD\/generation\s+no$/m
+    );
+    expect(table).toMatch(
       /^9\s+Eleven Music v2\.5\s+1023\s+fal\s+elevenlabs\.music\.v2p5\s+-\s+0\.6 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
@@ -1198,6 +1201,7 @@ describe("apicity frontier", () => {
       "Mureka V9.5",
       "Mureka V9",
       "Lyria 3.5",
+      "Lyria 3 Pro",
       "Lyria 3 Pro",
       "Eleven Music v2.5",
       "Eleven Music v2",
@@ -1262,7 +1266,16 @@ describe("apicity frontier", () => {
         max: 0.08,
       }),
     });
-    expect(envelope.data[9]).toMatchObject({
+    expect(envelope.data[8]).toMatchObject({
+      rank: 8,
+      model: "Lyria 3 Pro",
+      elo: 1051,
+      provider: "wavespeed",
+      dotPath: "api.v3.google.lyria3Pro.music",
+      note: "Optional reference image; describe the vocals and lyrics in the prompt (there is no lyrics field). One track per run at a flat price.",
+      price: { unit: "generations", min: 0.08, max: 0.08 },
+    });
+    expect(envelope.data[10]).toMatchObject({
       rank: 10,
       model: "Eleven Music v2",
       elo: 1007,
@@ -1314,6 +1327,9 @@ describe("apicity frontier", () => {
       /^5\s+Lyria 3 Pro\s+1075\s+fal\s+falAi\.lyria3\.pro\s+-\s+0\.08 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
+      /^5\s+Lyria 3 Pro\s+1075\s+wavespeed\s+api\.v3\.google\.lyria3Pro\.music\s+-\s+0\.08 USD\/generation\s+no$/m
+    );
+    expect(table).toMatch(
       /^6\s+Lyria 3\.5\s+1071\s+fal\s+google\.lyria3p5\s+-\s+0\.1 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
@@ -1360,6 +1376,7 @@ describe("apicity frontier", () => {
       "Mureka V9.5",
       "Mureka V9",
       "Mureka V9",
+      "Lyria 3 Pro",
       "Lyria 3 Pro",
       "Lyria 3.5",
       "Eleven Music",
@@ -1412,7 +1429,16 @@ describe("apicity frontier", () => {
       note: "No instrumental switch: ask for no vocals in the prompt.",
       price: { unit: "generations", min: 0.08, max: 0.08 },
     });
-    expect(envelope.data[8]).toMatchObject({
+    expect(envelope.data[7]).toMatchObject({
+      rank: 5,
+      model: "Lyria 3 Pro",
+      elo: 1075,
+      provider: "wavespeed",
+      dotPath: "api.v3.google.lyria3Pro.music",
+      note: "Optional reference image; ask for no vocals in the prompt (there is no instrumental switch). One track per run at a flat price.",
+      price: { unit: "generations", min: 0.08, max: 0.08 },
+    });
+    expect(envelope.data[9]).toMatchObject({
       rank: 7,
       model: "Eleven Music",
       elo: 1016,

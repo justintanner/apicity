@@ -3735,3 +3735,24 @@ export const WaveSpeedMurekaAiMurekaV9GenerateBgmRequestSchema = z.object({
     .optional()
     .describe("Optional Mureka uploaded instrumental reference file ID."),
 });
+
+// google/lyria-3-pro/music, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/google/lyria-3-pro/music, read
+// 2026-12-12): required `prompt` and optional reference `image`, with no
+// length bounds and `additionalProperties: false`. The model page record is
+// fixed-price (base_price 80000 micros, `variable_price` false, no
+// `price_inputs`), so free /api/v3/model/price quotes returned $0.08 for every
+// body tried, including an empty one, and validate nothing.
+export const WaveSpeedGoogleLyria3ProMusicRequestSchema = z.object({
+  prompt: z
+    .string()
+    .describe(
+      "The positive prompt describing the music: genre, mood, instrumentation and tempo. Lyria 3 Pro has no lyrics field or instrumental switch, so describe any vocals and lyrics, or ask for no vocals, in the prompt."
+    ),
+  image: z
+    .string()
+    .optional()
+    .describe(
+      "Optional reference image URL; the music follows its mood and theme. It does not change the price."
+    ),
+});

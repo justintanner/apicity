@@ -2391,4 +2391,21 @@ export const wavespeed: Record<string, ModelPricing> = {
     rates: { "": 0.07 },
     source: source("mureka-ai/mureka-v9/generate-bgm", "2026-12-11"),
   },
+  // base_price 80000 micros, min_price 80000, discount_rate 100 on
+  // 2026-12-11 (survey catalog) and 2026-12-12 (model page). The page record
+  // is fixed-price (variable_price false, price_unit "run", no price_inputs),
+  // and llms.txt bills every run at a flat $0.08 per clip; an optional
+  // reference image does not change the price. Free quotes (POST
+  // /api/v3/model/price) read 2026-12-12 returned $0.08 for the recorded
+  // prompt, 1-, 5,000- and 20,000-character prompts, and a reference image,
+  // and also for bodies the schema refuses (empty, image only, numeric
+  // prompt) and unknown fields. One request returns one track.
+  "google/lyria-3-pro/music": {
+    kind: "perUnit",
+    unit: "generations",
+    units: () => 1,
+    select: [],
+    rates: { "": 0.08 },
+    source: source("google/lyria-3-pro/music", "2026-12-11"),
+  },
 };

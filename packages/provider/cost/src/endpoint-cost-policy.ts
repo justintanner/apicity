@@ -744,6 +744,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     match: {
       provider: "wavespeed",
       method: "POST",
+      dotPath: "api.v3.google.lyria3Pro.music",
+    },
+    tier: "expensive",
+    rationale:
+      "One music track lists at a flat $0.08 per run, whatever the prompt; the optional reference image adds nothing",
+  },
+  {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
       dotPath: "api.v3.murekaAi.murekaV9p5.generateBgm",
     },
     tier: "expensive",

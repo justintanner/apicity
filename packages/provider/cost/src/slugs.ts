@@ -1257,6 +1257,7 @@ export const MODEL_SLUGS = {
     "google/nano-banana-3/text-to-vector": "nb3",
     "google/nano-banana-3/layer-decomposition": "nb3",
     "google/nano-banana-3/upscale": "nb3",
+    "google/lyria-3-pro/music": "lyria3pro",
     "openai/gpt-image-2.5-sunburst/text-to-image": "gi2p5sb",
     "openai/gpt-image-2.5-sunburst/edit": "gi2p5sb",
     "openai/gpt-image-2.5-flare/text-to-image": "gi2p5fl",
@@ -2559,6 +2560,7 @@ export const MODEL_DISPLAY = {
     "google/nano-banana-3/layer-decomposition":
       "Nano Banana 3 Layer Decomposition",
     "google/nano-banana-3/upscale": "Nano Banana 3 Upscale",
+    "google/lyria-3-pro/music": "Lyria 3 Pro",
     "openai/gpt-image-2.5-sunburst/text-to-image": "GPT Image 2.5 Sunburst",
     "openai/gpt-image-2.5-sunburst/edit": "GPT Image 2.5 Sunburst Edit",
     "openai/gpt-image-2.5-flare/text-to-image": "GPT Image 2.5 Flare",

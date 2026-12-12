@@ -49,6 +49,12 @@
       "dotPath": "falAi.lyria3.pro",
       "pricingKey": "fal-ai/lyria3/pro",
       "note": "No instrumental switch: ask for no vocals in the prompt."
+    },
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.google.lyria3Pro.music",
+      "pricingKey": "google/lyria-3-pro/music",
+      "note": "Optional reference image; ask for no vocals in the prompt (there is no instrumental switch). One track per run at a flat price."
     }
   ],
   "Lyria 3.5": [

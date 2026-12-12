@@ -2932,7 +2932,7 @@ describe("frontier music snapshots", () => {
     ]);
 
     // google lists lyria-3-pro-preview on its interactions call, but no
-    // PRICING.google key prices it, so Lyria 3 Pro maps via fal only.
+    // PRICING.google key prices it, so Lyria 3 Pro maps via fal and wavespeed.
     expect(GOOGLE_INTERACTION_MODELS).toContain("lyria-3-pro-preview");
     expect(() =>
       frontierPrice({
@@ -2955,12 +2955,44 @@ describe("frontier music snapshots", () => {
     expect(lyria3ProInputs.some((name) => /instrumental/.test(name))).toBe(
       false
     );
+    // WaveSpeed's Lyria 3 Pro leaf takes a prompt and an optional reference
+    // image: no lyrics field and no instrumental switch, so it maps on both
+    // boards at a flat $0.08 per run.
+    const wsLyria3Pro = "api.v3.google.lyria3Pro.music";
+    const wsLyria3ProInputs = Object.keys(
+      (zodToJsonSchema(
+        resolveEndpointFn(wavespeed, "POST", wsLyria3Pro)?.schema as ZodType
+      ).properties ?? {}) as JsonSchema
+    );
+    expect(wsLyria3ProInputs).toEqual(["prompt", "image"]);
+    expect(
+      wavespeedLeafComposesMusic(wavespeed, wsLyria3Pro, "music-vocal")
+    ).toBe(true);
+    expect(
+      wavespeedLeafComposesMusic(wavespeed, wsLyria3Pro, "music-instrumental")
+    ).toBe(true);
+    const WS_LYRIA_3_PRO = {
+      provider: "wavespeed",
+      dotPath: wsLyria3Pro,
+      pricingKey: "google/lyria-3-pro/music",
+    };
+    expect(frontierPrice(WS_LYRIA_3_PRO)).toEqual({
+      unit: "generations",
+      min: 0.08,
+      max: 0.08,
+      url: "https://wavespeed.ai/models/google/lyria-3-pro/music",
+      asOf: "2026-12-11",
+    });
     expect(vocal.endpointMap["Lyria 3 Pro"]).toEqual([
       {
         provider: "fal",
         dotPath: "falAi.lyria3.pro",
         pricingKey: "fal-ai/lyria3/pro",
         note: "Prompt only: describe the vocals and lyrics in the prompt; there is no lyrics field.",
+      },
+      {
+        ...WS_LYRIA_3_PRO,
+        note: "Optional reference image; describe the vocals and lyrics in the prompt (there is no lyrics field). One track per run at a flat price.",
       },
     ]);
     expect(instrumental.endpointMap["Lyria 3 Pro"]).toEqual([
@@ -2969,6 +3001,10 @@ describe("frontier music snapshots", () => {
         dotPath: "falAi.lyria3.pro",
         pricingKey: "fal-ai/lyria3/pro",
         note: "No instrumental switch: ask for no vocals in the prompt.",
+      },
+      {
+        ...WS_LYRIA_3_PRO,
+        note: "Optional reference image; ask for no vocals in the prompt (there is no instrumental switch). One track per run at a flat price.",
       },
     ]);
 
@@ -3855,6 +3891,10 @@ describe("frontier generated registry", () => {
     expect(musicSection).toContain("fal `mureka.api.generate.instrumental`");
     expect(musicSection).toContain("fal `google.lyria3p5`");
     expect(musicSection).toContain("fal `falAi.lyria3.pro`");
+    expect(musicSection).toContain("wavespeed `api.v3.google.lyria3Pro.music`");
+    expect(musicSection).toContain(
+      "| 0.08 USD/generation, 0.08 USD/generation "
+    );
     expect(musicSection).toContain("fal `elevenlabs.music.v2p5`");
     expect(musicSection).toContain("elevenlabs `music_v1`");
     expect(musicSection).toContain("elevenlabs `music_v2`");
@@ -4420,6 +4460,13 @@ describe("frontier metrics, scores and transport", () => {
       ["music-vocal", "fal", "mureka.api.generate.song", true],
       ["music-vocal", "elevenlabs", "v1.soundGeneration", false],
       ["music-instrumental", "fal", "falAi.lyria3.pro", true],
+      ["music-vocal", "wavespeed", "api.v3.google.lyria3Pro.music", true],
+      [
+        "music-instrumental",
+        "wavespeed",
+        "api.v3.google.lyria3Pro.music",
+        true,
+      ],
       ["music-instrumental", "fal", "elevenlabs.music.v2p5", true],
       ["music-instrumental", "kie", "api.v1.generate.addInstrumental", true],
       ["music-instrumental", "openai", "v1.audio.speech", false],

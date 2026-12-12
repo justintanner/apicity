@@ -3673,6 +3673,16 @@ export const fal: Record<string, ModelPricing> = {
     "2026-10-08"
   ),
 
+  // Qwen-Audio-3.1-TTS Plus bills $0.03 per 1,000 input characters (card and
+  // pricing API read on 2026-12-11, unit "1000 characters"). The recorded
+  // 6-character call ("Hello.") billed x-fal-billable-units 0.006, $0.00018,
+  // moving the wallet from 7.625056937 to 7.624876937 USD.
+  "alibaba/qwen-audio-3.1-tts/plus": perCharacter(
+    "alibaba/qwen-audio-3.1-tts/plus",
+    0.03 / 1_000,
+    "2026-12-11"
+  ),
+
   // Kling v3 Turbo Pro image-to-video bills $0.14 per second at 720p,
   // the same card rate as the text-to-video leaf. Duration is a digit
   // string defaulting to "5". The recorded 3 s call billed

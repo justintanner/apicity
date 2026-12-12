@@ -1,4 +1,6 @@
 import {
+  FalAlibabaQwenAudio3p1TtsPlusRequest,
+  FalAlibabaQwenAudio3p1TtsPlusResponse,
   FalSandAiMagi2ImageToVideoRequest,
   FalSandAiMagi2ImageToVideoResponse,
   FalSandAiMagi2ReferenceToVideoRequest,
@@ -628,6 +630,7 @@ import {
   FalRunNamespace,
 } from "./types";
 import {
+  FalAlibabaQwenAudio3p1TtsPlusRequestSchema,
   FalSandAiMagi2ImageToVideoRequestSchema,
   FalSandAiMagi2ReferenceToVideoRequestSchema,
   FalSandAiMagi2TextToVideoRequestSchema,
@@ -3646,6 +3649,19 @@ export function createFal(opts: FalOptions): FalProvider {
   });
 
   // sig-ok: stylistic dotPath divergence from URL
+  // POST https://fal.run/alibaba/qwen-audio-3.1-tts/plus
+  // Docs: https://fal.ai/models/alibaba/qwen-audio-3.1-tts/plus/api
+  const alibabaQwenAudio3p1TtsPlus = jsonBody<
+    FalAlibabaQwenAudio3p1TtsPlusRequest,
+    FalAlibabaQwenAudio3p1TtsPlusResponse
+  >(
+    "POST",
+    "/alibaba/qwen-audio-3.1-tts/plus",
+    FalAlibabaQwenAudio3p1TtsPlusRequestSchema,
+    { base: runBaseURL }
+  );
+
+  // sig-ok: stylistic dotPath divergence from URL
   // POST https://fal.run/alibaba/happy-horse/v1.1/reference-to-video
   // Docs: https://fal.ai/models/alibaba/happy-horse/v1.1/reference-to-video/api
   const alibabaHappyHorseV1p1ReferenceToVideo = jsonBody<
@@ -5734,6 +5750,12 @@ export function createFal(opts: FalOptions): FalProvider {
       // POST https://fal.run/alibaba/qwen-audio-3-tts
       // Docs: https://fal.ai/models/alibaba/qwen-audio-3-tts/api
       qwenAudio3Tts: alibabaQwenAudio3Tts,
+      qwenAudio3p1Tts: {
+        // sig-ok: stylistic dotPath divergence from URL
+        // POST https://fal.run/alibaba/qwen-audio-3.1-tts/plus
+        // Docs: https://fal.ai/models/alibaba/qwen-audio-3.1-tts/plus/api
+        plus: alibabaQwenAudio3p1TtsPlus,
+      },
       wan3p0: {
         textToVideo: alibabaWan3p0TextToVideo,
         imageToVideo: alibabaWan3p0ImageToVideo,

@@ -520,6 +520,7 @@ fal	alibaba.happyHorse.v1p1.referenceToVideo	POST	metered	seconds		https://api.f
 fal	alibaba.happyHorse.v1p1.textToVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	alibaba.happyHorse.videoEdit	POST	metered	units		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	alibaba.qwenAudio3Tts	POST	metered	1000 characters		https://api.fal.ai/v1/models/pricing	2026-11-04
+fal	alibaba.qwenAudio3p1Tts.plus	POST	metered	1000 characters		https://api.fal.ai/v1/models/pricing	2026-12-11
 fal	alibaba.qwenImage3.edit	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	alibaba.qwenImage3.textToImage	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	alibaba.wan3p0.imageToVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04

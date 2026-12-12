@@ -586,7 +586,7 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(6);
+    expect(envelope.data).toHaveLength(7);
     expect([...new Set(envelope.data.map((row) => row.model))]).toEqual([
       "Qwen-Audio-3.1-TTS-Plus",
       "Eleven v4 Turbo",
@@ -605,6 +605,20 @@ describe("apicity frontier", () => {
         provider: "alibaba",
         dotPath: "api.v1.services.audio.tts.speechSynthesizer",
         modelId: "qwen-audio-3.1-tts-plus",
+        price: expect.objectContaining({
+          unit: "characters",
+          min: 0.00003,
+          max: 0.00003,
+        }),
+      })
+    );
+    expect(envelope.data).toContainEqual(
+      expect.objectContaining({
+        rank: 1,
+        model: "Qwen-Audio-3.1-TTS-Plus",
+        elo: 1355,
+        provider: "fal",
+        dotPath: "alibaba.qwenAudio3p1Tts.plus",
         price: expect.objectContaining({
           unit: "characters",
           min: 0.00003,

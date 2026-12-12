@@ -815,6 +815,14 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.murekaAi.murekaV9.generateBgm": {
+    "source": "wavespeed/mureka-ai-mureka-v9-generate-bgm",
+    "payload": {
+      "prompt": "Calm piano"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST api.v3.murekaAi.murekaV9p5.generateBgm": {
     "source": "wavespeed/mureka-ai-mureka-v9-5-generate-bgm",
     "payload": {

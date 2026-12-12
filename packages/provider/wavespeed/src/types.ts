@@ -37,6 +37,7 @@ import type {
   WaveSpeedElevenlabsElevenV4RequestSchema,
   WaveSpeedElevenlabsElevenV4TurboRequestSchema,
   WaveSpeedElevenlabsScribeV3RequestSchema,
+  WaveSpeedMurekaAiMurekaV9GenerateBgmRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5PromptToSongRequestSchema,
@@ -1645,12 +1646,32 @@ export interface WaveSpeedMurekaAiMurekaV9p5PromptToSongMethod {
   ): Promise<WaveSpeedPredictionResponse>;
   schema: typeof WaveSpeedMurekaAiMurekaV9p5PromptToSongRequestSchema;
 }
+export type WaveSpeedMurekaAiMurekaV9GenerateBgmRequest = z.input<
+  typeof WaveSpeedMurekaAiMurekaV9GenerateBgmRequestSchema
+>;
+
+/**
+ * A model submit answers at once; poll `api.v3.predictions.result`, whose
+ * completed `outputs` hold the URL(s) of the generated background-music
+ * track(s).
+ */
+export interface WaveSpeedMurekaAiMurekaV9GenerateBgmMethod {
+  (
+    request: WaveSpeedMurekaAiMurekaV9GenerateBgmRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedMurekaAiMurekaV9GenerateBgmRequestSchema;
+}
+export interface WaveSpeedMurekaAiMurekaV9Namespace {
+  generateBgm: WaveSpeedMurekaAiMurekaV9GenerateBgmMethod;
+}
 export interface WaveSpeedMurekaAiMurekaV9p5Namespace {
   generateBgm: WaveSpeedMurekaAiMurekaV9p5GenerateBgmMethod;
   generateSong: WaveSpeedMurekaAiMurekaV9p5GenerateSongMethod;
   promptToSong: WaveSpeedMurekaAiMurekaV9p5PromptToSongMethod;
 }
 export interface WaveSpeedMurekaAiNamespace {
+  murekaV9: WaveSpeedMurekaAiMurekaV9Namespace;
   murekaV9p5: WaveSpeedMurekaAiMurekaV9p5Namespace;
 }
 export interface WaveSpeedV3Namespace {

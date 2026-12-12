@@ -2556,6 +2556,12 @@ describe("frontier music snapshots", () => {
     note: "Prompt-only song generation (no lyrics input; use generateSong to supply lyrics); one song per request at a flat price.",
   };
   const MUREKA_9 = 'Set model to "mureka-9"; the default is "mureka-9.5".';
+  const MUREKA_9_BGM = {
+    provider: "wavespeed",
+    dotPath: "api.v3.murekaAi.murekaV9.generateBgm",
+    pricingKey: "mureka-ai/mureka-v9/generate-bgm",
+    note: "Background music without vocals; set number_of_songs (1-3, default 1), billed per track.",
+  };
   const FORCE_INSTRUMENTAL =
     "Set force_instrumental to true; without it the track may include vocals.";
 
@@ -2705,6 +2711,22 @@ describe("frontier music snapshots", () => {
       url: "https://wavespeed.ai/models/mureka-ai/mureka-v9.5/prompt-to-song",
       asOf: "2026-12-11",
     });
+    // WaveSpeed's Mureka V9 BGM leaf documents background music and takes no
+    // lyrics; it bills $0.07 per generated track (number_of_songs 1-3).
+    expect(
+      wavespeedLeafComposesMusic(
+        wavespeed,
+        "api.v3.murekaAi.murekaV9.generateBgm",
+        "music-instrumental"
+      )
+    ).toBe(true);
+    expect(frontierPrice(MUREKA_9_BGM)).toEqual({
+      unit: "generations",
+      min: 0.07,
+      max: 0.07,
+      url: "https://wavespeed.ai/models/mureka-ai/mureka-v9/generate-bgm",
+      asOf: "2026-12-11",
+    });
   });
 
   it("selects Mureka V9 and V9.5 by the fal leaves' listed model ids", () => {
@@ -2747,6 +2769,7 @@ describe("frontier music snapshots", () => {
       ]);
       expect(files.endpointMap["Mureka V9"]).toEqual([
         { provider: "fal", dotPath, pricingKey, note: MUREKA_9 },
+        ...(files === instrumental ? [MUREKA_9_BGM] : []),
       ]);
     }
   });
@@ -3658,7 +3681,11 @@ describe("frontier generated registry", () => {
     expect(musicSection).toContain("0.1 USD/generation");
     expect(musicSection).toContain("0.6 USD/generation");
     expect(musicSection).toContain("0.0025 USD/s");
-    expect(musicSection).toContain("| dynamic ");
+    expect(musicSection).toContain("| dynamic, 0.225 USD/generation");
+    expect(musicSection).toContain("| dynamic, 0.07 USD/generation");
+    expect(musicSection).toContain(
+      "wavespeed `api.v3.murekaAi.murekaV9.generateBgm`"
+    );
     expect(musicSection).toContain('Mureka V9: Set model to "mureka-9"');
     expect(musicSection).toContain("force_instrumental");
     const derived = doc.slice(doc.indexOf("## reference-to-video"));

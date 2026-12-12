@@ -418,7 +418,7 @@ prompt, judged by validated private evaluators. Prices as of 2026-10-05 and
 | 1    | Suno v6              | Suno         | 1142 | 0.06 USD/generation           | [kie `ai-music-api/generate`](../packages/provider/kie/README.md#jobs)                                                                                                                       |
 | 2    | Suno v6-mini         | Suno         | 1108 | 0.06 USD/generation           | [kie `ai-music-api/generate`](../packages/provider/kie/README.md#jobs)                                                                                                                       |
 | 3    | Mureka V9.5          | Mureka       | 1081 | dynamic, 0.225 USD/generation | [fal `mureka.api.generate.instrumental`](../packages/provider/fal/README.md#mureka), [wavespeed `api.v3.murekaAi.murekaV9p5.generateBgm`](../packages/provider/wavespeed/README.md#murekaai) |
-| 4    | Mureka V9            | Mureka       | 1077 | dynamic                       | [fal `mureka.api.generate.instrumental`](../packages/provider/fal/README.md#mureka)                                                                                                          |
+| 4    | Mureka V9            | Mureka       | 1077 | dynamic, 0.07 USD/generation  | [fal `mureka.api.generate.instrumental`](../packages/provider/fal/README.md#mureka), [wavespeed `api.v3.murekaAi.murekaV9.generateBgm`](../packages/provider/wavespeed/README.md#murekaai)   |
 | 5    | Lyria 3 Pro          | Google       | 1075 | -                             | not yet in apicity                                                                                                                                                                           |
 | 6    | Lyria 3.5            | Google       | 1071 | 0.1 USD/generation            | [fal `google.lyria3p5`](../packages/provider/fal/README.md#google)                                                                                                                           |
 | 7    | Eleven Music         | ElevenLabs   | 1016 | 0.0025 USD/s                  | [elevenlabs `music_v1`](../packages/provider/elevenlabs/README.md#music)                                                                                                                     |
@@ -436,6 +436,9 @@ Mureka V9.5: Background music without vocals; one track per request at a flat
 price.
 
 Mureka V9: Set model to "mureka-9"; the default is "mureka-9.5".
+
+Mureka V9: Background music without vocals; set number_of_songs (1-3, default
+1), billed per track.
 
 Lyria 3.5: No instrumental switch: ask for no vocals in the prompt.
 

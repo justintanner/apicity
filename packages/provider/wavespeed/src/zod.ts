@@ -3698,3 +3698,40 @@ export const WaveSpeedMurekaAiMurekaV9p5PromptToSongRequestSchema = z.object({
     .optional()
     .describe("Optional Mureka uploaded vocal file ID."),
 });
+
+// mureka-ai/mureka-v9/generate-bgm, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/mureka-ai/mureka-v9/generate-bgm,
+// read 2026-12-12). `number_of_songs` (integer 1–3, default 1) is the sole
+// price input ($0.07 per generated track; free /api/v3/model/price quotes
+// returned $0.07/$0.14/$0.21 for 1/2/3 and refused 0, 4, -1, 1.5 and "2"
+// with HTTP 400). The schema requires `prompt` with no minLength or maxLength;
+// its description names Mureka's official 1,024-character limit. Non-pricing
+// fields (`prompt`, `output_format`, `instrumental_id`) are not validated by
+// the quote endpoint.
+export const WaveSpeedMurekaAiMurekaV9GenerateBgmRequestSchema = z.object({
+  prompt: z
+    .string()
+    .max(1024)
+    .describe(
+      "Prompt describing the background music: mood, genre, instruments and use. Mureka's official limit is 1,024 characters."
+    ),
+  number_of_songs: z
+    .number()
+    .int()
+    .min(1)
+    .max(3)
+    .optional()
+    .describe(
+      "Number of background-music tracks to generate (1–3). Mureka charges per generated track ($0.07 each). WaveSpeed default: 1."
+    ),
+  output_format: z
+    .enum(["mp3", "wav", "flac"])
+    .optional()
+    .describe(
+      "Audio format of the track WaveSpeed re-uploads to its CDN. WaveSpeed default: `mp3`."
+    ),
+  instrumental_id: z
+    .string()
+    .optional()
+    .describe("Optional Mureka uploaded instrumental reference file ID."),
+});

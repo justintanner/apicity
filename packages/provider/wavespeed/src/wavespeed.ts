@@ -35,6 +35,7 @@ import type {
   WaveSpeedElevenlabsElevenV4Request,
   WaveSpeedElevenlabsElevenV4TurboRequest,
   WaveSpeedElevenlabsScribeV3Request,
+  WaveSpeedMurekaAiMurekaV9GenerateBgmRequest,
   WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequest,
   WaveSpeedMurekaAiMurekaV9p5GenerateSongRequest,
   WaveSpeedMurekaAiMurekaV9p5PromptToSongRequest,
@@ -139,6 +140,7 @@ import {
   WaveSpeedElevenlabsElevenV4RequestSchema,
   WaveSpeedElevenlabsElevenV4TurboRequestSchema,
   WaveSpeedElevenlabsScribeV3RequestSchema,
+  WaveSpeedMurekaAiMurekaV9GenerateBgmRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5PromptToSongRequestSchema,
@@ -2126,6 +2128,26 @@ export function createWaveSpeed(
           ),
         },
         murekaAi: {
+          murekaV9: {
+            // POST https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9/generate-bgm
+            // Docs: https://wavespeed.ai/models/mureka-ai/mureka-v9/generate-bgm
+            generateBgm: Object.assign(
+              async (
+                body: WaveSpeedMurekaAiMurekaV9GenerateBgmRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/mureka-ai/mureka-v9/generate-bgm",
+                  body,
+                  signal
+                );
+              },
+              {
+                schema: WaveSpeedMurekaAiMurekaV9GenerateBgmRequestSchema,
+              }
+            ),
+          },
           murekaV9p5: {
             // sig-ok: version dots become "p" (fal dot rule)
             // POST https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.5/generate-bgm

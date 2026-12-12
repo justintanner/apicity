@@ -57,6 +57,7 @@ import {
   WaveSpeedMicrosoftMaiImage2p7EditRequestSchema,
   WaveSpeedMicrosoftMaiImage2p7FlashEditRequestSchema,
   WaveSpeedMicrosoftMaiImage2p7TextToImageRequestSchema,
+  WaveSpeedMurekaAiMurekaV9GenerateBgmRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5PromptToSongRequestSchema,
@@ -4812,7 +4813,9 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-bgm", () => {
     const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
     const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
 
-    expect(Object.keys(wavespeed.api.v3.murekaAi)).toEqual(["murekaV9p5"]);
+    expect(Object.keys(wavespeed.api.v3.murekaAi)).toEqual(
+      expect.arrayContaining(["murekaV9p5"])
+    );
     expect(Object.keys(wavespeed.api.v3.murekaAi.murekaV9p5)).toEqual(
       expect.arrayContaining(["generateBgm"])
     );
@@ -5313,6 +5316,160 @@ describe("wavespeed mureka-ai/mureka-v9.5/prompt-to-song", () => {
       }).success
     ).toBe(true);
     expect(schema.safeParse({ styles: [] }).success).toBe(true);
+    expect(schema.safeParse({ prompt: 42 }).success).toBe(false);
+  });
+});
+
+describe("wavespeed mureka-ai/mureka-v9/generate-bgm", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/mureka-ai-mureka-v9-generate-bgm-2026-12-12.json",
+      "utf8"
+    )
+  ) as {
+    request_schema: {
+      additionalProperties: boolean;
+      required: string[];
+      "x-order-properties": string[];
+      properties: {
+        prompt: { type: string; description: string };
+        number_of_songs: {
+          type: string;
+          default: number;
+          minimum: number;
+          maximum: number;
+        };
+        output_format: { type: string; default: string; enum: string[] };
+        instrumental_id: { type: string };
+      };
+    };
+    refused: {
+      case: string;
+      number_of_songs: unknown;
+      status: number;
+      code: number;
+      message: string;
+    }[];
+    unvalidated: { case: string; status: number; price: number }[];
+  };
+  const catalog = evidence.request_schema;
+  const schema = WaveSpeedMurekaAiMurekaV9GenerateBgmRequestSchema;
+  const RECORDED = { prompt: "Calm piano" };
+
+  it("declares api.v3.murekaAi.murekaV9.generateBgm matching the published schema", async () => {
+    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
+    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
+
+    expect(Object.keys(wavespeed.api.v3.murekaAi)).toEqual(
+      expect.arrayContaining(["murekaV9", "murekaV9p5"])
+    );
+    expect(Object.keys(wavespeed.api.v3.murekaAi.murekaV9)).toEqual(
+      expect.arrayContaining(["generateBgm"])
+    );
+    const generateBgm = wavespeed.api.v3.murekaAi.murekaV9.generateBgm;
+    expect(typeof generateBgm).toBe("function");
+    expect(generateBgm.schema).toBe(schema);
+    expect(catalog.additionalProperties).toBe(false);
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(
+      Object.entries(schema.shape)
+        .filter(([, field]) => !field.safeParse(undefined).success)
+        .map(([key]) => key)
+    ).toEqual(catalog.required);
+    expect(catalog.properties.prompt).toMatchObject({ type: "string" });
+    // The catalog sets no length bounds; the description names Mureka's limit.
+    expect(catalog.properties.prompt).not.toHaveProperty("minLength");
+    expect(catalog.properties.prompt).not.toHaveProperty("maxLength");
+    expect(catalog.properties.prompt.description).toContain(
+      "up to 1024 characters"
+    );
+    expect(catalog.properties.number_of_songs).toMatchObject({
+      type: "integer",
+      default: 1,
+      minimum: 1,
+      maximum: 3,
+    });
+    expect(catalog.properties.output_format).toMatchObject({
+      type: "string",
+      default: "mp3",
+      enum: ["mp3", "wav", "flac"],
+    });
+    expect(schema.shape.output_format.unwrap().options).toEqual(
+      catalog.properties.output_format.enum
+    );
+    expect(catalog.properties.instrumental_id).toMatchObject({
+      type: "string",
+    });
+    expect(schema.parse(RECORDED)).toEqual(RECORDED);
+
+    await generateBgm(RECORDED);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].url).toBe(
+      "https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9/generate-bgm"
+    );
+    expect(requests[0].init.method).toBe("POST");
+    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
+  });
+
+  it("refuses every invalid number_of_songs rejected by the quote endpoint", () => {
+    expect(evidence.refused).toHaveLength(5);
+    for (const item of evidence.refused) {
+      expect(item.status).toBe(400);
+      expect(
+        schema.safeParse({
+          ...RECORDED,
+          number_of_songs: item.number_of_songs,
+        }).success,
+        item.case
+      ).toBe(false);
+    }
+  });
+
+  it("pins the quote's unvalidated inputs, which the schema checks", () => {
+    expect(evidence.unvalidated).toEqual([
+      { case: "1025-character prompt", status: 200, price: 0.07 },
+      { case: "empty prompt", status: 200, price: 0.07 },
+      { case: "missing prompt", status: 200, price: 0.07 },
+      { case: "instrumental_id only", status: 200, price: 0.07 },
+      { case: "off-list output_format ogg", status: 200, price: 0.07 },
+      { case: "unknown field lyrics", status: 200, price: 0.07 },
+    ]);
+    for (const [label, payload] of [
+      ["1025-character prompt", { prompt: "a".repeat(1025) }],
+      ["missing prompt", {}],
+      ["instrumental_id only", { instrumental_id: "inst_123" }],
+      ["off-list output_format", { ...RECORDED, output_format: "ogg" }],
+    ] as const) {
+      expect(schema.safeParse(payload).success, label).toBe(false);
+    }
+    // The catalog sets no minLength on prompt (e.g. when paired with instrumental_id).
+    expect(schema.safeParse({ prompt: "" }).success).toBe(true);
+    // An unknown field is stripped, not sent: lyrics belong to generateSong.
+    expect(schema.parse({ ...RECORDED, lyrics: "La la la" })).toEqual(RECORDED);
+  });
+
+  it("accepts every output format, number_of_songs 1–3, optional instrumental_id, and boundary lengths", () => {
+    for (const number_of_songs of [1, 2, 3]) {
+      expect(
+        schema.safeParse({ ...RECORDED, number_of_songs }).success,
+        `number_of_songs ${number_of_songs}`
+      ).toBe(true);
+    }
+    for (const output_format of catalog.properties.output_format.enum) {
+      expect(
+        schema.safeParse({ ...RECORDED, output_format }).success,
+        output_format
+      ).toBe(true);
+    }
+    expect(
+      schema.safeParse({
+        prompt: "a".repeat(1024),
+        number_of_songs: 3,
+        output_format: "flac",
+        instrumental_id: "inst_123",
+      }).success
+    ).toBe(true);
+    expect(schema.safeParse({ prompt: "a" }).success).toBe(true);
     expect(schema.safeParse({ prompt: 42 }).success).toBe(false);
   });
 });

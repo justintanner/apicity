@@ -56,7 +56,10 @@ export const elevenlabs: Record<string, ModelPricing> = {
   scribe_v3: seconds(0.2 / 3600),
   scribe_v2: seconds(0.2 / 3600),
   scribe_v2_medical: seconds(0.2 / 3600),
+  // Realtime Scribe over WS v1.speechToText.realtime bills the audio sent
+  // (2 s of audio in a 7 s session showed minutes_used 0.0333, 2026-12-12).
   scribe_v2_realtime: seconds(0.22 / 3600),
+  scribe_v3_live: seconds(0.22 / 3600),
   music: seconds(0.15 / 60, (p, h) => {
     const ms = positive(p.music_length_ms);
     return ms === undefined ? hintSeconds(h) : ms / 1000;

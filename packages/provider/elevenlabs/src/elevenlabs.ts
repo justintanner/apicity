@@ -6,6 +6,7 @@ import { createModelsEndpoints } from "./models";
 import { createVoicesEndpoints } from "./voices";
 import { createAudioEndpoints } from "./audio";
 import { createSpeechToTextEndpoints } from "./speech-to-text";
+import { createSpeechToTextRealtimeEndpoints } from "./speech-to-text-realtime";
 import { createMusicEndpoints } from "./music";
 import { createSpeechEngineEndpoints } from "./speech-engine";
 import { createProductionsEndpoints } from "./productions";
@@ -65,6 +66,7 @@ export function createElevenLabs(opts: ElevenLabsOptions): ElevenLabsProvider {
     createVoicesEndpoints(ctx),
     createAudioEndpoints(ctx),
     createSpeechToTextEndpoints(ctx),
+    createSpeechToTextRealtimeEndpoints({ apiKey: opts.apiKey, baseURL }),
     createMusicEndpoints(ctx),
     createSpeechEngineEndpoints(ctx),
     createProductionsEndpoints(ctx),

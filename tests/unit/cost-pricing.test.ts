@@ -1069,6 +1069,15 @@ describe("PRICING data", () => {
       rates: { "": 0.22 / 3600 },
       source: { asOf: "2026-12-11" },
     });
+    expect(PRICING.elevenlabs.scribe_v3_live).toMatchObject({
+      kind: "perUnit",
+      unit: "seconds",
+      rates: { "": 0.22 / 3600 },
+      source: {
+        url: "https://elevenlabs.io/pricing/api",
+        asOf: "2026-12-11",
+      },
+    });
   });
 
   it("kie has per-unit pricing for video", () => {

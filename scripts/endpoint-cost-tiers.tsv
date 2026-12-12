@@ -415,6 +415,7 @@ elevenlabs	v1.speechEngine.update	PATCH	expensive	Metered text-to-speech / audio
 elevenlabs	v1.speechToSpeech	POST	expensive	Metered text-to-speech / audio provider; per-character billing bills real money
 elevenlabs	v1.speechToSpeech.stream	POST	expensive	Metered text-to-speech / audio provider; per-character billing bills real money
 elevenlabs	v1.speechToText	POST	expensive	Metered text-to-speech / audio provider; per-character billing bills real money
+elevenlabs	v1.speechToText.realtime	WS	expensive	Metered text-to-speech / audio provider; per-character billing bills real money
 elevenlabs	v1.speechToText.transcripts.delete	DELETE	expensive	Metered text-to-speech / audio provider; per-character billing bills real money
 elevenlabs	v1.speechToText.transcripts.get	GET	expensive	Metered text-to-speech / audio provider; per-character billing bills real money
 elevenlabs	v1.studio.podcasts.create	POST	expensive	Metered text-to-speech / audio provider; per-character billing bills real money

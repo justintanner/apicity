@@ -303,6 +303,7 @@ describe("MODEL_SLUGS", () => {
       scribe_v2: "scribe2",
       scribe_v2_medical: "scribe2m",
       scribe_v2_realtime: "scribe2rt",
+      scribe_v3_live: "scribe3live",
     });
     expect(MODEL_SLUGS.elevenlabs.scribe_v2).toBe(
       MODEL_SLUGS.fal["fal-ai/elevenlabs/speech-to-text/scribe-v2"]
@@ -675,6 +676,7 @@ describe("MODEL_DISPLAY", () => {
       scribe_v2: "Scribe v2",
       scribe_v2_medical: "Scribe v2 Medical",
       scribe_v2_realtime: "Scribe v2 Realtime",
+      scribe_v3_live: "Scribe v3 Live",
     });
   });
 

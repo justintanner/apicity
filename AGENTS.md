@@ -71,7 +71,8 @@ Apicity is a TypeScript monorepo of standalone API provider packages
 `@apicity/free-media-upload`, `@apicity/cost`, `@apicity/har`<!-- provider-inventory:providers:end -->). Each package is self-contained with a minimal dependency
 footprint: every provider depends on `zod` for endpoint `.schema` definitions,
 polymarket also depends on `viem` for EIP-712 order signing, and the OpenAI,
-xAI, Alibaba, and Google Realtime/inference/Live server transports use `ws`.
+xAI, Alibaba, Google, and ElevenLabs Realtime/inference/Live server transports
+use `ws`.
 
 Method paths mirror upstream API URL paths segment-by-segment; kebab-case becomes camelCase (e.g. `/v1/chat/completions` → `openai.v1.chat.completions()`).
 

@@ -2313,7 +2313,15 @@ export const FRONTIER = {
         model: "ElevenLabs Scribe v3 Live",
         creator: "ElevenLabs",
         score: 2.86,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "elevenlabs",
+            dotPath: "v1.speechToText.realtime",
+            modelId: "scribe_v3_live",
+            transport: "websocket",
+            note: "WebSocket-only: open the session with connectElevenLabsSpeechToTextRealtime from @apicity/elevenlabs/realtime (or elevenlabs.ws.v1.speechToText.realtime) passing query params such as model_id and audio_format, wait for session_started, stream base64 PCM with sendAudio (input_audio_chunk), then commit() for committed_transcript; the CLI describes this row with --method WS and does not open sessions. Billed at $0.22/hr of audio sent (0.0000611111 USD/s).",
+          },
+        ],
       },
       {
         rank: 6,

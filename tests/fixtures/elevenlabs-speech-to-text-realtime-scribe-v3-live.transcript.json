@@ -1,0 +1,136 @@
+{
+  "source": "wss://api.elevenlabs.io/v1/speech-to-text/realtime",
+  "capturedOn": "2026-12-12",
+  "model": "scribe_v3_live",
+  "params": {
+    "model_id": "scribe_v3_live"
+  },
+  "audio": {
+    "fixture": "tests/fixtures/dialog-16k-mono.wav",
+    "audio_format": "pcm_16000",
+    "bytes": 64000,
+    "chunkBytes": 3200
+  },
+  "timeline": [
+    {
+      "receive": {
+        "message_type": "session_started",
+        "session_id": "0cf049f74de94cd0817826d4533bea39",
+        "config": {
+          "sample_rate": 16000,
+          "audio_format": "pcm_16000",
+          "language_code": null,
+          "secondary_languages": [],
+          "timestamps_granularity": "word",
+          "vad_commit_strategy": false,
+          "vad_silence_threshold_secs": 1.5,
+          "vad_threshold": 0.4,
+          "min_speech_duration_ms": 100,
+          "min_silence_duration_ms": 100,
+          "max_tokens_to_recompute": 5,
+          "model_id": "scribe_v3_live",
+          "disable_logging": false,
+          "include_timestamps": false,
+          "include_language_detection": false,
+          "filter_background_audio": false,
+          "keyterms": [],
+          "no_verbatim": false,
+          "entity_detection": null,
+          "entity_redaction": null,
+          "entity_redaction_mode": "enumerated_entity_type",
+          "keepalive_interval_ms": null
+        }
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 8,
+        "bytes": 25600,
+        "sample_rate": 16000
+      }
+    },
+    {
+      "receive": {
+        "message_type": "partial_transcript",
+        "text": "Hello.",
+        "turn_probability": 0.46
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 3,
+        "bytes": 9600,
+        "sample_rate": 16000
+      }
+    },
+    {
+      "receive": {
+        "message_type": "partial_transcript",
+        "text": "Hello.",
+        "turn_probability": 0.07
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 3,
+        "bytes": 9600,
+        "sample_rate": 16000
+      }
+    },
+    {
+      "receive": {
+        "message_type": "partial_transcript",
+        "text": "Hello. Welcome",
+        "turn_probability": 0.31
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 3,
+        "bytes": 9600,
+        "sample_rate": 16000
+      }
+    },
+    {
+      "receive": {
+        "message_type": "partial_transcript",
+        "text": "Hello. Welcome to the",
+        "turn_probability": 0
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 3,
+        "bytes": 9600,
+        "sample_rate": 16000
+      }
+    },
+    {
+      "send": {
+        "message_type": "input_audio_chunk",
+        "audio_base_64": "",
+        "commit": true,
+        "sample_rate": 16000
+      }
+    },
+    {
+      "receive": {
+        "message_type": "partial_transcript",
+        "text": "Hello. Welcome to the meeting.",
+        "turn_probability": 0.34
+      }
+    },
+    {
+      "receive": {
+        "message_type": "committed_transcript",
+        "text": "Hello. Welcome to the meeting."
+      }
+    },
+    {
+      "close": {
+        "by": "client"
+      }
+    }
+  ],
+  "scrubbed": []
+}

@@ -2376,6 +2376,17 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "elevenlabs",
     {
       kind: "metered",
+      unit: "seconds",
+      reason:
+        "WebSocket session: Scribe Realtime bills 0.22 USD per hour of audio sent (session time without audio is free); the usage API states credits and minutes_used per model",
+      source: { url: "https://elevenlabs.io/pricing/api", asOf: "2026-12-11" },
+    },
+    ["WS v1.speechToText.realtime"]
+  ),
+  ...rows(
+    "elevenlabs",
+    {
+      kind: "metered",
       unit: "characters",
       reason:
         "Docs: audio generation is charged, LLM cost is covered for now; auto-converts on create",

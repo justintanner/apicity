@@ -1,13 +1,14 @@
 # @apicity/elevenlabs
 
 [![npm](https://img.shields.io/npm/v/@apicity/elevenlabs?color=cb0000)](https://www.npmjs.com/package/@apicity/elevenlabs)
-[![dependencies](https://img.shields.io/badge/dependencies-1-blue)](package.json)
+[![dependencies](https://img.shields.io/badge/dependencies-2-blue)](package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue?logo=typescript&logoColor=white)](tsconfig.json)
 
 ElevenLabs provider for sound effect generation, text-to-speech, and audio APIs.
 
 Runtime dependencies:
 
+- `ws@^8.23.0`
 - `zod@^4.6.6` — request schemas attached to every POST endpoint as `.schema`
 
 ## Installation
@@ -140,9 +141,71 @@ for (const w of result.words) {
   `{ detail: [{msg, ...}] }` shape or `{ detail: { status, message } }`;
   the client normalises both into `error.message`.
 
+## Realtime speech-to-text WebSocket transport
+
+`@apicity/elevenlabs/realtime` exports `connectElevenLabsSpeechToTextRealtime`
+and `elevenLabsSpeechToTextRealtimeURL`, a `ws`-backed WebSocket transport
+for `wss://api.elevenlabs.io/v1/speech-to-text/realtime` (Scribe Realtime:
+`scribe_v3_live`, `scribe_v2_realtime`). It sends your API key in the
+`xi-api-key` header, so run it on the server. You can also open a session
+through the factory leaf `elevenlabs.ws.v1.speechToText.realtime(options)`,
+which lazy-loads `./realtime` so the main `@apicity/elevenlabs` entry point
+never imports `ws`.
+
+```typescript
+import { createElevenLabs } from "@apicity/elevenlabs";
+
+const elevenlabs = createElevenLabs({
+  apiKey: process.env.ELEVENLABS_API_KEY!,
+});
+
+const connection = await elevenlabs.ws.v1.speechToText.realtime({
+  params: { model_id: "scribe_v3_live", audio_format: "pcm_16000" },
+  onMessage: (message) => {
+    if (message.message_type === "committed_transcript") {
+      console.log(message.text);
+    }
+  },
+  onError: (error) => console.error(error.message),
+});
+
+// After session_started, stream base64 PCM chunks, then commit:
+connection.sendAudio(new Uint8Array(3200)); // 100 ms of 16 kHz mono PCM16
+connection.commit();
+
+connection.close();
+await connection.closed;
+```
+
+- Session configuration (`model_id`, `audio_format`, `language_code`,
+  `commit_strategy`, `include_timestamps`, `keyterms`, `diarize`,
+  `entity_detection`, `entity_redaction` and the rest of the documented
+  query parameters) travels on the WebSocket query string, list values as
+  one repeated key per item, and is validated by
+  `elevenlabs.ws.v1.speechToText.realtime.schema`
+  (`ElevenLabsSpeechToTextRealtimeParamsSchema`).
+- `sendAudio(chunk, { commit, sample_rate, previous_text })` sends one
+  `input_audio_chunk` message; `sample_rate` defaults to the rate of
+  `audio_format`. `commit()` sends an empty chunk with `commit: true`, and
+  `send()` takes any client message, such as `update_keyterms`.
+- Upstream answers the upgrade before it checks the model: an unknown
+  `model_id` arrives as an `invalid_request` message followed by close
+  code 1008, which `onError` reports as an `ElevenLabsError` whose `code`
+  is the message type and whose `body` holds the close code and reason.
+- The provider `baseURL` (including a data-residency host such as
+  `https://api.eu.residency.elevenlabs.io`) maps to that host's socket; a
+  `ws(s)://` URL with an explicit path is used as given. `timeout` bounds
+  the handshake (default 15 s) and `signal` aborts it or an open session.
+- Billing follows the audio sent ($0.22/hr for both models); an open
+  session without audio is not charged.
+
+See ElevenLabs'
+[Realtime speech-to-text](https://elevenlabs.io/docs/api-reference/speech-to-text/v-1-speech-to-text-realtime)
+reference for query parameters and message payloads.
+
 ## API Reference
 
-303 endpoints across 28 groups. Each method mirrors an upstream URL path.
+304 endpoints across 28 groups. Each method mirrors an upstream URL path.
 
 ### audioIsolation
 
@@ -3824,6 +3887,23 @@ const res = await elevenlabs.v1.speechToText.transcripts.get("transcription_id")
 ```
 
 Source: [`packages/provider/elevenlabs/src/speech-to-text.ts`](src/speech-to-text.ts)
+
+</details>
+
+<details>
+<summary><code>WS</code> <b><code>elevenlabs.v1.speechToText.realtime</code></b></summary>
+
+<code>WS wss://api.elevenlabs.io/v1/speech-to-text/realtime</code>
+
+Cost tier: <code>expensive</code>
+
+[Upstream docs ↗](https://elevenlabs.io/docs/api-reference/speech-to-text/v-1-speech-to-text-realtime)
+
+```typescript
+const res = await elevenlabs.ws.v1.speechToText.realtime({ /* ... */ });
+```
+
+Source: [`packages/provider/elevenlabs/src/speech-to-text-realtime.ts`](src/speech-to-text-realtime.ts)
 
 </details>
 

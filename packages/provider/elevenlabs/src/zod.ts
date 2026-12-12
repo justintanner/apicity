@@ -664,6 +664,211 @@ export type ElevenLabsSpeechToTextParsedRequest = z.output<
 >;
 
 // ---------------------------------------------------------------------------
+// WS wss://api.elevenlabs.io/v1/speech-to-text/realtime
+// ---------------------------------------------------------------------------
+
+// Realtime Scribe ids end in `_realtime` (scribe_v2_realtime) or `_live`
+// (scribe_v3_live). The hatch keeps that suffix, so a batch id such as
+// `scribe_v3` stays out: the socket serves only the streaming models, and the
+// batch alias above already refuses the streaming ones.
+const ElevenLabsScribeRealtimeModelAliasSchema = z
+  .string()
+  .regex(
+    /^scribe_v\d+(?:_\d+)*_(?:realtime|live)$/,
+    "Expected a listed model or a versioned ElevenLabs realtime Scribe id (e.g. scribe_v3_live)"
+  );
+
+export const ElevenLabsSpeechToTextRealtimeModelSchema = z
+  .enum(["scribe_v2_realtime", "scribe_v3_live"])
+  .or(ElevenLabsScribeRealtimeModelAliasSchema);
+
+export const ElevenLabsSpeechToTextRealtimeAudioFormatSchema = z.enum([
+  "pcm_8000",
+  "pcm_16000",
+  "pcm_22050",
+  "pcm_24000",
+  "pcm_44100",
+  "pcm_48000",
+  "ulaw_8000",
+]);
+
+const ElevenLabsSpeechToTextRealtimeEntitiesSchema = z.union([
+  z.string().min(1),
+  z.array(z.string().min(1)).min(1),
+]);
+
+// The session is configured entirely on the WebSocket query string, as the
+// AsyncAPI channel binding documents it
+// (https://elevenlabs.io/docs/api-reference/speech-to-text/v-1-speech-to-text-realtime,
+// read 2026-12-11). List values go on the wire as one repeated query key per
+// item, as ElevenLabs' own SDK (@elevenlabs/elevenlabs-js 2.82.0) sends them.
+// The single-use `token` parameter is a browser credential and is not part of
+// this server-side configuration: the transport sends `xi-api-key` instead.
+export const ElevenLabsSpeechToTextRealtimeParamsSchema = z
+  .object({
+    model_id: ElevenLabsSpeechToTextRealtimeModelSchema.describe(
+      "Realtime speech-to-text model: scribe_v3_live or scribe_v2_realtime."
+    ),
+    audio_format:
+      ElevenLabsSpeechToTextRealtimeAudioFormatSchema.optional().describe(
+        "Encoding of the input_audio_chunk audio. Defaults to pcm_16000."
+      ),
+    num_channels: z
+      .number()
+      .int()
+      .min(1)
+      .optional()
+      .describe("Number of interleaved audio channels. Defaults to 1."),
+    use_multi_channel: z
+      .boolean()
+      .optional()
+      .describe(
+        "Transcribe each channel separately; events then carry channel_index. Defaults to false."
+      ),
+    language_code: z
+      .string()
+      .min(1)
+      .optional()
+      .describe("Expected language, as an ISO 639-1 or ISO 639-3 code."),
+    secondary_languages: z
+      .array(z.string().min(1))
+      .optional()
+      .describe("Further language codes that may also be spoken."),
+    commit_strategy: z
+      .enum(["manual", "vad", "turn_prediction"])
+      .optional()
+      .describe(
+        "manual (the default) commits only when the client asks; vad commits on silence; turn_prediction also commits when the model predicts the end of a turn."
+      ),
+    vad_threshold: z
+      .number()
+      .optional()
+      .describe("Voice-activity threshold for commit_strategy vad."),
+    vad_silence_threshold_secs: z
+      .number()
+      .optional()
+      .describe("Silence, in seconds, that ends a segment under vad."),
+    min_speech_duration_ms: z
+      .number()
+      .int()
+      .optional()
+      .describe("Shortest speech, in ms, that vad treats as a segment."),
+    min_silence_duration_ms: z
+      .number()
+      .int()
+      .optional()
+      .describe("Shortest silence, in ms, that vad treats as a pause."),
+    include_timestamps: z
+      .boolean()
+      .optional()
+      .describe(
+        "Also send committed_transcript_with_timestamps with word timings. Defaults to false."
+      ),
+    include_language_detection: z
+      .boolean()
+      .optional()
+      .describe(
+        "Include the detected language_code on committed transcripts. Defaults to false."
+      ),
+    keyterms: z
+      .array(z.string().min(1))
+      .optional()
+      .describe(
+        "Terms to bias recognition toward; replaceable mid-session with update_keyterms."
+      ),
+    no_verbatim: z
+      .boolean()
+      .optional()
+      .describe("Remove filler words and disfluencies. Defaults to false."),
+    multilang_mode: z
+      .boolean()
+      .optional()
+      .describe("Transcribe speech that switches language. Defaults to false."),
+    diarize: z
+      .boolean()
+      .optional()
+      .describe(
+        "Identify speakers; adds diarized_transcript and speakers_merged events. Defaults to false."
+      ),
+    infer_speaker_names: z
+      .boolean()
+      .optional()
+      .describe(
+        "With diarize, infer speaker names and send speaker_names events. Defaults to false."
+      ),
+    entity_detection:
+      ElevenLabsSpeechToTextRealtimeEntitiesSchema.optional().describe(
+        "Detect entities on committed transcripts: 'all', a category (pii, phi, pci, other, offensive_language) or entity types. Adds committed_transcript_entities events."
+      ),
+    entity_redaction:
+      ElevenLabsSpeechToTextRealtimeEntitiesSchema.optional().describe(
+        "Redact entities, in the entity_detection format. Adds redacted_transcript events. Cannot be combined with transcript_edit or infer_speaker_names."
+      ),
+    entity_redaction_mode: z
+      .enum(["entity_type", "enumerated_entity_type", "redacted"])
+      .optional()
+      .describe(
+        "How redacted entities are written. Defaults to enumerated_entity_type."
+      ),
+    transcript_edit: z
+      .string()
+      .min(1)
+      .optional()
+      .describe(
+        "Edit instruction applied to committed transcripts; adds edited_transcript events."
+      ),
+    filter_background_audio: z
+      .boolean()
+      .optional()
+      .describe("Suppress background audio. Defaults to false."),
+    keepalive_interval_ms: z
+      .number()
+      .int()
+      .min(500)
+      .max(10000)
+      .optional()
+      .describe("Server keepalive interval in ms (500-10000)."),
+    enable_logging: z
+      .boolean()
+      .optional()
+      .describe(
+        "false selects zero retention mode (enterprise only). Defaults to true."
+      ),
+  })
+  .superRefine((value, ctx) => {
+    if (value.entity_redaction === undefined) return;
+    if (value.transcript_edit !== undefined) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["transcript_edit"],
+        message: "entity_redaction cannot be combined with transcript_edit",
+      });
+    }
+    if (value.infer_speaker_names === true) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["infer_speaker_names"],
+        message: "entity_redaction cannot be combined with infer_speaker_names",
+      });
+    }
+  });
+
+export type ElevenLabsSpeechToTextRealtimeModel = z.infer<
+  typeof ElevenLabsSpeechToTextRealtimeModelSchema
+>;
+export type ElevenLabsSpeechToTextRealtimeAudioFormat = z.infer<
+  typeof ElevenLabsSpeechToTextRealtimeAudioFormatSchema
+>;
+export type ElevenLabsSpeechToTextRealtimeParams = z.input<
+  typeof ElevenLabsSpeechToTextRealtimeParamsSchema
+>;
+export type ElevenLabsSpeechToTextRealtimeParamsInput =
+  ElevenLabsSpeechToTextRealtimeParams;
+export type ElevenLabsSpeechToTextRealtimeParsedParams = z.output<
+  typeof ElevenLabsSpeechToTextRealtimeParamsSchema
+>;
+
+// ---------------------------------------------------------------------------
 // POST /v1/speech-to-speech/{voiceId}  (and /stream)
 // ---------------------------------------------------------------------------
 

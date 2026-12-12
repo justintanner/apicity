@@ -98,6 +98,12 @@ const ALLOWLIST = new Map([
       "and offline replay never sleeps.",
   ],
   [
+    "tests/functional/elevenlabs-speech-to-text-realtime-live.test.ts",
+    "Opt-in live WebSocket capture gated behind ELEVENLABS_RUN_STT_LIVE=1; " +
+      "real sleep paces the PCM input_audio_chunk messages only during " +
+      "manual live capture and never executes in replay/CI.",
+  ],
+  [
     "tests/functional/xai-stt-live.test.ts",
     "Opt-in live WebSocket capture gated behind XAI_RUN_STT_LIVE=1; real " +
       "sleep paces binary PCM audio chunks only during manual live capture " +

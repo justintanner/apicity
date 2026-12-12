@@ -149,6 +149,12 @@ describe("MODEL_SLUGS", () => {
     expect(MODEL_DISPLAY.wavespeed["mureka-ai/mureka-v9.5/generate-song"]).toBe(
       "Mureka V9.5 Song"
     );
+    expect(MODEL_SLUGS.wavespeed["mureka-ai/mureka-v9.5/prompt-to-song"]).toBe(
+      MODEL_SLUGS.fal["mureka/api/generate/song"]
+    );
+    expect(
+      MODEL_DISPLAY.wavespeed["mureka-ai/mureka-v9.5/prompt-to-song"]
+    ).toBe("Mureka V9.5 Prompt-to-Song");
   });
 
   it("registers a slug for every nunchux pricing entry", () => {

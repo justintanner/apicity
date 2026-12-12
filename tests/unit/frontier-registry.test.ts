@@ -2549,6 +2549,12 @@ describe("frontier music snapshots", () => {
     pricingKey: "mureka-ai/mureka-v9.5/generate-song",
     note: "Lyrics-based song generation; one song per request at a flat price.",
   };
+  const MUREKA_PROMPT_SONG = {
+    provider: "wavespeed",
+    dotPath: "api.v3.murekaAi.murekaV9p5.promptToSong",
+    pricingKey: "mureka-ai/mureka-v9.5/prompt-to-song",
+    note: "Prompt-only song generation (no lyrics input; use generateSong to supply lyrics); one song per request at a flat price.",
+  };
   const MUREKA_9 = 'Set model to "mureka-9"; the default is "mureka-9.5".';
   const FORCE_INSTRUMENTAL =
     "Set force_instrumental to true; without it the track may include vocals.";
@@ -2682,6 +2688,23 @@ describe("frontier music snapshots", () => {
       url: "https://wavespeed.ai/models/mureka-ai/mureka-v9.5/generate-song",
       asOf: "2026-12-11",
     });
+    // WaveSpeed's Mureka V9.5 prompt-to-song leaf takes a prompt and music
+    // styles but no lyrics; it writes a whole song, so it is mapped on
+    // music-vocal only.
+    expect(
+      wavespeedLeafComposesMusic(
+        wavespeed,
+        "api.v3.murekaAi.murekaV9p5.promptToSong",
+        "music-vocal"
+      )
+    ).toBe(true);
+    expect(frontierPrice(MUREKA_PROMPT_SONG)).toEqual({
+      unit: "generations",
+      min: 0.75,
+      max: 0.75,
+      url: "https://wavespeed.ai/models/mureka-ai/mureka-v9.5/prompt-to-song",
+      asOf: "2026-12-11",
+    });
   });
 
   it("selects Mureka V9 and V9.5 by the fal leaves' listed model ids", () => {
@@ -2720,7 +2743,7 @@ describe("frontier music snapshots", () => {
     ] as const) {
       expect(files.endpointMap["Mureka V9.5"]).toEqual([
         { provider: "fal", dotPath, pricingKey, note: MUREKA_DEFAULT },
-        ...(files === vocal ? [MUREKA_SONG] : [MUREKA_BGM]),
+        ...(files === vocal ? [MUREKA_SONG, MUREKA_PROMPT_SONG] : [MUREKA_BGM]),
       ]);
       expect(files.endpointMap["Mureka V9"]).toEqual([
         { provider: "fal", dotPath, pricingKey, note: MUREKA_9 },

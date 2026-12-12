@@ -2341,4 +2341,21 @@ export const wavespeed: Record<string, ModelPricing> = {
     rates: { "": 0.225 },
     source: source("mureka-ai/mureka-v9.5/generate-song", "2026-12-11"),
   },
+  // base_price 750000 micros, min_price 750000, discount_rate 100 on
+  // 2026-12-11 (survey catalog) and 2026-12-12 (model page). The page record
+  // is fixed-price (variable_price false, price_unit "run", no price_inputs),
+  // and llms.txt prices one song at $0.75 with no charges for output_format,
+  // styles, reference_id, or vocal_id. Free quotes (POST /api/v3/model/price)
+  // read 2026-12-12 returned $0.75 for the recorded prompt, an empty body,
+  // 1- and 2,000-character prompts, one, a styles-only and all 13 styles,
+  // each output_format (mp3, wav, flac), and reference/vocal IDs. One request
+  // returns one song.
+  "mureka-ai/mureka-v9.5/prompt-to-song": {
+    kind: "perUnit",
+    unit: "generations",
+    units: () => 1,
+    select: [],
+    rates: { "": 0.75 },
+    source: source("mureka-ai/mureka-v9.5/prompt-to-song", "2026-12-11"),
+  },
 };

@@ -2821,6 +2821,12 @@ export const FRONTIER = {
             pricingKey: "mureka-ai/mureka-v9.5/generate-song",
             note: "Lyrics-based song generation; one song per request at a flat price.",
           },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.murekaAi.murekaV9p5.promptToSong",
+            pricingKey: "mureka-ai/mureka-v9.5/prompt-to-song",
+            note: "Prompt-only song generation (no lyrics input; use generateSong to supply lyrics); one song per request at a flat price.",
+          },
         ],
       },
       {

@@ -97,6 +97,7 @@ wavespeed	api.v3.heygen.voice	POST	https://api.wavespeed.ai/api/v3/heygen/voice	
 wavespeed	api.v3.heygen.voice.turbo	POST	https://api.wavespeed.ai/api/v3/heygen/voice/turbo	https://wavespeed.ai/models/heygen/voice/turbo
 wavespeed	api.v3.murekaAi.murekaV9p5.generateBgm	POST	https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.5/generate-bgm	https://wavespeed.ai/models/mureka-ai/mureka-v9.5/generate-bgm
 wavespeed	api.v3.murekaAi.murekaV9p5.generateSong	POST	https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.5/generate-song	https://wavespeed.ai/models/mureka-ai/mureka-v9.5/generate-song
+wavespeed	api.v3.murekaAi.murekaV9p5.promptToSong	POST	https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.5/prompt-to-song	https://wavespeed.ai/models/mureka-ai/mureka-v9.5/prompt-to-song
 omkar	feed.trending	GET	https://tiktok-scraper.omkar.cloud/feed/trending{query}	https://www.omkar.cloud/tools/tiktok-scraper/trending-feed
 omkar	feed.explore	GET	https://tiktok-scraper.omkar.cloud/feed/explore{query}	https://www.omkar.cloud/tools/tiktok-scraper/explore-feed
 omkar	feed.explore.categories	GET	https://tiktok-scraper.omkar.cloud/feed/explore/categories	https://www.omkar.cloud/tools/tiktok-scraper/explore-categories

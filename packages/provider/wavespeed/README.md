@@ -31,7 +31,7 @@ const wavespeed = createWaveSpeed({ apiKey: process.env.WAVESPEED_API_KEY! });
 
 ## API Reference
 
-99 endpoints across 18 groups. Each method mirrors an upstream URL path.
+100 endpoints across 18 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -1341,6 +1341,23 @@ Cost tier: <code>expensive</code>
 
 ```typescript
 const res = await wavespeed.api.v3.murekaAi.murekaV9p5.generateSong({ /* ... */ });
+```
+
+Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>wavespeed.api.v3.murekaAi.murekaV9p5.promptToSong</code></b></summary>
+
+<code>POST https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.5/prompt-to-song</code>
+
+Cost tier: <code>expensive</code>
+
+[Upstream docs ↗](https://wavespeed.ai/models/mureka-ai/mureka-v9.5/prompt-to-song)
+
+```typescript
+const res = await wavespeed.api.v3.murekaAi.murekaV9p5.promptToSong({ /* ... */ });
 ```
 
 Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)

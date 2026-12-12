@@ -1952,6 +1952,7 @@ wavespeed	api.v3.minimax.h3.referenceToVideo	POST	prohibitive	Per-model media-ge
 wavespeed	api.v3.minimax.h3.textToVideo	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy
 wavespeed	api.v3.murekaAi.murekaV9p5.generateBgm	POST	expensive	One background-music track lists at a flat $0.225 per request, whatever the prompt or output_format
 wavespeed	api.v3.murekaAi.murekaV9p5.generateSong	POST	expensive	One generated song lists at a flat $0.225 per request, whatever the lyrics, prompt, gender, output_format, or uploaded file IDs
+wavespeed	api.v3.murekaAi.murekaV9p5.promptToSong	POST	expensive	One song generated from a prompt lists at a flat $0.75 per request, whatever the prompt, styles, output_format, or uploaded file IDs
 wavespeed	api.v3.openai.gptImage2.edit	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy
 wavespeed	api.v3.openai.gptImage2.textToImage	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy
 wavespeed	api.v3.openai.gptImage2p5Flare.edit	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy

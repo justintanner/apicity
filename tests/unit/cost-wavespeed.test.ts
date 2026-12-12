@@ -2604,3 +2604,88 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-song", () => {
     expect(result.usd).toBeCloseTo(0.225, 9);
   });
 });
+
+describe("wavespeed mureka-ai/mureka-v9.5/prompt-to-song", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/mureka-ai-mureka-v9-5-prompt-to-song-2026-12-12.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    discount_rate: number;
+    page: {
+      base_price: number;
+      min_price: number;
+      variable_price: boolean;
+      price_inputs: string[];
+    };
+    quotes: {
+      case: string;
+      prompt?: string;
+      promptRepeat?: string;
+      promptCharacters?: number;
+      styles?: string[];
+      output_format?: string;
+      reference_id?: string;
+      vocal_id?: string;
+      price: number;
+      discounted_price: number;
+    }[];
+  };
+
+  it("prices one song at the page's flat base price", () => {
+    expect(evidence.page).toMatchObject({
+      base_price: 750000,
+      min_price: 750000,
+      variable_price: false,
+      price_inputs: [],
+    });
+    expect(evidence.page.base_price / 1e6).toBe(0.75);
+    expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
+      url: "https://wavespeed.ai/models/mureka-ai/mureka-v9.5/prompt-to-song",
+      asOf: "2026-12-11",
+    });
+  });
+
+  // Free quotes (POST /api/v3/model/price) read 2026-12-12, list price.
+  it.each(evidence.quotes)(
+    "matches the $price quote for $case",
+    ({
+      prompt,
+      promptRepeat,
+      promptCharacters,
+      styles,
+      output_format,
+      reference_id,
+      vocal_id,
+      price,
+      discounted_price,
+    }) => {
+      const resolvedPrompt =
+        prompt ??
+        (promptRepeat !== undefined
+          ? promptRepeat.repeat(promptCharacters!)
+          : undefined);
+      const result = estimate(evidence.model, {
+        ...(resolvedPrompt === undefined ? {} : { prompt: resolvedPrompt }),
+        ...(styles === undefined ? {} : { styles }),
+        ...(output_format === undefined ? {} : { output_format }),
+        ...(reference_id === undefined ? {} : { reference_id }),
+        ...(vocal_id === undefined ? {} : { vocal_id }),
+      });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+      expect((result.usd * evidence.discount_rate) / 100).toBeCloseTo(
+        discounted_price,
+        9
+      );
+    }
+  );
+
+  it("prices the recorded payload at $0.75", () => {
+    const result = estimate(evidence.model, { prompt: "Calm pop song" });
+    expect(result.warnings).toEqual([]);
+    expect(result.usd).toBeCloseTo(0.75, 9);
+  });
+});

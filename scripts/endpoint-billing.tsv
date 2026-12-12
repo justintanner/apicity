@@ -2035,6 +2035,7 @@ xai	v1.videos.extensions	POST	metered	seconds		https://docs.x.ai/developers/pric
 xai	v1.videos.generations	POST	metered	seconds		https://docs.x.ai/developers/pricing.md	2026-11-04
 xai	v1.videos.generations.imageToVideo	POST	metered	seconds		https://docs.x.ai/developers/pricing.md	2026-11-04
 xai	managementApi.v1.collections	PUT	free		Management API read or write; storage bills on documents, not on this call	https://docs.x.ai/developers/pricing.md	2026-11-04
+xai	v1.stt	WS	metered	seconds	WebSocket session: bills 0.20 USD per hour of streaming audio (+0.05 USD/hr with redact); transcript.done states duration	https://docs.x.ai/developers/pricing.md	2026-12-11
 youtube	videoMetadata	?	free		Quota units against a daily allowance, not USD	https://developers.google.com/youtube/v3/determine_quota_cost	2026-11-04
 youtube	channels.list	GET	free		Quota units against a daily allowance, not USD	https://developers.google.com/youtube/v3/determine_quota_cost	2026-11-04
 youtube	transcripts	GET	free		Quota units against a daily allowance, not USD	https://developers.google.com/youtube/v3/determine_quota_cost	2026-11-04

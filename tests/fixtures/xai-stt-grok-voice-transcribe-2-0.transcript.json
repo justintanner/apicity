@@ -1,0 +1,427 @@
+{
+  "source": "wss://api.x.ai/v1/stt",
+  "capturedOn": "2026-12-12",
+  "model": "grok-voice-transcribe-2.0",
+  "params": {
+    "model": "grok-voice-transcribe-2.0",
+    "encoding": "pcm",
+    "sample_rate": 16000,
+    "interim_results": true,
+    "language": "en"
+  },
+  "audio": {
+    "fixture": "tests/fixtures/dialog-16k-mono.wav",
+    "encoding": "pcm",
+    "sample_rate": 16000,
+    "bytes": 190466,
+    "chunkBytes": 3200
+  },
+  "client": [
+    {
+      "binary": {
+        "frames": 60,
+        "bytes": 190466
+      }
+    },
+    {
+      "type": "audio.done"
+    }
+  ],
+  "server": [
+    {
+      "type": "transcript.created",
+      "id": "49480ce5-7c86-4f22-82f9-ed0725a2280c"
+    },
+    {
+      "type": "transcript.partial",
+      "text": "Hello, welcome",
+      "words": [
+        {
+          "text": "Hello,",
+          "start": 0,
+          "end": 0.45
+        },
+        {
+          "text": "welcome",
+          "start": 0.45,
+          "end": 0.899
+        }
+      ],
+      "is_final": false,
+      "speech_final": false,
+      "start": 0,
+      "duration": 0.899,
+      "language": "en"
+    },
+    {
+      "type": "transcript.partial",
+      "text": "Hello, welcome to the meeting.",
+      "words": [
+        {
+          "text": "Hello,",
+          "start": 0,
+          "end": 0.45
+        },
+        {
+          "text": "welcome",
+          "start": 0.45,
+          "end": 0.899
+        },
+        {
+          "text": "to",
+          "start": 0.899,
+          "end": 1.233
+        },
+        {
+          "text": "the",
+          "start": 1.233,
+          "end": 1.566
+        },
+        {
+          "text": "meeting.",
+          "start": 1.566,
+          "end": 1.899
+        }
+      ],
+      "is_final": false,
+      "speech_final": false,
+      "start": 0,
+      "duration": 1.899,
+      "language": "en"
+    },
+    {
+      "type": "transcript.partial",
+      "text": "Hello, welcome to the meeting.",
+      "words": [
+        {
+          "text": "Hello,",
+          "start": 0.101,
+          "end": 0.322
+        },
+        {
+          "text": "welcome",
+          "start": 0.766,
+          "end": 1.109
+        },
+        {
+          "text": "to",
+          "start": 1.149,
+          "end": 1.23
+        },
+        {
+          "text": "the",
+          "start": 1.27,
+          "end": 1.33
+        },
+        {
+          "text": "meeting.",
+          "start": 1.371,
+          "end": 1.754
+        }
+      ],
+      "is_final": true,
+      "speech_final": false,
+      "start": 0,
+      "duration": 2.5,
+      "language": "en"
+    },
+    {
+      "type": "transcript.partial",
+      "text": "Today,",
+      "words": [
+        {
+          "text": "Today,",
+          "start": 2.5,
+          "end": 2.899
+        }
+      ],
+      "is_final": false,
+      "speech_final": false,
+      "start": 2.5,
+      "duration": 0.399,
+      "language": "en"
+    },
+    {
+      "type": "transcript.partial",
+      "text": "Today, we will discuss the",
+      "words": [
+        {
+          "text": "Today,",
+          "start": 2.5,
+          "end": 2.899
+        },
+        {
+          "text": "we",
+          "start": 2.899,
+          "end": 3.149
+        },
+        {
+          "text": "will",
+          "start": 3.149,
+          "end": 3.399
+        },
+        {
+          "text": "discuss",
+          "start": 3.399,
+          "end": 3.649
+        },
+        {
+          "text": "the",
+          "start": 3.649,
+          "end": 3.899
+        }
+      ],
+      "is_final": false,
+      "speech_final": false,
+      "start": 2.5,
+      "duration": 1.399,
+      "language": "en"
+    },
+    {
+      "type": "transcript.partial",
+      "text": "Today, we will discuss the project timeline",
+      "words": [
+        {
+          "text": "Today,",
+          "start": 2.5,
+          "end": 2.899
+        },
+        {
+          "text": "we",
+          "start": 2.899,
+          "end": 3.149
+        },
+        {
+          "text": "will",
+          "start": 3.149,
+          "end": 3.399
+        },
+        {
+          "text": "discuss",
+          "start": 3.399,
+          "end": 3.649
+        },
+        {
+          "text": "the",
+          "start": 3.649,
+          "end": 3.899
+        },
+        {
+          "text": "project",
+          "start": 3.899,
+          "end": 4.399
+        },
+        {
+          "text": "timeline",
+          "start": 4.399,
+          "end": 4.899
+        }
+      ],
+      "is_final": false,
+      "speech_final": false,
+      "start": 2.5,
+      "duration": 2.399,
+      "language": "en"
+    },
+    {
+      "type": "transcript.partial",
+      "text": "Today, we will discuss the project timeline and deliverables.",
+      "words": [
+        {
+          "text": "Today,",
+          "start": 2.5,
+          "end": 2.899
+        },
+        {
+          "text": "we",
+          "start": 2.899,
+          "end": 3.149
+        },
+        {
+          "text": "will",
+          "start": 3.149,
+          "end": 3.399
+        },
+        {
+          "text": "discuss",
+          "start": 3.399,
+          "end": 3.649
+        },
+        {
+          "text": "the",
+          "start": 3.649,
+          "end": 3.899
+        },
+        {
+          "text": "project",
+          "start": 3.899,
+          "end": 4.399
+        },
+        {
+          "text": "timeline",
+          "start": 4.399,
+          "end": 4.899
+        },
+        {
+          "text": "and",
+          "start": 4.899,
+          "end": 5.399
+        },
+        {
+          "text": "deliverables.",
+          "start": 5.399,
+          "end": 5.899
+        }
+      ],
+      "is_final": false,
+      "speech_final": false,
+      "start": 2.5,
+      "duration": 3.399,
+      "language": "en"
+    },
+    {
+      "type": "transcript.partial",
+      "text": "Today, we will discuss the project timeline and deliverables.",
+      "words": [
+        {
+          "text": "Today,",
+          "start": 2.403,
+          "end": 2.704
+        },
+        {
+          "text": "we",
+          "start": 2.904,
+          "end": 2.984
+        },
+        {
+          "text": "will",
+          "start": 3.064,
+          "end": 3.205
+        },
+        {
+          "text": "discuss",
+          "start": 3.245,
+          "end": 3.626
+        },
+        {
+          "text": "the",
+          "start": 3.706,
+          "end": 3.786
+        },
+        {
+          "text": "project",
+          "start": 3.826,
+          "end": 4.287
+        },
+        {
+          "text": "timeline",
+          "start": 4.368,
+          "end": 4.989
+        },
+        {
+          "text": "and",
+          "start": 5.089,
+          "end": 5.17
+        },
+        {
+          "text": "deliverables.",
+          "start": 5.21,
+          "end": 5.851
+        }
+      ],
+      "is_final": true,
+      "speech_final": false,
+      "start": 2.5,
+      "duration": 3.452,
+      "language": "en"
+    },
+    {
+      "type": "transcript.partial",
+      "text": "Hello, welcome to the meeting. Today, we will discuss the project timeline and deliverables.",
+      "words": [
+        {
+          "text": "Hello,",
+          "start": 0.101,
+          "end": 0.322
+        },
+        {
+          "text": "welcome",
+          "start": 0.766,
+          "end": 1.109
+        },
+        {
+          "text": "to",
+          "start": 1.149,
+          "end": 1.23
+        },
+        {
+          "text": "the",
+          "start": 1.27,
+          "end": 1.33
+        },
+        {
+          "text": "meeting.",
+          "start": 1.371,
+          "end": 1.754
+        },
+        {
+          "text": "Today,",
+          "start": 2.403,
+          "end": 2.704
+        },
+        {
+          "text": "we",
+          "start": 2.904,
+          "end": 2.984
+        },
+        {
+          "text": "will",
+          "start": 3.064,
+          "end": 3.205
+        },
+        {
+          "text": "discuss",
+          "start": 3.245,
+          "end": 3.626
+        },
+        {
+          "text": "the",
+          "start": 3.706,
+          "end": 3.786
+        },
+        {
+          "text": "project",
+          "start": 3.826,
+          "end": 4.287
+        },
+        {
+          "text": "timeline",
+          "start": 4.368,
+          "end": 4.989
+        },
+        {
+          "text": "and",
+          "start": 5.089,
+          "end": 5.17
+        },
+        {
+          "text": "deliverables.",
+          "start": 5.21,
+          "end": 5.851
+        }
+      ],
+      "is_final": true,
+      "speech_final": true,
+      "start": 0,
+      "duration": 5.952,
+      "language": "en"
+    },
+    {
+      "type": "transcript.done",
+      "text": "",
+      "words": [],
+      "duration": 5.952
+    }
+  ],
+  "scrubbed": []
+}

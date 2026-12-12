@@ -67,6 +67,8 @@ import {
   XaiTtsRequest,
   XaiSttRequest,
   XaiSttResponse,
+  XaiSttStreamingConnection,
+  XaiSttStreamingSessionOptions,
   XaiCustomVoiceCreateRequest,
   XaiCustomVoiceListParams,
   XaiCustomVoiceListResponse,
@@ -103,6 +105,7 @@ import {
   XaiRealtimeClientSecretRequestSchema,
   XaiTtsRequestSchema,
   XaiSttRequestSchema,
+  XaiSttStreamingParamsSchema,
   XaiCustomVoiceCreateRequestSchema,
   XaiCustomVoiceUpdateRequestSchema,
   XaiBillingUsageRequestSchema,
@@ -1797,6 +1800,24 @@ export function createXai(opts: XaiOptions): XaiProvider {
                 },
               };
             },
+            // WS wss://api.x.ai/v1/stt
+            // Docs: https://docs.x.ai/developers/model-capabilities/audio/speech-to-text
+            stt: Object.assign(
+              async function stt(
+                options: XaiSttStreamingSessionOptions
+              ): Promise<XaiSttStreamingConnection> {
+                // Loaded on first use so the main entry point never imports `ws`.
+                const { connectXaiStt } = await import("./realtime");
+                return connectXaiStt({
+                  ...options,
+                  apiKey: opts.apiKey,
+                  baseURL,
+                });
+              },
+              {
+                schema: XaiSttStreamingParamsSchema,
+              }
+            ),
           },
         },
       },

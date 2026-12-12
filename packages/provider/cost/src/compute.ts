@@ -958,6 +958,7 @@ function computeEstimateBase(req: EstimateRequest): CostEstimate {
       const fixedKeys = [
         "text-to-speech",
         "speech-to-text",
+        "speech-to-text-streaming",
         "collections-search",
         "file-download",
       ];

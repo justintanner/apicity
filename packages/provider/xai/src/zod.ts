@@ -1181,18 +1181,19 @@ export const XaiSttSampleRateSchema = z.union([
   z.literal(48000),
 ]);
 
+export const XaiSttModelSchema = z
+  .enum([XAI_GROK_VOICE_TRANSCRIBE_2_0])
+  .or(z.string().min(1))
+  .describe(
+    'Speech-to-text model ID. Defaults to "grok-voice-transcribe-2.0" when omitted.'
+  );
+
 export const XaiSttRequestSchema = z
   .object({
     file: z.instanceof(Blob).optional(),
     url: z.string().min(1).optional(),
     filename: z.string().optional(),
-    model: z
-      .enum([XAI_GROK_VOICE_TRANSCRIBE_2_0])
-      .or(z.string().min(1))
-      .optional()
-      .describe(
-        'Speech-to-text model ID. Defaults to "grok-voice-transcribe-2.0" when omitted.'
-      ),
+    model: XaiSttModelSchema.optional(),
     audio_format: XaiSttAudioFormatSchema.optional(),
     sample_rate: XaiSttSampleRateSchema.optional(),
     language: z.string().optional(),
@@ -1208,6 +1209,158 @@ export const XaiSttRequestSchema = z
   })
   .refine((value) => value.file !== undefined || value.url !== undefined, {
     message: "Either file or url is required",
+  });
+
+// Documented streaming WebSocket wss://api.x.ai/v1/stt query parameters from
+// https://docs.x.ai/developers/model-capabilities/audio/speech-to-text.md and
+// https://docs.x.ai/stt-streaming.ws.json (read 2026-12-12).
+export const XaiSttStreamingEncodingSchema = z.enum([
+  "pcm",
+  "mulaw",
+  "alaw",
+  "opus",
+]);
+
+export const XaiSttStreamingParamsSchema = z
+  .object({
+    model: XaiSttModelSchema.optional(),
+    encoding: XaiSttStreamingEncodingSchema.optional().describe(
+      'Audio encoding format ("pcm", "mulaw", "alaw", or "opus"). Defaults to "pcm".'
+    ),
+    sample_rate: XaiSttSampleRateSchema.optional().describe(
+      "Audio sample rate in Hz (8000, 16000, 22050, 24000, 44100, or 48000). Defaults to 16000. Ignored with encoding=opus."
+    ),
+    interim_results: z
+      .boolean()
+      .optional()
+      .describe(
+        "When true, emit partial transcript events (is_final=false) every ~500 ms. Defaults to false."
+      ),
+    endpointing: z
+      .number()
+      .int()
+      .min(0)
+      .max(5000)
+      .optional()
+      .describe(
+        "Silence duration in ms before speech_final=true (0-5000). Defaults to 400."
+      ),
+    language: z
+      .string()
+      .optional()
+      .describe(
+        'Language code (e.g. "en", "fr", "de", "ja"). Biases transcription and selects formatting rules for format=true.'
+      ),
+    format: z
+      .boolean()
+      .optional()
+      .describe(
+        "When true, enables Inverse Text Normalization (numbers, currency, units). Requires language. Defaults to false."
+      ),
+    multichannel: z
+      .boolean()
+      .optional()
+      .describe(
+        "When true, enables per-channel transcription for interleaved multichannel audio. Requires channels >= 2. Not supported with encoding=opus."
+      ),
+    channels: z
+      .number()
+      .int()
+      .min(1)
+      .max(8)
+      .optional()
+      .describe(
+        "Number of interleaved audio channels (1-8; 2-8 required when multichannel=true). Defaults to 1."
+      ),
+    diarize: z
+      .boolean()
+      .optional()
+      .describe(
+        "When true, enables speaker diarization (adds speaker index to words). Defaults to false."
+      ),
+    keyterm: z
+      .array(z.string().min(1).max(50))
+      .max(100)
+      .optional()
+      .describe(
+        "Key terms to bias transcription toward (max 100 terms, each up to 50 chars)."
+      ),
+    filler_words: z
+      .boolean()
+      .optional()
+      .describe(
+        'When true, filler words (e.g. "uh", "um") are included. Defaults to false.'
+      ),
+    smart_turn: z
+      .number()
+      .min(0)
+      .max(1)
+      .optional()
+      .describe(
+        "Enable Smart Turn end-of-turn detection with confidence threshold (0.0-1.0)."
+      ),
+    smart_turn_timeout: z
+      .number()
+      .int()
+      .min(1)
+      .max(5000)
+      .optional()
+      .describe(
+        "Maximum silence duration in ms before forcing speech_final when smart_turn is enabled (1-5000)."
+      ),
+    vad_threshold: z
+      .number()
+      .min(0)
+      .max(1)
+      .optional()
+      .describe(
+        "Speech-probability threshold for the voice-activity gate (0.0-1.0). Defaults to 0."
+      ),
+    redact: z
+      .union([z.string().min(1), z.array(z.string().min(1))])
+      .optional()
+      .describe(
+        'Types of sensitive data to replace with tags (e.g. "pii", "pci", "phi", or a single type such as "ssn").'
+      ),
+  })
+  .superRefine((value, ctx) => {
+    if (
+      value.encoding === "opus" &&
+      value.channels !== undefined &&
+      value.channels > 1
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["channels"],
+        message: "encoding=opus supports mono only (channels=1)",
+      });
+    }
+    if (value.multichannel === true) {
+      if (value.encoding === "opus") {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["multichannel"],
+          message: "multichannel is not supported with encoding=opus",
+        });
+      }
+      if (value.channels === undefined || value.channels < 2) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["channels"],
+          message: "channels must be between 2 and 8 when multichannel is true",
+        });
+      }
+    }
+    if (
+      value.format === true &&
+      (value.language === undefined || value.language.length === 0)
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["language"],
+        message: "language is required when format is true",
+      });
+    }
   });
 
 export const XaiCustomVoiceCreateRequestSchema = z.object({
@@ -1531,6 +1684,14 @@ export type XaiSttSampleRate = z.infer<typeof XaiSttSampleRateSchema>;
 export type XaiSttRequest = z.input<typeof XaiSttRequestSchema>;
 export type XaiSttRequestInput = XaiSttRequest;
 export type XaiSttParsedRequest = z.output<typeof XaiSttRequestSchema>;
+export type XaiSttStreamingEncoding = z.infer<
+  typeof XaiSttStreamingEncodingSchema
+>;
+export type XaiSttStreamingParams = z.input<typeof XaiSttStreamingParamsSchema>;
+export type XaiSttStreamingParamsInput = XaiSttStreamingParams;
+export type XaiSttStreamingParsedParams = z.output<
+  typeof XaiSttStreamingParamsSchema
+>;
 export type XaiCustomVoiceCreateRequest = z.input<
   typeof XaiCustomVoiceCreateRequestSchema
 >;

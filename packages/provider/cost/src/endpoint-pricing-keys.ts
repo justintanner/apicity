@@ -817,4 +817,5 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "xai POST v1.documents.search": "collections-search",
   "xai POST v1.stt": "speech-to-text",
   "xai POST v1.tts": "text-to-speech",
+  "xai WS v1.stt": "speech-to-text-streaming",
 };

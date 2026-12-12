@@ -73,6 +73,8 @@ import {
   XAI_GROK_IMAGINE_VIDEO,
   XAI_GROK_IMAGINE_VIDEO_1_5,
   XaiRealtimeClientSecretRequestSchema,
+  XaiSttModelSchema,
+  XaiSttStreamingParamsSchema,
   XaiVideoGenerateRequestSchema,
 } from "@apicity/xai/zod";
 import {
@@ -287,7 +289,11 @@ const STT_STREAMING_SEED: ReadonlyArray<
 ];
 const STT_STREAMING_UNMAPPED = STT_STREAMING_SEED.map(
   ([, model]) => model
-).filter((model) => model !== "Gemini Transcribe Live 1");
+).filter(
+  (model) =>
+    model !== "Gemini Transcribe Live 1" &&
+    model !== "Grok Voice Transcribe 2.0 (Streaming)"
+);
 
 const S2S_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "Phonic 1.1 (High)", "Phonic", 90.1],
@@ -350,6 +356,13 @@ const ALIBABA_FUN_ASR_REALTIME_MODELS = new Set<string>(
 const GOOGLE_LIVE_MODELS = new Set<string>(
   GoogleLiveModelSchema.options[0].options
 );
+
+/**
+ * xAI STT model ids listed by name in the streaming STT schema. Its alias
+ * hatch accepts any non-empty string, so the frontier registry checks only
+ * the listed ones.
+ */
+const XAI_STT_MODELS = new Set<string>(XaiSttModelSchema.options[0].options);
 
 /**
  * Alibaba Qwen-Audio-TTS ids listed by name in the SpeechSynthesizer schema.
@@ -1354,6 +1367,14 @@ function liveRegistry() {
                 location: "us",
               }),
             },
+          }).success
+        );
+      }
+      if (entry.provider === "xai" && entry.dotPath === "v1.stt") {
+        return (
+          XAI_STT_MODELS.has(entry.modelId) &&
+          XaiSttStreamingParamsSchema.safeParse({
+            model: entry.modelId,
           }).success
         );
       }
@@ -3394,6 +3415,23 @@ describe("frontier generated registry", () => {
         modelId: "gemini-transcribe-live-1",
         transport: "websocket",
         price: null,
+      },
+      {
+        type: "stt-streaming",
+        rank: 4,
+        model: "Grok Voice Transcribe 2.0 (Streaming)",
+        score: 2.73,
+        provider: "xai",
+        dotPath: "v1.stt",
+        modelId: "grok-voice-transcribe-2.0",
+        transport: "websocket",
+        price: {
+          unit: "seconds",
+          min: 0.0000555556,
+          max: 0.0000555556,
+          asOf: "2026-12-11",
+          url: "https://docs.x.ai/developers/pricing.md",
+        },
       },
     ]);
     expect(frontier("s2s")).toMatchObject([

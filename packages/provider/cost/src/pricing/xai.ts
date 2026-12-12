@@ -320,6 +320,29 @@ export const xai: Record<string, ModelPricing> = {
     rates: { "": 0.1 / 3600 },
     source,
   },
+  // Streaming Speech to Text (https://docs.x.ai/developers/pricing.md,
+  // read 2026-12-11): $0.20 / hr (0.20 / 3600 USD/s). Redaction (`redact`)
+  // adds $0.05 / hr (0.05 / 3600 USD/s) on top of transcription
+  // (https://docs.x.ai/developers/model-capabilities/audio/speech-to-text.md).
+  "speech-to-text-streaming": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (_p, hints) => hintSeconds(hints),
+    select: [],
+    rates: { "": 0.2 / 3600 },
+    extra: (p, hints) => {
+      const hasRedact = Array.isArray(p.redact)
+        ? p.redact.length > 0
+        : typeof p.redact === "string" && p.redact.length > 0;
+      if (!hasRedact) return 0;
+      const seconds = hintSeconds(hints);
+      return seconds === undefined ? undefined : (seconds * 0.05) / 3600;
+    },
+    source: {
+      url: "https://docs.x.ai/developers/pricing.md",
+      asOf: "2026-12-11",
+    },
+  },
   // Speech-to-speech Realtime voice (https://docs.x.ai/developers/pricing.md,
   // read 2026-12-11): $0.08 / min ($4.80 / hr) connected audio plus $0.004 per
   // text input. Connected duration comes from costHints.durationSeconds; text

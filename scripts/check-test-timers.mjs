@@ -97,6 +97,12 @@ const ALLOWLIST = new Map([
       "paces the GET /v1/videos/{id} polls while recording the video bill, " +
       "and offline replay never sleeps.",
   ],
+  [
+    "tests/functional/xai-stt-live.test.ts",
+    "Opt-in live WebSocket capture gated behind XAI_RUN_STT_LIVE=1; real " +
+      "sleep paces binary PCM audio chunks only during manual live capture " +
+      "and never executes in replay/CI.",
+  ],
 ]);
 
 // A fal/xai test file: basename is `<p>.test.ts` / `<p>-*.test.ts`, or it lives

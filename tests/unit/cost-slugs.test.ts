@@ -225,6 +225,7 @@ describe("MODEL_SLUGS", () => {
       "grok-4": "grok4",
       "grok-4-fast": "grok4f",
       "grok-voice-3.0": "grokvoice3p0",
+      "speech-to-text-streaming": "speechtotextstreaming",
     });
   });
 
@@ -637,6 +638,7 @@ describe("MODEL_DISPLAY", () => {
       "grok-4": "Grok 4",
       "grok-4-fast": "Grok 4 Fast",
       "grok-voice-3.0": "Grok Voice 3.0",
+      "speech-to-text-streaming": "xAI speech to text streaming",
     });
   });
 

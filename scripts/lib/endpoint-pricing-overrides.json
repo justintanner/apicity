@@ -61,7 +61,8 @@
   },
   "xai": {
     "v1.tts": "text-to-speech",
-    "v1.stt": "speech-to-text",
+    "POST v1.stt": "speech-to-text",
+    "WS v1.stt": "speech-to-text-streaming",
     "v1.documents.search": "collections-search",
     "v1.files.content": "file-download"
   },

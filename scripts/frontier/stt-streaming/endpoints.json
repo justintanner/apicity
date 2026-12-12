@@ -10,7 +10,16 @@
       "note": "WebSocket-only: open the session with connectGoogleBidiGenerateContent from @apicity/google/realtime (or google.ws.google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent) on location \"us\" or \"eu\" with an OAuth token, send a setup message whose model is googleLiveModelName(\"gemini-transcribe-live-1\", { project, location }) with responseModalities [\"TEXT\"] and inputAudioTranscription, wait for setupComplete, stream 16 kHz mono PCM in realtimeInput.audio, then send audioStreamEnd; the CLI describes this row and does not open sessions. Billed per token: $2.50/1M audio input and $15.00/1M text output, stated in usageMetadata."
     }
   ],
-  "Grok Voice Transcribe 2.0 (Streaming)": [],
+  "Grok Voice Transcribe 2.0 (Streaming)": [
+    {
+      "provider": "xai",
+      "dotPath": "v1.stt",
+      "modelId": "grok-voice-transcribe-2.0",
+      "pricingKey": "speech-to-text-streaming",
+      "transport": "websocket",
+      "note": "WebSocket-only: open the session with connectXaiStt from @apicity/xai/realtime (or xai.ws.v1.stt) passing query params such as model, encoding, and sample_rate, wait for transcript.created, stream raw binary audio frames via sendAudio, then send {\"type\":\"audio.done\"} to flush transcript.done; the CLI describes this row with --method WS and does not open sessions. Billed at $0.20/hr (0.0000555556 USD/s; +$0.05/hr with redact)."
+    }
+  ],
   "ElevenLabs Scribe v3 Live": [],
   "Rumble-2 Realtime": [],
   "Muse Voice Transcribe": [],

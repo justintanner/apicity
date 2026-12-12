@@ -9,6 +9,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `ws.v1.stt` (`WS wss://api.x.ai/v1/stt`, `.schema`
+  `XaiSttStreamingParamsSchema`), plus `connectXaiStt` and `xaiSttURL` on
+  `@apicity/xai/realtime`, add server-side streaming speech-to-text for
+  `grok-voice-transcribe-2.0` (`ws`-backed `Authorization: Bearer` transport;
+  the main entry lazy-loads `./realtime` so it never imports `ws`). Exports
+  `XaiSttModelSchema`, `XaiSttStreamingEncodingSchema`,
+  `XaiSttStreamingParamsSchema`, `XaiSttStreamingClientEvent`,
+  `XaiSttStreamingServerEvent`, `XaiSttStreamingSessionOptions`,
+  `XaiSttStreamingConnectOptions`, `XaiSttStreamingConnection`, and
+  `XaiSttStreamingMethod`. Covers all 16 documented query parameters and
+  refines live-verified constraints (`opus` mono-only, `multichannel`
+  requiring `channels >= 2`, `format: true` requiring non-empty `language`).
+  Both a live `dialog-16k-mono.wav` streaming session (`transcript.created` →
+  `transcript.partial` → `transcript.done`, 5.952 s) and a 404 unknown-model
+  handshake are committed as local `WebSocketServer` replay transcripts
+  (ac-qfpb1w).
+
 - `post.v1.stt` (`XaiSttRequestSchema`, `XaiSttResponse`, `XaiSttWord`, and new
   `XaiSttChannel`) now supports xAI's documented `grok-voice-transcribe-2.0`
   REST speech-to-text fields (re-verified 2026-12-11 against

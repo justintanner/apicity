@@ -2297,7 +2297,16 @@ export const FRONTIER = {
         model: "Grok Voice Transcribe 2.0 (Streaming)",
         creator: "SpaceXAI",
         score: 2.73,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "xai",
+            dotPath: "v1.stt",
+            modelId: "grok-voice-transcribe-2.0",
+            pricingKey: "speech-to-text-streaming",
+            transport: "websocket",
+            note: 'WebSocket-only: open the session with connectXaiStt from @apicity/xai/realtime (or xai.ws.v1.stt) passing query params such as model, encoding, and sample_rate, wait for transcript.created, stream raw binary audio frames via sendAudio, then send {"type":"audio.done"} to flush transcript.done; the CLI describes this row with --method WS and does not open sessions. Billed at $0.20/hr (0.0000555556 USD/s; +$0.05/hr with redact).',
+          },
+        ],
       },
       {
         rank: 5,

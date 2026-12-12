@@ -3345,3 +3345,42 @@ export const WaveSpeedKwaivgiKlingV4p0VideoExtendRequestSchema = z.object({
   ),
   resolution: klingV4p0OutputSettings.shape.resolution,
 });
+
+// elevenlabs/eleven-v4-turbo, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/elevenlabs/eleven-v4-turbo, read
+// 2026-12-11 and re-verified 2026-12-12). Free /api/v3/model/price quotes
+// confirmed `text` is the sole price input (1-10,000 Unicode code points,
+// $0.04 per 1,000 characters, prorated per character); empty, missing or
+// >10,000-character text returned 400, while voice_id, stability and
+// similarity are not checked by the price endpoint.
+export const WaveSpeedElevenlabsElevenV4TurboRequestSchema = z.object({
+  text: z
+    .string()
+    .min(1)
+    .max(10000)
+    .describe(
+      "Text to convert to speech. Supports expressive audio tags such as [whispering] and [laughing]. Maximum 10,000 characters for this endpoint."
+    ),
+  voice_id: z
+    .string()
+    .min(1)
+    .describe(
+      "The voice to use for speech generation. Choose a preset voice name (such as Alicia, Aria, Callum, Charlotte, Adam, Bella) or enter any ElevenLabs voice ID. WaveSpeed default in UI: `Alicia`."
+    ),
+  stability: z
+    .number()
+    .min(0)
+    .max(1)
+    .optional()
+    .describe(
+      "How consistent the delivery stays, 0-1. Lower values allow more expressive variation; higher values favor consistency. WaveSpeed default: 0.5."
+    ),
+  similarity: z
+    .number()
+    .min(0)
+    .max(1)
+    .optional()
+    .describe(
+      "How closely the generated speech follows the selected voice, 0-1. Higher values increase voice similarity. WaveSpeed default: 0.75."
+    ),
+});

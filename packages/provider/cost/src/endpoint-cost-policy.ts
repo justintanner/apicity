@@ -679,6 +679,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
       "One upscaled image lists at $0.060 (2K, default), $0.140 (4K) or $0.400 (8K), whatever the output format",
   },
   {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
+      dotPath: "api.v3.elevenlabs.elevenV4Turbo",
+    },
+    tier: "expensive",
+    rationale:
+      "Text-to-speech lists at $0.040 per 1,000 characters ($0.00004–$0.400 across 1–10,000 characters)",
+  },
+  {
     match: { provider: "wavespeed" },
     tier: "prohibitive",
     rationale:

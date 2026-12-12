@@ -270,6 +270,17 @@ const seedreamV5p5OutputRates = {
   "3k": 0.079,
 };
 
+// WaveSpeed counts Unicode code points (runes) on `text` (1–10,000), as
+// confirmed by free POST /api/v3/model/price quotes on 2026-12-12: "😀" billed
+// 1 character ($0.00004), 10,000 emoji billed $0.40, and 10,001 refused.
+// Empty, missing, non-string or >10,000-character text fails closed.
+const elevenV4Characters = (p: Record<string, unknown>): number | undefined => {
+  const text = asString(p.text);
+  if (text === undefined) return undefined;
+  const count = Array.from(text).length;
+  return count >= 1 && count <= 10_000 ? count : undefined;
+};
+
 export const wavespeed: Record<string, ModelPricing> = {
   // base_price 100000 micros, discount_rate 95 on 2026-11-02. Formula:
   //   {"total_price": base_price * (resolution = "1080p" ? 2 :
@@ -2164,5 +2175,21 @@ export const wavespeed: Record<string, ModelPricing> = {
       url: "https://wavespeed.ai/models/bytedance/seedance-2.5-flash/reference-to-video",
       asOf: "2026-11-25",
     },
+  },
+  // base_price 40000 micros ($0.04 per 1,000 characters), discount_rate 100 on
+  // 2026-12-11 (re-verified 2026-12-12). The model page hides the formula
+  // behind formula_shape 4aadf7631e4bee2f with one price input, text, and
+  // llms.txt prices $0.04 per 1,000 input characters, prorated by text length.
+  // Free quotes (POST /api/v3/model/price) matched at 1, 2 (CJK), 1 (emoji
+  // code point), 6 ("Hello." = $0.00024), 10, 14 (with audio tag), 100, 1,000,
+  // 5,001 (emoji), and 10,000 characters ($0.40); voice_id, stability and
+  // similarity add nothing; empty, missing and 10,001-character text refused.
+  "elevenlabs/eleven-v4-turbo": {
+    kind: "perUnit",
+    unit: "characters",
+    units: elevenV4Characters,
+    select: [],
+    rates: { "": 0.00004 },
+    source: source("elevenlabs/eleven-v4-turbo", "2026-12-11"),
   },
 };

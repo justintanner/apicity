@@ -6625,6 +6625,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     ["POST api.v3.microsoft.maiImage2p7Flash.textToImage"]
   ),
   ...rows(
+    "wavespeed",
+    {
+      kind: "metered",
+      unit: "characters",
+      source: {
+        url: "https://wavespeed.ai/models/elevenlabs/eleven-v4-turbo",
+        asOf: "2026-12-11",
+      },
+    },
+    ["POST api.v3.elevenlabs.elevenV4Turbo"]
+  ),
+  ...rows(
     "x",
     {
       kind: "unpriced",

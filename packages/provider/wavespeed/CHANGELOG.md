@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.elevenlabs.elevenV4Turbo` (creating the `api.v3.elevenlabs` namespace) for ElevenLabs Eleven v4 Turbo text-to-speech: required `text` (1–10,000 characters, supporting expressive audio tags) and `voice_id` (preset voice name such as `Alicia` or ElevenLabs voice ID), plus optional `stability` (0–1, default 0.5) and `similarity` (0–1, default 0.75). (ac-4vftw5)
+
 - `api.v3.google.nanoBanana3.edit` (`WaveSpeedGoogleNanoBanana3EditRequestSchema`) accepts optional `mask_image` for masked editing of the first input image: the mask counts toward the 14-image limit (at most 13 entries in `images` with a mask), and `aspect_ratio` cannot be set together with `mask_image`. (ac-ry1nw2)
 
 - Add `api.v3.google.nanoBanana3.upscale` for Google Nano Banana 3 upscale: one `image` upscaled to `2k` (default), `4k` or `8k`, returned as `png` (default, keeps transparency) or `jpeg`. (ac-7k143w)

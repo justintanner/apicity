@@ -113,6 +113,12 @@ describe("MODEL_SLUGS", () => {
     expect(Object.keys(MODEL_DISPLAY.wavespeed).sort()).toEqual(
       Object.keys(PRICING.wavespeed).sort()
     );
+    expect(MODEL_SLUGS.wavespeed["elevenlabs/eleven-v4-turbo"]).toBe(
+      MODEL_SLUGS.elevenlabs.eleven_v4_turbo
+    );
+    expect(MODEL_DISPLAY.wavespeed["elevenlabs/eleven-v4-turbo"]).toBe(
+      "Eleven v4 Turbo"
+    );
   });
 
   it("registers a slug for every nunchux pricing entry", () => {

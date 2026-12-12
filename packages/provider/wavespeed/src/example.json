@@ -361,6 +361,15 @@
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.elevenlabs.elevenV4Turbo": {
+    "source": "wavespeed/elevenlabs-eleven-v4-turbo",
+    "payload": {
+      "text": "Hello.",
+      "voice_id": "Alicia"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST api.v3.google.geminiOmni1p1Flash.imageToVideo": {
     "source": "wavespeed/google-gemini-omni-1-1-flash-image-to-video",
     "payload": {

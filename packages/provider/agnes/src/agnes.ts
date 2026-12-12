@@ -36,10 +36,17 @@ function queryString(params: Record<string, string | undefined>): string {
   return text ? `?${text}` : "";
 }
 
+// Drops trailing slashes in one linear pass. A `/\/+$/` replace backtracks
+// quadratically on a caller's long run of slashes (CodeQL js/polynomial-redos).
+function trimTrailingSlashes(url: string): string {
+  let end = url.length;
+  while (end > 0 && url.charCodeAt(end - 1) === 47) end--;
+  return url.slice(0, end);
+}
+
 export function createAgnes(options: AgnesOptions = {}): AgnesProvider {
-  const baseURL = (options.baseURL ?? "https://apihub.agnes-ai.com").replace(
-    /\/+$/,
-    ""
+  const baseURL = trimTrailingSlashes(
+    options.baseURL ?? "https://apihub.agnes-ai.com"
   );
   const doFetch = options.fetch ?? fetch;
   const timeout = options.timeout ?? 180000;

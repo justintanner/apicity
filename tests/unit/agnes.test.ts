@@ -94,6 +94,21 @@ describe("agnes provider", () => {
     );
   });
 
+  it("trims a long run of trailing slashes from baseURL", async () => {
+    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
+    const agnes = createAgnes({
+      apiKey: "agnes-key",
+      baseURL: `https://agnes.test${"/".repeat(50_000)}`,
+      fetch,
+    });
+
+    await agnes.agnesapi(REQUEST);
+
+    expect(requests[0].url).toBe(
+      "https://agnes.test/agnesapi?video_id=video_YOUR_VIDEO_ID&model_name=agnes-video-3.0-preview"
+    );
+  });
+
   it("reads AGNES_AI_API_KEY when no apiKey is passed", async () => {
     vi.stubEnv("AGNES_AI_API_KEY", "env-key");
     const { requests, fetch } = capture(() => jsonResponse(COMPLETED));

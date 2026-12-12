@@ -660,6 +660,8 @@ export const MODEL_SLUGS = {
     "veo-3.0-fast-generate-001": "veo3f",
     "veo-2.0-generate-001": "veo2",
     "gemini-nano-banana-3": "nb3",
+    // Streaming speech recognition on the Live API WebSocket.
+    "gemini-transcribe-live-1": "geminitranscribelive1",
   },
 
   alibaba: {
@@ -1867,6 +1869,7 @@ export const MODEL_DISPLAY = {
     "veo-3.0-fast-generate-001": "Veo 3 Fast",
     "veo-2.0-generate-001": "Veo 2",
     "gemini-nano-banana-3": "Nano Banana 3",
+    "gemini-transcribe-live-1": "Gemini Transcribe Live 1",
   },
 
   alibaba: {

@@ -13,7 +13,7 @@ Apicity is a TypeScript monorepo of standalone API provider packages
 `@apicity/nunchux`, `@apicity/omkar`, `@apicity/wavespeed`, `@apicity/agnes`, `@apicity/elevenlabs`, `@apicity/s3`,
 `@apicity/b2`, `@apicity/dropbox`, `@apicity/dolthub`, `@apicity/meta`,
 `@apicity/telegram`, `@apicity/quo`, `@apicity/x`, `@apicity/youtube`,
-`@apicity/free-media-upload`, `@apicity/cost`, `@apicity/har`<!-- provider-inventory:providers:end -->). Each package is self-contained with a minimal dependency footprint: every provider depends on `zod` (endpoint `.schema` definitions), polymarket also depends on `viem` for EIP-712 order signing, and the OpenAI, xAI, and Alibaba Realtime/inference server transports use `ws`. Shared provider helpers are copied into packages as synced local source rather than consumed through workspace package dependencies. Based on [TetherAI](https://github.com/nbursa/TetherAI).
+`@apicity/free-media-upload`, `@apicity/cost`, `@apicity/har`<!-- provider-inventory:providers:end -->). Each package is self-contained with a minimal dependency footprint: every provider depends on `zod` (endpoint `.schema` definitions), polymarket also depends on `viem` for EIP-712 order signing, and the OpenAI, xAI, Alibaba, and Google Realtime/inference/Live server transports use `ws`. Shared provider helpers are copied into packages as synced local source rather than consumed through workspace package dependencies. Based on [TetherAI](https://github.com/nbursa/TetherAI).
 
 `@apicity/cost` is a dependency-free cross-provider helper: pure local USD cost/token estimation (`createCost`, `computeEstimate`, bundled rate tables), a committed frontier-model registry (`frontier`, `FRONTIER_TYPES`), plus the canonical OTP pay-gate (`withPaidGate`) source vendored into kie and xai.
 
@@ -433,9 +433,17 @@ Two invariants worth knowing:
 - **WebSocket-only endpoints** (no HTTP call at all):
   1. Add one hand-written row in `scripts/endpoint-docs.tsv`: `provider`,
      `dotPath`, `WS`, `wss://host/path`, docs URL. The `dotPath` mirrors the
-     URL path (kebab-case to camelCase) with no query string. Never run
-     `pnpm run endpoint-map` for it: that script rewrites method and URL to `?`
-     for any leaf it cannot derive.
+     URL path (kebab-case to camelCase) with no query string. Three cases the
+     kebab-case rule does not cover: a path segment that is literally `ws` is
+     left out (the provider's `ws` key stands for it, and the endpoint walker
+     drops every `ws` key); a segment that is a dotted gRPC service name
+     splits at each dot; and a PascalCase segment becomes camelCase. So
+     `/ws/google.cloud.aiplatform.v1.LlmBidiService/BidiGenerateContent` is
+     `google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent`. The dot
+     rule is for gRPC service names only: other dotted segments keep today's
+     mapping (`wan-3.0` is `wan3p0`, `swagger.json` is `swaggerJson`, `v25.0`
+     is `v25`). Never run `pnpm run endpoint-map` for it: that script rewrites
+     method and URL to `?` for any leaf it cannot derive.
   2. Expose an async callable at `provider.ws.<dotPath>` with `.schema`: the
      zod schema of the client message that names the model, carrying
      `// WS wss://host/path` and `// Docs: <url>` above it. The CLI resolver

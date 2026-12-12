@@ -5850,6 +5850,17 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     injected: [],
     derived: [],
   },
+  "google\tWS\tgoogle.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent": {
+    provider: "google",
+    method: "WS",
+    dotPath: "google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent",
+    positional: [
+      { placeholder: "location", param: "location", optional: false },
+    ],
+    fields: [],
+    injected: [],
+    derived: [],
+  },
   "google\tGET\tv1.projects.locations.global.interactions": {
     provider: "google",
     method: "GET",

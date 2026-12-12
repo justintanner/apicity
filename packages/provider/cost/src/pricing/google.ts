@@ -190,6 +190,22 @@ export const google: Record<string, ModelPricing> = {
     },
     { hasAudioToggle: false }
   ),
+  // Gemini Transcribe Live 1 over the Live API WebSocket: $2.50/1M audio
+  // input and $15.00/1M text output tokens (25 audio tokens per second). The
+  // Vertex pricing page has no row for this id on 2026-12-12 (it lists only
+  // Gemini 3.5 Transcribe Live); the rate is the Gemini API list price. The
+  // session's usageMetadata states the billed token counts by modality.
+  "gemini-transcribe-live-1": {
+    kind: "tokens",
+    rate: { input: 2.5, output: 15 },
+    modalityRates: {
+      audio: { input: 2.5 },
+    },
+    source: {
+      url: "https://aistudio.google.com/docs/pricing",
+      asOf: "2026-12-12",
+    },
+  },
   // Same token rates as Nano Banana 2.1; 1K/2K/4K/8K outputs consume
   // 1,120/1,680/3,780/11,340 image tokens. Read 2026-12-09.
   "gemini-nano-banana-3": {

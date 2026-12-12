@@ -69,7 +69,7 @@ describe("apicity frontier", () => {
       /^stt\s+speech-to-text\s+AA-WER v2\.2\s+2026-12-11\s+3\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
-      /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+2026-12-11\s+0\/10\s+wer \(%\)$/m
+      /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+2026-12-11\s+1\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
       /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+2026-12-11\s+4\/10\s+elo$/m
@@ -117,7 +117,7 @@ describe("apicity frontier", () => {
     expect(
       envelope.data.find((row) => row.type === "stt-streaming")
     ).toMatchObject({
-      models: "0/10",
+      models: "1/10",
       metric: {
         key: "wer",
         label: "WER (%)",
@@ -258,7 +258,7 @@ describe("apicity frontier", () => {
     });
   });
 
-  it("prints stt-streaming with its WER (%) column and all ten unmapped models", async () => {
+  it("prints stt-streaming with its WER (%) column, the websocket Gemini Transcribe Live 1 row, and nine unmapped models", async () => {
     const tty = capture();
     const alias = capture();
     await expect(
@@ -281,8 +281,14 @@ describe("apicity frontier", () => {
       /^rank\s+model\s+wer \(%\)\s+provider\s+dotPath\s+modelId\s+price\s+configured$/
     );
     expect(text).not.toContain("no data yet");
+    expect(text).toMatch(
+      /^3\s+Gemini Transcribe Live 1\s+2\.58%\s+google\s+google\.cloud\.aiplatform\.v1\.llmBidiService\.bidiGenerateContent \(websocket\)\s+gemini-transcribe-live-1\s+-\s+no$/m
+    );
     expect(text).toContain(
-      "not yet in apicity: Zoom Scribe V2.1 Pro Live, MAI-Transcribe-2-Streaming, Gemini Transcribe Live 1, Grok Voice Transcribe 2.0 (Streaming), ElevenLabs Scribe v3 Live, Rumble-2 Realtime, Muse Voice Transcribe, Cartesia Ink Preview (external endpoints), Cartesia Ink-2 (external endpoints), Cartesia Ink Preview (semantic endpoints)"
+      "not yet in apicity: Zoom Scribe V2.1 Pro Live, MAI-Transcribe-2-Streaming, Grok Voice Transcribe 2.0 (Streaming), ElevenLabs Scribe v3 Live, Rumble-2 Realtime, Muse Voice Transcribe, Cartesia Ink Preview (external endpoints), Cartesia Ink-2 (external endpoints), Cartesia Ink Preview (semantic endpoints)"
+    );
+    expect(text).toContain(
+      "Gemini Transcribe Live 1: WebSocket-only: open the session with connectGoogleBidiGenerateContent from @apicity/google/realtime"
     );
 
     const json = capture();
@@ -294,7 +300,20 @@ describe("apicity frontier", () => {
     ).resolves.toBe(0);
     expect(
       (JSON.parse(json.out.join("\n")) as { data: unknown[] }).data
-    ).toEqual([]);
+    ).toMatchObject([
+      {
+        rank: 3,
+        model: "Gemini Transcribe Live 1",
+        score: 2.58,
+        metric: "wer",
+        provider: "google",
+        dotPath:
+          "google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent",
+        modelId: "gemini-transcribe-live-1",
+        price: null,
+        transport: "websocket",
+      },
+    ]);
   });
 
   it("prints s2s and its realtime-voice alias with index scores, websocket transport, notes, and unmapped models", async () => {

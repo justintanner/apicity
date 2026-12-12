@@ -49,7 +49,12 @@ import {
   FalMurekaApiGenerateSongRequestSchema,
   FalXaiGrokVoiceRequestSchema,
 } from "@apicity/fal/zod";
-import { GOOGLE_INTERACTION_MODELS } from "@apicity/google";
+import {
+  GOOGLE_INTERACTION_MODELS,
+  GoogleBidiGenerateContentSetupMessageSchema,
+  GoogleLiveModelSchema,
+  googleLiveModelName,
+} from "@apicity/google";
 import { createWaveSpeed } from "@apicity/wavespeed";
 import { GoogleFlowVideosRequestSchema } from "@apicity/googleflow/zod";
 import {
@@ -280,7 +285,9 @@ const STT_STREAMING_SEED: ReadonlyArray<
   [9, "Cartesia Ink-2 (external endpoints)", "Cartesia", 3.17],
   [10, "Cartesia Ink Preview (semantic endpoints)", "Cartesia", 3.21],
 ];
-const STT_STREAMING_UNMAPPED = STT_STREAMING_SEED.map(([, model]) => model);
+const STT_STREAMING_UNMAPPED = STT_STREAMING_SEED.map(
+  ([, model]) => model
+).filter((model) => model !== "Gemini Transcribe Live 1");
 
 const S2S_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "Phonic 1.1 (High)", "Phonic", 90.1],
@@ -333,6 +340,15 @@ const ELEVENLABS_STT_MODELS = new Set<string>(
  */
 const ALIBABA_FUN_ASR_REALTIME_MODELS = new Set<string>(
   AlibabaFunAsrRealtimeModelSchema.options[0].options
+);
+
+/**
+ * Gemini Live model ids listed by name in the Vertex Live API schema. Its
+ * alias hatch accepts any id in the Gemini grammar, so the frontier registry
+ * checks only the listed ones.
+ */
+const GOOGLE_LIVE_MODELS = new Set<string>(
+  GoogleLiveModelSchema.options[0].options
 );
 
 /**
@@ -1302,6 +1318,24 @@ function liveRegistry() {
       return false;
     }
     if (type === "stt-streaming") {
+      if (entry.modelId === undefined) return false;
+      if (
+        entry.provider === "google" &&
+        entry.dotPath ===
+          "google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent"
+      ) {
+        return (
+          GOOGLE_LIVE_MODELS.has(entry.modelId) &&
+          GoogleBidiGenerateContentSetupMessageSchema.safeParse({
+            setup: {
+              model: googleLiveModelName(entry.modelId, {
+                project: "frontier",
+                location: "us",
+              }),
+            },
+          }).success
+        );
+      }
       return false;
     }
     if (type === "s2s") {
@@ -3272,7 +3306,20 @@ describe("frontier generated registry", () => {
         dotPath: "falAi.elevenlabs.speechToText.scribeV2",
       },
     ]);
-    expect(frontier("stt-streaming")).toEqual([]);
+    expect(frontier("stt-streaming")).toMatchObject([
+      {
+        type: "stt-streaming",
+        rank: 3,
+        model: "Gemini Transcribe Live 1",
+        score: 2.58,
+        provider: "google",
+        dotPath:
+          "google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent",
+        modelId: "gemini-transcribe-live-1",
+        transport: "websocket",
+        price: null,
+      },
+    ]);
     expect(frontier("s2s")).toMatchObject([
       {
         type: "s2s",

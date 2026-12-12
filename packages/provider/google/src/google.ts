@@ -1,6 +1,8 @@
 import { GoogleError } from "./types";
 import type { z } from "zod";
 import type {
+  GoogleBidiGenerateContentConnection,
+  GoogleBidiGenerateContentSessionOptions,
   GoogleCountTokensRequest,
   GoogleCountTokensResponse,
   GoogleFetchPredictOperationRequest,
@@ -18,6 +20,7 @@ import type {
   GoogleRetrieveUserQuotaSummaryResponse,
 } from "./types";
 import {
+  GoogleBidiGenerateContentSetupMessageSchema,
   GoogleCountTokensRequestSchema,
   GoogleFetchPredictOperationRequestSchema,
   GoogleInteractionCreateRequestSchema,
@@ -97,6 +100,35 @@ function parseWithSchema<TReq>(schema: z.ZodType<TReq>, req: TReq): TReq {
 
 const GOOGLE_NANO_BANANA_2_1_MODEL_ID = "gemini-nano-banana-2.1";
 const VERTEX_LOCATION_RE = /^[a-z0-9-]+$/;
+
+/**
+ * The resource name a Live API setup message names its model by:
+ * `projects/{project}/locations/{location}/publishers/google/models/{model}`
+ * for an OAuth session, `publishers/google/models/{model}` for an
+ * express-mode API key. The location must be the one the session dials.
+ */
+export function googleLiveModelName(
+  model: string,
+  scope?: { project: string; location: string }
+): string {
+  if (!model.trim() || model.includes("/")) {
+    throw new GoogleError(
+      "Google Live model ID must be a non-empty id such as 'gemini-transcribe-live-1'",
+      400
+    );
+  }
+  if (scope === undefined) return `publishers/google/models/${model}`;
+  if (!scope.project.trim() || scope.project.includes("/")) {
+    throw new GoogleError("Google Vertex project ID must not be empty", 400);
+  }
+  if (!VERTEX_LOCATION_RE.test(scope.location)) {
+    throw new GoogleError(
+      "Google Vertex location must be a non-empty region, multi-region or 'global' (e.g. 'us', 'us-central1')",
+      400
+    );
+  }
+  return `projects/${scope.project}/locations/${scope.location}/publishers/google/models/${model}`;
+}
 
 function assertValidProjectLocationModel(
   project: string,
@@ -673,6 +705,28 @@ export function createGoogle(opts: GoogleOptions): GoogleProvider {
     ),
   };
 
+  const wsV1LlmBidiService = {
+    // WS wss://{location}-aiplatform.googleapis.com/ws/google.cloud.aiplatform.v1.LlmBidiService/BidiGenerateContent
+    // Docs: https://docs.cloud.google.com/gemini/platform/models/live-api/start-manage-session
+    bidiGenerateContent: Object.assign(
+      async (
+        location: string,
+        options: GoogleBidiGenerateContentSessionOptions
+      ): Promise<GoogleBidiGenerateContentConnection> => {
+        // Loaded on first use so the main entry point never imports `ws`.
+        const { connectGoogleBidiGenerateContent } = await import("./realtime");
+        return connectGoogleBidiGenerateContent({
+          ...options,
+          location,
+          apiKey: opts.apiKey,
+          oauthToken: hasOAuthToken ? opts.oauthToken : undefined,
+          baseURL: opts.baseURL,
+        });
+      },
+      { schema: GoogleBidiGenerateContentSetupMessageSchema }
+    ),
+  };
+
   return attachExamples({
     v1: postV1,
     v1internal,
@@ -681,6 +735,13 @@ export function createGoogle(opts: GoogleOptions): GoogleProvider {
     },
     get: {
       v1: getV1,
+    },
+    ws: {
+      google: {
+        cloud: {
+          aiplatform: { v1: { llmBidiService: wsV1LlmBidiService } },
+        },
+      },
     },
   });
 }

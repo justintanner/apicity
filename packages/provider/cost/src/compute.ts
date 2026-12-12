@@ -1216,7 +1216,9 @@ function computeEstimateBase(req: EstimateRequest): CostEstimate {
             ? "Google Standard global multimodal video/image/text rates, snapshot 2026-11-22."
             : allowedModalities.image
               ? "Google Standard global multimodal image/text rates, snapshot 2026-11-21."
-              : "Google Standard global text rates, snapshot 2026-11-04; introductory prices have dated expiry in the bundled table.",
+              : allowedModalities.audio && googleEntry?.kind === "tokens"
+                ? `Google audio-input/text-output list rates, snapshot ${googleEntry.source.asOf}.`
+                : "Google Standard global text rates, snapshot 2026-11-04; introductory prices have dated expiry in the bundled table.",
         ],
       };
     }

@@ -3,6 +3,7 @@ import {
   computeEstimate,
   estimateEndpoint,
   extractActual,
+  PRICING,
   type CostHints,
 } from "@apicity/cost";
 
@@ -362,6 +363,47 @@ describe("deployment-aware pricing", () => {
       (17386 * 1.5 + 100 * 9 + 5793 * 17.5) / 1e6,
       12
     );
+  });
+  it("prices a Gemini Transcribe Live 1 session from its usageMetadata tokens", () => {
+    expect(PRICING.google["gemini-transcribe-live-1"]).toMatchObject({
+      kind: "tokens",
+      rate: { input: 2.5, output: 15 },
+      modalityRates: { audio: { input: 2.5 } },
+      source: {
+        url: "https://aistudio.google.com/docs/pricing",
+        asOf: "2026-12-12",
+      },
+    });
+    // The billed session in
+    // tests/fixtures/google-bidi-generate-content-transcribe-live-1.transcript.json
+    // reported 149 AUDIO prompt tokens and 18 TEXT candidate tokens.
+    const session = estimateEndpoint({
+      provider: "google",
+      method: "WS",
+      dotPath: "google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent",
+      endpoint: "gemini-transcribe-live-1",
+      payload: {},
+      costHints: { inputTokens: 149, audioInputTokens: 149, outputTokens: 18 },
+    });
+    expect(session.status).toBe("priced");
+    const estimate = computeEstimate({
+      provider: "google",
+      payload: { model: "gemini-transcribe-live-1" },
+      costHints: { inputTokens: 149, audioInputTokens: 149, outputTokens: 18 },
+    });
+    expect(estimate.warnings).toEqual([]);
+    expect(estimate.usd).toBeCloseTo((149 * 2.5 + 18 * 15) / 1e6, 12);
+    expect(estimate.notes).toContain(
+      "Google audio-input/text-output list rates, snapshot 2026-12-12."
+    );
+    // Audio input must be declared as audio, never priced at a text guess.
+    expect(
+      computeEstimate({
+        provider: "google",
+        payload: { model: "gemini-transcribe-live-1" },
+        costHints: { inputTokens: 149, outputTokens: 18 },
+      }).warnings.join()
+    ).toContain("costHints.audioInputTokens");
   });
   it("does not collapse conflicting regional prices into a scope rate", () => {
     expect(

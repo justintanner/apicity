@@ -52,6 +52,7 @@ import type {
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequest,
   WaveSpeedHeygenVideo1p0ImageToVideoRequest,
   WaveSpeedHeygenVideo1p0TextToVideoRequest,
+  WaveSpeedHeygenVoiceRequest,
   WaveSpeedKwaivgiKlingImageV4p0EditRequest,
   WaveSpeedKwaivgiKlingImageV4p0ImageSetRequest,
   WaveSpeedKwaivgiKlingImageV4p0LongImageRequest,
@@ -151,6 +152,7 @@ import {
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0ImageToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0TextToVideoRequestSchema,
+  WaveSpeedHeygenVoiceRequestSchema,
   WaveSpeedKwaivgiKlingImageV4p0EditRequestSchema,
   WaveSpeedKwaivgiKlingImageV4p0ImageSetRequestSchema,
   WaveSpeedKwaivgiKlingImageV4p0LongImageRequestSchema,
@@ -610,6 +612,21 @@ export function createWaveSpeed(
               { schema: WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema }
             ),
           },
+          // POST https://api.wavespeed.ai/api/v3/heygen/voice
+          // Docs: https://wavespeed.ai/models/heygen/voice
+          voice: Object.assign(
+            async (body: WaveSpeedHeygenVoiceRequest, signal?: AbortSignal) => {
+              return request<WaveSpeedPredictionResponse>(
+                "POST",
+                "/api/v3/heygen/voice",
+                body,
+                signal
+              );
+            },
+            {
+              schema: WaveSpeedHeygenVoiceRequestSchema,
+            }
+          ),
         },
         minimax: {
           h3: {

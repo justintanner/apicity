@@ -1927,6 +1927,7 @@ wavespeed	api.v3.google.nanoBanana3.upscale	POST	expensive	One upscaled image li
 wavespeed	api.v3.heygen.video1p0.imageToVideo	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy
 wavespeed	api.v3.heygen.video1p0.referenceToVideo	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy
 wavespeed	api.v3.heygen.video1p0.textToVideo	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy
+wavespeed	api.v3.heygen.voice	POST	expensive	Text-to-speech lists at $0.035 per 1,000 characters with a 1,000-character minimum ($0.035–$0.175 across 1–5,000 characters)
 wavespeed	api.v3.kwaivgi.klingImageV4p0.edit	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy
 wavespeed	api.v3.kwaivgi.klingImageV4p0.imageSet	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy
 wavespeed	api.v3.kwaivgi.klingImageV4p0.longImage	POST	expensive	One long page costs $0.238–$0.871 including up to three input images

@@ -711,6 +711,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
       "Speech-to-text lists at $0.010/min ($0.012/min with keyterms), 10 s minimum ($0.001667/$0.002) and 60 min cap ($0.600/$0.720)",
   },
   {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
+      dotPath: "api.v3.heygen.voice",
+    },
+    tier: "expensive",
+    rationale:
+      "Text-to-speech lists at $0.035 per 1,000 characters with a 1,000-character minimum ($0.035–$0.175 across 1–5,000 characters)",
+  },
+  {
     match: { provider: "wavespeed" },
     tier: "prohibitive",
     rationale:

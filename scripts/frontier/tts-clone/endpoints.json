@@ -14,6 +14,12 @@
       "dotPath": "heygen.heygenVoice",
       "pricingKey": "heygen/heygen-voice",
       "note": "Pass reference_audio_url to clone a single speaker (only the first 3 minutes are used); omitting it selects a public voice."
+    },
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.heygen.voice",
+      "pricingKey": "heygen/voice",
+      "note": "Pass reference_audio to clone a single speaker (only the first 3 minutes are used); omitting it selects a public voice. Minimum charge is 1,000 characters ($0.035) per request."
     }
   ],
   "HeyGen Voice Turbo": [

@@ -127,6 +127,10 @@ describe("MODEL_SLUGS", () => {
       MODEL_SLUGS.elevenlabs.scribe_v3
     );
     expect(MODEL_DISPLAY.wavespeed["elevenlabs/scribe-v3"]).toBe("Scribe v3");
+    expect(MODEL_SLUGS.wavespeed["heygen/voice"]).toBe(
+      MODEL_SLUGS.fal["heygen/heygen-voice"]
+    );
+    expect(MODEL_DISPLAY.wavespeed["heygen/voice"]).toBe("HeyGen Voice");
   });
 
   it("registers a slug for every nunchux pricing entry", () => {

@@ -282,6 +282,22 @@ const elevenV4Characters = (p: Record<string, unknown>): number | undefined => {
   return count >= 1 && count <= 10_000 ? count : undefined;
 };
 
+// WaveSpeed counts Unicode code points (runes) on `text` (1–5,000) for HeyGen
+// Voice ($0.035/1k chars) with a 1,000-character minimum per request ($0.035)
+// and exact prorating above 1,000 characters, confirmed by free POST
+// /api/v3/model/price quotes on 2026-12-12: 1–1,000 chars quoted $0.035, 1,001
+// ASCII/CJK/emoji quoted $0.035035, 2,501 emoji quoted $0.087535, 5,000
+// ASCII/emoji quoted $0.175, and empty or 5,001-character text refused. Empty,
+// missing, non-string or >5,000-character text fails closed.
+const heygenVoiceCharacters = (
+  p: Record<string, unknown>
+): number | undefined => {
+  const text = asString(p.text);
+  if (text === undefined) return undefined;
+  const count = Array.from(text).length;
+  return count >= 1 && count <= 5_000 ? Math.max(count, 1_000) : undefined;
+};
+
 // ElevenLabs Scribe v3 on WaveSpeed bills processed input audio duration with a
 // 10 s minimum ($0.001667 base / $0.002 with keyterms) and a 60 min (3,600 s)
 // cap. Because the request carries only an audio URL, callers pass
@@ -2248,5 +2264,26 @@ export const wavespeed: Record<string, ModelPricing> = {
       keyterms: 0.012 / 60,
     },
     source: source("elevenlabs/scribe-v3", "2026-12-11"),
+  },
+  // base_price 35000 micros ($0.035 per 1,000 characters, $0.035 minimum per
+  // request), discount_rate 100 on 2026-12-11 (survey catalog) and 2026-12-12
+  // (model page). The page hides the formula behind formula_shape
+  // 08eaa13d0b86b95e with one price input, text, and llms.txt documents $0.035
+  // per 1,000 input characters with a 1,000-character ($0.035) minimum per
+  // request and exact prorating above 1,000 characters (same rate for public
+  // voice and reference_audio cloning). Free quotes (POST /api/v3/model/price)
+  // on 2026-12-12 matched at 1, 6 ("Hello." = $0.035), 100, 999, 1,000
+  // ($0.035), 1,001 ASCII/CJK/emoji ($0.035035), 1,002 ($0.03507), 1,500
+  // ($0.0525 with or without reference_audio), 2,000 ($0.07), 2,501 emoji
+  // ($0.087535), and 5,000 ASCII/emoji ($0.175); voice, reference_audio,
+  // language and expressiveness_boost add nothing; empty and 5,001-character
+  // text refused.
+  "heygen/voice": {
+    kind: "perUnit",
+    unit: "characters",
+    units: heygenVoiceCharacters,
+    select: [],
+    rates: { "": 0.000035 },
+    source: source("heygen/voice", "2026-12-11"),
   },
 };

@@ -54,6 +54,7 @@ import type {
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0ImageToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0TextToVideoRequestSchema,
+  WaveSpeedHeygenVoiceRequestSchema,
   WaveSpeedKwaivgiKlingImageV4p0EditRequestSchema,
   WaveSpeedKwaivgiKlingImageV4p0ImageSetRequestSchema,
   WaveSpeedKwaivgiKlingImageV4p0LongImageRequestSchema,
@@ -410,8 +411,21 @@ export interface WaveSpeedHeygenVideo1p0Namespace {
   imageToVideo: WaveSpeedHeygenVideo1p0ImageToVideoMethod;
   referenceToVideo: WaveSpeedHeygenVideo1p0ReferenceToVideoMethod;
 }
+export type WaveSpeedHeygenVoiceRequest = z.input<
+  typeof WaveSpeedHeygenVoiceRequestSchema
+>;
+
+/** A model submit answers at once; poll `api.v3.predictions.result`. */
+export interface WaveSpeedHeygenVoiceNamespace {
+  (
+    request: WaveSpeedHeygenVoiceRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedHeygenVoiceRequestSchema;
+}
 export interface WaveSpeedHeygenNamespace {
   video1p0: WaveSpeedHeygenVideo1p0Namespace;
+  voice: WaveSpeedHeygenVoiceNamespace;
 }
 
 export type WaveSpeedMinimaxH3TextToVideoRequest = z.input<

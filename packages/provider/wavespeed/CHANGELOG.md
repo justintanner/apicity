@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.heygen.voice` as a callable namespace under `api.v3.heygen` (`WaveSpeedHeygenVoiceNamespace`, `WaveSpeedHeygenVoiceRequestSchema`) for HeyGen Voice text-to-speech and instant voice cloning: required `text` (1–5,000 characters), optional `voice` (24 public voices, default `Jonah`), optional `reference_audio` (public HTTP(S) recording of a single speaker to clone; only the first 3 minutes are used), optional `language` (39 language codes), and optional `expressiveness_boost` (0–1, default 1). (ac-kbsuaf)
+
 - Add `api.v3.elevenlabs.elevenV4` under `api.v3.elevenlabs` for ElevenLabs Eleven v4 text-to-speech (`WaveSpeedElevenlabsElevenV4RequestSchema`, the same fields as `elevenV4Turbo`, since WaveSpeed publishes an identical request schema): required `text` (1–10,000 characters, supporting expressive audio tags) and `voice_id` (preset voice name such as `Alicia` or ElevenLabs voice ID), plus optional `stability` (0–1, default 0.5) and `similarity` (0–1, default 0.75). (ac-lzulgp)
 
 - Add `api.v3.elevenlabs.scribeV3` under `api.v3.elevenlabs` for ElevenLabs Scribe v3 speech-to-text: required public `audio` URL plus optional `language_code` (ISO-639-1/3), `secondary_language_codes` (up to 100), `numbers_format` (`digits` or `words`), `diarize` (default `false`), `tag_audio_events` (default `true`), and `keyterms` (up to 100 hints, 1–49 characters and at most 5 words each). Completed predictions return a structured transcription object in `outputs` with `text`, `language_code`, `language_probability`, `audio_duration_secs`, `transcription_id`, and word-level timestamps. (ac-h0c4po)

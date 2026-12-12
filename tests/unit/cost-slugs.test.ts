@@ -119,6 +119,10 @@ describe("MODEL_SLUGS", () => {
     expect(MODEL_DISPLAY.wavespeed["elevenlabs/eleven-v4-turbo"]).toBe(
       "Eleven v4 Turbo"
     );
+    expect(MODEL_SLUGS.wavespeed["elevenlabs/scribe-v3"]).toBe(
+      MODEL_SLUGS.elevenlabs.scribe_v3
+    );
+    expect(MODEL_DISPLAY.wavespeed["elevenlabs/scribe-v3"]).toBe("Scribe v3");
   });
 
   it("registers a slug for every nunchux pricing entry", () => {

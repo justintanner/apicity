@@ -691,6 +691,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
       "Text-to-speech lists at $0.040 per 1,000 characters ($0.00004–$0.400 across 1–10,000 characters)",
   },
   {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
+      dotPath: "api.v3.elevenlabs.scribeV3",
+    },
+    tier: "expensive",
+    rationale:
+      "Speech-to-text lists at $0.010/min ($0.012/min with keyterms), 10 s minimum ($0.001667/$0.002) and 60 min cap ($0.600/$0.720)",
+  },
+  {
     match: { provider: "wavespeed" },
     tier: "prohibitive",
     rationale:

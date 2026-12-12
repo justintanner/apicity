@@ -1,0 +1,412 @@
+{
+  "asOf": "2026-12-11",
+  "verifiedOn": "2026-12-12",
+  "model": "elevenlabs/scribe-v3",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/elevenlabs/scribe-v3",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "audio": {
+        "description": "Public direct URL of the audio file. Upload a file or supply a URL.",
+        "minLength": 1,
+        "pattern": "^https?://",
+        "type": "string",
+        "x-accept": "audio/*",
+        "x-ui-component": "uploader"
+      },
+      "diarize": {
+        "default": false,
+        "description": "Identify different speakers.",
+        "type": "boolean"
+      },
+      "keyterms": {
+        "default": [],
+        "description": "Up to 100 recognition hints, each under 50 characters and at most 5 words. Additional charge applies.",
+        "items": {
+          "maxLength": 49,
+          "minLength": 1,
+          "pattern": "^[^\\s<>{}\\[\\]\\\\]+(?:\\s+[^\\s<>{}\\[\\]\\\\]+){0,4}$",
+          "type": "string"
+        },
+        "maxItems": 100,
+        "type": "array",
+        "x-ui-component": "array"
+      },
+      "language_code": {
+        "description": "ISO-639-1 or ISO-639-3 language code. Omit for automatic detection.",
+        "pattern": "^[a-z]{2,3}$",
+        "type": "string",
+        "x-placeholder": "Auto-detect; search or enter a language code",
+        "x-suggestions": [
+          "en",
+          "zh",
+          "ja",
+          "ko",
+          "es",
+          "fr",
+          "de",
+          "pt",
+          "ru",
+          "ar",
+          "hi",
+          "afr",
+          "amh",
+          "ara",
+          "hye",
+          "asm",
+          "ast",
+          "aze",
+          "bel",
+          "ben",
+          "bos",
+          "bul",
+          "mya",
+          "yue",
+          "cat",
+          "ceb",
+          "nya",
+          "hrv",
+          "ces",
+          "dan",
+          "nld",
+          "eng",
+          "est",
+          "fil",
+          "fin",
+          "fra",
+          "ful",
+          "glg",
+          "lug",
+          "kat",
+          "deu",
+          "ell",
+          "guj",
+          "hau",
+          "heb",
+          "hin",
+          "hun",
+          "isl",
+          "ibo",
+          "ind",
+          "gle",
+          "ita",
+          "jpn",
+          "jav",
+          "kea",
+          "kan",
+          "kaz",
+          "khm",
+          "kor",
+          "kur",
+          "kir",
+          "lao",
+          "lav",
+          "lin",
+          "lit",
+          "luo",
+          "ltz",
+          "mkd",
+          "msa",
+          "mal",
+          "mlt",
+          "zho",
+          "mri",
+          "mar",
+          "mon",
+          "nep",
+          "nso",
+          "nor",
+          "oci",
+          "ori",
+          "pus",
+          "fas",
+          "pol",
+          "por",
+          "pan",
+          "ron",
+          "rus",
+          "srp",
+          "sna",
+          "snd",
+          "sin",
+          "slk",
+          "slv",
+          "som",
+          "spa",
+          "swa",
+          "swe",
+          "tam",
+          "tgk",
+          "tel",
+          "tha",
+          "tur",
+          "ukr",
+          "umb",
+          "urd",
+          "uzb",
+          "vie",
+          "cym",
+          "wol",
+          "xho",
+          "yor",
+          "zul"
+        ],
+        "x-ui-component": "command"
+      },
+      "numbers_format": {
+        "description": "Write numbers as digits (42) or words (forty-two). Omit to use the model default.",
+        "enum": ["digits", "words"],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "secondary_language_codes": {
+        "description": "Up to 100 additional ISO-639-1 or ISO-639-3 language codes expected in the audio, alongside language_code. Omit when not needed.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 100,
+        "type": "array",
+        "x-ui-component": "array"
+      },
+      "tag_audio_events": {
+        "default": true,
+        "description": "Include audio events such as laughter.",
+        "type": "boolean"
+      }
+    },
+    "required": ["audio"],
+    "type": "object",
+    "x-order-properties": [
+      "audio",
+      "language_code",
+      "secondary_language_codes",
+      "numbers_format",
+      "diarize",
+      "tag_audio_events",
+      "keyterms"
+    ]
+  },
+  "pageUrl": "https://wavespeed.ai/models/elevenlabs/scribe-v3",
+  "page": {
+    "model_uuid": "elevenlabs/scribe-v3",
+    "base_price": 10000,
+    "min_price": 167,
+    "discount_rate": 100,
+    "formula_shape": "f42c019614d76d95",
+    "variable_price": true,
+    "price_unit": "second",
+    "price_inputs": ["audio", "keyterms"]
+  },
+  "llmsPricing": "Pricing is based on the processed input audio duration: $0.01/min (60 s) without keyterms, $0.012/min (1.2x) with one or more keyterms regardless of count. Minimum billable duration is 10 seconds ($0.001667 without keyterms, $0.002 with keyterms). Audio longer than 10 seconds is charged proportionally; only the first 60 minutes ($0.60 / $0.72) are processed and billed.",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 100,
+  "quotes": [
+    {
+      "case": "dialog.mp3 minimal (5.952 s, 10 s minimum)",
+      "audio": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+      "durationSeconds": 5.952,
+      "price": 0.001667,
+      "discounted_price": 0.001667
+    },
+    {
+      "case": "dialog.mp3 empty keyterms (5.952 s, 10 s minimum)",
+      "audio": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+      "keyterms": [],
+      "durationSeconds": 5.952,
+      "price": 0.001667,
+      "discounted_price": 0.001667
+    },
+    {
+      "case": "dialog.mp3 1 keyterm (5.952 s, 10 s minimum, 1.2x)",
+      "audio": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+      "keyterms": ["apicity"],
+      "durationSeconds": 5.952,
+      "price": 0.002,
+      "discounted_price": 0.002
+    },
+    {
+      "case": "dialog.mp3 2 keyterms (5.952 s, 10 s minimum, 1.2x)",
+      "audio": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+      "keyterms": ["apicity", "scribe"],
+      "durationSeconds": 5.952,
+      "price": 0.002,
+      "discounted_price": 0.002
+    },
+    {
+      "case": "dialog.mp3 all non-pricing options (5.952 s, 10 s minimum)",
+      "audio": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+      "language_code": "eng",
+      "secondary_language_codes": ["spa"],
+      "numbers_format": "digits",
+      "diarize": true,
+      "tag_audio_events": false,
+      "durationSeconds": 5.952,
+      "price": 0.001667,
+      "discounted_price": 0.001667
+    },
+    {
+      "case": "tone.mp3 minimal (<10 s minimum)",
+      "audio": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/tone.mp3",
+      "durationSeconds": 1,
+      "price": 0.001667,
+      "discounted_price": 0.001667
+    },
+    {
+      "case": "tone.mp3 1 keyterm (<10 s minimum, 1.2x)",
+      "audio": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/tone.mp3",
+      "keyterms": ["tone"],
+      "durationSeconds": 1,
+      "price": 0.002,
+      "discounted_price": 0.002
+    },
+    {
+      "case": "music-sample.wav minimal (12.0 s proportional)",
+      "audio": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/music-sample.wav",
+      "durationSeconds": 12,
+      "price": 0.002,
+      "discounted_price": 0.002
+    },
+    {
+      "case": "music-sample.wav 1 keyterm (12.0 s proportional, 1.2x)",
+      "audio": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/music-sample.wav",
+      "keyterms": ["piano"],
+      "durationSeconds": 12,
+      "price": 0.0024,
+      "discounted_price": 0.0024
+    },
+    {
+      "case": "music-sample.wav 3 keyterms (12.0 s proportional, 1.2x)",
+      "audio": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/music-sample.wav",
+      "keyterms": ["piano", "ambient", "solo"],
+      "durationSeconds": 12,
+      "price": 0.0024,
+      "discounted_price": 0.0024
+    }
+  ],
+  "refused": [
+    {
+      "case": "empty audio",
+      "payload": {
+        "audio": ""
+      },
+      "status": 400,
+      "code": 400,
+      "message": "field \"audio\" must be at least 1 character(s), got string \"\"; please provide a longer value"
+    },
+    {
+      "case": "non-http audio",
+      "payload": {
+        "audio": "ftp://example.com/a.mp3"
+      },
+      "status": 400,
+      "code": 400,
+      "message": "field \"audio\" must match pattern \"^https?://\", got string \"ftp://example.com/a.mp3\"; please send a value matching the pattern"
+    },
+    {
+      "case": "keyterm empty string",
+      "payload": {
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+        "keyterms": [""]
+      },
+      "status": 400,
+      "code": 400,
+      "message": "field \"keyterms.0\" must be at least 1 character(s), got string \"\"; please provide a longer value"
+    },
+    {
+      "case": "keyterm 50 characters",
+      "payload": {
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+        "keyterms": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+      },
+      "status": 400,
+      "code": 400,
+      "message": "field \"keyterms.0\" must be at most 49 character(s), got string \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"; please provide a shorter value"
+    },
+    {
+      "case": "keyterm 6 words",
+      "payload": {
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+        "keyterms": ["one two three four five six"]
+      },
+      "status": 400,
+      "code": 400,
+      "message": "field \"keyterms.0\" must match pattern \"^[^\\\\s<>{}\\\\[\\\\]\\\\\\\\]+(?:\\\\s+[^\\\\s<>{}\\\\[\\\\]\\\\\\\\]+){0,4}$\", got string \"one two three four five six\"; please send a value matching the pattern"
+    },
+    {
+      "case": "keyterm angle bracket",
+      "payload": {
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+        "keyterms": ["<bad>"]
+      },
+      "status": 400,
+      "code": 400,
+      "message": "field \"keyterms.0\" must match pattern \"^[^\\\\s<>{}\\\\[\\\\]\\\\\\\\]+(?:\\\\s+[^\\\\s<>{}\\\\[\\\\]\\\\\\\\]+){0,4}$\", got string \"<bad>\"; please send a value matching the pattern"
+    },
+    {
+      "case": "keyterm curly brace",
+      "payload": {
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+        "keyterms": ["{bad}"]
+      },
+      "status": 400,
+      "code": 400,
+      "message": "field \"keyterms.0\" must match pattern \"^[^\\\\s<>{}\\\\[\\\\]\\\\\\\\]+(?:\\\\s+[^\\\\s<>{}\\\\[\\\\]\\\\\\\\]+){0,4}$\", got string \"{bad}\"; please send a value matching the pattern"
+    },
+    {
+      "case": "keyterm square bracket",
+      "payload": {
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+        "keyterms": ["[bad]"]
+      },
+      "status": 400,
+      "code": 400,
+      "message": "field \"keyterms.0\" must match pattern \"^[^\\\\s<>{}\\\\[\\\\]\\\\\\\\]+(?:\\\\s+[^\\\\s<>{}\\\\[\\\\]\\\\\\\\]+){0,4}$\", got string \"[bad]\"; please send a value matching the pattern"
+    },
+    {
+      "case": "keyterm backslash",
+      "payload": {
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+        "keyterms": ["bad\\word"]
+      },
+      "status": 400,
+      "code": 400,
+      "message": "field \"keyterms.0\" must match pattern \"^[^\\\\s<>{}\\\\[\\\\]\\\\\\\\]+(?:\\\\s+[^\\\\s<>{}\\\\[\\\\]\\\\\\\\]+){0,4}$\", got string \"bad\\\\word\"; please send a value matching the pattern"
+    },
+    {
+      "case": "keyterms 101 items",
+      "repeatItem": "k",
+      "count": 101,
+      "status": 400,
+      "code": 400,
+      "message": "field \"keyterms\" must contain at most 100 item(s), got array of length 101; please remove items"
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "missing audio",
+      "status": 200,
+      "price": 0.001667
+    },
+    {
+      "case": "language_code 4 chars",
+      "status": 200,
+      "price": 0.001667
+    },
+    {
+      "case": "language_code uppercase",
+      "status": 200,
+      "price": 0.001667
+    },
+    {
+      "case": "numbers_format roman",
+      "status": 200,
+      "price": 0.001667
+    },
+    {
+      "case": "secondary_language_codes 101 items",
+      "status": 200,
+      "price": 0.001667
+    }
+  ]
+}

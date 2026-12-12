@@ -729,6 +729,26 @@ function wavespeedLeafClonesVoice(
 }
 
 /**
+ * A WaveSpeed speech-to-text leaf takes `audio` (without a TTS `text` input)
+ * and documents transcription (`elevenlabs/scribe-v3` carries no `stt` or
+ * `speech-to-text` keyword in its path).
+ */
+function wavespeedLeafTranscribesSpeech(
+  wavespeed: Record<string, unknown>,
+  dotPath: string
+): boolean {
+  const schema = resolveEndpointFn(wavespeed, "POST", dotPath)?.schema;
+  if (schema === undefined) return false;
+  const json = zodToJsonSchema(schema);
+  const inputs = Object.keys((json.properties ?? {}) as JsonSchema);
+  return (
+    inputs.includes("audio") &&
+    !inputs.includes("text") &&
+    /\btranscrib/i.test(JSON.stringify(json))
+  );
+}
+
+/**
  * A fal leaf documents text-to-image when the request schema `apicity
  * describe` prints takes a prompt and an image count or size, and no media
  * input: GPT Image 2's `openai/gpt-image-2` names no type in its path.
@@ -1405,6 +1425,11 @@ function liveRegistry() {
         )) ||
         (type === "tts" &&
           wavespeedLeafSynthesizesSpeech(
+            wavespeed as unknown as Record<string, unknown>,
+            entry.dotPath
+          )) ||
+        (type === "stt" &&
+          wavespeedLeafTranscribesSpeech(
             wavespeed as unknown as Record<string, unknown>,
             entry.dotPath
           ))));
@@ -2778,11 +2803,20 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
     ).toEqual([]);
     expect(resolutionProblems("s2s", s2s.endpointMap, ctx)).toEqual([]);
 
+    const wavespeed = createWaveSpeed({
+      apiKey: "frontier",
+    }) as unknown as Record<string, unknown>;
     for (const entries of Object.values(stt.endpointMap)) {
       for (const entry of entries) {
         if (entry.provider === "fal") {
           expect(
             falLeafTranscribesSpeech(fal, entry.dotPath),
+            entry.dotPath
+          ).toBe(true);
+        }
+        if (entry.provider === "wavespeed") {
+          expect(
+            wavespeedLeafTranscribesSpeech(wavespeed, entry.dotPath),
             entry.dotPath
           ).toBe(true);
         }
@@ -2810,6 +2844,15 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
     expect(falLeafTranscribesSpeech(fal, "elevenlabs.tts.elevenV4")).toBe(
       false
     );
+    expect(
+      wavespeedLeafTranscribesSpeech(
+        wavespeed,
+        "api.v3.elevenlabs.elevenV4Turbo"
+      )
+    ).toBe(false);
+    expect(
+      wavespeedLeafSynthesizesSpeech(wavespeed, "api.v3.elevenlabs.scribeV3")
+    ).toBe(false);
     expect(
       resolutionProblems(
         "s2s",
@@ -2880,6 +2923,11 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
         dotPath: "v1.speechToText",
         modelId: "scribe_v3",
       },
+      {
+        provider: "wavespeed",
+        dotPath: "api.v3.elevenlabs.scribeV3",
+        pricingKey: "elevenlabs/scribe-v3",
+      },
     ]);
     expect(
       frontierPrice({
@@ -2888,6 +2936,17 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
         modelId: "scribe_v3",
       })
     ).toMatchObject({ unit: "seconds", min: 0.0000555556, max: 0.0000555556 });
+    expect(
+      frontierPrice({
+        provider: "wavespeed",
+        dotPath: "api.v3.elevenlabs.scribeV3",
+        pricingKey: "elevenlabs/scribe-v3",
+      })
+    ).toMatchObject({
+      unit: "seconds",
+      min: 0.0001666667,
+      max: 0.0002,
+    });
 
     expect(
       frontierPrice({
@@ -3183,6 +3242,14 @@ describe("frontier generated registry", () => {
       },
       {
         type: "stt",
+        rank: 3,
+        model: "Scribe v3",
+        score: 1.95,
+        provider: "wavespeed",
+        dotPath: "api.v3.elevenlabs.scribeV3",
+      },
+      {
+        type: "stt",
         rank: 8,
         model: "Scribe v2",
         score: 2.18,
@@ -3284,10 +3351,12 @@ describe("frontier generated registry", () => {
     expect(sttSection).toContain("2.18%");
     expect(sttSection).toContain("elevenlabs `scribe_v2`");
     expect(sttSection).toContain("elevenlabs `scribe_v3`");
+    expect(sttSection).toContain("wavespeed `api.v3.elevenlabs.scribeV3`");
     expect(sttSection).toContain(
       "fal `falAi.elevenlabs.speechToText.scribeV2`"
     );
     expect(sttSection).toContain("0.0000555556 USD/s");
+    expect(sttSection).toContain("0.0001666667-0.0002 USD/s");
     expect(sttSection).toContain("0.0001333333-0.0001733333 USD/s");
     expect(sttSection).toContain("2.44%");
     expect(sttSection).toContain("Zoom Scribe V2.1 Pro Live");

@@ -386,6 +386,14 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "expensive",
     "runByDefault": false
   },
+  "POST api.v3.elevenlabs.scribeV3": {
+    "source": "wavespeed/elevenlabs-scribe-v3",
+    "payload": {
+      "audio": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST api.v3.google.geminiOmni1p1Flash.imageToVideo": {
     "source": "wavespeed/google-gemini-omni-1-1-flash-image-to-video",
     "payload": {

@@ -3384,3 +3384,63 @@ export const WaveSpeedElevenlabsElevenV4TurboRequestSchema = z.object({
       "How closely the generated speech follows the selected voice, 0-1. Higher values increase voice similarity. WaveSpeed default: 0.75."
     ),
 });
+
+// elevenlabs/scribe-v3, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/elevenlabs/scribe-v3, read
+// 2026-12-11 and re-verified 2026-12-12). Free /api/v3/model/price quotes
+// confirmed `audio` and `keyterms` are the price inputs ($0.01/min base,
+// $0.012/min with 1+ keyterms, 10 s minimum, 60 min cap); empty or non-HTTP(S)
+// audio and invalid keyterms (empty, >49 chars, >5 words, disallowed chars,
+// >100 items) returned 400.
+export const WaveSpeedElevenlabsScribeV3RequestSchema = z.object({
+  audio: z
+    .string()
+    .min(1)
+    .regex(/^https?:\/\//)
+    .describe(
+      "Public direct URL of the audio file to transcribe. Upload a file or supply a URL."
+    ),
+  language_code: z
+    .string()
+    .regex(/^[a-z]{2,3}$/)
+    .optional()
+    .describe(
+      "ISO-639-1 or ISO-639-3 language code (2-3 lowercase ASCII letters). Omit for automatic detection."
+    ),
+  secondary_language_codes: z
+    .array(z.string())
+    .max(100)
+    .optional()
+    .describe(
+      "Up to 100 additional ISO-639-1 or ISO-639-3 language codes expected in the audio, alongside language_code. Omit when not needed."
+    ),
+  numbers_format: z
+    .enum(["digits", "words"])
+    .optional()
+    .describe(
+      "Write numbers as digits (42) or words (forty-two). Omit to use the model default."
+    ),
+  diarize: z
+    .boolean()
+    .optional()
+    .describe("Identify different speakers. WaveSpeed default: false."),
+  tag_audio_events: z
+    .boolean()
+    .optional()
+    .describe(
+      "Include audio events such as laughter. WaveSpeed default: true."
+    ),
+  keyterms: z
+    .array(
+      z
+        .string()
+        .min(1)
+        .max(49)
+        .regex(/^[^\s<>{}[\]\\]+(?:\s+[^\s<>{}[\]\\]+){0,4}$/)
+    )
+    .max(100)
+    .optional()
+    .describe(
+      "Up to 100 recognition hints, each under 50 characters and at most 5 words. Additional charge applies (1.2x). WaveSpeed default: []."
+    ),
+});

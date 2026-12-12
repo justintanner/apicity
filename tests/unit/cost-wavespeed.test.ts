@@ -2096,3 +2096,129 @@ describe("wavespeed elevenlabs/eleven-v4-turbo", () => {
     expect(result.usd).toBe(0);
   });
 });
+
+describe("wavespeed elevenlabs/scribe-v3", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/elevenlabs-scribe-v3-2026-12-12.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    asOf: string;
+    discount_rate: number;
+    page: {
+      base_price: number;
+      min_price: number;
+      price_unit: string;
+      price_inputs: string[];
+    };
+    quotes: {
+      case: string;
+      audio: string;
+      keyterms?: string[];
+      language_code?: string;
+      secondary_language_codes?: string[];
+      numbers_format?: string;
+      diarize?: boolean;
+      tag_audio_events?: boolean;
+      durationSeconds: number;
+      price: number;
+      discounted_price: number;
+    }[];
+  };
+
+  it("prices audio and keyterms at $0.01/min ($0.012/min with keyterms)", () => {
+    expect(evidence.page.price_inputs).toEqual(["audio", "keyterms"]);
+    expect(evidence.page.base_price / 1e6).toBe(0.01);
+    expect(evidence.page.price_unit).toBe("second");
+    expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
+      url: "https://wavespeed.ai/models/elevenlabs/scribe-v3",
+      asOf: "2026-12-11",
+    });
+  });
+
+  // Free quotes (POST /api/v3/model/price) read 2026-12-12, list price.
+  // WaveSpeed rounds quotes to micro-USD (e.g. 10 s = $0.001667 vs 10/6000).
+  it.each(evidence.quotes)(
+    "matches the $price quote for $case",
+    ({ case: _case, durationSeconds, price, discounted_price, ...payload }) => {
+      const result = estimate(evidence.model, payload, { durationSeconds });
+      expect(result.warnings).toEqual([]);
+      expect(Math.abs(result.usd - price)).toBeLessThanOrEqual(1e-6);
+      expect(
+        Math.abs((result.usd * evidence.discount_rate) / 100 - discounted_price)
+      ).toBeLessThanOrEqual(1e-6);
+    }
+  );
+
+  it("applies the 10 s floor, proportional scaling, 1.2x keyterms surcharge, and 60 min cap", () => {
+    const audio = evidence.quotes[0].audio;
+    expect(
+      estimate(evidence.model, { audio }, { durationSeconds: 2 }).usd
+    ).toBeCloseTo(0.01 / 6, 9);
+    expect(
+      estimate(
+        evidence.model,
+        { audio, keyterms: ["a"] },
+        { durationSeconds: 2 }
+      ).usd
+    ).toBeCloseTo(0.002, 9);
+    expect(
+      estimate(evidence.model, { audio }, { durationSeconds: 30 }).usd
+    ).toBeCloseTo(0.005, 9);
+    expect(
+      estimate(
+        evidence.model,
+        { audio, keyterms: ["a"] },
+        { durationSeconds: 30 }
+      ).usd
+    ).toBeCloseTo(0.006, 9);
+    expect(
+      estimate(evidence.model, { audio }, { durationSeconds: 60 }).usd
+    ).toBeCloseTo(0.01, 9);
+    expect(
+      estimate(
+        evidence.model,
+        { audio, keyterms: ["a", "b"] },
+        { durationSeconds: 60 }
+      ).usd
+    ).toBeCloseTo(0.012, 9);
+    expect(
+      estimate(evidence.model, { audio }, { durationSeconds: 3600 }).usd
+    ).toBeCloseTo(0.6, 9);
+    expect(
+      estimate(
+        evidence.model,
+        { audio, keyterms: ["a"] },
+        { durationSeconds: 7200 }
+      ).usd
+    ).toBeCloseTo(0.72, 9);
+  });
+
+  it("prices the recorded dialog.mp3 payload at the $0.001667 wallet delta", () => {
+    const result = estimate(
+      evidence.model,
+      { audio: evidence.quotes[0].audio },
+      { durationSeconds: 5.9520625 }
+    );
+    expect(result.warnings).toEqual([]);
+    expect(Math.abs(result.usd - 0.001667)).toBeLessThanOrEqual(1e-6);
+  });
+
+  it.each([
+    ["omitted costHints", undefined],
+    ["zero durationSeconds", { durationSeconds: 0 }],
+    ["negative durationSeconds", { durationSeconds: -5 }],
+    ["NaN durationSeconds", { durationSeconds: Number.NaN }],
+  ])("fails closed on %s", (_label, hints) => {
+    const result = estimate(
+      evidence.model,
+      { audio: evidence.quotes[0].audio },
+      hints
+    );
+    expect(result.warnings).toHaveLength(1);
+    expect(result.warnings[0]).toContain("costHints.durationSeconds");
+    expect(result.usd).toBe(0);
+  });
+});

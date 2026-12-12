@@ -20,6 +20,9 @@ export const WAVESPEED_VIDEO =
 /** tests/fixtures/seedance-ref.mp4: 4.0 s of colour bars and tone. */
 export const WAVESPEED_VIDEO_4S =
   "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4";
+/** tests/fixtures/dialog.mp3: 5.95 s of spoken English dialogue. */
+export const WAVESPEED_AUDIO =
+  "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3";
 
 const TERMINAL = new Set([
   "completed",
@@ -63,7 +66,8 @@ export async function recordWaveSpeed<T>(
   submit: (payload: T) => Promise<WaveSpeedPredictionResponse>,
   payload: T,
   recording: string,
-  modelId: string
+  modelId: string,
+  options?: { expectUrlOutput?: boolean }
 ): Promise<WaveSpeedPrediction> {
   const submitted = await submit(payload);
   // False when the submit replayed: a resumed run sent nothing.
@@ -111,7 +115,11 @@ export async function recordWaveSpeed<T>(
   ).toBe("completed");
   expect(prediction.id).toBe(id);
   expect(prediction.model).toBe(modelId);
-  expect(prediction.outputs?.[0]).toMatch(/^https:\/\//);
+  if (options?.expectUrlOutput === false) {
+    expect(prediction.outputs?.length).toBeGreaterThan(0);
+  } else {
+    expect(prediction.outputs?.[0]).toMatch(/^https:\/\//);
+  }
   if (live || lastExchangeWasLive(recording))
     console.log(
       JSON.stringify({ recording, prediction: id, timings: prediction.timings })

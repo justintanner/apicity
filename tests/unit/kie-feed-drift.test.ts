@@ -1489,6 +1489,36 @@ describe("KIE feed drift", () => {
         }),
       ]);
     });
+
+    // ac-bgp4a9 wraps nano-banana-3-segment; its four feed rows contain the
+    // nano-banana-3 key as a prefix, so longest-key selection must land them
+    // on nano-banana-3-segment and report any moved cell there.
+    it("compares Nano Banana 3 segment rows with nano-banana-3-segment cells", async () => {
+      const rows = await rowsOf(
+        "tests/fixtures/kie-pricing-evidence/nano-banana-3-segment-2026-12-11.json"
+      );
+      expect(rows).toHaveLength(4);
+      const result = await reportFor(rows);
+      expect(result.compared).toBe(4);
+      expect(result.same).toBe(4);
+      expect(result.differ).toEqual([]);
+      expect(result.notCompared).toEqual([]);
+
+      const movedSegment = await reportFor(
+        rows.map((row) =>
+          row.modelDescription === "nano-banana-3-segment, segment, 4K"
+            ? { ...row, creditPrice: "10", usdPrice: "0.050" }
+            : row
+        )
+      );
+      expect(movedSegment.differ).toEqual([
+        expect.objectContaining({
+          key: "nano-banana-3-segment",
+          variant: "4K",
+          tableUsd: 0.045,
+        }),
+      ]);
+    });
   });
 
   // Kie Image Upscale bills one tier by output pixels, which the request

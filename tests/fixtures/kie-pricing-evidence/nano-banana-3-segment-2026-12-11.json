@@ -1,0 +1,74 @@
+{
+  "capturedAt": "2026-12-11",
+  "source": "https://kie.ai/nano-banana-3",
+  "models": ["nano-banana-3-segment"],
+  "basis": "KIE added nano-banana-3-segment on 2026-12-11 (absent from the 2026-12-10 models read). Its four public feed rows (nano-banana-3-segment, segment, 1K/2K/4K/8K) bill per output image — one transparent PNG per item in objects, or one image of the marked object when marked_image_url is sent alone — at 4 credits ($0.020) for 1K, 6 ($0.030) for 2K, 9 ($0.045) for 4K, and 18 ($0.090) for 8K. The models API pricingDesc prints the same figures with the worked example of 2 objects at 1K = 8 credits ($0.04).",
+  "feed": {
+    "endpoint": "POST https://api.kie.ai/client/v1/model-pricing/page",
+    "fetchedAt": "2026-12-11T19:02:30.224Z",
+    "rows": [
+      {
+        "modelDescription": "nano-banana-3-segment, segment, 8K",
+        "interfaceType": "image",
+        "provider": "Google",
+        "creditPrice": "18",
+        "creditUnit": "per image",
+        "usdPrice": "0.090",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/nano-banana-3",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "nano-banana-3-segment, segment, 4K",
+        "interfaceType": "image",
+        "provider": "Google",
+        "creditPrice": "9",
+        "creditUnit": "per image",
+        "usdPrice": "0.045",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/nano-banana-3",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "nano-banana-3-segment, segment, 2K",
+        "interfaceType": "image",
+        "provider": "Google",
+        "creditPrice": "6",
+        "creditUnit": "per image",
+        "usdPrice": "0.030",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/nano-banana-3",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "nano-banana-3-segment, segment, 1K",
+        "interfaceType": "image",
+        "provider": "Google",
+        "creditPrice": "4",
+        "creditUnit": "per image",
+        "usdPrice": "0.020",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/nano-banana-3",
+        "discountPrice": false
+      }
+    ]
+  },
+  "models_api": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models",
+    "fetchedAt": "2026-12-11T19:02:00Z",
+    "entries": [
+      {
+        "model": "nano-banana-3-segment",
+        "slug": "nano-banana-3-segment",
+        "title": "Nano Banana 3 Segment",
+        "provider": "Google",
+        "taskType": ["Image Editing"],
+        "pricingDesc": "Billed per output image, one image per object: 4 credits ($0.02) per image at 1K, 6 credits ($0.03) at 2K, 9 credits ($0.045) at 4K, and 18 credits ($0.09) at 8K. Example: 2 objects at 1K cost 2 × 4 = 8 credits ($0.04).\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%."
+      }
+    ]
+  }
+}

@@ -1801,10 +1801,10 @@
       "endpoints": 71
     },
     "final": {
-      "models": 195,
-      "pricingKeys": 260,
-      "slugKeys": 262,
-      "displayKeys": 262,
+      "models": 196,
+      "pricingKeys": 261,
+      "slugKeys": 263,
+      "displayKeys": 263,
       "schemaWithoutPricing": 4,
       "pricingOnly": 69,
       "endpoints": 79
@@ -1820,11 +1820,11 @@
       "endpoints": "scripts/endpoint-docs.tsv"
     },
     "hashes": {
-      "packages/provider/kie/src/zod.ts": "sha256:401868a184baee85973890f6d5fd6da44bf461f005381994de0e11563d8ed7c2",
-      "packages/provider/kie/src/model-schemas.ts": "sha256:0c779fc722ab1dcf5ac30120337e8bff1ff7512823ecd7dd7e1b1e614dfb48b7",
-      "packages/provider/kie/src/kie.ts": "sha256:048cb2dbb92b74291a4f5c01d7bc85414792b5512a98c7e9ed94f38756889faf",
-      "packages/provider/cost/src/pricing/kie.ts": "sha256:274570333b348a3583db8aa069d9a0d4c26eca26f4994d6339531670444ff86a",
-      "packages/provider/cost/src/slugs.ts": "sha256:5758415eb6d3d4365b77be0eeb1402f9d3b3016136bbafc52a1bd7de7fd6952c",
+      "packages/provider/kie/src/zod.ts": "sha256:21e978ab4c0d7c8f7db7e841ea15e3da54416503da0a66f38af7069d721e0b42",
+      "packages/provider/kie/src/model-schemas.ts": "sha256:d30cbb460f9ff038f9ac6b325351988a3d2d9a085c7e8d8a2a3c531819380ba7",
+      "packages/provider/kie/src/kie.ts": "sha256:f11f6f47c35a39a3c12d60946cd293eac84883decb8f33fc6852443b8b698adb",
+      "packages/provider/cost/src/pricing/kie.ts": "sha256:723133be98b13b87cf80fb3ff7ffb22f055090f39d8e47854af44f57e9a5baf8",
+      "packages/provider/cost/src/slugs.ts": "sha256:202ac19e6acbe0063e9d16e7230f91d9d7f6b6484fddb9a3742668035dfaa377",
       "scripts/endpoint-docs.tsv": "sha256:94832bd77cccfa27547068c43333c198d8abcfc6ecc4f4c7788ee1dfd48c1ad3"
     }
   },
@@ -20843,6 +20843,15 @@
         "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
       },
       {
+        "id": "nano-banana-3-segment",
+        "descriptor": true,
+        "guard": true,
+        "pricingKey": "nano-banana-3-segment",
+        "linkedRows": [],
+        "disposition": "upstream-unmappable",
+        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+      },
+      {
         "id": "nano-banana-2-lite",
         "descriptor": true,
         "guard": true,
@@ -24627,6 +24636,12 @@
         "rationale": "Legacy/current pricing key has no matching row in the frozen official pull and requires a later evidence decision."
       },
       {
+        "key": "nano-banana-3-segment",
+        "linkedRows": [],
+        "disposition": "upstream-unmappable",
+        "rationale": "Legacy/current pricing key has no matching row in the frozen official pull and requires a later evidence decision."
+      },
+      {
         "key": "gpt-image/1.5-text-to-image",
         "linkedRows": [
           "sha256:e4f233e680645e44bf3f87850bb8dea8ba3baaac34b2ed294badadc756535225#1",
@@ -26070,6 +26085,10 @@
         "disposition": "supported"
       },
       {
+        "key": "nano-banana-3-segment",
+        "disposition": "supported"
+      },
+      {
         "key": "vidu-q4/image-to-video",
         "disposition": "supported"
       },
@@ -27117,6 +27136,10 @@
       },
       {
         "key": "nano-banana-3-upscale",
+        "disposition": "supported"
+      },
+      {
+        "key": "nano-banana-3-segment",
         "disposition": "supported"
       },
       {
@@ -28169,16 +28192,16 @@
     },
     "apiCity": {
       "models": {
-        "count": 195,
-        "descriptors": 195,
-        "guards": 195,
+        "count": 196,
+        "descriptors": 196,
+        "guards": 196,
         "withoutPricing": 4,
         "dispositionCounts": {
           "supported": 99,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
-          "upstream-unmappable": 96
+          "upstream-unmappable": 97
         },
         "unclassified": 0
       },
@@ -28196,20 +28219,20 @@
         "unclassified": 0
       },
       "pricingKeys": {
-        "count": 260,
+        "count": 261,
         "dispositionCounts": {
           "supported": 149,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
-          "upstream-unmappable": 111
+          "upstream-unmappable": 112
         },
         "unclassified": 0
       },
       "slugs": {
-        "count": 262,
+        "count": 263,
         "dispositionCounts": {
-          "supported": 262,
+          "supported": 263,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
@@ -28218,9 +28241,9 @@
         "unclassified": 0
       },
       "displays": {
-        "count": 262,
+        "count": 263,
         "dispositionCounts": {
-          "supported": 262,
+          "supported": 263,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
@@ -29742,6 +29765,34 @@
         "status": "pricing-only",
         "provenance": "tests/fixtures/kie-pricing-evidence/nano-banana-3-upscale-2026-12-11.json: feed cells at 6 credits ($0.030) for 2K, 9 ($0.045) for 4K, 18 ($0.090) for 8K per upscaled image",
         "rationale": "Nano Banana 3 Upscale was added after the frozen September catalog; these live per-upscaled-image rates are backed by the dated supplemental feed capture."
+      },
+      {
+        "key": "nano-banana-3-segment",
+        "variant": "1K",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/nano-banana-3-segment-2026-12-11.json: feed cells at 4 credits ($0.020) for 1K, 6 ($0.030) for 2K, 9 ($0.045) for 4K, 18 ($0.090) for 8K per output image",
+        "rationale": "Nano Banana 3 Segment was added after the frozen September catalog; these live per-output-image rates are backed by the dated supplemental feed capture."
+      },
+      {
+        "key": "nano-banana-3-segment",
+        "variant": "2K",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/nano-banana-3-segment-2026-12-11.json: feed cells at 4 credits ($0.020) for 1K, 6 ($0.030) for 2K, 9 ($0.045) for 4K, 18 ($0.090) for 8K per output image",
+        "rationale": "Nano Banana 3 Segment was added after the frozen September catalog; these live per-output-image rates are backed by the dated supplemental feed capture."
+      },
+      {
+        "key": "nano-banana-3-segment",
+        "variant": "4K",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/nano-banana-3-segment-2026-12-11.json: feed cells at 4 credits ($0.020) for 1K, 6 ($0.030) for 2K, 9 ($0.045) for 4K, 18 ($0.090) for 8K per output image",
+        "rationale": "Nano Banana 3 Segment was added after the frozen September catalog; these live per-output-image rates are backed by the dated supplemental feed capture."
+      },
+      {
+        "key": "nano-banana-3-segment",
+        "variant": "8K",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/nano-banana-3-segment-2026-12-11.json: feed cells at 4 credits ($0.020) for 1K, 6 ($0.030) for 2K, 9 ($0.045) for 4K, 18 ($0.090) for 8K per output image",
+        "rationale": "Nano Banana 3 Segment was added after the frozen September catalog; these live per-output-image rates are backed by the dated supplemental feed capture."
       },
       {
         "key": "seedream/5-flash-text-to-image",

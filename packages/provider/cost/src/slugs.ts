@@ -388,6 +388,7 @@ export const MODEL_SLUGS = {
     "elevenlabs/text-to-speech-multilingual-v2": "elml2",
     "elevenlabs/text-to-speech-turbo-2-5": "elt2p5",
     "elevenlabs/text-to-dialogue-v3": "eldlg3",
+    "elevenlabs/text-to-speech-v4": "elv4",
     "elevenlabs/text-to-speech-v4-turbo": "elv4t",
 
     // `elevenlabs/audio-isolation` and `elevenlabs/sound-effect-v2` have no
@@ -1605,6 +1606,7 @@ export const MODEL_DISPLAY = {
     "elevenlabs/text-to-speech-multilingual-v2": "Eleven Multilingual 2",
     "elevenlabs/text-to-speech-turbo-2-5": "Eleven Turbo 2.5",
     "elevenlabs/text-to-dialogue-v3": "Eleven Dialogue 3",
+    "elevenlabs/text-to-speech-v4": "Eleven v4",
     "elevenlabs/text-to-speech-v4-turbo": "Eleven v4 Turbo",
 
     "suno/generate": "Suno",

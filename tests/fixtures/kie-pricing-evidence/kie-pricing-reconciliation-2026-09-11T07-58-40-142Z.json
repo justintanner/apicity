@@ -1801,10 +1801,10 @@
       "endpoints": 71
     },
     "final": {
-      "models": 193,
-      "pricingKeys": 258,
-      "slugKeys": 260,
-      "displayKeys": 260,
+      "models": 194,
+      "pricingKeys": 259,
+      "slugKeys": 261,
+      "displayKeys": 261,
       "schemaWithoutPricing": 4,
       "pricingOnly": 69,
       "endpoints": 79
@@ -1820,11 +1820,11 @@
       "endpoints": "scripts/endpoint-docs.tsv"
     },
     "hashes": {
-      "packages/provider/kie/src/zod.ts": "sha256:9c0cfb0d493f2a543eea533fbc4b10de760fb1014078906769c310555fd74dc6",
-      "packages/provider/kie/src/model-schemas.ts": "sha256:eba916a97a3231ad0936b8cfdecadbdc4e132bd19ccfa0d7ffda29590168e0a0",
-      "packages/provider/kie/src/kie.ts": "sha256:f438920f860c59bccf962effd203ccbfe2f359274c8be607672e3d7286183cd1",
-      "packages/provider/cost/src/pricing/kie.ts": "sha256:1d7268f30d033ae8371904269ff0414c11aca09a5e6cfc892dbfab9373ef2dda",
-      "packages/provider/cost/src/slugs.ts": "sha256:205e5b6febbdc2e3277b58b12d10f66698659542941ade27674c30c9a7ff2729",
+      "packages/provider/kie/src/zod.ts": "sha256:4e89267da2d5bfb9ae22bb57e5a410df9749cde8e2406e64feeb8cbf960c5252",
+      "packages/provider/kie/src/model-schemas.ts": "sha256:4ebc84bb1f650da2cda4bd81937b557f276fefcba6ee6d03c344da0b7b4e6336",
+      "packages/provider/kie/src/kie.ts": "sha256:5fa757e49f0a30c3a2042222d15fe9b519614190f9f15a55da10b914a4de3420",
+      "packages/provider/cost/src/pricing/kie.ts": "sha256:f3bf805c3ac5dd9f4a94db6dcc275d30ec46a4df09106e4daeec3c270fb8ba2f",
+      "packages/provider/cost/src/slugs.ts": "sha256:e14eab76bff240c98c2c0bfe62996e065a7f79346210052210fed9aa134224b9",
       "scripts/endpoint-docs.tsv": "sha256:dc0c9c9b0774b6a3d73c83f72df4231310ffb98db35771d6feafa62be7d54c0e"
     }
   },
@@ -21899,6 +21899,15 @@
         "rationale": "Current schema, runtime guard, and pricing key are reconciled to frozen official evidence."
       },
       {
+        "id": "elevenlabs/text-to-speech-v4",
+        "descriptor": true,
+        "guard": true,
+        "pricingKey": "elevenlabs/text-to-speech-v4",
+        "linkedRows": [],
+        "disposition": "upstream-unmappable",
+        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+      },
+      {
         "id": "elevenlabs/text-to-speech-v4-turbo",
         "descriptor": true,
         "guard": true,
@@ -24869,6 +24878,12 @@
         "rationale": "Current runtime pricing key is linked to one or more frozen official occurrences."
       },
       {
+        "key": "elevenlabs/text-to-speech-v4",
+        "linkedRows": [],
+        "disposition": "upstream-unmappable",
+        "rationale": "Legacy/current pricing key has no matching row in the frozen official pull and requires a later evidence decision."
+      },
+      {
         "key": "elevenlabs/text-to-speech-v4-turbo",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
@@ -26360,6 +26375,10 @@
         "disposition": "supported"
       },
       {
+        "key": "elevenlabs/text-to-speech-v4",
+        "disposition": "supported"
+      },
+      {
         "key": "elevenlabs/text-to-speech-v4-turbo",
         "disposition": "supported"
       },
@@ -27402,6 +27421,10 @@
         "disposition": "supported"
       },
       {
+        "key": "elevenlabs/text-to-speech-v4",
+        "disposition": "supported"
+      },
+      {
         "key": "elevenlabs/text-to-speech-v4-turbo",
         "disposition": "supported"
       },
@@ -28123,16 +28146,16 @@
     },
     "apiCity": {
       "models": {
-        "count": 193,
-        "descriptors": 193,
-        "guards": 193,
+        "count": 194,
+        "descriptors": 194,
+        "guards": 194,
         "withoutPricing": 4,
         "dispositionCounts": {
           "supported": 99,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
-          "upstream-unmappable": 94
+          "upstream-unmappable": 95
         },
         "unclassified": 0
       },
@@ -28150,20 +28173,20 @@
         "unclassified": 0
       },
       "pricingKeys": {
-        "count": 258,
+        "count": 259,
         "dispositionCounts": {
           "supported": 149,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
-          "upstream-unmappable": 109
+          "upstream-unmappable": 110
         },
         "unclassified": 0
       },
       "slugs": {
-        "count": 260,
+        "count": 261,
         "dispositionCounts": {
-          "supported": 260,
+          "supported": 261,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
@@ -28172,9 +28195,9 @@
         "unclassified": 0
       },
       "displays": {
-        "count": 260,
+        "count": 261,
         "dispositionCounts": {
-          "supported": 260,
+          "supported": 261,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
@@ -28779,6 +28802,13 @@
         "status": "pricing-only",
         "provenance": "tests/fixtures/kie-pricing-evidence/suno-music-generate-2026-12-12.json: feed row 'Suno, Generate Music' and GET /api/v1/models/ai-music-api/generate/price read 2026-12-12: 12 credits = 0.06 USD per request",
         "rationale": "The frozen Generate Music row is anchored on ai-music-api/generate, the createTask id KIE moved Suno generation to, so it now maps to that key; the legacy /api/v1/generate route bills the same Generate Music product at the same rate."
+      },
+      {
+        "key": "elevenlabs/text-to-speech-v4",
+        "variant": "",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/elevenlabs-text-to-speech-v4-2026-12-12.json: feed row 'Elevenlabs Text to Speech, v4' and GET /api/v1/models/elevenlabs/text-to-speech-v4/price read 2026-12-12: 11.2 credits = 0.056 USD per 1,000 characters, billed by actual character count",
+        "rationale": "Eleven v4 was added after the frozen September catalog; the dated feed and price capture supplies the per-character rate, and the billed recording confirms it."
       },
       {
         "key": "elevenlabs/text-to-speech-v4-turbo",

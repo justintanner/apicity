@@ -3049,6 +3049,53 @@ describe("kie ElevenLabs TTS per-character pricing (REQ-005)", () => {
     expect(result.warnings[0]).toContain("could not derive units");
   });
 
+  // Eleven v4: 11.2 credits ($0.056) per 1,000 characters, billed by actual
+  // count. Units follow KIE's own choice of form: the dialogue when it is sent
+  // (KIE then ignores text), else the single text.
+  it("bills Eleven v4 single-speaker text at $0.056 per 1,000 characters", () => {
+    const result = kieEstimate({
+      model: "elevenlabs/text-to-speech-v4",
+      input: { text: "Hello.", voice: "TX3LPaxmHKxFdv7VOQHJ" },
+    });
+
+    expect(result.source).toBe("per-unit-table");
+    expect(result.breakdown).toEqual({
+      units: 6,
+      unit: "characters",
+      perUnitUsd: 0.000056,
+    });
+    expect(result.usd).toBeCloseTo(6 * 0.000056, 12);
+    expect(result.warnings).toEqual([]);
+  });
+
+  it("bills Eleven v4 dialogue on every segment and ignores text", () => {
+    const result = kieEstimate({
+      model: "elevenlabs/text-to-speech-v4",
+      input: {
+        text: "c".repeat(5000),
+        dialogue: [
+          { text: "a".repeat(400), voice: "Liam" },
+          { text: "b".repeat(600), voice: "Jessica" },
+        ],
+      },
+    });
+
+    expect(result.breakdown.units).toBe(1000);
+    expect(result.usd).toBeCloseTo(0.056, 10);
+    expect(result.warnings).toEqual([]);
+  });
+
+  it("fails Eleven v4 on a dialogue it cannot size", () => {
+    const result = kieEstimate({
+      model: "elevenlabs/text-to-speech-v4",
+      input: { text: "Hello.", dialogue: [{ voice: "Liam" }] },
+    });
+
+    expect(result.usd).toBe(0);
+    expect(result.warnings).toHaveLength(1);
+    expect(result.warnings[0]).toContain("could not derive units");
+  });
+
   // Eleven v4 Turbo: 5.6 credits ($0.028) per 1,000 characters, billed by
   // actual count. Units follow KIE's own choice of form: the dialogue when it
   // is sent (KIE then ignores text), else the single text.
@@ -3107,6 +3154,10 @@ describe("kie ElevenLabs TTS per-character pricing (REQ-005)", () => {
     {
       kieModel: "elevenlabs/text-to-speech-turbo-2-5",
       directModel: "eleven_turbo_v2_5",
+    },
+    {
+      kieModel: "elevenlabs/text-to-speech-v4",
+      directModel: "eleven_v4",
     },
     {
       kieModel: "elevenlabs/text-to-speech-v4-turbo",

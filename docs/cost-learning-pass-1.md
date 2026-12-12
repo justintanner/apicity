@@ -362,9 +362,19 @@ micros, half of 349200.
   higher rate. Two calls do not say which floor, so the table keeps the published
   per-character rate and the short call is listed:
 
-| Provider | Model                                | Verdict   | Why                                                                                                                                                |
-| -------- | ------------------------------------ | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| kie      | `elevenlabs/text-to-speech-v4-turbo` | NO-ACTION | A 6-character request billed 0.06 credits, a small-request floor. The 100-character witness billed 0.56, exactly the table's 5.6 credits per 1,000 |
+| Provider | Model                                | Verdict   | Why                                                                                                                                                 |
+| -------- | ------------------------------------ | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| kie      | `elevenlabs/text-to-speech-v4-turbo` | NO-ACTION | A 6-character request billed 0.06 credits, a small-request floor. The 100-character witness billed 0.56, exactly the table's 5.6 credits per 1,000  |
+| kie      | `elevenlabs/text-to-speech-v4`       | NO-ACTION | A 6-character request billed 0.11 credits, a small-request floor. The 100-character witness billed 1.12, exactly the table's 11.2 credits per 1,000 |
+
+- **KIE bills Eleven v4 the same way.** `ac-fjh508` recorded
+  `elevenlabs/text-to-speech-v4` twice on 2026-12-12 (the second under the
+  standing `<= $0.01` witness rail): `"Hello."` (6 characters) billed 0.11
+  credits where 11.2 credits per 1,000 gives 0.0672, while a 100-character
+  witness billed 1.12 credits, exactly the published rate (`100 x 11.2 / 1,000`).
+  Both Eleven v4 models therefore share the same ~10-character short-text floor
+  (`0.06` / `0.11` credits), and the table keeps the published per-character
+  rate with the 6-character call listed above.
 
 ## What keeps this honest
 

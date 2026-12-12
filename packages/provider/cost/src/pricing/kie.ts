@@ -4473,6 +4473,18 @@ export const kie: Record<string, ModelPricing> = {
     0.00003,
     "https://kie.ai/elevenlabs-tts?model=elevenlabs%2Ftext-to-speech-turbo-2-5"
   ),
+  // Eleven v4: 11.2 credits ($0.056) per 1,000 characters, "billed by actual
+  // character count" (models pricingDesc read 2026-12-11 for ac-hdp8yq; the
+  // 2026-12-12 feed row and /price agree), so the per-character rate is
+  // 0.056 / 1000. Two recordings on 2026-12-12: 100 characters billed exactly
+  // 1.12 credits, while 6 billed 0.11, the same ~10-character short-text floor
+  // seen on v4 Turbo that the table leaves out.
+  "elevenlabs/text-to-speech-v4": perCharacterPage(
+    0.000056,
+    "https://kie.ai/elevenlabs-v4?model=elevenlabs%2Ftext-to-speech-v4",
+    textOrDialogueCharacters,
+    "2026-12-11"
+  ),
   // Eleven v4 Turbo: 5.6 credits ($0.028) per 1,000 characters, "billed by
   // actual character count" (models pricingDesc read 2026-12-11 for
   // ac-hdp8yq; the 2026-12-12 feed row and /price agree), so the

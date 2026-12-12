@@ -387,6 +387,8 @@ export const KIE_MEDIA_MODELS = [
   "elevenlabs/text-to-dialogue-v3",
   "elevenlabs/text-to-speech-multilingual-v2",
   "elevenlabs/text-to-speech-turbo-2-5",
+  // Docs: https://docs.kie.ai/market/elevenlabs/text-to-speech-v4
+  "elevenlabs/text-to-speech-v4",
   // Docs: https://docs.kie.ai/market/elevenlabs/text-to-speech-v4-turbo
   "elevenlabs/text-to-speech-v4-turbo",
   "elevenlabs/sound-effect-v2",
@@ -6984,11 +6986,12 @@ export const ElevenLabsTextToSpeechTurbo25RequestSchema = z.object({
 });
 
 // ElevenLabs Eleven v4 on createTask. KIE documents
-// `elevenlabs/text-to-speech-v4-turbo` and `elevenlabs/text-to-speech-v4`
-// with byte-identical input contracts (both docs read 2026-12-11; the v4 Turbo
-// page re-read 2026-12-12 unchanged, and its free GET
-// /api/v1/models/{model}/schema agrees), so the input is one shared schema and
-// each model adds only its request leaf.
+// `elevenlabs/text-to-speech-v4` and `elevenlabs/text-to-speech-v4-turbo`
+// with byte-identical input contracts (both docs read 2026-12-11 and re-read
+// 2026-12-12 unchanged, and their free GET /api/v1/models/{model}/schema
+// endpoints agree), so the input is one shared schema and each model adds
+// only its request leaf.
+// Docs: https://docs.kie.ai/market/elevenlabs/text-to-speech-v4
 // Docs: https://docs.kie.ai/market/elevenlabs/text-to-speech-v4-turbo
 //
 // One form or the other: `text` + `voice` for a single speaker, or `dialogue`
@@ -7234,6 +7237,12 @@ export const ElevenLabsTextToSpeechV4InputSchema = z
       });
     }
   });
+
+export const ElevenLabsTextToSpeechV4RequestSchema = z.object({
+  model: z.literal("elevenlabs/text-to-speech-v4"),
+  callBackUrl: z.string().url().optional(),
+  input: ElevenLabsTextToSpeechV4InputSchema,
+});
 
 export const ElevenLabsTextToSpeechV4TurboRequestSchema = z.object({
   model: z.literal("elevenlabs/text-to-speech-v4-turbo"),
@@ -11706,6 +11715,7 @@ export const MediaGenerationRequestSchema = z.union([
   ElevenLabsTextToDialogueV3RequestSchema,
   ElevenLabsTextToSpeechMultilingualV2RequestSchema,
   ElevenLabsTextToSpeechTurbo25RequestSchema,
+  ElevenLabsTextToSpeechV4RequestSchema,
   ElevenLabsTextToSpeechV4TurboRequestSchema,
   ElevenLabsSoundEffectV2RequestSchema,
   SunoMusicGenerateRequestSchema,
@@ -13443,6 +13453,14 @@ export type ElevenLabsTextToSpeechTurbo25RequestInput =
   ElevenLabsTextToSpeechTurbo25Request;
 export type ElevenLabsTextToSpeechTurbo25ParsedRequest = z.output<
   typeof ElevenLabsTextToSpeechTurbo25RequestSchema
+>;
+export type ElevenLabsTextToSpeechV4Request = z.input<
+  typeof ElevenLabsTextToSpeechV4RequestSchema
+>;
+export type ElevenLabsTextToSpeechV4RequestInput =
+  ElevenLabsTextToSpeechV4Request;
+export type ElevenLabsTextToSpeechV4ParsedRequest = z.output<
+  typeof ElevenLabsTextToSpeechV4RequestSchema
 >;
 export type ElevenLabsTextToSpeechV4TurboRequest = z.input<
   typeof ElevenLabsTextToSpeechV4TurboRequestSchema

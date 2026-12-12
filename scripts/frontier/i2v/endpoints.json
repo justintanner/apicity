@@ -1,4 +1,5 @@
 {
+  "Kung Fu Santa Preview": [],
   "MAGI-2": [
     {
       "provider": "wavespeed",
@@ -152,6 +153,18 @@
       "note": "Nunchux serves MiniMax H3 Fast on its own engine at 480 or 768 pixels."
     }
   ],
+  "HeyGen Video 1": [
+    {
+      "provider": "fal",
+      "dotPath": "heygen.heygenVideo.imageToVideo",
+      "pricingKey": "heygen/heygen-video/image-to-video"
+    },
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.heygen.video1p0.imageToVideo",
+      "pricingKey": "heygen/video-1.0/image-to-video"
+    }
+  ],
   "Dreamina Seedance 2.5 Flash (720p)": [
     {
       "provider": "kie",
@@ -178,18 +191,5 @@
       "dotPath": "v2.bytedance.contents.generations.tasks",
       "modelId": "dreamina-seedance-2-5-flash-261115"
     }
-  ],
-  "HeyGen Video 1": [
-    {
-      "provider": "fal",
-      "dotPath": "heygen.heygenVideo.imageToVideo",
-      "pricingKey": "heygen/heygen-video/image-to-video"
-    },
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.heygen.video1p0.imageToVideo",
-      "pricingKey": "heygen/video-1.0/image-to-video"
-    }
-  ],
-  "HiDream-O1-Video-1.1": []
+  ]
 }

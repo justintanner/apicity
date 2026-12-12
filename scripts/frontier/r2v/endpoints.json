@@ -102,15 +102,6 @@
       "pricingKey": "sand-ai/magi-2/reference-to-video"
     }
   ],
-  "Hyperflow H3": [
-    {
-      "provider": "machgen",
-      "dotPath": "api.v0.generate",
-      "modelId": "MiniMax-H3-Turbo",
-      "adapter": "hyperflow",
-      "note": "The open weights are the product, reached through MiniMax-H3-Turbo at 480p and 768p. Video-to-video is reference-to-video with a video reference."
-    }
-  ],
   "Dreamina Seedance 2.5": [
     {
       "provider": "fal",
@@ -141,6 +132,15 @@
       "provider": "nunchux",
       "dotPath": "v1.bytedance.contents.generations.tasks",
       "modelId": "dreamina-seedance-2-5-260628"
+    }
+  ],
+  "Hyperflow H3": [
+    {
+      "provider": "machgen",
+      "dotPath": "api.v0.generate",
+      "modelId": "MiniMax-H3-Turbo",
+      "adapter": "hyperflow",
+      "note": "The open weights are the product, reached through MiniMax-H3-Turbo at 480p and 768p. Video-to-video is reference-to-video with a video reference."
     }
   ],
   "Gemini Omni Flash 1.2": [
@@ -175,16 +175,16 @@
       "modelId": "gemini-omni-1.2-flash"
     }
   ],
-  "HeyGen Video 1": [
+  "MiniMax H3 Max": [
     {
       "provider": "fal",
-      "dotPath": "heygen.heygenVideo.referenceToVideo",
-      "pricingKey": "heygen/heygen-video/reference-to-video"
+      "dotPath": "minimax.h3Max.referenceToVideo",
+      "pricingKey": "minimax/h3-max/reference-to-video"
     },
     {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.heygen.video1p0.referenceToVideo",
-      "pricingKey": "heygen/video-1.0/reference-to-video"
+      "provider": "fal",
+      "dotPath": "minimax.h3MaxTurbo.referenceToVideo",
+      "pricingKey": "minimax/h3-max-turbo/reference-to-video"
     }
   ],
   "Dreamina Seedance 2.0": [
@@ -256,31 +256,16 @@
       "pricingKey": "klingai/omni-video/kling-4.0-flash"
     }
   ],
-  "Dreamina Seedance 2.5 Flash (720p)": [
+  "HeyGen Video 1": [
     {
       "provider": "fal",
-      "dotPath": "bytedance.seedance2p5.flash.referenceToVideo",
-      "pricingKey": "bytedance/seedance-2.5/flash/reference-to-video"
-    },
-    {
-      "provider": "kie",
-      "dotPath": "api.v1.jobs.createTask",
-      "modelId": "bytedance/seedance-2-5-flash"
-    },
-    {
-      "provider": "machgen",
-      "dotPath": "api.v0.generate",
-      "modelId": "Seedance-2.5-Flash"
+      "dotPath": "heygen.heygenVideo.referenceToVideo",
+      "pricingKey": "heygen/heygen-video/reference-to-video"
     },
     {
       "provider": "wavespeed",
-      "dotPath": "api.v3.bytedance.seedance2p5Flash.referenceToVideo",
-      "pricingKey": "bytedance/seedance-2.5-flash/reference-to-video"
-    },
-    {
-      "provider": "nunchux",
-      "dotPath": "v2.bytedance.contents.generations.tasks",
-      "modelId": "dreamina-seedance-2-5-flash-261115"
+      "dotPath": "api.v3.heygen.video1p0.referenceToVideo",
+      "pricingKey": "heygen/video-1.0/reference-to-video"
     }
   ]
 }

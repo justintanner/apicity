@@ -123,6 +123,9 @@ export interface CostHints {
   // it, quote the cap as an upper bound with a warning. KIE Nano Banana 3
   // layer decomposition has no cap: without it the estimate assumes 6
   // images, the top of the 3-6 KIE says a request usually returns, and warns.
+  // KIE Nano Banana 3 segment counts input.objects.length when present; on a
+  // marked_image_url-only request without outputImages, it assumes 1 image and
+  // warns.
   // Cost-only: never merged into the generation request.
   outputImages?: number;
   // The source image's width and height in pixels, for kie

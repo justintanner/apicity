@@ -1125,6 +1125,106 @@ const nanoBanana3LayerWarnings = (
   ];
 };
 
+// Nano Banana 3 segment bills each output image at the resolution tier
+// (4/6/9/18 credits at 1K/2K/4K/8K). When input.objects is provided (1-6
+// non-blank strings of 1-200 chars), KIE returns one transparent PNG per item
+// in objects (whether or not input.marked_image_url is also set). When
+// input.marked_image_url is sent alone, KIE's docs say one image of the marked
+// object is returned; because the payload carries no explicit item count,
+// without costHints.outputImages the estimate quotes 1 image and warns.
+// Passing costHints.outputImages overrides with an exact count and no warning.
+// Missing both objects and marked_image_url, malformed inputs, or non-positive
+// costHints.outputImages fail closed.
+type NanoBanana3SegmentRequestCount =
+  | { kind: "objects"; count: number }
+  | { kind: "markedOnly" }
+  | { kind: "invalid"; reason: string };
+
+const isValidNanoBanana3SegmentObjects = (value: unknown): value is string[] =>
+  Array.isArray(value) &&
+  value.length >= 1 &&
+  value.length <= 6 &&
+  value.every(
+    (item) =>
+      typeof item === "string" && item.length <= 200 && item.trim().length > 0
+  );
+
+const isNonEmptyString = (value: unknown): value is string =>
+  typeof value === "string" && value.trim().length > 0;
+
+const resolveNanoBanana3SegmentRequestCount = (
+  payload: Record<string, unknown>
+): NanoBanana3SegmentRequestCount => {
+  const input = asObject(payload.input);
+  const rawObjects = input?.objects;
+  const rawMarkedImageUrl = input?.marked_image_url;
+
+  if (rawMarkedImageUrl !== undefined && !isNonEmptyString(rawMarkedImageUrl)) {
+    return {
+      kind: "invalid",
+      reason:
+        "nano-banana-3-segment expects input.marked_image_url to be a non-empty URL string.",
+    };
+  }
+
+  if (rawObjects !== undefined) {
+    if (!isValidNanoBanana3SegmentObjects(rawObjects)) {
+      return {
+        kind: "invalid",
+        reason:
+          "nano-banana-3-segment expects input.objects to be 1-6 non-blank strings (max 200 chars each).",
+      };
+    }
+    return { kind: "objects", count: rawObjects.length };
+  }
+
+  if (rawMarkedImageUrl !== undefined) {
+    return { kind: "markedOnly" };
+  }
+
+  return {
+    kind: "invalid",
+    reason:
+      "nano-banana-3-segment requires input.objects (1-6 non-blank strings) or input.marked_image_url (or pass costHints.outputImages).",
+  };
+};
+
+const nanoBanana3SegmentImages = (
+  payload: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined => {
+  if (hints?.outputImages !== undefined) {
+    return outputImageCount(hints);
+  }
+  const requested = resolveNanoBanana3SegmentRequestCount(payload);
+  if (requested.kind === "objects") return requested.count;
+  if (requested.kind === "markedOnly") return 1;
+  return undefined;
+};
+
+const nanoBanana3SegmentWarnings = (
+  payload: Record<string, unknown>,
+  hints?: CostHints
+): string[] => {
+  if (hints?.outputImages !== undefined) {
+    return outputImageCount(hints) === undefined
+      ? [
+          "nano-banana-3-segment needs costHints.outputImages as a positive integer.",
+        ]
+      : [];
+  }
+  const requested = resolveNanoBanana3SegmentRequestCount(payload);
+  if (requested.kind === "invalid") {
+    return [requested.reason];
+  }
+  if (requested.kind === "markedOnly") {
+    return [
+      "nano-banana-3-segment bills each returned image; without input.objects or costHints.outputImages, a marked_image_url-only request assumes 1 output image (per KIE's docs), not an upper bound if multiple objects are marked—pass costHints.outputImages once known.",
+    ];
+  }
+  return [];
+};
+
 const layerDecompositionPage = (
   rates: Record<string, number>,
   url: string,
@@ -4175,6 +4275,27 @@ export const kie: Record<string, ModelPricing> = {
     "2K",
     "2026-12-11"
   ),
+  // Nano Banana 3 segment — per output image (one per object) by
+  // input.resolution: 4/6/9/18 credits ($0.02/$0.03/$0.045/$0.09) at
+  // 1K/2K/4K/8K, from the feed rows "nano-banana-3-segment, segment, <tier>"
+  // and the models API pricingDesc (read 2026-12-11). Unit count comes from
+  // costHints.outputImages when passed, else input.objects.length (1-6 items),
+  // else 1 with a warning when input.marked_image_url is sent alone.
+  // placement, image_url, and prompt carry no published surcharge.
+  "nano-banana-3-segment": {
+    kind: "perUnit",
+    unit: "images",
+    units: nanoBanana3SegmentImages,
+    warn: nanoBanana3SegmentWarnings,
+    select: [
+      {
+        name: "resolution",
+        pick: (p) => asString(asObject(p.input)?.resolution) ?? "1K",
+      },
+    ],
+    rates: { "1K": 0.02, "2K": 0.03, "4K": 0.045, "8K": 0.09 },
+    source: pricePage("https://kie.ai/nano-banana-3", "2026-12-11"),
+  },
 
   // GPT Image 1.5 — per image by `input.quality`: medium $0.02, high $0.11.
   // docs.kie.ai documents the default as "medium" on both models, applied as

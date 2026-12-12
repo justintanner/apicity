@@ -413,6 +413,8 @@ export const MODEL_SLUGS = {
     "suno/cover-generate": "suno",
     "suno/persona-generate": "suno",
     "suno/midi-generate": "suno",
+    // Suno on createTask; input.model picks V6, V6_MINI or V6_WILD.
+    "ai-music-api/generate": "suno",
   },
 
   zaicoding: {
@@ -1616,6 +1618,7 @@ export const MODEL_DISPLAY = {
     "suno/cover-generate": "Suno Cover Image",
     "suno/persona-generate": "Suno Persona",
     "suno/midi-generate": "Suno MIDI",
+    "ai-music-api/generate": "Suno",
   },
 
   zaicoding: {

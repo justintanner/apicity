@@ -388,6 +388,8 @@ export const KIE_MEDIA_MODELS = [
   "elevenlabs/text-to-speech-multilingual-v2",
   "elevenlabs/text-to-speech-turbo-2-5",
   "elevenlabs/sound-effect-v2",
+  // Suno music on createTask. Docs: https://docs.kie.ai/suno-api/generate-music
+  "ai-music-api/generate",
   // Recraft image utilities — singleton vendor ids (no alias hatch yet).
   "recraft/crisp-upscale",
   "recraft/remove-background",
@@ -9635,6 +9637,235 @@ export type SunoModel =
   | "V5"
   | "V5_5";
 
+// Suno music generation on the unified createTask route: model
+// "ai-music-api/generate", with the Suno version in `input.model`. KIE moved
+// Suno generation here and marked the legacy POST /api/v1/generate versions
+// (V4..V5_5) Discontinued; that endpoint and SunoGenerateRequestSchema stay as
+// they are. The input is snake_case, unlike the legacy camelCase body.
+// Docs: https://docs.kie.ai/suno-api/generate-music (read 2026-12-11).
+//
+// The version grammar extends SunoModelAliasSchema's with an `_`-joined
+// uppercase tier (V6_MINI, V6_WILD), so a later V6_* or V7 id passes without a
+// release while the lowercase `v6` or hyphenated `V6-MINI` still fail.
+export const SunoMusicModelAliasSchema = z
+  .string()
+  .regex(
+    /^V\d+(?:_\d+)*(?:PLUS|ALL|_[A-Z]+)?$/,
+    "Expected a listed model or a Suno version alias (e.g. V6_MINI)"
+  );
+
+export const SunoMusicModelSchema = z.enum(["V6", "V6_MINI", "V6_WILD"]);
+
+export const SunoMusicPersonaModelSchema = z.enum([
+  "style_persona",
+  "voice_persona",
+]);
+
+// Fields KIE documents as custom-mode only ("do not pass" them otherwise).
+const SUNO_MUSIC_CUSTOM_ONLY_FIELDS = [
+  "duration",
+  "vocal_gender",
+  "style_weight",
+  "weirdness_constraint",
+  "audio_weight",
+  "variety",
+] as const;
+
+// Reference arrays KIE documents as valid only in non-custom mode.
+const SUNO_MUSIC_REFERENCE_FIELDS = [
+  "image_urls",
+  "video_urls",
+  "audio_urls",
+  "midi_urls",
+] as const;
+
+const SunoMusicWeightSchema = z.number().min(0).max(1).multipleOf(0.01);
+
+export const SunoMusicGenerateInputSchema = z.object({
+  custom_mode: z
+    .boolean()
+    .describe(
+      "true: custom mode (title required; style, lyrics or negative_tags); false: simple mode driven by prompt and references"
+    ),
+  instrumental: z.boolean().describe("Generate music without vocals"),
+  model: SunoMusicModelSchema.or(SunoMusicModelAliasSchema).describe(
+    "V6 (richest), V6_MINI (fast) or V6_WILD (boldest; the only model that reads midi_urls)"
+  ),
+  prompt: z
+    .string()
+    .max(5000)
+    .optional()
+    .describe(
+      "Custom mode: sung as lyrics when lyrics is absent. Simple mode: the core idea, max 3000 characters"
+    ),
+  lyrics: z
+    .string()
+    .max(5000)
+    .optional()
+    .describe("Lyrics; in custom mode they take priority over prompt"),
+  style: z.string().max(1000).optional().describe("Music style, e.g. Jazz"),
+  title: z
+    .string()
+    .max(80)
+    .optional()
+    .describe("Track title; required in custom mode"),
+  negative_tags: z.string().optional().describe("Styles or traits to exclude"),
+  vocal_gender: z
+    .enum(["m", "f"])
+    .optional()
+    .describe("Custom mode only; raises the probability, not a guarantee"),
+  style_weight: SunoMusicWeightSchema.optional().describe(
+    "Custom mode only; 0-1, two decimals"
+  ),
+  weirdness_constraint: SunoMusicWeightSchema.optional().describe(
+    "Custom mode only; 0-1, two decimals"
+  ),
+  audio_weight: SunoMusicWeightSchema.optional().describe(
+    "Custom mode only and not with instrumental; 0-1, two decimals"
+  ),
+  variety: z
+    .number()
+    .int()
+    .min(0)
+    .max(4)
+    .optional()
+    .describe("Custom mode only; 0 off to 4 max variation, upstream default 1"),
+  persona_id: z.string().optional().describe("Persona ID or Voice ID"),
+  persona_model: SunoMusicPersonaModelSchema.optional(),
+  duration: z
+    .number()
+    .min(10)
+    .max(360)
+    .optional()
+    .describe(
+      "Custom mode only; target length in seconds, else the model chooses"
+    ),
+  image_urls: z
+    .array(z.string().url())
+    .max(5)
+    .optional()
+    .describe("Simple mode only; up to 5 images (jpeg, png, webp, bmp)"),
+  video_urls: z
+    .array(z.string().url())
+    .max(1)
+    .optional()
+    .describe("Simple mode only; 1 video (mp4, mov, webm), up to 241 s"),
+  audio_urls: z
+    .array(z.string().url())
+    .optional()
+    .describe("Simple mode only; audio between 6 s and 30 min each"),
+  midi_urls: z
+    .array(z.string().url())
+    .max(1)
+    .optional()
+    .describe(
+      "Simple mode only; 1 MIDI file; KIE switches any other model to V6_WILD"
+    ),
+});
+
+export const SunoMusicGenerateRequestSchema = z
+  .object({
+    model: z.literal("ai-music-api/generate"),
+    callBackUrl: z.string().url().optional(),
+    input: SunoMusicGenerateInputSchema,
+  })
+  .superRefine((value, ctx) => {
+    const input = value.input;
+    const filled = (text: string | undefined) =>
+      text !== undefined && text.trim().length > 0;
+    if (input.custom_mode) {
+      if (!filled(input.title)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["input", "title"],
+          message: "title is required when custom_mode is true",
+        });
+      }
+      if (
+        !filled(input.style) &&
+        !filled(input.lyrics) &&
+        !filled(input.negative_tags)
+      ) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["input"],
+          message:
+            "custom_mode needs at least one of style, lyrics or negative_tags",
+        });
+      }
+      for (const field of SUNO_MUSIC_REFERENCE_FIELDS) {
+        if (input[field] !== undefined) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["input", field],
+            message: `${field} is only valid when custom_mode is false`,
+          });
+        }
+      }
+      if (input.instrumental && input.audio_weight !== undefined) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["input", "audio_weight"],
+          message: "audio_weight is not supported when instrumental is true",
+        });
+      }
+      return;
+    }
+    for (const field of SUNO_MUSIC_CUSTOM_ONLY_FIELDS) {
+      if (input[field] !== undefined) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["input", field],
+          message: `${field} is only valid when custom_mode is true`,
+        });
+      }
+    }
+    if (input.prompt !== undefined && input.prompt.length > 3000) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["input", "prompt"],
+        message:
+          "prompt is limited to 3000 characters when custom_mode is false",
+      });
+    }
+    const references = SUNO_MUSIC_REFERENCE_FIELDS.reduce(
+      (sum, field) => sum + (input[field]?.length ?? 0),
+      0
+    );
+    const attachments =
+      references +
+      (filled(input.style) ? 1 : 0) +
+      (filled(input.lyrics) ? 1 : 0);
+    // The docs' rule omits prompt, but their own request example is a
+    // prompt-only simple-mode call, so prompt counts toward the minimum.
+    if (attachments === 0 && !filled(input.prompt)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["input"],
+        message:
+          "custom_mode false needs a prompt, style, lyrics or a reference URL",
+      });
+    }
+    if (attachments > 10) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["input"],
+        message:
+          "style, lyrics and reference URLs together are limited to 10 attachments",
+      });
+    }
+  });
+
+export type SunoMusicModel = z.infer<typeof SunoMusicModelSchema>;
+export type SunoMusicPersonaModel = z.infer<typeof SunoMusicPersonaModelSchema>;
+export type SunoMusicGenerateRequest = z.input<
+  typeof SunoMusicGenerateRequestSchema
+>;
+export type SunoMusicGenerateRequestInput = SunoMusicGenerateRequest;
+export type SunoMusicGenerateParsedRequest = z.output<
+  typeof SunoMusicGenerateRequestSchema
+>;
+
 // Suno request and response schemas, relocated here from `suno.ts` so the
 // factory declares no schema of its own. The 42 the endpoints attach are
 // exported; the helpers they are composed from stay module-private.
@@ -11216,6 +11447,7 @@ export const MediaGenerationRequestSchema = z.union([
   ElevenLabsTextToSpeechMultilingualV2RequestSchema,
   ElevenLabsTextToSpeechTurbo25RequestSchema,
   ElevenLabsSoundEffectV2RequestSchema,
+  SunoMusicGenerateRequestSchema,
   RecraftCrispUpscaleRequestSchema,
   RecraftRemoveBackgroundRequestSchema,
   PixverseV6TextToVideoRequestSchema,

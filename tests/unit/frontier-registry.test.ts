@@ -54,6 +54,8 @@ import { createWaveSpeed } from "@apicity/wavespeed";
 import { GoogleFlowVideosRequestSchema } from "@apicity/googleflow/zod";
 import {
   SunoGenerateRequestSchema,
+  SunoMusicGenerateRequestSchema,
+  SunoMusicModelSchema,
   VeoGenerateRequestSchema,
 } from "@apicity/kie/zod";
 import {
@@ -221,13 +223,7 @@ const MUSIC_VOCAL_SEED: ReadonlyArray<
   [9, "Eleven Music v2.5", "ElevenLabs", 1023],
   [10, "Eleven Music v2", "ElevenLabs", 1007],
 ];
-const MUSIC_VOCAL_UNMAPPED = [
-  "ACE Music v1",
-  "Suno v6",
-  "Suno v6-mini",
-  "Migu Music v1.0",
-  "Lyria 3 Pro",
-];
+const MUSIC_VOCAL_UNMAPPED = ["ACE Music v1", "Migu Music v1.0", "Lyria 3 Pro"];
 
 const MUSIC_INSTRUMENTAL_SEED: ReadonlyArray<
   readonly [number, string, string, number]
@@ -244,8 +240,6 @@ const MUSIC_INSTRUMENTAL_SEED: ReadonlyArray<
   [10, "MiniMax Music 2.5+", "MiniMax", 1003],
 ];
 const MUSIC_INSTRUMENTAL_UNMAPPED = [
-  "Suno v6",
-  "Suno v6-mini",
   "Lyria 3 Pro",
   "Stable Audio 3 Large",
   "MiniMax Music 2.5+",
@@ -953,6 +947,7 @@ function liveRegistry() {
       dotPath: string;
       modelId?: string;
       adapter?: string;
+      note?: string;
     }
   ) => {
     if (entry.provider === "machgen" && entry.dotPath === "api.v0.generate") {
@@ -1169,6 +1164,33 @@ function liveRegistry() {
     }
     if (type === "music-vocal" || type === "music-instrumental") {
       if (entry.modelId === undefined) return false;
+      if (
+        entry.provider === "kie" &&
+        entry.dotPath === "api.v1.jobs.createTask"
+      ) {
+        // One createTask id serves every Suno version, so the row's note must
+        // name a listed input.model and the board's input.instrumental value.
+        const version = /input\.model to "([^"]+)"/.exec(entry.note ?? "")?.[1];
+        const instrumental = type === "music-instrumental";
+        return (
+          entry.modelId === "ai-music-api/generate" &&
+          version !== undefined &&
+          SunoMusicModelSchema.safeParse(version).success &&
+          (entry.note ?? "").includes(
+            `input.instrumental to ${String(instrumental)}`
+          ) &&
+          SunoMusicGenerateRequestSchema.safeParse({
+            model: entry.modelId,
+            input: {
+              custom_mode: true,
+              instrumental,
+              model: version,
+              title: "frontier",
+              style: "frontier",
+            },
+          }).success
+        );
+      }
       if (entry.provider === "elevenlabs" && entry.dotPath === "v1.music") {
         return (
           ELEVENLABS_MUSIC_MODELS.has(entry.modelId) &&
@@ -2487,7 +2509,7 @@ describe("frontier music snapshots", () => {
     ]);
   });
 
-  it("maps Lyria 3.5 on both boards and keeps other versions unmapped", () => {
+  it("maps Lyria 3.5 and Suno v6 on both boards and keeps other versions unmapped", () => {
     // Lyria 3.5 is prompt only: no lyrics field and no instrumental switch.
     const lyria = resolveEndpointFn(fal, "POST", "google.lyria3p5")?.schema;
     expect(lyria).toBeDefined();
@@ -2527,12 +2549,30 @@ describe("frontier music snapshots", () => {
     expect(vocal.endpointMap["Lyria 3 Pro"]).toEqual([]);
     expect(instrumental.endpointMap["Lyria 3 Pro"]).toEqual([]);
 
-    // KIE's Suno call lists versions through V5_5; V6 passes only the alias.
+    // KIE's legacy Suno call lists versions through V5_5; V6 lives on
+    // createTask as ai-music-api/generate, with the version in input.model.
     const suno: readonly string[] =
       SunoGenerateRequestSchema.shape.model.options[0].options;
     expect(suno).not.toContain("V6");
-    expect(vocal.endpointMap["Suno v6"]).toEqual([]);
-    expect(instrumental.endpointMap["Suno v6"]).toEqual([]);
+    expect(SunoMusicModelSchema.options).toEqual(["V6", "V6_MINI", "V6_WILD"]);
+    for (const [name, version] of [
+      ["Suno v6", "V6"],
+      ["Suno v6-mini", "V6_MINI"],
+    ] as const) {
+      for (const [board, instrumentalFlag] of [
+        [vocal, false],
+        [instrumental, true],
+      ] as const) {
+        expect(board.endpointMap[name]).toEqual([
+          {
+            provider: "kie",
+            dotPath: "api.v1.jobs.createTask",
+            modelId: "ai-music-api/generate",
+            note: `Set input.model to "${version}" and input.instrumental to ${String(instrumentalFlag)}.`,
+          },
+        ]);
+      }
+    }
 
     // fal wraps MiniMax Music 3, a different version from Music 2.5+.
     expect(

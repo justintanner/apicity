@@ -246,6 +246,7 @@ import {
   ElevenLabsTextToSpeechMultilingualV2RequestSchema,
   ElevenLabsTextToSpeechTurbo25RequestSchema,
   ElevenLabsSoundEffectV2RequestSchema,
+  SunoMusicGenerateRequestSchema,
   Omnihuman15RequestSchema,
   Omnihuman20RequestSchema,
   VolcengineVideoToVideoLipSyncRequestSchema,
@@ -470,6 +471,7 @@ export const CREATE_TASK_GUARDS = {
   "elevenlabs/text-to-speech-turbo-2-5":
     ElevenLabsTextToSpeechTurbo25RequestSchema,
   "elevenlabs/sound-effect-v2": ElevenLabsSoundEffectV2RequestSchema,
+  "ai-music-api/generate": SunoMusicGenerateRequestSchema,
   "recraft/crisp-upscale": RecraftCrispUpscaleRequestSchema,
   "recraft/remove-background": RecraftRemoveBackgroundRequestSchema,
   "pixverse-v6/text-to-video": PixverseV6TextToVideoRequestSchema,

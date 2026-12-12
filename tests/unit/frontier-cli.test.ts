@@ -80,10 +80,10 @@ describe("apicity frontier", () => {
       /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+2026-12-11\s+1\/10\s+index$/m
     );
     expect(table).toMatch(
-      /^music-vocal\s+music-generation-vocal\s+AA-Music-Vocal v1\.1\s+2026-12-11\s+5\/10\s+elo$/m
+      /^music-vocal\s+music-generation-vocal\s+AA-Music-Vocal v1\.1\s+2026-12-11\s+7\/10\s+elo$/m
     );
     expect(table).toMatch(
-      /^music-instrumental\s+music-generation-instrumental\s+AA-Music-Instrumental v1\.1\s+2026-12-11\s+5\/10\s+elo$/m
+      /^music-instrumental\s+music-generation-instrumental\s+AA-Music-Instrumental v1\.1\s+2026-12-11\s+7\/10\s+elo$/m
     );
     expect(table).not.toContain("present");
   });
@@ -827,6 +827,12 @@ describe("apicity frontier", () => {
       /^rank\s+model\s+elo\s+provider\s+dotPath\s+modelId\s+price\s+configured$/
     );
     expect(table).toMatch(
+      /^2\s+Suno v6\s+1148\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06 USD\/generation\s+no$/m
+    );
+    expect(table).toMatch(
+      /^3\s+Suno v6-mini\s+1139\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06 USD\/generation\s+no$/m
+    );
+    expect(table).toMatch(
       /^4\s+Mureka V9\.5\s+1104\s+fal\s+mureka\.api\.generate\.song\s+-\s+0\.03-0\.5 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
@@ -842,10 +848,13 @@ describe("apicity frontier", () => {
       /^10\s+Eleven Music v2\s+1007\s+elevenlabs\s+v1\.music\s+music_v2\s+0\.0025 USD\/s\s+no$/m
     );
     expect(table).toContain(
-      "not yet in apicity: ACE Music v1, Suno v6, Suno v6-mini, Migu Music v1.0, Lyria 3 Pro"
+      "not yet in apicity: ACE Music v1, Migu Music v1.0, Lyria 3 Pro"
     );
     expect(table).toContain(
       'Mureka V9: Set model to "mureka-9"; the default is "mureka-9.5".'
+    );
+    expect(table).toContain(
+      'Suno v6-mini: Set input.model to "V6_MINI" and input.instrumental to false.'
     );
 
     const json = capture();
@@ -881,6 +890,8 @@ describe("apicity frontier", () => {
     };
     expect(envelope.ok).toBe(true);
     expect(envelope.data.map((row) => row.model)).toEqual([
+      "Suno v6",
+      "Suno v6-mini",
       "Mureka V9.5",
       "Mureka V9",
       "Lyria 3.5",
@@ -891,7 +902,21 @@ describe("apicity frontier", () => {
       expect(row.metric).toBe("elo");
       expect(row.score).toBe(row.elo);
     }
-    expect(envelope.data[1]).toMatchObject({
+    expect(envelope.data[0]).toMatchObject({
+      rank: 2,
+      model: "Suno v6",
+      elo: 1148,
+      provider: "kie",
+      dotPath: "api.v1.jobs.createTask",
+      modelId: "ai-music-api/generate",
+      note: 'Set input.model to "V6" and input.instrumental to false.',
+      price: expect.objectContaining({
+        unit: "generations",
+        min: 0.06,
+        max: 0.06,
+      }),
+    });
+    expect(envelope.data[3]).toMatchObject({
       rank: 6,
       model: "Mureka V9",
       elo: 1061,
@@ -904,7 +929,7 @@ describe("apicity frontier", () => {
         max: 0.5,
       }),
     });
-    expect(envelope.data[4]).toMatchObject({
+    expect(envelope.data[6]).toMatchObject({
       rank: 10,
       model: "Eleven Music v2",
       elo: 1007,
@@ -938,6 +963,12 @@ describe("apicity frontier", () => {
     expect(alias.out).toEqual(tty.out);
     const table = tty.out.join("\n");
     expect(table).toMatch(
+      /^1\s+Suno v6\s+1142\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06 USD\/generation\s+no$/m
+    );
+    expect(table).toMatch(
+      /^2\s+Suno v6-mini\s+1108\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06 USD\/generation\s+no$/m
+    );
+    expect(table).toMatch(
       /^3\s+Mureka V9\.5\s+1081\s+fal\s+mureka\.api\.generate\.instrumental\s+-\s+dynamic\s+no$/m
     );
     expect(table).toMatch(
@@ -950,7 +981,7 @@ describe("apicity frontier", () => {
       /^8\s+Eleven Music v2\s+1007\s+elevenlabs\s+v1\.music\s+music_v2\s+0\.0025 USD\/s\s+no$/m
     );
     expect(table).toContain(
-      "not yet in apicity: Suno v6, Suno v6-mini, Lyria 3 Pro, Stable Audio 3 Large, MiniMax Music 2.5+"
+      "not yet in apicity: Lyria 3 Pro, Stable Audio 3 Large, MiniMax Music 2.5+"
     );
     expect(table).toContain(
       "Eleven Music: Set force_instrumental to true; without it the track may include vocals."
@@ -981,6 +1012,8 @@ describe("apicity frontier", () => {
     };
     expect(envelope.ok).toBe(true);
     expect(envelope.data.map((row) => row.model)).toEqual([
+      "Suno v6",
+      "Suno v6-mini",
       "Mureka V9.5",
       "Mureka V9",
       "Lyria 3.5",
@@ -992,7 +1025,16 @@ describe("apicity frontier", () => {
       expect(row.score).toBe(row.elo);
       expect(row.note).toBeTruthy();
     }
-    expect(envelope.data[0]).toMatchObject({
+    expect(envelope.data[1]).toMatchObject({
+      rank: 2,
+      model: "Suno v6-mini",
+      elo: 1108,
+      provider: "kie",
+      dotPath: "api.v1.jobs.createTask",
+      modelId: "ai-music-api/generate",
+      note: 'Set input.model to "V6_MINI" and input.instrumental to true.',
+    });
+    expect(envelope.data[2]).toMatchObject({
       rank: 3,
       model: "Mureka V9.5",
       elo: 1081,
@@ -1000,7 +1042,7 @@ describe("apicity frontier", () => {
       dotPath: "mureka.api.generate.instrumental",
       price: { unit: "dynamic" },
     });
-    expect(envelope.data[3]).toMatchObject({
+    expect(envelope.data[5]).toMatchObject({
       rank: 7,
       model: "Eleven Music",
       elo: 1016,

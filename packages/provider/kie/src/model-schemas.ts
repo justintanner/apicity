@@ -6755,6 +6755,125 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
     },
   },
 
+  // https://docs.kie.ai/suno-api/generate-music (Suno V6 on createTask)
+  "ai-music-api/generate": {
+    type: "audio",
+    fields: {
+      custom_mode: {
+        type: "boolean",
+        required: true,
+        description:
+          "true: custom mode (title required; style, lyrics or negative_tags); false: simple mode driven by prompt and references",
+      },
+      instrumental: {
+        type: "boolean",
+        required: true,
+        description: "Generate music without vocals",
+      },
+      model: {
+        type: "string",
+        required: true,
+        enum: ["V6", "V6_MINI", "V6_WILD"],
+        description:
+          "Suno version: V6 (richest), V6_MINI (fast) or V6_WILD (boldest)",
+      },
+      prompt: {
+        type: "string",
+        maxLength: 5000,
+        description:
+          "Custom mode: sung as lyrics when lyrics is absent. Simple mode: the core idea (max 3000 chars)",
+      },
+      lyrics: {
+        type: "string",
+        maxLength: 5000,
+        description: "Lyrics; in custom mode they take priority over prompt",
+      },
+      style: {
+        type: "string",
+        maxLength: 1000,
+        description: "Music style, e.g. Jazz",
+      },
+      title: {
+        type: "string",
+        maxLength: 80,
+        description: "Track title; required in custom mode",
+      },
+      negative_tags: {
+        type: "string",
+        description: "Styles or traits to exclude",
+      },
+      vocal_gender: {
+        type: "string",
+        enum: ["m", "f"],
+        description: "Custom mode only; raises the probability only",
+      },
+      style_weight: {
+        type: "number",
+        minimum: 0,
+        maximum: 1,
+        description: "Custom mode only; 0-1, two decimals",
+      },
+      weirdness_constraint: {
+        type: "number",
+        minimum: 0,
+        maximum: 1,
+        description: "Custom mode only; 0-1, two decimals",
+      },
+      audio_weight: {
+        type: "number",
+        minimum: 0,
+        maximum: 1,
+        description: "Custom mode only and not with instrumental; 0-1",
+      },
+      variety: {
+        type: "integer",
+        minimum: 0,
+        maximum: 4,
+        description: "Custom mode only; 0 off to 4 max (upstream default 1)",
+      },
+      persona_id: {
+        type: "string",
+        description: "Persona ID or Voice ID",
+      },
+      persona_model: {
+        type: "string",
+        enum: ["style_persona", "voice_persona"],
+        description: "Persona model",
+      },
+      duration: {
+        type: "number",
+        minimum: 10,
+        maximum: 360,
+        description:
+          "Custom mode only; target length in seconds (else the model chooses)",
+      },
+      image_urls: {
+        type: "array",
+        maxItems: 5,
+        description: "Simple mode only; up to 5 image URLs",
+        items: { type: "string" },
+      },
+      video_urls: {
+        type: "array",
+        maxItems: 1,
+        description: "Simple mode only; 1 video URL (max 241 s)",
+        items: { type: "string" },
+      },
+      audio_urls: {
+        type: "array",
+        description: "Simple mode only; audio URLs (6 s to 30 min each)",
+        items: { type: "string" },
+      },
+      midi_urls: {
+        type: "array",
+        maxItems: 1,
+        description:
+          "Simple mode only; 1 MIDI URL (KIE switches other models to V6_WILD)",
+        items: { type: "string" },
+      },
+    },
+  },
+
   "recraft/crisp-upscale": {
     type: "image",
     fields: {

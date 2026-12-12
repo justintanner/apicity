@@ -1,7 +1,21 @@
 {
   "ACE Music v1": [],
-  "Suno v6": [],
-  "Suno v6-mini": [],
+  "Suno v6": [
+    {
+      "provider": "kie",
+      "dotPath": "api.v1.jobs.createTask",
+      "modelId": "ai-music-api/generate",
+      "note": "Set input.model to \"V6\" and input.instrumental to false."
+    }
+  ],
+  "Suno v6-mini": [
+    {
+      "provider": "kie",
+      "dotPath": "api.v1.jobs.createTask",
+      "modelId": "ai-music-api/generate",
+      "note": "Set input.model to \"V6_MINI\" and input.instrumental to false."
+    }
+  ],
   "Mureka V9.5": [
     {
       "provider": "fal",

@@ -414,14 +414,18 @@ export const ElevenLabsPronunciationDictionaryLocatorSchema = z
 // Per-model text length caps for POST /v1/text-to-speech, keyed by model_id.
 // Values are upstream's own `maximum_text_length_per_request`, taken from the
 // recorded GET /v1/models response
-// (tests/recordings/elevenlabs_2379486140/models_343003787). Only models whose
-// `can_do_text_to_speech` is true are listed here. That is a statement about
-// the table, not about what the schema admits: the alias hatch below is a
-// shape check, so a speech-to-speech id (eleven_english_sts_v2,
-// eleven_multilingual_sts_v2) parses, finds no entry in this table, and falls
-// back to the static 40000-character bound on `text`. Upstream remains the
-// authority on which model an endpoint actually serves.
+// (tests/recordings/elevenlabs_2379486140/models_343003787) and live
+// GET /v1/models verified on 2026-12-11 (eleven_v4 and eleven_v4_turbo at
+// 100000). Only models whose `can_do_text_to_speech` is true are listed here.
+// That is a statement about the table, not about what the schema admits: the
+// alias hatch below is a shape check, so a speech-to-speech id
+// (eleven_english_sts_v2, eleven_multilingual_sts_v2) parses, finds no entry
+// in this table, and falls back to the static 100000-character bound on
+// `text`. Upstream remains the authority on which model an endpoint actually
+// serves.
 export const ELEVENLABS_TEXT_TO_SPEECH_MODEL_TEXT_LIMITS = {
+  eleven_v4: 100000,
+  eleven_v4_turbo: 100000,
   eleven_v3: 5000,
   eleven_flash_v2: 30000,
   eleven_flash_v2_5: 40000,
@@ -441,8 +445,8 @@ export const ELEVENLABS_TEXT_TO_SPEECH_MODEL_TEXT_LIMITS = {
 // eleven_flash_v3, eleven_turbo_v3_5. Anchoring the version at the *end* is
 // the load-bearing part. A bare family-prefix hatch like
 // `/^eleven_[a-z0-9_]+$/` would wrongly accept `eleven_typo` and
-// `eleven_v2_flash`; anything that is not a versioned ElevenLabs id must be
-// added to the enum explicitly.
+// `eleven_v2_flash`; anything that is not a versioned ElevenLabs id (such as
+// `eleven_v4_turbo`) must be added to the enum explicitly.
 const ElevenLabsModelAliasSchema = z
   .string()
   .regex(
@@ -452,6 +456,8 @@ const ElevenLabsModelAliasSchema = z
 
 export const ElevenLabsTextToSpeechModelIdSchema = z
   .enum([
+    "eleven_v4",
+    "eleven_v4_turbo",
     "eleven_v3",
     "eleven_flash_v2",
     "eleven_flash_v2_5",
@@ -470,7 +476,7 @@ export const ElevenLabsTextToSpeechModelIdSchema = z
 // inner type), so an agent reading `apicity describe` sees this permissive
 // bound rather than the per-model one. Callers using .safeParse directly get
 // the exact per-model cap.
-const ELEVENLABS_TEXT_TO_SPEECH_MAX_TEXT_LENGTH = 40000;
+const ELEVENLABS_TEXT_TO_SPEECH_MAX_TEXT_LENGTH = 100000;
 
 // ElevenLabs serves POST /v1/text-to-speech with this model when the request
 // omits `model_id`. The recorded GET /v1/models response carries no `default`
@@ -529,7 +535,7 @@ export const ElevenLabsTextToSpeechRequestSchema = z
   .describe(
     "Text accepts at most 10000 characters when model_id is omitted " +
       "(ElevenLabs defaults to eleven_multilingual_v2). Explicit model_id " +
-      "values use their model-specific limits, up to 40000 characters."
+      "values use their model-specific limits, up to 100000 characters."
   );
 
 export type ElevenLabsTextToSpeechRequest = z.input<

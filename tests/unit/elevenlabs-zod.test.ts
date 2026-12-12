@@ -496,12 +496,16 @@ describe("ElevenLabs Zod schema validation", () => {
 
     describe("per-model text length caps", () => {
       // Caps are upstream's own maximum_text_length_per_request, recorded in
-      // tests/recordings/elevenlabs_2379486140/models_343003787.
+      // tests/recordings/elevenlabs_2379486140/models_343003787 and verified
+      // against live GET /v1/models on 2026-12-11 for eleven_v4 /
+      // eleven_v4_turbo.
       const cases = [
         { model_id: "eleven_v3", cap: 5000 },
         { model_id: "eleven_multilingual_v2", cap: 10000 },
         { model_id: "eleven_turbo_v2", cap: 30000 },
         { model_id: "eleven_flash_v2_5", cap: 40000 },
+        { model_id: "eleven_v4", cap: 100000 },
+        { model_id: "eleven_v4_turbo", cap: 100000 },
       ] as const;
 
       it("pins the cap table to the recorded /v1/models values", () => {
@@ -527,6 +531,32 @@ describe("ElevenLabs Zod schema validation", () => {
             model_id: "eleven_v3",
           }).success
         ).toBe(false);
+
+        const longText = "a".repeat(100000);
+        expect(
+          ElevenLabsTextToSpeechRequestSchema.safeParse({
+            text: longText,
+            model_id: "eleven_v4",
+          }).success
+        ).toBe(true);
+        expect(
+          ElevenLabsTextToSpeechRequestSchema.safeParse({
+            text: longText,
+            model_id: "eleven_v4_turbo",
+          }).success
+        ).toBe(true);
+        expect(
+          ElevenLabsTextToSpeechRequestSchema.safeParse({
+            text: "a".repeat(100001),
+            model_id: "eleven_v4_turbo",
+          }).success
+        ).toBe(false);
+        expect(
+          ElevenLabsTextToSpeechRequestSchema.safeParse({
+            text: "a".repeat(40001),
+            model_id: "eleven_flash_v2_5",
+          }).success
+        ).toBe(false);
       });
 
       // Upstream serves an omitted model_id with its default TTS model,
@@ -547,16 +577,43 @@ describe("ElevenLabs Zod schema validation", () => {
           true
         );
       });
+
+      it("describes the 100000-character ceiling alongside the default cap", () => {
+        expect(ElevenLabsTextToSpeechRequestSchema.description).toContain(
+          "up to 100000 characters"
+        );
+      });
     });
 
     describe("model_id enum", () => {
       it.each([
+        "eleven_v4",
+        "eleven_v4_turbo",
+        "eleven_v3",
+        "eleven_flash_v2",
+        "eleven_flash_v2_5",
+        "eleven_monolingual_v1",
+        "eleven_multilingual_v1",
+        "eleven_multilingual_v2",
+        "eleven_turbo_v2",
+        "eleven_turbo_v2_5",
+      ])("accepts listed model_id %p", (model_id) => {
+        const result = ElevenLabsTextToSpeechRequestSchema.safeParse({
+          text: "Hello.",
+          model_id,
+        });
+
+        expect(result.success).toBe(true);
+      });
+
+      it.each([
         // No version suffix at all — the bare-family-prefix failure case.
         "eleven_typo",
         "eleven_flash_v",
-        // Version present but not terminal.
+        // Version present but not terminal (not listed in enum).
         "eleven_v2_flash",
         "eleven_v2_5_flash",
+        "eleven_v4_turbo_bogus",
         // Empty suffix, empty string.
         "eleven_",
         "",

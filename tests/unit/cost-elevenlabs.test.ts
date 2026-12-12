@@ -110,6 +110,21 @@ describe("ElevenLabs P2 list rates and endpoint routing", () => {
         .status
     ).toBe("unavailable");
   });
+  it("prices v1.textToSpeech for eleven_v4 and eleven_v4_turbo per character", () => {
+    const turbo = endpoint("v1.textToSpeech", {
+      text: "Hello.",
+      model_id: "eleven_v4_turbo",
+    });
+    expect(turbo).toMatchObject({ status: "priced", rateAsOf: "2026-12-11" });
+    expect(turbo.usd).toBeCloseTo(0.00024, 12);
+
+    const v4 = endpoint("v1.textToSpeech", {
+      text: "Hello.",
+      model_id: "eleven_v4",
+    });
+    expect(v4).toMatchObject({ status: "priced", rateAsOf: "2026-12-11" });
+    expect(v4.usd).toBeCloseTo(0.00048, 12);
+  });
   it.each([
     ["dubbing_v1", true, 0.33],
     ["dubbing_v1", false, 0.5],

@@ -9,6 +9,10 @@ import {
   HappyWanReferenceTaskTypeSchema,
   HappyWanResolutionSchema,
   ElevenLabsTextToSpeechNumericContract,
+  ElevenLabsTextToSpeechV4BackgroundNoiseSchema,
+  ElevenLabsTextToSpeechV4EnvironmentSchema,
+  ElevenLabsTextToSpeechV4FilterPresetSchema,
+  ElevenLabsTextToSpeechV4LanguageCodeSchema,
   GoogleGeminiTtsAccentSchema,
   GoogleGemini38TtsVoiceNameSchema,
   GoogleGeminiTtsDialogueTextMaxLength,
@@ -104,6 +108,89 @@ const elevenLabsTextToSpeechNumericFields = {
     type: "number",
     ...ElevenLabsTextToSpeechNumericContract.speed,
     description: `Inclusive ${ElevenLabsTextToSpeechNumericContract.speed.minimum}-${ElevenLabsTextToSpeechNumericContract.speed.maximum}; direct schema parsing defaults to ${ElevenLabsTextToSpeechNumericContract.speed.default} while createTask preserves an omitted field`,
+  },
+} as const;
+
+// Eleven v4 input, shared by elevenlabs/text-to-speech-v4-turbo and
+// elevenlabs/text-to-speech-v4 (identical KIE contracts).
+const elevenLabsTextToSpeechV4Fields = {
+  text: {
+    type: "string",
+    minLength: 1,
+    maxLength: 10000,
+    description:
+      "Single-speaker text, up to 10,000 characters (audio tags such as [laughs] count); required unless dialogue is sent, ignored when it is",
+  },
+  voice: {
+    type: "string",
+    minLength: 1,
+    description:
+      "Preset voice ID (e.g. TX3LPaxmHKxFdv7VOQHJ) or name (e.g. Liam); required unless dialogue is sent",
+  },
+  dialogue: {
+    type: "array",
+    minItems: 1,
+    description:
+      "Multi-speaker segments spoken in order; 10,000 characters across all segments. Replaces text and voice",
+    items: {
+      type: "object",
+      properties: {
+        text: { type: "string", required: true, maxLength: 10000 },
+        voice: { type: "string", required: true },
+      },
+    },
+  },
+  stability: {
+    type: "number",
+    ...ElevenLabsTextToSpeechNumericContract.stability,
+    description: `Inclusive ${ElevenLabsTextToSpeechNumericContract.stability.minimum}-${ElevenLabsTextToSpeechNumericContract.stability.maximum}; below ${ElevenLabsTextToSpeechNumericContract.stability.default} more expressive, above more consistent; direct schema parsing defaults to ${ElevenLabsTextToSpeechNumericContract.stability.default} while createTask preserves an omitted field`,
+  },
+  similarity_boost: {
+    type: "number",
+    ...ElevenLabsTextToSpeechNumericContract.similarity_boost,
+    description: `Inclusive ${ElevenLabsTextToSpeechNumericContract.similarity_boost.minimum}-${ElevenLabsTextToSpeechNumericContract.similarity_boost.maximum}; direct schema parsing defaults to ${ElevenLabsTextToSpeechNumericContract.similarity_boost.default} while createTask preserves an omitted field`,
+  },
+  language_code: {
+    type: "string",
+    enum: ElevenLabsTextToSpeechV4LanguageCodeSchema.options,
+    description: "Language code; omit for automatic detection",
+  },
+  audio_effects: {
+    type: "object",
+    description:
+      "Optional Filter, Noise, Space and Distance effects at no extra cost; omit for none",
+    properties: {
+      filter_preset_id: {
+        type: "string",
+        enum: ElevenLabsTextToSpeechV4FilterPresetSchema.options,
+      },
+      background_noise_id: {
+        type: "string",
+        enum: ElevenLabsTextToSpeechV4BackgroundNoiseSchema.options,
+      },
+      environment_id: {
+        type: "string",
+        enum: ElevenLabsTextToSpeechV4EnvironmentSchema.options,
+      },
+      distance: {
+        type: "number",
+        minimum: 0,
+        maximum: 1,
+        description: "0 (close) to 1 (far); upstream default 0",
+      },
+      send_level: {
+        type: "number",
+        minimum: 0,
+        maximum: 1,
+        description: "Reverb send with environment_id; upstream default 1",
+      },
+      pan: {
+        type: "number",
+        minimum: -1,
+        maximum: 1,
+        description: "-1 (left) to 1 (right); upstream default 0",
+      },
+    },
   },
 } as const;
 
@@ -6730,6 +6817,12 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
         description: "Optional language code",
       },
     },
+  },
+
+  // https://docs.kie.ai/market/elevenlabs/text-to-speech-v4-turbo
+  "elevenlabs/text-to-speech-v4-turbo": {
+    type: "audio",
+    fields: elevenLabsTextToSpeechV4Fields,
   },
 
   "elevenlabs/sound-effect-v2": {

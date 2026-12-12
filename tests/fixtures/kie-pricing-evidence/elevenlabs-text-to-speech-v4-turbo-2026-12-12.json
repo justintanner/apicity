@@ -1,0 +1,49 @@
+{
+  "capturedAt": "2026-12-12",
+  "source": "https://kie.ai/elevenlabs-v4?model=elevenlabs%2Ftext-to-speech-v4-turbo",
+  "models": ["elevenlabs/text-to-speech-v4-turbo"],
+  "basis": "KIE resells ElevenLabs Eleven v4 Turbo on POST /api/v1/jobs/createTask as model 'elevenlabs/text-to-speech-v4-turbo'. The pricing-feed row anchored on https://kie.ai/elevenlabs-v4?model=elevenlabs%2Ftext-to-speech-v4-turbo, GET /api/v1/models/elevenlabs/text-to-speech-v4-turbo/price and the models list pricingDesc read on 2026-12-11 for ac-hdp8yq agree: 5.6 credits = 0.028 USD per 1,000 characters, billed by actual character count (no 1,000-character minimum, unlike Multilingual v2 and Turbo 2.5), 30% below the fal price of 0.04 USD. The runtime key therefore stores 0.000028 USD per character, counting the dialogue segments' text when dialogue is sent and the single text otherwise.",
+  "feed": {
+    "endpoint": "POST https://api.kie.ai/client/v1/model-pricing/page",
+    "fetchedAt": "2026-12-12T02:19:33.313Z",
+    "rows": [
+      {
+        "modelDescription": "Elevenlabs Text to Speech, v4 turbo",
+        "interfaceType": "music",
+        "provider": "Elevenlabs",
+        "creditPrice": "5.6",
+        "creditUnit": "per 1000 characters",
+        "usdPrice": "0.028",
+        "falPrice": "0.04",
+        "discountRate": 30,
+        "anchor": "https://kie.ai/elevenlabs-v4?model=elevenlabs%2Ftext-to-speech-v4-turbo",
+        "discountPrice": false
+      }
+    ]
+  },
+  "modelsPrice": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models/elevenlabs/text-to-speech-v4-turbo/price",
+    "fetchedAt": "2026-12-12T02:18:18Z",
+    "pricingDesc": "ElevenLabs Eleven v4 Turbo: 5.6 credits per 1,000 characters (≈ $0.028), billed by actual character count — 30% below official pricing.\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%."
+  },
+  "docs": {
+    "url": "https://docs.kie.ai/market/elevenlabs/text-to-speech-v4-turbo.md",
+    "quote": "Single-speaker speech (`text` + `voice`) or multi-speaker dialogue (`dialogue`) through the same endpoint"
+  },
+  "recordings": [
+    {
+      "recording": "tests/recordings/kie_2079838932/elevenlabs-text-to-speech-v4-turbo-100-characters_1582084354/recording.har",
+      "characters": 100,
+      "creditsConsumed": 0.56,
+      "wallet": "11281.81 -> 11281.25",
+      "note": "exactly 100 x 5.6 / 1000, the published rate"
+    },
+    {
+      "recording": "tests/recordings/kie_2079838932/elevenlabs-text-to-speech-v4-turbo_1137429117/recording.har",
+      "characters": 6,
+      "creditsConsumed": 0.06,
+      "wallet": "11281.87 -> 11281.81",
+      "note": "above 6 x 5.6 / 1000 = 0.0336: a floor on very short text, about 10 characters' worth, that the table does not model"
+    }
+  ]
+}

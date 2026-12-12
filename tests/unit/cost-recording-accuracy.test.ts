@@ -104,6 +104,12 @@ const ALLOWED: readonly Allowed[] = [
       "Old capture (06-24). The page today is 22.5 credits/s, the table's rate",
   },
   {
+    recording: "kie_2079838932/elevenlabs-text-to-speech-v4-turbo_1137429117",
+    model: "elevenlabs/text-to-speech-v4-turbo",
+    reason:
+      "A 6-character request billed 0.06 credits, a small-request floor. The 100-character witness billed 0.56, exactly the table's 5.6 credits per 1,000",
+  },
+  {
     recording: "machgen_3663587242/minimax-h3-turbo-i2v-end-frame_3059935473",
     model: "MiniMax-H3-Turbo",
     reason: MINIMAX_PROMOTION,

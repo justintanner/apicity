@@ -1173,6 +1173,7 @@ const MEDIA_MODEL_FAMILIES = [
       "elevenlabs/text-to-dialogue-v3",
       "elevenlabs/text-to-speech-multilingual-v2",
       "elevenlabs/text-to-speech-turbo-2-5",
+      "elevenlabs/text-to-speech-v4-turbo",
       "elevenlabs/sound-effect-v2",
     ],
     aliases: ["elevenlabs/text-to-speech-flash-v3", "elevenlabs/music-v2"],

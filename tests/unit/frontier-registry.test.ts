@@ -2248,6 +2248,9 @@ describe("frontier speech snapshots", () => {
     expect(falLeafClonesVoice(fal, "elevenlabs.tts.elevenV4")).toBe(false);
     expect(falLeafClonesVoice(fal, "elevenlabs.tts.elevenV4Turbo")).toBe(false);
     expect(
+      wavespeedLeafClonesVoice(wavespeed, "api.v3.elevenlabs.elevenV4")
+    ).toBe(false);
+    expect(
       wavespeedLeafClonesVoice(wavespeed, "api.v3.elevenlabs.elevenV4Turbo")
     ).toBe(false);
     expect(falLeafClonesVoice(fal, "heygen.heygenVoice")).toBe(true);
@@ -2374,6 +2377,11 @@ describe("frontier speech snapshots", () => {
         provider: "kie",
         dotPath: "api.v1.jobs.createTask",
         modelId: "elevenlabs/text-to-speech-v4",
+      },
+      {
+        provider: "wavespeed",
+        dotPath: "api.v3.elevenlabs.elevenV4",
+        pricingKey: "elevenlabs/eleven-v4",
       },
     ]);
     expect(tts.endpointMap["Gemini 3.8 Flash TTS"]).toEqual([
@@ -3445,6 +3453,7 @@ describe("frontier generated registry", () => {
     expect(ttsSection).toContain("elevenlabs `eleven_v4_turbo`");
     expect(ttsSection).toContain("wavespeed `api.v3.elevenlabs.elevenV4Turbo`");
     expect(ttsSection).toContain("fal `elevenlabs.tts.elevenV4`");
+    expect(ttsSection).toContain("wavespeed `api.v3.elevenlabs.elevenV4`");
     expect(ttsSection).toContain("elevenlabs `eleven_v4`");
     expect(ttsSection).toContain("fal `google.gemini3p8FlashTts`");
     expect(ttsSection).toContain("kie `google/gemini-3-8-flash-tts`");

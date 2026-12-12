@@ -6658,6 +6658,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "characters",
       source: {
+        url: "https://wavespeed.ai/models/elevenlabs/eleven-v4",
+        asOf: "2026-12-11",
+      },
+    },
+    ["POST api.v3.elevenlabs.elevenV4"]
+  ),
+  ...rows(
+    "wavespeed",
+    {
+      kind: "metered",
+      unit: "characters",
+      source: {
         url: "https://wavespeed.ai/models/elevenlabs/eleven-v4-turbo",
         asOf: "2026-12-11",
       },

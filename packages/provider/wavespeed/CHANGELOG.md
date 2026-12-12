@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.elevenlabs.elevenV4` under `api.v3.elevenlabs` for ElevenLabs Eleven v4 text-to-speech (`WaveSpeedElevenlabsElevenV4RequestSchema`, the same fields as `elevenV4Turbo`, since WaveSpeed publishes an identical request schema): required `text` (1–10,000 characters, supporting expressive audio tags) and `voice_id` (preset voice name such as `Alicia` or ElevenLabs voice ID), plus optional `stability` (0–1, default 0.5) and `similarity` (0–1, default 0.75). (ac-lzulgp)
+
 - Add `api.v3.elevenlabs.scribeV3` under `api.v3.elevenlabs` for ElevenLabs Scribe v3 speech-to-text: required public `audio` URL plus optional `language_code` (ISO-639-1/3), `secondary_language_codes` (up to 100), `numbers_format` (`digits` or `words`), `diarize` (default `false`), `tag_audio_events` (default `true`), and `keyterms` (up to 100 hints, 1–49 characters and at most 5 words each). Completed predictions return a structured transcription object in `outputs` with `text`, `language_code`, `language_probability`, `audio_duration_secs`, `transcription_id`, and word-level timestamps. (ac-h0c4po)
 
 - Add `api.v3.elevenlabs.elevenV4Turbo` (creating the `api.v3.elevenlabs` namespace) for ElevenLabs Eleven v4 Turbo text-to-speech: required `text` (1–10,000 characters, supporting expressive audio tags) and `voice_id` (preset voice name such as `Alicia` or ElevenLabs voice ID), plus optional `stability` (0–1, default 0.5) and `similarity` (0–1, default 0.75). (ac-4vftw5)

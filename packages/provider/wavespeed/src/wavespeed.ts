@@ -32,6 +32,7 @@ import type {
   WaveSpeedBytedanceSeedreamV5p5Request,
   WaveSpeedBytedanceSeedreamV5p5EditRequest,
   WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequest,
+  WaveSpeedElevenlabsElevenV4Request,
   WaveSpeedElevenlabsElevenV4TurboRequest,
   WaveSpeedElevenlabsScribeV3Request,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequest,
@@ -130,6 +131,7 @@ import {
   WaveSpeedBytedanceSeedreamV5p5RequestSchema,
   WaveSpeedBytedanceSeedreamV5p5EditRequestSchema,
   WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequestSchema,
+  WaveSpeedElevenlabsElevenV4RequestSchema,
   WaveSpeedElevenlabsElevenV4TurboRequestSchema,
   WaveSpeedElevenlabsScribeV3RequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema,
@@ -2033,6 +2035,22 @@ export function createWaveSpeed(
           },
         },
         elevenlabs: {
+          // POST https://api.wavespeed.ai/api/v3/elevenlabs/eleven-v4
+          // Docs: https://wavespeed.ai/models/elevenlabs/eleven-v4
+          elevenV4: Object.assign(
+            async (
+              body: WaveSpeedElevenlabsElevenV4Request,
+              signal?: AbortSignal
+            ) => {
+              return request<WaveSpeedPredictionResponse>(
+                "POST",
+                "/api/v3/elevenlabs/eleven-v4",
+                body,
+                signal
+              );
+            },
+            { schema: WaveSpeedElevenlabsElevenV4RequestSchema }
+          ),
           // POST https://api.wavespeed.ai/api/v3/elevenlabs/eleven-v4-turbo
           // Docs: https://wavespeed.ai/models/elevenlabs/eleven-v4-turbo
           elevenV4Turbo: Object.assign(

@@ -28,6 +28,7 @@ import {
   WaveSpeedBytedanceSeedance2p5VideoEditRequestSchema,
   WaveSpeedBytedanceSeedreamV5p5EditRequestSchema,
   WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequestSchema,
+  WaveSpeedElevenlabsElevenV4RequestSchema,
   WaveSpeedElevenlabsElevenV4TurboRequestSchema,
   WaveSpeedElevenlabsScribeV3RequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema,
@@ -4133,6 +4134,175 @@ describe("wavespeed google/nano-banana-3/upscale", () => {
       ["image as an array", { image: [RECORDED.image] }],
       ["unsupported output_format", { ...RECORDED, output_format: "webp" }],
       ["resolution as a number", { ...RECORDED, resolution: 4 }],
+    ] as const) {
+      expect(schema.safeParse(payload).success, label).toBe(false);
+    }
+  });
+});
+
+describe("wavespeed elevenlabs/eleven-v4", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/elevenlabs-eleven-v4-2026-12-12.json",
+      "utf8"
+    )
+  ) as {
+    request_schema: {
+      required: string[];
+      properties: {
+        text: { type: string; minLength: number; maxLength: number };
+        voice_id: {
+          type: string;
+          minLength: number;
+          default: string;
+          "x-suggestions": string[];
+        };
+        stability: {
+          type: string;
+          minimum: number;
+          maximum: number;
+          default: number;
+        };
+        similarity: {
+          type: string;
+          minimum: number;
+          maximum: number;
+          default: number;
+        };
+      };
+      "x-order-properties": string[];
+    };
+    refused: {
+      case: string;
+      text?: string;
+      repeat?: string;
+      characters?: number;
+      status: number;
+    }[];
+  };
+  const catalog = evidence.request_schema;
+  const schema = WaveSpeedElevenlabsElevenV4RequestSchema;
+  const RECORDED = {
+    text: "Hello.",
+    voice_id: "Alicia",
+  };
+
+  it("adds elevenV4 to api.v3.elevenlabs and matches the published schema", async () => {
+    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
+    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
+
+    expect(Object.keys(wavespeed.api.v3.elevenlabs)).toContain("elevenV4");
+    const elevenV4 = wavespeed.api.v3.elevenlabs.elevenV4;
+    expect(elevenV4.schema).toBe(schema);
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(
+      Object.entries(schema.shape)
+        .filter(([, field]) => !field.safeParse(undefined).success)
+        .map(([key]) => key)
+    ).toEqual(catalog.required);
+    expect(catalog.properties.text.minLength).toBe(1);
+    expect(catalog.properties.text.maxLength).toBe(10000);
+    expect(catalog.properties.voice_id.default).toBe("Alicia");
+    expect(catalog.properties.stability).toMatchObject({
+      minimum: 0,
+      maximum: 1,
+      default: 0.5,
+    });
+    expect(catalog.properties.similarity).toMatchObject({
+      minimum: 0,
+      maximum: 1,
+      default: 0.75,
+    });
+    expect(schema.parse(RECORDED)).toEqual(RECORDED);
+
+    await elevenV4(RECORDED);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].url).toBe(
+      "https://api.wavespeed.ai/api/v3/elevenlabs/eleven-v4"
+    );
+    expect(requests[0].init.method).toBe("POST");
+    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
+  });
+
+  it("publishes the same request schema as Eleven v4 Turbo", () => {
+    const turbo = JSON.parse(
+      readFileSync(
+        "tests/fixtures/wavespeed-evidence/elevenlabs-eleven-v4-turbo-2026-12-12.json",
+        "utf8"
+      )
+    ) as { request_schema: unknown };
+    expect(catalog).toEqual(turbo.request_schema);
+    expect(schema).not.toBe(WaveSpeedElevenlabsElevenV4TurboRequestSchema);
+    expect(Object.keys(schema.shape)).toEqual(
+      Object.keys(WaveSpeedElevenlabsElevenV4TurboRequestSchema.shape)
+    );
+  });
+
+  it("refuses the text inputs the price endpoint refused", () => {
+    expect(evidence.refused).toEqual([
+      expect.objectContaining({ case: "empty text", status: 400 }),
+      expect.objectContaining({ case: "missing text", status: 400 }),
+      expect.objectContaining({ case: "10001 ASCII characters", status: 400 }),
+      expect.objectContaining({
+        case: "10001 emoji code points",
+        status: 400,
+      }),
+    ]);
+    for (const item of evidence.refused) {
+      const payload =
+        item.text !== undefined
+          ? { text: item.text, voice_id: "Alicia" }
+          : item.repeat !== undefined && item.characters !== undefined
+            ? {
+                text: item.repeat.repeat(item.characters),
+                voice_id: "Alicia",
+              }
+            : { voice_id: "Alicia" };
+      expect(schema.safeParse(payload).success, item.case).toBe(false);
+    }
+  });
+
+  it("accepts preset voices, custom ElevenLabs voice IDs, and bounds, and rejects invalid payloads", () => {
+    for (const voice_id of [
+      ...catalog.properties.voice_id["x-suggestions"],
+      "JBFqnCBsd6RMkjVDRZzb",
+    ]) {
+      expect(
+        schema.safeParse({ text: "Hello.", voice_id }).success,
+        voice_id
+      ).toBe(true);
+    }
+    expect(
+      schema.safeParse({
+        text: "a".repeat(10000),
+        voice_id: "Alicia",
+        stability: 0,
+        similarity: 1,
+      }).success
+    ).toBe(true);
+    expect(
+      schema.safeParse({
+        text: "[whispering] Hello.",
+        voice_id: "Alicia",
+        stability: 1,
+        similarity: 0,
+      }).success
+    ).toBe(true);
+
+    for (const [label, payload] of [
+      ["missing text", { voice_id: "Alicia" }],
+      ["empty text", { text: "", voice_id: "Alicia" }],
+      [
+        "text over 10000 chars",
+        { text: "a".repeat(10001), voice_id: "Alicia" },
+      ],
+      ["missing voice_id", { text: "Hello." }],
+      ["empty voice_id", { text: "Hello.", voice_id: "" }],
+      ["stability below 0", { ...RECORDED, stability: -0.01 }],
+      ["stability above 1", { ...RECORDED, stability: 1.01 }],
+      ["similarity below 0", { ...RECORDED, similarity: -0.01 }],
+      ["similarity above 1", { ...RECORDED, similarity: 1.01 }],
+      ["stability as string", { ...RECORDED, stability: "0.5" }],
     ] as const) {
       expect(schema.safeParse(payload).success, label).toBe(false);
     }

@@ -3444,3 +3444,15 @@ export const WaveSpeedElevenlabsScribeV3RequestSchema = z.object({
       "Up to 100 recognition hints, each under 50 characters and at most 5 words. Additional charge applies (1.2x). WaveSpeed default: []."
     ),
 });
+
+// elevenlabs/eleven-v4, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/elevenlabs/eleven-v4, read
+// 2026-12-12), whose request_schema is identical to eleven-v4-turbo's, so the
+// two share one field set. Free /api/v3/model/price quotes confirmed `text` is
+// the sole price input (1-10,000 Unicode code points, $0.08 per 1,000
+// characters, prorated per character); empty, missing or >10,000-character
+// text returned 400, while voice_id, stability and similarity are not checked
+// by the price endpoint.
+export const WaveSpeedElevenlabsElevenV4RequestSchema = z.object(
+  WaveSpeedElevenlabsElevenV4TurboRequestSchema.shape
+);

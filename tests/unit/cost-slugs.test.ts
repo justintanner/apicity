@@ -113,6 +113,10 @@ describe("MODEL_SLUGS", () => {
     expect(Object.keys(MODEL_DISPLAY.wavespeed).sort()).toEqual(
       Object.keys(PRICING.wavespeed).sort()
     );
+    expect(MODEL_SLUGS.wavespeed["elevenlabs/eleven-v4"]).toBe(
+      MODEL_SLUGS.elevenlabs.eleven_v4
+    );
+    expect(MODEL_DISPLAY.wavespeed["elevenlabs/eleven-v4"]).toBe("Eleven v4");
     expect(MODEL_SLUGS.wavespeed["elevenlabs/eleven-v4-turbo"]).toBe(
       MODEL_SLUGS.elevenlabs.eleven_v4_turbo
     );

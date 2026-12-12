@@ -1148,6 +1148,7 @@ openai	v1.fineTuning.jobs.resume	POST	accrual	tokens	Bills trained tokens as the
 openai	v1.images.edits	POST	metered	images	gpt-image-1-mini and chatgpt-image-latest have no bundled row	https://developers.openai.com/api/docs/pricing	2026-11-04
 openai	v1.images.generations	POST	metered	images	gpt-image-1-mini and chatgpt-image-latest have no bundled row	https://developers.openai.com/api/docs/pricing	2026-11-04
 openai	v1.images.variations	POST	unpriced	images	The page no longer lists the DALL-E models this endpoint serves, so P1 fails it closed; ruling ac-stu9mv, no follow-up	https://developers.openai.com/api/docs/pricing	2026-11-04
+openai	v1.live.sessions	POST	accrual	seconds	Starts a GPT-Live session billed per second (active or standby rate); a WebRTC create bills 15 seconds at initialization, credited once it runs, and session.closed states usage.seconds; backend Responses calls bill separately	https://developers.openai.com/api/docs/guides/voice-latency-cost	2026-12-12
 openai	v1.moderations	POST	free		omni-moderation-latest is listed as Free on the pricing page	https://developers.openai.com/api/docs/pricing	2026-11-04
 openai	v1.realtime.calls	POST	accrual	tokens	Starts a voice session; tokens or minutes bill on the socket (response.done), so the POST has no per-call amount	https://developers.openai.com/api/docs/pricing	2026-11-04
 openai	v1.realtime.calls.hangup	POST	free		Ends a session; no charge of its own	https://developers.openai.com/api/docs/pricing	2026-11-04

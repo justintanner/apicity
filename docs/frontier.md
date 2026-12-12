@@ -363,6 +363,7 @@ v1.textToSpeech.
 [AA-Speech-to-Speech Index v2](https://artificialanalysis.ai/speech-to-speech),
 captured 2026-12-11. Ranks real-time speech-to-speech models on the Artificial
 Analysis Speech-to-Speech Index v2 (0-100 composite score); higher is better.
+Prices as of 2026-11-04 and 2026-12-11.
 
 | Rank | Model                                    | Creator       | Index | Price                       | apicity endpoints                                                                                                                              |
 | ---- | ---------------------------------------- | ------------- | ----- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -370,8 +371,8 @@ Analysis Speech-to-Speech Index v2 (0-100 composite score); higher is better.
 | 2    | Phonic 1 (High)                          | Phonic        | 88.9  | -                           | not yet in apicity                                                                                                                             |
 | 3    | Grok Voice 3.0                           | SpaceXAI      | 85.5  | 0.0013333333 USD/s, dynamic | [xai `grok-voice-3.0`](../packages/provider/xai/README.md#realtime) (WebSocket), [fal `xai.grokVoice`](../packages/provider/fal/README.md#xai) |
 | 4    | Gemini 4 Live (High)                     | Google        | 84.7  | -                           | not yet in apicity                                                                                                                             |
-| 5    | GPT-Live-1 (Astra, medium)               | OpenAI        | 83.3  | -                           | not yet in apicity                                                                                                                             |
-| 6    | GPT-Live-1 (Sol, low)                    | OpenAI        | 82.5  | -                           | not yet in apicity                                                                                                                             |
+| 5    | GPT-Live-1 (Astra, medium)               | OpenAI        | 83.3  | 0.0008333333 USD/s          | [openai `gpt-live-1`](../packages/provider/openai/README.md#live) (WebSocket)                                                                  |
+| 6    | GPT-Live-1 (Sol, low)                    | OpenAI        | 82.5  | 0.0008333333 USD/s          | [openai `gpt-live-1`](../packages/provider/openai/README.md#live) (WebSocket)                                                                  |
 | 7    | Eleven Realtime v1 Max                   | ElevenLabs    | 80.1  | -                           | not yet in apicity                                                                                                                             |
 | 8    | Gemini 3.8 Live Extended Thinking (High) | Google        | 79.1  | -                           | not yet in apicity                                                                                                                             |
 | 9    | Gemini 3.8 Live                          | Google        | 76.0  | -                           | not yet in apicity                                                                                                                             |
@@ -383,6 +384,18 @@ server callers connect with connectXaiRealtime from @apicity/xai/realtime (model
 
 Grok Voice 3.0: One-shot HTTP turn (audio_url in, WAV reply out) backed by xAI's
 Grok Voice agent; not a multi-turn WebSocket session.
+
+GPT-Live-1 (Astra, medium): Creates a GPT-Live WebRTC session (SDP offer in, SDP
+answer out); the board scores gpt-live-1 delegating to a Responses backend:
+session.delegation { type: "responses", responses: { model: "gpt-6.2-astra",
+reasoning: { effort: "medium" } } }. gpt-live-1 shuts down 2027-06-01;
+gpt-live-1.1 replaces it.
+
+GPT-Live-1 (Sol, low): Creates a GPT-Live WebRTC session (SDP offer in, SDP
+answer out); the board scores gpt-live-1 delegating to a Responses backend:
+session.delegation { type: "responses", responses: { model: "gpt-6.2-sol",
+reasoning: { effort: "low" } } }. gpt-live-1 shuts down 2027-06-01; gpt-live-1.1
+replaces it.
 
 ## music-generation-vocal (`music-vocal`)
 

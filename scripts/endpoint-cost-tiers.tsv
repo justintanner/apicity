@@ -1130,6 +1130,7 @@ openai	v1.fineTuning.jobs.resume	POST	expensive	Metered LLM/inference provider; 
 openai	v1.images.edits	POST	expensive	Metered LLM/inference provider; per-call token cost bills real money
 openai	v1.images.generations	POST	expensive	Metered LLM/inference provider; per-call token cost bills real money
 openai	v1.images.variations	POST	expensive	Metered LLM/inference provider; per-call token cost bills real money
+openai	v1.live.sessions	POST	expensive	Metered LLM/inference provider; per-call token cost bills real money
 openai	v1.models	DELETE	expensive	Metered LLM/inference provider; per-call token cost bills real money
 openai	v1.models	GET	expensive	Metered LLM/inference provider; per-call token cost bills real money
 openai	v1.moderations	POST	expensive	Metered LLM/inference provider; per-call token cost bills real money

@@ -78,7 +78,7 @@ describe("apicity frontier", () => {
       /^tts-clone\s+text-to-speech-controlled-voice\s+AA-Speech-Arena Controlled Voice\s+2026-12-11\s+6\/10\s+elo$/m
     );
     expect(table).toMatch(
-      /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+2026-12-11\s+1\/10\s+index$/m
+      /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+2026-12-11\s+3\/10\s+index$/m
     );
     expect(table).toMatch(
       /^music-vocal\s+music-generation-vocal\s+AA-Music-Vocal v1\.1\s+2026-12-11\s+7\/10\s+elo$/m
@@ -126,7 +126,7 @@ describe("apicity frontier", () => {
       },
     });
     expect(envelope.data.find((row) => row.type === "s2s")).toMatchObject({
-      models: "1/10",
+      models: "3/10",
       metric: { key: "index", label: "Index", higherIsBetter: true },
     });
   });
@@ -392,8 +392,14 @@ describe("apicity frontier", () => {
     expect(table).toMatch(
       /^3\s+Grok Voice 3\.0\s+85\.5\s+fal\s+xai\.grokVoice\s+-\s+dynamic\s+no$/m
     );
+    expect(table).toMatch(
+      /^5\s+GPT-Live-1 \(Astra, medium\)\s+83\.3\s+openai\s+v1\.live\.sessions \(websocket\)\s+gpt-live-1\s+0\.0008333333 USD\/s\s+no$/m
+    );
+    expect(table).toMatch(
+      /^6\s+GPT-Live-1 \(Sol, low\)\s+82\.5\s+openai\s+v1\.live\.sessions \(websocket\)\s+gpt-live-1\s+0\.0008333333 USD\/s\s+no$/m
+    );
     expect(table).toContain(
-      "not yet in apicity: Phonic 1.1 (High), Phonic 1 (High), Gemini 4 Live (High), GPT-Live-1 (Astra, medium), GPT-Live-1 (Sol, low), Eleven Realtime v1 Max, Gemini 3.8 Live Extended Thinking (High), Gemini 3.8 Live, Qwen Audio 3.0 Realtime Plus"
+      "not yet in apicity: Phonic 1.1 (High), Phonic 1 (High), Gemini 4 Live (High), Eleven Realtime v1 Max, Gemini 3.8 Live Extended Thinking (High), Gemini 3.8 Live, Qwen Audio 3.0 Realtime Plus"
     );
     expect(table).toContain("connectXaiRealtime");
     expect(table).toContain("One-shot HTTP turn");
@@ -423,12 +429,17 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(2);
+    expect(envelope.data).toHaveLength(4);
     for (const row of envelope.data) {
       expect(row.metric).toBe("index");
-      expect(row.score).toBe(85.5);
       expect(row).not.toHaveProperty("elo");
     }
+    expect(envelope.data.map((row) => [row.rank, row.score])).toEqual([
+      [3, 85.5],
+      [3, 85.5],
+      [5, 83.3],
+      [6, 82.5],
+    ]);
     expect(envelope.data[0]).toMatchObject({
       rank: 3,
       model: "Grok Voice 3.0",
@@ -453,6 +464,19 @@ describe("apicity frontier", () => {
     });
     expect(envelope.data[1]).not.toHaveProperty("transport");
     expect(envelope.data[1].note).toContain("One-shot HTTP turn");
+    for (const [index, backend] of [
+      [2, "gpt-6.2-astra"],
+      [3, "gpt-6.2-sol"],
+    ] as const) {
+      expect(envelope.data[index]).toMatchObject({
+        provider: "openai",
+        dotPath: "v1.live.sessions",
+        modelId: "gpt-live-1",
+        transport: "websocket",
+        price: { unit: "seconds", min: 0.0008333333, max: 0.0008333333 },
+      });
+      expect(envelope.data[index].note).toContain(`"${backend}"`);
+    }
   });
 
   it("keeps elo and adds score and metric to Elo board rows", async () => {

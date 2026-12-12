@@ -1165,6 +1165,11 @@ const PROVIDER_NOTES = new Map([
       "session (`model`): `send()` client events such as `session.update`, and",
       "receive server events through `onEvent`.",
       "`openai.post.v1.realtime.calls.hangup(callId)` ends the call.",
+      "GPT-Live (`gpt-live-1.1`, and `gpt-live-1` until 2027-06-01):",
+      "`openai.post.v1.live.sessions({ session, transport })` creates a Live",
+      "session from a WebRTC SDP offer, or places an outbound SIP call, and",
+      "resolves to `session.id` plus the SDP answer. A WebRTC create bills 15",
+      "seconds of voice at initialization, credited once the session runs.",
     ].join(" "),
   ],
   [

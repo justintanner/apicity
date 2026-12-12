@@ -990,6 +990,320 @@ export const OpenAiRealtimeCallRequestSchema = z.object({
 export const OpenAiRealtimeCallHangupRequestSchema = z.object({});
 
 // ---------------------------------------------------------------------------
+// Live (GPT-Live)
+// ---------------------------------------------------------------------------
+
+// GPT-Live ids ship on OpenAI's own cadence (gpt-live-1, then gpt-live-1.1).
+// The alias admits a later versioned id or a dated snapshot of one; anything
+// else, gpt-live-transcribe and the Realtime models included, is refused.
+const OpenAiLiveModelAliasSchema = z
+  .string()
+  .regex(
+    /^gpt-live-\d+(?:\.\d+)*(?:-\d{4}-\d{2}-\d{2})?$/,
+    "Expected a listed model or a versioned GPT-Live alias (e.g. gpt-live-1.1)"
+  );
+
+export const OpenAiLiveModelSchema = z
+  .enum(["gpt-live-1", "gpt-live-1.1"])
+  .or(OpenAiLiveModelAliasSchema);
+
+export const OpenAiLiveReasoningSchema = z.object({
+  effort: z
+    .enum(["none", "minimal", "low", "medium", "high", "xhigh"])
+    .nullable()
+    .optional(),
+  summary: z.enum(["concise", "detailed", "auto"]).nullable().optional(),
+});
+
+const OPENAI_LIVE_HOSTED_TOOL_TYPES = [
+  "web_search",
+  "file_search",
+  "code_interpreter",
+  "shell",
+  "image_generation",
+  "mcp",
+  "custom",
+  "namespace",
+  "tool_search",
+  "programmatic_tool_calling",
+  "computer",
+  "apply_patch",
+] as const;
+
+export const OpenAiLiveFunctionToolSchema = z.object({
+  type: z.literal("function").optional(),
+  name: z.string(),
+  description: z.string().nullable().optional(),
+  parameters: z.record(z.string(), z.unknown()).nullable().optional(),
+  strict: z.boolean().nullable().optional(),
+});
+
+// Hosted tools are selected by type; mcp and shell carry further settings
+// (server_url, environment, ...) that pass through as given.
+export const OpenAiLiveHostedToolSchema = z
+  .object({ type: z.enum(OPENAI_LIVE_HOSTED_TOOL_TYPES) })
+  .catchall(z.unknown());
+
+export const OpenAiLiveToolSchema = z.union([
+  OpenAiLiveFunctionToolSchema,
+  OpenAiLiveHostedToolSchema,
+]);
+
+const OpenAiLiveNamedToolChoiceSchema = z.union([
+  z.object({ type: z.literal("function"), name: z.string() }),
+  z.object({ type: z.literal("custom"), name: z.string() }),
+  z.object({
+    type: z.literal("mcp"),
+    server_label: z.string(),
+    name: z.string().nullable().optional(),
+  }),
+  z.object({
+    type: z.enum([
+      "file_search",
+      "web_search",
+      "web_search_preview",
+      "image_generation",
+      "computer",
+      "code_interpreter",
+      "programmatic_tool_calling",
+      "shell",
+      "apply_patch",
+    ]),
+  }),
+]);
+
+export const OpenAiLiveToolChoiceSchema = z.union([
+  z.enum(["auto", "none", "required"]),
+  OpenAiLiveNamedToolChoiceSchema,
+  z.object({
+    type: z.literal("allowed_tools"),
+    tools: z.array(OpenAiLiveNamedToolChoiceSchema).min(1).max(128),
+    mode: z.enum(["none", "auto", "required"]).nullable().optional(),
+  }),
+]);
+
+export const OpenAiLiveResponsesDelegationConfigSchema = z.object({
+  // Backend Responses model, chosen independently of the voice model.
+  model: z.string().min(1),
+  instructions: z.string().nullable().optional(),
+  max_output_tokens: z.number().int().min(16).nullable().optional(),
+  parallel_tool_calls: z.boolean().nullable().optional(),
+  reasoning: OpenAiLiveReasoningSchema.nullable().optional(),
+  service_tier: z
+    .enum([
+      "auto",
+      "default",
+      "fast_tier_temp_pilot",
+      "flex",
+      "priority",
+      "ultrafast",
+    ])
+    .nullable()
+    .optional(),
+  text: z
+    .object({
+      verbosity: z.enum(["low", "medium", "high"]).nullable().optional(),
+    })
+    .nullable()
+    .optional(),
+  tool_choice: OpenAiLiveToolChoiceSchema.optional(),
+  tools: z.array(OpenAiLiveToolSchema).optional(),
+});
+
+const OpenAiLiveDecisionInstructionsSchema = z.union([
+  z.string(),
+  z.array(z.record(z.string(), z.unknown())).min(1),
+]);
+
+export const OpenAiLiveDecisionQuestionSchema = z.discriminatedUnion("type", [
+  z.object({
+    type: z.literal("choice"),
+    name: z.string().optional(),
+    instructions: OpenAiLiveDecisionInstructionsSchema,
+    choices: z
+      .array(
+        z.object({
+          value: z.union([z.string(), z.boolean()]),
+          description: z.string().optional(),
+        })
+      )
+      .min(2)
+      .max(255),
+  }),
+  z.object({
+    type: z.literal("predicate"),
+    name: z.string().optional(),
+    instructions: OpenAiLiveDecisionInstructionsSchema,
+  }),
+  z.object({
+    type: z.literal("score"),
+    name: z.string().optional(),
+    instructions: OpenAiLiveDecisionInstructionsSchema,
+    levels: z
+      .array(
+        z.object({ label: z.string(), description: z.string().optional() })
+      )
+      .min(2)
+      .max(10),
+  }),
+]);
+
+export const OpenAiLiveDecisionsDelegationConfigSchema = z.object({
+  model: z.string().min(1),
+  questions: z.array(OpenAiLiveDecisionQuestionSchema).min(1).max(64),
+});
+
+const OpenAiLiveAcknowledgementDelaySchema = z
+  .number()
+  .int()
+  .min(0)
+  .max(800)
+  .optional();
+
+// Omitted or null: your application handles delegated tasks (client events).
+export const OpenAiLiveDelegationSchema = z
+  .discriminatedUnion("type", [
+    z.object({
+      type: z.literal("client"),
+      acknowledgement_delay_ms: OpenAiLiveAcknowledgementDelaySchema,
+    }),
+    z.object({
+      type: z.literal("responses"),
+      responses: OpenAiLiveResponsesDelegationConfigSchema,
+      acknowledgement_delay_ms: OpenAiLiveAcknowledgementDelaySchema,
+    }),
+    z.object({
+      type: z.literal("decisions"),
+      decisions: OpenAiLiveDecisionsDelegationConfigSchema,
+      acknowledgement_delay_ms: OpenAiLiveAcknowledgementDelaySchema,
+    }),
+  ])
+  .nullable();
+
+const OpenAiLiveInputTextPartSchema = z.object({
+  text: z.string(),
+  type: z.literal("input_text").optional(),
+});
+
+const openAiLiveInitialItemFields = {
+  id: z.string().nullable().optional(),
+  status: z.enum(["incomplete", "completed"]).nullable().optional(),
+  type: z.literal("message").optional(),
+};
+
+// Text-only history before startup: one text part per message.
+export const OpenAiLiveInitialItemSchema = z.discriminatedUnion("role", [
+  z.object({
+    role: z.literal("developer"),
+    content: z.array(OpenAiLiveInputTextPartSchema).min(1).max(1),
+    ...openAiLiveInitialItemFields,
+  }),
+  z.object({
+    role: z.literal("user"),
+    content: z.array(OpenAiLiveInputTextPartSchema).min(1).max(1),
+    ...openAiLiveInitialItemFields,
+  }),
+  z.object({
+    role: z.literal("assistant"),
+    content: z
+      .array(
+        z.union([
+          z.object({ text: z.string(), type: z.literal("text").optional() }),
+          z.object({ text: z.string(), type: z.literal("output_text") }),
+        ])
+      )
+      .min(1)
+      .max(1),
+    ...openAiLiveInitialItemFields,
+  }),
+]);
+
+export const OpenAiLiveDecisionTriggerSchema = z.object({
+  type: z.literal("decisions"),
+  event_type: z.enum([
+    "session.input_transcript.delta",
+    "session.output_transcript.delta",
+  ]),
+  decisions: z.object({
+    questions: z.array(OpenAiLiveDecisionQuestionSchema).min(1).max(64),
+  }),
+});
+
+export const OpenAiLiveServerEventSelectorSchema = z.object({
+  type: z.string().min(1).max(256),
+  response_event: z.string().min(1).max(256).optional(),
+});
+
+export const OpenAiLiveSessionConfigSchema = z.object({
+  model: OpenAiLiveModelSchema,
+  audio: z
+    .object({
+      output: z
+        .object({
+          // A built-in voice name (default marin) or { id } of a custom voice.
+          voice: OpenAiRealtimeVoiceSchema.optional(),
+        })
+        .optional(),
+    })
+    .optional(),
+  client: z
+    .object({
+      data_channel: z.object({
+        allowed_client_events: z
+          .union([z.literal("all"), z.array(z.string()).max(256)])
+          .optional(),
+        allowed_server_events: z
+          .union([
+            z.literal("all"),
+            z.array(OpenAiLiveServerEventSelectorSchema).max(256),
+          ])
+          .optional(),
+      }),
+    })
+    .optional(),
+  delegation: OpenAiLiveDelegationSchema.optional(),
+  idle_timeout_s: z.number().int().min(5).max(60).optional(),
+  input: z.array(OpenAiLiveInitialItemSchema).max(128).optional(),
+  instructions: z.string().nullable().optional(),
+  safety_identifier: z.string().max(128).nullable().optional(),
+  store: z.boolean().optional(),
+  triggers: z.array(OpenAiLiveDecisionTriggerSchema).max(2).optional(),
+  wake_policy: z
+    .object({
+      type: z.literal("speech"),
+      vad_threshold: z.number().min(0).max(1).optional(),
+    })
+    .optional(),
+});
+
+const OpenAiLiveE164Schema = z.string().regex(/^\+[1-9][0-9]{1,14}$/);
+
+export const OpenAiLiveTransportSchema = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("webrtc"), sdp: z.string().min(1) }),
+  z.object({
+    type: z.literal("sip"),
+    destination: OpenAiLiveE164Schema,
+    trunk: z.object({
+      auth: z.object({
+        type: z.literal("digest"),
+        username: z.string().min(1),
+        password: z.string().min(1),
+      }),
+      caller_number: OpenAiLiveE164Schema,
+      // sips:host[:port][;transport=tcp]; plaintext SIP is refused.
+      provider_url: z.string().startsWith("sips:"),
+      // opus, PCMU, PCMA or AMR-WB, most preferred first (case-insensitive).
+      audio_codec_preferences: z.array(z.string()).min(1).optional(),
+    }),
+  }),
+]);
+
+export const OpenAiLiveSessionCreateRequestSchema = z.object({
+  session: OpenAiLiveSessionConfigSchema,
+  transport: OpenAiLiveTransportSchema,
+});
+
+// ---------------------------------------------------------------------------
 // Vector stores
 // ---------------------------------------------------------------------------
 
@@ -1598,6 +1912,29 @@ export type OpenAiRealtimeCallRequest = z.input<
 export type OpenAiRealtimeCallRequestInput = OpenAiRealtimeCallRequest;
 export type OpenAiRealtimeCallParsedRequest = z.output<
   typeof OpenAiRealtimeCallRequestSchema
+>;
+export type OpenAiLiveModel = z.input<typeof OpenAiLiveModelSchema>;
+export type OpenAiLiveTool = z.input<typeof OpenAiLiveToolSchema>;
+export type OpenAiLiveToolChoice = z.input<typeof OpenAiLiveToolChoiceSchema>;
+export type OpenAiLiveResponsesDelegationConfig = z.input<
+  typeof OpenAiLiveResponsesDelegationConfigSchema
+>;
+export type OpenAiLiveDecisionQuestion = z.input<
+  typeof OpenAiLiveDecisionQuestionSchema
+>;
+export type OpenAiLiveDelegation = z.input<typeof OpenAiLiveDelegationSchema>;
+export type OpenAiLiveInitialItem = z.input<typeof OpenAiLiveInitialItemSchema>;
+export type OpenAiLiveSessionConfig = z.input<
+  typeof OpenAiLiveSessionConfigSchema
+>;
+export type OpenAiLiveTransport = z.input<typeof OpenAiLiveTransportSchema>;
+export type OpenAiLiveSessionCreateRequest = z.input<
+  typeof OpenAiLiveSessionCreateRequestSchema
+>;
+export type OpenAiLiveSessionCreateRequestInput =
+  OpenAiLiveSessionCreateRequest;
+export type OpenAiLiveSessionCreateParsedRequest = z.output<
+  typeof OpenAiLiveSessionCreateRequestSchema
 >;
 export type OpenAiVectorStoreExpirationPolicy = z.infer<
   typeof OpenAiVectorStoreExpirationPolicySchema

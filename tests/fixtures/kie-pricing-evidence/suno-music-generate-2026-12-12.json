@@ -1,0 +1,44 @@
+{
+  "capturedAt": "2026-12-12",
+  "source": "https://kie.ai/suno-api?model=ai-music-api%2Fgenerate and https://docs.kie.ai/suno-api/generate-music",
+  "models": ["ai-music-api/generate", "suno/generate"],
+  "basis": "KIE moved Suno music generation to POST /api/v1/jobs/createTask with model 'ai-music-api/generate' (input.model V6, V6_MINI or V6_WILD) and marked the legacy POST /api/v1/generate versions V4 to V5_5 Discontinued. The pricing feed carries one Generate Music row, anchored on that createTask id, at 12 credits = 0.06 USD per request, and GET /api/v1/models/ai-music-api/generate/price agrees; the models list read on 2026-12-11 for ac-hdp8yq printed the same pricingDesc. That row, in the frozen 2026-09-11 pull as well, now maps to the ai-music-api/generate key by its anchor, so the legacy suno/generate key, which bills the same Generate Music product at the same rate, keeps this capture as its evidence.",
+  "feed": {
+    "endpoint": "POST https://api.kie.ai/client/v1/model-pricing/page",
+    "fetchedAt": "2026-12-12T00:37:34.556Z",
+    "rows": [
+      {
+        "modelDescription": "Suno, Generate Music",
+        "interfaceType": "music",
+        "provider": "Suno",
+        "creditPrice": "12.0",
+        "creditUnit": "per request",
+        "usdPrice": "0.06",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/suno-api?model=ai-music-api%2Fgenerate",
+        "discountPrice": false
+      }
+    ]
+  },
+  "modelsPrice": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models/ai-music-api/generate/price",
+    "fetchedAt": "2026-12-12T00:39:53Z",
+    "pricingDesc": "Generate Music costs 12 credits per request (≈ $0.06). \nHigh-tier top-ups (+10% bonus) bring effective pricing down to ~$0.054 per request."
+  },
+  "docs": {
+    "url": "https://docs.kie.ai/suno-api/generate-music.md",
+    "enum": [
+      "V4",
+      "V4_5",
+      "V4_5PLUS",
+      "V4_5ALL",
+      "V5",
+      "V5_5",
+      "V6",
+      "V6_MINI",
+      "V6_WILD"
+    ],
+    "quote": "Required. Use V6, V6_MINI or V6_WILD."
+  }
+}

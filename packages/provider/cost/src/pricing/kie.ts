@@ -4481,6 +4481,24 @@ export const kie: Record<string, ModelPricing> = {
   // manufacture the missing rate here. Both ids therefore keep no pricing key
   // and fail safe into the prohibitive tier rather than borrowing a TTS rate.
 
+  // Suno music generation on createTask: model "ai-music-api/generate", with
+  // the Suno version (V6, V6_MINI or V6_WILD) in input.model. 12 credits
+  // ($0.06) per request whatever the version, mode or duration: the models API
+  // pricingDesc read on 2026-12-11 says "Generate Music costs 12 credits per
+  // request (≈ $0.06)", the same rate as the legacy suno/generate row below,
+  // whose feed row this id now names.
+  "ai-music-api/generate": {
+    kind: "perUnit",
+    unit: "generations",
+    units: () => 1,
+    select: [],
+    rates: { "": 0.06 },
+    source: pricePage(
+      "https://kie.ai/suno-api?model=ai-music-api%2Fgenerate",
+      "2026-12-11"
+    ),
+  },
+
   // Suno: keyed by endpoint, NOT by audio model version. The kie payload's
   // `model` field is V3_5/.../V5_5 (audio version), but pricing is the
   // same across versions and varies per endpoint. Callers pass the

@@ -1801,10 +1801,10 @@
       "endpoints": 71
     },
     "final": {
-      "models": 191,
-      "pricingKeys": 256,
-      "slugKeys": 258,
-      "displayKeys": 258,
+      "models": 192,
+      "pricingKeys": 257,
+      "slugKeys": 259,
+      "displayKeys": 259,
       "schemaWithoutPricing": 4,
       "pricingOnly": 69,
       "endpoints": 79
@@ -1820,11 +1820,11 @@
       "endpoints": "scripts/endpoint-docs.tsv"
     },
     "hashes": {
-      "packages/provider/kie/src/zod.ts": "sha256:d901da2f28dd8c23fd41566f0eb57ccc062609bdaf0528c8777552d0c5ea963b",
-      "packages/provider/kie/src/model-schemas.ts": "sha256:6838718967119b10104410174c9cbc610496e462796dee442e727ca02100bf9a",
-      "packages/provider/kie/src/kie.ts": "sha256:cd5d0be8a1e66b06c18281f641bed0e77842f8f7a381d17a2c36df673baff911",
-      "packages/provider/cost/src/pricing/kie.ts": "sha256:052fa697124cf60cf9c123fcba07feca81a4a17b14d5fa615d7193f3deee4b5c",
-      "packages/provider/cost/src/slugs.ts": "sha256:5aee6f5bd6e48b0ea3ca9e5c632460a41b5d304fee9e27b812ca2ea1fd9c8603",
+      "packages/provider/kie/src/zod.ts": "sha256:82724c4300816655bbd5ba384fc6c88378690990141a739a26530ebea63e8748",
+      "packages/provider/kie/src/model-schemas.ts": "sha256:cf87bbf464cd1121c0802f924c9a08e239bc4079c490a1b30e61f4673500ac2f",
+      "packages/provider/kie/src/kie.ts": "sha256:ac48eeab0936d84263c680999354b52c379ab6ceead1363d53b3a6081a50064e",
+      "packages/provider/cost/src/pricing/kie.ts": "sha256:b4fc7a884227446c8978b3332718697fe8ac9d80448c32bc739638a21ed54804",
+      "packages/provider/cost/src/slugs.ts": "sha256:0ab1678430e842d73e6af881bb8adb7eb875091ebff2589cf941d03258875a51",
       "scripts/endpoint-docs.tsv": "sha256:bfeb8f70a19bd863979ffa1aa4d6e39483a9be83ba0250d2ac0f8810c0dd879e"
     }
   },
@@ -19132,13 +19132,14 @@
         "anchor": "https://kie.ai/suno-api?model=ai-music-api%2Fgenerate",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["suno/generate"],
+      "disposition": "canonical-alias",
+      "mappedApiCityKeys": ["ai-music-api/generate"],
       "evidence": {
         "url": "https://kie.ai/suno-api?model=ai-music-api%2Fgenerate",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
+      "rationale": "The official label is an upstream alias for one canonical ApiCity pricing key with a complete official cell.",
+      "canonicalKey": "ai-music-api/generate",
       "unit": "generations",
       "officialUnit": "generations",
       "officialUnitQuantity": 1,
@@ -19152,7 +19153,13 @@
       "selectorValues": {},
       "selectorSources": {},
       "representativePayload": {
-        "endpoint": "suno/generate"
+        "model": "ai-music-api/generate",
+        "input": {
+          "custom_mode": false,
+          "instrumental": false,
+          "model": "V6",
+          "prompt": "audit"
+        }
       }
     },
     {
@@ -21899,6 +21906,17 @@
         "linkedRows": [],
         "disposition": "upstream-unmappable",
         "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+      },
+      {
+        "id": "ai-music-api/generate",
+        "descriptor": true,
+        "guard": true,
+        "pricingKey": "ai-music-api/generate",
+        "linkedRows": [
+          "sha256:d9b930e1867bc428cc709eafcd17ecb79939b59b6afae6ed0c93ebfec9b18b8d#1"
+        ],
+        "disposition": "supported",
+        "rationale": "Current schema, runtime guard, and pricing key are reconciled to frozen official evidence."
       },
       {
         "id": "recraft/crisp-upscale",
@@ -24850,12 +24868,18 @@
         "rationale": "Current runtime pricing key is linked to one or more frozen official occurrences."
       },
       {
-        "key": "suno/generate",
+        "key": "ai-music-api/generate",
         "linkedRows": [
           "sha256:d9b930e1867bc428cc709eafcd17ecb79939b59b6afae6ed0c93ebfec9b18b8d#1"
         ],
         "disposition": "supported",
         "rationale": "Current runtime pricing key is linked to one or more frozen official occurrences."
+      },
+      {
+        "key": "suno/generate",
+        "linkedRows": [],
+        "disposition": "upstream-unmappable",
+        "rationale": "Legacy/current pricing key has no matching row in the frozen official pull and requires a later evidence decision."
       },
       {
         "key": "suno/extend",
@@ -26391,6 +26415,10 @@
       {
         "key": "suno/midi-generate",
         "disposition": "supported"
+      },
+      {
+        "key": "ai-music-api/generate",
+        "disposition": "supported"
       }
     ],
     "displays": [
@@ -27425,6 +27453,10 @@
       {
         "key": "suno/midi-generate",
         "disposition": "supported"
+      },
+      {
+        "key": "ai-music-api/generate",
+        "disposition": "supported"
       }
     ],
     "schemaWithoutPricing": [
@@ -27576,11 +27608,9 @@
       },
       {
         "key": "suno/generate",
-        "linkedRows": [
-          "sha256:d9b930e1867bc428cc709eafcd17ecb79939b59b6afae6ed0c93ebfec9b18b8d#1"
-        ],
-        "disposition": "supported",
-        "rationale": "Current runtime pricing key is linked to one or more frozen official occurrences."
+        "linkedRows": [],
+        "disposition": "upstream-unmappable",
+        "rationale": "Legacy/current pricing key has no matching row in the frozen official pull and requires a later evidence decision."
       },
       {
         "key": "suno/extend",
@@ -28044,8 +28074,8 @@
       "unique": 483,
       "duplicateOccurrences": 0,
       "dispositionCounts": {
-        "implemented": 176,
-        "canonical-alias": 104,
+        "implemented": 175,
+        "canonical-alias": 105,
         "duplicate": 0,
         "free-nonbillable": 3,
         "unsupported-endpoint": 3,
@@ -28070,12 +28100,12 @@
     },
     "apiCity": {
       "models": {
-        "count": 191,
-        "descriptors": 191,
-        "guards": 191,
+        "count": 192,
+        "descriptors": 192,
+        "guards": 192,
         "withoutPricing": 4,
         "dispositionCounts": {
-          "supported": 98,
+          "supported": 99,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
@@ -28097,20 +28127,20 @@
         "unclassified": 0
       },
       "pricingKeys": {
-        "count": 256,
+        "count": 257,
         "dispositionCounts": {
           "supported": 149,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
-          "upstream-unmappable": 107
+          "upstream-unmappable": 108
         },
         "unclassified": 0
       },
       "slugs": {
-        "count": 258,
+        "count": 259,
         "dispositionCounts": {
-          "supported": 258,
+          "supported": 259,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
@@ -28119,9 +28149,9 @@
         "unclassified": 0
       },
       "displays": {
-        "count": 258,
+        "count": 259,
         "dispositionCounts": {
-          "supported": 258,
+          "supported": 259,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
@@ -28143,11 +28173,11 @@
       "pricingOnly": {
         "count": 69,
         "dispositionCounts": {
-          "supported": 51,
+          "supported": 50,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
-          "upstream-unmappable": 18
+          "upstream-unmappable": 19
         },
         "unclassified": 0
       },
@@ -28719,6 +28749,13 @@
         "status": "pricing-only",
         "provenance": "tests/fixtures/kie-pricing-evidence/omnihuman-2-0-2026-10-25.json: feed row and https://kie.ai/omnihuman-2-0 read 2026-10-25: 14 credits = 0.07 USD per output second",
         "rationale": "OmniHuman 2.0 was added after the frozen September catalog; the dated feed and page capture supplies the flat rate, and the billed recording confirms it."
+      },
+      {
+        "key": "suno/generate",
+        "variant": "",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/suno-music-generate-2026-12-12.json: feed row 'Suno, Generate Music' and GET /api/v1/models/ai-music-api/generate/price read 2026-12-12: 12 credits = 0.06 USD per request",
+        "rationale": "The frozen Generate Music row is anchored on ai-music-api/generate, the createTask id KIE moved Suno generation to, so it now maps to that key; the legacy /api/v1/generate route bills the same Generate Music product at the same rate."
       },
       {
         "key": "gpt-image-2-6/economy-text-to-image",

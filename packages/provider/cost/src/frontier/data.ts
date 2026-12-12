@@ -2699,7 +2699,14 @@ export const FRONTIER = {
         creator: "Suno",
         score: 1148,
         elo: 1148,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "kie",
+            dotPath: "api.v1.jobs.createTask",
+            modelId: "ai-music-api/generate",
+            note: 'Set input.model to "V6" and input.instrumental to false.',
+          },
+        ],
       },
       {
         rank: 3,
@@ -2707,7 +2714,14 @@ export const FRONTIER = {
         creator: "Suno",
         score: 1139,
         elo: 1139,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "kie",
+            dotPath: "api.v1.jobs.createTask",
+            modelId: "ai-music-api/generate",
+            note: 'Set input.model to "V6_MINI" and input.instrumental to false.',
+          },
+        ],
       },
       {
         rank: 4,
@@ -2819,7 +2833,14 @@ export const FRONTIER = {
         creator: "Suno",
         score: 1142,
         elo: 1142,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "kie",
+            dotPath: "api.v1.jobs.createTask",
+            modelId: "ai-music-api/generate",
+            note: 'Set input.model to "V6" and input.instrumental to true.',
+          },
+        ],
       },
       {
         rank: 2,
@@ -2827,7 +2848,14 @@ export const FRONTIER = {
         creator: "Suno",
         score: 1108,
         elo: 1108,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "kie",
+            dotPath: "api.v1.jobs.createTask",
+            modelId: "ai-music-api/generate",
+            note: 'Set input.model to "V6_MINI" and input.instrumental to true.',
+          },
+        ],
       },
       {
         rank: 3,

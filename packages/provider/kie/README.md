@@ -691,6 +691,44 @@ billed 20 credits ($0.10) at success. See KIE's
 [Nano Banana 3 Layer Decomposition](https://docs.kie.ai/market/google/nano-banana-3-layer-decomposition.md)
 page.
 
+## Suno V6 music
+
+KIE moved Suno music generation to `createTask` as
+`"ai-music-api/generate"`, with the Suno version in `input.model`: `"V6"`,
+`"V6_MINI"` (fast) or `"V6_WILD"` (boldest). The legacy
+`post.api.v1.generate` call and its V4 to V5_5 models are unchanged, but
+KIE lists those versions as discontinued. `custom_mode`, `instrumental`
+and `input.model` are required, and the input is snake_case. In custom
+mode `title` (up to 80 characters) is required, along with at least one
+of `style`, `lyrics` or `negative_tags`; `duration` (10-360 s),
+`vocal_gender`, `style_weight`, `weirdness_constraint`, `audio_weight`
+and `variety` apply only there. With `custom_mode: false`, send a
+`prompt` (up to 3,000 characters), `style`, `lyrics` or reference URLs
+in `image_urls`, `video_urls`, `audio_urls` or `midi_urls` (MIDI switches
+the task to V6_WILD).
+
+```typescript
+const sunoTask = await kie.post.api.v1.jobs.createTask({
+  model: "ai-music-api/generate",
+  input: {
+    custom_mode: true,
+    instrumental: true,
+    model: "V6",
+    title: "Test",
+    style: "ambient piano",
+    duration: 10,
+  },
+});
+
+console.log(sunoTask.data?.taskId);
+```
+
+A request bills 12 credits ($0.06) whatever the version, mode or
+duration, and returns two tracks in `resultJson`. A recorded 10-second V6
+request billed 12 credits at submission and returned tracks of 11.36 s
+and 13.2 s. See KIE's
+[Generate Music](https://docs.kie.ai/suno-api/generate-music.md) page.
+
 ## GPT Image 2.6 models
 
 KIE serves GPT Image 2.6 Sunburst and Flare through the shared

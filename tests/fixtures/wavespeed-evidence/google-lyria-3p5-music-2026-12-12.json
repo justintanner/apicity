@@ -1,0 +1,117 @@
+{
+  "asOf": "2026-12-11",
+  "verifiedOn": "2026-12-12",
+  "model": "google/lyria-3.5/music",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/google/lyria-3.5/music",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "image": {
+        "description": "Optional reference image URL to inspire the mood and theme of the music.",
+        "type": "string",
+        "x-accept": "image/*",
+        "x-ui-component": "uploader"
+      },
+      "prompt": {
+        "description": "Describe the music: genre, mood, tempo, instruments, vocals and structure. Include original lyrics or timestamps, or request instrumental music. Length: 1-5,000 characters. Duration hints in the prompt guide generation; exact length is not guaranteed.",
+        "maxLength": 5000,
+        "minLength": 1,
+        "type": "string",
+        "x-ui-component": "textarea"
+      }
+    },
+    "required": ["prompt"],
+    "type": "object",
+    "x-order-properties": ["prompt", "image"]
+  },
+  "pageUrl": "https://wavespeed.ai/models/google/lyria-3.5/music",
+  "page": {
+    "model_uuid": "google/lyria-3.5/music",
+    "base_price": 100000,
+    "min_price": 100000,
+    "discount_rate": 100,
+    "variable_price": false,
+    "price_unit": "run",
+    "price_inputs": []
+  },
+  "llmsPricing": "**$0.10 per generated song.** Billed per generation, not per second or token.",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 100,
+  "quotes": [
+    {
+      "case": "minimal recording payload",
+      "prompt": "Calm piano",
+      "price": 0.1,
+      "discounted_price": 0.1
+    },
+    {
+      "case": "one-character prompt",
+      "prompt": "a",
+      "price": 0.1,
+      "discounted_price": 0.1
+    },
+    {
+      "case": "5000-character prompt",
+      "promptRepeat": "a",
+      "promptCharacters": 5000,
+      "price": 0.1,
+      "discounted_price": 0.1
+    },
+    {
+      "case": "prompt with reference image",
+      "prompt": "Calm piano",
+      "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+      "price": 0.1,
+      "discounted_price": 0.1
+    },
+    {
+      "case": "prompt with lyrics and a duration hint",
+      "prompt": "Upbeat pop song, female vocals, about 60 seconds. Lyrics: [Verse] Morning light on the harbor wall",
+      "price": 0.1,
+      "discounted_price": 0.1
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "5001-character prompt (over maxLength 5000)",
+      "status": 200,
+      "price": 0.1
+    },
+    {
+      "case": "empty body",
+      "status": 200,
+      "price": 0.1
+    },
+    {
+      "case": "image only",
+      "status": 200,
+      "price": 0.1
+    },
+    {
+      "case": "empty prompt",
+      "status": 200,
+      "price": 0.1
+    },
+    {
+      "case": "numeric prompt",
+      "status": 200,
+      "price": 0.1
+    },
+    {
+      "case": "unreachable image URL",
+      "status": 200,
+      "price": 0.1
+    },
+    {
+      "case": "unknown field negative_prompt",
+      "status": 200,
+      "price": 0.1
+    },
+    {
+      "case": "unknown field duration",
+      "status": 200,
+      "price": 0.1
+    }
+  ]
+}

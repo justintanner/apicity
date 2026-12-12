@@ -2020,6 +2020,7 @@ wavespeed	api.v3.google.geminiOmni1p2Flash.textToVideo	POST	https://api.wavespee
 wavespeed	api.v3.google.geminiOmni1p2Flash.videoEdit	POST	https://api.wavespeed.ai/api/v3/google/gemini-omni-1.2-flash/video-edit	https://wavespeed.ai/models/google/gemini-omni-1.2-flash/video-edit
 wavespeed	api.v3.google.geminiOmni1p2Flash.referenceToVideo	POST	https://api.wavespeed.ai/api/v3/google/gemini-omni-1.2-flash/reference-to-video	https://wavespeed.ai/models/google/gemini-omni-1.2-flash/reference-to-video
 wavespeed	api.v3.google.lyria3Pro.music	POST	https://api.wavespeed.ai/api/v3/google/lyria-3-pro/music	https://wavespeed.ai/models/google/lyria-3-pro/music
+wavespeed	api.v3.google.lyria3p5.music	POST	https://api.wavespeed.ai/api/v3/google/lyria-3.5/music	https://wavespeed.ai/models/google/lyria-3.5/music
 nunchux	v1.credits	GET	https://api.nunchux.com/v1/credits	https://docs.nunchux.ai/credits-pricing
 nunchux	v1.alibaba.tasks	GET	https://api.nunchux.com/v1/alibaba/tasks/{task_id}	https://docs.nunchux.ai/partner-models/wan
 nunchux	v1.bytedance.contents.generations.tasks.retrieve	GET	https://api.nunchux.com/v1/bytedance/contents/generations/tasks/{task_id}	https://docs.nunchux.ai/partner-models/seedance

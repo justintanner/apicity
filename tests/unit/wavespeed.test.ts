@@ -46,6 +46,7 @@ import {
   WaveSpeedGoogleNanoBanana3LayerDecompositionRequestSchema,
   WaveSpeedGoogleNanoBanana3UpscaleRequestSchema,
   WaveSpeedGoogleLyria3ProMusicRequestSchema,
+  WaveSpeedGoogleLyria3p5MusicRequestSchema,
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0TextToVideoRequestSchema,
   WaveSpeedHeygenVoiceRequestSchema,
@@ -5743,5 +5744,127 @@ describe("wavespeed google/lyria-3-pro/music", () => {
     expect(schema.safeParse({ ...RECORDED, image }).success).toBe(true);
     expect(schema.safeParse({ prompt: "a" }).success).toBe(true);
     expect(schema.safeParse({ prompt: "a".repeat(20000) }).success).toBe(true);
+  });
+});
+
+describe("wavespeed google/lyria-3.5/music", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/google-lyria-3p5-music-2026-12-12.json",
+      "utf8"
+    )
+  ) as {
+    request_schema: {
+      additionalProperties: boolean;
+      required: string[];
+      "x-order-properties": string[];
+      properties: {
+        prompt: {
+          type: string;
+          minLength: number;
+          maxLength: number;
+          description: string;
+        };
+        image: { type: string; "x-accept": string };
+      };
+    };
+    quotes: { case: string; image?: string }[];
+    unvalidated: { case: string; status: number; price: number }[];
+  };
+  const catalog = evidence.request_schema;
+  const schema = WaveSpeedGoogleLyria3p5MusicRequestSchema;
+  const RECORDED = { prompt: "Calm piano" };
+
+  it("declares api.v3.google.lyria3p5.music matching the published schema", async () => {
+    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
+    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
+
+    expect(Object.keys(wavespeed.api.v3.google)).toEqual(
+      expect.arrayContaining(["lyria3Pro", "lyria3p5"])
+    );
+    expect(Object.keys(wavespeed.api.v3.google.lyria3p5)).toEqual(["music"]);
+    const music = wavespeed.api.v3.google.lyria3p5.music;
+    expect(typeof music).toBe("function");
+    expect(music.schema).toBe(schema);
+    expect(catalog.additionalProperties).toBe(false);
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(catalog.required).toEqual(["prompt"]);
+    expect(
+      Object.entries(schema.shape)
+        .filter(([, field]) => !field.safeParse(undefined).success)
+        .map(([key]) => key)
+    ).toEqual(catalog.required);
+    expect(catalog.properties.prompt).toMatchObject({
+      type: "string",
+      minLength: 1,
+      maxLength: 5000,
+    });
+    const prompt = z.toJSONSchema(schema.shape.prompt) as {
+      minLength?: number;
+      maxLength?: number;
+    };
+    expect(prompt.minLength).toBe(catalog.properties.prompt.minLength);
+    expect(prompt.maxLength).toBe(catalog.properties.prompt.maxLength);
+    expect(catalog.properties.image).toMatchObject({
+      type: "string",
+      "x-accept": "image/*",
+    });
+    expect(schema.parse(RECORDED)).toEqual(RECORDED);
+
+    await music(RECORDED);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].url).toBe(
+      "https://api.wavespeed.ai/api/v3/google/lyria-3.5/music"
+    );
+    expect(requests[0].init.method).toBe("POST");
+    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
+  });
+
+  it("pins the quote's unvalidated inputs, which the schema checks where it can", () => {
+    expect(evidence.unvalidated).toEqual([
+      {
+        case: "5001-character prompt (over maxLength 5000)",
+        status: 200,
+        price: 0.1,
+      },
+      { case: "empty body", status: 200, price: 0.1 },
+      { case: "image only", status: 200, price: 0.1 },
+      { case: "empty prompt", status: 200, price: 0.1 },
+      { case: "numeric prompt", status: 200, price: 0.1 },
+      { case: "unreachable image URL", status: 200, price: 0.1 },
+      { case: "unknown field negative_prompt", status: 200, price: 0.1 },
+      { case: "unknown field duration", status: 200, price: 0.1 },
+    ]);
+    const image = evidence.quotes.find((quote) => quote.image)?.image;
+    expect(image).toMatch(/^https:\/\//);
+    for (const [label, payload] of [
+      ["5001-character prompt", { prompt: "a".repeat(5001) }],
+      ["empty body", {}],
+      ["image only", { image }],
+      ["empty prompt", { prompt: "" }],
+      ["numeric prompt", { prompt: 42 }],
+      ["numeric image", { ...RECORDED, image: 42 }],
+    ] as const) {
+      expect(schema.safeParse(payload).success, label).toBe(false);
+    }
+    // The schema cannot see that a URL is unreachable.
+    expect(
+      schema.safeParse({
+        ...RECORDED,
+        image: "https://example.invalid/none.jpg",
+      }).success
+    ).toBe(true);
+    // Unknown fields are stripped, not sent: Lyria 3.5 on WaveSpeed takes no
+    // negative prompt or duration (a duration hint goes in the prompt).
+    expect(
+      schema.parse({ ...RECORDED, negative_prompt: "drums", duration: 300 })
+    ).toEqual(RECORDED);
+  });
+
+  it("accepts a reference image and prompts from 1 to 5,000 characters", () => {
+    const image = evidence.quotes.find((quote) => quote.image)?.image;
+    expect(schema.safeParse({ ...RECORDED, image }).success).toBe(true);
+    expect(schema.safeParse({ prompt: "a" }).success).toBe(true);
+    expect(schema.safeParse({ prompt: "a".repeat(5000) }).success).toBe(true);
   });
 });

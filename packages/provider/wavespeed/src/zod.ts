@@ -3809,3 +3809,27 @@ export const WaveSpeedGoogleLyria3ProMusicRequestSchema = z.object({
       "Optional reference image URL; the music follows its mood and theme. It does not change the price."
     ),
 });
+
+// google/lyria-3.5/music, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/google/lyria-3.5/music, read
+// 2026-12-12): required `prompt` (1-5,000 characters) and optional reference
+// `image`, with `additionalProperties: false`. The model page record is
+// fixed-price (base_price 100000 micros, `variable_price` false, no
+// `price_inputs`), so free /api/v3/model/price quotes returned $0.10 for every
+// body tried, including an empty one and a 5,001-character prompt, and
+// validate nothing.
+export const WaveSpeedGoogleLyria3p5MusicRequestSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .max(5000)
+    .describe(
+      "Describe the music: genre, mood, tempo, instruments, vocals and structure. Include original lyrics or timestamps, or request instrumental music; there is no lyrics field or instrumental switch. Length: 1-5,000 characters. Duration hints in the prompt guide generation (songs run up to about three minutes); exact length is not guaranteed."
+    ),
+  image: z
+    .string()
+    .optional()
+    .describe(
+      "Optional reference image URL to inspire the mood and theme of the music. It does not change the price."
+    ),
+});

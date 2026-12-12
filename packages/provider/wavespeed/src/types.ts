@@ -57,6 +57,7 @@ import type {
   WaveSpeedGoogleNanoBanana3LayerDecompositionRequestSchema,
   WaveSpeedGoogleNanoBanana3UpscaleRequestSchema,
   WaveSpeedGoogleLyria3ProMusicRequestSchema,
+  WaveSpeedGoogleLyria3p5MusicRequestSchema,
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0ImageToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0TextToVideoRequestSchema,
@@ -963,12 +964,31 @@ export interface WaveSpeedGoogleLyria3ProMusicMethod {
 export interface WaveSpeedGoogleLyria3ProNamespace {
   music: WaveSpeedGoogleLyria3ProMusicMethod;
 }
+export type WaveSpeedGoogleLyria3p5MusicRequest = z.input<
+  typeof WaveSpeedGoogleLyria3p5MusicRequestSchema
+>;
+
+/**
+ * A model submit answers at once; poll `api.v3.predictions.result`, whose
+ * completed `outputs` hold the URL of the generated song.
+ */
+export interface WaveSpeedGoogleLyria3p5MusicMethod {
+  (
+    request: WaveSpeedGoogleLyria3p5MusicRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedGoogleLyria3p5MusicRequestSchema;
+}
+export interface WaveSpeedGoogleLyria3p5Namespace {
+  music: WaveSpeedGoogleLyria3p5MusicMethod;
+}
 export interface WaveSpeedGoogleNamespace {
   geminiOmni1p1Flash: WaveSpeedGoogleGeminiOmni1p1FlashNamespace;
   geminiOmni1p2Flash: WaveSpeedGoogleGeminiOmni1p2FlashNamespace;
   nanoBanana2p1: WaveSpeedGoogleNanoBanana2p1Namespace;
   nanoBanana3: WaveSpeedGoogleNanoBanana3Namespace;
   lyria3Pro: WaveSpeedGoogleLyria3ProNamespace;
+  lyria3p5: WaveSpeedGoogleLyria3p5Namespace;
 }
 
 export type WaveSpeedXAiGrokImagineVideoV1p5ImageToVideoRequest = z.input<

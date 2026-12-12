@@ -2944,12 +2944,44 @@ describe("frontier music snapshots", () => {
     expect(lyriaInputs).toContain("prompt");
     expect(lyriaInputs).not.toContain("lyrics");
     expect(lyriaInputs.some((name) => /instrumental/.test(name))).toBe(false);
+    // WaveSpeed's Lyria 3.5 leaf takes a 1-5,000-character prompt and an
+    // optional reference image: no lyrics field and no instrumental switch,
+    // so it maps on both boards at a flat $0.10 per run.
+    const wsLyria3p5 = "api.v3.google.lyria3p5.music";
+    const wsLyria3p5Inputs = Object.keys(
+      (zodToJsonSchema(
+        resolveEndpointFn(wavespeed, "POST", wsLyria3p5)?.schema as ZodType
+      ).properties ?? {}) as JsonSchema
+    );
+    expect(wsLyria3p5Inputs).toEqual(["prompt", "image"]);
+    expect(
+      wavespeedLeafComposesMusic(wavespeed, wsLyria3p5, "music-vocal")
+    ).toBe(true);
+    expect(
+      wavespeedLeafComposesMusic(wavespeed, wsLyria3p5, "music-instrumental")
+    ).toBe(true);
+    const WS_LYRIA_3P5 = {
+      provider: "wavespeed",
+      dotPath: wsLyria3p5,
+      pricingKey: "google/lyria-3.5/music",
+    };
+    expect(frontierPrice(WS_LYRIA_3P5)).toEqual({
+      unit: "generations",
+      min: 0.1,
+      max: 0.1,
+      url: "https://wavespeed.ai/models/google/lyria-3.5/music",
+      asOf: "2026-12-11",
+    });
     expect(vocal.endpointMap["Lyria 3.5"]).toEqual([
       {
         provider: "fal",
         dotPath: "google.lyria3p5",
         pricingKey: "google/lyria-3.5",
         note: "Prompt only: describe the vocals and lyrics in the prompt; there is no lyrics field.",
+      },
+      {
+        ...WS_LYRIA_3P5,
+        note: "Put the lyrics or timestamps in the prompt (1-5,000 characters; there is no lyrics field); optional reference image. One song per run at a flat price.",
       },
     ]);
     expect(instrumental.endpointMap["Lyria 3.5"]).toEqual([
@@ -2958,6 +2990,10 @@ describe("frontier music snapshots", () => {
         dotPath: "google.lyria3p5",
         pricingKey: "google/lyria-3.5",
         note: "No instrumental switch: ask for no vocals in the prompt.",
+      },
+      {
+        ...WS_LYRIA_3P5,
+        note: "Request instrumental music in the prompt (1-5,000 characters; there is no instrumental switch); optional reference image. One song per run at a flat price.",
       },
     ]);
 
@@ -3922,6 +3958,8 @@ describe("frontier generated registry", () => {
     expect(musicSection).toContain("fal `google.lyria3p5`");
     expect(musicSection).toContain("fal `falAi.lyria3.pro`");
     expect(musicSection).toContain("wavespeed `api.v3.google.lyria3Pro.music`");
+    expect(musicSection).toContain("wavespeed `api.v3.google.lyria3p5.music`");
+    expect(musicSection).toContain("| 0.1 USD/generation, 0.1 USD/generation ");
     expect(musicSection).toContain(
       "| 0.08 USD/generation, 0.08 USD/generation "
     );
@@ -4503,6 +4541,8 @@ describe("frontier metrics, scores and transport", () => {
         "api.v3.google.lyria3Pro.music",
         true,
       ],
+      ["music-vocal", "wavespeed", "api.v3.google.lyria3p5.music", true],
+      ["music-instrumental", "wavespeed", "api.v3.google.lyria3p5.music", true],
       ["music-instrumental", "fal", "elevenlabs.music.v2p5", true],
       ["music-instrumental", "kie", "api.v1.generate.addInstrumental", true],
       ["music-instrumental", "openai", "v1.audio.speech", false],

@@ -1,4 +1,4 @@
-export { createGoogle } from "./google";
+export { createGoogle, googleLiveModelName } from "./google";
 
 export { GoogleError } from "./types";
 
@@ -51,6 +51,27 @@ export type {
   GoogleQuotaGroup,
   GoogleQuotaBucket,
   GoogleQuotaSummaryBucket,
+  GoogleBidiGenerateContentRealtimeInput,
+  GoogleBidiGenerateContentRealtimeInputMessage,
+  GoogleBidiGenerateContentClientContentMessage,
+  GoogleBidiGenerateContentToolResponseMessage,
+  GoogleBidiGenerateContentClientMessage,
+  GoogleLiveTranscription,
+  GoogleLiveServerContent,
+  GoogleLiveVoiceActivity,
+  GoogleLiveModalityTokenCount,
+  GoogleLiveUsageMetadata,
+  GoogleBidiGenerateContentServerMessage,
+  GoogleBidiGenerateContentConnection,
+  GoogleBidiGenerateContentSessionOptions,
+  GoogleBidiGenerateContentConnectOptions,
+  GoogleBidiGenerateContentMethod,
+  GoogleWsNamespace,
+  GoogleWsGoogleNamespace,
+  GoogleWsGoogleCloudNamespace,
+  GoogleWsGoogleCloudAiplatformNamespace,
+  GoogleWsGoogleCloudAiplatformV1Namespace,
+  GoogleWsGoogleCloudAiplatformV1LlmBidiServiceNamespace,
 } from "./types";
 
 export type {
@@ -124,6 +145,15 @@ export type {
   GoogleFetchPredictOperationParsedRequest,
   GoogleRetrieveUserQuotaRequest,
   GoogleRetrieveUserQuotaSummaryRequest,
+  GoogleLiveModel,
+  GoogleLiveAudioTranscriptionConfig,
+  GoogleLiveStartSensitivity,
+  GoogleLiveEndSensitivity,
+  GoogleLiveAutomaticActivityDetection,
+  GoogleLiveRealtimeInputConfig,
+  GoogleLiveSessionResumptionConfig,
+  GoogleBidiGenerateContentSetup,
+  GoogleBidiGenerateContentSetupMessage,
 } from "./zod";
 
 export {
@@ -197,4 +227,16 @@ export {
   GoogleVeoParametersSchema,
   GooglePredictLongRunningRequestSchema,
   GoogleFetchPredictOperationRequestSchema,
+  GOOGLE_LIVE_MODELS,
+  GoogleLiveModelAliasSchema,
+  GoogleLiveModelSchema,
+  GoogleLiveModelResourceNameSchema,
+  GoogleLiveAudioTranscriptionConfigSchema,
+  GoogleLiveStartSensitivitySchema,
+  GoogleLiveEndSensitivitySchema,
+  GoogleLiveAutomaticActivityDetectionSchema,
+  GoogleLiveRealtimeInputConfigSchema,
+  GoogleLiveSessionResumptionConfigSchema,
+  GoogleBidiGenerateContentSetupSchema,
+  GoogleBidiGenerateContentSetupMessageSchema,
 } from "./zod";

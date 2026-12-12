@@ -5120,6 +5120,103 @@ function renderAlibabaExample() {
   ].join("\n");
 }
 
+function renderGoogleLiveServerTransport() {
+  return [
+    "## Live API WebSocket transport",
+    "",
+    "`@apicity/google/realtime` exports `connectGoogleBidiGenerateContent` and",
+    "`googleBidiGenerateContentURL`, a WebSocket transport for the Vertex AI",
+    "Live API (`BidiGenerateContent`, e.g. `gemini-transcribe-live-1`) built on",
+    "`ws`. It sends `Authorization: Bearer <oauthToken>` when the client has an",
+    "`oauthToken`, otherwise `x-goog-api-key`, so run it on the server. You can",
+    "also open a session through the factory leaf",
+    "`google.ws.google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent(location, options)`,",
+    "which lazy-loads `./realtime` so the main `@apicity/google` entry point",
+    "never imports `ws`.",
+    "",
+    "```typescript",
+    'import { createGoogle, googleLiveModelName } from "@apicity/google";',
+    "",
+    'const location = "us";',
+    "const google = createGoogle({",
+    '  apiKey: "",',
+    "  oauthToken: process.env.GOOGLE_OAUTH_TOKEN!,",
+    "});",
+    "const connection =",
+    "  await google.ws.google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent(",
+    "    location,",
+    "    {",
+    "      onEvent: (message) => {",
+    "        const final = message.serverContent?.inputTranscription;",
+    "        if (final?.text) console.log(final.languageCode, final.text);",
+    "        if (message.usageMetadata) console.log(message.usageMetadata);",
+    "      },",
+    "      onError: (error) => console.error(error.message),",
+    "    }",
+    "  );",
+    "",
+    "connection.send({",
+    "  setup: {",
+    '    model: googleLiveModelName("gemini-transcribe-live-1", {',
+    '      project: "my-project",',
+    "      location,",
+    "    }),",
+    '    generationConfig: { responseModalities: ["TEXT"] },',
+    "    inputAudioTranscription: {},",
+    "  },",
+    "});",
+    "",
+    "// Wait for a `setupComplete` message, then stream 16 kHz mono 16-bit PCM:",
+    "const pcmChunk = new Uint8Array(3200); // 100 ms of audio",
+    "connection.send({",
+    "  realtimeInput: {",
+    "    audio: {",
+    '      mimeType: "audio/pcm;rate=16000",',
+    '      data: Buffer.from(pcmChunk).toString("base64"),',
+    "    },",
+    "  },",
+    "});",
+    "connection.send({ realtimeInput: { audioStreamEnd: true } });",
+    "",
+    "connection.close();",
+    "await connection.closed;",
+    "```",
+    "",
+    "- The location picks the host: `us` and `eu` dial",
+    "  `aiplatform.{location}.rep.googleapis.com`, `global` dials",
+    "  `aiplatform.googleapis.com`, and a region dials",
+    "  `{location}-aiplatform.googleapis.com`. `gemini-transcribe-live-1` is",
+    "  served on `us` and `eu`. A location outside `[a-z0-9-]` is refused with",
+    "  `GoogleError` 400 before any socket opens.",
+    "- `setup.model` is a resource name: build it with `googleLiveModelName`,",
+    "  passing the same location the session dials. With only an express-mode",
+    "  API key on `global`, `gemini-transcribe-live-1` closes the session",
+    "  with code 1007 (probed 2026-12-12); use an OAuth token.",
+    "- The server answers the upgrade before it checks the credential or the",
+    "  model, so the leaf's promise resolves first and a refusal arrives",
+    "  afterwards: a close other than 1000 that you did not request reaches",
+    "  `onError` as a `GoogleError` (status 502) whose `body` holds",
+    "  `{ closeCode, reason }` (1008 for a missing credential or an unknown",
+    "  model), then `onClose` runs.",
+    "- `baseURL` accepts an `http(s)://` origin and maps it to",
+    "  `ws(s)://<host>/ws/google.cloud.aiplatform.v1.LlmBidiService/BidiGenerateContent`;",
+    "  a `ws(s)://` URL with an explicit path is used as given.",
+    "- `timeout` bounds the handshake (default 15 s) and `signal` aborts it or",
+    "  an open connection. An HTTP answer to the upgrade rejects with",
+    "  `GoogleError` carrying its status. Server messages arrive as JSON in",
+    "  text or binary frames; a frame that is not a JSON object closes the",
+    "  connection and reports `Invalid Live API message` through `onError`.",
+    "- Usage arrives in `usageMetadata` (audio input and text output tokens",
+    "  by modality); price a session with `@apicity/cost` by passing those",
+    "  counts as `costHints`.",
+    "",
+    "See the Vertex AI",
+    "[Live API session guide](https://docs.cloud.google.com/gemini/platform/models/live-api/start-manage-session)",
+    "for the message reference and session limits.",
+    "",
+  ].join("\n");
+}
+
 function renderAlibabaInferenceServerTransport() {
   return [
     "## Inference WebSocket transport",
@@ -6213,6 +6310,9 @@ const PROVIDER_DEP_NOTES = {
   alibaba: {
     ws: "authenticated server WebSocket transport exported from `@apicity/alibaba/realtime`",
   },
+  google: {
+    ws: "authenticated server WebSocket transport for the Live API exported from `@apicity/google/realtime`",
+  },
   nunchux: {
     zod: "request schemas attached to POST endpoints as `.schema`; the credits read takes no parameters",
   },
@@ -6496,6 +6596,10 @@ async function generateReadme(providerDir, providerName, endpoints) {
   if (providerName === "alibaba") {
     sections.push(renderAlibabaExample());
     sections.push(renderAlibabaInferenceServerTransport());
+  }
+
+  if (providerName === "google") {
+    sections.push(renderGoogleLiveServerTransport());
   }
 
   if (providerName === "anthropic") {

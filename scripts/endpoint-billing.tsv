@@ -942,6 +942,7 @@ google	v1.publishers.google.models.countTokens	POST	free		Docs: no charge or quo
 google	v1.publishers.google.models.generateContent	POST	metered	tokens	Standard global text rates; usageMetadata reports actual token counts	https://cloud.google.com/vertex-ai/generative-ai/pricing	2026-11-04
 google	v1internal.retrieveUserQuota	POST	free		Code Assist quota read; no charge	https://cloud.google.com/vertex-ai/generative-ai/pricing	2026-11-04
 google	v1internal.retrieveUserQuotaSummary	POST	free		Code Assist quota read; no charge	https://cloud.google.com/vertex-ai/generative-ai/pricing	2026-11-04
+google	google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent	WS	metered	tokens	Live API WebSocket session: bills audio input and text output tokens; usageMetadata states them	https://aistudio.google.com/docs/pricing	2026-12-12
 googleflow	v1.accounts	DELETE	free		Account, asset, character or voice management; no credit cost published; a captcha provider bills its own solves	https://useapi.net/docs/api-google-flow-v1	2026-11-04
 googleflow	v1.characters	DELETE	free		Account, asset, character or voice management; no credit cost published; a captcha provider bills its own solves	https://useapi.net/docs/api-google-flow-v1	2026-11-04
 googleflow	v1.voices	DELETE	free		Account, asset, character or voice management; no credit cost published; a captcha provider bills its own solves	https://useapi.net/docs/api-google-flow-v1	2026-11-04

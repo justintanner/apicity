@@ -1,0 +1,380 @@
+import { expect, it } from "vitest";
+import { readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import {
+  createGoogle,
+  googleLiveModelName,
+  GoogleBidiGenerateContentSetupMessageSchema,
+  type GoogleBidiGenerateContentClientMessage,
+  type GoogleBidiGenerateContentConnection,
+  type GoogleBidiGenerateContentServerMessage,
+  type GoogleBidiGenerateContentSetupMessage,
+} from "@apicity/google";
+import { mintServiceAccountAuth } from "../google-service-account";
+
+// Opt-in: GOOGLE_RUN_LIVE=1 runs the free probes (no audio is sent), and
+// GOOGLE_RUN_LIVE_BILLED=1 also runs the one billed transcription session.
+// Run through `op run --env-file=.env --` so GOOGLE_SERVICE_ACCOUNT_JSON (and
+// GOOGLE_API_KEY for the express-mode probe) resolve. The OAuth token never
+// goes into a transcript, an evidence file or a log line.
+const LIVE_ENABLED = process.env.GOOGLE_RUN_LIVE === "1";
+const BILLED_ENABLED = process.env.GOOGLE_RUN_LIVE_BILLED === "1";
+const WRITE_FIXTURES = process.env.GOOGLE_WRITE_FIXTURES === "1";
+const EVIDENCE_DIR = process.env.GOOGLE_LIVE_EVIDENCE_DIR;
+
+const LOCATION = "us";
+const MODEL = "gemini-transcribe-live-1";
+const SOURCE_URL = `wss://aiplatform.${LOCATION}.rep.googleapis.com/ws/google.cloud.aiplatform.v1.LlmBidiService/BidiGenerateContent`;
+const AUDIO_FIXTURE_REL = "tests/fixtures/dialog-16k-mono.wav";
+const AUDIO_MIME_TYPE = "audio/pcm;rate=16000";
+// 100 ms of 16 kHz mono 16-bit PCM.
+const AUDIO_CHUNK_BYTES = 3200;
+const AUDIO_CHUNK_INTERVAL_MS = 100;
+
+type TimelineEntry =
+  | { send: GoogleBidiGenerateContentClientMessage }
+  | { sendAudio: { chunks: number; bytes: number; mimeType: string } }
+  | { receive: GoogleBidiGenerateContentServerMessage }
+  | { error: { message: string; status?: number; body?: unknown } }
+  | { close: { by: "client" | "server" } };
+
+async function sleep(ms: number): Promise<void> {
+  await new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function waitForCondition(
+  predicate: () => boolean,
+  timeoutMs: number
+): Promise<boolean> {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    if (predicate()) return true;
+    await sleep(50);
+  }
+  return predicate();
+}
+
+async function writeEvidence(name: string, data: unknown): Promise<void> {
+  if (!EVIDENCE_DIR) return;
+  await writeFile(
+    path.join(EVIDENCE_DIR, name),
+    JSON.stringify(data, null, 2) + "\n",
+    "utf8"
+  );
+}
+
+async function writeFixture(name: string, data: unknown): Promise<void> {
+  if (!WRITE_FIXTURES) return;
+  await writeFile(
+    new URL(`../fixtures/${name}`, import.meta.url),
+    JSON.stringify(data, null, 2) + "\n",
+    "utf8"
+  );
+}
+
+// The PCM samples of a canonical 16-bit WAV file (the bytes of its data chunk).
+function wavPcm(wav: Buffer): Buffer {
+  let offset = 12;
+  while (offset + 8 <= wav.length) {
+    const id = wav.toString("ascii", offset, offset + 4);
+    const size = wav.readUInt32LE(offset + 4);
+    if (id === "data") return wav.subarray(offset + 8, offset + 8 + size);
+    offset += 8 + size + (size % 2);
+  }
+  throw new Error("WAV file has no data chunk");
+}
+
+function errorEntry(error: Error): TimelineEntry {
+  const detail = error as Error & { status?: number; body?: unknown };
+  return {
+    error: {
+      message: error.message,
+      ...(detail.status === undefined ? {} : { status: detail.status }),
+      ...(detail.body === undefined || detail.body === null
+        ? {}
+        : { body: detail.body }),
+    },
+  };
+}
+
+interface Session {
+  timeline: TimelineEntry[];
+  received: GoogleBidiGenerateContentServerMessage[];
+  errors: Error[];
+  isClosed: () => boolean;
+  connection: GoogleBidiGenerateContentConnection;
+  send: (message: GoogleBidiGenerateContentClientMessage) => void;
+  sendAudio: (data: Buffer) => void;
+  stop: () => Promise<void>;
+}
+
+async function openSession(
+  google: ReturnType<typeof createGoogle>,
+  location: string
+): Promise<Session> {
+  const timeline: TimelineEntry[] = [];
+  const received: GoogleBidiGenerateContentServerMessage[] = [];
+  const errors: Error[] = [];
+  let closed = false;
+  let clientClosed = false;
+  const connection =
+    await google.ws.google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent(
+      location,
+      {
+        onEvent: (message) => {
+          received.push(message);
+          timeline.push({ receive: message });
+        },
+        onError: (error) => {
+          errors.push(error);
+          timeline.push(errorEntry(error));
+        },
+        onClose: () => {
+          closed = true;
+          timeline.push({ close: { by: clientClosed ? "client" : "server" } });
+        },
+      }
+    );
+  return {
+    timeline,
+    received,
+    errors,
+    isClosed: () => closed,
+    connection,
+    send(message) {
+      timeline.push({ send: message });
+      connection.send(message);
+    },
+    sendAudio(data) {
+      const last = timeline[timeline.length - 1];
+      if (last && "sendAudio" in last) {
+        last.sendAudio.chunks += 1;
+        last.sendAudio.bytes += data.length;
+      } else {
+        timeline.push({
+          sendAudio: {
+            chunks: 1,
+            bytes: data.length,
+            mimeType: AUDIO_MIME_TYPE,
+          },
+        });
+      }
+      connection.send({
+        realtimeInput: {
+          audio: { mimeType: AUDIO_MIME_TYPE, data: data.toString("base64") },
+        },
+      });
+    },
+    async stop() {
+      if (!closed) clientClosed = true;
+      connection.close();
+      await connection.closed;
+    },
+  };
+}
+
+function transcriptionSetup(
+  model: string
+): GoogleBidiGenerateContentSetupMessage {
+  return {
+    setup: {
+      model,
+      generationConfig: { responseModalities: ["TEXT"] },
+      inputAudioTranscription: {},
+    },
+  };
+}
+
+it.runIf(LIVE_ENABLED)(
+  "verifies the free Live API probes: handshake, unknown-model setup, and setupComplete without audio",
+  { timeout: 120_000 },
+  async () => {
+    const { oauthToken, project } = await mintServiceAccountAuth();
+    const google = createGoogle({ apiKey: "", oauthToken });
+
+    // P1: open on the us multi-region with the OAuth token, send nothing.
+    const p1 = await openSession(google, LOCATION);
+    await waitForCondition(() => p1.isClosed(), 3_000);
+    const p1ClosedByServer = p1.isClosed();
+    await p1.stop();
+    await writeEvidence("p1-handshake.json", {
+      timestamp: new Date().toISOString(),
+      source: SOURCE_URL,
+      closedByServer: p1ClosedByServer,
+      timeline: p1.timeline,
+    });
+    expect(p1.errors).toEqual([]);
+    expect(p1ClosedByServer).toBe(false);
+
+    // P2: a setup naming a model that does not exist.
+    const bogusModel = googleLiveModelName("gemini-transcribe-live-404", {
+      project,
+      location: LOCATION,
+    });
+    const p2 = await openSession(google, LOCATION);
+    p2.send(transcriptionSetup(bogusModel));
+    await waitForCondition(
+      () => p2.isClosed() || p2.received.some((m) => m.setupComplete),
+      20_000
+    );
+    await p2.stop();
+    const notFound = {
+      source: SOURCE_URL,
+      capturedOn: new Date().toISOString().slice(0, 10),
+      location: LOCATION,
+      model: "gemini-transcribe-live-404",
+      audio: null,
+      timeline: p2.timeline,
+      scrubbed: [] as string[],
+    };
+    await writeEvidence("p2-unknown-model.json", notFound);
+    await writeFixture(
+      "google-bidi-generate-content-not-found.transcript.json",
+      notFound
+    );
+    expect(p2.received.some((m) => m.setupComplete)).toBe(false);
+    expect(p2.errors.length).toBeGreaterThan(0);
+
+    // P3: the real setup, then close without sending audio (settles v1).
+    const p3 = await openSession(google, LOCATION);
+    p3.send(
+      transcriptionSetup(
+        googleLiveModelName(MODEL, { project, location: LOCATION })
+      )
+    );
+    await waitForCondition(
+      () => p3.isClosed() || p3.received.some((m) => m.setupComplete),
+      20_000
+    );
+    const setupComplete = p3.received.some((m) => m.setupComplete);
+    await p3.stop();
+    await writeEvidence("p3-setup-complete.json", {
+      timestamp: new Date().toISOString(),
+      source: SOURCE_URL,
+      setupComplete,
+      timeline: p3.timeline,
+    });
+    expect(p3.errors).toEqual([]);
+    expect(setupComplete).toBe(true);
+
+    // P4 (informational): the same handshake and setup with only the
+    // express-mode API key on the global endpoint.
+    const apiKey = process.env.GOOGLE_API_KEY;
+    if (apiKey) {
+      const express = createGoogle({ apiKey });
+      const p4 = await openSession(express, "global");
+      p4.send(transcriptionSetup(googleLiveModelName(MODEL)));
+      await waitForCondition(
+        () => p4.isClosed() || p4.received.some((m) => m.setupComplete),
+        20_000
+      );
+      const expressSetupComplete = p4.received.some((m) => m.setupComplete);
+      await p4.stop();
+      await writeEvidence("p4-express-mode-global.json", {
+        timestamp: new Date().toISOString(),
+        setupComplete: expressSetupComplete,
+        timeline: p4.timeline,
+      });
+    }
+  }
+);
+
+it.runIf(LIVE_ENABLED && BILLED_ENABLED)(
+  "transcribes dialog-16k-mono.wav with gemini-transcribe-live-1 (billed, guarded by setupComplete)",
+  { timeout: 120_000 },
+  async () => {
+    const { oauthToken, project } = await mintServiceAccountAuth();
+    const google = createGoogle({ apiKey: "", oauthToken });
+    const pcm = wavPcm(
+      await readFile(
+        new URL("../fixtures/dialog-16k-mono.wav", import.meta.url)
+      )
+    );
+    const setup = transcriptionSetup(
+      googleLiveModelName(MODEL, { project, location: LOCATION })
+    );
+    expect(
+      GoogleBidiGenerateContentSetupMessageSchema.safeParse(setup).success
+    ).toBe(true);
+
+    const session = await openSession(google, LOCATION);
+    try {
+      session.send(setup);
+      // Guard: no audio before the server has accepted the setup.
+      await waitForCondition(
+        () =>
+          session.isClosed() || session.received.some((m) => m.setupComplete),
+        20_000
+      );
+      if (
+        session.isClosed() ||
+        !session.received.some((m) => m.setupComplete)
+      ) {
+        await writeEvidence("billed-setup-stopped.json", {
+          timestamp: new Date().toISOString(),
+          timeline: session.timeline,
+        });
+        throw new Error(
+          "STOP RULE: setup was not accepted (audio sent: 0 bytes)"
+        );
+      }
+
+      for (let offset = 0; offset < pcm.length; offset += AUDIO_CHUNK_BYTES) {
+        if (session.isClosed() || session.errors.length > 0) break;
+        session.sendAudio(
+          pcm.subarray(offset, Math.min(offset + AUDIO_CHUNK_BYTES, pcm.length))
+        );
+        await sleep(AUDIO_CHUNK_INTERVAL_MS);
+      }
+      if (!session.isClosed()) {
+        session.send({ realtimeInput: { audioStreamEnd: true } });
+      }
+
+      // Wait for a final transcription and the usage report, then for the
+      // stream to go quiet.
+      await waitForCondition(
+        () =>
+          session.isClosed() ||
+          (session.received.some(
+            (m) => m.serverContent?.inputTranscription?.text
+          ) &&
+            session.received.some((m) => m.usageMetadata)),
+        30_000
+      );
+      let seen = -1;
+      while (!session.isClosed() && seen !== session.received.length) {
+        seen = session.received.length;
+        await sleep(3_000);
+      }
+    } finally {
+      await session.stop();
+    }
+
+    const transcript = {
+      source: SOURCE_URL,
+      capturedOn: new Date().toISOString().slice(0, 10),
+      location: LOCATION,
+      model: MODEL,
+      audio: {
+        fixture: AUDIO_FIXTURE_REL,
+        mimeType: AUDIO_MIME_TYPE,
+        bytes: pcm.length,
+        chunkBytes: AUDIO_CHUNK_BYTES,
+      },
+      timeline: session.timeline,
+      scrubbed: [] as string[],
+    };
+    await writeEvidence("billed-session.json", transcript);
+    await writeFixture(
+      "google-bidi-generate-content-transcribe-live-1.transcript.json",
+      transcript
+    );
+
+    expect(session.errors).toEqual([]);
+    const transcriptText = session.received
+      .map((m) => m.serverContent?.inputTranscription?.text ?? "")
+      .join("");
+    expect(transcriptText.toLowerCase()).toContain("meeting");
+    expect(session.received.some((m) => m.usageMetadata)).toBe(true);
+  }
+);

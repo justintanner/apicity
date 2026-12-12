@@ -7,6 +7,9 @@ import type {
   GooglePredictLongRunningRequest,
   GoogleRetrieveUserQuotaRequest,
   GoogleRetrieveUserQuotaSummaryRequest,
+  GoogleBidiGenerateContentSetupMessage,
+  GoogleBlob,
+  GoogleContent,
 } from "./zod";
 
 export type {
@@ -76,6 +79,15 @@ export type {
   GoogleFetchPredictOperationRequest,
   GoogleFetchPredictOperationRequestInput,
   GoogleFetchPredictOperationParsedRequest,
+  GoogleLiveModel,
+  GoogleLiveAudioTranscriptionConfig,
+  GoogleLiveStartSensitivity,
+  GoogleLiveEndSensitivity,
+  GoogleLiveAutomaticActivityDetection,
+  GoogleLiveRealtimeInputConfig,
+  GoogleLiveSessionResumptionConfig,
+  GoogleBidiGenerateContentSetup,
+  GoogleBidiGenerateContentSetupMessage,
 } from "./zod";
 
 export class GoogleError extends Error {
@@ -423,9 +435,172 @@ export interface GoogleV1InternalNamespace {
   retrieveUserQuotaSummary: GoogleRetrieveUserQuotaSummaryMethod;
 }
 
+// ---------- Vertex AI Live API (BidiGenerateContent WebSocket) ----------
+
+// Streams media after setupComplete. Audio is base64 PCM inside
+// realtimeInput.audio (e.g. mimeType "audio/pcm;rate=16000"); there are no
+// binary client frames.
+export interface GoogleBidiGenerateContentRealtimeInput {
+  audio?: GoogleBlob;
+  video?: GoogleBlob;
+  text?: string;
+  audioStreamEnd?: boolean;
+  activityStart?: Record<string, never>;
+  activityEnd?: Record<string, never>;
+  [key: string]: unknown;
+}
+
+export interface GoogleBidiGenerateContentRealtimeInputMessage {
+  realtimeInput: GoogleBidiGenerateContentRealtimeInput;
+}
+
+export interface GoogleBidiGenerateContentClientContentMessage {
+  clientContent: {
+    turns?: GoogleContent[];
+    turnComplete?: boolean;
+    [key: string]: unknown;
+  };
+}
+
+export interface GoogleBidiGenerateContentToolResponseMessage {
+  toolResponse: {
+    functionResponses?: Array<Record<string, unknown>>;
+    [key: string]: unknown;
+  };
+}
+
+export type GoogleBidiGenerateContentClientMessage =
+  | GoogleBidiGenerateContentSetupMessage
+  | GoogleBidiGenerateContentRealtimeInputMessage
+  | GoogleBidiGenerateContentClientContentMessage
+  | GoogleBidiGenerateContentToolResponseMessage;
+
+// A transcript of the caller's audio. Finalized segments of
+// gemini-transcribe-live-1 also carry languageCode and the utterance offsets.
+export interface GoogleLiveTranscription {
+  text?: string;
+  finished?: boolean;
+  languageCode?: string;
+  startOffset?: string;
+  endOffset?: string;
+  [key: string]: unknown;
+}
+
+// gemini-transcribe-live-1 streams interimInputTranscription updates while
+// audio arrives, then one inputTranscription per finalized utterance.
+export interface GoogleLiveServerContent {
+  modelTurn?: GoogleContent;
+  turnComplete?: boolean;
+  generationComplete?: boolean;
+  interrupted?: boolean;
+  inputTranscription?: GoogleLiveTranscription;
+  interimInputTranscription?: GoogleLiveTranscription;
+  outputTranscription?: GoogleLiveTranscription;
+  [key: string]: unknown;
+}
+
+export interface GoogleLiveVoiceActivity {
+  // ACTIVITY_START or ACTIVITY_END.
+  type?: string;
+  // Offset into the session's audio, e.g. "0.240s".
+  audioOffset?: string;
+  [key: string]: unknown;
+}
+
+export interface GoogleLiveModalityTokenCount {
+  modality?: string;
+  tokenCount?: number;
+}
+
+export interface GoogleLiveUsageMetadata {
+  promptTokenCount?: number;
+  responseTokenCount?: number;
+  candidatesTokenCount?: number;
+  totalTokenCount?: number;
+  promptTokensDetails?: GoogleLiveModalityTokenCount[];
+  responseTokensDetails?: GoogleLiveModalityTokenCount[];
+  candidatesTokensDetails?: GoogleLiveModalityTokenCount[];
+  [key: string]: unknown;
+}
+
+// One open message shape with optional members, not a union keyed by type:
+// a member upstream adds later must not stop callers compiling.
+export interface GoogleBidiGenerateContentServerMessage {
+  setupComplete?: { sessionId?: string; [key: string]: unknown };
+  serverContent?: GoogleLiveServerContent;
+  toolCall?: Record<string, unknown>;
+  toolCallCancellation?: Record<string, unknown>;
+  usageMetadata?: GoogleLiveUsageMetadata;
+  goAway?: { timeLeft?: string; [key: string]: unknown };
+  sessionResumptionUpdate?: {
+    newHandle?: string;
+    resumable?: boolean;
+    [key: string]: unknown;
+  };
+  voiceActivity?: GoogleLiveVoiceActivity;
+  [key: string]: unknown;
+}
+
+export interface GoogleBidiGenerateContentConnection {
+  send(message: GoogleBidiGenerateContentClientMessage): void;
+  close(): void;
+  readonly closed: Promise<void>;
+}
+
+export interface GoogleBidiGenerateContentSessionOptions {
+  headers?: Record<string, string>;
+  timeout?: number;
+  signal?: AbortSignal;
+  onEvent: (message: GoogleBidiGenerateContentServerMessage) => void;
+  onError?: (error: Error) => void;
+  onClose?: () => void;
+}
+
+export interface GoogleBidiGenerateContentConnectOptions extends GoogleBidiGenerateContentSessionOptions {
+  location: string;
+  // Sent as Authorization: Bearer when set; otherwise apiKey is sent as
+  // x-goog-api-key.
+  oauthToken?: string;
+  apiKey?: string;
+  baseURL?: string;
+}
+
+export interface GoogleBidiGenerateContentMethod {
+  (
+    location: string,
+    options: GoogleBidiGenerateContentSessionOptions
+  ): Promise<GoogleBidiGenerateContentConnection>;
+  schema: z.ZodType<GoogleBidiGenerateContentSetupMessage>;
+}
+
+export interface GoogleWsGoogleCloudAiplatformV1LlmBidiServiceNamespace {
+  bidiGenerateContent: GoogleBidiGenerateContentMethod;
+}
+
+export interface GoogleWsGoogleCloudAiplatformV1Namespace {
+  llmBidiService: GoogleWsGoogleCloudAiplatformV1LlmBidiServiceNamespace;
+}
+
+export interface GoogleWsGoogleCloudAiplatformNamespace {
+  v1: GoogleWsGoogleCloudAiplatformV1Namespace;
+}
+
+export interface GoogleWsGoogleCloudNamespace {
+  aiplatform: GoogleWsGoogleCloudAiplatformNamespace;
+}
+
+export interface GoogleWsGoogleNamespace {
+  cloud: GoogleWsGoogleCloudNamespace;
+}
+
+export interface GoogleWsNamespace {
+  google: GoogleWsGoogleNamespace;
+}
+
 export interface GoogleProvider {
   v1: GooglePostV1Namespace;
   v1internal: GoogleV1InternalNamespace;
   post: GooglePostNamespace;
   get: GoogleGetNamespace;
+  ws: GoogleWsNamespace;
 }

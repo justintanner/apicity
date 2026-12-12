@@ -890,6 +890,107 @@ export const GoogleFetchPredictOperationRequestSchema = z
   })
   .passthrough();
 
+// -- Vertex AI Live API (BidiGenerateContent WebSocket) ----------------------
+// Docs: https://docs.cloud.google.com/gemini/platform/models/live-api/start-manage-session
+
+export const GOOGLE_LIVE_MODELS = ["gemini-transcribe-live-1"] as const;
+
+const GEMINI_MODEL_ID_PATTERN = "gemini-[a-z0-9]+(?:[.-][a-z0-9]+)*";
+
+export const GoogleLiveModelAliasSchema = z
+  .string()
+  .regex(
+    new RegExp(`^${GEMINI_MODEL_ID_PATTERN}$`),
+    'Expected a Gemini Live model id (e.g. "gemini-transcribe-live-1")'
+  );
+
+export const GoogleLiveModelSchema = z
+  .enum(GOOGLE_LIVE_MODELS)
+  .or(GoogleLiveModelAliasSchema);
+
+// setup.model is a resource name, never a bare model id: the project-scoped
+// form with an OAuth token, the publisher form with an express-mode API key.
+export const GoogleLiveModelResourceNameSchema = z
+  .string()
+  .regex(
+    new RegExp(
+      `^(?:projects/[^/\\s]+/locations/[a-z0-9-]+/)?publishers/google/models/${GEMINI_MODEL_ID_PATTERN}$`
+    ),
+    "Expected projects/{project}/locations/{location}/publishers/google/models/{model} or publishers/google/models/{model}"
+  )
+  .describe(
+    `Live model resource name: projects/{project}/locations/{location}/publishers/google/models/{model} with an OAuth token (the location must be the one the session dials), or publishers/google/models/{model} with an API key. Known models: ${GOOGLE_LIVE_MODELS.join(", ")}.`
+  );
+
+export const GoogleLiveAudioTranscriptionConfigSchema = z
+  .object({
+    languageCodes: z
+      .array(z.string())
+      .optional()
+      .describe("BCP-47 language hints, e.g. ['en-US', 'it-IT']."),
+  })
+  .passthrough();
+
+export const GoogleLiveStartSensitivitySchema = z.enum([
+  "START_SENSITIVITY_UNSPECIFIED",
+  "START_SENSITIVITY_HIGH",
+  "START_SENSITIVITY_LOW",
+]);
+
+export const GoogleLiveEndSensitivitySchema = z.enum([
+  "END_SENSITIVITY_UNSPECIFIED",
+  "END_SENSITIVITY_HIGH",
+  "END_SENSITIVITY_LOW",
+]);
+
+export const GoogleLiveAutomaticActivityDetectionSchema = z
+  .object({
+    disabled: z.boolean().optional(),
+    startOfSpeechSensitivity: GoogleLiveStartSensitivitySchema.optional(),
+    endOfSpeechSensitivity: GoogleLiveEndSensitivitySchema.optional(),
+    prefixPaddingMs: z.number().int().nonnegative().optional(),
+    silenceDurationMs: z.number().int().nonnegative().optional(),
+  })
+  .passthrough();
+
+export const GoogleLiveRealtimeInputConfigSchema = z
+  .object({
+    automaticActivityDetection:
+      GoogleLiveAutomaticActivityDetectionSchema.optional(),
+    activityHandling: z.string().optional(),
+    turnCoverage: z.string().optional(),
+  })
+  .passthrough();
+
+export const GoogleLiveSessionResumptionConfigSchema = z
+  .object({
+    handle: z.string().optional(),
+    transparent: z.boolean().optional(),
+  })
+  .passthrough();
+
+export const GoogleBidiGenerateContentSetupSchema = z
+  .object({
+    model: GoogleLiveModelResourceNameSchema,
+    generationConfig: GoogleGenerationConfigSchema.optional(),
+    systemInstruction: GoogleContentSchema.optional(),
+    tools: z.array(GoogleToolSchema).optional(),
+    realtimeInputConfig: GoogleLiveRealtimeInputConfigSchema.optional(),
+    sessionResumption: GoogleLiveSessionResumptionConfigSchema.optional(),
+    contextWindowCompression: z.record(z.string(), z.unknown()).optional(),
+    inputAudioTranscription:
+      GoogleLiveAudioTranscriptionConfigSchema.optional(),
+    outputAudioTranscription:
+      GoogleLiveAudioTranscriptionConfigSchema.optional(),
+  })
+  .passthrough();
+
+// The first client message of a Live session: it names the model. The server
+// answers setupComplete before it accepts any realtimeInput.
+export const GoogleBidiGenerateContentSetupMessageSchema = z
+  .object({ setup: GoogleBidiGenerateContentSetupSchema })
+  .strict();
+
 export type GoogleOptions = z.infer<typeof GoogleOptionsSchema>;
 export type GoogleRetrieveUserQuotaRequest = z.input<
   typeof GoogleRetrieveUserQuotaRequestSchema
@@ -1032,4 +1133,29 @@ export type GoogleFetchPredictOperationRequestInput =
   GoogleFetchPredictOperationRequest;
 export type GoogleFetchPredictOperationParsedRequest = z.output<
   typeof GoogleFetchPredictOperationRequestSchema
+>;
+export type GoogleLiveModel = z.infer<typeof GoogleLiveModelSchema>;
+export type GoogleLiveAudioTranscriptionConfig = z.infer<
+  typeof GoogleLiveAudioTranscriptionConfigSchema
+>;
+export type GoogleLiveStartSensitivity = z.infer<
+  typeof GoogleLiveStartSensitivitySchema
+>;
+export type GoogleLiveEndSensitivity = z.infer<
+  typeof GoogleLiveEndSensitivitySchema
+>;
+export type GoogleLiveAutomaticActivityDetection = z.infer<
+  typeof GoogleLiveAutomaticActivityDetectionSchema
+>;
+export type GoogleLiveRealtimeInputConfig = z.infer<
+  typeof GoogleLiveRealtimeInputConfigSchema
+>;
+export type GoogleLiveSessionResumptionConfig = z.infer<
+  typeof GoogleLiveSessionResumptionConfigSchema
+>;
+export type GoogleBidiGenerateContentSetup = z.input<
+  typeof GoogleBidiGenerateContentSetupSchema
+>;
+export type GoogleBidiGenerateContentSetupMessage = z.input<
+  typeof GoogleBidiGenerateContentSetupMessageSchema
 >;

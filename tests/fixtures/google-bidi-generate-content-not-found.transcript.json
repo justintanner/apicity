@@ -1,0 +1,36 @@
+{
+  "source": "wss://aiplatform.us.rep.googleapis.com/ws/google.cloud.aiplatform.v1.LlmBidiService/BidiGenerateContent",
+  "capturedOn": "2026-12-12",
+  "location": "us",
+  "model": "gemini-transcribe-live-404",
+  "audio": null,
+  "timeline": [
+    {
+      "send": {
+        "setup": {
+          "model": "projects/apicity-youtube/locations/us/publishers/google/models/gemini-transcribe-live-404",
+          "generationConfig": {
+            "responseModalities": ["TEXT"]
+          },
+          "inputAudioTranscription": {}
+        }
+      }
+    },
+    {
+      "error": {
+        "message": "Publisher model `projects/apicity-youtube/locations/us/publishers/google/models/gemini-transcribe-live-404` was not found o",
+        "status": 502,
+        "body": {
+          "closeCode": 1008,
+          "reason": "Publisher model `projects/apicity-youtube/locations/us/publishers/google/models/gemini-transcribe-live-404` was not found o"
+        }
+      }
+    },
+    {
+      "close": {
+        "by": "server"
+      }
+    }
+  ],
+  "scrubbed": []
+}

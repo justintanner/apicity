@@ -3553,6 +3553,20 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
   ...rows(
     "google",
     {
+      kind: "metered",
+      unit: "tokens",
+      reason:
+        "Live API WebSocket session: bills audio input and text output tokens; usageMetadata states them",
+      source: {
+        url: "https://aistudio.google.com/docs/pricing",
+        asOf: "2026-12-12",
+      },
+    },
+    ["WS google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent"]
+  ),
+  ...rows(
+    "google",
+    {
       kind: "free",
       reason: "Code Assist quota read; no charge",
       source: {

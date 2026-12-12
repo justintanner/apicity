@@ -1,6 +1,6 @@
 {
   "name": "@apicity/binance",
-  "version": "0.32.6",
+  "version": "0.33.0",
   "description": "Binance Spot, USD-M Futures, COIN-M Futures, and Options public REST API provider.",
   "license": "MIT",
   "repository": {

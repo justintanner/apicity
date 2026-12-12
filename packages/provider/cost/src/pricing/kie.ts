@@ -1481,6 +1481,17 @@ const dialogueCharacters = (p: Record<string, unknown>): number | undefined => {
   return total > 0 ? total : undefined;
 };
 
+// Eleven v4 takes either a single `text` or a `dialogue` of {text, voice}
+// segments, and KIE uses the dialogue (ignoring `text`) when both are sent, so
+// units follow the same choice: the dialogue's summed text when a dialogue is
+// present, else the single text.
+const textOrDialogueCharacters = (
+  p: Record<string, unknown>
+): number | undefined =>
+  asObject(p.input)?.dialogue !== undefined
+    ? dialogueCharacters(p)
+    : inputCharacters(p);
+
 const perCharacterPage = (
   perUnit: number,
   url: string,
@@ -4461,6 +4472,18 @@ export const kie: Record<string, ModelPricing> = {
   "elevenlabs/text-to-speech-turbo-2-5": perCharacterPage(
     0.00003,
     "https://kie.ai/elevenlabs-tts?model=elevenlabs%2Ftext-to-speech-turbo-2-5"
+  ),
+  // Eleven v4 Turbo: 5.6 credits ($0.028) per 1,000 characters, "billed by
+  // actual character count" (models pricingDesc read 2026-12-11 for
+  // ac-hdp8yq; the 2026-12-12 feed row and /price agree), so the
+  // per-character rate is 0.028 / 1000. Two recordings on 2026-12-12: 100
+  // characters billed exactly 0.56 credits, while 6 billed 0.06, a floor on
+  // very short text that two calls cannot pin down and the table leaves out.
+  "elevenlabs/text-to-speech-v4-turbo": perCharacterPage(
+    0.000028,
+    "https://kie.ai/elevenlabs-v4?model=elevenlabs%2Ftext-to-speech-v4-turbo",
+    textOrDialogueCharacters,
+    "2026-12-11"
   ),
   // Dialogue v3 bills the same way but has no single `text` field: the
   // request is an array of {text, voice} turns, and the charge covers all of

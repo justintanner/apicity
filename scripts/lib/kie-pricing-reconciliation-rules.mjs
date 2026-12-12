@@ -249,6 +249,15 @@ export const RUNTIME_VARIANT_EXCEPTIONS = Object.freeze([
       "The frozen Generate Music row is anchored on ai-music-api/generate, the createTask id KIE moved Suno generation to, so it now maps to that key; the legacy /api/v1/generate route bills the same Generate Music product at the same rate.",
   },
   {
+    key: "elevenlabs/text-to-speech-v4-turbo",
+    variant: "",
+    status: "pricing-only",
+    provenance:
+      "tests/fixtures/kie-pricing-evidence/elevenlabs-text-to-speech-v4-turbo-2026-12-12.json: feed row 'Elevenlabs Text to Speech, v4 turbo' and GET /api/v1/models/elevenlabs/text-to-speech-v4-turbo/price read 2026-12-12: 5.6 credits = 0.028 USD per 1,000 characters, billed by actual character count",
+    rationale:
+      "Eleven v4 Turbo was added after the frozen September catalog; the dated feed and price capture supplies the per-character rate, and the billed recording confirms it.",
+  },
+  {
     key: "gpt-image-2-6/economy-text-to-image",
     variant: "",
     status: "pricing-only",

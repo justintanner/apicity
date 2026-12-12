@@ -387,6 +387,8 @@ export const KIE_MEDIA_MODELS = [
   "elevenlabs/text-to-dialogue-v3",
   "elevenlabs/text-to-speech-multilingual-v2",
   "elevenlabs/text-to-speech-turbo-2-5",
+  // Docs: https://docs.kie.ai/market/elevenlabs/text-to-speech-v4-turbo
+  "elevenlabs/text-to-speech-v4-turbo",
   "elevenlabs/sound-effect-v2",
   // Suno music on createTask. Docs: https://docs.kie.ai/suno-api/generate-music
   "ai-music-api/generate",
@@ -6981,6 +6983,264 @@ export const ElevenLabsTextToSpeechTurbo25RequestSchema = z.object({
   input: ElevenLabsTextToSpeechInputSchema,
 });
 
+// ElevenLabs Eleven v4 on createTask. KIE documents
+// `elevenlabs/text-to-speech-v4-turbo` and `elevenlabs/text-to-speech-v4`
+// with byte-identical input contracts (both docs read 2026-12-11; the v4 Turbo
+// page re-read 2026-12-12 unchanged, and its free GET
+// /api/v1/models/{model}/schema agrees), so the input is one shared schema and
+// each model adds only its request leaf.
+// Docs: https://docs.kie.ai/market/elevenlabs/text-to-speech-v4-turbo
+//
+// One form or the other: `text` + `voice` for a single speaker, or `dialogue`
+// (at least one {text, voice} segment) for several. When `dialogue` is sent,
+// KIE uses it and ignores `text`, so both together are accepted.
+export const ELEVENLABS_TTS_V4_MAX_CHARACTERS = 10_000;
+
+// `language_code` values, in the docs' order. Omit the field for automatic
+// detection.
+export const ElevenLabsTextToSpeechV4LanguageCodes = [
+  "af",
+  "am",
+  "ar",
+  "hy",
+  "as",
+  "ast",
+  "az",
+  "be",
+  "bn",
+  "bs",
+  "bg",
+  "my",
+  "yue",
+  "ca",
+  "ceb",
+  "ny",
+  "hr",
+  "cs",
+  "da",
+  "nl",
+  "en",
+  "et",
+  "fil",
+  "fi",
+  "fr",
+  "ff",
+  "gl",
+  "ka",
+  "de",
+  "el",
+  "gu",
+  "ha",
+  "he",
+  "hi",
+  "hu",
+  "is",
+  "id",
+  "ga",
+  "it",
+  "ja",
+  "jv",
+  "kam",
+  "kn",
+  "kk",
+  "ky",
+  "ko",
+  "lo",
+  "lv",
+  "ln",
+  "lt",
+  "lg",
+  "lb",
+  "mk",
+  "ms",
+  "ml",
+  "mt",
+  "zh",
+  "mi",
+  "mr",
+  "mn",
+  "ne",
+  "no",
+  "oc",
+  "or",
+  "ps",
+  "fa",
+  "pl",
+  "pt",
+  "pa",
+  "ro",
+  "ru",
+  "sr",
+  "sn",
+  "sd",
+  "sk",
+  "sl",
+  "so",
+  "ckb",
+  "es",
+  "sw",
+  "sv",
+  "tg",
+  "ta",
+  "te",
+  "th",
+  "tr",
+  "uk",
+  "ur",
+  "uz",
+  "vi",
+  "cy",
+  "wo",
+  "yo",
+  "zu",
+] as const;
+
+export const ElevenLabsTextToSpeechV4LanguageCodeSchema = z.enum(
+  ElevenLabsTextToSpeechV4LanguageCodes
+);
+
+export const ElevenLabsTextToSpeechV4FilterPresetSchema = z.enum([
+  "old_radio",
+  "robot",
+  "cheap_microphone",
+  "phone",
+  "low_quality_phone",
+  "bright_phone",
+]);
+
+export const ElevenLabsTextToSpeechV4BackgroundNoiseSchema = z.enum([
+  "call_center",
+  "cafe",
+  "city",
+  "keyboard",
+]);
+
+export const ElevenLabsTextToSpeechV4EnvironmentSchema = z.enum([
+  "small_room",
+  "big_room",
+  "hall",
+  "tunnel",
+  "street",
+  "valley",
+  "forest",
+]);
+
+// The Filter, Noise, Space and Distance effects of the ElevenLabs website, at
+// no extra cost. Each may be used alone or combined; omit the whole object for
+// none. The upstream defaults (distance 0, send_level 1, pan 0) are left to
+// KIE rather than materialized here.
+export const ElevenLabsTextToSpeechV4AudioEffectsSchema = z.object({
+  filter_preset_id: ElevenLabsTextToSpeechV4FilterPresetSchema.optional(),
+  background_noise_id: ElevenLabsTextToSpeechV4BackgroundNoiseSchema.optional(),
+  environment_id: ElevenLabsTextToSpeechV4EnvironmentSchema.optional(),
+  distance: z
+    .number()
+    .min(0)
+    .max(1)
+    .optional()
+    .describe(
+      "Speaker distance from the microphone, 0 (close) to 1; website presets Near 0.25, Medium 0.6, Far 1; upstream default 0"
+    ),
+  send_level: z
+    .number()
+    .min(0)
+    .max(1)
+    .optional()
+    .describe(
+      "With environment_id: share of the voice sent to the reverb, 0 (off) to 1 (all); upstream default 1"
+    ),
+  pan: z
+    .number()
+    .min(-1)
+    .max(1)
+    .optional()
+    .describe(
+      "Stereo position, -1 (far left) through 0 (center) to 1 (far right); upstream default 0"
+    ),
+});
+
+export const ElevenLabsTextToSpeechV4DialogueSegmentSchema = z.object({
+  text: z.string().min(1).max(ELEVENLABS_TTS_V4_MAX_CHARACTERS),
+  voice: z.string().min(1),
+});
+
+export const ElevenLabsTextToSpeechV4InputSchema = z
+  .object({
+    text: z
+      .string()
+      .min(1)
+      .max(ELEVENLABS_TTS_V4_MAX_CHARACTERS)
+      .optional()
+      .describe(
+        "Single-speaker text, up to 10,000 characters; inline audio tags such as [laughs] count toward the length. Required unless dialogue is sent, ignored when it is"
+      ),
+    voice: z
+      .string()
+      .min(1)
+      .optional()
+      .describe(
+        "Preset voice ID (e.g. TX3LPaxmHKxFdv7VOQHJ) or its name (e.g. Liam); required unless dialogue is sent"
+      ),
+    dialogue: z
+      .array(ElevenLabsTextToSpeechV4DialogueSegmentSchema)
+      .min(1)
+      .optional()
+      .describe(
+        "Multi-speaker dialogue spoken in order; each segment has its own text and voice, 10,000 characters across all segments"
+      ),
+    stability: z
+      .number()
+      .min(ElevenLabsTextToSpeechNumericContract.stability.minimum)
+      .max(ElevenLabsTextToSpeechNumericContract.stability.maximum)
+      .default(ElevenLabsTextToSpeechNumericContract.stability.default),
+    similarity_boost: z
+      .number()
+      .min(ElevenLabsTextToSpeechNumericContract.similarity_boost.minimum)
+      .max(ElevenLabsTextToSpeechNumericContract.similarity_boost.maximum)
+      .default(ElevenLabsTextToSpeechNumericContract.similarity_boost.default),
+    language_code:
+      ElevenLabsTextToSpeechV4LanguageCodeSchema.optional().describe(
+        "Pronunciation and normalization language; omit for automatic detection"
+      ),
+    audio_effects: ElevenLabsTextToSpeechV4AudioEffectsSchema.optional(),
+  })
+  .superRefine((input, ctx) => {
+    if (input.dialogue === undefined) {
+      if (input.text === undefined) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["text"],
+          message: "text is required when dialogue is not provided",
+        });
+      }
+      if (input.voice === undefined) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["voice"],
+          message: "voice is required when dialogue is not provided",
+        });
+      }
+      return;
+    }
+    const characters = input.dialogue.reduce(
+      (sum, segment) => sum + segment.text.length,
+      0
+    );
+    if (characters > ELEVENLABS_TTS_V4_MAX_CHARACTERS) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["dialogue"],
+        message: `dialogue text is limited to ${ELEVENLABS_TTS_V4_MAX_CHARACTERS} characters across all segments`,
+      });
+    }
+  });
+
+export const ElevenLabsTextToSpeechV4TurboRequestSchema = z.object({
+  model: z.literal("elevenlabs/text-to-speech-v4-turbo"),
+  callBackUrl: z.string().url().optional(),
+  input: ElevenLabsTextToSpeechV4InputSchema,
+});
+
 export const ElevenLabsSoundEffectV2RequestSchema = z.object({
   model: z.literal("elevenlabs/sound-effect-v2"),
   callBackUrl: z.string().optional(),
@@ -11446,6 +11706,7 @@ export const MediaGenerationRequestSchema = z.union([
   ElevenLabsTextToDialogueV3RequestSchema,
   ElevenLabsTextToSpeechMultilingualV2RequestSchema,
   ElevenLabsTextToSpeechTurbo25RequestSchema,
+  ElevenLabsTextToSpeechV4TurboRequestSchema,
   ElevenLabsSoundEffectV2RequestSchema,
   SunoMusicGenerateRequestSchema,
   RecraftCrispUpscaleRequestSchema,
@@ -13182,6 +13443,20 @@ export type ElevenLabsTextToSpeechTurbo25RequestInput =
   ElevenLabsTextToSpeechTurbo25Request;
 export type ElevenLabsTextToSpeechTurbo25ParsedRequest = z.output<
   typeof ElevenLabsTextToSpeechTurbo25RequestSchema
+>;
+export type ElevenLabsTextToSpeechV4TurboRequest = z.input<
+  typeof ElevenLabsTextToSpeechV4TurboRequestSchema
+>;
+export type ElevenLabsTextToSpeechV4TurboRequestInput =
+  ElevenLabsTextToSpeechV4TurboRequest;
+export type ElevenLabsTextToSpeechV4TurboParsedRequest = z.output<
+  typeof ElevenLabsTextToSpeechV4TurboRequestSchema
+>;
+export type ElevenLabsTextToSpeechV4LanguageCode = z.infer<
+  typeof ElevenLabsTextToSpeechV4LanguageCodeSchema
+>;
+export type ElevenLabsTextToSpeechV4AudioEffects = z.input<
+  typeof ElevenLabsTextToSpeechV4AudioEffectsSchema
 >;
 export type ElevenLabsSoundEffectV2Request = z.input<
   typeof ElevenLabsSoundEffectV2RequestSchema

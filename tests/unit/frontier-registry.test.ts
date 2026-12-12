@@ -2137,6 +2137,7 @@ describe("frontier speech snapshots", () => {
     const kieTts = kieAudioTtsModels();
     expect(kieTts.has("google/gemini-3-8-flash-tts")).toBe(true);
     expect(kieTts.has("elevenlabs/text-to-speech-multilingual-v2")).toBe(true);
+    expect(kieTts.has("elevenlabs/text-to-speech-v4-turbo")).toBe(true);
     expect(kieTts.has("elevenlabs/audio-isolation")).toBe(false);
     expect(kieTts.has("elevenlabs/sound-effect-v2")).toBe(false);
 
@@ -2224,6 +2225,11 @@ describe("frontier speech snapshots", () => {
         provider: "elevenlabs",
         dotPath: "v1.textToSpeech",
         modelId: "eleven_v4_turbo",
+      },
+      {
+        provider: "kie",
+        dotPath: "api.v1.jobs.createTask",
+        modelId: "elevenlabs/text-to-speech-v4-turbo",
       },
     ]);
     expect(tts.endpointMap["Eleven v4"]).toEqual([

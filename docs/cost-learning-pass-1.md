@@ -353,6 +353,19 @@ micros, half of 349200.
 | -------- | ------------------------------ | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | kie      | `google/gemini-omni-flash-1-1` | NO-ACTION | Old capture (09-11), billed 63 credits per 4 s video before KIE moved Gemini Omni to per-second billing on 2026-12-09. The feed today prints the table's 9 credits/s |
 
+- **KIE bills Eleven v4 Turbo at its published rate, with a floor on very short
+  text.** `ac-0mfy9j` recorded `elevenlabs/text-to-speech-v4-turbo` twice on
+  2026-12-12. `"Hello."` (6 characters) billed 0.06 credits, where 5.6 credits per
+  1,000 gives 0.0336. A 100-character witness, approved by the mayor to separate
+  the readings, billed 0.56 credits, exactly the published rate, so the 6-character
+  bill is a floor or rounding on short text (about 10 characters' worth), not a
+  higher rate. Two calls do not say which floor, so the table keeps the published
+  per-character rate and the short call is listed:
+
+| Provider | Model                                | Verdict   | Why                                                                                                                                                |
+| -------- | ------------------------------------ | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| kie      | `elevenlabs/text-to-speech-v4-turbo` | NO-ACTION | A 6-character request billed 0.06 credits, a small-request floor. The 100-character witness billed 0.56, exactly the table's 5.6 credits per 1,000 |
+
 ## What keeps this honest
 
 `tests/unit/cost-recording-accuracy.test.ts` holds every committed call with a stated

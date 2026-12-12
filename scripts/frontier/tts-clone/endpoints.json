@@ -36,5 +36,12 @@
     }
   ],
   "Sonic 3.6": [],
-  "Eleven v4 Turbo": []
+  "Eleven v4 Turbo": [
+    {
+      "provider": "elevenlabs",
+      "dotPath": "v1.textToSpeech",
+      "modelId": "eleven_v4_turbo",
+      "note": "Two-step cloning: create a cloned voice with v1.voices.add (instant) or v1.voices.pvc (professional), then pass its voiceId to v1.textToSpeech."
+    }
+  ]
 }

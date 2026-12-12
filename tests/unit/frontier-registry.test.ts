@@ -206,7 +206,6 @@ const TTS_CLONE_UNMAPPED = [
   "Simba 3.5",
   "Fish Audio S3 Pro",
   "Sonic 3.6",
-  "Eleven v4 Turbo",
 ];
 
 const MUSIC_VOCAL_SEED: ReadonlyArray<
@@ -2141,8 +2140,8 @@ describe("frontier speech snapshots", () => {
     expect(kieTts.has("elevenlabs/audio-isolation")).toBe(false);
     expect(kieTts.has("elevenlabs/sound-effect-v2")).toBe(false);
 
-    // ElevenLabs v1.textToSpeech accepts eleven_v4 via its versioned alias
-    // hatch, while eleven_v4_turbo is currently rejected by the schema.
+    // ElevenLabs v1.textToSpeech lists eleven_v4 and eleven_v4_turbo directly,
+    // while unlisted non-versioned ids are rejected by the schema.
     expect(
       ElevenLabsTextToSpeechRequestSchema.safeParse({
         text: "Hello",
@@ -2153,6 +2152,12 @@ describe("frontier speech snapshots", () => {
       ElevenLabsTextToSpeechRequestSchema.safeParse({
         text: "Hello",
         model_id: "eleven_v4_turbo",
+      }).success
+    ).toBe(true);
+    expect(
+      ElevenLabsTextToSpeechRequestSchema.safeParse({
+        text: "Hello",
+        model_id: "eleven_v4_turbo_bogus",
       }).success
     ).toBe(false);
 
@@ -2171,8 +2176,23 @@ describe("frontier speech snapshots", () => {
         },
         ctx
       )
+    ).toEqual([]);
+    expect(
+      resolutionProblems(
+        "tts",
+        {
+          "Eleven v4 Turbo": [
+            {
+              provider: "elevenlabs",
+              dotPath: "v1.textToSpeech",
+              modelId: "eleven_v4_turbo_bogus",
+            },
+          ],
+        },
+        ctx
+      )
     ).toEqual([
-      '"Eleven v4 Turbo"[0] elevenlabs v1.textToSpeech model eleven_v4_turbo is not in the elevenlabs tts model registry',
+      '"Eleven v4 Turbo"[0] elevenlabs v1.textToSpeech model eleven_v4_turbo_bogus is not in the elevenlabs tts model registry',
     ]);
     expect(
       resolutionProblems(
@@ -2199,6 +2219,11 @@ describe("frontier speech snapshots", () => {
         provider: "fal",
         dotPath: "elevenlabs.tts.elevenV4Turbo",
         pricingKey: "elevenlabs/tts/eleven-v4-turbo",
+      },
+      {
+        provider: "elevenlabs",
+        dotPath: "v1.textToSpeech",
+        modelId: "eleven_v4_turbo",
       },
     ]);
     expect(tts.endpointMap["Eleven v4"]).toEqual([
@@ -2278,7 +2303,14 @@ describe("frontier speech snapshots", () => {
     // bytedance.seedSpeech.tts.v2 = v2) are never aliased as 3.1 or 3.0.
     expect(ttsClone.endpointMap["Qwen-Audio-3.1-TTS-Flash"]).toEqual([]);
     expect(ttsClone.endpointMap["Seed TTS 3.0"]).toEqual([]);
-    expect(ttsClone.endpointMap["Eleven v4 Turbo"]).toEqual([]);
+    expect(ttsClone.endpointMap["Eleven v4 Turbo"]).toEqual([
+      {
+        provider: "elevenlabs",
+        dotPath: "v1.textToSpeech",
+        modelId: "eleven_v4_turbo",
+        note: "Two-step cloning: create a cloned voice with v1.voices.add (instant) or v1.voices.pvc (professional), then pass its voiceId to v1.textToSpeech.",
+      },
+    ]);
   });
 });
 
@@ -3187,6 +3219,7 @@ describe("frontier generated registry", () => {
     expect(ttsSection).toContain("provider-voice),\ncaptured 2026-12-11");
     expect(ttsSection).toContain("controlled-voice),\ncaptured 2026-12-11");
     expect(ttsSection).toContain("fal `elevenlabs.tts.elevenV4Turbo`");
+    expect(ttsSection).toContain("elevenlabs `eleven_v4_turbo`");
     expect(ttsSection).toContain("fal `elevenlabs.tts.elevenV4`");
     expect(ttsSection).toContain("elevenlabs `eleven_v4`");
     expect(ttsSection).toContain("fal `google.gemini3p8FlashTts`");
@@ -3988,6 +4021,17 @@ describe("frontier prices", () => {
     });
     expect(characters).toMatchObject({ unit: "characters" });
     expect(formatFrontierPrice(characters)).toMatch(/^[\d.-]+ USD\/character$/);
+    const turboCharacters = frontierPrice({
+      provider: "elevenlabs",
+      dotPath: "v1.textToSpeech",
+      modelId: "eleven_v4_turbo",
+    });
+    expect(turboCharacters).toMatchObject({
+      unit: "characters",
+      min: 0.00004,
+      max: 0.00004,
+    });
+    expect(formatFrontierPrice(turboCharacters)).toBe("0.00004 USD/character");
     const seconds = frontierPrice({
       provider: "elevenlabs",
       dotPath: "v1.speechToText",

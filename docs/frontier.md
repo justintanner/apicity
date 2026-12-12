@@ -256,18 +256,18 @@ captured 2026-12-11. Ranks text-to-speech models using each provider's own
 voices, by Elo from blind pairwise user comparisons in the Speech Arena. Prices
 as of 2026-10-05 and 2026-12-11.
 
-| Rank | Model                         | Creator     | Elo  | Price                                        | apicity endpoints                                                                                                                                                      |
-| ---- | ----------------------------- | ----------- | ---- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1    | Qwen-Audio-3.1-TTS-Plus       | Alibaba     | 1355 | 0.00003 USD/character, 0.00003 USD/character | [alibaba `qwen-audio-3.1-tts-plus`](../packages/provider/alibaba/README.md#services), [fal `alibaba.qwenAudio3p1Tts.plus`](../packages/provider/fal/README.md#alibaba) |
-| 2    | Eleven v4 Turbo               | ElevenLabs  | 1346 | 0.00004 USD/character                        | [fal `elevenlabs.tts.elevenV4Turbo`](../packages/provider/fal/README.md#elevenlabs)                                                                                    |
-| 3    | Eleven v4                     | ElevenLabs  | 1341 | 0.00008 USD/character, 0.00008 USD/character | [fal `elevenlabs.tts.elevenV4`](../packages/provider/fal/README.md#elevenlabs), [elevenlabs `eleven_v4`](../packages/provider/elevenlabs/README.md#texttospeech)       |
-| 4    | Fish Audio S3 Pro             | Fish Audio  | 1337 | -                                            | not yet in apicity                                                                                                                                                     |
-| 5    | StepAudio 3 TTS               | StepFun     | 1308 | -                                            | not yet in apicity                                                                                                                                                     |
-| 6    | Sonic 3.6                     | Cartesia    | 1296 | -                                            | not yet in apicity                                                                                                                                                     |
-| 7    | Simba 3.5                     | SpeechifyAI | 1296 | -                                            | not yet in apicity                                                                                                                                                     |
-| 8    | Gemini 3.8 Flash TTS          | Google      | 1286 | 0.000045 USD/character, -                    | [fal `google.gemini3p8FlashTts`](../packages/provider/fal/README.md#google), [kie `google/gemini-3-8-flash-tts`](../packages/provider/kie/README.md#jobs)              |
-| 9    | Lightning V3.1 Pro (Oct 2026) | Smallest.ai | 1282 | -                                            | not yet in apicity                                                                                                                                                     |
-| 10   | Fish Audio Drama 3            | Fish Audio  | 1280 | -                                            | not yet in apicity                                                                                                                                                     |
+| Rank | Model                         | Creator     | Elo  | Price                                        | apicity endpoints                                                                                                                                                           |
+| ---- | ----------------------------- | ----------- | ---- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Qwen-Audio-3.1-TTS-Plus       | Alibaba     | 1355 | 0.00003 USD/character, 0.00003 USD/character | [alibaba `qwen-audio-3.1-tts-plus`](../packages/provider/alibaba/README.md#services), [fal `alibaba.qwenAudio3p1Tts.plus`](../packages/provider/fal/README.md#alibaba)      |
+| 2    | Eleven v4 Turbo               | ElevenLabs  | 1346 | 0.00004 USD/character, 0.00004 USD/character | [fal `elevenlabs.tts.elevenV4Turbo`](../packages/provider/fal/README.md#elevenlabs), [elevenlabs `eleven_v4_turbo`](../packages/provider/elevenlabs/README.md#texttospeech) |
+| 3    | Eleven v4                     | ElevenLabs  | 1341 | 0.00008 USD/character, 0.00008 USD/character | [fal `elevenlabs.tts.elevenV4`](../packages/provider/fal/README.md#elevenlabs), [elevenlabs `eleven_v4`](../packages/provider/elevenlabs/README.md#texttospeech)            |
+| 4    | Fish Audio S3 Pro             | Fish Audio  | 1337 | -                                            | not yet in apicity                                                                                                                                                          |
+| 5    | StepAudio 3 TTS               | StepFun     | 1308 | -                                            | not yet in apicity                                                                                                                                                          |
+| 6    | Sonic 3.6                     | Cartesia    | 1296 | -                                            | not yet in apicity                                                                                                                                                          |
+| 7    | Simba 3.5                     | SpeechifyAI | 1296 | -                                            | not yet in apicity                                                                                                                                                          |
+| 8    | Gemini 3.8 Flash TTS          | Google      | 1286 | 0.000045 USD/character, -                    | [fal `google.gemini3p8FlashTts`](../packages/provider/fal/README.md#google), [kie `google/gemini-3-8-flash-tts`](../packages/provider/kie/README.md#jobs)                   |
+| 9    | Lightning V3.1 Pro (Oct 2026) | Smallest.ai | 1282 | -                                            | not yet in apicity                                                                                                                                                          |
+| 10   | Fish Audio Drama 3            | Fish Audio  | 1280 | -                                            | not yet in apicity                                                                                                                                                          |
 
 Qwen-Audio-3.1-TTS-Plus: Pass a system voice listed for the model (e.g.
 longanhuan_v3.1) as input.voice; the response returns an audio URL valid for 24
@@ -282,18 +282,18 @@ captured 2026-12-11. Ranks voice cloning models on speaking from a controlled
 reference voice, by Elo from blind pairwise user comparisons in the Speech
 Arena. Prices as of 2026-10-23 and 2026-12-11.
 
-| Rank | Model                    | Creator        | Elo  | Price                  | apicity endpoints                                                                    |
-| ---- | ------------------------ | -------------- | ---- | ---------------------- | ------------------------------------------------------------------------------------ |
-| 1    | Qwen-Audio-3.1-TTS-Plus  | Alibaba        | 1214 | 0.00003 USD/character  | [alibaba `qwen-audio-3.1-tts-plus`](../packages/provider/alibaba/README.md#services) |
-| 2    | Seed TTS 3.0             | ByteDance Seed | 1213 | -                      | not yet in apicity                                                                   |
-| 3    | HeyGen Voice             | HeyGen         | 1187 | 0.00003 USD/character  | [fal `heygen.heygenVoice`](../packages/provider/fal/README.md#heygen)                |
-| 4    | HeyGen Voice Turbo       | HeyGen         | 1184 | 0.000004 USD/character | [fal `heygen.heygenVoice.turbo`](../packages/provider/fal/README.md#heygen)          |
-| 5    | Qwen-Audio-3.1-TTS-Flash | Alibaba        | 1183 | -                      | not yet in apicity                                                                   |
-| 6    | Simba 3.5                | SpeechifyAI    | 1180 | -                      | not yet in apicity                                                                   |
-| 7    | Fish Audio S3 Pro        | Fish Audio     | 1176 | -                      | not yet in apicity                                                                   |
-| 8    | Eleven v4                | ElevenLabs     | 1157 | 0.00008 USD/character  | [elevenlabs `eleven_v4`](../packages/provider/elevenlabs/README.md#texttospeech)     |
-| 9    | Sonic 3.6                | Cartesia       | 1157 | -                      | not yet in apicity                                                                   |
-| 10   | Eleven v4 Turbo          | ElevenLabs     | 1156 | -                      | not yet in apicity                                                                   |
+| Rank | Model                    | Creator        | Elo  | Price                  | apicity endpoints                                                                      |
+| ---- | ------------------------ | -------------- | ---- | ---------------------- | -------------------------------------------------------------------------------------- |
+| 1    | Qwen-Audio-3.1-TTS-Plus  | Alibaba        | 1214 | 0.00003 USD/character  | [alibaba `qwen-audio-3.1-tts-plus`](../packages/provider/alibaba/README.md#services)   |
+| 2    | Seed TTS 3.0             | ByteDance Seed | 1213 | -                      | not yet in apicity                                                                     |
+| 3    | HeyGen Voice             | HeyGen         | 1187 | 0.00003 USD/character  | [fal `heygen.heygenVoice`](../packages/provider/fal/README.md#heygen)                  |
+| 4    | HeyGen Voice Turbo       | HeyGen         | 1184 | 0.000004 USD/character | [fal `heygen.heygenVoice.turbo`](../packages/provider/fal/README.md#heygen)            |
+| 5    | Qwen-Audio-3.1-TTS-Flash | Alibaba        | 1183 | -                      | not yet in apicity                                                                     |
+| 6    | Simba 3.5                | SpeechifyAI    | 1180 | -                      | not yet in apicity                                                                     |
+| 7    | Fish Audio S3 Pro        | Fish Audio     | 1176 | -                      | not yet in apicity                                                                     |
+| 8    | Eleven v4                | ElevenLabs     | 1157 | 0.00008 USD/character  | [elevenlabs `eleven_v4`](../packages/provider/elevenlabs/README.md#texttospeech)       |
+| 9    | Sonic 3.6                | Cartesia       | 1157 | -                      | not yet in apicity                                                                     |
+| 10   | Eleven v4 Turbo          | ElevenLabs     | 1156 | 0.00004 USD/character  | [elevenlabs `eleven_v4_turbo`](../packages/provider/elevenlabs/README.md#texttospeech) |
 
 Qwen-Audio-3.1-TTS-Plus: Two-step cloning: create a voice with
 api.v1.services.audio.tts.customization (model voice-enrollment, action
@@ -311,6 +311,10 @@ first 3 minutes are used); omitting it selects a public voice.
 
 Eleven v4: Two-step cloning: create a cloned voice with v1.voices.add (instant)
 or v1.voices.pvc (professional), then pass its voiceId to v1.textToSpeech.
+
+Eleven v4 Turbo: Two-step cloning: create a cloned voice with v1.voices.add
+(instant) or v1.voices.pvc (professional), then pass its voiceId to
+v1.textToSpeech.
 
 ## speech-to-speech (`s2s`)
 

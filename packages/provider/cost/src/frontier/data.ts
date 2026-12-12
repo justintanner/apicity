@@ -2362,6 +2362,11 @@ export const FRONTIER = {
             dotPath: "elevenlabs.tts.elevenV4Turbo",
             pricingKey: "elevenlabs/tts/eleven-v4-turbo",
           },
+          {
+            provider: "elevenlabs",
+            dotPath: "v1.textToSpeech",
+            modelId: "eleven_v4_turbo",
+          },
         ],
       },
       {
@@ -2571,7 +2576,14 @@ export const FRONTIER = {
         creator: "ElevenLabs",
         score: 1156,
         elo: 1156,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "elevenlabs",
+            dotPath: "v1.textToSpeech",
+            modelId: "eleven_v4_turbo",
+            note: "Two-step cloning: create a cloned voice with v1.voices.add (instant) or v1.voices.pvc (professional), then pass its voiceId to v1.textToSpeech.",
+          },
+        ],
       },
     ],
   },

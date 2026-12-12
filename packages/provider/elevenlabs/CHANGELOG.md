@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The shared text-to-speech request schema (`ElevenLabsTextToSpeechRequestSchema`
+  on `v1.textToSpeech`, `.stream`, `.withTimestamps`, and
+  `.stream.withTimestamps`) now explicitly lists `"eleven_v4"` and
+  `"eleven_v4_turbo"` in `ElevenLabsTextToSpeechModelIdSchema`, adds their
+  100,000-character per-model limits to
+  `ELEVENLABS_TEXT_TO_SPEECH_MODEL_TEXT_LIMITS` (matching live `GET /v1/models`),
+  and raises the static ceiling on `text` to 100,000 characters. Omitted
+  `model_id` stays capped at 10,000 characters (`eleven_multilingual_v2`) and
+  previously listed models keep their own per-model caps (ac-jq64um).
 - `@apicity/cost` now estimates `v1.speechToText` with `scribe_v2` or
   `scribe_v2_medical` at $0.20 per hour (was $0.22), realtime `scribe_v2_realtime`
   at $0.22 per hour (was $0.39), and `v1.forcedAlignment` at $0.20 per hour,

@@ -480,6 +480,15 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "expensive",
     "runByDefault": false
   },
+  "POST v1.textToSpeech": {
+    "source": "elevenlabs/text-to-speech-v4-turbo",
+    "payload": {
+      "text": "Hello.",
+      "model_id": "eleven_v4_turbo"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST v1.textToSpeech.stream": {
     "source": "elevenlabs/text-to-speech-stream",
     "payload": {

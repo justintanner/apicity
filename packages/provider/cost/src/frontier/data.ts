@@ -2855,6 +2855,12 @@ export const FRONTIER = {
             pricingKey: "mureka/api/generate/song",
             note: 'Set model to "mureka-9"; the default is "mureka-9.5".',
           },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.murekaAi.murekaV9.generateSong",
+            pricingKey: "mureka-ai/mureka-v9/generate-song",
+            note: "Lyrics-based song generation; set number_of_songs (1-3, default 1), billed per song.",
+          },
         ],
       },
       {

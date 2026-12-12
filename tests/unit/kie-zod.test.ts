@@ -999,6 +999,7 @@ const MEDIA_MODEL_FAMILIES = [
       "nano-banana-3",
       "nano-banana-3-layer-decomposition",
       "nano-banana-3-upscale",
+      "nano-banana-3-segment",
       "nano-banana-2-lite",
     ],
     aliases: ["nano-banana-4", "nano-banana-pro-max"],

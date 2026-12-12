@@ -721,6 +721,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
       "Text-to-speech lists at $0.035 per 1,000 characters with a 1,000-character minimum ($0.035–$0.175 across 1–5,000 characters)",
   },
   {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
+      dotPath: "api.v3.murekaAi.murekaV9p5.generateBgm",
+    },
+    tier: "expensive",
+    rationale:
+      "One background-music track lists at a flat $0.225 per request, whatever the prompt or output_format",
+  },
+  {
     match: { provider: "wavespeed" },
     tier: "prohibitive",
     rationale:

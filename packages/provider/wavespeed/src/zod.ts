@@ -3561,3 +3561,26 @@ export const WaveSpeedHeygenVoiceRequestSchema = z.object({
     .optional()
     .describe("How expressive the delivery is, 0-1. WaveSpeed default: 1."),
 });
+
+// mureka-ai/mureka-v9.5/generate-bgm, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/mureka-ai/mureka-v9.5/generate-bgm,
+// read 2026-12-12). One request returns one background-music track. The
+// schema sets no maxLength on `prompt`; its description names Mureka's
+// official 1,024-character limit, which fal's Mureka V9.5 instrumental schema
+// enforces too. The model's price takes no inputs, so the free
+// /api/v3/model/price quote validates none of these fields.
+export const WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .max(1024)
+    .describe(
+      "Describe the background music: mood, genre, instruments and use. Mureka's official limit is 1,024 characters."
+    ),
+  output_format: z
+    .enum(["mp3", "wav", "flac"])
+    .optional()
+    .describe(
+      "Audio format of the track WaveSpeed re-uploads to its CDN. WaveSpeed default: `mp3`."
+    ),
+});

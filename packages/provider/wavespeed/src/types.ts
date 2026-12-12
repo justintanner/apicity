@@ -37,6 +37,7 @@ import type {
   WaveSpeedElevenlabsElevenV4RequestSchema,
   WaveSpeedElevenlabsElevenV4TurboRequestSchema,
   WaveSpeedElevenlabsScribeV3RequestSchema,
+  WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p2FlashReferenceToVideoRequestSchema,
@@ -1583,6 +1584,27 @@ export interface WaveSpeedElevenlabsNamespace {
   elevenV4Turbo: WaveSpeedElevenlabsElevenV4TurboMethod;
   scribeV3: WaveSpeedElevenlabsScribeV3Method;
 }
+export type WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequest = z.input<
+  typeof WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema
+>;
+
+/**
+ * A model submit answers at once; poll `api.v3.predictions.result`, whose
+ * completed `outputs` hold the URL of the generated background-music track.
+ */
+export interface WaveSpeedMurekaAiMurekaV9p5GenerateBgmMethod {
+  (
+    request: WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema;
+}
+export interface WaveSpeedMurekaAiMurekaV9p5Namespace {
+  generateBgm: WaveSpeedMurekaAiMurekaV9p5GenerateBgmMethod;
+}
+export interface WaveSpeedMurekaAiNamespace {
+  murekaV9p5: WaveSpeedMurekaAiMurekaV9p5Namespace;
+}
 export interface WaveSpeedV3Namespace {
   predictions: WaveSpeedPredictionsNamespace;
   alibaba: WaveSpeedAlibabaNamespace;
@@ -1601,6 +1623,7 @@ export interface WaveSpeedV3Namespace {
   skyworkAi: WaveSpeedSkyworkAiNamespace;
   microsoft: WaveSpeedMicrosoftNamespace;
   elevenlabs: WaveSpeedElevenlabsNamespace;
+  murekaAi: WaveSpeedMurekaAiNamespace;
 }
 export interface WaveSpeedApiNamespace {
   v3: WaveSpeedV3Namespace;

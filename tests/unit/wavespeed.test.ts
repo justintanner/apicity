@@ -56,6 +56,7 @@ import {
   WaveSpeedMicrosoftMaiImage2p7EditRequestSchema,
   WaveSpeedMicrosoftMaiImage2p7FlashEditRequestSchema,
   WaveSpeedMicrosoftMaiImage2p7TextToImageRequestSchema,
+  WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema,
   WaveSpeedMinimaxH3ImageToVideoRequestSchema,
   WaveSpeedMinimaxH3ReferenceToVideoRequestSchema,
   WaveSpeedMinimaxH3TextToVideoRequestSchema,
@@ -4779,5 +4780,103 @@ describe("wavespeed heygen/voice", () => {
     ] as const) {
       expect(schema.safeParse(payload).success, label).toBe(false);
     }
+  });
+});
+
+describe("wavespeed mureka-ai/mureka-v9.5/generate-bgm", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/mureka-ai-mureka-v9-5-generate-bgm-2026-12-12.json",
+      "utf8"
+    )
+  ) as {
+    request_schema: {
+      additionalProperties: boolean;
+      required: string[];
+      "x-order-properties": string[];
+      properties: {
+        prompt: { type: string; minLength: number; description: string };
+        output_format: { type: string; default: string; enum: string[] };
+      };
+    };
+    unvalidated: { case: string; status: number; price: number }[];
+  };
+  const catalog = evidence.request_schema;
+  const schema = WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema;
+  const RECORDED = { prompt: "Calm piano" };
+
+  it("declares api.v3.murekaAi.murekaV9p5.generateBgm matching the published schema", async () => {
+    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
+    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
+
+    expect(Object.keys(wavespeed.api.v3.murekaAi)).toEqual(["murekaV9p5"]);
+    expect(Object.keys(wavespeed.api.v3.murekaAi.murekaV9p5)).toEqual([
+      "generateBgm",
+    ]);
+    const generateBgm = wavespeed.api.v3.murekaAi.murekaV9p5.generateBgm;
+    expect(typeof generateBgm).toBe("function");
+    expect(generateBgm.schema).toBe(schema);
+    expect(catalog.additionalProperties).toBe(false);
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(
+      Object.entries(schema.shape)
+        .filter(([, field]) => !field.safeParse(undefined).success)
+        .map(([key]) => key)
+    ).toEqual(catalog.required);
+    expect(catalog.properties.prompt).toMatchObject({
+      type: "string",
+      minLength: 1,
+    });
+    // The catalog has no maxLength; the description names Mureka's limit.
+    expect(catalog.properties.prompt).not.toHaveProperty("maxLength");
+    expect(catalog.properties.prompt.description).toContain(
+      "up to 1024 characters"
+    );
+    expect(catalog.properties.output_format).toMatchObject({
+      type: "string",
+      default: "mp3",
+      enum: ["mp3", "wav", "flac"],
+    });
+    expect(schema.shape.output_format.unwrap().options).toEqual(
+      catalog.properties.output_format.enum
+    );
+    expect(schema.parse(RECORDED)).toEqual(RECORDED);
+
+    await generateBgm(RECORDED);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].url).toBe(
+      "https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.5/generate-bgm"
+    );
+    expect(requests[0].init.method).toBe("POST");
+    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
+  });
+
+  it("pins the quote's unvalidated inputs, which the schema still refuses", () => {
+    expect(evidence.unvalidated).toEqual([
+      { case: "1025 characters", status: 200, price: 0.225 },
+      { case: "off-list output_format ogg", status: 200, price: 0.225 },
+      { case: "empty prompt", status: 200, price: 0.225 },
+      { case: "missing prompt", status: 200, price: 0.225 },
+    ]);
+    for (const [label, payload] of [
+      ["1025-character prompt", { prompt: "a".repeat(1025) }],
+      ["off-list output_format", { ...RECORDED, output_format: "ogg" }],
+      ["empty prompt", { prompt: "" }],
+      ["missing prompt", {}],
+    ] as const) {
+      expect(schema.safeParse(payload).success, label).toBe(false);
+    }
+  });
+
+  it("accepts every output format and a 1,024-character prompt", () => {
+    for (const output_format of catalog.properties.output_format.enum) {
+      expect(
+        schema.safeParse({ ...RECORDED, output_format }).success,
+        output_format
+      ).toBe(true);
+    }
+    expect(schema.safeParse({ prompt: "a".repeat(1024) }).success).toBe(true);
+    expect(schema.safeParse({ prompt: "a" }).success).toBe(true);
+    expect(schema.safeParse({ prompt: 42 }).success).toBe(false);
   });
 });

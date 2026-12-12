@@ -2236,6 +2236,11 @@ describe("frontier speech snapshots", () => {
         modelId: "qwen-audio-3.1-tts-plus",
         note: "Pass a system voice listed for the model (e.g. longanhuan_v3.1) as input.voice; the response returns an audio URL valid for 24 hours. Price is the International (Singapore) list rate ($0.3 per 10,000 characters, a Chinese character counting as 2); China (Beijing) lists $0.2 per 10,000 characters.",
       },
+      {
+        provider: "fal",
+        dotPath: "alibaba.qwenAudio3p1Tts.plus",
+        pricingKey: "alibaba/qwen-audio-3.1-tts/plus",
+      },
     ]);
 
     expect(ttsClone.endpointMap["Qwen-Audio-3.1-TTS-Plus"]).toEqual([

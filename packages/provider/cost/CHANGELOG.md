@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price fal `alibaba/qwen-audio-3.1-tts/plus` at $0.03 per 1,000 input characters ($0.00003/char, from the fal card and pricing API read on 2026-12-11; slug `qwenaudio3p1ttsplus`, display `Qwen-Audio-3.1-TTS-Plus`), record metered billing for `POST alibaba.qwenAudio3p1Tts.plus`, and add `fal` beside `alibaba` on `Qwen-Audio-3.1-TTS-Plus` (`tts` #1) in the frontier `tts` registry (not `tts-clone`, as fal offers preset voices only). The recorded 6-character call (`"Hello."`) billed `x-fal-billable-units` `0.006`, moving the wallet by exactly $0.00018 (ac-mohdr2).
+
 - Record Alibaba `POST api.v1.services.audio.tts.customization` (voice enrollment) as free, and map `Qwen-Audio-3.1-TTS-Plus` (tts-clone #1) in the frontier `tts-clone` registry on `api.v1.services.audio.tts.speechSynthesizer` with a two-step cloning note (create the voice, poll until `OK`, synthesize with its `voice_id`), priced at the same $0.3 per 10,000 characters International rate (ac-j2dtm1).
 
 - Price Alibaba `qwen-audio-3.1-tts-plus` at $0.3 per 10,000 input characters (International/Singapore list rate; a Chinese character counts as 2 and SSML tags are not counted when `enable_ssml` is set; falls back to `costHints.characters` without text; fails closed outside International scope; slug `qwenaudio3p1ttsplus`, display `Qwen-Audio-3.1-TTS-Plus`), record exact billing for `POST api.v1.services.audio.tts.speechSynthesizer`, and map `Qwen-Audio-3.1-TTS-Plus` (TTS #1) in the frontier `tts` registry. China (Beijing) lists $0.2 per 10,000 characters; the live 6-character capture on Beijing billed `usage.characters` 6 (ac-jfcchc).

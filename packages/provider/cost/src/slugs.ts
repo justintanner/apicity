@@ -919,6 +919,7 @@ export const MODEL_SLUGS = {
     "alibaba/happy-horse/image-to-video": "hh",
     "alibaba/happy-horse/reference-to-video": "hh",
     "alibaba/qwen-audio-3-tts": "qwenaudio3",
+    "alibaba/qwen-audio-3.1-tts/plus": "qwenaudio3p1ttsplus",
     "fal-ai/kling-video/v3/turbo/pro/image-to-video": "kling3tp",
     "fal-ai/kling-video/v3/turbo/pro/text-to-video": "kling3tp",
     "fal-ai/kling-video/v3/turbo/standard/image-to-video": "kling3ts",
@@ -2111,6 +2112,7 @@ export const MODEL_DISPLAY = {
     "alibaba/happy-horse/image-to-video": "Happy Horse",
     "alibaba/happy-horse/reference-to-video": "Happy Horse",
     "alibaba/qwen-audio-3-tts": "Qwen Audio 3",
+    "alibaba/qwen-audio-3.1-tts/plus": "Qwen-Audio-3.1-TTS-Plus",
     "fal-ai/kling-video/v3/turbo/pro/image-to-video": "Kling v3 Turbo Pro",
     "fal-ai/kling-video/v3/turbo/pro/text-to-video": "Kling v3 Turbo Pro",
     "fal-ai/kling-video/v3/turbo/standard/image-to-video":

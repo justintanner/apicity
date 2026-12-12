@@ -2652,6 +2652,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "fal",
     {
       kind: "metered",
+      unit: "1000 characters",
+      source: {
+        url: "https://api.fal.ai/v1/models/pricing",
+        asOf: "2026-12-11",
+      },
+    },
+    ["POST alibaba.qwenAudio3p1Tts.plus"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
       unit: "units",
       reason:
         "fal dynamic list: priced after the call from x-fal-billable-units",

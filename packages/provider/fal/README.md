@@ -114,7 +114,7 @@ console.log(result.video.file_size);
 
 ## API Reference
 
-328 endpoints across 57 groups. Each method mirrors an upstream URL path.
+329 endpoints across 57 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -248,6 +248,23 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await fal.run.alibaba.qwenAudio3Tts({ /* ... */ });
+```
+
+Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>fal.alibaba.qwenAudio3p1Tts.plus</code></b></summary>
+
+<code>POST https://fal.run/alibaba/qwen-audio-3.1-tts/plus</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://fal.ai/models/alibaba/qwen-audio-3.1-tts/plus/api)
+
+```typescript
+const res = await fal.run.alibaba.qwenAudio3p1Tts.plus({ /* ... */ });
 ```
 
 Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)

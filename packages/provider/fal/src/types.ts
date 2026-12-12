@@ -23,6 +23,9 @@ export interface ApicitySchema<T = unknown> {
 // ---------------------------------------------------------------------------
 
 export type {
+  FalAlibabaQwenAudio3p1TtsPlusRequest,
+  FalAlibabaQwenAudio3p1TtsPlusRequestInput,
+  FalAlibabaQwenAudio3p1TtsPlusParsedRequest,
   FalSandAiMagi2ImageToVideoRequest,
   FalSandAiMagi2ImageToVideoRequestInput,
   FalSandAiMagi2ImageToVideoParsedRequest,
@@ -1030,6 +1033,7 @@ export type {
 
 // Re-import for use in this file's interface definitions
 import type {
+  FalAlibabaQwenAudio3p1TtsPlusRequest,
   FalSandAiMagi2ImageToVideoRequest,
   FalSandAiMagi2ReferenceToVideoRequest,
   FalSandAiMagi2TextToVideoRequest,
@@ -5652,8 +5656,34 @@ type FalAlibabaQwenAudio3TtsFn = ((
   schema: ApicitySchema<FalAlibabaQwenAudio3TtsRequest>;
 };
 
+export interface FalAlibabaQwenAudio3p1TtsPlusResponse {
+  /** The generated speech audio file. */
+  audio: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+    duration?: number | null;
+    channels?: number | null;
+    sample_rate?: number | null;
+    bitrate?: string | number | null;
+  };
+}
+
+type FalAlibabaQwenAudio3p1TtsPlusFn = ((
+  params: FalAlibabaQwenAudio3p1TtsPlusRequest,
+  signal?: AbortSignal
+) => Promise<FalAlibabaQwenAudio3p1TtsPlusResponse>) & {
+  schema: ApicitySchema<FalAlibabaQwenAudio3p1TtsPlusRequest>;
+};
+
+export interface FalRunAlibabaQwenAudio3p1TtsNamespace {
+  plus: FalAlibabaQwenAudio3p1TtsPlusFn;
+}
+
 export interface FalRunAlibabaNamespace {
   qwenAudio3Tts: FalAlibabaQwenAudio3TtsFn;
+  qwenAudio3p1Tts: FalRunAlibabaQwenAudio3p1TtsNamespace;
 }
 
 export interface FalAlibabaHappyHorseV1p1ReferenceToVideoResponse {

@@ -21315,7 +21315,98 @@ export type FalSandAiMagi2TextToVideoParsedRequest = z.output<
   typeof FalSandAiMagi2TextToVideoRequestSchema
 >;
 
+// Alibaba Qwen-Audio-3.1-TTS Plus: preset-voice multilingual text-to-speech.
+// Pinned to the live queue OpenAPI QwenAudio31TtsPlusInput read on 2026-12-11
+// (sha256 1b05e7d96cfe427ccd35b64b1e197bd6b94f1679b394c38aae8f5014d07f2bee).
+// Field order follows x-fal-order-properties. Free 422 pairing probes the
+// same day confirmed the bounds below: a missing, null, empty, numeric or
+// 20001-character text, a null or unknown voice or language, a numeric or
+// 1001-character instruction, and a null or "maybe" enable_safety_checker
+// were refused; a 1- or 20000-character text, all four voices, documented
+// languages, a null, empty or 1000-character instruction, and
+// enable_safety_checker false passed, and an unknown field was ignored.
+// Docs: https://fal.ai/models/alibaba/qwen-audio-3.1-tts/plus/api
+export const FalAlibabaQwenAudio3p1TtsPlusRequestSchema = z.object({
+  text: z.string().min(1).max(20000).describe("The text to convert to speech."),
+  voice: z
+    .enum([
+      "longanhuan_v3.1",
+      "longanlingxin_v3.1",
+      "longanfengyue_v3.1",
+      "xunanchuan_v3.1",
+    ])
+    .default("longanhuan_v3.1")
+    .describe(
+      "The voice used for speech synthesis. See the [Qwen-Audio-TTS voice list](https://docs.qwencloud.com/developer-guides/speech/voice-list/qwen-audio-tts). A voice must belong to the variant you are calling. Plus offers four system voices: longanhuan_v3.1, longanlingxin_v3.1, longanfengyue_v3.1, and xunanchuan_v3.1."
+    ),
+  language: z
+    .enum([
+      "Auto",
+      "Chinese",
+      "English",
+      "Spanish",
+      "Russian",
+      "Italian",
+      "French",
+      "Korean",
+      "Japanese",
+      "German",
+      "Portuguese",
+      "Vietnamese",
+      "Indonesian",
+      "Arabic",
+      "Malay",
+      "Thai",
+      "Filipino",
+      "Other",
+      "Cantonese",
+      "Northeastern Chinese",
+      "Gansu",
+      "Guizhou",
+      "Henan",
+      "Hebei",
+      "Hubei",
+      "Hunan",
+      "Ningxia",
+      "Shaanxi",
+      "Shanxi",
+      "Shandong",
+      "Qingdao",
+      "Sichuan",
+      "Chongqing",
+      "Yunnan",
+      "Jiangxi",
+      "Zhejiang",
+      "Ningbo",
+      "Shanghainese",
+    ])
+    .default("Auto")
+    .describe(
+      "Language or Chinese dialect of the input text. `Auto` lets the model treat the text as Mandarin or English. Set this when the text is another language or dialect, or when numbers and abbreviations should be read in a specific language."
+    ),
+  instruction: z
+    .string()
+    .max(1000)
+    .nullish()
+    .describe(
+      "Optional natural-language direction for emotion, pace, or role (for example, 'Speak gently at a slower pace'). Do not repeat the language or dialect already set in `language`."
+    ),
+  enable_safety_checker: z
+    .boolean()
+    .default(true)
+    .describe("Authorized callers may set false to request relaxed screening."),
+});
+export type FalAlibabaQwenAudio3p1TtsPlusRequest = z.input<
+  typeof FalAlibabaQwenAudio3p1TtsPlusRequestSchema
+>;
+export type FalAlibabaQwenAudio3p1TtsPlusRequestInput =
+  FalAlibabaQwenAudio3p1TtsPlusRequest;
+export type FalAlibabaQwenAudio3p1TtsPlusParsedRequest = z.output<
+  typeof FalAlibabaQwenAudio3p1TtsPlusRequestSchema
+>;
+
 export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
+  "alibaba/qwen-audio-3.1-tts/plus": FalAlibabaQwenAudio3p1TtsPlusRequestSchema,
   "sand-ai/magi-2/image-to-video": FalSandAiMagi2ImageToVideoRequestSchema,
   "sand-ai/magi-2/reference-to-video":
     FalSandAiMagi2ReferenceToVideoRequestSchema,

@@ -227,6 +227,12 @@ describe("MODEL_SLUGS", () => {
     expect(modelDisplay("alibaba", "qwen-audio-3.1-tts-plus")).toBe(
       "Qwen-Audio-3.1-TTS-Plus"
     );
+    expect(modelSlug("fal", "alibaba/qwen-audio-3.1-tts/plus")).toBe(
+      "qwenaudio3p1ttsplus"
+    );
+    expect(modelDisplay("fal", "alibaba/qwen-audio-3.1-tts/plus")).toBe(
+      "Qwen-Audio-3.1-TTS-Plus"
+    );
   });
 
   it("has fireworks models", () => {

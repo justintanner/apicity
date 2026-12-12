@@ -21,6 +21,11 @@ export type {
 
 // Export all types
 export type {
+  FalAlibabaQwenAudio3p1TtsPlusRequest,
+  FalAlibabaQwenAudio3p1TtsPlusRequestInput,
+  FalAlibabaQwenAudio3p1TtsPlusParsedRequest,
+  FalAlibabaQwenAudio3p1TtsPlusResponse,
+  FalRunAlibabaQwenAudio3p1TtsNamespace,
   FalSandAiMagi2ImageToVideoRequest,
   FalSandAiMagi2ImageToVideoRequestInput,
   FalSandAiMagi2ImageToVideoParsedRequest,

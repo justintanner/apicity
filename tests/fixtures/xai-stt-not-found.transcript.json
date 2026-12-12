@@ -1,0 +1,20 @@
+{
+  "source": "wss://api.x.ai/v1/stt",
+  "capturedOn": "2026-12-12",
+  "model": "grok-voice-transcribe-2.0-bogus",
+  "params": {
+    "model": "grok-voice-transcribe-2.0-bogus",
+    "encoding": "pcm",
+    "sample_rate": 16000
+  },
+  "audio": null,
+  "handshake": {
+    "status": 404,
+    "body": {
+      "error": "The model 'grok-voice-transcribe-2.0-bogus' does not exist or your team does not have access to it"
+    }
+  },
+  "client": [],
+  "server": [],
+  "scrubbed": []
+}

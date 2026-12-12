@@ -133,7 +133,8 @@ function resolveEndpointDocRow(docs, ep, providerName, label) {
       )
     ),
   ];
-  const method = ep.method ?? "?";
+  const isWsLeaf = String(ep.fullDotPath ?? "").split(".")[0] === "ws";
+  const method = ep.method ?? (isWsLeaf ? "WS" : "?");
 
   for (const dotPath of dotPaths) {
     const row = docs.byKey.get(`${ep.provider}\t${dotPath}\t${method}`);
@@ -2484,6 +2485,76 @@ function renderXaiRealtimeServerTransport() {
     "See xAI's",
     "[Speech to Speech](https://docs.x.ai/developers/model-capabilities/audio/speech-to-speech)",
     "docs for session parameters and events.",
+    "",
+  ].join("\n");
+}
+
+function renderXaiSttServerTransport() {
+  return [
+    "## Streaming speech-to-text WebSocket transport",
+    "",
+    "`@apicity/xai/realtime` also exports `connectXaiStt` and `xaiSttURL`,",
+    "a `ws`-backed WebSocket transport for `wss://api.x.ai/v1/stt`",
+    "(`grok-voice-transcribe-2.0`). It sends your API key in an",
+    "`Authorization: Bearer` header, so run it on the server. You can also",
+    "open a session through the factory leaf `xai.ws.v1.stt(options)`, which",
+    "lazy-loads `./realtime` so the main `@apicity/xai` entry point never",
+    "imports `ws`.",
+    "",
+    "```typescript",
+    'import { connectXaiStt } from "@apicity/xai/realtime";',
+    "",
+    "const connection = await connectXaiStt({",
+    "  apiKey: process.env.XAI_API_KEY!,",
+    "  params: {",
+    '    model: "grok-voice-transcribe-2.0",',
+    '    encoding: "pcm",',
+    "    sample_rate: 16000,",
+    "    interim_results: true,",
+    "    endpointing: 500,",
+    "  },",
+    "  onEvent: (event) => {",
+    '    if (event.type === "transcript.partial" && event.is_final) {',
+    "      console.log(event.text);",
+    "    }",
+    '    if (event.type === "transcript.done") {',
+    '      console.log("Duration (s):", event.duration);',
+    "    }",
+    "  },",
+    "  onError: (error) => console.error(error.message),",
+    "});",
+    "",
+    "// Wait for `transcript.created`, stream binary PCM frames, then flush:",
+    "connection.sendAudio(new Uint8Array(3200)); // 100 ms of 16 kHz mono PCM16",
+    'connection.send({ type: "audio.done" });',
+    "",
+    "connection.close();",
+    "await connection.closed;",
+    "```",
+    "",
+    "- Session configuration (`model`, `encoding`, `sample_rate`,",
+    "  `interim_results`, `endpointing`, `language`, `format`, `multichannel`,",
+    "  `channels`, `diarize`, `keyterm`, `filler_words`, `smart_turn`,",
+    "  `smart_turn_timeout`, `vad_threshold`, `redact`) travels on the",
+    "  WebSocket query string and is validated by",
+    "  `xai.ws.v1.stt.schema` (`XaiSttStreamingParamsSchema`).",
+    '- `encoding: "opus"` supports mono only (`channels: 1`,',
+    "  `multichannel: false`); `multichannel: true` requires `channels >= 2`;",
+    "  `format: true` requires a non-empty `language`.",
+    "- `baseURL` accepts an `http(s)://` API origin and maps it to",
+    "  `ws(s)://<host>/v1/stt`; a `ws(s)://` URL with an explicit path is",
+    "  used as given.",
+    "- `timeout` bounds the handshake (default 15 s) and `signal` aborts it",
+    "  or an open connection. A rejected handshake (for example HTTP 404 on",
+    "  an unknown model or HTTP 400 on invalid query params) rejects with",
+    "  `XaiError` carrying the HTTP status and parsed body.",
+    "- A server frame that is not a JSON text event with a string `type`",
+    "  closes the connection and reports `Invalid STT event` through",
+    "  `onError`.",
+    "",
+    "See xAI's",
+    "[Speech to Text](https://docs.x.ai/developers/model-capabilities/audio/speech-to-text)",
+    "docs for query parameters, audio encodings, and event payloads.",
     "",
   ].join("\n");
 }
@@ -6591,6 +6662,7 @@ async function generateReadme(providerDir, providerName, endpoints) {
     sections.push(renderXaiImagineFilesIntegration());
     sections.push(renderXaiFilesPublicUrls());
     sections.push(renderXaiRealtimeServerTransport());
+    sections.push(renderXaiSttServerTransport());
   }
 
   if (providerName === "alibaba") {

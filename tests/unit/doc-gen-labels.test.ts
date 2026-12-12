@@ -373,6 +373,17 @@ describe("usage snippets name a function on every provider factory", () => {
     expect(fal).toContain(
       "const res = await fal.v1.serverless.logs.stream({ /* ... */ });"
     );
+
+    const xai = rendered.get("xai") ?? "";
+    const xaiWsBlock = xai.match(
+      /<details>\n<summary><code>WS<\/code> <b><code>xai\.v1\.stt<\/code><\/b><\/summary>[\s\S]*?<\/details>/
+    )?.[0];
+    expect(xaiWsBlock).toBeDefined();
+    expect(xaiWsBlock).toContain("<code>WS wss://api.x.ai/v1/stt</code>");
+    expect(xaiWsBlock).toContain("Cost tier: <code>expensive</code>");
+    expect(xaiWsBlock).toContain(
+      "const res = await xai.ws.v1.stt({ /* ... */ });"
+    );
   });
 });
 

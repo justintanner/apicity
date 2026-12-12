@@ -364,9 +364,10 @@ fail closed. Tool-bearing requests retain a token estimate with a warning
 that tool fees are excluded, so they cannot yield a derived actual.
 
 `estimateEndpoint` resolves xAI `v1.tts` (15 USD per million text characters),
-`v1.stt` (0.10 USD/hour on REST, requiring `costHints.durationSeconds`),
-`v1.documents.search` (0.0025 USD/request), and `GET v1.files.content`
-(0.20 USD/GiB). Downloads require `costHints.downloadBytes`, a positive
+`POST v1.stt` (0.10 USD/hour on REST, requiring `costHints.durationSeconds`),
+`WS v1.stt` (0.20 USD/hour streaming, +0.05 USD/hour when `redact` is set,
+requiring `costHints.durationSeconds`), `v1.documents.search` (0.0025
+USD/request), and `GET v1.files.content` (0.20 USD/GiB). Downloads require `costHints.downloadBytes`, a positive
 finite byte count divided by `2**30` to obtain binary GiB; invalid or
 missing counts fail closed. These hints stay outside the payload and signed
 bytes. Download actual extraction is not implemented. File and collection
@@ -380,23 +381,24 @@ then `costHints.durationSeconds`; only `v1/videos/edits`, which has no
 
 ### Endpoints that need it
 
-| Provider     | Pricing key                                | Length follows                           |
-| ------------ | ------------------------------------------ | ---------------------------------------- |
-| `kie`        | `veo3` / `veo3_fast`                       | model-fixed clip                         |
-| `kie`        | `happyhorse/video-edit`                    | source `video_url`, billed on both sides |
-| `kie`        | `kling-3.0/motion-control`                 | motion video                             |
-| `kie`        | `omnihuman-1-5`                            | driving audio                            |
-| `kie`        | `omnihuman-2-0`                            | driving audio                            |
-| `kie`        | `volcengine/video-to-video-lip-sync`       | source video                             |
-| `xai`        | `v1/videos/edits`                          | source video                             |
-| `xai`        | `grok-voice-3.0`                           | connected audio                          |
-| `fal`        | `fal-ai/wan/v2.7/edit-video`               | source video                             |
-| `fal`        | Seedance 2.0 / 2.5, duration `"auto"`      | the model's pick                         |
-| `fal`        | `bytedance/seedance-2.5/draft/complete`    | the draft, with `aspectRatio`            |
-| `fal`        | `bytedance/seedance-2.5/us/draft/complete` | the draft, with `aspectRatio`            |
-| `elevenlabs` | `scribe_v2`                                | input audio                              |
-| `elevenlabs` | `scribe_v2_medical`                        | input audio                              |
-| `elevenlabs` | `scribe_v2_realtime`                       | input audio                              |
+| Provider     | Pricing key                                   | Length follows                           |
+| ------------ | --------------------------------------------- | ---------------------------------------- |
+| `kie`        | `veo3` / `veo3_fast`                          | model-fixed clip                         |
+| `kie`        | `happyhorse/video-edit`                       | source `video_url`, billed on both sides |
+| `kie`        | `kling-3.0/motion-control`                    | motion video                             |
+| `kie`        | `omnihuman-1-5`                               | driving audio                            |
+| `kie`        | `omnihuman-2-0`                               | driving audio                            |
+| `kie`        | `volcengine/video-to-video-lip-sync`          | source video                             |
+| `xai`        | `v1/videos/edits`                             | source video                             |
+| `xai`        | `speech-to-text` / `speech-to-text-streaming` | input audio                              |
+| `xai`        | `grok-voice-3.0`                              | connected audio                          |
+| `fal`        | `fal-ai/wan/v2.7/edit-video`                  | source video                             |
+| `fal`        | Seedance 2.0 / 2.5, duration `"auto"`         | the model's pick                         |
+| `fal`        | `bytedance/seedance-2.5/draft/complete`       | the draft, with `aspectRatio`            |
+| `fal`        | `bytedance/seedance-2.5/us/draft/complete`    | the draft, with `aspectRatio`            |
+| `elevenlabs` | `scribe_v2`                                   | input audio                              |
+| `elevenlabs` | `scribe_v2_medical`                           | input audio                              |
+| `elevenlabs` | `scribe_v2_realtime`                          | input audio                              |
 
 wan edit-video defaults `duration` to `0` ("match the source clip"). That is
 not a length, so it reaches the hint exactly like an omitted field would. The

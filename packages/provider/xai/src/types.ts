@@ -111,6 +111,10 @@ export type {
   XaiSttRequest,
   XaiSttRequestInput,
   XaiSttParsedRequest,
+  XaiSttStreamingEncoding,
+  XaiSttStreamingParams,
+  XaiSttStreamingParamsInput,
+  XaiSttStreamingParsedParams,
   XaiCustomVoiceCreateRequest,
   XaiCustomVoiceCreateRequestInput,
   XaiCustomVoiceCreateParsedRequest,
@@ -1036,6 +1040,49 @@ export interface XaiSttResponse {
   channels?: XaiSttChannel[];
 }
 
+// Streaming speech-to-text WebSocket (wss://api.x.ai/v1/stt)
+export type XaiSttStreamingClientEvent =
+  | { type: "finalize" | "Finalize"; channel?: number }
+  | { type: "audio.done" };
+
+export interface XaiSttStreamingServerEvent {
+  type: string;
+  id?: string;
+  text?: string;
+  language?: string;
+  words?: XaiSttWord[];
+  is_final?: boolean;
+  speech_final?: boolean;
+  start?: number;
+  duration?: number;
+  channel_index?: number;
+  end_of_turn_confidence?: number;
+  message?: string;
+  [key: string]: unknown;
+}
+
+export interface XaiSttStreamingSessionOptions {
+  params?: XaiSttStreamingParams;
+  headers?: Record<string, string>;
+  timeout?: number;
+  signal?: AbortSignal;
+  onEvent: (event: XaiSttStreamingServerEvent) => void;
+  onError?: (error: Error) => void;
+  onClose?: () => void;
+}
+
+export interface XaiSttStreamingConnectOptions extends XaiSttStreamingSessionOptions {
+  apiKey: string;
+  baseURL?: string;
+}
+
+export interface XaiSttStreamingConnection {
+  send(event: XaiSttStreamingClientEvent): void;
+  sendAudio(chunk: Uint8Array): void;
+  close(): void;
+  readonly closed: Promise<void>;
+}
+
 // Custom voice creation response
 export interface XaiCustomVoice {
   voice_id: string;
@@ -1248,6 +1295,7 @@ import type {
   XaiRealtimeClientSecretRequest,
   XaiTtsRequest,
   XaiSttRequest,
+  XaiSttStreamingParams,
   XaiCustomVoiceCreateRequest,
   XaiCustomVoiceListParams,
   XaiCustomVoiceUpdateRequest,
@@ -1669,9 +1717,15 @@ interface XaiPatchV1 {
   customVoices: XaiPatchCustomVoicesMethod;
 }
 
+export interface XaiSttStreamingMethod {
+  (options: XaiSttStreamingSessionOptions): Promise<XaiSttStreamingConnection>;
+  schema: ApicitySchema<XaiSttStreamingParams>;
+}
+
 // WebSocket v1 namespace
 interface XaiWsV1 {
   realtime(opts?: XaiRealtimeConnectOptions): XaiRealtimeConnection;
+  stt: XaiSttStreamingMethod;
 }
 
 // Provider interface

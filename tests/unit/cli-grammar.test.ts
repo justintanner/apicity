@@ -537,4 +537,79 @@ describe("WebSocket endpoint refusal", () => {
       hint: "run: apicity describe alibaba apiWs.v1.inference for the message schema, then open the session from code",
     });
   });
+
+  it("describes the real xai v1.stt POST and WS sibling rows and refuses --method WS end to end", async () => {
+    const postDescCap = capture();
+    const postDescExit = await runMain(
+      ["describe", "xai", "v1.stt"],
+      postDescCap.writer,
+      { stdoutIsTTY: false, env: { HOME } }
+    );
+    expect(postDescExit).toBe(0);
+    expect(postDescCap.err).toEqual([]);
+    const postDescribed = JSON.parse(postDescCap.out.join("\n")) as {
+      ok: boolean;
+      data: {
+        provider: string;
+        dotPath: string;
+        method: string;
+        fullUrl: string;
+      };
+    };
+    expect(postDescribed.ok).toBe(true);
+    expect(postDescribed.data).toMatchObject({
+      provider: "xai",
+      dotPath: "v1.stt",
+      method: "POST",
+      fullUrl: "https://api.x.ai/v1/stt",
+    });
+
+    const wsDescCap = capture();
+    const wsDescExit = await runMain(
+      ["describe", "xai", "v1.stt", "--method", "WS"],
+      wsDescCap.writer,
+      { stdoutIsTTY: false, env: { HOME } }
+    );
+    expect(wsDescExit).toBe(0);
+    expect(wsDescCap.err).toEqual([]);
+    const wsDescribed = JSON.parse(wsDescCap.out.join("\n")) as {
+      ok: boolean;
+      data: {
+        provider: string;
+        dotPath: string;
+        method: string;
+        fullUrl: string;
+        schema?: Record<string, unknown>;
+      };
+    };
+    expect(wsDescribed.ok).toBe(true);
+    expect(wsDescribed.data).toMatchObject({
+      provider: "xai",
+      dotPath: "v1.stt",
+      method: "WS",
+      fullUrl: "wss://api.x.ai/v1/stt",
+    });
+    expect(JSON.stringify(wsDescribed.data.schema)).toContain(
+      "grok-voice-transcribe-2.0"
+    );
+    expect(JSON.stringify(wsDescribed.data.schema)).toContain(
+      "interim_results"
+    );
+
+    const callCap = capture();
+    const callExit = await runMain(
+      ["xai", "v1.stt", "--method", "WS", "--data", "{}"],
+      callCap.writer,
+      { stdoutIsTTY: false, env: { HOME } }
+    );
+    expect(callExit).toBe(1);
+    expect(callCap.out).toEqual([]);
+    expect(errorOf(callCap)).toEqual({
+      ok: false,
+      code: "usage",
+      error:
+        "xai v1.stt is a WebSocket endpoint; the CLI does not open sessions",
+      hint: "run: apicity describe xai v1.stt for the message schema, then open the session from code",
+    });
+  });
 });

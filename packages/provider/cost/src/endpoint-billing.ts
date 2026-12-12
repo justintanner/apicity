@@ -6990,6 +6990,20 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "xai",
     {
       kind: "metered",
+      unit: "seconds",
+      reason:
+        "WebSocket session: bills 0.20 USD per hour of streaming audio (+0.05 USD/hr with redact); transcript.done states duration",
+      source: {
+        url: "https://docs.x.ai/developers/pricing.md",
+        asOf: "2026-12-11",
+      },
+    },
+    ["WS v1.stt"]
+  ),
+  ...rows(
+    "xai",
+    {
+      kind: "metered",
       unit: "characters",
       reason: "15 USD per 1M characters",
       source: {

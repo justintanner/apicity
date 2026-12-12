@@ -852,6 +852,10 @@ describe("PRICING data", () => {
         url: "https://docs.x.ai/developers/pricing.md",
         asOf: "2026-12-11",
       },
+      "speech-to-text-streaming": {
+        url: "https://docs.x.ai/developers/pricing.md",
+        asOf: "2026-12-11",
+      },
       "grok-imagine-image-2.0": {
         url: "https://docs.x.ai/developers/rest-api-reference/inference/models",
         asOf: "2026-10-31",
@@ -900,6 +904,7 @@ describe("PRICING data", () => {
       "grok-imagine-video-1.5-preview",
       "grok-voice-3.0",
       "speech-to-text",
+      "speech-to-text-streaming",
       "text-to-speech",
     ]);
   });
@@ -941,6 +946,70 @@ describe("PRICING data", () => {
     expect(missingDuration.warnings.join(" ")).toContain(
       "costHints.durationSeconds"
     );
+  });
+
+  // Streaming STT pricing from https://docs.x.ai/developers/pricing.md on
+  // 2026-12-11: $0.20/hr (0.20 / 3600 USD/s), plus $0.05/hr with redact.
+  it("prices xai speech-to-text-streaming per second with optional redaction surcharge", () => {
+    expect(PRICING.xai["speech-to-text-streaming"]).toMatchObject({
+      kind: "perUnit",
+      unit: "seconds",
+      rates: { "": 0.2 / 3600 },
+      source: {
+        url: "https://docs.x.ai/developers/pricing.md",
+        asOf: "2026-12-11",
+      },
+    });
+
+    const base = computeEstimate({
+      provider: "xai",
+      endpoint: "speech-to-text-streaming",
+      payload: { model: "grok-voice-transcribe-2.0" },
+      costHints: { durationSeconds: 3600 },
+    });
+    expect(base.usd).toBeCloseTo(0.2, 12);
+    expect(base.breakdown).toMatchObject({
+      unit: "seconds",
+      units: 3600,
+      perUnitUsd: 0.2 / 3600,
+    });
+    expect(base.rateAsOf).toBe("2026-12-11");
+
+    const redacted = computeEstimate({
+      provider: "xai",
+      endpoint: "speech-to-text-streaming",
+      payload: { model: "grok-voice-transcribe-2.0", redact: ["pii", "pci"] },
+      costHints: { durationSeconds: 3600 },
+    });
+    expect(redacted.usd).toBeCloseTo(0.25, 12);
+
+    const singleRedact = computeEstimate({
+      provider: "xai",
+      endpoint: "speech-to-text-streaming",
+      payload: { model: "grok-voice-transcribe-2.0", redact: "ssn" },
+      costHints: { durationSeconds: 3600 },
+    });
+    expect(singleRedact.usd).toBeCloseTo(0.25, 12);
+
+    const missingDuration = computeEstimate({
+      provider: "xai",
+      endpoint: "speech-to-text-streaming",
+      payload: { model: "grok-voice-transcribe-2.0" },
+    });
+    expect(missingDuration.usd).toBe(0);
+    expect(classifyEstimate(missingDuration)).toBe("prohibitive");
+    expect(missingDuration.warnings.join(" ")).toContain(
+      "costHints.durationSeconds"
+    );
+
+    const uplift = computeEstimate({
+      provider: "xai",
+      endpoint: "speech-to-text-streaming",
+      payload: { model: "grok-voice-transcribe-2.0" },
+      costHints: { durationSeconds: 60, regionalProcessing: true },
+    });
+    expect(uplift.usd).toBe(0);
+    expect(classifyEstimate(uplift)).toBe("prohibitive");
   });
 
   it("kimicoding has token-priced models", () => {

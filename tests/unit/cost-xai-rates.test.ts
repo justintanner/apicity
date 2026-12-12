@@ -202,6 +202,8 @@ describe("xAI November 2026 pricing", () => {
   it.each([
     ["v1.tts", "POST", { text: "a".repeat(1000) }, undefined, 0.015],
     ["v1.stt", "POST", {}, { durationSeconds: 3600 }, 0.1],
+    ["v1.stt", "WS", {}, { durationSeconds: 3600 }, 0.2],
+    ["v1.stt", "WS", { redact: ["pii"] }, { durationSeconds: 3600 }, 0.25],
     ["v1.documents.search", "POST", {}, undefined, 0.0025],
     ["v1.files.content", "GET", {}, { downloadBytes: 2 ** 30 }, 0.2],
   ] as const)(

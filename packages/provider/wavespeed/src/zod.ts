@@ -3736,6 +3736,59 @@ export const WaveSpeedMurekaAiMurekaV9GenerateBgmRequestSchema = z.object({
     .describe("Optional Mureka uploaded instrumental reference file ID."),
 });
 
+// mureka-ai/mureka-v9/generate-song, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/mureka-ai/mureka-v9/generate-song,
+// read 2026-12-12). `number_of_songs` (integer 1–3, default 1) is the sole
+// price input ($0.07 per generated song; free /api/v3/model/price quotes
+// returned $0.07/$0.14/$0.21 for 1/2/3 and refused 0, 4, -1, 1.5 and "2"
+// with HTTP 400). The schema requires `lyrics` with no minLength or maxLength;
+// its description names Mureka's official 3,000-character lyrics limit and
+// 1,024-character style prompt limit. Non-pricing fields (`lyrics`, `prompt`,
+// `output_format`, `reference_id`, `vocal_id`, `melody_id`) are not validated
+// by the quote endpoint.
+export const WaveSpeedMurekaAiMurekaV9GenerateSongRequestSchema = z.object({
+  lyrics: z
+    .string()
+    .max(3000)
+    .describe(
+      "Lyrics for the generated song. Mureka's official limit is 3,000 characters."
+    ),
+  prompt: z
+    .string()
+    .max(1024)
+    .optional()
+    .describe(
+      "Optional style prompt describing the song's music style, mood, and instrumentation. Mureka's official limit is 1,024 characters."
+    ),
+  number_of_songs: z
+    .number()
+    .int()
+    .min(1)
+    .max(3)
+    .optional()
+    .describe(
+      "Number of songs to generate (1–3). Mureka charges per generated song ($0.07 each). WaveSpeed default: 1."
+    ),
+  output_format: z
+    .enum(["mp3", "wav", "flac"])
+    .optional()
+    .describe(
+      "Audio format of the song WaveSpeed re-uploads to its CDN. WaveSpeed default: `mp3`."
+    ),
+  reference_id: z
+    .string()
+    .optional()
+    .describe("Optional Mureka uploaded reference file ID."),
+  vocal_id: z
+    .string()
+    .optional()
+    .describe("Optional Mureka uploaded vocal file ID."),
+  melody_id: z
+    .string()
+    .optional()
+    .describe("Optional Mureka uploaded melody file ID."),
+});
+
 // google/lyria-3-pro/music, from WaveSpeed's model schema
 // (GET /center/default/api/v1/model_schema/google/lyria-3-pro/music, read
 // 2026-12-12): required `prompt` and optional reference `image`, with no

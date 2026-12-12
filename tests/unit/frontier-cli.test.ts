@@ -1137,6 +1137,9 @@ describe("apicity frontier", () => {
       /^6\s+Mureka V9\s+1061\s+fal\s+mureka\.api\.generate\.song\s+-\s+0\.03-0\.5 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
+      /^6\s+Mureka V9\s+1061\s+wavespeed\s+api\.v3\.murekaAi\.murekaV9\.generateSong\s+-\s+0\.07 USD\/generation\s+no$/m
+    );
+    expect(table).toMatch(
       /^7\s+Lyria 3\.5\s+1056\s+fal\s+google\.lyria3p5\s+-\s+0\.1 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
@@ -1200,6 +1203,7 @@ describe("apicity frontier", () => {
       "Mureka V9.5",
       "Mureka V9.5",
       "Mureka V9",
+      "Mureka V9",
       "Lyria 3.5",
       "Lyria 3 Pro",
       "Lyria 3 Pro",
@@ -1253,7 +1257,15 @@ describe("apicity frontier", () => {
         max: 0.5,
       }),
     });
-    expect(envelope.data[7]).toMatchObject({
+    expect(envelope.data[6]).toMatchObject({
+      rank: 6,
+      model: "Mureka V9",
+      elo: 1061,
+      provider: "wavespeed",
+      dotPath: "api.v3.murekaAi.murekaV9.generateSong",
+      price: { unit: "generations", min: 0.07, max: 0.07 },
+    });
+    expect(envelope.data[8]).toMatchObject({
       rank: 8,
       model: "Lyria 3 Pro",
       elo: 1051,
@@ -1266,7 +1278,7 @@ describe("apicity frontier", () => {
         max: 0.08,
       }),
     });
-    expect(envelope.data[8]).toMatchObject({
+    expect(envelope.data[9]).toMatchObject({
       rank: 8,
       model: "Lyria 3 Pro",
       elo: 1051,
@@ -1275,7 +1287,7 @@ describe("apicity frontier", () => {
       note: "Optional reference image; describe the vocals and lyrics in the prompt (there is no lyrics field). One track per run at a flat price.",
       price: { unit: "generations", min: 0.08, max: 0.08 },
     });
-    expect(envelope.data[10]).toMatchObject({
+    expect(envelope.data[11]).toMatchObject({
       rank: 10,
       model: "Eleven Music v2",
       elo: 1007,

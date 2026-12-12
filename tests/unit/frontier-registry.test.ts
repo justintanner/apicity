@@ -2606,6 +2606,12 @@ describe("frontier music snapshots", () => {
     pricingKey: "mureka-ai/mureka-v9/generate-bgm",
     note: "Background music without vocals; set number_of_songs (1-3, default 1), billed per track.",
   };
+  const MUREKA_9_SONG = {
+    provider: "wavespeed",
+    dotPath: "api.v3.murekaAi.murekaV9.generateSong",
+    pricingKey: "mureka-ai/mureka-v9/generate-song",
+    note: "Lyrics-based song generation; set number_of_songs (1-3, default 1), billed per song.",
+  };
   const FORCE_INSTRUMENTAL =
     "Set force_instrumental to true; without it the track may include vocals.";
 
@@ -2771,6 +2777,30 @@ describe("frontier music snapshots", () => {
       url: "https://wavespeed.ai/models/mureka-ai/mureka-v9/generate-bgm",
       asOf: "2026-12-11",
     });
+    // WaveSpeed's Mureka V9 song leaf takes lyrics, so it belongs on
+    // music-vocal and stays off music-instrumental; it bills $0.07 per
+    // generated song (number_of_songs 1-3).
+    expect(
+      wavespeedLeafComposesMusic(
+        wavespeed,
+        "api.v3.murekaAi.murekaV9.generateSong",
+        "music-vocal"
+      )
+    ).toBe(true);
+    expect(
+      wavespeedLeafComposesMusic(
+        wavespeed,
+        "api.v3.murekaAi.murekaV9.generateSong",
+        "music-instrumental"
+      )
+    ).toBe(false);
+    expect(frontierPrice(MUREKA_9_SONG)).toEqual({
+      unit: "generations",
+      min: 0.07,
+      max: 0.07,
+      url: "https://wavespeed.ai/models/mureka-ai/mureka-v9/generate-song",
+      asOf: "2026-12-11",
+    });
   });
 
   it("selects Mureka V9 and V9.5 by the fal leaves' listed model ids", () => {
@@ -2813,7 +2843,7 @@ describe("frontier music snapshots", () => {
       ]);
       expect(files.endpointMap["Mureka V9"]).toEqual([
         { provider: "fal", dotPath, pricingKey, note: MUREKA_9 },
-        ...(files === instrumental ? [MUREKA_9_BGM] : []),
+        ...(files === vocal ? [MUREKA_9_SONG] : [MUREKA_9_BGM]),
       ]);
     }
   });
@@ -3907,6 +3937,12 @@ describe("frontier generated registry", () => {
     expect(musicSection).toContain("| dynamic, 0.07 USD/generation");
     expect(musicSection).toContain(
       "wavespeed `api.v3.murekaAi.murekaV9.generateBgm`"
+    );
+    expect(musicSection).toContain(
+      "wavespeed `api.v3.murekaAi.murekaV9.generateSong`"
+    );
+    expect(musicSection).toContain(
+      "| 0.03-0.5 USD/generation, 0.07 USD/generation "
     );
     expect(musicSection).toContain('Mureka V9: Set model to "mureka-9"');
     expect(musicSection).toContain("force_instrumental");

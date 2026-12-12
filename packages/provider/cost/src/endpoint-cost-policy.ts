@@ -744,6 +744,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     match: {
       provider: "wavespeed",
       method: "POST",
+      dotPath: "api.v3.murekaAi.murekaV9.generateSong",
+    },
+    tier: "expensive",
+    rationale:
+      "Vocal song generation lists at $0.07 per song ($0.07–$0.21 across number_of_songs 1–3; prompt, output_format, and uploaded file IDs add nothing)",
+  },
+  {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
       dotPath: "api.v3.google.lyria3Pro.music",
     },
     tier: "expensive",

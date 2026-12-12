@@ -412,7 +412,7 @@ from the same prompt, judged by validated private evaluators. Prices as of
 | 3    | Suno v6-mini      | Suno       | 1139 | 0.06 USD/generation                                                | [kie `ai-music-api/generate`](../packages/provider/kie/README.md#jobs)                                                                                                                                                                                                                          |
 | 4    | Mureka V9.5       | Mureka     | 1104 | 0.03-0.5 USD/generation, 0.225 USD/generation, 0.75 USD/generation | [fal `mureka.api.generate.song`](../packages/provider/fal/README.md#mureka), [wavespeed `api.v3.murekaAi.murekaV9p5.generateSong`](../packages/provider/wavespeed/README.md#murekaai), [wavespeed `api.v3.murekaAi.murekaV9p5.promptToSong`](../packages/provider/wavespeed/README.md#murekaai) |
 | 5    | Migu Music v1.0   | Migu       | 1088 | -                                                                  | not yet in apicity                                                                                                                                                                                                                                                                              |
-| 6    | Mureka V9         | Mureka     | 1061 | 0.03-0.5 USD/generation                                            | [fal `mureka.api.generate.song`](../packages/provider/fal/README.md#mureka)                                                                                                                                                                                                                     |
+| 6    | Mureka V9         | Mureka     | 1061 | 0.03-0.5 USD/generation, 0.07 USD/generation                       | [fal `mureka.api.generate.song`](../packages/provider/fal/README.md#mureka), [wavespeed `api.v3.murekaAi.murekaV9.generateSong`](../packages/provider/wavespeed/README.md#murekaai)                                                                                                             |
 | 7    | Lyria 3.5         | Google     | 1056 | 0.1 USD/generation                                                 | [fal `google.lyria3p5`](../packages/provider/fal/README.md#google)                                                                                                                                                                                                                              |
 | 8    | Lyria 3 Pro       | Google     | 1051 | 0.08 USD/generation, 0.08 USD/generation                           | [fal `falAi.lyria3.pro`](../packages/provider/fal/README.md#falai), [wavespeed `api.v3.google.lyria3Pro.music`](../packages/provider/wavespeed/README.md#google)                                                                                                                                |
 | 9    | Eleven Music v2.5 | ElevenLabs | 1023 | 0.6 USD/generation                                                 | [fal `elevenlabs.music.v2p5`](../packages/provider/fal/README.md#elevenlabs)                                                                                                                                                                                                                    |
@@ -430,6 +430,9 @@ Mureka V9.5: Prompt-only song generation (no lyrics input; use generateSong to
 supply lyrics); one song per request at a flat price.
 
 Mureka V9: Set model to "mureka-9"; the default is "mureka-9.5".
+
+Mureka V9: Lyrics-based song generation; set number_of_songs (1-3, default 1),
+billed per song.
 
 Lyria 3.5: Prompt only: describe the vocals and lyrics in the prompt; there is
 no lyrics field.

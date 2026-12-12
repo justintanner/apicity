@@ -1,0 +1,261 @@
+{
+  "asOf": "2026-12-11",
+  "verifiedOn": "2026-12-12",
+  "model": "mureka-ai/mureka-v9/generate-song",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/mureka-ai/mureka-v9/generate-song",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "lyrics": {
+        "description": "Lyrics for the generated song. Official limit: up to 3000 characters.",
+        "type": "string",
+        "x-rows": 8,
+        "x-ui-component": "textarea"
+      },
+      "melody_id": {
+        "description": "Optional Mureka uploaded melody file ID.",
+        "type": "string"
+      },
+      "number_of_songs": {
+        "default": 1,
+        "description": "Number of generations. Mureka charges per generated item.",
+        "maximum": 3,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "output_format": {
+        "default": "mp3",
+        "description": "Output audio format after re-uploading to WaveSpeed CDN.",
+        "enum": ["mp3", "wav", "flac"],
+        "type": "string"
+      },
+      "prompt": {
+        "description": "Optional style prompt for the song. Official limit: up to 1024 characters.",
+        "type": "string",
+        "x-rows": 4,
+        "x-ui-component": "textarea"
+      },
+      "reference_id": {
+        "description": "Optional Mureka uploaded reference file ID.",
+        "type": "string"
+      },
+      "vocal_id": {
+        "description": "Optional Mureka uploaded vocal file ID.",
+        "type": "string"
+      }
+    },
+    "required": ["lyrics"],
+    "type": "object",
+    "x-order-properties": [
+      "lyrics",
+      "prompt",
+      "number_of_songs",
+      "output_format",
+      "reference_id",
+      "vocal_id",
+      "melody_id"
+    ]
+  },
+  "pageUrl": "https://wavespeed.ai/models/mureka-ai/mureka-v9/generate-song",
+  "page": {
+    "model_uuid": "mureka-ai/mureka-v9/generate-song",
+    "base_price": 70000,
+    "min_price": 70000,
+    "discount_rate": 100,
+    "formula_shape": "633e153b131f3501",
+    "variable_price": true,
+    "price_unit": "run",
+    "price_inputs": ["number_of_songs"]
+  },
+  "llmsPricing": "Pricing is based on **`number_of_songs`**: `number_of_songs` = 1 costs $0.07, 2 costs $0.14, 3 costs $0.21; `prompt`, `output_format`, `reference_id`, `vocal_id`, and `melody_id` do not affect pricing.",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 100,
+  "quotes": [
+    {
+      "case": "minimal recording payload",
+      "lyrics": "La la la",
+      "price": 0.07,
+      "discounted_price": 0.07
+    },
+    {
+      "case": "one-character lyrics",
+      "lyrics": "a",
+      "price": 0.07,
+      "discounted_price": 0.07
+    },
+    {
+      "case": "3000-character lyrics",
+      "repeat": "a",
+      "characters": 3000,
+      "price": 0.07,
+      "discounted_price": 0.07
+    },
+    {
+      "case": "with prompt",
+      "lyrics": "La la la",
+      "prompt": "Upbeat acoustic pop",
+      "price": 0.07,
+      "discounted_price": 0.07
+    },
+    {
+      "case": "with 1024-character prompt",
+      "lyrics": "La la la",
+      "promptRepeat": "a",
+      "promptCharacters": 1024,
+      "price": 0.07,
+      "discounted_price": 0.07
+    },
+    {
+      "case": "number_of_songs 1",
+      "lyrics": "La la la",
+      "number_of_songs": 1,
+      "price": 0.07,
+      "discounted_price": 0.07
+    },
+    {
+      "case": "number_of_songs 2",
+      "lyrics": "La la la",
+      "number_of_songs": 2,
+      "price": 0.14,
+      "discounted_price": 0.14
+    },
+    {
+      "case": "number_of_songs 3",
+      "lyrics": "La la la",
+      "number_of_songs": 3,
+      "price": 0.21,
+      "discounted_price": 0.21
+    },
+    {
+      "case": "output_format mp3",
+      "lyrics": "La la la",
+      "output_format": "mp3",
+      "price": 0.07,
+      "discounted_price": 0.07
+    },
+    {
+      "case": "output_format wav",
+      "lyrics": "La la la",
+      "output_format": "wav",
+      "price": 0.07,
+      "discounted_price": 0.07
+    },
+    {
+      "case": "output_format flac",
+      "lyrics": "La la la",
+      "output_format": "flac",
+      "price": 0.07,
+      "discounted_price": 0.07
+    },
+    {
+      "case": "with reference_id",
+      "lyrics": "La la la",
+      "reference_id": "ref_123",
+      "price": 0.07,
+      "discounted_price": 0.07
+    },
+    {
+      "case": "with vocal_id",
+      "lyrics": "La la la",
+      "vocal_id": "voc_123",
+      "price": 0.07,
+      "discounted_price": 0.07
+    },
+    {
+      "case": "with melody_id",
+      "lyrics": "La la la",
+      "melody_id": "mel_123",
+      "price": 0.07,
+      "discounted_price": 0.07
+    },
+    {
+      "case": "every field",
+      "repeat": "a",
+      "characters": 3000,
+      "promptRepeat": "a",
+      "promptCharacters": 1024,
+      "number_of_songs": 3,
+      "output_format": "flac",
+      "reference_id": "ref_123",
+      "vocal_id": "voc_123",
+      "melody_id": "mel_123",
+      "price": 0.21,
+      "discounted_price": 0.21
+    }
+  ],
+  "refused": [
+    {
+      "case": "number_of_songs 0",
+      "number_of_songs": 0,
+      "status": 400,
+      "code": 400,
+      "message": "field \"number_of_songs\" must be at least 1, got number 0; please send a value within range"
+    },
+    {
+      "case": "number_of_songs 4",
+      "number_of_songs": 4,
+      "status": 400,
+      "code": 400,
+      "message": "field \"number_of_songs\" must be at most 3, got number 4; please send a value within range"
+    },
+    {
+      "case": "number_of_songs -1",
+      "number_of_songs": -1,
+      "status": 400,
+      "code": 400,
+      "message": "field \"number_of_songs\" must be at least 1, got number -1; please send a value within range"
+    },
+    {
+      "case": "number_of_songs 1.5",
+      "number_of_songs": 1.5,
+      "status": 400,
+      "code": 400,
+      "message": "field \"number_of_songs\" must be an integer, got number 1.5; please send an integer"
+    },
+    {
+      "case": "number_of_songs string",
+      "number_of_songs": "2",
+      "status": 400,
+      "code": 400,
+      "message": "field \"number_of_songs\" must be an integer, got string \"2\"; please send an integer"
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "3001-character lyrics",
+      "status": 200,
+      "price": 0.07
+    },
+    {
+      "case": "1025-character prompt",
+      "status": 200,
+      "price": 0.07
+    },
+    {
+      "case": "empty lyrics",
+      "status": 200,
+      "price": 0.07
+    },
+    {
+      "case": "missing lyrics",
+      "status": 200,
+      "price": 0.07
+    },
+    {
+      "case": "off-list output_format ogg",
+      "status": 200,
+      "price": 0.07
+    },
+    {
+      "case": "unknown field gender",
+      "status": 200,
+      "price": 0.07
+    },
+    {
+      "case": "unknown field instrumental_id",
+      "status": 200,
+      "price": 0.07
+    }
+  ]
+}

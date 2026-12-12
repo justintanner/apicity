@@ -4162,6 +4162,19 @@ export const kie: Record<string, ModelPricing> = {
     rates: { "1K": 0.02, "2K": 0.03, "4K": 0.045, "8K": 0.09 },
     source: pricePage("https://kie.ai/nano-banana-3", "2026-12-11"),
   },
+  // Nano Banana 3 upscale — per upscaled image by input.resolution, the
+  // target tier: 6 credits ($0.03) at 2K, 9 ($0.045) at 4K and 18 ($0.09) at
+  // 8K, from the feed rows "nano-banana-3-upscale, image-upscale, <tier>" and
+  // the models API pricingDesc read 2026-12-11. There is no 1K tier; the
+  // documented default is 2K. Each task returns one image, and neither the
+  // source image nor output_format has a price of its own.
+  "nano-banana-3-upscale": tieredImagePage(
+    "resolution",
+    { "2K": 0.03, "4K": 0.045, "8K": 0.09 },
+    "https://kie.ai/nano-banana-3",
+    "2K",
+    "2026-12-11"
+  ),
 
   // GPT Image 1.5 — per image by `input.quality`: medium $0.02, high $0.11.
   // docs.kie.ai documents the default as "medium" on both models, applied as

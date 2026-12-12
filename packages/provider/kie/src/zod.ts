@@ -278,6 +278,7 @@ export const KIE_MEDIA_MODELS = [
   "nano-banana-2-1",
   "nano-banana-3",
   "nano-banana-3-layer-decomposition",
+  "nano-banana-3-upscale",
   "nano-banana-2-lite",
   "gpt-image/1.5-image-to-image",
   "gpt-image/1.5-text-to-image",
@@ -5357,6 +5358,42 @@ export const NanoBanana3LayerDecompositionRequestSchema = z
     }),
   })
   .superRefine(refineNanoBanana3LayerDecomposition);
+
+// Docs: https://docs.kie.ai/market/google/nano-banana-3-upscale (read
+// 2026-12-11)
+// Upscales one image to 2K, 4K or 8K and keeps its composition and aspect
+// ratio; there is no prompt. `resultJson.resultUrls` holds one upscaled image,
+// and KIE bills it by the target `resolution` (`2K` by default). The tiers are
+// 2K, 4K and 8K only: unlike the other Nano Banana 3 ids there is no 1K.
+// `output_format` is `auto` by default, which returns a JPEG. `image_url` must
+// be exactly one public PNG or JPEG URL of at most 50 MB, each side 16 to
+// 16,384 px, at most 8192x8192 pixels in total and an aspect ratio between 1:8
+// and 8:1; a URL does not say its file type, size or dimensions, so only its
+// form is checked here.
+export const NanoBanana3UpscaleResolutionSchema = z.enum(["2K", "4K", "8K"]);
+
+export const NanoBanana3UpscaleOutputFormatSchema = z.enum([
+  "auto",
+  "jpeg",
+  "png",
+  "webp",
+]);
+
+export const NanoBanana3UpscaleRequestSchema = z.object({
+  model: z.literal("nano-banana-3-upscale"),
+  callBackUrl: z.string().url().optional(),
+  input: z.object({
+    image_url: z.string().url(),
+    resolution: NanoBanana3UpscaleResolutionSchema.default("2K").describe(
+      "Target resolution of the upscaled image: 2K (default), 4K or 8K. KIE bills by this tier. 8K works best with a source image at 2K or above; a smaller one can still be upscaled to 8K, which takes longer."
+    ),
+    output_format: NanoBanana3UpscaleOutputFormatSchema.default(
+      "auto"
+    ).describe(
+      "File format of the upscaled image: auto (default, returns a JPEG), jpeg, png or webp."
+    ),
+  }),
+});
 
 // Docs: https://docs.kie.ai/market/google/nano-banana-2-lite
 // Lite uses `image_urls` (not `image_input`) and has no resolution/output_format.
@@ -11613,6 +11650,7 @@ export const MediaGenerationRequestSchema = z.union([
   NanoBanana21RequestSchema,
   NanoBanana3RequestSchema,
   NanoBanana3LayerDecompositionRequestSchema,
+  NanoBanana3UpscaleRequestSchema,
   ViduQ4ImageToVideoRequestSchema,
   ViduQ4ReferenceToVideoRequestSchema,
   Ltx25FastTextToVideoRequestSchema,
@@ -12567,6 +12605,19 @@ export type NanoBanana3LayerDecompositionRequestInput =
   NanoBanana3LayerDecompositionRequest;
 export type NanoBanana3LayerDecompositionParsedRequest = z.output<
   typeof NanoBanana3LayerDecompositionRequestSchema
+>;
+export type NanoBanana3UpscaleResolution = z.infer<
+  typeof NanoBanana3UpscaleResolutionSchema
+>;
+export type NanoBanana3UpscaleOutputFormat = z.infer<
+  typeof NanoBanana3UpscaleOutputFormatSchema
+>;
+export type NanoBanana3UpscaleRequest = z.input<
+  typeof NanoBanana3UpscaleRequestSchema
+>;
+export type NanoBanana3UpscaleRequestInput = NanoBanana3UpscaleRequest;
+export type NanoBanana3UpscaleParsedRequest = z.output<
+  typeof NanoBanana3UpscaleRequestSchema
 >;
 export type NanoBanana2LiteAspectRatio = z.infer<
   typeof NanoBanana2LiteAspectRatioSchema

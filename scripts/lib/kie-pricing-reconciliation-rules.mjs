@@ -638,6 +638,15 @@ export const RUNTIME_VARIANT_EXCEPTIONS = Object.freeze([
     rationale:
       "Nano Banana 3 Layer Decomposition was added after the frozen September catalog; these live per-output-image rates are backed by the dated supplemental feed capture.",
   })),
+  ...["2K", "4K", "8K"].map((variant) => ({
+    key: "nano-banana-3-upscale",
+    variant,
+    status: "pricing-only",
+    provenance:
+      "tests/fixtures/kie-pricing-evidence/nano-banana-3-upscale-2026-12-11.json: feed cells at 6 credits ($0.030) for 2K, 9 ($0.045) for 4K, 18 ($0.090) for 8K per upscaled image",
+    rationale:
+      "Nano Banana 3 Upscale was added after the frozen September catalog; these live per-upscaled-image rates are backed by the dated supplemental feed capture.",
+  })),
   ...["1K", "1.5K", "2K"].map((variant) => ({
     key: "seedream/5-flash-text-to-image",
     variant,

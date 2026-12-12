@@ -282,12 +282,12 @@ describe("Kie pricing reconciliation", () => {
       root
     )) as unknown as TestInventory;
 
-    expect(inventory.models).toHaveLength(194);
-    expect(inventory.descriptors).toHaveLength(194);
-    expect(inventory.guards).toHaveLength(194);
-    expect(inventory.pricingKeys).toHaveLength(259);
-    expect(inventory.slugKeys).toHaveLength(261);
-    expect(inventory.displayKeys).toHaveLength(261);
+    expect(inventory.models).toHaveLength(195);
+    expect(inventory.descriptors).toHaveLength(195);
+    expect(inventory.guards).toHaveLength(195);
+    expect(inventory.pricingKeys).toHaveLength(260);
+    expect(inventory.slugKeys).toHaveLength(262);
+    expect(inventory.displayKeys).toHaveLength(262);
     expect(inventory.endpoints).toHaveLength(79);
     expect(
       inventory.endpoints.filter((entry) => entry.method === "POST")
@@ -335,7 +335,7 @@ describe("Kie pricing reconciliation", () => {
       }
     }
     expect(mismatches).toEqual([]);
-    expect(Object.keys(inventory.descriptorFields)).toHaveLength(194);
+    expect(Object.keys(inventory.descriptorFields)).toHaveLength(195);
 
     const fields = inventory.descriptorFields;
     expect(fields["minimax-h3/text-to-video"].resolution).toEqual({
@@ -410,11 +410,11 @@ describe("Kie pricing reconciliation", () => {
     expect(result).toMatchObject({
       status: "ok",
       rows: 483,
-      models: 194,
+      models: 195,
       endpoints: 79,
-      pricingKeys: 259,
-      slugs: 261,
-      displays: 261,
+      pricingKeys: 260,
+      slugs: 262,
+      displays: 262,
       zeroUnclassifiedRows: true,
       zeroUnclassifiedApiCityKeys: true,
     });
@@ -440,10 +440,10 @@ describe("Kie pricing reconciliation", () => {
       endpoints: 71,
     });
     expect(manifest.inventory.final).toEqual({
-      models: 194,
-      pricingKeys: 259,
-      slugKeys: 261,
-      displayKeys: 261,
+      models: 195,
+      pricingKeys: 260,
+      slugKeys: 262,
+      displayKeys: 262,
       schemaWithoutPricing: 4,
       pricingOnly: 69,
       endpoints: 79,
@@ -1444,13 +1444,13 @@ describe("Kie pricing reconciliation", () => {
     expect(markdown).toContain("## Seedance 2.5");
     expect(markdown).toContain("## Explicit Audit Queue");
     expect(markdown).toContain("## Runtime Variant Coverage");
-    expect(markdown).toContain("| Schema model IDs | 127 | 194 |");
+    expect(markdown).toContain("| Schema model IDs | 127 | 195 |");
     expect(markdown).toContain("| Documented endpoints | 71 | 79 |");
-    expect(markdown).toContain("| Runtime pricing keys | 135 | 259 |");
+    expect(markdown).toContain("| Runtime pricing keys | 135 | 260 |");
     expect(markdown).toContain("| Schema-without-pricing inventory | 23 | 4 |");
     expect(markdown).toContain("| Pricing-only inventory | 31 | 69 |");
-    expect(markdown).toContain("| Slug keys | 137 | 261 |");
-    expect(markdown).toContain("| Display keys | 137 | 261 |");
+    expect(markdown).toContain("| Slug keys | 137 | 262 |");
+    expect(markdown).toContain("| Display keys | 137 | 262 |");
     expect(markdown).toContain("Zero unclassified raw rows");
     expect(markdown).toContain("Zero unclassified ApiCity keys");
   });

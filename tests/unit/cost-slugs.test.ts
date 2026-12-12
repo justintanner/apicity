@@ -511,6 +511,11 @@ describe("modelSlug", () => {
       slug: "nb3",
       display: "Nano Banana 3 Layer Decomposition",
     },
+    {
+      model: "nano-banana-3-upscale",
+      slug: "nb3",
+      display: "Nano Banana 3 Upscale",
+    },
   ])("resolves $model slug and display", ({ model, slug, display }) => {
     expect(modelSlug("kie", model as never)).toBe(slug);
     expect(modelDisplay("kie", model as never)).toBe(display);

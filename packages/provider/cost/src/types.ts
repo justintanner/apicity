@@ -336,7 +336,8 @@ export type EstimateRequest =
         | "googleflow"
         | "machgen"
         | "nunchux"
-        | "wavespeed";
+        | "wavespeed"
+        | "agnes";
       payload: Record<string, unknown>;
       endpoint?: string;
       baseURL?: string;

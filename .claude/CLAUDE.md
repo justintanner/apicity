@@ -185,7 +185,7 @@ packages/provider/<name>/
 **tiktok-creative-center** — TikTok Creative Center trending videos (unofficial endpoints, no key)
 **omkar** — Omkar Cloud TikTok Scraper: TikTok's trending and Explore feeds by country (`API-Key` header, free plan)
 **nunchux** — Account credits, plan and rate limits
-**agnes** — Agnes AI (Sapiens AI) video task status and results
+**agnes** — Agnes AI (Sapiens AI) text-to-video generation (`v1.videos`) and task results (`agnesapi`)
 **wavespeed** — WaveSpeed AI media generation: one POST per model id, then `api.v3.predictions.result` polls the prediction for its outputs
 **x** — X (Twitter) social API for posting content (api.x.com)
 **youtube** — YouTube Data API v3 for posting content

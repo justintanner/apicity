@@ -66,9 +66,9 @@ const EXPECTED_NESTED_SURFACES: Record<string, number> = {
   "packages/provider/cost/src/actual": 3,
   "packages/provider/cost/src/extract": 6,
   "packages/provider/cost/src/frontier": 4,
-  "packages/provider/cost/src/pricing": 23,
+  "packages/provider/cost/src/pricing": 24,
 };
-const EXPECTED_NESTED_SURFACE_TOTAL = 36;
+const EXPECTED_NESTED_SURFACE_TOTAL = 37;
 
 const UPDATE_NESTED_PIN =
   "update EXPECTED_NESTED_SURFACES and EXPECTED_NESTED_SURFACE_TOTAL in " +

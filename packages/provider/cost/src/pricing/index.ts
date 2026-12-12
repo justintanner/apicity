@@ -13,6 +13,7 @@
 // it is a dependency-free local lookup with no network access at all, so fal
 // resolves against the bundled table in pricing/fal.ts keyed by endpoint id.
 
+import { agnes } from "./agnes";
 import { alibaba } from "./alibaba";
 import { anthropic } from "./anthropic";
 import { elevenlabs } from "./elevenlabs";
@@ -35,6 +36,7 @@ import { xai } from "./xai";
 export const PRICING_AS_OF = "2026-04-30";
 
 export const PRICING = {
+  agnes,
   alibaba,
   anthropic,
   elevenlabs,

@@ -932,7 +932,13 @@ export const FRONTIER = {
         creator: "Sapiens AI",
         score: 1176,
         elo: 1176,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "agnes",
+            dotPath: "v1.videos",
+            modelId: "agnes-video-3.0-preview",
+          },
+        ],
       },
       {
         rank: 2,

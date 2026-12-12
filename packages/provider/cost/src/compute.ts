@@ -1609,6 +1609,13 @@ function computeEstimateBase(req: EstimateRequest): CostEstimate {
         { keyedBy: "endpoint", endpoint: req.endpoint },
         req.costHints
       );
+    case "agnes":
+      return evaluatePerUnit(
+        "agnes",
+        req.payload,
+        { keyedBy: "model" },
+        req.costHints
+      );
     case "s3": {
       const storageClass =
         req.endpoint === "express-rename" ? "EXPRESS_ONEZONE" : "STANDARD";

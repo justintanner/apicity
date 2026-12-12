@@ -34,6 +34,20 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     ["GET agnesapi"]
   ),
   ...rows(
+    "agnes",
+    {
+      kind: "metered",
+      unit: "seconds",
+      reason:
+        "Agnes Video 3.0 Preview bills output seconds at USD 0.08 (1080P, its only resolution); Agent Plan converts the list price into Credits before plan discounts.",
+      source: {
+        url: "https://wiki.agnes-ai.com/en/docs/pricing",
+        asOf: "2026-12-12",
+      },
+    },
+    ["POST v1.videos"]
+  ),
+  ...rows(
     "fal",
     {
       kind: "metered",

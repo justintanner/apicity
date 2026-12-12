@@ -4,9 +4,11 @@ import type {
   AgnesAgnesapiRequest,
   AgnesOptions,
   AgnesProvider,
+  AgnesV1VideosRequest,
+  AgnesVideoCreateResponse,
   AgnesVideoTask,
 } from "./types";
-import { AgnesAgnesapiRequestSchema } from "./zod";
+import { AgnesAgnesapiRequestSchema, AgnesV1VideosRequestSchema } from "./zod";
 
 interface AgnesErrorFields {
   code?: string | number;
@@ -16,8 +18,24 @@ interface AgnesErrorFields {
 
 // Every gateway error is `{ error: { code, message, type? } }`; `code` is a
 // number (404) or a string, and an empty string carries nothing.
+// Agnes answers errors in two envelopes: `{ error: { code, message, type } }`
+// from the API, and a flat `{ code, message, data }` from its gateway, such
+// as the 503 `video_queue_full` a create gets while the video queue is full.
 function errorFields(body: unknown): AgnesErrorFields {
-  if (!isAgnesErrorBody(body)) return {};
+  if (!isAgnesErrorBody(body)) {
+    if (body === null || typeof body !== "object") return {};
+    const { code, message } = body as Record<string, unknown>;
+    if (typeof message !== "string") return {};
+    return {
+      code:
+        typeof code === "string" && code !== ""
+          ? code
+          : typeof code === "number"
+            ? code
+            : undefined,
+      message,
+    };
+  }
   const { code, message, type } = body.error;
   return {
     code: code === "" ? undefined : code,
@@ -62,7 +80,12 @@ export function createAgnes(options: AgnesOptions = {}): AgnesProvider {
     return key;
   }
 
-  async function getRequest<T>(path: string, signal?: AbortSignal): Promise<T> {
+  async function request<T>(
+    method: "GET" | "POST",
+    path: string,
+    body?: unknown,
+    signal?: AbortSignal
+  ): Promise<T> {
     const key = apiKey();
     const controller = new AbortController();
     const relayAbort = () => controller.abort();
@@ -71,35 +94,43 @@ export function createAgnes(options: AgnesOptions = {}): AgnesProvider {
     const timer = setTimeout(() => controller.abort(), timeout);
     try {
       const response = await doFetch(`${baseURL}${path}`, {
-        method: "GET",
-        headers: { Authorization: `Bearer ${key}` },
+        method,
+        headers: {
+          Authorization: `Bearer ${key}`,
+          ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+        },
+        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
         signal: controller.signal,
       });
       const raw = (await response.text()).replaceAll(key, "[REDACTED]");
-      let body: unknown = raw;
+      let parsed: unknown = raw;
       try {
-        body = JSON.parse(raw) as unknown;
+        parsed = JSON.parse(raw) as unknown;
       } catch {
         /* Keep non-JSON answers as text. */
       }
       if (!response.ok) {
-        const { code, message, type } = errorFields(body);
+        const { code, message, type } = errorFields(parsed);
         throw new AgnesError(
           `Agnes API error ${response.status}: ${message ?? raw.slice(0, 200)}`,
           response.status,
-          body,
+          parsed,
           code,
           type
         );
       }
-      if (body === null || typeof body !== "object" || Array.isArray(body)) {
+      if (
+        parsed === null ||
+        typeof parsed !== "object" ||
+        Array.isArray(parsed)
+      ) {
         throw new AgnesError(
           "Agnes API returned invalid JSON",
           response.status,
-          body
+          parsed
         );
       }
-      return body as T;
+      return parsed as T;
     } catch (error) {
       if (error instanceof AgnesError) throw error;
       if (signal?.aborted)
@@ -117,6 +148,21 @@ export function createAgnes(options: AgnesOptions = {}): AgnesProvider {
   }
 
   return attachExamples({
+    v1: {
+      // POST https://apihub.agnes-ai.com/v1/videos
+      // Docs: https://wiki.agnes-ai.com/en/docs/agnes-video-30-preview
+      videos: Object.assign(
+        async (req: AgnesV1VideosRequest, signal?: AbortSignal) => {
+          return request<AgnesVideoCreateResponse>(
+            "POST",
+            "/v1/videos",
+            req,
+            signal
+          );
+        },
+        { schema: AgnesV1VideosRequestSchema }
+      ),
+    },
     // GET https://apihub.agnes-ai.com/agnesapi{query}
     // Docs: https://wiki.agnes-ai.com/en/docs/agnes-video-30-preview
     agnesapi: Object.assign(
@@ -125,7 +171,12 @@ export function createAgnes(options: AgnesOptions = {}): AgnesProvider {
           video_id: req.video_id,
           model_name: req.model_name,
         });
-        return getRequest<AgnesVideoTask>(`/agnesapi${query}`, signal);
+        return request<AgnesVideoTask>(
+          "GET",
+          `/agnesapi${query}`,
+          undefined,
+          signal
+        );
       },
       { schema: AgnesAgnesapiRequestSchema }
     ),

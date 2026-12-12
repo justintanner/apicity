@@ -13,6 +13,7 @@
 // "kling-3.0/video/pro") so consumers get the right slug per tier.
 
 export const MODEL_SLUGS = {
+  agnes: { "agnes-video-3.0-preview": "agnesvideo3p0preview" },
   kie: {
     // Video — Bytedance Seedance
     "bytedance/seedance-2": "sd2",
@@ -1319,6 +1320,7 @@ export function modelSlug<P extends SlugProviderId>(
 // while a slug marks its local price tier. Display-only rows are fal-only;
 // every other provider's keys equal its MODEL_SLUGS keys.
 export const MODEL_DISPLAY = {
+  agnes: { "agnes-video-3.0-preview": "Agnes Video 3.0 Preview" },
   kie: {
     "bytedance/seedance-2": "Seedance 2",
     "bytedance/seedance-2-fast": "Seedance 2 Fast",

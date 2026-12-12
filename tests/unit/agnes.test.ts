@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { AgnesError, createAgnes, isAgnesErrorBody } from "@apicity/agnes";
 import {
   AgnesAgnesapiRequestSchema,
+  AgnesV1VideosRequestSchema,
   AgnesVideoModelSchema,
 } from "@apicity/agnes/zod";
 
@@ -270,6 +271,126 @@ describe("agnes provider", () => {
     expect(
       AgnesAgnesapiRequestSchema.safeParse({ video_id: "video_1" }).success
     ).toBe(false);
+  });
+
+  it("creates a video task with a JSON body and a Bearer key", async () => {
+    const created = {
+      id: "task_1",
+      video_id: "task_1",
+      task_id: "task_1",
+      object: "video",
+      model: "agnes-video-3.0-preview",
+      status: "queued",
+      progress: 0,
+      seconds: "5",
+      size: "1080P",
+    };
+    const { requests, fetch } = capture(() => jsonResponse(created));
+    const agnes = createAgnes({ apiKey: "agnes-key", fetch });
+    const payload = {
+      model: "agnes-video-3.0-preview",
+      prompt: "A cat",
+      mode: "text",
+      seconds: "5",
+      size: "1080P",
+      aspect_ratio: "16:9",
+    } as const;
+
+    await expect(agnes.v1.videos(payload)).resolves.toEqual(created);
+
+    expect(requests).toHaveLength(1);
+    expect(requests[0].url).toBe("https://apihub.agnes-ai.com/v1/videos");
+    expect(requests[0].init.method).toBe("POST");
+    expect(requests[0].init.headers).toEqual({
+      Authorization: "Bearer agnes-key",
+      "Content-Type": "application/json",
+    });
+    expect(JSON.parse(String(requests[0].init.body))).toEqual(payload);
+  });
+
+  it("rejects a create error with the envelope status and message", async () => {
+    const body = {
+      error: {
+        code: "",
+        message: "insufficient balance",
+        type: "AgnesAI_error",
+      },
+    };
+    const { fetch } = capture(() => jsonResponse(body, 402));
+
+    await expect(
+      createAgnes({ apiKey: "agnes-key", fetch }).v1.videos({
+        model: "agnes-video-3.0-preview",
+        prompt: "A cat",
+        mode: "text",
+      })
+    ).rejects.toMatchObject({
+      name: "AgnesError",
+      message: "Agnes API error 402: insufficient balance",
+      status: 402,
+      type: "AgnesAI_error",
+      body,
+    });
+  });
+
+  it("reads the flat gateway envelope of a full video queue", async () => {
+    // Answered to a create on 2026-12-12 (request id shortened).
+    const body = {
+      code: "video_queue_full",
+      message:
+        "video queue is full, please retry later (request id: 2026121204)",
+      data: null,
+    };
+    const { fetch } = capture(() => jsonResponse(body, 503));
+
+    await expect(
+      createAgnes({ apiKey: "agnes-key", fetch }).v1.videos({
+        model: "agnes-video-2.5-flash",
+        prompt: "A cat",
+        mode: "text",
+      })
+    ).rejects.toMatchObject({
+      name: "AgnesError",
+      message:
+        "Agnes API error 503: video queue is full, please retry later (request id: 2026121204)",
+      status: 503,
+      code: "video_queue_full",
+      type: undefined,
+      body,
+    });
+  });
+
+  it("attaches the create schema and bounds its fields", () => {
+    const agnes = createAgnes({ apiKey: "agnes-key" });
+    expect(agnes.v1.videos.schema).toBe(AgnesV1VideosRequestSchema);
+    const ok = {
+      model: "agnes-video-3.0-preview",
+      prompt: "A cat",
+      mode: "text",
+      seconds: "5",
+      size: "1080P",
+      aspect_ratio: "16:9",
+      seed: 7,
+      n: 1,
+    };
+    expect(AgnesV1VideosRequestSchema.safeParse(ok).success).toBe(true);
+    for (const bad of [
+      { ...ok, mode: "keyframe" },
+      { ...ok, seconds: 5 },
+      { ...ok, seconds: "5.5" },
+      { ...ok, seconds: "0" },
+      { ...ok, size: "720P" },
+      { ...ok, aspect_ratio: "wide" },
+      { ...ok, seed: 1.5 },
+      { ...ok, n: 2 },
+      { ...ok, prompt: "" },
+      { ...ok, model: "agnes-3.0-flash" },
+    ]) {
+      expect(
+        AgnesV1VideosRequestSchema.safeParse(bad).success,
+        JSON.stringify(bad)
+      ).toBe(false);
+    }
   });
 
   it("keeps video model ids open to versioned Agnes video aliases only", () => {

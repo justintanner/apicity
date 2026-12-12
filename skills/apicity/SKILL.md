@@ -2,7 +2,7 @@
 name: apicity
 description: |
   Call any supported provider API (OpenAI, Anthropic, xAI, fal, KIE, ElevenLabs,
-  S3, Telegram, Polymarket and 24 more) through the apicity CLI. Use for ANY
+  S3, Telegram, Polymarket and 25 more) through the apicity CLI. Use for ANY
   task that needs a provider API: generation, upload, lookup, posting, trading
   data, or checking what an endpoint expects.
 triggers:
@@ -20,7 +20,7 @@ triggers:
   - post to x
 ---
 
-# apicity — one command line for 34 provider APIs
+# apicity — one command line for 35 provider APIs
 
 `apicity` calls any endpoint of any supported provider. There is no tool list to
 load and no catalog to memorise: three offline commands discover what exists,
@@ -514,6 +514,17 @@ Poll that id at least 2 s apart until `data.status` is `completed`, when
 
 ```bash
 apicity wavespeed api.v3.predictions.result --id <id> --json
+```
+
+### agnes — video task status, polled by video id
+
+An Agnes video create answers with a `video_id`. Query it with the model it
+was created with until `status` is `completed`, when the top-level `url` holds
+the video, or `failed`. Queries are free; on a timeout or 429, query the same
+id again rather than creating another paid task.
+
+```bash
+apicity agnes agnesapi --data '{"video_id":"<video_id>","model_name":"agnes-video-3.0-preview"}' --json
 ```
 
 ## Credentials and configuration

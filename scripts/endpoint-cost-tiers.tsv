@@ -1,4 +1,5 @@
 provider	dotPath	method	tier	rationale
+agnes	agnesapi	GET	cheap	Free video task status query; no generation charge
 alibaba	api.v1.services.aigc.imageGeneration.generation	POST	expensive	Metered Qwen LLM provider; per-call token cost bills real money
 alibaba	api.v1.services.aigc.multimodalGeneration.generation	POST	expensive	Metered Qwen LLM provider; per-call token cost bills real money
 alibaba	api.v1.services.aigc.videoGeneration.videoSynthesis	POST	prohibitive	Video generation bills by duration and resolution on pay-as-you-go deployments or consumes plan credits on Token Plan

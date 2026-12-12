@@ -261,6 +261,11 @@ const PROVIDERS = [
     entryFiles: ["packages/provider/wavespeed/src/wavespeed.ts"],
     factoryNames: ["createWaveSpeed"],
   },
+  {
+    name: "agnes",
+    entryFiles: ["packages/provider/agnes/src/agnes.ts"],
+    factoryNames: ["createAgnes"],
+  },
 ];
 
 const TSV_ONLY_PROVIDERS = ["b2"];

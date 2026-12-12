@@ -271,6 +271,7 @@ any mode.
 | `omkar`                  | `OMKAR_API_KEY`                                                                                                                                                                                               |
 | `nunchux`                | `NUNCHUX_API_KEY`                                                                                                                                                                                             |
 | `wavespeed`              | `WAVESPEED_API_KEY`                                                                                                                                                                                           |
+| `agnes`                  | `AGNES_AI_API_KEY`                                                                                                                                                                                            |
 | `thesportsdb`            | `THESPORTSDB_API_KEY` _(optional — keyless endpoints work without it)_                                                                                                                                        |
 
 `apicity providers` prints this table for the machine you are on, with a

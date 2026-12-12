@@ -157,6 +157,12 @@ describe("MODEL_SLUGS", () => {
     expect(MODEL_DISPLAY.wavespeed["google/lyria-3-pro/music"]).toBe(
       "Lyria 3 Pro"
     );
+    expect(MODEL_SLUGS.wavespeed["google/lyria-3.5/music"]).toBe(
+      MODEL_SLUGS.fal["google/lyria-3.5"]
+    );
+    expect(MODEL_DISPLAY.wavespeed["google/lyria-3.5/music"]).toBe(
+      MODEL_DISPLAY.fal["google/lyria-3.5"]
+    );
     expect(MODEL_SLUGS.wavespeed["mureka-ai/mureka-v9.5/generate-bgm"]).toBe(
       MODEL_SLUGS.fal["mureka/api/generate/song"]
     );

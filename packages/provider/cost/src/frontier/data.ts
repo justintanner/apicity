@@ -2876,6 +2876,12 @@ export const FRONTIER = {
             pricingKey: "google/lyria-3.5",
             note: "Prompt only: describe the vocals and lyrics in the prompt; there is no lyrics field.",
           },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.google.lyria3p5.music",
+            pricingKey: "google/lyria-3.5/music",
+            note: "Put the lyrics or timestamps in the prompt (1-5,000 characters; there is no lyrics field); optional reference image. One song per run at a flat price.",
+          },
         ],
       },
       {
@@ -3047,6 +3053,12 @@ export const FRONTIER = {
             dotPath: "google.lyria3p5",
             pricingKey: "google/lyria-3.5",
             note: "No instrumental switch: ask for no vocals in the prompt.",
+          },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.google.lyria3p5.music",
+            pricingKey: "google/lyria-3.5/music",
+            note: "Request instrumental music in the prompt (1-5,000 characters; there is no instrumental switch); optional reference image. One song per run at a flat price.",
           },
         ],
       },

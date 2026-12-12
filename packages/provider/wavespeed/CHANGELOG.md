@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.google.lyria3p5.music` for Google Lyria 3.5 music generation, declaring the `api.v3.google.lyria3p5` namespace under `api.v3.google` (`WaveSpeedGoogleLyria3p5Namespace`, `WaveSpeedGoogleLyria3p5MusicMethod`, `WaveSpeedGoogleLyria3p5MusicRequestSchema`): required `prompt` (1 to 5,000 characters) and an optional reference `image` URL. There is no lyrics field or instrumental switch: put lyrics or timestamps, or a request for instrumental music, in the prompt. One request returns one song of up to about three minutes. (ac-wnckwa)
+
 - Add `api.v3.murekaAi.murekaV9.generateSong` as a leaf on the `api.v3.murekaAi.murekaV9` namespace (`WaveSpeedMurekaAiMurekaV9GenerateSongMethod`, `WaveSpeedMurekaAiMurekaV9GenerateSongRequestSchema`) for Mureka V9 lyrics-based song generation: required `lyrics` (up to 3,000 characters), optional `prompt` (up to 1,024 characters), optional `number_of_songs` (integer 1–3, default 1), optional `output_format` (`mp3`, `wav` or `flac`, default `mp3`), and optional Mureka uploaded file IDs (`reference_id`, `vocal_id`, `melody_id`). (ac-toig08)
 
 - Add `api.v3.google.lyria3Pro.music` for Google Lyria 3 Pro music generation, declaring the `api.v3.google.lyria3Pro` namespace under `api.v3.google` (`WaveSpeedGoogleLyria3ProNamespace`, `WaveSpeedGoogleLyria3ProMusicMethod`, `WaveSpeedGoogleLyria3ProMusicRequestSchema`): required `prompt` and an optional reference `image` URL. There is no lyrics field or instrumental switch: describe any vocals and lyrics, or ask for no vocals, in the prompt. One request returns one track. (ac-ytbjhn)

@@ -488,6 +488,14 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "expensive",
     "runByDefault": false
   },
+  "POST api.v3.google.lyria3p5.music": {
+    "source": "wavespeed/google-lyria-3p5-music",
+    "payload": {
+      "prompt": "Calm piano"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST api.v3.google.nanoBanana2p1.edit": {
     "source": "wavespeed/google-nano-banana-2-1-edit",
     "payload": {

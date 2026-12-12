@@ -1,0 +1,206 @@
+{
+  "asOf": "2026-12-11",
+  "verifiedOn": "2026-12-12",
+  "model": "mureka-ai/mureka-v9/generate-bgm",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/mureka-ai/mureka-v9/generate-bgm",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "instrumental_id": {
+        "description": "Optional Mureka uploaded instrumental reference file ID.",
+        "type": "string"
+      },
+      "number_of_songs": {
+        "default": 1,
+        "description": "Number of generations. Mureka charges per generated item.",
+        "maximum": 3,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "output_format": {
+        "default": "mp3",
+        "description": "Output audio format after re-uploading to WaveSpeed CDN.",
+        "enum": ["mp3", "wav", "flac"],
+        "type": "string"
+      },
+      "prompt": {
+        "description": "Optional prompt describing the background music. Official limit: up to 1024 characters.",
+        "type": "string",
+        "x-rows": 4,
+        "x-ui-component": "textarea"
+      }
+    },
+    "required": ["prompt"],
+    "type": "object",
+    "x-order-properties": [
+      "prompt",
+      "number_of_songs",
+      "output_format",
+      "instrumental_id"
+    ]
+  },
+  "pageUrl": "https://wavespeed.ai/models/mureka-ai/mureka-v9/generate-bgm",
+  "page": {
+    "model_uuid": "mureka-ai/mureka-v9/generate-bgm",
+    "base_price": 70000,
+    "min_price": 70000,
+    "discount_rate": 100,
+    "formula_shape": "633e153b131f3501",
+    "variable_price": true,
+    "price_unit": "run",
+    "price_inputs": ["number_of_songs"]
+  },
+  "llmsPricing": "Pricing is based on **`number_of_songs`**: `number_of_songs` = 1 costs $0.07, 2 costs $0.14, 3 costs $0.21; `output_format` and `instrumental_id` do not affect pricing.",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 100,
+  "quotes": [
+    {
+      "case": "minimal recording payload",
+      "prompt": "Calm piano",
+      "price": 0.07,
+      "discounted_price": 0.07
+    },
+    {
+      "case": "one-character prompt",
+      "prompt": "a",
+      "price": 0.07,
+      "discounted_price": 0.07
+    },
+    {
+      "case": "1024-character prompt",
+      "repeat": "a",
+      "characters": 1024,
+      "price": 0.07,
+      "discounted_price": 0.07
+    },
+    {
+      "case": "number_of_songs 1",
+      "prompt": "Calm piano",
+      "number_of_songs": 1,
+      "price": 0.07,
+      "discounted_price": 0.07
+    },
+    {
+      "case": "number_of_songs 2",
+      "prompt": "Calm piano",
+      "number_of_songs": 2,
+      "price": 0.14,
+      "discounted_price": 0.14
+    },
+    {
+      "case": "number_of_songs 3",
+      "prompt": "Calm piano",
+      "number_of_songs": 3,
+      "price": 0.21,
+      "discounted_price": 0.21
+    },
+    {
+      "case": "output_format mp3",
+      "prompt": "Calm piano",
+      "output_format": "mp3",
+      "price": 0.07,
+      "discounted_price": 0.07
+    },
+    {
+      "case": "output_format wav",
+      "prompt": "Calm piano",
+      "output_format": "wav",
+      "price": 0.07,
+      "discounted_price": 0.07
+    },
+    {
+      "case": "output_format flac",
+      "prompt": "Calm piano",
+      "output_format": "flac",
+      "price": 0.07,
+      "discounted_price": 0.07
+    },
+    {
+      "case": "with instrumental_id",
+      "prompt": "Calm piano",
+      "instrumental_id": "inst_123",
+      "price": 0.07,
+      "discounted_price": 0.07
+    },
+    {
+      "case": "every field",
+      "repeat": "a",
+      "characters": 1024,
+      "number_of_songs": 3,
+      "output_format": "flac",
+      "instrumental_id": "inst_123",
+      "price": 0.21,
+      "discounted_price": 0.21
+    }
+  ],
+  "refused": [
+    {
+      "case": "number_of_songs 0",
+      "number_of_songs": 0,
+      "status": 400,
+      "code": 400,
+      "message": "field \"number_of_songs\" must be at least 1, got number 0; please send a value within range"
+    },
+    {
+      "case": "number_of_songs 4",
+      "number_of_songs": 4,
+      "status": 400,
+      "code": 400,
+      "message": "field \"number_of_songs\" must be at most 3, got number 4; please send a value within range"
+    },
+    {
+      "case": "number_of_songs -1",
+      "number_of_songs": -1,
+      "status": 400,
+      "code": 400,
+      "message": "field \"number_of_songs\" must be at least 1, got number -1; please send a value within range"
+    },
+    {
+      "case": "number_of_songs 1.5",
+      "number_of_songs": 1.5,
+      "status": 400,
+      "code": 400,
+      "message": "field \"number_of_songs\" must be an integer, got number 1.5; please send an integer"
+    },
+    {
+      "case": "number_of_songs string",
+      "number_of_songs": "2",
+      "status": 400,
+      "code": 400,
+      "message": "field \"number_of_songs\" must be an integer, got string \"2\"; please send an integer"
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "1025-character prompt",
+      "status": 200,
+      "price": 0.07
+    },
+    {
+      "case": "empty prompt",
+      "status": 200,
+      "price": 0.07
+    },
+    {
+      "case": "missing prompt",
+      "status": 200,
+      "price": 0.07
+    },
+    {
+      "case": "instrumental_id only",
+      "status": 200,
+      "price": 0.07
+    },
+    {
+      "case": "off-list output_format ogg",
+      "status": 200,
+      "price": 0.07
+    },
+    {
+      "case": "unknown field lyrics",
+      "status": 200,
+      "price": 0.07
+    }
+  ]
+}

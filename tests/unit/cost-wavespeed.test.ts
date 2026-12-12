@@ -2689,3 +2689,99 @@ describe("wavespeed mureka-ai/mureka-v9.5/prompt-to-song", () => {
     expect(result.usd).toBeCloseTo(0.75, 9);
   });
 });
+
+describe("wavespeed mureka-ai/mureka-v9/generate-bgm", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/mureka-ai-mureka-v9-generate-bgm-2026-12-12.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    discount_rate: number;
+    page: {
+      base_price: number;
+      min_price: number;
+      variable_price: boolean;
+      price_inputs: string[];
+    };
+    quotes: {
+      case: string;
+      prompt?: string;
+      repeat?: string;
+      characters?: number;
+      number_of_songs?: number;
+      output_format?: string;
+      instrumental_id?: string;
+      price: number;
+      discounted_price: number;
+    }[];
+    refused: {
+      case: string;
+      number_of_songs: unknown;
+      status: number;
+      code: number;
+      message: string;
+    }[];
+  };
+
+  it("prices per generated track from the page's base price and price_inputs", () => {
+    expect(evidence.page).toMatchObject({
+      base_price: 70000,
+      min_price: 70000,
+      variable_price: true,
+      price_inputs: ["number_of_songs"],
+    });
+    expect(evidence.page.base_price / 1e6).toBe(0.07);
+    expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
+      url: "https://wavespeed.ai/models/mureka-ai/mureka-v9/generate-bgm",
+      asOf: "2026-12-11",
+    });
+  });
+
+  // Free quotes (POST /api/v3/model/price) read 2026-12-12, list price.
+  it.each(evidence.quotes)(
+    "matches the $price quote for $case",
+    ({
+      prompt,
+      repeat,
+      characters,
+      number_of_songs,
+      output_format,
+      instrumental_id,
+      price,
+      discounted_price,
+    }) => {
+      const result = estimate(evidence.model, {
+        prompt: prompt ?? repeat!.repeat(characters!),
+        ...(number_of_songs === undefined ? {} : { number_of_songs }),
+        ...(output_format === undefined ? {} : { output_format }),
+        ...(instrumental_id === undefined ? {} : { instrumental_id }),
+      });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+      expect((result.usd * evidence.discount_rate) / 100).toBeCloseTo(
+        discounted_price,
+        9
+      );
+    }
+  );
+
+  it.each(evidence.refused)(
+    "fails closed when the quote endpoint refused $case",
+    ({ number_of_songs }) => {
+      const result = estimate(evidence.model, {
+        prompt: "Calm piano",
+        number_of_songs,
+      });
+      expect(result.usd).toBe(0);
+      expect(result.warnings.length).toBeGreaterThan(0);
+    }
+  );
+
+  it("prices the recorded payload at $0.07", () => {
+    const result = estimate(evidence.model, { prompt: "Calm piano" });
+    expect(result.warnings).toEqual([]);
+    expect(result.usd).toBeCloseTo(0.07, 9);
+  });
+});

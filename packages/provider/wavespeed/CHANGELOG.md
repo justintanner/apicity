@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.murekaAi.murekaV9.generateBgm` for Mureka V9 background-music generation, declaring the `api.v3.murekaAi.murekaV9` namespace under `api.v3.murekaAi` (`WaveSpeedMurekaAiMurekaV9Namespace`, `WaveSpeedMurekaAiMurekaV9GenerateBgmMethod`, `WaveSpeedMurekaAiMurekaV9GenerateBgmRequestSchema`): required `prompt` (up to 1,024 characters), optional `number_of_songs` (integer 1–3, default 1), optional `output_format` (`mp3`, `wav` or `flac`, default `mp3`), and optional Mureka uploaded `instrumental_id`. (ac-woueou)
+
 - Add `api.v3.murekaAi.murekaV9p5.promptToSong` as a leaf on the `api.v3.murekaAi.murekaV9p5` namespace (`WaveSpeedMurekaAiMurekaV9p5PromptToSongMethod`, `WaveSpeedMurekaAiMurekaV9p5PromptToSongRequestSchema`) for Mureka V9.5 prompt-only song generation. Every field is optional: `prompt` (up to 2,000 characters), `styles` (up to 13 of the 13 listed styles), `output_format` (`mp3`, `wav` or `flac`, default `mp3`), and Mureka uploaded file IDs (`reference_id`, `vocal_id`). It takes no lyrics; use `generateSong` to supply them. One request returns one song. (ac-w65qqm)
 
 - Add `api.v3.murekaAi.murekaV9p5.generateSong` as a leaf on the `api.v3.murekaAi.murekaV9p5` namespace (`WaveSpeedMurekaAiMurekaV9p5GenerateSongMethod`, `WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema`) for Mureka V9.5 lyrics-based song generation: required `lyrics` (1–5,000 characters), optional `prompt` (up to 1,024 characters), optional `gender` (`female` or `male`), optional `output_format` (`mp3`, `wav` or `flac`, default `mp3`), and optional Mureka uploaded file IDs (`reference_id`, `vocal_id`, `melody_id`). One request returns one song. (ac-5dlz55)

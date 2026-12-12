@@ -312,6 +312,21 @@ const elevenlabsScribeSeconds = (
   return Math.min(Math.max(duration, 10), 3_600);
 };
 
+// Mureka V9 on WaveSpeed bills $0.07 per generated track (`number_of_songs`,
+// integer 1–3, default 1), confirmed by free POST /api/v3/model/price quotes
+// on 2026-12-12 (1 -> $0.07, 2 -> $0.14, 3 -> $0.21; 0, 4, -1, 1.5 and "2"
+// refused with HTTP 400). A non-integer or out-of-range value fails closed.
+const murekaV9Songs = (p: Record<string, unknown>): number | undefined => {
+  if (p.number_of_songs === undefined) return 1;
+  const count = asNumber(p.number_of_songs);
+  return count !== undefined &&
+    Number.isInteger(count) &&
+    count >= 1 &&
+    count <= 3
+    ? count
+    : undefined;
+};
+
 export const wavespeed: Record<string, ModelPricing> = {
   // base_price 100000 micros, discount_rate 95 on 2026-11-02. Formula:
   //   {"total_price": base_price * (resolution = "1080p" ? 2 :
@@ -2357,5 +2372,23 @@ export const wavespeed: Record<string, ModelPricing> = {
     select: [],
     rates: { "": 0.75 },
     source: source("mureka-ai/mureka-v9.5/prompt-to-song", "2026-12-11"),
+  },
+  // base_price 70000 micros ($0.07 per track), min_price 70000, discount_rate
+  // 100 on 2026-12-11 (survey catalog) and 2026-12-12 (model page). The page
+  // hides the formula behind formula_shape 633e153b131f3501 with
+  // variable_price true and one price input, number_of_songs (1–3, default 1),
+  // and llms.txt prices 1/2/3 tracks at $0.07/$0.14/$0.21 with no charges for
+  // output_format or instrumental_id. Free quotes (POST /api/v3/model/price)
+  // read 2026-12-12 returned $0.07 for 1 track (omitted or 1, 1–1,024-char
+  // prompt, each output_format, and instrumental_id), $0.14 for 2 tracks, and
+  // $0.21 for 3 tracks; out-of-range or non-integer number_of_songs (0, 4,
+  // -1, 1.5, "2") refused with HTTP 400.
+  "mureka-ai/mureka-v9/generate-bgm": {
+    kind: "perUnit",
+    unit: "generations",
+    units: murekaV9Songs,
+    select: [],
+    rates: { "": 0.07 },
+    source: source("mureka-ai/mureka-v9/generate-bgm", "2026-12-11"),
   },
 };

@@ -734,6 +734,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     match: {
       provider: "wavespeed",
       method: "POST",
+      dotPath: "api.v3.murekaAi.murekaV9.generateBgm",
+    },
+    tier: "expensive",
+    rationale:
+      "Background-music generation lists at $0.07 per track ($0.07–$0.21 across number_of_songs 1–3; output_format and instrumental_id add nothing)",
+  },
+  {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
       dotPath: "api.v3.murekaAi.murekaV9p5.generateBgm",
     },
     tier: "expensive",

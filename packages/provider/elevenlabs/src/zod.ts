@@ -592,7 +592,11 @@ export type ElevenLabsTextToDialogueParsedRequest = z.output<
 // Anchoring the version at the *end* is the load-bearing part: a looser hatch
 // like `/^scribe_.+$/` would wrongly accept `scribe_typo`. The `scribe_` prefix
 // also keeps the modality boundary — `eleven_flash_v3` is a text-to-speech id
-// and must not become a valid speech-to-text `model_id`.
+// and must not become a valid speech-to-text `model_id`. A variant with a
+// suffix (`scribe_v2_medical`) is not versioned, so it is listed by name. The
+// enum lists the documented ids among those upstream's own 400 names as served
+// (tests/recordings/elevenlabs_2379486140/speech-to-text-model-not-found_*);
+// the undocumented `scribe_v1_experimental` stays out.
 const ElevenLabsScribeModelAliasSchema = z
   .string()
   .regex(
@@ -602,15 +606,22 @@ const ElevenLabsScribeModelAliasSchema = z
 
 // Multipart form: exactly one of `file` or `cloud_storage_url` is required.
 // `enable_logging` is a query-string parameter; the factory strips it from the
-// body and moves it to the URL.
+// body and moves it to the URL. The string lists (`secondary_language_codes`,
+// `keyterms`, and array forms of `entity_detection` / `entity_redaction`) go
+// on the wire as one repeated form field per item.
 export const ElevenLabsSpeechToTextRequestSchema = z.object({
   model_id: z
-    .enum(["scribe_v1", "scribe_v2"])
+    .enum(["scribe_v1", "scribe_v2", "scribe_v2_medical", "scribe_v3"])
     .or(ElevenLabsScribeModelAliasSchema),
   file: z.custom<Blob>().optional(),
   cloud_storage_url: z.string().url().nullable().optional(),
   source_url: z.string().url().nullable().optional(),
   language_code: z.string().nullable().optional(),
+  // Supported by scribe_v3: extra ISO-639-1 / ISO-639-3 codes that may also be
+  // spoken alongside `language_code`.
+  secondary_language_codes: z.array(z.string()).optional(),
+  // Supported by scribe_v3: "digits" ("42") or "words" ("forty-two").
+  numbers_format: z.enum(["digits", "words"]).optional(),
   tag_audio_events: z.boolean().optional(),
   num_speakers: z.number().int().min(1).max(32).nullable().optional(),
   timestamps_granularity: z.enum(["none", "word", "character"]).optional(),

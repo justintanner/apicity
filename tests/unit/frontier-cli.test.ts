@@ -65,7 +65,7 @@ describe("apicity frontier", () => {
       expect(line).toMatch(/\selo$/);
     }
     expect(table).toMatch(
-      /^stt\s+speech-to-text\s+AA-WER v2\.2\s+2026-12-11\s+2\/10\s+wer \(%\)$/m
+      /^stt\s+speech-to-text\s+AA-WER v2\.2\s+2026-12-11\s+3\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
       /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+2026-12-11\s+0\/10\s+wer \(%\)$/m
@@ -105,7 +105,7 @@ describe("apicity frontier", () => {
       metric: { key: "elo", label: "Elo", higherIsBetter: true },
     });
     expect(envelope.data.find((row) => row.type === "stt")).toMatchObject({
-      models: "2/10",
+      models: "3/10",
       metric: {
         key: "wer",
         label: "WER (%)",
@@ -158,13 +158,16 @@ describe("apicity frontier", () => {
       /^1\s+Fun-Realtime-ASR-preview\s+1\.73%\s+alibaba\s+apiWs\.v1\.inference \(websocket\)\s+fun-asr-realtime\s+0\.00009 USD\/s\s+no$/m
     );
     expect(table).toMatch(
+      /^3\s+Scribe v3\s+1\.95%\s+elevenlabs\s+v1\.speechToText\s+scribe_v3\s+0\.0000555556 USD\/s\s+no$/m
+    );
+    expect(table).toMatch(
       /^8\s+Scribe v2\s+2\.18%\s+elevenlabs\s+v1\.speechToText\s+scribe_v2\s+0\.0000555556 USD\/s\s+no$/m
     );
     expect(table).toMatch(
       /^8\s+Scribe v2\s+2\.18%\s+fal\s+falAi\.elevenlabs\.speechToText\.scribeV2\s+-\s+0\.0001333333-0\.0001733333 USD\/s\s+no$/m
     );
     expect(table).toContain(
-      "not yet in apicity: MAI-Transcribe-2.5, Scribe v3, Xing Audio ASR, MAI-Transcribe-2, Zoom Scribe V2.1 Pro, Voxtral Small Transcribe 3, Gemini Transcribe 1, Voxtral Mini Transcribe 3"
+      "not yet in apicity: MAI-Transcribe-2.5, Xing Audio ASR, MAI-Transcribe-2, Zoom Scribe V2.1 Pro, Voxtral Small Transcribe 3, Gemini Transcribe 1, Voxtral Mini Transcribe 3"
     );
 
     const json = capture();
@@ -190,7 +193,7 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(3);
+    expect(envelope.data).toHaveLength(4);
     for (const row of envelope.data) {
       expect(row.metric).toBe("wer");
       expect(row).not.toHaveProperty("elo");
@@ -206,6 +209,19 @@ describe("apicity frontier", () => {
       price: expect.objectContaining({ unit: "seconds" }),
     });
     expect(envelope.data[1]).toMatchObject({
+      rank: 3,
+      model: "Scribe v3",
+      score: 1.95,
+      provider: "elevenlabs",
+      dotPath: "v1.speechToText",
+      modelId: "scribe_v3",
+      price: expect.objectContaining({
+        unit: "seconds",
+        min: 0.0000555556,
+        max: 0.0000555556,
+      }),
+    });
+    expect(envelope.data[2]).toMatchObject({
       rank: 8,
       model: "Scribe v2",
       score: 2.18,
@@ -214,7 +230,7 @@ describe("apicity frontier", () => {
       modelId: "scribe_v2",
       price: expect.objectContaining({ unit: "seconds" }),
     });
-    expect(envelope.data[2]).toMatchObject({
+    expect(envelope.data[3]).toMatchObject({
       rank: 8,
       model: "Scribe v2",
       score: 2.18,

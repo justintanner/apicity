@@ -9,7 +9,13 @@
     }
   ],
   "MAI-Transcribe-2.5": [],
-  "Scribe v3": [],
+  "Scribe v3": [
+    {
+      "provider": "elevenlabs",
+      "dotPath": "v1.speechToText",
+      "modelId": "scribe_v3"
+    }
+  ],
   "Xing Audio ASR": [],
   "MAI-Transcribe-2": [],
   "Zoom Scribe V2.1 Pro": [],

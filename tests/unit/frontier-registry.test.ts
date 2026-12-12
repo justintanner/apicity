@@ -258,7 +258,6 @@ const STT_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
 ];
 const STT_UNMAPPED = [
   "MAI-Transcribe-2.5",
-  "Scribe v3",
   "Xing Audio ASR",
   "MAI-Transcribe-2",
   "Zoom Scribe V2.1 Pro",
@@ -2830,15 +2829,20 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
     ]);
   });
 
-  it("maps Scribe v2 on stt and rejects unlisted scribe_v3 alias ids", () => {
-    expect([...ELEVENLABS_STT_MODELS]).toEqual(["scribe_v1", "scribe_v2"]);
-    // scribe_v3 passes only the alias grammar and has no PRICING.elevenlabs key.
+  it("maps Scribe v3 and Scribe v2 on stt and rejects unlisted scribe alias ids", () => {
+    expect([...ELEVENLABS_STT_MODELS]).toEqual([
+      "scribe_v1",
+      "scribe_v2",
+      "scribe_v2_medical",
+      "scribe_v3",
+    ]);
+    // scribe_v4 passes only the alias grammar and has no PRICING.elevenlabs key.
     expect(
       ElevenLabsSpeechToTextRequestSchema.safeParse({
-        model_id: "scribe_v3",
+        model_id: "scribe_v4",
       }).success
     ).toBe(true);
-    expect(PRICING.elevenlabs["scribe_v3"]).toBeUndefined();
+    expect(PRICING.elevenlabs["scribe_v4"]).toBeUndefined();
     const ctx = liveRegistry();
     expect(
       resolutionProblems(
@@ -2848,14 +2852,14 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
             {
               provider: "elevenlabs",
               dotPath: "v1.speechToText",
-              modelId: "scribe_v3",
+              modelId: "scribe_v4",
             },
           ],
         },
         ctx
       )
     ).toEqual([
-      '"Scribe v3"[0] elevenlabs v1.speechToText model scribe_v3 is not in the elevenlabs stt model registry',
+      '"Scribe v3"[0] elevenlabs v1.speechToText model scribe_v4 is not in the elevenlabs stt model registry',
     ]);
 
     expect(stt.endpointMap["Scribe v2"]).toEqual([
@@ -2870,7 +2874,20 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
         pricingKey: "fal-ai/elevenlabs/speech-to-text/scribe-v2",
       },
     ]);
-    expect(stt.endpointMap["Scribe v3"]).toEqual([]);
+    expect(stt.endpointMap["Scribe v3"]).toEqual([
+      {
+        provider: "elevenlabs",
+        dotPath: "v1.speechToText",
+        modelId: "scribe_v3",
+      },
+    ]);
+    expect(
+      frontierPrice({
+        provider: "elevenlabs",
+        dotPath: "v1.speechToText",
+        modelId: "scribe_v3",
+      })
+    ).toMatchObject({ unit: "seconds", min: 0.0000555556, max: 0.0000555556 });
 
     expect(
       frontierPrice({
@@ -3157,6 +3174,15 @@ describe("frontier generated registry", () => {
       },
       {
         type: "stt",
+        rank: 3,
+        model: "Scribe v3",
+        score: 1.95,
+        provider: "elevenlabs",
+        dotPath: "v1.speechToText",
+        modelId: "scribe_v3",
+      },
+      {
+        type: "stt",
         rank: 8,
         model: "Scribe v2",
         score: 2.18,
@@ -3257,6 +3283,7 @@ describe("frontier generated registry", () => {
     expect(sttSection).toContain("2.00%");
     expect(sttSection).toContain("2.18%");
     expect(sttSection).toContain("elevenlabs `scribe_v2`");
+    expect(sttSection).toContain("elevenlabs `scribe_v3`");
     expect(sttSection).toContain(
       "fal `falAi.elevenlabs.speechToText.scribeV2`"
     );

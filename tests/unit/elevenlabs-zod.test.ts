@@ -429,7 +429,16 @@ describe("ElevenLabs Zod schema validation", () => {
     });
 
     describe("model_id enum", () => {
-      it.each(["scribe_v1", "scribe_v2"])(
+      it("lists scribe_v1, scribe_v2, scribe_v2_medical, and scribe_v3 by name", () => {
+        // The enum is what `apicity describe` and the frontier registry read;
+        // scribe_v2_medical and scribe_v3 are among the ids upstream's 400
+        // names as served (speech-to-text-model-not-found recording).
+        expect(
+          ElevenLabsSpeechToTextRequestSchema.shape.model_id.options[0].options
+        ).toEqual(["scribe_v1", "scribe_v2", "scribe_v2_medical", "scribe_v3"]);
+      });
+
+      it.each(["scribe_v1", "scribe_v2", "scribe_v2_medical", "scribe_v3"])(
         "should accept the listed model_id %p",
         (model_id) => {
           const result = ElevenLabsSpeechToTextRequestSchema.safeParse({
@@ -443,8 +452,8 @@ describe("ElevenLabs Zod schema validation", () => {
       it.each([
         // Unreleased versions: the alias hatch accepts a versioned Scribe id
         // before the enum above catches up.
-        "scribe_v3",
-        "scribe_v2_5",
+        "scribe_v4",
+        "scribe_v3_5",
       ])("should accept the Scribe alias %p", (model_id) => {
         const result = ElevenLabsSpeechToTextRequestSchema.safeParse({
           model_id,
@@ -460,6 +469,9 @@ describe("ElevenLabs Zod schema validation", () => {
         "scribev1",
         "scribe_v",
         "scribe_v1_",
+        // A suffixed id that is not listed: the recorded 400 rejects it.
+        "scribe_v3_bogus",
+        "scribe_v1_experimental",
         // Foreign families — including another ElevenLabs modality. The hatch
         // is a shape check scoped to Scribe, so a text-to-speech id stays out.
         "eleven_flash_v3",
@@ -479,6 +491,44 @@ describe("ElevenLabs Zod schema validation", () => {
           result.error?.issues.some((i) => i.path.includes("model_id"))
         ).toBe(true);
       });
+    });
+  });
+
+  describe("speech to text scribe_v3 fields", () => {
+    it("accepts secondary_language_codes and both numbers_format values", () => {
+      for (const numbers_format of ["digits", "words"] as const) {
+        expect(
+          ElevenLabsSpeechToTextRequestSchema.safeParse({
+            model_id: "scribe_v3",
+            language_code: "eng",
+            secondary_language_codes: ["spa", "fr"],
+            numbers_format,
+            no_verbatim: true,
+          }).success
+        ).toBe(true);
+      }
+    });
+
+    it("rejects an unknown numbers_format and a non-list secondary_language_codes", () => {
+      const badFormat = ElevenLabsSpeechToTextRequestSchema.safeParse({
+        model_id: "scribe_v3",
+        numbers_format: "roman",
+      });
+      expect(badFormat.success).toBe(false);
+      expect(
+        badFormat.error?.issues.some((i) => i.path.includes("numbers_format"))
+      ).toBe(true);
+
+      const badCodes = ElevenLabsSpeechToTextRequestSchema.safeParse({
+        model_id: "scribe_v3",
+        secondary_language_codes: "spa",
+      });
+      expect(badCodes.success).toBe(false);
+      expect(
+        badCodes.error?.issues.some((i) =>
+          i.path.includes("secondary_language_codes")
+        )
+      ).toBe(true);
     });
   });
 

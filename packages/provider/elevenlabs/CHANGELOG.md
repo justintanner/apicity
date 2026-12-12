@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `v1.speechToText` (`ElevenLabsSpeechToTextRequestSchema`) lists
+  `"scribe_v3"` and `"scribe_v2_medical"` by name beside `"scribe_v1"` and
+  `"scribe_v2"` (upstream's own 400 for an unknown id names all four as
+  served; the versioned alias hatch still covers future `scribe_vN` ids), and
+  accepts the documented scribe_v3 fields `secondary_language_codes`
+  (`string[]`) and `numbers_format` (`"digits"` or `"words"`). Recorded with
+  one 5.95 s `scribe_v3` transcription of `tests/fixtures/dialog.mp3` (3 plan
+  credits, $0.00033 at the $0.20/hour list rate) and a free
+  `invalid_model_id` probe (ac-fg1rck).
+
 - The shared text-to-speech request schema (`ElevenLabsTextToSpeechRequestSchema`
   on `v1.textToSpeech`, `.stream`, `.withTimestamps`, and
   `.stream.withTimestamps`) now explicitly lists `"eleven_v4"` and
@@ -33,6 +43,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The shared text-to-speech schema now describes that conditional limit so MCP
   tool metadata can surface it instead of presenting the static 40000-character
   ceiling without context.
+
+### Fixed
+
+- `v1.speechToText` now sends the string lists `secondary_language_codes`,
+  `keyterms`, and list forms of `entity_detection` and `entity_redaction` as
+  one repeated multipart field per item, as ElevenLabs' own SDK does. They were
+  sent as a single JSON string (`'["a","b"]'`), which upstream reads as one
+  bracketed value. `additional_formats`, a list of objects, stays one JSON
+  field (ac-fg1rck).
 
 ## [0.1.0] - 2026-05-16
 

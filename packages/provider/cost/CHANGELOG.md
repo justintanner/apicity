@@ -94,6 +94,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Price ElevenLabs `scribe_v3` (`v1.speechToText`) at $0.20 per hour of audio, billed per second (https://elevenlabs.io/pricing/api, `asOf: "2026-12-11"`), with slug `scribe3` and display name `Scribe v3`, and map `Scribe v3` to `elevenlabs` `v1.speechToText` (`modelId: "scribe_v3"`) on frontier `stt` (#3; `stt` now maps 3 of 10 models) after `@apicity/elevenlabs` listed `scribe_v3` in its STT schema. The `v1.speechToText` billing record now names Scribe v2 and v3 (ac-fg1rck).
+
 - Map `Eleven v4 Turbo` to `elevenlabs` `v1.textToSpeech` (`modelId: "eleven_v4_turbo"`, priced at $0.00004/character as of 2026-12-11) on both frontier `tts` (#2, beside fal) and `tts-clone` (#10, with the two-step `v1.voices.add` / `v1.voices.pvc` cloning note; `tts-clone` now maps 5 of 10 models) after `@apicity/elevenlabs` widened its TTS schema to list `eleven_v4_turbo` (ac-jq64um).
 
 - Estimate KIE `nano-banana-3-layer-decomposition` using an integer `input.num_layers` (3–6) or `input.layer_prompts.length` (3–6 non-blank strings) when `costHints.outputImages` is omitted, keeping a warning that KIE bills the layers actually returned; omitted / `"auto"` requests still assume 6 layers and warn, `costHints.outputImages` still takes precedence without warning, and off-range, malformed, or conflicting `num_layers` / `layer_prompts` fail closed. Re-verified KIE `nano-banana-3` and `nano-banana-3-layer-decomposition` 1K–8K rates (4/6/9/18 credits; `asOf: "2026-12-11"`) with no surcharge for `video_url`, `mask_url`, or `output_format` (ac-eakfa0).

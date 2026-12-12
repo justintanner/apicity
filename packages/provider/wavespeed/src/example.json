@@ -815,6 +815,14 @@
     "tier": "expensive",
     "runByDefault": false
   },
+  "POST api.v3.murekaAi.murekaV9p5.promptToSong": {
+    "source": "wavespeed/mureka-ai-mureka-v9-5-prompt-to-song",
+    "payload": {
+      "prompt": "Calm pop song"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST api.v3.openai.gptImage2.edit": {
     "source": "wavespeed/openai-gpt-image-2-edit",
     "payload": {

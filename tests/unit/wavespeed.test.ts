@@ -59,6 +59,7 @@ import {
   WaveSpeedMicrosoftMaiImage2p7TextToImageRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema,
+  WaveSpeedMurekaAiMurekaV9p5PromptToSongRequestSchema,
   WaveSpeedMinimaxH3ImageToVideoRequestSchema,
   WaveSpeedMinimaxH3ReferenceToVideoRequestSchema,
   WaveSpeedMinimaxH3TextToVideoRequestSchema,
@@ -5177,5 +5178,141 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-song", () => {
     ).toBe(true);
     expect(schema.safeParse({ lyrics: "a" }).success).toBe(true);
     expect(schema.safeParse({ lyrics: 42 }).success).toBe(false);
+  });
+});
+
+describe("wavespeed mureka-ai/mureka-v9.5/prompt-to-song", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/mureka-ai-mureka-v9-5-prompt-to-song-2026-12-12.json",
+      "utf8"
+    )
+  ) as {
+    request_schema: {
+      additionalProperties: boolean;
+      required?: string[];
+      "x-order-properties": string[];
+      properties: {
+        prompt: { type: string; description: string };
+        styles: {
+          type: string;
+          maxItems: number;
+          items: { type: string; enum: string[] };
+        };
+        output_format: { type: string; default: string; enum: string[] };
+        reference_id: { type: string };
+        vocal_id: { type: string };
+      };
+    };
+    unvalidated: { case: string; status: number; price: number }[];
+  };
+  const catalog = evidence.request_schema;
+  const schema = WaveSpeedMurekaAiMurekaV9p5PromptToSongRequestSchema;
+  const RECORDED = { prompt: "Calm pop song" };
+
+  it("attaches api.v3.murekaAi.murekaV9p5.promptToSong matching the published schema", async () => {
+    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
+    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
+
+    expect(Object.keys(wavespeed.api.v3.murekaAi.murekaV9p5)).toEqual(
+      expect.arrayContaining(["generateBgm", "generateSong", "promptToSong"])
+    );
+    const promptToSong = wavespeed.api.v3.murekaAi.murekaV9p5.promptToSong;
+    expect(typeof promptToSong).toBe("function");
+    expect(promptToSong.schema).toBe(schema);
+    expect(catalog.additionalProperties).toBe(false);
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    // The catalog requires no field; its required example is `{}`.
+    expect(catalog).not.toHaveProperty("required");
+    expect(
+      Object.entries(schema.shape)
+        .filter(([, field]) => !field.safeParse(undefined).success)
+        .map(([key]) => key)
+    ).toEqual([]);
+    expect(catalog.properties.prompt).toMatchObject({ type: "string" });
+    // The catalog sets no length bounds; the description names the limit.
+    expect(catalog.properties.prompt).not.toHaveProperty("minLength");
+    expect(catalog.properties.prompt).not.toHaveProperty("maxLength");
+    expect(catalog.properties.prompt.description).toContain(
+      "up to 2000 characters"
+    );
+    expect(catalog.properties.styles).toMatchObject({
+      type: "array",
+      maxItems: 13,
+      items: { type: "string" },
+    });
+    expect(schema.shape.styles.unwrap().element.options).toEqual(
+      catalog.properties.styles.items.enum
+    );
+    expect(catalog.properties.styles.items.enum).toHaveLength(13);
+    expect(catalog.properties.output_format).toMatchObject({
+      type: "string",
+      default: "mp3",
+      enum: ["mp3", "wav", "flac"],
+    });
+    expect(schema.shape.output_format.unwrap().options).toEqual(
+      catalog.properties.output_format.enum
+    );
+    expect(catalog.properties.reference_id).toMatchObject({ type: "string" });
+    expect(catalog.properties.vocal_id).toMatchObject({ type: "string" });
+    expect(schema.parse(RECORDED)).toEqual(RECORDED);
+
+    await promptToSong(RECORDED);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].url).toBe(
+      "https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.5/prompt-to-song"
+    );
+    expect(requests[0].init.method).toBe("POST");
+    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
+  });
+
+  it("pins the quote's unvalidated inputs, which the schema still refuses", () => {
+    expect(evidence.unvalidated).toEqual([
+      { case: "2001-character prompt", status: 200, price: 0.75 },
+      { case: "off-list style metal", status: 200, price: 0.75 },
+      { case: "14 styles", status: 200, price: 0.75 },
+      { case: "off-list output_format ogg", status: 200, price: 0.75 },
+      { case: "styles as a string", status: 200, price: 0.75 },
+      { case: "unknown field lyrics", status: 200, price: 0.75 },
+    ]);
+    const styles = catalog.properties.styles.items.enum;
+    for (const [label, payload] of [
+      ["2001-character prompt", { prompt: "a".repeat(2001) }],
+      ["off-list style", { ...RECORDED, styles: ["metal"] }],
+      ["14 styles", { ...RECORDED, styles: [...styles, "pop"] }],
+      ["off-list output_format", { ...RECORDED, output_format: "ogg" }],
+      ["styles as a string", { ...RECORDED, styles: "pop" }],
+    ] as const) {
+      expect(schema.safeParse(payload).success, label).toBe(false);
+    }
+    // An unknown field is stripped, not sent: lyrics belong to generateSong.
+    expect(schema.parse({ ...RECORDED, lyrics: "La la la" })).toEqual(RECORDED);
+  });
+
+  it("accepts an empty body, every enum value, optional IDs, and boundary lengths", () => {
+    expect(schema.safeParse({}).success).toBe(true);
+    for (const style of catalog.properties.styles.items.enum) {
+      expect(
+        schema.safeParse({ ...RECORDED, styles: [style] }).success,
+        style
+      ).toBe(true);
+    }
+    for (const output_format of catalog.properties.output_format.enum) {
+      expect(
+        schema.safeParse({ ...RECORDED, output_format }).success,
+        output_format
+      ).toBe(true);
+    }
+    expect(
+      schema.safeParse({
+        prompt: "a".repeat(2000),
+        styles: catalog.properties.styles.items.enum,
+        output_format: "flac",
+        reference_id: "ref_123",
+        vocal_id: "voc_123",
+      }).success
+    ).toBe(true);
+    expect(schema.safeParse({ styles: [] }).success).toBe(true);
+    expect(schema.safeParse({ prompt: 42 }).success).toBe(false);
   });
 });

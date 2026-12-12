@@ -3646,3 +3646,55 @@ export const WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema = z.object({
     .optional()
     .describe("Optional Mureka uploaded melody file ID."),
 });
+
+// mureka-ai/mureka-v9.5/prompt-to-song, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/mureka-ai/mureka-v9.5/prompt-to-song,
+// read 2026-12-12). One request returns one song. The schema requires no
+// field (its required example is `{}`) and sets no maxLength on `prompt`; the
+// prompt's description names a 2,000-character limit. `styles` takes up to 13
+// of the 13 listed styles. The model's price takes no inputs, so the free
+// /api/v3/model/price quote validates none of these fields.
+export const WaveSpeedMurekaAiMurekaV9p5PromptToSongRequestSchema = z.object({
+  prompt: z
+    .string()
+    .max(2000)
+    .optional()
+    .describe(
+      "Optional description of the song to generate, up to 2,000 characters."
+    ),
+  styles: z
+    .array(
+      z.enum([
+        "pop",
+        "rock",
+        "jazz",
+        "r&b",
+        "edm",
+        "ambient",
+        "folk",
+        "latin",
+        "k-pop",
+        "j-pop",
+        "house",
+        "gospel",
+        "lo-fi",
+      ])
+    )
+    .max(13)
+    .optional()
+    .describe("Optional music styles used to guide generation."),
+  output_format: z
+    .enum(["mp3", "wav", "flac"])
+    .optional()
+    .describe(
+      "Audio format of the song WaveSpeed re-uploads to its CDN. WaveSpeed default: `mp3`."
+    ),
+  reference_id: z
+    .string()
+    .optional()
+    .describe("Optional Mureka uploaded reference file ID."),
+  vocal_id: z
+    .string()
+    .optional()
+    .describe("Optional Mureka uploaded vocal file ID."),
+});

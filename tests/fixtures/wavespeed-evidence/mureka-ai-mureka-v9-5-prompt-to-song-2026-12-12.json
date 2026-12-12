@@ -1,0 +1,226 @@
+{
+  "asOf": "2026-12-11",
+  "verifiedOn": "2026-12-12",
+  "model": "mureka-ai/mureka-v9.5/prompt-to-song",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/mureka-ai/mureka-v9.5/prompt-to-song",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "output_format": {
+        "default": "mp3",
+        "description": "Output audio format after re-uploading to WaveSpeed CDN.",
+        "enum": ["mp3", "wav", "flac"],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "prompt": {
+        "description": "Optional description of the song to generate, up to 2000 characters.",
+        "type": "string",
+        "x-rows": 5,
+        "x-ui-component": "textarea"
+      },
+      "reference_id": {
+        "description": "Optional Mureka uploaded reference file ID.",
+        "type": "string",
+        "x-hidden": true
+      },
+      "styles": {
+        "description": "Optional music styles used to guide generation.",
+        "items": {
+          "enum": [
+            "pop",
+            "rock",
+            "jazz",
+            "r&b",
+            "edm",
+            "ambient",
+            "folk",
+            "latin",
+            "k-pop",
+            "j-pop",
+            "house",
+            "gospel",
+            "lo-fi"
+          ],
+          "type": "string"
+        },
+        "maxItems": 13,
+        "type": "array",
+        "x-ui-component": "array"
+      },
+      "vocal_id": {
+        "description": "Optional Mureka uploaded vocal file ID.",
+        "type": "string",
+        "x-hidden": true
+      }
+    },
+    "type": "object",
+    "x-order-properties": [
+      "prompt",
+      "styles",
+      "output_format",
+      "reference_id",
+      "vocal_id"
+    ]
+  },
+  "pageUrl": "https://wavespeed.ai/models/mureka-ai/mureka-v9.5/prompt-to-song",
+  "page": {
+    "model_uuid": "mureka-ai/mureka-v9.5/prompt-to-song",
+    "base_price": 750000,
+    "min_price": 750000,
+    "discount_rate": 100,
+    "variable_price": false,
+    "price_unit": "run",
+    "price_inputs": []
+  },
+  "llmsPricing": "Pricing is fixed at **$0.75 per song**. Each request generates one song. `output_format`, `styles`, `reference_id`, and `vocal_id` do not add separate charges.",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 100,
+  "quotes": [
+    {
+      "case": "minimal recording payload",
+      "prompt": "Calm pop song",
+      "price": 0.75,
+      "discounted_price": 0.75
+    },
+    {
+      "case": "empty body",
+      "price": 0.75,
+      "discounted_price": 0.75
+    },
+    {
+      "case": "one-character prompt",
+      "prompt": "a",
+      "price": 0.75,
+      "discounted_price": 0.75
+    },
+    {
+      "case": "2000-character prompt",
+      "promptRepeat": "a",
+      "promptCharacters": 2000,
+      "price": 0.75,
+      "discounted_price": 0.75
+    },
+    {
+      "case": "one style",
+      "prompt": "Calm pop song",
+      "styles": ["pop"],
+      "price": 0.75,
+      "discounted_price": 0.75
+    },
+    {
+      "case": "all 13 styles",
+      "prompt": "Calm pop song",
+      "styles": [
+        "pop",
+        "rock",
+        "jazz",
+        "r&b",
+        "edm",
+        "ambient",
+        "folk",
+        "latin",
+        "k-pop",
+        "j-pop",
+        "house",
+        "gospel",
+        "lo-fi"
+      ],
+      "price": 0.75,
+      "discounted_price": 0.75
+    },
+    {
+      "case": "styles only",
+      "styles": ["jazz"],
+      "price": 0.75,
+      "discounted_price": 0.75
+    },
+    {
+      "case": "output_format mp3",
+      "prompt": "Calm pop song",
+      "output_format": "mp3",
+      "price": 0.75,
+      "discounted_price": 0.75
+    },
+    {
+      "case": "output_format wav",
+      "prompt": "Calm pop song",
+      "output_format": "wav",
+      "price": 0.75,
+      "discounted_price": 0.75
+    },
+    {
+      "case": "output_format flac",
+      "prompt": "Calm pop song",
+      "output_format": "flac",
+      "price": 0.75,
+      "discounted_price": 0.75
+    },
+    {
+      "case": "reference_id and vocal_id",
+      "prompt": "Calm pop song",
+      "reference_id": "ref_123",
+      "vocal_id": "voc_123",
+      "price": 0.75,
+      "discounted_price": 0.75
+    },
+    {
+      "case": "every field",
+      "promptRepeat": "a",
+      "promptCharacters": 2000,
+      "styles": [
+        "pop",
+        "rock",
+        "jazz",
+        "r&b",
+        "edm",
+        "ambient",
+        "folk",
+        "latin",
+        "k-pop",
+        "j-pop",
+        "house",
+        "gospel",
+        "lo-fi"
+      ],
+      "output_format": "flac",
+      "reference_id": "ref_123",
+      "vocal_id": "voc_123",
+      "price": 0.75,
+      "discounted_price": 0.75
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "2001-character prompt",
+      "status": 200,
+      "price": 0.75
+    },
+    {
+      "case": "off-list style metal",
+      "status": 200,
+      "price": 0.75
+    },
+    {
+      "case": "14 styles",
+      "status": 200,
+      "price": 0.75
+    },
+    {
+      "case": "off-list output_format ogg",
+      "status": 200,
+      "price": 0.75
+    },
+    {
+      "case": "styles as a string",
+      "status": 200,
+      "price": 0.75
+    },
+    {
+      "case": "unknown field lyrics",
+      "status": 200,
+      "price": 0.75
+    }
+  ]
+}

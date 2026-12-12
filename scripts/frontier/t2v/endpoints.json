@@ -1,5 +1,11 @@
 {
-  "Agnes Video 3.0 Preview": [],
+  "Agnes Video 3.0 Preview": [
+    {
+      "provider": "agnes",
+      "dotPath": "v1.videos",
+      "modelId": "agnes-video-3.0-preview"
+    }
+  ],
   "Utopai X": [],
   "Wan 3.0": [
     {

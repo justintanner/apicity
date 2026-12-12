@@ -44,7 +44,7 @@ table includes it so the published roster stays in one place.
 | [@apicity/omkar](../packages/provider/omkar)                                   | Omkar Cloud TikTok Scraper trending and Explore feeds by country                         |
 | [@apicity/nunchux](../packages/provider/nunchux)                               | Nunchux account credits, plan and rate limits                                            |
 | [@apicity/wavespeed](../packages/provider/wavespeed)                           | WaveSpeed AI media generation and prediction results                                     |
-| [@apicity/agnes](../packages/provider/agnes)                                   | Agnes AI (Sapiens AI) video task status and results                                      |
+| [@apicity/agnes](../packages/provider/agnes)                                   | Agnes AI (Sapiens AI) text-to-video generation and task results                          |
 | [@apicity/dropbox](../packages/provider/dropbox)                               | Dropbox users, files, content upload/download, and sharing                               |
 | [@apicity/dolthub](../packages/provider/dolthub)                               | DoltHub SQL execution and Dolt database management                                       |
 | [@apicity/youtube](../packages/provider/youtube)                               | YouTube Data API v3 video publishing                                                     |

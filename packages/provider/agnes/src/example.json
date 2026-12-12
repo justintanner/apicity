@@ -1,1 +1,24 @@
-{}
+{
+  "GET agnesapi": {
+    "source": "agnes/agnes-video-3-0-preview-timeout",
+    "payload": {
+      "video_id": "task_L0ijDqRILXyvya4Qf34RaMVB8VGxfdMU",
+      "model_name": "agnes-video-3.0-preview"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
+  "POST v1.videos": {
+    "source": "agnes/agnes-video-3-0-preview-timeout",
+    "payload": {
+      "model": "agnes-video-3.0-preview",
+      "prompt": "A silver car driving along a coastal road at sunset, smooth tracking shot, warm cinematic lighting.",
+      "mode": "text",
+      "seconds": "5",
+      "size": "1080P",
+      "aspect_ratio": "16:9"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  }
+}

@@ -516,14 +516,16 @@ Poll that id at least 2 s apart until `data.status` is `completed`, when
 apicity wavespeed api.v3.predictions.result --id <id> --json
 ```
 
-### agnes — video task status, polled by video id
+### agnes — text-to-video, polled by video id
 
-An Agnes video create answers with a `video_id`. Query it with the model it
-was created with until `status` is `completed`, when the top-level `url` holds
-the video, or `failed`. Queries are free; on a timeout or 429, query the same
-id again rather than creating another paid task.
+`v1.videos` creates an Agnes Video 3.0 Preview task (1080P, 0.08 USD per
+output second, so a 5 s clip is 0.40 USD) and answers with a `video_id`. Query
+it with the model it was created with until `status` is `completed`, when the
+top-level `url` holds the video, or `failed`. Queries are free; on a timeout or
+429, query the same id again rather than creating another paid task.
 
 ```bash
+apicity agnes v1.videos --data '{"model":"agnes-video-3.0-preview","prompt":"<prompt>","mode":"text","seconds":"5","size":"1080P","aspect_ratio":"16:9"}' --json
 apicity agnes agnesapi --data '{"video_id":"<video_id>","model_name":"agnes-video-3.0-preview"}' --json
 ```
 

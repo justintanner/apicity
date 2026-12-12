@@ -1,5 +1,6 @@
 provider	dotPath	method	kind	unit	reason	sourceUrl	sourceDate
 agnes	agnesapi	GET	free		Free video task status query; only the create call bills generated seconds	https://wiki.agnes-ai.com/en/docs/agnes-video-30-preview	2026-12-12
+agnes	v1.videos	POST	metered	seconds	Agnes Video 3.0 Preview bills output seconds at USD 0.08 (1080P, its only resolution); Agent Plan converts the list price into Credits before plan discounts.	https://wiki.agnes-ai.com/en/docs/pricing	2026-12-12
 alibaba	api.v1.tasks	GET	followup		Task poll; billed on the submit it follows. usage.duration states billed seconds.	https://www.alibabacloud.com/help/en/model-studio/model-pricing	2026-11-04
 alibaba	api.v1.uploads	GET	free		Issues a temporary upload slot; the pricing page has no row for it	https://www.alibabacloud.com/help/en/model-studio/model-pricing	2026-11-04
 alibaba	compatibleMode.v1.models	GET	free		Model list; no charge	https://www.alibabacloud.com/help/en/model-studio/model-pricing	2026-11-04

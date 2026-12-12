@@ -54,7 +54,8 @@ describe("apicity frontier", () => {
     ]);
     expect(table).toContain("image-to-video");
     expect(table).toContain("7/10");
-    expect(table).toContain("8/10");
+    // t2v: Agnes Video 3.0 Preview mapped to @apicity/agnes; Utopai X open.
+    expect(table).toMatch(/^t2v\s.*\s9\/10\s+elo$/m);
     expect(table).toContain("10/10");
     expect(table).toMatch(/derived\s+2026-12-11\s+10\/10\s+elo$/m);
     // All thirteen boards now have committed top-10 snapshots.
@@ -426,9 +427,10 @@ describe("apicity frontier", () => {
     expect(table).toContain("heygen.heygenVideo.textToVideo");
     expect(table).toContain("api.v3.heygen.video1p0.textToVideo");
     expect(table).not.toContain("minimax.h3Max.textToVideo");
-    expect(table).toContain(
-      "not yet in apicity: Agnes Video 3.0 Preview, Utopai X"
-    );
+    // Agnes Video 3.0 Preview is served by @apicity/agnes v1.videos.
+    expect(table).toContain("agnes-video-3.0-preview");
+    expect(table).toContain("not yet in apicity: Utopai X");
+    expect(table).not.toContain("not yet in apicity: Agnes");
     expect(table).not.toContain("Pika H3 Flex");
   });
 

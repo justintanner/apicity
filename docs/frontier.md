@@ -314,7 +314,7 @@ Arena. Prices as of 2026-10-23 and 2026-12-11.
 | 2    | Seed TTS 3.0             | ByteDance Seed | 1213 | -                                              | not yet in apicity                                                                                                                                                    |
 | 3    | HeyGen Voice             | HeyGen         | 1187 | 0.00003 USD/character, 0.000035 USD/character  | [fal `heygen.heygenVoice`](../packages/provider/fal/README.md#heygen), [wavespeed `api.v3.heygen.voice`](../packages/provider/wavespeed/README.md#heygen)             |
 | 4    | HeyGen Voice Turbo       | HeyGen         | 1184 | 0.000004 USD/character, 0.000005 USD/character | [fal `heygen.heygenVoice.turbo`](../packages/provider/fal/README.md#heygen), [wavespeed `api.v3.heygen.voice.turbo`](../packages/provider/wavespeed/README.md#heygen) |
-| 5    | Qwen-Audio-3.1-TTS-Flash | Alibaba        | 1183 | -                                              | not yet in apicity                                                                                                                                                    |
+| 5    | Qwen-Audio-3.1-TTS-Flash | Alibaba        | 1183 | -                                              | [alibaba `qwen-audio-3.1-tts-flash`](../packages/provider/alibaba/README.md#services)                                                                                 |
 | 6    | Simba 3.5                | SpeechifyAI    | 1180 | -                                              | not yet in apicity                                                                                                                                                    |
 | 7    | Fish Audio S3 Pro        | Fish Audio     | 1176 | -                                              | not yet in apicity                                                                                                                                                    |
 | 8    | Eleven v4                | ElevenLabs     | 1157 | 0.00008 USD/character                          | [elevenlabs `eleven_v4`](../packages/provider/elevenlabs/README.md#texttospeech)                                                                                      |
@@ -342,6 +342,14 @@ first 3 minutes are used); omitting it selects a public voice.
 HeyGen Voice Turbo: Pass reference_audio to clone a single speaker (only the
 first 3 minutes are used); omitting it selects a public voice. Minimum charge is
 1,000 characters ($0.005) per request.
+
+Qwen-Audio-3.1-TTS-Flash: Two-step cloning: create a voice with
+api.v1.services.audio.tts.customization (model voice-enrollment, action
+create_voice, target_model qwen-audio-3.1-tts-flash, a 10-20 s reference
+recording as audio; free), poll query_voice until status is OK, then pass its
+voice_id as input.voice to api.v1.services.audio.tts.speechSynthesizer.
+Token-billed: China (Beijing) lists $0.212 / $1.696 per 1M input / output
+tokens; International (Singapore) and EU (Frankfurt) list $0.23 / $1.87.
 
 Eleven v4: Two-step cloning: create a cloned voice with v1.voices.add (instant)
 or v1.voices.pvc (professional), then pass its voiceId to v1.textToSpeech.

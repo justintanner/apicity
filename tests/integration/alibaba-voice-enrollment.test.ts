@@ -15,6 +15,7 @@ const REFERENCE_AUDIO =
   "https://g-adoc.alcasset.com/media/maas_docs/sfm/en/audios/6a4b3c2d1e0f9198.wav";
 
 const RECORDING_CLONE = "alibaba/qwen-audio-3-1-tts-plus-voice-clone";
+const RECORDING_CLONE_FLASH = "alibaba/qwen-audio-3-1-tts-flash-voice-clone";
 
 describe("alibaba voice enrollment (Qwen-Audio-TTS voice cloning) integration", () => {
   let ctx: PollyContext | undefined;
@@ -120,6 +121,69 @@ describe("alibaba voice enrollment (Qwen-Audio-TTS voice cloning) integration", 
       model: "voice-enrollment",
       input: { action: "delete_voice", voice_id: voiceId },
     });
+    expect(deleted.request_id).toBeTruthy();
+    expect(deleted.output).toEqual({});
+  }, 180_000);
+
+  it("clones a voice for qwen-audio-3.1-tts-flash, synthesizes with it (token-billed), and deletes it", async () => {
+    ctx = setupPolly(RECORDING_CLONE_FLASH);
+
+    const provider = createAlibaba({
+      apiKey: process.env.DASHSCOPE_API_KEY ?? "test-key",
+    });
+    const customization = provider.post.api.v1.services.audio.tts.customization;
+
+    const created = await customization({
+      model: "voice-enrollment",
+      input: {
+        action: "create_voice",
+        target_model: "qwen-audio-3.1-tts-flash",
+        prefix: "apicity",
+        audio: REFERENCE_AUDIO,
+        language_hints: ["en"],
+      },
+    });
+    const voiceId = created.output.voice_id;
+    expect(voiceId).toMatch(/^qwen-audio-3\.1-tts-flash-apicity-/);
+    if (voiceId === undefined) throw new Error("create_voice returned no id");
+
+    let status = "DEPLOYING";
+    for (let attempt = 0; attempt < 30 && status === "DEPLOYING"; attempt++) {
+      if (attempt > 0 && lastExchangeWasLive(RECORDING_CLONE_FLASH)) {
+        await sleep(2000);
+      }
+      const details = await customization({
+        model: "voice-enrollment",
+        input: { action: "query_voice", voice_id: voiceId },
+      });
+      status = details.output.status ?? "DEPLOYING";
+    }
+
+    // The one billed call: qwen-audio-3.1-tts-flash bills input and output
+    // tokens rather than input characters.
+    const speech =
+      status === "OK"
+        ? await provider.post.api.v1.services.audio.tts.speechSynthesizer({
+            model: "qwen-audio-3.1-tts-flash",
+            input: { text: "Hello.", voice: voiceId },
+          })
+        : undefined;
+
+    // Free; keeps the account's 1,000-voice quota from filling.
+    const deleted = await customization({
+      model: "voice-enrollment",
+      input: { action: "delete_voice", voice_id: voiceId },
+    });
+
+    expect(status).toBe("OK");
+    expect(speech?.request_id).toBeTruthy();
+    expect(speech?.output.finish_reason).toBe("stop");
+    expect(speech?.output.audio?.url).toMatch(/^https?:\/\//);
+    expect(speech?.usage?.input_tokens).toBeGreaterThan(0);
+    expect(speech?.usage?.output_tokens).toBeGreaterThan(0);
+    expect(speech?.usage?.total_tokens).toBe(
+      (speech?.usage?.input_tokens ?? 0) + (speech?.usage?.output_tokens ?? 0)
+    );
     expect(deleted.request_id).toBeTruthy();
     expect(deleted.output).toEqual({});
   }, 180_000);

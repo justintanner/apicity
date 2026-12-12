@@ -2604,7 +2604,14 @@ export const FRONTIER = {
         creator: "Alibaba",
         score: 1183,
         elo: 1183,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "alibaba",
+            dotPath: "api.v1.services.audio.tts.speechSynthesizer",
+            modelId: "qwen-audio-3.1-tts-flash",
+            note: "Two-step cloning: create a voice with api.v1.services.audio.tts.customization (model voice-enrollment, action create_voice, target_model qwen-audio-3.1-tts-flash, a 10-20 s reference recording as audio; free), poll query_voice until status is OK, then pass its voice_id as input.voice to api.v1.services.audio.tts.speechSynthesizer. Token-billed: China (Beijing) lists $0.212 / $1.696 per 1M input / output tokens; International (Singapore) and EU (Frankfurt) list $0.23 / $1.87.",
+          },
+        ],
       },
       {
         rank: 6,

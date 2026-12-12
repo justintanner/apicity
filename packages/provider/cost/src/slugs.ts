@@ -762,6 +762,7 @@ export const MODEL_SLUGS = {
     "fun-asr-realtime": "funasrrealtime",
     // Non-real-time speech synthesis (SpeechSynthesizer).
     "qwen-audio-3.1-tts-plus": "qwenaudio3p1ttsplus",
+    "qwen-audio-3.1-tts-flash": "qwenaudio3p1ttsflash",
   },
 
   fireworks: {
@@ -1972,6 +1973,7 @@ export const MODEL_DISPLAY = {
     "happyhorse-1.0-video-edit": "HappyHorse Edit",
     "fun-asr-realtime": "Fun-ASR-Realtime",
     "qwen-audio-3.1-tts-plus": "Qwen-Audio-3.1-TTS-Plus",
+    "qwen-audio-3.1-tts-flash": "Qwen-Audio-3.1-TTS-Flash",
   },
 
   fireworks: {

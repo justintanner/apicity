@@ -1,6 +1,6 @@
-import { ALIBABA_CHAT } from "./alibaba-chat";
+import { ALIBABA_CHAT, type AlibabaScope } from "./alibaba-chat";
 import type { CostHints } from "../types";
-import type { ModelPricing, PerUnitPricing } from "./types";
+import type { ModelPricing, PerUnitPricing, TokenPricing } from "./types";
 import {
   asNumber,
   asObject,
@@ -23,6 +23,34 @@ const wan27ImageSource = { ...source, asOf: "2026-07-22" };
 const wan27VideoSource = { ...source, asOf: "2026-11-05" };
 const wan27I2vSource = { ...source, asOf: "2026-11-30" };
 const wan30VideoSource = { ...source, asOf: "2026-11-21" };
+
+// Speech synthesis — Qwen-Audio-TTS Flash (`qwen-audio-3.1-tts-flash`) over
+// /api/v1/services/audio/tts/SpeechSynthesizer bills separately on input and
+// output tokens (`usage.input_tokens`, `usage.output_tokens`), unlike the
+// character-billed sibling models (`qwen-audio-3.1-tts-plus`). Published USD
+// per million tokens (read 2026-12-11): China (Beijing) $0.212 / $1.696;
+// International (Singapore) and EU (Frankfurt) $0.23 / $1.87.
+export const ALIBABA_SCOPED_TOKEN_RATES: Readonly<
+  Record<string, Partial<Record<AlibabaScope, TokenPricing>>>
+> = {
+  "qwen-audio-3.1-tts-flash": {
+    "Chinese mainland": {
+      kind: "tokens",
+      rate: { input: 0.212, output: 1.696 },
+      source: { ...source, asOf: "2026-12-11" },
+    },
+    International: {
+      kind: "tokens",
+      rate: { input: 0.23, output: 1.87 },
+      source: { ...source, asOf: "2026-12-11" },
+    },
+    EU: {
+      kind: "tokens",
+      rate: { input: 0.23, output: 1.87 },
+      source: { ...source, asOf: "2026-12-11" },
+    },
+  },
+};
 
 // Speech synthesis bills input characters under the pricing page's counting
 // rule: a Chinese character (Han script, which also covers Japanese kanji and
@@ -295,6 +323,15 @@ export const alibaba: Record<string, ModelPricing> = {
     rates: { "": 0.00003 },
     source: { ...source, asOf: "2026-12-11" },
   },
+
+  // Speech synthesis — Qwen-Audio-TTS Flash over
+  // /api/v1/services/audio/tts/SpeechSynthesizer, billed per million input and
+  // output tokens (`usage.input_tokens`, `usage.output_tokens`). Top-level row
+  // reflects the default Chinese mainland scope (same convention as
+  // ALIBABA_CHAT above); computeEstimate and extractActual select the scoped
+  // rate (Chinese mainland $0.212/$1.696; International and EU $0.23/$1.87).
+  "qwen-audio-3.1-tts-flash":
+    ALIBABA_SCOPED_TOKEN_RATES["qwen-audio-3.1-tts-flash"]["Chinese mainland"]!,
 
   // Video Edit — HappyHorse 1.0 (`happyhorse-1.0-video-edit`), International
   // (Singapore) list rates per second: $0.14 at 720P, $0.24 at 1080P (default).

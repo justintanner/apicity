@@ -1,3 +1,4 @@
+import { ALIBABA_SCOPED_TOKEN_RATES } from "./pricing/alibaba";
 import { ALIBABA_CHAT, type AlibabaScope } from "./pricing/alibaba-chat";
 import type { CostHints } from "./types";
 import type { TokenPricing } from "./pricing/types";
@@ -79,6 +80,15 @@ export function alibabaTokenEntry(
   payload: Record<string, unknown>,
   hints?: CostHints
 ): { entry?: TokenPricing; warning?: string } {
+  const scopedFlat = ALIBABA_SCOPED_TOKEN_RATES[model];
+  if (scopedFlat) {
+    const entry = scopedFlat[scope];
+    return entry
+      ? { entry }
+      : {
+          warning: `alibaba '${model}': no bundled rate for scope '${scope}'`,
+        };
+  }
   const rows = ALIBABA_CHAT[model]?.[scope];
   if (!rows)
     return {

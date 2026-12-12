@@ -664,6 +664,8 @@ export const MODEL_SLUGS = {
     "gemini-nano-banana-3": "nb3",
     // Streaming speech recognition on the Live API WebSocket.
     "gemini-transcribe-live-1": "geminitranscribelive1",
+    // Full-song music generation on the global Vertex Interactions API.
+    "lyria-3-pro-preview": "lyria3pro",
   },
 
   alibaba: {
@@ -1883,6 +1885,7 @@ export const MODEL_DISPLAY = {
     "veo-2.0-generate-001": "Veo 2",
     "gemini-nano-banana-3": "Nano Banana 3",
     "gemini-transcribe-live-1": "Gemini Transcribe Live 1",
+    "lyria-3-pro-preview": "Lyria 3 Pro",
   },
 
   alibaba: {

@@ -206,6 +206,19 @@ export const google: Record<string, ModelPricing> = {
       asOf: "2026-12-12",
     },
   },
+  // Vertex Interactions API (global-only, stateless store: false): full-song
+  // music generation from text or image prompts, $0.08 per song. Read 2026-12-11.
+  "lyria-3-pro-preview": {
+    kind: "perUnit",
+    unit: "generations",
+    units: () => 1,
+    select: [],
+    rates: { "": 0.08 },
+    source: {
+      url: "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+      asOf: "2026-12-11",
+    },
+  },
   // Same token rates as Nano Banana 2.1; 1K/2K/4K/8K outputs consume
   // 1,120/1,680/3,780/11,340 image tokens. Read 2026-12-09.
   "gemini-nano-banana-3": {

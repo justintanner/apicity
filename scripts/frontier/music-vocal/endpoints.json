@@ -53,7 +53,14 @@
       "note": "Prompt only: describe the vocals and lyrics in the prompt; there is no lyrics field."
     }
   ],
-  "Lyria 3 Pro": [],
+  "Lyria 3 Pro": [
+    {
+      "provider": "google",
+      "dotPath": "v1.projects.locations.global.interactions",
+      "modelId": "lyria-3-pro-preview",
+      "note": "Requires OAuth2 Bearer auth (oauthToken) and stateless store: false; describe vocals and lyrics in the prompt."
+    }
+  ],
   "Eleven Music v2.5": [
     {
       "provider": "fal",

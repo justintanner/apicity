@@ -109,6 +109,9 @@ importers:
 
   packages/cli:
     dependencies:
+      '@apicity/agnes':
+        specifier: workspace:*
+        version: link:../provider/agnes
       '@apicity/alibaba':
         specifier: workspace:*
         version: link:../provider/alibaba
@@ -217,6 +220,12 @@ importers:
       '@apicity/zaicoding':
         specifier: workspace:*
         version: link:../provider/zaicoding
+
+  packages/provider/agnes:
+    dependencies:
+      zod:
+        specifier: ^4.6.6
+        version: 4.6.7
 
   packages/provider/alibaba:
     dependencies:

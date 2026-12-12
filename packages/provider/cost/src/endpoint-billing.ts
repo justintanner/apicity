@@ -21,6 +21,19 @@ function rows(
 
 export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
   ...rows(
+    "agnes",
+    {
+      kind: "free",
+      reason:
+        "Free video task status query; only the create call bills generated seconds",
+      source: {
+        url: "https://wiki.agnes-ai.com/en/docs/agnes-video-30-preview",
+        asOf: "2026-12-12",
+      },
+    },
+    ["GET agnesapi"]
+  ),
+  ...rows(
     "fal",
     {
       kind: "metered",
@@ -661,6 +674,13 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     },
     ["POST v2.openai.images.generations", "POST v2.openai.images.edits"]
   ),
+  {
+    match: { provider: "agnes" },
+    billing: {
+      kind: "unpriced",
+      reason: "No reviewed billing record for this endpoint",
+    },
+  },
   {
     match: { provider: "alibaba" },
     billing: {

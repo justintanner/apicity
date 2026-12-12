@@ -1,4 +1,5 @@
 provider	dotPath	method	fullUrl	docsUrl
+agnes	agnesapi	GET	https://apihub.agnes-ai.com/agnesapi{query}	https://wiki.agnes-ai.com/en/docs/agnes-video-30-preview
 wavespeed	api.v3.predictions.result	GET	https://api.wavespeed.ai/api/v3/predictions/{id}/result	https://wavespeed.ai/docs/get-result
 wavespeed	api.v3.alibaba.wan3p0.textToVideo	POST	https://api.wavespeed.ai/api/v3/alibaba/wan-3.0/text-to-video	https://wavespeed.ai/models/alibaba/wan-3.0/text-to-video
 wavespeed	api.v3.alibaba.wan3p0Prime.textToVideo	POST	https://api.wavespeed.ai/api/v3/alibaba/wan-3.0-prime/text-to-video	https://wavespeed.ai/models/alibaba/wan-3.0-prime/text-to-video

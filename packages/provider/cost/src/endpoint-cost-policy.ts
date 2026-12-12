@@ -353,6 +353,18 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
       "Video generation bills by duration and resolution on pay-as-you-go deployments or consumes plan credits on Token Plan",
   },
   {
+    match: { provider: "agnes" },
+    tier: "prohibitive",
+    rationale:
+      "Video generation billed per output second; a 5 s Agnes Video 3.0 " +
+      "Preview clip lists at $0.40 and the cost depends on the request",
+  },
+  {
+    match: { provider: "agnes", method: "GET", dotPath: "agnesapi" },
+    tier: "cheap",
+    rationale: "Free video task status query; no generation charge",
+  },
+  {
     match: { provider: "alibaba" },
     tier: "expensive",
     rationale:

@@ -439,6 +439,14 @@ function formatUsageSnippet(
   if (providerName === "wavespeed" && dotPath === "api.v3.predictions.result") {
     return `const prediction = await ${call}("prediction_id");`;
   }
+  if (providerName === "agnes" && dotPath === "agnesapi") {
+    return [
+      `const task = await ${call}({`,
+      '  video_id: "video_id",',
+      '  model_name: "agnes-video-3.0-preview",',
+      "});",
+    ].join("\n");
+  }
   if (providerName === "openf1" && dotPath === "token") {
     return [
       `const token = await ${call}({`,
@@ -1054,6 +1062,22 @@ export const ENDPOINT_NOTES = new Map([
 ]);
 
 const PROVIDER_NOTES = new Map([
+  [
+    "agnes",
+    [
+      "Agnes AI (Sapiens AI) serves its video models asynchronously: a create",
+      "call answers with a `video_id`, and `agnesapi` reads that task with the",
+      "`model_name` it was created with until `status` is `completed`, when",
+      "the top-level `url` holds the video, or `failed`. `queued` and",
+      "`in_progress` are still pending. A query is free; a query timeout, a",
+      "429 or a 5xx does not fail the task, so query the same `video_id`",
+      "again and never resubmit a paid create automatically. The query path",
+      "has no `/v1` prefix. The key goes in `Authorization: Bearer`. Errors",
+      "answer `{ error: { code, message, type } }` and reject with",
+      "`AgnesError`, whose `code` is that envelope code (404 for an unknown",
+      "task) and `type` its type (`AgnesAI_error` for a rejected key).",
+    ].join(" "),
+  ],
   [
     "nunchux",
     "Nunchux account credits and plan limits. `v1.credits()` is free and " +
@@ -6053,6 +6077,10 @@ const PROVIDER_AUTH = {
   wavespeed: {
     showMiddleware: false,
   },
+  agnes: {
+    env: "AGNES_AI_API_KEY",
+    showMiddleware: false,
+  },
   s3: {
     showMiddleware: false,
   },
@@ -6118,6 +6146,7 @@ const PROVIDER_DOCS = {
   "tiktok-creative-center":
     "https://ads.tiktok.com/creative/creativeCenter/trends/video",
   omkar: "https://www.omkar.cloud/tools/tiktok-scraper",
+  agnes: "https://wiki.agnes-ai.com/en/docs/overview",
   wavespeed: "https://wavespeed.ai/docs/rest-api",
   nunchux: "https://docs.nunchux.ai/credits-pricing",
   s3: "https://docs.aws.amazon.com/AmazonS3/latest/API/Welcome.html",
@@ -6166,6 +6195,9 @@ const DEP_NOTES = {
 };
 
 const PROVIDER_DEP_NOTES = {
+  agnes: {
+    zod: "request schemas attached to endpoint methods as `.schema`",
+  },
   alibaba: {
     ws: "authenticated server WebSocket transport exported from `@apicity/alibaba/realtime`",
   },

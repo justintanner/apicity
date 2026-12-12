@@ -89,7 +89,9 @@ export function signatureOptions(provider) {
           ? ["kieai"]
           : provider === "omkar"
             ? ["tiktok-scraper"]
-            : [],
+            : provider === "agnes"
+              ? ["apihub"]
+              : [],
   };
 }
 

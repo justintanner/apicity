@@ -1825,7 +1825,7 @@
       "packages/provider/kie/src/kie.ts": "sha256:f438920f860c59bccf962effd203ccbfe2f359274c8be607672e3d7286183cd1",
       "packages/provider/cost/src/pricing/kie.ts": "sha256:1d7268f30d033ae8371904269ff0414c11aca09a5e6cfc892dbfab9373ef2dda",
       "packages/provider/cost/src/slugs.ts": "sha256:0d2d0b8560fcc9f26536d1d28253fba878797cb9d735b8d39a568f687ceedde9",
-      "scripts/endpoint-docs.tsv": "sha256:bfeb8f70a19bd863979ffa1aa4d6e39483a9be83ba0250d2ac0f8810c0dd879e"
+      "scripts/endpoint-docs.tsv": "sha256:9cd54444628dcb53a96185dfceae2c8ffc441572d4f786d6b320a7ca40df5278"
     }
   },
   "rows": [

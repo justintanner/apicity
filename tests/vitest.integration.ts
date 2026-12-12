@@ -152,6 +152,14 @@ export default defineConfig({
         __dirname,
         "../packages/provider/wavespeed/src"
       ),
+      "@apicity/agnes/zod": path.resolve(
+        __dirname,
+        "../packages/provider/agnes/src/zod"
+      ),
+      "@apicity/agnes": path.resolve(
+        __dirname,
+        "../packages/provider/agnes/src"
+      ),
       "@apicity/s3/zod": path.resolve(
         __dirname,
         "../packages/provider/s3/src/zod"

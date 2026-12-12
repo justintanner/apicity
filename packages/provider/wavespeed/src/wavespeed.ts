@@ -33,6 +33,7 @@ import type {
   WaveSpeedBytedanceSeedreamV5p5EditRequest,
   WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequest,
   WaveSpeedElevenlabsElevenV4TurboRequest,
+  WaveSpeedElevenlabsScribeV3Request,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequest,
   WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequest,
   WaveSpeedGoogleGeminiOmni1p2FlashReferenceToVideoRequest,
@@ -130,6 +131,7 @@ import {
   WaveSpeedBytedanceSeedreamV5p5EditRequestSchema,
   WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequestSchema,
   WaveSpeedElevenlabsElevenV4TurboRequestSchema,
+  WaveSpeedElevenlabsScribeV3RequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p2FlashReferenceToVideoRequestSchema,
@@ -2046,6 +2048,22 @@ export function createWaveSpeed(
               );
             },
             { schema: WaveSpeedElevenlabsElevenV4TurboRequestSchema }
+          ),
+          // POST https://api.wavespeed.ai/api/v3/elevenlabs/scribe-v3
+          // Docs: https://wavespeed.ai/models/elevenlabs/scribe-v3
+          scribeV3: Object.assign(
+            async (
+              body: WaveSpeedElevenlabsScribeV3Request,
+              signal?: AbortSignal
+            ) => {
+              return request<WaveSpeedPredictionResponse>(
+                "POST",
+                "/api/v3/elevenlabs/scribe-v3",
+                body,
+                signal
+              );
+            },
+            { schema: WaveSpeedElevenlabsScribeV3RequestSchema }
           ),
         },
       },

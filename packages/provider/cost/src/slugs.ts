@@ -1284,6 +1284,7 @@ export const MODEL_SLUGS = {
     "bytedance/seedance-2.5-flash/image-to-video": "sd2p5flash",
     "bytedance/seedance-2.5-flash/reference-to-video": "sd2p5flash",
     "elevenlabs/eleven-v4-turbo": "elv4t",
+    "elevenlabs/scribe-v3": "scribe3",
   },
 } as const;
 
@@ -2570,6 +2571,7 @@ export const MODEL_DISPLAY = {
     "bytedance/seedance-2.5-flash/image-to-video": "Seedance 2.5 Flash",
     "bytedance/seedance-2.5-flash/reference-to-video": "Seedance 2.5 Flash",
     "elevenlabs/eleven-v4-turbo": "Eleven v4 Turbo",
+    "elevenlabs/scribe-v3": "Scribe v3",
   },
 } as const;
 

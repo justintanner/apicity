@@ -1907,6 +1907,7 @@ wavespeed	api.v3.bytedance.seedreamV5p5	POST	expensive	One generated image lists
 wavespeed	api.v3.bytedance.seedreamV5p5.edit	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy
 wavespeed	api.v3.bytedance.seedreamV5p5.layerDecomposition	POST	prohibitive	Billing uses the requested image limit; 100 images at 2K plus the input photo list at $3.508
 wavespeed	api.v3.elevenlabs.elevenV4Turbo	POST	expensive	Text-to-speech lists at $0.040 per 1,000 characters ($0.00004–$0.400 across 1–10,000 characters)
+wavespeed	api.v3.elevenlabs.scribeV3	POST	expensive	Speech-to-text lists at $0.010/min ($0.012/min with keyterms), 10 s minimum ($0.001667/$0.002) and 60 min cap ($0.600/$0.720)
 wavespeed	api.v3.google.geminiOmni1p1Flash.imageToVideo	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy
 wavespeed	api.v3.google.geminiOmni1p1Flash.referenceToVideo	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy
 wavespeed	api.v3.google.geminiOmni1p1Flash.textToVideo	POST	prohibitive	Per-model media-generation marketplace; per-call cost depends on the model and inputs and routinely exceeds $1. The prediction result read shares the provider policy

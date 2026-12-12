@@ -1908,6 +1908,7 @@ wavespeed	api.v3.bytedance.seedreamV5p5	POST	metered	images		https://wavespeed.a
 wavespeed	api.v3.bytedance.seedreamV5p5.edit	POST	metered	images		https://wavespeed.ai/models/bytedance/seedream-v5.5/edit	2026-12-03
 wavespeed	api.v3.bytedance.seedreamV5p5.layerDecomposition	POST	metered	images		https://wavespeed.ai/models/bytedance/seedream-v5.5/layer-decomposition	2026-12-05
 wavespeed	api.v3.elevenlabs.elevenV4Turbo	POST	metered	characters		https://wavespeed.ai/models/elevenlabs/eleven-v4-turbo	2026-12-11
+wavespeed	api.v3.elevenlabs.scribeV3	POST	metered	seconds		https://wavespeed.ai/models/elevenlabs/scribe-v3	2026-12-11
 wavespeed	api.v3.google.geminiOmni1p1Flash.imageToVideo	POST	metered	seconds		https://wavespeed.ai/models/google/gemini-omni-1.1-flash/image-to-video	2026-11-04
 wavespeed	api.v3.google.geminiOmni1p1Flash.referenceToVideo	POST	metered	seconds		https://wavespeed.ai/models/google/gemini-omni-1.1-flash/reference-to-video	2026-11-06
 wavespeed	api.v3.google.geminiOmni1p1Flash.textToVideo	POST	metered	seconds		https://wavespeed.ai/models/google/gemini-omni-1.1-flash/text-to-video	2026-11-04

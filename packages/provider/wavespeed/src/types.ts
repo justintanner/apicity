@@ -35,6 +35,7 @@ import type {
   WaveSpeedBytedanceSeedreamV5p5EditRequestSchema,
   WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequestSchema,
   WaveSpeedElevenlabsElevenV4TurboRequestSchema,
+  WaveSpeedElevenlabsScribeV3RequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p2FlashReferenceToVideoRequestSchema,
@@ -1532,8 +1533,24 @@ export interface WaveSpeedElevenlabsElevenV4TurboMethod {
   ): Promise<WaveSpeedPredictionResponse>;
   schema: typeof WaveSpeedElevenlabsElevenV4TurboRequestSchema;
 }
+export type WaveSpeedElevenlabsScribeV3Request = z.input<
+  typeof WaveSpeedElevenlabsScribeV3RequestSchema
+>;
+
+/**
+ * A model submit answers at once; poll `api.v3.predictions.result`, whose
+ * completed `outputs` hold the structured speech-to-text transcription object.
+ */
+export interface WaveSpeedElevenlabsScribeV3Method {
+  (
+    request: WaveSpeedElevenlabsScribeV3Request,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedElevenlabsScribeV3RequestSchema;
+}
 export interface WaveSpeedElevenlabsNamespace {
   elevenV4Turbo: WaveSpeedElevenlabsElevenV4TurboMethod;
+  scribeV3: WaveSpeedElevenlabsScribeV3Method;
 }
 export interface WaveSpeedV3Namespace {
   predictions: WaveSpeedPredictionsNamespace;

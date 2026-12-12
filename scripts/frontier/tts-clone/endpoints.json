@@ -28,6 +28,12 @@
       "dotPath": "heygen.heygenVoice.turbo",
       "pricingKey": "heygen/heygen-voice/turbo",
       "note": "Pass reference_audio_url to clone a single speaker (only the first 3 minutes are used); omitting it selects a public voice."
+    },
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.heygen.voice.turbo",
+      "pricingKey": "heygen/voice/turbo",
+      "note": "Pass reference_audio to clone a single speaker (only the first 3 minutes are used); omitting it selects a public voice. Minimum charge is 1,000 characters ($0.005) per request."
     }
   ],
   "Qwen-Audio-3.1-TTS-Flash": [],

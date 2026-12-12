@@ -3584,3 +3584,17 @@ export const WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema = z.object({
       "Audio format of the track WaveSpeed re-uploads to its CDN. WaveSpeed default: `mp3`."
     ),
 });
+
+// heygen/voice/turbo, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/heygen/voice/turbo, read 2026-12-11
+// and re-verified 2026-12-12). WaveSpeed publishes a request schema identical
+// to heygen/voice, so the turbo schema is a distinct object with the same
+// fields. Free /api/v3/model/price quotes confirmed `text` is the sole price
+// input (1-5,000 Unicode code points, $0.005 per 1,000 characters with a
+// 1,000-character / $0.005 minimum per request and exact prorating above
+// 1,000 characters); empty and >5,000-character text returned 400, while
+// voice, reference_audio, language and expressiveness_boost add nothing and
+// are not checked by the price endpoint.
+export const WaveSpeedHeygenVoiceTurboRequestSchema = z.object(
+  WaveSpeedHeygenVoiceRequestSchema.shape
+);

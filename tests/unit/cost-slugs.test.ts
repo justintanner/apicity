@@ -131,6 +131,12 @@ describe("MODEL_SLUGS", () => {
       MODEL_SLUGS.fal["heygen/heygen-voice"]
     );
     expect(MODEL_DISPLAY.wavespeed["heygen/voice"]).toBe("HeyGen Voice");
+    expect(MODEL_SLUGS.wavespeed["heygen/voice/turbo"]).toBe(
+      MODEL_SLUGS.fal["heygen/heygen-voice/turbo"]
+    );
+    expect(MODEL_DISPLAY.wavespeed["heygen/voice/turbo"]).toBe(
+      "HeyGen Voice Turbo"
+    );
     expect(MODEL_SLUGS.wavespeed["mureka-ai/mureka-v9.5/generate-bgm"]).toBe(
       MODEL_SLUGS.fal["mureka/api/generate/song"]
     );

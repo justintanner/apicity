@@ -94,6 +94,7 @@ wavespeed	api.v3.elevenlabs.elevenV4	POST	https://api.wavespeed.ai/api/v3/eleven
 wavespeed	api.v3.elevenlabs.elevenV4Turbo	POST	https://api.wavespeed.ai/api/v3/elevenlabs/eleven-v4-turbo	https://wavespeed.ai/models/elevenlabs/eleven-v4-turbo
 wavespeed	api.v3.elevenlabs.scribeV3	POST	https://api.wavespeed.ai/api/v3/elevenlabs/scribe-v3	https://wavespeed.ai/models/elevenlabs/scribe-v3
 wavespeed	api.v3.heygen.voice	POST	https://api.wavespeed.ai/api/v3/heygen/voice	https://wavespeed.ai/models/heygen/voice
+wavespeed	api.v3.heygen.voice.turbo	POST	https://api.wavespeed.ai/api/v3/heygen/voice/turbo	https://wavespeed.ai/models/heygen/voice/turbo
 wavespeed	api.v3.murekaAi.murekaV9p5.generateBgm	POST	https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.5/generate-bgm	https://wavespeed.ai/models/mureka-ai/mureka-v9.5/generate-bgm
 omkar	feed.trending	GET	https://tiktok-scraper.omkar.cloud/feed/trending{query}	https://www.omkar.cloud/tools/tiktok-scraper/trending-feed
 omkar	feed.explore	GET	https://tiktok-scraper.omkar.cloud/feed/explore{query}	https://www.omkar.cloud/tools/tiktok-scraper/explore-feed

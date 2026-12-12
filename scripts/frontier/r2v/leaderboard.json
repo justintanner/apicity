@@ -2,7 +2,7 @@
   "derived": true,
   "sources": ["AA-Video-T2V v2.1", "AA-Video-I2V v2.1"],
   "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-  "capturedOn": "2026-12-11",
+  "capturedOn": "2026-12-12",
   "methodology": "Derived: models from the text-to-video and image-to-video top 10 with a reference-to-video endpoint, ordered by the better of their two Elos; Artificial Analysis publishes no reference-to-video leaderboard.",
   "entries": [
     {
@@ -21,19 +21,19 @@
       "rank": 3,
       "model": "MAGI-2",
       "creator": "Sand.ai",
-      "elo": 1158
+      "elo": 1157
     },
     {
       "rank": 4,
-      "model": "Hyperflow H3",
-      "creator": "Video Rebirth",
+      "model": "Dreamina Seedance 2.5",
+      "creator": "ByteDance Seed",
       "elo": 1156
     },
     {
       "rank": 5,
-      "model": "Dreamina Seedance 2.5",
-      "creator": "ByteDance Seed",
-      "elo": 1156
+      "model": "Hyperflow H3",
+      "creator": "Video Rebirth",
+      "elo": 1155
     },
     {
       "rank": 6,
@@ -43,8 +43,8 @@
     },
     {
       "rank": 7,
-      "model": "HeyGen Video 1",
-      "creator": "HeyGen",
+      "model": "MiniMax H3 Max",
+      "creator": "Fal",
       "elo": 1148
     },
     {
@@ -57,12 +57,12 @@
       "rank": 9,
       "model": "Kling 4.0",
       "creator": "KlingAI",
-      "elo": 1137
+      "elo": 1136
     },
     {
       "rank": 10,
-      "model": "Dreamina Seedance 2.5 Flash (720p)",
-      "creator": "ByteDance Seed",
+      "model": "HeyGen Video 1",
+      "creator": "HeyGen",
       "elo": 1126
     }
   ]

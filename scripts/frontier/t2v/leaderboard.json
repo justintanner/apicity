@@ -1,14 +1,14 @@
 {
   "leaderboardId": "AA-Video-T2V v2.1",
   "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-  "capturedOn": "2026-12-11",
+  "capturedOn": "2026-12-12",
   "methodology": "Elo from blind comparisons by validated private evaluators.",
   "entries": [
     {
       "rank": 1,
       "model": "Agnes Video 3.0 Preview",
       "creator": "Sapiens AI",
-      "elo": 1176
+      "elo": 1175
     },
     {
       "rank": 2,
@@ -24,27 +24,27 @@
     },
     {
       "rank": 4,
+      "model": "Kung Fu Santa Preview",
+      "creator": "Kung Fu Santa",
+      "elo": 1170
+    },
+    {
+      "rank": 5,
       "model": "MiniMax H3 (768p)",
       "creator": "MiniMax",
       "elo": 1162
     },
     {
-      "rank": 5,
+      "rank": 6,
       "model": "Hyperflow H3",
       "creator": "Video Rebirth",
-      "elo": 1156
-    },
-    {
-      "rank": 6,
-      "model": "Dreamina Seedance 2.5",
-      "creator": "ByteDance Seed",
-      "elo": 1150
+      "elo": 1155
     },
     {
       "rank": 7,
-      "model": "MAGI-2",
-      "creator": "Sand.ai",
-      "elo": 1150
+      "model": "Dreamina Seedance 2.5",
+      "creator": "ByteDance Seed",
+      "elo": 1152
     },
     {
       "rank": 8,
@@ -60,8 +60,8 @@
     },
     {
       "rank": 10,
-      "model": "HeyGen Video 1",
-      "creator": "HeyGen",
+      "model": "MiniMax H3 Max",
+      "creator": "Fal",
       "elo": 1148
     }
   ]

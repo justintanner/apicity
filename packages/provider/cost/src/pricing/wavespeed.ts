@@ -270,10 +270,11 @@ const seedreamV5p5OutputRates = {
   "3k": 0.079,
 };
 
-// WaveSpeed counts Unicode code points (runes) on `text` (1–10,000), as
-// confirmed by free POST /api/v3/model/price quotes on 2026-12-12: "😀" billed
-// 1 character ($0.00004), 10,000 emoji billed $0.40, and 10,001 refused.
-// Empty, missing, non-string or >10,000-character text fails closed.
+// WaveSpeed counts Unicode code points (runes) on `text` (1–10,000) for both
+// Eleven v4 and Eleven v4 Turbo, as confirmed by free POST
+// /api/v3/model/price quotes on 2026-12-12: "😀" billed 1 character ($0.00004
+// on Turbo, $0.00008 on v4), 10,000 emoji billed $0.40 / $0.80, and 10,001
+// refused. Empty, missing, non-string or >10,000-character text fails closed.
 const elevenV4Characters = (p: Record<string, unknown>): number | undefined => {
   const text = asString(p.text);
   if (text === undefined) return undefined;
@@ -2188,6 +2189,23 @@ export const wavespeed: Record<string, ModelPricing> = {
       url: "https://wavespeed.ai/models/bytedance/seedance-2.5-flash/reference-to-video",
       asOf: "2026-11-25",
     },
+  },
+  // base_price 80000 micros ($0.08 per 1,000 characters), discount_rate 100 on
+  // 2026-12-11 (survey catalog) and 2026-12-12 (model page). The page hides the
+  // formula behind the same formula_shape as Eleven v4 Turbo (4aadf7631e4bee2f)
+  // with one price input, text, and llms.txt prices $0.08 per 1,000 input
+  // characters, prorated by text length. Free quotes (POST /api/v3/model/price)
+  // on 2026-12-12 matched at 1, 2 (CJK), 1 (emoji code point), 6 ("Hello." =
+  // $0.00048), 10, 14 (with audio tag), 100, 1,000, 5,001 (emoji), and 10,000
+  // characters ($0.80); voice_id, stability and similarity add nothing; empty,
+  // missing and 10,001-character text refused.
+  "elevenlabs/eleven-v4": {
+    kind: "perUnit",
+    unit: "characters",
+    units: elevenV4Characters,
+    select: [],
+    rates: { "": 0.00008 },
+    source: source("elevenlabs/eleven-v4", "2026-12-11"),
   },
   // base_price 40000 micros ($0.04 per 1,000 characters), discount_rate 100 on
   // 2026-12-11 (re-verified 2026-12-12). The model page hides the formula

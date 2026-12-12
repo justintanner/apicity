@@ -1,0 +1,241 @@
+{
+  "asOf": "2026-12-11",
+  "verifiedOn": "2026-12-12",
+  "model": "elevenlabs/eleven-v4",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/elevenlabs/eleven-v4",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "similarity": {
+        "default": 0.75,
+        "description": "How closely the generated speech follows the selected voice. Higher values increase voice similarity.",
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number",
+        "x-ui-component": "slider"
+      },
+      "stability": {
+        "default": 0.5,
+        "description": "How consistent the delivery stays. Lower values allow more expressive variation; higher values favor consistency.",
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number",
+        "x-ui-component": "slider"
+      },
+      "text": {
+        "description": "Text to convert to speech. Supports expressive audio tags such as [whispering] and [laughing]. Maximum 10,000 characters for this endpoint.",
+        "example": "[warmly] Welcome to a new day. Take a deep breath, find your rhythm, and make a little room for something wonderful.",
+        "maxLength": 10000,
+        "minLength": 1,
+        "type": "string",
+        "x-rows": 5,
+        "x-ui-component": "textarea"
+      },
+      "voice_id": {
+        "default": "Alicia",
+        "description": "The voice to use for speech generation. Choose a preset voice name, or enter any ElevenLabs voice ID.",
+        "minLength": 1,
+        "type": "string",
+        "x-placeholder": "Please input your custom voice ID",
+        "x-suggestions": [
+          "Alicia",
+          "Aria",
+          "Callum",
+          "Charlotte",
+          "Adam",
+          "Bella",
+          "Wyatt",
+          "Sawyer",
+          "Baxter",
+          "Caleb",
+          "Finley",
+          "Eldrin",
+          "Kaelen",
+          "Jade",
+          "Elara",
+          "Lawrence",
+          "Florence",
+          "Maisie",
+          "Elowen",
+          "Darian",
+          "Talia",
+          "Warren",
+          "Eddie"
+        ],
+        "x-ui-component": "command"
+      }
+    },
+    "required": ["text", "voice_id"],
+    "type": "object",
+    "x-order-properties": ["text", "voice_id", "stability", "similarity"]
+  },
+  "pageUrl": "https://wavespeed.ai/models/elevenlabs/eleven-v4",
+  "page": {
+    "model_uuid": "elevenlabs/eleven-v4",
+    "base_price": 80000,
+    "discount_rate": 100,
+    "formula_shape": "4aadf7631e4bee2f",
+    "variable_price": true,
+    "price_unit": "run",
+    "price_inputs": ["text"]
+  },
+  "llmsPricing": "Pricing is **$0.08 per 1,000 input characters** (`text` of 1,000 characters), prorated according to the actual length of `text`.",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 100,
+  "quotes": [
+    {
+      "text": "a",
+      "voice_id": "Alicia",
+      "characters": 1,
+      "price": 8e-5,
+      "discounted_price": 8e-5
+    },
+    {
+      "text": "Hello.",
+      "voice_id": "Alicia",
+      "characters": 6,
+      "price": 0.00048,
+      "discounted_price": 0.00048
+    },
+    {
+      "text": "Hello.",
+      "voice_id": "Aria",
+      "characters": 6,
+      "price": 0.00048,
+      "discounted_price": 0.00048
+    },
+    {
+      "text": "Hello.",
+      "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+      "characters": 6,
+      "price": 0.00048,
+      "discounted_price": 0.00048
+    },
+    {
+      "text": "Hello.",
+      "voice_id": "Alicia",
+      "stability": 0,
+      "similarity": 1,
+      "characters": 6,
+      "price": 0.00048,
+      "discounted_price": 0.00048
+    },
+    {
+      "text": "1234567890",
+      "voice_id": "Alicia",
+      "characters": 10,
+      "price": 0.0008,
+      "discounted_price": 0.0008
+    },
+    {
+      "text": "[laughing] Hi!",
+      "voice_id": "Alicia",
+      "characters": 14,
+      "price": 0.00112,
+      "discounted_price": 0.00112
+    },
+    {
+      "text": "\u4f60\u597d",
+      "voice_id": "Alicia",
+      "characters": 2,
+      "price": 0.00016,
+      "discounted_price": 0.00016
+    },
+    {
+      "text": "\ud83d\ude00",
+      "voice_id": "Alicia",
+      "characters": 1,
+      "price": 8e-5,
+      "discounted_price": 8e-5
+    },
+    {
+      "repeat": "a",
+      "characters": 100,
+      "voice_id": "Alicia",
+      "price": 0.008,
+      "discounted_price": 0.008
+    },
+    {
+      "repeat": "a",
+      "characters": 1000,
+      "voice_id": "Alicia",
+      "price": 0.08,
+      "discounted_price": 0.08
+    },
+    {
+      "repeat": "\ud83d\ude00",
+      "characters": 5001,
+      "voice_id": "Alicia",
+      "price": 0.40008,
+      "discounted_price": 0.40008
+    },
+    {
+      "repeat": "a",
+      "characters": 10000,
+      "voice_id": "Alicia",
+      "price": 0.8,
+      "discounted_price": 0.8
+    },
+    {
+      "repeat": "\ud83d\ude00",
+      "characters": 10000,
+      "voice_id": "Alicia",
+      "price": 0.8,
+      "discounted_price": 0.8
+    }
+  ],
+  "refused": [
+    {
+      "case": "empty text",
+      "text": "",
+      "status": 400,
+      "code": 400,
+      "message": "field \"text\" must be at least 1 character(s), got string \"\"; please provide a longer value"
+    },
+    {
+      "case": "missing text",
+      "status": 400,
+      "code": 4005,
+      "message": "Failed to retrieve model pricing."
+    },
+    {
+      "case": "10001 ASCII characters",
+      "repeat": "a",
+      "characters": 10001,
+      "status": 400,
+      "code": 400,
+      "message": "field \"text\" must be at most 10000 character(s), got string \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\" (truncated, length=10001); please provide a shorter value"
+    },
+    {
+      "case": "10001 emoji code points",
+      "repeat": "\ud83d\ude00",
+      "characters": 10001,
+      "status": 400,
+      "code": 400,
+      "message": "field \"text\" must be at most 10000 character(s), got string \"\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\" (truncated, length=40004); please provide a shorter value"
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "missing voice_id",
+      "status": 200,
+      "price": 0.00048
+    },
+    {
+      "case": "empty voice_id",
+      "status": 200,
+      "price": 0.00048
+    },
+    {
+      "case": "stability 2",
+      "status": 200,
+      "price": 0.00048
+    },
+    {
+      "case": "similarity -0.1",
+      "status": 200,
+      "price": 0.00048
+    }
+  ]
+}

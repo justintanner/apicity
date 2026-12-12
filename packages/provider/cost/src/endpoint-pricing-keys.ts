@@ -684,6 +684,7 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
     "bytedance/seedream-v5.5/edit",
   "wavespeed POST api.v3.bytedance.seedreamV5p5.layerDecomposition":
     "bytedance/seedream-v5.5/layer-decomposition",
+  "wavespeed POST api.v3.elevenlabs.elevenV4": "elevenlabs/eleven-v4",
   "wavespeed POST api.v3.elevenlabs.elevenV4Turbo":
     "elevenlabs/eleven-v4-turbo",
   "wavespeed POST api.v3.elevenlabs.scribeV3": "elevenlabs/scribe-v3",

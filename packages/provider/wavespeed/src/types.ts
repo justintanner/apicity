@@ -34,6 +34,7 @@ import type {
   WaveSpeedBytedanceSeedreamV5p5RequestSchema,
   WaveSpeedBytedanceSeedreamV5p5EditRequestSchema,
   WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequestSchema,
+  WaveSpeedElevenlabsElevenV4RequestSchema,
   WaveSpeedElevenlabsElevenV4TurboRequestSchema,
   WaveSpeedElevenlabsScribeV3RequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema,
@@ -1518,6 +1519,21 @@ export interface WaveSpeedMicrosoftNamespace {
   maiImage2p7: WaveSpeedMicrosoftMaiImage2p7Namespace;
   maiImage2p7Flash: WaveSpeedMicrosoftMaiImage2p7FlashNamespace;
 }
+export type WaveSpeedElevenlabsElevenV4Request = z.input<
+  typeof WaveSpeedElevenlabsElevenV4RequestSchema
+>;
+
+/**
+ * A model submit answers at once; poll `api.v3.predictions.result`, whose
+ * completed `outputs` hold the URL of the synthesized speech audio.
+ */
+export interface WaveSpeedElevenlabsElevenV4Method {
+  (
+    request: WaveSpeedElevenlabsElevenV4Request,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedElevenlabsElevenV4RequestSchema;
+}
 export type WaveSpeedElevenlabsElevenV4TurboRequest = z.input<
   typeof WaveSpeedElevenlabsElevenV4TurboRequestSchema
 >;
@@ -1549,6 +1565,7 @@ export interface WaveSpeedElevenlabsScribeV3Method {
   schema: typeof WaveSpeedElevenlabsScribeV3RequestSchema;
 }
 export interface WaveSpeedElevenlabsNamespace {
+  elevenV4: WaveSpeedElevenlabsElevenV4Method;
   elevenV4Turbo: WaveSpeedElevenlabsElevenV4TurboMethod;
   scribeV3: WaveSpeedElevenlabsScribeV3Method;
 }

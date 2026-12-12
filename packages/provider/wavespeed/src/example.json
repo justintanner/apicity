@@ -361,6 +361,15 @@
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.elevenlabs.elevenV4": {
+    "source": "wavespeed/elevenlabs-eleven-v4",
+    "payload": {
+      "text": "Hello.",
+      "voice_id": "Alicia"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST api.v3.elevenlabs.elevenV4Turbo": {
     "source": "wavespeed/elevenlabs-eleven-v4-turbo",
     "payload": {

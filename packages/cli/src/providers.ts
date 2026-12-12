@@ -298,6 +298,12 @@ export const PROVIDERS: Record<string, ProviderSpec> = {
     importPath: "@apicity/wavespeed",
     factoryName: "createWaveSpeed",
   },
+  agnes: {
+    envVar: "AGNES_AI_API_KEY",
+    optionKey: "apiKey",
+    importPath: "@apicity/agnes",
+    factoryName: "createAgnes",
+  },
   thesportsdb: {
     envVar: "THESPORTSDB_API_KEY",
     optionKey: "apiKey",

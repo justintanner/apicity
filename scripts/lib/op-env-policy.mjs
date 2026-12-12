@@ -90,6 +90,7 @@ export const OP_ENV_POLICY = Object.freeze({
   OMKAR_API_KEY: credential(),
   WAVESPEED_API_KEY: credential(),
   NUNCHUX_API_KEY: credential(),
+  AGNES_AI_API_KEY: credential(),
   QUO_API_KEY: credential(),
 
   S3_ACCESS_KEY_ID: credential(),

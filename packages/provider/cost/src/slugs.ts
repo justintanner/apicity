@@ -1293,6 +1293,7 @@ export const MODEL_SLUGS = {
     "heygen/voice": "heygenvoice",
     "heygen/voice/turbo": "heygenvoicet",
     "mureka-ai/mureka-v9.5/generate-bgm": "mureka",
+    "mureka-ai/mureka-v9.5/generate-song": "mureka",
   },
 } as const;
 
@@ -2587,6 +2588,7 @@ export const MODEL_DISPLAY = {
     "heygen/voice": "HeyGen Voice",
     "heygen/voice/turbo": "HeyGen Voice Turbo",
     "mureka-ai/mureka-v9.5/generate-bgm": "Mureka V9.5 BGM",
+    "mureka-ai/mureka-v9.5/generate-song": "Mureka V9.5 Song",
   },
 } as const;
 

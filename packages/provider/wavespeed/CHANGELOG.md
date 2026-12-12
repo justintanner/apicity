@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.murekaAi.murekaV9p5.generateSong` as a leaf on the `api.v3.murekaAi.murekaV9p5` namespace (`WaveSpeedMurekaAiMurekaV9p5GenerateSongMethod`, `WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema`) for Mureka V9.5 lyrics-based song generation: required `lyrics` (1–5,000 characters), optional `prompt` (up to 1,024 characters), optional `gender` (`female` or `male`), optional `output_format` (`mp3`, `wav` or `flac`, default `mp3`), and optional Mureka uploaded file IDs (`reference_id`, `vocal_id`, `melody_id`). One request returns one song. (ac-5dlz55)
+
 - Add `api.v3.heygen.voice.turbo` as a leaf on the `api.v3.heygen.voice` callable namespace (`WaveSpeedHeygenVoiceTurboMethod`, `WaveSpeedHeygenVoiceTurboRequestSchema`, the same fields as `api.v3.heygen.voice`, since WaveSpeed publishes an identical request schema) for HeyGen Voice Turbo text-to-speech and instant voice cloning: required `text` (1–5,000 characters), optional `voice` (24 public voices, default `Jonah`), optional `reference_audio` (public HTTP(S) recording of a single speaker to clone; only the first 3 minutes are used), optional `language` (39 language codes), and optional `expressiveness_boost` (0–1, default 1). (ac-l2oonf)
 
 - Add `api.v3.murekaAi.murekaV9p5.generateBgm` for Mureka V9.5 background-music generation, declaring the `api.v3.murekaAi` and `api.v3.murekaAi.murekaV9p5` namespaces (`WaveSpeedMurekaAiNamespace`, `WaveSpeedMurekaAiMurekaV9p5Namespace`, `WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema`): required `prompt` (1–1,024 characters) and optional `output_format` (`mp3`, `wav` or `flac`, default `mp3`). One request returns one track. (ac-0zbazh)

@@ -3598,3 +3598,51 @@ export const WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema = z.object({
 export const WaveSpeedHeygenVoiceTurboRequestSchema = z.object(
   WaveSpeedHeygenVoiceRequestSchema.shape
 );
+
+// mureka-ai/mureka-v9.5/generate-song, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/mureka-ai/mureka-v9.5/generate-song,
+// read 2026-12-12). One request returns one vocal song. The schema sets no
+// maxLength on `lyrics` or `prompt`; their descriptions name Mureka's official
+// 5,000-character lyrics limit and 1,024-character style prompt limit. The
+// model's price takes no inputs, so the free /api/v3/model/price quote
+// validates none of these fields.
+export const WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema = z.object({
+  lyrics: z
+    .string()
+    .min(1)
+    .max(5000)
+    .describe(
+      "Lyrics for the generated song. Mureka's official limit is 5,000 characters."
+    ),
+  prompt: z
+    .string()
+    .max(1024)
+    .optional()
+    .describe(
+      "Optional style prompt describing the song's music style, mood, and instrumentation. Mureka's official limit is 1,024 characters."
+    ),
+  gender: z
+    .enum(["female", "male"])
+    .optional()
+    .describe(
+      "Optional vocal gender preference. Leave unset to omit this parameter."
+    ),
+  output_format: z
+    .enum(["mp3", "wav", "flac"])
+    .optional()
+    .describe(
+      "Audio format of the song WaveSpeed re-uploads to its CDN. WaveSpeed default: `mp3`."
+    ),
+  reference_id: z
+    .string()
+    .optional()
+    .describe("Optional Mureka uploaded reference file ID."),
+  vocal_id: z
+    .string()
+    .optional()
+    .describe("Optional Mureka uploaded vocal file ID."),
+  melody_id: z
+    .string()
+    .optional()
+    .describe("Optional Mureka uploaded melody file ID."),
+});

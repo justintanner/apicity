@@ -36,6 +36,7 @@ import type {
   WaveSpeedElevenlabsElevenV4TurboRequest,
   WaveSpeedElevenlabsScribeV3Request,
   WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequest,
+  WaveSpeedMurekaAiMurekaV9p5GenerateSongRequest,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequest,
   WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequest,
   WaveSpeedGoogleGeminiOmni1p2FlashReferenceToVideoRequest,
@@ -138,6 +139,7 @@ import {
   WaveSpeedElevenlabsElevenV4TurboRequestSchema,
   WaveSpeedElevenlabsScribeV3RequestSchema,
   WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema,
+  WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p2FlashReferenceToVideoRequestSchema,
@@ -2140,6 +2142,25 @@ export function createWaveSpeed(
               },
               {
                 schema: WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema,
+              }
+            ),
+            // sig-ok: version dots become "p" (fal dot rule)
+            // POST https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.5/generate-song
+            // Docs: https://wavespeed.ai/models/mureka-ai/mureka-v9.5/generate-song
+            generateSong: Object.assign(
+              async (
+                body: WaveSpeedMurekaAiMurekaV9p5GenerateSongRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/mureka-ai/mureka-v9.5/generate-song",
+                  body,
+                  signal
+                );
+              },
+              {
+                schema: WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema,
               }
             ),
           },

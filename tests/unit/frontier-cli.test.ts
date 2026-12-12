@@ -1049,6 +1049,9 @@ describe("apicity frontier", () => {
       /^4\s+Mureka V9\.5\s+1104\s+fal\s+mureka\.api\.generate\.song\s+-\s+0\.03-0\.5 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
+      /^4\s+Mureka V9\.5\s+1104\s+wavespeed\s+api\.v3\.murekaAi\.murekaV9p5\.generateSong\s+-\s+0\.225 USD\/generation\s+no$/m
+    );
+    expect(table).toMatch(
       /^6\s+Mureka V9\s+1061\s+fal\s+mureka\.api\.generate\.song\s+-\s+0\.03-0\.5 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
@@ -1106,6 +1109,7 @@ describe("apicity frontier", () => {
       "Suno v6",
       "Suno v6-mini",
       "Mureka V9.5",
+      "Mureka V9.5",
       "Mureka V9",
       "Lyria 3.5",
       "Eleven Music v2.5",
@@ -1130,6 +1134,14 @@ describe("apicity frontier", () => {
       }),
     });
     expect(envelope.data[3]).toMatchObject({
+      rank: 4,
+      model: "Mureka V9.5",
+      elo: 1104,
+      provider: "wavespeed",
+      dotPath: "api.v3.murekaAi.murekaV9p5.generateSong",
+      price: { unit: "generations", min: 0.225, max: 0.225 },
+    });
+    expect(envelope.data[4]).toMatchObject({
       rank: 6,
       model: "Mureka V9",
       elo: 1061,
@@ -1142,7 +1154,7 @@ describe("apicity frontier", () => {
         max: 0.5,
       }),
     });
-    expect(envelope.data[6]).toMatchObject({
+    expect(envelope.data[7]).toMatchObject({
       rank: 10,
       model: "Eleven Music v2",
       elo: 1007,

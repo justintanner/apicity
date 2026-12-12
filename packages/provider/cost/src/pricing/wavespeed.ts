@@ -2324,4 +2324,21 @@ export const wavespeed: Record<string, ModelPricing> = {
     rates: { "": 0.000005 },
     source: source("heygen/voice/turbo", "2026-12-11"),
   },
+  // base_price 225000 micros, min_price 225000, discount_rate 100 on
+  // 2026-12-11 (survey catalog) and 2026-12-12 (model page). The page record
+  // is fixed-price (variable_price false, price_unit "run", no price_inputs),
+  // and llms.txt prices one song at $0.225 with no charges for gender,
+  // output_format, reference_id, vocal_id, or melody_id. Free quotes
+  // (POST /api/v3/model/price) read 2026-12-12 returned $0.225 for the
+  // recorded lyrics, 1- and 5,000-character lyrics, optional prompt (short
+  // and 1,024-character), gender (female, male), each output_format (mp3,
+  // wav, flac), and reference/vocal/melody IDs. One request returns one song.
+  "mureka-ai/mureka-v9.5/generate-song": {
+    kind: "perUnit",
+    unit: "generations",
+    units: () => 1,
+    select: [],
+    rates: { "": 0.225 },
+    source: source("mureka-ai/mureka-v9.5/generate-song", "2026-12-11"),
+  },
 };

@@ -58,6 +58,7 @@ import {
   WaveSpeedMicrosoftMaiImage2p7FlashEditRequestSchema,
   WaveSpeedMicrosoftMaiImage2p7TextToImageRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema,
+  WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema,
   WaveSpeedMinimaxH3ImageToVideoRequestSchema,
   WaveSpeedMinimaxH3ReferenceToVideoRequestSchema,
   WaveSpeedMinimaxH3TextToVideoRequestSchema,
@@ -4811,9 +4812,9 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-bgm", () => {
     const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
 
     expect(Object.keys(wavespeed.api.v3.murekaAi)).toEqual(["murekaV9p5"]);
-    expect(Object.keys(wavespeed.api.v3.murekaAi.murekaV9p5)).toEqual([
-      "generateBgm",
-    ]);
+    expect(Object.keys(wavespeed.api.v3.murekaAi.murekaV9p5)).toEqual(
+      expect.arrayContaining(["generateBgm"])
+    );
     const generateBgm = wavespeed.api.v3.murekaAi.murekaV9p5.generateBgm;
     expect(typeof generateBgm).toBe("function");
     expect(generateBgm.schema).toBe(schema);
@@ -5042,5 +5043,139 @@ describe("wavespeed heygen/voice/turbo", () => {
     ] as const) {
       expect(schema.safeParse(payload).success, label).toBe(false);
     }
+  });
+});
+
+describe("wavespeed mureka-ai/mureka-v9.5/generate-song", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/mureka-ai-mureka-v9-5-generate-song-2026-12-12.json",
+      "utf8"
+    )
+  ) as {
+    request_schema: {
+      additionalProperties: boolean;
+      required: string[];
+      "x-order-properties": string[];
+      properties: {
+        lyrics: { type: string; minLength: number; description: string };
+        prompt: { type: string; description: string };
+        gender: { type: string; enum: string[] };
+        output_format: { type: string; default: string; enum: string[] };
+        reference_id: { type: string };
+        vocal_id: { type: string };
+        melody_id: { type: string };
+      };
+    };
+    unvalidated: { case: string; status: number; price: number }[];
+  };
+  const catalog = evidence.request_schema;
+  const schema = WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema;
+  const RECORDED = { lyrics: "La la la" };
+
+  it("attaches api.v3.murekaAi.murekaV9p5.generateSong matching the published schema", async () => {
+    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
+    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
+
+    expect(Object.keys(wavespeed.api.v3.murekaAi.murekaV9p5)).toEqual(
+      expect.arrayContaining(["generateBgm", "generateSong"])
+    );
+    const generateSong = wavespeed.api.v3.murekaAi.murekaV9p5.generateSong;
+    expect(typeof generateSong).toBe("function");
+    expect(generateSong.schema).toBe(schema);
+    expect(catalog.additionalProperties).toBe(false);
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(
+      Object.entries(schema.shape)
+        .filter(([, field]) => !field.safeParse(undefined).success)
+        .map(([key]) => key)
+    ).toEqual(catalog.required);
+    expect(catalog.properties.lyrics).toMatchObject({
+      type: "string",
+      minLength: 1,
+    });
+    // The catalog sets no maxLength; descriptions name Mureka's limits.
+    expect(catalog.properties.lyrics).not.toHaveProperty("maxLength");
+    expect(catalog.properties.lyrics.description).toContain(
+      "up to 5000 characters"
+    );
+    expect(catalog.properties.prompt).toMatchObject({ type: "string" });
+    expect(catalog.properties.prompt).not.toHaveProperty("minLength");
+    expect(catalog.properties.prompt).not.toHaveProperty("maxLength");
+    expect(catalog.properties.prompt.description).toContain(
+      "up to 1024 characters"
+    );
+    expect(catalog.properties.gender).toMatchObject({
+      type: "string",
+      enum: ["female", "male"],
+    });
+    expect(schema.shape.gender.unwrap().options).toEqual(
+      catalog.properties.gender.enum
+    );
+    expect(catalog.properties.output_format).toMatchObject({
+      type: "string",
+      default: "mp3",
+      enum: ["mp3", "wav", "flac"],
+    });
+    expect(schema.shape.output_format.unwrap().options).toEqual(
+      catalog.properties.output_format.enum
+    );
+    expect(schema.parse(RECORDED)).toEqual(RECORDED);
+
+    await generateSong(RECORDED);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].url).toBe(
+      "https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9.5/generate-song"
+    );
+    expect(requests[0].init.method).toBe("POST");
+    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
+  });
+
+  it("pins the quote's unvalidated inputs, which the schema still refuses", () => {
+    expect(evidence.unvalidated).toEqual([
+      { case: "5001-character lyrics", status: 200, price: 0.225 },
+      { case: "1025-character prompt", status: 200, price: 0.225 },
+      { case: "off-list gender neutral", status: 200, price: 0.225 },
+      { case: "off-list output_format ogg", status: 200, price: 0.225 },
+      { case: "empty lyrics", status: 200, price: 0.225 },
+      { case: "missing lyrics", status: 200, price: 0.225 },
+    ]);
+    for (const [label, payload] of [
+      ["5001-character lyrics", { lyrics: "a".repeat(5001) }],
+      ["1025-character prompt", { ...RECORDED, prompt: "a".repeat(1025) }],
+      ["off-list gender", { ...RECORDED, gender: "neutral" }],
+      ["off-list output_format", { ...RECORDED, output_format: "ogg" }],
+      ["empty lyrics", { lyrics: "" }],
+      ["missing lyrics", {}],
+    ] as const) {
+      expect(schema.safeParse(payload).success, label).toBe(false);
+    }
+  });
+
+  it("accepts every enum value, optional IDs, and boundary lengths", () => {
+    for (const gender of catalog.properties.gender.enum) {
+      expect(schema.safeParse({ ...RECORDED, gender }).success, gender).toBe(
+        true
+      );
+    }
+    for (const output_format of catalog.properties.output_format.enum) {
+      expect(
+        schema.safeParse({ ...RECORDED, output_format }).success,
+        output_format
+      ).toBe(true);
+    }
+    expect(
+      schema.safeParse({
+        lyrics: "a".repeat(5000),
+        prompt: "a".repeat(1024),
+        gender: "female",
+        output_format: "flac",
+        reference_id: "ref_123",
+        vocal_id: "voc_123",
+        melody_id: "mel_123",
+      }).success
+    ).toBe(true);
+    expect(schema.safeParse({ lyrics: "a" }).success).toBe(true);
+    expect(schema.safeParse({ lyrics: 42 }).success).toBe(false);
   });
 });

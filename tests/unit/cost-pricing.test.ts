@@ -564,6 +564,35 @@ describe("PRICING data", () => {
     ]);
   });
 
+  it("openai prices gpt-live-1 and gpt-live-1.1 per voice second at the active rate", () => {
+    expect(PRICING.openai["gpt-live-1.1"]).toMatchObject({
+      kind: "perUnit",
+      unit: "seconds",
+      source: {
+        url: "https://developers.openai.com/api/docs/pricing",
+        asOf: "2026-12-11",
+      },
+    });
+    for (const model of ["gpt-live-1", "gpt-live-1.1"]) {
+      // A WebRTC create bills 15 s at initialization; the recorded session
+      // (live_u7_EuLnHp3oMkjlWjZIY7uKStKZrQ7x6ajr) closed with
+      // usage.seconds 15, active_seconds 15.
+      const estimate = computeEstimate({
+        provider: "openai",
+        payload: { model },
+        costHints: { durationSeconds: 15 },
+      });
+      expect(estimate.warnings, model).toEqual([]);
+      expect(estimate.usd, model).toBeCloseTo((15 * 0.05) / 60, 12);
+    }
+    const missing = computeEstimate({
+      provider: "openai",
+      payload: { model: "gpt-live-1.1" },
+    });
+    expect(missing.usd).toBe(0);
+    expect(missing.warnings.join(" ")).toContain("costHints.durationSeconds");
+  });
+
   it("alibaba prices qwen-audio-3.1-tts-flash per input and output token across Beijing, International, and EU scopes", () => {
     expect(PRICING.alibaba["qwen-audio-3.1-tts-flash"]).toMatchObject({
       kind: "tokens",

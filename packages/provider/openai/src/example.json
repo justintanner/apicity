@@ -160,6 +160,30 @@
     "tier": "expensive",
     "runByDefault": false
   },
+  "POST v1.live.sessions": {
+    "source": "openai/live-sessions",
+    "payload": {
+      "session": {
+        "model": "gpt-live-1",
+        "instructions": "Be concise.",
+        "delegation": {
+          "type": "responses",
+          "responses": {
+            "model": "gpt-6.2-astra",
+            "reasoning": {
+              "effort": "medium"
+            }
+          }
+        }
+      },
+      "transport": {
+        "type": "webrtc",
+        "sdp": "v=0\r\no=- 7777353878328894189 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r… <truncated 1699 chars>"
+      }
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST v1.moderations": {
     "source": "openai/moderations-hello",
     "payload": {

@@ -159,6 +159,18 @@ export type {
   OpenAiRealtimeCallRequest,
   OpenAiRealtimeCallRequestInput,
   OpenAiRealtimeCallParsedRequest,
+  OpenAiLiveModel,
+  OpenAiLiveTool,
+  OpenAiLiveToolChoice,
+  OpenAiLiveResponsesDelegationConfig,
+  OpenAiLiveDecisionQuestion,
+  OpenAiLiveDelegation,
+  OpenAiLiveInitialItem,
+  OpenAiLiveSessionConfig,
+  OpenAiLiveTransport,
+  OpenAiLiveSessionCreateRequest,
+  OpenAiLiveSessionCreateRequestInput,
+  OpenAiLiveSessionCreateParsedRequest,
   OpenAiVectorStoreExpirationPolicy,
   OpenAiVectorStoreAutoChunkingStrategy,
   OpenAiVectorStoreStaticChunkingStrategy,
@@ -1433,6 +1445,23 @@ export interface OpenAiRealtimeCallResponse {
   callId: string;
 }
 
+// POST /v1/live/sessions answers 201 Created. A WebRTC session returns the SDP
+// answer; an outbound SIP call returns before the callee answers, without SDP
+// or trunk credentials. The session id keys sideband connections.
+export interface OpenAiLiveWebrtcTransportResponse {
+  type: "webrtc";
+  sdp: string;
+}
+
+export interface OpenAiLiveSipTransportResponse {
+  type: "sip";
+}
+
+export interface OpenAiLiveSessionCreateResponse {
+  session: { id: string };
+  transport: OpenAiLiveWebrtcTransportResponse | OpenAiLiveSipTransportResponse;
+}
+
 // ---------------------------------------------------------------------------
 // Method interface types (endpoint shapes with .schema)
 // ---------------------------------------------------------------------------
@@ -1462,6 +1491,7 @@ import type {
   OpenAiConversationCreateRequest,
   OpenAiRealtimeClientSecretRequest,
   OpenAiRealtimeCallRequest,
+  OpenAiLiveSessionCreateRequest,
   OpenAiVectorStoreExpirationPolicy,
   OpenAiVectorStoreChunkingStrategy,
   OpenAiVectorStoreCreateRequest,
@@ -1664,6 +1694,14 @@ export interface OpenAiPostV1RealtimeCalls {
   hangup: OpenAiPostV1RealtimeCallsHangup;
 }
 
+export interface OpenAiPostV1LiveSessions {
+  (
+    req: OpenAiLiveSessionCreateRequest,
+    signal?: AbortSignal
+  ): Promise<OpenAiLiveSessionCreateResponse>;
+  schema: z.ZodType<OpenAiLiveSessionCreateRequest>;
+}
+
 export interface OpenAiPostV1Batches {
   (req: OpenAiBatchCreateRequest, signal?: AbortSignal): Promise<OpenAiBatch>;
   schema: z.ZodType<OpenAiBatchCreateRequest>;
@@ -1751,6 +1789,11 @@ export interface OpenAiPostV1RealtimeNamespace {
   calls: OpenAiPostV1RealtimeCalls;
 }
 
+// Live namespace for POST v1
+export interface OpenAiPostV1LiveNamespace {
+  sessions: OpenAiPostV1LiveSessions;
+}
+
 // POST v1 namespace
 export interface OpenAiPostV1Namespace {
   completions: OpenAiPostV1Completions;
@@ -1766,6 +1809,7 @@ export interface OpenAiPostV1Namespace {
   evals: OpenAiPostV1Evals;
   conversations: OpenAiPostV1Conversations;
   realtime: OpenAiPostV1RealtimeNamespace;
+  live: OpenAiPostV1LiveNamespace;
   vectorStores: OpenAiPostV1VectorStores;
   batches: OpenAiPostV1Batches & {
     cancel: OpenAiPostV1BatchesCancel;

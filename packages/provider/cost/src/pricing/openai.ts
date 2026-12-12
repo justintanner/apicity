@@ -707,6 +707,12 @@ export const openai: Record<string, ModelPricing> = {
   "gpt-4o-transcribe-diarize": perAudioMinute(0.006),
   "whisper-1": perAudioMinute(0.006),
   "gpt-live-1": perAudioMinute(0.05),
+  // GPT-Live-1.1 replaces gpt-live-1 (shutdown 2027-06-01) at the same active
+  // rate; standby ($0.02/min, WebRTC with inference paused) is not modelled.
+  "gpt-live-1.1": {
+    ...perAudioMinute(0.05),
+    source: { url: source.url, asOf: "2026-12-11" },
+  },
   "tts-1": perCharacter(15),
   "tts-1-hd": perCharacter(30),
 

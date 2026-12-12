@@ -17,8 +17,24 @@
     }
   ],
   "Gemini 4 Live (High)": [],
-  "GPT-Live-1 (Astra, medium)": [],
-  "GPT-Live-1 (Sol, low)": [],
+  "GPT-Live-1 (Astra, medium)": [
+    {
+      "provider": "openai",
+      "dotPath": "v1.live.sessions",
+      "modelId": "gpt-live-1",
+      "transport": "websocket",
+      "note": "Creates a GPT-Live WebRTC session (SDP offer in, SDP answer out); the board scores gpt-live-1 delegating to a Responses backend: session.delegation { type: \"responses\", responses: { model: \"gpt-6.2-astra\", reasoning: { effort: \"medium\" } } }. gpt-live-1 shuts down 2027-06-01; gpt-live-1.1 replaces it."
+    }
+  ],
+  "GPT-Live-1 (Sol, low)": [
+    {
+      "provider": "openai",
+      "dotPath": "v1.live.sessions",
+      "modelId": "gpt-live-1",
+      "transport": "websocket",
+      "note": "Creates a GPT-Live WebRTC session (SDP offer in, SDP answer out); the board scores gpt-live-1 delegating to a Responses backend: session.delegation { type: \"responses\", responses: { model: \"gpt-6.2-sol\", reasoning: { effort: \"low\" } } }. gpt-live-1 shuts down 2027-06-01; gpt-live-1.1 replaces it."
+    }
+  ],
   "Eleven Realtime v1 Max": [],
   "Gemini 3.8 Live Extended Thinking (High)": [],
   "Gemini 3.8 Live": [],

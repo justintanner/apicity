@@ -51,6 +51,8 @@ import {
   OpenAiRealtimeClientSecretResponse,
   OpenAiRealtimeCallRequest,
   OpenAiRealtimeCallResponse,
+  OpenAiLiveSessionCreateRequest,
+  OpenAiLiveSessionCreateResponse,
   OpenAiVectorStoreCreateRequest,
   OpenAiVectorStore,
   OpenAiVectorStoreListRequest,
@@ -120,6 +122,7 @@ import {
   OpenAiRealtimeClientSecretRequestSchema,
   OpenAiRealtimeCallRequestSchema,
   OpenAiRealtimeCallHangupRequestSchema,
+  OpenAiLiveSessionCreateRequestSchema,
   OpenAiVectorStoreCreateRequestSchema,
   OpenAiVectorStoreFileCreateRequestSchema,
   OpenAiVectorStoreSearchRequestSchema,
@@ -781,6 +784,25 @@ export function createOpenAi(opts: OpenAiOptions): OpenAiProvider {
         },
         {
           schema: OpenAiRealtimeClientSecretRequestSchema,
+        }
+      ),
+    },
+    live: {
+      // POST https://api.openai.com/v1/live/sessions
+      // Docs: https://developers.openai.com/api/reference/resources/live/methods/create
+      sessions: Object.assign(
+        async (
+          req: OpenAiLiveSessionCreateRequest,
+          signal?: AbortSignal
+        ): Promise<OpenAiLiveSessionCreateResponse> => {
+          return makeRequest<OpenAiLiveSessionCreateResponse>(
+            "/live/sessions",
+            jsonRequest(req),
+            signal
+          );
+        },
+        {
+          schema: OpenAiLiveSessionCreateRequestSchema,
         }
       ),
     },

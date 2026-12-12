@@ -25,6 +25,7 @@ import {
   OpenAiOrganizationCostsQuerySchema,
   OpenAiOrganizationProjectListQuerySchema,
   OpenAiOrganizationProjectRateLimitListQuerySchema,
+  OpenAiLiveSessionCreateRequestSchema,
 } from "@apicity/openai/zod";
 
 describe("OpenAI Zod schemas", () => {
@@ -760,6 +761,161 @@ describe("OpenAI Zod schemas", () => {
 
       expect(projects.success).toBe(true);
       expect(rateLimits.success).toBe(true);
+    });
+  });
+
+  describe("OpenAiLiveSessionCreateRequestSchema", () => {
+    const webrtc = { type: "webrtc", sdp: "v=0" } as const;
+    const parse = (session: Record<string, unknown>, transport: unknown) =>
+      OpenAiLiveSessionCreateRequestSchema.safeParse({ session, transport });
+
+    it("takes the listed GPT-Live ids and later versioned ones, not other models", () => {
+      for (const model of [
+        "gpt-live-1",
+        "gpt-live-1.1",
+        "gpt-live-2",
+        "gpt-live-1.1-2027-01-15",
+      ])
+        expect(parse({ model }, webrtc).success, model).toBe(true);
+      for (const model of [
+        "gpt-live-transcribe",
+        "gpt-realtime-2.1",
+        "gpt-live",
+        "gpt-live-1.1-preview",
+      ])
+        expect(parse({ model }, webrtc).success, model).toBe(false);
+      expect(parse({}, webrtc).success).toBe(false);
+    });
+
+    it("accepts the documented delegation, standby, and history settings", () => {
+      expect(
+        parse(
+          {
+            model: "gpt-live-1.1",
+            instructions: "Be concise.",
+            audio: { output: { voice: { id: "voice_123" } } },
+            delegation: {
+              type: "responses",
+              acknowledgement_delay_ms: 800,
+              responses: {
+                model: "gpt-6.2-sol",
+                reasoning: { effort: "low", summary: "auto" },
+                max_output_tokens: 16,
+                service_tier: "priority",
+                tools: [
+                  { type: "web_search" },
+                  { type: "function", name: "lookup_order" },
+                  { type: "mcp", server_url: "https://example.com/mcp" },
+                ],
+                tool_choice: {
+                  type: "allowed_tools",
+                  mode: "auto",
+                  tools: [{ type: "function", name: "lookup_order" }],
+                },
+              },
+            },
+            wake_policy: { type: "speech", vad_threshold: 0.5 },
+            idle_timeout_s: 5,
+            input: [
+              { role: "user", content: [{ type: "input_text", text: "Hi" }] },
+              {
+                role: "assistant",
+                content: [{ type: "output_text", text: "Hello" }],
+              },
+            ],
+            client: {
+              data_channel: {
+                allowed_client_events: ["session.input_audio.mute"],
+                allowed_server_events: [
+                  { type: "response.event", response_event: "response.done" },
+                ],
+              },
+            },
+          },
+          webrtc
+        ).success
+      ).toBe(true);
+      expect(
+        parse({ model: "gpt-live-1", delegation: null }, webrtc).success
+      ).toBe(true);
+      expect(
+        parse(
+          {
+            model: "gpt-live-1",
+            delegation: {
+              type: "decisions",
+              decisions: {
+                model: "gpt-6-luna",
+                questions: [{ type: "predicate", instructions: "Is it?" }],
+              },
+            },
+          },
+          webrtc
+        ).success
+      ).toBe(true);
+    });
+
+    it("refuses out-of-range settings the reference bounds", () => {
+      const refused: Array<Record<string, unknown>> = [
+        { idle_timeout_s: 4 },
+        { idle_timeout_s: 61 },
+        { wake_policy: { type: "speech", vad_threshold: 1.5 } },
+        { delegation: { type: "client", acknowledgement_delay_ms: 801 } },
+        {
+          delegation: {
+            type: "responses",
+            responses: { model: "gpt-6.2-astra", max_output_tokens: 15 },
+          },
+        },
+        {
+          input: [
+            {
+              role: "user",
+              content: [{ text: "one" }, { text: "two" }],
+            },
+          ],
+        },
+        { safety_identifier: "x".repeat(129) },
+      ];
+      for (const extra of refused)
+        expect(
+          parse({ model: "gpt-live-1", ...extra }, webrtc).success,
+          JSON.stringify(extra)
+        ).toBe(false);
+      expect(
+        parse({ model: "gpt-live-1" }, { type: "webrtc", sdp: "" }).success
+      ).toBe(false);
+    });
+
+    it("validates an outbound SIP call's E.164 numbers and sips trunk", () => {
+      const sip = (overrides: Record<string, unknown> = {}) => ({
+        type: "sip",
+        destination: "+14155550123",
+        trunk: {
+          provider_url: "sips:sip.example.com:5061",
+          auth: { type: "digest", username: "u", password: "p" },
+          caller_number: "+14155550100",
+          audio_codec_preferences: ["opus", "PCMU"],
+        },
+        ...overrides,
+      });
+      expect(parse({ model: "gpt-live-1.1" }, sip()).success).toBe(true);
+      expect(
+        parse({ model: "gpt-live-1.1" }, sip({ destination: "4155550123" }))
+          .success
+      ).toBe(false);
+      expect(
+        parse(
+          { model: "gpt-live-1.1" },
+          sip({
+            trunk: {
+              provider_url: "sip:sip.example.com",
+              auth: { type: "digest", username: "u", password: "p" },
+              caller_number: "+14155550100",
+            },
+          })
+        ).success
+      ).toBe(false);
     });
   });
 });

@@ -2728,14 +2728,30 @@ export const FRONTIER = {
         model: "GPT-Live-1 (Astra, medium)",
         creator: "OpenAI",
         score: 83.3,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "openai",
+            dotPath: "v1.live.sessions",
+            modelId: "gpt-live-1",
+            transport: "websocket",
+            note: 'Creates a GPT-Live WebRTC session (SDP offer in, SDP answer out); the board scores gpt-live-1 delegating to a Responses backend: session.delegation { type: "responses", responses: { model: "gpt-6.2-astra", reasoning: { effort: "medium" } } }. gpt-live-1 shuts down 2027-06-01; gpt-live-1.1 replaces it.',
+          },
+        ],
       },
       {
         rank: 6,
         model: "GPT-Live-1 (Sol, low)",
         creator: "OpenAI",
         score: 82.5,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "openai",
+            dotPath: "v1.live.sessions",
+            modelId: "gpt-live-1",
+            transport: "websocket",
+            note: 'Creates a GPT-Live WebRTC session (SDP offer in, SDP answer out); the board scores gpt-live-1 delegating to a Responses backend: session.delegation { type: "responses", responses: { model: "gpt-6.2-sol", reasoning: { effort: "low" } } }. gpt-live-1 shuts down 2027-06-01; gpt-live-1.1 replaces it.',
+          },
+        ],
       },
       {
         rank: 7,

@@ -6,7 +6,7 @@
 
 OpenAI / GPT provider for chat completions.
 
-Realtime voice over WebRTC: `openai.post.v1.realtime.calls({ sdp, session })` sends the browser's SDP offer and resolves to the SDP answer plus the `callId` (from the `Location` header). The `@apicity/openai/realtime` subpath exports `connectOpenAiRealtime`, which opens a server-side WebSocket to that call (`callId`) or to a new session (`model`): `send()` client events such as `session.update`, and receive server events through `onEvent`. `openai.post.v1.realtime.calls.hangup(callId)` ends the call.
+Realtime voice over WebRTC: `openai.post.v1.realtime.calls({ sdp, session })` sends the browser's SDP offer and resolves to the SDP answer plus the `callId` (from the `Location` header). The `@apicity/openai/realtime` subpath exports `connectOpenAiRealtime`, which opens a server-side WebSocket to that call (`callId`) or to a new session (`model`): `send()` client events such as `session.update`, and receive server events through `onEvent`. `openai.post.v1.realtime.calls.hangup(callId)` ends the call. GPT-Live (`gpt-live-1.1`, and `gpt-live-1` until 2027-06-01): `openai.post.v1.live.sessions({ session, transport })` creates a Live session from a WebRTC SDP offer, or places an outbound SIP call, and resolves to `session.id` plus the SDP answer. A WebRTC create bills 15 seconds of voice at initialization, credited once the session runs.
 
 Runtime dependencies:
 
@@ -31,7 +31,7 @@ const openai = createOpenAi({ apiKey: process.env.OPENAI_API_KEY! });
 
 ## API Reference
 
-64 endpoints across 19 groups. Each method mirrors an upstream URL path.
+65 endpoints across 20 groups. Each method mirrors an upstream URL path.
 
 ### audio
 
@@ -633,6 +633,25 @@ Cost tier: <code>expensive</code>
 
 ```typescript
 const res = await openai.post.v1.images.variations({ /* ... */ });
+```
+
+Source: [`packages/provider/openai/src/openai.ts`](src/openai.ts)
+
+</details>
+
+### live
+
+<details>
+<summary><code>POST</code> <b><code>openai.v1.live.sessions</code></b></summary>
+
+<code>POST https://api.openai.com/v1/live/sessions</code>
+
+Cost tier: <code>expensive</code>
+
+[Upstream docs ↗](https://developers.openai.com/api/reference/resources/live/methods/create)
+
+```typescript
+const res = await openai.post.v1.live.sessions({ /* ... */ });
 ```
 
 Source: [`packages/provider/openai/src/openai.ts`](src/openai.ts)

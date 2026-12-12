@@ -114,7 +114,7 @@ console.log(result.video.file_size);
 
 ## API Reference
 
-329 endpoints across 57 groups. Each method mirrors an upstream URL path.
+330 endpoints across 57 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -1735,6 +1735,23 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await fal.run.falAi.elevenlabs.speechToText.scribeV2({ /* ... */ });
+```
+
+Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>fal.falAi.lyria3.pro</code></b></summary>
+
+<code>POST https://fal.run/fal-ai/lyria3/pro</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://fal.ai/models/fal-ai/lyria3/pro/api)
+
+```typescript
+const res = await fal.run.falAi.lyria3.pro({ /* ... */ });
 ```
 
 Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)

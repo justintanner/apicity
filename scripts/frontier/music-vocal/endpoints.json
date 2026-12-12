@@ -53,7 +53,14 @@
       "note": "Prompt only: describe the vocals and lyrics in the prompt; there is no lyrics field."
     }
   ],
-  "Lyria 3 Pro": [],
+  "Lyria 3 Pro": [
+    {
+      "provider": "fal",
+      "dotPath": "falAi.lyria3.pro",
+      "pricingKey": "fal-ai/lyria3/pro",
+      "note": "Prompt only: describe the vocals and lyrics in the prompt; there is no lyrics field."
+    }
+  ],
   "Eleven Music v2.5": [
     {
       "provider": "fal",

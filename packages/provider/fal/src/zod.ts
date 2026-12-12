@@ -21405,7 +21405,52 @@ export type FalAlibabaQwenAudio3p1TtsPlusParsedRequest = z.output<
   typeof FalAlibabaQwenAudio3p1TtsPlusRequestSchema
 >;
 
+// Google Lyria 3 Pro via fal: full-length music generation from text or image prompts.
+// Pinned to the live queue OpenAPI Lyria3ProInput read on 2026-12-11 and 2026-12-12
+// (sha256 f4604689a493fa1a5e29fa76bff97129e7c82a9d94e912ff20ce20db4ce09687).
+// Field order follows x-fal-order-properties. Free 422 pairing probes confirmed
+// every bound: missing/null/empty/numeric/5001-char prompt, non-empty/null/numeric
+// negative_prompt (rejected with "Negative prompting is not supported by Lyria 3."),
+// numeric image_url, and null/"maybe" enable_safety_checker were refused; 1-char
+// and 5000-char prompt, empty negative_prompt, null/empty/string image_url, and
+// boolean enable_safety_checker passed, and unknown fields were ignored.
+// Docs: https://fal.ai/models/fal-ai/lyria3/pro/api
+export const FalLyria3ProRequestSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .max(5000)
+    .describe(
+      "The text prompt describing the music you want to generate. Include genre, mood, instrumentation, tempo, and vocal style for best results. Lyria 3 supports vocals, lyrics, and multi-language generation."
+    ),
+  negative_prompt: z
+    .string()
+    .default("")
+    .refine((value) => value.length === 0, {
+      message: "Negative prompting is not supported by Lyria 3.",
+    })
+    .describe(
+      "Deprecated. Negative prompting is not supported by Lyria 3; non-empty values are rejected."
+    ),
+  image_url: z
+    .string()
+    .nullish()
+    .describe(
+      "Optional image URL to use as inspiration for music generation. The model will create music that matches the mood and theme of the image."
+    ),
+  enable_safety_checker: z
+    .boolean()
+    .default(true)
+    .describe("Authorized callers may set false to request relaxed screening."),
+});
+export type FalLyria3ProRequest = z.input<typeof FalLyria3ProRequestSchema>;
+export type FalLyria3ProRequestInput = FalLyria3ProRequest;
+export type FalLyria3ProParsedRequest = z.output<
+  typeof FalLyria3ProRequestSchema
+>;
+
 export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
+  "fal-ai/lyria3/pro": FalLyria3ProRequestSchema,
   "alibaba/qwen-audio-3.1-tts/plus": FalAlibabaQwenAudio3p1TtsPlusRequestSchema,
   "sand-ai/magi-2/image-to-video": FalSandAiMagi2ImageToVideoRequestSchema,
   "sand-ai/magi-2/reference-to-video":

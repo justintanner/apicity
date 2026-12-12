@@ -4016,6 +4016,20 @@ export const fal: Record<string, ModelPricing> = {
     source: source("google/lyria-3.5", "2026-10-05"),
   },
 
+  // Google Lyria 3 Pro bills a flat $0.08 per generated audio (card and
+  // pricing API read on 2026-12-11 and 2026-12-12, unit "audios"). The
+  // recorded call ({ prompt: "Calm solo piano instrumental" }) billed
+  // x-fal-billable-units 1, $0.08, moving the wallet from 7.624876937 to
+  // 7.544876937 USD.
+  "fal-ai/lyria3/pro": {
+    kind: "perUnit",
+    unit: "generations",
+    units: () => 1,
+    select: [],
+    rates: { "": 0.08 },
+    source: source("fal-ai/lyria3/pro", "2026-12-11"),
+  },
+
   "meshy/v7.1/multi-image-to-3d": meshyV71(
     "meshy/v7.1/multi-image-to-3d",
     "2026-10-05"

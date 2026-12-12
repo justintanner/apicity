@@ -414,7 +414,7 @@ from the same prompt, judged by validated private evaluators. Prices as of
 | 5    | Migu Music v1.0   | Migu       | 1088 | -                                                                  | not yet in apicity                                                                                                                                                                                                                                                                              |
 | 6    | Mureka V9         | Mureka     | 1061 | 0.03-0.5 USD/generation                                            | [fal `mureka.api.generate.song`](../packages/provider/fal/README.md#mureka)                                                                                                                                                                                                                     |
 | 7    | Lyria 3.5         | Google     | 1056 | 0.1 USD/generation                                                 | [fal `google.lyria3p5`](../packages/provider/fal/README.md#google)                                                                                                                                                                                                                              |
-| 8    | Lyria 3 Pro       | Google     | 1051 | 0.08 USD/generation                                                | [fal `falAi.lyria3.pro`](../packages/provider/fal/README.md#falai)                                                                                                                                                                                                                              |
+| 8    | Lyria 3 Pro       | Google     | 1051 | 0.08 USD/generation, 0.08 USD/generation                           | [fal `falAi.lyria3.pro`](../packages/provider/fal/README.md#falai), [wavespeed `api.v3.google.lyria3Pro.music`](../packages/provider/wavespeed/README.md#google)                                                                                                                                |
 | 9    | Eleven Music v2.5 | ElevenLabs | 1023 | 0.6 USD/generation                                                 | [fal `elevenlabs.music.v2p5`](../packages/provider/fal/README.md#elevenlabs)                                                                                                                                                                                                                    |
 | 10   | Eleven Music v2   | ElevenLabs | 1007 | 0.0025 USD/s                                                       | [elevenlabs `music_v2`](../packages/provider/elevenlabs/README.md#music)                                                                                                                                                                                                                        |
 
@@ -437,6 +437,9 @@ no lyrics field.
 Lyria 3 Pro: Prompt only: describe the vocals and lyrics in the prompt; there is
 no lyrics field.
 
+Lyria 3 Pro: Optional reference image; describe the vocals and lyrics in the
+prompt (there is no lyrics field). One track per run at a flat price.
+
 ## music-generation-instrumental (`music-instrumental`)
 
 [AA-Music-Instrumental v1.1](https://artificialanalysis.ai/music/leaderboard/instrumental),
@@ -445,18 +448,18 @@ Elo from blind pairwise comparisons of two tracks generated from the same
 prompt, judged by validated private evaluators. Prices as of 2026-10-05 and
 2026-12-11.
 
-| Rank | Model                | Creator      | Elo  | Price                         | apicity endpoints                                                                                                                                                                            |
-| ---- | -------------------- | ------------ | ---- | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1    | Suno v6              | Suno         | 1142 | 0.06 USD/generation           | [kie `ai-music-api/generate`](../packages/provider/kie/README.md#jobs)                                                                                                                       |
-| 2    | Suno v6-mini         | Suno         | 1108 | 0.06 USD/generation           | [kie `ai-music-api/generate`](../packages/provider/kie/README.md#jobs)                                                                                                                       |
-| 3    | Mureka V9.5          | Mureka       | 1081 | dynamic, 0.225 USD/generation | [fal `mureka.api.generate.instrumental`](../packages/provider/fal/README.md#mureka), [wavespeed `api.v3.murekaAi.murekaV9p5.generateBgm`](../packages/provider/wavespeed/README.md#murekaai) |
-| 4    | Mureka V9            | Mureka       | 1077 | dynamic, 0.07 USD/generation  | [fal `mureka.api.generate.instrumental`](../packages/provider/fal/README.md#mureka), [wavespeed `api.v3.murekaAi.murekaV9.generateBgm`](../packages/provider/wavespeed/README.md#murekaai)   |
-| 5    | Lyria 3 Pro          | Google       | 1075 | 0.08 USD/generation           | [fal `falAi.lyria3.pro`](../packages/provider/fal/README.md#falai)                                                                                                                           |
-| 6    | Lyria 3.5            | Google       | 1071 | 0.1 USD/generation            | [fal `google.lyria3p5`](../packages/provider/fal/README.md#google)                                                                                                                           |
-| 7    | Eleven Music         | ElevenLabs   | 1016 | 0.0025 USD/s                  | [elevenlabs `music_v1`](../packages/provider/elevenlabs/README.md#music)                                                                                                                     |
-| 8    | Eleven Music v2      | ElevenLabs   | 1007 | 0.0025 USD/s                  | [elevenlabs `music_v2`](../packages/provider/elevenlabs/README.md#music)                                                                                                                     |
-| 9    | Stable Audio 3 Large | Stability.ai | 1006 | -                             | not yet in apicity                                                                                                                                                                           |
-| 10   | MiniMax Music 2.5+   | MiniMax      | 1003 | -                             | not yet in apicity                                                                                                                                                                           |
+| Rank | Model                | Creator      | Elo  | Price                                    | apicity endpoints                                                                                                                                                                            |
+| ---- | -------------------- | ------------ | ---- | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Suno v6              | Suno         | 1142 | 0.06 USD/generation                      | [kie `ai-music-api/generate`](../packages/provider/kie/README.md#jobs)                                                                                                                       |
+| 2    | Suno v6-mini         | Suno         | 1108 | 0.06 USD/generation                      | [kie `ai-music-api/generate`](../packages/provider/kie/README.md#jobs)                                                                                                                       |
+| 3    | Mureka V9.5          | Mureka       | 1081 | dynamic, 0.225 USD/generation            | [fal `mureka.api.generate.instrumental`](../packages/provider/fal/README.md#mureka), [wavespeed `api.v3.murekaAi.murekaV9p5.generateBgm`](../packages/provider/wavespeed/README.md#murekaai) |
+| 4    | Mureka V9            | Mureka       | 1077 | dynamic, 0.07 USD/generation             | [fal `mureka.api.generate.instrumental`](../packages/provider/fal/README.md#mureka), [wavespeed `api.v3.murekaAi.murekaV9.generateBgm`](../packages/provider/wavespeed/README.md#murekaai)   |
+| 5    | Lyria 3 Pro          | Google       | 1075 | 0.08 USD/generation, 0.08 USD/generation | [fal `falAi.lyria3.pro`](../packages/provider/fal/README.md#falai), [wavespeed `api.v3.google.lyria3Pro.music`](../packages/provider/wavespeed/README.md#google)                             |
+| 6    | Lyria 3.5            | Google       | 1071 | 0.1 USD/generation                       | [fal `google.lyria3p5`](../packages/provider/fal/README.md#google)                                                                                                                           |
+| 7    | Eleven Music         | ElevenLabs   | 1016 | 0.0025 USD/s                             | [elevenlabs `music_v1`](../packages/provider/elevenlabs/README.md#music)                                                                                                                     |
+| 8    | Eleven Music v2      | ElevenLabs   | 1007 | 0.0025 USD/s                             | [elevenlabs `music_v2`](../packages/provider/elevenlabs/README.md#music)                                                                                                                     |
+| 9    | Stable Audio 3 Large | Stability.ai | 1006 | -                                        | not yet in apicity                                                                                                                                                                           |
+| 10   | MiniMax Music 2.5+   | MiniMax      | 1003 | -                                        | not yet in apicity                                                                                                                                                                           |
 
 Suno v6: Set input.model to "V6" and input.instrumental to true.
 
@@ -473,6 +476,9 @@ Mureka V9: Background music without vocals; set number_of_songs (1-3, default
 1), billed per track.
 
 Lyria 3 Pro: No instrumental switch: ask for no vocals in the prompt.
+
+Lyria 3 Pro: Optional reference image; ask for no vocals in the prompt (there is
+no instrumental switch). One track per run at a flat price.
 
 Lyria 3.5: No instrumental switch: ask for no vocals in the prompt.
 

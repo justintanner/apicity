@@ -2785,3 +2785,89 @@ describe("wavespeed mureka-ai/mureka-v9/generate-bgm", () => {
     expect(result.usd).toBeCloseTo(0.07, 9);
   });
 });
+
+describe("wavespeed google/lyria-3-pro/music", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/google-lyria-3-pro-music-2026-12-12.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    discount_rate: number;
+    page: {
+      base_price: number;
+      min_price: number;
+      variable_price: boolean;
+      price_unit: string;
+      price_inputs: string[];
+    };
+    llmsPricing: string;
+    quotes: {
+      case: string;
+      prompt?: string;
+      promptRepeat?: string;
+      promptCharacters?: number;
+      image?: string;
+      price: number;
+      discounted_price: number;
+    }[];
+    unvalidated: { case: string; status: number; price: number }[];
+  };
+
+  it("prices one track at the page's flat base price", () => {
+    expect(evidence.page).toMatchObject({
+      base_price: 80000,
+      min_price: 80000,
+      variable_price: false,
+      price_unit: "run",
+      price_inputs: [],
+    });
+    expect(evidence.page.base_price / 1e6).toBe(0.08);
+    expect(evidence.llmsPricing).toContain("$0.08");
+    expect(evidence.llmsPricing).toContain(
+      "Adding an optional reference image does not change the price."
+    );
+    expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
+      url: "https://wavespeed.ai/models/google/lyria-3-pro/music",
+      asOf: "2026-12-11",
+    });
+  });
+
+  // Free quotes (POST /api/v3/model/price) read 2026-12-12, list price.
+  it.each(evidence.quotes)(
+    "matches the $price quote for $case",
+    ({
+      prompt,
+      promptRepeat,
+      promptCharacters,
+      image,
+      price,
+      discounted_price,
+    }) => {
+      const result = estimate(evidence.model, {
+        prompt: prompt ?? promptRepeat!.repeat(promptCharacters!),
+        ...(image === undefined ? {} : { image }),
+      });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+      expect((result.usd * evidence.discount_rate) / 100).toBeCloseTo(
+        discounted_price,
+        9
+      );
+    }
+  );
+
+  it("quoted the flat price for bodies the schema refuses", () => {
+    expect(evidence.unvalidated).toHaveLength(7);
+    for (const item of evidence.unvalidated) {
+      expect(item, item.case).toMatchObject({ status: 200, price: 0.08 });
+    }
+  });
+
+  it("prices the recorded payload at $0.08", () => {
+    const result = estimate(evidence.model, { prompt: "Calm piano" });
+    expect(result.warnings).toEqual([]);
+    expect(result.usd).toBeCloseTo(0.08, 9);
+  });
+});

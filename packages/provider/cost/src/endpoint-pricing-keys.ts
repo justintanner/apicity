@@ -703,6 +703,7 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
     "google/gemini-omni-1.2-flash/text-to-video",
   "wavespeed POST api.v3.google.geminiOmni1p2Flash.videoEdit":
     "google/gemini-omni-1.2-flash/video-edit",
+  "wavespeed POST api.v3.google.lyria3Pro.music": "google/lyria-3-pro/music",
   "wavespeed POST api.v3.google.nanoBanana2p1.edit":
     "google/nano-banana-2.1/edit",
   "wavespeed POST api.v3.google.nanoBanana2p1.textToImage":

@@ -59,6 +59,12 @@
       "dotPath": "falAi.lyria3.pro",
       "pricingKey": "fal-ai/lyria3/pro",
       "note": "Prompt only: describe the vocals and lyrics in the prompt; there is no lyrics field."
+    },
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.google.lyria3Pro.music",
+      "pricingKey": "google/lyria-3-pro/music",
+      "note": "Optional reference image; describe the vocals and lyrics in the prompt (there is no lyrics field). One track per run at a flat price."
     }
   ],
   "Eleven Music v2.5": [

@@ -839,6 +839,9 @@ describe("apicity frontier", () => {
       /^3\s+HeyGen Voice\s+1187\s+fal\s+heygen\.heygenVoice\s+-\s+0\.00003 USD\/character/m
     );
     expect(table).toMatch(
+      /^3\s+HeyGen Voice\s+1187\s+wavespeed\s+api\.v3\.heygen\.voice\s+-\s+0\.000035 USD\/character/m
+    );
+    expect(table).toMatch(
       /^4\s+HeyGen Voice Turbo\s+1184\s+fal\s+heygen\.heygenVoice\.turbo\s+-\s+0\.000004 USD\/character/m
     );
     expect(table).toMatch(
@@ -883,9 +886,10 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(5);
+    expect(envelope.data).toHaveLength(6);
     expect(envelope.data.map((row) => row.model)).toEqual([
       "Qwen-Audio-3.1-TTS-Plus",
+      "HeyGen Voice",
       "HeyGen Voice",
       "HeyGen Voice Turbo",
       "Eleven v4",
@@ -922,6 +926,18 @@ describe("apicity frontier", () => {
       }),
     });
     expect(envelope.data[2]).toMatchObject({
+      rank: 3,
+      model: "HeyGen Voice",
+      elo: 1187,
+      provider: "wavespeed",
+      dotPath: "api.v3.heygen.voice",
+      price: expect.objectContaining({
+        unit: "characters",
+        min: 0.000035,
+        max: 0.000035,
+      }),
+    });
+    expect(envelope.data[3]).toMatchObject({
       rank: 4,
       model: "HeyGen Voice Turbo",
       elo: 1184,
@@ -933,7 +949,7 @@ describe("apicity frontier", () => {
         max: 0.000004,
       }),
     });
-    expect(envelope.data[3]).toMatchObject({
+    expect(envelope.data[4]).toMatchObject({
       rank: 8,
       model: "Eleven v4",
       elo: 1157,
@@ -946,7 +962,7 @@ describe("apicity frontier", () => {
         max: 0.00008,
       }),
     });
-    expect(envelope.data[4]).toMatchObject({
+    expect(envelope.data[5]).toMatchObject({
       rank: 10,
       model: "Eleven v4 Turbo",
       elo: 1156,

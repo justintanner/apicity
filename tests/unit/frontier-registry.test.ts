@@ -2255,6 +2255,9 @@ describe("frontier speech snapshots", () => {
     ).toBe(false);
     expect(falLeafClonesVoice(fal, "heygen.heygenVoice")).toBe(true);
     expect(falLeafClonesVoice(fal, "heygen.heygenVoice.turbo")).toBe(true);
+    expect(wavespeedLeafClonesVoice(wavespeed, "api.v3.heygen.voice")).toBe(
+      true
+    );
   });
 
   it("sorts KIE audio ids into the tts registry and checks ElevenLabs TTS schema support", () => {
@@ -2403,6 +2406,12 @@ describe("frontier speech snapshots", () => {
         dotPath: "heygen.heygenVoice",
         pricingKey: "heygen/heygen-voice",
         note: "Pass reference_audio_url to clone a single speaker (only the first 3 minutes are used); omitting it selects a public voice.",
+      },
+      {
+        provider: "wavespeed",
+        dotPath: "api.v3.heygen.voice",
+        pricingKey: "heygen/voice",
+        note: "Pass reference_audio to clone a single speaker (only the first 3 minutes are used); omitting it selects a public voice. Minimum charge is 1,000 characters ($0.035) per request.",
       },
     ]);
     expect(ttsClone.endpointMap["HeyGen Voice Turbo"]).toEqual([
@@ -3458,11 +3467,13 @@ describe("frontier generated registry", () => {
     expect(ttsSection).toContain("fal `google.gemini3p8FlashTts`");
     expect(ttsSection).toContain("kie `google/gemini-3-8-flash-tts`");
     expect(ttsSection).toContain("fal `heygen.heygenVoice`");
+    expect(ttsSection).toContain("wavespeed `api.v3.heygen.voice`");
     expect(ttsSection).toContain("fal `heygen.heygenVoice.turbo`");
     expect(ttsSection).toContain("0.00004 USD/character");
     expect(ttsSection).toContain("0.00008 USD/character");
     expect(ttsSection).toContain("0.000045 USD/character");
     expect(ttsSection).toContain("0.00003 USD/character");
+    expect(ttsSection).toContain("0.000035 USD/character");
     expect(ttsSection).toContain("0.000004 USD/character");
     expect(ttsSection).toContain("reference_audio_url");
     expect(ttsSection).toContain("v1.voices.add");
@@ -4028,6 +4039,7 @@ describe("frontier metrics, scores and transport", () => {
       ["tts", "openai", "v1.audio.transcriptions", false],
       ["tts-clone", "xai", "v1.customVoices", true],
       ["tts-clone", "fal", "heygen.heygenVoice", true],
+      ["tts-clone", "wavespeed", "api.v3.heygen.voice", true],
       ["tts-clone", "elevenlabs", "v1.music", false],
       ["s2s", "elevenlabs", "v1.speechToSpeech", true],
       ["s2s", "xai", "v1.realtime.clientSecrets", true],

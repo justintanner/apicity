@@ -1289,6 +1289,7 @@ export const MODEL_SLUGS = {
     "elevenlabs/eleven-v4": "elv4",
     "elevenlabs/eleven-v4-turbo": "elv4t",
     "elevenlabs/scribe-v3": "scribe3",
+    "heygen/voice": "heygenvoice",
   },
 } as const;
 
@@ -2579,6 +2580,7 @@ export const MODEL_DISPLAY = {
     "elevenlabs/eleven-v4": "Eleven v4",
     "elevenlabs/eleven-v4-turbo": "Eleven v4 Turbo",
     "elevenlabs/scribe-v3": "Scribe v3",
+    "heygen/voice": "HeyGen Voice",
   },
 } as const;
 

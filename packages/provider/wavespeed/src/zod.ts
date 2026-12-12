@@ -3456,3 +3456,108 @@ export const WaveSpeedElevenlabsScribeV3RequestSchema = z.object({
 export const WaveSpeedElevenlabsElevenV4RequestSchema = z.object(
   WaveSpeedElevenlabsElevenV4TurboRequestSchema.shape
 );
+
+// heygen/voice, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/heygen/voice, read 2026-12-11 and
+// re-verified 2026-12-12). Free /api/v3/model/price quotes confirmed `text` is
+// the sole price input (1-5,000 Unicode code points, $0.035 per 1,000
+// characters with a 1,000-character / $0.035 minimum per request and exact
+// prorating above 1,000 characters); empty and >5,000-character text returned
+// 400, while voice, reference_audio, language and expressiveness_boost add
+// nothing and are not checked by the price endpoint.
+export const WaveSpeedHeygenVoiceRequestSchema = z.object({
+  text: z
+    .string()
+    .min(1)
+    .max(5000)
+    .describe("The text to speak into speech. Maximum 5,000 characters."),
+  voice: z
+    .enum([
+      "Jonah",
+      "Nadine",
+      "Tabitha",
+      "Soren",
+      "Elowen",
+      "Vincent",
+      "Jocelyn",
+      "Marielle",
+      "Corinne",
+      "Lucian",
+      "Kieran",
+      "Hugh",
+      "Noelle",
+      "Bram",
+      "Ewan",
+      "Iona",
+      "Cecily",
+      "Simon",
+      "Weston",
+      "Felicity",
+      "Gareth",
+      "Rory",
+      "Meredith",
+      "Sabrina",
+    ])
+    .optional()
+    .describe(
+      "Public voice to use. Ignored when reference_audio is provided. WaveSpeed default: `Jonah`."
+    ),
+  reference_audio: z
+    .string()
+    .min(1)
+    .regex(/^https?:\/\//)
+    .optional()
+    .describe(
+      "Recording of a single speaker to clone instead of using a public voice. Only the first 3 minutes are used."
+    ),
+  language: z
+    .enum([
+      "ar",
+      "be",
+      "bg",
+      "ca",
+      "cs",
+      "da",
+      "de",
+      "el",
+      "en",
+      "es",
+      "fa",
+      "fi",
+      "fr",
+      "he",
+      "hi",
+      "hr",
+      "hu",
+      "id",
+      "it",
+      "ja",
+      "ko",
+      "mk",
+      "ms",
+      "nl",
+      "pl",
+      "pt",
+      "ro",
+      "ru",
+      "sk",
+      "sl",
+      "sr",
+      "sv",
+      "ta",
+      "th",
+      "tl",
+      "tr",
+      "uk",
+      "vi",
+      "zh",
+    ])
+    .optional()
+    .describe("Language of the text. Detected from the text when omitted."),
+  expressiveness_boost: z
+    .number()
+    .min(0)
+    .max(1)
+    .optional()
+    .describe("How expressive the delivery is, 0-1. WaveSpeed default: 1."),
+});

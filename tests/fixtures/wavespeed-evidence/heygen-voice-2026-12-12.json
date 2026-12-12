@@ -1,0 +1,314 @@
+{
+  "asOf": "2026-12-11",
+  "verifiedOn": "2026-12-12",
+  "model": "heygen/voice",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/heygen/voice",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "expressiveness_boost": {
+        "default": 1,
+        "description": "How expressive the delivery is.",
+        "maximum": 1,
+        "minimum": 0,
+        "title": "Expressiveness Boost",
+        "type": "number",
+        "x-ui-component": "slider"
+      },
+      "language": {
+        "description": "Language of the text. Detected from the text when omitted.",
+        "enum": [
+          "ar",
+          "be",
+          "bg",
+          "ca",
+          "cs",
+          "da",
+          "de",
+          "el",
+          "en",
+          "es",
+          "fa",
+          "fi",
+          "fr",
+          "he",
+          "hi",
+          "hr",
+          "hu",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "mk",
+          "ms",
+          "nl",
+          "pl",
+          "pt",
+          "ro",
+          "ru",
+          "sk",
+          "sl",
+          "sr",
+          "sv",
+          "ta",
+          "th",
+          "tl",
+          "tr",
+          "uk",
+          "vi",
+          "zh"
+        ],
+        "title": "Language",
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "reference_audio": {
+        "description": "Recording of a single speaker to clone instead of using a public voice. Only the first 3 minutes are used.",
+        "format": "uri",
+        "minLength": 1,
+        "pattern": "^https?://",
+        "title": "Reference Audio",
+        "type": "string",
+        "x-accept": "audio/*",
+        "x-ui-component": "uploader"
+      },
+      "text": {
+        "description": "The text to speak.",
+        "maxLength": 5000,
+        "minLength": 1,
+        "title": "Text",
+        "type": "string",
+        "x-rows": 5,
+        "x-ui-component": "textarea"
+      },
+      "voice": {
+        "default": "Jonah",
+        "description": "Public voice to use. Ignored when reference_audio is provided.",
+        "enum": [
+          "Jonah",
+          "Nadine",
+          "Tabitha",
+          "Soren",
+          "Elowen",
+          "Vincent",
+          "Jocelyn",
+          "Marielle",
+          "Corinne",
+          "Lucian",
+          "Kieran",
+          "Hugh",
+          "Noelle",
+          "Bram",
+          "Ewan",
+          "Iona",
+          "Cecily",
+          "Simon",
+          "Weston",
+          "Felicity",
+          "Gareth",
+          "Rory",
+          "Meredith",
+          "Sabrina"
+        ],
+        "title": "Voice",
+        "type": "string",
+        "x-ui-component": "select"
+      }
+    },
+    "required": ["text"],
+    "type": "object",
+    "x-order-properties": [
+      "text",
+      "voice",
+      "reference_audio",
+      "language",
+      "expressiveness_boost"
+    ]
+  },
+  "pageUrl": "https://wavespeed.ai/models/heygen/voice",
+  "page": {
+    "model_uuid": "heygen/voice",
+    "base_price": 35000,
+    "discount_rate": 100,
+    "formula_shape": "08eaa13d0b86b95e",
+    "variable_price": true,
+    "price_unit": "run",
+    "price_inputs": ["text"]
+  },
+  "llmsPricing": "Billing is based on the length of `text`: **$0.035 per 1,000 input characters**, with a **minimum charge of $0.035 per request** (default settings: $0.035 per run).",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 100,
+  "quotes": [
+    {
+      "text": "a",
+      "characters": 1,
+      "price": 0.035,
+      "discounted_price": 0.035
+    },
+    {
+      "text": "Hello.",
+      "characters": 6,
+      "price": 0.035,
+      "discounted_price": 0.035
+    },
+    {
+      "text": "Hello.",
+      "voice": "Nadine",
+      "characters": 6,
+      "price": 0.035,
+      "discounted_price": 0.035
+    },
+    {
+      "text": "Hello.",
+      "reference_audio": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+      "characters": 6,
+      "price": 0.035,
+      "discounted_price": 0.035
+    },
+    {
+      "text": "Hello.",
+      "language": "en",
+      "expressiveness_boost": 0.5,
+      "characters": 6,
+      "price": 0.035,
+      "discounted_price": 0.035
+    },
+    {
+      "repeat": "a",
+      "characters": 100,
+      "price": 0.035,
+      "discounted_price": 0.035
+    },
+    {
+      "repeat": "a",
+      "characters": 999,
+      "price": 0.035,
+      "discounted_price": 0.035
+    },
+    {
+      "repeat": "a",
+      "characters": 1000,
+      "price": 0.035,
+      "discounted_price": 0.035
+    },
+    {
+      "repeat": "a",
+      "characters": 1001,
+      "price": 0.035035,
+      "discounted_price": 0.035035
+    },
+    {
+      "repeat": "a",
+      "characters": 1002,
+      "price": 0.03507,
+      "discounted_price": 0.03507
+    },
+    {
+      "repeat": "a",
+      "characters": 1500,
+      "price": 0.0525,
+      "discounted_price": 0.0525
+    },
+    {
+      "repeat": "a",
+      "characters": 1500,
+      "reference_audio": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+      "price": 0.0525,
+      "discounted_price": 0.0525
+    },
+    {
+      "repeat": "a",
+      "characters": 2000,
+      "price": 0.07,
+      "discounted_price": 0.07
+    },
+    {
+      "repeat": "\u4f60",
+      "characters": 1001,
+      "price": 0.035035,
+      "discounted_price": 0.035035
+    },
+    {
+      "repeat": "\ud83d\ude00",
+      "characters": 1001,
+      "price": 0.035035,
+      "discounted_price": 0.035035
+    },
+    {
+      "repeat": "\ud83d\ude00",
+      "characters": 2501,
+      "price": 0.087535,
+      "discounted_price": 0.087535
+    },
+    {
+      "repeat": "a",
+      "characters": 5000,
+      "price": 0.175,
+      "discounted_price": 0.175
+    },
+    {
+      "repeat": "\ud83d\ude00",
+      "characters": 5000,
+      "price": 0.175,
+      "discounted_price": 0.175
+    }
+  ],
+  "refused": [
+    {
+      "case": "empty text",
+      "text": "",
+      "status": 400,
+      "code": 400,
+      "message": "field \"text\" must be at least 1 character(s), got string \"\"; please provide a longer value"
+    },
+    {
+      "case": "5001 ASCII characters",
+      "repeat": "a",
+      "characters": 5001,
+      "status": 400,
+      "code": 400,
+      "message": "field \"text\" must be at most 5000 character(s), got string \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\" (truncated, length=5001); please provide a shorter value"
+    },
+    {
+      "case": "5001 emoji code points",
+      "repeat": "\ud83d\ude00",
+      "characters": 5001,
+      "status": 400,
+      "code": 400,
+      "message": "field \"text\" must be at most 5000 character(s), got string \"\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\" (truncated, length=20004); please provide a shorter value"
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "missing text",
+      "status": 200,
+      "price": 0.035
+    },
+    {
+      "case": "invalid voice",
+      "status": 200,
+      "price": 0.035
+    },
+    {
+      "case": "invalid language",
+      "status": 200,
+      "price": 0.035
+    },
+    {
+      "case": "expressiveness_boost 2",
+      "status": 200,
+      "price": 0.035
+    },
+    {
+      "case": "expressiveness_boost -0.1",
+      "status": 200,
+      "price": 0.035
+    },
+    {
+      "case": "invalid reference_audio",
+      "status": 200,
+      "price": 0.035
+    }
+  ]
+}

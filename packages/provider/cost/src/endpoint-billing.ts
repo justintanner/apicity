@@ -6689,6 +6689,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     ["POST api.v3.elevenlabs.scribeV3"]
   ),
   ...rows(
+    "wavespeed",
+    {
+      kind: "metered",
+      unit: "characters",
+      source: {
+        url: "https://wavespeed.ai/models/heygen/voice",
+        asOf: "2026-12-11",
+      },
+    },
+    ["POST api.v3.heygen.voice"]
+  ),
+  ...rows(
     "x",
     {
       kind: "unpriced",

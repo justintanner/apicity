@@ -47,6 +47,7 @@ import {
   WaveSpeedGoogleNanoBanana3UpscaleRequestSchema,
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0TextToVideoRequestSchema,
+  WaveSpeedHeygenVoiceRequestSchema,
   WaveSpeedKwaivgiKlingImageV4p0EditRequestSchema,
   WaveSpeedKwaivgiKlingImageV4p0ImageSetRequestSchema,
   WaveSpeedKwaivgiKlingImageV4p0LongImageRequestSchema,
@@ -4620,6 +4621,161 @@ describe("wavespeed elevenlabs/scribe-v3", () => {
       ["keyterm leading space", { ...RECORDED, keyterms: [" lead"] }],
       ["keyterm trailing space", { ...RECORDED, keyterms: ["trail "] }],
       ["diarize as string", { ...RECORDED, diarize: "true" }],
+    ] as const) {
+      expect(schema.safeParse(payload).success, label).toBe(false);
+    }
+  });
+});
+
+describe("wavespeed heygen/voice", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/heygen-voice-2026-12-12.json",
+      "utf8"
+    )
+  ) as {
+    request_schema: {
+      required: string[];
+      "x-order-properties": string[];
+      properties: {
+        text: { minLength: number; maxLength: number };
+        voice: { default: string; enum: string[] };
+        reference_audio: { pattern: string; minLength: number };
+        language: { enum: string[] };
+        expressiveness_boost: {
+          minimum: number;
+          maximum: number;
+          default: number;
+        };
+      };
+    };
+    refused: {
+      case: string;
+      text?: string;
+      repeat?: string;
+      characters?: number;
+      status: number;
+    }[];
+  };
+  const catalog = evidence.request_schema;
+  const schema = WaveSpeedHeygenVoiceRequestSchema;
+  const RECORDED = {
+    text: "Hello.",
+  };
+
+  it("declares api.v3.heygen.voice as a callable namespace matching the published schema", async () => {
+    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
+    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
+
+    expect(Object.keys(wavespeed.api.v3.heygen)).toEqual(
+      expect.arrayContaining(["video1p0", "voice"])
+    );
+    const voice = wavespeed.api.v3.heygen.voice;
+    expect(typeof voice).toBe("function");
+    expect(voice.schema).toBe(schema);
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(
+      Object.entries(schema.shape)
+        .filter(([, field]) => !field.safeParse(undefined).success)
+        .map(([key]) => key)
+    ).toEqual(catalog.required);
+    expect(catalog.properties.text).toMatchObject({
+      minLength: 1,
+      maxLength: 5000,
+    });
+    expect(catalog.properties.voice.default).toBe("Jonah");
+    expect(catalog.properties.voice.enum).toHaveLength(24);
+    expect(catalog.properties.reference_audio).toMatchObject({
+      minLength: 1,
+      pattern: "^https?://",
+    });
+    expect(catalog.properties.language.enum).toHaveLength(39);
+    expect(catalog.properties.expressiveness_boost).toMatchObject({
+      minimum: 0,
+      maximum: 1,
+      default: 1,
+    });
+    expect(schema.parse(RECORDED)).toEqual(RECORDED);
+
+    await voice(RECORDED);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].url).toBe(
+      "https://api.wavespeed.ai/api/v3/heygen/voice"
+    );
+    expect(requests[0].init.method).toBe("POST");
+    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
+  });
+
+  it("refuses the text inputs the price endpoint refused", () => {
+    expect(evidence.refused).toEqual([
+      expect.objectContaining({ case: "empty text", status: 400 }),
+      expect.objectContaining({ case: "5001 ASCII characters", status: 400 }),
+      expect.objectContaining({
+        case: "5001 emoji code points",
+        status: 400,
+      }),
+    ]);
+    for (const item of evidence.refused) {
+      const payload =
+        item.text !== undefined
+          ? { text: item.text }
+          : { text: item.repeat!.repeat(item.characters!) };
+      expect(schema.safeParse(payload).success, item.case).toBe(false);
+    }
+  });
+
+  it("accepts all documented voices, languages, reference_audio, and bounds, and rejects invalid payloads", () => {
+    for (const voice of catalog.properties.voice.enum) {
+      expect(schema.safeParse({ text: "Hello.", voice }).success, voice).toBe(
+        true
+      );
+    }
+    for (const language of catalog.properties.language.enum) {
+      expect(
+        schema.safeParse({ text: "Hello.", language }).success,
+        language
+      ).toBe(true);
+    }
+    expect(
+      schema.safeParse({
+        text: "a".repeat(5000),
+        voice: "Nadine",
+        reference_audio: "https://example.com/speaker.wav",
+        language: "en",
+        expressiveness_boost: 0,
+      }).success
+    ).toBe(true);
+    expect(
+      schema.safeParse({
+        text: "Hello.",
+        reference_audio: "http://example.com/speaker.mp3",
+        expressiveness_boost: 1,
+      }).success
+    ).toBe(true);
+
+    for (const [label, payload] of [
+      ["missing text", {}],
+      ["empty text", { text: "" }],
+      ["text over 5000 chars", { text: "a".repeat(5001) }],
+      ["unknown voice", { ...RECORDED, voice: "UnknownVoice" }],
+      ["unknown language", { ...RECORDED, language: "xx" }],
+      ["empty reference_audio", { ...RECORDED, reference_audio: "" }],
+      [
+        "non-http reference_audio",
+        { ...RECORDED, reference_audio: "ftp://example.com/speaker.wav" },
+      ],
+      [
+        "expressiveness_boost below 0",
+        { ...RECORDED, expressiveness_boost: -0.01 },
+      ],
+      [
+        "expressiveness_boost above 1",
+        { ...RECORDED, expressiveness_boost: 1.01 },
+      ],
+      [
+        "expressiveness_boost as string",
+        { ...RECORDED, expressiveness_boost: "1" },
+      ],
     ] as const) {
       expect(schema.safeParse(payload).success, label).toBe(false);
     }

@@ -31,7 +31,7 @@ const wavespeed = createWaveSpeed({ apiKey: process.env.WAVESPEED_API_KEY! });
 
 ## API Reference
 
-95 endpoints across 17 groups. Each method mirrors an upstream URL path.
+96 endpoints across 17 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -908,6 +908,23 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await wavespeed.api.v3.heygen.video1p0.textToVideo({ /* ... */ });
+```
+
+Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>wavespeed.api.v3.heygen.voice</code></b></summary>
+
+<code>POST https://api.wavespeed.ai/api/v3/heygen/voice</code>
+
+Cost tier: <code>expensive</code>
+
+[Upstream docs ↗](https://wavespeed.ai/models/heygen/voice)
+
+```typescript
+const res = await wavespeed.api.v3.heygen.voice({ /* ... */ });
 ```
 
 Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)

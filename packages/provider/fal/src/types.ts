@@ -23,6 +23,9 @@ export interface ApicitySchema<T = unknown> {
 // ---------------------------------------------------------------------------
 
 export type {
+  FalLyria3ProRequest,
+  FalLyria3ProRequestInput,
+  FalLyria3ProParsedRequest,
   FalAlibabaQwenAudio3p1TtsPlusRequest,
   FalAlibabaQwenAudio3p1TtsPlusRequestInput,
   FalAlibabaQwenAudio3p1TtsPlusParsedRequest,
@@ -1033,6 +1036,7 @@ export type {
 
 // Re-import for use in this file's interface definitions
 import type {
+  FalLyria3ProRequest,
   FalAlibabaQwenAudio3p1TtsPlusRequest,
   FalSandAiMagi2ImageToVideoRequest,
   FalSandAiMagi2ReferenceToVideoRequest,
@@ -4173,8 +4177,32 @@ export interface FalRunElevenlabsNamespace {
   speechToText: FalRunElevenlabsSpeechToTextNamespace;
 }
 
+export interface FalLyria3ProResponse {
+  /** The generated music as an MP3 file. */
+  audio: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+  };
+  /** The generated or provided lyrics for the track, if applicable. */
+  lyrics?: string | null;
+}
+
+type FalLyria3ProFn = ((
+  params: FalLyria3ProRequest,
+  signal?: AbortSignal
+) => Promise<FalLyria3ProResponse>) & {
+  schema: ApicitySchema<FalLyria3ProRequest>;
+};
+
+export interface FalRunFalAiLyria3Namespace {
+  pro: FalLyria3ProFn;
+}
+
 export interface FalRunFalAiNamespace {
   elevenlabs: FalRunElevenlabsNamespace;
+  lyria3: FalRunFalAiLyria3Namespace;
 }
 
 // ==================== Verb-Prefixed API Surface ====================

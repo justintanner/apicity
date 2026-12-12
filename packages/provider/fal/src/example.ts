@@ -1205,6 +1205,14 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST falAi.lyria3.pro": {
+    "source": "fal/lyria3-pro",
+    "payload": {
+      "prompt": "Calm solo piano instrumental"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST flux2Flex": {
     "source": "fal/flux-2-flex",
     "payload": {

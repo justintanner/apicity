@@ -2878,7 +2878,14 @@ export const FRONTIER = {
         creator: "Google",
         score: 1051,
         elo: 1051,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "fal",
+            dotPath: "falAi.lyria3.pro",
+            pricingKey: "fal-ai/lyria3/pro",
+            note: "Prompt only: describe the vocals and lyrics in the prompt; there is no lyrics field.",
+          },
+        ],
       },
       {
         rank: 9,
@@ -3001,7 +3008,14 @@ export const FRONTIER = {
         creator: "Google",
         score: 1075,
         elo: 1075,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "fal",
+            dotPath: "falAi.lyria3.pro",
+            pricingKey: "fal-ai/lyria3/pro",
+            note: "No instrumental switch: ask for no vocals in the prompt.",
+          },
+        ],
       },
       {
         rank: 6,

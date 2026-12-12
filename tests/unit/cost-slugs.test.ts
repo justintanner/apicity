@@ -38,8 +38,10 @@ describe("MODEL_SLUGS", () => {
       "fal-ai/bytedance/seedream/v5/lite/text-to-image": "sd5",
       "fal-ai/bytedance/seed-speech/tts/v2": "seedtts2",
       "fal-ai/elevenlabs/speech-to-text/scribe-v2": "scribe2",
+      "fal-ai/lyria3/pro": "lyria3pro",
       "xai/grok-imagine-video/edit-video": "grok",
     });
+    expect(modelDisplay("fal", "fal-ai/lyria3/pro")).toBe("Lyria 3 Pro");
   });
 
   it("shares slugs with kie for models both providers resell", () => {

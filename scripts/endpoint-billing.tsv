@@ -610,6 +610,7 @@ fal	elevenlabs.music.v2p5	POST	metered	minutes		https://api.fal.ai/v1/models/pri
 fal	elevenlabs.tts.elevenV4	POST	metered	1000 characters		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	elevenlabs.tts.elevenV4Turbo	POST	metered	1000 characters		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	falAi.elevenlabs.speechToText.scribeV2	POST	metered	minutes		https://api.fal.ai/v1/models/pricing	2026-11-04
+fal	falAi.lyria3.pro	POST	metered	audios		https://api.fal.ai/v1/models/pricing	2026-12-11
 fal	flux2Flex	POST	metered	processed megapixels	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	flux3Action.so101	POST	metered	compute seconds	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	geminiOmniFlash	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04

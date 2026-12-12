@@ -82,10 +82,10 @@ describe("apicity frontier", () => {
       /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+2026-12-11\s+3\/10\s+index$/m
     );
     expect(table).toMatch(
-      /^music-vocal\s+music-generation-vocal\s+AA-Music-Vocal v1\.1\s+2026-12-11\s+7\/10\s+elo$/m
+      /^music-vocal\s+music-generation-vocal\s+AA-Music-Vocal v1\.1\s+2026-12-11\s+8\/10\s+elo$/m
     );
     expect(table).toMatch(
-      /^music-instrumental\s+music-generation-instrumental\s+AA-Music-Instrumental v1\.1\s+2026-12-11\s+7\/10\s+elo$/m
+      /^music-instrumental\s+music-generation-instrumental\s+AA-Music-Instrumental v1\.1\s+2026-12-11\s+8\/10\s+elo$/m
     );
     expect(table).not.toContain("present");
   });
@@ -1140,13 +1140,16 @@ describe("apicity frontier", () => {
       /^7\s+Lyria 3\.5\s+1056\s+fal\s+google\.lyria3p5\s+-\s+0\.1 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
+      /^8\s+Lyria 3 Pro\s+1051\s+fal\s+falAi\.lyria3\.pro\s+-\s+0\.08 USD\/generation\s+no$/m
+    );
+    expect(table).toMatch(
       /^9\s+Eleven Music v2\.5\s+1023\s+fal\s+elevenlabs\.music\.v2p5\s+-\s+0\.6 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
       /^10\s+Eleven Music v2\s+1007\s+elevenlabs\s+v1\.music\s+music_v2\s+0\.0025 USD\/s\s+no$/m
     );
     expect(table).toContain(
-      "not yet in apicity: ACE Music v1, Migu Music v1.0, Lyria 3 Pro"
+      "not yet in apicity: ACE Music v1, Migu Music v1.0"
     );
     expect(table).toContain(
       'Mureka V9: Set model to "mureka-9"; the default is "mureka-9.5".'
@@ -1195,6 +1198,7 @@ describe("apicity frontier", () => {
       "Mureka V9.5",
       "Mureka V9",
       "Lyria 3.5",
+      "Lyria 3 Pro",
       "Eleven Music v2.5",
       "Eleven Music v2",
     ]);
@@ -1245,7 +1249,20 @@ describe("apicity frontier", () => {
         max: 0.5,
       }),
     });
-    expect(envelope.data[8]).toMatchObject({
+    expect(envelope.data[7]).toMatchObject({
+      rank: 8,
+      model: "Lyria 3 Pro",
+      elo: 1051,
+      provider: "fal",
+      dotPath: "falAi.lyria3.pro",
+      note: "Prompt only: describe the vocals and lyrics in the prompt; there is no lyrics field.",
+      price: expect.objectContaining({
+        unit: "generations",
+        min: 0.08,
+        max: 0.08,
+      }),
+    });
+    expect(envelope.data[9]).toMatchObject({
       rank: 10,
       model: "Eleven Music v2",
       elo: 1007,
@@ -1294,6 +1311,9 @@ describe("apicity frontier", () => {
       /^4\s+Mureka V9\s+1077\s+wavespeed\s+api\.v3\.murekaAi\.murekaV9\.generateBgm\s+-\s+0\.07 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
+      /^5\s+Lyria 3 Pro\s+1075\s+fal\s+falAi\.lyria3\.pro\s+-\s+0\.08 USD\/generation\s+no$/m
+    );
+    expect(table).toMatch(
       /^6\s+Lyria 3\.5\s+1071\s+fal\s+google\.lyria3p5\s+-\s+0\.1 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
@@ -1303,7 +1323,7 @@ describe("apicity frontier", () => {
       /^8\s+Eleven Music v2\s+1007\s+elevenlabs\s+v1\.music\s+music_v2\s+0\.0025 USD\/s\s+no$/m
     );
     expect(table).toContain(
-      "not yet in apicity: Lyria 3 Pro, Stable Audio 3 Large, MiniMax Music 2.5+"
+      "not yet in apicity: Stable Audio 3 Large, MiniMax Music 2.5+"
     );
     expect(table).toContain(
       "Eleven Music: Set force_instrumental to true; without it the track may include vocals."
@@ -1340,6 +1360,7 @@ describe("apicity frontier", () => {
       "Mureka V9.5",
       "Mureka V9",
       "Mureka V9",
+      "Lyria 3 Pro",
       "Lyria 3.5",
       "Eleven Music",
       "Eleven Music v2",
@@ -1382,7 +1403,16 @@ describe("apicity frontier", () => {
       dotPath: "api.v3.murekaAi.murekaV9.generateBgm",
       price: { unit: "generations", min: 0.07, max: 0.07 },
     });
-    expect(envelope.data[7]).toMatchObject({
+    expect(envelope.data[6]).toMatchObject({
+      rank: 5,
+      model: "Lyria 3 Pro",
+      elo: 1075,
+      provider: "fal",
+      dotPath: "falAi.lyria3.pro",
+      note: "No instrumental switch: ask for no vocals in the prompt.",
+      price: { unit: "generations", min: 0.08, max: 0.08 },
+    });
+    expect(envelope.data[8]).toMatchObject({
       rank: 7,
       model: "Eleven Music",
       elo: 1016,

@@ -1,4 +1,6 @@
 import {
+  FalLyria3ProRequest,
+  FalLyria3ProResponse,
   FalAlibabaQwenAudio3p1TtsPlusRequest,
   FalAlibabaQwenAudio3p1TtsPlusResponse,
   FalSandAiMagi2ImageToVideoRequest,
@@ -630,6 +632,7 @@ import {
   FalRunNamespace,
 } from "./types";
 import {
+  FalLyria3ProRequestSchema,
   FalAlibabaQwenAudio3p1TtsPlusRequestSchema,
   FalSandAiMagi2ImageToVideoRequestSchema,
   FalSandAiMagi2ReferenceToVideoRequestSchema,
@@ -3661,6 +3664,15 @@ export function createFal(opts: FalOptions): FalProvider {
     { base: runBaseURL }
   );
 
+  // POST https://fal.run/fal-ai/lyria3/pro
+  // Docs: https://fal.ai/models/fal-ai/lyria3/pro/api
+  const falAiLyria3Pro = jsonBody<FalLyria3ProRequest, FalLyria3ProResponse>(
+    "POST",
+    "/fal-ai/lyria3/pro",
+    FalLyria3ProRequestSchema,
+    { base: runBaseURL }
+  );
+
   // sig-ok: stylistic dotPath divergence from URL
   // POST https://fal.run/alibaba/happy-horse/v1.1/reference-to-video
   // Docs: https://fal.ai/models/alibaba/happy-horse/v1.1/reference-to-video/api
@@ -6258,6 +6270,11 @@ export function createFal(opts: FalOptions): FalProvider {
         speechToText: {
           scribeV2: elevenlabsSpeechToTextScribeV2,
         },
+      },
+      lyria3: {
+        // POST https://fal.run/fal-ai/lyria3/pro
+        // Docs: https://fal.ai/models/fal-ai/lyria3/pro/api
+        pro: falAiLyria3Pro,
       },
     },
     wan: {

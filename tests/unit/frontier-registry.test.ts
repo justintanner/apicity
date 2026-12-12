@@ -233,7 +233,7 @@ const MUSIC_VOCAL_SEED: ReadonlyArray<
   [9, "Eleven Music v2.5", "ElevenLabs", 1023],
   [10, "Eleven Music v2", "ElevenLabs", 1007],
 ];
-const MUSIC_VOCAL_UNMAPPED = ["ACE Music v1", "Migu Music v1.0", "Lyria 3 Pro"];
+const MUSIC_VOCAL_UNMAPPED = ["ACE Music v1", "Migu Music v1.0"];
 
 const MUSIC_INSTRUMENTAL_SEED: ReadonlyArray<
   readonly [number, string, string, number]
@@ -250,7 +250,6 @@ const MUSIC_INSTRUMENTAL_SEED: ReadonlyArray<
   [10, "MiniMax Music 2.5+", "MiniMax", 1003],
 ];
 const MUSIC_INSTRUMENTAL_UNMAPPED = [
-  "Lyria 3 Pro",
   "Stable Audio 3 Large",
   "MiniMax Music 2.5+",
 ];
@@ -2933,7 +2932,7 @@ describe("frontier music snapshots", () => {
     ]);
 
     // google lists lyria-3-pro-preview on its interactions call, but no
-    // PRICING.google key prices it, so Lyria 3 Pro stays unmapped.
+    // PRICING.google key prices it, so Lyria 3 Pro maps via fal only.
     expect(GOOGLE_INTERACTION_MODELS).toContain("lyria-3-pro-preview");
     expect(() =>
       frontierPrice({
@@ -2942,8 +2941,36 @@ describe("frontier music snapshots", () => {
         modelId: "lyria-3-pro-preview",
       })
     ).toThrow("is not in PRICING");
-    expect(vocal.endpointMap["Lyria 3 Pro"]).toEqual([]);
-    expect(instrumental.endpointMap["Lyria 3 Pro"]).toEqual([]);
+    const lyria3Pro = resolveEndpointFn(
+      fal,
+      "POST",
+      "falAi.lyria3.pro"
+    )?.schema;
+    expect(lyria3Pro).toBeDefined();
+    const lyria3ProInputs = Object.keys(
+      (zodToJsonSchema(lyria3Pro as ZodType).properties ?? {}) as JsonSchema
+    );
+    expect(lyria3ProInputs).toContain("prompt");
+    expect(lyria3ProInputs).not.toContain("lyrics");
+    expect(lyria3ProInputs.some((name) => /instrumental/.test(name))).toBe(
+      false
+    );
+    expect(vocal.endpointMap["Lyria 3 Pro"]).toEqual([
+      {
+        provider: "fal",
+        dotPath: "falAi.lyria3.pro",
+        pricingKey: "fal-ai/lyria3/pro",
+        note: "Prompt only: describe the vocals and lyrics in the prompt; there is no lyrics field.",
+      },
+    ]);
+    expect(instrumental.endpointMap["Lyria 3 Pro"]).toEqual([
+      {
+        provider: "fal",
+        dotPath: "falAi.lyria3.pro",
+        pricingKey: "fal-ai/lyria3/pro",
+        note: "No instrumental switch: ask for no vocals in the prompt.",
+      },
+    ]);
 
     // KIE's legacy Suno call lists versions through V5_5; V6 lives on
     // createTask as ai-music-api/generate, with the version in input.model.
@@ -3827,10 +3854,12 @@ describe("frontier generated registry", () => {
     expect(musicSection).toContain("fal `mureka.api.generate.song`");
     expect(musicSection).toContain("fal `mureka.api.generate.instrumental`");
     expect(musicSection).toContain("fal `google.lyria3p5`");
+    expect(musicSection).toContain("fal `falAi.lyria3.pro`");
     expect(musicSection).toContain("fal `elevenlabs.music.v2p5`");
     expect(musicSection).toContain("elevenlabs `music_v1`");
     expect(musicSection).toContain("elevenlabs `music_v2`");
     expect(musicSection).toContain("0.03-0.5 USD/generation");
+    expect(musicSection).toContain("0.08 USD/generation");
     expect(musicSection).toContain("0.1 USD/generation");
     expect(musicSection).toContain("0.6 USD/generation");
     expect(musicSection).toContain("0.0025 USD/s");
@@ -4387,8 +4416,10 @@ describe("frontier metrics, scores and transport", () => {
       ["s2s", "elevenlabs", "v1.textToSpeech", false],
       ["music-vocal", "elevenlabs", "v1.music", true],
       ["music-vocal", "fal", "google.lyria3p5", true],
+      ["music-vocal", "fal", "falAi.lyria3.pro", true],
       ["music-vocal", "fal", "mureka.api.generate.song", true],
       ["music-vocal", "elevenlabs", "v1.soundGeneration", false],
+      ["music-instrumental", "fal", "falAi.lyria3.pro", true],
       ["music-instrumental", "fal", "elevenlabs.music.v2p5", true],
       ["music-instrumental", "kie", "api.v1.generate.addInstrumental", true],
       ["music-instrumental", "openai", "v1.audio.speech", false],

@@ -21,6 +21,11 @@ export type {
 
 // Export all types
 export type {
+  FalLyria3ProRequest,
+  FalLyria3ProRequestInput,
+  FalLyria3ProParsedRequest,
+  FalLyria3ProResponse,
+  FalRunFalAiLyria3Namespace,
   FalAlibabaQwenAudio3p1TtsPlusRequest,
   FalAlibabaQwenAudio3p1TtsPlusRequestInput,
   FalAlibabaQwenAudio3p1TtsPlusParsedRequest,

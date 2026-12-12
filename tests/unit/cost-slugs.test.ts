@@ -1048,6 +1048,10 @@ describe("kie pricing-refresh slugs (REQ-007)", () => {
       elevenlabsModel: "eleven_turbo_v2_5",
     },
     {
+      kieModel: "elevenlabs/text-to-speech-v4",
+      elevenlabsModel: "eleven_v4",
+    },
+    {
       kieModel: "elevenlabs/text-to-speech-v4-turbo",
       elevenlabsModel: "eleven_v4_turbo",
     },

@@ -245,6 +245,7 @@ import {
   ElevenLabsTextToDialogueV3RequestSchema,
   ElevenLabsTextToSpeechMultilingualV2RequestSchema,
   ElevenLabsTextToSpeechTurbo25RequestSchema,
+  ElevenLabsTextToSpeechV4RequestSchema,
   ElevenLabsTextToSpeechV4TurboRequestSchema,
   ElevenLabsSoundEffectV2RequestSchema,
   SunoMusicGenerateRequestSchema,
@@ -471,6 +472,7 @@ export const CREATE_TASK_GUARDS = {
     ElevenLabsTextToSpeechMultilingualV2RequestSchema,
   "elevenlabs/text-to-speech-turbo-2-5":
     ElevenLabsTextToSpeechTurbo25RequestSchema,
+  "elevenlabs/text-to-speech-v4": ElevenLabsTextToSpeechV4RequestSchema,
   "elevenlabs/text-to-speech-v4-turbo":
     ElevenLabsTextToSpeechV4TurboRequestSchema,
   "elevenlabs/sound-effect-v2": ElevenLabsSoundEffectV2RequestSchema,

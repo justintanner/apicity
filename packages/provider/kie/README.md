@@ -299,24 +299,26 @@ See KIE's official pages for
 [multilingual v2](https://docs.kie.ai/market/elevenlabs/text-to-speech-multilingual-v2.md),
 and [turbo 2.5](https://docs.kie.ai/market/elevenlabs/text-to-speech-turbo-2-5.md).
 
-## ElevenLabs Eleven v4 Turbo
+## ElevenLabs Eleven v4 and Eleven v4 Turbo
 
-`"elevenlabs/text-to-speech-v4-turbo"` is the low-latency Eleven v4. Send
-either `text` (up to 10,000 characters) and `voice` for one speaker, or
-`dialogue`, at least one `{ text, voice }` segment with 10,000 characters
-across all of them, for several; with `dialogue` the top-level `text` is
-ignored. `voice` is a preset voice ID or its name (for example `Liam`);
-there is no voice cloning. Inline audio tags such as `[laughs]` count as
-characters. `stability` and `similarity_boost` keep the 0-1 range and
-defaults above, `language_code` takes one of 94 codes (omit it for
+`"elevenlabs/text-to-speech-v4"` (quality-first) and
+`"elevenlabs/text-to-speech-v4-turbo"` (low-latency) share the same input
+contract. Send either `text` (up to 10,000 characters) and `voice` for one
+speaker, or `dialogue`, at least one `{ text, voice }` segment with 10,000
+characters across all of them, for several; with `dialogue` the top-level
+`text` is ignored. `voice` is a preset voice ID or its name (for example
+`Liam`); there is no voice cloning. Inline audio tags such as `[laughs]`
+count as characters. `stability` and `similarity_boost` keep the 0-1 range
+and defaults above, `language_code` takes one of 94 codes (omit it for
 automatic detection), and `audio_effects` adds optional `filter_preset_id`,
 `background_noise_id`, `environment_id`, `distance`, `send_level` and
-`pan` at no extra cost. KIE bills 5.6 credits ($0.028) per 1,000
-characters by actual count, with no per-request minimum.
+`pan` at no extra cost. KIE bills 11.2 credits ($0.056) per 1,000
+characters for Eleven v4 and 5.6 credits ($0.028) per 1,000 characters for
+Eleven v4 Turbo by actual count, with no per-request minimum.
 
 ```ts
 const elevenV4Task = await kie.post.api.v1.jobs.createTask({
-  model: "elevenlabs/text-to-speech-v4-turbo",
+  model: "elevenlabs/text-to-speech-v4",
   input: {
     text: "[warmly] Welcome! [laughs] Nice to meet you.",
     voice: "TX3LPaxmHKxFdv7VOQHJ",
@@ -325,10 +327,13 @@ const elevenV4Task = await kie.post.api.v1.jobs.createTask({
 });
 ```
 
-`ElevenLabsTextToSpeechV4TurboRequestSchema` and the shared
+`ElevenLabsTextToSpeechV4RequestSchema`,
+`ElevenLabsTextToSpeechV4TurboRequestSchema`, and the shared
 `ElevenLabsTextToSpeechV4InputSchema` are exported. See KIE's
+[Eleven v4](https://docs.kie.ai/market/elevenlabs/text-to-speech-v4.md)
+and
 [Eleven v4 Turbo](https://docs.kie.ai/market/elevenlabs/text-to-speech-v4-turbo.md)
-page.
+pages.
 
 `createTask` returns `{ code, msg, data: { taskId } }`. For production
 workloads, pass `callBackUrl` so KIE can notify you when the job

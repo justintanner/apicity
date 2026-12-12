@@ -2413,6 +2413,11 @@ export const FRONTIER = {
             dotPath: "v1.textToSpeech",
             modelId: "eleven_v4",
           },
+          {
+            provider: "kie",
+            dotPath: "api.v1.jobs.createTask",
+            modelId: "elevenlabs/text-to-speech-v4",
+          },
         ],
       },
       {

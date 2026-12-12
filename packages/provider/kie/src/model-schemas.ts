@@ -6819,6 +6819,12 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
     },
   },
 
+  // https://docs.kie.ai/market/elevenlabs/text-to-speech-v4
+  "elevenlabs/text-to-speech-v4": {
+    type: "audio",
+    fields: elevenLabsTextToSpeechV4Fields,
+  },
+
   // https://docs.kie.ai/market/elevenlabs/text-to-speech-v4-turbo
   "elevenlabs/text-to-speech-v4-turbo": {
     type: "audio",

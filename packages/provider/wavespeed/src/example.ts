@@ -588,6 +588,14 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "expensive",
     "runByDefault": false
   },
+  "POST api.v3.heygen.voice.turbo": {
+    "source": "wavespeed/heygen-voice-turbo",
+    "payload": {
+      "text": "Hello."
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST api.v3.kwaivgi.klingImageV4p0.edit": {
     "source": "wavespeed/kwaivgi-kling-image-v4-0-edit",
     "payload": {

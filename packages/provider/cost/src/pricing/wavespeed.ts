@@ -288,7 +288,8 @@ const elevenV4Characters = (p: Record<string, unknown>): number | undefined => {
 // /api/v3/model/price quotes on 2026-12-12: 1–1,000 chars quoted $0.035, 1,001
 // ASCII/CJK/emoji quoted $0.035035, 2,501 emoji quoted $0.087535, 5,000
 // ASCII/emoji quoted $0.175, and empty or 5,001-character text refused. Empty,
-// missing, non-string or >5,000-character text fails closed.
+// missing, non-string or >5,000-character text fails closed. heygen/voice/turbo
+// shares the counter (same text bounds and minimum, $0.005/1k chars).
 const heygenVoiceCharacters = (
   p: Record<string, unknown>
 ): number | undefined => {
@@ -2300,5 +2301,27 @@ export const wavespeed: Record<string, ModelPricing> = {
     select: [],
     rates: { "": 0.225 },
     source: source("mureka-ai/mureka-v9.5/generate-bgm", "2026-12-11"),
+  },
+  // base_price 5000 micros ($0.005 per 1,000 characters, $0.005 minimum per
+  // request), discount_rate 100 on 2026-12-11 (survey catalog) and 2026-12-12
+  // (model page). The page hides the formula behind the same formula_shape as
+  // heygen/voice (08eaa13d0b86b95e) with one price input, text, and llms.txt
+  // documents $0.005 per 1,000 input characters with a 1,000-character
+  // ($0.005) minimum per request and proportional billing above 1,000
+  // characters (same rate for public voice and reference_audio cloning). The
+  // request schema and text bounds match heygen/voice, so the row reuses its
+  // character counter. Free quotes (POST /api/v3/model/price) on 2026-12-12
+  // matched at 1, 6 ("Hello." = $0.005), 100, 999, 1,000 ($0.005), 1,001
+  // ASCII/CJK/emoji ($0.005005), 1,002 ($0.00501), 1,500 ($0.0075 with or
+  // without reference_audio), 2,000 ($0.01), 2,501 emoji ($0.012505), and
+  // 5,000 ASCII/emoji ($0.025); voice, reference_audio, language and
+  // expressiveness_boost add nothing; empty and 5,001-character text refused.
+  "heygen/voice/turbo": {
+    kind: "perUnit",
+    unit: "characters",
+    units: heygenVoiceCharacters,
+    select: [],
+    rates: { "": 0.000005 },
+    source: source("heygen/voice/turbo", "2026-12-11"),
   },
 };

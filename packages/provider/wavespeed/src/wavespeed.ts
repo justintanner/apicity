@@ -54,6 +54,7 @@ import type {
   WaveSpeedHeygenVideo1p0ImageToVideoRequest,
   WaveSpeedHeygenVideo1p0TextToVideoRequest,
   WaveSpeedHeygenVoiceRequest,
+  WaveSpeedHeygenVoiceTurboRequest,
   WaveSpeedKwaivgiKlingImageV4p0EditRequest,
   WaveSpeedKwaivgiKlingImageV4p0ImageSetRequest,
   WaveSpeedKwaivgiKlingImageV4p0LongImageRequest,
@@ -155,6 +156,7 @@ import {
   WaveSpeedHeygenVideo1p0ImageToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0TextToVideoRequestSchema,
   WaveSpeedHeygenVoiceRequestSchema,
+  WaveSpeedHeygenVoiceTurboRequestSchema,
   WaveSpeedKwaivgiKlingImageV4p0EditRequestSchema,
   WaveSpeedKwaivgiKlingImageV4p0ImageSetRequestSchema,
   WaveSpeedKwaivgiKlingImageV4p0LongImageRequestSchema,
@@ -627,6 +629,22 @@ export function createWaveSpeed(
             },
             {
               schema: WaveSpeedHeygenVoiceRequestSchema,
+              // POST https://api.wavespeed.ai/api/v3/heygen/voice/turbo
+              // Docs: https://wavespeed.ai/models/heygen/voice/turbo
+              turbo: Object.assign(
+                async (
+                  body: WaveSpeedHeygenVoiceTurboRequest,
+                  signal?: AbortSignal
+                ) => {
+                  return request<WaveSpeedPredictionResponse>(
+                    "POST",
+                    "/api/v3/heygen/voice/turbo",
+                    body,
+                    signal
+                  );
+                },
+                { schema: WaveSpeedHeygenVoiceTurboRequestSchema }
+              ),
             }
           ),
         },

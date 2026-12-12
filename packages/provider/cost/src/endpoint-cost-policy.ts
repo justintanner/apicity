@@ -724,6 +724,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     match: {
       provider: "wavespeed",
       method: "POST",
+      dotPath: "api.v3.heygen.voice.turbo",
+    },
+    tier: "expensive",
+    rationale:
+      "Text-to-speech lists at $0.005 per 1,000 characters with a 1,000-character minimum ($0.005–$0.025 across 1–5,000 characters)",
+  },
+  {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
       dotPath: "api.v3.murekaAi.murekaV9p5.generateBgm",
     },
     tier: "expensive",

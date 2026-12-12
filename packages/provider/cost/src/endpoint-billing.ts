@@ -6704,6 +6704,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "wavespeed",
     {
       kind: "metered",
+      unit: "characters",
+      source: {
+        url: "https://wavespeed.ai/models/heygen/voice/turbo",
+        asOf: "2026-12-11",
+      },
+    },
+    ["POST api.v3.heygen.voice.turbo"]
+  ),
+  ...rows(
+    "wavespeed",
+    {
+      kind: "metered",
       unit: "generations",
       source: {
         url: "https://wavespeed.ai/models/mureka-ai/mureka-v9.5/generate-bgm",

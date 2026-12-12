@@ -2438,3 +2438,74 @@ describe("wavespeed mureka-ai/mureka-v9.5/generate-bgm", () => {
     expect(result.usd).toBeCloseTo(0.225, 9);
   });
 });
+
+describe("wavespeed heygen/voice/turbo", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/heygen-voice-turbo-2026-12-12.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    asOf: string;
+    discount_rate: number;
+    page: { base_price: number; formula_shape: string; price_inputs: string[] };
+    quotes: {
+      text?: string;
+      repeat?: string;
+      characters: number;
+      voice?: string;
+      reference_audio?: string;
+      language?: string;
+      expressiveness_boost?: number;
+      price: number;
+      discounted_price: number;
+    }[];
+  };
+
+  it("prices the page's sole price input at $0.005 per 1,000 characters with a 1,000-character minimum", () => {
+    expect(evidence.page.price_inputs).toEqual(["text"]);
+    expect(evidence.page.formula_shape).toBe("08eaa13d0b86b95e");
+    expect(evidence.page.base_price / 1e6).toBe(0.005);
+    expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
+      url: "https://wavespeed.ai/models/heygen/voice/turbo",
+      asOf: "2026-12-11",
+    });
+  });
+
+  // Free quotes (POST /api/v3/model/price) read 2026-12-12, list price.
+  it.each(evidence.quotes)(
+    "matches the $price quote for $characters character(s)",
+    ({ text, repeat, characters, price, discounted_price, ...rest }) => {
+      const resolvedText = text ?? repeat!.repeat(characters);
+      const result = estimate(evidence.model, {
+        text: resolvedText,
+        ...rest,
+      });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+      expect((result.usd * evidence.discount_rate) / 100).toBeCloseTo(
+        discounted_price,
+        9
+      );
+    }
+  );
+
+  it("prices the recorded payload at $0.005 (matching the wallet delta)", () => {
+    const result = estimate(evidence.model, { text: "Hello." });
+    expect(result.warnings).toEqual([]);
+    expect(result.usd).toBeCloseTo(0.005, 9);
+  });
+
+  it.each([
+    ["missing text", {}],
+    ["empty text", { text: "" }],
+    ["non-string text", { text: 42 }],
+    ["5001 ASCII chars", { text: "a".repeat(5001) }],
+    ["5001 emoji code points", { text: "😀".repeat(5001) }],
+  ])("fails closed on %s", (_label, payload) => {
+    const result = estimate(evidence.model, payload);
+    expect(result.warnings).toHaveLength(1);
+    expect(result.usd).toBe(0);
+  });
+});

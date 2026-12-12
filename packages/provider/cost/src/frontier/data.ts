@@ -2934,6 +2934,12 @@ export const FRONTIER = {
             pricingKey: "mureka/api/generate/instrumental",
             note: 'Leave model at its default, "mureka-9.5".',
           },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.murekaAi.murekaV9p5.generateBgm",
+            pricingKey: "mureka-ai/mureka-v9.5/generate-bgm",
+            note: "Background music without vocals; one track per request at a flat price.",
+          },
         ],
       },
       {

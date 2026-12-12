@@ -1290,6 +1290,7 @@ export const MODEL_SLUGS = {
     "elevenlabs/eleven-v4-turbo": "elv4t",
     "elevenlabs/scribe-v3": "scribe3",
     "heygen/voice": "heygenvoice",
+    "mureka-ai/mureka-v9.5/generate-bgm": "mureka",
   },
 } as const;
 
@@ -2581,6 +2582,7 @@ export const MODEL_DISPLAY = {
     "elevenlabs/eleven-v4-turbo": "Eleven v4 Turbo",
     "elevenlabs/scribe-v3": "Scribe v3",
     "heygen/voice": "HeyGen Voice",
+    "mureka-ai/mureka-v9.5/generate-bgm": "Mureka V9.5 BGM",
   },
 } as const;
 

@@ -786,6 +786,27 @@ function falLeafMakesImageFromText(
 }
 
 /**
+ * A WaveSpeed music leaf takes a prompt and documents music
+ * (`mureka-ai/mureka-v9.5/generate-bgm` carries no `music` or `instrumental`
+ * keyword in its path). An instrumental row may not take lyrics to sing.
+ */
+function wavespeedLeafComposesMusic(
+  wavespeed: Record<string, unknown>,
+  dotPath: string,
+  type: "music-vocal" | "music-instrumental"
+): boolean {
+  const schema = resolveEndpointFn(wavespeed, "POST", dotPath)?.schema;
+  if (schema === undefined) return false;
+  const json = zodToJsonSchema(schema);
+  const inputs = Object.keys((json.properties ?? {}) as JsonSchema);
+  return (
+    inputs.includes("prompt") &&
+    /\bmusic\b/i.test(JSON.stringify(json)) &&
+    (type === "music-vocal" || !inputs.includes("lyrics"))
+  );
+}
+
+/**
  * A fal TTS leaf accepts spoken text (or dialogue prompt/turns) to synthesize
  * speech.
  */
@@ -1466,6 +1487,12 @@ function liveRegistry() {
           wavespeedLeafTranscribesSpeech(
             wavespeed as unknown as Record<string, unknown>,
             entry.dotPath
+          )) ||
+        ((type === "music-vocal" || type === "music-instrumental") &&
+          wavespeedLeafComposesMusic(
+            wavespeed as unknown as Record<string, unknown>,
+            entry.dotPath,
+            type
           ))));
   return {
     docsRows: loadEndpointDocRows(),
@@ -2476,7 +2503,16 @@ describe("frontier music snapshots", () => {
     string,
     unknown
   >;
+  const wavespeed = createWaveSpeed({
+    apiKey: "frontier",
+  }) as unknown as Record<string, unknown>;
   const MUREKA_DEFAULT = 'Leave model at its default, "mureka-9.5".';
+  const MUREKA_BGM = {
+    provider: "wavespeed",
+    dotPath: "api.v3.murekaAi.murekaV9p5.generateBgm",
+    pricingKey: "mureka-ai/mureka-v9.5/generate-bgm",
+    note: "Background music without vocals; one track per request at a flat price.",
+  };
   const MUREKA_9 = 'Set model to "mureka-9"; the default is "mureka-9.5".';
   const FORCE_INSTRUMENTAL =
     "Set force_instrumental to true; without it the track may include vocals.";
@@ -2537,6 +2573,12 @@ describe("frontier music snapshots", () => {
               `${type} ${entry.dotPath}`
             ).toBe(true);
           }
+          if (entry.provider === "wavespeed") {
+            expect(
+              wavespeedLeafComposesMusic(wavespeed, entry.dotPath, type),
+              `${type} ${entry.dotPath}`
+            ).toBe(true);
+          }
           expect(() => frontierPrice(entry)).not.toThrow();
         }
       }
@@ -2565,6 +2607,22 @@ describe("frontier music snapshots", () => {
         pricingKey: "mureka/api/generate/instrumental",
       })
     ).toEqual({ unit: "dynamic" });
+    // WaveSpeed's Mureka V9.5 BGM leaf names no music keyword in its path;
+    // its schema documents music and takes no lyrics.
+    expect(
+      wavespeedLeafComposesMusic(
+        wavespeed,
+        "api.v3.murekaAi.murekaV9p5.generateBgm",
+        "music-instrumental"
+      )
+    ).toBe(true);
+    expect(frontierPrice(MUREKA_BGM)).toEqual({
+      unit: "generations",
+      min: 0.225,
+      max: 0.225,
+      url: "https://wavespeed.ai/models/mureka-ai/mureka-v9.5/generate-bgm",
+      asOf: "2026-12-11",
+    });
   });
 
   it("selects Mureka V9 and V9.5 by the fal leaves' listed model ids", () => {
@@ -2603,6 +2661,7 @@ describe("frontier music snapshots", () => {
     ] as const) {
       expect(files.endpointMap["Mureka V9.5"]).toEqual([
         { provider: "fal", dotPath, pricingKey, note: MUREKA_DEFAULT },
+        ...(files === instrumental ? [MUREKA_BGM] : []),
       ]);
       expect(files.endpointMap["Mureka V9"]).toEqual([
         { provider: "fal", dotPath, pricingKey, note: MUREKA_9 },

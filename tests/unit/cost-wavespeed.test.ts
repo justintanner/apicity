@@ -2367,3 +2367,74 @@ describe("wavespeed heygen/voice", () => {
     expect(result.usd).toBe(0);
   });
 });
+
+describe("wavespeed mureka-ai/mureka-v9.5/generate-bgm", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/mureka-ai-mureka-v9-5-generate-bgm-2026-12-12.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    discount_rate: number;
+    page: {
+      base_price: number;
+      min_price: number;
+      variable_price: boolean;
+      price_inputs: string[];
+    };
+    quotes: {
+      case: string;
+      prompt?: string;
+      repeat?: string;
+      characters?: number;
+      output_format?: string;
+      price: number;
+      discounted_price: number;
+    }[];
+  };
+
+  it("prices one track at the page's flat base price", () => {
+    expect(evidence.page).toMatchObject({
+      base_price: 225000,
+      min_price: 225000,
+      variable_price: false,
+      price_inputs: [],
+    });
+    expect(evidence.page.base_price / 1e6).toBe(0.225);
+    expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
+      url: "https://wavespeed.ai/models/mureka-ai/mureka-v9.5/generate-bgm",
+      asOf: "2026-12-11",
+    });
+  });
+
+  // Free quotes (POST /api/v3/model/price) read 2026-12-12, list price.
+  it.each(evidence.quotes)(
+    "matches the $price quote for $case",
+    ({
+      prompt,
+      repeat,
+      characters,
+      output_format,
+      price,
+      discounted_price,
+    }) => {
+      const result = estimate(evidence.model, {
+        prompt: prompt ?? repeat!.repeat(characters!),
+        ...(output_format === undefined ? {} : { output_format }),
+      });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+      expect((result.usd * evidence.discount_rate) / 100).toBeCloseTo(
+        discounted_price,
+        9
+      );
+    }
+  );
+
+  it("prices the recorded payload at $0.225", () => {
+    const result = estimate(evidence.model, { prompt: "Calm piano" });
+    expect(result.warnings).toEqual([]);
+    expect(result.usd).toBeCloseTo(0.225, 9);
+  });
+});

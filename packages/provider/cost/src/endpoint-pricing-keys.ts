@@ -762,6 +762,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "wavespeed POST api.v3.minimax.h3.referenceToVideo":
     "minimax/h3/reference-to-video",
   "wavespeed POST api.v3.minimax.h3.textToVideo": "minimax/h3/text-to-video",
+  "wavespeed POST api.v3.murekaAi.murekaV9p5.generateBgm":
+    "mureka-ai/mureka-v9.5/generate-bgm",
   "wavespeed POST api.v3.openai.gptImage2.edit": "openai/gpt-image-2/edit",
   "wavespeed POST api.v3.openai.gptImage2.textToImage":
     "openai/gpt-image-2/text-to-image",

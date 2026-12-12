@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.murekaAi.murekaV9p5.generateBgm` for Mureka V9.5 background-music generation, declaring the `api.v3.murekaAi` and `api.v3.murekaAi.murekaV9p5` namespaces (`WaveSpeedMurekaAiNamespace`, `WaveSpeedMurekaAiMurekaV9p5Namespace`, `WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema`): required `prompt` (1–1,024 characters) and optional `output_format` (`mp3`, `wav` or `flac`, default `mp3`). One request returns one track. (ac-0zbazh)
+
 - Add `api.v3.heygen.voice` as a callable namespace under `api.v3.heygen` (`WaveSpeedHeygenVoiceNamespace`, `WaveSpeedHeygenVoiceRequestSchema`) for HeyGen Voice text-to-speech and instant voice cloning: required `text` (1–5,000 characters), optional `voice` (24 public voices, default `Jonah`), optional `reference_audio` (public HTTP(S) recording of a single speaker to clone; only the first 3 minutes are used), optional `language` (39 language codes), and optional `expressiveness_boost` (0–1, default 1). (ac-kbsuaf)
 
 - Add `api.v3.elevenlabs.elevenV4` under `api.v3.elevenlabs` for ElevenLabs Eleven v4 text-to-speech (`WaveSpeedElevenlabsElevenV4RequestSchema`, the same fields as `elevenV4Turbo`, since WaveSpeed publishes an identical request schema): required `text` (1–10,000 characters, supporting expressive audio tags) and `voice_id` (preset voice name such as `Alicia` or ElevenLabs voice ID), plus optional `stability` (0–1, default 0.5) and `similarity` (0–1, default 0.75). (ac-lzulgp)

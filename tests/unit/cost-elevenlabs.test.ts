@@ -131,6 +131,37 @@ describe("ElevenLabs P2 list rates and endpoint routing", () => {
       "unavailable"
     );
   });
+  it("prices WS v1.speechToText.realtime per audio second by model_id", () => {
+    const realtime = (
+      payload: Record<string, unknown>,
+      costHints?: CostHints
+    ) =>
+      estimateEndpoint({
+        provider: "elevenlabs",
+        method: "WS",
+        dotPath: "v1.speechToText.realtime",
+        payload,
+        costHints,
+      });
+    const hour = realtime(
+      { model_id: "scribe_v3_live" },
+      { durationSeconds: 3600 }
+    );
+    expect(hour).toMatchObject({ status: "priced", rateAsOf: "2026-12-11" });
+    expect(hour.billing).toMatchObject({ kind: "metered", unit: "seconds" });
+    expect(hour.usd).toBeCloseTo(0.22, 12);
+    expect(
+      realtime({ model_id: "scribe_v2_realtime" }, { durationSeconds: 3600 })
+        .usd
+    ).toBeCloseTo(0.22, 12);
+    // The captured session (elevenlabs-speech-to-text-realtime-scribe-v3-live)
+    // sent 2.0 s of audio; the usage API stated minutes_used 0.0333 and one
+    // plan credit.
+    expect(
+      realtime({ model_id: "scribe_v3_live" }, { durationSeconds: 2 }).usd
+    ).toBeCloseTo(0.000122222222222, 12);
+    expect(realtime({ model_id: "scribe_v3_live" }).status).toBe("unavailable");
+  });
   it("prices v1.textToSpeech for eleven_v4 and eleven_v4_turbo per character", () => {
     const turbo = endpoint("v1.textToSpeech", {
       text: "Hello.",

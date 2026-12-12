@@ -384,6 +384,19 @@ describe("usage snippets name a function on every provider factory", () => {
     expect(xaiWsBlock).toContain(
       "const res = await xai.ws.v1.stt({ /* ... */ });"
     );
+
+    const elevenlabs = rendered.get("elevenlabs") ?? "";
+    const elevenlabsWsBlock = elevenlabs.match(
+      /<details>\n<summary><code>WS<\/code> <b><code>elevenlabs\.v1\.speechToText\.realtime<\/code><\/b><\/summary>[\s\S]*?<\/details>/
+    )?.[0];
+    expect(elevenlabsWsBlock).toBeDefined();
+    expect(elevenlabsWsBlock).toContain(
+      "<code>WS wss://api.elevenlabs.io/v1/speech-to-text/realtime</code>"
+    );
+    expect(elevenlabsWsBlock).toContain("Cost tier: <code>expensive</code>");
+    expect(elevenlabsWsBlock).toContain(
+      "const res = await elevenlabs.ws.v1.speechToText.realtime({ /* ... */ });"
+    );
   });
 });
 

@@ -7,6 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `ws.v1.speechToText.realtime` (`WS
+wss://api.elevenlabs.io/v1/speech-to-text/realtime`, `.schema`
+  `ElevenLabsSpeechToTextRealtimeParamsSchema`), plus
+  `connectElevenLabsSpeechToTextRealtime`,
+  `elevenLabsSpeechToTextRealtimeURL` and
+  `elevenLabsSpeechToTextRealtimeSampleRate` on the new
+  `@apicity/elevenlabs/realtime` subpath, add server-side Scribe Realtime
+  transcription (`scribe_v3_live`, `scribe_v2_realtime`). The transport uses
+  `ws` and authenticates with the `xi-api-key` header. The package now depends
+  on `ws`, and the main entry lazy-loads `./realtime`, so it never imports it.
+  The provider `baseURL`, including a data-residency host, maps to that host's
+  socket. Exports `ElevenLabsSpeechToTextRealtimeModelSchema`,
+  `ElevenLabsSpeechToTextRealtimeAudioFormatSchema`, the params schema and
+  types, the client and server message types, and
+  `ElevenLabsSpeechToTextRealtimeConnection`,
+  `ElevenLabsSpeechToTextRealtimeMethod` and `ElevenLabsWsNamespace`. The
+  connection has `sendAudio` (base64 `input_audio_chunk` at the
+  `audio_format` rate), `commit()` and `send()`. An `invalid_request`,
+  `auth_error` or other error message followed by a close is reported through
+  `onError` as an `ElevenLabsError` whose `code` is the message type and whose
+  `body` holds the close code and reason. A live 2.0 s `scribe_v3_live`
+  session and a free unknown-model probe (`invalid_request`, then close 1008)
+  are committed as local `WebSocketServer` replay transcripts (ac-miw1y4).
+
 ### Changed
 
 - `v1.speechToText` (`ElevenLabsSpeechToTextRequestSchema`) lists

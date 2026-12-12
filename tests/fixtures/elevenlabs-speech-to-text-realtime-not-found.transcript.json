@@ -1,0 +1,38 @@
+{
+  "source": "wss://api.elevenlabs.io/v1/speech-to-text/realtime",
+  "capturedOn": "2026-12-12",
+  "model": "scribe_v99_live",
+  "params": {
+    "model_id": "scribe_v99_live"
+  },
+  "audio": null,
+  "timeline": [
+    {
+      "receive": {
+        "message_type": "invalid_request",
+        "error": "The model_id 'scribe_v99_live' is invalid. Supported models: 'scribe_v2_realtime', 'scribe_v3_live'."
+      }
+    },
+    {
+      "error": {
+        "message": "The model_id 'scribe_v99_live' is invalid. Supported models: 'scribe_v2_realtime', 'scribe_v3_live'.",
+        "status": 502,
+        "body": {
+          "closeCode": 1008,
+          "reason": "invalid_request",
+          "message_type": "invalid_request",
+          "error": "The model_id 'scribe_v99_live' is invalid. Supported models: 'scribe_v2_realtime', 'scribe_v3_live'."
+        }
+      }
+    },
+    {
+      "close": {
+        "by": "server"
+      }
+    }
+  ],
+  "errors": [
+    "The model_id 'scribe_v99_live' is invalid. Supported models: 'scribe_v2_realtime', 'scribe_v3_live'."
+  ],
+  "scrubbed": []
+}

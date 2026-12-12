@@ -190,6 +190,7 @@ import type {
   ElevenLabsRemovePronunciationDictionaryRulesRequest,
   ElevenLabsSetPronunciationDictionaryRulesRequest,
   ElevenLabsDownloadPronunciationDictionaryRequest,
+  ElevenLabsSpeechToTextRealtimeParams,
 } from "./zod";
 
 export type {
@@ -254,6 +255,11 @@ export type {
   ElevenLabsSpeechToTextRequest,
   ElevenLabsSpeechToTextRequestInput,
   ElevenLabsSpeechToTextParsedRequest,
+  ElevenLabsSpeechToTextRealtimeModel,
+  ElevenLabsSpeechToTextRealtimeAudioFormat,
+  ElevenLabsSpeechToTextRealtimeParams,
+  ElevenLabsSpeechToTextRealtimeParamsInput,
+  ElevenLabsSpeechToTextRealtimeParsedParams,
   ElevenLabsSpeechToSpeechRequest,
   ElevenLabsSpeechToSpeechRequestInput,
   ElevenLabsSpeechToSpeechParsedRequest,
@@ -4686,6 +4692,152 @@ export interface ElevenLabsSpeechToTextMethod {
   transcripts: ElevenLabsSpeechToTextTranscripts;
 }
 
+// -- Realtime speech-to-text WebSocket (wss://api.elevenlabs.io/v1/speech-to-text/realtime)
+
+// One audio chunk, base64-encoded. `commit: true` with empty audio asks the
+// server to commit the current segment (manual commit strategy).
+export interface ElevenLabsSpeechToTextRealtimeInputAudioChunk {
+  message_type: "input_audio_chunk";
+  audio_base_64: string;
+  commit: boolean;
+  sample_rate: number;
+  // Text context for the model; accepted only alongside the first chunk.
+  previous_text?: string;
+}
+
+// Replaces the session's keyterm list; answered with keyterms_updated or
+// keyterms_update_rejected.
+export interface ElevenLabsSpeechToTextRealtimeUpdateKeyterms {
+  message_type: "update_keyterms";
+  keyterms: string[];
+}
+
+export type ElevenLabsSpeechToTextRealtimeClientMessage =
+  | ElevenLabsSpeechToTextRealtimeInputAudioChunk
+  | ElevenLabsSpeechToTextRealtimeUpdateKeyterms;
+
+export interface ElevenLabsSpeechToTextRealtimeSessionConfig {
+  sample_rate?: number;
+  audio_format?: string;
+  language_code?: string | null;
+  commit_strategy?: string;
+  vad_silence_threshold_secs?: number;
+  vad_threshold?: number;
+  min_speech_duration_ms?: number;
+  min_silence_duration_ms?: number;
+  model_id?: string;
+  enable_logging?: boolean;
+  include_timestamps?: boolean;
+  include_language_detection?: boolean;
+  keyterms?: string[];
+  no_verbatim?: boolean;
+  [key: string]: unknown;
+}
+
+export interface ElevenLabsSpeechToTextRealtimeWord {
+  text: string;
+  start?: number | null;
+  end?: number | null;
+  type?: string;
+  speaker_id?: string | null;
+  logprob?: number;
+  characters?: unknown[] | null;
+  channel_index?: number | null;
+  [key: string]: unknown;
+}
+
+export interface ElevenLabsSpeechToTextRealtimeEntity {
+  text: string;
+  entity_type: string;
+  start_char: number;
+  end_char: number;
+}
+
+// Every server message names its kind in `message_type`: session_started,
+// partial_transcript, committed_transcript and its timestamp, entity,
+// redaction, edit and diarization companions, keyterm acknowledgements, a
+// warning, or one of the error kinds (error, auth_error, quota_exceeded,
+// commit_throttled, rate_limited, input_error, invalid_request, ...), which
+// carry `error`. Kept open: upstream adds kinds without a version change.
+export interface ElevenLabsSpeechToTextRealtimeServerMessage {
+  message_type: string;
+  session_id?: string;
+  config?: ElevenLabsSpeechToTextRealtimeSessionConfig;
+  text?: string;
+  language_code?: string | null;
+  words?: ElevenLabsSpeechToTextRealtimeWord[] | null;
+  entities?: ElevenLabsSpeechToTextRealtimeEntity[];
+  redacted_text?: string;
+  edited_text?: string;
+  segment_index?: number;
+  channel_index?: number | null;
+  speaker_names?: Record<string, string>;
+  from_speaker_id?: string;
+  to_speaker_id?: string;
+  keyterm_count?: number;
+  reason?: string;
+  detail?: string;
+  warning?: string;
+  error?: string;
+  [key: string]: unknown;
+}
+
+export interface ElevenLabsSpeechToTextRealtimeAudioOptions {
+  // Commit the segment after this chunk. Defaults to false.
+  commit?: boolean;
+  // Defaults to the rate of `params.audio_format` (16000 for pcm_16000).
+  sample_rate?: number;
+  previous_text?: string;
+}
+
+export interface ElevenLabsSpeechToTextRealtimeSessionOptions {
+  params: ElevenLabsSpeechToTextRealtimeParams;
+  headers?: Record<string, string>;
+  // Handshake timeout in ms. Defaults to 15000.
+  timeout?: number;
+  signal?: AbortSignal;
+  onMessage: (message: ElevenLabsSpeechToTextRealtimeServerMessage) => void;
+  onError?: (error: Error) => void;
+  onClose?: () => void;
+}
+
+export interface ElevenLabsSpeechToTextRealtimeConnectOptions extends ElevenLabsSpeechToTextRealtimeSessionOptions {
+  apiKey: string;
+  baseURL?: string;
+}
+
+export interface ElevenLabsSpeechToTextRealtimeConnection {
+  send(message: ElevenLabsSpeechToTextRealtimeClientMessage): void;
+  // Sends `chunk` as one base64 input_audio_chunk message.
+  sendAudio(
+    chunk: Uint8Array,
+    options?: ElevenLabsSpeechToTextRealtimeAudioOptions
+  ): void;
+  // Sends an empty input_audio_chunk with commit: true.
+  commit(): void;
+  close(): void;
+  readonly closed: Promise<void>;
+}
+
+export interface ElevenLabsSpeechToTextRealtimeMethod {
+  (
+    options: ElevenLabsSpeechToTextRealtimeSessionOptions
+  ): Promise<ElevenLabsSpeechToTextRealtimeConnection>;
+  schema: z.ZodType<ElevenLabsSpeechToTextRealtimeParams>;
+}
+
+export interface ElevenLabsWsV1SpeechToTextNamespace {
+  realtime: ElevenLabsSpeechToTextRealtimeMethod;
+}
+
+export interface ElevenLabsWsV1Namespace {
+  speechToText: ElevenLabsWsV1SpeechToTextNamespace;
+}
+
+export interface ElevenLabsWsNamespace {
+  v1: ElevenLabsWsV1Namespace;
+}
+
 export interface ElevenLabsListDubbingMethod {
   (
     req?: ElevenLabsListDubbingRequest,
@@ -8169,4 +8321,5 @@ export interface ElevenLabsProvider {
   put: ElevenLabsPutNamespace;
   get: ElevenLabsGetNamespace;
   delete: ElevenLabsDeleteNamespace;
+  ws: ElevenLabsWsNamespace;
 }

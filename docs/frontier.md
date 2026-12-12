@@ -237,18 +237,18 @@ captured 2026-12-11. Ranks streaming speech-to-text models by final word error
 rate (%) across the Artificial Analysis AA-WER Streaming datasets (best host per
 model); lower is better.
 
-| Rank | Model                                     | Creator      | WER (%) | Price              | apicity endpoints                                                                             |
-| ---- | ----------------------------------------- | ------------ | ------- | ------------------ | --------------------------------------------------------------------------------------------- |
-| 1    | Zoom Scribe V2.1 Pro Live                 | Zoom         | 2.44%   | -                  | not yet in apicity                                                                            |
-| 2    | MAI-Transcribe-2-Streaming                | Microsoft AI | 2.51%   | -                  | not yet in apicity                                                                            |
-| 3    | Gemini Transcribe Live 1                  | Google       | 2.58%   | -                  | [google `gemini-transcribe-live-1`](../packages/provider/google/README.md#google) (WebSocket) |
-| 4    | Grok Voice Transcribe 2.0 (Streaming)     | SpaceXAI     | 2.73%   | 0.0000555556 USD/s | [xai `grok-voice-transcribe-2.0`](../packages/provider/xai/README.md#stt) (WebSocket)         |
-| 5    | ElevenLabs Scribe v3 Live                 | ElevenLabs   | 2.86%   | -                  | not yet in apicity                                                                            |
-| 6    | Rumble-2 Realtime                         | Reson8       | 2.89%   | -                  | not yet in apicity                                                                            |
-| 7    | Muse Voice Transcribe                     | Meta         | 3.06%   | -                  | not yet in apicity                                                                            |
-| 8    | Cartesia Ink Preview (external endpoints) | Cartesia     | 3.11%   | -                  | not yet in apicity                                                                            |
-| 9    | Cartesia Ink-2 (external endpoints)       | Cartesia     | 3.17%   | -                  | not yet in apicity                                                                            |
-| 10   | Cartesia Ink Preview (semantic endpoints) | Cartesia     | 3.21%   | -                  | not yet in apicity                                                                            |
+| Rank | Model                                     | Creator      | WER (%) | Price              | apicity endpoints                                                                                 |
+| ---- | ----------------------------------------- | ------------ | ------- | ------------------ | ------------------------------------------------------------------------------------------------- |
+| 1    | Zoom Scribe V2.1 Pro Live                 | Zoom         | 2.44%   | -                  | not yet in apicity                                                                                |
+| 2    | MAI-Transcribe-2-Streaming                | Microsoft AI | 2.51%   | -                  | not yet in apicity                                                                                |
+| 3    | Gemini Transcribe Live 1                  | Google       | 2.58%   | -                  | [google `gemini-transcribe-live-1`](../packages/provider/google/README.md#google) (WebSocket)     |
+| 4    | Grok Voice Transcribe 2.0 (Streaming)     | SpaceXAI     | 2.73%   | 0.0000555556 USD/s | [xai `grok-voice-transcribe-2.0`](../packages/provider/xai/README.md#stt) (WebSocket)             |
+| 5    | ElevenLabs Scribe v3 Live                 | ElevenLabs   | 2.86%   | 0.0000611111 USD/s | [elevenlabs `scribe_v3_live`](../packages/provider/elevenlabs/README.md#speechtotext) (WebSocket) |
+| 6    | Rumble-2 Realtime                         | Reson8       | 2.89%   | -                  | not yet in apicity                                                                                |
+| 7    | Muse Voice Transcribe                     | Meta         | 3.06%   | -                  | not yet in apicity                                                                                |
+| 8    | Cartesia Ink Preview (external endpoints) | Cartesia     | 3.11%   | -                  | not yet in apicity                                                                                |
+| 9    | Cartesia Ink-2 (external endpoints)       | Cartesia     | 3.17%   | -                  | not yet in apicity                                                                                |
+| 10   | Cartesia Ink Preview (semantic endpoints) | Cartesia     | 3.21%   | -                  | not yet in apicity                                                                                |
 
 Gemini Transcribe Live 1: WebSocket-only: open the session with
 connectGoogleBidiGenerateContent from @apicity/google/realtime (or
@@ -266,6 +266,14 @@ such as model, encoding, and sample_rate, wait for transcript.created, stream
 raw binary audio frames via sendAudio, then send {"type":"audio.done"} to flush
 transcript.done; the CLI describes this row with --method WS and does not open
 sessions. Billed at $0.20/hr (0.0000555556 USD/s; +$0.05/hr with redact).
+
+ElevenLabs Scribe v3 Live: WebSocket-only: open the session with
+connectElevenLabsSpeechToTextRealtime from @apicity/elevenlabs/realtime (or
+elevenlabs.ws.v1.speechToText.realtime) passing query params such as model_id
+and audio_format, wait for session_started, stream base64 PCM with sendAudio
+(input_audio_chunk), then commit() for committed_transcript; the CLI describes
+this row with --method WS and does not open sessions. Billed at $0.22/hr of
+audio sent (0.0000611111 USD/s).
 
 ## text-to-speech (`tts`)
 

@@ -20,7 +20,15 @@
       "note": "WebSocket-only: open the session with connectXaiStt from @apicity/xai/realtime (or xai.ws.v1.stt) passing query params such as model, encoding, and sample_rate, wait for transcript.created, stream raw binary audio frames via sendAudio, then send {\"type\":\"audio.done\"} to flush transcript.done; the CLI describes this row with --method WS and does not open sessions. Billed at $0.20/hr (0.0000555556 USD/s; +$0.05/hr with redact)."
     }
   ],
-  "ElevenLabs Scribe v3 Live": [],
+  "ElevenLabs Scribe v3 Live": [
+    {
+      "provider": "elevenlabs",
+      "dotPath": "v1.speechToText.realtime",
+      "modelId": "scribe_v3_live",
+      "transport": "websocket",
+      "note": "WebSocket-only: open the session with connectElevenLabsSpeechToTextRealtime from @apicity/elevenlabs/realtime (or elevenlabs.ws.v1.speechToText.realtime) passing query params such as model_id and audio_format, wait for session_started, stream base64 PCM with sendAudio (input_audio_chunk), then commit() for committed_transcript; the CLI describes this row with --method WS and does not open sessions. Billed at $0.22/hr of audio sent (0.0000611111 USD/s)."
+    }
+  ],
   "Rumble-2 Realtime": [],
   "Muse Voice Transcribe": [],
   "Cartesia Ink Preview (external endpoints)": [],

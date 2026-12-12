@@ -2,7 +2,7 @@
 
 Each package is a standalone client. Providers depend only on `zod`.
 `@apicity/polymarket` also depends on `viem` for EIP-712 order signing, and
-`@apicity/openai`, `@apicity/xai`, `@apicity/alibaba`, and `@apicity/google` also depend on `ws`
+`@apicity/openai`, `@apicity/xai`, `@apicity/alibaba`, `@apicity/google`, and `@apicity/elevenlabs` also depend on `ws`
 for their Realtime/inference/Live WebSocket transports. Paid-endpoint OTP verification and B2's S3-compatible
 transport are bundled inside their provider packages. ESM, strict TypeScript.
 

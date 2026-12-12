@@ -86,6 +86,8 @@ import {
 } from "@apicity/alibaba/zod";
 import {
   ElevenLabsComposeMusicRequestSchema,
+  ElevenLabsSpeechToTextRealtimeModelSchema,
+  ElevenLabsSpeechToTextRealtimeParamsSchema,
   ElevenLabsSpeechToTextRequestSchema,
   ElevenLabsTextToSpeechRequestSchema,
 } from "@apicity/elevenlabs/zod";
@@ -292,7 +294,8 @@ const STT_STREAMING_UNMAPPED = STT_STREAMING_SEED.map(
 ).filter(
   (model) =>
     model !== "Gemini Transcribe Live 1" &&
-    model !== "Grok Voice Transcribe 2.0 (Streaming)"
+    model !== "Grok Voice Transcribe 2.0 (Streaming)" &&
+    model !== "ElevenLabs Scribe v3 Live"
 );
 
 const S2S_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
@@ -363,6 +366,15 @@ const GOOGLE_LIVE_MODELS = new Set<string>(
  * the listed ones.
  */
 const XAI_STT_MODELS = new Set<string>(XaiSttModelSchema.options[0].options);
+
+/**
+ * ElevenLabs realtime Scribe ids listed by name in the socket's params
+ * schema. Its alias hatch accepts the `_realtime` / `_live` grammar, so the
+ * frontier registry checks only the listed ones.
+ */
+const ELEVENLABS_REALTIME_STT_MODELS = new Set<string>(
+  ElevenLabsSpeechToTextRealtimeModelSchema.options[0].options
+);
 
 /**
  * Alibaba Qwen-Audio-TTS ids listed by name in the SpeechSynthesizer schema.
@@ -1375,6 +1387,17 @@ function liveRegistry() {
           XAI_STT_MODELS.has(entry.modelId) &&
           XaiSttStreamingParamsSchema.safeParse({
             model: entry.modelId,
+          }).success
+        );
+      }
+      if (
+        entry.provider === "elevenlabs" &&
+        entry.dotPath === "v1.speechToText.realtime"
+      ) {
+        return (
+          ELEVENLABS_REALTIME_STT_MODELS.has(entry.modelId) &&
+          ElevenLabsSpeechToTextRealtimeParamsSchema.safeParse({
+            model_id: entry.modelId,
           }).success
         );
       }
@@ -3515,6 +3538,23 @@ describe("frontier generated registry", () => {
           max: 0.0000555556,
           asOf: "2026-12-11",
           url: "https://docs.x.ai/developers/pricing.md",
+        },
+      },
+      {
+        type: "stt-streaming",
+        rank: 5,
+        model: "ElevenLabs Scribe v3 Live",
+        score: 2.86,
+        provider: "elevenlabs",
+        dotPath: "v1.speechToText.realtime",
+        modelId: "scribe_v3_live",
+        transport: "websocket",
+        price: {
+          unit: "seconds",
+          min: 0.0000611111,
+          max: 0.0000611111,
+          asOf: "2026-12-11",
+          url: "https://elevenlabs.io/pricing/api",
         },
       },
     ]);

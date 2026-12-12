@@ -686,6 +686,7 @@ elevenlabs	v1.productions.orders.languages	GET	https://api.elevenlabs.io/v1/prod
 elevenlabs	v1.speechToText	POST	https://api.elevenlabs.io/v1/speech-to-text	https://elevenlabs.io/docs/api-reference/speech-to-text/convert
 elevenlabs	v1.speechToText.transcripts.get	GET	https://api.elevenlabs.io/v1/speech-to-text/transcripts/{transcriptionId}	https://elevenlabs.io/docs/api-reference/speech-to-text/transcripts/get
 elevenlabs	v1.speechToText.transcripts.delete	DELETE	https://api.elevenlabs.io/v1/speech-to-text/transcripts/{transcriptionId}	https://elevenlabs.io/docs/api-reference/speech-to-text/transcripts/delete
+elevenlabs	v1.speechToText.realtime	WS	wss://api.elevenlabs.io/v1/speech-to-text/realtime	https://elevenlabs.io/docs/api-reference/speech-to-text/v-1-speech-to-text-realtime
 elevenlabs	v1.speechToSpeech	POST	https://api.elevenlabs.io/v1/speech-to-speech/{voiceId}	https://elevenlabs.io/docs/api-reference/speech-to-speech/convert
 elevenlabs	v1.speechToSpeech.stream	POST	https://api.elevenlabs.io/v1/speech-to-speech/{voiceId}/stream	https://elevenlabs.io/docs/api-reference/speech-to-speech/stream
 elevenlabs	v1.textToDialogue	POST	https://api.elevenlabs.io/v1/text-to-dialogue	https://elevenlabs.io/docs/api-reference/text-to-dialogue/convert

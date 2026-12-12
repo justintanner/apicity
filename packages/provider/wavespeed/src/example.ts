@@ -823,6 +823,14 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "expensive",
     "runByDefault": false
   },
+  "POST api.v3.murekaAi.murekaV9p5.generateSong": {
+    "source": "wavespeed/mureka-ai-mureka-v9-5-generate-song",
+    "payload": {
+      "lyrics": "La la la"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST api.v3.openai.gptImage2.edit": {
     "source": "wavespeed/openai-gpt-image-2-edit",
     "payload": {

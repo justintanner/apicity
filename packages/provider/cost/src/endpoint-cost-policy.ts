@@ -741,6 +741,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
       "One background-music track lists at a flat $0.225 per request, whatever the prompt or output_format",
   },
   {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
+      dotPath: "api.v3.murekaAi.murekaV9p5.generateSong",
+    },
+    tier: "expensive",
+    rationale:
+      "One generated song lists at a flat $0.225 per request, whatever the lyrics, prompt, gender, output_format, or uploaded file IDs",
+  },
+  {
     match: { provider: "wavespeed" },
     tier: "prohibitive",
     rationale:

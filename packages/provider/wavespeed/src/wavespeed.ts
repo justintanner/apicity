@@ -58,6 +58,7 @@ import type {
   WaveSpeedGoogleNanoBanana3UpscaleRequest,
   WaveSpeedGoogleLyria3ProMusicRequest,
   WaveSpeedGoogleLyria3p5MusicRequest,
+  WaveSpeedGoogleGemini3p8FlashTextToSpeechRequest,
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequest,
   WaveSpeedHeygenVideo1p0ImageToVideoRequest,
   WaveSpeedHeygenVideo1p0TextToVideoRequest,
@@ -168,6 +169,7 @@ import {
   WaveSpeedGoogleNanoBanana3UpscaleRequestSchema,
   WaveSpeedGoogleLyria3ProMusicRequestSchema,
   WaveSpeedGoogleLyria3p5MusicRequestSchema,
+  WaveSpeedGoogleGemini3p8FlashTextToSpeechRequestSchema,
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0ImageToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0TextToVideoRequestSchema,
@@ -1337,6 +1339,27 @@ export function createWaveSpeed(
                 );
               },
               { schema: WaveSpeedGoogleLyria3p5MusicRequestSchema }
+            ),
+          },
+          gemini3p8Flash: {
+            // sig-ok: version dots become "p" (fal dot rule)
+            // POST https://api.wavespeed.ai/api/v3/google/gemini-3.8-flash/text-to-speech
+            // Docs: https://wavespeed.ai/models/google/gemini-3.8-flash/text-to-speech
+            textToSpeech: Object.assign(
+              async (
+                body: WaveSpeedGoogleGemini3p8FlashTextToSpeechRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/google/gemini-3.8-flash/text-to-speech",
+                  body,
+                  signal
+                );
+              },
+              {
+                schema: WaveSpeedGoogleGemini3p8FlashTextToSpeechRequestSchema,
+              }
             ),
           },
         },

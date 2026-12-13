@@ -751,6 +751,9 @@ describe("apicity frontier", () => {
     expect(table).toMatch(
       /^8\s+Gemini 3\.8 Flash TTS\s+1286\s+google\s+v1\.projects\.locations\.global\.publishers\.google\.models\.generateContent\s+gemini-3\.8-flash-tts\s+-\s+no$/m
     );
+    expect(table).toMatch(
+      /^8\s+Gemini 3\.8 Flash TTS\s+1286\s+wavespeed\s+api\.v3\.google\.gemini3p8Flash\.textToSpeech\s+-\s+0\.00005 USD\/character/m
+    );
     expect(table).toContain(
       "not yet in apicity: Fish Audio S3 Pro, StepAudio 3 TTS, Sonic 3.6, Simba 3.5, Lightning V3.1 Pro (Oct 2026), Fish Audio Drama 3"
     );
@@ -778,7 +781,7 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(13);
+    expect(envelope.data).toHaveLength(14);
     expect([...new Set(envelope.data.map((row) => row.model))]).toEqual([
       "Qwen-Audio-3.1-TTS-Plus",
       "Eleven v4 Turbo",
@@ -929,6 +932,20 @@ describe("apicity frontier", () => {
         dotPath: "api.v1.jobs.createTask",
         modelId: "google/gemini-3-8-flash-tts",
         price: null,
+      })
+    );
+    expect(envelope.data).toContainEqual(
+      expect.objectContaining({
+        rank: 8,
+        model: "Gemini 3.8 Flash TTS",
+        elo: 1286,
+        provider: "wavespeed",
+        dotPath: "api.v3.google.gemini3p8Flash.textToSpeech",
+        price: expect.objectContaining({
+          unit: "characters",
+          min: 0.00005,
+          max: 0.00005,
+        }),
       })
     );
   });

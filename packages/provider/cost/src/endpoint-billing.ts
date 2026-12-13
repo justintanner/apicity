@@ -6881,6 +6881,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "wavespeed",
     {
       kind: "metered",
+      unit: "characters",
+      source: {
+        url: "https://wavespeed.ai/models/google/gemini-3.8-flash/text-to-speech",
+        asOf: "2026-12-11",
+      },
+    },
+    ["POST api.v3.google.gemini3p8Flash.textToSpeech"]
+  ),
+  ...rows(
+    "wavespeed",
+    {
+      kind: "metered",
       unit: "generations",
       source: {
         url: "https://wavespeed.ai/models/mureka-ai/mureka-v9.5/generate-bgm",

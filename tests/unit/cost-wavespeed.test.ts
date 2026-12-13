@@ -3308,3 +3308,167 @@ describe("wavespeed elevenlabs/scribe-v2", () => {
     }
   });
 });
+
+describe("wavespeed google/gemini-3.8-flash/text-to-speech", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/google-gemini-3p8-flash-text-to-speech-2026-12-13.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    asOf: string;
+    discount_rate: number;
+    page: { base_price: number; min_price: number; price_inputs: string[] };
+    llmsPricing: { characters: number; price: number }[];
+    quotes: {
+      case: string;
+      inputs: Record<string, unknown>;
+      characters: number;
+      price: number;
+      discounted_price: number;
+    }[];
+  };
+  // The fixture stores long strings as { repeat, count } and long arrays as
+  // { cycle, count }; expand them back into the quoted request body.
+  const expand = (value: unknown): unknown => {
+    if (Array.isArray(value)) return value.map(expand);
+    if (value !== null && typeof value === "object") {
+      const record = value as Record<string, unknown>;
+      if (typeof record.repeat === "string" && typeof record.count === "number")
+        return record.repeat.repeat(record.count);
+      if (Array.isArray(record.cycle) && typeof record.count === "number") {
+        const cycle = record.cycle.map(expand);
+        return Array.from(
+          { length: record.count },
+          (_, index) => cycle[index % cycle.length]
+        );
+      }
+      return Object.fromEntries(
+        Object.entries(record).map(([key, item]) => [key, expand(item)])
+      );
+    }
+    return value;
+  };
+  const NOTHING_TO_SPEAK = "style_instructions only 1500";
+
+  it("prices billable characters at $0.05 per 1,000 with a 1,000-character minimum", () => {
+    expect(evidence.page.price_inputs).toEqual([
+      "style_instructions",
+      "text",
+      "turns",
+    ]);
+    expect(evidence.page.base_price / 1e6).toBe(0.05);
+    expect(evidence.page.min_price / 1e6).toBe(0.05);
+    expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
+      url: "https://wavespeed.ai/models/google/gemini-3.8-flash/text-to-speech",
+      asOf: "2026-12-11",
+    });
+    for (const { characters, price } of evidence.llmsPricing) {
+      const result = estimate(evidence.model, { text: "a".repeat(characters) });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+    }
+  });
+
+  // Free quotes (POST /api/v3/model/price) read 2026-12-13, list price.
+  it.each(evidence.quotes.filter((quote) => quote.case !== NOTHING_TO_SPEAK))(
+    "matches the $price quote for $case",
+    ({ inputs, characters, price, discounted_price }) => {
+      const result = estimate(
+        evidence.model,
+        expand(inputs) as Record<string, unknown>
+      );
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(Math.max(characters, 1000) * 0.00005, 9);
+      expect(result.usd).toBeCloseTo(price, 9);
+      expect((result.usd * evidence.discount_rate) / 100).toBeCloseTo(
+        discounted_price,
+        9
+      );
+    }
+  );
+
+  it("prices the recorded payload at the $0.05 minimum (matching the bill)", () => {
+    const result = estimate(evidence.model, { text: "Hello." });
+    expect(result.warnings).toEqual([]);
+    expect(result.usd).toBeCloseTo(0.05, 9);
+  });
+
+  it("counts every dialogue turn and an empty text as zero characters", () => {
+    const speakers = [
+      { speaker_id: "Alice", voice: "Kore" },
+      { speaker_id: "Bob", voice: "Puck" },
+    ];
+    const result = estimate(evidence.model, {
+      text: "",
+      speakers,
+      turns: [
+        { speaker_id: "Alice", text: "a".repeat(700) },
+        {
+          speaker_id: "Bob",
+          text: "b".repeat(700),
+          style_instructions: "c".repeat(100),
+        },
+      ],
+      style_instructions: "d".repeat(100),
+    });
+    expect(result.warnings).toEqual([]);
+    expect(result.usd).toBeCloseTo(1600 * 0.00005, 9);
+  });
+
+  it.each([
+    [
+      "nothing to speak (style_instructions only, quoted at $0.075)",
+      expand(
+        evidence.quotes.find((quote) => quote.case === NOTHING_TO_SPEAK)?.inputs
+      ) as Record<string, unknown>,
+    ],
+    ["an empty body", {}],
+    ["empty text and no turns", { text: "" }],
+    ["empty text and an empty turns array", { text: "", turns: [] }],
+    ["non-string text", { text: 42 }],
+    ["8001-character text", { text: "a".repeat(8001) }],
+    ["8001 emoji code points", { text: "😀".repeat(8001) }],
+    [
+      "2001-character style_instructions",
+      { text: "Hello.", style_instructions: "b".repeat(2001) },
+    ],
+    ["non-array turns", { turns: "Alice: hi" }],
+    [
+      "101 turns",
+      {
+        turns: Array.from({ length: 101 }, () => ({
+          speaker_id: "Alice",
+          text: "a",
+        })),
+      },
+    ],
+    ["a turn without speaker_id", { turns: [{ text: "a".repeat(1500) }] }],
+    [
+      "a turn with an empty text",
+      { turns: [{ speaker_id: "Alice", text: "" }] },
+    ],
+    [
+      "a turn with 8001-character text",
+      { turns: [{ speaker_id: "Alice", text: "a".repeat(8001) }] },
+    ],
+    [
+      "a turn with 2001-character style_instructions",
+      {
+        turns: [
+          {
+            speaker_id: "Alice",
+            text: "a",
+            style_instructions: "b".repeat(2001),
+          },
+        ],
+      },
+    ],
+    ["a non-object turn", { turns: ["Alice: hi"] }],
+  ])("fails closed on %s", (_label, payload) => {
+    const result = estimate(evidence.model, payload);
+    expect(result.warnings).toHaveLength(1);
+    expect(result.usd).toBe(0);
+  });
+});

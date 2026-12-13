@@ -794,6 +794,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     match: {
       provider: "wavespeed",
       method: "POST",
+      dotPath: "api.v3.google.gemini3p8Flash.textToSpeech",
+    },
+    tier: "prohibitive",
+    rationale:
+      "Text-to-speech lists at $0.050 per 1,000 billable characters with a 1,000-character minimum ($0.050–$0.500 for one speaker); a dialogue of up to 100 turns bills every turn and can list above $1",
+  },
+  {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
       dotPath: "api.v3.murekaAi.murekaV9p5.generateBgm",
     },
     tier: "expensive",

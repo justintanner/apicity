@@ -3926,3 +3926,116 @@ export const WaveSpeedGoogleLyria3p5MusicRequestSchema = z.object({
       "Optional reference image URL to inspire the mood and theme of the music. It does not change the price."
     ),
 });
+
+// The 30 prebuilt Gemini voices WaveSpeed lists for
+// google/gemini-3.8-flash/text-to-speech, for single-speaker `voice` and for
+// each dialogue speaker. Read from the published model schema on 2026-12-13.
+export const WaveSpeedGoogleGemini3p8FlashVoiceSchema = z.enum([
+  "Achernar",
+  "Achird",
+  "Algenib",
+  "Algieba",
+  "Alnilam",
+  "Aoede",
+  "Autonoe",
+  "Callirrhoe",
+  "Charon",
+  "Despina",
+  "Enceladus",
+  "Erinome",
+  "Fenrir",
+  "Gacrux",
+  "Iapetus",
+  "Kore",
+  "Laomedeia",
+  "Leda",
+  "Orus",
+  "Puck",
+  "Pulcherrima",
+  "Rasalgethi",
+  "Sadachbia",
+  "Sadaltager",
+  "Schedar",
+  "Sulafat",
+  "Umbriel",
+  "Vindemiatrix",
+  "Zephyr",
+  "Zubenelgenubi",
+]);
+
+// google/gemini-3.8-flash/text-to-speech, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/google/gemini-3.8-flash/text-to-speech,
+// read 2026-12-13), with `additionalProperties: false` at every level and no
+// required top-level field. Single-speaker speech sends `text` (1-8,000
+// characters) with an optional `voice`; a dialogue leaves `text` out and sends
+// two `speakers` plus up to 100 `turns`. The page record lists
+// `style_instructions`, `text` and `turns` as price inputs: free
+// /api/v3/model/price quotes on 2026-12-13 billed every Unicode code point of
+// `text`, `style_instructions` and each turn's `text` and `style_instructions`
+// at $0.05 per 1,000 characters with a 1,000-character ($0.05) minimum, while
+// voice, speakers and speaker IDs add nothing. The quote refused text over
+// 8,000, style_instructions over 2,000, more than 100 turns, an empty turn text
+// and a turn without speaker_id; it did not check voice names or speakers.
+export const WaveSpeedGoogleGemini3p8FlashTextToSpeechRequestSchema = z.object({
+  text: z
+    .string()
+    .min(1)
+    .max(8000)
+    .optional()
+    .describe(
+      "Text to speak (1-8,000 characters). For a dialogue, leave text out and send speakers and turns. Delivery directions belong in style_instructions. Billed per character with style_instructions at $0.05 per 1,000 characters, $0.05 minimum."
+    ),
+  voice: WaveSpeedGoogleGemini3p8FlashVoiceSchema.optional().describe(
+    "Prebuilt voice for single-speaker speech. WaveSpeed default: `Kore`."
+  ),
+  style_instructions: z
+    .string()
+    .max(2000)
+    .optional()
+    .describe(
+      "Optional delivery style, tone, pacing or accent, up to 2,000 characters. Counted as billable characters."
+    ),
+  speakers: z
+    .array(
+      z.object({
+        speaker_id: z
+          .string()
+          .min(1)
+          .describe("Speaker name the turns refer to, such as Alice or Bob."),
+        voice: WaveSpeedGoogleGemini3p8FlashVoiceSchema.describe(
+          "Prebuilt voice for this speaker."
+        ),
+      })
+    )
+    .max(2)
+    .optional()
+    .describe(
+      "Optional dialogue setup: exactly two distinct speaker IDs and their voices, then turns with text left out. Omit for single-speaker speech."
+    ),
+  turns: z
+    .array(
+      z.object({
+        speaker_id: z
+          .string()
+          .min(1)
+          .describe("One of the two configured speaker IDs."),
+        text: z
+          .string()
+          .min(1)
+          .max(8000)
+          .describe("Words this speaker says (1-8,000 characters)."),
+        style_instructions: z
+          .string()
+          .max(2000)
+          .optional()
+          .describe(
+            "Optional tone or pacing for this turn, up to 2,000 characters. Counted as billable characters."
+          ),
+      })
+    )
+    .max(100)
+    .optional()
+    .describe(
+      "Optional dialogue turns (up to 100), each matching one of the two speakers. Leave text out for a dialogue. The total input must fit 8,192 tokens; every turn's text and style_instructions are billable characters."
+    ),
+});

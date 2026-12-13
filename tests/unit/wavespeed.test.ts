@@ -49,6 +49,8 @@ import {
   WaveSpeedGoogleNanoBanana3UpscaleRequestSchema,
   WaveSpeedGoogleLyria3ProMusicRequestSchema,
   WaveSpeedGoogleLyria3p5MusicRequestSchema,
+  WaveSpeedGoogleGemini3p8FlashTextToSpeechRequestSchema,
+  WaveSpeedGoogleGemini3p8FlashVoiceSchema,
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0TextToVideoRequestSchema,
   WaveSpeedHeygenVoiceRequestSchema,
@@ -6157,6 +6159,265 @@ describe("wavespeed elevenlabs/scribe-v2", () => {
         "tag_audio_events as string",
         { ...RECORDED, tag_audio_events: "false" },
       ],
+    ] as const) {
+      expect(schema.safeParse(payload).success, label).toBe(false);
+    }
+  });
+});
+
+describe("wavespeed google/gemini-3.8-flash/text-to-speech", () => {
+  interface CatalogString {
+    type: string;
+    minLength?: number;
+    maxLength?: number;
+    enum?: string[];
+    default?: string;
+  }
+  interface CatalogItems {
+    additionalProperties: boolean;
+    required: string[];
+    "x-order-properties": string[];
+    properties: Record<string, CatalogString>;
+  }
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/google-gemini-3p8-flash-text-to-speech-2026-12-13.json",
+      "utf8"
+    )
+  ) as {
+    request_schema: {
+      additionalProperties: boolean;
+      required?: string[];
+      "x-order-properties": string[];
+      properties: {
+        text: CatalogString;
+        voice: CatalogString;
+        style_instructions: CatalogString;
+        speakers: { type: string; maxItems: number; items: CatalogItems };
+        turns: { type: string; maxItems: number; items: CatalogItems };
+      };
+    };
+    quotes: { case: string; inputs: Record<string, unknown> }[];
+    refused: { case: string; inputs: Record<string, unknown> }[];
+    unvalidated: {
+      case: string;
+      inputs: Record<string, unknown>;
+      status: number;
+      price: number;
+    }[];
+  };
+  const expand = (value: unknown): unknown => {
+    if (Array.isArray(value)) return value.map(expand);
+    if (value !== null && typeof value === "object") {
+      const record = value as Record<string, unknown>;
+      if (typeof record.repeat === "string" && typeof record.count === "number")
+        return record.repeat.repeat(record.count);
+      if (Array.isArray(record.cycle) && typeof record.count === "number") {
+        const cycle = record.cycle.map(expand);
+        return Array.from(
+          { length: record.count },
+          (_, index) => cycle[index % cycle.length]
+        );
+      }
+      return Object.fromEntries(
+        Object.entries(record).map(([key, item]) => [key, expand(item)])
+      );
+    }
+    return value;
+  };
+  const catalog = evidence.request_schema;
+  const schema = WaveSpeedGoogleGemini3p8FlashTextToSpeechRequestSchema;
+  const RECORDED = { text: "Hello." };
+  const SPEAKERS = [
+    { speaker_id: "Alice", voice: "Kore" },
+    { speaker_id: "Bob", voice: "Puck" },
+  ];
+
+  it("declares api.v3.google.gemini3p8Flash.textToSpeech matching the published schema", async () => {
+    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
+    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
+
+    expect(Object.keys(wavespeed.api.v3.google)).toEqual(
+      expect.arrayContaining(["lyria3p5", "gemini3p8Flash"])
+    );
+    expect(Object.keys(wavespeed.api.v3.google.gemini3p8Flash)).toEqual([
+      "textToSpeech",
+    ]);
+    const textToSpeech = wavespeed.api.v3.google.gemini3p8Flash.textToSpeech;
+    expect(typeof textToSpeech).toBe("function");
+    expect(textToSpeech.schema).toBe(schema);
+
+    // Top level: every field optional (no `required` key), fields in the
+    // published order, extra keys refused upstream.
+    expect(catalog.additionalProperties).toBe(false);
+    expect(catalog).not.toHaveProperty("required");
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(
+      Object.entries(schema.shape)
+        .filter(([, field]) => !field.safeParse(undefined).success)
+        .map(([key]) => key)
+    ).toEqual([]);
+
+    const json = z.toJSONSchema(schema) as {
+      properties: Record<
+        string,
+        {
+          minLength?: number;
+          maxLength?: number;
+          enum?: string[];
+          maxItems?: number;
+          items?: {
+            required?: string[];
+            properties: Record<
+              string,
+              { minLength?: number; maxLength?: number; enum?: string[] }
+            >;
+          };
+        }
+      >;
+    };
+    for (const key of ["text", "style_instructions"] as const) {
+      expect(json.properties[key].minLength, key).toBe(
+        catalog.properties[key].minLength
+      );
+      expect(json.properties[key].maxLength, key).toBe(
+        catalog.properties[key].maxLength
+      );
+    }
+    expect(catalog.properties.text).toMatchObject({
+      minLength: 1,
+      maxLength: 8000,
+    });
+    expect(catalog.properties.style_instructions.maxLength).toBe(2000);
+    expect(catalog.properties.voice.default).toBe("Kore");
+    expect(json.properties.voice.enum).toEqual(catalog.properties.voice.enum);
+    expect(WaveSpeedGoogleGemini3p8FlashVoiceSchema.options).toEqual(
+      catalog.properties.voice.enum
+    );
+    expect(WaveSpeedGoogleGemini3p8FlashVoiceSchema.options).toHaveLength(30);
+
+    for (const key of ["speakers", "turns"] as const) {
+      const published = catalog.properties[key];
+      const ours = json.properties[key];
+      expect(published.type, key).toBe("array");
+      expect(ours.maxItems, key).toBe(published.maxItems);
+      expect(published.items.additionalProperties, key).toBe(false);
+      expect(ours.items?.required, key).toEqual(published.items.required);
+      expect(Object.keys(ours.items?.properties ?? {}), key).toEqual(
+        published.items["x-order-properties"]
+      );
+      for (const [field, spec] of Object.entries(published.items.properties)) {
+        const mine = ours.items?.properties[field];
+        expect(mine?.minLength, `${key}.${field}`).toBe(spec.minLength);
+        expect(mine?.maxLength, `${key}.${field}`).toBe(spec.maxLength);
+        expect(mine?.enum, `${key}.${field}`).toEqual(spec.enum);
+      }
+    }
+    expect(catalog.properties.speakers.maxItems).toBe(2);
+    expect(catalog.properties.turns.maxItems).toBe(100);
+    expect(schema.parse(RECORDED)).toEqual(RECORDED);
+
+    await textToSpeech(RECORDED);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].url).toBe(
+      "https://api.wavespeed.ai/api/v3/google/gemini-3.8-flash/text-to-speech"
+    );
+    expect(requests[0].init.method).toBe("POST");
+    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
+  });
+
+  it("refuses every input the price endpoint refused", () => {
+    expect(evidence.refused.map((item) => item.case)).toEqual([
+      "8001 characters (over maxLength 8000)",
+      "style_instructions 2001 (over maxLength 2000)",
+      "dialogue 101 turns (over maxItems 100)",
+      "turn text 8001 (over maxLength)",
+      "turn style 2001 (over maxLength)",
+      "turn with empty text",
+      "turn without speaker_id",
+    ]);
+    for (const item of evidence.refused) {
+      expect(schema.safeParse(expand(item.inputs)).success, item.case).toBe(
+        false
+      );
+    }
+  });
+
+  it("pins the quote's unvalidated inputs, which the schema checks where it can", () => {
+    expect(
+      evidence.unvalidated.map(({ case: label, status, price }) => ({
+        case: label,
+        status,
+        price,
+      }))
+    ).toEqual([
+      { case: "empty body", status: 200, price: 0.05 },
+      { case: "empty text", status: 200, price: 0.05 },
+      { case: "off-enum voice", status: 200, price: 0.05 },
+      { case: "numeric text", status: 200, price: 0.05 },
+      { case: "three speakers", status: 200, price: 0.05 },
+      { case: "turn with unknown speaker", status: 200, price: 0.05 },
+      { case: "unknown field", status: 200, price: 0.05 },
+    ]);
+    const inputs = Object.fromEntries(
+      evidence.unvalidated.map((item) => [item.case, expand(item.inputs)])
+    );
+    for (const label of [
+      "empty text",
+      "off-enum voice",
+      "numeric text",
+      "three speakers",
+    ]) {
+      expect(schema.safeParse(inputs[label]).success, label).toBe(false);
+    }
+    // The published schema requires no field, so an empty body passes it, and
+    // it cannot tie a turn's speaker_id to the configured speakers.
+    expect(schema.safeParse(inputs["empty body"]).success).toBe(true);
+    expect(schema.safeParse(inputs["turn with unknown speaker"]).success).toBe(
+      true
+    );
+    // Unknown fields are stripped, not sent.
+    expect(schema.parse(inputs["unknown field"])).toEqual(RECORDED);
+  });
+
+  it("accepts every quoted request: single speaker, style and dialogue", () => {
+    expect(evidence.quotes).toHaveLength(27);
+    for (const quote of evidence.quotes) {
+      expect(schema.safeParse(expand(quote.inputs)).success, quote.case).toBe(
+        true
+      );
+    }
+    expect(
+      schema.safeParse({
+        voice: "Zubenelgenubi",
+        style_instructions: "Warm and slow.",
+        speakers: SPEAKERS,
+        turns: [
+          { speaker_id: "Alice", text: "Hi, Bob." },
+          {
+            speaker_id: "Bob",
+            text: "Hi, Alice.",
+            style_instructions: "Cheerful.",
+          },
+        ],
+      }).success
+    ).toBe(true);
+    for (const [label, payload] of [
+      [
+        "speaker with off-enum voice",
+        { speakers: [{ speaker_id: "A", voice: "Bogus" }] },
+      ],
+      [
+        "speaker with empty speaker_id",
+        { speakers: [{ speaker_id: "", voice: "Kore" }] },
+      ],
+      ["speaker without voice", { speakers: [{ speaker_id: "Alice" }] }],
+      ["turn without text", { turns: [{ speaker_id: "Alice" }] }],
+      [
+        "turn with empty speaker_id",
+        { turns: [{ speaker_id: "", text: "Hi." }] },
+      ],
+      ["voice as number", { ...RECORDED, voice: 1 }],
     ] as const) {
       expect(schema.safeParse(payload).success, label).toBe(false);
     }

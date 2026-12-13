@@ -1,10 +1,14 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, it, expect } from "vitest";
 import {
   computeEstimate,
+  extractActual,
   MODEL_DISPLAY,
   MODEL_SLUGS,
   PRICING,
 } from "@apicity/cost";
+import { entryToProviderExchange, type HarEntry } from "@apicity/har";
 
 // Vertex AI pricing (https://cloud.google.com/vertex-ai/generative-ai/pricing),
 // Gemini 3.8 Flash TTS, read 2026-12-11 and 2026-12-13 (ac-xlh5x3):
@@ -63,5 +67,31 @@ describe("cost: Vertex Gemini 3.8 Flash TTS", () => {
     expect(MODEL_DISPLAY.google["gemini-3.8-flash-tts"]).toBe(
       "Gemini 3.8 Flash TTS"
     );
+  });
+
+  it("derives the recorded Gemini 3.8 Flash TTS AUDIO usage in extractActual", () => {
+    const harPath = path.resolve(
+      __dirname,
+      "../recordings/google_2644829574/gemini-3-8-flash-tts_3557858812/recording.har"
+    );
+    const har = JSON.parse(readFileSync(harPath, "utf8")) as {
+      log: { entries: HarEntry[] };
+    };
+    const [entry] = har.log.entries;
+    if (!entry) throw new Error("missing recorded entry");
+    const actual = extractActual(
+      entryToProviderExchange(entry, { provider: "google" })
+    );
+    expect(actual.model).toBe("gemini-3.8-flash-tts");
+    expect(actual.warnings).toEqual([]);
+    expect(actual.uncoveredCharge).toBeUndefined();
+    expect(actual.basis).toBe("derived");
+    expect(actual.usage.inputTokens).toBe(2);
+    expect(actual.usage.outputTokens).toBe(21);
+    expect(actual.usage.audioInputTokens).toBe(0);
+    expect(actual.usage.audioOutputTokens).toBe(21);
+    expect(actual.derivedUsd).toBeCloseTo(0.00019, 12);
+    expect(actual.usd).toBeCloseTo(0.00019, 12);
+    expect(actual.notes?.join(" ")).toContain("text-input/audio-output");
   });
 });

@@ -288,100 +288,85 @@ describe("deployment-aware pricing", () => {
     expect(uncoveredAudioOut.usage.audioOutputTokens).toBe(21);
     expect(uncoveredAudioOut.uncoveredCharge).toContain("modality");
 
-    // Model with audio output rate (Gemini TTS shape): 2 TEXT in, 21 AUDIO out.
-    const ttsModel = "gemini-3.8-flash-tts";
-    const hadTts = Object.hasOwn(PRICING.google, ttsModel);
-    if (!hadTts) {
-      PRICING.google[ttsModel] = {
-        kind: "tokens",
-        rate: { input: 0.5, output: 9 },
-        modalityRates: { audio: { input: 0.5, output: 9 } },
-        source: {
-          url: "https://cloud.google.com/vertex-ai/generative-ai/pricing",
-          asOf: "2026-12-11",
+    // Model with audio output rate (Gemini 3.8 Flash TTS): 2 TEXT in, 21 AUDIO out.
+    const ttsUrl =
+      "https://aiplatform.googleapis.com/v1/projects/477314613503/locations/global/publishers/google/models/gemini-3.8-flash-tts:generateContent";
+    const ttsActual = extractActual({
+      provider: "google",
+      method: "POST",
+      url: ttsUrl,
+      status: 200,
+      requestBody: {
+        contents: [{ role: "user", parts: [{ text: "Hello." }] }],
+        generationConfig: {
+          responseModalities: ["AUDIO"],
+          speechConfig: { voiceConfig: { voice: "Kore" } },
         },
-      };
-    }
-    try {
-      const ttsActual = extractActual({
-        provider: "google",
-        method: "POST",
-        url: `https://aiplatform.googleapis.com/v1/projects/477314613503/locations/global/publishers/google/models/${ttsModel}:generateContent`,
-        status: 200,
-        requestBody: {
-          contents: [{ role: "user", parts: [{ text: "Hello." }] }],
-          generationConfig: {
-            responseModalities: ["AUDIO"],
-            speechConfig: { voiceConfig: { voice: "Kore" } },
-          },
+      },
+      responseHeaders: {},
+      responseBody: {
+        usageMetadata: {
+          promptTokenCount: 2,
+          candidatesTokenCount: 21,
+          totalTokenCount: 23,
+          promptTokensDetails: [{ modality: "TEXT", tokenCount: 2 }],
+          candidatesTokensDetails: [{ modality: "AUDIO", tokenCount: 21 }],
         },
-        responseHeaders: {},
-        responseBody: {
-          usageMetadata: {
-            promptTokenCount: 2,
-            candidatesTokenCount: 21,
-            totalTokenCount: 23,
-            promptTokensDetails: [{ modality: "TEXT", tokenCount: 2 }],
-            candidatesTokensDetails: [{ modality: "AUDIO", tokenCount: 21 }],
-          },
-        },
-      });
-      expect(ttsActual.warnings).toEqual([]);
-      expect(ttsActual.uncoveredCharge).toBeUndefined();
-      expect(ttsActual.basis).toBe("derived");
-      expect(ttsActual.usage.inputTokens).toBe(2);
-      expect(ttsActual.usage.outputTokens).toBe(21);
-      expect(ttsActual.usage.audioInputTokens).toBe(0);
-      expect(ttsActual.usage.audioOutputTokens).toBe(21);
-      expect(ttsActual.derivedUsd).toBeCloseTo((2 * 0.5 + 21 * 9) / 1e6, 12);
+      },
+    });
+    expect(ttsActual.warnings).toEqual([]);
+    expect(ttsActual.uncoveredCharge).toBeUndefined();
+    expect(ttsActual.basis).toBe("derived");
+    expect(ttsActual.usage.inputTokens).toBe(2);
+    expect(ttsActual.usage.outputTokens).toBe(21);
+    expect(ttsActual.usage.audioInputTokens).toBe(0);
+    expect(ttsActual.usage.audioOutputTokens).toBe(21);
+    expect(ttsActual.derivedUsd).toBeCloseTo((2 * 0.5 + 21 * 9) / 1e6, 12);
 
-      // Cached AUDIO tokens fail closed when audio.cacheRead is absent.
-      const cachedAudio = extractActual({
-        provider: "google",
-        method: "POST",
-        url: `https://aiplatform.googleapis.com/v1/projects/477314613503/locations/global/publishers/google/models/${ttsModel}:generateContent`,
-        status: 200,
-        requestBody: null,
-        responseHeaders: {},
-        responseBody: {
-          usageMetadata: {
-            promptTokenCount: 10,
-            cachedContentTokenCount: 5,
-            candidatesTokenCount: 21,
-            promptTokensDetails: [{ modality: "AUDIO", tokenCount: 10 }],
-            cacheTokensDetails: [{ modality: "AUDIO", tokenCount: 5 }],
-            candidatesTokensDetails: [{ modality: "AUDIO", tokenCount: 21 }],
-          },
+    // Cached AUDIO tokens fail closed when audio.cacheRead is absent.
+    const cachedAudio = extractActual({
+      provider: "google",
+      method: "POST",
+      url: ttsUrl,
+      status: 200,
+      requestBody: null,
+      responseHeaders: {},
+      responseBody: {
+        usageMetadata: {
+          promptTokenCount: 10,
+          cachedContentTokenCount: 5,
+          candidatesTokenCount: 21,
+          promptTokensDetails: [{ modality: "AUDIO", tokenCount: 10 }],
+          cacheTokensDetails: [{ modality: "AUDIO", tokenCount: 5 }],
+          candidatesTokensDetails: [{ modality: "AUDIO", tokenCount: 21 }],
         },
-      });
-      expect(cachedAudio.derivedUsd).toBeNull();
-      expect(cachedAudio.uncoveredCharge).toContain("modality");
+      },
+    });
+    expect(cachedAudio.derivedUsd).toBeNull();
+    expect(cachedAudio.uncoveredCharge).toContain("modality");
 
-      // Text-only usageMetadata on a model carrying modalityRates.audio defaults audio counts to 0.
-      const textOnlyOnTts = extractActual({
-        provider: "google",
-        method: "POST",
-        url: `https://aiplatform.googleapis.com/v1/projects/477314613503/locations/global/publishers/google/models/${ttsModel}:generateContent`,
-        status: 200,
-        requestBody: {
-          contents: [{ role: "user", parts: [{ text: "Hello." }] }],
+    // Text-only usageMetadata on a model carrying modalityRates.audio defaults audio counts to 0.
+    const textOnlyOnTts = extractActual({
+      provider: "google",
+      method: "POST",
+      url: ttsUrl,
+      status: 200,
+      requestBody: {
+        contents: [{ role: "user", parts: [{ text: "Hello." }] }],
+      },
+      responseHeaders: {},
+      responseBody: {
+        usageMetadata: {
+          promptTokenCount: 2,
+          candidatesTokenCount: 5,
+          promptTokensDetails: [{ modality: "TEXT", tokenCount: 2 }],
+          candidatesTokensDetails: [{ modality: "TEXT", tokenCount: 5 }],
         },
-        responseHeaders: {},
-        responseBody: {
-          usageMetadata: {
-            promptTokenCount: 2,
-            candidatesTokenCount: 5,
-            promptTokensDetails: [{ modality: "TEXT", tokenCount: 2 }],
-            candidatesTokensDetails: [{ modality: "TEXT", tokenCount: 5 }],
-          },
-        },
-      });
-      expect(textOnlyOnTts.warnings).toEqual([]);
-      expect(textOnlyOnTts.basis).toBe("derived");
-      expect(textOnlyOnTts.derivedUsd).toBeCloseTo((2 * 0.5 + 5 * 9) / 1e6, 12);
-    } finally {
-      if (!hadTts) delete PRICING.google[ttsModel];
-    }
+      },
+    });
+    expect(textOnlyOnTts.warnings).toEqual([]);
+    expect(textOnlyOnTts.basis).toBe("derived");
+    expect(textOnlyOnTts.derivedUsd).toBeCloseTo((2 * 0.5 + 5 * 9) / 1e6, 12);
   });
   it("keeps failing closed on unbundled Google usageMetadata modalities", () => {
     const audioOutOnTextModel = extractActual({

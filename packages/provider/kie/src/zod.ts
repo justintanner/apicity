@@ -11729,6 +11729,32 @@ export const KieAnthropicTypedObjectSchema = z
   .object({ type: z.string() })
   .passthrough();
 
+// `output_config` as the Anthropic Messages API reference documents it
+// (https://platform.claude.com/docs/en/api/messages/create) and as
+// @apicity/anthropic types it: `effort` is the control that remains under
+// adaptive thinking, `format` constrains the reply to a JSON schema. Both are
+// optional and nullable upstream. Effort is a fixed vocabulary, not a model
+// registry, so its enum stays closed. KIE forwards it: the recording
+// kie/anthropic-messages-effort (claude-opus-5-5, adaptive thinking, effort
+// "low") answered 200 end_turn.
+export const KieAnthropicEffortSchema = z.enum([
+  "low",
+  "medium",
+  "high",
+  "xhigh",
+  "max",
+]);
+
+export const KieAnthropicJsonOutputFormatSchema = z.object({
+  type: z.literal("json_schema"),
+  schema: z.record(z.string(), z.unknown()),
+});
+
+export const KieAnthropicOutputConfigSchema = z.object({
+  effort: KieAnthropicEffortSchema.nullable().optional(),
+  format: KieAnthropicJsonOutputFormatSchema.nullable().optional(),
+});
+
 export const KieAnthropicMessagesRequestSchema = z
   .object({
     model: KieAnthropicMessagesModelSchema,
@@ -11744,6 +11770,7 @@ export const KieAnthropicMessagesRequestSchema = z
     tools: z.array(KieAnthropicToolSchema).optional(),
     tool_choice: KieAnthropicTypedObjectSchema.optional(),
     thinking: KieAnthropicTypedObjectSchema.optional(),
+    output_config: KieAnthropicOutputConfigSchema.optional(),
     metadata: z
       .object({ user_id: z.string().optional() })
       .passthrough()

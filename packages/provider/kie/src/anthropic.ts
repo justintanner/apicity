@@ -44,6 +44,21 @@ export interface KieAnthropicTypedObject {
   [key: string]: unknown;
 }
 
+/** `output_config.effort`: a closed vocabulary, as Anthropic documents it. */
+export type KieAnthropicEffort = "low" | "medium" | "high" | "xhigh" | "max";
+
+/** `output_config.format`: structured outputs against a JSON schema. */
+export interface KieAnthropicJsonOutputFormat {
+  type: "json_schema";
+  schema: Record<string, unknown>;
+}
+
+/** Anthropic's `output_config`; both keys are optional and nullable. */
+export interface KieAnthropicOutputConfig {
+  effort?: KieAnthropicEffort | null;
+  format?: KieAnthropicJsonOutputFormat | null;
+}
+
 export interface KieAnthropicMessagesRequest {
   // Open enum: KieAnthropicMessagesRequestSchema unions the listed ids with
   // KieClaudeModelAliasSchema (zod.ts), so a not-yet-listed versioned Claude
@@ -60,6 +75,7 @@ export interface KieAnthropicMessagesRequest {
   tools?: KieAnthropicToolParam[];
   tool_choice?: KieAnthropicTypedObject;
   thinking?: KieAnthropicTypedObject;
+  output_config?: KieAnthropicOutputConfig;
   metadata?: { user_id?: string; [key: string]: unknown };
   // No streaming on this leaf (ac-wma4p9 OQ-3).
   stream?: false;

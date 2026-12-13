@@ -2954,6 +2954,12 @@ export const FRONTIER = {
         elo: 1023,
         endpoints: [
           {
+            provider: "elevenlabs",
+            dotPath: "v1.music",
+            modelId: "music_v2_5",
+            pricingKey: "music",
+          },
+          {
             provider: "fal",
             dotPath: "elevenlabs.music.v2p5",
             pricingKey: "elevenlabs/music/v2.5",

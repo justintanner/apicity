@@ -45,6 +45,16 @@ describe("ElevenLabs P2 list rates and endpoint routing", () => {
       endpoint("v1.music", { music_length_ms: 120000 }, { durationSeconds: 60 })
         .usd
     ).toBeCloseTo(0.3, 12);
+    const musicV25 = endpoint("v1.music", {
+      prompt: "Short gentle melody",
+      model_id: "music_v2_5",
+      music_length_ms: 3000,
+    });
+    expect(musicV25).toMatchObject({
+      status: "priced",
+      rateAsOf: "2026-12-11",
+    });
+    expect(musicV25.usd).toBeCloseTo(0.0075, 12);
     expect(
       endpoint(
         "v1.soundGeneration",

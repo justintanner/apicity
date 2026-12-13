@@ -1117,7 +1117,7 @@ const ElevenLabsMusicCompositionPlanSchema = z.union([
 // ElevenLabs ships new music model versions before this package's enum catches
 // up, so the enum below is unioned with an alias escape hatch. The upstream
 // grammar for this family is literal `music_v`, then a version `<digits>` with
-// optional underscore-separated point releases, e.g. music_v3, music_v2_5.
+// optional underscore-separated point releases, e.g. music_v3, music_v3_5.
 // Anchoring the version at the *end* is the load-bearing part: a looser hatch
 // like `/^music_.+$/` would wrongly accept `music_typo`. Anything that is not a
 // versioned music id must be added to the enum explicitly.
@@ -1129,7 +1129,7 @@ const ElevenLabsMusicModelAliasSchema = z
   );
 
 const ElevenLabsMusicModelIdSchema = z
-  .enum(["music_v1", "music_v2"])
+  .enum(["music_v1", "music_v2", "music_v2_5"])
   .or(ElevenLabsMusicModelAliasSchema);
 
 // `output_format` is a query-string parameter, not a body field. As with the
@@ -1258,7 +1258,7 @@ export type ElevenLabsMusicStemSeparationParsedRequest = z.output<
 export const ElevenLabsMusicUploadRequestSchema = z.object({
   file: z.custom<Blob>((value) => value instanceof Blob),
   extract_composition_plan: z
-    .union([z.boolean(), z.enum(["music_v1", "music_v2"])])
+    .union([z.boolean(), z.enum(["music_v1", "music_v2", "music_v2_5"])])
     .optional(),
   with_timestamps: z.boolean().optional(),
 });

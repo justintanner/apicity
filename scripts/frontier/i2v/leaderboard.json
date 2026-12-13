@@ -1,32 +1,32 @@
 {
   "leaderboardId": "AA-Video-I2V v2.1",
   "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
-  "capturedOn": "2026-12-12",
+  "capturedOn": "2026-12-13",
   "methodology": "Elo from blind comparisons by validated private evaluators.",
   "entries": [
     {
       "rank": 1,
       "model": "Kung Fu Santa Preview",
       "creator": "Kung Fu Santa",
-      "elo": 1172
+      "elo": 1175
     },
     {
       "rank": 2,
-      "model": "MAGI-2",
-      "creator": "Sand.ai",
-      "elo": 1157
+      "model": "Dreamina Seedance 2.5",
+      "creator": "ByteDance Seed",
+      "elo": 1158
     },
     {
       "rank": 3,
-      "model": "Dreamina Seedance 2.5",
-      "creator": "ByteDance Seed",
+      "model": "MAGI-2",
+      "creator": "Sand.ai",
       "elo": 1156
     },
     {
       "rank": 4,
       "model": "Utopai X",
       "creator": "Utopai Studios",
-      "elo": 1148
+      "elo": 1149
     },
     {
       "rank": 5,
@@ -44,7 +44,7 @@
       "rank": 7,
       "model": "Kling 4.0",
       "creator": "KlingAI",
-      "elo": 1136
+      "elo": 1137
     },
     {
       "rank": 8,
@@ -56,13 +56,13 @@
       "rank": 9,
       "model": "HeyGen Video 1",
       "creator": "HeyGen",
-      "elo": 1126
+      "elo": 1127
     },
     {
       "rank": 10,
       "model": "Dreamina Seedance 2.5 Flash (720p)",
       "creator": "ByteDance Seed",
-      "elo": 1125
+      "elo": 1126
     }
   ]
 }

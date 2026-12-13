@@ -1,26 +1,26 @@
 {
   "leaderboardId": "AA-Video-T2V v2.1",
   "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-  "capturedOn": "2026-12-12",
+  "capturedOn": "2026-12-13",
   "methodology": "Elo from blind comparisons by validated private evaluators.",
   "entries": [
     {
       "rank": 1,
       "model": "Agnes Video 3.0 Preview",
       "creator": "Sapiens AI",
-      "elo": 1175
+      "elo": 1173
     },
     {
       "rank": 2,
       "model": "Utopai X",
       "creator": "Utopai Studios",
-      "elo": 1173
+      "elo": 1172
     },
     {
       "rank": 3,
       "model": "Wan 3.0",
       "creator": "Alibaba",
-      "elo": 1171
+      "elo": 1170
     },
     {
       "rank": 4,
@@ -32,7 +32,7 @@
       "rank": 5,
       "model": "MiniMax H3 (768p)",
       "creator": "MiniMax",
-      "elo": 1162
+      "elo": 1161
     },
     {
       "rank": 6,
@@ -50,18 +50,18 @@
       "rank": 8,
       "model": "FLUX 3 Max",
       "creator": "Fal",
-      "elo": 1150
+      "elo": 1149
     },
     {
       "rank": 9,
-      "model": "Gemini Omni Flash 1.2",
-      "creator": "Google",
+      "model": "MiniMax H3 Max",
+      "creator": "Fal",
       "elo": 1149
     },
     {
       "rank": 10,
-      "model": "MiniMax H3 Max",
-      "creator": "Fal",
+      "model": "MAGI-2",
+      "creator": "Sand.ai",
       "elo": 1148
     }
   ]

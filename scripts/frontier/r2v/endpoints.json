@@ -90,18 +90,6 @@
       "note": "Nunchux serves MiniMax H3 Fast on its own engine at 480 or 768 pixels."
     }
   ],
-  "MAGI-2": [
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.sandAi.magi2.referenceToVideo",
-      "pricingKey": "sand-ai/magi-2/reference-to-video"
-    },
-    {
-      "provider": "fal",
-      "dotPath": "sandAi.magi2.referenceToVideo",
-      "pricingKey": "sand-ai/magi-2/reference-to-video"
-    }
-  ],
   "Dreamina Seedance 2.5": [
     {
       "provider": "fal",
@@ -134,6 +122,18 @@
       "modelId": "dreamina-seedance-2-5-260628"
     }
   ],
+  "MAGI-2": [
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.sandAi.magi2.referenceToVideo",
+      "pricingKey": "sand-ai/magi-2/reference-to-video"
+    },
+    {
+      "provider": "fal",
+      "dotPath": "sandAi.magi2.referenceToVideo",
+      "pricingKey": "sand-ai/magi-2/reference-to-video"
+    }
+  ],
   "Hyperflow H3": [
     {
       "provider": "machgen",
@@ -141,38 +141,6 @@
       "modelId": "MiniMax-H3-Turbo",
       "adapter": "hyperflow",
       "note": "The open weights are the product, reached through MiniMax-H3-Turbo at 480p and 768p. Video-to-video is reference-to-video with a video reference."
-    }
-  ],
-  "Gemini Omni Flash 1.2": [
-    {
-      "provider": "fal",
-      "dotPath": "geminiOmniFlash.v1p2.referenceToVideo",
-      "pricingKey": "google/gemini-omni-flash/v1.2/reference-to-video"
-    },
-    {
-      "provider": "kie",
-      "dotPath": "api.v1.jobs.createTask",
-      "modelId": "google/gemini-omni-flash-1-2"
-    },
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.google.geminiOmni1p2Flash.referenceToVideo",
-      "pricingKey": "google/gemini-omni-1.2-flash/reference-to-video"
-    },
-    {
-      "provider": "machgen",
-      "dotPath": "api.v0.generate",
-      "modelId": "Gemini-Omni-1.2-Flash"
-    },
-    {
-      "provider": "googleflow",
-      "dotPath": "v1.videos",
-      "modelId": "omni-flash-1.2"
-    },
-    {
-      "provider": "google",
-      "dotPath": "v1.projects.locations.global.interactions",
-      "modelId": "gemini-omni-1.2-flash"
     }
   ],
   "MiniMax H3 Max": [
@@ -266,6 +234,33 @@
       "provider": "wavespeed",
       "dotPath": "api.v3.heygen.video1p0.referenceToVideo",
       "pricingKey": "heygen/video-1.0/reference-to-video"
+    }
+  ],
+  "Dreamina Seedance 2.5 Flash (720p)": [
+    {
+      "provider": "fal",
+      "dotPath": "bytedance.seedance2p5.flash.referenceToVideo",
+      "pricingKey": "bytedance/seedance-2.5/flash/reference-to-video"
+    },
+    {
+      "provider": "kie",
+      "dotPath": "api.v1.jobs.createTask",
+      "modelId": "bytedance/seedance-2-5-flash"
+    },
+    {
+      "provider": "machgen",
+      "dotPath": "api.v0.generate",
+      "modelId": "Seedance-2.5-Flash"
+    },
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.bytedance.seedance2p5Flash.referenceToVideo",
+      "pricingKey": "bytedance/seedance-2.5-flash/reference-to-video"
+    },
+    {
+      "provider": "nunchux",
+      "dotPath": "v2.bytedance.contents.generations.tasks",
+      "modelId": "dreamina-seedance-2-5-flash-261115"
     }
   ]
 }

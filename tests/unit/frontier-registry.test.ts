@@ -88,7 +88,9 @@ import {
 import {
   AlibabaFunAsrRealtimeModelSchema,
   AlibabaInferenceRunTaskRequestSchema,
+  AlibabaQwenAudioRealtimeModelSchema,
   AlibabaQwenAudioTtsModelSchema,
+  AlibabaRealtimeParamsSchema,
   AlibabaSpeechSynthesizerRequestSchema,
   AlibabaVideoSynthesisRequestSchema,
 } from "@apicity/alibaba/zod";
@@ -322,7 +324,6 @@ const S2S_UNMAPPED = [
   "Phonic 1 (High)",
   "Gemini 4 Live (High)",
   "Gemini 3.8 Live Extended Thinking (High)",
-  "Qwen Audio 3.0 Realtime Plus",
 ];
 
 /**
@@ -402,6 +403,15 @@ const ELEVENLABS_REALTIME_MODELS = new Set<string>(
  */
 const ALIBABA_QWEN_AUDIO_TTS_MODELS = new Set<string>(
   AlibabaQwenAudioTtsModelSchema.options[0].options
+);
+
+/**
+ * Alibaba Qwen-Audio-Realtime ids listed by name in the realtime socket's
+ * params schema. Its alias hatch accepts the family grammar, so the frontier
+ * registry checks only the listed ones.
+ */
+const ALIBABA_QWEN_AUDIO_REALTIME_MODELS = new Set<string>(
+  AlibabaQwenAudioRealtimeModelSchema.options[0].options
 );
 
 /**
@@ -1512,6 +1522,19 @@ function liveRegistry() {
               pinned.dotPath === entry.dotPath &&
               pinned.modelId === entry.modelId
           )
+        );
+      }
+      // https://www.alibabacloud.com/help/en/model-studio/audio-realtime-websocket-access
+      // (read 2026-12-13): Qwen-Audio-Realtime answers out loud over the
+      // /api-ws/v1/realtime socket, which takes the model as a query param.
+      if (
+        entry.provider === "alibaba" &&
+        entry.dotPath === "apiWs.v1.realtime"
+      ) {
+        return (
+          ALIBABA_QWEN_AUDIO_REALTIME_MODELS.has(entry.modelId) &&
+          AlibabaRealtimeParamsSchema.safeParse({ model: entry.modelId })
+            .success
         );
       }
       if (
@@ -3870,6 +3893,36 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
     ).toEqual([
       '"Gemini 3.8 Live"[0] google google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent model gemini-4-live is not in the google s2s model registry',
     ]);
+
+    const [qwenRealtime] = s2s.endpointMap["Qwen Audio 3.0 Realtime Plus"];
+    expect(s2s.endpointMap["Qwen Audio 3.0 Realtime Plus"]).toHaveLength(1);
+    expect(qwenRealtime).toMatchObject({
+      provider: "alibaba",
+      dotPath: "apiWs.v1.realtime",
+      modelId: "qwen-audio-3.0-realtime-plus",
+      transport: "websocket",
+    });
+    expect(qwenRealtime.note).toContain("connectAlibabaRealtime");
+    expect(qwenRealtime.note).toContain("response.done");
+    expect(PRICING.alibaba["qwen-audio-3.0-realtime-plus"]).toMatchObject({
+      kind: "tokens",
+      modalityRates: { audio: { input: 5.501, output: 20.628 } },
+    });
+    // A speech synthesizer does not hold a conversation, and an unlisted
+    // version in the family grammar is not evidence that DashScope serves it.
+    const qwenRealtimeEntry = (modelId: string) => ({
+      "Qwen Audio 3.0 Realtime Plus": [{ ...qwenRealtime, modelId }],
+    });
+    for (const modelId of [
+      "qwen-audio-3.1-tts-plus",
+      "qwen-audio-4.0-realtime-plus",
+    ]) {
+      expect(
+        resolutionProblems("s2s", qwenRealtimeEntry(modelId), ctx)
+      ).toEqual([
+        `"Qwen Audio 3.0 Realtime Plus"[0] alibaba apiWs.v1.realtime model ${modelId} is not in the alibaba s2s model registry`,
+      ]);
+    }
     expect(
       resolutionProblems(
         "stt-streaming",
@@ -4248,6 +4301,17 @@ describe("frontier generated registry", () => {
         dotPath:
           "google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent",
         modelId: "gemini-3.8-live",
+        transport: "websocket",
+        price: null,
+      },
+      {
+        type: "s2s",
+        rank: 10,
+        model: "Qwen Audio 3.0 Realtime Plus",
+        score: 75.7,
+        provider: "alibaba",
+        dotPath: "apiWs.v1.realtime",
+        modelId: "qwen-audio-3.0-realtime-plus",
         transport: "websocket",
         price: null,
       },

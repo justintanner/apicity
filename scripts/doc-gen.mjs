@@ -5645,6 +5645,68 @@ function renderAlibabaInferenceServerTransport() {
   ].join("\n");
 }
 
+function renderAlibabaRealtimeServerTransport() {
+  return [
+    "## Realtime WebSocket transport",
+    "",
+    "`@apicity/alibaba/realtime` also exports `connectAlibabaRealtime` and",
+    "`alibabaRealtimeURL`, a WebSocket transport for DashScope's realtime voice",
+    "chat socket (`/api-ws/v1/realtime`, Qwen-Audio-Realtime) built on `ws`. The",
+    "model is the socket's `model` query parameter, passed as `params.model`.",
+    "It sends your API key in an `Authorization: Bearer` header, so run it on",
+    "the server. The factory leaf `alibaba.ws.apiWs.v1.realtime(options)`",
+    "lazy-loads `./realtime` the same way.",
+    "",
+    "```typescript",
+    'import { connectAlibabaRealtime } from "@apicity/alibaba/realtime";',
+    "",
+    "const connection = await connectAlibabaRealtime({",
+    "  apiKey: process.env.DASHSCOPE_API_KEY!,",
+    '  params: { model: "qwen-audio-3.0-realtime-plus" },',
+    "  onEvent: (event) => {",
+    '    if (event.type === "response.audio.delta") {',
+    "      // event.delta: base64 24 kHz 16-bit mono PCM",
+    "    }",
+    '    if (event.type === "response.done") {',
+    "      console.log(event.response?.usage);",
+    "    }",
+    "  },",
+    "});",
+    "",
+    "// After session.created: configure the session (push-to-talk here).",
+    "connection.send({",
+    '  type: "session.update",',
+    '  session: { voice: "longanqian", turn_detection: null },',
+    "});",
+    "",
+    "// Stream 16 kHz 16-bit mono PCM chunks with connection.sendAudio(chunk),",
+    "// then commit the turn and ask for the reply:",
+    'connection.send({ type: "input_audio_buffer.commit" });',
+    'connection.send({ type: "response.create" });',
+    "",
+    "// When response.done arrives:",
+    "connection.close();",
+    "await connection.closed;",
+    "```",
+    "",
+    "- `baseURL` maps an `http(s)://` API origin to",
+    "  `ws(s)://<host>/api-ws/v1/realtime?model=<id>`; a `ws(s)://` URL with an",
+    "  explicit path is used as given, with `model` set in its query.",
+    "- A refused key rejects the handshake with `AlibabaError` (HTTP 401,",
+    "  `InvalidApiKey`). An unknown model opens the socket, then the server",
+    "  sends a DashScope error frame and drops it: `onError` receives an",
+    "  `AlibabaError` with that frame's `code` (`InvalidParameter`).",
+    "- `sendAudio(chunk)` sends `input_audio_buffer.append` with the chunk in",
+    "  base64. Each completed `response.done` states the billed text and audio",
+    "  tokens in `response.usage`.",
+    "",
+    "See Alibaba Cloud's",
+    "[Qwen-Audio-Realtime WebSocket access](https://www.alibabacloud.com/help/en/model-studio/audio-realtime-websocket-access)",
+    "docs for client and server events, voices and turn detection.",
+    "",
+  ].join("\n");
+}
+
 // Mined from
 // tests/recordings/anthropic_2966493235/messages-code-review_891889396/
 // (POST /v1/messages against claude-sonnet-4-6 with a system prompt and a
@@ -6960,6 +7022,7 @@ async function generateReadme(providerDir, providerName, endpoints) {
   if (providerName === "alibaba") {
     sections.push(renderAlibabaExample());
     sections.push(renderAlibabaInferenceServerTransport());
+    sections.push(renderAlibabaRealtimeServerTransport());
   }
 
   if (providerName === "google") {

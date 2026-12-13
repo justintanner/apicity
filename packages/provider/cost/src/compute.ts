@@ -1,4 +1,5 @@
 import {
+  alibabaAllowedModalities,
   alibabaScope,
   alibabaTokenEntry,
   scopedPayloadProblem,
@@ -1140,7 +1141,8 @@ function computeEstimateBase(req: EstimateRequest): CostEstimate {
         const problem = scopedPayloadProblem(
           "alibaba",
           req.payload,
-          req.costHints
+          req.costHints,
+          alibabaAllowedModalities(model)
         );
         if (problem) return failed("declared-tokens+table", [problem]);
         const selected = alibabaTokenEntry(

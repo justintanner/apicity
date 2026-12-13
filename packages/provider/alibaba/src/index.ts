@@ -159,6 +159,39 @@ export type {
 } from "./types";
 
 export {
+  AlibabaQwenAudioRealtimeModelSchema,
+  AlibabaRealtimeParamsSchema,
+  AlibabaRealtimeSessionConfigSchema,
+  AlibabaRealtimeSessionUpdateEventSchema,
+} from "./zod";
+export type {
+  AlibabaQwenAudioRealtimeModel,
+  AlibabaRealtimeParams,
+  AlibabaRealtimeTurnDetection,
+  AlibabaRealtimeFunctionTool,
+  AlibabaRealtimeSessionConfig,
+  AlibabaRealtimeSessionUpdateEvent,
+} from "./zod";
+export type {
+  AlibabaRealtimeInputAudioAppendEvent,
+  AlibabaRealtimeInputAudioCommitEvent,
+  AlibabaRealtimeInputAudioClearEvent,
+  AlibabaRealtimeConversationItem,
+  AlibabaRealtimeConversationItemCreateEvent,
+  AlibabaRealtimeConversationItemRetrieveEvent,
+  AlibabaRealtimeConversationItemDeleteEvent,
+  AlibabaRealtimeResponseCreateEvent,
+  AlibabaRealtimeResponseCancelEvent,
+  AlibabaRealtimeClientEvent,
+  AlibabaRealtimeUsage,
+  AlibabaRealtimeServerEvent,
+  AlibabaRealtimeConnection,
+  AlibabaRealtimeSessionOptions,
+  AlibabaRealtimeConnectOptions,
+  AlibabaRealtimeMethod,
+} from "./types";
+
+export {
   AlibabaQwenAudioTtsModelSchema,
   AlibabaSpeechSynthesizerInputSchema,
   AlibabaSpeechSynthesizerRequestSchema,

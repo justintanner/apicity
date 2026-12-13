@@ -262,9 +262,66 @@ See Alibaba Cloud's
 [Fun-ASR-Realtime WebSocket API](https://www.alibabacloud.com/help/en/model-studio/fun-asr-realtime-websocket-api)
 docs for client/server events and audio format limits.
 
+## Realtime WebSocket transport
+
+`@apicity/alibaba/realtime` also exports `connectAlibabaRealtime` and
+`alibabaRealtimeURL`, a WebSocket transport for DashScope's realtime voice
+chat socket (`/api-ws/v1/realtime`, Qwen-Audio-Realtime) built on `ws`. The
+model is the socket's `model` query parameter, passed as `params.model`.
+It sends your API key in an `Authorization: Bearer` header, so run it on
+the server. The factory leaf `alibaba.ws.apiWs.v1.realtime(options)`
+lazy-loads `./realtime` the same way.
+
+```typescript
+import { connectAlibabaRealtime } from "@apicity/alibaba/realtime";
+
+const connection = await connectAlibabaRealtime({
+  apiKey: process.env.DASHSCOPE_API_KEY!,
+  params: { model: "qwen-audio-3.0-realtime-plus" },
+  onEvent: (event) => {
+    if (event.type === "response.audio.delta") {
+      // event.delta: base64 24 kHz 16-bit mono PCM
+    }
+    if (event.type === "response.done") {
+      console.log(event.response?.usage);
+    }
+  },
+});
+
+// After session.created: configure the session (push-to-talk here).
+connection.send({
+  type: "session.update",
+  session: { voice: "longanqian", turn_detection: null },
+});
+
+// Stream 16 kHz 16-bit mono PCM chunks with connection.sendAudio(chunk),
+// then commit the turn and ask for the reply:
+connection.send({ type: "input_audio_buffer.commit" });
+connection.send({ type: "response.create" });
+
+// When response.done arrives:
+connection.close();
+await connection.closed;
+```
+
+- `baseURL` maps an `http(s)://` API origin to
+  `ws(s)://<host>/api-ws/v1/realtime?model=<id>`; a `ws(s)://` URL with an
+  explicit path is used as given, with `model` set in its query.
+- A refused key rejects the handshake with `AlibabaError` (HTTP 401,
+  `InvalidApiKey`). An unknown model opens the socket, then the server
+  sends a DashScope error frame and drops it: `onError` receives an
+  `AlibabaError` with that frame's `code` (`InvalidParameter`).
+- `sendAudio(chunk)` sends `input_audio_buffer.append` with the chunk in
+  base64. Each completed `response.done` states the billed text and audio
+  tokens in `response.usage`.
+
+See Alibaba Cloud's
+[Qwen-Audio-Realtime WebSocket access](https://www.alibabacloud.com/help/en/model-studio/audio-realtime-websocket-access)
+docs for client and server events, voices and turn detection.
+
 ## API Reference
 
-10 endpoints across 5 groups. Each method mirrors an upstream URL path.
+11 endpoints across 5 groups. Each method mirrors an upstream URL path.
 
 ### apiWs
 
@@ -279,6 +336,23 @@ Cost tier: <code>expensive</code>
 
 ```typescript
 const res = await alibaba.ws.apiWs.v1.inference({ /* ... */ });
+```
+
+Source: [`packages/provider/alibaba/src/alibaba.ts`](src/alibaba.ts)
+
+</details>
+
+<details>
+<summary><code>WS</code> <b><code>alibaba.apiWs.v1.realtime</code></b></summary>
+
+<code>WS wss://dashscope.aliyuncs.com/api-ws/v1/realtime</code>
+
+Cost tier: <code>expensive</code>
+
+[Upstream docs ↗](https://www.alibabacloud.com/help/en/model-studio/audio-realtime-websocket-access)
+
+```typescript
+const res = await alibaba.ws.apiWs.v1.realtime({ /* ... */ });
 ```
 
 Source: [`packages/provider/alibaba/src/alibaba.ts`](src/alibaba.ts)

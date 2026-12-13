@@ -50,6 +50,29 @@ export const ALIBABA_SCOPED_TOKEN_RATES: Readonly<
       source: { ...source, asOf: "2026-12-11" },
     },
   },
+
+  // Realtime voice chat — Qwen-Audio-Realtime 3.0 Plus over the
+  // /api-ws/v1/realtime WebSocket bills text and audio tokens at different
+  // rates (`rate` is the text rate). Each completed response.done states the
+  // counts in `usage.input_tokens_details` / `usage.output_tokens_details`
+  // (text_tokens, audio_tokens). Published USD per million tokens (read
+  // 2026-12-11): China (Beijing) text $0.688 in / $5.501 out, audio $5.501 in
+  // / $20.628 out; International (Singapore) text $0.8 / $6.4, audio $6.4 /
+  // $24. No EU row is published for this model.
+  "qwen-audio-3.0-realtime-plus": {
+    "Chinese mainland": {
+      kind: "tokens",
+      rate: { input: 0.688, output: 5.501 },
+      modalityRates: { audio: { input: 5.501, output: 20.628 } },
+      source: { ...source, asOf: "2026-12-11" },
+    },
+    International: {
+      kind: "tokens",
+      rate: { input: 0.8, output: 6.4 },
+      modalityRates: { audio: { input: 6.4, output: 24 } },
+      source: { ...source, asOf: "2026-12-11" },
+    },
+  },
 };
 
 // Speech synthesis bills input characters under the pricing page's counting
@@ -332,6 +355,17 @@ export const alibaba: Record<string, ModelPricing> = {
   // rate (Chinese mainland $0.212/$1.696; International and EU $0.23/$1.87).
   "qwen-audio-3.1-tts-flash":
     ALIBABA_SCOPED_TOKEN_RATES["qwen-audio-3.1-tts-flash"]["Chinese mainland"]!,
+
+  // Realtime voice chat — Qwen-Audio-Realtime 3.0 Plus over the
+  // /api-ws/v1/realtime WebSocket, billed per million text and audio tokens
+  // in and out (response.done `usage`). Top-level row reflects the default
+  // Chinese mainland scope; computeEstimate selects the scoped rate (Chinese
+  // mainland text $0.688/$5.501, audio $5.501/$20.628; International text
+  // $0.8/$6.4, audio $6.4/$24) and prices only declared modality usage.
+  "qwen-audio-3.0-realtime-plus":
+    ALIBABA_SCOPED_TOKEN_RATES["qwen-audio-3.0-realtime-plus"][
+      "Chinese mainland"
+    ]!,
 
   // Video Edit — HappyHorse 1.0 (`happyhorse-1.0-video-edit`), International
   // (Singapore) list rates per second: $0.14 at 720P, $0.24 at 1080P (default).

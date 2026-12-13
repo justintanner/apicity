@@ -382,7 +382,7 @@ Prices as of 2026-11-04 and 2026-12-11.
 | 7    | Eleven Realtime v1 Max                   | ElevenLabs    | 80.1  | 0.0013333333 USD/s          | [elevenlabs `eleven_realtime_v1_max`](../packages/provider/elevenlabs/README.md#convai) (WebSocket)                                            |
 | 8    | Gemini 3.8 Live Extended Thinking (High) | Google        | 79.1  | -                           | not yet in apicity                                                                                                                             |
 | 9    | Gemini 3.8 Live                          | Google        | 76.0  | -                           | [google `gemini-3.8-live`](../packages/provider/google/README.md#google) (WebSocket)                                                           |
-| 10   | Qwen Audio 3.0 Realtime Plus             | Alibaba Cloud | 75.7  | -                           | not yet in apicity                                                                                                                             |
+| 10   | Qwen Audio 3.0 Realtime Plus             | Alibaba Cloud | 75.7  | -                           | [alibaba `qwen-audio-3.0-realtime-plus`](../packages/provider/alibaba/README.md#apiws) (WebSocket)                                             |
 
 Grok Voice 3.0: Mints a client secret for browser Realtime WebSocket sessions;
 server callers connect with connectXaiRealtime from @apicity/xai/realtime (model
@@ -433,6 +433,19 @@ in serverContent.modelTurn parts until turnComplete, and the CLI describes this
 row and does not open sessions. Billed per token: $0.75/1M text, $1.00/1M image
 or video and $3.00/1M audio input; $4.50/1M text output (thoughtsTokenCount
 included) and $12.00/1M audio output, stated in usageMetadata.
+
+Qwen Audio 3.0 Realtime Plus: WebSocket-only: open the session with
+connectAlibabaRealtime from @apicity/alibaba/realtime (or
+alibaba.ws.apiWs.v1.realtime) with params { model:
+"qwen-audio-3.0-realtime-plus" } (the socket's model query parameter), wait for
+session.created, send session.update (voice, instructions; turn_detection null
+for push-to-talk), stream 16 kHz mono PCM with sendAudio
+(input_audio_buffer.append), then input_audio_buffer.commit and response.create;
+the reply arrives as 24 kHz PCM in response.audio.delta until response.done, and
+the CLI describes this row and does not open sessions. Billed per token, priced
+at the China (Beijing) rates on the default host: $0.688/1M text and $5.501/1M
+audio input; $5.501/1M text and $20.628/1M audio output (International lists
+$0.80, $6.40, $6.40 and $24.00), stated in response.done usage.
 
 ## music-generation-vocal (`music-vocal`)
 

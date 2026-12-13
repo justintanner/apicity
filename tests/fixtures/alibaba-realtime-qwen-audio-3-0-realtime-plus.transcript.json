@@ -1,0 +1,592 @@
+{
+  "source": "wss://dashscope.aliyuncs.com/api-ws/v1/realtime",
+  "capturedOn": "2026-12-13",
+  "model": "qwen-audio-3.0-realtime-plus",
+  "audio": {
+    "fixture": "tests/fixtures/dialog-16k-mono.wav",
+    "format": "pcm",
+    "sample_rate": 16000,
+    "bytes": 190466,
+    "chunkBytes": 3200
+  },
+  "outputAudio": {
+    "events": 8,
+    "bytes": 138240
+  },
+  "wallSeconds": 18.1,
+  "timeline": [
+    {
+      "receive": {
+        "event_id": "event_AsCMlMMcypemGBtUYsCcR",
+        "type": "session.created",
+        "session": {
+          "modalities": ["text", "audio"],
+          "object": "realtime.session",
+          "input_audio_transcription": {
+            "model": "fun-asr"
+          },
+          "voice": "longanqian",
+          "model": "qwen-audio-3.0-realtime-plus",
+          "turn_detection": {
+            "type": "server_vad",
+            "threshold": 0.5,
+            "silence_duration_ms": 800
+          },
+          "id": "sess_XU9OJwrqNcRJEkOBxA2BS"
+        }
+      }
+    },
+    {
+      "send": {
+        "type": "session.update",
+        "session": {
+          "modalities": ["audio", "text"],
+          "voice": "longanqian",
+          "instructions": "You are a meeting assistant. Reply to the caller in one short English sentence.",
+          "input_audio_format": "pcm",
+          "output_audio_format": "pcm",
+          "turn_detection": null
+        }
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_FVxIJdEkz3VvQO1kC9YPJ",
+        "type": "session.updated",
+        "session": {
+          "id": "sess_XU9OJwrqNcRJEkOBxA2BS",
+          "object": "realtime.session",
+          "model": "qwen-audio-3.0-realtime-plus",
+          "modalities": ["audio", "text"],
+          "instructions": "You are a meeting assistant. Reply to the caller in one short English sentence.",
+          "voice": "longanqian",
+          "output_audio_format": "pcm",
+          "input_audio_transcription": {
+            "model": "fun-asr"
+          }
+        }
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 6,
+        "bytes": 19200
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_CQDFLtfIpmixYSHDhlmX1",
+        "type": "conversation.item.input_audio_transcription.delta",
+        "item_id": "item_XU9OGCoAYgEqkXBosNZnN",
+        "content_index": 0,
+        "text": "",
+        "stash": "Ho",
+        "obfuscation": "BxfKb7ezNvqfmg"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 12,
+        "bytes": 38400
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_HTcJfjphcOWdCkUPM2sww",
+        "type": "conversation.item.input_audio_transcription.delta",
+        "item_id": "item_XU9OGCoAYgEqkXBosNZnN",
+        "content_index": 0,
+        "text": "",
+        "stash": "Hello",
+        "obfuscation": "UkNJJu8nyHqvpK"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 26,
+        "bytes": 83200
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_FME4KDe8XesR3TJIoCObP",
+        "type": "conversation.item.input_audio_transcription.delta",
+        "item_id": "item_XU9OGCoAYgEqkXBosNZnN",
+        "content_index": 0,
+        "text": "",
+        "stash": "Hello, welcome to the meeting",
+        "obfuscation": "CF9WPghfgJS9y6"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 16,
+        "bytes": 49666
+      }
+    },
+    {
+      "send": {
+        "type": "input_audio_buffer.commit"
+      }
+    },
+    {
+      "send": {
+        "type": "response.create"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_ArlBcvvBwCljr16pWLPfO",
+        "type": "conversation.item.input_audio_transcription.delta",
+        "item_id": "item_XU9OGCoAYgEqkXBosNZnN",
+        "content_index": 0,
+        "text": "",
+        "stash": "Hello, welcome to the meeting. Today",
+        "obfuscation": "NTaLScprS6FUyI"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_RGRBCy5k8zqWXyEWXKeQ5",
+        "type": "conversation.item.input_audio_transcription.delta",
+        "item_id": "item_XU9OGCoAYgEqkXBosNZnN",
+        "content_index": 0,
+        "text": "",
+        "stash": "Hello, welcome to the meeting. Today we will discuss",
+        "obfuscation": "St9IUr2qDyoLEP"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_EO8AXWvCHVCb3mNGRa9jn",
+        "type": "conversation.item.input_audio_transcription.delta",
+        "item_id": "item_XU9OGCoAYgEqkXBosNZnN",
+        "content_index": 0,
+        "text": "Hello, welcome to",
+        "stash": " the meeting. Today we will discuss the project",
+        "obfuscation": "Dkt8MG8szc83af"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_LEjNWhFmQ7MwEsApkS6Tw",
+        "type": "conversation.item.input_audio_transcription.delta",
+        "item_id": "item_XU9OGCoAYgEqkXBosNZnN",
+        "content_index": 0,
+        "text": "Hello, welcome to",
+        "stash": " the meeting. Today we will discuss the project timeline",
+        "obfuscation": "GElkCvRMSuCUMF"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_WhF7CD7bDotWn5bfTGOOl",
+        "type": "input_audio_buffer.committed",
+        "item_id": "item_XU9OGCoAYgEqkXBosNZnN"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_XU9OJdgSSCH5vZkHTtUZt",
+        "type": "conversation.item.created",
+        "previous_item_id": null,
+        "item": {
+          "id": "item_XU9OGCoAYgEqkXBosNZnN",
+          "object": "realtime.item",
+          "type": "message",
+          "status": "completed",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_audio"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_ZaFhmCgscyD76hv6gGY8L",
+        "type": "response.created",
+        "response": {
+          "id": "resp_XU9OYanVhAwilJCTNh152",
+          "object": "realtime.response",
+          "status": "in_progress",
+          "modalities": ["text", "audio"],
+          "voice": "longanqian",
+          "output_audio_format": "pcm",
+          "output": []
+        }
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_U4eWaaC2QOQXlX45VV3ab",
+        "type": "response.output_item.added",
+        "response_id": "resp_XU9OYanVhAwilJCTNh152",
+        "output_index": 0,
+        "item": {
+          "id": "item_XU9OSFPinGfChC8dOuEeg",
+          "object": "realtime.item",
+          "type": "message",
+          "status": "in_progress",
+          "role": "assistant",
+          "content": []
+        }
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_TvW5c5fQ5pmyztng9r2yu",
+        "type": "conversation.item.created",
+        "previous_item_id": "item_XU9OGCoAYgEqkXBosNZnN",
+        "item": {
+          "id": "item_XU9OSFPinGfChC8dOuEeg",
+          "object": "realtime.item",
+          "type": "message",
+          "status": "in_progress",
+          "role": "assistant",
+          "content": []
+        }
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_W8KOZU1wzke3xakHpbMri",
+        "type": "response.content_part.added",
+        "response_id": "resp_XU9OYanVhAwilJCTNh152",
+        "item_id": "item_XU9OSFPinGfChC8dOuEeg",
+        "output_index": 0,
+        "content_index": 0,
+        "part": {
+          "type": "audio",
+          "text": ""
+        }
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_A1CmACoQ8SzMO3cGoaU4I",
+        "type": "response.audio_transcript.delta",
+        "response_id": "resp_XU9OYanVhAwilJCTNh152",
+        "item_id": "item_XU9OSFPinGfChC8dOuEeg",
+        "output_index": 0,
+        "content_index": 0,
+        "delta": "Thank"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_YaQN38TU3w3hSowOWmIic",
+        "type": "conversation.item.input_audio_transcription.delta",
+        "item_id": "item_XU9OGCoAYgEqkXBosNZnN",
+        "content_index": 0,
+        "text": "Hello, welcome to",
+        "stash": " the meeting. Today we will discuss the project timeline and deliverables",
+        "obfuscation": "YOoLxV23wi7yyf"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_Rkav4ZRSHmxvNn9rTssZW",
+        "type": "response.audio_transcript.delta",
+        "response_id": "resp_XU9OYanVhAwilJCTNh152",
+        "item_id": "item_XU9OSFPinGfChC8dOuEeg",
+        "output_index": 0,
+        "content_index": 0,
+        "delta": " you"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_VUjOHOv4ZaP99YkaAJhfT",
+        "type": "response.audio_transcript.delta",
+        "response_id": "resp_XU9OYanVhAwilJCTNh152",
+        "item_id": "item_XU9OSFPinGfChC8dOuEeg",
+        "output_index": 0,
+        "content_index": 0,
+        "delta": " for"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_FrKpJiduEA2BFYluwvd8P",
+        "type": "response.audio_transcript.delta",
+        "response_id": "resp_XU9OYanVhAwilJCTNh152",
+        "item_id": "item_XU9OSFPinGfChC8dOuEeg",
+        "output_index": 0,
+        "content_index": 0,
+        "delta": " the"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_RnmdSqIpEAJ2YwTf3rd8P",
+        "type": "response.audio_transcript.delta",
+        "response_id": "resp_XU9OYanVhAwilJCTNh152",
+        "item_id": "item_XU9OSFPinGfChC8dOuEeg",
+        "output_index": 0,
+        "content_index": 0,
+        "delta": " welcome"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_T8GUnsAJIZpTAaCEObWlq",
+        "type": "response.audio_transcript.delta",
+        "response_id": "resp_XU9OYanVhAwilJCTNh152",
+        "item_id": "item_XU9OSFPinGfChC8dOuEeg",
+        "output_index": 0,
+        "content_index": 0,
+        "delta": " and"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_I6adoJYjkEnPDH2zankU9",
+        "type": "response.audio_transcript.delta",
+        "response_id": "resp_XU9OYanVhAwilJCTNh152",
+        "item_id": "item_XU9OSFPinGfChC8dOuEeg",
+        "output_index": 0,
+        "content_index": 0,
+        "delta": " the"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_BRupNREf9l9PfqfflE67d",
+        "type": "response.audio_transcript.delta",
+        "response_id": "resp_XU9OYanVhAwilJCTNh152",
+        "item_id": "item_XU9OSFPinGfChC8dOuEeg",
+        "output_index": 0,
+        "content_index": 0,
+        "delta": " agenda"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_O88zFd6ZgUU8Z94rq1Rp2",
+        "type": "response.audio_transcript.delta",
+        "response_id": "resp_XU9OYanVhAwilJCTNh152",
+        "item_id": "item_XU9OSFPinGfChC8dOuEeg",
+        "output_index": 0,
+        "content_index": 0,
+        "delta": " overview"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_UASXSwCXJNKJ6hK3GP19V",
+        "type": "response.audio_transcript.delta",
+        "response_id": "resp_XU9OYanVhAwilJCTNh152",
+        "item_id": "item_XU9OSFPinGfChC8dOuEeg",
+        "output_index": 0,
+        "content_index": 0,
+        "delta": "."
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_K8fhWHrvzZMb78gEWgjGl",
+        "type": "conversation.item.input_audio_transcription.completed",
+        "item_id": "item_XU9OGCoAYgEqkXBosNZnN",
+        "content_index": 0,
+        "transcript": "Hello, welcome to the meeting. Today we will discuss the project timeline and deliverables. 。"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_By7t45WYNiCct4oMxwAz4",
+        "type": "response.audio.delta",
+        "response_id": "resp_XU9OYanVhAwilJCTNh152",
+        "item_id": "item_XU9OSFPinGfChC8dOuEeg",
+        "output_index": 0,
+        "content_index": 0,
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_WITPRrUoMF2uUOTQ2DH5z",
+        "type": "response.audio.delta",
+        "response_id": "resp_XU9OYanVhAwilJCTNh152",
+        "item_id": "item_XU9OSFPinGfChC8dOuEeg",
+        "output_index": 0,
+        "content_index": 0,
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_VBkG8Jc1hdk5ADU2nsfvz",
+        "type": "response.audio.delta",
+        "response_id": "resp_XU9OYanVhAwilJCTNh152",
+        "item_id": "item_XU9OSFPinGfChC8dOuEeg",
+        "output_index": 0,
+        "content_index": 0,
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_SmnxFHQzOhicGMVpPGrus",
+        "type": "response.audio.delta",
+        "response_id": "resp_XU9OYanVhAwilJCTNh152",
+        "item_id": "item_XU9OSFPinGfChC8dOuEeg",
+        "output_index": 0,
+        "content_index": 0,
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_PqeD2n8iziZZ7XXrht954",
+        "type": "response.audio.delta",
+        "response_id": "resp_XU9OYanVhAwilJCTNh152",
+        "item_id": "item_XU9OSFPinGfChC8dOuEeg",
+        "output_index": 0,
+        "content_index": 0,
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_CkVhAPKOekfkZfhercMZQ",
+        "type": "response.audio.delta",
+        "response_id": "resp_XU9OYanVhAwilJCTNh152",
+        "item_id": "item_XU9OSFPinGfChC8dOuEeg",
+        "output_index": 0,
+        "content_index": 0,
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_GybM7gG8Uh6UGjK1etmrS",
+        "type": "response.audio.delta",
+        "response_id": "resp_XU9OYanVhAwilJCTNh152",
+        "item_id": "item_XU9OSFPinGfChC8dOuEeg",
+        "output_index": 0,
+        "content_index": 0,
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_K5JYmvEgnOTPpzQQzmvOj",
+        "type": "response.audio.delta",
+        "response_id": "resp_XU9OYanVhAwilJCTNh152",
+        "item_id": "item_XU9OSFPinGfChC8dOuEeg",
+        "output_index": 0,
+        "content_index": 0,
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_EKNP3QIbPlkpxTP8OVynj",
+        "type": "response.audio_transcript.done",
+        "response_id": "resp_XU9OYanVhAwilJCTNh152",
+        "item_id": "item_XU9OSFPinGfChC8dOuEeg",
+        "output_index": 0,
+        "content_index": 0,
+        "transcript": "Thank you for the welcome and the agenda overview."
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_LUFIqszbVH8sB9SQZrlcX",
+        "type": "response.audio.done",
+        "response_id": "resp_XU9OYanVhAwilJCTNh152",
+        "item_id": "item_XU9OSFPinGfChC8dOuEeg",
+        "output_index": 0,
+        "content_index": 0
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_JZzc3rLcCnXdiyxRRiP21",
+        "type": "response.content_part.done",
+        "response_id": "resp_XU9OYanVhAwilJCTNh152",
+        "item_id": "item_XU9OSFPinGfChC8dOuEeg",
+        "output_index": 0,
+        "content_index": 0,
+        "part": {
+          "type": "audio",
+          "text": "Thank you for the welcome and the agenda overview."
+        }
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_U5syZuaAKBH83i8ALPn3V",
+        "type": "response.output_item.done",
+        "response_id": "resp_XU9OYanVhAwilJCTNh152",
+        "output_index": 0,
+        "item": {
+          "id": "item_XU9OSFPinGfChC8dOuEeg",
+          "object": "realtime.item",
+          "type": "message",
+          "status": "completed",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "audio",
+              "text": "Thank you for the welcome and the agenda overview."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_YTr5Gkztbrvj2gLg7cUm3",
+        "type": "response.done",
+        "response": {
+          "id": "resp_XU9OYanVhAwilJCTNh152",
+          "object": "realtime.response",
+          "status": "completed",
+          "modalities": ["text", "audio"],
+          "voice": "longanqian",
+          "output_audio_format": "pcm",
+          "output": [
+            {
+              "id": "item_XU9OSFPinGfChC8dOuEeg",
+              "object": "realtime.item",
+              "type": "message",
+              "status": "completed",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "audio",
+                  "transcript": "Thank you for the welcome and the agenda overview."
+                }
+              ]
+            }
+          ],
+          "usage": {
+            "total_tokens": 168,
+            "input_tokens": 122,
+            "output_tokens": 46,
+            "input_tokens_details": {
+              "text_tokens": 47,
+              "audio_tokens": 75
+            },
+            "output_tokens_details": {
+              "text_tokens": 10,
+              "audio_tokens": 36
+            }
+          }
+        }
+      }
+    },
+    {
+      "close": {
+        "by": "client",
+        "code": 1006,
+        "reason": ""
+      }
+    }
+  ],
+  "scrubbed": ["response.audio.delta.delta"]
+}

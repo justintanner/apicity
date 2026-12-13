@@ -54,5 +54,13 @@
       "note": "WebSocket-only: open the session with connectGoogleBidiGenerateContent from @apicity/google/realtime (or google.ws.google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent) on location \"us\" or \"eu\" (us-central1 and asia-south1 also serve it) with an OAuth token, send a setup message whose model is googleLiveModelName(\"gemini-3.8-live\", { project, location }) with responseModalities [\"AUDIO\"] (add outputAudioTranscription for a text transcript), wait for setupComplete, stream 16 kHz mono PCM in realtimeInput.audio, then send audioStreamEnd; the reply arrives as 24 kHz PCM in serverContent.modelTurn parts until turnComplete, and the CLI describes this row and does not open sessions. Billed per token: $0.75/1M text, $1.00/1M image or video and $3.00/1M audio input; $4.50/1M text output (thoughtsTokenCount included) and $12.00/1M audio output, stated in usageMetadata."
     }
   ],
-  "Qwen Audio 3.0 Realtime Plus": []
+  "Qwen Audio 3.0 Realtime Plus": [
+    {
+      "provider": "alibaba",
+      "dotPath": "apiWs.v1.realtime",
+      "modelId": "qwen-audio-3.0-realtime-plus",
+      "transport": "websocket",
+      "note": "WebSocket-only: open the session with connectAlibabaRealtime from @apicity/alibaba/realtime (or alibaba.ws.apiWs.v1.realtime) with params { model: \"qwen-audio-3.0-realtime-plus\" } (the socket's model query parameter), wait for session.created, send session.update (voice, instructions; turn_detection null for push-to-talk), stream 16 kHz mono PCM with sendAudio (input_audio_buffer.append), then input_audio_buffer.commit and response.create; the reply arrives as 24 kHz PCM in response.audio.delta until response.done, and the CLI describes this row and does not open sessions. Billed per token, priced at the China (Beijing) rates on the default host: $0.688/1M text and $5.501/1M audio input; $5.501/1M text and $20.628/1M audio output (International lists $0.80, $6.40, $6.40 and $24.00), stated in response.done usage."
+    }
+  ]
 }

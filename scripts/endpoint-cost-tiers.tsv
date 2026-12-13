@@ -9,6 +9,7 @@ alibaba	api.v1.services.audio.tts.speechSynthesizer	POST	expensive	Metered Qwen 
 alibaba	api.v1.tasks	GET	expensive	Metered Qwen LLM provider; per-call token cost bills real money
 alibaba	api.v1.uploads	GET	expensive	Metered Qwen LLM provider; per-call token cost bills real money
 alibaba	apiWs.v1.inference	WS	expensive	Metered Qwen LLM provider; per-call token cost bills real money
+alibaba	apiWs.v1.realtime	WS	expensive	Metered Qwen LLM provider; per-call token cost bills real money
 alibaba	compatibleMode.v1.chat.completions	POST	expensive	Metered Qwen LLM provider; per-call token cost bills real money
 alibaba	compatibleMode.v1.models	GET	expensive	Metered Qwen LLM provider; per-call token cost bills real money
 anthropic	api.oauth.usage	GET	expensive	Metered LLM provider; per-call token cost bills real money

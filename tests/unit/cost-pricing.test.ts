@@ -593,6 +593,81 @@ describe("PRICING data", () => {
     expect(missing.warnings.join(" ")).toContain("costHints.durationSeconds");
   });
 
+  it("alibaba prices qwen-audio-3.0-realtime-plus per text and audio token from declared response.done usage in Beijing and International scopes", () => {
+    expect(PRICING.alibaba["qwen-audio-3.0-realtime-plus"]).toMatchObject({
+      kind: "tokens",
+      rate: { input: 0.688, output: 5.501 },
+      modalityRates: { audio: { input: 5.501, output: 20.628 } },
+      source: { asOf: "2026-12-11" },
+    });
+
+    // The captured push-to-talk turn's response.done usage
+    // (tests/fixtures/alibaba-realtime-qwen-audio-3-0-realtime-plus.transcript.json):
+    // input 122 (text 47 + audio 75), output 46 (text 10 + audio 36).
+    const usage = {
+      inputTokens: 122,
+      outputTokens: 46,
+      audioInputTokens: 75,
+      audioOutputTokens: 36,
+    };
+    const params = { model: "qwen-audio-3.0-realtime-plus" };
+
+    // Default scope (Chinese mainland / Beijing), the key that captured it.
+    const beijing = computeEstimate({
+      provider: "alibaba",
+      payload: params,
+      costHints: usage,
+    });
+    expect(beijing.warnings).toEqual([]);
+    expect(beijing.rateAsOf).toBe("2026-12-11");
+    expect(beijing.usd).toBeCloseTo(
+      (47 * 0.688 + 75 * 5.501 + 10 * 5.501 + 36 * 20.628) / 1_000_000,
+      12
+    );
+    expect(beijing.breakdown.modalities).toMatchObject({
+      text: { inputTokens: 47, outputTokens: 10 },
+      audio: { inputTokens: 75, outputTokens: 36 },
+    });
+
+    // International (Singapore): text $0.8 / $6.4, audio $6.4 / $24.
+    const intl = computeEstimate({
+      provider: "alibaba",
+      baseURL: "https://dashscope-intl.aliyuncs.com/api/v1",
+      payload: params,
+      costHints: usage,
+    });
+    expect(intl.warnings).toEqual([]);
+    expect(intl.usd).toBeCloseTo(
+      (47 * 0.8 + 75 * 6.4 + 10 * 6.4 + 36 * 24) / 1_000_000,
+      12
+    );
+
+    // No EU row is published for this model.
+    const eu = computeEstimate({
+      provider: "alibaba",
+      payload: params,
+      costHints: { ...usage, alibabaDeploymentScope: "EU" },
+    });
+    expect(eu.usd).toBe(0);
+    expect(eu.warnings).toEqual([
+      "alibaba 'qwen-audio-3.0-realtime-plus': no bundled rate for scope 'EU'",
+    ]);
+
+    // Text-only totals cannot price a model that bills audio apart.
+    const noAudio = computeEstimate({
+      provider: "alibaba",
+      payload: params,
+      costHints: { inputTokens: 122, outputTokens: 46 },
+    });
+    expect(noAudio.usd).toBe(0);
+    expect(noAudio.warnings.join(" ")).toContain(
+      "costHints.audioInputTokens, costHints.audioOutputTokens"
+    );
+    const nothing = computeEstimate({ provider: "alibaba", payload: params });
+    expect(nothing.usd).toBe(0);
+    expect(nothing.warnings.join(" ")).toContain("per-modality rates");
+  });
+
   it("alibaba prices qwen-audio-3.1-tts-flash per input and output token across Beijing, International, and EU scopes", () => {
     expect(PRICING.alibaba["qwen-audio-3.1-tts-flash"]).toMatchObject({
       kind: "tokens",

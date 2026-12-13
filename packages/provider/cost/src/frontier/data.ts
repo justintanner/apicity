@@ -2794,7 +2794,15 @@ export const FRONTIER = {
         model: "Qwen Audio 3.0 Realtime Plus",
         creator: "Alibaba Cloud",
         score: 75.7,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "alibaba",
+            dotPath: "apiWs.v1.realtime",
+            modelId: "qwen-audio-3.0-realtime-plus",
+            transport: "websocket",
+            note: 'WebSocket-only: open the session with connectAlibabaRealtime from @apicity/alibaba/realtime (or alibaba.ws.apiWs.v1.realtime) with params { model: "qwen-audio-3.0-realtime-plus" } (the socket\'s model query parameter), wait for session.created, send session.update (voice, instructions; turn_detection null for push-to-talk), stream 16 kHz mono PCM with sendAudio (input_audio_buffer.append), then input_audio_buffer.commit and response.create; the reply arrives as 24 kHz PCM in response.audio.delta until response.done, and the CLI describes this row and does not open sessions. Billed per token, priced at the China (Beijing) rates on the default host: $0.688/1M text and $5.501/1M audio input; $5.501/1M text and $20.628/1M audio output (International lists $0.80, $6.40, $6.40 and $24.00), stated in response.done usage.',
+          },
+        ],
       },
     ],
   },

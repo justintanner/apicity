@@ -79,7 +79,7 @@ describe("apicity frontier", () => {
       /^tts-clone\s+text-to-speech-controlled-voice\s+AA-Speech-Arena Controlled Voice\s+2026-12-11\s+6\/10\s+elo$/m
     );
     expect(table).toMatch(
-      /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+2026-12-11\s+5\/10\s+index$/m
+      /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+2026-12-11\s+6\/10\s+index$/m
     );
     expect(table).toMatch(
       /^music-vocal\s+music-generation-vocal\s+AA-Music-Vocal v1\.1\s+2026-12-11\s+8\/10\s+elo$/m
@@ -127,7 +127,7 @@ describe("apicity frontier", () => {
       },
     });
     expect(envelope.data.find((row) => row.type === "s2s")).toMatchObject({
-      models: "5/10",
+      models: "6/10",
       metric: { key: "index", label: "Index", higherIsBetter: true },
     });
   });
@@ -433,10 +433,14 @@ describe("apicity frontier", () => {
     expect(table).toMatch(
       /^9\s+Gemini 3\.8 Live\s+76\.0\s+google\s+google\.cloud\.aiplatform\.v1\.llmBidiService\.bidiGenerateContent \(websocket\)\s+gemini-3\.8-live\s+-\s+no$/m
     );
+    expect(table).toMatch(
+      /^10\s+Qwen Audio 3\.0 Realtime Plus\s+75\.7\s+alibaba\s+apiWs\.v1\.realtime \(websocket\)\s+qwen-audio-3\.0-realtime-plus\s+-\s+no$/m
+    );
     expect(table).toContain(
-      "not yet in apicity: Phonic 1.1 (High), Phonic 1 (High), Gemini 4 Live (High), Gemini 3.8 Live Extended Thinking (High), Qwen Audio 3.0 Realtime Plus"
+      "not yet in apicity: Phonic 1.1 (High), Phonic 1 (High), Gemini 4 Live (High), Gemini 3.8 Live Extended Thinking (High)"
     );
     expect(table).toContain("connectGoogleBidiGenerateContent");
+    expect(table).toContain("connectAlibabaRealtime");
     expect(table).toContain("connectXaiRealtime");
     expect(table).toContain("connectElevenLabsRealtime");
     expect(table).toContain("One-shot HTTP turn");
@@ -466,7 +470,7 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(6);
+    expect(envelope.data).toHaveLength(7);
     for (const row of envelope.data) {
       expect(row.metric).toBe("index");
       expect(row).not.toHaveProperty("elo");
@@ -478,6 +482,7 @@ describe("apicity frontier", () => {
       [6, 82.5],
       [7, 80.1],
       [9, 76],
+      [10, 75.7],
     ]);
     expect(envelope.data[0]).toMatchObject({
       rank: 3,
@@ -538,6 +543,17 @@ describe("apicity frontier", () => {
       price: null,
     });
     expect(envelope.data[5].note).toContain("connectGoogleBidiGenerateContent");
+    expect(envelope.data[6]).toMatchObject({
+      rank: 10,
+      model: "Qwen Audio 3.0 Realtime Plus",
+      score: 75.7,
+      provider: "alibaba",
+      dotPath: "apiWs.v1.realtime",
+      modelId: "qwen-audio-3.0-realtime-plus",
+      transport: "websocket",
+      price: null,
+    });
+    expect(envelope.data[6].note).toContain("connectAlibabaRealtime");
   });
 
   it("keeps elo and adds score and metric to Elo board rows", async () => {

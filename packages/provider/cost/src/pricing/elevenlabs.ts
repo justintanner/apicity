@@ -40,6 +40,58 @@ const seconds = (
   rates: { "": perUnit },
   source,
 });
+const nonNegativeInt = (n: unknown): number | undefined =>
+  typeof n === "number" && Number.isSafeInteger(n) && n >= 0 ? n : undefined;
+// Eleven Realtime speech-to-speech (https://elevenlabs.io/pricing/api, read
+// 2026-12-11): $0.08/min connected audio ($0.16/min burst above concurrency
+// limit) plus LLM input/output tokens. Duration comes from
+// costHints.durationSeconds; when costHints.inputTokens and
+// costHints.outputTokens are both provided they are added via `extra`,
+// otherwise the connected-audio charge is returned with a floor warning.
+const realtimeVoice = (
+  model: string,
+  inputUsdPerMillion: number,
+  outputUsdPerMillion: number
+): PerUnitPricing => ({
+  kind: "perUnit",
+  unit: "seconds",
+  units: (_p, h) => hintSeconds(h),
+  select: [],
+  rates: { "": 0.08 / 60 },
+  extra: (_p, h) => {
+    const rawIn = h?.inputTokens;
+    const rawOut = h?.outputTokens;
+    if (rawIn === undefined && rawOut === undefined) return 0;
+    const inputTokens = nonNegativeInt(rawIn);
+    const outputTokens = nonNegativeInt(rawOut);
+    if (inputTokens === undefined || outputTokens === undefined)
+      return undefined;
+    return (
+      (inputTokens * inputUsdPerMillion + outputTokens * outputUsdPerMillion) /
+      1_000_000
+    );
+  },
+  warn: (_p, h) => {
+    if (hintSeconds(h) === undefined) return [];
+    const rawIn = h?.inputTokens;
+    const rawOut = h?.outputTokens;
+    if (rawIn === undefined && rawOut === undefined) {
+      return [
+        `elevenlabs '${model}': prices connected audio at 0.08 USD/min (0.0013333333 USD/s); LLM tokens bill ${inputUsdPerMillion.toFixed(2)} USD/1M input and ${outputUsdPerMillion.toFixed(2)} USD/1M output on top (pass costHints.inputTokens and costHints.outputTokens to include them), so this estimate is a floor`,
+      ];
+    }
+    if (
+      nonNegativeInt(rawIn) === undefined ||
+      nonNegativeInt(rawOut) === undefined
+    ) {
+      return [
+        `elevenlabs '${model}': pass both costHints.inputTokens and costHints.outputTokens as non-negative integers`,
+      ];
+    }
+    return [];
+  },
+  source,
+});
 export const elevenlabs: Record<string, ModelPricing> = {
   eleven_flash_v2_5: flat(0.00004),
   eleven_turbo_v2_5: flat(0.00004),
@@ -60,6 +112,8 @@ export const elevenlabs: Record<string, ModelPricing> = {
   // (2 s of audio in a 7 s session showed minutes_used 0.0333, 2026-12-12).
   scribe_v2_realtime: seconds(0.22 / 3600),
   scribe_v3_live: seconds(0.22 / 3600),
+  eleven_realtime_v1_max: realtimeVoice("eleven_realtime_v1_max", 1.8, 9.0),
+  eleven_realtime_v1_mini: realtimeVoice("eleven_realtime_v1_mini", 0.2, 6.0),
   music: seconds(0.15 / 60, (p, h) => {
     const ms = positive(p.music_length_ms);
     return ms === undefined ? hintSeconds(h) : ms / 1000;

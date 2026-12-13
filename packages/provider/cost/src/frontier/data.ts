@@ -2732,7 +2732,15 @@ export const FRONTIER = {
         model: "Eleven Realtime v1 Max",
         creator: "ElevenLabs",
         score: 80.1,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "elevenlabs",
+            dotPath: "v1.convai.realtime.clientSecrets",
+            modelId: "eleven_realtime_v1_max",
+            transport: "websocket",
+            note: 'Mints an ephemeral client secret for Realtime WebSocket sessions (session.model "eleven_realtime_v1_max"); connect to wss://api.elevenlabs.io/v1/convai/realtime with connectElevenLabsRealtime from @apicity/elevenlabs/realtime.',
+          },
+        ],
       },
       {
         rank: 8,

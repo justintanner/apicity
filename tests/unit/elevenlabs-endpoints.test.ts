@@ -864,4 +864,70 @@ describe("ElevenLabs endpoint wiring", () => {
     ]);
     expect(form.has("enable_logging")).toBe(false);
   });
+
+  it("exposes convai.realtime.clientSecrets on v1 and post namespaces", async () => {
+    const responseBody = {
+      value: "ek_unit_test_secret",
+      expires_at: 1797121612,
+      session: {
+        type: "realtime",
+        model: "eleven_realtime_v1_max",
+      },
+    };
+    const mockFetch = vi.fn().mockImplementation(() =>
+      Promise.resolve(
+        new Response(JSON.stringify(responseBody), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        })
+      )
+    );
+    const provider = createElevenLabs({
+      apiKey: "el-test",
+      baseURL: "https://api.elevenlabs.io",
+      fetch: mockFetch,
+    });
+
+    expect(provider.post.v1.convai.realtime.clientSecrets).toBe(
+      provider.v1.convai.realtime.clientSecrets
+    );
+    expect(
+      provider.v1.convai.realtime.clientSecrets.schema.safeParse({
+        session: { model: "eleven_realtime_v1_max" },
+      }).success
+    ).toBe(true);
+
+    const defaultRes = await provider.v1.convai.realtime.clientSecrets();
+    expect(defaultRes).toEqual(responseBody);
+
+    const configuredRes = await provider.post.v1.convai.realtime.clientSecrets({
+      session: {
+        type: "realtime",
+        model: "eleven_realtime_v1_max",
+        instructions: "Keep it brief.",
+        max_duration_seconds: 60,
+      },
+      expires_after: { anchor: "created_at", seconds: 60 },
+    });
+    expect(configuredRes).toEqual(responseBody);
+
+    expect(mockFetch).toHaveBeenCalledTimes(2);
+    expect(mockFetch.mock.calls[0][0]).toBe(
+      "https://api.elevenlabs.io/v1/convai/realtime/client_secrets"
+    );
+    expect(mockFetch.mock.calls[0][1].method).toBe("POST");
+    expect(JSON.parse(mockFetch.mock.calls[0][1].body as string)).toEqual({});
+    expect(mockFetch.mock.calls[1][0]).toBe(
+      "https://api.elevenlabs.io/v1/convai/realtime/client_secrets"
+    );
+    expect(JSON.parse(mockFetch.mock.calls[1][1].body as string)).toEqual({
+      session: {
+        type: "realtime",
+        model: "eleven_realtime_v1_max",
+        instructions: "Keep it brief.",
+        max_duration_seconds: 60,
+      },
+      expires_after: { anchor: "created_at", seconds: 60 },
+    });
+  });
 });

@@ -1492,6 +1492,7 @@ function computeEstimateBase(req: EstimateRequest): CostEstimate {
       const model =
         asString(req.payload.model_id) ??
         asString(req.payload.model) ??
+        asString(asObject(req.payload.session)?.model) ??
         (endpoint === "project-conversion"
           ? asString(req.costHints?.model)
           : undefined);

@@ -1,5 +1,8 @@
 import { describe, it, expect } from "vitest";
-import { estimateEndpoint } from "../../packages/provider/cost/src/index";
+import {
+  computeEstimate,
+  estimateEndpoint,
+} from "../../packages/provider/cost/src/index";
 import type { CostHints } from "../../packages/provider/cost/src/types";
 
 const endpoint = (
@@ -161,6 +164,77 @@ describe("ElevenLabs P2 list rates and endpoint routing", () => {
       realtime({ model_id: "scribe_v3_live" }, { durationSeconds: 2 }).usd
     ).toBeCloseTo(0.000122222222222, 12);
     expect(realtime({ model_id: "scribe_v3_live" }).status).toBe("unavailable");
+  });
+  it("classifies POST v1.convai.realtime.clientSecrets as free and prices eleven_realtime_v1_max / mini", () => {
+    const secret = endpoint("v1.convai.realtime.clientSecrets", {
+      session: { model: "eleven_realtime_v1_max" },
+    });
+    expect(secret).toMatchObject({
+      status: "zero",
+      usd: 0,
+      billing: { kind: "free" },
+      warnings: [],
+    });
+
+    // Connected-audio floor without token hints: $0.08/min + warning.
+    const maxFloor = computeEstimate({
+      provider: "elevenlabs",
+      payload: { session: { model: "eleven_realtime_v1_max" } },
+      costHints: { durationSeconds: 60 },
+    });
+    expect(maxFloor.usd).toBeCloseTo(0.08, 12);
+    expect(maxFloor.rateAsOf).toBe("2026-12-11");
+    expect(maxFloor.warnings).toHaveLength(1);
+    expect(maxFloor.warnings[0]).toContain("1.8");
+    expect(maxFloor.warnings[0]).toContain("9");
+
+    // Captured eleven_realtime_v1_max live session (conv_7101m9pcnc47f9h9v0w6g8nqqmjh):
+    // 0.34999241194843006 min (20.999544716905804 s) audio + 719 in + 181 out
+    // = 0.027999392955874405 + 0.0012942 + 0.001629 = 0.030922592955874406 USD
+    // (exact match to upstream cost_fiat).
+    const maxExact = computeEstimate({
+      provider: "elevenlabs",
+      payload: { session: { model: "eleven_realtime_v1_max" } },
+      costHints: {
+        durationSeconds: 0.34999241194843006 * 60,
+        inputTokens: 719,
+        outputTokens: 181,
+      },
+    });
+    expect(maxExact.usd).toBeCloseTo(0.030922592955874406, 12);
+    expect(maxExact.warnings).toEqual([]);
+    expect(maxExact.breakdown).toMatchObject({
+      unit: "seconds",
+      perUnitUsd: 0.08 / 60,
+    });
+    expect(maxExact.breakdown.extraUsd).toBeCloseTo(0.0029232, 12);
+
+    const miniExact = computeEstimate({
+      provider: "elevenlabs",
+      payload: { model: "eleven_realtime_v1_mini" },
+      costHints: {
+        durationSeconds: 60,
+        inputTokens: 1_000_000,
+        outputTokens: 1_000_000,
+      },
+    });
+    expect(miniExact.usd).toBeCloseTo(0.08 + 0.2 + 6, 12);
+    expect(miniExact.warnings).toEqual([]);
+
+    // Fail closed when durationSeconds is absent or only one token hint is supplied.
+    expect(
+      computeEstimate({
+        provider: "elevenlabs",
+        payload: { session: { model: "eleven_realtime_v1_max" } },
+      }).usd
+    ).toBe(0);
+    const partialTokens = computeEstimate({
+      provider: "elevenlabs",
+      payload: { session: { model: "eleven_realtime_v1_max" } },
+      costHints: { durationSeconds: 60, inputTokens: 100 },
+    });
+    expect(partialTokens.usd).toBe(0);
+    expect(partialTokens.warnings.join(" ")).toContain("outputTokens");
   });
   it("prices v1.textToSpeech for eleven_v4 and eleven_v4_turbo per character", () => {
     const turbo = endpoint("v1.textToSpeech", {

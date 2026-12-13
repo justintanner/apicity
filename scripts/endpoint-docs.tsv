@@ -833,6 +833,7 @@ elevenlabs	v1.convai.conversations.delete	DELETE	https://api.elevenlabs.io/v1/co
 elevenlabs	v1.convai.conversations.audio	GET	https://api.elevenlabs.io/v1/convai/conversations/{conversationId}/audio	https://elevenlabs.io/docs/api-reference/conversations/get-audio
 elevenlabs	v1.convai.conversation.getSignedUrl	GET	https://api.elevenlabs.io/v1/convai/conversation/get-signed-url	https://elevenlabs.io/docs/api-reference/conversations/get-signed-url
 elevenlabs	v1.convai.conversation.token	GET	https://api.elevenlabs.io/v1/convai/conversation/token	https://elevenlabs.io/docs/api-reference/conversations/get-webrtc-token
+elevenlabs	v1.convai.realtime.clientSecrets	POST	https://api.elevenlabs.io/v1/convai/realtime/client_secrets	https://elevenlabs.io/docs/eleven-agents/api-reference/conversations/create-client-secret
 elevenlabs	v1.convai.conversations.messages.smartSearch	GET	https://api.elevenlabs.io/v1/convai/conversations/messages/smart-search	https://elevenlabs.io/docs/api-reference/conversations/messages/search
 elevenlabs	v1.convai.conversations.messages.textSearch	GET	https://api.elevenlabs.io/v1/convai/conversations/messages/text-search	https://elevenlabs.io/docs/api-reference/conversations/messages/text-search
 elevenlabs	v1.convai.conversations.feedback	POST	https://api.elevenlabs.io/v1/convai/conversations/{conversationId}/feedback	https://elevenlabs.io/docs/api-reference/conversations/create

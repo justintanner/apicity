@@ -1,0 +1,365 @@
+{
+  "source": "wss://api.elevenlabs.io/v1/convai/realtime",
+  "capturedOn": "2026-12-13",
+  "model": "eleven_realtime_v1_max",
+  "sessionRequest": {
+    "type": "realtime",
+    "model": "eleven_realtime_v1_max",
+    "instructions": "Reply with one short word only.",
+    "output_modalities": ["audio"],
+    "audio": {
+      "input": {
+        "format": {
+          "type": "audio/pcm",
+          "rate": 24000
+        },
+        "pacing": "bursty",
+        "turn_detection": null
+      },
+      "output": {
+        "format": {
+          "type": "audio/pcm"
+        },
+        "voice": "brian"
+      }
+    },
+    "max_duration_seconds": 60
+  },
+  "audio": {
+    "fixture": "tests/fixtures/dialog-16k-mono.wav",
+    "input_format": "audio/pcm;rate=24000",
+    "bytes": 115200,
+    "chunkBytes": 4800
+  },
+  "timeline": [
+    {
+      "receive": {
+        "type": "session.created",
+        "session": {
+          "type": "realtime",
+          "model": "eleven_realtime_v1_max",
+          "instructions": "Reply with one short word only.",
+          "output_modalities": ["audio"],
+          "audio": {
+            "input": {
+              "format": {
+                "type": "audio/pcm",
+                "rate": 24000
+              },
+              "transcription": null,
+              "turn_detection": null,
+              "pacing": "bursty"
+            },
+            "output": {
+              "format": {
+                "type": "audio/pcm"
+              },
+              "voice": "brian"
+            }
+          },
+          "tools": [],
+          "tool_choice": "auto",
+          "temperature": 0.7,
+          "max_response_output_tokens": 4096,
+          "max_duration_seconds": 60,
+          "tracing": null,
+          "id": "conv_7101m9pcnc47f9h9v0w6g8nqqmjh",
+          "object": "realtime.session",
+          "expires_at": 1797121612
+        },
+        "event_id": "evt_conv_7101m9pcnc47f9h9v0w6g8nqqmjh_000001"
+      }
+    },
+    {
+      "receive": {
+        "type": "conversation.created",
+        "conversation": {
+          "id": "conv_7101m9pcnc47f9h9v0w6g8nqqmjh",
+          "object": "realtime.conversation"
+        },
+        "event_id": "evt_conv_7101m9pcnc47f9h9v0w6g8nqqmjh_000002"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 24,
+        "bytes": 115200,
+        "sample_rate": 24000
+      }
+    },
+    {
+      "send": {
+        "type": "input_audio_buffer.commit"
+      }
+    },
+    {
+      "send": {
+        "type": "response.create"
+      }
+    },
+    {
+      "receive": {
+        "type": "input_audio_buffer.committed",
+        "previous_item_id": null,
+        "item_id": "msg_000001",
+        "event_id": "evt_conv_7101m9pcnc47f9h9v0w6g8nqqmjh_000003"
+      }
+    },
+    {
+      "receive": {
+        "type": "conversation.item.added",
+        "previous_item_id": null,
+        "item": {
+          "id": "msg_000001",
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_audio",
+              "text": null,
+              "audio": null,
+              "transcript": null
+            }
+          ],
+          "call_id": null,
+          "name": null,
+          "arguments": null,
+          "output": null,
+          "status": "completed"
+        },
+        "event_id": "evt_conv_7101m9pcnc47f9h9v0w6g8nqqmjh_000004"
+      }
+    },
+    {
+      "receive": {
+        "type": "conversation.item.done",
+        "previous_item_id": null,
+        "item": {
+          "id": "msg_000001",
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_audio",
+              "text": null,
+              "audio": null,
+              "transcript": null
+            }
+          ],
+          "call_id": null,
+          "name": null,
+          "arguments": null,
+          "output": null,
+          "status": "completed"
+        },
+        "event_id": "evt_conv_7101m9pcnc47f9h9v0w6g8nqqmjh_000005"
+      }
+    },
+    {
+      "receive": {
+        "type": "conversation.item.input_audio_transcription.completed",
+        "item_id": "msg_000001",
+        "content_index": 0,
+        "transcript": "Hello. Welcome to the meeting.",
+        "event_id": "evt_conv_7101m9pcnc47f9h9v0w6g8nqqmjh_000006"
+      }
+    },
+    {
+      "receive": {
+        "type": "response.created",
+        "response": {
+          "id": "resp_7001m9pcndtsfjx9wh5c85pqbf6g",
+          "object": "realtime.response",
+          "status": "in_progress",
+          "status_details": null,
+          "conversation_id": "conv_7101m9pcnc47f9h9v0w6g8nqqmjh",
+          "output": [],
+          "usage": null,
+          "output_modalities": ["audio"],
+          "voice": "brian",
+          "output_audio_format": "audio/pcm",
+          "temperature": 0.7,
+          "max_output_tokens": 4096,
+          "metadata": null
+        },
+        "event_id": "evt_conv_7101m9pcnc47f9h9v0w6g8nqqmjh_000007"
+      }
+    },
+    {
+      "receive": {
+        "type": "response.output_item.added",
+        "response_id": "resp_7001m9pcndtsfjx9wh5c85pqbf6g",
+        "output_index": 0,
+        "item": {
+          "id": "item_7001m9pcndttfdvrjjndvc39wgh4",
+          "object": "realtime.item",
+          "type": "message",
+          "status": "in_progress",
+          "role": "assistant",
+          "content": []
+        },
+        "event_id": "evt_conv_7101m9pcnc47f9h9v0w6g8nqqmjh_000008"
+      }
+    },
+    {
+      "receive": {
+        "type": "conversation.item.added",
+        "previous_item_id": "msg_000001",
+        "item": {
+          "id": "item_7001m9pcndttfdvrjjndvc39wgh4",
+          "type": "message",
+          "role": "assistant",
+          "content": [],
+          "call_id": null,
+          "name": null,
+          "arguments": null,
+          "output": null,
+          "status": "in_progress"
+        },
+        "event_id": "evt_conv_7101m9pcnc47f9h9v0w6g8nqqmjh_000009"
+      }
+    },
+    {
+      "receive": {
+        "type": "response.content_part.added",
+        "response_id": "resp_7001m9pcndtsfjx9wh5c85pqbf6g",
+        "item_id": "item_7001m9pcndttfdvrjjndvc39wgh4",
+        "output_index": 0,
+        "content_index": 0,
+        "part": {
+          "type": "audio",
+          "audio": "",
+          "transcript": null
+        },
+        "event_id": "evt_conv_7101m9pcnc47f9h9v0w6g8nqqmjh_000010"
+      }
+    },
+    {
+      "receiveAudio": {
+        "type": "response.output_audio.delta",
+        "chunks": 3,
+        "bytes": 13662,
+        "response_id": "resp_7001m9pcndtsfjx9wh5c85pqbf6g",
+        "item_id": "item_7001m9pcndttfdvrjjndvc39wgh4",
+        "output_index": 0,
+        "content_index": 0
+      }
+    },
+    {
+      "receive": {
+        "type": "response.output_audio_transcript.delta",
+        "response_id": "resp_7001m9pcndtsfjx9wh5c85pqbf6g",
+        "item_id": "item_7001m9pcndttfdvrjjndvc39wgh4",
+        "output_index": 0,
+        "content_index": 0,
+        "delta": "Hello",
+        "event_id": "evt_conv_7101m9pcnc47f9h9v0w6g8nqqmjh_000014"
+      }
+    },
+    {
+      "receiveAudio": {
+        "type": "response.output_audio.delta",
+        "chunks": 2,
+        "bytes": 15180,
+        "response_id": "resp_7001m9pcndtsfjx9wh5c85pqbf6g",
+        "item_id": "item_7001m9pcndttfdvrjjndvc39wgh4",
+        "output_index": 0,
+        "content_index": 0
+      }
+    },
+    {
+      "receive": {
+        "type": "response.output_audio_transcript.delta",
+        "response_id": "resp_7001m9pcndtsfjx9wh5c85pqbf6g",
+        "item_id": "item_7001m9pcndttfdvrjjndvc39wgh4",
+        "output_index": 0,
+        "content_index": 0,
+        "delta": "! I am ",
+        "event_id": "evt_conv_7101m9pcnc47f9h9v0w6g8nqqmjh_000017"
+      }
+    },
+    {
+      "receiveAudio": {
+        "type": "response.output_audio.delta",
+        "chunks": 1,
+        "bytes": 30360,
+        "response_id": "resp_7001m9pcndtsfjx9wh5c85pqbf6g",
+        "item_id": "item_7001m9pcndttfdvrjjndvc39wgh4",
+        "output_index": 0,
+        "content_index": 0
+      }
+    },
+    {
+      "receive": {
+        "type": "response.output_audio_transcript.delta",
+        "response_id": "resp_7001m9pcndtsfjx9wh5c85pqbf6g",
+        "item_id": "item_7001m9pcndttfdvrjjndvc39wgh4",
+        "output_index": 0,
+        "content_index": 0,
+        "delta": "ready to join the",
+        "event_id": "evt_conv_7101m9pcnc47f9h9v0w6g8nqqmjh_000019"
+      }
+    },
+    {
+      "receiveAudio": {
+        "type": "response.output_audio.delta",
+        "chunks": 1,
+        "bytes": 30360,
+        "response_id": "resp_7001m9pcndtsfjx9wh5c85pqbf6g",
+        "item_id": "item_7001m9pcndttfdvrjjndvc39wgh4",
+        "output_index": 0,
+        "content_index": 0
+      }
+    },
+    {
+      "receive": {
+        "type": "response.output_audio_transcript.delta",
+        "response_id": "resp_7001m9pcndtsfjx9wh5c85pqbf6g",
+        "item_id": "item_7001m9pcndttfdvrjjndvc39wgh4",
+        "output_index": 0,
+        "content_index": 0,
+        "delta": " meeting wh",
+        "event_id": "evt_conv_7101m9pcnc47f9h9v0w6g8nqqmjh_000021"
+      }
+    },
+    {
+      "receiveAudio": {
+        "type": "response.output_audio.delta",
+        "chunks": 1,
+        "bytes": 31878,
+        "response_id": "resp_7001m9pcndtsfjx9wh5c85pqbf6g",
+        "item_id": "item_7001m9pcndttfdvrjjndvc39wgh4",
+        "output_index": 0,
+        "content_index": 0
+      }
+    },
+    {
+      "receive": {
+        "type": "response.output_audio_transcript.delta",
+        "response_id": "resp_7001m9pcndtsfjx9wh5c85pqbf6g",
+        "item_id": "item_7001m9pcndttfdvrjjndvc39wgh4",
+        "output_index": 0,
+        "content_index": 0,
+        "delta": "enever you are.",
+        "event_id": "evt_conv_7101m9pcnc47f9h9v0w6g8nqqmjh_000023"
+      }
+    },
+    {
+      "receiveAudio": {
+        "type": "response.output_audio.delta",
+        "chunks": 1,
+        "bytes": 36000,
+        "response_id": "resp_7001m9pcndtsfjx9wh5c85pqbf6g",
+        "item_id": "item_7001m9pcndttfdvrjjndvc39wgh4",
+        "output_index": 0,
+        "content_index": 0
+      }
+    },
+    {
+      "close": {
+        "by": "client"
+      }
+    }
+  ],
+  "scrubbed": ["clientSecret"]
+}

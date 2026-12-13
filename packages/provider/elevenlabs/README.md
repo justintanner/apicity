@@ -203,9 +203,83 @@ See ElevenLabs'
 [Realtime speech-to-text](https://elevenlabs.io/docs/api-reference/speech-to-text/v-1-speech-to-text-realtime)
 reference for query parameters and message payloads.
 
+## Realtime speech-to-speech WebSocket transport
+
+`@apicity/elevenlabs/realtime` also exports `connectElevenLabsRealtime`
+and `elevenLabsRealtimeURL`, a `ws`-backed OpenAI-compatible Realtime
+WebSocket transport for `wss://api.elevenlabs.io/v1/convai/realtime`
+(Eleven Realtime: `eleven_realtime_v1_max`, `eleven_realtime_v1_mini`).
+Mint a short-lived client secret first with
+`elevenlabs.post.v1.convai.realtime.clientSecrets`, then pass its `value`
+to `connectElevenLabsRealtime`.
+
+```typescript
+import { createElevenLabs } from "@apicity/elevenlabs";
+import { connectElevenLabsRealtime } from "@apicity/elevenlabs/realtime";
+
+const elevenlabs = createElevenLabs({
+  apiKey: process.env.ELEVENLABS_API_KEY!,
+});
+
+const { value: clientSecret } =
+  await elevenlabs.post.v1.convai.realtime.clientSecrets({
+    session: {
+      type: "realtime",
+      model: "eleven_realtime_v1_max",
+      instructions: "Keep replies brief.",
+      output_modalities: ["audio"],
+      audio: {
+        input: {
+          format: { type: "audio/pcm", rate: 24000 },
+          turn_detection: { type: "semantic_vad", eagerness: "medium" },
+        },
+        output: { format: { type: "audio/pcm" }, voice: "brian" },
+      },
+    },
+    expires_after: { anchor: "created_at", seconds: 600 },
+  });
+
+const connection = await connectElevenLabsRealtime({
+  clientSecret,
+  onEvent: (event) => {
+    if (event.type === "response.output_audio_transcript.delta") {
+      process.stdout.write(event.delta ?? "");
+    }
+  },
+  onError: (error) => console.error(error.message),
+});
+
+connection.sendAudio(new Uint8Array(4800)); // 100 ms of 24 kHz mono PCM16
+connection.close();
+await connection.closed;
+```
+
+- `post.v1.convai.realtime.clientSecrets` is validated by
+  `ElevenLabsCreateRealtimeClientSecretRequestSchema` (`session.model`
+  accepts `eleven_realtime_v1_max`, `eleven_realtime_v1_mini`,
+  `eleven_realtime_v1_1_mini`, and future versioned aliases; upstream
+  supports `semantic_vad` or `turn_detection: null` for manual turns and
+  requires `max_duration_seconds >= 60`).
+- `connectElevenLabsRealtime` authenticates with
+  `Authorization: Bearer <clientSecret>`. An invalid or expired secret
+  closes with code `4001` (`Authentication required`), which `onError`
+  maps to `ElevenLabsError` with status `401`.
+- `sendAudio(chunk)` wraps PCM bytes in `input_audio_buffer.append`;
+  `send(event)` sends any OpenAI-compatible client event such as
+  `input_audio_buffer.commit` or `response.create`.
+- Pricing bills $0.08/min connected audio plus LLM tokens ($1.80/$9.00
+  per 1M input/output on `eleven_realtime_v1_max`, $0.20/$6.00 on
+  `eleven_realtime_v1_mini`); minting the client secret itself is free.
+
+See ElevenLabs'
+[OpenAI Realtime API compatibility](https://elevenlabs.io/docs/eleven-agents/guides/openai-realtime-compatibility)
+guide and
+[Create realtime client secret](https://elevenlabs.io/docs/eleven-agents/api-reference/conversations/create-client-secret)
+reference for session options and events.
+
 ## API Reference
 
-304 endpoints across 28 groups. Each method mirrors an upstream URL path.
+305 endpoints across 28 groups. Each method mirrors an upstream URL path.
 
 ### audioIsolation
 
@@ -2230,6 +2304,23 @@ Cost tier: <code>expensive</code>
 
 ```typescript
 const res = await elevenlabs.v1.convai.phoneNumbers.update({ /* ... */ });
+```
+
+Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>elevenlabs.v1.convai.realtime.clientSecrets</code></b></summary>
+
+<code>POST https://api.elevenlabs.io/v1/convai/realtime/client_secrets</code>
+
+Cost tier: <code>expensive</code>
+
+[Upstream docs ↗](https://elevenlabs.io/docs/eleven-agents/api-reference/conversations/create-client-secret)
+
+```typescript
+const res = await elevenlabs.v1.convai.realtime.clientSecrets({ /* ... */ });
 ```
 
 Source: [`packages/provider/elevenlabs/src/convai.ts`](src/convai.ts)

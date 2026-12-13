@@ -5454,3 +5454,252 @@ export type ElevenLabsRegisterOrderMediaRequestInput =
 export type ElevenLabsRegisterOrderMediaParsedRequest = z.output<
   typeof ElevenLabsRegisterOrderMediaRequestSchema
 >;
+
+// ---------------------------------------------------------------------------
+// POST /v1/convai/realtime/client_secrets
+// ---------------------------------------------------------------------------
+
+// Eleven Realtime speech-to-speech model ids ship on ElevenLabs' own cadence
+// (eleven_realtime_v1_mini, eleven_realtime_v1_max, eleven_realtime_v1_1_mini).
+// The alias admits a later versioned mini/max id; unrelated ids are refused.
+const ElevenLabsRealtimeModelAliasSchema = z
+  .string()
+  .regex(
+    /^eleven_realtime_v\d+(?:_\d+)*_(?:mini|max)$/,
+    "Expected a listed model or a versioned Eleven Realtime alias (e.g. eleven_realtime_v1_max)"
+  );
+
+export const ElevenLabsRealtimeModelSchema = z
+  .enum([
+    "eleven_realtime_v1_mini",
+    "eleven_realtime_v1_max",
+    "eleven_realtime_v1_1_mini",
+  ])
+  .or(ElevenLabsRealtimeModelAliasSchema);
+
+export const ElevenLabsRealtimeAudioFormatTypeSchema = z.enum([
+  "audio/pcm",
+  "audio/pcmu",
+]);
+
+export const ElevenLabsRealtimeAudioInputFormatSchema = z.object({
+  type: ElevenLabsRealtimeAudioFormatTypeSchema.optional().describe(
+    "Input audio encoding: audio/pcm (default) or audio/pcmu."
+  ),
+  rate: z
+    .number()
+    .int()
+    .positive()
+    .optional()
+    .describe(
+      "Sample rate in Hz of audio/pcm input (only 24000 is supported; audio/pcmu is always 8000)."
+    ),
+});
+
+export const ElevenLabsRealtimeAudioOutputFormatSchema = z.object({
+  type: ElevenLabsRealtimeAudioFormatTypeSchema.optional().describe(
+    "Output audio encoding: audio/pcm (default) or audio/pcmu."
+  ),
+});
+
+export const ElevenLabsRealtimeAudioInputTranscriptionSchema = z.object({
+  language: z
+    .string()
+    .min(1)
+    .optional()
+    .describe(
+      "Language code of the conversation (e.g. en, es, pt-br). Defaults to en."
+    ),
+});
+
+export const ElevenLabsRealtimeTurnDetectionSchema = z.object({
+  type: z
+    .enum(["semantic_vad", "server_vad"])
+    .optional()
+    .describe("Turn detection mode: semantic_vad (default) or server_vad."),
+  eagerness: z
+    .enum(["low", "medium", "high"])
+    .optional()
+    .describe("Semantic VAD turn eagerness: low, medium (default), or high."),
+  create_response: z.boolean().optional(),
+  interrupt_response: z.boolean().optional(),
+  threshold: z.number().nullable().optional(),
+  prefix_padding_ms: z.number().int().nullable().optional(),
+  silence_duration_ms: z.number().int().nullable().optional(),
+  turn_timeout: z.number().optional(),
+});
+
+export const ElevenLabsRealtimeAudioInputConfigSchema = z.object({
+  format: ElevenLabsRealtimeAudioInputFormatSchema.optional(),
+  transcription:
+    ElevenLabsRealtimeAudioInputTranscriptionSchema.nullable().optional(),
+  turn_detection: ElevenLabsRealtimeTurnDetectionSchema.nullable().optional(),
+  pacing: z
+    .enum(["realtime", "bursty"])
+    .optional()
+    .describe(
+      "Input stream pacing: realtime (default) or bursty for clients streaming ahead of wall time."
+    ),
+});
+
+export const ElevenLabsRealtimeAudioOutputConfigSchema = z.object({
+  format: ElevenLabsRealtimeAudioOutputFormatSchema.optional(),
+  voice: z
+    .string()
+    .min(1)
+    .optional()
+    .describe("Voice name or voice ID for spoken replies (default: default)."),
+});
+
+export const ElevenLabsRealtimeAudioConfigSchema = z.object({
+  input: ElevenLabsRealtimeAudioInputConfigSchema.optional(),
+  output: ElevenLabsRealtimeAudioOutputConfigSchema.optional(),
+});
+
+export const ElevenLabsRealtimeFunctionToolSchema = z.object({
+  type: z.literal("function"),
+  name: z.string().min(1),
+  description: z.string().optional(),
+  parameters: z.record(z.string(), z.unknown()).optional(),
+  response_timeout_secs: z
+    .union([z.literal(-1), z.number().int().min(1).max(120)])
+    .optional()
+    .describe(
+      "Seconds to wait for the function output (1-120, or -1 to wait indefinitely; default 20)."
+    ),
+});
+
+export const ElevenLabsRealtimeMcpToolSchema = z.object({
+  type: z.literal("mcp"),
+  server_label: z.string().min(1),
+  server_url: z.string().min(1),
+  allowed_tools: z.array(z.string()).optional(),
+  authorization: z.string().optional(),
+  require_approval: z.enum(["never", "always"]).optional(),
+});
+
+export const ElevenLabsRealtimeToolSchema = z.discriminatedUnion("type", [
+  ElevenLabsRealtimeFunctionToolSchema,
+  ElevenLabsRealtimeMcpToolSchema,
+]);
+
+export const ElevenLabsRealtimeToolChoiceFunctionSchema = z.object({
+  type: z.literal("function").optional(),
+  function: z.object({
+    name: z.string().min(1),
+  }),
+});
+
+export const ElevenLabsRealtimeToolChoiceSchema = z.union([
+  z.string(),
+  ElevenLabsRealtimeToolChoiceFunctionSchema,
+]);
+
+export const ElevenLabsRealtimeMaxResponseOutputTokensSchema = z.union([
+  z.number().int().positive(),
+  z.literal("inf"),
+]);
+
+export const ElevenLabsRealtimeTracingConfigurationSchema = z.object({
+  group_id: z
+    .string()
+    .max(64)
+    .optional()
+    .describe(
+      "Adds conversation to the group (case-insensitive, up to 64 chars)."
+    ),
+  workflow_name: z.string().optional(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
+});
+
+export const ElevenLabsRealtimeTracingSchema = z.union([
+  z.literal("auto"),
+  ElevenLabsRealtimeTracingConfigurationSchema,
+]);
+
+export const ElevenLabsRealtimeSessionConfigSchema = z.object({
+  type: z.literal("realtime").optional(),
+  model: ElevenLabsRealtimeModelSchema.optional().describe(
+    "Eleven Realtime speech-to-speech model: eleven_realtime_v1_max or eleven_realtime_v1_mini (default)."
+  ),
+  instructions: z.string().optional(),
+  output_modalities: z.array(z.string()).optional(),
+  audio: ElevenLabsRealtimeAudioConfigSchema.optional(),
+  tools: z.array(ElevenLabsRealtimeToolSchema).optional(),
+  tool_choice: ElevenLabsRealtimeToolChoiceSchema.optional(),
+  temperature: z.number().optional(),
+  max_response_output_tokens:
+    ElevenLabsRealtimeMaxResponseOutputTokensSchema.optional().describe(
+      'Maximum output tokens or "inf". Eleven Realtime v1 Max requires at least 1024 when a numeric limit is set.'
+    ),
+  max_duration_seconds: z
+    .number()
+    .int()
+    .min(60)
+    .optional()
+    .describe(
+      "Maximum wall-clock session duration in seconds (>= 60, default 600); server closes with code 1000 when exceeded."
+    ),
+  turn_detection: z
+    .union([ElevenLabsRealtimeTurnDetectionSchema, z.string()])
+    .nullable()
+    .optional(),
+  tracing: ElevenLabsRealtimeTracingSchema.nullable().optional(),
+  include: z.array(z.string()).optional(),
+  parallel_tool_calls: z.boolean().optional(),
+  reasoning: z.record(z.string(), z.unknown()).optional(),
+  truncation: z
+    .union([z.string(), z.record(z.string(), z.unknown())])
+    .optional(),
+  prompt: z.record(z.string(), z.unknown()).optional(),
+});
+
+export const ElevenLabsRealtimeExpiresAfterSchema = z.object({
+  seconds: z.number().int().positive(),
+  anchor: z.literal("created_at").optional(),
+});
+
+export const ElevenLabsCreateRealtimeClientSecretRequestSchema = z.object({
+  session: ElevenLabsRealtimeSessionConfigSchema.optional().describe(
+    "Initial OpenAI-compatible Realtime session configuration bound to the client secret."
+  ),
+  expires_after: ElevenLabsRealtimeExpiresAfterSchema.optional().describe(
+    "Ephemeral secret lifetime."
+  ),
+});
+
+export type ElevenLabsRealtimeModel = z.input<
+  typeof ElevenLabsRealtimeModelSchema
+>;
+export type ElevenLabsRealtimeAudioFormatType = z.infer<
+  typeof ElevenLabsRealtimeAudioFormatTypeSchema
+>;
+export type ElevenLabsRealtimeTurnDetection = z.input<
+  typeof ElevenLabsRealtimeTurnDetectionSchema
+>;
+export type ElevenLabsRealtimeAudioConfig = z.input<
+  typeof ElevenLabsRealtimeAudioConfigSchema
+>;
+export type ElevenLabsRealtimeTool = z.input<
+  typeof ElevenLabsRealtimeToolSchema
+>;
+export type ElevenLabsRealtimeToolChoice = z.input<
+  typeof ElevenLabsRealtimeToolChoiceSchema
+>;
+export type ElevenLabsRealtimeTracingConfiguration = z.input<
+  typeof ElevenLabsRealtimeTracingConfigurationSchema
+>;
+export type ElevenLabsRealtimeSessionConfig = z.input<
+  typeof ElevenLabsRealtimeSessionConfigSchema
+>;
+export type ElevenLabsRealtimeExpiresAfter = z.input<
+  typeof ElevenLabsRealtimeExpiresAfterSchema
+>;
+export type ElevenLabsCreateRealtimeClientSecretRequest = z.input<
+  typeof ElevenLabsCreateRealtimeClientSecretRequestSchema
+>;
+export type ElevenLabsCreateRealtimeClientSecretRequestInput =
+  ElevenLabsCreateRealtimeClientSecretRequest;
+export type ElevenLabsCreateRealtimeClientSecretParsedRequest = z.output<
+  typeof ElevenLabsCreateRealtimeClientSecretRequestSchema
+>;

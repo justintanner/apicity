@@ -79,7 +79,7 @@ describe("apicity frontier", () => {
       /^tts-clone\s+text-to-speech-controlled-voice\s+AA-Speech-Arena Controlled Voice\s+2026-12-11\s+6\/10\s+elo$/m
     );
     expect(table).toMatch(
-      /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+2026-12-11\s+3\/10\s+index$/m
+      /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+2026-12-11\s+4\/10\s+index$/m
     );
     expect(table).toMatch(
       /^music-vocal\s+music-generation-vocal\s+AA-Music-Vocal v1\.1\s+2026-12-11\s+8\/10\s+elo$/m
@@ -127,7 +127,7 @@ describe("apicity frontier", () => {
       },
     });
     expect(envelope.data.find((row) => row.type === "s2s")).toMatchObject({
-      models: "3/10",
+      models: "4/10",
       metric: { key: "index", label: "Index", higherIsBetter: true },
     });
   });
@@ -399,10 +399,14 @@ describe("apicity frontier", () => {
     expect(table).toMatch(
       /^6\s+GPT-Live-1 \(Sol, low\)\s+82\.5\s+openai\s+v1\.live\.sessions \(websocket\)\s+gpt-live-1\s+0\.0008333333 USD\/s\s+no$/m
     );
+    expect(table).toMatch(
+      /^7\s+Eleven Realtime v1 Max\s+80\.1\s+elevenlabs\s+v1\.convai\.realtime\.clientSecrets \(websocket\)\s+eleven_realtime_v1_max\s+0\.0013333333 USD\/s\s+no$/m
+    );
     expect(table).toContain(
-      "not yet in apicity: Phonic 1.1 (High), Phonic 1 (High), Gemini 4 Live (High), Eleven Realtime v1 Max, Gemini 3.8 Live Extended Thinking (High), Gemini 3.8 Live, Qwen Audio 3.0 Realtime Plus"
+      "not yet in apicity: Phonic 1.1 (High), Phonic 1 (High), Gemini 4 Live (High), Gemini 3.8 Live Extended Thinking (High), Gemini 3.8 Live, Qwen Audio 3.0 Realtime Plus"
     );
     expect(table).toContain("connectXaiRealtime");
+    expect(table).toContain("connectElevenLabsRealtime");
     expect(table).toContain("One-shot HTTP turn");
 
     const json = capture();
@@ -430,7 +434,7 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(4);
+    expect(envelope.data).toHaveLength(5);
     for (const row of envelope.data) {
       expect(row.metric).toBe("index");
       expect(row).not.toHaveProperty("elo");
@@ -440,6 +444,7 @@ describe("apicity frontier", () => {
       [3, 85.5],
       [5, 83.3],
       [6, 82.5],
+      [7, 80.1],
     ]);
     expect(envelope.data[0]).toMatchObject({
       rank: 3,
@@ -478,6 +483,17 @@ describe("apicity frontier", () => {
       });
       expect(envelope.data[index].note).toContain(`"${backend}"`);
     }
+    expect(envelope.data[4]).toMatchObject({
+      rank: 7,
+      model: "Eleven Realtime v1 Max",
+      score: 80.1,
+      provider: "elevenlabs",
+      dotPath: "v1.convai.realtime.clientSecrets",
+      modelId: "eleven_realtime_v1_max",
+      transport: "websocket",
+      price: { unit: "seconds", min: 0.0013333333, max: 0.0013333333 },
+    });
+    expect(envelope.data[4].note).toContain("connectElevenLabsRealtime");
   });
 
   it("keeps elo and adds score and metric to Elo board rows", async () => {

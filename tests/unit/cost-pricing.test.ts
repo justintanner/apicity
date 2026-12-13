@@ -1220,6 +1220,24 @@ describe("PRICING data", () => {
         asOf: "2026-12-11",
       },
     });
+    expect(PRICING.elevenlabs.eleven_realtime_v1_max).toMatchObject({
+      kind: "perUnit",
+      unit: "seconds",
+      rates: { "": 0.08 / 60 },
+      source: {
+        url: "https://elevenlabs.io/pricing/api",
+        asOf: "2026-12-11",
+      },
+    });
+    expect(PRICING.elevenlabs.eleven_realtime_v1_mini).toMatchObject({
+      kind: "perUnit",
+      unit: "seconds",
+      rates: { "": 0.08 / 60 },
+      source: {
+        url: "https://elevenlabs.io/pricing/api",
+        asOf: "2026-12-11",
+      },
+    });
   });
 
   it("kie has per-unit pricing for video", () => {

@@ -327,6 +327,7 @@ elevenlabs	v1.convai.phoneNumbers.get	GET	expensive	Metered text-to-speech / aud
 elevenlabs	v1.convai.phoneNumbers.list	GET	expensive	Metered text-to-speech / audio provider; per-character billing bills real money
 elevenlabs	v1.convai.phoneNumbers.sipMessages	GET	expensive	Metered text-to-speech / audio provider; per-character billing bills real money
 elevenlabs	v1.convai.phoneNumbers.update	PATCH	expensive	Metered text-to-speech / audio provider; per-character billing bills real money
+elevenlabs	v1.convai.realtime.clientSecrets	POST	expensive	Metered text-to-speech / audio provider; per-character billing bills real money
 elevenlabs	v1.convai.secrets.create	POST	expensive	Metered text-to-speech / audio provider; per-character billing bills real money
 elevenlabs	v1.convai.secrets.delete	DELETE	expensive	Metered text-to-speech / audio provider; per-character billing bills real money
 elevenlabs	v1.convai.secrets.dependencies	GET	expensive	Metered text-to-speech / audio provider; per-character billing bills real money

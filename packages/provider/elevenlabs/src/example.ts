@@ -385,6 +385,44 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "expensive",
     "runByDefault": false
   },
+  "POST v1.convai.realtime.clientSecrets": {
+    "source": "elevenlabs/convai-realtime-client-secrets",
+    "payload": {
+      "session": {
+        "type": "realtime",
+        "model": "eleven_realtime_v1_max",
+        "instructions": "Reply with one word.",
+        "output_modalities": [
+          "audio"
+        ],
+        "audio": {
+          "input": {
+            "format": {
+              "type": "audio/pcm",
+              "rate": 24000
+            },
+            "turn_detection": {
+              "type": "semantic_vad",
+              "eagerness": "medium"
+            }
+          },
+          "output": {
+            "format": {
+              "type": "audio/pcm"
+            },
+            "voice": "brian"
+          }
+        },
+        "max_duration_seconds": 60
+      },
+      "expires_after": {
+        "anchor": "created_at",
+        "seconds": 60
+      }
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST v1.convai.secrets.create": {
     "source": "elevenlabs/convai-settings-secrets-env",
     "payload": {

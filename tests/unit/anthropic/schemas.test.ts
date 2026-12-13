@@ -178,6 +178,80 @@ describe("anthropic zod schemas", () => {
       expect(result.success).toBe(true);
     });
 
+    it("should accept adaptive thinking with output_config.effort", () => {
+      for (const effort of ["low", "medium", "high", "xhigh", "max"]) {
+        const result = AnthropicMessageRequestSchema.safeParse({
+          model: "claude-opus-5-5",
+          max_tokens: 2048,
+          messages: [{ role: "user", content: "Hello" }],
+          thinking: { type: "adaptive" },
+          output_config: { effort },
+        });
+        expect(result.success).toBe(true);
+      }
+    });
+
+    it("should reject an effort level outside the documented set", () => {
+      const result = AnthropicMessageRequestSchema.safeParse({
+        model: "claude-opus-5-5",
+        max_tokens: 2048,
+        messages: [{ role: "user", content: "Hello" }],
+        output_config: { effort: "extreme" },
+      });
+      expect(result.success).toBe(false);
+    });
+
+    it("should accept output_config.format and null sub-fields", () => {
+      const withFormat = AnthropicMessageRequestSchema.safeParse({
+        model: "claude-opus-5-5",
+        max_tokens: 1024,
+        messages: [{ role: "user", content: "Hello" }],
+        output_config: {
+          effort: "low",
+          format: {
+            type: "json_schema",
+            schema: {
+              type: "object",
+              properties: { answer: { type: "string" } },
+              required: ["answer"],
+              additionalProperties: false,
+            },
+          },
+        },
+      });
+      expect(withFormat.success).toBe(true);
+
+      const withNulls = AnthropicMessageRequestSchema.safeParse({
+        model: "claude-opus-5-5",
+        max_tokens: 1024,
+        messages: [{ role: "user", content: "Hello" }],
+        output_config: { effort: null, format: null },
+      });
+      expect(withNulls.success).toBe(true);
+    });
+
+    it("should carry output_config into batch request params", () => {
+      const result = AnthropicBatchCreateRequestSchema.safeParse({
+        requests: [
+          {
+            custom_id: "effort-1",
+            params: {
+              model: "claude-fable-5-2",
+              max_tokens: 1024,
+              messages: [{ role: "user", content: "Hello" }],
+              output_config: { effort: "high" },
+            },
+          },
+        ],
+      });
+      expect(result.success).toBe(true);
+      if (result.success) {
+        expect(result.data.requests[0].params.output_config).toEqual({
+          effort: "high",
+        });
+      }
+    });
+
     it("should accept payload with metadata", () => {
       const result = AnthropicMessageRequestSchema.safeParse({
         model: "claude-sonnet-4-6",

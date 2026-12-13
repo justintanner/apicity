@@ -1,0 +1,70 @@
+{
+  "capturedAt": "2026-12-13T06:52:30Z",
+  "creditUsd": 0.005,
+  "source": "POST https://api.kie.ai/client/v1/model-pricing/page (public, no key), pulled by pnpm run check:kie-feed-drift at 2026-12-13T06:52:30.702Z, matching GET https://api.kie.ai/api/v1/models pricingDesc",
+  "basis": "The four gpt-6-3-astra chat rows, verbatim: 480 / 2400 / 24 / 600 credits per million tokens (2.40 / 12.00 / 0.12 / 3.00 USD, 70% below OpenAI list 8 / 40 / 0.40 / 10 USD) for input, output, cached input and cache writes (ac-3dl51i). High-tier top-up bonuses are not applied.",
+  "models": [
+    {
+      "id": "gpt-6-3-astra",
+      "title": "GPT-6.3 Astra",
+      "url": "https://kie.ai/gpt-6-3-astra",
+      "docsUrl": "https://docs.kie.ai/market/chat/gpt-6-3-astra",
+      "ratesUsdPerMillion": {
+        "input": 2.4,
+        "output": 12,
+        "cacheRead": 0.12,
+        "cacheWrite": 3
+      },
+      "feedRows": [
+        {
+          "modelDescription": "gpt-6-3-astra, chat, Input",
+          "interfaceType": "chat",
+          "provider": "OpenAI",
+          "creditPrice": "480",
+          "creditUnit": "per million tokens",
+          "usdPrice": "2.4",
+          "falPrice": "8",
+          "discountRate": 70,
+          "anchor": "https://kie.ai/gpt-6-3-astra",
+          "discountPrice": false
+        },
+        {
+          "modelDescription": "gpt-6-3-astra, chat, Output",
+          "interfaceType": "chat",
+          "provider": "OpenAI",
+          "creditPrice": "2400",
+          "creditUnit": "per million tokens",
+          "usdPrice": "12",
+          "falPrice": "40",
+          "discountRate": 70,
+          "anchor": "https://kie.ai/gpt-6-3-astra",
+          "discountPrice": false
+        },
+        {
+          "modelDescription": "gpt-6-3-astra, chat, Cached Input",
+          "interfaceType": "chat",
+          "provider": "OpenAI",
+          "creditPrice": "24",
+          "creditUnit": "per million tokens",
+          "usdPrice": "0.12",
+          "falPrice": "0.4",
+          "discountRate": 70,
+          "anchor": "https://kie.ai/gpt-6-3-astra",
+          "discountPrice": false
+        },
+        {
+          "modelDescription": "gpt-6-3-astra, chat, Cache Writes",
+          "interfaceType": "chat",
+          "provider": "OpenAI",
+          "creditPrice": "600",
+          "creditUnit": "per million tokens",
+          "usdPrice": "3",
+          "falPrice": "10",
+          "discountRate": 70,
+          "anchor": "https://kie.ai/gpt-6-3-astra",
+          "discountPrice": false
+        }
+      ]
+    }
+  ]
+}

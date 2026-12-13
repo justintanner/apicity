@@ -20,14 +20,16 @@ const CODEX_CATALOGUE_IDS = [
 
 // GPT-6 ids kie documents on the codex path
 // (https://docs.kie.ai/market/chat/gpt-6-astra, /gpt-6-luna, /gpt-6-sol,
-// /gpt-6-1-sol). gpt-6-astra (kie/gpt-6-astra-responses, 2026-09-27) and
-// gpt-6-1-sol (kie/gpt-6-1-sol-responses, 2026-10-22) were called live.
+// /gpt-6-1-sol, /gpt-6-3-astra). gpt-6-astra (kie/gpt-6-astra-responses,
+// 2026-09-27), gpt-6-1-sol (kie/gpt-6-1-sol-responses, 2026-10-22), and
+// gpt-6-3-astra (kie/gpt-6-3-astra-responses, 2026-12-13) were called live.
 // gpt-6-luna and gpt-6-sol are enumerated from their docs pages alone.
 const GPT_6_CATALOGUE_IDS = [
   "gpt-6-astra",
   "gpt-6-luna",
   "gpt-6-sol",
   "gpt-6-1-sol",
+  "gpt-6-3-astra",
 ] as const;
 
 // In the enum on the *other* surface, and served there — the control that keeps
@@ -119,4 +121,14 @@ describe("kie codex Responses GPT-6 ids", () => {
       ).toBe(true);
     }
   );
+
+  it("accepts max reasoning effort on the codex path (gpt-6-3-astra)", () => {
+    const result = KieResponsesRequestSchema.safeParse({
+      model: "gpt-6-3-astra",
+      input: "summarize this thread",
+      reasoning: { effort: "max" },
+    });
+
+    expect(result.success).toBe(true);
+  });
 });

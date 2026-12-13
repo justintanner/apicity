@@ -4946,6 +4946,16 @@ export const kie: Record<string, ModelPricing> = {
     rate: { input: 0.6, output: 3, cacheRead: 0.03, cacheWrite: 0.75 },
     source: pricePage("https://kie.ai/gpt-6-1-sol", "2026-10-22"),
   },
+  // Public pricing feed read 2026-12-13; credits × $0.005 per million.
+  // Verbatim feed rows archived in
+  // tests/fixtures/kie-pricing-evidence/chat-models-2026-12-13.json.
+  // https://kie.ai/gpt-6-3-astra — Input 480 ($2.40), Cached Input 24 ($0.12),
+  // Cache Writes 600 ($3.00), Output 2,400 ($12.00) per million tokens.
+  "gpt-6-3-astra": {
+    kind: "tokens",
+    rate: { input: 2.4, output: 12, cacheRead: 0.12, cacheWrite: 3 },
+    source: pricePage("https://kie.ai/gpt-6-3-astra", "2026-12-13"),
+  },
   // https://kie.ai/claude-haiku-5-5 — Input 12 ($0.06) and Output 60 ($0.30)
   // per million tokens. The card publishes no cache rate.
   "claude-haiku-5-5": {

@@ -678,6 +678,7 @@ const OPENED_MODEL_FIELDS = [
       "gpt-6-luna",
       "gpt-6-sol",
       "gpt-6-1-sol",
+      "gpt-6-3-astra",
     ],
     aliases: ["gpt-6", "gpt-5-5-mini"],
     // BR-3 bare family and spelled-out/truncated versions; BR-4 a Grok id on

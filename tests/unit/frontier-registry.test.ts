@@ -2969,13 +2969,17 @@ describe("frontier music snapshots", () => {
   });
 
   it("reads ElevenLabs music ids from the listed enum, not the version alias", () => {
-    expect([...ELEVENLABS_MUSIC_MODELS]).toEqual(["music_v1", "music_v2"]);
-    // music_v2_5 passes only the alias grammar, so it stays off the
-    // registry; fal's elevenlabs.music.v2p5 leaf serves Eleven Music v2.5.
+    expect([...ELEVENLABS_MUSIC_MODELS]).toEqual([
+      "music_v1",
+      "music_v2",
+      "music_v2_5",
+    ]);
+    // music_v3 passes only the alias grammar, so it stays off the registry
+    // until ElevenLabs publishes it and the enum lists it by name.
     expect(
       ElevenLabsComposeMusicRequestSchema.safeParse({
         prompt: "frontier",
-        model_id: "music_v2_5",
+        model_id: "music_v3",
       }).success
     ).toBe(true);
     const ctx = liveRegistry();
@@ -2987,7 +2991,7 @@ describe("frontier music snapshots", () => {
             {
               provider: "elevenlabs",
               dotPath: "v1.music",
-              modelId: "music_v2_5",
+              modelId: "music_v3",
               pricingKey: "music",
             },
           ],
@@ -2995,7 +2999,7 @@ describe("frontier music snapshots", () => {
         ctx
       )
     ).toEqual([
-      '"Eleven Music v2.5"[0] elevenlabs v1.music model music_v2_5 is not in the elevenlabs music-vocal model registry',
+      '"Eleven Music v2.5"[0] elevenlabs v1.music model music_v3 is not in the elevenlabs music-vocal model registry',
     ]);
     // The compose call takes force_instrumental, which the instrumental
     // rows' note names.
@@ -3008,6 +3012,7 @@ describe("frontier music snapshots", () => {
     // v1.music bills by output length through PRICING.elevenlabs.music, not
     // by model id, so its rows carry that key.
     expect(PRICING.elevenlabs["music_v2"]).toBeUndefined();
+    expect(PRICING.elevenlabs["music_v2_5"]).toBeUndefined();
     expect(
       frontierPrice({
         provider: "elevenlabs",
@@ -3016,8 +3021,22 @@ describe("frontier music snapshots", () => {
         pricingKey: "music",
       })
     ).toMatchObject({ unit: "seconds", min: 0.0025, max: 0.0025 });
+    expect(
+      frontierPrice({
+        provider: "elevenlabs",
+        dotPath: "v1.music",
+        modelId: "music_v2_5",
+        pricingKey: "music",
+      })
+    ).toMatchObject({ unit: "seconds", min: 0.0025, max: 0.0025 });
 
     expect(vocal.endpointMap["Eleven Music v2.5"]).toEqual([
+      {
+        provider: "elevenlabs",
+        dotPath: "v1.music",
+        modelId: "music_v2_5",
+        pricingKey: "music",
+      },
       {
         provider: "fal",
         dotPath: "elevenlabs.music.v2p5",
@@ -4377,6 +4396,7 @@ describe("frontier generated registry", () => {
     expect(musicSection).toContain(
       "| 0.08 USD/generation, 0.08 USD/generation "
     );
+    expect(musicSection).toContain("elevenlabs `music_v2_5`");
     expect(musicSection).toContain("fal `elevenlabs.music.v2p5`");
     expect(musicSection).toContain("elevenlabs `music_v1`");
     expect(musicSection).toContain("elevenlabs `music_v2`");

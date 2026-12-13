@@ -1232,6 +1232,9 @@ describe("apicity frontier", () => {
       /^8\s+Lyria 3 Pro\s+1051\s+wavespeed\s+api\.v3\.google\.lyria3Pro\.music\s+-\s+0\.08 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
+      /^9\s+Eleven Music v2\.5\s+1023\s+elevenlabs\s+v1\.music\s+music_v2_5\s+0\.0025 USD\/s\s+no$/m
+    );
+    expect(table).toMatch(
       /^9\s+Eleven Music v2\.5\s+1023\s+fal\s+elevenlabs\.music\.v2p5\s+-\s+0\.6 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
@@ -1300,6 +1303,7 @@ describe("apicity frontier", () => {
       "Lyria 3.5",
       "Lyria 3 Pro",
       "Lyria 3 Pro",
+      "Eleven Music v2.5",
       "Eleven Music v2.5",
       "Eleven Music v2",
       "Eleven Music v2",
@@ -1391,7 +1395,28 @@ describe("apicity frontier", () => {
       note: "Optional reference image; describe the vocals and lyrics in the prompt (there is no lyrics field). One track per run at a flat price.",
       price: { unit: "generations", min: 0.08, max: 0.08 },
     });
+    expect(envelope.data[11]).toMatchObject({
+      rank: 9,
+      model: "Eleven Music v2.5",
+      elo: 1023,
+      provider: "elevenlabs",
+      dotPath: "v1.music",
+      modelId: "music_v2_5",
+      price: expect.objectContaining({
+        unit: "seconds",
+        min: 0.0025,
+        max: 0.0025,
+      }),
+    });
     expect(envelope.data[12]).toMatchObject({
+      rank: 9,
+      model: "Eleven Music v2.5",
+      elo: 1023,
+      provider: "fal",
+      dotPath: "elevenlabs.music.v2p5",
+      price: { unit: "generations", min: 0.6, max: 0.6 },
+    });
+    expect(envelope.data[13]).toMatchObject({
       rank: 10,
       model: "Eleven Music v2",
       elo: 1007,
@@ -1404,7 +1429,7 @@ describe("apicity frontier", () => {
         max: 0.0025,
       }),
     });
-    expect(envelope.data[13]).toMatchObject({
+    expect(envelope.data[14]).toMatchObject({
       rank: 10,
       model: "Eleven Music v2",
       elo: 1007,
@@ -1412,7 +1437,7 @@ describe("apicity frontier", () => {
       dotPath: "elevenlabs.music.v2",
       price: { unit: "generations", min: 0.6, max: 0.6 },
     });
-    expect(envelope.data[14]).toMatchObject({
+    expect(envelope.data[15]).toMatchObject({
       rank: 10,
       model: "Eleven Music v2",
       elo: 1007,

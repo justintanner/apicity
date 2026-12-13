@@ -5,7 +5,10 @@ import {
   ElevenLabsTextToSpeechRequestSchema,
   ElevenLabsSpeechToTextRequestSchema,
   ElevenLabsComposeMusicRequestSchema,
+  ElevenLabsComposeMusicDetailedRequestSchema,
+  ElevenLabsComposeMusicStreamRequestSchema,
   ElevenLabsMusicPlanRequestSchema,
+  ElevenLabsMusicUploadRequestSchema,
   ElevenLabsVideoToMusicRequestSchema,
   ElevenLabsVoiceDesignRequestSchema,
   ElevenLabsPvcTrainRequestSchema,
@@ -761,7 +764,7 @@ describe("ElevenLabs Zod schema validation", () => {
   describe("music schema model_id enum", () => {
     const composeBase = { prompt: "A slow piano ballad." };
 
-    it.each(["music_v1", "music_v2"])(
+    it.each(["music_v1", "music_v2", "music_v2_5"])(
       "should accept the listed model_id %p",
       (model_id) => {
         const result = ElevenLabsComposeMusicRequestSchema.safeParse({
@@ -777,7 +780,7 @@ describe("ElevenLabs Zod schema validation", () => {
       // Unreleased versions: the alias hatch accepts a versioned music id
       // before the enum above catches up.
       "music_v3",
-      "music_v2_5",
+      "music_v3_5",
     ])("should accept the music alias %p", (model_id) => {
       const result = ElevenLabsComposeMusicRequestSchema.safeParse({
         ...composeBase,
@@ -794,6 +797,7 @@ describe("ElevenLabs Zod schema validation", () => {
       "musicv1",
       "music_v",
       "music_v1_",
+      "music_v2_5_bogus",
       // Foreign families — including another ElevenLabs modality.
       "eleven_flash_v3",
       "scribe_v1",
@@ -820,9 +824,28 @@ describe("ElevenLabs Zod schema validation", () => {
       expect(result.success).toBe(true);
     });
 
-    // The same const backs /v1/music/plan and /v1/music/video-to-music, so
-    // opening it opens all three request schemas at once.
-    it("should open the other two music request schemas too", () => {
+    // The same const backs /v1/music/detailed, /v1/music/stream, /v1/music/plan
+    // and /v1/music/video-to-music; /v1/music/upload also accepts music_v2_5 in
+    // extract_composition_plan.
+    it("should accept music_v2_5 and future aliases across sibling music request schemas", () => {
+      expect(
+        ElevenLabsComposeMusicDetailedRequestSchema.safeParse({
+          ...composeBase,
+          model_id: "music_v2_5",
+        }).success
+      ).toBe(true);
+      expect(
+        ElevenLabsComposeMusicStreamRequestSchema.safeParse({
+          ...composeBase,
+          model_id: "music_v2_5",
+        }).success
+      ).toBe(true);
+      expect(
+        ElevenLabsMusicPlanRequestSchema.safeParse({
+          prompt: "A slow piano ballad.",
+          model_id: "music_v2_5",
+        }).success
+      ).toBe(true);
       expect(
         ElevenLabsMusicPlanRequestSchema.safeParse({
           prompt: "A slow piano ballad.",
@@ -832,7 +855,19 @@ describe("ElevenLabs Zod schema validation", () => {
       expect(
         ElevenLabsVideoToMusicRequestSchema.safeParse({
           videos: [new Blob(["clip"])],
+          model_id: "music_v2_5",
+        }).success
+      ).toBe(true);
+      expect(
+        ElevenLabsVideoToMusicRequestSchema.safeParse({
+          videos: [new Blob(["clip"])],
           model_id: "music_v3",
+        }).success
+      ).toBe(true);
+      expect(
+        ElevenLabsMusicUploadRequestSchema.safeParse({
+          file: new Blob(["audio"]),
+          extract_composition_plan: "music_v2_5",
         }).success
       ).toBe(true);
     });

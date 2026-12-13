@@ -470,11 +470,11 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "runByDefault": false
   },
   "POST v1.music": {
-    "source": "elevenlabs/music-compose",
+    "source": "elevenlabs/music-compose-v2-5",
     "payload": {
-      "prompt": "calm lo-fi piano loop",
-      "music_length_ms": 10000,
-      "force_instrumental": true
+      "prompt": "Short gentle melody",
+      "model_id": "music_v2_5",
+      "music_length_ms": 3000
     },
     "tier": "expensive",
     "runByDefault": false

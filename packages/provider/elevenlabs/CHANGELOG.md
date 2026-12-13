@@ -37,6 +37,8 @@ wss://api.elevenlabs.io/v1/speech-to-text/realtime`, `.schema`
 
 ### Changed
 
+- `v1.music` (`ElevenLabsComposeMusicRequestSchema`) and its siblings (`.detailed`, `.stream`, `.plan`, `.videoToMusic`) explicitly list `"music_v2_5"` beside `"music_v1"` and `"music_v2"` in `model_id` (the versioned alias hatch still covers future `music_vN` ids), and `v1.music.upload` (`ElevenLabsMusicUploadRequestSchema`) accepts `"music_v2_5"` in `extract_composition_plan`, matching ElevenLabs' live Music API docs. Recorded with one minimal 3,000 ms `music_v2_5` call (`"Short gentle melody"`, 144,620 B MP3, `minutes_used: 0.05` = $0.0075 list rate, 80 Creator-plan credits) and a free 422 `music_v2_5_bogus` probe (ac-hmeaj4).
+
 - `v1.speechToText` (`ElevenLabsSpeechToTextRequestSchema`) lists
   `"scribe_v3"` and `"scribe_v2_medical"` by name beside `"scribe_v1"` and
   `"scribe_v2"` (upstream's own 400 for an unknown id names all four as

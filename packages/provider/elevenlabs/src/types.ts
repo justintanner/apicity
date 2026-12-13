@@ -1628,7 +1628,7 @@ export interface ElevenLabsMusicGenerationChunk {
   condition_strength?: "low" | "medium" | "high" | "xhigh" | null;
 }
 
-// Composition plan for the `music_v2` model.
+// Composition plan for the `music_v2` and `music_v2_5` models.
 export interface ElevenLabsCompositionPlan {
   chunks: Array<ElevenLabsMusicGenerationChunk | ElevenLabsMusicAudioRefChunk>;
 }

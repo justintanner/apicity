@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
 import { setupPolly, teardownPolly, type PollyContext } from "../harness";
-import { createElevenLabs } from "@apicity/elevenlabs";
+import { createElevenLabs, ElevenLabsError } from "@apicity/elevenlabs";
 
 function readAudio(): Blob {
   const wavPath = resolve(__dirname, "../fixtures/music-sample.wav");
@@ -107,6 +107,41 @@ describe("elevenlabs v1.music", () => {
       const audio = await makeProvider().v1.music.videoToMusic({
         videos: [readVideo()],
         description: "cinematic ambient score",
+      });
+
+      expect(audio).toBeInstanceOf(ArrayBuffer);
+      expect(audio.byteLength).toBeGreaterThan(0);
+    }
+  );
+
+  it("rejects an unknown music model_id without billing", async () => {
+    ctx = setupPolly("elevenlabs/music-compose-model-not-found");
+    const error = await makeProvider()
+      .v1.music({
+        prompt: "Short gentle melody",
+        model_id: "music_v2_5_bogus",
+        music_length_ms: 3000,
+      })
+      .then(
+        () => undefined,
+        (e: unknown) => e
+      );
+
+    expect(error).toBeInstanceOf(ElevenLabsError);
+    const apiError = error as ElevenLabsError;
+    expect(apiError.status).toBe(422);
+    expect(apiError.message).toContain("Invalid model id: music_v2_5_bogus");
+  });
+
+  it(
+    "composes a short melody with music_v2_5",
+    { timeout: 180000 },
+    async () => {
+      ctx = setupPolly("elevenlabs/music-compose-v2-5");
+      const audio = await makeProvider().v1.music({
+        prompt: "Short gentle melody",
+        model_id: "music_v2_5",
+        music_length_ms: 3000,
       });
 
       expect(audio).toBeInstanceOf(ArrayBuffer);

@@ -1,5 +1,6 @@
 import { computeEstimate, evaluateDeclaredUsage } from "./compute";
 import { PRICING, type PricedProviderId } from "./pricing/index";
+import type { ModelPricing } from "./pricing/types";
 import type {
   ActualBasis,
   ActualUsage,
@@ -89,6 +90,71 @@ interface Derived {
   rateAsOf: string | null;
   warnings: string[];
   unitRate?: { usd: number; asOf: string | null };
+  uncoveredCharge?: string;
+}
+
+function googleModalityDefaults(
+  entry: ModelPricing | undefined,
+  hints: CostHints
+): Partial<CostHints> {
+  if (entry?.kind !== "tokens" || !entry.modalityRates) return {};
+  const { image, audio } = entry.modalityRates;
+  const zeroCache = (hints.cacheReadInputTokens ?? 0) === 0;
+  return {
+    ...(image !== undefined
+      ? {
+          imageInputTokens: hints.imageInputTokens ?? 0,
+          ...(image.output !== undefined
+            ? { imageOutputTokens: hints.imageOutputTokens ?? 0 }
+            : {}),
+          ...(zeroCache
+            ? {
+                cacheReadImageInputTokens: hints.cacheReadImageInputTokens ?? 0,
+              }
+            : {}),
+        }
+      : {}),
+    ...(audio !== undefined
+      ? {
+          audioInputTokens: hints.audioInputTokens ?? 0,
+          ...(audio.output !== undefined
+            ? { audioOutputTokens: hints.audioOutputTokens ?? 0 }
+            : {}),
+          ...(zeroCache
+            ? {
+                cacheReadAudioInputTokens: hints.cacheReadAudioInputTokens ?? 0,
+              }
+            : {}),
+        }
+      : {}),
+  };
+}
+
+function googleUncoveredModalityCharge(
+  entry: ModelPricing | undefined,
+  usage: ActualUsage
+): string | undefined {
+  const rates = entry?.kind === "tokens" ? entry.modalityRates : undefined;
+  if (
+    ((usage.audioInputTokens ?? 0) > 0 && rates?.audio === undefined) ||
+    ((usage.audioOutputTokens ?? 0) > 0 &&
+      rates?.audio?.output === undefined) ||
+    ((usage.cacheReadAudioInputTokens ?? 0) > 0 &&
+      rates?.audio?.cacheRead === undefined) ||
+    ((usage.imageInputTokens ?? 0) > 0 && rates?.image === undefined) ||
+    ((usage.imageOutputTokens ?? 0) > 0 &&
+      rates?.image?.output === undefined) ||
+    ((usage.cacheReadImageInputTokens ?? 0) > 0 &&
+      rates?.image?.cacheRead === undefined) ||
+    ((usage.videoInputTokens ?? 0) > 0 && rates?.video === undefined) ||
+    ((usage.videoOutputTokens ?? 0) > 0 &&
+      rates?.video?.output === undefined) ||
+    ((usage.cacheReadVideoInputTokens ?? 0) > 0 &&
+      rates?.video?.cacheRead === undefined)
+  ) {
+    return "google: non-text usageMetadata modality rates are not bundled";
+  }
+  return undefined;
 }
 
 const NOT_DERIVED: Derived = { usd: null, rateAsOf: null, warnings: [] };
@@ -136,19 +202,8 @@ function deriveFromTokens(
   }
   if (provider === "google" || provider === "alibaba") {
     const entry = provider === "google" ? PRICING.google[key] : undefined;
-    const googleImageDefaults =
-      entry?.kind === "tokens" && entry.modalityRates?.image !== undefined
-        ? {
-            imageInputTokens: hints.imageInputTokens ?? 0,
-            imageOutputTokens: hints.imageOutputTokens ?? 0,
-            ...((hints.cacheReadInputTokens ?? 0) === 0
-              ? {
-                  cacheReadImageInputTokens:
-                    hints.cacheReadImageInputTokens ?? 0,
-                }
-              : {}),
-          }
-        : {};
+    const defaults =
+      provider === "google" ? googleModalityDefaults(entry, hints) : {};
     return fromEstimate(
       computeEstimate({
         provider,
@@ -158,7 +213,7 @@ function deriveFromTokens(
         },
         endpoint: provider === "google" ? key : undefined,
         baseURL: exchange.url,
-        costHints: { ...hints, ...googleImageDefaults },
+        costHints: { ...hints, ...defaults },
       })
     );
   }
@@ -291,6 +346,17 @@ function derive(
     if (uncoveredCharge) {
       return { ...NOT_DERIVED, warnings: [uncoveredCharge] };
     }
+    const modalityUncovered =
+      provider === "google"
+        ? googleUncoveredModalityCharge(entry, usage)
+        : undefined;
+    if (modalityUncovered) {
+      return {
+        ...NOT_DERIVED,
+        warnings: [modalityUncovered],
+        uncoveredCharge: modalityUncovered,
+      };
+    }
     return deriveFromTokens(provider, key, exchange, extracted);
   } catch (error) {
     return {
@@ -393,6 +459,7 @@ export function extractActual(exchange: ProviderExchange): CostActual {
   if (basis === "usage-only" && warnings.length === 0) {
     warnings.push(NO_RATE_FOR_USAGE);
   }
+  const uncoveredCharge = extracted.uncoveredCharge ?? derived.uncoveredCharge;
   return {
     provider: exchange.provider,
     dotPath: exchange.dotPath ?? null,
@@ -408,9 +475,7 @@ export function extractActual(exchange: ProviderExchange): CostActual {
     rateAsOf: derived.rateAsOf,
     warnings,
     ...(derived.notes ? { notes: derived.notes } : {}),
-    ...(extracted.uncoveredCharge
-      ? { uncoveredCharge: extracted.uncoveredCharge }
-      : {}),
+    ...(uncoveredCharge ? { uncoveredCharge } : {}),
     ...(extracted.serviceTier ? { serviceTier: extracted.serviceTier } : {}),
     ...(derived.unitRate ? { unitRate: derived.unitRate } : {}),
   };

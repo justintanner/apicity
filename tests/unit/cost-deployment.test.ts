@@ -198,6 +198,274 @@ describe("deployment-aware pricing", () => {
     expect(actual.derivedUsd).toBeNull();
     expect(actual.uncoveredCharge).toContain("modality");
   });
+  it("derives Google generateContent AUDIO usage when the model has audio modality rates", () => {
+    // Model with audio input rate (no audio output rate): audio prompt derives.
+    const audioInActual = extractActual({
+      provider: "google",
+      method: "POST",
+      url: "https://aiplatform.googleapis.com/v1/projects/apicity/locations/global/publishers/google/models/gemini-transcribe-live-1:generateContent",
+      status: 200,
+      requestBody: {
+        contents: [
+          {
+            role: "user",
+            parts: [{ inlineData: { mimeType: "audio/wav", data: "AAAA" } }],
+          },
+        ],
+      },
+      responseHeaders: {},
+      responseBody: {
+        usageMetadata: {
+          promptTokenCount: 149,
+          candidatesTokenCount: 18,
+          promptTokensDetails: [{ modality: "AUDIO", tokenCount: 149 }],
+          candidatesTokensDetails: [{ modality: "TEXT", tokenCount: 18 }],
+        },
+      },
+    });
+    expect(audioInActual.warnings).toEqual([]);
+    expect(audioInActual.uncoveredCharge).toBeUndefined();
+    expect(audioInActual.basis).toBe("derived");
+    expect(audioInActual.usage.audioInputTokens).toBe(149);
+    expect(audioInActual.usage.audioOutputTokens).toBe(0);
+    expect(audioInActual.derivedUsd).toBeCloseTo(
+      (149 * 2.5 + 18 * 15) / 1e6,
+      12
+    );
+
+    // Cumulative streaming usageMetadata frames use the latest modality lists.
+    const streamedAudioIn = extractActual({
+      provider: "google",
+      method: "POST",
+      url: "https://aiplatform.googleapis.com/v1/projects/apicity/locations/global/publishers/google/models/gemini-transcribe-live-1:streamGenerateContent",
+      status: 200,
+      requestBody: null,
+      responseHeaders: {},
+      responseBody: [
+        {
+          usageMetadata: {
+            promptTokenCount: 149,
+            candidatesTokenCount: 8,
+            promptTokensDetails: [{ modality: "AUDIO", tokenCount: 149 }],
+            candidatesTokensDetails: [{ modality: "TEXT", tokenCount: 8 }],
+          },
+        },
+        {
+          usageMetadata: {
+            promptTokenCount: 149,
+            candidatesTokenCount: 18,
+            promptTokensDetails: [{ modality: "AUDIO", tokenCount: 149 }],
+            candidatesTokensDetails: [{ modality: "TEXT", tokenCount: 18 }],
+          },
+        },
+      ],
+    });
+    expect(streamedAudioIn.warnings).toEqual([]);
+    expect(streamedAudioIn.usage.audioInputTokens).toBe(149);
+    expect(streamedAudioIn.derivedUsd).toBeCloseTo(
+      audioInActual.derivedUsd as number,
+      12
+    );
+
+    // Model with audio input rate only still fails closed on AUDIO output.
+    const uncoveredAudioOut = extractActual({
+      provider: "google",
+      method: "POST",
+      url: "https://aiplatform.googleapis.com/v1/projects/apicity/locations/global/publishers/google/models/gemini-transcribe-live-1:generateContent",
+      status: 200,
+      requestBody: null,
+      responseHeaders: {},
+      responseBody: {
+        usageMetadata: {
+          promptTokenCount: 2,
+          candidatesTokenCount: 21,
+          promptTokensDetails: [{ modality: "TEXT", tokenCount: 2 }],
+          candidatesTokensDetails: [{ modality: "AUDIO", tokenCount: 21 }],
+        },
+      },
+    });
+    expect(uncoveredAudioOut.derivedUsd).toBeNull();
+    expect(uncoveredAudioOut.usage.audioOutputTokens).toBe(21);
+    expect(uncoveredAudioOut.uncoveredCharge).toContain("modality");
+
+    // Model with audio output rate (Gemini 3.8 Flash TTS): 2 TEXT in, 21 AUDIO out.
+    const ttsUrl =
+      "https://aiplatform.googleapis.com/v1/projects/477314613503/locations/global/publishers/google/models/gemini-3.8-flash-tts:generateContent";
+    const ttsActual = extractActual({
+      provider: "google",
+      method: "POST",
+      url: ttsUrl,
+      status: 200,
+      requestBody: {
+        contents: [{ role: "user", parts: [{ text: "Hello." }] }],
+        generationConfig: {
+          responseModalities: ["AUDIO"],
+          speechConfig: { voiceConfig: { voice: "Kore" } },
+        },
+      },
+      responseHeaders: {},
+      responseBody: {
+        usageMetadata: {
+          promptTokenCount: 2,
+          candidatesTokenCount: 21,
+          totalTokenCount: 23,
+          promptTokensDetails: [{ modality: "TEXT", tokenCount: 2 }],
+          candidatesTokensDetails: [{ modality: "AUDIO", tokenCount: 21 }],
+        },
+      },
+    });
+    expect(ttsActual.warnings).toEqual([]);
+    expect(ttsActual.uncoveredCharge).toBeUndefined();
+    expect(ttsActual.basis).toBe("derived");
+    expect(ttsActual.usage.inputTokens).toBe(2);
+    expect(ttsActual.usage.outputTokens).toBe(21);
+    expect(ttsActual.usage.audioInputTokens).toBe(0);
+    expect(ttsActual.usage.audioOutputTokens).toBe(21);
+    expect(ttsActual.derivedUsd).toBeCloseTo((2 * 0.5 + 21 * 9) / 1e6, 12);
+
+    // Cached AUDIO tokens fail closed when audio.cacheRead is absent.
+    const cachedAudio = extractActual({
+      provider: "google",
+      method: "POST",
+      url: ttsUrl,
+      status: 200,
+      requestBody: null,
+      responseHeaders: {},
+      responseBody: {
+        usageMetadata: {
+          promptTokenCount: 10,
+          cachedContentTokenCount: 5,
+          candidatesTokenCount: 21,
+          promptTokensDetails: [{ modality: "AUDIO", tokenCount: 10 }],
+          cacheTokensDetails: [{ modality: "AUDIO", tokenCount: 5 }],
+          candidatesTokensDetails: [{ modality: "AUDIO", tokenCount: 21 }],
+        },
+      },
+    });
+    expect(cachedAudio.derivedUsd).toBeNull();
+    expect(cachedAudio.uncoveredCharge).toContain("modality");
+
+    // Text-only usageMetadata on a model carrying modalityRates.audio defaults audio counts to 0.
+    const textOnlyOnTts = extractActual({
+      provider: "google",
+      method: "POST",
+      url: ttsUrl,
+      status: 200,
+      requestBody: {
+        contents: [{ role: "user", parts: [{ text: "Hello." }] }],
+      },
+      responseHeaders: {},
+      responseBody: {
+        usageMetadata: {
+          promptTokenCount: 2,
+          candidatesTokenCount: 5,
+          promptTokensDetails: [{ modality: "TEXT", tokenCount: 2 }],
+          candidatesTokensDetails: [{ modality: "TEXT", tokenCount: 5 }],
+        },
+      },
+    });
+    expect(textOnlyOnTts.warnings).toEqual([]);
+    expect(textOnlyOnTts.basis).toBe("derived");
+    expect(textOnlyOnTts.derivedUsd).toBeCloseTo((2 * 0.5 + 5 * 9) / 1e6, 12);
+  });
+  it("keeps failing closed on unbundled Google usageMetadata modalities", () => {
+    const audioOutOnTextModel = extractActual({
+      provider: "google",
+      method: "POST",
+      url: "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent",
+      status: 200,
+      requestBody: null,
+      responseHeaders: {},
+      responseBody: {
+        usageMetadata: {
+          promptTokenCount: 2,
+          candidatesTokenCount: 21,
+          promptTokensDetails: [{ modality: "TEXT", tokenCount: 2 }],
+          candidatesTokensDetails: [{ modality: "AUDIO", tokenCount: 21 }],
+        },
+      },
+    });
+    expect(audioOutOnTextModel.derivedUsd).toBeNull();
+    expect(audioOutOnTextModel.usage.audioOutputTokens).toBe(21);
+    expect(audioOutOnTextModel.uncoveredCharge).toContain("modality");
+
+    const imageOnTextModel = extractActual({
+      provider: "google",
+      method: "POST",
+      url: "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent",
+      status: 200,
+      requestBody: null,
+      responseHeaders: {},
+      responseBody: {
+        usageMetadata: {
+          promptTokenCount: 1120,
+          candidatesTokenCount: 10,
+          promptTokensDetails: [{ modality: "IMAGE", tokenCount: 1120 }],
+        },
+      },
+    });
+    expect(imageOnTextModel.derivedUsd).toBeNull();
+    expect(imageOnTextModel.usage.imageInputTokens).toBe(1120);
+    expect(imageOnTextModel.uncoveredCharge).toContain("modality");
+
+    const audioOnImageModel = extractActual({
+      provider: "google",
+      method: "POST",
+      url: "https://aiplatform.googleapis.com/v1/projects/477314613503/locations/global/publishers/google/models/gemini-nano-banana-2.1:generateContent",
+      status: 200,
+      requestBody: null,
+      responseHeaders: {},
+      responseBody: {
+        usageMetadata: {
+          promptTokenCount: 1130,
+          candidatesTokenCount: 1120,
+          promptTokensDetails: [
+            { modality: "AUDIO", tokenCount: 10 },
+            { modality: "IMAGE", tokenCount: 1120 },
+          ],
+          candidatesTokensDetails: [{ modality: "IMAGE", tokenCount: 1120 }],
+        },
+      },
+    });
+    expect(audioOnImageModel.derivedUsd).toBeNull();
+    expect(audioOnImageModel.uncoveredCharge).toContain("modality");
+
+    const videoInMetadata = extractActual({
+      provider: "google",
+      method: "POST",
+      url: "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent",
+      status: 200,
+      requestBody: null,
+      responseHeaders: {},
+      responseBody: {
+        usageMetadata: {
+          promptTokenCount: 500,
+          candidatesTokenCount: 10,
+          promptTokensDetails: [{ modality: "VIDEO", tokenCount: 500 }],
+        },
+      },
+    });
+    expect(videoInMetadata.derivedUsd).toBeNull();
+    expect(videoInMetadata.uncoveredCharge).toContain("modality");
+
+    const missingAudioCount = extractActual({
+      provider: "google",
+      method: "POST",
+      url: "https://aiplatform.googleapis.com/v1/projects/apicity/locations/global/publishers/google/models/gemini-transcribe-live-1:generateContent",
+      status: 200,
+      requestBody: null,
+      responseHeaders: {},
+      responseBody: {
+        usageMetadata: {
+          promptTokenCount: 149,
+          candidatesTokenCount: 18,
+          promptTokensDetails: [{ modality: "AUDIO" }],
+        },
+      },
+    });
+    expect(missingAudioCount.derivedUsd).toBeNull();
+    expect(missingAudioCount.uncoveredCharge).toContain("modality");
+  });
   it("prices Google Nano Banana 2.1 text, reasoning, and image tokens", () => {
     const req = {
       provider: "google" as const,

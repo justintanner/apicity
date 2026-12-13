@@ -3573,6 +3573,20 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "google",
     {
       kind: "metered",
+      unit: "tokens",
+      reason:
+        "Regional and multi-region Vertex generateContent (including gemini-transcribe-1 on us/eu rep hosts); usageMetadata reports actual token counts",
+      source: {
+        url: "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+        asOf: "2026-12-13",
+      },
+    },
+    ["POST v1.projects.locations.publishers.google.models.generateContent"]
+  ),
+  ...rows(
+    "google",
+    {
+      kind: "metered",
       unit: "seconds",
       reason:
         "Vertex AI Veo long-running video generation; bills per generated second by model tier, resolution, and audio",

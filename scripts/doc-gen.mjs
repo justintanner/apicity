@@ -363,6 +363,39 @@ function formatUsageSnippet(
   }
   if (
     providerName === "google" &&
+    dotPath === "v1.projects.locations.publishers.google.models.generateContent"
+  ) {
+    return [
+      `const res = await ${call}(`,
+      '  "your-project-id",',
+      '  "us",',
+      '  "gemini-transcribe-1",',
+      "  {",
+      "    contents: [",
+      "      {",
+      '        role: "user",',
+      "        parts: [",
+      "          {",
+      "            inlineData: {",
+      '              mimeType: "audio/wav",',
+      '              data: "<base64-encoded-wav>",',
+      "            },",
+      "          },",
+      "        ],",
+      "      },",
+      "    ],",
+      "    generationConfig: {",
+      "      audioTranscriptionConfig: {",
+      '        mode: "VERBATIM",',
+      "        wordTimestamp: true,",
+      "      },",
+      "    },",
+      "  }",
+      ");",
+    ].join("\n");
+  }
+  if (
+    providerName === "google" &&
     dotPath ===
       "v1.projects.locations.publishers.google.models.predictLongRunning"
   ) {
@@ -797,16 +830,35 @@ export const ENDPOINT_NOTES = new Map([
     ].join(" "),
   ],
   [
+    "google\tv1.projects.locations.publishers.google.models.generateContent\tPOST",
+    [
+      "Project-scoped regional and multi-region Vertex AI `generateContent` route,",
+      "required by multi-region-only models such as `gemini-transcribe-1` (which",
+      "returns 404 on `locations/global` and single regions). Routes `us` and `eu`",
+      "to `aiplatform.{location}.rep.googleapis.com`, single regions (such as",
+      "`us-central1`) to `{location}-aiplatform.googleapis.com`, and `global` to",
+      "`aiplatform.googleapis.com` unless `baseURL` is overridden. Accepts",
+      "`x-goog-api-key` or OAuth2 Bearer auth via `oauthToken`. For",
+      "`gemini-transcribe-1`, pass inline or GCS audio parts and optional",
+      "`generationConfig.audioTranscriptionConfig` (`mode` `VERBATIM` or `SMART`,",
+      "`wordTimestamp`, `diarization`, `languageCodes`, `customVocabulary`,",
+      "`sourceText`; `wordTimestamp` and `diarization` are refused with `SMART`);",
+      "lists at $1.25/1M audio input tokens (~25 tok/s) and $7.50/1M text output",
+      "tokens (`usageMetadata`).",
+    ].join(" "),
+  ],
+  [
     "google\tv1.projects.locations.publishers.google.models.predictLongRunning\tPOST",
     [
       "Starts an asynchronous Vertex AI Veo video generation job (returns an",
-      "operation `name` to poll with `fetchPredictOperation`). Routes regional",
-      "locations (such as `us-central1`) to `{location}-aiplatform.googleapis.com`",
+      "operation `name` to poll with `fetchPredictOperation`). Routes multi-regions",
+      "`us` and `eu` to `aiplatform.{location}.rep.googleapis.com`, single-region",
+      "locations (such as `us-central1`) to `{location}-aiplatform.googleapis.com`,",
       "and `global` to `aiplatform.googleapis.com` unless `baseURL` is overridden.",
-      "Accepts `x-goog-api-key` on regional hosts or OAuth2 Bearer auth via",
-      "`oauthToken` on regional and global hosts. Omit `parameters.storageUri` to",
-      "return inline `bytesBase64Encoded` MP4 bytes, or pass `gs://...` to write",
-      "to Cloud Storage.",
+      "Accepts `x-goog-api-key` on regional and multi-region hosts or OAuth2 Bearer",
+      "auth via `oauthToken` on regional, multi-region, and global hosts. Omit",
+      "`parameters.storageUri` to return inline `bytesBase64Encoded` MP4 bytes, or",
+      "pass `gs://...` to write to Cloud Storage.",
     ].join(" "),
   ],
   [

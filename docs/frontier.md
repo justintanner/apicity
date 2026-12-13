@@ -219,7 +219,7 @@ lower is better. Prices as of 2026-08-22 and 2026-12-11.
 | 6    | Zoom Scribe V2.1 Pro       | Zoom             | 2.06%   | -                                                                              | not yet in apicity                                                                                                                                                                                                                                                        |
 | 7    | Voxtral Small Transcribe 3 | Mistral          | 2.09%   | -                                                                              | not yet in apicity                                                                                                                                                                                                                                                        |
 | 8    | Scribe v2                  | ElevenLabs       | 2.18%   | 0.0000555556 USD/s, 0.0001333333-0.0001733333 USD/s, 0.0001666667-0.0002 USD/s | [elevenlabs `scribe_v2`](../packages/provider/elevenlabs/README.md#speechtotext), [fal `falAi.elevenlabs.speechToText.scribeV2`](../packages/provider/fal/README.md#falai), [wavespeed `api.v3.elevenlabs.scribeV2`](../packages/provider/wavespeed/README.md#elevenlabs) |
-| 9    | Gemini Transcribe 1        | Google           | 2.18%   | -                                                                              | not yet in apicity                                                                                                                                                                                                                                                        |
+| 9    | Gemini Transcribe 1        | Google           | 2.18%   | -                                                                              | [google `gemini-transcribe-1`](../packages/provider/google/README.md#projects)                                                                                                                                                                                            |
 | 10   | Voxtral Mini Transcribe 3  | Mistral          | 2.22%   | -                                                                              | not yet in apicity                                                                                                                                                                                                                                                        |
 
 Fun-Realtime-ASR-preview: WebSocket-only: open the session with
@@ -229,6 +229,12 @@ alibaba.ws.apiWs.v1.inference), send a run-task event for model
 send finish-task; the CLI describes this row and does not open sessions. Price
 is the International (Singapore) list rate ($0.00009/s); China (Beijing) lists
 0.000047 USD/s.
+
+Gemini Transcribe 1: Vertex regional generateContent on multi-region location
+"us" or "eu" only (routed to aiplatform.{us,eu}.rep.googleapis.com;
+locations/global and single regions return 404). Accepts x-goog-api-key or
+OAuth2 Bearer. Lists at $1.25/1M audio input tokens (~25 tok/s) and $7.50/1M
+text output tokens (actual counts in usageMetadata).
 
 ## speech-to-text-streaming (`stt-streaming`)
 

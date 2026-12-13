@@ -27,7 +27,12 @@ export const providerHosts: Readonly<Record<string, readonly string[]>> = {
     "uguu.se",
     "upload.gofile.io",
   ],
-  google: ["aiplatform.googleapis.com", "cloudcode-pa.googleapis.com"],
+  google: [
+    "aiplatform.googleapis.com",
+    "aiplatform.us.rep.googleapis.com",
+    "aiplatform.eu.rep.googleapis.com",
+    "cloudcode-pa.googleapis.com",
+  ],
   googleflow: ["api.useapi.net"],
   kie: ["api.kie.ai", "kieai.redpandaai.co"],
   kimicoding: ["api.kimi.com"],

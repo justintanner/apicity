@@ -79,6 +79,32 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "expensive",
     "runByDefault": false
   },
+  "POST v1.projects.locations.publishers.google.models.generateContent": {
+    "source": "google/gemini-transcribe-1",
+    "payload": {
+      "contents": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "inlineData": {
+                "mimeType": "audio/wav",
+                "data": "<inline base64 data; 190510 bytes>"
+              }
+            }
+          ]
+        }
+      ],
+      "generationConfig": {
+        "audioTranscriptionConfig": {
+          "mode": "VERBATIM",
+          "wordTimestamp": true
+        }
+      }
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST v1.projects.locations.publishers.google.models.predictLongRunning": {
     "source": "google/veo-3-1-lite-t2v",
     "payload": {

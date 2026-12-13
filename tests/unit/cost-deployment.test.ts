@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   computeEstimate,
@@ -6,6 +7,7 @@ import {
   PRICING,
   type CostHints,
 } from "@apicity/cost";
+import { entryToProviderExchange, type HarEntry } from "@apicity/har";
 
 const hints: CostHints = {
   inputTokens: 1000,
@@ -672,6 +674,121 @@ describe("deployment-aware pricing", () => {
         costHints: { inputTokens: 149, outputTokens: 18 },
       }).warnings.join()
     ).toContain("costHints.audioInputTokens");
+  });
+  it("prices Gemini Transcribe 1 on us/eu rep hosts and fails closed on disallowed hosts or models", () => {
+    expect(PRICING.google["gemini-transcribe-1"]).toMatchObject({
+      kind: "tokens",
+      rate: { input: 1.25, output: 7.5 },
+      modalityRates: { audio: { input: 1.25 } },
+      source: {
+        url: "https://aistudio.google.com/docs/pricing",
+        asOf: "2026-12-13",
+      },
+    });
+
+    const audioHints: CostHints = {
+      inputTokens: 149,
+      audioInputTokens: 149,
+      outputTokens: 18,
+    };
+    const expectedUsd = (149 * 1.25 + 18 * 7.5) / 1e6;
+
+    // Allowed us/eu rep hosts (with matching or absent path location) for multi-region models
+    for (const baseURL of [
+      "https://aiplatform.us.rep.googleapis.com/v1/projects/477314613503/locations/us",
+      "https://aiplatform.eu.rep.googleapis.com/v1/projects/477314613503/locations/eu",
+      "https://aiplatform.us.rep.googleapis.com",
+      "https://aiplatform.eu.rep.googleapis.com/v1",
+    ]) {
+      const est = computeEstimate({
+        provider: "google",
+        endpoint: "gemini-transcribe-1",
+        baseURL,
+        payload: {
+          contents: [
+            {
+              role: "user",
+              parts: [{ inlineData: { mimeType: "audio/wav", data: "AAAA" } }],
+            },
+          ],
+        },
+        costHints: audioHints,
+      });
+      expect(est.warnings).toEqual([]);
+      expect(est.usd).toBeCloseTo(expectedUsd, 12);
+    }
+
+    // gemini-transcribe-live-1 is also allowed on us/eu rep hosts
+    const liveRep = computeEstimate({
+      provider: "google",
+      endpoint: "gemini-transcribe-live-1",
+      baseURL:
+        "https://aiplatform.us.rep.googleapis.com/v1/projects/p/locations/us",
+      payload: {},
+      costHints: audioHints,
+    });
+    expect(liveRep.warnings).toEqual([]);
+    expect(liveRep.usd).toBeCloseTo((149 * 2.5 + 18 * 15) / 1e6, 12);
+
+    // Fail closed on single-region hosts, invalid hosts, and host/location mismatches
+    for (const baseURL of [
+      "https://us-central1-aiplatform.googleapis.com/v1/projects/p/locations/us-central1",
+      "https://us-aiplatform.googleapis.com/v1/projects/p/locations/us",
+      "https://custom.example/v1/projects/p/locations/us",
+      "https://aiplatform.googleapis.com/v1/projects/p/locations/us",
+      "https://aiplatform.googleapis.com/v1/projects/p/locations/us-central1",
+      "https://aiplatform.us.rep.googleapis.com/v1/projects/p/locations/eu",
+      "https://aiplatform.us.rep.googleapis.com/v1/projects/p/locations/global",
+      "https://aiplatform.eu.rep.googleapis.com/v1/projects/p/locations/us",
+    ]) {
+      expect(
+        computeEstimate({
+          provider: "google",
+          endpoint: "gemini-transcribe-1",
+          baseURL,
+          payload: {},
+          costHints: audioHints,
+        }).warnings.join()
+      ).toContain("baseURL region");
+    }
+
+    // Fail closed when global-only models are sent to rep hosts
+    for (const model of ["gemini-2.5-flash", "gemini-3.8-flash-tts"]) {
+      expect(
+        computeEstimate({
+          provider: "google",
+          endpoint: model,
+          baseURL:
+            "https://aiplatform.us.rep.googleapis.com/v1/projects/p/locations/us",
+          payload: { contents: [{ parts: [{ text: "Hello" }] }] },
+          costHints:
+            model === "gemini-3.8-flash-tts"
+              ? { inputTokens: 2, outputTokens: 21, audioOutputTokens: 21 }
+              : hints,
+        }).warnings.join()
+      ).toContain("baseURL region");
+    }
+
+    // Committed Polly HAR derives exact USD with both auto-detected and explicit provider
+    const har = JSON.parse(
+      readFileSync(
+        "tests/recordings/google_2644829574/gemini-transcribe-1_1109358468/recording.har",
+        "utf8"
+      )
+    ) as { log: { entries: HarEntry[] } };
+    const entry = har.log.entries[0];
+    for (const meta of [undefined, { provider: "google" }]) {
+      const exchange = entryToProviderExchange(entry, meta);
+      expect(exchange.provider).toBe("google");
+      const actual = extractActual(exchange);
+      expect(actual.warnings).toEqual([]);
+      expect(actual.uncoveredCharge).toBeUndefined();
+      expect(actual.basis).toBe("derived");
+      expect(actual.usage.inputTokens).toBe(149);
+      expect(actual.usage.audioInputTokens).toBe(149);
+      expect(actual.usage.outputTokens).toBe(18);
+      expect(actual.derivedUsd).toBeCloseTo(expectedUsd, 12);
+    }
   });
   it("does not collapse conflicting regional prices into a scope rate", () => {
     expect(

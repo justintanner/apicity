@@ -943,6 +943,7 @@ google	v1.projects.locations.global.interactions	GET	expensive	Metered Gemini ge
 google	v1.projects.locations.global.interactions	POST	expensive	Metered Gemini generateContent; per-call token cost bills real money
 google	v1.projects.locations.global.publishers.google.models.generateContent	POST	expensive	Metered Gemini generateContent; per-call token cost bills real money
 google	v1.projects.locations.publishers.google.models.fetchPredictOperation	POST	expensive	Metered Gemini generateContent; per-call token cost bills real money
+google	v1.projects.locations.publishers.google.models.generateContent	POST	expensive	Metered Gemini generateContent; per-call token cost bills real money
 google	v1.projects.locations.publishers.google.models.predictLongRunning	POST	expensive	Metered Gemini generateContent; per-call token cost bills real money
 google	v1.publishers.google.models.countTokens	POST	expensive	Metered Gemini generateContent; per-call token cost bills real money
 google	v1.publishers.google.models.generateContent	POST	expensive	Metered Gemini generateContent; per-call token cost bills real money

@@ -1,4 +1,5 @@
 import { WebSocket } from "ws";
+import { VERTEX_LOCATION_RE, vertexLocationHost } from "./location";
 import { GoogleError } from "./types";
 import type {
   GoogleBidiGenerateContentClientContentMessage,
@@ -42,7 +43,6 @@ export type {
 
 const SOCKET_PATH =
   "/ws/google.cloud.aiplatform.v1.LlmBidiService/BidiGenerateContent";
-const VERTEX_LOCATION_RE = /^[a-z0-9-]+$/;
 const MAX_FRAME_BYTES = 1024 * 1024;
 const DEFAULT_HANDSHAKE_TIMEOUT_MS = 15_000;
 
@@ -57,18 +57,6 @@ function assertValidLocation(location: string): void {
   }
 }
 
-// The documented URL is the regional form below. google-genai builds the
-// other two: the global endpoint has no location prefix, and the us and eu
-// multi-regions serve the socket on their rep hosts (the prefixed us host
-// answers 404 for this path).
-function vertexLiveHost(location: string): string {
-  if (location === "global") return "aiplatform.googleapis.com";
-  if (location === "us" || location === "eu") {
-    return `aiplatform.${location}.rep.googleapis.com`;
-  }
-  return `${location}-aiplatform.googleapis.com`;
-}
-
 // An http(s) baseURL maps to that host's socket path (its own path, such as
 // the HTTP API's /v1, is not part of the socket path); a ws(s) URL with a
 // non-root path is used as given.
@@ -78,7 +66,7 @@ export function googleBidiGenerateContentURL(
 ): string {
   assertValidLocation(location);
   if (baseURL === undefined) {
-    return `wss://${vertexLiveHost(location)}${SOCKET_PATH}`;
+    return `wss://${vertexLocationHost(location)}${SOCKET_PATH}`;
   }
   let url: URL;
   try {

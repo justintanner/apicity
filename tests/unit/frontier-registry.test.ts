@@ -51,6 +51,7 @@ import {
 } from "@apicity/fal/zod";
 import {
   GOOGLE_INTERACTION_MODELS,
+  GOOGLE_TRANSCRIBE_MODELS,
   GOOGLE_TTS_MODELS,
   GoogleBidiGenerateContentSetupMessageSchema,
   GoogleGenerateContentRequestSchema,
@@ -278,7 +279,6 @@ const STT_UNMAPPED = [
   "MAI-Transcribe-2",
   "Zoom Scribe V2.1 Pro",
   "Voxtral Small Transcribe 3",
-  "Gemini Transcribe 1",
   "Voxtral Mini Transcribe 3",
 ];
 
@@ -1390,6 +1390,33 @@ function liveRegistry() {
               model: entry.modelId,
               parameters: { format: "pcm", sample_rate: 16000 },
               input: {},
+            },
+          }).success
+        );
+      }
+      if (
+        entry.provider === "google" &&
+        entry.dotPath ===
+          "v1.projects.locations.publishers.google.models.generateContent"
+      ) {
+        return (
+          (GOOGLE_TRANSCRIBE_MODELS as readonly string[]).includes(
+            entry.modelId
+          ) &&
+          GoogleGenerateContentRequestSchema.safeParse({
+            contents: [
+              {
+                role: "user",
+                parts: [
+                  { inlineData: { mimeType: "audio/wav", data: "UklGRg==" } },
+                ],
+              },
+            ],
+            generationConfig: {
+              audioTranscriptionConfig: {
+                mode: "VERBATIM",
+                wordTimestamp: true,
+              },
             },
           }).success
         );
@@ -3988,6 +4015,16 @@ describe("frontier generated registry", () => {
         score: 2.18,
         provider: "wavespeed",
         dotPath: "api.v3.elevenlabs.scribeV2",
+      },
+      {
+        type: "stt",
+        rank: 9,
+        model: "Gemini Transcribe 1",
+        score: 2.18,
+        provider: "google",
+        dotPath:
+          "v1.projects.locations.publishers.google.models.generateContent",
+        modelId: "gemini-transcribe-1",
       },
     ]);
     expect(frontier("stt-streaming")).toMatchObject([

@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   createGoogle,
   GOOGLE_INTERACTION_MODELS,
+  GOOGLE_TRANSCRIBE_MODELS,
   GOOGLE_VEO_MODELS,
+  GoogleAudioTranscriptionConfigSchema,
+  GoogleAudioTranscriptionModeSchema,
   GoogleError,
   GoogleFetchPredictOperationRequestSchema,
   GoogleGenerateContentRequestSchema,
@@ -1078,5 +1081,316 @@ describe("Google Gemini TTS speechConfig and speechMetadata", () => {
     expect(speech({ speechConfig: { voiceConfig: { voice: "" } } })).toBe(
       false
     );
+  });
+});
+
+describe("Google Gemini Transcribe 1 schemas and regional generateContent route", () => {
+  const transcribeReq = (
+    audioTranscriptionConfig?: Record<string, unknown>
+  ) => ({
+    contents: [
+      {
+        role: "user",
+        parts: [{ inlineData: { mimeType: "audio/wav", data: "UklGRg==" } }],
+      },
+    ],
+    ...(audioTranscriptionConfig === undefined
+      ? {}
+      : { generationConfig: { audioTranscriptionConfig } }),
+  });
+
+  it("lists gemini-transcribe-1 and validates audioTranscriptionConfig and part.audioTranscription", () => {
+    expect(GOOGLE_TRANSCRIBE_MODELS).toContain("gemini-transcribe-1");
+    expect(
+      GoogleAudioTranscriptionModeSchema.safeParse("VERBATIM").success
+    ).toBe(true);
+    expect(GoogleAudioTranscriptionModeSchema.safeParse("SMART").success).toBe(
+      true
+    );
+    expect(
+      GoogleAudioTranscriptionModeSchema.safeParse("MODE_UNSPECIFIED").success
+    ).toBe(false);
+
+    // Valid VERBATIM configuration with timestamps, diarization, language hints, custom vocabulary
+    expect(
+      GoogleGenerateContentRequestSchema.safeParse(
+        transcribeReq({
+          mode: "VERBATIM",
+          wordTimestamp: true,
+          diarization: true,
+          languageCodes: ["en-US", "es-ES"],
+          customVocabulary: ["apicity", "Vertex AI"],
+        })
+      ).success
+    ).toBe(true);
+
+    // Valid SMART configuration with sourceText, plus sourceText without explicit mode
+    expect(
+      GoogleGenerateContentRequestSchema.safeParse(
+        transcribeReq({
+          mode: "SMART",
+          sourceText: "Draft notes to revise.",
+        })
+      ).success
+    ).toBe(true);
+    expect(
+      GoogleAudioTranscriptionConfigSchema.safeParse({
+        sourceText: "Draft notes.",
+        adaptationPhrases: ["legacy"],
+      }).success
+    ).toBe(true);
+
+    // SMART mode refuses wordTimestamp and diarization
+    expect(
+      GoogleAudioTranscriptionConfigSchema.safeParse({
+        mode: "SMART",
+        wordTimestamp: true,
+      }).success
+    ).toBe(false);
+    expect(
+      GoogleAudioTranscriptionConfigSchema.safeParse({
+        mode: "SMART",
+        diarization: true,
+      }).success
+    ).toBe(false);
+
+    // Empty hint strings rejected
+    expect(
+      GoogleAudioTranscriptionConfigSchema.safeParse({
+        languageCodes: [""],
+      }).success
+    ).toBe(false);
+    expect(
+      GoogleAudioTranscriptionConfigSchema.safeParse({
+        customVocabulary: [""],
+      }).success
+    ).toBe(false);
+
+    // Response part audioTranscription shape parses cleanly
+    const parsedPart = GooglePartSchema.parse({
+      text: "Hello, world.",
+      audioTranscription: {
+        text: "Hello, world.",
+        languageCode: "en",
+        speakerLabel: "spk_1",
+        words: [
+          { word: "Hello,", startOffset: "0.120s", endOffset: "0.520s" },
+          { word: "world.", startOffset: "0.520s", endOffset: "0.960s" },
+        ],
+      },
+    });
+    expect(parsedPart.audioTranscription?.languageCode).toBe("en");
+    expect(parsedPart.audioTranscription?.speakerLabel).toBe("spk_1");
+    expect(parsedPart.audioTranscription?.words).toHaveLength(2);
+  });
+
+  it("routes us/eu to rep hosts, single regions to {location}-aiplatform, global to aiplatform, and honors baseURL and auth", async () => {
+    const calls: Array<{
+      url: string;
+      apiKey: string | null;
+      auth: string | null;
+    }> = [];
+    const mockFetch = (async (
+      input: string | URL | Request,
+      init?: RequestInit
+    ) => {
+      const url = String(
+        typeof input === "string" || input instanceof URL ? input : input.url
+      );
+      const headers = new Headers(init?.headers);
+      calls.push({
+        url,
+        apiKey: headers.get("x-goog-api-key"),
+        auth: headers.get("authorization"),
+      });
+      return new Response(
+        JSON.stringify({
+          candidates: [
+            {
+              content: {
+                role: "model",
+                parts: [{ text: "ok", audioTranscription: { text: "ok" } }],
+              },
+            },
+          ],
+        }),
+        { status: 200, headers: { "content-type": "application/json" } }
+      );
+    }) as typeof fetch;
+
+    const req = transcribeReq({ mode: "VERBATIM", wordTimestamp: true });
+
+    const withApiKey = createGoogle({ apiKey: "key-123", fetch: mockFetch });
+    await withApiKey.v1.projects.locations.publishers.google.models.generateContent(
+      "my-project",
+      "us",
+      "gemini-transcribe-1",
+      req
+    );
+    await withApiKey.v1.projects.locations.publishers.google.models.generateContent(
+      "my-project",
+      "eu",
+      "gemini-transcribe-1",
+      req
+    );
+    await withApiKey.v1.projects.locations.publishers.google.models.generateContent(
+      "my-project",
+      "us-central1",
+      "gemini-2.5-flash",
+      req
+    );
+    await withApiKey.v1.projects.locations.publishers.google.models.generateContent(
+      "my-project",
+      "global",
+      "gemini-2.5-flash",
+      req
+    );
+
+    const withOAuth = createGoogle({
+      apiKey: "unused-key",
+      oauthToken: "oauth-789",
+      fetch: mockFetch,
+    });
+    await withOAuth.v1.projects.locations.publishers.google.models.generateContent(
+      "my-project",
+      "us",
+      "gemini-transcribe-1",
+      req
+    );
+
+    const withCustomBase = createGoogle({
+      apiKey: "key-custom",
+      baseURL: "https://proxy.example/vertex/v1",
+      fetch: mockFetch,
+    });
+    await withCustomBase.v1.projects.locations.publishers.google.models.generateContent(
+      "my-project",
+      "us",
+      "gemini-transcribe-1",
+      req
+    );
+
+    // Multi-region rep routing also applies to predictLongRunning
+    await withApiKey.v1.projects.locations.publishers.google.models.predictLongRunning(
+      "my-project",
+      "us",
+      "veo-3.1-lite-generate-001",
+      { instances: [{ prompt: "A boat" }] }
+    );
+
+    expect(calls).toEqual([
+      {
+        url: "https://aiplatform.us.rep.googleapis.com/v1/projects/my-project/locations/us/publishers/google/models/gemini-transcribe-1:generateContent",
+        apiKey: "key-123",
+        auth: null,
+      },
+      {
+        url: "https://aiplatform.eu.rep.googleapis.com/v1/projects/my-project/locations/eu/publishers/google/models/gemini-transcribe-1:generateContent",
+        apiKey: "key-123",
+        auth: null,
+      },
+      {
+        url: "https://us-central1-aiplatform.googleapis.com/v1/projects/my-project/locations/us-central1/publishers/google/models/gemini-2.5-flash:generateContent",
+        apiKey: "key-123",
+        auth: null,
+      },
+      {
+        url: "https://aiplatform.googleapis.com/v1/projects/my-project/locations/global/publishers/google/models/gemini-2.5-flash:generateContent",
+        apiKey: "key-123",
+        auth: null,
+      },
+      {
+        url: "https://aiplatform.us.rep.googleapis.com/v1/projects/my-project/locations/us/publishers/google/models/gemini-transcribe-1:generateContent",
+        apiKey: null,
+        auth: "Bearer oauth-789",
+      },
+      {
+        url: "https://proxy.example/vertex/v1/projects/my-project/locations/us/publishers/google/models/gemini-transcribe-1:generateContent",
+        apiKey: "key-custom",
+        auth: null,
+      },
+      {
+        url: "https://aiplatform.us.rep.googleapis.com/v1/projects/my-project/locations/us/publishers/google/models/veo-3.1-lite-generate-001:predictLongRunning",
+        apiKey: "key-123",
+        auth: null,
+      },
+    ]);
+  });
+
+  it("rejects invalid project, location, model, and Nano Banana guards on the regional leaf before fetch", async () => {
+    let fetched = false;
+    const google = createGoogle({
+      apiKey: "key-123",
+      fetch: (async () => {
+        fetched = true;
+        return new Response("{}");
+      }) as typeof fetch,
+    });
+    const req = transcribeReq();
+
+    await expect(
+      google.v1.projects.locations.publishers.google.models.generateContent(
+        " ",
+        "us",
+        "gemini-transcribe-1",
+        req
+      )
+    ).rejects.toMatchObject({ name: "GoogleError", status: 400 });
+
+    await expect(
+      google.v1.projects.locations.publishers.google.models.generateContent(
+        "my-project",
+        "bad.host/evil",
+        "gemini-transcribe-1",
+        req
+      )
+    ).rejects.toMatchObject({ name: "GoogleError", status: 400 });
+
+    await expect(
+      google.v1.projects.locations.publishers.google.models.generateContent(
+        "my-project",
+        "us",
+        "",
+        req
+      )
+    ).rejects.toMatchObject({ name: "GoogleError", status: 400 });
+
+    // Nano Banana 8K guard applies on regional generateContent too
+    await expect(
+      google.v1.projects.locations.publishers.google.models.generateContent(
+        "my-project",
+        "us",
+        "gemini-transcribe-1",
+        {
+          contents: [{ role: "user", parts: [{ text: "hi" }] }],
+          generationConfig: { imageConfig: { imageSize: "8K" } },
+        }
+      )
+    ).rejects.toMatchObject({ name: "GoogleError", status: 400 });
+
+    // Nano Banana 3 task guard rejects non-NB3 models
+    await expect(
+      google.v1.projects.locations.publishers.google.models.generateContent(
+        "my-project",
+        "us",
+        "gemini-transcribe-1",
+        {
+          contents: [{ role: "user", parts: [{ text: "hi" }] }],
+          generationConfig: { imageConfig: { task: "UPSCALE" } },
+        }
+      )
+    ).rejects.toMatchObject({ name: "GoogleError", status: 400 });
+
+    // Schema superRefine rejects SMART + wordTimestamp before fetch
+    await expect(
+      google.v1.projects.locations.publishers.google.models.generateContent(
+        "my-project",
+        "us",
+        "gemini-transcribe-1",
+        transcribeReq({ mode: "SMART", wordTimestamp: true })
+      )
+    ).rejects.toMatchObject({ name: "GoogleError", status: 400 });
+
+    expect(fetched).toBe(false);
   });
 });

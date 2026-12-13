@@ -12,6 +12,7 @@ import {
   fireworksPricingProblem,
 } from "./pricing/fireworks";
 import { S3_EXCLUSIONS } from "./pricing/s3";
+import { GOOGLE_MULTI_REGION_MODELS } from "./pricing/google";
 import { PRICING, PRICING_AS_OF, type PricedProviderId } from "./pricing/index";
 import {
   FAL_DYNAMIC_PRICING_ENDPOINTS,
@@ -1181,12 +1182,26 @@ function computeEstimateBase(req: EstimateRequest): CostEstimate {
           return failed("declared-tokens+table", ["google: invalid baseURL"]);
         }
         const location = url.pathname.match(/\/locations\/([^/]+)/)?.[1];
-        if (
-          url.hostname !== "aiplatform.googleapis.com" ||
-          (location !== undefined && location !== "global")
+        const isGlobal =
+          url.hostname === "aiplatform.googleapis.com" &&
+          (location === undefined || location === "global");
+        const repMatch = url.hostname.match(
+          /^aiplatform\.(us|eu)\.rep\.googleapis\.com$/
+        );
+        const repLocation = repMatch?.[1] as "us" | "eu" | undefined;
+        const allowedMultiRegions = Object.hasOwn(
+          GOOGLE_MULTI_REGION_MODELS,
+          model
         )
+          ? GOOGLE_MULTI_REGION_MODELS[model]
+          : undefined;
+        const isAllowedMultiRegion =
+          repLocation !== undefined &&
+          allowedMultiRegions?.includes(repLocation) === true &&
+          (location === undefined || location === repLocation);
+        if (!isGlobal && !isAllowedMultiRegion)
           return failed("declared-tokens+table", [
-            "google: baseURL region is not bundled; only global express mode is priced",
+            "google: baseURL region is not bundled; only global express mode and listed multi-region models are priced",
           ]);
       }
       const modalityRates =

@@ -234,6 +234,23 @@ export const google: Record<string, ModelPricing> = {
     },
     source: { url: source.url, asOf: "2026-12-11" },
   },
+  // Gemini Transcribe 1 on Vertex regional generateContent (multi-regions
+  // "us" and "eu"): $1.25/1M audio input and $7.50/1M text output tokens
+  // (~25 audio tokens per second). The Vertex pricing pages checked on
+  // 2026-12-13 have no row for this id (listing only Gemini 3.5 Transcribe);
+  // the rate is the Gemini API list price. usageMetadata states the billed
+  // token counts by modality.
+  "gemini-transcribe-1": {
+    kind: "tokens",
+    rate: { input: 1.25, output: 7.5 },
+    modalityRates: {
+      audio: { input: 1.25 },
+    },
+    source: {
+      url: "https://aistudio.google.com/docs/pricing",
+      asOf: "2026-12-13",
+    },
+  },
   // Gemini Transcribe Live 1 over the Live API WebSocket: $2.50/1M audio
   // input and $15.00/1M text output tokens (25 audio tokens per second). The
   // Vertex pricing page has no row for this id on 2026-12-12 (it lists only
@@ -263,4 +280,14 @@ export const google: Record<string, ModelPricing> = {
       asOf: "2026-12-09",
     },
   },
+};
+
+// Models served on Vertex multi-region rep hosts
+// (`aiplatform.{us,eu}.rep.googleapis.com`), where global returns 404 and the
+// bundled rates carry no regional surcharge.
+export const GOOGLE_MULTI_REGION_MODELS: Readonly<
+  Record<string, readonly ("us" | "eu")[]>
+> = {
+  "gemini-transcribe-1": ["us", "eu"],
+  "gemini-transcribe-live-1": ["us", "eu"],
 };

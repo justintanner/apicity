@@ -139,6 +139,16 @@ function isPlaceholder(seg) {
   return seg.startsWith("{") && seg.endsWith("}");
 }
 
+function matchesSegment(patternSegment, actualSegment) {
+  if (actualSegment === undefined) return false;
+  if (actualSegment === patternSegment) return true;
+  if (!/\{[^}]+\}/.test(patternSegment)) return false;
+  const re = new RegExp(
+    `^${escapeRegExp(patternSegment).replace(/\\\{[^}]+\\\}/g, "[^/]+")}$`
+  );
+  return re.test(actualSegment);
+}
+
 function matchesContiguousSegmentPattern(pattern, haystack) {
   if (pattern.length === 0) return true;
   const literalCount = pattern.filter((s) => !isPlaceholder(s)).length;
@@ -151,7 +161,7 @@ function matchesContiguousSegmentPattern(pattern, haystack) {
         if (isPlaceholder(segment)) {
           nextIndexes.add(index);
           if (index < haystack.length) nextIndexes.add(index + 1);
-        } else if (haystack[index] === segment) {
+        } else if (matchesSegment(segment, haystack[index])) {
           nextIndexes.add(index + 1);
         }
       }

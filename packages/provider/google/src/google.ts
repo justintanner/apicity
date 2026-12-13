@@ -30,6 +30,7 @@ import {
   GoogleGenerateContentRequestSchema,
 } from "./zod";
 import { attachExamples } from "./example";
+import { VERTEX_LOCATION_RE, vertexLocationHost } from "./location";
 import { createTransport } from "./transport";
 
 interface GoogleErrorBody {
@@ -99,7 +100,6 @@ function parseWithSchema<TReq>(schema: z.ZodType<TReq>, req: TReq): TReq {
 }
 
 const GOOGLE_NANO_BANANA_2_1_MODEL_ID = "gemini-nano-banana-2.1";
-const VERTEX_LOCATION_RE = /^[a-z0-9-]+$/;
 
 /**
  * The resource name a Live API setup message names its model by:
@@ -140,7 +140,7 @@ function assertValidProjectLocationModel(
   }
   if (!location.trim() || !VERTEX_LOCATION_RE.test(location)) {
     throw new GoogleError(
-      "Google Vertex location must be a non-empty region or 'global' (e.g. 'us-central1')",
+      "Google Vertex location must be a non-empty region, multi-region or 'global' (e.g. 'us', 'us-central1')",
       400
     );
   }
@@ -340,17 +340,10 @@ function assertNanoBanana3ImageFeatures(
   }
 }
 
-function assertValidProjectGenerateContentRequest(
-  project: string,
+function assertValidGenerateContentModelRequest(
   model: string,
   req: GoogleGenerateContentRequest
 ): void {
-  if (!project.trim()) {
-    throw new GoogleError("Google Vertex project ID must not be empty", 400);
-  }
-  if (!model.trim()) {
-    throw new GoogleError("Google Vertex model ID must not be empty", 400);
-  }
   if (GOOGLE_NANO_BANANA_IMAGE_LIMIT_MODELS.has(model)) {
     let imageCount = 0;
     for (const content of req.contents) {
@@ -375,6 +368,20 @@ function assertValidProjectGenerateContentRequest(
     );
   }
   assertNanoBanana3ImageFeatures(model, req);
+}
+
+function assertValidProjectGenerateContentRequest(
+  project: string,
+  model: string,
+  req: GoogleGenerateContentRequest
+): void {
+  if (!project.trim()) {
+    throw new GoogleError("Google Vertex project ID must not be empty", 400);
+  }
+  if (!model.trim()) {
+    throw new GoogleError("Google Vertex model ID must not be empty", 400);
+  }
+  assertValidGenerateContentModelRequest(model, req);
 }
 
 export function createGoogle(opts: GoogleOptions): GoogleProvider {
@@ -411,18 +418,19 @@ export function createGoogle(opts: GoogleOptions): GoogleProvider {
     errorClass: GoogleError,
   });
 
-  // Regional publisher-model routes (such as Veo predictLongRunning and
-  // fetchPredictOperation) accept x-goog-api-key on regional hosts
-  // (`{location}-aiplatform.googleapis.com`) and OAuth2 Bearer tokens on both
-  // regional and global hosts. Prefer OAuth when an explicit oauthToken was
-  // provided; otherwise use the API key header.
+  // Regional and multi-region publisher-model routes (generateContent, Veo
+  // predictLongRunning, and fetchPredictOperation) accept x-goog-api-key on
+  // regional (`{location}-aiplatform.googleapis.com`) and multi-region rep
+  // (`aiplatform.{us,eu}.rep.googleapis.com`) hosts and OAuth2 Bearer tokens on
+  // regional, multi-region, and global hosts. Prefer OAuth when an explicit
+  // oauthToken was provided; otherwise use the API key header.
   const regionalTransport = hasOAuthToken ? oauthTransport : transport;
 
   function resolveLocationBaseURL(location: string): string {
     if (hasCustomBaseURL || location === "global") {
       return normalizedBaseURL;
     }
-    return `https://${encodeURIComponent(location)}-aiplatform.googleapis.com/v1`;
+    return `https://${vertexLocationHost(location)}/v1`;
   }
 
   // Cloud Code backend (cloudcode-pa.googleapis.com). Unlike the rest of the
@@ -569,6 +577,33 @@ export function createGoogle(opts: GoogleOptions): GoogleProvider {
         publishers: {
           google: {
             models: {
+              // sig-ok: aiplatform service host omitted from provider namespace
+              // POST https://{region}-aiplatform.googleapis.com/v1/projects/{project}/locations/{location}/publishers/google/models/{model}:generateContent
+              // Docs: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/reference/rest/v1/projects.locations.publishers.models/generateContent
+              generateContent: Object.assign(
+                async (
+                  project: string,
+                  location: string,
+                  model: string,
+                  req: GoogleGenerateContentRequest,
+                  signal?: AbortSignal
+                ): Promise<GoogleGenerateContentResponse> => {
+                  assertValidProjectLocationModel(project, location, model);
+                  const parsed = parseWithSchema(
+                    GoogleGenerateContentRequestSchema,
+                    req
+                  );
+                  assertValidGenerateContentModelRequest(model, parsed);
+                  return regionalTransport.postJson<GoogleGenerateContentResponse>(
+                    `/projects/${encodeURIComponent(project)}/locations/${encodeURIComponent(location)}/publishers/google/models/${encodeURIComponent(model)}:generateContent`,
+                    parsed,
+                    { signal, baseUrl: resolveLocationBaseURL(location) }
+                  );
+                },
+                {
+                  schema: GoogleGenerateContentRequestSchema,
+                }
+              ),
               // sig-ok: aiplatform service host omitted from provider namespace
               // POST https://{region}-aiplatform.googleapis.com/v1/projects/{project}/locations/{location}/publishers/google/models/{model}:predictLongRunning
               // Docs: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/generate-videos-from-text

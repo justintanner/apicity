@@ -675,6 +675,80 @@ describe("deployment-aware pricing", () => {
       }).warnings.join()
     ).toContain("costHints.audioInputTokens");
   });
+  it("prices a Gemini 3.8 Live session by modality, reasoning tokens as text output", () => {
+    expect(PRICING.google["gemini-3.8-live"]).toEqual({
+      kind: "tokens",
+      rate: { input: 0.75, output: 4.5 },
+      modalityRates: {
+        audio: { input: 3, output: 12 },
+        image: { input: 1 },
+        video: { input: 1, output: 1 },
+      },
+      source: {
+        url: "https://cloud.google.com/model-garden/pricing",
+        asOf: "2026-12-11",
+      },
+    });
+    // The billed turn in
+    // tests/fixtures/google-bidi-generate-content-gemini-3-8-live.transcript.json
+    // reported prompt 162 (AUDIO 156, TEXT 6), candidates 56 (AUDIO 47,
+    // TEXT 9) and thoughtsTokenCount 201, which bills as text output.
+    const costHints = {
+      inputTokens: 162,
+      audioInputTokens: 156,
+      imageInputTokens: 0,
+      videoInputTokens: 0,
+      outputTokens: 56 + 201,
+      audioOutputTokens: 47,
+      videoOutputTokens: 0,
+    };
+    const usd = (6 * 0.75 + 156 * 3 + 210 * 4.5 + 47 * 12) / 1e6;
+    const session = estimateEndpoint({
+      provider: "google",
+      method: "WS",
+      dotPath: "google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent",
+      endpoint: "gemini-3.8-live",
+      payload: {},
+      costHints,
+    });
+    expect(session.status).toBe("priced");
+    for (const baseURL of [
+      undefined,
+      "https://aiplatform.us.rep.googleapis.com",
+      "https://aiplatform.eu.rep.googleapis.com/v1/projects/p/locations/eu",
+    ]) {
+      const estimate = computeEstimate({
+        provider: "google",
+        payload: { model: "gemini-3.8-live" },
+        costHints,
+        baseURL,
+      });
+      expect(estimate.warnings).toEqual([]);
+      expect(estimate.usd).toBeCloseTo(usd, 12);
+      expect(estimate.usd).toBeCloseTo(0.0019815, 12);
+      expect(estimate.notes).toContain(
+        "Google Live API Non-global text/audio/image/video rates, snapshot 2026-12-11."
+      );
+    }
+    // Audio output must be declared, never priced as text output.
+    expect(
+      computeEstimate({
+        provider: "google",
+        payload: { model: "gemini-3.8-live" },
+        costHints: { ...costHints, audioOutputTokens: undefined },
+      }).warnings.join()
+    ).toContain("costHints.audioOutputTokens");
+    // The model is not served on global.
+    expect(
+      computeEstimate({
+        provider: "google",
+        payload: { model: "gemini-3.8-live" },
+        costHints,
+        baseURL:
+          "https://aiplatform.us.rep.googleapis.com/v1/projects/p/locations/global",
+      }).warnings.join()
+    ).toContain("baseURL region");
+  });
   it("prices Gemini Transcribe 1 on us/eu rep hosts and fails closed on disallowed hosts or models", () => {
     expect(PRICING.google["gemini-transcribe-1"]).toMatchObject({
       kind: "tokens",

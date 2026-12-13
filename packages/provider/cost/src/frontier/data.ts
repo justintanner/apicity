@@ -2778,7 +2778,16 @@ export const FRONTIER = {
         model: "Gemini 3.8 Live",
         creator: "Google",
         score: 76,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "google",
+            dotPath:
+              "google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent",
+            modelId: "gemini-3.8-live",
+            transport: "websocket",
+            note: 'WebSocket-only: open the session with connectGoogleBidiGenerateContent from @apicity/google/realtime (or google.ws.google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent) on location "us" or "eu" (us-central1 and asia-south1 also serve it) with an OAuth token, send a setup message whose model is googleLiveModelName("gemini-3.8-live", { project, location }) with responseModalities ["AUDIO"] (add outputAudioTranscription for a text transcript), wait for setupComplete, stream 16 kHz mono PCM in realtimeInput.audio, then send audioStreamEnd; the reply arrives as 24 kHz PCM in serverContent.modelTurn parts until turnComplete, and the CLI describes this row and does not open sessions. Billed per token: $0.75/1M text, $1.00/1M image or video and $3.00/1M audio input; $4.50/1M text output (thoughtsTokenCount included) and $12.00/1M audio output, stated in usageMetadata.',
+          },
+        ],
       },
       {
         rank: 10,

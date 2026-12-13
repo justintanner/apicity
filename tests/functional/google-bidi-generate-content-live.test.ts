@@ -14,11 +14,15 @@ import { mintServiceAccountAuth } from "../google-service-account";
 
 // Opt-in: GOOGLE_RUN_LIVE=1 runs the free probes (no audio is sent), and
 // GOOGLE_RUN_LIVE_BILLED=1 also runs the one billed transcription session.
+// GOOGLE_RUN_LIVE_S2S=1 runs the gemini-3.8-live free probes instead, and
+// GOOGLE_RUN_LIVE_S2S_BILLED=1 also runs its one billed spoken turn.
 // Run through `op run --env-file=.env --` so GOOGLE_SERVICE_ACCOUNT_JSON (and
 // GOOGLE_API_KEY for the express-mode probe) resolve. The OAuth token never
 // goes into a transcript, an evidence file or a log line.
 const LIVE_ENABLED = process.env.GOOGLE_RUN_LIVE === "1";
 const BILLED_ENABLED = process.env.GOOGLE_RUN_LIVE_BILLED === "1";
+const S2S_ENABLED = process.env.GOOGLE_RUN_LIVE_S2S === "1";
+const S2S_BILLED_ENABLED = process.env.GOOGLE_RUN_LIVE_S2S_BILLED === "1";
 const WRITE_FIXTURES = process.env.GOOGLE_WRITE_FIXTURES === "1";
 const EVIDENCE_DIR = process.env.GOOGLE_LIVE_EVIDENCE_DIR;
 
@@ -30,6 +34,12 @@ const AUDIO_MIME_TYPE = "audio/pcm;rate=16000";
 // 100 ms of 16 kHz mono 16-bit PCM.
 const AUDIO_CHUNK_BYTES = 3200;
 const AUDIO_CHUNK_INTERVAL_MS = 100;
+const S2S_MODEL = "gemini-3.8-live";
+// Trailing silence after the speech helps voice activity detection end the
+// user's turn before audioStreamEnd.
+const S2S_SILENCE_CHUNKS = 10;
+// The fixture keeps each output audio part but not its audio.
+const ELIDED_AUDIO = "AAAA";
 
 type TimelineEntry =
   | { send: GoogleBidiGenerateContentClientMessage }
@@ -183,6 +193,59 @@ function transcriptionSetup(
       inputAudioTranscription: {},
     },
   };
+}
+
+// A spoken conversation: audio out with its transcript, one short sentence.
+function conversationSetup(
+  model: string
+): GoogleBidiGenerateContentSetupMessage {
+  return {
+    setup: {
+      model,
+      generationConfig: { responseModalities: ["AUDIO"] },
+      systemInstruction: {
+        parts: [{ text: "Reply with one short sentence." }],
+      },
+      outputAudioTranscription: {},
+    },
+  };
+}
+
+// Output audio is kept as parts with a placeholder payload; the part count
+// and the bytes received are stated beside the timeline.
+function elideOutputAudio(timeline: TimelineEntry[]): {
+  timeline: TimelineEntry[];
+  parts: number;
+  bytes: number;
+  mimeTypes: string[];
+} {
+  let parts = 0;
+  let bytes = 0;
+  const mimeTypes = new Set<string>();
+  const elided = timeline.map((entry): TimelineEntry => {
+    const turn = "receive" in entry && entry.receive.serverContent?.modelTurn;
+    if (!turn || !Array.isArray(turn.parts)) return entry;
+    return {
+      receive: {
+        ...entry.receive,
+        serverContent: {
+          ...entry.receive.serverContent,
+          modelTurn: {
+            ...turn,
+            parts: turn.parts.map((part) => {
+              const inline = part.inlineData;
+              if (!inline || typeof inline.data !== "string") return part;
+              parts += 1;
+              bytes += Buffer.from(inline.data, "base64").length;
+              mimeTypes.add(inline.mimeType);
+              return { ...part, inlineData: { ...inline, data: ELIDED_AUDIO } };
+            }),
+          },
+        },
+      },
+    };
+  });
+  return { timeline: elided, parts, bytes, mimeTypes: [...mimeTypes] };
 }
 
 it.runIf(LIVE_ENABLED)(
@@ -375,6 +438,180 @@ it.runIf(LIVE_ENABLED && BILLED_ENABLED)(
       .map((m) => m.serverContent?.inputTranscription?.text ?? "")
       .join("");
     expect(transcriptText.toLowerCase()).toContain("meeting");
+    expect(session.received.some((m) => m.usageMetadata)).toBe(true);
+  }
+);
+
+it.runIf(S2S_ENABLED)(
+  "verifies the free gemini-3.8-live probes: unknown-model setup and setupComplete without audio",
+  { timeout: 120_000 },
+  async () => {
+    const { oauthToken, project } = await mintServiceAccountAuth();
+    const google = createGoogle({ apiKey: "", oauthToken });
+
+    // S1: a conversation setup naming a model that does not exist.
+    const s1 = await openSession(google, LOCATION);
+    s1.send(
+      conversationSetup(
+        googleLiveModelName(`${S2S_MODEL}-404`, { project, location: LOCATION })
+      )
+    );
+    await waitForCondition(
+      () => s1.isClosed() || s1.received.some((m) => m.setupComplete),
+      20_000
+    );
+    await s1.stop();
+    await writeEvidence("s1-unknown-model.json", {
+      timestamp: new Date().toISOString(),
+      source: SOURCE_URL,
+      model: `${S2S_MODEL}-404`,
+      timeline: s1.timeline,
+    });
+    expect(s1.received.some((m) => m.setupComplete)).toBe(false);
+    expect(s1.errors.length).toBeGreaterThan(0);
+
+    // S2: the real conversation setup, closed without sending audio.
+    const s2 = await openSession(google, LOCATION);
+    s2.send(
+      conversationSetup(
+        googleLiveModelName(S2S_MODEL, { project, location: LOCATION })
+      )
+    );
+    await waitForCondition(
+      () => s2.isClosed() || s2.received.some((m) => m.setupComplete),
+      20_000
+    );
+    const setupComplete = s2.received.some((m) => m.setupComplete);
+    await s2.stop();
+    await writeEvidence("s2-setup-complete.json", {
+      timestamp: new Date().toISOString(),
+      source: SOURCE_URL,
+      model: S2S_MODEL,
+      setupComplete,
+      timeline: s2.timeline,
+    });
+    expect(s2.errors).toEqual([]);
+    expect(setupComplete).toBe(true);
+  }
+);
+
+it.runIf(S2S_ENABLED && S2S_BILLED_ENABLED)(
+  "answers dialog-16k-mono.wav out loud with gemini-3.8-live (billed, guarded by setupComplete)",
+  { timeout: 120_000 },
+  async () => {
+    const { oauthToken, project } = await mintServiceAccountAuth();
+    const google = createGoogle({ apiKey: "", oauthToken });
+    const pcm = wavPcm(
+      await readFile(
+        new URL("../fixtures/dialog-16k-mono.wav", import.meta.url)
+      )
+    );
+    const setup = conversationSetup(
+      googleLiveModelName(S2S_MODEL, { project, location: LOCATION })
+    );
+    expect(
+      GoogleBidiGenerateContentSetupMessageSchema.safeParse(setup).success
+    ).toBe(true);
+
+    const startedAt = Date.now();
+    const session = await openSession(google, LOCATION);
+    try {
+      session.send(setup);
+      // Guard: no audio before the server has accepted the setup.
+      await waitForCondition(
+        () =>
+          session.isClosed() || session.received.some((m) => m.setupComplete),
+        20_000
+      );
+      if (
+        session.isClosed() ||
+        !session.received.some((m) => m.setupComplete)
+      ) {
+        await writeEvidence("s2s-billed-setup-stopped.json", {
+          timestamp: new Date().toISOString(),
+          timeline: session.timeline,
+        });
+        throw new Error(
+          "STOP RULE: setup was not accepted (audio sent: 0 bytes)"
+        );
+      }
+
+      const silence = Buffer.alloc(AUDIO_CHUNK_BYTES);
+      const chunks: Buffer[] = [];
+      for (let offset = 0; offset < pcm.length; offset += AUDIO_CHUNK_BYTES) {
+        chunks.push(
+          pcm.subarray(offset, Math.min(offset + AUDIO_CHUNK_BYTES, pcm.length))
+        );
+      }
+      for (let i = 0; i < S2S_SILENCE_CHUNKS; i++) chunks.push(silence);
+      for (const chunk of chunks) {
+        if (session.isClosed() || session.errors.length > 0) break;
+        session.sendAudio(chunk);
+        await sleep(AUDIO_CHUNK_INTERVAL_MS);
+      }
+      if (!session.isClosed()) {
+        session.send({ realtimeInput: { audioStreamEnd: true } });
+      }
+
+      // Wait for the end of the model's turn and the usage report, then for
+      // the stream to go quiet.
+      await waitForCondition(
+        () =>
+          session.isClosed() ||
+          (session.received.some((m) => m.serverContent?.turnComplete) &&
+            session.received.some((m) => m.usageMetadata)),
+        45_000
+      );
+      let seen = -1;
+      while (!session.isClosed() && seen !== session.received.length) {
+        seen = session.received.length;
+        await sleep(3_000);
+      }
+    } finally {
+      await session.stop();
+    }
+
+    const output = elideOutputAudio(session.timeline);
+    const transcript = {
+      source: SOURCE_URL,
+      capturedOn: new Date().toISOString().slice(0, 10),
+      location: LOCATION,
+      model: S2S_MODEL,
+      audio: {
+        fixture: AUDIO_FIXTURE_REL,
+        mimeType: AUDIO_MIME_TYPE,
+        bytes: pcm.length,
+        chunkBytes: AUDIO_CHUNK_BYTES,
+        trailingSilenceChunks: S2S_SILENCE_CHUNKS,
+      },
+      outputAudio: {
+        parts: output.parts,
+        bytes: output.bytes,
+        mimeTypes: output.mimeTypes,
+      },
+      wallSeconds: Math.round((Date.now() - startedAt) / 100) / 10,
+      timeline: output.timeline,
+      scrubbed: ["serverContent.modelTurn.parts.inlineData.data"],
+    };
+    await writeEvidence("s2s-billed-session.json", {
+      ...transcript,
+      timeline: session.timeline,
+    });
+    await writeFixture(
+      "google-bidi-generate-content-gemini-3-8-live.transcript.json",
+      transcript
+    );
+
+    expect(JSON.stringify(transcript)).not.toContain(oauthToken);
+    expect(session.errors).toEqual([]);
+    expect(output.parts).toBeGreaterThan(0);
+    const spoken = session.received
+      .map((m) => m.serverContent?.outputTranscription?.text ?? "")
+      .join("");
+    expect(spoken.trim().length).toBeGreaterThan(0);
+    expect(session.received.some((m) => m.serverContent?.turnComplete)).toBe(
+      true
+    );
     expect(session.received.some((m) => m.usageMetadata)).toBe(true);
   }
 );

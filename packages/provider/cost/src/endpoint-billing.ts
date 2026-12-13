@@ -3618,7 +3618,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "tokens",
       reason:
-        "Live API WebSocket session: bills audio input and text output tokens; usageMetadata states them",
+        "Live API WebSocket session: bills tokens by modality (gemini-transcribe-live-1 audio in, text out; gemini-3.8-live also audio out and text reasoning); usageMetadata states them",
       source: {
         url: "https://aistudio.google.com/docs/pricing",
         asOf: "2026-12-12",

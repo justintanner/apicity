@@ -1,0 +1,316 @@
+{
+  "source": "wss://aiplatform.us.rep.googleapis.com/ws/google.cloud.aiplatform.v1.LlmBidiService/BidiGenerateContent",
+  "capturedOn": "2026-12-13",
+  "location": "us",
+  "model": "gemini-3.8-live",
+  "audio": {
+    "fixture": "tests/fixtures/dialog-16k-mono.wav",
+    "mimeType": "audio/pcm;rate=16000",
+    "bytes": 190466,
+    "chunkBytes": 3200,
+    "trailingSilenceChunks": 10
+  },
+  "outputAudio": {
+    "parts": 11,
+    "bytes": 80642,
+    "mimeTypes": ["audio/pcm;rate=24000"]
+  },
+  "wallSeconds": 12.7,
+  "timeline": [
+    {
+      "send": {
+        "setup": {
+          "model": "projects/apicity-youtube/locations/us/publishers/google/models/gemini-3.8-live",
+          "generationConfig": {
+            "responseModalities": ["AUDIO"]
+          },
+          "systemInstruction": {
+            "parts": [
+              {
+                "text": "Reply with one short sentence."
+              }
+            ]
+          },
+          "outputAudioTranscription": {}
+        }
+      }
+    },
+    {
+      "receive": {
+        "setupComplete": {
+          "sessionId": "81b8b376-60f2-478a-8469-26e61a726ac7"
+        }
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 5,
+        "bytes": 16000,
+        "mimeType": "audio/pcm;rate=16000"
+      }
+    },
+    {
+      "receive": {
+        "voiceActivity": {
+          "type": "ACTIVITY_START",
+          "audioOffset": "0.240s"
+        }
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 65,
+        "bytes": 206466,
+        "mimeType": "audio/pcm;rate=16000"
+      }
+    },
+    {
+      "send": {
+        "realtimeInput": {
+          "audioStreamEnd": true
+        }
+      }
+    },
+    {
+      "receive": {
+        "voiceActivity": {
+          "type": "ACTIVITY_END",
+          "audioOffset": "6.952062500s"
+        }
+      }
+    },
+    {
+      "receive": {
+        "serverContent": {}
+      }
+    },
+    {
+      "receive": {
+        "serverContent": {
+          "modelTurn": {
+            "parts": [
+              {
+                "inlineData": {
+                  "mimeType": "audio/pcm;rate=24000",
+                  "data": "AAAA"
+                }
+              }
+            ]
+          },
+          "outputTranscription": {
+            "text": "Thank you, I am "
+          }
+        }
+      }
+    },
+    {
+      "receive": {
+        "serverContent": {
+          "modelTurn": {
+            "parts": [
+              {
+                "inlineData": {
+                  "mimeType": "audio/pcm;rate=24000",
+                  "data": "AAAA"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "receive": {
+        "serverContent": {
+          "modelTurn": {
+            "parts": [
+              {
+                "inlineData": {
+                  "mimeType": "audio/pcm;rate=24000",
+                  "data": "AAAA"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "receive": {
+        "serverContent": {
+          "modelTurn": {
+            "parts": [
+              {
+                "inlineData": {
+                  "mimeType": "audio/pcm;rate=24000",
+                  "data": "AAAA"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "receive": {
+        "serverContent": {
+          "modelTurn": {
+            "parts": [
+              {
+                "inlineData": {
+                  "mimeType": "audio/pcm;rate=24000",
+                  "data": "AAAA"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "receive": {
+        "serverContent": {
+          "modelTurn": {
+            "parts": [
+              {
+                "inlineData": {
+                  "mimeType": "audio/pcm;rate=24000",
+                  "data": "AAAA"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "receive": {
+        "serverContent": {
+          "modelTurn": {
+            "parts": [
+              {
+                "inlineData": {
+                  "mimeType": "audio/pcm;rate=24000",
+                  "data": "AAAA"
+                }
+              }
+            ]
+          },
+          "outputTranscription": {
+            "text": "ready to begin."
+          }
+        }
+      }
+    },
+    {
+      "receive": {
+        "serverContent": {
+          "modelTurn": {
+            "parts": [
+              {
+                "inlineData": {
+                  "mimeType": "audio/pcm;rate=24000",
+                  "data": "AAAA"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "receive": {
+        "serverContent": {
+          "modelTurn": {
+            "parts": [
+              {
+                "inlineData": {
+                  "mimeType": "audio/pcm;rate=24000",
+                  "data": "AAAA"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "receive": {
+        "serverContent": {
+          "modelTurn": {
+            "parts": [
+              {
+                "inlineData": {
+                  "mimeType": "audio/pcm;rate=24000",
+                  "data": "AAAA"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "receive": {
+        "serverContent": {
+          "modelTurn": {
+            "parts": [
+              {
+                "inlineData": {
+                  "mimeType": "audio/pcm;rate=24000",
+                  "data": "AAAA"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "receive": {
+        "serverContent": {
+          "generationComplete": true
+        }
+      }
+    },
+    {
+      "receive": {
+        "serverContent": {
+          "turnComplete": true
+        },
+        "usageMetadata": {
+          "promptTokenCount": 162,
+          "candidatesTokenCount": 56,
+          "totalTokenCount": 419,
+          "promptTokensDetails": [
+            {
+              "modality": "AUDIO",
+              "tokenCount": 156
+            },
+            {
+              "modality": "TEXT",
+              "tokenCount": 6
+            }
+          ],
+          "candidatesTokensDetails": [
+            {
+              "modality": "AUDIO",
+              "tokenCount": 47
+            },
+            {
+              "modality": "TEXT",
+              "tokenCount": 9
+            }
+          ],
+          "thoughtsTokenCount": 201
+        }
+      }
+    },
+    {
+      "close": {
+        "by": "client"
+      }
+    }
+  ],
+  "scrubbed": ["serverContent.modelTurn.parts.inlineData.data"]
+}

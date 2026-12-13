@@ -79,7 +79,7 @@ describe("apicity frontier", () => {
       /^tts-clone\s+text-to-speech-controlled-voice\s+AA-Speech-Arena Controlled Voice\s+2026-12-11\s+6\/10\s+elo$/m
     );
     expect(table).toMatch(
-      /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+2026-12-11\s+4\/10\s+index$/m
+      /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+2026-12-11\s+5\/10\s+index$/m
     );
     expect(table).toMatch(
       /^music-vocal\s+music-generation-vocal\s+AA-Music-Vocal v1\.1\s+2026-12-11\s+8\/10\s+elo$/m
@@ -127,7 +127,7 @@ describe("apicity frontier", () => {
       },
     });
     expect(envelope.data.find((row) => row.type === "s2s")).toMatchObject({
-      models: "4/10",
+      models: "5/10",
       metric: { key: "index", label: "Index", higherIsBetter: true },
     });
   });
@@ -430,9 +430,13 @@ describe("apicity frontier", () => {
     expect(table).toMatch(
       /^7\s+Eleven Realtime v1 Max\s+80\.1\s+elevenlabs\s+v1\.convai\.realtime\.clientSecrets \(websocket\)\s+eleven_realtime_v1_max\s+0\.0013333333 USD\/s\s+no$/m
     );
-    expect(table).toContain(
-      "not yet in apicity: Phonic 1.1 (High), Phonic 1 (High), Gemini 4 Live (High), Gemini 3.8 Live Extended Thinking (High), Gemini 3.8 Live, Qwen Audio 3.0 Realtime Plus"
+    expect(table).toMatch(
+      /^9\s+Gemini 3\.8 Live\s+76\.0\s+google\s+google\.cloud\.aiplatform\.v1\.llmBidiService\.bidiGenerateContent \(websocket\)\s+gemini-3\.8-live\s+-\s+no$/m
     );
+    expect(table).toContain(
+      "not yet in apicity: Phonic 1.1 (High), Phonic 1 (High), Gemini 4 Live (High), Gemini 3.8 Live Extended Thinking (High), Qwen Audio 3.0 Realtime Plus"
+    );
+    expect(table).toContain("connectGoogleBidiGenerateContent");
     expect(table).toContain("connectXaiRealtime");
     expect(table).toContain("connectElevenLabsRealtime");
     expect(table).toContain("One-shot HTTP turn");
@@ -462,7 +466,7 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(5);
+    expect(envelope.data).toHaveLength(6);
     for (const row of envelope.data) {
       expect(row.metric).toBe("index");
       expect(row).not.toHaveProperty("elo");
@@ -473,6 +477,7 @@ describe("apicity frontier", () => {
       [5, 83.3],
       [6, 82.5],
       [7, 80.1],
+      [9, 76],
     ]);
     expect(envelope.data[0]).toMatchObject({
       rank: 3,
@@ -522,6 +527,17 @@ describe("apicity frontier", () => {
       price: { unit: "seconds", min: 0.0013333333, max: 0.0013333333 },
     });
     expect(envelope.data[4].note).toContain("connectElevenLabsRealtime");
+    expect(envelope.data[5]).toMatchObject({
+      rank: 9,
+      model: "Gemini 3.8 Live",
+      score: 76,
+      provider: "google",
+      dotPath: "google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent",
+      modelId: "gemini-3.8-live",
+      transport: "websocket",
+      price: null,
+    });
+    expect(envelope.data[5].note).toContain("connectGoogleBidiGenerateContent");
   });
 
   it("keeps elo and adds score and metric to Elo board rows", async () => {

@@ -1228,17 +1228,21 @@ function computeEstimateBase(req: EstimateRequest): CostEstimate {
         ...result,
         notes: [
           ...(result.notes ?? []),
-          allowedModalities.video
-            ? "Google Standard global multimodal video/image/text rates, snapshot 2026-11-22."
-            : allowedModalities.image
-              ? "Google Standard global multimodal image/text rates, snapshot 2026-11-21."
-              : allowedModalities.audio &&
-                  googleEntry?.kind === "tokens" &&
-                  googleEntry.modalityRates?.audio?.output !== undefined
-                ? `Google text-input/audio-output (TTS) rates, snapshot ${googleEntry.source.asOf}; promotional rates have a dated expiry in the bundled table.`
-                : allowedModalities.audio && googleEntry?.kind === "tokens"
-                  ? `Google audio-input/text-output list rates, snapshot ${googleEntry.source.asOf}.`
-                  : "Google Standard global text rates, snapshot 2026-11-04; introductory prices have dated expiry in the bundled table.",
+          allowedModalities.video &&
+          googleEntry?.kind === "tokens" &&
+          googleEntry.modalityRates?.audio?.output !== undefined
+            ? `Google Live API Non-global text/audio/image/video rates, snapshot ${googleEntry.source.asOf}.`
+            : allowedModalities.video
+              ? "Google Standard global multimodal video/image/text rates, snapshot 2026-11-22."
+              : allowedModalities.image
+                ? "Google Standard global multimodal image/text rates, snapshot 2026-11-21."
+                : allowedModalities.audio &&
+                    googleEntry?.kind === "tokens" &&
+                    googleEntry.modalityRates?.audio?.output !== undefined
+                  ? `Google text-input/audio-output (TTS) rates, snapshot ${googleEntry.source.asOf}; promotional rates have a dated expiry in the bundled table.`
+                  : allowedModalities.audio && googleEntry?.kind === "tokens"
+                    ? `Google audio-input/text-output list rates, snapshot ${googleEntry.source.asOf}.`
+                    : "Google Standard global text rates, snapshot 2026-11-04; introductory prices have dated expiry in the bundled table.",
         ],
       };
     }

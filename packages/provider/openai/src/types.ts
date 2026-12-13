@@ -171,6 +171,9 @@ export type {
   OpenAiLiveSessionCreateRequest,
   OpenAiLiveSessionCreateRequestInput,
   OpenAiLiveSessionCreateParsedRequest,
+  OpenAiLiveAudioFormat,
+  OpenAiLiveWebSocketSessionConfig,
+  OpenAiLiveSessionStartEvent,
   OpenAiVectorStoreExpirationPolicy,
   OpenAiVectorStoreAutoChunkingStrategy,
   OpenAiVectorStoreStaticChunkingStrategy,
@@ -1462,6 +1465,136 @@ export interface OpenAiLiveSessionCreateResponse {
   transport: OpenAiLiveWebrtcTransportResponse | OpenAiLiveSipTransportResponse;
 }
 
+// --- GPT-Live primary WebSocket (wss://api.openai.com/v1/live/sessions) ---
+
+// Cumulative billable voice duration in whole seconds. session.closed carries
+// the final figure; session.usage.updated snapshots are not additive.
+export interface OpenAiLiveSessionUsage {
+  seconds: number;
+  active_seconds?: number;
+  paused_seconds?: number;
+  [key: string]: unknown;
+}
+
+// One open event shape with optional members, not a union keyed by type:
+// a server event upstream adds later must not stop callers compiling.
+// Backend (Responses delegation) events arrive nested in response.event.
+export interface OpenAiLiveServerEvent {
+  type: string;
+  event_id?: string;
+  client_event_id?: string;
+  // session.started, session.updated, session.closed: the resolved config
+  // and the server-assigned session id.
+  session?: { id?: string; [key: string]: unknown };
+  // session.output_audio.delta (base64 audio in the session format) and the
+  // input/output transcript deltas (text).
+  delta?: string;
+  // session.closed: close_requested, expired, content, remote_hangup or
+  // connection_lost.
+  reason?: string;
+  usage?: OpenAiLiveSessionUsage;
+  error?: {
+    type?: string;
+    code?: string;
+    message?: string;
+    param?: string;
+    client_event_id?: string;
+    [key: string]: unknown;
+  };
+  event?: Record<string, unknown>;
+  [key: string]: unknown;
+}
+
+interface OpenAiLiveClientEventId {
+  event_id?: string | null;
+}
+
+export interface OpenAiLiveSessionUpdateEvent extends OpenAiLiveClientEventId {
+  type: "session.update";
+  session: Record<string, unknown>;
+}
+
+// Base64 of raw audio in the session's audio.format; PCM chunks carry whole
+// 16-bit samples (an even byte length). Appends are not acknowledged.
+export interface OpenAiLiveInputAudioAppendEvent extends OpenAiLiveClientEventId {
+  type: "session.input_audio.append";
+  audio: string;
+}
+
+export interface OpenAiLiveInputAudioToggleEvent extends OpenAiLiveClientEventId {
+  type: "session.input_audio.mute" | "session.input_audio.unmute";
+}
+
+export interface OpenAiLiveOutputAudioFixturePlayEvent extends OpenAiLiveClientEventId {
+  type: "session.output_audio.fixture.play";
+  audio: string;
+}
+
+export interface OpenAiLiveContextAppendEvent extends OpenAiLiveClientEventId {
+  type:
+    | "session.instructions.append"
+    | "session.thinking.append"
+    | "session.commentary.append";
+  content: string;
+  delegation_id: string | null;
+}
+
+export interface OpenAiLiveDecisionCreateEvent {
+  type: "decision.create";
+  event_id: string;
+}
+
+export interface OpenAiLiveItemCreateEvent extends OpenAiLiveClientEventId {
+  type: "decision.item.create" | "response.item.create";
+  item: Record<string, unknown>;
+}
+
+export interface OpenAiLiveDecisionItemDeleteEvent extends OpenAiLiveClientEventId {
+  type: "decision.item.delete";
+  item_id: string;
+}
+
+export interface OpenAiLiveCommandEvent extends OpenAiLiveClientEventId {
+  type: "response.create" | "session.close";
+}
+
+export type OpenAiLiveClientEvent =
+  | OpenAiLiveSessionStartEvent
+  | OpenAiLiveSessionUpdateEvent
+  | OpenAiLiveInputAudioAppendEvent
+  | OpenAiLiveInputAudioToggleEvent
+  | OpenAiLiveOutputAudioFixturePlayEvent
+  | OpenAiLiveContextAppendEvent
+  | OpenAiLiveDecisionCreateEvent
+  | OpenAiLiveItemCreateEvent
+  | OpenAiLiveDecisionItemDeleteEvent
+  | OpenAiLiveCommandEvent;
+
+export interface OpenAiLiveConnection {
+  send(event: OpenAiLiveClientEvent): void;
+  close(): void;
+  readonly closed: Promise<void>;
+}
+
+export interface OpenAiLiveSessionOptions {
+  headers?: Record<string, string>;
+  // Handshake timeout in milliseconds (default 15000).
+  timeout?: number;
+  signal?: AbortSignal;
+  onEvent: (event: OpenAiLiveServerEvent) => void;
+  onError?: (error: Error) => void;
+  // The close code and reason the socket ended with (1005 when the close
+  // frame carried no code, 1006 when the connection dropped without one).
+  onClose?: (code: number, reason: string) => void;
+}
+
+export interface OpenAiLiveConnectOptions extends OpenAiLiveSessionOptions {
+  apiKey: string;
+  // An http(s) API base such as https://api.openai.com/v1 (the socket is its
+  // /live/sessions path), or a full ws(s) socket URL.
+  baseURL?: string;
+}
+
 // ---------------------------------------------------------------------------
 // Method interface types (endpoint shapes with .schema)
 // ---------------------------------------------------------------------------
@@ -1492,6 +1625,7 @@ import type {
   OpenAiRealtimeClientSecretRequest,
   OpenAiRealtimeCallRequest,
   OpenAiLiveSessionCreateRequest,
+  OpenAiLiveSessionStartEvent,
   OpenAiVectorStoreExpirationPolicy,
   OpenAiVectorStoreChunkingStrategy,
   OpenAiVectorStoreCreateRequest,
@@ -1700,6 +1834,13 @@ export interface OpenAiPostV1LiveSessions {
     signal?: AbortSignal
   ): Promise<OpenAiLiveSessionCreateResponse>;
   schema: z.ZodType<OpenAiLiveSessionCreateRequest>;
+}
+
+// WS wss://api.openai.com/v1/live/sessions: opens the socket only. The caller
+// sends session.start (the .schema) and waits for session.started.
+export interface OpenAiWsV1LiveSessions {
+  (options: OpenAiLiveSessionOptions): Promise<OpenAiLiveConnection>;
+  schema: z.ZodType<OpenAiLiveSessionStartEvent>;
 }
 
 export interface OpenAiPostV1Batches {
@@ -2072,10 +2213,23 @@ export interface OpenAiGetCodexNamespace {
   usage: OpenAiGetCodexUsage;
 }
 
+export interface OpenAiWsV1LiveNamespace {
+  sessions: OpenAiWsV1LiveSessions;
+}
+
+export interface OpenAiWsV1Namespace {
+  live: OpenAiWsV1LiveNamespace;
+}
+
+export interface OpenAiWsNamespace {
+  v1: OpenAiWsV1Namespace;
+}
+
 export interface OpenAiProvider {
   post: { v1: OpenAiPostV1Namespace };
   get: { v1: OpenAiGetV1Namespace; codex: OpenAiGetCodexNamespace };
   delete: { v1: OpenAiDeleteV1Namespace };
+  ws: OpenAiWsNamespace;
 }
 
 // Error class

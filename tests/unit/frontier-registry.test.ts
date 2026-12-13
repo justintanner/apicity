@@ -71,6 +71,7 @@ import {
 import {
   OpenAiLiveModelSchema,
   OpenAiLiveSessionCreateRequestSchema,
+  OpenAiLiveSessionStartEventSchema,
   OpenAiRealtimeClientSecretRequestSchema,
 } from "@apicity/openai/zod";
 import {
@@ -3444,6 +3445,7 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
         .map((row) => [row.method, row.dotPath, row.fullUrl])
     ).toEqual([
       ["POST", "v1.live.sessions", "https://api.openai.com/v1/live/sessions"],
+      ["WS", "v1.live.sessions", "wss://api.openai.com/v1/live/sessions"],
     ]);
     const ctx = liveRegistry();
     expect(
@@ -3466,10 +3468,18 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
       '"GPT-Live-1 (Astra, medium)"[0] openai v1.realtime.clientSecrets model gpt-live-1 is not in the openai s2s model registry',
     ]);
 
-    // Both board entries are gpt-live-1 on v1.live.sessions; the backend each
-    // was scored with goes in the note.
+    // Both board entries are gpt-live-1 on v1.live.sessions, a websocket
+    // entry, so they resolve to the WS row beside the WebRTC POST; the
+    // backend each was scored with goes in the note.
     const liveNote = (backend: string, effort: string) =>
-      "Creates a GPT-Live WebRTC session (SDP offer in, SDP answer out); the " +
+      "Open the GPT-Live primary WebSocket with connectOpenAiLive from " +
+      "@apicity/openai/realtime (or openai.ws.v1.live.sessions), send " +
+      'session.start { session: { model: "gpt-live-1", audio: { format } } }, ' +
+      "wait for session.started, stream base64 PCM with " +
+      "session.input_audio.append, then send session.close and read " +
+      "usage.seconds from session.closed; POST v1.live.sessions opens the " +
+      "same session over WebRTC (SDP offer in, SDP answer out), and the CLI " +
+      "describes the WS row with --method WS and does not open sessions. The " +
       "board scores gpt-live-1 delegating to a Responses backend: " +
       'session.delegation { type: "responses", responses: { model: ' +
       `"${backend}", reasoning: { effort: "${effort}" } } }. gpt-live-1 ` +
@@ -3491,19 +3501,43 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
       ["gpt-6.2-astra", "medium"],
       ["gpt-6.2-sol", "low"],
     ]) {
+      const delegation = {
+        type: "responses",
+        responses: { model: backend, reasoning: { effort } },
+      };
       expect(
         OpenAiLiveSessionCreateRequestSchema.safeParse({
-          session: {
-            model: "gpt-live-1",
-            delegation: {
-              type: "responses",
-              responses: { model: backend, reasoning: { effort } },
-            },
-          },
+          session: { model: "gpt-live-1", delegation },
           transport: { type: "webrtc", sdp: "v=0" },
         }).success
       ).toBe(true);
+      expect(
+        OpenAiLiveSessionStartEventSchema.safeParse({
+          type: "session.start",
+          session: {
+            model: "gpt-live-1",
+            audio: { format: { type: "audio/pcm", rate: 24000 } },
+            delegation,
+          },
+        }).success
+      ).toBe(true);
     }
+    // The websocket entries resolve to the WS row, not the POST row: a source
+    // check that accepts only the wss URL still reports no problem.
+    expect(
+      resolutionProblems(
+        "s2s",
+        {
+          "GPT-Live-1 (Astra, medium)": [liveRow("gpt-6.2-astra", "medium")],
+        },
+        {
+          ...ctx,
+          sourceHasUrl: (provider: string, fullUrl: string) =>
+            fullUrl === "wss://api.openai.com/v1/live/sessions" &&
+            ctx.sourceHasUrl(provider, fullUrl),
+        }
+      )
+    ).toEqual([]);
     expect(
       frontierPrice(s2s.endpointMap["GPT-Live-1 (Astra, medium)"][0])
     ).toEqual({

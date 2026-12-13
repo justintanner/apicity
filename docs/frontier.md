@@ -385,14 +385,26 @@ server callers connect with connectXaiRealtime from @apicity/xai/realtime (model
 Grok Voice 3.0: One-shot HTTP turn (audio_url in, WAV reply out) backed by xAI's
 Grok Voice agent; not a multi-turn WebSocket session.
 
-GPT-Live-1 (Astra, medium): Creates a GPT-Live WebRTC session (SDP offer in, SDP
-answer out); the board scores gpt-live-1 delegating to a Responses backend:
+GPT-Live-1 (Astra, medium): Open the GPT-Live primary WebSocket with
+connectOpenAiLive from @apicity/openai/realtime (or openai.ws.v1.live.sessions),
+send session.start { session: { model: "gpt-live-1", audio: { format } } }, wait
+for session.started, stream base64 PCM with session.input_audio.append, then
+send session.close and read usage.seconds from session.closed; POST
+v1.live.sessions opens the same session over WebRTC (SDP offer in, SDP answer
+out), and the CLI describes the WS row with --method WS and does not open
+sessions. The board scores gpt-live-1 delegating to a Responses backend:
 session.delegation { type: "responses", responses: { model: "gpt-6.2-astra",
 reasoning: { effort: "medium" } } }. gpt-live-1 shuts down 2027-06-01;
 gpt-live-1.1 replaces it.
 
-GPT-Live-1 (Sol, low): Creates a GPT-Live WebRTC session (SDP offer in, SDP
-answer out); the board scores gpt-live-1 delegating to a Responses backend:
+GPT-Live-1 (Sol, low): Open the GPT-Live primary WebSocket with
+connectOpenAiLive from @apicity/openai/realtime (or openai.ws.v1.live.sessions),
+send session.start { session: { model: "gpt-live-1", audio: { format } } }, wait
+for session.started, stream base64 PCM with session.input_audio.append, then
+send session.close and read usage.seconds from session.closed; POST
+v1.live.sessions opens the same session over WebRTC (SDP offer in, SDP answer
+out), and the CLI describes the WS row with --method WS and does not open
+sessions. The board scores gpt-live-1 delegating to a Responses backend:
 session.delegation { type: "responses", responses: { model: "gpt-6.2-sol",
 reasoning: { effort: "low" } } }. gpt-live-1 shuts down 2027-06-01; gpt-live-1.1
 replaces it.

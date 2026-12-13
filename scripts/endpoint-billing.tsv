@@ -1163,6 +1163,7 @@ openai	v1.uploads	POST	free		The pricing page has no Files row; storage bills on
 openai	v1.vectorStores	POST	accrual	gb-days	File search storage 0.10 USD per GB per day, first 1 GB free; storage accrues with no per-call amount	https://developers.openai.com/api/docs/pricing	2026-11-04
 openai	v1.vectorStores.files	POST	accrual	gb-days	File search storage 0.10 USD per GB per day, first 1 GB free; storage accrues with no per-call amount	https://developers.openai.com/api/docs/pricing	2026-11-04
 openai	v1.vectorStores.search	POST	unpriced	requests	No published per-call price for direct vector store search; file search tool call fees apply to the Responses API only; storage is billed separately per GB-day; ruling ac-4pxiai, no follow-up	https://developers.openai.com/api/docs/pricing	2026-11-04
+openai	v1.live.sessions	WS	accrual	seconds	WebSocket session: GPT-Live voice accrues per second at the active rate while the session runs (standby is WebRTC-only), and session.closed states usage.seconds; backend Responses calls bill separately	https://developers.openai.com/api/docs/guides/voice-latency-cost	2026-12-13
 openf1	v1.carData	GET	free		Docs: OpenF1 is free for everyone for historical data	https://openf1.org/	2026-11-04
 openf1	v1.championshipDrivers	GET	free		Docs: OpenF1 is free for everyone for historical data	https://openf1.org/	2026-11-04
 openf1	v1.championshipTeams	GET	free		Docs: OpenF1 is free for everyone for historical data	https://openf1.org/	2026-11-04

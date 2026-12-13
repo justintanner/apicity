@@ -1,0 +1,46 @@
+{
+  "source": "wss://api.openai.com/v1/live/sessions",
+  "capturedOn": "2026-12-13",
+  "model": "gpt-live-404",
+  "audio": null,
+  "timeline": [
+    {
+      "send": {
+        "type": "session.start",
+        "event_id": "evt_start",
+        "session": {
+          "model": "gpt-live-404"
+        }
+      }
+    },
+    {
+      "receive": {
+        "type": "error",
+        "event_id": "event_9ccd00cf-250f-4acb-86e3-1a19414e9db2",
+        "error": {
+          "type": "invalid_request_error",
+          "code": "invalid_model",
+          "message": "Model \"gpt-live-404\" is not supported in realtime mode."
+        }
+      }
+    },
+    {
+      "error": {
+        "message": "Live session closed with code 1006",
+        "status": 502,
+        "body": {
+          "closeCode": 1006,
+          "reason": ""
+        }
+      }
+    },
+    {
+      "close": {
+        "by": "server",
+        "code": 1006,
+        "reason": ""
+      }
+    }
+  ],
+  "scrubbed": []
+}

@@ -6,6 +6,20 @@ const source = {
 };
 
 export const anthropic: Record<string, ModelPricing> = {
+  "claude-fable-5-2": {
+    kind: "tokens",
+    rate: {
+      input: 8,
+      output: 40,
+      cacheRead: 0.2,
+      cacheWrite5m: 10,
+      cacheWrite1h: 16,
+    },
+    source: {
+      url: source.url,
+      asOf: "2026-12-13",
+    },
+  },
   "claude-fable-5-1": {
     kind: "tokens",
     rate: {

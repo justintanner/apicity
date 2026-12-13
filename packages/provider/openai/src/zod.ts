@@ -522,8 +522,18 @@ export const OpenAiResponseTextFormatSchema = z.object({
   ]),
 });
 
+// Supported effort levels are model-dependent across OpenAI reasoning models
+// (https://developers.openai.com/api/reference/resources/responses/methods/create
+// and https://developers.openai.com/api/docs/guides/reasoning, read
+// 2026-12-13); gpt-6.3-astra supports low, medium, high, xhigh, and max.
+export const OpenAiResponseReasoningEffortSchema = z
+  .enum(["none", "minimal", "low", "medium", "high", "xhigh", "max"])
+  .describe(
+    "Model-dependent reasoning effort; gpt-6.3-astra supports low, medium, high, xhigh, and max."
+  );
+
 export const OpenAiResponseReasoningSchema = z.object({
-  effort: z.enum(["low", "medium", "high"]).optional(),
+  effort: OpenAiResponseReasoningEffortSchema.optional(),
   summary: z.enum(["auto", "concise", "detailed"]).nullable().optional(),
 });
 
@@ -1788,6 +1798,9 @@ export type OpenAiResponseCodeInterpreterTool = z.infer<
 export type OpenAiResponseTool = z.infer<typeof OpenAiResponseToolSchema>;
 export type OpenAiResponseTextFormat = z.infer<
   typeof OpenAiResponseTextFormatSchema
+>;
+export type OpenAiResponseReasoningEffort = z.infer<
+  typeof OpenAiResponseReasoningEffortSchema
 >;
 export type OpenAiResponseReasoning = z.infer<
   typeof OpenAiResponseReasoningSchema

@@ -156,6 +156,7 @@ export type {
   OpenAiResponseFileSearchTool,
   OpenAiResponseCodeInterpreterTool,
   OpenAiResponseTextFormat,
+  OpenAiResponseReasoningEffort,
   OpenAiResponseReasoning,
   OpenAiResponseOutputItem,
   OpenAiResponseAccessPrograms,

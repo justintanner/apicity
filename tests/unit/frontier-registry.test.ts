@@ -51,7 +51,9 @@ import {
 } from "@apicity/fal/zod";
 import {
   GOOGLE_INTERACTION_MODELS,
+  GOOGLE_TTS_MODELS,
   GoogleBidiGenerateContentSetupMessageSchema,
+  GoogleGenerateContentRequestSchema,
   GoogleLiveModelSchema,
   googleLiveModelName,
 } from "@apicity/google";
@@ -1269,6 +1271,26 @@ function liveRegistry() {
         entry.dotPath === "api.v1.jobs.createTask"
       ) {
         return type === "tts" && kieTts.has(entry.modelId);
+      }
+      // https://docs.cloud.google.com/gemini/platform/models/gemini/3-8-flash-tts
+      // (read 2026-12-13) serves Gemini TTS on global generateContent with
+      // responseModalities ["AUDIO"] and speechConfig.voiceConfig.voice.
+      if (
+        entry.provider === "google" &&
+        entry.dotPath ===
+          "v1.projects.locations.global.publishers.google.models.generateContent"
+      ) {
+        return (
+          type === "tts" &&
+          (GOOGLE_TTS_MODELS as readonly string[]).includes(entry.modelId) &&
+          GoogleGenerateContentRequestSchema.safeParse({
+            contents: [{ role: "user", parts: [{ text: "frontier" }] }],
+            generationConfig: {
+              responseModalities: ["AUDIO"],
+              speechConfig: { voiceConfig: { voice: "Kore" } },
+            },
+          }).success
+        );
       }
       if (
         entry.provider === "elevenlabs" &&
@@ -2507,6 +2529,12 @@ describe("frontier speech snapshots", () => {
         provider: "kie",
         dotPath: "api.v1.jobs.createTask",
         modelId: "google/gemini-3-8-flash-tts",
+      },
+      {
+        provider: "google",
+        dotPath:
+          "v1.projects.locations.global.publishers.google.models.generateContent",
+        modelId: "gemini-3.8-flash-tts",
       },
     ]);
 

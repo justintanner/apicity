@@ -285,9 +285,9 @@ describe("Kie pricing reconciliation", () => {
     expect(inventory.models).toHaveLength(196);
     expect(inventory.descriptors).toHaveLength(196);
     expect(inventory.guards).toHaveLength(196);
-    expect(inventory.pricingKeys).toHaveLength(261);
-    expect(inventory.slugKeys).toHaveLength(263);
-    expect(inventory.displayKeys).toHaveLength(263);
+    expect(inventory.pricingKeys).toHaveLength(262);
+    expect(inventory.slugKeys).toHaveLength(264);
+    expect(inventory.displayKeys).toHaveLength(264);
     expect(inventory.endpoints).toHaveLength(79);
     expect(
       inventory.endpoints.filter((entry) => entry.method === "POST")
@@ -412,9 +412,9 @@ describe("Kie pricing reconciliation", () => {
       rows: 483,
       models: 196,
       endpoints: 79,
-      pricingKeys: 261,
-      slugs: 263,
-      displays: 263,
+      pricingKeys: 262,
+      slugs: 264,
+      displays: 264,
       zeroUnclassifiedRows: true,
       zeroUnclassifiedApiCityKeys: true,
     });
@@ -429,7 +429,7 @@ describe("Kie pricing reconciliation", () => {
     );
 
     expect(manifest.apiCity.schemaWithoutPricing).toHaveLength(4);
-    expect(manifest.apiCity.pricingOnly).toHaveLength(69);
+    expect(manifest.apiCity.pricingOnly).toHaveLength(70);
     expect(manifest.inventory.baseline).toEqual({
       models: 127,
       pricingKeys: 135,
@@ -441,11 +441,11 @@ describe("Kie pricing reconciliation", () => {
     });
     expect(manifest.inventory.final).toEqual({
       models: 196,
-      pricingKeys: 261,
-      slugKeys: 263,
-      displayKeys: 263,
+      pricingKeys: 262,
+      slugKeys: 264,
+      displayKeys: 264,
       schemaWithoutPricing: 4,
-      pricingOnly: 69,
+      pricingOnly: 70,
       endpoints: 79,
     });
     expect(implemented.length).toBeGreaterThan(0);
@@ -1446,11 +1446,11 @@ describe("Kie pricing reconciliation", () => {
     expect(markdown).toContain("## Runtime Variant Coverage");
     expect(markdown).toContain("| Schema model IDs | 127 | 196 |");
     expect(markdown).toContain("| Documented endpoints | 71 | 79 |");
-    expect(markdown).toContain("| Runtime pricing keys | 135 | 261 |");
+    expect(markdown).toContain("| Runtime pricing keys | 135 | 262 |");
     expect(markdown).toContain("| Schema-without-pricing inventory | 23 | 4 |");
-    expect(markdown).toContain("| Pricing-only inventory | 31 | 69 |");
-    expect(markdown).toContain("| Slug keys | 137 | 263 |");
-    expect(markdown).toContain("| Display keys | 137 | 263 |");
+    expect(markdown).toContain("| Pricing-only inventory | 31 | 70 |");
+    expect(markdown).toContain("| Slug keys | 137 | 264 |");
+    expect(markdown).toContain("| Display keys | 137 | 264 |");
     expect(markdown).toContain("Zero unclassified raw rows");
     expect(markdown).toContain("Zero unclassified ApiCity keys");
   });

@@ -181,6 +181,7 @@ export const MODEL_SLUGS = {
 
     // Chat — token billed from declared counts (ac-08tkob). Hyphenated
     // minor versions use "p", the same way seedance-2-5 is sd2p5.
+    "gpt-6-3-astra": "gpt6p3astra",
     "gpt-6-1-sol": "gpt6p1sol",
     "claude-haiku-5-5": "haiku5p5",
     "gpt-6-1-terra": "gpt6p1terra",
@@ -1470,6 +1471,7 @@ export const MODEL_DISPLAY = {
     "google/gemini-3-8-flash-tts": "Gemini 3.8 Flash TTS",
     "google/gemini-3-8-flash-lite-tts": "Gemini 3.8 Flash Lite TTS",
 
+    "gpt-6-3-astra": "GPT-6.3 Astra",
     "gpt-6-1-sol": "GPT-6.1 Sol",
     "claude-haiku-5-5": "Claude Haiku 5.5",
     "gpt-6-1-terra": "GPT-6.1 Terra",

@@ -4262,6 +4262,74 @@ describe("kie stale-family refresh (REQ-004)", () => {
     expect(result.breakdown.inputUsdPerMillion).toBeUndefined();
   });
 
+  // Public pricing feed read 2026-12-13 (archived in chat-models-2026-12-13.json).
+  // Input 480 ($2.40), Cached Input 24 ($0.12), Cache Writes 600 ($3.00),
+  // Output 2,400 ($12.00) credits / 1M tokens.
+  it("prices gpt-6-3-astra from declared token counts", () => {
+    const model = "gpt-6-3-astra";
+    expect(PRICING.kie[model]).toEqual({
+      kind: "tokens",
+      rate: { input: 2.4, output: 12, cacheRead: 0.12, cacheWrite: 3 },
+      source: { url: "https://kie.ai/gpt-6-3-astra", asOf: "2026-12-13" },
+    });
+
+    const priced = kieEstimate(
+      { model, input: "ping" },
+      {
+        costHints: {
+          inputTokens: 1_000_000,
+          cacheReadInputTokens: 100_000,
+          cacheWriteInputTokens: 50_000,
+          outputTokens: 1_000_000,
+        },
+      }
+    );
+    // 850k uncached × $2.40 + 100k cached × $0.12 + 50k writes × $3.00
+    // + 1M output × $12.00
+    expect(priced.usd).toBeCloseTo(0.85 * 2.4 + 0.1 * 0.12 + 0.05 * 3 + 12, 10);
+    expect(priced.source).toBe("declared-tokens+table");
+    expect(priced.warnings).toEqual([]);
+    expect(priced.breakdown.cacheReadInputTokens).toBe(100_000);
+    expect(priced.breakdown.cacheWriteInputTokens).toBe(50_000);
+    expect(priced.breakdown.cacheReadUsdPerMillion).toBe(0.12);
+    expect(priced.breakdown.cacheWriteUsdPerMillion).toBe(3);
+    expect(priced.rateAsOf).toBe("2026-12-13");
+  });
+
+  it("fails closed on gpt-6-3-astra without cache counts", () => {
+    const model = "gpt-6-3-astra";
+    const result = kieEstimate(
+      { model },
+      { costHints: { inputTokens: 100, outputTokens: 20 } }
+    );
+    expect(result.usd).toBe(0);
+    expect(result.warnings.join(" ")).toContain(
+      "costHints.cacheReadInputTokens"
+    );
+    expect(result.warnings.join(" ")).toContain(
+      "costHints.cacheWriteInputTokens"
+    );
+    expect(result.breakdown.inputUsdPerMillion).toBeUndefined();
+  });
+
+  it("fails closed when gpt-6-3-astra cache counts exceed input tokens", () => {
+    const model = "gpt-6-3-astra";
+    const result = kieEstimate(
+      { model },
+      {
+        costHints: {
+          inputTokens: 10,
+          cacheReadInputTokens: 8,
+          cacheWriteInputTokens: 8,
+          outputTokens: 1,
+        },
+      }
+    );
+    expect(result.usd).toBe(0);
+    expect(result.warnings.join(" ")).toContain("exceed");
+    expect(result.breakdown.inputUsdPerMillion).toBeUndefined();
+  });
+
   it("never derives Gemini TTS tokens from the request text", () => {
     // A very long text must not change the estimate: the payload is not a
     // token source for these models, by design.

@@ -11041,15 +11041,17 @@ const KieOpenAiModelAliasSchema = z
 // The GPT-6 ids come from kie's docs, each page documenting this same path
 // with a one-id `model` enum: https://docs.kie.ai/market/chat/gpt-6-astra,
 // https://docs.kie.ai/market/chat/gpt-6-luna,
-// https://docs.kie.ai/market/chat/gpt-6-sol and
-// https://docs.kie.ai/market/chat/gpt-6-1-sol (read 2026-10-22). Requests
-// send `gpt-6-1-sol`; responses report the dotted `gpt-6.1-sol`.
-// gpt-6-astra and gpt-6-1-sol are backed by recorded completed responses
-// (kie/gpt-6-astra-responses, recorded 2026-09-27; kie/gpt-6-1-sol-responses,
-// recorded 2026-10-22). gpt-6-luna and gpt-6-sol rest on those docs pages
-// and the kie.ai/gpt-6-sol-and-luna product page alone; neither was called
-// live. All four match the alias grammar too, so listing them adds
-// autocomplete only.
+// https://docs.kie.ai/market/chat/gpt-6-sol,
+// https://docs.kie.ai/market/chat/gpt-6-1-sol (read 2026-10-22), and
+// https://docs.kie.ai/market/chat/gpt-6-3-astra (read 2026-12-13). Requests
+// send `gpt-6-1-sol` / `gpt-6-3-astra`; responses report the dotted
+// `gpt-6.1-sol` / `gpt-6.3-astra`. gpt-6-astra, gpt-6-1-sol and gpt-6-3-astra
+// are backed by recorded completed responses (kie/gpt-6-astra-responses,
+// recorded 2026-09-27; kie/gpt-6-1-sol-responses, recorded 2026-10-22;
+// kie/gpt-6-3-astra-responses, recorded 2026-12-13). gpt-6-luna and gpt-6-sol
+// rest on those docs pages and the kie.ai/gpt-6-sol-and-luna product page
+// alone; neither was called live. All five match the alias grammar too, so
+// listing them adds autocomplete only.
 export const KIE_RESPONSES_MODELS = [
   "gpt-5-4",
   "gpt-5-5",
@@ -11060,6 +11062,7 @@ export const KIE_RESPONSES_MODELS = [
   "gpt-6-luna",
   "gpt-6-sol",
   "gpt-6-1-sol",
+  "gpt-6-3-astra",
 ] as const;
 
 export const KieResponsesModelSchema = z
@@ -11071,6 +11074,7 @@ export const KieResponsesReasoningEffortSchema = z.enum([
   "medium",
   "high",
   "xhigh",
+  "max",
 ]);
 
 export const KieResponsesMessageRoleSchema = z.enum([

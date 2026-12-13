@@ -75,6 +75,18 @@ describe("Google Nano Banana 2.1 schemas and global project route", () => {
     ).toBe(false);
   });
 
+  it("accepts thinkingLevel XHIGH (gemini-4-neon) and keeps the enum closed", () => {
+    expect(
+      GoogleGenerateContentRequestSchema.safeParse({
+        contents: [{ role: "user", parts: [{ text: "17 * 23?" }] }],
+        generationConfig: { thinkingConfig: { thinkingLevel: "XHIGH" } },
+      }).success
+    ).toBe(true);
+    expect(
+      GoogleThinkingConfigSchema.safeParse({ thinkingLevel: "xhigh" }).success
+    ).toBe(false);
+  });
+
   it("enforces the 14 input-image limit for gemini-nano-banana-2.1 before fetch", async () => {
     let called = false;
     const google = createGoogle({
@@ -571,6 +583,25 @@ describe("Google Vertex Interactions API schemas and global routes", () => {
     expect(GOOGLE_INTERACTION_MODELS).toContain(
       "gemini-omni-1.1-flash-preview"
     );
+  });
+
+  it("lists gemini-4-neon and accepts generation_config.thinking_level xhigh", () => {
+    expect(GOOGLE_INTERACTION_MODELS).toContain("gemini-4-neon");
+    const request = {
+      model: "gemini-4-neon",
+      store: false,
+      input: "Design a lock-free ring buffer in Rust.",
+      generation_config: { thinking_level: "xhigh" },
+    };
+    expect(
+      GoogleInteractionCreateRequestSchema.safeParse(request).success
+    ).toBe(true);
+    expect(
+      GoogleInteractionCreateRequestSchema.safeParse({
+        ...request,
+        generation_config: { thinking_level: "XHIGH" },
+      }).success
+    ).toBe(false);
   });
 
   it("validates Gemini Omni 1.2/1.1 video generation, edit, delivery, and limit rules", () => {

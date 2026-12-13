@@ -2217,7 +2217,15 @@ export const FRONTIER = {
         model: "Gemini Transcribe 1",
         creator: "Google",
         score: 2.18,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "google",
+            dotPath:
+              "v1.projects.locations.publishers.google.models.generateContent",
+            modelId: "gemini-transcribe-1",
+            note: 'Vertex regional generateContent on multi-region location "us" or "eu" only (routed to aiplatform.{us,eu}.rep.googleapis.com; locations/global and single regions return 404). Accepts x-goog-api-key or OAuth2 Bearer. Lists at $1.25/1M audio input tokens (~25 tok/s) and $7.50/1M text output tokens (actual counts in usageMetadata).',
+          },
+        ],
       },
       {
         rank: 10,

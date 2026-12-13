@@ -5911,6 +5911,20 @@ export const CALL_SHAPES: Record<string, CallShape> = {
       injected: [],
       derived: ["region"],
     },
+  "google\tPOST\tv1.projects.locations.publishers.google.models.generateContent":
+    {
+      provider: "google",
+      method: "POST",
+      dotPath: "v1.projects.locations.publishers.google.models.generateContent",
+      positional: [
+        { placeholder: "project", param: "project", optional: false },
+        { placeholder: "location", param: "location", optional: false },
+        { placeholder: "model", param: "model", optional: false },
+      ],
+      fields: [],
+      injected: [],
+      derived: ["region"],
+    },
   "google\tPOST\tv1.projects.locations.publishers.google.models.predictLongRunning":
     {
       provider: "google",

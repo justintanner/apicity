@@ -1328,6 +1328,12 @@ describe("fal display-only names (ac-j3d6ki.6)", () => {
     expect(modelDisplay("google", "gemini-omni-1.1-flash-preview")).toBe(
       "Gemini Omni 1.1 Flash"
     );
+    expect(modelSlug("google", "gemini-transcribe-1")).toBe(
+      "geminitranscribe1"
+    );
+    expect(modelDisplay("google", "gemini-transcribe-1")).toBe(
+      "Gemini Transcribe 1"
+    );
     expect(modelSlug("google", "gemini-transcribe-live-1")).toBe(
       "geminitranscribelive1"
     );

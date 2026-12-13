@@ -246,6 +246,46 @@ function isPlaceholder(segment: string): boolean {
   return segment.startsWith("{") && segment.endsWith("}");
 }
 
+function matchesSegment(
+  patternSegment: string,
+  actualSegment: string | undefined
+): boolean {
+  if (actualSegment === undefined) return false;
+  if (actualSegment === patternSegment) return true;
+  if (!/\{[^}]+\}/.test(patternSegment)) return false;
+  const re = new RegExp(
+    `^${escapeRegExp(patternSegment).replace(/\\\{[^}]+\\\}/g, "[^/]+")}$`
+  );
+  return re.test(actualSegment);
+}
+
+function matchesContiguousSegmentPattern(
+  pattern: string[],
+  haystack: string[]
+): boolean {
+  if (pattern.length === 0) return true;
+  const requiredCount = pattern.filter((s) => !isPlaceholder(s)).length;
+  if (requiredCount > haystack.length) return false;
+  for (let start = 0; start <= haystack.length; start++) {
+    let indexes = new Set([start]);
+    for (const segment of pattern) {
+      const nextIndexes = new Set<number>();
+      for (const index of indexes) {
+        if (isPlaceholder(segment)) {
+          nextIndexes.add(index);
+          if (index < haystack.length) nextIndexes.add(index + 1);
+        } else if (matchesSegment(segment, haystack[index])) {
+          nextIndexes.add(index + 1);
+        }
+      }
+      indexes = nextIndexes;
+      if (indexes.size === 0) break;
+    }
+    if (indexes.size > 0) return true;
+  }
+  return false;
+}
+
 function isContiguousSubsequence(
   needle: string[],
   haystack: string[]
@@ -259,7 +299,7 @@ function isContiguousSubsequence(
     start++
   ) {
     for (let i = 0; i < needle.length; i++) {
-      if (haystack[start + i] !== needle[i]) continue outer;
+      if (!matchesSegment(haystack[start + i], needle[i])) continue outer;
     }
     return true;
   }
@@ -290,13 +330,14 @@ function matchLenient(entry: HarEntry, row: EndpointDocRow): boolean {
   }
 
   const harSegments = pathSegments(entry.request.url);
-  const rowSegments = pathSegments(row.fullUrl).filter(
+  const rawRowSegments = pathSegments(row.fullUrl);
+  const rowSegments = rawRowSegments.filter(
     (segment) => !isPlaceholder(segment)
   );
   if (rowSegments.length === 0) return harSegments.length === 0;
 
   return (
-    isContiguousSubsequence(rowSegments, harSegments) ||
+    matchesContiguousSegmentPattern(rawRowSegments, harSegments) ||
     isContiguousSubsequence(harSegments, rowSegments)
   );
 }

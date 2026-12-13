@@ -274,6 +274,93 @@ export const GoogleSpeechMetadataSchema = z
   })
   .passthrough();
 
+// Gemini Transcribe 1 on Vertex regional generateContent (multi-regions "us"
+// and "eu"), from the Vertex model page
+// (https://cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/transcribe-1)
+// and aiplatform v1 discovery document (revision 20261209:
+// AudioTranscriptionConfig, AudioTranscription, AudioTranscriptionWordInfo).
+// The model is a path parameter, so this list is reference only; the route
+// accepts any model id.
+export const GOOGLE_TRANSCRIBE_MODELS = ["gemini-transcribe-1"] as const;
+
+export const GoogleAudioTranscriptionModeSchema = z
+  .enum(["VERBATIM", "SMART"])
+  .describe(
+    'Transcription mode for gemini-transcribe-1 ("VERBATIM" default, or "SMART" for disfluency removal, light grammatical cleanup, automatic formatting, and voice-edited sourceText). wordTimestamp and diarization are incompatible with "SMART".'
+  );
+
+export const GoogleAudioTranscriptionConfigSchema = z
+  .object({
+    mode: GoogleAudioTranscriptionModeSchema.optional(),
+    wordTimestamp: z
+      .boolean()
+      .optional()
+      .describe("Enable force-aligned word-level timestamps in VERBATIM mode."),
+    diarization: z
+      .boolean()
+      .optional()
+      .describe(
+        "Enable speaker diarization in VERBATIM mode (up to 15 minutes of audio)."
+      ),
+    languageCodes: z
+      .array(z.string().min(1))
+      .optional()
+      .describe(
+        'BCP-47 language code hints (e.g. ["en-US", "es-ES"]). Omit or pass empty for automatic detection across 85+ languages.'
+      ),
+    customVocabulary: z
+      .array(z.string().min(1))
+      .optional()
+      .describe(
+        "Custom vocabulary phrases to bias speech recognition toward specific terms."
+      ),
+    sourceText: z
+      .string()
+      .optional()
+      .describe(
+        'Source text to edit or rewrite via voice instructions in "SMART" mode.'
+      ),
+  })
+  .passthrough()
+  .superRefine((value, ctx) => {
+    if (value.mode === "SMART") {
+      if (value.wordTimestamp === true) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["wordTimestamp"],
+          message: 'wordTimestamp is incompatible with mode "SMART"',
+        });
+      }
+      if (value.diarization === true) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["diarization"],
+          message: 'diarization is incompatible with mode "SMART"',
+        });
+      }
+    }
+  })
+  .describe(
+    `Speech recognition configuration for ${GOOGLE_TRANSCRIBE_MODELS.join(", ")} on Vertex regional generateContent (locations "us" or "eu").`
+  );
+
+export const GoogleAudioTranscriptionWordInfoSchema = z
+  .object({
+    word: z.string().optional(),
+    startOffset: z.string().optional(),
+    endOffset: z.string().optional(),
+  })
+  .passthrough();
+
+export const GoogleAudioTranscriptionSchema = z
+  .object({
+    text: z.string().optional(),
+    languageCode: z.string().optional(),
+    speakerLabel: z.string().optional(),
+    words: z.array(GoogleAudioTranscriptionWordInfoSchema).optional(),
+  })
+  .passthrough();
+
 export const GooglePartSchema = z
   .object({
     text: z.string().optional(),
@@ -287,6 +374,8 @@ export const GooglePartSchema = z
     imageMetadata: GoogleImageMetadataSchema.optional(),
     // Gemini TTS turn-level speaker and style, set alongside `text`.
     speechMetadata: GoogleSpeechMetadataSchema.optional(),
+    // Gemini Transcribe 1 structured transcription output on response parts.
+    audioTranscription: GoogleAudioTranscriptionSchema.optional(),
   })
   .passthrough();
 
@@ -316,6 +405,7 @@ export const GoogleGenerationConfigSchema = z
     imageConfig: GoogleImageConfigSchema.optional(),
     thinkingConfig: GoogleThinkingConfigSchema.optional(),
     speechConfig: GoogleSpeechConfigSchema.optional(),
+    audioTranscriptionConfig: GoogleAudioTranscriptionConfigSchema.optional(),
     seed: z.number().int().optional(),
   })
   .passthrough();
@@ -1177,6 +1267,18 @@ export type GoogleTextNormalization = z.infer<
 >;
 export type GoogleSpeechConfig = z.infer<typeof GoogleSpeechConfigSchema>;
 export type GoogleSpeechMetadata = z.infer<typeof GoogleSpeechMetadataSchema>;
+export type GoogleAudioTranscriptionMode = z.infer<
+  typeof GoogleAudioTranscriptionModeSchema
+>;
+export type GoogleAudioTranscriptionConfig = z.infer<
+  typeof GoogleAudioTranscriptionConfigSchema
+>;
+export type GoogleAudioTranscriptionWordInfo = z.infer<
+  typeof GoogleAudioTranscriptionWordInfoSchema
+>;
+export type GoogleAudioTranscription = z.infer<
+  typeof GoogleAudioTranscriptionSchema
+>;
 export type GoogleGenerationConfig = z.infer<
   typeof GoogleGenerationConfigSchema
 >;

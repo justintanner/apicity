@@ -3,6 +3,7 @@ import type {
   GoogleCountTokensRequest,
   GoogleFetchPredictOperationRequest,
   GoogleGenerateContentRequest,
+  GoogleGenerateContentRequestSchema,
   GoogleInteractionCreateRequest,
   GooglePredictLongRunningRequest,
   GoogleRetrieveUserQuotaRequest,
@@ -41,6 +42,10 @@ export type {
   GoogleTextNormalization,
   GoogleSpeechConfig,
   GoogleSpeechMetadata,
+  GoogleAudioTranscriptionMode,
+  GoogleAudioTranscriptionConfig,
+  GoogleAudioTranscriptionWordInfo,
+  GoogleAudioTranscription,
   GoogleFunctionDeclaration,
   GoogleTool,
   GoogleToolConfig,
@@ -188,6 +193,17 @@ export interface GoogleProjectGenerateContentMethod {
   schema: z.ZodType<GoogleGenerateContentRequest>;
 }
 
+export interface GoogleProjectLocationGenerateContentMethod {
+  (
+    project: string,
+    location: string,
+    model: string,
+    req: GoogleGenerateContentRequest,
+    signal?: AbortSignal
+  ): Promise<GoogleGenerateContentResponse>;
+  schema: typeof GoogleGenerateContentRequestSchema;
+}
+
 export interface GoogleInteractionModalityTokens {
   modality?: string;
   tokens?: number;
@@ -323,6 +339,7 @@ export interface GooglePostV1ProjectsLocationsGlobalNamespace {
 }
 
 export interface GooglePostV1ProjectsLocationsPublishersGoogleModelsNamespace {
+  generateContent: GoogleProjectLocationGenerateContentMethod;
   predictLongRunning: GoogleProjectPredictLongRunningMethod;
   fetchPredictOperation: GoogleProjectFetchPredictOperationMethod;
 }

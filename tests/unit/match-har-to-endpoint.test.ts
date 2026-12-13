@@ -74,3 +74,60 @@ describe("fal queue endpoint ids", () => {
     expect(findMatchingRow(entry, catalog)).toBe(row);
   });
 });
+
+describe("google multi-region rep hosts and partial-placeholder lenient matching", () => {
+  it.each([
+    [
+      "https://aiplatform.us.rep.googleapis.com/v1/projects/477314613503/locations/us/publishers/google/models/gemini-transcribe-1:generateContent",
+      "v1.projects.locations.publishers.google.models.generateContent",
+    ],
+    [
+      "https://aiplatform.eu.rep.googleapis.com/v1/projects/p/locations/eu/publishers/google/models/gemini-transcribe-1:generateContent",
+      "v1.projects.locations.publishers.google.models.generateContent",
+    ],
+    [
+      "https://aiplatform.us.rep.googleapis.com/v1/projects/p/locations/us/publishers/google/models/veo-3.1-lite-generate-001:predictLongRunning",
+      "v1.projects.locations.publishers.google.models.predictLongRunning",
+    ],
+    [
+      "https://aiplatform.us.rep.googleapis.com/v1/projects/p/locations/us/publishers/google/models/veo-3.1-lite-generate-001:fetchPredictOperation",
+      "v1.projects.locations.publishers.google.models.fetchPredictOperation",
+    ],
+  ])("matches rep-host POST %s leniently to google %s", (url, dotPath) => {
+    const entry = harEntry(url, "POST");
+    const row = catalogRow("google", "POST", dotPath);
+
+    expect(matchHarEntryStrict(entry, row)).toBe(false);
+    expect(findMatchingRow(entry, catalog, { provider: "google" })).toBe(row);
+  });
+
+  it("keeps locations/global and express-mode generateContent on their strict rows", () => {
+    const globalEntry = harEntry(
+      "https://aiplatform.googleapis.com/v1/projects/477314613503/locations/global/publishers/google/models/gemini-3.8-flash-tts:generateContent",
+      "POST"
+    );
+    const globalRow = catalogRow(
+      "google",
+      "POST",
+      "v1.projects.locations.global.publishers.google.models.generateContent"
+    );
+    expect(matchHarEntryStrict(globalEntry, globalRow)).toBe(true);
+    expect(findMatchingRow(globalEntry, catalog, { provider: "google" })).toBe(
+      globalRow
+    );
+
+    const expressEntry = harEntry(
+      "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent",
+      "POST"
+    );
+    const expressRow = catalogRow(
+      "google",
+      "POST",
+      "v1.publishers.google.models.generateContent"
+    );
+    expect(matchHarEntryStrict(expressEntry, expressRow)).toBe(true);
+    expect(findMatchingRow(expressEntry, catalog, { provider: "google" })).toBe(
+      expressRow
+    );
+  });
+});

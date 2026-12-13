@@ -67,7 +67,7 @@ describe("apicity frontier", () => {
       expect(line).toMatch(/\selo$/);
     }
     expect(table).toMatch(
-      /^stt\s+speech-to-text\s+AA-WER v2\.2\s+2026-12-11\s+3\/10\s+wer \(%\)$/m
+      /^stt\s+speech-to-text\s+AA-WER v2\.2\s+2026-12-11\s+4\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
       /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+2026-12-11\s+3\/10\s+wer \(%\)$/m
@@ -107,7 +107,7 @@ describe("apicity frontier", () => {
       metric: { key: "elo", label: "Elo", higherIsBetter: true },
     });
     expect(envelope.data.find((row) => row.type === "stt")).toMatchObject({
-      models: "3/10",
+      models: "4/10",
       metric: {
         key: "wer",
         label: "WER (%)",
@@ -174,8 +174,11 @@ describe("apicity frontier", () => {
     expect(table).toMatch(
       /^8\s+Scribe v2\s+2\.18%\s+wavespeed\s+api\.v3\.elevenlabs\.scribeV2\s+-\s+0\.0001666667-0\.0002 USD\/s\s+no$/m
     );
+    expect(table).toMatch(
+      /^9\s+Gemini Transcribe 1\s+2\.18%\s+google\s+v1\.projects\.locations\.publishers\.google\.models\.generateContent\s+gemini-transcribe-1\s+-\s+no$/m
+    );
     expect(table).toContain(
-      "not yet in apicity: MAI-Transcribe-2.5, Xing Audio ASR, MAI-Transcribe-2, Zoom Scribe V2.1 Pro, Voxtral Small Transcribe 3, Gemini Transcribe 1, Voxtral Mini Transcribe 3"
+      "not yet in apicity: MAI-Transcribe-2.5, Xing Audio ASR, MAI-Transcribe-2, Zoom Scribe V2.1 Pro, Voxtral Small Transcribe 3, Voxtral Mini Transcribe 3"
     );
 
     const json = capture();
@@ -201,7 +204,7 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(6);
+    expect(envelope.data).toHaveLength(7);
     for (const row of envelope.data) {
       expect(row.metric).toBe("wer");
       expect(row).not.toHaveProperty("elo");
@@ -272,6 +275,15 @@ describe("apicity frontier", () => {
         min: 0.0001666667,
         max: 0.0002,
       }),
+    });
+    expect(envelope.data[6]).toMatchObject({
+      rank: 9,
+      model: "Gemini Transcribe 1",
+      score: 2.18,
+      provider: "google",
+      dotPath: "v1.projects.locations.publishers.google.models.generateContent",
+      modelId: "gemini-transcribe-1",
+      price: null,
     });
   });
 

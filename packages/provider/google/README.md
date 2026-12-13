@@ -122,7 +122,7 @@ for the message reference and session limits.
 
 ## API Reference
 
-10 endpoints across 4 groups. Each method mirrors an upstream URL path.
+11 endpoints across 4 groups. Each method mirrors an upstream URL path.
 
 ### google
 
@@ -226,6 +226,50 @@ Source: [`packages/provider/google/src/google.ts`](src/google.ts)
 </details>
 
 <details>
+<summary><code>POST</code> <b><code>google.v1.projects.locations.publishers.google.models.generateContent</code></b></summary>
+
+<code>POST https://{region}-aiplatform.googleapis.com/v1/projects/{project}/locations/{location}/publishers/google/models/{model}:generateContent</code>
+
+Cost tier: <code>expensive</code>
+
+[Upstream docs ↗](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/reference/rest/v1/projects.locations.publishers.models/generateContent)
+
+Project-scoped regional and multi-region Vertex AI `generateContent` route, required by multi-region-only models such as `gemini-transcribe-1` (which returns 404 on `locations/global` and single regions). Routes `us` and `eu` to `aiplatform.{location}.rep.googleapis.com`, single regions (such as `us-central1`) to `{location}-aiplatform.googleapis.com`, and `global` to `aiplatform.googleapis.com` unless `baseURL` is overridden. Accepts `x-goog-api-key` or OAuth2 Bearer auth via `oauthToken`. For `gemini-transcribe-1`, pass inline or GCS audio parts and optional `generationConfig.audioTranscriptionConfig` (`mode` `VERBATIM` or `SMART`, `wordTimestamp`, `diarization`, `languageCodes`, `customVocabulary`, `sourceText`; `wordTimestamp` and `diarization` are refused with `SMART`); lists at $1.25/1M audio input tokens (~25 tok/s) and $7.50/1M text output tokens (`usageMetadata`).
+
+```typescript
+const res = await google.post.v1.projects.locations.publishers.google.models.generateContent(
+  "your-project-id",
+  "us",
+  "gemini-transcribe-1",
+  {
+    contents: [
+      {
+        role: "user",
+        parts: [
+          {
+            inlineData: {
+              mimeType: "audio/wav",
+              data: "<base64-encoded-wav>",
+            },
+          },
+        ],
+      },
+    ],
+    generationConfig: {
+      audioTranscriptionConfig: {
+        mode: "VERBATIM",
+        wordTimestamp: true,
+      },
+    },
+  }
+);
+```
+
+Source: [`packages/provider/google/src/google.ts`](src/google.ts)
+
+</details>
+
+<details>
 <summary><code>POST</code> <b><code>google.v1.projects.locations.publishers.google.models.predictLongRunning</code></b></summary>
 
 <code>POST https://{region}-aiplatform.googleapis.com/v1/projects/{project}/locations/{location}/publishers/google/models/{model}:predictLongRunning</code>
@@ -234,7 +278,7 @@ Cost tier: <code>expensive</code>
 
 [Upstream docs ↗](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/generate-videos-from-text)
 
-Starts an asynchronous Vertex AI Veo video generation job (returns an operation `name` to poll with `fetchPredictOperation`). Routes regional locations (such as `us-central1`) to `{location}-aiplatform.googleapis.com` and `global` to `aiplatform.googleapis.com` unless `baseURL` is overridden. Accepts `x-goog-api-key` on regional hosts or OAuth2 Bearer auth via `oauthToken` on regional and global hosts. Omit `parameters.storageUri` to return inline `bytesBase64Encoded` MP4 bytes, or pass `gs://...` to write to Cloud Storage.
+Starts an asynchronous Vertex AI Veo video generation job (returns an operation `name` to poll with `fetchPredictOperation`). Routes multi-regions `us` and `eu` to `aiplatform.{location}.rep.googleapis.com`, single-region locations (such as `us-central1`) to `{location}-aiplatform.googleapis.com`, and `global` to `aiplatform.googleapis.com` unless `baseURL` is overridden. Accepts `x-goog-api-key` on regional and multi-region hosts or OAuth2 Bearer auth via `oauthToken` on regional, multi-region, and global hosts. Omit `parameters.storageUri` to return inline `bytesBase64Encoded` MP4 bytes, or pass `gs://...` to write to Cloud Storage.
 
 ```typescript
 const op = await google.post.v1.projects.locations.publishers.google.models.predictLongRunning(

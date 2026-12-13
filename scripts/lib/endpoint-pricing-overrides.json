@@ -30,6 +30,7 @@
     "gemini.v1.models.gemini37Flash.streamGenerateContent": "gemini-3-7-flash",
     "gemini37FlashOpenai.v1.chat.completions": "gemini-3-7-flash-openai",
     "gemini.v1.models.gemini38Flash.streamGenerateContent": "gemini-3-8-flash",
+    "gemini.v1.models.gemini4Neon.streamGenerateContent": "gemini-4-neon",
     "gemini38FlashOpenai.v1.chat.completions": "gemini-3-8-flash-openai",
     "gemini31Pro.v1.chat.completions": "gemini-3.1-pro",
     "gemini3Pro.v1.chat.completions": "gemini-3-pro",

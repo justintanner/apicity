@@ -2041,7 +2041,7 @@ console.log(imageSegmentTask.data?.taskId);
 
 ## API Reference
 
-68 endpoints across 32 groups. Each method mirrors an upstream URL path.
+69 endpoints across 32 groups. Each method mirrors an upstream URL path.
 
 ### anthropic
 
@@ -2210,6 +2210,25 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await kie.gemini.post.v1.models.gemini38Flash.streamGenerateContent({ /* ... */ });
+```
+
+Source: [`packages/provider/kie/src/gemini.ts`](src/gemini.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>kie.gemini.post.v1.models.gemini4Neon.streamGenerateContent</code></b></summary>
+
+<code>POST https://api.kie.ai/gemini/v1/models/gemini-4-neon:streamGenerateContent</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://docs.kie.ai/market/gemini/gemini-4-neon)
+
+> **HTTP 200 error bodies:** this method rejects with `KieError` when an HTTP 200 JSON body has no `candidates` array and carries either KIE's numeric `code` envelope (`{ code, msg }`, any `code` other than 200) or a top-level `error` object (such as KIE docs' `{ error: { message, type } }` or Google's `{ error: { code, message, status } }`).
+
+```typescript
+const res = await kie.gemini.post.v1.models.gemini4Neon.streamGenerateContent({ /* ... */ });
 ```
 
 Source: [`packages/provider/kie/src/gemini.ts`](src/gemini.ts)

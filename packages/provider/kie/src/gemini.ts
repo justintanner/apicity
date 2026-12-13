@@ -4,12 +4,14 @@ import {
   KieGemini36FlashStreamGenerateContentRequestSchema,
   KieGemini37FlashStreamGenerateContentRequestSchema,
   KieGemini38FlashStreamGenerateContentRequestSchema,
+  KieGemini4NeonStreamGenerateContentRequestSchema,
 } from "./zod";
 import type { ApicitySchema } from "./types";
 import type {
   KieGemini36FlashStreamGenerateContentRequest,
   KieGemini37FlashStreamGenerateContentRequest,
   KieGemini38FlashStreamGenerateContentRequest,
+  KieGemini4NeonStreamGenerateContentRequest,
 } from "./zod";
 import { createTransport } from "./transport";
 
@@ -44,7 +46,10 @@ export interface KieGeminiCandidate {
 export interface KieGeminiUsageMetadata {
   candidatesTokenCount?: number;
   thoughtsTokenCount?: number;
-  /** KIE sends this; Google's own API sends `thoughtsTokenCount`. */
+  /**
+   * KIE's docs and its 3.x Flash routes use this name; Google's own API, and
+   * KIE's Gemini 4 Neon route, send `thoughtsTokenCount`.
+   */
   thinkingTokenCount?: number;
   totalTokenCount?: number;
   promptTokenCount?: number;
@@ -99,6 +104,22 @@ export type KieGemini38FlashStreamGenerateContentResult =
   | KieGemini38FlashGenerateContentResponse
   | AsyncIterable<KieGemini38FlashStreamGenerateContentChunk>;
 
+export interface KieGemini4NeonGenerateContentResponse {
+  candidates?: KieGeminiCandidate[];
+  modelVersion?: string;
+  usageMetadata?: KieGeminiUsageMetadata;
+  credits_consumed?: number;
+  responseId?: string;
+  [key: string]: unknown;
+}
+
+export type KieGemini4NeonStreamGenerateContentChunk =
+  KieGemini4NeonGenerateContentResponse;
+
+export type KieGemini4NeonStreamGenerateContentResult =
+  | KieGemini4NeonGenerateContentResponse
+  | AsyncIterable<KieGemini4NeonStreamGenerateContentChunk>;
+
 interface KieGemini36FlashStreamGenerateContentMethod {
   (
     req: KieGemini36FlashStreamGenerateContentRequest,
@@ -123,6 +144,14 @@ interface KieGemini38FlashStreamGenerateContentMethod {
   schema: ApicitySchema<KieGemini38FlashStreamGenerateContentRequest>;
 }
 
+interface KieGemini4NeonStreamGenerateContentMethod {
+  (
+    req: KieGemini4NeonStreamGenerateContentRequest,
+    signal?: AbortSignal
+  ): Promise<KieGemini4NeonStreamGenerateContentResult>;
+  schema: ApicitySchema<KieGemini4NeonStreamGenerateContentRequest>;
+}
+
 interface KieGeminiModelsNamespace {
   gemini36Flash: {
     streamGenerateContent: KieGemini36FlashStreamGenerateContentMethod;
@@ -132,6 +161,9 @@ interface KieGeminiModelsNamespace {
   };
   gemini38Flash: {
     streamGenerateContent: KieGemini38FlashStreamGenerateContentMethod;
+  };
+  gemini4Neon: {
+    streamGenerateContent: KieGemini4NeonStreamGenerateContentMethod;
   };
 }
 
@@ -420,6 +452,49 @@ export function createGeminiProvider(
                 },
                 {
                   schema: KieGemini38FlashStreamGenerateContentRequestSchema,
+                }
+              ),
+            },
+            gemini4Neon: {
+              // POST https://api.kie.ai/gemini/v1/models/gemini-4-neon:streamGenerateContent
+              // Docs: https://docs.kie.ai/market/gemini/gemini-4-neon
+              streamGenerateContent: Object.assign(
+                async function streamGenerateContent(
+                  req: KieGemini4NeonStreamGenerateContentRequest,
+                  signal?: AbortSignal
+                ): Promise<KieGemini4NeonStreamGenerateContentResult> {
+                  try {
+                    const res = await transport.raw(
+                      "/gemini/v1/models/gemini-4-neon:streamGenerateContent",
+                      {
+                        method: "POST",
+                        body: JSON.stringify(req),
+                        signal,
+                      }
+                    );
+
+                    if (isEventStream(res)) {
+                      return parseGeminiStream<KieGemini4NeonStreamGenerateContentChunk>(
+                        res
+                      );
+                    }
+
+                    const data = (await res.json()) as unknown;
+                    throwIfKieErrorEnvelope(data);
+                    return data as KieGemini4NeonGenerateContentResponse;
+                  } catch (error) {
+                    if (error instanceof KieError) throw error;
+                    if (error instanceof SyntaxError) {
+                      throw new KieError(
+                        "Failed to parse Gemini response",
+                        500
+                      );
+                    }
+                    throw new KieError(`Gemini request failed: ${error}`, 500);
+                  }
+                },
+                {
+                  schema: KieGemini4NeonStreamGenerateContentRequestSchema,
                 }
               ),
             },

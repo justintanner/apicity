@@ -12,6 +12,7 @@ import {
 import { buildReconciliationManifest } from "../../scripts/lib/kie-pricing-reconciliation.mjs";
 import { feedDrift } from "../../scripts/lib/kie-feed-drift.mjs";
 import happyWan from "../fixtures/kie-pricing-evidence/happywan-2026-12-08.json";
+import neonProbe from "../fixtures/kie-pricing-evidence/gemini-4-neon-cache-probe-2026-12-13.json";
 
 // scripts/kie-feed-drift.mjs compares the table with a live pull, which CI cannot
 // make. These hold its comparator to the frozen pull and to the rows one live pull
@@ -556,6 +557,12 @@ describe("KIE feed drift", () => {
     const ARGON =
       "tests/fixtures/kie-pricing-evidence/feed-drift-2026-11-19.json";
     const CACHED = "Gemini 4 Argon, Chat, Cached Input";
+    // The 2026-11-19 snapshot predates Gemini 4 Neon, so Neon's watched
+    // cached-input disposition reports that no row of it matched.
+    const NEON_NOTICE = {
+      family: "gemini-4-neon-cached-input",
+      notice: expect.stringContaining("ac-hdwswi"),
+    };
 
     const argonReport = async (
       edit: (records: Array<{ raw: Row["official"] }>) => unknown[]
@@ -591,7 +598,7 @@ describe("KIE feed drift", () => {
       expect(result.notCompared[0].reason).toContain("ac-o8ihgj");
       expect(result.notCompared[0].reason).toContain("ac-pillso");
       expect(result.notCompared[0].reason).toContain("no discount");
-      expect(result.notices).toEqual([]);
+      expect(result.notices).toEqual([NEON_NOTICE]);
     });
 
     it("stays out of the comparison when KIE rewords the row", async () => {
@@ -613,7 +620,7 @@ describe("KIE feed drift", () => {
       expect(result.notCompared.map(({ description }) => description)).toEqual([
         "Gemini 4 Argon, Chat, Cache Read",
       ]);
-      expect(result.notices).toEqual([]);
+      expect(result.notices).toEqual([NEON_NOTICE]);
     });
 
     it("reports a notice, not a difference, when the row is gone", async () => {
@@ -627,6 +634,93 @@ describe("KIE feed drift", () => {
           family: "gemini-4-argon-cached-input",
           notice: expect.stringContaining("ac-o8ihgj"),
         },
+        NEON_NOTICE,
+      ]);
+    });
+  });
+
+  // Gemini 4 Neon came to the feed (2026-12-13) with a Cached Input row. The
+  // table does not apply it (ac-hdwswi): a paired cache-hit probe on the native
+  // route reported no cached tokens and billed the full input rate. The rows
+  // are the ones that pull printed, kept in the probe fixture.
+  describe("Gemini 4 Neon's unapplied cached-input rate", () => {
+    const CACHED = "Gemini 4 Neon, Chat, Cached Input";
+    const rows = neonProbe.feed.rows;
+    const record = (raw: (typeof rows)[number]) => ({
+      occurrenceId: `sha256:${raw.modelDescription}#1`,
+      rowHash: `sha256:${raw.modelDescription}`,
+      semanticKey: `sha256:${raw.modelDescription}`,
+      raw,
+    });
+    const neonReport = async (records: ReturnType<typeof record>[]) => {
+      const dir = await mkdtemp(path.join(tmpdir(), "kie-feed-drift-test-"));
+      try {
+        const file = path.join(dir, "snapshot.json");
+        await writeFile(
+          file,
+          JSON.stringify({
+            ...JSON.parse(await readFile(FIXTURE, "utf8")),
+            records,
+          })
+        );
+        return report(
+          await build({ snapshotPath: file, metadataPath: file, live: true })
+        );
+      } finally {
+        await rm(dir, { recursive: true, force: true });
+      }
+    };
+
+    it("is not compared, and Input and Output agree with the table", async () => {
+      expect(rows.map(({ modelDescription }) => modelDescription)).toEqual([
+        "Gemini 4 Neon, Chat, Input",
+        "Gemini 4 Neon, Chat, Output",
+        CACHED,
+      ]);
+      const result = await neonReport(rows.map(record));
+      expect(result.differ).toEqual([]);
+      expect(result.compared).toBe(2);
+      expect(result.same).toBe(2);
+      expect(result.notCompared.map(({ description }) => description)).toEqual([
+        CACHED,
+      ]);
+      expect(result.notCompared[0].reason).toContain("ac-hdwswi");
+      expect(result.notCompared[0].reason).toContain("no discount");
+      expect(result.notices.map(({ family }) => family)).toEqual([
+        "gemini-4-argon-cached-input",
+      ]);
+    });
+
+    it("reports a notice, not a difference, when the row is gone", async () => {
+      const result = await neonReport(
+        rows
+          .filter(({ modelDescription }) => modelDescription !== CACHED)
+          .map(record)
+      );
+      expect(result.differ).toEqual([]);
+      expect(result.same).toBe(2);
+      expect(result.notices).toContainEqual({
+        family: "gemini-4-neon-cached-input",
+        notice: expect.stringContaining("ac-hdwswi"),
+      });
+    });
+
+    it("flags a moved Input rate as a difference", async () => {
+      const result = await neonReport(
+        rows.map((raw) =>
+          record(
+            raw.modelDescription === "Gemini 4 Neon, Chat, Input"
+              ? { ...raw, creditPrice: "300", usdPrice: "1.50" }
+              : raw
+          )
+        )
+      );
+      expect(result.differ).toEqual([
+        expect.objectContaining({
+          key: "gemini-4-neon",
+          variant: "input",
+          tableUsd: 1.2,
+        }),
       ]);
     });
   });

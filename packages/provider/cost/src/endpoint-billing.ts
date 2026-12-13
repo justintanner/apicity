@@ -4067,7 +4067,10 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
         asOf: "2026-12-13",
       },
     },
-    ["POST gemini4NeonOpenai.v1.chat.completions"]
+    [
+      "POST gemini.v1.models.gemini4Neon.streamGenerateContent",
+      "POST gemini4NeonOpenai.v1.chat.completions",
+    ]
   ),
   ...rows(
     "kie",

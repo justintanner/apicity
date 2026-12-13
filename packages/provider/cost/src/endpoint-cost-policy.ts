@@ -638,7 +638,7 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     },
     tier: "expensive",
     rationale:
-      "One generated image lists at $0.050–$0.400 across 1K–8K, plus $0.014 for each enabled search ($0.428 max)",
+      "One generated image lists at $0.040–$0.350 across 1K–8K, plus $0.015 for each enabled search ($0.380 max)",
   },
   {
     match: {
@@ -648,7 +648,7 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     },
     tier: "expensive",
     rationale:
-      "One edited image lists at $0.050–$0.400 across 1K–8K, plus $0.005 per input image and $0.014 for each enabled search ($0.498 max with 14 images at 8K)",
+      "One edited image lists at $0.040–$0.350 across 1K–8K, plus $0.002 per input image and $0.015 for each enabled search ($0.408 max with 14 images at 8K)",
   },
   {
     match: {
@@ -658,7 +658,7 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     },
     tier: "expensive",
     rationale:
-      "One SVG lists at a flat $0.160, whatever the reference images or aspect ratio",
+      "One SVG lists at a flat $0.120, whatever the reference images or aspect ratio",
   },
   {
     match: {
@@ -668,7 +668,7 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     },
     tier: "expensive",
     rationale:
-      "Each requested layer (3–6, default 4) lists at $0.050 (1K), $0.070 (2K) or $0.140 (4K): $0.150–$0.840 per call",
+      "Each requested layer (3–6, default 4) lists at $0.040 (1K), $0.060 (2K) or $0.120 (4K): $0.120–$0.720 per call",
   },
   {
     match: {
@@ -678,7 +678,7 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     },
     tier: "expensive",
     rationale:
-      "One upscaled image lists at $0.060 (2K, default), $0.140 (4K) or $0.400 (8K), whatever the output format",
+      "One upscaled image lists at $0.050 (2K, default), $0.120 (4K) or $0.350 (8K), whatever the output format",
   },
   {
     match: {

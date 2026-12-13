@@ -3954,7 +3954,7 @@ describe("wavespeed google/nano-banana-3/edit", () => {
 describe("wavespeed google/nano-banana-3/text-to-vector", () => {
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/google-nano-banana-3-text-to-vector-2026-12-10.json",
+      "tests/fixtures/wavespeed-evidence/google-nano-banana-3-text-to-vector-2026-12-13.json",
       "utf8"
     )
   ) as {
@@ -3980,7 +3980,8 @@ describe("wavespeed google/nano-banana-3/text-to-vector", () => {
   it("caps the optional reference images at the published 14", () => {
     expect(catalog.properties.images.maxItems).toBe(14);
     // The price takes no inputs, so the free quote accepted all of these on
-    // 2026-12-10; the published schema is the only source of the limits.
+    // 2026-12-10 and again on 2026-12-13; the published schema is the only
+    // source of the limits.
     expect(evidence.unvalidated.map(({ status }) => status)).toEqual([
       200, 200, 200,
     ]);
@@ -4016,7 +4017,7 @@ describe("wavespeed google/nano-banana-3/text-to-vector", () => {
 describe("wavespeed google/nano-banana-3/layer-decomposition", () => {
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/google-nano-banana-3-layer-decomposition-2026-12-10.json",
+      "tests/fixtures/wavespeed-evidence/google-nano-banana-3-layer-decomposition-2026-12-13.json",
       "utf8"
     )
   ) as {
@@ -4051,7 +4052,7 @@ describe("wavespeed google/nano-banana-3/layer-decomposition", () => {
   it("bounds num_layers to the published 3-6 the price endpoint enforces", () => {
     const { minimum, maximum, type } = catalog.properties.num_layers;
     expect([type, minimum, maximum]).toEqual(["integer", 3, 6]);
-    // The free quote refused these on 2026-12-10.
+    // The free quote refused these on 2026-12-10 and again on 2026-12-13.
     expect(evidence.refused).toEqual([
       expect.objectContaining({ num_layers: 2, status: 400 }),
       expect.objectContaining({ num_layers: 7, status: 400 }),
@@ -4098,7 +4099,7 @@ describe("wavespeed google/nano-banana-3/layer-decomposition", () => {
 describe("wavespeed google/nano-banana-3/upscale", () => {
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/google-nano-banana-3-upscale-2026-12-10.json",
+      "tests/fixtures/wavespeed-evidence/google-nano-banana-3-upscale-2026-12-13.json",
       "utf8"
     )
   ) as {
@@ -4121,7 +4122,7 @@ describe("wavespeed google/nano-banana-3/upscale", () => {
   };
 
   it("refuses the resolutions the price endpoint refused", () => {
-    // The free quote refused these on 2026-12-10.
+    // The free quote refused these on 2026-12-10 and again on 2026-12-13.
     expect(evidence.refused).toEqual([
       expect.objectContaining({ resolution: "1k", status: 400 }),
       expect.objectContaining({ resolution: "16k", status: 400 }),

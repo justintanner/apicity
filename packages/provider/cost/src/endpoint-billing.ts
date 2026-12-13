@@ -6420,7 +6420,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       unit: "images",
       source: {
         url: "https://wavespeed.ai/models/google/nano-banana-3/text-to-image",
-        asOf: "2026-12-09",
+        asOf: "2026-12-13",
       },
     },
     ["POST api.v3.google.nanoBanana3.textToImage"]
@@ -6432,7 +6432,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       unit: "images",
       source: {
         url: "https://wavespeed.ai/models/google/nano-banana-3/edit",
-        asOf: "2026-12-09",
+        asOf: "2026-12-13",
       },
     },
     ["POST api.v3.google.nanoBanana3.edit"]
@@ -6444,7 +6444,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       unit: "images",
       source: {
         url: "https://wavespeed.ai/models/google/nano-banana-3/text-to-vector",
-        asOf: "2026-12-10",
+        asOf: "2026-12-13",
       },
     },
     ["POST api.v3.google.nanoBanana3.textToVector"]
@@ -6456,7 +6456,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       unit: "images",
       source: {
         url: "https://wavespeed.ai/models/google/nano-banana-3/layer-decomposition",
-        asOf: "2026-12-10",
+        asOf: "2026-12-13",
       },
     },
     ["POST api.v3.google.nanoBanana3.layerDecomposition"]
@@ -6468,7 +6468,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       unit: "images",
       source: {
         url: "https://wavespeed.ai/models/google/nano-banana-3/upscale",
-        asOf: "2026-12-10",
+        asOf: "2026-12-13",
       },
     },
     ["POST api.v3.google.nanoBanana3.upscale"]

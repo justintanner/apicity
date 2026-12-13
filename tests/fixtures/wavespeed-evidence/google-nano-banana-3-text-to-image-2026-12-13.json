@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-09",
+  "asOf": "2026-12-13",
   "model": "google/nano-banana-3/text-to-image",
   "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/google/nano-banana-3/text-to-image",
   "request_schema": {
@@ -72,116 +72,140 @@
       "output_format"
     ]
   },
+  "pageUrl": "https://wavespeed.ai/models/google/nano-banana-3/text-to-image",
+  "page": {
+    "model_uuid": "google/nano-banana-3/text-to-image",
+    "base_price": 40000,
+    "min_price": 40000,
+    "discount_rate": 90,
+    "formula_shape": "739d823fd12d2da8",
+    "variable_price": true,
+    "price_unit": "run",
+    "price_inputs": ["enable_image_search", "enable_web_search", "resolution"]
+  },
+  "llmsPricing": "## Pricing\n\nThe price depends on the output resolution and whether web search or image search is on.\n\n| Item | Cost |\n|------|-----:|\n| 1k output resolution | ~~$0.04~~ $0.036 |\n| 2k output resolution | ~~$0.06~~ $0.054 |\n| 4k output resolution | ~~$0.12~~ $0.108 |\n| 8k output resolution | ~~$0.35~~ $0.315 |\n| Web search on (added) | +~~$0.015~~ $0.0135 |\n| Image search on (added) | +~~$0.015~~ $0.0135 |",
   "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
   "currency": "USD",
   "discount_rate": 90,
   "quotes": [
     {
-      "price": 0.05,
-      "discounted_price": 0.045
+      "price": 0.04,
+      "discounted_price": 0.036
     },
     {
       "resolution": "1k",
-      "price": 0.05,
-      "discounted_price": 0.045
+      "price": 0.04,
+      "discounted_price": 0.036
     },
     {
       "resolution": "2k",
-      "price": 0.07,
-      "discounted_price": 0.063
+      "price": 0.06,
+      "discounted_price": 0.054
     },
     {
       "resolution": "4k",
-      "price": 0.14,
-      "discounted_price": 0.126
+      "price": 0.12,
+      "discounted_price": 0.108
     },
     {
       "resolution": "8k",
-      "price": 0.4,
-      "discounted_price": 0.36
+      "price": 0.35,
+      "discounted_price": 0.315
     },
     {
       "resolution": "1k",
       "background": "auto",
-      "price": 0.05,
-      "discounted_price": 0.045
+      "price": 0.04,
+      "discounted_price": 0.036
     },
     {
       "resolution": "1k",
       "background": "transparent",
-      "price": 0.05,
-      "discounted_price": 0.045
+      "price": 0.04,
+      "discounted_price": 0.036
     },
     {
       "resolution": "1k",
       "background": "opaque",
-      "price": 0.05,
-      "discounted_price": 0.045
+      "price": 0.04,
+      "discounted_price": 0.036
     },
     {
       "resolution": "8k",
       "background": "transparent",
-      "price": 0.4,
-      "discounted_price": 0.36
+      "price": 0.35,
+      "discounted_price": 0.315
     },
     {
       "resolution": "1k",
       "output_format": "jpeg",
       "aspect_ratio": "8:1",
-      "price": 0.05,
-      "discounted_price": 0.045
+      "price": 0.04,
+      "discounted_price": 0.036
     },
     {
       "resolution": "1k",
       "enable_web_search": true,
-      "price": 0.064,
-      "discounted_price": 0.0576
+      "price": 0.055,
+      "discounted_price": 0.0495
     },
     {
       "resolution": "1k",
       "enable_image_search": true,
-      "price": 0.064,
-      "discounted_price": 0.0576
+      "price": 0.055,
+      "discounted_price": 0.0495
     },
     {
       "resolution": "1k",
       "enable_web_search": true,
       "enable_image_search": true,
-      "price": 0.078,
-      "discounted_price": 0.0702
+      "price": 0.07,
+      "discounted_price": 0.063
     },
     {
       "resolution": "2k",
       "enable_web_search": true,
-      "price": 0.084,
-      "discounted_price": 0.0756
+      "price": 0.075,
+      "discounted_price": 0.0675
     },
     {
       "resolution": "2k",
       "enable_web_search": true,
       "enable_image_search": true,
-      "price": 0.098,
-      "discounted_price": 0.0882
+      "price": 0.09,
+      "discounted_price": 0.081
     },
     {
       "resolution": "4k",
       "enable_web_search": true,
       "enable_image_search": true,
-      "price": 0.168,
-      "discounted_price": 0.1512
+      "price": 0.15,
+      "discounted_price": 0.135
     },
     {
       "resolution": "8k",
       "enable_web_search": true,
-      "price": 0.414,
-      "discounted_price": 0.3726
+      "price": 0.365,
+      "discounted_price": 0.3285
     },
     {
       "resolution": "8k",
       "enable_web_search": true,
       "enable_image_search": true,
-      "price": 0.428,
-      "discounted_price": 0.3852
+      "price": 0.38,
+      "discounted_price": 0.342
+    },
+    {
+      "resolution": "4k",
+      "enable_web_search": true,
+      "price": 0.135,
+      "discounted_price": 0.1215
+    },
+    {
+      "resolution": "4k",
+      "enable_image_search": true,
+      "price": 0.135,
+      "discounted_price": 0.1215
     }
   ]
 }

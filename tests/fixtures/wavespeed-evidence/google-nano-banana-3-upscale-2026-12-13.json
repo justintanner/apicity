@@ -1,12 +1,12 @@
 {
-  "asOf": "2026-12-10",
+  "asOf": "2026-12-13",
   "model": "google/nano-banana-3/upscale",
   "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/google/nano-banana-3/upscale",
   "request_schema": {
     "additionalProperties": false,
     "properties": {
       "image": {
-        "description": "The image to upscale. Transparency is kept.",
+        "description": "The image to upscale. Choose PNG output to retain transparency; JPEG does not support transparency.",
         "type": "string",
         "x-accept": "image/*",
         "x-ui-component": "uploader"
@@ -31,61 +31,61 @@
   "pageUrl": "https://wavespeed.ai/models/google/nano-banana-3/upscale",
   "page": {
     "model_uuid": "google/nano-banana-3/upscale",
-    "base_price": 60000,
-    "min_price": 60000,
+    "base_price": 50000,
+    "min_price": 50000,
     "discount_rate": 90,
     "formula_shape": "6ba184f74bc3e162",
     "variable_price": true,
     "price_unit": "run",
     "price_inputs": ["resolution"]
   },
-  "llmsPricing": "## Pricing\n\n| Resolution | Cost |\n|",
+  "llmsPricing": "## Pricing\n\n| Resolution | Cost |\n|---|---:|\n| 2k | ~~$0.05~~ $0.045 |\n| 4k | ~~$0.12~~ $0.108 |\n| 8k | ~~$0.35~~ $0.315 |",
   "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
   "currency": "USD",
   "discount_rate": 90,
   "quotes": [
     {
-      "price": 0.06,
-      "discounted_price": 0.054
+      "price": 0.05,
+      "discounted_price": 0.045
     },
     {
       "resolution": "2k",
-      "price": 0.06,
-      "discounted_price": 0.054
+      "price": 0.05,
+      "discounted_price": 0.045
     },
     {
       "resolution": "4k",
-      "price": 0.14,
-      "discounted_price": 0.126
+      "price": 0.12,
+      "discounted_price": 0.108
     },
     {
       "resolution": "8k",
-      "price": 0.4,
-      "discounted_price": 0.36
+      "price": 0.35,
+      "discounted_price": 0.315
     },
     {
       "resolution": "2k",
       "output_format": "png",
-      "price": 0.06,
-      "discounted_price": 0.054
+      "price": 0.05,
+      "discounted_price": 0.045
     },
     {
       "resolution": "2k",
       "output_format": "jpeg",
-      "price": 0.06,
-      "discounted_price": 0.054
+      "price": 0.05,
+      "discounted_price": 0.045
     },
     {
       "resolution": "8k",
       "output_format": "png",
-      "price": 0.4,
-      "discounted_price": 0.36
+      "price": 0.35,
+      "discounted_price": 0.315
     },
     {
       "resolution": "8k",
       "output_format": "jpeg",
-      "price": 0.4,
-      "discounted_price": 0.36
+      "price": 0.35,
+      "discounted_price": 0.315
     }
   ],
   "refused": [
@@ -109,12 +109,12 @@
     {
       "case": "no image",
       "status": 200,
-      "price": 0.06
+      "price": 0.05
     },
     {
       "case": "output_format webp",
       "status": 200,
-      "price": 0.06
+      "price": 0.05
     }
   ]
 }

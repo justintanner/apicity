@@ -290,6 +290,30 @@ export const AnthropicMetadataSchema = z.object({
   user_id: z.string().optional(),
 });
 
+// `output_config` as the Messages API reference documents it
+// (https://platform.claude.com/docs/en/api/messages/create): `effort` sets
+// how much the model thinks and spends (the control that remains under
+// adaptive thinking), `format` constrains the reply to a JSON schema
+// (structured outputs). Both are optional and nullable upstream. Effort is a
+// fixed vocabulary, not a model registry, so its enum stays closed.
+export const AnthropicEffortSchema = z.enum([
+  "low",
+  "medium",
+  "high",
+  "xhigh",
+  "max",
+]);
+
+export const AnthropicJsonOutputFormatSchema = z.object({
+  type: z.literal("json_schema"),
+  schema: z.record(z.string(), z.unknown()),
+});
+
+export const AnthropicOutputConfigSchema = z.object({
+  effort: AnthropicEffortSchema.nullable().optional(),
+  format: AnthropicJsonOutputFormatSchema.nullable().optional(),
+});
+
 // ---------------------------------------------------------------------------
 // Messages API request
 // ---------------------------------------------------------------------------
@@ -308,6 +332,7 @@ export const AnthropicMessageRequestSchema = z.object({
   tools: z.array(AnthropicToolSchema).optional(),
   tool_choice: AnthropicToolChoiceSchema.optional(),
   thinking: AnthropicThinkingConfigSchema.optional(),
+  output_config: AnthropicOutputConfigSchema.optional(),
   service_tier: z.enum(["auto", "standard_only"]).optional(),
   container: z.string().optional(),
 });
@@ -474,6 +499,11 @@ export type AnthropicThinkingConfig = z.infer<
   typeof AnthropicThinkingConfigSchema
 >;
 export type AnthropicMetadata = z.infer<typeof AnthropicMetadataSchema>;
+export type AnthropicEffort = z.infer<typeof AnthropicEffortSchema>;
+export type AnthropicJsonOutputFormat = z.infer<
+  typeof AnthropicJsonOutputFormatSchema
+>;
+export type AnthropicOutputConfig = z.infer<typeof AnthropicOutputConfigSchema>;
 export type AnthropicMessageRequest = z.input<
   typeof AnthropicMessageRequestSchema
 >;

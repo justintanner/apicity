@@ -58,7 +58,7 @@ describe("apicity frontier", () => {
     // Kung Fu Santa Preview open.
     expect(table).toMatch(/^t2v\s.*\s8\/10\s+elo$/m);
     expect(table).toContain("10/10");
-    expect(table).toMatch(/derived\s+2026-12-12\s+10\/10\s+elo$/m);
+    expect(table).toMatch(/derived\s+2026-12-13\s+10\/10\s+elo$/m);
     // All thirteen boards now have committed top-10 snapshots.
     for (const line of lines.slice(1)) {
       expect(line).not.toContain("0/0");
@@ -583,8 +583,10 @@ describe("apicity frontier", () => {
     ).resolves.toBe(0);
     const text = table.out.join("\n");
     expect(text.split("\n")[0]).toMatch(/^rank\s+model\s+elo\s+provider/);
-    // Kung Fu Santa Preview leads i2v at #1 (unmapped); MAGI-2 is #2 (1157).
-    expect(text).toMatch(/^2\s+MAGI-2\s+1157\s/m);
+    // Kung Fu Santa Preview leads i2v at #1 (unmapped); Dreamina Seedance 2.5
+    // is #2 (1158) and MAGI-2 is #3 (1156).
+    expect(text).toMatch(/^2\s+Dreamina Seedance 2\.5\s+1158\s/m);
+    expect(text).toMatch(/^3\s+MAGI-2\s+1156\s/m);
     expect(text).toContain(
       "not yet in apicity: Kung Fu Santa Preview, Utopai X, Boreal-H3"
     );
@@ -607,9 +609,12 @@ describe("apicity frontier", () => {
     // SkyReels V4 left the t2v board on 2026-11-19; Hyperflow H3 entered.
     expect(table).not.toContain("api.v3.skyworkAi.skyreelsV4.textToVideo");
     expect(table).toContain("MiniMax-H3-Turbo (hyperflow)");
-    // MAGI-2 and HeyGen Video 1 left the t2v board on 2026-12-12; Kung Fu
-    // Santa Preview (#4, unmapped) and MiniMax H3 Max (#10) entered.
-    expect(table).not.toContain("api.v3.sandAi.magi2.textToVideo");
+    // MAGI-2 re-entered t2v at #10 (1148) on 2026-12-13, Gemini Omni Flash 1.2
+    // left t2v (keeping its v2v rows), MiniMax H3 Max rose to #9 (1149), and
+    // HeyGen Video 1 stayed off t2v.
+    expect(table).toContain("api.v3.sandAi.magi2.textToVideo");
+    expect(table).toContain("sandAi.magi2.textToVideo");
+    expect(table).not.toContain("geminiOmniFlash.v1p2.textToVideo");
     expect(table).not.toContain("heygen.heygenVideo.textToVideo");
     expect(table).not.toContain("api.v3.heygen.video1p0.textToVideo");
     expect(table).toContain("minimax.h3Max.textToVideo");
@@ -659,7 +664,7 @@ describe("apicity frontier", () => {
     );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 3,
+        rank: 4,
         model: "MAGI-2",
         provider: "wavespeed",
         dotPath: "api.v3.sandAi.magi2.referenceToVideo",
@@ -670,12 +675,13 @@ describe("apicity frontier", () => {
         }),
       })
     );
-    // MiniMax H3 Max returned to t2v on 2026-12-12 (1148), re-entering r2v
-    // at #7; HeyGen Video 1 fell to #10 on its i2v Elo (1126), pushing
-    // Dreamina Seedance 2.5 Flash (720p) (1125) off the derived top 10.
+    // On 2026-12-13 Gemini Omni Flash 1.2 left t2v and r2v, MiniMax H3 Max
+    // rose to #6 (1149), Kling 4.0 rose to #8 (1137), HeyGen Video 1 rose to
+    // #9 (1127), and Dreamina Seedance 2.5 Flash (720p) returned to r2v at #10
+    // on its i2v Elo (1126).
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 7,
+        rank: 6,
         model: "MiniMax H3 Max",
         provider: "fal",
         dotPath: "minimax.h3Max.referenceToVideo",
@@ -683,7 +689,7 @@ describe("apicity frontier", () => {
     );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 7,
+        rank: 6,
         model: "MiniMax H3 Max",
         provider: "fal",
         dotPath: "minimax.h3MaxTurbo.referenceToVideo",
@@ -691,7 +697,7 @@ describe("apicity frontier", () => {
     );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 10,
+        rank: 9,
         model: "HeyGen Video 1",
         provider: "fal",
         dotPath: "heygen.heygenVideo.referenceToVideo",
@@ -699,20 +705,34 @@ describe("apicity frontier", () => {
     );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 10,
+        rank: 9,
         model: "HeyGen Video 1",
         provider: "wavespeed",
         dotPath: "api.v3.heygen.video1p0.referenceToVideo",
       })
     );
+    expect(envelope.data).toContainEqual(
+      expect.objectContaining({
+        rank: 10,
+        model: "Dreamina Seedance 2.5 Flash (720p)",
+        provider: "fal",
+        dotPath: "bytedance.seedance2p5.flash.referenceToVideo",
+      })
+    );
+    expect(envelope.data).toContainEqual(
+      expect.objectContaining({
+        rank: 10,
+        model: "Dreamina Seedance 2.5 Flash (720p)",
+        provider: "nunchux",
+        modelId: "dreamina-seedance-2-5-flash-261115",
+      })
+    );
     expect(
-      envelope.data.some(
-        (row) => row.model === "Dreamina Seedance 2.5 Flash (720p)"
-      )
+      envelope.data.some((row) => row.model === "Gemini Omni Flash 1.2")
     ).toBe(false);
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 9,
+        rank: 8,
         model: "Kling 4.0",
         provider: "fal",
         dotPath: "kling.v4.referenceToVideo",
@@ -720,7 +740,7 @@ describe("apicity frontier", () => {
     );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 9,
+        rank: 8,
         model: "Kling 4.0",
         provider: "kie",
         modelId: "kling-4.0/flash-reference-to-video",

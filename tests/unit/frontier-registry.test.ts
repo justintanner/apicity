@@ -157,16 +157,16 @@ const KIE_IMAGE_INPUT_FIELDS = [
 ] as const;
 
 const I2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Kung Fu Santa Preview", "Kung Fu Santa", 1172],
-  [2, "MAGI-2", "Sand.ai", 1157],
-  [3, "Dreamina Seedance 2.5", "ByteDance Seed", 1156],
-  [4, "Utopai X", "Utopai Studios", 1148],
+  [1, "Kung Fu Santa Preview", "Kung Fu Santa", 1175],
+  [2, "Dreamina Seedance 2.5", "ByteDance Seed", 1158],
+  [3, "MAGI-2", "Sand.ai", 1156],
+  [4, "Utopai X", "Utopai Studios", 1149],
   [5, "Boreal-H3", "Creatify", 1140],
   [6, "Dreamina Seedance 2.0", "ByteDance Seed", 1139],
-  [7, "Kling 4.0", "KlingAI", 1136],
+  [7, "Kling 4.0", "KlingAI", 1137],
   [8, "MiniMax H3 (768p)", "MiniMax", 1133],
-  [9, "HeyGen Video 1", "HeyGen", 1126],
-  [10, "Dreamina Seedance 2.5 Flash (720p)", "ByteDance Seed", 1125],
+  [9, "HeyGen Video 1", "HeyGen", 1127],
+  [10, "Dreamina Seedance 2.5 Flash (720p)", "ByteDance Seed", 1126],
 ];
 
 /**
@@ -174,16 +174,16 @@ const I2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
  * Elos keep source order, the t2v model first.
  */
 const R2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Wan 3.0", "Alibaba", 1171],
-  [2, "MiniMax H3 (768p)", "MiniMax", 1162],
-  [3, "MAGI-2", "Sand.ai", 1157],
-  [4, "Dreamina Seedance 2.5", "ByteDance Seed", 1156],
+  [1, "Wan 3.0", "Alibaba", 1170],
+  [2, "MiniMax H3 (768p)", "MiniMax", 1161],
+  [3, "Dreamina Seedance 2.5", "ByteDance Seed", 1158],
+  [4, "MAGI-2", "Sand.ai", 1156],
   [5, "Hyperflow H3", "Video Rebirth", 1155],
-  [6, "Gemini Omni Flash 1.2", "Google", 1149],
-  [7, "MiniMax H3 Max", "Fal", 1148],
-  [8, "Dreamina Seedance 2.0", "ByteDance Seed", 1139],
-  [9, "Kling 4.0", "KlingAI", 1136],
-  [10, "HeyGen Video 1", "HeyGen", 1126],
+  [6, "MiniMax H3 Max", "Fal", 1149],
+  [7, "Dreamina Seedance 2.0", "ByteDance Seed", 1139],
+  [8, "Kling 4.0", "KlingAI", 1137],
+  [9, "HeyGen Video 1", "HeyGen", 1127],
+  [10, "Dreamina Seedance 2.5 Flash (720p)", "ByteDance Seed", 1126],
 ];
 const I2V_UNMAPPED = ["Kung Fu Santa Preview", "Utopai X", "Boreal-H3"];
 
@@ -2122,7 +2122,7 @@ describe("frontier video snapshots", () => {
         boards
       );
 
-    // Dreamina Seedance 2.5 (1156) ahead of MAGI-2 (1157).
+    // MAGI-2 (1156) ahead of Dreamina Seedance 2.5 (1158).
     const swapped = [entries[3], entries[2], ...entries.slice(4)];
     expect(
       problemsFor([entries[0], entries[1], ...swapped]).some((problem) =>
@@ -2130,7 +2130,7 @@ describe("frontier video snapshots", () => {
       )
     ).toBe(true);
     // Equal Elos keep source order: with Hyperflow H3 tied at 1156 on t2v,
-    // keeping Dreamina Seedance 2.5 (1156, i2v) ahead of it is refused.
+    // keeping MAGI-2 (1156, i2v) ahead of it is refused.
     const liftHyperflow = (entry: (typeof entries)[number]) =>
       entry.model === "Hyperflow H3" ? { ...entry, elo: 1156 } : entry;
     const tiedSources = sources.map((source) =>
@@ -2145,7 +2145,7 @@ describe("frontier video snapshots", () => {
         tiedSources
       ).some((problem) => problem.includes("best Elo down"))
     ).toBe(true);
-    // Dreamina Seedance 2.5 has 1152 on t2v and its better 1156 on i2v.
+    // Dreamina Seedance 2.5 has 1152 on t2v and its better 1158 on i2v.
     expect(
       problemsFor(
         entries.map((entry) =>
@@ -2153,7 +2153,7 @@ describe("frontier video snapshots", () => {
             ? { ...entry, elo: 1152 }
             : entry
         )
-      ).some((problem) => problem.includes("elo must be 1156"))
+      ).some((problem) => problem.includes("elo must be 1158"))
     ).toBe(true);
     // Hyperflow H3 reaches r2v from t2v alone, so a creator that board
     // does not give it (here MiniMax, whose H3 it is built on) is refused.
@@ -2269,12 +2269,7 @@ describe("frontier video snapshots", () => {
       note: "MachGen runs the open weights through MiniMax-H3-Turbo at 480p and 768p. The board rated Pika's own 1080p service, which apicity does not wrap. This is how the model is reached through apicity, not that it equals the rated service. Video-to-video is reference-to-video with a video reference.",
     };
     expect(machgenRows(t2v.endpointMap)).toEqual({
-      ...expected([
-        "Wan 3.0",
-        "MiniMax H3 (768p)",
-        "Dreamina Seedance 2.5",
-        "Gemini Omni Flash 1.2",
-      ]),
+      ...expected(["Wan 3.0", "MiniMax H3 (768p)", "Dreamina Seedance 2.5"]),
       "Hyperflow H3": [hyperflow],
     });
     expect(machgenRows(i2v.endpointMap)).toEqual({
@@ -2291,7 +2286,7 @@ describe("frontier video snapshots", () => {
         "MiniMax H3 (768p)",
         "Dreamina Seedance 2.5",
         "Dreamina Seedance 2.0",
-        "Gemini Omni Flash 1.2",
+        "Dreamina Seedance 2.5 Flash (720p)",
       ]),
       "Hyperflow H3": [hyperflow],
     });
@@ -4009,11 +4004,12 @@ describe("frontier generated registry", () => {
       leaderboardId: "",
       sourceUrl:
         "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-      capturedOn: "2026-12-12",
+      capturedOn: "2026-12-13",
     });
     expect(frontier("video-editing")).toEqual(frontier("v2v"));
     // googleflow's omni-flash runs as Omni 1.2 Flash since Google retired
     // Omni 1.1 Flash on 2026-12-05, so it no longer reaches the 1.1 row.
+    // Gemini Omni Flash 1.2 left t2v and r2v on 2026-12-13 while staying on v2v.
     expect(
       frontier("v2v", { provider: "googleflow" }).map((row) => row.model)
     ).toEqual(["Gemini Omni Flash 1.2"]);
@@ -4024,19 +4020,19 @@ describe("frontier generated registry", () => {
     ).toEqual(["Gemini Omni Flash 1.2"]);
     expect(
       frontier("r2v", { provider: "googleflow" }).map((row) => row.model)
-    ).toEqual(["Gemini Omni Flash 1.2"]);
+    ).toEqual([]);
     expect(
       frontier("t2v", { provider: "googleflow" }).map((row) => row.model)
-    ).toEqual(["Gemini Omni Flash 1.2"]);
+    ).toEqual([]);
     expect(
       frontier("v2v", { provider: "google" }).map((row) => row.model)
     ).toEqual(["Gemini Omni Flash 1.2", "Gemini Omni Flash 1.1"]);
     expect(
       frontier("r2v", { provider: "google" }).map((row) => row.model)
-    ).toEqual(["Gemini Omni Flash 1.2"]);
+    ).toEqual([]);
     expect(
       frontier("t2v", { provider: "google" }).map((row) => row.model)
-    ).toEqual(["Gemini Omni Flash 1.2"]);
+    ).toEqual([]);
     expect([...new Set(frontier("r2v").map((row) => row.model))]).toEqual(
       R2V_SEED.map((row) => row[1])
     );
@@ -4362,11 +4358,11 @@ describe("frontier generated registry", () => {
       "reference-to-video is derived because no leaderboard"
     );
     expect(doc).toContain("leaderboard\nexists.");
-    expect(doc).toContain("image-to-video),\ncaptured 2026-12-12");
-    expect(doc).toContain("text-to-image),\ncaptured 2026-12-12");
-    expect(doc).toContain("editing),\ncaptured 2026-12-12");
-    expect(doc).toContain("text-to-video),\ncaptured 2026-12-12");
-    expect(doc).toContain("video-editing),\ncaptured 2026-12-12");
+    expect(doc).toContain("image-to-video),\ncaptured 2026-12-13");
+    expect(doc).toContain("text-to-image),\ncaptured 2026-12-13");
+    expect(doc).toContain("editing),\ncaptured 2026-12-13");
+    expect(doc).toContain("text-to-video),\ncaptured 2026-12-13");
+    expect(doc).toContain("video-editing),\ncaptured 2026-12-13");
     expect(doc).toContain("not yet in apicity");
     expect(doc).not.toMatch(/^, captured /m);
     for (const heading of [
@@ -4513,7 +4509,7 @@ describe("frontier generated registry", () => {
     expect(musicSection).toContain("force_instrumental");
     const derived = doc.slice(doc.indexOf("## reference-to-video"));
     expect(derived).toContain(
-      "[AA-Video-T2V v2.1](https://artificialanalysis.ai/video/leaderboard/text-to-video)\nand\n[AA-Video-I2V v2.1](https://artificialanalysis.ai/video/leaderboard/image-to-video),\ncaptured 2026-12-12. Derived:"
+      "[AA-Video-T2V v2.1](https://artificialanalysis.ai/video/leaderboard/text-to-video)\nand\n[AA-Video-I2V v2.1](https://artificialanalysis.ai/video/leaderboard/image-to-video),\ncaptured 2026-12-13. Derived:"
     );
     expect(doc).toContain("fal `minimax.h3.imageToVideo`");
     expect(doc).toContain("kie `minimax-h3/image-to-video`");

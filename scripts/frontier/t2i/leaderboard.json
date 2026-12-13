@@ -1,14 +1,14 @@
 {
   "leaderboardId": "AA-Image-T2I v2.1",
   "sourceUrl": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
-  "capturedOn": "2026-12-12",
+  "capturedOn": "2026-12-13",
   "methodology": "Models are ranked using an Elo rating system derived from blind comparisons judged by our validated private evaluators.",
   "entries": [
     {
       "rank": 1,
       "model": "GPT Image 2.6 Sunburst (max)",
       "creator": "OpenAI",
-      "elo": 1266
+      "elo": 1264
     },
     {
       "rank": 2,
@@ -26,7 +26,7 @@
       "rank": 4,
       "model": "GPT Image 2.5 Flare (max)",
       "creator": "OpenAI",
-      "elo": 1213
+      "elo": 1212
     },
     {
       "rank": 5,

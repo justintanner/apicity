@@ -1,26 +1,26 @@
 {
   "leaderboardId": "AA-Video-Editing v1.2",
   "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/video-editing",
-  "capturedOn": "2026-12-12",
+  "capturedOn": "2026-12-13",
   "methodology": "Ranks video models on editing a video from a text instruction, audio kept, by Elo from pairwise human preference votes.",
   "entries": [
     {
       "rank": 1,
       "model": "Wan 3.0",
       "creator": "Alibaba",
-      "elo": 1217
+      "elo": 1216
     },
     {
       "rank": 2,
       "model": "Gemini Omni Flash 1.2",
       "creator": "Google",
-      "elo": 1178
+      "elo": 1177
     },
     {
       "rank": 3,
       "model": "Dreamina Seedance 2.5",
       "creator": "ByteDance Seed",
-      "elo": 1169
+      "elo": 1168
     },
     {
       "rank": 4,
@@ -32,37 +32,37 @@
       "rank": 5,
       "model": "Gemini Omni Flash 1.1",
       "creator": "Google",
-      "elo": 1155
+      "elo": 1153
     },
     {
       "rank": 6,
       "model": "MiniMax H3 (768p)",
       "creator": "MiniMax",
-      "elo": 1149
+      "elo": 1150
     },
     {
       "rank": 7,
       "model": "HappyHorse-1.0",
       "creator": "Alibaba-ATH",
-      "elo": 1098
+      "elo": 1097
     },
     {
       "rank": 8,
       "model": "Wan 2.7",
       "creator": "Alibaba",
-      "elo": 1082
+      "elo": 1081
     },
     {
       "rank": 9,
       "model": "Pika H3 Flex",
       "creator": "Pika Art",
-      "elo": 1075
+      "elo": 1074
     },
     {
       "rank": 10,
       "model": "Dreamina Seedance 2.0",
       "creator": "ByteDance Seed",
-      "elo": 1066
+      "elo": 1065
     }
   ]
 }

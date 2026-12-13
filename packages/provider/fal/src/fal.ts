@@ -1,4 +1,6 @@
 import {
+  FalElevenlabsMusicV2Request,
+  FalElevenlabsMusicV2Response,
   FalElevenlabsMusicRequest,
   FalElevenlabsMusicResponse,
   FalLyria3ProRequest,
@@ -634,6 +636,7 @@ import {
   FalRunNamespace,
 } from "./types";
 import {
+  FalElevenlabsMusicV2RequestSchema,
   FalElevenlabsMusicRequestSchema,
   FalLyria3ProRequestSchema,
   FalAlibabaQwenAudio3p1TtsPlusRequestSchema,
@@ -3825,6 +3828,15 @@ export function createFal(opts: FalOptions): FalProvider {
     { base: runBaseURL }
   );
 
+  // POST https://fal.run/elevenlabs/music/v2
+  // Docs: https://fal.ai/models/elevenlabs/music/v2/api
+  const elevenlabsMusicV2 = jsonBody<
+    FalElevenlabsMusicV2Request,
+    FalElevenlabsMusicV2Response
+  >("POST", "/elevenlabs/music/v2", FalElevenlabsMusicV2RequestSchema, {
+    base: runBaseURL,
+  });
+
   // sig-ok: stylistic dotPath divergence from URL
   // POST https://fal.run/elevenlabs/music/v2.5
   // Docs: https://fal.ai/models/elevenlabs/music/v2.5/api
@@ -5715,6 +5727,9 @@ export function createFal(opts: FalOptions): FalProvider {
     // Docs: https://fal.ai/models/elevenlabs/tts/eleven-v4-turbo/api
     elevenlabs: {
       music: {
+        // POST https://fal.run/elevenlabs/music/v2
+        // Docs: https://fal.ai/models/elevenlabs/music/v2/api
+        v2: elevenlabsMusicV2,
         // sig-ok: stylistic dotPath divergence from URL
         // POST https://fal.run/elevenlabs/music/v2.5
         // Docs: https://fal.ai/models/elevenlabs/music/v2.5/api

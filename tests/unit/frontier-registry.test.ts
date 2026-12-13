@@ -2975,6 +2975,11 @@ describe("frontier music snapshots", () => {
         modelId: "music_v2",
         pricingKey: "music",
       },
+      {
+        provider: "fal",
+        dotPath: "elevenlabs.music.v2",
+        pricingKey: "elevenlabs/music/v2",
+      },
     ]);
     // Eleven Music, with no version, is the original model, released on
     // 2025-08-05 by the Artificial Analysis page: music_v1. fal serves the
@@ -3042,7 +3047,28 @@ describe("frontier music snapshots", () => {
         pricingKey: "music",
         note: FORCE_INSTRUMENTAL,
       },
+      {
+        provider: "fal",
+        dotPath: "elevenlabs.music.v2",
+        pricingKey: "elevenlabs/music/v2",
+        note: `${FORCE_INSTRUMENTAL} Billed per output minute, rounded up.`,
+      },
     ]);
+    expect(
+      Object.keys(
+        (zodToJsonSchema(
+          resolveEndpointFn(fal, "POST", "elevenlabs.music.v2")
+            ?.schema as ZodType
+        ).properties ?? {}) as JsonSchema
+      )
+    ).toContain("force_instrumental");
+    expect(
+      frontierPrice({
+        provider: "fal",
+        dotPath: "elevenlabs.music.v2",
+        pricingKey: "elevenlabs/music/v2",
+      })
+    ).toMatchObject({ unit: "generations", min: 0.6, max: 0.6 });
   });
 
   it("maps Lyria 3.5 and Suno v6 on both boards and keeps other versions unmapped", () => {

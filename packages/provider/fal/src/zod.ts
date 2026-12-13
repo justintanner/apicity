@@ -21586,7 +21586,245 @@ export type FalElevenlabsMusicParsedRequest = z.output<
   typeof FalElevenlabsMusicRequestSchema
 >;
 
+function splitFalMusicV2Lines(text: string): string[] {
+  if (text.length === 0) return [];
+  const trimmed = text.endsWith("\r\n")
+    ? text.slice(0, -2)
+    : text.endsWith("\n") || text.endsWith("\r")
+      ? text.slice(0, -1)
+      : text;
+  return trimmed.split(/\r\n|\n|\r/);
+}
+
+const FalElevenlabsMusicV2AudioReferenceSchema = z
+  .object({
+    audio_url: z
+      .string()
+      .describe("URL of the audio clip to use as the style reference."),
+    start_ms: z
+      .number()
+      .int()
+      .min(0)
+      .default(0)
+      .describe(
+        "Offset into the clip where the referenced window starts, in milliseconds."
+      ),
+    end_ms: z
+      .number()
+      .int()
+      .gt(0)
+      .nullable()
+      .optional()
+      .describe(
+        "Offset into the clip where the referenced window ends, in milliseconds. Defaults to 30000ms after start_ms, or the end of the clip if it is shorter. The window must be at most 30000ms long."
+      ),
+    strength: z
+      .enum(["low", "medium", "high", "xhigh"])
+      .nullable()
+      .optional()
+      .describe(
+        "How strongly the model follows the reference. Low lets it deviate and be more creative, high keeps it close to the reference."
+      ),
+  })
+  // fal enforces both window bounds in Pydantic validators rather than
+  // OpenAPI keywords, so they stay as refines with fal's messages.
+  .refine((ref) => ref.end_ms == null || ref.end_ms > ref.start_ms, {
+    message: "end_ms must be greater than start_ms",
+  })
+  .refine((ref) => ref.end_ms == null || ref.end_ms - ref.start_ms <= 30000, {
+    message: "The referenced window must be at most 30000ms long",
+  })
+  .describe(
+    "An audio clip whose style conditions a ``music_v2`` / ``music_v2.5`` chunk.\n\nElevenLabs conditions on a *song id*, which only exists after the clip has\nbeen uploaded to them, so the app uploads on the caller's behalf and caches\nthe resulting id (see ``ElevenLabsTTS._resolve_audio_reference``)."
+  );
+
+const FalElevenlabsMusicV2GenerationChunkSchema = z
+  .object({
+    // fal enforces the 30-line and 200-character-per-line caps in Pydantic
+    // validators (splitlines() semantics), not as OpenAPI keywords.
+    text: z
+      .string()
+      .refine((text) => splitFalMusicV2Lines(text).length <= 30, {
+        message: "text must be at most 30 lines long.",
+      })
+      .refine(
+        (text) =>
+          splitFalMusicV2Lines(text).every((line) => line.length <= 200),
+        {
+          message: "Each line must be at most 200 characters long.",
+        }
+      )
+      .describe(
+        "The text to generate for this chunk. Can start with an optional section name in square brackets, e.g. [Verse 1], followed by lyric lines, plus inline directions in curly braces, e.g. {scratching}. Section names must be between 1 and 100 characters. At most 30 lines are allowed, each at most 200 characters."
+      ),
+    duration_ms: z
+      .number()
+      .int()
+      .min(3000)
+      .max(120000)
+      .describe(
+        "The duration of the chunk in milliseconds. Must be between 3000ms and 120000ms."
+      ),
+    positive_styles: z
+      .array(z.string())
+      .describe(
+        "The styles and musical directions that should be present in this chunk. Use English for best results. The styles of the first chunk matter most as they set the overall tone and genre; later chunks can add nuance, progression or change direction."
+      ),
+    negative_styles: z
+      .array(z.string())
+      .nullable()
+      .optional()
+      .describe(
+        "The styles and musical directions that should not be present in this chunk. Leaving this empty is a good default; only set it to explicitly avoid a particular style or direction."
+      ),
+    context_adherence: z
+      .enum(["low", "medium", "high"])
+      .nullable()
+      .optional()
+      .describe(
+        "How closely this chunk follows the context of its surrounding chunks. Low adherence lets the model deviate and be more creative, high adherence keeps it consistent with the surrounding context."
+      ),
+    audio_reference: FalElevenlabsMusicV2AudioReferenceSchema.nullable()
+      .optional()
+      .describe(
+        "An audio clip whose style conditions this chunk. The reference on the first chunk matters most: it influences every later chunk, so condition from the first chunk to style the whole song."
+      ),
+  })
+  .describe(
+    "One generation chunk of a ``music_v2`` / ``music_v2.5`` composition plan.\n\nThe v2 models replaced v1's ``sections`` (``MusicPrompt``) with ``chunks``\n(``CompositionPlan``); the two shapes are not interchangeable -- sending a\nv1 section plan to a v2 model (or vice versa) is rejected by ElevenLabs."
+  );
+
+const FalElevenlabsMusicV2CompositionPlanSchema = z
+  .object({
+    chunks: z
+      .array(FalElevenlabsMusicV2GenerationChunkSchema)
+      .min(1)
+      .max(30)
+      .describe(
+        "The chunks that make up the generation, in order. At most 30 chunks, totalling between 3000ms and 600000ms."
+      ),
+  })
+  // fal enforces the 3000ms–600000ms total chunk duration in a Pydantic
+  // model validator rather than an OpenAPI keyword.
+  .superRefine((plan, ctx) => {
+    const total = plan.chunks.reduce(
+      (sum, chunk) => sum + chunk.duration_ms,
+      0
+    );
+    if (total < 3000 || total > 600000) {
+      ctx.addIssue({
+        code: "custom",
+        message: `The total duration of all chunks must be between 3000ms and 600000ms, got ${total}ms`,
+      });
+    }
+  });
+
+// ElevenLabs Music v2 (the music_v2 model) via fal: text-to-music from a
+// prompt or a chunk-based composition plan.
+// Pinned to the live queue OpenAPI MusicV2Input read on 2026-12-11 and
+// 2026-12-13 (sha256
+// af19be194e4831eef27ac1e571ca1dcf9e50bf2399f65e377d54851bd30b273e).
+// Field order follows x-fal-order-properties. Free 422 pairing probes on
+// 2026-12-13 (63 probes, 0 billable) confirmed every bound: a 4101-char or
+// numeric prompt, a music_length_ms of 2999, 600001 or 3000.5, a null or
+// non-boolean force_instrumental or enable_safety_checker, a float seed, a
+// null or unlisted output_format, a composition_plan missing chunks or with
+// 0 or 31 chunks or total chunk duration > 600000 ms, a chunk missing text/
+// duration_ms/positive_styles or with duration_ms outside 3000–120000 or
+// float, a chunk text exceeding 30 splitlines() lines or with a 201-char
+// line, null positive_styles, invalid context_adherence, and an
+// audio_reference missing audio_url or with negative/null start_ms,
+// end_ms <= 0, end_ms <= start_ms, end_ms - start_ms > 30000, or invalid
+// strength were all refused. Null/empty prompt, null/0/-1 seed, null
+// music_length_ms, null composition_plan, a trailing newline on a 30-line
+// chunk text, a 101-char bracketed section name, prompt sent alongside
+// composition_plan, and unknown extra fields passed Pydantic validation.
+// The prose rules that music_length_ms/force_instrumental work only with
+// prompt and seed only with composition_plan stay in the descriptions.
+// Docs: https://fal.ai/models/elevenlabs/music/v2/api
+export const FalElevenlabsMusicV2RequestSchema = z.object({
+  prompt: z
+    .string()
+    .max(4100)
+    .nullable()
+    .optional()
+    .describe("The text prompt describing the music to generate"),
+  enable_safety_checker: z
+    .boolean()
+    .default(true)
+    .describe(
+      "Check input content for safety. Disabling requires account authorization."
+    ),
+  composition_plan: FalElevenlabsMusicV2CompositionPlanSchema.nullable()
+    .optional()
+    .describe("The chunk-based composition plan for the music"),
+  music_length_ms: z
+    .number()
+    .int()
+    .min(3000)
+    .max(600000)
+    .nullable()
+    .optional()
+    .describe(
+      "The length of the song to generate in milliseconds. Used only in conjunction with prompt. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt."
+    ),
+  force_instrumental: z
+    .boolean()
+    .default(false)
+    .describe(
+      "If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the prompt. Can only be used with prompt."
+    ),
+  seed: z
+    .number()
+    .int()
+    .nullable()
+    .optional()
+    .describe(
+      "Random seed to initialize the music generation process. Can only be used with composition_plan. The same seed with the same parameters gives more consistent results, but exact reproducibility is not guaranteed."
+    ),
+  output_format: z
+    .enum([
+      "mp3_22050_32",
+      "mp3_24000_48",
+      "mp3_44100_32",
+      "mp3_44100_64",
+      "mp3_44100_96",
+      "mp3_44100_128",
+      "mp3_44100_192",
+      "mp3_48000_128",
+      "mp3_48000_192",
+      "mp3_48000_240",
+      "mp3_48000_320",
+      "pcm_8000",
+      "pcm_16000",
+      "pcm_22050",
+      "pcm_24000",
+      "pcm_32000",
+      "pcm_44100",
+      "pcm_48000",
+      "ulaw_8000",
+      "alaw_8000",
+      "opus_48000_32",
+      "opus_48000_64",
+      "opus_48000_96",
+      "opus_48000_128",
+      "opus_48000_192",
+    ])
+    .default("mp3_48000_192")
+    .describe(
+      "Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. Note that the μ-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs."
+    ),
+});
+export type FalElevenlabsMusicV2Request = z.input<
+  typeof FalElevenlabsMusicV2RequestSchema
+>;
+export type FalElevenlabsMusicV2RequestInput = FalElevenlabsMusicV2Request;
+export type FalElevenlabsMusicV2ParsedRequest = z.output<
+  typeof FalElevenlabsMusicV2RequestSchema
+>;
+
 export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
+  "elevenlabs/music/v2": FalElevenlabsMusicV2RequestSchema,
   "fal-ai/elevenlabs/music": FalElevenlabsMusicRequestSchema,
   "fal-ai/lyria3/pro": FalLyria3ProRequestSchema,
   "alibaba/qwen-audio-3.1-tts/plus": FalAlibabaQwenAudio3p1TtsPlusRequestSchema,

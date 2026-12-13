@@ -2939,6 +2939,9 @@ describe("frontier music snapshots", () => {
     // 2025-08-05 by the Artificial Analysis page: music_v1. fal serves the
     // same model at fal-ai/elevenlabs/music, which also takes
     // force_instrumental and bills $0.60 per output minute, rounded up.
+    // WaveSpeed serves elevenlabs/music, where force_instrumental defaults to
+    // true and music_length_ms (5,000-300,000 ms) bills $0.01/s prorated per
+    // millisecond.
     expect(instrumental.endpointMap["Eleven Music"]).toEqual([
       {
         provider: "elevenlabs",
@@ -2952,6 +2955,12 @@ describe("frontier music snapshots", () => {
         dotPath: "falAi.elevenlabs.music",
         pricingKey: "fal-ai/elevenlabs/music",
         note: `${FORCE_INSTRUMENTAL} Billed per output minute, rounded up.`,
+      },
+      {
+        provider: "wavespeed",
+        dotPath: "api.v3.elevenlabs.music",
+        pricingKey: "elevenlabs/music",
+        note: "Leave force_instrumental at its default, true (setting it to false allows vocals); billed per second via music_length_ms (5,000-300,000 ms, default 10,000 ms).",
       },
     ]);
     expect(
@@ -2969,6 +2978,21 @@ describe("frontier music snapshots", () => {
         pricingKey: "fal-ai/elevenlabs/music",
       })
     ).toMatchObject({ unit: "generations", min: 0.6, max: 0.6 });
+    expect(
+      Object.keys(
+        (zodToJsonSchema(
+          resolveEndpointFn(wavespeed, "POST", "api.v3.elevenlabs.music")
+            ?.schema as ZodType
+        ).properties ?? {}) as JsonSchema
+      )
+    ).toContain("force_instrumental");
+    expect(
+      frontierPrice({
+        provider: "wavespeed",
+        dotPath: "api.v3.elevenlabs.music",
+        pricingKey: "elevenlabs/music",
+      })
+    ).toMatchObject({ unit: "seconds", min: 0.01, max: 0.01 });
     expect(instrumental.endpointMap["Eleven Music v2"]).toEqual([
       {
         provider: "elevenlabs",

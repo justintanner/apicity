@@ -3071,3 +3071,108 @@ describe("wavespeed google/lyria-3.5/music", () => {
     expect(result.usd).toBeCloseTo(0.1, 9);
   });
 });
+
+describe("wavespeed elevenlabs/music", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/elevenlabs-music-2026-12-13.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    discount_rate: number;
+    page: {
+      base_price: number;
+      min_price: number;
+      variable_price: boolean;
+      price_unit: string;
+      price_inputs: string[];
+    };
+    llmsPricing: string;
+    quotes: {
+      case: string;
+      prompt?: string;
+      repeat?: string;
+      characters?: number;
+      music_length_ms?: number;
+      force_instrumental?: boolean;
+      output_format?: string;
+      price: number;
+      discounted_price: number;
+    }[];
+    refused: {
+      case: string;
+      music_length_ms: unknown;
+      status: number;
+      code: number;
+      message: string;
+    }[];
+    unvalidated: { case: string; status: number; price: number }[];
+  };
+
+  it("prices per second from music_length_ms matching the page metadata", () => {
+    expect(evidence.page).toMatchObject({
+      base_price: 100000,
+      min_price: 50000,
+      variable_price: true,
+      price_unit: "run",
+      price_inputs: ["music_length_ms"],
+    });
+    expect(evidence.page.base_price / 1e6).toBe(0.1);
+    expect(evidence.page.min_price / 1e6).toBe(0.05);
+    expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
+      url: "https://wavespeed.ai/models/elevenlabs/music",
+      asOf: "2026-12-11",
+    });
+  });
+
+  // Free quotes (POST /api/v3/model/price) read 2026-12-13, list price.
+  it.each(evidence.quotes)(
+    "matches the $price quote for $case",
+    ({
+      prompt,
+      repeat,
+      characters,
+      music_length_ms,
+      force_instrumental,
+      output_format,
+      price,
+      discounted_price,
+    }) => {
+      const result = estimate(evidence.model, {
+        prompt: prompt ?? repeat!.repeat(characters!),
+        ...(music_length_ms === undefined ? {} : { music_length_ms }),
+        ...(force_instrumental === undefined ? {} : { force_instrumental }),
+        ...(output_format === undefined ? {} : { output_format }),
+      });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+      expect((result.usd * evidence.discount_rate) / 100).toBeCloseTo(
+        discounted_price,
+        9
+      );
+    }
+  );
+
+  it.each(evidence.refused)(
+    "fails closed when the quote endpoint refused $case",
+    ({ music_length_ms }) => {
+      const result = estimate(evidence.model, {
+        prompt: "Calm piano",
+        music_length_ms,
+      });
+      expect(result.usd).toBe(0);
+      expect(result.warnings.length).toBeGreaterThan(0);
+    }
+  );
+
+  it("prices the recorded payload at $0.05", () => {
+    const result = estimate(evidence.model, {
+      prompt: "Calm piano",
+      music_length_ms: 5000,
+      force_instrumental: true,
+    });
+    expect(result.warnings).toEqual([]);
+    expect(result.usd).toBeCloseTo(0.05, 9);
+  });
+});

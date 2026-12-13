@@ -312,6 +312,26 @@ const elevenlabsScribeSeconds = (
   return Math.min(Math.max(duration, 10), 3_600);
 };
 
+// ElevenLabs Music (v1) on WaveSpeed bills $0.01 per second ($0.00001/ms,
+// prorated to the exact millisecond with no rounding) from `music_length_ms`
+// (integer 5,000–300,000 ms, default 10,000 ms -> $0.10), confirmed by free
+// POST /api/v3/model/price quotes on 2026-12-13 (5000 -> $0.05, 5001 ->
+// $0.05001, 10000/omitted -> $0.10, 300000 -> $3.00; 4999, 3000, 0, -1,
+// 300001, 5000.5, "5000" and null refused with HTTP 400). A non-integer or
+// out-of-range value fails closed.
+const elevenlabsMusicSeconds = (
+  p: Record<string, unknown>
+): number | undefined => {
+  if (p.music_length_ms === undefined) return 10;
+  const ms = asNumber(p.music_length_ms);
+  return ms !== undefined &&
+    Number.isInteger(ms) &&
+    ms >= 5_000 &&
+    ms <= 300_000
+    ? ms / 1000
+    : undefined;
+};
+
 // Mureka V9 on WaveSpeed bills $0.07 per generated track (`number_of_songs`,
 // integer 1–3, default 1), confirmed by free POST /api/v3/model/price quotes
 // on 2026-12-12 (1 -> $0.07, 2 -> $0.14, 3 -> $0.21; 0, 4, -1, 1.5 and "2"
@@ -2254,6 +2274,27 @@ export const wavespeed: Record<string, ModelPricing> = {
     select: [],
     rates: { "": 0.00004 },
     source: source("elevenlabs/eleven-v4-turbo", "2026-12-11"),
+  },
+  // base_price 100000 micros ($0.10 default 10 s), min_price 50000 micros
+  // ($0.05 at 5 s), discount_rate 100 on 2026-12-11 (survey catalog) and
+  // 2026-12-13 (model page). The page hides the formula behind formula_shape
+  // c293dbf67703639e with variable_price true and one price input,
+  // music_length_ms (5,000–300,000 ms, default 10,000 ms), and llms.txt bills
+  // $0.01/s prorated to the exact millisecond with no rounding ($0.05 for 5 s,
+  // $0.10 for 10 s, $0.30 for 30 s, $0.60 for 60 s, $1.20 for 120 s, $3.00 for
+  // 300 s). Free quotes (POST /api/v3/model/price) read 2026-12-13 matched at
+  // omitted ($0.10), 5000 ($0.05), 5001 ($0.05001), 5500 ($0.055), 7500
+  // ($0.075), 10000 ($0.10), 12345 ($0.12345), 30000 ($0.30), 60000 ($0.60),
+  // 120000 ($1.20), and 300000 ($3.00); force_instrumental, all six
+  // output_format values, and prompt length add nothing; out-of-range,
+  // non-integer, string, and null music_length_ms refused with HTTP 400.
+  "elevenlabs/music": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: elevenlabsMusicSeconds,
+    select: [],
+    rates: { "": 0.01 },
+    source: source("elevenlabs/music", "2026-12-11"),
   },
   // base_price 10000 micros ($0.01/minute), min_price 167 micros (10 s floor),
   // discount_rate 100 on 2026-12-11 (re-verified 2026-12-12). The model page

@@ -36,6 +36,7 @@ import type {
   WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequestSchema,
   WaveSpeedElevenlabsElevenV4RequestSchema,
   WaveSpeedElevenlabsElevenV4TurboRequestSchema,
+  WaveSpeedElevenlabsMusicRequestSchema,
   WaveSpeedElevenlabsScribeV3RequestSchema,
   WaveSpeedMurekaAiMurekaV9GenerateBgmRequestSchema,
   WaveSpeedMurekaAiMurekaV9GenerateSongRequestSchema,
@@ -1622,6 +1623,21 @@ export interface WaveSpeedElevenlabsElevenV4TurboMethod {
   ): Promise<WaveSpeedPredictionResponse>;
   schema: typeof WaveSpeedElevenlabsElevenV4TurboRequestSchema;
 }
+export type WaveSpeedElevenlabsMusicRequest = z.input<
+  typeof WaveSpeedElevenlabsMusicRequestSchema
+>;
+
+/**
+ * A model submit answers at once; poll `api.v3.predictions.result`, whose
+ * completed `outputs` hold the URL of the generated music track.
+ */
+export interface WaveSpeedElevenlabsMusicMethod {
+  (
+    request: WaveSpeedElevenlabsMusicRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedElevenlabsMusicRequestSchema;
+}
 export type WaveSpeedElevenlabsScribeV3Request = z.input<
   typeof WaveSpeedElevenlabsScribeV3RequestSchema
 >;
@@ -1640,6 +1656,7 @@ export interface WaveSpeedElevenlabsScribeV3Method {
 export interface WaveSpeedElevenlabsNamespace {
   elevenV4: WaveSpeedElevenlabsElevenV4Method;
   elevenV4Turbo: WaveSpeedElevenlabsElevenV4TurboMethod;
+  music: WaveSpeedElevenlabsMusicMethod;
   scribeV3: WaveSpeedElevenlabsScribeV3Method;
 }
 export type WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequest = z.input<

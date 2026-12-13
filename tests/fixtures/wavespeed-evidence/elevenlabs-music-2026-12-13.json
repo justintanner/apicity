@@ -1,0 +1,323 @@
+{
+  "asOf": "2026-12-11",
+  "verifiedOn": "2026-12-13",
+  "model": "elevenlabs/music",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/elevenlabs/music",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "force_instrumental": {
+        "default": true,
+        "description": "Generate instrumental music without vocals.",
+        "type": "boolean"
+      },
+      "music_length_ms": {
+        "default": 10000,
+        "description": "Target duration in milliseconds (5,000-300,000ms, i.e., 5 seconds to 5 minutes).",
+        "maximum": 300000,
+        "minimum": 5000,
+        "type": "integer",
+        "x-ui-component": "slider"
+      },
+      "output_format": {
+        "default": "mp3_standard",
+        "description": "Audio output format and quality.",
+        "enum": [
+          "mp3_standard",
+          "mp3_high_quality",
+          "wav_16khz",
+          "wav_22khz",
+          "wav_24khz",
+          "wav_cd_quality"
+        ],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "prompt": {
+        "description": "Text description of the music you want to generate.",
+        "maxLength": 4096,
+        "type": "string"
+      }
+    },
+    "required": ["prompt"],
+    "type": "object",
+    "x-order-properties": [
+      "prompt",
+      "music_length_ms",
+      "force_instrumental",
+      "output_format"
+    ]
+  },
+  "pageUrl": "https://wavespeed.ai/models/elevenlabs/music",
+  "page": {
+    "model_uuid": "elevenlabs/music",
+    "base_price": 100000,
+    "min_price": 50000,
+    "discount_rate": 100,
+    "formula_shape": "c293dbf67703639e",
+    "variable_price": true,
+    "price_unit": "run",
+    "price_inputs": ["music_length_ms"]
+  },
+  "llmsPricing": "The price depends only on the length of the generated audio, billed by the exact length requested ($0.01/s prorated to the exact millisecond, no rounding; supported length 5 to 300 seconds; default 10 seconds costs $0.10 per run).",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 100,
+  "quotes": [
+    {
+      "case": "minimal recording payload",
+      "prompt": "Calm piano",
+      "music_length_ms": 5000,
+      "force_instrumental": true,
+      "price": 0.05,
+      "discounted_price": 0.05
+    },
+    {
+      "case": "default music_length_ms (omitted)",
+      "prompt": "Calm piano",
+      "price": 0.1,
+      "discounted_price": 0.1
+    },
+    {
+      "case": "music_length_ms 5000",
+      "prompt": "Calm piano",
+      "music_length_ms": 5000,
+      "price": 0.05,
+      "discounted_price": 0.05
+    },
+    {
+      "case": "music_length_ms 5001",
+      "prompt": "Calm piano",
+      "music_length_ms": 5001,
+      "price": 0.05001,
+      "discounted_price": 0.05001
+    },
+    {
+      "case": "music_length_ms 5500",
+      "prompt": "Calm piano",
+      "music_length_ms": 5500,
+      "price": 0.055,
+      "discounted_price": 0.055
+    },
+    {
+      "case": "music_length_ms 7500",
+      "prompt": "Calm piano",
+      "music_length_ms": 7500,
+      "price": 0.075,
+      "discounted_price": 0.075
+    },
+    {
+      "case": "music_length_ms 10000",
+      "prompt": "Calm piano",
+      "music_length_ms": 10000,
+      "price": 0.1,
+      "discounted_price": 0.1
+    },
+    {
+      "case": "music_length_ms 12345",
+      "prompt": "Calm piano",
+      "music_length_ms": 12345,
+      "price": 0.12345,
+      "discounted_price": 0.12345
+    },
+    {
+      "case": "music_length_ms 30000",
+      "prompt": "Calm piano",
+      "music_length_ms": 30000,
+      "price": 0.3,
+      "discounted_price": 0.3
+    },
+    {
+      "case": "music_length_ms 60000",
+      "prompt": "Calm piano",
+      "music_length_ms": 60000,
+      "price": 0.6,
+      "discounted_price": 0.6
+    },
+    {
+      "case": "music_length_ms 120000",
+      "prompt": "Calm piano",
+      "music_length_ms": 120000,
+      "price": 1.2,
+      "discounted_price": 1.2
+    },
+    {
+      "case": "music_length_ms 300000",
+      "prompt": "Calm piano",
+      "music_length_ms": 300000,
+      "price": 3,
+      "discounted_price": 3
+    },
+    {
+      "case": "force_instrumental false",
+      "prompt": "Calm piano",
+      "music_length_ms": 5000,
+      "force_instrumental": false,
+      "price": 0.05,
+      "discounted_price": 0.05
+    },
+    {
+      "case": "output_format mp3_standard",
+      "prompt": "Calm piano",
+      "music_length_ms": 5000,
+      "output_format": "mp3_standard",
+      "price": 0.05,
+      "discounted_price": 0.05
+    },
+    {
+      "case": "output_format mp3_high_quality",
+      "prompt": "Calm piano",
+      "music_length_ms": 5000,
+      "output_format": "mp3_high_quality",
+      "price": 0.05,
+      "discounted_price": 0.05
+    },
+    {
+      "case": "output_format wav_16khz",
+      "prompt": "Calm piano",
+      "music_length_ms": 5000,
+      "output_format": "wav_16khz",
+      "price": 0.05,
+      "discounted_price": 0.05
+    },
+    {
+      "case": "output_format wav_22khz",
+      "prompt": "Calm piano",
+      "music_length_ms": 5000,
+      "output_format": "wav_22khz",
+      "price": 0.05,
+      "discounted_price": 0.05
+    },
+    {
+      "case": "output_format wav_24khz",
+      "prompt": "Calm piano",
+      "music_length_ms": 5000,
+      "output_format": "wav_24khz",
+      "price": 0.05,
+      "discounted_price": 0.05
+    },
+    {
+      "case": "output_format wav_cd_quality",
+      "prompt": "Calm piano",
+      "music_length_ms": 5000,
+      "output_format": "wav_cd_quality",
+      "price": 0.05,
+      "discounted_price": 0.05
+    },
+    {
+      "case": "one-character prompt",
+      "prompt": "a",
+      "music_length_ms": 5000,
+      "price": 0.05,
+      "discounted_price": 0.05
+    },
+    {
+      "case": "4096-character prompt",
+      "repeat": "a",
+      "characters": 4096,
+      "music_length_ms": 5000,
+      "price": 0.05,
+      "discounted_price": 0.05
+    },
+    {
+      "case": "every field at max",
+      "repeat": "a",
+      "characters": 4096,
+      "music_length_ms": 300000,
+      "force_instrumental": false,
+      "output_format": "wav_cd_quality",
+      "price": 3,
+      "discounted_price": 3
+    }
+  ],
+  "refused": [
+    {
+      "case": "music_length_ms 4999",
+      "music_length_ms": 4999,
+      "status": 400,
+      "code": 400,
+      "message": "field \"music_length_ms\" must be at least 5000, got number 4999; please send a value within range"
+    },
+    {
+      "case": "music_length_ms 3000",
+      "music_length_ms": 3000,
+      "status": 400,
+      "code": 400,
+      "message": "field \"music_length_ms\" must be at least 5000, got number 3000; please send a value within range"
+    },
+    {
+      "case": "music_length_ms 0",
+      "music_length_ms": 0,
+      "status": 400,
+      "code": 400,
+      "message": "field \"music_length_ms\" must be at least 5000, got number 0; please send a value within range"
+    },
+    {
+      "case": "music_length_ms -1",
+      "music_length_ms": -1,
+      "status": 400,
+      "code": 400,
+      "message": "field \"music_length_ms\" must be at least 5000, got number -1; please send a value within range"
+    },
+    {
+      "case": "music_length_ms 300001",
+      "music_length_ms": 300001,
+      "status": 400,
+      "code": 400,
+      "message": "field \"music_length_ms\" must be at most 300000, got number 300001; please send a value within range"
+    },
+    {
+      "case": "music_length_ms 5000.5",
+      "music_length_ms": 5000.5,
+      "status": 400,
+      "code": 400,
+      "message": "field \"music_length_ms\" must be an integer, got number 5000.5; please send an integer"
+    },
+    {
+      "case": "music_length_ms string",
+      "music_length_ms": "5000",
+      "status": 400,
+      "code": 400,
+      "message": "field \"music_length_ms\" must be an integer, got string \"5000\"; please send an integer"
+    },
+    {
+      "case": "music_length_ms null",
+      "music_length_ms": null,
+      "status": 400,
+      "code": 400,
+      "message": "field \"music_length_ms\" failed nullable validation: Value is not nullable; got null"
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "empty prompt",
+      "status": 200,
+      "price": 0.05
+    },
+    {
+      "case": "missing prompt",
+      "status": 200,
+      "price": 0.05
+    },
+    {
+      "case": "4097-character prompt",
+      "status": 200,
+      "price": 0.05
+    },
+    {
+      "case": "off-list output_format ogg",
+      "status": 200,
+      "price": 0.05
+    },
+    {
+      "case": "non-boolean force_instrumental",
+      "status": 200,
+      "price": 0.05
+    },
+    {
+      "case": "unknown field lyrics",
+      "status": 200,
+      "price": 0.05
+    }
+  ]
+}

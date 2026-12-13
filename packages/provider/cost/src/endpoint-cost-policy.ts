@@ -704,6 +704,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     match: {
       provider: "wavespeed",
       method: "POST",
+      dotPath: "api.v3.elevenlabs.music",
+    },
+    tier: "prohibitive",
+    rationale:
+      "Music generation lists at $0.010/s prorated by music_length_ms ($0.050 for 5 s, $0.100 default 10 s, up to $3.000 for 300 s)",
+  },
+  {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
       dotPath: "api.v3.elevenlabs.scribeV3",
     },
     tier: "expensive",

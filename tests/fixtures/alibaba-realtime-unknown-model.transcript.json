@@ -1,0 +1,28 @@
+{
+  "source": "wss://dashscope.aliyuncs.com/api-ws/v1/realtime",
+  "capturedOn": "2026-12-13",
+  "model": "qwen-audio-3.0-realtime-bogus",
+  "audio": null,
+  "timeline": [
+    {
+      "error": {
+        "message": "Model not exist.",
+        "status": 400,
+        "code": "InvalidParameter",
+        "body": {
+          "code": "InvalidParameter",
+          "message": "Model not exist.",
+          "request_id": "905adef7-098c-9438-a92a-7c442a72fb7c"
+        }
+      }
+    },
+    {
+      "close": {
+        "by": "server",
+        "code": 1006,
+        "reason": ""
+      }
+    }
+  ],
+  "scrubbed": []
+}

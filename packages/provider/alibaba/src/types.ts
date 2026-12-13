@@ -193,6 +193,8 @@ import type {
   AlibabaTaskStatusResponse,
   AlibabaUploadPolicyResponse,
   AlibabaInferenceRunTaskRequest,
+  AlibabaRealtimeParams,
+  AlibabaRealtimeSessionUpdateEvent,
   AlibabaSpeechSynthesizerRequest,
   AlibabaSpeechSynthesizerResponse,
   AlibabaVoiceEnrollmentRequest,
@@ -418,8 +420,168 @@ export interface AlibabaInferenceMethod {
   schema: ApicitySchema<AlibabaInferenceRunTaskRequest>;
 }
 
+// -- WebSocket realtime (wss://.../api-ws/v1/realtime) ----------------------
+
+interface AlibabaRealtimeClientEventId {
+  event_id?: string;
+}
+
+// Base64 of 16 kHz 16-bit mono PCM. The server does not acknowledge appends.
+export interface AlibabaRealtimeInputAudioAppendEvent extends AlibabaRealtimeClientEventId {
+  type: "input_audio_buffer.append";
+  audio: string;
+}
+
+// Push-to-talk only (turn_detection null); ignored under server_vad and
+// smart_turn.
+export interface AlibabaRealtimeInputAudioCommitEvent extends AlibabaRealtimeClientEventId {
+  type: "input_audio_buffer.commit";
+}
+
+export interface AlibabaRealtimeInputAudioClearEvent extends AlibabaRealtimeClientEventId {
+  type: "input_audio_buffer.clear";
+}
+
+export interface AlibabaRealtimeConversationItem {
+  id?: string;
+  type: "message" | "function_call" | "function_call_output";
+  role?: "system" | "user" | "assistant";
+  content?: Array<{
+    type: "input_text" | "input_audio" | "output_text";
+    text?: string;
+    audio?: string;
+  }>;
+  call_id?: string;
+  name?: string;
+  arguments?: string;
+  output?: string;
+}
+
+export interface AlibabaRealtimeConversationItemCreateEvent extends AlibabaRealtimeClientEventId {
+  type: "conversation.item.create";
+  previous_item_id?: string;
+  item: AlibabaRealtimeConversationItem;
+}
+
+export interface AlibabaRealtimeConversationItemRetrieveEvent extends AlibabaRealtimeClientEventId {
+  type: "conversation.item.retrieve";
+  item_id: string;
+}
+
+export interface AlibabaRealtimeConversationItemDeleteEvent extends AlibabaRealtimeClientEventId {
+  type: "conversation.item.delete";
+  item_id: string;
+}
+
+export interface AlibabaRealtimeResponseCreateEvent extends AlibabaRealtimeClientEventId {
+  type: "response.create";
+  response?: {
+    modalities?: Array<"text" | "audio">;
+    voice?: string;
+  };
+}
+
+export interface AlibabaRealtimeResponseCancelEvent extends AlibabaRealtimeClientEventId {
+  type: "response.cancel";
+}
+
+export type AlibabaRealtimeClientEvent =
+  | AlibabaRealtimeSessionUpdateEvent
+  | AlibabaRealtimeInputAudioAppendEvent
+  | AlibabaRealtimeInputAudioCommitEvent
+  | AlibabaRealtimeInputAudioClearEvent
+  | AlibabaRealtimeConversationItemCreateEvent
+  | AlibabaRealtimeConversationItemRetrieveEvent
+  | AlibabaRealtimeConversationItemDeleteEvent
+  | AlibabaRealtimeResponseCreateEvent
+  | AlibabaRealtimeResponseCancelEvent;
+
+// The billed counts of one response (response.done with status completed).
+export interface AlibabaRealtimeUsage {
+  total_tokens?: number;
+  input_tokens?: number;
+  output_tokens?: number;
+  input_tokens_details?: {
+    text_tokens?: number;
+    audio_tokens?: number;
+    [key: string]: unknown;
+  };
+  output_tokens_details?: {
+    text_tokens?: number;
+    audio_tokens?: number;
+    [key: string]: unknown;
+  };
+  plugins?: Record<string, unknown>;
+  [key: string]: unknown;
+}
+
+// One open shape keyed by `type` (session.created, response.audio.delta,
+// response.done, error and the rest): a new upstream event must not stop
+// callers compiling.
+export interface AlibabaRealtimeServerEvent {
+  type: string;
+  event_id?: string;
+  // session.created and session.updated: the resolved configuration.
+  session?: { id?: string; model?: string; [key: string]: unknown };
+  // response.created and response.done: the response, with `usage` on a
+  // completed response.done.
+  response?: {
+    id?: string;
+    status?: string;
+    status_details?: Record<string, unknown>;
+    output?: unknown[];
+    usage?: AlibabaRealtimeUsage;
+    [key: string]: unknown;
+  };
+  // response.audio.delta (base64 PCM) and the text/transcript deltas.
+  delta?: string;
+  transcript?: string;
+  item_id?: string;
+  error?: {
+    type?: string;
+    code?: string;
+    message?: string;
+    param?: string;
+    [key: string]: unknown;
+  };
+  [key: string]: unknown;
+}
+
+export interface AlibabaRealtimeConnection {
+  send(event: AlibabaRealtimeClientEvent): void;
+  // Sends one chunk of 16 kHz 16-bit mono PCM as input_audio_buffer.append.
+  sendAudio(chunk: Uint8Array): void;
+  close(): void;
+  readonly closed: Promise<void>;
+}
+
+export interface AlibabaRealtimeSessionOptions {
+  // The socket's query parameters: the Qwen-Audio-Realtime model.
+  params: AlibabaRealtimeParams;
+  headers?: Record<string, string>;
+  // Handshake timeout in milliseconds (default 15000).
+  timeout?: number;
+  signal?: AbortSignal;
+  onEvent: (event: AlibabaRealtimeServerEvent) => void;
+  onError?: (error: Error) => void;
+  // The close code and reason the socket ended with (1005 when the close
+  // frame carried no code, 1006 when the connection dropped without one).
+  onClose?: (code: number, reason: string) => void;
+}
+
+export interface AlibabaRealtimeConnectOptions extends AlibabaRealtimeSessionOptions {
+  apiKey: string;
+  baseURL?: string;
+}
+
+export interface AlibabaRealtimeMethod {
+  (options: AlibabaRealtimeSessionOptions): Promise<AlibabaRealtimeConnection>;
+  schema: ApicitySchema<AlibabaRealtimeParams>;
+}
+
 export interface AlibabaWsApiWsV1Namespace {
   inference: AlibabaInferenceMethod;
+  realtime: AlibabaRealtimeMethod;
 }
 
 export interface AlibabaWsApiWsNamespace {

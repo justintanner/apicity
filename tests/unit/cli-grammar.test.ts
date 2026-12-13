@@ -538,6 +538,58 @@ describe("WebSocket endpoint refusal", () => {
     });
   });
 
+  it("describes the real alibaba apiWs.v1.realtime row and refuses CLI invocation end to end", async () => {
+    const descCap = capture();
+    const descExit = await runMain(
+      ["describe", "alibaba", "apiWs.v1.realtime"],
+      descCap.writer,
+      { stdoutIsTTY: false, env: { HOME } }
+    );
+    expect(descExit).toBe(0);
+    expect(descCap.err).toEqual([]);
+    const described = JSON.parse(descCap.out.join("\n")) as {
+      ok: boolean;
+      data: {
+        provider: string;
+        dotPath: string;
+        method: string;
+        fullUrl: string;
+        schema?: Record<string, unknown>;
+      };
+    };
+    expect(described.ok).toBe(true);
+    expect(described.data).toMatchObject({
+      provider: "alibaba",
+      dotPath: "apiWs.v1.realtime",
+      method: "WS",
+      fullUrl: "wss://dashscope.aliyuncs.com/api-ws/v1/realtime",
+    });
+    expect(JSON.stringify(described.data.schema)).toContain(
+      "qwen-audio-3.0-realtime-plus"
+    );
+
+    const callCap = capture();
+    const callExit = await runMain(
+      [
+        "alibaba",
+        "apiWs.v1.realtime",
+        "--data",
+        '{"model":"qwen-audio-3.0-realtime-plus"}',
+      ],
+      callCap.writer,
+      { stdoutIsTTY: false, env: { HOME } }
+    );
+    expect(callExit).toBe(1);
+    expect(callCap.out).toEqual([]);
+    expect(errorOf(callCap)).toEqual({
+      ok: false,
+      code: "usage",
+      error:
+        "alibaba apiWs.v1.realtime is a WebSocket endpoint; the CLI does not open sessions",
+      hint: "run: apicity describe alibaba apiWs.v1.realtime for the message schema, then open the session from code",
+    });
+  });
+
   it("describes the real xai v1.stt POST and WS sibling rows and refuses --method WS end to end", async () => {
     const postDescCap = capture();
     const postDescExit = await runMain(

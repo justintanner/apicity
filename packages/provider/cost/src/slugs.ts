@@ -781,6 +781,8 @@ export const MODEL_SLUGS = {
     // Non-real-time speech synthesis (SpeechSynthesizer).
     "qwen-audio-3.1-tts-plus": "qwenaudio3p1ttsplus",
     "qwen-audio-3.1-tts-flash": "qwenaudio3p1ttsflash",
+    // Realtime voice chat via the DashScope /api-ws/v1/realtime WebSocket.
+    "qwen-audio-3.0-realtime-plus": "qwenaudio3p0realtimeplus",
   },
 
   fireworks: {
@@ -2019,6 +2021,7 @@ export const MODEL_DISPLAY = {
     "fun-asr-realtime": "Fun-ASR-Realtime",
     "qwen-audio-3.1-tts-plus": "Qwen-Audio-3.1-TTS-Plus",
     "qwen-audio-3.1-tts-flash": "Qwen-Audio-3.1-TTS-Flash",
+    "qwen-audio-3.0-realtime-plus": "Qwen Audio 3.0 Realtime Plus",
   },
 
   fireworks: {

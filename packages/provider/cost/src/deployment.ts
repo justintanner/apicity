@@ -141,6 +141,23 @@ export function alibabaTokenEntry(
   };
 }
 
+// The non-text modalities a scoped Alibaba token model prices apart from text
+// (Qwen-Audio-Realtime bills audio tokens at their own rates), read across
+// the model's scopes so a scope without a row still reports that scope.
+// Every other Alibaba token row is text-only.
+export function alibabaAllowedModalities(
+  model: string
+): AllowedScopedModalities {
+  const rows = Object.values(ALIBABA_SCOPED_TOKEN_RATES[model] ?? {});
+  const prices = (modality: "image" | "audio" | "video") =>
+    rows.some((row) => row?.modalityRates?.[modality] !== undefined);
+  return {
+    image: prices("image"),
+    audio: prices("audio"),
+    video: prices("video"),
+  };
+}
+
 export interface AllowedScopedModalities {
   image?: boolean;
   audio?: boolean;
@@ -170,11 +187,11 @@ export function scopedPayloadProblem(
   allowedModalities: boolean | AllowedScopedModalities = false
 ): string | undefined {
   const allowed: AllowedScopedModalities =
-    provider !== "google"
-      ? {}
-      : typeof allowedModalities === "boolean"
+    typeof allowedModalities !== "boolean"
+      ? allowedModalities
+      : provider === "google"
         ? { image: allowedModalities }
-        : allowedModalities;
+        : {};
   const textOnly = (value: unknown): boolean => {
     if (Array.isArray(value)) return value.every(textOnly);
     if (!value || typeof value !== "object") return true;

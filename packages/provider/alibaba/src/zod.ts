@@ -1851,3 +1851,114 @@ export type AlibabaVoiceEnrollmentOutput = z.infer<
 export type AlibabaVoiceEnrollmentResponse = z.infer<
   typeof AlibabaVoiceEnrollmentResponseSchema
 >;
+
+// ---------------------------------------------------------------------------
+// DashScope Realtime WebSocket: wss://dashscope.aliyuncs.com/api-ws/v1/realtime
+// Qwen-Audio-Realtime voice chat (OpenAI-Realtime-style JSON events)
+// ---------------------------------------------------------------------------
+
+// The socket takes the model in its `model` query parameter, not in a client
+// event. Qwen-Audio-Realtime ids ship on DashScope's own cadence (3.0 and 3.1
+// tiers, Plus and Flash, plus dated snapshots), so the id stays open to the
+// family grammar. Qwen-Omni-Realtime and the other models the same socket
+// serves take different session fields and do not match.
+export const AlibabaQwenAudioRealtimeModelAliasSchema = z
+  .string()
+  .regex(
+    /^qwen-audio-\d+\.\d+-realtime-(?:plus|flash)(?:-\d{4}-\d{2}-\d{2})?$/
+  );
+
+export const AlibabaQwenAudioRealtimeModelSchema = z
+  .enum([
+    "qwen-audio-3.1-realtime-plus",
+    "qwen-audio-3.1-realtime-flash",
+    "qwen-audio-3.0-realtime-plus",
+    "qwen-audio-3.0-realtime-flash",
+  ])
+  .or(AlibabaQwenAudioRealtimeModelAliasSchema);
+
+// The connection parameters: the URL query of the socket.
+export const AlibabaRealtimeParamsSchema = z.object({
+  model: AlibabaQwenAudioRealtimeModelSchema.describe(
+    "Qwen-Audio-Realtime model id, sent as the socket's `model` query parameter."
+  ),
+});
+
+export const AlibabaRealtimeTurnDetectionSchema = z.object({
+  type: z.enum(["server_vad", "smart_turn", "smart_turn_v2"]).optional(),
+  threshold: z.number().min(-1).max(1).optional(),
+  silence_duration_ms: z.number().int().min(200).max(6000).optional(),
+  // smart_turn / smart_turn_v2 only, first session.update only; 16 kHz PCM
+  // or WAV samples of the target speaker.
+  voiceprint_audio_urls: z.array(z.string().url()).max(5).optional(),
+});
+
+export const AlibabaRealtimeFunctionToolSchema = z.object({
+  type: z.literal("function"),
+  function: z.object({
+    name: z.string().min(1),
+    description: z.string().optional(),
+    parameters: z.record(z.string(), z.unknown()).optional(),
+  }),
+});
+
+export const AlibabaRealtimeSessionConfigSchema = z.object({
+  modalities: z
+    .union([
+      z.tuple([z.literal("text")]),
+      z.tuple([z.literal("audio"), z.literal("text")]),
+      z.tuple([z.literal("text"), z.literal("audio")]),
+    ])
+    .optional(),
+  // System or cloned voice; only the first session.update sets it. 3.0
+  // Plus/Flash default to `longanqian`, 3.1 to `longanqian_v3.1`.
+  voice: z.string().min(1).optional(),
+  speech_rate: z.number().min(0.5).max(2).optional(),
+  enable_speech_emotion: z.boolean().optional(),
+  instructions: z.string().optional(),
+  // Input is 16 kHz 16-bit mono PCM, output 24 kHz 16-bit mono PCM.
+  input_audio_format: z.literal("pcm").optional(),
+  output_audio_format: z.literal("pcm").optional(),
+  input_audio_transcription: z
+    .object({
+      language: z.string().optional(),
+      corpus: z
+        .object({
+          vocabulary: z.record(z.string(), z.number().int()),
+        })
+        .optional(),
+    })
+    .optional(),
+  output_audio: z.object({ language: z.string().optional() }).optional(),
+  max_history_turns: z.number().int().min(1).max(50).optional(),
+  enable_search: z.boolean().optional(),
+  search_options: z
+    .object({ enable_source: z.boolean().optional() })
+    .optional(),
+  tools: z.array(AlibabaRealtimeFunctionToolSchema).optional(),
+  // null selects push-to-talk; omitted keeps server_vad with its defaults.
+  turn_detection: AlibabaRealtimeTurnDetectionSchema.nullable().optional(),
+});
+
+export const AlibabaRealtimeSessionUpdateEventSchema = z.object({
+  type: z.literal("session.update"),
+  event_id: z.string().optional(),
+  session: AlibabaRealtimeSessionConfigSchema,
+});
+
+export type AlibabaQwenAudioRealtimeModel = z.infer<
+  typeof AlibabaQwenAudioRealtimeModelSchema
+>;
+export type AlibabaRealtimeParams = z.infer<typeof AlibabaRealtimeParamsSchema>;
+export type AlibabaRealtimeTurnDetection = z.infer<
+  typeof AlibabaRealtimeTurnDetectionSchema
+>;
+export type AlibabaRealtimeFunctionTool = z.infer<
+  typeof AlibabaRealtimeFunctionToolSchema
+>;
+export type AlibabaRealtimeSessionConfig = z.infer<
+  typeof AlibabaRealtimeSessionConfigSchema
+>;
+export type AlibabaRealtimeSessionUpdateEvent = z.infer<
+  typeof AlibabaRealtimeSessionUpdateEventSchema
+>;

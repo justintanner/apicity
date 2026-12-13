@@ -17,6 +17,8 @@ import {
   AlibabaUploadPolicyResponse,
   AlibabaInferenceConnection,
   AlibabaInferenceSessionOptions,
+  AlibabaRealtimeConnection,
+  AlibabaRealtimeSessionOptions,
   AlibabaSpeechSynthesizerRequest,
   AlibabaSpeechSynthesizerResponse,
   AlibabaVoiceEnrollmentRequest,
@@ -28,6 +30,7 @@ import {
   AlibabaImageGenerationRequestSchema,
   AlibabaMultimodalGenerationRequestSchema,
   AlibabaInferenceRunTaskRequestSchema,
+  AlibabaRealtimeParamsSchema,
   AlibabaSpeechSynthesizerRequestSchema,
   AlibabaVoiceEnrollmentRequestSchema,
 } from "./zod";
@@ -375,6 +378,22 @@ export function createAlibaba(opts: AlibabaOptions): AlibabaProvider {
         });
       },
       { schema: AlibabaInferenceRunTaskRequestSchema }
+    ),
+    // WS wss://dashscope.aliyuncs.com/api-ws/v1/realtime
+    // Docs: https://www.alibabacloud.com/help/en/model-studio/audio-realtime-websocket-access
+    realtime: Object.assign(
+      async (
+        options: AlibabaRealtimeSessionOptions
+      ): Promise<AlibabaRealtimeConnection> => {
+        // Loaded on first use so the main entry point never imports `ws`.
+        const { connectAlibabaRealtime } = await import("./realtime");
+        return connectAlibabaRealtime({
+          ...options,
+          apiKey: opts.apiKey,
+          baseURL,
+        });
+      },
+      { schema: AlibabaRealtimeParamsSchema }
     ),
   };
 

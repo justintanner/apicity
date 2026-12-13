@@ -1013,6 +1013,20 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "alibaba",
     {
       kind: "metered",
+      unit: "tokens",
+      reason:
+        "Realtime WebSocket session: bills text and audio tokens in and out at separate rates; each completed response.done states them in usage",
+      source: {
+        url: "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+        asOf: "2026-12-11",
+      },
+    },
+    ["WS apiWs.v1.realtime"]
+  ),
+  ...rows(
+    "alibaba",
+    {
+      kind: "metered",
       unit: "characters or tokens",
       reason:
         "qwen-audio-3.1-tts-flash bills input and output tokens (usage.input_tokens, usage.output_tokens); other Qwen-Audio-TTS models bill input text characters (a Chinese character counts as 2, output audio is not billed; usage.characters states the count).",

@@ -2041,7 +2041,7 @@ console.log(imageSegmentTask.data?.taskId);
 
 ## API Reference
 
-67 endpoints across 31 groups. Each method mirrors an upstream URL path.
+68 endpoints across 32 groups. Each method mirrors an upstream URL path.
 
 ### anthropic
 
@@ -2327,6 +2327,25 @@ const res = await kie.gemini4ArgonOpenai.post.v1.chat.completions({ /* ... */ })
 ```
 
 Source: [`packages/provider/kie/src/gemini-4-argon-openai.ts`](src/gemini-4-argon-openai.ts)
+
+</details>
+
+### gemini4NeonOpenai
+
+<details>
+<summary><code>POST</code> <b><code>kie.gemini4NeonOpenai.post.v1.chat.completions</code></b></summary>
+
+<code>POST https://api.kie.ai/gemini-4-neon-openai/v1/chat/completions</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://docs.kie.ai/market/gemini/gemini-4-neon-openai)
+
+```typescript
+const res = await kie.gemini4NeonOpenai.post.v1.chat.completions({ /* ... */ });
+```
+
+Source: [`packages/provider/kie/src/gemini-4-neon-openai.ts`](src/gemini-4-neon-openai.ts)
 
 </details>
 

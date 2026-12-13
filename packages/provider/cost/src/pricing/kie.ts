@@ -4993,6 +4993,22 @@ export const kie: Record<string, ModelPricing> = {
     rate: { input: 0.8, output: 4.0 },
     source: pricePage("https://kie.ai/gemini-4-argon", "2026-11-04"),
   },
+  // Public pricing feed read 2026-12-13; credits × $0.005 per million.
+  // Verbatim feed rows and live response observation archived in
+  // tests/fixtures/kie-pricing-evidence/gemini-4-neon-2026-12-13.json.
+  // https://kie.ai/gemini-4-neon — Input 240 ($1.20), Output 1,200 ($6.00),
+  // and Cached Input 12 ($0.06) per million tokens. Like gemini-4-argon-openai,
+  // the OpenAI-compat response reports no cached-token count in `usage`
+  // (`prompt_tokens`, `completion_tokens`, `total_tokens`,
+  // `completion_tokens_details.reasoning_tokens` only) and bills uncached
+  // input + output at 240/1,200 credits/1M; omit `cacheRead` so declared
+  // input/output estimates quote at $1.20/$6.00 (upper bound) and declared
+  // cached counts fail closed until paired cache-hit billing is verified.
+  "gemini-4-neon-openai": {
+    kind: "tokens",
+    rate: { input: 1.2, output: 6 },
+    source: pricePage("https://kie.ai/gemini-4-neon", "2026-12-13"),
+  },
   "gemini-3.1-pro": {
     kind: "tokens",
     rate: { input: 0.5, output: 3.5 },

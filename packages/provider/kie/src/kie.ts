@@ -271,6 +271,7 @@ import { createGemini36FlashOpenaiProvider } from "./gemini-36-flash-openai";
 import { createGemini37FlashOpenaiProvider } from "./gemini-37-flash-openai";
 import { createGemini38FlashOpenaiProvider } from "./gemini-38-flash-openai";
 import { createGemini4ArgonOpenaiProvider } from "./gemini-4-argon-openai";
+import { createGemini4NeonOpenaiProvider } from "./gemini-4-neon-openai";
 import { createGemini3ProProvider } from "./gemini-3-pro";
 import { attachExamples } from "./example";
 import { createReplayStore } from "./paygate";
@@ -1037,6 +1038,12 @@ export function createKie(opts: KieOptions): KieProvider {
           timeout
         ),
         ...createGemini4ArgonOpenaiProvider(
+          baseURL,
+          opts.apiKey,
+          doFetch,
+          timeout
+        ),
+        ...createGemini4NeonOpenaiProvider(
           baseURL,
           opts.apiKey,
           doFetch,

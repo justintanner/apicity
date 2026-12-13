@@ -1262,6 +1262,7 @@ kie	gemini36FlashOpenai.v1.chat.completions	POST	https://api.kie.ai/gemini-3-6-f
 kie	gemini37FlashOpenai.v1.chat.completions	POST	https://api.kie.ai/gemini-3-7-flash-openai/v1/chat/completions	https://docs.kie.ai/market/gemini/gemini-3-7-flash-openai
 kie	gemini38FlashOpenai.v1.chat.completions	POST	https://api.kie.ai/gemini-3-8-flash-openai/v1/chat/completions	https://docs.kie.ai/market/gemini/gemini-3-8-flash-openai
 kie	gemini4ArgonOpenai.v1.chat.completions	POST	https://api.kie.ai/gemini-4-argon-openai/v1/chat/completions	https://docs.kie.ai/market/gemini/gemini-4-argon-openai
+kie	gemini4NeonOpenai.v1.chat.completions	POST	https://api.kie.ai/gemini-4-neon-openai/v1/chat/completions	https://docs.kie.ai/market/gemini/gemini-4-neon-openai
 kie	gemini3Pro.v1.chat.completions	POST	https://api.kie.ai/gemini-3-pro/v1/chat/completions	https://docs.kie.ai/market/gemini/gemini-3-pro
 kie	gemini.v1.models.gemini36Flash.streamGenerateContent	POST	https://api.kie.ai/gemini/v1/models/gemini-3-6-flash:streamGenerateContent	https://docs.kie.ai/market/gemini/gemini-3-6-flash
 kie	gemini.v1.models.gemini37Flash.streamGenerateContent	POST	https://api.kie.ai/gemini/v1/models/gemini-3-7-flash:streamGenerateContent	https://docs.kie.ai/market/gemini/gemini-3-7-flash

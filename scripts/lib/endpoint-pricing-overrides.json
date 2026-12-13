@@ -34,6 +34,7 @@
     "gemini31Pro.v1.chat.completions": "gemini-3.1-pro",
     "gemini3Pro.v1.chat.completions": "gemini-3-pro",
     "gemini4ArgonOpenai.v1.chat.completions": "gemini-4-argon-openai",
+    "gemini4NeonOpenai.v1.chat.completions": "gemini-4-neon-openai",
     "gpt52.v1.chat.completions": "gpt-5-2"
   },
   "elevenlabs": {

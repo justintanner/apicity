@@ -1322,6 +1322,8 @@ describe("fal display-only names (ac-j3d6ki.6)", () => {
     );
     expect(modelSlug("kie", "gpt-6-3-astra")).toBe("gpt6p3astra");
     expect(modelDisplay("kie", "gpt-6-3-astra")).toBe("GPT-6.3 Astra");
+    expect(modelSlug("kie", "gemini-4-neon-openai")).toBe("gem4neon");
+    expect(modelDisplay("kie", "gemini-4-neon-openai")).toBe("Gemini 4 Neon");
     // @ts-expect-error a dynamic id has no slug, so modelSlug rejects it
     expect(() => modelSlug("fal", "google/nano-banana-2.1")).toThrow(
       "No slug registered for fal/google/nano-banana-2.1"

@@ -1,0 +1,73 @@
+{
+  "capturedAt": "2026-12-13T08:20:00Z",
+  "creditUsd": 0.005,
+  "source": "POST https://api.kie.ai/client/v1/model-pricing/page (public, no key), pulled 2026-12-13, matching GET https://api.kie.ai/api/v1/models pricingDesc",
+  "basis": "The three Gemini 4 Neon chat rows, verbatim: 240 / 1200 / 12 credits per million tokens (1.20 / 6.00 / 0.06 USD, 60% below Google Vertex list 3 / 15 / 0.15 USD) for input, output, and cached input (ac-p4z5uy). High-tier top-up bonuses are not applied. In the recorded live response (kie/gemini-4-neon-openai-chat), KIE reported no cached-token field in usage and billed 0.05 credits for 41 prompt tokens and 33 completion tokens (41*240/1e6 + 33*1200/1e6 = 0.04944 credits), matching gemini-4-argon-openai; PRICING.kie['gemini-4-neon-openai'] therefore omits cacheRead so declared input/output estimates quote at $1.20/$6.00 and declared cached counts fail closed until paired cache-hit billing is verified.",
+  "models": [
+    {
+      "id": "gemini-4-neon-openai",
+      "title": "Gemini 4 Neon",
+      "url": "https://kie.ai/gemini-4-neon",
+      "docsUrl": "https://docs.kie.ai/market/gemini/gemini-4-neon-openai",
+      "ratesUsdPerMillion": {
+        "input": 1.2,
+        "output": 6
+      },
+      "publishedUnappliedCacheReadUsdPerMillion": 0.06,
+      "liveObservation": {
+        "recording": "kie/gemini-4-neon-openai-chat",
+        "endpoint": "POST https://api.kie.ai/gemini-4-neon-openai/v1/chat/completions",
+        "usage": {
+          "prompt_tokens": 41,
+          "completion_tokens": 33,
+          "completion_tokens_details": {
+            "reasoning_tokens": 31
+          },
+          "total_tokens": 74
+        },
+        "cachedTokenField": null,
+        "credits_consumed": 0.05,
+        "expectedUncachedCredits": 0.04944,
+        "walletDeltaCredits": 0.05
+      },
+      "feedRows": [
+        {
+          "modelDescription": "Gemini 4 Neon, Chat, Input",
+          "interfaceType": "chat",
+          "provider": "Google",
+          "creditPrice": "240",
+          "creditUnit": "per million tokens",
+          "usdPrice": "1.20",
+          "falPrice": "3",
+          "discountRate": 60,
+          "anchor": "https://kie.ai/gemini-4-neon",
+          "discountPrice": false
+        },
+        {
+          "modelDescription": "Gemini 4 Neon, Chat, Output",
+          "interfaceType": "chat",
+          "provider": "Google",
+          "creditPrice": "1200",
+          "creditUnit": "per million tokens",
+          "usdPrice": "6.00",
+          "falPrice": "15",
+          "discountRate": 60,
+          "anchor": "https://kie.ai/gemini-4-neon",
+          "discountPrice": false
+        },
+        {
+          "modelDescription": "Gemini 4 Neon, Chat, Cached Input",
+          "interfaceType": "chat",
+          "provider": "Google",
+          "creditPrice": "12",
+          "creditUnit": "per million tokens",
+          "usdPrice": "0.06",
+          "falPrice": "0.15",
+          "discountRate": 60,
+          "anchor": "https://kie.ai/gemini-4-neon",
+          "discountPrice": false
+        }
+      ]
+    }
+  ]
+}

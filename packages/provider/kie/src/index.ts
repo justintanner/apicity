@@ -309,6 +309,19 @@ export {
   KieGemini4ArgonOpenaiToolFunctionSchema,
   KieGemini4ArgonOpenaiToolSchema,
   KieGemini4ArgonOpenaiToolTypeSchema,
+  KieGemini4NeonOpenaiChatCompletionsRequestSchema,
+  KieGemini4NeonOpenaiContentItemSchema,
+  KieGemini4NeonOpenaiContentItemTypeSchema,
+  KieGemini4NeonOpenaiMediaContentItemSchema,
+  KieGemini4NeonOpenaiMessageRoleSchema,
+  KieGemini4NeonOpenaiMessageSchema,
+  KieGemini4NeonOpenaiReasoningEffortSchema,
+  KieGemini4NeonOpenaiResponseFormatSchema,
+  KieGemini4NeonOpenaiTextContentItemSchema,
+  KieGemini4NeonOpenaiToolFunctionParametersSchema,
+  KieGemini4NeonOpenaiToolFunctionSchema,
+  KieGemini4NeonOpenaiToolSchema,
+  KieGemini4NeonOpenaiToolTypeSchema,
   KieGemini3ProChatCompletionsRequestSchema,
   KieGemini3ProContentItemSchema,
   KieGemini3ProContentItemTypeSchema,
@@ -547,6 +560,7 @@ export { createGemini36FlashOpenaiProvider } from "./gemini-36-flash-openai";
 export { createGemini37FlashOpenaiProvider } from "./gemini-37-flash-openai";
 export { createGemini38FlashOpenaiProvider } from "./gemini-38-flash-openai";
 export { createGemini4ArgonOpenaiProvider } from "./gemini-4-argon-openai";
+export { createGemini4NeonOpenaiProvider } from "./gemini-4-neon-openai";
 export { createGemini3ProProvider } from "./gemini-3-pro";
 
 // Export SSE utility
@@ -1806,6 +1820,21 @@ export type {
   KieGemini4ArgonOpenaiToolFunction,
   KieGemini4ArgonOpenaiToolFunctionParameters,
   KieGemini4ArgonOpenaiToolType,
+  KieGemini4NeonOpenaiChatCompletionsRequest,
+  KieGemini4NeonOpenaiChatCompletionsRequestInput,
+  KieGemini4NeonOpenaiChatCompletionsParsedRequest,
+  KieGemini4NeonOpenaiContentItem,
+  KieGemini4NeonOpenaiContentItemType,
+  KieGemini4NeonOpenaiMediaContentItem,
+  KieGemini4NeonOpenaiMessage,
+  KieGemini4NeonOpenaiMessageRole,
+  KieGemini4NeonOpenaiReasoningEffort,
+  KieGemini4NeonOpenaiResponseFormat,
+  KieGemini4NeonOpenaiTextContentItem,
+  KieGemini4NeonOpenaiTool,
+  KieGemini4NeonOpenaiToolFunction,
+  KieGemini4NeonOpenaiToolFunctionParameters,
+  KieGemini4NeonOpenaiToolType,
   KieGemini3ProChatCompletionsRequest,
   KieGemini3ProChatCompletionsRequestInput,
   KieGemini3ProChatCompletionsParsedRequest,
@@ -1912,6 +1941,19 @@ export type {
   KieGemini4ArgonOpenaiCompletionTokensDetails,
   KieGemini4ArgonOpenaiProvider,
 } from "./gemini-4-argon-openai";
+
+export type {
+  KieGemini4NeonOpenaiChatChoice,
+  KieGemini4NeonOpenaiChatCompletionChunk,
+  KieGemini4NeonOpenaiChatCompletionResponse,
+  KieGemini4NeonOpenaiChatCompletionsResult,
+  KieGemini4NeonOpenaiChatDelta,
+  KieGemini4NeonOpenaiChatMessage,
+  KieGemini4NeonOpenaiChatUsage,
+  KieGemini4NeonOpenaiCompletionTokensDetails,
+  KieGemini4NeonOpenaiPromptTokensDetails,
+  KieGemini4NeonOpenaiProvider,
+} from "./gemini-4-neon-openai";
 
 export type {
   KieGemini3ProChatChoice,

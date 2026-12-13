@@ -4061,6 +4061,20 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "tokens",
       reason:
+        "credits_consumed states the charge in every response; the feed lists this model's rates",
+      source: {
+        url: "https://api.kie.ai/client/v1/model-pricing/page",
+        asOf: "2026-12-13",
+      },
+    },
+    ["POST gemini4NeonOpenai.v1.chat.completions"]
+  ),
+  ...rows(
+    "kie",
+    {
+      kind: "metered",
+      unit: "tokens",
+      reason:
         "Published chat models have token rows; unknown models remain unpriced. credits_consumed states the reported charge.",
       source: {
         url: "https://api.kie.ai/client/v1/model-pricing/page",

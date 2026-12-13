@@ -17,12 +17,12 @@ This WI6 executable reconciliation joins the frozen official Kie pricing pull to
 | Surface                          | Baseline | Final | Detail                           |
 | -------------------------------- | -------: | ----: | -------------------------------- |
 | Schema model IDs                 |      127 |   196 | descriptors 196; guards 196      |
-| Documented endpoints             |       71 |    79 | 55 POST; 24 GET                  |
-| Runtime pricing keys             |      135 |   262 | current Kie table                |
+| Documented endpoints             |       71 |    80 | 56 POST; 24 GET                  |
+| Runtime pricing keys             |      135 |   263 | current Kie table                |
 | Schema-without-pricing inventory |       23 |     4 | explicit model memberships       |
-| Pricing-only inventory           |       31 |    70 | explicit runtime-key memberships |
-| Slug keys                        |      137 |   264 | Kie model metadata               |
-| Display keys                     |      137 |   264 | Kie model metadata               |
+| Pricing-only inventory           |       31 |    71 | explicit runtime-key memberships |
+| Slug keys                        |      137 |   265 | Kie model metadata               |
+| Display keys                     |      137 |   265 | Kie model metadata               |
 
 ## Row Dispositions
 
@@ -65,7 +65,7 @@ The mandatory four official cells are executable against the integrated WI6 cost
 
 ## Explicit Audit Queue
 
-Schema models without a current usable pricing key: **4**; pricing-only runtime keys: **70**.
+Schema models without a current usable pricing key: **4**; pricing-only runtime keys: **71**.
 
 | Model                                   | Disposition         | Technical blocker                                                                                                | Follow-up |
 | --------------------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------- | --------- |

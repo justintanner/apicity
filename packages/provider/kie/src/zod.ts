@@ -1565,6 +1565,151 @@ export type KieGemini4ArgonOpenaiChatCompletionsParsedRequest = z.output<
   typeof KieGemini4ArgonOpenaiChatCompletionsRequestSchema
 >;
 
+// Gemini 4 Neon OpenAI-compatible chat completions
+// Docs: https://docs.kie.ai/market/gemini/gemini-4-neon-openai (2026-12-13)
+export const KieGemini4NeonOpenaiMessageRoleSchema = z.enum([
+  "developer",
+  "system",
+  "user",
+  "assistant",
+  "tool",
+]);
+
+export const KieGemini4NeonOpenaiContentItemTypeSchema = z.enum([
+  "text",
+  "image_url",
+]);
+
+export const KieGemini4NeonOpenaiReasoningEffortSchema = z.enum([
+  "low",
+  "medium",
+  "high",
+  "xhigh",
+]);
+
+export const KieGemini4NeonOpenaiToolTypeSchema = z.enum(["function"]);
+
+export const KieGemini4NeonOpenaiTextContentItemSchema = z
+  .object({
+    type: z.literal("text"),
+    text: z.string(),
+  })
+  .strict();
+
+// Images, video, audio, and PDFs all travel as `image_url`; only `url` changes.
+export const KieGemini4NeonOpenaiMediaContentItemSchema = z
+  .object({
+    type: z.literal("image_url"),
+    image_url: z.object({ url: z.string().url() }).strict(),
+  })
+  .strict();
+
+export const KieGemini4NeonOpenaiContentItemSchema = z.discriminatedUnion(
+  "type",
+  [
+    KieGemini4NeonOpenaiTextContentItemSchema,
+    KieGemini4NeonOpenaiMediaContentItemSchema,
+  ]
+);
+
+export const KieGemini4NeonOpenaiMessageSchema = z
+  .object({
+    role: KieGemini4NeonOpenaiMessageRoleSchema,
+    content: z.array(KieGemini4NeonOpenaiContentItemSchema).min(1),
+  })
+  .passthrough();
+
+export const KieGemini4NeonOpenaiToolFunctionParametersSchema = z
+  .object({
+    type: z.literal("object"),
+    properties: z.record(z.string(), z.unknown()).optional(),
+    required: z.array(z.string()).optional(),
+  })
+  .passthrough();
+
+// googleSearch or custom function declarations (mutually exclusive upstream).
+export const KieGemini4NeonOpenaiToolFunctionSchema = z
+  .object({
+    name: z.string().min(1),
+    description: z.string().optional(),
+    parameters: KieGemini4NeonOpenaiToolFunctionParametersSchema.optional(),
+  })
+  .passthrough();
+
+export const KieGemini4NeonOpenaiToolSchema = z
+  .object({
+    type: KieGemini4NeonOpenaiToolTypeSchema,
+    function: KieGemini4NeonOpenaiToolFunctionSchema,
+  })
+  .strict();
+
+export const KieGemini4NeonOpenaiResponseFormatSchema = z
+  .object({
+    type: z.string().optional(),
+    json_schema: z.record(z.string(), z.unknown()).optional(),
+    properties: z.record(z.string(), z.unknown()).optional(),
+  })
+  .passthrough();
+
+// The docs declare no `model` field and default `stream` to false; `reasoning_effort`
+// accepts low/medium/high/xhigh (upstream ignores `minimal` and defaults to high),
+// and stays optional so callers control what goes on the wire.
+export const KieGemini4NeonOpenaiChatCompletionsRequestSchema = z
+  .object({
+    messages: z.array(KieGemini4NeonOpenaiMessageSchema).min(1),
+    stream: z.boolean().default(false),
+    tools: z.array(KieGemini4NeonOpenaiToolSchema).min(0).optional(),
+    include_thoughts: z.boolean().optional(),
+    reasoning_effort: KieGemini4NeonOpenaiReasoningEffortSchema.optional(),
+    response_format: KieGemini4NeonOpenaiResponseFormatSchema.optional(),
+  })
+  .passthrough();
+
+export type KieGemini4NeonOpenaiMessageRole = z.infer<
+  typeof KieGemini4NeonOpenaiMessageRoleSchema
+>;
+export type KieGemini4NeonOpenaiContentItemType = z.infer<
+  typeof KieGemini4NeonOpenaiContentItemTypeSchema
+>;
+export type KieGemini4NeonOpenaiReasoningEffort = z.infer<
+  typeof KieGemini4NeonOpenaiReasoningEffortSchema
+>;
+export type KieGemini4NeonOpenaiToolType = z.infer<
+  typeof KieGemini4NeonOpenaiToolTypeSchema
+>;
+export type KieGemini4NeonOpenaiTextContentItem = z.infer<
+  typeof KieGemini4NeonOpenaiTextContentItemSchema
+>;
+export type KieGemini4NeonOpenaiMediaContentItem = z.infer<
+  typeof KieGemini4NeonOpenaiMediaContentItemSchema
+>;
+export type KieGemini4NeonOpenaiContentItem = z.infer<
+  typeof KieGemini4NeonOpenaiContentItemSchema
+>;
+export type KieGemini4NeonOpenaiMessage = z.infer<
+  typeof KieGemini4NeonOpenaiMessageSchema
+>;
+export type KieGemini4NeonOpenaiToolFunctionParameters = z.infer<
+  typeof KieGemini4NeonOpenaiToolFunctionParametersSchema
+>;
+export type KieGemini4NeonOpenaiToolFunction = z.infer<
+  typeof KieGemini4NeonOpenaiToolFunctionSchema
+>;
+export type KieGemini4NeonOpenaiTool = z.infer<
+  typeof KieGemini4NeonOpenaiToolSchema
+>;
+export type KieGemini4NeonOpenaiResponseFormat = z.infer<
+  typeof KieGemini4NeonOpenaiResponseFormatSchema
+>;
+export type KieGemini4NeonOpenaiChatCompletionsRequest = z.input<
+  typeof KieGemini4NeonOpenaiChatCompletionsRequestSchema
+>;
+export type KieGemini4NeonOpenaiChatCompletionsRequestInput =
+  KieGemini4NeonOpenaiChatCompletionsRequest;
+export type KieGemini4NeonOpenaiChatCompletionsParsedRequest = z.output<
+  typeof KieGemini4NeonOpenaiChatCompletionsRequestSchema
+>;
+
 // Gemini 3 Pro OpenAI-compatible chat completions
 // Docs: https://docs.kie.ai/market/gemini/gemini-3-pro
 export const KieGemini3ProMessageRoleSchema = z.enum([

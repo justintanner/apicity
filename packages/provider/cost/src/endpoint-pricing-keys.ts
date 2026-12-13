@@ -526,6 +526,7 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "kie POST gemini38FlashOpenai.v1.chat.completions": "gemini-3-8-flash-openai",
   "kie POST gemini3Pro.v1.chat.completions": "gemini-3-pro",
   "kie POST gemini4ArgonOpenai.v1.chat.completions": "gemini-4-argon-openai",
+  "kie POST gemini4NeonOpenai.v1.chat.completions": "gemini-4-neon-openai",
   "kie POST gpt52.v1.chat.completions": "gpt-5-2",
   "nunchux POST v1.klingai.imageToVideo.kling4p0":
     "klingai/image-to-video/kling-4.0",

@@ -4330,6 +4330,56 @@ describe("kie stale-family refresh (REQ-004)", () => {
     expect(result.breakdown.inputUsdPerMillion).toBeUndefined();
   });
 
+  // Public pricing feed read 2026-12-13 (archived in gemini-4-neon-2026-12-13.json).
+  // Input 240 ($1.20) and Output 1,200 ($6.00) credits / 1M tokens. Like
+  // gemini-4-argon-openai, the OpenAI-compat response reports no cached token
+  // count in `usage`, so `cacheRead` is omitted and declared cached counts fail closed.
+  it("prices gemini-4-neon-openai from declared token counts", () => {
+    const model = "gemini-4-neon-openai";
+    expect(PRICING.kie[model]).toEqual({
+      kind: "tokens",
+      rate: { input: 1.2, output: 6 },
+      source: { url: "https://kie.ai/gemini-4-neon", asOf: "2026-12-13" },
+    });
+
+    const priced = kieEstimate(
+      {},
+      {
+        endpoint: model,
+        costHints: { inputTokens: 1_000_000, outputTokens: 1_000_000 },
+      }
+    );
+    expect(priced.usd).toBeCloseTo(7.2, 10);
+    expect(priced.source).toBe("declared-tokens+table");
+    expect(priced.warnings).toEqual([]);
+    expect(priced.rateAsOf).toBe("2026-12-13");
+
+    const liveSample = kieEstimate(
+      {},
+      {
+        endpoint: model,
+        costHints: { inputTokens: 41, outputTokens: 33 },
+      }
+    );
+    // 41 * $1.20/1M + 33 * $6.00/1M = $0.0002472 (0.04944 credits, billed 0.05).
+    expect(liveSample.usd).toBeCloseTo((41 * 1.2 + 33 * 6) / 1_000_000, 10);
+    expect(liveSample.warnings).toEqual([]);
+
+    const withCacheRead = kieEstimate(
+      {},
+      {
+        endpoint: model,
+        costHints: {
+          inputTokens: 100,
+          cacheReadInputTokens: 50,
+          outputTokens: 10,
+        },
+      }
+    );
+    expect(withCacheRead.usd).toBe(0);
+    expect(withCacheRead.warnings.length).toBeGreaterThan(0);
+  });
+
   it("never derives Gemini TTS tokens from the request text", () => {
     // A very long text must not change the estimate: the payload is not a
     // token source for these models, by design.

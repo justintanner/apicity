@@ -92,6 +92,11 @@
       "dotPath": "v1.music",
       "modelId": "music_v2",
       "pricingKey": "music"
+    },
+    {
+      "provider": "fal",
+      "dotPath": "elevenlabs.music.v2",
+      "pricingKey": "elevenlabs/music/v2"
     }
   ]
 }

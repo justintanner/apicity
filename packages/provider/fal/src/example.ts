@@ -1169,6 +1169,16 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST elevenlabs.music.v2": {
+    "source": "fal/elevenlabs-music-v2",
+    "payload": {
+      "prompt": "Calm solo piano instrumental",
+      "music_length_ms": 3000,
+      "force_instrumental": true
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST elevenlabs.music.v2p5": {
     "source": "fal/elevenlabs-music-v2-5",
     "payload": {

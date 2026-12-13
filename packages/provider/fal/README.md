@@ -114,7 +114,7 @@ console.log(result.video.file_size);
 
 ## API Reference
 
-331 endpoints across 57 groups. Each method mirrors an upstream URL path.
+332 endpoints across 57 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -1670,6 +1670,23 @@ Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
 </details>
 
 ### elevenlabs
+
+<details>
+<summary><code>POST</code> <b><code>fal.elevenlabs.music.v2</code></b></summary>
+
+<code>POST https://fal.run/elevenlabs/music/v2</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://fal.ai/models/elevenlabs/music/v2/api)
+
+```typescript
+const res = await fal.run.elevenlabs.music.v2({ /* ... */ });
+```
+
+Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
+
+</details>
 
 <details>
 <summary><code>POST</code> <b><code>fal.elevenlabs.music.v2p5</code></b></summary>

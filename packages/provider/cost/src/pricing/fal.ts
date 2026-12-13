@@ -1580,6 +1580,23 @@ function compositionPlanMs(p: Record<string, unknown>): number | undefined {
   return total;
 }
 
+// ElevenLabs Music v2 composition plans fix the song length as the sum of
+// their chunks' duration_ms. An empty or malformed plan returns undefined
+// so the estimate warns.
+function compositionPlanChunksMs(
+  p: Record<string, unknown>
+): number | undefined {
+  const chunks = asObject(p.composition_plan)?.chunks;
+  if (!Array.isArray(chunks) || chunks.length === 0) return undefined;
+  let total = 0;
+  for (const chunk of chunks) {
+    const ms = asNumber(asObject(chunk)?.duration_ms);
+    if (ms === undefined) return undefined;
+    total += ms;
+  }
+  return total;
+}
+
 const perSpokenCharacter = (
   endpointId: string,
   usd: number,
@@ -3534,6 +3551,26 @@ export const fal: Record<string, ModelPricing> = {
     0.01,
     "2026-10-08"
   ),
+
+  // ElevenLabs Music v2 (music_v2) bills $0.60 per output minute,
+  // rounded up (card and pricing API read on 2026-12-11 and
+  // 2026-12-13, unit "minutes"). The length is music_length_ms with a
+  // prompt, or the sum of the composition_plan chunks' duration_ms;
+  // with neither, the model picks the length, so the estimate warns
+  // instead of guessing. The recorded 3000 ms call returned a 6.02 s
+  // MP3 and billed x-fal-billable-units 1, one rounded minute, so the
+  // charge is $0.60.
+  "elevenlabs/music/v2": {
+    kind: "perUnit",
+    unit: "generations",
+    units: (p) => {
+      const ms = asNumber(p.music_length_ms) ?? compositionPlanChunksMs(p);
+      return ms === undefined ? undefined : Math.ceil(ms / 60_000);
+    },
+    select: [],
+    rates: { "": 0.6 },
+    source: source("elevenlabs/music/v2", "2026-12-11"),
+  },
 
   // ElevenLabs Music v2.5 bills $0.60 per output minute, rounded
   // up. music_length_ms is optional; an omitted length is chosen

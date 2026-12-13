@@ -433,7 +433,7 @@ from the same prompt, judged by validated private evaluators. Prices as of
 | 7    | Lyria 3.5         | Google     | 1056 | 0.1 USD/generation, 0.1 USD/generation                             | [fal `google.lyria3p5`](../packages/provider/fal/README.md#google), [wavespeed `api.v3.google.lyria3p5.music`](../packages/provider/wavespeed/README.md#google)                                                                                                                                 |
 | 8    | Lyria 3 Pro       | Google     | 1051 | 0.08 USD/generation, 0.08 USD/generation                           | [fal `falAi.lyria3.pro`](../packages/provider/fal/README.md#falai), [wavespeed `api.v3.google.lyria3Pro.music`](../packages/provider/wavespeed/README.md#google)                                                                                                                                |
 | 9    | Eleven Music v2.5 | ElevenLabs | 1023 | 0.6 USD/generation                                                 | [fal `elevenlabs.music.v2p5`](../packages/provider/fal/README.md#elevenlabs)                                                                                                                                                                                                                    |
-| 10   | Eleven Music v2   | ElevenLabs | 1007 | 0.0025 USD/s                                                       | [elevenlabs `music_v2`](../packages/provider/elevenlabs/README.md#music)                                                                                                                                                                                                                        |
+| 10   | Eleven Music v2   | ElevenLabs | 1007 | 0.0025 USD/s, 0.6 USD/generation                                   | [elevenlabs `music_v2`](../packages/provider/elevenlabs/README.md#music), [fal `elevenlabs.music.v2`](../packages/provider/fal/README.md#elevenlabs)                                                                                                                                            |
 
 Suno v6: Set input.model to "V6" and input.instrumental to false.
 
@@ -480,7 +480,7 @@ prompt, judged by validated private evaluators. Prices as of 2026-10-05 and
 | 5    | Lyria 3 Pro          | Google       | 1075 | 0.08 USD/generation, 0.08 USD/generation     | [fal `falAi.lyria3.pro`](../packages/provider/fal/README.md#falai), [wavespeed `api.v3.google.lyria3Pro.music`](../packages/provider/wavespeed/README.md#google)                                                                               |
 | 6    | Lyria 3.5            | Google       | 1071 | 0.1 USD/generation, 0.1 USD/generation       | [fal `google.lyria3p5`](../packages/provider/fal/README.md#google), [wavespeed `api.v3.google.lyria3p5.music`](../packages/provider/wavespeed/README.md#google)                                                                                |
 | 7    | Eleven Music         | ElevenLabs   | 1016 | 0.0025 USD/s, 0.6 USD/generation, 0.01 USD/s | [elevenlabs `music_v1`](../packages/provider/elevenlabs/README.md#music), [fal `falAi.elevenlabs.music`](../packages/provider/fal/README.md#falai), [wavespeed `api.v3.elevenlabs.music`](../packages/provider/wavespeed/README.md#elevenlabs) |
-| 8    | Eleven Music v2      | ElevenLabs   | 1007 | 0.0025 USD/s                                 | [elevenlabs `music_v2`](../packages/provider/elevenlabs/README.md#music)                                                                                                                                                                       |
+| 8    | Eleven Music v2      | ElevenLabs   | 1007 | 0.0025 USD/s, 0.6 USD/generation             | [elevenlabs `music_v2`](../packages/provider/elevenlabs/README.md#music), [fal `elevenlabs.music.v2`](../packages/provider/fal/README.md#elevenlabs)                                                                                           |
 | 9    | Stable Audio 3 Large | Stability.ai | 1006 | -                                            | not yet in apicity                                                                                                                                                                                                                             |
 | 10   | MiniMax Music 2.5+   | MiniMax      | 1003 | -                                            | not yet in apicity                                                                                                                                                                                                                             |
 
@@ -521,6 +521,9 @@ allows vocals); billed per second via music_length_ms (5,000-300,000 ms, default
 
 Eleven Music v2: Set force_instrumental to true; without it the track may
 include vocals.
+
+Eleven Music v2: Set force_instrumental to true; without it the track may
+include vocals. Billed per output minute, rounded up.
 
 ## Refresh
 

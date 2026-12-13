@@ -1209,6 +1209,9 @@ describe("apicity frontier", () => {
     expect(table).toMatch(
       /^10\s+Eleven Music v2\s+1007\s+elevenlabs\s+v1\.music\s+music_v2\s+0\.0025 USD\/s\s+no$/m
     );
+    expect(table).toMatch(
+      /^10\s+Eleven Music v2\s+1007\s+fal\s+elevenlabs\.music\.v2\s+-\s+0\.6 USD\/generation\s+no$/m
+    );
     expect(table).toContain(
       "not yet in apicity: ACE Music v1, Migu Music v1.0"
     );
@@ -1264,6 +1267,7 @@ describe("apicity frontier", () => {
       "Lyria 3 Pro",
       "Lyria 3 Pro",
       "Eleven Music v2.5",
+      "Eleven Music v2",
       "Eleven Music v2",
     ]);
     for (const row of envelope.data) {
@@ -1365,6 +1369,14 @@ describe("apicity frontier", () => {
         max: 0.0025,
       }),
     });
+    expect(envelope.data[13]).toMatchObject({
+      rank: 10,
+      model: "Eleven Music v2",
+      elo: 1007,
+      provider: "fal",
+      dotPath: "elevenlabs.music.v2",
+      price: { unit: "generations", min: 0.6, max: 0.6 },
+    });
   });
 
   it("prints music-instrumental in a table and JSON, naming the unmapped models", async () => {
@@ -1424,6 +1436,9 @@ describe("apicity frontier", () => {
     expect(table).toMatch(
       /^8\s+Eleven Music v2\s+1007\s+elevenlabs\s+v1\.music\s+music_v2\s+0\.0025 USD\/s\s+no$/m
     );
+    expect(table).toMatch(
+      /^8\s+Eleven Music v2\s+1007\s+fal\s+elevenlabs\.music\.v2\s+-\s+0\.6 USD\/generation\s+no$/m
+    );
     expect(table).toContain(
       "not yet in apicity: Stable Audio 3 Large, MiniMax Music 2.5+"
     );
@@ -1435,6 +1450,9 @@ describe("apicity frontier", () => {
     );
     expect(table).toContain(
       "Eleven Music: Leave force_instrumental at its default, true (setting it to false allows vocals); billed per second via music_length_ms (5,000-300,000 ms, default 10,000 ms)."
+    );
+    expect(table).toContain(
+      "Eleven Music v2: Set force_instrumental to true; without it the track may include vocals. Billed per output minute, rounded up."
     );
 
     const json = capture();
@@ -1475,6 +1493,7 @@ describe("apicity frontier", () => {
       "Eleven Music",
       "Eleven Music",
       "Eleven Music",
+      "Eleven Music v2",
       "Eleven Music v2",
     ]);
     for (const row of envelope.data) {
@@ -1567,6 +1586,15 @@ describe("apicity frontier", () => {
       dotPath: "api.v3.elevenlabs.music",
       note: "Leave force_instrumental at its default, true (setting it to false allows vocals); billed per second via music_length_ms (5,000-300,000 ms, default 10,000 ms).",
       price: { unit: "seconds", min: 0.01, max: 0.01 },
+    });
+    expect(envelope.data[14]).toMatchObject({
+      rank: 8,
+      model: "Eleven Music v2",
+      elo: 1007,
+      provider: "fal",
+      dotPath: "elevenlabs.music.v2",
+      note: "Set force_instrumental to true; without it the track may include vocals. Billed per output minute, rounded up.",
+      price: { unit: "generations", min: 0.6, max: 0.6 },
     });
   });
 

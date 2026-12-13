@@ -189,6 +189,7 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "fal POST elevenlabs.music.v2p5": "elevenlabs/music/v2.5",
   "fal POST elevenlabs.tts.elevenV4": "elevenlabs/tts/eleven-v4",
   "fal POST elevenlabs.tts.elevenV4Turbo": "elevenlabs/tts/eleven-v4-turbo",
+  "fal POST falAi.elevenlabs.music": "fal-ai/elevenlabs/music",
   "fal POST falAi.elevenlabs.speechToText.scribeV2":
     "fal-ai/elevenlabs/speech-to-text/scribe-v2",
   "fal POST falAi.lyria3.pro": "fal-ai/lyria3/pro",

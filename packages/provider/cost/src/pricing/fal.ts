@@ -1565,6 +1565,21 @@ function spokenCharacters(p: Record<string, unknown>): number | undefined {
   return count;
 }
 
+// ElevenLabs Music v1 composition plans fix the song length as the sum of
+// their sections' duration_ms. An empty or malformed plan returns undefined
+// so the estimate warns.
+function compositionPlanMs(p: Record<string, unknown>): number | undefined {
+  const sections = asObject(p.composition_plan)?.sections;
+  if (!Array.isArray(sections) || sections.length === 0) return undefined;
+  let total = 0;
+  for (const section of sections) {
+    const ms = asNumber(asObject(section)?.duration_ms);
+    if (ms === undefined) return undefined;
+    total += ms;
+  }
+  return total;
+}
+
 const perSpokenCharacter = (
   endpointId: string,
   usd: number,
@@ -3535,6 +3550,27 @@ export const fal: Record<string, ModelPricing> = {
     select: [],
     rates: { "": 0.6 },
     source: source("elevenlabs/music/v2.5", "2026-10-08"),
+  },
+
+  // ElevenLabs Music (v1, music_v1) bills $0.60 per output minute,
+  // rounded up (card and pricing API read on 2026-12-11 and
+  // 2026-12-13, unit "minutes"). The length is music_length_ms with a
+  // prompt, or the sum of the composition_plan sections' duration_ms
+  // (the card says the plan's total is always kept); with neither,
+  // the model picks the length, so the estimate warns instead of
+  // guessing. The recorded 3000 ms call returned a 3.06 s MP3 and
+  // billed x-fal-billable-units 1, one rounded minute, so the charge
+  // is $0.60.
+  "fal-ai/elevenlabs/music": {
+    kind: "perUnit",
+    unit: "generations",
+    units: (p) => {
+      const ms = asNumber(p.music_length_ms) ?? compositionPlanMs(p);
+      return ms === undefined ? undefined : Math.ceil(ms / 60_000);
+    },
+    select: [],
+    rates: { "": 0.6 },
+    source: source("fal-ai/elevenlabs/music", "2026-12-11"),
   },
 
   // Bria Fibo Gen 1.5 text-to-image bills $0.04 per image. The

@@ -2734,6 +2734,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "fal",
     {
       kind: "metered",
+      unit: "minutes",
+      source: {
+        url: "https://api.fal.ai/v1/models/pricing",
+        asOf: "2026-12-11",
+      },
+    },
+    ["POST falAi.elevenlabs.music"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
       unit: "units",
       reason:
         "fal dynamic list: priced after the call from x-fal-billable-units",

@@ -2936,7 +2936,9 @@ describe("frontier music snapshots", () => {
       },
     ]);
     // Eleven Music, with no version, is the original model, released on
-    // 2025-08-05 by the Artificial Analysis page: music_v1.
+    // 2025-08-05 by the Artificial Analysis page: music_v1. fal serves the
+    // same model at fal-ai/elevenlabs/music, which also takes
+    // force_instrumental and bills $0.60 per output minute, rounded up.
     expect(instrumental.endpointMap["Eleven Music"]).toEqual([
       {
         provider: "elevenlabs",
@@ -2945,7 +2947,28 @@ describe("frontier music snapshots", () => {
         pricingKey: "music",
         note: FORCE_INSTRUMENTAL,
       },
+      {
+        provider: "fal",
+        dotPath: "falAi.elevenlabs.music",
+        pricingKey: "fal-ai/elevenlabs/music",
+        note: `${FORCE_INSTRUMENTAL} Billed per output minute, rounded up.`,
+      },
     ]);
+    expect(
+      Object.keys(
+        (zodToJsonSchema(
+          resolveEndpointFn(fal, "POST", "falAi.elevenlabs.music")
+            ?.schema as ZodType
+        ).properties ?? {}) as JsonSchema
+      )
+    ).toContain("force_instrumental");
+    expect(
+      frontierPrice({
+        provider: "fal",
+        dotPath: "falAi.elevenlabs.music",
+        pricingKey: "fal-ai/elevenlabs/music",
+      })
+    ).toMatchObject({ unit: "generations", min: 0.6, max: 0.6 });
     expect(instrumental.endpointMap["Eleven Music v2"]).toEqual([
       {
         provider: "elevenlabs",

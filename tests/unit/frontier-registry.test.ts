@@ -2382,6 +2382,14 @@ describe("frontier speech snapshots", () => {
     expect(
       wavespeedLeafClonesVoice(wavespeed, "api.v3.elevenlabs.elevenV4Turbo")
     ).toBe(false);
+    // Gemini 3.8 Flash TTS on WaveSpeed picks prebuilt voices by name, for one
+    // speaker or two, and takes no reference audio.
+    expect(
+      wavespeedLeafClonesVoice(
+        wavespeed,
+        "api.v3.google.gemini3p8Flash.textToSpeech"
+      )
+    ).toBe(false);
     expect(falLeafClonesVoice(fal, "heygen.heygenVoice")).toBe(true);
     expect(falLeafClonesVoice(fal, "heygen.heygenVoice.turbo")).toBe(true);
     expect(wavespeedLeafClonesVoice(wavespeed, "api.v3.heygen.voice")).toBe(
@@ -2535,6 +2543,11 @@ describe("frontier speech snapshots", () => {
         dotPath:
           "v1.projects.locations.global.publishers.google.models.generateContent",
         modelId: "gemini-3.8-flash-tts",
+      },
+      {
+        provider: "wavespeed",
+        dotPath: "api.v3.google.gemini3p8Flash.textToSpeech",
+        pricingKey: "google/gemini-3.8-flash/text-to-speech",
       },
     ]);
 
@@ -4138,6 +4151,9 @@ describe("frontier generated registry", () => {
     expect(ttsSection).toContain("elevenlabs `eleven_v4`");
     expect(ttsSection).toContain("fal `google.gemini3p8FlashTts`");
     expect(ttsSection).toContain("kie `google/gemini-3-8-flash-tts`");
+    expect(ttsSection).toContain(
+      "wavespeed `api.v3.google.gemini3p8Flash.textToSpeech`"
+    );
     expect(ttsSection).toContain("fal `heygen.heygenVoice`");
     expect(ttsSection).toContain("wavespeed `api.v3.heygen.voice`");
     expect(ttsSection).toContain("fal `heygen.heygenVoice.turbo`");
@@ -4145,6 +4161,7 @@ describe("frontier generated registry", () => {
     expect(ttsSection).toContain("0.00004 USD/character");
     expect(ttsSection).toContain("0.00008 USD/character");
     expect(ttsSection).toContain("0.000045 USD/character");
+    expect(ttsSection).toContain("0.00005 USD/character");
     expect(ttsSection).toContain("0.00003 USD/character");
     expect(ttsSection).toContain("0.000035 USD/character");
     expect(ttsSection).toContain("0.000004 USD/character");
@@ -4728,6 +4745,7 @@ describe("frontier metrics, scores and transport", () => {
       ["tts", "elevenlabs", "v1.textToSpeech", true],
       ["tts", "xai", "v1.tts", true],
       ["tts", "fal", "google.gemini3p8FlashTts", true],
+      ["tts", "wavespeed", "api.v3.google.gemini3p8Flash.textToSpeech", true],
       ["tts", "openai", "v1.audio.transcriptions", false],
       ["tts-clone", "xai", "v1.customVoices", true],
       ["tts-clone", "fal", "heygen.heygenVoice", true],

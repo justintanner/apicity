@@ -60,6 +60,7 @@ import type {
   WaveSpeedGoogleNanoBanana3UpscaleRequestSchema,
   WaveSpeedGoogleLyria3ProMusicRequestSchema,
   WaveSpeedGoogleLyria3p5MusicRequestSchema,
+  WaveSpeedGoogleGemini3p8FlashTextToSpeechRequestSchema,
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0ImageToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0TextToVideoRequestSchema,
@@ -984,6 +985,24 @@ export interface WaveSpeedGoogleLyria3p5MusicMethod {
 export interface WaveSpeedGoogleLyria3p5Namespace {
   music: WaveSpeedGoogleLyria3p5MusicMethod;
 }
+export type WaveSpeedGoogleGemini3p8FlashTextToSpeechRequest = z.input<
+  typeof WaveSpeedGoogleGemini3p8FlashTextToSpeechRequestSchema
+>;
+
+/**
+ * A model submit answers at once; poll `api.v3.predictions.result`, whose
+ * completed `outputs` hold the URL of the synthesized speech audio.
+ */
+export interface WaveSpeedGoogleGemini3p8FlashTextToSpeechMethod {
+  (
+    request: WaveSpeedGoogleGemini3p8FlashTextToSpeechRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedGoogleGemini3p8FlashTextToSpeechRequestSchema;
+}
+export interface WaveSpeedGoogleGemini3p8FlashNamespace {
+  textToSpeech: WaveSpeedGoogleGemini3p8FlashTextToSpeechMethod;
+}
 export interface WaveSpeedGoogleNamespace {
   geminiOmni1p1Flash: WaveSpeedGoogleGeminiOmni1p1FlashNamespace;
   geminiOmni1p2Flash: WaveSpeedGoogleGeminiOmni1p2FlashNamespace;
@@ -991,6 +1010,7 @@ export interface WaveSpeedGoogleNamespace {
   nanoBanana3: WaveSpeedGoogleNanoBanana3Namespace;
   lyria3Pro: WaveSpeedGoogleLyria3ProNamespace;
   lyria3p5: WaveSpeedGoogleLyria3p5Namespace;
+  gemini3p8Flash: WaveSpeedGoogleGemini3p8FlashNamespace;
 }
 
 export type WaveSpeedXAiGrokImagineVideoV1p5ImageToVideoRequest = z.input<

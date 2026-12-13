@@ -1,6 +1,12 @@
 import type { CostHints } from "../types";
 import type { ModelPricing, PerUnitPricing } from "./types";
-import { asNumber, asString, hintInputSeconds, hintSeconds } from "./helpers";
+import {
+  asNumber,
+  asObject,
+  asString,
+  hintInputSeconds,
+  hintSeconds,
+} from "./helpers";
 
 // WaveSpeed list prices, keyed by the WaveSpeed model id (the path after
 // /api/v3/ in its submit URL). Each model page embeds its pricing record:
@@ -297,6 +303,47 @@ const heygenVoiceCharacters = (
   if (text === undefined) return undefined;
   const count = Array.from(text).length;
   return count >= 1 && count <= 5_000 ? Math.max(count, 1_000) : undefined;
+};
+
+// Gemini 3.8 Flash TTS on WaveSpeed bills every Unicode code point of `text`,
+// `style_instructions` and each dialogue turn's `text` and
+// `style_instructions`, at $0.05 per 1,000 characters with a 1,000-character
+// ($0.05) minimum and exact prorating above it; voices, speakers and speaker
+// IDs add nothing. Free POST /api/v3/model/price quotes on 2026-12-13 confirmed
+// it (see the row). An empty `text` counts 0, as a dialogue leaves it empty.
+// Fails closed on a non-string field, a field over its limit (text 8,000,
+// style_instructions 2,000 code points, 100 turns), a turn without a
+// speaker_id or text, and a request with nothing to speak (no text and no
+// turn), which the quote still prices at the $0.05 minimum.
+const gemini3p8FlashTtsCharacters = (
+  p: Record<string, unknown>
+): number | undefined => {
+  const codePoints = (value: unknown, max: number): number | undefined => {
+    if (value === undefined) return 0;
+    const text = asString(value);
+    if (text === undefined) return undefined;
+    const count = Array.from(text).length;
+    return count <= max ? count : undefined;
+  };
+  const text = codePoints(p.text, 8_000);
+  const style = codePoints(p.style_instructions, 2_000);
+  if (text === undefined || style === undefined) return undefined;
+  let total = text + style;
+  let turns = 0;
+  if (p.turns !== undefined) {
+    if (!Array.isArray(p.turns) || p.turns.length > 100) return undefined;
+    for (const item of p.turns as unknown[]) {
+      const turn = asObject(item);
+      if (turn === undefined || !asString(turn.speaker_id)) return undefined;
+      const words = codePoints(turn.text, 8_000);
+      const tone = codePoints(turn.style_instructions, 2_000);
+      if (!words || tone === undefined) return undefined;
+      total += words + tone;
+      turns += 1;
+    }
+  }
+  if (text === 0 && turns === 0) return undefined;
+  return Math.max(total, 1_000);
 };
 
 // ElevenLabs Scribe v2 on WaveSpeed bills processed input audio duration
@@ -2528,5 +2575,28 @@ export const wavespeed: Record<string, ModelPricing> = {
     select: [],
     rates: { "": 0.1 },
     source: source("google/lyria-3.5/music", "2026-12-11"),
+  },
+  // base_price 50000 micros, min_price 50000, discount_rate 100 on 2026-12-11
+  // (survey catalog and quote) and 2026-12-13 (model page). The page hides the
+  // formula behind formula_shape c398a17052eb5514 with variable_price true and
+  // price_inputs ["style_instructions", "text", "turns"], and llms.txt prices
+  // billable characters at $0.05 for 100 or 1,000 and $0.25 for 5,000
+  // (text plus style_instructions; for a dialogue, every turn's text and
+  // style_instructions plus the global style_instructions). Free quotes (POST
+  // /api/v3/model/price) read 2026-12-13 matched at 1, 6 ("Hello." = $0.05),
+  // 1,000 ($0.05), 1,001 ($0.05005), 1,500 ASCII/CJK/emoji/spaces/newlines
+  // ($0.075), 1,999, 2,000, 2,001, 5,000 ($0.25), 8,000 ($0.40), text 8,000
+  // plus style 2,000 ($0.50), 3,000 code points of combining marks ($0.15),
+  // style_instructions added to text or to a dialogue, and 100 dialogue turns
+  // of 8,000 ($40.00); voice, speakers and speaker IDs add nothing; text over
+  // 8,000, style_instructions over 2,000, 101 turns, an empty turn text and a
+  // turn without speaker_id refused.
+  "google/gemini-3.8-flash/text-to-speech": {
+    kind: "perUnit",
+    unit: "characters",
+    units: gemini3p8FlashTtsCharacters,
+    select: [],
+    rates: { "": 0.00005 },
+    source: source("google/gemini-3.8-flash/text-to-speech", "2026-12-11"),
   },
 };

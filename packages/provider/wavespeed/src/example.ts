@@ -421,6 +421,14 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "expensive",
     "runByDefault": false
   },
+  "POST api.v3.google.gemini3p8Flash.textToSpeech": {
+    "source": "wavespeed/google-gemini-3p8-flash-text-to-speech",
+    "payload": {
+      "text": "Hello."
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.google.geminiOmni1p1Flash.imageToVideo": {
     "source": "wavespeed/google-gemini-omni-1-1-flash-image-to-video",
     "payload": {

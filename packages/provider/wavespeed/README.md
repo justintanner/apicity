@@ -31,7 +31,7 @@ const wavespeed = createWaveSpeed({ apiKey: process.env.WAVESPEED_API_KEY! });
 
 ## API Reference
 
-106 endpoints across 18 groups. Each method mirrors an upstream URL path.
+107 endpoints across 18 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -656,6 +656,23 @@ Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)
 </details>
 
 ### google
+
+<details>
+<summary><code>POST</code> <b><code>wavespeed.api.v3.google.gemini3p8Flash.textToSpeech</code></b></summary>
+
+<code>POST https://api.wavespeed.ai/api/v3/google/gemini-3.8-flash/text-to-speech</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://wavespeed.ai/models/google/gemini-3.8-flash/text-to-speech)
+
+```typescript
+const res = await wavespeed.api.v3.google.gemini3p8Flash.textToSpeech({ /* ... */ });
+```
+
+Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)
+
+</details>
 
 <details>
 <summary><code>POST</code> <b><code>wavespeed.api.v3.google.geminiOmni1p1Flash.imageToVideo</code></b></summary>

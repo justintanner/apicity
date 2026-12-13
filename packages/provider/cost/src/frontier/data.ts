@@ -2485,6 +2485,11 @@ export const FRONTIER = {
               "v1.projects.locations.global.publishers.google.models.generateContent",
             modelId: "gemini-3.8-flash-tts",
           },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.google.gemini3p8Flash.textToSpeech",
+            pricingKey: "google/gemini-3.8-flash/text-to-speech",
+          },
         ],
       },
       {

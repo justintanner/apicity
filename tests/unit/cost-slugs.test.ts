@@ -117,6 +117,12 @@ describe("MODEL_SLUGS", () => {
     expect(Object.keys(MODEL_DISPLAY.wavespeed).sort()).toEqual(
       Object.keys(PRICING.wavespeed).sort()
     );
+    expect(
+      MODEL_SLUGS.wavespeed["google/gemini-3.8-flash/text-to-speech"]
+    ).toBe(MODEL_SLUGS.google["gemini-3.8-flash-tts"]);
+    expect(
+      MODEL_DISPLAY.wavespeed["google/gemini-3.8-flash/text-to-speech"]
+    ).toBe(MODEL_DISPLAY.google["gemini-3.8-flash-tts"]);
     expect(MODEL_SLUGS.wavespeed["elevenlabs/eleven-v4"]).toBe(
       MODEL_SLUGS.elevenlabs.eleven_v4
     );

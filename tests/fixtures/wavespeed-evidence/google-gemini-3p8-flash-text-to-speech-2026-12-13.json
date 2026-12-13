@@ -1,0 +1,921 @@
+{
+  "asOf": "2026-12-11",
+  "verifiedOn": "2026-12-13",
+  "model": "google/gemini-3.8-flash/text-to-speech",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/google/gemini-3.8-flash/text-to-speech",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "speakers": {
+        "description": "Optional dialogue setup: add exactly two distinct speaker IDs and their voices, then add turns and leave text empty. Omit for single-speaker speech.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "speaker_id": {
+              "minLength": 1,
+              "type": "string",
+              "x-placeholder": "Required: Alice or Bob"
+            },
+            "voice": {
+              "enum": [
+                "Achernar",
+                "Achird",
+                "Algenib",
+                "Algieba",
+                "Alnilam",
+                "Aoede",
+                "Autonoe",
+                "Callirrhoe",
+                "Charon",
+                "Despina",
+                "Enceladus",
+                "Erinome",
+                "Fenrir",
+                "Gacrux",
+                "Iapetus",
+                "Kore",
+                "Laomedeia",
+                "Leda",
+                "Orus",
+                "Puck",
+                "Pulcherrima",
+                "Rasalgethi",
+                "Sadachbia",
+                "Sadaltager",
+                "Schedar",
+                "Sulafat",
+                "Umbriel",
+                "Vindemiatrix",
+                "Zephyr",
+                "Zubenelgenubi"
+              ],
+              "type": "string",
+              "x-placeholder": "Required: select a voice",
+              "x-ui-component": "command"
+            }
+          },
+          "required": ["speaker_id", "voice"],
+          "type": "object",
+          "x-order-properties": ["speaker_id", "voice"]
+        },
+        "maxItems": 2,
+        "type": "array",
+        "x-hidden": true,
+        "x-ui-component": "array"
+      },
+      "style_instructions": {
+        "description": "Optional delivery style, tone, pacing, or accent. Included in billable character count.",
+        "maxLength": 2000,
+        "type": "string",
+        "x-hidden": true,
+        "x-ui-component": "textarea"
+      },
+      "text": {
+        "description": "Text to speak. For dialogue, leave text empty and provide speakers and turns. Delivery directions belong in style_instructions.",
+        "maxLength": 8000,
+        "minLength": 1,
+        "type": "string",
+        "x-placeholder": "Single speaker: enter the words to speak. Dialogue: leave this empty.",
+        "x-rows": 6,
+        "x-ui-component": "textarea"
+      },
+      "turns": {
+        "description": "Optional dialogue turns: add at least one turn and match each speaker_id to the two configured speakers. Leave text empty when using dialogue. Total input must fit 8192 tokens.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "speaker_id": {
+              "minLength": 1,
+              "type": "string",
+              "x-placeholder": "Required: matching speaker_id"
+            },
+            "style_instructions": {
+              "maxLength": 2000,
+              "type": "string",
+              "x-placeholder": "Optional: tone or pacing"
+            },
+            "text": {
+              "maxLength": 8000,
+              "minLength": 1,
+              "type": "string",
+              "x-placeholder": "Required: words this speaker says"
+            }
+          },
+          "required": ["speaker_id", "text"],
+          "type": "object",
+          "x-order-properties": ["speaker_id", "text", "style_instructions"]
+        },
+        "maxItems": 100,
+        "type": "array",
+        "x-hidden": true,
+        "x-ui-component": "array"
+      },
+      "voice": {
+        "default": "Kore",
+        "description": "Prebuilt voice for single-speaker speech.",
+        "enum": [
+          "Achernar",
+          "Achird",
+          "Algenib",
+          "Algieba",
+          "Alnilam",
+          "Aoede",
+          "Autonoe",
+          "Callirrhoe",
+          "Charon",
+          "Despina",
+          "Enceladus",
+          "Erinome",
+          "Fenrir",
+          "Gacrux",
+          "Iapetus",
+          "Kore",
+          "Laomedeia",
+          "Leda",
+          "Orus",
+          "Puck",
+          "Pulcherrima",
+          "Rasalgethi",
+          "Sadachbia",
+          "Sadaltager",
+          "Schedar",
+          "Sulafat",
+          "Umbriel",
+          "Vindemiatrix",
+          "Zephyr",
+          "Zubenelgenubi"
+        ],
+        "type": "string",
+        "x-ui-component": "command"
+      }
+    },
+    "type": "object",
+    "x-order-properties": [
+      "text",
+      "voice",
+      "style_instructions",
+      "speakers",
+      "turns"
+    ]
+  },
+  "pageUrl": "https://wavespeed.ai/models/google/gemini-3.8-flash/text-to-speech",
+  "page": {
+    "model_uuid": "google/gemini-3.8-flash/text-to-speech",
+    "base_price": 50000,
+    "min_price": 50000,
+    "discount_rate": 100,
+    "formula_shape": "c398a17052eb5514",
+    "variable_price": true,
+    "price_unit": "run",
+    "price_inputs": ["style_instructions", "text", "turns"]
+  },
+  "llmsPricing": [
+    {
+      "characters": 100,
+      "price": 0.05
+    },
+    {
+      "characters": 1000,
+      "price": 0.05
+    },
+    {
+      "characters": 5000,
+      "price": 0.25
+    }
+  ],
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 100,
+  "quotes": [
+    {
+      "case": "minimal recording payload",
+      "inputs": {
+        "text": "Hello."
+      },
+      "characters": 6,
+      "price": 0.05,
+      "discounted_price": 0.05
+    },
+    {
+      "case": "one character",
+      "inputs": {
+        "text": "a"
+      },
+      "characters": 1,
+      "price": 0.05,
+      "discounted_price": 0.05
+    },
+    {
+      "case": "1000 characters",
+      "inputs": {
+        "text": {
+          "repeat": "a",
+          "count": 1000
+        }
+      },
+      "characters": 1000,
+      "price": 0.05,
+      "discounted_price": 0.05
+    },
+    {
+      "case": "1001 characters",
+      "inputs": {
+        "text": {
+          "repeat": "a",
+          "count": 1001
+        }
+      },
+      "characters": 1001,
+      "price": 0.05005,
+      "discounted_price": 0.05005
+    },
+    {
+      "case": "1500 characters",
+      "inputs": {
+        "text": {
+          "repeat": "a",
+          "count": 1500
+        }
+      },
+      "characters": 1500,
+      "price": 0.075,
+      "discounted_price": 0.075
+    },
+    {
+      "case": "1999 characters",
+      "inputs": {
+        "text": {
+          "repeat": "a",
+          "count": 1999
+        }
+      },
+      "characters": 1999,
+      "price": 0.09995,
+      "discounted_price": 0.09995
+    },
+    {
+      "case": "2000 characters",
+      "inputs": {
+        "text": {
+          "repeat": "a",
+          "count": 2000
+        }
+      },
+      "characters": 2000,
+      "price": 0.1,
+      "discounted_price": 0.1
+    },
+    {
+      "case": "2001 characters",
+      "inputs": {
+        "text": {
+          "repeat": "a",
+          "count": 2001
+        }
+      },
+      "characters": 2001,
+      "price": 0.10005,
+      "discounted_price": 0.10005
+    },
+    {
+      "case": "5000 characters",
+      "inputs": {
+        "text": {
+          "repeat": "a",
+          "count": 5000
+        }
+      },
+      "characters": 5000,
+      "price": 0.25,
+      "discounted_price": 0.25
+    },
+    {
+      "case": "8000 characters (maxLength)",
+      "inputs": {
+        "text": {
+          "repeat": "a",
+          "count": 8000
+        }
+      },
+      "characters": 8000,
+      "price": 0.4,
+      "discounted_price": 0.4
+    },
+    {
+      "case": "1500 spaces between letters",
+      "inputs": {
+        "text": {
+          "repeat": "a ",
+          "count": 750
+        }
+      },
+      "characters": 1500,
+      "price": 0.075,
+      "discounted_price": 0.075
+    },
+    {
+      "case": "1500 emoji code points (3000 UTF-16 units)",
+      "inputs": {
+        "text": {
+          "repeat": "😀",
+          "count": 1500
+        }
+      },
+      "characters": 1500,
+      "price": 0.075,
+      "discounted_price": 0.075
+    },
+    {
+      "case": "1500 CJK characters (4500 UTF-8 bytes)",
+      "inputs": {
+        "text": {
+          "repeat": "你",
+          "count": 1500
+        }
+      },
+      "characters": 1500,
+      "price": 0.075,
+      "discounted_price": 0.075
+    },
+    {
+      "case": "text 1000 + style_instructions 500",
+      "inputs": {
+        "text": {
+          "repeat": "a",
+          "count": 1000
+        },
+        "style_instructions": {
+          "repeat": "b",
+          "count": 500
+        }
+      },
+      "characters": 1500,
+      "price": 0.075,
+      "discounted_price": 0.075
+    },
+    {
+      "case": "text 6 + style_instructions 2000",
+      "inputs": {
+        "text": "Hello.",
+        "style_instructions": {
+          "repeat": "b",
+          "count": 2000
+        }
+      },
+      "characters": 2006,
+      "price": 0.1003,
+      "discounted_price": 0.1003
+    },
+    {
+      "case": "voice Puck with 1500 characters",
+      "inputs": {
+        "text": {
+          "repeat": "a",
+          "count": 1500
+        },
+        "voice": "Puck"
+      },
+      "characters": 1500,
+      "price": 0.075,
+      "discounted_price": 0.075
+    },
+    {
+      "case": "dialogue two turns 750 + 750",
+      "inputs": {
+        "speakers": [
+          {
+            "speaker_id": "Alice",
+            "voice": "Kore"
+          },
+          {
+            "speaker_id": "Bob",
+            "voice": "Puck"
+          }
+        ],
+        "turns": [
+          {
+            "speaker_id": "Alice",
+            "text": {
+              "repeat": "a",
+              "count": 750
+            }
+          },
+          {
+            "speaker_id": "Bob",
+            "text": {
+              "repeat": "b",
+              "count": 750
+            }
+          }
+        ]
+      },
+      "characters": 1500,
+      "price": 0.075,
+      "discounted_price": 0.075
+    },
+    {
+      "case": "dialogue turns 750 + 750, long speaker ids",
+      "inputs": {
+        "speakers": [
+          {
+            "speaker_id": {
+              "repeat": "A",
+              "count": 500
+            },
+            "voice": "Kore"
+          },
+          {
+            "speaker_id": {
+              "repeat": "B",
+              "count": 500
+            },
+            "voice": "Puck"
+          }
+        ],
+        "turns": [
+          {
+            "speaker_id": {
+              "repeat": "A",
+              "count": 500
+            },
+            "text": {
+              "repeat": "a",
+              "count": 750
+            }
+          },
+          {
+            "speaker_id": {
+              "repeat": "B",
+              "count": 500
+            },
+            "text": {
+              "repeat": "b",
+              "count": 750
+            }
+          }
+        ]
+      },
+      "characters": 1500,
+      "price": 0.075,
+      "discounted_price": 0.075
+    },
+    {
+      "case": "dialogue turns 500 + 500 + per-turn style 500",
+      "inputs": {
+        "speakers": [
+          {
+            "speaker_id": "Alice",
+            "voice": "Kore"
+          },
+          {
+            "speaker_id": "Bob",
+            "voice": "Puck"
+          }
+        ],
+        "turns": [
+          {
+            "speaker_id": "Alice",
+            "text": {
+              "repeat": "a",
+              "count": 500
+            },
+            "style_instructions": {
+              "repeat": "c",
+              "count": 500
+            }
+          },
+          {
+            "speaker_id": "Bob",
+            "text": {
+              "repeat": "b",
+              "count": 500
+            }
+          }
+        ]
+      },
+      "characters": 1500,
+      "price": 0.075,
+      "discounted_price": 0.075
+    },
+    {
+      "case": "dialogue turns 500 + 500 + global style 500",
+      "inputs": {
+        "speakers": [
+          {
+            "speaker_id": "Alice",
+            "voice": "Kore"
+          },
+          {
+            "speaker_id": "Bob",
+            "voice": "Puck"
+          }
+        ],
+        "turns": [
+          {
+            "speaker_id": "Alice",
+            "text": {
+              "repeat": "a",
+              "count": 500
+            }
+          },
+          {
+            "speaker_id": "Bob",
+            "text": {
+              "repeat": "b",
+              "count": 500
+            }
+          }
+        ],
+        "style_instructions": {
+          "repeat": "c",
+          "count": 500
+        }
+      },
+      "characters": 1500,
+      "price": 0.075,
+      "discounted_price": 0.075
+    },
+    {
+      "case": "dialogue turns + text 1500 both present",
+      "inputs": {
+        "text": {
+          "repeat": "z",
+          "count": 1500
+        },
+        "speakers": [
+          {
+            "speaker_id": "Alice",
+            "voice": "Kore"
+          },
+          {
+            "speaker_id": "Bob",
+            "voice": "Puck"
+          }
+        ],
+        "turns": [
+          {
+            "speaker_id": "Alice",
+            "text": "a"
+          }
+        ]
+      },
+      "characters": 1501,
+      "price": 0.07505,
+      "discounted_price": 0.07505
+    },
+    {
+      "case": "style_instructions only 1500",
+      "inputs": {
+        "style_instructions": {
+          "repeat": "b",
+          "count": 1500
+        }
+      },
+      "characters": 1500,
+      "price": 0.075,
+      "discounted_price": 0.075
+    },
+    {
+      "case": "dialogue 100 turns x 8000 (maxItems, maxLength)",
+      "inputs": {
+        "speakers": [
+          {
+            "speaker_id": "Alice",
+            "voice": "Kore"
+          },
+          {
+            "speaker_id": "Bob",
+            "voice": "Puck"
+          }
+        ],
+        "turns": {
+          "cycle": [
+            {
+              "speaker_id": "Alice",
+              "text": {
+                "repeat": "a",
+                "count": 8000
+              }
+            },
+            {
+              "speaker_id": "Bob",
+              "text": {
+                "repeat": "a",
+                "count": 8000
+              }
+            }
+          ],
+          "count": 100
+        }
+      },
+      "characters": 800000,
+      "price": 40,
+      "discounted_price": 40
+    },
+    {
+      "case": "turns without speakers",
+      "inputs": {
+        "turns": [
+          {
+            "speaker_id": "Alice",
+            "text": {
+              "repeat": "a",
+              "count": 1500
+            }
+          }
+        ]
+      },
+      "characters": 1500,
+      "price": 0.075,
+      "discounted_price": 0.075
+    },
+    {
+      "case": "text 8000 + style 2000",
+      "inputs": {
+        "text": {
+          "repeat": "a",
+          "count": 8000
+        },
+        "style_instructions": {
+          "repeat": "b",
+          "count": 2000
+        }
+      },
+      "characters": 10000,
+      "price": 0.5,
+      "discounted_price": 0.5
+    },
+    {
+      "case": "1500 combining marks (e + U+0301) = 3000 code points",
+      "inputs": {
+        "text": {
+          "repeat": "é",
+          "count": 1500
+        }
+      },
+      "characters": 3000,
+      "price": 0.15,
+      "discounted_price": 0.15
+    },
+    {
+      "case": "text 1500 with newlines",
+      "inputs": {
+        "text": {
+          "repeat": "a\n",
+          "count": 750
+        }
+      },
+      "characters": 1500,
+      "price": 0.075,
+      "discounted_price": 0.075
+    }
+  ],
+  "refused": [
+    {
+      "case": "8001 characters (over maxLength 8000)",
+      "inputs": {
+        "text": {
+          "repeat": "a",
+          "count": 8001
+        }
+      },
+      "status": 400,
+      "message": "field \"text\" must be at most 8000 character(s), got string \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\" (truncated, length=8001); please provide a shorter value"
+    },
+    {
+      "case": "style_instructions 2001 (over maxLength 2000)",
+      "inputs": {
+        "text": "Hello.",
+        "style_instructions": {
+          "repeat": "b",
+          "count": 2001
+        }
+      },
+      "status": 400,
+      "message": "field \"style_instructions\" must be at most 2000 character(s), got string \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\" (truncated, length=2001); please provide a shorter value"
+    },
+    {
+      "case": "dialogue 101 turns (over maxItems 100)",
+      "inputs": {
+        "speakers": [
+          {
+            "speaker_id": "Alice",
+            "voice": "Kore"
+          },
+          {
+            "speaker_id": "Bob",
+            "voice": "Puck"
+          }
+        ],
+        "turns": {
+          "cycle": [
+            {
+              "speaker_id": "Alice",
+              "text": "a"
+            },
+            {
+              "speaker_id": "Bob",
+              "text": "a"
+            }
+          ],
+          "count": 101
+        }
+      },
+      "status": 400,
+      "message": "field \"turns\" must contain at most 100 item(s), got array of length 101; please remove items"
+    },
+    {
+      "case": "turn text 8001 (over maxLength)",
+      "inputs": {
+        "speakers": [
+          {
+            "speaker_id": "Alice",
+            "voice": "Kore"
+          },
+          {
+            "speaker_id": "Bob",
+            "voice": "Puck"
+          }
+        ],
+        "turns": [
+          {
+            "speaker_id": "Alice",
+            "text": {
+              "repeat": "a",
+              "count": 8001
+            }
+          }
+        ]
+      },
+      "status": 400,
+      "message": "field \"turns.0.text\" must be at most 8000 character(s), got string \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\" (truncated, length=8001); please provide a shorter value"
+    },
+    {
+      "case": "turn style 2001 (over maxLength)",
+      "inputs": {
+        "speakers": [
+          {
+            "speaker_id": "Alice",
+            "voice": "Kore"
+          },
+          {
+            "speaker_id": "Bob",
+            "voice": "Puck"
+          }
+        ],
+        "turns": [
+          {
+            "speaker_id": "Alice",
+            "text": "a",
+            "style_instructions": {
+              "repeat": "b",
+              "count": 2001
+            }
+          }
+        ]
+      },
+      "status": 400,
+      "message": "field \"turns.0.style_instructions\" must be at most 2000 character(s), got string \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\" (truncated, length=2001); please provide a shorter value"
+    },
+    {
+      "case": "turn with empty text",
+      "inputs": {
+        "speakers": [
+          {
+            "speaker_id": "Alice",
+            "voice": "Kore"
+          },
+          {
+            "speaker_id": "Bob",
+            "voice": "Puck"
+          }
+        ],
+        "turns": [
+          {
+            "speaker_id": "Alice",
+            "text": ""
+          }
+        ]
+      },
+      "status": 400,
+      "message": "field \"turns.0.text\" must be at least 1 character(s), got string \"\"; please provide a longer value"
+    },
+    {
+      "case": "turn without speaker_id",
+      "inputs": {
+        "speakers": [
+          {
+            "speaker_id": "Alice",
+            "voice": "Kore"
+          },
+          {
+            "speaker_id": "Bob",
+            "voice": "Puck"
+          }
+        ],
+        "turns": [
+          {
+            "text": {
+              "repeat": "a",
+              "count": 1500
+            }
+          }
+        ]
+      },
+      "status": 400,
+      "message": "field \"turns.0.speaker_id\" is required; please provide a value"
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "empty body",
+      "inputs": {},
+      "status": 200,
+      "price": 0.05
+    },
+    {
+      "case": "empty text",
+      "inputs": {
+        "text": ""
+      },
+      "status": 200,
+      "price": 0.05
+    },
+    {
+      "case": "off-enum voice",
+      "inputs": {
+        "text": "Hello.",
+        "voice": "Bogus"
+      },
+      "status": 200,
+      "price": 0.05
+    },
+    {
+      "case": "numeric text",
+      "inputs": {
+        "text": 42
+      },
+      "status": 200,
+      "price": 0.05
+    },
+    {
+      "case": "three speakers",
+      "inputs": {
+        "speakers": [
+          {
+            "speaker_id": "Alice",
+            "voice": "Kore"
+          },
+          {
+            "speaker_id": "Bob",
+            "voice": "Puck"
+          },
+          {
+            "speaker_id": "Carol",
+            "voice": "Leda"
+          }
+        ],
+        "turns": [
+          {
+            "speaker_id": "Alice",
+            "text": "Hi."
+          }
+        ]
+      },
+      "status": 200,
+      "price": 0.05
+    },
+    {
+      "case": "turn with unknown speaker",
+      "inputs": {
+        "speakers": [
+          {
+            "speaker_id": "Alice",
+            "voice": "Kore"
+          },
+          {
+            "speaker_id": "Bob",
+            "voice": "Puck"
+          }
+        ],
+        "turns": [
+          {
+            "speaker_id": "Zed",
+            "text": "Hi."
+          }
+        ]
+      },
+      "status": 200,
+      "price": 0.05
+    },
+    {
+      "case": "unknown field",
+      "inputs": {
+        "text": "Hello.",
+        "language": "en"
+      },
+      "status": 200,
+      "price": 0.05
+    }
+  ]
+}

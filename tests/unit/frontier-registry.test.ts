@@ -322,7 +322,6 @@ const S2S_UNMAPPED = [
   "Phonic 1 (High)",
   "Gemini 4 Live (High)",
   "Gemini 3.8 Live Extended Thinking (High)",
-  "Gemini 3.8 Live",
   "Qwen Audio 3.0 Realtime Plus",
 ];
 
@@ -363,6 +362,13 @@ const ALIBABA_FUN_ASR_REALTIME_MODELS = new Set<string>(
 const GOOGLE_LIVE_MODELS = new Set<string>(
   GoogleLiveModelSchema.options[0].options
 );
+
+/**
+ * The Live API overview (read 2026-12-13): the transcribe models return text
+ * only, so they belong on stt-streaming; the others answer out loud (s2s).
+ */
+const isGoogleLiveTranscriber = (modelId: string) =>
+  modelId.includes("-transcribe-");
 
 /**
  * xAI STT model ids listed by name in the streaming STT schema. Its alias
@@ -1432,6 +1438,7 @@ function liveRegistry() {
       ) {
         return (
           GOOGLE_LIVE_MODELS.has(entry.modelId) &&
+          isGoogleLiveTranscriber(entry.modelId) &&
           GoogleBidiGenerateContentSetupMessageSchema.safeParse({
             setup: {
               model: googleLiveModelName(entry.modelId, {
@@ -1465,6 +1472,28 @@ function liveRegistry() {
     }
     if (type === "s2s") {
       if (entry.modelId === undefined) return false;
+      // https://docs.cloud.google.com/gemini/platform/models/gemini/3-8-live
+      // (read 2026-12-13): gemini-3.8-live speaks its reply over the Live API
+      // socket with responseModalities ["AUDIO"].
+      if (
+        entry.provider === "google" &&
+        entry.dotPath ===
+          "google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent"
+      ) {
+        return (
+          GOOGLE_LIVE_MODELS.has(entry.modelId) &&
+          !isGoogleLiveTranscriber(entry.modelId) &&
+          GoogleBidiGenerateContentSetupMessageSchema.safeParse({
+            setup: {
+              model: googleLiveModelName(entry.modelId, {
+                project: "frontier",
+                location: "us",
+              }),
+              generationConfig: { responseModalities: ["AUDIO"] },
+            },
+          }).success
+        );
+      }
       // GPT-Live ids resolve against the listed enum, not the open alias.
       if (entry.provider === "openai" && entry.dotPath === "v1.live.sessions") {
         return OpenAiLiveModelSchema.options[0].options.some(
@@ -3788,6 +3817,56 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
     ).toEqual([
       '"Eleven Realtime v1 Max"[0] elevenlabs v1.convai.realtime.clientSecrets model eleven_realtime_v2_max is not in the elevenlabs s2s model registry',
     ]);
+
+    const [geminiLive] = s2s.endpointMap["Gemini 3.8 Live"];
+    expect(s2s.endpointMap["Gemini 3.8 Live"]).toHaveLength(1);
+    expect(geminiLive).toMatchObject({
+      provider: "google",
+      dotPath: "google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent",
+      modelId: "gemini-3.8-live",
+      transport: "websocket",
+    });
+    expect(geminiLive.note).toContain('googleLiveModelName("gemini-3.8-live"');
+    expect(geminiLive.note).toContain('responseModalities ["AUDIO"]');
+    expect(PRICING.google["gemini-3.8-live"]).toMatchObject({
+      kind: "tokens",
+      modalityRates: { audio: { input: 3, output: 12 } },
+    });
+    // A transcriber does not hold a conversation, and the spoken model does
+    // not map onto the streaming-transcription board.
+    const geminiLiveEntry = (modelId: string) => ({
+      "Gemini 3.8 Live": [{ ...geminiLive, modelId }],
+    });
+    expect(
+      resolutionProblems(
+        "s2s",
+        geminiLiveEntry("gemini-transcribe-live-1"),
+        ctx
+      )
+    ).toEqual([
+      '"Gemini 3.8 Live"[0] google google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent model gemini-transcribe-live-1 is not in the google s2s model registry',
+    ]);
+    expect(
+      resolutionProblems("s2s", geminiLiveEntry("gemini-4-live"), ctx)
+    ).toEqual([
+      '"Gemini 3.8 Live"[0] google google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent model gemini-4-live is not in the google s2s model registry',
+    ]);
+    expect(
+      resolutionProblems(
+        "stt-streaming",
+        {
+          "Gemini Transcribe Live 1": [
+            {
+              ...sttStreaming.endpointMap["Gemini Transcribe Live 1"][0],
+              modelId: "gemini-3.8-live",
+            },
+          ],
+        },
+        ctx
+      )
+    ).toEqual([
+      '"Gemini Transcribe Live 1"[0] google google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent model gemini-3.8-live is not in the google stt-streaming model registry',
+    ]);
   });
 });
 
@@ -4140,6 +4219,18 @@ describe("frontier generated registry", () => {
           asOf: "2026-12-11",
           url: "https://elevenlabs.io/pricing/api",
         },
+      },
+      {
+        type: "s2s",
+        rank: 9,
+        model: "Gemini 3.8 Live",
+        score: 76,
+        provider: "google",
+        dotPath:
+          "google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent",
+        modelId: "gemini-3.8-live",
+        transport: "websocket",
+        price: null,
       },
     ]);
     expect(frontierType("asr")).toBe("stt");

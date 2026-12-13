@@ -42,7 +42,10 @@ interface TranscriptFixture {
     mimeType: string;
     bytes: number;
     chunkBytes: number;
+    trailingSilenceChunks?: number;
   } | null;
+  // Present when the fixture elides the model's audio: what was received.
+  outputAudio?: { parts: number; bytes: number; mimeTypes: string[] };
   timeline: TimelineEntry[];
   scrubbed: string[];
 }
@@ -132,6 +135,97 @@ describe("Google Vertex Live API BidiGenerateContent WebSocket transport", () =>
       wsBaseURL: `ws://127.0.0.1:${address.port}`,
       httpBaseURL: `http://127.0.0.1:${address.port}/v1`,
     };
+  }
+
+  // Plays the client side of a captured session through the factory leaf
+  // against a local replay server, and returns what each side saw.
+  async function replayThroughLeaf(fixture: TranscriptFixture) {
+    const { socket, httpBaseURL } = await startSocketServer();
+    let receivedByServer: unknown[] = [];
+    let authorization = "";
+    socket.once("connection", (peer, request) => {
+      authorization = request.headers.authorization ?? "";
+      receivedByServer = replayServer(peer, fixture.timeline);
+    });
+
+    const google = createGoogle({
+      apiKey: "",
+      oauthToken: "fixture-token",
+      baseURL: httpBaseURL,
+    });
+    const events: GoogleBidiGenerateContentServerMessage[] = [];
+    const errors: Error[] = [];
+    const connection =
+      await google.ws.google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent(
+        fixture.location,
+        {
+          onEvent: (message) => events.push(message),
+          onError: (error) => errors.push(error),
+        }
+      );
+    connections.push(connection);
+
+    const expectedReceives = fixture.timeline.flatMap((entry) =>
+      "receive" in entry ? [entry.receive] : []
+    );
+    const sentByClient: unknown[] = [];
+    let receivesSoFar = 0;
+    for (const entry of fixture.timeline) {
+      if ("receive" in entry) {
+        receivesSoFar += 1;
+        await expect
+          .poll(() => events.length)
+          .toBeGreaterThanOrEqual(receivesSoFar);
+      } else if ("send" in entry) {
+        connection.send(entry.send);
+        sentByClient.push(entry.send);
+      } else if ("sendAudio" in entry) {
+        for (let i = 0; i < entry.sendAudio.chunks; i++) {
+          const audio = {
+            realtimeInput: {
+              audio: { mimeType: entry.sendAudio.mimeType, data: "AAAA" },
+            },
+          };
+          connection.send(audio);
+          sentByClient.push(audio);
+        }
+      }
+    }
+    connection.close();
+    await connection.closed;
+    return {
+      authorization,
+      errors,
+      events,
+      expectedReceives,
+      receivedByServer,
+      sentByClient,
+    };
+  }
+
+  // The server accepted the setup before the first audio message was sent,
+  // the setup validates, and the audio entries add up to the input audio.
+  function expectSetupBeforeAudio(fixture: TranscriptFixture) {
+    const kinds = fixture.timeline.map((entry) =>
+      "send" in entry && "setup" in entry.send
+        ? "setup"
+        : "receive" in entry && entry.receive.setupComplete
+          ? "setupComplete"
+          : "sendAudio" in entry
+            ? "audio"
+            : "other"
+    );
+    expect(kinds.indexOf("setup")).toBe(0);
+    expect(kinds.indexOf("setupComplete")).toBe(1);
+    expect(kinds.indexOf("audio")).toBe(2);
+    const setup = fixture.timeline[0];
+    if (!("send" in setup)) throw new Error("Expected setup first");
+    expect(
+      GoogleBidiGenerateContentSetupMessageSchema.safeParse(setup.send).success
+    ).toBe(true);
+    return fixture.timeline.flatMap((entry) =>
+      "sendAudio" in entry ? [entry.sendAudio] : []
+    );
   }
 
   it("maps each location to its Live API host and refuses an unsafe location", async () => {
@@ -400,11 +494,30 @@ describe("Google Vertex Live API BidiGenerateContent WebSocket transport", () =>
 
     expect(GoogleLiveModelSchema.options[0].options).toEqual([
       "gemini-transcribe-live-1",
+      "gemini-3.8-live",
     ]);
     expect(GoogleLiveModelSchema.safeParse("gemini-3.8-live").success).toBe(
       true
     );
     expect(GoogleLiveModelSchema.safeParse("gpt-4o").success).toBe(false);
+    expect(
+      GoogleBidiGenerateContentSetupMessageSchema.safeParse({
+        setup: {
+          model: googleLiveModelName("gemini-3.8-live", {
+            project: "my-project",
+            location: "us-central1",
+          }),
+          generationConfig: {
+            responseModalities: ["AUDIO"],
+            speechConfig: {
+              voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } },
+            },
+          },
+          systemInstruction: { parts: [{ text: "Be brief." }] },
+          outputAudioTranscription: {},
+        },
+      }).success
+    ).toBe(true);
 
     const schema = GoogleBidiGenerateContentSetupMessageSchema;
     for (const model of [
@@ -454,85 +567,19 @@ describe("Google Vertex Live API BidiGenerateContent WebSocket transport", () =>
     expect(JSON.stringify(fixture)).not.toMatch(/ya29\.|Bearer\s|AIza/);
     expect(fixture.model).toBe("gemini-transcribe-live-1");
 
-    // The server accepted the setup before the first audio message was sent.
-    const kinds = fixture.timeline.map((entry) =>
-      "send" in entry && "setup" in entry.send
-        ? "setup"
-        : "receive" in entry && entry.receive.setupComplete
-          ? "setupComplete"
-          : "sendAudio" in entry
-            ? "audio"
-            : "other"
-    );
-    expect(kinds.indexOf("setup")).toBe(0);
-    expect(kinds.indexOf("setupComplete")).toBe(1);
-    expect(kinds.indexOf("audio")).toBe(2);
-    const audioEntries = fixture.timeline.flatMap((entry) =>
-      "sendAudio" in entry ? [entry.sendAudio] : []
-    );
+    const audioEntries = expectSetupBeforeAudio(fixture);
     expect(audioEntries.reduce((sum, entry) => sum + entry.bytes, 0)).toBe(
       fixture.audio?.bytes
     );
 
-    const setup = fixture.timeline[0];
-    if (!("send" in setup)) throw new Error("Expected setup first");
-    expect(
-      GoogleBidiGenerateContentSetupMessageSchema.safeParse(setup.send).success
-    ).toBe(true);
-
-    const { socket, httpBaseURL } = await startSocketServer();
-    let receivedByServer: unknown[] = [];
-    let authorization = "";
-    socket.once("connection", (peer, request) => {
-      authorization = request.headers.authorization ?? "";
-      receivedByServer = replayServer(peer, fixture.timeline);
-    });
-
-    const google = createGoogle({
-      apiKey: "",
-      oauthToken: "fixture-token",
-      baseURL: httpBaseURL,
-    });
-    const events: GoogleBidiGenerateContentServerMessage[] = [];
-    const errors: Error[] = [];
-    const connection =
-      await google.ws.google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent(
-        fixture.location,
-        {
-          onEvent: (message) => events.push(message),
-          onError: (error) => errors.push(error),
-        }
-      );
-    connections.push(connection);
-
-    const expectedReceives = fixture.timeline.flatMap((entry) =>
-      "receive" in entry ? [entry.receive] : []
-    );
-    const sentByClient: unknown[] = [];
-    let receivesSoFar = 0;
-    for (const entry of fixture.timeline) {
-      if ("receive" in entry) {
-        receivesSoFar += 1;
-        await expect
-          .poll(() => events.length)
-          .toBeGreaterThanOrEqual(receivesSoFar);
-      } else if ("send" in entry) {
-        connection.send(entry.send);
-        sentByClient.push(entry.send);
-      } else if ("sendAudio" in entry) {
-        for (let i = 0; i < entry.sendAudio.chunks; i++) {
-          const audio = {
-            realtimeInput: {
-              audio: { mimeType: entry.sendAudio.mimeType, data: "AAAA" },
-            },
-          };
-          connection.send(audio);
-          sentByClient.push(audio);
-        }
-      }
-    }
-    connection.close();
-    await connection.closed;
+    const {
+      authorization,
+      errors,
+      events,
+      expectedReceives,
+      receivedByServer,
+      sentByClient,
+    } = await replayThroughLeaf(fixture);
 
     expect(authorization).toBe("Bearer fixture-token");
     expect(errors).toEqual([]);
@@ -557,52 +604,154 @@ describe("Google Vertex Live API BidiGenerateContent WebSocket transport", () =>
     });
   });
 
-  it("replays the captured unknown-model setup as a 1008 close that reaches onError", async () => {
+  it("replays the captured gemini-3.8-live spoken turn: 24 kHz audio parts, transcript, turnComplete and usage", async () => {
     const fixture = loadTranscript(
-      "google-bidi-generate-content-not-found.transcript.json"
+      "google-bidi-generate-content-gemini-3-8-live.transcript.json"
     );
-    expect(fixture.scrubbed).toEqual([]);
-    expect(fixture.audio).toBeNull();
-    const recorded = fixture.timeline.find((entry) => "error" in entry);
-    if (!recorded || !("error" in recorded) || !recorded.error.body) {
-      throw new Error("Expected a recorded close");
-    }
-    expect(recorded.error.body.closeCode).toBe(1008);
-    expect(recorded.error.body.reason).toMatch(
-      /^Publisher model .* was not found/
-    );
+    expect(fixture.scrubbed).toEqual([
+      "serverContent.modelTurn.parts.inlineData.data",
+    ]);
+    expect(JSON.stringify(fixture)).not.toMatch(/ya29\.|Bearer\s|AIza/);
+    expect(fixture.model).toBe("gemini-3.8-live");
 
-    const { socket, wsBaseURL } = await startSocketServer();
-    socket.once("connection", (peer) => {
-      replayServer(peer, fixture.timeline);
-    });
-    const events: GoogleBidiGenerateContentServerMessage[] = [];
-    const errors: Error[] = [];
-    let closedByServer = false;
-    const connection = await connectGoogleBidiGenerateContent({
-      location: fixture.location,
-      oauthToken: "fixture-token",
-      baseURL: wsBaseURL,
-      onEvent: (message) => events.push(message),
-      onError: (error) => errors.push(error),
-      onClose: () => {
-        closedByServer = true;
-      },
-    });
-    connections.push(connection);
+    // Speech plus trailing silence, then audioStreamEnd.
+    const audioEntries = expectSetupBeforeAudio(fixture);
+    const chunkBytes = fixture.audio?.chunkBytes ?? 0;
+    const silenceBytes =
+      (fixture.audio?.trailingSilenceChunks ?? 0) * chunkBytes;
+    expect(silenceBytes).toBeGreaterThan(0);
+    expect(audioEntries.reduce((sum, entry) => sum + entry.bytes, 0)).toBe(
+      (fixture.audio?.bytes ?? 0) + silenceBytes
+    );
     const setup = fixture.timeline[0];
-    if (!("send" in setup)) throw new Error("Expected setup first");
-    connection.send(setup.send);
-    await connection.closed;
+    if (!("send" in setup) || !("setup" in setup.send)) {
+      throw new Error("Expected setup first");
+    }
+    expect(setup.send.setup.generationConfig?.responseModalities).toEqual([
+      "AUDIO",
+    ]);
+    const sends = fixture.timeline.flatMap((entry) =>
+      "send" in entry ? [entry.send] : []
+    );
+    expect(sends[sends.length - 1]).toEqual({
+      realtimeInput: { audioStreamEnd: true },
+    });
 
-    expect(closedByServer).toBe(true);
-    expect(events).toEqual([]);
-    expect(errors).toHaveLength(1);
-    expect(errors[0]).toBeInstanceOf(GoogleError);
-    expect(errors[0]).toMatchObject({
-      status: recorded.error.status,
-      message: recorded.error.message,
-      body: recorded.error.body,
+    const {
+      authorization,
+      errors,
+      events,
+      expectedReceives,
+      receivedByServer,
+      sentByClient,
+    } = await replayThroughLeaf(fixture);
+
+    expect(authorization).toBe("Bearer fixture-token");
+    expect(errors).toEqual([]);
+    expect(receivedByServer).toEqual(sentByClient);
+    expect(events).toEqual(expectedReceives);
+
+    // The model's reply: elided audio parts whose count the fixture states.
+    const audioParts = events.flatMap(
+      (message) =>
+        message.serverContent?.modelTurn?.parts?.flatMap((part) =>
+          part.inlineData ? [part.inlineData] : []
+        ) ?? []
+    );
+    expect(audioParts).toHaveLength(fixture.outputAudio?.parts ?? -1);
+    expect(fixture.outputAudio).toEqual({
+      parts: 11,
+      bytes: 80642,
+      mimeTypes: ["audio/pcm;rate=24000"],
+    });
+    for (const part of audioParts) {
+      expect(part).toEqual({ mimeType: "audio/pcm;rate=24000", data: "AAAA" });
+    }
+    expect(
+      events
+        .map(
+          (message) => message.serverContent?.outputTranscription?.text ?? ""
+        )
+        .join("")
+    ).toBe("Thank you, I am ready to begin.");
+    expect(
+      events.findIndex((message) => message.serverContent?.generationComplete)
+    ).toBeLessThan(
+      events.findIndex((message) => message.serverContent?.turnComplete)
+    );
+    const usage = events.find(
+      (message) => message.usageMetadata
+    )?.usageMetadata;
+    expect(usage).toEqual({
+      promptTokenCount: 162,
+      candidatesTokenCount: 56,
+      totalTokenCount: 419,
+      promptTokensDetails: [
+        { modality: "AUDIO", tokenCount: 156 },
+        { modality: "TEXT", tokenCount: 6 },
+      ],
+      candidatesTokensDetails: [
+        { modality: "AUDIO", tokenCount: 47 },
+        { modality: "TEXT", tokenCount: 9 },
+      ],
+      thoughtsTokenCount: 201,
     });
   });
+
+  it.each([
+    ["gemini-transcribe-live-404", "google-bidi-generate-content-not-found"],
+    [
+      "gemini-3.8-live-404",
+      "google-bidi-generate-content-gemini-3-8-live-not-found",
+    ],
+  ])(
+    "replays the captured unknown-model setup for %s as a 1008 close that reaches onError",
+    async (model, name) => {
+      const fixture = loadTranscript(`${name}.transcript.json`);
+      expect(fixture.model).toBe(model);
+      expect(fixture.scrubbed).toEqual([]);
+      expect(fixture.audio).toBeNull();
+      const recorded = fixture.timeline.find((entry) => "error" in entry);
+      if (!recorded || !("error" in recorded) || !recorded.error.body) {
+        throw new Error("Expected a recorded close");
+      }
+      expect(recorded.error.body.closeCode).toBe(1008);
+      expect(recorded.error.body.reason).toMatch(
+        /^Publisher model .* was not found/
+      );
+
+      const { socket, wsBaseURL } = await startSocketServer();
+      socket.once("connection", (peer) => {
+        replayServer(peer, fixture.timeline);
+      });
+      const events: GoogleBidiGenerateContentServerMessage[] = [];
+      const errors: Error[] = [];
+      let closedByServer = false;
+      const connection = await connectGoogleBidiGenerateContent({
+        location: fixture.location,
+        oauthToken: "fixture-token",
+        baseURL: wsBaseURL,
+        onEvent: (message) => events.push(message),
+        onError: (error) => errors.push(error),
+        onClose: () => {
+          closedByServer = true;
+        },
+      });
+      connections.push(connection);
+      const setup = fixture.timeline[0];
+      if (!("send" in setup)) throw new Error("Expected setup first");
+      connection.send(setup.send);
+      await connection.closed;
+
+      expect(closedByServer).toBe(true);
+      expect(events).toEqual([]);
+      expect(errors).toHaveLength(1);
+      expect(errors[0]).toBeInstanceOf(GoogleError);
+      expect(errors[0]).toMatchObject({
+        status: recorded.error.status,
+        message: recorded.error.message,
+        body: recorded.error.body,
+      });
+    }
+  );
 });

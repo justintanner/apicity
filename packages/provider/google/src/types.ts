@@ -513,6 +513,9 @@ export interface GoogleLiveTranscription {
 
 // gemini-transcribe-live-1 streams interimInputTranscription updates while
 // audio arrives, then one inputTranscription per finalized utterance.
+// gemini-3.8-live streams its reply as modelTurn parts whose inlineData holds
+// base64 audio/pcm;rate=24000, with outputTranscription when the setup asks
+// for it, then generationComplete and turnComplete.
 export interface GoogleLiveServerContent {
   modelTurn?: GoogleContent;
   turnComplete?: boolean;
@@ -537,10 +540,14 @@ export interface GoogleLiveModalityTokenCount {
   tokenCount?: number;
 }
 
+// Counts for the session so far. gemini-3.8-live also reports
+// thoughtsTokenCount, which totalTokenCount includes and which bills as text
+// output.
 export interface GoogleLiveUsageMetadata {
   promptTokenCount?: number;
   responseTokenCount?: number;
   candidatesTokenCount?: number;
+  thoughtsTokenCount?: number;
   totalTokenCount?: number;
   promptTokensDetails?: GoogleLiveModalityTokenCount[];
   responseTokensDetails?: GoogleLiveModalityTokenCount[];

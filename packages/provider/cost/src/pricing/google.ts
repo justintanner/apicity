@@ -267,6 +267,24 @@ export const google: Record<string, ModelPricing> = {
       asOf: "2026-12-12",
     },
   },
+  // Gemini 3.8 Live over the Live API WebSocket (Non-global only: us, eu,
+  // us-central1, asia-south1): $0.75/1M text, $1.00/1M image or video and
+  // $3.00/1M audio input; $4.50/1M text output (response and reasoning, so
+  // usageMetadata.thoughtsTokenCount bills here), $12.00/1M audio output and
+  // $1.00/1M avatar video output. Read 2026-12-11 and again 2026-12-13.
+  "gemini-3.8-live": {
+    kind: "tokens",
+    rate: { input: 0.75, output: 4.5 },
+    modalityRates: {
+      audio: { input: 3, output: 12 },
+      image: { input: 1 },
+      video: { input: 1, output: 1 },
+    },
+    source: {
+      url: "https://cloud.google.com/model-garden/pricing",
+      asOf: "2026-12-11",
+    },
+  },
   // Same token rates as Nano Banana 2.1; 1K/2K/4K/8K outputs consume
   // 1,120/1,680/3,780/11,340 image tokens. Read 2026-12-09.
   "gemini-nano-banana-3": {
@@ -290,4 +308,5 @@ export const GOOGLE_MULTI_REGION_MODELS: Readonly<
 > = {
   "gemini-transcribe-1": ["us", "eu"],
   "gemini-transcribe-live-1": ["us", "eu"],
+  "gemini-3.8-live": ["us", "eu"],
 };

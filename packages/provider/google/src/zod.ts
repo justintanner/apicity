@@ -1114,7 +1114,14 @@ export const GoogleFetchPredictOperationRequestSchema = z
 // -- Vertex AI Live API (BidiGenerateContent WebSocket) ----------------------
 // Docs: https://docs.cloud.google.com/gemini/platform/models/live-api/start-manage-session
 
-export const GOOGLE_LIVE_MODELS = ["gemini-transcribe-live-1"] as const;
+// gemini-transcribe-live-1 transcribes (text out only); gemini-3.8-live holds
+// a spoken conversation (24 kHz PCM audio out with
+// generationConfig.responseModalities ["AUDIO"]). Both share one socket, per
+// the Live API overview's model table (read 2026-12-13).
+export const GOOGLE_LIVE_MODELS = [
+  "gemini-transcribe-live-1",
+  "gemini-3.8-live",
+] as const;
 
 const GEMINI_MODEL_ID_PATTERN = "gemini-[a-z0-9]+(?:[.-][a-z0-9]+)*";
 

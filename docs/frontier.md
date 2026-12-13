@@ -381,7 +381,7 @@ Prices as of 2026-11-04 and 2026-12-11.
 | 6    | GPT-Live-1 (Sol, low)                    | OpenAI        | 82.5  | 0.0008333333 USD/s          | [openai `gpt-live-1`](../packages/provider/openai/README.md#live) (WebSocket)                                                                  |
 | 7    | Eleven Realtime v1 Max                   | ElevenLabs    | 80.1  | 0.0013333333 USD/s          | [elevenlabs `eleven_realtime_v1_max`](../packages/provider/elevenlabs/README.md#convai) (WebSocket)                                            |
 | 8    | Gemini 3.8 Live Extended Thinking (High) | Google        | 79.1  | -                           | not yet in apicity                                                                                                                             |
-| 9    | Gemini 3.8 Live                          | Google        | 76.0  | -                           | not yet in apicity                                                                                                                             |
+| 9    | Gemini 3.8 Live                          | Google        | 76.0  | -                           | [google `gemini-3.8-live`](../packages/provider/google/README.md#google) (WebSocket)                                                           |
 | 10   | Qwen Audio 3.0 Realtime Plus             | Alibaba Cloud | 75.7  | -                           | not yet in apicity                                                                                                                             |
 
 Grok Voice 3.0: Mints a client secret for browser Realtime WebSocket sessions;
@@ -419,6 +419,20 @@ Eleven Realtime v1 Max: Mints an ephemeral client secret for Realtime WebSocket
 sessions (session.model "eleven_realtime_v1_max"); connect to
 wss://api.elevenlabs.io/v1/convai/realtime with connectElevenLabsRealtime from
 @apicity/elevenlabs/realtime.
+
+Gemini 3.8 Live: WebSocket-only: open the session with
+connectGoogleBidiGenerateContent from @apicity/google/realtime (or
+google.ws.google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent) on
+location "us" or "eu" (us-central1 and asia-south1 also serve it) with an OAuth
+token, send a setup message whose model is
+googleLiveModelName("gemini-3.8-live", { project, location }) with
+responseModalities ["AUDIO"] (add outputAudioTranscription for a text
+transcript), wait for setupComplete, stream 16 kHz mono PCM in
+realtimeInput.audio, then send audioStreamEnd; the reply arrives as 24 kHz PCM
+in serverContent.modelTurn parts until turnComplete, and the CLI describes this
+row and does not open sessions. Billed per token: $0.75/1M text, $1.00/1M image
+or video and $3.00/1M audio input; $4.50/1M text output (thoughtsTokenCount
+included) and $12.00/1M audio output, stated in usageMetadata.
 
 ## music-generation-vocal (`music-vocal`)
 

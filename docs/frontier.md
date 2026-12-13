@@ -518,7 +518,7 @@ prompt, judged by validated private evaluators. Prices as of 2026-10-05 and
 | 7    | Eleven Music         | ElevenLabs   | 1016 | 0.0025 USD/s, 0.6 USD/generation, 0.01 USD/s          | [elevenlabs `music_v1`](../packages/provider/elevenlabs/README.md#music), [fal `falAi.elevenlabs.music`](../packages/provider/fal/README.md#falai), [wavespeed `api.v3.elevenlabs.music`](../packages/provider/wavespeed/README.md#elevenlabs)     |
 | 8    | Eleven Music v2      | ElevenLabs   | 1007 | 0.0025 USD/s, 0.6 USD/generation, 0.75 USD/generation | [elevenlabs `music_v2`](../packages/provider/elevenlabs/README.md#music), [fal `elevenlabs.music.v2`](../packages/provider/fal/README.md#elevenlabs), [wavespeed `api.v3.elevenlabs.musicV2`](../packages/provider/wavespeed/README.md#elevenlabs) |
 | 9    | Stable Audio 3 Large | Stability.ai | 1006 | -                                                     | not yet in apicity                                                                                                                                                                                                                                 |
-| 10   | MiniMax Music 2.5+   | MiniMax      | 1003 | -                                                     | not yet in apicity                                                                                                                                                                                                                                 |
+| 10   | MiniMax Music 2.5+   | MiniMax      | 1003 | 0.15 USD/generation                                   | [fal `falAi.minimaxMusic.v2p5`](../packages/provider/fal/README.md#falai)                                                                                                                                                                          |
 
 Suno v6: Set input.model to "V6" and input.instrumental to true.
 
@@ -564,6 +564,9 @@ include vocals. Billed per output minute, rounded up.
 Eleven Music v2: Set force_instrumental to true (WaveSpeed defaults it to
 false); music_length_ms is required (3,000-600,000 ms) and billed $0.75 per
 started minute.
+
+MiniMax Music 2.5+: Set is_instrumental to true for vocal-free instrumental
+music (defaults to false); flat price per audio.
 
 ## Refresh
 

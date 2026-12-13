@@ -3198,7 +3198,14 @@ export const FRONTIER = {
         creator: "MiniMax",
         score: 1003,
         elo: 1003,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "fal",
+            dotPath: "falAi.minimaxMusic.v2p5",
+            pricingKey: "fal-ai/minimax-music/v2.5",
+            note: "Set is_instrumental to true for vocal-free instrumental music (defaults to false); flat price per audio.",
+          },
+        ],
       },
     ],
   },

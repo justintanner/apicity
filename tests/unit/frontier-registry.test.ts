@@ -258,10 +258,7 @@ const MUSIC_INSTRUMENTAL_SEED: ReadonlyArray<
   [9, "Stable Audio 3 Large", "Stability.ai", 1006],
   [10, "MiniMax Music 2.5+", "MiniMax", 1003],
 ];
-const MUSIC_INSTRUMENTAL_UNMAPPED = [
-  "Stable Audio 3 Large",
-  "MiniMax Music 2.5+",
-];
+const MUSIC_INSTRUMENTAL_UNMAPPED = ["Stable Audio 3 Large"];
 
 const STT_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "Fun-Realtime-ASR-preview", "Alibaba", 1.73],
@@ -902,7 +899,9 @@ function falLeafClonesVoice(
 
 /**
  * A fal music leaf takes a prompt. A vocal row may not be a dedicated
- * instrumental leaf, and an instrumental row may not take lyrics to sing.
+ * instrumental leaf, and an instrumental row may not take lyrics to sing
+ * unless it exposes an explicit instrumental switch (such as
+ * `is_instrumental`).
  */
 function falLeafComposesMusic(
   fal: Record<string, unknown>,
@@ -917,7 +916,7 @@ function falLeafComposesMusic(
   if (!inputs.includes("prompt")) return false;
   return type === "music-vocal"
     ? !/instrumental/i.test(dotPath)
-    : !inputs.includes("lyrics");
+    : !inputs.includes("lyrics") || inputs.includes("is_instrumental");
 }
 
 /**
@@ -3364,13 +3363,41 @@ describe("frontier music snapshots", () => {
       }
     }
 
-    // fal wraps MiniMax Music 3, a different version from Music 2.5+.
+    // fal wraps MiniMax Music 3 (a different version) and MiniMax Music 2.5+
+    // at falAi.minimaxMusic.v2p5 with is_instrumental: true for vocal-free
+    // instrumental music.
     expect(
       loadEndpointDocRows().some(
         (row) => row.provider === "fal" && row.dotPath === "minimax.music3"
       )
     ).toBe(true);
-    expect(instrumental.endpointMap["MiniMax Music 2.5+"]).toEqual([]);
+    const minimaxMusic25 = resolveEndpointFn(
+      fal,
+      "POST",
+      "falAi.minimaxMusic.v2p5"
+    )?.schema;
+    expect(minimaxMusic25).toBeDefined();
+    expect(
+      Object.keys(
+        (zodToJsonSchema(minimaxMusic25 as ZodType).properties ??
+          {}) as JsonSchema
+      )
+    ).toContain("is_instrumental");
+    expect(instrumental.endpointMap["MiniMax Music 2.5+"]).toEqual([
+      {
+        provider: "fal",
+        dotPath: "falAi.minimaxMusic.v2p5",
+        pricingKey: "fal-ai/minimax-music/v2.5",
+        note: "Set is_instrumental to true for vocal-free instrumental music (defaults to false); flat price per audio.",
+      },
+    ]);
+    expect(
+      frontierPrice({
+        provider: "fal",
+        dotPath: "falAi.minimaxMusic.v2p5",
+        pricingKey: "fal-ai/minimax-music/v2.5",
+      })
+    ).toMatchObject({ unit: "generations", min: 0.15, max: 0.15 });
   });
 });
 
@@ -4450,6 +4477,7 @@ describe("frontier generated registry", () => {
     expect(musicSection).toContain("fal `mureka.api.generate.instrumental`");
     expect(musicSection).toContain("fal `google.lyria3p5`");
     expect(musicSection).toContain("fal `falAi.lyria3.pro`");
+    expect(musicSection).toContain("fal `falAi.minimaxMusic.v2p5`");
     expect(musicSection).toContain("wavespeed `api.v3.google.lyria3Pro.music`");
     expect(musicSection).toContain("wavespeed `api.v3.google.lyria3p5.music`");
     expect(musicSection).toContain("wavespeed `api.v3.elevenlabs.musicV2`");
@@ -4467,6 +4495,7 @@ describe("frontier generated registry", () => {
     expect(musicSection).toContain("0.03-0.5 USD/generation");
     expect(musicSection).toContain("0.08 USD/generation");
     expect(musicSection).toContain("0.1 USD/generation");
+    expect(musicSection).toContain("0.15 USD/generation");
     expect(musicSection).toContain("0.6 USD/generation");
     expect(musicSection).toContain("0.0025 USD/s");
     expect(musicSection).toContain("| dynamic, 0.225 USD/generation");
@@ -5033,6 +5062,7 @@ describe("frontier metrics, scores and transport", () => {
       ["music-vocal", "fal", "mureka.api.generate.song", true],
       ["music-vocal", "elevenlabs", "v1.soundGeneration", false],
       ["music-instrumental", "fal", "falAi.lyria3.pro", true],
+      ["music-instrumental", "fal", "falAi.minimaxMusic.v2p5", true],
       ["music-vocal", "wavespeed", "api.v3.google.lyria3Pro.music", true],
       [
         "music-instrumental",

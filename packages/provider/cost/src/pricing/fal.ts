@@ -4103,6 +4103,21 @@ export const fal: Record<string, ModelPricing> = {
     source: source("fal-ai/lyria3/pro", "2026-12-11"),
   },
 
+  // MiniMax Music 2.5+ bills a flat $0.15 per generated audio (card and
+  // pricing API read on 2026-12-11 and 2026-12-13, unit "audios"). The
+  // recorded call ({ prompt: "Calm solo piano instrumental",
+  // is_instrumental: true }) returned a 152.35 s vocal-free solo piano MP3
+  // and billed x-fal-billable-units 1, $0.15, moving the wallet from
+  // 6.344876937 to 6.194876937 USD.
+  "fal-ai/minimax-music/v2.5": {
+    kind: "perUnit",
+    unit: "generations",
+    units: () => 1,
+    select: [],
+    rates: { "": 0.15 },
+    source: source("fal-ai/minimax-music/v2.5", "2026-12-11"),
+  },
+
   "meshy/v7.1/multi-image-to-3d": meshyV71(
     "meshy/v7.1/multi-image-to-3d",
     "2026-10-05"

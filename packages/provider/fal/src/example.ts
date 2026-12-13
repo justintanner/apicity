@@ -1233,6 +1233,15 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST falAi.minimaxMusic.v2p5": {
+    "source": "fal/minimax-music-v2p5",
+    "payload": {
+      "prompt": "Calm solo piano instrumental",
+      "is_instrumental": true
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST flux2Flex": {
     "source": "fal/flux-2-flex",
     "payload": {

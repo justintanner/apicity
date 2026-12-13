@@ -21823,7 +21823,107 @@ export type FalElevenlabsMusicV2ParsedRequest = z.output<
   typeof FalElevenlabsMusicV2RequestSchema
 >;
 
+// MiniMax Music 2.5+ via fal: full-length music generation with instrumental
+// mode (is_instrumental) and automatic lyrics optimization (lyrics_optimizer).
+// Pinned to the live queue OpenAPI MinimaxMusicV25Input / AudioSetting25 read
+// on 2026-12-11 and 2026-12-13 (sha256
+// b5455f0a160bb36f561a10868bff40de34295d55ee4495c311d3ba970ff82bfb).
+// Field order follows x-fal-order-properties. 59 free 422 pairing probes
+// confirmed every field bound and enum: prompt 1-2000 chars (required,
+// non-null), lyrics 0-3500 chars (default "", non-null), is_instrumental /
+// lyrics_optimizer / enable_safety_checker booleans (non-null), audio_setting
+// object (non-null, optional subfields sample_rate 16000|24000|32000|44100,
+// bitrate 32000|64000|128000|256000, format mp3|wav|pcm, all non-null), and
+// unknown fields ignored at both top level and inside audio_setting.
+// Docs: https://fal.ai/models/fal-ai/minimax-music/v2.5/api
+export const FalMinimaxMusicV2p5SampleRateSchema = z.union([
+  z.literal(16000),
+  z.literal(24000),
+  z.literal(32000),
+  z.literal(44100),
+]);
+export type FalMinimaxMusicV2p5SampleRate = z.infer<
+  typeof FalMinimaxMusicV2p5SampleRateSchema
+>;
+
+export const FalMinimaxMusicV2p5BitrateSchema = z.union([
+  z.literal(32000),
+  z.literal(64000),
+  z.literal(128000),
+  z.literal(256000),
+]);
+export type FalMinimaxMusicV2p5Bitrate = z.infer<
+  typeof FalMinimaxMusicV2p5BitrateSchema
+>;
+
+export const FalMinimaxMusicV2p5AudioFormatSchema = z.enum([
+  "mp3",
+  "wav",
+  "pcm",
+]);
+export type FalMinimaxMusicV2p5AudioFormat = z.infer<
+  typeof FalMinimaxMusicV2p5AudioFormatSchema
+>;
+
+export const FalMinimaxMusicV2p5AudioSettingSchema = z.object({
+  sample_rate: FalMinimaxMusicV2p5SampleRateSchema.default(44100).describe(
+    "Sample rate of generated audio"
+  ),
+  bitrate: FalMinimaxMusicV2p5BitrateSchema.default(256000).describe(
+    "Bitrate of generated audio"
+  ),
+  format:
+    FalMinimaxMusicV2p5AudioFormatSchema.default("mp3").describe(
+      "Audio format"
+    ),
+});
+export type FalMinimaxMusicV2p5AudioSetting = z.input<
+  typeof FalMinimaxMusicV2p5AudioSettingSchema
+>;
+
+export const FalMinimaxMusicV2p5RequestSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .max(2000)
+    .describe(
+      "A description of the music style, mood, genre, and scenario. Max 2000 characters."
+    ),
+  lyrics: z
+    .string()
+    .max(3500)
+    .default("")
+    .describe(
+      "Lyrics of the song. Use \\n to separate lines. Supports structure tags: [Intro], [Verse], [Pre Chorus], [Chorus], [Bridge], [Outro], [Interlude], [Hook], [Break], [Solo], [Inst]. Max 3500 characters. Required when is_instrumental is false and lyrics_optimizer is false."
+    ),
+  is_instrumental: z
+    .boolean()
+    .default(false)
+    .describe("When true, generates vocal-free instrumental music."),
+  lyrics_optimizer: z
+    .boolean()
+    .default(false)
+    .describe(
+      "When true and lyrics is empty, auto-generates lyrics from the prompt."
+    ),
+  audio_setting: FalMinimaxMusicV2p5AudioSettingSchema.optional().describe(
+    "Audio configuration settings"
+  ),
+  enable_safety_checker: z
+    .boolean()
+    .default(true)
+    .describe("Authorized callers may set false to request relaxed screening."),
+});
+export type FalMinimaxMusicV2p5Request = z.input<
+  typeof FalMinimaxMusicV2p5RequestSchema
+>;
+export type FalMinimaxMusicV2p5RequestInput = FalMinimaxMusicV2p5Request;
+export type FalMinimaxMusicV2p5ParsedRequest = z.output<
+  typeof FalMinimaxMusicV2p5RequestSchema
+>;
+
 export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
+  "fal-ai/minimax-music/v2.5": FalMinimaxMusicV2p5RequestSchema,
   "elevenlabs/music/v2": FalElevenlabsMusicV2RequestSchema,
   "fal-ai/elevenlabs/music": FalElevenlabsMusicRequestSchema,
   "fal-ai/lyria3/pro": FalLyria3ProRequestSchema,

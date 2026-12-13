@@ -21,6 +21,15 @@ export type {
 
 // Export all types
 export type {
+  FalMinimaxMusicV2p5SampleRate,
+  FalMinimaxMusicV2p5Bitrate,
+  FalMinimaxMusicV2p5AudioFormat,
+  FalMinimaxMusicV2p5AudioSetting,
+  FalMinimaxMusicV2p5Request,
+  FalMinimaxMusicV2p5RequestInput,
+  FalMinimaxMusicV2p5ParsedRequest,
+  FalMinimaxMusicV2p5Response,
+  FalRunFalAiMinimaxMusicNamespace,
   FalElevenlabsMusicV2Request,
   FalElevenlabsMusicV2RequestInput,
   FalElevenlabsMusicV2ParsedRequest,

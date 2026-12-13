@@ -93,6 +93,7 @@ wavespeed	api.v3.bytedance.seedance2p5Flash.referenceToVideo	POST	https://api.wa
 wavespeed	api.v3.elevenlabs.elevenV4	POST	https://api.wavespeed.ai/api/v3/elevenlabs/eleven-v4	https://wavespeed.ai/models/elevenlabs/eleven-v4
 wavespeed	api.v3.elevenlabs.elevenV4Turbo	POST	https://api.wavespeed.ai/api/v3/elevenlabs/eleven-v4-turbo	https://wavespeed.ai/models/elevenlabs/eleven-v4-turbo
 wavespeed	api.v3.elevenlabs.music	POST	https://api.wavespeed.ai/api/v3/elevenlabs/music	https://wavespeed.ai/models/elevenlabs/music
+wavespeed	api.v3.elevenlabs.scribeV2	POST	https://api.wavespeed.ai/api/v3/elevenlabs/scribe-v2	https://wavespeed.ai/models/elevenlabs/scribe-v2
 wavespeed	api.v3.elevenlabs.scribeV3	POST	https://api.wavespeed.ai/api/v3/elevenlabs/scribe-v3	https://wavespeed.ai/models/elevenlabs/scribe-v3
 wavespeed	api.v3.heygen.voice	POST	https://api.wavespeed.ai/api/v3/heygen/voice	https://wavespeed.ai/models/heygen/voice
 wavespeed	api.v3.heygen.voice.turbo	POST	https://api.wavespeed.ai/api/v3/heygen/voice/turbo	https://wavespeed.ai/models/heygen/voice/turbo

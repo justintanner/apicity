@@ -3316,6 +3316,9 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
       )
     ).toBe(false);
     expect(
+      wavespeedLeafSynthesizesSpeech(wavespeed, "api.v3.elevenlabs.scribeV2")
+    ).toBe(false);
+    expect(
       wavespeedLeafSynthesizesSpeech(wavespeed, "api.v3.elevenlabs.scribeV3")
     ).toBe(false);
     expect(
@@ -3381,6 +3384,11 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
         dotPath: "falAi.elevenlabs.speechToText.scribeV2",
         pricingKey: "fal-ai/elevenlabs/speech-to-text/scribe-v2",
       },
+      {
+        provider: "wavespeed",
+        dotPath: "api.v3.elevenlabs.scribeV2",
+        pricingKey: "elevenlabs/scribe-v2",
+      },
     ]);
     expect(stt.endpointMap["Scribe v3"]).toEqual([
       {
@@ -3430,6 +3438,17 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
       unit: "seconds",
       min: 0.0001333333,
       max: 0.0001733333,
+    });
+    expect(
+      frontierPrice({
+        provider: "wavespeed",
+        dotPath: "api.v3.elevenlabs.scribeV2",
+        pricingKey: "elevenlabs/scribe-v2",
+      })
+    ).toMatchObject({
+      unit: "seconds",
+      min: 0.0001666667,
+      max: 0.0002,
     });
   });
 
@@ -3865,6 +3884,14 @@ describe("frontier generated registry", () => {
         provider: "fal",
         dotPath: "falAi.elevenlabs.speechToText.scribeV2",
       },
+      {
+        type: "stt",
+        rank: 8,
+        model: "Scribe v2",
+        score: 2.18,
+        provider: "wavespeed",
+        dotPath: "api.v3.elevenlabs.scribeV2",
+      },
     ]);
     expect(frontier("stt-streaming")).toMatchObject([
       {
@@ -4037,6 +4064,7 @@ describe("frontier generated registry", () => {
     expect(sttSection).toContain("2.18%");
     expect(sttSection).toContain("elevenlabs `scribe_v2`");
     expect(sttSection).toContain("elevenlabs `scribe_v3`");
+    expect(sttSection).toContain("wavespeed `api.v3.elevenlabs.scribeV2`");
     expect(sttSection).toContain("wavespeed `api.v3.elevenlabs.scribeV3`");
     expect(sttSection).toContain(
       "fal `falAi.elevenlabs.speechToText.scribeV2`"

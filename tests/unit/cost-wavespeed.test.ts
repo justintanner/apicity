@@ -3176,3 +3176,135 @@ describe("wavespeed elevenlabs/music", () => {
     expect(result.usd).toBeCloseTo(0.05, 9);
   });
 });
+
+describe("wavespeed elevenlabs/scribe-v2", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/elevenlabs-scribe-v2-2026-12-13.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    asOf: string;
+    discount_rate: number;
+    page: {
+      base_price: number;
+      min_price: number;
+      price_unit: string;
+      price_inputs: string[];
+    };
+    quotes: {
+      case: string;
+      audio: string;
+      keyterms?: string[];
+      language_code?: string;
+      diarize?: boolean;
+      tag_audio_events?: boolean;
+      durationSeconds: number;
+      price: number;
+      discounted_price: number;
+    }[];
+  };
+
+  it("prices audio and keyterms at $0.01/min ($0.012/min with keyterms)", () => {
+    expect(evidence.page.price_inputs).toEqual(["audio", "keyterms"]);
+    expect(evidence.page.base_price / 1e6).toBe(0.01);
+    expect(evidence.page.price_unit).toBe("second");
+    expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
+      url: "https://wavespeed.ai/models/elevenlabs/scribe-v2",
+      asOf: "2026-12-11",
+    });
+  });
+
+  // Free quotes (POST /api/v3/model/price) read 2026-12-13, list price.
+  // WaveSpeed rounds quotes up to micro-USD (e.g. 0.5 s = $0.000084 vs 0.5/6000)
+  // and applies no 10 s floor on Scribe v2.
+  it.each(evidence.quotes)(
+    "matches the $price quote for $case",
+    ({ case: _case, durationSeconds, price, discounted_price, ...payload }) => {
+      const result = estimate(evidence.model, payload, { durationSeconds });
+      expect(result.warnings).toEqual([]);
+      expect(Math.abs(result.usd - price)).toBeLessThanOrEqual(1e-6);
+      expect(
+        Math.abs((result.usd * evidence.discount_rate) / 100 - discounted_price)
+      ).toBeLessThanOrEqual(1e-6);
+    }
+  );
+
+  it("applies proportional scaling with no 10 s floor, 1.2x keyterms surcharge, and 60 min cap", () => {
+    const audio = evidence.quotes[0].audio;
+    expect(
+      estimate(evidence.model, { audio }, { durationSeconds: 0.5 }).usd
+    ).toBeCloseTo(0.01 / 120, 9);
+    expect(
+      estimate(
+        evidence.model,
+        { audio, keyterms: ["a"] },
+        { durationSeconds: 0.5 }
+      ).usd
+    ).toBeCloseTo(0.0001, 9);
+    expect(
+      estimate(evidence.model, { audio }, { durationSeconds: 2 }).usd
+    ).toBeCloseTo(0.02 / 60, 9);
+    expect(
+      estimate(
+        evidence.model,
+        { audio, keyterms: ["a"] },
+        { durationSeconds: 2 }
+      ).usd
+    ).toBeCloseTo(0.0004, 9);
+    expect(
+      estimate(evidence.model, { audio }, { durationSeconds: 30 }).usd
+    ).toBeCloseTo(0.005, 9);
+    expect(
+      estimate(
+        evidence.model,
+        { audio, keyterms: ["a"] },
+        { durationSeconds: 30 }
+      ).usd
+    ).toBeCloseTo(0.006, 9);
+    expect(
+      estimate(evidence.model, { audio }, { durationSeconds: 60 }).usd
+    ).toBeCloseTo(0.01, 9);
+    expect(
+      estimate(
+        evidence.model,
+        { audio, keyterms: ["a", "b"] },
+        { durationSeconds: 60 }
+      ).usd
+    ).toBeCloseTo(0.012, 9);
+    expect(
+      estimate(evidence.model, { audio }, { durationSeconds: 3600 }).usd
+    ).toBeCloseTo(0.6, 9);
+    expect(
+      estimate(
+        evidence.model,
+        { audio, keyterms: ["a"] },
+        { durationSeconds: 7200 }
+      ).usd
+    ).toBeCloseTo(0.72, 9);
+  });
+
+  it("prices the recorded dialog.mp3 payload at the $0.000993 wallet delta", () => {
+    const result = estimate(
+      evidence.model,
+      { audio: evidence.quotes[0].audio },
+      { durationSeconds: 5.9520625 }
+    );
+    expect(result.warnings).toEqual([]);
+    expect(Math.abs(result.usd - 0.000993)).toBeLessThanOrEqual(1e-6);
+  });
+
+  it("fails closed without a positive durationSeconds hint", () => {
+    const audio = evidence.quotes[0].audio;
+    for (const hints of [
+      undefined,
+      { durationSeconds: 0 },
+      { durationSeconds: -5 },
+    ]) {
+      const result = estimate(evidence.model, { audio }, hints);
+      expect(result.usd).toBe(0);
+      expect(result.warnings.length).toBeGreaterThan(0);
+    }
+  });
+});

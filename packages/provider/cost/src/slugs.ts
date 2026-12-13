@@ -650,6 +650,8 @@ export const MODEL_SLUGS = {
     "gemini-4-argon-cyber-permissive": "gemini4argoncyberpermissive",
     "gemini-3.8-flash": "gemini3p8flash",
     "gemini-3.8-flash-cyber": "gemini3p8flashcyber",
+    // Same model kie resells as google/gemini-3-8-flash-tts.
+    "gemini-3.8-flash-tts": "gem38ft",
     "gemini-3.7-flash": "gemini3p7flash",
     "gemini-3.6-flash": "gemini3p6flash",
     "gemini-3.5-flash": "gemini3p5flash",
@@ -1890,6 +1892,7 @@ export const MODEL_DISPLAY = {
     "gemini-4-argon-cyber-permissive": "Gemini 4 Argon Cyber Permissive",
     "gemini-3.8-flash": "Gemini 3.8 Flash",
     "gemini-3.8-flash-cyber": "Gemini 3.8 Flash Cyber",
+    "gemini-3.8-flash-tts": "Gemini 3.8 Flash TTS",
     "gemini-3.7-flash": "Gemini 3.7 Flash",
     "gemini-3.6-flash": "Gemini 3.6 Flash",
     "gemini-3.5-flash": "Gemini 3.5 Flash",

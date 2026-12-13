@@ -218,6 +218,22 @@ export const google: Record<string, ModelPricing> = {
     },
     { hasAudioToggle: false }
   ),
+  // Gemini 3.8 Flash TTS on generateContent (responseModalities ["AUDIO"]):
+  // $0.50/1M text input and $9.00/1M audio output tokens. These are
+  // PROMOTIONAL rates that end 2026-12-31: from 2027-01-01 the page lists
+  // $1.00 / $18.00 (the promotion is 50% credits back on net spend), and
+  // this dated snapshot does not switch on the wall clock. The model takes
+  // text only, so the audio input rate is never charged; it repeats the text
+  // input rate because a modality rate needs one. Read 2026-12-11 and again
+  // 2026-12-13.
+  "gemini-3.8-flash-tts": {
+    kind: "tokens",
+    rate: { input: 0.5, output: 9 },
+    modalityRates: {
+      audio: { input: 0.5, output: 9 },
+    },
+    source: { url: source.url, asOf: "2026-12-11" },
+  },
   // Gemini Transcribe Live 1 over the Live API WebSocket: $2.50/1M audio
   // input and $15.00/1M text output tokens (25 audio tokens per second). The
   // Vertex pricing page has no row for this id on 2026-12-12 (it lists only

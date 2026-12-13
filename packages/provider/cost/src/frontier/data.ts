@@ -2479,6 +2479,12 @@ export const FRONTIER = {
             dotPath: "api.v1.jobs.createTask",
             modelId: "google/gemini-3-8-flash-tts",
           },
+          {
+            provider: "google",
+            dotPath:
+              "v1.projects.locations.global.publishers.google.models.generateContent",
+            modelId: "gemini-3.8-flash-tts",
+          },
         ],
       },
       {

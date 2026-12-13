@@ -3532,10 +3532,10 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "tokens",
       reason:
-        "Standard global rates (including multimodal image tokens); usageMetadata reports actual token counts",
+        "Standard global rates (including multimodal image tokens and Gemini TTS audio output tokens); usageMetadata reports actual token counts",
       source: {
         url: "https://cloud.google.com/vertex-ai/generative-ai/pricing",
-        asOf: "2026-11-21",
+        asOf: "2026-12-11",
       },
     },
     [

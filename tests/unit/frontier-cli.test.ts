@@ -748,6 +748,9 @@ describe("apicity frontier", () => {
     expect(table).toMatch(
       /^8\s+Gemini 3\.8 Flash TTS\s+1286\s+kie\s+api\.v1\.jobs\.createTask\s+google\/gemini-3-8-flash-tts\s+-\s+yes$/m
     );
+    expect(table).toMatch(
+      /^8\s+Gemini 3\.8 Flash TTS\s+1286\s+google\s+v1\.projects\.locations\.global\.publishers\.google\.models\.generateContent\s+gemini-3\.8-flash-tts\s+-\s+no$/m
+    );
     expect(table).toContain(
       "not yet in apicity: Fish Audio S3 Pro, StepAudio 3 TTS, Sonic 3.6, Simba 3.5, Lightning V3.1 Pro (Oct 2026), Fish Audio Drama 3"
     );
@@ -775,7 +778,7 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(12);
+    expect(envelope.data).toHaveLength(13);
     expect([...new Set(envelope.data.map((row) => row.model))]).toEqual([
       "Qwen-Audio-3.1-TTS-Plus",
       "Eleven v4 Turbo",

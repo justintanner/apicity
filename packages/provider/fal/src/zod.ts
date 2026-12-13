@@ -21449,7 +21449,145 @@ export type FalLyria3ProParsedRequest = z.output<
   typeof FalLyria3ProRequestSchema
 >;
 
+const FalElevenlabsMusicSectionSchema = z.object({
+  section_name: z
+    .string()
+    .min(1)
+    .max(100)
+    .describe("The name of the section. Must be between 1 and 100 characters."),
+  positive_local_styles: z
+    .array(z.string())
+    .describe("The styles that should be present in this section."),
+  negative_local_styles: z
+    .array(z.string())
+    .describe("The styles that should not be present in this section."),
+  duration_ms: z
+    .number()
+    .int()
+    .min(3000)
+    .max(120000)
+    .describe(
+      "The duration of the section in milliseconds. Must be between 3000ms and 120000ms."
+    ),
+  // fal enforces the line cap in a validator (a list-level value_error), not
+  // as an OpenAPI maxLength, so it is a refine with fal's message.
+  lines: z
+    .array(z.string())
+    .refine((lines) => lines.every((line) => line.length <= 200), {
+      message: "Each line must be at most 200 characters long.",
+    })
+    .describe(
+      "The lyrics of the section. Each line must be at most 200 characters long."
+    ),
+});
+
+const FalElevenlabsMusicCompositionPlanSchema = z.object({
+  positive_global_styles: z
+    .array(z.string())
+    .describe("The styles that should be present in the entire song."),
+  negative_global_styles: z
+    .array(z.string())
+    .describe("The styles that should not be present in the entire song."),
+  sections: z
+    .array(FalElevenlabsMusicSectionSchema)
+    .describe("The sections of the song."),
+});
+
+// ElevenLabs Music (v1, the music_v1 model) via fal: text-to-music from a
+// prompt or a section-based composition plan.
+// Pinned to the live queue OpenAPI ElevenlabsMusicInput read on 2026-12-11
+// and 2026-12-13 (sha256
+// bc28afa00e226a1a6a41137d1d27b59973ce99c98466cd872273650375e73b3d).
+// Field order follows x-fal-order-properties. Free 422 pairing probes on
+// 2026-12-13 confirmed every bound: a 4101-char or numeric prompt, a
+// music_length_ms of 2999, 600001 or 3000.5, a null or non-boolean
+// force_instrumental, enable_safety_checker or respect_sections_durations,
+// an output_format off the list (including v2.5's mp3_48000_192) or null,
+// a composition_plan missing any required key or with null styles, a
+// section_name of 0 or 101 chars, a duration_ms of 2999 or 120001, and a
+// 201-char line ("Each line must be at most 200 characters long.") were
+// refused. A null or empty prompt, a null music_length_ms, a null
+// composition_plan, an empty sections list, 31 sections, sections totalling
+// more than 600000 ms, a prompt sent with a composition_plan, and unknown
+// fields such as seed passed field validation. The prose rules that
+// music_length_ms and force_instrumental work only with prompt stay in the
+// descriptions: probing them past field validation would generate and bill.
+// Docs: https://fal.ai/models/fal-ai/elevenlabs/music/api
+export const FalElevenlabsMusicRequestSchema = z.object({
+  prompt: z
+    .string()
+    .max(4100)
+    .nullable()
+    .optional()
+    .describe("The text prompt describing the music to generate"),
+  enable_safety_checker: z
+    .boolean()
+    .default(true)
+    .describe(
+      "Check input content for safety. Disabling requires account authorization."
+    ),
+  composition_plan: FalElevenlabsMusicCompositionPlanSchema.nullable()
+    .optional()
+    .describe("The composition plan for the music"),
+  music_length_ms: z
+    .number()
+    .int()
+    .min(3000)
+    .max(600000)
+    .nullable()
+    .optional()
+    .describe(
+      "The length of the song to generate in milliseconds. Used only in conjunction with prompt. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt."
+    ),
+  force_instrumental: z
+    .boolean()
+    .default(false)
+    .describe(
+      "If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the prompt. Can only be used with prompt."
+    ),
+  respect_sections_durations: z
+    .boolean()
+    .default(true)
+    .describe(
+      "Controls how strictly section durations in the composition_plan are enforced. It will only have an effect if it is used with composition_plan. When set to true, the model will precisely respect each section's duration_ms from the plan. When set to false, the model may adjust individual section durations which will generally lead to better generation quality and improved latency, while always preserving the total song duration from the plan."
+    ),
+  output_format: z
+    .enum([
+      "mp3_22050_32",
+      "mp3_44100_32",
+      "mp3_44100_64",
+      "mp3_44100_96",
+      "mp3_44100_128",
+      "mp3_44100_192",
+      "pcm_8000",
+      "pcm_16000",
+      "pcm_22050",
+      "pcm_24000",
+      "pcm_44100",
+      "pcm_48000",
+      "ulaw_8000",
+      "alaw_8000",
+      "opus_48000_32",
+      "opus_48000_64",
+      "opus_48000_96",
+      "opus_48000_128",
+      "opus_48000_192",
+    ])
+    .default("mp3_44100_128")
+    .describe(
+      "Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the μ-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs."
+    ),
+});
+export type FalElevenlabsMusicRequest = z.input<
+  typeof FalElevenlabsMusicRequestSchema
+>;
+export type FalElevenlabsMusicRequestInput = FalElevenlabsMusicRequest;
+export type FalElevenlabsMusicParsedRequest = z.output<
+  typeof FalElevenlabsMusicRequestSchema
+>;
+
 export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
+  "fal-ai/elevenlabs/music": FalElevenlabsMusicRequestSchema,
   "fal-ai/lyria3/pro": FalLyria3ProRequestSchema,
   "alibaba/qwen-audio-3.1-tts/plus": FalAlibabaQwenAudio3p1TtsPlusRequestSchema,
   "sand-ai/magi-2/image-to-video": FalSandAiMagi2ImageToVideoRequestSchema,

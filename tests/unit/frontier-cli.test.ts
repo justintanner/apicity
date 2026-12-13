@@ -1380,6 +1380,9 @@ describe("apicity frontier", () => {
       /^7\s+Eleven Music\s+1016\s+elevenlabs\s+v1\.music\s+music_v1\s+0\.0025 USD\/s\s+no$/m
     );
     expect(table).toMatch(
+      /^7\s+Eleven Music\s+1016\s+fal\s+falAi\.elevenlabs\.music\s+-\s+0\.6 USD\/generation\s+no$/m
+    );
+    expect(table).toMatch(
       /^8\s+Eleven Music v2\s+1007\s+elevenlabs\s+v1\.music\s+music_v2\s+0\.0025 USD\/s\s+no$/m
     );
     expect(table).toContain(
@@ -1387,6 +1390,9 @@ describe("apicity frontier", () => {
     );
     expect(table).toContain(
       "Eleven Music: Set force_instrumental to true; without it the track may include vocals."
+    );
+    expect(table).toContain(
+      "Eleven Music: Set force_instrumental to true; without it the track may include vocals. Billed per output minute, rounded up."
     );
 
     const json = capture();
@@ -1424,6 +1430,7 @@ describe("apicity frontier", () => {
       "Lyria 3 Pro",
       "Lyria 3.5",
       "Lyria 3.5",
+      "Eleven Music",
       "Eleven Music",
       "Eleven Music v2",
     ]);
@@ -1499,6 +1506,15 @@ describe("apicity frontier", () => {
       provider: "elevenlabs",
       dotPath: "v1.music",
       modelId: "music_v1",
+    });
+    expect(envelope.data[11]).toMatchObject({
+      rank: 7,
+      model: "Eleven Music",
+      elo: 1016,
+      provider: "fal",
+      dotPath: "falAi.elevenlabs.music",
+      note: "Set force_instrumental to true; without it the track may include vocals. Billed per output minute, rounded up.",
+      price: { unit: "generations", min: 0.6, max: 0.6 },
     });
   });
 

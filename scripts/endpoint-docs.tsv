@@ -2057,3 +2057,4 @@ fal	sandAi.magi2.referenceToVideo	POST	https://fal.run/sand-ai/magi-2/reference-
 fal	sandAi.magi2.textToVideo	POST	https://fal.run/sand-ai/magi-2/text-to-video	https://fal.ai/models/sand-ai/magi-2/text-to-video/api
 fal	alibaba.qwenAudio3p1Tts.plus	POST	https://fal.run/alibaba/qwen-audio-3.1-tts/plus	https://fal.ai/models/alibaba/qwen-audio-3.1-tts/plus/api
 fal	falAi.lyria3.pro	POST	https://fal.run/fal-ai/lyria3/pro	https://fal.ai/models/fal-ai/lyria3/pro/api
+fal	falAi.elevenlabs.music	POST	https://fal.run/fal-ai/elevenlabs/music	https://fal.ai/models/fal-ai/elevenlabs/music/api

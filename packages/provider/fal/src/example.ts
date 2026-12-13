@@ -1194,6 +1194,16 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST falAi.elevenlabs.music": {
+    "source": "fal/elevenlabs-music",
+    "payload": {
+      "prompt": "Calm solo piano instrumental",
+      "music_length_ms": 3000,
+      "force_instrumental": true
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST falAi.elevenlabs.speechToText.scribeV2": {
     "source": "fal/elevenlabs-speech-to-text-scribe-v2",
     "payload": {

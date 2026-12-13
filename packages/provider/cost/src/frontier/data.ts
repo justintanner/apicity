@@ -3084,6 +3084,12 @@ export const FRONTIER = {
             pricingKey: "music",
             note: "Set force_instrumental to true; without it the track may include vocals.",
           },
+          {
+            provider: "fal",
+            dotPath: "falAi.elevenlabs.music",
+            pricingKey: "fal-ai/elevenlabs/music",
+            note: "Set force_instrumental to true; without it the track may include vocals. Billed per output minute, rounded up.",
+          },
         ],
       },
       {

@@ -21,6 +21,10 @@ export type {
 
 // Export all types
 export type {
+  FalElevenlabsMusicRequest,
+  FalElevenlabsMusicRequestInput,
+  FalElevenlabsMusicParsedRequest,
+  FalElevenlabsMusicResponse,
   FalLyria3ProRequest,
   FalLyria3ProRequestInput,
   FalLyria3ProParsedRequest,

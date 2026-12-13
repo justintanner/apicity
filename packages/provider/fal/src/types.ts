@@ -23,6 +23,9 @@ export interface ApicitySchema<T = unknown> {
 // ---------------------------------------------------------------------------
 
 export type {
+  FalElevenlabsMusicRequest,
+  FalElevenlabsMusicRequestInput,
+  FalElevenlabsMusicParsedRequest,
   FalLyria3ProRequest,
   FalLyria3ProRequestInput,
   FalLyria3ProParsedRequest,
@@ -1036,6 +1039,7 @@ export type {
 
 // Re-import for use in this file's interface definitions
 import type {
+  FalElevenlabsMusicRequest,
   FalLyria3ProRequest,
   FalAlibabaQwenAudio3p1TtsPlusRequest,
   FalSandAiMagi2ImageToVideoRequest,
@@ -4173,8 +4177,26 @@ export interface FalRunElevenlabsSpeechToTextNamespace {
   scribeV2: FalElevenlabsSpeechToTextScribeV2Fn;
 }
 
+export interface FalElevenlabsMusicResponse {
+  /** The generated music audio file in MP3 format. */
+  audio: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+  };
+}
+
+type FalElevenlabsMusicFn = ((
+  params: FalElevenlabsMusicRequest,
+  signal?: AbortSignal
+) => Promise<FalElevenlabsMusicResponse>) & {
+  schema: ApicitySchema<FalElevenlabsMusicRequest>;
+};
+
 export interface FalRunElevenlabsNamespace {
   speechToText: FalRunElevenlabsSpeechToTextNamespace;
+  music: FalElevenlabsMusicFn;
 }
 
 export interface FalLyria3ProResponse {

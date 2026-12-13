@@ -138,13 +138,20 @@ export const GoogleImageConfigSchema = z
   })
   .passthrough();
 
-export const GoogleThinkingLevelSchema = z.enum([
-  "THINKING_LEVEL_UNSPECIFIED",
-  "MINIMAL",
-  "LOW",
-  "MEDIUM",
-  "HIGH",
-]);
+// XHIGH per the Vertex thinking page and the aiplatform v1 discovery document
+// (GoogleCloudAiplatformV1GenerationConfigThinkingConfig, revision 20261209).
+export const GoogleThinkingLevelSchema = z
+  .enum([
+    "THINKING_LEVEL_UNSPECIFIED",
+    "MINIMAL",
+    "LOW",
+    "MEDIUM",
+    "HIGH",
+    "XHIGH",
+  ])
+  .describe(
+    'Thinking tier. "XHIGH" is the deepest tier and is accepted only by gemini-4-neon, gemini-4-neon-cyber-permissive and gemini-4-hydrogen. Gemini 4 models refuse "MINIMAL" and thinkingBudget with HTTP 400.'
+  );
 
 export const GoogleThinkingConfigSchema = z
   .object({
@@ -246,6 +253,7 @@ export const GOOGLE_INTERACTION_MODELS = [
   "gemini-omni-1.2-flash",
   "gemini-omni-1.1-flash-preview",
   "gemini-omni-flash-preview",
+  "gemini-4-neon",
   "gemini-4-hydrogen",
   "gemini-4-carbon",
   "gemini-4-carbon-cyber-permissive",
@@ -458,7 +466,14 @@ export const GoogleInteractionGenerationConfigSchema = z
     top_p: z.number().optional(),
     seed: z.number().int().optional(),
     stop_sequences: z.array(z.string()).optional(),
-    thinking_level: z.enum(["minimal", "low", "medium", "high"]).optional(),
+    // "xhigh": Gemini API Interactions reference; the Vertex Interactions
+    // schema (GenaiVertexV1GenerationConfig) has THINKING_LEVEL_XHIGH.
+    thinking_level: z
+      .enum(["minimal", "low", "medium", "high", "xhigh"])
+      .describe(
+        'Thinking tier. "xhigh" is the deepest tier and is accepted only by gemini-4-neon, gemini-4-neon-cyber-permissive and gemini-4-hydrogen. Gemini 4 models refuse "minimal".'
+      )
+      .optional(),
     thinking_summaries: z.enum(["auto", "none"]).optional(),
     max_output_tokens: z.number().int().optional(),
     speech_config: z

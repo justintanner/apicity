@@ -637,6 +637,7 @@ export const MODEL_SLUGS = {
   },
 
   google: {
+    "gemini-4-neon": "gemini4neon",
     "gemini-4-argon": "gemini4argon",
     "gemini-4-argon-cyber-permissive": "gemini4argoncyberpermissive",
     "gemini-3.8-flash": "gemini3p8flash",
@@ -1867,6 +1868,7 @@ export const MODEL_DISPLAY = {
   },
 
   google: {
+    "gemini-4-neon": "Gemini 4 Neon",
     "gemini-4-argon": "Gemini 4 Argon",
     "gemini-4-argon-cyber-permissive": "Gemini 4 Argon Cyber Permissive",
     "gemini-3.8-flash": "Gemini 3.8 Flash",

@@ -78,6 +78,15 @@ const tokens = (
 // Dated snapshot: Flash 3.6–3.8 introductory rates end 2026-12-31;
 // Argon introductory rates end 2026-11-30. No wall-clock-dependent estimates.
 export const google: Record<string, ModelPricing> = {
+  // Standard PayGo, global: $3.00/1M input (text, image, video, audio),
+  // $0.15/1M cache read, $15.00/1M text output (response and reasoning), at
+  // every thinking level including XHIGH. Neon caches implicitly only; the
+  // $3.75/1M cache-write rate takes effect 2027-01-12. Read 2026-12-13.
+  "gemini-4-neon": {
+    kind: "tokens",
+    rate: { input: 3, output: 15, cacheRead: 0.15 },
+    source: { url: source.url, asOf: "2026-12-13" },
+  },
   "gemini-4-argon": tokens(2, 10, 0.1),
   "gemini-4-argon-cyber-permissive": tokens(4, 20, 0.2),
   "gemini-3.8-flash": tokens(0.75, 3.75, 0.075),

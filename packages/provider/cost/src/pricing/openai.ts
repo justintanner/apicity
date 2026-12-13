@@ -177,9 +177,22 @@ function perCharacter(perMillion: number): ModelPricing {
 }
 
 export const openai: Record<string, ModelPricing> = {
-  // Standard tier only, read 2026-11-04. Batch, Flex, Fast/Priority and
-  // Ultrafast are not bundled and fail closed. Cache writes use the 30m
-  // retention rate; 12h writes must not be billed at that rate.
+  // Standard tier only, read 2026-11-04 (newer rows carry their own asOf).
+  // Batch, Flex, Fast/Priority and Ultrafast are not bundled and fail closed.
+  // Cache writes use the 30m retention rate; 12h writes must not be billed at
+  // that rate.
+  "gpt-6.3-astra": {
+    kind: "tokens",
+    rate: { input: 8.0, output: 40.0, cacheRead: 0.4, cacheWrite: 10.0 },
+    source: {
+      url: "https://developers.openai.com/api/docs/pricing",
+      asOf: "2026-12-13",
+    },
+    longContext: {
+      aboveInputTokens: 272000,
+      rate: { input: 16.0, output: 60.0, cacheRead: 0.8, cacheWrite: 20.0 },
+    },
+  },
   "gpt-6-astra": {
     kind: "tokens",
     rate: { input: 10.0, output: 50.0, cacheRead: 1.0, cacheWrite: 12.5 },

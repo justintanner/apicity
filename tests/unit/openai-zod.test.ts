@@ -10,6 +10,8 @@ import {
   OpenAiModerationRequestSchema,
   OpenAiBatchCreateRequestSchema,
   OpenAiResponseRequestSchema,
+  OpenAiResponseReasoningEffortSchema,
+  OpenAiResponseReasoningSchema,
   OpenAiResponseInputItemSchema,
   OpenAiResponseReasoningItemSchema,
   OpenAiFineTuningJobCreateRequestSchema,
@@ -542,6 +544,56 @@ describe("OpenAI Zod schemas", () => {
       expect(json).toContain("encrypted_content");
       expect(json).toContain("summary_text");
       expect(json).toContain("reasoning_text");
+    });
+
+    it.each(["none", "minimal", "low", "medium", "high", "xhigh", "max"])(
+      "accepts documented reasoning.effort %s on responses and input-tokens schemas",
+      (effort) => {
+        expect(
+          OpenAiResponseReasoningEffortSchema.safeParse(effort).success
+        ).toBe(true);
+        expect(
+          OpenAiResponseReasoningSchema.safeParse({ effort }).success
+        ).toBe(true);
+        expect(
+          OpenAiResponseRequestSchema.safeParse({
+            model: "gpt-6.3-astra",
+            input: "Hello",
+            reasoning: { effort },
+          }).success
+        ).toBe(true);
+        expect(
+          OpenAiResponseInputTokensRequestSchema.safeParse({
+            model: "gpt-6.3-astra",
+            input: "Hello",
+            reasoning: { effort },
+          }).success
+        ).toBe(true);
+      }
+    );
+
+    it.each(["ultra", "XHIGH", ""])(
+      "rejects invalid reasoning.effort %j",
+      (effort) => {
+        expect(
+          OpenAiResponseReasoningEffortSchema.safeParse(effort).success
+        ).toBe(false);
+        expect(
+          OpenAiResponseRequestSchema.safeParse({
+            model: "gpt-6.3-astra",
+            input: "Hello",
+            reasoning: { effort },
+          }).success
+        ).toBe(false);
+      }
+    );
+
+    it("documents widened reasoning.effort values in JSON Schema", () => {
+      const json = JSON.stringify(
+        z.toJSONSchema(OpenAiResponseRequestSchema, { unrepresentable: "any" })
+      );
+      expect(json).toContain('"xhigh"');
+      expect(json).toContain('"max"');
     });
   });
 

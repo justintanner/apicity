@@ -57,7 +57,7 @@ const hour = { ...payload, cache_control: { type: "ephemeral", ttl: "1h" } };
 
 describe("Anthropic 2026-11-04 pricing", () => {
   it("covers every published model", () =>
-    expect(Object.keys(PRICING.anthropic)).toHaveLength(20));
+    expect(Object.keys(PRICING.anthropic)).toHaveLength(21));
   it("keeps compute/paygate without hints and requires counts for endpoint strict", () => {
     expect(
       computeEstimate({ provider: "anthropic", payload }).usd
@@ -197,5 +197,101 @@ describe("Anthropic actual cache split", () => {
     expect(actual(reported, hour).warnings.join(" ")).toContain(
       "cacheWrite1hInputTokens"
     );
+  });
+});
+
+describe("Anthropic claude-fable-5-2 pricing read 2026-12-13 (ac-r1mtqc)", () => {
+  const fablePayload = {
+    model: "claude-fable-5-2",
+    messages: [{ role: "user", content: "A small cat" }],
+    max_tokens: 100,
+  };
+  const fableHour = {
+    ...fablePayload,
+    cache_control: { type: "ephemeral", ttl: "1h" },
+  };
+
+  it("prices declared usage, flat 1M context, forecasts, batch forecasts, and actuals", () => {
+    expect(PRICING.anthropic["claude-fable-5-2"]).toMatchObject({
+      kind: "tokens",
+      rate: {
+        input: 8,
+        output: 40,
+        cacheRead: 0.2,
+        cacheWrite5m: 10,
+        cacheWrite1h: 16,
+      },
+      source: { asOf: "2026-12-13" },
+    });
+
+    const strict5m = estimate(fablePayload, counts);
+    expect(strict5m.status).toBe("priced");
+    expect(strict5m.rateAsOf).toBe("2026-12-13");
+    // (100 * 8 + 1000 * 0.2 + 200 * 10 + 50 * 40) / 1e6
+    expect(strict5m.usd).toBeCloseTo(0.005, 12);
+
+    const strictSplit = estimate(fableHour, {
+      ...counts,
+      cacheWrite1hInputTokens: 80,
+    });
+    expect(strictSplit.status).toBe("priced");
+    // (100 * 8 + 1000 * 0.2 + 120 * 10 + 80 * 16 + 50 * 40) / 1e6
+    expect(strictSplit.usd).toBeCloseTo(0.00548, 12);
+
+    // Full 1M context stays at standard rates (no long-context tier).
+    const longPrompt = estimate(fablePayload, {
+      inputTokens: 500_000,
+      outputTokens: 1_000,
+      cacheReadInputTokens: 0,
+      cacheWriteInputTokens: 0,
+    });
+    expect(longPrompt.status).toBe("priced");
+    expect(longPrompt.breakdown.contextTier).toBeUndefined();
+    expect(longPrompt.usd).toBeCloseTo(4.04, 12);
+
+    const forecast5m = estimate(fablePayload, undefined, "forecast");
+    expect(forecast5m.status).toBe("priced");
+    expect(forecast5m.range?.low).toBeCloseTo((3 * 0.2) / 1e6, 12);
+    expect(forecast5m.range?.high).toBeCloseTo((3 * 10 + 100 * 40) / 1e6, 12);
+    expect(forecast5m.usd).toBe(forecast5m.range?.high);
+
+    const forecast1h = estimate(fableHour, undefined, "forecast");
+    expect(forecast1h.status).toBe("priced");
+    expect(forecast1h.range?.low).toBeCloseTo((3 * 0.2) / 1e6, 12);
+    expect(forecast1h.range?.high).toBeCloseTo((3 * 16 + 100 * 40) / 1e6, 12);
+
+    const batch = estimate(
+      { requests: [{ params: fablePayload }] },
+      undefined,
+      "forecast",
+      "v1.messages.batches"
+    );
+    expect(batch.status).toBe("priced");
+    expect(batch.usd).toBeCloseTo(forecast5m.usd * 0.5, 12);
+
+    const actualSplit = actual(
+      {
+        ...reported,
+        cache_creation: {
+          ephemeral_5m_input_tokens: 120,
+          ephemeral_1h_input_tokens: 80,
+        },
+      },
+      fableHour
+    );
+    expect(actualSplit.basis).toBe("derived");
+    expect(actualSplit.rateAsOf).toBe("2026-12-13");
+    expect(actualSplit.warnings).toEqual([]);
+    expect(actualSplit.derivedUsd).toBeCloseTo(0.00548, 12);
+
+    for (const setting of [
+      { speed: "fast" },
+      { inference_geo: "us" },
+      { service_tier: "priority" },
+    ]) {
+      expect(estimate({ ...fablePayload, ...setting }, counts).status).toBe(
+        "unavailable"
+      );
+    }
   });
 });

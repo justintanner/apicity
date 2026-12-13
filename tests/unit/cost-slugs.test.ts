@@ -246,6 +246,7 @@ describe("MODEL_SLUGS", () => {
 
   it("has openai models", () => {
     expect(MODEL_SLUGS.openai).toMatchObject({
+      "gpt-6.3-astra": "gpt6p3astra",
       "gpt-5.6-sol": "gpt5p6sol",
       "gpt-realtime-2.1": "gptrt2p1",
       "gpt-5": "gpt5",
@@ -261,6 +262,7 @@ describe("MODEL_SLUGS", () => {
 
   it("has anthropic models", () => {
     expect(MODEL_SLUGS.anthropic).toMatchObject({
+      "claude-fable-5-2": "fable5p2",
       "claude-opus-4": "opus4",
       "claude-sonnet-4": "sonnet4",
       "claude-haiku-3-5": "haiku3p5",
@@ -644,6 +646,7 @@ describe("MODEL_DISPLAY", () => {
 
   it("has openai display names", () => {
     expect(MODEL_DISPLAY.openai).toMatchObject({
+      "gpt-6.3-astra": "GPT-6.3 Astra",
       "gpt-5.6-sol": "GPT-5.6 Sol",
       "gpt-realtime-2.1": "GPT Realtime 2.1",
       "gpt-5": "GPT-5",
@@ -694,6 +697,7 @@ describe("MODEL_DISPLAY", () => {
 
   it("has anthropic display names", () => {
     expect(MODEL_DISPLAY.anthropic).toMatchObject({
+      "claude-fable-5-2": "Claude Fable 5.2",
       "claude-opus-4": "Claude Opus 4",
       "claude-sonnet-4": "Claude Sonnet 4",
       "claude-haiku-3-5": "Claude Haiku 3.5",

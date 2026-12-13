@@ -262,3 +262,108 @@ describe("OpenAI Standard rates read 2026-11-04 (P1)", () => {
     );
   });
 });
+
+describe("OpenAI gpt-6.3-astra Standard rates read 2026-12-13 (ac-r1mtqc)", () => {
+  const model = "gpt-6.3-astra";
+
+  it("prices short context (<= 272,000 input tokens) and long context (> 272,000) in strict mode and actuals", () => {
+    const shortUsage = {
+      inputTokens: 1_000,
+      cacheReadInputTokens: 200,
+      cacheWriteInputTokens: 300,
+      outputTokens: 100,
+    };
+    const shortEst = estimateEndpoint({
+      ...request,
+      payload: { model },
+      costHints: shortUsage,
+    });
+    expect(shortEst.status).toBe("priced");
+    expect(shortEst.rateAsOf).toBe("2026-12-13");
+    expect(shortEst.warnings).toEqual([]);
+    expect(shortEst.breakdown.contextTier).toBe("short");
+    // (500 * 8 + 200 * 0.4 + 300 * 10 + 100 * 40) / 1e6
+    expect(shortEst.usd).toBeCloseTo(0.01108, 12);
+
+    const atThreshold = computeEstimate({
+      provider: "openai",
+      payload: { model },
+      costHints: {
+        inputTokens: 272_000,
+        cacheReadInputTokens: 0,
+        cacheWriteInputTokens: 0,
+        outputTokens: 1_000,
+      },
+    });
+    expect(atThreshold.breakdown.contextTier).toBe("short");
+    expect(atThreshold.usd).toBeCloseTo(2.216, 12);
+
+    const longEst = computeEstimate({
+      provider: "openai",
+      payload: { model },
+      costHints: {
+        inputTokens: 272_001,
+        cacheReadInputTokens: 100_000,
+        cacheWriteInputTokens: 50_000,
+        outputTokens: 1_000,
+      },
+    });
+    expect(longEst.rateAsOf).toBe("2026-12-13");
+    expect(longEst.warnings).toEqual([]);
+    expect(longEst.breakdown.contextTier).toBe("long");
+    // (122001 * 16 + 100000 * 0.8 + 50000 * 20 + 1000 * 60) / 1e6
+    expect(longEst.usd).toBeCloseTo(3.092016, 12);
+
+    const actualShort = extractActual(
+      exchange(model, {
+        input_tokens: 1_000,
+        output_tokens: 100,
+        input_tokens_details: { cached_tokens: 200, cache_write_tokens: 300 },
+      })
+    );
+    expect(actualShort.basis).toBe("derived");
+    expect(actualShort.rateAsOf).toBe("2026-12-13");
+    expect(actualShort.warnings).toEqual([]);
+    expect(actualShort.derivedUsd).toBeCloseTo(0.01108, 12);
+  });
+
+  it("forecasts gpt-6.3-astra Responses calls and fails closed on unbundled tiers and 12h writes", () => {
+    const forecast = estimateEndpoint({
+      ...request,
+      payload: {
+        model,
+        input: "A small cat",
+        max_output_tokens: 100,
+      },
+      mode: "forecast",
+    });
+    expect(forecast.status).toBe("priced");
+    expect(forecast.rateAsOf).toBe("2026-12-13");
+    // 11 chars -> 3 tokens: low = 3 * 0.4 / 1e6, high = (3 * 10 + 100 * 40) / 1e6
+    expect(forecast.range?.low).toBeCloseTo((3 * 0.4) / 1e6, 12);
+    expect(forecast.range?.high).toBeCloseTo((3 * 10 + 100 * 40) / 1e6, 12);
+    expect(forecast.usd).toBe(forecast.range?.high);
+
+    for (const badPayload of [
+      { model, prompt_cache_retention: "12h" },
+      { model, prompt_cache_options: { ttl: "12h" } },
+      { model, service_tier: "priority" },
+      { model, speed: "fast" },
+    ]) {
+      expect(
+        estimateEndpoint({
+          ...request,
+          payload: badPayload,
+          costHints: hints,
+        }).status
+      ).toBe("unavailable");
+    }
+    expect(
+      estimateEndpoint({
+        ...request,
+        payload: { model },
+        costHints: { ...hints, regionalProcessing: true },
+      }).status
+    ).toBe("unavailable");
+  });
+});

@@ -97,6 +97,7 @@ export type {
   OpenAiResponseCodeInterpreterTool,
   OpenAiResponseTool,
   OpenAiResponseTextFormat,
+  OpenAiResponseReasoningEffort,
   OpenAiResponseReasoning,
   OpenAiResponseRequest,
   OpenAiResponseRequestInput,

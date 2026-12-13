@@ -11,6 +11,8 @@ import type {
   OpenAiResponseModeration,
   OpenAiResponseOutputItem,
   OpenAiResponseOutputMessage,
+  OpenAiResponseReasoning,
+  OpenAiResponseReasoningEffort,
   OpenAiResponseReasoningItem,
   OpenAiResponseRequest,
   OpenAiResponseResponse,
@@ -58,6 +60,15 @@ describe("openai v1.responses response fields", () => {
   });
 
   it("types the effective reasoning context and mode", () => {
+    expectTypeOf<OpenAiResponseReasoningEffort>().toEqualTypeOf<
+      "none" | "minimal" | "low" | "medium" | "high" | "xhigh" | "max"
+    >();
+    expectTypeOf<OpenAiResponseReasoning["effort"]>().toEqualTypeOf<
+      OpenAiResponseReasoningEffort | undefined
+    >();
+    expectTypeOf<OpenAiResponseResponseReasoning["effort"]>().toEqualTypeOf<
+      OpenAiResponseReasoningEffort | undefined
+    >();
     expectTypeOf<OpenAiResponseResponse["reasoning"]>().toEqualTypeOf<
       OpenAiResponseResponseReasoning | null | undefined
     >();

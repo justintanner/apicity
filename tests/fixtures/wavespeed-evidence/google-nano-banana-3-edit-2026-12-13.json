@@ -1,0 +1,292 @@
+{
+  "asOf": "2026-12-13",
+  "model": "google/nano-banana-3/edit",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/google/nano-banana-3/edit",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "aspect_ratio": {
+        "description": "The aspect ratio of the generated image. If not specified, it is determined automatically from the input image.",
+        "enum": [
+          "1:1",
+          "3:2",
+          "2:3",
+          "3:4",
+          "4:3",
+          "4:5",
+          "5:4",
+          "9:16",
+          "16:9",
+          "21:9",
+          "1:4",
+          "4:1",
+          "1:8",
+          "8:1"
+        ],
+        "type": "string",
+        "x-placeholder": "Select aspect ratio"
+      },
+      "background": {
+        "default": "auto",
+        "description": "Background of the output image. transparent returns a PNG with an alpha channel (not available with output_format jpeg); opaque always fills the background; auto lets the model decide from the prompt and the input images.",
+        "enum": ["auto", "transparent", "opaque"],
+        "type": "string"
+      },
+      "enable_image_search": {
+        "default": false,
+        "description": "If enabled, the model will use image search to enhance the generation with real-time information.",
+        "type": "boolean"
+      },
+      "enable_web_search": {
+        "default": false,
+        "description": "If enabled, the model will use web search to enhance the generation with real-time information.",
+        "type": "boolean"
+      },
+      "images": {
+        "description": "List of URLs of input images for editing. The maximum number of images is 14.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 14,
+        "type": "array",
+        "x-accept": "image/*",
+        "x-ui-component": "uploaders"
+      },
+      "mask_image": {
+        "description": "Optional mask for the first input image: white areas are redrawn, black areas are kept. It must have the first image's aspect ratio. The result has the same aspect ratio as the first image, so aspect_ratio cannot be set with a mask (such a request is refused). The mask counts as one of the 14 images.",
+        "type": "string",
+        "x-ui-component": "mask"
+      },
+      "output_format": {
+        "default": "png",
+        "description": "The format of the output image.",
+        "enum": ["png", "jpeg"],
+        "type": "string"
+      },
+      "prompt": {
+        "description": "The positive prompt for the generation.",
+        "type": "string"
+      },
+      "resolution": {
+        "default": "1k",
+        "description": "The resolution of the output image.",
+        "enum": ["1k", "2k", "4k", "8k"],
+        "type": "string"
+      }
+    },
+    "required": ["prompt", "images"],
+    "type": "object",
+    "x-order-properties": [
+      "prompt",
+      "images",
+      "mask_image",
+      "aspect_ratio",
+      "resolution",
+      "background",
+      "enable_web_search",
+      "enable_image_search",
+      "output_format"
+    ]
+  },
+  "pageUrl": "https://wavespeed.ai/models/google/nano-banana-3/edit",
+  "page": {
+    "model_uuid": "google/nano-banana-3/edit",
+    "base_price": 40000,
+    "min_price": 42000,
+    "discount_rate": 90,
+    "formula_shape": "8f6bee7dd73ddc8c",
+    "variable_price": true,
+    "price_unit": "run",
+    "price_inputs": [
+      "enable_image_search",
+      "enable_web_search",
+      "images",
+      "mask_image",
+      "resolution"
+    ]
+  },
+  "llmsPricing": "## Pricing\n\nThe price depends on the output resolution, the number of reference images, and whether web search or image search is on. A mask counts as one more reference image.\n\n| Item | Cost |\n|------|-----:|\n| 1k output resolution (before reference images and search) | ~~$0.04~~ $0.036 |\n| 2k output resolution (before reference images and search) | ~~$0.06~~ $0.054 |\n| 4k output resolution (before reference images and search) | ~~$0.12~~ $0.108 |\n| 8k output resolution (before reference images and search) | ~~$0.35~~ $0.315 |\n| Web search on (added) | +~~$0.015~~ $0.0135 |\n| Image search on (added) | +~~$0.015~~ $0.0135 |\n| Each reference image (added) | +~~$0.002~~ $0.0018 |\n\n### Example Costs\n\n| Output resolution | Number of reference images | Cost |\n|-------------------|---------------------------:|-----:|\n| 1k | 1 reference image | ~~$0.042~~ $0.0378 |\n| 1k | 4 reference images | ~~$0.048~~ $0.0432 |\n| 2k | 1 reference image | ~~$0.062~~ $0.0558 |\n| 4k | 1 reference image | ~~$0.122~~ $0.1098 |\n| 8k | 1 reference image | ~~$0.352~~ $0.3168 |",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 90,
+  "quotes": [
+    {
+      "image_count": 1,
+      "price": 0.042,
+      "discounted_price": 0.0378
+    },
+    {
+      "image_count": 1,
+      "resolution": "1k",
+      "price": 0.042,
+      "discounted_price": 0.0378
+    },
+    {
+      "image_count": 1,
+      "resolution": "2k",
+      "price": 0.062,
+      "discounted_price": 0.0558
+    },
+    {
+      "image_count": 1,
+      "resolution": "4k",
+      "price": 0.122,
+      "discounted_price": 0.1098
+    },
+    {
+      "image_count": 1,
+      "resolution": "8k",
+      "price": 0.352,
+      "discounted_price": 0.3168
+    },
+    {
+      "image_count": 2,
+      "resolution": "1k",
+      "price": 0.044,
+      "discounted_price": 0.0396
+    },
+    {
+      "image_count": 14,
+      "resolution": "1k",
+      "price": 0.068,
+      "discounted_price": 0.0612
+    },
+    {
+      "image_count": 14,
+      "resolution": "8k",
+      "price": 0.378,
+      "discounted_price": 0.3402
+    },
+    {
+      "image_count": 1,
+      "resolution": "1k",
+      "enable_web_search": true,
+      "price": 0.057,
+      "discounted_price": 0.0513
+    },
+    {
+      "image_count": 1,
+      "resolution": "1k",
+      "enable_image_search": true,
+      "price": 0.057,
+      "discounted_price": 0.0513
+    },
+    {
+      "image_count": 1,
+      "resolution": "8k",
+      "enable_web_search": true,
+      "enable_image_search": true,
+      "price": 0.382,
+      "discounted_price": 0.3438
+    },
+    {
+      "image_count": 1,
+      "resolution": "1k",
+      "background": "transparent",
+      "price": 0.042,
+      "discounted_price": 0.0378
+    },
+    {
+      "image_count": 1,
+      "resolution": "1k",
+      "background": "opaque",
+      "output_format": "jpeg",
+      "price": 0.042,
+      "discounted_price": 0.0378
+    },
+    {
+      "image_count": 1,
+      "resolution": "1k",
+      "aspect_ratio": "8:1",
+      "price": 0.042,
+      "discounted_price": 0.0378
+    },
+    {
+      "image_count": 0,
+      "resolution": "1k",
+      "price": 0.04,
+      "discounted_price": 0.036
+    },
+    {
+      "image_count": 1,
+      "mask_image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+      "resolution": "1k",
+      "price": 0.044,
+      "discounted_price": 0.0396
+    },
+    {
+      "image_count": 1,
+      "mask_image": "",
+      "resolution": "1k",
+      "price": 0.042,
+      "discounted_price": 0.0378
+    },
+    {
+      "image_count": 1,
+      "mask_image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+      "resolution": "2k",
+      "price": 0.064,
+      "discounted_price": 0.0576
+    },
+    {
+      "image_count": 2,
+      "mask_image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+      "resolution": "4k",
+      "price": 0.126,
+      "discounted_price": 0.1134
+    },
+    {
+      "image_count": 1,
+      "mask_image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+      "resolution": "8k",
+      "price": 0.354,
+      "discounted_price": 0.3186
+    },
+    {
+      "image_count": 13,
+      "mask_image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+      "resolution": "1k",
+      "price": 0.068,
+      "discounted_price": 0.0612
+    },
+    {
+      "image_count": 13,
+      "mask_image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+      "resolution": "8k",
+      "enable_web_search": true,
+      "enable_image_search": true,
+      "price": 0.408,
+      "discounted_price": 0.3672
+    },
+    {
+      "image_count": 2,
+      "resolution": "2k",
+      "enable_web_search": true,
+      "price": 0.079,
+      "discounted_price": 0.0711
+    },
+    {
+      "image_count": 14,
+      "resolution": "4k",
+      "enable_web_search": true,
+      "enable_image_search": true,
+      "price": 0.178,
+      "discounted_price": 0.1602
+    }
+  ],
+  "refused": [
+    {
+      "image_count": 15,
+      "resolution": "1k",
+      "status": 400,
+      "message": "field \"images\" must contain at most 14 item(s), got array of length 15; please remove items"
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "14 images + mask_image",
+      "status": 200,
+      "price": 0.07
+    }
+  ]
+}

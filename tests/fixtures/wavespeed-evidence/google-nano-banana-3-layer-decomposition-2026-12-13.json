@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-10",
+  "asOf": "2026-12-13",
   "model": "google/nano-banana-3/layer-decomposition",
   "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/google/nano-banana-3/layer-decomposition",
   "request_schema": {
@@ -39,104 +39,104 @@
   "pageUrl": "https://wavespeed.ai/models/google/nano-banana-3/layer-decomposition",
   "page": {
     "model_uuid": "google/nano-banana-3/layer-decomposition",
-    "base_price": 50000,
-    "min_price": 150000,
+    "base_price": 40000,
+    "min_price": 120000,
     "discount_rate": 90,
     "formula_shape": "cf4f13c88d44e6a0",
     "variable_price": true,
     "price_unit": "run",
     "price_inputs": ["num_layers", "resolution"]
   },
-  "llmsPricing": "## Pricing\n\nThe price is per layer asked for (num_layers), at the price of the resolution.\n\n| Resolution | Per layer | 3 layers | 4 layers (default) | 6 layers |\n|",
+  "llmsPricing": "## Pricing\n\nThe price is per layer asked for (num_layers), at the price of the resolution.\n\n| Resolution | Per layer | 3 layers | 4 layers (default) | 6 layers |\n|---|---:|---:|---:|---:|\n| 1k | ~~$0.04~~ $0.036 | ~~$0.12~~ $0.108 | ~~$0.16~~ $0.144 | ~~$0.24~~ $0.216 |\n| 2k | ~~$0.06~~ $0.054 | ~~$0.18~~ $0.162 | ~~$0.24~~ $0.216 | ~~$0.36~~ $0.324 |\n| 4k | ~~$0.12~~ $0.108 | ~~$0.36~~ $0.324 | ~~$0.48~~ $0.432 | ~~$0.72~~ $0.648 |",
   "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
   "currency": "USD",
   "discount_rate": 90,
   "quotes": [
     {
+      "price": 0.16,
+      "discounted_price": 0.144
+    },
+    {
+      "num_layers": 3,
+      "resolution": "1k",
+      "price": 0.12,
+      "discounted_price": 0.108
+    },
+    {
+      "num_layers": 4,
+      "resolution": "1k",
+      "price": 0.16,
+      "discounted_price": 0.144
+    },
+    {
+      "num_layers": 5,
+      "resolution": "1k",
       "price": 0.2,
       "discounted_price": 0.18
     },
     {
-      "num_layers": 3,
+      "num_layers": 6,
       "resolution": "1k",
-      "price": 0.15,
-      "discounted_price": 0.135
+      "price": 0.24,
+      "discounted_price": 0.216
+    },
+    {
+      "num_layers": 3,
+      "resolution": "2k",
+      "price": 0.18,
+      "discounted_price": 0.162
     },
     {
       "num_layers": 4,
-      "resolution": "1k",
-      "price": 0.2,
-      "discounted_price": 0.18
+      "resolution": "2k",
+      "price": 0.24,
+      "discounted_price": 0.216
     },
     {
       "num_layers": 5,
-      "resolution": "1k",
-      "price": 0.25,
-      "discounted_price": 0.225
-    },
-    {
-      "num_layers": 6,
-      "resolution": "1k",
+      "resolution": "2k",
       "price": 0.3,
       "discounted_price": 0.27
     },
     {
-      "num_layers": 3,
-      "resolution": "2k",
-      "price": 0.21,
-      "discounted_price": 0.189
-    },
-    {
-      "num_layers": 4,
-      "resolution": "2k",
-      "price": 0.28,
-      "discounted_price": 0.252
-    },
-    {
-      "num_layers": 5,
-      "resolution": "2k",
-      "price": 0.35,
-      "discounted_price": 0.315
-    },
-    {
       "num_layers": 6,
       "resolution": "2k",
-      "price": 0.42,
-      "discounted_price": 0.378
+      "price": 0.36,
+      "discounted_price": 0.324
     },
     {
       "num_layers": 3,
       "resolution": "4k",
-      "price": 0.42,
-      "discounted_price": 0.378
+      "price": 0.36,
+      "discounted_price": 0.324
     },
     {
       "num_layers": 4,
       "resolution": "4k",
-      "price": 0.56,
-      "discounted_price": 0.504
+      "price": 0.48,
+      "discounted_price": 0.432
     },
     {
       "num_layers": 5,
       "resolution": "4k",
-      "price": 0.7,
-      "discounted_price": 0.63
+      "price": 0.6,
+      "discounted_price": 0.54
     },
     {
       "num_layers": 6,
       "resolution": "4k",
-      "price": 0.84,
-      "discounted_price": 0.756
+      "price": 0.72,
+      "discounted_price": 0.648
     },
     {
       "resolution": "2k",
-      "price": 0.28,
-      "discounted_price": 0.252
+      "price": 0.24,
+      "discounted_price": 0.216
     },
     {
       "num_layers": 6,
-      "price": 0.3,
-      "discounted_price": 0.27
+      "price": 0.24,
+      "discounted_price": 0.216
     }
   ],
   "refused": [
@@ -165,12 +165,12 @@
     {
       "case": "no image",
       "status": 200,
-      "price": 0.2
+      "price": 0.16
     },
     {
       "case": "prompt only",
       "status": 200,
-      "price": 0.2
+      "price": 0.16
     }
   ]
 }

@@ -261,13 +261,19 @@ const editSurcharge = (p: Record<string, unknown>): number | undefined => {
 };
 
 // Nano Banana 2.1 and 3 on WaveSpeed: each enabled search (web, image) adds
-// 0.014 USD. A flag that is present but not a boolean fails closed.
-const searchSurcharge = (p: Record<string, unknown>): number | undefined => {
-  const flags = [p.enable_web_search, p.enable_image_search];
-  if (flags.some((flag) => flag !== undefined && typeof flag !== "boolean"))
-    return undefined;
-  return 0.014 * flags.filter((flag) => flag === true).length;
-};
+// a flat fee, 0.014 USD on Nano Banana 2.1 and 0.015 USD on Nano Banana 3
+// (from 2026-12-13; it was 0.014 before). A flag that is present but not a
+// boolean fails closed.
+const searchSurcharge =
+  (usdPerSearch: number) =>
+  (p: Record<string, unknown>): number | undefined => {
+    const flags = [p.enable_web_search, p.enable_image_search];
+    if (flags.some((flag) => flag !== undefined && typeof flag !== "boolean"))
+      return undefined;
+    return usdPerSearch * flags.filter((flag) => flag === true).length;
+  };
+const nanoBanana2p1Search = searchSurcharge(0.014);
+const nanoBanana3Search = searchSurcharge(0.015);
 
 const seedreamV5p5OutputRates = {
   "1k": 0.02,
@@ -1379,7 +1385,7 @@ export const wavespeed: Record<string, ModelPricing> = {
       { name: "resolution", pick: (p) => asString(p.resolution) ?? "1k" },
     ],
     rates: { "1k": 0.04, "2k": 0.06, "4k": 0.135 },
-    extra: searchSurcharge,
+    extra: nanoBanana2p1Search,
     source: {
       url: "https://wavespeed.ai/models/google/nano-banana-2.1/text-to-image",
       asOf: "2026-11-16",
@@ -1400,7 +1406,7 @@ export const wavespeed: Record<string, ModelPricing> = {
     ],
     rates: { "1k": 0.04, "2k": 0.06, "4k": 0.135 },
     extra: (p) => {
-      const search = searchSurcharge(p);
+      const search = nanoBanana2p1Search(p);
       if (search === undefined || !Array.isArray(p.images)) return undefined;
       return search + 0.002 * p.images.length;
     },
@@ -1409,13 +1415,15 @@ export const wavespeed: Record<string, ModelPricing> = {
       asOf: "2026-11-16",
     },
   },
-  // base_price 50000 micros, discount_rate 90 on 2026-12-09 (re-quoted at
-  // implementation time from 0.04/0.06/0.135/0.40 read earlier on 2026-12-09).
-  // Free quotes (POST /api/v3/model/price) and llms.txt read 2026-12-09, list
-  // price: 0.05, 0.07, 0.14 and 0.40 USD at 1k, 2k, 4k and 8k (1k default),
-  // plus 0.014 USD for each enabled search (both at 1k: 0.078; both at 8k:
-  // 0.428). Background, output_format and aspect_ratio add nothing. One
-  // request returns one image.
+  // base_price 40000 micros, min_price 40000, discount_rate 90 on 2026-12-13,
+  // when WaveSpeed cut the list price from 0.05/0.07/0.14/0.40 USD and raised
+  // the search fee from 0.014 USD. The page hides the formula behind
+  // formula_shape 739d823fd12d2da8 (price inputs: enable_image_search,
+  // enable_web_search, resolution). Free quotes (POST /api/v3/model/price) and
+  // llms.txt read 2026-12-13, list price: 0.04, 0.06, 0.12 and 0.35 USD at 1k,
+  // 2k, 4k and 8k (1k default), plus 0.015 USD for each enabled search (both
+  // at 1k: 0.07; both at 8k: 0.38). Background, output_format and
+  // aspect_ratio add nothing. One request returns one image.
   "google/nano-banana-3/text-to-image": {
     kind: "perUnit",
     unit: "images",
@@ -1428,25 +1436,26 @@ export const wavespeed: Record<string, ModelPricing> = {
           p.resolution === undefined ? "1k" : asString(p.resolution),
       },
     ],
-    rates: { "1k": 0.05, "2k": 0.07, "4k": 0.14, "8k": 0.4 },
-    extra: searchSurcharge,
+    rates: { "1k": 0.04, "2k": 0.06, "4k": 0.12, "8k": 0.35 },
+    extra: nanoBanana3Search,
     source: {
       url: "https://wavespeed.ai/models/google/nano-banana-3/text-to-image",
-      asOf: "2026-12-09",
+      asOf: "2026-12-13",
     },
   },
-  // base_price 50000 micros, min_price 55000, discount_rate 90 on 2026-12-09.
-  // The page hides the formula behind formula_shape 09ed149fd5d0cb70; its
+  // base_price 40000 micros, min_price 42000, discount_rate 90 on 2026-12-13,
+  // when WaveSpeed cut the list price from 0.05/0.07/0.14/0.40 USD plus
+  // 0.005 USD per input image and raised the search fee from 0.014 USD. The
+  // page hides the formula behind formula_shape 8f6bee7dd73ddc8c; its
   // price_inputs are images, mask_image, resolution, enable_web_search and
-  // enable_image_search. Free quotes (POST /api/v3/model/price) read
-  // 2026-12-09 and re-verified 2026-12-10, list price: the text-to-image cells
-  // (0.05, 0.07, 0.14 and 0.40 USD at 1k, 2k, 4k and 8k; 1k default) plus
-  // 0.005 USD per input image (a non-empty mask_image counts as one more input
-  // image; empty string "" adds nothing) and 0.014 USD for each enabled search
-  // (one image at 1k: 0.055; one image + mask at 1k: 0.06; 13 images + mask or
-  // 14 images at 8k: 0.47; with both searches: 0.498). The survey's 0.002 per
-  // image, read earlier on 2026-12-09, no longer quotes. Background,
-  // output_format and aspect_ratio add nothing. One request returns one image.
+  // enable_image_search. Free quotes (POST /api/v3/model/price) and llms.txt
+  // read 2026-12-13, list price: the text-to-image cells (0.04, 0.06, 0.12 and
+  // 0.35 USD at 1k, 2k, 4k and 8k; 1k default) plus 0.002 USD per input image
+  // (a non-empty mask_image counts as one more input image; empty string ""
+  // adds nothing) and 0.015 USD for each enabled search (one image at 1k:
+  // 0.042; one image + mask at 1k: 0.044; 14 images at 8k: 0.378; 13 images +
+  // mask at 8k with both searches: 0.408). Background, output_format and
+  // aspect_ratio add nothing. One request returns one image.
   "google/nano-banana-3/edit": {
     kind: "perUnit",
     unit: "images",
@@ -1459,45 +1468,46 @@ export const wavespeed: Record<string, ModelPricing> = {
           p.resolution === undefined ? "1k" : asString(p.resolution),
       },
     ],
-    rates: { "1k": 0.05, "2k": 0.07, "4k": 0.14, "8k": 0.4 },
+    rates: { "1k": 0.04, "2k": 0.06, "4k": 0.12, "8k": 0.35 },
     extra: (p) => {
-      const search = searchSurcharge(p);
+      const search = nanoBanana3Search(p);
       if (search === undefined || !Array.isArray(p.images)) return undefined;
       if (p.mask_image !== undefined && typeof p.mask_image !== "string")
         return undefined;
       const maskCount =
         typeof p.mask_image === "string" && p.mask_image.length > 0 ? 1 : 0;
-      return search + 0.005 * (p.images.length + maskCount);
+      return search + 0.002 * (p.images.length + maskCount);
     },
     source: {
       url: "https://wavespeed.ai/models/google/nano-banana-3/edit",
-      asOf: "2026-12-10",
+      asOf: "2026-12-13",
     },
   },
-  // base_price 160000 micros, min_price 160000, discount_rate 90 on
-  // 2026-12-10. The page hides the formula behind formula_shape
-  // c438d13b1645e782 with no price_inputs, and its llms.txt prices one SVG at
-  // 0.16 USD list (0.144 payable). Free quotes (POST /api/v3/model/price) read
-  // 2026-12-10 returned 0.16 list for a bare prompt, for 0, 1, 2 and 14
-  // reference images and for each of the 14 aspect ratios. One request
-  // returns one SVG.
+  // base_price 120000 micros, min_price 120000, discount_rate 90 on
+  // 2026-12-13, when WaveSpeed cut the list price from 0.16 USD. The page
+  // hides the formula behind formula_shape c438d13b1645e782 with no
+  // price_inputs, and its llms.txt prices one SVG at 0.12 USD list (0.108
+  // payable). Free quotes (POST /api/v3/model/price) read 2026-12-13 returned
+  // 0.12 list for a bare prompt, for 0, 1, 2 and 14 reference images and for
+  // each of the 14 aspect ratios. One request returns one SVG.
   "google/nano-banana-3/text-to-vector": {
     kind: "perUnit",
     unit: "images",
     units: () => 1,
     select: [],
-    rates: { "": 0.16 },
+    rates: { "": 0.12 },
     source: {
       url: "https://wavespeed.ai/models/google/nano-banana-3/text-to-vector",
-      asOf: "2026-12-10",
+      asOf: "2026-12-13",
     },
   },
-  // base_price 50000 micros, min_price 150000, discount_rate 90 on 2026-12-10.
-  // The page hides the formula behind formula_shape cf4f13c88d44e6a0 with
+  // base_price 40000 micros, min_price 120000, discount_rate 90 on 2026-12-13,
+  // when WaveSpeed cut the per-layer list price from 0.05/0.07/0.14 USD. The
+  // page hides the formula behind formula_shape cf4f13c88d44e6a0 with
   // price_inputs num_layers and resolution, and its llms.txt prices each
-  // requested layer at 0.05 (1k), 0.07 (2k) or 0.14 (4k) USD list. Free quotes
-  // (POST /api/v3/model/price) read 2026-12-10 matched at 3 to 6 layers at
-  // every resolution (the default 4 layers at 1k: 0.20; 6 at 4k: 0.84). An
+  // requested layer at 0.04 (1k), 0.06 (2k) or 0.12 (4k) USD list. Free quotes
+  // (POST /api/v3/model/price) read 2026-12-13 matched at 3 to 6 layers at
+  // every resolution (the default 4 layers at 1k: 0.16; 6 at 4k: 0.72). An
   // omitted num_layers is 4 and an omitted resolution 1k; the image and prompt
   // add nothing.
   "google/nano-banana-3/layer-decomposition": {
@@ -1520,19 +1530,20 @@ export const wavespeed: Record<string, ModelPricing> = {
           p.resolution === undefined ? "1k" : asString(p.resolution),
       },
     ],
-    rates: { "1k": 0.05, "2k": 0.07, "4k": 0.14 },
+    rates: { "1k": 0.04, "2k": 0.06, "4k": 0.12 },
     source: {
       url: "https://wavespeed.ai/models/google/nano-banana-3/layer-decomposition",
-      asOf: "2026-12-10",
+      asOf: "2026-12-13",
     },
   },
-  // base_price 60000 micros, min_price 60000, discount_rate 90 on 2026-12-10.
-  // The page hides the formula behind formula_shape 6ba184f74bc3e162 with one
-  // price input, resolution, and its llms.txt prices one upscaled image at
-  // 0.06 (2k), 0.14 (4k) or 0.40 (8k) USD list. Free quotes (POST
-  // /api/v3/model/price) read 2026-12-10 matched at every resolution and at
-  // the default (2k: 0.06); output_format png or jpeg adds nothing, and the
-  // quote refused 1k, 16k and 4K. One request returns one image.
+  // base_price 50000 micros, min_price 50000, discount_rate 90 on 2026-12-13,
+  // when WaveSpeed cut the list price from 0.06/0.14/0.40 USD. The page hides
+  // the formula behind formula_shape 6ba184f74bc3e162 with one price input,
+  // resolution, and its llms.txt prices one upscaled image at 0.05 (2k), 0.12
+  // (4k) or 0.35 (8k) USD list. Free quotes (POST /api/v3/model/price) read
+  // 2026-12-13 matched at every resolution and at the default (2k: 0.05);
+  // output_format png or jpeg adds nothing, and the quote refused 1k, 16k and
+  // 4K. One request returns one image.
   "google/nano-banana-3/upscale": {
     kind: "perUnit",
     unit: "images",
@@ -1545,10 +1556,10 @@ export const wavespeed: Record<string, ModelPricing> = {
           p.resolution === undefined ? "2k" : asString(p.resolution),
       },
     ],
-    rates: { "2k": 0.06, "4k": 0.14, "8k": 0.4 },
+    rates: { "2k": 0.05, "4k": 0.12, "8k": 0.35 },
     source: {
       url: "https://wavespeed.ai/models/google/nano-banana-3/upscale",
-      asOf: "2026-12-10",
+      asOf: "2026-12-13",
     },
   },
   // base_price 24000 micros, discount_rate 100 on 2026-11-16. The model page

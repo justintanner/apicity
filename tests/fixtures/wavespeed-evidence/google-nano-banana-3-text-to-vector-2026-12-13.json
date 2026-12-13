@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-10",
+  "asOf": "2026-12-13",
   "model": "google/nano-banana-3/text-to-vector",
   "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/google/nano-banana-3/text-to-vector",
   "request_schema": {
@@ -48,145 +48,145 @@
   "pageUrl": "https://wavespeed.ai/models/google/nano-banana-3/text-to-vector",
   "page": {
     "model_uuid": "google/nano-banana-3/text-to-vector",
-    "base_price": 160000,
-    "min_price": 160000,
+    "base_price": 120000,
+    "min_price": 120000,
     "discount_rate": 90,
     "formula_shape": "c438d13b1645e782",
     "variable_price": true,
     "price_unit": "run",
     "price_inputs": []
   },
-  "llmsPricing": "One SVG: $0.16 list, $0.144 payable",
+  "llmsPricing": "## Pricing\n\n| Output | Cost |\n|---|---:|\n| One SVG | ~~$0.12~~ $0.108 |",
   "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
   "currency": "USD",
   "discount_rate": 90,
   "quotes": [
     {
       "image_count": 0,
-      "price": 0.16,
-      "discounted_price": 0.144
+      "price": 0.12,
+      "discounted_price": 0.108
     },
     {
       "image_count": 0,
       "empty_images": true,
-      "price": 0.16,
-      "discounted_price": 0.144
+      "price": 0.12,
+      "discounted_price": 0.108
     },
     {
       "image_count": 1,
-      "price": 0.16,
-      "discounted_price": 0.144
+      "price": 0.12,
+      "discounted_price": 0.108
     },
     {
       "image_count": 2,
-      "price": 0.16,
-      "discounted_price": 0.144
+      "price": 0.12,
+      "discounted_price": 0.108
     },
     {
       "image_count": 14,
-      "price": 0.16,
-      "discounted_price": 0.144
+      "price": 0.12,
+      "discounted_price": 0.108
     },
     {
       "image_count": 0,
       "aspect_ratio": "1:1",
-      "price": 0.16,
-      "discounted_price": 0.144
+      "price": 0.12,
+      "discounted_price": 0.108
     },
     {
       "image_count": 0,
       "aspect_ratio": "3:2",
-      "price": 0.16,
-      "discounted_price": 0.144
+      "price": 0.12,
+      "discounted_price": 0.108
     },
     {
       "image_count": 0,
       "aspect_ratio": "2:3",
-      "price": 0.16,
-      "discounted_price": 0.144
+      "price": 0.12,
+      "discounted_price": 0.108
     },
     {
       "image_count": 0,
       "aspect_ratio": "3:4",
-      "price": 0.16,
-      "discounted_price": 0.144
+      "price": 0.12,
+      "discounted_price": 0.108
     },
     {
       "image_count": 0,
       "aspect_ratio": "4:3",
-      "price": 0.16,
-      "discounted_price": 0.144
+      "price": 0.12,
+      "discounted_price": 0.108
     },
     {
       "image_count": 0,
       "aspect_ratio": "4:5",
-      "price": 0.16,
-      "discounted_price": 0.144
+      "price": 0.12,
+      "discounted_price": 0.108
     },
     {
       "image_count": 0,
       "aspect_ratio": "5:4",
-      "price": 0.16,
-      "discounted_price": 0.144
+      "price": 0.12,
+      "discounted_price": 0.108
     },
     {
       "image_count": 0,
       "aspect_ratio": "9:16",
-      "price": 0.16,
-      "discounted_price": 0.144
+      "price": 0.12,
+      "discounted_price": 0.108
     },
     {
       "image_count": 0,
       "aspect_ratio": "16:9",
-      "price": 0.16,
-      "discounted_price": 0.144
+      "price": 0.12,
+      "discounted_price": 0.108
     },
     {
       "image_count": 0,
       "aspect_ratio": "21:9",
-      "price": 0.16,
-      "discounted_price": 0.144
+      "price": 0.12,
+      "discounted_price": 0.108
     },
     {
       "image_count": 0,
       "aspect_ratio": "1:4",
-      "price": 0.16,
-      "discounted_price": 0.144
+      "price": 0.12,
+      "discounted_price": 0.108
     },
     {
       "image_count": 0,
       "aspect_ratio": "4:1",
-      "price": 0.16,
-      "discounted_price": 0.144
+      "price": 0.12,
+      "discounted_price": 0.108
     },
     {
       "image_count": 0,
       "aspect_ratio": "1:8",
-      "price": 0.16,
-      "discounted_price": 0.144
+      "price": 0.12,
+      "discounted_price": 0.108
     },
     {
       "image_count": 0,
       "aspect_ratio": "8:1",
-      "price": 0.16,
-      "discounted_price": 0.144
+      "price": 0.12,
+      "discounted_price": 0.108
     }
   ],
   "unvalidated": [
     {
       "case": "15 images",
       "status": 200,
-      "price": 0.16
+      "price": 0.12
     },
     {
       "case": "aspect_ratio 1:2",
       "status": 200,
-      "price": 0.16
+      "price": 0.12
     },
     {
       "case": "no prompt",
       "status": 200,
-      "price": 0.16
+      "price": 0.12
     }
   ]
 }

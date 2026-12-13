@@ -1725,10 +1725,51 @@ describe("WaveSpeed Wan 3.0 Prime pricing (re-quoted 2026-12-09)", () => {
   });
 });
 
+describe("wavespeed google/nano-banana-2.1 search surcharge", () => {
+  const image = "https://example.com/cat.jpg";
+
+  // Free quotes (POST /api/v3/model/price) read 2026-12-13, list price: when
+  // WaveSpeed moved Nano Banana 3 searches to 0.015 USD, Nano Banana 2.1
+  // searches stayed at 0.014 USD.
+  it.each([
+    ["text-to-image", {}, 0.04],
+    ["text-to-image", { enable_web_search: true }, 0.054],
+    [
+      "text-to-image",
+      { enable_web_search: true, enable_image_search: true },
+      0.068,
+    ],
+    [
+      "text-to-image",
+      { resolution: "4k", enable_web_search: true, enable_image_search: true },
+      0.163,
+    ],
+    ["edit", { images: [image] }, 0.042],
+    ["edit", { images: [image], enable_web_search: true }, 0.056],
+    [
+      "edit",
+      {
+        images: [image, image],
+        resolution: "4k",
+        enable_web_search: true,
+        enable_image_search: true,
+      },
+      0.167,
+    ],
+  ] as const)("prices %s %o at the %s list quote", (leaf, settings, price) => {
+    const result = estimate(`google/nano-banana-2.1/${leaf}`, {
+      prompt: PROMPT,
+      ...settings,
+    });
+    expect(result.warnings).toEqual([]);
+    expect(result.usd).toBeCloseTo(price, 9);
+  });
+});
+
 describe("wavespeed google/nano-banana-3/text-to-image", () => {
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/google-nano-banana-3-text-to-image-2026-12-09.json",
+      "tests/fixtures/wavespeed-evidence/google-nano-banana-3-text-to-image-2026-12-13.json",
       "utf8"
     )
   ) as {
@@ -1745,6 +1786,22 @@ describe("wavespeed google/nano-banana-3/text-to-image", () => {
       discounted_price: number;
     }[];
   };
+
+  // Free quotes (POST /api/v3/model/price) on 2026-12-13, list price, after
+  // WaveSpeed's price cut (0.04/0.06/0.12/0.35 USD, 0.015 USD per search).
+  it.each(evidence.quotes)(
+    "matches the $price list quote at resolution=$resolution web=$enable_web_search image=$enable_image_search",
+    ({ price, discounted_price, ...settings }) => {
+      const result = estimate(evidence.model, { prompt: PROMPT, ...settings });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+      expect(result.rateAsOf).toBe("2026-12-13");
+      expect((result.usd * evidence.discount_rate) / 100).toBeCloseTo(
+        discounted_price,
+        9
+      );
+    }
+  );
 
   it.each([
     { resolution: "16k" },
@@ -1761,7 +1818,7 @@ describe("wavespeed google/nano-banana-3/text-to-image", () => {
 describe("wavespeed google/nano-banana-3/edit", () => {
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/google-nano-banana-3-edit-2026-12-09.json",
+      "tests/fixtures/wavespeed-evidence/google-nano-banana-3-edit-2026-12-13.json",
       "utf8"
     )
   ) as {
@@ -1769,6 +1826,7 @@ describe("wavespeed google/nano-banana-3/edit", () => {
     discount_rate: number;
     quotes: {
       image_count: number;
+      mask_image?: string;
       resolution?: string;
       background?: string;
       output_format?: string;
@@ -1781,7 +1839,9 @@ describe("wavespeed google/nano-banana-3/edit", () => {
   };
   const image = "https://example.com/cat.jpg";
 
-  // Free quotes (POST /api/v3/model/price) on 2026-12-09, list price.
+  // Free quotes (POST /api/v3/model/price) on 2026-12-13, list price, after
+  // WaveSpeed's price cut: a non-empty mask_image adds +$0.002 list, the same
+  // as one more input image, while an empty string "" adds nothing.
   it.each(evidence.quotes)(
     "matches the $price list quote for $image_count image(s) at resolution=$resolution web=$enable_web_search image=$enable_image_search",
     ({ price, discounted_price, image_count, ...settings }) => {
@@ -1792,80 +1852,7 @@ describe("wavespeed google/nano-banana-3/edit", () => {
       });
       expect(result.warnings).toEqual([]);
       expect(result.usd).toBeCloseTo(price, 9);
-      expect(result.rateAsOf).toBe("2026-12-10");
-      expect((result.usd * evidence.discount_rate) / 100).toBeCloseTo(
-        discounted_price,
-        9
-      );
-    }
-  );
-
-  // Free quotes (POST /api/v3/model/price) read 2026-12-10: a non-empty
-  // mask_image adds +$0.005 list (+$0.0045 at discount_rate 90), the same as
-  // one additional input image, while an empty string "" adds nothing.
-  it.each([
-    {
-      image_count: 1,
-      mask_image: image,
-      resolution: "1k",
-      price: 0.06,
-      discounted_price: 0.054,
-    },
-    {
-      image_count: 1,
-      mask_image: "",
-      resolution: "1k",
-      price: 0.055,
-      discounted_price: 0.0495,
-    },
-    {
-      image_count: 1,
-      mask_image: image,
-      resolution: "2k",
-      price: 0.08,
-      discounted_price: 0.072,
-    },
-    {
-      image_count: 2,
-      mask_image: image,
-      resolution: "4k",
-      price: 0.155,
-      discounted_price: 0.1395,
-    },
-    {
-      image_count: 1,
-      mask_image: image,
-      resolution: "8k",
-      price: 0.41,
-      discounted_price: 0.369,
-    },
-    {
-      image_count: 13,
-      mask_image: image,
-      resolution: "1k",
-      price: 0.12,
-      discounted_price: 0.108,
-    },
-    {
-      image_count: 13,
-      mask_image: image,
-      resolution: "8k",
-      enable_web_search: true,
-      enable_image_search: true,
-      price: 0.498,
-      discounted_price: 0.4482,
-    },
-  ])(
-    "matches the 2026-12-10 $price list quote with mask_image ($image_count image(s) at $resolution)",
-    ({ price, discounted_price, image_count, ...settings }) => {
-      const result = estimate(evidence.model, {
-        prompt: PROMPT,
-        images: Array(image_count).fill(image),
-        ...settings,
-      });
-      expect(result.warnings).toEqual([]);
-      expect(result.usd).toBeCloseTo(price, 9);
-      expect(result.rateAsOf).toBe("2026-12-10");
+      expect(result.rateAsOf).toBe("2026-12-13");
       expect((result.usd * evidence.discount_rate) / 100).toBeCloseTo(
         discounted_price,
         9
@@ -1897,7 +1884,7 @@ describe("wavespeed google/nano-banana-3/edit", () => {
 describe("wavespeed google/nano-banana-3/text-to-vector", () => {
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/google-nano-banana-3-text-to-vector-2026-12-10.json",
+      "tests/fixtures/wavespeed-evidence/google-nano-banana-3-text-to-vector-2026-12-13.json",
       "utf8"
     )
   ) as {
@@ -1915,18 +1902,37 @@ describe("wavespeed google/nano-banana-3/text-to-vector", () => {
 
   it("prices one SVG at the page's flat base price", () => {
     expect(evidence.page.price_inputs).toEqual([]);
-    expect(evidence.page.base_price / 1e6).toBe(0.16);
+    expect(evidence.page.base_price / 1e6).toBe(0.12);
     expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
       url: "https://wavespeed.ai/models/google/nano-banana-3/text-to-vector",
-      asOf: "2026-12-10",
+      asOf: "2026-12-13",
     });
   });
+
+  // Free quotes (POST /api/v3/model/price) on 2026-12-13, list price.
+  it.each(evidence.quotes)(
+    "matches the $price list quote for $image_count image(s) at aspect_ratio=$aspect_ratio",
+    ({ price, discounted_price, image_count, empty_images, aspect_ratio }) => {
+      const images = Array(image_count).fill("https://example.com/cat.jpg");
+      const result = estimate(evidence.model, {
+        prompt: PROMPT,
+        ...(image_count > 0 || empty_images ? { images } : {}),
+        ...(aspect_ratio === undefined ? {} : { aspect_ratio }),
+      });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+      expect((result.usd * evidence.discount_rate) / 100).toBeCloseTo(
+        discounted_price,
+        9
+      );
+    }
+  );
 });
 
 describe("wavespeed google/nano-banana-3/layer-decomposition", () => {
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/google-nano-banana-3-layer-decomposition-2026-12-10.json",
+      "tests/fixtures/wavespeed-evidence/google-nano-banana-3-layer-decomposition-2026-12-13.json",
       "utf8"
     )
   ) as {
@@ -1944,14 +1950,14 @@ describe("wavespeed google/nano-banana-3/layer-decomposition", () => {
 
   it("prices the page's two price inputs from the published 1k base", () => {
     expect(evidence.page.price_inputs).toEqual(["num_layers", "resolution"]);
-    expect(evidence.page.base_price / 1e6).toBe(0.05);
+    expect(evidence.page.base_price / 1e6).toBe(0.04);
     expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
       url: "https://wavespeed.ai/models/google/nano-banana-3/layer-decomposition",
-      asOf: "2026-12-10",
+      asOf: "2026-12-13",
     });
   });
 
-  // Free quotes (POST /api/v3/model/price) on 2026-12-10, list price.
+  // Free quotes (POST /api/v3/model/price) on 2026-12-13, list price.
   it.each(evidence.quotes)(
     "matches the $price list quote at num_layers=$num_layers resolution=$resolution",
     ({ price, discounted_price, ...settings }) => {
@@ -1982,7 +1988,7 @@ describe("wavespeed google/nano-banana-3/layer-decomposition", () => {
 describe("wavespeed google/nano-banana-3/upscale", () => {
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/google-nano-banana-3-upscale-2026-12-10.json",
+      "tests/fixtures/wavespeed-evidence/google-nano-banana-3-upscale-2026-12-13.json",
       "utf8"
     )
   ) as {
@@ -2000,14 +2006,14 @@ describe("wavespeed google/nano-banana-3/upscale", () => {
 
   it("prices the page's one price input from the published 2k base", () => {
     expect(evidence.page.price_inputs).toEqual(["resolution"]);
-    expect(evidence.page.base_price / 1e6).toBe(0.06);
+    expect(evidence.page.base_price / 1e6).toBe(0.05);
     expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
       url: "https://wavespeed.ai/models/google/nano-banana-3/upscale",
-      asOf: "2026-12-10",
+      asOf: "2026-12-13",
     });
   });
 
-  // Free quotes (POST /api/v3/model/price) on 2026-12-10, list price.
+  // Free quotes (POST /api/v3/model/price) on 2026-12-13, list price.
   it.each(evidence.quotes)(
     "matches the $price list quote at resolution=$resolution output_format=$output_format",
     ({ price, discounted_price, ...settings }) => {

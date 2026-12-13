@@ -29,25 +29,26 @@
     "runByDefault": false
   },
   "POST v1.projects.locations.global.publishers.google.models.generateContent": {
-    "source": "google/nano-banana-2-1",
+    "source": "google/gemini-3-8-flash-tts",
     "payload": {
       "contents": [
         {
           "role": "user",
           "parts": [
             {
-              "text": "A single red origami crane centered on plain white paper."
+              "text": "Hello."
             }
           ]
         }
       ],
       "generationConfig": {
         "responseModalities": [
-          "IMAGE"
+          "AUDIO"
         ],
-        "imageConfig": {
-          "aspectRatio": "1:1",
-          "imageSize": "1K"
+        "speechConfig": {
+          "voiceConfig": {
+            "voice": "Kore"
+          }
         }
       }
     },

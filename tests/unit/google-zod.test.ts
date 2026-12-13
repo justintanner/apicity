@@ -1012,3 +1012,71 @@ describe("Google Vertex AI Veo predictLongRunning and fetchPredictOperation", ()
     ]);
   });
 });
+
+describe("Google Gemini TTS speechConfig and speechMetadata", () => {
+  const speech = (
+    generationConfig: Record<string, unknown>,
+    part: Record<string, unknown> = {}
+  ) =>
+    GoogleGenerateContentRequestSchema.safeParse({
+      contents: [{ role: "user", parts: [{ text: "Hello.", ...part }] }],
+      generationConfig: { responseModalities: ["AUDIO"], ...generationConfig },
+    }).success;
+
+  it("accepts the Vertex sample: voiceConfig.voice plus speechMetadata.style", () => {
+    expect(
+      speech(
+        { speechConfig: { voiceConfig: { voice: "Kore" } } },
+        { speechMetadata: { style: "cheerful and friendly" } }
+      )
+    ).toBe(true);
+    expect(
+      speech({
+        speechConfig: {
+          voiceConfig: { prebuiltVoiceConfig: { voiceName: "Orus" } },
+          languageCode: "en",
+          textNormalization: "AUTO",
+        },
+      })
+    ).toBe(true);
+  });
+
+  it("accepts 2 to 10 multi-speaker voices and refuses them beside voiceConfig", () => {
+    const speakers = (n: number) =>
+      Array.from({ length: n }, (_, i) => ({
+        speaker: `S${i}`,
+        voiceConfig: { voice: "Kore" },
+      }));
+    const multi = (n: number) => ({
+      speechConfig: {
+        multiSpeakerVoiceConfig: { speakerVoiceConfigs: speakers(n) },
+      },
+    });
+    expect(speech(multi(2), { speechMetadata: { speaker: "S0" } })).toBe(true);
+    expect(speech(multi(10))).toBe(true);
+    expect(speech(multi(1))).toBe(false);
+    expect(speech(multi(11))).toBe(false);
+    expect(
+      speech({
+        speechConfig: {
+          voiceConfig: { voice: "Kore" },
+          multiSpeakerVoiceConfig: { speakerVoiceConfigs: speakers(2) },
+        },
+      })
+    ).toBe(false);
+  });
+
+  it("keeps textNormalization closed and refuses an empty voice", () => {
+    expect(speech({ speechConfig: { textNormalization: "SOMETIMES" } })).toBe(
+      false
+    );
+    expect(
+      speech({
+        speechConfig: { textNormalization: "TEXT_NORMALIZATION_UNSPECIFIED" },
+      })
+    ).toBe(false);
+    expect(speech({ speechConfig: { voiceConfig: { voice: "" } } })).toBe(
+      false
+    );
+  });
+});

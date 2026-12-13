@@ -161,6 +161,119 @@ export const GoogleThinkingConfigSchema = z
   })
   .passthrough();
 
+// Gemini TTS (gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts), from the
+// Vertex model page's REST sample (speechConfig.voiceConfig.voice plus a
+// part-level speechMetadata.style) and the aiplatform v1 discovery document
+// (revision 20261209: SpeechConfig, VoiceConfig, MultiSpeakerVoiceConfig,
+// SpeechMetadata). textNormalization takes the discovery values without
+// TEXT_NORMALIZATION_UNSPECIFIED.
+export const GooglePrebuiltVoiceConfigSchema = z
+  .object({ voiceName: z.string().min(1) })
+  .passthrough();
+
+export const GoogleReplicatedVoiceConfigSchema = z
+  .object({
+    voiceSampleAudio: z
+      .string()
+      .min(1)
+      .optional()
+      .describe(
+        "Base64 sample of the voice to replicate: 16-bit signed little-endian WAV at 24 kHz."
+      ),
+    mimeType: z.literal("audio/wav").optional(),
+  })
+  .passthrough();
+
+export const GoogleVoiceConfigSchema = z
+  .object({
+    voice: z
+      .string()
+      .min(1)
+      .optional()
+      .describe(
+        'Voice to speak with: a prebuilt voice name (for example "Kore" or "Orus"), a stored voice ID ("voice_..."), or a voice replication key ("voicekey_...").'
+      ),
+    prebuiltVoiceConfig: GooglePrebuiltVoiceConfigSchema.optional(),
+    replicatedVoiceConfig: GoogleReplicatedVoiceConfigSchema.optional(),
+  })
+  .passthrough();
+
+export const GoogleSpeakerVoiceConfigSchema = z
+  .object({
+    speaker: z
+      .string()
+      .min(1)
+      .describe(
+        "Speaker name, as the prompt or speechMetadata.speaker names it."
+      ),
+    voiceConfig: GoogleVoiceConfigSchema,
+  })
+  .passthrough();
+
+export const GoogleMultiSpeakerVoiceConfigSchema = z
+  .object({
+    speakerVoiceConfigs: z.array(GoogleSpeakerVoiceConfigSchema).min(2).max(10),
+  })
+  .passthrough();
+
+export const GoogleTextNormalizationSchema = z.enum([
+  "AUTO",
+  "ENABLED",
+  "DISABLED",
+]);
+
+// The Gemini TTS models generateContent serves, from the Vertex model page
+// (https://docs.cloud.google.com/gemini/platform/models/gemini/3-8-flash-tts,
+// read 2026-12-11 and 2026-12-13): "Both Gemini 3.8 TTS models share the
+// same request schema". The model is a path parameter, so this list is
+// reference only; the route accepts any model id.
+export const GOOGLE_TTS_MODELS = [
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts",
+] as const;
+
+export const GoogleSpeechConfigSchema = z
+  .object({
+    voiceConfig: GoogleVoiceConfigSchema.optional(),
+    multiSpeakerVoiceConfig: GoogleMultiSpeakerVoiceConfigSchema.optional(),
+    languageCode: z
+      .string()
+      .min(1)
+      .optional()
+      .describe('Language of the speech (ISO 639-1, for example "en").'),
+    textNormalization: GoogleTextNormalizationSchema.optional(),
+  })
+  .passthrough()
+  .refine(
+    (value) =>
+      value.voiceConfig === undefined ||
+      value.multiSpeakerVoiceConfig === undefined,
+    {
+      message: "voiceConfig and multiSpeakerVoiceConfig are mutually exclusive",
+      path: ["multiSpeakerVoiceConfig"],
+    }
+  )
+  .describe(
+    `Speech output for the Gemini TTS models (${GOOGLE_TTS_MODELS.join(", ")}); send it with generationConfig.responseModalities ["AUDIO"].`
+  );
+
+export const GoogleSpeechMetadataSchema = z
+  .object({
+    speaker: z
+      .string()
+      .min(1)
+      .optional()
+      .describe("Which speaker speaks this turn (multi-speaker speech)."),
+    style: z
+      .string()
+      .min(1)
+      .optional()
+      .describe(
+        'Natural-language vocal style for this turn, for example "cheerful and friendly".'
+      ),
+  })
+  .passthrough();
+
 export const GooglePartSchema = z
   .object({
     text: z.string().optional(),
@@ -172,6 +285,8 @@ export const GooglePartSchema = z
     thoughtSignature: z.string().optional(),
     // Only valid on a part that carries an image (inlineData or fileData).
     imageMetadata: GoogleImageMetadataSchema.optional(),
+    // Gemini TTS turn-level speaker and style, set alongside `text`.
+    speechMetadata: GoogleSpeechMetadataSchema.optional(),
   })
   .passthrough();
 
@@ -200,6 +315,7 @@ export const GoogleGenerationConfigSchema = z
     responseModalities: z.array(GoogleModalitySchema).optional(),
     imageConfig: GoogleImageConfigSchema.optional(),
     thinkingConfig: GoogleThinkingConfigSchema.optional(),
+    speechConfig: GoogleSpeechConfigSchema.optional(),
     seed: z.number().int().optional(),
   })
   .passthrough();
@@ -1043,6 +1159,24 @@ export type GoogleImageMetadata = z.infer<typeof GoogleImageMetadataSchema>;
 export type GoogleImageConfig = z.infer<typeof GoogleImageConfigSchema>;
 export type GoogleThinkingLevel = z.infer<typeof GoogleThinkingLevelSchema>;
 export type GoogleThinkingConfig = z.infer<typeof GoogleThinkingConfigSchema>;
+export type GooglePrebuiltVoiceConfig = z.infer<
+  typeof GooglePrebuiltVoiceConfigSchema
+>;
+export type GoogleReplicatedVoiceConfig = z.infer<
+  typeof GoogleReplicatedVoiceConfigSchema
+>;
+export type GoogleVoiceConfig = z.infer<typeof GoogleVoiceConfigSchema>;
+export type GoogleSpeakerVoiceConfig = z.infer<
+  typeof GoogleSpeakerVoiceConfigSchema
+>;
+export type GoogleMultiSpeakerVoiceConfig = z.infer<
+  typeof GoogleMultiSpeakerVoiceConfigSchema
+>;
+export type GoogleTextNormalization = z.infer<
+  typeof GoogleTextNormalizationSchema
+>;
+export type GoogleSpeechConfig = z.infer<typeof GoogleSpeechConfigSchema>;
+export type GoogleSpeechMetadata = z.infer<typeof GoogleSpeechMetadataSchema>;
 export type GoogleGenerationConfig = z.infer<
   typeof GoogleGenerationConfigSchema
 >;

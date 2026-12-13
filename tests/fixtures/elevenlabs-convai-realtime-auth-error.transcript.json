@@ -1,0 +1,24 @@
+{
+  "source": "wss://api.elevenlabs.io/v1/convai/realtime",
+  "capturedOn": "2026-12-13",
+  "model": null,
+  "audio": null,
+  "timeline": [
+    {
+      "error": {
+        "message": "Authentication required",
+        "status": 401,
+        "body": {
+          "closeCode": 4001,
+          "reason": "Authentication required"
+        }
+      }
+    },
+    {
+      "close": {
+        "by": "server"
+      }
+    }
+  ],
+  "scrubbed": ["clientSecret"]
+}

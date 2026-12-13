@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `post.v1.convai.realtime.clientSecrets` (also on `v1.convai.realtime.clientSecrets`, `POST https://api.elevenlabs.io/v1/convai/realtime/client_secrets`, `.schema` `ElevenLabsCreateRealtimeClientSecretRequestSchema`), plus `connectElevenLabsRealtime` and `elevenLabsRealtimeURL` on `@apicity/elevenlabs/realtime`, add Eleven Realtime speech-to-speech (`eleven_realtime_v1_max`, `eleven_realtime_v1_mini`, `eleven_realtime_v1_1_mini`, plus future versioned aliases). Exports `ElevenLabsRealtimeModelSchema`, the client-secret request/response types, `ElevenLabsConvaiRealtimeNamespace`, and the OpenAI-compatible Realtime WebSocket client/server event and connection types (`ElevenLabsRealtimeConnectOptions`, `ElevenLabsRealtimeConnection`, `ElevenLabsRealtimeClientEvent`, `ElevenLabsRealtimeServerEvent`). `connectElevenLabsRealtime` sends `Authorization: Bearer <clientSecret>`, wraps PCM24k chunks as `input_audio_buffer.append` via `sendAudio`, maps close `4001` (`Authentication required`) to `ElevenLabsError` status `401`, and keeps `ws` isolated to the `./realtime` subpath. Polly fixtures cover the secret mint (redacted) and unknown-model 422; committed `WebSocketServer` transcripts replay the free `4001` auth refusal and one live `eleven_realtime_v1_max` turn (ac-g1k43r).
+
 - `ws.v1.speechToText.realtime` (`WS
 wss://api.elevenlabs.io/v1/speech-to-text/realtime`, `.schema`
   `ElevenLabsSpeechToTextRealtimeParamsSchema`), plus

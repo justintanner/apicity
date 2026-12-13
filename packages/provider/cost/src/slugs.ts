@@ -850,6 +850,8 @@ export const MODEL_SLUGS = {
     scribe_v2_medical: "scribe2m",
     scribe_v2_realtime: "scribe2rt",
     scribe_v3_live: "scribe3live",
+    eleven_realtime_v1_max: "elrt1max",
+    eleven_realtime_v1_mini: "elrt1mini",
   },
 
   // Keys are fal endpoint ids, matching PRICING.fal. Nano Banana,
@@ -2069,6 +2071,8 @@ export const MODEL_DISPLAY = {
     scribe_v2_medical: "Scribe v2 Medical",
     scribe_v2_realtime: "Scribe v2 Realtime",
     scribe_v3_live: "Scribe v3 Live",
+    eleven_realtime_v1_max: "Eleven Realtime v1 Max",
+    eleven_realtime_v1_mini: "Eleven Realtime v1 Mini",
   },
 
   fal: {

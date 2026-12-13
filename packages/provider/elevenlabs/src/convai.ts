@@ -55,6 +55,8 @@ import {
   ElevenLabsCreateMcpToolConfigOverrideRequest,
   ElevenLabsCreatePhoneNumberRequest,
   ElevenLabsCreatePhoneNumberResponse,
+  ElevenLabsCreateRealtimeClientSecretRequest,
+  ElevenLabsCreateRealtimeClientSecretResponse,
   ElevenLabsCreateToolRequest,
   ElevenLabsCreateToolResponse,
   ElevenLabsCreateWorkspaceSecretRequest,
@@ -251,6 +253,7 @@ import {
   ElevenLabsCreateMcpServerToolApprovalRequestSchema,
   ElevenLabsCreateMcpToolConfigOverrideRequestSchema,
   ElevenLabsCreatePhoneNumberRequestSchema,
+  ElevenLabsCreateRealtimeClientSecretRequestSchema,
   ElevenLabsCreateToolRequestSchema,
   ElevenLabsCreateWorkspaceSecretRequestSchema,
   ElevenLabsDeleteAgentDraftRequestSchema,
@@ -3144,9 +3147,29 @@ export function createConvaiEndpoints(ctx: ElevenLabsContext) {
     tags: convaiConversationTags,
     analysis: convaiConversationAnalysis,
   };
+  // POST https://api.elevenlabs.io/v1/convai/realtime/client_secrets
+  // Docs: https://elevenlabs.io/docs/eleven-agents/api-reference/conversations/create-client-secret
+  const createRealtimeClientSecret = Object.assign(
+    async (
+      req: ElevenLabsCreateRealtimeClientSecretRequest = {},
+      signal?: AbortSignal
+    ): Promise<ElevenLabsCreateRealtimeClientSecretResponse> => {
+      return makeJsonRequest<ElevenLabsCreateRealtimeClientSecretResponse>(
+        "POST",
+        "/v1/convai/realtime/client_secrets",
+        req,
+        signal
+      );
+    },
+    { schema: ElevenLabsCreateRealtimeClientSecretRequestSchema }
+  );
+
   const convaiConversation = {
     getSignedUrl,
     token: getConversationToken,
+  };
+  const convaiRealtime = {
+    clientSecrets: createRealtimeClientSecret,
   };
   const convaiPhoneNumbers = {
     create: createPhoneNumber,
@@ -3193,6 +3216,7 @@ export function createConvaiEndpoints(ctx: ElevenLabsContext) {
     knowledgeBase: convaiKnowledgeBase,
     conversations: convaiConversations,
     conversation: convaiConversation,
+    realtime: convaiRealtime,
     batchCalling: convaiBatchCalling,
     phoneNumbers: convaiPhoneNumbers,
     twilio: convaiTwilio,
@@ -3376,6 +3400,7 @@ export function createConvaiEndpoints(ctx: ElevenLabsContext) {
             tags: assignConversationTags,
             analysis: convaiConversationAnalysis,
           },
+          realtime: convaiRealtime,
           phoneNumbers: { create: createPhoneNumber },
           twilio: convaiTwilio,
           sipTrunk: convaiSipTrunk,

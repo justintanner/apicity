@@ -331,6 +331,8 @@ describe("MODEL_SLUGS", () => {
       scribe_v2_medical: "scribe2m",
       scribe_v2_realtime: "scribe2rt",
       scribe_v3_live: "scribe3live",
+      eleven_realtime_v1_max: "elrt1max",
+      eleven_realtime_v1_mini: "elrt1mini",
     });
     expect(MODEL_SLUGS.elevenlabs.scribe_v2).toBe(
       MODEL_SLUGS.fal["fal-ai/elevenlabs/speech-to-text/scribe-v2"]
@@ -714,6 +716,8 @@ describe("MODEL_DISPLAY", () => {
       scribe_v2_medical: "Scribe v2 Medical",
       scribe_v2_realtime: "Scribe v2 Realtime",
       scribe_v3_live: "Scribe v3 Live",
+      eleven_realtime_v1_max: "Eleven Realtime v1 Max",
+      eleven_realtime_v1_mini: "Eleven Realtime v1 Mini",
     });
   });
 

@@ -373,7 +373,7 @@ Prices as of 2026-11-04 and 2026-12-11.
 | 4    | Gemini 4 Live (High)                     | Google        | 84.7  | -                           | not yet in apicity                                                                                                                             |
 | 5    | GPT-Live-1 (Astra, medium)               | OpenAI        | 83.3  | 0.0008333333 USD/s          | [openai `gpt-live-1`](../packages/provider/openai/README.md#live) (WebSocket)                                                                  |
 | 6    | GPT-Live-1 (Sol, low)                    | OpenAI        | 82.5  | 0.0008333333 USD/s          | [openai `gpt-live-1`](../packages/provider/openai/README.md#live) (WebSocket)                                                                  |
-| 7    | Eleven Realtime v1 Max                   | ElevenLabs    | 80.1  | -                           | not yet in apicity                                                                                                                             |
+| 7    | Eleven Realtime v1 Max                   | ElevenLabs    | 80.1  | 0.0013333333 USD/s          | [elevenlabs `eleven_realtime_v1_max`](../packages/provider/elevenlabs/README.md#convai) (WebSocket)                                            |
 | 8    | Gemini 3.8 Live Extended Thinking (High) | Google        | 79.1  | -                           | not yet in apicity                                                                                                                             |
 | 9    | Gemini 3.8 Live                          | Google        | 76.0  | -                           | not yet in apicity                                                                                                                             |
 | 10   | Qwen Audio 3.0 Realtime Plus             | Alibaba Cloud | 75.7  | -                           | not yet in apicity                                                                                                                             |
@@ -396,6 +396,11 @@ answer out); the board scores gpt-live-1 delegating to a Responses backend:
 session.delegation { type: "responses", responses: { model: "gpt-6.2-sol",
 reasoning: { effort: "low" } } }. gpt-live-1 shuts down 2027-06-01; gpt-live-1.1
 replaces it.
+
+Eleven Realtime v1 Max: Mints an ephemeral client secret for Realtime WebSocket
+sessions (session.model "eleven_realtime_v1_max"); connect to
+wss://api.elevenlabs.io/v1/convai/realtime with connectElevenLabsRealtime from
+@apicity/elevenlabs/realtime.
 
 ## music-generation-vocal (`music-vocal`)
 

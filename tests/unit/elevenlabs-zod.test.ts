@@ -20,6 +20,8 @@ import {
   ElevenLabsMergeAgentBranchRequestSchema,
   ElevenLabsPreviewAgentBranchMergeRequestSchema,
   ElevenLabsGetLiveConversationCountRequestSchema,
+  ElevenLabsRealtimeModelSchema,
+  ElevenLabsCreateRealtimeClientSecretRequestSchema,
   ELEVENLABS_TEXT_TO_SPEECH_MODEL_TEXT_LIMITS,
 } from "../../packages/provider/elevenlabs/src/zod";
 
@@ -902,6 +904,146 @@ describe("ElevenLabs Zod schema validation", () => {
       const result = ElevenLabsVoiceDesignRequestSchema.safeParse(designBase);
 
       expect(result.success).toBe(true);
+    });
+  });
+
+  describe("convai realtime client_secrets schema", () => {
+    it.each([
+      "eleven_realtime_v1_mini",
+      "eleven_realtime_v1_max",
+      "eleven_realtime_v1_1_mini",
+    ])("accepts listed realtime model %p", (model) => {
+      expect(ElevenLabsRealtimeModelSchema.safeParse(model).success).toBe(true);
+      expect(
+        ElevenLabsCreateRealtimeClientSecretRequestSchema.safeParse({
+          session: { model },
+        }).success
+      ).toBe(true);
+    });
+
+    it.each(["eleven_realtime_v2_max", "eleven_realtime_v2_1_mini"])(
+      "accepts versioned realtime model alias %p",
+      (model) => {
+        expect(ElevenLabsRealtimeModelSchema.safeParse(model).success).toBe(
+          true
+        );
+      }
+    );
+
+    it.each([
+      "eleven_realtime_v99_bogus",
+      "eleven_realtime_v1",
+      "scribe_v3_live",
+      "eleven_v4",
+      "ELEVEN_REALTIME_V1_MAX",
+      "",
+    ])("rejects invalid realtime model %p", (model) => {
+      expect(ElevenLabsRealtimeModelSchema.safeParse(model).success).toBe(
+        false
+      );
+      expect(
+        ElevenLabsCreateRealtimeClientSecretRequestSchema.safeParse({
+          session: { model },
+        }).success
+      ).toBe(false);
+    });
+
+    it("accepts empty body and full session configuration with function and MCP tools", () => {
+      expect(
+        ElevenLabsCreateRealtimeClientSecretRequestSchema.safeParse({}).success
+      ).toBe(true);
+      expect(
+        ElevenLabsCreateRealtimeClientSecretRequestSchema.safeParse({
+          session: {
+            type: "realtime",
+            model: "eleven_realtime_v1_max",
+            instructions: "Reply concisely.",
+            output_modalities: ["audio"],
+            audio: {
+              input: {
+                format: { type: "audio/pcm", rate: 24000 },
+                transcription: { language: "en" },
+                turn_detection: {
+                  type: "semantic_vad",
+                  eagerness: "medium",
+                  create_response: true,
+                  interrupt_response: true,
+                },
+                pacing: "bursty",
+              },
+              output: {
+                format: { type: "audio/pcm" },
+                voice: "brian",
+              },
+            },
+            tools: [
+              {
+                type: "function",
+                name: "lookup_order",
+                description: "Look up an order by id",
+                parameters: { type: "object" },
+                response_timeout_secs: -1,
+              },
+              {
+                type: "mcp",
+                server_label: "docs",
+                server_url: "https://example.com/mcp",
+                allowed_tools: ["search"],
+                require_approval: "never",
+              },
+            ],
+            tool_choice: {
+              type: "function",
+              function: { name: "lookup_order" },
+            },
+            temperature: 0.7,
+            max_response_output_tokens: "inf",
+            max_duration_seconds: 60,
+            tracing: { group_id: "support-calls" },
+          },
+          expires_after: { anchor: "created_at", seconds: 600 },
+        }).success
+      ).toBe(true);
+      // Manual turn detection uses turn_detection: null.
+      expect(
+        ElevenLabsCreateRealtimeClientSecretRequestSchema.safeParse({
+          session: {
+            model: "eleven_realtime_v1_max",
+            audio: { input: { turn_detection: null } },
+          },
+        }).success
+      ).toBe(true);
+    });
+
+    it.each([
+      [
+        "max_duration_seconds below 60",
+        { session: { max_duration_seconds: 30 } },
+      ],
+      ["non-positive expires_after.seconds", { expires_after: { seconds: 0 } }],
+      [
+        "function tool response_timeout_secs = 0",
+        {
+          session: {
+            tools: [{ type: "function", name: "f", response_timeout_secs: 0 }],
+          },
+        },
+      ],
+      [
+        "function tool response_timeout_secs > 120",
+        {
+          session: {
+            tools: [
+              { type: "function", name: "f", response_timeout_secs: 121 },
+            ],
+          },
+        },
+      ],
+    ])("rejects %s", (_label, body) => {
+      expect(
+        ElevenLabsCreateRealtimeClientSecretRequestSchema.safeParse(body)
+          .success
+      ).toBe(false);
     });
   });
 });

@@ -2178,6 +2178,19 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     {
       kind: "free",
       reason:
+        "Mints an ephemeral client secret; the Realtime WebSocket session bills 0.08 USD per minute of connected audio plus per-model LLM tokens outside this call",
+      source: {
+        url: "https://elevenlabs.io/pricing/api",
+        asOf: "2026-12-11",
+      },
+    },
+    ["POST v1.convai.realtime.clientSecrets"]
+  ),
+  ...rows(
+    "elevenlabs",
+    {
+      kind: "free",
+      reason:
         "RAG is under Included Features on the agents pricing page; index size is capped by plan",
       source: {
         url: "https://elevenlabs.io/pricing/agents",

@@ -1,6 +1,10 @@
 import { WebSocket } from "ws";
 import { ElevenLabsError } from "./types";
 import type {
+  ElevenLabsRealtimeClientEvent,
+  ElevenLabsRealtimeConnectOptions,
+  ElevenLabsRealtimeConnection,
+  ElevenLabsRealtimeServerEvent,
   ElevenLabsSpeechToTextRealtimeAudioOptions,
   ElevenLabsSpeechToTextRealtimeClientMessage,
   ElevenLabsSpeechToTextRealtimeConnectOptions,
@@ -16,6 +20,10 @@ import type {
 import type { ElevenLabsSpeechToTextRealtimeParams } from "./zod";
 
 export type {
+  ElevenLabsRealtimeClientEvent,
+  ElevenLabsRealtimeConnectOptions,
+  ElevenLabsRealtimeConnection,
+  ElevenLabsRealtimeServerEvent,
   ElevenLabsSpeechToTextRealtimeAudioOptions,
   ElevenLabsSpeechToTextRealtimeClientMessage,
   ElevenLabsSpeechToTextRealtimeConnectOptions,
@@ -33,7 +41,11 @@ export type {
 const DEFAULT_SPEECH_TO_TEXT_REALTIME_URL =
   "wss://api.elevenlabs.io/v1/speech-to-text/realtime";
 const SPEECH_TO_TEXT_REALTIME_PATH = "/v1/speech-to-text/realtime";
+const DEFAULT_CONVAI_REALTIME_URL =
+  "wss://api.elevenlabs.io/v1/convai/realtime";
+const CONVAI_REALTIME_PATH = "/v1/convai/realtime";
 const MAX_FRAME_BYTES = 1024 * 1024;
+const REALTIME_MAX_FRAME_BYTES = 8 * 1024 * 1024;
 const DEFAULT_HANDSHAKE_TIMEOUT_MS = 15_000;
 const DEFAULT_SAMPLE_RATE = 16_000;
 
@@ -361,6 +373,223 @@ export function connectElevenLabsSpeechToTextRealtime(
                   }),
             },
             serverError?.message_type
+          )
+        );
+      }
+      resolveClosed();
+      options.onClose?.();
+    });
+  });
+}
+
+// An http(s) API origin (such as https://api.elevenlabs.io or a data-residency
+// host like https://api.eu.residency.elevenlabs.io) maps to that host's
+// /v1/convai/realtime socket; a ws(s) URL with a non-root path is used as given.
+export function elevenLabsRealtimeURL(baseURL?: string): string {
+  if (baseURL === undefined) return DEFAULT_CONVAI_REALTIME_URL;
+  let parsed: URL;
+  try {
+    parsed = new URL(baseURL);
+  } catch {
+    throw new ElevenLabsError("Invalid realtime baseURL", 400);
+  }
+  if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+    const scheme = parsed.protocol === "https:" ? "wss:" : "ws:";
+    const trimmed = parsed.pathname.replace(/\/+$/, "");
+    const pathname = trimmed.endsWith(CONVAI_REALTIME_PATH)
+      ? trimmed
+      : `${trimmed.replace(/\/v1$/, "")}${CONVAI_REALTIME_PATH}`;
+    return new URL(`${scheme}//${parsed.host}${pathname}`).toString();
+  }
+  if (parsed.protocol === "wss:" || parsed.protocol === "ws:") {
+    const pathname =
+      parsed.pathname === "" || parsed.pathname === "/"
+        ? CONVAI_REALTIME_PATH
+        : parsed.pathname;
+    return new URL(
+      `${parsed.protocol}//${parsed.host}${pathname}${parsed.search}`
+    ).toString();
+  }
+  throw new ElevenLabsError("Invalid realtime baseURL", 400);
+}
+
+function parseRealtimeServerEvent(
+  data: Buffer | ArrayBuffer | Buffer[]
+): ElevenLabsRealtimeServerEvent {
+  const buffer = Array.isArray(data)
+    ? Buffer.concat(data)
+    : Buffer.isBuffer(data)
+      ? data
+      : Buffer.from(data);
+  const parsed = JSON.parse(buffer.toString("utf8")) as unknown;
+  if (
+    typeof parsed !== "object" ||
+    parsed === null ||
+    Array.isArray(parsed) ||
+    !("type" in parsed) ||
+    typeof parsed.type !== "string"
+  ) {
+    throw new Error("Expected a JSON object with a type");
+  }
+  return parsed as ElevenLabsRealtimeServerEvent;
+}
+
+// OpenAI-compatible Realtime WebSocket transport for
+// wss://api.elevenlabs.io/v1/convai/realtime (Eleven Realtime v1 Max / Mini).
+//
+// Mint an ephemeral `clientSecret` first with
+// `elevenlabs.post.v1.convai.realtime.clientSecrets({ session: { model: "eleven_realtime_v1_max" } })`,
+// then connect using that secret.
+export function connectElevenLabsRealtime(
+  options: ElevenLabsRealtimeConnectOptions
+): Promise<ElevenLabsRealtimeConnection> {
+  if (options.signal?.aborted) {
+    return Promise.reject(
+      new ElevenLabsError("Realtime connection cancelled", 499)
+    );
+  }
+  if (!options.clientSecret) {
+    return Promise.reject(
+      new ElevenLabsError("Realtime requires a clientSecret", 400)
+    );
+  }
+  let target: string;
+  try {
+    target = elevenLabsRealtimeURL(options.baseURL);
+  } catch (error) {
+    return Promise.reject(error);
+  }
+  const timeout = options.timeout ?? DEFAULT_HANDSHAKE_TIMEOUT_MS;
+
+  return new Promise((resolve, reject) => {
+    const socket = new WebSocket(target, {
+      headers: {
+        ...options.headers,
+        Authorization: `Bearer ${options.clientSecret}`,
+      },
+      handshakeTimeout: timeout,
+      maxPayload: REALTIME_MAX_FRAME_BYTES,
+    });
+    let opened = false;
+    let stopped = false;
+    let failed = false;
+    let resolveClosed: () => void = () => undefined;
+    const closed = new Promise<void>((done) => {
+      resolveClosed = done;
+    });
+    const close = () => {
+      if (stopped) return;
+      stopped = true;
+      socket.terminate();
+    };
+    const abort = () => {
+      if (!opened) {
+        reject(new ElevenLabsError("Realtime connection cancelled", 499));
+      }
+      close();
+    };
+    options.signal?.addEventListener("abort", abort, { once: true });
+    if (options.signal?.aborted) abort();
+
+    const sendEvent = (event: ElevenLabsRealtimeClientEvent) => {
+      if (stopped || socket.readyState !== WebSocket.OPEN) {
+        throw new ElevenLabsError("Realtime connection is closed", 499);
+      }
+      if (socket.bufferedAmount > REALTIME_MAX_FRAME_BYTES) {
+        close();
+        throw new ElevenLabsError("Realtime connection is backlogged", 503);
+      }
+      socket.send(JSON.stringify(event));
+    };
+
+    socket.on("open", () => {
+      if (stopped) return;
+      opened = true;
+      resolve({
+        closed,
+        close,
+        send: sendEvent,
+        sendAudio(chunk) {
+          sendEvent({
+            type: "input_audio_buffer.append",
+            audio: toBase64(chunk),
+          });
+        },
+      });
+    });
+
+    socket.on("message", (data, binary) => {
+      if (stopped) return;
+      let event: ElevenLabsRealtimeServerEvent;
+      try {
+        if (binary) throw new Error("Expected a JSON text event");
+        event = parseRealtimeServerEvent(data);
+      } catch {
+        options.onError?.(new ElevenLabsError("Invalid realtime event", 502));
+        close();
+        return;
+      }
+      options.onEvent(event);
+    });
+
+    socket.on("unexpected-response", (_request, response) => {
+      const status = response.statusCode ?? 502;
+      const message = `Realtime handshake failed with HTTP ${status}`;
+      let body = "";
+      response.setTimeout(timeout, close);
+      response.on("data", (chunk: Buffer) => {
+        body += chunk.toString();
+        if (body.length > 32_000) {
+          reject(new ElevenLabsError(message, status));
+          response.destroy();
+          close();
+        }
+      });
+      response.on("end", () => {
+        let parsed: unknown = null;
+        try {
+          parsed = JSON.parse(body) as unknown;
+        } catch {
+          parsed = body.trim() || null;
+        }
+        reject(new ElevenLabsError(message, status, parsed));
+        close();
+      });
+      response.on("error", () => {
+        reject(new ElevenLabsError(message, status));
+        close();
+      });
+    });
+
+    socket.on("error", () => {
+      const error = new ElevenLabsError("Realtime connection failed", 502);
+      if (!opened) reject(error);
+      else if (!stopped) {
+        failed = true;
+        options.onError?.(error);
+      }
+    });
+
+    socket.on("close", (code, reasonBuffer) => {
+      const callerClosed = stopped;
+      stopped = true;
+      options.signal?.removeEventListener("abort", abort);
+      const reason = reasonBuffer.toString("utf8");
+      if (!opened) {
+        reject(
+          new ElevenLabsError(
+            "Realtime connection closed before opening",
+            502,
+            { closeCode: code, reason }
+          )
+        );
+      } else if (!callerClosed && !failed && code !== 1000) {
+        const status = code === 4001 ? 401 : 502;
+        options.onError?.(
+          new ElevenLabsError(
+            reason || `Realtime session closed with code ${code}`,
+            status,
+            { closeCode: code, reason }
           )
         );
       }

@@ -90,6 +90,8 @@ import {
 } from "@apicity/alibaba/zod";
 import {
   ElevenLabsComposeMusicRequestSchema,
+  ElevenLabsCreateRealtimeClientSecretRequestSchema,
+  ElevenLabsRealtimeModelSchema,
   ElevenLabsSpeechToTextRealtimeModelSchema,
   ElevenLabsSpeechToTextRealtimeParamsSchema,
   ElevenLabsSpeechToTextRequestSchema,
@@ -105,6 +107,7 @@ import {
   frontierPrice,
 } from "../../packages/provider/cost/src/frontier/price";
 import { modelInputSchemas } from "../../packages/provider/kie/src/model-schemas";
+import { connectElevenLabsRealtime } from "../../packages/provider/elevenlabs/src/realtime";
 import { connectXaiRealtime } from "../../packages/provider/xai/src/realtime";
 import {
   DOCS_PATH,
@@ -315,7 +318,6 @@ const S2S_UNMAPPED = [
   "Phonic 1.1 (High)",
   "Phonic 1 (High)",
   "Gemini 4 Live (High)",
-  "Eleven Realtime v1 Max",
   "Gemini 3.8 Live Extended Thinking (High)",
   "Gemini 3.8 Live",
   "Qwen Audio 3.0 Realtime Plus",
@@ -373,6 +375,15 @@ const XAI_STT_MODELS = new Set<string>(XaiSttModelSchema.options[0].options);
  */
 const ELEVENLABS_REALTIME_STT_MODELS = new Set<string>(
   ElevenLabsSpeechToTextRealtimeModelSchema.options[0].options
+);
+
+/**
+ * ElevenLabs ConvAI Realtime s2s ids listed by name in the client_secrets
+ * session schema. Its alias hatch accepts future versioned ids, so the
+ * frontier registry checks only the listed ones.
+ */
+const ELEVENLABS_REALTIME_MODELS = new Set<string>(
+  ElevenLabsRealtimeModelSchema.options[0].options
 );
 
 /**
@@ -1422,6 +1433,17 @@ function liveRegistry() {
               pinned.dotPath === entry.dotPath &&
               pinned.modelId === entry.modelId
           )
+        );
+      }
+      if (
+        entry.provider === "elevenlabs" &&
+        entry.dotPath === "v1.convai.realtime.clientSecrets"
+      ) {
+        return (
+          ELEVENLABS_REALTIME_MODELS.has(entry.modelId) &&
+          ElevenLabsCreateRealtimeClientSecretRequestSchema.safeParse({
+            session: { model: entry.modelId },
+          }).success
         );
       }
       return false;
@@ -3509,6 +3531,39 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
     expect(resolutionProblems("s2s", liveEntry("gpt-live-2"), ctx)).toEqual([
       '"GPT-Live-1 (Astra, medium)"[0] openai v1.live.sessions model gpt-live-2 is not in the openai s2s model registry',
     ]);
+
+    expect(typeof connectElevenLabsRealtime).toBe("function");
+    expect(s2s.endpointMap["Eleven Realtime v1 Max"]).toEqual([
+      {
+        provider: "elevenlabs",
+        dotPath: "v1.convai.realtime.clientSecrets",
+        modelId: "eleven_realtime_v1_max",
+        transport: "websocket",
+        note: 'Mints an ephemeral client secret for Realtime WebSocket sessions (session.model "eleven_realtime_v1_max"); connect to wss://api.elevenlabs.io/v1/convai/realtime with connectElevenLabsRealtime from @apicity/elevenlabs/realtime.',
+      },
+    ]);
+    expect(frontierPrice(s2s.endpointMap["Eleven Realtime v1 Max"][0])).toEqual(
+      {
+        unit: "seconds",
+        min: 0.0013333333,
+        max: 0.0013333333,
+        asOf: "2026-12-11",
+        url: "https://elevenlabs.io/pricing/api",
+      }
+    );
+    const elRealtimeEntry = (modelId: string) => ({
+      "Eleven Realtime v1 Max": [
+        { ...s2s.endpointMap["Eleven Realtime v1 Max"][0], modelId },
+      ],
+    });
+    expect(
+      resolutionProblems("s2s", elRealtimeEntry("eleven_realtime_v1_mini"), ctx)
+    ).toEqual([]);
+    expect(
+      resolutionProblems("s2s", elRealtimeEntry("eleven_realtime_v2_max"), ctx)
+    ).toEqual([
+      '"Eleven Realtime v1 Max"[0] elevenlabs v1.convai.realtime.clientSecrets model eleven_realtime_v2_max is not in the elevenlabs s2s model registry',
+    ]);
   });
 });
 
@@ -3827,6 +3882,23 @@ describe("frontier generated registry", () => {
           url: "https://developers.openai.com/api/docs/pricing",
         },
       })),
+      {
+        type: "s2s",
+        rank: 7,
+        model: "Eleven Realtime v1 Max",
+        score: 80.1,
+        provider: "elevenlabs",
+        dotPath: "v1.convai.realtime.clientSecrets",
+        modelId: "eleven_realtime_v1_max",
+        transport: "websocket",
+        price: {
+          unit: "seconds",
+          min: 0.0013333333,
+          max: 0.0013333333,
+          asOf: "2026-12-11",
+          url: "https://elevenlabs.io/pricing/api",
+        },
+      },
     ]);
     expect(frontierType("asr")).toBe("stt");
     expect(frontierType("streaming-stt")).toBe("stt-streaming");

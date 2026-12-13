@@ -191,6 +191,8 @@ import type {
   ElevenLabsSetPronunciationDictionaryRulesRequest,
   ElevenLabsDownloadPronunciationDictionaryRequest,
   ElevenLabsSpeechToTextRealtimeParams,
+  ElevenLabsCreateRealtimeClientSecretRequest,
+  ElevenLabsRealtimeSessionConfig,
 } from "./zod";
 
 export type {
@@ -260,6 +262,18 @@ export type {
   ElevenLabsSpeechToTextRealtimeParams,
   ElevenLabsSpeechToTextRealtimeParamsInput,
   ElevenLabsSpeechToTextRealtimeParsedParams,
+  ElevenLabsRealtimeModel,
+  ElevenLabsRealtimeAudioFormatType,
+  ElevenLabsRealtimeTurnDetection,
+  ElevenLabsRealtimeAudioConfig,
+  ElevenLabsRealtimeTool,
+  ElevenLabsRealtimeToolChoice,
+  ElevenLabsRealtimeTracingConfiguration,
+  ElevenLabsRealtimeSessionConfig,
+  ElevenLabsRealtimeExpiresAfter,
+  ElevenLabsCreateRealtimeClientSecretRequest,
+  ElevenLabsCreateRealtimeClientSecretRequestInput,
+  ElevenLabsCreateRealtimeClientSecretParsedRequest,
   ElevenLabsSpeechToSpeechRequest,
   ElevenLabsSpeechToSpeechRequestInput,
   ElevenLabsSpeechToSpeechParsedRequest,
@@ -4838,6 +4852,177 @@ export interface ElevenLabsWsNamespace {
   v1: ElevenLabsWsV1Namespace;
 }
 
+// -- ConvAI Realtime (POST /v1/convai/realtime/client_secrets + WS wss://api.elevenlabs.io/v1/convai/realtime)
+
+export interface ElevenLabsRealtimeAudioInputFormatOutput {
+  type?: "audio/pcm" | "audio/pcmu";
+  rate?: number;
+}
+
+export interface ElevenLabsRealtimeAudioOutputFormatOutput {
+  type?: "audio/pcm" | "audio/pcmu";
+}
+
+export interface ElevenLabsRealtimeAudioInputTranscriptionOutput {
+  language?: string;
+}
+
+export interface ElevenLabsRealtimeTurnDetectionOutput {
+  type?: "semantic_vad" | "server_vad";
+  eagerness?: "low" | "medium" | "high";
+  create_response?: boolean;
+  interrupt_response?: boolean;
+  threshold?: number | null;
+  prefix_padding_ms?: number | null;
+  silence_duration_ms?: number | null;
+  turn_timeout?: number;
+}
+
+export interface ElevenLabsRealtimeAudioConfigOutput {
+  input?: {
+    format?: ElevenLabsRealtimeAudioInputFormatOutput;
+    transcription?: ElevenLabsRealtimeAudioInputTranscriptionOutput | null;
+    turn_detection?: ElevenLabsRealtimeTurnDetectionOutput | null;
+    pacing?: "realtime" | "bursty";
+  };
+  output?: {
+    format?: ElevenLabsRealtimeAudioOutputFormatOutput;
+    voice?: string;
+  };
+}
+
+export type ElevenLabsRealtimeToolOutput =
+  | {
+      type: "function";
+      name: string;
+      description?: string;
+      parameters?: Record<string, unknown>;
+      response_timeout_secs?: number;
+    }
+  | {
+      type: "mcp";
+      server_label: string;
+      server_url: string;
+      allowed_tools?: string[];
+      authorization?: string;
+      require_approval?: "never" | "always";
+    };
+
+export interface ElevenLabsRealtimeSessionConfigOutput {
+  type?: "realtime";
+  model?: string;
+  instructions?: string;
+  output_modalities?: string[];
+  audio?: ElevenLabsRealtimeAudioConfigOutput;
+  tools?: ElevenLabsRealtimeToolOutput[];
+  tool_choice?: string | { type?: "function"; function: { name: string } };
+  temperature?: number;
+  max_response_output_tokens?: number | "inf";
+  max_duration_seconds?: number;
+  tracing?:
+    | "auto"
+    | {
+        group_id?: string;
+        workflow_name?: string;
+        metadata?: Record<string, unknown>;
+      }
+    | null;
+  [key: string]: unknown;
+}
+
+export interface ElevenLabsCreateRealtimeClientSecretResponse {
+  value: string;
+  expires_at: number;
+  session?: ElevenLabsRealtimeSessionConfigOutput;
+}
+
+export interface ElevenLabsCreateRealtimeClientSecretMethod {
+  (
+    req?: ElevenLabsCreateRealtimeClientSecretRequest,
+    signal?: AbortSignal
+  ): Promise<ElevenLabsCreateRealtimeClientSecretResponse>;
+  schema: z.ZodType<ElevenLabsCreateRealtimeClientSecretRequest>;
+}
+
+export interface ElevenLabsConvaiRealtimeNamespace {
+  clientSecrets: ElevenLabsCreateRealtimeClientSecretMethod;
+}
+
+// OpenAI-compatible Realtime server events sent over
+// wss://api.elevenlabs.io/v1/convai/realtime (session.created,
+// session.updated, response.output_audio.delta, response.done, error, ...).
+export interface ElevenLabsRealtimeServerEvent {
+  type: string;
+  event_id?: string;
+  item_id?: string;
+  call_id?: string;
+  name?: string;
+  arguments?: string;
+  delta?: string;
+  transcript?: string;
+  content_index?: number;
+  audio_start_ms?: number;
+  audio_end_ms?: number;
+  response_id?: string;
+  response?: Record<string, unknown>;
+  session?: Record<string, unknown>;
+  item?: Record<string, unknown>;
+  error?: {
+    type?: string;
+    code?: string;
+    message?: string;
+    event_id?: string;
+    param?: string | null;
+  };
+  [key: string]: unknown;
+}
+
+export type ElevenLabsRealtimeClientEvent = (
+  | { type: "session.update"; session: ElevenLabsRealtimeSessionConfig }
+  | {
+      type: "conversation.item.create";
+      item: Record<string, unknown>;
+      previous_item_id?: string;
+    }
+  | {
+      type: "conversation.item.truncate";
+      item_id: string;
+      content_index: number;
+      audio_end_ms: number;
+    }
+  | { type: "conversation.item.delete"; item_id: string }
+  | { type: "response.create"; response?: Record<string, unknown> }
+  | { type: "response.cancel"; response_id?: string }
+  | { type: "input_audio_buffer.append"; audio: string }
+  | {
+      type:
+        | "input_audio_buffer.clear"
+        | "input_audio_buffer.commit"
+        | "output_audio_buffer.clear";
+    }
+) & { event_id?: string };
+
+export interface ElevenLabsRealtimeConnectOptions {
+  // Ephemeral client secret minted by POST /v1/convai/realtime/client_secrets.
+  clientSecret: string;
+  baseURL?: string;
+  headers?: Record<string, string>;
+  // Handshake timeout in ms. Defaults to 15000.
+  timeout?: number;
+  signal?: AbortSignal;
+  onEvent: (event: ElevenLabsRealtimeServerEvent) => void;
+  onError?: (error: Error) => void;
+  onClose?: () => void;
+}
+
+export interface ElevenLabsRealtimeConnection {
+  send(event: ElevenLabsRealtimeClientEvent): void;
+  // Sends raw PCM/PCMU bytes as one base64 input_audio_buffer.append event.
+  sendAudio(chunk: Uint8Array): void;
+  close(): void;
+  readonly closed: Promise<void>;
+}
+
 export interface ElevenLabsListDubbingMethod {
   (
     req?: ElevenLabsListDubbingRequest,
@@ -7304,6 +7489,7 @@ export interface ElevenLabsConvaiNamespace {
   knowledgeBase: ElevenLabsConvaiKnowledgeBaseNamespace;
   conversations: ElevenLabsConvaiConversationsNamespace;
   conversation: ElevenLabsConvaiConversationNamespace;
+  realtime: ElevenLabsConvaiRealtimeNamespace;
   batchCalling: ElevenLabsConvaiBatchCallingNamespace;
   phoneNumbers: ElevenLabsConvaiPhoneNumbersNamespace;
   twilio: ElevenLabsConvaiTwilioNamespace;
@@ -7800,6 +7986,7 @@ export interface ElevenLabsPostConvaiNamespace {
   mcpServers: ElevenLabsPostConvaiMcpServersNamespace;
   knowledgeBase: ElevenLabsPostConvaiKnowledgeBaseNamespace;
   conversations: ElevenLabsPostConvaiConversationsNamespace;
+  realtime: ElevenLabsConvaiRealtimeNamespace;
   batchCalling: ElevenLabsPostConvaiBatchCallingNamespace;
   phoneNumbers: ElevenLabsPostConvaiPhoneNumbersNamespace;
   twilio: ElevenLabsConvaiTwilioNamespace;

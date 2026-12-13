@@ -104,6 +104,12 @@ const ALLOWLIST = new Map([
       "manual live capture and never executes in replay/CI.",
   ],
   [
+    "tests/functional/elevenlabs-convai-realtime-live.test.ts",
+    "Opt-in live WebSocket capture gated behind ELEVENLABS_RUN_CONVAI_REALTIME_LIVE=1; " +
+      "real sleep paces the PCM input_audio_buffer.append events only during " +
+      "manual live capture and never executes in replay/CI.",
+  ],
+  [
     "tests/functional/xai-stt-live.test.ts",
     "Opt-in live WebSocket capture gated behind XAI_RUN_STT_LIVE=1; real " +
       "sleep paces binary PCM audio chunks only during manual live capture " +

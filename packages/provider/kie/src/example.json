@@ -448,6 +448,30 @@
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST gemini.v1.models.gemini4Neon.streamGenerateContent": {
+    "source": "kie/gemini-4-neon-xhigh",
+    "payload": {
+      "stream": false,
+      "contents": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "How many positive integers below 1000 are divisible by 7 or by 11, but not by both? Reply with the number only."
+            }
+          ]
+        }
+      ],
+      "generationConfig": {
+        "maxOutputTokens": 4096,
+        "thinkingConfig": {
+          "thinkingLevel": "xhigh"
+        }
+      }
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST gemini31Pro.v1.chat.completions": {
     "source": "kie/gemini-31-pro-chat",
     "payload": {

@@ -983,6 +983,10 @@ export const ENDPOINT_NOTES = new Map([
     KIE_GEMINI_HTTP_200_ERROR_NOTE,
   ],
   [
+    "kie\tgemini.post.v1.models.gemini4Neon.streamGenerateContent\tPOST",
+    KIE_GEMINI_HTTP_200_ERROR_NOTE,
+  ],
+  [
     "kie\tveo.post.api.v1.veo.generate\tPOST",
     [
       "> **Retired tiers:** KIE serves only `veo3_lite` (its default when",

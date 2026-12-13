@@ -1,0 +1,111 @@
+{
+  "bead": "ac-hdwswi",
+  "probedAt": "2026-12-13T08:41:38.130Z",
+  "outcome": "cached-input-unapplied",
+  "creditUsd": 0.005,
+  "feed": {
+    "source": "POST https://api.kie.ai/client/v1/model-pricing/page (public, no key)",
+    "pulledAt": "2026-12-13T08:42:05.613Z",
+    "rows": [
+      {
+        "modelDescription": "Gemini 4 Neon, Chat, Input",
+        "interfaceType": "chat",
+        "provider": "Google",
+        "creditPrice": "240",
+        "creditUnit": "per million tokens",
+        "usdPrice": "1.20",
+        "falPrice": "3",
+        "discountRate": 60,
+        "anchor": "https://kie.ai/gemini-4-neon",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "Gemini 4 Neon, Chat, Output",
+        "interfaceType": "chat",
+        "provider": "Google",
+        "creditPrice": "1200",
+        "creditUnit": "per million tokens",
+        "usdPrice": "6.00",
+        "falPrice": "15",
+        "discountRate": 60,
+        "anchor": "https://kie.ai/gemini-4-neon",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "Gemini 4 Neon, Chat, Cached Input",
+        "interfaceType": "chat",
+        "provider": "Google",
+        "creditPrice": "12",
+        "creditUnit": "per million tokens",
+        "usdPrice": "0.06",
+        "falPrice": "0.15",
+        "discountRate": 60,
+        "anchor": "https://kie.ai/gemini-4-neon",
+        "discountPrice": false
+      }
+    ]
+  },
+  "credits": {
+    "before": 8615.26,
+    "after": 8611.92,
+    "spent": 3.34,
+    "usd": 0.0167
+  },
+  "summary": "Paired cold+warm calls (3 s apart, identical request with a deterministic ~6,948-token static prefix, thinkingLevel low, stream false) on KIE's native Gemini 4 Neon route returned no cached-token count in usageMetadata and billed both calls 1.67 credits, the full uncached 240 credits/1M input plus 1,200 credits/1M output (6,948 x 240 + 1 x 1,200 = 1.66872 credits). The feed's 12-credit Cached Input row stays unapplied: PRICING.kie['gemini-4-neon'] carries no cacheRead.",
+  "calls": [
+    {
+      "pair": 1,
+      "call": 1,
+      "endpoint": "POST https://api.kie.ai/gemini/v1/models/gemini-4-neon:streamGenerateContent",
+      "status": 200,
+      "modelVersion": "gemini-4-neon",
+      "usageMetadata": {
+        "candidatesTokenCount": 1,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 6948
+          }
+        ],
+        "totalTokenCount": 6949,
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1
+          }
+        ],
+        "promptTokenCount": 6948
+      },
+      "cachedTokenField": null,
+      "credits_consumed": 1.67,
+      "expectedUncachedCredits": 1.66872
+    },
+    {
+      "pair": 1,
+      "call": 2,
+      "endpoint": "POST https://api.kie.ai/gemini/v1/models/gemini-4-neon:streamGenerateContent",
+      "status": 200,
+      "modelVersion": "gemini-4-neon",
+      "usageMetadata": {
+        "candidatesTokenCount": 1,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 6948
+          }
+        ],
+        "totalTokenCount": 6949,
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1
+          }
+        ],
+        "promptTokenCount": 6948
+      },
+      "cachedTokenField": null,
+      "credits_consumed": 1.67,
+      "expectedUncachedCredits": 1.66872
+    }
+  ]
+}

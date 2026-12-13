@@ -2080,6 +2080,22 @@ const KNOWN_FALSE_MAPPING_RULES = Object.freeze([
     unmatchedNotice:
       "gemini-4-argon-cached-input matched no row of this pull: KIE has dropped or renamed the Gemini 4 Argon Cached Input row. Review the permanent disposition recorded in ac-o8ihgj / ac-pillso.",
   },
+  {
+    // Gemini 4 Neon came to the feed with a Cached Input row (12 credits,
+    // $0.06/1M). The table does not apply it: a paired cold+warm probe on
+    // the native streamGenerateContent route on 2026-12-13 (ac-hdwswi; ~6.9k-
+    // token static prefix, 3 s apart) reported no cached token count, and
+    // credits_consumed billed both calls 1.67 credits, the full uncached
+    // 240 credits/1M input. Same treatment as gemini-4-argon-cached-input.
+    family: "gemini-4-neon-cached-input",
+    matches: (description, key) =>
+      key === "gemini-4-neon" &&
+      CACHED_INPUT_CLAUSE.test(description.split(",").at(-1) ?? ""),
+    message:
+      "KIE publishes a cached-input rate for Gemini 4 Neon (12 credits, 0.06 USD per million tokens). Unapplied (ac-hdwswi): a 2026-12-13 paired cache-hit probe (~6.9k-token prefix, 3 s gap) on the native Gemini route reported no cached token count and billed credits_consumed at the full uncached 1.20 USD/1M input rate with no discount.",
+    unmatchedNotice:
+      "gemini-4-neon-cached-input matched no row of this pull: KIE has dropped or renamed the Gemini 4 Neon Cached Input row. Review the disposition recorded in ac-hdwswi.",
+  },
 ]);
 
 // A feed row that prints a different billing unit from the table's cell, with

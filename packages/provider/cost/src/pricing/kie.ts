@@ -5009,6 +5009,22 @@ export const kie: Record<string, ModelPricing> = {
     rate: { input: 1.2, output: 6 },
     source: pricePage("https://kie.ai/gemini-4-neon", "2026-12-13"),
   },
+  // Public pricing feed read 2026-12-13; credits × $0.005 per million.
+  // https://kie.ai/gemini-4-neon — Input 240 ($1.20), Output 1,200 ($6.00)
+  // and Cached Input 12 ($0.06) per million tokens, 60% below Vertex. The
+  // native streamGenerateContent route bills like Argon's: a paired cold+warm
+  // probe on 2026-12-13 (~6.9k-token static prefix, 3 s apart; ac-hdwswi,
+  // tests/fixtures/kie-pricing-evidence/gemini-4-neon-cache-probe-2026-12-13.json)
+  // reported no cached-token count and billed both calls 1.67 credits, the
+  // full uncached 240 credits/1M input. So cacheRead stays unapplied, and a
+  // declared cached count gets no quote. Thinking tokens bill as output: the
+  // recording kie/gemini-4-neon-xhigh reports thoughtsTokenCount 16 and
+  // states 0.03 credits for 32 input + 19 output tokens.
+  "gemini-4-neon": {
+    kind: "tokens",
+    rate: { input: 1.2, output: 6 },
+    source: pricePage("https://kie.ai/gemini-4-neon", "2026-12-13"),
+  },
   "gemini-3.1-pro": {
     kind: "tokens",
     rate: { input: 0.5, output: 3.5 },

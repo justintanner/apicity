@@ -752,6 +752,40 @@ export const KieGemini38FlashStreamGenerateContentRequestSchema = z
   })
   .passthrough();
 
+// Gemini 4 Neon thinks at four documented levels, two more than the 3.x Flash
+// routes: `low`, `medium`, `high` (the default) and `xhigh`. KIE's docs
+// (read 2026-12-13) say `minimal` is ignored and that `temperature`, `topP`
+// and `topK` have no effect on Gemini 4; the shared generation fields stay
+// accepted so a request built for the Flash routes still parses.
+export const KieGemini4NeonThinkingLevelSchema = z.enum([
+  "low",
+  "medium",
+  "high",
+  "xhigh",
+]);
+
+export const KieGemini4NeonThinkingConfigSchema = z
+  .object({
+    includeThoughts: z.boolean().optional(),
+    thinkingLevel: KieGemini4NeonThinkingLevelSchema.optional(),
+  })
+  .strict();
+
+export const KieGemini4NeonGenerationConfigSchema =
+  KieGeminiGenerationConfigSchema.extend({
+    thinkingConfig: KieGemini4NeonThinkingConfigSchema.optional(),
+  });
+
+// Docs: https://docs.kie.ai/market/gemini/gemini-4-neon
+export const KieGemini4NeonStreamGenerateContentRequestSchema = z
+  .object({
+    stream: z.boolean().default(true),
+    contents: z.array(KieGeminiContentSchema).min(1),
+    tools: z.array(KieGeminiToolSchema).optional(),
+    generationConfig: KieGemini4NeonGenerationConfigSchema.optional(),
+  })
+  .passthrough();
+
 export const KieGemini31ProMessageRoleSchema = z.enum([
   "developer",
   "system",
@@ -13925,6 +13959,21 @@ export type KieGemini38FlashStreamGenerateContentRequest = z.input<
 >;
 export type KieGemini38FlashStreamGenerateContentParsedRequest = z.output<
   typeof KieGemini38FlashStreamGenerateContentRequestSchema
+>;
+export type KieGemini4NeonThinkingLevel = z.infer<
+  typeof KieGemini4NeonThinkingLevelSchema
+>;
+export type KieGemini4NeonThinkingConfig = z.infer<
+  typeof KieGemini4NeonThinkingConfigSchema
+>;
+export type KieGemini4NeonGenerationConfig = z.infer<
+  typeof KieGemini4NeonGenerationConfigSchema
+>;
+export type KieGemini4NeonStreamGenerateContentRequest = z.input<
+  typeof KieGemini4NeonStreamGenerateContentRequestSchema
+>;
+export type KieGemini4NeonStreamGenerateContentParsedRequest = z.output<
+  typeof KieGemini4NeonStreamGenerateContentRequestSchema
 >;
 export type KieOptions = z.infer<typeof KieOptionsSchema>;
 

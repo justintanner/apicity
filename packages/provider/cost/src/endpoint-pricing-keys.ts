@@ -520,6 +520,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
     "gemini-3-7-flash",
   "kie POST gemini.v1.models.gemini38Flash.streamGenerateContent":
     "gemini-3-8-flash",
+  "kie POST gemini.v1.models.gemini4Neon.streamGenerateContent":
+    "gemini-4-neon",
   "kie POST gemini31Pro.v1.chat.completions": "gemini-3.1-pro",
   "kie POST gemini36FlashOpenai.v1.chat.completions": "gemini-3-6-flash-openai",
   "kie POST gemini37FlashOpenai.v1.chat.completions": "gemini-3-7-flash-openai",

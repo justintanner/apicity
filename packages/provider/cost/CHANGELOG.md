@@ -110,6 +110,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Price Vertex `gemini-4-argon` at the standard global rate, $4 / $0.20 / $20 per 1M input / cache-read / output tokens, instead of the introductory $2 / $0.10 / $10 that ended 2026-11-30. Add `gemini-4-carbon` and `gemini-4-carbon-cyber-permissive` ($4 / $0.20 / $20) and `gemini-4-hydrogen` ($1.50 / $0.075 / $7.50), with slugs and display names. Every Gemini 4 row is `source.asOf: "2026-12-13"`. Hydrogen's cache-write rate takes effect 2027-01-12 and is not bundled (ac-5sbh2r).
+
 - Price MachGen `MiniMax-H3` T2V, I2V and R2V without an input video at 1440p for seconds 16-30, which returned unpriced. The public pricebook read 2026-12-10 bills those seconds at the 1-15 s rate, not the roughly halved rate of 480p and 768p: 100000 micros/s for T2V and I2V (125000 with an adapter) and 120000 micros/s for R2V (150000 with an adapter). Every other `MiniMax-H3` row matched the same read, so the model's `source` is now the public pricebook with `asOf: "2026-12-10"`. `tests/fixtures/machgen-evidence/machgen-h3-pricebook-2026-12-10.json` pins the 36 rows that the estimate is checked against second by second (ac-fqy6jf).
 
 - Count a non-empty `mask_image` as one additional input image (+$0.005 list, +$0.0045 at `discount_rate: 90`) when estimating WaveSpeed Google Nano Banana 3 edit (`google/nano-banana-3/edit`) across 1K–8K, matching live free quotes read on 2026-12-10 (`source.asOf: "2026-12-10"`). Non-string `mask_image` values fail closed. (ac-ry1nw2)

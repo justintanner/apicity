@@ -75,8 +75,24 @@ const tokens = (
   source,
 });
 // Standard, global, text input/output. Other modalities fail closed in the route.
-// Dated snapshot: Flash 3.6–3.8 introductory rates end 2026-12-31;
-// Argon introductory rates end 2026-11-30. No wall-clock-dependent estimates.
+// Dated snapshot: Flash 3.6–3.8 introductory rates end 2026-12-31. No
+// wall-clock-dependent estimates.
+//
+// Gemini 4, Standard PayGo, global, read 2026-12-13: $/1M input (text, image,
+// video, audio), cache read, text output (response and reasoning). Argon and
+// Carbon left their introductory $2 / $0.10 / $10 on 2026-11-30 and bill the
+// Cyber Permissive rate, $4 / $0.20 / $20, from 2026-12-01. Hydrogen is
+// $1.50 / $0.075 / $7.50; its $1.875 cache-write rate takes effect 2027-01-12
+// and is not bundled (Hydrogen caches implicitly until then).
+const gemini4 = (
+  input: number,
+  output: number,
+  cacheRead: number
+): TokenPricing => ({
+  kind: "tokens",
+  rate: { input, output, cacheRead },
+  source: { url: source.url, asOf: "2026-12-13" },
+});
 export const google: Record<string, ModelPricing> = {
   // Standard PayGo, global: $3.00/1M input (text, image, video, audio),
   // $0.15/1M cache read, $15.00/1M text output (response and reasoning), at
@@ -87,8 +103,11 @@ export const google: Record<string, ModelPricing> = {
     rate: { input: 3, output: 15, cacheRead: 0.15 },
     source: { url: source.url, asOf: "2026-12-13" },
   },
-  "gemini-4-argon": tokens(2, 10, 0.1),
-  "gemini-4-argon-cyber-permissive": tokens(4, 20, 0.2),
+  "gemini-4-hydrogen": gemini4(1.5, 7.5, 0.075),
+  "gemini-4-carbon": gemini4(4, 20, 0.2),
+  "gemini-4-carbon-cyber-permissive": gemini4(4, 20, 0.2),
+  "gemini-4-argon": gemini4(4, 20, 0.2),
+  "gemini-4-argon-cyber-permissive": gemini4(4, 20, 0.2),
   "gemini-3.8-flash": tokens(0.75, 3.75, 0.075),
   "gemini-3.8-flash-cyber": tokens(1.5, 7.5, 0.15),
   "gemini-3.7-flash": tokens(0.75, 3.75, 0.075),

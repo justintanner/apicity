@@ -194,6 +194,7 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "fal POST falAi.elevenlabs.speechToText.scribeV2":
     "fal-ai/elevenlabs/speech-to-text/scribe-v2",
   "fal POST falAi.lyria3.pro": "fal-ai/lyria3/pro",
+  "fal POST falAi.minimaxMusic.v2p5": "fal-ai/minimax-music/v2.5",
   "fal POST flux2Flex": "fal-ai/flux-2-flex",
   "fal POST flux3Action.so101": "fal-ai/flux-3-action/so101",
   "fal POST geminiOmniFlash": "google/gemini-omni-flash",

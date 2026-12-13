@@ -85,7 +85,7 @@ describe("apicity frontier", () => {
       /^music-vocal\s+music-generation-vocal\s+AA-Music-Vocal v1\.1\s+2026-12-11\s+8\/10\s+elo$/m
     );
     expect(table).toMatch(
-      /^music-instrumental\s+music-generation-instrumental\s+AA-Music-Instrumental v1\.1\s+2026-12-11\s+8\/10\s+elo$/m
+      /^music-instrumental\s+music-generation-instrumental\s+AA-Music-Instrumental v1\.1\s+2026-12-11\s+9\/10\s+elo$/m
     );
     expect(table).not.toContain("present");
   });
@@ -1527,9 +1527,11 @@ describe("apicity frontier", () => {
     expect(table).toMatch(
       /^8\s+Eleven Music v2\s+1007\s+wavespeed\s+api\.v3\.elevenlabs\.musicV2\s+-\s+0\.75 USD\/generation\s+no$/m
     );
-    expect(table).toContain(
-      "not yet in apicity: Stable Audio 3 Large, MiniMax Music 2.5+"
+    expect(table).toMatch(
+      /^10\s+MiniMax Music 2\.5\+\s+1003\s+fal\s+falAi\.minimaxMusic\.v2p5\s+-\s+0\.15 USD\/generation\s+no$/m
     );
+    expect(table).toContain("not yet in apicity: Stable Audio 3 Large");
+    expect(table).not.toContain("not yet in apicity: Stable Audio 3 Large,");
     expect(table).toContain(
       "Eleven Music: Set force_instrumental to true; without it the track may include vocals."
     );
@@ -1544,6 +1546,9 @@ describe("apicity frontier", () => {
     );
     expect(table).toContain(
       "Eleven Music v2: Set force_instrumental to true (WaveSpeed defaults it to false); music_length_ms is required (3,000-600,000 ms) and billed $0.75 per started minute."
+    );
+    expect(table).toContain(
+      "MiniMax Music 2.5+: Set is_instrumental to true for vocal-free instrumental music (defaults to false); flat price per audio."
     );
 
     const json = capture();
@@ -1587,6 +1592,7 @@ describe("apicity frontier", () => {
       "Eleven Music v2",
       "Eleven Music v2",
       "Eleven Music v2",
+      "MiniMax Music 2.5+",
     ]);
     for (const row of envelope.data) {
       expect(row.metric).toBe("elo");
@@ -1696,6 +1702,15 @@ describe("apicity frontier", () => {
       dotPath: "api.v3.elevenlabs.musicV2",
       note: "Set force_instrumental to true (WaveSpeed defaults it to false); music_length_ms is required (3,000-600,000 ms) and billed $0.75 per started minute.",
       price: { unit: "generations", min: 0.75, max: 0.75 },
+    });
+    expect(envelope.data[16]).toMatchObject({
+      rank: 10,
+      model: "MiniMax Music 2.5+",
+      elo: 1003,
+      provider: "fal",
+      dotPath: "falAi.minimaxMusic.v2p5",
+      note: "Set is_instrumental to true for vocal-free instrumental music (defaults to false); flat price per audio.",
+      price: { unit: "generations", min: 0.15, max: 0.15 },
     });
   });
 

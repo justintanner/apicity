@@ -23,6 +23,13 @@ export interface ApicitySchema<T = unknown> {
 // ---------------------------------------------------------------------------
 
 export type {
+  FalMinimaxMusicV2p5SampleRate,
+  FalMinimaxMusicV2p5Bitrate,
+  FalMinimaxMusicV2p5AudioFormat,
+  FalMinimaxMusicV2p5AudioSetting,
+  FalMinimaxMusicV2p5Request,
+  FalMinimaxMusicV2p5RequestInput,
+  FalMinimaxMusicV2p5ParsedRequest,
   FalElevenlabsMusicV2Request,
   FalElevenlabsMusicV2RequestInput,
   FalElevenlabsMusicV2ParsedRequest,
@@ -1042,6 +1049,7 @@ export type {
 
 // Re-import for use in this file's interface definitions
 import type {
+  FalMinimaxMusicV2p5Request,
   FalElevenlabsMusicV2Request,
   FalElevenlabsMusicRequest,
   FalLyria3ProRequest,
@@ -4226,9 +4234,31 @@ export interface FalRunFalAiLyria3Namespace {
   pro: FalLyria3ProFn;
 }
 
+export interface FalMinimaxMusicV2p5Response {
+  /** The generated music audio file. */
+  audio: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+  };
+}
+
+type FalMinimaxMusicV2p5Fn = ((
+  params: FalMinimaxMusicV2p5Request,
+  signal?: AbortSignal
+) => Promise<FalMinimaxMusicV2p5Response>) & {
+  schema: ApicitySchema<FalMinimaxMusicV2p5Request>;
+};
+
+export interface FalRunFalAiMinimaxMusicNamespace {
+  v2p5: FalMinimaxMusicV2p5Fn;
+}
+
 export interface FalRunFalAiNamespace {
   elevenlabs: FalRunElevenlabsNamespace;
   lyria3: FalRunFalAiLyria3Namespace;
+  minimaxMusic: FalRunFalAiMinimaxMusicNamespace;
 }
 
 // ==================== Verb-Prefixed API Surface ====================

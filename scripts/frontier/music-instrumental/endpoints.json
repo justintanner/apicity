@@ -114,5 +114,12 @@
     }
   ],
   "Stable Audio 3 Large": [],
-  "MiniMax Music 2.5+": []
+  "MiniMax Music 2.5+": [
+    {
+      "provider": "fal",
+      "dotPath": "falAi.minimaxMusic.v2p5",
+      "pricingKey": "fal-ai/minimax-music/v2.5",
+      "note": "Set is_instrumental to true for vocal-free instrumental music (defaults to false); flat price per audio."
+    }
+  ]
 }

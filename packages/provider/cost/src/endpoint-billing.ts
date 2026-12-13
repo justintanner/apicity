@@ -2742,7 +2742,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
         asOf: "2026-12-11",
       },
     },
-    ["POST falAi.lyria3.pro"]
+    ["POST falAi.lyria3.pro", "POST falAi.minimaxMusic.v2p5"]
   ),
   ...rows(
     "fal",

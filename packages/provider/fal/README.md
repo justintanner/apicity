@@ -114,7 +114,7 @@ console.log(result.video.file_size);
 
 ## API Reference
 
-332 endpoints across 57 groups. Each method mirrors an upstream URL path.
+333 endpoints across 57 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -1786,6 +1786,23 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await fal.run.falAi.lyria3.pro({ /* ... */ });
+```
+
+Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>fal.falAi.minimaxMusic.v2p5</code></b></summary>
+
+<code>POST https://fal.run/fal-ai/minimax-music/v2.5</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://fal.ai/models/fal-ai/minimax-music/v2.5/api)
+
+```typescript
+const res = await fal.run.falAi.minimaxMusic.v2p5({ /* ... */ });
 ```
 
 Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)

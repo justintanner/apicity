@@ -39,11 +39,15 @@ describe("MODEL_SLUGS", () => {
       "fal-ai/bytedance/seed-speech/tts/v2": "seedtts2",
       "fal-ai/elevenlabs/speech-to-text/scribe-v2": "scribe2",
       "fal-ai/lyria3/pro": "lyria3pro",
+      "fal-ai/minimax-music/v2.5": "mmmusic25",
       "fal-ai/elevenlabs/music": "elmusic",
       "elevenlabs/music/v2": "elmusic2",
       "xai/grok-imagine-video/edit-video": "grok",
     });
     expect(modelDisplay("fal", "fal-ai/lyria3/pro")).toBe("Lyria 3 Pro");
+    expect(modelDisplay("fal", "fal-ai/minimax-music/v2.5")).toBe(
+      "MiniMax Music 2.5+"
+    );
     expect(modelDisplay("fal", "fal-ai/elevenlabs/music")).toBe("Eleven Music");
     expect(modelDisplay("fal", "elevenlabs/music/v2")).toBe("Eleven Music v2");
   });

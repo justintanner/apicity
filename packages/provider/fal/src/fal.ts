@@ -1,4 +1,6 @@
 import {
+  FalMinimaxMusicV2p5Request,
+  FalMinimaxMusicV2p5Response,
   FalElevenlabsMusicV2Request,
   FalElevenlabsMusicV2Response,
   FalElevenlabsMusicRequest,
@@ -636,6 +638,7 @@ import {
   FalRunNamespace,
 } from "./types";
 import {
+  FalMinimaxMusicV2p5RequestSchema,
   FalElevenlabsMusicV2RequestSchema,
   FalElevenlabsMusicRequestSchema,
   FalLyria3ProRequestSchema,
@@ -3689,6 +3692,16 @@ export function createFal(opts: FalOptions): FalProvider {
   );
 
   // sig-ok: stylistic dotPath divergence from URL
+  // POST https://fal.run/fal-ai/minimax-music/v2.5
+  // Docs: https://fal.ai/models/fal-ai/minimax-music/v2.5/api
+  const falAiMinimaxMusicV2p5 = jsonBody<
+    FalMinimaxMusicV2p5Request,
+    FalMinimaxMusicV2p5Response
+  >("POST", "/fal-ai/minimax-music/v2.5", FalMinimaxMusicV2p5RequestSchema, {
+    base: runBaseURL,
+  });
+
+  // sig-ok: stylistic dotPath divergence from URL
   // POST https://fal.run/alibaba/happy-horse/v1.1/reference-to-video
   // Docs: https://fal.ai/models/alibaba/happy-horse/v1.1/reference-to-video/api
   const alibabaHappyHorseV1p1ReferenceToVideo = jsonBody<
@@ -6305,6 +6318,12 @@ export function createFal(opts: FalOptions): FalProvider {
         // POST https://fal.run/fal-ai/lyria3/pro
         // Docs: https://fal.ai/models/fal-ai/lyria3/pro/api
         pro: falAiLyria3Pro,
+      },
+      minimaxMusic: {
+        // sig-ok: stylistic dotPath divergence from URL
+        // POST https://fal.run/fal-ai/minimax-music/v2.5
+        // Docs: https://fal.ai/models/fal-ai/minimax-music/v2.5/api
+        v2p5: falAiMinimaxMusicV2p5,
       },
     },
     wan: {

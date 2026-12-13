@@ -171,6 +171,9 @@ describe("apicity frontier", () => {
     expect(table).toMatch(
       /^8\s+Scribe v2\s+2\.18%\s+fal\s+falAi\.elevenlabs\.speechToText\.scribeV2\s+-\s+0\.0001333333-0\.0001733333 USD\/s\s+no$/m
     );
+    expect(table).toMatch(
+      /^8\s+Scribe v2\s+2\.18%\s+wavespeed\s+api\.v3\.elevenlabs\.scribeV2\s+-\s+0\.0001666667-0\.0002 USD\/s\s+no$/m
+    );
     expect(table).toContain(
       "not yet in apicity: MAI-Transcribe-2.5, Xing Audio ASR, MAI-Transcribe-2, Zoom Scribe V2.1 Pro, Voxtral Small Transcribe 3, Gemini Transcribe 1, Voxtral Mini Transcribe 3"
     );
@@ -198,7 +201,7 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(5);
+    expect(envelope.data).toHaveLength(6);
     for (const row of envelope.data) {
       expect(row.metric).toBe("wer");
       expect(row).not.toHaveProperty("elo");
@@ -256,6 +259,19 @@ describe("apicity frontier", () => {
       dotPath: "falAi.elevenlabs.speechToText.scribeV2",
       modelId: "-",
       price: expect.objectContaining({ unit: "seconds" }),
+    });
+    expect(envelope.data[5]).toMatchObject({
+      rank: 8,
+      model: "Scribe v2",
+      score: 2.18,
+      provider: "wavespeed",
+      dotPath: "api.v3.elevenlabs.scribeV2",
+      modelId: "-",
+      price: expect.objectContaining({
+        unit: "seconds",
+        min: 0.0001666667,
+        max: 0.0002,
+      }),
     });
   });
 

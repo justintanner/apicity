@@ -2205,6 +2205,11 @@ export const FRONTIER = {
             dotPath: "falAi.elevenlabs.speechToText.scribeV2",
             pricingKey: "fal-ai/elevenlabs/speech-to-text/scribe-v2",
           },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.elevenlabs.scribeV2",
+            pricingKey: "elevenlabs/scribe-v2",
+          },
         ],
       },
       {

@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.elevenlabs.scribeV2` as a leaf on the existing `api.v3.elevenlabs` namespace (`WaveSpeedElevenlabsScribeV2Method`, `WaveSpeedElevenlabsScribeV2RequestSchema`) for ElevenLabs Scribe v2 speech-to-text: required public `audio` URL plus optional `language_code` (ISO-639-1/3), `diarize` (default `false`), `tag_audio_events` (default `true`), and `keyterms` (up to 100 hints, 1–49 characters and at most 5 words each). Completed predictions return a structured transcription object in `outputs` with `text`, `language_code`, `language_probability`, `audio_duration_secs`, `transcription_id`, and word-level timestamps. (ac-he1l6a)
+
 - Add `api.v3.elevenlabs.music` as a leaf on the existing `api.v3.elevenlabs` namespace (`WaveSpeedElevenlabsMusicMethod`, `WaveSpeedElevenlabsMusicRequestSchema`) for ElevenLabs Music v1 generation: required `prompt` (up to 4,096 characters), optional `music_length_ms` (integer 5,000–300,000 ms, default 10,000 ms), optional `force_instrumental` (default `true`), and optional `output_format` (`mp3_standard`, `mp3_high_quality`, `wav_16khz`, `wav_22khz`, `wav_24khz`, or `wav_cd_quality`, default `mp3_standard`). (ac-luonwi)
 
 - Add `api.v3.google.lyria3p5.music` for Google Lyria 3.5 music generation, declaring the `api.v3.google.lyria3p5` namespace under `api.v3.google` (`WaveSpeedGoogleLyria3p5Namespace`, `WaveSpeedGoogleLyria3p5MusicMethod`, `WaveSpeedGoogleLyria3p5MusicRequestSchema`): required `prompt` (1 to 5,000 characters) and an optional reference `image` URL. There is no lyrics field or instrumental switch: put lyrics or timestamps, or a request for instrumental music, in the prompt. One request returns one song of up to about three minutes. (ac-wnckwa)

@@ -299,6 +299,22 @@ const heygenVoiceCharacters = (
   return count >= 1 && count <= 5_000 ? Math.max(count, 1_000) : undefined;
 };
 
+// ElevenLabs Scribe v2 on WaveSpeed bills processed input audio duration
+// proportionally with no 10 s minimum and a 60 min (3,600 s) cap, confirmed
+// by free POST /api/v3/model/price quotes and live wallet billing on
+// 2026-12-13 (0.5 s tone.mp3 -> $0.000084 / $0.0001; 5.952 s dialog.mp3 ->
+// $0.000993 / $0.001191, wallet delta -0.000993 USD; 12.0 s music-sample.wav
+// -> $0.002 / $0.0024). Because the request carries only an audio URL, callers
+// pass costHints.durationSeconds; omission fails closed.
+const elevenlabsScribeV2Seconds = (
+  _p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined => {
+  const duration = hintSeconds(hints);
+  if (duration === undefined) return undefined;
+  return Math.min(duration, 3_600);
+};
+
 // ElevenLabs Scribe v3 on WaveSpeed bills processed input audio duration with a
 // 10 s minimum ($0.001667 base / $0.002 with keyterms) and a 60 min (3,600 s)
 // cap. Because the request carries only an audio URL, callers pass
@@ -2295,6 +2311,33 @@ export const wavespeed: Record<string, ModelPricing> = {
     select: [],
     rates: { "": 0.01 },
     source: source("elevenlabs/music", "2026-12-11"),
+  },
+  // base_price 10000 micros ($0.01/minute), discount_rate 100 on 2026-12-11
+  // (re-verified 2026-12-13). The model page embeds min_price 167 and hides
+  // the formula behind formula_shape d8adc67d507dc1fb with price_inputs
+  // ["audio", "keyterms"], while llms.txt documents proportional billing at
+  // $0.01/min base ($0.012/min with 1+ keyterms, 1.2x regardless of count)
+  // with a 60 min cap ($0.60 / $0.72) and no 10 s floor. Free quotes (POST
+  // /api/v3/model/price) and live recording on 2026-12-13 confirmed no 10 s
+  // floor: tone.mp3 (0.5 s -> $0.000084 / $0.0001), dialog.mp3 (5.952 s ->
+  // $0.000993 / $0.001191; actual wallet delta -$0.000993), and
+  // music-sample.wav (12.0 s -> $0.002 / $0.0024); diarize, tag_audio_events
+  // and language_code add nothing.
+  "elevenlabs/scribe-v2": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: elevenlabsScribeV2Seconds,
+    select: [
+      {
+        name: "keyterms",
+        pick: (p) => (hasItems(p, "keyterms") ? "keyterms" : "base"),
+      },
+    ],
+    rates: {
+      base: 0.01 / 60,
+      keyterms: 0.012 / 60,
+    },
+    source: source("elevenlabs/scribe-v2", "2026-12-11"),
   },
   // base_price 10000 micros ($0.01/minute), min_price 167 micros (10 s floor),
   // discount_rate 100 on 2026-12-11 (re-verified 2026-12-12). The model page

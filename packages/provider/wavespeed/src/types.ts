@@ -37,6 +37,7 @@ import type {
   WaveSpeedElevenlabsElevenV4RequestSchema,
   WaveSpeedElevenlabsElevenV4TurboRequestSchema,
   WaveSpeedElevenlabsMusicRequestSchema,
+  WaveSpeedElevenlabsScribeV2RequestSchema,
   WaveSpeedElevenlabsScribeV3RequestSchema,
   WaveSpeedMurekaAiMurekaV9GenerateBgmRequestSchema,
   WaveSpeedMurekaAiMurekaV9GenerateSongRequestSchema,
@@ -1638,6 +1639,21 @@ export interface WaveSpeedElevenlabsMusicMethod {
   ): Promise<WaveSpeedPredictionResponse>;
   schema: typeof WaveSpeedElevenlabsMusicRequestSchema;
 }
+export type WaveSpeedElevenlabsScribeV2Request = z.input<
+  typeof WaveSpeedElevenlabsScribeV2RequestSchema
+>;
+
+/**
+ * A model submit answers at once; poll `api.v3.predictions.result`, whose
+ * completed `outputs` hold the structured speech-to-text transcription object.
+ */
+export interface WaveSpeedElevenlabsScribeV2Method {
+  (
+    request: WaveSpeedElevenlabsScribeV2Request,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedElevenlabsScribeV2RequestSchema;
+}
 export type WaveSpeedElevenlabsScribeV3Request = z.input<
   typeof WaveSpeedElevenlabsScribeV3RequestSchema
 >;
@@ -1657,6 +1673,7 @@ export interface WaveSpeedElevenlabsNamespace {
   elevenV4: WaveSpeedElevenlabsElevenV4Method;
   elevenV4Turbo: WaveSpeedElevenlabsElevenV4TurboMethod;
   music: WaveSpeedElevenlabsMusicMethod;
+  scribeV2: WaveSpeedElevenlabsScribeV2Method;
   scribeV3: WaveSpeedElevenlabsScribeV3Method;
 }
 export type WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequest = z.input<

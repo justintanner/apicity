@@ -714,6 +714,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     match: {
       provider: "wavespeed",
       method: "POST",
+      dotPath: "api.v3.elevenlabs.scribeV2",
+    },
+    tier: "expensive",
+    rationale:
+      "Speech-to-text lists at $0.010/min ($0.012/min with keyterms), billed proportionally with a 60 min cap ($0.600/$0.720)",
+  },
+  {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
       dotPath: "api.v3.elevenlabs.scribeV3",
     },
     tier: "expensive",

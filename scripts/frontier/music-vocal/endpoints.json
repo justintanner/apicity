@@ -97,6 +97,12 @@
       "provider": "fal",
       "dotPath": "elevenlabs.music.v2",
       "pricingKey": "elevenlabs/music/v2"
+    },
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.elevenlabs.musicV2",
+      "pricingKey": "elevenlabs/music-v2",
+      "note": "music_length_ms is required (3,000-600,000 ms) and billed $0.75 per started minute."
     }
   ]
 }

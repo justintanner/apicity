@@ -395,6 +395,27 @@ const elevenlabsMusicSeconds = (
     : undefined;
 };
 
+// ElevenLabs Music v2 on WaveSpeed bills $0.75 per started minute: the
+// requested `music_length_ms` (integer 3,000–600,000 ms, catalog default
+// 30,000 ms) rounded up to the next whole minute, one minute at least,
+// confirmed by free POST /api/v3/model/price quotes on 2026-12-13 (3000,
+// 3500, 30000, 59999, 60000 and omitted -> $0.75; 60001, 61000 and 120000 ->
+// $1.50; 120001 and 180000 -> $2.25; 300000 -> $3.75; 599999 and 600000 ->
+// $7.50; 2999, 600001, 0, -1, 3000.5, "3000" and null refused with HTTP 400).
+// A non-integer or out-of-range value fails closed.
+const elevenlabsMusicV2Minutes = (
+  p: Record<string, unknown>
+): number | undefined => {
+  if (p.music_length_ms === undefined) return 1;
+  const ms = asNumber(p.music_length_ms);
+  return ms !== undefined &&
+    Number.isInteger(ms) &&
+    ms >= 3_000 &&
+    ms <= 600_000
+    ? Math.ceil(ms / 60_000)
+    : undefined;
+};
+
 // Mureka V9 on WaveSpeed bills $0.07 per generated track (`number_of_songs`,
 // integer 1–3, default 1), confirmed by free POST /api/v3/model/price quotes
 // on 2026-12-12 (1 -> $0.07, 2 -> $0.14, 3 -> $0.21; 0, 4, -1, 1.5 and "2"
@@ -2358,6 +2379,26 @@ export const wavespeed: Record<string, ModelPricing> = {
     select: [],
     rates: { "": 0.01 },
     source: source("elevenlabs/music", "2026-12-11"),
+  },
+  // base_price 750000 micros ($0.75), min_price 750000 micros, discount_rate
+  // 100 on 2026-12-11 (survey catalog) and 2026-12-13 (model page). The page
+  // hides the formula behind formula_shape 6fcf2ecf85e42cee with
+  // variable_price true, price_unit "run" and one price input,
+  // music_length_ms (required, 3,000–600,000 ms, catalog default 30,000 ms),
+  // and llms.txt bills $0.75 per started minute, the requested length rounded
+  // up to the next whole minute with a one-minute minimum ($0.75 for 3 s, 30 s
+  // or 60 s, $1.50 for 61 s or 120 s, $3.75 for 300 s, $7.50 for 600 s). Free
+  // quotes (POST /api/v3/model/price) read 2026-12-13 matched every one of
+  // those cases (unit "generations" counts started minutes, as fal's
+  // elevenlabs/music/v2 row does); force_instrumental, output_format and prompt
+  // length add nothing. The recorded 3,000 ms call billed $0.75.
+  "elevenlabs/music-v2": {
+    kind: "perUnit",
+    unit: "generations",
+    units: elevenlabsMusicV2Minutes,
+    select: [],
+    rates: { "": 0.75 },
+    source: source("elevenlabs/music-v2", "2026-12-11"),
   },
   // base_price 10000 micros ($0.01/minute), discount_rate 100 on 2026-12-11
   // (re-verified 2026-12-13). The model page embeds min_price 167 and hides

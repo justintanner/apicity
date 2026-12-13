@@ -1,0 +1,290 @@
+{
+  "asOf": "2026-12-11",
+  "verifiedOn": "2026-12-13",
+  "model": "elevenlabs/music-v2",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/elevenlabs/music-v2",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "force_instrumental": {
+        "default": false,
+        "description": "If true, guarantees instrumental music without vocals. If false, vocals depend on the prompt.",
+        "type": "boolean"
+      },
+      "music_length_ms": {
+        "default": 30000,
+        "description": "Requested music duration in milliseconds (3,000-600,000; 30,000 = 30 seconds). Required for predictable pricing; automatic duration is not supported.",
+        "maximum": 600000,
+        "minimum": 3000,
+        "step": 1000,
+        "type": "integer",
+        "x-ui-component": "slider"
+      },
+      "output_format": {
+        "default": "mp3_48000_192",
+        "description": "MP3 output format, written as codec_sample_rate_bitrate. Default: mp3_48000_192 (48 kHz, 192 kbps).",
+        "enum": [
+          "mp3_22050_32",
+          "mp3_24000_48",
+          "mp3_44100_32",
+          "mp3_44100_64",
+          "mp3_44100_96",
+          "mp3_44100_128",
+          "mp3_44100_192",
+          "mp3_48000_128",
+          "mp3_48000_192",
+          "mp3_48000_240",
+          "mp3_48000_320"
+        ],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "prompt": {
+        "description": "Describe the genre, mood, instruments, vocals and optional lyrics of the music to generate. Maximum 4,100 characters.",
+        "maxLength": 4100,
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": ["prompt", "music_length_ms"],
+    "type": "object",
+    "x-order-properties": [
+      "prompt",
+      "music_length_ms",
+      "force_instrumental",
+      "output_format"
+    ]
+  },
+  "pageUrl": "https://wavespeed.ai/models/elevenlabs/music-v2",
+  "page": {
+    "model_uuid": "elevenlabs/music-v2",
+    "base_price": 750000,
+    "min_price": 750000,
+    "discount_rate": 100,
+    "formula_shape": "6fcf2ecf85e42cee",
+    "variable_price": true,
+    "price_unit": "run",
+    "price_inputs": ["music_length_ms"]
+  },
+  "llmsPricing": "Billing is calculated per started minute. Requested duration is rounded up to the next whole minute, with a minimum billed duration of `1` minute.",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 100,
+  "quotes": [
+    {
+      "case": "minimal recording payload",
+      "prompt": "Calm piano",
+      "music_length_ms": 3000,
+      "force_instrumental": true,
+      "price": 0.75,
+      "discounted_price": 0.75
+    },
+    {
+      "case": "music_length_ms omitted (required, default 30000)",
+      "prompt": "Calm piano",
+      "price": 0.75,
+      "discounted_price": 0.75
+    },
+    {
+      "case": "3000 without force_instrumental",
+      "prompt": "Calm piano",
+      "music_length_ms": 3000,
+      "price": 0.75,
+      "discounted_price": 0.75
+    },
+    {
+      "case": "3000 force_instrumental false",
+      "prompt": "Calm piano",
+      "music_length_ms": 3000,
+      "force_instrumental": false,
+      "price": 0.75,
+      "discounted_price": 0.75
+    },
+    {
+      "case": "3500 (off the 1000 ms step)",
+      "prompt": "Calm piano",
+      "music_length_ms": 3500,
+      "price": 0.75,
+      "discounted_price": 0.75
+    },
+    {
+      "case": "30000",
+      "prompt": "Calm piano",
+      "music_length_ms": 30000,
+      "price": 0.75,
+      "discounted_price": 0.75
+    },
+    {
+      "case": "59999",
+      "prompt": "Calm piano",
+      "music_length_ms": 59999,
+      "price": 0.75,
+      "discounted_price": 0.75
+    },
+    {
+      "case": "60000",
+      "prompt": "Calm piano",
+      "music_length_ms": 60000,
+      "price": 0.75,
+      "discounted_price": 0.75
+    },
+    {
+      "case": "60001",
+      "prompt": "Calm piano",
+      "music_length_ms": 60001,
+      "price": 1.5,
+      "discounted_price": 1.5
+    },
+    {
+      "case": "61000",
+      "prompt": "Calm piano",
+      "music_length_ms": 61000,
+      "price": 1.5,
+      "discounted_price": 1.5
+    },
+    {
+      "case": "120000",
+      "prompt": "Calm piano",
+      "music_length_ms": 120000,
+      "price": 1.5,
+      "discounted_price": 1.5
+    },
+    {
+      "case": "120001",
+      "prompt": "Calm piano",
+      "music_length_ms": 120001,
+      "price": 2.25,
+      "discounted_price": 2.25
+    },
+    {
+      "case": "180000",
+      "prompt": "Calm piano",
+      "music_length_ms": 180000,
+      "price": 2.25,
+      "discounted_price": 2.25
+    },
+    {
+      "case": "300000",
+      "prompt": "Calm piano",
+      "music_length_ms": 300000,
+      "price": 3.75,
+      "discounted_price": 3.75
+    },
+    {
+      "case": "599999",
+      "prompt": "Calm piano",
+      "music_length_ms": 599999,
+      "price": 7.5,
+      "discounted_price": 7.5
+    },
+    {
+      "case": "600000",
+      "prompt": "Calm piano",
+      "music_length_ms": 600000,
+      "price": 7.5,
+      "discounted_price": 7.5
+    },
+    {
+      "case": "output_format mp3_22050_32",
+      "prompt": "Calm piano",
+      "music_length_ms": 3000,
+      "output_format": "mp3_22050_32",
+      "price": 0.75,
+      "discounted_price": 0.75
+    },
+    {
+      "case": "output_format mp3_48000_320",
+      "prompt": "Calm piano",
+      "music_length_ms": 3000,
+      "output_format": "mp3_48000_320",
+      "price": 0.75,
+      "discounted_price": 0.75
+    },
+    {
+      "case": "4100-character prompt",
+      "repeat": "a",
+      "characters": 4100,
+      "music_length_ms": 3000,
+      "price": 0.75,
+      "discounted_price": 0.75
+    }
+  ],
+  "refused": [
+    {
+      "case": "2999 (under minimum 3000)",
+      "music_length_ms": 2999,
+      "status": 400,
+      "code": 400,
+      "message": "field \"music_length_ms\" must be at least 3000, got number 2999; please send a value within range"
+    },
+    {
+      "case": "600001 (over maximum 600000)",
+      "music_length_ms": 600001,
+      "status": 400,
+      "code": 400,
+      "message": "field \"music_length_ms\" must be at most 600000, got number 600001; please send a value within range"
+    },
+    {
+      "case": "0",
+      "music_length_ms": 0,
+      "status": 400,
+      "code": 400,
+      "message": "field \"music_length_ms\" must be at least 3000, got number 0; please send a value within range"
+    },
+    {
+      "case": "-1",
+      "music_length_ms": -1,
+      "status": 400,
+      "code": 400,
+      "message": "field \"music_length_ms\" must be at least 3000, got number -1; please send a value within range"
+    },
+    {
+      "case": "3000.5 non-integer",
+      "music_length_ms": 3000.5,
+      "status": 400,
+      "code": 400,
+      "message": "field \"music_length_ms\" must be an integer, got number 3000.5; please send an integer"
+    },
+    {
+      "case": "string \"3000\"",
+      "music_length_ms": "3000",
+      "status": 400,
+      "code": 400,
+      "message": "field \"music_length_ms\" must be an integer, got string \"3000\"; please send an integer"
+    },
+    {
+      "case": "null",
+      "music_length_ms": null,
+      "status": 400,
+      "code": 400,
+      "message": "field \"music_length_ms\" failed nullable validation: Value is not nullable; got null"
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "off-enum output_format mp3_bogus",
+      "status": 200,
+      "price": 0.75
+    },
+    {
+      "case": "4101-character prompt (over maxLength 4100)",
+      "status": 200,
+      "price": 0.75
+    },
+    {
+      "case": "empty prompt",
+      "status": 200,
+      "price": 0.75
+    },
+    {
+      "case": "empty body",
+      "status": 200,
+      "price": 0.75
+    },
+    {
+      "case": "unknown field lyrics",
+      "status": 200,
+      "price": 0.75
+    }
+  ]
+}

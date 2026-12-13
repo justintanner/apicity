@@ -405,6 +405,16 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.elevenlabs.musicV2": {
+    "source": "wavespeed/elevenlabs-music-v2",
+    "payload": {
+      "prompt": "Calm piano",
+      "music_length_ms": 3000,
+      "force_instrumental": true
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.elevenlabs.scribeV2": {
     "source": "wavespeed/elevenlabs-scribe-v2",
     "payload": {

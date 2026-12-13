@@ -37,6 +37,7 @@ import type {
   WaveSpeedElevenlabsElevenV4RequestSchema,
   WaveSpeedElevenlabsElevenV4TurboRequestSchema,
   WaveSpeedElevenlabsMusicRequestSchema,
+  WaveSpeedElevenlabsMusicV2RequestSchema,
   WaveSpeedElevenlabsScribeV2RequestSchema,
   WaveSpeedElevenlabsScribeV3RequestSchema,
   WaveSpeedMurekaAiMurekaV9GenerateBgmRequestSchema,
@@ -1659,6 +1660,21 @@ export interface WaveSpeedElevenlabsMusicMethod {
   ): Promise<WaveSpeedPredictionResponse>;
   schema: typeof WaveSpeedElevenlabsMusicRequestSchema;
 }
+export type WaveSpeedElevenlabsMusicV2Request = z.input<
+  typeof WaveSpeedElevenlabsMusicV2RequestSchema
+>;
+
+/**
+ * A model submit answers at once; poll `api.v3.predictions.result`, whose
+ * completed `outputs` hold the URL of the generated MP3 track.
+ */
+export interface WaveSpeedElevenlabsMusicV2Method {
+  (
+    request: WaveSpeedElevenlabsMusicV2Request,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedElevenlabsMusicV2RequestSchema;
+}
 export type WaveSpeedElevenlabsScribeV2Request = z.input<
   typeof WaveSpeedElevenlabsScribeV2RequestSchema
 >;
@@ -1693,6 +1709,7 @@ export interface WaveSpeedElevenlabsNamespace {
   elevenV4: WaveSpeedElevenlabsElevenV4Method;
   elevenV4Turbo: WaveSpeedElevenlabsElevenV4TurboMethod;
   music: WaveSpeedElevenlabsMusicMethod;
+  musicV2: WaveSpeedElevenlabsMusicV2Method;
   scribeV2: WaveSpeedElevenlabsScribeV2Method;
   scribeV3: WaveSpeedElevenlabsScribeV3Method;
 }

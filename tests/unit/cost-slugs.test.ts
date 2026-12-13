@@ -139,6 +139,12 @@ describe("MODEL_SLUGS", () => {
       MODEL_SLUGS.elevenlabs.music
     );
     expect(MODEL_DISPLAY.wavespeed["elevenlabs/music"]).toBe("Eleven Music");
+    expect(MODEL_SLUGS.wavespeed["elevenlabs/music-v2"]).toBe(
+      MODEL_SLUGS.fal["elevenlabs/music/v2"]
+    );
+    expect(MODEL_DISPLAY.wavespeed["elevenlabs/music-v2"]).toBe(
+      "Eleven Music v2"
+    );
     expect(MODEL_SLUGS.wavespeed["elevenlabs/scribe-v2"]).toBe(
       MODEL_SLUGS.elevenlabs.scribe_v2
     );

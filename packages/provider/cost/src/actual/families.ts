@@ -513,33 +513,74 @@ const fireworks: Extractor = (exchange) => {
   return out;
 };
 
-function sumGoogleModalityTokens(
-  lists: unknown[],
-  targetModality: string
-): { seenModality: boolean; tokens: number; unsupported: boolean } {
-  let seenModality = false;
-  let tokens = 0;
+interface GoogleModalityCounts {
+  seenImage: boolean;
+  image: number;
+  seenAudio: boolean;
+  audio: number;
+  text: number;
+  present: boolean;
+  unsupported: boolean;
+}
+
+function lastUsageMetadataList(
+  frames: readonly unknown[],
+  key: string
+): unknown {
+  let list: unknown;
+  for (const frame of frames) {
+    const next = get(frame, `usageMetadata.${key}`);
+    if (next !== undefined) list = next;
+  }
+  return list;
+}
+
+function sumGoogleModalityTokens(list: unknown): GoogleModalityCounts {
+  let seenImage = false;
+  let image = 0;
+  let seenAudio = false;
+  let audio = 0;
+  let text = 0;
+  let present = false;
   let unsupported = false;
-  for (const list of lists) {
-    if (!Array.isArray(list)) continue;
-    for (const item of list) {
-      if (typeof item !== "object" || item === null || !("modality" in item)) {
-        continue;
+  if (!Array.isArray(list)) {
+    return { seenImage, image, seenAudio, audio, text, present, unsupported };
+  }
+  for (const item of list) {
+    if (typeof item !== "object" || item === null || !("modality" in item)) {
+      continue;
+    }
+    const modality = (item as { modality?: unknown }).modality;
+    const rawCount = (item as { tokenCount?: unknown }).tokenCount;
+    const count =
+      typeof rawCount === "number" && Number.isFinite(rawCount) && rawCount >= 0
+        ? rawCount
+        : undefined;
+    if (modality === "TEXT") {
+      if (count !== undefined) {
+        present = true;
+        text += count;
       }
-      const modality = (item as { modality?: unknown }).modality;
-      if (modality === "TEXT") continue;
-      if (modality !== targetModality) {
+      continue;
+    }
+    if (modality === "IMAGE" || modality === "AUDIO") {
+      if (count === undefined) {
         unsupported = true;
         continue;
       }
-      seenModality = true;
-      const count = (item as { tokenCount?: unknown }).tokenCount;
-      if (typeof count === "number" && Number.isFinite(count) && count >= 0) {
-        tokens += count;
+      present = true;
+      if (modality === "IMAGE") {
+        seenImage = true;
+        image += count;
+      } else {
+        seenAudio = true;
+        audio += count;
       }
+      continue;
     }
+    unsupported = true;
   }
-  return { seenModality, tokens, unsupported };
+  return { seenImage, image, seenAudio, audio, text, present, unsupported };
 }
 
 function sumInteractionModalities(list: unknown): {
@@ -668,36 +709,53 @@ const google: Extractor = (exchange) => {
     readGoogleInteractionUsage(exchange, out);
   } else {
     const frames = framesOf(exchange.responseBody);
-    const promptLists = frames.map((frame) =>
-      get(frame, "usageMetadata.promptTokensDetails")
+    const promptMods = sumGoogleModalityTokens(
+      lastUsageMetadataList(frames, "promptTokensDetails")
     );
-    const candidateLists = frames.map((frame) =>
-      get(frame, "usageMetadata.candidatesTokensDetails")
+    const candidateMods = sumGoogleModalityTokens(
+      lastUsageMetadataList(frames, "candidatesTokensDetails")
     );
-    const cacheLists = frames.map((frame) =>
-      get(frame, "usageMetadata.cacheTokensDetails")
+    const cacheMods = sumGoogleModalityTokens(
+      lastUsageMetadataList(frames, "cacheTokensDetails")
     );
-    const promptImg = sumGoogleModalityTokens(promptLists, "IMAGE");
-    const candidateImg = sumGoogleModalityTokens(candidateLists, "IMAGE");
-    const cacheImg = sumGoogleModalityTokens(cacheLists, "IMAGE");
     if (
-      promptImg.unsupported ||
-      candidateImg.unsupported ||
-      cacheImg.unsupported
+      promptMods.unsupported ||
+      candidateMods.unsupported ||
+      cacheMods.unsupported
     ) {
       out.uncoveredCharge =
         "google: non-text usageMetadata modality rates are not bundled";
-    } else if (
-      promptImg.seenModality ||
-      candidateImg.seenModality ||
-      cacheImg.seenModality
-    ) {
-      out.usage.imageInputTokens = promptImg.tokens;
-      out.usage.imageOutputTokens = candidateImg.tokens;
-      if (cacheImg.seenModality) {
-        out.usage.cacheReadImageInputTokens = cacheImg.tokens;
-      } else if ((out.usage.cacheReadInputTokens ?? 0) === 0) {
-        out.usage.cacheReadImageInputTokens = 0;
+    } else {
+      const cacheTotal = out.usage.cacheReadInputTokens ?? 0;
+      const cacheAccounted =
+        cacheTotal === 0 ||
+        (cacheMods.present &&
+          cacheMods.text + cacheMods.image + cacheMods.audio === cacheTotal);
+      if (
+        promptMods.seenImage ||
+        candidateMods.seenImage ||
+        cacheMods.seenImage
+      ) {
+        out.usage.imageInputTokens = promptMods.image;
+        out.usage.imageOutputTokens = candidateMods.image;
+        if (cacheMods.seenImage) {
+          out.usage.cacheReadImageInputTokens = cacheMods.image;
+        } else if (cacheAccounted) {
+          out.usage.cacheReadImageInputTokens = 0;
+        }
+      }
+      if (
+        promptMods.seenAudio ||
+        candidateMods.seenAudio ||
+        cacheMods.seenAudio
+      ) {
+        out.usage.audioInputTokens = promptMods.audio;
+        out.usage.audioOutputTokens = candidateMods.audio;
+        if (cacheMods.seenAudio) {
+          out.usage.cacheReadAudioInputTokens = cacheMods.audio;
+        } else if (cacheAccounted) {
+          out.usage.cacheReadAudioInputTokens = 0;
+        }
       }
     }
   }

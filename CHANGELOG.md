@@ -122,6 +122,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `@apicity/cost` `extractActual` maps Google `generateContent` `usageMetadata` `AUDIO` prompt, candidate, and cache token details to `audioInputTokens`, `audioOutputTokens`, and `cacheReadAudioInputTokens` alongside `IMAGE`, so models that carry `modalityRates.audio` (such as Gemini TTS and Gemini Transcribe Live) derive their USD cost instead of failing closed while models without an audio rate (such as `gemini-2.5-flash`) still fail closed with `uncoveredCharge` (ac-qpj9qd).
+
 - `@apicity/cost` prices Vertex `gemini-4-argon` at its standard rate, $4.00/1M input, $0.20/1M cache read and $20.00/1M text output (global), instead of the introductory $2 / $0.10 / $10 that ended 2026-11-30, so every estimate since 2026-12-01 was half the bill. It also prices `gemini-4-carbon` and `gemini-4-carbon-cyber-permissive` at the same $4 / $0.20 / $20, and `gemini-4-hydrogen` at $1.50 / $0.075 / $7.50 (slugs `gemini4carbon`, `gemini4carboncyberpermissive`, `gemini4hydrogen`; displays `Gemini 4 Carbon`, `Gemini 4 Carbon Cyber Permissive`, `Gemini 4 Hydrogen`). The Interactions API already listed all three, but they had no bundled rate. Every Gemini 4 row is stamped `asOf: "2026-12-13"` from the Vertex AI pricing page read that day; Hydrogen's $1.875 cache-write rate, effective 2027-01-12, is not bundled (ac-5sbh2r).
 
 - `@apicity/elevenlabs` `v1.speechToText` sends `secondary_language_codes`, `keyterms`, and list forms of `entity_detection` and `entity_redaction` as one repeated multipart field per item, as ElevenLabs' own SDK does, instead of one JSON string that upstream reads as a single bracketed value (ac-fg1rck).

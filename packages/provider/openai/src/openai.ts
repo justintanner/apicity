@@ -53,6 +53,8 @@ import {
   OpenAiRealtimeCallResponse,
   OpenAiLiveSessionCreateRequest,
   OpenAiLiveSessionCreateResponse,
+  OpenAiLiveConnection,
+  OpenAiLiveSessionOptions,
   OpenAiVectorStoreCreateRequest,
   OpenAiVectorStore,
   OpenAiVectorStoreListRequest,
@@ -123,6 +125,7 @@ import {
   OpenAiRealtimeCallRequestSchema,
   OpenAiRealtimeCallHangupRequestSchema,
   OpenAiLiveSessionCreateRequestSchema,
+  OpenAiLiveSessionStartEventSchema,
   OpenAiVectorStoreCreateRequestSchema,
   OpenAiVectorStoreFileCreateRequestSchema,
   OpenAiVectorStoreSearchRequestSchema,
@@ -1586,9 +1589,31 @@ export function createOpenAi(opts: OpenAiOptions): OpenAiProvider {
     },
   };
 
+  const wsV1 = {
+    live: {
+      // WS wss://api.openai.com/v1/live/sessions
+      // Docs: https://developers.openai.com/api/reference/resources/live
+      sessions: Object.assign(
+        async (
+          options: OpenAiLiveSessionOptions
+        ): Promise<OpenAiLiveConnection> => {
+          // Loaded on first use so the main entry point never imports `ws`.
+          const { connectOpenAiLive } = await import("./realtime");
+          return connectOpenAiLive({
+            ...options,
+            apiKey: opts.apiKey,
+            baseURL,
+          });
+        },
+        { schema: OpenAiLiveSessionStartEventSchema }
+      ),
+    },
+  };
+
   return attachExamples({
     post: { v1: postV1 },
     get: { v1: getV1, codex: getCodex },
     delete: { v1: deleteV1 },
+    ws: { v1: wsV1 },
   });
 }

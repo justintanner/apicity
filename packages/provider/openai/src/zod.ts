@@ -1303,6 +1303,43 @@ export const OpenAiLiveSessionCreateRequestSchema = z.object({
   transport: OpenAiLiveTransportSchema,
 });
 
+// Audio of a primary Live WebSocket, the same format both ways for the whole
+// session (WebRTC and SIP negotiate theirs). Raw mono samples, no container.
+export const OpenAiLiveAudioFormatSchema = z.discriminatedUnion("type", [
+  z.object({
+    type: z.literal("audio/pcm"),
+    rate: z.union([z.literal(16000), z.literal(24000)]),
+  }),
+  z.object({ type: z.literal("audio/pcmu"), rate: z.literal(8000) }),
+  z.object({ type: z.literal("audio/pcma"), rate: z.literal(8000) }),
+]);
+
+// The session.start configuration of a primary WebSocket. It drops the
+// WebRTC create's standby fields (wake_policy, idle_timeout_s) and adds
+// audio.format (default PCM16 at 24 kHz).
+export const OpenAiLiveWebSocketSessionConfigSchema =
+  OpenAiLiveSessionConfigSchema.omit({
+    idle_timeout_s: true,
+    wake_policy: true,
+  }).extend({
+    audio: z
+      .object({
+        format: OpenAiLiveAudioFormatSchema.optional(),
+        output: z
+          .object({ voice: OpenAiRealtimeVoiceSchema.optional() })
+          .optional(),
+      })
+      .optional(),
+  });
+
+// The first client event on wss://api.openai.com/v1/live/sessions; wait for
+// session.started before sending audio or other commands.
+export const OpenAiLiveSessionStartEventSchema = z.object({
+  type: z.literal("session.start"),
+  session: OpenAiLiveWebSocketSessionConfigSchema,
+  event_id: z.string().nullable().optional(),
+});
+
 // ---------------------------------------------------------------------------
 // Vector stores
 // ---------------------------------------------------------------------------
@@ -1935,6 +1972,13 @@ export type OpenAiLiveSessionCreateRequestInput =
   OpenAiLiveSessionCreateRequest;
 export type OpenAiLiveSessionCreateParsedRequest = z.output<
   typeof OpenAiLiveSessionCreateRequestSchema
+>;
+export type OpenAiLiveAudioFormat = z.input<typeof OpenAiLiveAudioFormatSchema>;
+export type OpenAiLiveWebSocketSessionConfig = z.input<
+  typeof OpenAiLiveWebSocketSessionConfigSchema
+>;
+export type OpenAiLiveSessionStartEvent = z.input<
+  typeof OpenAiLiveSessionStartEventSchema
 >;
 export type OpenAiVectorStoreExpirationPolicy = z.infer<
   typeof OpenAiVectorStoreExpirationPolicySchema

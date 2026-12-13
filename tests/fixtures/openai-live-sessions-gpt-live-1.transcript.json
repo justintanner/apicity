@@ -1,0 +1,2630 @@
+{
+  "source": "wss://api.openai.com/v1/live/sessions",
+  "capturedOn": "2026-12-13",
+  "model": "gpt-live-1",
+  "audio": {
+    "fixture": "tests/fixtures/dialog-16k-mono.wav",
+    "format": {
+      "type": "audio/pcm",
+      "rate": 16000
+    },
+    "bytes": 190466,
+    "chunkBytes": 3200
+  },
+  "outputAudio": {
+    "events": 185,
+    "bytes": 590080
+  },
+  "wallSeconds": 20.1,
+  "timeline": [
+    {
+      "send": {
+        "type": "session.start",
+        "event_id": "evt_start",
+        "session": {
+          "model": "gpt-live-1",
+          "instructions": "You are a meeting assistant. Reply to the caller in one short sentence.",
+          "audio": {
+            "format": {
+              "type": "audio/pcm",
+              "rate": 16000
+            },
+            "output": {
+              "voice": "marin"
+            }
+          }
+        }
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_EuSTiOfU3g97yYMnQv657",
+        "type": "session.started",
+        "client_event_id": "evt_start",
+        "session": {
+          "id": "live_u7_EuSThp3oMLsGzEmuc9KMyEITuqCb5E8E",
+          "expires_at": 1797131745,
+          "model": "gpt-live-1",
+          "instructions": "You are a meeting assistant. Reply to the caller in one short sentence.",
+          "audio": {
+            "output": {
+              "voice": "marin"
+            },
+            "format": {
+              "type": "audio/pcm",
+              "rate": 16000
+            }
+          },
+          "delegation": {
+            "type": "client"
+          },
+          "status": "active",
+          "speech_eagerness": "medium",
+          "input": []
+        }
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 2,
+        "bytes": 6400,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.input_transcript.delta",
+        "start_ms": 800,
+        "end_ms": 1000,
+        "delta": " Hello",
+        "event_id": "event_EuSTjCWlFZ4i91Jr3v9Cu"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.input_transcript.delta",
+        "start_ms": 1400,
+        "end_ms": 1600,
+        "delta": ", welcome",
+        "event_id": "event_EuSTkMWpQN65ljRSOvW1S"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.input_transcript.delta",
+        "start_ms": 1600,
+        "end_ms": 1800,
+        "delta": " to the",
+        "event_id": "event_EuSTkQQc3qy2e640IBAFO"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_transcript.delta",
+        "start_ms": 2000,
+        "end_ms": 2200,
+        "delta": " Thanks,",
+        "event_id": "event_EuSTlM2Nu7UFBcG2FOsJO"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.input_transcript.delta",
+        "start_ms": 2200,
+        "end_ms": 2400,
+        "delta": " meeting",
+        "event_id": "event_EuSTlas606xMcJBIvHR7O"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_transcript.delta",
+        "start_ms": 2200,
+        "end_ms": 2400,
+        "delta": " I’m",
+        "event_id": "event_EuSTlu5N9kvd8OoSNAplg"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_transcript.delta",
+        "start_ms": 2400,
+        "end_ms": 2600,
+        "delta": " here",
+        "event_id": "event_EuSTlzIswaN8uKtR2kKzH"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.input_transcript.delta",
+        "start_ms": 3000,
+        "end_ms": 3200,
+        "delta": " Today",
+        "event_id": "event_EuSTmiZWG97CPrPzLGYIl"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.input_transcript.delta",
+        "start_ms": 3400,
+        "end_ms": 3600,
+        "delta": " we will",
+        "event_id": "event_EuSTmS8quiK1sq6pduuYC"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.input_transcript.delta",
+        "start_ms": 4000,
+        "end_ms": 4200,
+        "delta": " discuss the",
+        "event_id": "event_EuSTnnH88JwSLDhyQwnpV"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.input_transcript.delta",
+        "start_ms": 4600,
+        "end_ms": 4800,
+        "delta": " project",
+        "event_id": "event_EuSTnlmd71nQsMjDSPmKY"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 1666,
+        "silence": false
+      }
+    },
+    {
+      "receive": {
+        "type": "session.input_transcript.delta",
+        "start_ms": 5200,
+        "end_ms": 5400,
+        "delta": " timeline",
+        "event_id": "event_EuSToY33RbynYt2Dp2zsp"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.input_transcript.delta",
+        "start_ms": 5400,
+        "end_ms": 5600,
+        "delta": " and",
+        "event_id": "event_EuSToEVzMgDdqjZzwA9ef"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.input_transcript.delta",
+        "start_ms": 6200,
+        "end_ms": 6400,
+        "delta": " deliverables",
+        "event_id": "event_EuSTpwc3rQYJpTt4kgUkD"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_transcript.delta",
+        "start_ms": 6200,
+        "end_ms": 6400,
+        "delta": " Got it",
+        "event_id": "event_EuSTpLZZsknay3XUItlli"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_transcript.delta",
+        "start_ms": 6400,
+        "end_ms": 6600,
+        "delta": "—let",
+        "event_id": "event_EuSTpvGI8lBtNFpbcqBvD"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_transcript.delta",
+        "start_ms": 6600,
+        "end_ms": 6800,
+        "delta": "'s get",
+        "event_id": "event_EuSTpZfVDUqArRpOaMBAL"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_transcript.delta",
+        "start_ms": 6800,
+        "end_ms": 7000,
+        "delta": " started.",
+        "event_id": "event_EuSTpRfiPm0hQfIivw6KH"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_EuSTxe2cKEvxe6VRkTsC2",
+        "type": "session.usage.updated",
+        "context_window": {
+          "usage_ratio": 0.009578125
+        },
+        "usage": {
+          "seconds": 14
+        }
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 3,
+        "bytes": 9600,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 2,
+        "bytes": 6400,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 3200,
+        "silence": true
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "send": {
+        "type": "session.close",
+        "event_id": "evt_close"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "type": "session.output_audio.delta",
+        "delta": "AAAA"
+      }
+    },
+    {
+      "receive": {
+        "event_id": "event_EuSU1G2wraIpowI2Q3Bcb",
+        "type": "session.closed",
+        "reason": "close_requested",
+        "session": {
+          "id": "live_u7_EuSThp3oMLsGzEmuc9KMyEITuqCb5E8E",
+          "expires_at": 1797131745,
+          "model": "gpt-live-1",
+          "instructions": "You are a meeting assistant. Reply to the caller in one short sentence.",
+          "audio": {
+            "output": {
+              "voice": "marin"
+            },
+            "format": {
+              "type": "audio/pcm",
+              "rate": 16000
+            }
+          },
+          "delegation": {
+            "type": "client"
+          },
+          "status": "active",
+          "speech_eagerness": "medium",
+          "input": []
+        },
+        "usage": {
+          "seconds": 18
+        },
+        "client_event_id": "evt_close"
+      }
+    },
+    {
+      "close": {
+        "by": "server",
+        "code": 1006,
+        "reason": ""
+      }
+    }
+  ],
+  "scrubbed": ["session.output_audio.delta.delta"]
+}

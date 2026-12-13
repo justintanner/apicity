@@ -4549,6 +4549,20 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
   ...rows(
     "openai",
     {
+      kind: "accrual",
+      unit: "seconds",
+      reason:
+        "WebSocket session: GPT-Live voice accrues per second at the active rate while the session runs (standby is WebRTC-only), and session.closed states usage.seconds; backend Responses calls bill separately",
+      source: {
+        url: "https://developers.openai.com/api/docs/guides/voice-latency-cost",
+        asOf: "2026-12-13",
+      },
+    },
+    ["WS v1.live.sessions"]
+  ),
+  ...rows(
+    "openai",
+    {
       kind: "free",
       reason:
         "Mints an ephemeral token; the session it opens bills on the socket",

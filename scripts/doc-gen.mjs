@@ -1170,6 +1170,12 @@ const PROVIDER_NOTES = new Map([
       "session from a WebRTC SDP offer, or places an outbound SIP call, and",
       "resolves to `session.id` plus the SDP answer. A WebRTC create bills 15",
       "seconds of voice at initialization, credited once the session runs.",
+      "Over the primary WebSocket, `openai.ws.v1.live.sessions({ onEvent })`",
+      "(or `connectOpenAiLive` from `@apicity/openai/realtime`) opens",
+      "`wss://api.openai.com/v1/live/sessions`: `send()` `session.start`",
+      "(model, `audio.format`, voice, delegation), wait for `session.started`,",
+      "stream base64 audio with `session.input_audio.append`, and end with",
+      "`session.close`, whose `session.closed` event carries `usage.seconds`.",
     ].join(" "),
   ],
   [

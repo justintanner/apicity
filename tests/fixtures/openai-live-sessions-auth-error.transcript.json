@@ -1,0 +1,22 @@
+{
+  "source": "wss://api.openai.com/v1/live/sessions",
+  "capturedOn": "2026-12-13",
+  "model": null,
+  "audio": null,
+  "handshake": {
+    "status": 401,
+    "code": "invalid_api_key",
+    "message": "Live handshake failed with HTTP 401: Incorrect API key provided: sk-inval*********robe. You can find your API key at https://platform.openai.com/account/api-keys.",
+    "body": {
+      "error": {
+        "message": "Incorrect API key provided: sk-inval*********robe. You can find your API key at https://platform.openai.com/account/api-keys.",
+        "type": "invalid_request_error",
+        "code": "invalid_api_key",
+        "param": null
+      },
+      "status": 401
+    }
+  },
+  "timeline": [],
+  "scrubbed": []
+}

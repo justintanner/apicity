@@ -1919,6 +1919,7 @@ wavespeed	api.v3.bytedance.seedreamV5p5.layerDecomposition	POST	prohibitive	Bill
 wavespeed	api.v3.elevenlabs.elevenV4	POST	expensive	Text-to-speech lists at $0.080 per 1,000 characters ($0.00008–$0.800 across 1–10,000 characters)
 wavespeed	api.v3.elevenlabs.elevenV4Turbo	POST	expensive	Text-to-speech lists at $0.040 per 1,000 characters ($0.00004–$0.400 across 1–10,000 characters)
 wavespeed	api.v3.elevenlabs.music	POST	prohibitive	Music generation lists at $0.010/s prorated by music_length_ms ($0.050 for 5 s, $0.100 default 10 s, up to $3.000 for 300 s)
+wavespeed	api.v3.elevenlabs.musicV2	POST	prohibitive	Music generation lists at $0.750 per started minute of music_length_ms ($0.750 for 3-60 s, up to $7.500 for 600 s)
 wavespeed	api.v3.elevenlabs.scribeV2	POST	expensive	Speech-to-text lists at $0.010/min ($0.012/min with keyterms), billed proportionally with a 60 min cap ($0.600/$0.720)
 wavespeed	api.v3.elevenlabs.scribeV3	POST	expensive	Speech-to-text lists at $0.010/min ($0.012/min with keyterms), 10 s minimum ($0.001667/$0.002) and 60 min cap ($0.600/$0.720)
 wavespeed	api.v3.google.gemini3p8Flash.textToSpeech	POST	prohibitive	Text-to-speech lists at $0.050 per 1,000 billable characters with a 1,000-character minimum ($0.050–$0.500 for one speaker); a dialogue of up to 100 turns bills every turn and can list above $1

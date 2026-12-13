@@ -1212,6 +1212,12 @@ describe("apicity frontier", () => {
     expect(table).toMatch(
       /^10\s+Eleven Music v2\s+1007\s+fal\s+elevenlabs\.music\.v2\s+-\s+0\.6 USD\/generation\s+no$/m
     );
+    expect(table).toMatch(
+      /^10\s+Eleven Music v2\s+1007\s+wavespeed\s+api\.v3\.elevenlabs\.musicV2\s+-\s+0\.75 USD\/generation\s+no$/m
+    );
+    expect(table).toContain(
+      "Eleven Music v2: music_length_ms is required (3,000-600,000 ms) and billed $0.75 per started minute."
+    );
     expect(table).toContain(
       "not yet in apicity: ACE Music v1, Migu Music v1.0"
     );
@@ -1267,6 +1273,7 @@ describe("apicity frontier", () => {
       "Lyria 3 Pro",
       "Lyria 3 Pro",
       "Eleven Music v2.5",
+      "Eleven Music v2",
       "Eleven Music v2",
       "Eleven Music v2",
     ]);
@@ -1377,6 +1384,15 @@ describe("apicity frontier", () => {
       dotPath: "elevenlabs.music.v2",
       price: { unit: "generations", min: 0.6, max: 0.6 },
     });
+    expect(envelope.data[14]).toMatchObject({
+      rank: 10,
+      model: "Eleven Music v2",
+      elo: 1007,
+      provider: "wavespeed",
+      dotPath: "api.v3.elevenlabs.musicV2",
+      note: "music_length_ms is required (3,000-600,000 ms) and billed $0.75 per started minute.",
+      price: { unit: "generations", min: 0.75, max: 0.75 },
+    });
   });
 
   it("prints music-instrumental in a table and JSON, naming the unmapped models", async () => {
@@ -1439,6 +1455,9 @@ describe("apicity frontier", () => {
     expect(table).toMatch(
       /^8\s+Eleven Music v2\s+1007\s+fal\s+elevenlabs\.music\.v2\s+-\s+0\.6 USD\/generation\s+no$/m
     );
+    expect(table).toMatch(
+      /^8\s+Eleven Music v2\s+1007\s+wavespeed\s+api\.v3\.elevenlabs\.musicV2\s+-\s+0\.75 USD\/generation\s+no$/m
+    );
     expect(table).toContain(
       "not yet in apicity: Stable Audio 3 Large, MiniMax Music 2.5+"
     );
@@ -1453,6 +1472,9 @@ describe("apicity frontier", () => {
     );
     expect(table).toContain(
       "Eleven Music v2: Set force_instrumental to true; without it the track may include vocals. Billed per output minute, rounded up."
+    );
+    expect(table).toContain(
+      "Eleven Music v2: Set force_instrumental to true (WaveSpeed defaults it to false); music_length_ms is required (3,000-600,000 ms) and billed $0.75 per started minute."
     );
 
     const json = capture();
@@ -1493,6 +1515,7 @@ describe("apicity frontier", () => {
       "Eleven Music",
       "Eleven Music",
       "Eleven Music",
+      "Eleven Music v2",
       "Eleven Music v2",
       "Eleven Music v2",
     ]);
@@ -1595,6 +1618,15 @@ describe("apicity frontier", () => {
       dotPath: "elevenlabs.music.v2",
       note: "Set force_instrumental to true; without it the track may include vocals. Billed per output minute, rounded up.",
       price: { unit: "generations", min: 0.6, max: 0.6 },
+    });
+    expect(envelope.data[15]).toMatchObject({
+      rank: 8,
+      model: "Eleven Music v2",
+      elo: 1007,
+      provider: "wavespeed",
+      dotPath: "api.v3.elevenlabs.musicV2",
+      note: "Set force_instrumental to true (WaveSpeed defaults it to false); music_length_ms is required (3,000-600,000 ms) and billed $0.75 per started minute.",
+      price: { unit: "generations", min: 0.75, max: 0.75 },
     });
   });
 

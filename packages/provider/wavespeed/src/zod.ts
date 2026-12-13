@@ -3550,6 +3550,60 @@ export const WaveSpeedElevenlabsMusicRequestSchema = z.object({
     ),
 });
 
+// elevenlabs/music-v2, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/elevenlabs/music-v2, read
+// 2026-12-11 and re-verified 2026-12-13). `music_length_ms` (integer
+// 3,000–600,000 ms, catalog default 30,000 ms, required by the published
+// schema) is the sole price input: $0.75 per started minute, the requested
+// length rounded up to the next whole minute with a one-minute minimum ($0.75
+// at 3,000–60,000 ms, $1.50 at 60,001–120,000 ms, $7.50 at 600,000 ms). Free
+// /api/v3/model/price quotes refused out-of-range, non-integer, string, and
+// null `music_length_ms` with HTTP 400 and accepted 3,500 ms (the catalog's
+// 1,000 ms `step` is a UI slider hint, not a bound). Non-pricing fields
+// (`prompt`, `force_instrumental`, `output_format`) are not validated by the
+// quote endpoint.
+export const WaveSpeedElevenlabsMusicV2RequestSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .max(4100)
+    .describe(
+      "Describe the genre, mood, instruments, vocals and optional lyrics of the music to generate. Maximum 4,100 characters."
+    ),
+  music_length_ms: z
+    .number()
+    .int()
+    .min(3000)
+    .max(600000)
+    .describe(
+      "Requested music duration in milliseconds (3,000–600,000; 30,000 = 30 seconds). Billed at $0.75 per started minute (rounded up, one-minute minimum). WaveSpeed default: 30000."
+    ),
+  force_instrumental: z
+    .boolean()
+    .optional()
+    .describe(
+      "If true, guarantees instrumental music without vocals. If false, vocals depend on the prompt. WaveSpeed default: false."
+    ),
+  output_format: z
+    .enum([
+      "mp3_22050_32",
+      "mp3_24000_48",
+      "mp3_44100_32",
+      "mp3_44100_64",
+      "mp3_44100_96",
+      "mp3_44100_128",
+      "mp3_44100_192",
+      "mp3_48000_128",
+      "mp3_48000_192",
+      "mp3_48000_240",
+      "mp3_48000_320",
+    ])
+    .optional()
+    .describe(
+      "MP3 output format, written as codec_sample_rate_bitrate. WaveSpeed default: `mp3_48000_192` (48 kHz, 192 kbps)."
+    ),
+});
+
 // heygen/voice, from WaveSpeed's model schema
 // (GET /center/default/api/v1/model_schema/heygen/voice, read 2026-12-11 and
 // re-verified 2026-12-12). Free /api/v3/model/price quotes confirmed `text` is

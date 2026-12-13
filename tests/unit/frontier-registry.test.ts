@@ -2980,6 +2980,12 @@ describe("frontier music snapshots", () => {
         dotPath: "elevenlabs.music.v2",
         pricingKey: "elevenlabs/music/v2",
       },
+      {
+        provider: "wavespeed",
+        dotPath: "api.v3.elevenlabs.musicV2",
+        pricingKey: "elevenlabs/music-v2",
+        note: "music_length_ms is required (3,000-600,000 ms) and billed $0.75 per started minute.",
+      },
     ]);
     // Eleven Music, with no version, is the original model, released on
     // 2025-08-05 by the Artificial Analysis page: music_v1. fal serves the
@@ -3053,6 +3059,15 @@ describe("frontier music snapshots", () => {
         pricingKey: "elevenlabs/music/v2",
         note: `${FORCE_INSTRUMENTAL} Billed per output minute, rounded up.`,
       },
+      // WaveSpeed serves elevenlabs/music-v2, where force_instrumental
+      // defaults to false and the required music_length_ms (3,000-600,000 ms)
+      // bills $0.75 per started minute.
+      {
+        provider: "wavespeed",
+        dotPath: "api.v3.elevenlabs.musicV2",
+        pricingKey: "elevenlabs/music-v2",
+        note: "Set force_instrumental to true (WaveSpeed defaults it to false); music_length_ms is required (3,000-600,000 ms) and billed $0.75 per started minute.",
+      },
     ]);
     expect(
       Object.keys(
@@ -3069,6 +3084,21 @@ describe("frontier music snapshots", () => {
         pricingKey: "elevenlabs/music/v2",
       })
     ).toMatchObject({ unit: "generations", min: 0.6, max: 0.6 });
+    expect(
+      Object.keys(
+        (zodToJsonSchema(
+          resolveEndpointFn(wavespeed, "POST", "api.v3.elevenlabs.musicV2")
+            ?.schema as ZodType
+        ).properties ?? {}) as JsonSchema
+      )
+    ).toContain("force_instrumental");
+    expect(
+      frontierPrice({
+        provider: "wavespeed",
+        dotPath: "api.v3.elevenlabs.musicV2",
+        pricingKey: "elevenlabs/music-v2",
+      })
+    ).toMatchObject({ unit: "generations", min: 0.75, max: 0.75 });
   });
 
   it("maps Lyria 3.5 and Suno v6 on both boards and keeps other versions unmapped", () => {
@@ -4211,6 +4241,10 @@ describe("frontier generated registry", () => {
     expect(musicSection).toContain("fal `falAi.lyria3.pro`");
     expect(musicSection).toContain("wavespeed `api.v3.google.lyria3Pro.music`");
     expect(musicSection).toContain("wavespeed `api.v3.google.lyria3p5.music`");
+    expect(musicSection).toContain("wavespeed `api.v3.elevenlabs.musicV2`");
+    expect(musicSection).toContain(
+      "| 0.0025 USD/s, 0.6 USD/generation, 0.75 USD/generation "
+    );
     expect(musicSection).toContain("| 0.1 USD/generation, 0.1 USD/generation ");
     expect(musicSection).toContain(
       "| 0.08 USD/generation, 0.08 USD/generation "
@@ -4796,6 +4830,8 @@ describe("frontier metrics, scores and transport", () => {
       ],
       ["music-vocal", "wavespeed", "api.v3.google.lyria3p5.music", true],
       ["music-instrumental", "wavespeed", "api.v3.google.lyria3p5.music", true],
+      ["music-vocal", "wavespeed", "api.v3.elevenlabs.musicV2", true],
+      ["music-instrumental", "wavespeed", "api.v3.elevenlabs.musicV2", true],
       ["music-instrumental", "fal", "elevenlabs.music.v2p5", true],
       ["music-instrumental", "kie", "api.v1.generate.addInstrumental", true],
       ["music-instrumental", "openai", "v1.audio.speech", false],

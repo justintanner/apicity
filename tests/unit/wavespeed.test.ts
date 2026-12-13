@@ -30,6 +30,7 @@ import {
   WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequestSchema,
   WaveSpeedElevenlabsElevenV4RequestSchema,
   WaveSpeedElevenlabsElevenV4TurboRequestSchema,
+  WaveSpeedElevenlabsMusicRequestSchema,
   WaveSpeedElevenlabsScribeV3RequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequestSchema,
@@ -4143,6 +4144,150 @@ describe("wavespeed google/nano-banana-3/upscale", () => {
       ["image as an array", { image: [RECORDED.image] }],
       ["unsupported output_format", { ...RECORDED, output_format: "webp" }],
       ["resolution as a number", { ...RECORDED, resolution: 4 }],
+    ] as const) {
+      expect(schema.safeParse(payload).success, label).toBe(false);
+    }
+  });
+});
+
+describe("wavespeed elevenlabs/music", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/elevenlabs-music-2026-12-13.json",
+      "utf8"
+    )
+  ) as {
+    request_schema: {
+      required: string[];
+      "x-order-properties": string[];
+      properties: {
+        prompt: { maxLength: number };
+        music_length_ms: { minimum: number; maximum: number; default: number };
+        force_instrumental: { default: boolean };
+        output_format: { enum: string[]; default: string };
+      };
+    };
+    refused: {
+      case: string;
+      music_length_ms: unknown;
+      status: number;
+    }[];
+  };
+  const catalog = evidence.request_schema;
+  const schema = WaveSpeedElevenlabsMusicRequestSchema;
+  const RECORDED = {
+    prompt: "Calm piano",
+    music_length_ms: 5000,
+    force_instrumental: true,
+  };
+
+  it("adds music to api.v3.elevenlabs and matches the published schema", async () => {
+    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
+    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
+
+    expect(Object.keys(wavespeed.api.v3.elevenlabs)).toContain("music");
+    const music = wavespeed.api.v3.elevenlabs.music;
+    expect(music.schema).toBe(schema);
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(
+      Object.entries(schema.shape)
+        .filter(([, field]) => !field.safeParse(undefined).success)
+        .map(([key]) => key)
+    ).toEqual(catalog.required);
+    expect(catalog.properties.prompt.maxLength).toBe(4096);
+    expect(catalog.properties.music_length_ms).toMatchObject({
+      minimum: 5000,
+      maximum: 300000,
+      default: 10000,
+    });
+    expect(catalog.properties.force_instrumental.default).toBe(true);
+    expect(catalog.properties.output_format).toMatchObject({
+      default: "mp3_standard",
+      enum: [
+        "mp3_standard",
+        "mp3_high_quality",
+        "wav_16khz",
+        "wav_22khz",
+        "wav_24khz",
+        "wav_cd_quality",
+      ],
+    });
+    expect(schema.parse(RECORDED)).toEqual(RECORDED);
+
+    await music(RECORDED);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].url).toBe(
+      "https://api.wavespeed.ai/api/v3/elevenlabs/music"
+    );
+    expect(requests[0].init.method).toBe("POST");
+    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
+  });
+
+  it("refuses the music_length_ms inputs the price endpoint refused", () => {
+    expect(evidence.refused).toHaveLength(8);
+    for (const item of evidence.refused) {
+      expect(item.status, item.case).toBe(400);
+      expect(
+        schema.safeParse({
+          prompt: "Calm piano",
+          music_length_ms: item.music_length_ms,
+        }).success,
+        item.case
+      ).toBe(false);
+    }
+  });
+
+  it("accepts documented bounds and output formats, and rejects invalid payloads", () => {
+    expect(schema.safeParse({ prompt: "Calm piano" }).success).toBe(true);
+    expect(schema.safeParse({ prompt: "a".repeat(4096) }).success).toBe(true);
+    for (const output_format of catalog.properties.output_format.enum) {
+      expect(
+        schema.safeParse({
+          prompt: "Calm piano",
+          music_length_ms: 5000,
+          force_instrumental: false,
+          output_format,
+        }).success,
+        output_format
+      ).toBe(true);
+    }
+    expect(
+      schema.safeParse({
+        prompt: "Calm piano",
+        music_length_ms: 300000,
+        force_instrumental: true,
+        output_format: "wav_cd_quality",
+      }).success
+    ).toBe(true);
+
+    for (const [label, payload] of [
+      ["missing prompt", {}],
+      ["prompt over 4096 chars", { prompt: "a".repeat(4097) }],
+      [
+        "music_length_ms below 5000",
+        { prompt: "Calm piano", music_length_ms: 4999 },
+      ],
+      [
+        "music_length_ms above 300000",
+        { prompt: "Calm piano", music_length_ms: 300001 },
+      ],
+      [
+        "non-integer music_length_ms",
+        { prompt: "Calm piano", music_length_ms: 5000.5 },
+      ],
+      [
+        "string music_length_ms",
+        { prompt: "Calm piano", music_length_ms: "5000" },
+      ],
+      ["null music_length_ms", { prompt: "Calm piano", music_length_ms: null }],
+      [
+        "non-boolean force_instrumental",
+        { prompt: "Calm piano", force_instrumental: "true" },
+      ],
+      [
+        "off-list output_format",
+        { prompt: "Calm piano", output_format: "ogg" },
+      ],
     ] as const) {
       expect(schema.safeParse(payload).success, label).toBe(false);
     }

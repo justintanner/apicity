@@ -3457,6 +3457,52 @@ export const WaveSpeedElevenlabsElevenV4RequestSchema = z.object(
   WaveSpeedElevenlabsElevenV4TurboRequestSchema.shape
 );
 
+// elevenlabs/music, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/elevenlabs/music, read 2026-12-11
+// and re-verified 2026-12-13). `music_length_ms` (integer 5,000–300,000 ms,
+// default 10,000 ms) is the sole price input ($0.01/s prorated to the exact
+// millisecond, no rounding: $0.05 at 5,000 ms, $0.10 at 10,000 ms, $3.00 at
+// 300,000 ms); free /api/v3/model/price quotes refused out-of-range,
+// non-integer, string, and null `music_length_ms` with HTTP 400. Non-pricing
+// fields (`prompt`, `force_instrumental`, `output_format`) are not validated
+// by the quote endpoint.
+export const WaveSpeedElevenlabsMusicRequestSchema = z.object({
+  prompt: z
+    .string()
+    .max(4096)
+    .describe(
+      "Text description of the music you want to generate. Maximum 4,096 characters."
+    ),
+  music_length_ms: z
+    .number()
+    .int()
+    .min(5000)
+    .max(300000)
+    .optional()
+    .describe(
+      "Target duration in milliseconds (5,000–300,000 ms, i.e., 5 seconds to 5 minutes). Billed at $0.01/s prorated to the exact millisecond. WaveSpeed default: 10000."
+    ),
+  force_instrumental: z
+    .boolean()
+    .optional()
+    .describe(
+      "Generate instrumental music without vocals. WaveSpeed default: true."
+    ),
+  output_format: z
+    .enum([
+      "mp3_standard",
+      "mp3_high_quality",
+      "wav_16khz",
+      "wav_22khz",
+      "wav_24khz",
+      "wav_cd_quality",
+    ])
+    .optional()
+    .describe(
+      "Audio output format and quality. WaveSpeed default: `mp3_standard`."
+    ),
+});
+
 // heygen/voice, from WaveSpeed's model schema
 // (GET /center/default/api/v1/model_schema/heygen/voice, read 2026-12-11 and
 // re-verified 2026-12-12). Free /api/v3/model/price quotes confirmed `text` is

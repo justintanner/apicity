@@ -34,6 +34,7 @@ import type {
   WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequest,
   WaveSpeedElevenlabsElevenV4Request,
   WaveSpeedElevenlabsElevenV4TurboRequest,
+  WaveSpeedElevenlabsMusicRequest,
   WaveSpeedElevenlabsScribeV3Request,
   WaveSpeedMurekaAiMurekaV9GenerateBgmRequest,
   WaveSpeedMurekaAiMurekaV9GenerateSongRequest,
@@ -142,6 +143,7 @@ import {
   WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequestSchema,
   WaveSpeedElevenlabsElevenV4RequestSchema,
   WaveSpeedElevenlabsElevenV4TurboRequestSchema,
+  WaveSpeedElevenlabsMusicRequestSchema,
   WaveSpeedElevenlabsScribeV3RequestSchema,
   WaveSpeedMurekaAiMurekaV9GenerateBgmRequestSchema,
   WaveSpeedMurekaAiMurekaV9GenerateSongRequestSchema,
@@ -2152,6 +2154,22 @@ export function createWaveSpeed(
               );
             },
             { schema: WaveSpeedElevenlabsElevenV4TurboRequestSchema }
+          ),
+          // POST https://api.wavespeed.ai/api/v3/elevenlabs/music
+          // Docs: https://wavespeed.ai/models/elevenlabs/music
+          music: Object.assign(
+            async (
+              body: WaveSpeedElevenlabsMusicRequest,
+              signal?: AbortSignal
+            ) => {
+              return request<WaveSpeedPredictionResponse>(
+                "POST",
+                "/api/v3/elevenlabs/music",
+                body,
+                signal
+              );
+            },
+            { schema: WaveSpeedElevenlabsMusicRequestSchema }
           ),
           // POST https://api.wavespeed.ai/api/v3/elevenlabs/scribe-v3
           // Docs: https://wavespeed.ai/models/elevenlabs/scribe-v3

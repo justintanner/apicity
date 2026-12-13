@@ -689,6 +689,7 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "wavespeed POST api.v3.elevenlabs.elevenV4": "elevenlabs/eleven-v4",
   "wavespeed POST api.v3.elevenlabs.elevenV4Turbo":
     "elevenlabs/eleven-v4-turbo",
+  "wavespeed POST api.v3.elevenlabs.music": "elevenlabs/music",
   "wavespeed POST api.v3.elevenlabs.scribeV3": "elevenlabs/scribe-v3",
   "wavespeed POST api.v3.google.geminiOmni1p1Flash.imageToVideo":
     "google/gemini-omni-1.1-flash/image-to-video",

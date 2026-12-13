@@ -3090,6 +3090,12 @@ export const FRONTIER = {
             pricingKey: "fal-ai/elevenlabs/music",
             note: "Set force_instrumental to true; without it the track may include vocals. Billed per output minute, rounded up.",
           },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.elevenlabs.music",
+            pricingKey: "elevenlabs/music",
+            note: "Leave force_instrumental at its default, true (setting it to false allows vocals); billed per second via music_length_ms (5,000-300,000 ms, default 10,000 ms).",
+          },
         ],
       },
       {

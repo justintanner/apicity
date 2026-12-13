@@ -31,7 +31,7 @@ const wavespeed = createWaveSpeed({ apiKey: process.env.WAVESPEED_API_KEY! });
 
 ## API Reference
 
-104 endpoints across 18 groups. Each method mirrors an upstream URL path.
+105 endpoints across 18 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -598,6 +598,23 @@ Cost tier: <code>expensive</code>
 
 ```typescript
 const res = await wavespeed.api.v3.elevenlabs.elevenV4Turbo({ /* ... */ });
+```
+
+Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>wavespeed.api.v3.elevenlabs.music</code></b></summary>
+
+<code>POST https://api.wavespeed.ai/api/v3/elevenlabs/music</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://wavespeed.ai/models/elevenlabs/music)
+
+```typescript
+const res = await wavespeed.api.v3.elevenlabs.music({ /* ... */ });
 ```
 
 Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)

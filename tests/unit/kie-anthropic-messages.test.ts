@@ -94,4 +94,30 @@ describe("anthropic.v1.messages request schema (REQ-002)", () => {
       }).success
     ).toBe(true);
   });
+
+  it("accepts output_config effort and format, nullable, with a closed effort enum", () => {
+    for (const effort of ["low", "medium", "high", "xhigh", "max", null]) {
+      expect(
+        parse({ thinking: { type: "adaptive" }, output_config: { effort } })
+          .success
+      ).toBe(true);
+    }
+    expect(
+      parse({
+        output_config: {
+          format: {
+            type: "json_schema",
+            schema: { type: "object", properties: {} },
+          },
+        },
+      }).success
+    ).toBe(true);
+    expect(parse({ output_config: { format: null } }).success).toBe(true);
+    expect(parse({ output_config: {} }).success).toBe(true);
+    expect(parse({ output_config: { effort: "extreme" } }).success).toBe(false);
+    expect(parse({ output_config: { effort: "LOW" } }).success).toBe(false);
+    expect(
+      parse({ output_config: { format: { type: "json_object" } } }).success
+    ).toBe(false);
+  });
 });

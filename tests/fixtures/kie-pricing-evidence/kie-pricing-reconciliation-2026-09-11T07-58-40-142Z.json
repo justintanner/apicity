@@ -1820,7 +1820,7 @@
       "endpoints": "scripts/endpoint-docs.tsv"
     },
     "hashes": {
-      "packages/provider/kie/src/zod.ts": "sha256:273095b59e9dbaf43ffab910f026c89591de732336605b639f65cc81f20c67a0",
+      "packages/provider/kie/src/zod.ts": "sha256:8d34e86471c332118ac2d1a08202bb07164d473e6063cc788bd40614272a9a0e",
       "packages/provider/kie/src/model-schemas.ts": "sha256:d30cbb460f9ff038f9ac6b325351988a3d2d9a085c7e8d8a2a3c531819380ba7",
       "packages/provider/kie/src/kie.ts": "sha256:d164f1e2ed14ba1c7126554cc7e28fcbbb4f6f81db2fbc609b3588d05ad5a763",
       "packages/provider/cost/src/pricing/kie.ts": "sha256:b0f37f77ead244976c1dd78220d35b4e7461b16cd9676d1db067ff09daa0419f",

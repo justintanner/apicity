@@ -129,13 +129,8 @@ call them. There is no MCP server: [MCP.md](MCP.md).
 
 ## Development
 
-```bash
-pnpm install
-pnpm run build
-pnpm run test:run
-```
-
-[CONTRIBUTING.md](CONTRIBUTING.md) has the gates, the provider loop and the
+Run `pnpm install`, `pnpm run build`, then `pnpm run test:run`.
+[CONTRIBUTING.md](CONTRIBUTING.md) covers the gates, the provider loop and the
 [recording rules](CONTRIBUTING.md#recording-rules).
 
 ## Status

@@ -23,6 +23,10 @@ const wan27ImageSource = { ...source, asOf: "2026-07-22" };
 const wan27VideoSource = { ...source, asOf: "2026-11-05" };
 const wan27I2vSource = { ...source, asOf: "2026-11-30" };
 const wan30VideoSource = { ...source, asOf: "2026-11-21" };
+const happyWanVideoSource = {
+  url: "https://www.alibabacloud.com/help/en/model-studio/happywan",
+  asOf: "2026-12-14",
+};
 
 // Speech synthesis — Qwen-Audio-TTS Flash (`qwen-audio-3.1-tts-flash`) over
 // /api/v1/services/audio/tts/SpeechSynthesizer bills separately on input and
@@ -180,6 +184,94 @@ const wan30Video = (
   source: wan30VideoSource,
 });
 
+// HappyWan (`happywan`) bills output seconds, plus reference-video seconds
+// when any are passed, at the output resolution. Omitted duration means -1
+// (the model picks a length in [2, 45]). International (Singapore) is the
+// bundled column. China (Beijing) and Global publish 0.041256 / 0.082513 /
+// 0.165025 per second and are not quoted here, matching the other media rows.
+const happyWanOutputSeconds = (
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined => {
+  const duration = asObject(p.parameters)?.duration;
+  if (duration === undefined || duration === -1) {
+    const hinted = hintSeconds(hints);
+    return hinted !== undefined && hinted <= 45 ? hinted : undefined;
+  }
+  const d = asNumber(duration);
+  return d !== undefined && Number.isInteger(d) && d >= 2 && d <= 45
+    ? d
+    : undefined;
+};
+
+const happyWanHasVideoRef = (p: Record<string, unknown>): boolean => {
+  const media = asObject(p.input)?.media;
+  return (
+    Array.isArray(media) &&
+    media.some((m) => asObject(m)?.type === "reference_video")
+  );
+};
+
+const happyWanVideo = (
+  model: string,
+  rates: Record<string, number>
+): ModelPricing => ({
+  kind: "perUnit",
+  unit: "seconds",
+  units: (p, hints) => {
+    const output = happyWanOutputSeconds(p, hints);
+    if (output === undefined) return undefined;
+    const media = asObject(p.input)?.media;
+    if (media !== undefined && !Array.isArray(media)) return undefined;
+    if (!happyWanHasVideoRef(p)) return output;
+    const input = hintInputSeconds(hints);
+    if (input === undefined || input > 45) return undefined;
+    return output + input;
+  },
+  warn: (p, hints) => {
+    const warnings: string[] = [];
+    const duration = asObject(p.parameters)?.duration;
+    const hinted = hintSeconds(hints);
+    if (duration === undefined || duration === -1) {
+      if (hinted === undefined) {
+        const chosen = duration === -1 ? "-1" : "defaults to -1 and";
+        warnings.push(
+          `alibaba '${model}': duration ${chosen} chooses length dynamically; pass costHints.durationSeconds`
+        );
+      } else if (hinted > 45) {
+        warnings.push(
+          `alibaba '${model}': costHints.durationSeconds ${hinted} is outside the published 2-45 s output range`
+        );
+      }
+    }
+    const media = asObject(p.input)?.media;
+    const needsInput =
+      happyWanHasVideoRef(p) || (media !== undefined && !Array.isArray(media));
+    if (needsInput) {
+      const input = hintInputSeconds(hints);
+      if (input === undefined) {
+        warnings.push(
+          `alibaba '${model}': reference_video clips bill their input seconds beside the output; pass their total seconds in costHints.inputDurationSeconds`
+        );
+      } else if (input > 45) {
+        warnings.push(
+          `alibaba '${model}': a ${input} s reference video exceeds the published 45 s input cap`
+        );
+      }
+    }
+    return warnings;
+  },
+  select: [
+    {
+      name: "resolution",
+      required: true,
+      pick: (p) => asString(asObject(p.parameters)?.resolution) ?? "1080P",
+    },
+  ],
+  rates,
+  source: happyWanVideoSource,
+});
+
 // DashScope image endpoints carry the batch count in `parameters.n`
 // (1-12 for wan2.7-image*, 1-6 for the qwen-image* family). Absent means a
 // single image. Alibaba bills per *successfully generated* image and does
@@ -315,6 +407,15 @@ export const alibaba: Record<string, ModelPricing> = {
     "480P": 0.068,
     "720P": 0.14,
     "1080P": 0.28,
+  }),
+
+  // Video — HappyWan (`happywan`), International (Singapore) list rates per
+  // second. China (Beijing) and the Global regions publish a lower column
+  // (0.041256 / 0.082513 / 0.165025) that this table does not quote.
+  happywan: happyWanVideo("happywan", {
+    "480P": 0.05,
+    "720P": 0.1,
+    "1080P": 0.2,
   }),
 
   // Speech recognition — Fun-ASR-Realtime over the inference WebSocket,

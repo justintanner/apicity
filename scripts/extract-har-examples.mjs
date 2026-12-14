@@ -327,6 +327,10 @@ const PREFERRED_RECORDING = {
   "nunchux::POST v1.videos.generations": "minimax-h3-fast-image-to-video",
   "nunchux::POST v2.bytedance.contents.generations.tasks":
     "seedance-2-5-flash-image-to-video",
+  // happywan's model id is shorter than wan3.0-video, so the smallest-payload
+  // rule would replace the published video-synthesis example.
+  "alibaba::POST api.v1.services.aigc.videoGeneration.videoSynthesis":
+    "wan-3-0-video",
 };
 
 // Curated overrides for accepted submits with unusable media (ac-fevz1c).

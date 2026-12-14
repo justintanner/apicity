@@ -157,16 +157,16 @@ const KIE_IMAGE_INPUT_FIELDS = [
 ] as const;
 
 const I2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Kung Fu Santa Preview", "Kung Fu Santa", 1175],
-  [2, "Dreamina Seedance 2.5", "ByteDance Seed", 1158],
-  [3, "MAGI-2", "Sand.ai", 1156],
-  [4, "Utopai X", "Utopai Studios", 1149],
-  [5, "Boreal-H3", "Creatify", 1140],
-  [6, "Dreamina Seedance 2.0", "ByteDance Seed", 1139],
-  [7, "Kling 4.0", "KlingAI", 1137],
-  [8, "MiniMax H3 (768p)", "MiniMax", 1133],
-  [9, "HeyGen Video 1", "HeyGen", 1127],
-  [10, "Dreamina Seedance 2.5 Flash (720p)", "ByteDance Seed", 1126],
+  [1, "HappyWan", "Alibaba", 1186],
+  [2, "Kung Fu Santa Preview", "Kung Fu Santa", 1186],
+  [3, "Dreamina Seedance 2.5", "ByteDance Seed", 1158],
+  [4, "MAGI-2", "Sand.ai", 1156],
+  [5, "Utopai X", "Utopai Studios", 1149],
+  [6, "Boreal-H3", "Creatify", 1140],
+  [7, "Dreamina Seedance 2.0", "ByteDance Seed", 1139],
+  [8, "Kling 4.0", "KlingAI", 1137],
+  [9, "MiniMax H3 (768p)", "MiniMax", 1133],
+  [10, "HeyGen Video 1", "HeyGen", 1127],
 ];
 
 /**
@@ -174,16 +174,16 @@ const I2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
  * Elos keep source order, the t2v model first.
  */
 const R2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Wan 3.0", "Alibaba", 1170],
-  [2, "MiniMax H3 (768p)", "MiniMax", 1161],
-  [3, "Dreamina Seedance 2.5", "ByteDance Seed", 1158],
-  [4, "MAGI-2", "Sand.ai", 1156],
-  [5, "Hyperflow H3", "Video Rebirth", 1155],
-  [6, "MiniMax H3 Max", "Fal", 1149],
-  [7, "Dreamina Seedance 2.0", "ByteDance Seed", 1139],
-  [8, "Kling 4.0", "KlingAI", 1137],
-  [9, "HeyGen Video 1", "HeyGen", 1127],
-  [10, "Dreamina Seedance 2.5 Flash (720p)", "ByteDance Seed", 1126],
+  [1, "HappyWan", "Alibaba", 1197],
+  [2, "Wan 3.0", "Alibaba", 1170],
+  [3, "MiniMax H3 (768p)", "MiniMax", 1161],
+  [4, "Dreamina Seedance 2.5", "ByteDance Seed", 1158],
+  [5, "MAGI-2", "Sand.ai", 1156],
+  [6, "Hyperflow H3", "Video Rebirth", 1155],
+  [7, "MiniMax H3 Max", "Fal", 1149],
+  [8, "Dreamina Seedance 2.0", "ByteDance Seed", 1139],
+  [9, "Kling 4.0", "KlingAI", 1137],
+  [10, "HeyGen Video 1", "HeyGen", 1127],
 ];
 const I2V_UNMAPPED = ["Kung Fu Santa Preview", "Utopai X", "Boreal-H3"];
 
@@ -473,7 +473,6 @@ const MACHGEN_IDS: Readonly<Record<string, string>> = {
   "Dreamina Seedance 2.5": "Seedance-2.5",
   "Dreamina Seedance 2.0": "Seedance-2.0",
   "Gemini Omni Flash 1.2": "Gemini-Omni-1.2-Flash",
-  "Dreamina Seedance 2.5 Flash (720p)": "Seedance-2.5-Flash",
 };
 
 /** The MachGen image ids per frontier model, on the same generate call. */
@@ -2123,10 +2122,10 @@ describe("frontier video snapshots", () => {
       );
 
     // MAGI-2 (1156) ahead of Dreamina Seedance 2.5 (1158).
-    const swapped = [entries[3], entries[2], ...entries.slice(4)];
+    const swapped = [entries[4], entries[3], ...entries.slice(5)];
     expect(
-      problemsFor([entries[0], entries[1], ...swapped]).some((problem) =>
-        problem.includes("best Elo down")
+      problemsFor([entries[0], entries[1], entries[2], ...swapped]).some(
+        (problem) => problem.includes("best Elo down")
       )
     ).toBe(true);
     // Equal Elos keep source order: with Hyperflow H3 tied at 1156 on t2v,
@@ -2277,7 +2276,6 @@ describe("frontier video snapshots", () => {
         "Dreamina Seedance 2.5",
         "Dreamina Seedance 2.0",
         "MiniMax H3 (768p)",
-        "Dreamina Seedance 2.5 Flash (720p)",
       ]),
     });
     expect(machgenRows(r2v.endpointMap)).toEqual({
@@ -2286,7 +2284,6 @@ describe("frontier video snapshots", () => {
         "MiniMax H3 (768p)",
         "Dreamina Seedance 2.5",
         "Dreamina Seedance 2.0",
-        "Dreamina Seedance 2.5 Flash (720p)",
       ]),
       "Hyperflow H3": [hyperflow],
     });
@@ -4004,7 +4001,7 @@ describe("frontier generated registry", () => {
       leaderboardId: "",
       sourceUrl:
         "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-      capturedOn: "2026-12-13",
+      capturedOn: "2026-12-14",
     });
     expect(frontier("video-editing")).toEqual(frontier("v2v"));
     // googleflow's omni-flash runs as Omni 1.2 Flash since Google retired
@@ -4358,11 +4355,11 @@ describe("frontier generated registry", () => {
       "reference-to-video is derived because no leaderboard"
     );
     expect(doc).toContain("leaderboard\nexists.");
-    expect(doc).toContain("image-to-video),\ncaptured 2026-12-13");
-    expect(doc).toContain("text-to-image),\ncaptured 2026-12-13");
-    expect(doc).toContain("editing),\ncaptured 2026-12-13");
-    expect(doc).toContain("text-to-video),\ncaptured 2026-12-13");
-    expect(doc).toContain("video-editing),\ncaptured 2026-12-13");
+    expect(doc).toContain("image-to-video),\ncaptured 2026-12-14");
+    expect(doc).toContain("text-to-image),\ncaptured 2026-12-14");
+    expect(doc).toContain("editing),\ncaptured 2026-12-14");
+    expect(doc).toContain("text-to-video),\ncaptured 2026-12-14");
+    expect(doc).toContain("video-editing),\ncaptured 2026-12-14");
     expect(doc).toContain("not yet in apicity");
     expect(doc).not.toMatch(/^, captured /m);
     for (const heading of [
@@ -4509,7 +4506,7 @@ describe("frontier generated registry", () => {
     expect(musicSection).toContain("force_instrumental");
     const derived = doc.slice(doc.indexOf("## reference-to-video"));
     expect(derived).toContain(
-      "[AA-Video-T2V v2.1](https://artificialanalysis.ai/video/leaderboard/text-to-video)\nand\n[AA-Video-I2V v2.1](https://artificialanalysis.ai/video/leaderboard/image-to-video),\ncaptured 2026-12-13. Derived:"
+      "[AA-Video-T2V v2.1](https://artificialanalysis.ai/video/leaderboard/text-to-video)\nand\n[AA-Video-I2V v2.1](https://artificialanalysis.ai/video/leaderboard/image-to-video),\ncaptured 2026-12-14. Derived:"
     );
     expect(doc).toContain("fal `minimax.h3.imageToVideo`");
     expect(doc).toContain("kie `minimax-h3/image-to-video`");

@@ -36,17 +36,18 @@ export type PolymarketClobL2HeaderSigner = (
   args: PolymarketClobL2HeaderArgs
 ) => Promise<PolymarketClobL2Headers> | PolymarketClobL2Headers;
 
-// Polymarket exposes three separate hosts for public data and the CLOB host
-// also serves authenticated trading/account endpoints. L2 credentials are
-// optional so public-read users can keep constructing a no-auth client.
 export const PolymarketBytes32HexSchema = z
   .string()
   .trim()
   .regex(
     /^0x[0-9a-fA-F]{64}$/,
     "Expected a 0x-prefixed 32-byte (64 hex chars) bytes32 value"
-  );
+  )
+  .toLowerCase();
 
+// Polymarket exposes three separate hosts for public data and the CLOB host
+// also serves authenticated trading/account endpoints. L2 credentials are
+// optional so public-read users can keep constructing a no-auth client.
 export const PolymarketOptionsSchema = z.object({
   gammaBaseURL: z.string().optional(),
   dataBaseURL: z.string().optional(),

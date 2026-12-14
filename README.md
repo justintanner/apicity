@@ -143,6 +143,12 @@ pnpm run test:run
 Pre-alpha. The packages publish together as `0.x` releases, and a release can
 change a schema, a command's output or a default: see the [changelog](CHANGELOG.md).
 
+## Credits
+
+- [@basedrick](https://github.com/basedrick): opt-in Polymarket CLOB V2 builder code ([#1037](https://github.com/justintanner/apicity/pull/1037))
+
+Based on [TetherAI](https://github.com/nbursa/TetherAI).
+
 ## License
 
-MIT. See [LICENSE](LICENSE). Based on [TetherAI](https://github.com/nbursa/TetherAI).
+MIT. See [LICENSE](LICENSE).

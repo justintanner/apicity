@@ -14,10 +14,11 @@ import {
 } from "./_helpers";
 import type { PolymarketOptions } from "./types";
 import { PolymarketError } from "./types";
-import type {
-  PolymarketClobPlaceOrderRequest,
-  PolymarketClobPostOrderRequest,
-  PolymarketClobSignedOrder,
+import {
+  PolymarketBytes32HexSchema,
+  type PolymarketClobPlaceOrderRequest,
+  type PolymarketClobPostOrderRequest,
+  type PolymarketClobSignedOrder,
 } from "./zod";
 
 const DEFAULT_CLOB_HOST = "https://clob.polymarket.com";
@@ -28,7 +29,6 @@ const CTF_EXCHANGE_V2_DOMAIN_NAME = "Polymarket CTF Exchange";
 const CTF_EXCHANGE_V2_DOMAIN_VERSION = "2";
 const BYTES32_ZERO =
   "0x0000000000000000000000000000000000000000000000000000000000000000";
-const BYTES32_HEX_RE = /^0x[0-9a-fA-F]{64}$/;
 const ORDER_TYPE_STRING =
   "Order(uint256 salt,address maker,address signer,uint256 tokenId,uint256 makerAmount,uint256 takerAmount,uint8 side,uint8 signatureType,uint256 timestamp,bytes32 metadata,bytes32 builder)";
 const ORDER_TYPE_HASH = keccak256(toHex(ORDER_TYPE_STRING));
@@ -113,18 +113,6 @@ function requirePrivateKey(opts: PolymarketOptions): Hex {
     throw new Error("Polymarket order signing requires clobPrivateKey");
   }
   return opts.clobPrivateKey as Hex;
-}
-
-function resolveBuilderCode(raw?: string): Hex {
-  if (raw === undefined) return BYTES32_ZERO as Hex;
-  const trimmed = raw.trim();
-  if (trimmed.length === 0) return BYTES32_ZERO as Hex;
-  if (!BYTES32_HEX_RE.test(trimmed)) {
-    throw new Error(
-      "Polymarket builder code must be a 0x-prefixed 32-byte (64 hex chars) bytes32 value"
-    );
-  }
-  return trimmed.toLowerCase() as Hex;
 }
 
 function decimalPlaces(num: number): number {
@@ -419,6 +407,11 @@ export function createClobTrader(
     ) => Promise<unknown>,
     signal?: AbortSignal
   ): Promise<unknown> {
+    const { builder: rawBuilder = opts.clobBuilderCode } = req;
+    const builder =
+      rawBuilder === undefined
+        ? BYTES32_ZERO
+        : PolymarketBytes32HexSchema.parse(rawBuilder);
     const ctx = signingContext();
     const { tickSize, negRisk } = await marketOrderMetadata(
       opts,
@@ -439,7 +432,7 @@ export function createClobTrader(
       timestamp: Date.now().toString(),
       expiration: req.expiration?.toString() ?? "0",
       metadata: BYTES32_ZERO,
-      builder: resolveBuilderCode(req.builder ?? opts.clobBuilderCode),
+      builder,
     };
 
     return postOrder(

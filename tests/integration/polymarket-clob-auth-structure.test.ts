@@ -1043,7 +1043,7 @@ describe("polymarket clob authenticated structure", () => {
       clobApiPassphrase: "passphrase",
       clobPrivateKey: privateKey,
       clobSignatureType: 0,
-      clobBuilderCode: clientBuilder,
+      clobBuilderCode: ` ${clientBuilder} `,
       fetch: fetchImpl,
     });
 
@@ -1077,43 +1077,28 @@ describe("polymarket clob authenticated structure", () => {
     expect(bodies[2]?.order.signature).not.toBe(bodies[1]?.order.signature);
   });
 
-  it("rejects malformed clobBuilderCode when placing an order", async () => {
-    const privateKey =
-      "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80";
-    const account = privateKeyToAccount(privateKey);
-    const provider = createPolymarket({
-      clobAddress: account.address,
-      clobApiKey: "api-key",
-      clobApiSecret: "c2VjcmV0",
-      clobApiPassphrase: "passphrase",
-      clobPrivateKey: privateKey,
-      clobSignatureType: 0,
-      clobBuilderCode: "0x1234",
-      fetch: async (url) => {
-        const urlStr = String(url);
-        if (urlStr.includes("/tick-size")) {
-          return new Response(JSON.stringify({ minimum_tick_size: 0.01 }), {
-            status: 200,
-          });
-        }
-        if (urlStr.includes("/neg-risk")) {
-          return new Response(JSON.stringify({ neg_risk: false }), {
-            status: 200,
-          });
-        }
-        return new Response("{}", { status: 200 });
-      },
-    });
+  it.each([
+    { clobBuilderCode: "0x1234", builder: undefined },
+    { clobBuilderCode: "   ", builder: undefined },
+    { clobBuilderCode: `0x${"ab".repeat(32)}`, builder: "   " },
+  ])(
+    "rejects malformed builder codes before fetching metadata",
+    async ({ clobBuilderCode, builder }) => {
+      const fetchImpl = vi.fn<typeof fetch>();
+      const provider = createPolymarket({ clobBuilderCode, fetch: fetchImpl });
 
-    await expect(
-      provider.post.clob.placeOrder({
-        tokenID: "123456789",
-        side: "BUY",
-        price: 0.5,
-        size: 10,
-      })
-    ).rejects.toThrow("bytes32");
-  });
+      await expect(
+        provider.post.clob.placeOrder({
+          tokenID: "123456789",
+          side: "BUY",
+          price: 0.5,
+          size: 10,
+          builder,
+        })
+      ).rejects.toThrow("bytes32");
+      expect(fetchImpl).not.toHaveBeenCalled();
+    }
+  );
 
   it("signs L2 authenticated query requests with the path only", async () => {
     vi.spyOn(Date, "now").mockReturnValue(1_700_000_000_000);

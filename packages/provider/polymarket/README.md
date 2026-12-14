@@ -1120,6 +1120,8 @@ Cost tier: <code>cheap</code>
 
 [Upstream docs ↗](https://docs.polymarket.com/api-reference/trade/post-a-new-order.md)
 
+> For builder attribution, set `clobBuilderCode` in `createPolymarket` or pass `builder` to `placeOrder` to override it for one order. Use a `0x` prefix followed by 64 hex digits. When both options are omitted, the order is signed with 32 zero bytes.
+
 ```typescript
 const res = await polymarket.post.clob.placeOrder({ /* ... */ });
 ```

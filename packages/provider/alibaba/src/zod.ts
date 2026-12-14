@@ -84,8 +84,9 @@ export const AlibabaChatRequestSchema = z.object({
 //   - wan3.0-video / wan3.0-video-prime accept prompt-only text-to-video,
 //     frames, and reference media for -1 or 2-30 s.
 //   - happyhorse-1.0-video-edit accepts one video plus reference images.
-//   - happywan (all-in-one) accepts prompt-only text-to-video, first/last
-//     frames, reference media, edit, and extend for -1 or 2-45 s.
+//   - happywan (all-in-one) and its fast version happywan-prime accept
+//     prompt-only text-to-video, first/last frames, reference media, edit,
+//     and extend for -1 or 2-45 s.
 //
 // Per-model business rules (required/allowed media, parameter applicability,
 // duration caps) are enforced via outer .refine() so the inner field shapes
@@ -144,6 +145,7 @@ const VIDEO_SYNTHESIS_MODELS = [
   "wan2.7-videoedit",
   "happyhorse-1.0-video-edit",
   "happywan",
+  "happywan-prime",
 ] as const;
 
 const REPEATABLE_VIDEO_MEDIA_TYPES = new Set([
@@ -192,7 +194,10 @@ const isWan30VideoModel = (model: string): boolean =>
 const isHappyHorseVideoEditModel = (model: string): boolean =>
   model === "happyhorse-1.0-video-edit";
 
-const isHappyWanModel = (model: string): boolean => model === "happywan";
+// happywan-prime is the fast version of happywan with the same capabilities,
+// so it takes every happywan rule below.
+const isHappyWanModel = (model: string): boolean =>
+  model === "happywan" || model === "happywan-prime";
 
 export const AlibabaVideoSynthesisModelSchema = z
   .enum(VIDEO_SYNTHESIS_MODELS)
@@ -834,7 +839,7 @@ export const AlibabaVideoSynthesisRequestSchema = VideoSynthesisRequest.refine(
       !(VIDEO_SYNTHESIS_MODELS as readonly string[]).includes(v.model),
     {
       message:
-        "reference_task_type, return_last_frame, and output_format are only supported by happywan",
+        "reference_task_type, return_last_frame, and output_format are only supported by happywan and happywan-prime",
       path: ["parameters"],
     }
   );

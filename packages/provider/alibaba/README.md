@@ -188,11 +188,11 @@ console.log(
   `happyhorse-1.0-video-edit` takes a required
   `prompt`, one `media[].type: "video"`, and 0–5 `reference_image`s at
   `720P`/`1080P` (`audio_setting`, `watermark`, non-negative `seed`); and
-  `happywan` takes prompt-only text-to-video, first or last frames, or
-  reference media (`reference_image`, `reference_video`,
-  `reference_audio`) at 480P/720P/1080P for 2–45 s (`-1` for a
-  model-chosen length), with `reference_task_type`, `return_last_frame`,
-  and `output_format`. The
+  `happywan` and its fast version `happywan-prime` take prompt-only
+  text-to-video, first or last frames, or reference media
+  (`reference_image`, `reference_video`, `reference_audio`) at
+  480P/720P/1080P for 2–45 s (`-1` for a model-chosen length), with
+  `reference_task_type`, `return_last_frame`, and `output_format`. The
   Zod schema enforces the per-model media-type combinations and parameter
   bounds.
 - For payloads where the input frame exceeds DashScope's 10MB

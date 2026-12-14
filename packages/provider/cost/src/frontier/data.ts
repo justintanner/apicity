@@ -957,6 +957,11 @@ export const FRONTIER = {
             modelId: "happywan",
             note: "Alibaba prices are International (Singapore) pay-as-you-go rates. China (Beijing) and Global list a lower column. On Token Plan, happywan consumes plan credits reported in Usage.",
           },
+          {
+            provider: "alibaba",
+            dotPath: "api.v1.services.aigc.videoGeneration.videoSynthesis",
+            modelId: "happywan-prime",
+          },
         ],
       },
       {
@@ -1209,6 +1214,11 @@ export const FRONTIER = {
             dotPath: "api.v1.services.aigc.videoGeneration.videoSynthesis",
             modelId: "happywan",
             note: "Alibaba prices are International (Singapore) pay-as-you-go rates. China (Beijing) and Global list a lower column. On Token Plan, happywan consumes plan credits reported in Usage.",
+          },
+          {
+            provider: "alibaba",
+            dotPath: "api.v1.services.aigc.videoGeneration.videoSynthesis",
+            modelId: "happywan-prime",
           },
         ],
       },
@@ -1477,6 +1487,11 @@ export const FRONTIER = {
             dotPath: "api.v1.services.aigc.videoGeneration.videoSynthesis",
             modelId: "happywan",
             note: "Alibaba prices are International (Singapore) pay-as-you-go rates. China (Beijing) and Global list a lower column. On Token Plan, happywan consumes plan credits reported in Usage.",
+          },
+          {
+            provider: "alibaba",
+            dotPath: "api.v1.services.aigc.videoGeneration.videoSynthesis",
+            modelId: "happywan-prime",
           },
         ],
       },
@@ -1772,6 +1787,11 @@ export const FRONTIER = {
             dotPath: "api.v1.services.aigc.videoGeneration.videoSynthesis",
             modelId: "happywan",
             note: "Alibaba prices are International (Singapore) pay-as-you-go rates. China (Beijing) and Global list a lower column. On Token Plan, happywan consumes plan credits reported in Usage.",
+          },
+          {
+            provider: "alibaba",
+            dotPath: "api.v1.services.aigc.videoGeneration.videoSynthesis",
+            modelId: "happywan-prime",
           },
         ],
       },

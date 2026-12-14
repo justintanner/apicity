@@ -502,6 +502,114 @@ describe("PRICING data", () => {
     );
   });
 
+  it("alibaba prices happywan-prime output and reference-video input at separate International rates", () => {
+    expect(PRICING.alibaba["happywan-prime"]).toMatchObject({
+      kind: "perUnit",
+      unit: "seconds",
+      rates: { "480P": 0.068, "720P": 0.14, "1080P": 0.28 },
+      source: {
+        url: "https://www.alibabacloud.com/help/en/model-studio/happywan-prime",
+        asOf: "2026-12-14",
+      },
+    });
+
+    const intlBase = "https://dashscope-intl.aliyuncs.com/api/v1";
+    const estimate = (
+      payload: Record<string, unknown>,
+      costHints?: Record<string, number>
+    ) =>
+      computeEstimate({
+        provider: "alibaba",
+        baseURL: intlBase,
+        payload: { model: "happywan-prime", ...payload },
+        ...(costHints ? { costHints } : {}),
+      });
+
+    // The recorded call: text-to-video, 480P, 2 s, no input video.
+    const t2vMinimal = estimate({
+      input: { prompt: "A red cube rotates" },
+      parameters: { resolution: "480P", duration: 2 },
+    });
+    expect(t2vMinimal.usd).toBeCloseTo(0.136, 10);
+    expect(t2vMinimal.breakdown).toEqual({
+      units: 2,
+      unit: "seconds",
+      perUnitUsd: 0.068,
+    });
+    expect(t2vMinimal.warnings).toEqual([]);
+
+    // Default resolution is 1080P ($0.28/s).
+    expect(
+      estimate({ input: { prompt: "hi" }, parameters: { duration: 2 } }).usd
+    ).toBeCloseTo(0.56, 10);
+
+    const dynamic = estimate({
+      input: { prompt: "hi" },
+      parameters: { resolution: "480P", duration: -1 },
+    });
+    expect(dynamic.usd).toBe(0);
+    expect(dynamic.warnings.join(" ")).toContain("costHints.durationSeconds");
+    expect(
+      estimate(
+        {
+          input: { prompt: "hi" },
+          parameters: { resolution: "480P", duration: -1 },
+        },
+        { durationSeconds: 6 }
+      ).usd
+    ).toBeCloseTo(0.408, 10);
+
+    // Reference video: output at $0.14/s, input at the lower $0.084/s (720P).
+    const withVideo = {
+      input: {
+        prompt: "Extend the clip",
+        media: [{ type: "reference_video", url: "https://example.com/v.mp4" }],
+      },
+      parameters: { resolution: "720P", duration: 2 },
+    };
+    const withInputHint = estimate(withVideo, { inputDurationSeconds: 4 });
+    expect(withInputHint.usd).toBeCloseTo(0.28 + 0.336, 10);
+    expect(withInputHint.breakdown?.units).toBe(2);
+    expect(withInputHint.breakdown?.extraUsd).toBeCloseTo(0.336, 10);
+    expect(withInputHint.warnings).toEqual([]);
+    expect(
+      estimate(
+        { ...withVideo, parameters: { resolution: "1080P", duration: 2 } },
+        { inputDurationSeconds: 3 }
+      ).usd
+    ).toBeCloseTo(0.56 + 0.504, 10);
+
+    const missingInputHint = estimate(withVideo);
+    expect(missingInputHint.usd).toBe(0);
+    expect(missingInputHint.warnings.join(" ")).toContain(
+      "costHints.inputDurationSeconds"
+    );
+
+    const inputTooLong = estimate(withVideo, { inputDurationSeconds: 46 });
+    expect(inputTooLong.usd).toBe(0);
+    expect(inputTooLong.warnings.join(" ")).toContain("45");
+
+    const malformedMedia = estimate({
+      input: { prompt: "hi", media: { type: "reference_video" } },
+      parameters: { resolution: "480P", duration: 2 },
+    });
+    expect(malformedMedia.usd).toBe(0);
+
+    const mainland = computeEstimate({
+      provider: "alibaba",
+      baseURL: "https://dashscope.aliyuncs.com/api/v1",
+      payload: {
+        model: "happywan-prime",
+        input: { prompt: "hi" },
+        parameters: { resolution: "480P", duration: 2 },
+      },
+    });
+    expect(mainland.usd).toBe(0);
+    expect(mainland.warnings.join(" ")).toContain(
+      "no bundled media rate for scope 'Chinese mainland'"
+    );
+  });
+
   it("alibaba prices happyhorse-1.0-video-edit on input + output seconds at International rates", () => {
     expect(PRICING.alibaba["happyhorse-1.0-video-edit"]).toMatchObject({
       kind: "perUnit",

@@ -86,6 +86,7 @@ const DIRECT_ENDPOINT_FIELDS = new Set([
   "generate_audio",
   "image_resolution",
   "mode",
+  "max_mode",
   "model",
   "output_format",
   "quality",

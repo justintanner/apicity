@@ -1242,10 +1242,10 @@ describe("apicity frontier", () => {
       /^rank\s+model\s+elo\s+provider\s+dotPath\s+modelId\s+price\s+configured$/
     );
     expect(table).toMatch(
-      /^2\s+Suno v6\s+1148\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06 USD\/generation\s+no$/m
+      /^2\s+Suno v6\s+1148\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06-0\.12 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^3\s+Suno v6-mini\s+1139\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06 USD\/generation\s+no$/m
+      /^3\s+Suno v6-mini\s+1139\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06-0\.12 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
       /^4\s+Mureka V9\.5\s+1104\s+fal\s+mureka\.api\.generate\.song\s+-\s+0\.03-0\.5 USD\/generation\s+no$/m
@@ -1367,7 +1367,7 @@ describe("apicity frontier", () => {
       price: expect.objectContaining({
         unit: "generations",
         min: 0.06,
-        max: 0.06,
+        max: 0.12,
       }),
     });
     expect(envelope.data[3]).toMatchObject({
@@ -1510,10 +1510,10 @@ describe("apicity frontier", () => {
     expect(alias.out).toEqual(tty.out);
     const table = tty.out.join("\n");
     expect(table).toMatch(
-      /^1\s+Suno v6\s+1142\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06 USD\/generation\s+no$/m
+      /^1\s+Suno v6\s+1142\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06-0\.12 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^2\s+Suno v6-mini\s+1108\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06 USD\/generation\s+no$/m
+      /^2\s+Suno v6-mini\s+1108\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06-0\.12 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
       /^3\s+Mureka V9\.5\s+1081\s+fal\s+mureka\.api\.generate\.instrumental\s+-\s+dynamic\s+no$/m

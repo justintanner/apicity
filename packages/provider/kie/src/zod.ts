@@ -10240,6 +10240,7 @@ const SUNO_MUSIC_CUSTOM_ONLY_FIELDS = [
   "weirdness_constraint",
   "audio_weight",
   "variety",
+  "max_mode",
 ] as const;
 
 // Reference arrays KIE documents as valid only in non-custom mode.
@@ -10311,6 +10312,10 @@ export const SunoMusicGenerateInputSchema = z.object({
     .describe(
       "Custom mode only; target length in seconds, else the model chooses"
     ),
+  max_mode: z
+    .boolean()
+    .optional()
+    .describe("Custom mode only; Max Mode bills 2x credits"),
   image_urls: z
     .array(z.string().url())
     .max(5)

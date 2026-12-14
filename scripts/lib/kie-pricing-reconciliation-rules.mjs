@@ -248,6 +248,23 @@ export const RUNTIME_VARIANT_EXCEPTIONS = Object.freeze([
     rationale:
       "The frozen Generate Music row is anchored on ai-music-api/generate, the createTask id KIE moved Suno generation to, so it now maps to that key; the legacy /api/v1/generate route bills the same Generate Music product at the same rate.",
   },
+  ...[
+    "ai-music-api/generate",
+    "suno/extend",
+    "suno/upload-cover",
+    "suno/mashup-generate",
+    "suno/replace-music-section-generate",
+    "suno/add-vocals-generate",
+    "suno/add-instrumental-generate",
+  ].map((key) => ({
+    key,
+    variant: "max",
+    status: "pricing-only",
+    provenance:
+      "tests/fixtures/kie-pricing-evidence/suno-max-mode-2026-12-14.json: the feed read 2026-12-14 prints Max Mode at 24 credits = 0.12 USD per request, and Replace Music Section Max Mode at 10 credits = 0.05 USD",
+    rationale:
+      "KIE added the eight Suno Max Mode rows on 2026-12-14, after the frozen September catalog. The base rates are unchanged, and no recording bills Max Mode. Upload and Extend Audio Max Mode shares the suno/extend cell with Extend Music Max Mode.",
+  })),
   {
     key: "elevenlabs/text-to-speech-v4",
     variant: "",
@@ -1389,6 +1406,24 @@ const SELECTOR_RULES = Object.freeze([
     apply: (_key, text, candidates) => {
       if (/multi-stem/i.test(text)) candidates.type = "split_stem";
       if (/vocal\s+separate/i.test(text)) candidates.type = "separate_vocal";
+    },
+  },
+  {
+    family: "suno-max-mode",
+    matches: (key) =>
+      key === "ai-music-api/generate" ||
+      key === "suno/extend" ||
+      key === "suno/upload-cover" ||
+      key === "suno/mashup-generate" ||
+      key === "suno/replace-music-section-generate" ||
+      key === "suno/add-vocals-generate" ||
+      key === "suno/add-instrumental-generate",
+    apply: (key, text, candidates) => {
+      if (!/max mode/i.test(text)) return;
+      candidates.max_mode = true;
+      // Generate Music Max Mode is custom-mode only. The descriptor's
+      // required boolean otherwise fills custom_mode as false.
+      if (key === "ai-music-api/generate") candidates.custom_mode = true;
     },
   },
 ]);

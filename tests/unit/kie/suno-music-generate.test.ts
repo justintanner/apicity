@@ -174,9 +174,16 @@ describe("Suno music on createTask (ai-music-api/generate)", () => {
     "weirdness_constraint",
     "audio_weight",
     "variety",
+    "max_mode",
   ])("rejects the custom-only %s in simple mode", (field) => {
     const value =
-      field === "vocal_gender" ? "m" : field === "duration" ? 30 : 1;
+      field === "vocal_gender"
+        ? "m"
+        : field === "duration"
+          ? 30
+          : field === "max_mode"
+            ? true
+            : 1;
     expect(messages(simple({ style: "Jazz", [field]: value }))).toEqual([
       `${field} is only valid when custom_mode is true`,
     ]);
@@ -268,18 +275,30 @@ describe("Suno music on createTask (ai-music-api/generate)", () => {
     expect(fields.custom_mode?.required).toBe(true);
     expect(fields.instrumental?.required).toBe(true);
     expect(fields.duration).toMatchObject({ minimum: 10, maximum: 360 });
+    expect(fields.max_mode).toMatchObject({ type: "boolean" });
+  });
+
+  it("accepts max_mode in custom mode", () => {
+    expect(messages(custom({ max_mode: true }))).toEqual([]);
   });
 
   it.each(["V6", "V6_MINI", "V6_WILD"])(
-    "prices a %s request at a flat 0.06 USD",
+    "prices a %s request at 0.06 USD, and Max Mode at 0.12",
     (version) => {
       const estimate = computeEstimate({
         provider: "kie",
         payload: custom({ model: version, duration: 360 }),
       });
       expect(estimate.usd).toBeCloseTo(0.06, 12);
-      expect(estimate.rateAsOf).toBe("2026-12-11");
+      expect(estimate.rateAsOf).toBe("2026-12-14");
       expect(estimate.warnings).toEqual([]);
+      const max = computeEstimate({
+        provider: "kie",
+        payload: custom({ model: version, max_mode: true }),
+      });
+      expect(max.usd).toBeCloseTo(0.12, 12);
+      expect(max.rateAsOf).toBe("2026-12-14");
+      expect(max.warnings).toEqual([]);
     }
   );
 });

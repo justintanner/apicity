@@ -5585,11 +5585,6 @@ describe("kie wan 2.2 / 2.5 per-model pricing (REQ-004)", () => {
       model: "suno/generate",
       url: "https://kie.ai/suno-api?model=ai-music-api%2Fgenerate",
     },
-    { model: "suno/extend", url: "https://kie.ai/suno-api" },
-    {
-      model: "suno/upload-cover",
-      url: "https://kie.ai/suno-api?model=ai-music-api%2Fupload-and-cover-audio",
-    },
     {
       model: "suno/upload-extend",
       url: "https://kie.ai/suno-api?model=ai-music-api%2Fextend",
@@ -5611,22 +5606,9 @@ describe("kie wan 2.2 / 2.5 per-model pricing (REQ-004)", () => {
       url: "https://kie.ai/suno-api?model=ai-music-api%2Fboost-music-style",
     },
     {
-      model: "suno/mashup-generate",
-      url: "https://kie.ai/suno-api?model=ai-music-api%2Fmashup",
-    },
-    {
-      model: "suno/replace-music-section-generate",
-      url: "https://kie.ai/suno-api?model=ai-music-api%2Freplace-section",
-    },
-    {
       model: "suno/sounds-generate",
       url: "https://kie.ai/suno-api?model=ai-music-api%2Fsounds",
     },
-    {
-      model: "suno/add-instrumental-generate",
-      url: "https://kie.ai/suno-api?model=ai-music-api%2Fadd-instrumental",
-    },
-    { model: "suno/add-vocals-generate", url: "https://kie.ai/suno-api" },
     {
       model: "grok-imagine/text-to-image",
       url: "https://kie.ai/grok-imagine?model=grok-imagine%2Ftext-to-image",
@@ -5639,6 +5621,68 @@ describe("kie wan 2.2 / 2.5 per-model pricing (REQ-004)", () => {
     // Each agreed with the feed read on this date (ac-xk7p41).
     expect(PRICING.kie[model].source).toEqual({ url, asOf: "2026-11-05" });
   });
+
+  // KIE published a Max Mode row at double the base rate on 2026-12-14.
+  // The empty variant stays the base cell; max_mode true selects the double.
+  it.each([
+    {
+      model: "suno/extend",
+      url: "https://kie.ai/suno-api",
+      base: 0.06,
+      max: 0.12,
+    },
+    {
+      model: "suno/upload-cover",
+      url: "https://kie.ai/suno-api?model=ai-music-api%2Fupload-and-cover-audio",
+      base: 0.06,
+      max: 0.12,
+    },
+    {
+      model: "suno/mashup-generate",
+      url: "https://kie.ai/suno-api?model=ai-music-api%2Fmashup",
+      base: 0.06,
+      max: 0.12,
+    },
+    {
+      model: "suno/replace-music-section-generate",
+      url: "https://kie.ai/suno-api?model=ai-music-api%2Freplace-section",
+      base: 0.025,
+      max: 0.05,
+    },
+    {
+      model: "suno/add-instrumental-generate",
+      url: "https://kie.ai/suno-api?model=ai-music-api%2Fadd-instrumental",
+      base: 0.06,
+      max: 0.12,
+    },
+    {
+      model: "suno/add-vocals-generate",
+      url: "https://kie.ai/suno-api",
+      base: 0.06,
+      max: 0.12,
+    },
+  ])(
+    "prices $model at the 2026-12-14 Max Mode double",
+    ({ model, url, base, max }) => {
+      const entry = PRICING.kie[model];
+      expect(entry.source).toEqual({ url, asOf: "2026-12-14" });
+      if (entry.kind !== "perUnit") throw new Error(model);
+      expect(entry.rates).toEqual({ "": base, max });
+      const plain = computeEstimate({
+        provider: "kie",
+        endpoint: model,
+        payload: {},
+      });
+      const flagged = computeEstimate({
+        provider: "kie",
+        endpoint: model,
+        payload: { max_mode: true },
+      });
+      expect(plain.usd).toBeCloseTo(base, 12);
+      expect(flagged.usd).toBeCloseTo(max, 12);
+      expect(flagged.rateAsOf).toBe("2026-12-14");
+    }
+  );
 
   // Wan 3.0 bills (input video duration + output video duration) × the
   // per-second rate (https://kie.ai/wan3.0-video and

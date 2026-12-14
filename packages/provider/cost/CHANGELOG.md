@@ -132,6 +132,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Price KIE Suno Max Mode at the 2026-12-14 feed: `max_mode: true` is 24 credits ($0.12) on `ai-music-api/generate`, `suno/extend`, `suno/upload-cover`, `suno/mashup-generate`, `suno/add-vocals-generate` and `suno/add-instrumental-generate`, and 10 credits ($0.05) on `suno/replace-music-section-generate`. The base rows stay 12 credits ($0.06) and 5 credits ($0.025). Omitting the flag keeps the base rate. `source.asOf` on those entries is `2026-12-14`. (ac-3ks7cb)
+
 - Map Google `generateContent` `usageMetadata` `AUDIO` prompt, candidate, and cache token details to `audioInputTokens`, `audioOutputTokens`, and `cacheReadAudioInputTokens` in `extractActual` alongside `IMAGE`, deriving USD for models with `modalityRates.audio` (such as Gemini TTS and Gemini Transcribe Live) while keeping models without a matching modality rate fail-closed with `uncoveredCharge` (ac-qpj9qd).
 
 - Price Vertex `gemini-4-argon` at the standard global rate, $4 / $0.20 / $20 per 1M input / cache-read / output tokens, instead of the introductory $2 / $0.10 / $10 that ended 2026-11-30. Add `gemini-4-carbon` and `gemini-4-carbon-cyber-permissive` ($4 / $0.20 / $20) and `gemini-4-hydrogen` ($1.50 / $0.075 / $7.50), with slugs and display names. Every Gemini 4 row is `source.asOf: "2026-12-13"`. Hydrogen's cache-write rate takes effect 2027-01-12 and is not bundled (ac-5sbh2r).

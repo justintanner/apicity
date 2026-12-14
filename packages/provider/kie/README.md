@@ -808,11 +808,11 @@ KIE lists those versions as discontinued. `custom_mode`, `instrumental`
 and `input.model` are required, and the input is snake_case. In custom
 mode `title` (up to 80 characters) is required, along with at least one
 of `style`, `lyrics` or `negative_tags`; `duration` (10-360 s),
-`vocal_gender`, `style_weight`, `weirdness_constraint`, `audio_weight`
-and `variety` apply only there. With `custom_mode: false`, send a
-`prompt` (up to 3,000 characters), `style`, `lyrics` or reference URLs
-in `image_urls`, `video_urls`, `audio_urls` or `midi_urls` (MIDI switches
-the task to V6_WILD).
+`vocal_gender`, `style_weight`, `weirdness_constraint`, `audio_weight`,
+`variety` and `max_mode` apply only there. With `custom_mode: false`,
+send a `prompt` (up to 3,000 characters), `style`, `lyrics` or reference
+URLs in `image_urls`, `video_urls`, `audio_urls` or `midi_urls` (MIDI
+switches the task to V6_WILD).
 
 ```typescript
 const sunoTask = await kie.post.api.v1.jobs.createTask({
@@ -830,9 +830,11 @@ const sunoTask = await kie.post.api.v1.jobs.createTask({
 console.log(sunoTask.data?.taskId);
 ```
 
-A request bills 12 credits ($0.06) whatever the version, mode or
-duration, and returns two tracks in `resultJson`. A recorded 10-second V6
-request billed 12 credits at submission and returned tracks of 11.36 s
+A request bills 12 credits ($0.06) whatever the version or duration.
+Max Mode (`input.max_mode: true`, custom mode only) bills 24 credits
+($0.12), the double KIE published on 2026-12-14. The call returns two
+tracks in `resultJson`. A recorded 10-second V6 request, without Max
+Mode, billed 12 credits at submission and returned tracks of 11.36 s
 and 13.2 s. See KIE's
 [Generate Music](https://docs.kie.ai/suno-api/generate-music.md) page.
 

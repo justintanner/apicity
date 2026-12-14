@@ -1,6 +1,11 @@
 import { ALIBABA_CHAT, type AlibabaScope } from "./alibaba-chat";
 import type { CostHints } from "../types";
-import type { ModelPricing, PerUnitPricing, TokenPricing } from "./types";
+import type {
+  ModelPricing,
+  PerUnitPricing,
+  RateSource,
+  TokenPricing,
+} from "./types";
 import {
   asNumber,
   asObject,
@@ -25,6 +30,10 @@ const wan27I2vSource = { ...source, asOf: "2026-11-30" };
 const wan30VideoSource = { ...source, asOf: "2026-11-21" };
 const happyWanVideoSource = {
   url: "https://www.alibabacloud.com/help/en/model-studio/happywan",
+  asOf: "2026-12-14",
+};
+const happyWanPrimeVideoSource = {
+  url: "https://www.alibabacloud.com/help/en/model-studio/happywan-prime",
   asOf: "2026-12-14",
 };
 
@@ -184,11 +193,14 @@ const wan30Video = (
   source: wan30VideoSource,
 });
 
-// HappyWan (`happywan`) bills output seconds, plus reference-video seconds
-// when any are passed, at the output resolution. Omitted duration means -1
-// (the model picks a length in [2, 45]). International (Singapore) is the
-// bundled column. China (Beijing) and Global publish 0.041256 / 0.082513 /
-// 0.165025 per second and are not quoted here, matching the other media rows.
+// HappyWan (`happywan`, `happywan-prime`) bills output seconds, plus
+// reference-video seconds when any are passed, at rates set by the output
+// resolution. Omitted duration means -1 (the model picks a length in
+// [2, 45]). `happywan` bills both sides at one rate, so the input seconds join
+// the units. `happywan-prime` bills input video at its own lower rate, so the
+// input side is the exact `extra`. International (Singapore) is the bundled
+// column. China (Beijing) and Global publish a lower column that is not
+// quoted here, matching the other media rows.
 const happyWanOutputSeconds = (
   p: Record<string, unknown>,
   hints?: CostHints
@@ -212,22 +224,49 @@ const happyWanHasVideoRef = (p: Record<string, unknown>): boolean => {
   );
 };
 
+const happyWanResolution = (p: Record<string, unknown>): string =>
+  asString(asObject(p.parameters)?.resolution) ?? "1080P";
+
+// Reference-video seconds billed beside the output: 0 without a
+// reference_video, undefined (fail closed) for a malformed media list or for
+// a declared length that is missing or above the published 45 s cap.
+const happyWanInputSeconds = (
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined => {
+  const media = asObject(p.input)?.media;
+  if (media !== undefined && !Array.isArray(media)) return undefined;
+  if (!happyWanHasVideoRef(p)) return 0;
+  const input = hintInputSeconds(hints);
+  return input === undefined || input > 45 ? undefined : input;
+};
+
 const happyWanVideo = (
   model: string,
-  rates: Record<string, number>
+  rates: Record<string, number>,
+  source: RateSource,
+  inputRates?: Record<string, number>
 ): ModelPricing => ({
   kind: "perUnit",
   unit: "seconds",
   units: (p, hints) => {
     const output = happyWanOutputSeconds(p, hints);
     if (output === undefined) return undefined;
-    const media = asObject(p.input)?.media;
-    if (media !== undefined && !Array.isArray(media)) return undefined;
-    if (!happyWanHasVideoRef(p)) return output;
-    const input = hintInputSeconds(hints);
-    if (input === undefined || input > 45) return undefined;
-    return output + input;
+    if (inputRates !== undefined) return output;
+    const input = happyWanInputSeconds(p, hints);
+    return input === undefined ? undefined : output + input;
   },
+  ...(inputRates === undefined
+    ? {}
+    : {
+        extra: (p: Record<string, unknown>, hints?: CostHints) => {
+          const input = happyWanInputSeconds(p, hints);
+          const rate = inputRates[happyWanResolution(p)];
+          return input === undefined || rate === undefined
+            ? undefined
+            : input * rate;
+        },
+      }),
   warn: (p, hints) => {
     const warnings: string[] = [];
     const duration = asObject(p.parameters)?.duration;
@@ -261,15 +300,9 @@ const happyWanVideo = (
     }
     return warnings;
   },
-  select: [
-    {
-      name: "resolution",
-      required: true,
-      pick: (p) => asString(asObject(p.parameters)?.resolution) ?? "1080P",
-    },
-  ],
+  select: [{ name: "resolution", required: true, pick: happyWanResolution }],
   rates,
-  source: happyWanVideoSource,
+  source,
 });
 
 // DashScope image endpoints carry the batch count in `parameters.n`
@@ -412,11 +445,24 @@ export const alibaba: Record<string, ModelPricing> = {
   // Video — HappyWan (`happywan`), International (Singapore) list rates per
   // second. China (Beijing) and the Global regions publish a lower column
   // (0.041256 / 0.082513 / 0.165025) that this table does not quote.
-  happywan: happyWanVideo("happywan", {
-    "480P": 0.05,
-    "720P": 0.1,
-    "1080P": 0.2,
-  }),
+  happywan: happyWanVideo(
+    "happywan",
+    { "480P": 0.05, "720P": 0.1, "1080P": 0.2 },
+    happyWanVideoSource
+  ),
+
+  // Video — HappyWan Prime (`happywan-prime`, the fast version),
+  // International (Singapore) list rates per second: output video at the
+  // first table, reference-video input at the second, both by the output
+  // resolution. China (Beijing) and the Global regions publish 0.0636 /
+  // 0.127199 / 0.254399 output and 0.03816 / 0.076319 / 0.152639 input, which
+  // this table does not quote.
+  "happywan-prime": happyWanVideo(
+    "happywan-prime",
+    { "480P": 0.068, "720P": 0.14, "1080P": 0.28 },
+    happyWanPrimeVideoSource,
+    { "480P": 0.0408, "720P": 0.084, "1080P": 0.168 }
+  ),
 
   // Speech recognition — Fun-ASR-Realtime over the inference WebSocket,
   // International (Singapore) list rate per second of input audio; output is

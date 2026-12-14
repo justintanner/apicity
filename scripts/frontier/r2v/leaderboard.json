@@ -2,68 +2,68 @@
   "derived": true,
   "sources": ["AA-Video-T2V v2.1", "AA-Video-I2V v2.1"],
   "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-  "capturedOn": "2026-12-13",
+  "capturedOn": "2026-12-14",
   "methodology": "Derived: models from the text-to-video and image-to-video top 10 with a reference-to-video endpoint, ordered by the better of their two Elos; Artificial Analysis publishes no reference-to-video leaderboard.",
   "entries": [
     {
       "rank": 1,
+      "model": "HappyWan",
+      "creator": "Alibaba",
+      "elo": 1197
+    },
+    {
+      "rank": 2,
       "model": "Wan 3.0",
       "creator": "Alibaba",
       "elo": 1170
     },
     {
-      "rank": 2,
+      "rank": 3,
       "model": "MiniMax H3 (768p)",
       "creator": "MiniMax",
       "elo": 1161
     },
     {
-      "rank": 3,
+      "rank": 4,
       "model": "Dreamina Seedance 2.5",
       "creator": "ByteDance Seed",
       "elo": 1158
     },
     {
-      "rank": 4,
+      "rank": 5,
       "model": "MAGI-2",
       "creator": "Sand.ai",
       "elo": 1156
     },
     {
-      "rank": 5,
+      "rank": 6,
       "model": "Hyperflow H3",
       "creator": "Video Rebirth",
       "elo": 1155
     },
     {
-      "rank": 6,
+      "rank": 7,
       "model": "MiniMax H3 Max",
       "creator": "Fal",
       "elo": 1149
     },
     {
-      "rank": 7,
+      "rank": 8,
       "model": "Dreamina Seedance 2.0",
       "creator": "ByteDance Seed",
       "elo": 1139
     },
     {
-      "rank": 8,
+      "rank": 9,
       "model": "Kling 4.0",
       "creator": "KlingAI",
       "elo": 1137
     },
     {
-      "rank": 9,
+      "rank": 10,
       "model": "HeyGen Video 1",
       "creator": "HeyGen",
       "elo": 1127
-    },
-    {
-      "rank": 10,
-      "model": "Dreamina Seedance 2.5 Flash (720p)",
-      "creator": "ByteDance Seed",
-      "elo": 1126
     }
   ]
 }

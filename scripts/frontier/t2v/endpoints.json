@@ -1,4 +1,17 @@
 {
+  "Kung Fu Santa Preview": [],
+  "HappyWan": [
+    {
+      "provider": "kie",
+      "dotPath": "api.v1.jobs.createTask",
+      "modelId": "happywan/video"
+    },
+    {
+      "provider": "kie",
+      "dotPath": "api.v1.jobs.createTask",
+      "modelId": "happywan/video-prime"
+    }
+  ],
   "Agnes Video 3.0 Preview": [
     {
       "provider": "agnes",
@@ -65,7 +78,6 @@
       "modelId": "wan3.0-video-prime"
     }
   ],
-  "Kung Fu Santa Preview": [],
   "MiniMax H3 (768p)": [
     {
       "provider": "fal",
@@ -157,18 +169,6 @@
       "provider": "fal",
       "dotPath": "minimax.h3MaxTurbo.textToVideo",
       "pricingKey": "minimax/h3-max-turbo/text-to-video"
-    }
-  ],
-  "MAGI-2": [
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.sandAi.magi2.textToVideo",
-      "pricingKey": "sand-ai/magi-2/text-to-video"
-    },
-    {
-      "provider": "fal",
-      "dotPath": "sandAi.magi2.textToVideo",
-      "pricingKey": "sand-ai/magi-2/text-to-video"
     }
   ]
 }

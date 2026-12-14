@@ -1,68 +1,68 @@
 {
   "leaderboardId": "AA-Video-T2V v2.1",
   "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-  "capturedOn": "2026-12-13",
+  "capturedOn": "2026-12-14",
   "methodology": "Elo from blind comparisons by validated private evaluators.",
   "entries": [
     {
       "rank": 1,
+      "model": "Kung Fu Santa Preview",
+      "creator": "Kung Fu Santa",
+      "elo": 1209
+    },
+    {
+      "rank": 2,
+      "model": "HappyWan",
+      "creator": "Alibaba",
+      "elo": 1197
+    },
+    {
+      "rank": 3,
       "model": "Agnes Video 3.0 Preview",
       "creator": "Sapiens AI",
       "elo": 1173
     },
     {
-      "rank": 2,
+      "rank": 4,
       "model": "Utopai X",
       "creator": "Utopai Studios",
       "elo": 1172
     },
     {
-      "rank": 3,
+      "rank": 5,
       "model": "Wan 3.0",
       "creator": "Alibaba",
       "elo": 1170
     },
     {
-      "rank": 4,
-      "model": "Kung Fu Santa Preview",
-      "creator": "Kung Fu Santa",
-      "elo": 1170
-    },
-    {
-      "rank": 5,
+      "rank": 6,
       "model": "MiniMax H3 (768p)",
       "creator": "MiniMax",
       "elo": 1161
     },
     {
-      "rank": 6,
+      "rank": 7,
       "model": "Hyperflow H3",
       "creator": "Video Rebirth",
       "elo": 1155
     },
     {
-      "rank": 7,
+      "rank": 8,
       "model": "Dreamina Seedance 2.5",
       "creator": "ByteDance Seed",
       "elo": 1152
     },
     {
-      "rank": 8,
+      "rank": 9,
       "model": "FLUX 3 Max",
       "creator": "Fal",
       "elo": 1149
     },
     {
-      "rank": 9,
+      "rank": 10,
       "model": "MiniMax H3 Max",
       "creator": "Fal",
       "elo": 1149
-    },
-    {
-      "rank": 10,
-      "model": "MAGI-2",
-      "creator": "Sand.ai",
-      "elo": 1148
     }
   ]
 }

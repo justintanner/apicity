@@ -75,12 +75,17 @@ export const AlibabaChatRequestSchema = z.object({
 // ---------------------------------------------------------------------------
 // Video synthesis request
 //
-// Covers the DashScope wan2.7 video-synthesis protocol for two models:
+// Covers DashScope video synthesis for the listed families:
 //   - wan2.7-i2v (image-to-video) accepts media types
 //     first_frame/last_frame/driving_audio/first_clip for 2-15 s. Its dated
 //     snapshot wan2.7-i2v-2026-04-25 takes the same rules.
 //   - wan2.7-videoedit (instruction-based video editing) accepts exactly one
 //     `video` media entry plus up to 4 `reference_image` entries.
+//   - wan3.0-video / wan3.0-video-prime accept prompt-only text-to-video,
+//     frames, and reference media for -1 or 2-30 s.
+//   - happyhorse-1.0-video-edit accepts one video plus reference images.
+//   - happywan (all-in-one) accepts prompt-only text-to-video, first/last
+//     frames, reference media, edit, and extend for -1 or 2-45 s.
 //
 // Per-model business rules (required/allowed media, parameter applicability,
 // duration caps) are enforced via outer .refine() so the inner field shapes
@@ -138,6 +143,7 @@ const VIDEO_SYNTHESIS_MODELS = [
   "wan2.7-i2v-2026-04-25",
   "wan2.7-videoedit",
   "happyhorse-1.0-video-edit",
+  "happywan",
 ] as const;
 
 const REPEATABLE_VIDEO_MEDIA_TYPES = new Set([
@@ -163,6 +169,14 @@ const WAN30_MEDIA_TYPES = new Set([
   "link",
 ]);
 
+const HAPPYWAN_MEDIA_TYPES = new Set([
+  "first_frame",
+  "last_frame",
+  "reference_image",
+  "reference_video",
+  "reference_audio",
+]);
+
 // wan2.7-i2v-2026-04-25 is the April 25, 2026 snapshot of wan2.7-i2v. The
 // image-to-video API reference uses it as its example model, so it takes
 // every wan2.7-i2v rule below.
@@ -178,14 +192,20 @@ const isWan30VideoModel = (model: string): boolean =>
 const isHappyHorseVideoEditModel = (model: string): boolean =>
   model === "happyhorse-1.0-video-edit";
 
+const isHappyWanModel = (model: string): boolean => model === "happywan";
+
 export const AlibabaVideoSynthesisModelSchema = z
   .enum(VIDEO_SYNTHESIS_MODELS)
   .or(AlibabaVideoSynthesisModelAliasSchema);
 
 export const AlibabaVideoSynthesisInputSchema = z.object({
-  prompt: z.string().max(20000).optional(),
+  // HappyWan allows 25,000 characters. Listed Wan 3.0 stays at 20,000 and
+  // Wan 2.7 / HappyHorse at 5,000 via the refines below.
+  prompt: z.string().max(25000).optional(),
   negative_prompt: z.string().max(500).optional(),
-  media: z.array(AlibabaVideoMediaSchema).min(1).max(20).optional(),
+  // HappyWan allows 50 images + 10 videos + 10 audio clips. Listed models
+  // keep their tighter caps in the refines below.
+  media: z.array(AlibabaVideoMediaSchema).min(1).max(70).optional(),
 });
 
 export const AlibabaVideoSynthesisParametersSchema = z.object({
@@ -193,8 +213,9 @@ export const AlibabaVideoSynthesisParametersSchema = z.object({
   ratio: z
     .enum(["adaptive", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"])
     .optional(),
+  // HappyWan allows -1 or 2-45 s. Wan 3.0 stays at 2-30 via its refine.
   duration: z
-    .union([z.literal(-1), z.literal(0), z.number().int().min(2).max(30)])
+    .union([z.literal(-1), z.literal(0), z.number().int().min(2).max(45)])
     .optional(),
   audio: z.boolean().optional(),
   audio_setting: z.enum(["auto", "origin"]).optional(),
@@ -203,6 +224,11 @@ export const AlibabaVideoSynthesisParametersSchema = z.object({
   seed: z
     .union([z.literal(-1), z.number().int().min(0).max(2147483647)])
     .optional(),
+  reference_task_type: z
+    .enum(["auto", "reference", "edit", "extend"])
+    .optional(),
+  return_last_frame: z.boolean().optional(),
+  output_format: z.enum(["mp4", "mov"]).optional(),
 });
 
 export const AlibabaVideoSynthesisRequestObjectSchema = z.object({
@@ -411,7 +437,9 @@ export const AlibabaVideoSynthesisRequestSchema = VideoSynthesisRequest.refine(
   )
   .refine(
     (v) =>
-      (!isWan27I2vModel(v.model) && !isWan30VideoModel(v.model)) ||
+      (!isWan27I2vModel(v.model) &&
+        !isWan30VideoModel(v.model) &&
+        !isHappyWanModel(v.model)) ||
       v.parameters?.audio_setting === undefined,
     {
       message:
@@ -494,10 +522,28 @@ export const AlibabaVideoSynthesisRequestSchema = VideoSynthesisRequest.refine(
       path: ["input", "media"],
     }
   )
-  .refine((v) => !isWan30VideoModel(v.model) || v.parameters?.duration !== 0, {
-    message: "wan3.0 duration must be -1 or between 2 and 30 seconds",
-    path: ["parameters", "duration"],
-  })
+  .refine(
+    (v) => {
+      if (!isWan30VideoModel(v.model)) return true;
+      const duration = v.parameters?.duration;
+      if (duration === undefined || duration === -1) return true;
+      return duration >= 2 && duration <= 30;
+    },
+    {
+      message: "wan3.0 duration must be -1 or between 2 and 30 seconds",
+      path: ["parameters", "duration"],
+    }
+  )
+  .refine(
+    (v) =>
+      !isWan30VideoModel(v.model) ||
+      v.input.prompt === undefined ||
+      v.input.prompt.length <= 20000,
+    {
+      message: "wan3.0 prompt must be at most 20000 characters",
+      path: ["input", "prompt"],
+    }
+  )
   .refine(
     (v) => {
       if (!isWan30VideoModel(v.model)) return true;
@@ -632,6 +678,164 @@ export const AlibabaVideoSynthesisRequestSchema = VideoSynthesisRequest.refine(
     {
       message: "happyhorse-1.0-video-edit seed must be at least 0",
       path: ["parameters", "seed"],
+    }
+  )
+  .refine(
+    (v) =>
+      !isHappyWanModel(v.model) ||
+      (typeof v.input.prompt === "string" && v.input.prompt.length > 0) ||
+      (v.input.media?.length ?? 0) > 0,
+    {
+      message: "happywan requires either prompt or media",
+      path: ["input"],
+    }
+  )
+  .refine(
+    (v) =>
+      !isHappyWanModel(v.model) ||
+      (v.input.media ?? []).every((m) => HAPPYWAN_MEDIA_TYPES.has(m.type)),
+    {
+      message:
+        "happywan only accepts media types first_frame, last_frame, reference_image, reference_video, or reference_audio",
+      path: ["input", "media"],
+    }
+  )
+  .refine(
+    (v) => {
+      if (!isHappyWanModel(v.model)) return true;
+      const types = (v.input.media ?? []).map((m) => m.type);
+      const hasFrame =
+        types.includes("first_frame") || types.includes("last_frame");
+      const hasReference = types.some((t) => t.startsWith("reference_"));
+      return !(hasFrame && hasReference);
+    },
+    {
+      message:
+        "happywan cannot combine first_frame/last_frame with reference media",
+      path: ["input", "media"],
+    }
+  )
+  .refine(
+    (v) => {
+      if (!isHappyWanModel(v.model)) return true;
+      const media = v.input.media ?? [];
+      return (
+        media.filter((m) => m.type === "reference_image").length <= 50 &&
+        media.filter((m) => m.type === "reference_video").length <= 10 &&
+        media.filter((m) => m.type === "reference_audio").length <= 10
+      );
+    },
+    {
+      message:
+        "happywan accepts at most 50 reference_image, 10 reference_video, and 10 reference_audio entries",
+      path: ["input", "media"],
+    }
+  )
+  .refine(
+    (v) => {
+      if (!isHappyWanModel(v.model)) return true;
+      const duration = v.parameters?.duration;
+      if (duration === undefined || duration === -1) return true;
+      return duration >= 2 && duration <= 45;
+    },
+    {
+      message: "happywan duration must be -1 or between 2 and 45 seconds",
+      path: ["parameters", "duration"],
+    }
+  )
+  .refine(
+    (v) => !isHappyWanModel(v.model) || v.input.negative_prompt === undefined,
+    {
+      message: "happywan does not support negative_prompt",
+      path: ["input", "negative_prompt"],
+    }
+  )
+  .refine(
+    (v) =>
+      !isHappyWanModel(v.model) || v.parameters?.prompt_extend === undefined,
+    {
+      message: "happywan does not support prompt_extend",
+      path: ["parameters", "prompt_extend"],
+    }
+  )
+  .refine(
+    (v) => !isHappyWanModel(v.model) || v.parameters?.seed === undefined,
+    {
+      message: "happywan does not support seed",
+      path: ["parameters", "seed"],
+    }
+  )
+  .refine(
+    (v) => {
+      if (!isHappyWanModel(v.model)) return true;
+      const task = v.parameters?.reference_task_type;
+      if (task === undefined || task === "auto") return true;
+      const types = (v.input.media ?? []).map((m) => m.type);
+      const hasFrame =
+        types.includes("first_frame") || types.includes("last_frame");
+      return types.length > 0 && !hasFrame;
+    },
+    {
+      message:
+        "happywan text-to-video and image-to-video require reference_task_type auto",
+      path: ["parameters", "reference_task_type"],
+    }
+  )
+  .refine(
+    (v) => {
+      if (!isHappyWanModel(v.model)) return true;
+      const task = v.parameters?.reference_task_type;
+      if (task !== "edit" && task !== "extend") return true;
+      const types = (v.input.media ?? []).map((m) => m.type);
+      const hasFrame =
+        types.includes("first_frame") || types.includes("last_frame");
+      return types.includes("reference_video") && !hasFrame;
+    },
+    {
+      message:
+        "happywan edit and extend require a reference_video and cannot include first_frame or last_frame",
+      path: ["input", "media"],
+    }
+  )
+  .refine(
+    (v) => {
+      if (!isHappyWanModel(v.model)) return true;
+      if (v.parameters?.reference_task_type !== "extend") return true;
+      return (v.input.media ?? []).every((m) => m.type === "reference_video");
+    },
+    {
+      message: "happywan extend only accepts media of type reference_video",
+      path: ["input", "media"],
+    }
+  )
+  .refine(
+    (v) => {
+      if (!isHappyWanModel(v.model)) return true;
+      if (v.parameters?.reference_task_type !== "edit") return true;
+      const ratio = v.parameters.ratio;
+      const duration = v.parameters.duration;
+      return (
+        (ratio === undefined || ratio === "adaptive") &&
+        (duration === undefined || duration === -1)
+      );
+    },
+    {
+      message: "happywan edit requires ratio adaptive and duration -1",
+      path: ["parameters", "reference_task_type"],
+    }
+  )
+  .refine(
+    (v) =>
+      isHappyWanModel(v.model) ||
+      (v.parameters?.reference_task_type === undefined &&
+        v.parameters?.return_last_frame === undefined &&
+        v.parameters?.output_format === undefined) ||
+      // Alias ids stay open: upstream decides which new fields they take.
+      !(VIDEO_SYNTHESIS_MODELS as readonly string[]).includes(v.model),
+    {
+      message:
+        "reference_task_type, return_last_frame, and output_format are only supported by happywan",
+      path: ["parameters"],
     }
   );
 

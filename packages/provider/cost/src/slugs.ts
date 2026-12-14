@@ -772,6 +772,8 @@ export const MODEL_SLUGS = {
     // wan/2-7-* and wan/3-0-* video entries — slugs intentionally match.
     "wan3.0-video": "wan3p0",
     "wan3.0-video-prime": "wan3p0p",
+    // Same model kie sells as happywan/video.
+    happywan: "hw",
     "wan2.7-i2v": "wan2p7",
     "wan2.7-i2v-2026-04-25": "wan2p7",
     "wan2.7-videoedit": "wan2p7",
@@ -2015,6 +2017,7 @@ export const MODEL_DISPLAY = {
     "wan2.7-image-pro": "Wan 2.7 Image Pro",
     "wan3.0-video": "Wan 3.0",
     "wan3.0-video-prime": "Wan 3.0 Prime",
+    happywan: "HappyWan",
     "wan2.7-i2v": "Wan 2.7",
     "wan2.7-i2v-2026-04-25": "Wan 2.7",
     "wan2.7-videoedit": "Wan 2.7 Edit",

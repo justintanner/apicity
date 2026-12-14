@@ -478,6 +478,7 @@ guarantee](#hash-and-otp-guarantee) below.
 | `alibaba` | `wan2.7-videoedit`                             | source video length                                                                           |
 | `alibaba` | `wan3.0-video`, `wan3.0-video-prime`           | `reference_video` clip length (when passed)                                                   |
 | `alibaba` | `happyhorse-1.0-video-edit`                    | source `video` length (3–15 s; fails closed above 15 s)                                       |
+| `alibaba` | `happywan`                                     | `reference_video` clip length (when passed; fails closed above 45 s)                          |
 
 `xai/grok-imagine-video/extend-video` bills the new `duration` seconds at 0.05
 USD/s (480p) or 0.07 USD/s (720p), plus 0.01 USD per source second. The output
@@ -493,7 +494,13 @@ and `parameters.duration` only truncates it, so an estimate fails closed without
 bills the same way at International rates of 0.14 USD/s (720P) or 0.24 USD/s
 (1080P, the default) for 3–15 s sources, and fails closed above 15 s because
 DashScope truncates outputs to 15 s without confirming whether input seconds
-past 15 bill.
+past 15 bill. `happywan` bills output seconds, plus reference-video seconds
+when any are passed, at International rates of 0.05 USD/s (480P), 0.10 USD/s
+(720P), or 0.20 USD/s (1080P, the default). Omitted duration and `-1` choose a
+length in 2–45 s, so an estimate needs `costHints.durationSeconds`. A reference
+video needs `costHints.inputDurationSeconds` and fails closed above 45 s. China
+(Beijing) and Global publish a lower per-second column that this table does not
+quote.
 
 The fal Seedance entries bill the clips' frames (24 per declared second) at
 the output's size, then multiply the whole count by 0.6. A clip length under

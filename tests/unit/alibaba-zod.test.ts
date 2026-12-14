@@ -464,6 +464,226 @@ describe("Alibaba Zod schema validation", () => {
           parameters: { audio: true },
         }).success
       ).toBe(false);
+
+      // The shared duration and prompt ceilings rose for happywan. Wan 3.0
+      // keeps its own caps, and happywan-only parameters stay closed.
+      expect(
+        AlibabaVideoSynthesisRequestSchema.safeParse({
+          model: "wan3.0-video",
+          input: { prompt: "hi" },
+          parameters: { duration: 31 },
+        }).success
+      ).toBe(false);
+      expect(
+        AlibabaVideoSynthesisRequestSchema.safeParse({
+          model: "wan3.0-video",
+          input: { prompt: "a".repeat(20001) },
+        }).success
+      ).toBe(false);
+      expect(
+        AlibabaVideoSynthesisRequestSchema.safeParse({
+          model: "wan3.0-video",
+          input: { prompt: "hi" },
+          parameters: { reference_task_type: "auto" },
+        }).success
+      ).toBe(false);
+    });
+
+    it("should enforce happywan input, media combination, and parameter rules", () => {
+      const parse = (value: unknown) =>
+        AlibabaVideoSynthesisRequestSchema.safeParse(value);
+
+      expect(
+        parse({
+          model: "happywan",
+          input: { prompt: "A red cube rotates" },
+          parameters: {
+            resolution: "480P",
+            duration: 2,
+            audio: true,
+            return_last_frame: true,
+            output_format: "mp4",
+            reference_task_type: "auto",
+          },
+        }).success
+      ).toBe(true);
+      expect(
+        parse({
+          model: "happywan",
+          input: { prompt: "a".repeat(25000) },
+          parameters: { duration: 45 },
+        }).success
+      ).toBe(true);
+      expect(
+        parse({
+          model: "happywan",
+          input: { prompt: "hi" },
+          parameters: { duration: -1 },
+        }).success
+      ).toBe(true);
+      expect(
+        parse({
+          model: "happywan",
+          input: {
+            media: [{ type: "last_frame", url: "https://example.com/b.jpg" }],
+          },
+        }).success
+      ).toBe(true);
+      expect(
+        parse({
+          model: "happywan",
+          input: {
+            prompt: "hi",
+            media: [{ type: "first_frame", url: "https://example.com/a.jpg" }],
+          },
+        }).success
+      ).toBe(true);
+      expect(
+        parse({
+          model: "happywan",
+          input: {
+            prompt: "hi",
+            media: [
+              {
+                type: "reference_image",
+                url: "https://example.com/ref.png",
+              },
+            ],
+          },
+        }).success
+      ).toBe(true);
+      expect(
+        parse({
+          model: "happywan",
+          input: {
+            prompt: "hi",
+            media: [
+              { type: "reference_video", url: "https://example.com/clip.mp4" },
+            ],
+          },
+        }).success
+      ).toBe(true);
+      expect(
+        parse({
+          model: "happywan",
+          input: {
+            media: Array.from({ length: 50 }, (_, i) => ({
+              type: "reference_image" as const,
+              url: `https://example.com/${i}.jpg`,
+            })),
+          },
+        }).success
+      ).toBe(true);
+
+      expect(parse({ model: "happywan", input: {} }).success).toBe(false);
+      expect(
+        parse({
+          model: "happywan",
+          input: { prompt: "a".repeat(25001) },
+        }).success
+      ).toBe(false);
+      for (const duration of [0, 1, 46]) {
+        expect(
+          parse({
+            model: "happywan",
+            input: { prompt: "hi" },
+            parameters: { duration },
+          }).success
+        ).toBe(false);
+      }
+      expect(
+        parse({
+          model: "happywan",
+          input: {
+            media: [
+              { type: "first_frame", url: "https://example.com/a.jpg" },
+              { type: "reference_image", url: "https://example.com/r.png" },
+            ],
+          },
+        }).success
+      ).toBe(false);
+      for (const type of ["file", "link", "video", "driving_audio"] as const) {
+        expect(
+          parse({
+            model: "happywan",
+            input: { media: [{ type, url: "https://example.com/asset" }] },
+          }).success
+        ).toBe(false);
+      }
+      expect(
+        parse({
+          model: "happywan",
+          input: { prompt: "hi" },
+          parameters: { reference_task_type: "edit" },
+        }).success
+      ).toBe(false);
+      expect(
+        parse({
+          model: "happywan",
+          input: {
+            media: [
+              { type: "reference_video", url: "https://example.com/clip.mp4" },
+            ],
+          },
+          parameters: { reference_task_type: "edit", duration: 5 },
+        }).success
+      ).toBe(false);
+      expect(
+        parse({
+          model: "happywan",
+          input: {
+            media: [{ type: "first_frame", url: "https://example.com/a.jpg" }],
+          },
+          parameters: { reference_task_type: "extend" },
+        }).success
+      ).toBe(false);
+      expect(
+        parse({
+          model: "happywan",
+          input: { prompt: "hi", negative_prompt: "blurry" },
+        }).success
+      ).toBe(false);
+      expect(
+        parse({
+          model: "happywan",
+          input: { prompt: "hi" },
+          parameters: { prompt_extend: true },
+        }).success
+      ).toBe(false);
+      expect(
+        parse({
+          model: "happywan",
+          input: { prompt: "hi" },
+          parameters: { seed: 1 },
+        }).success
+      ).toBe(false);
+      expect(
+        parse({
+          model: "happywan",
+          input: { prompt: "hi" },
+          parameters: { audio_setting: "auto" },
+        }).success
+      ).toBe(false);
+      expect(
+        parse({
+          model: "happywan",
+          input: {
+            media: Array.from({ length: 51 }, (_, i) => ({
+              type: "reference_image" as const,
+              url: `https://example.com/${i}.jpg`,
+            })),
+          },
+        }).success
+      ).toBe(false);
+
+      // Alias ids stay open for the new optional fields.
+      expect(
+        parse({
+          model: "wan3.0-i2v",
+          input: { prompt: "hi" },
+          parameters: { reference_task_type: "auto", output_format: "mov" },
+        }).success
+      ).toBe(true);
     });
 
     it("should enforce happyhorse-1.0-video-edit input, media, and parameter rules", () => {
@@ -976,6 +1196,7 @@ describe("Alibaba Zod schema validation", () => {
         "wan2.7-i2v",
         "wan2.7-videoedit",
         "happyhorse-1.0-video-edit",
+        "happywan",
       ])("accepts the listed id %j", (model) => {
         expect(AlibabaVideoSynthesisModelSchema.safeParse(model).success).toBe(
           true
@@ -999,6 +1220,8 @@ describe("Alibaba Zod schema validation", () => {
         "happyhorse-1.0",
         "happyhorse-video-edit",
         "happy-horse-1.0-video-edit",
+        "happywan-bogus",
+        "happywan-prime",
       ])("rejects %j", (model) => {
         expect(AlibabaVideoSynthesisModelSchema.safeParse(model).success).toBe(
           false

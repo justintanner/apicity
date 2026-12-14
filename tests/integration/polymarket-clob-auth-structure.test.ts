@@ -989,6 +989,132 @@ describe("polymarket clob authenticated structure", () => {
     );
   });
 
+  it("attaches opt-in clobBuilderCode and supports per-order builder override", async () => {
+    vi.spyOn(Date, "now").mockReturnValue(1_700_000_000_000);
+    vi.spyOn(Math, "random").mockReturnValue(0.5);
+
+    const privateKey =
+      "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80";
+    const account = privateKeyToAccount(privateKey);
+    const clientBuilder =
+      "0x0123456789ABCDEF0123456789abcdef0123456789abcdef0123456789abcdef";
+    const orderBuilder =
+      "0xfedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210";
+
+    const bodies: Array<{ order: { builder: string; signature: string } }> = [];
+    const fetchImpl: typeof fetch = async (url, init) => {
+      const urlStr = String(url);
+      if (urlStr.includes("/tick-size")) {
+        return new Response(JSON.stringify({ minimum_tick_size: 0.01 }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      if (urlStr.includes("/neg-risk")) {
+        return new Response(JSON.stringify({ neg_risk: false }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      bodies.push(
+        JSON.parse(String(init?.body)) as {
+          order: { builder: string; signature: string };
+        }
+      );
+      return new Response(JSON.stringify({ success: true, orderID: "0x1" }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    };
+
+    const defaultProvider = createPolymarket({
+      clobAddress: account.address,
+      clobApiKey: "api-key",
+      clobApiSecret: "c2VjcmV0",
+      clobApiPassphrase: "passphrase",
+      clobPrivateKey: privateKey,
+      clobSignatureType: 0,
+      fetch: fetchImpl,
+    });
+    const clientBuilderProvider = createPolymarket({
+      clobAddress: account.address,
+      clobApiKey: "api-key",
+      clobApiSecret: "c2VjcmV0",
+      clobApiPassphrase: "passphrase",
+      clobPrivateKey: privateKey,
+      clobSignatureType: 0,
+      clobBuilderCode: clientBuilder,
+      fetch: fetchImpl,
+    });
+
+    await defaultProvider.post.clob.placeOrder({
+      tokenID: "123456789",
+      side: "BUY",
+      price: 0.5,
+      size: 10,
+    });
+    await clientBuilderProvider.post.clob.placeOrder({
+      tokenID: "123456789",
+      side: "BUY",
+      price: 0.5,
+      size: 10,
+    });
+    await clientBuilderProvider.post.clob.placeOrder({
+      tokenID: "123456789",
+      side: "BUY",
+      price: 0.5,
+      size: 10,
+      builder: orderBuilder,
+    });
+
+    expect(bodies).toHaveLength(3);
+    expect(bodies[0]?.order.builder).toBe(
+      "0x0000000000000000000000000000000000000000000000000000000000000000"
+    );
+    expect(bodies[1]?.order.builder).toBe(clientBuilder.toLowerCase());
+    expect(bodies[2]?.order.builder).toBe(orderBuilder);
+    expect(bodies[1]?.order.signature).not.toBe(bodies[0]?.order.signature);
+    expect(bodies[2]?.order.signature).not.toBe(bodies[1]?.order.signature);
+  });
+
+  it("rejects malformed clobBuilderCode when placing an order", async () => {
+    const privateKey =
+      "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80";
+    const account = privateKeyToAccount(privateKey);
+    const provider = createPolymarket({
+      clobAddress: account.address,
+      clobApiKey: "api-key",
+      clobApiSecret: "c2VjcmV0",
+      clobApiPassphrase: "passphrase",
+      clobPrivateKey: privateKey,
+      clobSignatureType: 0,
+      clobBuilderCode: "0x1234",
+      fetch: async (url) => {
+        const urlStr = String(url);
+        if (urlStr.includes("/tick-size")) {
+          return new Response(JSON.stringify({ minimum_tick_size: 0.01 }), {
+            status: 200,
+          });
+        }
+        if (urlStr.includes("/neg-risk")) {
+          return new Response(JSON.stringify({ neg_risk: false }), {
+            status: 200,
+          });
+        }
+        return new Response("{}", { status: 200 });
+      },
+    });
+
+    await expect(
+      provider.post.clob.placeOrder({
+        tokenID: "123456789",
+        side: "BUY",
+        price: 0.5,
+        size: 10,
+      })
+    ).rejects.toThrow("bytes32");
+  });
+
   it("signs L2 authenticated query requests with the path only", async () => {
     vi.spyOn(Date, "now").mockReturnValue(1_700_000_000_000);
     let capturedUrl = "";

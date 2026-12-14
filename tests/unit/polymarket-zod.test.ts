@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   PolymarketOptionsSchema,
   PolymarketClobSideSchema,
+  PolymarketClobPlaceOrderRequestSchema,
   PolymarketClobTokenBatchRequestSchema,
   PolymarketClobPricesBatchRequestSchema,
   PolymarketClobPriceHistoryIntervalSchema,
@@ -24,6 +25,47 @@ describe("Polymarket Zod schemas", () => {
     it("accepts empty options", () => {
       const result = PolymarketOptionsSchema.safeParse({});
       expect(result.success).toBe(true);
+    });
+
+    it("accepts valid clobBuilderCode and rejects malformed values", () => {
+      const valid =
+        "0x0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+      expect(
+        PolymarketOptionsSchema.safeParse({ clobBuilderCode: valid }).success
+      ).toBe(true);
+      expect(
+        PolymarketOptionsSchema.safeParse({
+          clobBuilderCode: valid.toUpperCase().replace("0X", "0x"),
+        }).success
+      ).toBe(true);
+      expect(
+        PolymarketOptionsSchema.safeParse({ clobBuilderCode: "0x1234" }).success
+      ).toBe(false);
+      expect(
+        PolymarketOptionsSchema.safeParse({
+          clobBuilderCode:
+            "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        }).success
+      ).toBe(false);
+
+      expect(
+        PolymarketClobPlaceOrderRequestSchema.safeParse({
+          tokenID: "123",
+          side: "BUY",
+          price: 0.5,
+          size: 10,
+          builder: valid,
+        }).success
+      ).toBe(true);
+      expect(
+        PolymarketClobPlaceOrderRequestSchema.safeParse({
+          tokenID: "123",
+          side: "BUY",
+          price: 0.5,
+          size: 10,
+          builder: "not-bytes32",
+        }).success
+      ).toBe(false);
     });
 
     it("rejects invalid timeout type", () => {

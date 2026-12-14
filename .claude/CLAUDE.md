@@ -461,6 +461,13 @@ Two invariants worth knowing:
 
 - **One endpoint per PR.**
 
+**Wan models older than 3.0 are ignored** (operator, 2026-12-14). Do not add
+endpoints, refresh rates, record or file work for Wan 2.x (for example
+wan-2.7, wan2.7-t2v) on any provider, even when one appears on a frontier
+board. Wan 3.0 and newer are in scope. Endpoints that already shipped stay;
+removing them is a Breaking change, which ships only in a minor and only on
+the operator's word.
+
 ## Development Workflow
 
 Every phase of the dev loop is one `pnpm` command. Format/lint gates are also

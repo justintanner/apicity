@@ -14,10 +14,11 @@ import {
 } from "./_helpers";
 import type { PolymarketOptions } from "./types";
 import { PolymarketError } from "./types";
-import type {
-  PolymarketClobPlaceOrderRequest,
-  PolymarketClobPostOrderRequest,
-  PolymarketClobSignedOrder,
+import {
+  PolymarketBytes32HexSchema,
+  type PolymarketClobPlaceOrderRequest,
+  type PolymarketClobPostOrderRequest,
+  type PolymarketClobSignedOrder,
 } from "./zod";
 
 const DEFAULT_CLOB_HOST = "https://clob.polymarket.com";
@@ -406,6 +407,11 @@ export function createClobTrader(
     ) => Promise<unknown>,
     signal?: AbortSignal
   ): Promise<unknown> {
+    const { builder: rawBuilder = opts.clobBuilderCode } = req;
+    const builder =
+      rawBuilder === undefined
+        ? BYTES32_ZERO
+        : PolymarketBytes32HexSchema.parse(rawBuilder);
     const ctx = signingContext();
     const { tickSize, negRisk } = await marketOrderMetadata(
       opts,
@@ -426,7 +432,7 @@ export function createClobTrader(
       timestamp: Date.now().toString(),
       expiration: req.expiration?.toString() ?? "0",
       metadata: BYTES32_ZERO,
-      builder: BYTES32_ZERO,
+      builder,
     };
 
     return postOrder(

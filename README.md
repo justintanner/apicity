@@ -129,13 +129,8 @@ call them. There is no MCP server: [MCP.md](MCP.md).
 
 ## Development
 
-```bash
-pnpm install
-pnpm run build
-pnpm run test:run
-```
-
-[CONTRIBUTING.md](CONTRIBUTING.md) has the gates, the provider loop and the
+Run `pnpm install`, `pnpm run build`, then `pnpm run test:run`.
+[CONTRIBUTING.md](CONTRIBUTING.md) covers the gates, the provider loop and the
 [recording rules](CONTRIBUTING.md#recording-rules).
 
 ## Status
@@ -143,6 +138,12 @@ pnpm run test:run
 Pre-alpha. The packages publish together as `0.x` releases, and a release can
 change a schema, a command's output or a default: see the [changelog](CHANGELOG.md).
 
+## Credits
+
+- [@basedrick](https://github.com/basedrick): opt-in Polymarket CLOB V2 builder code ([#1037](https://github.com/justintanner/apicity/pull/1037))
+
+Based on [TetherAI](https://github.com/nbursa/TetherAI).
+
 ## License
 
-MIT. See [LICENSE](LICENSE). Based on [TetherAI](https://github.com/nbursa/TetherAI).
+MIT. See [LICENSE](LICENSE).

@@ -1012,6 +1012,15 @@ export const ENDPOINT_NOTES = new Map([
     ].join(" "),
   ],
   [
+    "polymarket\tclob.placeOrder\tPOST",
+    [
+      "> For builder attribution, set `clobBuilderCode` in `createPolymarket`",
+      "or pass `builder` to `placeOrder` to override it for one order.",
+      "Use a `0x` prefix followed by 64 hex digits. When both options are",
+      "omitted, the order is signed with 32 zero bytes.",
+    ].join(" "),
+  ],
+  [
     "polymarket\tgamma.events\tGET",
     [
       "> **Deprecated upstream:** the replay fixture for the list form",

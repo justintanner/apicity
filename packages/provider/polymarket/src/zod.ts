@@ -36,6 +36,15 @@ export type PolymarketClobL2HeaderSigner = (
   args: PolymarketClobL2HeaderArgs
 ) => Promise<PolymarketClobL2Headers> | PolymarketClobL2Headers;
 
+export const PolymarketBytes32HexSchema = z
+  .string()
+  .trim()
+  .regex(
+    /^0x[0-9a-fA-F]{64}$/,
+    "Expected a 0x-prefixed 32-byte (64 hex chars) bytes32 value"
+  )
+  .toLowerCase();
+
 // Polymarket exposes three separate hosts for public data and the CLOB host
 // also serves authenticated trading/account endpoints. L2 credentials are
 // optional so public-read users can keep constructing a no-auth client.
@@ -58,6 +67,9 @@ export const PolymarketOptionsSchema = z.object({
   clobSignatureType: z
     .union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)])
     .optional(),
+  // Optional 0x-prefixed 32-byte builder attribution code (`Order.builder`).
+  // Defaults to undefined (orders sign with `bytes32(0)`).
+  clobBuilderCode: PolymarketBytes32HexSchema.optional(),
   timeout: z.number().optional(),
   fetch: z.custom<typeof fetch>().optional(),
 });
@@ -238,6 +250,8 @@ export const PolymarketClobPlaceOrderRequestSchema = z.object({
   orderType: z.enum(["GTC", "GTD"]).optional(),
   // Unix seconds; required by Polymarket when orderType is GTD.
   expiration: z.number().int().nonnegative().optional(),
+  // Optional 0x-prefixed 32-byte builder attribution code override.
+  builder: PolymarketBytes32HexSchema.optional(),
 });
 
 export type PolymarketClobPlaceOrderRequest = z.input<

@@ -878,6 +878,28 @@ const flatGen = (perUnit: number, url: string): ModelPricing => ({
   source: pricePage(url, FEED_REREAD_AS_OF),
 });
 
+// Suno request with the Max Mode double KIE published on 2026-12-14.
+// The empty variant is the feed row that does not say Max Mode. max_mode
+// true selects the doubled row. createTask sends the flag on input; the
+// legacy direct endpoints send it on the body. Omitting it keeps the base.
+const sunoMaxMode = (base: number, max: number, url: string): ModelPricing => ({
+  kind: "perUnit",
+  unit: "generations",
+  units: () => 1,
+  select: [
+    {
+      name: "max_mode",
+      pick: (payload) => {
+        const input = asObject(payload.input);
+        const flag = input ? input.max_mode : payload.max_mode;
+        return flag === true ? "max" : undefined;
+      },
+    },
+  ],
+  rates: { "": base, max },
+  source: pricePage(url, "2026-12-14"),
+});
+
 // flatGen / flatImage variants for the non-createTask endpoints; they stamp
 // asOf through pricePage. The image variant fixes units at 1 because these
 // flat payloads carry no batch field (no `input.n` to read).
@@ -4651,45 +4673,44 @@ export const kie: Record<string, ModelPricing> = {
   // and fail safe into the prohibitive tier rather than borrowing a TTS rate.
 
   // Suno music generation on createTask: model "ai-music-api/generate", with
-  // the Suno version (V6, V6_MINI or V6_WILD) in input.model. 12 credits
-  // ($0.06) per request whatever the version, mode or duration: the models API
-  // pricingDesc read on 2026-12-11 says "Generate Music costs 12 credits per
-  // request (≈ $0.06)", the same rate as the legacy suno/generate row below,
-  // whose feed row this id now names.
-  "ai-music-api/generate": {
-    kind: "perUnit",
-    unit: "generations",
-    units: () => 1,
-    select: [],
-    rates: { "": 0.06 },
-    source: pricePage(
-      "https://kie.ai/suno-api?model=ai-music-api%2Fgenerate",
-      "2026-12-11"
-    ),
-  },
+  // the Suno version (V6, V6_MINI or V6_WILD) in input.model. The base rate
+  // is 12 credits ($0.06) per request. input.max_mode true (custom mode
+  // only) is the Max Mode row KIE published on 2026-12-14: 24 credits
+  // ($0.12). A request that omits the flag stays at the base rate, the same
+  // figure as the legacy suno/generate row below.
+  "ai-music-api/generate": sunoMaxMode(
+    0.06,
+    0.12,
+    "https://kie.ai/suno-api?model=ai-music-api%2Fgenerate"
+  ),
 
   // Suno: keyed by endpoint, NOT by audio model version. The kie payload's
   // `model` field is V3_5/.../V5_5 (audio version), but pricing is the
   // same across versions and varies per endpoint. Callers pass the
   // synthetic key via EstimateRequest.endpoint (e.g. "suno/generate"), and
   // the upstream payload stays untouched. Flat rates unless noted.
-  // Citations (ac-48rps2): the thirteen flatGen entries cite the 2026-09-11
-  // feed anchors, https://kie.ai/suno-api?model=ai-music-api%2F<tab> deep
-  // links the page declares; the bare page for suno/extend and
-  // suno/add-vocals-generate, whose feed rows anchor the bare page; and the
-  // extend tab for suno/upload-extend, where its feed row points. suno/lyrics
-  // and suno/replace-music-section-generate cite the page's generate-lyrics
-  // and replace-section tabs instead of their feed anchors, which are
-  // docs.kie.ai pages that print no price. All thirteen previously cited the
+  // Citations (ac-48rps2): these entries cite the 2026-09-11 feed anchors,
+  // https://kie.ai/suno-api?model=ai-music-api%2F<tab> deep links the page
+  // declares; the bare page for suno/extend and suno/add-vocals-generate,
+  // whose feed rows anchor the bare page; and the extend tab for
+  // suno/upload-extend, which has no feed row of its own. suno/lyrics and
+  // suno/replace-music-section-generate cite the page's generate-lyrics and
+  // replace-section tabs instead of their feed anchors, which are
+  // docs.kie.ai pages that print no price. They previously cited the
   // kie.ai/market/suno/suno gallery (soft 404). Page read on 2026-09-17:
-  // every tab prints the runtime's rate.
+  // every tab prints the runtime's base rate. On 2026-12-14 KIE added a
+  // Max Mode row at double that rate for extend, upload-cover, mashup,
+  // replace-section, add-instrumental and add-vocals (and for
+  // ai-music-api/generate above). Those six use sunoMaxMode. The rest stay
+  // flatGen. suno/upload-extend still has no feed row.
   "suno/generate": flatGen(
     0.06,
     "https://kie.ai/suno-api?model=ai-music-api%2Fgenerate"
   ),
-  "suno/extend": flatGen(0.06, "https://kie.ai/suno-api"),
-  "suno/upload-cover": flatGen(
+  "suno/extend": sunoMaxMode(0.06, 0.12, "https://kie.ai/suno-api"),
+  "suno/upload-cover": sunoMaxMode(
     0.06,
+    0.12,
     "https://kie.ai/suno-api?model=ai-music-api%2Fupload-and-cover-audio"
   ),
   "suno/upload-extend": flatGen(
@@ -4735,25 +4756,34 @@ export const kie: Record<string, ModelPricing> = {
     ),
   },
 
-  // Suno endpoints added after the first pull; all five are priced by
-  // 2026-09-11 feed rows and cite the page tabs described above.
-  "suno/mashup-generate": flatGen(
+  // Suno endpoints added after the first pull. sounds stays flat. The
+  // other four gained a Max Mode double on 2026-12-14 (mashup, add-vocals
+  // and add-instrumental 24 credits / $0.12; replace-section 10 / $0.05)
+  // and cite the same page tabs as before.
+  "suno/mashup-generate": sunoMaxMode(
     0.06,
+    0.12,
     "https://kie.ai/suno-api?model=ai-music-api%2Fmashup"
   ),
-  "suno/replace-music-section-generate": flatGen(
+  "suno/replace-music-section-generate": sunoMaxMode(
     0.025,
+    0.05,
     "https://kie.ai/suno-api?model=ai-music-api%2Freplace-section"
   ),
   "suno/sounds-generate": flatGen(
     0.0125,
     "https://kie.ai/suno-api?model=ai-music-api%2Fsounds"
   ),
-  "suno/add-instrumental-generate": flatGen(
+  "suno/add-instrumental-generate": sunoMaxMode(
     0.06,
+    0.12,
     "https://kie.ai/suno-api?model=ai-music-api%2Fadd-instrumental"
   ),
-  "suno/add-vocals-generate": flatGen(0.06, "https://kie.ai/suno-api"),
+  "suno/add-vocals-generate": sunoMaxMode(
+    0.06,
+    0.12,
+    "https://kie.ai/suno-api"
+  ),
 
   // suno/timestamped-lyrics — 0.5 credits ($0.0025) per request, for
   // POST /api/v1/generate/get-timestamped-lyrics. Key follows the existing

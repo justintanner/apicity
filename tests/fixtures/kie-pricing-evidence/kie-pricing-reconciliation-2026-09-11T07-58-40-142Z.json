@@ -1820,10 +1820,10 @@
       "endpoints": "scripts/endpoint-docs.tsv"
     },
     "hashes": {
-      "packages/provider/kie/src/zod.ts": "sha256:3e47cc3b51915d0176f16b3d45a9c7bc6022100f7d7f75c05c5a438913953b6d",
-      "packages/provider/kie/src/model-schemas.ts": "sha256:d30cbb460f9ff038f9ac6b325351988a3d2d9a085c7e8d8a2a3c531819380ba7",
+      "packages/provider/kie/src/zod.ts": "sha256:9ef6c316ea85bd061f5ca8992501972e95bc3d813af9f728c7210cf59484d668",
+      "packages/provider/kie/src/model-schemas.ts": "sha256:ce3ad54ab7b8972c6387635905742c552f297e461b128e080945436c1229e63b",
       "packages/provider/kie/src/kie.ts": "sha256:d164f1e2ed14ba1c7126554cc7e28fcbbb4f6f81db2fbc609b3588d05ad5a763",
-      "packages/provider/cost/src/pricing/kie.ts": "sha256:c4634ad5134127abaebad86a485353815b3042c18dbb69d32f352bd39675da57",
+      "packages/provider/cost/src/pricing/kie.ts": "sha256:75f46340e3fb5b2a3a721a0152144f29aa7ba863007511032c52b3a5787df3d7",
       "packages/provider/cost/src/slugs.ts": "sha256:90ad69028918996ba065aa3babdbbd67a1dba2b01c460c21833e2fc8bdb00ec9",
       "scripts/endpoint-docs.tsv": "sha256:f865e21022afb0d30528a2563764c4766a6c40bf5a1fb4bcbd8aa6014684b61e"
     }
@@ -28928,6 +28928,55 @@
         "status": "pricing-only",
         "provenance": "tests/fixtures/kie-pricing-evidence/suno-music-generate-2026-12-12.json: feed row 'Suno, Generate Music' and GET /api/v1/models/ai-music-api/generate/price read 2026-12-12: 12 credits = 0.06 USD per request",
         "rationale": "The frozen Generate Music row is anchored on ai-music-api/generate, the createTask id KIE moved Suno generation to, so it now maps to that key; the legacy /api/v1/generate route bills the same Generate Music product at the same rate."
+      },
+      {
+        "key": "ai-music-api/generate",
+        "variant": "max",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/suno-max-mode-2026-12-14.json: the feed read 2026-12-14 prints Max Mode at 24 credits = 0.12 USD per request, and Replace Music Section Max Mode at 10 credits = 0.05 USD",
+        "rationale": "KIE added the eight Suno Max Mode rows on 2026-12-14, after the frozen September catalog. The base rates are unchanged, and no recording bills Max Mode. Upload and Extend Audio Max Mode shares the suno/extend cell with Extend Music Max Mode."
+      },
+      {
+        "key": "suno/extend",
+        "variant": "max",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/suno-max-mode-2026-12-14.json: the feed read 2026-12-14 prints Max Mode at 24 credits = 0.12 USD per request, and Replace Music Section Max Mode at 10 credits = 0.05 USD",
+        "rationale": "KIE added the eight Suno Max Mode rows on 2026-12-14, after the frozen September catalog. The base rates are unchanged, and no recording bills Max Mode. Upload and Extend Audio Max Mode shares the suno/extend cell with Extend Music Max Mode."
+      },
+      {
+        "key": "suno/upload-cover",
+        "variant": "max",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/suno-max-mode-2026-12-14.json: the feed read 2026-12-14 prints Max Mode at 24 credits = 0.12 USD per request, and Replace Music Section Max Mode at 10 credits = 0.05 USD",
+        "rationale": "KIE added the eight Suno Max Mode rows on 2026-12-14, after the frozen September catalog. The base rates are unchanged, and no recording bills Max Mode. Upload and Extend Audio Max Mode shares the suno/extend cell with Extend Music Max Mode."
+      },
+      {
+        "key": "suno/mashup-generate",
+        "variant": "max",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/suno-max-mode-2026-12-14.json: the feed read 2026-12-14 prints Max Mode at 24 credits = 0.12 USD per request, and Replace Music Section Max Mode at 10 credits = 0.05 USD",
+        "rationale": "KIE added the eight Suno Max Mode rows on 2026-12-14, after the frozen September catalog. The base rates are unchanged, and no recording bills Max Mode. Upload and Extend Audio Max Mode shares the suno/extend cell with Extend Music Max Mode."
+      },
+      {
+        "key": "suno/replace-music-section-generate",
+        "variant": "max",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/suno-max-mode-2026-12-14.json: the feed read 2026-12-14 prints Max Mode at 24 credits = 0.12 USD per request, and Replace Music Section Max Mode at 10 credits = 0.05 USD",
+        "rationale": "KIE added the eight Suno Max Mode rows on 2026-12-14, after the frozen September catalog. The base rates are unchanged, and no recording bills Max Mode. Upload and Extend Audio Max Mode shares the suno/extend cell with Extend Music Max Mode."
+      },
+      {
+        "key": "suno/add-vocals-generate",
+        "variant": "max",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/suno-max-mode-2026-12-14.json: the feed read 2026-12-14 prints Max Mode at 24 credits = 0.12 USD per request, and Replace Music Section Max Mode at 10 credits = 0.05 USD",
+        "rationale": "KIE added the eight Suno Max Mode rows on 2026-12-14, after the frozen September catalog. The base rates are unchanged, and no recording bills Max Mode. Upload and Extend Audio Max Mode shares the suno/extend cell with Extend Music Max Mode."
+      },
+      {
+        "key": "suno/add-instrumental-generate",
+        "variant": "max",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/suno-max-mode-2026-12-14.json: the feed read 2026-12-14 prints Max Mode at 24 credits = 0.12 USD per request, and Replace Music Section Max Mode at 10 credits = 0.05 USD",
+        "rationale": "KIE added the eight Suno Max Mode rows on 2026-12-14, after the frozen September catalog. The base rates are unchanged, and no recording bills Max Mode. Upload and Extend Audio Max Mode shares the suno/extend cell with Extend Music Max Mode."
       },
       {
         "key": "elevenlabs/text-to-speech-v4",

@@ -7023,6 +7023,10 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
         description:
           "Custom mode only; target length in seconds (else the model chooses)",
       },
+      max_mode: {
+        type: "boolean",
+        description: "Custom mode only; Max Mode bills 2x credits",
+      },
       image_urls: {
         type: "array",
         maxItems: 5,

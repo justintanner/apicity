@@ -1,6 +1,6 @@
 {
   "name": "@apicity/dropbox",
-  "version": "0.33.2",
+  "version": "0.33.3",
   "description": "Dropbox HTTP API provider for users, files, content upload/download, and sharing endpoints.",
   "license": "MIT",
   "repository": {

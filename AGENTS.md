@@ -217,6 +217,13 @@ Two invariants worth knowing:
   5. No HAR. Polly does not record WebSocket frames: tests run against a local `WebSocketServer` and replay a committed transcript of real server events.
 - **One endpoint per PR.**
 
+**Wan models older than 3.0 are ignored** (operator, 2026-12-14). Do not add
+endpoints, refresh rates, record or file work for Wan 2.x (for example
+wan-2.7, wan2.7-t2v) on any provider, even when one appears on a frontier
+board. Wan 3.0 and newer are in scope. Endpoints that already shipped stay;
+removing them is a Breaking change, which ships only in a minor and only on
+the operator's word.
+
 ## Integration Test Recording
 
 All tests use Polly.js HTTP record/replay — no mocks. Recordings live under `tests/recordings/` as HAR files and are committed alongside source.

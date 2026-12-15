@@ -1895,6 +1895,7 @@ wavespeed	api.v3.predictions.result	GET	followup		Result poll; billed on the sub
 wavespeed	api.v3.alibaba.happyhorse1p0.videoEdit	POST	metered	seconds		https://wavespeed.ai/models/alibaba/happyhorse-1.0/video-edit	2026-11-06
 wavespeed	api.v3.alibaba.happyhorse1p1.imageToVideo	POST	metered	seconds		https://wavespeed.ai/models/alibaba/happyhorse-1.1/image-to-video	2026-11-04
 wavespeed	api.v3.alibaba.happyhorse1p1.referenceToVideo	POST	metered	seconds		https://wavespeed.ai/models/alibaba/happyhorse-1.1/reference-to-video	2026-11-06
+wavespeed	api.v3.alibaba.happywan.imageToVideo	POST	metered	seconds		https://wavespeed.ai/models/alibaba/happywan/image-to-video	2026-12-15
 wavespeed	api.v3.alibaba.wan2p7.videoEdit	POST	metered	seconds		https://wavespeed.ai/models/alibaba/wan-2.7/video-edit	2026-11-06
 wavespeed	api.v3.alibaba.wan3p0.imageToVideo	POST	metered	seconds		https://wavespeed.ai/models/alibaba/wan-3.0/image-to-video	2026-11-30
 wavespeed	api.v3.alibaba.wan3p0.imageToVideoSpicy	POST	metered	seconds		https://wavespeed.ai/models/alibaba/wan-3.0/image-to-video-spicy	2026-12-01

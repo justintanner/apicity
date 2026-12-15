@@ -21,6 +21,11 @@ export type {
 
 // Export all types
 export type {
+  FalAlibabaHappyWanImageToVideoRequest,
+  FalAlibabaHappyWanImageToVideoRequestInput,
+  FalAlibabaHappyWanImageToVideoParsedRequest,
+  FalAlibabaHappyWanImageToVideoResponse,
+  FalRunAlibabaHappyWanNamespace,
   FalMinimaxMusicV2p5SampleRate,
   FalMinimaxMusicV2p5Bitrate,
   FalMinimaxMusicV2p5AudioFormat,

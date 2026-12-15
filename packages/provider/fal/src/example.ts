@@ -144,6 +144,17 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST alibaba.happyWan.imageToVideo": {
+    "source": "fal/alibaba-happy-wan-image-to-video",
+    "payload": {
+      "prompt": "The cat slowly blinks.",
+      "start_image_url": "<inline image/jpeg data URL — replace with a real URL or upload>",
+      "resolution": "480p",
+      "duration": 2
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST alibaba.qwenAudio3Tts": {
     "source": "fal/alibaba-qwen-audio-3-tts",
     "payload": {

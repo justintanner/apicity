@@ -4761,6 +4761,24 @@ export const fal: Record<string, ModelPricing> = {
     asOf: resolutionRatesAsOf,
   }),
 
+  // Model-card list rates. The card advertises 50% off until 2027-01-14
+  // 00:00 UTC. Audio and input frames have no surcharge.
+  "alibaba/happy-wan/image-to-video": perSecondTiered(
+    "alibaba/happy-wan/image-to-video",
+    [resolutionTier("1080p")],
+    { "480p": 0.05, "720p": 0.1, "1080p": 0.2 },
+    (p, hints) => {
+      if (p.duration === undefined) return 5;
+      const seconds =
+        p.duration === null ? hintSeconds(hints) : asNumber(p.duration);
+      if (p.duration !== null && !Number.isInteger(seconds)) return undefined;
+      return seconds !== undefined && seconds >= 2 && seconds <= 45
+        ? seconds
+        : undefined;
+    },
+    "2026-12-15"
+  ),
+
   // Wan 3.0 and Wan 3.0 Prime, cards read 2026-10-29. Base is
   // $0.05/$0.10/$0.20 and Prime is $0.068/$0.14/$0.28 at 480p/720p/1080p.
   // OpenAPI defaults resolution to 1080p and duration to 5. `duration: null`

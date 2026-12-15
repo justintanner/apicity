@@ -21922,7 +21922,53 @@ export type FalMinimaxMusicV2p5ParsedRequest = z.output<
   typeof FalMinimaxMusicV2p5RequestSchema
 >;
 
+// Docs: https://fal.ai/models/alibaba/happy-wan/image-to-video/api
+export const FalAlibabaHappyWanImageToVideoRequestSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .max(25_000)
+    .regex(/\S/)
+    .describe("Motion to generate."),
+  start_image_url: z.string().nullish().describe("First frame of the video."),
+  end_image_url: z.string().nullish().describe("Last frame of the video."),
+  resolution: z
+    .enum(["480p", "720p", "1080p"])
+    .default("1080p")
+    .describe("Output resolution."),
+  aspect_ratio: z
+    .enum(["adaptive", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"])
+    .default("adaptive")
+    .describe("Output aspect ratio. Adaptive follows the input media."),
+  duration: z
+    .number()
+    .int()
+    .min(2)
+    .max(45)
+    .nullable()
+    .default(5)
+    .describe("Output seconds. Use null to let the model choose."),
+  audio: z.boolean().default(true).describe("Include an audio track."),
+  enable_safety_checker: z
+    .boolean()
+    .default(true)
+    .describe(
+      "Enable fal input and output moderation. Disabling requires account authorization."
+    ),
+});
+
+export type FalAlibabaHappyWanImageToVideoRequest = z.input<
+  typeof FalAlibabaHappyWanImageToVideoRequestSchema
+>;
+export type FalAlibabaHappyWanImageToVideoRequestInput =
+  FalAlibabaHappyWanImageToVideoRequest;
+export type FalAlibabaHappyWanImageToVideoParsedRequest = z.output<
+  typeof FalAlibabaHappyWanImageToVideoRequestSchema
+>;
+
 export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
+  "alibaba/happy-wan/image-to-video":
+    FalAlibabaHappyWanImageToVideoRequestSchema,
   "fal-ai/minimax-music/v2.5": FalMinimaxMusicV2p5RequestSchema,
   "elevenlabs/music/v2": FalElevenlabsMusicV2RequestSchema,
   "fal-ai/elevenlabs/music": FalElevenlabsMusicRequestSchema,

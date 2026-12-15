@@ -23,6 +23,9 @@ export interface ApicitySchema<T = unknown> {
 // ---------------------------------------------------------------------------
 
 export type {
+  FalAlibabaHappyWanImageToVideoRequest,
+  FalAlibabaHappyWanImageToVideoRequestInput,
+  FalAlibabaHappyWanImageToVideoParsedRequest,
   FalMinimaxMusicV2p5SampleRate,
   FalMinimaxMusicV2p5Bitrate,
   FalMinimaxMusicV2p5AudioFormat,
@@ -1049,6 +1052,7 @@ export type {
 
 // Re-import for use in this file's interface definitions
 import type {
+  FalAlibabaHappyWanImageToVideoRequest,
   FalMinimaxMusicV2p5Request,
   FalElevenlabsMusicV2Request,
   FalElevenlabsMusicRequest,
@@ -5800,7 +5804,32 @@ export interface FalRunAlibabaHappyHorseNamespace {
   v1p1: FalRunAlibabaHappyHorseV1p1Namespace;
 }
 
+export interface FalAlibabaHappyWanImageToVideoResponse {
+  video: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+    width?: number | null;
+    height?: number | null;
+    fps?: number | null;
+    duration?: number | null;
+    num_frames?: number | null;
+  };
+  duration: number;
+}
+
+export interface FalRunAlibabaHappyWanNamespace {
+  imageToVideo: ((
+    params: FalAlibabaHappyWanImageToVideoRequest,
+    signal?: AbortSignal
+  ) => Promise<FalAlibabaHappyWanImageToVideoResponse>) & {
+    schema: ApicitySchema<FalAlibabaHappyWanImageToVideoRequest>;
+  };
+}
+
 export interface FalRunAlibabaNamespace {
+  happyWan: FalRunAlibabaHappyWanNamespace;
   happyHorse: FalRunAlibabaHappyHorseNamespace;
 }
 

@@ -7474,6 +7474,48 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
     },
   },
 
+  // https://docs.kie.ai/market/pixverse/v7-text-to-video
+  "pixverse-v7/text-to-video": {
+    type: "video",
+    fields: {
+      prompt: {
+        type: "string",
+        required: true,
+        minLength: 1,
+        maxLength: 20000,
+        description:
+          "Text prompt describing the subject, the scene and the camera movement (1-20,000 characters)",
+      },
+      aspect_ratio: {
+        type: "string",
+        enum: ["16:9", "4:3", "3:2", "21:9", "1:1", "9:16", "3:4", "2:3"],
+        default: "16:9",
+        description: "Output aspect ratio (default 16:9)",
+      },
+      duration: {
+        type: "integer",
+        minimum: 3,
+        maximum: 60,
+        default: 10,
+        description:
+          "Output length in whole seconds, 3-60 (default 10); billed per second",
+      },
+      quality: {
+        type: "string",
+        enum: ["480p", "720p", "1080p", "2k"],
+        default: "1080p",
+        description:
+          "Output resolution: 480p, 720p, 1080p (default) or 2k; billed per second at this quality",
+      },
+      generate_audio_switch: {
+        type: "boolean",
+        default: true,
+        description:
+          "Generate audio together with the video (default true); no extra charge",
+      },
+    },
+  },
+
   "happyhorse/text-to-video": {
     type: "video",
     fields: {

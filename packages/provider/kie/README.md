@@ -647,6 +647,38 @@ Both models bill output seconds by quality and audio, from 4.8 credits
 and [image-to-video](https://docs.kie.ai/market/pixverse/v6-max-image-to-video.md)
 pages.
 
+## PixVerse V7 text-to-video
+
+`pixverse-v7/text-to-video` renders a clip from a `prompt` (1-20,000
+characters), the only required field. KIE documents a default for every
+other field: `aspect_ratio` `"16:9"` (or `"4:3"`, `"3:2"`, `"21:9"`,
+`"1:1"`, `"9:16"`, `"3:4"`, `"2:3"`), an integer `duration` of 10
+seconds (3 to 60), `quality` `"1080p"` (or `"480p"`, `"720p"`, `"2k"`)
+and `generate_audio_switch` `true`. Unlike V6 there is no `seed`, and
+`360p` and `540p` are gone.
+
+```typescript
+const v7Task = await kie.post.api.v1.jobs.createTask({
+  model: "pixverse-v7/text-to-video",
+  input: {
+    prompt: "A paper boat drifts across a calm pond at sunrise",
+    quality: "720p",
+    duration: 5,
+  },
+});
+
+console.log(v7Task.data?.taskId);
+```
+
+It bills seconds of output by `quality`: 7.2 credits ($0.036) per second
+at 480p, 14.2 ($0.071) at 720p, 28.4 ($0.142) at 1080p and 53.4 ($0.267)
+at 2k; generated audio costs nothing extra. A recorded 3 s 480p request
+with nothing optional returned a 3 s 854x480 clip with audio in 37 s and
+billed 21.6 credits ($0.108) at success. `resultJson.resultUrls` holds
+the clip. See KIE's
+[PixVerse V7 Text-to-Video](https://docs.kie.ai/market/pixverse/v7-text-to-video.md)
+page.
+
 ## Nano Banana 3
 
 `nano-banana-3` covers text-to-image, image-to-image, video-referenced

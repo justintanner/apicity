@@ -1,5 +1,11 @@
 {
-  "PixVerse V7": [],
+  "PixVerse V7": [
+    {
+      "provider": "kie",
+      "dotPath": "api.v1.jobs.createTask",
+      "modelId": "pixverse-v7/text-to-video"
+    }
+  ],
   "HappyWan": [
     {
       "provider": "kie",

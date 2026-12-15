@@ -1200,10 +1200,11 @@ const MEDIA_MODEL_FAMILIES = [
       "pixverse-v6/reference-to-video",
       "pixverse-v6-max/text-to-video",
       "pixverse-v6-max/image-to-video",
+      "pixverse-v7/text-to-video",
     ],
     aliases: [
       "pixverse-v6/motion-brush",
-      "pixverse-v7/text-to-video",
+      "pixverse-v8/text-to-video",
       "pixverse-v6.5/image-to-video",
       "pixverse-v6-max/transition",
       "pixverse-v7-max/text-to-video",

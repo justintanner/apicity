@@ -6798,3 +6798,100 @@ describe("WaveSpeed HappyWan Prime image-to-video", () => {
     }
   });
 });
+
+describe("WaveSpeed HappyWan video edit", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.alibaba.happywan
+    .videoEdit.schema;
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/alibaba-happywan-video-edit-2026-12-15.json",
+      "utf8"
+    )
+  ) as {
+    request_schema: {
+      required: string[];
+      "x-order-properties": string[];
+      properties: {
+        prompt: { description: string };
+        resolution: { enum: string[]; default: string };
+        generate_audio: { default: boolean };
+        reference_images: { maxItems: number };
+        reference_audios: { maxItems: number };
+      };
+    };
+    quotes: { case: string; inputs: Record<string, unknown> }[];
+    unvalidated: { case: string; inputs: Record<string, unknown> }[];
+    rejected: { case: string; inputs: Record<string, unknown> }[];
+  };
+  const catalog = evidence.request_schema;
+  const input = {
+    prompt: "Make the cat's fur bright orange.",
+    video: "https://example.com/cat.mp4",
+  };
+
+  it("matches the published fields, order, enums and provider defaults", () => {
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
+    expect(schema.parse(input)).toEqual(input);
+    expect(schema.shape.resolution.unwrap().options).toEqual(
+      catalog.properties.resolution.enum
+    );
+    for (const key of ["resolution", "generate_audio"] as const) {
+      expect(schema.shape[key].description?.replaceAll("`", "")).toContain(
+        `WaveSpeed default: ${catalog.properties[key].default}`
+      );
+    }
+    expect("duration" in schema.shape).toBe(false);
+  });
+
+  it("enforces the published list and prompt limits", () => {
+    for (const key of ["reference_images", "reference_audios"] as const) {
+      const max = catalog.properties[key].maxItems;
+      const urls = (n: number) =>
+        Array.from({ length: n }, (_, i) => `https://example.com/${i}`);
+      expect(schema.safeParse({ ...input, [key]: urls(max) }).success).toBe(
+        true
+      );
+      expect(schema.safeParse({ ...input, [key]: urls(max + 1) }).success).toBe(
+        false
+      );
+    }
+    expect(catalog.properties.prompt.description).toContain(
+      "Maximum 5,000 characters"
+    );
+    expect(
+      schema.safeParse({ ...input, prompt: "a".repeat(5000) }).success
+    ).toBe(true);
+    expect(
+      schema.safeParse({ ...input, prompt: "a".repeat(5001) }).success
+    ).toBe(false);
+  });
+
+  it("accepts every quoted request and refuses what WaveSpeed refused", () => {
+    expect(evidence.quotes).toHaveLength(11);
+    for (const quote of evidence.quotes) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(true);
+    }
+    expect(evidence.rejected.map(({ case: label }) => label)).toEqual([
+      "off-enum resolution 4k",
+    ]);
+    for (const quote of evidence.rejected) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(false);
+    }
+  });
+
+  it("handles what the quote prices without checking", () => {
+    // The quote only validates its price inputs, so it priced a body with no
+    // video, an empty body and an unknown duration field. The published
+    // schema requires prompt and video and has no duration.
+    expect(evidence.unvalidated.map(({ case: label }) => label)).toEqual([
+      "480p, no video",
+      "empty body",
+      "unknown field",
+    ]);
+    const [noVideo, empty, unknown] = evidence.unvalidated;
+    expect(schema.safeParse(noVideo?.inputs).success).toBe(false);
+    expect(schema.safeParse(empty?.inputs).success).toBe(false);
+    expect(schema.parse(unknown?.inputs)).not.toHaveProperty("duration");
+  });
+});

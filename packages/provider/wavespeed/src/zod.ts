@@ -1023,6 +1023,45 @@ export const WaveSpeedAlibabaHappywanPrimeImageToVideoRequestSchema = z
     message: "Supply image, last_image or both.",
   });
 
+// alibaba/happywan/video-edit, from WaveSpeed's published schema
+// (/center/default/api/v1/model_schema, read 2026-12-15). The output follows
+// the input's length: there is no duration field.
+export const WaveSpeedAlibabaHappywanVideoEditRequestSchema = z.object({
+  prompt: z
+    .string()
+    .max(5000)
+    .describe(
+      "Describe the edit you want applied to the input video. At most 5,000 characters."
+    ),
+  video: z
+    .string()
+    .describe(
+      "URL of the input video to edit, 2-45 s. Videos longer than 45 s are trimmed to 45 s."
+    ),
+  reference_images: z
+    .array(z.string())
+    .max(50)
+    .optional()
+    .describe("Public URLs of up to 50 images that guide the edit."),
+  reference_audios: z
+    .array(z.string())
+    .max(10)
+    .optional()
+    .describe(
+      "Public URLs of up to 10 reference audio clips, each 2-45 s and at most 45 s in all."
+    ),
+  resolution: z
+    .enum(["480p", "720p", "1080p"])
+    .optional()
+    .describe("Resolution of the video. WaveSpeed default: `720p`."),
+  generate_audio: z
+    .boolean()
+    .optional()
+    .describe(
+      "Generate native audio for the edit; false keeps the input's audio track. WaveSpeed default: true."
+    ),
+});
+
 // alibaba/wan-3.0/video-edit, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02).
 export const WaveSpeedAlibabaWan3p0VideoEditRequestSchema = z.object({

@@ -1541,6 +1541,12 @@ export const FRONTIER = {
             pricingKey: "alibaba/happy-wan/us/prime/edit-video",
             note: "Prime US edit-video on fal runs in the US region at the Prime edit-video rates: the output at the listed rate by resolution, and the source and any extra reference video at 60% of it. The card dates its 50% offer's end to 2026-12-14 at 00:00 UTC, but a 2026-12-15 call still billed half of list.",
           },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.alibaba.happywan.videoEdit",
+            pricingKey: "alibaba/happywan/video-edit",
+            note: "WaveSpeed edits a 2-45 s source at 480p, 720p or 1080p and bills the source's rounded-up seconds twice, once as input and once as output, by resolution.",
+          },
         ],
       },
       {

@@ -158,15 +158,15 @@ const KIE_IMAGE_INPUT_FIELDS = [
 
 const I2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "HappyWan", "Alibaba", 1186],
-  [2, "Kung Fu Santa Preview", "Kung Fu Santa", 1186],
+  [2, "PixVerse V7", "PixVerse", 1186],
   [3, "Dreamina Seedance 2.5", "ByteDance Seed", 1158],
   [4, "MAGI-2", "Sand.ai", 1156],
-  [5, "Utopai X", "Utopai Studios", 1149],
-  [6, "Boreal-H3", "Creatify", 1140],
-  [7, "Dreamina Seedance 2.0", "ByteDance Seed", 1139],
-  [8, "Kling 4.0", "KlingAI", 1137],
-  [9, "MiniMax H3 (768p)", "MiniMax", 1133],
-  [10, "HeyGen Video 1", "HeyGen", 1127],
+  [5, "Bach 1.0 Pro", "Video Rebirth", 1151],
+  [6, "Utopai X", "Utopai Studios", 1149],
+  [7, "Boreal-H3", "Creatify", 1140],
+  [8, "Dreamina Seedance 2.0", "ByteDance Seed", 1139],
+  [9, "Kling 4.0", "KlingAI", 1137],
+  [10, "MiniMax H3 (768p)", "MiniMax", 1133],
 ];
 
 /**
@@ -175,17 +175,15 @@ const I2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
  */
 const R2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "HappyWan", "Alibaba", 1197],
-  [2, "Wan 3.0", "Alibaba", 1170],
+  [2, "Wan 3.0", "Alibaba", 1169],
   [3, "MiniMax H3 (768p)", "MiniMax", 1161],
   [4, "Dreamina Seedance 2.5", "ByteDance Seed", 1158],
-  [5, "MAGI-2", "Sand.ai", 1156],
-  [6, "Hyperflow H3", "Video Rebirth", 1155],
-  [7, "MiniMax H3 Max", "Fal", 1149],
-  [8, "Dreamina Seedance 2.0", "ByteDance Seed", 1139],
-  [9, "Kling 4.0", "KlingAI", 1137],
-  [10, "HeyGen Video 1", "HeyGen", 1127],
+  [5, "Hyperflow H3", "Video Rebirth", 1156],
+  [6, "MAGI-2", "Sand.ai", 1156],
+  [7, "Dreamina Seedance 2.0", "ByteDance Seed", 1139],
+  [8, "Kling 4.0", "KlingAI", 1137],
 ];
-const I2V_UNMAPPED = ["Kung Fu Santa Preview", "Utopai X", "Boreal-H3"];
+const I2V_UNMAPPED = ["PixVerse V7", "Bach 1.0 Pro", "Utopai X", "Boreal-H3"];
 
 const TTS_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "Qwen-Audio-3.1-TTS-Plus", "Alibaba", 1355],
@@ -1840,10 +1838,10 @@ describe("frontier snapshots", () => {
 
   it("requires an explicit endpoint list for every leaderboard model", () => {
     const dropped = { ...endpointMap };
-    delete dropped["HeyGen Video 1"];
+    delete dropped["Kling 4.0"];
     expect(
       endpointMapProblems(snapshot, dropped).some((problem) =>
-        problem.includes("HeyGen Video 1")
+        problem.includes("Kling 4.0")
       )
     ).toBe(true);
     expect(
@@ -2121,28 +2119,26 @@ describe("frontier video snapshots", () => {
         boards
       );
 
-    // MAGI-2 (1156) ahead of Dreamina Seedance 2.5 (1158).
+    // Hyperflow H3 (1156) ahead of Dreamina Seedance 2.5 (1158).
     const swapped = [entries[4], entries[3], ...entries.slice(5)];
     expect(
       problemsFor([entries[0], entries[1], entries[2], ...swapped]).some(
         (problem) => problem.includes("best Elo down")
       )
     ).toBe(true);
-    // Equal Elos keep source order: with Hyperflow H3 tied at 1156 on t2v,
-    // keeping MAGI-2 (1156, i2v) ahead of it is refused.
-    const liftHyperflow = (entry: (typeof entries)[number]) =>
-      entry.model === "Hyperflow H3" ? { ...entry, elo: 1156 } : entry;
-    const tiedSources = sources.map((source) =>
-      source.leaderboardId === "AA-Video-T2V v2.1"
-        ? { ...source, entries: source.entries.map(liftHyperflow) }
-        : source
-    );
+    // Equal Elos keep source order: Hyperflow H3 (1156, t2v) and MAGI-2
+    // (1156, i2v) tie, so MAGI-2 ahead of Hyperflow H3 is refused.
+    expect(entries.slice(4, 6).map((entry) => entry.model)).toEqual([
+      "Hyperflow H3",
+      "MAGI-2",
+    ]);
     expect(
-      problemsFor(
-        entries.map(liftHyperflow),
-        r2v.endpointMap,
-        tiedSources
-      ).some((problem) => problem.includes("best Elo down"))
+      problemsFor([
+        ...entries.slice(0, 4),
+        entries[5],
+        entries[4],
+        ...entries.slice(6),
+      ]).some((problem) => problem.includes("best Elo down"))
     ).toBe(true);
     // Dreamina Seedance 2.5 has 1152 on t2v and its better 1158 on i2v.
     expect(
@@ -2177,7 +2173,7 @@ describe("frontier video snapshots", () => {
       ]).some((problem) => problem.includes("is in no source snapshot"))
     ).toBe(true);
     expect(
-      problemsFor(entries, { ...r2v.endpointMap, "HeyGen Video 1": [] }).some(
+      problemsFor(entries, { ...r2v.endpointMap, "Kling 4.0": [] }).some(
         (problem) => problem.includes("has no endpoint")
       )
     ).toBe(true);
@@ -2260,13 +2256,6 @@ describe("frontier video snapshots", () => {
       adapter: "hyperflow",
       note: "The open weights are the product, reached through MiniMax-H3-Turbo at 480p and 768p. Video-to-video is reference-to-video with a video reference.",
     };
-    const pika = {
-      provider: "machgen",
-      dotPath: "api.v0.generate",
-      modelId: "MiniMax-H3-Turbo",
-      adapter: "pika_h3_flex",
-      note: "MachGen runs the open weights through MiniMax-H3-Turbo at 480p and 768p. The board rated Pika's own 1080p service, which apicity does not wrap. This is how the model is reached through apicity, not that it equals the rated service. Video-to-video is reference-to-video with a video reference.",
-    };
     expect(machgenRows(t2v.endpointMap)).toEqual({
       ...expected(["Wan 3.0", "MiniMax H3 (768p)", "Dreamina Seedance 2.5"]),
       "Hyperflow H3": [hyperflow],
@@ -2290,7 +2279,6 @@ describe("frontier video snapshots", () => {
     expect(machgenRows(v2v.endpointMap)).toEqual({
       ...expected(["Gemini Omni Flash 1.2", "Dreamina Seedance 2.5"]),
       "Hyperflow H3": [hyperflow],
-      "Pika H3 Flex": [pika],
     });
   });
 
@@ -4001,7 +3989,7 @@ describe("frontier generated registry", () => {
       leaderboardId: "",
       sourceUrl:
         "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-      capturedOn: "2026-12-14",
+      capturedOn: "2026-12-15",
     });
     expect(frontier("video-editing")).toEqual(frontier("v2v"));
     // googleflow's omni-flash runs as Omni 1.2 Flash since Google retired
@@ -4050,9 +4038,10 @@ describe("frontier generated registry", () => {
       modelId: "MiniMax-H3-Turbo",
       adapter: "hyperflow",
     });
-    expect(
-      frontier("v2v").find((row) => row.model === "Pika H3 Flex")?.note
-    ).toContain("1080p");
+    // Pika H3 Flex and Wan 2.7 left v2v on 2026-12-15, taking their rows.
+    for (const model of ["Pika H3 Flex", "Wan 2.7"]) {
+      expect(frontier("v2v").some((row) => row.model === model)).toBe(false);
+    }
     expect(frontierType("image-editing")).toBe("i2i");
     expect(frontierType("nope")).toBeUndefined();
     expect(() => frontier("nope")).toThrow(RangeError);
@@ -4355,11 +4344,11 @@ describe("frontier generated registry", () => {
       "reference-to-video is derived because no leaderboard"
     );
     expect(doc).toContain("leaderboard\nexists.");
-    expect(doc).toContain("image-to-video),\ncaptured 2026-12-14");
-    expect(doc).toContain("text-to-image),\ncaptured 2026-12-14");
-    expect(doc).toContain("editing),\ncaptured 2026-12-14");
-    expect(doc).toContain("text-to-video),\ncaptured 2026-12-14");
-    expect(doc).toContain("video-editing),\ncaptured 2026-12-14");
+    expect(doc).toContain("image-to-video),\ncaptured 2026-12-15");
+    expect(doc).toContain("text-to-image),\ncaptured 2026-12-15");
+    expect(doc).toContain("editing),\ncaptured 2026-12-15");
+    expect(doc).toContain("text-to-video),\ncaptured 2026-12-15");
+    expect(doc).toContain("video-editing),\ncaptured 2026-12-15");
     expect(doc).toContain("not yet in apicity");
     expect(doc).not.toMatch(/^, captured /m);
     for (const heading of [
@@ -4506,7 +4495,7 @@ describe("frontier generated registry", () => {
     expect(musicSection).toContain("force_instrumental");
     const derived = doc.slice(doc.indexOf("## reference-to-video"));
     expect(derived).toContain(
-      "[AA-Video-T2V v2.1](https://artificialanalysis.ai/video/leaderboard/text-to-video)\nand\n[AA-Video-I2V v2.1](https://artificialanalysis.ai/video/leaderboard/image-to-video),\ncaptured 2026-12-14. Derived:"
+      "[AA-Video-T2V v2.1](https://artificialanalysis.ai/video/leaderboard/text-to-video)\nand\n[AA-Video-I2V v2.1](https://artificialanalysis.ai/video/leaderboard/image-to-video),\ncaptured 2026-12-15. Derived:"
     );
     expect(doc).toContain("fal `minimax.h3.imageToVideo`");
     expect(doc).toContain("kie `minimax-h3/image-to-video`");
@@ -4514,8 +4503,8 @@ describe("frontier generated registry", () => {
     expect(doc).toContain("FLUX 3.1 Image (Quality)");
     expect(doc).toContain("machgen `Alibaba-Wan-3.0`");
     expect(doc).toContain("machgen `MiniMax-H3-Turbo adapter=hyperflow`");
-    expect(doc).toContain("machgen `MiniMax-H3-Turbo adapter=pika_h3_flex`");
-    expect(doc).toContain("which apicity does not wrap");
+    // Pika H3 Flex left v2v on 2026-12-15 with its MachGen adapter row.
+    expect(doc).not.toContain("adapter=pika_h3_flex");
     expect(doc).toContain("## Refresh");
     expect(doc).toContain("re-derives `r2v`");
     expect(doc).toMatch(

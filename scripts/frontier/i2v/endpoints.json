@@ -52,7 +52,7 @@
       "note": "WaveSpeed's HappyWan Prime, the faster version, with the same frame, duration and resolution choices, billed per output second by resolution."
     }
   ],
-  "Kung Fu Santa Preview": [],
+  "PixVerse V7": [],
   "Dreamina Seedance 2.5": [
     {
       "provider": "fal",
@@ -97,6 +97,7 @@
       "pricingKey": "sand-ai/magi-2/image-to-video"
     }
   ],
+  "Bach 1.0 Pro": [],
   "Utopai X": [],
   "Boreal-H3": [],
   "Dreamina Seedance 2.0": [
@@ -204,18 +205,6 @@
       "dotPath": "v1.videos.generations",
       "modelId": "nunchux-minimax-h3-fast-fl2va",
       "note": "Nunchux serves MiniMax H3 Fast on its own engine at 480 or 768 pixels."
-    }
-  ],
-  "HeyGen Video 1": [
-    {
-      "provider": "fal",
-      "dotPath": "heygen.heygenVideo.imageToVideo",
-      "pricingKey": "heygen/heygen-video/image-to-video"
-    },
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.heygen.video1p0.imageToVideo",
-      "pricingKey": "heygen/video-1.0/image-to-video"
     }
   ]
 }

@@ -39,6 +39,12 @@
       "dotPath": "alibaba.happyWan.prime.textToVideo",
       "pricingKey": "alibaba/happy-wan/prime/text-to-video",
       "note": "List rates by output resolution. The model card offers 50% off until 2027-01-14 at 00:00 UTC."
+    },
+    {
+      "provider": "fal",
+      "dotPath": "alibaba.happyWan.us.prime.textToVideo",
+      "pricingKey": "alibaba/happy-wan/us/prime/text-to-video",
+      "note": "List rates by output resolution. The model card offers 50% off until 2027-01-14 at 00:00 UTC."
     }
   ],
   "Agnes Video 3.0 Preview": [

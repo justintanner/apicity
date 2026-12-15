@@ -22077,6 +22077,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "alibaba/happy-wan/text-to-video": FalAlibabaHappyWanTextToVideoRequestSchema,
   "alibaba/happy-wan/prime/text-to-video":
     FalAlibabaHappyWanTextToVideoRequestSchema,
+  "alibaba/happy-wan/us/prime/text-to-video":
+    FalAlibabaHappyWanTextToVideoRequestSchema,
   "fal-ai/minimax-music/v2.5": FalMinimaxMusicV2p5RequestSchema,
   "elevenlabs/music/v2": FalElevenlabsMusicV2RequestSchema,
   "fal-ai/elevenlabs/music": FalElevenlabsMusicRequestSchema,

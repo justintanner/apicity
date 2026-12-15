@@ -114,7 +114,7 @@ console.log(result.video.file_size);
 
 ## API Reference
 
-337 endpoints across 57 groups. Each method mirrors an upstream URL path.
+338 endpoints across 57 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -265,6 +265,23 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await fal.run.alibaba.happyWan.imageToVideo({ /* ... */ });
+```
+
+Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>fal.alibaba.happyWan.prime.editVideo</code></b></summary>
+
+<code>POST https://fal.run/alibaba/happy-wan/prime/edit-video</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://fal.ai/models/alibaba/happy-wan/prime/edit-video/api)
+
+```typescript
+const res = await fal.run.alibaba.happyWan.prime.editVideo({ /* ... */ });
 ```
 
 Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)

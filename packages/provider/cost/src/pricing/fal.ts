@@ -650,7 +650,9 @@ const happyWanEditReferenceSeconds = (
     return 0;
   return Array.isArray(refs) ? hintInputSeconds(hints) : undefined;
 };
-const happyWanEditSeconds = (
+// Every input video second: the source plus any extra reference videos.
+// Undefined when a length is missing or the total passes the 45 s cap.
+const happyWanEditInputSeconds = (
   p: Record<string, unknown>,
   hints?: CostHints
 ): number | undefined => {
@@ -660,28 +662,64 @@ const happyWanEditSeconds = (
     refs === undefined ||
     source + refs > HAPPY_WAN_EDIT_MAX_CLIP_SECONDS
     ? undefined
-    : 2 * source + refs;
+    : source + refs;
 };
-const happyWanEditWarn = (
+const happyWanEditSeconds = (
   p: Record<string, unknown>,
   hints?: CostHints
-): string[] => {
-  const id = "fal 'alibaba/happy-wan/edit-video'";
+): number | undefined => {
+  const input = happyWanEditInputSeconds(p, hints);
   const source = hintSeconds(hints);
-  const refs = happyWanEditReferenceSeconds(p, hints);
-  if (source === undefined)
-    return [
-      `${id}: the output follows the source video's length, which bills twice and is not in the request; pass it in costHints.durationSeconds`,
-    ];
-  if (refs === undefined)
-    return [
-      `${id}: reference_video_urls bill their seconds at the output rate; pass their total in costHints.inputDurationSeconds`,
-    ];
-  return source + refs > HAPPY_WAN_EDIT_MAX_CLIP_SECONDS
-    ? [
-        `${id}: ${source + refs} s of source and reference video exceeds the published 45 s total`,
-      ]
-    : [];
+  return input === undefined || source === undefined
+    ? undefined
+    : source + input;
+};
+const happyWanEditWarn =
+  (endpoint: string, sourceBilling: string, referenceRate: string) =>
+  (p: Record<string, unknown>, hints?: CostHints): string[] => {
+    const id = `fal '${endpoint}'`;
+    const source = hintSeconds(hints);
+    const refs = happyWanEditReferenceSeconds(p, hints);
+    if (source === undefined)
+      return [
+        `${id}: the output follows the source video's length, which ${sourceBilling} and is not in the request; pass it in costHints.durationSeconds`,
+      ];
+    if (refs === undefined)
+      return [
+        `${id}: reference_video_urls bill their seconds at ${referenceRate}; pass their total in costHints.inputDurationSeconds`,
+      ];
+    return source + refs > HAPPY_WAN_EDIT_MAX_CLIP_SECONDS
+      ? [
+          `${id}: ${source + refs} s of source and reference video exceeds the published 45 s total`,
+        ]
+      : [];
+  };
+
+// HappyWan Prime edit-video bills the output seconds at the output rate and
+// every input video second, the source and any extra reference video, at the
+// card's lower input rate for the same output resolution.
+const HAPPY_WAN_PRIME_EDIT_INPUT_RATES: Readonly<Record<string, number>> = {
+  "480p": 0.0408,
+  "720p": 0.084,
+  "1080p": 0.168,
+};
+const happyWanPrimeEditOutputSeconds = (
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined =>
+  happyWanEditInputSeconds(p, hints) === undefined
+    ? undefined
+    : hintSeconds(hints);
+const happyWanPrimeEditInputUsd = (
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined => {
+  const input = happyWanEditInputSeconds(p, hints);
+  const resolution = asString(p.resolution) ?? "1080p";
+  return input === undefined ||
+    !Object.hasOwn(HAPPY_WAN_PRIME_EDIT_INPUT_RATES, resolution)
+    ? undefined
+    : input * HAPPY_WAN_PRIME_EDIT_INPUT_RATES[resolution];
 };
 
 const resolutionTier = (defaultTier: string) => ({
@@ -4863,10 +4901,39 @@ export const fal: Record<string, ModelPricing> = {
     kind: "perUnit",
     unit: "seconds",
     units: happyWanEditSeconds,
-    warn: happyWanEditWarn,
+    warn: happyWanEditWarn(
+      "alibaba/happy-wan/edit-video",
+      "bills twice",
+      "the output rate"
+    ),
     select: [resolutionTier("1080p")],
     rates: { "480p": 0.05, "720p": 0.1, "1080p": 0.2 },
     source: source("alibaba/happy-wan/edit-video", "2026-12-15"),
+  },
+  // HappyWan Prime edit-video, card read 2026-12-15: output $0.068/$0.14/$0.28
+  // per second at 480p/720p/1080p (default 1080p), and input video at
+  // $0.0408/$0.084/$0.168 per second at the output resolution. The output
+  // follows the source, so the source length in costHints.durationSeconds
+  // bills at both rates. The card's input rate covers every input video, so
+  // extra reference videos bill at it too. Reference images and audio are
+  // free. The card offers 50% off until 2027-01-14 00:00 UTC. The recorded
+  // 480p edit of the 3.000 s cat clip returned 2.875 s and billed
+  // x-fal-billable-units 6.358: 2.875 s out at 1.36 units a second plus 3 s
+  // in at 0.816, in $0.025 units under the offer, $0.15895. Pricing the
+  // output at the source's length is $0.0085 above that bill at list.
+  "alibaba/happy-wan/prime/edit-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: happyWanPrimeEditOutputSeconds,
+    extra: happyWanPrimeEditInputUsd,
+    warn: happyWanEditWarn(
+      "alibaba/happy-wan/prime/edit-video",
+      "bills at the input and the output rate",
+      "the input rate"
+    ),
+    select: [resolutionTier("1080p")],
+    rates: { "480p": 0.068, "720p": 0.14, "1080p": 0.28 },
+    source: source("alibaba/happy-wan/prime/edit-video", "2026-12-15"),
   },
 
   // Wan 3.0 and Wan 3.0 Prime, cards read 2026-10-29. Base is

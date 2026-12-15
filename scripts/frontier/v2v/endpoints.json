@@ -79,6 +79,7 @@
       "modelId": "wan3.0-video-prime"
     }
   ],
+  "Bach 1.0 Pro": [],
   "Gemini Omni Flash 1.2": [
     {
       "provider": "fal",
@@ -111,6 +112,7 @@
       "modelId": "gemini-omni-1.2-flash"
     }
   ],
+  "FLUX 3.1 (Quality)": [],
   "Dreamina Seedance 2.5": [
     {
       "provider": "fal",
@@ -201,42 +203,6 @@
       "provider": "nunchux",
       "dotPath": "v1.alibaba.services.aigc.videoGeneration.videoSynthesis",
       "modelId": "happyhorse-1.0-video-edit"
-    }
-  ],
-  "Wan 2.7": [
-    {
-      "provider": "fal",
-      "dotPath": "wan.v2p7.editVideo",
-      "pricingKey": "fal-ai/wan/v2.7/edit-video"
-    },
-    {
-      "provider": "kie",
-      "dotPath": "api.v1.jobs.createTask",
-      "modelId": "wan/2-7-videoedit"
-    },
-    {
-      "provider": "alibaba",
-      "dotPath": "api.v1.services.aigc.videoGeneration.videoSynthesis",
-      "modelId": "wan2.7-videoedit"
-    },
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.alibaba.wan2p7.videoEdit",
-      "pricingKey": "alibaba/wan-2.7/video-edit"
-    },
-    {
-      "provider": "nunchux",
-      "dotPath": "v1.alibaba.services.aigc.videoGeneration.videoSynthesis",
-      "modelId": "wan2.7-videoedit"
-    }
-  ],
-  "Pika H3 Flex": [
-    {
-      "provider": "machgen",
-      "dotPath": "api.v0.generate",
-      "modelId": "MiniMax-H3-Turbo",
-      "adapter": "pika_h3_flex",
-      "note": "MachGen runs the open weights through MiniMax-H3-Turbo at 480p and 768p. The board rated Pika's own 1080p service, which apicity does not wrap. This is how the model is reached through apicity, not that it equals the rated service. Video-to-video is reference-to-video with a video reference."
     }
   ]
 }

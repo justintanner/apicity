@@ -1,5 +1,5 @@
 {
-  "Kung Fu Santa Preview": [],
+  "PixVerse V7": [],
   "HappyWan": [
     {
       "provider": "kie",
@@ -176,16 +176,16 @@
       "pricingKey": "blackforestlabs/flux-3-max/text-to-video"
     }
   ],
-  "MiniMax H3 Max": [
+  "MAGI-2": [
     {
-      "provider": "fal",
-      "dotPath": "minimax.h3Max.textToVideo",
-      "pricingKey": "minimax/h3-max/text-to-video"
+      "provider": "wavespeed",
+      "dotPath": "api.v3.sandAi.magi2.textToVideo",
+      "pricingKey": "sand-ai/magi-2/text-to-video"
     },
     {
       "provider": "fal",
-      "dotPath": "minimax.h3MaxTurbo.textToVideo",
-      "pricingKey": "minimax/h3-max-turbo/text-to-video"
+      "dotPath": "sandAi.magi2.textToVideo",
+      "pricingKey": "sand-ai/magi-2/text-to-video"
     }
   ]
 }

@@ -1253,6 +1253,8 @@ export const MODEL_SLUGS = {
     "black-forest-labs/flux-3.1-image/edit": "flux3p1i",
     "x-ai/grok-imagine-video-v1.5/image-to-video": "grokimgv1p5",
     "alibaba/happyhorse-1.1/image-to-video": "hh11",
+    // Same model kie sells as happywan/video.
+    "alibaba/happywan/image-to-video": "hw",
     "alibaba/wan-3.0/video-edit": "wan3p0",
     "alibaba/wan-3.0-prime/video-edit": "wan3p0p",
     "alibaba/wan-3.0/reference-to-video": "wan3p0",
@@ -2584,6 +2586,7 @@ export const MODEL_DISPLAY = {
     "black-forest-labs/flux-3.1-image/edit": "FLUX 3.1 Image Edit",
     "x-ai/grok-imagine-video-v1.5/image-to-video": "Grok Imagine Video 1.5",
     "alibaba/happyhorse-1.1/image-to-video": "Happy Horse 1.1",
+    "alibaba/happywan/image-to-video": "HappyWan",
     "alibaba/wan-3.0/video-edit": "Wan 3.0 Edit",
     "alibaba/wan-3.0-prime/video-edit": "Wan 3.0 Edit",
     "alibaba/wan-3.0/reference-to-video": "Wan 3.0",

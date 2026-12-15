@@ -1,0 +1,310 @@
+{
+  "asOf": "2026-12-15",
+  "model": "alibaba/happywan/image-to-video",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/alibaba/happywan/image-to-video",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "aspect_ratio": {
+        "description": "The aspect ratio of the generated video. If not specified, it is adapted to the input image.",
+        "enum": ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"],
+        "type": "string",
+        "x-placeholder": "Select aspect ratio"
+      },
+      "duration": {
+        "default": 5,
+        "description": "The duration of the generated video in seconds (2-45s).",
+        "maximum": 45,
+        "minimum": 2,
+        "type": "integer",
+        "x-ui-component": "slider"
+      },
+      "generate_audio": {
+        "default": true,
+        "description": "Whether to include audio in the generated video.",
+        "type": "boolean",
+        "x-aliases": ["enable_audio"]
+      },
+      "image": {
+        "description": "The first frame image for generating the video (optional). Supports URL or Base64-encoded data. At least one of image or last_image is required.",
+        "type": "string",
+        "x-accept": "image/*",
+        "x-ui-component": "uploader"
+      },
+      "last_image": {
+        "description": "The last frame image for generating the video (optional). Supports URL or Base64-encoded data. Use it alone to generate a video that ends on this frame, or with image to control both ends.",
+        "type": "string",
+        "x-accept": "image/*",
+        "x-ui-component": "uploader"
+      },
+      "prompt": {
+        "description": "The positive prompt for the generation.",
+        "type": "string"
+      },
+      "resolution": {
+        "default": "720p",
+        "description": "The resolution of the generated video.",
+        "enum": ["480p", "720p", "1080p"],
+        "type": "string"
+      }
+    },
+    "required": ["prompt"],
+    "type": "object",
+    "x-order-properties": [
+      "prompt",
+      "image",
+      "last_image",
+      "resolution",
+      "aspect_ratio",
+      "duration",
+      "generate_audio"
+    ]
+  },
+  "pageUrl": "https://wavespeed.ai/models/alibaba/happywan/image-to-video",
+  "page": {
+    "model_uuid": "alibaba/happywan/image-to-video",
+    "base_price": 100000,
+    "min_price": 50000,
+    "discount_rate": 95,
+    "variable_price": true,
+    "price_unit": "second",
+    "price_inputs": ["duration", "resolution"],
+    "formula_shape": "7455abfba686eec1"
+  },
+  "llmsUrl": "https://wavespeed.ai/models/alibaba/happywan/image-to-video/llms.txt",
+  "llmsPricing": "## Pricing\n\nPricing is based on the selected `duration` and `resolution`.\n\n| Resolution | Per second | 5 s | 10 s | 45 s |\n|------------|-----------:|----:|-----:|-----:|\n| 480p | ~~$0.05~~ $0.0475 | ~~$0.25~~ $0.2375 | ~~$0.50~~ $0.475 | ~~$2.25~~ $2.1375 |\n| 720p | ~~$0.10~~ $0.095 | ~~$0.50~~ $0.475 | ~~$1.00~~ $0.95 | ~~$4.50~~ $4.275 |\n| 1080p | ~~$0.20~~ $0.19 | ~~$1.00~~ $0.95 | ~~$2.00~~ $1.90 | ~~$9.00~~ $8.55 |\n\nEnabling or disabling `generate_audio` does not change the price.",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 95,
+  "quotes": [
+    {
+      "case": "minimal recording payload",
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "480p",
+        "duration": 2,
+        "generate_audio": false
+      },
+      "price": 0.1,
+      "discounted_price": 0.095
+    },
+    {
+      "case": "catalog defaults (720p, 5 s)",
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+      },
+      "price": 0.5,
+      "discounted_price": 0.475
+    },
+    {
+      "case": "480p default duration",
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "480p"
+      },
+      "price": 0.25,
+      "discounted_price": 0.2375
+    },
+    {
+      "case": "1080p default duration",
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "1080p"
+      },
+      "price": 1,
+      "discounted_price": 0.95
+    },
+    {
+      "case": "720p 2 s",
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "720p",
+        "duration": 2
+      },
+      "price": 0.2,
+      "discounted_price": 0.19
+    },
+    {
+      "case": "1080p 2 s",
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "1080p",
+        "duration": 2
+      },
+      "price": 0.4,
+      "discounted_price": 0.38
+    },
+    {
+      "case": "480p 45 s",
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "480p",
+        "duration": 45
+      },
+      "price": 2.25,
+      "discounted_price": 2.1375
+    },
+    {
+      "case": "720p 45 s",
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "720p",
+        "duration": 45
+      },
+      "price": 4.5,
+      "discounted_price": 4.275
+    },
+    {
+      "case": "1080p 45 s",
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "1080p",
+        "duration": 45
+      },
+      "price": 9,
+      "discounted_price": 8.55
+    },
+    {
+      "case": "720p 10 s",
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "duration": 10
+      },
+      "price": 1,
+      "discounted_price": 0.95
+    },
+    {
+      "case": "480p 2 s with audio",
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "480p",
+        "duration": 2,
+        "generate_audio": true
+      },
+      "price": 0.1,
+      "discounted_price": 0.095
+    },
+    {
+      "case": "last frame only, 480p 2 s",
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "last_image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "480p",
+        "duration": 2
+      },
+      "price": 0.1,
+      "discounted_price": 0.095
+    },
+    {
+      "case": "first and last frame, 480p 2 s",
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "last_image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "480p",
+        "duration": 2
+      },
+      "price": 0.1,
+      "discounted_price": 0.095
+    },
+    {
+      "case": "21:9 aspect ratio, 480p 2 s",
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "aspect_ratio": "21:9",
+        "resolution": "480p",
+        "duration": 2
+      },
+      "price": 0.1,
+      "discounted_price": 0.095
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "no image (prompt only), 480p 2 s",
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "resolution": "480p",
+        "duration": 2
+      },
+      "price": 0.1,
+      "discounted_price": 0.095
+    },
+    {
+      "case": "aspect_ratio 2:1 (off-enum)",
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "aspect_ratio": "2:1",
+        "resolution": "480p",
+        "duration": 2
+      },
+      "price": 0.1,
+      "discounted_price": 0.095
+    },
+    {
+      "case": "empty body",
+      "inputs": {},
+      "price": 0.5,
+      "discounted_price": 0.475
+    }
+  ],
+  "rejected": [
+    {
+      "case": "duration 1 (under minimum 2)",
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "480p",
+        "duration": 1
+      },
+      "status": 400,
+      "message": "field \"duration\" must be at least 2, got number 1; please send a value within range"
+    },
+    {
+      "case": "duration 46 (over maximum 45)",
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "480p",
+        "duration": 46
+      },
+      "status": 400,
+      "message": "field \"duration\" must be at most 45, got number 46; please send a value within range"
+    },
+    {
+      "case": "duration 2.5 (not an integer)",
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "480p",
+        "duration": 2.5
+      },
+      "status": 400,
+      "message": "field \"duration\" must be an integer, got number 2.5; please send an integer"
+    },
+    {
+      "case": "resolution 4k (off-enum)",
+      "inputs": {
+        "prompt": "The cat blinks and looks toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "4k",
+        "duration": 2
+      },
+      "status": 400,
+      "message": "field \"resolution\" must be one of [\"480p\", \"720p\", \"1080p\"], got string \"4k\"; please use one of the allowed values"
+    }
+  ]
+}

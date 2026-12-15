@@ -1238,6 +1238,12 @@ export const FRONTIER = {
             pricingKey: "alibaba/happy-wan/us/prime/image-to-video",
             note: "List rates by output resolution. The model card offers 50% off until 2027-01-14 at 00:00 UTC.",
           },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.alibaba.happywan.imageToVideo",
+            pricingKey: "alibaba/happywan/image-to-video",
+            note: "WaveSpeed takes a first frame, a last frame or both and renders 2-45 s at 480p, 720p or 1080p, billed per output second by resolution.",
+          },
         ],
       },
       {

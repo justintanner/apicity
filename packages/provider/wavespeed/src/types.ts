@@ -3,6 +3,7 @@ import type {
   WaveSpeedAlibabaHappyhorse1p0VideoEditRequestSchema,
   WaveSpeedAlibabaHappyhorse1p1ImageToVideoRequestSchema,
   WaveSpeedAlibabaHappyhorse1p1ReferenceToVideoRequestSchema,
+  WaveSpeedAlibabaHappywanImageToVideoRequestSchema,
   WaveSpeedAlibabaWan2p7VideoEditRequestSchema,
   WaveSpeedAlibabaWan3p0ImageToVideoRequestSchema,
   WaveSpeedAlibabaWan3p0ImageToVideoSpicyRequestSchema,
@@ -344,6 +345,21 @@ export interface WaveSpeedAlibabaHappyhorse1p1Namespace {
   imageToVideo: WaveSpeedAlibabaHappyhorse1p1ImageToVideoMethod;
   referenceToVideo: WaveSpeedAlibabaHappyhorse1p1ReferenceToVideoMethod;
 }
+export type WaveSpeedAlibabaHappywanImageToVideoRequest = z.input<
+  typeof WaveSpeedAlibabaHappywanImageToVideoRequestSchema
+>;
+
+/** A model submit answers at once; poll `api.v3.predictions.result`. */
+export interface WaveSpeedAlibabaHappywanImageToVideoMethod {
+  (
+    request: WaveSpeedAlibabaHappywanImageToVideoRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedAlibabaHappywanImageToVideoRequestSchema;
+}
+export interface WaveSpeedAlibabaHappywanNamespace {
+  imageToVideo: WaveSpeedAlibabaHappywanImageToVideoMethod;
+}
 export type WaveSpeedAlibabaHappyhorse1p0VideoEditRequest = z.input<
   typeof WaveSpeedAlibabaHappyhorse1p0VideoEditRequestSchema
 >;
@@ -379,6 +395,7 @@ export interface WaveSpeedAlibabaNamespace {
   wan3p0Prime: WaveSpeedAlibabaWan3p0PrimeNamespace;
   happyhorse1p1: WaveSpeedAlibabaHappyhorse1p1Namespace;
   happyhorse1p0: WaveSpeedAlibabaHappyhorse1p0Namespace;
+  happywan: WaveSpeedAlibabaHappywanNamespace;
   wan2p7: WaveSpeedAlibabaWan2p7Namespace;
 }
 

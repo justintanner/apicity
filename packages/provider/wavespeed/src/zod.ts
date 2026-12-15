@@ -966,6 +966,54 @@ export const WaveSpeedAlibabaHappyhorse1p1ImageToVideoRequestSchema = z.object({
   seed: z.number().int().optional().describe("Random seed."),
 });
 
+// alibaba/happywan/image-to-video, from WaveSpeed's published schema
+// (/center/default/api/v1/model_schema, read 2026-12-15). Both frames are
+// optional there, but the field docs require at least one of them.
+export const WaveSpeedAlibabaHappywanImageToVideoRequestSchema = z
+  .object({
+    prompt: z.string().describe("Text prompt guiding the animation."),
+    image: z
+      .string()
+      .min(1)
+      .optional()
+      .describe(
+        "First frame: a public URL or Base64-encoded image. Supply image, last_image or both."
+      ),
+    last_image: z
+      .string()
+      .min(1)
+      .optional()
+      .describe(
+        "Last frame: a public URL or Base64-encoded image. Alone, the video ends on it; with image, it controls both ends."
+      ),
+    resolution: z
+      .enum(["480p", "720p", "1080p"])
+      .optional()
+      .describe("Resolution of the video. WaveSpeed default: `720p`."),
+    aspect_ratio: z
+      .enum(["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"])
+      .optional()
+      .describe(
+        "Aspect ratio of the video. Without one, it follows the input image."
+      ),
+    duration: z
+      .number()
+      .int()
+      .min(2)
+      .max(45)
+      .optional()
+      .describe("Length of the video in seconds, 2-45. WaveSpeed default: 5."),
+    generate_audio: z
+      .boolean()
+      .optional()
+      .describe(
+        "Generate an audio track. WaveSpeed default: true. Audio does not change the price."
+      ),
+  })
+  .refine(({ image, last_image }) => Boolean(image || last_image), {
+    message: "Supply image, last_image or both.",
+  });
+
 // alibaba/wan-3.0/video-edit, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02).
 export const WaveSpeedAlibabaWan3p0VideoEditRequestSchema = z.object({

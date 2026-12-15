@@ -113,6 +113,8 @@ import {
   FalMinimaxH3MaxStylesVhsResponse,
   FalPixverseMusicVideoVibemvRequest,
   FalPixverseMusicVideoVibemvResponse,
+  FalPixverseV7TextToVideoRequest,
+  FalPixverseV7TextToVideoResponse,
   FalPixelcutLoopingVideoRequest,
   FalPixelcutLoopingVideoResponse,
   FalXaiGrokVoiceRequest,
@@ -700,6 +702,7 @@ import {
   FalMinimaxH3MaxStylesRetroToon70sRequestSchema,
   FalMinimaxH3MaxStylesVhsRequestSchema,
   FalPixverseMusicVideoVibemvRequestSchema,
+  FalPixverseV7TextToVideoRequestSchema,
   FalPixelcutLoopingVideoRequestSchema,
   FalXaiGrokVoiceRequestSchema,
   FalFlux3ActionSo101RequestSchema,
@@ -4713,6 +4716,18 @@ export function createFal(opts: FalOptions): FalProvider {
     { base: runBaseURL }
   );
 
+  // POST https://fal.run/pixverse/v7/text-to-video
+  // Docs: https://fal.ai/models/pixverse/v7/text-to-video/api
+  const pixverseV7TextToVideo = jsonBody<
+    FalPixverseV7TextToVideoRequest,
+    FalPixverseV7TextToVideoResponse
+  >(
+    "POST",
+    "/pixverse/v7/text-to-video",
+    FalPixverseV7TextToVideoRequestSchema,
+    { base: runBaseURL }
+  );
+
   // POST https://fal.run/minimax/h3-max/styles/vhs
   // Docs: https://fal.ai/models/minimax/h3-max/styles/vhs/api
   const minimaxH3MaxStylesVhs = jsonBody<
@@ -5391,6 +5406,11 @@ export function createFal(opts: FalOptions): FalProvider {
         // POST https://fal.run/pixverse/music-video/vibemv
         // Docs: https://fal.ai/models/pixverse/music-video/vibemv/api
         vibemv: pixverseMusicVideoVibemv,
+      },
+      v7: {
+        // POST https://fal.run/pixverse/v7/text-to-video
+        // Docs: https://fal.ai/models/pixverse/v7/text-to-video/api
+        textToVideo: pixverseV7TextToVideo,
       },
     },
     pixelcut: {

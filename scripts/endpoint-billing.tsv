@@ -798,6 +798,7 @@ fal	openai.gptImage2p6.sunburst.textToImage	POST	metered	units	fal dynamic list:
 fal	openrouter.router.decisions	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	pixelcut.loopingVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	pixverse.musicVideo.vibemv	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
+fal	pixverse.v7.textToVideo	POST	metered	seconds		https://fal.ai/models/pixverse/v7/text-to-video	2026-12-15
 fal	qwenImage	POST	metered	megapixels		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	qwenImage.edit	POST	metered	megapixels		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	recraft.v4p1.flash.textToImage	POST	metered	images		https://api.fal.ai/v1/models/pricing	2026-11-04

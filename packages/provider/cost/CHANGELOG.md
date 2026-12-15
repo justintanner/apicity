@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price fal `alibaba/happy-wan/edit-video` at the model card's list rates of $0.05/$0.10/$0.20 per second at 480p/720p/1080p (default 1080p). The rate applies to the output, the source video and any extra reference video. The output follows the source, so the source length in `costHints.durationSeconds` bills twice. `reference_video_urls` need their total in `costHints.inputDurationSeconds`. A missing length, or a total above the published 45 s, fails closed with a warning. The recorded 480p edit of a 3.000 s clip billed 5.875 units (3 s in, 2.875 s out) at the card's 50% offer, $0.146875. Slug `hw`, display `HappyWan Edit`. Maps fal under HappyWan on the V2V frontier (ac-llg5xp).
+
 - Price WaveSpeed `alibaba/happywan-prime/image-to-video` at list $0.07/$0.14/$0.28 per output second for 480p/720p/1080p, defaulting to 720p and 5 s ($0.70), from free quotes read 2026-12-15 (discount_rate 95, no published end date). Frames, aspect ratio and audio do not change the price. Slug `hwp` and display `HappyWan Prime`, shared with KIE `happywan/video-prime` (ac-grobk8).
 
 - Price WaveSpeed `alibaba/happywan/image-to-video` at list $0.05/$0.10/$0.20 per output second for 480p/720p/1080p, defaulting to 720p and 5 s ($0.50), from free quotes read 2026-12-15 (discount_rate 95, no published end date). Frames, aspect ratio and audio do not change the price. Slug `hw` and display `HappyWan`, shared with KIE `happywan/video` (ac-xtphhl).

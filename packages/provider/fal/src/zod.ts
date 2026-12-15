@@ -21966,6 +21966,60 @@ export type FalAlibabaHappyWanImageToVideoParsedRequest = z.output<
   typeof FalAlibabaHappyWanImageToVideoRequestSchema
 >;
 
+// Docs: https://fal.ai/models/alibaba/happy-wan/edit-video/api
+export const FalAlibabaHappyWanEditVideoRequestSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .max(25_000)
+    .regex(/\S/)
+    .describe("What to change. The source video is Video 1."),
+  video_url: z
+    .string()
+    .describe(
+      "Video to edit. The output follows its length, and its seconds bill beside the output's."
+    ),
+  reference_image_urls: z
+    .array(z.string())
+    .max(50)
+    .optional()
+    .describe("Up to 50 reference images. Image 1 is the first URL."),
+  reference_video_urls: z
+    .array(z.string())
+    .max(9)
+    .optional()
+    .describe(
+      "Extra reference videos, Video 2 onward. All clips together total at most 45 seconds, and each one bills its seconds."
+    ),
+  reference_audio_urls: z
+    .array(z.string())
+    .max(10)
+    .optional()
+    .describe(
+      "Up to 10 wav or mp3 references of 2-45 seconds and at most 15 MB each, 45 seconds in total."
+    ),
+  resolution: z
+    .enum(["480p", "720p", "1080p"])
+    .default("1080p")
+    .describe("Output resolution. Every billed video second uses its rate."),
+  audio: z.boolean().default(true).describe("Include an audio track."),
+  enable_safety_checker: z
+    .boolean()
+    .default(true)
+    .describe(
+      "Enable fal input and output moderation. Disabling requires account authorization."
+    ),
+});
+
+export type FalAlibabaHappyWanEditVideoRequest = z.input<
+  typeof FalAlibabaHappyWanEditVideoRequestSchema
+>;
+export type FalAlibabaHappyWanEditVideoRequestInput =
+  FalAlibabaHappyWanEditVideoRequest;
+export type FalAlibabaHappyWanEditVideoParsedRequest = z.output<
+  typeof FalAlibabaHappyWanEditVideoRequestSchema
+>;
+
 export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "alibaba/happy-wan/image-to-video":
     FalAlibabaHappyWanImageToVideoRequestSchema,
@@ -21973,6 +22027,7 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
     FalAlibabaHappyWanImageToVideoRequestSchema,
   "alibaba/happy-wan/us/prime/image-to-video":
     FalAlibabaHappyWanImageToVideoRequestSchema,
+  "alibaba/happy-wan/edit-video": FalAlibabaHappyWanEditVideoRequestSchema,
   "fal-ai/minimax-music/v2.5": FalMinimaxMusicV2p5RequestSchema,
   "elevenlabs/music/v2": FalElevenlabsMusicV2RequestSchema,
   "fal-ai/elevenlabs/music": FalElevenlabsMusicRequestSchema,

@@ -1912,6 +1912,7 @@ fal	alibaba.happyHorse.v1p1.textToVideo	POST	https://fal.run/alibaba/happy-horse
 fal	alibaba.happyHorse.videoEdit	POST	https://fal.run/alibaba/happy-horse/video-edit	https://fal.ai/models/alibaba/happy-horse/video-edit/api
 fal	alibaba.happyHorse.textToVideo	POST	https://fal.run/alibaba/happy-horse/text-to-video	https://fal.ai/models/alibaba/happy-horse/text-to-video/api
 fal	alibaba.happyWan.imageToVideo	POST	https://fal.run/alibaba/happy-wan/image-to-video	https://fal.ai/models/alibaba/happy-wan/image-to-video/api
+fal	alibaba.happyWan.editVideo	POST	https://fal.run/alibaba/happy-wan/edit-video	https://fal.ai/models/alibaba/happy-wan/edit-video/api
 fal	alibaba.happyWan.prime.imageToVideo	POST	https://fal.run/alibaba/happy-wan/prime/image-to-video	https://fal.ai/models/alibaba/happy-wan/prime/image-to-video/api
 fal	alibaba.happyWan.us.prime.imageToVideo	POST	https://fal.run/alibaba/happy-wan/us/prime/image-to-video	https://fal.ai/models/alibaba/happy-wan/us/prime/image-to-video/api
 fal	alibaba.happyHorse.imageToVideo	POST	https://fal.run/alibaba/happy-horse/image-to-video	https://fal.ai/models/alibaba/happy-horse/image-to-video/api

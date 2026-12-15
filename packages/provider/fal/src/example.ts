@@ -144,6 +144,16 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST alibaba.happyWan.editVideo": {
+    "source": "fal/alibaba-happy-wan-edit-video",
+    "payload": {
+      "prompt": "Make the cat's fur bright orange.",
+      "video_url": "<inline video/mp4 data URL — replace with a real URL or upload>",
+      "resolution": "480p"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST alibaba.happyWan.imageToVideo": {
     "source": "fal/alibaba-happy-wan-image-to-video",
     "payload": {

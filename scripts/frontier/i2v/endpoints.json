@@ -44,6 +44,12 @@
       "dotPath": "api.v3.alibaba.happywan.imageToVideo",
       "pricingKey": "alibaba/happywan/image-to-video",
       "note": "WaveSpeed takes a first frame, a last frame or both and renders 2-45 s at 480p, 720p or 1080p, billed per output second by resolution."
+    },
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.alibaba.happywanPrime.imageToVideo",
+      "pricingKey": "alibaba/happywan-prime/image-to-video",
+      "note": "WaveSpeed's HappyWan Prime, the faster version, with the same frame, duration and resolution choices, billed per output second by resolution."
     }
   ],
   "Kung Fu Santa Preview": [],

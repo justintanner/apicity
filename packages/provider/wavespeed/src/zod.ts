@@ -1014,6 +1014,15 @@ export const WaveSpeedAlibabaHappywanImageToVideoRequestSchema = z
     message: "Supply image, last_image or both.",
   });
 
+// alibaba/happywan-prime/image-to-video publishes the same Input schema as
+// alibaba/happywan/image-to-video (/center/default/api/v1/model_schema, read
+// 2026-12-15), so it reuses that shape and the same frame rule.
+export const WaveSpeedAlibabaHappywanPrimeImageToVideoRequestSchema = z
+  .object(WaveSpeedAlibabaHappywanImageToVideoRequestSchema.shape)
+  .refine(({ image, last_image }) => Boolean(image || last_image), {
+    message: "Supply image, last_image or both.",
+  });
+
 // alibaba/wan-3.0/video-edit, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02).
 export const WaveSpeedAlibabaWan3p0VideoEditRequestSchema = z.object({

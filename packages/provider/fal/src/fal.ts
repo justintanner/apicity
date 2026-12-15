@@ -1,6 +1,7 @@
 import {
   FalAlibabaHappyWanImageToVideoRequest,
   FalAlibabaHappyWanImageToVideoResponse,
+  FalAlibabaHappyWanEditVideoRequest,
   FalMinimaxMusicV2p5Request,
   FalMinimaxMusicV2p5Response,
   FalElevenlabsMusicV2Request,
@@ -641,6 +642,7 @@ import {
 } from "./types";
 import {
   FalAlibabaHappyWanImageToVideoRequestSchema,
+  FalAlibabaHappyWanEditVideoRequestSchema,
   FalMinimaxMusicV2p5RequestSchema,
   FalElevenlabsMusicV2RequestSchema,
   FalElevenlabsMusicRequestSchema,
@@ -5784,6 +5786,17 @@ export function createFal(opts: FalOptions): FalProvider {
           "POST",
           "/alibaba/happy-wan/image-to-video",
           FalAlibabaHappyWanImageToVideoRequestSchema,
+          { base: runBaseURL }
+        ),
+        // POST https://fal.run/alibaba/happy-wan/edit-video
+        // Docs: https://fal.ai/models/alibaba/happy-wan/edit-video/api
+        editVideo: jsonBody<
+          FalAlibabaHappyWanEditVideoRequest,
+          FalAlibabaHappyWanImageToVideoResponse
+        >(
+          "POST",
+          "/alibaba/happy-wan/edit-video",
+          FalAlibabaHappyWanEditVideoRequestSchema,
           { base: runBaseURL }
         ),
         prime: {

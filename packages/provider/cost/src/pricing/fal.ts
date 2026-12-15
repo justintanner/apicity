@@ -4899,6 +4899,16 @@ export const fal: Record<string, ModelPricing> = {
     happyWanSeconds,
     "2026-12-15"
   ),
+  // HappyWan Prime text-to-video, card read 2026-12-15: the Prime
+  // image-to-video list rates and the same 50% offer until 2027-01-14
+  // 00:00 UTC. Audio is included.
+  "alibaba/happy-wan/prime/text-to-video": perSecondTiered(
+    "alibaba/happy-wan/prime/text-to-video",
+    [resolutionTier("1080p")],
+    { "480p": 0.068, "720p": 0.14, "1080p": 0.28 },
+    happyWanSeconds,
+    "2026-12-15"
+  ),
   // HappyWan edit-video, card read 2026-12-15: $0.05/$0.10/$0.20 per second
   // at 480p/720p/1080p (default 1080p) for the output, the source and any
   // extra reference video. Reference images and audio are free. The card

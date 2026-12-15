@@ -4935,6 +4935,28 @@ export const fal: Record<string, ModelPricing> = {
     rates: { "480p": 0.068, "720p": 0.14, "1080p": 0.28 },
     source: source("alibaba/happy-wan/prime/edit-video", "2026-12-15"),
   },
+  // HappyWan Prime US edit-video, card read 2026-12-15: the same list rates as
+  // Prime edit-video, output $0.068/$0.14/$0.28 and input video
+  // $0.0408/$0.084/$0.168 per second at 480p/720p/1080p (default 1080p), with
+  // inference in the US region. Its card dates the 50% offer's end to
+  // 2026-12-14 00:00 UTC, yet the 2026-12-15 recording still billed half of
+  // list: the 480p edit of the 3.000 s cat clip returned 2.875 s and billed
+  // x-fal-billable-units 6.358 (2.875 s out at 1.36 plus 3 s in at 0.816) in
+  // $0.025 units, $0.15895, the same as Prime.
+  "alibaba/happy-wan/us/prime/edit-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: happyWanPrimeEditOutputSeconds,
+    extra: happyWanPrimeEditInputUsd,
+    warn: happyWanEditWarn(
+      "alibaba/happy-wan/us/prime/edit-video",
+      "bills at the input and the output rate",
+      "the input rate"
+    ),
+    select: [resolutionTier("1080p")],
+    rates: { "480p": 0.068, "720p": 0.14, "1080p": 0.28 },
+    source: source("alibaba/happy-wan/us/prime/edit-video", "2026-12-15"),
+  },
 
   // Wan 3.0 and Wan 3.0 Prime, cards read 2026-10-29. Base is
   // $0.05/$0.10/$0.20 and Prime is $0.068/$0.14/$0.28 at 480p/720p/1080p.

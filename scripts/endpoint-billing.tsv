@@ -528,6 +528,7 @@ fal	alibaba.happyWan.editVideo	POST	metered	seconds		https://fal.ai/models/aliba
 fal	alibaba.happyWan.imageToVideo	POST	metered	seconds		https://fal.ai/models/alibaba/happy-wan/image-to-video	2026-12-15
 fal	alibaba.happyWan.prime.editVideo	POST	metered	seconds		https://fal.ai/models/alibaba/happy-wan/prime/edit-video	2026-12-15
 fal	alibaba.happyWan.prime.imageToVideo	POST	metered	seconds		https://fal.ai/models/alibaba/happy-wan/prime/image-to-video	2026-12-15
+fal	alibaba.happyWan.us.prime.editVideo	POST	metered	seconds		https://fal.ai/models/alibaba/happy-wan/us/prime/edit-video	2026-12-15
 fal	alibaba.happyWan.us.prime.imageToVideo	POST	metered	seconds		https://fal.ai/models/alibaba/happy-wan/us/prime/image-to-video	2026-12-15
 fal	alibaba.qwenAudio3Tts	POST	metered	1000 characters		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	alibaba.qwenAudio3p1Tts.plus	POST	metered	1000 characters		https://api.fal.ai/v1/models/pricing	2026-12-11

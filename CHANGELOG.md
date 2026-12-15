@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add HappyWan text-to-video on fal at `run.alibaba.happyWan.textToVideo`. It generates 2–45 seconds from a prompt at 480p, 720p or 1080p, with audio by default. The T2V frontier lists fal under HappyWan. List estimates are $0.05, $0.10 and $0.20 per output second. A 2 s 480p recording billed $0.05, half of list under the model card's 50% offer, which runs until 2027-01-14 at 00:00 UTC (ac-5q1xpl).
+
 - Add HappyWan video edit on WaveSpeed at `api.v3.alibaba.happywan.videoEdit`. It edits a 2–45 s video from a prompt, with optional reference images and audio, at 480p, 720p or 1080p; the output follows the input's length. The V2V frontier lists WaveSpeed under HappyWan. WaveSpeed bills the input's rounded-up seconds twice (input and output) at list $0.05, $0.10 and $0.20 per second; the 3 s 480p recording billed $0.285 ($0.30 list at WaveSpeed's 5% promotion) (ac-u7gtdw).
 
 - Add HappyWan Prime US video edit on fal at `run.alibaba.happyWan.us.prime.editVideo`, HappyWan Prime edit with inference in the US region and the same input contract. The V2V frontier lists it under HappyWan. List estimates match Prime edit: $0.068, $0.14 and $0.28 per output second at 480p, 720p and 1080p, plus $0.0408, $0.084 and $0.168 per second of source and extra reference video. A 480p recording of a 3 s clip billed $0.15895 for 3 s in and 2.875 s out, half of list, although the model card dates its 50% offer's end to 2026-12-14 at 00:00 UTC (ac-8tr5u2).

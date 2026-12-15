@@ -1,4 +1,6 @@
 import {
+  FalAlibabaHappyWanImageToVideoRequest,
+  FalAlibabaHappyWanImageToVideoResponse,
   FalMinimaxMusicV2p5Request,
   FalMinimaxMusicV2p5Response,
   FalElevenlabsMusicV2Request,
@@ -638,6 +640,7 @@ import {
   FalRunNamespace,
 } from "./types";
 import {
+  FalAlibabaHappyWanImageToVideoRequestSchema,
   FalMinimaxMusicV2p5RequestSchema,
   FalElevenlabsMusicV2RequestSchema,
   FalElevenlabsMusicRequestSchema,
@@ -5771,6 +5774,19 @@ export function createFal(opts: FalOptions): FalProvider {
       }),
     },
     alibaba: {
+      happyWan: {
+        // POST https://fal.run/alibaba/happy-wan/image-to-video
+        // Docs: https://fal.ai/models/alibaba/happy-wan/image-to-video/api
+        imageToVideo: jsonBody<
+          FalAlibabaHappyWanImageToVideoRequest,
+          FalAlibabaHappyWanImageToVideoResponse
+        >(
+          "POST",
+          "/alibaba/happy-wan/image-to-video",
+          FalAlibabaHappyWanImageToVideoRequestSchema,
+          { base: runBaseURL }
+        ),
+      },
       happyHorse: {
         v1p1: {
           // sig-ok: stylistic dotPath divergence from URL

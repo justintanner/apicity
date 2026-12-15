@@ -26,6 +26,7 @@ export type {
   FalAlibabaHappyWanImageToVideoParsedRequest,
   FalAlibabaHappyWanImageToVideoResponse,
   FalRunAlibabaHappyWanNamespace,
+  FalRunAlibabaHappyWanPrimeNamespace,
   FalMinimaxMusicV2p5SampleRate,
   FalMinimaxMusicV2p5Bitrate,
   FalMinimaxMusicV2p5AudioFormat,

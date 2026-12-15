@@ -1226,6 +1226,12 @@ export const FRONTIER = {
             pricingKey: "alibaba/happy-wan/image-to-video",
             note: "List rates by output resolution. The model card offers 50% off until 2027-01-14 at 00:00 UTC.",
           },
+          {
+            provider: "fal",
+            dotPath: "alibaba.happyWan.prime.imageToVideo",
+            pricingKey: "alibaba/happy-wan/prime/image-to-video",
+            note: "List rates by output resolution. The model card offers 50% off until 2027-01-14 at 00:00 UTC.",
+          },
         ],
       },
       {

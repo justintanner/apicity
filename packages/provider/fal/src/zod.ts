@@ -21971,6 +21971,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
     FalAlibabaHappyWanImageToVideoRequestSchema,
   "alibaba/happy-wan/prime/image-to-video":
     FalAlibabaHappyWanImageToVideoRequestSchema,
+  "alibaba/happy-wan/us/prime/image-to-video":
+    FalAlibabaHappyWanImageToVideoRequestSchema,
   "fal-ai/minimax-music/v2.5": FalMinimaxMusicV2p5RequestSchema,
   "elevenlabs/music/v2": FalElevenlabsMusicV2RequestSchema,
   "fal-ai/elevenlabs/music": FalElevenlabsMusicRequestSchema,

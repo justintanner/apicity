@@ -5830,6 +5830,13 @@ export interface FalRunAlibabaHappyWanPrimeNamespace {
   ) => Promise<FalAlibabaHappyWanImageToVideoResponse>) & {
     schema: ApicitySchema<FalAlibabaHappyWanImageToVideoRequest>;
   };
+  // The Prime edit shares the HappyWan edit input and HappyWanOutput.
+  editVideo: ((
+    params: FalAlibabaHappyWanEditVideoRequest,
+    signal?: AbortSignal
+  ) => Promise<FalAlibabaHappyWanImageToVideoResponse>) & {
+    schema: ApicitySchema<FalAlibabaHappyWanEditVideoRequest>;
+  };
 }
 
 export interface FalRunAlibabaHappyWanUsPrimeNamespace {

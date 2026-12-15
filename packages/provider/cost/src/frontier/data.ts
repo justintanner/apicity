@@ -1529,6 +1529,12 @@ export const FRONTIER = {
             pricingKey: "alibaba/happy-wan/edit-video",
             note: "List rates by output resolution, charged on the output, the source and any extra reference video seconds. The model card offers 50% off until 2027-01-14 at 00:00 UTC.",
           },
+          {
+            provider: "fal",
+            dotPath: "alibaba.happyWan.prime.editVideo",
+            pricingKey: "alibaba/happy-wan/prime/edit-video",
+            note: "Prime edit-video on fal bills the output at the listed rate by resolution, and the source and any extra reference video at 60% of it. The model card offers 50% off until 2027-01-14 at 00:00 UTC.",
+          },
         ],
       },
       {

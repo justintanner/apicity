@@ -22020,6 +22020,48 @@ export type FalAlibabaHappyWanEditVideoParsedRequest = z.output<
   typeof FalAlibabaHappyWanEditVideoRequestSchema
 >;
 
+// Docs: https://fal.ai/models/alibaba/happy-wan/text-to-video/api
+export const FalAlibabaHappyWanTextToVideoRequestSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .max(25_000)
+    .regex(/\S/)
+    .describe("Video to generate."),
+  resolution: z
+    .enum(["480p", "720p", "1080p"])
+    .default("1080p")
+    .describe("Output resolution."),
+  aspect_ratio: z
+    .enum(["adaptive", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"])
+    .default("adaptive")
+    .describe("Output aspect ratio."),
+  duration: z
+    .number()
+    .int()
+    .min(2)
+    .max(45)
+    .nullable()
+    .default(5)
+    .describe("Output seconds. Use null to let the model choose."),
+  audio: z.boolean().default(true).describe("Include an audio track."),
+  enable_safety_checker: z
+    .boolean()
+    .default(true)
+    .describe(
+      "Enable fal input and output moderation. Disabling requires account authorization."
+    ),
+});
+
+export type FalAlibabaHappyWanTextToVideoRequest = z.input<
+  typeof FalAlibabaHappyWanTextToVideoRequestSchema
+>;
+export type FalAlibabaHappyWanTextToVideoRequestInput =
+  FalAlibabaHappyWanTextToVideoRequest;
+export type FalAlibabaHappyWanTextToVideoParsedRequest = z.output<
+  typeof FalAlibabaHappyWanTextToVideoRequestSchema
+>;
+
 export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "alibaba/happy-wan/image-to-video":
     FalAlibabaHappyWanImageToVideoRequestSchema,
@@ -22032,6 +22074,7 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
     FalAlibabaHappyWanEditVideoRequestSchema,
   "alibaba/happy-wan/us/prime/edit-video":
     FalAlibabaHappyWanEditVideoRequestSchema,
+  "alibaba/happy-wan/text-to-video": FalAlibabaHappyWanTextToVideoRequestSchema,
   "fal-ai/minimax-music/v2.5": FalMinimaxMusicV2p5RequestSchema,
   "elevenlabs/music/v2": FalElevenlabsMusicV2RequestSchema,
   "fal-ai/elevenlabs/music": FalElevenlabsMusicRequestSchema,

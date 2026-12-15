@@ -170,6 +170,16 @@
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST alibaba.happyWan.textToVideo": {
+    "source": "fal/alibaba-happy-wan-text-to-video",
+    "payload": {
+      "prompt": "A cat slowly blinks.",
+      "resolution": "480p",
+      "duration": 2
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST alibaba.happyWan.us.prime.editVideo": {
     "source": "fal/alibaba-happy-wan-us-prime-edit-video",
     "payload": {

@@ -227,6 +227,16 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST alibaba.happyWan.us.prime.textToVideo": {
+    "source": "fal/alibaba-happy-wan-us-prime-text-to-video",
+    "payload": {
+      "prompt": "A cat slowly blinks.",
+      "resolution": "480p",
+      "duration": 2
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST alibaba.qwenAudio3Tts": {
     "source": "fal/alibaba-qwen-audio-3-tts",
     "payload": {

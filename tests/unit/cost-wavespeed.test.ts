@@ -3636,3 +3636,43 @@ describe("WaveSpeed HappyWan image-to-video pricing", () => {
     expect(result.warnings).toHaveLength(1);
   });
 });
+
+describe("WaveSpeed HappyWan Prime image-to-video pricing", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/alibaba-happywan-prime-image-to-video-2026-12-15.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    quotes: { case: string; inputs: Record<string, unknown>; price: number }[];
+    unvalidated: {
+      case: string;
+      inputs: Record<string, unknown>;
+      price: number;
+    }[];
+  };
+
+  it.each(evidence.quotes)(
+    "matches the list quote for $case",
+    ({ inputs, price }) => {
+      const result = estimate(evidence.model, inputs);
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+    }
+  );
+
+  it("prices an empty body at the catalog defaults, as the quote did", () => {
+    const empty = evidence.unvalidated.find(
+      ({ case: label }) => label === "empty body"
+    );
+    expect(empty?.price).toBe(0.7);
+    expect(estimate(evidence.model, {}).usd).toBeCloseTo(0.7, 9);
+  });
+
+  it("fails closed on a duration that is not a number", () => {
+    const result = estimate(evidence.model, { duration: "5" });
+    expect(result.usd).toBe(0);
+    expect(result.warnings).toHaveLength(1);
+  });
+});

@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add HappyWan Prime image-to-video on WaveSpeed at `api.v3.alibaba.happywanPrime.imageToVideo`, the faster HappyWan with the same input contract (first and/or last frame, 2–45 seconds, 480p/720p/1080p, optional audio). The I2V frontier lists it under HappyWan. List estimates are $0.07, $0.14 and $0.28 per output second; a 2 s 480p recording billed $0.133 at WaveSpeed's 5% promotion (ac-grobk8).
+
 - Add HappyWan image-to-video on WaveSpeed at `api.v3.alibaba.happywan.imageToVideo`. It animates a first frame, a last frame or both with a prompt, and generates 2–45 seconds at 480p, 720p or 1080p with optional audio. The I2V frontier lists WaveSpeed under HappyWan. List estimates are $0.05, $0.10 and $0.20 per output second; a 2 s 480p recording billed $0.095 at WaveSpeed's 5% promotion (ac-xtphhl).
 
 - Add HappyWan Prime US image-to-video on fal at `run.alibaba.happyWan.us.prime.imageToVideo`, HappyWan Prime with inference in the US region and the same input contract (first and/or last frame, 2–45 seconds or `null`, 480p/720p/1080p). The I2V frontier lists it under HappyWan. List estimates are $0.068, $0.14, and $0.28 per output second. The model card offers 50% off until 2027-01-14 at 00:00 UTC. The recorded 480p, 2 s call billed 2.72 units, which is $0.068 at the offer (ac-w9mld6).

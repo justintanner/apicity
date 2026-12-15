@@ -139,6 +139,12 @@ describe("MODEL_SLUGS", () => {
     expect(MODEL_DISPLAY.wavespeed["alibaba/happywan/image-to-video"]).toBe(
       MODEL_DISPLAY.kie["happywan/video"]
     );
+    expect(MODEL_SLUGS.wavespeed["alibaba/happywan-prime/image-to-video"]).toBe(
+      MODEL_SLUGS.kie["happywan/video-prime"]
+    );
+    expect(
+      MODEL_DISPLAY.wavespeed["alibaba/happywan-prime/image-to-video"]
+    ).toBe(MODEL_DISPLAY.kie["happywan/video-prime"]);
     expect(MODEL_SLUGS.wavespeed["elevenlabs/eleven-v4-turbo"]).toBe(
       MODEL_SLUGS.elevenlabs.eleven_v4_turbo
     );

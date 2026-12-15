@@ -5761,6 +5761,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "seconds",
       source: {
+        url: "https://wavespeed.ai/models/alibaba/happywan-prime/image-to-video",
+        asOf: "2026-12-15",
+      },
+    },
+    ["POST api.v3.alibaba.happywanPrime.imageToVideo"]
+  ),
+  ...rows(
+    "wavespeed",
+    {
+      kind: "metered",
+      unit: "seconds",
+      source: {
         url: "https://wavespeed.ai/models/alibaba/wan-2.7/video-edit",
         asOf: "2026-11-06",
       },

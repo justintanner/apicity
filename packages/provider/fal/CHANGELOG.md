@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add `run.alibaba.happyWan.us.prime.imageToVideo` (`POST https://fal.run/alibaba/happy-wan/us/prime/image-to-video`) for HappyWan Prime US, adding `us.prime` under `alibaba.happyWan` (`FalRunAlibabaHappyWanUsNamespace`, `FalRunAlibabaHappyWanUsPrimeNamespace`). Its live OpenAPI input and output match HappyWan Prime image-to-video, so it reuses `FalAlibabaHappyWanImageToVideoRequestSchema` and the HappyWan request and response types (ac-w9mld6).
+
 - Add `run.alibaba.happyWan.prime.imageToVideo` (`POST https://fal.run/alibaba/happy-wan/prime/image-to-video`) for HappyWan Prime, adding `prime` under `alibaba.happyWan` (`FalRunAlibabaHappyWanPrimeNamespace`). Its live OpenAPI input and output match HappyWan image-to-video, so it reuses `FalAlibabaHappyWanImageToVideoRequestSchema` and the HappyWan request and response types (ac-yfzftb).
 
 - Add `run.alibaba.happyWan.imageToVideo` for HappyWan generation from a first frame, a last frame, or both. The result includes the video file and output duration. Pass a duration of 2–45 seconds or `null` to let HappyWan choose. Omitted duration defaults to five seconds (ac-3uylju).

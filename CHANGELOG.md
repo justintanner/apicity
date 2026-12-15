@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add HappyWan Prime US image-to-video on fal at `run.alibaba.happyWan.us.prime.imageToVideo`, HappyWan Prime with inference in the US region and the same input contract (first and/or last frame, 2–45 seconds or `null`, 480p/720p/1080p). The I2V frontier lists it under HappyWan. List estimates are $0.068, $0.14, and $0.28 per output second. The model card offers 50% off until 2027-01-14 at 00:00 UTC. The recorded 480p, 2 s call billed 2.72 units, which is $0.068 at the offer (ac-w9mld6).
+
 - Add HappyWan Prime image-to-video on fal at `run.alibaba.happyWan.prime.imageToVideo`, the faster HappyWan with the same input contract (first and/or last frame, 2–45 seconds or `null`, 480p/720p/1080p). The I2V frontier lists it under HappyWan. List estimates are $0.068, $0.14, and $0.28 per output second. The model card offers 50% off until 2027-01-14 at 00:00 UTC. The recorded 480p, 2 s call billed 2.72 units, which is $0.068 at the offer (ac-yfzftb).
 
 - Add HappyWan image-to-video on fal at `run.alibaba.happyWan.imageToVideo`. It accepts a motion prompt with first and/or last frames, and generates 2–45 seconds at 480p, 720p, or 1080p. The I2V frontier lists fal under HappyWan. List estimates are $0.05, $0.10, and $0.20 per output second respectively. The model card offers 50% off until 2027-01-14 at 00:00 UTC (ac-3uylju).

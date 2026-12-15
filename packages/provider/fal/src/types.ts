@@ -5841,6 +5841,14 @@ export interface FalRunAlibabaHappyWanPrimeNamespace {
   ) => Promise<FalAlibabaHappyWanImageToVideoResponse>) & {
     schema: ApicitySchema<FalAlibabaHappyWanEditVideoRequest>;
   };
+  // Prime text-to-video shares the HappyWan text-to-video input and
+  // HappyWanOutput.
+  textToVideo: ((
+    params: FalAlibabaHappyWanTextToVideoRequest,
+    signal?: AbortSignal
+  ) => Promise<FalAlibabaHappyWanImageToVideoResponse>) & {
+    schema: ApicitySchema<FalAlibabaHappyWanTextToVideoRequest>;
+  };
 }
 
 export interface FalRunAlibabaHappyWanUsPrimeNamespace {

@@ -16270,6 +16270,55 @@ export type FalPixverseMusicVideoVibemvParsedRequest = z.output<
   typeof FalPixverseMusicVideoVibemvRequestSchema
 >;
 
+// Docs: https://fal.ai/models/pixverse/v7/text-to-video/api
+export const FalPixverseV7TextToVideoRequestSchema = z.object({
+  // The card limits the prompt to 20,000 characters, but fal's validator
+  // accepted a 20,001-character prompt in a free probe on 2026-12-15, so the
+  // limit stays prose.
+  prompt: z
+    .string()
+    .describe(
+      "Scene, subject actions and camera movement to generate. The card limits it to 20,000 characters."
+    ),
+  resolution: z
+    .enum(["480p", "720p", "1080p", "2k"])
+    .default("720p")
+    .describe("Output resolution."),
+  aspect_ratio: z
+    .enum(["16:9", "4:3", "3:2", "21:9", "1:1", "9:16", "3:4", "2:3"])
+    .default("16:9")
+    .describe("Output aspect ratio."),
+  duration: z
+    .number()
+    .int()
+    .min(3)
+    .max(60)
+    .default(5)
+    .describe("Output seconds, 3 to 60."),
+  seed: z
+    .number()
+    .int()
+    .nullable()
+    .describe("Same seed and prompt give the same video.")
+    .optional(),
+  generate_audio_switch: z
+    .boolean()
+    .default(false)
+    .describe("Generate audio (background music, sound effects, dialogue)."),
+  enable_safety_checker: z
+    .boolean()
+    .default(true)
+    .describe("Authorized callers may set false to request relaxed screening."),
+});
+export type FalPixverseV7TextToVideoRequest = z.input<
+  typeof FalPixverseV7TextToVideoRequestSchema
+>;
+export type FalPixverseV7TextToVideoRequestInput =
+  FalPixverseV7TextToVideoRequest;
+export type FalPixverseV7TextToVideoParsedRequest = z.output<
+  typeof FalPixverseV7TextToVideoRequestSchema
+>;
+
 // MiniMax H3 Max VHS styled text-to-video
 export const FalMinimaxH3MaxStylesVhsRequestSchema = z
   .object({
@@ -22163,6 +22212,7 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
     FalMinimaxH3MaxStylesRetroToon70sRequestSchema,
   "minimax/h3-max/styles/vhs": FalMinimaxH3MaxStylesVhsRequestSchema,
   "pixverse/music-video/vibemv": FalPixverseMusicVideoVibemvRequestSchema,
+  "pixverse/v7/text-to-video": FalPixverseV7TextToVideoRequestSchema,
   "pixelcut/looping-video": FalPixelcutLoopingVideoRequestSchema,
   "xai/grok-voice": FalXaiGrokVoiceRequestSchema,
   "fal-ai/flux-3-action/so101": FalFlux3ActionSo101RequestSchema,

@@ -137,6 +137,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "seconds",
       source: {
+        url: "https://fal.ai/models/pixverse/v7/text-to-video",
+        asOf: "2026-12-15",
+      },
+    },
+    ["POST pixverse.v7.textToVideo"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
+      unit: "seconds",
+      source: {
         url: "https://fal.ai/models/alibaba/happy-wan/prime/text-to-video",
         asOf: "2026-12-15",
       },

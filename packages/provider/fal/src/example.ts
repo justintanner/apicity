@@ -3266,6 +3266,16 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST pixverse.v7.textToVideo": {
+    "source": "fal/pixverse-v7-text-to-video",
+    "payload": {
+      "prompt": "A cat slowly blinks.",
+      "resolution": "480p",
+      "duration": 3
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST qwenImage": {
     "source": "fal/qwen-image",
     "payload": {

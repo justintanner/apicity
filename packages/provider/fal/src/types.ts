@@ -207,6 +207,9 @@ export type {
   FalPixverseMusicVideoVibemvRequest,
   FalPixverseMusicVideoVibemvRequestInput,
   FalPixverseMusicVideoVibemvParsedRequest,
+  FalPixverseV7TextToVideoRequest,
+  FalPixverseV7TextToVideoRequestInput,
+  FalPixverseV7TextToVideoParsedRequest,
   FalPixelcutLoopingVideoRequest,
   FalPixelcutLoopingVideoRequestInput,
   FalPixelcutLoopingVideoParsedRequest,
@@ -1118,6 +1121,7 @@ import type {
   FalMinimaxH3MaxStylesRetroToon70sRequest,
   FalMinimaxH3MaxStylesVhsRequest,
   FalPixverseMusicVideoVibemvRequest,
+  FalPixverseV7TextToVideoRequest,
   FalPixelcutLoopingVideoRequest,
   FalXaiGrokVoiceRequest,
   FalFlux3ActionSo101Request,
@@ -8023,8 +8027,26 @@ export interface FalRunPixverseMusicVideoNamespace {
     schema: ApicitySchema<FalPixverseMusicVideoVibemvRequest>;
   };
 }
+export interface FalPixverseV7TextToVideoResponse {
+  /** The generated video */
+  video: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+  };
+}
+export interface FalRunPixverseV7Namespace {
+  textToVideo: ((
+    params: FalPixverseV7TextToVideoRequest,
+    signal?: AbortSignal
+  ) => Promise<FalPixverseV7TextToVideoResponse>) & {
+    schema: ApicitySchema<FalPixverseV7TextToVideoRequest>;
+  };
+}
 export interface FalRunPixverseNamespace {
   musicVideo: FalRunPixverseMusicVideoNamespace;
+  v7: FalRunPixverseV7Namespace;
 }
 export interface FalRunNamespace {
   pixverse: FalRunPixverseNamespace;

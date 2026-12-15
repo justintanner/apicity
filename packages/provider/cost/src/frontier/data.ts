@@ -938,6 +938,11 @@ export const FRONTIER = {
             dotPath: "api.v1.jobs.createTask",
             modelId: "pixverse-v7/text-to-video",
           },
+          {
+            provider: "fal",
+            dotPath: "pixverse.v7.textToVideo",
+            pricingKey: "pixverse/v7/text-to-video",
+          },
         ],
       },
       {

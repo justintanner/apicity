@@ -633,11 +633,15 @@ describe("apicity frontier", () => {
     expect(table).not.toContain("minimax.h3MaxTurbo.textToVideo");
     // Agnes Video 3.0 Preview is served by @apicity/agnes v1.videos.
     expect(table).toContain("agnes-video-3.0-preview");
-    // PixVerse V7 (#1, 1209) is served by kie pixverse-v7/text-to-video.
+    // PixVerse V7 (#1, 1209) is served by kie pixverse-v7/text-to-video and
+    // fal pixverse/v7/text-to-video.
     expect(table).toMatch(
       /^1\s+PixVerse V7\s+1209\s+kie\s+api\.v1\.jobs\.createTask\s/m
     );
     expect(table).toContain("pixverse-v7/text-to-video");
+    expect(table).toMatch(
+      /^1\s+PixVerse V7\s+1209\s+fal\s+pixverse\.v7\.textToVideo\s/m
+    );
     expect(table).toContain("not yet in apicity: Utopai X");
     expect(table).not.toContain("not yet in apicity: PixVerse V7");
     expect(table).not.toContain("not yet in apicity: Agnes");

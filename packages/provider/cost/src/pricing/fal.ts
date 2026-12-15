@@ -634,6 +634,18 @@ const happyWanSeconds = (
     : undefined;
 };
 
+// PixVerse V7 on fal: duration defaults to 5 and takes integers 3-60.
+const pixverseV7Seconds = (p: Record<string, unknown>): number | undefined => {
+  if (p.duration === undefined) return 5;
+  const seconds = asNumber(p.duration);
+  return seconds !== undefined &&
+    Number.isInteger(seconds) &&
+    seconds >= 3 &&
+    seconds <= 60
+    ? seconds
+    : undefined;
+};
+
 // HappyWan edit-video bills the output, the source video and any extra
 // reference videos, every second at the output resolution's rate. The output
 // follows the source's length, so the source, declared in
@@ -3285,6 +3297,17 @@ export const fal: Record<string, ModelPricing> = {
         : Math.min(360, Math.max(10, Math.ceil(seconds)));
     },
     "2026-10-16"
+  ),
+  // PixVerse V7 text-to-video, card read 2026-12-15: $0.03552/$0.07104/
+  // $0.14208/$0.2664 per second at 480p/720p/1080p/2k (default 720p), audio
+  // included. The pricing API lists $0.00444 per unit, 8 units per 480p
+  // second.
+  "pixverse/v7/text-to-video": perSecondTiered(
+    "pixverse/v7/text-to-video",
+    [resolutionTier("720p")],
+    { "480p": 0.03552, "720p": 0.07104, "1080p": 0.14208, "2k": 0.2664 },
+    pixverseV7Seconds,
+    "2026-12-15"
   ),
   // The five-second 480p recording billed 5 units, matching the card rate.
   "pixelcut/looping-video": perSecondTiered(

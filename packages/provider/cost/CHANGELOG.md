@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price `alibaba/happy-wan/prime/image-to-video` on fal at the model card’s list rates of $0.068/$0.14/$0.28 per second at 480p/720p/1080p (slug `hwp`, display `HappyWan Prime`). Duration rules match HappyWan: omitted is 5 s, integers 2–45, and `null` uses `costHints.durationSeconds`. The HappyWan I2V frontier entry notes the 50% offer ending 2027-01-14 at 00:00 UTC. fal’s pricing API reports $0.025 per unit, and the recorded 480p, 2 s call billed 2.72 units, so the offer charged $0.068 against the $0.136 list (ac-yfzftb).
+
 - Price `alibaba/happy-wan/image-to-video` on fal at the model card’s list rates of $0.05/$0.10/$0.20 per second at 480p/720p/1080p. Audio and input frames are included. A `null` duration uses `costHints.durationSeconds`. The HappyWan I2V frontier entry notes the 50% offer ending 2027-01-14 at 00:00 UTC (ac-3uylju).
 
 - Price Alibaba `happywan-prime` at International (Singapore) rates: output $0.068/$0.14/$0.28 per second and reference-video input $0.0408/$0.084/$0.168 per second for 480P/720P/1080P (`asOf: "2026-12-14"`, slug `hwp`, display `HappyWan Prime`, shared with KIE `happywan/video-prime`). Output seconds are the units and reference-video seconds are the exact extra charge; omitted duration and `-1` need `costHints.durationSeconds` (2–45), and a reference video needs `costHints.inputDurationSeconds` (fails closed above 45 s). `happywan` keeps its single-rate billing. China (Beijing) and Global list $0.0636/$0.127199/$0.254399 output and $0.03816/$0.076319/$0.152639 input and are not bundled. Maps `alibaba` `happywan-prime` under HappyWan on `t2v`, `i2v`, `v2v`, and `r2v` (ac-42ukt9).

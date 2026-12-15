@@ -5786,6 +5786,19 @@ export function createFal(opts: FalOptions): FalProvider {
           FalAlibabaHappyWanImageToVideoRequestSchema,
           { base: runBaseURL }
         ),
+        prime: {
+          // POST https://fal.run/alibaba/happy-wan/prime/image-to-video
+          // Docs: https://fal.ai/models/alibaba/happy-wan/prime/image-to-video/api
+          imageToVideo: jsonBody<
+            FalAlibabaHappyWanImageToVideoRequest,
+            FalAlibabaHappyWanImageToVideoResponse
+          >(
+            "POST",
+            "/alibaba/happy-wan/prime/image-to-video",
+            FalAlibabaHappyWanImageToVideoRequestSchema,
+            { base: runBaseURL }
+          ),
+        },
       },
       happyHorse: {
         v1p1: {

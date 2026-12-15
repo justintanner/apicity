@@ -619,6 +619,21 @@ const grokExtendHinted = (hints?: CostHints): boolean =>
   hintInputSeconds(hints) !== undefined &&
   Object.hasOwn(GROK_EXTEND_RATES, asString(hints?.inputResolution) ?? "");
 
+// HappyWan on fal: duration defaults to 5 and takes integers 2-45. `null`
+// lets the model choose, so only costHints.durationSeconds can price it.
+const happyWanSeconds = (
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined => {
+  if (p.duration === undefined) return 5;
+  const seconds =
+    p.duration === null ? hintSeconds(hints) : asNumber(p.duration);
+  if (p.duration !== null && !Number.isInteger(seconds)) return undefined;
+  return seconds !== undefined && seconds >= 2 && seconds <= 45
+    ? seconds
+    : undefined;
+};
+
 const resolutionTier = (defaultTier: string) => ({
   name: "resolution",
   pick: (p: Record<string, unknown>) => asString(p.resolution) ?? defaultTier,
@@ -4761,21 +4776,22 @@ export const fal: Record<string, ModelPricing> = {
     asOf: resolutionRatesAsOf,
   }),
 
-  // Model-card list rates. The card advertises 50% off until 2027-01-14
-  // 00:00 UTC. Audio and input frames have no surcharge.
+  // Model-card list rates. Both cards advertise 50% off until 2027-01-14
+  // 00:00 UTC. Audio and input frames have no surcharge. GET
+  // /v1/models/pricing reported $0.025 per second for Prime on 2026-12-14,
+  // which matches no card tier.
   "alibaba/happy-wan/image-to-video": perSecondTiered(
     "alibaba/happy-wan/image-to-video",
     [resolutionTier("1080p")],
     { "480p": 0.05, "720p": 0.1, "1080p": 0.2 },
-    (p, hints) => {
-      if (p.duration === undefined) return 5;
-      const seconds =
-        p.duration === null ? hintSeconds(hints) : asNumber(p.duration);
-      if (p.duration !== null && !Number.isInteger(seconds)) return undefined;
-      return seconds !== undefined && seconds >= 2 && seconds <= 45
-        ? seconds
-        : undefined;
-    },
+    happyWanSeconds,
+    "2026-12-15"
+  ),
+  "alibaba/happy-wan/prime/image-to-video": perSecondTiered(
+    "alibaba/happy-wan/prime/image-to-video",
+    [resolutionTier("1080p")],
+    { "480p": 0.068, "720p": 0.14, "1080p": 0.28 },
+    happyWanSeconds,
     "2026-12-15"
   ),
 

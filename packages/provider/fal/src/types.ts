@@ -5819,6 +5819,15 @@ export interface FalAlibabaHappyWanImageToVideoResponse {
   duration: number;
 }
 
+export interface FalRunAlibabaHappyWanPrimeNamespace {
+  imageToVideo: ((
+    params: FalAlibabaHappyWanImageToVideoRequest,
+    signal?: AbortSignal
+  ) => Promise<FalAlibabaHappyWanImageToVideoResponse>) & {
+    schema: ApicitySchema<FalAlibabaHappyWanImageToVideoRequest>;
+  };
+}
+
 export interface FalRunAlibabaHappyWanNamespace {
   imageToVideo: ((
     params: FalAlibabaHappyWanImageToVideoRequest,
@@ -5826,6 +5835,7 @@ export interface FalRunAlibabaHappyWanNamespace {
   ) => Promise<FalAlibabaHappyWanImageToVideoResponse>) & {
     schema: ApicitySchema<FalAlibabaHappyWanImageToVideoRequest>;
   };
+  prime: FalRunAlibabaHappyWanPrimeNamespace;
 }
 
 export interface FalRunAlibabaNamespace {

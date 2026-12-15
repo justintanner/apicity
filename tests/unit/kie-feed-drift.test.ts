@@ -1613,6 +1613,39 @@ describe("KIE feed drift", () => {
         }),
       ]);
     });
+
+    // ac-qxzbd7 wraps pixverse-v7/text-to-video. Its rows name the quality
+    // as "480p" ... "2K" while the request enum spells the top tier "2k", and
+    // the generic parser would file 480p-1080p under resolution; the
+    // pixverse-v7-quality selector rule reads each row into its own quality
+    // cell, so a moved cell is reported at that quality, not at the 1080p
+    // default.
+    it("compares PixVerse V7 text-to-video rows with their own quality cells", async () => {
+      const rows = await rowsOf(
+        "tests/fixtures/kie-pricing-evidence/pixverse-v7-2026-12-15.json"
+      );
+      expect(rows).toHaveLength(4);
+      const result = await reportFor(rows);
+      expect(result.compared).toBe(4);
+      expect(result.same).toBe(4);
+      expect(result.differ).toEqual([]);
+      expect(result.notCompared).toEqual([]);
+
+      const moved = await reportFor(
+        rows.map((row) =>
+          row.modelDescription === "pixverse-v7, Text to Video, 2K"
+            ? { ...row, creditPrice: "60", usdPrice: "0.300" }
+            : row
+        )
+      );
+      expect(moved.differ).toEqual([
+        expect.objectContaining({
+          key: "pixverse-v7/text-to-video",
+          variant: "2k",
+          tableUsd: 0.267,
+        }),
+      ]);
+    });
   });
 
   // Kie Image Upscale bills one tier by output pixels, which the request

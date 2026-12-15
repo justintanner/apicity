@@ -55,9 +55,9 @@ describe("apicity frontier", () => {
     expect(table).toContain("image-to-video");
     // i2v: PixVerse V7, Bach 1.0 Pro, Utopai X and Boreal-H3 open.
     expect(table).toMatch(/^i2v\s.*\s6\/10\s+elo$/m);
-    // t2v: Agnes Video 3.0 Preview mapped to @apicity/agnes; Utopai X and
-    // PixVerse V7 open.
-    expect(table).toMatch(/^t2v\s.*\s8\/10\s+elo$/m);
+    // t2v: Agnes Video 3.0 Preview mapped to @apicity/agnes, PixVerse V7 to
+    // kie; Utopai X open.
+    expect(table).toMatch(/^t2v\s.*\s9\/10\s+elo$/m);
     expect(table).toContain("10/10");
     // r2v derives 8 rows since MiniMax H3 Max and HeyGen Video 1 left on
     // 2026-12-15.
@@ -633,7 +633,13 @@ describe("apicity frontier", () => {
     expect(table).not.toContain("minimax.h3MaxTurbo.textToVideo");
     // Agnes Video 3.0 Preview is served by @apicity/agnes v1.videos.
     expect(table).toContain("agnes-video-3.0-preview");
-    expect(table).toContain("not yet in apicity: PixVerse V7, Utopai X");
+    // PixVerse V7 (#1, 1209) is served by kie pixverse-v7/text-to-video.
+    expect(table).toMatch(
+      /^1\s+PixVerse V7\s+1209\s+kie\s+api\.v1\.jobs\.createTask\s/m
+    );
+    expect(table).toContain("pixverse-v7/text-to-video");
+    expect(table).toContain("not yet in apicity: Utopai X");
+    expect(table).not.toContain("not yet in apicity: PixVerse V7");
     expect(table).not.toContain("not yet in apicity: Agnes");
     expect(table).not.toContain("Pika H3 Flex");
   });

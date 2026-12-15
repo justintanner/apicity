@@ -664,6 +664,15 @@ export const RUNTIME_VARIANT_EXCEPTIONS = Object.freeze([
     rationale:
       "Nano Banana 3 Upscale was added after the frozen September catalog; these live per-upscaled-image rates are backed by the dated supplemental feed capture.",
   })),
+  ...["480p", "720p", "1080p", "2k"].map((variant) => ({
+    key: "pixverse-v7/text-to-video",
+    variant,
+    status: "pricing-only",
+    provenance:
+      "tests/fixtures/kie-pricing-evidence/pixverse-v7-2026-12-15.json: feed cells, the GET /api/v1/models pricingDesc and the docs read 2026-12-15: 7.2/14.2/28.4/53.4 credits = 0.036/0.071/0.142/0.267 USD per output second at 480p/720p/1080p/2K, audio free",
+    rationale:
+      "PixVerse V7 was added after the frozen September catalog; these live per-second rates are backed by the dated supplemental feed capture.",
+  })),
   ...["1K", "2K", "4K", "8K"].map((variant) => ({
     key: "nano-banana-3-segment",
     variant,
@@ -1228,6 +1237,21 @@ const SELECTOR_RULES = Object.freeze([
         candidates.generate_audio_switch = true;
       } else if (/no (?:audio|aiduo)/i.test(text)) {
         candidates.generate_audio_switch = false;
+      }
+    },
+  },
+  {
+    family: "pixverse-v7-quality",
+    matches: (key) => key.startsWith("pixverse-v7/"),
+    apply: (_key, text, candidates) => {
+      // PixVerse V7 rows read "pixverse-v7, Text to Video, 2K" while the
+      // request's quality enum spells the top tier "2k", and the generic
+      // parser files 480p-1080p under resolution. Read this family's exact
+      // schema enum into quality, as V6 does. Audio has no price of its own.
+      const quality = text.match(/\b(480p|720p|1080p|2k)\b/i);
+      if (quality) {
+        candidates.quality = quality[1].toLowerCase();
+        delete candidates.resolution;
       }
     },
   },

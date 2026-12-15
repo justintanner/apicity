@@ -173,7 +173,7 @@ const KieMediaPixverseModelAliasSchema = z
   .string()
   .regex(
     /^pixverse-v\d+(?:\.\d+)*(?:-[a-z]+)?\/[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/,
-    "Expected a listed model or a kie PixVerse alias (e.g. pixverse-v7/text-to-video)"
+    "Expected a listed model or a kie PixVerse alias (e.g. pixverse-v8/text-to-video)"
   );
 
 // The catalogue itself, in upstream's order — not regrouped by family, since
@@ -407,6 +407,8 @@ export const KIE_MEDIA_MODELS = [
   // PixVerse V6 Max. Docs under https://docs.kie.ai/market/pixverse/.
   "pixverse-v6-max/text-to-video",
   "pixverse-v6-max/image-to-video",
+  // PixVerse V7. Docs under https://docs.kie.ai/market/pixverse/.
+  "pixverse-v7/text-to-video",
   "minimax-h3/text-to-video",
   "minimax-h3/image-to-video",
   "minimax-h3/reference-to-video",
@@ -8416,6 +8418,56 @@ export const PixverseV6MaxTaskResultJsonSchema = z.object({
   resultUrls: z.array(z.string().url()).min(1),
 });
 
+// PixVerse V7 text-to-video. Docs: https://docs.kie.ai/market/pixverse/v7-text-to-video
+// (read 2026-12-15; the free GET /api/v1/models/pixverse-v7/text-to-video/schema
+// matches). Unlike V6 and V6 Max, V7 marks only the prompt required and
+// documents a default for every other field: aspect_ratio 16:9, duration 10,
+// quality 1080p and generate_audio_switch true. The schema carries those
+// defaults, so a parsed request shows what KIE applies; createTask still sends
+// the payload as written. V7 drops 360p and 540p and adds 2k (lowercase on the
+// wire), takes any whole duration from 3 to 60 seconds, and allows a prompt of
+// up to 20,000 characters. It keeps V6's eight aspect ratios and has no seed.
+// KIE bills per second of output at the selected quality; generated audio
+// costs nothing extra.
+export const PixverseV7QualitySchema = z.enum(["480p", "720p", "1080p", "2k"]);
+
+export const PixverseV7TextToVideoInputSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .max(20000)
+    .describe(
+      "Text prompt describing the subject, the scene and the camera movement (1-20,000 characters)"
+    ),
+  aspect_ratio: PixverseV6AspectRatioSchema.default("16:9").describe(
+    "Output aspect ratio (default 16:9)"
+  ),
+  duration: z
+    .number()
+    .int()
+    .min(3)
+    .max(60)
+    .default(10)
+    .describe(
+      "Output length in whole seconds, 3-60 (default 10); billed per second"
+    ),
+  quality: PixverseV7QualitySchema.default("1080p").describe(
+    "Output resolution: 480p, 720p, 1080p (default) or 2k; billed per second at this quality"
+  ),
+  generate_audio_switch: z
+    .boolean()
+    .default(true)
+    .describe(
+      "Generate audio together with the video (default true); no extra charge"
+    ),
+});
+
+export const PixverseV7TextToVideoRequestSchema = z.object({
+  model: z.literal("pixverse-v7/text-to-video"),
+  callBackUrl: z.string().url().optional(),
+  input: PixverseV7TextToVideoInputSchema,
+});
+
 export const MiniMaxH3TextToVideoInputSchema = z
   .object({
     prompt: MiniMaxH3PromptSchema,
@@ -12068,6 +12120,7 @@ export const MediaGenerationRequestSchema = z.union([
   PixverseV6ReferenceToVideoRequestSchema,
   PixverseV6MaxTextToVideoRequestSchema,
   PixverseV6MaxImageToVideoRequestSchema,
+  PixverseV7TextToVideoRequestSchema,
   MiniMaxH3TextToVideoRequestSchema,
   MiniMaxH3ImageToVideoRequestSchema,
   MiniMaxH3ReferenceToVideoRequestSchema,
@@ -13215,6 +13268,20 @@ export type PixverseV6MaxImageToVideoRequestInput =
   PixverseV6MaxImageToVideoRequest;
 export type PixverseV6MaxImageToVideoParsedRequest = z.output<
   typeof PixverseV6MaxImageToVideoRequestSchema
+>;
+export type PixverseV7Quality = z.infer<typeof PixverseV7QualitySchema>;
+export type PixverseV7TextToVideoInput = z.input<
+  typeof PixverseV7TextToVideoInputSchema
+>;
+export type PixverseV7TextToVideoParsedInput = z.output<
+  typeof PixverseV7TextToVideoInputSchema
+>;
+export type PixverseV7TextToVideoRequest = z.input<
+  typeof PixverseV7TextToVideoRequestSchema
+>;
+export type PixverseV7TextToVideoRequestInput = PixverseV7TextToVideoRequest;
+export type PixverseV7TextToVideoParsedRequest = z.output<
+  typeof PixverseV7TextToVideoRequestSchema
 >;
 export type PixverseV6MaxTaskResultJson = z.infer<
   typeof PixverseV6MaxTaskResultJsonSchema

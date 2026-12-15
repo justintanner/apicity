@@ -188,6 +188,14 @@ const ltx25Seconds = (p: Record<string, unknown>): number | undefined => {
   return wire === undefined ? 10 : coerceSeconds(wire);
 };
 
+// PixVerse V7 bills the wire duration, whole seconds from 3 to 60, and the
+// docs default an omitted one to 10 s. An explicit malformed value (including
+// null) fails closed.
+const pixverseV7Seconds = (p: Record<string, unknown>): number | undefined => {
+  const wire = asObject(p.input)?.duration;
+  return wire === undefined ? 10 : coerceSeconds(wire);
+};
+
 // LTX 2.5 Fast audio-to-video bills "the actual output length (which follows
 // your audio, to 0.01 s)". A wire duration (2-20, decimals allowed) is that
 // length: KIE cuts it from the start of the audio. Omitted, the video matches
@@ -2807,6 +2815,23 @@ export const kie: Record<string, ModelPricing> = {
     true,
     "2026-10-25",
     "pixverse-v6-max"
+  ),
+
+  // PixVerse V7 text-to-video — per second of output by input.quality: 7.2 /
+  // 14.2 / 28.4 / 53.4 credits ($0.036 / $0.071 / $0.142 / $0.267) at 480p /
+  // 720p / 1080p / 2k, from the feed rows "pixverse-v7, Text to Video,
+  // <quality>" (anchor https://kie.ai/pixverse-v7?model=pixverse-v7%2Ftext-to-video),
+  // the models API pricingDesc and the docs, read 2026-12-15,
+  // tests/fixtures/kie-pricing-evidence/pixverse-v7-2026-12-15.json. Unlike
+  // V6, generated audio adds no charge, so only quality selects a rate. The
+  // docs default an omitted quality to 1080p and an omitted duration to 10 s.
+  "pixverse-v7/text-to-video": tieredVideoPage(
+    "quality",
+    { "480p": 0.036, "720p": 0.071, "1080p": 0.142, "2k": 0.267 },
+    "https://kie.ai/pixverse-v7?model=pixverse-v7%2Ftext-to-video",
+    "1080p",
+    "2026-12-15",
+    pixverseV7Seconds
   ),
 
   // grok-imagine: 3 tiers by resolution as of the 2026-08-06 pull (1080p is

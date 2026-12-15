@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `@apicity/kie` `post.api.v1.jobs.createTask` supports PixVerse V7 text-to-video (`pixverse-v7/text-to-video`), from KIE's docs read on 2026-12-15: `prompt` (1-20,000 characters) is the only required field, with documented defaults `aspect_ratio` `16:9` (eight ratios), integer `duration` 10 (3-60 s), `quality` `1080p` (`480p`, `720p`, `1080p`, `2k`) and `generate_audio_switch` `true`. `PixverseV7TextToVideoRequestSchema` and `PixverseV7QualitySchema` are exported. `@apicity/cost` prices output seconds by quality at 7.2/14.2/28.4/53.4 credits ($0.036/$0.071/$0.142/$0.267), with free audio, and the T2V frontier maps PixVerse V7 (#1) to kie. A recorded 3 s 480p request with nothing optional billed 21.6 credits ($0.108) (ac-qxzbd7).
+
 - Add HappyWan Prime text-to-video on fal at `run.alibaba.happyWan.prime.textToVideo`. It takes the same input as HappyWan text-to-video: 2–45 seconds from a prompt at 480p, 720p or 1080p, with audio by default. The T2V frontier lists it under HappyWan. List estimates are $0.068, $0.14 and $0.28 per output second. A 2 s 480p recording billed $0.068, half of list under the model card's 50% offer, which runs until 2027-01-14 at 00:00 UTC (ac-sztdpr).
 
 - Add HappyWan text-to-video on fal at `run.alibaba.happyWan.textToVideo`. It generates 2–45 seconds from a prompt at 480p, 720p or 1080p, with audio by default. The T2V frontier lists fal under HappyWan. List estimates are $0.05, $0.10 and $0.20 per output second. A 2 s 480p recording billed $0.05, half of list under the model card's 50% offer, which runs until 2027-01-14 at 00:00 UTC (ac-5q1xpl).

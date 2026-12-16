@@ -787,6 +787,46 @@ const happyWanPrimeReferenceInputUsd = (
     : refs * HAPPY_WAN_PRIME_INPUT_RATES[resolution];
 };
 
+// HappyWan extend-video bills the new segment, the source video and any extra
+// reference videos, every second at the output resolution's rate. The new
+// segment's length is the request's duration (default 5, null needs
+// costHints.durationSeconds, as for image-to-video). The output leaves the
+// source out, so its length is not in the request or the output: the source
+// plus any extra reference videos are declared together in
+// costHints.inputDurationSeconds. All clips together may total at most 45 s,
+// so a missing or larger declared total fails closed.
+const happyWanExtendInputSeconds = (hints?: CostHints): number | undefined => {
+  const input = hintInputSeconds(hints);
+  return input === undefined || input > HAPPY_WAN_EDIT_MAX_CLIP_SECONDS
+    ? undefined
+    : input;
+};
+const happyWanExtendSeconds = (
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined => {
+  const output = happyWanSeconds(p, hints);
+  const input = happyWanExtendInputSeconds(hints);
+  return output === undefined || input === undefined
+    ? undefined
+    : output + input;
+};
+const happyWanExtendWarn =
+  (endpoint: string, inputRate = "the output rate") =>
+  (_p: Record<string, unknown>, hints?: CostHints): string[] => {
+    const id = `fal '${endpoint}'`;
+    const input = hintInputSeconds(hints);
+    if (input === undefined)
+      return [
+        `${id}: the source video and any reference_video_urls bill their seconds at ${inputRate} and their length is not in the request; pass their total in costHints.inputDurationSeconds`,
+      ];
+    return input > HAPPY_WAN_EDIT_MAX_CLIP_SECONDS
+      ? [
+          `${id}: ${input} s of source and reference video exceeds the published 45 s total`,
+        ]
+      : [];
+  };
+
 const resolutionTier = (defaultTier: string) => ({
   name: "resolution",
   pick: (p: Record<string, unknown>) => asString(p.resolution) ?? defaultTier,
@@ -5133,6 +5173,23 @@ export const fal: Record<string, ModelPricing> = {
       "alibaba/happy-wan/us/prime/reference-to-video",
       "2026-12-16"
     ),
+  },
+  // HappyWan extend-video, card read 2026-12-16: $0.05/$0.10/$0.20 per second
+  // at 480p/720p/1080p (default 1080p) for the new segment, the source video
+  // and any extra reference video. Reference images and audio are free. The
+  // card offers 50% off until 2027-01-14 00:00 UTC, and GET /v1/models/pricing
+  // reported that discounted $0.025 per second on 2026-12-16. The recorded
+  // 480p, 2 s extension of the 3.000 s cat clip returned a 2.041667 s segment
+  // and billed x-fal-billable-units 5.0, 2 s out plus 3 s in at $0.025 under
+  // the offer, $0.125, half of list.
+  "alibaba/happy-wan/extend-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: happyWanExtendSeconds,
+    warn: happyWanExtendWarn("alibaba/happy-wan/extend-video"),
+    select: [resolutionTier("1080p")],
+    rates: { "480p": 0.05, "720p": 0.1, "1080p": 0.2 },
+    source: source("alibaba/happy-wan/extend-video", "2026-12-16"),
   },
 
   // Wan 3.0 and Wan 3.0 Prime, cards read 2026-10-29. Base is

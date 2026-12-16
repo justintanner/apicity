@@ -1571,6 +1571,12 @@ export const FRONTIER = {
             note: "Prime US edit-video on fal runs in the US region at the Prime edit-video rates: the output at the listed rate by resolution, and the source and any extra reference video at 60% of it. The card dates its 50% offer's end to 2026-12-14 at 00:00 UTC, but a 2026-12-15 call still billed half of list.",
           },
           {
+            provider: "fal",
+            dotPath: "alibaba.happyWan.extendVideo",
+            pricingKey: "alibaba/happy-wan/extend-video",
+            note: "Extend-video on fal returns only the new segment, and bills it, the source and any extra reference video at the listed rate by resolution. The model card offers 50% off until 2027-01-14 at 00:00 UTC.",
+          },
+          {
             provider: "wavespeed",
             dotPath: "api.v3.alibaba.happywan.videoEdit",
             pricingKey: "alibaba/happywan/video-edit",

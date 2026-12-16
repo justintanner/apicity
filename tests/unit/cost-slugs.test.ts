@@ -262,6 +262,12 @@ describe("MODEL_SLUGS", () => {
     expect(
       MODEL_DISPLAY.wavespeed["black-forest-labs/flux-3.1-video/video-edit"]
     ).toBe("FLUX 3.1 Video Edit");
+    expect(
+      MODEL_SLUGS.wavespeed["black-forest-labs/flux-3.1-video/text-to-video"]
+    ).toBe(MODEL_SLUGS.fal["blackforestlabs/flux-3.1/text-to-video"]);
+    expect(
+      MODEL_DISPLAY.wavespeed["black-forest-labs/flux-3.1-video/text-to-video"]
+    ).toBe(MODEL_DISPLAY.fal["blackforestlabs/flux-3.1/text-to-video"]);
     expect(MODEL_SLUGS.wavespeed["elevenlabs/eleven-v4-turbo"]).toBe(
       MODEL_SLUGS.elevenlabs.eleven_v4_turbo
     );

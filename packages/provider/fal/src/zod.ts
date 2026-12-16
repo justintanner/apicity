@@ -22202,6 +22202,60 @@ export type FalAlibabaHappyWanReferenceToVideoParsedRequest = z.output<
   typeof FalAlibabaHappyWanReferenceToVideoRequestSchema
 >;
 
+// Docs: https://fal.ai/models/alibaba/happy-wan/extend-video/api
+export const FalAlibabaHappyWanExtendVideoRequestSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .max(25_000)
+    .regex(/\S/)
+    .describe(
+      "How to continue the video. The result is only the new segment, not the source clip."
+    ),
+  video_url: z
+    .string()
+    .describe(
+      "Video to extend (Video 1). The output is only the new segment, but the source's seconds bill beside it."
+    ),
+  reference_video_urls: z
+    .array(z.string())
+    .max(9)
+    .optional()
+    .describe(
+      "Extra reference videos, Video 2 onward. All clips together total at most 45 seconds, and each one bills its seconds."
+    ),
+  resolution: z
+    .enum(["480p", "720p", "1080p"])
+    .default("1080p")
+    .describe("Output resolution. Every billed video second uses its rate."),
+  duration: z
+    .number()
+    .int()
+    .min(2)
+    .max(45)
+    .nullable()
+    .default(5)
+    .describe(
+      "Seconds of new video. Use null to let the model choose. The source clip is not in the output."
+    ),
+  audio: z.boolean().default(true).describe("Include an audio track."),
+  enable_safety_checker: z
+    .boolean()
+    .default(true)
+    .describe(
+      "Enable fal input and output moderation. Disabling requires account authorization."
+    ),
+});
+
+export type FalAlibabaHappyWanExtendVideoRequest = z.input<
+  typeof FalAlibabaHappyWanExtendVideoRequestSchema
+>;
+export type FalAlibabaHappyWanExtendVideoRequestInput =
+  FalAlibabaHappyWanExtendVideoRequest;
+export type FalAlibabaHappyWanExtendVideoParsedRequest = z.output<
+  typeof FalAlibabaHappyWanExtendVideoRequestSchema
+>;
+
 export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "alibaba/happy-wan/image-to-video":
     FalAlibabaHappyWanImageToVideoRequestSchema,
@@ -22225,6 +22279,7 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
     FalAlibabaHappyWanReferenceToVideoRequestSchema,
   "alibaba/happy-wan/us/prime/reference-to-video":
     FalAlibabaHappyWanReferenceToVideoRequestSchema,
+  "alibaba/happy-wan/extend-video": FalAlibabaHappyWanExtendVideoRequestSchema,
   "fal-ai/minimax-music/v2.5": FalMinimaxMusicV2p5RequestSchema,
   "elevenlabs/music/v2": FalElevenlabsMusicV2RequestSchema,
   "fal-ai/elevenlabs/music": FalElevenlabsMusicRequestSchema,

@@ -39,11 +39,11 @@ import {
   TRUST_ARTIFACT,
   TRUST_EXIT,
   TRUST_TABLE_FILE,
-  classifyTrustRun,
   parseCheckArgs,
   parseRunUrl,
   parseTrustTable,
   renderTrustMessage,
+  runTrustCheck,
 } from "./lib/check-npm-trust.mjs";
 import { readPublishablePackages } from "./lib/release-npm.mjs";
 
@@ -170,20 +170,13 @@ async function main() {
     args.names.length > 0
       ? args.names
       : readPublishablePackages(process.cwd()).map((pkg) => pkg.name);
-  const deadline = Date.now() + args.timeoutMinutes * 60_000;
 
-  const dispatched = await dispatch(requested);
-  const run = dispatched.ok
-    ? await waitForRun(dispatched.runId, deadline)
-    : null;
-  const table =
-    run?.status === "completed" ? await downloadTable(dispatched.runId) : null;
-
-  const result = classifyTrustRun({
+  const result = await runTrustCheck({
     requested,
-    dispatch: dispatched,
-    run,
-    table,
+    timeoutMinutes: args.timeoutMinutes,
+    dispatch,
+    waitForRun,
+    downloadTable,
   });
 
   console.log(renderTrustMessage(result));

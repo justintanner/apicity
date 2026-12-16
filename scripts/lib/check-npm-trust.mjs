@@ -22,6 +22,8 @@ export const RELEASE_REF = "stable";
 export const TRUST_ARTIFACT = "release-npm";
 export const TRUST_TABLE_FILE = "trust.json";
 export const TRUST_TABLE_SCHEMA = 1;
+export const TRUST_TABLE_MODE = "preflight";
+export const TRUST_TABLE_REF = "refs/heads/stable";
 
 /** A published name this repository can own: `@apicity/<lowercase-kebab>`. */
 export const PACKAGE_NAME_PATTERN = /^@apicity\/[a-z0-9][a-z0-9-]{0,63}$/;
@@ -153,8 +155,13 @@ export function parseCheckArgs(argv) {
     }
 
     if (arg === "--timeout-minutes" || arg.startsWith("--timeout-minutes=")) {
-      const raw = arg.includes("=") ? arg.split("=")[1] : argv[++index];
-      const value = Number(raw);
+      const raw = arg.startsWith("--timeout-minutes=")
+        ? arg.slice("--timeout-minutes=".length)
+        : argv[++index];
+      const value =
+        typeof raw === "string" && /^[1-9]\d*$/.test(raw)
+          ? Number(raw)
+          : Number.NaN;
 
       if (!Number.isInteger(value) || value < 1 || value > 120) {
         return {
@@ -200,8 +207,9 @@ function isStatus(value) {
 }
 
 /**
- * Read `trust.json` text into rows, or null when it is not a table this
- * module wrote. A malformed table proves nothing.
+ * Read `trust.json` text into `{ mode, ref, rows }`, or null when it is not
+ * a preflight table on `refs/heads/stable` that this module wrote. A
+ * malformed or mismatched table proves nothing.
  */
 export function parseTrustTable(text) {
   let table;
@@ -216,6 +224,8 @@ export function parseTrustTable(text) {
     table === null ||
     typeof table !== "object" ||
     table.schema !== TRUST_TABLE_SCHEMA ||
+    table.mode !== TRUST_TABLE_MODE ||
+    table.ref !== TRUST_TABLE_REF ||
     !Array.isArray(table.rows)
   ) {
     return null;
@@ -243,7 +253,7 @@ export function parseTrustTable(text) {
     });
   }
 
-  return { rows };
+  return { mode: table.mode, ref: table.ref, rows };
 }
 
 function pad(value, width) {
@@ -317,6 +327,12 @@ function unproven(lines) {
  * the run concluded success.
  */
 export function classifyTrustRun({ requested, dispatch, run, table }) {
+  if (!Array.isArray(requested) || requested.length === 0) {
+    return unproven([
+      "no public @apicity packages were requested; cannot prove trusted publishers.",
+    ]);
+  }
+
   if (!dispatch || dispatch.ok !== true) {
     return unproven([
       `could not dispatch ${RELEASE_WORKFLOW} (mode=preflight) on ${RELEASE_REF}: ${dispatch?.reason ?? "no answer"}`,
@@ -334,6 +350,12 @@ export function classifyTrustRun({ requested, dispatch, run, table }) {
   if (!table) {
     return unproven([
       `${where} concluded ${run.conclusion ?? "unknown"} without a readable ${TRUST_ARTIFACT}/${TRUST_TABLE_FILE}.`,
+    ]);
+  }
+
+  if (table.mode !== TRUST_TABLE_MODE || table.ref !== TRUST_TABLE_REF) {
+    return unproven([
+      `${where} produced a trust table for mode=${JSON.stringify(table.mode ?? null)}, ref=${JSON.stringify(table.ref ?? null)}, not ${TRUST_TABLE_MODE} on ${TRUST_TABLE_REF}.`,
     ]);
   }
 
@@ -386,6 +408,55 @@ export function classifyTrustRun({ requested, dispatch, run, table }) {
   }
 
   return { exitCode, verdict: verdictName(exitCode), rows, lines };
+}
+
+/**
+ * Orchestrate one `check:npm-trust` execution with injectable I/O and clock.
+ *
+ * - An empty `requested` list fails closed (exit 2) without dispatching.
+ * - The wait `deadline` starts AFTER `dispatch()` returns, so a slow
+ *   `gh workflow run` call does not eat into the polling budget.
+ *
+ * @param {{
+ *   requested: string[],
+ *   timeoutMinutes: number,
+ *   dispatch: (names: string[]) => Promise<{ ok: boolean, runId?: string, url?: string, reason?: string }>,
+ *   waitForRun: (runId: string, deadline: number) => Promise<{ status?: string, conclusion?: string | null, timedOut?: boolean } | null>,
+ *   downloadTable: (runId: string) => Promise<{ mode?: string, ref?: string, rows: Array<{ name: string, registry: number | null, exchange: number | null, detail?: string }> } | null>,
+ *   now?: () => number,
+ * }} options
+ */
+export async function runTrustCheck({
+  requested,
+  timeoutMinutes,
+  dispatch,
+  waitForRun,
+  downloadTable,
+  now = Date.now,
+}) {
+  if (!Array.isArray(requested) || requested.length === 0) {
+    return classifyTrustRun({
+      requested: [],
+      dispatch: null,
+      run: null,
+      table: null,
+    });
+  }
+
+  const dispatched = await dispatch(requested);
+  const deadline = dispatched?.ok ? now() + timeoutMinutes * 60_000 : 0;
+  const run = dispatched?.ok
+    ? await waitForRun(dispatched.runId, deadline)
+    : null;
+  const table =
+    run?.status === "completed" ? await downloadTable(dispatched.runId) : null;
+
+  return classifyTrustRun({
+    requested,
+    dispatch: dispatched,
+    run,
+    table,
+  });
 }
 
 export function renderTrustMessage(result) {

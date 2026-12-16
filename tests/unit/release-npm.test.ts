@@ -28,15 +28,26 @@ import {
 } from "../../scripts/lib/check-npm-trust.mjs";
 import {
   CLI_PACKAGE,
+  PNPM_PUBLISH_SUMMARY_FILE,
+  RESULT_STATUS,
   assertRelease,
+  emptyPublishReport,
   escapePackageName,
   exchangeUrl,
+  formatResultCounts,
   idTokenRequestUrl,
+  mergePublishRecord,
+  normalizeTarballEntries,
   npmVersionOk,
   packumentUrl,
+  parsePnpmPublishSummary,
+  parsePublishReport,
   readPublishablePackages,
   redact,
   renderMarkdownTable,
+  renderTarballsMarkdown,
+  renderTarballsSummaryMarkdown,
+  resultHasIncompleteRows,
   selectWaitPackages,
   summarizeResult,
   validateInputs,
@@ -155,16 +166,17 @@ describe("npmVersionOk", () => {
   });
 });
 
-describe("assertRelease (publish refuses a wrong SHA or version)", () => {
+describe("assertRelease (publish refuses a wrong SHA, HEAD or version)", () => {
   const packages = [
     { name: "@apicity/cli", version: "0.33.6" },
     { name: "@apicity/fal", version: "0.33.6" },
   ];
 
-  it("passes when the commit and every version match", () => {
+  it("passes when github.sha, checkout HEAD and every version match", () => {
     expect(
       assertRelease({
         githubSha: SHA,
+        headSha: SHA,
         expectSha: SHA,
         expectVersion: "0.33.6",
         packages,
@@ -172,9 +184,10 @@ describe("assertRelease (publish refuses a wrong SHA or version)", () => {
     ).toEqual({ ok: true, lines: [] });
   });
 
-  it("refuses a different commit", () => {
+  it("refuses a different github.sha", () => {
     const result = assertRelease({
       githubSha: OTHER_SHA,
+      headSha: SHA,
       expectSha: SHA,
       expectVersion: "0.33.6",
       packages,
@@ -183,9 +196,24 @@ describe("assertRelease (publish refuses a wrong SHA or version)", () => {
     expect(result.lines[0]).toContain(`not the expected ${SHA}`);
   });
 
+  it("refuses a checkout HEAD that differs from expect_sha even when github.sha matches", () => {
+    const result = assertRelease({
+      githubSha: SHA,
+      headSha: OTHER_SHA,
+      expectSha: SHA,
+      expectVersion: "0.33.6",
+      packages,
+    });
+    expect(result.ok).toBe(false);
+    expect(result.lines).toEqual([
+      `checkout HEAD is "${OTHER_SHA}", not the expected ${SHA}`,
+    ]);
+  });
+
   it("refuses a manifest at another version, by name", () => {
     const result = assertRelease({
       githubSha: SHA,
+      headSha: SHA,
       expectSha: SHA,
       expectVersion: "0.33.6",
       packages: [...packages, { name: "@apicity/kie", version: "0.33.5" }],
@@ -200,6 +228,7 @@ describe("assertRelease (publish refuses a wrong SHA or version)", () => {
     expect(
       assertRelease({
         githubSha: SHA,
+        headSha: SHA,
         expectSha: SHA,
         expectVersion: "0.33.6",
         packages: [],
@@ -270,30 +299,197 @@ describe("selectWaitPackages", () => {
   });
 });
 
-describe("summarizeResult", () => {
-  it("sorts every package into published, skipped or failed", () => {
+describe("tarball normalization and formatting", () => {
+  it("strips package/ prefix, drops directory entries and sorts deterministically", () => {
     expect(
-      summarizeResult({
-        snapshot: [
-          { name: "@apicity/cli", hasVersion: false },
-          { name: "@apicity/fal", hasVersion: true },
-          { name: "@apicity/kie", hasVersion: false },
-          { name: "@apicity/x", hasVersion: null },
-        ],
-        visible: new Set(["@apicity/cli", "@apicity/fal"]),
-      })
-    ).toEqual([
-      { name: "@apicity/cli", status: "published", detail: "" },
-      { name: "@apicity/fal", status: "skipped", detail: "already on npm" },
+      normalizeTarballEntries(
+        "package/\npackage/dist/index.js\n./package/package.json\npackage/README.md\npackage/dist/\n"
+      )
+    ).toEqual(["README.md", "dist/index.js", "package.json"]);
+  });
+
+  it("renders summary and full tarball markdown", () => {
+    const pkgs = [
       {
-        name: "@apicity/kie",
-        status: "failed",
-        detail: "not visible on npm at this version",
+        name: "@apicity/aaa",
+        version: "1.2.3",
+        fileCount: 2,
+        bytes: 512,
+        files: ["dist/index.js", "package.json"],
+      },
+    ];
+    expect(
+      renderTarballsSummaryMarkdown({ nodeVersion: "v24.0.0", packages: pkgs })
+    ).toContain("| @apicity/aaa | 1.2.3 | 2 | 512 |");
+    const full = renderTarballsMarkdown({
+      nodeVersion: "v24.0.0",
+      sha: SHA,
+      packages: pkgs,
+    });
+    expect(full).toContain("#### @apicity/aaa@1.2.3 (2 files, 512 bytes)");
+    expect(full).toContain("- `dist/index.js`");
+  });
+});
+
+describe("pnpm publish summary and report helpers", () => {
+  it("parses valid pnpm-publish-summary.json and rejects malformed ones", () => {
+    expect(
+      parsePnpmPublishSummary(
+        JSON.stringify({
+          publishedPackages: [{ name: "@apicity/fal", version: "0.33.6" }],
+        })
+      )
+    ).toEqual({
+      publishedPackages: [{ name: "@apicity/fal", version: "0.33.6" }],
+    });
+    expect(parsePnpmPublishSummary("not json")).toBeNull();
+    expect(parsePnpmPublishSummary(JSON.stringify({}))).toBeNull();
+    expect(
+      parsePnpmPublishSummary(
+        JSON.stringify({
+          publishedPackages: [{ name: "left-pad", version: "0.33.6" }],
+        })
+      )
+    ).toBeNull();
+    expect(
+      parsePnpmPublishSummary(
+        JSON.stringify({
+          publishedPackages: [{ name: "@apicity/fal", version: "bad" }],
+        })
+      )
+    ).toBeNull();
+  });
+
+  it("merges uploaded, already-published and failed records cleanly", () => {
+    const step1 = mergePublishRecord(emptyPublishReport(), {
+      packageName: "@apicity/aaa",
+      outcome: "ok",
+      summary: { publishedPackages: [] },
+      expectVersion: "1.2.3",
+    });
+    expect(step1.ok).toBe(true);
+    if (!step1.ok) throw new Error("expected ok");
+
+    const step2 = mergePublishRecord(step1.report, {
+      packageName: "@apicity/bbb",
+      outcome: "ok",
+      summary: {
+        publishedPackages: [{ name: "@apicity/bbb", version: "1.2.3" }],
+      },
+      expectVersion: "1.2.3",
+    });
+    expect(step2.ok).toBe(true);
+    if (!step2.ok) throw new Error("expected ok");
+
+    const step3 = mergePublishRecord(step2.report, {
+      packageName: "@apicity/ccc",
+      outcome: "failed",
+      summary: null,
+      expectVersion: "1.2.3",
+    });
+    expect(step3.ok).toBe(true);
+    if (!step3.ok) throw new Error("expected ok");
+
+    expect(step3.report).toEqual({
+      schema: 1,
+      uploaded: ["@apicity/bbb"],
+      alreadyPublished: ["@apicity/aaa"],
+      failed: ["@apicity/ccc"],
+    });
+    expect(parsePublishReport(JSON.stringify(step3.report))).toEqual(
+      step3.report
+    );
+  });
+
+  it("refuses a successful outcome without pnpm's report summary", () => {
+    const bad = mergePublishRecord(emptyPublishReport(), {
+      packageName: "@apicity/bbb",
+      outcome: "ok",
+      summary: null,
+      expectVersion: "1.2.3",
+    });
+    expect(bad.ok).toBe(false);
+  });
+});
+
+describe("summarizeResult", () => {
+  it("separates published, skipped, uploaded-not-visible, upload-failed, not-attempted and skipped-cli", () => {
+    const rows = summarizeResult({
+      snapshot: [
+        { name: "@apicity/already", hasVersion: true },
+        { name: "@apicity/visible", hasVersion: false },
+        { name: "@apicity/scanning", hasVersion: false },
+        { name: "@apicity/errored", hasVersion: false },
+        { name: "@apicity/later", hasVersion: false },
+        { name: "@apicity/cli", hasVersion: false },
+      ],
+      visible: new Set(["@apicity/visible"]),
+      uploaded: new Set(["@apicity/visible", "@apicity/scanning"]),
+      failed: new Set(["@apicity/errored"]),
+      publishStarted: true,
+      cliSkipped: true,
+    });
+
+    expect(rows).toEqual([
+      {
+        name: "@apicity/already",
+        status: RESULT_STATUS.SKIPPED,
+        detail: "already on npm",
       },
       {
-        name: "@apicity/x",
-        status: "failed",
-        detail: "not visible on npm at this version",
+        name: "@apicity/visible",
+        status: RESULT_STATUS.PUBLISHED,
+        detail: "",
+      },
+      {
+        name: "@apicity/scanning",
+        status: RESULT_STATUS.UPLOADED_NOT_VISIBLE,
+        detail: "uploaded; not yet visible on npm (still scanning or held)",
+      },
+      {
+        name: "@apicity/errored",
+        status: RESULT_STATUS.UPLOAD_FAILED,
+        detail: "upload failed",
+      },
+      {
+        name: "@apicity/later",
+        status: RESULT_STATUS.NOT_ATTEMPTED,
+        detail: "never attempted",
+      },
+      {
+        name: "@apicity/cli",
+        status: RESULT_STATUS.SKIPPED_CLI,
+        detail: "skipped on purpose: providers did not complete",
+      },
+    ]);
+    expect(resultHasIncompleteRows(rows)).toBe(true);
+    expect(formatResultCounts(rows)).toBe(
+      "1 published, 1 skipped, 1 uploaded-not-visible, 1 upload-failed, 1 not-attempted, 1 skipped-cli"
+    );
+  });
+
+  it("marks un-published packages not-attempted when publish did not start", () => {
+    const rows = summarizeResult({
+      snapshot: [
+        { name: "@apicity/aaa", hasVersion: true },
+        { name: "@apicity/bbb", hasVersion: false },
+        { name: "@apicity/cli", hasVersion: false },
+      ],
+      visible: new Set(),
+      publishStarted: false,
+      cliSkipped: false,
+    });
+    expect(rows).toEqual([
+      { name: "@apicity/aaa", status: "skipped", detail: "already on npm" },
+      {
+        name: "@apicity/bbb",
+        status: "not-attempted",
+        detail: "never attempted: publish did not start",
+      },
+      {
+        name: "@apicity/cli",
+        status: "not-attempted",
+        detail: "never attempted: publish did not start",
       },
     ]);
   });
@@ -399,7 +595,12 @@ afterEach(() => {
 });
 
 function workspace(
-  packages: Array<{ dir: string; name: string; version: string }>
+  packages: Array<{
+    dir: string;
+    name: string;
+    version: string;
+    files?: Record<string, string>;
+  }>
 ) {
   const root = mkdtempSync(path.join(tmpdir(), "apicity-release-npm-"));
   temps.push(root);
@@ -410,9 +611,39 @@ function workspace(
       path.join(root, pkg.dir, "package.json"),
       JSON.stringify({ name: pkg.name, version: pkg.version })
     );
+    for (const [relPath, content] of Object.entries(pkg.files ?? {})) {
+      const full = path.join(root, pkg.dir, relPath);
+      mkdirSync(path.dirname(full), { recursive: true });
+      writeFileSync(full, content);
+    }
   }
   writeFileSync(path.join(root, "stub-fetch.mjs"), STUB_SOURCE);
   return root;
+}
+
+function initGitCommit(root: string): string {
+  const gitEnv = {
+    PATH: process.env.PATH ?? "",
+    GIT_AUTHOR_NAME: "test",
+    GIT_AUTHOR_EMAIL: "test@example.com",
+    GIT_COMMITTER_NAME: "test",
+    GIT_COMMITTER_EMAIL: "test@example.com",
+  };
+  const runGit = (args: string[]) => {
+    const res = spawnSync("git", args, {
+      cwd: root,
+      encoding: "utf8",
+      env: gitEnv,
+    });
+    if (res.status !== 0) {
+      throw new Error(`git ${args.join(" ")} failed: ${res.stderr}`);
+    }
+    return res.stdout.trim();
+  };
+  runGit(["init", "-q"]);
+  runGit(["add", "."]);
+  runGit(["commit", "-q", "-m", "init"]);
+  return runGit(["rev-parse", "HEAD"]);
 }
 
 function runScript(
@@ -704,28 +935,72 @@ describe("release-npm.mjs trust", () => {
 });
 
 describe("release-npm.mjs assert-release", () => {
-  const env = { MODE: "publish", EXPECT_SHA: SHA, EXPECT_VERSION: "1.2.3" };
-
-  it("passes on the expected commit and version", () => {
-    const run = runScript(workspace(FAKE_PACKAGES), ["assert-release"], env);
+  it("passes when github.sha, git rev-parse HEAD and every version match", () => {
+    const root = workspace(FAKE_PACKAGES);
+    const head = initGitCommit(root);
+    const run = runScript(root, ["assert-release"], {
+      MODE: "publish",
+      GITHUB_SHA: head,
+      EXPECT_SHA: head,
+      EXPECT_VERSION: "1.2.3",
+    });
     expect(run.status).toBe(0);
+    expect(run.stdout).toContain(`github.sha and checkout HEAD are ${head}`);
     expect(run.stdout).toContain("every public manifest is at 1.2.3");
   });
 
-  it("refuses a wrong SHA", () => {
-    const run = runScript(workspace(FAKE_PACKAGES), ["assert-release"], {
-      ...env,
+  it("refuses a wrong GITHUB_SHA", () => {
+    const root = workspace(FAKE_PACKAGES);
+    const head = initGitCommit(root);
+    const run = runScript(root, ["assert-release"], {
+      MODE: "publish",
       GITHUB_SHA: OTHER_SHA,
+      EXPECT_SHA: head,
+      EXPECT_VERSION: "1.2.3",
     });
     expect(run.status).toBe(1);
     expect(run.stdout).toContain(
-      `::error::github.sha is "${OTHER_SHA}", not the expected ${SHA}`
+      `::error::github.sha is "${OTHER_SHA}", not the expected ${head}`
+    );
+  });
+
+  it("refuses when git rev-parse HEAD differs from expect_sha even if GITHUB_SHA matches", () => {
+    const root = workspace(FAKE_PACKAGES);
+    const head = initGitCommit(root);
+    const fakeExpected = head === SHA ? OTHER_SHA : SHA;
+    const run = runScript(root, ["assert-release"], {
+      MODE: "publish",
+      GITHUB_SHA: fakeExpected,
+      EXPECT_SHA: fakeExpected,
+      EXPECT_VERSION: "1.2.3",
+    });
+    expect(run.status).toBe(1);
+    expect(run.stdout).toContain(
+      `::error::checkout HEAD is "${head}", not the expected ${fakeExpected}`
+    );
+  });
+
+  it("fails closed when the workspace is not a git checkout", () => {
+    const root = workspace(FAKE_PACKAGES);
+    const run = runScript(root, ["assert-release"], {
+      MODE: "publish",
+      GITHUB_SHA: SHA,
+      EXPECT_SHA: SHA,
+      EXPECT_VERSION: "1.2.3",
+    });
+    expect(run.status).toBe(1);
+    expect(run.stdout).toContain(
+      `::error::checkout HEAD is "", not the expected ${SHA}`
     );
   });
 
   it("refuses a wrong version", () => {
-    const run = runScript(workspace(FAKE_PACKAGES), ["assert-release"], {
-      ...env,
+    const root = workspace(FAKE_PACKAGES);
+    const head = initGitCommit(root);
+    const run = runScript(root, ["assert-release"], {
+      MODE: "publish",
+      GITHUB_SHA: head,
+      EXPECT_SHA: head,
       EXPECT_VERSION: "1.2.4",
     });
     expect(run.status).toBe(1);
@@ -735,18 +1010,21 @@ describe("release-npm.mjs assert-release", () => {
   });
 
   it("refuses a manifest left behind", () => {
-    const run = runScript(
-      workspace([
-        ...FAKE_PACKAGES,
-        {
-          dir: "packages/provider/ccc",
-          name: "@apicity/ccc",
-          version: "1.2.2",
-        },
-      ]),
-      ["assert-release"],
-      env
-    );
+    const root = workspace([
+      ...FAKE_PACKAGES,
+      {
+        dir: "packages/provider/ccc",
+        name: "@apicity/ccc",
+        version: "1.2.2",
+      },
+    ]);
+    const head = initGitCommit(root);
+    const run = runScript(root, ["assert-release"], {
+      MODE: "publish",
+      GITHUB_SHA: head,
+      EXPECT_SHA: head,
+      EXPECT_VERSION: "1.2.3",
+    });
     expect(run.status).toBe(1);
     expect(run.stdout).toContain("@apicity/ccc is at");
   });
@@ -768,6 +1046,107 @@ describe("release-npm.mjs assert-release", () => {
     });
     expect(run.status).toBe(0);
     expect(run.stdout).toContain("nothing to check");
+  });
+});
+
+describe("release-npm.mjs pack-list", () => {
+  const PACKABLE_PACKAGES: Array<{
+    dir: string;
+    name: string;
+    version: string;
+    files: Record<string, string>;
+  }> = [
+    {
+      dir: "packages/cli",
+      name: "@apicity/cli",
+      version: "1.2.3",
+      files: { "index.js": "export const cli = true;\n" },
+    },
+    {
+      dir: "packages/provider/aaa",
+      name: "@apicity/aaa",
+      version: "1.2.3",
+      files: { "dist/index.js": "export const aaa = 1;\n" },
+    },
+    {
+      dir: "packages/provider/bbb",
+      name: "@apicity/bbb",
+      version: "1.2.3",
+      files: { "README.md": "# bbb\n", "dist/index.js": "export {};\n" },
+    },
+  ];
+
+  it("packs every public package in dry-run mode without network or OIDC", () => {
+    const root = workspace(PACKABLE_PACKAGES);
+    const run = runScript(root, ["pack-list"], { MODE: "dry-run" });
+
+    expect(run.status).toBe(0);
+    expect(run.calls).toEqual([]);
+
+    const tarballsJson = JSON.parse(
+      readFileSync(path.join(root, "release-npm", "tarballs.json"), "utf8")
+    ) as {
+      schema: number;
+      sha: string;
+      node: string;
+      packageCount: number;
+      packages: Array<{
+        name: string;
+        version: string;
+        fileCount: number;
+        bytes: number;
+        files: string[];
+      }>;
+    };
+    expect(tarballsJson.schema).toBe(1);
+    expect(tarballsJson.sha).toBe(SHA);
+    expect(tarballsJson.packageCount).toBe(3);
+    expect(tarballsJson.packages.map((pkg) => pkg.name)).toEqual([
+      "@apicity/aaa",
+      "@apicity/bbb",
+      "@apicity/cli",
+    ]);
+    for (const pkg of tarballsJson.packages) {
+      expect(pkg.bytes).toBeGreaterThan(0);
+      expect(pkg.fileCount).toBe(pkg.files.length);
+      expect(pkg.files).toContain("package.json");
+    }
+    expect(
+      tarballsJson.packages.find((pkg) => pkg.name === "@apicity/bbb")?.files
+    ).toEqual(["README.md", "dist/index.js", "package.json"]);
+
+    const tarballsMd = readFileSync(
+      path.join(root, "release-npm", "tarballs.md"),
+      "utf8"
+    );
+    expect(tarballsMd).toContain("#### @apicity/bbb@1.2.3");
+    expect(tarballsMd).toContain("- `dist/index.js`");
+    expect(run.summary).toContain("### Dry-run tarballs (3 packages,");
+  });
+
+  it("also runs locally with no MODE set and supports --out-dir", () => {
+    const root = workspace(PACKABLE_PACKAGES);
+    const customOut = path.join(root, "box-tarballs");
+    const run = runScript(root, ["pack-list", "--out-dir", customOut], {});
+
+    expect(run.status).toBe(0);
+    expect(run.calls).toEqual([]);
+    const parsed = JSON.parse(
+      readFileSync(path.join(customOut, "tarballs.json"), "utf8")
+    ) as { packageCount: number };
+    expect(parsed.packageCount).toBe(3);
+  });
+
+  it("refuses publish mode and unknown flags", () => {
+    const root = workspace(PACKABLE_PACKAGES);
+    expect(
+      runScript(root, ["pack-list"], {
+        MODE: "publish",
+        EXPECT_SHA: SHA,
+        EXPECT_VERSION: "1.2.3",
+      }).status
+    ).toBe(1);
+    expect(runScript(root, ["pack-list", "--bogus"], {}).status).toBe(64);
   });
 });
 
@@ -814,7 +1193,20 @@ describe("release-npm.mjs wait and result", () => {
     expect(run.calls).toEqual([]);
   });
 
-  it("writes the result table and uploads nothing secret", () => {
+  it("lists provider packages in sorted order for per-package publish", () => {
+    const run = runScript(
+      workspace(FAKE_PACKAGES),
+      ["list", "--exclude", "@apicity/cli"],
+      env
+    );
+    expect(run.status).toBe(0);
+    expect(run.stdout.trim().split("\n")).toEqual([
+      "@apicity/aaa",
+      "@apicity/bbb",
+    ]);
+  });
+
+  it("writes the result table from pnpm --report-summary on full publish", () => {
     const root = workspace(FAKE_PACKAGES);
     mkdirSync(path.join(root, "release-npm"));
     writeFileSync(
@@ -843,10 +1235,59 @@ describe("release-npm.mjs wait and result", () => {
         ],
       })
     );
-    const run = runScript(root, ["result"], env, [
-      visible("@apicity/bbb"),
-      visible("@apicity/cli"),
-    ]);
+
+    // Simulate pnpm --report-summary output recorded after each package.
+    writeFileSync(
+      path.join(root, PNPM_PUBLISH_SUMMARY_FILE),
+      JSON.stringify({ publishedPackages: [] })
+    );
+    expect(
+      runScript(
+        root,
+        ["record-publish", "--package", "@apicity/aaa", "--outcome", "ok"],
+        env
+      ).status
+    ).toBe(0);
+
+    writeFileSync(
+      path.join(root, PNPM_PUBLISH_SUMMARY_FILE),
+      JSON.stringify({
+        publishedPackages: [{ name: "@apicity/bbb", version: "1.2.3" }],
+      })
+    );
+    expect(
+      runScript(
+        root,
+        ["record-publish", "--package", "@apicity/bbb", "--outcome", "ok"],
+        env
+      ).status
+    ).toBe(0);
+
+    writeFileSync(
+      path.join(root, PNPM_PUBLISH_SUMMARY_FILE),
+      JSON.stringify({
+        publishedPackages: [{ name: "@apicity/cli", version: "1.2.3" }],
+      })
+    );
+    expect(
+      runScript(
+        root,
+        ["record-publish", "--package", "@apicity/cli", "--outcome", "ok"],
+        env
+      ).status
+    ).toBe(0);
+
+    const run = runScript(
+      root,
+      ["result"],
+      {
+        ...env,
+        PUBLISH_PROVIDERS_OUTCOME: "success",
+        WAIT_PROVIDERS_OUTCOME: "success",
+        PUBLISH_CLI_OUTCOME: "success",
+      },
+      [visible("@apicity/bbb"), visible("@apicity/cli")]
+    );
     const written = JSON.parse(
       readFileSync(path.join(root, "release-npm", "result.json"), "utf8")
     );
@@ -856,13 +1297,16 @@ describe("release-npm.mjs wait and result", () => {
       schema: 1,
       sha: SHA,
       version: "1.2.3",
+      publishStarted: true,
       rows: [
         { name: "@apicity/aaa", status: "skipped", detail: "already on npm" },
         { name: "@apicity/bbb", status: "published", detail: "" },
         { name: "@apicity/cli", status: "published", detail: "" },
       ],
     });
-    expect(run.stdout).toContain("2 published, 1 skipped, 0 failed");
+    expect(run.stdout).toContain(
+      "2 published, 1 skipped, 0 uploaded-not-visible, 0 upload-failed, 0 not-attempted, 0 skipped-cli"
+    );
     expect(
       readFileSync(path.join(root, "release-npm", "result.md"), "utf8")
     ).toContain("| @apicity/aaa | skipped | already on npm |");
@@ -871,6 +1315,220 @@ describe("release-npm.mjs wait and result", () => {
       `${REGISTRY}@apicity%2faaa/1.2.3`
     );
   });
+
+  it("tells the truth after a partial failure: visible, scanning, failed, not-attempted, and skipped CLI", () => {
+    const partialPackages = [
+      { dir: "packages/cli", name: "@apicity/cli", version: "1.2.3" },
+      { dir: "packages/provider/aaa", name: "@apicity/aaa", version: "1.2.3" },
+      { dir: "packages/provider/bbb", name: "@apicity/bbb", version: "1.2.3" },
+      { dir: "packages/provider/ccc", name: "@apicity/ccc", version: "1.2.3" },
+      { dir: "packages/provider/ddd", name: "@apicity/ddd", version: "1.2.3" },
+      { dir: "packages/provider/eee", name: "@apicity/eee", version: "1.2.3" },
+    ];
+    const root = workspace(partialPackages);
+    mkdirSync(path.join(root, "release-npm"));
+    writeFileSync(
+      path.join(root, "release-npm", "trust.json"),
+      JSON.stringify({
+        schema: 1,
+        rows: [
+          {
+            name: "@apicity/aaa",
+            registry: 200,
+            exchange: 201,
+            hasVersion: true,
+          },
+          {
+            name: "@apicity/bbb",
+            registry: 200,
+            exchange: 201,
+            hasVersion: false,
+          },
+          {
+            name: "@apicity/ccc",
+            registry: 200,
+            exchange: 201,
+            hasVersion: false,
+          },
+          {
+            name: "@apicity/ddd",
+            registry: 200,
+            exchange: 201,
+            hasVersion: false,
+          },
+          {
+            name: "@apicity/eee",
+            registry: 200,
+            exchange: 201,
+            hasVersion: false,
+          },
+          {
+            name: "@apicity/cli",
+            registry: 200,
+            exchange: 201,
+            hasVersion: false,
+          },
+        ],
+      })
+    );
+
+    // aaa already on npm; bbb uploaded & visible; ccc uploaded & still scanning;
+    // ddd failed upload (no summary); eee never attempted; cli skipped on purpose.
+    writeFileSync(
+      path.join(root, PNPM_PUBLISH_SUMMARY_FILE),
+      JSON.stringify({ publishedPackages: [] })
+    );
+    expect(
+      runScript(
+        root,
+        ["record-publish", "--package", "@apicity/aaa", "--outcome", "ok"],
+        env
+      ).status
+    ).toBe(0);
+
+    writeFileSync(
+      path.join(root, PNPM_PUBLISH_SUMMARY_FILE),
+      JSON.stringify({
+        publishedPackages: [{ name: "@apicity/bbb", version: "1.2.3" }],
+      })
+    );
+    expect(
+      runScript(
+        root,
+        ["record-publish", "--package", "@apicity/bbb", "--outcome", "ok"],
+        env
+      ).status
+    ).toBe(0);
+
+    writeFileSync(
+      path.join(root, PNPM_PUBLISH_SUMMARY_FILE),
+      JSON.stringify({
+        publishedPackages: [{ name: "@apicity/ccc", version: "1.2.3" }],
+      })
+    );
+    expect(
+      runScript(
+        root,
+        ["record-publish", "--package", "@apicity/ccc", "--outcome", "ok"],
+        env
+      ).status
+    ).toBe(0);
+
+    expect(
+      runScript(
+        root,
+        ["record-publish", "--package", "@apicity/ddd", "--outcome", "failed"],
+        env
+      ).status
+    ).toBe(0);
+
+    const run = runScript(
+      root,
+      ["result"],
+      {
+        ...env,
+        PUBLISH_PROVIDERS_OUTCOME: "failure",
+        WAIT_PROVIDERS_OUTCOME: "skipped",
+        PUBLISH_CLI_OUTCOME: "skipped",
+      },
+      [
+        visible("@apicity/bbb"),
+        { url: `${REGISTRY}@apicity%2fccc/1.2.3`, status: 404, body: {} },
+      ]
+    );
+    const written = JSON.parse(
+      readFileSync(path.join(root, "release-npm", "result.json"), "utf8")
+    );
+
+    expect(run.status).toBe(1);
+    expect(written.rows).toEqual([
+      { name: "@apicity/aaa", status: "skipped", detail: "already on npm" },
+      { name: "@apicity/bbb", status: "published", detail: "" },
+      {
+        name: "@apicity/ccc",
+        status: "uploaded-not-visible",
+        detail: "uploaded; not yet visible on npm (still scanning or held)",
+      },
+      {
+        name: "@apicity/ddd",
+        status: "upload-failed",
+        detail: "upload failed",
+      },
+      {
+        name: "@apicity/eee",
+        status: "not-attempted",
+        detail: "never attempted",
+      },
+      {
+        name: "@apicity/cli",
+        status: "skipped-cli",
+        detail: "skipped on purpose: providers did not complete",
+      },
+    ]);
+    // Only uploaded packages (bbb, ccc) are checked on the registry.
+    expect(run.calls.map((call) => call.url)).toEqual([
+      `${REGISTRY}@apicity%2fbbb/1.2.3`,
+      `${REGISTRY}@apicity%2fccc/1.2.3`,
+    ]);
+  });
+
+  it("does not poll the registry when no publish step started", () => {
+    const root = workspace(FAKE_PACKAGES);
+    mkdirSync(path.join(root, "release-npm"));
+    writeFileSync(
+      path.join(root, "release-npm", "trust.json"),
+      JSON.stringify({
+        schema: 1,
+        rows: [
+          {
+            name: "@apicity/aaa",
+            registry: 200,
+            exchange: 201,
+            hasVersion: true,
+          },
+          {
+            name: "@apicity/bbb",
+            registry: 200,
+            exchange: 201,
+            hasVersion: false,
+          },
+          {
+            name: "@apicity/cli",
+            registry: 200,
+            exchange: 201,
+            hasVersion: false,
+          },
+        ],
+      })
+    );
+
+    const run = runScript(root, ["result"], {
+      ...env,
+      PUBLISH_PROVIDERS_OUTCOME: "skipped",
+      WAIT_PROVIDERS_OUTCOME: "skipped",
+      PUBLISH_CLI_OUTCOME: "skipped",
+    });
+    const written = JSON.parse(
+      readFileSync(path.join(root, "release-npm", "result.json"), "utf8")
+    );
+
+    expect(run.status).toBe(1);
+    expect(run.calls).toEqual([]);
+    expect(written.publishStarted).toBe(false);
+    expect(written.rows).toEqual([
+      { name: "@apicity/aaa", status: "skipped", detail: "already on npm" },
+      {
+        name: "@apicity/bbb",
+        status: "not-attempted",
+        detail: "never attempted: publish did not start",
+      },
+      {
+        name: "@apicity/cli",
+        status: "not-attempted",
+        detail: "never attempted: publish did not start",
+      },
+    ]);
+  });
 });
 
 describe("release-npm.mjs usage", () => {
@@ -878,7 +1536,7 @@ describe("release-npm.mjs usage", () => {
     const run = runScript(workspace(FAKE_PACKAGES), ["publish"], {});
     expect(run.status).toBe(64);
     expect(run.stdout).toContain(
-      "npm-version | inputs | assert-release | trust | wait | result"
+      "npm-version | inputs | assert-release | trust | pack-list | list | record-publish | wait | result"
     );
   });
 

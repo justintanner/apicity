@@ -16,15 +16,19 @@
 # preflight  every package is on npm and its token exchange answers 201;
 #            one table, uploaded as the artifact release-npm. Publishes
 #            nothing. `pnpm run check:npm-trust` dispatches this mode.
-# dry-run    the same table, then install, build and
-#            `pnpm publish --dry-run` with npm at verbose level. pnpm skips a
-#            version npm already has, so on a stable that is already
-#            published the table is the only exchange that runs.
-# publish    github.sha and every manifest version must equal the inputs;
-#            the table must be all ok; then install, build, every provider,
-#            a wait until npm shows every provider, and only then
-#            @apicity/cli, which pins every provider at the release version.
-#            A result table (published, skipped, failed) is uploaded too.
+# dry-run    the same table, then install, build, `pnpm publish --dry-run`
+#            with npm at verbose level, and `pack-list` to pack every public
+#            package into a temporary directory and write `tarballs.json` and
+#            `tarballs.md` into the `release-npm` artifact (even when every
+#            version is already on npm, so setup-day P5 can diff runner vs box
+#            tarball file lists).
+# publish    github.sha, checkout HEAD and every manifest version must equal
+#            the inputs; the table must be all ok; then install, build, every
+#            provider with `--report-summary`, a wait until npm shows every
+#            provider, and only then @apicity/cli, which pins every provider
+#            at the release version. A result table (published, skipped,
+#            uploaded-not-visible, upload-failed, not-attempted, skipped-cli)
+#            is uploaded too whenever publishing started.
 #
 # The publish commands sit in this file, not in a reusable workflow: npm
 # validates the dispatched workflow's file name (plan fact F11).
@@ -150,24 +154,53 @@ jobs:
           npm_config_loglevel: verbose
         run: pnpm -r --filter "@apicity/*" publish --dry-run --tag latest --no-git-checks
 
+      - name: Pack dry-run tarballs
+        if: inputs.mode == 'dry-run'
+        run: node scripts/release-npm.mjs pack-list
+
       - name: Publish providers
+        id: publish_providers
         if: inputs.mode == 'publish'
-        run: pnpm -r --filter "@apicity/*" --filter "!@apicity/cli" publish --tag latest --no-git-checks
+        run: |
+          pkgs="$(node scripts/release-npm.mjs list --exclude @apicity/cli)"
+          while IFS= read -r pkg; do
+            [ -n "$pkg" ] || continue
+            rm -f pnpm-publish-summary.json
+            if pnpm -r --filter "$pkg" --fail-if-no-match publish --tag latest --no-git-checks --report-summary; then
+              node scripts/release-npm.mjs record-publish --package "$pkg" --outcome ok
+            else
+              node scripts/release-npm.mjs record-publish --package "$pkg" --outcome failed
+              exit 1
+            fi
+          done <<< "$pkgs"
 
       - name: Wait until npm shows every provider
+        id: wait_providers
         if: inputs.mode == 'publish'
         run: node scripts/release-npm.mjs wait --exclude @apicity/cli
 
       - name: Publish @apicity/cli
+        id: publish_cli
         if: inputs.mode == 'publish'
-        run: pnpm -r --filter "@apicity/cli" publish --tag latest --no-git-checks
+        run: |
+          rm -f pnpm-publish-summary.json
+          if pnpm -r --filter "@apicity/cli" --fail-if-no-match publish --tag latest --no-git-checks --report-summary; then
+            node scripts/release-npm.mjs record-publish --package "@apicity/cli" --outcome ok
+          else
+            node scripts/release-npm.mjs record-publish --package "@apicity/cli" --outcome failed
+            exit 1
+          fi
 
       - name: Wait until npm shows @apicity/cli
         if: inputs.mode == 'publish'
         run: node scripts/release-npm.mjs wait --only @apicity/cli
 
       - name: Result table
-        if: ${{ !cancelled() && inputs.mode == 'publish' && steps.trust.outcome == 'success' }}
+        if: ${{ !cancelled() && inputs.mode == 'publish' && (steps.publish_providers.outcome == 'success' || steps.publish_providers.outcome == 'failure') }}
+        env:
+          PUBLISH_PROVIDERS_OUTCOME: ${{ steps.publish_providers.outcome }}
+          WAIT_PROVIDERS_OUTCOME: ${{ steps.wait_providers.outcome }}
+          PUBLISH_CLI_OUTCOME: ${{ steps.publish_cli.outcome }}
         run: node scripts/release-npm.mjs result
 
       - name: Upload tables

@@ -6,11 +6,16 @@
  * four exit codes (0 ok, 1 no working publisher, 2 GitHub or the registry
  * unreachable, 3 not on npm yet) and the argument handling.
  */
+import { spawnSync } from "node:child_process";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 
+import { repoRoot } from "../../scripts/lib/provider-scope.mjs";
 import {
   MAX_PACKAGES,
   TRUST_EXIT,
+  TRUST_TABLE_MODE,
+  TRUST_TABLE_REF,
   TRUST_VERDICT,
   classifyTrustRow,
   classifyTrustRun,
@@ -20,6 +25,7 @@ import {
   parseRunUrl,
   parseTrustTable,
   renderTrustMessage,
+  runTrustCheck,
 } from "../../scripts/lib/check-npm-trust.mjs";
 
 const RUN_URL =
@@ -37,8 +43,15 @@ interface Row {
 
 const ok = (name: string): Row => ({ name, registry: 200, exchange: 201 });
 
-function table(rows: Row[]) {
-  const parsed = parseTrustTable(JSON.stringify({ schema: 1, rows }));
+function table(rows: Row[], overrides: { mode?: string; ref?: string } = {}) {
+  const parsed = parseTrustTable(
+    JSON.stringify({
+      schema: 1,
+      mode: overrides.mode ?? TRUST_TABLE_MODE,
+      ref: overrides.ref ?? TRUST_TABLE_REF,
+      rows,
+    })
+  );
   if (parsed === null) throw new Error("table did not parse");
   return parsed;
 }
@@ -169,6 +182,8 @@ describe("classifyTrustRun exit codes", () => {
     const parsed = parseTrustTable(
       JSON.stringify({
         schema: 1,
+        mode: TRUST_TABLE_MODE,
+        ref: TRUST_TABLE_REF,
         rows: NAMES.map((name) => ({
           name,
           registry: 200,
@@ -244,6 +259,46 @@ describe("classifyTrustRun without a usable run", () => {
     );
   });
 
+  it("never exits 0 when requested is empty", () => {
+    const result = classify(NAMES.map(ok), { requested: [] });
+
+    expect(result.exitCode).toBe(TRUST_EXIT.UNREACHABLE);
+    expect(result.exitCode).toBe(2);
+    expect(renderTrustMessage(result)).toContain("no public @apicity packages");
+  });
+
+  it("exits 2 when the table mode is not preflight or ref is not refs/heads/stable", () => {
+    const wrongMode = classify(NAMES.map(ok), {
+      table: {
+        mode: "dry-run",
+        ref: TRUST_TABLE_REF,
+        rows: NAMES.map((name) => ({
+          name,
+          registry: 200,
+          exchange: 201,
+          detail: "",
+        })),
+      },
+    });
+    expect(wrongMode.exitCode).toBe(2);
+    expect(renderTrustMessage(wrongMode)).toContain("not preflight");
+
+    const wrongRef = classify(NAMES.map(ok), {
+      table: {
+        mode: TRUST_TABLE_MODE,
+        ref: "refs/heads/main",
+        rows: NAMES.map((name) => ({
+          name,
+          registry: 200,
+          exchange: 201,
+          detail: "",
+        })),
+      },
+    });
+    expect(wrongRef.exitCode).toBe(2);
+    expect(renderTrustMessage(wrongRef)).toContain("refs/heads/stable");
+  });
+
   it("still reports a definite miss when another row is unproven", () => {
     const result = classify([
       { name: "@apicity/cli", registry: null, exchange: null },
@@ -256,15 +311,72 @@ describe("classifyTrustRun without a usable run", () => {
 });
 
 describe("parseTrustTable", () => {
-  it("rejects anything that is not a table this check wrote", () => {
+  it("rejects anything that is not a preflight table on refs/heads/stable", () => {
     expect(parseTrustTable("not json")).toBeNull();
     expect(parseTrustTable("null")).toBeNull();
-    expect(parseTrustTable(JSON.stringify({ schema: 2, rows: [] }))).toBeNull();
-    expect(parseTrustTable(JSON.stringify({ schema: 1 }))).toBeNull();
+    expect(
+      parseTrustTable(
+        JSON.stringify({
+          schema: 2,
+          mode: TRUST_TABLE_MODE,
+          ref: TRUST_TABLE_REF,
+          rows: [],
+        })
+      )
+    ).toBeNull();
     expect(
       parseTrustTable(
         JSON.stringify({
           schema: 1,
+          mode: TRUST_TABLE_MODE,
+          ref: TRUST_TABLE_REF,
+        })
+      )
+    ).toBeNull();
+    expect(
+      parseTrustTable(
+        JSON.stringify({
+          schema: 1,
+          rows: [{ name: "@apicity/fal", registry: 200, exchange: 201 }],
+        })
+      )
+    ).toBeNull();
+    expect(
+      parseTrustTable(
+        JSON.stringify({
+          schema: 1,
+          mode: "dry-run",
+          ref: TRUST_TABLE_REF,
+          rows: [{ name: "@apicity/fal", registry: 200, exchange: 201 }],
+        })
+      )
+    ).toBeNull();
+    expect(
+      parseTrustTable(
+        JSON.stringify({
+          schema: 1,
+          mode: "publish",
+          ref: TRUST_TABLE_REF,
+          rows: [{ name: "@apicity/fal", registry: 200, exchange: 201 }],
+        })
+      )
+    ).toBeNull();
+    expect(
+      parseTrustTable(
+        JSON.stringify({
+          schema: 1,
+          mode: TRUST_TABLE_MODE,
+          ref: "refs/heads/main",
+          rows: [{ name: "@apicity/fal", registry: 200, exchange: 201 }],
+        })
+      )
+    ).toBeNull();
+    expect(
+      parseTrustTable(
+        JSON.stringify({
+          schema: 1,
+          mode: TRUST_TABLE_MODE,
+          ref: TRUST_TABLE_REF,
           rows: [{ name: "left-pad", registry: 200, exchange: 201 }],
         })
       )
@@ -273,27 +385,77 @@ describe("parseTrustTable", () => {
       parseTrustTable(
         JSON.stringify({
           schema: 1,
+          mode: TRUST_TABLE_MODE,
+          ref: TRUST_TABLE_REF,
           rows: [{ name: "@apicity/fal", registry: "200", exchange: 201 }],
         })
       )
     ).toBeNull();
   });
 
-  it("keeps only the fields the verdict needs", () => {
+  it("keeps mode, ref and only the row fields the verdict needs", () => {
     expect(
       parseTrustTable(
         JSON.stringify({
           schema: 1,
+          mode: TRUST_TABLE_MODE,
+          ref: TRUST_TABLE_REF,
           rows: [
             { name: "@apicity/fal", registry: 200, exchange: 201, extra: "x" },
           ],
         })
       )
     ).toEqual({
+      mode: TRUST_TABLE_MODE,
+      ref: TRUST_TABLE_REF,
       rows: [
         { name: "@apicity/fal", registry: 200, exchange: 201, detail: "" },
       ],
     });
+  });
+});
+
+describe("runTrustCheck orchestration", () => {
+  it("starts the wait deadline after dispatch returns", async () => {
+    let clock = 1_000_000;
+    let seenDeadline = -1;
+
+    const result = await runTrustCheck({
+      requested: NAMES,
+      timeoutMinutes: 1,
+      now: () => clock,
+      dispatch: async () => {
+        // Simulate a slow gh workflow run taking the full 60s timeout.
+        clock += 60_000;
+        return DISPATCHED;
+      },
+      waitForRun: async (_runId, deadline) => {
+        seenDeadline = deadline;
+        expect(clock).toBeLessThan(deadline);
+        return SUCCESS;
+      },
+      downloadTable: async () => table(NAMES.map(ok)),
+    });
+
+    expect(seenDeadline).toBe(1_120_000);
+    expect(result.exitCode).toBe(0);
+  });
+
+  it("refuses an empty package list without calling dispatch", async () => {
+    let dispatched = false;
+    const result = await runTrustCheck({
+      requested: [],
+      timeoutMinutes: 10,
+      dispatch: async () => {
+        dispatched = true;
+        return DISPATCHED;
+      },
+      waitForRun: async () => SUCCESS,
+      downloadTable: async () => table(NAMES.map(ok)),
+    });
+
+    expect(dispatched).toBe(false);
+    expect(result.exitCode).toBe(2);
   });
 });
 
@@ -370,7 +532,32 @@ describe("parsePackageList and parseCheckArgs", () => {
       "1 to 120"
     );
     expect(parseCheckArgs(["--timeout-minutes"]).error).toContain("1 to 120");
+    expect(parseCheckArgs(["--timeout-minutes=10=foo"]).error).toContain(
+      "1 to 120"
+    );
+    expect(parseCheckArgs(["--timeout-minutes="]).error).toContain("1 to 120");
+    expect(parseCheckArgs(["--timeout-minutes= 10 "]).error).toContain(
+      "1 to 120"
+    );
+    expect(parseCheckArgs(["--timeout-minutes=1e1"]).error).toContain(
+      "1 to 120"
+    );
+    expect(parseCheckArgs(["--timeout-minutes=010"]).error).toContain(
+      "1 to 120"
+    );
     expect(parseCheckArgs(["--ref", "main"]).error).toContain("unknown option");
     expect(parseCheckArgs(["left-pad"]).error).toContain("not an @apicity");
+
+    // End-to-end CLI exit code 64 on malformed --timeout-minutes=10=foo (no gh on PATH).
+    const cli = spawnSync(
+      process.execPath,
+      [
+        path.join(repoRoot, "scripts/check-npm-trust.mjs"),
+        "--timeout-minutes=10=foo",
+      ],
+      { encoding: "utf8", env: { PATH: "" } }
+    );
+    expect(cli.status).toBe(64);
+    expect(cli.stderr).toContain("--timeout-minutes");
   });
 });

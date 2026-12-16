@@ -2,37 +2,48 @@
 
 /**
  * The checks `.github/workflows/release.yml` runs around its publish
- * commands (npm plan ac-ekwifd, section A; ac-0hjvkl). The publish commands
- * themselves stay in release.yml: npm validates the dispatched workflow's
- * file name, so they must sit in that file (plan fact F11).
+ * commands (npm plan ac-ekwifd, section A; ac-0hjvkl, ac-n2hbdo). The
+ * publish commands themselves stay in release.yml: npm validates the
+ * dispatched workflow's file name, so they must sit in that file (plan
+ * fact F11).
  *
  *   node scripts/release-npm.mjs npm-version      npm on PATH is >= 11.5.1
  *   node scripts/release-npm.mjs inputs           the dispatch inputs
- *   node scripts/release-npm.mjs assert-release   github.sha and versions
+ *   node scripts/release-npm.mjs assert-release   github.sha, HEAD and versions
  *   node scripts/release-npm.mjs trust            registry + token exchange
+ *   node scripts/release-npm.mjs pack-list        pack tarballs and list files
+ *   node scripts/release-npm.mjs list --exclude <name> | --only <name>
+ *   node scripts/release-npm.mjs record-publish --package <name> --outcome <ok|failed>
  *   node scripts/release-npm.mjs wait --exclude <name> | --only <name>
- *   node scripts/release-npm.mjs result           published/skipped/failed
+ *   node scripts/release-npm.mjs result           publish result table
  *
  * Inputs arrive through the environment only: MODE, EXPECT_SHA,
  * EXPECT_VERSION, PACKAGES, plus GitHub's own GITHUB_SHA, GITHUB_REF,
  * GITHUB_WORKSPACE, GITHUB_STEP_SUMMARY and the two ACTIONS_ID_TOKEN_*
- * variables. It is meant for the workflow runner; run anywhere else, `trust`
- * finds no ID-token variables and reports every exchange as unproven.
+ * variables. `pack-list` also runs locally on the box with no environment
+ * variables (for P5 Node-24 vs Node-22 tarball comparison).
  *
  * No token is ever printed or written. The GitHub ID token and the npm token
  * an exchange returns stay in local variables; a row records only HTTP
  * statuses and a redacted message.
  */
 
-import { execFileSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import {
   appendFileSync,
+  existsSync,
   mkdirSync,
+  mkdtempSync,
   readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
   writeFileSync,
 } from "node:fs";
-import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
+import { promisify } from "node:util";
 
 import {
   TRUST_TABLE_FILE,
@@ -42,26 +53,44 @@ import {
   renderTrustRows,
 } from "./lib/check-npm-trust.mjs";
 import {
+  CLI_PACKAGE,
   MIN_NPM_VERSION,
+  PNPM_PUBLISH_SUMMARY_FILE,
+  PUBLISH_REPORT_FILE,
   RELEASE_OUTPUT_DIR,
+  TARBALLS_JSON_FILE,
+  TARBALLS_MD_FILE,
+  TARBALLS_SCHEMA,
   assertRelease,
+  emptyPublishReport,
   exchangeUrl,
+  formatResultCounts,
   idTokenRequestUrl,
+  mergePublishRecord,
+  normalizeTarballEntries,
   npmVersionOk,
   packumentUrl,
+  parsePnpmPublishSummary,
+  parsePublishReport,
   readPublishablePackages,
   redact,
   renderMarkdownTable,
+  renderTarballsMarkdown,
+  renderTarballsSummaryMarkdown,
+  resultHasIncompleteRows,
   selectWaitPackages,
   summarizeResult,
   validateInputs,
   versionUrl,
 } from "./lib/release-npm.mjs";
 
+const execFileAsync = promisify(execFile);
+
 const REQUEST_TIMEOUT_MS = 30_000;
 const POLL_MS = 20_000;
 const WAIT_MINUTES = 30;
-const RESULT_WAIT_MINUTES = 2;
+const PACK_CONCURRENCY = 6;
+const EXEC_MAX_BUFFER = 16 * 1024 * 1024;
 
 const env = process.env;
 const root = env.GITHUB_WORKSPACE || process.cwd();
@@ -72,6 +101,23 @@ function fail(lines) {
     console.log(`::error::${line}`);
   }
   process.exit(1);
+}
+
+function usageFail(message) {
+  console.error(message);
+  process.exit(64);
+}
+
+function readGitHead(cwd) {
+  try {
+    return execFileSync("git", ["rev-parse", "HEAD"], {
+      cwd,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+  } catch {
+    return "";
+  }
 }
 
 function inputs() {
@@ -100,9 +146,9 @@ function summary(text) {
   }
 }
 
-function writeOutput(file, value) {
-  mkdirSync(outputDir, { recursive: true });
-  writeFileSync(join(outputDir, file), `${JSON.stringify(value, null, 2)}\n`);
+function writeOutput(file, value, dir = outputDir) {
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, file), `${JSON.stringify(value, null, 2)}\n`);
 }
 
 async function request(url, init = {}) {
@@ -252,8 +298,10 @@ function checkRelease() {
     return;
   }
 
+  const headSha = expectSha ? readGitHead(root) : "";
   const result = assertRelease({
     githubSha: env.GITHUB_SHA,
+    headSha,
     expectSha,
     expectVersion,
     packages: readPublishablePackages(root),
@@ -264,7 +312,7 @@ function checkRelease() {
   }
 
   if (expectSha) {
-    console.log(`github.sha is ${expectSha}`);
+    console.log(`github.sha and checkout HEAD are ${expectSha}`);
   }
 
   if (expectVersion) {
@@ -401,25 +449,309 @@ async function wait(argv) {
   );
 }
 
+async function packList(argv) {
+  let targetDir = outputDir;
+
+  if (argv.length === 2 && argv[0] === "--out-dir" && argv[1]) {
+    targetDir = resolve(argv[1]);
+  } else if (argv.length !== 0) {
+    usageFail(
+      "usage: node scripts/release-npm.mjs pack-list [--out-dir <dir>]"
+    );
+  }
+
+  if (env.MODE) {
+    const { mode } = checkedInputs();
+
+    if (mode !== "dry-run") {
+      fail([
+        `pack-list runs only in dry-run mode (or locally with MODE unset); got ${mode}`,
+      ]);
+    }
+  }
+
+  const packages = readPublishablePackages(root);
+
+  if (packages.length === 0) {
+    fail(["no public @apicity package was found in the checkout"]);
+  }
+
+  const workDir = mkdtempSync(join(tmpdir(), "apicity-pack-list-"));
+  const results = new Array(packages.length);
+
+  try {
+    let cursor = 0;
+    const workers = Array.from(
+      { length: Math.min(PACK_CONCURRENCY, packages.length) },
+      async () => {
+        for (;;) {
+          const index = cursor;
+          cursor += 1;
+          if (index >= packages.length) {
+            return;
+          }
+
+          const pkg = packages[index];
+          const pkgTmpDir = join(workDir, String(index));
+          mkdirSync(pkgTmpDir, { recursive: true });
+
+          await execFileAsync(
+            "pnpm",
+            ["pack", "--pack-destination", pkgTmpDir],
+            { cwd: pkg.dir, maxBuffer: EXEC_MAX_BUFFER }
+          );
+
+          const tarballs = readdirSync(pkgTmpDir).filter((file) =>
+            file.endsWith(".tgz")
+          );
+
+          if (tarballs.length !== 1) {
+            throw new Error(
+              `${pkg.name}: expected 1 packed tarball, found ${tarballs.length}`
+            );
+          }
+
+          const tgzPath = join(pkgTmpDir, tarballs[0]);
+          const bytes = statSync(tgzPath).size;
+          const { stdout } = await execFileAsync("tar", ["-tzf", tgzPath], {
+            encoding: "utf8",
+            maxBuffer: EXEC_MAX_BUFFER,
+          });
+          const files = normalizeTarballEntries(stdout);
+
+          if (files.length === 0 || !files.includes("package.json")) {
+            throw new Error(
+              `${pkg.name}: packed tarball has an empty or invalid file list`
+            );
+          }
+
+          results[index] = {
+            name: pkg.name,
+            version: pkg.version,
+            fileCount: files.length,
+            bytes,
+            files,
+          };
+        }
+      }
+    );
+
+    await Promise.all(workers);
+  } catch (error) {
+    fail([error instanceof Error ? error.message : String(error)]);
+  } finally {
+    rmSync(workDir, { recursive: true, force: true });
+  }
+
+  results.sort((left, right) => left.name.localeCompare(right.name));
+
+  const sha = env.GITHUB_SHA || readGitHead(root);
+  const nodeVersion = process.version;
+
+  writeOutput(
+    TARBALLS_JSON_FILE,
+    {
+      schema: TARBALLS_SCHEMA,
+      sha,
+      node: nodeVersion,
+      packageCount: results.length,
+      packages: results,
+    },
+    targetDir
+  );
+
+  const markdown = renderTarballsMarkdown({
+    nodeVersion,
+    sha,
+    packages: results,
+  });
+
+  mkdirSync(targetDir, { recursive: true });
+  writeFileSync(join(targetDir, TARBALLS_MD_FILE), markdown);
+  summary(renderTarballsSummaryMarkdown({ nodeVersion, packages: results }));
+
+  for (const pkg of results) {
+    console.log(
+      `${pkg.name.padEnd(40)} ${pkg.version.padEnd(10)} ${String(pkg.fileCount).padStart(4)} files  ${pkg.bytes} bytes`
+    );
+  }
+
+  console.log(
+    `Packed ${results.length} packages (${nodeVersion}) -> ${join(targetDir, TARBALLS_JSON_FILE)}`
+  );
+}
+
+function listPackages(argv) {
+  checkedInputs();
+
+  let packages;
+
+  try {
+    packages = selectWaitPackages(readPublishablePackages(root), argv);
+  } catch (error) {
+    fail([error.message]);
+  }
+
+  if (packages.length === 0) {
+    fail(["no public @apicity packages matched list filter"]);
+  }
+
+  for (const pkg of packages) {
+    console.log(pkg.name);
+  }
+}
+
+function parseRecordPublishArgs(argv) {
+  let packageName = "";
+  let outcome = "";
+
+  if (argv.length !== 4) {
+    return null;
+  }
+
+  for (let index = 0; index < argv.length; index += 2) {
+    const flag = argv[index];
+    const value = argv[index + 1];
+
+    if (flag === "--package" && packageName === "") {
+      packageName = value;
+    } else if (flag === "--outcome" && outcome === "") {
+      outcome = value;
+    } else {
+      return null;
+    }
+  }
+
+  return packageName && outcome ? { packageName, outcome } : null;
+}
+
+function recordPublish(argv) {
+  const parsedArgs = parseRecordPublishArgs(argv);
+
+  if (!parsedArgs) {
+    usageFail(
+      "usage: node scripts/release-npm.mjs record-publish --package <name> --outcome <ok|failed>"
+    );
+  }
+
+  const { mode, expectVersion } = checkedInputs();
+
+  if (mode !== "publish") {
+    fail([`record-publish runs only in publish mode; got ${mode}`]);
+  }
+
+  const reportPath = join(outputDir, PUBLISH_REPORT_FILE);
+  let current = emptyPublishReport();
+
+  if (existsSync(reportPath)) {
+    const parsedReport = parsePublishReport(readFileSync(reportPath, "utf8"));
+
+    if (!parsedReport) {
+      fail([`malformed ${RELEASE_OUTPUT_DIR}/${PUBLISH_REPORT_FILE}`]);
+    }
+
+    current = parsedReport;
+  }
+
+  const summaryPath = join(root, PNPM_PUBLISH_SUMMARY_FILE);
+  let pnpmSummary = null;
+
+  try {
+    if (existsSync(summaryPath)) {
+      pnpmSummary = parsePnpmPublishSummary(readFileSync(summaryPath, "utf8"));
+    }
+  } finally {
+    rmSync(summaryPath, { force: true });
+  }
+
+  const merged = mergePublishRecord(current, {
+    packageName: parsedArgs.packageName,
+    outcome: parsedArgs.outcome,
+    summary: pnpmSummary,
+    expectVersion,
+  });
+
+  if (!merged.ok) {
+    fail([merged.error]);
+  }
+
+  writeOutput(PUBLISH_REPORT_FILE, merged.report);
+}
+
 async function result() {
   const { expectVersion } = checkedInputs();
   const snapshot = JSON.parse(
     readFileSync(join(outputDir, TRUST_TABLE_FILE), "utf8")
   ).rows;
-  const candidates = snapshot
-    .filter((row) => row.hasVersion !== true)
-    .map((row) => row.name);
-  const visible = await pollVisible(
-    candidates,
-    expectVersion,
-    RESULT_WAIT_MINUTES
-  );
-  const rows = summarizeResult({ snapshot, visible });
+  const reportPath = join(outputDir, PUBLISH_REPORT_FILE);
+  const reportExists = existsSync(reportPath);
+  let report = emptyPublishReport();
+
+  if (reportExists) {
+    const parsed = parsePublishReport(readFileSync(reportPath, "utf8"));
+
+    if (!parsed) {
+      fail([`malformed ${RELEASE_OUTPUT_DIR}/${PUBLISH_REPORT_FILE}`]);
+    }
+
+    report = parsed;
+  }
+
+  const providersOutcome = env.PUBLISH_PROVIDERS_OUTCOME ?? "";
+  const waitProvidersOutcome = env.WAIT_PROVIDERS_OUTCOME ?? "";
+  const cliOutcome = env.PUBLISH_CLI_OUTCOME ?? "";
+  const publishStarted =
+    reportExists ||
+    providersOutcome === "success" ||
+    providersOutcome === "failure" ||
+    cliOutcome === "success" ||
+    cliOutcome === "failure";
+  const uploaded = new Set(report.uploaded);
+  const alreadyPublished = new Set(report.alreadyPublished);
+  const failed = new Set(report.failed);
+  const cliSkipped =
+    publishStarted &&
+    (cliOutcome === "skipped" ||
+      (cliOutcome === "" &&
+        !uploaded.has(CLI_PACKAGE) &&
+        !alreadyPublished.has(CLI_PACKAGE) &&
+        !failed.has(CLI_PACKAGE) &&
+        (providersOutcome === "failure" ||
+          waitProvidersOutcome === "failure" ||
+          failed.size > 0)));
+
+  // Only query the registry for packages pnpm's --report-summary confirmed
+  // were uploaded in this run. When no publish step started (or nothing
+  // uploaded), make zero registry requests.
+  const candidates = publishStarted
+    ? snapshot
+        .filter(
+          (row) =>
+            row.hasVersion !== true &&
+            !alreadyPublished.has(row.name) &&
+            uploaded.has(row.name)
+        )
+        .map((row) => row.name)
+    : [];
+  const visible =
+    candidates.length > 0
+      ? await visibleAt(candidates, expectVersion)
+      : new Set();
+  const rows = summarizeResult({
+    snapshot,
+    visible,
+    uploaded,
+    alreadyPublished,
+    failed,
+    publishStarted,
+    cliSkipped,
+  });
 
   writeOutput("result.json", {
     schema: 1,
     sha: env.GITHUB_SHA ?? "",
     version: expectVersion,
+    publishStarted,
     rows,
   });
 
@@ -434,19 +766,16 @@ async function result() {
 
   for (const row of rows) {
     console.log(
-      `${row.name.padEnd(40)} ${row.status.padEnd(10)} ${row.detail}`
+      `${row.name.padEnd(40)} ${row.status.padEnd(22)} ${row.detail}`
     );
   }
 
-  const counts = ["published", "skipped", "failed"].map(
-    (status) =>
-      `${rows.filter((row) => row.status === status).length} ${status}`
-  );
+  const summaryLine = formatResultCounts(rows);
 
-  console.log(counts.join(", "));
+  console.log(summaryLine);
 
-  if (rows.some((row) => row.status === "failed")) {
-    fail([`publish result: ${counts.join(", ")}`]);
+  if (resultHasIncompleteRows(rows)) {
+    fail([`publish result: ${summaryLine}`]);
   }
 }
 
@@ -456,15 +785,17 @@ const commands = {
   inputs: checkInputs,
   "assert-release": checkRelease,
   trust,
+  "pack-list": () => packList(argv),
+  list: () => listPackages(argv),
+  "record-publish": () => recordPublish(argv),
   wait: () => wait(argv),
   result,
 };
 
 if (!Object.hasOwn(commands, command ?? "")) {
-  console.error(
+  usageFail(
     `usage: node scripts/release-npm.mjs ${Object.keys(commands).join(" | ")}`
   );
-  process.exit(64);
 }
 
 await commands[command]();

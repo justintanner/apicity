@@ -1919,6 +1919,7 @@ wavespeed	api.v3.alibaba.happyhorse1p0.videoEdit	POST	metered	seconds		https://w
 wavespeed	api.v3.alibaba.happyhorse1p1.imageToVideo	POST	metered	seconds		https://wavespeed.ai/models/alibaba/happyhorse-1.1/image-to-video	2026-11-04
 wavespeed	api.v3.alibaba.happyhorse1p1.referenceToVideo	POST	metered	seconds		https://wavespeed.ai/models/alibaba/happyhorse-1.1/reference-to-video	2026-11-06
 wavespeed	api.v3.alibaba.happywan.imageToVideo	POST	metered	seconds		https://wavespeed.ai/models/alibaba/happywan/image-to-video	2026-12-15
+wavespeed	api.v3.alibaba.happywan.imageToVideoSpicy	POST	metered	seconds		https://wavespeed.ai/models/alibaba/happywan/image-to-video-spicy	2026-12-16
 wavespeed	api.v3.alibaba.happywan.motionControl	POST	metered	seconds		https://wavespeed.ai/models/alibaba/happywan/motion-control	2026-12-16
 wavespeed	api.v3.alibaba.happywan.referenceToVideo	POST	metered	seconds		https://wavespeed.ai/models/alibaba/happywan/reference-to-video	2026-12-16
 wavespeed	api.v3.alibaba.happywan.talkingAvatar	POST	metered	seconds		https://wavespeed.ai/models/alibaba/happywan/talking-avatar	2026-12-16

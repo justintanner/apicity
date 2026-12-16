@@ -61,6 +61,16 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.alibaba.happywan.imageToVideoSpicy": {
+    "source": "wavespeed/alibaba-happywan-image-to-video-spicy",
+    "payload": {
+      "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+      "resolution": "480p",
+      "duration": 2
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.alibaba.happywan.motionControl": {
     "source": "wavespeed/alibaba-happywan-motion-control",
     "payload": {

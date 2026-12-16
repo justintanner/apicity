@@ -1280,6 +1280,8 @@ export const MODEL_SLUGS = {
     "alibaba/happyhorse-1.1/image-to-video": "hh11",
     // Same model kie sells as happywan/video.
     "alibaba/happywan/image-to-video": "hw",
+    // Spicy HappyWan variant on WaveSpeed (parallels wan3p0 -> wan3p0s).
+    "alibaba/happywan/image-to-video-spicy": "hws",
     // Same fast version kie sells as happywan/video-prime.
     "alibaba/happywan-prime/image-to-video": "hwp",
     // Same model fal sells as alibaba/happy-wan/edit-video.
@@ -2672,6 +2674,7 @@ export const MODEL_DISPLAY = {
     "x-ai/grok-imagine-video-v1.5/image-to-video": "Grok Imagine Video 1.5",
     "alibaba/happyhorse-1.1/image-to-video": "Happy Horse 1.1",
     "alibaba/happywan/image-to-video": "HappyWan",
+    "alibaba/happywan/image-to-video-spicy": "HappyWan Spicy",
     "alibaba/happywan-prime/image-to-video": "HappyWan Prime",
     "alibaba/happywan/video-edit": "HappyWan Edit",
     "alibaba/happywan-prime/video-edit": "HappyWan Prime Edit",

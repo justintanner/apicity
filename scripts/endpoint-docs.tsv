@@ -1921,6 +1921,7 @@ fal	alibaba.happyWan.prime.imageToVideo	POST	https://fal.run/alibaba/happy-wan/p
 fal	alibaba.happyWan.prime.editVideo	POST	https://fal.run/alibaba/happy-wan/prime/edit-video	https://fal.ai/models/alibaba/happy-wan/prime/edit-video/api
 fal	alibaba.happyWan.prime.textToVideo	POST	https://fal.run/alibaba/happy-wan/prime/text-to-video	https://fal.ai/models/alibaba/happy-wan/prime/text-to-video/api
 fal	alibaba.happyWan.prime.referenceToVideo	POST	https://fal.run/alibaba/happy-wan/prime/reference-to-video	https://fal.ai/models/alibaba/happy-wan/prime/reference-to-video/api
+fal	alibaba.happyWan.prime.extendVideo	POST	https://fal.run/alibaba/happy-wan/prime/extend-video	https://fal.ai/models/alibaba/happy-wan/prime/extend-video/api
 fal	alibaba.happyWan.us.prime.imageToVideo	POST	https://fal.run/alibaba/happy-wan/us/prime/image-to-video	https://fal.ai/models/alibaba/happy-wan/us/prime/image-to-video/api
 fal	alibaba.happyWan.us.prime.editVideo	POST	https://fal.run/alibaba/happy-wan/us/prime/edit-video	https://fal.ai/models/alibaba/happy-wan/us/prime/edit-video/api
 fal	alibaba.happyWan.us.prime.textToVideo	POST	https://fal.run/alibaba/happy-wan/us/prime/text-to-video	https://fal.ai/models/alibaba/happy-wan/us/prime/text-to-video/api

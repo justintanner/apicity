@@ -1274,6 +1274,20 @@ export const WaveSpeedAlibabaHappywanMotionControlRequestSchema = z
     }
   );
 
+// alibaba/happywan-prime/motion-control publishes the same Input schema as
+// alibaba/happywan/motion-control (/center/default/api/v1/model_schema, read
+// 2026-12-16), so it reuses that shape and repeats its refinement.
+export const WaveSpeedAlibabaHappywanPrimeMotionControlRequestSchema = z
+  .object(WaveSpeedAlibabaHappywanMotionControlRequestSchema.shape)
+  .refine(
+    ({ reference_images, prompt }) =>
+      (reference_images?.length ?? 0) > 0 || Boolean(prompt?.trim().length),
+    {
+      message:
+        "Supply at least one reference image or describe the character in prompt.",
+    }
+  );
+
 // alibaba/wan-3.0/video-edit, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02).
 export const WaveSpeedAlibabaWan3p0VideoEditRequestSchema = z.object({

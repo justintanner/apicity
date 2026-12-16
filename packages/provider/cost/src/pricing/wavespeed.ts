@@ -1054,6 +1054,32 @@ export const wavespeed: Record<string, ModelPricing> = {
     warn: editedVideoWarn("alibaba/happywan/motion-control"),
     source: source("alibaba/happywan/motion-control", "2026-12-16"),
   },
+  // base_price 140000 micros, min_price 112000, discount_rate 95 on
+  // 2026-12-16 (formula_shape e0f9293452f3c7f8, price inputs resolution and
+  // video). Its llms.txt bills the reference video's duration, rounded up
+  // to whole seconds and held to 2-45 s, at list 0.112/0.224/0.448 USD per
+  // second at 480p/720p/1080p (default 720p): 1.6 times the Prime
+  // image-to-video rates, as for the Prime video edit. 24 free quotes the
+  // same day agree: the 3 s cat clip quotes 0.336/0.672/1.344 USD (0.672 at
+  // default 720p), the 4 s bars clip quotes 0.448/0.896/1.792 USD, 5.06 s
+  // quotes 0.672 at 480p (6 s), and 8.04 s quotes 1.007999 at 480p and
+  // 2.015999 at 720p for 1.008 and 2.016 (9 s). Reference images, prompt
+  // and generate_audio do not change the price.
+  "alibaba/happywan-prime/motion-control": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (_p, hints) => {
+      const input = hintInputSeconds(hints);
+      if (input === undefined) return undefined;
+      return Math.min(45, Math.max(2, Math.ceil(input)));
+    },
+    select: [
+      { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
+    ],
+    rates: { "480p": 0.112, "720p": 0.224, "1080p": 0.448 },
+    warn: editedVideoWarn("alibaba/happywan-prime/motion-control"),
+    source: source("alibaba/happywan-prime/motion-control", "2026-12-16"),
+  },
   // base_price 100000 micros, discount_rate 100 on 2026-11-02. Formula:
   //   {"total_price": ($source := $min([$ceil(get_duration(video, min=1,
   //   max=15, total=15)), 15]); $output := $min([duration ? duration :

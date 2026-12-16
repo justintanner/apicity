@@ -132,6 +132,17 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.alibaba.happywanPrime.motionControl": {
+    "source": "wavespeed/alibaba-happywan-prime-motion-control",
+    "payload": {
+      "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+      "prompt": "A knight in silver armor.",
+      "resolution": "480p",
+      "generate_audio": false
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.alibaba.happywanPrime.referenceToVideo": {
     "source": "wavespeed/alibaba-happywan-prime-reference-to-video",
     "payload": {

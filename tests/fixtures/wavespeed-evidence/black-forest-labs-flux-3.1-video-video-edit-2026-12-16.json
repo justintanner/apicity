@@ -1,0 +1,438 @@
+{
+  "asOf": "2026-12-16",
+  "model": "black-forest-labs/flux-3.1-video/video-edit",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/black-forest-labs/flux-3.1-video/video-edit",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "images": {
+        "description": "Optional reference images for the edit (up to 7).",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 7,
+        "type": "array",
+        "x-accept": "image/*",
+        "x-ui-component": "uploaders"
+      },
+      "mode": {
+        "default": "quality",
+        "description": "quality for the best result, fast for a lower price and quicker drafts.",
+        "enum": ["quality", "fast"],
+        "type": "string"
+      },
+      "prompt": {
+        "description": "Describe the change, for example \"make the jacket red\" or \"replace the man with the woman from image 1\".",
+        "type": "string"
+      },
+      "resolution": {
+        "default": "720p",
+        "description": "Resolution of the generated video.",
+        "enum": ["720p", "1080p", "2k", "4k"],
+        "type": "string"
+      },
+      "video": {
+        "description": "The video to edit. Only the first 20 seconds are used. The generated result may differ in duration from the processed source clip.",
+        "type": "string",
+        "x-accept": "video/*",
+        "x-ui-component": "uploader"
+      }
+    },
+    "required": ["video", "prompt"],
+    "type": "object",
+    "x-order-properties": ["video", "prompt", "images", "resolution", "mode"]
+  },
+  "pageUrl": "https://wavespeed.ai/models/black-forest-labs/flux-3.1-video/video-edit",
+  "page": {
+    "model_uuid": "black-forest-labs/flux-3.1-video/video-edit",
+    "base_price": 130000,
+    "min_price": 110000,
+    "discount_rate": 100,
+    "variable_price": true,
+    "price_unit": "second",
+    "price_inputs": ["mode", "resolution", "video"],
+    "formula_shape": "1b13e37731d83a70"
+  },
+  "llmsUrl": "https://wavespeed.ai/models/black-forest-labs/flux-3.1-video/video-edit/llms.txt",
+  "llmsPricing": "## Pricing\n\nPricing uses the input video duration rounded up to whole seconds, with a minimum of 5 seconds and a maximum of 20 seconds and depends on `resolution` and `mode`. A 5-second video costs:\n\n| Resolution | Quality | Fast |\n|------------|--------:|-----:|\n| 720p | $0.65 | $0.55 |\n| 1080p | $1.15 | $1.05 |\n| 2K | $1.50 | $1.40 |\n| 4K | $2.20 | $2.10 |\n\nA 10-second video costs twice as much, a 20-second video four times as much.",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 100,
+  "inputVideos": {
+    "cat": "tests/fixtures/cat1-kling-o3-3s.mp4, 3.00 s",
+    "bars": "tests/fixtures/seedance-ref.mp4, 4.00 s",
+    "flower": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4, 5.06 s",
+    "jump": "tests/fixtures/jump.mp4, 8.04 s"
+  },
+  "quotes": [
+    {
+      "case": "minimal recording payload (fast 720p cat 3 s)",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Make the cat's fur bright orange.",
+        "resolution": "720p",
+        "mode": "fast"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.55,
+      "discounted_price": 0.55
+    },
+    {
+      "case": "default mode and resolution (quality 720p cat 3 s)",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Make the cat's fur bright orange."
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.65,
+      "discounted_price": 0.65
+    },
+    {
+      "case": "quality 720p cat 3 s",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Make the cat's fur bright orange.",
+        "resolution": "720p",
+        "mode": "quality"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.65,
+      "discounted_price": 0.65
+    },
+    {
+      "case": "quality 1080p cat 3 s",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Make the cat's fur bright orange.",
+        "resolution": "1080p",
+        "mode": "quality"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 1.15,
+      "discounted_price": 1.15
+    },
+    {
+      "case": "quality 2k cat 3 s",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Make the cat's fur bright orange.",
+        "resolution": "2k",
+        "mode": "quality"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 1.5,
+      "discounted_price": 1.5
+    },
+    {
+      "case": "quality 4k cat 3 s",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Make the cat's fur bright orange.",
+        "resolution": "4k",
+        "mode": "quality"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 2.2,
+      "discounted_price": 2.2
+    },
+    {
+      "case": "fast 1080p cat 3 s",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Make the cat's fur bright orange.",
+        "resolution": "1080p",
+        "mode": "fast"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 1.05,
+      "discounted_price": 1.05
+    },
+    {
+      "case": "fast 2k cat 3 s",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Make the cat's fur bright orange.",
+        "resolution": "2k",
+        "mode": "fast"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 1.4,
+      "discounted_price": 1.4
+    },
+    {
+      "case": "fast 4k cat 3 s",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Make the cat's fur bright orange.",
+        "resolution": "4k",
+        "mode": "fast"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 2.1,
+      "discounted_price": 2.1
+    },
+    {
+      "case": "fast default resolution cat 3 s",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Make the cat's fur bright orange.",
+        "mode": "fast"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.55,
+      "discounted_price": 0.55
+    },
+    {
+      "case": "default mode 1080p cat 3 s",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Make the cat's fur bright orange.",
+        "resolution": "1080p"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 1.15,
+      "discounted_price": 1.15
+    },
+    {
+      "case": "fast 720p bars 4 s (clamped to 5 s)",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4",
+        "prompt": "Make the cat's fur bright orange.",
+        "resolution": "720p",
+        "mode": "fast"
+      },
+      "inputDurationSeconds": 4.0,
+      "price": 0.55,
+      "discounted_price": 0.55
+    },
+    {
+      "case": "quality 720p flower 5.06 s (rounded up to 6 s)",
+      "inputs": {
+        "video": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+        "prompt": "Make the flower blue.",
+        "resolution": "720p",
+        "mode": "quality"
+      },
+      "inputDurationSeconds": 5.06,
+      "price": 0.78,
+      "discounted_price": 0.78
+    },
+    {
+      "case": "fast 720p flower 5.06 s (rounded up to 6 s)",
+      "inputs": {
+        "video": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+        "prompt": "Make the flower blue.",
+        "resolution": "720p",
+        "mode": "fast"
+      },
+      "inputDurationSeconds": 5.06,
+      "price": 0.66,
+      "discounted_price": 0.66
+    },
+    {
+      "case": "fast 720p jump 8.04 s (rounded up to 9 s)",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+        "prompt": "Make the jacket red.",
+        "resolution": "720p",
+        "mode": "fast"
+      },
+      "inputDurationSeconds": 8.04,
+      "price": 0.99,
+      "discounted_price": 0.99
+    },
+    {
+      "case": "quality 1080p jump 8.04 s (rounded up to 9 s)",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+        "prompt": "Make the jacket red.",
+        "resolution": "1080p",
+        "mode": "quality"
+      },
+      "inputDurationSeconds": 8.04,
+      "price": 2.07,
+      "discounted_price": 2.07
+    },
+    {
+      "case": "quality 2k jump 8.04 s (rounded up to 9 s)",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+        "prompt": "Make the jacket red.",
+        "resolution": "2k",
+        "mode": "quality"
+      },
+      "inputDurationSeconds": 8.04,
+      "price": 2.7,
+      "discounted_price": 2.7
+    },
+    {
+      "case": "quality 4k jump 8.04 s (rounded up to 9 s)",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+        "prompt": "Make the jacket red.",
+        "resolution": "4k",
+        "mode": "quality"
+      },
+      "inputDurationSeconds": 8.04,
+      "price": 3.96,
+      "discounted_price": 3.96
+    },
+    {
+      "case": "fast 720p with 1 reference image (no surcharge)",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Replace with image 1.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "720p",
+        "mode": "fast"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.55,
+      "discounted_price": 0.55
+    },
+    {
+      "case": "fast 720p with 7 reference images (max, no surcharge)",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Replace with image 1.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "720p",
+        "mode": "fast"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.55,
+      "discounted_price": 0.55
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "8 reference images (over maxItems 7)",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Replace with image 1.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "720p",
+        "mode": "fast"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.55,
+      "discounted_price": 0.55
+    },
+    {
+      "case": "unknown field",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Make the cat's fur bright orange.",
+        "resolution": "720p",
+        "mode": "fast",
+        "duration": 10
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.55,
+      "discounted_price": 0.55
+    },
+    {
+      "case": "empty prompt",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "",
+        "resolution": "720p",
+        "mode": "fast"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.55,
+      "discounted_price": 0.55
+    },
+    {
+      "case": "missing prompt",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "720p",
+        "mode": "fast"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.55,
+      "discounted_price": 0.55
+    },
+    {
+      "case": "missing video",
+      "inputs": {
+        "prompt": "Make the cat's fur bright orange.",
+        "resolution": "720p",
+        "mode": "fast"
+      },
+      "price": 0.55,
+      "discounted_price": 0.55
+    }
+  ],
+  "rejected": [
+    {
+      "case": "off-enum resolution 480p",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Make the cat's fur bright orange.",
+        "resolution": "480p",
+        "mode": "fast"
+      },
+      "inputDurationSeconds": 3.0,
+      "status": 400,
+      "message": "field \"resolution\" must be one of [\"720p\", \"1080p\", \"2k\", \"4k\"], got string \"480p\"; please use one of the allowed values"
+    },
+    {
+      "case": "uppercase resolution 2K",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Make the cat's fur bright orange.",
+        "resolution": "2K",
+        "mode": "quality"
+      },
+      "inputDurationSeconds": 3.0,
+      "status": 400,
+      "message": "field \"resolution\" must be one of [\"720p\", \"1080p\", \"2k\", \"4k\"], got string \"2K\"; please use one of the allowed values"
+    },
+    {
+      "case": "off-enum mode standard",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Make the cat's fur bright orange.",
+        "resolution": "720p",
+        "mode": "standard"
+      },
+      "inputDurationSeconds": 3.0,
+      "status": 400,
+      "message": "field \"mode\" must be one of [\"quality\", \"fast\"], got string \"standard\"; please use one of the allowed values"
+    },
+    {
+      "case": "uppercase mode FAST",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Make the cat's fur bright orange.",
+        "resolution": "720p",
+        "mode": "FAST"
+      },
+      "inputDurationSeconds": 3.0,
+      "status": 400,
+      "message": "field \"mode\" must be one of [\"quality\", \"fast\"], got string \"FAST\"; please use one of the allowed values"
+    }
+  ],
+  "walletBeforeAndAfterQuotes": [7.633507, 7.633507]
+}

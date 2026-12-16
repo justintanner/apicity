@@ -137,6 +137,21 @@ const flux3p1ImageSelect: PerUnitPricing["select"] = [
   },
 ];
 
+// FLUX 3.1 Video on WaveSpeed: USD per billed second by mode (quality default,
+// or fast) and resolution (720p default, 1080p, 2k, 4k).
+const flux3p1VideoSelect: PerUnitPricing["select"] = [
+  {
+    name: "mode",
+    required: true,
+    pick: (p) => (p.mode === undefined ? "quality" : asString(p.mode)),
+  },
+  {
+    name: "resolution",
+    required: true,
+    pick: (p) => (p.resolution === undefined ? "720p" : asString(p.resolution)),
+  },
+];
+
 // Reference videos bill by their length, which only
 // costHints.inputDurationSeconds can carry. `key` names the request's list of
 // reference videos.
@@ -3053,5 +3068,36 @@ export const wavespeed: Record<string, ModelPricing> = {
       "videos"
     ),
     source: source("pixverse/pixverse-v7/reference-to-video", "2026-12-16"),
+  },
+  // base_price 130000 micros, min_price 110000, discount_rate 100 on
+  // 2026-12-16 (formula_shape 1b13e37731d83a70, price inputs mode, resolution
+  // and video). Its llms.txt bills the input video duration rounded up to whole
+  // seconds, clamped to 5-20 s, at list 0.13/0.23/0.30/0.44 USD/s for quality
+  // and 0.11/0.21/0.28/0.42 USD/s for fast across 720p/1080p/2k/4k (defaults:
+  // quality, 720p). Twenty free quotes the same day agree: 3 s and 4 s clips
+  // bill the 5 s minimum ($0.55/$0.65 at fast/quality 720p), 5.06 s bills 6 s
+  // ($0.66/$0.78), and 8.04 s bills 9 s ($0.99 fast 720p, $2.07/$2.70/$3.96
+  // quality 1080p/2k/4k). Reference images (up to 7) add no surcharge.
+  "black-forest-labs/flux-3.1-video/video-edit": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (_p, hints) => {
+      const input = hintInputSeconds(hints);
+      if (input === undefined) return undefined;
+      return Math.min(20, Math.max(5, Math.ceil(input)));
+    },
+    select: flux3p1VideoSelect,
+    rates: {
+      "quality|720p": 0.13,
+      "quality|1080p": 0.23,
+      "quality|2k": 0.3,
+      "quality|4k": 0.44,
+      "fast|720p": 0.11,
+      "fast|1080p": 0.21,
+      "fast|2k": 0.28,
+      "fast|4k": 0.42,
+    },
+    warn: editedVideoWarn("black-forest-labs/flux-3.1-video/video-edit"),
+    source: source("black-forest-labs/flux-3.1-video/video-edit", "2026-12-16"),
   },
 };

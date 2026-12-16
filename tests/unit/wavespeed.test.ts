@@ -8613,3 +8613,123 @@ describe("WaveSpeed PixVerse V7 reference-to-video", () => {
     }
   });
 });
+
+describe("WaveSpeed FLUX 3.1 Video video edit", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.blackForestLabs
+    .flux3p1Video.videoEdit.schema;
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/black-forest-labs-flux-3.1-video-video-edit-2026-12-16.json",
+      "utf8"
+    )
+  ) as {
+    request_schema: {
+      required: string[];
+      additionalProperties: boolean;
+      "x-order-properties": string[];
+      properties: {
+        images: { maxItems: number };
+        resolution: { enum: string[]; default: string };
+        mode: { enum: string[]; default: string };
+      };
+    };
+    quotes: { case: string; inputs: Record<string, unknown> }[];
+    unvalidated: { case: string; inputs: Record<string, unknown> }[];
+    rejected: { case: string; inputs: Record<string, unknown> }[];
+  };
+  const catalog = evidence.request_schema;
+  const input = {
+    video: "https://example.com/cat.mp4",
+    prompt: "Make the cat's fur bright orange.",
+  };
+
+  it("wires api.v3.blackForestLabs.flux3p1Video.videoEdit to POST /api/v3/black-forest-labs/flux-3.1-video/video-edit", async () => {
+    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
+    const client = createWaveSpeed({ apiKey: "ws-key", fetch });
+
+    expect(Object.keys(client.api.v3.blackForestLabs)).toEqual(
+      expect.arrayContaining(["flux3", "flux3p1Image", "flux3p1Video"])
+    );
+    expect(Object.keys(client.api.v3.blackForestLabs.flux3p1Video)).toEqual([
+      "videoEdit",
+    ]);
+    const payload = {
+      ...input,
+      resolution: "720p" as const,
+      mode: "fast" as const,
+    };
+    await client.api.v3.blackForestLabs.flux3p1Video.videoEdit(payload);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].url).toBe(
+      "https://api.wavespeed.ai/api/v3/black-forest-labs/flux-3.1-video/video-edit"
+    );
+    expect(requests[0].init.method).toBe("POST");
+    expect(JSON.parse(String(requests[0].init.body))).toEqual(payload);
+  });
+
+  it("matches the published fields, order, enums, bounds and defaults", () => {
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
+    expect(catalog.required).toEqual(["video", "prompt"]);
+    expect(schema.parse(input)).toEqual(input);
+    for (const key of ["resolution", "mode"] as const) {
+      expect(schema.shape[key].unwrap().options).toEqual(
+        catalog.properties[key].enum
+      );
+      expect(schema.shape[key].description?.replaceAll("`", "")).toContain(
+        `WaveSpeed default: ${catalog.properties[key].default}`
+      );
+    }
+    const json = z.toJSONSchema(schema) as {
+      properties: Record<string, { maxItems?: number }>;
+    };
+    expect(json.properties.images?.maxItems).toBe(
+      catalog.properties.images.maxItems
+    );
+    expect("duration" in schema.shape).toBe(false);
+  });
+
+  it("accepts every quoted request and refuses what WaveSpeed refused", () => {
+    expect(evidence.quotes).toHaveLength(20);
+    for (const quote of evidence.quotes) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(true);
+    }
+    expect(evidence.rejected.map(({ case: label }) => label)).toEqual([
+      "off-enum resolution 480p",
+      "uppercase resolution 2K",
+      "off-enum mode standard",
+      "uppercase mode FAST",
+    ]);
+    for (const quote of evidence.rejected) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(false);
+    }
+  });
+
+  it("handles what the quote prices without checking", () => {
+    // The quote validates only its price inputs (mode and resolution), so it
+    // priced 8 reference images, an unknown duration field, an empty prompt,
+    // a missing prompt and a missing video. The published schema caps images
+    // at 7, requires video and prompt (no minLength) and allows no extra keys.
+    expect(evidence.unvalidated.map(({ case: label }) => label)).toEqual([
+      "8 reference images (over maxItems 7)",
+      "unknown field",
+      "empty prompt",
+      "missing prompt",
+      "missing video",
+    ]);
+    const [images8, unknownField, emptyPrompt, missingPrompt, missingVideo] =
+      evidence.unvalidated;
+    expect(catalog.additionalProperties).toBe(false);
+    expect(
+      unknownField && schema.parse(unknownField.inputs)
+    ).not.toHaveProperty("duration");
+    expect(emptyPrompt && schema.safeParse(emptyPrompt.inputs).success).toBe(
+      true
+    );
+    for (const quote of [images8, missingPrompt, missingVideo]) {
+      expect(quote && schema.safeParse(quote.inputs).success, quote?.case).toBe(
+        false
+      );
+    }
+  });
+});

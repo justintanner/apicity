@@ -5267,3 +5267,142 @@ describe("WaveSpeed PixVerse V7 reference-to-video pricing", () => {
     expect(result.warnings).toHaveLength(1);
   });
 });
+
+describe("WaveSpeed FLUX 3.1 Video video edit pricing", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/black-forest-labs-flux-3.1-video-video-edit-2026-12-16.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    page: {
+      base_price: number;
+      min_price: number;
+      discount_rate: number;
+      price_inputs: string[];
+    };
+    llmsPricing: string;
+    quotes: {
+      case: string;
+      inputs: Record<string, unknown>;
+      inputDurationSeconds: number;
+      price: number;
+    }[];
+    unvalidated: {
+      case: string;
+      inputs: Record<string, unknown>;
+      inputDurationSeconds?: number;
+      price: number;
+    }[];
+  };
+  const base = {
+    video: "https://example.com/cat.mp4",
+    prompt: "Make the cat's fur bright orange.",
+  };
+
+  it.each(evidence.quotes)(
+    "matches the list quote for $case",
+    ({ inputs, inputDurationSeconds, price }) => {
+      const result = estimate(evidence.model, inputs, {
+        inputDurationSeconds,
+      });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+    }
+  );
+
+  it("matches every cell in the llms.txt table across 5 s, 10 s and 20 s", () => {
+    expect(evidence.page.price_inputs).toEqual(["mode", "resolution", "video"]);
+    expect(evidence.page.discount_rate).toBe(100);
+    const lines = evidence.llmsPricing.split("\n");
+    expect(lines).toContain("| Resolution | Quality | Fast |");
+    let cells = 0;
+    for (const [label, resolution] of [
+      ["720p", "720p"],
+      ["1080p", "1080p"],
+      ["2K", "2k"],
+      ["4K", "4k"],
+    ] as const) {
+      const row = lines.find((line) => line.startsWith(`| ${label} |`));
+      const prices = [...(row ?? "").matchAll(/\$([\d.]+)/g)].map((match) =>
+        Number(match[1])
+      );
+      expect(prices, label).toHaveLength(2);
+      const [quality5s, fast5s] = prices;
+      for (const [mode, fiveSec] of [
+        ["quality", quality5s],
+        ["fast", fast5s],
+      ] as const) {
+        for (const [seconds, mult] of [
+          [5, 1],
+          [10, 2],
+          [20, 4],
+        ] as const) {
+          expect(
+            estimate(
+              evidence.model,
+              { ...base, resolution, mode },
+              { inputDurationSeconds: seconds }
+            ).usd,
+            `${mode} ${resolution} ${seconds} s`
+          ).toBeCloseTo((fiveSec ?? NaN) * mult, 9);
+          cells += 1;
+        }
+      }
+    }
+    expect(cells).toBe(24);
+  });
+
+  it("rounds input duration up to whole seconds and clamps it to 5-20 s", () => {
+    const fast720 = (seconds: number) =>
+      estimate(
+        evidence.model,
+        { ...base, resolution: "720p", mode: "fast" },
+        { inputDurationSeconds: seconds }
+      ).usd;
+    expect(fast720(1)).toBeCloseTo(5 * 0.11, 9);
+    expect(fast720(3)).toBeCloseTo(5 * 0.11, 9);
+    expect(fast720(5)).toBeCloseTo(5 * 0.11, 9);
+    expect(fast720(5.06)).toBeCloseTo(6 * 0.11, 9);
+    expect(fast720(8.04)).toBeCloseTo(9 * 0.11, 9);
+    expect(fast720(20)).toBeCloseTo(20 * 0.11, 9);
+    expect(fast720(35)).toBeCloseTo(20 * 0.11, 9);
+  });
+
+  it("ignores unknown fields such as duration, as the quote did", () => {
+    const unknown = evidence.unvalidated.find(
+      ({ case: label }) => label === "unknown field"
+    );
+    expect(unknown?.price).toBe(0.55);
+    expect(
+      estimate(evidence.model, unknown?.inputs ?? {}, {
+        inputDurationSeconds: unknown?.inputDurationSeconds,
+      }).usd
+    ).toBeCloseTo(0.55, 9);
+  });
+
+  it("fails closed without inputDurationSeconds or on invalid mode/resolution", () => {
+    const missing = estimate(evidence.model, base);
+    expect(missing.usd).toBe(0);
+    expect(missing.warnings.join(" ")).toContain(
+      "pass costHints.inputDurationSeconds"
+    );
+    for (const [label, extra] of [
+      ["off-enum resolution", { resolution: "480p" }],
+      ["uppercase resolution", { resolution: "2K" }],
+      ["non-string resolution", { resolution: 720 }],
+      ["off-enum mode", { mode: "standard" }],
+      ["uppercase mode", { mode: "FAST" }],
+      ["non-string mode", { mode: 1 }],
+    ] as const) {
+      const res = estimate(
+        evidence.model,
+        { ...base, ...extra },
+        { inputDurationSeconds: 5 }
+      );
+      expect(res.usd, label).toBe(0);
+      expect(res.warnings, label).not.toEqual([]);
+    }
+  });
+});

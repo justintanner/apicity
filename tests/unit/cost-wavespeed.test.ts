@@ -4560,3 +4560,99 @@ describe("WaveSpeed HappyWan Prime video extend pricing", () => {
     expect(offEnum.warnings).not.toEqual([]);
   });
 });
+
+describe("WaveSpeed HappyWan motion control pricing", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/alibaba-happywan-motion-control-2026-12-16.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    llmsPricing: string;
+    quotes: {
+      case: string;
+      inputs: Record<string, unknown>;
+      inputDurationSeconds: number;
+      price: number;
+    }[];
+  };
+  const base = {
+    video: "https://example.com/motion.mp4",
+    prompt: "A knight in silver armor.",
+  };
+  const at480 = (seconds: number, extra: Record<string, unknown> = {}) =>
+    estimate(
+      evidence.model,
+      { ...base, resolution: "480p", ...extra },
+      { inputDurationSeconds: seconds }
+    ).usd;
+
+  it.each(evidence.quotes)(
+    "matches the list quote for $case",
+    ({ inputs, inputDurationSeconds, price }) => {
+      const result = estimate(evidence.model, inputs, {
+        inputDurationSeconds,
+      });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+    }
+  );
+
+  it("matches every list price in the llms.txt table", () => {
+    const lines = evidence.llmsPricing.split("\n");
+    const header = lines.find((line) => line.startsWith("| Resolution"));
+    const durations = [...(header ?? "").matchAll(/(\d+) seconds/g)].map(
+      (match) => Number(match[1])
+    );
+    expect(durations).toEqual([5, 10, 45]);
+    const perSecondRates: Record<string, number> = {
+      "480p": 0.1,
+      "720p": 0.2,
+      "1080p": 0.4,
+    };
+    let cells = 0;
+    for (const resolution of ["480p", "720p", "1080p"]) {
+      const row = lines.find((line) => line.startsWith(`| ${resolution} |`));
+      const list = [...(row ?? "").matchAll(/~~\$([\d.]+)~~/g)].map((match) =>
+        Number(match[1])
+      );
+      expect(list, resolution).toHaveLength(1 + durations.length);
+      expect(list[0]).toBeCloseTo(perSecondRates[resolution] ?? NaN, 9);
+      cells += 1;
+      durations.forEach((seconds, i) => {
+        expect(
+          estimate(
+            evidence.model,
+            { ...base, resolution },
+            { inputDurationSeconds: seconds }
+          ).usd,
+          `${resolution} ${seconds} s`
+        ).toBeCloseTo(list[i + 1] ?? NaN, 9);
+        cells += 1;
+      });
+    }
+    expect(cells).toBe(12);
+  });
+
+  it("rounds the reference video up and holds it to 2-45 s", () => {
+    // llms.txt: 5 s bills 5 s, 8.04 s bills 9 s, min 2 s, max 45 s.
+    expect(at480(1)).toBeCloseTo(2 * 0.1, 9);
+    expect(at480(5)).toBeCloseTo(5 * 0.1, 9);
+    expect(at480(8.04)).toBeCloseTo(9 * 0.1, 9);
+    expect(at480(60)).toBeCloseTo(45 * 0.1, 9);
+  });
+
+  it("fails closed without the reference video length or on an unknown resolution", () => {
+    const missing = estimate(evidence.model, base);
+    expect(missing.usd).toBe(0);
+    expect(missing.warnings).toHaveLength(1);
+    const offEnum = estimate(
+      evidence.model,
+      { ...base, resolution: "4k" },
+      { inputDurationSeconds: 3 }
+    );
+    expect(offEnum.usd).toBe(0);
+    expect(offEnum.warnings).not.toEqual([]);
+  });
+});

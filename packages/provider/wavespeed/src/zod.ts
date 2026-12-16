@@ -1227,6 +1227,53 @@ export const WaveSpeedAlibabaHappywanPrimeVideoExtendRequestSchema = z.object(
   WaveSpeedAlibabaHappywanVideoExtendRequestSchema.shape
 );
 
+// alibaba/happywan/motion-control, from WaveSpeed's published schema
+// (/center/default/api/v1/model_schema, read 2026-12-16). Both
+// reference_images and prompt are optional there, but the field docs require
+// at least one reference image or a prompt describing the replacement
+// character, and cap prompt at 5,000 characters. There is no duration field:
+// output follows the reference video's length.
+export const WaveSpeedAlibabaHappywanMotionControlRequestSchema = z
+  .object({
+    video: z
+      .string()
+      .describe(
+        "URL of the motion reference video, 2-45 s. Only the first 45 s of a longer video are used; the result follows its duration, camera and background."
+      ),
+    reference_images: z
+      .array(z.string())
+      .max(50)
+      .optional()
+      .describe(
+        "Public URLs of up to 50 reference images. The first image is the character performing the motion; extra images supply outfit, props or a location. Without an image, describe the character in prompt."
+      ),
+    prompt: z
+      .string()
+      .max(5000)
+      .optional()
+      .describe(
+        "Optional extra direction, at most 5,000 characters. Required when no reference image is given: describe the character who replaces the person in the video."
+      ),
+    resolution: z
+      .enum(["480p", "720p", "1080p"])
+      .optional()
+      .describe("Resolution of the video. WaveSpeed default: `720p`."),
+    generate_audio: z
+      .boolean()
+      .optional()
+      .describe(
+        "Generate native audio for the output; false keeps the reference video's audio track. WaveSpeed default: true. Audio does not change the price."
+      ),
+  })
+  .refine(
+    ({ reference_images, prompt }) =>
+      (reference_images?.length ?? 0) > 0 || Boolean(prompt?.trim().length),
+    {
+      message:
+        "Supply at least one reference image or describe the character in prompt.",
+    }
+  );
+
 // alibaba/wan-3.0/video-edit, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02).
 export const WaveSpeedAlibabaWan3p0VideoEditRequestSchema = z.object({

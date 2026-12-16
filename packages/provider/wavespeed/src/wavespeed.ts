@@ -5,6 +5,7 @@ import type {
   WaveSpeedAlibabaHappyhorse1p1ImageToVideoRequest,
   WaveSpeedAlibabaHappyhorse1p1ReferenceToVideoRequest,
   WaveSpeedAlibabaHappywanImageToVideoRequest,
+  WaveSpeedAlibabaHappywanMotionControlRequest,
   WaveSpeedAlibabaHappywanPrimeImageToVideoRequest,
   WaveSpeedAlibabaHappywanPrimeReferenceToVideoRequest,
   WaveSpeedAlibabaHappywanPrimeTextToVideoRequest,
@@ -127,6 +128,7 @@ import {
   WaveSpeedAlibabaHappyhorse1p1ImageToVideoRequestSchema,
   WaveSpeedAlibabaHappyhorse1p1ReferenceToVideoRequestSchema,
   WaveSpeedAlibabaHappywanImageToVideoRequestSchema,
+  WaveSpeedAlibabaHappywanMotionControlRequestSchema,
   WaveSpeedAlibabaHappywanPrimeImageToVideoRequestSchema,
   WaveSpeedAlibabaHappywanPrimeReferenceToVideoRequestSchema,
   WaveSpeedAlibabaHappywanPrimeTextToVideoRequestSchema,
@@ -664,6 +666,22 @@ export function createWaveSpeed(
                 );
               },
               { schema: WaveSpeedAlibabaHappywanVideoExtendRequestSchema }
+            ),
+            // POST https://api.wavespeed.ai/api/v3/alibaba/happywan/motion-control
+            // Docs: https://wavespeed.ai/models/alibaba/happywan/motion-control
+            motionControl: Object.assign(
+              async (
+                body: WaveSpeedAlibabaHappywanMotionControlRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/alibaba/happywan/motion-control",
+                  body,
+                  signal
+                );
+              },
+              { schema: WaveSpeedAlibabaHappywanMotionControlRequestSchema }
             ),
           },
           happywanPrime: {

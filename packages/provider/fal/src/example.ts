@@ -821,6 +821,17 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST blackforestlabs.flux3p1.fast.imageToVideo": {
+    "source": "fal/flux-3-1-fast-image-to-video",
+    "payload": {
+      "prompt": "The cat slowly blinks.",
+      "image_url": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+      "resolution": "720p",
+      "duration": 5
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST blackforestlabs.flux3p1.fast.textToImage": {
     "source": "fal/flux-3-1-fast-text-to-image",
     "payload": {

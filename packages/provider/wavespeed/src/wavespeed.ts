@@ -13,6 +13,7 @@ import type {
   WaveSpeedAlibabaHappywanPrimeVideoEditRequest,
   WaveSpeedAlibabaHappywanPrimeVideoExtendRequest,
   WaveSpeedAlibabaHappywanReferenceToVideoRequest,
+  WaveSpeedAlibabaHappywanTalkingAvatarRequest,
   WaveSpeedAlibabaHappywanTextToVideoRequest,
   WaveSpeedAlibabaHappywanVideoEditRequest,
   WaveSpeedAlibabaHappywanVideoExtendRequest,
@@ -137,6 +138,7 @@ import {
   WaveSpeedAlibabaHappywanPrimeVideoEditRequestSchema,
   WaveSpeedAlibabaHappywanPrimeVideoExtendRequestSchema,
   WaveSpeedAlibabaHappywanReferenceToVideoRequestSchema,
+  WaveSpeedAlibabaHappywanTalkingAvatarRequestSchema,
   WaveSpeedAlibabaHappywanTextToVideoRequestSchema,
   WaveSpeedAlibabaHappywanVideoEditRequestSchema,
   WaveSpeedAlibabaHappywanVideoExtendRequestSchema,
@@ -684,6 +686,22 @@ export function createWaveSpeed(
                 );
               },
               { schema: WaveSpeedAlibabaHappywanMotionControlRequestSchema }
+            ),
+            // POST https://api.wavespeed.ai/api/v3/alibaba/happywan/talking-avatar
+            // Docs: https://wavespeed.ai/models/alibaba/happywan/talking-avatar
+            talkingAvatar: Object.assign(
+              async (
+                body: WaveSpeedAlibabaHappywanTalkingAvatarRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/alibaba/happywan/talking-avatar",
+                  body,
+                  signal
+                );
+              },
+              { schema: WaveSpeedAlibabaHappywanTalkingAvatarRequestSchema }
             ),
           },
           happywanPrime: {

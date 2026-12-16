@@ -86,6 +86,16 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.alibaba.happywan.talkingAvatar": {
+    "source": "wavespeed/alibaba-happywan-talking-avatar",
+    "payload": {
+      "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+      "audio": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+      "resolution": "480p"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.alibaba.happywan.textToVideo": {
     "source": "wavespeed/alibaba-happywan-text-to-video",
     "payload": {

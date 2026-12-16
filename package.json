@@ -159,6 +159,7 @@
     "audit:op-env": "node scripts/audit-op-env.mjs",
     "check:op": "op run --env-file=.env -- node scripts/check-op.mjs",
     "check:npm-auth": "node scripts/check-npm-auth.mjs",
+    "check:npm-trust": "node scripts/check-npm-trust.mjs",
     "check:pack-freshness": "node scripts/check-pack-freshness.mjs",
     "check:packed-types": "node scripts/check-packed-types.mjs",
     "compare:video": "pnpm run build:cost --silent && node scripts/compare-video-cost.mjs",

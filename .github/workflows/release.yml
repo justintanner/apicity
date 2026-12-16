@@ -1,0 +1,180 @@
+# Publish every public @apicity/* package to npm by trusted publishing (OIDC).
+#
+# npm plan ac-ekwifd, section A (this file is its P1, ac-0hjvkl). npm ends
+# direct publishing with 2FA-bypass tokens on 2027-02-28. A trusted publisher
+# on npmjs.com names this repository, this file name and the environment
+# npm-publish, and GitHub gives that environment to the stable branch only.
+# Nothing here holds or names a secret: the only credential is the job's OIDC
+# ID token, which npm exchanges per package for a short-lived token.
+#
+# Dispatched on stable, never on any other ref:
+#   gh workflow run release.yml --ref stable -f mode=preflight
+#   gh workflow run release.yml --ref stable -f mode=dry-run
+#   gh workflow run release.yml --ref stable -f mode=publish \
+#     -f expect_sha=<stable commit> -f expect_version=<x.y.z>
+#
+# preflight  every package is on npm and its token exchange answers 201;
+#            one table, uploaded as the artifact release-npm. Publishes
+#            nothing. `pnpm run check:npm-trust` dispatches this mode.
+# dry-run    the same table, then install, build and
+#            `pnpm publish --dry-run` with npm at verbose level. pnpm skips a
+#            version npm already has, so on a stable that is already
+#            published the table is the only exchange that runs.
+# publish    github.sha and every manifest version must equal the inputs;
+#            the table must be all ok; then install, build, every provider,
+#            a wait until npm shows every provider, and only then
+#            @apicity/cli, which pins every provider at the release version.
+#            A result table (published, skipped, failed) is uploaded too.
+#
+# The publish commands sit in this file, not in a reusable workflow: npm
+# validates the dispatched workflow's file name (plan fact F11).
+# tests/unit/release-workflow.test.ts pins the trigger, the environment, the
+# permissions, the branch guard, the action pins, the step order and the
+# absence of any secret.
+
+name: Release
+
+run-name: Release ${{ inputs.mode }} on ${{ github.ref_name }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "preflight, dry-run or publish"
+        required: true
+        type: choice
+        options:
+          - preflight
+          - dry-run
+          - publish
+      expect_sha:
+        description: "publish (optional for dry-run): the full commit SHA of stable"
+        required: false
+        type: string
+        default: ""
+      expect_version:
+        description: "publish (optional for dry-run): the x.y.z every package carries"
+        required: false
+        type: string
+        default: ""
+      packages:
+        description: "preflight: space-separated @apicity/* names; empty means every public package"
+        required: false
+        type: string
+        default: ""
+
+# One release run at a time, whatever the ref or mode. A run waits for the
+# one in progress; GitHub keeps one pending run and cancels an older pending
+# one when a newer dispatch arrives.
+concurrency:
+  group: release-npm
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write
+    # The inputs reach every script through these variables, never through an
+    # expression inside a run block, and scripts/release-npm.mjs checks them
+    # against strict patterns before any step uses them.
+    env:
+      MODE: ${{ inputs.mode }}
+      EXPECT_SHA: ${{ inputs.expect_sha }}
+      EXPECT_VERSION: ${{ inputs.expect_version }}
+      PACKAGES: ${{ inputs.packages }}
+    steps:
+      # First, before anything is checked out. The environment's branch rule
+      # refuses other refs as well; this guard still holds if the environment
+      # is missing or loosened (plan fact F24).
+      - name: Refuse any ref but stable
+        env:
+          REF: ${{ github.ref }}
+        run: |
+          if [ "$REF" != "refs/heads/stable" ]; then
+            echo "::error::release.yml runs only on refs/heads/stable, not on $REF"
+            exit 1
+          fi
+          echo "ref: $REF"
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Node 24 bundles npm 11, which performs the token exchange; pnpm hands
+      # every upload to the npm on PATH (plan facts F4, F21, F23).
+      - name: Setup Node.js 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Require npm 11.5.1 or later
+        run: node scripts/release-npm.mjs npm-version
+
+      - name: Check inputs
+        run: node scripts/release-npm.mjs inputs
+
+      - name: Check commit and version
+        if: inputs.mode != 'preflight'
+        run: node scripts/release-npm.mjs assert-release
+
+      # Every package before anything is built or published: a missing
+      # package or publisher stops the run while nothing is public.
+      - name: Check trusted publishers
+        id: trust
+        run: node scripts/release-npm.mjs trust
+
+      - name: Setup pnpm from packageManager
+        if: inputs.mode != 'preflight'
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          run_install: false
+          cache: false
+
+      - name: Install dependencies
+        if: inputs.mode != 'preflight'
+        run: pnpm install --frozen-lockfile
+
+      - name: Build packages
+        if: inputs.mode != 'preflight'
+        run: pnpm run build
+
+      - name: Publish dry run
+        if: inputs.mode == 'dry-run'
+        env:
+          npm_config_loglevel: verbose
+        run: pnpm -r --filter "@apicity/*" publish --dry-run --tag latest --no-git-checks
+
+      - name: Publish providers
+        if: inputs.mode == 'publish'
+        run: pnpm -r --filter "@apicity/*" --filter "!@apicity/cli" publish --tag latest --no-git-checks
+
+      - name: Wait until npm shows every provider
+        if: inputs.mode == 'publish'
+        run: node scripts/release-npm.mjs wait --exclude @apicity/cli
+
+      - name: Publish @apicity/cli
+        if: inputs.mode == 'publish'
+        run: pnpm -r --filter "@apicity/cli" publish --tag latest --no-git-checks
+
+      - name: Wait until npm shows @apicity/cli
+        if: inputs.mode == 'publish'
+        run: node scripts/release-npm.mjs wait --only @apicity/cli
+
+      - name: Result table
+        if: ${{ !cancelled() && inputs.mode == 'publish' && steps.trust.outcome == 'success' }}
+        run: node scripts/release-npm.mjs result
+
+      - name: Upload tables
+        if: ${{ !cancelled() && hashFiles('release-npm/*.json') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-npm
+          path: release-npm/
+          if-no-files-found: error
+          retention-days: 90

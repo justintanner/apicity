@@ -192,7 +192,10 @@ console.log(
   text-to-video, first or last frames, or reference media
   (`reference_image`, `reference_video`, `reference_audio`) at
   480P/720P/1080P for 2–45 s (`-1` for a model-chosen length), with
-  `reference_task_type`, `return_last_frame`, and `output_format`. The
+  `reference_task_type`, `return_last_frame`, and `output_format`;
+  `happywan-prime` alone adds `4K` (mp4 only), where
+  `dynamic_range: "hdr"` and the `UHD` (16:9) and `DCI` (17:9) ratios
+  apply (not for image-to-video). The
   Zod schema enforces the per-model media-type combinations and parameter
   bounds.
 - For payloads where the input frame exceeds DashScope's 10MB

@@ -14,17 +14,29 @@ providers under packages/provider/* plus packages/cli. The package set
 is discovered from package manifests so newly added packages ship with the
 rest. All ship under one three-part version and the npm `latest` tag.
 
-The `publish` step uses the `NPM_TOKEN` item in the `apicity` 1Password vault
-(`op://apicity/NPM_TOKEN/password`) through a temporary npm user config. The
-token must have publish access for the `@apicity` scope.
+Two publish paths, chosen by `publish_via`, which the mayor sets at the pour.
+Every gate on the box runs on both, in the same order.
+
+  - token (default): the box publishes with the `NPM_TOKEN` item in the
+    `apicity` 1Password vault (`op://apicity/NPM_TOKEN/password`) through a
+    temporary npm user config. The token must have publish access for the
+    `@apicity` scope.
+  - workflow: GitHub publishes. The lane pushes `stable`, then dispatches
+    `.github/workflows/release.yml` in `publish` mode, and npm trusted
+    publishing (OIDC) authenticates the run; no npm token is used unless the
+    fallback needs it. `release_yml_sha256` must equal the sha256 of
+    `release.yml` at the release commit, or the release stops before any gate.
+    After `stable` is pushed, the release only goes forward.
 
 ## Variables
 
-| Variable     | Source | Default | Description                                    |
-|--------------|--------|---------|------------------------------------------------|
-| version      | caller | —       | Three-part semver to publish, e.g. 0.4.1       |
-| dry_run      | caller | false   | If "true", stop after publish-dry-run          |
-| release_bead | caller | auto    | Tracking bead this release closes; auto-created if blank |
+| Variable           | Source | Default | Description                                    |
+|--------------------|--------|---------|------------------------------------------------|
+| version            | caller | —       | Three-part semver to publish, e.g. 0.4.1       |
+| dry_run            | caller | false   | If "true", stop after publish-dry-run          |
+| release_bead       | caller | auto    | Tracking bead this release closes; auto-created if blank |
+| publish_via        | mayor  | token   | "token" or "workflow": who publishes            |
+| release_yml_sha256 | mayor  | empty   | Workflow path: sha256 of release.yml the mayor read; empty stops it |
 """
 formula = "mol-apicity-release"
 version = 1
@@ -61,6 +73,16 @@ default = ""
 description = "Gas City run target for release step execution."
 default = "apicity/gc.opus_5p5"
 
+[vars.publish_via]
+description = 'Who publishes. "token" (default): the box, with the NPM_TOKEN 1Password item. "workflow": the lane pushes stable and dispatches .github/workflows/release.yml, which publishes by npm trusted publishing. The mayor sets it at the pour.'
+default = "token"
+enum = ["token", "workflow"]
+
+[vars.release_yml_sha256]
+description = "Workflow path only: the sha256 of .github/workflows/release.yml at the release commit. The mayor sets it at the pour, after reading the file. Empty or different stops a workflow release before any gate; the lane never fills it in or changes it. The token path ignores it."
+default = ""
+pattern = "^([0-9a-f]{64})?$"
+
 [[steps]]
 id = "release"
 title = "Release Apicity: gates, publish, tag, sync, close"
@@ -80,6 +102,26 @@ ends at the dry-run short-circuit before any publish, tag, or push happens.
 
 Work the sub-steps in order. Each sub-step's STOP conditions and exit
 criteria still apply.
+
+==> WORKFLOW PATH ONLY (publish_via = workflow; this release: {{publish_via}}). On the token path, skip to "<== END WORKFLOW PATH".
+
+This release publishes through GitHub: `.github/workflows/release.yml` in
+`publish` mode, dispatched on `stable` and authenticated by npm trusted
+publishing (OIDC). Every gate on the box runs as on the token path, in the same
+order. Parts marked `TOKEN PATH ONLY` are skipped, except where the failure
+rules of sub-step 6 call for the token. Four things differ:
+
+- Sub-step 1, item 4 checks the bytes of `release.yml`, the GitHub environment
+  `npm-publish` and every package's trusted publisher, not the npm token.
+- Sub-step 6 pushes `stable` first, because GitHub can only build a commit it
+  has. Then it dispatches the run, watches it and checks the registry from the
+  box.
+- From the moment `stable` is pushed, the release only goes forward: a second
+  dispatch of the same commit, never a new version number and never a reset of
+  `stable`. Sub-step 6 holds the failure rules.
+- Sub-step 7 tags and makes the release page without pushing `stable` again.
+
+<== END WORKFLOW PATH
 
 
 # Sub-step 0: Singleton guard — refuse a duplicate concurrent release
@@ -216,6 +258,8 @@ If `git status --porcelain` is non-empty, STOP and mail the mayor — do not
 release on top of unstaged work.
 
 **4. Verify the npm publish credential:**
+==> TOKEN PATH ONLY (publish_via = token; this release: {{publish_via}}). On the workflow path, skip to "<== END TOKEN PATH".
+
 ```bash
 pnpm run check:npm-auth
 ```
@@ -233,6 +277,87 @@ wait — is wasted work if the publish cannot authenticate. This runs before the
 
 A `registry-unreachable` verdict is explicitly *not* a dead credential; it means
 the registry could not be reached to test it. Retry when the network is healthy.
+
+<== END TOKEN PATH
+
+==> WORKFLOW PATH ONLY (publish_via = workflow; this release: {{publish_via}}). On the token path, skip to "<== END WORKFLOW PATH".
+
+No npm token is checked on this path. Three checks run here instead, in this
+order, before any gate time is spent and before anything is dispatched:
+
+1. `.github/workflows/release.yml` at `origin/main`, the commit this release
+   ships, must have the sha256 that the mayor read at the pour and set as
+   `release_yml_sha256`. `main` and `stable` have no branch protection besides
+   no-delete, so one pull request can change the file together with the hash
+   pinned in its test and merge with no human read; this variable is that read.
+2. The GitHub environment `npm-publish` must exist in `justintanner/apicity`,
+   and its deployment branch policy must list the branch `stable` and nothing
+   else. A run that names a missing environment makes GitHub create it without
+   protection (plan fact F24).
+3. `pnpm run check:npm-trust` dispatches `release.yml` in `preflight` mode on
+   `stable` and waits for its table: every package is on npm and its token
+   exchange answers 201. It publishes nothing. A missing publisher stops the
+   release here, before any gate time is spent.
+
+```bash
+[ "{{publish_via}}" = "workflow" ] || { echo "STOP: this block belongs to the workflow path; publish_via is {{publish_via}}." >&2; exit 1; }
+
+# 1. release.yml: the bytes the mayor read at the pour.
+release_yml_sha256=$(set -o pipefail; git show "origin/main:.github/workflows/release.yml" | sha256sum | cut -d' ' -f1) || release_yml_sha256="missing"
+if [ -z "{{release_yml_sha256}}" ] || [ "$release_yml_sha256" != "{{release_yml_sha256}}" ]; then
+  echo "STOP: release.yml at origin/main has sha256 $release_yml_sha256; release_yml_sha256 is '{{release_yml_sha256}}'."
+  exit 1
+fi
+
+# 2. The environment npm-publish exists, and only the branch stable may deploy to it.
+if ! env_json=$(gh api repos/justintanner/apicity/environments/npm-publish) \
+  || ! policies_json=$(gh api repos/justintanner/apicity/environments/npm-publish/deployment-branch-policies); then
+  echo "STOP: the GitHub environment npm-publish is missing or unreadable in justintanner/apicity."
+  exit 1
+fi
+env_verdict=$(jq -rn --argjson env "$env_json" --argjson pol "$policies_json" '
+  ($env.deployment_branch_policy // {}) as $dbp
+  | [($pol.branch_policies // [])[] | "\(.type // "branch") \(.name)"] as $rules
+  | if $dbp.protected_branches != false or $dbp.custom_branch_policies != true
+    then "deployment branches are not limited to selected branches"
+    elif $pol.total_count != 1 or $rules != ["branch stable"]
+    then "deployment branch policy lists [\($rules | join(", "))], not the branch stable alone"
+    else "ok" end') || env_verdict="unreadable deployment branch policy"
+if [ "$env_verdict" != "ok" ]; then
+  echo "STOP: environment npm-publish: $env_verdict."
+  exit 1
+fi
+echo "release.yml sha256 $release_yml_sha256 matches; environment npm-publish deploys from stable only."
+
+# 3. Every package has a working trusted publisher.
+pnpm run check:npm-trust -- --timeout-minutes 9
+```
+
+**If the block stops at the release.yml hash** (the variable is empty or
+different): STOP the release here and park it. Mail the mayor one line with the
+computed sha256, for example `apicity v{{version}}: release.yml sha256 at
+origin/main is <sha256>, release_yml_sha256 is '<value>'; parked before any
+gate`. Never fill in, change or work around `release_yml_sha256`: only the
+mayor sets it, at the pour, after reading the file.
+
+**If it stops at the environment:** STOP the release here and mail the mayor
+one line with what the block printed. Dispatch nothing: no `check:npm-trust`,
+no dry run, no publish.
+
+`check:npm-trust` exit codes:
+
+| Exit | Meaning                                                   | Then                                                       |
+| ---- | --------------------------------------------------------- | ---------------------------------------------------------- |
+| 0    | every package has a working trusted publisher             | continue                                                   |
+| 1    | a package npm has has no working trusted publisher        | STOP; mail the mayor the failing rows of the table         |
+| 2    | GitHub or the registry could not be reached; nothing proven | run the block once more; a second exit 2 is a STOP       |
+| 3    | a package is not on npm yet                               | STOP; mail the mayor: a new package's first publish needs the operator (plan section C) |
+
+Any other exit is a STOP. As on the token path, everything after this point is
+wasted work if the publish cannot authenticate, and this runs before the
+`dry_run` short-circuit too.
+
+<== END WORKFLOW PATH
 
 **5. Confirm intent:**
 
@@ -539,6 +664,8 @@ dry-run when {{dry_run}} = true.
 
 # Sub-step 6: Publish to npm
 
+==> TOKEN PATH ONLY (publish_via = token; this release: {{publish_via}}). On the workflow path, skip to "<== END TOKEN PATH".
+
 Publish with the npm token stored in 1Password. Do not write the token to the
 repo, shell history, or logs.
 
@@ -594,6 +721,227 @@ packages that didn't get through with the same `NPM_CONFIG_USERCONFIG`
 environment. npm rejects re-publishing the same version, so it's safe to retry
 the whole filter.
 
+<== END TOKEN PATH
+
+==> WORKFLOW PATH ONLY (publish_via = workflow; this release: {{publish_via}}). On the token path, skip to "<== END WORKFLOW PATH".
+
+GitHub publishes: `.github/workflows/release.yml` in `publish` mode on
+`stable`. The run checks the branch, the commit and the version, runs the token
+exchange for every package before anything is public, builds, publishes every
+provider, waits until npm shows them all, and only then publishes
+`@apicity/cli`. Run W1 to W6 in order. Each block reads what it needs from git
+or from `/tmp/apicity-release-v{{version}}.run`, so any block can be run again
+on its own.
+
+**Forward only.** Once W2 has pushed `stable`, this release only goes forward,
+by a second dispatch of the same commit. Never a new version number, never a
+reset or force-push of `stable`, never a new or amended release commit. A second
+run is safe because pnpm skips every version that is already on npm.
+
+Run W4 and W6 as foreground waits (Bash timeout 600000). Each waits at most 9
+minutes, then says whether to run it again. Never end the turn while a run is in
+progress.
+
+**W1. Check the release commit and `release.yml` at it, before anything leaves the box:**
+```bash
+[ "{{publish_via}}" = "workflow" ] || { echo "STOP: this block belongs to the workflow path; publish_via is {{publish_via}}." >&2; exit 1; }
+release_sha=$(git rev-parse stable)
+[ "$(git rev-parse --abbrev-ref HEAD)" = stable ] || { echo "STOP: the checkout is not on stable." >&2; exit 1; }
+[ -z "$(git status --porcelain)" ] || { echo "STOP: the working tree is not clean." >&2; exit 1; }
+[ "$(node -p 'require("./packages/cli/package.json").version')" = "{{version}}" ] || { echo "STOP: packages/cli is not at {{version}}." >&2; exit 1; }
+release_yml_sha256=$(set -o pipefail; git show "$release_sha:.github/workflows/release.yml" | sha256sum | cut -d' ' -f1) || release_yml_sha256="missing"
+if [ -z "{{release_yml_sha256}}" ] || [ "$release_yml_sha256" != "{{release_yml_sha256}}" ]; then
+  echo "STOP: release.yml at $release_sha has sha256 $release_yml_sha256; release_yml_sha256 is '{{release_yml_sha256}}'. Nothing was pushed or dispatched." >&2
+  exit 1
+fi
+git fetch origin stable
+git merge-base --is-ancestor origin/stable "$release_sha" || { echo "STOP: origin/stable is not an ancestor of the release commit." >&2; exit 1; }
+echo "Release commit $release_sha: release.yml sha256 matches. Push stable (W2)."
+```
+
+Sub-step 1 read `release.yml` at `origin/main`. W1 reads it at the release
+commit, the copy the run executes. A stop at the hash is the same stop as in
+sub-step 1: mail the mayor one line with the computed sha256, and park.
+`stable` is untouched, so nothing has to be undone.
+
+**W2. Push `stable` with the deploy key:**
+```bash
+[ "{{publish_via}}" = "workflow" ] || { echo "STOP: this block belongs to the workflow path; publish_via is {{publish_via}}." >&2; exit 1; }
+release_sha=$(git rev-parse stable)
+GIT_SSH_COMMAND="ssh -i /gc/.gc/secrets/apicity-stable-deploy-key -o IdentitiesOnly=yes -o UserKnownHostsFile=/gc/.gc/secrets/github-known-hosts -o StrictHostKeyChecking=accept-new" \
+  git push git@github.com:justintanner/apicity.git stable
+git fetch origin stable
+[ "$(git rev-parse origin/stable)" = "$release_sha" ] || { echo "STOP: origin/stable is not the release commit after the push." >&2; exit 1; }
+echo "stable pushed at $release_sha."
+```
+
+A rejected push publishes nothing: STOP and mail the mayor. From here on the
+forward-only rule holds. `ci.yml` runs on the push, as on the token path.
+
+**W3. If this release changes `release.yml`, dispatch a dry run first:**
+```bash
+[ "{{publish_via}}" = "workflow" ] || { echo "STOP: this block belongs to the workflow path; publish_via is {{publish_via}}." >&2; exit 1; }
+git fetch origin stable
+release_sha=$(git rev-parse origin/stable)
+[ "$(git rev-parse stable)" = "$release_sha" ] || { echo "STOP: origin/stable is not the release commit; run W2 first." >&2; exit 1; }
+prev_tag=$(git describe --tags --abbrev=0 --match 'v[0-9]*' "$release_sha^" 2>/dev/null) || prev_tag=""
+if [ -n "$prev_tag" ] && git diff --quiet "$prev_tag" "$release_sha" -- .github/workflows/release.yml; then
+  echo "release.yml is unchanged since $prev_tag: no dry run. Go to W5."
+  exit 0
+fi
+echo "release.yml changed since ${prev_tag:-the first tag}: dispatching a dry run."
+busy=$(gh run list --repo justintanner/apicity --workflow release.yml --limit 20 --json status --jq '[.[] | select(.status != "completed")] | length') || { echo "WAIT: could not list release.yml runs; run this block again." >&2; exit 1; }
+[ "$busy" = 0 ] || { echo "WAIT: $busy release.yml run(s) not completed; run this block again when none is." >&2; exit 1; }
+out=$(gh workflow run release.yml --repo justintanner/apicity --ref stable -f mode=dry-run -f expect_sha="$release_sha" -f expect_version={{version}} 2>&1) \
+  || { printf '%s\n' "$out" >&2; echo "DISPATCH FAILED: nothing started; run this block again, and mail the mayor if it fails twice." >&2; exit 1; }
+printf '%s\n' "$out"
+run_id=$(printf '%s\n' "$out" | command grep -oE 'https://github\.com/justintanner/apicity/actions/runs/[0-9]+' | tail -n 1 | command grep -oE '[0-9]+$') || run_id=""
+[ -n "$run_id" ] || { echo "STOP: gh printed no run URL. Find the run with gh run list; do not dispatch again." >&2; exit 1; }
+printf 'dry-run %s %s\n' "$run_id" "$release_sha" > "/tmp/apicity-release-v{{version}}.run"
+echo "dry-run run $run_id dispatched. Watch it with W4."
+```
+
+The dry run installs, builds, packs and runs `pnpm publish --dry-run` on the
+runner, with this release's `release.yml`. It uploads nothing. When W4 reports
+it `success`, go to W5.
+
+**W4. Watch the dispatched run:**
+```bash
+[ "{{publish_via}}" = "workflow" ] || { echo "STOP: this block belongs to the workflow path; publish_via is {{publish_via}}." >&2; exit 1; }
+read -r mode run_id release_sha < "/tmp/apicity-release-v{{version}}.run" || { echo "STOP: no dispatched run is recorded for {{version}}." >&2; exit 1; }
+timeout 540 gh run watch "$run_id" --repo justintanner/apicity --interval 30 > /dev/null 2>&1
+view=$(gh run view "$run_id" --repo justintanner/apicity --json status,conclusion,headSha,headBranch,event,updatedAt,url) \
+  || { echo "WAIT: could not read run $run_id; run this block again." >&2; exit 2; }
+printf '%s\n' "$view"
+printf '%s' "$view" | jq -e --arg sha "$release_sha" '.headSha == $sha and .headBranch == "stable" and .event == "workflow_dispatch"' > /dev/null \
+  || { echo "STOP: run $run_id is not a dispatch of $release_sha on stable." >&2; exit 1; }
+status=$(printf '%s' "$view" | jq -r '.status')
+conclusion=$(printf '%s' "$view" | jq -r '.conclusion // ""')
+if [ "$status" != completed ]; then
+  echo "RUNNING: $mode run $run_id is $status. Run this block again."
+  exit 2
+fi
+echo "RESULT: $mode run $run_id: $conclusion"
+[ "$conclusion" = success ]
+```
+
+Exit 2 means the run is still going: run W4 again. Exit 0 is a successful run:
+after the dry run go to W5, after `publish` go to W6. Any other exit is a failed
+run (cancelled and timed out count as failed): see the failure rules below.
+
+**W5. Dispatch `publish` with the release SHA and version:**
+```bash
+[ "{{publish_via}}" = "workflow" ] || { echo "STOP: this block belongs to the workflow path; publish_via is {{publish_via}}." >&2; exit 1; }
+git fetch origin stable
+release_sha=$(git rev-parse origin/stable)
+[ "$(git rev-parse stable)" = "$release_sha" ] || { echo "STOP: origin/stable is not the release commit; run W2 first." >&2; exit 1; }
+busy=$(gh run list --repo justintanner/apicity --workflow release.yml --limit 20 --json status --jq '[.[] | select(.status != "completed")] | length') || { echo "WAIT: could not list release.yml runs; run this block again." >&2; exit 1; }
+[ "$busy" = 0 ] || { echo "WAIT: $busy release.yml run(s) not completed; run this block again when none is." >&2; exit 1; }
+out=$(gh workflow run release.yml --repo justintanner/apicity --ref stable -f mode=publish -f expect_sha="$release_sha" -f expect_version={{version}} 2>&1) \
+  || { printf '%s\n' "$out" >&2; echo "DISPATCH FAILED: nothing started; run this block again, and mail the mayor if it fails twice." >&2; exit 1; }
+printf '%s\n' "$out"
+run_id=$(printf '%s\n' "$out" | command grep -oE 'https://github\.com/justintanner/apicity/actions/runs/[0-9]+' | tail -n 1 | command grep -oE '[0-9]+$') || run_id=""
+[ -n "$run_id" ] || { echo "STOP: gh printed no run URL. Find the run with gh run list; do not dispatch again." >&2; exit 1; }
+printf 'publish %s %s\n' "$run_id" "$release_sha" > "/tmp/apicity-release-v{{version}}.run"
+echo "publish run $run_id dispatched. Watch it with W4."
+```
+
+Dispatch `publish` only after a dry run that W3 sent has succeeded. W5 waits
+for any other `release.yml` run to finish first: GitHub keeps one pending run
+in the group and cancels an older pending one when a newer dispatch arrives.
+
+**W6. Check the registry from the box, for every package at the version:**
+```bash
+[ "{{publish_via}}" = "workflow" ] || { echo "STOP: this block belongs to the workflow path; publish_via is {{publish_via}}." >&2; exit 1; }
+names=$(node <<'NODE'
+const fs = require("fs");
+const dirs = [
+  "packages/cli",
+  ...fs
+    .readdirSync("packages/provider", { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => `packages/provider/${entry.name}`),
+];
+const names = dirs
+  .filter((dir) => fs.existsSync(`${dir}/package.json`))
+  .map((dir) => JSON.parse(fs.readFileSync(`${dir}/package.json`, "utf8")))
+  .filter((pkg) => pkg.name && pkg.name.startsWith("@apicity/") && pkg.private !== true)
+  .map((pkg) => pkg.name)
+  .sort();
+console.log(names.join("\n"));
+NODE
+) || { echo "STOP: could not list the packages." >&2; exit 1; }
+total=$(printf '%s\n' "$names" | wc -l)
+pending=$names
+deadline=$((SECONDS + 420))
+while :; do
+  still=""
+  for name in $pending; do
+    seen=$(npm view "$name@{{version}}" version --prefer-online 2> /dev/null) || seen=""
+    [ "$seen" = "{{version}}" ] || still="$still $name"
+  done
+  pending=$still
+  if [ -z "$pending" ] || [ "$SECONDS" -ge "$deadline" ]; then break; fi
+  sleep 30
+done
+missing=$(printf '%s\n' $pending | command grep -c .)
+echo "npm shows $((total - missing)) of $total packages at {{version}}."
+if [ -n "$pending" ]; then
+  echo "NOT VISIBLE at {{version}}:$pending"
+  exit 1
+fi
+for name in @apicity/openai @apicity/cli; do
+  latest=$(npm view "$name" dist-tags.latest --prefer-online 2> /dev/null) || latest=""
+  echo "$name latest: ${latest:-unknown}"
+  [ "$latest" = "{{version}}" ] || { echo "NOT LATEST: $name latest is ${latest:-unknown}, expected {{version}}"; exit 1; }
+done
+```
+
+W6 asks the registry, `npm view` for each package at `{{version}}`. While a
+package is missing it polls for up to 7 minutes, then names what is still
+missing. After a successful `publish` run every package must be visible and
+`latest` must read `{{version}}`. If one is not, run W6 again: the run itself
+waited for every package, so a miss here is usually the registry's cache.
+
+**When the `publish` run fails** (W4 reports anything but `success`):
+
+1. Read what the run says it uploaded. Its result table is `result.md` in the
+   run's artifact `release-npm` (`gh run download <run id> --repo
+   justintanner/apicity --name release-npm --dir <a new directory outside the
+   checkout>`), and it is also printed by the run's `Result table` step. The
+   rows `published` and `uploaded-not-visible` are the run's uploads. No table
+   means the run stopped before it published anything.
+2. What the failed run uploaded is decided by the registry: W6, `npm view`
+   for each package at `{{version}}`. Never decide it from the run's result
+   table alone: pnpm counts an npm that was killed by a signal as an upload.
+3. Wait until every version the run uploaded is visible, at most 30 minutes
+   after the run ended (`updatedAt` in W4's output): run W6 again until then.
+   Then dispatch `publish` once more (W5, then W4). The second run skips every
+   version npm already shows and publishes the rest, `@apicity/cli` last.
+4. A version the run uploaded that npm still does not show after those 30
+   minutes is not uploaded again: a second upload fails with E409 ("Cannot
+   publish over previously staged version"), and the run's provider loop stops
+   at its first failure. Do not dispatch. The version takes the staged path
+   (plan section F): STOP before the tag (sub-step 7) and mail the mayor one
+   line with each such package, `{{version}}`, and its status (uploaded by run
+   `<run id>`, not visible after 30 minutes). Once the mayor reports it
+   approved, dispatch once more (W5, W4, W6) and finish the release. The
+   version is never bumped to get around it.
+5. If the second run fails too, and the old token still exists (`pnpm run
+   check:npm-auth` exits 0), the box publishes the rest with today's token
+   block: items 1 to 4 of the `TOKEN PATH ONLY` part of this sub-step, run in
+   order although `publish_via` is `workflow`. Then run W6 and mail the mayor
+   one line: the version, both run ids, and that the token finished the
+   publish. If `check:npm-auth` fails, STOP before the tag and mail the mayor
+   one line with both run ids and W6's `NOT VISIBLE` list.
+
+**When the dry run fails** (the run W3 sent): do not dispatch `publish`, which
+would run the same file. Nothing was uploaded, so dispatch the dry run once
+more (W3, then W4). If that fails too, rule 5 applies: the token publishes from
+the box if it still exists, and otherwise the release stops before the tag.
+
+<== END WORKFLOW PATH
+
 **Exit criteria:** Every public `@apicity/*` package is visible at `{{version}}` under `latest`.
 
 # Sub-step 7: Tag, push, and update the GitHub release
@@ -606,6 +954,27 @@ the public GitHub release page for the pushed `v{{version}}` tag.
 A retried release (publish succeeded but a later sub-step failed) must not error
 on an already-existing tag. Create the tag only when missing, and treat an
 already-pushed tag as success.
+
+==> WORKFLOW PATH ONLY (publish_via = workflow; this release: {{publish_via}}). On the token path, skip to "<== END WORKFLOW PATH".
+
+`stable` went out in sub-step 6 (W2) and does not move again in this release:
+do not push it here. Tag the release commit and push only the tag, over
+`origin` as on the token path. Then go on with item 2 below.
+```bash
+[ "{{publish_via}}" = "workflow" ] || { echo "STOP: this block belongs to the workflow path; publish_via is {{publish_via}}." >&2; exit 1; }
+git fetch origin stable
+[ "$(git rev-parse HEAD)" = "$(git rev-parse origin/stable)" ] || { echo "STOP: HEAD is not origin/stable; sub-step 6 has not pushed this release commit." >&2; exit 1; }
+if git rev-parse -q --verify "refs/tags/v{{version}}" >/dev/null; then
+  echo "Tag v{{version}} already exists locally — skipping creation."
+else
+  git tag -a v{{version}} -m "Release Apicity v{{version}}"
+fi
+git push origin v{{version}} || echo "Tag v{{version}} already on origin — continuing."
+```
+
+<== END WORKFLOW PATH
+
+==> TOKEN PATH ONLY (publish_via = token; this release: {{publish_via}}). On the workflow path, skip to "<== END TOKEN PATH".
 
 `stable` is protected by the `stable-release-only` GitHub ruleset: normal
 pushes are rejected, and only the release deploy key
@@ -621,6 +990,8 @@ GIT_SSH_COMMAND="ssh -i /gc/.gc/secrets/apicity-stable-deploy-key -o IdentitiesO
   git push git@github.com:justintanner/apicity.git stable
 git push origin v{{version}} || echo "Tag v{{version}} already on origin — continuing."
 ```
+
+<== END TOKEN PATH
 
 **2. Verify GitHub CLI auth:**
 ```bash

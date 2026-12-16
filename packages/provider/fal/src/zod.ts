@@ -5093,6 +5093,38 @@ export type FalFlux3p1TextToVideoParsedRequest = z.output<
 >;
 
 // ---------------------------------------------------------------------------
+// Black Forest Labs FLUX 3.1 Video (Quality) image-to-video
+// ---------------------------------------------------------------------------
+
+// Queue OpenAPI read 2026-12-16
+// (sha256 27253425b961ec0535c564256416a66c8ae2b476542014fb4ee0cb7e259f8036):
+// the text-to-video input plus a required image_url, in the OpenAPI's field
+// order. Free 422 probes the same day showed the same blank-prompt rule as
+// text-to-video. fal checks only that image_url is a string: empty,
+// whitespace and non-URL values pass its validator, so the schema does not
+// restrict it further.
+// Docs: https://fal.ai/models/blackforestlabs/flux-3.1/image-to-video/api
+export const FalFlux3p1ImageToVideoRequestSchema = z.object({
+  prompt: FalFlux3p1TextToVideoRequestSchema.shape.prompt,
+  image_url: z
+    .string()
+    .describe(
+      "URL or data URI of the opening frame image (PNG, JPEG, or WebP, up to 20 MB)."
+    ),
+  aspect_ratio: FalFlux3p1TextToVideoRequestSchema.shape.aspect_ratio,
+  resolution: FalFlux3p1TextToVideoRequestSchema.shape.resolution,
+  duration: FalFlux3p1TextToVideoRequestSchema.shape.duration,
+  safety_tolerance: FalFlux3p1TextToVideoRequestSchema.shape.safety_tolerance,
+});
+export type FalFlux3p1ImageToVideoRequest = z.input<
+  typeof FalFlux3p1ImageToVideoRequestSchema
+>;
+export type FalFlux3p1ImageToVideoRequestInput = FalFlux3p1ImageToVideoRequest;
+export type FalFlux3p1ImageToVideoParsedRequest = z.output<
+  typeof FalFlux3p1ImageToVideoRequestSchema
+>;
+
+// ---------------------------------------------------------------------------
 // Black Forest Labs FLUX 3.1 Image (Quality) edit-image
 // ---------------------------------------------------------------------------
 
@@ -22634,6 +22666,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
     FalFlux3p1FastEditImageRequestSchema,
   "blackforestlabs/flux-3.1/fast/text-to-image":
     FalFlux3p1FastTextToImageRequestSchema,
+  "blackforestlabs/flux-3.1/image-to-video":
+    FalFlux3p1ImageToVideoRequestSchema,
   "blackforestlabs/flux-3.1/text-to-image": FalFlux3p1TextToImageRequestSchema,
   "blackforestlabs/flux-3.1/text-to-video": FalFlux3p1TextToVideoRequestSchema,
   "blackforestlabs/flux-3/klein/base/trainer":

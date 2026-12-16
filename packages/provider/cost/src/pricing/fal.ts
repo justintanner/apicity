@@ -4821,6 +4821,17 @@ export const fal: Record<string, ModelPricing> = {
     flux3Seconds,
     "2026-12-16"
   ),
+  // The image-to-video card, read 2026-12-16, publishes the same rates and
+  // the same "auto" duration default; the opening image does not change the
+  // price. The recorded 720p, 5 s call from one image billed
+  // x-fal-billable-units 5 at the promo $0.06, $0.30.
+  "blackforestlabs/flux-3.1/image-to-video": perSecondTiered(
+    "blackforestlabs/flux-3.1/image-to-video",
+    [resolutionTier("720p")],
+    FLUX_3P1_VIDEO_RATES,
+    flux3Seconds,
+    "2026-12-16"
+  ),
 
   // Video — Seedance 2.0, 2.0 Fast and 2.5 bill output tokens (seedanceTokens
   // above). Each rate is the card's USD per 1000 tokens, divided by 1000.

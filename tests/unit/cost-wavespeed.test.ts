@@ -5119,3 +5119,151 @@ describe("WaveSpeed PixVerse V7 image-to-video pricing", () => {
     expect(result.warnings).toHaveLength(1);
   });
 });
+
+describe("WaveSpeed PixVerse V7 reference-to-video pricing", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/pixverse-pixverse-v7-reference-to-video-2026-12-16.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    llmsPricing: string;
+    page: { price_inputs: string[]; discount_rate: number };
+    quotes: {
+      case: string;
+      inputs: Record<string, unknown>;
+      inputDurationSeconds?: number;
+      price: number;
+    }[];
+    unvalidated: {
+      case: string;
+      inputs: Record<string, unknown>;
+      price: number;
+    }[];
+  };
+  const images = {
+    prompt: "@cat slowly blinks.",
+    images: [{ image: "https://example.com/cat.jpg", ref_name: "cat" }],
+  };
+  const videos = {
+    prompt: "@video1 motion.",
+    videos: ["https://example.com/ref.mp4"],
+  };
+
+  it.each(evidence.quotes)(
+    "matches the list quote for $case",
+    ({ inputs, inputDurationSeconds, price }) => {
+      const result = estimate(evidence.model, inputs, {
+        inputDurationSeconds,
+      });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+    }
+  );
+
+  it("bills the reference videos' combined length, rounded up once, to 30 s", () => {
+    expect(evidence.page.price_inputs).toEqual([
+      "duration",
+      "resolution",
+      "videos",
+    ]);
+    expect(evidence.page.discount_rate).toBe(100);
+    const quote = (label: string) =>
+      evidence.quotes.find(({ case: name }) => name.includes(label));
+    // 8.04 s + 5.06 s = 13.1 s bills 14 s, not 9 s + 6 s.
+    const combined = quote("combined, then rounded");
+    expect(combined?.inputDurationSeconds).toBe(13.1);
+    expect(combined?.price).toBeCloseTo((3 + 14) * 0.04, 9);
+    // 32.16 s and 40.2 s of reference video bill the 30 s cap.
+    expect(quote("jump x4")?.price).toBeCloseTo((3 + 30) * 0.04, 9);
+    expect(quote("jump x5")?.price).toBeCloseTo((60 + 30) * 0.04, 9);
+  });
+
+  it("matches every list price in the llms.txt tables", () => {
+    const lines = evidence.llmsPricing.split("\n");
+    expect(lines).toContain("| Resolution | Price per second |");
+    expect(lines).toContain("| Resolution | 5 s | 15 s | 30 s | 60 s |");
+    expect(lines).toContain(
+      "**With a 10 s reference video** (5 s output, billed as 15 s)"
+    );
+    let cells = 0;
+    for (const resolution of ["480p", "720p", "1080p", "2k"]) {
+      const [rateRow, totalsRow, referenceRow] = lines.filter((line) =>
+        line.startsWith(`| ${resolution} |`)
+      );
+      const perSecond = Number(/\$([\d.]+)\/s/.exec(rateRow ?? "")?.[1]);
+      // The shortest render is 3 s, so the rate is a third of its price.
+      expect(
+        estimate(evidence.model, { ...images, resolution, duration: 3 }).usd /
+          3,
+        `${resolution} per second`
+      ).toBeCloseTo(perSecond, 9);
+      cells += 1;
+      const totals = [...(totalsRow ?? "").matchAll(/\$([\d.]+)/g)].map(
+        (match) => Number(match[1])
+      );
+      expect(totals).toHaveLength(4);
+      [5, 15, 30, 60].forEach((duration, i) => {
+        expect(
+          estimate(evidence.model, { ...images, resolution, duration }).usd,
+          `${resolution} ${duration} s`
+        ).toBeCloseTo(totals[i] ?? NaN, 9);
+        cells += 1;
+      });
+      const withReference = Number(/\$([\d.]+)/.exec(referenceRow ?? "")?.[1]);
+      expect(
+        estimate(
+          evidence.model,
+          { ...videos, resolution, duration: 5 },
+          { inputDurationSeconds: 10 }
+        ).usd,
+        `${resolution} 10 s reference + 5 s output`
+      ).toBeCloseTo(withReference, 9);
+      cells += 1;
+    }
+    expect(cells).toBe(24);
+    // "A 720p, 5 s video with image references costs $0.40."
+    expect(evidence.llmsPricing).toContain(
+      "A 720p, 5 s video with image references costs $0.40."
+    );
+    expect(estimate(evidence.model, images).usd).toBeCloseTo(0.4, 9);
+  });
+
+  it("prices the unvalidated bodies as the quote did", () => {
+    // Without reference videos the price is the output alone, whatever the
+    // images, audio, aspect ratio or prompt; an empty body is 720p, 5 s.
+    for (const { case: label, inputs, price } of evidence.unvalidated) {
+      const result = estimate(evidence.model, inputs);
+      expect(result.warnings, label).toEqual([]);
+      expect(result.usd, label).toBeCloseTo(price, 9);
+    }
+    const empty = evidence.unvalidated.find(
+      ({ case: label }) => label === "empty body"
+    );
+    expect(empty?.price).toBe(0.4);
+  });
+
+  it("fails closed on reference videos without their length", () => {
+    const result = estimate(evidence.model, { ...videos, resolution: "480p" });
+    expect(result.usd).toBe(0);
+    expect(result.warnings.join(" ")).toContain(
+      "videos bill by their length; pass costHints.inputDurationSeconds"
+    );
+    // Images and audio bill nothing, so they need no hint.
+    const free = estimate(evidence.model, {
+      ...images,
+      audios: ["https://example.com/a.mp3"],
+      resolution: "480p",
+      duration: 3,
+    });
+    expect(free.warnings).toEqual([]);
+    expect(free.usd).toBeCloseTo(0.12, 9);
+  });
+
+  it("fails closed on a duration that is not a number", () => {
+    const result = estimate(evidence.model, { duration: "5" });
+    expect(result.usd).toBe(0);
+    expect(result.warnings).toHaveLength(1);
+  });
+});

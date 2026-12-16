@@ -8430,3 +8430,186 @@ describe("WaveSpeed PixVerse V7 image-to-video", () => {
     }
   });
 });
+
+describe("WaveSpeed PixVerse V7 reference-to-video", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.pixverse.pixverseV7
+    .referenceToVideo.schema;
+  interface Quote {
+    case: string;
+    inputs: Record<string, unknown>;
+    promptRepeat?: { char: string; count: number };
+  }
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/pixverse-pixverse-v7-reference-to-video-2026-12-16.json",
+      "utf8"
+    )
+  ) as {
+    request_schema: {
+      required: string[];
+      additionalProperties: boolean;
+      "x-order-properties": string[];
+      properties: {
+        prompt: { maxLength: number };
+        images: {
+          maxItems: number;
+          items: {
+            required: string[];
+            "x-order-properties": string[];
+            properties: { type: { enum: string[]; default: string } };
+          };
+        };
+        videos: { maxItems: number };
+        audios: { maxItems: number };
+        aspect_ratio: { enum: string[]; default: string };
+        resolution: { enum: string[]; default: string };
+        duration: { minimum: number; maximum: number; default: number };
+        generate_audio_switch: { default: boolean };
+        seed: { minimum: number; maximum: number };
+      };
+    };
+    quotes: Quote[];
+    unvalidated: Quote[];
+    rejected: Quote[];
+  };
+  const catalog = evidence.request_schema;
+  const input = { prompt: "A cat slowly blinks." };
+  // The fixture stores a long probe prompt as a repeated character.
+  const body = ({ inputs, promptRepeat }: Quote) =>
+    promptRepeat
+      ? { ...inputs, prompt: promptRepeat.char.repeat(promptRepeat.count) }
+      : inputs;
+
+  it("matches the published fields, order, enums, bounds and defaults", () => {
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
+    expect(catalog.required).toEqual(["prompt"]);
+    expect(schema.parse(input)).toEqual(input);
+    expect(schema.shape.resolution.unwrap().options).toEqual(
+      catalog.properties.resolution.enum
+    );
+    expect(schema.shape.aspect_ratio.unwrap().options).toEqual(
+      catalog.properties.aspect_ratio.enum
+    );
+    const image = schema.shape.images.unwrap().element;
+    expect(Object.keys(image.shape)).toEqual(
+      catalog.properties.images.items["x-order-properties"]
+    );
+    expect(z.toJSONSchema(image).required).toEqual(
+      catalog.properties.images.items.required
+    );
+    expect(image.shape.type.unwrap().options).toEqual(
+      catalog.properties.images.items.properties.type.enum
+    );
+    expect(image.shape.type.description?.replaceAll("`", "")).toContain(
+      `WaveSpeed default: ${catalog.properties.images.items.properties.type.default}`
+    );
+    for (const key of [
+      "aspect_ratio",
+      "duration",
+      "resolution",
+      "generate_audio_switch",
+    ] as const) {
+      expect(schema.shape[key].description?.replaceAll("`", "")).toContain(
+        `WaveSpeed default: ${catalog.properties[key].default}`
+      );
+    }
+    const json = z.toJSONSchema(schema) as {
+      properties: Record<
+        string,
+        {
+          maxLength?: number;
+          maxItems?: number;
+          minimum?: number;
+          maximum?: number;
+        }
+      >;
+    };
+    expect(json.properties.prompt?.maxLength).toBe(
+      catalog.properties.prompt.maxLength
+    );
+    for (const key of ["images", "videos", "audios"] as const) {
+      expect(json.properties[key]?.maxItems, key).toBe(
+        catalog.properties[key].maxItems
+      );
+    }
+    expect(json.properties.seed?.minimum).toBe(catalog.properties.seed.minimum);
+    expect(json.properties.seed?.maximum).toBe(catalog.properties.seed.maximum);
+  });
+
+  it("accepts every quoted request and refuses what WaveSpeed refused", () => {
+    expect(evidence.quotes).toHaveLength(28);
+    for (const quote of evidence.quotes) {
+      expect(schema.safeParse(body(quote)).success, quote.case).toBe(true);
+    }
+    // The quote checks its price inputs: a sixth reference video, an
+    // off-enum resolution and a duration outside 3-60 s or not whole.
+    expect(evidence.rejected.map(({ case: label }) => label)).toEqual([
+      "6 reference videos (cat 3.0 s x6)",
+      "off-enum resolution 4k",
+      "duration 2",
+      "duration 61",
+      "duration 3.5",
+    ]);
+    for (const quote of evidence.rejected) {
+      expect(schema.safeParse(body(quote)).success, quote.case).toBe(false);
+    }
+  });
+
+  it("handles what the quote prices without checking", () => {
+    // The quote validates only duration, resolution and videos, so it priced
+    // a body with no reference, an empty body, an off-enum aspect ratio, an
+    // unknown field, 31 images, 6 audio clips, a prompt over 20,000
+    // characters and images sent as plain URLs. The published schema
+    // requires only the prompt (llms.txt's required example is prompt-only),
+    // allows no extra fields and bounds the rest.
+    expect(evidence.unvalidated.map(({ case: label }) => label)).toEqual([
+      "480p 3 s, prompt only (no reference)",
+      "empty body",
+      "off-enum aspect_ratio 2:1",
+      "unknown field image",
+      "31 reference images",
+      "6 reference audios",
+      "prompt 20,001 characters",
+      "images as plain URL strings",
+    ]);
+    const [
+      promptOnly,
+      empty,
+      aspectRatio,
+      unknownField,
+      images31,
+      audios6,
+      longPrompt,
+      plainImages,
+    ] = evidence.unvalidated;
+    expect(promptOnly && schema.safeParse(body(promptOnly)).success).toBe(true);
+    expect(catalog.additionalProperties).toBe(false);
+    expect(unknownField && schema.parse(body(unknownField))).not.toHaveProperty(
+      "image"
+    );
+    expect(longPrompt && body(longPrompt).prompt).toHaveLength(20001);
+    for (const quote of [
+      empty,
+      aspectRatio,
+      images31,
+      audios6,
+      longPrompt,
+      plainImages,
+    ]) {
+      expect(quote && schema.safeParse(body(quote)).success, quote?.case).toBe(
+        false
+      );
+    }
+  });
+
+  it("enforces the published duration range", () => {
+    const { minimum, maximum } = catalog.properties.duration;
+    for (const duration of [minimum, maximum]) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(true);
+    }
+    for (const duration of [minimum - 1, maximum + 1, 3.5]) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(false);
+    }
+  });
+});

@@ -4524,3 +4524,86 @@ export const WaveSpeedPixversePixverseV7ImageToVideoRequestSchema = z.object({
     .optional()
     .describe("Random seed, 0-2147483647. 0 or omitted picks a random seed."),
 });
+
+// pixverse/pixverse-v7/reference-to-video, from WaveSpeed's published schema
+// (/center/default/api/v1/model_schema, read 2026-12-16). Only the prompt is
+// required: the schema and llms.txt mark every reference list optional, and
+// the free quote prices a prompt-only body, so no reference rule is enforced.
+export const WaveSpeedPixversePixverseV7ReferenceToVideoRequestSchema =
+  z.object({
+    prompt: z
+      .string()
+      .max(20000)
+      .describe(
+        "Text prompt describing the video, up to 20,000 characters. Address an image by its ref_name (@name), videos as @video1, @video2 ... and audio as @audio1, @audio2 ... in the order given. Time cues such as [0.5s] or [2s-4s] place actions on the timeline."
+      ),
+    images: z
+      .array(
+        z.object({
+          image: z.string().describe("URL of the reference image."),
+          ref_name: z
+            .string()
+            .optional()
+            .describe(
+              "Name used to address this image in the prompt as @name."
+            ),
+          type: z
+            .enum(["subject", "background"])
+            .optional()
+            .describe(
+              "Whether the image is a subject or a background. WaveSpeed default: `subject`."
+            ),
+        })
+      )
+      .max(30)
+      .optional()
+      .describe(
+        "Up to 30 reference images (20 MB each) for characters, products and scenes. They do not change the price."
+      ),
+    videos: z
+      .array(z.string())
+      .max(5)
+      .optional()
+      .describe(
+        "URLs of up to 5 reference videos (50 MB each) for motion, camera movement and pacing, addressed as @video1, @video2 ... Videos longer than 30 s in total are trimmed to 30 s; their combined seconds, rounded up once, bill with the output duration."
+      ),
+    audios: z
+      .array(z.string())
+      .max(5)
+      .optional()
+      .describe(
+        "URLs of up to 5 reference audio files (15 MB each) for voice, music or sound, addressed as @audio1, @audio2 ... Audio longer than 30 s in total is trimmed to 30 s. Audio does not change the price."
+      ),
+    aspect_ratio: z
+      .enum(["auto", "16:9", "4:3", "1:1", "3:4", "9:16", "3:2", "2:3", "21:9"])
+      .optional()
+      .describe(
+        "Aspect ratio of the video; `auto` follows the references. WaveSpeed default: `auto`."
+      ),
+    resolution: z
+      .enum(["480p", "720p", "1080p", "2k"])
+      .optional()
+      .describe("Output resolution. WaveSpeed default: `720p`."),
+    duration: z
+      .number()
+      .int()
+      .min(3)
+      .max(60)
+      .optional()
+      .describe(
+        "Length of the output video in seconds, 3-60. WaveSpeed default: 5."
+      ),
+    generate_audio_switch: z
+      .boolean()
+      .optional()
+      .describe(
+        "Generate native audio (dialogue, sound effects and ambience). WaveSpeed default: true. Audio does not change the price."
+      ),
+    seed: z
+      .number()
+      .int()
+      .min(0)
+      .max(2147483647)
+      .optional()
+      .describe("Random seed, 0-2147483647. 0 or omitted picks a random seed."),
+  });

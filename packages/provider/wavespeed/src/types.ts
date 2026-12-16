@@ -60,6 +60,7 @@ import type {
   WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5PromptToSongRequestSchema,
   WaveSpeedPixversePixverseV7ImageToVideoRequestSchema,
+  WaveSpeedPixversePixverseV7ReferenceToVideoRequestSchema,
   WaveSpeedPixversePixverseV7TextToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequestSchema,
@@ -2018,6 +2019,18 @@ export interface WaveSpeedPixversePixverseV7ImageToVideoMethod {
   ): Promise<WaveSpeedPredictionResponse>;
   schema: typeof WaveSpeedPixversePixverseV7ImageToVideoRequestSchema;
 }
+export type WaveSpeedPixversePixverseV7ReferenceToVideoRequest = z.input<
+  typeof WaveSpeedPixversePixverseV7ReferenceToVideoRequestSchema
+>;
+
+/** A model submit answers at once; poll `api.v3.predictions.result`. */
+export interface WaveSpeedPixversePixverseV7ReferenceToVideoMethod {
+  (
+    request: WaveSpeedPixversePixverseV7ReferenceToVideoRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedPixversePixverseV7ReferenceToVideoRequestSchema;
+}
 export type WaveSpeedPixversePixverseV7TextToVideoRequest = z.input<
   typeof WaveSpeedPixversePixverseV7TextToVideoRequestSchema
 >;
@@ -2032,6 +2045,7 @@ export interface WaveSpeedPixversePixverseV7TextToVideoMethod {
 }
 export interface WaveSpeedPixversePixverseV7Namespace {
   imageToVideo: WaveSpeedPixversePixverseV7ImageToVideoMethod;
+  referenceToVideo: WaveSpeedPixversePixverseV7ReferenceToVideoMethod;
   textToVideo: WaveSpeedPixversePixverseV7TextToVideoMethod;
 }
 export interface WaveSpeedPixverseNamespace {

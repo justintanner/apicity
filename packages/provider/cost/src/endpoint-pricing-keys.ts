@@ -877,6 +877,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
     "openai/gpt-image-2.6-sunburst/text-to-image",
   "wavespeed POST api.v3.pixverse.pixverseV7.imageToVideo":
     "pixverse/pixverse-v7/image-to-video",
+  "wavespeed POST api.v3.pixverse.pixverseV7.referenceToVideo":
+    "pixverse/pixverse-v7/reference-to-video",
   "wavespeed POST api.v3.pixverse.pixverseV7.textToVideo":
     "pixverse/pixverse-v7/text-to-video",
   "wavespeed POST api.v3.prunaAi.pVideo2Pro.imageToVideo":

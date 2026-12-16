@@ -1,7 +1,7 @@
 {
   "name": "@apicity/firecrawl",
   "version": "0.33.5",
-  "description": "Firecrawl API provider: team credit usage.",
+  "description": "Firecrawl API provider: Alexandria data tools such as Hirebase live job search, and team credit usage.",
   "license": "MIT",
   "repository": {
     "type": "git",

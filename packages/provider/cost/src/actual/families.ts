@@ -412,6 +412,26 @@ const elevenlabs: Extractor = (exchange) => {
   return out;
 };
 
+// Firecrawl states an Alexandria answer's charge as data.creditsCost, the sum
+// over its successful calls. Credits have no single USD value: a free-plan
+// credit costs nothing, a paid plan's costs a share of its subscription.
+const firecrawl: Extractor = (exchange) => {
+  const out = blank(exchange);
+  setNumber(
+    out,
+    "credits",
+    numberAt(exchange.responseBody, "data.creditsCost"),
+    "data.creditsCost"
+  );
+  if (out.usage.credits !== undefined) {
+    warn(
+      out,
+      "data.creditsCost is Firecrawl credits, whose USD value depends on the plan, so it is not a stated charge"
+    );
+  }
+  return out;
+};
+
 const alibaba: Extractor = (exchange) => {
   const out = tokenFamily(exchange);
   const usage = findUsage(exchange.responseBody)?.usage;
@@ -814,6 +834,7 @@ const EXTRACTORS: Readonly<Record<string, Extractor>> = {
   anthropic: tokenFamily,
   elevenlabs,
   fal,
+  firecrawl,
   fireworks,
   google,
   kie,

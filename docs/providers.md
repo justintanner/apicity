@@ -45,7 +45,7 @@ table includes it so the published roster stays in one place.
 | [@apicity/nunchux](../packages/provider/nunchux)                               | Nunchux account credits, plan and rate limits                                            |
 | [@apicity/wavespeed](../packages/provider/wavespeed)                           | WaveSpeed AI media generation and prediction results                                     |
 | [@apicity/agnes](../packages/provider/agnes)                                   | Agnes AI (Sapiens AI) text-to-video generation and task results                          |
-| [@apicity/firecrawl](../packages/provider/firecrawl)                           | Firecrawl team credit usage                                                              |
+| [@apicity/firecrawl](../packages/provider/firecrawl)                           | Firecrawl Alexandria data tools (Hirebase live job search) and team credits              |
 | [@apicity/dropbox](../packages/provider/dropbox)                               | Dropbox users, files, content upload/download, and sharing                               |
 | [@apicity/dolthub](../packages/provider/dolthub)                               | DoltHub SQL execution and Dolt database management                                       |
 | [@apicity/youtube](../packages/provider/youtube)                               | YouTube Data API v3 video publishing                                                     |

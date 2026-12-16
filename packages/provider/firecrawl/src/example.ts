@@ -14,7 +14,22 @@ export interface EndpointExample {
   runByDefault: boolean;
 }
 
-const EXAMPLES: Record<string, EndpointExample> = {};
+const EXAMPLES: Record<string, EndpointExample> = {
+  "POST v2.scrape": {
+    "source": "firecrawl/scrape-hirebase-jobs-search",
+    "payload": {
+      "alexandria": {
+        "provider": "hirebase",
+        "capability": "jobs/search",
+        "options": {
+          "limit": 1
+        }
+      }
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  }
+};
 
 export default EXAMPLES;
 

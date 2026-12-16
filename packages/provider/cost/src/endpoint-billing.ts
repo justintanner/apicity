@@ -60,6 +60,20 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     ["GET v2.team.creditUsage"]
   ),
   ...rows(
+    "firecrawl",
+    {
+      kind: "metered",
+      unit: "credits",
+      reason:
+        "Each Alexandria call bills its tool's listed Firecrawl credits, stated in data.creditsCost. Hirebase: jobs/search 2 per job returned (at most limit, 1 to 100, default 10), jobs/neural-search 4 per job, jobs/get 2, jobs/lookup 2 per job found, companies/search 4 per company, companies/get 4, companies/jobs 2 per job, insights/market and insights/company 84, insights/salary-benchmark 168, resumes/embed 5; an empty page, an unknown id or a failed call bills 0. A credit's USD value depends on the plan.",
+      source: {
+        url: "https://alexandria.firecrawl.dev/agents/providers/hirebase/openapi.json",
+        asOf: "2026-12-16",
+      },
+    },
+    ["POST v2.scrape"]
+  ),
+  ...rows(
     "fal",
     {
       kind: "metered",

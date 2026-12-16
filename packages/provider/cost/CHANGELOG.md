@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Firecrawl `POST v2.scrape` is metered in Firecrawl credits (tier `expensive`), with Hirebase's per-capability credit table from its Alexandria OpenAPI, read 2026-12-16, in the billing reason: `jobs/search` 2 per job returned, at most `limit`, up to `insights/salary-benchmark` at 168. A credit has no single USD value (a free-plan credit costs nothing), so no USD estimate is quoted. `extractActual` reads a Firecrawl answer's `data.creditsCost` as `usage.credits`, with a warning instead of a stated USD charge; the recorded `jobs/search` call reads 2 credits (ac-4yfjp2).
+
 - Firecrawl `GET v2.team.creditUsage` is classified as a free team credit balance read (billing `free`, tier `cheap`) (ac-4yfjp2).
 
 - Price fal `blackforestlabs/flux-3.1/text-to-video` at the model card's list rates of $0.12/$0.22/$0.28/$0.41 per second at 720p/1080p/1440p/2160p (default 720p), read 2026-12-16; audio is included and aspect ratio does not change the price. A numeric duration prices as given; the `auto` default needs `costHints.durationSeconds`, and an unknown resolution fails closed. The card offers 50% off until 2026-12-23 at 08:00 UTC, then 25% off until 2027-01-06 at 08:00 UTC, and the pricing API reported the discounted $0.06 per second; the recorded 720p, 5 s call billed 5 units at that rate, $0.30, and the wallet dropped by exactly that. Slug `flux3p1v`, display `FLUX 3.1 Video` (ac-u4wqo2).

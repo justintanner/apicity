@@ -8307,3 +8307,126 @@ describe("WaveSpeed PixVerse V7 text-to-video", () => {
     }
   });
 });
+
+describe("WaveSpeed PixVerse V7 image-to-video", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.pixverse.pixverseV7
+    .imageToVideo.schema;
+  interface Quote {
+    case: string;
+    inputs: Record<string, unknown>;
+    promptRepeat?: { char: string; count: number };
+  }
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/pixverse-pixverse-v7-image-to-video-2026-12-16.json",
+      "utf8"
+    )
+  ) as {
+    request_schema: {
+      required: string[];
+      additionalProperties: boolean;
+      "x-order-properties": string[];
+      properties: {
+        prompt: { maxLength: number };
+        image: { type: string };
+        resolution: { enum: string[]; default: string };
+        duration: { minimum: number; maximum: number; default: number };
+        generate_audio_switch: { default: boolean };
+        seed: { minimum: number; maximum: number };
+      };
+    };
+    quotes: Quote[];
+    unvalidated: Quote[];
+    rejected: Quote[];
+  };
+  const catalog = evidence.request_schema;
+  const input = {
+    prompt: "The cat slowly blinks.",
+    image: "https://example.com/cat.jpg",
+  };
+  // The fixture stores a long probe prompt as a repeated character.
+  const body = ({ inputs, promptRepeat }: Quote) =>
+    promptRepeat
+      ? { ...inputs, prompt: promptRepeat.char.repeat(promptRepeat.count) }
+      : inputs;
+
+  it("matches the published fields, order, enums, bounds and defaults", () => {
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect([...(z.toJSONSchema(schema).required ?? [])].sort()).toEqual(
+      [...catalog.required].sort()
+    );
+    expect(schema.parse(input)).toEqual(input);
+    expect(schema.shape.resolution.unwrap().options).toEqual(
+      catalog.properties.resolution.enum
+    );
+    for (const key of [
+      "duration",
+      "resolution",
+      "generate_audio_switch",
+    ] as const) {
+      expect(schema.shape[key].description?.replaceAll("`", "")).toContain(
+        `WaveSpeed default: ${catalog.properties[key].default}`
+      );
+    }
+    const json = z.toJSONSchema(schema) as {
+      properties: Record<
+        string,
+        { maxLength?: number; minimum?: number; maximum?: number }
+      >;
+    };
+    expect(json.properties.prompt?.maxLength).toBe(
+      catalog.properties.prompt.maxLength
+    );
+    expect(json.properties.seed?.minimum).toBe(catalog.properties.seed.minimum);
+    expect(json.properties.seed?.maximum).toBe(catalog.properties.seed.maximum);
+  });
+
+  it("accepts every quoted request and refuses what WaveSpeed refused", () => {
+    expect(evidence.quotes).toHaveLength(20);
+    for (const quote of evidence.quotes) {
+      expect(schema.safeParse(body(quote)).success, quote.case).toBe(true);
+    }
+    expect(evidence.rejected).toHaveLength(4);
+    for (const quote of evidence.rejected) {
+      expect(schema.safeParse(body(quote)).success, quote.case).toBe(false);
+    }
+  });
+
+  it("handles what the quote prices without checking", () => {
+    // The quote only validates its price inputs (duration and resolution),
+    // so it priced an aspect_ratio field this model does not take, a missing
+    // image, an empty body, a prompt over the published 20,000-character
+    // limit and a negative seed. The published schema allows no extra fields,
+    // requires both prompt and image, and bounds prompt length and seed.
+    expect(evidence.unvalidated.map(({ case: label }) => label)).toEqual([
+      "unknown field aspect_ratio, 480p 3 s",
+      "missing image, 480p 3 s",
+      "empty body",
+      "prompt 20001 chars (over maxLength 20000), 480p 3 s",
+      "seed -1 (under minimum 0), 480p 3 s",
+    ]);
+    const [aspectRatio, missingImage, empty, longPrompt, negativeSeed] =
+      evidence.unvalidated;
+    expect(catalog.additionalProperties).toBe(false);
+    expect(schema.parse(aspectRatio?.inputs)).not.toHaveProperty(
+      "aspect_ratio"
+    );
+    expect(schema.safeParse(missingImage?.inputs).success).toBe(false);
+    expect(schema.safeParse(empty?.inputs).success).toBe(false);
+    expect(longPrompt && body(longPrompt).prompt).toHaveLength(20001);
+    expect(longPrompt && schema.safeParse(body(longPrompt)).success).toBe(
+      false
+    );
+    expect(schema.safeParse(negativeSeed?.inputs).success).toBe(false);
+  });
+
+  it("enforces the published duration range", () => {
+    const { minimum, maximum } = catalog.properties.duration;
+    for (const duration of [minimum, maximum]) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(true);
+    }
+    for (const duration of [minimum - 1, maximum + 1, 3.5]) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(false);
+    }
+  });
+});

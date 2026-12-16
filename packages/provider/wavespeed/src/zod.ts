@@ -4486,3 +4486,41 @@ export const WaveSpeedPixversePixverseV7TextToVideoRequestSchema = z.object({
     .optional()
     .describe("Random seed, 0-2147483647. 0 or omitted picks a random seed."),
 });
+
+// pixverse/pixverse-v7/image-to-video, from WaveSpeed's published schema
+// (/center/default/api/v1/model_schema, read 2026-12-16).
+export const WaveSpeedPixversePixverseV7ImageToVideoRequestSchema = z.object({
+  prompt: z
+    .string()
+    .max(20000)
+    .describe(
+      "Text prompt describing the video, up to 20,000 characters. Time cues such as [0.5s] or [2s-4s] place actions, camera moves, dialogue and effects on the timeline."
+    ),
+  image: z
+    .string()
+    .describe("Image to animate; the video keeps its aspect ratio."),
+  resolution: z
+    .enum(["480p", "720p", "1080p", "2k"])
+    .optional()
+    .describe("Output resolution. WaveSpeed default: `720p`."),
+  duration: z
+    .number()
+    .int()
+    .min(3)
+    .max(60)
+    .optional()
+    .describe("Length of the video in seconds, 3-60. WaveSpeed default: 5."),
+  generate_audio_switch: z
+    .boolean()
+    .optional()
+    .describe(
+      "Generate native audio (dialogue, sound effects and ambience). WaveSpeed default: true. Audio does not change the price."
+    ),
+  seed: z
+    .number()
+    .int()
+    .min(0)
+    .max(2147483647)
+    .optional()
+    .describe("Random seed, 0-2147483647. 0 or omitted picks a random seed."),
+});

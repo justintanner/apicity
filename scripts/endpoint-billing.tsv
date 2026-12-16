@@ -2024,6 +2024,7 @@ wavespeed	api.v3.openai.gptImage2p6Flare.edit	POST	metered	images		https://waves
 wavespeed	api.v3.openai.gptImage2p6Flare.textToImage	POST	metered	images		https://wavespeed.ai/models/openai/gpt-image-2.6-flare/text-to-image	2026-11-16
 wavespeed	api.v3.openai.gptImage2p6Sunburst.edit	POST	metered	images		https://wavespeed.ai/models/openai/gpt-image-2.6-sunburst/edit	2026-11-16
 wavespeed	api.v3.openai.gptImage2p6Sunburst.textToImage	POST	metered	images		https://wavespeed.ai/models/openai/gpt-image-2.6-sunburst/text-to-image	2026-11-16
+wavespeed	api.v3.pixverse.pixverseV7.imageToVideo	POST	metered	seconds		https://wavespeed.ai/models/pixverse/pixverse-v7/image-to-video	2026-12-16
 wavespeed	api.v3.pixverse.pixverseV7.textToVideo	POST	metered	seconds		https://wavespeed.ai/models/pixverse/pixverse-v7/text-to-video	2026-12-16
 wavespeed	api.v3.prunaAi.pVideo2Pro.imageToVideo	POST	metered	seconds		https://wavespeed.ai/models/pruna-ai/p-video-2-pro/image-to-video	2026-11-18
 wavespeed	api.v3.runwayml.aleph2	POST	metered	seconds		https://wavespeed.ai/models/runwayml/aleph-2	2026-11-06

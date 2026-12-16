@@ -1316,6 +1316,12 @@ export const FRONTIER = {
             dotPath: "pixverse.v7.imageToVideo",
             pricingKey: "pixverse/v7/image-to-video",
           },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.pixverse.pixverseV7.imageToVideo",
+            pricingKey: "pixverse/pixverse-v7/image-to-video",
+            note: "WaveSpeed animates an image into a 3-60 s video at 480p to 2k keeping its aspect ratio, billed per output second by resolution; audio is free.",
+          },
         ],
       },
       {

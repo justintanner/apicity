@@ -1308,6 +1308,9 @@ export const MODEL_SLUGS = {
     // Same model kie sells as pixverse-v7/text-to-video and fal as
     // pixverse/v7/text-to-video.
     "pixverse/pixverse-v7/text-to-video": "pixv7",
+    // Same model kie sells as pixverse-v7/image-to-video and fal as
+    // pixverse/v7/image-to-video.
+    "pixverse/pixverse-v7/image-to-video": "pixv7",
     "alibaba/wan-3.0/video-edit": "wan3p0",
     "alibaba/wan-3.0-prime/video-edit": "wan3p0p",
     "alibaba/wan-3.0/reference-to-video": "wan3p0",
@@ -2678,6 +2681,7 @@ export const MODEL_DISPLAY = {
     "alibaba/happywan/talking-avatar": "HappyWan Talking Avatar",
     "alibaba/happywan-prime/talking-avatar": "HappyWan Prime Talking Avatar",
     "pixverse/pixverse-v7/text-to-video": "PixVerse V7",
+    "pixverse/pixverse-v7/image-to-video": "PixVerse V7",
     "alibaba/wan-3.0/video-edit": "Wan 3.0 Edit",
     "alibaba/wan-3.0-prime/video-edit": "Wan 3.0 Edit",
     "alibaba/wan-3.0/reference-to-video": "Wan 3.0",

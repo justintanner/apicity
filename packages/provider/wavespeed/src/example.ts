@@ -1184,6 +1184,18 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.pixverse.pixverseV7.imageToVideo": {
+    "source": "wavespeed/pixverse-pixverse-v7-image-to-video",
+    "payload": {
+      "prompt": "The cat slowly blinks.",
+      "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+      "resolution": "480p",
+      "duration": 3,
+      "generate_audio_switch": false
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.pixverse.pixverseV7.textToVideo": {
     "source": "wavespeed/pixverse-pixverse-v7-text-to-video",
     "payload": {

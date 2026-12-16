@@ -6207,6 +6207,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "seconds",
       source: {
+        url: "https://wavespeed.ai/models/pixverse/pixverse-v7/image-to-video",
+        asOf: "2026-12-16",
+      },
+    },
+    ["POST api.v3.pixverse.pixverseV7.imageToVideo"]
+  ),
+  ...rows(
+    "wavespeed",
+    {
+      kind: "metered",
+      unit: "seconds",
+      source: {
         url: "https://wavespeed.ai/models/alibaba/wan-2.7/video-edit",
         asOf: "2026-11-06",
       },

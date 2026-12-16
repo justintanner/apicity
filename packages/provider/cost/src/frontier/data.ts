@@ -1594,6 +1594,12 @@ export const FRONTIER = {
             pricingKey: "alibaba/happywan/video-edit",
             note: "WaveSpeed edits a 2-45 s source at 480p, 720p or 1080p and bills the source's rounded-up seconds twice, once as input and once as output, by resolution.",
           },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.alibaba.happywanPrime.videoEdit",
+            pricingKey: "alibaba/happywan-prime/video-edit",
+            note: "WaveSpeed's Prime edit takes the same 2-45 s source and resolutions and bills the source's rounded-up seconds 1.6 times, input at 60% of the output rate plus the output, at the Prime image-to-video rates.",
+          },
         ],
       },
       {

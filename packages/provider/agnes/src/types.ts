@@ -106,6 +106,8 @@ export interface AgnesVideoTask {
   quality?: string;
   /** Unix seconds. */
   created_at?: number;
+  /** Unix seconds when rendering started; absent while the task waits. */
+  started_at?: number | null;
   /** Unix seconds once the task is terminal. */
   completed_at?: number | null;
   /** Unix seconds after which `url` stops serving the video. */

@@ -16,16 +16,16 @@ export interface EndpointExample {
 
 const EXAMPLES: Record<string, EndpointExample> = {
   "GET agnesapi": {
-    "source": "agnes/agnes-video-3-0-preview-timeout",
+    "source": "agnes/agnes-video-3-0-preview-text-to-video",
     "payload": {
-      "video_id": "task_L0ijDqRILXyvya4Qf34RaMVB8VGxfdMU",
+      "video_id": "task_7S4hK4Zd5MeOTS1NyouCMxSGHS7E7nBY",
       "model_name": "agnes-video-3.0-preview"
     },
     "tier": "expensive",
     "runByDefault": false
   },
   "POST v1.videos": {
-    "source": "agnes/agnes-video-3-0-preview-timeout",
+    "source": "agnes/agnes-video-3-0-preview-text-to-video",
     "payload": {
       "model": "agnes-video-3.0-preview",
       "prompt": "A silver car driving along a coastal road at sunset, smooth tracking shot, warm cinematic lighting.",

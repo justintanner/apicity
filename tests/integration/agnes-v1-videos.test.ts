@@ -125,9 +125,27 @@ describe("agnes v1.videos integration", () => {
     await teardownPolly(ctx);
   });
 
+  it(
+    "renders five seconds at 1080P from a prompt",
+    async () => {
+      const recording = "agnes/agnes-video-3-0-preview-text-to-video";
+      ctx = setupPolly(recording);
+
+      const { task } = await createAndQuery(recording);
+
+      expect(task).toMatchObject({
+        status: "completed",
+        seconds: "5",
+        size: "1080P",
+      });
+      expect(task.url).toMatch(/^https:\/\//);
+    },
+    TEST_TIMEOUT_MS
+  );
+
   // 2026-12-12: the task sat at `pending` for 45 min while the video queue
   // was full, then Agnes failed it with `task_failed`, "执行超时" (execution
-  // timed out), and no video. A completed render is not recorded yet.
+  // timed out), and no video.
   it(
     "reports the task Agnes failed after it timed out in the queue",
     async () => {

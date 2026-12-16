@@ -14,6 +14,9 @@ import { lastExchangeWasLive } from "./harness";
 /** tests/fixtures/cat1.jpg, 768x1024. */
 export const WAVESPEED_IMAGE =
   "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg";
+/** tests/fixtures/man.jpg, 592x608: a head-and-shoulders portrait. */
+export const WAVESPEED_MAN_IMAGE =
+  "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg";
 /** tests/fixtures/cat1-kling-o3-3s.mp4: 3.0 s, 720x960, no audio. */
 export const WAVESPEED_VIDEO =
   "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4";

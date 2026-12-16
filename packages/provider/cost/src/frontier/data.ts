@@ -997,6 +997,12 @@ export const FRONTIER = {
             pricingKey: "alibaba/happywan/text-to-video",
             note: "WaveSpeed renders 2-45 s from a prompt at 480p, 720p or 1080p in six aspect ratios, billed per output second by resolution.",
           },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.alibaba.happywanPrime.textToVideo",
+            pricingKey: "alibaba/happywan-prime/text-to-video",
+            note: "WaveSpeed's faster Prime tier takes the same prompt-only input, billed per output second by resolution at a higher rate.",
+          },
         ],
       },
       {

@@ -187,6 +187,12 @@ describe("MODEL_SLUGS", () => {
     expect(MODEL_DISPLAY.wavespeed["alibaba/happywan/video-extend"]).toBe(
       MODEL_DISPLAY.fal["alibaba/happy-wan/extend-video"]
     );
+    expect(MODEL_SLUGS.wavespeed["alibaba/happywan-prime/video-extend"]).toBe(
+      MODEL_SLUGS.fal["alibaba/happy-wan/prime/extend-video"]
+    );
+    expect(MODEL_DISPLAY.wavespeed["alibaba/happywan-prime/video-extend"]).toBe(
+      MODEL_DISPLAY.fal["alibaba/happy-wan/prime/extend-video"]
+    );
     expect(MODEL_SLUGS.wavespeed["elevenlabs/eleven-v4-turbo"]).toBe(
       MODEL_SLUGS.elevenlabs.eleven_v4_turbo
     );

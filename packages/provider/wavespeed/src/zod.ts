@@ -1220,6 +1220,13 @@ export const WaveSpeedAlibabaHappywanVideoExtendRequestSchema = z.object({
     ),
 });
 
+// alibaba/happywan-prime/video-extend publishes the same Input schema as
+// alibaba/happywan/video-extend (/center/default/api/v1/model_schema, read
+// 2026-12-16), so it reuses that shape.
+export const WaveSpeedAlibabaHappywanPrimeVideoExtendRequestSchema = z.object(
+  WaveSpeedAlibabaHappywanVideoExtendRequestSchema.shape
+);
+
 // alibaba/wan-3.0/video-edit, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02).
 export const WaveSpeedAlibabaWan3p0VideoEditRequestSchema = z.object({

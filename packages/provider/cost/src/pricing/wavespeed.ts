@@ -1000,6 +1000,36 @@ export const wavespeed: Record<string, ModelPricing> = {
     warn: editedVideoWarn("alibaba/happywan/video-extend"),
     source: source("alibaba/happywan/video-extend", "2026-12-16"),
   },
+  // base_price 140000 micros, min_price 112000, discount_rate 95 on
+  // 2026-12-16 (formula_shape 6edae3aa7713f4c7, price inputs direction,
+  // duration, resolution and video). Its llms.txt bills the requested new
+  // seconds (default 5) plus 60% of the source's length, rounded up and held
+  // to 2-45 s, for forward or backward, or 1.6 times the source's length
+  // (input at 60% plus the whole extended video as output) with direction
+  // "both". List 0.07/0.14/0.28 USD per billed second at 480p/720p/1080p, the
+  // Prime image-to-video rates. Free quotes the same day agree: the 3 s cat
+  // clip plus 2 new seconds bills 3.8 s (0.266 at 480p), 6.8 s with both
+  // (0.476); 5.06 s plus 5 bills 8.6 s (0.602), 14.6 s with both (1.022);
+  // 8.04 s plus 2 quoted 0.517999 for 0.518. The field docs cap source plus
+  // new content at 45 s, but the quote priced 3 s + 45 s as 46.8 s (3.276).
+  // generate_audio does not change the price.
+  "alibaba/happywan-prime/video-extend": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (p, hints) => {
+      const added = requestedSeconds(5)(p);
+      const input = hintInputSeconds(hints);
+      if (added === undefined || input === undefined) return undefined;
+      const held = Math.min(45, Math.max(2, Math.ceil(input)));
+      return (asString(p.direction) === "both" ? 1.6 : 0.6) * held + added;
+    },
+    select: [
+      { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
+    ],
+    rates: { "480p": 0.07, "720p": 0.14, "1080p": 0.28 },
+    warn: editedVideoWarn("alibaba/happywan-prime/video-extend"),
+    source: source("alibaba/happywan-prime/video-extend", "2026-12-16"),
+  },
   // base_price 100000 micros, discount_rate 100 on 2026-11-02. Formula:
   //   {"total_price": ($source := $min([$ceil(get_duration(video, min=1,
   //   max=15, total=15)), 15]); $output := $min([duration ? duration :

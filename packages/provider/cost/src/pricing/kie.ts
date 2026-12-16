@@ -196,6 +196,70 @@ const pixverseV7Seconds = (p: Record<string, unknown>): number | undefined => {
   return wire === undefined ? 10 : coerceSeconds(wire);
 };
 
+// Tri-state read of PixVerse V7 reference-to-video's input.video_references:
+// `false` when absent, null or empty, `true` when a non-empty array,
+// `undefined` when present but not an array, so a malformed list never prices
+// as an output-only request.
+const pixverseV7ReferenceVideos = (
+  p: Record<string, unknown>
+): boolean | undefined => {
+  const videos = asObject(p.input)?.video_references;
+  if (videos === undefined || videos === null) return false;
+  if (!Array.isArray(videos)) return undefined;
+  return videos.length > 0;
+};
+
+// PixVerse V7 reference-to-video billable seconds: "output seconds + the
+// total length of all reference videos (added together, then rounded up to a
+// whole second once), up to 90 billable seconds per request" (docs, models
+// API pricingDesc and GET /api/v1/models/{model}/price, read 2026-12-16).
+// The request carries no clip lengths, so their summed length comes from
+// costHints.inputDurationSeconds, rounded up once here; a request with
+// reference videos and no declaration fails closed. Without reference videos
+// only the output seconds bill. Reference images and audio are free.
+const PIXVERSE_V7_MAX_BILLED_SECONDS = 90;
+const pixverseV7ReferenceSeconds: SecondsResolver = (p, hints) => {
+  const output = pixverseV7Seconds(p);
+  if (output === undefined) return undefined;
+  const videos = pixverseV7ReferenceVideos(p);
+  if (videos === undefined) return undefined;
+  let input = 0;
+  if (videos) {
+    const declared = hintInputSeconds(hints);
+    if (declared === undefined) return undefined;
+    input = Math.ceil(declared);
+  }
+  return Math.min(output + input, PIXVERSE_V7_MAX_BILLED_SECONDS);
+};
+
+// Names the missing reference-video declaration, and only that: an
+// underivable output duration keeps evaluatePerUnit's generic warning.
+const pixverseV7ReferenceWarning = (
+  p: Record<string, unknown>,
+  hints?: CostHints
+): string[] => {
+  if (pixverseV7Seconds(p) === undefined) return [];
+  const key = "pixverse-v7/reference-to-video";
+  const videos = pixverseV7ReferenceVideos(p);
+  if (videos === undefined) {
+    return [
+      `kie '${key}': video_references is not an array, so the reference ` +
+        "video length cannot be counted; KIE bills output seconds plus the " +
+        "reference videos' total length. Pass the references as an array " +
+        "and declare their total length as costHints.inputDurationSeconds",
+    ];
+  }
+  if (videos && hintInputSeconds(hints) === undefined) {
+    return [
+      `kie '${key}': video_references carry no clip length in the request ` +
+        "and KIE bills output seconds plus the reference videos' total " +
+        "length (rounded up once, up to 90 s); declare that total as " +
+        "costHints.inputDurationSeconds",
+    ];
+  }
+  return [];
+};
+
 // LTX 2.5 Fast audio-to-video bills "the actual output length (which follows
 // your audio, to 0.01 s)". A wire duration (2-20, decimals allowed) is that
 // length: KIE cuts it from the start of the audio. Omitted, the video matches
@@ -2850,6 +2914,35 @@ export const kie: Record<string, ModelPricing> = {
     "2026-12-16",
     pixverseV7Seconds
   ),
+
+  // PixVerse V7 reference-to-video — the same per-second rates by
+  // input.quality, from the feed rows "pixverse-v7, Reference to Video,
+  // <quality>" (anchor https://kie.ai/pixverse-v7?model=pixverse-v7%2Freference-to-video),
+  // the models API pricingDesc, GET /api/v1/models/{model}/price and the docs,
+  // read 2026-12-16,
+  // tests/fixtures/kie-pricing-evidence/pixverse-v7-reference-to-video-2026-12-16.json.
+  // The billed seconds add the reference videos' declared total length to the
+  // output (pixverseV7ReferenceSeconds), up to 90; reference images, reference
+  // audio and generated audio are free. The same 1080p and 10 s defaults
+  // apply. Written out rather than spread from tieredVideoPage, whose
+  // ModelPricing return type has no `warn` (see wan30Video).
+  "pixverse-v7/reference-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: pixverseV7ReferenceSeconds,
+    select: [
+      {
+        name: "quality",
+        pick: (p) => asString(asObject(p.input)?.quality) ?? "1080p",
+      },
+    ],
+    rates: { "480p": 0.036, "720p": 0.071, "1080p": 0.142, "2k": 0.267 },
+    warn: pixverseV7ReferenceWarning,
+    source: pricePage(
+      "https://kie.ai/pixverse-v7?model=pixverse-v7%2Freference-to-video",
+      "2026-12-16"
+    ),
+  },
 
   // grok-imagine: 3 tiers by resolution as of the 2026-08-06 pull (1080p is
   // new; 480p and 720p both rose). Audio is always on (no toggle in the kie

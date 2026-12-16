@@ -1822,6 +1822,20 @@ export const FRONTIER = {
     entries: [
       {
         rank: 1,
+        model: "PixVerse V7",
+        creator: "PixVerse",
+        score: 1209,
+        elo: 1209,
+        endpoints: [
+          {
+            provider: "kie",
+            dotPath: "api.v1.jobs.createTask",
+            modelId: "pixverse-v7/reference-to-video",
+          },
+        ],
+      },
+      {
+        rank: 2,
         model: "HappyWan",
         creator: "Alibaba",
         score: 1197,
@@ -1869,7 +1883,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 2,
+        rank: 3,
         model: "Wan 3.0",
         creator: "Alibaba",
         score: 1169,
@@ -1934,7 +1948,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 3,
+        rank: 4,
         model: "MiniMax H3 (768p)",
         creator: "MiniMax",
         score: 1161,
@@ -1974,7 +1988,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 4,
+        rank: 5,
         model: "Dreamina Seedance 2.5",
         creator: "ByteDance Seed",
         score: 1158,
@@ -2013,7 +2027,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 5,
+        rank: 6,
         model: "Hyperflow H3",
         creator: "Video Rebirth",
         score: 1156,
@@ -2029,7 +2043,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 6,
+        rank: 7,
         model: "MAGI-2",
         creator: "Sand.ai",
         score: 1156,
@@ -2048,7 +2062,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 7,
+        rank: 8,
         model: "Dreamina Seedance 2.0",
         creator: "ByteDance Seed",
         score: 1139,
@@ -2082,7 +2096,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 8,
+        rank: 9,
         model: "Kling 4.0",
         creator: "KlingAI",
         score: 1137,

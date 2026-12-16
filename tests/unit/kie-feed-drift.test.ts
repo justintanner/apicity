@@ -1676,6 +1676,37 @@ describe("KIE feed drift", () => {
         }),
       ]);
     });
+
+    // ac-q4ait4 wraps pixverse-v7/reference-to-video. Its rows price one
+    // billed second at the same cells under their own anchor; the
+    // representative payload carries no reference video, so each row compares
+    // with its quality cell through the same pixverse-v7-quality rule.
+    it("compares PixVerse V7 reference-to-video rows with their own quality cells", async () => {
+      const rows = await rowsOf(
+        "tests/fixtures/kie-pricing-evidence/pixverse-v7-reference-to-video-2026-12-16.json"
+      );
+      expect(rows).toHaveLength(4);
+      const result = await reportFor(rows);
+      expect(result.compared).toBe(4);
+      expect(result.same).toBe(4);
+      expect(result.differ).toEqual([]);
+      expect(result.notCompared).toEqual([]);
+
+      const moved = await reportFor(
+        rows.map((row) =>
+          row.modelDescription === "pixverse-v7, Reference to Video, 2K"
+            ? { ...row, creditPrice: "60", usdPrice: "0.300" }
+            : row
+        )
+      );
+      expect(moved.differ).toEqual([
+        expect.objectContaining({
+          key: "pixverse-v7/reference-to-video",
+          variant: "2k",
+          tableUsd: 0.267,
+        }),
+      ]);
+    });
   });
 
   // Kie Image Upscale bills one tier by output pixels, which the request

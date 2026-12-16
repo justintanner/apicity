@@ -410,6 +410,7 @@ export const KIE_MEDIA_MODELS = [
   // PixVerse V7. Docs under https://docs.kie.ai/market/pixverse/.
   "pixverse-v7/text-to-video",
   "pixverse-v7/image-to-video",
+  "pixverse-v7/reference-to-video",
   "minimax-h3/text-to-video",
   "minimax-h3/image-to-video",
   "minimax-h3/reference-to-video",
@@ -8518,6 +8519,139 @@ export const PixverseV7ImageToVideoRequestSchema = z.object({
   input: PixverseV7ImageToVideoInputSchema,
 });
 
+// PixVerse V7 reference-to-video ("Fusion"). Docs:
+// https://docs.kie.ai/market/pixverse/v7-reference-to-video (read 2026-12-16;
+// the free GET /api/v1/models/pixverse-v7/reference-to-video/schema matches).
+// The prompt (1-20,000 characters) is the only field the spec marks required,
+// and the docs add that a request needs at least one image or video
+// reference; audio references are optional extras. Each reference is an
+// object with its URL and an optional ref_name, which the prompt calls as `@`
+// + the name followed by a space; names must be unique across all three
+// lists. The per-file limits (sizes, 3-30 s clips, 30 s of video and 30 s of
+// audio in total) are documented only, since the request carries no lengths.
+// aspect_ratio adds `auto` to text-to-video's eight ratios, default 16:9;
+// duration, quality and generate_audio_switch match text-to-video. KIE bills
+// per second at the selected quality: the output duration plus the summed
+// length of the reference videos (rounded up once), up to 90 billed seconds.
+// Reference images, reference audio and generated audio are free.
+const PixverseV7RefNameSchema = z
+  .string()
+  .optional()
+  .describe(
+    "Optional name to call this reference in the prompt as `@` + the name, followed by a space; unique across all references in the request"
+  );
+
+export const PixverseV7ReferenceToVideoInputSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .max(20000)
+    .describe(
+      "How to use each reference, calling it as `@` + its ref_name followed by a space (1-20,000 characters)"
+    ),
+  image_references: z
+    .array(
+      z.object({
+        image_url: z
+          .string()
+          .url()
+          .describe(
+            "Reference image URL (HTTP or HTTPS; JPG, JPEG, PNG or WebP, at most 10 MB, each side at most 4,096 px)"
+          ),
+        ref_name: PixverseV7RefNameSchema,
+      })
+    )
+    .max(30)
+    .optional()
+    .describe(
+      "Reference images, up to 30, for how subjects and scenes look; free. A request needs at least one image or video reference"
+    ),
+  video_references: z
+    .array(
+      z.object({
+        video_url: z
+          .string()
+          .url()
+          .describe(
+            "Reference video URL (HTTP or HTTPS; MP4 or MOV, 3-30 s, at most 50 MB, each side at most 1,920 px)"
+          ),
+        ref_name: PixverseV7RefNameSchema,
+      })
+    )
+    .max(5)
+    .optional()
+    .describe(
+      "Reference videos, up to 5 and 30 s in total, for camera movement and motion. Their summed length, rounded up once, is billed on top of the output, up to 90 billed seconds. A request needs at least one image or video reference"
+    ),
+  audio_references: z
+    .array(
+      z.object({
+        audio_url: z
+          .string()
+          .url()
+          .describe(
+            "Reference audio URL (HTTP or HTTPS; MP3, M4A or WAV, 3-30 s, at most 15 MB)"
+          ),
+        ref_name: PixverseV7RefNameSchema,
+      })
+    )
+    .max(5)
+    .optional()
+    .describe(
+      "Optional reference audio clips, up to 5 and 30 s in total, to set the rhythm; free. Use with at least one image or video reference"
+    ),
+  aspect_ratio: z
+    .enum(["auto", "16:9", "4:3", "3:2", "21:9", "1:1", "9:16", "3:4", "2:3"])
+    .default("16:9")
+    .describe("Output aspect ratio; auto lets the model choose (default 16:9)"),
+  duration: PixverseV7DurationSchema.describe(
+    "Output length in whole seconds, 3-60 (default 10), not counting reference videos; billed per second"
+  ),
+  quality: PixverseV7DefaultQualitySchema,
+  generate_audio_switch: PixverseV7AudioSchema,
+});
+
+export const PixverseV7ReferenceToVideoRequestSchema = z
+  .object({
+    model: z.literal("pixverse-v7/reference-to-video"),
+    callBackUrl: z.string().url().optional(),
+    input: PixverseV7ReferenceToVideoInputSchema,
+  })
+  .superRefine((v, ctx) => {
+    const { image_references, video_references, audio_references } = v.input;
+    if (!image_references?.length && !video_references?.length) {
+      ctx.addIssue({
+        code: "custom",
+        message:
+          "pixverse-v7/reference-to-video needs at least one image_references or video_references entry",
+        path: ["input"],
+      });
+    }
+    // Upstream: names "must be unique across all references in the request",
+    // so an `@name` in the prompt points at one reference. Unnamed references
+    // are not compared.
+    const seen = new Set<string>();
+    const lists = [
+      ["image_references", image_references],
+      ["video_references", video_references],
+      ["audio_references", audio_references],
+    ] as const;
+    for (const [field, list] of lists) {
+      for (const [index, reference] of (list ?? []).entries()) {
+        const refName = reference.ref_name;
+        if (refName === undefined) continue;
+        if (seen.has(refName)) {
+          ctx.addIssue({
+            code: "custom",
+            message: `pixverse-v7/reference-to-video requires unique ref_name values across all references (duplicate: ${refName})`,
+            path: ["input", field, index, "ref_name"],
+          });
+        }
+        seen.add(refName);
+      }
+    }
+  });
+
 export const MiniMaxH3TextToVideoInputSchema = z
   .object({
     prompt: MiniMaxH3PromptSchema,
@@ -12172,6 +12306,7 @@ export const MediaGenerationRequestSchema = z.union([
   PixverseV6MaxImageToVideoRequestSchema,
   PixverseV7TextToVideoRequestSchema,
   PixverseV7ImageToVideoRequestSchema,
+  PixverseV7ReferenceToVideoRequestSchema,
   MiniMaxH3TextToVideoRequestSchema,
   MiniMaxH3ImageToVideoRequestSchema,
   MiniMaxH3ReferenceToVideoRequestSchema,
@@ -13346,6 +13481,20 @@ export type PixverseV7ImageToVideoRequest = z.input<
 export type PixverseV7ImageToVideoRequestInput = PixverseV7ImageToVideoRequest;
 export type PixverseV7ImageToVideoParsedRequest = z.output<
   typeof PixverseV7ImageToVideoRequestSchema
+>;
+export type PixverseV7ReferenceToVideoInput = z.input<
+  typeof PixverseV7ReferenceToVideoInputSchema
+>;
+export type PixverseV7ReferenceToVideoParsedInput = z.output<
+  typeof PixverseV7ReferenceToVideoInputSchema
+>;
+export type PixverseV7ReferenceToVideoRequest = z.input<
+  typeof PixverseV7ReferenceToVideoRequestSchema
+>;
+export type PixverseV7ReferenceToVideoRequestInput =
+  PixverseV7ReferenceToVideoRequest;
+export type PixverseV7ReferenceToVideoParsedRequest = z.output<
+  typeof PixverseV7ReferenceToVideoRequestSchema
 >;
 export type PixverseV6MaxTaskResultJson = z.infer<
   typeof PixverseV6MaxTaskResultJsonSchema

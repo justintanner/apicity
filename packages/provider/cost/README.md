@@ -500,10 +500,12 @@ when any are passed, at International rates of 0.05 USD/s (480P), 0.10 USD/s
 length in 2–45 s, so an estimate needs `costHints.durationSeconds`. A reference
 video needs `costHints.inputDurationSeconds` and fails closed above 45 s.
 `happywan-prime`, the fast version, bills the same seconds at its own
-International rates: output at 0.068 USD/s (480P), 0.14 USD/s (720P), or 0.28
-USD/s (1080P), and reference-video input at a lower 0.0408, 0.084, or 0.168
-USD/s. China (Beijing) and Global publish a lower per-second column for both
-models that this table does not quote.
+International rates: output at 0.068 USD/s (480P), 0.14 USD/s (720P), 0.28
+USD/s (1080P), 0.51 USD/s (4K), or 0.59 USD/s (4K with `dynamic_range:
+"hdr"`), and reference-video input at a lower 0.0408, 0.084, 0.168, or 0.31
+USD/s (4K, either dynamic range). HDR below 4K, or 4K on `happywan`, has no
+published rate and fails closed. China (Beijing) and Global publish a lower
+per-second column for both models that this table does not quote.
 
 The fal Seedance entries bill the clips' frames (24 per declared second) at
 the output's size, then multiply the whole count by 0.6. A clip length under

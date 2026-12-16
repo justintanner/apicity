@@ -701,8 +701,214 @@ describe("Alibaba Zod schema validation", () => {
             parameters: { reference_task_type: "auto", output_format: "mov" },
           }).success
         ).toBe(true);
+
+        // Shared HappyWan rules: sdr is the default dynamic range, hdr and
+        // the UHD / DCI ratios need 4K, and extend keeps ratio adaptive.
+        expect(
+          parse({
+            model,
+            input: { prompt: "hi" },
+            parameters: { resolution: "1080P", dynamic_range: "sdr" },
+          }).success
+        ).toBe(true);
+        expect(
+          parse({
+            model,
+            input: { prompt: "hi" },
+            parameters: { resolution: "1080P", dynamic_range: "hdr" },
+          }).success
+        ).toBe(false);
+        for (const ratio of ["UHD", "DCI"] as const) {
+          expect(
+            parse({
+              model,
+              input: { prompt: "hi" },
+              parameters: { ratio },
+            }).success
+          ).toBe(false);
+        }
+        expect(
+          parse({
+            model,
+            input: {
+              media: [
+                {
+                  type: "reference_video",
+                  url: "https://example.com/clip.mp4",
+                },
+              ],
+            },
+            parameters: { reference_task_type: "extend", ratio: "16:9" },
+          }).success
+        ).toBe(false);
+        expect(
+          parse({
+            model,
+            input: {
+              media: [
+                {
+                  type: "reference_video",
+                  url: "https://example.com/clip.mp4",
+                },
+              ],
+            },
+            parameters: { reference_task_type: "extend", ratio: "adaptive" },
+          }).success
+        ).toBe(true);
       }
     );
+
+    it("should accept 4K, HDR, and the UHD / DCI ratios on happywan-prime only", () => {
+      const parse = (value: unknown) =>
+        AlibabaVideoSynthesisRequestSchema.safeParse(value);
+      const issueMessages = (value: unknown) => {
+        const result = parse(value);
+        return result.success ? [] : result.error.issues.map((i) => i.message);
+      };
+
+      // The recorded call: text-to-video at 4K, dynamic range omitted (sdr).
+      expect(
+        parse({
+          model: "happywan-prime",
+          input: { prompt: "A red cube rotates" },
+          parameters: { resolution: "4K", duration: 2 },
+        }).success
+      ).toBe(true);
+      for (const parameters of [
+        { resolution: "4K", dynamic_range: "hdr" },
+        { resolution: "4K", dynamic_range: "sdr", ratio: "UHD" },
+        { resolution: "4K", dynamic_range: "hdr", ratio: "DCI" },
+        { resolution: "4K", ratio: "9:16", output_format: "mp4" },
+      ] as const) {
+        expect(
+          parse({
+            model: "happywan-prime",
+            input: { prompt: "hi" },
+            parameters,
+          }).success
+        ).toBe(true);
+      }
+      // 4K reference-to-video keeps the standard ratios and UHD / DCI.
+      expect(
+        parse({
+          model: "happywan-prime",
+          input: {
+            prompt: "hi",
+            media: [
+              { type: "reference_image", url: "https://example.com/r.png" },
+            ],
+          },
+          parameters: { resolution: "4K", ratio: "DCI" },
+        }).success
+      ).toBe(true);
+      // 4K image-to-video keeps the standard ratios only.
+      const firstFrame = {
+        prompt: "hi",
+        media: [
+          { type: "first_frame" as const, url: "https://example.com/a.jpg" },
+        ],
+      };
+      expect(
+        parse({
+          model: "happywan-prime",
+          input: firstFrame,
+          parameters: { resolution: "4K", ratio: "16:9" },
+        }).success
+      ).toBe(true);
+      for (const ratio of ["UHD", "DCI"] as const) {
+        expect(
+          issueMessages({
+            model: "happywan-prime",
+            input: firstFrame,
+            parameters: { resolution: "4K", ratio },
+          })
+        ).toEqual([
+          "happywan image-to-video (first_frame or last_frame) does not support ratio UHD or DCI",
+        ]);
+      }
+
+      expect(
+        issueMessages({
+          model: "happywan-prime",
+          input: { prompt: "hi" },
+          parameters: { resolution: "4K", output_format: "mov" },
+        })
+      ).toEqual(["resolution 4K requires output_format mp4"]);
+      expect(
+        issueMessages({
+          model: "happywan-prime",
+          input: { prompt: "hi" },
+          parameters: { resolution: "720P", dynamic_range: "hdr" },
+        })
+      ).toEqual(["dynamic_range hdr requires resolution 4K"]);
+      expect(
+        issueMessages({
+          model: "happywan-prime",
+          input: { prompt: "hi" },
+          parameters: { resolution: "1080P", ratio: "UHD" },
+        })
+      ).toEqual(["ratio UHD and DCI require resolution 4K"]);
+      expect(
+        parse({
+          model: "happywan-prime",
+          input: { prompt: "hi" },
+          parameters: { resolution: "4K", dynamic_range: "bogus" },
+        }).success
+      ).toBe(false);
+
+      // Every other listed model keeps rejecting 4K and dynamic_range.
+      expect(
+        issueMessages({
+          model: "happywan",
+          input: { prompt: "hi" },
+          parameters: { resolution: "4K" },
+        })
+      ).toEqual(["4K resolution is only supported by happywan-prime"]);
+      for (const model of [
+        "wan3.0-video",
+        "wan3.0-video-prime",
+        "wan2.7-videoedit",
+        "happyhorse-1.0-video-edit",
+      ]) {
+        const input =
+          model === "wan3.0-video" || model === "wan3.0-video-prime"
+            ? { prompt: "hi" }
+            : {
+                prompt: "hi",
+                media: [{ type: "video", url: "https://example.com/v.mp4" }],
+              };
+        expect(
+          issueMessages({ model, input, parameters: { resolution: "4K" } })
+        ).toContain("4K resolution is only supported by happywan-prime");
+        expect(
+          issueMessages({
+            model,
+            input,
+            parameters: { dynamic_range: "sdr" },
+          })
+        ).toContain(
+          "dynamic_range is only supported by happywan and happywan-prime"
+        );
+      }
+      expect(
+        issueMessages({
+          model: "wan2.7-i2v",
+          input: {
+            media: [{ type: "first_frame", url: "https://example.com/a.jpg" }],
+          },
+          parameters: { resolution: "4K" },
+        })
+      ).toContain("4K resolution is only supported by happywan-prime");
+
+      // Alias ids stay open for 4K and dynamic_range.
+      expect(
+        parse({
+          model: "wan3.1-video",
+          input: { prompt: "hi" },
+          parameters: { resolution: "4K", dynamic_range: "hdr" },
+        }).success
+      ).toBe(true);
+    });
 
     it("should enforce happyhorse-1.0-video-edit input, media, and parameter rules", () => {
       const validVideo = {

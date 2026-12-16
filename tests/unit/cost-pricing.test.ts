@@ -359,6 +359,20 @@ describe("PRICING data", () => {
     expect(t2vMinimal.usd).toBeCloseTo(0.1, 10);
     expect(t2vMinimal.warnings).toEqual([]);
 
+    // 4K and HDR are happywan-prime only, so plain happywan fails closed.
+    for (const parameters of [
+      { resolution: "4K", duration: 2 },
+      { resolution: "1080P", dynamic_range: "hdr", duration: 2 },
+    ]) {
+      const unpublished = computeEstimate({
+        provider: "alibaba",
+        baseURL: intlBase,
+        payload: { model: "happywan", input: { prompt: "hi" }, parameters },
+      });
+      expect(unpublished.usd).toBe(0);
+      expect(unpublished.warnings.join(" ")).toContain("no rate for variant");
+    }
+
     const withAudio = computeEstimate({
       provider: "alibaba",
       baseURL: intlBase,
@@ -506,10 +520,16 @@ describe("PRICING data", () => {
     expect(PRICING.alibaba["happywan-prime"]).toMatchObject({
       kind: "perUnit",
       unit: "seconds",
-      rates: { "480P": 0.068, "720P": 0.14, "1080P": 0.28 },
+      rates: {
+        "480P": 0.068,
+        "720P": 0.14,
+        "1080P": 0.28,
+        "4K": 0.51,
+        "4K|hdr": 0.59,
+      },
       source: {
         url: "https://www.alibabacloud.com/help/en/model-studio/happywan-prime",
-        asOf: "2026-12-14",
+        asOf: "2026-12-16",
       },
     });
 
@@ -594,6 +614,56 @@ describe("PRICING data", () => {
       parameters: { resolution: "480P", duration: 2 },
     });
     expect(malformedMedia.usd).toBe(0);
+
+    // The recorded 4K call: text-to-video, 2 s, dynamic range omitted (sdr).
+    const fourK = estimate({
+      input: { prompt: "A red cube rotates" },
+      parameters: { resolution: "4K", duration: 2 },
+    });
+    expect(fourK.usd).toBeCloseTo(1.02, 10);
+    expect(fourK.breakdown).toEqual({
+      units: 2,
+      unit: "seconds",
+      perUnitUsd: 0.51,
+    });
+    expect(fourK.warnings).toEqual([]);
+    expect(
+      estimate({
+        input: { prompt: "hi" },
+        parameters: { resolution: "4K", dynamic_range: "sdr", duration: 2 },
+      }).usd
+    ).toBeCloseTo(1.02, 10);
+    // 4K HDR output is $0.59/s; reference-video input stays at $0.31/s.
+    expect(
+      estimate({
+        input: { prompt: "hi" },
+        parameters: { resolution: "4K", dynamic_range: "hdr", duration: 2 },
+      }).usd
+    ).toBeCloseTo(1.18, 10);
+    const hdrWithVideo = estimate(
+      {
+        ...withVideo,
+        parameters: { resolution: "4K", dynamic_range: "hdr", duration: 2 },
+      },
+      { inputDurationSeconds: 4 }
+    );
+    expect(hdrWithVideo.usd).toBeCloseTo(1.18 + 1.24, 10);
+    expect(hdrWithVideo.breakdown?.extraUsd).toBeCloseTo(1.24, 10);
+    expect(
+      estimate(
+        { ...withVideo, parameters: { resolution: "4K", duration: 2 } },
+        { inputDurationSeconds: 4 }
+      ).usd
+    ).toBeCloseTo(1.02 + 1.24, 10);
+    // HDR exists at 4K only, so an HDR cell below 4K fails closed.
+    const hdr1080 = estimate({
+      input: { prompt: "hi" },
+      parameters: { resolution: "1080P", dynamic_range: "hdr", duration: 2 },
+    });
+    expect(hdr1080.usd).toBe(0);
+    expect(hdr1080.warnings.join(" ")).toContain(
+      "no rate for variant '1080P|hdr'"
+    );
 
     const mainland = computeEstimate({
       provider: "alibaba",

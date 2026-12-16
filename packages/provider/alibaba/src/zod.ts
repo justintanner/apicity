@@ -86,7 +86,8 @@ export const AlibabaChatRequestSchema = z.object({
 //   - happyhorse-1.0-video-edit accepts one video plus reference images.
 //   - happywan (all-in-one) and its fast version happywan-prime accept
 //     prompt-only text-to-video, first/last frames, reference media, edit,
-//     and extend for -1 or 2-45 s.
+//     and extend for -1 or 2-45 s. happywan-prime alone adds 4K output, with
+//     an HDR dynamic range and the UHD (16:9) and DCI (17:9) ratios at 4K.
 //
 // Per-model business rules (required/allowed media, parameter applicability,
 // duration caps) are enforced via outer .refine() so the inner field shapes
@@ -199,6 +200,10 @@ const isHappyHorseVideoEditModel = (model: string): boolean =>
 const isHappyWanModel = (model: string): boolean =>
   model === "happywan" || model === "happywan-prime";
 
+// Alias ids stay open: upstream decides which new fields and values they take.
+const isListedVideoModel = (model: string): boolean =>
+  (VIDEO_SYNTHESIS_MODELS as readonly string[]).includes(model);
+
 export const AlibabaVideoSynthesisModelSchema = z
   .enum(VIDEO_SYNTHESIS_MODELS)
   .or(AlibabaVideoSynthesisModelAliasSchema);
@@ -214,9 +219,23 @@ export const AlibabaVideoSynthesisInputSchema = z.object({
 });
 
 export const AlibabaVideoSynthesisParametersSchema = z.object({
-  resolution: z.enum(["480P", "720P", "1080P"]).optional(),
+  // 4K is happywan-prime only (10-bit H.265/HEVC output).
+  resolution: z.enum(["480P", "720P", "1080P", "4K"]).optional(),
+  // HappyWan only; `hdr` needs resolution 4K. Defaults to `sdr`.
+  dynamic_range: z.enum(["sdr", "hdr"]).optional(),
+  // UHD (16:9) and DCI (17:9) frames exist at 4K only.
   ratio: z
-    .enum(["adaptive", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"])
+    .enum([
+      "adaptive",
+      "21:9",
+      "16:9",
+      "4:3",
+      "1:1",
+      "3:4",
+      "9:16",
+      "UHD",
+      "DCI",
+    ])
     .optional(),
   // HappyWan allows -1 or 2-45 s. Wan 3.0 stays at 2-30 via its refine.
   duration: z
@@ -830,13 +849,84 @@ export const AlibabaVideoSynthesisRequestSchema = VideoSynthesisRequest.refine(
     }
   )
   .refine(
+    (v) => {
+      if (!isHappyWanModel(v.model)) return true;
+      if (v.parameters?.reference_task_type !== "extend") return true;
+      const ratio = v.parameters.ratio;
+      return ratio === undefined || ratio === "adaptive";
+    },
+    {
+      message: "happywan extend requires ratio adaptive",
+      path: ["parameters", "ratio"],
+    }
+  )
+  .refine(
+    (v) =>
+      v.parameters?.resolution !== "4K" ||
+      v.model === "happywan-prime" ||
+      !isListedVideoModel(v.model),
+    {
+      message: "4K resolution is only supported by happywan-prime",
+      path: ["parameters", "resolution"],
+    }
+  )
+  .refine(
+    (v) =>
+      v.parameters?.dynamic_range === undefined ||
+      isHappyWanModel(v.model) ||
+      !isListedVideoModel(v.model),
+    {
+      message: "dynamic_range is only supported by happywan and happywan-prime",
+      path: ["parameters", "dynamic_range"],
+    }
+  )
+  .refine(
+    (v) =>
+      v.parameters?.dynamic_range !== "hdr" || v.parameters.resolution === "4K",
+    {
+      message: "dynamic_range hdr requires resolution 4K",
+      path: ["parameters", "dynamic_range"],
+    }
+  )
+  .refine(
+    (v) =>
+      (v.parameters?.ratio !== "UHD" && v.parameters?.ratio !== "DCI") ||
+      v.parameters.resolution === "4K",
+    {
+      message: "ratio UHD and DCI require resolution 4K",
+      path: ["parameters", "ratio"],
+    }
+  )
+  .refine(
+    (v) => {
+      if (!isHappyWanModel(v.model)) return true;
+      const ratio = v.parameters?.ratio;
+      if (ratio !== "UHD" && ratio !== "DCI") return true;
+      return !(v.input.media ?? []).some(
+        (m) => m.type === "first_frame" || m.type === "last_frame"
+      );
+    },
+    {
+      message:
+        "happywan image-to-video (first_frame or last_frame) does not support ratio UHD or DCI",
+      path: ["parameters", "ratio"],
+    }
+  )
+  .refine(
+    (v) =>
+      v.parameters?.resolution !== "4K" || v.parameters.output_format !== "mov",
+    {
+      message: "resolution 4K requires output_format mp4",
+      path: ["parameters", "output_format"],
+    }
+  )
+  .refine(
     (v) =>
       isHappyWanModel(v.model) ||
       (v.parameters?.reference_task_type === undefined &&
         v.parameters?.return_last_frame === undefined &&
         v.parameters?.output_format === undefined) ||
-      // Alias ids stay open: upstream decides which new fields they take.
-      !(VIDEO_SYNTHESIS_MODELS as readonly string[]).includes(v.model),
+      !isListedVideoModel(v.model),
     {
       message:
         "reference_task_type, return_last_frame, and output_format are only supported by happywan and happywan-prime",

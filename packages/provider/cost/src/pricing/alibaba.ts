@@ -34,7 +34,7 @@ const happyWanVideoSource = {
 };
 const happyWanPrimeVideoSource = {
   url: "https://www.alibabacloud.com/help/en/model-studio/happywan-prime",
-  asOf: "2026-12-14",
+  asOf: "2026-12-16",
 };
 
 // Speech synthesis — Qwen-Audio-TTS Flash (`qwen-audio-3.1-tts-flash`) over
@@ -195,7 +195,10 @@ const wan30Video = (
 
 // HappyWan (`happywan`, `happywan-prime`) bills output seconds, plus
 // reference-video seconds when any are passed, at rates set by the output
-// resolution. Omitted duration means -1 (the model picks a length in
+// resolution and dynamic range. The variant key is the resolution, plus
+// `|hdr` for an HDR request; `sdr` is the default and adds nothing, so a
+// cell that is not published (HDR below 4K, 4K on `happywan`) fails closed.
+// Omitted duration means -1 (the model picks a length in
 // [2, 45]). `happywan` bills both sides at one rate, so the input seconds join
 // the units. `happywan-prime` bills input video at its own lower rate, so the
 // input side is the exact `extra`. International (Singapore) is the bundled
@@ -226,6 +229,18 @@ const happyWanHasVideoRef = (p: Record<string, unknown>): boolean => {
 
 const happyWanResolution = (p: Record<string, unknown>): string =>
   asString(asObject(p.parameters)?.resolution) ?? "1080P";
+
+const happyWanDynamicRange = (
+  p: Record<string, unknown>
+): string | undefined => {
+  const range = asObject(p.parameters)?.dynamic_range;
+  return range === undefined || range === "sdr" ? undefined : String(range);
+};
+
+const happyWanVariant = (p: Record<string, unknown>): string =>
+  [happyWanResolution(p), happyWanDynamicRange(p)]
+    .filter((v): v is string => v !== undefined)
+    .join("|");
 
 // Reference-video seconds billed beside the output: 0 without a
 // reference_video, undefined (fail closed) for a malformed media list or for
@@ -261,7 +276,7 @@ const happyWanVideo = (
     : {
         extra: (p: Record<string, unknown>, hints?: CostHints) => {
           const input = happyWanInputSeconds(p, hints);
-          const rate = inputRates[happyWanResolution(p)];
+          const rate = inputRates[happyWanVariant(p)];
           return input === undefined || rate === undefined
             ? undefined
             : input * rate;
@@ -300,7 +315,10 @@ const happyWanVideo = (
     }
     return warnings;
   },
-  select: [{ name: "resolution", required: true, pick: happyWanResolution }],
+  select: [
+    { name: "resolution", required: true, pick: happyWanResolution },
+    { name: "dynamic_range", pick: happyWanDynamicRange },
+  ],
   rates,
   source,
 });
@@ -454,14 +472,22 @@ export const alibaba: Record<string, ModelPricing> = {
   // Video — HappyWan Prime (`happywan-prime`, the fast version),
   // International (Singapore) list rates per second: output video at the
   // first table, reference-video input at the second, both by the output
-  // resolution. China (Beijing) and the Global regions publish 0.0636 /
-  // 0.127199 / 0.254399 output and 0.03816 / 0.076319 / 0.152639 input, which
-  // this table does not quote.
+  // resolution and dynamic range (4K alone offers HDR; its input rate equals
+  // 4K SDR). China (Beijing) and the Global regions publish 0.0636 /
+  // 0.127199 / 0.254399 / 0.466398 / 0.537065 output and 0.03816 / 0.076319
+  // / 0.152639 / 0.279839 / 0.279839 input at 480P / 720P / 1080P / 4K / 4K
+  // HDR, which this table does not quote.
   "happywan-prime": happyWanVideo(
     "happywan-prime",
-    { "480P": 0.068, "720P": 0.14, "1080P": 0.28 },
+    { "480P": 0.068, "720P": 0.14, "1080P": 0.28, "4K": 0.51, "4K|hdr": 0.59 },
     happyWanPrimeVideoSource,
-    { "480P": 0.0408, "720P": 0.084, "1080P": 0.168 }
+    {
+      "480P": 0.0408,
+      "720P": 0.084,
+      "1080P": 0.168,
+      "4K": 0.31,
+      "4K|hdr": 0.31,
+    }
   ),
 
   // Speech recognition — Fun-ASR-Realtime over the inference WebSocket,

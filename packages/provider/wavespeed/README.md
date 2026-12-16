@@ -31,7 +31,7 @@ const wavespeed = createWaveSpeed({ apiKey: process.env.WAVESPEED_API_KEY! });
 
 ## API Reference
 
-122 endpoints across 18 groups. Each method mirrors an upstream URL path.
+123 endpoints across 19 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -1920,6 +1920,25 @@ The optional `background` defaults to `opaque`. Use `auto` to let the model choo
 
 ```typescript
 const res = await wavespeed.api.v3.openai.gptImage2p6Sunburst.textToImage({ /* ... */ });
+```
+
+Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)
+
+</details>
+
+### pixverse
+
+<details>
+<summary><code>POST</code> <b><code>wavespeed.api.v3.pixverse.pixverseV7.textToVideo</code></b></summary>
+
+<code>POST https://api.wavespeed.ai/api/v3/pixverse/pixverse-v7/text-to-video</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://wavespeed.ai/models/pixverse/pixverse-v7/text-to-video)
+
+```typescript
+const res = await wavespeed.api.v3.pixverse.pixverseV7.textToVideo({ /* ... */ });
 ```
 
 Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)

@@ -1178,6 +1178,48 @@ export const WaveSpeedAlibabaHappywanPrimeReferenceToVideoRequestSchema = z
     { message: "Supply at least one reference image, video or audio clip." }
   );
 
+// alibaba/happywan/video-extend, from WaveSpeed's published schema
+// (/center/default/api/v1/model_schema, read 2026-12-16). The prompt's
+// 5,000-character cap comes from its field description.
+export const WaveSpeedAlibabaHappywanVideoExtendRequestSchema = z.object({
+  prompt: z
+    .string()
+    .max(5000)
+    .describe(
+      "Describe the new scene content, action and camera movement. At most 5,000 characters."
+    ),
+  video: z
+    .string()
+    .describe(
+      "URL of the source video, at least 2 s long. Forward extension is guided by up to its last 45 s, backward by up to its first 45 s."
+    ),
+  direction: z
+    .enum(["forward", "backward", "both"])
+    .optional()
+    .describe(
+      "Where the new content goes: `forward` after the source, `backward` before it, or `both` around it. WaveSpeed default: `forward`."
+    ),
+  resolution: z
+    .enum(["480p", "720p", "1080p"])
+    .optional()
+    .describe("Resolution of the video. WaveSpeed default: `720p`."),
+  duration: z
+    .number()
+    .int()
+    .min(2)
+    .max(45)
+    .optional()
+    .describe(
+      "Seconds of new content, 2-45; with `both`, the total for both sides. The source's rounded-up length plus this value must not exceed 45 s. WaveSpeed default: 5."
+    ),
+  generate_audio: z
+    .boolean()
+    .optional()
+    .describe(
+      "Generate audio for the new content. WaveSpeed default: true. Audio does not change the price."
+    ),
+});
+
 // alibaba/wan-3.0/video-edit, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02).
 export const WaveSpeedAlibabaWan3p0VideoEditRequestSchema = z.object({

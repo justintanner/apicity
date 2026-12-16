@@ -11,6 +11,7 @@ import type {
   WaveSpeedAlibabaHappywanReferenceToVideoRequestSchema,
   WaveSpeedAlibabaHappywanTextToVideoRequestSchema,
   WaveSpeedAlibabaHappywanVideoEditRequestSchema,
+  WaveSpeedAlibabaHappywanVideoExtendRequestSchema,
   WaveSpeedAlibabaWan2p7VideoEditRequestSchema,
   WaveSpeedAlibabaWan3p0ImageToVideoRequestSchema,
   WaveSpeedAlibabaWan3p0ImageToVideoSpicyRequestSchema,
@@ -400,11 +401,24 @@ export interface WaveSpeedAlibabaHappywanReferenceToVideoMethod {
   ): Promise<WaveSpeedPredictionResponse>;
   schema: typeof WaveSpeedAlibabaHappywanReferenceToVideoRequestSchema;
 }
+export type WaveSpeedAlibabaHappywanVideoExtendRequest = z.input<
+  typeof WaveSpeedAlibabaHappywanVideoExtendRequestSchema
+>;
+
+/** A model submit answers at once; poll `api.v3.predictions.result`. */
+export interface WaveSpeedAlibabaHappywanVideoExtendMethod {
+  (
+    request: WaveSpeedAlibabaHappywanVideoExtendRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedAlibabaHappywanVideoExtendRequestSchema;
+}
 export interface WaveSpeedAlibabaHappywanNamespace {
   imageToVideo: WaveSpeedAlibabaHappywanImageToVideoMethod;
   videoEdit: WaveSpeedAlibabaHappywanVideoEditMethod;
   textToVideo: WaveSpeedAlibabaHappywanTextToVideoMethod;
   referenceToVideo: WaveSpeedAlibabaHappywanReferenceToVideoMethod;
+  videoExtend: WaveSpeedAlibabaHappywanVideoExtendMethod;
 }
 export type WaveSpeedAlibabaHappywanPrimeImageToVideoRequest = z.input<
   typeof WaveSpeedAlibabaHappywanPrimeImageToVideoRequestSchema

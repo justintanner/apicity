@@ -900,6 +900,23 @@ export const wavespeed: Record<string, ModelPricing> = {
     rates: { "480p": 0.05, "720p": 0.1, "1080p": 0.2 },
     source: source("alibaba/happywan/text-to-video", "2026-12-16"),
   },
+  // base_price 140000 micros, min_price 70000, discount_rate 95 on
+  // 2026-12-16, the same page record shape as Prime image-to-video
+  // (formula_shape 7455abfba686eec1, price inputs duration and resolution).
+  // Its llms.txt and free quotes the same day give list 0.07/0.14/0.28 USD
+  // per second at 480p/720p/1080p for every duration from 2 to 45 s, and
+  // $0.70 for an empty body (720p, 5 s). Aspect ratio and audio do not
+  // change the price.
+  "alibaba/happywan-prime/text-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: requestedSeconds(5),
+    select: [
+      { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
+    ],
+    rates: { "480p": 0.07, "720p": 0.14, "1080p": 0.28 },
+    source: source("alibaba/happywan-prime/text-to-video", "2026-12-16"),
+  },
   // base_price 100000 micros, discount_rate 100 on 2026-11-02. Formula:
   //   {"total_price": ($source := $min([$ceil(get_duration(video, min=1,
   //   max=15, total=15)), 15]); $output := $min([duration ? duration :

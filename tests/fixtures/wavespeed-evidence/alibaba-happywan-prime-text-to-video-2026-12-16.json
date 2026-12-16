@@ -1,0 +1,289 @@
+{
+  "asOf": "2026-12-16",
+  "model": "alibaba/happywan-prime/text-to-video",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/alibaba/happywan-prime/text-to-video",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "aspect_ratio": {
+        "default": "16:9",
+        "description": "The aspect ratio of the generated video.",
+        "enum": ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"],
+        "type": "string"
+      },
+      "duration": {
+        "default": 5,
+        "description": "The duration of the generated video in seconds (2-45s).",
+        "maximum": 45,
+        "minimum": 2,
+        "type": "integer",
+        "x-ui-component": "slider"
+      },
+      "generate_audio": {
+        "default": true,
+        "description": "Whether to include audio in the generated video.",
+        "type": "boolean",
+        "x-aliases": ["enable_audio"]
+      },
+      "prompt": {
+        "description": "The positive prompt for the generation.",
+        "type": "string"
+      },
+      "resolution": {
+        "default": "720p",
+        "description": "The resolution of the generated video.",
+        "enum": ["480p", "720p", "1080p"],
+        "type": "string"
+      }
+    },
+    "required": ["prompt"],
+    "type": "object",
+    "x-order-properties": [
+      "prompt",
+      "resolution",
+      "aspect_ratio",
+      "duration",
+      "generate_audio"
+    ]
+  },
+  "pageUrl": "https://wavespeed.ai/models/alibaba/happywan-prime/text-to-video",
+  "page": {
+    "model_uuid": "alibaba/happywan-prime/text-to-video",
+    "base_price": 140000,
+    "min_price": 70000,
+    "discount_rate": 95,
+    "variable_price": true,
+    "price_unit": "second",
+    "price_inputs": ["duration", "resolution"],
+    "formula_shape": "7455abfba686eec1"
+  },
+  "llmsUrl": "https://wavespeed.ai/models/alibaba/happywan-prime/text-to-video/llms.txt",
+  "llmsPricing": "## Pricing\n\nPricing is based on the selected `duration` and `resolution`.\n\n| Resolution | Per second | 5 s | 10 s | 45 s |\n|------------|-----------:|----:|-----:|-----:|\n| 480p | ~~$0.07~~ $0.0665 | ~~$0.35~~ $0.3325 | ~~$0.70~~ $0.665 | ~~$3.15~~ $2.9925 |\n| 720p | ~~$0.14~~ $0.133 | ~~$0.70~~ $0.665 | ~~$1.40~~ $1.33 | ~~$6.30~~ $5.985 |\n| 1080p | ~~$0.28~~ $0.266 | ~~$1.40~~ $1.33 | ~~$2.80~~ $2.66 | ~~$12.60~~ $11.97 |\n\nEnabling or disabling `generate_audio` does not change the price.",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 95,
+  "quotes": [
+    {
+      "case": "minimal recording payload",
+      "inputs": {
+        "prompt": "A cat slowly blinks.",
+        "resolution": "480p",
+        "duration": 2,
+        "generate_audio": false
+      },
+      "price": 0.14,
+      "discounted_price": 0.133
+    },
+    {
+      "case": "catalog defaults (720p, 5 s)",
+      "inputs": {
+        "prompt": "A cat slowly blinks."
+      },
+      "price": 0.7,
+      "discounted_price": 0.665
+    },
+    {
+      "case": "480p default duration",
+      "inputs": {
+        "prompt": "A cat slowly blinks.",
+        "resolution": "480p"
+      },
+      "price": 0.35,
+      "discounted_price": 0.3325
+    },
+    {
+      "case": "1080p default duration",
+      "inputs": {
+        "prompt": "A cat slowly blinks.",
+        "resolution": "1080p"
+      },
+      "price": 1.4,
+      "discounted_price": 1.33
+    },
+    {
+      "case": "720p 2 s",
+      "inputs": {
+        "prompt": "A cat slowly blinks.",
+        "resolution": "720p",
+        "duration": 2
+      },
+      "price": 0.28,
+      "discounted_price": 0.266
+    },
+    {
+      "case": "1080p 2 s",
+      "inputs": {
+        "prompt": "A cat slowly blinks.",
+        "resolution": "1080p",
+        "duration": 2
+      },
+      "price": 0.56,
+      "discounted_price": 0.532
+    },
+    {
+      "case": "480p 3 s",
+      "inputs": {
+        "prompt": "A cat slowly blinks.",
+        "resolution": "480p",
+        "duration": 3
+      },
+      "price": 0.21,
+      "discounted_price": 0.1995
+    },
+    {
+      "case": "1080p 7 s",
+      "inputs": {
+        "prompt": "A cat slowly blinks.",
+        "resolution": "1080p",
+        "duration": 7
+      },
+      "price": 1.96,
+      "discounted_price": 1.862
+    },
+    {
+      "case": "480p 45 s",
+      "inputs": {
+        "prompt": "A cat slowly blinks.",
+        "resolution": "480p",
+        "duration": 45
+      },
+      "price": 3.15,
+      "discounted_price": 2.9925
+    },
+    {
+      "case": "720p 45 s",
+      "inputs": {
+        "prompt": "A cat slowly blinks.",
+        "resolution": "720p",
+        "duration": 45
+      },
+      "price": 6.3,
+      "discounted_price": 5.985
+    },
+    {
+      "case": "1080p 45 s",
+      "inputs": {
+        "prompt": "A cat slowly blinks.",
+        "resolution": "1080p",
+        "duration": 45
+      },
+      "price": 12.6,
+      "discounted_price": 11.97
+    },
+    {
+      "case": "720p 10 s",
+      "inputs": {
+        "prompt": "A cat slowly blinks.",
+        "duration": 10
+      },
+      "price": 1.4,
+      "discounted_price": 1.33
+    },
+    {
+      "case": "480p 2 s with audio",
+      "inputs": {
+        "prompt": "A cat slowly blinks.",
+        "resolution": "480p",
+        "duration": 2,
+        "generate_audio": true
+      },
+      "price": 0.14,
+      "discounted_price": 0.133
+    },
+    {
+      "case": "9:16 aspect ratio, 480p 2 s",
+      "inputs": {
+        "prompt": "A cat slowly blinks.",
+        "aspect_ratio": "9:16",
+        "resolution": "480p",
+        "duration": 2
+      },
+      "price": 0.14,
+      "discounted_price": 0.133
+    },
+    {
+      "case": "21:9 aspect ratio, 480p 2 s",
+      "inputs": {
+        "prompt": "A cat slowly blinks.",
+        "aspect_ratio": "21:9",
+        "resolution": "480p",
+        "duration": 2
+      },
+      "price": 0.14,
+      "discounted_price": 0.133
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "aspect_ratio 2:1 (off-enum)",
+      "inputs": {
+        "prompt": "A cat slowly blinks.",
+        "aspect_ratio": "2:1",
+        "resolution": "480p",
+        "duration": 2
+      },
+      "price": 0.14,
+      "discounted_price": 0.133
+    },
+    {
+      "case": "unknown field image, 480p 2 s",
+      "inputs": {
+        "prompt": "A cat slowly blinks.",
+        "image": "https://example.com/cat.jpg",
+        "resolution": "480p",
+        "duration": 2
+      },
+      "price": 0.14,
+      "discounted_price": 0.133
+    },
+    {
+      "case": "empty body",
+      "inputs": {},
+      "price": 0.7,
+      "discounted_price": 0.665
+    }
+  ],
+  "rejected": [
+    {
+      "case": "duration 1 (under minimum 2)",
+      "inputs": {
+        "prompt": "A cat slowly blinks.",
+        "resolution": "480p",
+        "duration": 1
+      },
+      "status": 400,
+      "message": "field \"duration\" must be at least 2, got number 1; please send a value within range"
+    },
+    {
+      "case": "duration 46 (over maximum 45)",
+      "inputs": {
+        "prompt": "A cat slowly blinks.",
+        "resolution": "480p",
+        "duration": 46
+      },
+      "status": 400,
+      "message": "field \"duration\" must be at most 45, got number 46; please send a value within range"
+    },
+    {
+      "case": "duration 2.5 (not an integer)",
+      "inputs": {
+        "prompt": "A cat slowly blinks.",
+        "resolution": "480p",
+        "duration": 2.5
+      },
+      "status": 400,
+      "message": "field \"duration\" must be an integer, got number 2.5; please send an integer"
+    },
+    {
+      "case": "resolution 4k (off-enum)",
+      "inputs": {
+        "prompt": "A cat slowly blinks.",
+        "resolution": "4k",
+        "duration": 2
+      },
+      "status": 400,
+      "message": "field \"resolution\" must be one of [\"480p\", \"720p\", \"1080p\"], got string \"4k\"; please use one of the allowed values"
+    }
+  ],
+  "walletBeforeAndAfterQuotes": [10.132907, 10.132907]
+}

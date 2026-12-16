@@ -5033,6 +5033,66 @@ export type FalFlux3p1FastTextToImageParsedRequest = z.output<
 >;
 
 // ---------------------------------------------------------------------------
+// Black Forest Labs FLUX 3.1 Video (Quality) text-to-video
+// ---------------------------------------------------------------------------
+
+// FLUX 3.1 Video adds 9:21 to the FLUX 3 aspect ratios.
+const Flux3p1VideoAspectRatioSchema = z.enum([
+  "auto",
+  "21:9",
+  "2:1",
+  "16:9",
+  "4:3",
+  "1:1",
+  "3:4",
+  "9:16",
+  "9:21",
+]);
+
+// Queue OpenAPI read 2026-12-16
+// (sha256 7e250d8006d57309c6e57ab3896a3755fce956d36af1b7d88ce3bd157bf0ae90).
+// Free 422 probes the same day showed one rule the OpenAPI omits: an empty
+// or whitespace-only prompt is refused ("Prompt cannot be empty or contain
+// only whitespace"), which the `\S` pattern restates. They also confirmed
+// that fal enforces the aspect ratio, resolution and duration enums, a
+// whole-number safety_tolerance from 0 to 4, and ignores unknown keys such
+// as generate_audio: the output always has sound.
+// Docs: https://fal.ai/models/blackforestlabs/flux-3.1/text-to-video/api
+export const FalFlux3p1TextToVideoRequestSchema = z.object({
+  prompt: z
+    .string()
+    .regex(/\S/, "Prompt cannot be empty or contain only whitespace")
+    .describe(
+      "The text prompt describing the video to generate (subjects, action, camera, and sound)."
+    ),
+  aspect_ratio: Flux3p1VideoAspectRatioSchema.default("auto").describe(
+    "Aspect ratio of the generated video. `auto` chooses based on the prompt and inputs."
+  ),
+  resolution: Flux3ResolutionSchema.default("720p").describe(
+    "Resolution of the generated video. `1080p`, `1440p`, and `2160p` (4K) are generated at 720p and finished by the video upscaler."
+  ),
+  duration: Flux3DurationSchema.default("auto").describe(
+    "Duration of the generated video in whole seconds (5 to 20), or `auto` to let the model pick."
+  ),
+  safety_tolerance: z
+    .number()
+    .int()
+    .min(0)
+    .max(4)
+    .default(2)
+    .describe(
+      "The safety tolerance level for the generated video. 0 is the strictest and 4 is the most permissive."
+    ),
+});
+export type FalFlux3p1TextToVideoRequest = z.input<
+  typeof FalFlux3p1TextToVideoRequestSchema
+>;
+export type FalFlux3p1TextToVideoRequestInput = FalFlux3p1TextToVideoRequest;
+export type FalFlux3p1TextToVideoParsedRequest = z.output<
+  typeof FalFlux3p1TextToVideoRequestSchema
+>;
+
+// ---------------------------------------------------------------------------
 // Black Forest Labs FLUX 3.1 Image (Quality) edit-image
 // ---------------------------------------------------------------------------
 
@@ -22575,6 +22635,7 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "blackforestlabs/flux-3.1/fast/text-to-image":
     FalFlux3p1FastTextToImageRequestSchema,
   "blackforestlabs/flux-3.1/text-to-image": FalFlux3p1TextToImageRequestSchema,
+  "blackforestlabs/flux-3.1/text-to-video": FalFlux3p1TextToVideoRequestSchema,
   "blackforestlabs/flux-3/klein/base/trainer":
     FalFlux3KleinTrainerRequestSchema,
   "blackforestlabs/flux-3/klein/base/trainer/edit":

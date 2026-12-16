@@ -634,6 +634,9 @@ export type {
   FalFlux3p1TextToImageRequest,
   FalFlux3p1TextToImageRequestInput,
   FalFlux3p1TextToImageParsedRequest,
+  FalFlux3p1TextToVideoRequest,
+  FalFlux3p1TextToVideoRequestInput,
+  FalFlux3p1TextToVideoParsedRequest,
   FalFlux3EditImageRequest,
   FalFlux3EditImageRequestInput,
   FalFlux3EditImageParsedRequest,
@@ -1270,6 +1273,7 @@ import type {
   FalFlux3p1FastEditImageRequest,
   FalFlux3p1FastTextToImageRequest,
   FalFlux3p1TextToImageRequest,
+  FalFlux3p1TextToVideoRequest,
   FalFlux3EditImageRequest,
   FalFlux3KleinTextToImageRequest,
   FalFlux3KleinTextToImageLoraRequest,
@@ -4712,6 +4716,20 @@ export type FalFlux3p1FastTextToImageResponse = FalFlux3p1TextToImageResponse;
 
 export type FalFlux3p1FastEditImageResponse = FalFlux3p1EditImageResponse;
 
+// FLUX 3.1 Video output: an MP4 with audio, and the seed when the model
+// returns one.
+export interface FalFlux3p1VideoResponse {
+  video: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+  };
+  seed?: number | null;
+}
+
+export type FalFlux3p1TextToVideoResponse = FalFlux3p1VideoResponse;
+
 export interface FalRunFlux3p1FastNamespace {
   editImage: ((
     params: FalFlux3p1FastEditImageRequest,
@@ -4740,6 +4758,12 @@ export interface FalRunFlux3p1Namespace {
     signal?: AbortSignal
   ) => Promise<FalFlux3p1TextToImageResponse>) & {
     schema: ApicitySchema<FalFlux3p1TextToImageRequest>;
+  };
+  textToVideo: ((
+    params: FalFlux3p1TextToVideoRequest,
+    signal?: AbortSignal
+  ) => Promise<FalFlux3p1TextToVideoResponse>) & {
+    schema: ApicitySchema<FalFlux3p1TextToVideoRequest>;
   };
 }
 

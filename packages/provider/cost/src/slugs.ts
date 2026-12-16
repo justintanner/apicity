@@ -1072,6 +1072,7 @@ export const MODEL_SLUGS = {
     "blackforestlabs/flux-3-max/image-to-video": "flux3max",
     "blackforestlabs/flux-3-max/keyframes-to-video": "flux3max",
     "blackforestlabs/flux-3-max/text-to-video": "flux3max",
+    "blackforestlabs/flux-3.1/text-to-video": "flux3p1v",
 
     // Video — Seedance 2.0, 2.0 Fast and 2.0 Mini, US twins included (the 2.0
     // and 2.0 Fast reference-to-video ids are dynamic and carry no slug).
@@ -2335,6 +2336,7 @@ export const MODEL_DISPLAY = {
     "blackforestlabs/flux-3-max/image-to-video": "FLUX 3 Max",
     "blackforestlabs/flux-3-max/keyframes-to-video": "FLUX 3 Max",
     "blackforestlabs/flux-3-max/text-to-video": "FLUX 3 Max",
+    "blackforestlabs/flux-3.1/text-to-video": "FLUX 3.1 Video",
 
     "bytedance/seedance-2.0/text-to-video": "Seedance 2",
     "bytedance/seedance-2.0/image-to-video": "Seedance 2",

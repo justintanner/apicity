@@ -53,8 +53,9 @@ describe("apicity frontier", () => {
       "music-instrumental",
     ]);
     expect(table).toContain("image-to-video");
-    // i2v: PixVerse V7, Bach 1.0 Pro, Utopai X and Boreal-H3 open.
-    expect(table).toMatch(/^i2v\s.*\s6\/10\s+elo$/m);
+    // i2v: PixVerse V7 mapped to kie; Bach 1.0 Pro, Utopai X and Boreal-H3
+    // open.
+    expect(table).toMatch(/^i2v\s.*\s7\/10\s+elo$/m);
     // t2v: Agnes Video 3.0 Preview mapped to @apicity/agnes, PixVerse V7 to
     // kie; Utopai X open.
     expect(table).toMatch(/^t2v\s.*\s9\/10\s+elo$/m);
@@ -587,14 +588,20 @@ describe("apicity frontier", () => {
     const text = table.out.join("\n");
     expect(text.split("\n")[0]).toMatch(/^rank\s+model\s+elo\s+provider/);
     // HappyWan is #1 (1186). On 2026-12-15 PixVerse V7 entered at #2 on the
-    // same Elo and Bach 1.0 Pro at #5 (1151), both unmapped; Dreamina
-    // Seedance 2.5 is #3 (1158) and MAGI-2 is #4 (1156).
+    // same Elo, now served by kie pixverse-v7/image-to-video, and Bach 1.0
+    // Pro at #5 (1151), unmapped; Dreamina Seedance 2.5 is #3 (1158) and
+    // MAGI-2 is #4 (1156).
     expect(text).toMatch(/^1\s+HappyWan\s+1186\s/m);
+    expect(text).toMatch(
+      /^2\s+PixVerse V7\s+1186\s+kie\s+api\.v1\.jobs\.createTask\s/m
+    );
+    expect(text).toContain("pixverse-v7/image-to-video");
     expect(text).toMatch(/^3\s+Dreamina Seedance 2\.5\s+1158\s/m);
     expect(text).toMatch(/^4\s+MAGI-2\s+1156\s/m);
     expect(text).toContain(
-      "not yet in apicity: PixVerse V7, Bach 1.0 Pro, Utopai X, Boreal-H3"
+      "not yet in apicity: Bach 1.0 Pro, Utopai X, Boreal-H3"
     );
+    expect(text).not.toContain("not yet in apicity: PixVerse V7");
   });
 
   it("prints t2v rows and names the unmapped video models", async () => {

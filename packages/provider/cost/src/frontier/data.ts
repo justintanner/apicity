@@ -1287,7 +1287,13 @@ export const FRONTIER = {
         creator: "PixVerse",
         score: 1186,
         elo: 1186,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "kie",
+            dotPath: "api.v1.jobs.createTask",
+            modelId: "pixverse-v7/image-to-video",
+          },
+        ],
       },
       {
         rank: 3,

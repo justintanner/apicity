@@ -409,6 +409,7 @@ export const KIE_MEDIA_MODELS = [
   "pixverse-v6-max/image-to-video",
   // PixVerse V7. Docs under https://docs.kie.ai/market/pixverse/.
   "pixverse-v7/text-to-video",
+  "pixverse-v7/image-to-video",
   "minimax-h3/text-to-video",
   "minimax-h3/image-to-video",
   "minimax-h3/reference-to-video",
@@ -8431,6 +8432,28 @@ export const PixverseV6MaxTaskResultJsonSchema = z.object({
 // costs nothing extra.
 export const PixverseV7QualitySchema = z.enum(["480p", "720p", "1080p", "2k"]);
 
+// Fields every PixVerse V7 model documents identically.
+const PixverseV7DurationSchema = z
+  .number()
+  .int()
+  .min(3)
+  .max(60)
+  .default(10)
+  .describe(
+    "Output length in whole seconds, 3-60 (default 10); billed per second"
+  );
+const PixverseV7DefaultQualitySchema = PixverseV7QualitySchema.default(
+  "1080p"
+).describe(
+  "Output resolution: 480p, 720p, 1080p (default) or 2k; billed per second at this quality"
+);
+const PixverseV7AudioSchema = z
+  .boolean()
+  .default(true)
+  .describe(
+    "Generate audio together with the video (default true); no extra charge"
+  );
+
 export const PixverseV7TextToVideoInputSchema = z.object({
   prompt: z
     .string()
@@ -8442,30 +8465,57 @@ export const PixverseV7TextToVideoInputSchema = z.object({
   aspect_ratio: PixverseV6AspectRatioSchema.default("16:9").describe(
     "Output aspect ratio (default 16:9)"
   ),
-  duration: z
-    .number()
-    .int()
-    .min(3)
-    .max(60)
-    .default(10)
-    .describe(
-      "Output length in whole seconds, 3-60 (default 10); billed per second"
-    ),
-  quality: PixverseV7QualitySchema.default("1080p").describe(
-    "Output resolution: 480p, 720p, 1080p (default) or 2k; billed per second at this quality"
-  ),
-  generate_audio_switch: z
-    .boolean()
-    .default(true)
-    .describe(
-      "Generate audio together with the video (default true); no extra charge"
-    ),
+  duration: PixverseV7DurationSchema,
+  quality: PixverseV7DefaultQualitySchema,
+  generate_audio_switch: PixverseV7AudioSchema,
 });
 
 export const PixverseV7TextToVideoRequestSchema = z.object({
   model: z.literal("pixverse-v7/text-to-video"),
   callBackUrl: z.string().url().optional(),
   input: PixverseV7TextToVideoInputSchema,
+});
+
+// PixVerse V7 image-to-video. Docs: https://docs.kie.ai/market/pixverse/v7-image-to-video
+// (read 2026-12-16; the free GET /api/v1/models/pixverse-v7/image-to-video/schema
+// matches). Only image_urls is required: exactly one image, whose aspect ratio
+// the output follows, so the endpoint has no aspect_ratio field; it is
+// declared `never` so a text-to-video payload reused here fails before an OTP
+// is spent. The prompt is optional (up to 20,000 characters). duration,
+// quality and generate_audio_switch match text-to-video, defaults included,
+// and so does the bill: per second of output at the selected quality, audio
+// free.
+export const PixverseV7ImageToVideoInputSchema = z.object({
+  image_urls: z
+    .array(z.string().url())
+    .min(1)
+    .max(1)
+    .describe(
+      "Exactly one image URL to animate (HTTP or HTTPS; JPG, JPEG, PNG or WebP, at most 20 MB, each side at most 10,000 px). The output aspect ratio follows this image"
+    ),
+  prompt: z
+    .string()
+    .max(20000)
+    .optional()
+    .describe(
+      "Optional description of the motion you want in the image (up to 20,000 characters)"
+    ),
+  aspect_ratio: z
+    .never({
+      error:
+        "pixverse-v7/image-to-video takes its aspect ratio from the source image; do not send aspect_ratio",
+    })
+    .optional()
+    .describe("Not accepted: the output aspect ratio follows the source image"),
+  duration: PixverseV7DurationSchema,
+  quality: PixverseV7DefaultQualitySchema,
+  generate_audio_switch: PixverseV7AudioSchema,
+});
+
+export const PixverseV7ImageToVideoRequestSchema = z.object({
+  model: z.literal("pixverse-v7/image-to-video"),
+  callBackUrl: z.string().url().optional(),
+  input: PixverseV7ImageToVideoInputSchema,
 });
 
 export const MiniMaxH3TextToVideoInputSchema = z
@@ -12121,6 +12171,7 @@ export const MediaGenerationRequestSchema = z.union([
   PixverseV6MaxTextToVideoRequestSchema,
   PixverseV6MaxImageToVideoRequestSchema,
   PixverseV7TextToVideoRequestSchema,
+  PixverseV7ImageToVideoRequestSchema,
   MiniMaxH3TextToVideoRequestSchema,
   MiniMaxH3ImageToVideoRequestSchema,
   MiniMaxH3ReferenceToVideoRequestSchema,
@@ -13282,6 +13333,19 @@ export type PixverseV7TextToVideoRequest = z.input<
 export type PixverseV7TextToVideoRequestInput = PixverseV7TextToVideoRequest;
 export type PixverseV7TextToVideoParsedRequest = z.output<
   typeof PixverseV7TextToVideoRequestSchema
+>;
+export type PixverseV7ImageToVideoInput = z.input<
+  typeof PixverseV7ImageToVideoInputSchema
+>;
+export type PixverseV7ImageToVideoParsedInput = z.output<
+  typeof PixverseV7ImageToVideoInputSchema
+>;
+export type PixverseV7ImageToVideoRequest = z.input<
+  typeof PixverseV7ImageToVideoRequestSchema
+>;
+export type PixverseV7ImageToVideoRequestInput = PixverseV7ImageToVideoRequest;
+export type PixverseV7ImageToVideoParsedRequest = z.output<
+  typeof PixverseV7ImageToVideoRequestSchema
 >;
 export type PixverseV6MaxTaskResultJson = z.infer<
   typeof PixverseV6MaxTaskResultJsonSchema

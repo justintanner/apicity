@@ -2834,6 +2834,23 @@ export const kie: Record<string, ModelPricing> = {
     pixverseV7Seconds
   ),
 
+  // PixVerse V7 image-to-video — the same per-second rates by input.quality
+  // as text-to-video, from the feed rows "pixverse-v7, Image to Video,
+  // <quality>" (anchor https://kie.ai/pixverse-v7?model=pixverse-v7%2Fimage-to-video),
+  // the models API pricingDesc, GET /api/v1/models/{model}/price and the docs,
+  // read 2026-12-16,
+  // tests/fixtures/kie-pricing-evidence/pixverse-v7-image-to-video-2026-12-16.json.
+  // The input image and generated audio add no charge; the same 1080p and
+  // 10 s defaults apply.
+  "pixverse-v7/image-to-video": tieredVideoPage(
+    "quality",
+    { "480p": 0.036, "720p": 0.071, "1080p": 0.142, "2k": 0.267 },
+    "https://kie.ai/pixverse-v7?model=pixverse-v7%2Fimage-to-video",
+    "1080p",
+    "2026-12-16",
+    pixverseV7Seconds
+  ),
+
   // grok-imagine: 3 tiers by resolution as of the 2026-08-06 pull (1080p is
   // new; 480p and 720p both rose). Audio is always on (no toggle in the kie
   // input schema). The 1080p cell is DERIVED from credits: both directions

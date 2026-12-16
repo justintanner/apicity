@@ -673,6 +673,15 @@ export const RUNTIME_VARIANT_EXCEPTIONS = Object.freeze([
     rationale:
       "PixVerse V7 was added after the frozen September catalog; these live per-second rates are backed by the dated supplemental feed capture.",
   })),
+  ...["480p", "720p", "1080p", "2k"].map((variant) => ({
+    key: "pixverse-v7/image-to-video",
+    variant,
+    status: "pricing-only",
+    provenance:
+      "tests/fixtures/kie-pricing-evidence/pixverse-v7-image-to-video-2026-12-16.json: feed cells, the GET /api/v1/models pricingDesc, GET /api/v1/models/{model}/price and the docs read 2026-12-16: 7.2/14.2/28.4/53.4 credits = 0.036/0.071/0.142/0.267 USD per output second at 480p/720p/1080p/2K, input image and audio free",
+    rationale:
+      "PixVerse V7 image-to-video was added after the frozen September catalog; these live per-second rates are backed by the dated supplemental feed capture.",
+  })),
   ...["1K", "2K", "4K", "8K"].map((variant) => ({
     key: "nano-banana-3-segment",
     variant,

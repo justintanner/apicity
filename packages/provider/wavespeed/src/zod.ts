@@ -1252,6 +1252,13 @@ export const WaveSpeedAlibabaHappywanTalkingAvatarRequestSchema = z.object({
     .describe("Resolution of the video. WaveSpeed default: `720p`."),
 });
 
+// alibaba/happywan-prime/talking-avatar publishes the same Input schema as
+// alibaba/happywan/talking-avatar (/center/default/api/v1/model_schema, read
+// 2026-12-16), so it reuses that shape.
+export const WaveSpeedAlibabaHappywanPrimeTalkingAvatarRequestSchema = z.object(
+  WaveSpeedAlibabaHappywanTalkingAvatarRequestSchema.shape
+);
+
 // alibaba/happywan/motion-control, from WaveSpeed's published schema
 // (/center/default/api/v1/model_schema, read 2026-12-16). Both
 // reference_images and prompt are optional there, but the field docs require

@@ -697,6 +697,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
     "alibaba/happywan-prime/motion-control",
   "wavespeed POST api.v3.alibaba.happywanPrime.referenceToVideo":
     "alibaba/happywan-prime/reference-to-video",
+  "wavespeed POST api.v3.alibaba.happywanPrime.talkingAvatar":
+    "alibaba/happywan-prime/talking-avatar",
   "wavespeed POST api.v3.alibaba.happywanPrime.textToVideo":
     "alibaba/happywan-prime/text-to-video",
   "wavespeed POST api.v3.alibaba.happywanPrime.videoEdit":

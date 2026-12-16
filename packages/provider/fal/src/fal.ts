@@ -391,6 +391,8 @@ import {
   FalFlux3p1EditImageResponse,
   FalFlux3p1FastEditImageRequest,
   FalFlux3p1FastEditImageResponse,
+  FalFlux3p1FastImageToVideoRequest,
+  FalFlux3p1FastImageToVideoResponse,
   FalFlux3p1FastTextToImageRequest,
   FalFlux3p1FastTextToImageResponse,
   FalFlux3p1FastTextToVideoRequest,
@@ -937,6 +939,7 @@ import {
   FalFlux3TextToImageRequestSchema,
   FalFlux3p1EditImageRequestSchema,
   FalFlux3p1FastEditImageRequestSchema,
+  FalFlux3p1FastImageToVideoRequestSchema,
   FalFlux3p1FastTextToImageRequestSchema,
   FalFlux3p1FastTextToVideoRequestSchema,
   FalFlux3p1ImageToVideoRequestSchema,
@@ -1842,6 +1845,18 @@ export function createFal(opts: FalOptions): FalProvider {
     "POST",
     "/blackforestlabs/flux-3.1/fast/text-to-video",
     FalFlux3p1FastTextToVideoRequestSchema,
+    { base: runBaseURL }
+  );
+
+  // POST https://fal.run/blackforestlabs/flux-3.1/fast/image-to-video
+  // Docs: https://fal.ai/models/blackforestlabs/flux-3.1/fast/image-to-video/api
+  const blackforestlabsFlux3p1FastImageToVideo = jsonBody<
+    FalFlux3p1FastImageToVideoRequest,
+    FalFlux3p1FastImageToVideoResponse
+  >(
+    "POST",
+    "/blackforestlabs/flux-3.1/fast/image-to-video",
+    FalFlux3p1FastImageToVideoRequestSchema,
     { base: runBaseURL }
   );
 
@@ -6207,6 +6222,9 @@ export function createFal(opts: FalOptions): FalProvider {
           // POST https://fal.run/blackforestlabs/flux-3.1/fast/edit-image
           // Docs: https://fal.ai/models/blackforestlabs/flux-3.1/fast/edit-image/api
           editImage: blackforestlabsFlux3p1FastEditImage,
+          // POST https://fal.run/blackforestlabs/flux-3.1/fast/image-to-video
+          // Docs: https://fal.ai/models/blackforestlabs/flux-3.1/fast/image-to-video/api
+          imageToVideo: blackforestlabsFlux3p1FastImageToVideo,
           // POST https://fal.run/blackforestlabs/flux-3.1/fast/text-to-image
           // Docs: https://fal.ai/models/blackforestlabs/flux-3.1/fast/text-to-image/api
           textToImage: blackforestlabsFlux3p1FastTextToImage,

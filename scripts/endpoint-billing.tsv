@@ -576,6 +576,7 @@ fal	blackforestlabs.flux3Max.keyframesToVideo	POST	metered	seconds		https://api.
 fal	blackforestlabs.flux3Max.textToVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	blackforestlabs.flux3p1.editImage	POST	metered	images		https://fal.ai/models/blackforestlabs/flux-3.1/edit-image	2026-12-04
 fal	blackforestlabs.flux3p1.fast.editImage	POST	metered	images		https://fal.ai/models/blackforestlabs/flux-3.1/fast/edit-image	2026-12-04
+fal	blackforestlabs.flux3p1.fast.imageToVideo	POST	metered	seconds		https://fal.ai/models/blackforestlabs/flux-3.1/fast/image-to-video	2026-12-16
 fal	blackforestlabs.flux3p1.fast.textToImage	POST	metered	images		https://fal.ai/models/blackforestlabs/flux-3.1/fast/text-to-image	2026-12-04
 fal	blackforestlabs.flux3p1.fast.textToVideo	POST	metered	seconds		https://fal.ai/models/blackforestlabs/flux-3.1/fast/text-to-video	2026-12-16
 fal	blackforestlabs.flux3p1.imageToVideo	POST	metered	seconds		https://fal.ai/models/blackforestlabs/flux-3.1/image-to-video	2026-12-16

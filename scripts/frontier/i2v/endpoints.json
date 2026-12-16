@@ -52,7 +52,13 @@
       "note": "WaveSpeed's HappyWan Prime, the faster version, with the same frame, duration and resolution choices, billed per output second by resolution."
     }
   ],
-  "PixVerse V7": [],
+  "PixVerse V7": [
+    {
+      "provider": "kie",
+      "dotPath": "api.v1.jobs.createTask",
+      "modelId": "pixverse-v7/image-to-video"
+    }
+  ],
   "Dreamina Seedance 2.5": [
     {
       "provider": "fal",

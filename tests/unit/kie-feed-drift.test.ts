@@ -1646,6 +1646,36 @@ describe("KIE feed drift", () => {
         }),
       ]);
     });
+
+    // ac-5hi8r0 wraps pixverse-v7/image-to-video. Its rows carry the same
+    // cells as text-to-video under their own anchor, and the
+    // pixverse-v7-quality selector rule reads each into its own quality cell.
+    it("compares PixVerse V7 image-to-video rows with their own quality cells", async () => {
+      const rows = await rowsOf(
+        "tests/fixtures/kie-pricing-evidence/pixverse-v7-image-to-video-2026-12-16.json"
+      );
+      expect(rows).toHaveLength(4);
+      const result = await reportFor(rows);
+      expect(result.compared).toBe(4);
+      expect(result.same).toBe(4);
+      expect(result.differ).toEqual([]);
+      expect(result.notCompared).toEqual([]);
+
+      const moved = await reportFor(
+        rows.map((row) =>
+          row.modelDescription === "pixverse-v7, Image to Video, 480p"
+            ? { ...row, creditPrice: "8", usdPrice: "0.040" }
+            : row
+        )
+      );
+      expect(moved.differ).toEqual([
+        expect.objectContaining({
+          key: "pixverse-v7/image-to-video",
+          variant: "480p",
+          tableUsd: 0.036,
+        }),
+      ]);
+    });
   });
 
   // Kie Image Upscale bills one tier by output pixels, which the request

@@ -679,6 +679,38 @@ the clip. See KIE's
 [PixVerse V7 Text-to-Video](https://docs.kie.ai/market/pixverse/v7-text-to-video.md)
 page.
 
+## PixVerse V7 image-to-video
+
+`pixverse-v7/image-to-video` animates exactly one image in `image_urls`,
+the only required field; the output follows the image's aspect ratio, so
+there is no `aspect_ratio`. `prompt` (up to 20,000 characters) is
+optional, and `duration`, `quality` and `generate_audio_switch` take the
+same values and defaults as text-to-video: 10 seconds (3 to 60),
+`"1080p"` (or `"480p"`, `"720p"`, `"2k"`) and `true`.
+
+```typescript
+const v7ImageTask = await kie.post.api.v1.jobs.createTask({
+  model: "pixverse-v7/image-to-video",
+  input: {
+    image_urls: ["https://example.com/input-image.png"],
+    prompt: "The camera slowly pushes in as the cat turns its head",
+    quality: "720p",
+    duration: 5,
+  },
+});
+
+console.log(v7ImageTask.data?.taskId);
+```
+
+It bills like text-to-video: 7.2 credits ($0.036) per second of output
+at 480p, 14.2 ($0.071) at 720p, 28.4 ($0.142) at 1080p and 53.4
+($0.267) at 2k; the input image and generated audio cost nothing extra.
+A recorded 3 s 480p request from a 768x1024 image, with no prompt,
+returned a 3 s 540x720 clip with audio in 46 s and billed 21.6 credits
+($0.108) at success. See KIE's
+[PixVerse V7 Image-to-Video](https://docs.kie.ai/market/pixverse/v7-image-to-video.md)
+page.
+
 ## Nano Banana 3
 
 `nano-banana-3` covers text-to-image, image-to-image, video-referenced

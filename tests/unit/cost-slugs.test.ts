@@ -599,6 +599,11 @@ describe("modelSlug", () => {
       display: "PixVerse V7",
     },
     {
+      model: "pixverse-v7/image-to-video",
+      slug: "pixv7",
+      display: "PixVerse V7",
+    },
+    {
       model: "nano-banana-3-segment",
       slug: "nb3",
       display: "Nano Banana 3 Segment",

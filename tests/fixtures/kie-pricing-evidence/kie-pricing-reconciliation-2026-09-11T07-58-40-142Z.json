@@ -1801,10 +1801,10 @@
       "endpoints": 71
     },
     "final": {
-      "models": 197,
-      "pricingKeys": 265,
-      "slugKeys": 267,
-      "displayKeys": 267,
+      "models": 198,
+      "pricingKeys": 266,
+      "slugKeys": 268,
+      "displayKeys": 268,
       "schemaWithoutPricing": 4,
       "pricingOnly": 72,
       "endpoints": 81
@@ -1820,11 +1820,11 @@
       "endpoints": "scripts/endpoint-docs.tsv"
     },
     "hashes": {
-      "packages/provider/kie/src/zod.ts": "sha256:535a64e68525b4912ab4665900054222cdfdcec2f1c10b6bbd1cedec68ebd2f6",
-      "packages/provider/kie/src/model-schemas.ts": "sha256:6e2a8a5ce6f76a51dcd4bf6858041c7046e5e35b719607a51049600f939e4774",
-      "packages/provider/kie/src/kie.ts": "sha256:f0e12421ebfe94999afdf1068364d62044446b246807d4f08a62d63c4ca51877",
-      "packages/provider/cost/src/pricing/kie.ts": "sha256:e9de59c23cb30feacb2e51aa8cbe0bd8ce2d85f5215857911cf304647f7fcd98",
-      "packages/provider/cost/src/slugs.ts": "sha256:3c505ccd6086fb10715896186760b50466aea9dec79e27346b749bb274121146",
+      "packages/provider/kie/src/zod.ts": "sha256:fdd16df686c93224edc31e51fab77a34ad44b11674fe1894b738296029c75290",
+      "packages/provider/kie/src/model-schemas.ts": "sha256:a8cafdc453a01ce1f35986b6e8eb89c531e2914d189376ee79c3537e305ea220",
+      "packages/provider/kie/src/kie.ts": "sha256:5347c9c7f145fa601a8ba8d80484512b9687a80531f25a0726232c4f040b14df",
+      "packages/provider/cost/src/pricing/kie.ts": "sha256:ce63112c241553c196a475accaa9011f221c59a522b3f86cce72467ae886e9df",
+      "packages/provider/cost/src/slugs.ts": "sha256:25b4739cc28630d4a9341b0393dc81911afae98f19359c0dc5de6387a12a79b9",
       "scripts/endpoint-docs.tsv": "sha256:9d87f5118b5a2e42e380fcb51602393253aa4c26f061b73f54c414cf4b8ff3f4"
     }
   },
@@ -22066,6 +22066,15 @@
         "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
       },
       {
+        "id": "pixverse-v7/image-to-video",
+        "descriptor": true,
+        "guard": true,
+        "pricingKey": "pixverse-v7/image-to-video",
+        "linkedRows": [],
+        "disposition": "upstream-unmappable",
+        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+      },
+      {
         "id": "minimax-h3/text-to-video",
         "descriptor": true,
         "guard": true,
@@ -23850,6 +23859,12 @@
       },
       {
         "key": "pixverse-v7/text-to-video",
+        "linkedRows": [],
+        "disposition": "upstream-unmappable",
+        "rationale": "Legacy/current pricing key has no matching row in the frozen official pull and requires a later evidence decision."
+      },
+      {
+        "key": "pixverse-v7/image-to-video",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
         "rationale": "Legacy/current pricing key has no matching row in the frozen official pull and requires a later evidence decision."
@@ -26106,6 +26121,10 @@
         "disposition": "supported"
       },
       {
+        "key": "pixverse-v7/image-to-video",
+        "disposition": "supported"
+      },
+      {
         "key": "grok-imagine/text-to-image",
         "disposition": "supported"
       },
@@ -27173,6 +27192,10 @@
       },
       {
         "key": "pixverse-v7/text-to-video",
+        "disposition": "supported"
+      },
+      {
+        "key": "pixverse-v7/image-to-video",
         "disposition": "supported"
       },
       {
@@ -28295,16 +28318,16 @@
     },
     "apiCity": {
       "models": {
-        "count": 197,
-        "descriptors": 197,
-        "guards": 197,
+        "count": 198,
+        "descriptors": 198,
+        "guards": 198,
         "withoutPricing": 4,
         "dispositionCounts": {
           "supported": 99,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
-          "upstream-unmappable": 98
+          "upstream-unmappable": 99
         },
         "unclassified": 0
       },
@@ -28322,20 +28345,20 @@
         "unclassified": 0
       },
       "pricingKeys": {
-        "count": 265,
+        "count": 266,
         "dispositionCounts": {
           "supported": 149,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
-          "upstream-unmappable": 116
+          "upstream-unmappable": 117
         },
         "unclassified": 0
       },
       "slugs": {
-        "count": 267,
+        "count": 268,
         "dispositionCounts": {
-          "supported": 267,
+          "supported": 268,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
@@ -28344,9 +28367,9 @@
         "unclassified": 0
       },
       "displays": {
-        "count": 267,
+        "count": 268,
         "dispositionCounts": {
-          "supported": 267,
+          "supported": 268,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
@@ -29945,6 +29968,34 @@
         "status": "pricing-only",
         "provenance": "tests/fixtures/kie-pricing-evidence/pixverse-v7-2026-12-15.json: feed cells, the GET /api/v1/models pricingDesc and the docs read 2026-12-15: 7.2/14.2/28.4/53.4 credits = 0.036/0.071/0.142/0.267 USD per output second at 480p/720p/1080p/2K, audio free",
         "rationale": "PixVerse V7 was added after the frozen September catalog; these live per-second rates are backed by the dated supplemental feed capture."
+      },
+      {
+        "key": "pixverse-v7/image-to-video",
+        "variant": "480p",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/pixverse-v7-image-to-video-2026-12-16.json: feed cells, the GET /api/v1/models pricingDesc, GET /api/v1/models/{model}/price and the docs read 2026-12-16: 7.2/14.2/28.4/53.4 credits = 0.036/0.071/0.142/0.267 USD per output second at 480p/720p/1080p/2K, input image and audio free",
+        "rationale": "PixVerse V7 image-to-video was added after the frozen September catalog; these live per-second rates are backed by the dated supplemental feed capture."
+      },
+      {
+        "key": "pixverse-v7/image-to-video",
+        "variant": "720p",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/pixverse-v7-image-to-video-2026-12-16.json: feed cells, the GET /api/v1/models pricingDesc, GET /api/v1/models/{model}/price and the docs read 2026-12-16: 7.2/14.2/28.4/53.4 credits = 0.036/0.071/0.142/0.267 USD per output second at 480p/720p/1080p/2K, input image and audio free",
+        "rationale": "PixVerse V7 image-to-video was added after the frozen September catalog; these live per-second rates are backed by the dated supplemental feed capture."
+      },
+      {
+        "key": "pixverse-v7/image-to-video",
+        "variant": "1080p",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/pixverse-v7-image-to-video-2026-12-16.json: feed cells, the GET /api/v1/models pricingDesc, GET /api/v1/models/{model}/price and the docs read 2026-12-16: 7.2/14.2/28.4/53.4 credits = 0.036/0.071/0.142/0.267 USD per output second at 480p/720p/1080p/2K, input image and audio free",
+        "rationale": "PixVerse V7 image-to-video was added after the frozen September catalog; these live per-second rates are backed by the dated supplemental feed capture."
+      },
+      {
+        "key": "pixverse-v7/image-to-video",
+        "variant": "2k",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/pixverse-v7-image-to-video-2026-12-16.json: feed cells, the GET /api/v1/models pricingDesc, GET /api/v1/models/{model}/price and the docs read 2026-12-16: 7.2/14.2/28.4/53.4 credits = 0.036/0.071/0.142/0.267 USD per output second at 480p/720p/1080p/2K, input image and audio free",
+        "rationale": "PixVerse V7 image-to-video was added after the frozen September catalog; these live per-second rates are backed by the dated supplemental feed capture."
       },
       {
         "key": "nano-banana-3-segment",

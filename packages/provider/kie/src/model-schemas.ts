@@ -7516,6 +7516,51 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
     },
   },
 
+  // https://docs.kie.ai/market/pixverse/v7-image-to-video
+  "pixverse-v7/image-to-video": {
+    type: "video",
+    fields: {
+      image_urls: {
+        type: "array",
+        required: true,
+        minItems: 1,
+        maxItems: 1,
+        description:
+          "Exactly one image URL to animate (HTTP or HTTPS; JPG, JPEG, PNG or WebP, at most 20 MB, each side at most 10,000 px). The output aspect ratio follows this image",
+        items: {
+          type: "string",
+        },
+      },
+      prompt: {
+        type: "string",
+        maxLength: 20000,
+        description:
+          "Optional description of the motion you want in the image (up to 20,000 characters)",
+      },
+      duration: {
+        type: "integer",
+        minimum: 3,
+        maximum: 60,
+        default: 10,
+        description:
+          "Output length in whole seconds, 3-60 (default 10); billed per second",
+      },
+      quality: {
+        type: "string",
+        enum: ["480p", "720p", "1080p", "2k"],
+        default: "1080p",
+        description:
+          "Output resolution: 480p, 720p, 1080p (default) or 2k; billed per second at this quality",
+      },
+      generate_audio_switch: {
+        type: "boolean",
+        default: true,
+        description:
+          "Generate audio together with the video (default true); no extra charge",
+      },
+    },
+  },
+
   "happyhorse/text-to-video": {
     type: "video",
     fields: {

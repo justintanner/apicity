@@ -10,6 +10,7 @@
  */
 import { spawnSync } from "node:child_process";
 import {
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -19,6 +20,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import prettier from "prettier";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { repoRoot } from "../../scripts/lib/provider-scope.mjs";
@@ -600,6 +602,7 @@ function workspace(
     name: string;
     version: string;
     files?: Record<string, string>;
+    scripts?: Record<string, string>;
   }>
 ) {
   const root = mkdtempSync(path.join(tmpdir(), "apicity-release-npm-"));
@@ -609,7 +612,11 @@ function workspace(
     mkdirSync(path.join(root, pkg.dir), { recursive: true });
     writeFileSync(
       path.join(root, pkg.dir, "package.json"),
-      JSON.stringify({ name: pkg.name, version: pkg.version })
+      JSON.stringify({
+        name: pkg.name,
+        version: pkg.version,
+        ...(pkg.scripts ? { scripts: pkg.scripts } : {}),
+      })
     );
     for (const [relPath, content] of Object.entries(pkg.files ?? {})) {
       const full = path.join(root, pkg.dir, relPath);
@@ -699,6 +706,33 @@ function runScript(
     stdout: `${result.stdout}${result.stderr}`,
     calls,
     summary,
+  };
+}
+
+function runLocalScript(
+  root: string,
+  args: string[],
+  env: Record<string, string> = {}
+) {
+  const result = spawnSync(
+    process.execPath,
+    [path.join(repoRoot, "scripts/release-npm.mjs"), ...args],
+    {
+      cwd: root,
+      encoding: "utf8",
+      env: {
+        PATH: process.env.PATH ?? "",
+        ...(process.env.HOME ? { HOME: process.env.HOME } : {}),
+        ...(process.env.COREPACK_HOME
+          ? { COREPACK_HOME: process.env.COREPACK_HOME }
+          : {}),
+        ...env,
+      },
+    }
+  );
+  return {
+    status: result.status,
+    stdout: `${result.stdout}${result.stderr}`,
   };
 }
 
@@ -1135,6 +1169,93 @@ describe("release-npm.mjs pack-list", () => {
       readFileSync(path.join(customOut, "tarballs.json"), "utf8")
     ) as { packageCount: number };
     expect(parsed.packageCount).toBe(3);
+  });
+
+  it("writes into a new temporary directory and prints its path when GITHUB_WORKSPACE and --out-dir are unset", () => {
+    const root = workspace(PACKABLE_PACKAGES);
+    const isolatedTmp = mkdtempSync(
+      path.join(tmpdir(), "apicity-pack-list-test-tmp-")
+    );
+    temps.push(isolatedTmp);
+
+    const run = runLocalScript(root, ["pack-list"], { TMPDIR: isolatedTmp });
+
+    expect(run.status).toBe(0);
+    expect(existsSync(path.join(root, "release-npm"))).toBe(false);
+
+    const entries = readdirSync(isolatedTmp).filter((name) =>
+      name.startsWith("apicity-pack-list-")
+    );
+    expect(entries).toHaveLength(1);
+    expect(entries[0]).toMatch(/^apicity-pack-list-out-/);
+
+    const outDir = path.join(isolatedTmp, entries[0]);
+    expect(run.stdout).toContain(outDir);
+
+    const parsed = JSON.parse(
+      readFileSync(path.join(outDir, "tarballs.json"), "utf8")
+    ) as { packageCount: number; packages: Array<{ name: string }> };
+    expect(parsed.packageCount).toBe(3);
+    expect(parsed.packages.map((pkg) => pkg.name)).toEqual([
+      "@apicity/aaa",
+      "@apicity/bbb",
+      "@apicity/cli",
+    ]);
+    expect(readFileSync(path.join(outDir, "tarballs.md"), "utf8")).toContain(
+      "#### @apicity/bbb@1.2.3"
+    );
+  });
+
+  it("removes the temporary pack directory when a pack fails", () => {
+    const root = workspace([
+      PACKABLE_PACKAGES[0],
+      PACKABLE_PACKAGES[1],
+      {
+        ...PACKABLE_PACKAGES[2],
+        scripts: { prepack: 'node -e "process.exit(1)"' },
+      },
+    ]);
+    const isolatedTmp = mkdtempSync(
+      path.join(tmpdir(), "apicity-pack-list-fail-tmp-")
+    );
+    temps.push(isolatedTmp);
+
+    const run = runLocalScript(root, ["pack-list"], { TMPDIR: isolatedTmp });
+
+    expect(run.status).toBe(1);
+    expect(run.stdout).toContain("::error::");
+    expect(
+      readdirSync(isolatedTmp).filter((name) =>
+        name.startsWith("apicity-pack-list-")
+      )
+    ).toEqual([]);
+    expect(existsSync(path.join(root, "release-npm"))).toBe(false);
+  });
+
+  it("ignores release-npm/ and pnpm-publish-summary.json in .gitignore and .prettierignore", async () => {
+    const ignoredPaths = [
+      "release-npm/tarballs.json",
+      "release-npm/tarballs.md",
+      "pnpm-publish-summary.json",
+    ];
+    const gitRes = spawnSync(
+      "git",
+      ["check-ignore", "--no-index", ...ignoredPaths],
+      {
+        cwd: repoRoot,
+        encoding: "utf8",
+      }
+    );
+    expect(gitRes.status).toBe(0);
+    expect(gitRes.stdout.trim().split("\n")).toEqual(ignoredPaths);
+
+    const ignorePath = path.join(repoRoot, ".prettierignore");
+    for (const relPath of ignoredPaths) {
+      const info = await prettier.getFileInfo(path.join(repoRoot, relPath), {
+        ignorePath,
+      });
+      expect(info.ignored).toBe(true);
+    }
   });
 
   it("refuses publish mode and unknown flags", () => {

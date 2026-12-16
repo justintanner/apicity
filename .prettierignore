@@ -45,3 +45,7 @@ plans/
 # `format:check`.
 /.agents/skills/.gc-skill-ownership.json
 /.agents/skills/*.*/
+# Trusted-publishing release script outputs (`scripts/release-npm.mjs`) and
+# `pnpm publish --report-summary` scratch written at the repo root.
+/release-npm/
+/pnpm-publish-summary.json

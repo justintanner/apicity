@@ -1,7 +1,7 @@
 /**
  * Pins `.github/workflows/release.yml`, the trusted-publishing release
  * workflow (npm plan ac-ekwifd, sections A and I; ac-0hjvkl, ac-6lyvcc,
- * ac-n2hbdo).
+ * ac-n2hbdo, ac-0t11r3, ac-cqte7v).
  *
  * The workflow can publish every @apicity package, so the properties that
  * keep it safe are enforced here fail-closed rather than trusted to review:
@@ -12,12 +12,13 @@
  *    case-insensitive duplicate keys rejected, multiple documents rejected,
  *    and GitHub Actions key semantics (case-insensitive keys, spaces before
  *    `:` ignored, double-quoted escapes decoded before scanning).
- * 3. Strict allowlists on root/job/input/step/action/env keys, action repos,
- *    pinned 40-char SHAs, branch guard exact script + behavioral test under
- *    `GITHUB_ACTIONS=true`, step order/conditions, publish-command guards,
- *    and whole-tree secret/token scanning.
+ * 3. Strict allowlists on root/job/input/step/action/env keys, exact pinned
+ *    action repo -> 40-char SHA map, branch guard exact script + behavioral
+ *    test under `GITHUB_ACTIONS=true`, step order/conditions, publish-command
+ *    guards, whole-tree secret/token scanning, and whole-context `toJSON`
+ *    dump rejection.
  * 4. Negative mutation tests proving every bypass from ac-6lyvcc findings
- *    2 (a)-(e) and 4 (a)-(d) fails `violations()`.
+ *    2 (a)-(e) and 4 (a)-(d) and ac-0t11r3 NOTE 2 fails `violations()`.
  */
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -202,12 +203,13 @@ function guardExit(script: string, ref: string): number | null {
 
 const PINNED_USES = /^([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)@([0-9a-f]{40})$/;
 
-const ALLOWED_ACTIONS = new Set([
-  "actions/checkout",
-  "actions/setup-node",
-  "pnpm/action-setup",
-  "actions/upload-artifact",
-]);
+/** Exact repo -> commit SHA pins for the four actions release.yml uses. */
+const PINNED_ACTIONS: Readonly<Record<string, string>> = Object.freeze({
+  "actions/checkout": "3d3c42e5aac5ba805825da76410c181273ba90b1", // v7.0.1
+  "actions/setup-node": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce", // v7.2.0
+  "pnpm/action-setup": "73e46992e05b19abd31f2f3c20e0e7370d762115", // v6.1.1
+  "actions/upload-artifact": "cf430e030ddbb5b0abf93d22962f4752f3646cd9", // v7.0.2
+});
 
 const DRY_RUN_PUBLISH =
   'pnpm -r --filter "@apicity/*" publish --dry-run --tag latest --no-git-checks';
@@ -293,6 +295,9 @@ const SECRET_PATTERNS: Array<[string, RegExp]> = [
   ["GITHUB_TOKEN", /\bgithub_token\b/i],
   ["ACTIONS_ID_TOKEN_REQUEST_*", /\bactions_id_token_request_(?:url|token)\b/i],
 ];
+
+const CONTEXT_DUMP_PATTERN =
+  /\btojson\s*\([\s(]*(github|secrets|env|vars|inputs|steps)\b/gi;
 
 /**
  * Every rule the release workflow must keep, as a list of broken ones.
@@ -449,13 +454,22 @@ function violations(source: string): string[] {
     found.push("env: the job env must map the four inputs and nothing else");
   }
 
-  // Whole-tree secret & token scan (comments stripped, escapes decoded).
+  // Whole-tree secret, token, and context-dump scan (comments stripped, escapes decoded).
   const allStrings: string[] = [];
   collectStrings(root, allStrings);
   for (const [label, pattern] of SECRET_PATTERNS) {
     if (allStrings.some((text) => pattern.test(text))) {
       found.push(`secret: the workflow names ${label}`);
     }
+  }
+  const dumpedContexts = new Set<string>();
+  for (const text of allStrings) {
+    for (const match of text.matchAll(CONTEXT_DUMP_PATTERN)) {
+      dumpedContexts.add(match[1].toLowerCase());
+    }
+  }
+  for (const context of dumpedContexts) {
+    found.push(`context dump: the workflow calls toJSON(${context})`);
   }
 
   const steps = asList(job.steps).map(asMap);
@@ -540,8 +554,13 @@ function violations(source: string): string[] {
         found.push(`${name}: action not pinned by commit SHA: ${uses}`);
       } else {
         const actionRepo = match[1].toLowerCase();
-        if (!ALLOWED_ACTIONS.has(actionRepo)) {
+        const actionSha = match[2];
+        if (!Object.hasOwn(PINNED_ACTIONS, actionRepo)) {
           found.push(`${name}: unexpected third-party action ${actionRepo}`);
+        } else if (PINNED_ACTIONS[actionRepo] !== actionSha) {
+          found.push(
+            `${name}: action ${actionRepo} commit ${actionSha} does not match pinned ${PINNED_ACTIONS[actionRepo]}`
+          );
         }
         if (actionRepo === "actions/checkout") {
           if (!exactMapEquals(step.with, { "persist-credentials": false })) {
@@ -771,6 +790,7 @@ function mutate(source: string, from: string, to: string): string {
 
 const CHECKOUT_PIN =
   "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1";
+const OTHER_ACTION_SHA = "0123456789abcdef0123456789abcdef01234567";
 
 describe("release.yml", () => {
   it("matches the pinned SHA-256 of release.yml", () => {
@@ -1128,7 +1148,7 @@ describe("release.yml", () => {
       "branch guard:",
     ],
 
-    // --- Actions, checkout ref/repo, options, presence (2c, 4b) ---
+    // --- Actions, checkout ref/repo, options, presence (2c, 4b, NOTE 2) ---
     [
       "an action pinned by tag",
       () => mutate(workflow, CHECKOUT_PIN, "actions/checkout@v7"),
@@ -1139,6 +1159,13 @@ describe("release.yml", () => {
       () => mutate(workflow, CHECKOUT_PIN, "actions/checkout@3d3c42e"),
       "not pinned by commit SHA",
     ],
+    ...(Object.entries(PINNED_ACTIONS).map(
+      ([repo, sha]): [string, () => string, string] => [
+        `${repo} pinned to another 40-hex commit (NOTE 2)`,
+        () => mutate(workflow, `${repo}@${sha}`, `${repo}@${OTHER_ACTION_SHA}`),
+        `action ${repo} commit ${OTHER_ACTION_SHA} does not match pinned ${sha}`,
+      ]
+    ) as Array<[string, () => string, string]>),
     [
       "checkout with ref: main (2c)",
       () =>
@@ -1348,6 +1375,86 @@ describe("release.yml", () => {
           "          REF: ${{ github.ref }}\n          GH_TOKEN: ${{ github.token }}\n"
         ),
       "secret:",
+    ],
+    [
+      "run-name dumping github context with toJSON(github) (NOTE 2)",
+      () =>
+        mutate(
+          workflow,
+          "run-name: Release ${{ inputs.mode }} on ${{ github.ref_name }}\n",
+          "run-name: Release ${{ toJSON(github) }}\n"
+        ),
+      "context dump: the workflow calls toJSON(github)",
+    ],
+    [
+      "step name dumping github.event with toJSON(github.event) (NOTE 2)",
+      () =>
+        mutate(
+          workflow,
+          "      - name: Check inputs\n",
+          "      - name: Check inputs ${{ toJSON(github.event) }}\n"
+        ),
+      "context dump: the workflow calls toJSON(github)",
+    ],
+    [
+      "run-name dumping secrets context with tojson( secrets ) (NOTE 2)",
+      () =>
+        mutate(
+          workflow,
+          "run-name: Release ${{ inputs.mode }} on ${{ github.ref_name }}\n",
+          "run-name: Release ${{ tojson( secrets ) }}\n"
+        ),
+      "context dump: the workflow calls toJSON(secrets)",
+    ],
+    [
+      "run-name dumping env context with toJSON(env) (NOTE 2)",
+      () =>
+        mutate(
+          workflow,
+          "run-name: Release ${{ inputs.mode }} on ${{ github.ref_name }}\n",
+          "run-name: Release ${{ toJSON(env) }}\n"
+        ),
+      "context dump: the workflow calls toJSON(env)",
+    ],
+    [
+      "run-name dumping vars context with toJSON((vars)) (NOTE 2)",
+      () =>
+        mutate(
+          workflow,
+          "run-name: Release ${{ inputs.mode }} on ${{ github.ref_name }}\n",
+          "run-name: Release ${{ toJSON((vars)) }}\n"
+        ),
+      "context dump: the workflow calls toJSON(vars)",
+    ],
+    [
+      "run-name dumping inputs context with toJSON(inputs) (NOTE 2)",
+      () =>
+        mutate(
+          workflow,
+          "run-name: Release ${{ inputs.mode }} on ${{ github.ref_name }}\n",
+          "run-name: Release ${{ toJSON(inputs) }}\n"
+        ),
+      "context dump: the workflow calls toJSON(inputs)",
+    ],
+    [
+      "step name dumping steps context with toJSON(steps) (NOTE 2)",
+      () =>
+        mutate(
+          workflow,
+          "      - name: Check inputs\n",
+          "      - name: Check inputs ${{ toJSON(steps) }}\n"
+        ),
+      "context dump: the workflow calls toJSON(steps)",
+    ],
+    [
+      "YAML double-quote Unicode escape for toJSON(github) (NOTE 2)",
+      () =>
+        mutate(
+          workflow,
+          "run-name: Release ${{ inputs.mode }} on ${{ github.ref_name }}\n",
+          'run-name: "Release ${{ to\\u004aSON(github) }}"\n'
+        ),
+      "context dump: the workflow calls toJSON(github)",
     ],
 
     // --- Step-level env overrides (4a) ---

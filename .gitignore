@@ -240,3 +240,8 @@ mise.local.toml
 # like beads/ stay tracked; use `git add -f` to track a new one intentionally.
 /.agents/skills/*
 !/.agents/skills/beads/
+
+# Trusted-publishing release script outputs (`scripts/release-npm.mjs`) and
+# `pnpm publish --report-summary` scratch written at the repo root.
+/release-npm/
+/pnpm-publish-summary.json

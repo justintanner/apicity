@@ -6,27 +6,57 @@ import { FAL_ENDPOINT_REQUEST_SCHEMAS } from "@apicity/fal/zod";
 const endpoint = "alibaba/happy-wan/prime/reference-to-video";
 const fal = createFal({ apiKey: "fal-test-key" });
 const schema = fal.run.alibaba.happyWan.prime.referenceToVideo.schema;
+const prompt = "Image 1 waves at the camera.";
 const url = (n: number, ext: string) =>
   Array.from({ length: n }, (_, i) => `https://example.com/${i}.${ext}`);
 
 describe("HappyWan Prime reference-to-video", () => {
-  it("shares the HappyWan reference-to-video input contract", () => {
+  it("widens HappyWan reference-to-video with 4k resolution and optional hdr", () => {
     expect(schema).toBe(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]);
-    expect(schema).toBe(fal.run.alibaba.happyWan.referenceToVideo.schema);
+    expect(schema).not.toBe(fal.run.alibaba.happyWan.referenceToVideo.schema);
+    expect(schema.parse({ prompt })).toMatchObject({
+      resolution: "1080p",
+      hdr: false,
+    });
+    expect(schema.parse({ prompt, resolution: "4k", hdr: true })).toMatchObject(
+      { resolution: "4k", hdr: true }
+    );
+    for (const fields of [
+      { hdr: true },
+      { resolution: "480p", hdr: true },
+      { resolution: "720p", hdr: true },
+      { resolution: "1080p", hdr: true },
+    ]) {
+      const parsed = schema.safeParse({ prompt, ...fields });
+      expect(parsed.success).toBe(false);
+      if (!parsed.success) {
+        expect(parsed.error.issues[0]).toMatchObject({
+          path: ["hdr"],
+          message: "hdr requires resolution 4k",
+        });
+      }
+    }
   });
 
   it.each([
-    ["480p", 0.136],
-    ["720p", 0.28],
-    ["1080p", 0.56],
+    ["480p", undefined, 0.136],
+    ["720p", undefined, 0.28],
+    ["1080p", undefined, 0.56],
+    ["4k", undefined, 1.02],
+    ["4k", false, 1.02],
+    ["4k", true, 1.18],
   ] as const)(
-    "prices two seconds at %s at the card's list rate",
-    (resolution, usd) => {
+    "prices two seconds at %s (hdr=%s) at the card's list rate",
+    (resolution, hdr, usd) => {
       expect(
         computeEstimate({
           provider: "fal",
           endpoint,
-          payload: { resolution, duration: 2 },
+          payload: {
+            resolution,
+            duration: 2,
+            ...(hdr === undefined ? {} : { hdr }),
+          },
         }).usd
       ).toBeCloseTo(usd);
     }
@@ -68,8 +98,8 @@ describe("HappyWan Prime reference-to-video", () => {
     expect(estimate.breakdown?.extraUsd).toBeCloseTo(0.1224);
     expect(estimate.warnings).toEqual([]);
 
-    // The card's worked example: five output seconds with five seconds of
-    // reference video cost $1.12 at 720p.
+    // The card's worked examples: 5 s output with 5 s reference video costs
+    // $1.12 at 720p, $4.10 at 4K, and $4.50 at 4K HDR ($0.31/s input at both).
     expect(
       computeEstimate({
         provider: "fal",
@@ -81,9 +111,42 @@ describe("HappyWan Prime reference-to-video", () => {
         costHints: { inputDurationSeconds: 5 },
       }).usd
     ).toBeCloseTo(1.12);
+    const ref4k = computeEstimate({
+      provider: "fal",
+      endpoint,
+      payload: {
+        resolution: "4k",
+        reference_video_urls: url(1, "mp4"),
+      },
+      costHints: { inputDurationSeconds: 5 },
+    });
+    expect(ref4k.usd).toBeCloseTo(4.1);
+    expect(ref4k.breakdown).toMatchObject({
+      units: 5,
+      unit: "seconds",
+      perUnitUsd: 0.51,
+    });
+    expect(ref4k.breakdown?.extraUsd).toBeCloseTo(1.55);
+    const ref4kHdr = computeEstimate({
+      provider: "fal",
+      endpoint,
+      payload: {
+        resolution: "4k",
+        hdr: true,
+        reference_video_urls: url(1, "mp4"),
+      },
+      costHints: { inputDurationSeconds: 5 },
+    });
+    expect(ref4kHdr.usd).toBeCloseTo(4.5);
+    expect(ref4kHdr.breakdown).toMatchObject({
+      units: 5,
+      unit: "seconds",
+      perUnitUsd: 0.59,
+    });
+    expect(ref4kHdr.breakdown?.extraUsd).toBeCloseTo(1.55);
   });
 
-  it("fails closed without the lengths the request does not carry", () => {
+  it("fails closed without the lengths the request does not carry or invalid hdr/resolution", () => {
     const missingReference = computeEstimate({
       provider: "fal",
       endpoint,
@@ -133,6 +196,16 @@ describe("HappyWan Prime reference-to-video", () => {
         computeEstimate({ provider: "fal", endpoint, payload: { duration } })
           .warnings
       ).toEqual([expect.stringContaining("could not derive units")]);
+    }
+    for (const payload of [
+      { hdr: true },
+      { resolution: "1080p", hdr: true },
+      { resolution: "4k", hdr: "yes" },
+      { resolution: "8k" },
+    ]) {
+      expect(computeEstimate({ provider: "fal", endpoint, payload }).usd).toBe(
+        0
+      );
     }
   });
 });

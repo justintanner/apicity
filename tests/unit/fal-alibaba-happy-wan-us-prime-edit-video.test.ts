@@ -8,9 +8,9 @@ const fal = createFal({ apiKey: "fal-test-key" });
 const schema = fal.run.alibaba.happyWan.us.prime.editVideo.schema;
 
 describe("HappyWan Prime US edit-video", () => {
-  it("shares the HappyWan Prime edit-video input contract", () => {
+  it("shares the HappyWan edit-video input contract", () => {
     expect(schema).toBe(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]);
-    expect(schema).toBe(fal.run.alibaba.happyWan.prime.editVideo.schema);
+    expect(schema).toBe(fal.run.alibaba.happyWan.editVideo.schema);
   });
 
   it("prices like Prime edit-video", () => {

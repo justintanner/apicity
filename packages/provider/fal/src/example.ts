@@ -222,10 +222,10 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "runByDefault": false
   },
   "POST alibaba.happyWan.prime.textToVideo": {
-    "source": "fal/alibaba-happy-wan-prime-text-to-video",
+    "source": "fal/alibaba-happy-wan-prime-text-to-video-4k",
     "payload": {
       "prompt": "A cat slowly blinks.",
-      "resolution": "480p",
+      "resolution": "4k",
       "duration": 2
     },
     "tier": "prohibitive",

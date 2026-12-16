@@ -6,34 +6,95 @@ import { FAL_ENDPOINT_REQUEST_SCHEMAS } from "@apicity/fal/zod";
 const endpoint = "alibaba/happy-wan/prime/image-to-video";
 const fal = createFal({ apiKey: "fal-test-key" });
 const schema = fal.run.alibaba.happyWan.prime.imageToVideo.schema;
+const prompt = "A cat slowly blinks.";
 
 describe("HappyWan Prime image-to-video", () => {
-  it("shares the HappyWan image-to-video input contract", () => {
+  it("widens HappyWan image-to-video with 4k resolution and optional hdr", () => {
     expect(schema).toBe(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]);
-    expect(schema).toBe(fal.run.alibaba.happyWan.imageToVideo.schema);
+    expect(schema).not.toBe(fal.run.alibaba.happyWan.imageToVideo.schema);
+    expect(schema.parse({ prompt })).toEqual({
+      prompt,
+      resolution: "1080p",
+      aspect_ratio: "adaptive",
+      duration: 5,
+      audio: true,
+      enable_safety_checker: true,
+      hdr: false,
+    });
+    expect(schema.parse({ prompt, resolution: "4k", hdr: true })).toMatchObject(
+      {
+        resolution: "4k",
+        hdr: true,
+      }
+    );
+    for (const fields of [
+      { hdr: true },
+      { resolution: "480p", hdr: true },
+      { resolution: "720p", hdr: true },
+      { resolution: "1080p", hdr: true },
+    ]) {
+      const parsed = schema.safeParse({ prompt, ...fields });
+      expect(parsed.success).toBe(false);
+      if (!parsed.success) {
+        expect(parsed.error.issues[0]).toMatchObject({
+          path: ["hdr"],
+          message: "hdr requires resolution 4k",
+        });
+      }
+    }
   });
 
   it.each([
-    ["480p", 0.136],
-    ["720p", 0.28],
-    ["1080p", 0.56],
+    ["480p", undefined, 0.136],
+    ["720p", undefined, 0.28],
+    ["1080p", undefined, 0.56],
+    ["4k", undefined, 1.02],
+    ["4k", false, 1.02],
+    ["4k", true, 1.18],
   ] as const)(
-    "prices two seconds at %s at the card's list rate",
-    (resolution, usd) => {
+    "prices two seconds at %s (hdr=%s) at the card's list rate",
+    (resolution, hdr, usd) => {
       expect(
         computeEstimate({
           provider: "fal",
           endpoint,
-          payload: { resolution, duration: 2 },
+          payload: {
+            resolution,
+            duration: 2,
+            ...(hdr === undefined ? {} : { hdr }),
+          },
         }).usd
       ).toBeCloseTo(usd);
     }
   );
 
-  it("prices the five-second 1080p default and fails closed on bad durations", () => {
+  it("prices the five-second card examples and fails closed on invalid hdr or durations", () => {
     expect(
       computeEstimate({ provider: "fal", endpoint, payload: {} }).usd
     ).toBeCloseTo(1.4);
+    expect(
+      computeEstimate({
+        provider: "fal",
+        endpoint,
+        payload: { resolution: "4k" },
+      }).usd
+    ).toBeCloseTo(2.55);
+    expect(
+      computeEstimate({
+        provider: "fal",
+        endpoint,
+        payload: { resolution: "4k", hdr: true },
+      }).usd
+    ).toBeCloseTo(2.95);
+    for (const payload of [
+      { hdr: true },
+      { resolution: "1080p", hdr: true },
+      { resolution: "4k", hdr: "yes" },
+    ]) {
+      expect(computeEstimate({ provider: "fal", endpoint, payload }).usd).toBe(
+        0
+      );
+    }
     expect(
       computeEstimate({
         provider: "fal",

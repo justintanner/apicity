@@ -5,6 +5,11 @@ import {
   FalAlibabaHappyWanTextToVideoRequest,
   FalAlibabaHappyWanReferenceToVideoRequest,
   FalAlibabaHappyWanExtendVideoRequest,
+  FalAlibabaHappyWanPrimeImageToVideoRequest,
+  FalAlibabaHappyWanPrimeEditVideoRequest,
+  FalAlibabaHappyWanPrimeTextToVideoRequest,
+  FalAlibabaHappyWanPrimeReferenceToVideoRequest,
+  FalAlibabaHappyWanPrimeExtendVideoRequest,
   FalMinimaxMusicV2p5Request,
   FalMinimaxMusicV2p5Response,
   FalElevenlabsMusicV2Request,
@@ -665,6 +670,11 @@ import {
   FalAlibabaHappyWanTextToVideoRequestSchema,
   FalAlibabaHappyWanReferenceToVideoRequestSchema,
   FalAlibabaHappyWanExtendVideoRequestSchema,
+  FalAlibabaHappyWanPrimeImageToVideoRequestSchema,
+  FalAlibabaHappyWanPrimeEditVideoRequestSchema,
+  FalAlibabaHappyWanPrimeTextToVideoRequestSchema,
+  FalAlibabaHappyWanPrimeReferenceToVideoRequestSchema,
+  FalAlibabaHappyWanPrimeExtendVideoRequestSchema,
   FalMinimaxMusicV2p5RequestSchema,
   FalElevenlabsMusicV2RequestSchema,
   FalElevenlabsMusicRequestSchema,
@@ -5986,56 +5996,56 @@ export function createFal(opts: FalOptions): FalProvider {
           // POST https://fal.run/alibaba/happy-wan/prime/image-to-video
           // Docs: https://fal.ai/models/alibaba/happy-wan/prime/image-to-video/api
           imageToVideo: jsonBody<
-            FalAlibabaHappyWanImageToVideoRequest,
+            FalAlibabaHappyWanPrimeImageToVideoRequest,
             FalAlibabaHappyWanImageToVideoResponse
           >(
             "POST",
             "/alibaba/happy-wan/prime/image-to-video",
-            FalAlibabaHappyWanImageToVideoRequestSchema,
+            FalAlibabaHappyWanPrimeImageToVideoRequestSchema,
             { base: runBaseURL }
           ),
           // POST https://fal.run/alibaba/happy-wan/prime/edit-video
           // Docs: https://fal.ai/models/alibaba/happy-wan/prime/edit-video/api
           editVideo: jsonBody<
-            FalAlibabaHappyWanEditVideoRequest,
+            FalAlibabaHappyWanPrimeEditVideoRequest,
             FalAlibabaHappyWanImageToVideoResponse
           >(
             "POST",
             "/alibaba/happy-wan/prime/edit-video",
-            FalAlibabaHappyWanEditVideoRequestSchema,
+            FalAlibabaHappyWanPrimeEditVideoRequestSchema,
             { base: runBaseURL }
           ),
           // POST https://fal.run/alibaba/happy-wan/prime/text-to-video
           // Docs: https://fal.ai/models/alibaba/happy-wan/prime/text-to-video/api
           textToVideo: jsonBody<
-            FalAlibabaHappyWanTextToVideoRequest,
+            FalAlibabaHappyWanPrimeTextToVideoRequest,
             FalAlibabaHappyWanImageToVideoResponse
           >(
             "POST",
             "/alibaba/happy-wan/prime/text-to-video",
-            FalAlibabaHappyWanTextToVideoRequestSchema,
+            FalAlibabaHappyWanPrimeTextToVideoRequestSchema,
             { base: runBaseURL }
           ),
           // POST https://fal.run/alibaba/happy-wan/prime/reference-to-video
           // Docs: https://fal.ai/models/alibaba/happy-wan/prime/reference-to-video/api
           referenceToVideo: jsonBody<
-            FalAlibabaHappyWanReferenceToVideoRequest,
+            FalAlibabaHappyWanPrimeReferenceToVideoRequest,
             FalAlibabaHappyWanImageToVideoResponse
           >(
             "POST",
             "/alibaba/happy-wan/prime/reference-to-video",
-            FalAlibabaHappyWanReferenceToVideoRequestSchema,
+            FalAlibabaHappyWanPrimeReferenceToVideoRequestSchema,
             { base: runBaseURL }
           ),
           // POST https://fal.run/alibaba/happy-wan/prime/extend-video
           // Docs: https://fal.ai/models/alibaba/happy-wan/prime/extend-video/api
           extendVideo: jsonBody<
-            FalAlibabaHappyWanExtendVideoRequest,
+            FalAlibabaHappyWanPrimeExtendVideoRequest,
             FalAlibabaHappyWanImageToVideoResponse
           >(
             "POST",
             "/alibaba/happy-wan/prime/extend-video",
-            FalAlibabaHappyWanExtendVideoRequestSchema,
+            FalAlibabaHappyWanPrimeExtendVideoRequestSchema,
             { base: runBaseURL }
           ),
         },

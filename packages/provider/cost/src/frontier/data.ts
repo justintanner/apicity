@@ -1844,6 +1844,11 @@ export const FRONTIER = {
             dotPath: "api.v1.jobs.createTask",
             modelId: "pixverse-v7/reference-to-video",
           },
+          {
+            provider: "fal",
+            dotPath: "pixverse.v7.referenceToVideo",
+            pricingKey: "pixverse/v7/reference-to-video",
+          },
         ],
       },
       {

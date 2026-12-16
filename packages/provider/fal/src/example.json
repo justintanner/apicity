@@ -3353,6 +3353,22 @@
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST pixverse.v7.referenceToVideo": {
+    "source": "fal/pixverse-v7-reference-to-video",
+    "payload": {
+      "prompt": "Use @cat as the character reference. The cat slowly blinks.",
+      "image_references": [
+        {
+          "image_url": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "ref_name": "cat"
+        }
+      ],
+      "resolution": "480p",
+      "duration": 3
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST pixverse.v7.textToVideo": {
     "source": "fal/pixverse-v7-text-to-video",
     "payload": {

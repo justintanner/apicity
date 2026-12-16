@@ -7857,3 +7857,168 @@ describe("WaveSpeed HappyWan motion control", () => {
     expect(schema.safeParse(imageAsVideo?.inputs).success).toBe(true);
   });
 });
+
+describe("WaveSpeed HappyWan Prime motion control", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.alibaba
+    .happywanPrime.motionControl.schema;
+  const read = (path: string) =>
+    JSON.parse(readFileSync(path, "utf8")) as {
+      request_schema: {
+        required: string[];
+        additionalProperties: boolean;
+        "x-order-properties": string[];
+        properties: {
+          prompt: { description: string };
+          reference_images: { maxItems: number };
+          resolution: { enum: string[]; default: string };
+          generate_audio: { default: boolean };
+        };
+      };
+      quotes: { case: string; inputs: Record<string, unknown> }[];
+      unvalidated: { case: string; inputs: Record<string, unknown> }[];
+      rejected: { case: string; inputs: Record<string, unknown> }[];
+    };
+  const evidence = read(
+    "tests/fixtures/wavespeed-evidence/alibaba-happywan-prime-motion-control-2026-12-16.json"
+  );
+  const catalog = evidence.request_schema;
+  const input = {
+    video: "https://example.com/motion.mp4",
+    prompt: "A knight in silver armor.",
+  };
+
+  it("publishes the same input schema as HappyWan, so it reuses its shape", () => {
+    const happywan = read(
+      "tests/fixtures/wavespeed-evidence/alibaba-happywan-motion-control-2026-12-16.json"
+    );
+    expect(catalog).toEqual(happywan.request_schema);
+    expect(z.toJSONSchema(schema)).toEqual(
+      z.toJSONSchema(
+        createWaveSpeed({ apiKey: "test" }).api.v3.alibaba.happywan
+          .motionControl.schema
+      )
+    );
+  });
+
+  it("matches the published fields, order, enums, limits and defaults", () => {
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
+    expect(schema.parse(input)).toEqual(input);
+    expect(schema.shape.resolution.unwrap().options).toEqual(
+      catalog.properties.resolution.enum
+    );
+    const properties = z.toJSONSchema(schema).properties as Record<
+      string,
+      { maxItems?: number }
+    >;
+    expect(properties.reference_images?.maxItems).toBe(
+      catalog.properties.reference_images.maxItems
+    );
+    for (const key of ["resolution", "generate_audio"] as const) {
+      expect(schema.shape[key].description?.replaceAll("`", "")).toContain(
+        `WaveSpeed default: ${catalog.properties[key].default}`
+      );
+    }
+  });
+
+  it("requires a reference image or character prompt and caps both", () => {
+    expect(
+      schema.safeParse({
+        video: input.video,
+        reference_images: ["https://example.com/char.jpg"],
+      }).success
+    ).toBe(true);
+    expect(schema.safeParse(input).success).toBe(true);
+
+    const missing = schema.safeParse({ video: input.video });
+    expect(missing.success).toBe(false);
+    expect(missing.error?.issues[0]?.message).toBe(
+      "Supply at least one reference image or describe the character in prompt."
+    );
+    expect(
+      schema.safeParse({
+        video: input.video,
+        reference_images: [],
+        prompt: "   ",
+      }).success
+    ).toBe(false);
+
+    expect(catalog.properties.prompt.description).toContain(
+      "Maximum 5,000 characters"
+    );
+    expect(
+      schema.safeParse({ ...input, prompt: "a".repeat(5000) }).success
+    ).toBe(true);
+    expect(
+      schema.safeParse({ ...input, prompt: "a".repeat(5001) }).success
+    ).toBe(false);
+    expect(
+      schema.safeParse({
+        video: input.video,
+        reference_images: Array.from(
+          { length: 50 },
+          (_, i) => `https://example.com/${i}.jpg`
+        ),
+      }).success
+    ).toBe(true);
+    expect(
+      schema.safeParse({
+        video: input.video,
+        reference_images: Array.from(
+          { length: 51 },
+          (_, i) => `https://example.com/${i}.jpg`
+        ),
+      }).success
+    ).toBe(false);
+  });
+
+  it("accepts every quoted request and refuses what WaveSpeed refused", () => {
+    expect(evidence.quotes).toHaveLength(14);
+    for (const quote of evidence.quotes) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(true);
+    }
+    expect(evidence.rejected.map(({ case: label }) => label)).toEqual([
+      "off-enum resolution 4k",
+      "off-enum resolution 720P",
+    ]);
+    for (const quote of evidence.rejected) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(false);
+    }
+  });
+
+  it("handles what the quote prices without checking", () => {
+    expect(evidence.unvalidated.map(({ case: label }) => label)).toEqual([
+      "video only (no reference_images or prompt)",
+      "empty reference_images and no prompt",
+      "480p, no video",
+      "empty body",
+      "unknown field duration",
+      "image URL as video",
+      "51 reference_images",
+      "prompt 5001 chars",
+    ]);
+    const [
+      videoOnly,
+      emptyRefs,
+      noVideo,
+      empty,
+      unknown,
+      imageAsVideo,
+      tooManyImages,
+      longPrompt,
+    ] = evidence.unvalidated;
+    for (const bad of [
+      videoOnly,
+      emptyRefs,
+      noVideo,
+      empty,
+      tooManyImages,
+      longPrompt,
+    ]) {
+      expect(schema.safeParse(bad?.inputs).success, bad?.case).toBe(false);
+    }
+    expect(catalog.additionalProperties).toBe(false);
+    expect(schema.parse(unknown?.inputs)).not.toHaveProperty("duration");
+    expect(schema.safeParse(imageAsVideo?.inputs).success).toBe(true);
+  });
+});

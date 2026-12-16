@@ -1112,6 +1112,38 @@ export const wavespeed: Record<string, ModelPricing> = {
         : [],
     source: source("alibaba/happywan/talking-avatar", "2026-12-16"),
   },
+  // base_price 140000 micros, min_price 70000, discount_rate 95 on
+  // 2026-12-16 (formula_shape 4c1d54df30bfc6b2, price inputs audio and
+  // resolution). Its llms.txt bills the processed audio's duration, rounded
+  // up to whole seconds and held to 2-45 s, at list 0.07/0.14/0.28 USD per
+  // second at 480p/720p/1080p (default 720p). 27 free quotes the same day
+  // agree: the 5.95 s dialogue clip quotes 0.42/0.84/1.68 USD (6 s; 0.84 at
+  // default 720p), 12 s of music 0.84/1.68/3.36, a 0.5 s tone the 2 s
+  // minimum 0.14/0.28/0.56, a 2.07 s clip 0.21 at 480p (3 s), and a 372.72 s
+  // song the 45 s cap 3.15/6.30/12.60. The image and prompt do not change
+  // the price. The request carries the audio only as a URL, so the caller
+  // declares its length through costHints.durationSeconds, and an omitted
+  // hint fails closed.
+  "alibaba/happywan-prime/talking-avatar": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (_p, hints) => {
+      const audio = hintSeconds(hints);
+      if (audio === undefined) return undefined;
+      return Math.min(45, Math.max(2, Math.ceil(audio)));
+    },
+    select: [
+      { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
+    ],
+    rates: { "480p": 0.07, "720p": 0.14, "1080p": 0.28 },
+    warn: (_p, hints) =>
+      hintSeconds(hints) === undefined
+        ? [
+            "wavespeed 'alibaba/happywan-prime/talking-avatar': the input audio bills by its length; pass costHints.durationSeconds",
+          ]
+        : [],
+    source: source("alibaba/happywan-prime/talking-avatar", "2026-12-16"),
+  },
   // base_price 100000 micros, discount_rate 100 on 2026-11-02. Formula:
   //   {"total_price": ($source := $min([$ceil(get_duration(video, min=1,
   //   max=15, total=15)), 15]); $output := $min([duration ? duration :

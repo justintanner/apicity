@@ -211,6 +211,12 @@ describe("MODEL_SLUGS", () => {
     expect(MODEL_DISPLAY.wavespeed["alibaba/happywan/talking-avatar"]).toBe(
       "HappyWan Talking Avatar"
     );
+    expect(MODEL_SLUGS.wavespeed["alibaba/happywan-prime/talking-avatar"]).toBe(
+      MODEL_SLUGS.kie["happywan/video-prime"]
+    );
+    expect(
+      MODEL_DISPLAY.wavespeed["alibaba/happywan-prime/talking-avatar"]
+    ).toBe("HappyWan Prime Talking Avatar");
     expect(MODEL_SLUGS.wavespeed["elevenlabs/eleven-v4-turbo"]).toBe(
       MODEL_SLUGS.elevenlabs.eleven_v4_turbo
     );

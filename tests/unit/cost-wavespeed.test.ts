@@ -4866,3 +4866,100 @@ describe("WaveSpeed HappyWan talking avatar pricing", () => {
     expect(offEnum.warnings).not.toEqual([]);
   });
 });
+
+describe("WaveSpeed HappyWan Prime talking avatar pricing", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/alibaba-happywan-prime-talking-avatar-2026-12-16.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    llmsPricing: string;
+    quotes: {
+      case: string;
+      inputs: Record<string, unknown>;
+      durationSeconds: number;
+      price: number;
+    }[];
+  };
+  const base = {
+    image: "https://example.com/portrait.jpg",
+    audio: "https://example.com/speech.mp3",
+  };
+  const at480 = (seconds: number, extra: Record<string, unknown> = {}) =>
+    estimate(
+      evidence.model,
+      { ...base, resolution: "480p", ...extra },
+      { durationSeconds: seconds }
+    ).usd;
+
+  it.each(evidence.quotes)(
+    "matches the list quote for $case",
+    ({ inputs, durationSeconds, price }) => {
+      const result = estimate(evidence.model, inputs, { durationSeconds });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+    }
+  );
+
+  it("matches every list price in the llms.txt table", () => {
+    const lines = evidence.llmsPricing.split("\n");
+    const header = lines.find((line) => line.startsWith("| Resolution"));
+    const durations = [...(header ?? "").matchAll(/(\d+) seconds/g)].map(
+      (match) => Number(match[1])
+    );
+    expect(durations).toEqual([2, 10, 30, 45]);
+    let cells = 0;
+    for (const resolution of ["480p", "720p", "1080p"]) {
+      const row = lines.find((line) => line.startsWith(`| ${resolution} |`));
+      const list = [...(row ?? "").matchAll(/~~\$([\d.]+)~~/g)].map((match) =>
+        Number(match[1])
+      );
+      expect(list, resolution).toHaveLength(durations.length);
+      durations.forEach((seconds, i) => {
+        expect(
+          estimate(
+            evidence.model,
+            { ...base, resolution },
+            { durationSeconds: seconds }
+          ).usd,
+          `${resolution} ${seconds} s`
+        ).toBeCloseTo(list[i] ?? NaN, 9);
+        cells += 1;
+      });
+    }
+    expect(cells).toBe(12);
+  });
+
+  it("rounds the audio up and holds it to 2-45 s", () => {
+    // llms.txt: just over 4 s bills 5 s, 60 s bills the first 45 s.
+    expect(at480(0.5)).toBeCloseTo(2 * 0.07, 9);
+    expect(at480(2)).toBeCloseTo(2 * 0.07, 9);
+    expect(at480(4.01)).toBeCloseTo(5 * 0.07, 9);
+    expect(at480(45)).toBeCloseTo(45 * 0.07, 9);
+    expect(at480(60)).toBeCloseTo(45 * 0.07, 9);
+    expect(at480(6, { prompt: "He nods." })).toBeCloseTo(6 * 0.07, 9);
+  });
+
+  it("prices the default resolution at 720p", () => {
+    expect(
+      estimate(evidence.model, base, { durationSeconds: 5.95 }).usd
+    ).toBeCloseTo(6 * 0.14, 9);
+  });
+
+  it("fails closed without the audio length or on an unknown resolution", () => {
+    const missing = estimate(evidence.model, base);
+    expect(missing.usd).toBe(0);
+    expect(missing.warnings).toEqual([
+      "wavespeed 'alibaba/happywan-prime/talking-avatar': the input audio bills by its length; pass costHints.durationSeconds",
+    ]);
+    const offEnum = estimate(
+      evidence.model,
+      { ...base, resolution: "4k" },
+      { durationSeconds: 6 }
+    );
+    expect(offEnum.usd).toBe(0);
+    expect(offEnum.warnings).not.toEqual([]);
+  });
+});

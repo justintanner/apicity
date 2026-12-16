@@ -8105,3 +8105,86 @@ describe("WaveSpeed HappyWan talking avatar", () => {
     expect(schema.safeParse(videoAsAudio?.inputs).success).toBe(true);
   });
 });
+
+describe("WaveSpeed HappyWan Prime talking avatar", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.alibaba
+    .happywanPrime.talkingAvatar.schema;
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/alibaba-happywan-prime-talking-avatar-2026-12-16.json",
+      "utf8"
+    )
+  ) as {
+    request_schema: {
+      required: string[];
+      additionalProperties: boolean;
+      "x-order-properties": string[];
+      properties: {
+        prompt: { description: string };
+        resolution: { enum: string[]; default: string };
+      };
+    };
+    quotes: { case: string; inputs: Record<string, unknown> }[];
+    unvalidated: { case: string; inputs: Record<string, unknown> }[];
+    rejected: { case: string; inputs: Record<string, unknown> }[];
+  };
+  const catalog = evidence.request_schema;
+  const input = {
+    image: "https://example.com/portrait.jpg",
+    audio: "https://example.com/speech.mp3",
+  };
+
+  it("matches the published fields, order, enums, limits and defaults", () => {
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
+    expect(schema.parse(input)).toEqual(input);
+    expect(schema.shape.resolution.unwrap().options).toEqual(
+      catalog.properties.resolution.enum
+    );
+    expect(schema.shape.resolution.description?.replaceAll("`", "")).toContain(
+      `WaveSpeed default: ${catalog.properties.resolution.default}`
+    );
+    expect(catalog.properties.prompt.description).toContain(
+      "Maximum 5,000 characters"
+    );
+    expect(
+      schema.safeParse({ ...input, prompt: "a".repeat(5000) }).success
+    ).toBe(true);
+    expect(
+      schema.safeParse({ ...input, prompt: "a".repeat(5001) }).success
+    ).toBe(false);
+  });
+
+  it("accepts every quoted request and refuses what WaveSpeed refused", () => {
+    expect(evidence.quotes).toHaveLength(19);
+    for (const quote of evidence.quotes) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(true);
+    }
+    expect(evidence.rejected.map(({ case: label }) => label)).toEqual([
+      "off-enum resolution 4k",
+      "uppercase resolution 720P",
+    ]);
+    for (const quote of evidence.rejected) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(false);
+    }
+  });
+
+  it("handles what the quote prices without checking", () => {
+    expect(evidence.unvalidated.map(({ case: label }) => label)).toEqual([
+      "no image",
+      "no audio",
+      "empty body",
+      "prompt 5,001 characters",
+      "unknown field duration 10",
+      "video as audio jump.mp4 8.04 s",
+    ]);
+    const [noImage, noAudio, empty, longPrompt, unknown, videoAsAudio] =
+      evidence.unvalidated;
+    for (const bad of [noImage, noAudio, empty, longPrompt]) {
+      expect(schema.safeParse(bad?.inputs).success, bad?.case).toBe(false);
+    }
+    expect(catalog.additionalProperties).toBe(false);
+    expect(schema.parse(unknown?.inputs)).not.toHaveProperty("duration");
+    expect(schema.safeParse(videoAsAudio?.inputs).success).toBe(true);
+  });
+});

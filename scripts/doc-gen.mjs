@@ -3420,7 +3420,7 @@ function renderKieExample() {
     "",
     "## PixVerse V7 reference-to-video",
     "",
-    "`pixverse-v7/reference-to-video` (KIE's \"Video Fusion\") builds a clip",
+    '`pixverse-v7/reference-to-video` (KIE\'s "Video Fusion") builds a clip',
     "from references: up to 30 `image_references` for how subjects and scenes",
     "look, up to 5 `video_references` (30 s in total) for camera movement and",
     "motion, and up to 5 optional `audio_references` (30 s in total) for the",

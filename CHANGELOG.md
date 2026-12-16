@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add HappyWan reference-to-video on fal at `run.alibaba.happyWan.referenceToVideo`. It generates 2–45 seconds at 480p, 720p or 1080p from a prompt that addresses up to 50 reference images, 10 reference videos and 10 reference audio clips in list order ("Image 1", "Video 1"). The R2V frontier lists fal under HappyWan. List estimates are $0.05, $0.10 and $0.20 per second for the output and for every reference video second; reference images and audio are free. A 2 s 480p recording with one reference image billed $0.05, half of list under the model card's 50% offer, which runs until 2027-01-14 at 00:00 UTC (ac-b917jn).
+
 - Add PixVerse V7 text-to-video on fal at `run.pixverse.v7.textToVideo`. It generates 3–60 seconds (default 5) from a prompt at 480p, 720p, 1080p or 2k (default 720p), in eight aspect ratios, with optional generated audio at no extra charge. The T2V frontier lists fal under PixVerse V7 (#1) next to kie. Estimates follow the model card: $0.03552, $0.07104, $0.14208 and $0.2664 per output second. A 3 s 480p recording billed 24 units at $0.00444, $0.10656, the card's price (ac-gcqwnz).
 
 - Add HappyWan Prime US text-to-video on fal at `run.alibaba.happyWan.us.prime.textToVideo`. It takes the same input as HappyWan text-to-video: 2–45 seconds from a prompt at 480p, 720p or 1080p, with audio by default, and runs in the US region. The T2V frontier lists it under HappyWan. List estimates are $0.068, $0.14 and $0.28 per output second. A 2 s 480p recording billed $0.068, half of list under the model card's 50% offer, which runs until 2027-01-14 at 00:00 UTC (ac-zzvle4).

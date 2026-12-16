@@ -42,6 +42,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
     "alibaba/happy-wan/prime/image-to-video",
   "fal POST alibaba.happyWan.prime.textToVideo":
     "alibaba/happy-wan/prime/text-to-video",
+  "fal POST alibaba.happyWan.referenceToVideo":
+    "alibaba/happy-wan/reference-to-video",
   "fal POST alibaba.happyWan.textToVideo": "alibaba/happy-wan/text-to-video",
   "fal POST alibaba.happyWan.us.prime.editVideo":
     "alibaba/happy-wan/us/prime/edit-video",

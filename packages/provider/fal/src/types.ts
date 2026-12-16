@@ -32,6 +32,9 @@ export type {
   FalAlibabaHappyWanTextToVideoRequest,
   FalAlibabaHappyWanTextToVideoRequestInput,
   FalAlibabaHappyWanTextToVideoParsedRequest,
+  FalAlibabaHappyWanReferenceToVideoRequest,
+  FalAlibabaHappyWanReferenceToVideoRequestInput,
+  FalAlibabaHappyWanReferenceToVideoParsedRequest,
   FalMinimaxMusicV2p5SampleRate,
   FalMinimaxMusicV2p5Bitrate,
   FalMinimaxMusicV2p5AudioFormat,
@@ -1064,6 +1067,7 @@ import type {
   FalAlibabaHappyWanImageToVideoRequest,
   FalAlibabaHappyWanEditVideoRequest,
   FalAlibabaHappyWanTextToVideoRequest,
+  FalAlibabaHappyWanReferenceToVideoRequest,
   FalMinimaxMusicV2p5Request,
   FalElevenlabsMusicV2Request,
   FalElevenlabsMusicRequest,
@@ -5903,6 +5907,14 @@ export interface FalRunAlibabaHappyWanNamespace {
     signal?: AbortSignal
   ) => Promise<FalAlibabaHappyWanImageToVideoResponse>) & {
     schema: ApicitySchema<FalAlibabaHappyWanTextToVideoRequest>;
+  };
+  // Reference-to-video returns the same HappyWanOutput (video file and
+  // duration).
+  referenceToVideo: ((
+    params: FalAlibabaHappyWanReferenceToVideoRequest,
+    signal?: AbortSignal
+  ) => Promise<FalAlibabaHappyWanImageToVideoResponse>) & {
+    schema: ApicitySchema<FalAlibabaHappyWanReferenceToVideoRequest>;
   };
   prime: FalRunAlibabaHappyWanPrimeNamespace;
   us: FalRunAlibabaHappyWanUsNamespace;

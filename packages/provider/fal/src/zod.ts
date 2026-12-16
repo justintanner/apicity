@@ -22111,6 +22111,69 @@ export type FalAlibabaHappyWanTextToVideoParsedRequest = z.output<
   typeof FalAlibabaHappyWanTextToVideoRequestSchema
 >;
 
+// Docs: https://fal.ai/models/alibaba/happy-wan/reference-to-video/api
+export const FalAlibabaHappyWanReferenceToVideoRequestSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .max(25_000)
+    .regex(/\S/)
+    .describe(
+      "How to use the references, addressed in list order (Image 1, Video 1, Audio 1)."
+    ),
+  reference_image_urls: z
+    .array(z.string())
+    .max(50)
+    .optional()
+    .describe("Up to 50 reference images. Image 1 is the first URL."),
+  reference_video_urls: z
+    .array(z.string())
+    .max(10)
+    .optional()
+    .describe(
+      "Up to 10 reference videos of 2-45 seconds, 24-60 fps and at most 100 MB each, 45 seconds in total. Their seconds bill beside the output's."
+    ),
+  reference_audio_urls: z
+    .array(z.string())
+    .max(10)
+    .optional()
+    .describe(
+      "Up to 10 wav or mp3 references of 2-45 seconds and at most 15 MB each, 45 seconds in total."
+    ),
+  resolution: z
+    .enum(["480p", "720p", "1080p"])
+    .default("1080p")
+    .describe("Output resolution. Every billed video second uses its rate."),
+  aspect_ratio: z
+    .enum(["adaptive", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"])
+    .default("adaptive")
+    .describe("Output aspect ratio. Adaptive follows the input media."),
+  duration: z
+    .number()
+    .int()
+    .min(2)
+    .max(45)
+    .nullable()
+    .default(5)
+    .describe("Output seconds. Use null to let the model choose."),
+  audio: z.boolean().default(true).describe("Include an audio track."),
+  enable_safety_checker: z
+    .boolean()
+    .default(true)
+    .describe(
+      "Enable fal input and output moderation. Disabling requires account authorization."
+    ),
+});
+
+export type FalAlibabaHappyWanReferenceToVideoRequest = z.input<
+  typeof FalAlibabaHappyWanReferenceToVideoRequestSchema
+>;
+export type FalAlibabaHappyWanReferenceToVideoRequestInput =
+  FalAlibabaHappyWanReferenceToVideoRequest;
+export type FalAlibabaHappyWanReferenceToVideoParsedRequest = z.output<
+  typeof FalAlibabaHappyWanReferenceToVideoRequestSchema
+>;
+
 export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "alibaba/happy-wan/image-to-video":
     FalAlibabaHappyWanImageToVideoRequestSchema,
@@ -22128,6 +22191,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
     FalAlibabaHappyWanTextToVideoRequestSchema,
   "alibaba/happy-wan/us/prime/text-to-video":
     FalAlibabaHappyWanTextToVideoRequestSchema,
+  "alibaba/happy-wan/reference-to-video":
+    FalAlibabaHappyWanReferenceToVideoRequestSchema,
   "fal-ai/minimax-music/v2.5": FalMinimaxMusicV2p5RequestSchema,
   "elevenlabs/music/v2": FalElevenlabsMusicV2RequestSchema,
   "fal-ai/elevenlabs/music": FalElevenlabsMusicRequestSchema,

@@ -173,6 +173,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "seconds",
       source: {
+        url: "https://fal.ai/models/alibaba/happy-wan/reference-to-video",
+        asOf: "2026-12-16",
+      },
+    },
+    ["POST alibaba.happyWan.referenceToVideo"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
+      unit: "seconds",
+      source: {
         url: "https://api.fal.ai/v1/models/pricing",
         asOf: "2026-12-09",
       },

@@ -972,6 +972,34 @@ export const wavespeed: Record<string, ModelPricing> = {
     warn: referenceVideosWarn("alibaba/happywan-prime/reference-to-video"),
     source: source("alibaba/happywan-prime/reference-to-video", "2026-12-16"),
   },
+  // base_price 100000 micros, min_price 100000, discount_rate 95 on
+  // 2026-12-16 (formula_shape 7b95fd6fccfedeb3, price inputs direction,
+  // duration, resolution and video). Its llms.txt bills the source's length,
+  // rounded up and held to 2-45 s, plus the requested new seconds (default
+  // 5); with direction "both" the source counts twice. List 0.05/0.10/0.20
+  // USD per billed second at 480p/720p/1080p. Free quotes the same day
+  // agree: the 3 s cat clip plus 2 new seconds bills 5 s (0.25 at 480p),
+  // 8 s with both (0.40); 5.06 s plus 5 bills 11 s (0.55), 17 s with both
+  // (0.85). The field docs cap source plus new content at 45 s, but the
+  // quote priced 3 s + 45 s as 48 s (2.40). generate_audio does not change
+  // the price.
+  "alibaba/happywan/video-extend": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (p, hints) => {
+      const added = requestedSeconds(5)(p);
+      const input = hintInputSeconds(hints);
+      if (added === undefined || input === undefined) return undefined;
+      const held = Math.min(45, Math.max(2, Math.ceil(input)));
+      return (asString(p.direction) === "both" ? 2 : 1) * held + added;
+    },
+    select: [
+      { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
+    ],
+    rates: { "480p": 0.05, "720p": 0.1, "1080p": 0.2 },
+    warn: editedVideoWarn("alibaba/happywan/video-extend"),
+    source: source("alibaba/happywan/video-extend", "2026-12-16"),
+  },
   // base_price 100000 micros, discount_rate 100 on 2026-11-02. Formula:
   //   {"total_price": ($source := $min([$ceil(get_duration(video, min=1,
   //   max=15, total=15)), 15]); $output := $min([duration ? duration :

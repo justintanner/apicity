@@ -4347,3 +4347,107 @@ describe("WaveSpeed HappyWan Prime reference-to-video pricing", () => {
     expect(result.warnings).toHaveLength(1);
   });
 });
+
+describe("WaveSpeed HappyWan video extend pricing", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/alibaba-happywan-video-extend-2026-12-16.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    llmsPricing: string;
+    quotes: {
+      case: string;
+      inputs: Record<string, unknown>;
+      inputDurationSeconds: number;
+      price: number;
+    }[];
+  };
+  const base = {
+    prompt: "Continue the scene: the cat slowly blinks.",
+    video: "https://example.com/cat.mp4",
+  };
+  const at480 = (seconds: number, extra: Record<string, unknown> = {}) =>
+    estimate(
+      evidence.model,
+      { ...base, resolution: "480p", ...extra },
+      { inputDurationSeconds: seconds }
+    ).usd;
+
+  it.each(evidence.quotes)(
+    "matches the list quote for $case",
+    ({ inputs, inputDurationSeconds, price }) => {
+      const result = estimate(evidence.model, inputs, {
+        inputDurationSeconds,
+      });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+    }
+  );
+
+  it("matches every list price in the llms.txt table", () => {
+    // | Resolution | Forward / backward: +5 s | ... | Both: +10 s total |
+    expect(evidence.llmsPricing).toContain(
+      "an input measured at exactly **5 seconds**"
+    );
+    const lines = evidence.llmsPricing.split("\n");
+    const header = lines.find((line) => line.startsWith("| Resolution"));
+    const columns = [
+      ...(header ?? "").matchAll(/(Forward \/ backward|Both): \+(\d+) s/g),
+    ].map((match) => ({
+      direction: match[1] === "Both" ? "both" : "forward",
+      duration: Number(match[2]),
+    }));
+    expect(columns).toEqual([
+      { direction: "forward", duration: 5 },
+      { direction: "forward", duration: 10 },
+      { direction: "both", duration: 5 },
+      { direction: "both", duration: 10 },
+    ]);
+    let cells = 0;
+    for (const resolution of ["480p", "720p", "1080p"]) {
+      const row = lines.find((line) => line.startsWith(`| ${resolution} |`));
+      const list = [...(row ?? "").matchAll(/~~\$([\d.]+)~~/g)].map((match) =>
+        Number(match[1])
+      );
+      expect(list, resolution).toHaveLength(columns.length);
+      columns.forEach((column, i) => {
+        expect(
+          estimate(
+            evidence.model,
+            { ...base, resolution, ...column },
+            { inputDurationSeconds: 5 }
+          ).usd,
+          `${resolution} ${column.direction} +${column.duration} s`
+        ).toBeCloseTo(list[i] ?? NaN, 9);
+        cells += 1;
+      });
+    }
+    expect(cells).toBe(12);
+  });
+
+  it("rounds the source up, holds it to 2-45 s and counts it twice for both", () => {
+    // llms.txt: a 5.01 s input with 5 new seconds bills 11 s, or 17 s with
+    // both.
+    expect(at480(5.01)).toBeCloseTo(11 * 0.05, 9);
+    expect(at480(5.01, { direction: "both" })).toBeCloseTo(17 * 0.05, 9);
+    expect(at480(5.01, { direction: "backward" })).toBeCloseTo(11 * 0.05, 9);
+    expect(at480(1, { duration: 2 })).toBeCloseTo(4 * 0.05, 9);
+    expect(at480(60)).toBeCloseTo(50 * 0.05, 9);
+    expect(at480(60, { direction: "both" })).toBeCloseTo(95 * 0.05, 9);
+  });
+
+  it("fails closed without the source's length or on an unknown resolution", () => {
+    const missing = estimate(evidence.model, base);
+    expect(missing.usd).toBe(0);
+    expect(missing.warnings).toHaveLength(1);
+    const offEnum = estimate(
+      evidence.model,
+      { ...base, resolution: "4k" },
+      { inputDurationSeconds: 3 }
+    );
+    expect(offEnum.usd).toBe(0);
+    expect(offEnum.warnings).not.toEqual([]);
+  });
+});

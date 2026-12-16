@@ -12,6 +12,7 @@ import type {
   WaveSpeedAlibabaHappywanReferenceToVideoRequest,
   WaveSpeedAlibabaHappywanTextToVideoRequest,
   WaveSpeedAlibabaHappywanVideoEditRequest,
+  WaveSpeedAlibabaHappywanVideoExtendRequest,
   WaveSpeedAlibabaWan2p7VideoEditRequest,
   WaveSpeedAlibabaWan3p0ImageToVideoRequest,
   WaveSpeedAlibabaWan3p0ImageToVideoSpicyRequest,
@@ -132,6 +133,7 @@ import {
   WaveSpeedAlibabaHappywanReferenceToVideoRequestSchema,
   WaveSpeedAlibabaHappywanTextToVideoRequestSchema,
   WaveSpeedAlibabaHappywanVideoEditRequestSchema,
+  WaveSpeedAlibabaHappywanVideoExtendRequestSchema,
   WaveSpeedAlibabaWan2p7VideoEditRequestSchema,
   WaveSpeedAlibabaWan3p0ImageToVideoRequestSchema,
   WaveSpeedAlibabaWan3p0ImageToVideoSpicyRequestSchema,
@@ -644,6 +646,22 @@ export function createWaveSpeed(
               {
                 schema: WaveSpeedAlibabaHappywanReferenceToVideoRequestSchema,
               }
+            ),
+            // POST https://api.wavespeed.ai/api/v3/alibaba/happywan/video-extend
+            // Docs: https://wavespeed.ai/models/alibaba/happywan/video-extend
+            videoExtend: Object.assign(
+              async (
+                body: WaveSpeedAlibabaHappywanVideoExtendRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/alibaba/happywan/video-extend",
+                  body,
+                  signal
+                );
+              },
+              { schema: WaveSpeedAlibabaHappywanVideoExtendRequestSchema }
             ),
           },
           happywanPrime: {

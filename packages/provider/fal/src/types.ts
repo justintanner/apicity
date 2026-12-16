@@ -213,6 +213,9 @@ export type {
   FalPixverseV7TextToVideoRequest,
   FalPixverseV7TextToVideoRequestInput,
   FalPixverseV7TextToVideoParsedRequest,
+  FalPixverseV7ImageToVideoRequest,
+  FalPixverseV7ImageToVideoRequestInput,
+  FalPixverseV7ImageToVideoParsedRequest,
   FalPixelcutLoopingVideoRequest,
   FalPixelcutLoopingVideoRequestInput,
   FalPixelcutLoopingVideoParsedRequest,
@@ -1126,6 +1129,7 @@ import type {
   FalMinimaxH3MaxStylesVhsRequest,
   FalPixverseMusicVideoVibemvRequest,
   FalPixverseV7TextToVideoRequest,
+  FalPixverseV7ImageToVideoRequest,
   FalPixelcutLoopingVideoRequest,
   FalXaiGrokVoiceRequest,
   FalFlux3ActionSo101Request,
@@ -8062,6 +8066,13 @@ export interface FalRunPixverseV7Namespace {
     signal?: AbortSignal
   ) => Promise<FalPixverseV7TextToVideoResponse>) & {
     schema: ApicitySchema<FalPixverseV7TextToVideoRequest>;
+  };
+  /** Image-to-video returns the same single video as text-to-video. */
+  imageToVideo: ((
+    params: FalPixverseV7ImageToVideoRequest,
+    signal?: AbortSignal
+  ) => Promise<FalPixverseV7TextToVideoResponse>) & {
+    schema: ApicitySchema<FalPixverseV7ImageToVideoRequest>;
   };
 }
 export interface FalRunPixverseNamespace {

@@ -454,6 +454,7 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "fal POST openrouter.router.decisions": "openrouter/router/decisions",
   "fal POST pixelcut.loopingVideo": "pixelcut/looping-video",
   "fal POST pixverse.musicVideo.vibemv": "pixverse/music-video/vibemv",
+  "fal POST pixverse.v7.imageToVideo": "pixverse/v7/image-to-video",
   "fal POST pixverse.v7.textToVideo": "pixverse/v7/text-to-video",
   "fal POST qwenImage": "fal-ai/qwen-image",
   "fal POST qwenImage.edit": "fal-ai/qwen-image-edit",

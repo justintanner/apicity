@@ -1577,6 +1577,12 @@ export const FRONTIER = {
             note: "Extend-video on fal returns only the new segment, and bills it, the source and any extra reference video at the listed rate by resolution. The model card offers 50% off until 2027-01-14 at 00:00 UTC.",
           },
           {
+            provider: "fal",
+            dotPath: "alibaba.happyWan.prime.extendVideo",
+            pricingKey: "alibaba/happy-wan/prime/extend-video",
+            note: "Prime extend-video on fal returns only the new segment and bills it at the listed rate by resolution, and the source and any extra reference video at 60% of it. The model card offers 50% off until 2027-01-14 at 00:00 UTC.",
+          },
+          {
             provider: "wavespeed",
             dotPath: "api.v3.alibaba.happywan.videoEdit",
             pricingKey: "alibaba/happywan/video-edit",

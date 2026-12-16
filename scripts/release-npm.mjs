@@ -11,7 +11,8 @@
  *   node scripts/release-npm.mjs inputs           the dispatch inputs
  *   node scripts/release-npm.mjs assert-release   github.sha, HEAD and versions
  *   node scripts/release-npm.mjs trust            registry + token exchange
- *   node scripts/release-npm.mjs pack-list        pack tarballs and list files
+ *   node scripts/release-npm.mjs pack-list [--out-dir <dir>]
+ *                                                pack tarballs and list files
  *   node scripts/release-npm.mjs list --exclude <name> | --only <name>
  *   node scripts/release-npm.mjs record-publish --package <name> --outcome <ok|failed>
  *   node scripts/release-npm.mjs wait --exclude <name> | --only <name>
@@ -21,7 +22,10 @@
  * EXPECT_VERSION, PACKAGES, plus GitHub's own GITHUB_SHA, GITHUB_REF,
  * GITHUB_WORKSPACE, GITHUB_STEP_SUMMARY and the two ACTIONS_ID_TOKEN_*
  * variables. `pack-list` also runs locally on the box with no environment
- * variables (for P5 Node-24 vs Node-22 tarball comparison).
+ * variables (for P5 Node-24 vs Node-22 tarball comparison); without
+ * `GITHUB_WORKSPACE` and without `--out-dir`, it writes `tarballs.json` and
+ * `tarballs.md` into a new temporary directory and prints its path so the
+ * checkout stays clean.
  *
  * No token is ever printed or written. The GitHub ID token and the npm token
  * an exchange returns stay in local variables; a row records only HTTP
@@ -450,10 +454,10 @@ async function wait(argv) {
 }
 
 async function packList(argv) {
-  let targetDir = outputDir;
+  let explicitOutDir = null;
 
   if (argv.length === 2 && argv[0] === "--out-dir" && argv[1]) {
-    targetDir = resolve(argv[1]);
+    explicitOutDir = resolve(argv[1]);
   } else if (argv.length !== 0) {
     usageFail(
       "usage: node scripts/release-npm.mjs pack-list [--out-dir <dir>]"
@@ -478,6 +482,7 @@ async function packList(argv) {
 
   const workDir = mkdtempSync(join(tmpdir(), "apicity-pack-list-"));
   const results = new Array(packages.length);
+  let packError = null;
 
   try {
     let cursor = 0;
@@ -485,6 +490,10 @@ async function packList(argv) {
       { length: Math.min(PACK_CONCURRENCY, packages.length) },
       async () => {
         for (;;) {
+          if (packError !== null) {
+            return;
+          }
+
           const index = cursor;
           cursor += 1;
           if (index >= packages.length) {
@@ -536,14 +545,30 @@ async function packList(argv) {
       }
     );
 
-    await Promise.all(workers);
-  } catch (error) {
-    fail([error instanceof Error ? error.message : String(error)]);
+    await Promise.allSettled(
+      workers.map((worker) =>
+        worker.catch((error) => {
+          if (packError === null) {
+            packError = error;
+          }
+        })
+      )
+    );
   } finally {
     rmSync(workDir, { recursive: true, force: true });
   }
 
+  if (packError !== null) {
+    fail([packError instanceof Error ? packError.message : String(packError)]);
+  }
+
   results.sort((left, right) => left.name.localeCompare(right.name));
+
+  const targetDir =
+    explicitOutDir ??
+    (env.GITHUB_WORKSPACE
+      ? outputDir
+      : mkdtempSync(join(tmpdir(), "apicity-pack-list-out-")));
 
   const sha = env.GITHUB_SHA || readGitHead(root);
   const nodeVersion = process.version;
@@ -577,8 +602,10 @@ async function packList(argv) {
   }
 
   console.log(
-    `Packed ${results.length} packages (${nodeVersion}) -> ${join(targetDir, TARBALLS_JSON_FILE)}`
+    `Packed ${results.length} packages (${nodeVersion}) -> ${targetDir}`
   );
+  console.log(`  ${join(targetDir, TARBALLS_JSON_FILE)}`);
+  console.log(`  ${join(targetDir, TARBALLS_MD_FILE)}`);
 }
 
 function listPackages(argv) {

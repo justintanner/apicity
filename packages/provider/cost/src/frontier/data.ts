@@ -1689,7 +1689,14 @@ export const FRONTIER = {
         creator: "Black Forest Labs",
         score: 1169,
         elo: 1169,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "fal",
+            dotPath: "blackforestlabs.flux3p1.referenceToVideo",
+            pricingKey: "blackforestlabs/flux-3.1/reference-to-video",
+            note: "Video editing is reference-to-video with the clip in video_urls; references are not billed. The model card offers 50% off until 2026-12-23 at 08:00 UTC, then 25% off until 2027-01-06 at 08:00 UTC.",
+          },
+        ],
       },
       {
         rank: 6,

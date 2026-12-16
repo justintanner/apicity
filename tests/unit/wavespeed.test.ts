@@ -7004,3 +7004,90 @@ describe("WaveSpeed HappyWan Prime video edit", () => {
     expect(schema.parse(unknown?.inputs)).not.toHaveProperty("duration");
   });
 });
+
+describe("WaveSpeed HappyWan text-to-video", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.alibaba.happywan
+    .textToVideo.schema;
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/alibaba-happywan-text-to-video-2026-12-16.json",
+      "utf8"
+    )
+  ) as {
+    request_schema: {
+      required: string[];
+      additionalProperties: boolean;
+      "x-order-properties": string[];
+      properties: {
+        aspect_ratio: { enum: string[]; default: string };
+        resolution: { enum: string[]; default: string };
+        duration: { minimum: number; maximum: number; default: number };
+        generate_audio: { default: boolean };
+      };
+    };
+    quotes: { case: string; inputs: Record<string, unknown> }[];
+    unvalidated: { case: string; inputs: Record<string, unknown> }[];
+    rejected: { case: string; inputs: Record<string, unknown> }[];
+  };
+  const catalog = evidence.request_schema;
+  const input = { prompt: "A cat slowly blinks." };
+
+  it("matches the published fields, order, enums and provider defaults", () => {
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
+    expect(schema.parse(input)).toEqual(input);
+    for (const key of ["resolution", "aspect_ratio"] as const) {
+      expect(schema.shape[key].unwrap().options).toEqual(
+        catalog.properties[key].enum
+      );
+    }
+    for (const key of [
+      "duration",
+      "resolution",
+      "aspect_ratio",
+      "generate_audio",
+    ] as const) {
+      expect(schema.shape[key].description?.replaceAll("`", "")).toContain(
+        `WaveSpeed default: ${catalog.properties[key].default}`
+      );
+    }
+  });
+
+  it("accepts every quoted request and refuses what WaveSpeed refused", () => {
+    expect(evidence.quotes).toHaveLength(15);
+    for (const quote of evidence.quotes) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(true);
+    }
+    expect(evidence.rejected).toHaveLength(4);
+    for (const quote of evidence.rejected) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(false);
+    }
+  });
+
+  it("handles what the quote prices without checking", () => {
+    // The quote only validates its price inputs, so it priced an off-list
+    // aspect ratio, an image field this model does not take and an empty
+    // body. The published schema lists the ratios, allows no other fields
+    // and requires the prompt.
+    expect(evidence.unvalidated.map(({ case: label }) => label)).toEqual([
+      "aspect_ratio 2:1 (off-enum)",
+      "unknown field image, 480p 2 s",
+      "empty body",
+    ]);
+    const [offEnum, image, empty] = evidence.unvalidated;
+    expect(schema.safeParse(offEnum?.inputs).success).toBe(false);
+    expect(catalog.additionalProperties).toBe(false);
+    expect(schema.parse(image?.inputs)).not.toHaveProperty("image");
+    expect(schema.safeParse(empty?.inputs).success).toBe(false);
+  });
+
+  it("enforces the published duration range", () => {
+    const { minimum, maximum } = catalog.properties.duration;
+    for (const duration of [minimum, maximum]) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(true);
+    }
+    for (const duration of [minimum - 1, maximum + 1, 2.5]) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(false);
+    }
+  });
+});

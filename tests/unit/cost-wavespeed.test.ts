@@ -3893,3 +3893,94 @@ describe("WaveSpeed HappyWan Prime video edit pricing", () => {
     expect(offEnum.warnings).not.toEqual([]);
   });
 });
+
+describe("WaveSpeed HappyWan text-to-video pricing", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/alibaba-happywan-text-to-video-2026-12-16.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    llmsPricing: string;
+    page: { formula_shape: string; price_inputs: string[] };
+    quotes: { case: string; inputs: Record<string, unknown>; price: number }[];
+    unvalidated: {
+      case: string;
+      inputs: Record<string, unknown>;
+      price: number;
+    }[];
+  };
+
+  it.each(evidence.quotes)(
+    "matches the list quote for $case",
+    ({ inputs, price }) => {
+      const result = estimate(evidence.model, inputs);
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+    }
+  );
+
+  it("shares the image-to-video page record and rates", () => {
+    const i2v = JSON.parse(
+      readFileSync(
+        "tests/fixtures/wavespeed-evidence/alibaba-happywan-image-to-video-2026-12-15.json",
+        "utf8"
+      )
+    ) as { page: { formula_shape: string; price_inputs: string[] } };
+    expect(evidence.page.formula_shape).toBe(i2v.page.formula_shape);
+    expect(evidence.page.price_inputs).toEqual(i2v.page.price_inputs);
+    for (const resolution of ["480p", "720p", "1080p"]) {
+      for (const duration of [2, 5, 45]) {
+        expect(
+          estimate(evidence.model, { resolution, duration }).usd,
+          `${resolution} ${duration} s`
+        ).toBeCloseTo(
+          estimate("alibaba/happywan/image-to-video", { resolution, duration })
+            .usd,
+          9
+        );
+      }
+    }
+  });
+
+  it("matches every list price in the llms.txt table", () => {
+    const lines = evidence.llmsPricing.split("\n");
+    expect(lines).toContain("| Resolution | Per second | 5 s | 10 s | 45 s |");
+    let cells = 0;
+    for (const resolution of ["480p", "720p", "1080p"]) {
+      const row = lines.find((line) => line.startsWith(`| ${resolution} |`));
+      const [perSecond, ...totals] = [
+        ...(row ?? "").matchAll(/~~\$([\d.]+)~~/g),
+      ].map((match) => Number(match[1]));
+      // The shortest render is 2 s, so the rate is half of its price.
+      expect(
+        estimate(evidence.model, { resolution, duration: 2 }).usd / 2,
+        `${resolution} per second`
+      ).toBeCloseTo(perSecond ?? NaN, 9);
+      cells += 1;
+      [5, 10, 45].forEach((duration, i) => {
+        expect(
+          estimate(evidence.model, { resolution, duration }).usd,
+          `${resolution} ${duration} s`
+        ).toBeCloseTo(totals[i] ?? NaN, 9);
+        cells += 1;
+      });
+    }
+    expect(cells).toBe(12);
+  });
+
+  it("prices an empty body at the catalog defaults, as the quote did", () => {
+    const empty = evidence.unvalidated.find(
+      ({ case: label }) => label === "empty body"
+    );
+    expect(empty?.price).toBe(0.5);
+    expect(estimate(evidence.model, {}).usd).toBeCloseTo(0.5, 9);
+  });
+
+  it("fails closed on a duration that is not a number", () => {
+    const result = estimate(evidence.model, { duration: "5" });
+    expect(result.usd).toBe(0);
+    expect(result.warnings).toHaveLength(1);
+  });
+});

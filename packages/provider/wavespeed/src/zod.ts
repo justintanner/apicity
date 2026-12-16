@@ -1069,6 +1069,33 @@ export const WaveSpeedAlibabaHappywanPrimeVideoEditRequestSchema = z.object(
   WaveSpeedAlibabaHappywanVideoEditRequestSchema.shape
 );
 
+// alibaba/happywan/text-to-video, from WaveSpeed's published schema
+// (/center/default/api/v1/model_schema, read 2026-12-16).
+export const WaveSpeedAlibabaHappywanTextToVideoRequestSchema = z.object({
+  prompt: z.string().describe("Text prompt describing the video."),
+  resolution: z
+    .enum(["480p", "720p", "1080p"])
+    .optional()
+    .describe("Resolution of the video. WaveSpeed default: `720p`."),
+  aspect_ratio: z
+    .enum(["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"])
+    .optional()
+    .describe("Aspect ratio of the video. WaveSpeed default: `16:9`."),
+  duration: z
+    .number()
+    .int()
+    .min(2)
+    .max(45)
+    .optional()
+    .describe("Length of the video in seconds, 2-45. WaveSpeed default: 5."),
+  generate_audio: z
+    .boolean()
+    .optional()
+    .describe(
+      "Generate an audio track. WaveSpeed default: true. Audio does not change the price."
+    ),
+});
+
 // alibaba/wan-3.0/video-edit, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02).
 export const WaveSpeedAlibabaWan3p0VideoEditRequestSchema = z.object({

@@ -50,6 +50,12 @@
       "dotPath": "alibaba.happyWan.us.prime.textToVideo",
       "pricingKey": "alibaba/happy-wan/us/prime/text-to-video",
       "note": "List rates by output resolution. The model card offers 50% off until 2027-01-14 at 00:00 UTC."
+    },
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.alibaba.happywan.textToVideo",
+      "pricingKey": "alibaba/happywan/text-to-video",
+      "note": "WaveSpeed renders 2-45 s from a prompt at 480p, 720p or 1080p in six aspect ratios, billed per output second by resolution."
     }
   ],
   "Agnes Video 3.0 Preview": [

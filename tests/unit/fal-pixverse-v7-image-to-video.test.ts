@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { computeEstimate } from "@apicity/cost";
 import { createFal } from "@apicity/fal";
-import { FAL_ENDPOINT_REQUEST_SCHEMAS } from "@apicity/fal/zod";
+import {
+  FAL_ENDPOINT_REQUEST_SCHEMAS,
+  FalPixverseV7ImageToVideoRequestSchema,
+} from "@apicity/fal/zod";
 
 const endpoint = "pixverse/v7/image-to-video";
 const fal = createFal({ apiKey: "fal-test-key" });
@@ -35,7 +38,9 @@ describe("PixVerse V7 image-to-video", () => {
   });
 
   it("has no aspect ratio: the input image sets it", () => {
-    expect(schema.shape).not.toHaveProperty("aspect_ratio");
+    expect(FalPixverseV7ImageToVideoRequestSchema.shape).not.toHaveProperty(
+      "aspect_ratio"
+    );
   });
 
   it("leaves the card's 20,000-character prompt limit to fal", () => {

@@ -1080,6 +1080,38 @@ export const wavespeed: Record<string, ModelPricing> = {
     warn: editedVideoWarn("alibaba/happywan-prime/motion-control"),
     source: source("alibaba/happywan-prime/motion-control", "2026-12-16"),
   },
+  // base_price 100000 micros, min_price 50000, discount_rate 95 on
+  // 2026-12-16 (formula_shape 4c1d54df30bfc6b2, price inputs audio and
+  // resolution). Its llms.txt bills the processed audio's duration, rounded
+  // up to whole seconds and held to 2-45 s, at list 0.05/0.10/0.20 USD per
+  // second at 480p/720p/1080p (default 720p). 27 free quotes the same day
+  // agree: the 5.95 s dialogue clip quotes 0.30/0.60/1.20 USD (6 s; 0.60 at
+  // default 720p), 12 s of music 0.60/1.20/2.40, a 0.5 s tone the 2 s
+  // minimum 0.10/0.20/0.40, a 2.07 s clip 0.15 at 480p (3 s), and a 372.72 s
+  // song the 45 s cap 2.25/4.50/9.00. The image and prompt do not change the
+  // price. The request carries the audio only as a URL, so the caller
+  // declares its length through costHints.durationSeconds, as for the fal
+  // audio-to-video rows, and an omitted hint fails closed.
+  "alibaba/happywan/talking-avatar": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (_p, hints) => {
+      const audio = hintSeconds(hints);
+      if (audio === undefined) return undefined;
+      return Math.min(45, Math.max(2, Math.ceil(audio)));
+    },
+    select: [
+      { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
+    ],
+    rates: { "480p": 0.05, "720p": 0.1, "1080p": 0.2 },
+    warn: (_p, hints) =>
+      hintSeconds(hints) === undefined
+        ? [
+            "wavespeed 'alibaba/happywan/talking-avatar': the input audio bills by its length; pass costHints.durationSeconds",
+          ]
+        : [],
+    source: source("alibaba/happywan/talking-avatar", "2026-12-16"),
+  },
   // base_price 100000 micros, discount_rate 100 on 2026-11-02. Formula:
   //   {"total_price": ($source := $min([$ceil(get_duration(video, min=1,
   //   max=15, total=15)), 15]); $output := $min([duration ? duration :

@@ -1921,6 +1921,7 @@ wavespeed	api.v3.alibaba.happyhorse1p1.referenceToVideo	POST	metered	seconds		ht
 wavespeed	api.v3.alibaba.happywan.imageToVideo	POST	metered	seconds		https://wavespeed.ai/models/alibaba/happywan/image-to-video	2026-12-15
 wavespeed	api.v3.alibaba.happywan.motionControl	POST	metered	seconds		https://wavespeed.ai/models/alibaba/happywan/motion-control	2026-12-16
 wavespeed	api.v3.alibaba.happywan.referenceToVideo	POST	metered	seconds		https://wavespeed.ai/models/alibaba/happywan/reference-to-video	2026-12-16
+wavespeed	api.v3.alibaba.happywan.talkingAvatar	POST	metered	seconds		https://wavespeed.ai/models/alibaba/happywan/talking-avatar	2026-12-16
 wavespeed	api.v3.alibaba.happywan.textToVideo	POST	metered	seconds		https://wavespeed.ai/models/alibaba/happywan/text-to-video	2026-12-16
 wavespeed	api.v3.alibaba.happywan.videoEdit	POST	metered	seconds		https://wavespeed.ai/models/alibaba/happywan/video-edit	2026-12-15
 wavespeed	api.v3.alibaba.happywan.videoExtend	POST	metered	seconds		https://wavespeed.ai/models/alibaba/happywan/video-extend	2026-12-16

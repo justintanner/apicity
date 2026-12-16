@@ -1227,6 +1227,31 @@ export const WaveSpeedAlibabaHappywanPrimeVideoExtendRequestSchema = z.object(
   WaveSpeedAlibabaHappywanVideoExtendRequestSchema.shape
 );
 
+// alibaba/happywan/talking-avatar, from WaveSpeed's published schema
+// (/center/default/api/v1/model_schema, read 2026-12-16). image and audio
+// are required; the field docs cap prompt at 5,000 characters. There is no
+// duration field: the output follows the audio's length, and only the first
+// 45 s of a longer recording are processed.
+export const WaveSpeedAlibabaHappywanTalkingAvatarRequestSchema = z.object({
+  image: z.string().describe("URL of the portrait image to animate."),
+  audio: z
+    .string()
+    .describe(
+      "URL of a nonempty speech recording, 2-45 s. Only the first 45 s of a longer recording are processed; the video follows the processed length."
+    ),
+  prompt: z
+    .string()
+    .max(5000)
+    .optional()
+    .describe(
+      "Optional guidance for the avatar's expression and movement, at most 5,000 characters. Leave it out for natural speaking behavior."
+    ),
+  resolution: z
+    .enum(["480p", "720p", "1080p"])
+    .optional()
+    .describe("Resolution of the video. WaveSpeed default: `720p`."),
+});
+
 // alibaba/happywan/motion-control, from WaveSpeed's published schema
 // (/center/default/api/v1/model_schema, read 2026-12-16). Both
 // reference_images and prompt are optional there, but the field docs require

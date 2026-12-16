@@ -1,0 +1,359 @@
+{
+  "asOf": "2026-12-16",
+  "model": "alibaba/happywan/talking-avatar",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/alibaba/happywan/talking-avatar",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "audio": {
+        "description": "URL of a nonempty speech recording, 2 to 45 seconds. Only the first 45 seconds are processed; longer recordings are accepted and trimmed automatically.",
+        "type": "string",
+        "x-accept": "audio/*",
+        "x-ui-component": "uploader"
+      },
+      "image": {
+        "description": "URL of the portrait image to animate.",
+        "type": "string",
+        "x-accept": "image/*",
+        "x-ui-component": "uploader"
+      },
+      "prompt": {
+        "description": "Optional guidance for the avatar's expression and movement. Leave empty to use natural speaking behavior. Maximum 5,000 characters.",
+        "type": "string",
+        "x-rows": 3,
+        "x-ui-component": "textarea"
+      },
+      "resolution": {
+        "default": "720p",
+        "description": "Output video resolution.",
+        "enum": ["480p", "720p", "1080p"],
+        "type": "string",
+        "x-ui-component": "select"
+      }
+    },
+    "required": ["image", "audio"],
+    "type": "object",
+    "x-order-properties": ["image", "audio", "prompt", "resolution"]
+  },
+  "pageUrl": "https://wavespeed.ai/models/alibaba/happywan/talking-avatar",
+  "page": {
+    "model_uuid": "alibaba/happywan/talking-avatar",
+    "base_price": 100000,
+    "min_price": 50000,
+    "discount_rate": 95,
+    "variable_price": true,
+    "price_unit": "second",
+    "price_inputs": ["audio", "resolution"],
+    "formula_shape": "4c1d54df30bfc6b2"
+  },
+  "llmsUrl": "https://wavespeed.ai/models/alibaba/happywan/talking-avatar/llms.txt",
+  "llmsPricing": "## Pricing\n\nCharges are based on the processed audio duration, **rounded up to whole seconds**, with a **2-second minimum** and a **45-second maximum**. The price scales with audio length and resolution: 720p costs twice as much as 480p, and 1080p twice as much as 720p.\n\n| Resolution | 2 seconds (minimum) | 10 seconds | 30 seconds | 45 seconds (maximum) |\n|---|---:|---:|---:|---:|\n| 480p | ~~$0.10~~ $0.095 | ~~$0.50~~ $0.475 | ~~$1.50~~ $1.425 | ~~$2.25~~ $2.1375 |\n| 720p | ~~$0.20~~ $0.19 | ~~$1.00~~ $0.95 | ~~$3.00~~ $2.85 | ~~$4.50~~ $4.275 |\n| 1080p | ~~$0.40~~ $0.38 | ~~$2.00~~ $1.90 | ~~$6.00~~ $5.70 | ~~$9.00~~ $8.55 |\n\nFor example, a recording just over 4 seconds is billed as 5 seconds, which at 720p is ~~$0.50~~ $0.475. A recording longer than 45 seconds, such as 60 seconds, is processed and billed for only the first 45 seconds: ~~$4.50~~ $4.275 at 720p.",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 95,
+  "sourceAudioSeconds": {
+    "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/dialog-16k-mono.wav": 5.95,
+    "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/dialog.mp3": 5.95,
+    "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/music-sample.wav": 12.0,
+    "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/tone.mp3": 0.5,
+    "https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3": 2.07,
+    "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3": 372.72,
+    "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/jump.mp4": 8.04
+  },
+  "quotes": [
+    {
+      "case": "minimal recording payload",
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/man.jpg",
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/dialog-16k-mono.wav",
+        "resolution": "480p"
+      },
+      "durationSeconds": 5.95,
+      "price": 0.3,
+      "discounted_price": 0.285
+    },
+    {
+      "case": "catalog defaults (720p)",
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/man.jpg",
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/dialog-16k-mono.wav"
+      },
+      "durationSeconds": 5.95,
+      "price": 0.6,
+      "discounted_price": 0.57
+    },
+    {
+      "case": "720p dialog wav 5.95 s",
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/man.jpg",
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/dialog-16k-mono.wav",
+        "resolution": "720p"
+      },
+      "durationSeconds": 5.95,
+      "price": 0.6,
+      "discounted_price": 0.57
+    },
+    {
+      "case": "1080p dialog wav 5.95 s",
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/man.jpg",
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/dialog-16k-mono.wav",
+        "resolution": "1080p"
+      },
+      "durationSeconds": 5.95,
+      "price": 1.2,
+      "discounted_price": 1.14
+    },
+    {
+      "case": "480p dialog mp3 6.01 s",
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/man.jpg",
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/dialog.mp3",
+        "resolution": "480p"
+      },
+      "durationSeconds": 5.95,
+      "price": 0.3,
+      "discounted_price": 0.285
+    },
+    {
+      "case": "720p dialog mp3 6.01 s",
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/man.jpg",
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/dialog.mp3",
+        "resolution": "720p"
+      },
+      "durationSeconds": 5.95,
+      "price": 0.6,
+      "discounted_price": 0.57
+    },
+    {
+      "case": "1080p dialog mp3 6.01 s",
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/man.jpg",
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/dialog.mp3",
+        "resolution": "1080p"
+      },
+      "durationSeconds": 5.95,
+      "price": 1.2,
+      "discounted_price": 1.14
+    },
+    {
+      "case": "480p music wav 12.00 s",
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/man.jpg",
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/music-sample.wav",
+        "resolution": "480p"
+      },
+      "durationSeconds": 12.0,
+      "price": 0.6,
+      "discounted_price": 0.57
+    },
+    {
+      "case": "720p music wav 12.00 s",
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/man.jpg",
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/music-sample.wav",
+        "resolution": "720p"
+      },
+      "durationSeconds": 12.0,
+      "price": 1.2,
+      "discounted_price": 1.14
+    },
+    {
+      "case": "1080p music wav 12.00 s",
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/man.jpg",
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/music-sample.wav",
+        "resolution": "1080p"
+      },
+      "durationSeconds": 12.0,
+      "price": 2.4,
+      "discounted_price": 2.28
+    },
+    {
+      "case": "480p tone mp3 0.58 s (2 s minimum)",
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/man.jpg",
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/tone.mp3",
+        "resolution": "480p"
+      },
+      "durationSeconds": 0.5,
+      "price": 0.1,
+      "discounted_price": 0.095
+    },
+    {
+      "case": "720p tone mp3 0.58 s (2 s minimum)",
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/man.jpg",
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/tone.mp3",
+        "resolution": "720p"
+      },
+      "durationSeconds": 0.5,
+      "price": 0.2,
+      "discounted_price": 0.19
+    },
+    {
+      "case": "1080p tone mp3 0.58 s (2 s minimum)",
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/man.jpg",
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/tone.mp3",
+        "resolution": "1080p"
+      },
+      "durationSeconds": 0.5,
+      "price": 0.4,
+      "discounted_price": 0.38
+    },
+    {
+      "case": "480p mdn t-rex 2.12 s",
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/man.jpg",
+        "audio": "https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3",
+        "resolution": "480p"
+      },
+      "durationSeconds": 2.07,
+      "price": 0.15,
+      "discounted_price": 0.1425
+    },
+    {
+      "case": "480p soundhelix 372.72 s (45 s cap)",
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/man.jpg",
+        "audio": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+        "resolution": "480p"
+      },
+      "durationSeconds": 372.72,
+      "price": 2.25,
+      "discounted_price": 2.1375
+    },
+    {
+      "case": "720p soundhelix 372.72 s (45 s cap)",
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/man.jpg",
+        "audio": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+        "resolution": "720p"
+      },
+      "durationSeconds": 372.72,
+      "price": 4.5,
+      "discounted_price": 4.275
+    },
+    {
+      "case": "1080p soundhelix 372.72 s (45 s cap)",
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/man.jpg",
+        "audio": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+        "resolution": "1080p"
+      },
+      "durationSeconds": 372.72,
+      "price": 9,
+      "discounted_price": 8.55
+    },
+    {
+      "case": "480p with prompt",
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/man.jpg",
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/dialog-16k-mono.wav",
+        "resolution": "480p",
+        "prompt": "He speaks calmly and nods."
+      },
+      "durationSeconds": 5.95,
+      "price": 0.3,
+      "discounted_price": 0.285
+    },
+    {
+      "case": "480p cat portrait",
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/cat1.jpg",
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/dialog-16k-mono.wav",
+        "resolution": "480p"
+      },
+      "durationSeconds": 5.95,
+      "price": 0.3,
+      "discounted_price": 0.285
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "no image",
+      "inputs": {
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/dialog-16k-mono.wav",
+        "resolution": "480p"
+      },
+      "durationSeconds": 5.95,
+      "price": 0.3,
+      "discounted_price": 0.285
+    },
+    {
+      "case": "no audio",
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/man.jpg",
+        "resolution": "480p"
+      },
+      "price": 0.1,
+      "discounted_price": 0.095
+    },
+    {
+      "case": "empty body",
+      "inputs": {},
+      "price": 0.2,
+      "discounted_price": 0.19
+    },
+    {
+      "case": "prompt 5,001 characters",
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/man.jpg",
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/dialog-16k-mono.wav",
+        "resolution": "480p",
+        "prompt": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "durationSeconds": 5.95,
+      "price": 0.3,
+      "discounted_price": 0.285
+    },
+    {
+      "case": "unknown field duration 10",
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/man.jpg",
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/dialog-16k-mono.wav",
+        "resolution": "480p",
+        "duration": 10
+      },
+      "durationSeconds": 5.95,
+      "price": 0.3,
+      "discounted_price": 0.285
+    },
+    {
+      "case": "video as audio jump.mp4 8.04 s",
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/man.jpg",
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/jump.mp4",
+        "resolution": "480p"
+      },
+      "durationSeconds": 8.04,
+      "price": 0.45,
+      "discounted_price": 0.4275
+    }
+  ],
+  "rejected": [
+    {
+      "case": "off-enum resolution 4k",
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/man.jpg",
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/dialog-16k-mono.wav",
+        "resolution": "4k"
+      },
+      "status": 400,
+      "message": "field \"resolution\" must be one of [\"480p\", \"720p\", \"1080p\"], got string \"4k\"; please use one of the allowed values"
+    },
+    {
+      "case": "uppercase resolution 720P",
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/man.jpg",
+        "audio": "https://raw.githubusercontent.com/justintanner/apicity/0493e51b4727c81ab874c5ea654ba64cbdbaf38b/tests/fixtures/dialog-16k-mono.wav",
+        "resolution": "720P"
+      },
+      "status": 400,
+      "message": "field \"resolution\" must be one of [\"480p\", \"720p\", \"1080p\"], got string \"720P\"; please use one of the allowed values"
+    }
+  ],
+  "walletBeforeAndAfterQuotes": [8.677507, 8.677507]
+}

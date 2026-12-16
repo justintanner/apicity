@@ -1301,6 +1301,8 @@ export const MODEL_SLUGS = {
     "alibaba/happywan/motion-control": "hw",
     // HappyWan Prime family variant on WaveSpeed.
     "alibaba/happywan-prime/motion-control": "hwp",
+    // HappyWan family variant on WaveSpeed.
+    "alibaba/happywan/talking-avatar": "hw",
     "alibaba/wan-3.0/video-edit": "wan3p0",
     "alibaba/wan-3.0-prime/video-edit": "wan3p0p",
     "alibaba/wan-3.0/reference-to-video": "wan3p0",
@@ -2668,6 +2670,7 @@ export const MODEL_DISPLAY = {
     "alibaba/happywan-prime/video-extend": "HappyWan Prime Extend",
     "alibaba/happywan/motion-control": "HappyWan Motion Control",
     "alibaba/happywan-prime/motion-control": "HappyWan Prime Motion Control",
+    "alibaba/happywan/talking-avatar": "HappyWan Talking Avatar",
     "alibaba/wan-3.0/video-edit": "Wan 3.0 Edit",
     "alibaba/wan-3.0-prime/video-edit": "Wan 3.0 Edit",
     "alibaba/wan-3.0/reference-to-video": "Wan 3.0",

@@ -1831,6 +1831,12 @@ export const FRONTIER = {
             dotPath: "api.v1.services.aigc.videoGeneration.videoSynthesis",
             modelId: "happywan-prime",
           },
+          {
+            provider: "fal",
+            dotPath: "alibaba.happyWan.referenceToVideo",
+            pricingKey: "alibaba/happy-wan/reference-to-video",
+            note: "List rates by output resolution, billed on the output and every reference video second. The model card offers 50% off until 2027-01-14 at 00:00 UTC.",
+          },
         ],
       },
       {

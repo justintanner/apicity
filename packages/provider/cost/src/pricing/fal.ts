@@ -734,6 +734,36 @@ const happyWanPrimeEditInputUsd = (
     : input * HAPPY_WAN_PRIME_EDIT_INPUT_RATES[resolution];
 };
 
+// HappyWan reference-to-video bills the output seconds and every reference
+// video second at the output resolution's rate. The reference videos'
+// total, declared in costHints.inputDurationSeconds, may be at most 45 s, so
+// a larger declared total fails closed. Reference images and audio are free.
+const happyWanReferenceSeconds = (
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined => {
+  const output = happyWanSeconds(p, hints);
+  const refs = happyWanEditReferenceSeconds(p, hints);
+  return output === undefined ||
+    refs === undefined ||
+    refs > HAPPY_WAN_EDIT_MAX_CLIP_SECONDS
+    ? undefined
+    : output + refs;
+};
+const happyWanReferenceWarn =
+  (endpoint: string) =>
+  (p: Record<string, unknown>, hints?: CostHints): string[] => {
+    const id = `fal '${endpoint}'`;
+    const refs = happyWanEditReferenceSeconds(p, hints);
+    if (refs === undefined)
+      return [
+        `${id}: reference_video_urls bill their seconds at the output rate; pass their total in costHints.inputDurationSeconds`,
+      ];
+    return refs > HAPPY_WAN_EDIT_MAX_CLIP_SECONDS
+      ? [`${id}: ${refs} s of reference video exceeds the published 45 s total`]
+      : [];
+  };
+
 const resolutionTier = (defaultTier: string) => ({
   name: "resolution",
   pick: (p: Record<string, unknown>) => asString(p.resolution) ?? defaultTier,
@@ -5009,6 +5039,22 @@ export const fal: Record<string, ModelPricing> = {
     select: [resolutionTier("1080p")],
     rates: { "480p": 0.068, "720p": 0.14, "1080p": 0.28 },
     source: source("alibaba/happy-wan/us/prime/edit-video", "2026-12-15"),
+  },
+  // HappyWan reference-to-video, card read 2026-12-16: $0.05/$0.10/$0.20 per
+  // second at 480p/720p/1080p (default 1080p) for the output and for every
+  // reference video second. Reference images and audio are free. The card
+  // offers 50% off until 2027-01-14 00:00 UTC, and GET /v1/models/pricing
+  // reported that discounted $0.025 per second on 2026-12-16. The recorded
+  // 2 s 480p call with one reference image returned 2.041667 s and billed
+  // x-fal-billable-units 2.0, $0.05, half of list under the offer.
+  "alibaba/happy-wan/reference-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: happyWanReferenceSeconds,
+    warn: happyWanReferenceWarn("alibaba/happy-wan/reference-to-video"),
+    select: [resolutionTier("1080p")],
+    rates: { "480p": 0.05, "720p": 0.1, "1080p": 0.2 },
+    source: source("alibaba/happy-wan/reference-to-video", "2026-12-16"),
   },
 
   // Wan 3.0 and Wan 3.0 Prime, cards read 2026-10-29. Base is

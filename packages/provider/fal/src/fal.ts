@@ -5978,6 +5978,17 @@ export function createFal(opts: FalOptions): FalProvider {
               FalAlibabaHappyWanReferenceToVideoRequestSchema,
               { base: runBaseURL }
             ),
+            // POST https://fal.run/alibaba/happy-wan/us/prime/extend-video
+            // Docs: https://fal.ai/models/alibaba/happy-wan/us/prime/extend-video/api
+            extendVideo: jsonBody<
+              FalAlibabaHappyWanExtendVideoRequest,
+              FalAlibabaHappyWanImageToVideoResponse
+            >(
+              "POST",
+              "/alibaba/happy-wan/us/prime/extend-video",
+              FalAlibabaHappyWanExtendVideoRequestSchema,
+              { base: runBaseURL }
+            ),
           },
         },
       },

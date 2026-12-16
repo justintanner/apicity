@@ -19,6 +19,30 @@ export const CLI_PACKAGE = "@apicity/cli";
 export const NPM_REGISTRY = "https://registry.npmjs.org/";
 export const OIDC_AUDIENCE = "npm:registry.npmjs.org";
 export const RELEASE_OUTPUT_DIR = "release-npm";
+export const PNPM_PUBLISH_SUMMARY_FILE = "pnpm-publish-summary.json";
+export const PUBLISH_REPORT_FILE = "publish-report.json";
+export const PUBLISH_REPORT_SCHEMA = 1;
+export const TARBALLS_JSON_FILE = "tarballs.json";
+export const TARBALLS_MD_FILE = "tarballs.md";
+export const TARBALLS_SCHEMA = 1;
+
+export const RESULT_STATUS = Object.freeze({
+  PUBLISHED: "published",
+  SKIPPED: "skipped",
+  UPLOADED_NOT_VISIBLE: "uploaded-not-visible",
+  UPLOAD_FAILED: "upload-failed",
+  NOT_ATTEMPTED: "not-attempted",
+  SKIPPED_CLI: "skipped-cli",
+});
+
+export const RESULT_STATUS_ORDER = Object.freeze([
+  RESULT_STATUS.PUBLISHED,
+  RESULT_STATUS.SKIPPED,
+  RESULT_STATUS.UPLOADED_NOT_VISIBLE,
+  RESULT_STATUS.UPLOAD_FAILED,
+  RESULT_STATUS.NOT_ATTEMPTED,
+  RESULT_STATUS.SKIPPED_CLI,
+]);
 
 export const SHA_PATTERN = /^[0-9a-f]{40}$/;
 export const VERSION_PATTERN = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
@@ -127,23 +151,33 @@ export function npmVersionOk(version, minimum = MIN_NPM_VERSION) {
 }
 
 /**
- * The commit and version checks. `publish` refuses to start unless the
- * commit GitHub checked out is the one the caller expects and every public
- * manifest carries the expected version. Only the given expectations are
- * checked, so a dry-run without them checks nothing here.
+ * The commit and version checks. `publish` refuses to start unless both
+ * `github.sha` and the actual checked-out `git rev-parse HEAD` equal the
+ * commit the caller expects, and every public manifest carries the expected
+ * version. Only the given expectations are checked, so a dry-run without
+ * them checks nothing here.
  */
 export function assertRelease({
   githubSha,
+  headSha,
   expectSha,
   expectVersion,
   packages,
 }) {
   const lines = [];
 
-  if (expectSha && githubSha !== expectSha) {
-    lines.push(
-      `github.sha is ${quote(githubSha ?? "")}, not the expected ${expectSha}`
-    );
+  if (expectSha) {
+    if (githubSha !== expectSha) {
+      lines.push(
+        `github.sha is ${quote(githubSha ?? "")}, not the expected ${expectSha}`
+      );
+    }
+
+    if (headSha !== expectSha) {
+      lines.push(
+        `checkout HEAD is ${quote(headSha ?? "")}, not the expected ${expectSha}`
+      );
+    }
   }
 
   if (expectVersion) {
@@ -179,14 +213,21 @@ export function readPublishablePackages(root) {
 
   return dirs
     .filter((dir) => existsSync(join(dir, "package.json")))
-    .map((dir) => JSON.parse(readFileSync(join(dir, "package.json"), "utf8")))
+    .map((dir) => ({
+      dir,
+      manifest: JSON.parse(readFileSync(join(dir, "package.json"), "utf8")),
+    }))
     .filter(
-      (manifest) =>
+      ({ manifest }) =>
         typeof manifest.name === "string" &&
         manifest.name.startsWith("@apicity/") &&
         manifest.private !== true
     )
-    .map((manifest) => ({ name: manifest.name, version: manifest.version }))
+    .map(({ dir, manifest }) => ({
+      name: manifest.name,
+      version: manifest.version,
+      dir,
+    }))
     .sort((left, right) => left.name.localeCompare(right.name));
 }
 
@@ -267,32 +308,367 @@ export function selectWaitPackages(all, argv) {
 }
 
 /**
- * The result table of a publish run. `snapshot` is the trust table written
- * before anything was published (its `hasVersion` says whether the version
- * was already on npm); `visible` is the set of names npm shows at the
- * version now.
+ * Normalize `tar -tzf` output for one npm tarball: strip leading `./` and
+ * `package/`, drop directory entries, and sort in locale-independent
+ * code-point order so runner (Node 24 / Linux) and box (Node 22) lists diff
+ * identically.
  *
- * - skipped: the version was on npm before this run.
- * - published: it was not, and npm shows it now.
- * - failed: it was not, and npm does not show it (not uploaded, or still
- *   held by npm's scan: see the plan's section F).
+ * @param {string} tarOutput
+ * @returns {string[]}
  */
-export function summarizeResult({ snapshot, visible }) {
-  return snapshot.map((row) => {
-    if (row.hasVersion === true) {
-      return { name: row.name, status: "skipped", detail: "already on npm" };
+export function normalizeTarballEntries(tarOutput) {
+  const entries = String(tarOutput ?? "")
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line !== "")
+    .map((line) => line.replace(/^\.\//, "").replace(/^package\//, ""))
+    .filter((line) => line !== "" && !line.endsWith("/"));
+
+  return [...new Set(entries)].sort((left, right) =>
+    left < right ? -1 : left > right ? 1 : 0
+  );
+}
+
+/**
+ * Compact Markdown table of packed tarballs for `$GITHUB_STEP_SUMMARY`.
+ *
+ * @param {{ nodeVersion: string, packages: Array<{ name: string, version: string, fileCount: number, bytes: number, files: string[] }> }} options
+ * @returns {string}
+ */
+export function renderTarballsSummaryMarkdown({ nodeVersion, packages }) {
+  const table = renderMarkdownTable(
+    ["package", "version", "files", "bytes"],
+    packages.map((pkg) => [pkg.name, pkg.version, pkg.fileCount, pkg.bytes])
+  );
+  return `### Dry-run tarballs (${packages.length} packages, ${nodeVersion})\n\n${table}`;
+}
+
+/**
+ * Full Markdown document (`release-npm/tarballs.md`) with summary table and
+ * deterministic per-package file lists.
+ *
+ * @param {{ nodeVersion: string, sha: string, packages: Array<{ name: string, version: string, fileCount: number, bytes: number, files: string[] }> }} options
+ * @returns {string}
+ */
+export function renderTarballsMarkdown({ nodeVersion, sha, packages }) {
+  const sections = [
+    renderTarballsSummaryMarkdown({ nodeVersion, packages }),
+    sha ? `Commit: \`${sha}\`` : "",
+    ...packages.map(
+      (pkg) =>
+        `#### ${pkg.name}@${pkg.version} (${pkg.fileCount} files, ${pkg.bytes} bytes)\n\n${pkg.files.map((file) => `- \`${file}\``).join("\n")}`
+    ),
+  ].filter(Boolean);
+
+  return `${sections.join("\n\n")}\n`;
+}
+
+/**
+ * Parse `pnpm-publish-summary.json` produced by `pnpm publish --report-summary`.
+ * Returns null if the JSON is malformed or contains unexpected package names
+ * or versions.
+ *
+ * @param {string} text
+ * @returns {{ publishedPackages: Array<{ name: string, version: string }> } | null}
+ */
+export function parsePnpmPublishSummary(text) {
+  let data;
+
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return null;
+  }
+
+  if (
+    data === null ||
+    typeof data !== "object" ||
+    !Array.isArray(data.publishedPackages)
+  ) {
+    return null;
+  }
+
+  const publishedPackages = [];
+
+  for (const entry of data.publishedPackages) {
+    if (
+      entry === null ||
+      typeof entry !== "object" ||
+      typeof entry.name !== "string" ||
+      !PACKAGE_NAME_PATTERN.test(entry.name) ||
+      typeof entry.version !== "string" ||
+      !VERSION_PATTERN.test(entry.version)
+    ) {
+      return null;
     }
 
-    if (visible.has(row.name)) {
-      return { name: row.name, status: "published", detail: "" };
+    publishedPackages.push({ name: entry.name, version: entry.version });
+  }
+
+  return { publishedPackages };
+}
+
+function isPackageNameArray(value) {
+  return (
+    Array.isArray(value) &&
+    value.every(
+      (entry) => typeof entry === "string" && PACKAGE_NAME_PATTERN.test(entry)
+    )
+  );
+}
+
+/**
+ * Empty accumulated publish report recorded across per-package `pnpm publish
+ * --report-summary` invocations.
+ */
+export function emptyPublishReport() {
+  return {
+    schema: PUBLISH_REPORT_SCHEMA,
+    uploaded: [],
+    alreadyPublished: [],
+    failed: [],
+  };
+}
+
+/**
+ * Parse `release-npm/publish-report.json`. Returns null when malformed.
+ *
+ * @param {string} text
+ * @returns {{ schema: number, uploaded: string[], alreadyPublished: string[], failed: string[] } | null}
+ */
+export function parsePublishReport(text) {
+  let data;
+
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return null;
+  }
+
+  if (
+    data === null ||
+    typeof data !== "object" ||
+    data.schema !== PUBLISH_REPORT_SCHEMA ||
+    !isPackageNameArray(data.uploaded) ||
+    !isPackageNameArray(data.alreadyPublished) ||
+    !isPackageNameArray(data.failed)
+  ) {
+    return null;
+  }
+
+  return {
+    schema: PUBLISH_REPORT_SCHEMA,
+    uploaded: [...new Set(data.uploaded)],
+    alreadyPublished: [...new Set(data.alreadyPublished)],
+    failed: [...new Set(data.failed)],
+  };
+}
+
+/**
+ * Merge one `pnpm publish --report-summary` outcome into the accumulated
+ * publish report.
+ *
+ * @param {{ schema: number, uploaded: string[], alreadyPublished: string[], failed: string[] }} report
+ * @param {{
+ *   packageName: string,
+ *   outcome: string,
+ *   summary: { publishedPackages: Array<{ name: string, version: string }> } | null,
+ *   expectVersion?: string,
+ * }} record
+ * @returns {{ ok: true, report: { schema: number, uploaded: string[], alreadyPublished: string[], failed: string[] } } | { ok: false, error: string }}
+ */
+export function mergePublishRecord(
+  report,
+  { packageName, outcome, summary, expectVersion }
+) {
+  if (!PACKAGE_NAME_PATTERN.test(packageName ?? "")) {
+    return {
+      ok: false,
+      error: `not an @apicity package name: ${quote(packageName ?? "")}`,
+    };
+  }
+
+  if (outcome !== "ok" && outcome !== "failed") {
+    return {
+      ok: false,
+      error: `outcome must be ok or failed; got ${quote(outcome ?? "")}`,
+    };
+  }
+
+  const uploaded = new Set(report.uploaded);
+  const alreadyPublished = new Set(report.alreadyPublished);
+  const failed = new Set(report.failed);
+
+  if (outcome === "ok") {
+    if (!summary) {
+      return {
+        ok: false,
+        error: `${packageName}: missing or malformed ${PNPM_PUBLISH_SUMMARY_FILE} after successful publish`,
+      };
+    }
+
+    for (const entry of summary.publishedPackages) {
+      if (entry.name !== packageName) {
+        return {
+          ok: false,
+          error: `${PNPM_PUBLISH_SUMMARY_FILE} named ${entry.name}, expected ${packageName}`,
+        };
+      }
+      if (expectVersion && entry.version !== expectVersion) {
+        return {
+          ok: false,
+          error: `${PNPM_PUBLISH_SUMMARY_FILE} reported ${entry.name}@${entry.version}, expected ${expectVersion}`,
+        };
+      }
+    }
+
+    if (summary.publishedPackages.length > 0) {
+      uploaded.add(packageName);
+      alreadyPublished.delete(packageName);
+      failed.delete(packageName);
+    } else if (!uploaded.has(packageName)) {
+      alreadyPublished.add(packageName);
+      failed.delete(packageName);
+    }
+  } else if (
+    summary &&
+    summary.publishedPackages.some((entry) => entry.name === packageName)
+  ) {
+    uploaded.add(packageName);
+    failed.delete(packageName);
+  } else if (!uploaded.has(packageName)) {
+    failed.add(packageName);
+  }
+
+  return {
+    ok: true,
+    report: {
+      schema: PUBLISH_REPORT_SCHEMA,
+      uploaded: [...uploaded],
+      alreadyPublished: [...alreadyPublished],
+      failed: [...failed],
+    },
+  };
+}
+
+/**
+ * The result table of a publish run.
+ *
+ * - `snapshot`: trust table rows written before publish (`hasVersion` says
+ *   whether the version was already on npm).
+ * - `visible`: names npm shows at the release version now.
+ * - `uploaded`: names pnpm's `--report-summary` confirmed were uploaded in
+ *   this run.
+ * - `alreadyPublished`: names pnpm skipped as already published during this
+ *   run.
+ * - `failed`: names whose upload command exited non-zero.
+ * - `publishStarted`: whether any publish step actually started.
+ * - `cliSkipped`: whether `@apicity/cli` was withheld on purpose because the
+ *   provider phase did not finish.
+ *
+ * Every row lands in one of six distinct states:
+ * - `skipped`: already on npm before (or skipped by pnpm as already on npm).
+ * - `published`: uploaded per pnpm report and visible on npm.
+ * - `uploaded-not-visible`: uploaded per pnpm report, not yet visible on npm
+ *   (npm is still scanning or holding it).
+ * - `upload-failed`: upload was attempted and failed.
+ * - `skipped-cli`: `@apicity/cli` was skipped on purpose so `latest` stays on
+ *   the previous complete release.
+ * - `not-attempted`: never attempted (earlier provider failed, or publish
+ *   never started).
+ *
+ * @param {{
+ *   snapshot: Array<{ name: string, hasVersion?: boolean | null }>,
+ *   visible: Set<string>,
+ *   uploaded?: Set<string>,
+ *   alreadyPublished?: Set<string>,
+ *   failed?: Set<string>,
+ *   publishStarted?: boolean,
+ *   cliSkipped?: boolean,
+ * }} options
+ */
+export function summarizeResult({
+  snapshot,
+  visible,
+  uploaded = new Set(),
+  alreadyPublished = new Set(),
+  failed = new Set(),
+  publishStarted = true,
+  cliSkipped = false,
+}) {
+  return snapshot.map((row) => {
+    if (row.hasVersion === true || alreadyPublished.has(row.name)) {
+      return {
+        name: row.name,
+        status: RESULT_STATUS.SKIPPED,
+        detail: "already on npm",
+      };
+    }
+
+    if (uploaded.has(row.name)) {
+      if (visible.has(row.name)) {
+        return { name: row.name, status: RESULT_STATUS.PUBLISHED, detail: "" };
+      }
+
+      return {
+        name: row.name,
+        status: RESULT_STATUS.UPLOADED_NOT_VISIBLE,
+        detail: "uploaded; not yet visible on npm (still scanning or held)",
+      };
+    }
+
+    if (failed.has(row.name)) {
+      return {
+        name: row.name,
+        status: RESULT_STATUS.UPLOAD_FAILED,
+        detail: "upload failed",
+      };
+    }
+
+    if (row.name === CLI_PACKAGE && cliSkipped) {
+      return {
+        name: row.name,
+        status: RESULT_STATUS.SKIPPED_CLI,
+        detail: "skipped on purpose: providers did not complete",
+      };
     }
 
     return {
       name: row.name,
-      status: "failed",
-      detail: "not visible on npm at this version",
+      status: RESULT_STATUS.NOT_ATTEMPTED,
+      detail: publishStarted
+        ? "never attempted"
+        : "never attempted: publish did not start",
     };
   });
+}
+
+/**
+ * Whether a result table has any package that is neither published nor
+ * already on npm.
+ *
+ * @param {Array<{ status: string }>} rows
+ * @returns {boolean}
+ */
+export function resultHasIncompleteRows(rows) {
+  return rows.some(
+    (row) =>
+      row.status !== RESULT_STATUS.PUBLISHED &&
+      row.status !== RESULT_STATUS.SKIPPED
+  );
+}
+
+/**
+ * Render per-status counts in fixed order for stdout and failure messages.
+ *
+ * @param {Array<{ status: string }>} rows
+ * @returns {string}
+ */
+export function formatResultCounts(rows) {
+  return RESULT_STATUS_ORDER.map(
+    (status) =>
+      `${rows.filter((row) => row.status === status).length} ${status}`
+  ).join(", ");
 }
 
 /**

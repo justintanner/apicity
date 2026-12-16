@@ -196,7 +196,8 @@ export function escapePackageName(name) {
     throw new Error(`not an @apicity package name: ${quote(name)}`);
   }
 
-  return name.replace("/", "%2f");
+  // The pattern allows exactly one slash, after the scope.
+  return name.replaceAll("/", "%2f");
 }
 
 export function packumentUrl(name, registry = NPM_REGISTRY) {
@@ -294,9 +295,16 @@ export function summarizeResult({ snapshot, visible }) {
   });
 }
 
-/** A Markdown table for `$GITHUB_STEP_SUMMARY`. */
+/**
+ * A Markdown table for `$GITHUB_STEP_SUMMARY`. A cell stays on one line,
+ * and its backslashes and pipes are escaped, so no value can end its cell.
+ */
 export function renderMarkdownTable(headers, rows) {
-  const cell = (value) => String(value ?? "").replace(/\|/g, "\\|");
+  const cell = (value) =>
+    String(value ?? "")
+      .replace(/[\r\n]+/g, " ")
+      .replace(/\\/g, "\\\\")
+      .replace(/\|/g, "\\|");
 
   return [
     `| ${headers.join(" | ")} |`,

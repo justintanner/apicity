@@ -305,6 +305,16 @@ describe("renderMarkdownTable", () => {
       "| a | b |\n| --- | --- |\n| x\\|y | 1 |"
     );
   });
+
+  it("escapes backslashes first and keeps a cell on one line", () => {
+    // A trailing backslash would otherwise escape the pipe that ends the cell.
+    expect(renderMarkdownTable(["a"], [["x\\|y\\"]])).toBe(
+      "| a |\n| --- |\n| x\\\\\\|y\\\\ |"
+    );
+    expect(renderMarkdownTable(["a"], [["one\ntwo\r\nthree"]])).toBe(
+      "| a |\n| --- |\n| one two three |"
+    );
+  });
 });
 
 describe("readPublishablePackages", () => {
@@ -481,7 +491,7 @@ const OIDC_ENV = {
 function exchangeRoute(name: string, status: number, body: unknown): Route {
   return {
     method: "POST",
-    url: `${REGISTRY}-/npm/v1/oidc/token/exchange/package/${name.replace("/", "%2f")}`,
+    url: `${REGISTRY}-/npm/v1/oidc/token/exchange/package/${name.replaceAll("/", "%2f")}`,
     status,
     body,
   };
@@ -493,7 +503,7 @@ function documentRoute(
   versions: string[] = []
 ): Route {
   return {
-    url: `${REGISTRY}${name.replace("/", "%2f")}`,
+    url: `${REGISTRY}${name.replaceAll("/", "%2f")}`,
     status,
     body:
       status === 200
@@ -764,7 +774,7 @@ describe("release-npm.mjs assert-release", () => {
 describe("release-npm.mjs wait and result", () => {
   const env = { MODE: "publish", EXPECT_SHA: SHA, EXPECT_VERSION: "1.2.3" };
   const visible = (name: string): Route => ({
-    url: `${REGISTRY}${name.replace("/", "%2f")}/1.2.3`,
+    url: `${REGISTRY}${name.replaceAll("/", "%2f")}/1.2.3`,
     status: 200,
     body: { name, version: "1.2.3" },
   });

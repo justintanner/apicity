@@ -1283,6 +1283,8 @@ export const MODEL_SLUGS = {
     "alibaba/happywan/video-edit": "hw",
     // Same model fal sells as alibaba/happy-wan/prime/edit-video.
     "alibaba/happywan-prime/video-edit": "hwp",
+    // Same model kie sells as happywan/video.
+    "alibaba/happywan/text-to-video": "hw",
     "alibaba/wan-3.0/video-edit": "wan3p0",
     "alibaba/wan-3.0-prime/video-edit": "wan3p0p",
     "alibaba/wan-3.0/reference-to-video": "wan3p0",
@@ -2640,6 +2642,7 @@ export const MODEL_DISPLAY = {
     "alibaba/happywan-prime/image-to-video": "HappyWan Prime",
     "alibaba/happywan/video-edit": "HappyWan Edit",
     "alibaba/happywan-prime/video-edit": "HappyWan Prime Edit",
+    "alibaba/happywan/text-to-video": "HappyWan",
     "alibaba/wan-3.0/video-edit": "Wan 3.0 Edit",
     "alibaba/wan-3.0-prime/video-edit": "Wan 3.0 Edit",
     "alibaba/wan-3.0/reference-to-video": "Wan 3.0",

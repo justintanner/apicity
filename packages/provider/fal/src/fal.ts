@@ -393,6 +393,8 @@ import {
   FalFlux3p1FastEditImageResponse,
   FalFlux3p1FastTextToImageRequest,
   FalFlux3p1FastTextToImageResponse,
+  FalFlux3p1FastTextToVideoRequest,
+  FalFlux3p1FastTextToVideoResponse,
   FalFlux3p1ImageToVideoRequest,
   FalFlux3p1ImageToVideoResponse,
   FalFlux3p1ReferenceToVideoRequest,
@@ -936,6 +938,7 @@ import {
   FalFlux3p1EditImageRequestSchema,
   FalFlux3p1FastEditImageRequestSchema,
   FalFlux3p1FastTextToImageRequestSchema,
+  FalFlux3p1FastTextToVideoRequestSchema,
   FalFlux3p1ImageToVideoRequestSchema,
   FalFlux3p1ReferenceToVideoRequestSchema,
   FalFlux3p1TextToImageRequestSchema,
@@ -1827,6 +1830,18 @@ export function createFal(opts: FalOptions): FalProvider {
     "POST",
     "/blackforestlabs/flux-3.1/fast/text-to-image",
     FalFlux3p1FastTextToImageRequestSchema,
+    { base: runBaseURL }
+  );
+
+  // POST https://fal.run/blackforestlabs/flux-3.1/fast/text-to-video
+  // Docs: https://fal.ai/models/blackforestlabs/flux-3.1/fast/text-to-video/api
+  const blackforestlabsFlux3p1FastTextToVideo = jsonBody<
+    FalFlux3p1FastTextToVideoRequest,
+    FalFlux3p1FastTextToVideoResponse
+  >(
+    "POST",
+    "/blackforestlabs/flux-3.1/fast/text-to-video",
+    FalFlux3p1FastTextToVideoRequestSchema,
     { base: runBaseURL }
   );
 
@@ -6195,6 +6210,9 @@ export function createFal(opts: FalOptions): FalProvider {
           // POST https://fal.run/blackforestlabs/flux-3.1/fast/text-to-image
           // Docs: https://fal.ai/models/blackforestlabs/flux-3.1/fast/text-to-image/api
           textToImage: blackforestlabsFlux3p1FastTextToImage,
+          // POST https://fal.run/blackforestlabs/flux-3.1/fast/text-to-video
+          // Docs: https://fal.ai/models/blackforestlabs/flux-3.1/fast/text-to-video/api
+          textToVideo: blackforestlabsFlux3p1FastTextToVideo,
         },
         // POST https://fal.run/blackforestlabs/flux-3.1/image-to-video
         // Docs: https://fal.ai/models/blackforestlabs/flux-3.1/image-to-video/api

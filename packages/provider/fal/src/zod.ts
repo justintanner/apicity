@@ -5093,6 +5093,28 @@ export type FalFlux3p1TextToVideoParsedRequest = z.output<
 >;
 
 // ---------------------------------------------------------------------------
+// Black Forest Labs FLUX 3.1 Video Fast text-to-video
+// ---------------------------------------------------------------------------
+
+// Queue OpenAPI read 2026-12-16
+// (sha256 9ebc19689371167fe9f292a8541cedf277ef074b8e280a25c0604ce83497df23):
+// the same fields, defaults and enums as the Quality text-to-video input.
+// Free 422 probes the same day matched Quality's: an empty or whitespace-only
+// prompt is refused, the enums and a whole-number safety_tolerance from 0 to 4
+// are enforced, and unknown keys such as generate_audio are ignored.
+// Docs: https://fal.ai/models/blackforestlabs/flux-3.1/fast/text-to-video/api
+export const FalFlux3p1FastTextToVideoRequestSchema =
+  FalFlux3p1TextToVideoRequestSchema;
+export type FalFlux3p1FastTextToVideoRequest = z.input<
+  typeof FalFlux3p1FastTextToVideoRequestSchema
+>;
+export type FalFlux3p1FastTextToVideoRequestInput =
+  FalFlux3p1FastTextToVideoRequest;
+export type FalFlux3p1FastTextToVideoParsedRequest = z.output<
+  typeof FalFlux3p1FastTextToVideoRequestSchema
+>;
+
+// ---------------------------------------------------------------------------
 // Black Forest Labs FLUX 3.1 Video (Quality) image-to-video
 // ---------------------------------------------------------------------------
 
@@ -22798,6 +22820,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
     FalFlux3p1FastEditImageRequestSchema,
   "blackforestlabs/flux-3.1/fast/text-to-image":
     FalFlux3p1FastTextToImageRequestSchema,
+  "blackforestlabs/flux-3.1/fast/text-to-video":
+    FalFlux3p1FastTextToVideoRequestSchema,
   "blackforestlabs/flux-3.1/image-to-video":
     FalFlux3p1ImageToVideoRequestSchema,
   "blackforestlabs/flux-3.1/reference-to-video":

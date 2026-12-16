@@ -114,7 +114,7 @@ console.log(result.video.file_size);
 
 ## API Reference
 
-354 endpoints across 57 groups. Each method mirrors an upstream URL path.
+355 endpoints across 57 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -1134,6 +1134,23 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await fal.run.blackforestlabs.flux3p1.fast.textToImage({ /* ... */ });
+```
+
+Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>fal.blackforestlabs.flux3p1.fast.textToVideo</code></b></summary>
+
+<code>POST https://fal.run/blackforestlabs/flux-3.1/fast/text-to-video</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://fal.ai/models/blackforestlabs/flux-3.1/fast/text-to-video/api)
+
+```typescript
+const res = await fal.run.blackforestlabs.flux3p1.fast.textToVideo({ /* ... */ });
 ```
 
 Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)

@@ -9,6 +9,12 @@
       "provider": "fal",
       "dotPath": "pixverse.v7.textToVideo",
       "pricingKey": "pixverse/v7/text-to-video"
+    },
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.pixverse.pixverseV7.textToVideo",
+      "pricingKey": "pixverse/pixverse-v7/text-to-video",
+      "note": "WaveSpeed renders 3-60 s from a prompt at 480p to 2k in eight aspect ratios, billed per output second by resolution; audio is free."
     }
   ],
   "HappyWan": [

@@ -2993,4 +2993,20 @@ export const wavespeed: Record<string, ModelPricing> = {
     rates: { "": 0.00005 },
     source: source("google/gemini-3.8-flash/text-to-speech", "2026-12-11"),
   },
+  // base_price 40000 micros, min_price 40000, discount_rate 100 on
+  // 2026-12-16 (formula_shape 4667bdf8598d4225, price inputs duration and
+  // resolution). Its llms.txt and 20 free quotes the same day give list
+  // 0.04/0.08/0.16/0.30 USD per output second at 480p/720p/1080p/2k for
+  // every duration from 3 to 60 s, and $0.40 for an empty body (720p, 5 s).
+  // Aspect ratio, seed and generated audio do not change the price.
+  "pixverse/pixverse-v7/text-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: requestedSeconds(5),
+    select: [
+      { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
+    ],
+    rates: { "480p": 0.04, "720p": 0.08, "1080p": 0.16, "2k": 0.3 },
+    source: source("pixverse/pixverse-v7/text-to-video", "2026-12-16"),
+  },
 };

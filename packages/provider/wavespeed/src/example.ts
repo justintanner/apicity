@@ -1184,6 +1184,17 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.pixverse.pixverseV7.textToVideo": {
+    "source": "wavespeed/pixverse-pixverse-v7-text-to-video",
+    "payload": {
+      "prompt": "A cat slowly blinks.",
+      "resolution": "480p",
+      "duration": 3,
+      "generate_audio_switch": false
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.prunaAi.pVideo2Pro.imageToVideo": {
     "source": "wavespeed/pruna-ai-p-video-2-pro-image-to-video",
     "payload": {

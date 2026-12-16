@@ -133,6 +133,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
     "blackforestlabs/flux-3.1/fast/text-to-image",
   "fal POST blackforestlabs.flux3p1.textToImage":
     "blackforestlabs/flux-3.1/text-to-image",
+  "fal POST blackforestlabs.flux3p1.textToVideo":
+    "blackforestlabs/flux-3.1/text-to-video",
   "fal POST blackforestlabs.fluxVideoUpscale":
     "blackforestlabs/flux-video-upscale",
   "fal POST bria.fibo2.edit": "bria/fibo-2/edit",

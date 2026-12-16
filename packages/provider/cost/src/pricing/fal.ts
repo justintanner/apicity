@@ -1372,6 +1372,21 @@ const FLUX_3_MAX_RATES: Record<string, number> = {
   "4K": 0.8,
 };
 
+// FLUX 3.1 Video (Quality) list rates per output second, from the
+// text-to-video card read 2026-12-16; the card says aspect ratio does not
+// change the price and the output always has sound. The card offers 50% off
+// until 2026-12-23 08:00 UTC, then 25% off until 2027-01-06 08:00 UTC, and
+// GET /v1/models/pricing reported the discounted $0.06 per second the same
+// day. The recorded 720p, 5 s call billed x-fal-billable-units 5 at that
+// $0.06, $0.30, half of list under the offer. 1440p and 2160p are the card's
+// 2K and 4K tiers.
+const FLUX_3P1_VIDEO_RATES: Record<string, number> = {
+  "720p": 0.12,
+  "1080p": 0.22,
+  "1440p": 0.28,
+  "2160p": 0.41,
+};
+
 // GPT Image 1.5 prices per image on a quality × size grid. `quality`
 // defaults to "high"; the generation endpoint defaults `image_size` to
 // 1024x1024 while the edit endpoint defaults it to "auto", which has no
@@ -4796,6 +4811,15 @@ export const fal: Record<string, ModelPricing> = {
     FLUX_3_MAX_RATES,
     numericSeconds(5),
     flux3MaxAsOf
+  ),
+  // Duration defaults to "auto", the model's choice, so an omitted or "auto"
+  // duration needs costHints.durationSeconds.
+  "blackforestlabs/flux-3.1/text-to-video": perSecondTiered(
+    "blackforestlabs/flux-3.1/text-to-video",
+    [resolutionTier("720p")],
+    FLUX_3P1_VIDEO_RATES,
+    flux3Seconds,
+    "2026-12-16"
   ),
 
   // Video — Seedance 2.0, 2.0 Fast and 2.5 bill output tokens (seedanceTokens

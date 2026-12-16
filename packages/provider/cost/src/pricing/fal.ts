@@ -709,8 +709,9 @@ const happyWanEditWarn =
 
 // HappyWan Prime edit-video bills the output seconds at the output rate and
 // every input video second, the source and any extra reference video, at the
-// card's lower input rate for the same output resolution.
-const HAPPY_WAN_PRIME_EDIT_INPUT_RATES: Readonly<Record<string, number>> = {
+// card's lower input rate for the same output resolution. Prime
+// reference-to-video bills its reference video seconds at the same rates.
+const HAPPY_WAN_PRIME_INPUT_RATES: Readonly<Record<string, number>> = {
   "480p": 0.0408,
   "720p": 0.084,
   "1080p": 0.168,
@@ -729,9 +730,9 @@ const happyWanPrimeEditInputUsd = (
   const input = happyWanEditInputSeconds(p, hints);
   const resolution = asString(p.resolution) ?? "1080p";
   return input === undefined ||
-    !Object.hasOwn(HAPPY_WAN_PRIME_EDIT_INPUT_RATES, resolution)
+    !Object.hasOwn(HAPPY_WAN_PRIME_INPUT_RATES, resolution)
     ? undefined
-    : input * HAPPY_WAN_PRIME_EDIT_INPUT_RATES[resolution];
+    : input * HAPPY_WAN_PRIME_INPUT_RATES[resolution];
 };
 
 // HappyWan reference-to-video bills the output seconds and every reference
@@ -751,18 +752,40 @@ const happyWanReferenceSeconds = (
     : output + refs;
 };
 const happyWanReferenceWarn =
-  (endpoint: string) =>
+  (endpoint: string, referenceRate = "the output rate") =>
   (p: Record<string, unknown>, hints?: CostHints): string[] => {
     const id = `fal '${endpoint}'`;
     const refs = happyWanEditReferenceSeconds(p, hints);
     if (refs === undefined)
       return [
-        `${id}: reference_video_urls bill their seconds at the output rate; pass their total in costHints.inputDurationSeconds`,
+        `${id}: reference_video_urls bill their seconds at ${referenceRate}; pass their total in costHints.inputDurationSeconds`,
       ];
     return refs > HAPPY_WAN_EDIT_MAX_CLIP_SECONDS
       ? [`${id}: ${refs} s of reference video exceeds the published 45 s total`]
       : [];
   };
+// HappyWan Prime reference-to-video bills the output seconds at the output
+// rate and every reference video second at the Prime input rate for the
+// output resolution, under the same 45 s reference total.
+const happyWanPrimeReferenceOutputSeconds = (
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined =>
+  happyWanReferenceSeconds(p, hints) === undefined
+    ? undefined
+    : happyWanSeconds(p, hints);
+const happyWanPrimeReferenceInputUsd = (
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined => {
+  const refs = happyWanEditReferenceSeconds(p, hints);
+  const resolution = asString(p.resolution) ?? "1080p";
+  return refs === undefined ||
+    refs > HAPPY_WAN_EDIT_MAX_CLIP_SECONDS ||
+    !Object.hasOwn(HAPPY_WAN_PRIME_INPUT_RATES, resolution)
+    ? undefined
+    : refs * HAPPY_WAN_PRIME_INPUT_RATES[resolution];
+};
 
 const resolutionTier = (defaultTier: string) => ({
   name: "resolution",
@@ -5055,6 +5078,27 @@ export const fal: Record<string, ModelPricing> = {
     select: [resolutionTier("1080p")],
     rates: { "480p": 0.05, "720p": 0.1, "1080p": 0.2 },
     source: source("alibaba/happy-wan/reference-to-video", "2026-12-16"),
+  },
+  // HappyWan Prime reference-to-video, card read 2026-12-16: output
+  // $0.068/$0.14/$0.28 per second at 480p/720p/1080p (default 1080p), and
+  // every reference video second at $0.0408/$0.084/$0.168 for the output
+  // resolution. Reference images and audio are free. The card offers 50% off
+  // until 2027-01-14 00:00 UTC, and GET /v1/models/pricing reported that
+  // discounted $0.025 per second on 2026-12-16. The recorded 2 s 480p call
+  // with one reference image returned 2.041667 s and billed
+  // x-fal-billable-units 2.72, $0.068, half of list under the offer.
+  "alibaba/happy-wan/prime/reference-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: happyWanPrimeReferenceOutputSeconds,
+    extra: happyWanPrimeReferenceInputUsd,
+    warn: happyWanReferenceWarn(
+      "alibaba/happy-wan/prime/reference-to-video",
+      "the input rate"
+    ),
+    select: [resolutionTier("1080p")],
+    rates: { "480p": 0.068, "720p": 0.14, "1080p": 0.28 },
+    source: source("alibaba/happy-wan/prime/reference-to-video", "2026-12-16"),
   },
 
   // Wan 3.0 and Wan 3.0 Prime, cards read 2026-10-29. Base is

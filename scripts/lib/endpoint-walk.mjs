@@ -270,6 +270,11 @@ const PROVIDERS = [
     entryFiles: ["packages/provider/agnes/src/agnes.ts"],
     factoryNames: ["createAgnes"],
   },
+  {
+    name: "firecrawl",
+    entryFiles: ["packages/provider/firecrawl/src/firecrawl.ts"],
+    factoryNames: ["createFirecrawl"],
+  },
 ];
 
 const TSV_ONLY_PROVIDERS = ["b2"];

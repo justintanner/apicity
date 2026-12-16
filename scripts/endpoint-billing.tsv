@@ -853,6 +853,7 @@ fal	xai.grokImagineVideo.v1p5.lite.textToVideo	POST	metered	units		https://api.f
 fal	xai.grokImagineVideo.v1p5.referenceToVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	xai.grokImagineVideo.v1p5.textToVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	xai.grokVoice	POST	metered	seconds	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
+firecrawl	v2.team.creditUsage	GET	free		Team credit balance read; charges no credits	https://docs.firecrawl.dev/api-reference/endpoint/credit-usage	2026-12-16
 fireworks	inference.v1.accounts.apiKeys	DELETE	free		Account, model, secret, user or job management; the pricing page bills none of these	https://fireworks.ai/pricing	2026-11-04
 fireworks	inference.v1.accounts.batchInferenceJobs	DELETE	free		Account, model, secret, user or job management; the pricing page bills none of these	https://fireworks.ai/pricing	2026-11-04
 fireworks	inference.v1.accounts.datasets	DELETE	free		Neither the pricing page nor the dataset reference names a storage or call charge	https://docs.fireworks.ai/api-reference/create-dataset.md	2026-11-04

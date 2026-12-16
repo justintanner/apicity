@@ -143,6 +143,9 @@ importers:
       '@apicity/fal':
         specifier: workspace:*
         version: link:../provider/fal
+      '@apicity/firecrawl':
+        specifier: workspace:*
+        version: link:../provider/firecrawl
       '@apicity/fireworks':
         specifier: workspace:*
         version: link:../provider/fireworks
@@ -293,6 +296,12 @@ importers:
         version: 4.6.7
 
   packages/provider/fal:
+    dependencies:
+      zod:
+        specifier: ^4.6.6
+        version: 4.6.7
+
+  packages/provider/firecrawl:
     dependencies:
       zod:
         specifier: ^4.6.6

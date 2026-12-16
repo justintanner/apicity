@@ -2,7 +2,7 @@
 name: apicity
 description: |
   Call any supported provider API (OpenAI, Anthropic, xAI, fal, KIE, ElevenLabs,
-  S3, Telegram, Polymarket and 25 more) through the apicity CLI. Use for ANY
+  S3, Telegram, Polymarket and 26 more) through the apicity CLI. Use for ANY
   task that needs a provider API: generation, upload, lookup, posting, trading
   data, or checking what an endpoint expects.
 triggers:
@@ -20,7 +20,7 @@ triggers:
   - post to x
 ---
 
-# apicity — one command line for 35 provider APIs
+# apicity — one command line for 36 provider APIs
 
 `apicity` calls any endpoint of any supported provider. There is no tool list to
 load and no catalog to memorise: three offline commands discover what exists,
@@ -527,6 +527,15 @@ top-level `url` holds the video, or `failed`. Queries are free; on a timeout or
 ```bash
 apicity agnes v1.videos --data '{"model":"agnes-video-3.0-preview","prompt":"<prompt>","mode":"text","seconds":"5","size":"1080P","aspect_ratio":"16:9"}' --json
 apicity agnes agnesapi --data '{"video_id":"<video_id>","model_name":"agnes-video-3.0-preview"}' --json
+```
+
+### firecrawl — team credits
+
+Firecrawl bills credits, not dollars. `v2.team.creditUsage` reads the team's
+remaining and plan credits and the billing period, for free.
+
+```bash
+apicity firecrawl v2.team.creditUsage --json
 ```
 
 ## Credentials and configuration

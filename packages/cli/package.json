@@ -64,6 +64,7 @@
     "@apicity/elevenlabs": "workspace:*",
     "@apicity/endless": "workspace:*",
     "@apicity/fal": "workspace:*",
+    "@apicity/firecrawl": "workspace:*",
     "@apicity/fireworks": "workspace:*",
     "@apicity/free-media-upload": "workspace:*",
     "@apicity/google": "workspace:*",

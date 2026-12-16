@@ -183,7 +183,7 @@ const R2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [7, "Dreamina Seedance 2.0", "ByteDance Seed", 1139],
   [8, "Kling 4.0", "KlingAI", 1137],
 ];
-const I2V_UNMAPPED = ["PixVerse V7", "Bach 1.0 Pro", "Utopai X", "Boreal-H3"];
+const I2V_UNMAPPED = ["Bach 1.0 Pro", "Utopai X", "Boreal-H3"];
 
 const TTS_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "Qwen-Audio-3.1-TTS-Plus", "Alibaba", 1355],

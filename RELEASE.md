@@ -219,6 +219,27 @@ gc sling apicity/core.control-dispatcher mol-apicity-release --formula \
 
 Do not manually sling child steps.
 
+Two variables choose the publish path. The mayor sets both at the pour:
+
+| Variable             | Default | Meaning                                                                                                                                                                              |
+| -------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `publish_via`        | `token` | `token`: the box publishes with the npm token. `workflow`: the lane pushes `stable` and dispatches `.github/workflows/release.yml`, which publishes by npm trusted publishing (OIDC) |
+| `release_yml_sha256` | empty   | workflow path only: the sha256 of `.github/workflows/release.yml` at the pour commit, set after reading the file. Empty or different stops the release before any gate               |
+
+```bash
+gc sling apicity/core.control-dispatcher mol-apicity-release --formula \
+  --var release_bead=na-XXX \
+  --var version=0.4.1 \
+  --var publish_via=workflow \
+  --var release_yml_sha256=<sha256>   # of release.yml at the pour commit
+```
+
+The lane never fills in or changes `release_yml_sha256`. The formula parts that
+only one path runs sit between `==> WORKFLOW PATH ONLY` / `==> TOKEN PATH ONLY`
+and their `<== END` lines. With `publish_via=token`, the step is the token-only
+step from before the workflow path existed:
+`tests/unit/release-publish-via.test.ts` pins it.
+
 The single executable formula step runs these release sub-steps in order:
 
 This list is numbered from 1; the formula's own `# Sub-step N` headers are
@@ -229,7 +250,13 @@ here. Identify a step by name, never by number.
 2. `load-context` — verify clean working tree, read the release bead, and run
    `pnpm run check:npm-auth`. A non-zero exit stops the release here, before
    any gate spends time — see [Rotating the npm publish
-   token](#rotating-the-npm-publish-token)
+   token](#rotating-the-npm-publish-token). With `publish_via=workflow`, three
+   checks replace `check:npm-auth`, in this order: the sha256 of
+   `.github/workflows/release.yml` at `origin/main` must equal
+   `release_yml_sha256`; the GitHub environment `npm-publish` must exist and let
+   only the branch `stable` deploy; and `pnpm run check:npm-trust` must find a
+   working trusted publisher for every package. Any failure stops the release
+   and the lane mails the mayor one line
 3. `verify-main-gates` — on `main`, run `pnpm run ci:local` (builds before
    tests), then `pnpm run test:run`, and verify GitHub CI is green for
    `origin/main`. Then run `pnpm run check:kie-feed-drift`, which CI cannot run
@@ -246,11 +273,23 @@ here. Identify a step by name, never by number.
 7. **`publish`** — `pnpm publish --tag latest` with `NPM_TOKEN` from the
    `apicity` 1Password vault. Re-runs `pnpm run check:npm-auth`, then keeps its
    own `npm whoami` against the temp npmrc that `pnpm publish` actually uses —
-   the two checks cover different things and both still run
+   the two checks cover different things and both still run. With
+   `publish_via=workflow`, GitHub publishes instead. The lane checks
+   `release.yml`'s sha256 again, at the release commit, then pushes `stable`
+   with the deploy key, because GitHub can only build a commit it has. If the
+   release changes `release.yml`, it dispatches `mode=dry-run` first. Then it
+   dispatches `mode=publish` with the release SHA and version, and watches the
+   run in foreground waits of at most 9 minutes. The run publishes every
+   provider, waits until npm shows them all, and publishes `@apicity/cli` last.
+   The lane then checks the registry from the box: `npm view` for every package
+   at the version. After `stable` is pushed, the release only goes forward; see
+   [Recovering from a partial publish](#recovering-from-a-partial-publish)
 8. `tag-push-and-github-release` — `git tag v<version>`, push `stable` + tag,
    and create or update the GitHub release page for
    `v<version>` with New and Updated sections from closed bead work since the
-   previous release, excluding release workflow noise
+   previous release, excluding release workflow noise. With
+   `publish_via=workflow`, `stable` is already pushed, so this pushes only the
+   tag
 9. `sync-main-and-smoke-install` — fast-forward `main` to the release commit,
    push it, then `npm install @apicity/openai@latest` in `/tmp` and
    dynamic-import
@@ -431,7 +470,31 @@ expired OTP), some packages may already be live. npm rejects re-publishing
 the same version, so simply retrying `pnpm publish --tag latest` is
 safe — it'll skip the already-published packages and try the rest.
 
+With `publish_via=workflow`, a partial publish is a failed run of
+`release.yml`. `stable` is already pushed, so the release only goes forward:
+
+- **A second dispatch of the same commit.** Never a new version number, never a
+  reset or force-push of `stable`. pnpm skips every version that is already on
+  npm, so the second run publishes the rest, `@apicity/cli` last.
+- **Wait first.** The lane waits until every version the failed run uploaded is
+  visible on npm, at most 30 minutes, then dispatches once more. The registry
+  decides what was uploaded (`npm view` for each package at the version). The
+  run's result table alone does not: pnpm counts an npm killed by a signal as
+  an upload.
+- **Staged versions.** A version the run uploaded that npm still does not show
+  after 30 minutes is not uploaded again: a second upload fails with E409
+  ("Cannot publish over previously staged version"). The lane stops before the
+  tag and mails the mayor with the package, the version and its status. The
+  operator approves it under Staged Packages on npmjs.com, and a further
+  dispatch then finishes the release.
+- **Token fallback.** If the second run fails too and the old token still
+  exists (`pnpm run check:npm-auth` exits 0), the lane publishes the rest from
+  the box with the token block, then mails the mayor. Without the token it stops
+  before the tag and mails the mayor.
+
 If a published version is broken, `npm deprecate @apicity/<pkg>@<version>
 "reason"` from the publishing account. Within 72h of publish you can
 `npm unpublish` instead, but deprecate is preferred for any version
-consumers might already have installed.
+consumers might already have installed. Neither works through trusted
+publishing: it publishes only. Deprecating needs an npm token with write access
+to the package, or the operator in their own `npm login` session.

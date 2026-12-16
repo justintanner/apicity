@@ -138,13 +138,14 @@ const flux3p1ImageSelect: PerUnitPricing["select"] = [
 ];
 
 // Reference videos bill by their length, which only
-// costHints.inputDurationSeconds can carry.
+// costHints.inputDurationSeconds can carry. `key` names the request's list of
+// reference videos.
 const referenceVideosWarn =
-  (modelId: string) =>
+  (modelId: string, key = "reference_videos") =>
   (p: Record<string, unknown>, hints?: CostHints): string[] =>
-    hasItems(p, "reference_videos") && hintInputSeconds(hints) === undefined
+    hasItems(p, key) && hintInputSeconds(hints) === undefined
       ? [
-          `wavespeed '${modelId}': reference_videos bill by their length; pass costHints.inputDurationSeconds`,
+          `wavespeed '${modelId}': ${key} bill by their length; pass costHints.inputDurationSeconds`,
         ]
       : [];
 
@@ -3024,5 +3025,33 @@ export const wavespeed: Record<string, ModelPricing> = {
     ],
     rates: { "480p": 0.04, "720p": 0.08, "1080p": 0.16, "2k": 0.3 },
     source: source("pixverse/pixverse-v7/image-to-video", "2026-12-16"),
+  },
+  // base_price 40000 micros, min_price 40000, discount_rate 100 on
+  // 2026-12-16 (formula_shape d26440c2f33c7db2, price inputs duration,
+  // resolution and videos). Its llms.txt bills the output seconds plus the
+  // reference videos' combined length, rounded up once and capped at 30 s, at
+  // list 0.04/0.08/0.16/0.30 USD per second at 480p/720p/1080p/2k. 28 free
+  // quotes the same day agree: 8.04 s + 5.06 s of reference video bill 14 s
+  // (not 9 s + 6 s), and 32.16 s or 40.2 s bill the 30 s cap. Reference
+  // images, reference audio, aspect ratio, seed and generated audio do not
+  // change the price.
+  "pixverse/pixverse-v7/reference-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (p, hints) => {
+      const output = requestedSeconds(5)(p);
+      if (output === undefined || !hasItems(p, "videos")) return output;
+      const reference = sourceSeconds(30)(hints);
+      return reference === undefined ? undefined : output + reference;
+    },
+    select: [
+      { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
+    ],
+    rates: { "480p": 0.04, "720p": 0.08, "1080p": 0.16, "2k": 0.3 },
+    warn: referenceVideosWarn(
+      "pixverse/pixverse-v7/reference-to-video",
+      "videos"
+    ),
+    source: source("pixverse/pixverse-v7/reference-to-video", "2026-12-16"),
   },
 };

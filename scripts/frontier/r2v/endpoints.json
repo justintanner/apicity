@@ -9,6 +9,12 @@
       "provider": "fal",
       "dotPath": "pixverse.v7.referenceToVideo",
       "pricingKey": "pixverse/v7/reference-to-video"
+    },
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.pixverse.pixverseV7.referenceToVideo",
+      "pricingKey": "pixverse/pixverse-v7/reference-to-video",
+      "note": "WaveSpeed takes up to 30 reference images, 5 videos and 5 audio clips for a 3-60 s video at 480p to 2k, billed per second on the output plus the reference videos' combined length (rounded up, capped at 30 s); images and audio are free."
     }
   ],
   "HappyWan": [

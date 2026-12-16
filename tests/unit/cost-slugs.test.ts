@@ -235,6 +235,15 @@ describe("MODEL_SLUGS", () => {
     expect(MODEL_DISPLAY.wavespeed["pixverse/pixverse-v7/image-to-video"]).toBe(
       MODEL_DISPLAY.fal["pixverse/v7/image-to-video"]
     );
+    expect(
+      MODEL_SLUGS.wavespeed["pixverse/pixverse-v7/reference-to-video"]
+    ).toBe(MODEL_SLUGS.fal["pixverse/v7/reference-to-video"]);
+    expect(
+      MODEL_SLUGS.wavespeed["pixverse/pixverse-v7/reference-to-video"]
+    ).toBe(MODEL_SLUGS.kie["pixverse-v7/reference-to-video"]);
+    expect(
+      MODEL_DISPLAY.wavespeed["pixverse/pixverse-v7/reference-to-video"]
+    ).toBe(MODEL_DISPLAY.fal["pixverse/v7/reference-to-video"]);
     expect(MODEL_SLUGS.wavespeed["elevenlabs/eleven-v4-turbo"]).toBe(
       MODEL_SLUGS.elevenlabs.eleven_v4_turbo
     );

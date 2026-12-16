@@ -1,0 +1,918 @@
+{
+  "asOf": "2026-12-16",
+  "model": "pixverse/pixverse-v7/reference-to-video",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/pixverse/pixverse-v7/reference-to-video",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "aspect_ratio": {
+        "default": "auto",
+        "description": "Aspect ratio of the generated video; auto follows the references.",
+        "enum": [
+          "auto",
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16",
+          "3:2",
+          "2:3",
+          "21:9"
+        ],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "audios": {
+        "description": "Up to 5 reference audio files (15 MB each) for voice, music or sound, addressed as @audio1, @audio2 ... Audio longer than 30 seconds in total is trimmed to fit 30 seconds.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 5,
+        "type": "array",
+        "x-accept": "audio/*",
+        "x-ui-component": "uploaders"
+      },
+      "duration": {
+        "default": 5,
+        "description": "Video duration in seconds, from 3 to 60.",
+        "maximum": 60,
+        "minimum": 3,
+        "type": "integer",
+        "x-ui-component": "slider"
+      },
+      "generate_audio_switch": {
+        "default": true,
+        "description": "Whether to generate native audio (dialogue, sound effects and ambience) with the video.",
+        "type": "boolean"
+      },
+      "images": {
+        "description": "Up to 30 reference images (20 MB each) for characters, products and scenes.",
+        "items": {
+          "properties": {
+            "image": {
+              "description": "Reference image.",
+              "type": "string",
+              "x-accept": "image/*",
+              "x-ui-component": "uploader"
+            },
+            "ref_name": {
+              "description": "Name used to address this image in the prompt as @name.",
+              "type": "string"
+            },
+            "type": {
+              "default": "subject",
+              "description": "Whether the image is a subject or a background.",
+              "enum": ["subject", "background"],
+              "type": "string",
+              "x-ui-component": "select"
+            }
+          },
+          "required": ["image"],
+          "type": "object",
+          "x-order-properties": ["image", "ref_name", "type"]
+        },
+        "maxItems": 30,
+        "type": "array",
+        "x-ui-component": "array"
+      },
+      "prompt": {
+        "description": "Text prompt describing the video, up to 20000 characters. Address references by name: an image by its ref_name (@name), videos as @video1, @video2 ... and audio as @audio1, @audio2 ... in the order given. Time cues such as [0.5s] or [2s-4s] place actions on the timeline.",
+        "maxLength": 20000,
+        "type": "string"
+      },
+      "resolution": {
+        "default": "720p",
+        "description": "Output resolution: 480p, 720p, 1080p, or 2k.",
+        "enum": ["480p", "720p", "1080p", "2k"],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "seed": {
+        "description": "Random seed, from 0 to 2147483647. Use 0 or omit the field for a random seed.",
+        "maximum": 2147483647,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "videos": {
+        "description": "Up to 5 reference videos (50 MB each) for motion, camera movement and pacing, addressed as @video1, @video2 ... Videos longer than 30 seconds in total are trimmed to fit 30 seconds; their seconds are billed together with the output duration.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 5,
+        "type": "array",
+        "x-accept": "video/*",
+        "x-ui-component": "uploaders"
+      }
+    },
+    "required": ["prompt"],
+    "type": "object",
+    "x-order-properties": [
+      "prompt",
+      "images",
+      "videos",
+      "audios",
+      "aspect_ratio",
+      "resolution",
+      "duration",
+      "generate_audio_switch",
+      "seed"
+    ]
+  },
+  "pageUrl": "https://wavespeed.ai/models/pixverse/pixverse-v7/reference-to-video",
+  "page": {
+    "model_uuid": "pixverse/pixverse-v7/reference-to-video",
+    "base_price": 40000,
+    "min_price": 40000,
+    "discount_rate": 100,
+    "variable_price": true,
+    "price_unit": "second",
+    "price_inputs": ["duration", "resolution", "videos"],
+    "formula_shape": "d26440c2f33c7db2"
+  },
+  "llmsUrl": "https://wavespeed.ai/models/pixverse/pixverse-v7/reference-to-video/llms.txt",
+  "llmsPricing": "## Pricing\n\nPricing uses the selected resolution and output duration. For reference videos, the total processed video duration is rounded up once to a whole second and added to the output duration. Up to 30 seconds of reference video are billed. Reference images, reference audio and generated audio add no separate charge.\n\nA 720p, 5 s video with image references costs $0.40.\n\n| Resolution | Price per second |\n|------------|-----------------:|\n| 480p | $0.04/s |\n| 720p | $0.08/s |\n| 1080p | $0.16/s |\n| 2k | $0.30/s |\n\n**Output-only pricing with reference images and optional audio**\n\n| Resolution | 5 s | 15 s | 30 s | 60 s |\n|------------|----:|----:|----:|----:|\n| 480p | $0.20 | $0.60 | $1.20 | $2.40 |\n| 720p | $0.40 | $1.20 | $2.40 | $4.80 |\n| 1080p | $0.80 | $2.40 | $4.80 | $9.60 |\n| 2k | $1.50 | $4.50 | $9.00 | $18.00 |\n\n**With a 10 s reference video** (5 s output, billed as 15 s)\n\n| Resolution | Price |\n|------------|------:|\n| 480p | $0.60 |\n| 720p | $1.20 |\n| 1080p | $2.40 |\n| 2k | $4.50 |",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 100,
+  "quotes": [
+    {
+      "case": "minimal recording payload",
+      "inputs": {
+        "prompt": "@cat slowly blinks.",
+        "images": [
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          }
+        ],
+        "resolution": "480p",
+        "duration": 3,
+        "generate_audio_switch": false
+      },
+      "price": 0.12,
+      "discounted_price": 0.12
+    },
+    {
+      "case": "catalog defaults (720p, 5 s)",
+      "inputs": {
+        "prompt": "@cat slowly blinks.",
+        "images": [
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          }
+        ]
+      },
+      "price": 0.4,
+      "discounted_price": 0.4
+    },
+    {
+      "case": "480p default duration",
+      "inputs": {
+        "prompt": "@cat slowly blinks.",
+        "images": [
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          }
+        ],
+        "resolution": "480p"
+      },
+      "price": 0.2,
+      "discounted_price": 0.2
+    },
+    {
+      "case": "1080p default duration",
+      "inputs": {
+        "prompt": "@cat slowly blinks.",
+        "images": [
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          }
+        ],
+        "resolution": "1080p"
+      },
+      "price": 0.8,
+      "discounted_price": 0.8
+    },
+    {
+      "case": "2k default duration",
+      "inputs": {
+        "prompt": "@cat slowly blinks.",
+        "images": [
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          }
+        ],
+        "resolution": "2k"
+      },
+      "price": 1.5,
+      "discounted_price": 1.5
+    },
+    {
+      "case": "720p 3 s",
+      "inputs": {
+        "prompt": "@cat slowly blinks.",
+        "images": [
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          }
+        ],
+        "resolution": "720p",
+        "duration": 3
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    },
+    {
+      "case": "1080p 3 s",
+      "inputs": {
+        "prompt": "@cat slowly blinks.",
+        "images": [
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          }
+        ],
+        "resolution": "1080p",
+        "duration": 3
+      },
+      "price": 0.48,
+      "discounted_price": 0.48
+    },
+    {
+      "case": "2k 3 s",
+      "inputs": {
+        "prompt": "@cat slowly blinks.",
+        "images": [
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          }
+        ],
+        "resolution": "2k",
+        "duration": 3
+      },
+      "price": 0.9,
+      "discounted_price": 0.9
+    },
+    {
+      "case": "480p 15 s",
+      "inputs": {
+        "prompt": "@cat slowly blinks.",
+        "images": [
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          }
+        ],
+        "resolution": "480p",
+        "duration": 15
+      },
+      "price": 0.6,
+      "discounted_price": 0.6
+    },
+    {
+      "case": "720p 30 s",
+      "inputs": {
+        "prompt": "@cat slowly blinks.",
+        "images": [
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          }
+        ],
+        "resolution": "720p",
+        "duration": 30
+      },
+      "price": 2.4,
+      "discounted_price": 2.4
+    },
+    {
+      "case": "480p 60 s",
+      "inputs": {
+        "prompt": "@cat slowly blinks.",
+        "images": [
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          }
+        ],
+        "resolution": "480p",
+        "duration": 60
+      },
+      "price": 2.4,
+      "discounted_price": 2.4
+    },
+    {
+      "case": "2k 60 s",
+      "inputs": {
+        "prompt": "@cat slowly blinks.",
+        "images": [
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          }
+        ],
+        "resolution": "2k",
+        "duration": 60
+      },
+      "price": 18,
+      "discounted_price": 18
+    },
+    {
+      "case": "480p 3 s, audio on, aspect_ratio 9:16, seed 42",
+      "inputs": {
+        "prompt": "@cat slowly blinks.",
+        "images": [
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          }
+        ],
+        "resolution": "480p",
+        "duration": 3,
+        "generate_audio_switch": true,
+        "aspect_ratio": "9:16",
+        "seed": 42
+      },
+      "price": 0.12,
+      "discounted_price": 0.12
+    },
+    {
+      "case": "480p 3 s, subject + background images",
+      "inputs": {
+        "prompt": "@cat sits in @room.",
+        "images": [
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat",
+            "type": "subject"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "room",
+            "type": "background"
+          }
+        ],
+        "resolution": "480p",
+        "duration": 3
+      },
+      "price": 0.12,
+      "discounted_price": 0.12
+    },
+    {
+      "case": "480p 3 s, reference audio 6 s",
+      "inputs": {
+        "prompt": "@cat slowly blinks. @audio1",
+        "images": [
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          }
+        ],
+        "audios": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3"
+        ],
+        "resolution": "480p",
+        "duration": 3
+      },
+      "price": 0.12,
+      "discounted_price": 0.12
+    },
+    {
+      "case": "480p 3 s, audio 6 s + wav 12 s",
+      "inputs": {
+        "prompt": "@cat slowly blinks.",
+        "images": [
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          }
+        ],
+        "audios": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/music-sample.wav"
+        ],
+        "resolution": "480p",
+        "duration": 3
+      },
+      "price": 0.12,
+      "discounted_price": 0.12
+    },
+    {
+      "case": "480p 3 s, cat video 3.0 s",
+      "inputs": {
+        "prompt": "@video1 motion.",
+        "videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+        ],
+        "resolution": "480p",
+        "duration": 3
+      },
+      "price": 0.24,
+      "discounted_price": 0.24,
+      "inputDurationSeconds": 3.0
+    },
+    {
+      "case": "720p default duration, cat video 3.0 s",
+      "inputs": {
+        "prompt": "@video1 motion.",
+        "videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+        ],
+        "resolution": "720p"
+      },
+      "price": 0.64,
+      "discounted_price": 0.64,
+      "inputDurationSeconds": 3.0
+    },
+    {
+      "case": "2k 3 s, cat video 3.0 s",
+      "inputs": {
+        "prompt": "@video1 motion.",
+        "videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+        ],
+        "resolution": "2k",
+        "duration": 3
+      },
+      "price": 1.8,
+      "discounted_price": 1.8,
+      "inputDurationSeconds": 3.0
+    },
+    {
+      "case": "480p 3 s, bars video 4.0 s",
+      "inputs": {
+        "prompt": "@video1 motion.",
+        "videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4"
+        ],
+        "resolution": "480p",
+        "duration": 3
+      },
+      "price": 0.28,
+      "discounted_price": 0.28,
+      "inputDurationSeconds": 4.0
+    },
+    {
+      "case": "480p 3 s, jump video 8.04 s",
+      "inputs": {
+        "prompt": "@video1 motion.",
+        "videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4"
+        ],
+        "resolution": "480p",
+        "duration": 3
+      },
+      "price": 0.48,
+      "discounted_price": 0.48,
+      "inputDurationSeconds": 8.04
+    },
+    {
+      "case": "480p 3 s, flower video 5.06 s",
+      "inputs": {
+        "prompt": "@video1 motion.",
+        "videos": [
+          "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+        ],
+        "resolution": "480p",
+        "duration": 3
+      },
+      "price": 0.36,
+      "discounted_price": 0.36,
+      "inputDurationSeconds": 5.06
+    },
+    {
+      "case": "480p 3 s, jump 8.04 s + flower 5.06 s (combined, then rounded)",
+      "inputs": {
+        "prompt": "@video1 @video2 motion.",
+        "videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+          "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+        ],
+        "resolution": "480p",
+        "duration": 3
+      },
+      "price": 0.68,
+      "discounted_price": 0.68,
+      "inputDurationSeconds": 13.1
+    },
+    {
+      "case": "480p 3 s, cat 3.0 s + bars 4.0 s",
+      "inputs": {
+        "prompt": "@video1 @video2 motion.",
+        "videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4"
+        ],
+        "resolution": "480p",
+        "duration": 3
+      },
+      "price": 0.4,
+      "discounted_price": 0.4,
+      "inputDurationSeconds": 7.0
+    },
+    {
+      "case": "480p 3 s, image + cat video + audio",
+      "inputs": {
+        "prompt": "@cat slowly blinks. @video1 @audio1",
+        "images": [
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          }
+        ],
+        "videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+        ],
+        "audios": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3"
+        ],
+        "resolution": "480p",
+        "duration": 3
+      },
+      "price": 0.24,
+      "discounted_price": 0.24,
+      "inputDurationSeconds": 3.0
+    },
+    {
+      "case": "480p 3 s, jump x3 (24.12 s)",
+      "inputs": {
+        "prompt": "@video1 motion.",
+        "videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4"
+        ],
+        "resolution": "480p",
+        "duration": 3
+      },
+      "price": 1.12,
+      "discounted_price": 1.12,
+      "inputDurationSeconds": 24.12
+    },
+    {
+      "case": "480p 3 s, jump x4 (32.16 s, over 30)",
+      "inputs": {
+        "prompt": "@video1 motion.",
+        "videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4"
+        ],
+        "resolution": "480p",
+        "duration": 3
+      },
+      "price": 1.32,
+      "discounted_price": 1.32,
+      "inputDurationSeconds": 32.16
+    },
+    {
+      "case": "480p 60 s, jump x5 (40.2 s, over 30)",
+      "inputs": {
+        "prompt": "@video1 motion.",
+        "videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4"
+        ],
+        "resolution": "480p",
+        "duration": 60
+      },
+      "price": 3.6,
+      "discounted_price": 3.6,
+      "inputDurationSeconds": 40.2
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "480p 3 s, prompt only (no reference)",
+      "inputs": {
+        "prompt": "A cat slowly blinks.",
+        "resolution": "480p",
+        "duration": 3
+      },
+      "price": 0.12,
+      "discounted_price": 0.12
+    },
+    {
+      "case": "empty body",
+      "inputs": {},
+      "price": 0.4,
+      "discounted_price": 0.4
+    },
+    {
+      "case": "off-enum aspect_ratio 2:1",
+      "inputs": {
+        "prompt": "@cat slowly blinks.",
+        "images": [
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          }
+        ],
+        "resolution": "480p",
+        "duration": 3,
+        "aspect_ratio": "2:1"
+      },
+      "price": 0.12,
+      "discounted_price": 0.12
+    },
+    {
+      "case": "unknown field image",
+      "inputs": {
+        "prompt": "@cat slowly blinks.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "480p",
+        "duration": 3
+      },
+      "price": 0.12,
+      "discounted_price": 0.12
+    },
+    {
+      "case": "31 reference images",
+      "inputs": {
+        "prompt": "@cat slowly blinks.",
+        "images": [
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          },
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          }
+        ],
+        "resolution": "480p",
+        "duration": 3
+      },
+      "price": 0.12,
+      "discounted_price": 0.12
+    },
+    {
+      "case": "6 reference audios",
+      "inputs": {
+        "prompt": "@cat slowly blinks.",
+        "images": [
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          }
+        ],
+        "audios": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3"
+        ],
+        "resolution": "480p",
+        "duration": 3
+      },
+      "price": 0.12,
+      "discounted_price": 0.12
+    },
+    {
+      "case": "prompt 20,001 characters",
+      "inputs": {
+        "images": [
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          }
+        ],
+        "resolution": "480p",
+        "duration": 3
+      },
+      "promptRepeat": {
+        "char": "a",
+        "count": 20001
+      },
+      "price": 0.12,
+      "discounted_price": 0.12
+    },
+    {
+      "case": "images as plain URL strings",
+      "inputs": {
+        "prompt": "@cat slowly blinks.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "480p",
+        "duration": 3
+      },
+      "price": 0.12,
+      "discounted_price": 0.12
+    }
+  ],
+  "rejected": [
+    {
+      "case": "6 reference videos (cat 3.0 s x6)",
+      "inputs": {
+        "prompt": "@video1 motion.",
+        "videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+        ],
+        "resolution": "480p",
+        "duration": 3
+      },
+      "status": 400,
+      "message": "field \"videos\" must contain at most 5 item(s), got array of length 6; please remove items",
+      "inputDurationSeconds": 18.0
+    },
+    {
+      "case": "off-enum resolution 4k",
+      "inputs": {
+        "prompt": "@cat slowly blinks.",
+        "images": [
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          }
+        ],
+        "resolution": "4k",
+        "duration": 3
+      },
+      "status": 400,
+      "message": "field \"resolution\" must be one of [\"480p\", \"720p\", \"1080p\", \"2k\"], got string \"4k\"; please use one of the allowed values"
+    },
+    {
+      "case": "duration 2",
+      "inputs": {
+        "prompt": "@cat slowly blinks.",
+        "images": [
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          }
+        ],
+        "resolution": "480p",
+        "duration": 2
+      },
+      "status": 400,
+      "message": "field \"duration\" must be at least 3, got number 2; please send a value within range"
+    },
+    {
+      "case": "duration 61",
+      "inputs": {
+        "prompt": "@cat slowly blinks.",
+        "images": [
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          }
+        ],
+        "resolution": "480p",
+        "duration": 61
+      },
+      "status": 400,
+      "message": "field \"duration\" must be at most 60, got number 61; please send a value within range"
+    },
+    {
+      "case": "duration 3.5",
+      "inputs": {
+        "prompt": "@cat slowly blinks.",
+        "images": [
+          {
+            "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+            "ref_name": "cat"
+          }
+        ],
+        "resolution": "480p",
+        "duration": 3.5
+      },
+      "status": 400,
+      "message": "field \"duration\" must be an integer, got number 3.5; please send an integer"
+    }
+  ],
+  "walletBeforeAndAfterQuotes": [7.753507, 7.753507]
+}

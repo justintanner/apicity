@@ -160,6 +160,14 @@ export default defineConfig({
         __dirname,
         "../packages/provider/agnes/src"
       ),
+      "@apicity/firecrawl/zod": path.resolve(
+        __dirname,
+        "../packages/provider/firecrawl/src/zod"
+      ),
+      "@apicity/firecrawl": path.resolve(
+        __dirname,
+        "../packages/provider/firecrawl/src"
+      ),
       "@apicity/s3/zod": path.resolve(
         __dirname,
         "../packages/provider/s3/src/zod"

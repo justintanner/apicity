@@ -48,6 +48,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     ["POST v1.videos"]
   ),
   ...rows(
+    "firecrawl",
+    {
+      kind: "free",
+      reason: "Team credit balance read; charges no credits",
+      source: {
+        url: "https://docs.firecrawl.dev/api-reference/endpoint/credit-usage",
+        asOf: "2026-12-16",
+      },
+    },
+    ["GET v2.team.creditUsage"]
+  ),
+  ...rows(
     "fal",
     {
       kind: "metered",

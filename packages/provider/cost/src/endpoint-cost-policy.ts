@@ -367,6 +367,15 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
       "provider is never cheap, so it sits below the prohibitive create",
   },
   {
+    match: {
+      provider: "firecrawl",
+      method: "GET",
+      dotPath: "v2.team.creditUsage",
+    },
+    tier: "cheap",
+    rationale: "Free team credit balance read; charges no credits",
+  },
+  {
     match: { provider: "alibaba" },
     tier: "expensive",
     rationale:

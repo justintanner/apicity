@@ -304,6 +304,12 @@ export const PROVIDERS: Record<string, ProviderSpec> = {
     importPath: "@apicity/agnes",
     factoryName: "createAgnes",
   },
+  firecrawl: {
+    envVar: "FIRECRAWL_API_KEY",
+    optionKey: "apiKey",
+    importPath: "@apicity/firecrawl",
+    factoryName: "createFirecrawl",
+  },
   thesportsdb: {
     envVar: "THESPORTSDB_API_KEY",
     optionKey: "apiKey",

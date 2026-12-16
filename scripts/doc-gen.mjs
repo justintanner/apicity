@@ -1129,6 +1129,14 @@ export const ENDPOINT_NOTES = new Map([
 
 const PROVIDER_NOTES = new Map([
   [
+    "firecrawl",
+    "Firecrawl team credits. `v2.team.creditUsage()` is free and reads the " +
+      "remaining and plan credits with the current billing period. " +
+      "Authentication uses `Authorization: Bearer`. Errors answer " +
+      "`{ success: false, error, code? }` and reject with `FirecrawlError`, " +
+      "which keeps the HTTP status, the upstream `code` and the body.",
+  ],
+  [
     "agnes",
     [
       "Agnes AI (Sapiens AI) serves its video models asynchronously:",
@@ -6742,6 +6750,9 @@ const PROVIDER_AUTH = {
     env: "AGNES_AI_API_KEY",
     showMiddleware: false,
   },
+  firecrawl: {
+    showMiddleware: false,
+  },
   s3: {
     showMiddleware: false,
   },
@@ -6808,6 +6819,7 @@ const PROVIDER_DOCS = {
     "https://ads.tiktok.com/creative/creativeCenter/trends/video",
   omkar: "https://www.omkar.cloud/tools/tiktok-scraper",
   agnes: "https://wiki.agnes-ai.com/en/docs/overview",
+  firecrawl: "https://docs.firecrawl.dev/api-reference/introduction",
   wavespeed: "https://wavespeed.ai/docs/rest-api",
   nunchux: "https://docs.nunchux.ai/credits-pricing",
   s3: "https://docs.aws.amazon.com/AmazonS3/latest/API/Welcome.html",
@@ -6858,6 +6870,9 @@ const DEP_NOTES = {
 const PROVIDER_DEP_NOTES = {
   agnes: {
     zod: "request schemas attached to endpoint methods as `.schema`",
+  },
+  firecrawl: {
+    zod: "reserved for request schemas; the credit usage read takes no parameters",
   },
   alibaba: {
     ws: "authenticated server WebSocket transport exported from `@apicity/alibaba/realtime`",

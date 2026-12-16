@@ -646,6 +646,65 @@ const pixverseV7Seconds = (p: Record<string, unknown>): number | undefined => {
     : undefined;
 };
 
+// PixVerse V7 reference-to-video on fal bills the output seconds plus the
+// reference videos' combined length, rounded up to the next whole second
+// (card read 2026-12-16). The request carries no clip lengths, so a non-empty
+// video_references takes its total from costHints.inputDurationSeconds; a
+// missing declaration, one above the published 30 s combined, or a
+// video_references that is not an array fails closed. Image and audio
+// references are free.
+const PIXVERSE_V7_MAX_REFERENCE_VIDEO_SECONDS = 30;
+const pixverseV7ReferenceVideoSeconds = (
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined => {
+  const refs = p.video_references;
+  if (refs === undefined || (Array.isArray(refs) && refs.length === 0))
+    return 0;
+  if (!Array.isArray(refs)) return undefined;
+  const declared = hintInputSeconds(hints);
+  return declared === undefined ||
+    declared > PIXVERSE_V7_MAX_REFERENCE_VIDEO_SECONDS
+    ? undefined
+    : declared;
+};
+const pixverseV7ReferenceSeconds = (
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined => {
+  const output = pixverseV7Seconds(p);
+  const refs = pixverseV7ReferenceVideoSeconds(p, hints);
+  return output === undefined || refs === undefined
+    ? undefined
+    : Math.ceil(output + refs);
+};
+// Names the reference-video problem only: an underivable output duration
+// keeps evaluatePerUnit's generic warning.
+const pixverseV7ReferenceWarn = (
+  p: Record<string, unknown>,
+  hints?: CostHints
+): string[] => {
+  const id = "fal 'pixverse/v7/reference-to-video'";
+  if (pixverseV7Seconds(p) === undefined) return [];
+  const refs = p.video_references;
+  if (refs === undefined || (Array.isArray(refs) && refs.length === 0))
+    return [];
+  if (!Array.isArray(refs))
+    return [
+      `${id}: video_references is not an array, so its seconds cannot be counted; pass the references as an array and their total length in costHints.inputDurationSeconds`,
+    ];
+  const declared = hintInputSeconds(hints);
+  if (declared === undefined)
+    return [
+      `${id}: video_references bill their combined seconds beside the output's, rounded up, and their length is not in the request; pass their total in costHints.inputDurationSeconds`,
+    ];
+  return declared > PIXVERSE_V7_MAX_REFERENCE_VIDEO_SECONDS
+    ? [
+        `${id}: ${declared} s of reference video exceeds the published 30 s combined`,
+      ]
+    : [];
+};
+
 // HappyWan edit-video bills the output, the source video and any extra
 // reference videos, every second at the output resolution's rate. The output
 // follows the source's length, so the source, declared in
@@ -3449,6 +3508,20 @@ export const fal: Record<string, ModelPricing> = {
     pixverseV7Seconds,
     "2026-12-16"
   ),
+  // PixVerse V7 reference-to-video, card read 2026-12-16: the text-to-video
+  // rates per billed second, audio included. Billed seconds are the output
+  // plus the reference videos' combined length, rounded up to the next whole
+  // second; reference images and audio are free. The card's example, 5 s out
+  // with 5 s of reference video at 720p, is $0.7104.
+  "pixverse/v7/reference-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: pixverseV7ReferenceSeconds,
+    warn: pixverseV7ReferenceWarn,
+    select: [resolutionTier("720p")],
+    rates: { "480p": 0.03552, "720p": 0.07104, "1080p": 0.14208, "2k": 0.2664 },
+    source: source("pixverse/v7/reference-to-video", "2026-12-16"),
+  },
   // The five-second 480p recording billed 5 units, matching the card rate.
   "pixelcut/looping-video": perSecondTiered(
     "pixelcut/looping-video",

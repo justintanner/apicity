@@ -686,6 +686,20 @@ describe("apicity frontier", () => {
         max: 0.267,
       }),
     });
+    // fal pixverse/v7/reference-to-video joined it at #1 (ac-vo7r3s).
+    expect(envelope.data).toContainEqual(
+      expect.objectContaining({
+        rank: 1,
+        model: "PixVerse V7",
+        provider: "fal",
+        dotPath: "pixverse.v7.referenceToVideo",
+        price: expect.objectContaining({
+          unit: "seconds",
+          min: 0.03552,
+          max: 0.2664,
+        }),
+      })
+    );
     // HappyWan entered r2v at #1 on 2026-12-14, on its t2v Elo (1197),
     // through its KIE ids with reference_task_type reference; PixVerse V7
     // moved it to #2.

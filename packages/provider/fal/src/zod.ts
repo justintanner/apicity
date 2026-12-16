@@ -16439,6 +16439,84 @@ export type FalPixverseV7ImageToVideoParsedRequest = z.output<
   typeof FalPixverseV7ImageToVideoRequestSchema
 >;
 
+const FalPixverseV7RefNameSchema = z
+  .string()
+  .nullable()
+  .describe(
+    "A unique name for this reference. Use @ref_name in the prompt to refer to it."
+  )
+  .optional();
+
+// Docs: https://fal.ai/models/pixverse/v7/reference-to-video/api
+// The prompt calls each reference by @ref_name. The card asks for at least one
+// image or video reference and the OpenAPI marks every list optional, so that
+// rule stays prose. aspect_ratio adds "auto" (the default); the other settings
+// match text-to-video.
+export const FalPixverseV7ReferenceToVideoRequestSchema =
+  FalPixverseV7TextToVideoRequestSchema.extend({
+    prompt: z
+      .string()
+      .describe(
+        "The role of each reference, called by @ref_name. The card limits it to 20,000 characters."
+      ),
+    aspect_ratio: z
+      .enum(["auto", "16:9", "4:3", "3:2", "21:9", "1:1", "9:16", "3:4", "2:3"])
+      .default("auto")
+      .describe("Output aspect ratio. Auto lets the model choose."),
+    image_references: z
+      .array(
+        z.object({
+          image_url: z.string().describe("URL of the reference image."),
+          ref_name: FalPixverseV7RefNameSchema,
+        })
+      )
+      .max(30)
+      .optional()
+      .describe(
+        "Up to 30 reference images. Provide at least one image or video reference."
+      ),
+    video_references: z
+      .array(
+        z.object({
+          video_url: z
+            .string()
+            .describe(
+              "URL of the reference video: MP4 or MOV, 3 to 30 seconds, at most 1920 px per side and 50 MB."
+            ),
+          ref_name: FalPixverseV7RefNameSchema,
+        })
+      )
+      .max(5)
+      .optional()
+      .describe(
+        "Up to 5 reference videos, each at least 3 seconds and 30 seconds combined. Their seconds bill beside the output's."
+      ),
+    audio_references: z
+      .array(
+        z.object({
+          audio_url: z
+            .string()
+            .describe(
+              "URL of the reference audio: MP3, M4A or WAV, 3 to 30 seconds, at most 15 MB."
+            ),
+          ref_name: FalPixverseV7RefNameSchema,
+        })
+      )
+      .max(5)
+      .optional()
+      .describe(
+        "Up to 5 reference audio clips, each at least 3 seconds and 30 seconds combined."
+      ),
+  });
+export type FalPixverseV7ReferenceToVideoRequest = z.input<
+  typeof FalPixverseV7ReferenceToVideoRequestSchema
+>;
+export type FalPixverseV7ReferenceToVideoRequestInput =
+  FalPixverseV7ReferenceToVideoRequest;
+export type FalPixverseV7ReferenceToVideoParsedRequest = z.output<
+  typeof FalPixverseV7ReferenceToVideoRequestSchema
+>;
+
 // MiniMax H3 Max VHS styled text-to-video
 export const FalMinimaxH3MaxStylesVhsRequestSchema = z
   .object({
@@ -22462,6 +22540,7 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "pixverse/music-video/vibemv": FalPixverseMusicVideoVibemvRequestSchema,
   "pixverse/v7/text-to-video": FalPixverseV7TextToVideoRequestSchema,
   "pixverse/v7/image-to-video": FalPixverseV7ImageToVideoRequestSchema,
+  "pixverse/v7/reference-to-video": FalPixverseV7ReferenceToVideoRequestSchema,
   "pixelcut/looping-video": FalPixelcutLoopingVideoRequestSchema,
   "xai/grok-voice": FalXaiGrokVoiceRequestSchema,
   "fal-ai/flux-3-action/so101": FalFlux3ActionSo101RequestSchema,

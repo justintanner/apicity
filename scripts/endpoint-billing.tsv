@@ -807,6 +807,7 @@ fal	openrouter.router.decisions	POST	metered	units	fal dynamic list: priced afte
 fal	pixelcut.loopingVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	pixverse.musicVideo.vibemv	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	pixverse.v7.imageToVideo	POST	metered	seconds		https://fal.ai/models/pixverse/v7/image-to-video	2026-12-16
+fal	pixverse.v7.referenceToVideo	POST	metered	seconds		https://fal.ai/models/pixverse/v7/reference-to-video	2026-12-16
 fal	pixverse.v7.textToVideo	POST	metered	seconds		https://fal.ai/models/pixverse/v7/text-to-video	2026-12-15
 fal	qwenImage	POST	metered	megapixels		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	qwenImage.edit	POST	metered	megapixels		https://api.fal.ai/v1/models/pricing	2026-11-04

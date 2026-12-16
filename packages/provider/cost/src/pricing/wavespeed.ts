@@ -943,6 +943,35 @@ export const wavespeed: Record<string, ModelPricing> = {
     warn: referenceVideosWarn("alibaba/happywan/reference-to-video"),
     source: source("alibaba/happywan/reference-to-video", "2026-12-16"),
   },
+  // base_price 140000 micros, min_price 70000, discount_rate 95 on
+  // 2026-12-16 (formula_shape d24bd6ff076e05d5, price inputs duration,
+  // reference_videos and resolution). Its llms.txt bills the output seconds
+  // plus 0.6 times the reference videos' combined length, rounded up after
+  // summing and capped at 45 s, at list 0.07/0.14/0.28 USD per second at
+  // 480p/720p/1080p. 24 free quotes the same day agree: 8.04 s + 5.06 s of
+  // reference video bill 14 s at 0.6x (8.4 billed seconds; 0.728 USD with
+  // 2 s output at 480p), 8.04 s alone quotes 0.517999 vs 0.518, and 48.24 s
+  // bill the 45 s cap (29 billed seconds; 2.03 USD with 2 s output at 480p).
+  // Reference images, reference audio, aspect ratio and audio do not change
+  // the price.
+  "alibaba/happywan-prime/reference-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (p, hints) => {
+      const output = requestedSeconds(5)(p);
+      if (output === undefined || !hasItems(p, "reference_videos")) {
+        return output;
+      }
+      const reference = sourceSeconds(45)(hints);
+      return reference === undefined ? undefined : output + 0.6 * reference;
+    },
+    select: [
+      { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
+    ],
+    rates: { "480p": 0.07, "720p": 0.14, "1080p": 0.28 },
+    warn: referenceVideosWarn("alibaba/happywan-prime/reference-to-video"),
+    source: source("alibaba/happywan-prime/reference-to-video", "2026-12-16"),
+  },
   // base_price 100000 micros, discount_rate 100 on 2026-11-02. Formula:
   //   {"total_price": ($source := $min([$ceil(get_duration(video, min=1,
   //   max=15, total=15)), 15]); $output := $min([duration ? duration :

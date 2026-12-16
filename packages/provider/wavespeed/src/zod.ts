@@ -1165,6 +1165,19 @@ export const WaveSpeedAlibabaHappywanReferenceToVideoRequestSchema = z
     { message: "Supply at least one reference image, video or audio clip." }
   );
 
+// alibaba/happywan-prime/reference-to-video publishes the same Input schema as
+// alibaba/happywan/reference-to-video (/center/default/api/v1/model_schema,
+// read 2026-12-16), so it reuses that shape and the same reference rule.
+export const WaveSpeedAlibabaHappywanPrimeReferenceToVideoRequestSchema = z
+  .object(WaveSpeedAlibabaHappywanReferenceToVideoRequestSchema.shape)
+  .refine(
+    ({ reference_images, reference_videos, reference_audios }) =>
+      [reference_images, reference_videos, reference_audios].some(
+        (list) => (list?.length ?? 0) > 0
+      ),
+    { message: "Supply at least one reference image, video or audio clip." }
+  );
+
 // alibaba/wan-3.0/video-edit, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02).
 export const WaveSpeedAlibabaWan3p0VideoEditRequestSchema = z.object({

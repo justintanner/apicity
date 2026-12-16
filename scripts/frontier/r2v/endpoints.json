@@ -56,6 +56,12 @@
       "dotPath": "api.v3.alibaba.happywan.referenceToVideo",
       "pricingKey": "alibaba/happywan/reference-to-video",
       "note": "WaveSpeed renders 2-45 s from reference images, videos and audio at 480p, 720p or 1080p, billed per output second plus the combined reference video length, rounded up, by resolution."
+    },
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.alibaba.happywanPrime.referenceToVideo",
+      "pricingKey": "alibaba/happywan-prime/reference-to-video",
+      "note": "WaveSpeed's faster Prime tier takes the same reference images, videos and audio, billed per output second plus 60% of the combined reference video length, rounded up, by resolution."
     }
   ],
   "Wan 3.0": [

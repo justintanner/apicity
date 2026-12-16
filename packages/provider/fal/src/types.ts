@@ -5913,6 +5913,14 @@ export interface FalRunAlibabaHappyWanUsPrimeNamespace {
   ) => Promise<FalAlibabaHappyWanImageToVideoResponse>) & {
     schema: ApicitySchema<FalAlibabaHappyWanReferenceToVideoRequest>;
   };
+  // Prime US extend-video shares the HappyWan extend-video input and
+  // HappyWanOutput: the new segment only, and its duration.
+  extendVideo: ((
+    params: FalAlibabaHappyWanExtendVideoRequest,
+    signal?: AbortSignal
+  ) => Promise<FalAlibabaHappyWanImageToVideoResponse>) & {
+    schema: ApicitySchema<FalAlibabaHappyWanExtendVideoRequest>;
+  };
 }
 
 export interface FalRunAlibabaHappyWanUsNamespace {

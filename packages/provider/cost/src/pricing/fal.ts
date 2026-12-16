@@ -5237,6 +5237,29 @@ export const fal: Record<string, ModelPricing> = {
     rates: { "480p": 0.068, "720p": 0.14, "1080p": 0.28 },
     source: source("alibaba/happy-wan/prime/extend-video", "2026-12-16"),
   },
+  // HappyWan Prime US extend-video, card read 2026-12-16: the same list rates
+  // and offer as Prime extend-video, with inference in the US region. The new
+  // segment at $0.068/$0.14/$0.28 per second at 480p/720p/1080p (default
+  // 1080p), and the source plus any extra reference video at the input rates
+  // of $0.0408/$0.084/$0.168 for the output resolution. The card's example,
+  // a 10 s source extended by 5 s at 1080p, costs $3.08. The card offers 50%
+  // off until 2027-01-14 00:00 UTC. The recorded 480p, 2 s extension of the
+  // 3.000 s cat clip returned a 2.041667 s segment and billed
+  // x-fal-billable-units 5.168, the same as Prime: 2 s out at 1.36 units a
+  // second plus 3 s in at 0.816, in $0.025 units under the offer, $0.1292.
+  "alibaba/happy-wan/us/prime/extend-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: happyWanPrimeExtendOutputSeconds,
+    extra: happyWanPrimeExtendInputUsd,
+    warn: happyWanExtendWarn(
+      "alibaba/happy-wan/us/prime/extend-video",
+      "the input rate"
+    ),
+    select: [resolutionTier("1080p")],
+    rates: { "480p": 0.068, "720p": 0.14, "1080p": 0.28 },
+    source: source("alibaba/happy-wan/us/prime/extend-video", "2026-12-16"),
+  },
 
   // Wan 3.0 and Wan 3.0 Prime, cards read 2026-10-29. Base is
   // $0.05/$0.10/$0.20 and Prime is $0.068/$0.14/$0.28 at 480p/720p/1080p.

@@ -131,6 +131,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
     "blackforestlabs/flux-3.1/fast/edit-image",
   "fal POST blackforestlabs.flux3p1.fast.imageToVideo":
     "blackforestlabs/flux-3.1/fast/image-to-video",
+  "fal POST blackforestlabs.flux3p1.fast.referenceToVideo":
+    "blackforestlabs/flux-3.1/fast/reference-to-video",
   "fal POST blackforestlabs.flux3p1.fast.textToImage":
     "blackforestlabs/flux-3.1/fast/text-to-image",
   "fal POST blackforestlabs.flux3p1.fast.textToVideo":

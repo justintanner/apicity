@@ -28,6 +28,7 @@ wavespeed	api.v3.blackForestLabs.flux3p1Video.videoEdit	POST	https://api.wavespe
 wavespeed	api.v3.xAi.grokImagineVideoV1p5.imageToVideo	POST	https://api.wavespeed.ai/api/v3/x-ai/grok-imagine-video-v1.5/image-to-video	https://wavespeed.ai/models/x-ai/grok-imagine-video-v1.5/image-to-video
 wavespeed	api.v3.alibaba.happyhorse1p1.imageToVideo	POST	https://api.wavespeed.ai/api/v3/alibaba/happyhorse-1.1/image-to-video	https://wavespeed.ai/models/alibaba/happyhorse-1.1/image-to-video
 wavespeed	api.v3.alibaba.happywan.imageToVideo	POST	https://api.wavespeed.ai/api/v3/alibaba/happywan/image-to-video	https://wavespeed.ai/models/alibaba/happywan/image-to-video
+wavespeed	api.v3.alibaba.happywan.imageToVideoSpicy	POST	https://api.wavespeed.ai/api/v3/alibaba/happywan/image-to-video-spicy	https://wavespeed.ai/models/alibaba/happywan/image-to-video-spicy
 wavespeed	api.v3.alibaba.happywanPrime.imageToVideo	POST	https://api.wavespeed.ai/api/v3/alibaba/happywan-prime/image-to-video	https://wavespeed.ai/models/alibaba/happywan-prime/image-to-video
 wavespeed	api.v3.alibaba.happywan.videoEdit	POST	https://api.wavespeed.ai/api/v3/alibaba/happywan/video-edit	https://wavespeed.ai/models/alibaba/happywan/video-edit
 wavespeed	api.v3.alibaba.happywanPrime.videoEdit	POST	https://api.wavespeed.ai/api/v3/alibaba/happywan-prime/video-edit	https://wavespeed.ai/models/alibaba/happywan-prime/video-edit

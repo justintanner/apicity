@@ -1023,6 +1023,52 @@ export const WaveSpeedAlibabaHappywanPrimeImageToVideoRequestSchema = z
     message: "Supply image, last_image or both.",
   });
 
+// alibaba/happywan/image-to-video-spicy, from WaveSpeed's published schema
+// (/center/default/api/v1/model_schema, read 2026-12-16). Unlike the plain
+// route, image is required and prompt is optional.
+export const WaveSpeedAlibabaHappywanImageToVideoSpicyRequestSchema = z.object({
+  image: z
+    .string()
+    .min(1)
+    .describe("First frame: a public URL or Base64-encoded image."),
+  prompt: z
+    .string()
+    .optional()
+    .describe(
+      "Optional prompt describing the scene, action, camera movement and mood."
+    ),
+  last_image: z
+    .string()
+    .min(1)
+    .optional()
+    .describe(
+      "Optional last frame: a public URL or Base64-encoded image to guide the end of the clip."
+    ),
+  resolution: z
+    .enum(["480p", "720p", "1080p"])
+    .optional()
+    .describe("Resolution of the video. WaveSpeed default: `720p`."),
+  aspect_ratio: z
+    .enum(["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"])
+    .optional()
+    .describe(
+      "Aspect ratio of the video. Without one, it follows the input image."
+    ),
+  duration: z
+    .number()
+    .int()
+    .min(2)
+    .max(45)
+    .optional()
+    .describe("Length of the video in seconds, 2-45. WaveSpeed default: 5."),
+  generate_audio: z
+    .boolean()
+    .optional()
+    .describe(
+      "Generate an audio track. WaveSpeed default: true. Audio does not change the price."
+    ),
+});
+
 // alibaba/happywan/video-edit, from WaveSpeed's published schema
 // (/center/default/api/v1/model_schema, read 2026-12-15). The output follows
 // the input's length: there is no duration field.

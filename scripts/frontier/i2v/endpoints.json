@@ -47,6 +47,12 @@
     },
     {
       "provider": "wavespeed",
+      "dotPath": "api.v3.alibaba.happywan.imageToVideoSpicy",
+      "pricingKey": "alibaba/happywan/image-to-video-spicy",
+      "note": "WaveSpeed's spicy HappyWan image-to-video variant (required first frame, optional prompt and last frame, 2-45 s at 480p, 720p or 1080p), billed per output second by resolution."
+    },
+    {
+      "provider": "wavespeed",
       "dotPath": "api.v3.alibaba.happywanPrime.imageToVideo",
       "pricingKey": "alibaba/happywan-prime/image-to-video",
       "note": "WaveSpeed's HappyWan Prime, the faster version, with the same frame, duration and resolution choices, billed per output second by resolution."

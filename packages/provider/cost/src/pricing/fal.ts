@@ -1474,6 +1474,22 @@ const FLUX_3P1_FAST_VIDEO_RATES: Record<string, number> = {
   "2160p": 0.39,
 };
 
+// FLUX 3.1 Video Fast reference-to-video list rates per output second, from
+// its card read 2026-12-16: a cent or more above fast text-to-video at each
+// tier. The card says the price depends only on the resolution and the video
+// length, and reference images, videos and audio are not billed. It offers the
+// same 50% off until 2026-12-23 08:00 UTC, then 25% off until 2027-01-06
+// 08:00 UTC, and GET /v1/models/pricing reported the discounted $0.055 per
+// second the same day. The recorded 720p, 5 s call from one reference image
+// billed x-fal-billable-units 5 at that $0.055, $0.275, half of list under
+// the offer.
+const FLUX_3P1_FAST_REFERENCE_VIDEO_RATES: Record<string, number> = {
+  "720p": 0.11,
+  "1080p": 0.21,
+  "1440p": 0.28,
+  "2160p": 0.42,
+};
+
 // GPT Image 1.5 prices per image on a quality × size grid. `quality`
 // defaults to "high"; the generation endpoint defaults `image_size` to
 // 1024x1024 while the edit endpoint defaults it to "auto", which has no
@@ -4962,6 +4978,16 @@ export const fal: Record<string, ModelPricing> = {
     "blackforestlabs/flux-3.1/fast/image-to-video",
     [resolutionTier("720p")],
     FLUX_3P1_FAST_VIDEO_RATES,
+    flux3Seconds,
+    "2026-12-16"
+  ),
+  // Fast reference-to-video bills the output seconds only, at its own rates;
+  // the reference lists do not change the price. The same "auto" duration
+  // default needs costHints.durationSeconds.
+  "blackforestlabs/flux-3.1/fast/reference-to-video": perSecondTiered(
+    "blackforestlabs/flux-3.1/fast/reference-to-video",
+    [resolutionTier("720p")],
+    FLUX_3P1_FAST_REFERENCE_VIDEO_RATES,
     flux3Seconds,
     "2026-12-16"
   ),

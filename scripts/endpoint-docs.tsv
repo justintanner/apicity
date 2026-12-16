@@ -1852,6 +1852,7 @@ fal	blackforestlabs.flux3.textToImage	POST	https://fal.run/blackforestlabs/flux-
 fal	blackforestlabs.flux3p1.editImage	POST	https://fal.run/blackforestlabs/flux-3.1/edit-image	https://fal.ai/models/blackforestlabs/flux-3.1/edit-image/api
 fal	blackforestlabs.flux3p1.fast.editImage	POST	https://fal.run/blackforestlabs/flux-3.1/fast/edit-image	https://fal.ai/models/blackforestlabs/flux-3.1/fast/edit-image/api
 fal	blackforestlabs.flux3p1.fast.imageToVideo	POST	https://fal.run/blackforestlabs/flux-3.1/fast/image-to-video	https://fal.ai/models/blackforestlabs/flux-3.1/fast/image-to-video/api
+fal	blackforestlabs.flux3p1.fast.referenceToVideo	POST	https://fal.run/blackforestlabs/flux-3.1/fast/reference-to-video	https://fal.ai/models/blackforestlabs/flux-3.1/fast/reference-to-video/api
 fal	blackforestlabs.flux3p1.fast.textToImage	POST	https://fal.run/blackforestlabs/flux-3.1/fast/text-to-image	https://fal.ai/models/blackforestlabs/flux-3.1/fast/text-to-image/api
 fal	blackforestlabs.flux3p1.fast.textToVideo	POST	https://fal.run/blackforestlabs/flux-3.1/fast/text-to-video	https://fal.ai/models/blackforestlabs/flux-3.1/fast/text-to-video/api
 fal	blackforestlabs.flux3p1.imageToVideo	POST	https://fal.run/blackforestlabs/flux-3.1/image-to-video	https://fal.ai/models/blackforestlabs/flux-3.1/image-to-video/api

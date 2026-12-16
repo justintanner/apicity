@@ -5224,6 +5224,31 @@ export type FalFlux3p1ReferenceToVideoParsedRequest = z.output<
 >;
 
 // ---------------------------------------------------------------------------
+// Black Forest Labs FLUX 3.1 Video Fast reference-to-video
+// ---------------------------------------------------------------------------
+
+// Queue OpenAPI read 2026-12-16
+// (sha256 5165c7c11056591ba787e00b59591455090f6d1081edcdf19d8d176d0bccb802):
+// the same fields, defaults, field order and enums as the Quality
+// reference-to-video input. Free 422 probes the same day matched Quality's:
+// an empty or whitespace-only prompt is refused, each reference list
+// (image_urls, video_urls, audio_urls) enforces its 8-item cap and string
+// items while cross-list totals (0, 9, or 24) draw no field error beside the
+// guard's, the enums and integer safety_tolerance 0..4 are enforced, and
+// unknown keys are ignored.
+// Docs: https://fal.ai/models/blackforestlabs/flux-3.1/fast/reference-to-video/api
+export const FalFlux3p1FastReferenceToVideoRequestSchema =
+  FalFlux3p1ReferenceToVideoRequestSchema;
+export type FalFlux3p1FastReferenceToVideoRequest = z.input<
+  typeof FalFlux3p1FastReferenceToVideoRequestSchema
+>;
+export type FalFlux3p1FastReferenceToVideoRequestInput =
+  FalFlux3p1FastReferenceToVideoRequest;
+export type FalFlux3p1FastReferenceToVideoParsedRequest = z.output<
+  typeof FalFlux3p1FastReferenceToVideoRequestSchema
+>;
+
+// ---------------------------------------------------------------------------
 // Black Forest Labs FLUX 3.1 Image (Quality) edit-image
 // ---------------------------------------------------------------------------
 
@@ -22844,6 +22869,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
     FalFlux3p1FastEditImageRequestSchema,
   "blackforestlabs/flux-3.1/fast/image-to-video":
     FalFlux3p1FastImageToVideoRequestSchema,
+  "blackforestlabs/flux-3.1/fast/reference-to-video":
+    FalFlux3p1FastReferenceToVideoRequestSchema,
   "blackforestlabs/flux-3.1/fast/text-to-image":
     FalFlux3p1FastTextToImageRequestSchema,
   "blackforestlabs/flux-3.1/fast/text-to-video":

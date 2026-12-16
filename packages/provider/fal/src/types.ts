@@ -632,6 +632,9 @@ export type {
   FalFlux3p1FastImageToVideoRequest,
   FalFlux3p1FastImageToVideoRequestInput,
   FalFlux3p1FastImageToVideoParsedRequest,
+  FalFlux3p1FastReferenceToVideoRequest,
+  FalFlux3p1FastReferenceToVideoRequestInput,
+  FalFlux3p1FastReferenceToVideoParsedRequest,
   FalFlux3p1FastTextToImageParams,
   FalFlux3p1FastTextToImageRequest,
   FalFlux3p1FastTextToImageRequestInput,
@@ -1288,6 +1291,7 @@ import type {
   FalFlux3p1EditImageRequest,
   FalFlux3p1FastEditImageRequest,
   FalFlux3p1FastImageToVideoRequest,
+  FalFlux3p1FastReferenceToVideoRequest,
   FalFlux3p1FastTextToImageRequest,
   FalFlux3p1FastTextToVideoRequest,
   FalFlux3p1ImageToVideoRequest,
@@ -4758,6 +4762,8 @@ export type FalFlux3p1FastTextToVideoResponse = FalFlux3p1VideoResponse;
 
 export type FalFlux3p1FastImageToVideoResponse = FalFlux3p1VideoResponse;
 
+export type FalFlux3p1FastReferenceToVideoResponse = FalFlux3p1VideoResponse;
+
 export interface FalRunFlux3p1FastNamespace {
   editImage: ((
     params: FalFlux3p1FastEditImageRequest,
@@ -4770,6 +4776,12 @@ export interface FalRunFlux3p1FastNamespace {
     signal?: AbortSignal
   ) => Promise<FalFlux3p1FastImageToVideoResponse>) & {
     schema: ApicitySchema<FalFlux3p1FastImageToVideoRequest>;
+  };
+  referenceToVideo: ((
+    params: FalFlux3p1FastReferenceToVideoRequest,
+    signal?: AbortSignal
+  ) => Promise<FalFlux3p1FastReferenceToVideoResponse>) & {
+    schema: ApicitySchema<FalFlux3p1FastReferenceToVideoRequest>;
   };
   textToImage: ((
     params: FalFlux3p1FastTextToImageRequest,

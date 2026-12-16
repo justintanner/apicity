@@ -393,6 +393,8 @@ import {
   FalFlux3p1FastEditImageResponse,
   FalFlux3p1FastImageToVideoRequest,
   FalFlux3p1FastImageToVideoResponse,
+  FalFlux3p1FastReferenceToVideoRequest,
+  FalFlux3p1FastReferenceToVideoResponse,
   FalFlux3p1FastTextToImageRequest,
   FalFlux3p1FastTextToImageResponse,
   FalFlux3p1FastTextToVideoRequest,
@@ -940,6 +942,7 @@ import {
   FalFlux3p1EditImageRequestSchema,
   FalFlux3p1FastEditImageRequestSchema,
   FalFlux3p1FastImageToVideoRequestSchema,
+  FalFlux3p1FastReferenceToVideoRequestSchema,
   FalFlux3p1FastTextToImageRequestSchema,
   FalFlux3p1FastTextToVideoRequestSchema,
   FalFlux3p1ImageToVideoRequestSchema,
@@ -1857,6 +1860,18 @@ export function createFal(opts: FalOptions): FalProvider {
     "POST",
     "/blackforestlabs/flux-3.1/fast/image-to-video",
     FalFlux3p1FastImageToVideoRequestSchema,
+    { base: runBaseURL }
+  );
+
+  // POST https://fal.run/blackforestlabs/flux-3.1/fast/reference-to-video
+  // Docs: https://fal.ai/models/blackforestlabs/flux-3.1/fast/reference-to-video/api
+  const blackforestlabsFlux3p1FastReferenceToVideo = jsonBody<
+    FalFlux3p1FastReferenceToVideoRequest,
+    FalFlux3p1FastReferenceToVideoResponse
+  >(
+    "POST",
+    "/blackforestlabs/flux-3.1/fast/reference-to-video",
+    FalFlux3p1FastReferenceToVideoRequestSchema,
     { base: runBaseURL }
   );
 
@@ -6225,6 +6240,9 @@ export function createFal(opts: FalOptions): FalProvider {
           // POST https://fal.run/blackforestlabs/flux-3.1/fast/image-to-video
           // Docs: https://fal.ai/models/blackforestlabs/flux-3.1/fast/image-to-video/api
           imageToVideo: blackforestlabsFlux3p1FastImageToVideo,
+          // POST https://fal.run/blackforestlabs/flux-3.1/fast/reference-to-video
+          // Docs: https://fal.ai/models/blackforestlabs/flux-3.1/fast/reference-to-video/api
+          referenceToVideo: blackforestlabsFlux3p1FastReferenceToVideo,
           // POST https://fal.run/blackforestlabs/flux-3.1/fast/text-to-image
           // Docs: https://fal.ai/models/blackforestlabs/flux-3.1/fast/text-to-image/api
           textToImage: blackforestlabsFlux3p1FastTextToImage,

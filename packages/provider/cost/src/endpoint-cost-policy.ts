@@ -376,6 +376,14 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     rationale: "Free team credit balance read; charges no credits",
   },
   {
+    match: { provider: "firecrawl", method: "POST", dotPath: "v2.scrape" },
+    tier: "expensive",
+    rationale:
+      "Alexandria tools bill Firecrawl credits per call, up to 200 for a " +
+      "100-job Hirebase page and 168 for a salary benchmark; a credit's USD " +
+      "value depends on the plan",
+  },
+  {
     match: { provider: "alibaba" },
     tier: "expensive",
     rationale:

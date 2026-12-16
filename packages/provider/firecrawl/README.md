@@ -5,13 +5,13 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue?logo=typescript&logoColor=white)](tsconfig.json)
 [![docs](https://img.shields.io/badge/docs-docs.firecrawl.dev-blue)](https://docs.firecrawl.dev/api-reference/introduction)
 
-Firecrawl API provider: team credit usage.
+Firecrawl API provider: Alexandria data tools such as Hirebase live job search, and team credit usage.
 
-Firecrawl team credits. `v2.team.creditUsage()` is free and reads the remaining and plan credits with the current billing period. Authentication uses `Authorization: Bearer`. Errors answer `{ success: false, error, code? }` and reject with `FirecrawlError`, which keeps the HTTP status, the upstream `code` and the body.
+Firecrawl bills credits, not dollars. `v2.scrape` runs Alexandria data tools in its `alexandria` form: one `{ provider, capability, options }` call, or a batch of up to 20, each billing its tool's listed credits. Hirebase `jobs/search` finds live job postings at 2 credits per job returned, so `limit` caps the charge; an empty page costs nothing. `data.alexandria` holds one result per call, in order, and `data.creditsCost` the credits billed. The URL form of `v2.scrape` is not modelled yet. `v2.team.creditUsage()` reads the remaining and plan credits for free. Authentication uses `Authorization: Bearer`. Errors answer `{ success: false, error, code? }` and reject with `FirecrawlError`, which keeps the HTTP status, the upstream `code` (`unknown_capability`, `insufficient_credits`) and the body.
 
 Runtime dependencies:
 
-- `zod@^4.6.6` — reserved for request schemas; the credit usage read takes no parameters
+- `zod@^4.6.6` — request schemas attached to endpoint methods as `.schema`
 
 ## Installation
 
@@ -31,7 +31,32 @@ const firecrawl = createFirecrawl({ apiKey: process.env.FIRECRAWL_API_KEY! });
 
 ## API Reference
 
-1 endpoint across 1 group. Each method mirrors an upstream URL path.
+2 endpoints across 2 groups. Each method mirrors an upstream URL path.
+
+### scrape
+
+<details>
+<summary><code>POST</code> <b><code>firecrawl.v2.scrape</code></b></summary>
+
+<code>POST https://api.firecrawl.dev/v2/scrape</code>
+
+Cost tier: <code>expensive</code>
+
+[Upstream docs ↗](https://docs.firecrawl.dev/api-reference/endpoint/scrape)
+
+```typescript
+const res = await firecrawl.v2.scrape({
+  alexandria: {
+    provider: "hirebase",
+    capability: "jobs/search",
+    options: { job_titles: ["Data Engineer"], limit: 1 },
+  },
+});
+```
+
+Source: [`packages/provider/firecrawl/src/firecrawl.ts`](src/firecrawl.ts)
+
+</details>
 
 ### team
 

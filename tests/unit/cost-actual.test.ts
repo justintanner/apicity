@@ -133,6 +133,7 @@ describe("extractActual reads every field in the survey's map", () => {
         "anthropic",
         "elevenlabs",
         "fal",
+        "firecrawl",
         "fireworks",
         "google",
         "kie",

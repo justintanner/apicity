@@ -5,6 +5,7 @@ import {
   createFirecrawl,
   isFirecrawlErrorBody,
 } from "@apicity/firecrawl";
+import { FirecrawlV2ScrapeRequestSchema } from "@apicity/firecrawl/zod";
 
 interface CapturedRequest {
   url: string;
@@ -205,5 +206,137 @@ describe("isFirecrawlErrorBody", () => {
     expect(isFirecrawlErrorBody({ error: "no success flag" })).toBe(false);
     expect(isFirecrawlErrorBody(null)).toBe(false);
     expect(isFirecrawlErrorBody("error")).toBe(false);
+  });
+});
+
+const JOBS_SEARCH = {
+  provider: "hirebase",
+  capability: "jobs/search",
+  options: { job_titles: ["Data Engineer"], limit: 1 },
+};
+
+const SCRAPE_ANSWER = {
+  success: true,
+  scrape_id: "scrape-1",
+  data: {
+    alexandria: [
+      {
+        provider: "hirebase",
+        capability: "jobs/search",
+        creditsCost: 2,
+        data: { jobs: [{ _id: "job-1", job_title: "Data Engineer" }] },
+        records: 1,
+      },
+    ],
+    creditsCost: 2,
+  },
+};
+
+describe("firecrawl v2.scrape", () => {
+  it("posts the alexandria body as JSON with the key as a Bearer token", async () => {
+    const { requests, fetch } = capture(() => jsonResponse(SCRAPE_ANSWER));
+    const firecrawl = createFirecrawl({ apiKey: "fc-key", fetch });
+
+    await expect(
+      firecrawl.v2.scrape({ alexandria: JOBS_SEARCH })
+    ).resolves.toEqual(SCRAPE_ANSWER);
+
+    expect(requests).toHaveLength(1);
+    expect(requests[0].url).toBe("https://api.firecrawl.dev/v2/scrape");
+    expect(requests[0].init.method).toBe("POST");
+    expect(requests[0].init.headers).toEqual({
+      Authorization: "Bearer fc-key",
+      "Content-Type": "application/json",
+    });
+    expect(JSON.parse(String(requests[0].init.body))).toEqual({
+      alexandria: JOBS_SEARCH,
+    });
+  });
+
+  it("keeps a failed call's error inside a successful answer", async () => {
+    const answer = {
+      success: true,
+      scrape_id: "scrape-2",
+      data: {
+        alexandria: [
+          {
+            provider: "hirebase",
+            capability: "jobs/get",
+            creditsCost: 0,
+            error: { code: "not_found", message: "No such job", status: 404 },
+          },
+        ],
+        creditsCost: 0,
+      },
+    };
+    const { fetch } = capture(() => jsonResponse(answer));
+    const response = await createFirecrawl({
+      apiKey: "fc-key",
+      fetch,
+    }).v2.scrape({
+      alexandria: [
+        {
+          provider: "hirebase",
+          capability: "jobs/get",
+          options: { job_id: "x" },
+        },
+      ],
+    });
+    const [result] = response.data.alexandria;
+    if (result.error === undefined) throw new Error("expected a failed call");
+    expect(result.error.code).toBe("not_found");
+    expect(result.creditsCost).toBe(0);
+  });
+
+  it("rejects an unknown capability with its upstream code", async () => {
+    const body = {
+      success: false,
+      error: 'Unknown capability "jobs/not-a-tool" on hirebase.',
+      code: "unknown_capability",
+    };
+    const { fetch } = capture(() => jsonResponse(body, 404));
+    await expect(
+      createFirecrawl({ apiKey: "fc-key", fetch }).v2.scrape({
+        alexandria: { provider: "hirebase", capability: "jobs/not-a-tool" },
+      })
+    ).rejects.toMatchObject({ status: 404, code: "unknown_capability", body });
+  });
+
+  it("exposes the request schema on the endpoint", () => {
+    const firecrawl = createFirecrawl({ apiKey: "fc-key" });
+    expect(firecrawl.v2.scrape.schema).toBe(FirecrawlV2ScrapeRequestSchema);
+  });
+});
+
+describe("FirecrawlV2ScrapeRequestSchema", () => {
+  const call = { provider: "hirebase", capability: "jobs/search" };
+
+  it("accepts one call or a batch of 1 to 20", () => {
+    expect(
+      FirecrawlV2ScrapeRequestSchema.safeParse({ alexandria: JOBS_SEARCH })
+        .success
+    ).toBe(true);
+    expect(
+      FirecrawlV2ScrapeRequestSchema.safeParse({
+        alexandria: Array.from({ length: 20 }, () => call),
+        timeout: 60000,
+      }).success
+    ).toBe(true);
+  });
+
+  it("refuses an empty batch, 21 calls, a blank capability and a bad timeout", () => {
+    for (const body of [
+      { alexandria: [] },
+      { alexandria: Array.from({ length: 21 }, () => call) },
+      { alexandria: { provider: "hirebase", capability: "" } },
+      { alexandria: call, timeout: 999 },
+      { alexandria: call, timeout: 300001 },
+      {},
+    ]) {
+      expect(
+        FirecrawlV2ScrapeRequestSchema.safeParse(body).success,
+        JSON.stringify(body).slice(0, 80)
+      ).toBe(false);
+    }
   });
 });

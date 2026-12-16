@@ -4,7 +4,10 @@ import type {
   FirecrawlCreditUsageResponse,
   FirecrawlOptions,
   FirecrawlProvider,
+  FirecrawlV2ScrapeRequest,
+  FirecrawlV2ScrapeResponse,
 } from "./types";
+import { FirecrawlV2ScrapeRequestSchema } from "./zod";
 
 // Drops trailing slashes in one linear pass. A `/\/+$/` replace backtracks
 // quadratically on a caller's long run of slashes (CodeQL js/polynomial-redos).
@@ -21,7 +24,9 @@ export function createFirecrawl(
     options.baseURL ?? "https://api.firecrawl.dev"
   );
   const doFetch = options.fetch ?? fetch;
-  const timeout = options.timeout ?? 120000;
+  // A scrape's own `timeout` reaches 300 s, so the client waits past it
+  // rather than abandon a call Firecrawl may still bill.
+  const timeout = options.timeout ?? 330000;
 
   function apiKey(): string {
     const key = options.apiKey ?? process.env.FIRECRAWL_API_KEY;
@@ -103,6 +108,19 @@ export function createFirecrawl(
 
   return attachExamples({
     v2: {
+      // POST https://api.firecrawl.dev/v2/scrape
+      // Docs: https://docs.firecrawl.dev/api-reference/endpoint/scrape
+      scrape: Object.assign(
+        async (req: FirecrawlV2ScrapeRequest, signal?: AbortSignal) => {
+          return request<FirecrawlV2ScrapeResponse>(
+            "POST",
+            "/v2/scrape",
+            req,
+            signal
+          );
+        },
+        { schema: FirecrawlV2ScrapeRequestSchema }
+      ),
       team: {
         // GET https://api.firecrawl.dev/v2/team/credit-usage
         // Docs: https://docs.firecrawl.dev/api-reference/endpoint/credit-usage

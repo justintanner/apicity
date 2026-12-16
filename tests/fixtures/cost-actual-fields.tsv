@@ -34,6 +34,7 @@ fal	openrouter.router.decisions	usage.input_tokens	inputTokens	fal_2801268556/op
 fal	openrouter.router.decisions	usage.output_tokens	outputTokens	fal_2801268556/openrouter-router-decisions_2979717704/recording.har
 fal	v1.models.pricing.estimate	total_cost	none	fal_2801268556/estimate-cost_3262324367/recording.har
 fal	veed.cleanAudio	audio_duration	seconds	fal_2801268556/veed-clean-audio_42808878/recording.har
+firecrawl	v2.scrape	data.creditsCost	credits	firecrawl_121668940/scrape-hirebase-jobs-search_939654269/recording.har
 fireworks	inference.v1.accounts.reinforcementFineTuningJobs	jobProgress.cachedInputTokenCount	cacheReadInputTokens	fireworks_626462085/rft-jobs-get_561353155/recording.har
 fireworks	inference.v1.accounts.reinforcementFineTuningJobs	jobProgress.inputTokens	inputTokens	fireworks_626462085/rft-jobs-get_561353155/recording.har
 fireworks	inference.v1.accounts.reinforcementFineTuningJobs	jobProgress.outputTokens	outputTokens	fireworks_626462085/rft-jobs-get_561353155/recording.har

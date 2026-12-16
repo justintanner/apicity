@@ -529,12 +529,16 @@ apicity agnes v1.videos --data '{"model":"agnes-video-3.0-preview","prompt":"<pr
 apicity agnes agnesapi --data '{"video_id":"<video_id>","model_name":"agnes-video-3.0-preview"}' --json
 ```
 
-### firecrawl — team credits
+### firecrawl — live job search and other Alexandria tools, billed in credits
 
-Firecrawl bills credits, not dollars. `v2.team.creditUsage` reads the team's
-remaining and plan credits and the billing period, for free.
+Firecrawl bills credits, not dollars. `v2.scrape` runs Alexandria data tools:
+Hirebase `jobs/search` finds live job postings at 2 credits per job returned,
+so keep `limit` small; an empty page costs nothing. `data.alexandria[0].data.jobs`
+holds the jobs and `data.creditsCost` the credits billed. Never resubmit a paid
+call automatically. `v2.team.creditUsage` reads the balance for free.
 
 ```bash
+apicity firecrawl v2.scrape --data '{"alexandria":{"provider":"hirebase","capability":"jobs/search","options":{"job_titles":["Data Engineer"],"limit":1}}}' --json
 apicity firecrawl v2.team.creditUsage --json
 ```
 

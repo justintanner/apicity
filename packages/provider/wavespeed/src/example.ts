@@ -387,6 +387,17 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "expensive",
     "runByDefault": false
   },
+  "POST api.v3.blackForestLabs.flux3p1Video.videoEdit": {
+    "source": "wavespeed/black-forest-labs-flux-3-1-video-video-edit",
+    "payload": {
+      "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+      "prompt": "Make the cat's fur bright orange.",
+      "resolution": "720p",
+      "mode": "fast"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.bytedance.seedance2p0.imageToVideo": {
     "source": "wavespeed/bytedance-seedance-2-0-image-to-video",
     "payload": {

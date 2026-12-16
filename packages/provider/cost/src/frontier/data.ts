@@ -1738,6 +1738,12 @@ export const FRONTIER = {
             pricingKey: "blackforestlabs/flux-3.1/reference-to-video",
             note: "Video editing is reference-to-video with the clip in video_urls; references are not billed. The model card offers 50% off until 2026-12-23 at 08:00 UTC, then 25% off until 2027-01-06 at 08:00 UTC.",
           },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.blackForestLabs.flux3p1Video.videoEdit",
+            pricingKey: "black-forest-labs/flux-3.1-video/video-edit",
+            note: 'WaveSpeed serves Quality and Fast on one endpoint. Omit mode or pass mode="quality" for Quality. Bills input duration rounded up to whole seconds (5-20 s) by mode and resolution; optional reference images (up to 7) add no surcharge.',
+          },
         ],
       },
       {

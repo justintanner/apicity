@@ -35,6 +35,7 @@ import type {
   WaveSpeedBlackForestLabsFlux3p1ImageEditBoundingBoxSchema,
   WaveSpeedBlackForestLabsFlux3p1ImageEditRequestSchema,
   WaveSpeedBlackForestLabsFlux3p1ImageTextToImageRequestSchema,
+  WaveSpeedBlackForestLabsFlux3p1VideoVideoEditRequestSchema,
   WaveSpeedBytedanceSeedance2p0ImageToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p0ReferenceToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p0TextToVideoRequestSchema,
@@ -951,9 +952,25 @@ export interface WaveSpeedBlackForestLabsFlux3p1ImageNamespace {
   textToImage: WaveSpeedBlackForestLabsFlux3p1ImageTextToImageMethod;
   edit: WaveSpeedBlackForestLabsFlux3p1ImageEditMethod;
 }
+export type WaveSpeedBlackForestLabsFlux3p1VideoVideoEditRequest = z.input<
+  typeof WaveSpeedBlackForestLabsFlux3p1VideoVideoEditRequestSchema
+>;
+
+/** A model submit answers at once; poll `api.v3.predictions.result`. */
+export interface WaveSpeedBlackForestLabsFlux3p1VideoVideoEditMethod {
+  (
+    request: WaveSpeedBlackForestLabsFlux3p1VideoVideoEditRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedBlackForestLabsFlux3p1VideoVideoEditRequestSchema;
+}
+export interface WaveSpeedBlackForestLabsFlux3p1VideoNamespace {
+  videoEdit: WaveSpeedBlackForestLabsFlux3p1VideoVideoEditMethod;
+}
 export interface WaveSpeedBlackForestLabsNamespace {
   flux3: WaveSpeedBlackForestLabsFlux3Namespace;
   flux3p1Image: WaveSpeedBlackForestLabsFlux3p1ImageNamespace;
+  flux3p1Video: WaveSpeedBlackForestLabsFlux3p1VideoNamespace;
 }
 
 export type WaveSpeedGoogleGeminiOmni1p1FlashTextToVideoRequest = z.input<

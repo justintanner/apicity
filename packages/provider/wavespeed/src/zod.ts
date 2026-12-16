@@ -4607,3 +4607,37 @@ export const WaveSpeedPixversePixverseV7ReferenceToVideoRequestSchema =
       .optional()
       .describe("Random seed, 0-2147483647. 0 or omitted picks a random seed."),
   });
+
+// black-forest-labs/flux-3.1-video/video-edit, from WaveSpeed's published
+// schema (/center/default/api/v1/model_schema, read 2026-12-16). There is no
+// duration field: WaveSpeed uses up to the first 20 s of the input video.
+export const WaveSpeedBlackForestLabsFlux3p1VideoVideoEditRequestSchema =
+  z.object({
+    video: z
+      .string()
+      .describe(
+        "The video to edit. Only the first 20 seconds are used. The generated result may differ in duration from the processed source clip."
+      ),
+    prompt: z
+      .string()
+      .describe(
+        'Describe the change, for example "make the jacket red" or "replace the man with the woman from image 1".'
+      ),
+    images: z
+      .array(z.string())
+      .max(7)
+      .optional()
+      .describe("Optional reference images for the edit (up to 7)."),
+    resolution: z
+      .enum(["720p", "1080p", "2k", "4k"])
+      .optional()
+      .describe(
+        "Resolution of the generated video. WaveSpeed default: `720p`."
+      ),
+    mode: z
+      .enum(["quality", "fast"])
+      .optional()
+      .describe(
+        "quality for the best result, fast for a lower price and quicker drafts. WaveSpeed default: `quality`."
+      ),
+  });

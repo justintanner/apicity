@@ -1103,6 +1103,68 @@ export const WaveSpeedAlibabaHappywanPrimeTextToVideoRequestSchema = z.object(
   WaveSpeedAlibabaHappywanTextToVideoRequestSchema.shape
 );
 
+// alibaba/happywan/reference-to-video, from WaveSpeed's published schema
+// (/center/default/api/v1/model_schema, read 2026-12-16). Every reference
+// list is optional there, but the field docs require at least one reference
+// image, video or audio clip.
+export const WaveSpeedAlibabaHappywanReferenceToVideoRequestSchema = z
+  .object({
+    prompt: z
+      .string()
+      .describe(
+        "Text prompt saying how each reference should be used. Refer to them as Image 1, Video 1 and Audio 1, numbered per type in array order."
+      ),
+    reference_images: z
+      .array(z.string())
+      .max(50)
+      .optional()
+      .describe(
+        "Public URLs of up to 50 reference images. Supply at least one reference image, video or audio clip."
+      ),
+    reference_videos: z
+      .array(z.string())
+      .max(10)
+      .optional()
+      .describe(
+        "Public URLs of up to 10 reference videos, each 2-45 s and at most 45 s in all. Their combined length, rounded up, is billed with the output."
+      ),
+    reference_audios: z
+      .array(z.string())
+      .max(10)
+      .optional()
+      .describe(
+        "Public URLs of up to 10 reference audio clips, each 2-45 s and at most 45 s in all."
+      ),
+    resolution: z
+      .enum(["480p", "720p", "1080p"])
+      .optional()
+      .describe("Resolution of the video. WaveSpeed default: `720p`."),
+    aspect_ratio: z
+      .enum(["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"])
+      .optional()
+      .describe("Aspect ratio of the video. WaveSpeed default: `16:9`."),
+    duration: z
+      .number()
+      .int()
+      .min(2)
+      .max(45)
+      .optional()
+      .describe("Length of the video in seconds, 2-45. WaveSpeed default: 5."),
+    generate_audio: z
+      .boolean()
+      .optional()
+      .describe(
+        "Generate an audio track. WaveSpeed default: true. Audio does not change the price."
+      ),
+  })
+  .refine(
+    ({ reference_images, reference_videos, reference_audios }) =>
+      [reference_images, reference_videos, reference_audios].some(
+        (list) => (list?.length ?? 0) > 0
+      ),
+    { message: "Supply at least one reference image, video or audio clip." }
+  );
+
 // alibaba/wan-3.0/video-edit, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02).
 export const WaveSpeedAlibabaWan3p0VideoEditRequestSchema = z.object({

@@ -50,6 +50,12 @@
       "dotPath": "alibaba.happyWan.us.prime.referenceToVideo",
       "pricingKey": "alibaba/happy-wan/us/prime/reference-to-video",
       "note": "Prime list rates by output resolution. Every reference video second bills at the lower input rate. The model card offers 50% off until 2027-01-14 at 00:00 UTC."
+    },
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.alibaba.happywan.referenceToVideo",
+      "pricingKey": "alibaba/happywan/reference-to-video",
+      "note": "WaveSpeed renders 2-45 s from reference images, videos and audio at 480p, 720p or 1080p, billed per output second plus the combined reference video length, rounded up, by resolution."
     }
   ],
   "Wan 3.0": [

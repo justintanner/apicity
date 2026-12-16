@@ -1,0 +1,448 @@
+{
+  "asOf": "2026-12-16",
+  "model": "alibaba/happywan-prime/video-extend",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/alibaba/happywan-prime/video-extend",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "direction": {
+        "default": "forward",
+        "description": "Requested extension direction: forward (default) after the source, backward before the source, or both for a generated video extending in both directions. With both, the placement and amount of new content on each side may vary.",
+        "enum": ["forward", "backward", "both"],
+        "type": "string"
+      },
+      "duration": {
+        "default": 5,
+        "description": "Requested length of new content in whole seconds (2-45). Default: 5. With both, this is the combined new content on both sides, not the duration per side. The prepared source duration rounded up to a whole second plus this value must not exceed 45 seconds.",
+        "maximum": 45,
+        "minimum": 2,
+        "type": "integer",
+        "x-ui-component": "slider"
+      },
+      "generate_audio": {
+        "default": true,
+        "description": "Generate audio for the new content. Default: true. Disabling this does not remove audio from the original video when it is included in a single-direction result.",
+        "type": "boolean",
+        "x-aliases": ["enable_audio"]
+      },
+      "prompt": {
+        "description": "Describe the new scene content, action and camera movement. Maximum 5000 characters. Choose the extension direction and duration using their respective fields.",
+        "type": "string"
+      },
+      "resolution": {
+        "default": "720p",
+        "description": "Output resolution: 480p, 720p or 1080p. Default: 720p.",
+        "enum": ["480p", "720p", "1080p"],
+        "type": "string"
+      },
+      "video": {
+        "description": "Source video URL. Use a video at least 2 seconds long. For forward extension, up to the last 45 seconds guide generation; for backward extension, up to the first 45 seconds. Single-direction output normally includes the full source video. For both directions, the prepared source duration rounded up to a whole second plus the requested new duration must not exceed 45 seconds.",
+        "type": "string",
+        "x-accept": "video/*",
+        "x-ui-component": "uploader"
+      }
+    },
+    "required": ["video", "prompt"],
+    "type": "object",
+    "x-order-properties": [
+      "prompt",
+      "video",
+      "direction",
+      "resolution",
+      "duration",
+      "generate_audio"
+    ]
+  },
+  "pageUrl": "https://wavespeed.ai/models/alibaba/happywan-prime/video-extend",
+  "page": {
+    "model_uuid": "alibaba/happywan-prime/video-extend",
+    "base_price": 140000,
+    "min_price": 112000,
+    "discount_rate": 95,
+    "variable_price": true,
+    "price_unit": "second",
+    "price_inputs": ["direction", "duration", "resolution", "video"],
+    "formula_shape": "6edae3aa7713f4c7"
+  },
+  "llmsUrl": "https://wavespeed.ai/models/alibaba/happywan-prime/video-extend/llms.txt",
+  "llmsPricing": "## Pricing\n\nPricing is based on the source video duration, requested new-content duration, direction and selected resolution.\n\nThe examples below use an input measured at exactly **5 seconds**. Column durations refer to the **new content** requested.\n\n| Resolution | Forward / backward: +5 s | Forward / backward: +10 s | Both: +5 s total | Both: +10 s total |\n|------------|-------------------------:|--------------------------:|----------------:|-----------------:|\n| 480p | ~~$0.56~~ $0.532 | ~~$0.91~~ $0.8645 | ~~$0.91~~ $0.8645 | ~~$1.26~~ $1.197 |\n| 720p | ~~$1.12~~ $1.064 | ~~$1.82~~ $1.729 | ~~$1.82~~ $1.729 | ~~$2.52~~ $2.394 |\n| 1080p | ~~$2.24~~ $2.128 | ~~$3.64~~ $3.458 | ~~$3.64~~ $3.458 | ~~$5.04~~ $4.788 |\n\n- **Forward or backward** - Billed seconds (at the output rate) equal the requested new-content duration plus 60% of the source billing duration, because the source video is billed at 60% of the output rate.\n- **Both** - Billed seconds equal the requested new-content duration plus 1.6 times the source billing duration: the source as input at 60%, plus the whole extended video as output. This does not mean the new content is doubled.\n- **Rounding and limits** - Source billing duration is rounded up to whole seconds, with a minimum of 2 seconds and a maximum of 45 seconds. New-content billing duration follows the selected `duration`, from 2 to 45 seconds.\n- **Rounding example** - An input measured at 5.01 seconds is billed as 6 source seconds. Adding 5 seconds costs 8.6 billed seconds in a single direction (5 + 6 × 0.6) or 14.6 billed seconds with `both` (5 + 6 × 1.6).\n- **Audio** - The `generate_audio` setting does not change the price.",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 95,
+  "sourceVideoSeconds": {
+    "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4": 3.0,
+    "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4": 4.0,
+    "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4": 8.04,
+    "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4": 5.06
+  },
+  "quotes": [
+    {
+      "case": "minimal recording payload",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "480p",
+        "duration": 2,
+        "generate_audio": false
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.266,
+      "discounted_price": 0.2527
+    },
+    {
+      "case": "catalog defaults (720p, 5 s, forward)",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.952,
+      "discounted_price": 0.9044
+    },
+    {
+      "case": "480p default duration",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "480p"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.476,
+      "discounted_price": 0.4522
+    },
+    {
+      "case": "1080p default duration",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "1080p"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 1.904,
+      "discounted_price": 1.8088
+    },
+    {
+      "case": "720p 2 s",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "720p",
+        "duration": 2
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.532,
+      "discounted_price": 0.5054
+    },
+    {
+      "case": "1080p 2 s",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "1080p",
+        "duration": 2
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 1.064,
+      "discounted_price": 1.0108
+    },
+    {
+      "case": "480p 10 s",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "480p",
+        "duration": 10
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.826,
+      "discounted_price": 0.7847
+    },
+    {
+      "case": "480p 2 s backward",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "480p",
+        "duration": 2,
+        "direction": "backward"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.266,
+      "discounted_price": 0.2527
+    },
+    {
+      "case": "480p 2 s both",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "480p",
+        "duration": 2,
+        "direction": "both"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.476,
+      "discounted_price": 0.4522
+    },
+    {
+      "case": "720p 5 s both",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "720p",
+        "direction": "both"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 1.372,
+      "discounted_price": 1.3034
+    },
+    {
+      "case": "1080p 10 s both",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "1080p",
+        "duration": 10,
+        "direction": "both"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 4.144,
+      "discounted_price": 3.9368
+    },
+    {
+      "case": "480p 2 s forward explicit, generate_audio true",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "480p",
+        "duration": 2,
+        "direction": "forward",
+        "generate_audio": true
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.266,
+      "discounted_price": 0.2527
+    },
+    {
+      "case": "480p 42 s (3 + 42 = 45)",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "480p",
+        "duration": 42
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 3.066,
+      "discounted_price": 2.9127
+    },
+    {
+      "case": "480p 45 s (3 + 45 = 48)",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "480p",
+        "duration": 45
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 3.276,
+      "discounted_price": 3.1122
+    },
+    {
+      "case": "480p 45 s both",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "480p",
+        "duration": 45,
+        "direction": "both"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 3.486,
+      "discounted_price": 3.3117
+    },
+    {
+      "case": "480p 2 s, bars video 4.0 s",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4",
+        "resolution": "480p",
+        "duration": 2
+      },
+      "inputDurationSeconds": 4.0,
+      "price": 0.308,
+      "discounted_price": 0.2926
+    },
+    {
+      "case": "480p 2 s, jump video 8.04 s",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+        "resolution": "480p",
+        "duration": 2
+      },
+      "inputDurationSeconds": 8.04,
+      "price": 0.517999,
+      "discounted_price": 0.4921
+    },
+    {
+      "case": "480p 5 s, flower video 5.06 s",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+        "resolution": "480p",
+        "duration": 5
+      },
+      "inputDurationSeconds": 5.06,
+      "price": 0.602,
+      "discounted_price": 0.5719
+    },
+    {
+      "case": "480p 5 s both, flower video 5.06 s",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+        "resolution": "480p",
+        "duration": 5,
+        "direction": "both"
+      },
+      "inputDurationSeconds": 5.06,
+      "price": 1.022,
+      "discounted_price": 0.9709
+    },
+    {
+      "case": "480p 36 s, jump video 8.04 s (9 + 36 = 45)",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+        "resolution": "480p",
+        "duration": 36
+      },
+      "inputDurationSeconds": 8.04,
+      "price": 2.898,
+      "discounted_price": 2.7531
+    },
+    {
+      "case": "480p 37 s, jump video 8.04 s (9 + 37 = 46)",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+        "resolution": "480p",
+        "duration": 37
+      },
+      "inputDurationSeconds": 8.04,
+      "price": 2.968,
+      "discounted_price": 2.8196
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "no video",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "resolution": "480p",
+        "duration": 2
+      },
+      "price": 0.14,
+      "discounted_price": 0.133
+    },
+    {
+      "case": "no prompt",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "480p",
+        "duration": 2
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.266,
+      "discounted_price": 0.2527
+    },
+    {
+      "case": "empty body",
+      "inputs": {},
+      "price": 0.7,
+      "discounted_price": 0.665
+    },
+    {
+      "case": "unknown field image",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "480p",
+        "duration": 2,
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.266,
+      "discounted_price": 0.2527
+    },
+    {
+      "case": "image URL as video",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "480p",
+        "duration": 2
+      },
+      "price": 0.224,
+      "discounted_price": 0.2128
+    }
+  ],
+  "rejected": [
+    {
+      "case": "off-enum direction sideways",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "480p",
+        "duration": 2,
+        "direction": "sideways"
+      },
+      "status": 400,
+      "message": "field \"direction\" must be one of [\"forward\", \"backward\", \"both\"], got string \"sideways\"; please use one of the allowed values"
+    },
+    {
+      "case": "off-enum resolution 4k",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "4k",
+        "duration": 2
+      },
+      "status": 400,
+      "message": "field \"resolution\" must be one of [\"480p\", \"720p\", \"1080p\"], got string \"4k\"; please use one of the allowed values"
+    },
+    {
+      "case": "duration 1",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "480p",
+        "duration": 1
+      },
+      "status": 400,
+      "message": "field \"duration\" must be at least 2, got number 1; please send a value within range"
+    },
+    {
+      "case": "duration 46",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "480p",
+        "duration": 46
+      },
+      "status": 400,
+      "message": "field \"duration\" must be at most 45, got number 46; please send a value within range"
+    },
+    {
+      "case": "duration 2.5",
+      "inputs": {
+        "prompt": "Continue the scene: the cat slowly blinks.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "480p",
+        "duration": 2.5
+      },
+      "status": 400,
+      "message": "field \"duration\" must be an integer, got number 2.5; please send an integer"
+    }
+  ],
+  "walletBeforeAndAfterQuotes": [9.534407, 9.534407]
+}

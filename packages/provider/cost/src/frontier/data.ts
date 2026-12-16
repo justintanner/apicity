@@ -1618,6 +1618,12 @@ export const FRONTIER = {
             pricingKey: "alibaba/happywan/video-extend",
             note: "WaveSpeed extends a source forward, backward or both ways by 2-45 s at 480p, 720p or 1080p, and bills the source's rounded-up seconds (twice for both) plus the new seconds, by resolution.",
           },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.alibaba.happywanPrime.videoExtend",
+            pricingKey: "alibaba/happywan-prime/video-extend",
+            note: "WaveSpeed's Prime extend takes the same directions, 2-45 s duration and resolutions, and bills the new seconds plus 60% of the source's rounded-up seconds (1.6 times for both) at the Prime image-to-video rates.",
+          },
         ],
       },
       {

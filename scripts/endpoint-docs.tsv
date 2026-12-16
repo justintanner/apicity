@@ -35,6 +35,7 @@ wavespeed	api.v3.alibaba.happywanPrime.textToVideo	POST	https://api.wavespeed.ai
 wavespeed	api.v3.alibaba.happywan.referenceToVideo	POST	https://api.wavespeed.ai/api/v3/alibaba/happywan/reference-to-video	https://wavespeed.ai/models/alibaba/happywan/reference-to-video
 wavespeed	api.v3.alibaba.happywanPrime.referenceToVideo	POST	https://api.wavespeed.ai/api/v3/alibaba/happywan-prime/reference-to-video	https://wavespeed.ai/models/alibaba/happywan-prime/reference-to-video
 wavespeed	api.v3.alibaba.happywan.videoExtend	POST	https://api.wavespeed.ai/api/v3/alibaba/happywan/video-extend	https://wavespeed.ai/models/alibaba/happywan/video-extend
+wavespeed	api.v3.alibaba.happywanPrime.videoExtend	POST	https://api.wavespeed.ai/api/v3/alibaba/happywan-prime/video-extend	https://wavespeed.ai/models/alibaba/happywan-prime/video-extend
 wavespeed	api.v3.alibaba.wan3p0.videoEdit	POST	https://api.wavespeed.ai/api/v3/alibaba/wan-3.0/video-edit	https://wavespeed.ai/models/alibaba/wan-3.0/video-edit
 wavespeed	api.v3.alibaba.wan3p0Prime.videoEdit	POST	https://api.wavespeed.ai/api/v3/alibaba/wan-3.0-prime/video-edit	https://wavespeed.ai/models/alibaba/wan-3.0-prime/video-edit
 wavespeed	api.v3.alibaba.wan3p0.referenceToVideo	POST	https://api.wavespeed.ai/api/v3/alibaba/wan-3.0/reference-to-video	https://wavespeed.ai/models/alibaba/wan-3.0/reference-to-video

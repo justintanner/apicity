@@ -38,4 +38,20 @@ describe("fal HappyWan Prime text-to-video", () => {
     expect(result.video.url).toMatch(/^https:\/\//);
     expect(result.duration).toBeGreaterThan(0);
   }, 2400000);
+
+  it("generates two seconds at 4k from a prompt", async () => {
+    ctx = setupPolly("fal/alibaba-happy-wan-prime-text-to-video-4k");
+    const fal = createFal({
+      apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
+      timeout: 2400000,
+    });
+    // Minimal call on the new 4k tier: shortest duration, hdr omitted, prompt only.
+    const result = await fal.run.alibaba.happyWan.prime.textToVideo({
+      prompt: "A cat slowly blinks.",
+      resolution: "4k",
+      duration: 2,
+    });
+    expect(result.video.url).toMatch(/^https:\/\//);
+    expect(result.duration).toBeGreaterThan(0);
+  }, 2400000);
 });

@@ -22550,32 +22550,156 @@ export type FalAlibabaHappyWanExtendVideoParsedRequest = z.output<
   typeof FalAlibabaHappyWanExtendVideoRequestSchema
 >;
 
+// HappyWan Prime widens resolution with "4k" and adds optional `hdr` (default
+// false, requires 4k). Plain HappyWan and HappyWan Prime US stay on the
+// 480p/720p/1080p schemas above.
+const happyWanPrimeHdrRule = {
+  message: "hdr requires resolution 4k",
+  path: ["hdr"],
+};
+
+// Docs: https://fal.ai/models/alibaba/happy-wan/prime/image-to-video/api
+export const FalAlibabaHappyWanPrimeImageToVideoRequestSchema =
+  FalAlibabaHappyWanImageToVideoRequestSchema.extend({
+    resolution: z
+      .enum(["480p", "720p", "1080p", "4k"])
+      .default("1080p")
+      .describe("Output resolution. HDR requires 4k."),
+    hdr: z
+      .boolean()
+      .default(false)
+      .describe("Output HDR video. Requires 4k resolution."),
+  }).refine((v) => !v.hdr || v.resolution === "4k", happyWanPrimeHdrRule);
+
+export type FalAlibabaHappyWanPrimeImageToVideoRequest = z.input<
+  typeof FalAlibabaHappyWanPrimeImageToVideoRequestSchema
+>;
+export type FalAlibabaHappyWanPrimeImageToVideoRequestInput =
+  FalAlibabaHappyWanPrimeImageToVideoRequest;
+export type FalAlibabaHappyWanPrimeImageToVideoParsedRequest = z.output<
+  typeof FalAlibabaHappyWanPrimeImageToVideoRequestSchema
+>;
+
+// Docs: https://fal.ai/models/alibaba/happy-wan/prime/edit-video/api
+export const FalAlibabaHappyWanPrimeEditVideoRequestSchema =
+  FalAlibabaHappyWanEditVideoRequestSchema.extend({
+    resolution: z
+      .enum(["480p", "720p", "1080p", "4k"])
+      .default("1080p")
+      .describe(
+        "Output resolution. HDR requires 4k. Every billed video second uses its rate."
+      ),
+    hdr: z
+      .boolean()
+      .default(false)
+      .describe("Output HDR video. Requires 4k resolution."),
+  }).refine((v) => !v.hdr || v.resolution === "4k", happyWanPrimeHdrRule);
+
+export type FalAlibabaHappyWanPrimeEditVideoRequest = z.input<
+  typeof FalAlibabaHappyWanPrimeEditVideoRequestSchema
+>;
+export type FalAlibabaHappyWanPrimeEditVideoRequestInput =
+  FalAlibabaHappyWanPrimeEditVideoRequest;
+export type FalAlibabaHappyWanPrimeEditVideoParsedRequest = z.output<
+  typeof FalAlibabaHappyWanPrimeEditVideoRequestSchema
+>;
+
+// Docs: https://fal.ai/models/alibaba/happy-wan/prime/text-to-video/api
+export const FalAlibabaHappyWanPrimeTextToVideoRequestSchema =
+  FalAlibabaHappyWanTextToVideoRequestSchema.extend({
+    resolution: z
+      .enum(["480p", "720p", "1080p", "4k"])
+      .default("1080p")
+      .describe("Output resolution. HDR requires 4k."),
+    hdr: z
+      .boolean()
+      .default(false)
+      .describe("Output HDR video. Requires 4k resolution."),
+  }).refine((v) => !v.hdr || v.resolution === "4k", happyWanPrimeHdrRule);
+
+export type FalAlibabaHappyWanPrimeTextToVideoRequest = z.input<
+  typeof FalAlibabaHappyWanPrimeTextToVideoRequestSchema
+>;
+export type FalAlibabaHappyWanPrimeTextToVideoRequestInput =
+  FalAlibabaHappyWanPrimeTextToVideoRequest;
+export type FalAlibabaHappyWanPrimeTextToVideoParsedRequest = z.output<
+  typeof FalAlibabaHappyWanPrimeTextToVideoRequestSchema
+>;
+
+// Docs: https://fal.ai/models/alibaba/happy-wan/prime/reference-to-video/api
+export const FalAlibabaHappyWanPrimeReferenceToVideoRequestSchema =
+  FalAlibabaHappyWanReferenceToVideoRequestSchema.extend({
+    resolution: z
+      .enum(["480p", "720p", "1080p", "4k"])
+      .default("1080p")
+      .describe(
+        "Output resolution. HDR requires 4k. Every billed video second uses its rate."
+      ),
+    hdr: z
+      .boolean()
+      .default(false)
+      .describe("Output HDR video. Requires 4k resolution."),
+  }).refine((v) => !v.hdr || v.resolution === "4k", happyWanPrimeHdrRule);
+
+export type FalAlibabaHappyWanPrimeReferenceToVideoRequest = z.input<
+  typeof FalAlibabaHappyWanPrimeReferenceToVideoRequestSchema
+>;
+export type FalAlibabaHappyWanPrimeReferenceToVideoRequestInput =
+  FalAlibabaHappyWanPrimeReferenceToVideoRequest;
+export type FalAlibabaHappyWanPrimeReferenceToVideoParsedRequest = z.output<
+  typeof FalAlibabaHappyWanPrimeReferenceToVideoRequestSchema
+>;
+
+// Docs: https://fal.ai/models/alibaba/happy-wan/prime/extend-video/api
+export const FalAlibabaHappyWanPrimeExtendVideoRequestSchema =
+  FalAlibabaHappyWanExtendVideoRequestSchema.extend({
+    resolution: z
+      .enum(["480p", "720p", "1080p", "4k"])
+      .default("1080p")
+      .describe(
+        "Output resolution. HDR requires 4k. Every billed video second uses its rate."
+      ),
+    hdr: z
+      .boolean()
+      .default(false)
+      .describe("Output HDR video. Requires 4k resolution."),
+  }).refine((v) => !v.hdr || v.resolution === "4k", happyWanPrimeHdrRule);
+
+export type FalAlibabaHappyWanPrimeExtendVideoRequest = z.input<
+  typeof FalAlibabaHappyWanPrimeExtendVideoRequestSchema
+>;
+export type FalAlibabaHappyWanPrimeExtendVideoRequestInput =
+  FalAlibabaHappyWanPrimeExtendVideoRequest;
+export type FalAlibabaHappyWanPrimeExtendVideoParsedRequest = z.output<
+  typeof FalAlibabaHappyWanPrimeExtendVideoRequestSchema
+>;
+
 export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "alibaba/happy-wan/image-to-video":
     FalAlibabaHappyWanImageToVideoRequestSchema,
   "alibaba/happy-wan/prime/image-to-video":
-    FalAlibabaHappyWanImageToVideoRequestSchema,
+    FalAlibabaHappyWanPrimeImageToVideoRequestSchema,
   "alibaba/happy-wan/us/prime/image-to-video":
     FalAlibabaHappyWanImageToVideoRequestSchema,
   "alibaba/happy-wan/edit-video": FalAlibabaHappyWanEditVideoRequestSchema,
   "alibaba/happy-wan/prime/edit-video":
-    FalAlibabaHappyWanEditVideoRequestSchema,
+    FalAlibabaHappyWanPrimeEditVideoRequestSchema,
   "alibaba/happy-wan/us/prime/edit-video":
     FalAlibabaHappyWanEditVideoRequestSchema,
   "alibaba/happy-wan/text-to-video": FalAlibabaHappyWanTextToVideoRequestSchema,
   "alibaba/happy-wan/prime/text-to-video":
-    FalAlibabaHappyWanTextToVideoRequestSchema,
+    FalAlibabaHappyWanPrimeTextToVideoRequestSchema,
   "alibaba/happy-wan/us/prime/text-to-video":
     FalAlibabaHappyWanTextToVideoRequestSchema,
   "alibaba/happy-wan/reference-to-video":
     FalAlibabaHappyWanReferenceToVideoRequestSchema,
   "alibaba/happy-wan/prime/reference-to-video":
-    FalAlibabaHappyWanReferenceToVideoRequestSchema,
+    FalAlibabaHappyWanPrimeReferenceToVideoRequestSchema,
   "alibaba/happy-wan/us/prime/reference-to-video":
     FalAlibabaHappyWanReferenceToVideoRequestSchema,
   "alibaba/happy-wan/extend-video": FalAlibabaHappyWanExtendVideoRequestSchema,
   "alibaba/happy-wan/prime/extend-video":
-    FalAlibabaHappyWanExtendVideoRequestSchema,
+    FalAlibabaHappyWanPrimeExtendVideoRequestSchema,
   "alibaba/happy-wan/us/prime/extend-video":
     FalAlibabaHappyWanExtendVideoRequestSchema,
   "fal-ai/minimax-music/v2.5": FalMinimaxMusicV2p5RequestSchema,

@@ -6,25 +6,58 @@ import { FAL_ENDPOINT_REQUEST_SCHEMAS } from "@apicity/fal/zod";
 const endpoint = "alibaba/happy-wan/prime/extend-video";
 const fal = createFal({ apiKey: "fal-test-key" });
 const schema = fal.run.alibaba.happyWan.prime.extendVideo.schema;
+const baseInput = {
+  prompt: "Continue the shot.",
+  video_url: "https://example.com/a.mp4",
+};
 
 describe("HappyWan Prime extend-video", () => {
-  it("shares the HappyWan extend-video input contract", () => {
+  it("widens HappyWan extend-video with 4k resolution and optional hdr", () => {
     expect(schema).toBe(FAL_ENDPOINT_REQUEST_SCHEMAS[endpoint]);
-    expect(schema).toBe(fal.run.alibaba.happyWan.extendVideo.schema);
+    expect(schema).not.toBe(fal.run.alibaba.happyWan.extendVideo.schema);
+    expect(schema.parse(baseInput)).toMatchObject({
+      resolution: "1080p",
+      hdr: false,
+    });
+    expect(
+      schema.parse({ ...baseInput, resolution: "4k", hdr: true })
+    ).toMatchObject({ resolution: "4k", hdr: true });
+    for (const fields of [
+      { hdr: true },
+      { resolution: "480p", hdr: true },
+      { resolution: "720p", hdr: true },
+      { resolution: "1080p", hdr: true },
+    ]) {
+      const parsed = schema.safeParse({ ...baseInput, ...fields });
+      expect(parsed.success).toBe(false);
+      if (!parsed.success) {
+        expect(parsed.error.issues[0]).toMatchObject({
+          path: ["hdr"],
+          message: "hdr requires resolution 4k",
+        });
+      }
+    }
   });
 
   it.each([
-    ["480p", 0.2584],
-    ["720p", 0.532],
-    ["1080p", 1.064],
+    ["480p", undefined, 0.2584],
+    ["720p", undefined, 0.532],
+    ["1080p", undefined, 1.064],
+    ["4k", undefined, 1.95],
+    ["4k", false, 1.95],
+    ["4k", true, 2.11],
   ] as const)(
-    "prices a 2 s extension of a three-second source at %s at the card's list rates",
-    (resolution, usd) => {
+    "prices a 2 s extension of a three-second source at %s (hdr=%s) at the card's list rates",
+    (resolution, hdr, usd) => {
       expect(
         computeEstimate({
           provider: "fal",
           endpoint,
-          payload: { resolution, duration: 2 },
+          payload: {
+            resolution,
+            duration: 2,
+            ...(hdr === undefined ? {} : { hdr }),
+          },
           costHints: { inputDurationSeconds: 3 },
         }).usd
       ).toBeCloseTo(usd);
@@ -45,8 +78,8 @@ describe("HappyWan Prime extend-video", () => {
     });
     expect(estimate.breakdown?.extraUsd).toBeCloseTo(0.1224);
 
-    // The card's example: extending a 10 s source by 5 s at 1080p costs
-    // $3.08. 1080p and 5 s are the defaults.
+    // The card's examples: extending a 10 s source by 5 s costs $3.08 at
+    // 1080p, $5.65 at 4K, or $6.05 at 4K HDR ($0.31/s input at both).
     expect(
       computeEstimate({
         provider: "fal",
@@ -55,6 +88,32 @@ describe("HappyWan Prime extend-video", () => {
         costHints: { inputDurationSeconds: 10 },
       }).usd
     ).toBeCloseTo(3.08);
+    const extend4k = computeEstimate({
+      provider: "fal",
+      endpoint,
+      payload: { resolution: "4k" },
+      costHints: { inputDurationSeconds: 10 },
+    });
+    expect(extend4k.usd).toBeCloseTo(5.65);
+    expect(extend4k.breakdown).toMatchObject({
+      units: 5,
+      unit: "seconds",
+      perUnitUsd: 0.51,
+    });
+    expect(extend4k.breakdown?.extraUsd).toBeCloseTo(3.1);
+    const extend4kHdr = computeEstimate({
+      provider: "fal",
+      endpoint,
+      payload: { resolution: "4k", hdr: true },
+      costHints: { inputDurationSeconds: 10 },
+    });
+    expect(extend4kHdr.usd).toBeCloseTo(6.05);
+    expect(extend4kHdr.breakdown).toMatchObject({
+      units: 5,
+      unit: "seconds",
+      perUnitUsd: 0.59,
+    });
+    expect(extend4kHdr.breakdown?.extraUsd).toBeCloseTo(3.1);
   });
 
   it("bills extra reference videos at the input rate, and a model-chosen length from the hint", () => {
@@ -80,7 +139,7 @@ describe("HappyWan Prime extend-video", () => {
     ).toBeCloseTo(0.3944);
   });
 
-  it("fails closed without the lengths the request does not carry", () => {
+  it("fails closed without the lengths the request does not carry or invalid hdr/resolution", () => {
     const missingSource = computeEstimate({
       provider: "fal",
       endpoint,
@@ -115,12 +174,18 @@ describe("HappyWan Prime extend-video", () => {
     expect(overCap.usd).toBe(0);
     expect(overCap.warnings).toEqual([expect.stringContaining("45 s total")]);
 
-    for (const resolution of ["4k", "constructor"]) {
+    for (const payload of [
+      { resolution: "8k", duration: 2 },
+      { resolution: "constructor", duration: 2 },
+      { hdr: true, duration: 2 },
+      { resolution: "1080p", hdr: true, duration: 2 },
+      { resolution: "4k", hdr: "yes", duration: 2 },
+    ]) {
       expect(
         computeEstimate({
           provider: "fal",
           endpoint,
-          payload: { resolution, duration: 2 },
+          payload,
           costHints: { inputDurationSeconds: 3 },
         }).usd
       ).toBe(0);

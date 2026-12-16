@@ -92,7 +92,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       unit: "seconds",
       source: {
         url: "https://fal.ai/models/alibaba/happy-wan/prime/image-to-video",
-        asOf: "2026-12-15",
+        asOf: "2026-12-16",
       },
     },
     ["POST alibaba.happyWan.prime.imageToVideo"]
@@ -128,7 +128,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       unit: "seconds",
       source: {
         url: "https://fal.ai/models/alibaba/happy-wan/prime/edit-video",
-        asOf: "2026-12-15",
+        asOf: "2026-12-16",
       },
     },
     ["POST alibaba.happyWan.prime.editVideo"]
@@ -200,7 +200,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       unit: "seconds",
       source: {
         url: "https://fal.ai/models/alibaba/happy-wan/prime/text-to-video",
-        asOf: "2026-12-15",
+        asOf: "2026-12-16",
       },
     },
     ["POST alibaba.happyWan.prime.textToVideo"]

@@ -38,6 +38,21 @@ export type {
   FalAlibabaHappyWanExtendVideoRequest,
   FalAlibabaHappyWanExtendVideoRequestInput,
   FalAlibabaHappyWanExtendVideoParsedRequest,
+  FalAlibabaHappyWanPrimeImageToVideoRequest,
+  FalAlibabaHappyWanPrimeImageToVideoRequestInput,
+  FalAlibabaHappyWanPrimeImageToVideoParsedRequest,
+  FalAlibabaHappyWanPrimeEditVideoRequest,
+  FalAlibabaHappyWanPrimeEditVideoRequestInput,
+  FalAlibabaHappyWanPrimeEditVideoParsedRequest,
+  FalAlibabaHappyWanPrimeTextToVideoRequest,
+  FalAlibabaHappyWanPrimeTextToVideoRequestInput,
+  FalAlibabaHappyWanPrimeTextToVideoParsedRequest,
+  FalAlibabaHappyWanPrimeReferenceToVideoRequest,
+  FalAlibabaHappyWanPrimeReferenceToVideoRequestInput,
+  FalAlibabaHappyWanPrimeReferenceToVideoParsedRequest,
+  FalAlibabaHappyWanPrimeExtendVideoRequest,
+  FalAlibabaHappyWanPrimeExtendVideoRequestInput,
+  FalAlibabaHappyWanPrimeExtendVideoParsedRequest,
   FalMinimaxMusicV2p5SampleRate,
   FalMinimaxMusicV2p5Bitrate,
   FalMinimaxMusicV2p5AudioFormat,
@@ -1096,6 +1111,11 @@ import type {
   FalAlibabaHappyWanTextToVideoRequest,
   FalAlibabaHappyWanReferenceToVideoRequest,
   FalAlibabaHappyWanExtendVideoRequest,
+  FalAlibabaHappyWanPrimeImageToVideoRequest,
+  FalAlibabaHappyWanPrimeEditVideoRequest,
+  FalAlibabaHappyWanPrimeTextToVideoRequest,
+  FalAlibabaHappyWanPrimeReferenceToVideoRequest,
+  FalAlibabaHappyWanPrimeExtendVideoRequest,
   FalMinimaxMusicV2p5Request,
   FalElevenlabsMusicV2Request,
   FalElevenlabsMusicRequest,
@@ -5933,41 +5953,41 @@ export interface FalAlibabaHappyWanImageToVideoResponse {
 
 export interface FalRunAlibabaHappyWanPrimeNamespace {
   imageToVideo: ((
-    params: FalAlibabaHappyWanImageToVideoRequest,
+    params: FalAlibabaHappyWanPrimeImageToVideoRequest,
     signal?: AbortSignal
   ) => Promise<FalAlibabaHappyWanImageToVideoResponse>) & {
-    schema: ApicitySchema<FalAlibabaHappyWanImageToVideoRequest>;
+    schema: ApicitySchema<FalAlibabaHappyWanPrimeImageToVideoRequest>;
   };
-  // The Prime edit shares the HappyWan edit input and HappyWanOutput.
+  // Prime edit-video adds 4k resolution and optional HDR; returns HappyWanOutput.
   editVideo: ((
-    params: FalAlibabaHappyWanEditVideoRequest,
+    params: FalAlibabaHappyWanPrimeEditVideoRequest,
     signal?: AbortSignal
   ) => Promise<FalAlibabaHappyWanImageToVideoResponse>) & {
-    schema: ApicitySchema<FalAlibabaHappyWanEditVideoRequest>;
+    schema: ApicitySchema<FalAlibabaHappyWanPrimeEditVideoRequest>;
   };
-  // Prime text-to-video shares the HappyWan text-to-video input and
+  // Prime text-to-video adds 4k resolution and optional HDR; returns
   // HappyWanOutput.
   textToVideo: ((
-    params: FalAlibabaHappyWanTextToVideoRequest,
+    params: FalAlibabaHappyWanPrimeTextToVideoRequest,
     signal?: AbortSignal
   ) => Promise<FalAlibabaHappyWanImageToVideoResponse>) & {
-    schema: ApicitySchema<FalAlibabaHappyWanTextToVideoRequest>;
+    schema: ApicitySchema<FalAlibabaHappyWanPrimeTextToVideoRequest>;
   };
-  // Prime reference-to-video shares the HappyWan reference-to-video input
-  // and HappyWanOutput.
+  // Prime reference-to-video adds 4k resolution and optional HDR; returns
+  // HappyWanOutput.
   referenceToVideo: ((
-    params: FalAlibabaHappyWanReferenceToVideoRequest,
+    params: FalAlibabaHappyWanPrimeReferenceToVideoRequest,
     signal?: AbortSignal
   ) => Promise<FalAlibabaHappyWanImageToVideoResponse>) & {
-    schema: ApicitySchema<FalAlibabaHappyWanReferenceToVideoRequest>;
+    schema: ApicitySchema<FalAlibabaHappyWanPrimeReferenceToVideoRequest>;
   };
-  // Prime extend-video shares the HappyWan extend-video input and
+  // Prime extend-video adds 4k resolution and optional HDR; returns
   // HappyWanOutput: the new segment only, and its duration.
   extendVideo: ((
-    params: FalAlibabaHappyWanExtendVideoRequest,
+    params: FalAlibabaHappyWanPrimeExtendVideoRequest,
     signal?: AbortSignal
   ) => Promise<FalAlibabaHappyWanImageToVideoResponse>) & {
-    schema: ApicitySchema<FalAlibabaHappyWanExtendVideoRequest>;
+    schema: ApicitySchema<FalAlibabaHappyWanPrimeExtendVideoRequest>;
   };
 }
 

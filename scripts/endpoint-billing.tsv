@@ -527,11 +527,11 @@ fal	alibaba.happyHorse.videoEdit	POST	metered	units		https://api.fal.ai/v1/model
 fal	alibaba.happyWan.editVideo	POST	metered	seconds		https://fal.ai/models/alibaba/happy-wan/edit-video	2026-12-15
 fal	alibaba.happyWan.extendVideo	POST	metered	seconds		https://fal.ai/models/alibaba/happy-wan/extend-video	2026-12-16
 fal	alibaba.happyWan.imageToVideo	POST	metered	seconds		https://fal.ai/models/alibaba/happy-wan/image-to-video	2026-12-15
-fal	alibaba.happyWan.prime.editVideo	POST	metered	seconds		https://fal.ai/models/alibaba/happy-wan/prime/edit-video	2026-12-15
+fal	alibaba.happyWan.prime.editVideo	POST	metered	seconds		https://fal.ai/models/alibaba/happy-wan/prime/edit-video	2026-12-16
 fal	alibaba.happyWan.prime.extendVideo	POST	metered	seconds		https://fal.ai/models/alibaba/happy-wan/prime/extend-video	2026-12-16
-fal	alibaba.happyWan.prime.imageToVideo	POST	metered	seconds		https://fal.ai/models/alibaba/happy-wan/prime/image-to-video	2026-12-15
+fal	alibaba.happyWan.prime.imageToVideo	POST	metered	seconds		https://fal.ai/models/alibaba/happy-wan/prime/image-to-video	2026-12-16
 fal	alibaba.happyWan.prime.referenceToVideo	POST	metered	seconds		https://fal.ai/models/alibaba/happy-wan/prime/reference-to-video	2026-12-16
-fal	alibaba.happyWan.prime.textToVideo	POST	metered	seconds		https://fal.ai/models/alibaba/happy-wan/prime/text-to-video	2026-12-15
+fal	alibaba.happyWan.prime.textToVideo	POST	metered	seconds		https://fal.ai/models/alibaba/happy-wan/prime/text-to-video	2026-12-16
 fal	alibaba.happyWan.referenceToVideo	POST	metered	seconds		https://fal.ai/models/alibaba/happy-wan/reference-to-video	2026-12-16
 fal	alibaba.happyWan.textToVideo	POST	metered	seconds		https://fal.ai/models/alibaba/happy-wan/text-to-video	2026-12-15
 fal	alibaba.happyWan.us.prime.editVideo	POST	metered	seconds		https://fal.ai/models/alibaba/happy-wan/us/prime/edit-video	2026-12-15

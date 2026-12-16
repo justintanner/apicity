@@ -1586,7 +1586,7 @@ export const FRONTIER = {
             provider: "fal",
             dotPath: "alibaba.happyWan.prime.editVideo",
             pricingKey: "alibaba/happy-wan/prime/edit-video",
-            note: "Prime edit-video on fal bills the output at the listed rate by resolution, and the source and any extra reference video at 60% of it. The model card offers 50% off until 2027-01-14 at 00:00 UTC.",
+            note: "Prime edit-video on fal bills the output at the listed rate by resolution (including 4K and 4K HDR), and the source and any extra reference video at the lower input rate. The model card offers 50% off until 2027-01-14 at 00:00 UTC.",
           },
           {
             provider: "fal",
@@ -1604,7 +1604,7 @@ export const FRONTIER = {
             provider: "fal",
             dotPath: "alibaba.happyWan.prime.extendVideo",
             pricingKey: "alibaba/happy-wan/prime/extend-video",
-            note: "Prime extend-video on fal returns only the new segment and bills it at the listed rate by resolution, and the source and any extra reference video at 60% of it. The model card offers 50% off until 2027-01-14 at 00:00 UTC.",
+            note: "Prime extend-video on fal returns only the new segment and bills it at the listed rate by resolution (including 4K and 4K HDR), and the source and any extra reference video at the lower input rate. The model card offers 50% off until 2027-01-14 at 00:00 UTC.",
           },
           {
             provider: "fal",

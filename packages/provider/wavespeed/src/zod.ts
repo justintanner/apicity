@@ -1069,6 +1069,12 @@ export const WaveSpeedAlibabaHappywanImageToVideoSpicyRequestSchema = z.object({
     ),
 });
 
+// alibaba/happywan-prime/image-to-video-spicy publishes the same Input schema
+// as alibaba/happywan/image-to-video-spicy (/center/default/api/v1/model_schema,
+// read 2026-12-16), so it reuses that shape.
+export const WaveSpeedAlibabaHappywanPrimeImageToVideoSpicyRequestSchema =
+  z.object(WaveSpeedAlibabaHappywanImageToVideoSpicyRequestSchema.shape);
+
 // alibaba/happywan/video-edit, from WaveSpeed's published schema
 // (/center/default/api/v1/model_schema, read 2026-12-15). The output follows
 // the input's length: there is no duration field.

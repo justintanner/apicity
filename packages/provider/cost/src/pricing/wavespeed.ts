@@ -870,6 +870,26 @@ export const wavespeed: Record<string, ModelPricing> = {
     rates: { "480p": 0.07, "720p": 0.14, "1080p": 0.28 },
     source: source("alibaba/happywan-prime/image-to-video", "2026-12-15"),
   },
+  // base_price 140000 micros, min_price 70000, discount_rate 100 on
+  // 2026-12-16 (no promotion; plain route runs 5% off). Shares formula_shape
+  // 7455abfba686eec1 and price_inputs (duration, resolution). llms.txt and
+  // 18 free quotes read 2026-12-16 return list 0.07/0.14/0.28 USD per second
+  // at 480p/720p/1080p for 2-45 s, and $0.70 for defaults (720p, 5 s).
+  // Prompt, last_image, aspect_ratio and generate_audio do not change price.
+  "alibaba/happywan-prime/image-to-video-spicy": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: requestedSeconds(5),
+    select: [
+      {
+        name: "resolution",
+        pick: (p) =>
+          p.resolution === undefined ? "720p" : asString(p.resolution),
+      },
+    ],
+    rates: { "480p": 0.07, "720p": 0.14, "1080p": 0.28 },
+    source: source("alibaba/happywan-prime/image-to-video-spicy", "2026-12-16"),
+  },
   // base_price 100000 micros, min_price 100000, discount_rate 95 on
   // 2026-12-15. The page publishes no formula, only its price inputs
   // (resolution, video). Its llms.txt bills the input's length, rounded up

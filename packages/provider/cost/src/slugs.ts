@@ -1284,6 +1284,8 @@ export const MODEL_SLUGS = {
     "alibaba/happywan/image-to-video-spicy": "hws",
     // Same fast version kie sells as happywan/video-prime.
     "alibaba/happywan-prime/image-to-video": "hwp",
+    // Spicy HappyWan Prime variant on WaveSpeed (parallels wan3p0p -> wan3p0ps).
+    "alibaba/happywan-prime/image-to-video-spicy": "hwps",
     // Same model fal sells as alibaba/happy-wan/edit-video.
     "alibaba/happywan/video-edit": "hw",
     // Same model fal sells as alibaba/happy-wan/prime/edit-video.
@@ -2676,6 +2678,7 @@ export const MODEL_DISPLAY = {
     "alibaba/happywan/image-to-video": "HappyWan",
     "alibaba/happywan/image-to-video-spicy": "HappyWan Spicy",
     "alibaba/happywan-prime/image-to-video": "HappyWan Prime",
+    "alibaba/happywan-prime/image-to-video-spicy": "HappyWan Prime Spicy",
     "alibaba/happywan/video-edit": "HappyWan Edit",
     "alibaba/happywan-prime/video-edit": "HappyWan Prime Edit",
     "alibaba/happywan/text-to-video": "HappyWan",

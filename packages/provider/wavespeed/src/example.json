@@ -136,6 +136,16 @@
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.alibaba.happywanPrime.imageToVideoSpicy": {
+    "source": "wavespeed/alibaba-happywan-prime-image-to-video-spicy",
+    "payload": {
+      "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+      "resolution": "480p",
+      "duration": 2
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.alibaba.happywanPrime.motionControl": {
     "source": "wavespeed/alibaba-happywan-prime-motion-control",
     "payload": {

@@ -829,6 +829,16 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST blackforestlabs.flux3p1.fast.textToVideo": {
+    "source": "fal/flux-3-1-fast-text-to-video",
+    "payload": {
+      "prompt": "A cat slowly blinks.",
+      "resolution": "720p",
+      "duration": 5
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST blackforestlabs.flux3p1.imageToVideo": {
     "source": "fal/flux-3-1-image-to-video",
     "payload": {

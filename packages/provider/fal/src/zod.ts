@@ -16319,6 +16319,34 @@ export type FalPixverseV7TextToVideoParsedRequest = z.output<
   typeof FalPixverseV7TextToVideoRequestSchema
 >;
 
+// Docs: https://fal.ai/models/pixverse/v7/image-to-video/api
+// The input image sets the aspect ratio, so there is no aspect_ratio (fal's
+// validator ignored one in a free probe on 2026-12-16). The prompt is optional
+// and nullable; the other settings match text-to-video.
+export const FalPixverseV7ImageToVideoRequestSchema =
+  FalPixverseV7TextToVideoRequestSchema.omit({ aspect_ratio: true }).extend({
+    prompt: z
+      .string()
+      .nullable()
+      .describe(
+        "Optional motion to generate. The card limits it to 20,000 characters."
+      )
+      .optional(),
+    image_url: z
+      .string()
+      .describe(
+        "URL of the image to animate. It sets the output aspect ratio."
+      ),
+  });
+export type FalPixverseV7ImageToVideoRequest = z.input<
+  typeof FalPixverseV7ImageToVideoRequestSchema
+>;
+export type FalPixverseV7ImageToVideoRequestInput =
+  FalPixverseV7ImageToVideoRequest;
+export type FalPixverseV7ImageToVideoParsedRequest = z.output<
+  typeof FalPixverseV7ImageToVideoRequestSchema
+>;
+
 // MiniMax H3 Max VHS styled text-to-video
 export const FalMinimaxH3MaxStylesVhsRequestSchema = z
   .object({
@@ -22280,6 +22308,7 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "minimax/h3-max/styles/vhs": FalMinimaxH3MaxStylesVhsRequestSchema,
   "pixverse/music-video/vibemv": FalPixverseMusicVideoVibemvRequestSchema,
   "pixverse/v7/text-to-video": FalPixverseV7TextToVideoRequestSchema,
+  "pixverse/v7/image-to-video": FalPixverseV7ImageToVideoRequestSchema,
   "pixelcut/looping-video": FalPixelcutLoopingVideoRequestSchema,
   "xai/grok-voice": FalXaiGrokVoiceRequestSchema,
   "fal-ai/flux-3-action/so101": FalFlux3ActionSo101RequestSchema,

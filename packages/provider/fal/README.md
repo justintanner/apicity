@@ -114,7 +114,7 @@ console.log(result.video.file_size);
 
 ## API Reference
 
-345 endpoints across 57 groups. Each method mirrors an upstream URL path.
+346 endpoints across 57 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -5137,6 +5137,23 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await fal.run.pixverse.musicVideo.vibemv({ /* ... */ });
+```
+
+Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>fal.pixverse.v7.imageToVideo</code></b></summary>
+
+<code>POST https://fal.run/pixverse/v7/image-to-video</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://fal.ai/models/pixverse/v7/image-to-video/api)
+
+```typescript
+const res = await fal.run.pixverse.v7.imageToVideo({ /* ... */ });
 ```
 
 Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)

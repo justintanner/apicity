@@ -3362,6 +3362,15 @@ export const fal: Record<string, ModelPricing> = {
     pixverseV7Seconds,
     "2026-12-15"
   ),
+  // PixVerse V7 image-to-video, card read 2026-12-16: the same per-second
+  // rates as text-to-video, audio included; the input image is free.
+  "pixverse/v7/image-to-video": perSecondTiered(
+    "pixverse/v7/image-to-video",
+    [resolutionTier("720p")],
+    { "480p": 0.03552, "720p": 0.07104, "1080p": 0.14208, "2k": 0.2664 },
+    pixverseV7Seconds,
+    "2026-12-16"
+  ),
   // The five-second 480p recording billed 5 units, matching the card rate.
   "pixelcut/looping-video": perSecondTiered(
     "pixelcut/looping-video",

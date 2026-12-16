@@ -14,7 +14,7 @@ overrides:
   path-to-regexp@<0.1.13: 0.1.13
   lodash-es@<=4.17.23: 4.18.0
   glob@<=10.5.0: 13.0.6
-  vite@<6.4.5: 6.4.5
+  vite@<6.4.6: 6.4.6
   postcss@<8.5.23: 8.5.23
   ip-address@<10.3.1: 10.3.1
   fast-uri@<3.1.5: 3.1.5
@@ -100,7 +100,7 @@ importers:
         version: 2.58.10(typescript@5.9.3)(zod@4.6.7)
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@20.19.42)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(vite@6.4.5(@types/node@20.19.42)(tsx@4.23.15))
+        version: 4.1.12(@types/node@20.19.42)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(vite@6.4.6(@types/node@20.19.42)(tsx@4.23.15))
       ws:
         specifier: ^8.23.0
         version: 8.23.0
@@ -1041,7 +1041,7 @@ packages:
     resolution: {integrity: sha512-fKShNpKZzupWZuY0z7egydvL0sqW4INEZBEExMBMAa6izlENEVHwoXgdaTCaBZ5fwlr4xf2o1wXC83n9RpO+NA==}
     peerDependencies:
       msw: ^2.4.9
-      vite: 6.4.5
+      vite: 6.4.6
     peerDependenciesMeta:
       msw:
         optional: true
@@ -1959,8 +1959,8 @@ packages:
       typescript:
         optional: true
 
-  vite@6.4.5:
-    resolution: {integrity: sha512-4enwjFfi4IwtEh0w+jPzpLVOFQiPHmmzPxcHXQOyEur47o6u0jE573DmGpjA+7irXoMLYRZD5ZaFUEneS3abPg==}
+  vite@6.4.6:
+    resolution: {integrity: sha512-RtsraAwEG68idOA6iUOoIpOlcSKROnf815aIq9qHTSrDNpLoBrBa12suyfcEd8qn0xwOVQI1Yhm1GbmTjF600A==}
     engines: {node: ^18.0.0 || ^20.0.0 || >=22.0.0}
     hasBin: true
     peerDependencies:
@@ -2015,7 +2015,7 @@ packages:
       '@vitest/ui': 4.1.12
       happy-dom: '*'
       jsdom: '*'
-      vite: 6.4.5
+      vite: 6.4.6
     peerDependenciesMeta:
       '@edge-runtime/vm':
         optional: true
@@ -2552,7 +2552,7 @@ snapshots:
       obug: 2.1.1
       std-env: 4.1.0
       tinyrainbow: 3.1.0
-      vitest: 4.1.12(@types/node@20.19.42)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(vite@6.4.5(@types/node@20.19.42)(tsx@4.23.15))
+      vitest: 4.1.12(@types/node@20.19.42)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(vite@6.4.6(@types/node@20.19.42)(tsx@4.23.15))
 
   '@vitest/expect@4.1.12':
     dependencies:
@@ -2563,13 +2563,13 @@ snapshots:
       chai: 6.3.0
       tinyrainbow: 3.1.0
 
-  '@vitest/mocker@4.1.12(vite@6.4.5(@types/node@20.19.42)(tsx@4.23.15))':
+  '@vitest/mocker@4.1.12(vite@6.4.6(@types/node@20.19.42)(tsx@4.23.15))':
     dependencies:
       '@vitest/spy': 4.1.12
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
-      vite: 6.4.5(@types/node@20.19.42)(tsx@4.23.15)
+      vite: 6.4.6(@types/node@20.19.42)(tsx@4.23.15)
 
   '@vitest/pretty-format@4.1.12':
     dependencies:
@@ -2598,7 +2598,7 @@ snapshots:
       sirv: 3.0.2
       tinyglobby: 0.2.17
       tinyrainbow: 3.1.0
-      vitest: 4.1.12(@types/node@20.19.42)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(vite@6.4.5(@types/node@20.19.42)(tsx@4.23.15))
+      vitest: 4.1.12(@types/node@20.19.42)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(vite@6.4.6(@types/node@20.19.42)(tsx@4.23.15))
 
   '@vitest/utils@4.1.12':
     dependencies:
@@ -3520,7 +3520,7 @@ snapshots:
       - utf-8-validate
       - zod
 
-  vite@6.4.5(@types/node@20.19.42)(tsx@4.23.15):
+  vite@6.4.6(@types/node@20.19.42)(tsx@4.23.15):
     dependencies:
       esbuild: 0.28.1
       fdir: 6.5.0(picomatch@4.0.4)
@@ -3533,10 +3533,10 @@ snapshots:
       fsevents: 2.3.3
       tsx: 4.23.15
 
-  vitest@4.1.12(@types/node@20.19.42)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(vite@6.4.5(@types/node@20.19.42)(tsx@4.23.15)):
+  vitest@4.1.12(@types/node@20.19.42)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(vite@6.4.6(@types/node@20.19.42)(tsx@4.23.15)):
     dependencies:
       '@vitest/expect': 4.1.12
-      '@vitest/mocker': 4.1.12(vite@6.4.5(@types/node@20.19.42)(tsx@4.23.15))
+      '@vitest/mocker': 4.1.12(vite@6.4.6(@types/node@20.19.42)(tsx@4.23.15))
       '@vitest/pretty-format': 4.1.12
       '@vitest/runner': 4.1.12
       '@vitest/snapshot': 4.1.12
@@ -3553,7 +3553,7 @@ snapshots:
       tinyexec: 1.2.4
       tinyglobby: 0.2.17
       tinyrainbow: 3.1.0
-      vite: 6.4.5(@types/node@20.19.42)(tsx@4.23.15)
+      vite: 6.4.6(@types/node@20.19.42)(tsx@4.23.15)
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@types/node': 20.19.42

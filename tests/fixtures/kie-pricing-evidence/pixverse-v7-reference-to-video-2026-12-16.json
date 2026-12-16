@@ -1,0 +1,112 @@
+{
+  "capturedAt": "2026-12-16",
+  "source": "https://kie.ai/pixverse-v7?model=pixverse-v7%2Freference-to-video",
+  "models": ["pixverse-v7/reference-to-video"],
+  "basis": "KIE lists pixverse-v7/reference-to-video (title \"PixVerse V7 Video Fusion\") on GET /api/v1/models (first seen in the 2026-12-15 scan), with a docs page (https://docs.kie.ai/market/pixverse/v7-reference-to-video.md) and four feed rows billed per second by quality, the same cells as pixverse-v7/text-to-video and image-to-video. Before ac-q4ait4 wrapped the id, check:kie-feed-drift reported the rows as NOT COMPARED (no pricing key). The models API pricingDesc, the free GET /api/v1/models/pixverse-v7/reference-to-video/price and the docs print the same figures and add the billable-seconds rule: output seconds plus the total length of all reference videos (added together, then rounded up to a whole second once), up to 90 billable seconds per request; reference images, reference audio and generated audio add no charge.",
+  "feed": {
+    "endpoint": "POST https://api.kie.ai/client/v1/model-pricing/page",
+    "fetchedAt": "2026-12-16T02:18:05.809Z",
+    "rows": [
+      {
+        "modelDescription": "pixverse-v7, Reference to Video, 480p",
+        "interfaceType": "video",
+        "provider": "Pixverse",
+        "creditPrice": "7.2",
+        "creditUnit": "per second",
+        "usdPrice": "0.036",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/pixverse-v7?model=pixverse-v7%2Freference-to-video",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "pixverse-v7, Reference to Video, 720p",
+        "interfaceType": "video",
+        "provider": "Pixverse",
+        "creditPrice": "14.2",
+        "creditUnit": "per second",
+        "usdPrice": "0.071",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/pixverse-v7?model=pixverse-v7%2Freference-to-video",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "pixverse-v7, Reference to Video, 1080p",
+        "interfaceType": "video",
+        "provider": "Pixverse",
+        "creditPrice": "28.4",
+        "creditUnit": "per second",
+        "usdPrice": "0.142",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/pixverse-v7?model=pixverse-v7%2Freference-to-video",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "pixverse-v7, Reference to Video, 2K",
+        "interfaceType": "video",
+        "provider": "Pixverse",
+        "creditPrice": "53.4",
+        "creditUnit": "per second",
+        "usdPrice": "0.267",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/pixverse-v7?model=pixverse-v7%2Freference-to-video",
+        "discountPrice": false
+      }
+    ]
+  },
+  "models_api": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models",
+    "fetchedAt": "2026-12-16T02:17:44Z",
+    "entries": [
+      {
+        "model": "pixverse-v7/reference-to-video",
+        "slug": "pixverse-v7/reference-to-video",
+        "title": "PixVerse V7 Video Fusion",
+        "provider": "Pixverse",
+        "taskType": ["Video to Video"],
+        "pricingDesc": "PixVerse V7 Reference-to-Video is billed per second: 7.2 credits ($0.036)/s at 480p, 14.2 credits ($0.071)/s at 720p, 28.4 credits ($0.142)/s at 1080p, 53.4 credits ($0.267)/s at 2K. Billable seconds = output seconds + the total length of all reference videos (added together, then rounded up to a whole second once), up to 90 billable seconds per request. Without reference videos, only output seconds are billed. Reference images, reference audio and generated audio add no extra charge.\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%."
+      }
+    ]
+  },
+  "model_price": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models/pixverse-v7/reference-to-video/price",
+    "fetchedAt": "2026-12-16T02:17:43Z",
+    "pricingDesc": "PixVerse V7 Reference-to-Video is billed per second: 7.2 credits ($0.036)/s at 480p, 14.2 credits ($0.071)/s at 720p, 28.4 credits ($0.142)/s at 1080p, 53.4 credits ($0.267)/s at 2K. Billable seconds = output seconds + the total length of all reference videos (added together, then rounded up to a whole second once), up to 90 billable seconds per request. Without reference videos, only output seconds are billed. Reference images, reference audio and generated audio add no extra charge.\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%."
+  },
+  "docs": {
+    "url": "https://docs.kie.ai/market/pixverse/v7-reference-to-video.md",
+    "fetchedAt": "2026-12-16T02:16:00Z",
+    "references": {
+      "image_references": {
+        "maxItems": 30
+      },
+      "video_references": {
+        "maxItems": 5,
+        "totalSecondsMax": 30,
+        "clipSeconds": [3, 30]
+      },
+      "audio_references": {
+        "maxItems": 5,
+        "totalSecondsMax": 30,
+        "clipSeconds": [3, 30]
+      },
+      "rule": "Provide at least one image reference or one video reference. Audio references are optional."
+    },
+    "quality": {
+      "enum": ["480p", "720p", "1080p", "2k"],
+      "default": "1080p"
+    },
+    "duration": {
+      "minimum": 3,
+      "maximum": 60,
+      "default": 10
+    },
+    "quote": "Billing is per second at the selected `quality`: billed seconds = output duration + the total length of all reference videos (added together, then rounded up to a whole second once), up to 90 billed seconds per request. Without reference videos, only the output duration is billed. Reference images, reference audio and generated audio add no extra cost. Failed tasks are not charged.",
+    "schemaEndpoint": "GET https://api.kie.ai/api/v1/models/pixverse-v7/reference-to-video/schema",
+    "schemaFetchedAt": "2026-12-16T02:17:40Z",
+    "note": "Byte-identical to the scan ac-1xi0df copy; the free schema endpoint returns the same input fields, defaults and bounds."
+  }
+}

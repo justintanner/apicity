@@ -238,6 +238,7 @@ export const MODEL_SLUGS = {
     "pixverse-v6-max/image-to-video": "pixv6max",
     "pixverse-v7/text-to-video": "pixv7",
     "pixverse-v7/image-to-video": "pixv7",
+    "pixverse-v7/reference-to-video": "pixv7",
 
     // Image — Grok Imagine
     "grok-imagine/text-to-image": "grok",
@@ -1568,6 +1569,7 @@ export const MODEL_DISPLAY = {
     "pixverse-v6-max/image-to-video": "PixVerse V6 Max",
     "pixverse-v7/text-to-video": "PixVerse V7",
     "pixverse-v7/image-to-video": "PixVerse V7",
+    "pixverse-v7/reference-to-video": "PixVerse V7",
 
     "grok-imagine/text-to-image": "Grok Imagine",
     "grok-imagine/image-to-image": "Grok Imagine",

@@ -7561,6 +7561,125 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
     },
   },
 
+  // https://docs.kie.ai/market/pixverse/v7-reference-to-video
+  "pixverse-v7/reference-to-video": {
+    type: "video",
+    fields: {
+      prompt: {
+        type: "string",
+        required: true,
+        minLength: 1,
+        maxLength: 20000,
+        description:
+          "How to use each reference, calling it as `@` + its ref_name followed by a space (1-20,000 characters)",
+      },
+      image_references: {
+        type: "array",
+        maxItems: 30,
+        description:
+          "Reference images, up to 30, for how subjects and scenes look; free. A request needs at least one image or video reference",
+        items: {
+          type: "object",
+          properties: {
+            image_url: {
+              type: "string",
+              required: true,
+              description:
+                "Reference image URL (HTTP or HTTPS; JPG, JPEG, PNG or WebP, at most 10 MB, each side at most 4,096 px)",
+            },
+            ref_name: {
+              type: "string",
+              description:
+                "Optional name to call this reference in the prompt as `@` + the name, followed by a space; unique across all references in the request",
+            },
+          },
+        },
+      },
+      video_references: {
+        type: "array",
+        maxItems: 5,
+        description:
+          "Reference videos, up to 5 and 30 s in total, for camera movement and motion. Their summed length, rounded up once, is billed on top of the output, up to 90 billed seconds. A request needs at least one image or video reference",
+        items: {
+          type: "object",
+          properties: {
+            video_url: {
+              type: "string",
+              required: true,
+              description:
+                "Reference video URL (HTTP or HTTPS; MP4 or MOV, 3-30 s, at most 50 MB, each side at most 1,920 px)",
+            },
+            ref_name: {
+              type: "string",
+              description:
+                "Optional name to call this reference in the prompt as `@` + the name, followed by a space; unique across all references in the request",
+            },
+          },
+        },
+      },
+      audio_references: {
+        type: "array",
+        maxItems: 5,
+        description:
+          "Optional reference audio clips, up to 5 and 30 s in total, to set the rhythm; free. Use with at least one image or video reference",
+        items: {
+          type: "object",
+          properties: {
+            audio_url: {
+              type: "string",
+              required: true,
+              description:
+                "Reference audio URL (HTTP or HTTPS; MP3, M4A or WAV, 3-30 s, at most 15 MB)",
+            },
+            ref_name: {
+              type: "string",
+              description:
+                "Optional name to call this reference in the prompt as `@` + the name, followed by a space; unique across all references in the request",
+            },
+          },
+        },
+      },
+      aspect_ratio: {
+        type: "string",
+        enum: [
+          "auto",
+          "16:9",
+          "4:3",
+          "3:2",
+          "21:9",
+          "1:1",
+          "9:16",
+          "3:4",
+          "2:3",
+        ],
+        default: "16:9",
+        description:
+          "Output aspect ratio; auto lets the model choose (default 16:9)",
+      },
+      duration: {
+        type: "integer",
+        minimum: 3,
+        maximum: 60,
+        default: 10,
+        description:
+          "Output length in whole seconds, 3-60 (default 10), not counting reference videos; billed per second",
+      },
+      quality: {
+        type: "string",
+        enum: ["480p", "720p", "1080p", "2k"],
+        default: "1080p",
+        description:
+          "Output resolution: 480p, 720p, 1080p (default) or 2k; billed per second at this quality",
+      },
+      generate_audio_switch: {
+        type: "boolean",
+        default: true,
+        description:
+          "Generate audio together with the video (default true); no extra charge",
+      },
+    },
+  },
+
   "happyhorse/text-to-video": {
     type: "video",
     fields: {

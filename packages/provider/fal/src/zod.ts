@@ -5125,6 +5125,59 @@ export type FalFlux3p1ImageToVideoParsedRequest = z.output<
 >;
 
 // ---------------------------------------------------------------------------
+// Black Forest Labs FLUX 3.1 Video (Quality) reference-to-video
+// ---------------------------------------------------------------------------
+
+// Queue OpenAPI read 2026-12-16
+// (sha256 a5dcc48163c5233128e9e594a9a82870c3a7925e1d476ffe8f1ae595e485fb34):
+// the text-to-video input plus three optional reference lists of up to 8 URLs
+// each, in the OpenAPI's field order. Free 422 probes the same day showed the
+// same blank-prompt rule as text-to-video and that fal's validator enforces
+// each list's 8-item cap and string items, but not the card's rule that the
+// references together number 1 to 8: no references, and 9 or 24 across the
+// three lists, drew no field error beside the guard's. The OpenAPI marks every
+// list optional, so that rule stays prose.
+// Docs: https://fal.ai/models/blackforestlabs/flux-3.1/reference-to-video/api
+export const FalFlux3p1ReferenceToVideoRequestSchema = z.object({
+  prompt: FalFlux3p1TextToVideoRequestSchema.shape.prompt.describe(
+    "The text prompt describing the video to generate or how to edit the reference clip. Refer to references by type and 1-based order (`image 1`, `video 1`, `audio 1`)."
+  ),
+  image_urls: z
+    .array(z.string())
+    .max(8)
+    .optional()
+    .describe(
+      "Reference images (up to 20 MB each), called `image 1`, `image 2`, and so on. Images, videos, and audio together must number 1 to 8."
+    ),
+  video_urls: z
+    .array(z.string())
+    .max(8)
+    .optional()
+    .describe(
+      "Reference MP4 clips (up to 50 MB each; the first 20 seconds are used), called `video 1`, `video 2`, and so on: a clip to edit or to drive motion. Images, videos, and audio together must number 1 to 8."
+    ),
+  audio_urls: z
+    .array(z.string())
+    .max(8)
+    .optional()
+    .describe(
+      "Reference audio clips (WAV, MP3, M4A, FLAC, or OGG; up to 20 MB and 60 seconds each; the first 20 seconds are used), called `audio 1`, `audio 2`, and so on. Images, videos, and audio together must number 1 to 8."
+    ),
+  aspect_ratio: FalFlux3p1TextToVideoRequestSchema.shape.aspect_ratio,
+  resolution: FalFlux3p1TextToVideoRequestSchema.shape.resolution,
+  duration: FalFlux3p1TextToVideoRequestSchema.shape.duration,
+  safety_tolerance: FalFlux3p1TextToVideoRequestSchema.shape.safety_tolerance,
+});
+export type FalFlux3p1ReferenceToVideoRequest = z.input<
+  typeof FalFlux3p1ReferenceToVideoRequestSchema
+>;
+export type FalFlux3p1ReferenceToVideoRequestInput =
+  FalFlux3p1ReferenceToVideoRequest;
+export type FalFlux3p1ReferenceToVideoParsedRequest = z.output<
+  typeof FalFlux3p1ReferenceToVideoRequestSchema
+>;
+
+// ---------------------------------------------------------------------------
 // Black Forest Labs FLUX 3.1 Image (Quality) edit-image
 // ---------------------------------------------------------------------------
 
@@ -22747,6 +22800,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
     FalFlux3p1FastTextToImageRequestSchema,
   "blackforestlabs/flux-3.1/image-to-video":
     FalFlux3p1ImageToVideoRequestSchema,
+  "blackforestlabs/flux-3.1/reference-to-video":
+    FalFlux3p1ReferenceToVideoRequestSchema,
   "blackforestlabs/flux-3.1/text-to-image": FalFlux3p1TextToImageRequestSchema,
   "blackforestlabs/flux-3.1/text-to-video": FalFlux3p1TextToVideoRequestSchema,
   "blackforestlabs/flux-3/klein/base/trainer":

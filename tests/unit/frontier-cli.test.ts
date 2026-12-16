@@ -59,6 +59,9 @@ describe("apicity frontier", () => {
     // t2v: Agnes Video 3.0 Preview mapped to @apicity/agnes, PixVerse V7 to
     // kie; Utopai X open.
     expect(table).toMatch(/^t2v\s.*\s9\/10\s+elo$/m);
+    // v2v: FLUX 3.1 (Quality) mapped to fal reference-to-video, whose
+    // video_urls edit a clip (ac-um9d4b); Bach 1.0 Pro open.
+    expect(table).toMatch(/^v2v\s.*\s9\/10\s+elo$/m);
     expect(table).toContain("10/10");
     // r2v derives 9 rows: MiniMax H3 Max and HeyGen Video 1 left on
     // 2026-12-15, and PixVerse V7 joined once kie mapped its

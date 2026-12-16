@@ -57,6 +57,7 @@ import type {
   WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequest,
   WaveSpeedMurekaAiMurekaV9p5GenerateSongRequest,
   WaveSpeedMurekaAiMurekaV9p5PromptToSongRequest,
+  WaveSpeedPixversePixverseV7ImageToVideoRequest,
   WaveSpeedPixversePixverseV7TextToVideoRequest,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequest,
   WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequest,
@@ -184,6 +185,7 @@ import {
   WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5GenerateSongRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5PromptToSongRequestSchema,
+  WaveSpeedPixversePixverseV7ImageToVideoRequestSchema,
   WaveSpeedPixversePixverseV7TextToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequestSchema,
@@ -2621,6 +2623,22 @@ export function createWaveSpeed(
         },
         pixverse: {
           pixverseV7: {
+            // POST https://api.wavespeed.ai/api/v3/pixverse/pixverse-v7/image-to-video
+            // Docs: https://wavespeed.ai/models/pixverse/pixverse-v7/image-to-video
+            imageToVideo: Object.assign(
+              async (
+                body: WaveSpeedPixversePixverseV7ImageToVideoRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/pixverse/pixverse-v7/image-to-video",
+                  body,
+                  signal
+                );
+              },
+              { schema: WaveSpeedPixversePixverseV7ImageToVideoRequestSchema }
+            ),
             // POST https://api.wavespeed.ai/api/v3/pixverse/pixverse-v7/text-to-video
             // Docs: https://wavespeed.ai/models/pixverse/pixverse-v7/text-to-video
             textToVideo: Object.assign(

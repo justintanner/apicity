@@ -5041,3 +5041,81 @@ describe("WaveSpeed PixVerse V7 text-to-video pricing", () => {
     expect(result.warnings).toHaveLength(1);
   });
 });
+
+describe("WaveSpeed PixVerse V7 image-to-video pricing", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/pixverse-pixverse-v7-image-to-video-2026-12-16.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    llmsPricing: string;
+    page: { price_inputs: string[]; discount_rate: number };
+    quotes: { case: string; inputs: Record<string, unknown>; price: number }[];
+    unvalidated: {
+      case: string;
+      inputs: Record<string, unknown>;
+      price: number;
+    }[];
+  };
+
+  it.each(evidence.quotes)(
+    "matches the list quote for $case",
+    ({ inputs, price }) => {
+      const result = estimate(evidence.model, inputs);
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+    }
+  );
+
+  it("bills only duration and resolution, with no promotion", () => {
+    expect(evidence.page.price_inputs).toEqual(["duration", "resolution"]);
+    expect(evidence.page.discount_rate).toBe(100);
+  });
+
+  it("matches every list price in the llms.txt tables", () => {
+    const lines = evidence.llmsPricing.split("\n");
+    expect(lines).toContain("| Resolution | Price per second |");
+    expect(lines).toContain("| Resolution | 5 s | 15 s | 30 s | 60 s |");
+    let cells = 0;
+    for (const resolution of ["480p", "720p", "1080p", "2k"]) {
+      const [rateRow, totalsRow] = lines.filter((line) =>
+        line.startsWith(`| ${resolution} |`)
+      );
+      const perSecond = Number(/\$([\d.]+)\/s/.exec(rateRow ?? "")?.[1]);
+      // The shortest render is 3 s, so the rate is a third of its price.
+      expect(
+        estimate(evidence.model, { resolution, duration: 3 }).usd / 3,
+        `${resolution} per second`
+      ).toBeCloseTo(perSecond, 9);
+      cells += 1;
+      const totals = [...(totalsRow ?? "").matchAll(/\$([\d.]+)/g)].map(
+        (match) => Number(match[1])
+      );
+      expect(totals).toHaveLength(4);
+      [5, 15, 30, 60].forEach((duration, i) => {
+        expect(
+          estimate(evidence.model, { resolution, duration }).usd,
+          `${resolution} ${duration} s`
+        ).toBeCloseTo(totals[i] ?? NaN, 9);
+        cells += 1;
+      });
+    }
+    expect(cells).toBe(20);
+  });
+
+  it("prices an empty body at the catalog defaults, as the quote did", () => {
+    const empty = evidence.unvalidated.find(
+      ({ case: label }) => label === "empty body"
+    );
+    expect(empty?.price).toBe(0.4);
+    expect(estimate(evidence.model, {}).usd).toBeCloseTo(0.4, 9);
+  });
+
+  it("fails closed on a duration that is not a number", () => {
+    const result = estimate(evidence.model, { duration: "5" });
+    expect(result.usd).toBe(0);
+    expect(result.warnings).toHaveLength(1);
+  });
+});

@@ -5109,6 +5109,31 @@ export const fal: Record<string, ModelPricing> = {
     rates: { "480p": 0.068, "720p": 0.14, "1080p": 0.28 },
     source: source("alibaba/happy-wan/prime/reference-to-video", "2026-12-16"),
   },
+  // HappyWan Prime US reference-to-video, card read 2026-12-16: the same list
+  // rates as Prime reference-to-video, output $0.068/$0.14/$0.28 per second at
+  // 480p/720p/1080p (default 1080p) and every reference video second at
+  // $0.0408/$0.084/$0.168 for the output resolution, with inference in the US
+  // region. Reference images and audio are free. The card offers 50% off
+  // until 2027-01-14 00:00 UTC, and GET /v1/models/pricing reported that
+  // discounted $0.025 per second on 2026-12-16. The recorded 2 s 480p call
+  // with one reference image returned 2.041667 s and billed
+  // x-fal-billable-units 2.72, $0.068, half of list under the offer.
+  "alibaba/happy-wan/us/prime/reference-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: happyWanPrimeReferenceOutputSeconds,
+    extra: happyWanPrimeReferenceInputUsd,
+    warn: happyWanReferenceWarn(
+      "alibaba/happy-wan/us/prime/reference-to-video",
+      "the input rate"
+    ),
+    select: [resolutionTier("1080p")],
+    rates: { "480p": 0.068, "720p": 0.14, "1080p": 0.28 },
+    source: source(
+      "alibaba/happy-wan/us/prime/reference-to-video",
+      "2026-12-16"
+    ),
+  },
 
   // Wan 3.0 and Wan 3.0 Prime, cards read 2026-10-29. Base is
   // $0.05/$0.10/$0.20 and Prime is $0.068/$0.14/$0.28 at 480p/720p/1080p.

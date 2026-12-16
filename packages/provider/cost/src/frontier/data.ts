@@ -1854,6 +1854,12 @@ export const FRONTIER = {
             pricingKey: "alibaba/happy-wan/prime/reference-to-video",
             note: "Prime list rates by output resolution. Every reference video second bills at the lower input rate. The model card offers 50% off until 2027-01-14 at 00:00 UTC.",
           },
+          {
+            provider: "fal",
+            dotPath: "alibaba.happyWan.us.prime.referenceToVideo",
+            pricingKey: "alibaba/happy-wan/us/prime/reference-to-video",
+            note: "Prime list rates by output resolution. Every reference video second bills at the lower input rate. The model card offers 50% off until 2027-01-14 at 00:00 UTC.",
+          },
         ],
       },
       {

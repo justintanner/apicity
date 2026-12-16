@@ -253,6 +253,19 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST alibaba.happyWan.us.prime.referenceToVideo": {
+    "source": "fal/alibaba-happy-wan-us-prime-reference-to-video",
+    "payload": {
+      "prompt": "Image 1 slowly blinks.",
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+      ],
+      "resolution": "480p",
+      "duration": 2
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST alibaba.happyWan.us.prime.textToVideo": {
     "source": "fal/alibaba-happy-wan-us-prime-text-to-video",
     "payload": {

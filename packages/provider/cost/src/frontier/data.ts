@@ -1303,6 +1303,12 @@ export const FRONTIER = {
             pricingKey: "alibaba/happywan-prime/image-to-video",
             note: "WaveSpeed's HappyWan Prime, the faster version, with the same frame, duration and resolution choices, billed per output second by resolution.",
           },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.alibaba.happywanPrime.imageToVideoSpicy",
+            pricingKey: "alibaba/happywan-prime/image-to-video-spicy",
+            note: "WaveSpeed's spicy HappyWan Prime image-to-video variant, the faster version (required first frame, optional prompt and last frame, 2-45 s at 480p, 720p or 1080p), billed per output second by resolution.",
+          },
         ],
       },
       {

@@ -30,6 +30,7 @@ wavespeed	api.v3.alibaba.happyhorse1p1.imageToVideo	POST	https://api.wavespeed.a
 wavespeed	api.v3.alibaba.happywan.imageToVideo	POST	https://api.wavespeed.ai/api/v3/alibaba/happywan/image-to-video	https://wavespeed.ai/models/alibaba/happywan/image-to-video
 wavespeed	api.v3.alibaba.happywan.imageToVideoSpicy	POST	https://api.wavespeed.ai/api/v3/alibaba/happywan/image-to-video-spicy	https://wavespeed.ai/models/alibaba/happywan/image-to-video-spicy
 wavespeed	api.v3.alibaba.happywanPrime.imageToVideo	POST	https://api.wavespeed.ai/api/v3/alibaba/happywan-prime/image-to-video	https://wavespeed.ai/models/alibaba/happywan-prime/image-to-video
+wavespeed	api.v3.alibaba.happywanPrime.imageToVideoSpicy	POST	https://api.wavespeed.ai/api/v3/alibaba/happywan-prime/image-to-video-spicy	https://wavespeed.ai/models/alibaba/happywan-prime/image-to-video-spicy
 wavespeed	api.v3.alibaba.happywan.videoEdit	POST	https://api.wavespeed.ai/api/v3/alibaba/happywan/video-edit	https://wavespeed.ai/models/alibaba/happywan/video-edit
 wavespeed	api.v3.alibaba.happywanPrime.videoEdit	POST	https://api.wavespeed.ai/api/v3/alibaba/happywan-prime/video-edit	https://wavespeed.ai/models/alibaba/happywan-prime/video-edit
 wavespeed	api.v3.alibaba.happywan.textToVideo	POST	https://api.wavespeed.ai/api/v3/alibaba/happywan/text-to-video	https://wavespeed.ai/models/alibaba/happywan/text-to-video

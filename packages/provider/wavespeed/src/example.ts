@@ -599,6 +599,18 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.bytedance.seedance2p5Flash.imageToVideoTurbo": {
+    "source": "wavespeed/bytedance-seedance-2-5-flash-image-to-video-turbo",
+    "payload": {
+      "prompt": "The cat slowly blinks and turns its head toward the window.",
+      "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+      "resolution": "720p",
+      "duration": 4,
+      "generate_audio": false
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.bytedance.seedance2p5Flash.referenceToVideo": {
     "source": "wavespeed/bytedance-seedance-2-5-flash-reference-to-video",
     "payload": {

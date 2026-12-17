@@ -47,6 +47,7 @@ import type {
   WaveSpeedBytedanceSeedance2p0VideoEditRequest,
   WaveSpeedBytedanceSeedance2p5FlashImageToVideoRequest,
   WaveSpeedBytedanceSeedance2p5FlashImageToVideoSpicyRequest,
+  WaveSpeedBytedanceSeedance2p5FlashImageToVideoTurboRequest,
   WaveSpeedBytedanceSeedance2p5FlashReferenceToVideoRequest,
   WaveSpeedBytedanceSeedance2p5ImageToVideoRequest,
   WaveSpeedBytedanceSeedance2p5ReferenceToVideoRequest,
@@ -196,6 +197,7 @@ import {
   WaveSpeedBytedanceSeedance2p0VideoEditRequestSchema,
   WaveSpeedBytedanceSeedance2p5FlashImageToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p5FlashImageToVideoSpicyRequestSchema,
+  WaveSpeedBytedanceSeedance2p5FlashImageToVideoTurboRequestSchema,
   WaveSpeedBytedanceSeedance2p5FlashReferenceToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p5ImageToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p5ReferenceToVideoRequestSchema,
@@ -1326,6 +1328,26 @@ export function createWaveSpeed(
               {
                 schema:
                   WaveSpeedBytedanceSeedance2p5FlashImageToVideoSpicyRequestSchema,
+              }
+            ),
+            // sig-ok: version dots become "p" (fal dot rule)
+            // POST https://api.wavespeed.ai/api/v3/bytedance/seedance-2.5-flash/image-to-video-turbo
+            // Docs: https://wavespeed.ai/models/bytedance/seedance-2.5-flash/image-to-video-turbo
+            imageToVideoTurbo: Object.assign(
+              async (
+                body: WaveSpeedBytedanceSeedance2p5FlashImageToVideoTurboRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/bytedance/seedance-2.5-flash/image-to-video-turbo",
+                  body,
+                  signal
+                );
+              },
+              {
+                schema:
+                  WaveSpeedBytedanceSeedance2p5FlashImageToVideoTurboRequestSchema,
               }
             ),
             // sig-ok: version dots become "p" (fal dot rule)

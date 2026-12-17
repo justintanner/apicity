@@ -736,6 +736,45 @@ export const WaveSpeedBytedanceSeedance2p5FlashImageToVideoSpicyRequestSchema =
       ),
   });
 
+// bytedance/seedance-2.5-flash/image-to-video-turbo, from WaveSpeed's published
+// schema (/center/default/api/v1/model_schema, read 2026-12-17). Unlike the
+// plain image-to-video route, resolution is 720p or 1080p only (generated at
+// 480p and upscaled) and output_format is absent.
+export const WaveSpeedBytedanceSeedance2p5FlashImageToVideoTurboRequestSchema =
+  z.object({
+    prompt: z
+      .string()
+      .describe(
+        "Describe the scene, action, camera movement, and mood for the video."
+      ),
+    image: z
+      .string()
+      .describe("Start image URL to guide the video generation."),
+    last_image: z
+      .string()
+      .optional()
+      .describe("Last frame image URL for video continuation."),
+    resolution: z
+      .enum(["720p", "1080p"])
+      .optional()
+      .describe(
+        "Output video resolution. The video is generated at 480p and upscaled. WaveSpeed default: `720p`."
+      ),
+    duration: z
+      .number()
+      .int()
+      .min(4)
+      .max(30)
+      .optional()
+      .describe("Length of the video in seconds, 4-30. WaveSpeed default: 5."),
+    generate_audio: z
+      .boolean()
+      .optional()
+      .describe(
+        "Generate native audio synchronized with the output video. WaveSpeed default: true. Audio does not change the price."
+      ),
+  });
+
 // bytedance/seedance-2.5-flash/reference-to-video, from WaveSpeed's model
 // catalog (GET /api/v3/models) and llms.txt, both read 2026-11-25.
 export const WaveSpeedBytedanceSeedance2p5FlashReferenceToVideoRequestSchema =

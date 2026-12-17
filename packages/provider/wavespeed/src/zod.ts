@@ -1942,6 +1942,14 @@ export const WaveSpeedWavespeedAiMinimaxH3SingularityImageToVideoRequestSchema =
       ),
   });
 
+// wavespeed-ai/minimax-h3/image-to-video, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/wavespeed-ai/minimax-h3/image-to-video,
+// read 2026-12-17). WaveSpeed's open-weights MiniMax H3 I2V route publishes
+// the same Input as the Singularity route above, so it shares that shape.
+export const WaveSpeedWavespeedAiMinimaxH3ImageToVideoRequestSchema = z.object(
+  WaveSpeedWavespeedAiMinimaxH3SingularityImageToVideoRequestSchema.shape
+);
+
 // bytedance/seedance-2.5/reference-to-video, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02; output_format added 2026-11-30).
 export const WaveSpeedBytedanceSeedance2p5ReferenceToVideoRequestSchema =

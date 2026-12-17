@@ -137,6 +137,15 @@ quotes it at 0.05 USD. fal states units, not a charge, so
 `tests/unit/cost-recording-accuracy.test.ts` does not read that recording and
 lists nothing for it.
 
+On 2026-12-17 `ac-ugpjcj` re-read the MiniMax H3 Max Turbo reference-to-video
+card. Its per-second rates returned to 0.05/0.08/0.16 USD/s at 480p/768p/1080p
+("A 5-second 768p clip costs $0.40") and reference tokens beyond the 4,096
+included moved to 0.02 USD per 1,000, with no promotion or end date named.
+`GET /v1/models/pricing` still returns 0.05 USD/s, which now agrees with the
+card, and the floor again quotes the 2 s 480P recording
+`minimax-h3-max-turbo-reference-to-video_3556569972` at 0.10 USD, matching its
+2 billed units.
+
 **The hand-written KIE cassettes.** `kling-v3-turbo-text-to-video_1058703467` and
 `kling-v3-turbo-text-to-video-1080p_717102705` were written by hand in 4467fd2a: their
 task ids end in `_apicity`, their results are on example.com, and the poll is in the

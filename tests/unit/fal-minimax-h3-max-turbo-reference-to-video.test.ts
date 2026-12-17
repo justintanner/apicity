@@ -71,14 +71,16 @@ describe("MiniMax H3 Max Turbo reference-to-video contract", () => {
     }
   });
 
-  // The card re-read on 2026-12-11 halved the per-second rates (the Turbo
-  // text- and image-to-video rates) and raised the reference-token overage
-  // from $0.016 to $0.024 per 1,000. The pricing API still said $0.05/s.
-  it("quotes the requested seconds at the 2026-12-11 card rates", () => {
+  // The card re-read on 2026-12-17 returned the per-second rates to
+  // $0.05/$0.08/$0.16 (up from 2026-12-11's $0.025/$0.04/$0.08) and set
+  // the reference-token overage to $0.02 per 1,000 (was $0.024). The
+  // pricing API ($0.05/s) and the 2026-10-31 2 s 480P recording (2 units,
+  // $0.10) now agree with the card.
+  it("quotes the requested seconds at the 2026-12-17 card rates", () => {
     for (const [resolution, duration, usd, perUnitUsd] of [
-      ["480P", 2, 0.05, 0.025],
-      ["768P", 5, 0.2, 0.04],
-      ["1080P", 15, 1.2, 0.08],
+      ["480P", 2, 0.1, 0.05],
+      ["768P", 5, 0.4, 0.08],
+      ["1080P", 15, 2.4, 0.16],
     ] as const) {
       const result = computeEstimate({
         provider: "fal",
@@ -91,9 +93,9 @@ describe("MiniMax H3 Max Turbo reference-to-video contract", () => {
         unit: "seconds",
         perUnitUsd,
       });
-      expect(result.rateAsOf, resolution).toBe("2026-12-11");
+      expect(result.rateAsOf, resolution).toBe("2026-12-17");
       expect(result.warnings, resolution).toEqual([
-        "fal 'minimax/h3-max-turbo/reference-to-video': prices the requested seconds only; the output can run about 0.7 s longer, and reference tokens beyond the included 4,096 ($0.024 per 1,000) are not counted, so this estimate is a lower bound",
+        "fal 'minimax/h3-max-turbo/reference-to-video': prices the requested seconds only; the output can run about 0.7 s longer, and reference tokens beyond the included 4,096 ($0.02 per 1,000) are not counted, so this estimate is a lower bound",
       ]);
     }
   });

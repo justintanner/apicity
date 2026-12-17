@@ -703,15 +703,18 @@ With `publish_via=workflow`, a partial publish is a failed run of
   npm, so the second run publishes the rest, `@apicity/cli` last.
 - **Wait first.** The lane reads what the failed run attempted: its result
   table, or, for a run with no table (cancelled, timed out, or its runner
-  died), GitHub's step list and the logs of its two publish steps. A step that
-  was cut also counts the next package it walks that npm does not show: it may
-  have been in flight. `npm view` for each package at the version says what is
-  visible. Attempted and not visible means wait, at most 30 minutes after the
-  run ended, then dispatch once more. The table alone never proves an upload:
-  pnpm can label an npm killed by a signal as uploaded. When neither the table
-  nor the log can say what was attempted (gh fails, the log is empty, or gh
-  cannot tell its steps apart), the lane stops before any second dispatch and
-  mails the mayor.
+  died), GitHub's step list and the raw log of the run's job. Before each
+  upload, the two publish steps print `release-npm: publish attempt <package>`,
+  and those lines alone name what was attempted. A step that was cut also
+  counts the next package it walks, after the last one its log names, that npm
+  does not show (a clean E404): it may have been in flight. `npm view` for each
+  package at the version says what is visible. Attempted and not visible means
+  wait, at most 30 minutes after the run ended, then dispatch once more. The
+  table alone never proves an upload: pnpm can label an npm killed by a signal
+  as uploaded. When neither the table nor the log can say what was attempted
+  (gh fails, the log is empty, a publish step that started has no attempt line,
+  or `npm view` fails with anything but E404 three times), the lane stops
+  before any second dispatch and mails the mayor.
 - **Staged versions.** A version the run attempted that npm still does not
   show after 30 minutes is not uploaded again: a second upload fails with E409
   ("Cannot publish over previously staged version"). While the old token

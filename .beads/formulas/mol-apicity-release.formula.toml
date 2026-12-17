@@ -862,17 +862,24 @@ progress. A variable that a block reads (`EXPECT`, `AGAIN`, `ONCE`, `PACKAGES`,
 **W1. Check the release commit and `release.yml` at it, before anything leaves the box:**
 ```bash
 [ "{{publish_via}}" = "workflow" ] || { echo "STOP: this block belongs to the workflow path; publish_via is {{publish_via}}." >&2; exit 1; }
+# What a STOP of W1 says: on a resumed release origin/stable already holds
+# {{version}}, so stable is pushed; only otherwise was nothing pushed.
+if [ "$(git show "origin/stable:packages/cli/package.json" 2> /dev/null | jq -r '.version' 2> /dev/null)" = "{{version}}" ]; then
+  pushed="stable is pushed at $(git rev-parse origin/stable 2> /dev/null || echo unknown) as of the last fetch."
+else
+  pushed="Nothing was pushed or dispatched."
+fi
 release_sha=$(git rev-parse stable)
-[ "$(git rev-parse --abbrev-ref HEAD)" = stable ] || { echo "STOP: the checkout is not on stable." >&2; exit 1; }
-[ -z "$(git status --porcelain)" ] || { echo "STOP: the working tree is not clean." >&2; exit 1; }
-[ "$(node -p 'require("./packages/cli/package.json").version')" = "{{version}}" ] || { echo "STOP: packages/cli is not at {{version}}." >&2; exit 1; }
+[ "$(git rev-parse --abbrev-ref HEAD)" = stable ] || { echo "STOP: the checkout is not on stable. $pushed" >&2; exit 1; }
+[ -z "$(git status --porcelain)" ] || { echo "STOP: the working tree is not clean. $pushed" >&2; exit 1; }
+[ "$(node -p 'require("./packages/cli/package.json").version')" = "{{version}}" ] || { echo "STOP: packages/cli is not at {{version}}. $pushed" >&2; exit 1; }
 release_yml_sha256=$(set -o pipefail; git show "$release_sha:.github/workflows/release.yml" | sha256sum | cut -d' ' -f1) || release_yml_sha256="missing"
 if [ -z "{{release_yml_sha256}}" ] || [ "$release_yml_sha256" != "{{release_yml_sha256}}" ]; then
-  echo "STOP: release.yml at $release_sha has sha256 $release_yml_sha256; release_yml_sha256 is '{{release_yml_sha256}}'. Nothing was pushed or dispatched." >&2
+  echo "STOP: release.yml at $release_sha has sha256 $release_yml_sha256; release_yml_sha256 is '{{release_yml_sha256}}'. $pushed" >&2
   exit 1
 fi
-git fetch origin stable || { echo "STOP: could not fetch origin/stable. Nothing was pushed or dispatched; run W1 again." >&2; exit 1; }
-git merge-base --is-ancestor origin/stable "$release_sha" || { echo "STOP: origin/stable is not an ancestor of the release commit." >&2; exit 1; }
+git fetch origin stable || { echo "STOP: could not fetch origin/stable; run W1 again. $pushed" >&2; exit 1; }
+git merge-base --is-ancestor origin/stable "$release_sha" || { echo "STOP: origin/stable is not an ancestor of the release commit. $pushed" >&2; exit 1; }
 echo "Release commit $release_sha: release.yml sha256 matches. Push stable (W2)."
 ```
 
@@ -880,7 +887,9 @@ Sub-step 1 read `release.yml` at `origin/main`. W1 reads it at the release
 commit, the copy the run executes. A stop at the hash is the same stop as in
 sub-step 1: mail the mayor one line with the computed sha256, and park.
 On a new release `stable` is untouched, so nothing has to be undone; on a
-resumed release it is pushed, and the mail line says so (see the header).
+resumed release it is pushed. Every STOP of W1 says which: `stable is pushed at
+<sha>` when `origin/stable` already holds `{{version}}`, and only otherwise
+`Nothing was pushed or dispatched`.
 
 **W2. Push `stable` with the deploy key:**
 ```bash
@@ -916,17 +925,31 @@ recent=$(printf '%s' "$runs" | jq -r '[.[] | select(.displayTitle == "Release dr
   || { echo "STOP: could not read the release.yml runs of $release_sha. stable is pushed at $release_sha." >&2; exit 1; }
 [ -z "$recent" ] || { echo "WAIT: dry-run run(s) $recent of $release_sha are open or less than 10 minutes old; dispatch no other. Watch the newest with W4 (EXPECT=dry-run). stable is pushed at $release_sha." >&2; exit 1; }
 # The run record, read the same way in W3, W4 and W5: the /tmp file and the
-# release bead's notes, one line per run id, oldest first.
+# notes of the release beads, one line per run id, oldest first. The release
+# beads are release_bead when it is set, otherwise every bead titled
+# "Release Apicity v{{version}}" in any status, looked up as the header does.
 record="/tmp/apicity-release-v{{version}}.run"
-release_bead="{{release_bead}}"
-[ -n "$release_bead" ] || release_bead=$(bd list --title-contains "Release Apicity v{{version}}" --limit 0 --json 2> /dev/null | jq -r 'if type == "array" then .[0].id // empty else empty end' 2> /dev/null) || release_bead=""
-bead_lines=""
-if [ -n "$release_bead" ] && notes=$(bd show "$release_bead" --json 2> /dev/null | jq -er '(if type == "array" then .[0] else . end) | select(type == "object" and has("id")) | .notes // "" | strings' 2> /dev/null); then
-  bead_lines=$(printf '%s\n' "$notes" | sed -n 's/^release\.yml dispatch: //p')
-else
-  echo "NOTE: the release bead ${release_bead:-<none>} could not be read, so the run record is $record alone." >&2
+beads="{{release_bead}}"
+if [ -z "$beads" ]; then
+  beads=$(set -o pipefail; bd list --all --title-contains "Release Apicity v{{version}}" --limit 0 --json 2> /dev/null \
+    | jq -er 'if type == "array" then [.[] | select(.title == "Release Apicity v{{version}}") | .id] | join(" ") else error("not a list") end') \
+    || beads=""
 fi
-recorded=$({ cat "$record" 2> /dev/null; printf '%s\n' "$bead_lines"; } | awk 'NF == 4 && !seen[$2]++' | LC_ALL=C sort -s -k4,4)
+bead_lines=""
+unread=""
+for bead in $beads; do
+  if notes=$(bd show "$bead" --json 2> /dev/null | jq -er '(if type == "array" then .[0] else . end) | select(type == "object" and has("id")) | .notes // "" | strings' 2> /dev/null); then
+    bead_lines="$bead_lines$(printf '%s\n' "$notes" | sed -n 's/^release\.yml dispatch: //p')"$'\n'
+  else
+    unread="$unread $bead"
+  fi
+done
+if [ -z "$beads" ] || [ "$unread" = " $beads" ]; then
+  echo "NOTE: the release bead ${beads:-<none>} could not be read, so the run record is $record alone." >&2
+elif [ -n "$unread" ]; then
+  echo "NOTE: the release bead(s)$unread could not be read, so the run record leaves out their notes." >&2
+fi
+recorded=$({ cat "$record" 2> /dev/null; printf '\n%s\n' "$bead_lines"; } | awk 'NF == 4 && !seen[$2]++' | LC_ALL=C sort -s -k4,4)
 held=$(printf '%s\n' "$recorded" | jq -Rrs --arg mode dry-run --arg sha "$release_sha" --argjson runs "$runs" '
   [split("\n")[] | split(" ") | select(length == 4 and .[0] == $mode and .[2] == $sha)
    | select(now - (.[3] | fromdateiso8601) < 600) | .[1] as $id
@@ -966,8 +989,11 @@ run_id=$(printf '%s\n' "$out" | command grep -oE 'https://github\.com/justintann
 line="dry-run $run_id $release_sha $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 printf '%s\n' "$line" >> "$record" \
   || echo "WARNING: $record did not take the record line; the release bead's notes still get it: release.yml dispatch: $line" >&2
-bd update "$release_bead" --append-notes "release.yml dispatch: $line" > /dev/null \
-  || echo "WARNING: the release bead ${release_bead:-<none>} did not take the record line; append it by hand: release.yml dispatch: $line" >&2
+[ -n "$beads" ] || echo "WARNING: the release bead <none> did not take the record line; append it by hand: release.yml dispatch: $line" >&2
+for bead in $beads; do
+  bd update "$bead" --append-notes "release.yml dispatch: $line" > /dev/null \
+    || echo "WARNING: the release bead $bead did not take the record line; append it by hand: release.yml dispatch: $line" >&2
+done
 echo "dry-run run $run_id dispatched. Watch it with W4 (EXPECT=dry-run)."
 ```
 
@@ -990,17 +1016,31 @@ case "$expect" in
   *) echo "STOP: set EXPECT=dry-run or EXPECT=publish on the line above W4: the mode of the run you are waiting for. stable is pushed at $stable_sha." >&2; exit 3 ;;
 esac
 # The run record, read the same way in W3, W4 and W5: the /tmp file and the
-# release bead's notes, one line per run id, oldest first.
+# notes of the release beads, one line per run id, oldest first. The release
+# beads are release_bead when it is set, otherwise every bead titled
+# "Release Apicity v{{version}}" in any status, looked up as the header does.
 record="/tmp/apicity-release-v{{version}}.run"
-release_bead="{{release_bead}}"
-[ -n "$release_bead" ] || release_bead=$(bd list --title-contains "Release Apicity v{{version}}" --limit 0 --json 2> /dev/null | jq -r 'if type == "array" then .[0].id // empty else empty end' 2> /dev/null) || release_bead=""
-bead_lines=""
-if [ -n "$release_bead" ] && notes=$(bd show "$release_bead" --json 2> /dev/null | jq -er '(if type == "array" then .[0] else . end) | select(type == "object" and has("id")) | .notes // "" | strings' 2> /dev/null); then
-  bead_lines=$(printf '%s\n' "$notes" | sed -n 's/^release\.yml dispatch: //p')
-else
-  echo "NOTE: the release bead ${release_bead:-<none>} could not be read, so the run record is $record alone." >&2
+beads="{{release_bead}}"
+if [ -z "$beads" ]; then
+  beads=$(set -o pipefail; bd list --all --title-contains "Release Apicity v{{version}}" --limit 0 --json 2> /dev/null \
+    | jq -er 'if type == "array" then [.[] | select(.title == "Release Apicity v{{version}}") | .id] | join(" ") else error("not a list") end') \
+    || beads=""
 fi
-recorded=$({ cat "$record" 2> /dev/null; printf '%s\n' "$bead_lines"; } | awk 'NF == 4 && !seen[$2]++' | LC_ALL=C sort -s -k4,4)
+bead_lines=""
+unread=""
+for bead in $beads; do
+  if notes=$(bd show "$bead" --json 2> /dev/null | jq -er '(if type == "array" then .[0] else . end) | select(type == "object" and has("id")) | .notes // "" | strings' 2> /dev/null); then
+    bead_lines="$bead_lines$(printf '%s\n' "$notes" | sed -n 's/^release\.yml dispatch: //p')"$'\n'
+  else
+    unread="$unread $bead"
+  fi
+done
+if [ -z "$beads" ] || [ "$unread" = " $beads" ]; then
+  echo "NOTE: the release bead ${beads:-<none>} could not be read, so the run record is $record alone." >&2
+elif [ -n "$unread" ]; then
+  echo "NOTE: the release bead(s)$unread could not be read, so the run record leaves out their notes." >&2
+fi
+recorded=$({ cat "$record" 2> /dev/null; printf '\n%s\n' "$bead_lines"; } | awk 'NF == 4 && !seen[$2]++' | LC_ALL=C sort -s -k4,4)
 [ -n "$recorded" ] || { echo "STOP: no dispatched run is recorded for {{version}}, in $record or in the release bead's notes. stable is pushed at $stable_sha." >&2; exit 3; }
 [ -s "$record" ] || printf '%s\n' "$recorded" > "$record" || echo "WARNING: $record could not be written; W4 goes on with the record it read." >&2
 read -r mode run_id release_sha dispatched_at <<< "${recorded##*$'\n'}"
@@ -1074,17 +1114,31 @@ recent=$(printf '%s' "$publish_runs" | jq -r '[.[] | select(.status != "complete
   || { echo "STOP: could not read the release.yml runs of $release_sha. stable is pushed at $release_sha." >&2; exit 1; }
 [ -z "$recent" ] || { echo "WAIT: publish run(s) $recent of $release_sha are open or less than 10 minutes old; dispatch no other. Watch the newest with W4 (EXPECT=publish). stable is pushed at $release_sha." >&2; exit 1; }
 # The run record, read the same way in W3, W4 and W5: the /tmp file and the
-# release bead's notes, one line per run id, oldest first.
+# notes of the release beads, one line per run id, oldest first. The release
+# beads are release_bead when it is set, otherwise every bead titled
+# "Release Apicity v{{version}}" in any status, looked up as the header does.
 record="/tmp/apicity-release-v{{version}}.run"
-release_bead="{{release_bead}}"
-[ -n "$release_bead" ] || release_bead=$(bd list --title-contains "Release Apicity v{{version}}" --limit 0 --json 2> /dev/null | jq -r 'if type == "array" then .[0].id // empty else empty end' 2> /dev/null) || release_bead=""
-bead_lines=""
-if [ -n "$release_bead" ] && notes=$(bd show "$release_bead" --json 2> /dev/null | jq -er '(if type == "array" then .[0] else . end) | select(type == "object" and has("id")) | .notes // "" | strings' 2> /dev/null); then
-  bead_lines=$(printf '%s\n' "$notes" | sed -n 's/^release\.yml dispatch: //p')
-else
-  echo "NOTE: the release bead ${release_bead:-<none>} could not be read, so the run record is $record alone." >&2
+beads="{{release_bead}}"
+if [ -z "$beads" ]; then
+  beads=$(set -o pipefail; bd list --all --title-contains "Release Apicity v{{version}}" --limit 0 --json 2> /dev/null \
+    | jq -er 'if type == "array" then [.[] | select(.title == "Release Apicity v{{version}}") | .id] | join(" ") else error("not a list") end') \
+    || beads=""
 fi
-recorded=$({ cat "$record" 2> /dev/null; printf '%s\n' "$bead_lines"; } | awk 'NF == 4 && !seen[$2]++' | LC_ALL=C sort -s -k4,4)
+bead_lines=""
+unread=""
+for bead in $beads; do
+  if notes=$(bd show "$bead" --json 2> /dev/null | jq -er '(if type == "array" then .[0] else . end) | select(type == "object" and has("id")) | .notes // "" | strings' 2> /dev/null); then
+    bead_lines="$bead_lines$(printf '%s\n' "$notes" | sed -n 's/^release\.yml dispatch: //p')"$'\n'
+  else
+    unread="$unread $bead"
+  fi
+done
+if [ -z "$beads" ] || [ "$unread" = " $beads" ]; then
+  echo "NOTE: the release bead ${beads:-<none>} could not be read, so the run record is $record alone." >&2
+elif [ -n "$unread" ]; then
+  echo "NOTE: the release bead(s)$unread could not be read, so the run record leaves out their notes." >&2
+fi
+recorded=$({ cat "$record" 2> /dev/null; printf '\n%s\n' "$bead_lines"; } | awk 'NF == 4 && !seen[$2]++' | LC_ALL=C sort -s -k4,4)
 held=$(printf '%s\n' "$recorded" | jq -Rrs --arg mode publish --arg sha "$release_sha" --argjson runs "$runs" '
   [split("\n")[] | split(" ") | select(length == 4 and .[0] == $mode and .[2] == $sha)
    | select(now - (.[3] | fromdateiso8601) < 600) | .[1] as $id
@@ -1133,8 +1187,11 @@ run_id=$(printf '%s\n' "$out" | command grep -oE 'https://github\.com/justintann
 line="publish $run_id $release_sha $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 printf '%s\n' "$line" >> "$record" \
   || echo "WARNING: $record did not take the record line; the release bead's notes still get it: release.yml dispatch: $line" >&2
-bd update "$release_bead" --append-notes "release.yml dispatch: $line" > /dev/null \
-  || echo "WARNING: the release bead ${release_bead:-<none>} did not take the record line; append it by hand: release.yml dispatch: $line" >&2
+[ -n "$beads" ] || echo "WARNING: the release bead <none> did not take the record line; append it by hand: release.yml dispatch: $line" >&2
+for bead in $beads; do
+  bd update "$bead" --append-notes "release.yml dispatch: $line" > /dev/null \
+    || echo "WARNING: the release bead $bead did not take the record line; append it by hand: release.yml dispatch: $line" >&2
+done
 echo "publish run $run_id dispatched. Watch it with W4 (EXPECT=publish)."
 ```
 
@@ -1277,6 +1334,7 @@ case "$run_id" in "" | *[!0-9]*) stop "set RUN_ID on the line above W8: the id o
 # 1. GitHub's step list: did either publish step start? After a cancel, a step
 #    that never ran reads skipped, the step that was cut reads cancelled.
 jobs=$(gh run view "$run_id" --repo justintanner/apicity --json jobs) || stop "gh could not read the step list of run $run_id."
+[ -n "$jobs" ] || stop "gh answered an empty step list for run $run_id."
 step_state() {
   printf '%s' "$jobs" | jq -r --arg name "$1" '
     [.jobs[]?.steps[]? | select(.name == $name)] as $m
@@ -1293,47 +1351,62 @@ if [ "$providers" = not-started ] && [ "$cli" = not-started ]; then
   echo "W8: neither publish step of run $run_id started, so it attempted nothing." >&2
   exit 0
 fi
-# 2. The log of every step that started names what it attempted at {{version}}.
+# 2. The raw log of the job that holds the publish steps. Before every upload
+#    attempt release.yml prints "release-npm: publish attempt <package>": W8
+#    takes the attempted packages from those lines alone, whatever step label
+#    gh gives a line and whatever npm prints.
+job_id=$(printf '%s' "$jobs" | jq -er '[.jobs[]? | select([.steps[]? | select(.name == "Publish providers")] | length == 1) | .databaseId] | if length == 1 and (.[0] | type) == "number" then .[0] else error("not one job") end') \
+  || stop "the step list of run $run_id does not name one job that holds the publish steps."
 log=$(mktemp) || stop "mktemp failed."
-trap 'rm -f "$log"' EXIT
-gh run view "$run_id" --repo justintanner/apicity --log > "$log" 2> /dev/null || stop "gh could not read the log of run $run_id."
-[ -s "$log" ] || stop "the log of run $run_id is empty."
-unknown=$(awk -F'\t' '$2 == "UNKNOWN STEP" { n++ } END { print n + 0 }' "$log")
-[ "$unknown" = 0 ] || stop "$unknown line(s) of the log of run $run_id carry the step label UNKNOWN STEP, so the log cannot say which step attempted what."
+npm_err=$(mktemp) || stop "mktemp failed."
+trap 'rm -f "$log" "$npm_err"' EXIT
+gh api --allow-escape-sequences "repos/justintanner/apicity/actions/jobs/$job_id/logs" > "$log" 2> /dev/null || stop "gh could not read the log of job $job_id of run $run_id."
+[ -s "$log" ] || stop "the log of job $job_id of run $run_id is empty."
+attempts=$(sed -nE 's/\r$//; s/^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z release-npm: publish attempt (@apicity\/[a-z0-9._-]+)$/\1/p' "$log")
+# npm shows $1 at {{version}}: 0 when it does, 1 on a clean not found (E404).
+# Any other answer is read again, three tries 30 seconds apart, then a STOP.
+shows() {
+  for try in 1 2 3; do
+    if seen=$(npm view "$1@{{version}}" version --prefer-online 2> "$npm_err"); then
+      [ "$seen" != "{{version}}" ] || return 0
+    elif command grep -qE '^npm (error|ERR!) code E404$' "$npm_err"; then
+      return 1
+    fi
+    [ "$try" = 3 ] || sleep 30
+  done
+  stop "npm view $1@{{version}} answered neither the version nor a clean not found (E404), three tries 30 seconds apart, so W8 cannot tell whether npm shows it."
+}
 attempted=""
 for step in "Publish providers" "Publish @apicity/cli"; do
-  if [ "$step" = "Publish providers" ]; then state=$providers; else state=$cli; fi
+  if [ "$step" = "Publish providers" ]; then
+    state=$providers
+    named=$(printf '%s\n' "$attempts" | command grep -vx '@apicity/cli') || named=""
+  else
+    state=$cli
+    named=$(printf '%s\n' "$attempts" | command grep -x '@apicity/cli') || named=""
+  fi
   [ "$state" != not-started ] || continue
-  lines=$(awk -F'\t' -v step="$step" '$2 == step { n++ } END { print n + 0 }' "$log")
-  [ "$lines" != 0 ] || stop "the step $step of run $run_id started ($state), but the log has no line of it."
-  named=$(awk -F'\t' -v step="$step" -v ver="{{version}}" '
-    $2 == step {
-      line = $0
-      while (match(line, /@apicity\/[a-z0-9._-]+@/)) {
-        name = substr(line, RSTART, RLENGTH - 1)
-        line = substr(line, RSTART + RLENGTH)
-        if (substr(line, 1, length(ver)) == ver && substr(line, length(ver) + 1, 1) !~ /[0-9A-Za-z+-]/) print name
-      }
-    }' "$log")
+  [ -n "$named" ] || stop "the step $step of run $run_id started ($state), but the log of job $job_id has no line release-npm: publish attempt for it (a release.yml that does not print that line yet leaves W8 nothing to read)."
   attempted="$attempted $named"
   [ "$state" = cut ] || continue
   # 3. A step that did not end by itself may have cut its log short: add the
-  #    first package of its publish order that the log does not name and npm
-  #    does not show.
+  #    first package of its publish order after the last one its log names
+  #    that npm does not show.
   if [ "$step" = "Publish providers" ]; then
     order=$(MODE=publish EXPECT_SHA="$release_sha" EXPECT_VERSION="{{version}}" PACKAGES="" node scripts/release-npm.mjs list --exclude @apicity/cli) \
       || stop "the publish order (node scripts/release-npm.mjs list --exclude @apicity/cli) could not be read at $release_sha."
   else
     order="@apicity/cli"
   fi
+  rest=""
   for name in $order; do
-    case " $(printf '%s ' $named)" in *" $name "*) continue ;; esac
-    seen=$(npm view "$name@{{version}}" version --prefer-online 2> /dev/null) || seen=""
-    if [ "$seen" != "{{version}}" ]; then
-      echo "W8: $step did not end by itself ($state); $name, the next package it walks, is not in its log and npm does not show it: it may have been in flight." >&2
-      attempted="$attempted $name"
-      break
-    fi
+    case " $(printf '%s ' $named)" in *" $name "*) rest="" ;; *) rest="$rest $name" ;; esac
+  done
+  for name in $rest; do
+    if shows "$name"; then continue; fi
+    echo "W8: $step did not end by itself ($state); $name, the next package it walks after the last one its log names, is not in its log and npm does not show it (E404): it may have been in flight." >&2
+    attempted="$attempted $name"
+    break
   done
 done
 [ -n "$(printf '%s' $attempted)" ] || stop "a publish step of run $run_id started, but no package it attempted can be named."
@@ -1346,20 +1419,30 @@ run view <run id> --json jobs`). After a cancel, a step that never ran reads
 `skipped`, the step that was cut reads `cancelled`, and a job that never started
 lists no steps. Only when both `Publish providers` and `Publish @apicity/cli`
 read `skipped` did the run attempt nothing: W8 then prints nothing and exits 0.
-Otherwise it reads the run's log and takes every package the lines of a started
-step name at `{{version}}`. A step that started and did not end by itself with
-`success` or `failure` (cancelled, timed out, runner lost, any other state) may
-have cut its log short, so W8 also takes the first package of that step's
-publish order that its log does not name and npm does not show: it may have
-been in flight. The publish order is the list the step walks: `node
-scripts/release-npm.mjs list --exclude @apicity/cli` at the release commit for
-`Publish providers`, and `@apicity/cli` for its own step.
+Otherwise it reads the raw log of the one job that holds the publish steps
+(`gh api repos/justintanner/apicity/actions/jobs/<job id>/logs`, the job id
+from the step list). Before each upload release.yml prints the line
+`release-npm: publish attempt <package>`, and W8 takes the packages those lines
+name: `@apicity/cli` for its own step, every other package for `Publish
+providers`. It needs no step label from gh and reads nothing npm prints. A step
+that started and did not end by itself with `success` or `failure` (cancelled,
+timed out, runner lost, any other state) may have cut its log short, so W8 also
+takes the first package of that step's publish order, after the last one its
+log names, that npm does not show: it may have been in flight. The publish
+order is the list the step walks: `node scripts/release-npm.mjs list --exclude
+@apicity/cli` at the release commit for `Publish providers`, and `@apicity/cli`
+for its own step. "Does not show" is a clean not found: `npm view` exits non-zero
+with `npm error code E404`. Any other failure of `npm view`, or a version other
+than `{{version}}`, is read again, three tries 30 seconds apart, and then is a
+STOP: W8 never counts an unreadable package as not shown.
 
-Exit 3 is a STOP: gh fails; the log is empty; a line carries the step label
-`UNKNOWN STEP` (gh could not tell the steps apart); a publish step that started
-has no line in the log, or nothing it attempted can be named; or the step list
-cannot be read or does not show each publish step once. On a STOP, dispatch
-nothing and mail the mayor the line W8 prints.
+Exit 3 is a STOP: gh fails or answers an empty step list; the step list cannot
+be read, does not show each publish step once, or does not name one job that
+holds them; the job's log is empty; a publish step that started has no
+`release-npm: publish attempt` line in the log (a run of a release.yml that does
+not print it yet leaves W8 nothing to read), or nothing it attempted can be
+named; or `npm view` stays unreadable. On a STOP, dispatch nothing and mail the
+mayor the line W8 prints.
 
 **When the `publish` run fails** (W4 exits 1):
 
@@ -1376,7 +1459,7 @@ nothing and mail the mayor the line W8 prints.
    stops (exit 3), STOP before any second dispatch and mail the mayor one line
    with the run id, W6's output (`ONCE=1`) and that `stable` is pushed at
    `<sha>`.
-2. The result table and the step logs say what a run ATTEMPTED; `npm view`
+2. The result table and the job log say what a run ATTEMPTED; `npm view`
    (W6, `ONCE=1` for one check) says what is VISIBLE. Attempted and not visible
    means wait (rule 3), then the staged path (rule 4). The table alone never
    proves an upload: pnpm can label an npm that a signal killed as uploaded.

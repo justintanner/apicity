@@ -150,7 +150,12 @@ gh() {
       [ -n "$MOCK_ENV" ] || { echo '{"message":"Not Found"}'; return 1; }
       printf '%s' "$MOCK_ENV" ;;
     "api repos/justintanner/apicity/environments/npm-publish/deployment-branch-policies")
-      printf '%s' "$MOCK_POLICIES" ;;
+      printf '%s' "$MOCK_POLICIES"; return "\${MOCK_POLICIES_RC:-0}" ;;
+    "api --allow-escape-sequences")
+      case "$3" in
+        repos/justintanner/apicity/actions/jobs/*/logs) printf '%s' "$MOCK_JOB_LOG"; return "\${MOCK_JOB_LOG_RC:-0}" ;;
+        *) echo "unexpected: gh $*" >&2; return 99 ;;
+      esac ;;
     "run list")
       case "$*" in
         *--commit*) printf '%s' "\${MOCK_RUNS:-[]}"; return "\${MOCK_RUNS_RC:-0}" ;;
@@ -162,7 +167,6 @@ gh() {
     "run watch") return "\${MOCK_WATCH_RC:-0}" ;;
     "run view")
       case "$*" in
-        *--log*) printf '%s' "$MOCK_LOG"; return "\${MOCK_LOG_RC:-0}" ;;
         *"--json jobs"*) printf '%s' "$MOCK_JOBS"; return "\${MOCK_JOBS_RC:-0}" ;;
       esac
       tries=$(command grep -c '^gh run view' "$CALLS")
@@ -171,14 +175,21 @@ gh() {
     *) echo "unexpected: gh $*" >&2; return 99 ;;
   esac
 }
+# The notes of bead $1: ac-rel1 keeps the scenario's bd-notes file.
+notes_of() { if [ "$1" = ac-rel1 ]; then echo "$BD_NOTES"; else echo "$BD_NOTES.$1"; fi; }
 bd() {
   log "bd $*"
   case "$1" in
-    list) printf '%s' "\${MOCK_BD_LIST:-[]}"; return "\${MOCK_BD_LIST_RC:-0}" ;;
-    update) [ "\${MOCK_BD_RC:-0}" = 0 ] || return "$MOCK_BD_RC"; printf '%s\\n' "$4" >> "$BD_NOTES" ;;
+    list)
+      case " $* " in
+        *" --all "*) printf '%s' "\${MOCK_BD_LIST:-[]}" ;;
+        *) printf '%s' "\${MOCK_BD_LIST:-[]}" | jq -c 'if type == "array" then map(select(.status != "closed")) else . end' 2> /dev/null ;;
+      esac
+      return "\${MOCK_BD_LIST_RC:-0}" ;;
+    update) [ "\${MOCK_BD_RC:-0}" = 0 ] || return "$MOCK_BD_RC"; printf '%s\\n' "$4" >> "$(notes_of "$2")" ;;
     show)
-      [ "\${MOCK_BD_SHOW_RC:-0}" = 0 ] || { printf '%s' "$MOCK_BD_SHOW_OUT"; return "$MOCK_BD_SHOW_RC"; }
-      jq -n --rawfile notes "$BD_NOTES" '[{id: "ac-rel1", notes: $notes}]' 2> /dev/null || echo '[{"id": "ac-rel1"}]' ;;
+      if [ -n "$MOCK_BD_SHOW_OUT" ] || [ "\${MOCK_BD_SHOW_RC:-0}" != 0 ]; then printf '%s' "$MOCK_BD_SHOW_OUT"; return "\${MOCK_BD_SHOW_RC:-0}"; fi
+      jq -n --arg id "$2" --rawfile notes "$(notes_of "$2")" '[{id: $id, notes: $notes}]' 2> /dev/null || jq -n --arg id "$2" '[{id: $id}]' ;;
     *) echo "unexpected: bd $*" >&2; return 99 ;;
   esac
 }
@@ -195,8 +206,16 @@ npm() {
   log "npm $*"
   case "$*" in
     *dist-tags.latest*) echo "$MOCK_LATEST" ;;
-    *) for missing in $MOCK_MISSING; do
-         case "$1 $2" in "view $missing@"*) return 1 ;; esac
+    *) for failing in $MOCK_NPM_FAIL; do
+         case "$1 $2" in "view $failing@"*)
+           tries=$(command grep -c "^npm view $failing@" "$CALLS")
+           if [ -z "$MOCK_NPM_FAIL_TRIES" ] || [ "$tries" -le "$MOCK_NPM_FAIL_TRIES" ]; then
+             echo "npm error code ETIMEDOUT" >&2; return 1
+           fi ;;
+         esac
+       done
+       for missing in $MOCK_MISSING; do
+         case "$1 $2" in "view $missing@"*) printf 'npm error code E404\\nnpm error 404 Not Found - GET https://registry.npmjs.org/%s - Not found\\n' "$missing" >&2; return 1 ;; esac
        done
        echo "$MOCK_VERSION" ;;
   esac
@@ -605,6 +624,10 @@ describe("sub-step 1 workflow checks", () => {
       },
     ],
     ["answers garbage", { MOCK_POLICIES: "<html>" }],
+    [
+      "answers its second call (deployment-branch-policies) with a failure",
+      { MOCK_POLICIES: POLICIES_OK, MOCK_POLICIES_RC: "1" },
+    ],
   ])("stops before check:npm-trust when npm-publish %s", (_label, env) => {
     const result = run(block, { env });
     expect(result.status).toBe(1);
@@ -633,7 +656,11 @@ describe("sub-step 6 workflow blocks", () => {
   const w = (n: number) => bashBlock(region, `**W${n}.`);
 
   it("W1 stops on a release.yml hash mismatch at the release commit, before fetching", () => {
-    const result = run(w(1), { releaseYmlSha256: "c".repeat(64) });
+    const result = run(w(1), {
+      releaseYmlSha256: "c".repeat(64),
+      // A new release: origin/stable does not hold this version yet.
+      env: { MOCK_STABLE_CLI: JSON.stringify({ version: "0.0.1" }) },
+    });
     expect(result.status).toBe(1);
     expect(result.stderr).toContain(
       `release.yml at ${RELEASE_SHA} has sha256 ${RELEASE_YML_SHA256}`
@@ -999,11 +1026,15 @@ describe("ruling 5: run records and dispatches", () => {
   it("(a) finds the release bead by title when release_bead is blank", () => {
     const result = run(wBlock(5), {
       releaseBead: "",
-      env: { MOCK_BD_LIST: JSON.stringify([{ id: "ac-rel9" }]) },
+      env: {
+        MOCK_BD_LIST: JSON.stringify([
+          { id: "ac-rel9", title: `Release Apicity v${CLI_VERSION}` },
+        ]),
+      },
     });
     expect(result.status).toBe(0);
     expect(result.calls).toContain(
-      `bd list --title-contains Release Apicity v${CLI_VERSION} --limit 0 --json`
+      `bd list --all --title-contains Release Apicity v${CLI_VERSION} --limit 0 --json`
     );
     expect(result.calls).toContain(
       `bd update ac-rel9 --append-notes release.yml dispatch: ${recordLine("publish")}`
@@ -1255,7 +1286,7 @@ describe("ruling 8: attempted versus visible, and npm's staged list", () => {
   it("rule 2 says the table and logs show what a run attempted, and npm view what is visible", () => {
     const rule2 = failureRule(2);
     for (const phrase of [
-      "The result table and the step logs say what a run ATTEMPTED; `npm view` (W6, `ONCE=1` for one check) says what is VISIBLE.",
+      "The result table and the job log say what a run ATTEMPTED; `npm view` (W6, `ONCE=1` for one check) says what is VISIBLE.",
       "Attempted and not visible means wait (rule 3), then the staged path (rule 4).",
       "The table alone never proves an upload: pnpm can label an npm that a signal killed as uploaded.",
     ]) {
@@ -1541,6 +1572,10 @@ const ENV_FAILURES: Array<[string, Record<string, string>]> = [
     },
   ],
   ["answers garbage", { MOCK_POLICIES: "<html>" }],
+  [
+    "answers its second call (deployment-branch-policies) with a failure",
+    { MOCK_POLICIES: POLICIES_OK, MOCK_POLICIES_RC: "1" },
+  ],
 ];
 
 const DISPATCHERS: Array<[string, number, Record<string, string>]> = [
@@ -1604,12 +1639,12 @@ describe("review ac-ftsl6q ruling 1: no dispatch without the release.yml hash an
   it.each(
     DISPATCHERS.flatMap(([name, n, env]) =>
       ENV_FAILURES.map(
-        ([label, failure]) => [name, n, { ...env, ...failure }, label] as const
+        ([label, failure]) => [name, label, n, { ...env, ...failure }] as const
       )
     )
   )(
     "(a) %s stops when npm-publish %s, naming the pushed stable, and dispatches nothing",
-    (_name, n, env) => {
+    (_name, _label, n, env) => {
       const result = run(wBlock(n), { env });
       expect(result.status).toBe(1);
       expect(result.stderr).toContain("STOP: environment npm-publish: ");
@@ -1635,7 +1670,11 @@ describe("review ac-ftsl6q ruling 1: no dispatch without the release.yml hash an
 });
 
 /** A `gh run view --json jobs` answer; null leaves a publish step out. */
-function stepList(providers: string | null, cli: string | null): string {
+function stepList(
+  providers: string | null,
+  cli: string | null,
+  { jobId = 777 as number | null, extraJobs = [] as unknown[] } = {}
+): string {
   const entry = (name: string, state: string) => ({
     name,
     status: state === "in_progress" ? "in_progress" : "completed",
@@ -1645,7 +1684,9 @@ function stepList(providers: string | null, cli: string | null): string {
   });
   return JSON.stringify({
     jobs: [
+      ...extraJobs,
       {
+        ...(jobId === null ? {} : { databaseId: jobId }),
         name: "release",
         status: "completed",
         conclusion: "cancelled",
@@ -1661,14 +1702,12 @@ function stepList(providers: string | null, cli: string | null): string {
   });
 }
 
-/** A `gh run view --log` answer: one line per [step label, text]. */
-const runLog = (...lines: Array<[string, string]>) =>
-  lines
-    .map(
-      ([label, text]) =>
-        `release\t${label}\t2026-12-17T20:01:00.1000000Z ${text}`
-    )
-    .join("\n") + "\n";
+/** A raw job log (`gh api …/actions/jobs/<id>/logs`): a timestamp, then the text. */
+const jobLog = (...lines: string[]) =>
+  lines.map((text) => `2026-12-17T20:01:00.1000000Z ${text}`).join("\n") + "\n";
+
+/** The line release.yml prints before each upload attempt. */
+const attempt = (name: string) => `release-npm: publish attempt ${name}`;
 
 /** The order the publish step walks, read as W8 reads it. */
 const PUBLISH_ORDER = spawnSync(
@@ -1697,19 +1736,26 @@ describe("review ac-ftsl6q ruling 2: W8 reads what a run attempted", () => {
     string,
   ];
   const mailLine = `Dispatch nothing; mail the mayor one line: run 4242, W6's output (ONCE=1), and that stable is pushed at ${RELEASE_SHA}.`;
+  const logCall =
+    "gh api --allow-escape-sequences repos/justintanner/apicity/actions/jobs/777/logs";
   const w8 = (env: Record<string, string>, prefix = "") =>
     run(`${prefix}\n${wBlock(8)}`, { env: { RUN_ID: "4242", ...env } });
   const cut = {
     MOCK_JOBS: stepList("cancelled", "skipped"),
-    MOCK_LOG: runLog(
-      ["Publish providers", `npm notice package: ${first}@${v}`],
-      ["Publish providers", `+ ${first}@${v}`],
-      ["Publish providers", `npm notice package: ${second}@${v}`],
-      ["Publish providers", `resolved ${fourth}@0.0.1`],
-      ["Pack dry-run tarballs", `${fourth}@${v}`]
+    MOCK_JOB_LOG: jobLog(
+      attempt(first),
+      `npm notice package: ${first}@${v}`,
+      `+ ${first}@${v}`,
+      attempt(second),
+      `npm notice package: ${second}@${v}`,
+      `resolved ${fourth}@0.0.1`
     ),
     MOCK_MISSING: `${third} ${fourth}`,
   };
+  const npmViews = (result: Run, name: string) =>
+    result.calls.filter(
+      (call) => call === `npm view ${name}@${v} version --prefer-online`
+    ).length;
 
   it("rule 1 sends a run with no table to W8; the one-line log read is gone", () => {
     const rule1 = failureRule(1);
@@ -1724,12 +1770,17 @@ describe("review ac-ftsl6q ruling 2: W8 reads what a run attempted", () => {
     );
   });
 
-  it("reads the two publish steps and the provider list release.yml walks", () => {
+  it("reads the two publish steps, the attempt line and the provider list release.yml walks", () => {
     expect(releaseYml).toMatch(/^ {6}- name: Publish providers$/m);
     expect(releaseYml).toMatch(/^ {6}- name: Publish @apicity\/cli$/m);
     expect(releaseYml).toContain(
       'pkgs="$(node scripts/release-npm.mjs list --exclude @apicity/cli)"'
     );
+    expect(releaseYml).toContain('echo "release-npm: publish attempt $pkg"');
+    expect(releaseYml).toContain(
+      'echo "release-npm: publish attempt @apicity/cli"'
+    );
+    expect(wBlock(8)).toContain("release-npm: publish attempt (@apicity");
     expect(wBlock(8)).toContain('step_state "Publish providers"');
     expect(wBlock(8)).toContain('step_state "Publish @apicity/cli"');
     expect(PUBLISH_ORDER.length).toBeGreaterThan(3);
@@ -1746,7 +1797,39 @@ describe("review ac-ftsl6q ruling 2: W8 reads what a run attempted", () => {
     expect(result.calls).toContain(
       "gh run view 4242 --repo justintanner/apicity --json jobs"
     );
+    expect(result.calls.some((call) => call.startsWith("gh api"))).toBe(false);
+  });
+
+  // ac-x1tonc (review ac-6kl0j9, finding 4): attribution no longer needs gh's
+  // step labels, which read UNKNOWN STEP once GitHub drops the per-step files.
+  it("reads the raw log of the one job that holds the publish steps, by its id", () => {
+    const result = w8({
+      ...cut,
+      MOCK_JOBS: stepList("cancelled", "skipped", {
+        extraJobs: [{ databaseId: 111, name: "other", steps: [] }],
+      }),
+    });
+    expect(result.status).toBe(0);
+    expect(result.calls).toContain(logCall);
+    expect(result.calls.some((call) => call.includes("jobs/111"))).toBe(false);
     expect(result.calls.some((call) => call.includes("--log"))).toBe(false);
+  });
+
+  it("takes the attempted packages from the attempt lines alone, not from npm's notices or the run script's echo", () => {
+    const result = w8({
+      MOCK_JOBS: stepList("failure", "skipped"),
+      MOCK_JOB_LOG: jobLog(
+        `##[group]Run pkgs="$(node scripts/release-npm.mjs list --exclude @apicity/cli)"`,
+        `\u001b[36;1mecho "release-npm: publish attempt $pkg"\u001b[0m`,
+        `\u001b[36;1mecho "release-npm: publish attempt @apicity/cli"\u001b[0m`,
+        `${attempt(first)}\r`,
+        `npm notice package: ${first}@${v}`,
+        `+ ${second}@${v}`,
+        `npm notice package: ${third}@${v}`
+      ),
+    });
+    expect(result.status).toBe(0);
+    expect(stdoutLines(result)).toEqual([first]);
   });
 
   it.each<[string, Record<string, string>]>([
@@ -1755,10 +1838,20 @@ describe("review ac-ftsl6q ruling 2: W8 reads what a run attempted", () => {
       { MOCK_JOBS: JSON.stringify({ jobs: [{ name: "release", steps: [] }] }) },
     ],
     [
-      "shows a step that started and named nothing at the version",
+      "shows a step that started and named nothing",
       {
         MOCK_JOBS: stepList("failure", "skipped"),
-        MOCK_LOG: runLog(["Publish providers", "ERR_PNPM_PUBLISH failed"]),
+        MOCK_JOB_LOG: jobLog("ERR_PNPM_PUBLISH failed"),
+      },
+    ],
+    [
+      "shows a step that started, of a release.yml that prints no attempt line yet",
+      {
+        MOCK_JOBS: stepList("failure", "skipped"),
+        MOCK_JOB_LOG: jobLog(
+          `npm notice package: ${first}@${v}`,
+          `+ ${first}@${v}`
+        ),
       },
     ],
   ])("never reports nothing attempted when the step list %s", (_label, env) => {
@@ -1775,34 +1868,54 @@ describe("review ac-ftsl6q ruling 2: W8 reads what a run attempted", () => {
       "STOP: gh could not read the step list of run 4242.",
     ],
     [
+      // ac-x1tonc (review ac-6kl0j9, note 5): exit 0 with no answer.
+      "gh answers an empty step list with exit 0",
+      { MOCK_JOBS: "" },
+      "STOP: gh answered an empty step list for run 4242.",
+    ],
+    [
       "the step list cannot be read",
       { MOCK_JOBS: "<html>" },
       "STOP: the step list of run 4242 cannot be read.",
     ],
     [
-      "gh fails on the log, even after printing it",
-      { MOCK_LOG_RC: "1" },
-      "STOP: gh could not read the log of run 4242.",
+      "the step list names no job id",
+      { MOCK_JOBS: stepList("cancelled", "skipped", { jobId: null }) },
+      "STOP: the step list of run 4242 does not name one job that holds the publish steps.",
     ],
     [
-      "the log is empty",
-      { MOCK_LOG: "" },
-      "STOP: the log of run 4242 is empty.",
+      "gh fails on the job log, even after printing it",
+      { MOCK_JOB_LOG_RC: "1" },
+      "STOP: gh could not read the log of job 777 of run 4242.",
     ],
     [
-      "a line carries the step label UNKNOWN STEP",
+      "the job log is empty",
+      { MOCK_JOB_LOG: "" },
+      "STOP: the log of job 777 of run 4242 is empty.",
+    ],
+    [
+      "a publish step that started has no attempt line in the log",
+      { MOCK_JOB_LOG: jobLog("Build packages done") },
+      "STOP: the step Publish providers of run 4242 started (cut), but the log of job 777 has no line release-npm: publish attempt for it",
+    ],
+    [
+      "the CLI step started and the log names only providers",
       {
-        MOCK_LOG: runLog(
-          ["Publish providers", `npm notice package: ${first}@${v}`],
-          ["UNKNOWN STEP", `+ ${second}@${v}`]
-        ),
+        MOCK_JOBS: stepList("success", "in_progress"),
+        MOCK_JOB_LOG: jobLog(attempt(first)),
       },
-      "STOP: 1 line(s) of the log of run 4242 carry the step label UNKNOWN STEP",
+      "STOP: the step Publish @apicity/cli of run 4242 started (cut), but the log of job 777 has no line release-npm: publish attempt for it",
     ],
     [
-      "a publish step that started has no line in the log",
-      { MOCK_LOG: runLog(["Build packages", "done"]) },
-      "STOP: the step Publish providers of run 4242 started (cut), but the log has no line of it.",
+      // ac-x1tonc (review ac-6kl0j9, finding 1): not "npm does not show it".
+      "npm view of the next package fails with something other than E404",
+      { MOCK_NPM_FAIL: third },
+      `STOP: npm view ${third}@${v} answered neither the version nor a clean not found (E404), three tries 30 seconds apart`,
+    ],
+    [
+      "npm view of the next package answers another version",
+      { MOCK_MISSING: "", MOCK_VERSION: "0.0.1" },
+      `STOP: npm view ${third}@${v} answered neither the version nor a clean not found (E404)`,
     ],
   ])(
     "stops (exit 3) before any second dispatch when %s",
@@ -1816,26 +1929,54 @@ describe("review ac-ftsl6q ruling 2: W8 reads what a run attempted", () => {
     }
   );
 
-  it("takes what a cut step's log names, plus the next package npm does not show", () => {
+  it("takes what a cut step's log names, plus the next package npm does not show (E404)", () => {
     const result = w8(cut);
     expect(result.status).toBe(0);
     expect(stdoutLines(result)).toEqual([first, second, third].sort());
-    expect(result.calls).toContain(
-      `npm view ${third}@${v} version --prefer-online`
-    );
-    expect(result.calls).not.toContain(
-      `npm view ${fourth}@${v} version --prefer-online`
-    );
+    expect(npmViews(result, third)).toBe(1);
+    expect(npmViews(result, fourth)).toBe(0);
+  });
+
+  it("reads a non-404 npm view failure three times, 30 seconds apart, before it stops", () => {
+    const result = w8({ ...cut, MOCK_NPM_FAIL: third });
+    expect(result.status).toBe(3);
+    expect(npmViews(result, third)).toBe(3);
+    expect(result.calls.filter((call) => call === "sleep 30")).toHaveLength(2);
+    expect(npmViews(result, fourth)).toBe(0);
+  });
+
+  it("takes a clean E404 that follows a non-404 failure", () => {
+    const result = w8({
+      ...cut,
+      MOCK_NPM_FAIL: third,
+      MOCK_NPM_FAIL_TRIES: "1",
+    });
+    expect(result.status).toBe(0);
+    expect(stdoutLines(result)).toEqual([first, second, third].sort());
+    expect(npmViews(result, third)).toBe(2);
+    expect(result.calls.filter((call) => call === "sleep 30")).toHaveLength(1);
+  });
+
+  it("starts the scan after the last package in publish order that the log names", () => {
+    const result = w8({
+      ...cut,
+      MOCK_JOB_LOG: jobLog(attempt(second)),
+      MOCK_MISSING: `${first} ${third}`,
+    });
+    expect(result.status).toBe(0);
+    expect(stdoutLines(result)).toEqual([second, third].sort());
+    expect(npmViews(result, first)).toBe(0);
   });
 
   it("passes over a next package npm shows and takes the first it does not", () => {
     const result = w8({
       ...cut,
-      MOCK_LOG: runLog(["Publish providers", `+ ${first}@${v}`]),
+      MOCK_JOB_LOG: jobLog(attempt(first)),
       MOCK_MISSING: third,
     });
     expect(result.status).toBe(0);
     expect(stdoutLines(result)).toEqual([first, third].sort());
+    expect(npmViews(result, second)).toBe(1);
   });
 
   it("takes only what the log names for a step that ended by itself", () => {
@@ -1850,13 +1991,10 @@ describe("review ac-ftsl6q ruling 2: W8 reads what a run attempted", () => {
     );
   });
 
-  it("adds @apicity/cli when its own step is in an unknown state and its log does not name it", () => {
+  it("takes @apicity/cli from its own attempt line when its step is in an unknown state", () => {
     const result = w8({
       MOCK_JOBS: stepList("success", "in_progress"),
-      MOCK_LOG: runLog(
-        ["Publish providers", `+ ${first}@${v}`],
-        ["Publish @apicity/cli", "Run pnpm -r --filter @apicity/cli publish"]
-      ),
+      MOCK_JOB_LOG: jobLog(attempt(first), attempt("@apicity/cli")),
       MOCK_MISSING: "@apicity/cli",
     });
     expect(result.status).toBe(0);
@@ -1890,13 +2028,11 @@ describe("review ac-ftsl6q ruling 2: W8 reads what a run attempted", () => {
       "a step that ended and named nothing",
       {
         MOCK_JOBS: stepList("failure", "skipped"),
-        MOCK_LOG: runLog(["Publish providers", "ERR_PNPM_PUBLISH failed"]),
+        MOCK_JOB_LOG: jobLog("ERR_PNPM_PUBLISH failed"),
       },
     ],
-    [
-      "an UNKNOWN STEP log",
-      { ...cut, MOCK_LOG: runLog(["UNKNOWN STEP", "x"]) },
-    ],
+    ["an npm view that stays unreadable", { ...cut, MOCK_NPM_FAIL: third }],
+    ["an empty step list", { MOCK_JOBS: "" }],
   ])(
     "gives one result for %s with set -e, with set -o pipefail and with neither",
     (_label, env) => {
@@ -2160,12 +2296,14 @@ describe("review ac-ftsl6q ruling 5: guarded fetches and tracking-bead lookups",
       env: {
         EXPECT: "publish",
         MOCK_VIEW: view(),
-        MOCK_BD_LIST: JSON.stringify([{ id: "ac-rel1" }]),
+        MOCK_BD_LIST: JSON.stringify([
+          { id: "ac-rel1", title: `Release Apicity v${CLI_VERSION}` },
+        ]),
       },
     });
     expect(result.status).toBe(0);
     expect(result.calls).toContain(
-      `bd list --title-contains Release Apicity v${CLI_VERSION} --limit 0 --json`
+      `bd list --all --title-contains Release Apicity v${CLI_VERSION} --limit 0 --json`
     );
     expect(result.calls).toContain("bd show ac-rel1 --json");
     expect(readFileSync(recordOf(state), "utf8")).toBe(
@@ -2284,6 +2422,7 @@ describe("review ac-ftsl6q findings 6 to 9: the gaps the first round left", () =
   it.each<[string, Record<string, unknown>]>([
     ["null", { status: null }],
     ["missing", {}],
+    ["an empty string", { status: "" }],
   ])(
     "W7 reads a matching entry whose status is %s as unreadable",
     (_label, extra) => {
@@ -2300,4 +2439,247 @@ describe("review ac-ftsl6q findings 6 to 9: the gaps the first round left", () =
       );
     }
   );
+});
+
+describe("ac-x1tonc (review ac-6kl0j9): one bead lookup, W1's STOP lines, the record read and the remaining gaps", () => {
+  const title = `Release Apicity v${CLI_VERSION}`;
+  const OTHER_SHA = "2".repeat(40);
+  const lookup = (block: string) =>
+    block.match(/beads=\$\(set -o pipefail; bd list[\s\S]*?end'\)/)?.[0] ?? "";
+  const recent = (mode: string, id: number, sha = RELEASE_SHA) =>
+    `${mode} ${id} ${sha} ${createdAgo(1)}`;
+  const DISPATCHER_MODES: Array<
+    [string, number, Record<string, string>, string]
+  > = [
+    ["W3", 3, { MOCK_DIFF_RC: "1" }, "dry-run"],
+    ["W5", 5, {}, "publish"],
+  ];
+
+  // Finding 2: W3, W4 and W5 took .[0] of an open-only, substring title search.
+  it("the header, W3, W4 and W5 look up the tracking beads with one text: every status, the exact title, an array-only jq", () => {
+    const texts = [resumeBlock(), wBlock(3), wBlock(4), wBlock(5)].map(lookup);
+    expect(texts[0]).toContain(
+      'bd list --all --title-contains "Release Apicity v{{version}}" --limit 0 --json'
+    );
+    expect(texts[0]).toContain(
+      'select(.title == "Release Apicity v{{version}}")'
+    );
+    expect(texts[0]).toContain('if type == "array" then');
+    for (const text of texts.slice(1)) {
+      expect(text).toBe(texts[0]);
+    }
+  });
+
+  it.each(DISPATCHER_MODES)(
+    "%s reads the record of a closed tracking bead and dispatches nothing while it holds a recent run",
+    (_name, n, env, mode) => {
+      const state = `x1-closed-${n}`;
+      seed(state, [], [`release.yml dispatch: ${recent(mode, 4242)}`]);
+      const result = run(wBlock(n), {
+        state,
+        releaseBead: "",
+        env: {
+          ...env,
+          MOCK_BD_LIST: JSON.stringify([
+            { id: "ac-rel1", title, status: "closed" },
+          ]),
+        },
+      });
+      expect(result.status).toBe(1);
+      expect(result.stderr).toContain(
+        `WAIT: the run record holds ${mode} run(s) 4242`
+      );
+      expect(dispatches(result)).toEqual([]);
+    }
+  );
+
+  it("W4 rebuilds the record from a closed tracking bead", () => {
+    const state = "x1-closed-w4";
+    seed(state, [], [`release.yml dispatch: ${recordLine("publish", 4243)}`]);
+    const result = run(wBlock(4), {
+      state,
+      releaseBead: "",
+      env: {
+        EXPECT: "publish",
+        MOCK_VIEW: view(),
+        MOCK_BD_LIST: JSON.stringify([
+          { id: "ac-rel1", title, status: "closed" },
+        ]),
+      },
+    });
+    expect(result.status).toBe(0);
+    expect(readFileSync(recordOf(state), "utf8")).toBe(
+      `${recordLine("publish", 4243)}\n`
+    );
+  });
+
+  it.each(DISPATCHER_MODES)(
+    "%s reads the bead of the exact title, not another whose title contains it",
+    (_name, n, env, mode) => {
+      const state = `x1-substring-${n}`;
+      seed(state, [], [`release.yml dispatch: ${recent(mode, 4242)}`]);
+      const result = run(wBlock(n), {
+        state,
+        releaseBead: "",
+        env: {
+          ...env,
+          MOCK_BD_LIST: JSON.stringify([
+            { id: "ac-bug1", title: `Fix the W8 scan of ${title}` },
+            { id: "ac-rel0", title: `${title}0` },
+            { id: "ac-rel1", title },
+          ]),
+        },
+      });
+      expect(result.status).toBe(1);
+      expect(dispatches(result)).toEqual([]);
+      expect(result.calls).toContain("bd show ac-rel1 --json");
+      expect(
+        result.calls.some((call) => /^bd show ac-(bug1|rel0) /.test(call))
+      ).toBe(false);
+    }
+  );
+
+  it.each(DISPATCHER_MODES)(
+    "%s appends its dispatch line to every bead of the exact title, closed or open, and to no other",
+    (_name, n, env, mode) => {
+      const result = run(wBlock(n), {
+        releaseBead: "",
+        env: {
+          ...env,
+          MOCK_BD_LIST: JSON.stringify([
+            { id: "ac-bug1", title: `Fix the W8 scan of ${title}` },
+            { id: "ac-rel1", title, status: "closed" },
+            { id: "ac-rel2", title },
+          ]),
+        },
+      });
+      expect(result.status).toBe(0);
+      const line = `release.yml dispatch: ${recordLine(mode)}`;
+      expect(result.calls).toContain(
+        `bd update ac-rel1 --append-notes ${line}`
+      );
+      expect(result.calls).toContain(
+        `bd update ac-rel2 --append-notes ${line}`
+      );
+      expect(
+        result.calls.some((call) => call.startsWith("bd update ac-bug1"))
+      ).toBe(false);
+    }
+  );
+
+  // Note 3: on a resumed release origin/stable already holds the version.
+  it.each<[string, Record<string, string>, string | undefined]>([
+    ["the release.yml hash differs", {}, "c".repeat(64)],
+    ["the fetch of origin/stable fails", { MOCK_FETCH_RC: "128" }, undefined],
+    ["the checkout is not on stable", { MOCK_BRANCH: "main" }, undefined],
+    ["the tree is not clean", { MOCK_STATUS: " M RELEASE.md\n" }, undefined],
+    [
+      "origin/stable is not an ancestor of the release commit",
+      { MOCK_ANCESTOR_RC: "1" },
+      undefined,
+    ],
+  ])(
+    "W1 says stable is pushed when origin/stable holds the version, and only otherwise that nothing was pushed, when %s",
+    (_label, env, releaseYmlSha256) => {
+      const resumed = run(wBlock(1), { releaseYmlSha256, env });
+      expect(resumed.status).toBe(1);
+      expect(resumed.stderr).toContain(
+        `stable is pushed at ${RELEASE_SHA} as of the last fetch.`
+      );
+      expect(resumed.stderr).not.toContain("Nothing was pushed");
+      const fresh = run(wBlock(1), {
+        releaseYmlSha256,
+        env: { ...env, MOCK_STABLE_CLI: JSON.stringify({ version: "0.0.1" }) },
+      });
+      expect(fresh.status).toBe(1);
+      expect(fresh.stderr).toContain("Nothing was pushed or dispatched.");
+      expect(fresh.stderr).not.toContain("stable is pushed");
+    }
+  );
+
+  // Note 5: `cat` of a /tmp file without a final newline ran its last line
+  // into the first line of the bead's notes, and awk dropped both.
+  it.each(DISPATCHER_MODES)(
+    "%s reads the last line of a /tmp record that has no final newline beside the bead's notes",
+    (_name, n, env, mode) => {
+      const state = `x1-no-newline-${n}`;
+      mkdirSync(stateDir(state), { recursive: true });
+      writeFileSync(recordOf(state), recent(mode, 4242));
+      writeFileSync(
+        notesOf(state),
+        `release.yml dispatch: ${mode} 4241 ${RELEASE_SHA} ${createdAgo(30)}\n`
+      );
+      const result = run(wBlock(n), { state, env });
+      expect(result.status).toBe(1);
+      expect(result.stderr).toContain(
+        `WAIT: the run record holds ${mode} run(s) 4242`
+      );
+      expect(dispatches(result)).toEqual([]);
+    }
+  );
+
+  // Note 6: a recent recorded run holds only a dispatch of its own mode and commit.
+  it.each<[string, string, number, Record<string, string>, string]>([
+    [
+      "W3",
+      "of another mode",
+      3,
+      { MOCK_DIFF_RC: "1" },
+      recent("publish", 4241),
+    ],
+    [
+      "W3",
+      "of another commit",
+      3,
+      { MOCK_DIFF_RC: "1" },
+      recent("dry-run", 4241, OTHER_SHA),
+    ],
+    ["W5", "of another mode", 5, {}, recent("dry-run", 4241)],
+    ["W5", "of another commit", 5, {}, recent("publish", 4241, OTHER_SHA)],
+  ])(
+    "%s is not held by a recent recorded run %s",
+    (_name, _label, n, env, line) => {
+      const state = `x1-other-${n}-${line.split(" ")[0]}`;
+      seed(state, [line]);
+      const result = run(wBlock(n), { state, env });
+      expect(result.status).toBe(0);
+      expect(dispatches(result)).toHaveLength(1);
+    }
+  );
+
+  it.each<[string, Record<string, string>]>([
+    ["fails", { MOCK_BD_SHOW_RC: "1" }],
+    [
+      "answers an error object",
+      { MOCK_BD_SHOW_OUT: '{"error":"database is locked"}' },
+    ],
+  ])("the resume check stops when bd show %s", (_label, env) => {
+    const result = run(resumeBlock(), { env });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain(
+      `STOP: the tracking bead ac-rel1 cannot be read. stable is pushed at ${RELEASE_SHA}.`
+    );
+    expect(result.stdout).toBe("");
+  });
+
+  it.each<[string, Record<string, unknown>]>([
+    ["another branch", { headBranch: "main" }],
+    ["another title", { displayTitle: "Release publish on main" }],
+    ["another commit", { headSha: OTHER_SHA }],
+    ["another event", { event: "push" }],
+  ])("W4 stops on a run of %s before its watch", (label, fields) => {
+    const state = `x1-identity-${label.replaceAll(" ", "-")}`;
+    seed(state, [recordLine("publish")]);
+    const result = run(wBlock(4), {
+      state,
+      env: { EXPECT: "publish", MOCK_VIEW: view(fields) },
+    });
+    expect(result.status).toBe(3);
+    expect(result.stderr).toContain(
+      "is not the Release workflow's publish dispatch"
+    );
+    expect(result.calls.some((call) => call.startsWith("gh run watch"))).toBe(
+      false
+    );
+  });
 });

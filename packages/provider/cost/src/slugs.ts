@@ -1408,6 +1408,8 @@ export const MODEL_SLUGS = {
     "microsoft/mai-image-2.7-flash/edit": "mai2p7f",
     "microsoft/mai-image-2.7-flash/text-to-image": "mai2p7f",
     "bytedance/seedance-2.5-flash/image-to-video": "sd2p5flash",
+    // Spicy Seedance 2.5 Flash variant on WaveSpeed (parallels wan3p0 -> wan3p0s, hwp -> hwps).
+    "bytedance/seedance-2.5-flash/image-to-video-spicy": "sd2p5flashs",
     "bytedance/seedance-2.5-flash/reference-to-video": "sd2p5flash",
     "elevenlabs/eleven-v4": "elv4",
     "elevenlabs/eleven-v4-turbo": "elv4t",
@@ -2804,6 +2806,8 @@ export const MODEL_DISPLAY = {
     "microsoft/mai-image-2.7-flash/edit": "MAI Image 2.7 Flash Edit",
     "microsoft/mai-image-2.7-flash/text-to-image": "MAI Image 2.7 Flash",
     "bytedance/seedance-2.5-flash/image-to-video": "Seedance 2.5 Flash",
+    "bytedance/seedance-2.5-flash/image-to-video-spicy":
+      "Seedance 2.5 Flash Spicy",
     "bytedance/seedance-2.5-flash/reference-to-video": "Seedance 2.5 Flash",
     "elevenlabs/eleven-v4": "Eleven v4",
     "elevenlabs/eleven-v4-turbo": "Eleven v4 Turbo",

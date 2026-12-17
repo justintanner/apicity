@@ -11006,3 +11006,97 @@ describe("WaveSpeed MiniMax H3 Open Weights reference-to-video", () => {
     );
   });
 });
+
+describe("WaveSpeed Seedance 2.5 Flash Spicy image-to-video", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.bytedance
+    .seedance2p5Flash.imageToVideoSpicy.schema;
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/bytedance-seedance-2.5-flash-image-to-video-spicy-2026-12-17.json",
+      "utf8"
+    )
+  ) as {
+    request_schema: {
+      required: string[];
+      "x-order-properties": string[];
+      properties: {
+        resolution: { enum: string[]; default: string };
+        duration: { minimum: number; maximum: number; default: number };
+        generate_audio: { default: boolean };
+      };
+    };
+    quotes: { case: string; inputs: Record<string, unknown> }[];
+    unvalidated: { case: string; inputs: Record<string, unknown> }[];
+    rejected: { case: string; inputs: Record<string, unknown> }[];
+  };
+  const catalog = evidence.request_schema;
+  const input = {
+    image: "https://example.com/cat1.jpg",
+  };
+
+  it("matches the published fields, order, enums and provider defaults", () => {
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
+    expect(schema.parse(input)).toEqual(input);
+    expect(schema.shape.resolution.unwrap().options).toEqual(
+      catalog.properties.resolution.enum
+    );
+    for (const key of ["duration", "resolution", "generate_audio"] as const) {
+      expect(schema.shape[key].description?.replaceAll("`", "")).toContain(
+        `WaveSpeed default: ${catalog.properties[key].default}`
+      );
+    }
+  });
+
+  it("accepts every quoted request and refuses what WaveSpeed refused", () => {
+    expect(evidence.quotes).toHaveLength(19);
+    for (const quote of evidence.quotes) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(true);
+    }
+    expect(evidence.rejected).toHaveLength(7);
+    for (const quote of evidence.rejected) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(false);
+    }
+  });
+
+  it("refuses what the quote prices without checking", () => {
+    expect(evidence.unvalidated.map(({ case: label }) => label)).toEqual([
+      "no image (prompt only), 480p 4 s",
+      "last_image only (no image), 480p 4 s",
+      "empty body",
+      "seed 1.5 (non-integer)",
+    ]);
+    for (const quote of evidence.unvalidated) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(false);
+    }
+  });
+
+  it("requires image and accepts optional prompt, last_image and seed", () => {
+    expect(schema.safeParse({ image: "" }).success).toBe(false);
+    expect(schema.safeParse({ prompt: "Animate." }).success).toBe(false);
+    expect(schema.safeParse({ last_image: "end.jpg" }).success).toBe(false);
+    expect(
+      schema.safeParse({
+        ...input,
+        prompt: "Bold motion.",
+        last_image: "end.jpg",
+        seed: -1,
+      }).success
+    ).toBe(true);
+    expect(schema.safeParse({ ...input, last_image: "" }).success).toBe(false);
+    expect(schema.safeParse({ ...input, seed: 1.5 }).success).toBe(false);
+  });
+
+  it("enforces the published duration range and resolution enum", () => {
+    const { minimum, maximum } = catalog.properties.duration;
+    for (const duration of [minimum, maximum]) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(true);
+    }
+    for (const duration of [minimum - 1, maximum + 1, 4.5, "4"]) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(false);
+    }
+    for (const resolution of ["1080p", "4k", "480P"]) {
+      expect(schema.safeParse({ ...input, resolution }).success).toBe(false);
+    }
+  });
+});

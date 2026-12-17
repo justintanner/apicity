@@ -4369,7 +4369,7 @@ describe("frontier generated registry", () => {
     expect(doc).toContain("text-to-image),\ncaptured 2026-12-15");
     expect(doc).toContain("editing),\ncaptured 2026-12-15");
     expect(doc).toContain("text-to-video),\ncaptured 2026-12-15");
-    expect(doc).toContain("video-editing),\ncaptured 2026-12-15");
+    expect(doc).toContain("video-editing),\ncaptured 2026-12-17");
     expect(doc).toContain("not yet in apicity");
     expect(doc).not.toMatch(/^, captured /m);
     for (const heading of [

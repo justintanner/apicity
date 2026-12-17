@@ -2488,6 +2488,18 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST meta.museVideo2.videoToVideo": {
+    "source": "fal/meta-muse-video-2-video-to-video",
+    "payload": {
+      "prompt": "Restyle @Video1 as a hand-drawn watercolor painting.",
+      "video_urls": [
+        "https://storage.googleapis.com/falserverless/model_tests/video_models/mmaudio_input.mp4"
+      ],
+      "duration": 4
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST microsoft.maiImage2p5Pro": {
     "source": "fal/microsoft-mai-image-2-5-pro",
     "payload": {

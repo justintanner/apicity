@@ -10455,6 +10455,68 @@ export type FalMetaMuseImageEditParsedRequest = z.output<
   typeof FalMetaMuseImageEditRequestSchema
 >;
 
+// Pinned to the live queue OpenAPI read on 2026-12-17
+// (sha256 445213e30ff1d87886704f2d83510b4aeae2e8a14474f459d324a6b4a90d3767). Field order follows x-fal-order-properties.
+// Docs: https://fal.ai/models/meta/muse-video-2/video-to-video/api
+export const FalMetaMuseVideo2VideoToVideoRequestSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .max(10_000)
+    .describe(
+      "What to change in @Video1: restyle it, add, remove or replace an object or character, add effects, or change the camera or motion. Whole-clip changes (time of day, weather, outfits) work best. Refer to inputs as @Image1, @Image2, ... (reference_image_urls), @Video1, ... (video_urls) and @Audio1, ... (reference_audio_urls), in the order you send them. Put dialogue in quotes with the speaker."
+    ),
+  duration: z
+    .number()
+    .int()
+    .min(4)
+    .max(30)
+    .default(5)
+    .describe(
+      "Output video duration in seconds. Each generated second bills, beside every second of input video processed."
+    ),
+  resolution: z
+    .enum(["720p"])
+    .default("720p")
+    .describe("Resolution of the generated video."),
+  reference_image_urls: z
+    .array(z.string())
+    .max(20)
+    .optional()
+    .describe(
+      "Up to 20 reference images (characters, products, places, first frames), named @Image1, @Image2, ... in the prompt."
+    ),
+  reference_audio_urls: z
+    .array(z.string())
+    .max(5)
+    .optional()
+    .describe(
+      "Up to 5 voice or music clips, named @Audio1, @Audio2, ... in the prompt. Converted to WAV; only the first 30 seconds of each are used."
+    ),
+  video_urls: z
+    .array(z.string())
+    .min(1)
+    .max(5)
+    .describe(
+      "Up to 5 videos to edit or reference, named @Video1, @Video2, ... in the prompt. Each must be at least 4 seconds and all together at most 30 seconds; every input second processed bills. They are converted to the output size at 24 fps."
+    ),
+  aspect_ratio: z
+    .enum(["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"])
+    .nullable()
+    .optional()
+    .describe(
+      "Aspect ratio of the generated video. If omitted, the supported ratio closest to the first video is used."
+    ),
+});
+export type FalMetaMuseVideo2VideoToVideoRequest = z.input<
+  typeof FalMetaMuseVideo2VideoToVideoRequestSchema
+>;
+export type FalMetaMuseVideo2VideoToVideoRequestInput =
+  FalMetaMuseVideo2VideoToVideoRequest;
+export type FalMetaMuseVideo2VideoToVideoParsedRequest = z.output<
+  typeof FalMetaMuseVideo2VideoToVideoRequestSchema
+>;
+
 const FalKreaV3EditImageSizeSchema = z.object({
   width: z
     .number()
@@ -22885,6 +22947,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "krea/v3/edit": FalKreaV3EditRequestSchema,
   "krea/v3/text-to-image": FalKreaV3TextToImageRequestSchema,
   "meta/muse-image/text-to-image": FalMetaMuseImageTextToImageRequestSchema,
+  "meta/muse-video-2/video-to-video":
+    FalMetaMuseVideo2VideoToVideoRequestSchema,
   "elevenlabs/music/v2.5": FalElevenlabsMusicV2p5RequestSchema,
   "bria/fibo-gen-1.5/text-to-image": FalBriaFiboGen1p5TextToImageRequestSchema,
   "bria/fibo-2/edit": FalBriaFibo2EditRequestSchema,

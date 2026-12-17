@@ -1,4 +1,12 @@
 {
+  "Muse Video 2 (720p)": [
+    {
+      "provider": "fal",
+      "dotPath": "meta.museVideo2.videoToVideo",
+      "pricingKey": "meta/muse-video-2/video-to-video",
+      "note": "List rates charge every input video second processed plus every generated second. The model card offers 50% off until 2027-01-01."
+    }
+  ],
   "HappyWan": [
     {
       "provider": "kie",
@@ -243,33 +251,6 @@
       "dotPath": "api.v0.generate",
       "modelId": "MiniMax-H3",
       "note": "Video-to-video is task_type RECAST at 768p: it replaces a person, head, outfit, object or background in one source video, guided by one reference image."
-    }
-  ],
-  "HappyHorse-1.0": [
-    {
-      "provider": "fal",
-      "dotPath": "alibaba.happyHorse.videoEdit",
-      "pricingKey": "alibaba/happy-horse/video-edit"
-    },
-    {
-      "provider": "kie",
-      "dotPath": "api.v1.jobs.createTask",
-      "modelId": "happyhorse/video-edit"
-    },
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.alibaba.happyhorse1p0.videoEdit",
-      "pricingKey": "alibaba/happyhorse-1.0/video-edit"
-    },
-    {
-      "provider": "alibaba",
-      "dotPath": "api.v1.services.aigc.videoGeneration.videoSynthesis",
-      "modelId": "happyhorse-1.0-video-edit"
-    },
-    {
-      "provider": "nunchux",
-      "dotPath": "v1.alibaba.services.aigc.videoGeneration.videoSynthesis",
-      "modelId": "happyhorse-1.0-video-edit"
     }
   ]
 }

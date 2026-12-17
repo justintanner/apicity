@@ -76,7 +76,7 @@ export const FRONTIER_TYPES = [
     aliases: ["video-editing"],
     leaderboardId: "AA-Video-Editing v1.2",
     sourceUrl: "https://artificialanalysis.ai/video/leaderboard/video-editing",
-    capturedOn: "2026-12-15",
+    capturedOn: "2026-12-17",
     methodology:
       "Ranks video models on editing a video from a text instruction, audio kept, by Elo from pairwise human preference votes.",
     derived: false,
@@ -1598,7 +1598,7 @@ export const FRONTIER = {
   v2v: {
     leaderboardId: "AA-Video-Editing v1.2",
     sourceUrl: "https://artificialanalysis.ai/video/leaderboard/video-editing",
-    capturedOn: "2026-12-15",
+    capturedOn: "2026-12-17",
     methodology:
       "Ranks video models on editing a video from a text instruction, audio kept, by Elo from pairwise human preference votes.",
     metric: {
@@ -1609,6 +1609,21 @@ export const FRONTIER = {
     entries: [
       {
         rank: 1,
+        model: "Muse Video 2 (720p)",
+        creator: "Meta",
+        score: 1255,
+        elo: 1255,
+        endpoints: [
+          {
+            provider: "fal",
+            dotPath: "meta.museVideo2.videoToVideo",
+            pricingKey: "meta/muse-video-2/video-to-video",
+            note: "List rates charge every input video second processed plus every generated second. The model card offers 50% off until 2027-01-01.",
+          },
+        ],
+      },
+      {
+        rank: 2,
         model: "HappyWan",
         creator: "Alibaba",
         score: 1245,
@@ -1698,7 +1713,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 2,
+        rank: 3,
         model: "Wan 3.0",
         creator: "Alibaba",
         score: 1217,
@@ -1750,7 +1765,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 3,
+        rank: 4,
         model: "Bach 1.0 Pro",
         creator: "Video Rebirth",
         score: 1210,
@@ -1758,7 +1773,7 @@ export const FRONTIER = {
         endpoints: [],
       },
       {
-        rank: 4,
+        rank: 5,
         model: "Gemini Omni Flash 1.2",
         creator: "Google",
         score: 1178,
@@ -1797,7 +1812,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 5,
+        rank: 6,
         model: "FLUX 3.1 (Quality)",
         creator: "Black Forest Labs",
         score: 1169,
@@ -1818,7 +1833,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 6,
+        rank: 7,
         model: "Dreamina Seedance 2.5",
         creator: "ByteDance Seed",
         score: 1168,
@@ -1852,7 +1867,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 7,
+        rank: 8,
         model: "Hyperflow H3",
         creator: "Video Rebirth",
         score: 1164,
@@ -1868,7 +1883,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 8,
+        rank: 9,
         model: "Gemini Omni Flash 1.1",
         creator: "Google",
         score: 1154,
@@ -1897,7 +1912,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 9,
+        rank: 10,
         model: "MiniMax H3 (768p)",
         creator: "MiniMax",
         score: 1152,
@@ -1913,40 +1928,6 @@ export const FRONTIER = {
             dotPath: "api.v0.generate",
             modelId: "MiniMax-H3",
             note: "Video-to-video is task_type RECAST at 768p: it replaces a person, head, outfit, object or background in one source video, guided by one reference image.",
-          },
-        ],
-      },
-      {
-        rank: 10,
-        model: "HappyHorse-1.0",
-        creator: "Alibaba-ATH",
-        score: 1098,
-        elo: 1098,
-        endpoints: [
-          {
-            provider: "fal",
-            dotPath: "alibaba.happyHorse.videoEdit",
-            pricingKey: "alibaba/happy-horse/video-edit",
-          },
-          {
-            provider: "kie",
-            dotPath: "api.v1.jobs.createTask",
-            modelId: "happyhorse/video-edit",
-          },
-          {
-            provider: "wavespeed",
-            dotPath: "api.v3.alibaba.happyhorse1p0.videoEdit",
-            pricingKey: "alibaba/happyhorse-1.0/video-edit",
-          },
-          {
-            provider: "alibaba",
-            dotPath: "api.v1.services.aigc.videoGeneration.videoSynthesis",
-            modelId: "happyhorse-1.0-video-edit",
-          },
-          {
-            provider: "nunchux",
-            dotPath: "v1.alibaba.services.aigc.videoGeneration.videoSynthesis",
-            modelId: "happyhorse-1.0-video-edit",
           },
         ],
       },

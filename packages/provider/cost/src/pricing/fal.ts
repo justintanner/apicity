@@ -3984,6 +3984,21 @@ export const fal: Record<string, ModelPricing> = {
     "2026-10-08"
   ),
 
+  // Meta Muse Video 2 text-to-video list rate is $0.08 per generated second
+  // at 720p (card read 2026-12-17: 5 s = $0.40, 10 s = $0.80; audio is
+  // included and aspect ratio does not change the price). The model page
+  // offers 50% off until 2027-01-01, and GET /v1/models/pricing reported the
+  // discounted $0.04 per second on 2026-12-17. The recorded 4 s 720p call
+  // billed x-fal-billable-units 4 at that $0.04 ($0.16 in v1/models/usage,
+  // half of the $0.32 list price under the offer).
+  "meta/muse-video-2/text-to-video": perSecondTiered(
+    "meta/muse-video-2/text-to-video",
+    [resolutionTier("720p")],
+    { "720p": 0.08 },
+    numericSeconds(5),
+    "2026-12-17"
+  ),
+
   // Muse Video 2 video-to-video, card read 2026-12-17: $0.08 per second of
   // input video processed plus $0.08 per second of video generated; several
   // input videos add their processed seconds. 720p is the only resolution,

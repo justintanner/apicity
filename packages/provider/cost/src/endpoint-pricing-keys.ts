@@ -373,6 +373,7 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "fal POST meshy.v7p1.textTo3d": "meshy/v7.1/text-to-3d",
   "fal POST meta.museImage.edit": "meta/muse-image/edit",
   "fal POST meta.museImage.textToImage": "meta/muse-image/text-to-image",
+  "fal POST meta.museVideo2.textToVideo": "meta/muse-video-2/text-to-video",
   "fal POST meta.museVideo2.videoToVideo": "meta/muse-video-2/video-to-video",
   "fal POST microsoft.maiImage2p5Pro": "microsoft/mai-image-2.5-pro",
   "fal POST microsoft.maiImage2p5Pro.edit": "microsoft/mai-image-2.5-pro/edit",

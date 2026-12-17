@@ -64,9 +64,9 @@ describe("apicity frontier", () => {
     expect(table).toMatch(/^v2v\s.*\s9\/10\s+elo$/m);
     expect(table).toContain("10/10");
     // r2v derives 9 rows: MiniMax H3 Max and HeyGen Video 1 left on
-    // 2026-12-15, and PixVerse V7 joined once kie mapped its
-    // reference-to-video id.
-    expect(table).toMatch(/derived\s+2026-12-15\s+9\/9\s+elo$/m);
+    // 2026-12-15, PixVerse V7 joined once kie mapped its reference-to-video
+    // id, and the 2026-12-17 t2v refresh bumped the derived capture date.
+    expect(table).toMatch(/derived\s+2026-12-17\s+9\/9\s+elo$/m);
     // All thirteen boards now have committed top-10 snapshots.
     for (const line of lines.slice(1)) {
       expect(line).not.toContain("0/0");
@@ -629,17 +629,16 @@ describe("apicity frontier", () => {
     expect(table).not.toContain("api.v3.skyworkAi.skyreelsV4.textToVideo");
     expect(table).toContain("MiniMax-H3-Turbo (hyperflow)");
     // On 2026-12-14 HappyWan entered t2v at #2 (1197) through its two KIE
-    // ids. On 2026-12-15 MAGI-2 returned at #10 (1149) on its WaveSpeed and
-    // fal rows, and MiniMax H3 Max left. Gemini Omni Flash 1.2 and HeyGen
-    // Video 1 stay off t2v.
+    // ids. On 2026-12-17 Muse Video 2 (720p) entered at #1 (1260), served by
+    // fal meta.museVideo2.textToVideo, shifting PixVerse V7 to #2 and pushing
+    // MAGI-2 off the t2v top 10. Gemini Omni Flash 1.2, HeyGen Video 1 and
+    // MiniMax H3 Max stay off t2v.
     expect(table).toContain("happywan/video");
     expect(table).toContain("happywan/video-prime");
     expect(table).toMatch(
-      /^10\s+MAGI-2\s+1149\s+wavespeed\s+api\.v3\.sandAi\.magi2\.textToVideo\s/m
+      /^1\s+Muse Video 2 \(720p\)\s+1260\s+fal\s+meta\.museVideo2\.textToVideo\s/m
     );
-    expect(table).toMatch(
-      /^10\s+MAGI-2\s+1149\s+fal\s+sandAi\.magi2\.textToVideo\s/m
-    );
+    expect(table).not.toContain("sandAi.magi2.textToVideo");
     expect(table).not.toContain("geminiOmniFlash.v1p2.textToVideo");
     expect(table).not.toContain("heygen.heygenVideo.textToVideo");
     expect(table).not.toContain("api.v3.heygen.video1p0.textToVideo");
@@ -647,16 +646,17 @@ describe("apicity frontier", () => {
     expect(table).not.toContain("minimax.h3MaxTurbo.textToVideo");
     // Agnes Video 3.0 Preview is served by @apicity/agnes v1.videos.
     expect(table).toContain("agnes-video-3.0-preview");
-    // PixVerse V7 (#1, 1209) is served by kie pixverse-v7/text-to-video and
+    // PixVerse V7 (#2, 1209) is served by kie pixverse-v7/text-to-video and
     // fal pixverse/v7/text-to-video.
     expect(table).toMatch(
-      /^1\s+PixVerse V7\s+1209\s+kie\s+api\.v1\.jobs\.createTask\s/m
+      /^2\s+PixVerse V7\s+1209\s+kie\s+api\.v1\.jobs\.createTask\s/m
     );
     expect(table).toContain("pixverse-v7/text-to-video");
     expect(table).toMatch(
-      /^1\s+PixVerse V7\s+1209\s+fal\s+pixverse\.v7\.textToVideo\s/m
+      /^2\s+PixVerse V7\s+1209\s+fal\s+pixverse\.v7\.textToVideo\s/m
     );
     expect(table).toContain("not yet in apicity: Utopai X");
+    expect(table).not.toContain("not yet in apicity: Muse Video 2");
     expect(table).not.toContain("not yet in apicity: PixVerse V7");
     expect(table).not.toContain("not yet in apicity: Agnes");
     expect(table).not.toContain("Pika H3 Flex");

@@ -4010,7 +4010,7 @@ describe("frontier generated registry", () => {
       leaderboardId: "",
       sourceUrl:
         "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-      capturedOn: "2026-12-15",
+      capturedOn: "2026-12-17",
     });
     expect(frontier("video-editing")).toEqual(frontier("v2v"));
     // googleflow's omni-flash runs as Omni 1.2 Flash since Google retired
@@ -4368,7 +4368,7 @@ describe("frontier generated registry", () => {
     expect(doc).toContain("image-to-video),\ncaptured 2026-12-15");
     expect(doc).toContain("text-to-image),\ncaptured 2026-12-15");
     expect(doc).toContain("editing),\ncaptured 2026-12-15");
-    expect(doc).toContain("text-to-video),\ncaptured 2026-12-15");
+    expect(doc).toContain("text-to-video),\ncaptured 2026-12-17");
     expect(doc).toContain("video-editing),\ncaptured 2026-12-17");
     expect(doc).toContain("not yet in apicity");
     expect(doc).not.toMatch(/^, captured /m);
@@ -4516,7 +4516,7 @@ describe("frontier generated registry", () => {
     expect(musicSection).toContain("force_instrumental");
     const derived = doc.slice(doc.indexOf("## reference-to-video"));
     expect(derived).toContain(
-      "[AA-Video-T2V v2.1](https://artificialanalysis.ai/video/leaderboard/text-to-video)\nand\n[AA-Video-I2V v2.1](https://artificialanalysis.ai/video/leaderboard/image-to-video),\ncaptured 2026-12-15. Derived:"
+      "[AA-Video-T2V v2.1](https://artificialanalysis.ai/video/leaderboard/text-to-video)\nand\n[AA-Video-I2V v2.1](https://artificialanalysis.ai/video/leaderboard/image-to-video),\ncaptured 2026-12-17. Derived:"
     );
     expect(doc).toContain("fal `minimax.h3.imageToVideo`");
     expect(doc).toContain("kie `minimax-h3/image-to-video`");

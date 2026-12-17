@@ -1,67 +1,67 @@
 {
   "leaderboardId": "AA-Video-T2V v2.1",
   "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-  "capturedOn": "2026-12-15",
+  "capturedOn": "2026-12-17",
   "methodology": "Elo from blind comparisons by validated private evaluators.",
   "entries": [
     {
       "rank": 1,
+      "model": "Muse Video 2 (720p)",
+      "creator": "Meta",
+      "elo": 1260
+    },
+    {
+      "rank": 2,
       "model": "PixVerse V7",
       "creator": "PixVerse",
       "elo": 1209
     },
     {
-      "rank": 2,
+      "rank": 3,
       "model": "HappyWan",
       "creator": "Alibaba",
       "elo": 1197
     },
     {
-      "rank": 3,
+      "rank": 4,
       "model": "Agnes Video 3.0 Preview",
       "creator": "Sapiens AI",
       "elo": 1174
     },
     {
-      "rank": 4,
+      "rank": 5,
       "model": "Utopai X",
       "creator": "Utopai Studios",
       "elo": 1171
     },
     {
-      "rank": 5,
+      "rank": 6,
       "model": "Wan 3.0",
       "creator": "Alibaba",
       "elo": 1169
     },
     {
-      "rank": 6,
+      "rank": 7,
       "model": "MiniMax H3 (768p)",
       "creator": "MiniMax",
       "elo": 1161
     },
     {
-      "rank": 7,
+      "rank": 8,
       "model": "Hyperflow H3",
       "creator": "Video Rebirth",
       "elo": 1156
     },
     {
-      "rank": 8,
+      "rank": 9,
       "model": "Dreamina Seedance 2.5",
       "creator": "ByteDance Seed",
       "elo": 1151
     },
     {
-      "rank": 9,
+      "rank": 10,
       "model": "FLUX 3 Max",
       "creator": "Fal",
-      "elo": 1149
-    },
-    {
-      "rank": 10,
-      "model": "MAGI-2",
-      "creator": "Sand.ai",
       "elo": 1149
     }
   ]

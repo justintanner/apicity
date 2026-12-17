@@ -114,7 +114,7 @@ console.log(result.video.file_size);
 
 ## API Reference
 
-359 endpoints across 57 groups. Each method mirrors an upstream URL path.
+360 endpoints across 57 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -3830,6 +3830,23 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await fal.run.meta.museImage.textToImage({ /* ... */ });
+```
+
+Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>fal.meta.museVideo2.continueVideo</code></b></summary>
+
+<code>POST https://fal.run/meta/muse-video-2/continue-video</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://fal.ai/models/meta/muse-video-2/continue-video/api)
+
+```typescript
+const res = await fal.run.meta.museVideo2.continueVideo({ /* ... */ });
 ```
 
 Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)

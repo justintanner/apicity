@@ -2488,6 +2488,16 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST meta.museVideo2.continueVideo": {
+    "source": "fal/meta-muse-video-2-continue-video",
+    "payload": {
+      "prompt": "The camera slowly pulls back as the light fades to dusk.",
+      "video_url": "https://storage.googleapis.com/falserverless/model_tests/video_models/mmaudio_input.mp4",
+      "duration": 4
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST meta.museVideo2.textToVideo": {
     "source": "fal/meta-muse-video-2-text-to-video",
     "payload": {

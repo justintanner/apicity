@@ -5,6 +5,12 @@
       "dotPath": "meta.museVideo2.videoToVideo",
       "pricingKey": "meta/muse-video-2/video-to-video",
       "note": "List rates charge every input video second processed plus every generated second. The model card offers 50% off until 2027-01-01."
+    },
+    {
+      "provider": "fal",
+      "dotPath": "meta.museVideo2.continueVideo",
+      "pricingKey": "meta/muse-video-2/continue-video",
+      "note": "Continue-video returns only the new clip, and list rates charge it plus every input second processed (at most the input's last 30 s). The model card offers 50% off until 2027-01-01."
     }
   ],
   "HappyWan": [

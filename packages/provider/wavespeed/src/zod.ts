@@ -370,6 +370,37 @@ export const WaveSpeedMinimaxH3ImageToVideoRequestSchema = z.object({
     .describe("Length of the video in seconds, 4-15. WaveSpeed default: 5."),
 });
 
+// minimax/h3-highspeed/image-to-video, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/minimax/h3-highspeed/image-to-video,
+// read 2026-12-17).
+export const WaveSpeedMinimaxH3HighspeedImageToVideoRequestSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .max(7000)
+    .describe("Text description of the desired motion and scene."),
+  image: z
+    .string()
+    .describe(
+      "First-frame image URL or Base64 data. Supported image dimensions are 256-5760 pixels per side, with an aspect ratio between 0.4 and 2.5."
+    ),
+  last_image: z
+    .string()
+    .optional()
+    .describe("Optional last-frame image URL or Base64 data."),
+  resolution: z
+    .enum(["768p"])
+    .optional()
+    .describe("Output video resolution. WaveSpeed default: `768p`."),
+  duration: z
+    .number()
+    .int()
+    .min(4)
+    .max(15)
+    .optional()
+    .describe("Output video duration in seconds, 4-15. WaveSpeed default: 5."),
+});
+
 // bytedance/seedance-2.5/image-to-video, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02; output_format added 2026-11-30).
 export const WaveSpeedBytedanceSeedance2p5ImageToVideoRequestSchema = z.object({

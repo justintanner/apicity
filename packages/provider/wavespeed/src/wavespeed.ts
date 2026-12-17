@@ -108,6 +108,7 @@ import type {
   WaveSpeedMicrosoftMaiImage2p7FlashEditRequest,
   WaveSpeedMicrosoftMaiImage2p7FlashTextToImageRequest,
   WaveSpeedMicrosoftMaiImage2p7TextToImageRequest,
+  WaveSpeedMinimaxH3HighspeedImageToVideoRequest,
   WaveSpeedMinimaxH3ImageToVideoRequest,
   WaveSpeedMinimaxH3ReferenceToVideoRequest,
   WaveSpeedMinimaxH3TextToVideoRequest,
@@ -245,6 +246,7 @@ import {
   WaveSpeedMicrosoftMaiImage2p7FlashEditRequestSchema,
   WaveSpeedMicrosoftMaiImage2p7FlashTextToImageRequestSchema,
   WaveSpeedMicrosoftMaiImage2p7TextToImageRequestSchema,
+  WaveSpeedMinimaxH3HighspeedImageToVideoRequestSchema,
   WaveSpeedMinimaxH3ImageToVideoRequestSchema,
   WaveSpeedMinimaxH3ReferenceToVideoRequestSchema,
   WaveSpeedMinimaxH3TextToVideoRequestSchema,
@@ -1081,6 +1083,24 @@ export function createWaveSpeed(
                 );
               },
               { schema: WaveSpeedMinimaxH3ReferenceToVideoRequestSchema }
+            ),
+          },
+          h3Highspeed: {
+            // POST https://api.wavespeed.ai/api/v3/minimax/h3-highspeed/image-to-video
+            // Docs: https://wavespeed.ai/models/minimax/h3-highspeed/image-to-video
+            imageToVideo: Object.assign(
+              async (
+                body: WaveSpeedMinimaxH3HighspeedImageToVideoRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/minimax/h3-highspeed/image-to-video",
+                  body,
+                  signal
+                );
+              },
+              { schema: WaveSpeedMinimaxH3HighspeedImageToVideoRequestSchema }
             ),
           },
         },

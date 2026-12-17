@@ -1,0 +1,351 @@
+{
+  "asOf": "2026-12-17",
+  "model": "minimax/h3-highspeed/image-to-video",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/minimax/h3-highspeed/image-to-video",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "duration": {
+        "default": 5,
+        "description": "Output video duration in seconds.",
+        "enum": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+        "type": "integer",
+        "x-ui-component": "select"
+      },
+      "image": {
+        "description": "First-frame image URL or Base64 data. Supported image dimensions are 256-5760 pixels per side, with an aspect ratio between 0.4 and 2.5.",
+        "type": "string",
+        "x-accept": "image/*",
+        "x-ui-component": "uploader"
+      },
+      "last_image": {
+        "description": "Optional last-frame image URL or Base64 data.",
+        "type": "string",
+        "x-accept": "image/*",
+        "x-ui-component": "uploader"
+      },
+      "prompt": {
+        "description": "Text description of the desired motion and scene.",
+        "maxLength": 7000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "resolution": {
+        "default": "768p",
+        "description": "Output video resolution.",
+        "enum": ["768p"],
+        "type": "string"
+      }
+    },
+    "required": ["prompt", "image"],
+    "type": "object",
+    "x-order-properties": [
+      "prompt",
+      "image",
+      "last_image",
+      "resolution",
+      "duration"
+    ]
+  },
+  "pageUrl": "https://wavespeed.ai/models/minimax/h3-highspeed/image-to-video",
+  "page": {
+    "model_uuid": "minimax/h3-highspeed/image-to-video",
+    "base_price": 60000,
+    "min_price": 60000,
+    "discount_rate": 100,
+    "variable_price": true,
+    "price_unit": "second",
+    "price_inputs": ["duration"],
+    "formula_shape": "4bf315dbf181df1b"
+  },
+  "llmsUrl": "https://wavespeed.ai/models/minimax/h3-highspeed/image-to-video/llms.txt",
+  "llmsPricing": "## Pricing\n\nBilling is per second of requested video duration. For a 5-second video (duration 5 s), the rate is $0.06 per second. The default request (5 s) costs $0.30 per run.\n\n| Duration | Price |\n|---------:|------:|\n| 4 s | $0.24 |\n| 5 s (default) | $0.30 |\n| 6 s | $0.36 |\n| 7 s | $0.42 |\n| 8 s | $0.48 |\n| 9 s | $0.54 |\n| 10 s | $0.60 |\n| 11 s | $0.66 |\n| 12 s | $0.72 |\n| 13 s | $0.78 |\n| 14 s | $0.84 |\n| 15 s | $0.90 |\n\nThe first-frame and optional last-frame images do not add separate charges.",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 100,
+  "quotes": [
+    {
+      "case": "minimal recording payload (768p, 4 s)",
+      "inputs": {
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "768p",
+        "duration": 4
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    },
+    {
+      "case": "catalog defaults (768p, 5 s)",
+      "inputs": {
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+      },
+      "price": 0.3,
+      "discounted_price": 0.3
+    },
+    {
+      "case": "768p default duration (5 s)",
+      "inputs": {
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "768p"
+      },
+      "price": 0.3,
+      "discounted_price": 0.3
+    },
+    {
+      "case": "768p 4 s with last_image",
+      "inputs": {
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "last_image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+        "resolution": "768p",
+        "duration": 4
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    },
+    {
+      "case": "768p 5 s",
+      "inputs": {
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "768p",
+        "duration": 5
+      },
+      "price": 0.3,
+      "discounted_price": 0.3
+    },
+    {
+      "case": "768p 6 s",
+      "inputs": {
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "768p",
+        "duration": 6
+      },
+      "price": 0.36,
+      "discounted_price": 0.36
+    },
+    {
+      "case": "768p 7 s",
+      "inputs": {
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "768p",
+        "duration": 7
+      },
+      "price": 0.42,
+      "discounted_price": 0.42
+    },
+    {
+      "case": "768p 8 s",
+      "inputs": {
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "768p",
+        "duration": 8
+      },
+      "price": 0.48,
+      "discounted_price": 0.48
+    },
+    {
+      "case": "768p 9 s",
+      "inputs": {
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "768p",
+        "duration": 9
+      },
+      "price": 0.54,
+      "discounted_price": 0.54
+    },
+    {
+      "case": "768p 10 s",
+      "inputs": {
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "768p",
+        "duration": 10
+      },
+      "price": 0.6,
+      "discounted_price": 0.6
+    },
+    {
+      "case": "768p 11 s",
+      "inputs": {
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "768p",
+        "duration": 11
+      },
+      "price": 0.66,
+      "discounted_price": 0.66
+    },
+    {
+      "case": "768p 12 s",
+      "inputs": {
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "768p",
+        "duration": 12
+      },
+      "price": 0.72,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "768p 13 s",
+      "inputs": {
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "768p",
+        "duration": 13
+      },
+      "price": 0.78,
+      "discounted_price": 0.78
+    },
+    {
+      "case": "768p 14 s",
+      "inputs": {
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "768p",
+        "duration": 14
+      },
+      "price": 0.84,
+      "discounted_price": 0.84
+    },
+    {
+      "case": "768p 15 s",
+      "inputs": {
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "768p",
+        "duration": 15
+      },
+      "price": 0.9,
+      "discounted_price": 0.9
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "no image",
+      "inputs": {
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "resolution": "768p",
+        "duration": 4
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    },
+    {
+      "case": "no prompt",
+      "inputs": {
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "768p",
+        "duration": 4
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    },
+    {
+      "case": "empty body",
+      "inputs": {},
+      "price": 0.3,
+      "discounted_price": 0.3
+    },
+    {
+      "case": "empty prompt",
+      "inputs": {
+        "prompt": "",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "768p",
+        "duration": 4
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    },
+    {
+      "case": "off-enum resolution 2k",
+      "inputs": {
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "2k",
+        "duration": 4
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    },
+    {
+      "case": "off-enum resolution 480p",
+      "inputs": {
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "480p",
+        "duration": 4
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    },
+    {
+      "case": "off-enum resolution 1080p",
+      "inputs": {
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "1080p",
+        "duration": 4
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    },
+    {
+      "case": "unknown field seed",
+      "inputs": {
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "768p",
+        "duration": 4,
+        "seed": 42
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    }
+  ],
+  "rejected": [
+    {
+      "case": "duration 3",
+      "inputs": {
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "768p",
+        "duration": 3
+      },
+      "status": 400,
+      "message": "field \"duration\" must be one of [4, 5, 6, 7, 8, 9, 10, 11, ... 4 more], got number 3; please use one of the allowed values"
+    },
+    {
+      "case": "duration 16",
+      "inputs": {
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "768p",
+        "duration": 16
+      },
+      "status": 400,
+      "message": "field \"duration\" must be one of [4, 5, 6, 7, 8, 9, 10, 11, ... 4 more], got number 16; please use one of the allowed values"
+    },
+    {
+      "case": "duration 4.5",
+      "inputs": {
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "768p",
+        "duration": 4.5
+      },
+      "status": 400,
+      "message": "field \"duration\" must be one of [4, 5, 6, 7, 8, 9, 10, 11, ... 4 more], got number 4.5; please use one of the allowed values"
+    }
+  ],
+  "walletBeforeAndAfterQuotes": [5.077507, 5.077507]
+}

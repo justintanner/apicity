@@ -110,6 +110,7 @@ import type {
   WaveSpeedMicrosoftMaiImage2p7FlashEditRequestSchema,
   WaveSpeedMicrosoftMaiImage2p7FlashTextToImageRequestSchema,
   WaveSpeedMicrosoftMaiImage2p7TextToImageRequestSchema,
+  WaveSpeedMinimaxH3HighspeedImageToVideoRequestSchema,
   WaveSpeedMinimaxH3ImageToVideoRequestSchema,
   WaveSpeedMinimaxH3ReferenceToVideoRequestSchema,
   WaveSpeedMinimaxH3TextToVideoRequestSchema,
@@ -759,8 +760,24 @@ export interface WaveSpeedMinimaxH3Namespace {
   imageToVideo: WaveSpeedMinimaxH3ImageToVideoMethod;
   referenceToVideo: WaveSpeedMinimaxH3ReferenceToVideoMethod;
 }
+export type WaveSpeedMinimaxH3HighspeedImageToVideoRequest = z.input<
+  typeof WaveSpeedMinimaxH3HighspeedImageToVideoRequestSchema
+>;
+
+/** A model submit answers at once; poll `api.v3.predictions.result`. */
+export interface WaveSpeedMinimaxH3HighspeedImageToVideoMethod {
+  (
+    request: WaveSpeedMinimaxH3HighspeedImageToVideoRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedMinimaxH3HighspeedImageToVideoRequestSchema;
+}
+export interface WaveSpeedMinimaxH3HighspeedNamespace {
+  imageToVideo: WaveSpeedMinimaxH3HighspeedImageToVideoMethod;
+}
 export interface WaveSpeedMinimaxNamespace {
   h3: WaveSpeedMinimaxH3Namespace;
+  h3Highspeed: WaveSpeedMinimaxH3HighspeedNamespace;
 }
 
 export type WaveSpeedBytedanceSeedance2p5TextToVideoRequest = z.input<

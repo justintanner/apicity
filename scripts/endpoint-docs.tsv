@@ -1979,6 +1979,7 @@ fal	meta.museImage.textToImage	POST	https://fal.run/meta/muse-image/text-to-imag
 fal	meta.museImage.edit	POST	https://fal.run/meta/muse-image/edit	https://fal.ai/models/meta/muse-image/edit/api
 fal	meta.museVideo2.textToVideo	POST	https://fal.run/meta/muse-video-2/text-to-video	https://fal.ai/models/meta/muse-video-2/text-to-video/api
 fal	meta.museVideo2.videoToVideo	POST	https://fal.run/meta/muse-video-2/video-to-video	https://fal.ai/models/meta/muse-video-2/video-to-video/api
+fal	meta.museVideo2.continueVideo	POST	https://fal.run/meta/muse-video-2/continue-video	https://fal.ai/models/meta/muse-video-2/continue-video/api
 fal	krea.v3.edit	POST	https://fal.run/krea/v3/edit	https://fal.ai/models/krea/v3/edit/api
 fal	krea.v3.textToImage	POST	https://fal.run/krea/v3/text-to-image	https://fal.ai/models/krea/v3/text-to-image/api
 fal	openai.gptImage2p5.sunburst.edit	POST	https://fal.run/openai/gpt-image-2.5/sunburst/edit	https://fal.ai/models/openai/gpt-image-2.5/sunburst/edit/api

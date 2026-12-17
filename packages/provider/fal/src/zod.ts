@@ -10517,6 +10517,66 @@ export type FalMetaMuseVideo2VideoToVideoParsedRequest = z.output<
   typeof FalMetaMuseVideo2VideoToVideoRequestSchema
 >;
 
+// Pinned to the live queue OpenAPI read on 2026-12-17
+// (sha256 02282136965517db6670e6ee164031ed513bcb0e36aa6372bb416f1bd54e055e). Field order follows x-fal-order-properties.
+// Docs: https://fal.ai/models/meta/muse-video-2/continue-video/api
+export const FalMetaMuseVideo2ContinueVideoRequestSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .max(10_000)
+    .describe(
+      'Only what happens next; the new clip picks up from the last frame of the video. Say "Hard cut to" and a new place for a clean break. Refer to inputs as @Image1, @Image2, ... (reference_image_urls), @Video1, ... (video_urls) and @Audio1, ... (reference_audio_urls), in the order you send them. Put dialogue in quotes with the speaker.'
+    ),
+  duration: z
+    .number()
+    .int()
+    .min(4)
+    .max(30)
+    .default(5)
+    .describe(
+      "Duration of the new clip in seconds. Each generated second bills, beside every second of input video processed."
+    ),
+  resolution: z
+    .enum(["720p"])
+    .default("720p")
+    .describe("Resolution of the generated video."),
+  reference_image_urls: z
+    .array(z.string())
+    .max(20)
+    .optional()
+    .describe(
+      "Up to 20 reference images (characters, products, places, first frames), named @Image1, @Image2, ... in the prompt."
+    ),
+  reference_audio_urls: z
+    .array(z.string())
+    .max(5)
+    .optional()
+    .describe(
+      "Up to 5 voice or music clips, named @Audio1, @Audio2, ... in the prompt. Converted to WAV; only the first 30 seconds of each are used."
+    ),
+  video_url: z
+    .string()
+    .describe(
+      "The clip to continue, at least 4 seconds long. Only its last 30 seconds are sent, and every input second processed bills. The output contains only the new clip."
+    ),
+  aspect_ratio: z
+    .enum(["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"])
+    .nullable()
+    .optional()
+    .describe(
+      "Aspect ratio of the generated video. If omitted, the supported ratio closest to the input video is used."
+    ),
+});
+export type FalMetaMuseVideo2ContinueVideoRequest = z.input<
+  typeof FalMetaMuseVideo2ContinueVideoRequestSchema
+>;
+export type FalMetaMuseVideo2ContinueVideoRequestInput =
+  FalMetaMuseVideo2ContinueVideoRequest;
+export type FalMetaMuseVideo2ContinueVideoParsedRequest = z.output<
+  typeof FalMetaMuseVideo2ContinueVideoRequestSchema
+>;
+
 // ---------------------------------------------------------------------------
 // Meta Muse Video 2 text-to-video
 // ---------------------------------------------------------------------------
@@ -22999,6 +23059,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "meta/muse-video-2/text-to-video": FalMetaMuseVideo2TextToVideoRequestSchema,
   "meta/muse-video-2/video-to-video":
     FalMetaMuseVideo2VideoToVideoRequestSchema,
+  "meta/muse-video-2/continue-video":
+    FalMetaMuseVideo2ContinueVideoRequestSchema,
   "elevenlabs/music/v2.5": FalElevenlabsMusicV2p5RequestSchema,
   "bria/fibo-gen-1.5/text-to-image": FalBriaFiboGen1p5TextToImageRequestSchema,
   "bria/fibo-2/edit": FalBriaFibo2EditRequestSchema,

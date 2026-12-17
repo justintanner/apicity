@@ -139,6 +139,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "seconds",
       source: {
+        url: "https://fal.ai/models/meta/muse-video-2/continue-video",
+        asOf: "2026-12-17",
+      },
+    },
+    ["POST meta.museVideo2.continueVideo"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
+      unit: "seconds",
+      source: {
         url: "https://fal.ai/models/alibaba/happy-wan/prime/edit-video",
         asOf: "2026-12-16",
       },

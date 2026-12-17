@@ -450,6 +450,9 @@ export type {
   FalMetaMuseVideo2VideoToVideoParsedRequest,
   FalMetaMuseVideo2VideoToVideoRequestInput,
   FalMetaMuseVideo2VideoToVideoRequest,
+  FalMetaMuseVideo2ContinueVideoParsedRequest,
+  FalMetaMuseVideo2ContinueVideoRequestInput,
+  FalMetaMuseVideo2ContinueVideoRequest,
   FalElevenlabsMusicV2p5ParsedRequest,
   FalElevenlabsMusicV2p5RequestInput,
   FalElevenlabsMusicV2p5Request,
@@ -1253,6 +1256,7 @@ import type {
   FalMetaMuseImageTextToImageRequest,
   FalMetaMuseVideo2TextToVideoRequest,
   FalMetaMuseVideo2VideoToVideoRequest,
+  FalMetaMuseVideo2ContinueVideoRequest,
   FalElevenlabsMusicV2p5Request,
   FalBriaFiboGen1p5TextToImageRequest,
   FalBriaFiboEdit1p5EditRequest,
@@ -6454,9 +6458,26 @@ type FalMetaMuseVideo2VideoToVideoFn = ((
   schema: ApicitySchema<FalMetaMuseVideo2VideoToVideoRequest>;
 };
 
+export interface FalMetaMuseVideo2ContinueVideoResponse {
+  video: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+  };
+}
+
+type FalMetaMuseVideo2ContinueVideoFn = ((
+  params: FalMetaMuseVideo2ContinueVideoRequest,
+  signal?: AbortSignal
+) => Promise<FalMetaMuseVideo2ContinueVideoResponse>) & {
+  schema: ApicitySchema<FalMetaMuseVideo2ContinueVideoRequest>;
+};
+
 export interface FalRunMetaMuseVideo2Namespace {
   textToVideo: FalMetaMuseVideo2TextToVideoFn;
   videoToVideo: FalMetaMuseVideo2VideoToVideoFn;
+  continueVideo: FalMetaMuseVideo2ContinueVideoFn;
 }
 
 export interface FalRunMetaNamespace {

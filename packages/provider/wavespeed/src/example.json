@@ -1067,6 +1067,18 @@
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.meta.museVideo2.referenceToVideo": {
+    "source": "wavespeed/meta-muse-video-2-reference-to-video",
+    "payload": {
+      "prompt": "The cat in @Image1 slowly blinks.",
+      "reference_images": [
+        "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+      ],
+      "duration": 4
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.meta.museVideo2.textToVideo": {
     "source": "wavespeed/meta-muse-video-2-text-to-video",
     "payload": {

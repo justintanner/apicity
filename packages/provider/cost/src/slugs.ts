@@ -1335,6 +1335,8 @@ export const MODEL_SLUGS = {
     "pixverse/pixverse-v7/reference-to-video": "pixv7",
     // Same model fal sells as meta/muse-video-2/text-to-video.
     "meta/muse-video-2/text-to-video": "musev2",
+    // Same model fal sells as meta/muse-video-2/reference-to-video.
+    "meta/muse-video-2/reference-to-video": "musev2",
     "alibaba/wan-3.0/video-edit": "wan3p0",
     "alibaba/wan-3.0/video-extend": "wan3p0",
     "alibaba/wan-3.0-prime/video-edit": "wan3p0p",
@@ -2738,6 +2740,7 @@ export const MODEL_DISPLAY = {
     "pixverse/pixverse-v7/image-to-video": "PixVerse V7",
     "pixverse/pixverse-v7/reference-to-video": "PixVerse V7",
     "meta/muse-video-2/text-to-video": "Muse Video 2",
+    "meta/muse-video-2/reference-to-video": "Muse Video 2",
     "alibaba/wan-3.0/video-edit": "Wan 3.0 Edit",
     "alibaba/wan-3.0/video-extend": "Wan 3.0 Extend",
     "alibaba/wan-3.0-prime/video-edit": "Wan 3.0 Edit",

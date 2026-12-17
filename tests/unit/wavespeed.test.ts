@@ -11460,3 +11460,167 @@ describe("WaveSpeed Seedance 2.5 Flash motion control", () => {
     expect(schema.safeParse(imageAsVideo?.inputs).success).toBe(true);
   });
 });
+
+describe("WaveSpeed Muse Video 2 reference-to-video", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.meta.museVideo2
+    .referenceToVideo.schema;
+  interface Quote {
+    case: string;
+    inputs: Record<string, unknown>;
+    promptRepeat?: { char: string; count: number };
+  }
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/meta-muse-video-2-reference-to-video-2026-12-17.json",
+      "utf8"
+    )
+  ) as {
+    request_schema: {
+      required: string[];
+      additionalProperties: boolean;
+      "x-order-properties": string[];
+      properties: {
+        prompt: { maxLength: number };
+        reference_images: { minItems: number; maxItems: number };
+        reference_audios: { maxItems: number };
+        duration: { minimum: number; maximum: number; default: number };
+        aspect_ratio: { enum: string[]; default: string };
+      };
+    };
+    quotes: Quote[];
+    unvalidated: Quote[];
+    rejected: Quote[];
+  };
+  const catalog = evidence.request_schema;
+  const image =
+    "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg";
+  const input = {
+    prompt: "The cat in @Image1 slowly blinks.",
+    reference_images: [image],
+  };
+  // The fixture stores a long probe prompt as a repeated character.
+  const body = ({ inputs, promptRepeat }: Quote) =>
+    promptRepeat
+      ? { ...inputs, prompt: promptRepeat.char.repeat(promptRepeat.count) }
+      : inputs;
+
+  it("matches the published fields, order, enum, bounds and defaults", () => {
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect([...(z.toJSONSchema(schema).required ?? [])].sort()).toEqual(
+      [...catalog.required].sort()
+    );
+    expect(schema.parse(input)).toEqual(input);
+    expect(schema.shape.aspect_ratio.unwrap().options).toEqual(
+      catalog.properties.aspect_ratio.enum
+    );
+    for (const key of ["duration", "aspect_ratio"] as const) {
+      expect(schema.shape[key].description?.replaceAll("`", "")).toContain(
+        `WaveSpeed default: ${catalog.properties[key].default}`
+      );
+    }
+    const json = z.toJSONSchema(schema) as {
+      properties: Record<
+        string,
+        {
+          maxLength?: number;
+          minimum?: number;
+          maximum?: number;
+          minItems?: number;
+          maxItems?: number;
+        }
+      >;
+    };
+    expect(json.properties.prompt?.maxLength).toBe(
+      catalog.properties.prompt.maxLength
+    );
+    expect(json.properties.reference_images?.minItems).toBe(
+      catalog.properties.reference_images.minItems
+    );
+    expect(json.properties.reference_images?.maxItems).toBe(
+      catalog.properties.reference_images.maxItems
+    );
+    expect(json.properties.reference_audios?.maxItems).toBe(
+      catalog.properties.reference_audios.maxItems
+    );
+    expect(json.properties.duration?.minimum).toBe(
+      catalog.properties.duration.minimum
+    );
+    expect(json.properties.duration?.maximum).toBe(
+      catalog.properties.duration.maximum
+    );
+    // WaveSpeed publishes no resolution field for this model.
+    expect(Object.keys(catalog.properties)).not.toContain("resolution");
+  });
+
+  it("accepts every quoted request and refuses what WaveSpeed refused", () => {
+    expect(evidence.quotes).toHaveLength(20);
+    for (const quote of evidence.quotes) {
+      expect(schema.safeParse(body(quote)).success, quote.case).toBe(true);
+    }
+    expect(evidence.rejected).toHaveLength(4);
+    for (const quote of evidence.rejected) {
+      expect(schema.safeParse(body(quote)).success, quote.case).toBe(false);
+    }
+  });
+
+  it("handles what the quote prices without checking", () => {
+    // The quote only validates its price input (duration), so it priced
+    // reference lists over the published limits, a missing or empty image
+    // list, an empty body, an off-list aspect ratio, a resolution field this
+    // model does not take, a prompt over the published 10,000-character limit
+    // and an empty prompt. The published schema requires 1-20 images, caps
+    // the audio at 5, lists the ratios, allows no other fields, requires the
+    // prompt and bounds its length from above only.
+    expect(evidence.unvalidated.map(({ case: label }) => label)).toEqual([
+      "21 images (over maxItems 20), 4 s",
+      "six audios (over maxItems 5), 4 s",
+      "empty reference_images, 4 s",
+      "no reference_images (required), 4 s",
+      "empty body",
+      "aspect_ratio 2:1 (off-enum), 4 s",
+      "unknown field resolution 1080p, 4 s",
+      "prompt 10001 chars (over maxLength 10000), 4 s",
+      "empty prompt, 4 s",
+    ]);
+    const [
+      tooManyImages,
+      tooManyAudios,
+      noImages,
+      missingImages,
+      empty,
+      offEnum,
+      resolution,
+      longPrompt,
+      emptyPrompt,
+    ] = evidence.unvalidated;
+    for (const refused of [
+      tooManyImages,
+      tooManyAudios,
+      noImages,
+      missingImages,
+      empty,
+      offEnum,
+    ]) {
+      expect(schema.safeParse(refused?.inputs).success, refused?.case).toBe(
+        false
+      );
+    }
+    expect(catalog.additionalProperties).toBe(false);
+    expect(schema.parse(resolution?.inputs)).not.toHaveProperty("resolution");
+    expect(longPrompt && body(longPrompt).prompt).toHaveLength(10001);
+    expect(longPrompt && schema.safeParse(body(longPrompt)).success).toBe(
+      false
+    );
+    expect(schema.safeParse(emptyPrompt?.inputs).success).toBe(true);
+  });
+
+  it("enforces the published duration range", () => {
+    const { minimum, maximum } = catalog.properties.duration;
+    for (const duration of [minimum, maximum]) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(true);
+    }
+    for (const duration of [minimum - 1, maximum + 1, 4.5]) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(false);
+    }
+  });
+});

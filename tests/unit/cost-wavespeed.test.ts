@@ -8452,3 +8452,81 @@ describe("WaveSpeed Seedance 2.5 Flash motion control pricing", () => {
     }
   });
 });
+
+describe("WaveSpeed Muse Video 2 reference-to-video pricing", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/meta-muse-video-2-reference-to-video-2026-12-17.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    llmsPricing: string;
+    page: { price_inputs: string[]; discount_rate: number; base_price: number };
+    quotes: { case: string; inputs: Record<string, unknown>; price: number }[];
+    unvalidated: {
+      case: string;
+      inputs: Record<string, unknown>;
+      price: number;
+    }[];
+  };
+
+  it.each(evidence.quotes)(
+    "matches the list quote for $case",
+    ({ inputs, price }) => {
+      const result = estimate(evidence.model, inputs);
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+    }
+  );
+
+  it("bills only the duration, with no promotion", () => {
+    expect(evidence.page.price_inputs).toEqual(["duration"]);
+    expect(evidence.page.discount_rate).toBe(100);
+    expect(evidence.page.base_price).toBe(90000);
+    expect(evidence.llmsPricing).toContain(
+      "Reference images and audio add no separate charge."
+    );
+  });
+
+  it("matches every list price in the llms.txt table", () => {
+    const lines = evidence.llmsPricing.split("\n");
+    expect(lines).toContain("| Per second | 5 s | 10 s | 20 s | 30 s |");
+    const row = lines.find((line) => line.startsWith("| $"));
+    const cells = [...(row ?? "").matchAll(/\$([\d.]+)/g)].map((match) =>
+      Number(match[1])
+    );
+    expect(cells).toHaveLength(5);
+    const [perSecond, ...totals] = cells;
+    // The shortest render is 4 s, so the rate is a quarter of its price.
+    expect(
+      estimate(evidence.model, { duration: 4 }).usd / 4,
+      "per second"
+    ).toBeCloseTo(perSecond ?? NaN, 9);
+    [5, 10, 20, 30].forEach((duration, i) => {
+      expect(
+        estimate(evidence.model, { duration }).usd,
+        `${duration} s`
+      ).toBeCloseTo(totals[i] ?? NaN, 9);
+    });
+  });
+
+  it("prices what the quote priced without checking, as the quote did", () => {
+    // Over-limit reference lists, a missing reference list and an empty body
+    // all quoted at the requested (or default) duration alone.
+    expect(evidence.unvalidated).toHaveLength(9);
+    for (const { case: label, inputs, price } of evidence.unvalidated) {
+      expect(estimate(evidence.model, inputs).usd, label).toBeCloseTo(price, 9);
+    }
+    const empty = evidence.unvalidated.find(
+      ({ case: label }) => label === "empty body"
+    );
+    expect(empty?.price).toBe(0.45);
+  });
+
+  it("fails closed on a duration that is not a number", () => {
+    const result = estimate(evidence.model, { duration: "5" });
+    expect(result.usd).toBe(0);
+    expect(result.warnings).toHaveLength(1);
+  });
+});

@@ -350,7 +350,14 @@ here. Identify a step by name, never by number.
   run it at preflight. See [Which copy of the formula
   runs](#which-copy-of-the-formula-runs).
 
-## Rotating the npm publish token
+## Publishing credentials
+
+Every release still publishes with the npm granular token until the cut-over to
+`publish_via=workflow` completes (see [How to release](#how-to-release)). After
+the cut-over, nightly releases publish through GitHub Actions npm trusted
+publishing (OIDC) with no long-lived publish token on the box.
+
+### Rotating the npm publish token
 
 The publishing account is the sole maintainer of `@apicity/openai`, so a dead
 token blocks every release.
@@ -463,7 +470,7 @@ gc sling apicity/core.control-dispatcher mol-apicity-release --formula \
   --var release_bead=ac-vfz4u4 --var version=0.11.1
 ```
 
-### `check:op` does not cover this token
+#### `check:op` does not cover this token
 
 `pnpm run check:op` validates `.env`, and `NPM_TOKEN` has no `.env` assignment,
 so `scripts/check-op.mjs` never inspects it. A green `check:op` says nothing
@@ -473,7 +480,7 @@ Keeping `NPM_TOKEN` out of `.env` is **deliberate**: `.env` is what recording
 sessions load through `op run`, and a recording session must never hold publish
 rights. Do not add it.
 
-### A note on refreshing `/root/.npmrc`
+#### A note on refreshing `/root/.npmrc`
 
 The requirement that drove this work asked for `/root/.npmrc` to be "refreshed
 from that same value" on rotation. It is deliberately not done, because the file
@@ -484,6 +491,147 @@ intent (one credential store to rotate, nothing at rest in plaintext) is met;
 the literal wording is not. Until the redeploy lands, the running container
 still carries the old value, and the per-shell `export` above is the stopgap for
 that window — not a literal token in the file.
+
+### Trusted publisher setup (bulk)
+
+Setting up trusted publishers for existing `@apicity/*` packages is an
+**operator-only** step run on the operator's own computer in their own
+`npm login` session with WebAuthn 2FA (security key or passkey). A release lane
+cannot run `npm trust`: bypass-2FA granular tokens are refused by the registry.
+The script uses only Node built-ins (`node >= 20`) and runs directly from a
+fresh clone with no `pnpm install` needed.
+
+**Before setup day (GitHub owner only):** in `justintanner/apicity`, open
+**Settings → Environments** and create the environment `npm-publish` with
+**Deployment branches and tags** set to **Selected branches and tags**, a
+single branch rule `stable`, and no required reviewers. The environment must
+exist with that rule before any trusted publisher or workflow run names it,
+otherwise GitHub creates an unprotected environment automatically. Ensure
+`.github/workflows/release.yml` is already on both `main` and `stable` (see
+[How to release](#how-to-release)).
+
+**Run on a day with a release that night:**
+
+```bash
+npm login
+
+# 1. Dry run (default): changes nothing and prints every command it would run
+node scripts/npm-trust-setup.mjs
+
+# 2. Apply to every publishable @apicity/* package (providers + @apicity/cli)
+node scripts/npm-trust-setup.mjs --apply
+
+# Optional: limit to specific packages
+node scripts/npm-trust-setup.mjs --apply @apicity/openai @apicity/cli
+```
+
+- If installed `npm` is older than `11.15.0`, the script announces it and runs
+  every npm command through `npx --yes npm@11.21.3`.
+- If `gh` is installed and signed in, the script verifies that `npm-publish`
+  exists in `justintanner/apicity` with `stable` as its only deployment branch
+  before writing anything. If `gh` is not available, pass
+  `--environment-checked` after confirming those exact settings in GitHub
+  **Settings → Environments**. (`--environment-checked` never overrides a live
+  failure from `gh`.)
+- On the first WebAuthn 2FA prompt, tick **Skip two-factor authentication for
+  the next 5 minutes** so the remaining packages complete inside the 5-minute
+  window with the script's 2-second pause between writes.
+- Existing differing publishers are **never replaced or deleted** unless you
+  explicitly pass `--replace` together with `--apply` (which revokes the old
+  publisher with `npm trust revoke <name> --id=<id>` before creating the
+  expected one).
+
+After the write loop, the script reads back `npm trust list <name> --json` for
+every package on npm and compares repository (`justintanner/apicity`), workflow
+file (`release.yml`), environment (`npm-publish`), and both permissions
+(`createPackage`, `createStagedPackage`) field by field.
+
+Read-back table results:
+
+| Result        | Meaning                                                                             |
+| ------------- | ----------------------------------------------------------------------------------- |
+| `set`         | Publisher was created in this run and matched every field on read-back              |
+| `already set` | Matching publisher was already stored; no write was performed                       |
+| `differs`     | A different or extra publisher is stored (or read-back disagreed on a field)        |
+| `not on npm`  | Package does not exist on npm yet; no trust command was called                      |
+| `failed`      | `npm trust list`, `npm trust github`, `npm trust revoke`, or registry check errored |
+| `unreadable`  | `npm trust list --json` output did not match the expected schema (fail closed)      |
+
+`scripts/npm-trust-setup.mjs` exit codes:
+
+| Exit | Meaning                                                                                                                   |
+| ---- | ------------------------------------------------------------------------------------------------------------------------- |
+| `0`  | Dry run printed, or (with `--apply`) every package is `set` or `already set` after read-back                              |
+| `1`  | Verification or operation failure — at least one package is `not on npm`, `differs`, `failed`, or `unreadable`            |
+| `2`  | Precondition failure — `npm` unavailable, `npm whoami` failed, `npm-publish` environment check failed, or repo unreadable |
+| `64` | Usage error — unknown flag, invalid/duplicate package name, or empty package list                                         |
+
+**48-hour rule:** a newly created trusted publisher expires unless a real
+release publishes through it within 48 hours (2 days). Once `--apply` exits `0`
+and sets publishers, reply `done` to the mayor so the setup-day preflight/dry
+run and that night's `publish_via=workflow` release can validate every
+publisher. If the 48-hour window is missed, re-run with `--apply --replace`.
+
+### Bootstrapping a new package (no-token path)
+
+npm requires a package to exist on the registry before a trusted publisher can
+be configured for it. Under the no-token path, no stage-only token is kept on
+the box. Instead, the operator runs `scripts/npm-new-package.mjs` once on their
+own computer from their own `npm login` session with WebAuthn 2FA. Like the
+bulk script, it requires only plain `node` (`>= 20`) from a fresh clone with no
+`pnpm install`.
+
+**Merge rule after cut-over:** a new provider's first pull request merges **only
+after** its package exists on npm and has a working trusted publisher. If the
+operator has not bootstrapped the package yet, only that provider's pull
+request waits — the nightly release is unaffected.
+
+```bash
+# 1. Dry run (default): changes nothing and prints every command it would run
+node scripts/npm-new-package.mjs @apicity/<name>
+
+# 2. Publish the 0.0.0 placeholder (if not yet on npm) and set up its trusted publisher
+node scripts/npm-new-package.mjs --apply @apicity/<name>
+```
+
+- If `@apicity/<name>` is already on npm, the script skips publishing and goes
+  straight to the trusted-publisher step, so re-running after a partial first
+  run is safe.
+- Otherwise it builds a temporary directory containing only `package.json`
+  (`version: "0.0.0"`, placeholder description, `MIT`,
+  `repository.url = "git+https://github.com/justintanner/apicity.git"`,
+  `publishConfig.access = "public"`, and no `scripts`, `dependencies`, `bin`,
+  or `main`), a two-line `README.md`, and the repository root `LICENSE`. It
+  publishes with `npm publish --access public` (prompting for 2FA), waits until
+  `npm view @apicity/<name> version` answers, configures the GitHub trusted
+  publisher, and runs the same field-by-field read-back as the bulk script.
+- Accepts the same `--environment-checked` and `--replace` flags as
+  `scripts/npm-trust-setup.mjs` (never replacing an existing differing
+  publisher without `--replace`).
+
+`scripts/npm-new-package.mjs` exit codes:
+
+| Exit | Meaning                                                                                                                               |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `0`  | Dry run printed, or (with `--apply`) the package is on npm and its trusted publisher is `set` or `already set` on read-back           |
+| `1`  | Verification or operation failure — placeholder publish failed, visibility timed out, or read-back is `differs`/`failed`/`unreadable` |
+| `2`  | Precondition failure — `npm` unavailable, `npm whoami` failed, `npm-publish` environment check failed, or `LICENSE` missing           |
+| `64` | Usage error — unknown flag, missing/extra arguments, or package name not matching `@apicity/<lowercase-kebab>`                        |
+
+**48-hour rule:** a newly created trusted publisher expires unless a real
+release publishes through it within 48 hours (2 days). Once the script exits
+`0`, the provider's pull request can merge so that the night's release
+publishes the real version and validates the publisher.
+
+### What still needs a token or the operator
+
+OIDC trusted publishing authorizes publishing (and staging, when enabled) from
+`.github/workflows/release.yml`, and nothing else. `npm deprecate` (and
+`npm unpublish` within 72 hours of publish) cannot run through trusted
+publishing — those actions still require either an npm token with write access
+to the package or the operator running them from their own `npm login` session
+with 2FA. See [Recovering from a partial
+publish](#recovering-from-a-partial-publish).
 
 ## Dry-run
 

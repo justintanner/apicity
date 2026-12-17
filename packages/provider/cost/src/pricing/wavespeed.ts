@@ -164,6 +164,36 @@ const referenceVideosWarn =
         ]
       : [];
 
+// MiniMax H3 reference-to-video bills the output seconds plus, when the
+// request carries reference videos, their combined length held to 2-15 s and
+// rounded up. costHints.inputDurationSeconds carries that combined length, so
+// the 2 s minimum applies to the sum (exact for one clip, or for clips of 2 s
+// and longer).
+const minimaxH3ReferenceUnits =
+  (
+    output: (p: Record<string, unknown>) => number | undefined
+  ): PerUnitPricing["units"] =>
+  (p, hints) => {
+    const seconds = output(p);
+    if (seconds === undefined || !hasItems(p, "reference_videos")) {
+      return seconds;
+    }
+    const input = hintInputSeconds(hints);
+    return input === undefined
+      ? undefined
+      : seconds + Math.ceil(Math.min(Math.max(input, 2), 15));
+  };
+
+// MiniMax H3 reference-to-video: the first five reference images are free,
+// each one after that adds `usd`.
+const minimaxH3ExtraImages =
+  (usd: number): PerUnitPricing["extra"] =>
+  (p) => {
+    if (p.reference_images === undefined) return 0;
+    if (!Array.isArray(p.reference_images)) return undefined;
+    return Math.max(0, p.reference_images.length - 5) * usd;
+  };
+
 const wan3p0EditUnits: PerUnitPricing["units"] = (p, hints) => {
   const input = hintInputSeconds(hints);
   if (input === undefined) return undefined;
@@ -1500,27 +1530,38 @@ export const wavespeed: Record<string, ModelPricing> = {
   "minimax/h3/reference-to-video": {
     kind: "perUnit",
     unit: "seconds",
-    units: (p, hints) => {
-      const output = cappedSeconds(5, 15)(p);
-      if (output === undefined || !hasItems(p, "reference_videos")) {
-        return output;
-      }
-      const input = hintInputSeconds(hints);
-      return input === undefined
-        ? undefined
-        : output + Math.ceil(Math.min(Math.max(input, 2), 15));
-    },
+    units: minimaxH3ReferenceUnits(cappedSeconds(5, 15)),
     select: [
       { name: "resolution", pick: (p) => asString(p.resolution) ?? "768p" },
     ],
     rates: { "768p": 0.1, "2k": 0.14 },
-    extra: (p) => {
-      if (p.reference_images === undefined) return 0;
-      if (!Array.isArray(p.reference_images)) return undefined;
-      return Math.max(0, p.reference_images.length - 5) * 0.05;
-    },
+    extra: minimaxH3ExtraImages(0.05),
     warn: referenceVideosWarn("minimax/h3/reference-to-video"),
     source: source("minimax/h3/reference-to-video"),
+  },
+  // base_price 60000 micros, min_price 60000, discount_rate 100 on
+  // 2026-12-17 (formula_shape c4780e2e9aaa55fb, price inputs duration,
+  // reference_images and reference_videos). Its llms.txt bills the requested
+  // duration (4-15 s, default 5) at 768p only plus the reference videos'
+  // combined footage (2 s minimum per clip, 15 s combined maximum, rounded
+  // up), both at list 0.06 USD/s, plus 0.03 USD for each reference image
+  // after the fifth; reference audio and aspect_ratio add no charge (default
+  // 5 s with up to five images = 0.30 USD; 4 s = 0.24 USD; 10 s with six
+  // images and 10 s of reference video = 1.23 USD). All 40 free quotes the
+  // same day agree at discount_rate 100 (3.0-24.12 s of reference video,
+  // 1-9 images, audio); off-enum durations (3, 16, 4.5, "5") and a tenth
+  // image or fourth video are refused.
+  "minimax/h3-highspeed/reference-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: minimaxH3ReferenceUnits(requestedSeconds(5)),
+    select: [
+      { name: "resolution", pick: (p) => asString(p.resolution) ?? "768p" },
+    ],
+    rates: { "768p": 0.06 },
+    extra: minimaxH3ExtraImages(0.03),
+    warn: referenceVideosWarn("minimax/h3-highspeed/reference-to-video"),
+    source: source("minimax/h3-highspeed/reference-to-video", "2026-12-17"),
   },
   // WaveSpeed's open-weights MiniMax H3. base_price 100000 micros,
   // discount_rate 50 on 2026-11-02. Formula:

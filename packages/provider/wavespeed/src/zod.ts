@@ -2118,6 +2118,80 @@ export const WaveSpeedWavespeedAiMinimaxH3SingularityImageToVideoRequestSchema =
       ),
   });
 
+// wavespeed-ai/minimax-h3-singularity/reference-to-video, from WaveSpeed's
+// model schema (GET /center/default/api/v1/model_schema/wavespeed-ai/minimax-h3-singularity/reference-to-video,
+// read 2026-12-17). The reference_images field docs require at least one
+// reference input; the published schema cannot say so.
+export const WaveSpeedWavespeedAiMinimaxH3SingularityReferenceToVideoRequestSchema =
+  z
+    .object({
+      prompt: z
+        .string()
+        .describe(
+          "Text description of the desired video. Refer to reference inputs as <Picture 1>..<Picture 9>, <Video 1>..<Video 3>, and <Audio 1>..<Audio 3>. Audio is generated natively together with the video."
+        ),
+      reference_images: z
+        .array(z.string())
+        .max(9)
+        .optional()
+        .describe(
+          "Reference image URLs (up to 9). At least one reference input (image, video or audio) is required."
+        ),
+      reference_videos: z
+        .array(z.string())
+        .max(3)
+        .optional()
+        .describe(
+          "Reference video URLs (up to 3, usable at any output resolution). Their soundtracks are used automatically. Total reference video duration is budgeted to 15 seconds; longer inputs are truncated fairly."
+        ),
+      reference_audios: z
+        .array(z.string())
+        .max(3)
+        .optional()
+        .describe(
+          "Standalone reference audio URLs (up to 3, trimmed to 15 seconds each)."
+        ),
+      aspect_ratio: z
+        .enum(["16:9", "9:16", "1:1", "4:3", "3:4", "21:9", "9:21"])
+        .optional()
+        .describe("Output aspect ratio. WaveSpeed default: `16:9`."),
+      resolution: z
+        .enum(["480p", "540p", "768p", "1080p"])
+        .optional()
+        .describe(
+          "Output video resolution. 768p is the model's native canvas; 480p is a faster, lower-cost tier; 540p is a mid tier at 1.5x the 480p price. 1080p is the highest-quality full-HD tier at 2x the 768p price (generation takes longer). WaveSpeed default: `768p`."
+        ),
+      duration: z
+        .number()
+        .int()
+        .min(3)
+        .max(15)
+        .optional()
+        .describe(
+          "Output video duration in seconds, 3-15. WaveSpeed default: 5."
+        ),
+      enable_prompt_expansion: z
+        .boolean()
+        .optional()
+        .describe(
+          "Expand the prompt into a detailed description before generation when that helps. Turn off to use the prompt exactly as written. WaveSpeed default: true."
+        ),
+      seed: z
+        .number()
+        .int()
+        .optional()
+        .describe(
+          "The random seed to use for the generation. -1 means a random seed will be used."
+        ),
+    })
+    .refine(
+      ({ reference_images, reference_videos, reference_audios }) =>
+        [reference_images, reference_videos, reference_audios].some(
+          (list) => (list?.length ?? 0) > 0
+        ),
+      { message: "Supply at least one reference image, video or audio." }
+    );
+
 // wavespeed-ai/minimax-h3/image-to-video, from WaveSpeed's model schema
 // (GET /center/default/api/v1/model_schema/wavespeed-ai/minimax-h3/image-to-video,
 // read 2026-12-17). WaveSpeed's open-weights MiniMax H3 I2V route publishes

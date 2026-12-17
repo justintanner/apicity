@@ -139,6 +139,7 @@ import type {
   WaveSpeedSkyworkAiSkyreelsV4ImageToVideoRequestSchema,
   WaveSpeedSkyworkAiSkyreelsV4ReferenceToVideoRequestSchema,
   WaveSpeedWavespeedAiMinimaxH3SingularityImageToVideoRequestSchema,
+  WaveSpeedWavespeedAiMinimaxH3SingularityReferenceToVideoRequestSchema,
   WaveSpeedWavespeedAiMinimaxH3ImageToVideoRequestSchema,
   WaveSpeedWavespeedAiMinimaxH3TextToVideoRequestSchema,
   WaveSpeedWavespeedAiMinimaxH3VideoEditRequestSchema,
@@ -1542,8 +1543,25 @@ export interface WaveSpeedWavespeedAiMinimaxH3SingularityImageToVideoMethod {
   ): Promise<WaveSpeedPredictionResponse>;
   schema: typeof WaveSpeedWavespeedAiMinimaxH3SingularityImageToVideoRequestSchema;
 }
+export type WaveSpeedWavespeedAiMinimaxH3SingularityReferenceToVideoRequest =
+  z.input<
+    typeof WaveSpeedWavespeedAiMinimaxH3SingularityReferenceToVideoRequestSchema
+  >;
+
+/**
+ * WaveSpeed's open-weights MiniMax H3 Singularity reference-to-video. A model
+ * submit answers at once; poll `api.v3.predictions.result`.
+ */
+export interface WaveSpeedWavespeedAiMinimaxH3SingularityReferenceToVideoMethod {
+  (
+    request: WaveSpeedWavespeedAiMinimaxH3SingularityReferenceToVideoRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedWavespeedAiMinimaxH3SingularityReferenceToVideoRequestSchema;
+}
 export interface WaveSpeedWavespeedAiMinimaxH3SingularityNamespace {
   imageToVideo: WaveSpeedWavespeedAiMinimaxH3SingularityImageToVideoMethod;
+  referenceToVideo: WaveSpeedWavespeedAiMinimaxH3SingularityReferenceToVideoMethod;
 }
 export interface WaveSpeedWavespeedAiNamespace {
   minimaxH3: WaveSpeedWavespeedAiMinimaxH3Namespace;

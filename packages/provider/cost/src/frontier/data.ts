@@ -2143,6 +2143,13 @@ export const FRONTIER = {
             note: "WaveSpeed's Lite MiniMax H3 reference-to-video variant (480p or 768p, 4-15 s, $0.025/s or $0.04/s list plus reference-video seconds).",
           },
           {
+            provider: "wavespeed",
+            dotPath: "api.v3.wavespeedAi.minimaxH3Singularity.referenceToVideo",
+            pricingKey:
+              "wavespeed-ai/minimax-h3-singularity/reference-to-video",
+            note: "WaveSpeed's open-weights MiniMax H3 Singularity reference-to-video variant (480p/540p/768p/1080p, 3-15 s, $0.05-$0.20/s list plus reference-video seconds and $0.02 per reference image or audio clip).",
+          },
+          {
             provider: "nunchux",
             dotPath: "v1.minimax.v2.videoGeneration",
             modelId: "MiniMax-H3",

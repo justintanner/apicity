@@ -264,6 +264,20 @@ describe("MODEL_SLUGS", () => {
       ]
     ).toBe("MiniMax H3 Singularity");
     expect(
+      MODEL_SLUGS.wavespeed[
+        "wavespeed-ai/minimax-h3-singularity/reference-to-video"
+      ]
+    ).toBe(
+      MODEL_SLUGS.wavespeed[
+        "wavespeed-ai/minimax-h3-singularity/image-to-video"
+      ]
+    );
+    expect(
+      MODEL_DISPLAY.wavespeed[
+        "wavespeed-ai/minimax-h3-singularity/reference-to-video"
+      ]
+    ).toBe("MiniMax H3 Singularity");
+    expect(
       MODEL_SLUGS.wavespeed["wavespeed-ai/minimax-h3/image-to-video"]
     ).toBe(MODEL_SLUGS.wavespeed["wavespeed-ai/minimax-h3/video-edit"]);
     expect(

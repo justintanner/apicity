@@ -7434,3 +7434,306 @@ describe("WaveSpeed MiniMax H3 Lite reference-to-video pricing", () => {
     ).toContain("costHints.inputDurationSeconds");
   });
 });
+
+describe("WaveSpeed MiniMax H3 Singularity reference-to-video pricing", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/wavespeed-ai-minimax-h3-singularity-reference-to-video-2026-12-17.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    page: {
+      base_price: number;
+      min_price: number;
+      discount_rate: number;
+      price_inputs: string[];
+      formula_shape: string;
+    };
+    llmsPricing: string;
+    quotes: {
+      case: string;
+      inputs: Record<string, unknown>;
+      inputDurationSeconds?: number;
+      price: number;
+      discounted_price: number;
+    }[];
+    unvalidated: {
+      case: string;
+      inputs: Record<string, unknown>;
+      price: number;
+      discounted_price: number;
+    }[];
+  };
+  const image = "https://example.com/cat.jpg";
+  const audio = "https://example.com/ref.mp3";
+  const video = "https://example.com/ref.mp4";
+  const base = {
+    prompt: "Picture 1 is a cat. The cat slowly blinks.",
+    reference_images: [image],
+  };
+
+  it("pins the page metadata and source date", () => {
+    expect(evidence.model).toBe(
+      "wavespeed-ai/minimax-h3-singularity/reference-to-video"
+    );
+    expect(evidence.page.price_inputs).toEqual([
+      "duration",
+      "reference_audios",
+      "reference_images",
+      "reference_videos",
+      "resolution",
+    ]);
+    expect(evidence.page.base_price).toBe(300000);
+    expect(evidence.page.min_price).toBe(50000);
+    expect(evidence.page.discount_rate).toBe(50);
+    expect(evidence.page.formula_shape).toBe("73613d68d23ba0ed");
+    expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
+      url: "https://wavespeed.ai/models/wavespeed-ai/minimax-h3-singularity/reference-to-video",
+      asOf: "2026-12-17",
+    });
+  });
+
+  it.each(evidence.quotes)(
+    "matches the list quote for $case",
+    ({ inputs, inputDurationSeconds, price, discounted_price }) => {
+      expect(discounted_price).toBeCloseTo(price / 2, 9);
+      const res = estimate(
+        evidence.model,
+        inputs,
+        inputDurationSeconds === undefined
+          ? undefined
+          : { inputDurationSeconds }
+      );
+      expect(res.warnings).toEqual([]);
+      expect(res.usd).toBeCloseTo(price, 9);
+    }
+  );
+
+  it("prices the requests the quote priced without checking alike", () => {
+    // The quote priced a request with no reference (the field docs require
+    // one), audio alone, empty lists, an empty body and an off-list aspect
+    // ratio the same way the estimator does: output seconds plus 0.02 USD per
+    // image or audio clip.
+    expect(evidence.unvalidated).toHaveLength(9);
+    for (const quote of evidence.unvalidated) {
+      const res = estimate(evidence.model, quote.inputs);
+      expect(res.warnings, quote.case).toEqual([]);
+      expect(res.usd, quote.case).toBeCloseTo(quote.price, 9);
+    }
+  });
+
+  it("matches every published cell in llms.txt", () => {
+    // Output video: 3, 5, 10 and 15 s, plus the per-second rate.
+    const outputTable: [string, [number, string][]][] = [
+      [
+        "480p",
+        [
+          [3, "~~$0.15~~"],
+          [5, "~~$0.25~~"],
+          [10, "~~$0.50~~"],
+          [15, "~~$0.75~~"],
+          [1, "~~$0.05~~"],
+        ],
+      ],
+      [
+        "540p",
+        [
+          [3, "~~$0.225~~"],
+          [5, "~~$0.375~~"],
+          [10, "~~$0.75~~"],
+          [15, "~~$1.125~~"],
+          [1, "~~$0.075~~"],
+        ],
+      ],
+      [
+        "768p",
+        [
+          [3, "~~$0.30~~"],
+          [5, "~~$0.50~~"],
+          [10, "~~$1.00~~"],
+          [15, "~~$1.50~~"],
+          [1, "~~$0.10~~"],
+        ],
+      ],
+      [
+        "1080p",
+        [
+          [3, "~~$0.60~~"],
+          [5, "~~$1.00~~"],
+          [10, "~~$2.00~~"],
+          [15, "~~$3.00~~"],
+          [1, "~~$0.20~~"],
+        ],
+      ],
+    ];
+    for (const [resolution, cells] of outputTable) {
+      const row = evidence.llmsPricing
+        .split("\n")
+        .find((line) => line.startsWith(`| ${resolution} | ~~$`));
+      for (const [seconds, cell] of cells) {
+        expect(row, resolution).toContain(cell);
+        const usd = Number(cell.slice(3, -2));
+        // Output only: no references (the default-settings example). The
+        // per-second column is pinned through 3 s divided by 3.
+        const duration = seconds === 1 ? 3 : seconds;
+        const res = estimate(evidence.model, {
+          prompt: base.prompt,
+          resolution,
+          duration,
+        });
+        expect(res.warnings, `${resolution}/${seconds}s`).toEqual([]);
+        expect(
+          res.usd / (seconds === 1 ? 3 : 1),
+          `${resolution}/${seconds}s`
+        ).toBeCloseTo(usd, 9);
+      }
+    }
+    // Reference video at 5, 10 and 15 s on top of a 3 s output.
+    const refTable: [string, number, [number, string][]][] = [
+      [
+        "480p",
+        0.05,
+        [
+          [5, "~~$0.25~~"],
+          [10, "~~$0.50~~"],
+          [15, "~~$0.75~~"],
+        ],
+      ],
+      [
+        "540p",
+        0.075,
+        [
+          [5, "~~$0.375~~"],
+          [10, "~~$0.75~~"],
+          [15, "~~$1.125~~"],
+        ],
+      ],
+      [
+        "768p",
+        0.1,
+        [
+          [5, "~~$0.50~~"],
+          [10, "~~$1.00~~"],
+          [15, "~~$1.50~~"],
+        ],
+      ],
+      [
+        "1080p",
+        0.2,
+        [
+          [5, "~~$1.00~~"],
+          [10, "~~$2.00~~"],
+          [15, "~~$3.00~~"],
+        ],
+      ],
+    ];
+    const refSection = evidence.llmsPricing.slice(
+      evidence.llmsPricing.indexOf("### Pricing: references")
+    );
+    for (const [resolution, rate, cells] of refTable) {
+      const row = refSection
+        .split("\n")
+        .find((line) => line.startsWith(`| ${resolution} | ~~$`));
+      for (const [seconds, cell] of cells) {
+        expect(row, resolution).toContain(cell);
+        const res = estimate(
+          evidence.model,
+          {
+            prompt: base.prompt,
+            reference_videos: [video],
+            resolution,
+            duration: 3,
+          },
+          { inputDurationSeconds: seconds }
+        );
+        expect(res.warnings, `${resolution}/ref=${seconds}s`).toEqual([]);
+        expect(res.usd, `${resolution}/ref=${seconds}s`).toBeCloseTo(
+          3 * rate + Number(cell.slice(3, -2)),
+          9
+        );
+      }
+    }
+    expect(evidence.llmsPricing).toContain(
+      "Each reference image adds ~~$0.02~~ $0.01, and each standalone reference audio adds ~~$0.02~~ $0.01."
+    );
+    expect(evidence.llmsPricing).toContain(
+      "Total reference-video duration is capped at `15` seconds for billing and rounded up to the next whole second."
+    );
+    // Default settings (768p, 5 s, no references) = $0.50.
+    expect(evidence.llmsPricing).toContain(
+      "A request with default settings (768p, 5 s, no references) costs ~~$0.50~~ $0.25 per run."
+    );
+    expect(estimate(evidence.model, { prompt: base.prompt }).usd).toBeCloseTo(
+      0.5,
+      9
+    );
+    // Worked example: 10 s at 768p, two images and one 5 s reference video.
+    expect(evidence.llmsPricing).toContain("**~~$1.54~~ $0.77**");
+    expect(
+      estimate(
+        evidence.model,
+        {
+          ...base,
+          reference_images: [image, image],
+          reference_videos: [video],
+          resolution: "768p",
+          duration: 10,
+        },
+        { inputDurationSeconds: 5 }
+      ).usd
+    ).toBeCloseTo(1.54, 9);
+    // Images and audio clips bill by count at every resolution.
+    expect(
+      estimate(evidence.model, {
+        ...base,
+        reference_audios: [audio, audio, audio],
+        resolution: "1080p",
+        duration: 3,
+      }).usd
+    ).toBeCloseTo(0.68, 9);
+  });
+
+  it("bills reference footage with no minimum, rounded up and capped at 15 s", () => {
+    const at = (inputDurationSeconds: number) =>
+      estimate(
+        evidence.model,
+        {
+          prompt: base.prompt,
+          reference_videos: [video],
+          resolution: "480p",
+          duration: 3,
+        },
+        { inputDurationSeconds }
+      ).usd;
+    // 0.4 s rounds up to 1 s (a 2 s minimum would bill 0.25 USD).
+    expect(at(0.4)).toBeCloseTo(0.2, 9);
+    expect(at(1.2)).toBeCloseTo(0.25, 9);
+    expect(at(13.1)).toBeCloseTo(0.85, 9);
+    expect(at(24.12)).toBeCloseTo(0.9, 9);
+  });
+
+  it("fails closed on unpublished inputs or a missing reference length", () => {
+    for (const [label, payload] of [
+      ["unpublished 720p resolution", { ...base, resolution: "720p" }],
+      ["unpublished 2k resolution", { ...base, resolution: "2k" }],
+      ["non-number duration", { ...base, duration: "5" }],
+      ["non-array reference_images", { ...base, reference_images: image }],
+      ["non-array reference_audios", { ...base, reference_audios: audio }],
+      [
+        "reference video without its length",
+        { ...base, reference_videos: [video] },
+      ],
+    ] as const) {
+      const res = estimate(evidence.model, payload);
+      expect(res.usd, label).toBe(0);
+      expect(res.warnings, label).not.toEqual([]);
+    }
+    expect(
+      estimate(evidence.model, {
+        ...base,
+        reference_videos: [video],
+      }).warnings.join(" ")
+    ).toContain("costHints.inputDurationSeconds");
+  });
+});

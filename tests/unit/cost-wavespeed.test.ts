@@ -6825,3 +6825,123 @@ describe("WaveSpeed MiniMax H3 Highspeed text-to-video pricing", () => {
     }
   });
 });
+
+describe("WaveSpeed MiniMax H3 Lite text-to-video pricing", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/minimax-h3-lite-text-to-video-2026-12-17.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    page: {
+      base_price: number;
+      min_price: number;
+      discount_rate: number;
+      price_inputs: string[];
+      formula_shape: string;
+    };
+    llmsPricing: string;
+    quotes: {
+      case: string;
+      inputs: Record<string, unknown>;
+      price: number;
+      discounted_price: number;
+    }[];
+  };
+  const base = {
+    prompt: "A red paper boat drifts across a calm pond at sunrise.",
+  };
+
+  it("pins the page metadata and source date", () => {
+    expect(evidence.model).toBe("minimax/h3-lite/text-to-video");
+    expect(evidence.page.price_inputs).toEqual(["duration", "resolution"]);
+    expect(evidence.page.base_price).toBe(40000);
+    expect(evidence.page.min_price).toBe(25000);
+    expect(evidence.page.discount_rate).toBe(100);
+    expect(evidence.page.formula_shape).toBe("a91750340917d168");
+    expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
+      url: "https://wavespeed.ai/models/minimax/h3-lite/text-to-video",
+      asOf: "2026-12-17",
+    });
+  });
+
+  it.each(evidence.quotes)(
+    "matches the list quote for $case",
+    ({ inputs, price, discounted_price }) => {
+      expect(discounted_price).toBeCloseTo(price, 9);
+      const res = estimate(evidence.model, inputs);
+      expect(res.warnings).toEqual([]);
+      expect(res.usd).toBeCloseTo(price, 9);
+    }
+  );
+
+  it("matches every published cell in llms.txt ($0.025/s 480p, $0.04/s 768p)", () => {
+    expect(evidence.llmsPricing).toContain("| 480p | $0.025 |");
+    expect(evidence.llmsPricing).toContain("| 768p | $0.04 |");
+    expect(evidence.llmsPricing).toContain(
+      "A default request (5 seconds, 768p) costs $0.20 per run."
+    );
+    expect(estimate(evidence.model, base).usd).toBeCloseTo(0.2, 9);
+    for (const [duration, at480p, at768p] of [
+      [4, "$0.10", "$0.16"],
+      [5, "$0.125", "$0.20"],
+      [6, "$0.15", "$0.24"],
+      [8, "$0.20", "$0.32"],
+      [10, "$0.25", "$0.40"],
+      [12, "$0.30", "$0.48"],
+      [15, "$0.375", "$0.60"],
+    ] as const) {
+      expect(evidence.llmsPricing).toContain(
+        `| ${duration}s | ${at480p} | ${at768p} |`
+      );
+      for (const [resolution, cell] of [
+        ["480p", at480p],
+        ["768p", at768p],
+      ] as const) {
+        const res = estimate(evidence.model, { ...base, resolution, duration });
+        expect(res.warnings, `${resolution} ${duration}s`).toEqual([]);
+        expect(res.usd, `${resolution} ${duration}s`).toBeCloseTo(
+          Number(cell.slice(1)),
+          9
+        );
+      }
+    }
+    for (let duration = 4; duration <= 15; duration++) {
+      for (const [resolution, rate] of [
+        ["480p", 0.025],
+        ["768p", 0.04],
+      ] as const) {
+        const res = estimate(evidence.model, { ...base, resolution, duration });
+        expect(res.warnings, `${resolution} ${duration}s`).toEqual([]);
+        expect(res.usd, `${resolution} ${duration}s`).toBeCloseTo(
+          rate * duration,
+          9
+        );
+      }
+    }
+    for (const aspect_ratio of ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"]) {
+      const res = estimate(evidence.model, {
+        ...base,
+        aspect_ratio,
+        resolution: "480p",
+        duration: 4,
+      });
+      expect(res.warnings, aspect_ratio).toEqual([]);
+      expect(res.usd, aspect_ratio).toBeCloseTo(0.1, 9);
+    }
+  });
+
+  it("fails closed on unpublished resolutions or non-numeric duration", () => {
+    for (const [label, extra] of [
+      ["unpublished 2k resolution", { resolution: "2k" }],
+      ["unpublished 720p resolution", { resolution: "720p" }],
+      ["unpublished 1080p resolution", { resolution: "1080p" }],
+      ["non-number duration", { duration: "5" }],
+    ] as const) {
+      const res = estimate(evidence.model, { ...base, ...extra });
+      expect(res.usd, label).toBe(0);
+      expect(res.warnings, label).not.toEqual([]);
+    }
+  });
+});

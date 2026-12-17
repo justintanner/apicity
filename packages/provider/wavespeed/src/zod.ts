@@ -429,6 +429,34 @@ export const WaveSpeedMinimaxH3HighspeedImageToVideoRequestSchema = z.object({
     .describe("Output video duration in seconds, 4-15. WaveSpeed default: 5."),
 });
 
+// minimax/h3-lite/text-to-video, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/minimax/h3-lite/text-to-video,
+// read 2026-12-17).
+export const WaveSpeedMinimaxH3LiteTextToVideoRequestSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .max(7000)
+    .describe(
+      "Text description of the video scene, action, camera movement, and style."
+    ),
+  aspect_ratio: z
+    .enum(["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"])
+    .optional()
+    .describe("Output aspect ratio. WaveSpeed default: `16:9`."),
+  resolution: z
+    .enum(["768p", "480p"])
+    .optional()
+    .describe("Output video resolution. WaveSpeed default: `768p`."),
+  duration: z
+    .number()
+    .int()
+    .min(4)
+    .max(15)
+    .optional()
+    .describe("Output video duration in seconds, 4-15. WaveSpeed default: 5."),
+});
+
 // minimax/h3-lite/image-to-video, from WaveSpeed's model schema
 // (GET /center/default/api/v1/model_schema/minimax/h3-lite/image-to-video,
 // read 2026-12-17).

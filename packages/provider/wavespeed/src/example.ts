@@ -1153,6 +1153,16 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.minimax.h3Lite.textToVideo": {
+    "source": "wavespeed/minimax-h3-lite-text-to-video",
+    "payload": {
+      "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+      "resolution": "480p",
+      "duration": 4
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.murekaAi.murekaV9.generateBgm": {
     "source": "wavespeed/mureka-ai-mureka-v9-generate-bgm",
     "payload": {

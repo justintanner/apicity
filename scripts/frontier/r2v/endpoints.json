@@ -1,4 +1,12 @@
 {
+  "Muse Video 2 (720p)": [
+    {
+      "provider": "fal",
+      "dotPath": "meta.museVideo2.referenceToVideo",
+      "pricingKey": "meta/muse-video-2/reference-to-video",
+      "note": "List rate is $0.08/s at 720p (4-30 s, audio included; reference images and audio are not billed). The model page offers 50% off until 2027-01-01 ($0.04/s)."
+    }
+  ],
   "PixVerse V7": [
     {
       "provider": "kie",

@@ -270,6 +270,8 @@ import {
   FalMetaMuseVideo2TextToVideoRequest,
   FalMetaMuseVideo2ImageToVideoResponse,
   FalMetaMuseVideo2ImageToVideoRequest,
+  FalMetaMuseVideo2ReferenceToVideoResponse,
+  FalMetaMuseVideo2ReferenceToVideoRequest,
   FalElevenlabsMusicV2p5Response,
   FalElevenlabsMusicV2p5Request,
   FalBriaFiboGen1p5TextToImageResponse,
@@ -814,6 +816,7 @@ import {
   FalMetaMuseImageTextToImageRequestSchema,
   FalMetaMuseVideo2TextToVideoRequestSchema,
   FalMetaMuseVideo2ImageToVideoRequestSchema,
+  FalMetaMuseVideo2ReferenceToVideoRequestSchema,
   FalElevenlabsMusicV2p5RequestSchema,
   FalBriaFiboGen1p5TextToImageRequestSchema,
   FalBriaFibo2EditRequestSchema,
@@ -4035,6 +4038,18 @@ export function createFal(opts: FalOptions): FalProvider {
     { base: runBaseURL }
   );
 
+  // POST https://fal.run/meta/muse-video-2/reference-to-video
+  // Docs: https://fal.ai/models/meta/muse-video-2/reference-to-video/api
+  const metaMuseVideo2ReferenceToVideo = jsonBody<
+    FalMetaMuseVideo2ReferenceToVideoRequest,
+    FalMetaMuseVideo2ReferenceToVideoResponse
+  >(
+    "POST",
+    "/meta/muse-video-2/reference-to-video",
+    FalMetaMuseVideo2ReferenceToVideoRequestSchema,
+    { base: runBaseURL }
+  );
+
   // POST https://fal.run/meta/muse-video-2/video-to-video
   // Docs: https://fal.ai/models/meta/muse-video-2/video-to-video/api
   const metaMuseVideo2VideoToVideo = jsonBody<
@@ -5908,6 +5923,9 @@ export function createFal(opts: FalOptions): FalProvider {
         // POST https://fal.run/meta/muse-video-2/image-to-video
         // Docs: https://fal.ai/models/meta/muse-video-2/image-to-video/api
         imageToVideo: metaMuseVideo2ImageToVideo,
+        // POST https://fal.run/meta/muse-video-2/reference-to-video
+        // Docs: https://fal.ai/models/meta/muse-video-2/reference-to-video/api
+        referenceToVideo: metaMuseVideo2ReferenceToVideo,
         // POST https://fal.run/meta/muse-video-2/video-to-video
         // Docs: https://fal.ai/models/meta/muse-video-2/video-to-video/api
         videoToVideo: metaMuseVideo2VideoToVideo,

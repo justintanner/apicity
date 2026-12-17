@@ -1900,6 +1900,21 @@ export const FRONTIER = {
     entries: [
       {
         rank: 1,
+        model: "Muse Video 2 (720p)",
+        creator: "Meta",
+        score: 1260,
+        elo: 1260,
+        endpoints: [
+          {
+            provider: "fal",
+            dotPath: "meta.museVideo2.referenceToVideo",
+            pricingKey: "meta/muse-video-2/reference-to-video",
+            note: "List rate is $0.08/s at 720p (4-30 s, audio included; reference images and audio are not billed). The model page offers 50% off until 2027-01-01 ($0.04/s).",
+          },
+        ],
+      },
+      {
+        rank: 2,
         model: "PixVerse V7",
         creator: "PixVerse",
         score: 1209,
@@ -1924,7 +1939,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 2,
+        rank: 3,
         model: "HappyWan",
         creator: "Alibaba",
         score: 1197,
@@ -1984,7 +1999,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 3,
+        rank: 4,
         model: "Wan 3.0",
         creator: "Alibaba",
         score: 1169,
@@ -2049,7 +2064,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 4,
+        rank: 5,
         model: "MiniMax H3 (768p)",
         creator: "MiniMax",
         score: 1161,
@@ -2114,7 +2129,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 5,
+        rank: 6,
         model: "Dreamina Seedance 2.5",
         creator: "ByteDance Seed",
         score: 1158,
@@ -2153,7 +2168,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 6,
+        rank: 7,
         model: "Hyperflow H3",
         creator: "Video Rebirth",
         score: 1156,
@@ -2169,7 +2184,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 7,
+        rank: 8,
         model: "MAGI-2",
         creator: "Sand.ai",
         score: 1156,
@@ -2188,7 +2203,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 8,
+        rank: 9,
         model: "Dreamina Seedance 2.0",
         creator: "ByteDance Seed",
         score: 1139,
@@ -2222,7 +2237,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 9,
+        rank: 10,
         model: "Kling 4.0",
         creator: "KlingAI",
         score: 1137,

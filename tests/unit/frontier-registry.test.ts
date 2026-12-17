@@ -174,15 +174,16 @@ const I2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
  * Elos keep source order, the t2v model first.
  */
 const R2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "PixVerse V7", "PixVerse", 1209],
-  [2, "HappyWan", "Alibaba", 1197],
-  [3, "Wan 3.0", "Alibaba", 1169],
-  [4, "MiniMax H3 (768p)", "MiniMax", 1161],
-  [5, "Dreamina Seedance 2.5", "ByteDance Seed", 1158],
-  [6, "Hyperflow H3", "Video Rebirth", 1156],
-  [7, "MAGI-2", "Sand.ai", 1156],
-  [8, "Dreamina Seedance 2.0", "ByteDance Seed", 1139],
-  [9, "Kling 4.0", "KlingAI", 1137],
+  [1, "Muse Video 2 (720p)", "Meta", 1260],
+  [2, "PixVerse V7", "PixVerse", 1209],
+  [3, "HappyWan", "Alibaba", 1197],
+  [4, "Wan 3.0", "Alibaba", 1169],
+  [5, "MiniMax H3 (768p)", "MiniMax", 1161],
+  [6, "Dreamina Seedance 2.5", "ByteDance Seed", 1158],
+  [7, "Hyperflow H3", "Video Rebirth", 1156],
+  [8, "MAGI-2", "Sand.ai", 1156],
+  [9, "Dreamina Seedance 2.0", "ByteDance Seed", 1139],
+  [10, "Kling 4.0", "KlingAI", 1137],
 ];
 const I2V_UNMAPPED = ["Bach 1.0 Pro", "Utopai X", "Boreal-H3"];
 
@@ -2127,24 +2128,24 @@ describe("frontier video snapshots", () => {
       );
 
     // Hyperflow H3 (1156) ahead of Dreamina Seedance 2.5 (1158).
-    const swapped = [entries[5], entries[4], ...entries.slice(6)];
+    const swapped = [entries[6], entries[5], ...entries.slice(7)];
     expect(
-      problemsFor([...entries.slice(0, 4), ...swapped]).some((problem) =>
+      problemsFor([...entries.slice(0, 5), ...swapped]).some((problem) =>
         problem.includes("best Elo down")
       )
     ).toBe(true);
     // Equal Elos keep source order: Hyperflow H3 (1156, t2v) and MAGI-2
     // (1156, i2v) tie, so MAGI-2 ahead of Hyperflow H3 is refused.
-    expect(entries.slice(5, 7).map((entry) => entry.model)).toEqual([
+    expect(entries.slice(6, 8).map((entry) => entry.model)).toEqual([
       "Hyperflow H3",
       "MAGI-2",
     ]);
     expect(
       problemsFor([
-        ...entries.slice(0, 5),
+        ...entries.slice(0, 6),
+        entries[7],
         entries[6],
-        entries[5],
-        ...entries.slice(7),
+        ...entries.slice(8),
       ]).some((problem) => problem.includes("best Elo down"))
     ).toBe(true);
     // Dreamina Seedance 2.5 has 1152 on t2v and its better 1158 on i2v.

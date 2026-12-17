@@ -4693,3 +4693,35 @@ export const WaveSpeedBlackForestLabsFlux3p1VideoVideoEditRequestSchema =
         "quality for the best result, fast for a lower price and quicker drafts. WaveSpeed default: `quality`."
       ),
   });
+
+// black-forest-labs/flux-3.1-video/text-to-video, from WaveSpeed's published
+// schema (/center/default/api/v1/model_schema, read 2026-12-16).
+export const WaveSpeedBlackForestLabsFlux3p1VideoTextToVideoRequestSchema =
+  z.object({
+    prompt: z
+      .string()
+      .describe("Describe the video: subject, action, camera and sound."),
+    aspect_ratio: z
+      .enum(["21:9", "2:1", "16:9", "4:3", "1:1", "3:4", "9:16", "9:21"])
+      .optional()
+      .describe("The aspect ratio of the video. WaveSpeed default: `16:9`."),
+    resolution: z
+      .enum(["720p", "1080p", "2k", "4k"])
+      .optional()
+      .describe(
+        "Resolution of the generated video. WaveSpeed default: `720p`."
+      ),
+    duration: z
+      .number()
+      .int()
+      .min(5)
+      .max(20)
+      .optional()
+      .describe("Video length in seconds (5-20). WaveSpeed default: 5."),
+    mode: z
+      .enum(["quality", "fast"])
+      .optional()
+      .describe(
+        "quality for the best result, fast for a lower price and quicker drafts. WaveSpeed default: `quality`."
+      ),
+  });

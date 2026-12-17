@@ -6447,6 +6447,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "seconds",
       source: {
+        url: "https://wavespeed.ai/models/black-forest-labs/flux-3.1-video/text-to-video",
+        asOf: "2026-12-16",
+      },
+    },
+    ["POST api.v3.blackForestLabs.flux3p1Video.textToVideo"]
+  ),
+  ...rows(
+    "wavespeed",
+    {
+      kind: "metered",
+      unit: "seconds",
+      source: {
         url: "https://wavespeed.ai/models/bytedance/seedance-2.0/image-to-video",
         asOf: "2026-11-04",
       },

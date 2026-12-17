@@ -926,6 +926,38 @@ const happyWanPrimeExtendInputUsd =
       : input * inputRates[resolution];
   };
 
+// Muse Video 2 video-to-video bills every second of input video processed
+// plus every generated second, at one rate. The request carries only the
+// video URLs, so the input total comes from costHints.inputDurationSeconds;
+// the inputs may total at most 30 s, so a larger declared total fails
+// closed. duration (4-30 s, default 5) is the output.
+const MUSE_VIDEO_2_MAX_INPUT_SECONDS = 30;
+const museVideo2OutputSeconds = (p: Record<string, unknown>): number =>
+  asNumber(p.duration) ?? 5;
+const museVideo2VideoToVideoSeconds = (
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined => {
+  const input = hintInputSeconds(hints);
+  return input === undefined || input > MUSE_VIDEO_2_MAX_INPUT_SECONDS
+    ? undefined
+    : input + museVideo2OutputSeconds(p);
+};
+const museVideo2VideoToVideoWarn = (
+  _p: Record<string, unknown>,
+  hints?: CostHints
+): string[] => {
+  const id = "fal 'meta/muse-video-2/video-to-video'";
+  const input = hintInputSeconds(hints);
+  if (input === undefined)
+    return [
+      `${id}: every second of input video processed bills beside the output; pass the video_urls total in costHints.inputDurationSeconds`,
+    ];
+  return input > MUSE_VIDEO_2_MAX_INPUT_SECONDS
+    ? [`${id}: ${input} s of input video exceeds the published 30 s total`]
+    : [];
+};
+
 const resolutionTier = (defaultTier: string) => ({
   name: "resolution",
   pick: (p: Record<string, unknown>) => asString(p.resolution) ?? defaultTier,
@@ -3951,6 +3983,26 @@ export const fal: Record<string, ModelPricing> = {
     0.01,
     "2026-10-08"
   ),
+
+  // Muse Video 2 video-to-video, card read 2026-12-17: $0.08 per second of
+  // input video processed plus $0.08 per second of video generated; several
+  // input videos add their processed seconds. 720p is the only resolution,
+  // and reference images and audio are not billed. The card's banner offers
+  // 50% off until Jan 1 (2027-01-01), and GET /v1/models/pricing reported
+  // the discounted $0.04 per second the same day, while the page billing
+  // record keeps the $0.08 list. The recorded edit of a 5.00 s clip to a
+  // 4 s, 1280x720 output billed x-fal-billable-units 9 (5 s in plus 4 s
+  // out), $0.36 at the offer's $0.04 per the usage API; the list estimate is
+  // $0.72.
+  "meta/muse-video-2/video-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: museVideo2VideoToVideoSeconds,
+    warn: museVideo2VideoToVideoWarn,
+    select: [],
+    rates: { "": 0.08 },
+    source: source("meta/muse-video-2/video-to-video", "2026-12-17"),
+  },
 
   // ElevenLabs Music v2 (music_v2) bills $0.60 per output minute,
   // rounded up (card and pricing API read on 2026-12-11 and

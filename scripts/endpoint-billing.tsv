@@ -733,6 +733,7 @@ fal	meshy.v7p1.multiImageTo3d	POST	metered	generations		https://api.fal.ai/v1/mo
 fal	meshy.v7p1.textTo3d	POST	metered	generations		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	meta.museImage.edit	POST	metered	images		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	meta.museImage.textToImage	POST	metered	images		https://api.fal.ai/v1/models/pricing	2026-11-04
+fal	meta.museVideo2.videoToVideo	POST	metered	seconds		https://fal.ai/models/meta/muse-video-2/video-to-video	2026-12-17
 fal	microsoft.maiImage2p5Pro	POST	metered	credits	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	microsoft.maiImage2p5Pro.edit	POST	metered	credits	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	microsoft.maiImage2p7.edit	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04

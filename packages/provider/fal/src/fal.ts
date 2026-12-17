@@ -256,6 +256,8 @@ import {
   FalOpenaiGptImage2p5SunburstEditRequest,
   FalMetaMuseImageEditResponse,
   FalMetaMuseImageEditRequest,
+  FalMetaMuseVideo2VideoToVideoResponse,
+  FalMetaMuseVideo2VideoToVideoRequest,
   FalKreaV3EditResponse,
   FalKreaV3EditRequest,
   FalKreaV3TextToImageResponse,
@@ -799,6 +801,7 @@ import {
   FalOpenaiGptImage2EditRequestSchema,
   FalOpenaiGptImage2p5SunburstEditRequestSchema,
   FalMetaMuseImageEditRequestSchema,
+  FalMetaMuseVideo2VideoToVideoRequestSchema,
   FalKreaV3EditRequestSchema,
   FalKreaV3TextToImageRequestSchema,
   FalMetaMuseImageTextToImageRequestSchema,
@@ -3999,6 +4002,18 @@ export function createFal(opts: FalOptions): FalProvider {
     base: runBaseURL,
   });
 
+  // POST https://fal.run/meta/muse-video-2/video-to-video
+  // Docs: https://fal.ai/models/meta/muse-video-2/video-to-video/api
+  const metaMuseVideo2VideoToVideo = jsonBody<
+    FalMetaMuseVideo2VideoToVideoRequest,
+    FalMetaMuseVideo2VideoToVideoResponse
+  >(
+    "POST",
+    "/meta/muse-video-2/video-to-video",
+    FalMetaMuseVideo2VideoToVideoRequestSchema,
+    { base: runBaseURL }
+  );
+
   // POST https://fal.run/krea/v3/edit
   // Docs: https://fal.ai/models/krea/v3/edit/api
   const kreaV3Edit = jsonBody<FalKreaV3EditRequest, FalKreaV3EditResponse>(
@@ -5840,6 +5855,11 @@ export function createFal(opts: FalOptions): FalProvider {
         // POST https://fal.run/meta/muse-image/text-to-image
         // Docs: https://fal.ai/models/meta/muse-image/text-to-image/api
         textToImage: metaMuseImageTextToImage,
+      },
+      museVideo2: {
+        // POST https://fal.run/meta/muse-video-2/video-to-video
+        // Docs: https://fal.ai/models/meta/muse-video-2/video-to-video/api
+        videoToVideo: metaMuseVideo2VideoToVideo,
       },
     },
     // POST https://fal.run/bria/fibo-edit-1.5/virtual-try-on

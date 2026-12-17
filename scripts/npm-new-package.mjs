@@ -9,8 +9,11 @@
  * Operator-only script: run on your own computer in your own `npm login`
  * session with WebAuthn 2FA. If the package already exists on npm, publishing
  * is skipped and the script proceeds directly to the trusted-publisher step so
- * re-running after a partial first run is safe. Runs with plain `node` (>= 20)
- * from a fresh clone without `pnpm install` or `node_modules`.
+ * re-running after a partial first run is safe. The placeholder is published
+ * only on a positive not-found answer (`E404` naming the package); any other
+ * failure of `npm view` (a timeout, another error code, an empty answer) stops
+ * the run with exit 1 before anything is published. Runs with plain `node`
+ * (>= 20) from a fresh clone without `pnpm install` or `node_modules`.
  *
  * Usage:
  *   node scripts/npm-new-package.mjs @apicity/<name>                  dry run
@@ -38,9 +41,10 @@
  * Exit codes:
  *    0  ok — dry run printed, or (with --apply) the package is on npm and its
  *       trusted publisher is `set` or `already set` after read-back
- *    1  verification or operation failure — placeholder publish failed, package
- *       did not appear on npm, or trusted-publisher read-back is `differs`,
- *       `failed`, or `unreadable`
+ *    1  verification or operation failure — registry check (`npm view`) failed
+ *       with anything but a not-found answer, placeholder publish failed,
+ *       package did not appear on npm, or trusted-publisher read-back is
+ *       `differs`, `failed`, or `unreadable`
  *    2  precondition failure — npm unavailable, `npm whoami` failed, GitHub
  *       environment `npm-publish` missing/wrong/unchecked, or repository
  *       `LICENSE` / `package.json` license missing
@@ -55,6 +59,7 @@ import { fileURLToPath } from "node:url";
 import {
   OPERATOR_EXIT,
   createDefaultRunner,
+  createDefaultSink,
   runNewPackage,
 } from "./lib/npm-trust.mjs";
 
@@ -65,7 +70,7 @@ Existing differing publishers are never replaced or deleted unless --replace is 
 
 Exit codes:
    0  ok (dry run printed, or package is on npm and trusted publisher is set or already set)
-   1  verification or operation failure (publish failed, visibility timeout, differs, failed, or unreadable)
+   1  verification or operation failure (registry check failed, publish failed, visibility timeout, differs, failed, or unreadable)
    2  precondition failure (npm missing, npm whoami failed, GitHub environment npm-publish check failed, or LICENSE missing)
   64  usage error (bad flags or invalid package name)`;
 
@@ -81,6 +86,10 @@ async function main() {
     run: createDefaultRunner(),
     sleep,
     interactiveTty: Boolean(process.stdin.isTTY && process.stdout.isTTY),
+    // Each line prints the moment it is logged (errors to stderr), so the
+    // operator sees the sign-in, the environment verdict, and per-package
+    // progress between npm's own prompts.
+    sink: createDefaultSink(),
   });
 
   if (result.help) {
@@ -88,11 +97,6 @@ async function main() {
     process.exit(OPERATOR_EXIT.OK);
   }
 
-  const stream =
-    result.exitCode === OPERATOR_EXIT.OK ? console.log : console.error;
-  for (const line of result.lines) {
-    stream(line);
-  }
   process.exit(result.exitCode);
 }
 

@@ -534,12 +534,25 @@ node scripts/npm-trust-setup.mjs --apply @apicity/openai @apicity/cli
   **Settings → Environments**. (`--environment-checked` never overrides a live
   failure from `gh`.)
 - On the first WebAuthn 2FA prompt, tick **Skip two-factor authentication for
-  the next 5 minutes** so the remaining packages complete inside the 5-minute
-  window with the script's 2-second pause between writes.
+  the next 5 minutes** so the following npm commands run without another
+  prompt; the script prints this reminder before its first npm command that
+  can prompt. The script pauses 2 seconds after each write. If the run
+  outlasts the 5 minutes, npm asks again: tick the box again.
 - Existing differing publishers are **never replaced or deleted** unless you
   explicitly pass `--replace` together with `--apply` (which revokes the old
   publisher with `npm trust revoke <name> --id=<id>` before creating the
-  expected one).
+  expected one). The ids come only from `npm trust list <name> --json` of the
+  same package in the same run. When a package has **more than one** stored
+  publisher, `--replace` revokes **every one of them, including one that
+  already matches**, then creates the expected publisher once. A package with
+  exactly one matching publisher is `already set`; `--replace` never revokes
+  it.
+
+The script prints each step as it happens: the npm account it is signed in
+as, the GitHub environment verdict, the 2FA reminder, and a progress line
+before each package's commands (`[3/39] @apicity/<name>: creating the trusted
+publisher (npm trust github)`), between npm's own prompts. Errors go to
+stderr. The result table comes at the end.
 
 After the write loop, the script reads back `npm trust list <name> --json` for
 every package on npm and compares repository (`justintanner/apicity`), workflow
@@ -548,14 +561,14 @@ file (`release.yml`), environment (`npm-publish`), and both permissions
 
 Read-back table results:
 
-| Result        | Meaning                                                                             |
-| ------------- | ----------------------------------------------------------------------------------- |
-| `set`         | Publisher was created in this run and matched every field on read-back              |
-| `already set` | Matching publisher was already stored; no write was performed                       |
-| `differs`     | A different or extra publisher is stored (or read-back disagreed on a field)        |
-| `not on npm`  | Package does not exist on npm yet; no trust command was called                      |
-| `failed`      | `npm trust list`, `npm trust github`, `npm trust revoke`, or registry check errored |
-| `unreadable`  | `npm trust list --json` output did not match the expected schema (fail closed)      |
+| Result        | Meaning                                                                              |
+| ------------- | ------------------------------------------------------------------------------------ |
+| `set`         | Publisher was created in this run and matched every field on read-back               |
+| `already set` | Matching publisher was already stored; no write was performed                        |
+| `differs`     | A different or extra publisher is stored (or read-back disagreed on a field)         |
+| `not on npm`  | `npm view <name> version` answered `E404` for that name; no trust command was called |
+| `failed`      | `npm trust list`, `npm trust github`, `npm trust revoke`, or registry check errored  |
+| `unreadable`  | `npm trust list --json` output did not match the expected schema (fail closed)       |
 
 `scripts/npm-trust-setup.mjs` exit codes:
 
@@ -566,11 +579,26 @@ Read-back table results:
 | `2`  | Precondition failure — `npm` unavailable, `npm whoami` failed, `npm-publish` environment check failed, or repo unreadable |
 | `64` | Usage error — unknown flag, invalid/duplicate package name, or empty package list                                         |
 
+A registry check that fails in any other way (a timeout, another error code,
+an empty answer) gives `failed`, never `not on npm`.
+
 **48-hour rule:** a newly created trusted publisher expires unless a real
 release publishes through it within 48 hours (2 days). Once `--apply` exits `0`
-and sets publishers, reply `done` to the mayor so the setup-day preflight/dry
-run and that night's `publish_via=workflow` release can validate every
-publisher. If the 48-hour window is missed, re-run with `--apply --replace`.
+and sets publishers, the script prints `reply done to the mayor`: reply `done`
+to the mayor so the setup-day preflight/dry run and that night's
+`publish_via=workflow` release can validate every publisher. A run that sets
+some publishers but exits `1` prints the 48-hour notice and `Do not reply done
+yet`; fix the other rows and re-run `--apply` until it exits `0`.
+
+If the 48-hour window is missed, a re-run does not renew the publishers. npm
+keeps an expired configuration visible, and `npm trust list --json` shows no
+expiry (npm 11.21.3 prints only `id`, `type`, `file`, `repository`,
+`environment` and `permissions`), so the script reads an expired publisher as
+`already set`. `--replace` leaves it in place too, because it revokes only a
+publisher that differs. Revoke each expired one first:
+`npm trust list <name> --json` gives its `id`, then run
+`npm trust revoke <name> --id=<id>`. Then re-run `--apply` on a day with a
+release that night.
 
 ### Bootstrapping a new package (no-token path)
 
@@ -597,26 +625,34 @@ node scripts/npm-new-package.mjs --apply @apicity/<name>
 - If `@apicity/<name>` is already on npm, the script skips publishing and goes
   straight to the trusted-publisher step, so re-running after a partial first
   run is safe.
-- Otherwise it builds a temporary directory containing only `package.json`
-  (`version: "0.0.0"`, placeholder description, `MIT`,
+- Otherwise it builds a fresh temporary directory containing only
+  `package.json` (`version: "0.0.0"`, placeholder description, `MIT`,
   `repository.url = "git+https://github.com/justintanner/apicity.git"`,
   `publishConfig.access = "public"`, and no `scripts`, `dependencies`, `bin`,
-  or `main`), a two-line `README.md`, and the repository root `LICENSE`. It
-  publishes with `npm publish --access public` (prompting for 2FA), waits until
-  `npm view @apicity/<name> version` answers, configures the GitHub trusted
-  publisher, and runs the same field-by-field read-back as the bulk script.
+  `main` or `files`), a two-line `README.md`, and the repository root
+  `LICENSE`. It publishes from there with `npm publish --access public`
+  (prompting for 2FA) and removes the directory after the publish, after a
+  failed publish and on Ctrl-C. It waits until
+  `npm view @apicity/<name> version` answers with a version, configures the
+  GitHub trusted publisher, and runs the same field-by-field read-back as the
+  bulk script. Like the bulk script, it prints each step as it happens and
+  errors go to stderr.
+- It publishes the placeholder only when `npm view @apicity/<name> version`
+  answers `E404` for that name. Any other failure of that check (a timeout,
+  another error code, an empty answer) stops the script with exit `1` before
+  anything is published, and prints the first error line.
 - Accepts the same `--environment-checked` and `--replace` flags as
   `scripts/npm-trust-setup.mjs` (never replacing an existing differing
   publisher without `--replace`).
 
 `scripts/npm-new-package.mjs` exit codes:
 
-| Exit | Meaning                                                                                                                               |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `0`  | Dry run printed, or (with `--apply`) the package is on npm and its trusted publisher is `set` or `already set` on read-back           |
-| `1`  | Verification or operation failure — placeholder publish failed, visibility timed out, or read-back is `differs`/`failed`/`unreadable` |
-| `2`  | Precondition failure — `npm` unavailable, `npm whoami` failed, `npm-publish` environment check failed, or `LICENSE` missing           |
-| `64` | Usage error — unknown flag, missing/extra arguments, or package name not matching `@apicity/<lowercase-kebab>`                        |
+| Exit | Meaning                                                                                                                                                      |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `0`  | Dry run printed, or (with `--apply`) the package is on npm and its trusted publisher is `set` or `already set` on read-back                                  |
+| `1`  | Verification or operation failure — registry check failed, placeholder publish failed, visibility timed out, or read-back is `differs`/`failed`/`unreadable` |
+| `2`  | Precondition failure — `npm` unavailable, `npm whoami` failed, `npm-publish` environment check failed, or `LICENSE` missing                                  |
+| `64` | Usage error — unknown flag, missing/extra arguments, or package name not matching `@apicity/<lowercase-kebab>`                                               |
 
 **48-hour rule:** a newly created trusted publisher expires unless a real
 release publishes through it within 48 hours (2 days). Once the script exits

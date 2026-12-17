@@ -185,6 +185,12 @@ describe("MODEL_SLUGS", () => {
         "bytedance/seedance-2.5-flash/image-to-video-turbo"
       ]
     ).toBe("Seedance 2.5 Flash Turbo");
+    expect(MODEL_SLUGS.wavespeed["meta/muse-video-2/text-to-video"]).toBe(
+      MODEL_SLUGS.fal["meta/muse-video-2/text-to-video"]
+    );
+    expect(MODEL_DISPLAY.wavespeed["meta/muse-video-2/text-to-video"]).toBe(
+      MODEL_DISPLAY.fal["meta/muse-video-2/text-to-video"]
+    );
     expect(MODEL_SLUGS.wavespeed["alibaba/happywan/reference-to-video"]).toBe(
       MODEL_SLUGS.fal["alibaba/happy-wan/reference-to-video"]
     );

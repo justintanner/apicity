@@ -5,6 +5,12 @@
       "dotPath": "meta.museVideo2.textToVideo",
       "pricingKey": "meta/muse-video-2/text-to-video",
       "note": "List rate is $0.08/s at 720p (4-30 s, audio included). The model page offers 50% off until 2027-01-01 ($0.04/s)."
+    },
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.meta.museVideo2.textToVideo",
+      "pricingKey": "meta/muse-video-2/text-to-video",
+      "note": "WaveSpeed renders 4-30 s from a prompt in six aspect ratios at $0.09 per requested second (no promotion); it names no output resolution."
     }
   ],
   "PixVerse V7": [

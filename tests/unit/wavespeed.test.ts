@@ -11100,3 +11100,105 @@ describe("WaveSpeed Seedance 2.5 Flash Spicy image-to-video", () => {
     }
   });
 });
+
+describe("WaveSpeed Seedance 2.5 Flash Turbo image-to-video", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.bytedance
+    .seedance2p5Flash.imageToVideoTurbo.schema;
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/bytedance-seedance-2.5-flash-image-to-video-turbo-2026-12-17.json",
+      "utf8"
+    )
+  ) as {
+    request_schema: {
+      required: string[];
+      "x-order-properties": string[];
+      properties: {
+        resolution: { enum: string[]; default: string };
+        duration: { minimum: number; maximum: number; default: number };
+        generate_audio: { default: boolean };
+      };
+    };
+    quotes: { case: string; inputs: Record<string, unknown> }[];
+    unvalidated: { case: string; inputs: Record<string, unknown> }[];
+    rejected: { case: string; inputs: Record<string, unknown> }[];
+  };
+  const catalog = evidence.request_schema;
+  const input = {
+    prompt: "The cat slowly blinks.",
+    image: "https://example.com/cat1.jpg",
+  };
+
+  it("matches the published fields, order, enums and provider defaults", () => {
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
+    expect(schema.parse(input)).toEqual(input);
+    expect(schema.shape.resolution.unwrap().options).toEqual(
+      catalog.properties.resolution.enum
+    );
+    for (const key of ["duration", "resolution", "generate_audio"] as const) {
+      expect(schema.shape[key].description?.replaceAll("`", "")).toContain(
+        `WaveSpeed default: ${catalog.properties[key].default}`
+      );
+    }
+  });
+
+  it("accepts every quoted request and refuses what WaveSpeed refused", () => {
+    expect(evidence.quotes).toHaveLength(19);
+    for (const quote of evidence.quotes) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(true);
+    }
+    expect(evidence.rejected).toHaveLength(7);
+    for (const quote of evidence.rejected) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(false);
+    }
+  });
+
+  it("refuses the missing fields the quote priced without checking", () => {
+    expect(evidence.unvalidated.map(({ case: label }) => label)).toEqual([
+      "no prompt (image only), 720p 4 s",
+      "no image (prompt only), 720p 4 s",
+      "empty body",
+      "unknown seed field, 720p 4 s",
+      "unknown output_format field, 720p 4 s",
+    ]);
+    for (const quote of evidence.unvalidated.slice(0, 3)) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(false);
+    }
+    // seed and output_format are not published for this route: zod strips
+    // them rather than refusing the request.
+    for (const quote of evidence.unvalidated.slice(3)) {
+      const parsed = schema.safeParse(quote.inputs);
+      expect(parsed.success, quote.case).toBe(true);
+      expect(parsed.data, quote.case).not.toHaveProperty("seed");
+      expect(parsed.data, quote.case).not.toHaveProperty("output_format");
+    }
+  });
+
+  it("requires prompt and image and accepts an optional last_image", () => {
+    expect(schema.safeParse({ image: input.image }).success).toBe(false);
+    expect(schema.safeParse({ prompt: input.prompt }).success).toBe(false);
+    expect(
+      schema.safeParse({
+        ...input,
+        last_image: "end.jpg",
+        resolution: "1080p",
+        duration: 30,
+        generate_audio: true,
+      }).success
+    ).toBe(true);
+  });
+
+  it("enforces the published duration range and resolution enum", () => {
+    const { minimum, maximum } = catalog.properties.duration;
+    for (const duration of [minimum, maximum]) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(true);
+    }
+    for (const duration of [minimum - 1, maximum + 1, 4.5, "4"]) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(false);
+    }
+    for (const resolution of ["480p", "4k", "720P"]) {
+      expect(schema.safeParse({ ...input, resolution }).success).toBe(false);
+    }
+  });
+});

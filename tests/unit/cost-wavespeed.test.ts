@@ -8142,3 +8142,120 @@ describe("WaveSpeed Seedance 2.5 Flash Spicy image-to-video pricing", () => {
     }
   });
 });
+
+describe("WaveSpeed Seedance 2.5 Flash Turbo image-to-video pricing", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/bytedance-seedance-2.5-flash-image-to-video-turbo-2026-12-17.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    page: {
+      base_price: number;
+      min_price: number;
+      formula_shape: string;
+      price_inputs: string[];
+      discount_rate: number;
+    };
+    llmsPricing: string;
+    quotes: {
+      case: string;
+      inputs: Record<string, unknown>;
+      price: number;
+      discounted_price: number;
+    }[];
+    unvalidated: {
+      case: string;
+      inputs: Record<string, unknown>;
+      price: number;
+      discounted_price: number;
+    }[];
+  };
+
+  it.each(evidence.quotes)(
+    "matches the list quote for $case",
+    ({ inputs, price, discounted_price }) => {
+      expect(discounted_price).toBeCloseTo(
+        price * (evidence.page.discount_rate / 100),
+        9
+      );
+      const result = estimate(evidence.model, inputs);
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+    }
+  );
+
+  it("pins the page record: 0.14 USD/s base at 90% payable", () => {
+    expect(evidence.page.discount_rate).toBe(90);
+    expect(evidence.page.base_price).toBe(140000);
+    expect(evidence.page.min_price).toBe(140000);
+    expect(evidence.page.formula_shape).toBe("5c63a729a79a6cbc");
+    expect(evidence.page.price_inputs).toEqual(["duration", "resolution"]);
+    expect(
+      estimate(evidence.model, { resolution: "720p", duration: 10 }).usd / 10
+    ).toBeCloseTo(evidence.page.base_price / 1_000_000, 9);
+  });
+
+  it("matches every list price cell in the llms.txt tables", () => {
+    const lines = evidence.llmsPricing.split("\n");
+    expect(lines).toContain(
+      "| Resolution | 4 seconds | 5 seconds (default duration) | 10 seconds | 30 seconds |"
+    );
+    let cells = 0;
+    for (const resolution of ["720p", "1080p"]) {
+      const perSecRow = lines.find(
+        (line) =>
+          line.startsWith(`| ${resolution} |`) && line.split("|").length === 4
+      );
+      const perSecList = Number(
+        (perSecRow ?? "").match(/~~\$([\d.]+)~~/)?.[1] ?? NaN
+      );
+      expect(
+        estimate(evidence.model, { resolution, duration: 10 }).usd / 10,
+        `${resolution} per second`
+      ).toBeCloseTo(perSecList, 9);
+      cells += 1;
+
+      const totalRow = lines.find(
+        (line) =>
+          line.startsWith(`| ${resolution} |`) && line.split("|").length === 7
+      );
+      const listTotals = [...(totalRow ?? "").matchAll(/~~\$([\d.]+)~~/g)].map(
+        (match) => Number(match[1])
+      );
+      for (const [index, duration] of [4, 5, 10, 30].entries()) {
+        expect(
+          estimate(evidence.model, { resolution, duration }).usd,
+          `${resolution} ${duration} s`
+        ).toBeCloseTo(listTotals[index] ?? NaN, 9);
+        cells += 1;
+      }
+    }
+    expect(cells).toBe(10);
+    expect(lines).toContain(
+      "A request with default settings (720p, 5 seconds) costs ~~$0.70~~ $0.63 per run."
+    );
+  });
+
+  it("prices an empty body at the catalog defaults, as the quote did", () => {
+    const empty = evidence.unvalidated.find(
+      ({ case: label }) => label === "empty body"
+    );
+    expect(empty?.price).toBe(0.7);
+    expect(estimate(evidence.model, {}).usd).toBeCloseTo(0.7, 9);
+  });
+
+  it("fails closed on invalid duration or unsupported resolution", () => {
+    for (const [label, params] of [
+      ["non-numeric duration", { duration: "5" }],
+      ["unpublished 480p resolution", { resolution: "480p", duration: 4 }],
+      ["unpublished 4k resolution", { resolution: "4k", duration: 4 }],
+      ["non-string resolution", { resolution: 720, duration: 4 }],
+    ] as const) {
+      const result = estimate(evidence.model, params);
+      expect(result.usd, label).toBe(0);
+      expect(result.warnings, label).not.toEqual([]);
+    }
+  });
+});

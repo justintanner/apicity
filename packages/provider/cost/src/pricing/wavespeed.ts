@@ -3030,6 +3030,31 @@ export const wavespeed: Record<string, ModelPricing> = {
       "2026-12-17"
     ),
   },
+  // base_price 140000 micros, min_price 140000, discount_rate 90 on
+  // 2026-12-17 (formula_shape 5c63a729a79a6cbc, price_inputs duration and
+  // resolution). Model page, llms.txt and 31 free quotes the same day
+  // (POST /api/v3/model/price) return list 0.14/0.16 USD per second at
+  // 720p/1080p for 4-30 s, and $0.70 for catalog defaults (720p, 5 s).
+  // Payable is 90% of list with no published end date, so the table keeps
+  // the list rates. Prompt, last_image and generate_audio do not change the
+  // price; 480p, 4k and out-of-range/non-integer durations are refused.
+  "bytedance/seedance-2.5-flash/image-to-video-turbo": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: requestedSeconds(5),
+    select: [
+      {
+        name: "resolution",
+        pick: (p) =>
+          p.resolution === undefined ? "720p" : asString(p.resolution),
+      },
+    ],
+    rates: { "720p": 0.14, "1080p": 0.16 },
+    source: source(
+      "bytedance/seedance-2.5-flash/image-to-video-turbo",
+      "2026-12-17"
+    ),
+  },
   // Live catalog and model page read 2026-11-25: base_price 240000 micros,
   // discount_rate 90, no published formula string. Free quotes the same day
   // (POST /api/v3/model/price) give list USD per second. Without reference

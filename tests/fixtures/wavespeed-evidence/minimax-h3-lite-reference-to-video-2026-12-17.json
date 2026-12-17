@@ -1,0 +1,1353 @@
+{
+  "asOf": "2026-12-17",
+  "model": "minimax/h3-lite/reference-to-video",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/minimax/h3-lite/reference-to-video",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "aspect_ratio": {
+        "default": "16:9",
+        "description": "Output aspect ratio.",
+        "enum": ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+        "type": "string",
+        "x-placeholder": "Select aspect ratio"
+      },
+      "duration": {
+        "default": 5,
+        "description": "Output video duration in seconds.",
+        "enum": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+        "type": "integer",
+        "x-ui-component": "select"
+      },
+      "prompt": {
+        "description": "Text description of the desired video scene and interactions.",
+        "maxLength": 7000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "reference_audios": {
+        "description": "Up to 3 optional WAV or MP3 reference audio URLs, up to 15 MB per file. Each clip must be 2-15 seconds, with a combined maximum of 15 seconds. Audio is not automatically trimmed and cannot be provided alone.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 3,
+        "minItems": 0,
+        "type": "array",
+        "x-accept": "audio/*",
+        "x-ui-component": "uploaders"
+      },
+      "reference_images": {
+        "description": "Up to 9 reference image URLs. At least one reference image or video is required. Images must be 256-5760 pixels per side, with a width-to-height ratio of 0.4-2.5.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 9,
+        "minItems": 0,
+        "type": "array",
+        "x-accept": "image/*",
+        "x-ui-component": "uploaders"
+      },
+      "reference_videos": {
+        "description": "Up to 3 reference video URLs. Clips are adjusted to 2-15 seconds each, with a combined maximum of 15 seconds; longer clips are trimmed and shorter clips are extended. Use MP4 or MOV, up to 50 MB per file, 256-5760 pixels per side, width-to-height ratio 0.4-2.5, and 23.976-60 FPS. At least one image or video is required.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 3,
+        "minItems": 0,
+        "type": "array",
+        "x-accept": "video/*",
+        "x-ui-component": "uploaders"
+      },
+      "resolution": {
+        "default": "768p",
+        "description": "Output video resolution.",
+        "enum": ["768p", "480p"],
+        "type": "string"
+      }
+    },
+    "required": ["prompt"],
+    "type": "object",
+    "x-order-properties": [
+      "prompt",
+      "reference_images",
+      "reference_videos",
+      "reference_audios",
+      "aspect_ratio",
+      "resolution",
+      "duration"
+    ]
+  },
+  "pageUrl": "https://wavespeed.ai/models/minimax/h3-lite/reference-to-video",
+  "page": {
+    "model_uuid": "minimax/h3-lite/reference-to-video",
+    "base_price": 40000,
+    "min_price": 25000,
+    "discount_rate": 100,
+    "variable_price": true,
+    "price_unit": "second",
+    "price_inputs": [
+      "duration",
+      "reference_images",
+      "reference_videos",
+      "resolution"
+    ],
+    "formula_shape": "018a59e408054cdc"
+  },
+  "llmsUrl": "https://wavespeed.ai/models/minimax/h3-lite/reference-to-video/llms.txt",
+  "llmsPricing": "## Pricing\n\nThe generated video is charged by its requested duration. Reference videos add to the charge by their length. Price per second of requested video, for a 10-second duration:\n\n| Resolution | Per second (duration 10 s) |\n|------------|-------------:|\n| 480p | $0.025 |\n| 768p | $0.04 |\n\nPrice of one request by resolution and requested duration (reference images only, no reference video):\n\n| Resolution | Duration 5 s (default) | Duration 10 s | Duration 15 s |\n|------------|-------------:|-------------:|-------------:|\n| 480p | $0.125 | $0.25 | $0.375 |\n| 768p | $0.20 | $0.40 | $0.60 |\n\nPrice of one request with a 5-second requested duration and one reference video, by reference video length:\n\n| Resolution | Reference video 2 s | Reference video 5 s | Reference video 10 s | Reference video 15 s |\n|------------|-------------:|-------------:|-------------:|-------------:|\n| 480p | $0.175 | $0.25 | $0.375 | $0.50 |\n| 768p | $0.28 | $0.40 | $0.60 | $0.80 |\n\nThe first **5 reference images are free** (default settings: $0.20 per run). Each reference image beyond the first 5 adds this much (price with 6 reference images minus price with 5 reference images):\n\n| Case | Price |\n|------|------:|\n| Each additional reference image (6 reference images minus 5 reference images) | $0.02 |\n\nReference audio does not add a separate charge.\n\nReference videos are billed with a `2`-second minimum per clip and a `15`-second combined maximum, so reference videos longer than 15 seconds in total cost the same as 15 seconds. Their combined duration is rounded up to the next whole second. The generated video is charged by the requested duration.",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 100,
+  "referenceVideoSeconds": {
+    "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4": 3.0,
+    "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4": 4.0,
+    "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4": 8.04,
+    "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4": 5.06
+  },
+  "quotes": [
+    {
+      "case": "minimal recording payload",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 4,
+        "resolution": "480p"
+      },
+      "price": 0.1,
+      "discounted_price": 0.1
+    },
+    {
+      "case": "catalog defaults (768p, 5 s), one image",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ]
+      },
+      "price": 0.2,
+      "discounted_price": 0.2
+    },
+    {
+      "case": "omitted resolution, 4 s",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 4
+      },
+      "price": 0.16,
+      "discounted_price": 0.16
+    },
+    {
+      "case": "omitted duration, 480p",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "480p"
+      },
+      "price": 0.125,
+      "discounted_price": 0.125
+    },
+    {
+      "case": "480p 4 s, one image",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "480p",
+        "duration": 4
+      },
+      "price": 0.1,
+      "discounted_price": 0.1
+    },
+    {
+      "case": "480p 5 s, one image",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "480p",
+        "duration": 5
+      },
+      "price": 0.125,
+      "discounted_price": 0.125
+    },
+    {
+      "case": "480p 6 s, one image",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "480p",
+        "duration": 6
+      },
+      "price": 0.15,
+      "discounted_price": 0.15
+    },
+    {
+      "case": "480p 7 s, one image",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "480p",
+        "duration": 7
+      },
+      "price": 0.175,
+      "discounted_price": 0.175
+    },
+    {
+      "case": "480p 8 s, one image",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "480p",
+        "duration": 8
+      },
+      "price": 0.2,
+      "discounted_price": 0.2
+    },
+    {
+      "case": "480p 9 s, one image",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "480p",
+        "duration": 9
+      },
+      "price": 0.225,
+      "discounted_price": 0.225
+    },
+    {
+      "case": "480p 10 s, one image",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "480p",
+        "duration": 10
+      },
+      "price": 0.25,
+      "discounted_price": 0.25
+    },
+    {
+      "case": "480p 11 s, one image",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "480p",
+        "duration": 11
+      },
+      "price": 0.275,
+      "discounted_price": 0.275
+    },
+    {
+      "case": "480p 12 s, one image",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "480p",
+        "duration": 12
+      },
+      "price": 0.3,
+      "discounted_price": 0.3
+    },
+    {
+      "case": "480p 13 s, one image",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "480p",
+        "duration": 13
+      },
+      "price": 0.325,
+      "discounted_price": 0.325
+    },
+    {
+      "case": "480p 14 s, one image",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "480p",
+        "duration": 14
+      },
+      "price": 0.35,
+      "discounted_price": 0.35
+    },
+    {
+      "case": "480p 15 s, one image",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "480p",
+        "duration": 15
+      },
+      "price": 0.375,
+      "discounted_price": 0.375
+    },
+    {
+      "case": "768p 4 s, one image",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "768p",
+        "duration": 4
+      },
+      "price": 0.16,
+      "discounted_price": 0.16
+    },
+    {
+      "case": "768p 5 s, one image",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "768p",
+        "duration": 5
+      },
+      "price": 0.2,
+      "discounted_price": 0.2
+    },
+    {
+      "case": "768p 6 s, one image",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "768p",
+        "duration": 6
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    },
+    {
+      "case": "768p 7 s, one image",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "768p",
+        "duration": 7
+      },
+      "price": 0.28,
+      "discounted_price": 0.28
+    },
+    {
+      "case": "768p 8 s, one image",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "768p",
+        "duration": 8
+      },
+      "price": 0.32,
+      "discounted_price": 0.32
+    },
+    {
+      "case": "768p 9 s, one image",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "768p",
+        "duration": 9
+      },
+      "price": 0.36,
+      "discounted_price": 0.36
+    },
+    {
+      "case": "768p 10 s, one image",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "768p",
+        "duration": 10
+      },
+      "price": 0.4,
+      "discounted_price": 0.4
+    },
+    {
+      "case": "768p 11 s, one image",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "768p",
+        "duration": 11
+      },
+      "price": 0.44,
+      "discounted_price": 0.44
+    },
+    {
+      "case": "768p 12 s, one image",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "768p",
+        "duration": 12
+      },
+      "price": 0.48,
+      "discounted_price": 0.48
+    },
+    {
+      "case": "768p 13 s, one image",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "768p",
+        "duration": 13
+      },
+      "price": 0.52,
+      "discounted_price": 0.52
+    },
+    {
+      "case": "768p 14 s, one image",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "768p",
+        "duration": 14
+      },
+      "price": 0.56,
+      "discounted_price": 0.56
+    },
+    {
+      "case": "768p 15 s, one image",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "768p",
+        "duration": 15
+      },
+      "price": 0.6,
+      "discounted_price": 0.6
+    },
+    {
+      "case": "aspect_ratio 21:9, 480p 4 s",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "aspect_ratio": "21:9",
+        "resolution": "480p",
+        "duration": 4
+      },
+      "price": 0.1,
+      "discounted_price": 0.1
+    },
+    {
+      "case": "aspect_ratio 16:9, 480p 4 s",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "aspect_ratio": "16:9",
+        "resolution": "480p",
+        "duration": 4
+      },
+      "price": 0.1,
+      "discounted_price": 0.1
+    },
+    {
+      "case": "aspect_ratio 4:3, 480p 4 s",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "aspect_ratio": "4:3",
+        "resolution": "480p",
+        "duration": 4
+      },
+      "price": 0.1,
+      "discounted_price": 0.1
+    },
+    {
+      "case": "aspect_ratio 1:1, 480p 4 s",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "aspect_ratio": "1:1",
+        "resolution": "480p",
+        "duration": 4
+      },
+      "price": 0.1,
+      "discounted_price": 0.1
+    },
+    {
+      "case": "aspect_ratio 3:4, 480p 4 s",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "aspect_ratio": "3:4",
+        "resolution": "480p",
+        "duration": 4
+      },
+      "price": 0.1,
+      "discounted_price": 0.1
+    },
+    {
+      "case": "aspect_ratio 9:16, 480p 4 s",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "aspect_ratio": "9:16",
+        "resolution": "480p",
+        "duration": 4
+      },
+      "price": 0.1,
+      "discounted_price": 0.1
+    },
+    {
+      "case": "2 reference images, 480p 4 s",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg"
+        ],
+        "resolution": "480p",
+        "duration": 4
+      },
+      "price": 0.1,
+      "discounted_price": 0.1
+    },
+    {
+      "case": "5 reference images, 480p 4 s",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "480p",
+        "duration": 4
+      },
+      "price": 0.1,
+      "discounted_price": 0.1
+    },
+    {
+      "case": "6 reference images, 480p 4 s",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg"
+        ],
+        "resolution": "480p",
+        "duration": 4
+      },
+      "price": 0.12,
+      "discounted_price": 0.12
+    },
+    {
+      "case": "7 reference images, 480p 4 s",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "480p",
+        "duration": 4
+      },
+      "price": 0.14,
+      "discounted_price": 0.14
+    },
+    {
+      "case": "9 reference images, 480p 4 s",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "480p",
+        "duration": 4
+      },
+      "price": 0.18,
+      "discounted_price": 0.18
+    },
+    {
+      "case": "2 reference images, 768p 4 s",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg"
+        ],
+        "resolution": "768p",
+        "duration": 4
+      },
+      "price": 0.16,
+      "discounted_price": 0.16
+    },
+    {
+      "case": "5 reference images, 768p 4 s",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "768p",
+        "duration": 4
+      },
+      "price": 0.16,
+      "discounted_price": 0.16
+    },
+    {
+      "case": "6 reference images, 768p 4 s",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg"
+        ],
+        "resolution": "768p",
+        "duration": 4
+      },
+      "price": 0.18,
+      "discounted_price": 0.18
+    },
+    {
+      "case": "7 reference images, 768p 4 s",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "768p",
+        "duration": 4
+      },
+      "price": 0.2,
+      "discounted_price": 0.2
+    },
+    {
+      "case": "9 reference images, 768p 4 s",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "768p",
+        "duration": 4
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    },
+    {
+      "case": "6 reference images, catalog defaults",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg"
+        ]
+      },
+      "price": 0.22,
+      "discounted_price": 0.22
+    },
+    {
+      "case": "cat video 3.0 s, 480p 4 s",
+      "inputs": {
+        "prompt": "Video 1 shows the motion. A cat slowly blinks.",
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+        ],
+        "resolution": "480p",
+        "duration": 4
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.175,
+      "discounted_price": 0.175
+    },
+    {
+      "case": "cat video 3.0 s, 768p 4 s",
+      "inputs": {
+        "prompt": "Video 1 shows the motion. A cat slowly blinks.",
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+        ],
+        "resolution": "768p",
+        "duration": 4
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.28,
+      "discounted_price": 0.28
+    },
+    {
+      "case": "cat video 3.0 s, catalog defaults",
+      "inputs": {
+        "prompt": "Video 1 shows the motion. A cat slowly blinks.",
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+        ]
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.32,
+      "discounted_price": 0.32
+    },
+    {
+      "case": "bars video 4.0 s, 480p 4 s",
+      "inputs": {
+        "prompt": "Video 1 shows the motion. A cat slowly blinks.",
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4"
+        ],
+        "resolution": "480p",
+        "duration": 4
+      },
+      "inputDurationSeconds": 4.0,
+      "price": 0.2,
+      "discounted_price": 0.2
+    },
+    {
+      "case": "bars video 4.0 s, 768p 4 s",
+      "inputs": {
+        "prompt": "Video 1 shows the motion. A cat slowly blinks.",
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4"
+        ],
+        "resolution": "768p",
+        "duration": 4
+      },
+      "inputDurationSeconds": 4.0,
+      "price": 0.32,
+      "discounted_price": 0.32
+    },
+    {
+      "case": "flower video 5.06 s, 480p 4 s",
+      "inputs": {
+        "prompt": "Video 1 shows the motion. A cat slowly blinks.",
+        "reference_videos": [
+          "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+        ],
+        "resolution": "480p",
+        "duration": 4
+      },
+      "inputDurationSeconds": 5.06,
+      "price": 0.25,
+      "discounted_price": 0.25
+    },
+    {
+      "case": "flower video 5.06 s, 768p 4 s",
+      "inputs": {
+        "prompt": "Video 1 shows the motion. A cat slowly blinks.",
+        "reference_videos": [
+          "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+        ],
+        "resolution": "768p",
+        "duration": 4
+      },
+      "inputDurationSeconds": 5.06,
+      "price": 0.4,
+      "discounted_price": 0.4
+    },
+    {
+      "case": "jump video 8.04 s, 480p 4 s",
+      "inputs": {
+        "prompt": "Video 1 shows the motion. A cat slowly blinks.",
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4"
+        ],
+        "resolution": "480p",
+        "duration": 4
+      },
+      "inputDurationSeconds": 8.04,
+      "price": 0.325,
+      "discounted_price": 0.325
+    },
+    {
+      "case": "jump video 8.04 s, 768p 4 s",
+      "inputs": {
+        "prompt": "Video 1 shows the motion. A cat slowly blinks.",
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4"
+        ],
+        "resolution": "768p",
+        "duration": 4
+      },
+      "inputDurationSeconds": 8.04,
+      "price": 0.52,
+      "discounted_price": 0.52
+    },
+    {
+      "case": "cat 3.0 s + bars 4.0 s, 480p 4 s",
+      "inputs": {
+        "prompt": "Video 1 shows the motion. A cat slowly blinks.",
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4"
+        ],
+        "resolution": "480p",
+        "duration": 4
+      },
+      "inputDurationSeconds": 7.0,
+      "price": 0.275,
+      "discounted_price": 0.275
+    },
+    {
+      "case": "jump 8.04 s + flower 5.06 s (combined, then rounded), 480p 4 s",
+      "inputs": {
+        "prompt": "Video 1 shows the motion. A cat slowly blinks.",
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+          "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+        ],
+        "resolution": "480p",
+        "duration": 4
+      },
+      "inputDurationSeconds": 13.1,
+      "price": 0.45,
+      "discounted_price": 0.45
+    },
+    {
+      "case": "jump 8.04 s + flower 5.06 s (combined, then rounded), 768p 4 s",
+      "inputs": {
+        "prompt": "Video 1 shows the motion. A cat slowly blinks.",
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+          "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+        ],
+        "resolution": "768p",
+        "duration": 4
+      },
+      "inputDurationSeconds": 13.1,
+      "price": 0.72,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "jump x2 (16.08 s, over 15), 480p 4 s",
+      "inputs": {
+        "prompt": "Video 1 shows the motion. A cat slowly blinks.",
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4"
+        ],
+        "resolution": "480p",
+        "duration": 4
+      },
+      "inputDurationSeconds": 16.08,
+      "price": 0.475,
+      "discounted_price": 0.475
+    },
+    {
+      "case": "jump x2 (16.08 s, over 15), 768p 4 s",
+      "inputs": {
+        "prompt": "Video 1 shows the motion. A cat slowly blinks.",
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4"
+        ],
+        "resolution": "768p",
+        "duration": 4
+      },
+      "inputDurationSeconds": 16.08,
+      "price": 0.76,
+      "discounted_price": 0.76
+    },
+    {
+      "case": "jump x3 (24.12 s, over 15), 480p 15 s",
+      "inputs": {
+        "prompt": "Video 1 shows the motion. A cat slowly blinks.",
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4"
+        ],
+        "resolution": "480p",
+        "duration": 15
+      },
+      "inputDurationSeconds": 24.12,
+      "price": 0.75,
+      "discounted_price": 0.75
+    },
+    {
+      "case": "jump x3 (24.12 s, over 15), 768p 15 s",
+      "inputs": {
+        "prompt": "Video 1 shows the motion. A cat slowly blinks.",
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4"
+        ],
+        "resolution": "768p",
+        "duration": 15
+      },
+      "inputDurationSeconds": 24.12,
+      "price": 1.2,
+      "discounted_price": 1.2
+    },
+    {
+      "case": "6 images + cat+cat+bars 10.0 s, 480p 10 s",
+      "inputs": {
+        "prompt": "Video 1 shows the motion. A cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg"
+        ],
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4"
+        ],
+        "resolution": "480p",
+        "duration": 10
+      },
+      "inputDurationSeconds": 10.0,
+      "price": 0.52,
+      "discounted_price": 0.52
+    },
+    {
+      "case": "6 images + cat+cat+bars 10.0 s, 768p 10 s",
+      "inputs": {
+        "prompt": "Video 1 shows the motion. A cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg"
+        ],
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4"
+        ],
+        "resolution": "768p",
+        "duration": 10
+      },
+      "inputDurationSeconds": 10.0,
+      "price": 0.82,
+      "discounted_price": 0.82
+    },
+    {
+      "case": "image + cat video 3.0 s + audio, 480p 4 s",
+      "inputs": {
+        "prompt": "Video 1 shows the motion. A cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+        ],
+        "reference_audios": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3"
+        ],
+        "resolution": "480p",
+        "duration": 4
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.175,
+      "discounted_price": 0.175
+    },
+    {
+      "case": "image + reference audio, 480p 4 s",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "reference_audios": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3"
+        ],
+        "resolution": "480p",
+        "duration": 4
+      },
+      "price": 0.1,
+      "discounted_price": 0.1
+    },
+    {
+      "case": "9 images + jump x2, 480p 15 s",
+      "inputs": {
+        "prompt": "Video 1 shows the motion. A cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4"
+        ],
+        "resolution": "480p",
+        "duration": 15
+      },
+      "inputDurationSeconds": 16.08,
+      "price": 0.83,
+      "discounted_price": 0.83
+    },
+    {
+      "case": "9 images + jump x2, 768p 15 s",
+      "inputs": {
+        "prompt": "Video 1 shows the motion. A cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4"
+        ],
+        "resolution": "768p",
+        "duration": 15
+      },
+      "inputDurationSeconds": 16.08,
+      "price": 1.28,
+      "discounted_price": 1.28
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "prompt only (no reference), 480p 4 s",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "resolution": "480p",
+        "duration": 4
+      },
+      "price": 0.1,
+      "discounted_price": 0.1
+    },
+    {
+      "case": "audio only, 480p 4 s",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_audios": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3"
+        ],
+        "resolution": "480p",
+        "duration": 4
+      },
+      "price": 0.1,
+      "discounted_price": 0.1
+    },
+    {
+      "case": "empty body",
+      "inputs": {},
+      "price": 0.2,
+      "discounted_price": 0.2
+    },
+    {
+      "case": "empty prompt",
+      "inputs": {
+        "prompt": "",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "480p",
+        "duration": 4
+      },
+      "price": 0.1,
+      "discounted_price": 0.1
+    },
+    {
+      "case": "prompt 7001 chars",
+      "inputs": {
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "480p",
+        "duration": 4
+      },
+      "price": 0.1,
+      "discounted_price": 0.1,
+      "promptRepeat": {
+        "char": "a",
+        "count": 7001
+      }
+    },
+    {
+      "case": "off-enum aspect_ratio 2:1",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "aspect_ratio": "2:1",
+        "resolution": "480p",
+        "duration": 4
+      },
+      "price": 0.1,
+      "discounted_price": 0.1
+    },
+    {
+      "case": "unknown field image",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "480p",
+        "duration": 4
+      },
+      "price": 0.1,
+      "discounted_price": 0.1
+    },
+    {
+      "case": "4 reference audios",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "reference_audios": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3"
+        ],
+        "resolution": "480p",
+        "duration": 4
+      },
+      "price": 0.1,
+      "discounted_price": 0.1
+    }
+  ],
+  "rejected": [
+    {
+      "case": "off-enum resolution 1080p",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "1080p",
+        "duration": 4
+      },
+      "status": 400,
+      "message": "field \"resolution\" must be one of [\"768p\", \"480p\"], got string \"1080p\"; please use one of the allowed values"
+    },
+    {
+      "case": "off-enum resolution 720p",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "720p",
+        "duration": 4
+      },
+      "status": 400,
+      "message": "field \"resolution\" must be one of [\"768p\", \"480p\"], got string \"720p\"; please use one of the allowed values"
+    },
+    {
+      "case": "off-enum resolution 480P",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "480P",
+        "duration": 4
+      },
+      "status": 400,
+      "message": "field \"resolution\" must be one of [\"768p\", \"480p\"], got string \"480P\"; please use one of the allowed values"
+    },
+    {
+      "case": "10 reference images",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg"
+        ],
+        "resolution": "480p",
+        "duration": 4
+      },
+      "status": 400,
+      "message": "field \"reference_images\" must contain at most 9 item(s), got array of length 10; please remove items"
+    },
+    {
+      "case": "4 reference videos",
+      "inputs": {
+        "prompt": "Video 1 shows the motion. A cat slowly blinks.",
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4"
+        ],
+        "resolution": "480p",
+        "duration": 4
+      },
+      "status": 400,
+      "message": "field \"reference_videos\" must contain at most 3 item(s), got array of length 4; please remove items"
+    },
+    {
+      "case": "duration 3",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "480p",
+        "duration": 3
+      },
+      "status": 400,
+      "message": "field \"duration\" must be one of [4, 5, 6, 7, 8, 9, 10, 11, ... 4 more], got number 3; please use one of the allowed values"
+    },
+    {
+      "case": "duration 16",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "480p",
+        "duration": 16
+      },
+      "status": 400,
+      "message": "field \"duration\" must be one of [4, 5, 6, 7, 8, 9, 10, 11, ... 4 more], got number 16; please use one of the allowed values"
+    },
+    {
+      "case": "duration 4.5",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "480p",
+        "duration": 4.5
+      },
+      "status": 400,
+      "message": "field \"duration\" must be one of [4, 5, 6, 7, 8, 9, 10, 11, ... 4 more], got number 4.5; please use one of the allowed values"
+    },
+    {
+      "case": "duration string 5",
+      "inputs": {
+        "prompt": "Image 1 is a cat. The cat slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "480p",
+        "duration": "5"
+      },
+      "status": 400,
+      "message": "field \"duration\" must be one of [4, 5, 6, 7, 8, 9, 10, 11, ... 4 more], got string \"5\"; please use one of the allowed values"
+    }
+  ],
+  "walletBeforeAndAfterQuotes": [3.962507, 3.962507]
+}

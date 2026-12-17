@@ -1340,6 +1340,7 @@ export const MODEL_SLUGS = {
     "google/gemini-omni-1.2-flash/reference-to-video": "geminiomni1p2f",
     "minimax/h3/reference-to-video": "mmh3",
     "minimax/h3-highspeed/reference-to-video": "mmh3hs",
+    "minimax/h3-lite/reference-to-video": "mmh3lite",
     "wavespeed-ai/minimax-h3/video-edit": "mmh3",
     "wavespeed-ai/minimax-h3-singularity/image-to-video": "mmh3singularity",
     "wavespeed-ai/minimax-h3/image-to-video": "mmh3",
@@ -2728,6 +2729,7 @@ export const MODEL_DISPLAY = {
     "google/gemini-omni-1.2-flash/reference-to-video": "Gemini Omni 1.2 Flash",
     "minimax/h3/reference-to-video": "MiniMax H3",
     "minimax/h3-highspeed/reference-to-video": "MiniMax H3 Highspeed",
+    "minimax/h3-lite/reference-to-video": "MiniMax H3 Lite",
     "wavespeed-ai/minimax-h3/video-edit": "MiniMax H3 Edit",
     "wavespeed-ai/minimax-h3-singularity/image-to-video":
       "MiniMax H3 Singularity",

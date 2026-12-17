@@ -7249,3 +7249,188 @@ describe("WaveSpeed MiniMax H3 Highspeed reference-to-video pricing", () => {
     ).toContain("costHints.inputDurationSeconds");
   });
 });
+
+describe("WaveSpeed MiniMax H3 Lite reference-to-video pricing", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/minimax-h3-lite-reference-to-video-2026-12-17.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    page: {
+      base_price: number;
+      min_price: number;
+      discount_rate: number;
+      price_inputs: string[];
+      formula_shape: string;
+    };
+    llmsPricing: string;
+    quotes: {
+      case: string;
+      inputs: Record<string, unknown>;
+      inputDurationSeconds?: number;
+      price: number;
+      discounted_price: number;
+    }[];
+  };
+  const image = "https://example.com/cat.jpg";
+  const video = "https://example.com/ref.mp4";
+  const base = {
+    prompt: "Image 1 is a cat. The cat slowly blinks.",
+    reference_images: [image],
+  };
+
+  it("pins the page metadata and source date", () => {
+    expect(evidence.model).toBe("minimax/h3-lite/reference-to-video");
+    expect(evidence.page.price_inputs).toEqual([
+      "duration",
+      "reference_images",
+      "reference_videos",
+      "resolution",
+    ]);
+    expect(evidence.page.base_price).toBe(40000);
+    expect(evidence.page.min_price).toBe(25000);
+    expect(evidence.page.discount_rate).toBe(100);
+    expect(evidence.page.formula_shape).toBe("018a59e408054cdc");
+    expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
+      url: "https://wavespeed.ai/models/minimax/h3-lite/reference-to-video",
+      asOf: "2026-12-17",
+    });
+  });
+
+  it.each(evidence.quotes)(
+    "matches the list quote for $case",
+    ({ inputs, inputDurationSeconds, price, discounted_price }) => {
+      expect(discounted_price).toBeCloseTo(price, 9);
+      const res = estimate(
+        evidence.model,
+        inputs,
+        inputDurationSeconds === undefined
+          ? undefined
+          : { inputDurationSeconds }
+      );
+      expect(res.warnings).toEqual([]);
+      expect(res.usd).toBeCloseTo(price, 9);
+    }
+  );
+
+  it("matches every published cell in llms.txt", () => {
+    expect(evidence.llmsPricing).toContain("| 480p | $0.025 |");
+    expect(evidence.llmsPricing).toContain("| 768p | $0.04 |");
+    expect(evidence.llmsPricing).toContain("$0.20 per run");
+    expect(evidence.llmsPricing).toContain(
+      "Each additional reference image (6 reference images minus 5 reference images) | $0.02"
+    );
+    // Table 1: reference images only (no reference video) across 5, 10, 15 s.
+    const noRefTable: [string, [number, number, string][]][] = [
+      [
+        "480p",
+        [
+          [5, 0.125, "$0.125"],
+          [10, 0.25, "$0.25"],
+          [15, 0.375, "$0.375"],
+        ],
+      ],
+      [
+        "768p",
+        [
+          [5, 0.2, "$0.20"],
+          [10, 0.4, "$0.40"],
+          [15, 0.6, "$0.60"],
+        ],
+      ],
+    ];
+    for (const [resolution, cells] of noRefTable) {
+      for (const [duration, expected, cell] of cells) {
+        expect(evidence.llmsPricing).toContain(cell);
+        const res = estimate(evidence.model, {
+          ...base,
+          reference_images: Array(5).fill(image),
+          resolution,
+          duration,
+        });
+        expect(res.warnings, `${resolution}/${duration}s`).toEqual([]);
+        expect(res.usd, `${resolution}/${duration}s`).toBeCloseTo(expected, 9);
+      }
+    }
+    // Table 2: 5 s requested duration + one reference video (2, 5, 10, 15 s).
+    const refVideoTable: [string, [number, number, string][]][] = [
+      [
+        "480p",
+        [
+          [1.5, 0.175, "$0.175"],
+          [5, 0.25, "$0.25"],
+          [10, 0.375, "$0.375"],
+          [20, 0.5, "$0.50"],
+        ],
+      ],
+      [
+        "768p",
+        [
+          [1.5, 0.28, "$0.28"],
+          [5, 0.4, "$0.40"],
+          [10, 0.6, "$0.60"],
+          [20, 0.8, "$0.80"],
+        ],
+      ],
+    ];
+    for (const [resolution, cells] of refVideoTable) {
+      for (const [refSeconds, expected, cell] of cells) {
+        expect(evidence.llmsPricing).toContain(cell);
+        const res = estimate(
+          evidence.model,
+          { ...base, reference_videos: [video], resolution, duration: 5 },
+          { inputDurationSeconds: refSeconds }
+        );
+        expect(res.warnings, `${resolution}/ref=${refSeconds}s`).toEqual([]);
+        expect(res.usd, `${resolution}/ref=${refSeconds}s`).toBeCloseTo(
+          expected,
+          9
+        );
+      }
+    }
+    // Default settings (768p, 5 s, up to five images) = $0.20; 6 images adds $0.02 at both resolutions.
+    expect(estimate(evidence.model, base).usd).toBeCloseTo(0.2, 9);
+    expect(
+      estimate(evidence.model, {
+        ...base,
+        reference_images: Array(6).fill(image),
+        resolution: "480p",
+        duration: 4,
+      }).usd
+    ).toBeCloseTo(0.12, 9);
+    expect(
+      estimate(evidence.model, {
+        ...base,
+        reference_images: Array(6).fill(image),
+        resolution: "768p",
+        duration: 4,
+      }).usd
+    ).toBeCloseTo(0.18, 9);
+  });
+
+  it("fails closed on unpublished inputs or a missing reference length", () => {
+    for (const [label, payload] of [
+      ["unpublished 1080p resolution", { ...base, resolution: "1080p" }],
+      ["unpublished 720p resolution", { ...base, resolution: "720p" }],
+      ["unpublished 540p resolution", { ...base, resolution: "540p" }],
+      ["non-number duration", { ...base, duration: "5" }],
+      ["non-array reference_images", { ...base, reference_images: image }],
+      [
+        "reference video without its length",
+        { ...base, reference_videos: [video] },
+      ],
+    ] as const) {
+      const res = estimate(evidence.model, payload);
+      expect(res.usd, label).toBe(0);
+      expect(res.warnings, label).not.toEqual([]);
+    }
+    expect(
+      estimate(evidence.model, {
+        ...base,
+        reference_videos: [video],
+      }).warnings.join(" ")
+    ).toContain("costHints.inputDurationSeconds");
+  });
+});

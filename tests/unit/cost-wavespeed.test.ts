@@ -6586,3 +6586,153 @@ describe("WaveSpeed MiniMax H3 Singularity image-to-video pricing", () => {
     }
   });
 });
+
+describe("WaveSpeed open-weights MiniMax H3 image-to-video pricing", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/wavespeed-ai-minimax-h3-image-to-video-2026-12-17.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    page: {
+      base_price: number;
+      min_price: number;
+      discount_rate: number;
+      price_inputs: string[];
+      formula_shape: string;
+    };
+    llmsPricing: string;
+    quotes: {
+      case: string;
+      inputs: Record<string, unknown>;
+      price: number;
+      discounted_price: number;
+    }[];
+    unvalidated: {
+      case: string;
+      inputs: Record<string, unknown>;
+      price: number;
+      discounted_price: number;
+    }[];
+  };
+  const base = {
+    prompt: "The cat slowly blinks and turns its head toward the window.",
+    image: "https://example.com/cat.jpg",
+  };
+
+  it("pins the page metadata and source date", () => {
+    expect(evidence.model).toBe("wavespeed-ai/minimax-h3/image-to-video");
+    expect(evidence.page.price_inputs).toEqual(["duration", "resolution"]);
+    expect(evidence.page.base_price).toBe(80000);
+    expect(evidence.page.min_price).toBe(40000);
+    expect(evidence.page.discount_rate).toBe(50);
+    expect(evidence.page.formula_shape).toBe("ac7f16e0e99b8326");
+    expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
+      url: "https://wavespeed.ai/models/wavespeed-ai/minimax-h3/image-to-video",
+      asOf: "2026-12-17",
+    });
+  });
+
+  it.each(evidence.quotes)(
+    "matches the list quote for $case",
+    ({ inputs, price, discounted_price }) => {
+      expect(discounted_price).toBeCloseTo(price * 0.5, 9);
+      const res = estimate(evidence.model, inputs);
+      expect(res.warnings).toEqual([]);
+      expect(res.usd).toBeCloseTo(price, 9);
+    }
+  );
+
+  it("matches every published cell in llms.txt ($0.04/$0.06/$0.08/$0.16 per second list)", () => {
+    const lines = evidence.llmsPricing.split("\n");
+    expect(lines).toContain(
+      "| Resolution | Price per second | 3 s | 5 s | 10 s | 15 s |"
+    );
+    expect(evidence.llmsPricing).toContain(
+      "The default request (768p, 5 s) costs ~~$0.40~~ $0.20 per run."
+    );
+    expect(estimate(evidence.model, base).usd).toBeCloseTo(0.4, 9);
+
+    let cells = 0;
+    for (const [resolution, expectedRate] of [
+      ["480p", 0.04],
+      ["540p", 0.06],
+      ["768p", 0.08],
+      ["1080p", 0.16],
+    ] as const) {
+      const row = lines.find((line) => line.startsWith(`| ${resolution} |`));
+      const listPrices = [...(row ?? "").matchAll(/~~\$([\d.]+)~~/g)].map(
+        (match) => Number(match[1])
+      );
+      expect(listPrices, resolution).toHaveLength(5);
+      expect(listPrices[0], `${resolution} per second`).toBeCloseTo(
+        expectedRate,
+        9
+      );
+      for (const [index, duration] of [3, 5, 10, 15].entries()) {
+        const res = estimate(evidence.model, { ...base, resolution, duration });
+        expect(res.warnings, `${resolution} ${duration}s`).toEqual([]);
+        expect(res.usd, `${resolution} ${duration}s`).toBeCloseTo(
+          listPrices[index + 1] ?? NaN,
+          9
+        );
+        cells += 1;
+      }
+    }
+    expect(cells).toBe(16);
+
+    for (let duration = 3; duration <= 15; duration++) {
+      for (const [resolution, rate] of [
+        ["480p", 0.04],
+        ["540p", 0.06],
+        ["768p", 0.08],
+        ["1080p", 0.16],
+      ] as const) {
+        const res = estimate(evidence.model, { ...base, resolution, duration });
+        expect(res.warnings, `${resolution} ${duration}s`).toEqual([]);
+        expect(res.usd, `${resolution} ${duration}s`).toBeCloseTo(
+          rate * duration,
+          9
+        );
+      }
+    }
+  });
+
+  it("prices the unvalidated quotes at the catalog defaults they fill in", () => {
+    expect(
+      evidence.unvalidated.map(({ case: label, price }) => [label, price])
+    ).toEqual([
+      ["no image", 0.12],
+      ["no prompt", 0.12],
+      ["empty body", 0.4],
+      ["empty prompt", 0.12],
+      ["unknown field aspect_ratio", 0.12],
+      ["seed -2", 0.12],
+      ["seed 2147483648", 0.12],
+      ["seed 1.5", 0.12],
+      ["enable_prompt_expansion string true", 0.12],
+    ]);
+    for (const {
+      case: label,
+      inputs,
+      price,
+      discounted_price,
+    } of evidence.unvalidated) {
+      expect(discounted_price, label).toBeCloseTo(price * 0.5, 9);
+      expect(estimate(evidence.model, inputs).usd, label).toBeCloseTo(price, 9);
+    }
+  });
+
+  it("fails closed on unpublished resolutions or non-numeric duration", () => {
+    for (const [label, extra] of [
+      ["unpublished 2k resolution", { resolution: "2k" }],
+      ["unpublished 720p resolution", { resolution: "720p" }],
+      ["non-number duration", { duration: "5" }],
+    ] as const) {
+      const res = estimate(evidence.model, { ...base, ...extra });
+      expect(res.usd, label).toBe(0);
+      expect(res.warnings, label).not.toEqual([]);
+    }
+  });
+});

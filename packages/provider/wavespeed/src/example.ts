@@ -419,6 +419,20 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.blackForestLabs.flux3p1Video.referenceToVideo": {
+    "source": "wavespeed/black-forest-labs-flux-3-1-video-reference-to-video",
+    "payload": {
+      "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+      "images": [
+        "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+      ],
+      "resolution": "720p",
+      "duration": 5,
+      "mode": "fast"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.blackForestLabs.flux3p1Video.textToVideo": {
     "source": "wavespeed/black-forest-labs-flux-3-1-video-text-to-video",
     "payload": {

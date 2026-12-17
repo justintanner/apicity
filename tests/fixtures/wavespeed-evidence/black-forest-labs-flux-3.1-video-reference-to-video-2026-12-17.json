@@ -1,0 +1,573 @@
+{
+  "asOf": "2026-12-17",
+  "model": "black-forest-labs/flux-3.1-video/reference-to-video",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/black-forest-labs/flux-3.1-video/reference-to-video",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "aspect_ratio": {
+        "description": "The aspect ratio of the video. Leave empty to let the references decide.",
+        "enum": ["21:9", "2:1", "16:9", "4:3", "1:1", "3:4", "9:16", "9:21"],
+        "type": "string",
+        "x-placeholder": "Select aspect ratio"
+      },
+      "audios": {
+        "description": "Reference audio, such as a voice or a song (up to 2).",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 2,
+        "type": "array",
+        "x-accept": "audio/*",
+        "x-ui-component": "uploaders"
+      },
+      "duration": {
+        "default": 5,
+        "description": "Video length in seconds (5-20).",
+        "maximum": 20,
+        "minimum": 5,
+        "type": "integer",
+        "x-ui-component": "slider"
+      },
+      "images": {
+        "description": "Reference images: characters, products, outfits, places (up to 8 references in total).",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 8,
+        "type": "array",
+        "x-accept": "image/*",
+        "x-ui-component": "uploaders"
+      },
+      "mode": {
+        "default": "quality",
+        "description": "quality for the best result, fast for a lower price and quicker drafts.",
+        "enum": ["quality", "fast"],
+        "type": "string"
+      },
+      "prompt": {
+        "description": "Describe the video and how to use the references, for example \"the woman from image 1 wears the jacket from image 2\".",
+        "type": "string"
+      },
+      "resolution": {
+        "default": "720p",
+        "description": "Resolution of the generated video.",
+        "enum": ["720p", "1080p", "2k", "4k"],
+        "type": "string"
+      },
+      "videos": {
+        "description": "Reference videos for motion or style (up to 3; the first 20 seconds of each are used).",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 3,
+        "type": "array",
+        "x-accept": "video/*",
+        "x-ui-component": "uploaders"
+      }
+    },
+    "required": ["prompt"],
+    "type": "object",
+    "x-order-properties": [
+      "prompt",
+      "images",
+      "videos",
+      "audios",
+      "aspect_ratio",
+      "resolution",
+      "duration",
+      "mode"
+    ]
+  },
+  "pageUrl": "https://wavespeed.ai/models/black-forest-labs/flux-3.1-video/reference-to-video",
+  "page": {
+    "model_uuid": "black-forest-labs/flux-3.1-video/reference-to-video",
+    "base_price": 130000,
+    "min_price": 110000,
+    "discount_rate": 100,
+    "variable_price": true,
+    "price_unit": "second",
+    "price_inputs": ["duration", "mode", "resolution"],
+    "formula_shape": "71c891630444a7f2"
+  },
+  "llmsUrl": "https://wavespeed.ai/models/black-forest-labs/flux-3.1-video/reference-to-video/llms.txt",
+  "llmsPricing": "## Pricing\n\nThe price is per second of video and depends on `resolution` and `mode`; references add no separate charge. A 5-second video costs:\n\n| Resolution | Quality | Fast |\n|------------|--------:|-----:|\n| 720p | $0.65 | $0.55 |\n| 1080p | $1.15 | $1.05 |\n| 2K | $1.50 | $1.40 |\n| 4K | $2.20 | $2.10 |\n\nA 10-second video costs twice as much, a 20-second video four times as much.",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 100,
+  "quotes": [
+    {
+      "case": "minimal recording payload (fast 720p 5 s, one reference image)",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "720p",
+        "duration": 5,
+        "mode": "fast"
+      },
+      "price": 0.55,
+      "discounted_price": 0.55
+    },
+    {
+      "case": "prompt and one image only (defaults: quality 720p 5 s)",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ]
+      },
+      "price": 0.65,
+      "discounted_price": 0.65
+    },
+    {
+      "case": "prompt only, no references (defaults)",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room."
+      },
+      "price": 0.65,
+      "discounted_price": 0.65
+    },
+    {
+      "case": "quality 720p 5 s",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "720p",
+        "duration": 5,
+        "mode": "quality"
+      },
+      "price": 0.65,
+      "discounted_price": 0.65
+    },
+    {
+      "case": "quality 1080p 5 s",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "1080p",
+        "duration": 5,
+        "mode": "quality"
+      },
+      "price": 1.15,
+      "discounted_price": 1.15
+    },
+    {
+      "case": "quality 2k 5 s",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "2k",
+        "duration": 5,
+        "mode": "quality"
+      },
+      "price": 1.5,
+      "discounted_price": 1.5
+    },
+    {
+      "case": "quality 4k 5 s",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "4k",
+        "duration": 5,
+        "mode": "quality"
+      },
+      "price": 2.2,
+      "discounted_price": 2.2
+    },
+    {
+      "case": "fast 1080p 5 s",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "1080p",
+        "duration": 5,
+        "mode": "fast"
+      },
+      "price": 1.05,
+      "discounted_price": 1.05
+    },
+    {
+      "case": "fast 2k 5 s",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "2k",
+        "duration": 5,
+        "mode": "fast"
+      },
+      "price": 1.4,
+      "discounted_price": 1.4
+    },
+    {
+      "case": "fast 4k 5 s",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "4k",
+        "duration": 5,
+        "mode": "fast"
+      },
+      "price": 2.1,
+      "discounted_price": 2.1
+    },
+    {
+      "case": "fast 2k 7 s",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "2k",
+        "duration": 7,
+        "mode": "fast"
+      },
+      "price": 1.96,
+      "discounted_price": 1.96
+    },
+    {
+      "case": "quality 1080p 13 s",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "1080p",
+        "duration": 13,
+        "mode": "quality"
+      },
+      "price": 2.99,
+      "discounted_price": 2.99
+    },
+    {
+      "case": "fast 1080p 20 s",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "1080p",
+        "duration": 20,
+        "mode": "fast"
+      },
+      "price": 4.2,
+      "discounted_price": 4.2
+    },
+    {
+      "case": "quality 4k 20 s",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "4k",
+        "duration": 20,
+        "mode": "quality"
+      },
+      "price": 8.8,
+      "discounted_price": 8.8
+    },
+    {
+      "case": "one 3 s reference video (fast 720p 5 s)",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+        ],
+        "resolution": "720p",
+        "duration": 5,
+        "mode": "fast"
+      },
+      "price": 0.55,
+      "discounted_price": 0.55
+    },
+    {
+      "case": "three reference videos (fast 720p 5 s)",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+        ],
+        "resolution": "720p",
+        "duration": 5,
+        "mode": "fast"
+      },
+      "price": 0.55,
+      "discounted_price": 0.55
+    },
+    {
+      "case": "two reference audios (fast 720p 5 s)",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "audios": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3"
+        ],
+        "resolution": "720p",
+        "duration": 5,
+        "mode": "fast"
+      },
+      "price": 0.55,
+      "discounted_price": 0.55
+    },
+    {
+      "case": "eight reference images (fast 720p 5 s)",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg"
+        ],
+        "resolution": "720p",
+        "duration": 5,
+        "mode": "fast"
+      },
+      "price": 0.55,
+      "discounted_price": 0.55
+    },
+    {
+      "case": "images, videos and audio together (quality 1080p 10 s)",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg"
+        ],
+        "videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4"
+        ],
+        "audios": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3"
+        ],
+        "resolution": "1080p",
+        "duration": 10,
+        "mode": "quality"
+      },
+      "price": 2.3,
+      "discounted_price": 2.3
+    },
+    {
+      "case": "aspect ratio 9:16 (fast 720p 5 s)",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "aspect_ratio": "9:16",
+        "resolution": "720p",
+        "duration": 5,
+        "mode": "fast"
+      },
+      "price": 0.55,
+      "discounted_price": 0.55
+    },
+    {
+      "case": "aspect ratio 21:9 (quality 2k 5 s)",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "aspect_ratio": "21:9",
+        "resolution": "2k",
+        "duration": 5,
+        "mode": "quality"
+      },
+      "price": 1.5,
+      "discounted_price": 1.5
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "empty inputs",
+      "inputs": {},
+      "price": 0.65,
+      "discounted_price": 0.65
+    },
+    {
+      "case": "missing prompt",
+      "inputs": {
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "720p",
+        "duration": 5,
+        "mode": "fast"
+      },
+      "price": 0.55,
+      "discounted_price": 0.55
+    },
+    {
+      "case": "nine reference images (above maxItems 8)",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "720p",
+        "duration": 5,
+        "mode": "fast"
+      },
+      "price": 0.55,
+      "discounted_price": 0.55
+    },
+    {
+      "case": "four reference videos (above maxItems 3)",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4"
+        ],
+        "resolution": "720p",
+        "duration": 5,
+        "mode": "fast"
+      },
+      "price": 0.55,
+      "discounted_price": 0.55
+    },
+    {
+      "case": "three reference audios (above maxItems 2)",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "audios": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3"
+        ],
+        "resolution": "720p",
+        "duration": 5,
+        "mode": "fast"
+      },
+      "price": 0.55,
+      "discounted_price": 0.55
+    },
+    {
+      "case": "aspect ratio 5:4 (off enum)",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "aspect_ratio": "5:4",
+        "resolution": "720p",
+        "duration": 5,
+        "mode": "fast"
+      },
+      "price": 0.55,
+      "discounted_price": 0.55
+    },
+    {
+      "case": "unknown field image",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "resolution": "720p",
+        "duration": 5,
+        "mode": "fast"
+      },
+      "price": 0.55,
+      "discounted_price": 0.55
+    }
+  ],
+  "rejected": [
+    {
+      "case": "duration 4 (below schema minimum)",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 4
+      },
+      "status": 400,
+      "message": "field \"duration\" must be at least 5, got number 4; please send a value within range"
+    },
+    {
+      "case": "duration 21 (above schema maximum)",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 21
+      },
+      "status": 400,
+      "message": "field \"duration\" must be at most 20, got number 21; please send a value within range"
+    },
+    {
+      "case": "duration 6.5 (non-integer)",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 6.5
+      },
+      "status": 400,
+      "message": "field \"duration\" must be an integer, got number 6.5; please send an integer"
+    },
+    {
+      "case": "mode bogus (off enum)",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "mode": "bogus"
+      },
+      "status": 400,
+      "message": "field \"mode\" must be one of [\"quality\", \"fast\"], got string \"bogus\"; please use one of the allowed values"
+    },
+    {
+      "case": "resolution 480p (off enum)",
+      "inputs": {
+        "prompt": "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+        "images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "resolution": "480p"
+      },
+      "status": 400,
+      "message": "field \"resolution\" must be one of [\"720p\", \"1080p\", \"2k\", \"4k\"], got string \"480p\"; please use one of the allowed values"
+    }
+  ],
+  "walletBeforeAndAfterQuotes": [5.843507, 5.843507]
+}

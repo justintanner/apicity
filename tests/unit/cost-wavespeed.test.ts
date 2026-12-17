@@ -5836,3 +5836,138 @@ describe("WaveSpeed FLUX 3.1 Video image-to-video pricing", () => {
     }
   });
 });
+
+describe("WaveSpeed FLUX 3.1 Video reference-to-video pricing", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/black-forest-labs-flux-3.1-video-reference-to-video-2026-12-17.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    page: {
+      base_price: number;
+      min_price: number;
+      discount_rate: number;
+      price_inputs: string[];
+    };
+    llmsPricing: string;
+    quotes: { case: string; inputs: Record<string, unknown>; price: number }[];
+    unvalidated: {
+      case: string;
+      inputs: Record<string, unknown>;
+      price: number;
+    }[];
+  };
+  const base = {
+    prompt:
+      "The cat from image 1 slowly blinks and tilts its head as soft sunlight shifts across the room.",
+    images: [
+      "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+    ],
+  };
+
+  it.each(evidence.quotes)(
+    "matches the list quote for $case",
+    ({ inputs, price }) => {
+      const result = estimate(evidence.model, inputs);
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+    }
+  );
+
+  it("prices the bodies the quote did not validate as the quote did", () => {
+    expect(evidence.unvalidated).toHaveLength(7);
+    for (const row of evidence.unvalidated) {
+      expect(estimate(evidence.model, row.inputs).usd, row.case).toBeCloseTo(
+        row.price,
+        9
+      );
+    }
+    // The empty body quoted the defaults (quality, 720p, 5 s); the rest are
+    // fast 720p 5 s.
+    expect(evidence.unvalidated.map((row) => row.price)).toEqual([
+      0.65, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55,
+    ]);
+  });
+
+  it("charges nothing for references, as llms.txt says", () => {
+    expect(evidence.llmsPricing).toContain("references add no separate charge");
+    const plain = { prompt: base.prompt, resolution: "720p", mode: "fast" };
+    const quoted = new Map(
+      evidence.quotes.map((row) => [row.case, row.price] as const)
+    );
+    expect(quoted.get("prompt only, no references (defaults)")).toBe(0.65);
+    for (const label of [
+      "minimal recording payload (fast 720p 5 s, one reference image)",
+      "one 3 s reference video (fast 720p 5 s)",
+      "three reference videos (fast 720p 5 s)",
+      "two reference audios (fast 720p 5 s)",
+      "eight reference images (fast 720p 5 s)",
+    ]) {
+      expect(quoted.get(label), label).toBe(0.55);
+    }
+    expect(estimate(evidence.model, plain).usd).toBeCloseTo(0.55, 9);
+  });
+
+  it("matches every cell in the llms.txt table across 5 s, 10 s and 20 s", () => {
+    expect(evidence.page.price_inputs).toEqual([
+      "duration",
+      "mode",
+      "resolution",
+    ]);
+    expect(evidence.page.discount_rate).toBe(100);
+    expect(evidence.page.base_price).toBe(130000);
+    expect(evidence.page.min_price).toBe(110000);
+    const lines = evidence.llmsPricing.split("\n");
+    expect(lines).toContain("| Resolution | Quality | Fast |");
+    let cells = 0;
+    for (const [label, resolution] of [
+      ["720p", "720p"],
+      ["1080p", "1080p"],
+      ["2K", "2k"],
+      ["4K", "4k"],
+    ] as const) {
+      const row = lines.find((line) => line.startsWith(`| ${label} |`));
+      const prices = [...(row ?? "").matchAll(/\$([\d.]+)/g)].map((match) =>
+        Number(match[1])
+      );
+      expect(prices, label).toHaveLength(2);
+      const [quality5s, fast5s] = prices;
+      for (const [mode, fiveSec] of [
+        ["quality", quality5s],
+        ["fast", fast5s],
+      ] as const) {
+        for (const [duration, mult] of [
+          [5, 1],
+          [10, 2],
+          [20, 4],
+        ] as const) {
+          expect(
+            estimate(evidence.model, { ...base, resolution, mode, duration })
+              .usd,
+            `${mode} ${resolution} ${duration} s`
+          ).toBeCloseTo((fiveSec ?? NaN) * mult, 9);
+          cells += 1;
+        }
+      }
+    }
+    expect(cells).toBe(24);
+  });
+
+  it("fails closed on invalid mode, resolution or duration", () => {
+    for (const [label, extra] of [
+      ["off-enum resolution", { resolution: "480p" }],
+      ["uppercase resolution", { resolution: "2K" }],
+      ["non-string resolution", { resolution: 720 }],
+      ["off-enum mode", { mode: "turbo" }],
+      ["uppercase mode", { mode: "FAST" }],
+      ["non-string mode", { mode: 1 }],
+      ["non-number duration", { duration: "5" }],
+    ] as const) {
+      const res = estimate(evidence.model, { ...base, ...extra });
+      expect(res.usd, label).toBe(0);
+      expect(res.warnings, label).not.toEqual([]);
+    }
+  });
+});

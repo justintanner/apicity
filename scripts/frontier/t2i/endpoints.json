@@ -95,38 +95,6 @@
       "modelId": "gpt-image-2.5-sunburst"
     }
   ],
-  "GPT Image 2.5 Flare (max)": [
-    {
-      "provider": "fal",
-      "dotPath": "openai.gptImage2p5.flare.textToImage",
-      "pricingKey": "openai/gpt-image-2.5/flare/text-to-image"
-    },
-    {
-      "provider": "kie",
-      "dotPath": "api.v1.jobs.createTask",
-      "modelId": "gpt-image-2-5-flare-text-to-image"
-    },
-    {
-      "provider": "machgen",
-      "dotPath": "api.v0.generate",
-      "modelId": "GPT-Image-2.5-Flare"
-    },
-    {
-      "provider": "openai",
-      "dotPath": "v1.images.generations",
-      "modelId": "gpt-image-2.5-flare"
-    },
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.openai.gptImage2p5Flare.textToImage",
-      "pricingKey": "openai/gpt-image-2.5-flare/text-to-image"
-    },
-    {
-      "provider": "nunchux",
-      "dotPath": "v2.openai.images.generations",
-      "modelId": "gpt-image-2.5-flare"
-    }
-  ],
   "Nano Banana 3": [
     {
       "provider": "fal",
@@ -157,6 +125,38 @@
       "provider": "googleflow",
       "dotPath": "v1.images",
       "modelId": "nano-banana-3"
+    }
+  ],
+  "GPT Image 2.5 Flare (max)": [
+    {
+      "provider": "fal",
+      "dotPath": "openai.gptImage2p5.flare.textToImage",
+      "pricingKey": "openai/gpt-image-2.5/flare/text-to-image"
+    },
+    {
+      "provider": "kie",
+      "dotPath": "api.v1.jobs.createTask",
+      "modelId": "gpt-image-2-5-flare-text-to-image"
+    },
+    {
+      "provider": "machgen",
+      "dotPath": "api.v0.generate",
+      "modelId": "GPT-Image-2.5-Flare"
+    },
+    {
+      "provider": "openai",
+      "dotPath": "v1.images.generations",
+      "modelId": "gpt-image-2.5-flare"
+    },
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.openai.gptImage2p5Flare.textToImage",
+      "pricingKey": "openai/gpt-image-2.5-flare/text-to-image"
+    },
+    {
+      "provider": "nunchux",
+      "dotPath": "v2.openai.images.generations",
+      "modelId": "gpt-image-2.5-flare"
     }
   ],
   "MAI-Image-2.7": [

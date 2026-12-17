@@ -1104,6 +1104,15 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.meta.museVideo2.videoEdit": {
+    "source": "wavespeed/meta-muse-video-2-video-edit",
+    "payload": {
+      "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+      "prompt": "Make @Video1 look like a watercolor painting; keep the motion the same."
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.microsoft.maiImage2p7.edit": {
     "source": "wavespeed/microsoft-mai-image-2-7-edit",
     "payload": {

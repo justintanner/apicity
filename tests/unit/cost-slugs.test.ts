@@ -203,6 +203,12 @@ describe("MODEL_SLUGS", () => {
     expect(
       MODEL_DISPLAY.wavespeed["meta/muse-video-2/reference-to-video"]
     ).toBe(MODEL_DISPLAY.fal["meta/muse-video-2/reference-to-video"]);
+    expect(MODEL_SLUGS.wavespeed["meta/muse-video-2/video-edit"]).toBe(
+      MODEL_SLUGS.fal["meta/muse-video-2/video-to-video"]
+    );
+    expect(MODEL_DISPLAY.wavespeed["meta/muse-video-2/video-edit"]).toBe(
+      MODEL_DISPLAY.fal["meta/muse-video-2/video-to-video"]
+    );
     expect(MODEL_SLUGS.wavespeed["alibaba/happywan/reference-to-video"]).toBe(
       MODEL_SLUGS.fal["alibaba/happy-wan/reference-to-video"]
     );

@@ -3638,4 +3638,28 @@ export const wavespeed: Record<string, ModelPricing> = {
     rates: { "": 0.09 },
     source: source("meta/muse-video-2/reference-to-video", "2026-12-17"),
   },
+  // meta/muse-video-2/video-edit: page base_price 90000 micros, min_price
+  // 180000, discount_rate 100 on 2026-12-17 (formula_shape 413467bcdea11ef4,
+  // price input video only). Its llms.txt bills the source and the edit for
+  // the source's length each, held to 4-30 s, at 0.09 USD per second, and
+  // ignores a fraction of up to 0.1 s past a whole second (10.04 s counts as
+  // 10, 10.20 s as 11). 24 free quotes the same day agreed: 0.72 for the 3.00
+  // and 4.00 s clips, 0.90 for 5.06 s, 1.08 for 5.76 s, 1.44 for 8.04 s, 1.80
+  // for 10.00 s and 5.40 for 30.44 s. Reference images (1 or 20) and audio
+  // clips (1 or 5) add nothing.
+  "meta/muse-video-2/video-edit": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (_p, hints) => {
+      const input = hintInputSeconds(hints);
+      if (input === undefined) return undefined;
+      const whole = Math.floor(input);
+      const billed = input - whole > 0.1 + 1e-9 ? whole + 1 : whole;
+      return 2 * Math.min(30, Math.max(4, billed));
+    },
+    select: [],
+    rates: { "": 0.09 },
+    warn: editedVideoWarn("meta/muse-video-2/video-edit"),
+    source: source("meta/muse-video-2/video-edit", "2026-12-17"),
+  },
 };

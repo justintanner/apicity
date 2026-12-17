@@ -866,6 +866,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
     "meta/muse-video-2/reference-to-video",
   "wavespeed POST api.v3.meta.museVideo2.textToVideo":
     "meta/muse-video-2/text-to-video",
+  "wavespeed POST api.v3.meta.museVideo2.videoEdit":
+    "meta/muse-video-2/video-edit",
   "wavespeed POST api.v3.microsoft.maiImage2p7.edit":
     "microsoft/mai-image-2.7/edit",
   "wavespeed POST api.v3.microsoft.maiImage2p7.textToImage":

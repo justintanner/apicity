@@ -1,0 +1,383 @@
+{
+  "asOf": "2026-12-17",
+  "model": "meta/muse-video-2/video-edit",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/meta/muse-video-2/video-edit",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "prompt": {
+        "description": "Text describing the change and what must stay the same. Refer to the inputs as @Video1, @Image1 ... and @Audio1 ... in the order given.",
+        "maxLength": 10000,
+        "type": "string"
+      },
+      "reference_audios": {
+        "description": "Up to 5 voice or music clips, referred to in the prompt as @Audio1, @Audio2 ... Only the first 30 seconds of each are used.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 5,
+        "type": "array",
+        "x-accept": "audio/*",
+        "x-aliases": ["audios"],
+        "x-ui-component": "uploaders"
+      },
+      "reference_images": {
+        "description": "Up to 20 reference images, for example a new product, outfit or place, referred to in the prompt as @Image1, @Image2 ...",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 20,
+        "type": "array",
+        "x-accept": "image/*",
+        "x-aliases": ["images"],
+        "x-ui-component": "uploaders"
+      },
+      "video": {
+        "description": "The video to edit. The result has the same length in whole seconds, from 4 to 30; only the first 30 seconds are used.",
+        "type": "string",
+        "x-accept": "video/*",
+        "x-ui-component": "uploader"
+      }
+    },
+    "required": ["video", "prompt"],
+    "type": "object",
+    "x-order-properties": [
+      "video",
+      "prompt",
+      "reference_images",
+      "reference_audios"
+    ]
+  },
+  "pageUrl": "https://wavespeed.ai/models/meta/muse-video-2/video-edit",
+  "page": {
+    "model_uuid": "meta/muse-video-2/video-edit",
+    "base_price": 90000,
+    "min_price": 180000,
+    "discount_rate": 100,
+    "variable_price": true,
+    "price_unit": "second",
+    "price_inputs": ["video"],
+    "formula_shape": "413467bcdea11ef4"
+  },
+  "llmsUrl": "https://wavespeed.ai/models/meta/muse-video-2/video-edit/llms.txt",
+  "llmsPricing": "## Pricing\n\nThe source and the edited clip are each billed for the same duration, with a minimum of 4 seconds and a maximum of 30 seconds each. For a 5-second source, you pay for 5 seconds of input and 5 seconds of output. Reference images and audio carry no extra charge.\n\nFor billing, a fraction of up to 0.1 seconds past a whole second is ignored. Larger fractions round up. For example, 10.04 seconds counts as 10 seconds and 10.20 seconds counts as 11 seconds.\n\n| 5 s video | 10 s video | 20 s video | 30 s video |\n| --- | --- | --- | --- |\n| $0.90 | $1.80 | $3.60 | $5.40 |",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 100,
+  "quotes": [
+    {
+      "case": "minimal recording payload (cat clip 3.00 s)",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Make @Video1 look like a watercolor painting; keep the motion the same."
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.72,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "bars clip 4.00 s",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4",
+        "prompt": "Make @Video1 look like a watercolor painting; keep the motion the same."
+      },
+      "inputDurationSeconds": 4.0,
+      "price": 0.72,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "MDN flower 5.06 s (fraction 0.06 ignored)",
+      "inputs": {
+        "video": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+        "prompt": "Make @Video1 look like a watercolor painting; keep the motion the same."
+      },
+      "inputDurationSeconds": 5.06,
+      "price": 0.9,
+      "discounted_price": 0.9
+    },
+    {
+      "case": "samplelib 5.76 s (fraction rounds up)",
+      "inputs": {
+        "video": "https://download.samplelib.com/mp4/sample-5s.mp4",
+        "prompt": "Make @Video1 look like a watercolor painting; keep the motion the same."
+      },
+      "inputDurationSeconds": 5.76,
+      "price": 1.08,
+      "discounted_price": 1.08
+    },
+    {
+      "case": "jump clip 8.04 s (fraction 0.04 ignored)",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+        "prompt": "Make @Video1 look like a watercolor painting; keep the motion the same."
+      },
+      "inputDurationSeconds": 8.04,
+      "price": 1.44,
+      "discounted_price": 1.44
+    },
+    {
+      "case": "Big Buck Bunny 10.00 s",
+      "inputs": {
+        "video": "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
+        "prompt": "Make @Video1 look like a watercolor painting; keep the motion the same."
+      },
+      "inputDurationSeconds": 10.0,
+      "price": 1.8,
+      "discounted_price": 1.8
+    },
+    {
+      "case": "samplelib 30.44 s (held to 30)",
+      "inputs": {
+        "video": "https://download.samplelib.com/mp4/sample-30s.mp4",
+        "prompt": "Make @Video1 look like a watercolor painting; keep the motion the same."
+      },
+      "inputDurationSeconds": 30.44,
+      "price": 5.4,
+      "discounted_price": 5.4
+    },
+    {
+      "case": "cat clip + one reference image",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Put the man in @Image1 next to the cat in @Video1.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg"
+        ]
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.72,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "cat clip + 20 reference images (maxItems)",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Make @Video1 look like a watercolor painting; keep the motion the same.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ]
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.72,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "cat clip + one reference audio",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Make @Video1 look like a watercolor painting; keep the motion the same. @Audio1 plays.",
+        "reference_audios": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3"
+        ]
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.72,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "cat clip + five reference audios (maxItems)",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Make @Video1 look like a watercolor painting; keep the motion the same.",
+        "reference_audios": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3"
+        ]
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.72,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "jump clip + one image + one audio",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+        "prompt": "Make @Video1 look like a watercolor painting; keep the motion the same.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg"
+        ],
+        "reference_audios": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3"
+        ]
+      },
+      "inputDurationSeconds": 8.04,
+      "price": 1.44,
+      "discounted_price": 1.44
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "no video (required)",
+      "inputs": {
+        "prompt": "Make @Video1 look like a watercolor painting; keep the motion the same."
+      },
+      "price": 0.72,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "empty body",
+      "inputs": {},
+      "price": 0.72,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "image URL as video",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+        "prompt": "Make @Video1 look like a watercolor painting; keep the motion the same."
+      },
+      "price": 0.72,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "audio URL as video (dialog.mp3)",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+        "prompt": "Make @Video1 look like a watercolor painting; keep the motion the same."
+      },
+      "inputDurationSeconds": 5.95,
+      "price": 1.08,
+      "discounted_price": 1.08
+    },
+    {
+      "case": "cat clip, no prompt (required)",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.72,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "cat clip, empty prompt",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": ""
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.72,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "cat clip, prompt 10001 chars (over maxLength 10000)",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+      },
+      "inputDurationSeconds": 3.0,
+      "promptRepeat": {
+        "char": "a",
+        "count": 10001
+      },
+      "price": 0.72,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "cat clip, 21 reference images (over maxItems 20)",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Make @Video1 look like a watercolor painting; keep the motion the same.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ]
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.72,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "cat clip, six reference audios (over maxItems 5)",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Make @Video1 look like a watercolor painting; keep the motion the same.",
+        "reference_audios": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3"
+        ]
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.72,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "cat clip, unknown field duration 10",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Make @Video1 look like a watercolor painting; keep the motion the same.",
+        "duration": 10
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.72,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "cat clip, unknown field aspect_ratio 9:16",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "prompt": "Make @Video1 look like a watercolor painting; keep the motion the same.",
+        "aspect_ratio": "9:16"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.72,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "jump clip, unknown field resolution 1080p",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+        "prompt": "Make @Video1 look like a watercolor painting; keep the motion the same.",
+        "resolution": "1080p"
+      },
+      "inputDurationSeconds": 8.04,
+      "price": 1.44,
+      "discounted_price": 1.44
+    }
+  ],
+  "rejected": [],
+  "walletBeforeAndAfterQuotes": [1.496507, 1.496507]
+}

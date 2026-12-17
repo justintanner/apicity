@@ -11624,3 +11624,147 @@ describe("WaveSpeed Muse Video 2 reference-to-video", () => {
     }
   });
 });
+
+describe("WaveSpeed Muse Video 2 video-edit", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.meta.museVideo2
+    .videoEdit.schema;
+  interface Quote {
+    case: string;
+    inputs: Record<string, unknown>;
+    promptRepeat?: { char: string; count: number };
+  }
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/meta-muse-video-2-video-edit-2026-12-17.json",
+      "utf8"
+    )
+  ) as {
+    request_schema: {
+      required: string[];
+      additionalProperties: boolean;
+      "x-order-properties": string[];
+      properties: {
+        video: { description: string };
+        prompt: { maxLength: number };
+        reference_images: { maxItems: number };
+        reference_audios: { maxItems: number };
+      };
+    };
+    quotes: Quote[];
+    unvalidated: Quote[];
+    rejected: Quote[];
+  };
+  const catalog = evidence.request_schema;
+  const input = {
+    video:
+      "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+    prompt:
+      "Make @Video1 look like a watercolor painting; keep the motion the same.",
+  };
+  // The fixture stores a long probe prompt as a repeated character.
+  const body = ({ inputs, promptRepeat }: Quote) =>
+    promptRepeat
+      ? { ...inputs, prompt: promptRepeat.char.repeat(promptRepeat.count) }
+      : inputs;
+
+  it("matches the published fields, order and bounds", () => {
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect([...(z.toJSONSchema(schema).required ?? [])].sort()).toEqual(
+      [...catalog.required].sort()
+    );
+    expect(schema.parse(input)).toEqual(input);
+    const json = z.toJSONSchema(schema) as {
+      properties: Record<string, { maxLength?: number; maxItems?: number }>;
+    };
+    expect(json.properties.prompt?.maxLength).toBe(
+      catalog.properties.prompt.maxLength
+    );
+    expect(json.properties.reference_images?.maxItems).toBe(
+      catalog.properties.reference_images.maxItems
+    );
+    expect(json.properties.reference_audios?.maxItems).toBe(
+      catalog.properties.reference_audios.maxItems
+    );
+    // The edit keeps the source's length: WaveSpeed publishes no duration,
+    // aspect ratio or resolution for this model.
+    for (const key of ["duration", "aspect_ratio", "resolution"]) {
+      expect(Object.keys(catalog.properties)).not.toContain(key);
+      expect(Object.keys(schema.shape)).not.toContain(key);
+    }
+    expect(catalog.properties.video.description).toContain("to edit");
+    expect(schema.shape.video.description).toContain("to edit");
+  });
+
+  it("accepts every quoted request; the quote refused none", () => {
+    expect(evidence.quotes).toHaveLength(12);
+    for (const quote of evidence.quotes) {
+      expect(schema.safeParse(body(quote)).success, quote.case).toBe(true);
+    }
+    expect(evidence.rejected).toEqual([]);
+  });
+
+  it("handles what the quote prices without checking", () => {
+    // The quote validates nothing here: it priced a missing video, an empty
+    // body, an image or an audio file as the video, a missing, empty or
+    // over-long prompt, reference lists over the published limits and fields
+    // this model does not take. The published schema requires video and
+    // prompt, bounds the prompt from above only, caps the lists and allows no
+    // other fields.
+    expect(evidence.unvalidated.map(({ case: label }) => label)).toEqual([
+      "no video (required)",
+      "empty body",
+      "image URL as video",
+      "audio URL as video (dialog.mp3)",
+      "cat clip, no prompt (required)",
+      "cat clip, empty prompt",
+      "cat clip, prompt 10001 chars (over maxLength 10000)",
+      "cat clip, 21 reference images (over maxItems 20)",
+      "cat clip, six reference audios (over maxItems 5)",
+      "cat clip, unknown field duration 10",
+      "cat clip, unknown field aspect_ratio 9:16",
+      "jump clip, unknown field resolution 1080p",
+    ]);
+    const [
+      noVideo,
+      empty,
+      imageAsVideo,
+      audioAsVideo,
+      noPrompt,
+      emptyPrompt,
+      longPrompt,
+      tooManyImages,
+      tooManyAudios,
+      duration,
+      aspectRatio,
+      resolution,
+    ] = evidence.unvalidated;
+    for (const refused of [
+      noVideo,
+      empty,
+      noPrompt,
+      tooManyImages,
+      tooManyAudios,
+    ]) {
+      expect(schema.safeParse(refused?.inputs).success, refused?.case).toBe(
+        false
+      );
+    }
+    expect(longPrompt && body(longPrompt).prompt).toHaveLength(10001);
+    expect(longPrompt && schema.safeParse(body(longPrompt)).success).toBe(
+      false
+    );
+    // A URL is a URL: the schema cannot tell an image or audio file from a
+    // video, and the prompt has no published minimum length.
+    for (const accepted of [imageAsVideo, audioAsVideo, emptyPrompt]) {
+      expect(schema.safeParse(accepted?.inputs).success, accepted?.case).toBe(
+        true
+      );
+    }
+    expect(catalog.additionalProperties).toBe(false);
+    expect(schema.parse(duration?.inputs)).not.toHaveProperty("duration");
+    expect(schema.parse(aspectRatio?.inputs)).not.toHaveProperty(
+      "aspect_ratio"
+    );
+    expect(schema.parse(resolution?.inputs)).not.toHaveProperty("resolution");
+  });
+});

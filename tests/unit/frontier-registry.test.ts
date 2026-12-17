@@ -4368,7 +4368,7 @@ describe("frontier generated registry", () => {
     );
     expect(doc).toContain("leaderboard\nexists.");
     expect(doc).toContain("image-to-video),\ncaptured 2026-12-17");
-    expect(doc).toContain("text-to-image),\ncaptured 2026-12-15");
+    expect(doc).toContain("text-to-image),\ncaptured 2026-12-17");
     expect(doc).toContain("editing),\ncaptured 2026-12-15");
     expect(doc).toContain("text-to-video),\ncaptured 2026-12-17");
     expect(doc).toContain("video-editing),\ncaptured 2026-12-17");

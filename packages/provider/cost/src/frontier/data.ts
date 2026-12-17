@@ -14,7 +14,7 @@ export const FRONTIER_TYPES = [
     aliases: [],
     leaderboardId: "AA-Image-T2I v2.1",
     sourceUrl: "https://artificialanalysis.ai/image/leaderboard/text-to-image",
-    capturedOn: "2026-12-15",
+    capturedOn: "2026-12-17",
     methodology:
       "Models are ranked using an Elo rating system derived from blind comparisons judged by our validated private evaluators.",
     derived: false,
@@ -224,7 +224,7 @@ export const FRONTIER = {
   t2i: {
     leaderboardId: "AA-Image-T2I v2.1",
     sourceUrl: "https://artificialanalysis.ai/image/leaderboard/text-to-image",
-    capturedOn: "2026-12-15",
+    capturedOn: "2026-12-17",
     methodology:
       "Models are ranked using an Elo rating system derived from blind comparisons judged by our validated private evaluators.",
     metric: {
@@ -352,45 +352,6 @@ export const FRONTIER = {
       },
       {
         rank: 4,
-        model: "GPT Image 2.5 Flare (max)",
-        creator: "OpenAI",
-        score: 1212,
-        elo: 1212,
-        endpoints: [
-          {
-            provider: "fal",
-            dotPath: "openai.gptImage2p5.flare.textToImage",
-            pricingKey: "openai/gpt-image-2.5/flare/text-to-image",
-          },
-          {
-            provider: "kie",
-            dotPath: "api.v1.jobs.createTask",
-            modelId: "gpt-image-2-5-flare-text-to-image",
-          },
-          {
-            provider: "machgen",
-            dotPath: "api.v0.generate",
-            modelId: "GPT-Image-2.5-Flare",
-          },
-          {
-            provider: "openai",
-            dotPath: "v1.images.generations",
-            modelId: "gpt-image-2.5-flare",
-          },
-          {
-            provider: "wavespeed",
-            dotPath: "api.v3.openai.gptImage2p5Flare.textToImage",
-            pricingKey: "openai/gpt-image-2.5-flare/text-to-image",
-          },
-          {
-            provider: "nunchux",
-            dotPath: "v2.openai.images.generations",
-            modelId: "gpt-image-2.5-flare",
-          },
-        ],
-      },
-      {
-        rank: 5,
         model: "Nano Banana 3",
         creator: "Google",
         score: 1212,
@@ -426,6 +387,45 @@ export const FRONTIER = {
             provider: "googleflow",
             dotPath: "v1.images",
             modelId: "nano-banana-3",
+          },
+        ],
+      },
+      {
+        rank: 5,
+        model: "GPT Image 2.5 Flare (max)",
+        creator: "OpenAI",
+        score: 1212,
+        elo: 1212,
+        endpoints: [
+          {
+            provider: "fal",
+            dotPath: "openai.gptImage2p5.flare.textToImage",
+            pricingKey: "openai/gpt-image-2.5/flare/text-to-image",
+          },
+          {
+            provider: "kie",
+            dotPath: "api.v1.jobs.createTask",
+            modelId: "gpt-image-2-5-flare-text-to-image",
+          },
+          {
+            provider: "machgen",
+            dotPath: "api.v0.generate",
+            modelId: "GPT-Image-2.5-Flare",
+          },
+          {
+            provider: "openai",
+            dotPath: "v1.images.generations",
+            modelId: "gpt-image-2.5-flare",
+          },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.openai.gptImage2p5Flare.textToImage",
+            pricingKey: "openai/gpt-image-2.5-flare/text-to-image",
+          },
+          {
+            provider: "nunchux",
+            dotPath: "v2.openai.images.generations",
+            modelId: "gpt-image-2.5-flare",
           },
         ],
       },
@@ -497,8 +497,8 @@ export const FRONTIER = {
         rank: 8,
         model: "FLUX 3.1 Image (Fast)",
         creator: "Black Forest Labs",
-        score: 1186,
-        elo: 1186,
+        score: 1185,
+        elo: 1185,
         endpoints: [
           {
             provider: "fal",

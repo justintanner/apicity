@@ -6936,6 +6936,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
   ...rows(
     "wavespeed",
     {
+      kind: "metered",
+      unit: "seconds",
+      source: {
+        url: "https://wavespeed.ai/models/minimax/h3-lite/text-to-video",
+        asOf: "2026-12-17",
+      },
+    },
+    ["POST api.v3.minimax.h3Lite.textToVideo"]
+  ),
+  ...rows(
+    "wavespeed",
+    {
       kind: "followup",
       reason:
         "Result poll; billed on the submit it follows. Free POST /api/v3/billings/search states the charge but has no apicity endpoint.",

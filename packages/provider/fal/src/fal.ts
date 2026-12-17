@@ -264,6 +264,8 @@ import {
   FalKreaV3TextToImageRequest,
   FalMetaMuseImageTextToImageResponse,
   FalMetaMuseImageTextToImageRequest,
+  FalMetaMuseVideo2TextToVideoResponse,
+  FalMetaMuseVideo2TextToVideoRequest,
   FalElevenlabsMusicV2p5Response,
   FalElevenlabsMusicV2p5Request,
   FalBriaFiboGen1p5TextToImageResponse,
@@ -805,6 +807,7 @@ import {
   FalKreaV3EditRequestSchema,
   FalKreaV3TextToImageRequestSchema,
   FalMetaMuseImageTextToImageRequestSchema,
+  FalMetaMuseVideo2TextToVideoRequestSchema,
   FalElevenlabsMusicV2p5RequestSchema,
   FalBriaFiboGen1p5TextToImageRequestSchema,
   FalBriaFibo2EditRequestSchema,
@@ -4002,6 +4005,18 @@ export function createFal(opts: FalOptions): FalProvider {
     base: runBaseURL,
   });
 
+  // POST https://fal.run/meta/muse-video-2/text-to-video
+  // Docs: https://fal.ai/models/meta/muse-video-2/text-to-video/api
+  const metaMuseVideo2TextToVideo = jsonBody<
+    FalMetaMuseVideo2TextToVideoRequest,
+    FalMetaMuseVideo2TextToVideoResponse
+  >(
+    "POST",
+    "/meta/muse-video-2/text-to-video",
+    FalMetaMuseVideo2TextToVideoRequestSchema,
+    { base: runBaseURL }
+  );
+
   // POST https://fal.run/meta/muse-video-2/video-to-video
   // Docs: https://fal.ai/models/meta/muse-video-2/video-to-video/api
   const metaMuseVideo2VideoToVideo = jsonBody<
@@ -5857,6 +5872,9 @@ export function createFal(opts: FalOptions): FalProvider {
         textToImage: metaMuseImageTextToImage,
       },
       museVideo2: {
+        // POST https://fal.run/meta/muse-video-2/text-to-video
+        // Docs: https://fal.ai/models/meta/muse-video-2/text-to-video/api
+        textToVideo: metaMuseVideo2TextToVideo,
         // POST https://fal.run/meta/muse-video-2/video-to-video
         // Docs: https://fal.ai/models/meta/muse-video-2/video-to-video/api
         videoToVideo: metaMuseVideo2VideoToVideo,

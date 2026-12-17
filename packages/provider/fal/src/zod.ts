@@ -10517,6 +10517,55 @@ export type FalMetaMuseVideo2VideoToVideoParsedRequest = z.output<
   typeof FalMetaMuseVideo2VideoToVideoRequestSchema
 >;
 
+// ---------------------------------------------------------------------------
+// Meta Muse Video 2 text-to-video
+// ---------------------------------------------------------------------------
+
+const MuseVideo2AspectRatioSchema = z.enum([
+  "16:9",
+  "9:16",
+  "1:1",
+  "4:3",
+  "3:4",
+  "21:9",
+]);
+
+// Pinned to the live queue OpenAPI read on 2026-12-17
+// (sha256 b4bc8bb1c0d27d897e446644177c8d14c801b7ca657a20655581465c85c8f293).
+// Field order follows x-fal-order-properties. Five free 422 probes the same
+// day confirmed prompt minLength 1 / maxLength 10000, integer duration 4-30,
+// resolution "720p", and the six aspect_ratio values.
+// Docs: https://fal.ai/models/meta/muse-video-2/text-to-video/api
+export const FalMetaMuseVideo2TextToVideoRequestSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .max(10000)
+    .describe("Text prompt describing the video to generate."),
+  duration: z
+    .number()
+    .int()
+    .min(4)
+    .max(30)
+    .default(5)
+    .describe("Video duration in seconds."),
+  resolution: z
+    .enum(["720p"])
+    .default("720p")
+    .describe("Resolution of the generated video."),
+  aspect_ratio: MuseVideo2AspectRatioSchema.default("16:9").describe(
+    "Aspect ratio of the generated video."
+  ),
+});
+export type FalMetaMuseVideo2TextToVideoRequest = z.input<
+  typeof FalMetaMuseVideo2TextToVideoRequestSchema
+>;
+export type FalMetaMuseVideo2TextToVideoRequestInput =
+  FalMetaMuseVideo2TextToVideoRequest;
+export type FalMetaMuseVideo2TextToVideoParsedRequest = z.output<
+  typeof FalMetaMuseVideo2TextToVideoRequestSchema
+>;
+
 const FalKreaV3EditImageSizeSchema = z.object({
   width: z
     .number()
@@ -22947,6 +22996,7 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "krea/v3/edit": FalKreaV3EditRequestSchema,
   "krea/v3/text-to-image": FalKreaV3TextToImageRequestSchema,
   "meta/muse-image/text-to-image": FalMetaMuseImageTextToImageRequestSchema,
+  "meta/muse-video-2/text-to-video": FalMetaMuseVideo2TextToVideoRequestSchema,
   "meta/muse-video-2/video-to-video":
     FalMetaMuseVideo2VideoToVideoRequestSchema,
   "elevenlabs/music/v2.5": FalElevenlabsMusicV2p5RequestSchema,

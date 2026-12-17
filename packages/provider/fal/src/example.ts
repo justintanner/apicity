@@ -2488,6 +2488,16 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST meta.museVideo2.textToVideo": {
+    "source": "fal/meta-muse-video-2-text-to-video",
+    "payload": {
+      "prompt": "A cat slowly blinks.",
+      "duration": 4,
+      "resolution": "720p"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST meta.museVideo2.videoToVideo": {
     "source": "fal/meta-muse-video-2-video-to-video",
     "payload": {

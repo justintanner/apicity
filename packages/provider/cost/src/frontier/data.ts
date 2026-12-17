@@ -46,7 +46,7 @@ export const FRONTIER_TYPES = [
     aliases: [],
     leaderboardId: "AA-Video-T2V v2.1",
     sourceUrl: "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-    capturedOn: "2026-12-15",
+    capturedOn: "2026-12-17",
     methodology: "Elo from blind comparisons by validated private evaluators.",
     derived: false,
     metric: {
@@ -92,7 +92,7 @@ export const FRONTIER_TYPES = [
     aliases: [],
     leaderboardId: "",
     sourceUrl: "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-    capturedOn: "2026-12-15",
+    capturedOn: "2026-12-17",
     methodology:
       "Derived: models from the text-to-video and image-to-video top 10 with a reference-to-video endpoint, ordered by the better of their two Elos; Artificial Analysis publishes no reference-to-video leaderboard.",
     derived: true,
@@ -918,7 +918,7 @@ export const FRONTIER = {
   t2v: {
     leaderboardId: "AA-Video-T2V v2.1",
     sourceUrl: "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-    capturedOn: "2026-12-15",
+    capturedOn: "2026-12-17",
     methodology: "Elo from blind comparisons by validated private evaluators.",
     metric: {
       key: "elo",
@@ -928,6 +928,21 @@ export const FRONTIER = {
     entries: [
       {
         rank: 1,
+        model: "Muse Video 2 (720p)",
+        creator: "Meta",
+        score: 1260,
+        elo: 1260,
+        endpoints: [
+          {
+            provider: "fal",
+            dotPath: "meta.museVideo2.textToVideo",
+            pricingKey: "meta/muse-video-2/text-to-video",
+            note: "List rate is $0.08/s at 720p (4-30 s, audio included). The model page offers 50% off until 2027-01-01 ($0.04/s).",
+          },
+        ],
+      },
+      {
+        rank: 2,
         model: "PixVerse V7",
         creator: "PixVerse",
         score: 1209,
@@ -952,7 +967,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 2,
+        rank: 3,
         model: "HappyWan",
         creator: "Alibaba",
         score: 1197,
@@ -1012,7 +1027,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 3,
+        rank: 4,
         model: "Agnes Video 3.0 Preview",
         creator: "Sapiens AI",
         score: 1174,
@@ -1026,7 +1041,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 4,
+        rank: 5,
         model: "Utopai X",
         creator: "Utopai Studios",
         score: 1171,
@@ -1034,7 +1049,7 @@ export const FRONTIER = {
         endpoints: [],
       },
       {
-        rank: 5,
+        rank: 6,
         model: "Wan 3.0",
         creator: "Alibaba",
         score: 1169,
@@ -1099,7 +1114,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 6,
+        rank: 7,
         model: "MiniMax H3 (768p)",
         creator: "MiniMax",
         score: 1161,
@@ -1157,7 +1172,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 7,
+        rank: 8,
         model: "Hyperflow H3",
         creator: "Video Rebirth",
         score: 1156,
@@ -1173,7 +1188,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 8,
+        rank: 9,
         model: "Dreamina Seedance 2.5",
         creator: "ByteDance Seed",
         score: 1151,
@@ -1212,7 +1227,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 9,
+        rank: 10,
         model: "FLUX 3 Max",
         creator: "Fal",
         score: 1149,
@@ -1222,25 +1237,6 @@ export const FRONTIER = {
             provider: "fal",
             dotPath: "blackforestlabs.flux3Max.textToVideo",
             pricingKey: "blackforestlabs/flux-3-max/text-to-video",
-          },
-        ],
-      },
-      {
-        rank: 10,
-        model: "MAGI-2",
-        creator: "Sand.ai",
-        score: 1149,
-        elo: 1149,
-        endpoints: [
-          {
-            provider: "wavespeed",
-            dotPath: "api.v3.sandAi.magi2.textToVideo",
-            pricingKey: "sand-ai/magi-2/text-to-video",
-          },
-          {
-            provider: "fal",
-            dotPath: "sandAi.magi2.textToVideo",
-            pricingKey: "sand-ai/magi-2/text-to-video",
           },
         ],
       },
@@ -1936,7 +1932,7 @@ export const FRONTIER = {
   r2v: {
     leaderboardId: "",
     sourceUrl: "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-    capturedOn: "2026-12-15",
+    capturedOn: "2026-12-17",
     methodology:
       "Derived: models from the text-to-video and image-to-video top 10 with a reference-to-video endpoint, ordered by the better of their two Elos; Artificial Analysis publishes no reference-to-video leaderboard.",
     metric: {

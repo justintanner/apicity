@@ -12,8 +12,11 @@
  * so both scripts run with plain `node` (>= 20) from a fresh clone with
  * nothing installed.
  *
- * Command execution (`run`) and sleeping (`sleep`) are injected so unit tests
- * never call npm, gh, or the network and never sleep.
+ * Command execution (`run`), sleeping (`sleep`), and the output sink (`sink`)
+ * are injected so unit tests never call npm, gh, or the network, never sleep,
+ * and can see each line at the moment it is logged. Every logged line goes to
+ * the sink at once (stdout, or stderr for an error) and is also returned in
+ * `result.lines`.
  *
  * Output shape of `npm trust list <pkg> --json` (verified directly against
  * npm@11.21.3 and npm@12.2.3 source in `lib/commands/trust/list.js`,
@@ -87,6 +90,9 @@ export const ROW_RESULT = Object.freeze({
 export const FORTY_EIGHT_HOUR_NOTICE =
   "A newly created trusted publisher expires unless a release publishes through it within 48 hours (2 days).";
 
+export const TWO_FACTOR_SKIP_NOTICE =
+  'At its first two-factor prompt in this run, tick "Skip two-factor authentication for the next 5 minutes" so the following npm commands run without another prompt. If the run outlasts the 5 minutes, npm asks again.';
+
 /** Default child-process runner for the operator CLI entrypoints. */
 export function createDefaultRunner() {
   return function runCommand(command, args, options = {}) {
@@ -107,10 +113,11 @@ export function createDefaultRunner() {
           });
         });
 
-        child.on("close", (code) => {
+        child.on("close", (code, signal) => {
           resolve({
             ok: code === 0,
             code: code ?? 1,
+            signal: signal ?? null,
             stdout: "",
             stderr: "",
             notFound: false,
@@ -130,9 +137,12 @@ export function createDefaultRunner() {
         },
         (error, stdout, stderr) => {
           if (error) {
+            // A run killed at the 180 s limit has `error.code === null`,
+            // `error.signal === "SIGTERM"`, and often empty stderr.
             resolve({
               ok: false,
               code: error.code ?? 1,
+              signal: error.signal ?? null,
               stdout: String(stdout ?? ""),
               stderr: String(stderr ?? error.message ?? ""),
               notFound: error.code === "ENOENT",
@@ -153,6 +163,37 @@ export function createDefaultRunner() {
   };
 }
 
+/**
+ * Default output sink for the operator CLI entrypoints: writes each line the
+ * moment it is logged, to stderr for an error line and to stdout otherwise.
+ */
+export function createDefaultSink() {
+  return function writeLine(line, stream) {
+    (stream === "stderr" ? process.stderr : process.stdout).write(`${line}\n`);
+  };
+}
+
+/**
+ * The sink when none is injected: lines are only returned in `result.lines`.
+ *
+ * @type {(line: string, stream: "stdout" | "stderr") => void}
+ */
+const discardLine = () => {};
+
+/**
+ * Collect logged lines for the result and hand each one to the sink at once.
+ * `log` is for progress and information (stdout); `logError` is for a line
+ * that reports a failure (stderr).
+ */
+function createLogger(sink) {
+  const lines = [];
+  const emit = (stream) => (line) => {
+    lines.push(line);
+    sink(line, stream);
+  };
+  return { lines, log: emit("stdout"), logError: emit("stderr") };
+}
+
 function quote(value) {
   return JSON.stringify(String(value).slice(0, 120));
 }
@@ -163,6 +204,35 @@ function firstLine(text) {
     .split(/\r?\n/)[0]
     ?.trim()
     .slice(0, 200);
+}
+
+/**
+ * The first `npm error` line of a failed npm run (npm 11 prefixes its error
+ * lines with it; notices and warnings can come first), else the first line of
+ * stderr or stdout, else a description of how the run ended.
+ */
+function failureDetail(result, what) {
+  const stderr = String(result?.stderr ?? "");
+  const errorLine = stderr
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .find((line) => /^npm (error|ERR!)\s/.test(line));
+
+  if (errorLine) {
+    return errorLine.slice(0, 200);
+  }
+
+  const any = firstLine(stderr) || firstLine(result?.stdout);
+
+  if (any) {
+    return any;
+  }
+
+  if (result?.signal) {
+    return `${what} was stopped by ${result.signal} with no output (a run past the 180 s limit ends this way)`;
+  }
+
+  return `${what} failed with exit code ${result?.code ?? "unknown"} and no output`;
 }
 
 /** Validate a single `@apicity/<lowercase-kebab>` package name. */
@@ -737,40 +807,90 @@ function isEotpFailure(result) {
   return /\bEOTP\b|one-time pass|two-factor/i.test(combined);
 }
 
-function isTransientRegistryError(result) {
-  const combined = `${result?.stderr ?? ""}\n${result?.stdout ?? ""}`;
-  if (/\bE404\b|404\s+Not\s+Found|is not in this registry/i.test(combined)) {
-    return false;
+/** True when `line` names `name` itself (raw or URL-escaped), not a longer name. */
+function lineNamesPackage(line, name) {
+  const lower = line.toLowerCase();
+
+  for (const form of [name, name.replace("/", "%2f")]) {
+    let from = 0;
+
+    for (;;) {
+      const at = lower.indexOf(form, from);
+
+      if (at === -1) {
+        break;
+      }
+
+      if (!/[a-z0-9._-]/.test(lower[at + form.length] ?? "")) {
+        return true;
+      }
+
+      from = at + 1;
+    }
   }
-  return /\b(ENOTFOUND|EAI_AGAIN|ECONNREFUSED|ECONNRESET|ETIMEDOUT|E500|E502|E503|E504|E429|E401|E403)\b/i.test(
-    combined
-  );
+
+  return false;
 }
 
-/** Check whether a package exists on npm via `npm view <name> version`. */
+/**
+ * A positive not-found answer of the registry for `name`, in the shape
+ * npm@11.21.3 prints for `npm view <name> version` (exit 1, from
+ * `lib/utils/error-message.js`):
+ *
+ *   npm error code E404
+ *   npm error 404 Not Found - GET https://registry.npmjs.org/@apicity%2f<x> - Not found
+ *   npm error 404  The requested resource '@apicity/<x>@*' could not be found or you do not have permission to access it.
+ *
+ * Both the code `E404` and a 404 line that names this package are required:
+ * an E404 for anything else (for example `npx` failing to fetch
+ * `npm@11.21.3`) is not an answer about this package.
+ */
+export function isPackageNotFound(result, name) {
+  if (result?.ok) {
+    return false;
+  }
+
+  const text = `${result?.stderr ?? ""}\n${result?.stdout ?? ""}`;
+
+  if (!/\bE404\b/.test(text)) {
+    return false;
+  }
+
+  return text
+    .split(/\r?\n/)
+    .some((line) => /\b404\b/.test(line) && lineNamesPackage(line, name));
+}
+
+/**
+ * Check whether a package exists on npm via `npm view <name> version`.
+ *
+ * - `present`: exit 0 with a version.
+ * - `missing`: ONLY a positive not-found answer (see `isPackageNotFound`).
+ * - `error`: everything else, fail closed: any other error code, empty
+ *   stderr, a run killed at the time limit, npm not found, or exit 0 with an
+ *   empty answer. A caller never publishes on `error`.
+ */
 export async function checkPackageOnNpm(run, npmTool, name) {
   const call = npmCall(npmTool, ["view", name, "version"]);
   const result = await run(call.command, call.args);
+  const what = `\`${formatCommand(call.command, call.args)}\``;
 
   if (result?.ok) {
     const version = String(result.stdout ?? "").trim();
     if (version !== "") {
       return { status: "present", version };
     }
-    return { status: "missing", detail: "" };
-  }
-
-  if (isTransientRegistryError(result)) {
     return {
       status: "error",
-      detail:
-        firstLine(result?.stderr) ||
-        firstLine(result?.stdout) ||
-        "registry check failed",
+      detail: `${what} exited 0 with an empty answer`,
     };
   }
 
-  return { status: "missing", detail: "" };
+  if (isPackageNotFound(result, name)) {
+    return { status: "missing", detail: failureDetail(result, what) };
+  }
+
+  return { status: "error", detail: failureDetail(result, what) };
 }
 
 /**
@@ -809,10 +929,7 @@ async function readTrustList(
     return {
       ok: false,
       kind: "failed",
-      detail:
-        firstLine(result?.stderr) ||
-        firstLine(result?.stdout) ||
-        "npm trust list failed",
+      detail: failureDetail(result, `npm trust list ${name}`),
     };
   }
 
@@ -864,9 +981,12 @@ async function configureAndVerifyPackages({
   log,
 }) {
   const states = new Map();
+  const step = (index, name, text) =>
+    log(`[${index + 1}/${names.length}] ${name}: ${text}`);
 
-  for (const name of names) {
+  for (const [index, name] of names.entries()) {
     if (!skipRegistryCheck) {
+      step(index, name, "checking the registry (npm view)");
       const reg = await checkPackageOnNpm(run, npmTool, name);
 
       if (reg.status === "missing") {
@@ -888,6 +1008,7 @@ async function configureAndVerifyPackages({
       }
     }
 
+    step(index, name, "reading its trusted publishers (npm trust list)");
     const before = await readTrustList(run, npmTool, name, {
       interactiveTty,
       log,
@@ -938,6 +1059,11 @@ async function configureAndVerifyPackages({
       let revokeFailed = null;
 
       for (const cfg of before.configs) {
+        step(
+          index,
+          name,
+          `revoking the stored publisher ${cfg.id} (npm trust revoke)`
+        );
         const revokeCall = npmCall(npmTool, buildTrustRevokeArgs(name, cfg.id));
         const revokeRes = await run(revokeCall.command, revokeCall.args, {
           interactive: true,
@@ -963,6 +1089,7 @@ async function configureAndVerifyPackages({
       }
     }
 
+    step(index, name, "creating the trusted publisher (npm trust github)");
     const createCall = npmCall(npmTool, buildTrustGithubArgs(name));
     const createRes = await run(createCall.command, createCall.args, {
       interactive: true,
@@ -991,7 +1118,7 @@ async function configureAndVerifyPackages({
   // Read-back pass after the loop: verify every package on npm field-by-field.
   const rows = [];
 
-  for (const name of names) {
+  for (const [index, name] of names.entries()) {
     const state = states.get(name);
 
     if (state.phase === "done") {
@@ -999,6 +1126,7 @@ async function configureAndVerifyPackages({
       continue;
     }
 
+    step(index, name, "reading back its trusted publisher (npm trust list)");
     const after = await readTrustList(run, npmTool, name, {
       interactiveTty,
       log,
@@ -1218,9 +1346,9 @@ export async function runTrustSetup({
   run,
   sleep,
   interactiveTty = false,
+  sink = discardLine,
 }) {
-  const lines = [];
-  const log = (line) => lines.push(line);
+  const { lines, log, logError } = createLogger(sink);
 
   const parsed = parseTrustSetupArgs(argv);
 
@@ -1229,7 +1357,7 @@ export async function runTrustSetup({
   }
 
   if (parsed.error) {
-    log(`Error: ${parsed.error}`);
+    logError(`Error: ${parsed.error}`);
     return { exitCode: OPERATOR_EXIT.USAGE, lines, rows: [] };
   }
 
@@ -1239,7 +1367,7 @@ export async function runTrustSetup({
     try {
       names = readPublishablePackages(repoRoot).map((pkg) => pkg.name);
     } catch (error) {
-      log(
+      logError(
         `Error: could not read workspace packages from ${repoRoot}: ${error instanceof Error ? error.message : String(error)}`
       );
       return { exitCode: OPERATOR_EXIT.PRECONDITION, lines, rows: [] };
@@ -1247,14 +1375,14 @@ export async function runTrustSetup({
   }
 
   if (names.length === 0) {
-    log("Error: no publishable @apicity packages found.");
+    logError("Error: no publishable @apicity packages found.");
     return { exitCode: OPERATOR_EXIT.USAGE, lines, rows: [] };
   }
 
   const npmCheck = await resolveNpmTool(run);
 
   if (!npmCheck.ok) {
-    log(npmCheck.error);
+    logError(npmCheck.error);
     return { exitCode: OPERATOR_EXIT.PRECONDITION, lines, rows: [] };
   }
 
@@ -1312,7 +1440,7 @@ export async function runTrustSetup({
   const whoamiRes = await run(whoamiCall.command, whoamiCall.args);
 
   if (!whoamiRes?.ok || String(whoamiRes.stdout ?? "").trim() === "") {
-    log("npm whoami failed: run npm login first.");
+    logError("npm whoami failed: run npm login first.");
     return { exitCode: OPERATOR_EXIT.PRECONDITION, lines, rows: [] };
   }
 
@@ -1323,12 +1451,15 @@ export async function runTrustSetup({
   });
 
   for (const line of envCheck.lines) {
-    log(line);
+    (envCheck.ok ? log : logError)(line);
   }
 
   if (!envCheck.ok) {
     return { exitCode: OPERATOR_EXIT.PRECONDITION, lines, rows: [] };
   }
+
+  log(TWO_FACTOR_SKIP_NOTICE);
+  log(`Configuring ${names.length} package(s); the result table follows.`);
 
   const rows = await configureAndVerifyPackages({
     names,
@@ -1341,12 +1472,6 @@ export async function runTrustSetup({
     log,
   });
 
-  log("");
-
-  for (const tableLine of renderResultTable(rows)) {
-    log(tableLine);
-  }
-
   const allOk =
     rows.length > 0 &&
     rows.every(
@@ -1354,11 +1479,24 @@ export async function runTrustSetup({
         row.result === ROW_RESULT.SET || row.result === ROW_RESULT.ALREADY_SET
     );
   const anySet = rows.some((row) => row.result === ROW_RESULT.SET);
+  // The closing block goes to stderr when the run fails, as before.
+  const summary = allOk ? log : logError;
+
+  summary("");
+
+  for (const tableLine of renderResultTable(rows)) {
+    summary(tableLine);
+  }
 
   if (anySet) {
-    log("");
-    log(FORTY_EIGHT_HOUR_NOTICE);
-    log("reply done to the mayor");
+    summary("");
+    summary(FORTY_EIGHT_HOUR_NOTICE);
+    // RELEASE.md: reply done only once --apply exits 0.
+    summary(
+      allOk
+        ? "reply done to the mayor"
+        : "Do not reply done yet: re-run --apply until every row is `set` or `already set` and the run exits 0."
+    );
   }
 
   return {
@@ -1381,9 +1519,9 @@ export async function runNewPackage({
   interactiveTty = false,
   visibilityPollMs = VISIBILITY_POLL_MS,
   visibilityMaxAttempts = VISIBILITY_MAX_ATTEMPTS,
+  sink = discardLine,
 }) {
-  const lines = [];
-  const log = (line) => lines.push(line);
+  const { lines, log, logError } = createLogger(sink);
 
   const parsed = parseNewPackageArgs(argv);
 
@@ -1392,7 +1530,7 @@ export async function runNewPackage({
   }
 
   if (parsed.error) {
-    log(`Error: ${parsed.error}`);
+    logError(`Error: ${parsed.error}`);
     return { exitCode: OPERATOR_EXIT.USAGE, lines, rows: [] };
   }
 
@@ -1400,7 +1538,7 @@ export async function runNewPackage({
   const npmCheck = await resolveNpmTool(run);
 
   if (!npmCheck.ok) {
-    log(npmCheck.error);
+    logError(npmCheck.error);
     return { exitCode: OPERATOR_EXIT.PRECONDITION, lines, rows: [] };
   }
 
@@ -1413,7 +1551,7 @@ export async function runNewPackage({
   const license = readRepoLicense(repoRoot);
 
   if (!license || !existsSync(join(repoRoot, "LICENSE"))) {
-    log(
+    logError(
       `Repository license or LICENSE file is missing in ${repoRoot}; run from the repository root.`
     );
     return { exitCode: OPERATOR_EXIT.PRECONDITION, lines, rows: [] };
@@ -1466,7 +1604,7 @@ export async function runNewPackage({
   const whoamiRes = await run(whoamiCall.command, whoamiCall.args);
 
   if (!whoamiRes?.ok || String(whoamiRes.stdout ?? "").trim() === "") {
-    log("npm whoami failed: run npm login first.");
+    logError("npm whoami failed: run npm login first.");
     return { exitCode: OPERATOR_EXIT.PRECONDITION, lines, rows: [] };
   }
 
@@ -1477,17 +1615,22 @@ export async function runNewPackage({
   });
 
   for (const line of envCheck.lines) {
-    log(line);
+    (envCheck.ok ? log : logError)(line);
   }
 
   if (!envCheck.ok) {
     return { exitCode: OPERATOR_EXIT.PRECONDITION, lines, rows: [] };
   }
 
+  log(TWO_FACTOR_SKIP_NOTICE);
+  log(`Checking the registry for ${name} (npm view).`);
   const existing = await checkPackageOnNpm(run, npmTool, name);
 
   if (existing.status === "error") {
-    log(`Could not check ${name} on npm: ${existing.detail}`);
+    // Fail closed: only a positive not-found answer leads to a publish.
+    logError(
+      `Could not check ${name} on npm: ${existing.detail}. Nothing was published.`
+    );
     return { exitCode: OPERATOR_EXIT.FAILED, lines, rows: [] };
   }
 
@@ -1501,7 +1644,7 @@ export async function runNewPackage({
     try {
       tempDir = createPlaceholderDirectory({ name, repoRoot, license });
     } catch (error) {
-      log(
+      logError(
         `Could not build placeholder directory: ${error instanceof Error ? error.message : String(error)}`
       );
       return { exitCode: OPERATOR_EXIT.PRECONDITION, lines, rows: [] };
@@ -1518,6 +1661,10 @@ export async function runNewPackage({
     process.once("SIGINT", onSignal);
     process.once("SIGTERM", onSignal);
 
+    log(
+      `${name} is not on npm; publishing the 0.0.0 placeholder from a temporary directory (npm publish --access public).`
+    );
+
     try {
       const publishCall = npmCall(npmTool, buildPublishArgs());
       publishRes = await run(publishCall.command, publishCall.args, {
@@ -1531,14 +1678,20 @@ export async function runNewPackage({
     }
 
     if (!publishRes?.ok) {
-      log(
+      logError(
         `Placeholder publish failed for ${name}: ${firstLine(publishRes?.stderr) || firstLine(publishRes?.stdout) || "npm publish failed"}`
       );
       return { exitCode: OPERATOR_EXIT.FAILED, lines, rows: [] };
     }
 
-    // Wait until `npm view <name> version` answers.
+    // Wait until `npm view <name> version` answers with a version; keep
+    // polling on both `missing` and `error` answers.
     let visible = false;
+    let lastDetail = "";
+
+    log(
+      `Waiting for ${name} to show on npm (npm view, up to ${visibilityMaxAttempts} checks ${visibilityPollMs / 1000} s apart).`
+    );
 
     for (let attempt = 1; attempt <= visibilityMaxAttempts; attempt += 1) {
       const check = await checkPackageOnNpm(run, npmTool, name);
@@ -1547,14 +1700,15 @@ export async function runNewPackage({
         log(`${name}@${check.version} is visible on npm.`);
         break;
       }
+      lastDetail = check.detail;
       if (attempt < visibilityMaxAttempts) {
         await sleep(visibilityPollMs);
       }
     }
 
     if (!visible) {
-      log(
-        `Timed out waiting for ${name} to appear via \`npm view ${name} version\` after publish.`
+      logError(
+        `Timed out waiting for ${name} to appear via \`npm view ${name} version\` after publish${lastDetail ? ` (last answer: ${lastDetail})` : ""}.`
       );
       return { exitCode: OPERATOR_EXIT.FAILED, lines, rows: [] };
     }
@@ -1571,15 +1725,15 @@ export async function runNewPackage({
     log,
   });
 
-  log("");
-
-  for (const tableLine of renderResultTable(rows)) {
-    log(tableLine);
-  }
-
   const row = rows[0];
   const ok =
     row?.result === ROW_RESULT.SET || row?.result === ROW_RESULT.ALREADY_SET;
+
+  (ok ? log : logError)("");
+
+  for (const tableLine of renderResultTable(rows)) {
+    (ok ? log : logError)(tableLine);
+  }
 
   if (ok) {
     log("");

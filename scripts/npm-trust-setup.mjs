@@ -53,6 +53,7 @@ import { fileURLToPath } from "node:url";
 import {
   OPERATOR_EXIT,
   createDefaultRunner,
+  createDefaultSink,
   runTrustSetup,
 } from "./lib/npm-trust.mjs";
 
@@ -79,6 +80,10 @@ async function main() {
     run: createDefaultRunner(),
     sleep,
     interactiveTty: Boolean(process.stdin.isTTY && process.stdout.isTTY),
+    // Each line prints the moment it is logged (errors to stderr), so the
+    // operator sees the sign-in, the environment verdict, and per-package
+    // progress between npm's own prompts.
+    sink: createDefaultSink(),
   });
 
   if (result.help) {
@@ -86,11 +91,6 @@ async function main() {
     process.exit(OPERATOR_EXIT.OK);
   }
 
-  const stream =
-    result.exitCode === OPERATOR_EXIT.OK ? console.log : console.error;
-  for (const line of result.lines) {
-    stream(line);
-  }
   process.exit(result.exitCode);
 }
 

@@ -11,7 +11,7 @@
  */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { repoRoot } from "../../scripts/lib/provider-scope.mjs";
 import { readPublishablePackages } from "../../scripts/lib/release-npm.mjs";
@@ -23,9 +23,13 @@ import {
   REPO,
   REPO_URL,
   ROW_RESULT,
+  FORTY_EIGHT_HOUR_NOTICE,
   TRUST_PAUSE_MS,
+  TWO_FACTOR_SKIP_NOTICE,
   WORKFLOW_FILE,
   compareTrustConfigs,
+  createDefaultSink,
+  isPackageNotFound,
   parseTrustListJson,
   runNewPackage,
   runTrustSetup,
@@ -41,9 +45,34 @@ interface CallRecord {
 interface CommandResult {
   ok: boolean;
   code?: number | string;
+  signal?: string | null;
   stdout?: string;
   stderr?: string;
   notFound?: boolean;
+}
+
+/**
+ * What npm@11.21.3 prints for `npm view <name> version` when the name is not
+ * in the registry (captured from the real CLI for ac-aletpl: exit 1, nothing
+ * on stdout; the debug-log path line is shortened).
+ */
+function npmViewNotFound(pkg: string): CommandResult {
+  const escaped = pkg.replace("/", "%2f");
+  return {
+    ok: false,
+    code: 1,
+    stdout: "",
+    stderr: [
+      "npm error code E404",
+      `npm error 404 Not Found - GET https://registry.npmjs.org/${escaped} - Not found`,
+      "npm error 404",
+      `npm error 404  The requested resource '${pkg}@*' could not be found or you do not have permission to access it.`,
+      "npm error 404",
+      "npm error 404 Note that you can also install from a",
+      "npm error 404 tarball, folder, http url, or git url.",
+      "npm error A complete log of this run can be found in: /home/operator/.npm/_logs/debug-0.log",
+    ].join("\n"),
+  };
 }
 
 const VALID_ENV_JSON = JSON.stringify({
@@ -213,11 +242,7 @@ function makeStubRunner(config: StubConfig = {}) {
       if (packagesOnNpm.has(pkg)) {
         return { ok: true, code: 0, stdout: "0.33.6\n" };
       }
-      return {
-        ok: false,
-        code: 1,
-        stderr: `npm error code E404\nnpm error 404 Not Found - GET https://registry.npmjs.org/${pkg}`,
-      };
+      return npmViewNotFound(pkg);
     }
 
     if (sub[0] === "publish") {
@@ -1097,14 +1122,14 @@ describe("npm-new-package workflow (no-token variant)", () => {
 
     const stub = makeStubRunner({
       npmVersion: "11.21.3",
-      viewHandler: (_pkg, _attempt) => {
+      viewHandler: (pkg, _attempt) => {
         if (!published) {
-          return { ok: false, code: 1, stderr: "npm error code E404" };
+          return npmViewNotFound(pkg);
         }
         postPublishViews += 1;
         // Simulate brief registry propagation delay: first 2 polls 404, 3rd answers 0.0.0.
         if (postPublishViews < 3) {
-          return { ok: false, code: 1, stderr: "npm error code E404" };
+          return npmViewNotFound(pkg);
         }
         return { ok: true, code: 0, stdout: "0.0.0\n" };
       },
@@ -1216,10 +1241,10 @@ describe("npm-new-package workflow (no-token variant)", () => {
     let published = false;
     const stub = makeStubRunner({
       npmVersion: "10.9.9",
-      viewHandler: () =>
+      viewHandler: (pkg) =>
         published
           ? { ok: true, code: 0, stdout: "0.0.0\n" }
-          : { ok: false, code: 1, stderr: "npm error code E404" },
+          : npmViewNotFound(pkg),
       publishHandler: () => {
         published = true;
         return { ok: true, code: 0, stdout: "" };
@@ -1315,6 +1340,607 @@ describe("npm-new-package workflow (no-token variant)", () => {
     });
     expect(envRes.exitCode).toBe(OPERATOR_EXIT.PRECONDITION);
     expect(badEnv.calls.filter(isWriteCall)).toEqual([]);
+  });
+});
+
+const REGISTRY_FAILURES: Array<{
+  label: string;
+  result: (pkg: string) => CommandResult;
+  shown: string;
+}> = [
+  {
+    label: "an error code that is not a not-found answer",
+    result: () => ({
+      ok: false,
+      code: 1,
+      stdout: "",
+      stderr:
+        'npm warn Unknown env config "example".\nnpm error code EUNLISTED\nnpm error something the script has never seen',
+    }),
+    shown: "npm error code EUNLISTED",
+  },
+  {
+    label: "a failure with empty stderr",
+    result: () => ({ ok: false, code: 1, stdout: "", stderr: "" }),
+    shown: "failed with exit code 1 and no output",
+  },
+  {
+    label: "a run killed at the 180 s limit (timeout-like result)",
+    result: () => ({
+      ok: false,
+      code: 1,
+      signal: "SIGTERM",
+      stdout: "",
+      stderr: "",
+    }),
+    shown: "stopped by SIGTERM",
+  },
+  {
+    label: "exit 0 with an empty answer",
+    result: () => ({ ok: true, code: 0, stdout: "\n", stderr: "" }),
+    shown: "exited 0 with an empty answer",
+  },
+  {
+    label: "an E404 about npm@11.21.3 itself, not the package (npx bootstrap)",
+    result: () => ({
+      ok: false,
+      code: 1,
+      stdout: "",
+      stderr: [
+        "npm error code E404",
+        "npm error 404 Not Found - GET https://registry.npmjs.org/npm/-/npm-11.21.3.tgz - Not found",
+        "npm error 404",
+        "npm error 404  The requested resource 'npm@11.21.3' could not be found or you do not have permission to access it.",
+      ].join("\n"),
+    }),
+    shown: "npm error code E404",
+  },
+  {
+    label: "an E404 that names a longer package name",
+    result: (pkg) => npmViewNotFound(`${pkg}-two`),
+    shown: "npm error code E404",
+  },
+];
+
+describe("registry check fails closed (ac-aletpl)", () => {
+  it.each(REGISTRY_FAILURES)(
+    "new package: $label runs no publish command and exits 1",
+    async ({ result: failure, shown }) => {
+      const pkg = "@apicity/brand-new";
+      const sunk: Array<{ line: string; stream: string }> = [];
+      const stub = makeStubRunner({ viewHandler: (name) => failure(name) });
+
+      const result = await runNewPackage({
+        argv: ["--apply", pkg],
+        repoRoot,
+        run: stub.run,
+        sleep: stub.sleep,
+        sink: (line: string, stream: string) => sunk.push({ line, stream }),
+      });
+
+      expect(result.exitCode).toBe(OPERATOR_EXIT.FAILED);
+      expect(
+        stub.calls.some(
+          (c) => npmSubcommand(c.command, c.args)?.[0] === "publish"
+        )
+      ).toBe(false);
+      expect(stub.calls.filter(isWriteCall)).toEqual([]);
+      const errorLine = sunk.find((s) =>
+        s.line.startsWith(`Could not check ${pkg} on npm: `)
+      );
+      expect(errorLine?.stream).toBe("stderr");
+      expect(errorLine?.line).toContain(shown);
+      expect(errorLine?.line).toContain("Nothing was published.");
+    }
+  );
+
+  it.each(REGISTRY_FAILURES)(
+    "bulk: $label gives the row 'failed', not 'not on npm'",
+    async ({ result: failure, shown }) => {
+      const failing = "@apicity/flaky";
+      const stub = makeStubRunner({
+        viewHandler: (name) =>
+          name === failing
+            ? failure(name)
+            : { ok: true, code: 0, stdout: "0.33.6\n" },
+      });
+
+      const result = await runTrustSetup({
+        argv: ["--apply", "@apicity/openai", failing],
+        repoRoot,
+        run: stub.run,
+        sleep: stub.sleep,
+      });
+
+      expect(result.exitCode).toBe(OPERATOR_EXIT.FAILED);
+      expect(result.rows[0]).toEqual({
+        name: "@apicity/openai",
+        result: ROW_RESULT.SET,
+        detail: "",
+      });
+      expect(result.rows[1]?.name).toBe(failing);
+      expect(result.rows[1]?.result).toBe(ROW_RESULT.FAILED);
+      expect(result.rows[1]?.detail).toContain(shown);
+      expect(
+        stub.calls.filter(
+          (c) => c.args.includes(failing) && c.args.includes("trust")
+        )
+      ).toEqual([]);
+    }
+  );
+
+  it("the real npm 11.21.3 not-found answer (and the older wording) still publishes the placeholder and gives 'not on npm'", async () => {
+    const olderWording = (pkg: string): CommandResult => ({
+      ok: false,
+      code: 1,
+      stderr: `npm error code E404\nnpm error 404 Not Found - GET https://registry.npmjs.org/${pkg.replace("/", "%2f")} - Not found\nnpm error 404\nnpm error 404  '${pkg}@*' is not in this registry.`,
+    });
+
+    for (const notFound of [npmViewNotFound, olderWording]) {
+      let published = false;
+      const newStub = makeStubRunner({
+        viewHandler: (pkg) =>
+          published ? { ok: true, code: 0, stdout: "0.0.0\n" } : notFound(pkg),
+        publishHandler: () => {
+          published = true;
+          return { ok: true, code: 0, stdout: "" };
+        },
+      });
+
+      const created = await runNewPackage({
+        argv: ["--apply", "@apicity/brand-new"],
+        repoRoot,
+        run: newStub.run,
+        sleep: newStub.sleep,
+      });
+
+      expect(created.exitCode).toBe(OPERATOR_EXIT.OK);
+      expect(published).toBe(true);
+
+      const bulkStub = makeStubRunner({ viewHandler: (pkg) => notFound(pkg) });
+      const bulk = await runTrustSetup({
+        argv: ["--apply", "@apicity/missing-pkg"],
+        repoRoot,
+        run: bulkStub.run,
+        sleep: bulkStub.sleep,
+      });
+
+      expect(bulk.exitCode).toBe(OPERATOR_EXIT.FAILED);
+      expect(bulk.rows).toEqual([
+        {
+          name: "@apicity/missing-pkg",
+          result: ROW_RESULT.NOT_ON_NPM,
+          detail: "package is not on npm",
+        },
+      ]);
+      expect(bulkStub.calls.filter(isWriteCall)).toEqual([]);
+    }
+
+    expect(isPackageNotFound(npmViewNotFound("@apicity/a"), "@apicity/a")).toBe(
+      true
+    );
+    expect(
+      isPackageNotFound(npmViewNotFound("@apicity/a-b"), "@apicity/a")
+    ).toBe(false);
+    expect(
+      isPackageNotFound(
+        { ...npmViewNotFound("@apicity/a"), stderr: "" },
+        "@apicity/a"
+      )
+    ).toBe(false);
+  });
+
+  it("the wait after a placeholder publish keeps polling through error and not-found answers until the version shows", async () => {
+    let published = false;
+    let polls = 0;
+    const stub = makeStubRunner({
+      viewHandler: (pkg) => {
+        if (!published) {
+          return npmViewNotFound(pkg);
+        }
+        polls += 1;
+        if (polls === 1) {
+          return { ok: false, code: 1, signal: "SIGTERM", stderr: "" };
+        }
+        if (polls === 2) {
+          return npmViewNotFound(pkg);
+        }
+        if (polls === 3) {
+          return { ok: true, code: 0, stdout: "" };
+        }
+        return { ok: true, code: 0, stdout: "0.0.0\n" };
+      },
+      publishHandler: () => {
+        published = true;
+        return { ok: true, code: 0, stdout: "" };
+      },
+    });
+
+    const result = await runNewPackage({
+      argv: ["--apply", "@apicity/brand-new"],
+      repoRoot,
+      run: stub.run,
+      sleep: stub.sleep,
+      visibilityPollMs: 5_000,
+      visibilityMaxAttempts: 10,
+    });
+
+    expect(result.exitCode).toBe(OPERATOR_EXIT.OK);
+    expect(polls).toBe(4);
+    expect(stub.pauses).toEqual([5_000, 5_000, 5_000, TRUST_PAUSE_MS]);
+    expect(
+      stub.calls.filter(
+        (c) => npmSubcommand(c.command, c.args)?.[0] === "publish"
+      )
+    ).toHaveLength(1);
+  });
+});
+
+type TimelineEvent =
+  | { kind: "line"; line: string; stream: string }
+  | { kind: "run"; call: CallRecord };
+
+function recordTimeline(stub: ReturnType<typeof makeStubRunner>) {
+  const events: TimelineEvent[] = [];
+  return {
+    events,
+    run: (
+      command: string,
+      args: string[],
+      options?: { cwd?: string; interactive?: boolean }
+    ) => {
+      events.push({ kind: "run", call: { command, args: [...args], options } });
+      return stub.run(command, args, options);
+    },
+    sink: (line: string, stream: string) => {
+      events.push({ kind: "line", line, stream });
+    },
+  };
+}
+
+function lineIndex(events: TimelineEvent[], match: (line: string) => boolean) {
+  return events.findIndex((e) => e.kind === "line" && match(e.line));
+}
+
+function runIndex(
+  events: TimelineEvent[],
+  match: (call: CallRecord) => boolean
+) {
+  return events.findIndex((e) => e.kind === "run" && match(e.call));
+}
+
+describe("output reaches the injected sink as it is logged (ac-aletpl)", () => {
+  it("bulk --apply: every line reaches the sink in order, the sign-in, environment and 2FA lines before the first write, and a progress line before each package's commands", async () => {
+    const names = ["@apicity/agnes", "@apicity/openai"];
+    const stub = makeStubRunner({ packagesOnNpm: new Set(names) });
+    const timeline = recordTimeline(stub);
+
+    const result = await runTrustSetup({
+      argv: ["--apply", ...names],
+      repoRoot,
+      run: timeline.run,
+      sleep: stub.sleep,
+      sink: timeline.sink,
+    });
+
+    expect(result.exitCode).toBe(OPERATOR_EXIT.OK);
+    const { events } = timeline;
+    const sunk = events.flatMap((e) => (e.kind === "line" ? [e.line] : []));
+    expect(sunk).toEqual(result.lines);
+    expect(
+      events.every((e) => e.kind !== "line" || e.stream === "stdout")
+    ).toBe(true);
+
+    const firstWrite = runIndex(events, isWriteCall);
+    expect(firstWrite).toBeGreaterThan(-1);
+    const signIn = lineIndex(events, (l) =>
+      l.startsWith("Signed in to npm as justintanner")
+    );
+    const environment = lineIndex(events, (l) =>
+      l.startsWith(
+        `GitHub environment "${GITHUB_ENVIRONMENT}" in ${REPO} verified`
+      )
+    );
+    const twoFactor = lineIndex(events, (l) => l === TWO_FACTOR_SKIP_NOTICE);
+    for (const index of [signIn, environment, twoFactor]) {
+      expect(index).toBeGreaterThan(-1);
+      expect(index).toBeLessThan(firstWrite);
+    }
+    expect(signIn).toBeLessThan(environment);
+
+    names.forEach((name, i) => {
+      const prefix = `[${i + 1}/${names.length}] ${name}: `;
+      const view = runIndex(
+        events,
+        (c) => c.args.join(" ") === `view ${name} version`
+      );
+      const create = runIndex(
+        events,
+        (c) =>
+          c.args[0] === "trust" && c.args[1] === "github" && c.args[2] === name
+      );
+      expect(
+        lineIndex(
+          events,
+          (l) => l === `${prefix}checking the registry (npm view)`
+        )
+      ).toBe(view - 1);
+      expect(
+        lineIndex(
+          events,
+          (l) =>
+            l === `${prefix}creating the trusted publisher (npm trust github)`
+        )
+      ).toBe(create - 1);
+    });
+
+    const table = lineIndex(events, (l) => l.startsWith("package "));
+    expect(table).toBeGreaterThan(runIndex(events, isWriteCall));
+    expect(
+      lineIndex(events, (l) => l === "reply done to the mayor")
+    ).toBeGreaterThan(table);
+  });
+
+  it("new-package --apply: the sign-in, environment and 2FA lines reach the sink before the placeholder publish", async () => {
+    let published = false;
+    const stub = makeStubRunner({
+      viewHandler: (pkg) =>
+        published
+          ? { ok: true, code: 0, stdout: "0.0.0\n" }
+          : npmViewNotFound(pkg),
+      publishHandler: () => {
+        published = true;
+        return { ok: true, code: 0, stdout: "" };
+      },
+    });
+    const timeline = recordTimeline(stub);
+
+    const result = await runNewPackage({
+      argv: ["--apply", "@apicity/brand-new"],
+      repoRoot,
+      run: timeline.run,
+      sleep: stub.sleep,
+      sink: timeline.sink,
+    });
+
+    expect(result.exitCode).toBe(OPERATOR_EXIT.OK);
+    const { events } = timeline;
+    expect(events.flatMap((e) => (e.kind === "line" ? [e.line] : []))).toEqual(
+      result.lines
+    );
+
+    const publish = runIndex(
+      events,
+      (c) => npmSubcommand(c.command, c.args)?.[0] === "publish"
+    );
+    expect(publish).toBe(runIndex(events, isWriteCall));
+    for (const match of [
+      (l: string) => l.startsWith("Signed in to npm as"),
+      (l: string) => l.includes("verified: deploys from branch"),
+      (l: string) => l === TWO_FACTOR_SKIP_NOTICE,
+      (l: string) => l.includes("publishing the 0.0.0 placeholder"),
+    ]) {
+      const index = lineIndex(events, match);
+      expect(index).toBeGreaterThan(-1);
+      expect(index).toBeLessThan(publish);
+    }
+  });
+
+  it("error lines go to stderr, and a failed run's closing table and notices go to stderr without 'reply done'", async () => {
+    const noLogin = makeStubRunner({
+      whoami: { ok: false, code: 1, stderr: "npm error code ENEEDAUTH" },
+    });
+    const noLoginSink: Array<{ line: string; stream: string }> = [];
+    const refused = await runTrustSetup({
+      argv: ["--apply", "@apicity/openai"],
+      repoRoot,
+      run: noLogin.run,
+      sleep: noLogin.sleep,
+      sink: (line: string, stream: string) =>
+        noLoginSink.push({ line, stream }),
+    });
+    expect(refused.exitCode).toBe(OPERATOR_EXIT.PRECONDITION);
+    expect(noLoginSink).toEqual([
+      { line: "npm whoami failed: run npm login first.", stream: "stderr" },
+    ]);
+
+    const partial = makeStubRunner({
+      packagesOnNpm: new Set(["@apicity/openai", "@apicity/cli"]),
+      trustCreateHandler: (pkg) =>
+        pkg === "@apicity/cli"
+          ? { ok: false, code: 1, stderr: "" }
+          : { ok: true, code: 0, stdout: "" },
+    });
+    const sunk: Array<{ line: string; stream: string }> = [];
+    const result = await runTrustSetup({
+      argv: ["--apply", "@apicity/openai", "@apicity/cli"],
+      repoRoot,
+      run: partial.run,
+      sleep: partial.sleep,
+      sink: (line: string, stream: string) => sunk.push({ line, stream }),
+    });
+
+    expect(result.exitCode).toBe(OPERATOR_EXIT.FAILED);
+    expect(result.rows.map((row) => row.result)).toEqual([
+      ROW_RESULT.SET,
+      ROW_RESULT.FAILED,
+    ]);
+    const out = result.lines.join("\n");
+    expect(out).toContain(FORTY_EIGHT_HOUR_NOTICE);
+    expect(out).not.toContain("reply done to the mayor");
+    expect(out).toContain("Do not reply done yet");
+    const tableHeader = sunk.findIndex((s) => s.line.startsWith("package "));
+    expect(tableHeader).toBeGreaterThan(-1);
+    for (const entry of sunk.slice(tableHeader)) {
+      expect(entry.stream, entry.line).toBe("stderr");
+    }
+    for (const entry of sunk.slice(0, tableHeader - 1)) {
+      expect(entry.stream, entry.line).toBe("stdout");
+    }
+  });
+
+  it("the default sink writes each line to stdout, or to stderr for an error", () => {
+    const out = vi
+      .spyOn(process.stdout, "write")
+      .mockImplementation(() => true);
+    const err = vi
+      .spyOn(process.stderr, "write")
+      .mockImplementation(() => true);
+    try {
+      const sink = createDefaultSink();
+      sink("progress", "stdout");
+      sink("broken", "stderr");
+      expect(out.mock.calls).toEqual([["progress\n"]]);
+      expect(err.mock.calls).toEqual([["broken\n"]]);
+    } finally {
+      out.mockRestore();
+      err.mockRestore();
+    }
+  });
+});
+
+describe("independent check evidence (ac-aletpl)", () => {
+  it("a renamed field never reads as 'set' or 'already set' (before the write or on read-back)", async () => {
+    const renames: Array<[string, string]> = [
+      ["type", "kind"],
+      ["repository", "repo"],
+      ["file", "workflow"],
+      ["environment", "env"],
+      ["permissions", "permission"],
+    ];
+
+    for (const [field, wrongName] of renames) {
+      const parsed = JSON.parse(githubTrustJson()) as Record<string, unknown>;
+      parsed[wrongName] = parsed[field];
+      delete parsed[field];
+      const renamed = `\n${JSON.stringify(parsed, null, 2)}\n\n`;
+
+      for (const position of ["before", "after"] as const) {
+        const stub = makeStubRunner({
+          packagesOnNpm: new Set(["@apicity/openai"]),
+          ...(position === "before"
+            ? {
+                trustListBefore: {
+                  "@apicity/openai": { ok: true, stdout: renamed },
+                },
+              }
+            : {}),
+          trustListAfter: {
+            "@apicity/openai": { ok: true, stdout: renamed },
+          },
+        });
+
+        const result = await runTrustSetup({
+          argv: ["--apply", "@apicity/openai"],
+          repoRoot,
+          run: stub.run,
+          sleep: stub.sleep,
+        });
+
+        const label = `${field} -> ${wrongName} (${position})`;
+        expect(result.exitCode, label).toBe(OPERATOR_EXIT.FAILED);
+        expect(
+          [ROW_RESULT.SET, ROW_RESULT.ALREADY_SET].includes(
+            result.rows[0]!.result as "set" | "already set"
+          ),
+          label
+        ).toBe(false);
+      }
+    }
+  });
+
+  it("--replace revokes every stored publisher read in the same run, also one that already matches, and never a single matching one", async () => {
+    const two = `${githubTrustJson({ id: "matching-id" })}\n${githubTrustJson({
+      id: "other-id",
+      file: "other.yml",
+    })}`;
+    const stub = makeStubRunner({
+      packagesOnNpm: new Set(["@apicity/openai"]),
+      trustListBefore: { "@apicity/openai": { ok: true, stdout: two } },
+    });
+
+    const result = await runTrustSetup({
+      argv: ["--apply", "--replace", "@apicity/openai"],
+      repoRoot,
+      run: stub.run,
+      sleep: stub.sleep,
+    });
+
+    expect(result.exitCode).toBe(OPERATOR_EXIT.OK);
+    expect(result.rows[0]?.result).toBe(ROW_RESULT.SET);
+    expect(
+      stub.calls.filter(isWriteCall).map((c) => c.args.slice(0, 4).join(" "))
+    ).toEqual([
+      "trust revoke @apicity/openai --id=matching-id",
+      "trust revoke @apicity/openai --id=other-id",
+      "trust github @apicity/openai --repo",
+    ]);
+
+    const single = makeStubRunner({
+      packagesOnNpm: new Set(["@apicity/openai"]),
+      trustListBefore: {
+        "@apicity/openai": { ok: true, stdout: githubTrustJson() },
+      },
+      trustListAfter: {
+        "@apicity/openai": { ok: true, stdout: githubTrustJson() },
+      },
+    });
+    const kept = await runTrustSetup({
+      argv: ["--apply", "--replace", "@apicity/openai"],
+      repoRoot,
+      run: single.run,
+      sleep: single.sleep,
+    });
+    expect(kept.rows[0]?.result).toBe(ROW_RESULT.ALREADY_SET);
+    expect(single.calls.filter(isWriteCall)).toEqual([]);
+  });
+
+  it("the placeholder directory is removed when the publish fails and on Ctrl-C", async () => {
+    let failedCwd: string | undefined;
+    const failing = makeStubRunner({
+      publishHandler: (cwd) => {
+        failedCwd = cwd;
+        expect(existsSync(cwd!)).toBe(true);
+        return { ok: false, code: 1, stderr: "npm error code EOTP" };
+      },
+    });
+    const failed = await runNewPackage({
+      argv: ["--apply", "@apicity/brand-new"],
+      repoRoot,
+      run: failing.run,
+      sleep: failing.sleep,
+    });
+    expect(failed.exitCode).toBe(OPERATOR_EXIT.FAILED);
+    expect(failedCwd).toBeTruthy();
+    expect(existsSync(failedCwd!)).toBe(false);
+
+    const exit = vi
+      .spyOn(process, "exit")
+      .mockImplementation((() => undefined) as never);
+    try {
+      let interruptedCwd: string | undefined;
+      let removedOnSignal: boolean | undefined;
+      const interrupted = makeStubRunner({
+        publishHandler: (cwd) => {
+          interruptedCwd = cwd;
+          const onSigint = process.listeners("SIGINT").at(-1) as () => void;
+          onSigint();
+          removedOnSignal = !existsSync(cwd!);
+          return { ok: false, code: 130, stderr: "" };
+        },
+      });
+      await runNewPackage({
+        argv: ["--apply", "@apicity/brand-new"],
+        repoRoot,
+        run: interrupted.run,
+        sleep: interrupted.sleep,
+      });
+      expect(interruptedCwd).toBeTruthy();
+      expect(removedOnSignal).toBe(true);
+      expect(exit).toHaveBeenCalledWith(130);
+    } finally {
+      exit.mockRestore();
+    }
   });
 });
 

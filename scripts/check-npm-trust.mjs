@@ -18,7 +18,9 @@
  *  64  bad arguments
  *
  * This starts a real workflow run, so it is not part of ci:local,
- * dev:preflight, ci.yml or the release formula. It needs `gh` with
+ * dev:preflight or ci.yml. The release formula runs it on the workflow path
+ * (publish_via=workflow, sub-step 1), from a clean main at origin/main,
+ * because it reads the package list from the checkout. It needs `gh` with
  * permission to dispatch workflows in this repository. It handles no npm
  * token: the run's own OIDC exchange is the proof.
  *

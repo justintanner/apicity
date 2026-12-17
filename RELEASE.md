@@ -165,13 +165,21 @@ Run these checks before slinging a release. Each is cheap here and expensive
 later:
 
 ```bash
-pnpm run check:npm-auth        # the publish credential
+pnpm run check:npm-auth        # the publish credential (publish_via=token)
 pnpm run check:pack-freshness  # the pack pin against main
 pnpm run check:kie-feed-drift  # the KIE price table against KIE's live feed
 ```
 
 The formula runs the feed check itself, but it runs after the slow gates, so
 running it here first can save a stopped release.
+
+With `publish_via=workflow`, the publish credential is each package's trusted
+publisher, not the token. Before the pour, the mayor reads
+`.github/workflows/release.yml` at `origin/main` and sets `release_yml_sha256`
+to its sha256. Leave `pnpm run check:npm-trust` to the formula: it dispatches a
+real `release.yml` run in `preflight` mode, and `load-context` runs it from a
+clean `main` at `origin/main`. `check:npm-auth` still tells you whether the old
+token exists, which the workflow path's failure rules fall back on.
 
 The freshness check finds the enclosing `city.toml` from the repository, so
 a rig's own `pack.toml` does not hide city imports. For a checkout outside the
@@ -255,8 +263,14 @@ here. Identify a step by name, never by number.
    `.github/workflows/release.yml` at `origin/main` must equal
    `release_yml_sha256`; the GitHub environment `npm-publish` must exist and let
    only the branch `stable` deploy; and `pnpm run check:npm-trust` must find a
-   working trusted publisher for every package. Any failure stops the release
-   and the lane mails the mayor one line
+   working trusted publisher for every package. It reads the package list
+   from the checkout, so the lane first checks out `main`, clean and equal to
+   `origin/main`. A failed hash, environment or checkout check stops the
+   release and the lane mails the mayor one line. `check:npm-trust` exit 1 (a
+   package without a working trusted publisher) stops it and the lane mails
+   the failing rows of its table; exit 2 (GitHub or the registry could not be
+   reached) runs the block once more, and a second exit 2 stops it; exit 3 (a
+   package not on npm yet) stops it for the operator's first publish
 3. `verify-main-gates` — on `main`, run `pnpm run ci:local` (builds before
    tests), then `pnpm run test:run`, and verify GitHub CI is green for
    `origin/main`. Then run `pnpm run check:kie-feed-drift`, which CI cannot run
@@ -301,13 +315,30 @@ here. Identify a step by name, never by number.
   publish credential early: `load-context` runs `pnpm run check:npm-auth` and
   stops the release before any gate is spent. It does not repair anything —
   minting and storing a new token is manual. See [Rotating the npm publish
-  token](#rotating-the-npm-publish-token).
-- **Create or repair GitHub credentials.** The `tag-push-and-github-release`
-  step uses `gh auth status` and `gh release`. Authenticate the GitHub CLI
-  before continuing if that check fails.
+  token](#rotating-the-npm-publish-token). With `publish_via=workflow`,
+  `load-context` runs the workflow path's three checks instead (the sha256 of
+  `release.yml`, the environment `npm-publish`, `check:npm-trust`). The formula
+  never creates or changes the GitHub environment `npm-publish` or a package's
+  trusted publisher: a missing or wrong one stops the release, and the operator
+  sets it up.
+- **Create or repair GitHub credentials.** `verify-main-gates` reads GitHub CI
+  with `gh run list`, and the `tag-push-and-github-release` step uses
+  `gh auth status` and `gh release`. With `publish_via=workflow`, `gh` is needed
+  from `load-context` on: `gh api` reads the environment, `check:npm-trust`
+  dispatches a preflight run, and `publish` dispatches, lists, watches, reads
+  and downloads `release.yml` runs. Authenticate the GitHub CLI before the
+  release; if a `gh` call fails for want of it, the release stops.
 - **Decide divergence resolution.** If `stable` has diverged from `main` before
   release, or if `main` has moved before the post-release fast-forward, the
-  formula stops and you decide whether to rebase, cherry-pick, or abort.
+  formula stops and you decide. Before anything is published or pushed, you may
+  rebase, cherry-pick or abort. Once the release commit is on npm or on
+  `origin/stable` (the token path's publish, the workflow path's push in
+  `publish`), it stays: never a rebase or reset of `stable`, never an abort,
+  and never a cherry-pick onto `main`, which would leave the release commit out
+  of `main`'s history and stop the next release's fast-forward of `stable`.
+  `main` takes the release by a true merge commit of `stable` into `main`. A
+  workflow release that parks after the push resumes as the formula's header
+  says (resuming a parked release); hold the next pour until it is done.
 - **Refresh its own copy.** A poured release runs the copy the sling compiled,
   so a copy that has fallen behind cannot notice it has — that is how the v0.11.1
   release ran without the `check:npm-auth` gate that `main` already carried
@@ -456,6 +487,12 @@ Set `--var dry_run=true` to walk the formula through `publish-dry-run` and
 stop. No real publish, no git tag, no push. Useful for testing the formula
 itself or for sanity-checking tarball contents on a feature branch.
 
+With `publish_via=workflow`, a dry run still needs `release_yml_sha256`, and
+`load-context` still dispatches a real `release.yml` run in `preflight` mode on
+GitHub Actions through `pnpm run check:npm-trust`. That run publishes nothing,
+but it needs a clean `main` at `origin/main`, so the workflow path's dry run
+does not run on a feature branch.
+
 ```bash
 gc sling apicity/core.control-dispatcher mol-apicity-release --formula \
   --var release_bead=na-XXX \
@@ -476,21 +513,35 @@ With `publish_via=workflow`, a partial publish is a failed run of
 - **A second dispatch of the same commit.** Never a new version number, never a
   reset or force-push of `stable`. pnpm skips every version that is already on
   npm, so the second run publishes the rest, `@apicity/cli` last.
-- **Wait first.** The lane waits until every version the failed run uploaded is
-  visible on npm, at most 30 minutes, then dispatches once more. The registry
-  decides what was uploaded (`npm view` for each package at the version). The
-  run's result table alone does not: pnpm counts an npm killed by a signal as
-  an upload.
-- **Staged versions.** A version the run uploaded that npm still does not show
-  after 30 minutes is not uploaded again: a second upload fails with E409
-  ("Cannot publish over previously staged version"). The lane stops before the
-  tag and mails the mayor with the package, the version and its status. The
-  operator approves it under Staged Packages on npmjs.com, and a further
-  dispatch then finishes the release.
-- **Token fallback.** If the second run fails too and the old token still
-  exists (`pnpm run check:npm-auth` exits 0), the lane publishes the rest from
-  the box with the token block, then mails the mayor. Without the token it stops
-  before the tag and mails the mayor.
+- **Wait first.** The lane reads what the failed run attempted: its result
+  table, or, for a run with no table (cancelled, timed out, or its runner
+  died), the logs of its two publish steps. `npm view` for each package at the
+  version says what is visible. Attempted and not visible means wait, at most
+  30 minutes after the run ended, then dispatch once more. The table alone
+  never proves an upload: pnpm can label an npm killed by a signal as
+  uploaded. With no table and no readable log, the lane stops before any
+  second dispatch and mails the mayor.
+- **Staged versions.** A version the run attempted that npm still does not
+  show after 30 minutes is not uploaded again: a second upload fails with E409
+  ("Cannot publish over previously staged version"). While the old token
+  exists, the lane first reads npm's staged list for it: `absent` means nothing
+  was uploaded and a dispatch may upload it, `validating` means keep waiting.
+  Otherwise the lane stops before the tag and mails the mayor with the package,
+  the version and its status. The operator approves it under Staged Packages on
+  npmjs.com, and a further dispatch then finishes the release.
+- **Token fallback.** If the second run fails too, the lane first applies the
+  same reading, waiting and staged path to it, and dispatches no third run.
+  Only when every version it attempted is visible and packages are still
+  missing, and the old token still exists (`pnpm run check:npm-auth` exits 0),
+  the lane publishes the rest from the box with the token block, once: an E409
+  there is the staged path, not a retry. Then it mails the mayor. Without the
+  token it stops before the tag and mails the mayor.
+- **One dispatch at a time.** The lane records every dispatch (mode, run id,
+  commit, time) in a `/tmp` file and in the release bead's notes. It
+  dispatches nothing while a run of the same mode for the release commit is
+  open or less than 10 minutes old, and a further `publish` needs an explicit
+  switch, so running a block twice still dispatches once. Every stop after the
+  push says that `stable` is pushed and at which commit.
 
 If a published version is broken, `npm deprecate @apicity/<pkg>@<version>
 "reason"` from the publishing account. Within 72h of publish you can

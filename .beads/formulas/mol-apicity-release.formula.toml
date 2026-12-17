@@ -121,6 +121,42 @@ rules of sub-step 6 call for the token. Four things differ:
   `stable`. Sub-step 6 holds the failure rules.
 - Sub-step 7 tags and makes the release page without pushing `stable` again.
 
+**Resuming a parked release.** A workflow release can park after `stable` is
+pushed (W2, in sub-step 6), for hours, while it waits for the operator or the
+mayor. Before sub-step 0, check whether this is such a release:
+
+```bash
+[ "{{publish_via}}" = "workflow" ] || { echo "STOP: this block belongs to the workflow path; publish_via is {{publish_via}}." >&2; exit 1; }
+git fetch origin stable
+stable_version=$(set -o pipefail; git show "origin/stable:packages/cli/package.json" | jq -r '.version') || stable_version=""
+if [ "$stable_version" != "{{version}}" ]; then
+  echo "NEW RELEASE: packages/cli at origin/stable is ${stable_version:-unreadable}, not {{version}}. Work every sub-step in order."
+  exit 0
+fi
+release_sha=$(git rev-parse origin/stable)
+tag=$(git ls-remote --tags origin "refs/tags/v{{version}}") || { echo "STOP: could not read the tags on origin. stable is pushed at $release_sha." >&2; exit 1; }
+if [ -n "$tag" ]; then
+  echo "STOP: v{{version}} is already tagged on origin. stable is pushed at $release_sha. Mail the mayor; run no sub-step." >&2
+  exit 1
+fi
+echo "RESUME: stable is pushed at $release_sha with {{version}}, and v{{version}} is not tagged. Sub-steps 2 to 5 are done."
+```
+
+`NEW RELEASE`: nothing of this version is on `stable` yet; work every sub-step
+in order. `RESUME`: sub-steps 2 to 5 are done, so do not run them again
+(sub-step 3 would stop on a `main` that has moved, and sub-step 4 has nothing to
+commit). Run sub-step 0 and items 1, 2, 3 and 5 of sub-step 1, but not its item
+4: its checks read `origin/main` for a release that has not pushed `stable`, and
+W1 already checked `release.yml` at the release commit. Then check out the
+release commit (`git checkout stable && git merge --ff-only origin/stable`) and
+go on in sub-step 6 from the recorded runs (the run record, sub-step 6): with no
+run recorded, start at W3; otherwise run W4 with `EXPECT` set to the mode of the
+newest recorded run and go on from what it reports. If failure rule 5 later
+calls for the token, first build the release commit again (`pnpm install
+--frozen-lockfile`, `pnpm run build`) and run sub-step 5's dry run on it: a
+fresh checkout has no `dist/`. On a `STOP`, mail the mayor one line with what it
+printed.
+
 <== END WORKFLOW PATH
 
 
@@ -297,7 +333,9 @@ order, before any gate time is spent and before anything is dispatched:
 3. `pnpm run check:npm-trust` dispatches `release.yml` in `preflight` mode on
    `stable` and waits for its table: every package is on npm and its token
    exchange answers 201. It publishes nothing. A missing publisher stops the
-   release here, before any gate time is spent.
+   release here, before any gate time is spent. It reads the package list from
+   the checkout, so the block first checks out `main`, clean and equal to
+   `origin/main`: a checkout that lags would leave out a package new on `main`.
 
 ```bash
 [ "{{publish_via}}" = "workflow" ] || { echo "STOP: this block belongs to the workflow path; publish_via is {{publish_via}}." >&2; exit 1; }
@@ -329,7 +367,14 @@ if [ "$env_verdict" != "ok" ]; then
 fi
 echo "release.yml sha256 $release_yml_sha256 matches; environment npm-publish deploys from stable only."
 
-# 3. Every package has a working trusted publisher.
+# 3. Every package has a working trusted publisher. check:npm-trust reads the
+#    package list from the checkout: it must be main, clean, at origin/main.
+git checkout main || { echo "STOP: could not check out main."; exit 1; }
+git pull --ff-only origin main || { echo "STOP: main does not fast-forward to origin/main."; exit 1; }
+[ -z "$(git status --porcelain)" ] || { echo "STOP: the working tree is not clean on main."; exit 1; }
+head_sha=$(git rev-parse HEAD)
+origin_main=$(git rev-parse origin/main)
+[ "$head_sha" = "$origin_main" ] || { echo "STOP: HEAD is $head_sha, not origin/main $origin_main; check:npm-trust would read another package list."; exit 1; }
 pnpm run check:npm-trust -- --timeout-minutes 9
 ```
 
@@ -343,6 +388,10 @@ mayor sets it, at the pour, after reading the file.
 **If it stops at the environment:** STOP the release here and mail the mayor
 one line with what the block printed. Dispatch nothing: no `check:npm-trust`,
 no dry run, no publish.
+
+**If it stops at the checkout** (not `main`, not clean, or not `origin/main`):
+STOP the release here and mail the mayor one line with what the block printed.
+Run `check:npm-trust` only from a clean `main` at `origin/main`.
 
 `check:npm-trust` exit codes:
 
@@ -729,18 +778,35 @@ GitHub publishes: `.github/workflows/release.yml` in `publish` mode on
 `stable`. The run checks the branch, the commit and the version, runs the token
 exchange for every package before anything is public, builds, publishes every
 provider, waits until npm shows them all, and only then publishes
-`@apicity/cli`. Run W1 to W6 in order. Each block reads what it needs from git
-or from `/tmp/apicity-release-v{{version}}.run`, so any block can be run again
-on its own.
+`@apicity/cli`. Run W1 to W6 in order; W7 serves failure rule 4 only.
+
+W1, W4 and W6 only read and check, so each can be run again on its own. W2
+pushes once. W3 and W5 dispatch a run: never run them again blindly. Each
+first lists the `release.yml` runs of the release commit and dispatches nothing
+while a run of its mode is open or less than 10 minutes old, and W5 sends a
+further `publish` only when `AGAIN` says so.
 
 **Forward only.** Once W2 has pushed `stable`, this release only goes forward,
 by a second dispatch of the same commit. Never a new version number, never a
 reset or force-push of `stable`, never a new or amended release commit. A second
 run is safe because pnpm skips every version that is already on npm.
 
+From W2 on, every STOP mails the mayor one line that says `stable is pushed at
+<sha>`. While this release is parked, the mayor holds the next pour and decides
+how `main` takes the release commit (sub-step 8).
+
+**The run record.** W3 and W5 append one line per dispatch, `<mode> <run id>
+<release sha> <UTC time>`, to `/tmp/apicity-release-v{{version}}.run`, and the
+same line after `release.yml dispatch: ` to the release tracking bead's notes.
+Nothing overwrites a line. W4 watches the newest line; when the `/tmp` file is
+gone (another box or container), W4 rebuilds it from the bead notes. A run that
+the record lacks (gh printed no run URL, and you found it with `gh run list`):
+append its line to both by hand, then watch it with W4.
+
 Run W4 and W6 as foreground waits (Bash timeout 600000). Each waits at most 9
 minutes, then says whether to run it again. Never end the turn while a run is in
-progress.
+progress. A variable that a block reads (`EXPECT`, `AGAIN`, `ONCE`, `PACKAGES`)
+goes on its own line above the block, in the same Bash call.
 
 **W1. Check the release commit and `release.yml` at it, before anything leaves the box:**
 ```bash
@@ -778,45 +844,85 @@ echo "stable pushed at $release_sha."
 A rejected push publishes nothing: STOP and mail the mayor. From here on the
 forward-only rule holds. `ci.yml` runs on the push, as on the token path.
 
-**W3. If this release changes `release.yml`, dispatch a dry run first:**
+**W3. If this release changes how GitHub publishes, dispatch a dry run first:**
 ```bash
 [ "{{publish_via}}" = "workflow" ] || { echo "STOP: this block belongs to the workflow path; publish_via is {{publish_via}}." >&2; exit 1; }
 git fetch origin stable
 release_sha=$(git rev-parse origin/stable)
-[ "$(git rev-parse stable)" = "$release_sha" ] || { echo "STOP: origin/stable is not the release commit; run W2 first." >&2; exit 1; }
-prev_tag=$(git describe --tags --abbrev=0 --match 'v[0-9]*' "$release_sha^" 2>/dev/null) || prev_tag=""
-if [ -n "$prev_tag" ] && git diff --quiet "$prev_tag" "$release_sha" -- .github/workflows/release.yml; then
-  echo "release.yml is unchanged since $prev_tag: no dry run. Go to W5."
+[ "$(git rev-parse stable)" = "$release_sha" ] || { echo "STOP: stable is pushed at $release_sha, but the local stable is $(git rev-parse stable); run W2 first." >&2; exit 1; }
+prev_tag=$(git describe --abbrev=0 --match 'v[0-9]*' "$release_sha^" 2>/dev/null) || prev_tag=""
+if [ -n "$prev_tag" ] && git diff --quiet "$prev_tag" "$release_sha" -- .github/workflows/release.yml scripts/release-npm.mjs scripts/lib/release-npm.mjs; then
+  echo "release.yml and the release-npm scripts are unchanged since $prev_tag: no dry run. Go to W5."
   exit 0
 fi
-echo "release.yml changed since ${prev_tag:-the first tag}: dispatching a dry run."
+echo "release.yml or a release-npm script changed since ${prev_tag:-the first tag}: dispatching a dry run."
 busy=$(gh run list --repo justintanner/apicity --workflow release.yml --limit 20 --json status --jq '[.[] | select(.status != "completed")] | length') || { echo "WAIT: could not list release.yml runs; run this block again." >&2; exit 1; }
 [ "$busy" = 0 ] || { echo "WAIT: $busy release.yml run(s) not completed; run this block again when none is." >&2; exit 1; }
+runs=$(gh run list --repo justintanner/apicity --workflow release.yml --commit "$release_sha" --limit 100 --json databaseId,status,displayTitle,createdAt) \
+  || { echo "WAIT: could not list the release.yml runs of $release_sha; run this block again. stable is pushed at $release_sha." >&2; exit 1; }
+recent=$(printf '%s' "$runs" | jq -r '[.[] | select(.displayTitle == "Release dry-run on stable") | select(.status != "completed" or (now - (.createdAt | fromdateiso8601)) < 600) | .databaseId] | join(" ")') \
+  || { echo "STOP: could not read the release.yml runs of $release_sha. stable is pushed at $release_sha." >&2; exit 1; }
+[ -z "$recent" ] || { echo "WAIT: dry-run run(s) $recent of $release_sha are open or less than 10 minutes old; dispatch no other. Watch the newest with W4 (EXPECT=dry-run). stable is pushed at $release_sha." >&2; exit 1; }
 out=$(gh workflow run release.yml --repo justintanner/apicity --ref stable -f mode=dry-run -f expect_sha="$release_sha" -f expect_version={{version}} 2>&1) \
-  || { printf '%s\n' "$out" >&2; echo "DISPATCH FAILED: nothing started; run this block again, and mail the mayor if it fails twice." >&2; exit 1; }
+  || { printf '%s\n' "$out" >&2; echo "DISPATCH FAILED: GitHub may have started a run anyway. Wait one minute, then run this block again: it lists the runs of $release_sha before it dispatches. Mail the mayor if it fails twice; stable is pushed at $release_sha." >&2; exit 1; }
 printf '%s\n' "$out"
 run_id=$(printf '%s\n' "$out" | command grep -oE 'https://github\.com/justintanner/apicity/actions/runs/[0-9]+' | tail -n 1 | command grep -oE '[0-9]+$') || run_id=""
-[ -n "$run_id" ] || { echo "STOP: gh printed no run URL. Find the run with gh run list; do not dispatch again." >&2; exit 1; }
-printf 'dry-run %s %s\n' "$run_id" "$release_sha" > "/tmp/apicity-release-v{{version}}.run"
-echo "dry-run run $run_id dispatched. Watch it with W4."
+[ -n "$run_id" ] || { echo "STOP: gh printed no run URL. Find the run with gh run list --repo justintanner/apicity --workflow release.yml --commit $release_sha, add it to the run record and watch it with W4; do not dispatch again. stable is pushed at $release_sha." >&2; exit 1; }
+line="dry-run $run_id $release_sha $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+printf '%s\n' "$line" >> "/tmp/apicity-release-v{{version}}.run"
+release_bead="{{release_bead}}"
+[ -n "$release_bead" ] || release_bead=$(bd list --title-contains "Release Apicity v{{version}}" --limit 0 --json 2>/dev/null | jq -r '.[0].id // empty')
+bd update "$release_bead" --append-notes "release.yml dispatch: $line" > /dev/null \
+  || echo "WARNING: the release bead ${release_bead:-<none>} did not take the record line; append it by hand: release.yml dispatch: $line" >&2
+echo "dry-run run $run_id dispatched. Watch it with W4 (EXPECT=dry-run)."
 ```
 
 The dry run installs, builds, packs and runs `pnpm publish --dry-run` on the
-runner, with this release's `release.yml`. It uploads nothing. When W4 reports
-it `success`, go to W5.
+runner, with this release's `release.yml` and scripts. It uploads nothing. W3
+sends it when `release.yml`, `scripts/release-npm.mjs` or
+`scripts/lib/release-npm.mjs` (the files the publish run executes) changed
+since the previous release tag, which `git describe` finds on `stable` (release
+tags are annotated). When W4 reports it `success`, go to W5.
 
 **W4. Watch the dispatched run:**
 ```bash
 [ "{{publish_via}}" = "workflow" ] || { echo "STOP: this block belongs to the workflow path; publish_via is {{publish_via}}." >&2; exit 1; }
-read -r mode run_id release_sha < "/tmp/apicity-release-v{{version}}.run" || { echo "STOP: no dispatched run is recorded for {{version}}." >&2; exit 1; }
-timeout 540 gh run watch "$run_id" --repo justintanner/apicity --interval 30 > /dev/null 2>&1
-view=$(gh run view "$run_id" --repo justintanner/apicity --json status,conclusion,headSha,headBranch,event,updatedAt,url) \
-  || { echo "WAIT: could not read run $run_id; run this block again." >&2; exit 2; }
+git fetch origin stable
+stable_sha=$(git rev-parse origin/stable)
+expect=${EXPECT:-}
+case "$expect" in
+  dry-run | publish) ;;
+  *) echo "STOP: set EXPECT=dry-run or EXPECT=publish on the line above W4: the mode of the run you are waiting for. stable is pushed at $stable_sha." >&2; exit 3 ;;
+esac
+record="/tmp/apicity-release-v{{version}}.run"
+if [ ! -s "$record" ]; then
+  release_bead="{{release_bead}}"
+  [ -n "$release_bead" ] || release_bead=$(bd list --title-contains "Release Apicity v{{version}}" --limit 0 --json 2>/dev/null | jq -r '.[0].id // empty')
+  bd show "$release_bead" --json 2>/dev/null \
+    | jq -r '(if type == "array" then .[0] else . end).notes // ""' \
+    | sed -n 's/^release\.yml dispatch: //p' > "$record"
+fi
+read -r mode run_id release_sha dispatched_at < <(tail -n 1 "$record") || { echo "STOP: no dispatched run is recorded for {{version}}, in $record or in the release bead's notes. stable is pushed at $stable_sha." >&2; exit 3; }
+[ "$mode" = "$expect" ] || { echo "STOP: the newest recorded run is $mode run $run_id (dispatched $dispatched_at), not a $expect run. stable is pushed at $stable_sha." >&2; exit 3; }
+[ "$release_sha" = "$stable_sha" ] || { echo "STOP: run $run_id was recorded for $release_sha, but stable is pushed at $stable_sha." >&2; exit 3; }
+timeout 480 gh run watch "$run_id" --repo justintanner/apicity --interval 30 > /dev/null 2>&1 || true
+view=""
+for try in 1 2 3; do
+  view=$(gh run view "$run_id" --repo justintanner/apicity --json status,conclusion,headSha,headBranch,event,workflowName,displayTitle,updatedAt,url) && break
+  view=""
+  [ "$try" = 3 ] || sleep 30
+done
+[ -n "$view" ] || { echo "STOP: run $run_id could not be read, three tries 30 seconds apart. stable is pushed at $release_sha." >&2; exit 3; }
 printf '%s\n' "$view"
-printf '%s' "$view" | jq -e --arg sha "$release_sha" '.headSha == $sha and .headBranch == "stable" and .event == "workflow_dispatch"' > /dev/null \
-  || { echo "STOP: run $run_id is not a dispatch of $release_sha on stable." >&2; exit 1; }
+printf '%s' "$view" | jq -e --arg sha "$release_sha" --arg title "Release $mode on stable" \
+  '.workflowName == "Release" and .displayTitle == $title and .headSha == $sha and .headBranch == "stable" and .event == "workflow_dispatch"' > /dev/null \
+  || { echo "STOP: run $run_id is not the Release workflow's $mode dispatch of $release_sha on stable. stable is pushed at $release_sha." >&2; exit 3; }
 status=$(printf '%s' "$view" | jq -r '.status')
 conclusion=$(printf '%s' "$view" | jq -r '.conclusion // ""')
+if [ "$status" = waiting ]; then
+  echo "STOP: $mode run $run_id is waiting: the environment npm-publish holds it (a required reviewer or a wait timer). stable is pushed at $release_sha." >&2
+  exit 3
+fi
 if [ "$status" != completed ]; then
   echo "RUNNING: $mode run $run_id is $status. Run this block again."
   exit 2
@@ -825,34 +931,71 @@ echo "RESULT: $mode run $run_id: $conclusion"
 [ "$conclusion" = success ]
 ```
 
-Exit 2 means the run is still going: run W4 again. Exit 0 is a successful run:
-after the dry run go to W5, after `publish` go to W6. Any other exit is a failed
-run (cancelled and timed out count as failed): see the failure rules below.
+Set `EXPECT` to the mode of the run you wait for: `EXPECT=dry-run` after W3
+dispatched, `EXPECT=publish` after W5, and on a resumed release the mode of the
+newest recorded run. W4 checks that the newest recorded run has that mode, that
+GitHub shows it as the `Release` workflow's `Release <mode> on stable` dispatch
+of the recorded commit, and that the recorded commit is `origin/stable`. A
+record of the wrong mode is a STOP, never a success.
+
+Exit 0 is a successful run: after the dry run go to W5, after `publish` go to
+W6. Exit 2 means the run is still going: run W4 again. Exit 1 is a failed run
+(cancelled and timed out count as failed): see the failure rules below. Exit 3
+is a STOP, never a failed run: the record is missing or of the wrong mode, the
+run is not this release's, the environment holds it (status `waiting`: a
+required reviewer or a wait timer on `npm-publish`), or it could not be read
+three times. Do not loop on a STOP: mail the mayor one line with what W4
+printed. The one STOP that is yours to fix is a missing `EXPECT`: set it and
+run W4 again.
 
 **W5. Dispatch `publish` with the release SHA and version:**
 ```bash
 [ "{{publish_via}}" = "workflow" ] || { echo "STOP: this block belongs to the workflow path; publish_via is {{publish_via}}." >&2; exit 1; }
 git fetch origin stable
 release_sha=$(git rev-parse origin/stable)
-[ "$(git rev-parse stable)" = "$release_sha" ] || { echo "STOP: origin/stable is not the release commit; run W2 first." >&2; exit 1; }
+[ "$(git rev-parse stable)" = "$release_sha" ] || { echo "STOP: stable is pushed at $release_sha, but the local stable is $(git rev-parse stable); run W2 first." >&2; exit 1; }
 busy=$(gh run list --repo justintanner/apicity --workflow release.yml --limit 20 --json status --jq '[.[] | select(.status != "completed")] | length') || { echo "WAIT: could not list release.yml runs; run this block again." >&2; exit 1; }
 [ "$busy" = 0 ] || { echo "WAIT: $busy release.yml run(s) not completed; run this block again when none is." >&2; exit 1; }
+runs=$(gh run list --repo justintanner/apicity --workflow release.yml --commit "$release_sha" --limit 100 --json databaseId,status,displayTitle,createdAt) \
+  || { echo "WAIT: could not list the release.yml runs of $release_sha; run this block again. stable is pushed at $release_sha." >&2; exit 1; }
+publish_runs=$(printf '%s' "$runs" | jq -c '[.[] | select(.displayTitle == "Release publish on stable")]') \
+  || { echo "STOP: could not read the release.yml runs of $release_sha. stable is pushed at $release_sha." >&2; exit 1; }
+recent=$(printf '%s' "$publish_runs" | jq -r '[.[] | select(.status != "completed" or (now - (.createdAt | fromdateiso8601)) < 600) | .databaseId] | join(" ")') \
+  || { echo "STOP: could not read the release.yml runs of $release_sha. stable is pushed at $release_sha." >&2; exit 1; }
+[ -z "$recent" ] || { echo "WAIT: publish run(s) $recent of $release_sha are open or less than 10 minutes old; dispatch no other. Watch the newest with W4 (EXPECT=publish). stable is pushed at $release_sha." >&2; exit 1; }
+count=$(printf '%s' "$publish_runs" | jq -r 'length')
+ids=$(printf '%s' "$publish_runs" | jq -r 'map(.databaseId) | join(" ")')
+[ "$count" = "${AGAIN:-0}" ] || { echo "STOP: GitHub holds $count publish run(s) of $release_sha (${ids:-none}) and AGAIN is ${AGAIN:-unset}. Dispatch again only where the failure rules say so, with AGAIN=$count. stable is pushed at $release_sha." >&2; exit 1; }
 out=$(gh workflow run release.yml --repo justintanner/apicity --ref stable -f mode=publish -f expect_sha="$release_sha" -f expect_version={{version}} 2>&1) \
-  || { printf '%s\n' "$out" >&2; echo "DISPATCH FAILED: nothing started; run this block again, and mail the mayor if it fails twice." >&2; exit 1; }
+  || { printf '%s\n' "$out" >&2; echo "DISPATCH FAILED: GitHub may have started a run anyway. Wait one minute, then run this block again: it lists the runs of $release_sha before it dispatches. Mail the mayor if it fails twice; stable is pushed at $release_sha." >&2; exit 1; }
 printf '%s\n' "$out"
 run_id=$(printf '%s\n' "$out" | command grep -oE 'https://github\.com/justintanner/apicity/actions/runs/[0-9]+' | tail -n 1 | command grep -oE '[0-9]+$') || run_id=""
-[ -n "$run_id" ] || { echo "STOP: gh printed no run URL. Find the run with gh run list; do not dispatch again." >&2; exit 1; }
-printf 'publish %s %s\n' "$run_id" "$release_sha" > "/tmp/apicity-release-v{{version}}.run"
-echo "publish run $run_id dispatched. Watch it with W4."
+[ -n "$run_id" ] || { echo "STOP: gh printed no run URL. Find the run with gh run list --repo justintanner/apicity --workflow release.yml --commit $release_sha, add it to the run record and watch it with W4; do not dispatch again. stable is pushed at $release_sha." >&2; exit 1; }
+line="publish $run_id $release_sha $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+printf '%s\n' "$line" >> "/tmp/apicity-release-v{{version}}.run"
+release_bead="{{release_bead}}"
+[ -n "$release_bead" ] || release_bead=$(bd list --title-contains "Release Apicity v{{version}}" --limit 0 --json 2>/dev/null | jq -r '.[0].id // empty')
+bd update "$release_bead" --append-notes "release.yml dispatch: $line" > /dev/null \
+  || echo "WARNING: the release bead ${release_bead:-<none>} did not take the record line; append it by hand: release.yml dispatch: $line" >&2
+echo "publish run $run_id dispatched. Watch it with W4 (EXPECT=publish)."
 ```
 
 Dispatch `publish` only after a dry run that W3 sent has succeeded. W5 waits
 for any other `release.yml` run to finish first: GitHub keeps one pending run
 in the group and cancels an older pending one when a newer dispatch arrives.
 
+`AGAIN` is the switch for a further `publish`. W5 dispatches only when `AGAIN`
+equals the number of `publish` runs GitHub already holds for the release
+commit: none for the first dispatch, `AGAIN=1` for the second that failure rule
+3 calls for, and the count W5 prints for one after the mayor reports a staged
+version approved (rule 4). Running W5 twice by mistake still dispatches once.
+
 **W6. Check the registry from the box, for every package at the version:**
 ```bash
 [ "{{publish_via}}" = "workflow" ] || { echo "STOP: this block belongs to the workflow path; publish_via is {{publish_via}}." >&2; exit 1; }
+git fetch origin stable
+release_sha=$(git rev-parse origin/stable)
+[ "$(git rev-parse HEAD)" = "$release_sha" ] || { echo "STOP: HEAD is $(git rev-parse HEAD), not the release commit $release_sha at origin/stable; check it out (git checkout stable && git merge --ff-only origin/stable), then run W6 again. stable is pushed at $release_sha." >&2; exit 3; }
 names=$(node <<'NODE'
 const fs = require("fs");
 const dirs = [
@@ -870,10 +1013,10 @@ const names = dirs
   .sort();
 console.log(names.join("\n"));
 NODE
-) || { echo "STOP: could not list the packages." >&2; exit 1; }
+) || { echo "STOP: could not list the packages. stable is pushed at $release_sha." >&2; exit 3; }
 total=$(printf '%s\n' "$names" | wc -l)
 pending=$names
-deadline=$((SECONDS + 420))
+if [ "${ONCE:-}" = 1 ]; then deadline=$SECONDS; else deadline=$((SECONDS + 420)); fi
 while :; do
   still=""
   for name in $pending; do
@@ -884,7 +1027,7 @@ while :; do
   if [ -z "$pending" ] || [ "$SECONDS" -ge "$deadline" ]; then break; fi
   sleep 30
 done
-missing=$(printf '%s\n' $pending | command grep -c .)
+missing=$(printf '%s\n' $pending | command grep -c . || true)
 echo "npm shows $((total - missing)) of $total packages at {{version}}."
 if [ -n "$pending" ]; then
   echo "NOT VISIBLE at {{version}}:$pending"
@@ -897,49 +1040,122 @@ for name in @apicity/openai @apicity/cli; do
 done
 ```
 
-W6 asks the registry, `npm view` for each package at `{{version}}`. While a
-package is missing it polls for up to 7 minutes, then names what is still
-missing. After a successful `publish` run every package must be visible and
-`latest` must read `{{version}}`. If one is not, run W6 again: the run itself
-waited for every package, so a miss here is usually the registry's cache.
+W6 asks the registry, `npm view` for each package at `{{version}}`, from the
+release commit's package list. While a package is missing it polls for up to 7
+minutes, then names what is still missing; with `ONCE=1` it checks once, with no
+poll. Exit 3 is a STOP. After a successful `publish` run every package must be
+visible and `latest` must read `{{version}}`. If one is not, run W6 again, at
+most four times in all after that run (about 30 minutes): the run itself
+waited for every package, so a miss here is usually the registry's cache. If
+the fourth still shows a `NOT VISIBLE` or `NOT LATEST` line, STOP before the tag
+(sub-step 7) and mail the mayor one line: the version, the run id, W6's
+`NOT VISIBLE` and `NOT LATEST` lines, and that `stable` is pushed at `<sha>`.
 
-**When the `publish` run fails** (W4 reports anything but `success`):
+**W7. Read npm's staged list (failure rule 4 only, while the npm token still exists):**
+```bash
+[ "{{publish_via}}" = "workflow" ] || { echo "STOP: this block belongs to the workflow path; publish_via is {{publish_via}}." >&2; exit 1; }
+git fetch origin stable
+release_sha=$(git rev-parse origin/stable)
+[ -n "${PACKAGES:-}" ] || { echo "STOP: set PACKAGES on the line above W7: the attempted packages npm still does not show. stable is pushed at $release_sha." >&2; exit 3; }
+pnpm run check:npm-auth || { echo "NO TOKEN: check:npm-auth fails, so the staged list cannot be read. Rule 4 applies without it."; exit 3; }
+tmp_npmrc=$(mktemp)
+cleanup() { rm -f "$tmp_npmrc"; }
+trap cleanup EXIT
+npm_token=$(op read 'op://apicity/NPM_TOKEN/password') || { echo "NO TOKEN: op read failed, so the staged list cannot be read. Rule 4 applies without it."; exit 3; }
+printf 'registry=https://registry.npmjs.org/
+//registry.npmjs.org/:_authToken=%s
+' "$npm_token" > "$tmp_npmrc"
+unset npm_token
+for name in $PACKAGES; do
+  list=$(NPM_CONFIG_USERCONFIG="$tmp_npmrc" npx --yes npm@11.21.3 stage list "$name" --json 2> /dev/null) || list=""
+  status=$(printf '%s' "$list" | jq -r --arg name "$name" --arg ver "{{version}}" '[.[] | select(.packageName == $name and .version == $ver) | .status][0] // "absent"' 2> /dev/null) || status="unreadable"
+  [ -n "$list" ] || status="unreadable"
+  echo "STAGED LIST: $name@{{version}} $status"
+done
+```
 
-1. Read what the run says it uploaded. Its result table is `result.md` in the
-   run's artifact `release-npm` (`gh run download <run id> --repo
+W7 reads npm's list of staged versions (`GET /-/stage?package=<name>`, plan
+section F item 2, fact F20) with `npm stage list`, which needs npm 11.15 or
+later, so it runs npm 11.21.3 through `npx`. It authenticates with the token
+block's temporary npm user config: the token sits only in a `mktemp` file that
+is removed on exit, never on a command line, in the repository or in a log.
+`check:npm-auth` comes first, so W7 never reads a token that npm rejects. Each
+`STAGED LIST` line ends in one status:
+
+- `staged`: the version waits for the operator. Rule 4's STOP applies.
+- `validating`: npm is still scanning it. Keep waiting: run W6 (`ONCE=1`) and
+  W7 again a few minutes apart. A version that still reads `validating` 60
+  minutes after the run ended takes rule 4's STOP.
+- `absent`: npm holds no staged copy, so nothing reached npm: a later dispatch
+  may upload it (rule 3).
+- `unreadable`: treat it as `staged`.
+
+`NO TOKEN` (exit 3): there is no token on the box; rule 4 applies as written.
+
+**When the `publish` run fails** (W4 exits 1):
+
+1. Read what the run attempted. Its result table is `result.md` in the run's
+   artifact `release-npm` (`gh run download <run id> --repo
    justintanner/apicity --name release-npm --dir <a new directory outside the
-   checkout>`), and it is also printed by the run's `Result table` step. The
-   rows `published` and `uploaded-not-visible` are the run's uploads. No table
-   means the run stopped before it published anything.
-2. What the failed run uploaded is decided by the registry: W6, `npm view`
-   for each package at `{{version}}`. Never decide it from the run's result
-   table alone: pnpm counts an npm that was killed by a signal as an upload.
-3. Wait until every version the run uploaded is visible, at most 30 minutes
+   checkout>`), and the run's `Result table` step prints it too. The rows
+   `published`, `uploaded-not-visible` and `upload-failed` are the packages it
+   attempted. A run that was cancelled or timed out, or whose runner died, has
+   no table even when it uploaded: neither step runs after a cancel. With no
+   table, read the logs of the steps that publish, `Publish providers` and
+   `Publish @apicity/cli`. This prints every package they attempted:
+
+   `gh run view <run id> --repo justintanner/apicity --log | awk -F'\t' '$2 == "Publish providers" || $2 == "Publish @apicity/cli"' | command grep -oE '@apicity/[a-z0-9-]+@{{version}}' | sort -u`
+
+   Every package whose publish was attempted (named at `{{version}}` there)
+   counts as uploaded and falls under rules 3 and 4. With no table and no
+   readable log (`gh run view --log` fails), STOP before any second dispatch
+   and mail the mayor one line with the run id, W6's output (`ONCE=1`) and that
+   `stable` is pushed at `<sha>`.
+2. The result table and the step logs say what a run ATTEMPTED; `npm view`
+   (W6, `ONCE=1` for one check) says what is VISIBLE. Attempted and not visible
+   means wait (rule 3), then the staged path (rule 4). The table alone never
+   proves an upload: pnpm can label an npm that a signal killed as uploaded.
+3. Wait until every version the run attempted is visible, at most 30 minutes
    after the run ended (`updatedAt` in W4's output): run W6 again until then.
-   Then dispatch `publish` once more (W5, then W4). The second run skips every
-   version npm already shows and publishes the rest, `@apicity/cli` last.
-4. A version the run uploaded that npm still does not show after those 30
+   Then dispatch `publish` once more (W5 with `AGAIN=1`, then W4 with
+   `EXPECT=publish`). The second run skips every version npm already shows and
+   publishes the rest, `@apicity/cli` last.
+4. A version the run attempted that npm still does not show after those 30
    minutes is not uploaded again: a second upload fails with E409 ("Cannot
    publish over previously staged version"), and the run's provider loop stops
-   at its first failure. Do not dispatch. The version takes the staged path
-   (plan section F): STOP before the tag (sub-step 7) and mail the mayor one
-   line with each such package, `{{version}}`, and its status (uploaded by run
-   `<run id>`, not visible after 30 minutes). Once the mayor reports it
-   approved, dispatch once more (W5, W4, W6) and finish the release. The
-   version is never bumped to get around it.
-5. If the second run fails too, and the old token still exists (`pnpm run
-   check:npm-auth` exits 0), the box publishes the rest with today's token
-   block: items 1 to 4 of the `TOKEN PATH ONLY` part of this sub-step, run in
-   order although `publish_via` is `workflow`. Then run W6 and mail the mayor
-   one line: the version, both run ids, and that the token finished the
-   publish. If `check:npm-auth` fails, STOP before the tag and mail the mayor
-   one line with both run ids and W6's `NOT VISIBLE` list.
+   at its first failure. While the npm token still exists on the box (`pnpm run
+   check:npm-auth` exits 0), read the staged list for each such package with W7
+   (`PACKAGES` = those packages): `absent` means nothing was uploaded, so rule 3
+   may dispatch for it; `validating` means keep waiting. Without the token, and
+   for `staged` or `unreadable`, do not dispatch. The version takes the staged
+   path (plan section F): STOP before the tag (sub-step 7) and mail the mayor
+   one line with each such package, `{{version}}`, its status (uploaded by run
+   `<run id>`, not visible after 30 minutes, and W7's status when it was read)
+   and that `stable` is pushed at `<sha>`. Once the mayor reports it approved,
+   dispatch once more (W5 with `AGAIN` set to the count W5 prints, then W4 and
+   W6) and finish the release. The version is never bumped to get around it.
+5. If the second run fails too, rules 1 to 4 apply to it first, except that
+   rule 3 sends no third dispatch: read what it attempted, wait up to 30
+   minutes after it ended until those versions are visible, and send any that
+   stays invisible down the staged path (rule 4: STOP before the tag, mail the
+   mayor). Only when every version the second run attempted is visible and
+   packages are still missing does the token come in: if the old token still
+   exists (`pnpm run check:npm-auth` exits 0), the box publishes the rest with
+   today's token block: items 1 to 4 of the `TOKEN PATH ONLY` part of this
+   sub-step, run in order although `publish_via` is `workflow`. Item 3 runs
+   once. The token block's note that it is safe to retry the whole filter does
+   not hold here: an E409 from item 3 is the staged path (rule 4), not a retry.
+   Then run W6 and mail the mayor one line: the version, both run ids, that the
+   token finished the publish, and that `stable` is pushed at `<sha>`. If
+   `check:npm-auth` fails, STOP before the tag and mail the mayor one line with
+   both run ids, W6's `NOT VISIBLE` list and that `stable` is pushed at `<sha>`.
 
 **When the dry run fails** (the run W3 sent): do not dispatch `publish`, which
 would run the same file. Nothing was uploaded, so dispatch the dry run once
-more (W3, then W4). If that fails too, rule 5 applies: the token publishes from
-the box if it still exists, and otherwise the release stops before the tag.
-
+more (W3, which waits until the failed run is 10 minutes old, then W4 with
+`EXPECT=dry-run`). If that fails too, rule 5 applies, and rules 1 to 4 have
+nothing to wait for: the token publishes from the box if it still exists, and
+otherwise the release stops before the tag.
 <== END WORKFLOW PATH
 
 **Exit criteria:** Every public `@apicity/*` package is visible at `{{version}}` under `latest`.
@@ -959,11 +1175,13 @@ already-pushed tag as success.
 
 `stable` went out in sub-step 6 (W2) and does not move again in this release:
 do not push it here. Tag the release commit and push only the tag, over
-`origin` as on the token path. Then go on with item 2 below.
+`origin` as on the token path. Then go on with item 2 below. Any STOP from here
+to the end of the release mails the mayor one line that says `stable is pushed
+at <sha>`, as in sub-step 6.
 ```bash
 [ "{{publish_via}}" = "workflow" ] || { echo "STOP: this block belongs to the workflow path; publish_via is {{publish_via}}." >&2; exit 1; }
 git fetch origin stable
-[ "$(git rev-parse HEAD)" = "$(git rev-parse origin/stable)" ] || { echo "STOP: HEAD is not origin/stable; sub-step 6 has not pushed this release commit." >&2; exit 1; }
+[ "$(git rev-parse HEAD)" = "$(git rev-parse origin/stable)" ] || { echo "STOP: HEAD is not origin/stable; sub-step 6 has not pushed this release commit. stable is pushed at $(git rev-parse origin/stable)." >&2; exit 1; }
 if git rev-parse -q --verify "refs/tags/v{{version}}" >/dev/null; then
   echo "Tag v{{version}} already exists locally — skipping creation."
 else
@@ -1074,6 +1292,17 @@ git push origin main
 **If `merge --ff-only` fails:** `main` has moved since the release started.
 STOP and mail the mayor with the divergence summary. Do not create a merge
 commit or cherry-pick without an explicit decision.
+
+==> WORKFLOW PATH ONLY (publish_via = workflow; this release: {{publish_via}}). On the token path, skip to "<== END WORKFLOW PATH".
+
+`stable` has been public since W2, and it never moves back. When `main` has
+moved, the mayor's decision is a true merge commit of `stable` into `main`
+(`git merge --no-ff stable`), so that the release commit becomes an ancestor of
+`main` and the next release can fast-forward `stable` again. Never a
+cherry-pick, never a reset or rebase of `stable`. The STOP's mail line says
+that `stable` is pushed at the release commit's SHA.
+
+<== END WORKFLOW PATH
 
 ```bash
 SMOKE=$(mktemp -d)

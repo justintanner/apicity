@@ -170,6 +170,12 @@
       "note": "WaveSpeed's Lite MiniMax H3 text-to-video variant (480p or 768p, 4-15 s, $0.025/s or $0.04/s list)."
     },
     {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.wavespeedAi.minimaxH3.textToVideo",
+      "pricingKey": "wavespeed-ai/minimax-h3/text-to-video",
+      "note": "WaveSpeed's open-weights MiniMax H3 text-to-video route (480p/540p/768p/1080p, 3-15 s, $0.04-$0.16/s list)."
+    },
+    {
       "provider": "nunchux",
       "dotPath": "v1.minimax.v2.videoGeneration",
       "modelId": "MiniMax-H3"

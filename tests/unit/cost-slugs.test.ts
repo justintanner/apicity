@@ -257,6 +257,12 @@ describe("MODEL_SLUGS", () => {
     expect(
       MODEL_DISPLAY.wavespeed["wavespeed-ai/minimax-h3/image-to-video"]
     ).toBe("MiniMax H3 Open Weights");
+    expect(MODEL_SLUGS.wavespeed["wavespeed-ai/minimax-h3/text-to-video"]).toBe(
+      MODEL_SLUGS.wavespeed["wavespeed-ai/minimax-h3/video-edit"]
+    );
+    expect(
+      MODEL_DISPLAY.wavespeed["wavespeed-ai/minimax-h3/text-to-video"]
+    ).toBe("MiniMax H3 Open Weights");
     expect(MODEL_SLUGS.wavespeed["alibaba/happywan/motion-control"]).toBe(
       MODEL_SLUGS.kie["happywan/video"]
     );

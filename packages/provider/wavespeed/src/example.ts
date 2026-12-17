@@ -1464,6 +1464,16 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.wavespeedAi.minimaxH3.textToVideo": {
+    "source": "wavespeed/wavespeed-ai-minimax-h3-text-to-video",
+    "payload": {
+      "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+      "resolution": "480p",
+      "duration": 3
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.wavespeedAi.minimaxH3.videoEdit": {
     "source": "wavespeed/wavespeed-ai-minimax-h3-video-edit",
     "payload": {

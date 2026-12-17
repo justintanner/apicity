@@ -10670,6 +10670,64 @@ export type FalMetaMuseVideo2ImageToVideoParsedRequest = z.output<
   typeof FalMetaMuseVideo2ImageToVideoRequestSchema
 >;
 
+// ---------------------------------------------------------------------------
+// Meta Muse Video 2 reference-to-video
+// ---------------------------------------------------------------------------
+
+// Pinned to the live queue OpenAPI read on 2026-12-17
+// (sha256 dbf779649758a3499dbebea7d9febff3134226f27d6953f68de6da7722f1427c).
+// Field order follows x-fal-order-properties. Four free 422 probes the same
+// day confirmed required prompt (minLength 1 / maxLength 10000), integer
+// duration 4-30, resolution "720p", optional non-nullable reference_image_urls
+// (max 20) and reference_audio_urls (max 5), and non-nullable aspect_ratio
+// across the six documented values.
+// Docs: https://fal.ai/models/meta/muse-video-2/reference-to-video/api
+export const FalMetaMuseVideo2ReferenceToVideoRequestSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .max(10000)
+    .describe(
+      "What happens in the clip. Refer to inputs as @Image1, @Image2, ... (reference_image_urls), @Video1, ... (video_urls) and @Audio1, ... (reference_audio_urls), in the order you send them. Put dialogue in quotes with the speaker."
+    ),
+  duration: z
+    .number()
+    .int()
+    .min(4)
+    .max(30)
+    .default(5)
+    .describe("Video duration in seconds."),
+  resolution: z
+    .enum(["720p"])
+    .default("720p")
+    .describe("Resolution of the generated video."),
+  reference_image_urls: z
+    .array(z.string())
+    .max(20)
+    .optional()
+    .describe(
+      "Up to 20 reference images (characters, products, places, first frames), named @Image1, @Image2, ... in the prompt."
+    ),
+  reference_audio_urls: z
+    .array(z.string())
+    .max(5)
+    .optional()
+    .describe(
+      "Up to 5 voice or music clips, named @Audio1, @Audio2, ... in the prompt. Converted to WAV; only the first 30 seconds of each are used."
+    ),
+  aspect_ratio: MuseVideo2AspectRatioSchema.default("16:9").describe(
+    "Aspect ratio of the generated video."
+  ),
+});
+export type FalMetaMuseVideo2ReferenceToVideoRequest = z.input<
+  typeof FalMetaMuseVideo2ReferenceToVideoRequestSchema
+>;
+export type FalMetaMuseVideo2ReferenceToVideoRequestInput =
+  FalMetaMuseVideo2ReferenceToVideoRequest;
+export type FalMetaMuseVideo2ReferenceToVideoParsedRequest = z.output<
+  typeof FalMetaMuseVideo2ReferenceToVideoRequestSchema
+>;
+
 const FalKreaV3EditImageSizeSchema = z.object({
   width: z
     .number()
@@ -23103,6 +23161,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "meta/muse-video-2/text-to-video": FalMetaMuseVideo2TextToVideoRequestSchema,
   "meta/muse-video-2/image-to-video":
     FalMetaMuseVideo2ImageToVideoRequestSchema,
+  "meta/muse-video-2/reference-to-video":
+    FalMetaMuseVideo2ReferenceToVideoRequestSchema,
   "meta/muse-video-2/video-to-video":
     FalMetaMuseVideo2VideoToVideoRequestSchema,
   "meta/muse-video-2/continue-video":

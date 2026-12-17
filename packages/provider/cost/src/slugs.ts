@@ -1417,6 +1417,7 @@ export const MODEL_SLUGS = {
     "bytedance/seedance-2.5-flash/image-to-video-spicy": "sd2p5flashs",
     // Turbo Seedance 2.5 Flash variant on WaveSpeed (parallels elv4 -> elv4t).
     "bytedance/seedance-2.5-flash/image-to-video-turbo": "sd2p5flasht",
+    "bytedance/seedance-2.5-flash/motion-control": "sd2p5flash",
     "bytedance/seedance-2.5-flash/reference-to-video": "sd2p5flash",
     "elevenlabs/eleven-v4": "elv4",
     "elevenlabs/eleven-v4-turbo": "elv4t",
@@ -2822,6 +2823,8 @@ export const MODEL_DISPLAY = {
       "Seedance 2.5 Flash Spicy",
     "bytedance/seedance-2.5-flash/image-to-video-turbo":
       "Seedance 2.5 Flash Turbo",
+    "bytedance/seedance-2.5-flash/motion-control":
+      "Seedance 2.5 Flash Motion Control",
     "bytedance/seedance-2.5-flash/reference-to-video": "Seedance 2.5 Flash",
     "elevenlabs/eleven-v4": "Eleven v4",
     "elevenlabs/eleven-v4-turbo": "Eleven v4 Turbo",

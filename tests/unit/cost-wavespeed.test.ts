@@ -8259,3 +8259,127 @@ describe("WaveSpeed Seedance 2.5 Flash Turbo image-to-video pricing", () => {
     }
   });
 });
+
+describe("WaveSpeed Seedance 2.5 Flash motion control pricing", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/bytedance-seedance-2.5-flash-motion-control-2026-12-17.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    page: {
+      base_price: number;
+      min_price: number;
+      formula_shape: string;
+      price_inputs: string[];
+      discount_rate: number;
+    };
+    llmsPricing: string;
+    quotes: {
+      case: string;
+      inputs: Record<string, unknown>;
+      inputDurationSeconds: number;
+      price: number;
+      discounted_price: number;
+    }[];
+  };
+  const base = {
+    video: "https://example.com/motion.mp4",
+    prompt: "A knight in silver armor.",
+  };
+  const at480 = (seconds: number, extra: Record<string, unknown> = {}) =>
+    estimate(
+      evidence.model,
+      { ...base, resolution: "480p", ...extra },
+      { inputDurationSeconds: seconds }
+    ).usd;
+
+  it.each(evidence.quotes)(
+    "matches the list quote for $case",
+    ({ inputs, inputDurationSeconds, price, discounted_price }) => {
+      expect(discounted_price).toBeCloseTo(
+        price * (evidence.page.discount_rate / 100),
+        9
+      );
+      const result = estimate(evidence.model, inputs, {
+        inputDurationSeconds,
+      });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+    }
+  );
+
+  it("pins the page record: 0.30 USD/s base, 0.15 USD/s min, 90% payable", () => {
+    expect(evidence.page.discount_rate).toBe(90);
+    expect(evidence.page.base_price).toBe(300000);
+    expect(evidence.page.min_price).toBe(150000);
+    expect(evidence.page.formula_shape).toBe("71161fc871ed10ad");
+    expect(evidence.page.price_inputs).toEqual(["resolution", "video"]);
+    expect(
+      estimate(evidence.model, base, { inputDurationSeconds: 10 }).usd / 10
+    ).toBeCloseTo(evidence.page.base_price / 1_000_000, 9);
+    expect(at480(10) / 10).toBeCloseTo(evidence.page.min_price / 1_000_000, 9);
+  });
+
+  it("matches every list price in the llms.txt table", () => {
+    const lines = evidence.llmsPricing.split("\n");
+    const header = lines.find((line) => line.startsWith("| Resolution"));
+    const durations = [...(header ?? "").matchAll(/(\d+) seconds/g)].map(
+      (match) => Number(match[1])
+    );
+    expect(durations).toEqual([5, 10, 30]);
+    const perSecondRates: Record<string, number> = {
+      "480p": 0.15,
+      "720p": 0.3,
+      "1080p": 0.75,
+    };
+    let cells = 0;
+    for (const resolution of ["480p", "720p", "1080p"]) {
+      const row = lines.find((line) => line.startsWith(`| ${resolution} |`));
+      const list = [...(row ?? "").matchAll(/~~\$([\d.]+)~~/g)].map((match) =>
+        Number(match[1])
+      );
+      expect(list, resolution).toHaveLength(1 + durations.length);
+      expect(list[0]).toBeCloseTo(perSecondRates[resolution] ?? NaN, 9);
+      cells += 1;
+      durations.forEach((seconds, i) => {
+        expect(
+          estimate(
+            evidence.model,
+            { ...base, resolution },
+            { inputDurationSeconds: seconds }
+          ).usd,
+          `${resolution} ${seconds} s`
+        ).toBeCloseTo(list[i + 1] ?? NaN, 9);
+        cells += 1;
+      });
+    }
+    expect(cells).toBe(12);
+  });
+
+  it("rounds the reference video up and holds it to 4-30 s", () => {
+    // llms.txt: 3.2 s bills 4 s (min 4 s), 8.04 s bills 9 s, max 30 s.
+    expect(at480(1)).toBeCloseTo(4 * 0.15, 9);
+    expect(at480(3.2)).toBeCloseTo(4 * 0.15, 9);
+    expect(at480(5)).toBeCloseTo(5 * 0.15, 9);
+    expect(at480(8.04)).toBeCloseTo(9 * 0.15, 9);
+    expect(at480(45)).toBeCloseTo(30 * 0.15, 9);
+  });
+
+  it("fails closed without the reference video length or on an unsupported resolution", () => {
+    const missing = estimate(evidence.model, base);
+    expect(missing.usd).toBe(0);
+    expect(missing.warnings).toHaveLength(1);
+    for (const [label, params] of [
+      ["unpublished 4k resolution", { ...base, resolution: "4k" }],
+      ["non-string resolution", { ...base, resolution: 720 }],
+    ] as const) {
+      const result = estimate(evidence.model, params, {
+        inputDurationSeconds: 4,
+      });
+      expect(result.usd, label).toBe(0);
+      expect(result.warnings, label).not.toEqual([]);
+    }
+  });
+});

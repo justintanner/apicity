@@ -775,6 +775,54 @@ export const WaveSpeedBytedanceSeedance2p5FlashImageToVideoTurboRequestSchema =
       ),
   });
 
+// bytedance/seedance-2.5-flash/motion-control, from WaveSpeed's published
+// schema (/center/default/api/v1/model_schema, read 2026-12-17). Both
+// reference_images and prompt are optional there, but the field docs require
+// at least one reference image or a prompt describing the replacement
+// character. There is no duration field: output follows the reference video's
+// length (clamped to 4-30 s for billing).
+export const WaveSpeedBytedanceSeedance2p5FlashMotionControlRequestSchema = z
+  .object({
+    video: z
+      .string()
+      .describe(
+        "URL of the motion reference video, 4-30 s. Only the first 30 s of a longer video are used, and a shorter video is billed as 4 s; the result follows its duration, camera and background."
+      ),
+    reference_images: z
+      .array(z.string())
+      .max(10)
+      .optional()
+      .describe(
+        "Public URLs of up to 10 reference images. The first image is the character performing the motion; extra images supply outfit, props or a location. Without an image, describe the character in prompt."
+      ),
+    prompt: z
+      .string()
+      .optional()
+      .describe(
+        "Optional extra direction for the result. Required when no reference image is given: describe the character who replaces the person in the video."
+      ),
+    resolution: z
+      .enum(["480p", "720p", "1080p"])
+      .optional()
+      .describe(
+        "Output video resolution. 1080p is generated at 720p and upscaled. WaveSpeed default: `720p`."
+      ),
+    generate_audio: z
+      .boolean()
+      .optional()
+      .describe(
+        "Generate native audio for the output; false keeps the reference video's audio track. WaveSpeed default: true. Audio does not change the price."
+      ),
+  })
+  .refine(
+    ({ reference_images, prompt }) =>
+      (reference_images?.length ?? 0) > 0 || Boolean(prompt?.trim().length),
+    {
+      message:
+        "Supply at least one reference image or describe the character in prompt.",
+    }
+  );
+
 // bytedance/seedance-2.5-flash/reference-to-video, from WaveSpeed's model
 // catalog (GET /api/v3/models) and llms.txt, both read 2026-11-25.
 export const WaveSpeedBytedanceSeedance2p5FlashReferenceToVideoRequestSchema =

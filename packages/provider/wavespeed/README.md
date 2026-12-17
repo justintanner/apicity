@@ -31,7 +31,7 @@ const wavespeed = createWaveSpeed({ apiKey: process.env.WAVESPEED_API_KEY! });
 
 ## API Reference
 
-146 endpoints across 19 groups. Each method mirrors an upstream URL path.
+147 endpoints across 19 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -900,6 +900,23 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await wavespeed.api.v3.bytedance.seedance2p5Flash.imageToVideoTurbo({ /* ... */ });
+```
+
+Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>wavespeed.api.v3.bytedance.seedance2p5Flash.motionControl</code></b></summary>
+
+<code>POST https://api.wavespeed.ai/api/v3/bytedance/seedance-2.5-flash/motion-control</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://wavespeed.ai/models/bytedance/seedance-2.5-flash/motion-control)
+
+```typescript
+const res = await wavespeed.api.v3.bytedance.seedance2p5Flash.motionControl({ /* ... */ });
 ```
 
 Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)

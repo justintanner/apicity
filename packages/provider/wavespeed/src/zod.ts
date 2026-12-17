@@ -1891,6 +1891,57 @@ export const WaveSpeedWavespeedAiMinimaxH3VideoEditRequestSchema = z.object({
     .describe("Random seed; a negative value picks a random one."),
 });
 
+// wavespeed-ai/minimax-h3-singularity/image-to-video, from WaveSpeed's model
+// schema (GET /center/default/api/v1/model_schema/wavespeed-ai/minimax-h3-singularity/image-to-video,
+// read 2026-12-17). WaveSpeed's open-weights MiniMax H3 Singularity I2V route.
+export const WaveSpeedWavespeedAiMinimaxH3SingularityImageToVideoRequestSchema =
+  z.object({
+    prompt: z
+      .string()
+      .describe(
+        "Text description of the desired motion, scene, and soundtrack. Audio is generated natively together with the video."
+      ),
+    image: z
+      .string()
+      .describe(
+        "First-frame image URL. The output canvas follows this image's aspect ratio."
+      ),
+    last_image: z
+      .string()
+      .optional()
+      .describe(
+        "Optional last-frame image URL. When provided, the video interpolates from the first frame to this frame."
+      ),
+    resolution: z
+      .enum(["480p", "540p", "768p", "1080p"])
+      .optional()
+      .describe(
+        "Output video resolution. 768p is the model's native canvas; 480p is a faster, lower-cost tier; 540p is a mid tier at 1.5x the 480p price. 1080p is the highest-quality full-HD tier at 2x the 768p price (generation takes longer). WaveSpeed default: `768p`."
+      ),
+    duration: z
+      .number()
+      .int()
+      .min(3)
+      .max(15)
+      .optional()
+      .describe(
+        "Output video duration in seconds, 3-15. WaveSpeed default: 5."
+      ),
+    enable_prompt_expansion: z
+      .boolean()
+      .optional()
+      .describe(
+        "Expand the prompt into a detailed description before generation when that helps. Turn off to use the prompt exactly as written. WaveSpeed default: true."
+      ),
+    seed: z
+      .number()
+      .int()
+      .optional()
+      .describe(
+        "The random seed to use for the generation. -1 means a random seed will be used."
+      ),
+  });
+
 // bytedance/seedance-2.5/reference-to-video, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02; output_format added 2026-11-30).
 export const WaveSpeedBytedanceSeedance2p5ReferenceToVideoRequestSchema =

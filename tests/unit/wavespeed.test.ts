@@ -9701,3 +9701,117 @@ describe("WaveSpeed MiniMax H3 Lite image-to-video", () => {
     expect(schema.parse(unknown?.inputs)).not.toHaveProperty("seed");
   });
 });
+
+describe("WaveSpeed MiniMax H3 Singularity image-to-video", () => {
+  const client = createWaveSpeed({ apiKey: "test" });
+  const schema =
+    client.api.v3.wavespeedAi.minimaxH3Singularity.imageToVideo.schema;
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/wavespeed-ai-minimax-h3-singularity-image-to-video-2026-12-17.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    request_schema: {
+      required: string[];
+      additionalProperties: boolean;
+      "x-order-properties": string[];
+      properties: {
+        resolution: { default: string; enum: string[] };
+        duration: { default: number; enum: number[] };
+        enable_prompt_expansion: { default: boolean; type: string };
+        seed: { type: string };
+      };
+    };
+    quotes: { case: string; inputs: Record<string, unknown> }[];
+    unvalidated: { case: string; inputs: Record<string, unknown> }[];
+    rejected: { case: string; inputs: Record<string, unknown> }[];
+  };
+  const catalog = evidence.request_schema;
+
+  it("matches WaveSpeed's published input schema and property order", () => {
+    expect(evidence.model).toBe(
+      "wavespeed-ai/minimax-h3-singularity/image-to-video"
+    );
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect([...(z.toJSONSchema(schema).required ?? [])].sort()).toEqual(
+      [...catalog.required].sort()
+    );
+    expect(catalog.properties.resolution).toMatchObject({
+      default: "768p",
+      enum: ["480p", "540p", "768p", "1080p"],
+    });
+    expect(schema.shape.resolution.unwrap().options).toEqual(
+      catalog.properties.resolution.enum
+    );
+    expect(catalog.properties.duration).toMatchObject({
+      default: 5,
+      enum: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    });
+    expect(catalog.properties.enable_prompt_expansion).toMatchObject({
+      default: true,
+      type: "boolean",
+    });
+    expect(catalog.properties.seed.type).toBe("integer");
+  });
+
+  it("accepts every quoted request and refuses what WaveSpeed refused", () => {
+    expect(evidence.quotes).toHaveLength(46);
+    for (const quote of evidence.quotes) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(true);
+    }
+    expect(evidence.rejected.map(({ case: label }) => label)).toEqual([
+      "off-enum resolution 2k",
+      "off-enum resolution 720p",
+      "off-enum resolution 480P (upper case)",
+      "duration 2",
+      "duration 16",
+      "duration 3.5",
+      "duration string 5",
+    ]);
+    for (const quote of evidence.rejected) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(false);
+    }
+  });
+
+  it("handles what the quote prices without checking", () => {
+    // The quote validates only its price inputs (duration and resolution), so
+    // it priced missing required fields, an empty prompt, an unknown field,
+    // non-integer seed, and string enable_prompt_expansion.
+    expect(evidence.unvalidated.map(({ case: label }) => label)).toEqual([
+      "no image",
+      "no prompt",
+      "empty body",
+      "empty prompt",
+      "unknown field aspect_ratio",
+      "seed -2",
+      "seed 2147483648",
+      "seed 1.5",
+      "enable_prompt_expansion string true",
+    ]);
+    const [
+      noImage,
+      noPrompt,
+      empty,
+      emptyPrompt,
+      unknown,
+      seedNeg,
+      seedHigh,
+      seedFloat,
+      badExpansion,
+    ] = evidence.unvalidated;
+    expect(schema.safeParse(noImage?.inputs).success).toBe(false);
+    expect(schema.safeParse(noPrompt?.inputs).success).toBe(false);
+    expect(schema.safeParse(empty?.inputs).success).toBe(false);
+    // Schema publishes no minLength on prompt.
+    expect(schema.safeParse(emptyPrompt?.inputs).success).toBe(true);
+    expect(catalog.additionalProperties).toBe(false);
+    expect(schema.parse(unknown?.inputs)).not.toHaveProperty("aspect_ratio");
+    // Schema publishes no minimum/maximum on integer seed.
+    expect(schema.safeParse(seedNeg?.inputs).success).toBe(true);
+    expect(schema.safeParse(seedHigh?.inputs).success).toBe(true);
+    expect(schema.safeParse(seedFloat?.inputs).success).toBe(false);
+    expect(schema.safeParse(badExpansion?.inputs).success).toBe(false);
+  });
+});

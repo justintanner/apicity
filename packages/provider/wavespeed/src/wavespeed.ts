@@ -71,6 +71,7 @@ import type {
   WaveSpeedPixversePixverseV7ImageToVideoRequest,
   WaveSpeedPixversePixverseV7ReferenceToVideoRequest,
   WaveSpeedPixversePixverseV7TextToVideoRequest,
+  WaveSpeedMetaMuseVideo2TextToVideoRequest,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequest,
   WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequest,
   WaveSpeedGoogleGeminiOmni1p2FlashReferenceToVideoRequest,
@@ -222,6 +223,7 @@ import {
   WaveSpeedPixversePixverseV7ImageToVideoRequestSchema,
   WaveSpeedPixversePixverseV7ReferenceToVideoRequestSchema,
   WaveSpeedPixversePixverseV7TextToVideoRequestSchema,
+  WaveSpeedMetaMuseVideo2TextToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p2FlashReferenceToVideoRequestSchema,
@@ -3132,6 +3134,26 @@ export function createWaveSpeed(
                 );
               },
               { schema: WaveSpeedPixversePixverseV7TextToVideoRequestSchema }
+            ),
+          },
+        },
+        meta: {
+          museVideo2: {
+            // POST https://api.wavespeed.ai/api/v3/meta/muse-video-2/text-to-video
+            // Docs: https://wavespeed.ai/models/meta/muse-video-2/text-to-video
+            textToVideo: Object.assign(
+              async (
+                body: WaveSpeedMetaMuseVideo2TextToVideoRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/meta/muse-video-2/text-to-video",
+                  body,
+                  signal
+                );
+              },
+              { schema: WaveSpeedMetaMuseVideo2TextToVideoRequestSchema }
             ),
           },
         },

@@ -1083,6 +1083,15 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.meta.museVideo2.textToVideo": {
+    "source": "wavespeed/meta-muse-video-2-text-to-video",
+    "payload": {
+      "prompt": "A cat slowly blinks.",
+      "duration": 4
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.microsoft.maiImage2p7.edit": {
     "source": "wavespeed/microsoft-mai-image-2-7-edit",
     "payload": {

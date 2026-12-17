@@ -5434,3 +5434,26 @@ export const WaveSpeedBlackForestLabsFlux3p1VideoReferenceToVideoRequestSchema =
         "quality for the best result, fast for a lower price and quicker drafts. WaveSpeed default: `quality`."
       ),
   });
+
+// meta/muse-video-2/text-to-video, from WaveSpeed's published schema
+// (/center/default/api/v1/model_schema, read 2026-12-17). WaveSpeed names no
+// output resolution; the T2V board row is the 720p variant.
+export const WaveSpeedMetaMuseVideo2TextToVideoRequestSchema = z.object({
+  prompt: z
+    .string()
+    .max(10000)
+    .describe(
+      "Text describing the video, up to 10,000 characters: scene, action, camera movement and sound. Put spoken lines in quotes."
+    ),
+  duration: z
+    .number()
+    .int()
+    .min(4)
+    .max(30)
+    .optional()
+    .describe("Length of the video in seconds, 4-30. WaveSpeed default: 5."),
+  aspect_ratio: z
+    .enum(["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"])
+    .optional()
+    .describe("Aspect ratio of the video. WaveSpeed default: `16:9`."),
+});

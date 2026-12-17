@@ -11203,6 +11203,122 @@ describe("WaveSpeed Seedance 2.5 Flash Turbo image-to-video", () => {
   });
 });
 
+describe("WaveSpeed Muse Video 2 text-to-video", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.meta.museVideo2
+    .textToVideo.schema;
+  interface Quote {
+    case: string;
+    inputs: Record<string, unknown>;
+    promptRepeat?: { char: string; count: number };
+  }
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/meta-muse-video-2-text-to-video-2026-12-17.json",
+      "utf8"
+    )
+  ) as {
+    request_schema: {
+      required: string[];
+      additionalProperties: boolean;
+      "x-order-properties": string[];
+      properties: {
+        prompt: { maxLength: number };
+        duration: { minimum: number; maximum: number; default: number };
+        aspect_ratio: { enum: string[]; default: string };
+      };
+    };
+    quotes: Quote[];
+    unvalidated: Quote[];
+    rejected: Quote[];
+  };
+  const catalog = evidence.request_schema;
+  const input = { prompt: "A cat slowly blinks." };
+  // The fixture stores a long probe prompt as a repeated character.
+  const body = ({ inputs, promptRepeat }: Quote) =>
+    promptRepeat
+      ? { ...inputs, prompt: promptRepeat.char.repeat(promptRepeat.count) }
+      : inputs;
+
+  it("matches the published fields, order, enum, bounds and defaults", () => {
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
+    expect(schema.parse(input)).toEqual(input);
+    expect(schema.shape.aspect_ratio.unwrap().options).toEqual(
+      catalog.properties.aspect_ratio.enum
+    );
+    for (const key of ["duration", "aspect_ratio"] as const) {
+      expect(schema.shape[key].description?.replaceAll("`", "")).toContain(
+        `WaveSpeed default: ${catalog.properties[key].default}`
+      );
+    }
+    const json = z.toJSONSchema(schema) as {
+      properties: Record<
+        string,
+        { maxLength?: number; minimum?: number; maximum?: number }
+      >;
+    };
+    expect(json.properties.prompt?.maxLength).toBe(
+      catalog.properties.prompt.maxLength
+    );
+    expect(json.properties.duration?.minimum).toBe(
+      catalog.properties.duration.minimum
+    );
+    expect(json.properties.duration?.maximum).toBe(
+      catalog.properties.duration.maximum
+    );
+    // WaveSpeed publishes no resolution field for this model.
+    expect(Object.keys(catalog.properties)).not.toContain("resolution");
+  });
+
+  it("accepts every quoted request and refuses what WaveSpeed refused", () => {
+    expect(evidence.quotes).toHaveLength(17);
+    for (const quote of evidence.quotes) {
+      expect(schema.safeParse(body(quote)).success, quote.case).toBe(true);
+    }
+    expect(evidence.rejected).toHaveLength(4);
+    for (const quote of evidence.rejected) {
+      expect(schema.safeParse(body(quote)).success, quote.case).toBe(false);
+    }
+  });
+
+  it("handles what the quote prices without checking", () => {
+    // The quote only validates its price input (duration), so it priced an
+    // off-list aspect ratio, resolution and image fields this model does not
+    // take, an empty body, a prompt over the published 10,000-character limit
+    // and an empty prompt. The published schema lists the ratios, allows no
+    // other fields, requires the prompt and bounds its length from above only.
+    expect(evidence.unvalidated.map(({ case: label }) => label)).toEqual([
+      "aspect_ratio 2:1 (off-enum), 4 s",
+      "unknown field resolution 1080p, 4 s",
+      "unknown field image, 4 s",
+      "empty body",
+      "prompt 10001 chars (over maxLength 10000), 4 s",
+      "empty prompt, 4 s",
+    ]);
+    const [offEnum, resolution, image, empty, longPrompt, emptyPrompt] =
+      evidence.unvalidated;
+    expect(schema.safeParse(offEnum?.inputs).success).toBe(false);
+    expect(catalog.additionalProperties).toBe(false);
+    expect(schema.parse(resolution?.inputs)).not.toHaveProperty("resolution");
+    expect(schema.parse(image?.inputs)).not.toHaveProperty("image");
+    expect(schema.safeParse(empty?.inputs).success).toBe(false);
+    expect(longPrompt && body(longPrompt).prompt).toHaveLength(10001);
+    expect(longPrompt && schema.safeParse(body(longPrompt)).success).toBe(
+      false
+    );
+    expect(schema.safeParse(emptyPrompt?.inputs).success).toBe(true);
+  });
+
+  it("enforces the published duration range", () => {
+    const { minimum, maximum } = catalog.properties.duration;
+    for (const duration of [minimum, maximum]) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(true);
+    }
+    for (const duration of [minimum - 1, maximum + 1, 4.5]) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(false);
+    }
+  });
+});
 describe("WaveSpeed Seedance 2.5 Flash motion control", () => {
   const schema = createWaveSpeed({ apiKey: "test" }).api.v3.bytedance
     .seedance2p5Flash.motionControl.schema;

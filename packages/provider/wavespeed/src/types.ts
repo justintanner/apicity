@@ -73,6 +73,7 @@ import type {
   WaveSpeedPixversePixverseV7ImageToVideoRequestSchema,
   WaveSpeedPixversePixverseV7ReferenceToVideoRequestSchema,
   WaveSpeedPixversePixverseV7TextToVideoRequestSchema,
+  WaveSpeedMetaMuseVideo2TextToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p2FlashReferenceToVideoRequestSchema,
@@ -2391,6 +2392,24 @@ export interface WaveSpeedPixversePixverseV7Namespace {
 export interface WaveSpeedPixverseNamespace {
   pixverseV7: WaveSpeedPixversePixverseV7Namespace;
 }
+export type WaveSpeedMetaMuseVideo2TextToVideoRequest = z.input<
+  typeof WaveSpeedMetaMuseVideo2TextToVideoRequestSchema
+>;
+
+/** A model submit answers at once; poll `api.v3.predictions.result`. */
+export interface WaveSpeedMetaMuseVideo2TextToVideoMethod {
+  (
+    request: WaveSpeedMetaMuseVideo2TextToVideoRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedMetaMuseVideo2TextToVideoRequestSchema;
+}
+export interface WaveSpeedMetaMuseVideo2Namespace {
+  textToVideo: WaveSpeedMetaMuseVideo2TextToVideoMethod;
+}
+export interface WaveSpeedMetaNamespace {
+  museVideo2: WaveSpeedMetaMuseVideo2Namespace;
+}
 export interface WaveSpeedV3Namespace {
   predictions: WaveSpeedPredictionsNamespace;
   alibaba: WaveSpeedAlibabaNamespace;
@@ -2411,6 +2430,7 @@ export interface WaveSpeedV3Namespace {
   elevenlabs: WaveSpeedElevenlabsNamespace;
   murekaAi: WaveSpeedMurekaAiNamespace;
   pixverse: WaveSpeedPixverseNamespace;
+  meta: WaveSpeedMetaNamespace;
 }
 export interface WaveSpeedApiNamespace {
   v3: WaveSpeedV3Namespace;

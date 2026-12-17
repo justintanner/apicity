@@ -291,7 +291,11 @@ here. Identify a step by name, never by number.
    `publish_via=workflow`, GitHub publishes instead. The lane checks
    `release.yml`'s sha256 again, at the release commit, then pushes `stable`
    with the deploy key, because GitHub can only build a commit it has. If the
-   release changes `release.yml`, it dispatches `mode=dry-run` first. Then it
+   release changes a file the publish run executes (`release.yml`,
+   `scripts/release-npm.mjs`, or a module it imports: `scripts/lib/release-npm.mjs`
+   and `scripts/lib/check-npm-trust.mjs`), it dispatches `mode=dry-run` first.
+   Right before each dispatch it checks `release.yml`'s sha256 at the release
+   commit and the environment `npm-publish` again. Then it
    dispatches `mode=publish` with the release SHA and version, and watches the
    run in foreground waits of at most 9 minutes. The run publishes every
    provider, waits until npm shows them all, and publishes `@apicity/cli` last.
@@ -515,12 +519,15 @@ With `publish_via=workflow`, a partial publish is a failed run of
   npm, so the second run publishes the rest, `@apicity/cli` last.
 - **Wait first.** The lane reads what the failed run attempted: its result
   table, or, for a run with no table (cancelled, timed out, or its runner
-  died), the logs of its two publish steps. `npm view` for each package at the
-  version says what is visible. Attempted and not visible means wait, at most
-  30 minutes after the run ended, then dispatch once more. The table alone
-  never proves an upload: pnpm can label an npm killed by a signal as
-  uploaded. With no table and no readable log, the lane stops before any
-  second dispatch and mails the mayor.
+  died), GitHub's step list and the logs of its two publish steps. A step that
+  was cut also counts the next package it walks that npm does not show: it may
+  have been in flight. `npm view` for each package at the version says what is
+  visible. Attempted and not visible means wait, at most 30 minutes after the
+  run ended, then dispatch once more. The table alone never proves an upload:
+  pnpm can label an npm killed by a signal as uploaded. When neither the table
+  nor the log can say what was attempted (gh fails, the log is empty, or gh
+  cannot tell its steps apart), the lane stops before any second dispatch and
+  mails the mayor.
 - **Staged versions.** A version the run attempted that npm still does not
   show after 30 minutes is not uploaded again: a second upload fails with E409
   ("Cannot publish over previously staged version"). While the old token
@@ -537,11 +544,15 @@ With `publish_via=workflow`, a partial publish is a failed run of
   there is the staged path, not a retry. Then it mails the mayor. Without the
   token it stops before the tag and mails the mayor.
 - **One dispatch at a time.** The lane records every dispatch (mode, run id,
-  commit, time) in a `/tmp` file and in the release bead's notes. It
-  dispatches nothing while a run of the same mode for the release commit is
-  open or less than 10 minutes old, and a further `publish` needs an explicit
-  switch, so running a block twice still dispatches once. Every stop after the
-  push says that `stable` is pushed and at which commit.
+  commit, time) in a `/tmp` file and in the release bead's notes, and reads the
+  union of the two before it dispatches. It dispatches nothing while a run of
+  the same mode for the release commit is open or less than 10 minutes old on
+  GitHub, or recorded less than 10 minutes ago and not yet listed by GitHub as
+  completed. A further `publish` needs an explicit switch, `AGAIN`, equal to
+  the larger of the publish runs GitHub holds and the record holds. So running a
+  block twice still dispatches once, also in the seconds before GitHub lists a
+  new run. Every stop after the push says that `stable` is pushed and at which
+  commit.
 
 If a published version is broken, `npm deprecate @apicity/<pkg>@<version>
 "reason"` from the publishing account. Within 72h of publish you can

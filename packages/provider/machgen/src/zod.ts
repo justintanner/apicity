@@ -50,9 +50,9 @@ export const MACHGEN_VIDEO_MODEL_TASK_TYPES = {
   // generate task type.
   "Seedance-2.5-Flash": ["T2V", "I2V", "R2V"],
   // Kling 4.0 (https://www.machgen.ai/docs/rest_api/models/kling). This
-  // account's GET /api/v0/models also lists T2V and R2V on 2026-12-17; only
-  // I2V is wired and priced so far.
-  "Kling-v4": ["I2V"],
+  // account's GET /api/v0/models also lists T2V on 2026-12-17; I2V and R2V
+  // are wired and priced.
+  "Kling-v4": ["I2V", "R2V"],
   "Topaz-Video-Precision": ["UPSCALE"],
   "Topaz-Video-Precision-Animation": ["UPSCALE"],
   "Topaz-Video-Generative": ["UPSCALE"],
@@ -85,6 +85,13 @@ export interface MachGenVideoGrid {
   startOffset?: boolean;
   /** R2V: accepted `reference_video_operation` values. */
   operations?: readonly ("reference" | "edit" | "extend")[];
+  /**
+   * R2V: when `"requested"`, `reference_video_operation: "edit"` validates
+   * `duration_secs` instead of matching the source video's length.
+   */
+  editDuration?: "requested";
+  /** R2V: the most Kling library elements accepted in `video_config.element_ids`. */
+  maxElements?: number;
   /** Accepted `fps` values, where MachGen checks them. */
   fps?: readonly number[];
   /**
@@ -476,10 +483,12 @@ export const MACHGEN_VIDEO_GRIDS: Readonly<
     },
   },
   // GET /api/v0/models and MachGen's 400s, 2026-12-17
-  // (tests/fixtures/machgen-evidence/machgen-kling-v4-i2v-2026-12-17.json).
-  // The ratio comes from the image. MachGen's docs and the web app's
-  // capability contract allow an end frame alone or both ends. Prompts take
-  // 26,000 ASCII or 11,000 other characters.
+  // (tests/fixtures/machgen-evidence/machgen-kling-v4-i2v-2026-12-17.json and
+  // machgen-kling-v4-r2v-2026-12-17.json). I2V takes the ratio from the image
+  // and allows an end frame alone or both ends. R2V takes up to 10 images and
+  // 5 videos (15 in all, no audio), reference or edit (with requested
+  // duration_secs), and up to 7 elements. Prompts take 26,000 ASCII or 11,000
+  // other characters.
   "Kling-v4": {
     I2V: {
       heights: [720, 1080, 2160],
@@ -487,6 +496,17 @@ export const MACHGEN_VIDEO_GRIDS: Readonly<
       aspectRatios: [],
       endFrame: true,
       loneEndFrame: true,
+      fps: [24],
+      promptChars: { ascii: 26000, nonAscii: 11000 },
+    },
+    R2V: {
+      heights: [720, 1080, 2160],
+      durations: [-1, ...secs(3, 30)],
+      aspectRatios: ADAPTIVE,
+      references: { images: 10, videos: 5, audios: 0, total: 15 },
+      operations: ["reference", "edit"],
+      editDuration: "requested",
+      maxElements: 7,
       fps: [24],
       promptChars: { ascii: 26000, nonAscii: 11000 },
     },
@@ -582,10 +602,21 @@ export const MachGenVideoConfigSchema = z.object({
   multi_prompt: z.array(z.string()).min(1).max(6).optional(),
   shot_type: z.enum(["customize", "intelligence"]).optional(),
   shot_durations: z.array(z.number().int().min(1)).optional(),
-  element_ids: z.array(z.number().int()).max(3).optional(),
-  element_handles: z.array(z.string()).max(3).optional(),
+  element_ids: z.array(z.number().int()).optional(),
+  element_handles: z.array(z.string()).optional(),
   // Kling-v3 only.
   negative_prompt: z.string().optional(),
+  // Kling-v4 R2V: "native" (default) generates sound; "original" keeps the
+  // first video's audio (requires a video and cannot combine with voices).
+  audio_source: z.enum(["native", "original"]).optional(),
+  // Kling-v4 R2V: one role per src_image_urls entry, without keyframe_indices.
+  image_roles: z
+    .array(
+      z.enum(["first_frame", "middle_frame", "last_frame", "reference_image"])
+    )
+    .optional(),
+  // Kling-v4 R2V: up to three distinct handle names mapped to voice IDs.
+  voice_references: z.record(z.string(), z.string()).optional(),
   // Kling-v4: HDR at 1080p and 2160p only, per MachGen's docs. MachGen
   // answers 403 "not available for your account" to accounts without HDR
   // access (this one, on 2026-12-17). Omitted means sdr.
@@ -634,10 +665,12 @@ export const MACHGEN_I2I_MAX_IMAGES: Readonly<Record<string, number>> = {
   "MAI-Image-2.7-Flash": 5,
 };
 
-// MachGen's REST docs cap reference images at 9
+// MachGen's REST docs cap reference images at 9 and reference videos at 3
 // (https://www.machgen.ai/docs/rest_api#reference-video-and-audio). Every
-// video task keeps that ceiling; I2V and some R2V grids allow fewer.
+// video task keeps those ceilings unless an R2V grid declares its own (such as
+// Kling-v4's 10 images and 5 videos).
 const VIDEO_MAX_IMAGES = 9;
+const VIDEO_MAX_VIDEOS = 3;
 
 const AUTO_SIZE_CONFLICT =
   "Automatic image size requires a supported model and no explicit dimensions or ratio";
@@ -1086,7 +1119,8 @@ export const MachGenGenerateRequestSchema = z
     keyframe_indices: z
       .array(z.union([z.literal(0), z.literal(-1)]))
       .optional(),
-    src_video_urls: z.array(z.string()).max(3).optional(),
+    // The video cap depends on the model's R2V grid, so the refinement checks it.
+    src_video_urls: z.array(z.string()).optional(),
     src_audio_urls: z.array(z.string()).max(3).optional(),
     src_task_ids: z.array(z.string()).optional(),
     src_file_urls: z.array(z.string()).max(1).optional(),
@@ -1191,6 +1225,14 @@ export const MachGenGenerateRequestSchema = z
         ["src_image_urls"],
         `${req.task_type} accepts at most ${VIDEO_MAX_IMAGES} ${r2v ? "reference" : "source"} images; got ${images.length}`
       );
+    const gridVideoCap = r2v
+      ? MACHGEN_VIDEO_GRIDS[req.model]?.R2V?.references?.videos
+      : undefined;
+    if (videos.length > VIDEO_MAX_VIDEOS && gridVideoCap === undefined)
+      issue(
+        ["src_video_urls"],
+        `${req.task_type} accepts at most ${VIDEO_MAX_VIDEOS} ${r2v ? "reference" : "source"} videos; got ${videos.length}`
+      );
     if (!req.video_config) {
       issue(["video_config"], "video_config is required for video tasks");
       return;
@@ -1240,6 +1282,115 @@ export const MachGenGenerateRequestSchema = z
                 `${map} ${name} points at index ${index}, but there are ${refs.length} references`
               );
       }
+    }
+    const elementIds = req.video_config.element_ids;
+    const elementHandles = req.video_config.element_handles;
+    const elementHandleSet = new Set<string>();
+    if (elementIds !== undefined || elementHandles !== undefined) {
+      const ids = elementIds ?? [];
+      const handles = elementHandles ?? [];
+      const uniqueIds = new Set(ids);
+      if (
+        ids.length !== handles.length ||
+        uniqueIds.size !== ids.length ||
+        ids.some((id) => id <= 0) ||
+        handles.some((h) => !h.trim())
+      )
+        issue(
+          ["video_config", "element_ids"],
+          "Provide one handle per unique positive element ID"
+        );
+      const maxElements =
+        (r2v ? MACHGEN_VIDEO_GRIDS[req.model]?.R2V?.maxElements : undefined) ??
+        3;
+      if (ids.length > maxElements)
+        issue(
+          ["video_config", "element_ids"],
+          `${req.model} accepts at most ${maxElements} elements; got ${ids.length}`
+        );
+      for (const handle of handles) {
+        if (
+          !handle ||
+          /[\s@]/.test(handle) ||
+          subjects.has(handle) ||
+          elementHandleSet.has(handle)
+        )
+          issue(
+            ["video_config", "element_handles"],
+            "Reference names must be unique without spaces or @"
+          );
+        elementHandleSet.add(handle);
+      }
+    }
+    const voiceRefs = req.video_config.voice_references;
+    const voiceEntries = voiceRefs ? Object.entries(voiceRefs) : [];
+    if (voiceEntries.length > 3)
+      issue(
+        ["video_config", "voice_references"],
+        "At most 3 voice references are supported"
+      );
+    const seenVoices = new Set<string>();
+    for (const [name, id] of voiceEntries) {
+      if (!id.trim())
+        issue(["video_config", "voice_references", name], "Invalid voice ID");
+      if (
+        !name ||
+        /[\s@]/.test(name) ||
+        subjects.has(name) ||
+        elementHandleSet.has(name) ||
+        seenVoices.has(name)
+      )
+        issue(
+          ["video_config", "voice_references", name],
+          "Reference names must be unique without spaces or @"
+        );
+      seenVoices.add(name);
+    }
+    const audioSource = req.video_config.audio_source;
+    if (audioSource !== undefined && req.video_config.audio === false)
+      issue(
+        ["video_config", "audio_source"],
+        "Audio source conflicts with disabled audio"
+      );
+    if (
+      audioSource === "original" &&
+      ((!videos.length && !req.src_task_ids?.length && !elementIds?.length) ||
+        voiceEntries.length > 0)
+    )
+      issue(
+        ["video_config", "audio_source"],
+        "Original audio requires a video and cannot be combined with voices"
+      );
+    const imageRoles = req.video_config.image_roles;
+    if (imageRoles !== undefined) {
+      if (imageRoles.length !== images.length || keyframes !== undefined)
+        issue(
+          ["video_config", "image_roles"],
+          "Supply one image role per source image without keyframe_indices"
+        );
+      let firstCount = 0;
+      let lastCount = 0;
+      let stage = 0;
+      let badOrder = false;
+      for (const role of imageRoles) {
+        if (role === "first_frame") {
+          if (firstCount > 0 || stage > 1) badOrder = true;
+          firstCount++;
+          stage = Math.max(stage, 1);
+        } else if (role === "middle_frame") {
+          if (stage > 2) badOrder = true;
+          stage = Math.max(stage, 2);
+        } else if (role === "last_frame") {
+          if (lastCount > 0) badOrder = true;
+          lastCount++;
+          stage = 3;
+        }
+      }
+      if (badOrder)
+        issue(
+          ["video_config", "image_roles"],
+          "Keyframes must be unique at the ends and in playback order"
+        );
     }
     if (req.task_type === "I2V") {
       if (images.length > 2)
@@ -1421,10 +1572,12 @@ export const MachGenGenerateRequestSchema = z
           `Prompt exceeds the combined character limit: ${model} ${task} takes ${ascii} ASCII or ${nonAscii} other characters, shared in proportion`
         );
     }
-    // An edit matches the source's length, so MachGen ignores duration_secs.
+    // An edit matches the source's length (ignoring duration_secs) unless the
+    // model's R2V grid declares requested edit durations (Kling-v4).
     if (
       duration_secs !== undefined &&
-      req.reference_video_operation !== "edit" &&
+      (req.reference_video_operation !== "edit" ||
+        grid.editDuration === "requested") &&
       !grid.durations.includes(duration_secs)
     )
       issue(

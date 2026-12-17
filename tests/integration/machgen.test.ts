@@ -156,6 +156,43 @@ const klingV4Evidence = JSON.parse(
   }>;
 };
 
+// Kling-v4 R2V from this account's model list, MachGen's 400s and 403s, the
+// pricebook and the web app's contract on 2026-12-17.
+const klingV4R2vEvidence = JSON.parse(
+  readFileSync(
+    "tests/fixtures/machgen-evidence/machgen-kling-v4-r2v-2026-12-17.json",
+    { encoding: "utf8" }
+  )
+) as Pick<typeof evidence, "grids" | "taskTypes"> & {
+  modelList: {
+    surfaces: string[];
+    r2v: {
+      heights: number[];
+      durations: number[];
+      aspect_ratios: string[];
+      max_prompt_chars: number;
+      max_reference_images: number;
+      max_reference_videos: number;
+      max_reference_audios: number | null;
+      min_reference_inputs: number;
+      max_reference_inputs: number;
+      operations: string[];
+      edit_duration: string;
+    };
+  };
+  wallet: {
+    before: { balance_micros: number };
+    after: { balance_micros: number };
+  };
+  probes: Array<{
+    label: string;
+    request: Record<string, unknown>;
+    promptRuns?: Array<[string, number]>;
+    status: number;
+    response: string;
+  }>;
+};
+
 // SHARPEN rules and heights from MachGen's quote on 2026-10-31.
 const sharpenEvidence = JSON.parse(
   readFileSync(
@@ -227,7 +264,10 @@ describe("MachGen", () => {
       ...geminiOmniEvidence.grids,
       ...seedanceFlashEvidence.grids,
       ...seedance2160Evidence.grids,
-      ...klingV4Evidence.grids,
+      "Kling-v4": {
+        ...klingV4Evidence.grids["Kling-v4"],
+        ...klingV4R2vEvidence.grids["Kling-v4"],
+      },
     };
     // Each Turbo 400 names the grid the fixture pins.
     for (const probe of turboEvidence.probes)
@@ -310,7 +350,7 @@ describe("MachGen", () => {
     const r2v = Object.entries(MACHGEN_VIDEO_MODEL_TASK_TYPES)
       .filter(([, tasks]) => (tasks as readonly string[]).includes("R2V"))
       .map(([model]) => model);
-    expect(r2v).toHaveLength(18);
+    expect(r2v).toHaveLength(19);
     for (const model of r2v)
       expect(MACHGEN_VIDEO_GRIDS[model]?.R2V, model).toBeDefined();
     // Upscale tiers and engines from the quote's 400s.
@@ -742,7 +782,7 @@ describe("MachGen", () => {
     const kling = MACHGEN_VIDEO_GRIDS["Kling-v4"]!.I2V!;
     const list = klingV4Evidence.modelList.i2v;
     expect(MACHGEN_VIDEO_MODEL_TASK_TYPES["Kling-v4"]).toEqual(
-      klingV4Evidence.taskTypes["Kling-v4"]
+      expect.arrayContaining(klingV4Evidence.taskTypes["Kling-v4"]!)
     );
     expect(klingV4Evidence.modelList.surfaces).toEqual(["I2V", "R2V", "T2V"]);
     expect(kling.heights).toEqual(list.heights);
@@ -874,6 +914,203 @@ describe("MachGen", () => {
         ...valid,
         src_image_urls: [CAT, CAT],
         keyframe_indices: [0, -1],
+      }).success
+    ).toBe(true);
+  });
+  it("restates MachGen's Kling-v4 R2V rules", () => {
+    const kling = MACHGEN_VIDEO_GRIDS["Kling-v4"]!.R2V!;
+    const list = klingV4R2vEvidence.modelList.r2v;
+    expect(MACHGEN_VIDEO_MODEL_TASK_TYPES["Kling-v4"]).toEqual(
+      klingV4R2vEvidence.taskTypes["Kling-v4"]
+    );
+    expect(klingV4R2vEvidence.modelList.surfaces).toEqual([
+      "I2V",
+      "R2V",
+      "T2V",
+    ]);
+    expect(kling.heights).toEqual(list.heights);
+    expect(kling.durations).toEqual(list.durations);
+    expect(kling.aspectRatios).toEqual(list.aspect_ratios);
+    expect(kling).toMatchObject({
+      references: {
+        images: list.max_reference_images,
+        videos: list.max_reference_videos,
+        audios: 0,
+        total: list.max_reference_inputs,
+      },
+      operations: ["reference", "edit"],
+      editDuration: "requested",
+      maxElements: 7,
+      fps: [24],
+      promptChars: { ascii: 26000, nonAscii: 11000 },
+    });
+    expect(list.operations).toEqual(["edit", "reference"]);
+    expect(list.edit_duration).toBe("requested");
+    expect(klingV4R2vEvidence.wallet.after.balance_micros).toBe(
+      klingV4R2vEvidence.wallet.before.balance_micros
+    );
+    expect(klingV4R2vEvidence.probes).toHaveLength(50);
+    for (const p of klingV4R2vEvidence.probes)
+      expect([400, 403], p.label).toContain(p.status);
+    const probe = (label: string) => {
+      const found = klingV4R2vEvidence.probes.find((p) => p.label === label);
+      expect(found, label).toBeDefined();
+      return found!;
+    };
+    const said = (label: string) => probe(label).response.replace(/[[\]]/g, "");
+    const issuesOf = (label: string) => {
+      const { request, promptRuns } = probe(label);
+      const result = MachGenGenerateRequestSchema.safeParse({
+        ...request,
+        prompt: promptRuns
+          ? promptRuns.map(([char, count]) => char.repeat(count)).join("")
+          : request.prompt,
+      });
+      return result.success
+        ? []
+        : result.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`);
+    };
+    const d999 = `video_config.duration_secs: ${said("r2v-h720-d999")}`;
+    expect(issuesOf("r2v-h999-d999")).toEqual([
+      `video_config.height: ${said("r2v-h999-d999")}`,
+      d999,
+    ]);
+    expect(issuesOf("r2v-h720-d2")).toEqual([
+      `video_config.duration_secs: ${said("r2v-h720-d2")}`,
+    ]);
+    // Edit mode on Kling-v4 still checks duration_secs.
+    expect(issuesOf("r2v-op-edit-0ref-d999")).toEqual([d999]);
+    expect(issuesOf("r2v-op-edit-h999-d999")).toEqual([
+      `video_config.height: ${said("r2v-op-edit-h999-d999")}`,
+      d999,
+    ]);
+    for (const label of [
+      "r2v-h720-d999",
+      "r2v-h2160-d999",
+      "r2v-h720-ar-adaptive-d999",
+      "r2v-10img-d999",
+      "r2v-5vid-clean-d999",
+      "r2v-10img-5vid-d999",
+      "r2v-image-roles-valid-d999",
+      "r2v-image-roles-first-last-only-d999",
+      "r2v-image-roles-only-first-frame-d999",
+      "r2v-image-roles-first-frame-plus-vid-d999",
+      "r2v-image-roles-first-middle-d999",
+      "r2v-image-roles-two-middle-d999",
+      "r2v-voices-3-d999",
+      "r2v-elements-7-d999",
+      "r2v-audio-source-orig-vid-d999",
+    ]) {
+      expect(said(label), label).toBe(said("r2v-h720-d999"));
+      expect(issuesOf(label), label).toEqual([d999]);
+    }
+    expect(issuesOf("r2v-h720-fps30-d999")).toEqual([
+      `video_config.fps: ${said("r2v-h720-fps30-d999")}`,
+      d999,
+    ]);
+    expect(issuesOf("r2v-prompt26001-d999")[0]).toMatch(
+      /^prompt: Prompt exceeds the combined character limit: /
+    );
+    expect(issuesOf("r2v-11img-d999")).toEqual([
+      d999,
+      "src_image_urls: Kling-v4 R2V accepts at most 10 reference images; got 11",
+    ]);
+    expect(issuesOf("r2v-6vid-clean-d999")).toEqual([
+      d999,
+      "src_video_urls: Kling-v4 R2V accepts at most 5 reference videos; got 6",
+    ]);
+    expect(issuesOf("r2v-1aud-d999")).toEqual([
+      d999,
+      "src_audio_urls: Kling-v4 R2V accepts at most 0 reference audio clips; got 1",
+    ]);
+    expect(issuesOf("r2v-op-extend-d999")).toEqual([
+      d999,
+      "reference_video_operation: Kling-v4 R2V does not support reference_video_operation='extend'; allowed operations: reference, edit",
+    ]);
+    expect(issuesOf("r2v-start-offset-d999")).toEqual([
+      d999,
+      "reference_video_start_secs: Kling-v4 R2V reads every reference video from its start; it does not support reference_video_start_secs",
+    ]);
+    for (const label of [
+      "r2v-audio-source-orig-novid-d999",
+      "r2v-audio-source-orig-voice-d999",
+    ])
+      expect(issuesOf(label), label).toEqual([
+        `video_config.audio_source: ${said(label)}`,
+        d999,
+      ]);
+    expect(issuesOf("r2v-audio-false-source-d999")).toEqual([
+      `video_config.audio_source: ${said("r2v-audio-false-source-d999")}`,
+      d999,
+    ]);
+    expect(issuesOf("r2v-audio-source-bogus-d999")[0]).toMatch(
+      /^video_config\.audio_source: /
+    );
+    expect(issuesOf("r2v-image-roles-mismatch-d999")).toEqual([
+      `video_config.image_roles: ${said("r2v-image-roles-mismatch-d999")}`,
+      d999,
+    ]);
+    expect(issuesOf("r2v-image-roles-bogus-d999")[0]).toMatch(
+      /^video_config\.image_roles\.0: /
+    );
+    for (const label of [
+      "r2v-image-roles-dup-first-d999",
+      "r2v-image-roles-order-d999",
+    ])
+      expect(issuesOf(label), label).toEqual([
+        `video_config.image_roles: ${said(label)}`,
+        d999,
+      ]);
+    expect(issuesOf("r2v-voices-4-d999")).toEqual([
+      `video_config.voice_references: ${said("r2v-voices-4-d999")}`,
+      d999,
+    ]);
+    expect(issuesOf("r2v-voices-empty-id-d999")).toEqual([
+      `video_config.voice_references.narrator: ${said("r2v-voices-empty-id-d999")}`,
+      d999,
+    ]);
+    expect(issuesOf("r2v-voices-dup-handle-d999")).toEqual([
+      `video_config.voice_references.cat: ${said("r2v-voices-dup-handle-d999")}`,
+      d999,
+    ]);
+    for (const label of [
+      "r2v-elements-mismatch-d999",
+      "r2v-elements-zero-d999",
+      "r2v-elements-dup-d999",
+    ])
+      expect(issuesOf(label), label).toEqual([
+        `video_config.element_ids: ${said(label)}`,
+        d999,
+      ]);
+    expect(issuesOf("r2v-elements-8-d999")).toEqual([
+      "video_config.element_ids: Kling-v4 accepts at most 7 elements; got 8",
+      d999,
+    ]);
+    expect(probe("r2v-h720-hdr-d999").status).toBe(403);
+    expect(issuesOf("r2v-h720-hdr-d999")).toEqual([d999]);
+    // Valid R2V payloads pass cleanly.
+    const valid = {
+      model: "Kling-v4",
+      task_type: "R2V",
+      prompt: "The cat in @cat walks across the floor.",
+      src_image_urls: [CAT],
+      subject_to_image_ids: { cat: [0] },
+      video_config: { height: 720, aspect_ratio: "16:9", duration_secs: 3 },
+    };
+    expect(MachGenGenerateRequestSchema.safeParse(valid).success).toBe(true);
+    expect(
+      MachGenGenerateRequestSchema.safeParse({
+        ...valid,
+        src_video_urls: Array(5).fill(MACHGEN_REF_VIDEO),
+        video_config: {
+          height: 1080,
+          aspect_ratio: "adaptive",
+          duration_secs: 5,
+          audio_source: "original",
+          element_ids: [1, 2, 3, 4, 5, 6, 7],
+          element_handles: ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+        },
+        reference_video_operation: "edit",
       }).success
     ).toBe(true);
   });

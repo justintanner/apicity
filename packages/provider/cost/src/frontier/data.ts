@@ -2283,6 +2283,11 @@ export const FRONTIER = {
             dotPath: "v2.klingai.omniVideo.kling4p0Flash",
             pricingKey: "klingai/omni-video/kling-4.0-flash",
           },
+          {
+            provider: "machgen",
+            dotPath: "api.v0.generate",
+            modelId: "Kling-v4",
+          },
         ],
       },
     ],

@@ -55,7 +55,7 @@ const PRICED_TASKS: Record<string, readonly string[]> = {
   "Grok-Imagine-Video": ["T2V"],
   "Gemini-Omni-1.2-Flash": [...ALL, "UPSCALE"],
   "Seedance-2.5-Flash": ALL,
-  "Kling-v4": ["I2V"],
+  "Kling-v4": ["I2V", "R2V"],
   "Vidu-Q4-Preview": ["I2V", "R2V"],
   "Vidu-Q3-Pro-Fast": ["I2V"],
   "Pixverse-V6": ALL,
@@ -466,6 +466,56 @@ const geminiHeight: PerUnitPricing["select"][number] = {
       : height.pick(p),
 };
 
+// Kling-v4 R2V bills requested duration_secs even in edit mode
+// (reference_video_operation_controls.edit.duration === "requested") and
+// enforces a 2x minimum output-length floor when reference videos are
+// supplied (inputVideoMinBilledOutputMultiple: 2 in the web app's contract):
+// billed seconds = max(ceil(input) + output, 2 * output). element_ids can
+// reference video characters whose type and duration are opaque here, so
+// non-empty element_ids fails closed like src_task_ids.
+function klingV4OutputSeconds(
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined {
+  const duration = asNumber(config(p).duration_secs);
+  if (duration === -1) return hintSeconds(hints);
+  return duration !== undefined && duration >= 1 ? duration : undefined;
+}
+
+function klingV4Seconds(
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined {
+  if (!pricedTask(p)) return undefined;
+  if (has(p, "src_task_ids")) return undefined;
+  if (has(config(p), "element_ids")) return undefined;
+  const out = klingV4OutputSeconds(p, hints);
+  if (out === undefined) return undefined;
+  if (!inputVideo(p)) return out;
+  const input = hintInputSeconds(hints);
+  return input === undefined
+    ? undefined
+    : Math.max(Math.ceil(input) + out, 2 * out);
+}
+
+function klingV4Warn(p: Record<string, unknown>, hints?: CostHints): string[] {
+  if (!pricedTask(p)) return warn(p, hints);
+  if (has(p, "src_task_ids")) return warn(p, hints);
+  if (has(config(p), "element_ids"))
+    return [
+      "MachGen Kling-v4 video_config.element_ids can include video characters whose type and duration change the rate and billed seconds; an exact estimate is unavailable.",
+    ];
+  if (config(p).duration_secs === -1 && hintSeconds(hints) === undefined)
+    return [
+      "MachGen bills the generated length for duration_secs -1; pass costHints.durationSeconds.",
+    ];
+  if (inputVideo(p) && hintInputSeconds(hints) === undefined)
+    return [
+      "MachGen bills Kling-v4 reference videos at max(ceil(input) + output, 2 * output) seconds; pass costHints.inputDurationSeconds.",
+    ];
+  return [];
+}
+
 export const machgen: Record<string, ModelPricing> = {
   ...machgenImages,
   "MiniMax-H3": {
@@ -586,15 +636,35 @@ export const machgen: Record<string, ModelPricing> = {
     { ...pricebookSource, asOf: "2026-11-25" }
   ),
   // Public pricebook, read 2026-12-17: 157000 / 235000 / 549000 micros per
-  // second at 720p / 1080p / 2160p, gross before the rows' 15% Generation
-  // Credit, with no promotion. The rows have no audio or dynamic-range axis,
-  // and the web app's estimator prices HDR like SDR. The has_input_video
-  // rows (94000 / 141000 / 329000) price an R2V reference video, which is
-  // not wired yet.
-  "Kling-v4": flat({ "720": 0.157, "1080": 0.235, "2160": 0.549 }, [height], {
-    ...pricebookSource,
-    asOf: "2026-12-17",
-  }),
+  // second at 720p / 1080p / 2160p without input video, and 94000 / 141000 /
+  // 329000 micros per second with an R2V input video (has_input_video: true),
+  // gross before the rows' 15% Generation Credit, with no promotion. The rows
+  // have no audio, task-type or dynamic-range axis, and the web app's
+  // estimator prices HDR like SDR and enforces inputVideoMinBilledOutputMultiple:
+  // 2 on R2V with reference video.
+  "Kling-v4": {
+    ...flat(
+      {
+        "no-video|720": 0.157,
+        "no-video|1080": 0.235,
+        "no-video|2160": 0.549,
+        "video|720": 0.094,
+        "video|1080": 0.141,
+        "video|2160": 0.329,
+      },
+      [
+        {
+          name: "videoInput",
+          required: true,
+          pick: (p) => (inputVideo(p) ? "video" : "no-video"),
+        },
+        height,
+      ],
+      { ...pricebookSource, asOf: "2026-12-17" }
+    ),
+    units: klingV4Seconds,
+    warn: klingV4Warn,
+  },
   "Wan2.2-A14B": flat({ "480": 0.018, "720": 0.036 }),
   // The pricebook's 540p and 720p rows are not requestable: MachGen's API
   // takes LTX-2.3-Pro only at 1080p, 1440p and 2160p.

@@ -6915,6 +6915,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "seconds",
       source: {
+        url: "https://wavespeed.ai/models/minimax/h3-highspeed/text-to-video",
+        asOf: "2026-12-17",
+      },
+    },
+    ["POST api.v3.minimax.h3Highspeed.textToVideo"]
+  ),
+  ...rows(
+    "wavespeed",
+    {
+      kind: "metered",
+      unit: "seconds",
+      source: {
         url: "https://wavespeed.ai/models/minimax/h3-lite/image-to-video",
         asOf: "2026-12-17",
       },

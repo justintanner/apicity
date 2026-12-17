@@ -1132,6 +1132,16 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.minimax.h3Highspeed.textToVideo": {
+    "source": "wavespeed/minimax-h3-highspeed-text-to-video",
+    "payload": {
+      "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+      "resolution": "768p",
+      "duration": 4
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.minimax.h3Lite.imageToVideo": {
     "source": "wavespeed/minimax-h3-lite-image-to-video",
     "payload": {

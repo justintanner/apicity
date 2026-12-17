@@ -1,0 +1,390 @@
+{
+  "asOf": "2026-12-17",
+  "model": "minimax/h3-highspeed/text-to-video",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/minimax/h3-highspeed/text-to-video",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "aspect_ratio": {
+        "default": "16:9",
+        "description": "Output aspect ratio.",
+        "enum": ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+        "type": "string"
+      },
+      "duration": {
+        "default": 5,
+        "description": "Output video duration in seconds.",
+        "enum": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+        "type": "integer",
+        "x-ui-component": "select"
+      },
+      "prompt": {
+        "description": "Text description of the video scene, action, camera movement, and style.",
+        "maxLength": 7000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "resolution": {
+        "default": "768p",
+        "description": "Output video resolution.",
+        "enum": ["768p"],
+        "type": "string"
+      }
+    },
+    "required": ["prompt"],
+    "type": "object",
+    "x-order-properties": ["prompt", "aspect_ratio", "resolution", "duration"]
+  },
+  "pageUrl": "https://wavespeed.ai/models/minimax/h3-highspeed/text-to-video",
+  "page": {
+    "model_uuid": "minimax/h3-highspeed/text-to-video",
+    "base_price": 60000,
+    "min_price": 60000,
+    "discount_rate": 100,
+    "variable_price": true,
+    "price_unit": "second",
+    "price_inputs": ["duration"],
+    "formula_shape": "4bf315dbf181df1b"
+  },
+  "llmsUrl": "https://wavespeed.ai/models/minimax/h3-highspeed/text-to-video/llms.txt",
+  "llmsPricing": "## Pricing\n\nBilling is per second of requested video duration: **$0.06 per second** (price per second of video, shown for a 5-second duration).\n\n| Duration | Price |\n|---------:|------:|\n| 4s | $0.24 |\n| 5s (default) | $0.30 |\n| 10s | $0.60 |\n| 15s | $0.90 |\n\nA request with default settings costs $0.30 per run.",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 100,
+  "quotes": [
+    {
+      "case": "defaults (prompt only)",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise."
+      },
+      "price": 0.3,
+      "discounted_price": 0.3
+    },
+    {
+      "case": "768p omitted duration",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "768p"
+      },
+      "price": 0.3,
+      "discounted_price": 0.3
+    },
+    {
+      "case": "omitted resolution duration 4",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "duration": 4
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    },
+    {
+      "case": "768p duration 4",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "768p",
+        "duration": 4
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    },
+    {
+      "case": "768p duration 5",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "768p",
+        "duration": 5
+      },
+      "price": 0.3,
+      "discounted_price": 0.3
+    },
+    {
+      "case": "768p duration 6",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "768p",
+        "duration": 6
+      },
+      "price": 0.36,
+      "discounted_price": 0.36
+    },
+    {
+      "case": "768p duration 7",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "768p",
+        "duration": 7
+      },
+      "price": 0.42,
+      "discounted_price": 0.42
+    },
+    {
+      "case": "768p duration 8",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "768p",
+        "duration": 8
+      },
+      "price": 0.48,
+      "discounted_price": 0.48
+    },
+    {
+      "case": "768p duration 9",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "768p",
+        "duration": 9
+      },
+      "price": 0.54,
+      "discounted_price": 0.54
+    },
+    {
+      "case": "768p duration 10",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "768p",
+        "duration": 10
+      },
+      "price": 0.6,
+      "discounted_price": 0.6
+    },
+    {
+      "case": "768p duration 11",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "768p",
+        "duration": 11
+      },
+      "price": 0.66,
+      "discounted_price": 0.66
+    },
+    {
+      "case": "768p duration 12",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "768p",
+        "duration": 12
+      },
+      "price": 0.72,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "768p duration 13",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "768p",
+        "duration": 13
+      },
+      "price": 0.78,
+      "discounted_price": 0.78
+    },
+    {
+      "case": "768p duration 14",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "768p",
+        "duration": 14
+      },
+      "price": 0.84,
+      "discounted_price": 0.84
+    },
+    {
+      "case": "768p duration 15",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "768p",
+        "duration": 15
+      },
+      "price": 0.9,
+      "discounted_price": 0.9
+    },
+    {
+      "case": "aspect_ratio 21:9 768p duration 4",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "aspect_ratio": "21:9",
+        "resolution": "768p",
+        "duration": 4
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    },
+    {
+      "case": "aspect_ratio 16:9 768p duration 4",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "aspect_ratio": "16:9",
+        "resolution": "768p",
+        "duration": 4
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    },
+    {
+      "case": "aspect_ratio 4:3 768p duration 4",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "aspect_ratio": "4:3",
+        "resolution": "768p",
+        "duration": 4
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    },
+    {
+      "case": "aspect_ratio 1:1 768p duration 4",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "aspect_ratio": "1:1",
+        "resolution": "768p",
+        "duration": 4
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    },
+    {
+      "case": "aspect_ratio 3:4 768p duration 4",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "aspect_ratio": "3:4",
+        "resolution": "768p",
+        "duration": 4
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    },
+    {
+      "case": "aspect_ratio 9:16 768p duration 4",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "aspect_ratio": "9:16",
+        "resolution": "768p",
+        "duration": 4
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "no prompt",
+      "inputs": {
+        "resolution": "768p",
+        "duration": 4
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    },
+    {
+      "case": "empty body",
+      "inputs": {},
+      "price": 0.3,
+      "discounted_price": 0.3
+    },
+    {
+      "case": "empty prompt",
+      "inputs": {
+        "prompt": "",
+        "resolution": "768p",
+        "duration": 4
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    },
+    {
+      "case": "off-enum aspect_ratio 2:1",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "aspect_ratio": "2:1",
+        "resolution": "768p",
+        "duration": 4
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    },
+    {
+      "case": "off-enum resolution 2k",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "2k",
+        "duration": 4
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    },
+    {
+      "case": "off-enum resolution 480p",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "480p",
+        "duration": 4
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    },
+    {
+      "case": "off-enum resolution 1080p",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "1080p",
+        "duration": 4
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    },
+    {
+      "case": "unknown field seed",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "768p",
+        "duration": 4,
+        "seed": 42
+      },
+      "price": 0.24,
+      "discounted_price": 0.24
+    }
+  ],
+  "rejected": [
+    {
+      "case": "duration 3",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "768p",
+        "duration": 3
+      },
+      "status": 400,
+      "message": "field \"duration\" must be one of [4, 5, 6, 7, 8, 9, 10, 11, ... 4 more], got number 3; please use one of the allowed values"
+    },
+    {
+      "case": "duration 16",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "768p",
+        "duration": 16
+      },
+      "status": 400,
+      "message": "field \"duration\" must be one of [4, 5, 6, 7, 8, 9, 10, 11, ... 4 more], got number 16; please use one of the allowed values"
+    },
+    {
+      "case": "duration 4.5",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "768p",
+        "duration": 4.5
+      },
+      "status": 400,
+      "message": "field \"duration\" must be one of [4, 5, 6, 7, 8, 9, 10, 11, ... 4 more], got number 4.5; please use one of the allowed values"
+    },
+    {
+      "case": "duration string 5",
+      "inputs": {
+        "prompt": "A red paper boat drifts across a calm pond at sunrise.",
+        "resolution": "768p",
+        "duration": "5"
+      },
+      "status": 400,
+      "message": "field \"duration\" must be one of [4, 5, 6, 7, 8, 9, 10, 11, ... 4 more], got string \"5\"; please use one of the allowed values"
+    }
+  ],
+  "walletBeforeAndAfterQuotes": [4.602507, 4.602507]
+}

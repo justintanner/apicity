@@ -229,6 +229,16 @@ describe("MODEL_SLUGS", () => {
     expect(MODEL_DISPLAY.wavespeed["minimax/h3-lite/image-to-video"]).toBe(
       "MiniMax H3 Lite"
     );
+    expect(
+      MODEL_SLUGS.wavespeed[
+        "wavespeed-ai/minimax-h3-singularity/image-to-video"
+      ]
+    ).toBe("mmh3singularity");
+    expect(
+      MODEL_DISPLAY.wavespeed[
+        "wavespeed-ai/minimax-h3-singularity/image-to-video"
+      ]
+    ).toBe("MiniMax H3 Singularity");
     expect(MODEL_SLUGS.wavespeed["alibaba/happywan/motion-control"]).toBe(
       MODEL_SLUGS.kie["happywan/video"]
     );

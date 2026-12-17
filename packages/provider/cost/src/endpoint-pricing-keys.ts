@@ -918,6 +918,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
     "skywork-ai/skyreels-v4/text-to-video",
   "wavespeed POST api.v3.wavespeedAi.minimaxH3.videoEdit":
     "wavespeed-ai/minimax-h3/video-edit",
+  "wavespeed POST api.v3.wavespeedAi.minimaxH3Singularity.imageToVideo":
+    "wavespeed-ai/minimax-h3-singularity/image-to-video",
   "wavespeed POST api.v3.xAi.grokImagineImageV2p0.textToImage":
     "x-ai/grok-imagine-image-v2.0/text-to-image",
   "wavespeed POST api.v3.xAi.grokImagineVideoV1p5.imageToVideo":

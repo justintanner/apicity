@@ -1445,6 +1445,17 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.wavespeedAi.minimaxH3Singularity.imageToVideo": {
+    "source": "wavespeed/wavespeed-ai-minimax-h3-singularity-image-to-video",
+    "payload": {
+      "prompt": "The cat slowly blinks and turns its head toward the window.",
+      "image": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+      "resolution": "480p",
+      "duration": 3
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.xAi.grokImagineImageV2p0.textToImage": {
     "source": "wavespeed/x-ai-grok-imagine-image-v2-0-text-to-image",
     "payload": {

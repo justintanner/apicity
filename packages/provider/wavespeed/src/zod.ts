@@ -689,6 +689,53 @@ export const WaveSpeedBytedanceSeedance2p5FlashImageToVideoRequestSchema =
       ),
   });
 
+// bytedance/seedance-2.5-flash/image-to-video-spicy, from WaveSpeed's published
+// schema (/center/default/api/v1/model_schema, read 2026-12-17). Unlike the
+// plain image-to-video route, prompt is optional, resolution is 480p or 720p
+// only, output_format is absent, and seed is supported.
+export const WaveSpeedBytedanceSeedance2p5FlashImageToVideoSpicyRequestSchema =
+  z.object({
+    image: z
+      .string()
+      .min(1)
+      .describe("Start image URL to guide the video generation."),
+    prompt: z
+      .string()
+      .optional()
+      .describe(
+        "Optional prompt describing the scene, action, camera movement, and mood for the video."
+      ),
+    last_image: z
+      .string()
+      .min(1)
+      .optional()
+      .describe("Last frame image URL for video continuation."),
+    resolution: z
+      .enum(["480p", "720p"])
+      .optional()
+      .describe("Output video resolution. WaveSpeed default: `720p`."),
+    duration: z
+      .number()
+      .int()
+      .min(4)
+      .max(30)
+      .optional()
+      .describe("Length of the video in seconds, 4-30. WaveSpeed default: 5."),
+    generate_audio: z
+      .boolean()
+      .optional()
+      .describe(
+        "Generate native audio synchronized with the output video. WaveSpeed default: true. Audio does not change the price."
+      ),
+    seed: z
+      .number()
+      .int()
+      .optional()
+      .describe(
+        "Random seed for generation. -1 means a random seed will be used."
+      ),
+  });
+
 // bytedance/seedance-2.5-flash/reference-to-video, from WaveSpeed's model
 // catalog (GET /api/v3/models) and llms.txt, both read 2026-11-25.
 export const WaveSpeedBytedanceSeedance2p5FlashReferenceToVideoRequestSchema =

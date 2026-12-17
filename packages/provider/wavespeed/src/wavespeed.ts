@@ -46,6 +46,7 @@ import type {
   WaveSpeedBytedanceSeedance2p0TextToVideoRequest,
   WaveSpeedBytedanceSeedance2p0VideoEditRequest,
   WaveSpeedBytedanceSeedance2p5FlashImageToVideoRequest,
+  WaveSpeedBytedanceSeedance2p5FlashImageToVideoSpicyRequest,
   WaveSpeedBytedanceSeedance2p5FlashReferenceToVideoRequest,
   WaveSpeedBytedanceSeedance2p5ImageToVideoRequest,
   WaveSpeedBytedanceSeedance2p5ReferenceToVideoRequest,
@@ -194,6 +195,7 @@ import {
   WaveSpeedBytedanceSeedance2p0TextToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p0VideoEditRequestSchema,
   WaveSpeedBytedanceSeedance2p5FlashImageToVideoRequestSchema,
+  WaveSpeedBytedanceSeedance2p5FlashImageToVideoSpicyRequestSchema,
   WaveSpeedBytedanceSeedance2p5FlashReferenceToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p5ImageToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p5ReferenceToVideoRequestSchema,
@@ -1304,6 +1306,26 @@ export function createWaveSpeed(
               {
                 schema:
                   WaveSpeedBytedanceSeedance2p5FlashImageToVideoRequestSchema,
+              }
+            ),
+            // sig-ok: version dots become "p" (fal dot rule)
+            // POST https://api.wavespeed.ai/api/v3/bytedance/seedance-2.5-flash/image-to-video-spicy
+            // Docs: https://wavespeed.ai/models/bytedance/seedance-2.5-flash/image-to-video-spicy
+            imageToVideoSpicy: Object.assign(
+              async (
+                body: WaveSpeedBytedanceSeedance2p5FlashImageToVideoSpicyRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/bytedance/seedance-2.5-flash/image-to-video-spicy",
+                  body,
+                  signal
+                );
+              },
+              {
+                schema:
+                  WaveSpeedBytedanceSeedance2p5FlashImageToVideoSpicyRequestSchema,
               }
             ),
             // sig-ok: version dots become "p" (fal dot rule)

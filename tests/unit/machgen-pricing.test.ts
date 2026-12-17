@@ -8,7 +8,11 @@ import {
   MODEL_SLUGS,
   MODEL_DISPLAY,
 } from "@apicity/cost";
-import { machgenPayload } from "../machgen-helpers";
+import {
+  MACHGEN_SHARPEN_SOURCE,
+  machgenPayload,
+  machgenRecastPayload,
+} from "../machgen-helpers";
 import type { CostHints } from "@apicity/cost";
 
 interface EvidenceRow {
@@ -65,7 +69,7 @@ const pricebookAsOf: Record<string, string> = {
   "GPT-Image-2.6-Flare": "2026-11-18",
   "Seedance-2.5": "2026-11-25",
   "Seedance-2.0": "2026-10-29",
-  "MiniMax-H3": "2026-12-10",
+  "MiniMax-H3": "2026-12-17",
   "MiniMax-H3-Turbo": "2026-11-19",
   "Gemini-Omni-1.2-Flash": "2026-11-30",
   "Seedance-2.5-Flash": "2026-11-25",
@@ -544,6 +548,64 @@ describe("MachGen pricing", () => {
     expect(h3("I2V", true, 1440, 30).usd).toBeCloseTo(3.75);
     expect(h3("R2V", false, 1440, 16).usd).toBeCloseTo(1.92);
     expect(h3("R2V", true, 1440, 30).usd).toBeCloseTo(4.5);
+  });
+  it("prices MiniMax-H3 RECAST at its 2026-12-17 pricebook row on the output seconds", () => {
+    const { pricebook } = JSON.parse(
+      readFileSync(
+        "tests/fixtures/machgen-evidence/machgen-recast-2026-12-17.json",
+        "utf8"
+      )
+    ) as {
+      pricebook: PricebookRow & {
+        unit: string;
+        duration_start: number | null;
+        duration_end: number | null;
+      };
+    };
+    // One 768p row: per second, no duration band, no promotion, no credit.
+    expect(pricebook).toMatchObject({
+      model: "MiniMax-H3",
+      task_type: "RECAST",
+      height: 768,
+      unit: "PER_SECOND",
+      unit_price_micros: 150000,
+      duration_start: null,
+      duration_end: null,
+      has_input_video: null,
+      uses_adapter: null,
+      discount_percent: 0,
+      discounted_unit_price_micros: null,
+      generation_credit_percent: 0,
+    });
+    const recast = (seconds: number, extra: Record<string, unknown> = {}) =>
+      computeEstimate({
+        provider: "machgen",
+        payload: {
+          ...machgenRecastPayload(MACHGEN_SHARPEN_SOURCE, seconds),
+          ...extra,
+        },
+      });
+    // Flat through 30 s, with no 15 s step, and src_task_ids does not hide
+    // the billed seconds: duration_secs is the source's length.
+    for (let seconds = 1; seconds <= 30; seconds++) {
+      const result = recast(seconds);
+      expect(Math.round(result.usd * 1e6), `${seconds}s`).toBe(
+        seconds * pricebook.unit_price_micros
+      );
+      expect(result.warnings, `${seconds}s`).toEqual([]);
+    }
+    // A 2.4 s source is sent as duration_secs 3 and billed as 3 s.
+    expect(recast(2.4).usd).toBeCloseTo(0.45);
+    expect(
+      recast(1, { src_task_ids: undefined, src_video_urls: ["@input/a.mp4"] })
+        .usd
+    ).toBeCloseTo(0.15);
+    // No length, no estimate.
+    const missing = recast(1, { video_config: { height: 768, fps: 24 } });
+    expect(missing.usd).toBe(0);
+    expect(missing.warnings).toEqual([
+      "MachGen bills a recast by its source's length; set video_config.duration_secs to it, rounded up.",
+    ]);
   });
   it("fails closed for unpriced and unknowable charges", () => {
     for (const overrides of [

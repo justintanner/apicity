@@ -511,3 +511,66 @@ export async function recordMachgenSharpen(
     await teardownPolly(ctx);
   }
 }
+
+/** The RECAST instruction for the paper-boat source, with the cat as the object. */
+export const MACHGEN_RECAST_PROMPT =
+  "Replace the red paper boat with the cat in the reference image. Keep the pond, the light and the camera motion.";
+
+/** A RECAST of `sourceTaskId` that swaps one object for the cat photo. */
+export function machgenRecastPayload(
+  sourceTaskId: string,
+  sourceSecs: number
+): MachGenGenerateRequest {
+  return {
+    model: "MiniMax-H3",
+    task_type: "RECAST",
+    prompt: MACHGEN_RECAST_PROMPT,
+    edit_config: { scope: "object" },
+    src_task_ids: [sourceTaskId],
+    src_image_urls: [CAT],
+    // The source's length, rounded up; MachGen renders the measured source.
+    video_config: {
+      height: 768,
+      fps: 24,
+      duration_secs: Math.ceil(sourceSecs),
+    },
+  };
+}
+
+/**
+ * Records a RECAST of `sourceTaskId`, an owned MiniMax-H3 output, with one
+ * replacement reference image. MachGen renders the source's length at 768p
+ * and bills those output seconds; the source's seconds are not billed again.
+ */
+export async function recordMachgenRecast(
+  name: string,
+  setup: () => PollyContext,
+  opts: { sourceTaskId: string; sourceSecs: number }
+) {
+  const ctx = setup();
+  const apiKey = process.env.MACHGEN_API_KEY ?? "test-key";
+  const provider = createMachGen({ apiKey, timeout: 120000 });
+  try {
+    const payload = machgenRecastPayload(opts.sourceTaskId, opts.sourceSecs);
+    expect(provider.api.v0.generate.schema.safeParse(payload).success).toBe(
+      true
+    );
+    const estimate = computeEstimate({ provider: "machgen", payload });
+    expect(estimate.warnings).toEqual([]);
+    expect(Math.round(estimate.usd * 1e6)).toBe(
+      150000 * Math.ceil(opts.sourceSecs)
+    );
+    const { status, billing } = await runTask(
+      provider,
+      payload,
+      name,
+      estimate.usd
+    );
+    expect(status.metadata.task_type).toBe("RECAST");
+    expect(status.metadata.height).toBe(768);
+    expect(billing.generation_cost_micros / 1e6).toBeCloseTo(estimate.usd, 6);
+    expect(billing.generation_credit_micros).toBe(0);
+  } finally {
+    await teardownPolly(ctx);
+  }
+}

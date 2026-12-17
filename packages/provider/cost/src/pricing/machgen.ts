@@ -34,7 +34,7 @@ const inputVideo = (p: Record<string, unknown>) =>
 const ALL = ["T2V", "I2V", "R2V"];
 const T2V_I2V = ["T2V", "I2V"];
 const PRICED_TASKS: Record<string, readonly string[]> = {
-  "MiniMax-H3": [...ALL, "UPSCALE", "SHARPEN"],
+  "MiniMax-H3": [...ALL, "UPSCALE", "SHARPEN", "RECAST"],
   "Seedance-2.5": ALL,
   "Seedance-2.0": ALL,
   "Alibaba-Wan-3.0": ALL,
@@ -122,6 +122,17 @@ function upscaleSeconds(
     : passes * source;
 }
 
+// A recast renders its source's length, and duration_secs is that length
+// rounded up (MachGen refuses any other value outside 1-30). Only the output
+// is billed: the web app's price estimator adds no input-video seconds for
+// RECAST, unlike an R2V edit.
+function recastSeconds(p: Record<string, unknown>): number | undefined {
+  const duration = asNumber(config(p).duration_secs);
+  return duration !== undefined && Number.isInteger(duration) && duration >= 1
+    ? duration
+    : undefined;
+}
+
 // A sharpen bills its source's seconds once, at the source's height: MachGen
 // quoted a 5 s 768p source at 330000 micros with height 480 or 768 and
 // duration_secs 1 or 5, and a 1 s 480p source at 15000 (2026-10-31). The
@@ -134,6 +145,7 @@ function seconds(
   if (!pricedTask(p)) return undefined;
   if (p.task_type === "UPSCALE") return upscaleSeconds(p, hints);
   if (p.task_type === "SHARPEN") return hintInputSeconds(hints);
+  if (p.task_type === "RECAST") return recastSeconds(p);
   if (has(p, "src_task_ids")) return undefined;
   if (p.model === "MiniMax-H3" && config(p).sharpen === true) return undefined;
   if (audioUnset(p)) return undefined;
@@ -159,6 +171,12 @@ function warn(p: Record<string, unknown>, hints?: CostHints): string[] {
     return hintInputSeconds(hints) === undefined
       ? [
           "MachGen bills a sharpen by its source's length; pass costHints.inputDurationSeconds.",
+        ]
+      : [];
+  if (p.task_type === "RECAST")
+    return recastSeconds(p) === undefined
+      ? [
+          "MachGen bills a recast by its source's length; set video_config.duration_secs to it, rounded up.",
         ]
       : [];
   if (has(p, "src_task_ids"))
@@ -266,6 +284,7 @@ const graduated = (
 const h3Mode = (p: Record<string, unknown>): string | undefined => {
   if (p.task_type === "UPSCALE") return "upscale";
   if (p.task_type === "SHARPEN") return "sharpen";
+  if (p.task_type === "RECAST") return "recast";
   if (p.task_type === "R2V")
     return has(p, "src_video_urls") ? "r2v-video" : "r2v-f2f";
   if (p.task_type === "I2V" || p.task_type === "T2V") return "t2v-i2v";
@@ -306,10 +325,13 @@ h3Rates["upscale|1440"] = 0.05;
 // SHARPEN, on the source's seconds; the pricebook has no 1440 row.
 h3Rates["sharpen|480"] = 0.015;
 h3Rates["sharpen|768"] = 0.066;
+// RECAST, 768p only, one rate for 1-30 s (public pricebook, 2026-12-17).
+h3Rates["recast|768"] = 0.15;
 const h3Flat = (p: Record<string, unknown>) =>
   h3Mode(p) === "r2v-video" ||
   h3Mode(p) === "upscale" ||
-  h3Mode(p) === "sharpen";
+  h3Mode(p) === "sharpen" ||
+  h3Mode(p) === "recast";
 
 // Gemini-Omni-1.2-Flash reference charges, list USD, verified with the free
 // POST /api/v0/generate/quote on 2026-11-30. Quotes that day were the 50%
@@ -469,8 +491,9 @@ export const machgen: Record<string, ModelPricing> = {
       return rate === undefined || s > 30 ? undefined : (s - 15) * rate;
     },
     warn,
-    // Every H3 rate above matches the public pricebook re-read 2026-12-10.
-    source: { ...pricebookSource, asOf: "2026-12-10" },
+    // Every H3 rate above matches the public pricebook re-read 2026-12-17,
+    // which repeats each 2026-12-10 row and adds RECAST.
+    source: { ...pricebookSource, asOf: "2026-12-17" },
   },
   // Public pricebook micros / 1e6, re-read 2026-11-25. 480/720/1080
   // match the 2026-10-29 rows (themselves above the 2026-10-25 page

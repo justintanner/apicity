@@ -12,13 +12,15 @@ export const MachGenUploadRequestSchema = z.object({
 // table, and MachGen answered HTTP 500 to every request for it that day, so it
 // passes unchecked like any other id. SHARPEN is in the TaskInput reference
 // (https://www.machgen.ai/docs/reference#taskinput), not the models table;
-// MachGen's quote priced it for MiniMax-H3 alone on 2026-10-31.
+// MachGen's quote priced it for MiniMax-H3 alone on 2026-10-31. RECAST is
+// MiniMax-H3 only (https://www.machgen.ai/docs/rest_api/models/recast, and the
+// models table's Recast column on 2026-12-17).
 export const MACHGEN_VIDEO_MODEL_TASK_TYPES = {
   "Wan2.2-A14B": ["T2V", "I2V"],
   "LTX-2.3-Pro": ["T2V", "I2V"],
   "Vidu-Q3-Turbo": ["T2V", "I2V", "R2V"],
   "Vidu-Q3-Pro": ["T2V", "I2V", "R2V"],
-  "MiniMax-H3": ["T2V", "I2V", "R2V", "UPSCALE", "SHARPEN"],
+  "MiniMax-H3": ["T2V", "I2V", "R2V", "UPSCALE", "SHARPEN", "RECAST"],
   "MiniMax-H3-Turbo": ["T2V", "I2V", "R2V"],
   "Seedance-2.5": ["T2V", "I2V", "R2V"],
   "Seedance-2.0": ["T2V", "I2V", "R2V"],
@@ -91,6 +93,17 @@ export interface MachGenUpscaleGrid {
 /** SHARPEN heights per model. */
 export interface MachGenSharpenGrid {
   heights: readonly number[];
+}
+
+/** RECAST output settings per model. */
+export interface MachGenRecastGrid {
+  heights: readonly number[];
+  /** Accepted `duration_secs`: the source's length rounded up. */
+  durations: readonly number[];
+  /** Accepted `fps` values; the output is always this rate. */
+  fps: readonly number[];
+  /** The most prompt characters MachGen accepts. */
+  maxPromptChars: number;
 }
 
 const secs = (from: number, to: number) =>
@@ -500,6 +513,26 @@ export const MACHGEN_VIDEO_SHARPEN: Readonly<
 > = {
   "MiniMax-H3": { heights: [480, 768] },
 };
+
+// RECAST settings, read from MachGen's generate 400s and this account's
+// GET /api/v0/models on 2026-12-17
+// (tests/fixtures/machgen-evidence/machgen-recast-2026-12-17.json).
+export const MACHGEN_VIDEO_RECAST: Readonly<Record<string, MachGenRecastGrid>> =
+  {
+    "MiniMax-H3": {
+      heights: [768],
+      durations: secs(1, 30),
+      fps: [24],
+      maxPromptChars: 4000,
+    },
+  };
+
+// What a RECAST replaces in the source video. `target` describes the subject
+// as it appears in the source, not the reference image.
+export const MachGenEditConfigSchema = z.object({
+  scope: z.enum(["person", "head", "clothing", "object", "background"]),
+  target: z.string().max(500).optional(),
+});
 
 export const MachGenModelAliasSchema = z
   .string()
@@ -998,11 +1031,14 @@ export const MachGenGenerateRequestSchema = z
       "R2V",
       "UPSCALE",
       "SHARPEN",
+      "RECAST",
       "T2I",
       "I2I",
     ]),
     prompt: z.string(),
     video_config: MachGenVideoConfigSchema.optional(),
+    // RECAST only.
+    edit_config: MachGenEditConfigSchema.optional(),
     upscale_config: MachGenUpscaleConfigSchema.optional(),
     enhance_prompt: z.boolean().optional(),
     prompt_enhancement_level: z
@@ -1115,6 +1151,7 @@ export const MachGenGenerateRequestSchema = z
     if (
       images.length > VIDEO_MAX_IMAGES &&
       req.task_type !== "I2V" &&
+      req.task_type !== "RECAST" &&
       gridImageCap === undefined
     )
       issue(
@@ -1131,21 +1168,19 @@ export const MachGenGenerateRequestSchema = z
         ["video_config"],
         "set exactly one of duration_secs and num_frames"
       );
-    // UPSCALE accepts uploaded inputs; SHARPEN checks owned inputs below.
+    // UPSCALE and RECAST accept uploaded inputs; SHARPEN checks owned
+    // inputs below.
+    const uploads = req.task_type === "UPSCALE" || req.task_type === "RECAST";
     if (req.task_type !== "SHARPEN")
       videos.forEach((url, i) => {
         if (
           !isHttpUrl(url) &&
-          !(
-            req.task_type === "UPSCALE" &&
-            url.startsWith("@input/") &&
-            url.length > 7
-          )
+          !(uploads && url.startsWith("@input/") && url.length > 7)
         )
           issue(
             ["src_video_urls", i],
-            req.task_type === "UPSCALE"
-              ? "UPSCALE src_video_urls takes public http(s) URLs or nonempty @input/ references"
+            uploads
+              ? `${req.task_type} src_video_urls takes public http(s) URLs or nonempty @input/ references`
               : "src_video_urls takes public http(s) URLs; reference a MachGen output with src_task_ids"
           );
       });
@@ -1196,6 +1231,65 @@ export const MachGenGenerateRequestSchema = z
       return;
     }
     const { height, aspect_ratio } = req.video_config;
+    if (req.task_type !== "RECAST" && req.edit_config !== undefined)
+      issue(
+        ["edit_config"],
+        `${model} ${req.task_type} does not accept edit_config`
+      );
+    if (req.task_type === "RECAST") {
+      const recast = MACHGEN_VIDEO_RECAST[model];
+      if (!recast) return;
+      if (req.edit_config === undefined)
+        issue(["edit_config"], `${model} RECAST requires edit_config`);
+      if (!req.prompt)
+        issue(["prompt"], `${model} RECAST requires a non-empty prompt`);
+      // MachGen counts characters, not UTF-16 code units.
+      const chars = Array.from(req.prompt).length;
+      if (chars > recast.maxPromptChars)
+        issue(
+          ["prompt"],
+          `${model} RECAST accepts at most ${recast.maxPromptChars} prompt characters; got ${chars}`
+        );
+      // One source video: an owned task's output, an @input/ upload or a URL.
+      if ((req.src_task_ids?.length ?? 0) + videos.length !== 1)
+        issue(["src_video_urls"], "Recast requires one source video");
+      // MachGen's own wording, "1 source images", restated as sent.
+      if (images.length !== 1)
+        issue(
+          ["src_image_urls"],
+          `${model} RECAST accepts exactly 1 source images; got ${images.length}`
+        );
+      if (!recast.heights.includes(height))
+        issue(
+          ["video_config", "height"],
+          `${model} does not support RECAST height=${height}; allowed heights: ${list(recast.heights)}`
+        );
+      if (aspect_ratio !== undefined)
+        issue(
+          ["video_config", "aspect_ratio"],
+          `${model} does not support configurable aspect_ratio for RECAST`
+        );
+      if (
+        duration_secs !== undefined &&
+        !recast.durations.includes(duration_secs)
+      )
+        issue(
+          ["video_config", "duration_secs"],
+          `${model} does not support RECAST duration_secs=${duration_secs}; allowed durations: ${list(recast.durations)}`
+        );
+      const { fps } = req.video_config;
+      if (fps !== undefined && !recast.fps.includes(fps))
+        issue(
+          ["video_config", "fps"],
+          `${model} RECAST does not support fps=${fps}; allowed frame rates: ${list(recast.fps)}`
+        );
+      if (num_frames !== undefined)
+        issue(
+          ["video_config", "num_frames"],
+          `${model} RECAST does not accept num_frames`
+        );
+      return;
+    }
     if (req.task_type === "UPSCALE") {
       if (!req.src_task_ids?.length && !videos.length && !images.length)
         issue(

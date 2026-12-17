@@ -1,0 +1,653 @@
+{
+  "capturedAt": "2026-12-17",
+  "source": "Generate probes of POST https://api.machgen.ai/api/v0/generate built to be refused (each 400 or 404 restates the rule it enforces; MachGen accepted none, so nothing was billed), two price checks of POST /api/v0/upscale/quote, this account's GET /api/v0/models, the public pricebook (GET /api/v0/billing/pricebook/public) and the recast block of the web app's capability contract (https://www.machgen.ai/generate bundle). The owned source is 2de70e29-9e0a-4bbe-a5c8-58f8aed00c7a, the 1 s 864x480 MiniMax-H3 T2V of machgen/minimax-h3-t2v; 00000000-0000-4000-8000-000000000000 is a made-up id.",
+  "recast": {
+    "MiniMax-H3": {
+      "heights": [768],
+      "durations": [
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+        21, 22, 23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "fps": [24],
+      "maxPromptChars": 4000
+    }
+  },
+  "editScopes": ["person", "head", "clothing", "object", "background"],
+  "targetMaxChars": 500,
+  "notes": [
+    "The upscale quote does not price RECAST: 'This endpoint prices video upscale and sharpen requests only'.",
+    "src_task_ids is accepted as the source: a made-up id answers 404 'Source asset ... not found' after every grid check, and an @input/ path that was never uploaded answers 404 'Upload not found'.",
+    "MachGen does not refuse video_config.width or audio before the source check; the docs say to omit width.",
+    "edit_config is refused on every other task ('MiniMax-H3 T2V does not accept edit_config') and on MiniMax-H3-Turbo (MiniMax-H3-MultiMax) RECAST.",
+    "The pricebook row has no duration band and no has_input_video axis. The web app's price estimator adds input-video seconds for other tasks but not for RECAST, so a recast bills its output seconds."
+  ],
+  "pricebook": {
+    "model": "MiniMax-H3",
+    "task_type": "RECAST",
+    "height": 768,
+    "unit": "PER_SECOND",
+    "unit_price_micros": 150000,
+    "duration_start": null,
+    "duration_end": null,
+    "has_input_video": null,
+    "audio": null,
+    "uses_adapter": null,
+    "discount_percent": 0,
+    "discounted_unit_price_micros": null,
+    "discount_ends_at": null,
+    "generation_credit_percent": 0
+  },
+  "contract": "recast:{passthrough:!1,editScopes:[\"person\",\"head\",\"clothing\",\"object\",\"background\"],heights:[768],resolutionTierAxis:\"short_edge\",fpsOptions:[24],durations:a(1,31),supportsSeed:!0,supportsInferSteps:!1,supportsAcceleration:!1,requiresPrompt:!0,maxPromptChars:4e3,minSourceImages:1,maxSourceImages:1,maxReferenceVideos:1,referenceInputLimits:{image:el,video:{...ec.video,maxDurationSecs:30,maxTotalPixels:2073600}},priceByTaskType:!0,pricing:\"by_height\"}",
+  "modelList": {
+    "taskTypes": [
+      "F2F",
+      "I2V",
+      "LIVE",
+      "R2V",
+      "RECAST",
+      "SHARPEN",
+      "T2V",
+      "UPSCALE"
+    ],
+    "recast": {
+      "heights": [768],
+      "durations": [
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+        21, 22, 23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "max_reference_videos": 1,
+      "max_prompt_chars": 4000,
+      "video": {
+        "formats": ["mp4", "mov"],
+        "videoCodecs": ["H.264/AVC", "H.265/HEVC"],
+        "embeddedAudioCodecs": ["AAC", "MP3"],
+        "maxAudioChannels": 2,
+        "maxBytes": 50000000,
+        "minWidth": 256,
+        "minHeight": 256,
+        "minAspectRatio": 0.4,
+        "maxAspectRatio": 2.5,
+        "maxTotalPixels": 2073600,
+        "minDurationSecs": 1.0,
+        "maxDurationSecs": 30.0,
+        "minFps": 23.976,
+        "maxFps": 60.0
+      },
+      "image": {
+        "formats": ["jpg", "jpeg", "png", "webp", "heic", "heif", "gif"],
+        "multiFrameHandling": "first_frame",
+        "maxBytes": 30000000,
+        "minWidth": 256,
+        "maxWidth": 5760,
+        "minHeight": 256,
+        "maxHeight": 5760,
+        "minAspectRatio": 0.4,
+        "maxAspectRatio": 2.5
+      }
+    }
+  },
+  "wallet": {
+    "before": {
+      "readAt": "2026-12-17T11:15:28Z",
+      "balance_micros": 11027501
+    },
+    "after": {
+      "readAfter": "2026-12-17T11:19:55.147Z",
+      "balance_micros": 11027501
+    }
+  },
+  "probes": [
+    {
+      "utc": "2026-12-17T11:16:58.819Z",
+      "label": "q-task-d1",
+      "endpoint": "/api/v0/upscale/quote",
+      "request": {
+        "model": "MiniMax-H3",
+        "task_type": "RECAST",
+        "prompt": "Replace the red paper boat with the cat in the reference image. Keep the pond, the light and the camera motion.",
+        "edit_config": {
+          "scope": "object"
+        },
+        "src_task_ids": ["2de70e29-9e0a-4bbe-a5c8-58f8aed00c7a"],
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "height": 768,
+          "fps": 24,
+          "duration_secs": 1
+        }
+      },
+      "status": 400,
+      "response": "This endpoint prices video upscale and sharpen requests only"
+    },
+    {
+      "utc": "2026-12-17T11:17:00.485Z",
+      "label": "q-url-d4",
+      "endpoint": "/api/v0/upscale/quote",
+      "request": {
+        "model": "MiniMax-H3",
+        "task_type": "RECAST",
+        "prompt": "Replace the red paper boat with the cat in the reference image. Keep the pond, the light and the camera motion.",
+        "edit_config": {
+          "scope": "object"
+        },
+        "src_video_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/d885599410f0a904c1d78ab74019e6a5fa97f00e/tests/fixtures/seedance-ref.mp4"
+        ],
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "height": 768,
+          "fps": 24,
+          "duration_secs": 4
+        }
+      },
+      "status": 400,
+      "response": "This endpoint prices video upscale and sharpen requests only"
+    },
+    {
+      "utc": "2026-12-17T11:18:53.537Z",
+      "label": "bogus-scope+h480",
+      "request": {
+        "model": "MiniMax-H3",
+        "task_type": "RECAST",
+        "prompt": "Replace the red paper boat with the cat in the reference image. Keep the pond, the light and the camera motion.",
+        "edit_config": {
+          "scope": "hat"
+        },
+        "src_task_ids": ["2de70e29-9e0a-4bbe-a5c8-58f8aed00c7a"],
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "height": 480,
+          "fps": 24,
+          "duration_secs": 1
+        }
+      },
+      "status": 400,
+      "response": "edit_config.scope: Input should be 'person', 'head', 'clothing', 'object' or 'background'"
+    },
+    {
+      "utc": "2026-12-17T11:18:55.271Z",
+      "label": "h480",
+      "request": {
+        "model": "MiniMax-H3",
+        "task_type": "RECAST",
+        "prompt": "Replace the red paper boat with the cat in the reference image. Keep the pond, the light and the camera motion.",
+        "edit_config": {
+          "scope": "object"
+        },
+        "src_task_ids": ["2de70e29-9e0a-4bbe-a5c8-58f8aed00c7a"],
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "height": 480,
+          "fps": 24,
+          "duration_secs": 1
+        }
+      },
+      "status": 400,
+      "response": "MiniMax-H3 does not support RECAST height=480; allowed heights: [768]"
+    },
+    {
+      "utc": "2026-12-17T11:18:56.983Z",
+      "label": "no-edit-config+h480",
+      "request": {
+        "model": "MiniMax-H3",
+        "task_type": "RECAST",
+        "prompt": "Replace the red paper boat with the cat in the reference image. Keep the pond, the light and the camera motion.",
+        "src_task_ids": ["2de70e29-9e0a-4bbe-a5c8-58f8aed00c7a"],
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "height": 480,
+          "fps": 24,
+          "duration_secs": 1
+        }
+      },
+      "status": 400,
+      "response": "MiniMax-H3 RECAST requires edit_config"
+    },
+    {
+      "utc": "2026-12-17T11:18:58.708Z",
+      "label": "turbo",
+      "request": {
+        "model": "MiniMax-H3-Turbo",
+        "task_type": "RECAST",
+        "prompt": "Replace the red paper boat with the cat in the reference image. Keep the pond, the light and the camera motion.",
+        "edit_config": {
+          "scope": "object"
+        },
+        "src_task_ids": ["2de70e29-9e0a-4bbe-a5c8-58f8aed00c7a"],
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "height": 768,
+          "fps": 24,
+          "duration_secs": 1
+        }
+      },
+      "status": 400,
+      "response": "MiniMax-H3-MultiMax RECAST does not accept edit_config"
+    },
+    {
+      "utc": "2026-12-17T11:19:00.395Z",
+      "label": "bogus-src",
+      "request": {
+        "model": "MiniMax-H3",
+        "task_type": "RECAST",
+        "prompt": "Replace the red paper boat with the cat in the reference image. Keep the pond, the light and the camera motion.",
+        "edit_config": {
+          "scope": "object"
+        },
+        "src_task_ids": ["00000000-0000-4000-8000-000000000000"],
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "height": 768,
+          "fps": 24,
+          "duration_secs": 1
+        }
+      },
+      "status": 404,
+      "response": "Source asset 00000000-0000-4000-8000-000000000000 not found"
+    },
+    {
+      "utc": "2026-12-17T11:19:02.097Z",
+      "label": "bogus-src+d999",
+      "request": {
+        "model": "MiniMax-H3",
+        "task_type": "RECAST",
+        "prompt": "Replace the red paper boat with the cat in the reference image. Keep the pond, the light and the camera motion.",
+        "edit_config": {
+          "scope": "object"
+        },
+        "src_task_ids": ["00000000-0000-4000-8000-000000000000"],
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "height": 768,
+          "fps": 24,
+          "duration_secs": 999
+        }
+      },
+      "status": 400,
+      "response": "MiniMax-H3 does not support RECAST duration_secs=999; allowed durations: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "utc": "2026-12-17T11:19:03.819Z",
+      "label": "bogus-src+fps30",
+      "request": {
+        "model": "MiniMax-H3",
+        "task_type": "RECAST",
+        "prompt": "Replace the red paper boat with the cat in the reference image. Keep the pond, the light and the camera motion.",
+        "edit_config": {
+          "scope": "object"
+        },
+        "src_task_ids": ["00000000-0000-4000-8000-000000000000"],
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "height": 768,
+          "fps": 30,
+          "duration_secs": 1
+        }
+      },
+      "status": 400,
+      "response": "MiniMax-H3 RECAST does not support fps=30; allowed frame rates: [24]"
+    },
+    {
+      "utc": "2026-12-17T11:19:05.510Z",
+      "label": "bogus-src+ar169",
+      "request": {
+        "model": "MiniMax-H3",
+        "task_type": "RECAST",
+        "prompt": "Replace the red paper boat with the cat in the reference image. Keep the pond, the light and the camera motion.",
+        "edit_config": {
+          "scope": "object"
+        },
+        "src_task_ids": ["00000000-0000-4000-8000-000000000000"],
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "height": 768,
+          "fps": 24,
+          "duration_secs": 1,
+          "aspect_ratio": "16:9"
+        }
+      },
+      "status": 400,
+      "response": "MiniMax-H3 does not support configurable aspect_ratio for RECAST"
+    },
+    {
+      "utc": "2026-12-17T11:19:07.176Z",
+      "label": "bogus-src+nf24",
+      "request": {
+        "model": "MiniMax-H3",
+        "task_type": "RECAST",
+        "prompt": "Replace the red paper boat with the cat in the reference image. Keep the pond, the light and the camera motion.",
+        "edit_config": {
+          "scope": "object"
+        },
+        "src_task_ids": ["00000000-0000-4000-8000-000000000000"],
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "height": 768,
+          "fps": 24,
+          "num_frames": 24
+        }
+      },
+      "status": 400,
+      "response": "MiniMax-H3 RECAST does not accept num_frames"
+    },
+    {
+      "utc": "2026-12-17T11:19:08.865Z",
+      "label": "bogus-src+w1366",
+      "request": {
+        "model": "MiniMax-H3",
+        "task_type": "RECAST",
+        "prompt": "Replace the red paper boat with the cat in the reference image. Keep the pond, the light and the camera motion.",
+        "edit_config": {
+          "scope": "object"
+        },
+        "src_task_ids": ["00000000-0000-4000-8000-000000000000"],
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "height": 768,
+          "fps": 24,
+          "duration_secs": 1,
+          "width": 1366
+        }
+      },
+      "status": 404,
+      "response": "Source asset 00000000-0000-4000-8000-000000000000 not found"
+    },
+    {
+      "utc": "2026-12-17T11:19:10.570Z",
+      "label": "bogus-src+0img",
+      "request": {
+        "model": "MiniMax-H3",
+        "task_type": "RECAST",
+        "prompt": "Replace the red paper boat with the cat in the reference image. Keep the pond, the light and the camera motion.",
+        "edit_config": {
+          "scope": "object"
+        },
+        "src_task_ids": ["00000000-0000-4000-8000-000000000000"],
+        "video_config": {
+          "height": 768,
+          "fps": 24,
+          "duration_secs": 1
+        }
+      },
+      "status": 400,
+      "response": "MiniMax-H3 RECAST accepts exactly 1 source images; got 0"
+    },
+    {
+      "utc": "2026-12-17T11:19:12.296Z",
+      "label": "bogus-src+2img",
+      "request": {
+        "model": "MiniMax-H3",
+        "task_type": "RECAST",
+        "prompt": "Replace the red paper boat with the cat in the reference image. Keep the pond, the light and the camera motion.",
+        "edit_config": {
+          "scope": "object"
+        },
+        "src_task_ids": ["00000000-0000-4000-8000-000000000000"],
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "height": 768,
+          "fps": 24,
+          "duration_secs": 1
+        }
+      },
+      "status": 400,
+      "response": "MiniMax-H3 RECAST accepts exactly 1 source images; got 2"
+    },
+    {
+      "utc": "2026-12-17T11:19:13.949Z",
+      "label": "bogus-src+no-scope",
+      "request": {
+        "model": "MiniMax-H3",
+        "task_type": "RECAST",
+        "prompt": "Replace the red paper boat with the cat in the reference image. Keep the pond, the light and the camera motion.",
+        "edit_config": {},
+        "src_task_ids": ["00000000-0000-4000-8000-000000000000"],
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "height": 768,
+          "fps": 24,
+          "duration_secs": 1
+        }
+      },
+      "status": 400,
+      "response": "edit_config.scope: Field required"
+    },
+    {
+      "utc": "2026-12-17T11:19:15.652Z",
+      "label": "bogus-src+empty-prompt",
+      "request": {
+        "model": "MiniMax-H3",
+        "task_type": "RECAST",
+        "prompt": "",
+        "edit_config": {
+          "scope": "object"
+        },
+        "src_task_ids": ["00000000-0000-4000-8000-000000000000"],
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "height": 768,
+          "fps": 24,
+          "duration_secs": 1
+        }
+      },
+      "status": 400,
+      "response": "MiniMax-H3 RECAST requires a non-empty prompt"
+    },
+    {
+      "utc": "2026-12-17T11:19:43.357Z",
+      "label": "no-source",
+      "request": {
+        "model": "MiniMax-H3",
+        "task_type": "RECAST",
+        "prompt": "Replace the red paper boat with the cat in the reference image. Keep the pond, the light and the camera motion.",
+        "edit_config": {
+          "scope": "object"
+        },
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "height": 768,
+          "fps": 24,
+          "duration_secs": 1
+        }
+      },
+      "status": 400,
+      "response": "Recast requires one source video"
+    },
+    {
+      "utc": "2026-12-17T11:19:45.057Z",
+      "label": "two-task-src",
+      "request": {
+        "model": "MiniMax-H3",
+        "task_type": "RECAST",
+        "prompt": "Replace the red paper boat with the cat in the reference image. Keep the pond, the light and the camera motion.",
+        "edit_config": {
+          "scope": "object"
+        },
+        "src_task_ids": [
+          "00000000-0000-4000-8000-000000000000",
+          "00000000-0000-4000-8000-000000000001"
+        ],
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "height": 768,
+          "fps": 24,
+          "duration_secs": 1
+        }
+      },
+      "status": 400,
+      "response": "Recast requires one source video"
+    },
+    {
+      "utc": "2026-12-17T11:19:46.721Z",
+      "label": "task+video-src",
+      "request": {
+        "model": "MiniMax-H3",
+        "task_type": "RECAST",
+        "prompt": "Replace the red paper boat with the cat in the reference image. Keep the pond, the light and the camera motion.",
+        "edit_config": {
+          "scope": "object"
+        },
+        "src_task_ids": ["00000000-0000-4000-8000-000000000000"],
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "height": 768,
+          "fps": 24,
+          "duration_secs": 1
+        },
+        "src_video_urls": ["@input/bogus/never-uploaded.mp4"]
+      },
+      "status": 404,
+      "response": "Upload not found"
+    },
+    {
+      "utc": "2026-12-17T11:19:48.377Z",
+      "label": "input-video-bogus",
+      "request": {
+        "model": "MiniMax-H3",
+        "task_type": "RECAST",
+        "prompt": "Replace the red paper boat with the cat in the reference image. Keep the pond, the light and the camera motion.",
+        "edit_config": {
+          "scope": "object"
+        },
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "height": 768,
+          "fps": 24,
+          "duration_secs": 1
+        },
+        "src_video_urls": ["@input/bogus/never-uploaded.mp4"]
+      },
+      "status": 404,
+      "response": "Upload not found"
+    },
+    {
+      "utc": "2026-12-17T11:19:50.105Z",
+      "label": "prompt4001",
+      "request": {
+        "model": "MiniMax-H3",
+        "task_type": "RECAST",
+        "prompt": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "edit_config": {
+          "scope": "object"
+        },
+        "src_task_ids": ["00000000-0000-4000-8000-000000000000"],
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "height": 768,
+          "fps": 24,
+          "duration_secs": 1
+        }
+      },
+      "status": 400,
+      "response": "MiniMax-H3 RECAST accepts at most 4000 prompt characters; got 4001"
+    },
+    {
+      "utc": "2026-12-17T11:19:51.758Z",
+      "label": "target5000",
+      "request": {
+        "model": "MiniMax-H3",
+        "task_type": "RECAST",
+        "prompt": "Replace the red paper boat with the cat in the reference image. Keep the pond, the light and the camera motion.",
+        "edit_config": {
+          "scope": "object",
+          "target": "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt"
+        },
+        "src_task_ids": ["00000000-0000-4000-8000-000000000000"],
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "height": 768,
+          "fps": 24,
+          "duration_secs": 1
+        }
+      },
+      "status": 400,
+      "response": "edit_config.target: String should have at most 500 characters"
+    },
+    {
+      "utc": "2026-12-17T11:19:53.444Z",
+      "label": "t2v-edit-config-d999",
+      "request": {
+        "model": "MiniMax-H3",
+        "task_type": "T2V",
+        "prompt": "Replace the red paper boat with the cat in the reference image. Keep the pond, the light and the camera motion.",
+        "edit_config": {
+          "scope": "object"
+        },
+        "video_config": {
+          "height": 768,
+          "fps": 24,
+          "duration_secs": 999
+        }
+      },
+      "status": 400,
+      "response": "MiniMax-H3 T2V does not accept edit_config"
+    },
+    {
+      "utc": "2026-12-17T11:19:55.147Z",
+      "label": "recast-audio-true",
+      "request": {
+        "model": "MiniMax-H3",
+        "task_type": "RECAST",
+        "prompt": "Replace the red paper boat with the cat in the reference image. Keep the pond, the light and the camera motion.",
+        "edit_config": {
+          "scope": "object"
+        },
+        "src_task_ids": ["00000000-0000-4000-8000-000000000000"],
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "height": 768,
+          "fps": 24,
+          "duration_secs": 1,
+          "audio": true
+        }
+      },
+      "status": 404,
+      "response": "Source asset 00000000-0000-4000-8000-000000000000 not found"
+    }
+  ]
+}

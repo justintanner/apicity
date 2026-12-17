@@ -445,15 +445,17 @@ describe("MachGen pricing", () => {
     for (const row of evidence.rows.filter((r) => r.unpriced))
       expect(row.unpriced!.length, row.apiModel).toBeGreaterThan(0);
   });
-  it("prices Kling 4.0 I2V at its 2026-12-17 pricebook rows", () => {
+  it("prices Kling 4.0 I2V and R2V at its 2026-12-17 pricebook rows", () => {
     const fixture = JSON.parse(
       readFileSync(
-        "tests/fixtures/machgen-evidence/machgen-kling-v4-i2v-2026-12-17.json",
+        "tests/fixtures/machgen-evidence/machgen-kling-v4-r2v-2026-12-17.json",
         "utf8"
       )
     ) as { pricebook: (PricebookRow & { unit: string; audio: null })[] };
     const image = "https://example.com/cat.jpg";
-    const i2v = (
+    const videoUrl = "https://example.com/clip.mp4";
+    const kling = (
+      task_type: "I2V" | "R2V" | "T2V",
       video: Record<string, unknown>,
       extra: Record<string, unknown> = {},
       costHints?: CostHints
@@ -462,7 +464,7 @@ describe("MachGen pricing", () => {
         provider: "machgen",
         payload: {
           model: "Kling-v4",
-          task_type: "I2V",
+          task_type,
           prompt: "The cat slowly blinks.",
           src_image_urls: [image],
           video_config: video,
@@ -473,8 +475,8 @@ describe("MachGen pricing", () => {
     const rows = fixture.pricebook;
     expect(rows).toHaveLength(6);
     for (const row of rows) {
-      // Gross per output second, no promotion, before a 15% Generation
-      // Credit; no audio or task-type axis.
+      // Gross per second, no promotion, before a 15% Generation Credit;
+      // no audio or task-type axis.
       expect(row).toMatchObject({
         model: "Kling-v4",
         task_type: null,
@@ -488,48 +490,147 @@ describe("MachGen pricing", () => {
       });
     }
     const plain = rows.filter((r) => r.has_input_video === null);
+    const withVideo = rows.filter((r) => r.has_input_video === true);
     expect(plain.map((r) => r.height).sort((a, b) => a! - b!)).toEqual([
       720, 1080, 2160,
     ]);
-    for (const row of plain) {
-      for (const seconds of [3, 30]) {
-        const estimate = i2v({ height: row.height, duration_secs: seconds });
-        expect(estimate.warnings, `${row.height}p`).toEqual([]);
-        expect(Math.round(estimate.usd * 1e6), `${row.height}p`).toBe(
-          row.unit_price_micros * seconds
-        );
+    expect(withVideo.map((r) => r.height).sort((a, b) => a! - b!)).toEqual([
+      720, 1080, 2160,
+    ]);
+    // Without input video: both I2V and image-only R2V bill the same rows.
+    for (const task of ["I2V", "R2V"] as const) {
+      for (const row of plain) {
+        for (const seconds of [3, 30]) {
+          const estimate = kling(task, {
+            height: row.height,
+            duration_secs: seconds,
+          });
+          expect(estimate.warnings, `${task} ${row.height}p`).toEqual([]);
+          expect(Math.round(estimate.usd * 1e6), `${task} ${row.height}p`).toBe(
+            row.unit_price_micros * seconds
+          );
+        }
       }
     }
-    // An end frame, HDR, a watermark or audio does not change the rate.
-    const base = Math.round(i2v({ height: 720, duration_secs: 3 }).usd * 1e6);
+    // With reference video: lower rate on max(ceil(input) + output, 2 * output)
+    // seconds (inputVideoMinBilledOutputMultiple: 2 in the web app contract).
+    for (const row of withVideo) {
+      // input 3 + output 3 = 6 == 2 * 3 -> 6 billed seconds.
+      const equal = kling(
+        "R2V",
+        { height: row.height, duration_secs: 3 },
+        { src_video_urls: [videoUrl] },
+        { inputDurationSeconds: 3 }
+      );
+      expect(equal.warnings, `${row.height}p 3+3`).toEqual([]);
+      expect(Math.round(equal.usd * 1e6), `${row.height}p 3+3`).toBe(
+        row.unit_price_micros * 6
+      );
+      // input 3 + output 10 = 13 < 2 * 10 = 20 -> 20 billed seconds (2x floor).
+      const floored = kling(
+        "R2V",
+        { height: row.height, duration_secs: 10 },
+        { src_video_urls: [videoUrl] },
+        { inputDurationSeconds: 3 }
+      );
+      expect(floored.warnings, `${row.height}p floor`).toEqual([]);
+      expect(Math.round(floored.usd * 1e6), `${row.height}p floor`).toBe(
+        row.unit_price_micros * 20
+      );
+      // Fractional input rounds up: ceil(4.2) + 3 = 8 > 2 * 3 = 6.
+      const ceiled = kling(
+        "R2V",
+        { height: row.height, duration_secs: 3 },
+        { src_video_urls: [videoUrl] },
+        { inputDurationSeconds: 4.2 }
+      );
+      expect(ceiled.warnings, `${row.height}p ceil`).toEqual([]);
+      expect(Math.round(ceiled.usd * 1e6), `${row.height}p ceil`).toBe(
+        row.unit_price_micros * 8
+      );
+    }
+    // Edit mode on Kling-v4 bills the requested duration_secs (not source length).
+    const edit = kling(
+      "R2V",
+      { height: 1080, duration_secs: 5 },
+      { src_video_urls: [videoUrl], reference_video_operation: "edit" },
+      { inputDurationSeconds: 3 }
+    );
+    expect(edit.warnings).toEqual([]);
+    expect(Math.round(edit.usd * 1e6)).toBe(141000 * 10);
+    // Edit mode with Smart length (-1) needs both durationSeconds and inputDurationSeconds.
+    const editSmart = kling(
+      "R2V",
+      { height: 720, duration_secs: -1 },
+      { src_video_urls: [videoUrl], reference_video_operation: "edit" },
+      { durationSeconds: 4, inputDurationSeconds: 4 }
+    );
+    expect(editSmart.warnings).toEqual([]);
+    expect(Math.round(editSmart.usd * 1e6)).toBe(94000 * 8);
+    // An end frame, HDR, a watermark, audio, aspect_ratio, image_roles,
+    // audio_source or voice_references does not change the rate.
+    const base = Math.round(
+      kling("I2V", { height: 720, duration_secs: 3 }).usd * 1e6
+    );
     expect(base).toBe(471000);
-    for (const [video, extra] of [
-      [{ dynamic_range: "hdr" }, {}],
-      [{ watermark: true }, {}],
-      [{ audio: false }, {}],
-      [{}, { src_image_urls: [image, image] }],
-      [{}, { src_image_urls: [image], keyframe_indices: [-1] }],
+    for (const [task, video, extra] of [
+      ["I2V", { dynamic_range: "hdr" }, {}],
+      ["I2V", { watermark: true }, {}],
+      ["I2V", { audio: false }, {}],
+      ["I2V", {}, { src_image_urls: [image, image] }],
+      ["I2V", {}, { src_image_urls: [image], keyframe_indices: [-1] }],
+      ["R2V", { aspect_ratio: "16:9" }, {}],
+      ["R2V", { dynamic_range: "hdr" }, {}],
+      ["R2V", { watermark: true }, {}],
+      ["R2V", { audio_source: "native" }, {}],
+      ["R2V", { image_roles: ["reference_image"] }, {}],
+      ["R2V", { voice_references: { narrator: "12345" } }, {}],
     ] as const)
       expect(
         Math.round(
-          i2v({ height: 720, duration_secs: 3, ...video }, extra).usd * 1e6
+          kling(task, { height: 720, duration_secs: 3, ...video }, extra).usd *
+            1e6
         )
       ).toBe(base);
     // Smart length bills the generated seconds.
-    expect(i2v({ height: 720, duration_secs: -1 }).warnings).toEqual([
+    expect(kling("I2V", { height: 720, duration_secs: -1 }).warnings).toEqual([
       "MachGen bills the generated length for duration_secs -1; pass costHints.durationSeconds.",
     ]);
     expect(
       Math.round(
-        i2v({ height: 1080, duration_secs: -1 }, {}, { durationSeconds: 10 })
-          .usd * 1e6
+        kling(
+          "I2V",
+          { height: 1080, duration_secs: -1 },
+          {},
+          { durationSeconds: 10 }
+        ).usd * 1e6
       )
     ).toBe(2350000);
-    // T2V and R2V are not priced yet.
-    for (const task_type of ["T2V", "R2V"])
-      expect(
-        i2v({ height: 720, duration_secs: 3 }, { task_type }).warnings
-      ).toEqual(["@apicity/cost prices MachGen Kling-v4 for I2V only."]);
+    // R2V reference video requires costHints.inputDurationSeconds.
+    expect(
+      kling(
+        "R2V",
+        { height: 720, duration_secs: 3 },
+        { src_video_urls: [videoUrl] }
+      ).warnings
+    ).toEqual([
+      "MachGen bills Kling-v4 reference videos at max(ceil(input) + output, 2 * output) seconds; pass costHints.inputDurationSeconds.",
+    ]);
+    // Non-empty element_ids fails closed: video characters change the rate and billed seconds.
+    const withElements = kling("R2V", {
+      height: 720,
+      duration_secs: 3,
+      element_ids: [123],
+      element_handles: ["actor"],
+    });
+    expect(withElements.usd).toBe(0);
+    expect(withElements.warnings).toEqual([
+      "MachGen Kling-v4 video_config.element_ids can include video characters whose type and duration change the rate and billed seconds; an exact estimate is unavailable.",
+    ]);
+    // T2V is not priced yet.
+    expect(kling("T2V", { height: 720, duration_secs: 3 }).warnings).toEqual([
+      "@apicity/cost prices MachGen Kling-v4 for I2V, R2V only.",
+    ]);
   });
   it("applies H3 graduated pricing, frame snapping and its I2V frame rates", () => {
     expect(

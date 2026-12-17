@@ -1,0 +1,1400 @@
+{
+  "capturedAt": "2026-12-17",
+  "source": "Generate probes of POST https://api.machgen.ai/api/v0/generate built to be refused (an off-grid height or duration_secs 999/2 beside the value under test; MachGen accepted none, so nothing was billed), one free POST /api/v0/generate/quote probe, this account's GET /api/v0/models (model Kling-v4 R2V surface), the public pricebook (GET /api/v0/billing/pricebook/public), the r2v block of the web app's capability contract (kling40 in the https://www.machgen.ai/generate bundle) and https://www.machgen.ai/docs/rest_api/models/kling (llms-full.txt), all read 2026-12-17.",
+  "taskTypes": {
+    "Kling-v4": ["I2V", "R2V"]
+  },
+  "grids": {
+    "Kling-v4": {
+      "R2V": {
+        "heights": [720, 1080, 2160],
+        "durations": [
+          -1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+          21, 22, 23, 24, 25, 26, 27, 28, 29, 30
+        ],
+        "aspectRatios": [
+          "adaptive",
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "21:9"
+        ],
+        "references": {
+          "images": 10,
+          "videos": 5,
+          "audios": 0,
+          "total": 15
+        },
+        "operations": ["reference", "edit"],
+        "editDuration": "requested",
+        "fps": [24],
+        "promptChars": {
+          "ascii": 26000,
+          "nonAscii": 11000
+        }
+      }
+    }
+  },
+  "notes": [
+    "The model list names I2V, R2V and T2V; this fixture adds R2V beside I2V (machgen-kling-v4-i2v-2026-12-17.json).",
+    "R2V accepts adaptive, 16:9, 9:16, 1:1, 4:3, 3:4 and 21:9 (default 16:9), 720/1080/2160, -1 (Smart) or 3-30 s, and 24 fps.",
+    "Unlike Seedance-2.5 and Gemini-Omni-1.2-Flash, Kling-v4 R2V edit uses requested duration_secs (or -1 Smart) rather than match_source, confirmed by models.json (reference_video_operation_controls.edit.duration='requested') and probe r2v-op-edit-0ref-d999.",
+    "R2V accepts up to 10 reference images, up to 5 reference videos (up to 30 s combined), no audio references, and up to 15 inputs total; reference_video_operation accepts 'reference' and 'edit' (no 'extend').",
+    "video_config adds audio_source ('native'|'original', default 'native'; conflicts with audio=false; 'original' requires a video and cannot be combined with voice_references), image_roles (one per source image without keyframe_indices; first_frame/middle_frame/last_frame/reference_image; ends unique and in playback order), voice_references (up to 3 distinct names without spaces or @ mapped to non-empty voice IDs) and up to 7 element_ids paired 1:1 with element_handles.",
+    "The 6 public pricebook rows price Kling-v4 at 0.157 / 0.235 / 0.549 USD/s without input video and 0.094 / 0.141 / 0.329 USD/s with input video (has_input_video=true) at 720p / 1080p / 2160p, gross before a 15% Generation Credit. The web app estimator enforces inputVideoMinBilledOutputMultiple=2: with input video, billed seconds are max(ceil(input) + output, 2 * output).",
+    "video_config.element_ids can reference video characters (which count toward input_duration and switch to the has_input_video rate), so @apicity/cost fails closed when element_ids is non-empty.",
+    "POST /api/v0/generate/quote does not quote Kling-v4 R2V: 'This quote requires a media-priced video generation request'."
+  ],
+  "pricebook": [
+    {
+      "model": "Kling-v4",
+      "task_type": null,
+      "height": 2160,
+      "audio": null,
+      "has_input_video": null,
+      "unit": "PER_SECOND",
+      "unit_price_micros": 549000,
+      "duration_start": null,
+      "duration_end": null,
+      "uses_adapter": null,
+      "discount_percent": 0,
+      "discounted_unit_price_micros": null,
+      "discount_ends_at": null,
+      "generation_credit_percent": 15
+    },
+    {
+      "model": "Kling-v4",
+      "task_type": null,
+      "height": 1080,
+      "audio": null,
+      "has_input_video": null,
+      "unit": "PER_SECOND",
+      "unit_price_micros": 235000,
+      "duration_start": null,
+      "duration_end": null,
+      "uses_adapter": null,
+      "discount_percent": 0,
+      "discounted_unit_price_micros": null,
+      "discount_ends_at": null,
+      "generation_credit_percent": 15
+    },
+    {
+      "model": "Kling-v4",
+      "task_type": null,
+      "height": 720,
+      "audio": null,
+      "has_input_video": null,
+      "unit": "PER_SECOND",
+      "unit_price_micros": 157000,
+      "duration_start": null,
+      "duration_end": null,
+      "uses_adapter": null,
+      "discount_percent": 0,
+      "discounted_unit_price_micros": null,
+      "discount_ends_at": null,
+      "generation_credit_percent": 15
+    },
+    {
+      "model": "Kling-v4",
+      "task_type": null,
+      "height": 2160,
+      "audio": null,
+      "has_input_video": true,
+      "unit": "PER_SECOND",
+      "unit_price_micros": 329000,
+      "duration_start": null,
+      "duration_end": null,
+      "uses_adapter": null,
+      "discount_percent": 0,
+      "discounted_unit_price_micros": null,
+      "discount_ends_at": null,
+      "generation_credit_percent": 15
+    },
+    {
+      "model": "Kling-v4",
+      "task_type": null,
+      "height": 1080,
+      "audio": null,
+      "has_input_video": true,
+      "unit": "PER_SECOND",
+      "unit_price_micros": 141000,
+      "duration_start": null,
+      "duration_end": null,
+      "uses_adapter": null,
+      "discount_percent": 0,
+      "discounted_unit_price_micros": null,
+      "discount_ends_at": null,
+      "generation_credit_percent": 15
+    },
+    {
+      "model": "Kling-v4",
+      "task_type": null,
+      "height": 720,
+      "audio": null,
+      "has_input_video": true,
+      "unit": "PER_SECOND",
+      "unit_price_micros": 94000,
+      "duration_start": null,
+      "duration_end": null,
+      "uses_adapter": null,
+      "discount_percent": 0,
+      "discounted_unit_price_micros": null,
+      "discount_ends_at": null,
+      "generation_credit_percent": 15
+    }
+  ],
+  "contract": "{passthrough:!0,maxPromptChars:26e3,maxNonAsciiPromptChars:11e3,supportsVideoWatermark:!0,supportsSmartDuration:!0,requiresPrompt:!0,fps:24,fpsDeterminedByProvider:!0,heights:[720,1080,2160],hdrHeights:[1080,2160],aspectRatios:n,supportsAdaptiveAspectRatio:!0,defaultAspectRatio:\"16:9\",durations:[...a(3,31),-1],maxSourceImages:10,maxReferenceImages:10,maxReferenceVideos:5,minReferenceInputs:1,maxReferenceInputs:15,maxElements:7,supportsElements:!0,supportsOriginalAudio:!0,referenceImageRoles:[\"first_frame\",\"middle_frame\",\"last_frame\",\"reference_image\"],maxVoiceReferences:3,referenceVideoOperationControls:{reference:{aspectRatio:\"requested\",duration:\"requested\",allowsSmartDuration:!0},edit:{aspectRatio:\"requested\",duration:\"requested\",allowsSmartDuration:!0}},maxReferenceVideoTotalDurationSecs:30,referenceInputLimits:{image:J,video:ee},usesGlobalReferencePrompt:!0,supportsSeed:!1,supportsAcceleration:!1,pricing:\"by_height\",priceByInputVideo:!0,inputVideoMinBilledOutputMultiple:2,inputVideoRequiresExplicitPrice:!0}",
+  "modelList": {
+    "surfaces": ["I2V", "R2V", "T2V"],
+    "supports_audio": false,
+    "r2v": {
+      "heights": [720, 1080, 2160],
+      "durations": [
+        -1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+        22, 23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "aspect_ratios": [
+        "adaptive",
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4",
+        "21:9"
+      ],
+      "max_prompt_chars": 26000,
+      "max_reference_images": 10,
+      "max_reference_videos": 5,
+      "max_reference_audios": null,
+      "min_reference_inputs": 1,
+      "max_reference_inputs": 15,
+      "operations": ["edit", "reference"],
+      "edit_duration": "requested",
+      "image": {
+        "formats": ["jpeg", "jpg", "png"],
+        "maxBytes": 30000000,
+        "minWidth": 300,
+        "minHeight": 300,
+        "minAspectRatio": 0.4,
+        "maxAspectRatio": 2.5
+      },
+      "video": {
+        "formats": ["mp4", "mov"],
+        "maxBytes": 300000000,
+        "videoCodecs": ["H.264/AVC", "H.265/HEVC"],
+        "embeddedAudioCodecs": ["AAC", "MP3"],
+        "minWidth": 700,
+        "maxWidth": 4553,
+        "minHeight": 700,
+        "maxHeight": 4553,
+        "minAspectRatio": 0.4,
+        "maxAspectRatio": 2.5,
+        "maxTotalPixels": 8294400,
+        "minDurationSecs": 3.0,
+        "maxDurationSecs": 30.0,
+        "minFps": 23.9,
+        "maxFps": 60.0
+      }
+    }
+  },
+  "quoteProbe": {
+    "request": "POST /api/v0/generate/quote",
+    "status": 400,
+    "response": "This quote requires a media-priced video generation request"
+  },
+  "wallet": {
+    "before": {
+      "readAt": "2026-12-17T18:59:59Z",
+      "balance_micros": 10477151
+    },
+    "after": {
+      "readAt": "2026-12-17T19:03:29Z",
+      "balance_micros": 10477151
+    }
+  },
+  "probes": [
+    {
+      "utc": "2026-12-17T18:59:59.796Z",
+      "label": "r2v-h999-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 999,
+          "duration_secs": 999
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V height=999; allowed heights: [720, 1080, 2160]"
+    },
+    {
+      "utc": "2026-12-17T19:00:01.546Z",
+      "label": "r2v-h720-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "utc": "2026-12-17T19:00:03.261Z",
+      "label": "r2v-h2160-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 2160,
+          "duration_secs": 999
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "utc": "2026-12-17T19:00:04.960Z",
+      "label": "r2v-h720-d2",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 2
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V duration_secs=2; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "utc": "2026-12-17T19:00:06.675Z",
+      "label": "r2v-h720-ar-bogus-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "aspect_ratio": "5:4"
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V aspect_ratio='5:4'; allowed aspect ratios: ['adaptive', '16:9', '9:16', '1:1', '4:3', '3:4', '21:9']"
+    },
+    {
+      "utc": "2026-12-17T19:00:08.387Z",
+      "label": "r2v-h720-ar-adaptive-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "aspect_ratio": "adaptive"
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "utc": "2026-12-17T19:00:10.105Z",
+      "label": "r2v-h720-fps30-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "fps": 30
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4 R2V does not support fps=30; allowed frame rates: [24]"
+    },
+    {
+      "utc": "2026-12-17T19:00:11.830Z",
+      "label": "r2v-prompt-empty-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "utc": "2026-12-17T19:00:13.557Z",
+      "label": "r2v-prompt26001-d999",
+      "promptRuns": [["a", 26001]],
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": null,
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999
+        }
+      },
+      "status": 400,
+      "response": "Prompt exceeds the combined character limit"
+    },
+    {
+      "utc": "2026-12-17T19:00:15.278Z",
+      "label": "r2v-0ref-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "A cat.",
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "utc": "2026-12-17T19:00:16.974Z",
+      "label": "r2v-10img-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "utc": "2026-12-17T19:00:18.686Z",
+      "label": "r2v-11img-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "utc": "2026-12-17T19:00:20.441Z",
+      "label": "r2v-5vid-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [],
+        "subject_to_image_ids": {},
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999
+        },
+        "src_video_urls": [
+          "https://example.com/clip.mp4",
+          "https://example.com/clip.mp4",
+          "https://example.com/clip.mp4",
+          "https://example.com/clip.mp4",
+          "https://example.com/clip.mp4"
+        ]
+      },
+      "status": 400,
+      "response": "@ mentions (@cat) require named reference subjects on this model; name your reference images and mention them by name"
+    },
+    {
+      "utc": "2026-12-17T19:00:22.156Z",
+      "label": "r2v-6vid-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [],
+        "subject_to_image_ids": {},
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999
+        },
+        "src_video_urls": [
+          "https://example.com/clip.mp4",
+          "https://example.com/clip.mp4",
+          "https://example.com/clip.mp4",
+          "https://example.com/clip.mp4",
+          "https://example.com/clip.mp4",
+          "https://example.com/clip.mp4"
+        ]
+      },
+      "status": 400,
+      "response": "@ mentions (@cat) require named reference subjects on this model; name your reference images and mention them by name"
+    },
+    {
+      "utc": "2026-12-17T19:00:23.886Z",
+      "label": "r2v-10img-5vid-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999
+        },
+        "src_video_urls": [
+          "https://example.com/clip.mp4",
+          "https://example.com/clip.mp4",
+          "https://example.com/clip.mp4",
+          "https://example.com/clip.mp4",
+          "https://example.com/clip.mp4"
+        ]
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "utc": "2026-12-17T19:00:25.601Z",
+      "label": "r2v-1aud-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999
+        },
+        "src_audio_urls": ["https://example.com/audio.mp3"]
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "utc": "2026-12-17T19:00:27.301Z",
+      "label": "r2v-op-extend-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999
+        },
+        "src_video_urls": ["https://example.com/clip.mp4"],
+        "reference_video_operation": "extend"
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "utc": "2026-12-17T19:00:28.997Z",
+      "label": "r2v-op-edit-h999-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 999,
+          "duration_secs": 999
+        },
+        "src_video_urls": ["https://example.com/clip.mp4"],
+        "reference_video_operation": "edit"
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V height=999; allowed heights: [720, 1080, 2160]"
+    },
+    {
+      "utc": "2026-12-17T19:00:30.718Z",
+      "label": "r2v-op-edit-0ref-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "Edit clip.",
+        "reference_video_operation": "edit",
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "utc": "2026-12-17T19:00:32.477Z",
+      "label": "r2v-start-offset-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999
+        },
+        "src_video_urls": ["https://example.com/clip.mp4"],
+        "reference_video_start_secs": [1]
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "utc": "2026-12-17T19:00:34.192Z",
+      "label": "r2v-audio-source-orig-novid-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "audio_source": "original"
+        }
+      },
+      "status": 400,
+      "response": "Original audio requires a video and cannot be combined with voices"
+    },
+    {
+      "utc": "2026-12-17T19:00:35.907Z",
+      "label": "r2v-audio-source-orig-voice-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "audio_source": "original",
+          "voice_references": {
+            "narrator": "12345"
+          }
+        },
+        "src_video_urls": ["https://example.com/clip.mp4"]
+      },
+      "status": 400,
+      "response": "Original audio requires a video and cannot be combined with voices"
+    },
+    {
+      "utc": "2026-12-17T19:00:37.570Z",
+      "label": "r2v-audio-source-bogus-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "audio_source": "bogus"
+        }
+      },
+      "status": 400,
+      "response": "video_config.audio_source: Input should be 'native' or 'original'"
+    },
+    {
+      "utc": "2026-12-17T19:00:39.279Z",
+      "label": "r2v-image-roles-valid-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "image_roles": [
+            "first_frame",
+            "middle_frame",
+            "last_frame",
+            "reference_image"
+          ]
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "utc": "2026-12-17T19:00:40.981Z",
+      "label": "r2v-image-roles-mismatch-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "image_roles": ["first_frame", "last_frame"]
+        }
+      },
+      "status": 400,
+      "response": "Supply one image role per source image without keyframe_indices"
+    },
+    {
+      "utc": "2026-12-17T19:00:42.640Z",
+      "label": "r2v-image-roles-bogus-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "image_roles": ["bogus"]
+        }
+      },
+      "status": 400,
+      "response": "video_config.image_roles.0: Input should be 'first_frame', 'middle_frame', 'last_frame' or 'reference_image'"
+    },
+    {
+      "utc": "2026-12-17T19:00:44.300Z",
+      "label": "r2v-image-roles-keyframe-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "image_roles": ["first_frame"]
+        },
+        "keyframe_indices": [0]
+      },
+      "status": 400,
+      "response": "R2V needs at least one reference besides the first frame"
+    },
+    {
+      "utc": "2026-12-17T19:00:46.018Z",
+      "label": "r2v-voices-3-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "voice_references": {
+            "a": "1",
+            "b": "2",
+            "c": "3"
+          }
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "utc": "2026-12-17T19:00:47.725Z",
+      "label": "r2v-voices-4-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "voice_references": {
+            "a": "1",
+            "b": "2",
+            "c": "3",
+            "d": "4"
+          }
+        }
+      },
+      "status": 400,
+      "response": "At most 3 voice references are supported"
+    },
+    {
+      "utc": "2026-12-17T19:00:49.451Z",
+      "label": "r2v-elements-7-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "element_ids": [1, 2, 3, 4, 5, 6, 7],
+          "element_handles": ["a", "b", "c", "d", "e", "f", "g"]
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "utc": "2026-12-17T19:00:51.153Z",
+      "label": "r2v-elements-8-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "element_ids": [1, 2, 3, 4, 5, 6, 7, 8],
+          "element_handles": ["a", "b", "c", "d", "e", "f", "g", "h"]
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "utc": "2026-12-17T19:00:52.870Z",
+      "label": "r2v-elements-mismatch-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "element_ids": [1, 2],
+          "element_handles": ["a"]
+        }
+      },
+      "status": 400,
+      "response": "Provide one handle per unique positive element ID"
+    },
+    {
+      "utc": "2026-12-17T19:00:54.564Z",
+      "label": "r2v-h720-hdr-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "dynamic_range": "hdr"
+        }
+      },
+      "status": 403,
+      "response": "Kling-v4 with dynamic_range='hdr' is not available for your account."
+    },
+    {
+      "utc": "2026-12-17T19:01:28.746Z",
+      "label": "r2v-5vid-clean-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "Match @clip.",
+        "src_video_urls": [
+          "https://example.com/clip.mp4",
+          "https://example.com/clip.mp4",
+          "https://example.com/clip.mp4",
+          "https://example.com/clip.mp4",
+          "https://example.com/clip.mp4"
+        ],
+        "subject_to_video_ids": {
+          "clip": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "utc": "2026-12-17T19:01:30.449Z",
+      "label": "r2v-6vid-clean-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "Match @clip.",
+        "src_video_urls": [
+          "https://example.com/clip.mp4",
+          "https://example.com/clip.mp4",
+          "https://example.com/clip.mp4",
+          "https://example.com/clip.mp4",
+          "https://example.com/clip.mp4",
+          "https://example.com/clip.mp4"
+        ],
+        "subject_to_video_ids": {
+          "clip": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "utc": "2026-12-17T19:01:32.116Z",
+      "label": "r2v-image-roles-keyframe-2img-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "image_roles": ["first_frame", "reference_image"]
+        },
+        "keyframe_indices": [0]
+      },
+      "status": 400,
+      "response": "keyframe_indices has 1 entries for 2 source images; they must align"
+    },
+    {
+      "utc": "2026-12-17T19:01:33.863Z",
+      "label": "r2v-image-roles-dup-first-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "image_roles": ["first_frame", "first_frame", "reference_image"]
+        }
+      },
+      "status": 400,
+      "response": "Keyframes must be unique at the ends and in playback order"
+    },
+    {
+      "utc": "2026-12-17T19:01:35.564Z",
+      "label": "r2v-image-roles-order-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "image_roles": ["last_frame", "first_frame", "reference_image"]
+        }
+      },
+      "status": 400,
+      "response": "Keyframes must be unique at the ends and in playback order"
+    },
+    {
+      "utc": "2026-12-17T19:01:37.290Z",
+      "label": "r2v-image-roles-first-last-only-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "image_roles": ["first_frame", "last_frame"]
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "utc": "2026-12-17T19:01:38.988Z",
+      "label": "r2v-elements-zero-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "element_ids": [0],
+          "element_handles": ["a"]
+        }
+      },
+      "status": 400,
+      "response": "Provide one handle per unique positive element ID"
+    },
+    {
+      "utc": "2026-12-17T19:01:40.701Z",
+      "label": "r2v-elements-dup-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "element_ids": [1, 1],
+          "element_handles": ["a", "b"]
+        }
+      },
+      "status": 400,
+      "response": "Provide one handle per unique positive element ID"
+    },
+    {
+      "utc": "2026-12-17T19:01:42.421Z",
+      "label": "r2v-audio-false-source-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "audio": false,
+          "audio_source": "native"
+        }
+      },
+      "status": 400,
+      "response": "Audio source conflicts with disabled audio"
+    },
+    {
+      "utc": "2026-12-17T19:01:44.124Z",
+      "label": "r2v-audio-source-orig-vid-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "audio_source": "original"
+        },
+        "src_video_urls": ["https://example.com/clip.mp4"]
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "utc": "2026-12-17T19:01:45.833Z",
+      "label": "r2v-voices-empty-id-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "voice_references": {
+            "narrator": ""
+          }
+        }
+      },
+      "status": 400,
+      "response": "Invalid voice ID"
+    },
+    {
+      "utc": "2026-12-17T19:01:47.549Z",
+      "label": "r2v-voices-dup-handle-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "voice_references": {
+            "cat": "12345"
+          }
+        }
+      },
+      "status": 400,
+      "response": "Reference names must be unique without spaces or @"
+    },
+    {
+      "utc": "2026-12-17T19:03:21.211Z",
+      "label": "r2v-image-roles-with-keyframe-aligned-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "image_roles": ["first_frame", "reference_image"]
+        },
+        "keyframe_indices": [0, -1]
+      },
+      "status": 400,
+      "response": "R2V keyframe_indices must name exactly one first frame (0); the other entries are null; got [0, -1]"
+    },
+    {
+      "utc": "2026-12-17T19:03:22.927Z",
+      "label": "r2v-image-roles-only-first-frame-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "image_roles": ["first_frame"]
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "utc": "2026-12-17T19:03:24.639Z",
+      "label": "r2v-image-roles-first-frame-plus-vid-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "image_roles": ["first_frame"]
+        },
+        "src_video_urls": ["https://example.com/clip.mp4"]
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "utc": "2026-12-17T19:03:26.348Z",
+      "label": "r2v-image-roles-first-middle-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "image_roles": ["first_frame", "middle_frame"]
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "utc": "2026-12-17T19:03:28.085Z",
+      "label": "r2v-image-roles-two-middle-d999",
+      "request": {
+        "model": "Kling-v4",
+        "task_type": "R2V",
+        "prompt": "The cat in @cat walks across a sunny wooden floor.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "subject_to_image_ids": {
+          "cat": [0]
+        },
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "image_roles": [
+            "first_frame",
+            "middle_frame",
+            "middle_frame",
+            "last_frame"
+          ]
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4 does not support R2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    }
+  ]
+}

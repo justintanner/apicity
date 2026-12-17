@@ -2281,6 +2281,7 @@ describe("frontier video snapshots", () => {
         "MiniMax H3 (768p)",
         "Dreamina Seedance 2.5",
         "Dreamina Seedance 2.0",
+        "Kling 4.0",
       ]),
       "Hyperflow H3": [hyperflow],
     });
@@ -2356,10 +2357,11 @@ describe("frontier video snapshots", () => {
     expect(refused("r2v", "Seedance-2.5-Flash")).toBe(false);
     // No edit operation on its R2V surface.
     expect(refused("v2v", "Seedance-2.5-Flash")).toBe(true);
-    // Kling 4.0 runs I2V only so far.
+    // Kling 4.0 runs I2V and R2V (reference and edit); T2V is not wired yet.
     expect(refused("i2v", "Kling-v4")).toBe(false);
     expect(refused("t2v", "Kling-v4")).toBe(true);
-    expect(refused("r2v", "Kling-v4")).toBe(true);
+    expect(refused("r2v", "Kling-v4")).toBe(false);
+    expect(refused("v2v", "Kling-v4")).toBe(false);
     expect(refused("v2v", "Seedance-2.0")).toBe(true);
     expect(refused("v2v", "Alibaba-Wan-3.0")).toBe(true);
     expect(refused("t2i", "MiniMax-H3")).toBe(true);

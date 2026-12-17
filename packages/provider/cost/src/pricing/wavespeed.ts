@@ -655,6 +655,24 @@ export const wavespeed: Record<string, ModelPricing> = {
     rates: { "768p": 0.06 },
     source: source("minimax/h3-highspeed/image-to-video", "2026-12-17"),
   },
+  // base_price 40000 micros, min_price 25000, discount_rate 100 on 2026-12-17
+  // (formula_shape a91750340917d168, price inputs duration and resolution).
+  // Its llms.txt bills the requested duration (4-15 s, default 5) at list
+  // 0.025 USD/s at 480p and 0.04 USD/s at 768p (default 768p 5 s = 0.20 USD;
+  // 480p 4 s = 0.10 USD; 768p 15 s = 0.60 USD); first-frame and optional
+  // last-frame images add no separate charge. All 31 free quotes across
+  // 480p/768p, 4-15 s, omitted defaults and last_image the same day agree at
+  // discount_rate 100; off-enum resolutions and durations are refused.
+  "minimax/h3-lite/image-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: requestedSeconds(5),
+    select: [
+      { name: "resolution", pick: (p) => asString(p.resolution) ?? "768p" },
+    ],
+    rates: { "480p": 0.025, "768p": 0.04 },
+    source: source("minimax/h3-lite/image-to-video", "2026-12-17"),
+  },
   // base_price 360000 micros, discount_rate 90 on 2026-11-02. Formula:
   //   {"total_price": base_price * (resolution = "4k" ? 5 :
   //   (resolution = "1080p" ? 2.5 : (resolution = "720p" ? 1 : 0.5))) *

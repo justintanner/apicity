@@ -6699,6 +6699,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "seconds",
       source: {
+        url: "https://wavespeed.ai/models/meta/muse-video-2/video-edit",
+        asOf: "2026-12-17",
+      },
+    },
+    ["POST api.v3.meta.museVideo2.videoEdit"]
+  ),
+  ...rows(
+    "wavespeed",
+    {
+      kind: "metered",
+      unit: "seconds",
+      source: {
         url: "https://wavespeed.ai/models/bytedance/seedance-2.5-flash/reference-to-video",
         asOf: "2026-11-25",
       },

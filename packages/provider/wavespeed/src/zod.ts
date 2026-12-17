@@ -5494,3 +5494,35 @@ export const WaveSpeedMetaMuseVideo2ReferenceToVideoRequestSchema = z.object({
     .optional()
     .describe("Aspect ratio of the video. WaveSpeed default: `16:9`."),
 });
+
+// meta/muse-video-2/video-edit, from WaveSpeed's published schema
+// (/center/default/api/v1/model_schema, read 2026-12-17). The edit keeps the
+// source's length, so there is no duration; WaveSpeed names no output
+// resolution and no aspect ratio.
+export const WaveSpeedMetaMuseVideo2VideoEditRequestSchema = z.object({
+  video: z
+    .string()
+    .describe(
+      "Public URL of the video to edit. The result has the same length in whole seconds, from 4 to 30; only the first 30 seconds are used. WaveSpeed bills the source and the edit for that length each."
+    ),
+  prompt: z
+    .string()
+    .max(10000)
+    .describe(
+      "Text describing the change and what must stay the same, up to 10,000 characters. Refer to the inputs as @Video1, @Image1 ... and @Audio1 ... in the order given."
+    ),
+  reference_images: z
+    .array(z.string())
+    .max(20)
+    .optional()
+    .describe(
+      "Public URLs of up to 20 reference images, for example a new product, outfit or place, referred to in the prompt as @Image1, @Image2 ... They add no charge."
+    ),
+  reference_audios: z
+    .array(z.string())
+    .max(5)
+    .optional()
+    .describe(
+      "Public URLs of up to 5 voice or music clips, referred to in the prompt as @Audio1, @Audio2 ... Only the first 30 seconds of each are used. They add no charge."
+    ),
+});

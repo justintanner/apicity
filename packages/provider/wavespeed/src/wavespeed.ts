@@ -73,6 +73,7 @@ import type {
   WaveSpeedPixversePixverseV7TextToVideoRequest,
   WaveSpeedMetaMuseVideo2TextToVideoRequest,
   WaveSpeedMetaMuseVideo2ReferenceToVideoRequest,
+  WaveSpeedMetaMuseVideo2VideoEditRequest,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequest,
   WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequest,
   WaveSpeedGoogleGeminiOmni1p2FlashReferenceToVideoRequest,
@@ -226,6 +227,7 @@ import {
   WaveSpeedPixversePixverseV7TextToVideoRequestSchema,
   WaveSpeedMetaMuseVideo2TextToVideoRequestSchema,
   WaveSpeedMetaMuseVideo2ReferenceToVideoRequestSchema,
+  WaveSpeedMetaMuseVideo2VideoEditRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p2FlashReferenceToVideoRequestSchema,
@@ -3172,6 +3174,22 @@ export function createWaveSpeed(
                 );
               },
               { schema: WaveSpeedMetaMuseVideo2ReferenceToVideoRequestSchema }
+            ),
+            // POST https://api.wavespeed.ai/api/v3/meta/muse-video-2/video-edit
+            // Docs: https://wavespeed.ai/models/meta/muse-video-2/video-edit
+            videoEdit: Object.assign(
+              async (
+                body: WaveSpeedMetaMuseVideo2VideoEditRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/meta/muse-video-2/video-edit",
+                  body,
+                  signal
+                );
+              },
+              { schema: WaveSpeedMetaMuseVideo2VideoEditRequestSchema }
             ),
           },
         },

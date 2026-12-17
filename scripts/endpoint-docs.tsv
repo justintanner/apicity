@@ -145,6 +145,7 @@ wavespeed	api.v3.pixverse.pixverseV7.imageToVideo	POST	https://api.wavespeed.ai/
 wavespeed	api.v3.pixverse.pixverseV7.referenceToVideo	POST	https://api.wavespeed.ai/api/v3/pixverse/pixverse-v7/reference-to-video	https://wavespeed.ai/models/pixverse/pixverse-v7/reference-to-video
 wavespeed	api.v3.meta.museVideo2.textToVideo	POST	https://api.wavespeed.ai/api/v3/meta/muse-video-2/text-to-video	https://wavespeed.ai/models/meta/muse-video-2/text-to-video
 wavespeed	api.v3.meta.museVideo2.referenceToVideo	POST	https://api.wavespeed.ai/api/v3/meta/muse-video-2/reference-to-video	https://wavespeed.ai/models/meta/muse-video-2/reference-to-video
+wavespeed	api.v3.meta.museVideo2.videoEdit	POST	https://api.wavespeed.ai/api/v3/meta/muse-video-2/video-edit	https://wavespeed.ai/models/meta/muse-video-2/video-edit
 wavespeed	api.v3.pixverse.pixverseV7.textToVideo	POST	https://api.wavespeed.ai/api/v3/pixverse/pixverse-v7/text-to-video	https://wavespeed.ai/models/pixverse/pixverse-v7/text-to-video
 omkar	feed.trending	GET	https://tiktok-scraper.omkar.cloud/feed/trending{query}	https://www.omkar.cloud/tools/tiktok-scraper/trending-feed
 omkar	feed.explore	GET	https://tiktok-scraper.omkar.cloud/feed/explore{query}	https://www.omkar.cloud/tools/tiktok-scraper/explore-feed

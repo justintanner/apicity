@@ -8530,3 +8530,114 @@ describe("WaveSpeed Muse Video 2 reference-to-video pricing", () => {
     expect(result.warnings).toHaveLength(1);
   });
 });
+
+describe("WaveSpeed Muse Video 2 video-edit pricing", () => {
+  interface Quote {
+    case: string;
+    inputs: Record<string, unknown>;
+    inputDurationSeconds?: number;
+    price: number;
+  }
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/meta-muse-video-2-video-edit-2026-12-17.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    llmsPricing: string;
+    page: {
+      price_inputs: string[];
+      discount_rate: number;
+      base_price: number;
+    };
+    quotes: (Quote & { inputDurationSeconds: number })[];
+    unvalidated: Quote[];
+    rejected: unknown[];
+  };
+  const base = {
+    video: "https://example.com/clip.mp4",
+    prompt: "Make @Video1 look like a watercolor painting.",
+  };
+  const at = (inputDurationSeconds: number) =>
+    estimate(evidence.model, base, { inputDurationSeconds }).usd;
+
+  it.each(evidence.quotes)(
+    "matches the list quote for $case",
+    ({ inputs, inputDurationSeconds, price }) => {
+      const result = estimate(evidence.model, inputs, {
+        inputDurationSeconds,
+      });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+    }
+  );
+
+  it("bills only the source video, with no promotion", () => {
+    expect(evidence.page.price_inputs).toEqual(["video"]);
+    expect(evidence.page.discount_rate).toBe(100);
+    expect(evidence.page.base_price).toBe(90000);
+    expect(evidence.llmsPricing).toContain(
+      "Reference images and audio carry no extra charge."
+    );
+  });
+
+  it("matches every list price in the llms.txt table", () => {
+    const lines = evidence.llmsPricing.split("\n");
+    expect(lines).toContain(
+      "| 5 s video | 10 s video | 20 s video | 30 s video |"
+    );
+    const row = lines.find((line) => line.startsWith("| $"));
+    const cells = [...(row ?? "").matchAll(/\$([\d.]+)/g)].map((match) =>
+      Number(match[1])
+    );
+    expect(cells).toHaveLength(4);
+    [5, 10, 20, 30].forEach((seconds, i) => {
+      expect(at(seconds), `${seconds} s`).toBeCloseTo(cells[i] ?? NaN, 9);
+    });
+  });
+
+  it("ignores a fraction of up to 0.1 s and holds the length to 4-30 s", () => {
+    // llms.txt: 10.04 s counts as 10 seconds and 10.20 s as 11, billed once
+    // for the source and once for the edit.
+    expect(at(10.04)).toBeCloseTo(2 * 10 * 0.09, 9);
+    expect(at(10.1)).toBeCloseTo(2 * 10 * 0.09, 9);
+    expect(at(10.2)).toBeCloseTo(2 * 11 * 0.09, 9);
+    expect(at(1)).toBeCloseTo(2 * 4 * 0.09, 9);
+    expect(at(29.5)).toBeCloseTo(2 * 30 * 0.09, 9);
+    expect(at(120)).toBeCloseTo(2 * 30 * 0.09, 9);
+  });
+
+  it("prices the unchecked quotes that carry a measured length", () => {
+    // The quote refused nothing. It priced a body with no video, an empty
+    // body and an image as the 4 s minimum, which the estimator cannot see
+    // without the source's length.
+    expect(evidence.rejected).toEqual([]);
+    expect(evidence.unvalidated).toHaveLength(12);
+    const measured = evidence.unvalidated.filter(
+      ({ inputDurationSeconds }) => inputDurationSeconds !== undefined
+    );
+    expect(measured).toHaveLength(9);
+    for (const { case: label, inputs, inputDurationSeconds, price } of measured)
+      expect(
+        estimate(evidence.model, inputs, { inputDurationSeconds }).usd,
+        label
+      ).toBeCloseTo(price, 9);
+    const unmeasured = evidence.unvalidated.filter(
+      ({ inputDurationSeconds }) => inputDurationSeconds === undefined
+    );
+    expect(unmeasured.map(({ case: label }) => label)).toEqual([
+      "no video (required)",
+      "empty body",
+      "image URL as video",
+    ]);
+    for (const { price } of unmeasured) expect(price).toBe(0.72);
+  });
+
+  it("fails closed without the source's length", () => {
+    const result = estimate(evidence.model, base);
+    expect(result.usd).toBe(0);
+    expect(result.warnings).toHaveLength(1);
+    expect(result.warnings[0]).toContain("inputDurationSeconds");
+  });
+});

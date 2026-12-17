@@ -593,8 +593,10 @@ describe("apicity frontier", () => {
     expect(text.split("\n")[0]).toMatch(/^rank\s+model\s+elo\s+provider/);
     // HappyWan is #1 (1186). On 2026-12-15 PixVerse V7 entered at #2 on the
     // same Elo, now served by kie pixverse-v7/image-to-video and fal
-    // pixverse/v7/image-to-video, and Bach 1.0 Pro at #5 (1151), unmapped;
-    // Dreamina Seedance 2.5 is #3 (1158) and MAGI-2 is #4 (1156).
+    // pixverse/v7/image-to-video. On 2026-12-17 Muse Video 2 (720p) entered at
+    // #3 (1185), served by fal meta.museVideo2.imageToVideo, shifting Dreamina
+    // Seedance 2.5 to #4 (1158), MAGI-2 to #5 (1156), and Bach 1.0 Pro to #6
+    // (1151, unmapped) while pushing MiniMax H3 (768p) off the i2v top 10.
     expect(text).toMatch(/^1\s+HappyWan\s+1186\s/m);
     expect(text).toMatch(
       /^2\s+PixVerse V7\s+1186\s+kie\s+api\.v1\.jobs\.createTask\s/m
@@ -603,11 +605,15 @@ describe("apicity frontier", () => {
     expect(text).toMatch(
       /^2\s+PixVerse V7\s+1186\s+fal\s+pixverse\.v7\.imageToVideo\s/m
     );
-    expect(text).toMatch(/^3\s+Dreamina Seedance 2\.5\s+1158\s/m);
-    expect(text).toMatch(/^4\s+MAGI-2\s+1156\s/m);
+    expect(text).toMatch(
+      /^3\s+Muse Video 2 \(720p\)\s+1185\s+fal\s+meta\.museVideo2\.imageToVideo\s/m
+    );
+    expect(text).toMatch(/^4\s+Dreamina Seedance 2\.5\s+1158\s/m);
+    expect(text).toMatch(/^5\s+MAGI-2\s+1156\s/m);
     expect(text).toContain(
       "not yet in apicity: Bach 1.0 Pro, Utopai X, Boreal-H3"
     );
+    expect(text).not.toContain("not yet in apicity: Muse Video 2");
     expect(text).not.toContain("not yet in apicity: PixVerse V7");
   });
 

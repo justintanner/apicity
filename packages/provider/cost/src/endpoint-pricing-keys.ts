@@ -374,6 +374,7 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "fal POST meta.museImage.edit": "meta/muse-image/edit",
   "fal POST meta.museImage.textToImage": "meta/muse-image/text-to-image",
   "fal POST meta.museVideo2.continueVideo": "meta/muse-video-2/continue-video",
+  "fal POST meta.museVideo2.imageToVideo": "meta/muse-video-2/image-to-video",
   "fal POST meta.museVideo2.textToVideo": "meta/muse-video-2/text-to-video",
   "fal POST meta.museVideo2.videoToVideo": "meta/muse-video-2/video-to-video",
   "fal POST microsoft.maiImage2p5Pro": "microsoft/mai-image-2.5-pro",

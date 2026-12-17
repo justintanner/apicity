@@ -159,14 +159,14 @@ const KIE_IMAGE_INPUT_FIELDS = [
 const I2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "HappyWan", "Alibaba", 1186],
   [2, "PixVerse V7", "PixVerse", 1186],
-  [3, "Dreamina Seedance 2.5", "ByteDance Seed", 1158],
-  [4, "MAGI-2", "Sand.ai", 1156],
-  [5, "Bach 1.0 Pro", "Video Rebirth", 1151],
-  [6, "Utopai X", "Utopai Studios", 1149],
-  [7, "Boreal-H3", "Creatify", 1140],
-  [8, "Dreamina Seedance 2.0", "ByteDance Seed", 1139],
-  [9, "Kling 4.0", "KlingAI", 1137],
-  [10, "MiniMax H3 (768p)", "MiniMax", 1133],
+  [3, "Muse Video 2 (720p)", "Meta", 1185],
+  [4, "Dreamina Seedance 2.5", "ByteDance Seed", 1158],
+  [5, "MAGI-2", "Sand.ai", 1156],
+  [6, "Bach 1.0 Pro", "Video Rebirth", 1151],
+  [7, "Utopai X", "Utopai Studios", 1149],
+  [8, "Boreal-H3", "Creatify", 1140],
+  [9, "Dreamina Seedance 2.0", "ByteDance Seed", 1139],
+  [10, "Kling 4.0", "KlingAI", 1137],
 ];
 
 /**
@@ -2271,7 +2271,6 @@ describe("frontier video snapshots", () => {
       ...expected([
         "Dreamina Seedance 2.5",
         "Dreamina Seedance 2.0",
-        "MiniMax H3 (768p)",
         "Kling 4.0",
       ]),
     });
@@ -4365,7 +4364,7 @@ describe("frontier generated registry", () => {
       "reference-to-video is derived because no leaderboard"
     );
     expect(doc).toContain("leaderboard\nexists.");
-    expect(doc).toContain("image-to-video),\ncaptured 2026-12-15");
+    expect(doc).toContain("image-to-video),\ncaptured 2026-12-17");
     expect(doc).toContain("text-to-image),\ncaptured 2026-12-15");
     expect(doc).toContain("editing),\ncaptured 2026-12-15");
     expect(doc).toContain("text-to-video),\ncaptured 2026-12-17");
@@ -4518,8 +4517,8 @@ describe("frontier generated registry", () => {
     expect(derived).toContain(
       "[AA-Video-T2V v2.1](https://artificialanalysis.ai/video/leaderboard/text-to-video)\nand\n[AA-Video-I2V v2.1](https://artificialanalysis.ai/video/leaderboard/image-to-video),\ncaptured 2026-12-17. Derived:"
     );
-    expect(doc).toContain("fal `minimax.h3.imageToVideo`");
-    expect(doc).toContain("kie `minimax-h3/image-to-video`");
+    expect(doc).toContain("fal `meta.museVideo2.imageToVideo`");
+    expect(doc).toContain("kie `pixverse-v7/image-to-video`");
     expect(doc).toContain("fal `geminiOmniFlash.v1p1.edit`");
     expect(doc).toContain("FLUX 3.1 Image (Quality)");
     expect(doc).toContain("machgen `Alibaba-Wan-3.0`");

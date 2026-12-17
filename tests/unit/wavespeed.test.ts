@@ -9940,3 +9940,106 @@ describe("WaveSpeed open-weights MiniMax H3 image-to-video", () => {
     expect(schema.safeParse(badExpansion?.inputs).success).toBe(false);
   });
 });
+
+describe("WaveSpeed MiniMax H3 Highspeed text-to-video", () => {
+  const client = createWaveSpeed({ apiKey: "test" });
+  const schema = client.api.v3.minimax.h3Highspeed.textToVideo.schema;
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/minimax-h3-highspeed-text-to-video-2026-12-17.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    request_schema: {
+      required: string[];
+      additionalProperties: boolean;
+      "x-order-properties": string[];
+      properties: {
+        prompt: { minLength: number; maxLength: number };
+        aspect_ratio: { default: string; enum: string[] };
+        resolution: { default: string; enum: string[] };
+        duration: { default: number; enum: number[] };
+      };
+    };
+    quotes: { case: string; inputs: Record<string, unknown> }[];
+    unvalidated: { case: string; inputs: Record<string, unknown> }[];
+    rejected: { case: string; inputs: Record<string, unknown> }[];
+  };
+  const catalog = evidence.request_schema;
+
+  it("matches WaveSpeed's published input schema and property order", () => {
+    expect(evidence.model).toBe("minimax/h3-highspeed/text-to-video");
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect([...(z.toJSONSchema(schema).required ?? [])].sort()).toEqual(
+      [...catalog.required].sort()
+    );
+    expect(catalog.properties.prompt.minLength).toBe(1);
+    expect(catalog.properties.prompt.maxLength).toBe(7000);
+    expect(catalog.properties.aspect_ratio).toMatchObject({
+      default: "16:9",
+      enum: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+    });
+    expect(catalog.properties.resolution).toMatchObject({
+      default: "768p",
+      enum: ["768p"],
+    });
+    expect(catalog.properties.duration).toMatchObject({
+      default: 5,
+      enum: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    });
+    expect(schema.safeParse({ prompt: "a".repeat(7000) }).success).toBe(true);
+    expect(schema.safeParse({ prompt: "a".repeat(7001) }).success).toBe(false);
+  });
+
+  it("accepts every quoted request and refuses what WaveSpeed refused", () => {
+    expect(evidence.quotes).toHaveLength(21);
+    for (const quote of evidence.quotes) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(true);
+    }
+    expect(evidence.rejected.map(({ case: label }) => label)).toEqual([
+      "duration 3",
+      "duration 16",
+      "duration 4.5",
+      "duration string 5",
+    ]);
+    for (const quote of evidence.rejected) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(false);
+    }
+  });
+
+  it("handles what the quote prices without checking", () => {
+    // The quote only validates its single price input (duration), so it priced
+    // missing prompt, an empty body, an empty prompt, off-enum aspect_ratio and
+    // resolutions, and an unknown seed field.
+    expect(evidence.unvalidated.map(({ case: label }) => label)).toEqual([
+      "no prompt",
+      "empty body",
+      "empty prompt",
+      "off-enum aspect_ratio 2:1",
+      "off-enum resolution 2k",
+      "off-enum resolution 480p",
+      "off-enum resolution 1080p",
+      "unknown field seed",
+    ]);
+    const [
+      noPrompt,
+      empty,
+      emptyPrompt,
+      badAspect,
+      res2k,
+      res480p,
+      res1080p,
+      unknown,
+    ] = evidence.unvalidated;
+    expect(schema.safeParse(noPrompt?.inputs).success).toBe(false);
+    expect(schema.safeParse(empty?.inputs).success).toBe(false);
+    expect(schema.safeParse(emptyPrompt?.inputs).success).toBe(false);
+    expect(schema.safeParse(badAspect?.inputs).success).toBe(false);
+    expect(schema.safeParse(res2k?.inputs).success).toBe(false);
+    expect(schema.safeParse(res480p?.inputs).success).toBe(false);
+    expect(schema.safeParse(res1080p?.inputs).success).toBe(false);
+    expect(catalog.additionalProperties).toBe(false);
+    expect(schema.parse(unknown?.inputs)).not.toHaveProperty("seed");
+  });
+});

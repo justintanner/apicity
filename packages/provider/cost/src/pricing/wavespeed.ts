@@ -641,6 +641,24 @@ export const wavespeed: Record<string, ModelPricing> = {
   // 2026-12-17 (formula_shape 4bf315dbf181df1b, price input duration). Its
   // llms.txt bills the requested duration (4-15 s, default 5) at 768p only
   // for list 0.06 USD/s (5 s default = 0.30 USD; 4 s = 0.24 USD; 15 s =
+  // 0.90 USD); aspect_ratio adds no separate charge. All 21 free quotes
+  // across 4-15 s, omitted defaults and all six aspect ratios the same day
+  // agree at discount_rate 100, and off-enum durations (3, 16, 4.5, "5") are
+  // refused.
+  "minimax/h3-highspeed/text-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: requestedSeconds(5),
+    select: [
+      { name: "resolution", pick: (p) => asString(p.resolution) ?? "768p" },
+    ],
+    rates: { "768p": 0.06 },
+    source: source("minimax/h3-highspeed/text-to-video", "2026-12-17"),
+  },
+  // base_price 60000 micros, min_price 60000, discount_rate 100 on
+  // 2026-12-17 (formula_shape 4bf315dbf181df1b, price input duration). Its
+  // llms.txt bills the requested duration (4-15 s, default 5) at 768p only
+  // for list 0.06 USD/s (5 s default = 0.30 USD; 4 s = 0.24 USD; 15 s =
   // 0.90 USD); first-frame and optional last-frame images add no separate
   // charge. All 15 free quotes across 4-15 s, omitted defaults and last_image
   // the same day agree at discount_rate 100, and off-enum durations (3, 16,

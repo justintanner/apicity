@@ -9,6 +9,7 @@ wavespeed	api.v3.alibaba.wan3p0Prime.textToVideo	POST	https://api.wavespeed.ai/a
 wavespeed	api.v3.heygen.video1p0.imageToVideo	POST	https://api.wavespeed.ai/api/v3/heygen/video-1.0/image-to-video	https://wavespeed.ai/models/heygen/video-1.0/image-to-video
 wavespeed	api.v3.heygen.video1p0.textToVideo	POST	https://api.wavespeed.ai/api/v3/heygen/video-1.0/text-to-video	https://wavespeed.ai/models/heygen/video-1.0/text-to-video
 wavespeed	api.v3.minimax.h3.textToVideo	POST	https://api.wavespeed.ai/api/v3/minimax/h3/text-to-video	https://wavespeed.ai/models/minimax/h3/text-to-video
+wavespeed	api.v3.minimax.h3Highspeed.textToVideo	POST	https://api.wavespeed.ai/api/v3/minimax/h3-highspeed/text-to-video	https://wavespeed.ai/models/minimax/h3-highspeed/text-to-video
 wavespeed	api.v3.bytedance.seedance2p5.textToVideo	POST	https://api.wavespeed.ai/api/v3/bytedance/seedance-2.5/text-to-video	https://wavespeed.ai/models/bytedance/seedance-2.5/text-to-video
 wavespeed	api.v3.blackForestLabs.flux3.textToVideo	POST	https://api.wavespeed.ai/api/v3/black-forest-labs/flux-3/text-to-video	https://wavespeed.ai/models/black-forest-labs/flux-3/text-to-video
 wavespeed	api.v3.bytedance.seedance2p0.textToVideo	POST	https://api.wavespeed.ai/api/v3/bytedance/seedance-2.0/text-to-video	https://wavespeed.ai/models/bytedance/seedance-2.0/text-to-video

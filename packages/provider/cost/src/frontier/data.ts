@@ -1126,6 +1126,12 @@ export const FRONTIER = {
             pricingKey: "minimax/h3/text-to-video",
           },
           {
+            provider: "wavespeed",
+            dotPath: "api.v3.minimax.h3Highspeed.textToVideo",
+            pricingKey: "minimax/h3-highspeed/text-to-video",
+            note: "WaveSpeed's Highspeed MiniMax H3 text-to-video variant (768p only, 4-15 s, $0.06/s list).",
+          },
+          {
             provider: "nunchux",
             dotPath: "v1.minimax.v2.videoGeneration",
             modelId: "MiniMax-H3",

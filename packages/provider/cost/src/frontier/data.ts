@@ -1534,6 +1534,12 @@ export const FRONTIER = {
             pricingKey: "minimax/h3/image-to-video",
           },
           {
+            provider: "wavespeed",
+            dotPath: "api.v3.minimax.h3Highspeed.imageToVideo",
+            pricingKey: "minimax/h3-highspeed/image-to-video",
+            note: "WaveSpeed's Highspeed MiniMax H3 image-to-video variant (768p only, 4-15 s, $0.06/s list).",
+          },
+          {
             provider: "nunchux",
             dotPath: "v1.minimax.v2.videoGeneration",
             modelId: "MiniMax-H3",

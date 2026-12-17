@@ -14,6 +14,7 @@ wavespeed	api.v3.blackForestLabs.flux3.textToVideo	POST	https://api.wavespeed.ai
 wavespeed	api.v3.bytedance.seedance2p0.textToVideo	POST	https://api.wavespeed.ai/api/v3/bytedance/seedance-2.0/text-to-video	https://wavespeed.ai/models/bytedance/seedance-2.0/text-to-video
 wavespeed	api.v3.google.geminiOmni1p1Flash.textToVideo	POST	https://api.wavespeed.ai/api/v3/google/gemini-omni-1.1-flash/text-to-video	https://wavespeed.ai/models/google/gemini-omni-1.1-flash/text-to-video
 wavespeed	api.v3.minimax.h3.imageToVideo	POST	https://api.wavespeed.ai/api/v3/minimax/h3/image-to-video	https://wavespeed.ai/models/minimax/h3/image-to-video
+wavespeed	api.v3.minimax.h3Highspeed.imageToVideo	POST	https://api.wavespeed.ai/api/v3/minimax/h3-highspeed/image-to-video	https://wavespeed.ai/models/minimax/h3-highspeed/image-to-video
 wavespeed	api.v3.bytedance.seedance2p5.imageToVideo	POST	https://api.wavespeed.ai/api/v3/bytedance/seedance-2.5/image-to-video	https://wavespeed.ai/models/bytedance/seedance-2.5/image-to-video
 wavespeed	api.v3.google.geminiOmni1p1Flash.imageToVideo	POST	https://api.wavespeed.ai/api/v3/google/gemini-omni-1.1-flash/image-to-video	https://wavespeed.ai/models/google/gemini-omni-1.1-flash/image-to-video
 wavespeed	api.v3.alibaba.wan3p0.imageToVideo	POST	https://api.wavespeed.ai/api/v3/alibaba/wan-3.0/image-to-video	https://wavespeed.ai/models/alibaba/wan-3.0/image-to-video

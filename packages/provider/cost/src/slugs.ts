@@ -1209,6 +1209,8 @@ export const MODEL_SLUGS = {
     "Gemini-Omni-1.2-Flash": "geminiomni1p2f",
     // Same model kie, fal and WaveSpeed sell as sd2p5flash.
     "Seedance-2.5-Flash": "sd2p5flash",
+    // Same model fal, kie, nunchux and WaveSpeed sell as kling4.
+    "Kling-v4": "kling4",
   },
   // Keyed by WaveSpeed model id. A model other providers sell keeps their slug.
   nunchux: {
@@ -2628,6 +2630,7 @@ export const MODEL_DISPLAY = {
     "Grok-Imagine-Video": "Grok Imagine Video",
     "Gemini-Omni-1.2-Flash": "Gemini Omni 1.2 Flash",
     "Seedance-2.5-Flash": "Seedance 2.5 Flash",
+    "Kling-v4": "Kling 4.0",
   },
   nunchux: {
     "gemini-nano-banana-2.1": "Nano Banana 2.1",

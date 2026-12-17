@@ -73,6 +73,7 @@ const pricebookAsOf: Record<string, string> = {
   "MiniMax-H3-Turbo": "2026-11-19",
   "Gemini-Omni-1.2-Flash": "2026-11-30",
   "Seedance-2.5-Flash": "2026-11-25",
+  "Kling-v4": "2026-12-17",
 };
 
 const estimate = (
@@ -438,9 +439,97 @@ describe("MachGen pricing", () => {
     priced.add("Gemini-Omni-1.2-Flash");
     // Priced from the 2026-11-25 pricebook (the Seedance 2.5 Flash test).
     priced.add("Seedance-2.5-Flash");
+    // Priced from the 2026-12-17 pricebook (the Kling 4.0 test).
+    priced.add("Kling-v4");
     expect(Object.keys(PRICING.machgen).sort()).toEqual([...priced].sort());
     for (const row of evidence.rows.filter((r) => r.unpriced))
       expect(row.unpriced!.length, row.apiModel).toBeGreaterThan(0);
+  });
+  it("prices Kling 4.0 I2V at its 2026-12-17 pricebook rows", () => {
+    const fixture = JSON.parse(
+      readFileSync(
+        "tests/fixtures/machgen-evidence/machgen-kling-v4-i2v-2026-12-17.json",
+        "utf8"
+      )
+    ) as { pricebook: (PricebookRow & { unit: string; audio: null })[] };
+    const image = "https://example.com/cat.jpg";
+    const i2v = (
+      video: Record<string, unknown>,
+      extra: Record<string, unknown> = {},
+      costHints?: CostHints
+    ) =>
+      computeEstimate({
+        provider: "machgen",
+        payload: {
+          model: "Kling-v4",
+          task_type: "I2V",
+          prompt: "The cat slowly blinks.",
+          src_image_urls: [image],
+          video_config: video,
+          ...extra,
+        },
+        costHints,
+      });
+    const rows = fixture.pricebook;
+    expect(rows).toHaveLength(6);
+    for (const row of rows) {
+      // Gross per output second, no promotion, before a 15% Generation
+      // Credit; no audio or task-type axis.
+      expect(row).toMatchObject({
+        model: "Kling-v4",
+        task_type: null,
+        audio: null,
+        unit: "PER_SECOND",
+        duration_start: null,
+        duration_end: null,
+        discount_percent: 0,
+        discounted_unit_price_micros: null,
+        generation_credit_percent: 15,
+      });
+    }
+    const plain = rows.filter((r) => r.has_input_video === null);
+    expect(plain.map((r) => r.height).sort((a, b) => a! - b!)).toEqual([
+      720, 1080, 2160,
+    ]);
+    for (const row of plain) {
+      for (const seconds of [3, 30]) {
+        const estimate = i2v({ height: row.height, duration_secs: seconds });
+        expect(estimate.warnings, `${row.height}p`).toEqual([]);
+        expect(Math.round(estimate.usd * 1e6), `${row.height}p`).toBe(
+          row.unit_price_micros * seconds
+        );
+      }
+    }
+    // An end frame, HDR, a watermark or audio does not change the rate.
+    const base = Math.round(i2v({ height: 720, duration_secs: 3 }).usd * 1e6);
+    expect(base).toBe(471000);
+    for (const [video, extra] of [
+      [{ dynamic_range: "hdr" }, {}],
+      [{ watermark: true }, {}],
+      [{ audio: false }, {}],
+      [{}, { src_image_urls: [image, image] }],
+      [{}, { src_image_urls: [image], keyframe_indices: [-1] }],
+    ] as const)
+      expect(
+        Math.round(
+          i2v({ height: 720, duration_secs: 3, ...video }, extra).usd * 1e6
+        )
+      ).toBe(base);
+    // Smart length bills the generated seconds.
+    expect(i2v({ height: 720, duration_secs: -1 }).warnings).toEqual([
+      "MachGen bills the generated length for duration_secs -1; pass costHints.durationSeconds.",
+    ]);
+    expect(
+      Math.round(
+        i2v({ height: 1080, duration_secs: -1 }, {}, { durationSeconds: 10 })
+          .usd * 1e6
+      )
+    ).toBe(2350000);
+    // T2V and R2V are not priced yet.
+    for (const task_type of ["T2V", "R2V"])
+      expect(
+        i2v({ height: 720, duration_secs: 3 }, { task_type }).warnings
+      ).toEqual(["@apicity/cost prices MachGen Kling-v4 for I2V only."]);
   });
   it("applies H3 graduated pricing, frame snapping and its I2V frame rates", () => {
     expect(
@@ -835,6 +924,7 @@ describe("MachGen pricing", () => {
       "Grok-Imagine-Video": "grokimgv",
       "Gemini-Omni-1.2-Flash": "geminiomni1p2f",
       "Seedance-2.5-Flash": "sd2p5flash",
+      "Kling-v4": "kling4",
     });
     // A model another provider also sells shares its slug; the rest are new.
     const elsewhere = new Set(

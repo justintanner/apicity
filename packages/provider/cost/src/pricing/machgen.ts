@@ -55,6 +55,7 @@ const PRICED_TASKS: Record<string, readonly string[]> = {
   "Grok-Imagine-Video": ["T2V"],
   "Gemini-Omni-1.2-Flash": [...ALL, "UPSCALE"],
   "Seedance-2.5-Flash": ALL,
+  "Kling-v4": ["I2V"],
   "Vidu-Q4-Preview": ["I2V", "R2V"],
   "Vidu-Q3-Pro-Fast": ["I2V"],
   "Pixverse-V6": ALL,
@@ -584,6 +585,16 @@ export const machgen: Record<string, ModelPricing> = {
     [videoInput, height],
     { ...pricebookSource, asOf: "2026-11-25" }
   ),
+  // Public pricebook, read 2026-12-17: 157000 / 235000 / 549000 micros per
+  // second at 720p / 1080p / 2160p, gross before the rows' 15% Generation
+  // Credit, with no promotion. The rows have no audio or dynamic-range axis,
+  // and the web app's estimator prices HDR like SDR. The has_input_video
+  // rows (94000 / 141000 / 329000) price an R2V reference video, which is
+  // not wired yet.
+  "Kling-v4": flat({ "720": 0.157, "1080": 0.235, "2160": 0.549 }, [height], {
+    ...pricebookSource,
+    asOf: "2026-12-17",
+  }),
   "Wan2.2-A14B": flat({ "480": 0.018, "720": 0.036 }),
   // The pricebook's 540p and 720p rows are not requestable: MachGen's API
   // takes LTX-2.3-Pro only at 1080p, 1440p and 2160p.

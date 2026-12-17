@@ -303,6 +303,18 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.alibaba.wan3p0.videoExtend": {
+    "source": "wavespeed/alibaba-wan-3-0-video-extend",
+    "payload": {
+      "prompt": "Continue the scene: the cat slowly blinks.",
+      "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+      "resolution": "480p",
+      "duration": 2,
+      "generate_audio": false
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.alibaba.wan3p0Prime.imageToVideo": {
     "source": "wavespeed/alibaba-wan-3-0-prime-image-to-video",
     "payload": {

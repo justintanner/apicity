@@ -6090,3 +6090,162 @@ describe("WaveSpeed Wan 3.0 Prime video extend pricing", () => {
     }
   });
 });
+
+describe("WaveSpeed Wan 3.0 video extend pricing", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/alibaba-wan-3.0-video-extend-2026-12-17.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    page: {
+      base_price: number;
+      min_price: number;
+      discount_rate: number;
+      price_inputs: string[];
+      formula_shape: string;
+    };
+    llmsPricing: string;
+    quotes: {
+      case: string;
+      inputs: Record<string, unknown>;
+      inputDurationSeconds?: number;
+      price: number;
+      discounted_price: number;
+    }[];
+    unvalidated: {
+      case: string;
+      inputs: Record<string, unknown>;
+      price: number;
+    }[];
+  };
+  const base = {
+    prompt: "Continue the scene: the cat slowly blinks.",
+    video: "https://example.com/cat.mp4",
+  };
+
+  it("pins the page metadata and source date", () => {
+    expect(evidence.model).toBe("alibaba/wan-3.0/video-extend");
+    expect(evidence.page.price_inputs).toEqual(["duration", "resolution"]);
+    expect(evidence.page.base_price).toBe(100000);
+    expect(evidence.page.min_price).toBe(50000);
+    expect(evidence.page.discount_rate).toBe(90);
+    expect(evidence.page.formula_shape).toBe("7455abfba686eec1");
+    expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
+      url: "https://wavespeed.ai/models/alibaba/wan-3.0/video-extend",
+      asOf: "2026-12-17",
+    });
+  });
+
+  it.each(evidence.quotes)(
+    "matches the list quote for $case",
+    ({ inputs, inputDurationSeconds, price, discounted_price }) => {
+      const result = estimate(
+        evidence.model,
+        inputs,
+        inputDurationSeconds === undefined
+          ? undefined
+          : { inputDurationSeconds }
+      );
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+      expect(discounted_price).toBeCloseTo(price * 0.9, 9);
+    }
+  );
+
+  it("prices the unvalidated quotes at the catalog defaults they fill in", () => {
+    // The quote fills omitted fields from the catalog (720p, 5 s), so an empty
+    // body quotes 0.50 and every other unvalidated case keeps 480p 2 s.
+    expect(
+      evidence.unvalidated.map(({ case: label, price }) => [label, price])
+    ).toEqual([
+      ["no video", 0.1],
+      ["no prompt", 0.1],
+      ["empty body", 0.5],
+      ["unknown field direction", 0.1],
+      ["seed -2", 0.1],
+      ["seed 2147483648", 0.1],
+    ]);
+    for (const { case: label, inputs, price } of evidence.unvalidated) {
+      expect(estimate(evidence.model, inputs).usd, label).toBeCloseTo(price, 9);
+    }
+  });
+
+  it("matches every list cell in the llms.txt Example Costs table", () => {
+    const lines = evidence.llmsPricing.split("\n");
+    expect(lines).toContain("| Extension Duration | 480p | 720p | 1080p |");
+    let cells = 0;
+    for (const duration of [2, 5, 10, 20, 30]) {
+      const row = lines.find((line) => line.startsWith(`| ${duration}s |`));
+      const listPrices = [...(row ?? "").matchAll(/~~\$([\d.]+)~~/g)].map(
+        (match) => Number(match[1])
+      );
+      expect(listPrices, `${duration}s`).toHaveLength(3);
+      for (const [index, resolution] of ["480p", "720p", "1080p"].entries()) {
+        const result = estimate(evidence.model, {
+          ...base,
+          resolution,
+          duration,
+        });
+        expect(result.warnings).toEqual([]);
+        expect(result.usd, `${duration}s ${resolution}`).toBeCloseTo(
+          listPrices[index] ?? NaN,
+          9
+        );
+        cells += 1;
+      }
+    }
+    expect(cells).toBe(15);
+  });
+
+  it("bills only the new extension seconds and ignores source length", () => {
+    for (const hints of [
+      undefined,
+      { inputDurationSeconds: 3 },
+      { inputDurationSeconds: 8.04 },
+      { inputDurationSeconds: 120 },
+    ]) {
+      const result = estimate(
+        evidence.model,
+        { ...base, resolution: "480p", duration: 2 },
+        hints
+      );
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(0.1, 9);
+    }
+    expect(estimate(evidence.model, base).usd).toBeCloseTo(0.5, 9);
+    expect(
+      estimate(evidence.model, { ...base, resolution: "480p", duration: 2.5 })
+        .usd
+    ).toBeCloseTo(0.15, 9);
+    expect(
+      estimate(evidence.model, { ...base, resolution: "480p", duration: 1 }).usd
+    ).toBeCloseTo(0.1, 9);
+    expect(
+      estimate(evidence.model, { ...base, resolution: "480p", duration: 40 })
+        .usd
+    ).toBeCloseTo(1.5, 9);
+  });
+
+  it("bills 5/7 of the Prime rate at every resolution", () => {
+    for (const resolution of ["480p", "720p", "1080p"]) {
+      const request = { ...base, resolution, duration: 7 };
+      expect(estimate(evidence.model, request).usd, resolution).toBeCloseTo(
+        (estimate("alibaba/wan-3.0-prime/video-extend", request).usd * 5) / 7,
+        9
+      );
+    }
+  });
+
+  it("fails closed on unknown resolution or non-numeric duration", () => {
+    for (const [label, extra] of [
+      ["off-enum resolution", { resolution: "4k" }],
+      ["non-number duration", { duration: "5" }],
+    ] as const) {
+      const res = estimate(evidence.model, { ...base, ...extra });
+      expect(res.usd, label).toBe(0);
+      expect(res.warnings, label).not.toEqual([]);
+    }
+  });
+});

@@ -1235,6 +1235,20 @@ export const wavespeed: Record<string, ModelPricing> = {
       asOf: "2026-12-09",
     },
   },
+  // base_price 140000 micros, min_price 70000, discount_rate 90 on
+  // 2026-12-17 (formula_shape 7455abfba686eec1, price inputs duration and
+  // resolution). Its llms.txt bills only the newly generated extension
+  // duration (default 5 s, rounded up to whole seconds and clamped to
+  // 2-30 s) at list 0.07/0.14/0.28 USD/s at 480p/720p/1080p (default 720p);
+  // the retained source video duration is not billed. 18 free quotes the
+  // same day agree across 480p/720p/1080p, 2/5/10/30 s, last_image,
+  // enable_prompt_expansion, generate_audio, seed, and 3/4/5.06/8.04 s
+  // source clips. Payable is 90% of list with no published end date, so the
+  // table keeps the list.
+  "alibaba/wan-3.0-prime/video-extend": {
+    ...wan3p0PrimeVideoPricing,
+    source: source("alibaba/wan-3.0-prime/video-extend", "2026-12-17"),
+  },
   // base_price 300000 micros, discount_rate 95 on 2026-11-02. Formula:
   //   {"total_price": (base_price / 3) * (resolution = "1080p" ? 2 :
   //   (resolution = "480p" ? 0.5 : 1)) * ($min([duration, 30]) +

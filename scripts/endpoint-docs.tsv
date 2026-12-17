@@ -48,6 +48,7 @@ wavespeed	api.v3.alibaba.happywan.talkingAvatar	POST	https://api.wavespeed.ai/ap
 wavespeed	api.v3.alibaba.happywanPrime.talkingAvatar	POST	https://api.wavespeed.ai/api/v3/alibaba/happywan-prime/talking-avatar	https://wavespeed.ai/models/alibaba/happywan-prime/talking-avatar
 wavespeed	api.v3.alibaba.wan3p0.videoEdit	POST	https://api.wavespeed.ai/api/v3/alibaba/wan-3.0/video-edit	https://wavespeed.ai/models/alibaba/wan-3.0/video-edit
 wavespeed	api.v3.alibaba.wan3p0Prime.videoEdit	POST	https://api.wavespeed.ai/api/v3/alibaba/wan-3.0-prime/video-edit	https://wavespeed.ai/models/alibaba/wan-3.0-prime/video-edit
+wavespeed	api.v3.alibaba.wan3p0Prime.videoExtend	POST	https://api.wavespeed.ai/api/v3/alibaba/wan-3.0-prime/video-extend	https://wavespeed.ai/models/alibaba/wan-3.0-prime/video-extend
 wavespeed	api.v3.alibaba.wan3p0.referenceToVideo	POST	https://api.wavespeed.ai/api/v3/alibaba/wan-3.0/reference-to-video	https://wavespeed.ai/models/alibaba/wan-3.0/reference-to-video
 wavespeed	api.v3.alibaba.wan3p0Prime.referenceToVideo	POST	https://api.wavespeed.ai/api/v3/alibaba/wan-3.0-prime/reference-to-video	https://wavespeed.ai/models/alibaba/wan-3.0-prime/reference-to-video
 wavespeed	api.v3.bytedance.seedance2p5.videoEdit	POST	https://api.wavespeed.ai/api/v3/bytedance/seedance-2.5/video-edit	https://wavespeed.ai/models/bytedance/seedance-2.5/video-edit

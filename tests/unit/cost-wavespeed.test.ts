@@ -5971,3 +5971,122 @@ describe("WaveSpeed FLUX 3.1 Video reference-to-video pricing", () => {
     }
   });
 });
+
+describe("WaveSpeed Wan 3.0 Prime video extend pricing", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/alibaba-wan-3.0-prime-video-extend-2026-12-17.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    page: {
+      base_price: number;
+      min_price: number;
+      discount_rate: number;
+      price_inputs: string[];
+      formula_shape: string;
+    };
+    llmsPricing: string;
+    quotes: {
+      case: string;
+      inputs: Record<string, unknown>;
+      inputDurationSeconds?: number;
+      price: number;
+      discounted_price: number;
+    }[];
+  };
+  const base = {
+    prompt: "Continue the scene: the cat slowly blinks.",
+    video: "https://example.com/cat.mp4",
+  };
+
+  it("pins the page metadata and source date", () => {
+    expect(evidence.page.price_inputs).toEqual(["duration", "resolution"]);
+    expect(evidence.page.base_price).toBe(140000);
+    expect(evidence.page.min_price).toBe(70000);
+    expect(evidence.page.discount_rate).toBe(90);
+    expect(evidence.page.formula_shape).toBe("7455abfba686eec1");
+    expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
+      url: "https://wavespeed.ai/models/alibaba/wan-3.0-prime/video-extend",
+      asOf: "2026-12-17",
+    });
+  });
+
+  it.each(evidence.quotes)(
+    "matches the list quote for $case",
+    ({ inputs, price, discounted_price }) => {
+      const result = estimate(evidence.model, inputs);
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+      expect(discounted_price).toBeCloseTo(price * 0.9, 9);
+    }
+  );
+
+  it("matches every list cell in the llms.txt Example Costs table", () => {
+    const lines = evidence.llmsPricing.split("\n");
+    expect(lines).toContain("| Extension Duration | 480p | 720p | 1080p |");
+    let cells = 0;
+    for (const duration of [2, 5, 10, 20, 30]) {
+      const row = lines.find((line) => line.startsWith(`| ${duration}s |`));
+      const listPrices = [...(row ?? "").matchAll(/~~\$([\d.]+)~~/g)].map(
+        (match) => Number(match[1])
+      );
+      expect(listPrices, `${duration}s`).toHaveLength(3);
+      for (const [index, resolution] of ["480p", "720p", "1080p"].entries()) {
+        const result = estimate(evidence.model, {
+          ...base,
+          resolution,
+          duration,
+        });
+        expect(result.warnings).toEqual([]);
+        expect(result.usd, `${duration}s ${resolution}`).toBeCloseTo(
+          listPrices[index] ?? NaN,
+          9
+        );
+        cells += 1;
+      }
+    }
+    expect(cells).toBe(15);
+  });
+
+  it("bills only the new extension seconds and ignores source length", () => {
+    for (const hints of [
+      undefined,
+      { inputDurationSeconds: 3 },
+      { inputDurationSeconds: 8.04 },
+      { inputDurationSeconds: 120 },
+    ]) {
+      const result = estimate(
+        evidence.model,
+        { ...base, resolution: "480p", duration: 2 },
+        hints
+      );
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(0.14, 9);
+    }
+    expect(estimate(evidence.model, base).usd).toBeCloseTo(0.7, 9);
+    expect(
+      estimate(evidence.model, { ...base, resolution: "480p", duration: 2.5 })
+        .usd
+    ).toBeCloseTo(0.21, 9);
+    expect(
+      estimate(evidence.model, { ...base, resolution: "480p", duration: 1 }).usd
+    ).toBeCloseTo(0.14, 9);
+    expect(
+      estimate(evidence.model, { ...base, resolution: "480p", duration: 40 })
+        .usd
+    ).toBeCloseTo(2.1, 9);
+  });
+
+  it("fails closed on unknown resolution or non-numeric duration", () => {
+    for (const [label, extra] of [
+      ["off-enum resolution", { resolution: "4k" }],
+      ["non-number duration", { duration: "5" }],
+    ] as const) {
+      const res = estimate(evidence.model, { ...base, ...extra });
+      expect(res.usd, label).toBe(0);
+      expect(res.warnings, label).not.toEqual([]);
+    }
+  });
+});

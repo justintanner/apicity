@@ -115,6 +115,7 @@ import type {
   WaveSpeedMinimaxH3HighspeedTextToVideoRequestSchema,
   WaveSpeedMinimaxH3ImageToVideoRequestSchema,
   WaveSpeedMinimaxH3LiteImageToVideoRequestSchema,
+  WaveSpeedMinimaxH3LiteReferenceToVideoRequestSchema,
   WaveSpeedMinimaxH3LiteTextToVideoRequestSchema,
   WaveSpeedMinimaxH3ReferenceToVideoRequestSchema,
   WaveSpeedMinimaxH3TextToVideoRequestSchema,
@@ -832,9 +833,22 @@ export interface WaveSpeedMinimaxH3LiteImageToVideoMethod {
   ): Promise<WaveSpeedPredictionResponse>;
   schema: typeof WaveSpeedMinimaxH3LiteImageToVideoRequestSchema;
 }
+export type WaveSpeedMinimaxH3LiteReferenceToVideoRequest = z.input<
+  typeof WaveSpeedMinimaxH3LiteReferenceToVideoRequestSchema
+>;
+
+/** A model submit answers at once; poll `api.v3.predictions.result`. */
+export interface WaveSpeedMinimaxH3LiteReferenceToVideoMethod {
+  (
+    request: WaveSpeedMinimaxH3LiteReferenceToVideoRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedMinimaxH3LiteReferenceToVideoRequestSchema;
+}
 export interface WaveSpeedMinimaxH3LiteNamespace {
   textToVideo: WaveSpeedMinimaxH3LiteTextToVideoMethod;
   imageToVideo: WaveSpeedMinimaxH3LiteImageToVideoMethod;
+  referenceToVideo: WaveSpeedMinimaxH3LiteReferenceToVideoMethod;
 }
 export interface WaveSpeedMinimaxNamespace {
   h3: WaveSpeedMinimaxH3Namespace;

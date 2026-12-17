@@ -2021,6 +2021,7 @@ wavespeed	api.v3.minimax.h3Highspeed.imageToVideo	POST	metered	seconds		https://
 wavespeed	api.v3.minimax.h3Highspeed.referenceToVideo	POST	metered	seconds		https://wavespeed.ai/models/minimax/h3-highspeed/reference-to-video	2026-12-17
 wavespeed	api.v3.minimax.h3Highspeed.textToVideo	POST	metered	seconds		https://wavespeed.ai/models/minimax/h3-highspeed/text-to-video	2026-12-17
 wavespeed	api.v3.minimax.h3Lite.imageToVideo	POST	metered	seconds		https://wavespeed.ai/models/minimax/h3-lite/image-to-video	2026-12-17
+wavespeed	api.v3.minimax.h3Lite.referenceToVideo	POST	metered	seconds		https://wavespeed.ai/models/minimax/h3-lite/reference-to-video	2026-12-17
 wavespeed	api.v3.minimax.h3Lite.textToVideo	POST	metered	seconds		https://wavespeed.ai/models/minimax/h3-lite/text-to-video	2026-12-17
 wavespeed	api.v3.murekaAi.murekaV9.generateBgm	POST	metered	generations		https://wavespeed.ai/models/mureka-ai/mureka-v9/generate-bgm	2026-12-11
 wavespeed	api.v3.murekaAi.murekaV9.generateSong	POST	metered	generations		https://wavespeed.ai/models/mureka-ai/mureka-v9/generate-song	2026-12-11

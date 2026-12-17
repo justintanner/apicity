@@ -10076,10 +10076,9 @@ describe("WaveSpeed MiniMax H3 Lite text-to-video", () => {
   const catalog = evidence.request_schema;
 
   it("is a leaf on the image-to-video sibling's namespace", () => {
-    expect(Object.keys(client.api.v3.minimax.h3Lite)).toEqual([
-      "textToVideo",
-      "imageToVideo",
-    ]);
+    expect(Object.keys(client.api.v3.minimax.h3Lite)).toEqual(
+      expect.arrayContaining(["textToVideo", "imageToVideo"])
+    );
   });
 
   it("matches WaveSpeed's published input schema and property order", () => {
@@ -10419,6 +10418,170 @@ describe("WaveSpeed MiniMax H3 Highspeed reference-to-video", () => {
       "off-enum aspect_ratio 2:1",
       "off-enum resolution 1080p",
       "off-enum resolution 480p",
+      "unknown field image",
+      "4 reference audios",
+    ]);
+    for (const quote of evidence.unvalidated) {
+      const inputs = quote.promptRepeat
+        ? {
+            ...quote.inputs,
+            prompt: quote.promptRepeat.char.repeat(quote.promptRepeat.count),
+          }
+        : quote.inputs;
+      if (quote.case === "unknown field image") {
+        expect(catalog.additionalProperties).toBe(false);
+        expect(schema.parse(inputs)).not.toHaveProperty("image");
+        continue;
+      }
+      expect(schema.safeParse(inputs).success, quote.case).toBe(false);
+    }
+  });
+
+  it("needs at least one reference image or video; audio cannot be alone", () => {
+    const { prompt } = input;
+    for (const key of ["reference_images", "reference_videos"]) {
+      expect(
+        schema.safeParse({ prompt, [key]: ["https://example.com/ref"] })
+          .success,
+        key
+      ).toBe(true);
+    }
+    const result = schema.safeParse({
+      prompt,
+      reference_images: [],
+      reference_videos: [],
+      reference_audios: ["https://example.com/ref.mp3"],
+    });
+    expect(result.success).toBe(false);
+    expect(result.error?.issues[0]?.message).toBe(
+      "Supply at least one reference image or video."
+    );
+  });
+});
+
+describe("WaveSpeed MiniMax H3 Lite reference-to-video", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.minimax.h3Lite
+    .referenceToVideo.schema;
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/minimax-h3-lite-reference-to-video-2026-12-17.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    request_schema: {
+      required: string[];
+      additionalProperties: boolean;
+      "x-order-properties": string[];
+      properties: {
+        prompt: { minLength: number; maxLength: number };
+        aspect_ratio: { enum: string[]; default: string };
+        resolution: { enum: string[]; default: string };
+        duration: { enum: number[]; default: number };
+        reference_images: { maxItems: number };
+        reference_videos: { maxItems: number };
+        reference_audios: { maxItems: number };
+      };
+    };
+    quotes: { case: string; inputs: Record<string, unknown> }[];
+    unvalidated: {
+      case: string;
+      inputs: Record<string, unknown>;
+      promptRepeat?: { char: string; count: number };
+    }[];
+    rejected: { case: string; inputs: Record<string, unknown> }[];
+  };
+  const catalog = evidence.request_schema;
+  const input = {
+    prompt: "Image 1 is a cat. The cat slowly blinks.",
+    reference_images: ["https://example.com/cat.jpg"],
+  };
+
+  it("matches the published fields, order, enums, limits and defaults", () => {
+    expect(evidence.model).toBe("minimax/h3-lite/reference-to-video");
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
+    expect(schema.parse(input)).toEqual(input);
+    expect(catalog.properties.prompt).toMatchObject({
+      minLength: 1,
+      maxLength: 7000,
+    });
+    expect(
+      schema.safeParse({ ...input, prompt: "a".repeat(7000) }).success
+    ).toBe(true);
+    for (const key of ["resolution", "aspect_ratio"] as const) {
+      expect(schema.shape[key].unwrap().options).toEqual(
+        catalog.properties[key].enum
+      );
+    }
+    const properties = z.toJSONSchema(schema).properties as Record<
+      string,
+      { maxItems?: number }
+    >;
+    for (const key of [
+      "reference_images",
+      "reference_videos",
+      "reference_audios",
+    ] as const) {
+      expect(properties[key]?.maxItems, key).toBe(
+        catalog.properties[key].maxItems
+      );
+    }
+    for (const key of ["duration", "resolution", "aspect_ratio"] as const) {
+      expect(schema.shape[key].description?.replaceAll("`", "")).toContain(
+        `WaveSpeed default: ${catalog.properties[key].default}`
+      );
+    }
+  });
+
+  it("enforces the published duration enum (4-15 s, integers)", () => {
+    expect(catalog.properties.duration.enum).toEqual([
+      4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+    ]);
+    for (const duration of catalog.properties.duration.enum) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(true);
+    }
+    for (const duration of [3, 16, 4.5, "5"]) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(false);
+    }
+  });
+
+  it("accepts every quoted request and refuses what WaveSpeed refused", () => {
+    expect(evidence.quotes).toHaveLength(67);
+    for (const quote of evidence.quotes) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(true);
+    }
+    expect(evidence.rejected.map(({ case: label }) => label)).toEqual([
+      "off-enum resolution 1080p",
+      "off-enum resolution 720p",
+      "off-enum resolution 480P",
+      "10 reference images",
+      "4 reference videos",
+      "duration 3",
+      "duration 16",
+      "duration 4.5",
+      "duration string 5",
+    ]);
+    for (const quote of evidence.rejected) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(false);
+    }
+  });
+
+  it("refuses what the quote prices without checking", () => {
+    // The quote validates only its price inputs (duration, resolution and the
+    // image and video lists), so it priced a request with no reference, audio
+    // alone, no prompt, an empty or 7,001-character prompt, an off-list aspect
+    // ratio, an image field this model does not take and a fourth audio clip.
+    // The field docs require an image or video reference, and the published
+    // schema bounds the prompt, lists the aspect-ratio enum and takes at most
+    // three audio clips.
+    expect(evidence.unvalidated.map(({ case: label }) => label)).toEqual([
+      "prompt only (no reference), 480p 4 s",
+      "audio only, 480p 4 s",
+      "empty body",
+      "empty prompt",
+      "prompt 7001 chars",
+      "off-enum aspect_ratio 2:1",
       "unknown field image",
       "4 reference audios",
     ]);

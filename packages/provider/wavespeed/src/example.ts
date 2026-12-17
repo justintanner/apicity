@@ -1166,6 +1166,19 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.minimax.h3Lite.referenceToVideo": {
+    "source": "wavespeed/minimax-h3-lite-reference-to-video",
+    "payload": {
+      "prompt": "Image 1 is a cat. The cat slowly blinks.",
+      "reference_images": [
+        "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+      ],
+      "duration": 4,
+      "resolution": "480p"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.minimax.h3Lite.textToVideo": {
     "source": "wavespeed/minimax-h3-lite-text-to-video",
     "payload": {

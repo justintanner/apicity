@@ -1563,6 +1563,31 @@ export const wavespeed: Record<string, ModelPricing> = {
     warn: referenceVideosWarn("minimax/h3-highspeed/reference-to-video"),
     source: source("minimax/h3-highspeed/reference-to-video", "2026-12-17"),
   },
+  // base_price 40000 micros, min_price 25000, discount_rate 100 on
+  // 2026-12-17 (formula_shape 018a59e408054cdc, price inputs duration,
+  // reference_images, reference_videos and resolution). Its llms.txt bills
+  // the requested duration (4-15 s, default 5) plus the reference videos'
+  // combined footage (2 s minimum per clip, 15 s combined maximum, rounded
+  // up), both at list 0.025 USD/s at 480p and 0.04 USD/s at 768p (default
+  // 768p), plus 0.02 USD for each reference image after the fifth; reference
+  // audio and aspect_ratio add no charge (default 768p 5 s with up to five
+  // images = 0.20 USD; 480p 4 s = 0.10 USD; 768p 15 s = 0.60 USD). All 67
+  // free quotes the same day agree at discount_rate 100 (480p/768p, 4-15 s,
+  // 1-9 images, 3.0-24.12 s of reference video, audio, all six aspect
+  // ratios); off-enum resolutions (1080p, 720p, 480P), durations (3, 16,
+  // 4.5, "5") and a tenth image or fourth video are refused.
+  "minimax/h3-lite/reference-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: minimaxH3ReferenceUnits(requestedSeconds(5)),
+    select: [
+      { name: "resolution", pick: (p) => asString(p.resolution) ?? "768p" },
+    ],
+    rates: { "480p": 0.025, "768p": 0.04 },
+    extra: minimaxH3ExtraImages(0.02),
+    warn: referenceVideosWarn("minimax/h3-lite/reference-to-video"),
+    source: source("minimax/h3-lite/reference-to-video", "2026-12-17"),
+  },
   // WaveSpeed's open-weights MiniMax H3. base_price 100000 micros,
   // discount_rate 50 on 2026-11-02. Formula:
   //   {"total_price": ($src := $ceil($min([get_duration(video), 15]));

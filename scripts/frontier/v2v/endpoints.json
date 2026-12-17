@@ -87,7 +87,7 @@
       "provider": "wavespeed",
       "dotPath": "api.v3.alibaba.happywanPrime.videoEdit",
       "pricingKey": "alibaba/happywan-prime/video-edit",
-      "note": "WaveSpeed's Prime edit takes the same 2-45 s source and resolutions and bills the source's rounded-up seconds 1.6 times, input at 60% of the output rate plus the output, at the Prime image-to-video rates."
+      "note": "WaveSpeed's Prime edit edits a 2-45 s source at 480p, 720p, 1080p or 4k and bills the source's rounded-up seconds once at the output rate and once at the lower input rate (60% up to 1080p, $0.31/s at 4k)."
     },
     {
       "provider": "wavespeed",
@@ -99,7 +99,7 @@
       "provider": "wavespeed",
       "dotPath": "api.v3.alibaba.happywanPrime.videoExtend",
       "pricingKey": "alibaba/happywan-prime/video-extend",
-      "note": "WaveSpeed's Prime extend takes the same directions, 2-45 s duration and resolutions, and bills the new seconds plus 60% of the source's rounded-up seconds (1.6 times for both) at the Prime image-to-video rates."
+      "note": "WaveSpeed's Prime extend extends a source forward, backward or both ways by 2-45 s at 480p, 720p, 1080p or 4k, billing the output seconds (new seconds, plus the source for both) at the output rate and the source's rounded-up seconds at the lower input rate (60% up to 1080p, $0.31/s at 4k)."
     }
   ],
   "Wan 3.0": [

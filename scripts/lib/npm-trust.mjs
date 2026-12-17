@@ -811,7 +811,7 @@ function isEotpFailure(result) {
 function lineNamesPackage(line, name) {
   const lower = line.toLowerCase();
 
-  for (const form of [name, name.replace("/", "%2f")]) {
+  for (const form of [name, name.replaceAll("/", "%2f")]) {
     let from = 0;
 
     for (;;) {

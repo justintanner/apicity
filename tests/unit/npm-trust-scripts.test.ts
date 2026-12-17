@@ -57,7 +57,7 @@ interface CommandResult {
  * on stdout; the debug-log path line is shortened).
  */
 function npmViewNotFound(pkg: string): CommandResult {
-  const escaped = pkg.replace("/", "%2f");
+  const escaped = pkg.replaceAll("/", "%2f");
   return {
     ok: false,
     code: 1,
@@ -1473,7 +1473,7 @@ describe("registry check fails closed (ac-aletpl)", () => {
     const olderWording = (pkg: string): CommandResult => ({
       ok: false,
       code: 1,
-      stderr: `npm error code E404\nnpm error 404 Not Found - GET https://registry.npmjs.org/${pkg.replace("/", "%2f")} - Not found\nnpm error 404\nnpm error 404  '${pkg}@*' is not in this registry.`,
+      stderr: `npm error code E404\nnpm error 404 Not Found - GET https://registry.npmjs.org/${pkg.replaceAll("/", "%2f")} - Not found\nnpm error 404\nnpm error 404  '${pkg}@*' is not in this registry.`,
     });
 
     for (const notFound of [npmViewNotFound, olderWording]) {

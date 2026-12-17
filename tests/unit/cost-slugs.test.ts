@@ -229,6 +229,12 @@ describe("MODEL_SLUGS", () => {
     expect(MODEL_DISPLAY.wavespeed["minimax/h3-highspeed/text-to-video"]).toBe(
       "MiniMax H3 Highspeed"
     );
+    expect(
+      MODEL_SLUGS.wavespeed["minimax/h3-highspeed/reference-to-video"]
+    ).toBe("mmh3hs");
+    expect(
+      MODEL_DISPLAY.wavespeed["minimax/h3-highspeed/reference-to-video"]
+    ).toBe("MiniMax H3 Highspeed");
     expect(MODEL_SLUGS.wavespeed["minimax/h3-lite/text-to-video"]).toBe(
       "mmh3lite"
     );

@@ -150,6 +150,12 @@
       "pricingKey": "minimax/h3/reference-to-video"
     },
     {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.minimax.h3Highspeed.referenceToVideo",
+      "pricingKey": "minimax/h3-highspeed/reference-to-video",
+      "note": "WaveSpeed's Highspeed MiniMax H3 reference-to-video variant (768p only, 4-15 s, $0.06/s list plus reference-video seconds)."
+    },
+    {
       "provider": "nunchux",
       "dotPath": "v1.minimax.v2.videoGeneration",
       "modelId": "MiniMax-H3"

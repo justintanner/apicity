@@ -429,6 +429,66 @@ export const WaveSpeedMinimaxH3HighspeedImageToVideoRequestSchema = z.object({
     .describe("Output video duration in seconds, 4-15. WaveSpeed default: 5."),
 });
 
+// minimax/h3-highspeed/reference-to-video, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/minimax/h3-highspeed/reference-to-video,
+// read 2026-12-17). The field docs require at least one reference image or
+// video (audio cannot be provided alone); the published schema cannot say so.
+export const WaveSpeedMinimaxH3HighspeedReferenceToVideoRequestSchema = z
+  .object({
+    prompt: z
+      .string()
+      .min(1)
+      .max(7000)
+      .describe(
+        "Text description of the desired video scene and interactions."
+      ),
+    reference_images: z
+      .array(z.string())
+      .max(9)
+      .optional()
+      .describe(
+        "Up to 9 reference image URLs. At least one reference image or video is required. Images must be 256-5760 pixels per side, with a width-to-height ratio of 0.4-2.5."
+      ),
+    reference_videos: z
+      .array(z.string())
+      .max(3)
+      .optional()
+      .describe(
+        "Up to 3 reference video URLs. Clips are adjusted to 2-15 seconds each, with a combined maximum of 15 seconds; longer clips are trimmed and shorter clips are extended. Use MP4 or MOV, up to 50 MB per file, 256-5760 pixels per side, width-to-height ratio 0.4-2.5, and 23.976-60 FPS. At least one image or video is required."
+      ),
+    reference_audios: z
+      .array(z.string())
+      .max(3)
+      .optional()
+      .describe(
+        "Up to 3 optional WAV or MP3 reference audio URLs, up to 15 MB per file. Each clip must be 2-15 seconds, with a combined maximum of 15 seconds. Audio is not automatically trimmed and cannot be provided alone."
+      ),
+    aspect_ratio: z
+      .enum(["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"])
+      .optional()
+      .describe("Output aspect ratio. WaveSpeed default: `16:9`."),
+    resolution: z
+      .enum(["768p"])
+      .optional()
+      .describe("Output video resolution. WaveSpeed default: `768p`."),
+    duration: z
+      .number()
+      .int()
+      .min(4)
+      .max(15)
+      .optional()
+      .describe(
+        "Output video duration in seconds, 4-15. WaveSpeed default: 5."
+      ),
+  })
+  .refine(
+    ({ reference_images, reference_videos }) =>
+      [reference_images, reference_videos].some(
+        (list) => (list?.length ?? 0) > 0
+      ),
+    { message: "Supply at least one reference image or video." }
+  );
+
 // minimax/h3-lite/text-to-video, from WaveSpeed's model schema
 // (GET /center/default/api/v1/model_schema/minimax/h3-lite/text-to-video,
 // read 2026-12-17).

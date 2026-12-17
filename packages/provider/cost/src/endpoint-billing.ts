@@ -489,6 +489,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "fal",
     {
       kind: "metered",
+      unit: "seconds",
+      source: {
+        url: "https://fal.ai/models/meta/muse-video-2/image-to-video",
+        asOf: "2026-12-17",
+      },
+    },
+    ["POST meta.museVideo2.imageToVideo"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
       unit: "units",
       reason:
         "Billed on text input and image output tokens, rounded up to $0.0001",

@@ -61,7 +61,7 @@ export const FRONTIER_TYPES = [
     aliases: [],
     leaderboardId: "AA-Video-I2V v2.1",
     sourceUrl: "https://artificialanalysis.ai/video/leaderboard/image-to-video",
-    capturedOn: "2026-12-15",
+    capturedOn: "2026-12-17",
     methodology: "Elo from blind comparisons by validated private evaluators.",
     derived: false,
     metric: {
@@ -1245,7 +1245,7 @@ export const FRONTIER = {
   i2v: {
     leaderboardId: "AA-Video-I2V v2.1",
     sourceUrl: "https://artificialanalysis.ai/video/leaderboard/image-to-video",
-    capturedOn: "2026-12-15",
+    capturedOn: "2026-12-17",
     methodology: "Elo from blind comparisons by validated private evaluators.",
     metric: {
       key: "elo",
@@ -1352,6 +1352,21 @@ export const FRONTIER = {
       },
       {
         rank: 3,
+        model: "Muse Video 2 (720p)",
+        creator: "Meta",
+        score: 1185,
+        elo: 1185,
+        endpoints: [
+          {
+            provider: "fal",
+            dotPath: "meta.museVideo2.imageToVideo",
+            pricingKey: "meta/muse-video-2/image-to-video",
+            note: "List rate is $0.08/s at 720p (4-30 s, audio included). The model page offers 50% off until 2027-01-01 ($0.04/s).",
+          },
+        ],
+      },
+      {
+        rank: 4,
         model: "Dreamina Seedance 2.5",
         creator: "ByteDance Seed",
         score: 1158,
@@ -1390,7 +1405,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 4,
+        rank: 5,
         model: "MAGI-2",
         creator: "Sand.ai",
         score: 1156,
@@ -1409,7 +1424,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 5,
+        rank: 6,
         model: "Bach 1.0 Pro",
         creator: "Video Rebirth",
         score: 1151,
@@ -1417,7 +1432,7 @@ export const FRONTIER = {
         endpoints: [],
       },
       {
-        rank: 6,
+        rank: 7,
         model: "Utopai X",
         creator: "Utopai Studios",
         score: 1149,
@@ -1425,7 +1440,7 @@ export const FRONTIER = {
         endpoints: [],
       },
       {
-        rank: 7,
+        rank: 8,
         model: "Boreal-H3",
         creator: "Creatify",
         score: 1140,
@@ -1433,7 +1448,7 @@ export const FRONTIER = {
         endpoints: [],
       },
       {
-        rank: 8,
+        rank: 9,
         model: "Dreamina Seedance 2.0",
         creator: "ByteDance Seed",
         score: 1139,
@@ -1472,7 +1487,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 9,
+        rank: 10,
         model: "Kling 4.0",
         creator: "KlingAI",
         score: 1137,
@@ -1522,70 +1537,6 @@ export const FRONTIER = {
             provider: "machgen",
             dotPath: "api.v0.generate",
             modelId: "Kling-v4",
-          },
-        ],
-      },
-      {
-        rank: 10,
-        model: "MiniMax H3 (768p)",
-        creator: "MiniMax",
-        score: 1133,
-        elo: 1133,
-        endpoints: [
-          {
-            provider: "fal",
-            dotPath: "minimax.h3.imageToVideo",
-            pricingKey: "minimax/h3/image-to-video",
-          },
-          {
-            provider: "kie",
-            dotPath: "api.v1.jobs.createTask",
-            modelId: "minimax-h3/image-to-video",
-          },
-          {
-            provider: "machgen",
-            dotPath: "api.v0.generate",
-            modelId: "MiniMax-H3",
-          },
-          {
-            provider: "wavespeed",
-            dotPath: "api.v3.minimax.h3.imageToVideo",
-            pricingKey: "minimax/h3/image-to-video",
-          },
-          {
-            provider: "wavespeed",
-            dotPath: "api.v3.minimax.h3Highspeed.imageToVideo",
-            pricingKey: "minimax/h3-highspeed/image-to-video",
-            note: "WaveSpeed's Highspeed MiniMax H3 image-to-video variant (768p only, 4-15 s, $0.06/s list).",
-          },
-          {
-            provider: "wavespeed",
-            dotPath: "api.v3.minimax.h3Lite.imageToVideo",
-            pricingKey: "minimax/h3-lite/image-to-video",
-            note: "WaveSpeed's Lite MiniMax H3 image-to-video variant (480p or 768p, 4-15 s, $0.025/s or $0.04/s list).",
-          },
-          {
-            provider: "wavespeed",
-            dotPath: "api.v3.wavespeedAi.minimaxH3Singularity.imageToVideo",
-            pricingKey: "wavespeed-ai/minimax-h3-singularity/image-to-video",
-            note: "WaveSpeed's open-weights MiniMax H3 Singularity image-to-video variant (480p/540p/768p/1080p, 3-15 s, $0.05-$0.20/s list).",
-          },
-          {
-            provider: "wavespeed",
-            dotPath: "api.v3.wavespeedAi.minimaxH3.imageToVideo",
-            pricingKey: "wavespeed-ai/minimax-h3/image-to-video",
-            note: "WaveSpeed's open-weights MiniMax H3 image-to-video route (480p/540p/768p/1080p, 3-15 s, $0.04-$0.16/s list).",
-          },
-          {
-            provider: "nunchux",
-            dotPath: "v1.minimax.v2.videoGeneration",
-            modelId: "MiniMax-H3",
-          },
-          {
-            provider: "nunchux",
-            dotPath: "v1.videos.generations",
-            modelId: "nunchux-minimax-h3-fast-fl2va",
-            note: "Nunchux serves MiniMax H3 Fast on its own engine at 480 or 768 pixels.",
           },
         ],
       },

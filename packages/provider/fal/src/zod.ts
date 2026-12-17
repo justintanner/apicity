@@ -10626,6 +10626,50 @@ export type FalMetaMuseVideo2TextToVideoParsedRequest = z.output<
   typeof FalMetaMuseVideo2TextToVideoRequestSchema
 >;
 
+// ---------------------------------------------------------------------------
+// Meta Muse Video 2 image-to-video
+// ---------------------------------------------------------------------------
+
+// Pinned to the live queue OpenAPI read on 2026-12-17
+// (sha256 a75f903ac81271db1c8339c5dc0a475323c0f50a3252dd387d0e5d7a7d52f15f).
+// Field order follows x-fal-order-properties. Four free 422 probes the same
+// day confirmed prompt minLength 1 / maxLength 9964, required image_url,
+// integer duration 4-30, resolution "720p", and the six nullable aspect_ratio
+// values.
+// Docs: https://fal.ai/models/meta/muse-video-2/image-to-video/api
+export const FalMetaMuseVideo2ImageToVideoRequestSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .max(9964)
+    .describe("Text prompt describing the motion."),
+  duration: z
+    .number()
+    .int()
+    .min(4)
+    .max(30)
+    .default(5)
+    .describe("Video duration in seconds."),
+  resolution: z
+    .enum(["720p"])
+    .default("720p")
+    .describe("Resolution of the generated video."),
+  image_url: z.string().describe("Image used as the first frame of the video."),
+  aspect_ratio: MuseVideo2AspectRatioSchema.nullable()
+    .optional()
+    .describe(
+      "Aspect ratio of the generated video. If omitted, the supported ratio closest to the input image is used."
+    ),
+});
+export type FalMetaMuseVideo2ImageToVideoRequest = z.input<
+  typeof FalMetaMuseVideo2ImageToVideoRequestSchema
+>;
+export type FalMetaMuseVideo2ImageToVideoRequestInput =
+  FalMetaMuseVideo2ImageToVideoRequest;
+export type FalMetaMuseVideo2ImageToVideoParsedRequest = z.output<
+  typeof FalMetaMuseVideo2ImageToVideoRequestSchema
+>;
+
 const FalKreaV3EditImageSizeSchema = z.object({
   width: z
     .number()
@@ -23057,6 +23101,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "krea/v3/text-to-image": FalKreaV3TextToImageRequestSchema,
   "meta/muse-image/text-to-image": FalMetaMuseImageTextToImageRequestSchema,
   "meta/muse-video-2/text-to-video": FalMetaMuseVideo2TextToVideoRequestSchema,
+  "meta/muse-video-2/image-to-video":
+    FalMetaMuseVideo2ImageToVideoRequestSchema,
   "meta/muse-video-2/video-to-video":
     FalMetaMuseVideo2VideoToVideoRequestSchema,
   "meta/muse-video-2/continue-video":

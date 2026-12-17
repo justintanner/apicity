@@ -3055,6 +3055,37 @@ export const wavespeed: Record<string, ModelPricing> = {
       "2026-12-17"
     ),
   },
+  // base_price 300000 micros, min_price 150000, discount_rate 90 on
+  // 2026-12-17 (formula_shape 71161fc871ed10ad, price_inputs resolution and
+  // video). Its llms.txt bills the reference video's duration, rounded up
+  // to whole seconds and held to 4-30 s, at list 0.15/0.30/0.75 USD per
+  // second at 480p/720p/1080p (default 720p; 1080p is generated at 720p and
+  // upscaled). 17 free quotes the same day (POST /api/v3/model/price) agree:
+  // the 3 s cat clip hits the 4 s minimum at 0.60/1.20/3.00 USD (1.20 at
+  // default 720p), the 4 s bars clip quotes 0.60/1.20/3.00 USD, 5.06 s
+  // quotes 0.90/1.80 at 480p/720p (6 s), and 8.04 s quotes 1.35/2.70/6.75
+  // (9 s). Payable is 90% of list with no published end date, so the table
+  // keeps list rates. Reference images, prompt and generate_audio do not
+  // change the price; off-enum resolutions are refused.
+  "bytedance/seedance-2.5-flash/motion-control": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (_p, hints) => {
+      const input = hintInputSeconds(hints);
+      if (input === undefined) return undefined;
+      return Math.min(30, Math.max(4, Math.ceil(input)));
+    },
+    select: [
+      {
+        name: "resolution",
+        pick: (p) =>
+          p.resolution === undefined ? "720p" : asString(p.resolution),
+      },
+    ],
+    rates: { "480p": 0.15, "720p": 0.3, "1080p": 0.75 },
+    warn: editedVideoWarn("bytedance/seedance-2.5-flash/motion-control"),
+    source: source("bytedance/seedance-2.5-flash/motion-control", "2026-12-17"),
+  },
   // Live catalog and model page read 2026-11-25: base_price 240000 micros,
   // discount_rate 90, no published formula string. Free quotes the same day
   // (POST /api/v3/model/price) give list USD per second. Without reference

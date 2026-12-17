@@ -48,6 +48,7 @@ import type {
   WaveSpeedBytedanceSeedance2p5FlashImageToVideoRequest,
   WaveSpeedBytedanceSeedance2p5FlashImageToVideoSpicyRequest,
   WaveSpeedBytedanceSeedance2p5FlashImageToVideoTurboRequest,
+  WaveSpeedBytedanceSeedance2p5FlashMotionControlRequest,
   WaveSpeedBytedanceSeedance2p5FlashReferenceToVideoRequest,
   WaveSpeedBytedanceSeedance2p5ImageToVideoRequest,
   WaveSpeedBytedanceSeedance2p5ReferenceToVideoRequest,
@@ -199,6 +200,7 @@ import {
   WaveSpeedBytedanceSeedance2p5FlashImageToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p5FlashImageToVideoSpicyRequestSchema,
   WaveSpeedBytedanceSeedance2p5FlashImageToVideoTurboRequestSchema,
+  WaveSpeedBytedanceSeedance2p5FlashMotionControlRequestSchema,
   WaveSpeedBytedanceSeedance2p5FlashReferenceToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p5ImageToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p5ReferenceToVideoRequestSchema,
@@ -1350,6 +1352,26 @@ export function createWaveSpeed(
               {
                 schema:
                   WaveSpeedBytedanceSeedance2p5FlashImageToVideoTurboRequestSchema,
+              }
+            ),
+            // sig-ok: version dots become "p" (fal dot rule)
+            // POST https://api.wavespeed.ai/api/v3/bytedance/seedance-2.5-flash/motion-control
+            // Docs: https://wavespeed.ai/models/bytedance/seedance-2.5-flash/motion-control
+            motionControl: Object.assign(
+              async (
+                body: WaveSpeedBytedanceSeedance2p5FlashMotionControlRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/bytedance/seedance-2.5-flash/motion-control",
+                  body,
+                  signal
+                );
+              },
+              {
+                schema:
+                  WaveSpeedBytedanceSeedance2p5FlashMotionControlRequestSchema,
               }
             ),
             // sig-ok: version dots become "p" (fal dot rule)

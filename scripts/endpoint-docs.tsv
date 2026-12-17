@@ -126,6 +126,7 @@ wavespeed	api.v3.microsoft.maiImage2p7Flash.textToImage	POST	https://api.wavespe
 wavespeed	api.v3.bytedance.seedance2p5Flash.imageToVideo	POST	https://api.wavespeed.ai/api/v3/bytedance/seedance-2.5-flash/image-to-video	https://wavespeed.ai/models/bytedance/seedance-2.5-flash/image-to-video
 wavespeed	api.v3.bytedance.seedance2p5Flash.imageToVideoSpicy	POST	https://api.wavespeed.ai/api/v3/bytedance/seedance-2.5-flash/image-to-video-spicy	https://wavespeed.ai/models/bytedance/seedance-2.5-flash/image-to-video-spicy
 wavespeed	api.v3.bytedance.seedance2p5Flash.imageToVideoTurbo	POST	https://api.wavespeed.ai/api/v3/bytedance/seedance-2.5-flash/image-to-video-turbo	https://wavespeed.ai/models/bytedance/seedance-2.5-flash/image-to-video-turbo
+wavespeed	api.v3.bytedance.seedance2p5Flash.motionControl	POST	https://api.wavespeed.ai/api/v3/bytedance/seedance-2.5-flash/motion-control	https://wavespeed.ai/models/bytedance/seedance-2.5-flash/motion-control
 wavespeed	api.v3.bytedance.seedance2p5Flash.referenceToVideo	POST	https://api.wavespeed.ai/api/v3/bytedance/seedance-2.5-flash/reference-to-video	https://wavespeed.ai/models/bytedance/seedance-2.5-flash/reference-to-video
 wavespeed	api.v3.elevenlabs.elevenV4	POST	https://api.wavespeed.ai/api/v3/elevenlabs/eleven-v4	https://wavespeed.ai/models/elevenlabs/eleven-v4
 wavespeed	api.v3.elevenlabs.elevenV4Turbo	POST	https://api.wavespeed.ai/api/v3/elevenlabs/eleven-v4-turbo	https://wavespeed.ai/models/elevenlabs/eleven-v4-turbo

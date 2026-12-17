@@ -35,6 +35,7 @@ import type {
   WaveSpeedBlackForestLabsFlux3TextToVideoRequest,
   WaveSpeedBlackForestLabsFlux3p1ImageEditRequest,
   WaveSpeedBlackForestLabsFlux3p1ImageTextToImageRequest,
+  WaveSpeedBlackForestLabsFlux3p1VideoImageToVideoRequest,
   WaveSpeedBlackForestLabsFlux3p1VideoTextToVideoRequest,
   WaveSpeedBlackForestLabsFlux3p1VideoVideoEditRequest,
   WaveSpeedBytedanceSeedance2p0ImageToVideoRequest,
@@ -168,6 +169,7 @@ import {
   WaveSpeedBlackForestLabsFlux3TextToVideoRequestSchema,
   WaveSpeedBlackForestLabsFlux3p1ImageEditRequestSchema,
   WaveSpeedBlackForestLabsFlux3p1ImageTextToImageRequestSchema,
+  WaveSpeedBlackForestLabsFlux3p1VideoImageToVideoRequestSchema,
   WaveSpeedBlackForestLabsFlux3p1VideoTextToVideoRequestSchema,
   WaveSpeedBlackForestLabsFlux3p1VideoVideoEditRequestSchema,
   WaveSpeedBytedanceSeedance2p0ImageToVideoRequestSchema,
@@ -1364,6 +1366,26 @@ export function createWaveSpeed(
             ),
           },
           flux3p1Video: {
+            // sig-ok: version dots become "p" (fal dot rule)
+            // POST https://api.wavespeed.ai/api/v3/black-forest-labs/flux-3.1-video/image-to-video
+            // Docs: https://wavespeed.ai/models/black-forest-labs/flux-3.1-video/image-to-video
+            imageToVideo: Object.assign(
+              async (
+                body: WaveSpeedBlackForestLabsFlux3p1VideoImageToVideoRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/black-forest-labs/flux-3.1-video/image-to-video",
+                  body,
+                  signal
+                );
+              },
+              {
+                schema:
+                  WaveSpeedBlackForestLabsFlux3p1VideoImageToVideoRequestSchema,
+              }
+            ),
             // sig-ok: version dots become "p" (fal dot rule)
             // POST https://api.wavespeed.ai/api/v3/black-forest-labs/flux-3.1-video/text-to-video
             // Docs: https://wavespeed.ai/models/black-forest-labs/flux-3.1-video/text-to-video

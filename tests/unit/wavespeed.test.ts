@@ -8651,6 +8651,7 @@ describe("WaveSpeed FLUX 3.1 Video video edit", () => {
       expect.arrayContaining(["flux3", "flux3p1Image", "flux3p1Video"])
     );
     expect(Object.keys(client.api.v3.blackForestLabs.flux3p1Video)).toEqual([
+      "imageToVideo",
       "textToVideo",
       "videoEdit",
     ]);
@@ -9025,5 +9026,117 @@ describe("WaveSpeed FLUX 3.1 Video text-to-video", () => {
     expect(schema.safeParse(evidence.unvalidated[0]?.inputs).success).toBe(
       false
     );
+  });
+});
+
+describe("WaveSpeed FLUX 3.1 Video image-to-video", () => {
+  const schema = createWaveSpeed({ apiKey: "test" }).api.v3.blackForestLabs
+    .flux3p1Video.imageToVideo.schema;
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/black-forest-labs-flux-3.1-video-image-to-video-2026-12-17.json",
+      "utf8"
+    )
+  ) as {
+    request_schema: {
+      required: string[];
+      additionalProperties: boolean;
+      "x-order-properties": string[];
+      properties: {
+        resolution: { enum: string[]; default: string };
+        mode: { enum: string[]; default: string };
+        duration: { minimum: number; maximum: number; default: number };
+      };
+    };
+    quotes: { case: string; inputs: Record<string, unknown> }[];
+    unvalidated: { case: string; inputs: Record<string, unknown> }[];
+    rejected: { case: string; inputs: Record<string, unknown> }[];
+  };
+  const catalog = evidence.request_schema;
+  const input = {
+    image:
+      "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+    prompt:
+      "The cat slowly blinks and tilts its head as soft sunlight shifts across the room.",
+  };
+
+  it("wires api.v3.blackForestLabs.flux3p1Video.imageToVideo to POST /api/v3/black-forest-labs/flux-3.1-video/image-to-video", async () => {
+    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
+    const client = createWaveSpeed({ apiKey: "ws-key", fetch });
+
+    const payload = {
+      ...input,
+      resolution: "720p" as const,
+      duration: 5,
+      mode: "fast" as const,
+    };
+    await client.api.v3.blackForestLabs.flux3p1Video.imageToVideo(payload);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].url).toBe(
+      "https://api.wavespeed.ai/api/v3/black-forest-labs/flux-3.1-video/image-to-video"
+    );
+    expect(requests[0].init.method).toBe("POST");
+    expect(JSON.parse(String(requests[0].init.body))).toEqual(payload);
+  });
+
+  it("matches the published fields, order, enums, bounds and defaults", () => {
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
+    expect(catalog.required).toEqual(["image", "prompt"]);
+    expect(schema.parse(input)).toEqual(input);
+    for (const key of ["resolution", "mode"] as const) {
+      expect(schema.shape[key].unwrap().options).toEqual(
+        catalog.properties[key].enum
+      );
+      expect(schema.shape[key].description?.replaceAll("`", "")).toContain(
+        `WaveSpeed default: ${catalog.properties[key].default}`
+      );
+    }
+    const json = z.toJSONSchema(schema) as {
+      properties: Record<
+        string,
+        { type?: string; minimum?: number; maximum?: number }
+      >;
+    };
+    expect(json.properties.duration).toMatchObject({
+      type: "integer",
+      minimum: catalog.properties.duration.minimum,
+      maximum: catalog.properties.duration.maximum,
+    });
+    expect(schema.shape.duration.description).toContain(
+      `WaveSpeed default: ${catalog.properties.duration.default}`
+    );
+  });
+
+  it("accepts every quoted request and refuses what WaveSpeed refused", () => {
+    expect(evidence.quotes).toHaveLength(16);
+    for (const quote of evidence.quotes) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(true);
+    }
+    expect(evidence.rejected.map(({ case: label }) => label)).toEqual([
+      "duration 4 (below schema minimum)",
+      "duration 21 (above schema maximum)",
+      "duration 6.5 (non-integer)",
+      "duration 1",
+      "mode bogus (off enum)",
+      "resolution 480p (off enum)",
+    ]);
+    for (const quote of evidence.rejected) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(false);
+    }
+  });
+
+  it("requires image and prompt that the quote did not check", () => {
+    // The quote priced missing required fields at the defaults; the published
+    // schema requires image and prompt and allows no extra keys.
+    expect(evidence.unvalidated.map(({ case: label }) => label)).toEqual([
+      "missing prompt",
+      "missing image",
+      "empty inputs",
+    ]);
+    expect(catalog.additionalProperties).toBe(false);
+    for (const row of evidence.unvalidated) {
+      expect(schema.safeParse(row.inputs).success, row.case).toBe(false);
+    }
   });
 });

@@ -1441,6 +1441,53 @@ export const WaveSpeedAlibabaWan3p0PrimeVideoEditRequestSchema =
       ),
   });
 
+// alibaba/wan-3.0-prime/video-extend, from WaveSpeed's published schema
+// (/center/default/api/v1/model_schema, read 2026-12-17).
+export const WaveSpeedAlibabaWan3p0PrimeVideoExtendRequestSchema = z.object({
+  prompt: z.string().describe("The positive prompt for the generation."),
+  video: z
+    .string()
+    .describe(
+      "Source video URL. Inputs longer than 120 seconds are automatically trimmed to their last 120 seconds before extension."
+    ),
+  last_image: z
+    .string()
+    .optional()
+    .describe(
+      "Optional last frame image for generating the video. Supports URL or Base64-encoded data."
+    ),
+  resolution: z
+    .enum(["480p", "720p", "1080p"])
+    .optional()
+    .describe("Resolution of the generated video. WaveSpeed default: `720p`."),
+  duration: z
+    .number()
+    .int()
+    .min(2)
+    .max(30)
+    .optional()
+    .describe(
+      "Length in seconds of the new segment to append, 2-30. Final output duration is the retained source duration plus this value. WaveSpeed default: 5."
+    ),
+  enable_prompt_expansion: z
+    .boolean()
+    .optional()
+    .describe(
+      "Let WaveSpeed's prompt optimizer rewrite the prompt. WaveSpeed default: false."
+    ),
+  generate_audio: z
+    .boolean()
+    .optional()
+    .describe(
+      "Generate audio for the new segment; existing source audio is preserved. WaveSpeed default: true."
+    ),
+  seed: z
+    .number()
+    .int()
+    .optional()
+    .describe("Random seed; -1 picks a random one."),
+});
+
 // alibaba/wan-3.0/reference-to-video, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02).
 export const WaveSpeedAlibabaWan3p0ReferenceToVideoRequestSchema = z.object({

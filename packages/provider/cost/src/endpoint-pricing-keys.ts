@@ -731,6 +731,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
     "alibaba/wan-3.0-prime/text-to-video",
   "wavespeed POST api.v3.alibaba.wan3p0Prime.videoEdit":
     "alibaba/wan-3.0-prime/video-edit",
+  "wavespeed POST api.v3.alibaba.wan3p0Prime.videoExtend":
+    "alibaba/wan-3.0-prime/video-extend",
   "wavespeed POST api.v3.blackForestLabs.flux3.imageToVideo":
     "black-forest-labs/flux-3/image-to-video",
   "wavespeed POST api.v3.blackForestLabs.flux3.textToVideo":

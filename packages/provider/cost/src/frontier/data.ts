@@ -1668,6 +1668,12 @@ export const FRONTIER = {
             pricingKey: "alibaba/wan-3.0-prime/video-edit",
           },
           {
+            provider: "wavespeed",
+            dotPath: "api.v3.alibaba.wan3p0Prime.videoExtend",
+            pricingKey: "alibaba/wan-3.0-prime/video-extend",
+            note: "WaveSpeed extends a source video forward by 2-30 s from its final frame (retaining up to the last 120 s of source), with optional last_image, at 480p, 720p or 1080p, billing only the new extension seconds at the Prime rates.",
+          },
+          {
             provider: "kie",
             dotPath: "api.v1.jobs.createTask",
             modelId: "wan/3-0-video",

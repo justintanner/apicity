@@ -31,6 +31,7 @@ import type {
   WaveSpeedAlibabaWan3p0PrimeTextToVideoRequest,
   WaveSpeedAlibabaWan3p0VideoEditRequest,
   WaveSpeedAlibabaWan3p0PrimeVideoEditRequest,
+  WaveSpeedAlibabaWan3p0PrimeVideoExtendRequest,
   WaveSpeedBlackForestLabsFlux3ImageToVideoRequest,
   WaveSpeedBlackForestLabsFlux3TextToVideoRequest,
   WaveSpeedBlackForestLabsFlux3p1ImageEditRequest,
@@ -166,6 +167,7 @@ import {
   WaveSpeedAlibabaWan3p0PrimeTextToVideoRequestSchema,
   WaveSpeedAlibabaWan3p0VideoEditRequestSchema,
   WaveSpeedAlibabaWan3p0PrimeVideoEditRequestSchema,
+  WaveSpeedAlibabaWan3p0PrimeVideoExtendRequestSchema,
   WaveSpeedBlackForestLabsFlux3ImageToVideoRequestSchema,
   WaveSpeedBlackForestLabsFlux3TextToVideoRequestSchema,
   WaveSpeedBlackForestLabsFlux3p1ImageEditRequestSchema,
@@ -474,6 +476,23 @@ export function createWaveSpeed(
                 );
               },
               { schema: WaveSpeedAlibabaWan3p0PrimeVideoEditRequestSchema }
+            ),
+            // sig-ok: version dots become "p" (fal dot rule)
+            // POST https://api.wavespeed.ai/api/v3/alibaba/wan-3.0-prime/video-extend
+            // Docs: https://wavespeed.ai/models/alibaba/wan-3.0-prime/video-extend
+            videoExtend: Object.assign(
+              async (
+                body: WaveSpeedAlibabaWan3p0PrimeVideoExtendRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/alibaba/wan-3.0-prime/video-extend",
+                  body,
+                  signal
+                );
+              },
+              { schema: WaveSpeedAlibabaWan3p0PrimeVideoExtendRequestSchema }
             ),
             // sig-ok: version dots become "p" (fal dot rule)
             // POST https://api.wavespeed.ai/api/v3/alibaba/wan-3.0-prime/reference-to-video

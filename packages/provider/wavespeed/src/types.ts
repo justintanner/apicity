@@ -30,6 +30,7 @@ import type {
   WaveSpeedAlibabaWan3p0PrimeTextToVideoRequestSchema,
   WaveSpeedAlibabaWan3p0VideoEditRequestSchema,
   WaveSpeedAlibabaWan3p0PrimeVideoEditRequestSchema,
+  WaveSpeedAlibabaWan3p0PrimeVideoExtendRequestSchema,
   WaveSpeedBlackForestLabsFlux3ImageToVideoRequestSchema,
   WaveSpeedBlackForestLabsFlux3TextToVideoRequestSchema,
   WaveSpeedBlackForestLabsFlux3p1ImageBoundingBoxSchema,
@@ -325,8 +326,21 @@ export interface WaveSpeedAlibabaWan3p0PrimeReferenceToVideoMethod {
   ): Promise<WaveSpeedPredictionResponse>;
   schema: typeof WaveSpeedAlibabaWan3p0PrimeReferenceToVideoRequestSchema;
 }
+export type WaveSpeedAlibabaWan3p0PrimeVideoExtendRequest = z.input<
+  typeof WaveSpeedAlibabaWan3p0PrimeVideoExtendRequestSchema
+>;
+
+/** A model submit answers at once; poll `api.v3.predictions.result`. */
+export interface WaveSpeedAlibabaWan3p0PrimeVideoExtendMethod {
+  (
+    request: WaveSpeedAlibabaWan3p0PrimeVideoExtendRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedAlibabaWan3p0PrimeVideoExtendRequestSchema;
+}
 export interface WaveSpeedAlibabaWan3p0PrimeNamespace {
   videoEdit: WaveSpeedAlibabaWan3p0PrimeVideoEditMethod;
+  videoExtend: WaveSpeedAlibabaWan3p0PrimeVideoExtendMethod;
   referenceToVideo: WaveSpeedAlibabaWan3p0PrimeReferenceToVideoMethod;
   textToVideo: WaveSpeedAlibabaWan3p0PrimeTextToVideoMethod;
   imageToVideo: WaveSpeedAlibabaWan3p0PrimeImageToVideoMethod;

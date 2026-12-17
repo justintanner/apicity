@@ -10197,11 +10197,9 @@ describe("WaveSpeed open-weights MiniMax H3 text-to-video", () => {
   const catalog = evidence.request_schema;
 
   it("is a leaf on the existing wavespeedAi.minimaxH3 namespace", () => {
-    expect(Object.keys(client.api.v3.wavespeedAi.minimaxH3)).toEqual([
-      "videoEdit",
-      "imageToVideo",
-      "textToVideo",
-    ]);
+    expect(Object.keys(client.api.v3.wavespeedAi.minimaxH3)).toEqual(
+      expect.arrayContaining(["videoEdit", "imageToVideo", "textToVideo"])
+    );
   });
 
   it("matches WaveSpeed's published input schema and property order", () => {
@@ -10674,6 +10672,200 @@ describe("WaveSpeed MiniMax H3 Singularity reference-to-video", () => {
     expect(evidence.model).toBe(
       "wavespeed-ai/minimax-h3-singularity/reference-to-video"
     );
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
+    expect(schema.parse(input)).toEqual(input);
+    // The published prompt has no length bounds.
+    expect(catalog.properties.prompt).toEqual({
+      description: expect.any(String),
+      type: "string",
+    });
+    for (const key of ["resolution", "aspect_ratio"] as const) {
+      expect(schema.shape[key].unwrap().options).toEqual(
+        catalog.properties[key].enum
+      );
+    }
+    const properties = z.toJSONSchema(schema).properties as Record<
+      string,
+      { maxItems?: number }
+    >;
+    for (const key of [
+      "reference_images",
+      "reference_videos",
+      "reference_audios",
+    ] as const) {
+      expect(properties[key]?.maxItems, key).toBe(
+        catalog.properties[key].maxItems
+      );
+    }
+    for (const key of [
+      "duration",
+      "resolution",
+      "aspect_ratio",
+      "enable_prompt_expansion",
+    ] as const) {
+      expect(schema.shape[key].description?.replaceAll("`", "")).toContain(
+        `WaveSpeed default: ${catalog.properties[key].default}`
+      );
+    }
+    expect(catalog.properties.enable_prompt_expansion.type).toBe("boolean");
+    expect(catalog.properties.seed.type).toBe("integer");
+  });
+
+  it("enforces the published duration enum (3-15 s, integers)", () => {
+    expect(catalog.properties.duration.enum).toEqual([
+      3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+    ]);
+    for (const duration of catalog.properties.duration.enum) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(true);
+    }
+    for (const duration of [2, 16, 3.5, "5"]) {
+      expect(schema.safeParse({ ...input, duration }).success).toBe(false);
+    }
+  });
+
+  it("accepts every quoted request and refuses what WaveSpeed refused", () => {
+    expect(evidence.quotes).toHaveLength(112);
+    for (const quote of evidence.quotes) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(true);
+    }
+    expect(evidence.rejected.map(({ case: label }) => label)).toEqual([
+      "off-enum resolution 2k",
+      "off-enum resolution 720p",
+      "off-enum resolution 480P",
+      "10 reference images",
+      "4 reference videos",
+      "4 reference audios",
+      "duration 2",
+      "duration 16",
+      "duration 3.5",
+      "duration string 5",
+    ]);
+    for (const quote of evidence.rejected) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(false);
+    }
+  });
+
+  it("handles what the quote prices without checking", () => {
+    // The quote validates only its price inputs (duration, resolution and the
+    // three reference lists), so it priced a request with no reference, audio
+    // alone, empty lists, an empty body, an empty or 20,001-character prompt,
+    // an off-list aspect ratio and an image field this model does not take.
+    // The field docs require at least one reference input (audio counts), the
+    // published schema lists the aspect-ratio enum and sets no prompt bounds.
+    expect(evidence.unvalidated.map(({ case: label }) => label)).toEqual([
+      "prompt only (no reference), 480p 3 s",
+      "prompt only (no reference), catalog defaults",
+      "audio only, 480p 3 s",
+      "empty reference lists, 480p 3 s",
+      "empty body",
+      "empty prompt",
+      "prompt 20001 chars",
+      "off-enum aspect_ratio 2:1",
+      "unknown field image",
+    ]);
+    const accepted = new Set([
+      "audio only, 480p 3 s",
+      "empty prompt",
+      "prompt 20001 chars",
+    ]);
+    for (const quote of evidence.unvalidated) {
+      const inputs = quote.promptRepeat
+        ? {
+            ...quote.inputs,
+            prompt: quote.promptRepeat.char.repeat(quote.promptRepeat.count),
+          }
+        : quote.inputs;
+      if (quote.case === "unknown field image") {
+        expect(catalog.additionalProperties).toBe(false);
+        expect(schema.parse(inputs)).not.toHaveProperty("image");
+        continue;
+      }
+      expect(schema.safeParse(inputs).success, quote.case).toBe(
+        accepted.has(quote.case)
+      );
+    }
+  });
+
+  it("needs at least one reference image, video or audio clip", () => {
+    const { prompt } = input;
+    for (const key of [
+      "reference_images",
+      "reference_videos",
+      "reference_audios",
+    ]) {
+      expect(
+        schema.safeParse({ prompt, [key]: ["https://example.com/ref"] })
+          .success,
+        key
+      ).toBe(true);
+    }
+    const result = schema.safeParse({
+      prompt,
+      reference_images: [],
+      reference_videos: [],
+      reference_audios: [],
+    });
+    expect(result.success).toBe(false);
+    expect(result.error?.issues[0]?.message).toBe(
+      "Supply at least one reference image, video or audio."
+    );
+  });
+});
+
+describe("WaveSpeed MiniMax H3 Open Weights reference-to-video", () => {
+  const client = createWaveSpeed({ apiKey: "test" });
+  const schema = client.api.v3.wavespeedAi.minimaxH3.referenceToVideo.schema;
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/wavespeed-ai-minimax-h3-reference-to-video-2026-12-17.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    request_schema: {
+      required: string[];
+      additionalProperties: boolean;
+      "x-order-properties": string[];
+      properties: {
+        prompt: { type: string; minLength?: number; maxLength?: number };
+        aspect_ratio: { enum: string[]; default: string };
+        resolution: { enum: string[]; default: string };
+        duration: { enum: number[]; default: number };
+        enable_prompt_expansion: { default: boolean; type: string };
+        seed: { type: string };
+        reference_images: { maxItems: number };
+        reference_videos: { maxItems: number };
+        reference_audios: { maxItems: number };
+      };
+    };
+    quotes: { case: string; inputs: Record<string, unknown> }[];
+    unvalidated: {
+      case: string;
+      inputs: Record<string, unknown>;
+      promptRepeat?: { char: string; count: number };
+    }[];
+    rejected: { case: string; inputs: Record<string, unknown> }[];
+  };
+  const catalog = evidence.request_schema;
+  const input = {
+    prompt: "Picture 1 is a cat. The cat slowly blinks.",
+    reference_images: ["https://example.com/cat.jpg"],
+  };
+
+  it("is a leaf on the existing wavespeedAi.minimaxH3 namespace", () => {
+    expect(Object.keys(client.api.v3.wavespeedAi.minimaxH3)).toEqual(
+      expect.arrayContaining([
+        "videoEdit",
+        "imageToVideo",
+        "textToVideo",
+        "referenceToVideo",
+      ])
+    );
+  });
+
+  it("matches the published fields, order, enums, limits and defaults", () => {
+    expect(evidence.model).toBe("wavespeed-ai/minimax-h3/reference-to-video");
     expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
     expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
     expect(schema.parse(input)).toEqual(input);

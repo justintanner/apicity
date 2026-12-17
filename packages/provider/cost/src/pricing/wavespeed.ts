@@ -3578,4 +3578,18 @@ export const wavespeed: Record<string, ModelPricing> = {
       "2026-12-17"
     ),
   },
+  // meta/muse-video-2/text-to-video: page base_price 90000 micros, min_price
+  // 90000, discount_rate 100 on 2026-12-17 (formula_shape bcf7473129f9dfd5,
+  // price input duration only). Its llms.txt table and 23 free quotes the same
+  // day give list 0.09 USD per requested second for every duration from 4 to
+  // 30 s, and $0.45 for an empty body (5 s). The aspect ratio does not change
+  // the price, and WaveSpeed names no output resolution.
+  "meta/muse-video-2/text-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: requestedSeconds(5),
+    select: [],
+    rates: { "": 0.09 },
+    source: source("meta/muse-video-2/text-to-video", "2026-12-17"),
+  },
 };

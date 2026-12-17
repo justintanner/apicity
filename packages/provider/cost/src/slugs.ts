@@ -1343,6 +1343,7 @@ export const MODEL_SLUGS = {
     "minimax/h3-lite/reference-to-video": "mmh3lite",
     "wavespeed-ai/minimax-h3/video-edit": "mmh3",
     "wavespeed-ai/minimax-h3-singularity/image-to-video": "mmh3singularity",
+    "wavespeed-ai/minimax-h3-singularity/reference-to-video": "mmh3singularity",
     "wavespeed-ai/minimax-h3/image-to-video": "mmh3",
     "wavespeed-ai/minimax-h3/text-to-video": "mmh3",
     "bytedance/seedance-2.5/reference-to-video": "sd2p5",
@@ -2732,6 +2733,8 @@ export const MODEL_DISPLAY = {
     "minimax/h3-lite/reference-to-video": "MiniMax H3 Lite",
     "wavespeed-ai/minimax-h3/video-edit": "MiniMax H3 Edit",
     "wavespeed-ai/minimax-h3-singularity/image-to-video":
+      "MiniMax H3 Singularity",
+    "wavespeed-ai/minimax-h3-singularity/reference-to-video":
       "MiniMax H3 Singularity",
     "wavespeed-ai/minimax-h3/image-to-video": "MiniMax H3 Open Weights",
     "wavespeed-ai/minimax-h3/text-to-video": "MiniMax H3 Open Weights",

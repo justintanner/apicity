@@ -165,13 +165,16 @@ const referenceVideosWarn =
       : [];
 
 // MiniMax H3 reference-to-video bills the output seconds plus, when the
-// request carries reference videos, their combined length held to 2-15 s and
-// rounded up. costHints.inputDurationSeconds carries that combined length, so
-// the 2 s minimum applies to the sum (exact for one clip, or for clips of 2 s
-// and longer).
+// request carries reference videos, their combined length held to
+// `minimum`-15 s and rounded up. costHints.inputDurationSeconds carries that
+// combined length, so the minimum applies to the sum (exact for one clip, or
+// for clips of at least `minimum` seconds). The MiniMax-hosted routes hold
+// each clip to 2 s; WaveSpeed's open-weights Singularity route publishes no
+// minimum.
 const minimaxH3ReferenceUnits =
   (
-    output: (p: Record<string, unknown>) => number | undefined
+    output: (p: Record<string, unknown>) => number | undefined,
+    minimum = 2
   ): PerUnitPricing["units"] =>
   (p, hints) => {
     const seconds = output(p);
@@ -181,7 +184,7 @@ const minimaxH3ReferenceUnits =
     const input = hintInputSeconds(hints);
     return input === undefined
       ? undefined
-      : seconds + Math.ceil(Math.min(Math.max(input, 2), 15));
+      : seconds + Math.ceil(Math.min(Math.max(input, minimum), 15));
   };
 
 // MiniMax H3 reference-to-video: the first five reference images are free,
@@ -1648,6 +1651,42 @@ export const wavespeed: Record<string, ModelPricing> = {
     rates: { "480p": 0.05, "540p": 0.075, "768p": 0.1, "1080p": 0.2 },
     source: source(
       "wavespeed-ai/minimax-h3-singularity/image-to-video",
+      "2026-12-17"
+    ),
+  },
+  // base_price 300000 micros, min_price 50000, discount_rate 50 on
+  // 2026-12-17 (formula_shape 73613d68d23ba0ed, price inputs duration,
+  // reference_audios, reference_images, reference_videos and resolution). Its
+  // llms.txt bills the requested duration (3-15 s, default 5) plus the
+  // reference videos' combined footage (15 s maximum, rounded up), both at
+  // list 0.05/0.075/0.10/0.20 USD/s for 480p/540p/768p/1080p (default 768p),
+  // plus 0.02 USD for each reference image and each reference audio clip;
+  // aspect_ratio, enable_prompt_expansion and seed add no charge (480p 3 s
+  // with one image = 0.17 USD; default 768p 5 s with one image = 0.52 USD;
+  // 768p 10 s with two images and a 5.06 s reference video = 1.64 USD). All
+  // 112 free quotes the same day agree (payable is 50% of list with no
+  // published end date, so the table keeps the list); off-enum resolutions
+  // and durations and a tenth image, fourth video or fourth audio clip are
+  // refused.
+  "wavespeed-ai/minimax-h3-singularity/reference-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: minimaxH3ReferenceUnits(requestedSeconds(5), 0),
+    select: [
+      { name: "resolution", pick: (p) => asString(p.resolution) ?? "768p" },
+    ],
+    rates: { "480p": 0.05, "540p": 0.075, "768p": 0.1, "1080p": 0.2 },
+    extra: (p) => {
+      const images = p.reference_images ?? [];
+      const audios = p.reference_audios ?? [];
+      if (!Array.isArray(images) || !Array.isArray(audios)) return undefined;
+      return 0.02 * (images.length + audios.length);
+    },
+    warn: referenceVideosWarn(
+      "wavespeed-ai/minimax-h3-singularity/reference-to-video"
+    ),
+    source: source(
+      "wavespeed-ai/minimax-h3-singularity/reference-to-video",
       "2026-12-17"
     ),
   },

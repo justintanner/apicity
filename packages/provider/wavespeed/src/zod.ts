@@ -5457,3 +5457,40 @@ export const WaveSpeedMetaMuseVideo2TextToVideoRequestSchema = z.object({
     .optional()
     .describe("Aspect ratio of the video. WaveSpeed default: `16:9`."),
 });
+
+// meta/muse-video-2/reference-to-video, from WaveSpeed's published schema
+// (/center/default/api/v1/model_schema, read 2026-12-17). WaveSpeed names no
+// output resolution; the R2V board row is the 720p variant.
+export const WaveSpeedMetaMuseVideo2ReferenceToVideoRequestSchema = z.object({
+  prompt: z
+    .string()
+    .max(10000)
+    .describe(
+      "Text describing the video, up to 10,000 characters. Refer to the inputs as @Image1, @Image2 ... and @Audio1, @Audio2 ... in the order given. Put spoken lines in quotes with the speaker."
+    ),
+  reference_images: z
+    .array(z.string())
+    .min(1)
+    .max(20)
+    .describe(
+      "Public URLs of 1 to 20 reference images (characters, products, places), referred to in the prompt as @Image1, @Image2 ... in the order given. They add no charge."
+    ),
+  reference_audios: z
+    .array(z.string())
+    .max(5)
+    .optional()
+    .describe(
+      "Public URLs of up to 5 voice or music clips, referred to in the prompt as @Audio1, @Audio2 ... Only the first 30 seconds of each are used. They add no charge."
+    ),
+  duration: z
+    .number()
+    .int()
+    .min(4)
+    .max(30)
+    .optional()
+    .describe("Length of the video in seconds, 4-30. WaveSpeed default: 5."),
+  aspect_ratio: z
+    .enum(["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"])
+    .optional()
+    .describe("Aspect ratio of the video. WaveSpeed default: `16:9`."),
+});

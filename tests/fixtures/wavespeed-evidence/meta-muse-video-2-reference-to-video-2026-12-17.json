@@ -1,0 +1,541 @@
+{
+  "asOf": "2026-12-17",
+  "model": "meta/muse-video-2/reference-to-video",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/meta/muse-video-2/reference-to-video",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "aspect_ratio": {
+        "default": "16:9",
+        "description": "The aspect ratio of the generated video.",
+        "enum": ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "duration": {
+        "default": 5,
+        "description": "The duration of the generated video in seconds (4-30).",
+        "maximum": 30,
+        "minimum": 4,
+        "type": "integer",
+        "x-ui-component": "slider"
+      },
+      "prompt": {
+        "description": "Text describing the video. Refer to the inputs as @Image1, @Image2 ... and @Audio1, @Audio2 ... in the order given. Put spoken lines in quotes with the speaker.",
+        "maxLength": 10000,
+        "type": "string"
+      },
+      "reference_audios": {
+        "description": "Up to 5 voice or music clips, referred to in the prompt as @Audio1, @Audio2 ... Only the first 30 seconds of each are used.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 5,
+        "type": "array",
+        "x-accept": "audio/*",
+        "x-aliases": ["audios"],
+        "x-ui-component": "uploaders"
+      },
+      "reference_images": {
+        "description": "1 to 20 reference images (characters, products, places), referred to in the prompt as @Image1, @Image2 ... in the order given.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 20,
+        "minItems": 1,
+        "type": "array",
+        "x-accept": "image/*",
+        "x-aliases": ["images"],
+        "x-ui-component": "uploaders"
+      }
+    },
+    "required": ["prompt", "reference_images"],
+    "type": "object",
+    "x-order-properties": [
+      "prompt",
+      "reference_images",
+      "reference_audios",
+      "duration",
+      "aspect_ratio"
+    ]
+  },
+  "pageUrl": "https://wavespeed.ai/models/meta/muse-video-2/reference-to-video",
+  "page": {
+    "model_uuid": "meta/muse-video-2/reference-to-video",
+    "base_price": 90000,
+    "min_price": 90000,
+    "discount_rate": 100,
+    "variable_price": true,
+    "price_unit": "second",
+    "price_inputs": ["duration"],
+    "formula_shape": "bcf7473129f9dfd5"
+  },
+  "llmsUrl": "https://wavespeed.ai/models/meta/muse-video-2/reference-to-video/llms.txt",
+  "llmsPricing": "## Pricing\n\nPricing is based on the selected duration of the generated video. Reference images and audio add no separate charge.\n\n| Per second | 5 s | 10 s | 20 s | 30 s |\n| --- | --- | --- | --- | --- |\n| $0.09 | $0.45 | $0.90 | $1.80 | $2.70 |",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 100,
+  "quotes": [
+    {
+      "case": "minimal recording payload (4 s, one image)",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 4
+      },
+      "price": 0.36,
+      "discounted_price": 0.36
+    },
+    {
+      "case": "catalog defaults (5 s, 16:9, one image)",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ]
+      },
+      "price": 0.45,
+      "discounted_price": 0.45
+    },
+    {
+      "case": "5 s, one image",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 5
+      },
+      "price": 0.45,
+      "discounted_price": 0.45
+    },
+    {
+      "case": "7 s, one image",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 7
+      },
+      "price": 0.63,
+      "discounted_price": 0.63
+    },
+    {
+      "case": "10 s, one image",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 10
+      },
+      "price": 0.9,
+      "discounted_price": 0.9
+    },
+    {
+      "case": "13 s, one image",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 13
+      },
+      "price": 1.17,
+      "discounted_price": 1.17
+    },
+    {
+      "case": "20 s, one image",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 20
+      },
+      "price": 1.8,
+      "discounted_price": 1.8
+    },
+    {
+      "case": "29 s, one image",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 29
+      },
+      "price": 2.61,
+      "discounted_price": 2.61
+    },
+    {
+      "case": "30 s, one image",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 30
+      },
+      "price": 2.7,
+      "discounted_price": 2.7
+    },
+    {
+      "case": "16:9 aspect ratio, 4 s",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 4,
+        "aspect_ratio": "16:9"
+      },
+      "price": 0.36,
+      "discounted_price": 0.36
+    },
+    {
+      "case": "9:16 aspect ratio, 4 s",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 4,
+        "aspect_ratio": "9:16"
+      },
+      "price": 0.36,
+      "discounted_price": 0.36
+    },
+    {
+      "case": "1:1 aspect ratio, 4 s",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 4,
+        "aspect_ratio": "1:1"
+      },
+      "price": 0.36,
+      "discounted_price": 0.36
+    },
+    {
+      "case": "4:3 aspect ratio, 4 s",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 4,
+        "aspect_ratio": "4:3"
+      },
+      "price": 0.36,
+      "discounted_price": 0.36
+    },
+    {
+      "case": "3:4 aspect ratio, 4 s",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 4,
+        "aspect_ratio": "3:4"
+      },
+      "price": 0.36,
+      "discounted_price": 0.36
+    },
+    {
+      "case": "21:9 aspect ratio, 4 s",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 4,
+        "aspect_ratio": "21:9"
+      },
+      "price": 0.36,
+      "discounted_price": 0.36
+    },
+    {
+      "case": "two images, 4 s",
+      "inputs": {
+        "prompt": "The man in @Image2 pets the cat in @Image1.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg"
+        ],
+        "duration": 4
+      },
+      "price": 0.36,
+      "discounted_price": 0.36
+    },
+    {
+      "case": "20 images (maxItems), 4 s",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 4
+      },
+      "price": 0.36,
+      "discounted_price": 0.36
+    },
+    {
+      "case": "one image + one audio (5.95 s), 4 s",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks. @Audio1 plays.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "reference_audios": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3"
+        ],
+        "duration": 4
+      },
+      "price": 0.36,
+      "discounted_price": 0.36
+    },
+    {
+      "case": "one image + five audios (maxItems), 4 s",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "reference_audios": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3"
+        ],
+        "duration": 4
+      },
+      "price": 0.36,
+      "discounted_price": 0.36
+    },
+    {
+      "case": "one image + one audio, 30 s",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "reference_audios": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3"
+        ],
+        "duration": 30
+      },
+      "price": 2.7,
+      "discounted_price": 2.7
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "21 images (over maxItems 20), 4 s",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 4
+      },
+      "price": 0.36,
+      "discounted_price": 0.36
+    },
+    {
+      "case": "six audios (over maxItems 5), 4 s",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "reference_audios": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3"
+        ],
+        "duration": 4
+      },
+      "price": 0.36,
+      "discounted_price": 0.36
+    },
+    {
+      "case": "empty reference_images, 4 s",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [],
+        "duration": 4
+      },
+      "price": 0.36,
+      "discounted_price": 0.36
+    },
+    {
+      "case": "no reference_images (required), 4 s",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "duration": 4
+      },
+      "price": 0.36,
+      "discounted_price": 0.36
+    },
+    {
+      "case": "empty body",
+      "inputs": {},
+      "price": 0.45,
+      "discounted_price": 0.45
+    },
+    {
+      "case": "aspect_ratio 2:1 (off-enum), 4 s",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 4,
+        "aspect_ratio": "2:1"
+      },
+      "price": 0.36,
+      "discounted_price": 0.36
+    },
+    {
+      "case": "unknown field resolution 1080p, 4 s",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 4,
+        "resolution": "1080p"
+      },
+      "price": 0.36,
+      "discounted_price": 0.36
+    },
+    {
+      "case": "prompt 10001 chars (over maxLength 10000), 4 s",
+      "inputs": {
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 4
+      },
+      "promptRepeat": {
+        "char": "a",
+        "count": 10001
+      },
+      "price": 0.36,
+      "discounted_price": 0.36
+    },
+    {
+      "case": "empty prompt, 4 s",
+      "inputs": {
+        "prompt": "",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 4
+      },
+      "price": 0.36,
+      "discounted_price": 0.36
+    }
+  ],
+  "rejected": [
+    {
+      "case": "duration 3 (under minimum 4)",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 3
+      },
+      "status": 400,
+      "message": "field \"duration\" must be at least 4, got number 3; please send a value within range"
+    },
+    {
+      "case": "duration 31 (over maximum 30)",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 31
+      },
+      "status": 400,
+      "message": "field \"duration\" must be at most 30, got number 31; please send a value within range"
+    },
+    {
+      "case": "duration 4.5 (not an integer)",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 4.5
+      },
+      "status": 400,
+      "message": "field \"duration\" must be an integer, got number 4.5; please send an integer"
+    },
+    {
+      "case": "duration 0",
+      "inputs": {
+        "prompt": "The cat in @Image1 slowly blinks.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "duration": 0
+      },
+      "status": 400,
+      "message": "field \"duration\" must be at least 4, got number 0; please send a value within range"
+    }
+  ],
+  "walletBeforeAndAfterQuotes": [1.856507, 1.856507]
+}

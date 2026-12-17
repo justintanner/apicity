@@ -74,6 +74,7 @@ import type {
   WaveSpeedPixversePixverseV7ReferenceToVideoRequestSchema,
   WaveSpeedPixversePixverseV7TextToVideoRequestSchema,
   WaveSpeedMetaMuseVideo2TextToVideoRequestSchema,
+  WaveSpeedMetaMuseVideo2ReferenceToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p2FlashReferenceToVideoRequestSchema,
@@ -2404,8 +2405,21 @@ export interface WaveSpeedMetaMuseVideo2TextToVideoMethod {
   ): Promise<WaveSpeedPredictionResponse>;
   schema: typeof WaveSpeedMetaMuseVideo2TextToVideoRequestSchema;
 }
+export type WaveSpeedMetaMuseVideo2ReferenceToVideoRequest = z.input<
+  typeof WaveSpeedMetaMuseVideo2ReferenceToVideoRequestSchema
+>;
+
+/** A model submit answers at once; poll `api.v3.predictions.result`. */
+export interface WaveSpeedMetaMuseVideo2ReferenceToVideoMethod {
+  (
+    request: WaveSpeedMetaMuseVideo2ReferenceToVideoRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedMetaMuseVideo2ReferenceToVideoRequestSchema;
+}
 export interface WaveSpeedMetaMuseVideo2Namespace {
   textToVideo: WaveSpeedMetaMuseVideo2TextToVideoMethod;
+  referenceToVideo: WaveSpeedMetaMuseVideo2ReferenceToVideoMethod;
 }
 export interface WaveSpeedMetaNamespace {
   museVideo2: WaveSpeedMetaMuseVideo2Namespace;

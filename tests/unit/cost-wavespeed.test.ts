@@ -3670,10 +3670,41 @@ describe("WaveSpeed HappyWan Prime image-to-video pricing", () => {
     expect(estimate(evidence.model, {}).usd).toBeCloseTo(0.7, 9);
   });
 
-  it("fails closed on a duration that is not a number", () => {
-    const result = estimate(evidence.model, { duration: "5" });
-    expect(result.usd).toBe(0);
-    expect(result.warnings).toHaveLength(1);
+  it("prices 4k at 0.51 USD/s list (2026-12-17 free quote and model page)", () => {
+    const twoSec = estimate(evidence.model, { resolution: "4k", duration: 2 });
+    expect(twoSec.warnings).toEqual([]);
+    expect(twoSec.rateAsOf).toBe("2026-12-17");
+    expect(twoSec.usd).toBeCloseTo(1.02, 9);
+    for (const [duration, expected] of [
+      [5, 2.55],
+      [10, 5.1],
+      [45, 22.95],
+    ] as const) {
+      expect(
+        estimate(evidence.model, { resolution: "4k", duration }).usd,
+        `4k ${duration} s`
+      ).toBeCloseTo(expected, 9);
+    }
+    // Plain HappyWan stays 480p-1080p and fails closed on 4k.
+    const plain = estimate("alibaba/happywan/image-to-video", {
+      resolution: "4k",
+      duration: 2,
+    });
+    expect(plain.usd).toBe(0);
+    expect(plain.warnings).not.toEqual([]);
+  });
+
+  it("fails closed on invalid duration or resolution", () => {
+    for (const params of [
+      { duration: "5" },
+      { resolution: "4K", duration: 2 },
+      { resolution: "2k", duration: 2 },
+      { resolution: 720, duration: 2 },
+    ]) {
+      const result = estimate(evidence.model, params);
+      expect(result.usd).toBe(0);
+      expect(result.warnings).toHaveLength(1);
+    }
   });
 });
 
@@ -3880,17 +3911,49 @@ describe("WaveSpeed HappyWan Prime video edit pricing", () => {
     expect(at480(60)).toBeCloseTo(72 * 0.07, 9);
   });
 
-  it("fails closed without the input's length or on an unknown resolution", () => {
-    const missing = estimate(evidence.model, base);
-    expect(missing.usd).toBe(0);
-    expect(missing.warnings).toHaveLength(1);
-    const offEnum = estimate(
+  it("prices 4k at 0.51 output + 0.31 input USD/s (not the 1.6x shortcut)", () => {
+    // 2026-12-17 free quote: 3 s cat clip at 4k = 2.46 list (2.337 at 95%),
+    // equal to 3 x 0.51 + 3 x 0.31 (whereas 1.6 x 3 x 0.51 = 2.448).
+    const cat = estimate(
       evidence.model,
       { ...base, resolution: "4k" },
       { inputDurationSeconds: 3 }
     );
-    expect(offEnum.usd).toBe(0);
-    expect(offEnum.warnings).not.toEqual([]);
+    expect(cat.warnings).toEqual([]);
+    expect(cat.rateAsOf).toBe("2026-12-17");
+    expect(cat.usd).toBeCloseTo(2.46, 9);
+    expect(cat.usd).not.toBeCloseTo(1.6 * 3 * 0.51, 3);
+    // 2026-12-17 page table: 2/5/10/45 s at 4K = 1.64/4.10/8.20/36.90 list.
+    for (const [seconds, expected] of [
+      [2, 1.64],
+      [5, 4.1],
+      [10, 8.2],
+      [45, 36.9],
+    ] as const) {
+      expect(
+        estimate(
+          evidence.model,
+          { ...base, resolution: "4k" },
+          { inputDurationSeconds: seconds }
+        ).usd,
+        `4k ${seconds} s`
+      ).toBeCloseTo(expected, 9);
+    }
+  });
+
+  it("fails closed without the input's length or on an unknown resolution", () => {
+    const missing = estimate(evidence.model, base);
+    expect(missing.usd).toBe(0);
+    expect(missing.warnings).toHaveLength(1);
+    for (const resolution of ["4K", "2k", 720]) {
+      const offEnum = estimate(
+        evidence.model,
+        { ...base, resolution },
+        { inputDurationSeconds: 3 }
+      );
+      expect(offEnum.usd, String(resolution)).toBe(0);
+      expect(offEnum.warnings, String(resolution)).not.toEqual([]);
+    }
   });
 });
 
@@ -4021,7 +4084,7 @@ describe("WaveSpeed HappyWan Prime text-to-video pricing", () => {
     ) as { page: { formula_shape: string; price_inputs: string[] } };
     expect(evidence.page.formula_shape).toBe(i2v.page.formula_shape);
     expect(evidence.page.price_inputs).toEqual(i2v.page.price_inputs);
-    for (const resolution of ["480p", "720p", "1080p"]) {
+    for (const resolution of ["480p", "720p", "1080p", "4k"]) {
       for (const duration of [2, 5, 45]) {
         expect(
           estimate(evidence.model, { resolution, duration }).usd,
@@ -4071,10 +4134,40 @@ describe("WaveSpeed HappyWan Prime text-to-video pricing", () => {
     expect(estimate(evidence.model, {}).usd).toBeCloseTo(0.7, 9);
   });
 
-  it("fails closed on a duration that is not a number", () => {
-    const result = estimate(evidence.model, { duration: "5" });
-    expect(result.usd).toBe(0);
-    expect(result.warnings).toHaveLength(1);
+  it("prices 4k at 0.51 USD/s list (2026-12-17 free quote and model page)", () => {
+    const twoSec = estimate(evidence.model, { resolution: "4k", duration: 2 });
+    expect(twoSec.warnings).toEqual([]);
+    expect(twoSec.rateAsOf).toBe("2026-12-17");
+    expect(twoSec.usd).toBeCloseTo(1.02, 9);
+    for (const [duration, expected] of [
+      [5, 2.55],
+      [10, 5.1],
+      [45, 22.95],
+    ] as const) {
+      expect(
+        estimate(evidence.model, { resolution: "4k", duration }).usd,
+        `4k ${duration} s`
+      ).toBeCloseTo(expected, 9);
+    }
+    const plain = estimate("alibaba/happywan/text-to-video", {
+      resolution: "4k",
+      duration: 2,
+    });
+    expect(plain.usd).toBe(0);
+    expect(plain.warnings).not.toEqual([]);
+  });
+
+  it("fails closed on invalid duration or resolution", () => {
+    for (const params of [
+      { duration: "5" },
+      { resolution: "4K", duration: 2 },
+      { resolution: "2k", duration: 2 },
+      { resolution: 720, duration: 2 },
+    ]) {
+      const result = estimate(evidence.model, params);
+      expect(result.usd).toBe(0);
+      expect(result.warnings).toHaveLength(1);
+    }
   });
 });
 
@@ -4341,10 +4434,63 @@ describe("WaveSpeed HappyWan Prime reference-to-video pricing", () => {
     ).toEqual([]);
   });
 
-  it("fails closed on a duration that is not a number", () => {
-    const result = estimate(evidence.model, { ...base, duration: "5" });
-    expect(result.usd).toBe(0);
-    expect(result.warnings).toHaveLength(1);
+  it("prices 4k at 0.51 output + 0.31 reference-video USD/s (2026-12-17 quote and page)", () => {
+    // Prompt and image only: 2 s at 4k = 1.02 list (0.969 at 95%).
+    const noVideo = estimate(evidence.model, {
+      ...base,
+      resolution: "4k",
+      duration: 2,
+    });
+    expect(noVideo.warnings).toEqual([]);
+    expect(noVideo.rateAsOf).toBe("2026-12-17");
+    expect(noVideo.usd).toBeCloseTo(1.02, 9);
+    for (const [duration, expected] of [
+      [5, 2.55],
+      [10, 5.1],
+      [45, 22.95],
+    ] as const) {
+      expect(
+        estimate(evidence.model, { ...base, resolution: "4k", duration }).usd,
+        `4k ${duration} s`
+      ).toBeCloseTo(expected, 9);
+    }
+    // With reference video: 2026-12-17 page lists 5 s ref + 5 s output at 4K =
+    // 4.10 (5 x 0.51 + 5 x 0.31, not 8 x 0.51 = 4.08), and 3 s ref + 2 s out =
+    // 1.95 (2 x 0.51 + 3 x 0.31).
+    const fiveAndFive = estimate(
+      evidence.model,
+      { ...videos, resolution: "4k", duration: 5 },
+      { inputDurationSeconds: 5 }
+    );
+    expect(fiveAndFive.warnings).toEqual([]);
+    expect(fiveAndFive.usd).toBeCloseTo(4.1, 9);
+    expect(fiveAndFive.usd).not.toBeCloseTo(8 * 0.51, 3);
+    expect(
+      estimate(
+        evidence.model,
+        { ...videos, resolution: "4k", duration: 2 },
+        { inputDurationSeconds: 3 }
+      ).usd
+    ).toBeCloseTo(1.95, 9);
+    // Missing reference-video length still fails closed at 4k.
+    const missing = estimate(evidence.model, { ...videos, resolution: "4k" });
+    expect(missing.usd).toBe(0);
+    expect(missing.warnings.join(" ")).toContain(
+      "costHints.inputDurationSeconds"
+    );
+  });
+
+  it("fails closed on invalid duration or resolution", () => {
+    for (const params of [
+      { ...base, duration: "5" },
+      { ...base, resolution: "4K", duration: 2 },
+      { ...base, resolution: "2k", duration: 2 },
+      { ...base, resolution: 720, duration: 2 },
+    ]) {
+      const result = estimate(evidence.model, params);
+      expect(result.usd).toBe(0);
+      expect(result.warnings).toHaveLength(1);
+    }
   });
 });
 
@@ -4547,17 +4693,58 @@ describe("WaveSpeed HappyWan Prime video extend pricing", () => {
     );
   });
 
+  it("prices 4k at 0.51 output + 0.31 input USD/s (not the 0.6x/1.6x shortcut)", () => {
+    // 2026-12-17 free quote: 3 s cat clip + 2 s at 4k = 1.95 list (1.8525 at
+    // 95%), equal to 2 x 0.51 + 3 x 0.31 (whereas (0.6 x 3 + 2) x 0.51 =
+    // 1.938). With direction "both", output includes the 3 s source: 5 x 0.51
+    // + 3 x 0.31 = 3.48.
+    const catForward = estimate(
+      evidence.model,
+      { ...base, resolution: "4k", duration: 2 },
+      { inputDurationSeconds: 3 }
+    );
+    expect(catForward.warnings).toEqual([]);
+    expect(catForward.rateAsOf).toBe("2026-12-17");
+    expect(catForward.usd).toBeCloseTo(1.95, 9);
+    expect(catForward.usd).not.toBeCloseTo((0.6 * 3 + 2) * 0.51, 3);
+    expect(
+      estimate(
+        evidence.model,
+        { ...base, resolution: "4k", direction: "both", duration: 2 },
+        { inputDurationSeconds: 3 }
+      ).usd
+    ).toBeCloseTo(3.48, 9);
+    // 2026-12-17 page table for a 5 s source at 4K: 4.10, 6.65, 6.65, 9.20.
+    for (const [direction, duration, expected] of [
+      ["forward", 5, 4.1],
+      ["backward", 10, 6.65],
+      ["both", 5, 6.65],
+      ["both", 10, 9.2],
+    ] as const) {
+      expect(
+        estimate(
+          evidence.model,
+          { ...base, resolution: "4k", direction, duration },
+          { inputDurationSeconds: 5 }
+        ).usd,
+        `4k ${direction} +${duration} s`
+      ).toBeCloseTo(expected, 9);
+    }
+  });
+
   it("fails closed without the source's length or on an unknown resolution", () => {
     const missing = estimate(evidence.model, base);
     expect(missing.usd).toBe(0);
     expect(missing.warnings).toHaveLength(1);
-    const offEnum = estimate(
-      evidence.model,
-      { ...base, resolution: "4k" },
-      { inputDurationSeconds: 3 }
-    );
-    expect(offEnum.usd).toBe(0);
-    expect(offEnum.warnings).not.toEqual([]);
+    for (const resolution of ["4K", "2k", 720]) {
+      const offEnum = estimate(
+        evidence.model,
+        { ...base, resolution },
+        { inputDurationSeconds: 3 }
+      );
+      expect(offEnum.usd, String(resolution)).toBe(0);
+      expect(offEnum.warnings, String(resolution)).not.toEqual([]);
+    }
   });
 });
 
@@ -4756,17 +4943,48 @@ describe("WaveSpeed HappyWan Prime motion control pricing", () => {
     expect(at480(60)).toBeCloseTo(45 * 0.112, 9);
   });
 
-  it("fails closed without the reference video length or on an unknown resolution", () => {
-    const missing = estimate(evidence.model, base);
-    expect(missing.usd).toBe(0);
-    expect(missing.warnings).toHaveLength(1);
-    const offEnum = estimate(
+  it("prices 4k at 0.82 USD/s (0.51 output + 0.31 input, not 1.6x 0.51)", () => {
+    // 2026-12-17 free quote: 3 s cat clip at 4k = 2.46 list (2.337 at 95%),
+    // equal to 3 x (0.51 + 0.31) (whereas 1.6 x 3 x 0.51 = 2.448).
+    const cat = estimate(
       evidence.model,
       { ...base, resolution: "4k" },
       { inputDurationSeconds: 3 }
     );
-    expect(offEnum.usd).toBe(0);
-    expect(offEnum.warnings).not.toEqual([]);
+    expect(cat.warnings).toEqual([]);
+    expect(cat.rateAsOf).toBe("2026-12-17");
+    expect(cat.usd).toBeCloseTo(2.46, 9);
+    expect(cat.usd).not.toBeCloseTo(1.6 * 3 * 0.51, 3);
+    // 2026-12-17 page table: 0.82/s, 5/10/45 s = 4.10/8.20/36.90 list.
+    for (const [seconds, expected] of [
+      [5, 4.1],
+      [10, 8.2],
+      [45, 36.9],
+    ] as const) {
+      expect(
+        estimate(
+          evidence.model,
+          { ...base, resolution: "4k" },
+          { inputDurationSeconds: seconds }
+        ).usd,
+        `4k ${seconds} s`
+      ).toBeCloseTo(expected, 9);
+    }
+  });
+
+  it("fails closed without the reference video length or on an unknown resolution", () => {
+    const missing = estimate(evidence.model, base);
+    expect(missing.usd).toBe(0);
+    expect(missing.warnings).toHaveLength(1);
+    for (const resolution of ["4K", "2k", 720]) {
+      const offEnum = estimate(
+        evidence.model,
+        { ...base, resolution },
+        { inputDurationSeconds: 3 }
+      );
+      expect(offEnum.usd, String(resolution)).toBe(0);
+      expect(offEnum.warnings, String(resolution)).not.toEqual([]);
+    }
   });
 });
 
@@ -4948,19 +5166,50 @@ describe("WaveSpeed HappyWan Prime talking avatar pricing", () => {
     ).toBeCloseTo(6 * 0.14, 9);
   });
 
+  it("prices 4k at 0.51 USD/s list (2026-12-17 free quote and model page)", () => {
+    // 2026-12-17 free quote: 5.95 s dialog clip (6 s) at 4k = 3.06 list
+    // (2.907 at 95%).
+    const dialog = estimate(
+      evidence.model,
+      { ...base, resolution: "4k" },
+      { durationSeconds: 5.95 }
+    );
+    expect(dialog.warnings).toEqual([]);
+    expect(dialog.rateAsOf).toBe("2026-12-17");
+    expect(dialog.usd).toBeCloseTo(3.06, 9);
+    // 2026-12-17 page table: 2/10/30/45 s at 4K = 1.02/5.10/15.30/22.95 list.
+    for (const [seconds, expected] of [
+      [2, 1.02],
+      [10, 5.1],
+      [30, 15.3],
+      [45, 22.95],
+    ] as const) {
+      expect(
+        estimate(
+          evidence.model,
+          { ...base, resolution: "4k" },
+          { durationSeconds: seconds }
+        ).usd,
+        `4k ${seconds} s`
+      ).toBeCloseTo(expected, 9);
+    }
+  });
+
   it("fails closed without the audio length or on an unknown resolution", () => {
     const missing = estimate(evidence.model, base);
     expect(missing.usd).toBe(0);
     expect(missing.warnings).toEqual([
       "wavespeed 'alibaba/happywan-prime/talking-avatar': the input audio bills by its length; pass costHints.durationSeconds",
     ]);
-    const offEnum = estimate(
-      evidence.model,
-      { ...base, resolution: "4k" },
-      { durationSeconds: 6 }
-    );
-    expect(offEnum.usd).toBe(0);
-    expect(offEnum.warnings).not.toEqual([]);
+    for (const resolution of ["4K", "2k", 720]) {
+      const offEnum = estimate(
+        evidence.model,
+        { ...base, resolution },
+        { durationSeconds: 6 }
+      );
+      expect(offEnum.usd, String(resolution)).toBe(0);
+      expect(offEnum.warnings, String(resolution)).not.toEqual([]);
+    }
   });
 });
 
@@ -5561,7 +5810,7 @@ describe("WaveSpeed HappyWan Prime Spicy image-to-video pricing", () => {
     ) as { page: { formula_shape: string; price_inputs: string[] } };
     expect(evidence.page.formula_shape).toBe(i2v.page.formula_shape);
     expect(evidence.page.price_inputs).toEqual(i2v.page.price_inputs);
-    for (const resolution of ["480p", "720p", "1080p"]) {
+    for (const resolution of ["480p", "720p", "1080p", "4k"]) {
       for (const duration of [2, 5, 10, 45]) {
         expect(
           estimate(evidence.model, { resolution, duration }).usd,
@@ -5610,10 +5859,24 @@ describe("WaveSpeed HappyWan Prime Spicy image-to-video pricing", () => {
     expect(estimate(evidence.model, {}).usd).toBeCloseTo(0.7, 9);
   });
 
+  it("prices 4k at 0.51 USD/s list with no discount (2026-12-17 free quote)", () => {
+    const twoSec = estimate(evidence.model, { resolution: "4k", duration: 2 });
+    expect(twoSec.warnings).toEqual([]);
+    expect(twoSec.rateAsOf).toBe("2026-12-17");
+    expect(twoSec.usd).toBeCloseTo(1.02, 9);
+    const plain = estimate("alibaba/happywan/image-to-video-spicy", {
+      resolution: "4k",
+      duration: 2,
+    });
+    expect(plain.usd).toBe(0);
+    expect(plain.warnings).not.toEqual([]);
+  });
+
   it("fails closed on invalid duration or resolution", () => {
     for (const [label, params] of [
       ["non-numeric duration", { duration: "5" }],
-      ["off-enum resolution", { resolution: "4k", duration: 2 }],
+      ["uppercase 4K resolution", { resolution: "4K", duration: 2 }],
+      ["off-enum resolution", { resolution: "2k", duration: 2 }],
       ["non-string resolution", { resolution: 720, duration: 2 }],
     ] as const) {
       const result = estimate(evidence.model, params);

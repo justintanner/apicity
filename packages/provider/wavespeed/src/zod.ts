@@ -1386,11 +1386,24 @@ export const WaveSpeedAlibabaHappywanImageToVideoRequestSchema = z
     message: "Supply image, last_image or both.",
   });
 
-// alibaba/happywan-prime/image-to-video publishes the same Input schema as
-// alibaba/happywan/image-to-video (/center/default/api/v1/model_schema, read
-// 2026-12-15), so it reuses that shape and the same frame rule.
+// alibaba/happywan-prime/* routes widened resolution to include "4k" between
+// 2026-12-16 and 2026-12-17 (GET /api/v3/models and free POST
+// /api/v3/model/price quotes, read 2026-12-17); plain alibaba/happywan/*
+// routes remain 480p / 720p / 1080p.
+const happywanPrimeResolution = z
+  .enum(["480p", "720p", "1080p", "4k"])
+  .optional()
+  .describe("Resolution of the video. WaveSpeed default: `720p`.");
+
+// alibaba/happywan-prime/image-to-video shares
+// alibaba/happywan/image-to-video's schema and frame rule, with resolution
+// widened to include "4k" (GET /api/v3/models and free quotes, read
+// 2026-12-17).
 export const WaveSpeedAlibabaHappywanPrimeImageToVideoRequestSchema = z
-  .object(WaveSpeedAlibabaHappywanImageToVideoRequestSchema.shape)
+  .object({
+    ...WaveSpeedAlibabaHappywanImageToVideoRequestSchema.shape,
+    resolution: happywanPrimeResolution,
+  })
   .refine(({ image, last_image }) => Boolean(image || last_image), {
     message: "Supply image, last_image or both.",
   });
@@ -1441,11 +1454,14 @@ export const WaveSpeedAlibabaHappywanImageToVideoSpicyRequestSchema = z.object({
     ),
 });
 
-// alibaba/happywan-prime/image-to-video-spicy publishes the same Input schema
-// as alibaba/happywan/image-to-video-spicy (/center/default/api/v1/model_schema,
-// read 2026-12-16), so it reuses that shape.
+// alibaba/happywan-prime/image-to-video-spicy shares
+// alibaba/happywan/image-to-video-spicy's schema, with resolution widened to
+// include "4k" (GET /api/v3/models and free quotes, read 2026-12-17).
 export const WaveSpeedAlibabaHappywanPrimeImageToVideoSpicyRequestSchema =
-  z.object(WaveSpeedAlibabaHappywanImageToVideoSpicyRequestSchema.shape);
+  z.object({
+    ...WaveSpeedAlibabaHappywanImageToVideoSpicyRequestSchema.shape,
+    resolution: happywanPrimeResolution,
+  });
 
 // alibaba/happywan/video-edit, from WaveSpeed's published schema
 // (/center/default/api/v1/model_schema, read 2026-12-15). The output follows
@@ -1486,12 +1502,13 @@ export const WaveSpeedAlibabaHappywanVideoEditRequestSchema = z.object({
     ),
 });
 
-// alibaba/happywan-prime/video-edit publishes the same Input schema as
-// alibaba/happywan/video-edit (/center/default/api/v1/model_schema, read
-// 2026-12-16), so it reuses that shape. There is no duration field.
-export const WaveSpeedAlibabaHappywanPrimeVideoEditRequestSchema = z.object(
-  WaveSpeedAlibabaHappywanVideoEditRequestSchema.shape
-);
+// alibaba/happywan-prime/video-edit shares alibaba/happywan/video-edit's
+// schema, with resolution widened to include "4k" (GET /api/v3/models and free
+// quotes, read 2026-12-17). There is no duration field.
+export const WaveSpeedAlibabaHappywanPrimeVideoEditRequestSchema = z.object({
+  ...WaveSpeedAlibabaHappywanVideoEditRequestSchema.shape,
+  resolution: happywanPrimeResolution,
+});
 
 // alibaba/happywan/text-to-video, from WaveSpeed's published schema
 // (/center/default/api/v1/model_schema, read 2026-12-16).
@@ -1520,12 +1537,13 @@ export const WaveSpeedAlibabaHappywanTextToVideoRequestSchema = z.object({
     ),
 });
 
-// alibaba/happywan-prime/text-to-video publishes the same Input schema as
-// alibaba/happywan/text-to-video (/center/default/api/v1/model_schema, read
-// 2026-12-16), so it reuses that shape.
-export const WaveSpeedAlibabaHappywanPrimeTextToVideoRequestSchema = z.object(
-  WaveSpeedAlibabaHappywanTextToVideoRequestSchema.shape
-);
+// alibaba/happywan-prime/text-to-video shares
+// alibaba/happywan/text-to-video's schema, with resolution widened to include
+// "4k" (GET /api/v3/models and free quotes, read 2026-12-17).
+export const WaveSpeedAlibabaHappywanPrimeTextToVideoRequestSchema = z.object({
+  ...WaveSpeedAlibabaHappywanTextToVideoRequestSchema.shape,
+  resolution: happywanPrimeResolution,
+});
 
 // alibaba/happywan/reference-to-video, from WaveSpeed's published schema
 // (/center/default/api/v1/model_schema, read 2026-12-16). Every reference
@@ -1589,11 +1607,15 @@ export const WaveSpeedAlibabaHappywanReferenceToVideoRequestSchema = z
     { message: "Supply at least one reference image, video or audio clip." }
   );
 
-// alibaba/happywan-prime/reference-to-video publishes the same Input schema as
-// alibaba/happywan/reference-to-video (/center/default/api/v1/model_schema,
-// read 2026-12-16), so it reuses that shape and the same reference rule.
+// alibaba/happywan-prime/reference-to-video shares
+// alibaba/happywan/reference-to-video's schema and reference rule, with
+// resolution widened to include "4k" (GET /api/v3/models and free quotes, read
+// 2026-12-17).
 export const WaveSpeedAlibabaHappywanPrimeReferenceToVideoRequestSchema = z
-  .object(WaveSpeedAlibabaHappywanReferenceToVideoRequestSchema.shape)
+  .object({
+    ...WaveSpeedAlibabaHappywanReferenceToVideoRequestSchema.shape,
+    resolution: happywanPrimeResolution,
+  })
   .refine(
     ({ reference_images, reference_videos, reference_audios }) =>
       [reference_images, reference_videos, reference_audios].some(
@@ -1644,12 +1666,13 @@ export const WaveSpeedAlibabaHappywanVideoExtendRequestSchema = z.object({
     ),
 });
 
-// alibaba/happywan-prime/video-extend publishes the same Input schema as
-// alibaba/happywan/video-extend (/center/default/api/v1/model_schema, read
-// 2026-12-16), so it reuses that shape.
-export const WaveSpeedAlibabaHappywanPrimeVideoExtendRequestSchema = z.object(
-  WaveSpeedAlibabaHappywanVideoExtendRequestSchema.shape
-);
+// alibaba/happywan-prime/video-extend shares
+// alibaba/happywan/video-extend's schema, with resolution widened to include
+// "4k" (GET /api/v3/models and free quotes, read 2026-12-17).
+export const WaveSpeedAlibabaHappywanPrimeVideoExtendRequestSchema = z.object({
+  ...WaveSpeedAlibabaHappywanVideoExtendRequestSchema.shape,
+  resolution: happywanPrimeResolution,
+});
 
 // alibaba/happywan/talking-avatar, from WaveSpeed's published schema
 // (/center/default/api/v1/model_schema, read 2026-12-16). image and audio
@@ -1676,11 +1699,14 @@ export const WaveSpeedAlibabaHappywanTalkingAvatarRequestSchema = z.object({
     .describe("Resolution of the video. WaveSpeed default: `720p`."),
 });
 
-// alibaba/happywan-prime/talking-avatar publishes the same Input schema as
-// alibaba/happywan/talking-avatar (/center/default/api/v1/model_schema, read
-// 2026-12-16), so it reuses that shape.
+// alibaba/happywan-prime/talking-avatar shares
+// alibaba/happywan/talking-avatar's schema, with resolution widened to include
+// "4k" (GET /api/v3/models and free quotes, read 2026-12-17).
 export const WaveSpeedAlibabaHappywanPrimeTalkingAvatarRequestSchema = z.object(
-  WaveSpeedAlibabaHappywanTalkingAvatarRequestSchema.shape
+  {
+    ...WaveSpeedAlibabaHappywanTalkingAvatarRequestSchema.shape,
+    resolution: happywanPrimeResolution,
+  }
 );
 
 // alibaba/happywan/motion-control, from WaveSpeed's published schema
@@ -1730,11 +1756,15 @@ export const WaveSpeedAlibabaHappywanMotionControlRequestSchema = z
     }
   );
 
-// alibaba/happywan-prime/motion-control publishes the same Input schema as
-// alibaba/happywan/motion-control (/center/default/api/v1/model_schema, read
-// 2026-12-16), so it reuses that shape and repeats its refinement.
+// alibaba/happywan-prime/motion-control shares
+// alibaba/happywan/motion-control's schema and refinement, with resolution
+// widened to include "4k" (GET /api/v3/models and free quotes, read
+// 2026-12-17).
 export const WaveSpeedAlibabaHappywanPrimeMotionControlRequestSchema = z
-  .object(WaveSpeedAlibabaHappywanMotionControlRequestSchema.shape)
+  .object({
+    ...WaveSpeedAlibabaHappywanMotionControlRequestSchema.shape,
+    resolution: happywanPrimeResolution,
+  })
   .refine(
     ({ reference_images, prompt }) =>
       (reference_images?.length ?? 0) > 0 || Boolean(prompt?.trim().length),

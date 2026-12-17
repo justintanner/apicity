@@ -196,3 +196,7 @@
 - Add Seedance 2.5 Flash image-to-video at `api.v3.bytedance.seedance2p5Flash.imageToVideo`, owning `bytedance.seedance2p5Flash`. It takes a start image, an optional last frame, 4-30 s, 480p to 4k, optional audio, and `mp4` or `mov` output (ac-nrpv6b).
 - Add MAI-Image-2.7-Flash edit at `api.v3.microsoft.maiImage2p7Flash.edit`. It accepts a prompt (up to 20,000 characters) and 1-5 input images (ac-3ql6fp).
 - Add MAI-Image-2.7 text-to-image at `api.v3.microsoft.maiImage2p7.textToImage`. It accepts a prompt, 11 aspect ratios, and 1k or 2k resolution (ac-8f0kj2).
+
+### Changed
+
+- Widen all eight HappyWan Prime request schemas (`WaveSpeedAlibabaHappywanPrime{TextToVideo,ImageToVideo,ImageToVideoSpicy,ReferenceToVideo,MotionControl,TalkingAvatar,VideoEdit,VideoExtend}RequestSchema` on `api.v3.alibaba.happywanPrime.*`) to accept `resolution: "4k"` (`480p`/`720p`/`1080p`/`4k`, WaveSpeed default `720p`) while keeping the existing refinements (`image`/`last_image`, reference clip, and motion-control character guards). Plain `api.v3.alibaba.happywan.*` schemas remain on `480p`/`720p`/`1080p` and reject `"4k"`, uppercase `"4K"` is rejected on Prime as upstream does, and no other field changed. Verified against WaveSpeed's 2026-12-17 model catalog, model pages, and free `/api/v3/model/price` quotes with zero spend (ac-jhp4r0).

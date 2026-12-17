@@ -6718,16 +6718,29 @@ describe("WaveSpeed HappyWan Prime image-to-video", () => {
     image: "data:image/png;base64,abc",
   };
 
-  it("publishes the same input schema as HappyWan, so it reuses its shape", () => {
-    const happywan = read(
-      "tests/fixtures/wavespeed-evidence/alibaba-happywan-image-to-video-2026-12-15.json"
+  it("widens HappyWan's resolution enum with 4k while keeping plain HappyWan on 480p-1080p", () => {
+    const happywanSchema = createWaveSpeed({ apiKey: "test" }).api.v3.alibaba
+      .happywan.imageToVideo.schema;
+    expect(schema.shape.resolution.unwrap().options).toEqual([
+      "480p",
+      "720p",
+      "1080p",
+      "4k",
+    ]);
+    expect(happywanSchema.shape.resolution.unwrap().options).toEqual([
+      "480p",
+      "720p",
+      "1080p",
+    ]);
+    expect(schema.safeParse({ ...input, resolution: "4k" }).success).toBe(true);
+    expect(
+      happywanSchema.safeParse({ ...input, resolution: "4k" }).success
+    ).toBe(false);
+    expect(schema.safeParse({ ...input, resolution: "4K" }).success).toBe(
+      false
     );
-    expect(catalog).toEqual(happywan.request_schema);
-    expect(z.toJSONSchema(schema)).toEqual(
-      z.toJSONSchema(
-        createWaveSpeed({ apiKey: "test" }).api.v3.alibaba.happywan.imageToVideo
-          .schema
-      )
+    expect(schema.safeParse({ ...input, resolution: "2k" }).success).toBe(
+      false
     );
   });
 
@@ -6735,11 +6748,13 @@ describe("WaveSpeed HappyWan Prime image-to-video", () => {
     expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
     expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
     expect(schema.parse(input)).toEqual(input);
-    for (const key of ["resolution", "aspect_ratio"] as const) {
-      expect(schema.shape[key].unwrap().options).toEqual(
-        catalog.properties[key].enum
-      );
-    }
+    expect(schema.shape.resolution.unwrap().options).toEqual([
+      ...catalog.properties.resolution.enum,
+      "4k",
+    ]);
+    expect(schema.shape.aspect_ratio.unwrap().options).toEqual(
+      catalog.properties.aspect_ratio.enum
+    );
     for (const key of ["duration", "resolution", "generate_audio"] as const) {
       expect(schema.shape[key].description?.replaceAll("`", "")).toContain(
         `WaveSpeed default: ${catalog.properties[key].default}`
@@ -6754,7 +6769,9 @@ describe("WaveSpeed HappyWan Prime image-to-video", () => {
     }
     expect(evidence.rejected).toHaveLength(4);
     for (const quote of evidence.rejected) {
-      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(false);
+      // 4k was added on 2026-12-17; every other 2026-12-15 refusal still holds.
+      const expected = quote.case === "resolution 4k (off-enum)";
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(expected);
     }
   });
 
@@ -6925,16 +6942,29 @@ describe("WaveSpeed HappyWan Prime video edit", () => {
     video: "https://example.com/cat.mp4",
   };
 
-  it("publishes the same input schema as HappyWan, so it reuses its shape", () => {
-    const happywan = read(
-      "tests/fixtures/wavespeed-evidence/alibaba-happywan-video-edit-2026-12-15.json"
+  it("widens HappyWan's resolution enum with 4k while keeping plain HappyWan on 480p-1080p", () => {
+    const happywanSchema = createWaveSpeed({ apiKey: "test" }).api.v3.alibaba
+      .happywan.videoEdit.schema;
+    expect(schema.shape.resolution.unwrap().options).toEqual([
+      "480p",
+      "720p",
+      "1080p",
+      "4k",
+    ]);
+    expect(happywanSchema.shape.resolution.unwrap().options).toEqual([
+      "480p",
+      "720p",
+      "1080p",
+    ]);
+    expect(schema.safeParse({ ...input, resolution: "4k" }).success).toBe(true);
+    expect(
+      happywanSchema.safeParse({ ...input, resolution: "4k" }).success
+    ).toBe(false);
+    expect(schema.safeParse({ ...input, resolution: "4K" }).success).toBe(
+      false
     );
-    expect(catalog).toEqual(happywan.request_schema);
-    expect(z.toJSONSchema(schema)).toEqual(
-      z.toJSONSchema(
-        createWaveSpeed({ apiKey: "test" }).api.v3.alibaba.happywan.videoEdit
-          .schema
-      )
+    expect(schema.safeParse({ ...input, resolution: "2k" }).success).toBe(
+      false
     );
   });
 
@@ -6942,9 +6972,10 @@ describe("WaveSpeed HappyWan Prime video edit", () => {
     expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
     expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
     expect(schema.parse(input)).toEqual(input);
-    expect(schema.shape.resolution.unwrap().options).toEqual(
-      catalog.properties.resolution.enum
-    );
+    expect(schema.shape.resolution.unwrap().options).toEqual([
+      ...catalog.properties.resolution.enum,
+      "4k",
+    ]);
     for (const key of ["resolution", "generate_audio"] as const) {
       expect(schema.shape[key].description?.replaceAll("`", "")).toContain(
         `WaveSpeed default: ${catalog.properties[key].default}`
@@ -6976,17 +7007,21 @@ describe("WaveSpeed HappyWan Prime video edit", () => {
     ).toBe(false);
   });
 
-  it("accepts every quoted request and refuses what WaveSpeed refused", () => {
+  it("accepts every quoted request and 4k while refusing uppercase 4K", () => {
     expect(evidence.quotes).toHaveLength(11);
     for (const quote of evidence.quotes) {
       expect(schema.safeParse(quote.inputs).success, quote.case).toBe(true);
     }
+    // 4k was added on 2026-12-17.
     expect(evidence.rejected.map(({ case: label }) => label)).toEqual([
       "off-enum resolution 4k",
     ]);
     for (const quote of evidence.rejected) {
-      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(false);
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(true);
     }
+    expect(schema.safeParse({ ...input, resolution: "4K" }).success).toBe(
+      false
+    );
   });
 
   it("handles what the quote prices without checking", () => {
@@ -7118,16 +7153,29 @@ describe("WaveSpeed HappyWan Prime text-to-video", () => {
   const catalog = evidence.request_schema;
   const input = { prompt: "A cat slowly blinks." };
 
-  it("publishes the same input schema as HappyWan, so it reuses its shape", () => {
-    const happywan = read(
-      "tests/fixtures/wavespeed-evidence/alibaba-happywan-text-to-video-2026-12-16.json"
+  it("widens HappyWan's resolution enum with 4k while keeping plain HappyWan on 480p-1080p", () => {
+    const happywanSchema = createWaveSpeed({ apiKey: "test" }).api.v3.alibaba
+      .happywan.textToVideo.schema;
+    expect(schema.shape.resolution.unwrap().options).toEqual([
+      "480p",
+      "720p",
+      "1080p",
+      "4k",
+    ]);
+    expect(happywanSchema.shape.resolution.unwrap().options).toEqual([
+      "480p",
+      "720p",
+      "1080p",
+    ]);
+    expect(schema.safeParse({ ...input, resolution: "4k" }).success).toBe(true);
+    expect(
+      happywanSchema.safeParse({ ...input, resolution: "4k" }).success
+    ).toBe(false);
+    expect(schema.safeParse({ ...input, resolution: "4K" }).success).toBe(
+      false
     );
-    expect(catalog).toEqual(happywan.request_schema);
-    expect(z.toJSONSchema(schema)).toEqual(
-      z.toJSONSchema(
-        createWaveSpeed({ apiKey: "test" }).api.v3.alibaba.happywan.textToVideo
-          .schema
-      )
+    expect(schema.safeParse({ ...input, resolution: "2k" }).success).toBe(
+      false
     );
   });
 
@@ -7135,11 +7183,13 @@ describe("WaveSpeed HappyWan Prime text-to-video", () => {
     expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
     expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
     expect(schema.parse(input)).toEqual(input);
-    for (const key of ["resolution", "aspect_ratio"] as const) {
-      expect(schema.shape[key].unwrap().options).toEqual(
-        catalog.properties[key].enum
-      );
-    }
+    expect(schema.shape.resolution.unwrap().options).toEqual([
+      ...catalog.properties.resolution.enum,
+      "4k",
+    ]);
+    expect(schema.shape.aspect_ratio.unwrap().options).toEqual(
+      catalog.properties.aspect_ratio.enum
+    );
     for (const key of [
       "duration",
       "resolution",
@@ -7159,7 +7209,9 @@ describe("WaveSpeed HappyWan Prime text-to-video", () => {
     }
     expect(evidence.rejected).toHaveLength(4);
     for (const quote of evidence.rejected) {
-      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(false);
+      // 4k was added on 2026-12-17; every other 2026-12-16 refusal still holds.
+      const expected = quote.case === "resolution 4k (off-enum)";
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(expected);
     }
   });
 
@@ -7361,14 +7413,30 @@ describe("WaveSpeed HappyWan Prime reference-to-video", () => {
   };
 
   it("matches the published fields, order, enums, limits and defaults", () => {
+    const happywanSchema = createWaveSpeed({ apiKey: "test" }).api.v3.alibaba
+      .happywan.referenceToVideo.schema;
     expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
     expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
     expect(schema.parse(input)).toEqual(input);
-    for (const key of ["resolution", "aspect_ratio"] as const) {
-      expect(schema.shape[key].unwrap().options).toEqual(
-        catalog.properties[key].enum
-      );
-    }
+    expect(schema.shape.resolution.unwrap().options).toEqual([
+      ...catalog.properties.resolution.enum,
+      "4k",
+    ]);
+    expect(happywanSchema.shape.resolution.unwrap().options).toEqual([
+      "480p",
+      "720p",
+      "1080p",
+    ]);
+    expect(schema.safeParse({ ...input, resolution: "4k" }).success).toBe(true);
+    expect(
+      happywanSchema.safeParse({ ...input, resolution: "4k" }).success
+    ).toBe(false);
+    expect(schema.safeParse({ ...input, resolution: "4K" }).success).toBe(
+      false
+    );
+    expect(schema.shape.aspect_ratio.unwrap().options).toEqual(
+      catalog.properties.aspect_ratio.enum
+    );
     const properties = z.toJSONSchema(schema).properties as Record<
       string,
       { maxItems?: number }
@@ -7401,7 +7469,9 @@ describe("WaveSpeed HappyWan Prime reference-to-video", () => {
     }
     expect(evidence.rejected).toHaveLength(5);
     for (const quote of evidence.rejected) {
-      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(false);
+      // 4k was added on 2026-12-17; every other 2026-12-16 refusal still holds.
+      const expected = quote.case === "off-enum resolution 4k";
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(expected);
     }
   });
 
@@ -7608,16 +7678,29 @@ describe("WaveSpeed HappyWan Prime video extend", () => {
     video: "https://example.com/cat.mp4",
   };
 
-  it("publishes the same input schema as HappyWan, so it reuses its shape", () => {
-    const happywan = read(
-      "tests/fixtures/wavespeed-evidence/alibaba-happywan-video-extend-2026-12-16.json"
+  it("widens HappyWan's resolution enum with 4k while keeping plain HappyWan on 480p-1080p", () => {
+    const happywanSchema = createWaveSpeed({ apiKey: "test" }).api.v3.alibaba
+      .happywan.videoExtend.schema;
+    expect(schema.shape.resolution.unwrap().options).toEqual([
+      "480p",
+      "720p",
+      "1080p",
+      "4k",
+    ]);
+    expect(happywanSchema.shape.resolution.unwrap().options).toEqual([
+      "480p",
+      "720p",
+      "1080p",
+    ]);
+    expect(schema.safeParse({ ...input, resolution: "4k" }).success).toBe(true);
+    expect(
+      happywanSchema.safeParse({ ...input, resolution: "4k" }).success
+    ).toBe(false);
+    expect(schema.safeParse({ ...input, resolution: "4K" }).success).toBe(
+      false
     );
-    expect(catalog).toEqual(happywan.request_schema);
-    expect(z.toJSONSchema(schema)).toEqual(
-      z.toJSONSchema(
-        createWaveSpeed({ apiKey: "test" }).api.v3.alibaba.happywan.videoExtend
-          .schema
-      )
+    expect(schema.safeParse({ ...input, resolution: "2k" }).success).toBe(
+      false
     );
   });
 
@@ -7628,11 +7711,13 @@ describe("WaveSpeed HappyWan Prime video extend", () => {
       [...catalog.required].sort()
     );
     expect(schema.parse(input)).toEqual(input);
-    for (const key of ["direction", "resolution"] as const) {
-      expect(schema.shape[key].unwrap().options).toEqual(
-        catalog.properties[key].enum
-      );
-    }
+    expect(schema.shape.direction.unwrap().options).toEqual(
+      catalog.properties.direction.enum
+    );
+    expect(schema.shape.resolution.unwrap().options).toEqual([
+      ...catalog.properties.resolution.enum,
+      "4k",
+    ]);
     for (const key of [
       "direction",
       "resolution",
@@ -7677,7 +7762,9 @@ describe("WaveSpeed HappyWan Prime video extend", () => {
       "duration 2.5",
     ]);
     for (const quote of evidence.rejected) {
-      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(false);
+      // 4k was added on 2026-12-17; every other 2026-12-16 refusal still holds.
+      const expected = quote.case === "off-enum resolution 4k";
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(expected);
     }
   });
 
@@ -7887,16 +7974,29 @@ describe("WaveSpeed HappyWan Prime motion control", () => {
     prompt: "A knight in silver armor.",
   };
 
-  it("publishes the same input schema as HappyWan, so it reuses its shape", () => {
-    const happywan = read(
-      "tests/fixtures/wavespeed-evidence/alibaba-happywan-motion-control-2026-12-16.json"
+  it("widens HappyWan's resolution enum with 4k while keeping plain HappyWan on 480p-1080p", () => {
+    const happywanSchema = createWaveSpeed({ apiKey: "test" }).api.v3.alibaba
+      .happywan.motionControl.schema;
+    expect(schema.shape.resolution.unwrap().options).toEqual([
+      "480p",
+      "720p",
+      "1080p",
+      "4k",
+    ]);
+    expect(happywanSchema.shape.resolution.unwrap().options).toEqual([
+      "480p",
+      "720p",
+      "1080p",
+    ]);
+    expect(schema.safeParse({ ...input, resolution: "4k" }).success).toBe(true);
+    expect(
+      happywanSchema.safeParse({ ...input, resolution: "4k" }).success
+    ).toBe(false);
+    expect(schema.safeParse({ ...input, resolution: "4K" }).success).toBe(
+      false
     );
-    expect(catalog).toEqual(happywan.request_schema);
-    expect(z.toJSONSchema(schema)).toEqual(
-      z.toJSONSchema(
-        createWaveSpeed({ apiKey: "test" }).api.v3.alibaba.happywan
-          .motionControl.schema
-      )
+    expect(schema.safeParse({ ...input, resolution: "2k" }).success).toBe(
+      false
     );
   });
 
@@ -7904,9 +8004,10 @@ describe("WaveSpeed HappyWan Prime motion control", () => {
     expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
     expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
     expect(schema.parse(input)).toEqual(input);
-    expect(schema.shape.resolution.unwrap().options).toEqual(
-      catalog.properties.resolution.enum
-    );
+    expect(schema.shape.resolution.unwrap().options).toEqual([
+      ...catalog.properties.resolution.enum,
+      "4k",
+    ]);
     const properties = z.toJSONSchema(schema).properties as Record<
       string,
       { maxItems?: number }
@@ -7982,7 +8083,9 @@ describe("WaveSpeed HappyWan Prime motion control", () => {
       "off-enum resolution 720P",
     ]);
     for (const quote of evidence.rejected) {
-      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(false);
+      // 4k was added on 2026-12-17; uppercase 720P is still refused.
+      const expected = quote.case === "off-enum resolution 4k";
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(expected);
     }
   });
 
@@ -8135,11 +8238,26 @@ describe("WaveSpeed HappyWan Prime talking avatar", () => {
   };
 
   it("matches the published fields, order, enums, limits and defaults", () => {
+    const happywanSchema = createWaveSpeed({ apiKey: "test" }).api.v3.alibaba
+      .happywan.talkingAvatar.schema;
     expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
     expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
     expect(schema.parse(input)).toEqual(input);
-    expect(schema.shape.resolution.unwrap().options).toEqual(
-      catalog.properties.resolution.enum
+    expect(schema.shape.resolution.unwrap().options).toEqual([
+      ...catalog.properties.resolution.enum,
+      "4k",
+    ]);
+    expect(happywanSchema.shape.resolution.unwrap().options).toEqual([
+      "480p",
+      "720p",
+      "1080p",
+    ]);
+    expect(schema.safeParse({ ...input, resolution: "4k" }).success).toBe(true);
+    expect(
+      happywanSchema.safeParse({ ...input, resolution: "4k" }).success
+    ).toBe(false);
+    expect(schema.safeParse({ ...input, resolution: "4K" }).success).toBe(
+      false
     );
     expect(schema.shape.resolution.description?.replaceAll("`", "")).toContain(
       `WaveSpeed default: ${catalog.properties.resolution.default}`
@@ -8165,7 +8283,9 @@ describe("WaveSpeed HappyWan Prime talking avatar", () => {
       "uppercase resolution 720P",
     ]);
     for (const quote of evidence.rejected) {
-      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(false);
+      // 4k was added on 2026-12-17; uppercase 720P is still refused.
+      const expected = quote.case === "off-enum resolution 4k";
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(expected);
     }
   });
 
@@ -8858,14 +8978,30 @@ describe("WaveSpeed HappyWan Prime Spicy image-to-video", () => {
   };
 
   it("matches the published fields, order, enums and provider defaults", () => {
+    const happywanSchema = createWaveSpeed({ apiKey: "test" }).api.v3.alibaba
+      .happywan.imageToVideoSpicy.schema;
     expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
     expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
     expect(schema.parse(input)).toEqual(input);
-    for (const key of ["resolution", "aspect_ratio"] as const) {
-      expect(schema.shape[key].unwrap().options).toEqual(
-        catalog.properties[key].enum
-      );
-    }
+    expect(schema.shape.resolution.unwrap().options).toEqual([
+      ...catalog.properties.resolution.enum,
+      "4k",
+    ]);
+    expect(happywanSchema.shape.resolution.unwrap().options).toEqual([
+      "480p",
+      "720p",
+      "1080p",
+    ]);
+    expect(schema.safeParse({ ...input, resolution: "4k" }).success).toBe(true);
+    expect(
+      happywanSchema.safeParse({ ...input, resolution: "4k" }).success
+    ).toBe(false);
+    expect(schema.safeParse({ ...input, resolution: "4K" }).success).toBe(
+      false
+    );
+    expect(schema.shape.aspect_ratio.unwrap().options).toEqual(
+      catalog.properties.aspect_ratio.enum
+    );
     for (const key of ["duration", "resolution", "generate_audio"] as const) {
       expect(schema.shape[key].description?.replaceAll("`", "")).toContain(
         `WaveSpeed default: ${catalog.properties[key].default}`
@@ -8880,7 +9016,9 @@ describe("WaveSpeed HappyWan Prime Spicy image-to-video", () => {
     }
     expect(evidence.rejected).toHaveLength(4);
     for (const quote of evidence.rejected) {
-      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(false);
+      // 4k was added on 2026-12-17; every other 2026-12-16 refusal still holds.
+      const expected = quote.case === "resolution 4k (off-enum)";
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(expected);
     }
   });
 

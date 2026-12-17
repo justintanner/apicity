@@ -494,6 +494,53 @@ const murekaV9Songs = (p: Record<string, unknown>): number | undefined => {
     : undefined;
 };
 
+// HappyWan Prime list rates (USD per billed second) by resolution, read
+// 2026-12-17. Up to 1080p input video bills at 0.6x the output rate
+// (0.042/0.084/0.168), whereas 4k bills 0.51 USD/s output and 0.31 USD/s input
+// video (0.31 / 0.51 ~= 0.6078), so input video uses its own per-resolution
+// map rather than a 0.6x multiplier.
+const HAPPYWAN_PRIME_OUTPUT_RATES: Record<string, number> = {
+  "480p": 0.07,
+  "720p": 0.14,
+  "1080p": 0.28,
+  "4k": 0.51,
+};
+
+const HAPPYWAN_PRIME_INPUT_RATES: Readonly<Record<string, number>> = {
+  "480p": 0.042,
+  "720p": 0.084,
+  "1080p": 0.168,
+  "4k": 0.31,
+};
+
+const happywanPrimeResolution = (
+  p: Record<string, unknown>
+): string | undefined =>
+  p.resolution === undefined ? "720p" : asString(p.resolution);
+
+const happywanPrimeResolutionSelect: PerUnitPricing["select"] = [
+  { name: "resolution", pick: happywanPrimeResolution },
+];
+
+const happywanHeldInputSeconds = (hints?: CostHints): number | undefined => {
+  const input = hintInputSeconds(hints);
+  return input === undefined
+    ? undefined
+    : Math.min(45, Math.max(2, Math.ceil(input)));
+};
+
+const happywanPrimeInputUsd = (
+  p: Record<string, unknown>,
+  seconds: number | undefined
+): number | undefined => {
+  const resolution = happywanPrimeResolution(p);
+  return seconds === undefined ||
+    resolution === undefined ||
+    !Object.hasOwn(HAPPYWAN_PRIME_INPUT_RATES, resolution)
+    ? undefined
+    : seconds * HAPPYWAN_PRIME_INPUT_RATES[resolution];
+};
+
 export const wavespeed: Record<string, ModelPricing> = {
   // base_price 100000 micros, discount_rate 95 on 2026-11-02. Formula:
   //   {"total_price": base_price * (resolution = "1080p" ? 2 :
@@ -969,40 +1016,33 @@ export const wavespeed: Record<string, ModelPricing> = {
     source: source("alibaba/happywan/image-to-video-spicy", "2026-12-16"),
   },
   // base_price 140000 micros, min_price 70000, discount_rate 95 on
-  // 2026-12-15. The page publishes no formula, only its price inputs
-  // (duration, resolution). Free quotes the same day returned list
-  // 0.07/0.14/0.28 USD per second at 480p/720p/1080p for every duration from
-  // 2 to 45 s, and $0.70 for an empty body (720p, 5 s). Frames, aspect ratio
-  // and audio do not change the price.
+  // 2026-12-15; 4k added 2026-12-17. The page publishes no formula, only its
+  // price inputs (duration, resolution). Free quotes returned list
+  // 0.07/0.14/0.28/0.51 USD per second at 480p/720p/1080p/4k for 2-45 s
+  // (2 s at 4k = 1.02 list, 0.969 at 95%), and $0.70 for an empty body
+  // (720p, 5 s). Frames, aspect ratio and audio do not change the price.
   "alibaba/happywan-prime/image-to-video": {
     kind: "perUnit",
     unit: "seconds",
     units: requestedSeconds(5),
-    select: [
-      { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
-    ],
-    rates: { "480p": 0.07, "720p": 0.14, "1080p": 0.28 },
-    source: source("alibaba/happywan-prime/image-to-video", "2026-12-15"),
+    select: happywanPrimeResolutionSelect,
+    rates: HAPPYWAN_PRIME_OUTPUT_RATES,
+    source: source("alibaba/happywan-prime/image-to-video", "2026-12-17"),
   },
   // base_price 140000 micros, min_price 70000, discount_rate 100 on
-  // 2026-12-16 (no promotion; plain route runs 5% off). Shares formula_shape
-  // 7455abfba686eec1 and price_inputs (duration, resolution). llms.txt and
-  // 18 free quotes read 2026-12-16 return list 0.07/0.14/0.28 USD per second
-  // at 480p/720p/1080p for 2-45 s, and $0.70 for defaults (720p, 5 s).
-  // Prompt, last_image, aspect_ratio and generate_audio do not change price.
+  // 2026-12-16 (no promotion; plain route runs 5% off); 4k added 2026-12-17.
+  // Shares formula_shape 7455abfba686eec1 and price_inputs (duration,
+  // resolution). Free quotes return list 0.07/0.14/0.28/0.51 USD per second
+  // at 480p/720p/1080p/4k for 2-45 s (2 s at 4k = 1.02 list and discounted),
+  // and $0.70 for defaults (720p, 5 s). Prompt, last_image, aspect_ratio and
+  // generate_audio do not change price.
   "alibaba/happywan-prime/image-to-video-spicy": {
     kind: "perUnit",
     unit: "seconds",
     units: requestedSeconds(5),
-    select: [
-      {
-        name: "resolution",
-        pick: (p) =>
-          p.resolution === undefined ? "720p" : asString(p.resolution),
-      },
-    ],
-    rates: { "480p": 0.07, "720p": 0.14, "1080p": 0.28 },
-    source: source("alibaba/happywan-prime/image-to-video-spicy", "2026-12-16"),
+    select: happywanPrimeResolutionSelect,
+    rates: HAPPYWAN_PRIME_OUTPUT_RATES,
+    source: source("alibaba/happywan-prime/image-to-video-spicy", "2026-12-17"),
   },
   // base_price 100000 micros, min_price 100000, discount_rate 95 on
   // 2026-12-15. The page publishes no formula, only its price inputs
@@ -1029,30 +1069,27 @@ export const wavespeed: Record<string, ModelPricing> = {
     source: source("alibaba/happywan/video-edit", "2026-12-15"),
   },
   // base_price 140000 micros, min_price 112000, discount_rate 95 on
-  // 2026-12-16. The page publishes no formula, only its price inputs
-  // (resolution, video). Its llms.txt bills the input's length, rounded up
-  // and held to 2-45 s, as an input portion at 0.6 times the output rate and
-  // an output portion at the full rate: 1.6 times that length in all. Free
-  // quotes the same day returned list 0.336/0.672/1.344 USD for the 3 s cat
-  // clip at 480p/720p/1080p (0.672 at the 720p default), 0.448 and 1.792 for
-  // a 4 s clip at 480p and 1080p, and 1.008 (quoted 1.007999) for 8.04 s and
-  // 0.672 for 5.06 s at 480p: 0.07/0.14/0.28 USD per billed second, the
-  // Prime image-to-video rates. Reference images, reference audio and
-  // generate_audio do not change the price.
+  // 2026-12-16; 4k added 2026-12-17. The page publishes no formula, only its
+  // price inputs (resolution, video). The input's length, rounded up and held
+  // to 2-45 s, bills once as output at 0.07/0.14/0.28/0.51 USD/s and once as
+  // input at 0.042/0.084/0.168/0.31 USD/s (0.6x output up to 1080p; at 4k
+  // input is 0.31 USD/s, not 0.6 x 0.51 = 0.306). Free quotes returned list
+  // 0.336/0.672/1.344/2.46 USD for the 3 s cat clip at 480p/720p/1080p/4k
+  // (0.672 at the 720p default; 2.46 = 3 x 0.51 + 3 x 0.31, discounted
+  // 2.337 at 95%), 0.448 and 1.792 for a 4 s clip at 480p and 1080p, and
+  // 1.008 (quoted 1.007999) for 8.04 s and 0.672 for 5.06 s at 480p; the
+  // 2026-12-17 page lists 4K at 1.64/4.10/8.20/36.90 for 2/5/10/45 s.
+  // Reference images, reference audio and generate_audio do not change price.
   "alibaba/happywan-prime/video-edit": {
     kind: "perUnit",
     unit: "seconds",
-    units: (_p, hints) => {
-      const input = hintInputSeconds(hints);
-      if (input === undefined) return undefined;
-      return 1.6 * Math.min(45, Math.max(2, Math.ceil(input)));
-    },
-    select: [
-      { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
-    ],
-    rates: { "480p": 0.07, "720p": 0.14, "1080p": 0.28 },
+    units: (_p, hints) => happywanHeldInputSeconds(hints),
+    select: happywanPrimeResolutionSelect,
+    rates: HAPPYWAN_PRIME_OUTPUT_RATES,
+    extra: (p, hints) =>
+      happywanPrimeInputUsd(p, happywanHeldInputSeconds(hints)),
     warn: editedVideoWarn("alibaba/happywan-prime/video-edit"),
-    source: source("alibaba/happywan-prime/video-edit", "2026-12-16"),
+    source: source("alibaba/happywan-prime/video-edit", "2026-12-17"),
   },
   // base_price 100000 micros, min_price 50000, discount_rate 95 on
   // 2026-12-16, the same page record as image-to-video (formula_shape
@@ -1071,21 +1108,20 @@ export const wavespeed: Record<string, ModelPricing> = {
     source: source("alibaba/happywan/text-to-video", "2026-12-16"),
   },
   // base_price 140000 micros, min_price 70000, discount_rate 95 on
-  // 2026-12-16, the same page record shape as Prime image-to-video
-  // (formula_shape 7455abfba686eec1, price inputs duration and resolution).
-  // Its llms.txt and free quotes the same day give list 0.07/0.14/0.28 USD
-  // per second at 480p/720p/1080p for every duration from 2 to 45 s, and
-  // $0.70 for an empty body (720p, 5 s). Aspect ratio and audio do not
-  // change the price.
+  // 2026-12-16; 4k added 2026-12-17, the same page record shape as Prime
+  // image-to-video (formula_shape 7455abfba686eec1, price inputs duration
+  // and resolution). Free quotes and the 2026-12-17 page give list
+  // 0.07/0.14/0.28/0.51 USD per second at 480p/720p/1080p/4k for 2-45 s
+  // (2 s at 4k = 1.02 list, 0.969 at 95%; page 1/5/10/45 s at 4K =
+  // 0.51/2.55/5.10/22.95), and $0.70 for an empty body (720p, 5 s). Aspect
+  // ratio and audio do not change the price.
   "alibaba/happywan-prime/text-to-video": {
     kind: "perUnit",
     unit: "seconds",
     units: requestedSeconds(5),
-    select: [
-      { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
-    ],
-    rates: { "480p": 0.07, "720p": 0.14, "1080p": 0.28 },
-    source: source("alibaba/happywan-prime/text-to-video", "2026-12-16"),
+    select: happywanPrimeResolutionSelect,
+    rates: HAPPYWAN_PRIME_OUTPUT_RATES,
+    source: source("alibaba/happywan-prime/text-to-video", "2026-12-17"),
   },
   // base_price 100000 micros, min_price 50000, discount_rate 95 on
   // 2026-12-16 (formula_shape 725d120d903e06c6, price inputs duration,
@@ -1114,16 +1150,17 @@ export const wavespeed: Record<string, ModelPricing> = {
     source: source("alibaba/happywan/reference-to-video", "2026-12-16"),
   },
   // base_price 140000 micros, min_price 70000, discount_rate 95 on
-  // 2026-12-16 (formula_shape d24bd6ff076e05d5, price inputs duration,
-  // reference_videos and resolution). Its llms.txt bills the output seconds
-  // plus 0.6 times the reference videos' combined length, rounded up after
-  // summing and capped at 45 s, at list 0.07/0.14/0.28 USD per second at
-  // 480p/720p/1080p. 24 free quotes the same day agree: 8.04 s + 5.06 s of
-  // reference video bill 14 s at 0.6x (8.4 billed seconds; 0.728 USD with
-  // 2 s output at 480p), 8.04 s alone quotes 0.517999 vs 0.518, and 48.24 s
-  // bill the 45 s cap (29 billed seconds; 2.03 USD with 2 s output at 480p).
-  // Reference images, reference audio, aspect ratio and audio do not change
-  // the price.
+  // 2026-12-16; 4k added 2026-12-17 (formula_shape d24bd6ff076e05d5, price
+  // inputs duration, reference_videos and resolution). Output seconds bill at
+  // list 0.07/0.14/0.28/0.51 USD/s at 480p/720p/1080p/4k; reference videos'
+  // combined length, rounded up after summing and capped at 45 s, bills at
+  // 0.042/0.084/0.168/0.31 USD/s (0.6x output up to 1080p; 0.31 USD/s at 4k).
+  // 2026-12-16/17 free quotes and the 2026-12-17 page agree: 2 s prompt+image
+  // at 4k quotes 1.02 (0.969 at 95%), 5 s ref + 5 s output at 4k lists 4.10
+  // (5 x 0.51 + 5 x 0.31), 8.04 s + 5.06 s ref at 480p bills 14 s input
+  // (0.728 USD with 2 s output), 8.04 s alone quotes 0.517999 vs 0.518, and
+  // 48.24 s bills the 45 s cap (2.03 USD with 2 s output at 480p). Reference
+  // images, reference audio, aspect ratio and audio do not change the price.
   "alibaba/happywan-prime/reference-to-video": {
     kind: "perUnit",
     unit: "seconds",
@@ -1132,15 +1169,16 @@ export const wavespeed: Record<string, ModelPricing> = {
       if (output === undefined || !hasItems(p, "reference_videos")) {
         return output;
       }
-      const reference = sourceSeconds(45)(hints);
-      return reference === undefined ? undefined : output + 0.6 * reference;
+      return sourceSeconds(45)(hints) === undefined ? undefined : output;
     },
-    select: [
-      { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
-    ],
-    rates: { "480p": 0.07, "720p": 0.14, "1080p": 0.28 },
+    select: happywanPrimeResolutionSelect,
+    rates: HAPPYWAN_PRIME_OUTPUT_RATES,
+    extra: (p, hints) =>
+      hasItems(p, "reference_videos")
+        ? happywanPrimeInputUsd(p, sourceSeconds(45)(hints))
+        : 0,
     warn: referenceVideosWarn("alibaba/happywan-prime/reference-to-video"),
-    source: source("alibaba/happywan-prime/reference-to-video", "2026-12-16"),
+    source: source("alibaba/happywan-prime/reference-to-video", "2026-12-17"),
   },
   // base_price 100000 micros, min_price 100000, discount_rate 95 on
   // 2026-12-16 (formula_shape 7b95fd6fccfedeb3, price inputs direction,
@@ -1171,34 +1209,34 @@ export const wavespeed: Record<string, ModelPricing> = {
     source: source("alibaba/happywan/video-extend", "2026-12-16"),
   },
   // base_price 140000 micros, min_price 112000, discount_rate 95 on
-  // 2026-12-16 (formula_shape 6edae3aa7713f4c7, price inputs direction,
-  // duration, resolution and video). Its llms.txt bills the requested new
-  // seconds (default 5) plus 60% of the source's length, rounded up and held
-  // to 2-45 s, for forward or backward, or 1.6 times the source's length
-  // (input at 60% plus the whole extended video as output) with direction
-  // "both". List 0.07/0.14/0.28 USD per billed second at 480p/720p/1080p, the
-  // Prime image-to-video rates. Free quotes the same day agree: the 3 s cat
-  // clip plus 2 new seconds bills 3.8 s (0.266 at 480p), 6.8 s with both
-  // (0.476); 5.06 s plus 5 bills 8.6 s (0.602), 14.6 s with both (1.022);
-  // 8.04 s plus 2 quoted 0.517999 for 0.518. The field docs cap source plus
-  // new content at 45 s, but the quote priced 3 s + 45 s as 46.8 s (3.276).
-  // generate_audio does not change the price.
+  // 2026-12-16; 4k added 2026-12-17 (formula_shape 6edae3aa7713f4c7, price
+  // inputs direction, duration, resolution and video). Output seconds (the
+  // requested new seconds, default 5, plus the source's held length when
+  // direction is "both") bill at list 0.07/0.14/0.28/0.51 USD/s at
+  // 480p/720p/1080p/4k, and the source's length (rounded up and held to
+  // 2-45 s) bills at input rate 0.042/0.084/0.168/0.31 USD/s (0.6x output up
+  // to 1080p; 0.31 USD/s at 4k, not 0.6 x 0.51 = 0.306). Free quotes agree:
+  // the 3 s cat clip + 2 new seconds bills 0.266 at 480p (0.476 with both),
+  // 1.064 at 1080p, and 1.95 at 4k (2 x 0.51 + 3 x 0.31, discounted 1.8525
+  // at 95%); the 2026-12-17 page lists a 5 s source at 4K as 4.10 (+5 s
+  // forward/backward), 6.65 (+10 s forward/backward or +5 s both) and 9.20
+  // (+10 s both). 8.04 s + 2 at 480p quoted 0.517999 for 0.518, and 3 s +
+  // 45 s quoted 3.276. generate_audio does not change the price.
   "alibaba/happywan-prime/video-extend": {
     kind: "perUnit",
     unit: "seconds",
     units: (p, hints) => {
       const added = requestedSeconds(5)(p);
-      const input = hintInputSeconds(hints);
-      if (added === undefined || input === undefined) return undefined;
-      const held = Math.min(45, Math.max(2, Math.ceil(input)));
-      return (asString(p.direction) === "both" ? 1.6 : 0.6) * held + added;
+      const held = happywanHeldInputSeconds(hints);
+      if (added === undefined || held === undefined) return undefined;
+      return (asString(p.direction) === "both" ? held : 0) + added;
     },
-    select: [
-      { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
-    ],
-    rates: { "480p": 0.07, "720p": 0.14, "1080p": 0.28 },
+    select: happywanPrimeResolutionSelect,
+    rates: HAPPYWAN_PRIME_OUTPUT_RATES,
+    extra: (p, hints) =>
+      happywanPrimeInputUsd(p, happywanHeldInputSeconds(hints)),
     warn: editedVideoWarn("alibaba/happywan-prime/video-extend"),
-    source: source("alibaba/happywan-prime/video-extend", "2026-12-16"),
+    source: source("alibaba/happywan-prime/video-extend", "2026-12-17"),
   },
   // base_price 100000 micros, min_price 100000, discount_rate 95 on
   // 2026-12-16 (formula_shape f083894c145433a9, price inputs resolution and
@@ -1225,30 +1263,26 @@ export const wavespeed: Record<string, ModelPricing> = {
     source: source("alibaba/happywan/motion-control", "2026-12-16"),
   },
   // base_price 140000 micros, min_price 112000, discount_rate 95 on
-  // 2026-12-16 (formula_shape e0f9293452f3c7f8, price inputs resolution and
-  // video). Its llms.txt bills the reference video's duration, rounded up
-  // to whole seconds and held to 2-45 s, at list 0.112/0.224/0.448 USD per
-  // second at 480p/720p/1080p (default 720p): 1.6 times the Prime
-  // image-to-video rates, as for the Prime video edit. 24 free quotes the
-  // same day agree: the 3 s cat clip quotes 0.336/0.672/1.344 USD (0.672 at
-  // default 720p), the 4 s bars clip quotes 0.448/0.896/1.792 USD, 5.06 s
-  // quotes 0.672 at 480p (6 s), and 8.04 s quotes 1.007999 at 480p and
-  // 2.015999 at 720p for 1.008 and 2.016 (9 s). Reference images, prompt
-  // and generate_audio do not change the price.
+  // 2026-12-16; 4k added 2026-12-17 (formula_shape e0f9293452f3c7f8, price
+  // inputs resolution and video). Bills the reference video's duration,
+  // rounded up to whole seconds and held to 2-45 s, at list
+  // 0.112/0.224/0.448/0.82 USD per second at 480p/720p/1080p/4k (default
+  // 720p): output rate + input rate (0.07+0.042, 0.14+0.084, 0.28+0.168, and
+  // 0.51+0.31 = 0.82 at 4k, not 1.6 x 0.51 = 0.816). Free quotes agree: the
+  // 3 s cat clip quotes 0.336/0.672/1.344/2.46 USD (0.672 at default 720p;
+  // 2.46 at 4k, discounted 2.337 at 95%), the 4 s bars clip quotes
+  // 0.448/0.896/1.792 USD, 5.06 s quotes 0.672 at 480p (6 s), and 8.04 s
+  // quotes 1.007999 at 480p and 2.015999 at 720p for 1.008 and 2.016 (9 s);
+  // the 2026-12-17 page lists 4K at 0.82/4.10/8.20/36.90 for 1/5/10/45 s.
+  // Reference images, prompt and generate_audio do not change the price.
   "alibaba/happywan-prime/motion-control": {
     kind: "perUnit",
     unit: "seconds",
-    units: (_p, hints) => {
-      const input = hintInputSeconds(hints);
-      if (input === undefined) return undefined;
-      return Math.min(45, Math.max(2, Math.ceil(input)));
-    },
-    select: [
-      { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
-    ],
-    rates: { "480p": 0.112, "720p": 0.224, "1080p": 0.448 },
+    units: (_p, hints) => happywanHeldInputSeconds(hints),
+    select: happywanPrimeResolutionSelect,
+    rates: { "480p": 0.112, "720p": 0.224, "1080p": 0.448, "4k": 0.82 },
     warn: editedVideoWarn("alibaba/happywan-prime/motion-control"),
-    source: source("alibaba/happywan-prime/motion-control", "2026-12-16"),
+    source: source("alibaba/happywan-prime/motion-control", "2026-12-17"),
   },
   // base_price 100000 micros, min_price 50000, discount_rate 95 on
   // 2026-12-16 (formula_shape 4c1d54df30bfc6b2, price inputs audio and
@@ -1283,17 +1317,19 @@ export const wavespeed: Record<string, ModelPricing> = {
     source: source("alibaba/happywan/talking-avatar", "2026-12-16"),
   },
   // base_price 140000 micros, min_price 70000, discount_rate 95 on
-  // 2026-12-16 (formula_shape 4c1d54df30bfc6b2, price inputs audio and
-  // resolution). Its llms.txt bills the processed audio's duration, rounded
-  // up to whole seconds and held to 2-45 s, at list 0.07/0.14/0.28 USD per
-  // second at 480p/720p/1080p (default 720p). 27 free quotes the same day
-  // agree: the 5.95 s dialogue clip quotes 0.42/0.84/1.68 USD (6 s; 0.84 at
-  // default 720p), 12 s of music 0.84/1.68/3.36, a 0.5 s tone the 2 s
-  // minimum 0.14/0.28/0.56, a 2.07 s clip 0.21 at 480p (3 s), and a 372.72 s
-  // song the 45 s cap 3.15/6.30/12.60. The image and prompt do not change
-  // the price. The request carries the audio only as a URL, so the caller
-  // declares its length through costHints.durationSeconds, and an omitted
-  // hint fails closed.
+  // 2026-12-16; 4k added 2026-12-17 (formula_shape 4c1d54df30bfc6b2, price
+  // inputs audio and resolution). Bills the processed audio's duration,
+  // rounded up to whole seconds and held to 2-45 s, at list
+  // 0.07/0.14/0.28/0.51 USD per second at 480p/720p/1080p/4k (default 720p).
+  // Free quotes agree: the 5.95 s dialogue clip quotes 0.42/0.84/1.68/3.06
+  // USD (6 s; 0.84 at default 720p; 3.06 at 4k, discounted 2.907 at 95%),
+  // 12 s of music 0.84/1.68/3.36, a 0.5 s tone the 2 s minimum
+  // 0.14/0.28/0.56, a 2.07 s clip 0.21 at 480p (3 s), and a 372.72 s song
+  // the 45 s cap 3.15/6.30/12.60; the 2026-12-17 page lists 4K at
+  // 1.02/5.10/15.30/22.95 for 2/10/30/45 s. The image and prompt do not
+  // change the price. The request carries the audio only as a URL, so the
+  // caller declares its length through costHints.durationSeconds, and an
+  // omitted hint fails closed.
   "alibaba/happywan-prime/talking-avatar": {
     kind: "perUnit",
     unit: "seconds",
@@ -1302,17 +1338,15 @@ export const wavespeed: Record<string, ModelPricing> = {
       if (audio === undefined) return undefined;
       return Math.min(45, Math.max(2, Math.ceil(audio)));
     },
-    select: [
-      { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
-    ],
-    rates: { "480p": 0.07, "720p": 0.14, "1080p": 0.28 },
+    select: happywanPrimeResolutionSelect,
+    rates: HAPPYWAN_PRIME_OUTPUT_RATES,
     warn: (_p, hints) =>
       hintSeconds(hints) === undefined
         ? [
             "wavespeed 'alibaba/happywan-prime/talking-avatar': the input audio bills by its length; pass costHints.durationSeconds",
           ]
         : [],
-    source: source("alibaba/happywan-prime/talking-avatar", "2026-12-16"),
+    source: source("alibaba/happywan-prime/talking-avatar", "2026-12-17"),
   },
   // base_price 100000 micros, discount_rate 100 on 2026-11-02. Formula:
   //   {"total_price": ($source := $min([$ceil(get_duration(video, min=1,

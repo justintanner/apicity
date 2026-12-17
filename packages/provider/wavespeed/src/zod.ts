@@ -4756,3 +4756,64 @@ export const WaveSpeedBlackForestLabsFlux3p1VideoImageToVideoRequestSchema =
         "quality for the best result, fast for a lower price and quicker drafts. WaveSpeed default: `quality`."
       ),
   });
+
+// black-forest-labs/flux-3.1-video/reference-to-video, from WaveSpeed's
+// published schema (/center/default/api/v1/model_schema, read 2026-12-17).
+// Only prompt is required, and the quote priced a prompt-only body, so no
+// reference is enforced. The images field's "up to 8 references in total"
+// stays prose: the quote priced 9 images, 4 videos and 3 audios alike, so
+// only the published per-list maxItems are checked here.
+export const WaveSpeedBlackForestLabsFlux3p1VideoReferenceToVideoRequestSchema =
+  z.object({
+    prompt: z
+      .string()
+      .describe(
+        'Describe the video and how to use the references, for example "the woman from image 1 wears the jacket from image 2".'
+      ),
+    images: z
+      .array(z.string())
+      .max(8)
+      .optional()
+      .describe(
+        "Reference images: characters, products, outfits, places (up to 8 references in total). They do not change the price."
+      ),
+    videos: z
+      .array(z.string())
+      .max(3)
+      .optional()
+      .describe(
+        "Reference videos for motion or style (up to 3; the first 20 seconds of each are used). They do not change the price."
+      ),
+    audios: z
+      .array(z.string())
+      .max(2)
+      .optional()
+      .describe(
+        "Reference audio, such as a voice or a song (up to 2). They do not change the price."
+      ),
+    aspect_ratio: z
+      .enum(["21:9", "2:1", "16:9", "4:3", "1:1", "3:4", "9:16", "9:21"])
+      .optional()
+      .describe(
+        "The aspect ratio of the video. Leave empty to let the references decide."
+      ),
+    resolution: z
+      .enum(["720p", "1080p", "2k", "4k"])
+      .optional()
+      .describe(
+        "Resolution of the generated video. WaveSpeed default: `720p`."
+      ),
+    duration: z
+      .number()
+      .int()
+      .min(5)
+      .max(20)
+      .optional()
+      .describe("Video length in seconds (5-20). WaveSpeed default: 5."),
+    mode: z
+      .enum(["quality", "fast"])
+      .optional()
+      .describe(
+        "quality for the best result, fast for a lower price and quicker drafts. WaveSpeed default: `quality`."
+      ),
+  });

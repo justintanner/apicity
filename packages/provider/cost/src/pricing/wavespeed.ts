@@ -3196,4 +3196,34 @@ export const wavespeed: Record<string, ModelPricing> = {
       "2026-12-17"
     ),
   },
+  // base_price 130000 micros, min_price 110000, discount_rate 100 on
+  // 2026-12-17 (formula_shape 71c891630444a7f2, price inputs duration, mode
+  // and resolution). Its llms.txt bills the requested duration (5-20 s,
+  // default 5) at list 0.13/0.23/0.30/0.44 USD/s for quality and
+  // 0.11/0.21/0.28/0.42 USD/s for fast across 720p/1080p/2k/4k (defaults:
+  // quality, 720p), and says references add no separate charge. Twenty-one
+  // free quotes the same day agree, including 7 s ($1.96 fast 2k), 13 s
+  // ($2.99 quality 1080p) and 20 s ($4.20 fast 1080p, $8.80 quality 4k), and
+  // a prompt-only body, three videos, two audios or eight images all quote
+  // the same as one reference image.
+  "black-forest-labs/flux-3.1-video/reference-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: requestedSeconds(5),
+    select: flux3p1VideoSelect,
+    rates: {
+      "quality|720p": 0.13,
+      "quality|1080p": 0.23,
+      "quality|2k": 0.3,
+      "quality|4k": 0.44,
+      "fast|720p": 0.11,
+      "fast|1080p": 0.21,
+      "fast|2k": 0.28,
+      "fast|4k": 0.42,
+    },
+    source: source(
+      "black-forest-labs/flux-3.1-video/reference-to-video",
+      "2026-12-17"
+    ),
+  },
 };

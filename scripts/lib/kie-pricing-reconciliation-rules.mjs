@@ -2173,6 +2173,25 @@ const KNOWN_FALSE_MAPPING_RULES = Object.freeze([
     unmatchedNotice:
       "gemini-4-neon-cached-input matched no row of this pull: KIE has dropped or renamed the Gemini 4 Neon Cached Input row. Review the disposition recorded in ac-hdwswi.",
   },
+  {
+    // The 2026-12-17 feed added four 4K rows to HappyWan Video Prime, beside
+    // the six 480P/720P/1080P rows. The request schema accepts neither 4K
+    // (HappyWanResolutionSchema is 480P|720P|1080P) nor HDR (no dynamic_range
+    // field), so no request Api City sends can bill them. Without this rule the
+    // comparison read the output rows as the 1080P cell and the input rows as
+    // the input-video extra. Not liveComparable, so the live comparison skips
+    // only these four rows; the older Prime rows and HappyWan Video's rows stay
+    // compared. Matched by key and the resolution clause, so a reworded 4K row
+    // stays out too. Remove this rule when the schema and table gain 4K.
+    family: "happywan-prime-4k",
+    matches: (description, key) =>
+      key === "happywan/video-prime" &&
+      /^HappyWan Prime,.*\b4K\b/i.test(description),
+    message:
+      "KIE has priced 4K on HappyWan Video Prime since 2026-12-17 (output 102 credits, 0.51 USD per second at 4K and 118 credits, 0.59 USD per second at 4K HDR; input video 62 credits, 0.31 USD per second at 4K and 4K HDR; tests/fixtures/kie-pricing-evidence/happywan-prime-4k-2026-12-17.json). Unpriced (ac-1x3yls): the request schema accepts neither resolution 4K nor dynamic_range hdr yet, so no callable request bills these rows; a follow-up adds both with a recording.",
+    unmatchedNotice:
+      "happywan-prime-4k matched no row of this pull: KIE has dropped or renamed the HappyWan Prime 4K rows. Review the disposition recorded in ac-1x3yls.",
+  },
 ]);
 
 // A feed row that prints a different billing unit from the table's cell, with

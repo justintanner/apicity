@@ -1,0 +1,206 @@
+{
+  "capturedAt": "2026-12-17",
+  "source": "https://kie.ai/happywan?model=happywan%2Fvideo-prime",
+  "models": ["happywan/video", "happywan/video-prime"],
+  "basis": "The pricing feed pulled 2026-12-17 prints four new rows under https://kie.ai/happywan?model=happywan%2Fvideo-prime: 4K output video 102 credits (0.51 USD) per second, 4K HDR output video 118 credits (0.59 USD) per second, and 4K input video and 4K HDR input video 62 credits (0.31 USD) per second each. The live GET /api/v1/models pricingDesc of happywan/video-prime and the model page print the same four rates. The six 480P/720P/1080P Prime rows (output 13.6/28/56 credits, input 8.16/16.8/33.6 credits per second) and the three HappyWan Video rows (10/20/40 credits per second) are unchanged from tests/fixtures/kie-pricing-evidence/happywan-2026-12-08.json, and happywan/video has no 4K row. https://docs.kie.ai/market/happywan/video-prime.md now lists resolution 4K (10-bit H.265/HEVC, output_format mp4 only) and a dynamic_range field (sdr default, hdr only at 4K), with aspect_ratio UHD and DCI at 4K; duration stays -1 or 2 to 45 s. https://docs.kie.ai/market/happywan/video.md is byte-identical to the 2026-12-08 capture (no 4K, no dynamic_range). The request schema accepts neither 4K nor HDR yet, so the rows have a known-false-mapping disposition (happywan-prime-4k, ac-1x3yls) and no table cell. No billed call.",
+  "feed": {
+    "endpoint": "POST https://api.kie.ai/client/v1/model-pricing/page",
+    "fetchedAt": "2026-12-17T17:29:27Z",
+    "rows": [
+      {
+        "modelDescription": "HappyWan, video generation, 480P",
+        "interfaceType": "video",
+        "provider": "Wan",
+        "creditPrice": "10",
+        "creditUnit": "per second",
+        "usdPrice": "0.05",
+        "falPrice": "",
+        "discountRate": 0.0,
+        "anchor": "https://kie.ai/happywan?model=happywan%2Fvideo",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "HappyWan, video generation, 720P",
+        "interfaceType": "video",
+        "provider": "Wan",
+        "creditPrice": "20",
+        "creditUnit": "per second",
+        "usdPrice": "0.10",
+        "falPrice": "",
+        "discountRate": 0.0,
+        "anchor": "https://kie.ai/happywan?model=happywan%2Fvideo",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "HappyWan, video generation, 1080P",
+        "interfaceType": "video",
+        "provider": "Wan",
+        "creditPrice": "40",
+        "creditUnit": "per second",
+        "usdPrice": "0.20",
+        "falPrice": "",
+        "discountRate": 0.0,
+        "anchor": "https://kie.ai/happywan?model=happywan%2Fvideo",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "HappyWan Prime, video generation, 480P output video",
+        "interfaceType": "video",
+        "provider": "Wan",
+        "creditPrice": "13.6",
+        "creditUnit": "per second",
+        "usdPrice": "0.068",
+        "falPrice": "",
+        "discountRate": 0.0,
+        "anchor": "https://kie.ai/happywan?model=happywan%2Fvideo-prime",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "HappyWan Prime, video generation, 720P output video",
+        "interfaceType": "video",
+        "provider": "Wan",
+        "creditPrice": "28",
+        "creditUnit": "per second",
+        "usdPrice": "0.14",
+        "falPrice": "",
+        "discountRate": 0.0,
+        "anchor": "https://kie.ai/happywan?model=happywan%2Fvideo-prime",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "HappyWan Prime, video generation, 1080P output video",
+        "interfaceType": "video",
+        "provider": "Wan",
+        "creditPrice": "56",
+        "creditUnit": "per second",
+        "usdPrice": "0.28",
+        "falPrice": "",
+        "discountRate": 0.0,
+        "anchor": "https://kie.ai/happywan?model=happywan%2Fvideo-prime",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "HappyWan Prime, video generation, 4K output video",
+        "interfaceType": "video",
+        "provider": "Wan",
+        "creditPrice": "102",
+        "creditUnit": "per second",
+        "usdPrice": "0.51",
+        "falPrice": "",
+        "discountRate": 0.0,
+        "anchor": "https://kie.ai/happywan?model=happywan%2Fvideo-prime",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "HappyWan Prime, video generation, 4K HDR output video",
+        "interfaceType": "video",
+        "provider": "Wan",
+        "creditPrice": "118",
+        "creditUnit": "per second",
+        "usdPrice": "0.59",
+        "falPrice": "",
+        "discountRate": 0.0,
+        "anchor": "https://kie.ai/happywan?model=happywan%2Fvideo-prime",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "HappyWan Prime, video generation, 480P input video",
+        "interfaceType": "video",
+        "provider": "Wan",
+        "creditPrice": "8.16",
+        "creditUnit": "per second",
+        "usdPrice": "0.0408",
+        "falPrice": "",
+        "discountRate": 0.0,
+        "anchor": "https://kie.ai/happywan?model=happywan%2Fvideo-prime",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "HappyWan Prime, video generation, 720P input video",
+        "interfaceType": "video",
+        "provider": "Wan",
+        "creditPrice": "16.8",
+        "creditUnit": "per second",
+        "usdPrice": "0.084",
+        "falPrice": "",
+        "discountRate": 0.0,
+        "anchor": "https://kie.ai/happywan?model=happywan%2Fvideo-prime",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "HappyWan Prime, video generation, 1080P input video",
+        "interfaceType": "video",
+        "provider": "Wan",
+        "creditPrice": "33.6",
+        "creditUnit": "per second",
+        "usdPrice": "0.168",
+        "falPrice": "",
+        "discountRate": 0.0,
+        "anchor": "https://kie.ai/happywan?model=happywan%2Fvideo-prime",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "HappyWan Prime, video generation, 4K input video",
+        "interfaceType": "video",
+        "provider": "Wan",
+        "creditPrice": "62",
+        "creditUnit": "per second",
+        "usdPrice": "0.31",
+        "falPrice": "",
+        "discountRate": 0.0,
+        "anchor": "https://kie.ai/happywan?model=happywan%2Fvideo-prime",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "HappyWan Prime, video generation, 4K HDR input video",
+        "interfaceType": "video",
+        "provider": "Wan",
+        "creditPrice": "62",
+        "creditUnit": "per second",
+        "usdPrice": "0.31",
+        "falPrice": "",
+        "discountRate": 0.0,
+        "anchor": "https://kie.ai/happywan?model=happywan%2Fvideo-prime",
+        "discountPrice": false
+      }
+    ]
+  },
+  "models_api": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models",
+    "fetchedAt": "2026-12-17T17:30:32Z",
+    "entries": [
+      {
+        "model": "happywan/video",
+        "slug": "happywan/video",
+        "title": "HappyWan Video",
+        "provider": "Wan",
+        "taskType": ["Text to Video", "Image to Video", "Video to Video"],
+        "description": "",
+        "pricingDesc": "HappyWan Video is billed per second of generated video: 10 credits ($0.05)/s at 480P, 20 credits ($0.10)/s at 720P, 40 credits ($0.20)/s at 1080P. With input videos, input video seconds are billed at the same rate as output seconds.\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%."
+      },
+      {
+        "model": "happywan/video-prime",
+        "slug": "happywan/video-prime",
+        "title": "HappyWan Video Prime",
+        "provider": "Wan",
+        "taskType": ["Text to Video", "Image to Video", "Video to Video"],
+        "description": "",
+        "pricingDesc": "HappyWan Video Prime is billed per second: generated video 13.6 credits ($0.068)/s at 480P, 28 credits ($0.14)/s at 720P, 56 credits ($0.28)/s at 1080P, 102 credits ($0.51)/s at 4K, 118 credits ($0.59)/s at 4K HDR; input reference video 8.16 credits ($0.0408)/s at 480P, 16.8 credits ($0.084)/s at 720P, 33.6 credits ($0.168)/s at 1080P, 62 credits ($0.31)/s at 4K and 4K HDR.\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%."
+      }
+    ]
+  },
+  "docs": [
+    {
+      "model": "happywan/video",
+      "url": "https://docs.kie.ai/market/happywan/video.md",
+      "fetchedAt": "2026-12-17T17:30:10Z",
+      "sha256": "1668a2faf897e409d77ace948943c773eafb602c57a4df00817c331143a1493b"
+    },
+    {
+      "model": "happywan/video-prime",
+      "url": "https://docs.kie.ai/market/happywan/video-prime.md",
+      "fetchedAt": "2026-12-17T17:30:10Z",
+      "sha256": "5291e9f3e39cb10c17f3bd1900be03ab7a9550ab31dddd4199111d54e4d13348"
+    }
+  ]
+}

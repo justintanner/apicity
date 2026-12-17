@@ -5,8 +5,10 @@ import {
   MachGenError,
   MACHGEN_VIDEO_GRIDS,
   MACHGEN_VIDEO_MODEL_TASK_TYPES,
+  MACHGEN_VIDEO_RECAST,
   MACHGEN_VIDEO_SHARPEN,
   MACHGEN_VIDEO_UPSCALE,
+  MachGenEditConfigSchema,
   MachGenGenerateRequestSchema,
   type MachGenGenerateRequest,
 } from "@apicity/machgen";
@@ -17,6 +19,7 @@ import {
   MACHGEN_REF_VIDEO,
   MACHGEN_SHARPEN_SOURCE,
   MACHGEN_UPSCALE_SOURCE,
+  machgenRecastPayload,
 } from "../machgen-helpers";
 
 // Allowed values copied from MachGen's 400 responses on 2026-10-25.
@@ -130,6 +133,47 @@ const sharpenEvidence = JSON.parse(
   probes: Array<{ label: string; status: number; response: unknown }>;
 };
 
+// RECAST rules from MachGen's generate 400s and model list on 2026-12-17.
+const recastEvidence = JSON.parse(
+  readFileSync(
+    "tests/fixtures/machgen-evidence/machgen-recast-2026-12-17.json",
+    { encoding: "utf8" }
+  )
+) as {
+  recast: Record<
+    string,
+    {
+      heights: number[];
+      durations: number[];
+      fps: number[];
+      maxPromptChars: number;
+    }
+  >;
+  editScopes: string[];
+  targetMaxChars: number;
+  pricebook: { task_type: string; height: number; unit_price_micros: number };
+  modelList: {
+    taskTypes: string[];
+    recast: {
+      heights: number[];
+      durations: number[];
+      max_reference_videos: number;
+      max_prompt_chars: number;
+    };
+  };
+  wallet: {
+    before: { balance_micros: number };
+    after: { balance_micros: number };
+  };
+  probes: Array<{
+    label: string;
+    endpoint?: string;
+    status: number;
+    request: Record<string, unknown>;
+    response: string;
+  }>;
+};
+
 const issues = (overrides: Record<string, unknown>, index = 0) => {
   const result = MachGenGenerateRequestSchema.safeParse({
     ...machgenPayload(index, "I2V"),
@@ -235,6 +279,20 @@ describe("MachGen", () => {
       ...geminiOmniEvidence.upscale,
     });
     expect(MACHGEN_VIDEO_SHARPEN).toEqual(sharpenEvidence.sharpen);
+    // RECAST settings from the model list, the 400s and the docs' fps.
+    expect(MACHGEN_VIDEO_RECAST).toEqual(recastEvidence.recast);
+    const recastList = recastEvidence.modelList.recast;
+    expect(MACHGEN_VIDEO_RECAST["MiniMax-H3"]).toMatchObject({
+      heights: recastList.heights,
+      durations: recastList.durations,
+      maxPromptChars: recastList.max_prompt_chars,
+    });
+    expect(recastList.max_reference_videos).toBe(1);
+    const recastModels = Object.entries(MACHGEN_VIDEO_MODEL_TASK_TYPES)
+      .filter(([, tasks]) => (tasks as readonly string[]).includes("RECAST"))
+      .map(([model]) => model);
+    expect(recastModels).toEqual(Object.keys(MACHGEN_VIDEO_RECAST));
+    expect(recastEvidence.modelList.taskTypes).toContain("RECAST");
   });
   it("restates MachGen's R2V and UPSCALE rules", () => {
     const image = machgenPayload(0, "I2V").src_image_urls![0]!;
@@ -456,6 +514,189 @@ describe("MachGen", () => {
     expect(quoted("Q18-num-frames")).toBe(
       "MiniMax-H3 SHARPEN does not accept num_frames"
     );
+  });
+  it("restates MachGen's RECAST rules", () => {
+    const base = machgenRecastPayload(MACHGEN_SHARPEN_SOURCE, 1);
+    const recast = (overrides: Record<string, unknown>) => {
+      const result = MachGenGenerateRequestSchema.safeParse({
+        ...base,
+        ...overrides,
+      });
+      return result.success
+        ? []
+        : result.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`);
+    };
+    const config = (video: Record<string, unknown>) => ({
+      video_config: { ...base.video_config, ...video },
+    });
+    // Each refusal below restates a generate 400 or 404 in the evidence, and
+    // MachGen accepted none of the probes, so the wallet did not move.
+    const probe = (label: string) => {
+      const found = recastEvidence.probes.find((p) => p.label === label);
+      expect(found, label).toBeDefined();
+      return found!;
+    };
+    const said = (label: string) => probe(label).response;
+    for (const p of recastEvidence.probes)
+      expect([400, 404], p.label).toContain(p.status);
+    expect(recastEvidence.wallet.after.balance_micros).toBe(
+      recastEvidence.wallet.before.balance_micros
+    );
+    // The probes used this payload, varying one field each (here the height).
+    expect({
+      ...probe("h480").request,
+      video_config: base.video_config,
+    }).toEqual(base);
+    expect(recast({})).toEqual([]);
+    // An upload or a public URL can stand in for the task id.
+    expect(
+      recast({ src_task_ids: undefined, src_video_urls: ["@input/clip.mp4"] })
+    ).toEqual([]);
+    expect(said("input-video-bogus")).toBe("Upload not found");
+    expect(
+      recast({ src_task_ids: undefined, src_video_urls: [MACHGEN_REF_VIDEO] })
+    ).toEqual([]);
+    expect(
+      recast({ src_task_ids: undefined, src_video_urls: ["@input/"] })
+    ).toEqual([
+      "src_video_urls.0: RECAST src_video_urls takes public http(s) URLs or nonempty @input/ references",
+    ]);
+    expect(said("bogus-src")).toBe(
+      "Source asset 00000000-0000-4000-8000-000000000000 not found"
+    );
+    expect(recast({ src_task_ids: undefined })).toEqual([
+      "src_video_urls: Recast requires one source video",
+    ]);
+    expect(said("no-source")).toBe("Recast requires one source video");
+    expect(
+      recast({ src_task_ids: [MACHGEN_SHARPEN_SOURCE, MACHGEN_UPSCALE_SOURCE] })
+    ).toEqual(["src_video_urls: Recast requires one source video"]);
+    expect(said("two-task-src")).toBe("Recast requires one source video");
+    expect(recast({ src_image_urls: undefined })).toEqual([
+      "src_image_urls: MiniMax-H3 RECAST accepts exactly 1 source images; got 0",
+    ]);
+    expect(said("bogus-src+0img")).toBe(
+      "MiniMax-H3 RECAST accepts exactly 1 source images; got 0"
+    );
+    const image = base.src_image_urls![0]!;
+    expect(recast({ src_image_urls: [image, image] })).toEqual([
+      "src_image_urls: MiniMax-H3 RECAST accepts exactly 1 source images; got 2",
+    ]);
+    expect(said("bogus-src+2img")).toBe(
+      "MiniMax-H3 RECAST accepts exactly 1 source images; got 2"
+    );
+    // Ten images report the RECAST cap alone, not the 9-image ceiling.
+    expect(recast({ src_image_urls: Array(10).fill(image) })).toEqual([
+      "src_image_urls: MiniMax-H3 RECAST accepts exactly 1 source images; got 10",
+    ]);
+    expect(recast({ edit_config: undefined })).toEqual([
+      "edit_config: MiniMax-H3 RECAST requires edit_config",
+    ]);
+    expect(said("no-edit-config+h480")).toBe(
+      "MiniMax-H3 RECAST requires edit_config"
+    );
+    expect(MachGenEditConfigSchema.shape.scope.options).toEqual(
+      recastEvidence.editScopes
+    );
+    for (const scope of recastEvidence.editScopes)
+      expect(recast({ edit_config: { scope } }), scope).toEqual([]);
+    expect(recast({ edit_config: { scope: "hat" } })).toHaveLength(1);
+    expect(said("bogus-scope+h480")).toBe(
+      "edit_config.scope: Input should be 'person', 'head', 'clothing', 'object' or 'background'"
+    );
+    expect(recast({ edit_config: {} })).toHaveLength(1);
+    expect(said("bogus-src+no-scope")).toBe(
+      "edit_config.scope: Field required"
+    );
+    const limit = recastEvidence.targetMaxChars;
+    expect(
+      recast({ edit_config: { scope: "object", target: "t".repeat(limit) } })
+    ).toEqual([]);
+    expect(
+      recast({
+        edit_config: { scope: "object", target: "t".repeat(limit + 1) },
+      })
+    ).toHaveLength(1);
+    expect(said("target5000")).toBe(
+      `edit_config.target: String should have at most ${limit} characters`
+    );
+    expect(recast({ prompt: "" })).toEqual([
+      "prompt: MiniMax-H3 RECAST requires a non-empty prompt",
+    ]);
+    expect(said("bogus-src+empty-prompt")).toBe(
+      "MiniMax-H3 RECAST requires a non-empty prompt"
+    );
+    expect(recast({ prompt: "a".repeat(4000) })).toEqual([]);
+    expect(recast({ prompt: "a".repeat(4001) })).toEqual([
+      "prompt: MiniMax-H3 RECAST accepts at most 4000 prompt characters; got 4001",
+    ]);
+    expect(said("prompt4001")).toBe(
+      "MiniMax-H3 RECAST accepts at most 4000 prompt characters; got 4001"
+    );
+    // Characters, not UTF-16 code units: 4000 emoji pass.
+    expect(recast({ prompt: "🐈".repeat(4000) })).toEqual([]);
+    expect(recast(config({ height: 480 }))).toEqual([
+      "video_config.height: MiniMax-H3 does not support RECAST height=480; allowed heights: 768",
+    ]);
+    expect(said("h480")).toBe(
+      "MiniMax-H3 does not support RECAST height=480; allowed heights: [768]"
+    );
+    expect(recast(config({ duration_secs: 30 }))).toEqual([]);
+    expect(recast(config({ duration_secs: 999 }))).toEqual([
+      `video_config.duration_secs: MiniMax-H3 does not support RECAST duration_secs=999; allowed durations: ${MACHGEN_VIDEO_RECAST["MiniMax-H3"]!.durations.join(", ")}`,
+    ]);
+    expect(said("bogus-src+d999")).toBe(
+      `MiniMax-H3 does not support RECAST duration_secs=999; allowed durations: [${MACHGEN_VIDEO_RECAST["MiniMax-H3"]!.durations.join(", ")}]`
+    );
+    expect(recast(config({ fps: 30 }))).toEqual([
+      "video_config.fps: MiniMax-H3 RECAST does not support fps=30; allowed frame rates: 24",
+    ]);
+    expect(said("bogus-src+fps30")).toBe(
+      "MiniMax-H3 RECAST does not support fps=30; allowed frame rates: [24]"
+    );
+    expect(recast(config({ fps: undefined }))).toEqual([]);
+    expect(recast(config({ aspect_ratio: "16:9" }))).toEqual([
+      "video_config.aspect_ratio: MiniMax-H3 does not support configurable aspect_ratio for RECAST",
+    ]);
+    expect(said("bogus-src+ar169")).toBe(
+      "MiniMax-H3 does not support configurable aspect_ratio for RECAST"
+    );
+    expect(
+      recast({ video_config: { height: 768, fps: 24, num_frames: 24 } })
+    ).toEqual([
+      "video_config.num_frames: MiniMax-H3 RECAST does not accept num_frames",
+    ]);
+    expect(said("bogus-src+nf24")).toBe(
+      "MiniMax-H3 RECAST does not accept num_frames"
+    );
+    // MachGen reached the source check with width and audio set.
+    expect(said("bogus-src+w1366")).toBe(said("bogus-src"));
+    expect(said("recast-audio-true")).toBe(said("bogus-src"));
+    // RECAST is MiniMax-H3's alone, and edit_config belongs to RECAST.
+    expect(recast({ model: "MiniMax-H3-Turbo" })).toEqual([
+      "task_type: MiniMax-H3-Turbo does not support task_type=RECAST; allowed task types: T2V, I2V, R2V",
+    ]);
+    expect(said("turbo")).toBe(
+      "MiniMax-H3-MultiMax RECAST does not accept edit_config"
+    );
+    expect(
+      issues(
+        {
+          task_type: "T2V",
+          src_image_urls: undefined,
+          edit_config: { scope: "object" },
+        },
+        0
+      )
+    ).toEqual(["edit_config: MiniMax-H3 T2V does not accept edit_config"]);
+    expect(said("t2v-edit-config-d999")).toBe(
+      "MiniMax-H3 T2V does not accept edit_config"
+    );
+    // The upscale quote does not price RECAST.
+    expect(said("q-task-d1")).toBe(
+      "This endpoint prices video upscale and sharpen requests only"
+    );
+    expect(probe("q-task-d1").endpoint).toBe("/api/v0/upscale/quote");
   });
   it("keeps MachGen's 9-image ceiling on every video task", () => {
     const image = machgenPayload(0, "I2V").src_image_urls![0]!;

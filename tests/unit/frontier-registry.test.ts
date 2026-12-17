@@ -490,8 +490,13 @@ const MACHGEN_IMAGE_IDS: Readonly<Record<string, string>> = {
  */
 function machgenHas(type: string, modelId: string): boolean {
   if (type === "v2v") {
+    // An R2V edit, or a RECAST, which edits one source video.
+    const tasks: Readonly<Record<string, readonly string[]>> =
+      MACHGEN_VIDEO_MODEL_TASK_TYPES;
     return (
-      MACHGEN_VIDEO_GRIDS[modelId]?.R2V?.operations?.includes("edit") ?? false
+      (MACHGEN_VIDEO_GRIDS[modelId]?.R2V?.operations?.includes("edit") ??
+        false) ||
+      (tasks[modelId] ?? []).includes("RECAST")
     );
   }
   const task = MACHGEN_TASK[type];
@@ -2280,6 +2285,15 @@ describe("frontier video snapshots", () => {
     expect(machgenRows(v2v.endpointMap)).toEqual({
       ...expected(["Gemini Omni Flash 1.2", "Dreamina Seedance 2.5"]),
       "Hyperflow H3": [hyperflow],
+      // MiniMax-H3's video-to-video is RECAST, not an R2V edit.
+      "MiniMax H3 (768p)": [
+        {
+          provider: "machgen",
+          dotPath: "api.v0.generate",
+          modelId: "MiniMax-H3",
+          note: "Video-to-video is task_type RECAST at 768p: it replaces a person, head, outfit, object or background in one source video, guided by one reference image.",
+        },
+      ],
     });
   });
 

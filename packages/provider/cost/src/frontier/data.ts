@@ -1903,6 +1903,12 @@ export const FRONTIER = {
             dotPath: "api.v3.wavespeedAi.minimaxH3.videoEdit",
             pricingKey: "wavespeed-ai/minimax-h3/video-edit",
           },
+          {
+            provider: "machgen",
+            dotPath: "api.v0.generate",
+            modelId: "MiniMax-H3",
+            note: "Video-to-video is task_type RECAST at 768p: it replaces a person, head, outfit, object or background in one source video, guided by one reference image.",
+          },
         ],
       },
       {

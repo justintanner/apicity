@@ -3,6 +3,7 @@ import type {
   MachGenAdapterConfigSchema,
   MachGenAdapterCreateRequestSchema,
   MachGenAdapterInferenceConfigSchema,
+  MachGenEditConfigSchema,
   MachGenUploadRequestSchema,
   MachGenGenerateRequestSchema,
   MachGenGenerateImageConfigSchema,
@@ -45,6 +46,7 @@ export type MachGenImageAutoSizeConfig = z.infer<
   typeof MachGenImageAutoSizeConfigSchema
 >;
 export type MachGenVideoConfig = z.infer<typeof MachGenVideoConfigSchema>;
+export type MachGenEditConfig = z.infer<typeof MachGenEditConfigSchema>;
 export type MachGenUpscaleConfig = z.infer<typeof MachGenUpscaleConfigSchema>;
 export type MachGenUpscaleQuoteRequest = z.infer<
   typeof MachGenUpscaleQuoteRequestSchema

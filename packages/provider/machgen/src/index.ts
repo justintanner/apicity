@@ -28,6 +28,7 @@ export type {
   MachGenUpscaleQuoteRequest,
   MachGenUpscaleQuoteResponse,
   MachGenVideoConfig,
+  MachGenEditConfig,
   MachGenImageConfig,
   MachGenGenerateImageConfig,
   MachGenImageAutoSizeConfig,
@@ -35,6 +36,7 @@ export type {
 } from "./types";
 export type {
   MachGenImageSurface,
+  MachGenRecastGrid,
   MachGenSharpenGrid,
   MachGenUpscaleGrid,
   MachGenVideoGrid,
@@ -57,6 +59,8 @@ export {
   MACHGEN_VIDEO_GRIDS,
   MACHGEN_VIDEO_UPSCALE,
   MACHGEN_VIDEO_SHARPEN,
+  MACHGEN_VIDEO_RECAST,
+  MachGenEditConfigSchema,
   MachGenUpscaleConfigSchema,
   MachGenUpscaleQuoteRequestSchema,
   MachGenModelAliasSchema,

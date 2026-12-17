@@ -8,8 +8,10 @@
 import {
   MACHGEN_VIDEO_GRIDS,
   MACHGEN_VIDEO_MODEL_TASK_TYPES,
+  MACHGEN_VIDEO_RECAST,
   MACHGEN_VIDEO_SHARPEN,
   MACHGEN_VIDEO_UPSCALE,
+  MachGenEditConfigSchema,
   type MachGenVideoGrid,
 } from "../../packages/provider/machgen/src/zod.ts";
 import { computeEstimate } from "../../packages/provider/cost/src/compute.ts";
@@ -32,10 +34,28 @@ function runs(values: readonly number[]): string {
   return parts.join(", ");
 }
 
-type Task = "T2V" | "I2V" | "R2V" | "UPSCALE" | "SHARPEN";
+type Task = "T2V" | "I2V" | "R2V" | "UPSCALE" | "SHARPEN" | "RECAST";
 
 /** Whether `@apicity/cost` prices a grid-valid request of this task. */
 function priced(model: string, task: Task): boolean {
+  if (task === "RECAST") {
+    const estimate = computeEstimate({
+      provider: "machgen",
+      payload: {
+        model,
+        task_type: task,
+        prompt: "Replace the boat with the object in the reference image.",
+        edit_config: { scope: "object" },
+        src_task_ids: ["source-task"],
+        src_image_urls: ["https://example.com/cat.jpg"],
+        video_config: {
+          height: MACHGEN_VIDEO_RECAST[model]?.heights[0] ?? 768,
+          duration_secs: 5,
+        },
+      },
+    });
+    return estimate.usd > 0 && estimate.warnings.length === 0;
+  }
   if (task === "UPSCALE" || task === "SHARPEN") {
     const heights =
       task === "UPSCALE" ? MACHGEN_VIDEO_UPSCALE : MACHGEN_VIDEO_SHARPEN;
@@ -87,7 +107,7 @@ const rows = Object.entries(MACHGEN_VIDEO_MODEL_TASK_TYPES).map(
         ? "start + end, or end only"
         : "start + end";
     const pricedTasks = (
-      ["T2V", "I2V", "R2V", "UPSCALE", "SHARPEN"] as const
+      ["T2V", "I2V", "R2V", "UPSCALE", "SHARPEN", "RECAST"] as const
     ).filter((task) => has(task) && priced(model, task));
     return [
       `\`${model}\``,
@@ -96,6 +116,7 @@ const rows = Object.entries(MACHGEN_VIDEO_MODEL_TASK_TYPES).map(
       has("R2V") ? yes : "",
       has("UPSCALE") ? yes : "",
       has("SHARPEN") ? yes : "",
+      has("RECAST") ? yes : "",
       frames,
       i2v ? i2v.heights.join(", ") : "",
       i2v ? runs(i2v.durations) : "",
@@ -172,6 +193,18 @@ const sharpenRows = Object.entries(MACHGEN_VIDEO_SHARPEN).map(
   ]
 );
 
+const recastRows = Object.entries(MACHGEN_VIDEO_RECAST).map(([model, grid]) => [
+  `\`${model}\``,
+  grid.heights.join(", "),
+  runs(grid.durations),
+  grid.fps.join(", "),
+  String(grid.maxPromptChars),
+  priced(model, "RECAST") ? yes : "",
+]);
+const scopes = MachGenEditConfigSchema.shape.scope.options
+  .map((scope) => `\`${scope}\``)
+  .join(", ");
+
 const table = (head: string[], body: string[][]) => [
   `| ${head.join(" | ")} |`,
   `| ${head.map(() => "---").join(" | ")} |`,
@@ -185,6 +218,7 @@ const header = [
   "R2V",
   "UPSCALE",
   "SHARPEN",
+  "RECAST",
   "I2V frames",
   "I2V heights",
   "I2V seconds",
@@ -197,13 +231,15 @@ const lines = [
   "`machgen.api.v0.generate.schema` also checks the height, `duration_secs`",
   "and `aspect_ratio` against the model's grid (`MACHGEN_VIDEO_GRIDS`, which",
   "holds each T2V and R2V grid too), the I2V frame rules, the R2V reference",
-  "limits, the UPSCALE targets (`MACHGEN_VIDEO_UPSCALE`) and the SHARPEN",
-  "heights (`MACHGEN_VIDEO_SHARPEN`); other ids pass unchecked. MachGen",
+  "limits, the UPSCALE targets (`MACHGEN_VIDEO_UPSCALE`), the SHARPEN",
+  "heights (`MACHGEN_VIDEO_SHARPEN`) and the RECAST settings",
+  "(`MACHGEN_VIDEO_RECAST`); other ids pass unchecked. MachGen",
   "answers an off-grid request with HTTP 400 before it accepts the task, and",
   "does not bill it. The grids were read from those 400 responses on",
   "2026-10-25, the SHARPEN heights on",
-  "2026-10-31, and the 540p height of MiniMax-H3 and MiniMax-H3-Turbo on",
-  "2026-11-18. Seedance-2.5 gained 2160p on 2026-11-25: this account's",
+  "2026-10-31, the 540p height of MiniMax-H3 and MiniMax-H3-Turbo on",
+  "2026-11-18, and the RECAST settings on 2026-12-17.",
+  "Seedance-2.5 gained 2160p on 2026-11-25: this account's",
   "model list names it, and a T2V height of 999 was refused with allowed",
   "heights 480, 720, 1080 and 2160. `-1` asks the model for a Smart length.",
   "",
@@ -256,6 +292,25 @@ const lines = [
   "",
   ...table(["Model", "Heights", "Priced"], sharpenRows),
   "",
+  "### Recast",
+  "",
+  "A `RECAST` task replaces a person, head, outfit, object or background in",
+  "one source video, guided by one reference image in `src_image_urls` and",
+  "the `prompt`, which names the subject in the source. Set",
+  `\`edit_config.scope\` to one of ${scopes}; the optional`,
+  "`edit_config.target` (at most 500 characters) describes that subject as it",
+  "appears in the source. The source is a MachGen output named in",
+  "`src_task_ids`, or an upload referenced as `@input/<artifact_path>` in",
+  "`src_video_urls`. The output follows the source: set `duration_secs` to",
+  "the source's length rounded up, and omit `num_frames`, `width` and",
+  "`aspect_ratio`. The schema refuses `edit_config` on every other task, as",
+  "MachGen does.",
+  "",
+  ...table(
+    ["Model", "Heights", "Seconds", "fps", "Prompt characters", "Priced"],
+    recastRows
+  ),
+  "",
   "**Priced** lists the task types `computeEstimate` from `@apicity/cost`",
   "prices per output second. An R2V reference video also bills the seconds",
   "MachGen reads from it, after any start offset, so pass their total as",
@@ -271,7 +326,9 @@ const lines = [
   "ignored, so pass `costHints.inputResolution` or both",
   "`costHints.inputWidth` and `costHints.inputHeight`. A sharpen needs the",
   "hint too",
-  "and bills the seconds once. Topaz bills vendor credits that",
+  "and bills the seconds once. A recast bills its output seconds only,",
+  "`duration_secs`, at $0.15 per second; the source is not billed again.",
+  "Topaz bills vendor credits that",
   "depend on the source's frames and resolution, so `computeEstimate` does",
   "not price it; `api.v0.upscale.quote` asks MachGen for the exact price, and",
   "`resolveMachGenUpscaleEstimate` turns that quote into an estimate.",

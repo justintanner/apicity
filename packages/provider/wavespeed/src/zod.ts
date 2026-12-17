@@ -2241,6 +2241,23 @@ export const WaveSpeedWavespeedAiMinimaxH3TextToVideoRequestSchema = z.object({
     ),
 });
 
+// wavespeed-ai/minimax-h3/reference-to-video, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/wavespeed-ai/minimax-h3/reference-to-video,
+// read 2026-12-17). WaveSpeed's open-weights MiniMax H3 R2V route publishes
+// the same Input as the Singularity route above (including the field-doc
+// requirement for at least one reference input), so it shares that shape.
+export const WaveSpeedWavespeedAiMinimaxH3ReferenceToVideoRequestSchema = z
+  .object(
+    WaveSpeedWavespeedAiMinimaxH3SingularityReferenceToVideoRequestSchema.shape
+  )
+  .refine(
+    ({ reference_images, reference_videos, reference_audios }) =>
+      [reference_images, reference_videos, reference_audios].some(
+        (list) => (list?.length ?? 0) > 0
+      ),
+    { message: "Supply at least one reference image, video or audio." }
+  );
+
 // bytedance/seedance-2.5/reference-to-video, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02; output_format added 2026-11-30).
 export const WaveSpeedBytedanceSeedance2p5ReferenceToVideoRequestSchema =

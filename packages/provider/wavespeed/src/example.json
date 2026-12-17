@@ -1474,6 +1474,19 @@
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.wavespeedAi.minimaxH3.referenceToVideo": {
+    "source": "wavespeed/wavespeed-ai-minimax-h3-reference-to-video",
+    "payload": {
+      "prompt": "Picture 1 is a cat. The cat slowly blinks.",
+      "reference_images": [
+        "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+      ],
+      "duration": 3,
+      "resolution": "480p"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.wavespeedAi.minimaxH3.textToVideo": {
     "source": "wavespeed/wavespeed-ai-minimax-h3-text-to-video",
     "payload": {

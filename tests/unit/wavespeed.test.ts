@@ -9405,3 +9405,79 @@ describe("WaveSpeed Wan 3.0 Prime video extend", () => {
     expect(schema.safeParse(seedHigh?.inputs).success).toBe(true);
   });
 });
+
+describe("WaveSpeed Wan 3.0 video extend", () => {
+  const client = createWaveSpeed({ apiKey: "test" });
+  const schema = client.api.v3.alibaba.wan3p0.videoExtend.schema;
+  const prime = client.api.v3.alibaba.wan3p0Prime.videoExtend.schema;
+  const read = (path: string) =>
+    JSON.parse(readFileSync(path, "utf8")) as {
+      model: string;
+      request_schema: {
+        required: string[];
+        additionalProperties: boolean;
+        "x-order-properties": string[];
+      };
+      quotes: { case: string; inputs: Record<string, unknown> }[];
+      unvalidated: { case: string; inputs: Record<string, unknown> }[];
+      rejected: { case: string; inputs: Record<string, unknown> }[];
+    };
+  const evidence = read(
+    "tests/fixtures/wavespeed-evidence/alibaba-wan-3.0-video-extend-2026-12-17.json"
+  );
+  const catalog = evidence.request_schema;
+
+  it("publishes the same input schema as Wan 3.0 Prime, so it reuses its shape", () => {
+    const primeEvidence = read(
+      "tests/fixtures/wavespeed-evidence/alibaba-wan-3.0-prime-video-extend-2026-12-17.json"
+    );
+    expect(evidence.model).toBe("alibaba/wan-3.0/video-extend");
+    expect(primeEvidence.model).toBe("alibaba/wan-3.0-prime/video-extend");
+    expect(catalog).toEqual(primeEvidence.request_schema);
+    expect(schema).not.toBe(prime);
+    expect(z.toJSONSchema(schema)).toEqual(z.toJSONSchema(prime));
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect([...(z.toJSONSchema(schema).required ?? [])].sort()).toEqual(
+      [...catalog.required].sort()
+    );
+  });
+
+  it("accepts every quoted request and refuses what WaveSpeed refused", () => {
+    expect(evidence.quotes).toHaveLength(18);
+    for (const quote of evidence.quotes) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(true);
+    }
+    expect(evidence.rejected.map(({ case: label }) => label)).toEqual([
+      "off-enum resolution 4k",
+      "duration 1",
+      "duration 31",
+      "duration 2.5",
+    ]);
+    for (const quote of evidence.rejected) {
+      expect(schema.safeParse(quote.inputs).success, quote.case).toBe(false);
+    }
+  });
+
+  it("handles what the quote prices without checking", () => {
+    // The quote only validates its price inputs (duration and resolution), so
+    // it priced missing video/prompt, an empty body, an unknown direction
+    // field and unbounded integer seeds.
+    expect(evidence.unvalidated.map(({ case: label }) => label)).toEqual([
+      "no video",
+      "no prompt",
+      "empty body",
+      "unknown field direction",
+      "seed -2",
+      "seed 2147483648",
+    ]);
+    const [noVideo, noPrompt, empty, unknown, seedNeg, seedHigh] =
+      evidence.unvalidated;
+    expect(schema.safeParse(noVideo?.inputs).success).toBe(false);
+    expect(schema.safeParse(noPrompt?.inputs).success).toBe(false);
+    expect(schema.safeParse(empty?.inputs).success).toBe(false);
+    expect(catalog.additionalProperties).toBe(false);
+    expect(schema.parse(unknown?.inputs)).not.toHaveProperty("direction");
+    expect(schema.safeParse(seedNeg?.inputs).success).toBe(true);
+    expect(schema.safeParse(seedHigh?.inputs).success).toBe(true);
+  });
+});

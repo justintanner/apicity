@@ -1488,6 +1488,13 @@ export const WaveSpeedAlibabaWan3p0PrimeVideoExtendRequestSchema = z.object({
     .describe("Random seed; -1 picks a random one."),
 });
 
+// alibaba/wan-3.0/video-extend publishes the same Input as
+// alibaba/wan-3.0-prime/video-extend (/center/default/api/v1/model_schema,
+// read 2026-12-17), so it reuses that shape.
+export const WaveSpeedAlibabaWan3p0VideoExtendRequestSchema = z.object(
+  WaveSpeedAlibabaWan3p0PrimeVideoExtendRequestSchema.shape
+);
+
 // alibaba/wan-3.0/reference-to-video, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02).
 export const WaveSpeedAlibabaWan3p0ReferenceToVideoRequestSchema = z.object({

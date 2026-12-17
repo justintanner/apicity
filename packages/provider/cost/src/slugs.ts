@@ -1323,6 +1323,7 @@ export const MODEL_SLUGS = {
     // pixverse/v7/reference-to-video.
     "pixverse/pixverse-v7/reference-to-video": "pixv7",
     "alibaba/wan-3.0/video-edit": "wan3p0",
+    "alibaba/wan-3.0/video-extend": "wan3p0",
     "alibaba/wan-3.0-prime/video-edit": "wan3p0p",
     "alibaba/wan-3.0-prime/video-extend": "wan3p0p",
     "alibaba/wan-3.0/reference-to-video": "wan3p0",
@@ -2702,6 +2703,7 @@ export const MODEL_DISPLAY = {
     "pixverse/pixverse-v7/image-to-video": "PixVerse V7",
     "pixverse/pixverse-v7/reference-to-video": "PixVerse V7",
     "alibaba/wan-3.0/video-edit": "Wan 3.0 Edit",
+    "alibaba/wan-3.0/video-extend": "Wan 3.0 Extend",
     "alibaba/wan-3.0-prime/video-edit": "Wan 3.0 Edit",
     "alibaba/wan-3.0-prime/video-extend": "Wan 3.0 Prime Extend",
     "alibaba/wan-3.0/reference-to-video": "Wan 3.0",

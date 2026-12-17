@@ -211,6 +211,12 @@ describe("MODEL_SLUGS", () => {
     expect(MODEL_DISPLAY.wavespeed["alibaba/wan-3.0-prime/video-extend"]).toBe(
       "Wan 3.0 Prime Extend"
     );
+    expect(MODEL_SLUGS.wavespeed["alibaba/wan-3.0/video-extend"]).toBe(
+      MODEL_SLUGS.wavespeed["alibaba/wan-3.0/text-to-video"]
+    );
+    expect(MODEL_DISPLAY.wavespeed["alibaba/wan-3.0/video-extend"]).toBe(
+      "Wan 3.0 Extend"
+    );
     expect(MODEL_SLUGS.wavespeed["alibaba/happywan/motion-control"]).toBe(
       MODEL_SLUGS.kie["happywan/video"]
     );

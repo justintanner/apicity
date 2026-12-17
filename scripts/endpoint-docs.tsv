@@ -62,6 +62,7 @@ wavespeed	api.v3.google.geminiOmni1p1Flash.videoEdit	POST	https://api.wavespeed.
 wavespeed	api.v3.minimax.h3.referenceToVideo	POST	https://api.wavespeed.ai/api/v3/minimax/h3/reference-to-video	https://wavespeed.ai/models/minimax/h3/reference-to-video
 wavespeed	api.v3.wavespeedAi.minimaxH3.videoEdit	POST	https://api.wavespeed.ai/api/v3/wavespeed-ai/minimax-h3/video-edit	https://wavespeed.ai/models/wavespeed-ai/minimax-h3/video-edit
 wavespeed	api.v3.wavespeedAi.minimaxH3.imageToVideo	POST	https://api.wavespeed.ai/api/v3/wavespeed-ai/minimax-h3/image-to-video	https://wavespeed.ai/models/wavespeed-ai/minimax-h3/image-to-video
+wavespeed	api.v3.wavespeedAi.minimaxH3.textToVideo	POST	https://api.wavespeed.ai/api/v3/wavespeed-ai/minimax-h3/text-to-video	https://wavespeed.ai/models/wavespeed-ai/minimax-h3/text-to-video
 wavespeed	api.v3.wavespeedAi.minimaxH3Singularity.imageToVideo	POST	https://api.wavespeed.ai/api/v3/wavespeed-ai/minimax-h3-singularity/image-to-video	https://wavespeed.ai/models/wavespeed-ai/minimax-h3-singularity/image-to-video
 wavespeed	api.v3.bytedance.seedance2p5.referenceToVideo	POST	https://api.wavespeed.ai/api/v3/bytedance/seedance-2.5/reference-to-video	https://wavespeed.ai/models/bytedance/seedance-2.5/reference-to-video
 wavespeed	api.v3.alibaba.happyhorse1p0.videoEdit	POST	https://api.wavespeed.ai/api/v3/alibaba/happyhorse-1.0/video-edit	https://wavespeed.ai/models/alibaba/happyhorse-1.0/video-edit

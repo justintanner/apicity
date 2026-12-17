@@ -1606,6 +1606,27 @@ export const wavespeed: Record<string, ModelPricing> = {
     rates: { "480p": 0.04, "540p": 0.06, "768p": 0.08, "1080p": 0.16 },
     source: source("wavespeed-ai/minimax-h3/image-to-video", "2026-12-17"),
   },
+  // base_price 80000 micros, min_price 40000, discount_rate 50 on 2026-12-17
+  // (formula_shape ac7f16e0e99b8326, price inputs duration and resolution;
+  // the same shape and list rates as the image-to-video sibling above). Its
+  // llms.txt bills the requested duration (3-15 s, default 5) at list
+  // 0.04/0.06/0.08/0.16 USD/s for 480p/540p/768p/1080p (default 768p 5 s =
+  // 0.40 USD; 480p 3 s = 0.12 USD; 1080p 15 s = 2.40 USD); aspect_ratio,
+  // enable_prompt_expansion and seed add no separate charge. All 52 free
+  // quotes the same day agree across 480p/540p/768p/1080p, 3-15 s, omitted
+  // defaults, all seven aspect ratios and optionals (payable is 50% of list
+  // with no published end date, so the table keeps the list); off-enum
+  // resolutions and durations are refused.
+  "wavespeed-ai/minimax-h3/text-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: requestedSeconds(5),
+    select: [
+      { name: "resolution", pick: (p) => asString(p.resolution) ?? "768p" },
+    ],
+    rates: { "480p": 0.04, "540p": 0.06, "768p": 0.08, "1080p": 0.16 },
+    source: source("wavespeed-ai/minimax-h3/text-to-video", "2026-12-17"),
+  },
   // base_price 360000 micros, discount_rate 100 on 2026-11-02. The formula
   // is the text-to-video one; reference images and audio add nothing:
   //   {"total_price": ($scale := (resolution = "4k" ? 10 :

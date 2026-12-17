@@ -138,6 +138,7 @@ import type {
   WaveSpeedSkyworkAiSkyreelsV4ReferenceToVideoRequest,
   WaveSpeedWavespeedAiMinimaxH3SingularityImageToVideoRequest,
   WaveSpeedWavespeedAiMinimaxH3ImageToVideoRequest,
+  WaveSpeedWavespeedAiMinimaxH3TextToVideoRequest,
   WaveSpeedWavespeedAiMinimaxH3VideoEditRequest,
   WaveSpeedXAiGrokImagineImageV2p0TextToImageRequest,
   WaveSpeedXAiGrokImagineVideoV1p5ImageToVideoRequest,
@@ -278,6 +279,7 @@ import {
   WaveSpeedSkyworkAiSkyreelsV4ReferenceToVideoRequestSchema,
   WaveSpeedWavespeedAiMinimaxH3SingularityImageToVideoRequestSchema,
   WaveSpeedWavespeedAiMinimaxH3ImageToVideoRequestSchema,
+  WaveSpeedWavespeedAiMinimaxH3TextToVideoRequestSchema,
   WaveSpeedWavespeedAiMinimaxH3VideoEditRequestSchema,
   WaveSpeedXAiGrokImagineImageV2p0TextToImageRequestSchema,
   WaveSpeedXAiGrokImagineVideoV1p5ImageToVideoRequestSchema,
@@ -1991,6 +1993,24 @@ export function createWaveSpeed(
               },
               {
                 schema: WaveSpeedWavespeedAiMinimaxH3ImageToVideoRequestSchema,
+              }
+            ),
+            // POST https://api.wavespeed.ai/api/v3/wavespeed-ai/minimax-h3/text-to-video
+            // Docs: https://wavespeed.ai/models/wavespeed-ai/minimax-h3/text-to-video
+            textToVideo: Object.assign(
+              async (
+                body: WaveSpeedWavespeedAiMinimaxH3TextToVideoRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/wavespeed-ai/minimax-h3/text-to-video",
+                  body,
+                  signal
+                );
+              },
+              {
+                schema: WaveSpeedWavespeedAiMinimaxH3TextToVideoRequestSchema,
               }
             ),
           },

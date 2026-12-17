@@ -49,6 +49,10 @@ export const MACHGEN_VIDEO_MODEL_TASK_TYPES = {
   // R2V, T2V on 2026-11-25), absent from /docs/models. F2F is not a
   // generate task type.
   "Seedance-2.5-Flash": ["T2V", "I2V", "R2V"],
+  // Kling 4.0 (https://www.machgen.ai/docs/rest_api/models/kling). This
+  // account's GET /api/v0/models also lists T2V and R2V on 2026-12-17; only
+  // I2V is wired and priced so far.
+  "Kling-v4": ["I2V"],
   "Topaz-Video-Precision": ["UPSCALE"],
   "Topaz-Video-Precision-Animation": ["UPSCALE"],
   "Topaz-Video-Generative": ["UPSCALE"],
@@ -81,6 +85,13 @@ export interface MachGenVideoGrid {
   startOffset?: boolean;
   /** R2V: accepted `reference_video_operation` values. */
   operations?: readonly ("reference" | "edit" | "extend")[];
+  /** Accepted `fps` values, where MachGen checks them. */
+  fps?: readonly number[];
+  /**
+   * The prompt limit in code points: `ascii` characters, or `nonAscii` ones
+   * (code point above 127), shared in proportion in a mixed prompt.
+   */
+  promptChars?: { ascii: number; nonAscii: number };
 }
 
 /** UPSCALE target heights (the output's short edge) and engines per model. */
@@ -464,6 +475,22 @@ export const MACHGEN_VIDEO_GRIDS: Readonly<
       aspectRatios: ADAPTIVE,
     },
   },
+  // GET /api/v0/models and MachGen's 400s, 2026-12-17
+  // (tests/fixtures/machgen-evidence/machgen-kling-v4-i2v-2026-12-17.json).
+  // The ratio comes from the image. MachGen's docs and the web app's
+  // capability contract allow an end frame alone or both ends. Prompts take
+  // 26,000 ASCII or 11,000 other characters.
+  "Kling-v4": {
+    I2V: {
+      heights: [720, 1080, 2160],
+      durations: [-1, ...secs(3, 30)],
+      aspectRatios: [],
+      endFrame: true,
+      loneEndFrame: true,
+      fps: [24],
+      promptChars: { ascii: 26000, nonAscii: 11000 },
+    },
+  },
 };
 
 // UPSCALE target heights, read from 400s of MachGen's upscale quote, and the
@@ -559,6 +586,12 @@ export const MachGenVideoConfigSchema = z.object({
   element_handles: z.array(z.string()).max(3).optional(),
   // Kling-v3 only.
   negative_prompt: z.string().optional(),
+  // Kling-v4: HDR at 1080p and 2160p only, per MachGen's docs. MachGen
+  // answers 403 "not available for your account" to accounts without HDR
+  // access (this one, on 2026-12-17). Omitted means sdr.
+  dynamic_range: z.enum(["sdr", "hdr"]).optional(),
+  // Kling-v4: true returns only the watermarked video.
+  watermark: z.boolean().optional(),
 });
 
 // Engine and tuning knobs for UPSCALE; Topaz takes model-specific knobs
@@ -1363,6 +1396,31 @@ export const MachGenGenerateRequestSchema = z
           ? `${model} does not support configurable aspect_ratio for ${task}`
           : `${model} does not support ${task} aspect_ratio='${aspect_ratio}'; allowed aspect ratios: ${list(grid.aspectRatios)}`
       );
+    const requestedFps = req.video_config.fps;
+    if (
+      requestedFps !== undefined &&
+      grid.fps &&
+      !grid.fps.includes(requestedFps)
+    )
+      issue(
+        ["video_config", "fps"],
+        `${model} ${task} does not support fps=${requestedFps}; allowed frame rates: ${list(grid.fps)}`
+      );
+    if (grid.promptChars) {
+      // ascii / limit + other / limit <= 1, in integers. MachGen counts code
+      // points and treats any above 127 as non-ASCII.
+      const { ascii, nonAscii } = grid.promptChars;
+      let plain = 0;
+      let other = 0;
+      for (const char of req.prompt)
+        if (char.codePointAt(0)! > 127) other++;
+        else plain++;
+      if (plain * nonAscii + other * ascii > ascii * nonAscii)
+        issue(
+          ["prompt"],
+          `Prompt exceeds the combined character limit: ${model} ${task} takes ${ascii} ASCII or ${nonAscii} other characters, shared in proportion`
+        );
+    }
     // An edit matches the source's length, so MachGen ignores duration_secs.
     if (
       duration_secs !== undefined &&

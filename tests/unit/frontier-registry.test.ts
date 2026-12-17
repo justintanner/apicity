@@ -472,6 +472,7 @@ const MACHGEN_IDS: Readonly<Record<string, string>> = {
   "Dreamina Seedance 2.5": "Seedance-2.5",
   "Dreamina Seedance 2.0": "Seedance-2.0",
   "Gemini Omni Flash 1.2": "Gemini-Omni-1.2-Flash",
+  "Kling 4.0": "Kling-v4",
 };
 
 /** The MachGen image ids per frontier model, on the same generate call. */
@@ -2271,6 +2272,7 @@ describe("frontier video snapshots", () => {
         "Dreamina Seedance 2.5",
         "Dreamina Seedance 2.0",
         "MiniMax H3 (768p)",
+        "Kling 4.0",
       ]),
     });
     expect(machgenRows(r2v.endpointMap)).toEqual({
@@ -2354,6 +2356,10 @@ describe("frontier video snapshots", () => {
     expect(refused("r2v", "Seedance-2.5-Flash")).toBe(false);
     // No edit operation on its R2V surface.
     expect(refused("v2v", "Seedance-2.5-Flash")).toBe(true);
+    // Kling 4.0 runs I2V only so far.
+    expect(refused("i2v", "Kling-v4")).toBe(false);
+    expect(refused("t2v", "Kling-v4")).toBe(true);
+    expect(refused("r2v", "Kling-v4")).toBe(true);
     expect(refused("v2v", "Seedance-2.0")).toBe(true);
     expect(refused("v2v", "Alibaba-Wan-3.0")).toBe(true);
     expect(refused("t2i", "MiniMax-H3")).toBe(true);

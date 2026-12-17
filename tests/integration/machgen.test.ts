@@ -14,6 +14,7 @@ import {
 } from "@apicity/machgen";
 import { setupPolly, teardownPolly } from "../harness";
 import {
+  CAT,
   machgenPayload,
   MACHGEN_CASES,
   MACHGEN_REF_VIDEO,
@@ -122,6 +123,39 @@ const seedance2160Evidence = JSON.parse(
   modelList: { heights: Record<string, Record<string, number[]>> };
 };
 
+// Kling-v4 I2V from this account's model list, MachGen's 400s and 403s, the
+// pricebook and the web app's contract on 2026-12-17.
+const klingV4Evidence = JSON.parse(
+  readFileSync(
+    "tests/fixtures/machgen-evidence/machgen-kling-v4-i2v-2026-12-17.json",
+    { encoding: "utf8" }
+  )
+) as Pick<typeof evidence, "grids" | "taskTypes"> & {
+  fps: number[];
+  promptChars: { ascii: number; nonAscii: number };
+  modelList: {
+    surfaces: string[];
+    i2v: {
+      heights: number[];
+      durations: number[];
+      aspect_ratios: string[];
+      supports_last_frame: boolean;
+      max_prompt_chars: number;
+    };
+  };
+  wallet: {
+    before: { balance_micros: number };
+    after: { balance_micros: number };
+  };
+  probes: Array<{
+    label: string;
+    request: Record<string, unknown>;
+    promptRuns?: Array<[string, number]>;
+    status: number;
+    response: string;
+  }>;
+};
+
 // SHARPEN rules and heights from MachGen's quote on 2026-10-31.
 const sharpenEvidence = JSON.parse(
   readFileSync(
@@ -193,6 +227,7 @@ describe("MachGen", () => {
       ...geminiOmniEvidence.grids,
       ...seedanceFlashEvidence.grids,
       ...seedance2160Evidence.grids,
+      ...klingV4Evidence.grids,
     };
     // Each Turbo 400 names the grid the fixture pins.
     for (const probe of turboEvidence.probes)
@@ -262,11 +297,16 @@ describe("MachGen", () => {
       "Alibaba-Wan-3.0",
       "Gemini-Omni-1.2-Flash",
       "Seedance-2.5-Flash",
+      "Kling-v4",
     ]);
     const loneEndFrame = Object.entries(MACHGEN_VIDEO_GRIDS)
       .filter(([, grid]) => grid.I2V?.loneEndFrame)
       .map(([model]) => model);
-    expect(loneEndFrame).toEqual(["MiniMax-H3", "MiniMax-H3-Turbo"]);
+    expect(loneEndFrame).toEqual([
+      "MiniMax-H3",
+      "MiniMax-H3-Turbo",
+      "Kling-v4",
+    ]);
     const r2v = Object.entries(MACHGEN_VIDEO_MODEL_TASK_TYPES)
       .filter(([, tasks]) => (tasks as readonly string[]).includes("R2V"))
       .map(([model]) => model);
@@ -697,6 +737,145 @@ describe("MachGen", () => {
       "This endpoint prices video upscale and sharpen requests only"
     );
     expect(probe("q-task-d1").endpoint).toBe("/api/v0/upscale/quote");
+  });
+  it("restates MachGen's Kling-v4 I2V rules", () => {
+    const kling = MACHGEN_VIDEO_GRIDS["Kling-v4"]!.I2V!;
+    const list = klingV4Evidence.modelList.i2v;
+    expect(MACHGEN_VIDEO_MODEL_TASK_TYPES["Kling-v4"]).toEqual(
+      klingV4Evidence.taskTypes["Kling-v4"]
+    );
+    expect(klingV4Evidence.modelList.surfaces).toEqual(["I2V", "R2V", "T2V"]);
+    expect(kling.heights).toEqual(list.heights);
+    expect(kling.durations).toEqual(list.durations);
+    expect(kling.aspectRatios).toEqual(list.aspect_ratios);
+    expect(list.supports_last_frame).toBe(true);
+    expect(kling).toMatchObject({
+      endFrame: true,
+      loneEndFrame: true,
+      fps: klingV4Evidence.fps,
+      promptChars: klingV4Evidence.promptChars,
+    });
+    expect(kling.promptChars!.ascii).toBe(list.max_prompt_chars);
+    // Each probe paired the value under test with an off-grid height or
+    // duration_secs 999. MachGen accepted none, so the wallet did not move.
+    expect(klingV4Evidence.wallet.after.balance_micros).toBe(
+      klingV4Evidence.wallet.before.balance_micros
+    );
+    const probe = (label: string) => {
+      const found = klingV4Evidence.probes.find((p) => p.label === label);
+      expect(found, label).toBeDefined();
+      return found!;
+    };
+    // MachGen lists allowed values in brackets; the schema's list has none.
+    const said = (label: string) => probe(label).response.replace(/[[\]]/g, "");
+    const issuesOf = (label: string) => {
+      const { request, promptRuns } = probe(label);
+      const result = MachGenGenerateRequestSchema.safeParse({
+        ...request,
+        prompt: promptRuns
+          ? promptRuns.map(([char, count]) => char.repeat(count)).join("")
+          : request.prompt,
+      });
+      return result.success
+        ? []
+        : result.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`);
+    };
+    expect(klingV4Evidence.probes).toHaveLength(21);
+    for (const p of klingV4Evidence.probes)
+      expect([400, 403], p.label).toContain(p.status);
+    const d999 = `video_config.duration_secs: ${said("i2v-h720-d999")}`;
+    // MachGen reports its first failing check; the schema reports each rule.
+    expect(issuesOf("i2v-h999-d999")).toEqual([
+      `video_config.height: ${said("i2v-h999-d999")}`,
+      d999,
+    ]);
+    expect(issuesOf("i2v-h720-d2")).toEqual([
+      `video_config.duration_secs: ${said("i2v-h720-d2")}`,
+    ]);
+    for (const label of [
+      "i2v-h720-d999",
+      "i2v-h2160-d999",
+      // MachGen does not check audio before the duration.
+      "i2v-h720-audio-d999",
+      // Within the prompt limit: 26,000 ASCII, 11,000 non-ASCII code points
+      // (emoji included), or 13,000 and 5,500 together.
+      "i2v-prompt-a26000-d999",
+      "i2v-prompt-e11000-d999",
+      "i2v-prompt-a13000-e5500-d999",
+      "i2v-prompt-emoji11000-d999",
+    ]) {
+      expect(said(label), label).toBe(said("i2v-h720-d999"));
+      expect(issuesOf(label), label).toEqual([d999]);
+    }
+    for (const label of ["i2v-h720-ar16x9-d999", "i2v-h720-adaptive-d999"])
+      expect(issuesOf(label), label).toEqual([
+        `video_config.aspect_ratio: ${said(label)}`,
+        d999,
+      ]);
+    expect(issuesOf("i2v-h720-fps30-d999")).toEqual([
+      `video_config.fps: ${said("i2v-h720-fps30-d999")}`,
+      d999,
+    ]);
+    for (const label of [
+      "i2v-prompt26001-d999",
+      "i2v-prompt-e11001-d999",
+      "i2v-prompt-a13001-e5500-d999",
+      "i2v-prompt-emoji11001-d999",
+    ]) {
+      expect(said(label), label).toBe(
+        "Prompt exceeds the combined character limit"
+      );
+      const [prompt, ...rest] = issuesOf(label);
+      expect(prompt, label).toMatch(
+        /^prompt: Prompt exceeds the combined character limit: /
+      );
+      expect(rest, label).toEqual([d999]);
+    }
+    expect(issuesOf("i2v-3img-d999")).toEqual([
+      `src_image_urls: ${said("i2v-3img-d999")}`,
+      d999,
+    ]);
+    // MachGen checks a missing image after the duration; the schema still
+    // names it.
+    expect(said("i2v-0img-d999")).toBe(said("i2v-h720-d999"));
+    expect(issuesOf("i2v-0img-d999")).toEqual([
+      d999,
+      "src_image_urls: Kling-v4 I2V accepts one source image, or two to pin a start and end frame; got 0",
+    ]);
+    // HDR is gated per account, so the schema accepts it as documented.
+    for (const label of ["i2v-h720-hdr-d999", "i2v-h1080-hdr-d999"]) {
+      expect(probe(label).status, label).toBe(403);
+      expect(said(label), label).toBe(
+        "Kling-v4 with dynamic_range='hdr' is not available for your account."
+      );
+      expect(issuesOf(label), label).toEqual([d999]);
+    }
+    // MachGen did not refuse an unknown dynamic range before the duration;
+    // its docs allow only sdr and hdr. The field error skips the grid checks.
+    expect(said("i2v-h720-dr-bogus-d999")).toBe(said("i2v-h720-d999"));
+    const [range, ...others] = issuesOf("i2v-h720-dr-bogus-d999");
+    expect(range).toMatch(/^video_config\.dynamic_range: /);
+    expect(others).toEqual([]);
+    // Both frame forms pass; MachGen checks them only on an accepted request.
+    const frames = probe("i2v-h720-d999").request;
+    const valid = {
+      ...frames,
+      video_config: { height: 720, duration_secs: 3 },
+    };
+    expect(MachGenGenerateRequestSchema.safeParse(valid).success).toBe(true);
+    expect(
+      MachGenGenerateRequestSchema.safeParse({
+        ...valid,
+        keyframe_indices: [-1],
+      }).success
+    ).toBe(true);
+    expect(
+      MachGenGenerateRequestSchema.safeParse({
+        ...valid,
+        src_image_urls: [CAT, CAT],
+        keyframe_indices: [0, -1],
+      }).success
+    ).toBe(true);
   });
   it("keeps MachGen's 9-image ceiling on every video task", () => {
     const image = machgenPayload(0, "I2V").src_image_urls![0]!;

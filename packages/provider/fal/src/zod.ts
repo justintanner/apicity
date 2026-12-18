@@ -10789,7 +10789,10 @@ const FalKreaV3EditRegionSchema = z.object({
 });
 
 // Pinned to the live queue OpenAPI read on 2026-10-29
-// (sha256 5fc40fc471b2be4960ee54eed8fd5993545f9d41096dbe9d83ef61518a74e913). Field order follows x-fal-order-properties.
+// (sha256 5fc40fc471b2be4960ee54eed8fd5993545f9d41096dbe9d83ef61518a74e913)
+// and re-read on 2026-12-18 (card pricingInfoOverride + llms.txt; `model` and
+// `low` are retained for backwards compatibility — the live runtime still
+// accepts `low`). Field order follows x-fal-order-properties.
 // Docs: https://fal.ai/models/krea/v3/edit/api
 export const FalKreaV3EditRequestSchema = z.object({
   prompt: z
@@ -10845,7 +10848,7 @@ export const FalKreaV3EditRequestSchema = z.object({
     .enum(["low", "medium", "high", "ultra"])
     .default("medium")
     .describe(
-      "How much effort the harness spends reasoning about the given editing task. Higher reasoning effort means slower generation time. high plans the edit with segmentation, web search and reference photos, keeps unedited areas of a single input image, corrects required text, and bills a flat $0.125 (5 megapixels) more per request. low and medium bill $0.025 per megapixel of the output plus each reference (references larger than the output count as the output size). ultra generates at 2K with Krea's ultra thinking mode, ignores image_size and negative_prompt, and bills a flat price by reference count: $0.27 for 1, $0.30 for 2, $0.32 for 3, $0.35 for 4, plus $0.0275 per reference past 4."
+      "How much effort the prompt expander spends reasoning about the given editing task. Higher reasoning effort means slower generation time. medium is Krea's fast mode, high is Krea's high mode, and ultra is Krea's ultra mode (low is retained for backwards compatibility). Output costs $0.03 at 1K and $0.06 above 1K, plus $0.02 at 1K and $0.07 above 1K per reference image. high adds $0.02. ultra adds $0.20, always bills the output at $0.06, and charges $0.07 for each of the first four reference images and $0.02 for each reference past four, at any size."
     ),
   negative_prompt: z
     .string()
@@ -10901,7 +10904,10 @@ const FalKreaV3TextToImageImageSizeSchema = z.object({
 });
 
 // Pinned to the live queue OpenAPI read on 2026-10-29
-// (sha256 347a03eddc1f1385a22e32ea9d6f6217e970da6890d8a630978fbb19cc24ff42).
+// (sha256 347a03eddc1f1385a22e32ea9d6f6217e970da6890d8a630978fbb19cc24ff42)
+// and widened on 2026-12-18 to include `high` after the per-image card
+// published its +$0.02 rate (confirmed live; `model` and `low` are retained
+// for backwards compatibility — the live runtime still accepts `low`).
 // Field order follows x-fal-order-properties. Leaf under krea.v3; the edit
 // child owns the scaffold.
 // Docs: https://fal.ai/models/krea/v3/text-to-image/api
@@ -10933,10 +10939,10 @@ export const FalKreaV3TextToImageRequestSchema = z.object({
       "Output size, rounded up to multiples of 16, at most 4,220,160 total pixels (1680×2512). auto lets the prompt expander pick the aspect ratio at about 2048×2048."
     ),
   reasoning_level: z
-    .enum(["low", "medium"])
+    .enum(["low", "medium", "high"])
     .default("medium")
     .describe(
-      "How much effort the harness spends reasoning about the given prompt. Higher reasoning effort means slower generation time. Both levels bill $0.025 per output megapixel."
+      "How much effort the prompt expander spends reasoning about the given prompt. Higher reasoning effort means slower generation time. medium is Krea's fast mode and high is Krea's high mode (low is retained for backwards compatibility). Output costs $0.03 at 1K and $0.06 above 1K per image; high adds $0.02 per image."
     ),
   negative_prompt: z
     .string()

@@ -60,7 +60,7 @@ describe("Krea 3 edit contract", () => {
       "Output size, rounded up to multiples of 16, at most 4,220,160 total pixels (1680×2512). auto lets the prompt expander pick the aspect ratio at about 2048×2048."
     );
     expect(schema.shape.reasoning_level.description).toBe(
-      "How much effort the harness spends reasoning about the given editing task. Higher reasoning effort means slower generation time. high plans the edit with segmentation, web search and reference photos, keeps unedited areas of a single input image, corrects required text, and bills a flat $0.125 (5 megapixels) more per request. low and medium bill $0.025 per megapixel of the output plus each reference (references larger than the output count as the output size). ultra generates at 2K with Krea's ultra thinking mode, ignores image_size and negative_prompt, and bills a flat price by reference count: $0.27 for 1, $0.30 for 2, $0.32 for 3, $0.35 for 4, plus $0.0275 per reference past 4."
+      "How much effort the prompt expander spends reasoning about the given editing task. Higher reasoning effort means slower generation time. medium is Krea's fast mode, high is Krea's high mode, and ultra is Krea's ultra mode (low is retained for backwards compatibility). Output costs $0.03 at 1K and $0.06 above 1K, plus $0.02 at 1K and $0.07 above 1K per reference image. high adds $0.02. ultra adds $0.20, always bills the output at $0.06, and charges $0.07 for each of the first four reference images and $0.02 for each reference past four, at any size."
     );
     expect(schema.shape.negative_prompt.description).toBe(
       "What to keep out of the image. Used by berry only."
@@ -184,15 +184,61 @@ describe("Krea 3 edit contract", () => {
     expect(accepts({ image_size: { width: 14143, height: 1 } })).toBe(false);
   });
 
-  it("prices high, ultra, and a fractional output, and leaves auto unpriced", () => {
-    const high = computeEstimate({
+  it("prices 1K, above-1K, high, and ultra tiers, and leaves auto unpriced", () => {
+    const low1k = computeEstimate({
+      provider: "fal",
+      endpoint,
+      payload: recorded,
+    });
+    expect(low1k.usd).toBeCloseTo(0.05, 8);
+    expect(low1k.breakdown).toMatchObject({
+      units: 1,
+      unit: "images",
+      perUnitUsd: 0.03,
+      extraUsd: 0.02,
+    });
+    expect(low1k.warnings).toEqual([]);
+
+    const high1k = computeEstimate({
       provider: "fal",
       endpoint,
       payload: { ...recorded, reasoning_level: "high" },
     });
-    expect(high.usd).toBeCloseTo(0.175, 8);
+    expect(high1k.usd).toBeCloseTo(0.07, 8);
+    expect(high1k.warnings).toEqual([]);
 
-    const ultra = computeEstimate({
+    const above1k = computeEstimate({
+      provider: "fal",
+      endpoint,
+      payload: {
+        ...recorded,
+        reasoning_level: "medium",
+        image_size: { width: 2048, height: 2048 },
+        image_urls: ["https://example.com/a.jpg", "https://example.com/b.jpg"],
+      },
+    });
+    expect(above1k.usd).toBeCloseTo(0.2, 8);
+    expect(above1k.breakdown).toMatchObject({
+      units: 1,
+      unit: "images",
+      perUnitUsd: 0.06,
+      extraUsd: 0.14,
+    });
+    expect(above1k.warnings).toEqual([]);
+
+    const highAbove1k = computeEstimate({
+      provider: "fal",
+      endpoint,
+      payload: {
+        ...recorded,
+        reasoning_level: "high",
+        image_size: { width: 1025, height: 1024 },
+      },
+    });
+    expect(highAbove1k.usd).toBeCloseTo(0.15, 8);
+    expect(highAbove1k.warnings).toEqual([]);
+
+    const ultra1 = computeEstimate({
       provider: "fal",
       endpoint,
       payload: {
@@ -201,10 +247,30 @@ describe("Krea 3 edit contract", () => {
         image_size: "auto",
       },
     });
-    expect(ultra.usd).toBeCloseTo(0.27, 8);
-    expect(ultra.warnings).toEqual([]);
+    expect(ultra1.usd).toBeCloseTo(0.33, 8);
+    expect(ultra1.breakdown).toMatchObject({
+      units: 1,
+      unit: "images",
+      perUnitUsd: 0.06,
+      extraUsd: 0.27,
+    });
+    expect(ultra1.warnings).toEqual([]);
 
-    const five = computeEstimate({
+    const ultra4 = computeEstimate({
+      provider: "fal",
+      endpoint,
+      payload: {
+        image_urls: Array.from(
+          { length: 4 },
+          () => "https://example.com/a.png"
+        ),
+        reasoning_level: "ultra",
+      },
+    });
+    expect(ultra4.usd).toBeCloseTo(0.54, 8);
+    expect(ultra4.warnings).toEqual([]);
+
+    const ultra5 = computeEstimate({
       provider: "fal",
       endpoint,
       payload: {
@@ -215,9 +281,10 @@ describe("Krea 3 edit contract", () => {
         reasoning_level: "ultra",
       },
     });
-    expect(five.usd).toBeCloseTo(0.3775, 8);
+    expect(ultra5.usd).toBeCloseTo(0.56, 8);
+    expect(ultra5.warnings).toEqual([]);
 
-    const fractional = computeEstimate({
+    const below1k = computeEstimate({
       provider: "fal",
       endpoint,
       payload: {
@@ -225,8 +292,8 @@ describe("Krea 3 edit contract", () => {
         image_size: { width: 768, height: 1024 },
       },
     });
-    expect(fractional.usd).toBeCloseTo(0.0375, 8);
-    expect(fractional.warnings[0]).toContain("0.75 megapixels");
+    expect(below1k.usd).toBeCloseTo(0.05, 8);
+    expect(below1k.warnings).toEqual([]);
 
     const auto = computeEstimate({
       provider: "fal",
@@ -242,7 +309,7 @@ describe("Krea 3 edit contract", () => {
     expect(FAL_DYNAMIC_PRICING_ENDPOINTS).not.toContain(endpoint);
     expect(falPricing[endpoint]?.source).toEqual({
       url: "https://fal.ai/models/krea/v3/edit",
-      asOf: "2026-10-29",
+      asOf: "2026-12-18",
     });
     expect((MODEL_SLUGS.fal as Record<string, string>)[endpoint]).toBe("krea3");
     expect((MODEL_DISPLAY.fal as Record<string, string>)[endpoint]).toBe(

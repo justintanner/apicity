@@ -1,0 +1,1122 @@
+{
+  "capturedAt": "2026-12-18",
+  "source": "This account's GET https://api.machgen.ai/api/v0/models (max_image_outputs and max_native_images on T2I and I2I of all 10 wrapped image models) and 54 free POST /api/v0/generate (and /api/v0/upscale/quote) probes paired with guaranteed-400 fields (54 answered 400, 0 accepted, wallet unchanged at 9,797,915 micros), plus https://www.machgen.ai/llms-full.txt, all read 2026-12-18.",
+  "wallet": {
+    "before": {
+      "balance_micros": 9797915
+    },
+    "after": {
+      "balance_micros": 9797915
+    }
+  },
+  "modelList": {
+    "GPT-Image-2": {
+      "I2I": {
+        "max_image_outputs": 10,
+        "max_native_images": 1
+      },
+      "T2I": {
+        "max_image_outputs": 10,
+        "max_native_images": 1
+      }
+    },
+    "GPT-Image-2.5-Sunburst": {
+      "I2I": {
+        "max_image_outputs": 10,
+        "max_native_images": 1
+      },
+      "T2I": {
+        "max_image_outputs": 10,
+        "max_native_images": 1
+      }
+    },
+    "GPT-Image-2.5-Flare": {
+      "I2I": {
+        "max_image_outputs": 10,
+        "max_native_images": 1
+      },
+      "T2I": {
+        "max_image_outputs": 10,
+        "max_native_images": 1
+      }
+    },
+    "GPT-Image-2.6-Sunburst": {
+      "I2I": {
+        "max_image_outputs": 10,
+        "max_native_images": 1
+      },
+      "T2I": {
+        "max_image_outputs": 10,
+        "max_native_images": 1
+      }
+    },
+    "GPT-Image-2.6-Flare": {
+      "I2I": {
+        "max_image_outputs": 10,
+        "max_native_images": 1
+      },
+      "T2I": {
+        "max_image_outputs": 10,
+        "max_native_images": 1
+      }
+    },
+    "Nano-Banana-2": {
+      "I2I": {
+        "max_image_outputs": 1,
+        "max_native_images": 1
+      },
+      "T2I": {
+        "max_image_outputs": 1,
+        "max_native_images": 1
+      }
+    },
+    "Nano-Banana-2.1": {
+      "I2I": {
+        "max_image_outputs": 1,
+        "max_native_images": 1
+      },
+      "T2I": {
+        "max_image_outputs": 1,
+        "max_native_images": 1
+      }
+    },
+    "Seedream-5.5": {
+      "I2I": {
+        "max_image_outputs": 1,
+        "max_native_images": 1
+      },
+      "T2I": {
+        "max_image_outputs": 1,
+        "max_native_images": 1
+      }
+    },
+    "MAI-Image-2.7": {
+      "I2I": {
+        "max_image_outputs": 1,
+        "max_native_images": 1
+      },
+      "T2I": {
+        "max_image_outputs": 1,
+        "max_native_images": 1
+      }
+    },
+    "MAI-Image-2.7-Flash": {
+      "I2I": {
+        "max_image_outputs": 1,
+        "max_native_images": 1
+      },
+      "T2I": {
+        "max_image_outputs": 1,
+        "max_native_images": 1
+      }
+    }
+  },
+  "probes": [
+    {
+      "label": "N00-control-bad-size",
+      "request": {
+        "model": "GPT-Image-2",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 632
+        },
+        "optimization_level": "EXPRESS"
+      },
+      "status": 400,
+      "response": "Image width and height must be multiples of 16",
+      "local": "accept"
+    },
+    {
+      "label": "N01-n-0",
+      "request": {
+        "model": "GPT-Image-2",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 632
+        },
+        "optimization_level": "EXPRESS",
+        "n": 0
+      },
+      "status": 400,
+      "response": "n: Input should be greater than or equal to 1",
+      "local": "reject"
+    },
+    {
+      "label": "N02-n-minus1",
+      "request": {
+        "model": "GPT-Image-2",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 632
+        },
+        "optimization_level": "EXPRESS",
+        "n": -1
+      },
+      "status": 400,
+      "response": "n: Input should be greater than or equal to 1",
+      "local": "reject"
+    },
+    {
+      "label": "N03-n-11",
+      "request": {
+        "model": "GPT-Image-2",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 632
+        },
+        "optimization_level": "EXPRESS",
+        "n": 11
+      },
+      "status": 400,
+      "response": "n: Input should be less than or equal to 10",
+      "local": "reject"
+    },
+    {
+      "label": "N04-n-float",
+      "request": {
+        "model": "GPT-Image-2",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 632
+        },
+        "optimization_level": "EXPRESS",
+        "n": 1.5
+      },
+      "status": 400,
+      "response": "n: Input should be a valid integer",
+      "local": "reject"
+    },
+    {
+      "label": "N05-n-string-bad",
+      "request": {
+        "model": "GPT-Image-2",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 632
+        },
+        "optimization_level": "EXPRESS",
+        "n": "two"
+      },
+      "status": 400,
+      "response": "n: Input should be a valid integer",
+      "local": "reject"
+    },
+    {
+      "label": "N06-n-1-valid",
+      "request": {
+        "model": "GPT-Image-2",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 632
+        },
+        "optimization_level": "EXPRESS",
+        "n": 1
+      },
+      "status": 400,
+      "response": "Image width and height must be multiples of 16",
+      "local": "accept"
+    },
+    {
+      "label": "N07-n-2-valid",
+      "request": {
+        "model": "GPT-Image-2",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 632
+        },
+        "optimization_level": "EXPRESS",
+        "n": 2
+      },
+      "status": 400,
+      "response": "Image width and height must be multiples of 16",
+      "local": "accept"
+    },
+    {
+      "label": "N08-n-10-valid",
+      "request": {
+        "model": "GPT-Image-2",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 632
+        },
+        "optimization_level": "EXPRESS",
+        "n": 10
+      },
+      "status": 400,
+      "response": "Image width and height must be multiples of 16",
+      "local": "accept"
+    },
+    {
+      "label": "N09-gpt2-i2i-n10",
+      "request": {
+        "model": "GPT-Image-2",
+        "task_type": "I2I",
+        "prompt": "Blue.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "image_config": {
+          "width": 632,
+          "height": 1024
+        },
+        "optimization_level": "EXPRESS",
+        "n": 10
+      },
+      "status": 400,
+      "response": "Image width and height must be multiples of 16",
+      "local": "accept"
+    },
+    {
+      "label": "N10-gpt25s-t2i-n10",
+      "request": {
+        "model": "GPT-Image-2.5-Sunburst",
+        "task_type": "T2I",
+        "prompt": "Red.",
+        "image_config": {
+          "width": 1024,
+          "height": 632
+        },
+        "n": 10
+      },
+      "status": 400,
+      "response": "Image width and height must be multiples of 16",
+      "local": "accept"
+    },
+    {
+      "label": "N11-gpt25f-i2i-n10",
+      "request": {
+        "model": "GPT-Image-2.5-Flare",
+        "task_type": "I2I",
+        "prompt": "Blue.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "image_config": {
+          "width": 632,
+          "height": 1024
+        },
+        "n": 10
+      },
+      "status": 400,
+      "response": "Image width and height must be multiples of 16",
+      "local": "accept"
+    },
+    {
+      "label": "N12-gpt26s-t2i-n10",
+      "request": {
+        "model": "GPT-Image-2.6-Sunburst",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 632
+        },
+        "image_output": {
+          "quality": "low"
+        },
+        "n": 10
+      },
+      "status": 400,
+      "response": "Image width and height must be multiples of 16",
+      "local": "accept"
+    },
+    {
+      "label": "N13-gpt26f-i2i-n10",
+      "request": {
+        "model": "GPT-Image-2.6-Flare",
+        "task_type": "I2I",
+        "prompt": "Make it blue.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "image_config": {
+          "width": 632,
+          "height": 1024
+        },
+        "image_output": {
+          "quality": "low"
+        },
+        "n": 10
+      },
+      "status": 400,
+      "response": "Image width and height must be multiples of 16",
+      "local": "accept"
+    },
+    {
+      "label": "N14-gpt26s-t2i-n2-svg",
+      "request": {
+        "model": "GPT-Image-2.6-Sunburst",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 632
+        },
+        "image_output": {
+          "quality": "low",
+          "output_format": "svg"
+        },
+        "n": 2
+      },
+      "status": 400,
+      "response": "The selected model and format do not support this image count",
+      "local": "reject",
+      "localPhrase": "The selected model and format do not support this image count"
+    },
+    {
+      "label": "N15-gpt26s-t2i-n1-svg",
+      "request": {
+        "model": "GPT-Image-2.6-Sunburst",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 632
+        },
+        "image_output": {
+          "quality": "low",
+          "output_format": "svg"
+        },
+        "n": 1
+      },
+      "status": 400,
+      "response": "Image width and height must be multiples of 16",
+      "local": "accept"
+    },
+    {
+      "label": "N16-gpt26s-t2i-n2-gif",
+      "request": {
+        "model": "GPT-Image-2.6-Sunburst",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 632
+        },
+        "image_output": {
+          "quality": "low",
+          "output_format": "gif"
+        },
+        "n": 2
+      },
+      "status": 400,
+      "response": "Image width and height must be multiples of 16",
+      "local": "accept"
+    },
+    {
+      "label": "N17-gpt26s-t2i-n2-partial-1",
+      "request": {
+        "model": "GPT-Image-2.6-Sunburst",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 632
+        },
+        "image_output": {
+          "quality": "low",
+          "partial_images": 1
+        },
+        "n": 2
+      },
+      "status": 400,
+      "response": "Image width and height must be multiples of 16",
+      "local": "accept"
+    },
+    {
+      "label": "N18-gpt26s-t2i-n2-partial-0",
+      "request": {
+        "model": "GPT-Image-2.6-Sunburst",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 632
+        },
+        "image_output": {
+          "quality": "low",
+          "partial_images": 0
+        },
+        "n": 2
+      },
+      "status": 400,
+      "response": "Image width and height must be multiples of 16",
+      "local": "accept"
+    },
+    {
+      "label": "N19-gpt26s-i2i-n2-continuation",
+      "request": {
+        "model": "GPT-Image-2.6-Sunburst",
+        "task_type": "I2I",
+        "prompt": "Blue.",
+        "continuation_task_id": "00000000-0000-0000-0000-000000000000",
+        "image_config": {
+          "width": 632,
+          "height": 1024
+        },
+        "image_output": {
+          "quality": "low"
+        },
+        "n": 2
+      },
+      "status": 400,
+      "response": "Image continuation task was not found",
+      "local": "accept"
+    },
+    {
+      "label": "N20-gpt26s-i2i-n2-mask",
+      "request": {
+        "model": "GPT-Image-2.6-Sunburst",
+        "task_type": "I2I",
+        "prompt": "Make it blue.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "image_config": {
+          "width": 632,
+          "height": 1024
+        },
+        "image_output": {
+          "quality": "low"
+        },
+        "src_mask_url": "https://raw.githubusercontent.com/justintanner/apicity/52bfd77bfaa3633ef4f6664e922269d1effe7d5f/tests/fixtures/red.png",
+        "n": 2
+      },
+      "status": 400,
+      "response": "Image width and height must be multiples of 16",
+      "local": "accept"
+    },
+    {
+      "label": "N21-gpt26s-i2i-n2-markup",
+      "request": {
+        "model": "GPT-Image-2.6-Sunburst",
+        "task_type": "I2I",
+        "prompt": "Make it blue.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "image_config": {
+          "width": 632,
+          "height": 1024
+        },
+        "image_output": {
+          "quality": "low"
+        },
+        "src_markup_url": "https://raw.githubusercontent.com/justintanner/apicity/52bfd77bfaa3633ef4f6664e922269d1effe7d5f/tests/fixtures/red.png",
+        "n": 2
+      },
+      "status": 400,
+      "response": "Image width and height must be multiples of 16",
+      "local": "accept"
+    },
+    {
+      "label": "N22-gpt26s-t2i-n2-max-images-2",
+      "request": {
+        "model": "GPT-Image-2.6-Sunburst",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 632
+        },
+        "image_output": {
+          "quality": "low",
+          "max_images": 2
+        },
+        "n": 2
+      },
+      "status": 400,
+      "response": "Use either n or image_output.max_images",
+      "local": "reject",
+      "localPhrase": "Use either n or image_output.max_images"
+    },
+    {
+      "label": "N23-gpt26s-t2i-n2-layers",
+      "request": {
+        "model": "GPT-Image-2.6-Sunburst",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 632
+        },
+        "image_output": {
+          "quality": "low",
+          "layers": {
+            "max_images": 2
+          }
+        },
+        "n": 2
+      },
+      "status": 400,
+      "response": "Layer extraction requires n=1",
+      "local": "reject",
+      "localPhrase": "Layer extraction requires n=1"
+    },
+    {
+      "label": "N24-gpt2-t2i-n2-seed",
+      "request": {
+        "model": "GPT-Image-2",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 632
+        },
+        "optimization_level": "EXPRESS",
+        "n": 2,
+        "seed": 42
+      },
+      "status": 400,
+      "response": "Image width and height must be multiples of 16",
+      "local": "accept"
+    },
+    {
+      "label": "N25-nb2-t2i-n2-badauto",
+      "request": {
+        "model": "Nano-Banana-2",
+        "task_type": "T2I",
+        "prompt": "Red.",
+        "image_config": {
+          "size_mode": "auto"
+        },
+        "n": 2
+      },
+      "status": 400,
+      "response": "The selected model and format do not support this image count",
+      "local": "reject",
+      "localPhrase": "The selected model and format do not support this image count"
+    },
+    {
+      "label": "N26-nb2-i2i-n2-nosrc",
+      "request": {
+        "model": "Nano-Banana-2",
+        "task_type": "I2I",
+        "prompt": "Red.",
+        "image_config": {
+          "height": 1024
+        },
+        "n": 2
+      },
+      "status": 400,
+      "response": "The selected model and format do not support this image count",
+      "local": "reject",
+      "localPhrase": "The selected model and format do not support this image count"
+    },
+    {
+      "label": "N27-nb2-t2i-n1-badauto",
+      "request": {
+        "model": "Nano-Banana-2",
+        "task_type": "T2I",
+        "prompt": "Red.",
+        "image_config": {
+          "size_mode": "auto"
+        },
+        "n": 1
+      },
+      "status": 400,
+      "response": "Automatic image size requires a supported model and no explicit dimensions or ratio",
+      "local": "reject",
+      "localPhrase": "Automatic image size requires"
+    },
+    {
+      "label": "N28-nb21-i2i-n2-nosrc",
+      "request": {
+        "model": "Nano-Banana-2.1",
+        "task_type": "I2I",
+        "prompt": "Red.",
+        "image_config": {
+          "height": 1024
+        },
+        "n": 2
+      },
+      "status": 400,
+      "response": "The selected model and format do not support this image count",
+      "local": "reject",
+      "localPhrase": "The selected model and format do not support this image count"
+    },
+    {
+      "label": "N29-mai27-t2i-n2-badauto",
+      "request": {
+        "model": "MAI-Image-2.7",
+        "task_type": "T2I",
+        "prompt": "Red.",
+        "image_config": {
+          "size_mode": "auto"
+        },
+        "n": 2
+      },
+      "status": 400,
+      "response": "The selected model and format do not support this image count",
+      "local": "reject",
+      "localPhrase": "The selected model and format do not support this image count"
+    },
+    {
+      "label": "N30-mai27-i2i-n2-nosrc",
+      "request": {
+        "model": "MAI-Image-2.7",
+        "task_type": "I2I",
+        "prompt": "Red.",
+        "image_config": {
+          "width": 1024,
+          "height": 1024
+        },
+        "n": 2
+      },
+      "status": 400,
+      "response": "The selected model and format do not support this image count",
+      "local": "reject",
+      "localPhrase": "The selected model and format do not support this image count"
+    },
+    {
+      "label": "N31-mai27f-t2i-n2-badauto",
+      "request": {
+        "model": "MAI-Image-2.7-Flash",
+        "task_type": "T2I",
+        "prompt": "Red.",
+        "image_config": {
+          "size_mode": "auto"
+        },
+        "n": 2
+      },
+      "status": 400,
+      "response": "The selected model and format do not support this image count",
+      "local": "reject",
+      "localPhrase": "The selected model and format do not support this image count"
+    },
+    {
+      "label": "N32-seedream55-i2i-n2-nosrc",
+      "request": {
+        "model": "Seedream-5.5",
+        "task_type": "I2I",
+        "prompt": "Red.",
+        "image_config": {
+          "height": 1024
+        },
+        "n": 2
+      },
+      "status": 400,
+      "response": "The selected model and format do not support this image count",
+      "local": "reject",
+      "localPhrase": "The selected model and format do not support this image count"
+    },
+    {
+      "label": "N33-h3-t2v-n2-baddur",
+      "request": {
+        "model": "MiniMax-H3",
+        "task_type": "T2V",
+        "prompt": "Red.",
+        "video_config": {
+          "height": 480,
+          "duration_secs": 999
+        },
+        "n": 2
+      },
+      "status": 400,
+      "response": "The selected model and format do not support this image count",
+      "local": "reject",
+      "localPhrase": "The selected model and format do not support this image count"
+    },
+    {
+      "label": "N34-h3-t2v-n1-baddur",
+      "request": {
+        "model": "MiniMax-H3",
+        "task_type": "T2V",
+        "prompt": "Red.",
+        "video_config": {
+          "height": 480,
+          "duration_secs": 999
+        },
+        "n": 1
+      },
+      "status": 400,
+      "response": "MiniMax-H3 does not support T2V duration_secs=999; allowed durations: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]",
+      "local": "reject",
+      "localPhrase": "duration_secs=999"
+    },
+    {
+      "label": "N35-eleven4-t2s-n2-badfmt",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2S",
+        "prompt": "Hello.",
+        "audio_config": {
+          "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+          "output_format": "bogus"
+        },
+        "n": 2
+      },
+      "status": 400,
+      "response": "The selected model and format do not support this image count",
+      "local": "reject",
+      "localPhrase": "The selected model and format do not support this image count"
+    },
+    {
+      "label": "N36-eleven4-t2s-n1-badfmt",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2S",
+        "prompt": "Hello.",
+        "audio_config": {
+          "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+          "output_format": "bogus"
+        },
+        "n": 1
+      },
+      "status": 400,
+      "response": "Eleven-v4 T2S does not support output_format='bogus'; allowed: ['mp3_22050_32', 'mp3_24000_48', 'mp3_44100_32', 'mp3_44100_64', 'mp3_44100_96', 'mp3_44100_128', 'mp3_44100_192', 'opus_48000_32', 'opus_48000_64', 'opus_48000_96', 'opus_48000_128', 'opus_48000_192']",
+      "local": "reject",
+      "localPhrase": "output_format='bogus'"
+    },
+    {
+      "label": "N37-n1-max-images-2",
+      "request": {
+        "model": "GPT-Image-2.6-Sunburst",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 632
+        },
+        "image_output": {
+          "quality": "low",
+          "max_images": 2
+        },
+        "n": 1
+      },
+      "status": 400,
+      "response": "Unsupported native image count",
+      "local": "accept"
+    },
+    {
+      "label": "N38-n2-max-images-1",
+      "request": {
+        "model": "GPT-Image-2.6-Sunburst",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 632
+        },
+        "image_output": {
+          "quality": "low",
+          "max_images": 1
+        },
+        "n": 2
+      },
+      "status": 400,
+      "response": "Use either n or image_output.max_images",
+      "local": "reject",
+      "localPhrase": "Use either n or image_output.max_images"
+    },
+    {
+      "label": "N39-n1-layers",
+      "request": {
+        "model": "GPT-Image-2.6-Sunburst",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 632
+        },
+        "image_output": {
+          "quality": "low",
+          "layers": {
+            "max_images": 2
+          }
+        },
+        "n": 1
+      },
+      "status": 400,
+      "response": "This model and task type do not support image layers",
+      "local": "accept"
+    },
+    {
+      "label": "N40-gpt26f-t2i-n2-svg",
+      "request": {
+        "model": "GPT-Image-2.6-Flare",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 632
+        },
+        "image_output": {
+          "quality": "low",
+          "output_format": "svg"
+        },
+        "n": 2
+      },
+      "status": 400,
+      "response": "The selected model and format do not support this image count",
+      "local": "reject",
+      "localPhrase": "The selected model and format do not support this image count"
+    },
+    {
+      "label": "N41-gpt25f-t2i-n10",
+      "request": {
+        "model": "GPT-Image-2.5-Flare",
+        "task_type": "T2I",
+        "prompt": "Red.",
+        "image_config": {
+          "width": 1024,
+          "height": 632
+        },
+        "n": 10
+      },
+      "status": 400,
+      "response": "Image width and height must be multiples of 16",
+      "local": "accept"
+    },
+    {
+      "label": "N42-gpt25s-i2i-n10",
+      "request": {
+        "model": "GPT-Image-2.5-Sunburst",
+        "task_type": "I2I",
+        "prompt": "Blue.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "image_config": {
+          "width": 632,
+          "height": 1024
+        },
+        "n": 10
+      },
+      "status": 400,
+      "response": "Image width and height must be multiples of 16",
+      "local": "accept"
+    },
+    {
+      "label": "N43-gpt26f-t2i-n10",
+      "request": {
+        "model": "GPT-Image-2.6-Flare",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 632
+        },
+        "image_output": {
+          "quality": "low"
+        },
+        "n": 10
+      },
+      "status": 400,
+      "response": "Image width and height must be multiples of 16",
+      "local": "accept"
+    },
+    {
+      "label": "N44-gpt26s-i2i-n10",
+      "request": {
+        "model": "GPT-Image-2.6-Sunburst",
+        "task_type": "I2I",
+        "prompt": "Make it blue.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "image_config": {
+          "width": 632,
+          "height": 1024
+        },
+        "image_output": {
+          "quality": "low"
+        },
+        "n": 10
+      },
+      "status": 400,
+      "response": "Image width and height must be multiples of 16",
+      "local": "accept"
+    },
+    {
+      "label": "N45-nb21-t2i-n2-badauto",
+      "request": {
+        "model": "Nano-Banana-2.1",
+        "task_type": "T2I",
+        "prompt": "Red.",
+        "image_config": {
+          "size_mode": "auto"
+        },
+        "n": 2
+      },
+      "status": 400,
+      "response": "The selected model and format do not support this image count",
+      "local": "reject",
+      "localPhrase": "The selected model and format do not support this image count"
+    },
+    {
+      "label": "N46-mai27f-i2i-n2-nosrc",
+      "request": {
+        "model": "MAI-Image-2.7-Flash",
+        "task_type": "I2I",
+        "prompt": "Red.",
+        "image_config": {
+          "width": 1024,
+          "height": 1024
+        },
+        "n": 2
+      },
+      "status": 400,
+      "response": "The selected model and format do not support this image count",
+      "local": "reject",
+      "localPhrase": "The selected model and format do not support this image count"
+    },
+    {
+      "label": "N47-seedream55-t2i-n2-badfmt",
+      "request": {
+        "model": "Seedream-5.5",
+        "task_type": "T2I",
+        "prompt": "Red.",
+        "image_config": {
+          "height": 1024
+        },
+        "image_output": {
+          "output_format": "gif"
+        },
+        "n": 2
+      },
+      "status": 400,
+      "response": "The selected model and format do not support this image count",
+      "local": "reject",
+      "localPhrase": "The selected model and format do not support this image count"
+    },
+    {
+      "label": "N48-upscale-quote-n2",
+      "endpoint": "/api/v0/upscale/quote",
+      "request": {
+        "model": "Topaz-Video-Precision",
+        "task_type": "UPSCALE",
+        "prompt": "",
+        "src_task_ids": ["00000000-0000-0000-0000-000000000000"],
+        "video_config": {
+          "height": 999,
+          "duration_secs": 4
+        },
+        "n": 2
+      },
+      "status": 400,
+      "response": "Topaz-Video-Precision does not support UPSCALE height=999; allowed heights: [1080, 1440, 2160, 4320]",
+      "local": "reject",
+      "localPhrase": "The selected model and format do not support this image count"
+    },
+    {
+      "label": "N49-upscale-quote-n1",
+      "endpoint": "/api/v0/upscale/quote",
+      "request": {
+        "model": "Topaz-Video-Precision",
+        "task_type": "UPSCALE",
+        "prompt": "",
+        "src_task_ids": ["00000000-0000-0000-0000-000000000000"],
+        "video_config": {
+          "height": 999,
+          "duration_secs": 4
+        },
+        "n": 1
+      },
+      "status": 400,
+      "response": "Topaz-Video-Precision does not support UPSCALE height=999; allowed heights: [1080, 1440, 2160, 4320]",
+      "local": "reject",
+      "localPhrase": "UPSCALE height=999"
+    },
+    {
+      "label": "N50-gpt26s-t2i-n2-auto-badcomp",
+      "request": {
+        "model": "GPT-Image-2.6-Sunburst",
+        "task_type": "T2I",
+        "prompt": "Red.",
+        "image_config": {
+          "size_mode": "auto"
+        },
+        "image_output": {
+          "quality": "low",
+          "output_format": "png",
+          "output_compression": 80
+        },
+        "n": 2
+      },
+      "status": 400,
+      "response": "output_compression requires output_format jpeg or webp",
+      "local": "reject",
+      "localPhrase": "output_compression requires output_format jpeg or webp"
+    },
+    {
+      "label": "N51-unknown-model-n2",
+      "request": {
+        "model": "GPT-Image-0",
+        "task_type": "T2I",
+        "prompt": "Red.",
+        "image_config": {
+          "width": 1024,
+          "height": 632
+        },
+        "n": 2
+      },
+      "status": 400,
+      "response": "The selected model and format do not support this image count",
+      "local": "accept"
+    },
+    {
+      "label": "N52-seedream55-i2i-n1-badfmt",
+      "request": {
+        "model": "Seedream-5.5",
+        "task_type": "I2I",
+        "prompt": "Red.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "image_config": {
+          "height": 1024
+        },
+        "image_output": {
+          "output_format": "gif"
+        },
+        "n": 1
+      },
+      "status": 400,
+      "response": "Seedream-5.5 I2I does not support output_format='gif'; allowed: ['png', 'jpeg']",
+      "local": "reject",
+      "localPhrase": "output_format='gif'"
+    },
+    {
+      "label": "N53-gpt26s-i2i-n2-gif",
+      "request": {
+        "model": "GPT-Image-2.6-Sunburst",
+        "task_type": "I2I",
+        "prompt": "Make it blue.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "image_config": {
+          "width": 632,
+          "height": 1024
+        },
+        "image_output": {
+          "quality": "low",
+          "output_format": "gif"
+        },
+        "n": 2
+      },
+      "status": 400,
+      "response": "Image width and height must be multiples of 16",
+      "local": "accept"
+    }
+  ]
+}

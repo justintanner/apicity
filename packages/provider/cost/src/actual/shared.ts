@@ -17,6 +17,9 @@ export interface Extracted {
   uncoveredCharge?: string;
   // A 4xx that means "not yet" rather than "this call failed for good".
   stillPending?: boolean;
+  // MachGen multi-task submit IDs (n > 1) and per-task poll/receipt ID.
+  taskIds?: string[];
+  taskId?: string;
 }
 
 export type Extractor = (exchange: ProviderExchange) => Extracted;

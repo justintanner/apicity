@@ -815,10 +815,13 @@ export interface MachGenImageSurface {
   safetyIdentifierMax?: number;
   /** Automatic-size resolution tiers. Absent means the field is refused. */
   resolutionTiers?: readonly string[];
+  /** Maximum top-level `n` independent image tasks accepted on this surface. */
+  maxImageOutputs: number;
 }
 
-// GET /api/v0/models?kind=image, 2026-11-18. The web capability contract
-// supplies safetyIdentifier. The dated machgen-evidence fixture pins both.
+// GET /api/v0/models?kind=image, 2026-11-18, plus max_image_outputs read
+// 2026-12-18 (machgen-image-n-2026-12-18.json). The web capability contract
+// supplies safetyIdentifier. The dated machgen-evidence fixtures pin both.
 const gptImage2: MachGenImageSurface = {
   qualities: baselineQualities,
   complexities: [],
@@ -830,6 +833,7 @@ const gptImage2: MachGenImageSurface = {
   markup: false,
   continuation: false,
   safetyIdentifier: true,
+  maxImageOutputs: 10,
 };
 const gptImage25 = { ...gptImage2, qualities };
 const gptImage26 = { ...gptImage25, complexities, outputFormats };
@@ -857,6 +861,7 @@ const nanoBanana: MachGenImageSurface = {
   markup: false,
   continuation: false,
   safetyIdentifier: false,
+  maxImageOutputs: 1,
 };
 const nanoBananaTasks = { T2I: nanoBanana, I2I: nanoBanana };
 // Docs and this account's model list, re-read 2026-11-20.
@@ -874,6 +879,7 @@ const seedream: MachGenImageSurface = {
   safetyIdentifier: true,
   safetyIdentifierMax: 64,
   resolutionTiers: ["1K", "1.5K", "2K"],
+  maxImageOutputs: 1,
 };
 const seedreamTasks = { T2I: seedream, I2I: seedream };
 // This account's GET /api/v0/models and /generate capability contract, read
@@ -890,6 +896,7 @@ const maiImage27I2i: MachGenImageSurface = {
   markup: false,
   continuation: false,
   safetyIdentifier: false,
+  maxImageOutputs: 1,
 };
 const maiImage27Tasks = {
   T2I: {
@@ -1205,6 +1212,15 @@ const imageSettingsFields = z.object({
     .describe(
       "End-user identifier. GPT Image 2, 2.5 and 2.6 accept 128 characters. Seedream 5.5 accepts 64 ASCII characters."
     ),
+  n: z
+    .number()
+    .int()
+    .min(1)
+    .max(10)
+    .optional()
+    .describe(
+      "Number of independent image tasks to submit (1-10) on surfaces with maxImageOutputs > 1 (GPT Image 2.x T2I and I2I). Each task is billed separately and returned in task_ids. Omit or set 1 for SVG, layer extraction or image_output.max_images."
+    ),
 });
 
 type ImageSettings = z.infer<typeof imageSettingsFields>;
@@ -1216,6 +1232,8 @@ const UNSUPPORTED_CONTINUATION =
   "This model and task type do not support image continuation";
 const UNSUPPORTED_SAFETY_IDENTIFIER =
   "This model does not support safety_identifier";
+const UNSUPPORTED_IMAGE_COUNT =
+  "The selected model and format do not support this image count";
 
 function checkImageSettings(
   req: ImageSettings,
@@ -1300,6 +1318,14 @@ function checkImageSettings(
 
   // Nano Banana publishes no default format or format-dependent settings.
   const format = output.output_format ?? surface.defaultOutputFormat;
+  const count = req.n ?? 1;
+  if (count > 1) {
+    if (count > surface.maxImageOutputs || format === "svg")
+      issue(["n"], UNSUPPORTED_IMAGE_COUNT);
+    if (layers !== undefined) issue(["n"], "Layer extraction requires n=1");
+    if ((output as { max_images?: unknown }).max_images !== undefined)
+      issue(["n"], "Use either n or image_output.max_images");
+  }
   if (format === undefined) return;
   if (
     output.background === "transparent" &&
@@ -1445,6 +1471,7 @@ export const MachGenGenerateRequestSchema = z
         Object.hasOwn(MACHGEN_VIDEO_MODEL_TASK_TYPES, req.model)
       )
         issue(["task_type"], `${req.model} does not support ${req.task_type}`);
+      if ((req.n ?? 1) > 1) issue(["n"], UNSUPPORTED_IMAGE_COUNT);
       checkSpeech({ ...req, task_type: req.task_type }, issue);
       return;
     }
@@ -1488,6 +1515,7 @@ export const MachGenGenerateRequestSchema = z
     }
     if (imageModel)
       issue(["task_type"], `${req.model} supports only T2I and I2I`);
+    if ((req.n ?? 1) > 1) issue(["n"], UNSUPPORTED_IMAGE_COUNT);
     if (req.image_config?.size_mode === "auto")
       issue(["image_config", "size_mode"], AUTO_SIZE_CONFLICT);
     if (Object.hasOwn(MACHGEN_VIDEO_MODEL_TASK_TYPES, req.model)) {

@@ -267,7 +267,13 @@ const machgen: Extractor = (exchange) => {
   // pricing key.
   const model = get(body, "metadata.model");
   if (typeof model === "string") out.model ??= model;
-  if (/\/api\/v0\/tasks\/[^/]+\/billing/.test(path)) {
+  const billingMatch = /\/api\/v0\/tasks\/([^/]+)\/billing/.exec(path);
+  if (billingMatch) {
+    const taskId = get(body, "task_id");
+    out.taskId =
+      typeof taskId === "string" && taskId.length > 0
+        ? taskId
+        : billingMatch[1];
     // The receipt answers 409 until the task ends.
     if (exchange.status >= 400) {
       out.settled = false;
@@ -297,12 +303,25 @@ const machgen: Extractor = (exchange) => {
     return out;
   }
   if (/\/api\/v0\/generate/.test(path)) {
+    const rawIds = get(body, "task_ids");
+    if (Array.isArray(rawIds)) {
+      const taskIds = rawIds.filter(
+        (id): id is string => typeof id === "string" && id.length > 0
+      );
+      if (taskIds.length > 1) out.taskIds = taskIds;
+    }
     out.settled = false;
     warn(out, SUBMIT_PENDING);
-  } else if (/\/api\/v0\/tasks\//.test(path)) {
-    const status = get(body, "status");
-    out.settled = typeof status === "string" && !MACHGEN_RUNNING.has(status);
-    if (!out.settled) warn(out, SUBMIT_PENDING);
+  } else {
+    const taskMatch = /\/api\/v0\/tasks\/([^/]+)/.exec(path);
+    if (taskMatch) {
+      const taskId = get(body, "task_id");
+      out.taskId =
+        typeof taskId === "string" && taskId.length > 0 ? taskId : taskMatch[1];
+      const status = get(body, "status");
+      out.settled = typeof status === "string" && !MACHGEN_RUNNING.has(status);
+      if (!out.settled) warn(out, SUBMIT_PENDING);
+    }
   }
   return out;
 };

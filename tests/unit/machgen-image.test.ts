@@ -385,4 +385,147 @@ describe("MachGen image tasks", () => {
       expect(estimate(overrides).warnings.length).toBeGreaterThan(0);
     }
   });
+
+  it("multiplies GPT Image 2.x estimates by top-level n and fails closed on invalid counts", () => {
+    const gpt2N2 = estimate({ n: 2 });
+    expect(gpt2N2.warnings).toEqual([]);
+    expect(gpt2N2.breakdown.units).toBe(2);
+    expect(gpt2N2.usd).toBeCloseTo(2 * 0.001385, 8);
+
+    const gpt2N10 = estimate({ n: 10, optimization_level: undefined });
+    expect(gpt2N10.warnings).toEqual([]);
+    expect(gpt2N10.breakdown.units).toBe(10);
+    expect(gpt2N10.usd).toBeCloseTo(10 * 0.048, 8);
+
+    for (const model of ["GPT-Image-2.5-Sunburst", "GPT-Image-2.5-Flare"]) {
+      const one = estimate({ model, optimization_level: undefined });
+      const two = estimate({ model, optimization_level: undefined, n: 2 });
+      expect(two.warnings).toEqual([]);
+      expect(two.breakdown.units).toBe(2);
+      expect(two.usd).toBeCloseTo(one.usd * 2, 8);
+    }
+
+    for (const model of tokenModels) {
+      const t2iOne = estimate({
+        model,
+        optimization_level: undefined,
+        image_config: { width: 1280, height: 720 },
+        image_output: { quality: "low" },
+      });
+      const t2iTwo = estimate({
+        model,
+        optimization_level: undefined,
+        image_config: { width: 1280, height: 720 },
+        image_output: { quality: "low" },
+        n: 2,
+      });
+      expect(t2iTwo.warnings).toEqual([]);
+      expect(t2iTwo.usd).toBeCloseTo(t2iOne.usd * 2, 8);
+
+      const i2iOne = estimate({
+        model,
+        task_type: "I2I",
+        src_image_urls: sources(1),
+        optimization_level: undefined,
+        image_config: { width: 720, height: 1280 },
+        image_output: { quality: "low" },
+      });
+      const i2iTwo = estimate({
+        model,
+        task_type: "I2I",
+        src_image_urls: sources(1),
+        optimization_level: undefined,
+        image_config: { width: 720, height: 1280 },
+        image_output: { quality: "low" },
+        n: 2,
+      });
+      expect(i2iTwo.warnings).toEqual([]);
+      expect(i2iTwo.usd).toBeCloseTo(i2iOne.usd * 2, 8);
+      expect(i2iTwo.breakdown.extraUsd).toBeCloseTo(
+        (i2iOne.breakdown.extraUsd ?? 0) * 2,
+        8
+      );
+
+      for (const [overrides, phrase] of [
+        [
+          { image_output: { quality: "low", output_format: "svg" }, n: 2 },
+          "image count",
+        ],
+        [
+          { image_output: { quality: "low", layers: { max_images: 2 } }, n: 2 },
+          "n=1",
+        ],
+        [
+          { image_output: { quality: "low", max_images: 2 }, n: 2 },
+          "image_output.max_images",
+        ],
+      ] as const) {
+        const refused = estimate({
+          model,
+          optimization_level: undefined,
+          image_config: { width: 1280, height: 720 },
+          ...overrides,
+        });
+        expect(refused.usd, `${model} ${phrase}`).toBe(0);
+        expect(refused.warnings.join(" "), `${model} ${phrase}`).toContain(
+          phrase
+        );
+      }
+    }
+
+    for (const badN of [0, -1, 11, 1.5, "2"]) {
+      const res = estimate({ n: badN });
+      expect(res.usd, `n=${String(badN)}`).toBe(0);
+      expect(res.warnings.join(" "), `n=${String(badN)}`).toContain(
+        "integer from 1 to 10"
+      );
+    }
+
+    // Surfaces with max_image_outputs === 1 accept n: 1 and fail closed on n > 1.
+    for (const model of ["Nano-Banana-2", "Nano-Banana-2.1"]) {
+      const ok = estimate({
+        model,
+        optimization_level: undefined,
+        image_config: { height: 1024 },
+        n: 1,
+      });
+      expect(ok.warnings).toEqual([]);
+      expect(ok.usd).toBe(0.04);
+      const bad = estimate({
+        model,
+        optimization_level: undefined,
+        image_config: { height: 1024 },
+        n: 2,
+      });
+      expect(bad.usd).toBe(0);
+      expect(bad.warnings.join(" ")).toContain("image count");
+    }
+
+    const seedreamBad = estimate({
+      model: "Seedream-5.5",
+      optimization_level: undefined,
+      image_config: { height: 1024 },
+      n: 2,
+    });
+    expect(seedreamBad.usd).toBe(0);
+    expect(seedreamBad.warnings.join(" ")).toContain("image count");
+
+    const maiBad = computeEstimate({
+      provider: "machgen",
+      payload: {
+        model: "MAI-Image-2.7",
+        task_type: "T2I",
+        prompt: "A red circle.",
+        image_config: { width: 1024, height: 1024 },
+        n: 2,
+      },
+      costHints: {
+        inputTokens: 19,
+        imageInputTokens: 0,
+        imageOutputTokens: 1024,
+      },
+    });
+    expect(maiBad.usd).toBe(0);
+    expect(maiBad.warnings.join(" ")).toContain("image count");
+  });
 });

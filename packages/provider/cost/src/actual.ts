@@ -478,6 +478,8 @@ export function extractActual(exchange: ProviderExchange): CostActual {
     ...(uncoveredCharge ? { uncoveredCharge } : {}),
     ...(extracted.serviceTier ? { serviceTier: extracted.serviceTier } : {}),
     ...(derived.unitRate ? { unitRate: derived.unitRate } : {}),
+    ...(extracted.taskIds ? { taskIds: extracted.taskIds } : {}),
+    ...(extracted.taskId ? { taskId: extracted.taskId } : {}),
   };
 }
 
@@ -513,6 +515,103 @@ function looksLikeSeveralCalls(parts: readonly CostActual[]): boolean {
   return false;
 }
 
+// Combines a single MachGen multi-task submit (n > 1, response task_ids) with
+// its child tasks' polls and billing receipts: each child task settles and
+// bills independently, so the call's total is the sum across every child ID.
+function mergeMultiTask(
+  head: CostActual,
+  followups: readonly CostActual[]
+): CostActual | null {
+  const ids = head.taskIds ? [...new Set(head.taskIds)] : [];
+  if (ids.length <= 1) return null;
+  const idSet = new Set(ids);
+  if (
+    !followups.every(
+      (part) =>
+        !part.taskIds && part.taskId !== undefined && idSet.has(part.taskId)
+    )
+  ) {
+    return null;
+  }
+  const buckets = new Map<string, CostActual[]>(ids.map((id) => [id, []]));
+  for (const part of followups) buckets.get(part.taskId!)!.push(part);
+  const children = ids.map((id) => {
+    const bucket = buckets.get(id)!;
+    return bucket.length > 0 ? mergeActuals(bucket) : null;
+  });
+  const settled = children.every((child) => child !== null && child.settled);
+  const sum = (pick: (child: CostActual) => number | null): number | null => {
+    let total = 0;
+    for (const child of children) {
+      if (!child) return null;
+      const value = pick(child);
+      if (value === null) return null;
+      total += value;
+    }
+    return total;
+  };
+  const statedUsd = sum((child) => child.statedUsd);
+  const statedListUsd = sum((child) => child.statedListUsd);
+  const derivedUsd = sum((child) => child.derivedUsd);
+  const present = children.filter(
+    (child): child is CostActual => child !== null
+  );
+  const usage: ActualUsage = {};
+  for (const child of present) Object.assign(usage, child.usage);
+  const basis = basisOf(usage, statedUsd, derivedUsd);
+  const warnings = [
+    ...new Set([head, ...present].flatMap((part) => part.warnings)),
+  ].filter(
+    (warning) =>
+      !(settled && warning === SUBMIT_PENDING) &&
+      !(basis !== "none" && warning === NOTHING_REPORTED) &&
+      !(basis !== "usage-only" && warning === NO_RATE_FOR_USAGE)
+  );
+  if (!settled && !warnings.includes(SUBMIT_PENDING)) {
+    warnings.push(SUBMIT_PENDING);
+  }
+  if (
+    settled &&
+    statedUsd === null &&
+    statedListUsd === null &&
+    present.some((c) => c.statedUsd !== null || c.statedListUsd !== null)
+  ) {
+    warnings.push("missing billing receipts for some tasks in task_ids");
+  }
+  if (basis === "none" && statedListUsd === null && warnings.length === 0) {
+    warnings.push(NOTHING_REPORTED);
+  }
+  const allParts = [head, ...followups];
+  const rateAsOf = lastNonNull(present.map((child) => child.rateAsOf));
+  const uncoveredCharge = allParts.find(
+    (part) => part.uncoveredCharge
+  )?.uncoveredCharge;
+  const serviceTier = lastNonNull(
+    allParts.map((part) => part.serviceTier ?? null)
+  );
+  const notes = [...new Set(allParts.flatMap((part) => part.notes ?? []))];
+  return {
+    provider: head.provider,
+    dotPath: head.dotPath,
+    model: allParts.find((part) => part.model !== null)?.model ?? null,
+    usage,
+    evidence: [...new Set(allParts.flatMap((part) => part.evidence))],
+    statedUsd,
+    statedListUsd,
+    derivedUsd,
+    usd: statedUsd ?? derivedUsd,
+    basis,
+    settled,
+    rateAsOf,
+    warnings,
+    ...(notes.length ? { notes } : {}),
+    ...(uncoveredCharge ? { uncoveredCharge } : {}),
+    ...(serviceTier ? { serviceTier } : {}),
+    ...(head.unitRate ? { unitRate: head.unitRate } : {}),
+    taskIds: ids,
+  };
+}
+
 /**
  * Combines the exchanges of ONE call, in the order they happened: a submit, its
  * polls and any receipt. A later figure replaces an earlier one, because the
@@ -541,6 +640,8 @@ export function mergeActuals(parts: readonly CostActual[]): CostActual {
       warnings: ["no exchanges to merge"],
     };
   }
+  const multi = mergeMultiTask(head, parts.slice(1));
+  if (multi) return multi;
   const usage: ActualUsage = {};
   for (const part of parts) Object.assign(usage, part.usage);
   const statedUsd = lastNonNull(parts.map((part) => part.statedUsd));

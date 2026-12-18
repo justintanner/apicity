@@ -193,6 +193,7 @@ import type {
   AlibabaTaskStatusResponse,
   AlibabaUploadPolicyResponse,
   AlibabaInferenceRunTaskRequest,
+  AlibabaInferenceContinueTaskRequest,
   AlibabaRealtimeParams,
   AlibabaRealtimeSessionUpdateEvent,
   AlibabaSpeechSynthesizerRequest,
@@ -351,6 +352,7 @@ export interface AlibabaInferenceFinishTaskRequest {
 
 export type AlibabaInferenceClientEvent =
   | AlibabaInferenceRunTaskRequest
+  | AlibabaInferenceContinueTaskRequest
   | AlibabaInferenceFinishTaskRequest;
 
 export interface AlibabaInferenceSentence {
@@ -371,6 +373,14 @@ export interface AlibabaInferenceSentence {
     fixed?: boolean;
     speaker_id?: string | number | null;
   }>;
+  // Qwen-Audio-ASR-Message: the text recognized after this sentence so far.
+  stash?: {
+    sentence_id?: number;
+    text?: string;
+    begin_time?: number;
+    current_time?: number;
+    words?: AlibabaInferenceSentence["words"];
+  };
 }
 
 // One open shape keyed by `header.event` (task-started, result-generated,
@@ -387,9 +397,19 @@ export interface AlibabaInferenceServerEvent {
   };
   payload?: {
     output?: { sentence?: AlibabaInferenceSentence; [key: string]: unknown };
-    usage?: { duration?: number; [key: string]: unknown } | null;
+    usage?: AlibabaInferenceUsage | null;
     [key: string]: unknown;
   };
+}
+
+// Fun-ASR-Realtime states billed audio seconds in `duration`;
+// Qwen-Audio-ASR-Message also states the billed input and output tokens.
+export interface AlibabaInferenceUsage {
+  duration?: number;
+  input_tokens?: number;
+  output_tokens?: number;
+  total_tokens?: number;
+  [key: string]: unknown;
 }
 
 export interface AlibabaInferenceConnection {

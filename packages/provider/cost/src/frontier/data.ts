@@ -2456,7 +2456,15 @@ export const FRONTIER = {
         model: "Qwen Audio 3.1 ASR Flash Message",
         creator: "Alibaba Cloud",
         score: 1.87,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "alibaba",
+            dotPath: "apiWs.v1.inference",
+            modelId: "qwen-audio-3.1-asr-flash-message",
+            transport: "websocket",
+            note: 'WebSocket-only: open the session with connectAlibabaInference from @apicity/alibaba/realtime (or alibaba.ws.apiWs.v1.inference), send a run-task event for model "qwen-audio-3.1-asr-flash-message" with parameters { format: "pcm", sample_rate: 16000 }, stream binary 16 kHz mono audio frames after task-started, then send finish-task; results arrive in result-generated until task-finished, and the CLI describes this row and does not open sessions. Billed per token, priced at the China (Beijing) rates on the default host: $0.848/1M input and $0.636/1M output (International and Japan list $0.93 and $0.70), stated in usage on the final result-generated and on task-finished.',
+          },
+        ],
       },
       {
         rank: 2,

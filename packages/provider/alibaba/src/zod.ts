@@ -1765,7 +1765,8 @@ export type AlibabaUploadPolicyResponse = z.infer<
 
 // ---------------------------------------------------------------------------
 // DashScope WebSocket inference: wss://dashscope.aliyuncs.com/api-ws/v1/inference
-// Fun-ASR-Realtime (task_group audio, task asr, function recognition)
+// Fun-ASR-Realtime and Qwen-Audio-ASR-Message (task_group audio, task asr,
+// function recognition)
 // ---------------------------------------------------------------------------
 
 // Dated snapshots and variants ship on DashScope's own cadence, so the id
@@ -1817,20 +1818,136 @@ export const AlibabaFunAsrRealtimeInputSchema = z.object({
   context: z.array(AlibabaFunAsrRealtimeContextMessageSchema).optional(),
 });
 
+export const AlibabaFunAsrRealtimeRunTaskPayloadSchema = z.object({
+  task_group: z.literal("audio"),
+  task: z.literal("asr"),
+  function: z.literal("recognition"),
+  model: AlibabaFunAsrRealtimeModelSchema,
+  parameters: AlibabaFunAsrRealtimeParametersSchema,
+  input: AlibabaFunAsrRealtimeInputSchema,
+});
+
+// Qwen-Audio-ASR-Message (task_group audio, task asr, function recognition)
+// shares the socket and the run-task / finish-task envelope with
+// Fun-ASR-Realtime but documents its own parameters: 16 kHz only, VAD model
+// choice, instant hot words, dialect and filler-word switches, and a
+// role-paired conversation context. Versions and dated snapshots ship on
+// DashScope's own cadence, so the id stays open to the family grammar.
+export const AlibabaQwenAsrMessageModelAliasSchema = z
+  .string()
+  .regex(
+    /^qwen-audio-\d+(?:\.\d+)?-asr(?:-[a-z0-9]+)*-message(?:-\d{4}-\d{2}-\d{2})?$/
+  );
+
+export const AlibabaQwenAsrMessageModelSchema = z
+  .enum(["qwen-audio-3.1-asr-flash-message"])
+  .or(AlibabaQwenAsrMessageModelAliasSchema);
+
+export const AlibabaQwenAsrMessageLanguageSchema = z.enum([
+  "zh",
+  "en",
+  "ja",
+  "ko",
+  "vi",
+  "th",
+  "id",
+  "ms",
+  "tl",
+  "hi",
+  "ar",
+  "fr",
+  "de",
+  "es",
+  "pt",
+  "ru",
+  "it",
+  "nl",
+  "sv",
+  "da",
+  "fi",
+  "no",
+  "el",
+  "pl",
+  "cs",
+  "hu",
+  "ro",
+  "bg",
+  "hr",
+  "sk",
+]);
+
+export const AlibabaQwenAsrMessageParametersSchema = z.object({
+  format: AlibabaFunAsrRealtimeFormatSchema,
+  sample_rate: z.literal(16000),
+  disfluency_removal_enabled: z.boolean().optional(),
+  intermediate_result_enabled: z.boolean().optional(),
+  keep_dialect: z.boolean().optional(),
+  vad_model: z.enum(["near_meeting_16k", "far_field_meeting_16k"]).optional(),
+  max_sentence_silence: z.number().int().min(200).max(6000).optional(),
+  speech_noise_threshold: z.number().min(-1).max(1).optional(),
+  vocabulary_id: z.string().optional(),
+  // Instant hot words: weight 1-5, or 50 for a super hot word.
+  vocabulary: z
+    .record(
+      z.string(),
+      z.union([z.number().int().min(1).max(5), z.literal(50)])
+    )
+    .optional(),
+  language_hints: z.array(AlibabaQwenAsrMessageLanguageSchema).optional(),
+  heartbeat: z.boolean().optional(),
+});
+
+// A user turn carries `input_text` (earlier recognition results or a domain
+// word list); an assistant turn carries `text` (the LLM's earlier replies).
+export const AlibabaQwenAsrMessageContextMessageSchema = z.discriminatedUnion(
+  "role",
+  [
+    z.object({
+      role: z.literal("user"),
+      content: z.array(
+        z.object({ type: z.literal("input_text"), text: z.string() })
+      ),
+    }),
+    z.object({
+      role: z.literal("assistant"),
+      content: z.array(z.object({ type: z.literal("text"), text: z.string() })),
+    }),
+  ]
+);
+
+export const AlibabaQwenAsrMessageInputSchema = z.object({
+  context: z.array(AlibabaQwenAsrMessageContextMessageSchema).optional(),
+});
+
+export const AlibabaQwenAsrMessageRunTaskPayloadSchema = z.object({
+  task_group: z.literal("audio"),
+  task: z.literal("asr"),
+  function: z.literal("recognition"),
+  model: AlibabaQwenAsrMessageModelSchema,
+  parameters: AlibabaQwenAsrMessageParametersSchema,
+  input: AlibabaQwenAsrMessageInputSchema,
+});
+
 export const AlibabaInferenceRunTaskRequestSchema = z.object({
   header: z.object({
     action: z.literal("run-task"),
     task_id: z.string().min(1),
     streaming: z.literal("duplex"),
   }),
-  payload: z.object({
-    task_group: z.literal("audio"),
-    task: z.literal("asr"),
-    function: z.literal("recognition"),
-    model: AlibabaFunAsrRealtimeModelSchema,
-    parameters: AlibabaFunAsrRealtimeParametersSchema,
-    input: AlibabaFunAsrRealtimeInputSchema,
+  payload: z.union([
+    AlibabaFunAsrRealtimeRunTaskPayloadSchema,
+    AlibabaQwenAsrMessageRunTaskPayloadSchema,
+  ]),
+});
+
+// Qwen-Audio-ASR-Message only: replaces the conversation context mid-task.
+export const AlibabaInferenceContinueTaskRequestSchema = z.object({
+  header: z.object({
+    action: z.literal("continue-task"),
+    task_id: z.string().min(1),
+    streaming: z.literal("duplex"),
   }),
+  payload: z.object({ input: AlibabaQwenAsrMessageInputSchema }),
 });
 
 export type AlibabaFunAsrRealtimeModel = z.infer<
@@ -1848,8 +1965,32 @@ export type AlibabaFunAsrRealtimeContextMessage = z.infer<
 export type AlibabaFunAsrRealtimeInput = z.infer<
   typeof AlibabaFunAsrRealtimeInputSchema
 >;
+export type AlibabaFunAsrRealtimeRunTaskPayload = z.infer<
+  typeof AlibabaFunAsrRealtimeRunTaskPayloadSchema
+>;
+export type AlibabaQwenAsrMessageModel = z.infer<
+  typeof AlibabaQwenAsrMessageModelSchema
+>;
+export type AlibabaQwenAsrMessageLanguage = z.infer<
+  typeof AlibabaQwenAsrMessageLanguageSchema
+>;
+export type AlibabaQwenAsrMessageParameters = z.infer<
+  typeof AlibabaQwenAsrMessageParametersSchema
+>;
+export type AlibabaQwenAsrMessageContextMessage = z.infer<
+  typeof AlibabaQwenAsrMessageContextMessageSchema
+>;
+export type AlibabaQwenAsrMessageInput = z.infer<
+  typeof AlibabaQwenAsrMessageInputSchema
+>;
+export type AlibabaQwenAsrMessageRunTaskPayload = z.infer<
+  typeof AlibabaQwenAsrMessageRunTaskPayloadSchema
+>;
 export type AlibabaInferenceRunTaskRequest = z.infer<
   typeof AlibabaInferenceRunTaskRequestSchema
+>;
+export type AlibabaInferenceContinueTaskRequest = z.infer<
+  typeof AlibabaInferenceContinueTaskRequestSchema
 >;
 
 // ---------------------------------------------------------------------------

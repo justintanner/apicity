@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `ws.apiWs.v1.inference` accepts Qwen-Audio-ASR-Message (`qwen-audio-3.1-asr-flash-message`) on the existing inference WebSocket. The run-task `payload` is a union of the unchanged Fun-ASR-Realtime shape and `AlibabaQwenAsrMessageRunTaskPayloadSchema` (family-open model id, its documented `parameters` with `sample_rate` 16000 only, and a role-paired `input.context`); `AlibabaInferenceContinueTaskRequest` joins the client events, and server `usage` types `input_tokens`, `output_tokens` and `total_tokens` (ac-k316u1).
+
 ### Changed
 
 - `api.v1.services.aigc.videoGeneration.videoSynthesis` accepts `wan2.7-i2v` `parameters.duration` from 2 to 15 s, as the image-to-video API reference documents (was 2 to 10). The dated snapshot `wan2.7-i2v-2026-04-25` is listed and takes every `wan2.7-i2v` rule. `wan2.7-videoedit` keeps its 10 s ceiling (ac-nkx61t).

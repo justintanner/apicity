@@ -519,6 +519,9 @@ describe("WebSocket endpoint refusal", () => {
       fullUrl: "wss://dashscope.aliyuncs.com/api-ws/v1/inference",
     });
     expect(JSON.stringify(described.data.schema)).toContain("fun-asr-realtime");
+    expect(JSON.stringify(described.data.schema)).toContain(
+      "qwen-audio-3.1-asr-flash-message"
+    );
     expect(JSON.stringify(described.data.schema)).toContain("run-task");
 
     const callCap = capture();

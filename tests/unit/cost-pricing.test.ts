@@ -856,6 +856,89 @@ describe("PRICING data", () => {
     ]);
   });
 
+  it("alibaba prices qwen-audio-3.1-asr-flash-message per input and output token across Beijing, International, and Japan scopes", () => {
+    expect(PRICING.alibaba["qwen-audio-3.1-asr-flash-message"]).toMatchObject({
+      kind: "tokens",
+      rate: { input: 0.848, output: 0.636 },
+      source: { asOf: "2026-12-18" },
+    });
+
+    // The captured session's task-finished usage
+    // (tests/fixtures/alibaba-inference-qwen-audio-3-1-asr-flash-message.transcript.json):
+    // 5.95 s of 16 kHz speech, input_tokens 75, output_tokens 18.
+    const usage = { inputTokens: 75, outputTokens: 18 };
+    const runTaskPayload = {
+      header: {
+        action: "run-task",
+        task_id: "0123456789abcdef0123456789abcdef",
+        streaming: "duplex",
+      },
+      payload: {
+        task_group: "audio",
+        task: "asr",
+        function: "recognition",
+        model: "qwen-audio-3.1-asr-flash-message",
+        parameters: { format: "pcm", sample_rate: 16000 },
+        input: {},
+      },
+    };
+
+    // Default scope (Chinese mainland / Beijing), the key that captured it.
+    const beijing = computeEstimate({
+      provider: "alibaba",
+      payload: runTaskPayload,
+      costHints: usage,
+    });
+    expect(beijing.warnings).toEqual([]);
+    expect(beijing.rateAsOf).toBe("2026-12-18");
+    expect(beijing.usd).toBeCloseTo((75 * 0.848 + 18 * 0.636) / 1_000_000, 12);
+    expect(beijing.breakdown).toMatchObject({
+      inputTokens: 75,
+      outputTokens: 18,
+      unit: "tokens",
+      inputUsdPerMillion: 0.848,
+      outputUsdPerMillion: 0.636,
+    });
+
+    // International (Singapore) on a flat payload: $0.93 / $0.70.
+    const intl = computeEstimate({
+      provider: "alibaba",
+      baseURL: "https://dashscope-intl.aliyuncs.com/api/v1",
+      payload: { model: "qwen-audio-3.1-asr-flash-message" },
+      costHints: usage,
+    });
+    expect(intl.warnings).toEqual([]);
+    expect(intl.usd).toBeCloseTo((75 * 0.93 + 18 * 0.7) / 1_000_000, 12);
+
+    // Japan (Tokyo) lists the International rates.
+    const japan = computeEstimate({
+      provider: "alibaba",
+      payload: runTaskPayload,
+      costHints: { ...usage, alibabaDeploymentScope: "Japan" },
+    });
+    expect(japan.warnings).toEqual([]);
+    expect(japan.usd).toBeCloseTo(intl.usd, 12);
+
+    // No EU row is published for this model.
+    const eu = computeEstimate({
+      provider: "alibaba",
+      payload: runTaskPayload,
+      costHints: { ...usage, alibabaDeploymentScope: "EU" },
+    });
+    expect(eu.usd).toBe(0);
+    expect(eu.warnings).toEqual([
+      "alibaba 'qwen-audio-3.1-asr-flash-message': no bundled rate for scope 'EU'",
+    ]);
+
+    // The request carries no audio length, so token counts must be declared.
+    const missing = computeEstimate({
+      provider: "alibaba",
+      payload: runTaskPayload,
+    });
+    expect(missing.usd).toBe(0);
+    expect(missing.warnings).not.toEqual([]);
+  });
+
   it("alibaba prices qwen-audio-3.1-tts-plus per input character at International rates, counting a Chinese character as 2", () => {
     expect(PRICING.alibaba["qwen-audio-3.1-tts-plus"]).toMatchObject({
       kind: "perUnit",

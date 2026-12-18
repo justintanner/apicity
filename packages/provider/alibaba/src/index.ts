@@ -134,7 +134,13 @@ export type { AlibabaMultimodalGenerationRequestInput } from "./zod";
 export {
   AlibabaFunAsrRealtimeModelSchema,
   AlibabaFunAsrRealtimeParametersSchema,
+  AlibabaFunAsrRealtimeRunTaskPayloadSchema,
+  AlibabaQwenAsrMessageModelSchema,
+  AlibabaQwenAsrMessageParametersSchema,
+  AlibabaQwenAsrMessageInputSchema,
+  AlibabaQwenAsrMessageRunTaskPayloadSchema,
   AlibabaInferenceRunTaskRequestSchema,
+  AlibabaInferenceContinueTaskRequestSchema,
 } from "./zod";
 export type {
   AlibabaFunAsrRealtimeModel,
@@ -142,10 +148,19 @@ export type {
   AlibabaFunAsrRealtimeParameters,
   AlibabaFunAsrRealtimeContextMessage,
   AlibabaFunAsrRealtimeInput,
+  AlibabaFunAsrRealtimeRunTaskPayload,
+  AlibabaQwenAsrMessageModel,
+  AlibabaQwenAsrMessageLanguage,
+  AlibabaQwenAsrMessageParameters,
+  AlibabaQwenAsrMessageContextMessage,
+  AlibabaQwenAsrMessageInput,
+  AlibabaQwenAsrMessageRunTaskPayload,
   AlibabaInferenceRunTaskRequest,
+  AlibabaInferenceContinueTaskRequest,
 } from "./zod";
 export type {
   AlibabaInferenceFinishTaskRequest,
+  AlibabaInferenceUsage,
   AlibabaInferenceClientEvent,
   AlibabaInferenceSentence,
   AlibabaInferenceServerEvent,

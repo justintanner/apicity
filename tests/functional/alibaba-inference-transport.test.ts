@@ -7,7 +7,9 @@ import { WebSocketServer } from "ws";
 import {
   AlibabaError,
   AlibabaFunAsrRealtimeModelSchema,
+  AlibabaInferenceContinueTaskRequestSchema,
   AlibabaInferenceRunTaskRequestSchema,
+  AlibabaQwenAsrMessageModelSchema,
   createAlibaba,
   type AlibabaInferenceClientEvent,
   type AlibabaInferenceConnection,
@@ -254,6 +256,159 @@ describe("Alibaba DashScope inference WebSocket transport", () => {
     });
   });
 
+  it("replays the captured qwen-audio-3.1-asr-flash-message transcript over alibaba.ws.apiWs.v1.inference", async () => {
+    const fixture = loadTranscript(
+      "alibaba-inference-qwen-audio-3-1-asr-flash-message.transcript.json"
+    );
+    expect(fixture.scrubbed).toEqual([]);
+    expect(JSON.stringify(fixture)).not.toMatch(/\bsk-[a-z0-9]{8,}|Bearer\s/i);
+    expect(fixture.model).toBe("qwen-audio-3.1-asr-flash-message");
+    expect(fixture.audio).toMatchObject({ format: "pcm", sample_rate: 16000 });
+
+    const runTask = fixture.client[0] as AlibabaInferenceRunTaskRequest;
+    const finishTask = fixture.client[2] as AlibabaInferenceClientEvent;
+    expect(
+      AlibabaInferenceRunTaskRequestSchema.safeParse(runTask).success
+    ).toBe(true);
+    expect(runTask.payload.model).toBe("qwen-audio-3.1-asr-flash-message");
+
+    const { socket, httpBaseURL } = await startSocketServer();
+    let requestPath = "";
+    const receivedControl: unknown[] = [];
+    let receivedAudioBytes = 0;
+
+    socket.once("connection", (peer, request) => {
+      requestPath = request.url ?? "";
+      peer.on("message", (data, isBinary) => {
+        if (isBinary) {
+          const buf = Buffer.isBuffer(data)
+            ? data
+            : Buffer.concat(Array.isArray(data) ? data : [Buffer.from(data)]);
+          receivedAudioBytes += buf.byteLength;
+          return;
+        }
+        const parsed = JSON.parse(data.toString()) as {
+          header?: { action?: string };
+        };
+        receivedControl.push(parsed);
+        if (parsed.header?.action === "run-task") {
+          peer.send(JSON.stringify(fixture.server[0]));
+        } else if (parsed.header?.action === "finish-task") {
+          for (const event of fixture.server.slice(1)) {
+            peer.send(JSON.stringify(event));
+          }
+          peer.close();
+        }
+      });
+    });
+
+    const alibaba = createAlibaba({
+      apiKey: "sk-fixture",
+      baseURL: httpBaseURL,
+    });
+    const events: AlibabaInferenceServerEvent[] = [];
+    const connection = await alibaba.ws.apiWs.v1.inference({
+      onEvent: (event) => events.push(event),
+    });
+    connections.push(connection);
+
+    connection.send(runTask);
+    await expect
+      .poll(() => events.some((event) => event.header.event === "task-started"))
+      .toBe(true);
+
+    connection.sendAudio(new Uint8Array(3200));
+    connection.send(finishTask);
+
+    await connection.closed;
+
+    expect(requestPath).toBe("/api-ws/v1/inference");
+    expect(receivedControl).toEqual([runTask, finishTask]);
+    expect(receivedAudioBytes).toBe(3200);
+    expect(events).toEqual(fixture.server);
+
+    const finalSentenceEvent = events.find(
+      (event) =>
+        event.header.event === "result-generated" &&
+        event.payload?.output?.sentence?.sentence_end === true
+    );
+    const sentence = finalSentenceEvent?.payload?.output?.sentence;
+    expect(sentence?.text).toBe(
+      "Hello, welcome to the meeting. Today we will discuss the project timeline and deliverables. "
+    );
+    expect(sentence?.stash).toMatchObject({ sentence_id: 2, text: "" });
+
+    // The session states billed tokens (and audio seconds) on the final
+    // sentence and again on task-finished.
+    const finishedEvent = events[events.length - 1];
+    expect(finishedEvent?.header.event).toBe("task-finished");
+    expect(finishedEvent?.payload?.usage).toEqual({
+      duration: 6,
+      input_tokens: 75,
+      output_tokens: 18,
+      total_tokens: 93,
+    });
+    expect(finalSentenceEvent?.payload?.usage).toEqual(
+      finishedEvent?.payload?.usage
+    );
+  });
+
+  it("replays the captured qwen-audio-asr-message refusal for an unknown model", async () => {
+    const fixture = loadTranscript(
+      "alibaba-inference-qwen-asr-message-unknown-model.transcript.json"
+    );
+    expect(fixture.scrubbed).toEqual([]);
+    expect(JSON.stringify(fixture)).not.toMatch(/\bsk-[a-z0-9]{8,}|Bearer\s/i);
+    expect(fixture.audio).toBeNull();
+
+    const runTask = fixture.client[0] as AlibabaInferenceRunTaskRequest;
+    const finishTask = fixture.client[1] as AlibabaInferenceClientEvent;
+    // The id fits the family grammar, so local validation passes it; the
+    // server accepts the task and refuses the model only at finish-task.
+    expect(
+      AlibabaInferenceRunTaskRequestSchema.safeParse(runTask).success
+    ).toBe(true);
+
+    const { socket, wsBaseURL } = await startSocketServer();
+    socket.once("connection", (peer) => {
+      peer.on("message", (data, isBinary) => {
+        if (isBinary) return;
+        const parsed = JSON.parse(data.toString()) as {
+          header?: { action?: string };
+        };
+        if (parsed.header?.action === "run-task") {
+          peer.send(JSON.stringify(fixture.server[0]));
+        } else if (parsed.header?.action === "finish-task") {
+          peer.send(JSON.stringify(fixture.server[1]));
+          peer.close(1011, "Model not exist.");
+        }
+      });
+    });
+
+    const events: AlibabaInferenceServerEvent[] = [];
+    const connection = await connectAlibabaInference({
+      apiKey: "sk-fixture",
+      baseURL: wsBaseURL,
+      onEvent: (event) => events.push(event),
+    });
+    connections.push(connection);
+
+    connection.send(runTask);
+    await expect
+      .poll(() => events.some((event) => event.header.event === "task-started"))
+      .toBe(true);
+    connection.send(finishTask);
+
+    await connection.closed;
+
+    expect(events).toEqual(fixture.server);
+    expect(events[1]?.header).toMatchObject({
+      event: "task-failed",
+      error_code: "InvalidParameter",
+      error_message: "Model not exist.",
+    });
+  });
+
   it("preserves rejected handshake HTTP status and parsed JSON body", async () => {
     const http = createServer();
     http.on("upgrade", (_request, socket) => {
@@ -427,5 +582,138 @@ describe("Alibaba DashScope inference WebSocket transport", () => {
         },
       }).success
     ).toBe(false);
+  });
+
+  it("validates Qwen-Audio-ASR-Message model ids, parameters, context and continue-task", () => {
+    for (const accepted of [
+      "qwen-audio-3.1-asr-flash-message",
+      "qwen-audio-3.1-asr-flash-message-2026-12-18",
+      "qwen-audio-3.2-asr-plus-message",
+      "qwen-audio-4-asr-message",
+    ]) {
+      expect(
+        AlibabaQwenAsrMessageModelSchema.safeParse(accepted).success,
+        accepted
+      ).toBe(true);
+      expect(
+        AlibabaFunAsrRealtimeModelSchema.safeParse(accepted).success,
+        accepted
+      ).toBe(false);
+    }
+
+    for (const rejected of [
+      "qwen-audio-3.1-asr-flash",
+      "qwen-audio-3.1-tts-flash",
+      "qwen3-asr-flash-realtime",
+      "fun-asr-realtime",
+      "",
+    ]) {
+      expect(
+        AlibabaQwenAsrMessageModelSchema.safeParse(rejected).success,
+        rejected
+      ).toBe(false);
+    }
+
+    const baseRequest = {
+      header: {
+        action: "run-task" as const,
+        task_id: "0123456789abcdef0123456789abcdef",
+        streaming: "duplex" as const,
+      },
+      payload: {
+        task_group: "audio" as const,
+        task: "asr" as const,
+        function: "recognition" as const,
+        model: "qwen-audio-3.1-asr-flash-message",
+        parameters: {
+          format: "pcm" as const,
+          sample_rate: 16000 as const,
+        },
+        input: {},
+      },
+    };
+    const withParameters = (parameters: Record<string, unknown>) => ({
+      ...baseRequest,
+      payload: {
+        ...baseRequest.payload,
+        parameters: { ...baseRequest.payload.parameters, ...parameters },
+      },
+    });
+    const withContext = (context: unknown) => ({
+      ...baseRequest,
+      payload: { ...baseRequest.payload, input: { context } },
+    });
+    const accepts = (request: unknown) =>
+      AlibabaInferenceRunTaskRequestSchema.safeParse(request).success;
+
+    expect(accepts(baseRequest)).toBe(true);
+    expect(
+      accepts(
+        withParameters({
+          disfluency_removal_enabled: true,
+          intermediate_result_enabled: true,
+          keep_dialect: false,
+          vad_model: "near_meeting_16k",
+          max_sentence_silence: 800,
+          speech_noise_threshold: -0.2,
+          vocabulary_id: "vocab-123",
+          vocabulary: { "quarterly report": 5, Kellera: 50 },
+          language_hints: ["en", "zh"],
+          heartbeat: true,
+        })
+      )
+    ).toBe(true);
+
+    // Only 16 kHz is served; Fun-ASR's other rates stay valid for fun-asr ids.
+    expect(accepts(withParameters({ sample_rate: 8000 }))).toBe(false);
+    expect(
+      accepts({
+        ...withParameters({ sample_rate: 8000 }),
+        payload: {
+          ...withParameters({ sample_rate: 8000 }).payload,
+          model: "fun-asr-flash-8k-realtime",
+        },
+      })
+    ).toBe(true);
+    expect(accepts(withParameters({ vad_model: "far_field" }))).toBe(false);
+    expect(accepts(withParameters({ vocabulary: { report: 7 } }))).toBe(false);
+    expect(accepts(withParameters({ language_hints: ["xx"] }))).toBe(false);
+    expect(accepts(withParameters({ max_sentence_silence: 100 }))).toBe(false);
+
+    const userTurn = {
+      role: "user",
+      content: [
+        {
+          type: "input_text",
+          text: "We were discussing the quarterly report.",
+        },
+      ],
+    };
+    const assistantTurn = {
+      role: "assistant",
+      content: [
+        {
+          type: "text",
+          text: "Please send the quarterly report to the project lead.",
+        },
+      ],
+    };
+    expect(accepts(withContext([userTurn, assistantTurn]))).toBe(true);
+    expect(
+      accepts(
+        withContext([{ role: "user", content: [{ type: "text", text: "x" }] }])
+      )
+    ).toBe(false);
+
+    expect(
+      AlibabaInferenceContinueTaskRequestSchema.safeParse({
+        header: {
+          action: "continue-task",
+          task_id: "0123456789abcdef0123456789abcdef",
+          streaming: "duplex",
+        },
+        payload: { input: { context: [userTurn, assistantTurn] } },
+      }).success
+    ).toBe(true);
   });
 });

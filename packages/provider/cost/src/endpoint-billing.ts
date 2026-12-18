@@ -1373,12 +1373,12 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "alibaba",
     {
       kind: "metered",
-      unit: "seconds",
+      unit: "seconds or tokens",
       reason:
-        "WebSocket session: bills the seconds of input audio; each final result states them in usage.duration",
+        "WebSocket session: Fun-ASR-Realtime bills the seconds of input audio (usage.duration); Qwen-Audio-ASR-Message bills input and output tokens (usage.input_tokens, usage.output_tokens). Each final result and task-finished state them in usage",
       source: {
         url: "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
-        asOf: "2026-12-11",
+        asOf: "2026-12-18",
       },
     },
     ["WS apiWs.v1.inference"]

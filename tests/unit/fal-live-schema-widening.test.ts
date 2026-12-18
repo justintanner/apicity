@@ -189,12 +189,14 @@ describe("fal request schemas widened to the live queue OpenAPI (2026-11-27)", (
     }
   );
 
-  // Left out on purpose: the live list adds `high`, but neither the card
-  // ("$0.025/MP") nor the field description publishes a rate for it, and the
-  // edit endpoint's `high` carries a surcharge, so the estimate could not be
-  // right for it.
-  it("keeps krea/v3/text-to-image reasoning_level high refused", () => {
+  // Widened on 2026-12-18 (ac-2xmsh9) after fal published the per-image card
+  // rate for `high` (+$0.02/image) and a live 1024x1024 recording confirmed
+  // $0.05 (`x-fal-billable-units: 2.0`). `ultra` remains refused on t2i.
+  it("accepts krea/v3/text-to-image reasoning_level high and still refuses ultra", () => {
     expect(accepts("krea/v3/text-to-image", { reasoning_level: "high" })).toBe(
+      true
+    );
+    expect(accepts("krea/v3/text-to-image", { reasoning_level: "ultra" })).toBe(
       false
     );
   });

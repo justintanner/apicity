@@ -3429,19 +3429,37 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "fal",
     {
       kind: "metered",
+      unit: "images",
+      source: {
+        url: "https://fal.ai/models/krea/v3/edit",
+        asOf: "2026-12-18",
+      },
+    },
+    ["POST krea.v3.edit"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
+      unit: "images",
+      source: {
+        url: "https://fal.ai/models/krea/v3/text-to-image",
+        asOf: "2026-12-18",
+      },
+    },
+    ["POST krea.v3.textToImage"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
       unit: "megapixels",
       source: {
         url: "https://api.fal.ai/v1/models/pricing",
         asOf: "2026-11-04",
       },
     },
-    [
-      "POST hunyuan.v3.instructEdit",
-      "POST krea.v3.edit",
-      "POST krea.v3.textToImage",
-      "POST qwenImage",
-      "POST qwenImage.edit",
-    ]
+    ["POST hunyuan.v3.instructEdit", "POST qwenImage", "POST qwenImage.edit"]
   ),
   ...rows(
     "fal",

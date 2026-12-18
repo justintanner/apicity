@@ -713,8 +713,8 @@ fal	klingVideo.v3.turbo.pro.imageToVideo	POST	metered	seconds		https://api.fal.a
 fal	klingVideo.v3.turbo.pro.textToVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	klingVideo.v3.turbo.standard.imageToVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	klingVideo.v3.turbo.standard.textToVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
-fal	krea.v3.edit	POST	metered	megapixels		https://api.fal.ai/v1/models/pricing	2026-11-04
-fal	krea.v3.textToImage	POST	metered	megapixels		https://api.fal.ai/v1/models/pricing	2026-11-04
+fal	krea.v3.edit	POST	metered	images		https://fal.ai/models/krea/v3/edit	2026-12-18
+fal	krea.v3.textToImage	POST	metered	images		https://fal.ai/models/krea/v3/text-to-image	2026-12-18
 fal	lightricks.ltx2p5.audioToVideo.fast	POST	metered	units		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	lightricks.ltx2p5.audioToVideo.pro	POST	metered	units		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	lightricks.ltx2p5.imageToVideo.fast	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04

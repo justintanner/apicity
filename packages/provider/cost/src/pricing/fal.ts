@@ -241,19 +241,40 @@ const perWholeMegapixel = (
   source: source(endpointId, on),
 });
 
-// Krea 3 edit, read from the reasoning_level description on the queue
-// OpenAPI on 2026-10-29. low and medium bill $0.025 per megapixel of the
-// output plus each reference. A reference larger than the output counts as
-// the output size. Reference pixel sizes are not in the payload, so each
-// reference is counted at the output size (the card's maximum) and the
-// estimate warns that a smaller reference bills less. high adds a flat
-// $0.125. ultra ignores image_size and is a flat price by reference count,
-// so its megapixel units are 0 and the flat price is `extra`. An omitted
-// reasoning_level is the schema default, medium. auto or an omitted
-// image_size has no billable area on the non-ultra tiers.
+// Krea 3 edit and text-to-image, cards re-read 2026-12-18 (fal.ai model page
+// `pricingInfoOverride` and llms.txt; wording carried since 2026-12-11).
+// `GET /v1/models/pricing` and `publicEndpointBilling` still report $0.025 per
+// megapixel, but fal bills the per-image card by emitting
+// `x-fal-billable-units = USD / 0.025` — confirmed 2026-12-18 by the
+// 1024x1024 high-reasoning text-to-image recording (`x-fal-billable-units: 2.0`,
+// $0.05 = $0.03 at 1K + $0.02 high; wallet delta $0.050000000).
+//
+// Neither llms.txt nor the OpenAPI `image_size` field states a custom pixel
+// threshold for "1K", so this table uses `PIXELS_PER_MEGAPIXEL` (1024 x 1024 =
+// 1,048,576 pixels), matching fal's binary megapixel convention and the
+// `square_hd` preset. All six fixed presets are <= 1,048,576 pixels (1K). An
+// omitted or `"auto"` `image_size` has no fixed dimensions on non-ultra tiers,
+// so it stays unpriced and warns.
+//
+// Edit card: $0.03 at 1K and $0.06 above 1K per output image. Each reference
+// image adds $0.02 at 1K and $0.07 above 1K. `high` adds $0.02. `ultra` adds
+// $0.20, always bills the output at $0.06, and charges $0.07 for each of the
+// first four reference images and $0.02 for each one after that, at any size.
+// An omitted `reasoning_level` is the schema default, `medium`. `low` is
+// retained for backwards compatibility (accepted by the live runtime) and
+// bills the same base rate as `medium`.
 const KREA_V3_EDIT = "krea/v3/edit";
-const KREA_V3_EDIT_AS_OF = "2026-10-29";
-const KREA_V3_MEGAPIXEL_USD = 0.025;
+const KREA_V3_TEXT_TO_IMAGE = "krea/v3/text-to-image";
+const KREA_V3_AS_OF = "2026-12-18";
+const KREA_V3_1K_MAX_PIXELS = PIXELS_PER_MEGAPIXEL;
+const KREA_V3_OUTPUT_1K_USD = 0.03;
+const KREA_V3_OUTPUT_ABOVE_1K_USD = 0.06;
+const KREA_V3_HIGH_ADDON_USD = 0.02;
+const KREA_V3_REF_1K_USD = 0.02;
+const KREA_V3_REF_ABOVE_1K_USD = 0.07;
+const KREA_V3_ULTRA_ADDON_USD = 0.2;
+const KREA_V3_ULTRA_REF_FIRST_4_USD = 0.07;
+const KREA_V3_ULTRA_REF_AFTER_4_USD = 0.02;
 
 function kreaV3Reasoning(p: Record<string, unknown>): string | undefined {
   if (p.reasoning_level === undefined) return "medium";
@@ -267,19 +288,34 @@ function kreaV3ReferenceCount(p: Record<string, unknown>): number | undefined {
   return p.image_urls.length;
 }
 
-function kreaV3OutputMegapixels(
-  p: Record<string, unknown>
-): number | undefined {
-  const area = imageArea(p);
-  if (area === undefined) return undefined;
-  return area / PIXELS_PER_MEGAPIXEL;
+function kreaV3SizeTier(p: Record<string, unknown>): "1K" | ">1K" | undefined {
+  const size = p.image_size;
+  if (size === undefined) return undefined;
+  const preset = asString(size);
+  if (preset !== undefined) {
+    const dims = PRESET_DIMENSIONS[preset];
+    if (!dims) return undefined;
+    return dims[0] * dims[1] <= KREA_V3_1K_MAX_PIXELS ? "1K" : ">1K";
+  }
+  const explicit = asObject(size);
+  if (!explicit) return undefined;
+  const width = asNumber(explicit.width);
+  const height = asNumber(explicit.height);
+  if (
+    width === undefined ||
+    height === undefined ||
+    width <= 0 ||
+    height <= 0
+  ) {
+    return undefined;
+  }
+  return width * height <= KREA_V3_1K_MAX_PIXELS ? "1K" : ">1K";
 }
 
-function kreaV3UltraUsd(refs: number): number {
-  const published = [0, 0.27, 0.3, 0.32, 0.35];
-  const listed = published[refs];
-  if (listed !== undefined) return listed;
-  return 0.35 + (refs - 4) * 0.0275;
+function kreaV3UltraExtraUsd(refs: number): number {
+  const firstFour = Math.min(refs, 4) * KREA_V3_ULTRA_REF_FIRST_4_USD;
+  const pastFour = Math.max(refs - 4, 0) * KREA_V3_ULTRA_REF_AFTER_4_USD;
+  return KREA_V3_ULTRA_ADDON_USD + firstFour + pastFour;
 }
 
 function kreaV3PricedLevel(level: string | undefined): boolean {
@@ -293,16 +329,16 @@ function kreaV3PricedLevel(level: string | undefined): boolean {
 
 const kreaV3Edit = (): ModelPricing => ({
   kind: "perUnit",
-  unit: "megapixels",
+  unit: "images",
   units: (p) => {
     const refs = kreaV3ReferenceCount(p);
     if (refs === undefined) return undefined;
     const level = kreaV3Reasoning(p);
-    if (level === "ultra") return 0;
+    if (level === "ultra") return 1;
     if (level !== "low" && level !== "medium" && level !== "high") {
       return undefined;
     }
-    return kreaV3OutputMegapixels(p);
+    return kreaV3SizeTier(p) !== undefined ? 1 : undefined;
   },
   warn: (p) => {
     const level = kreaV3Reasoning(p);
@@ -318,17 +354,13 @@ const kreaV3Edit = (): ModelPricing => ({
         `fal '${KREA_V3_EDIT}': reasoning_level '${String(level)}' is not a priced tier`
       );
     }
-    if (level === "low" || level === "medium" || level === "high") {
-      const megapixels = kreaV3OutputMegapixels(p);
-      if (megapixels === undefined) {
-        messages.push(
-          `fal '${KREA_V3_EDIT}': image_size is omitted, auto, or unrecognized; low, medium, and high bill output megapixels, so pass an explicit size`
-        );
-      } else if (refs !== undefined) {
-        messages.push(
-          `fal '${KREA_V3_EDIT}': each reference is counted at the output size (${megapixels} megapixels). A smaller reference bills less; a larger one is capped at the output size.`
-        );
-      }
+    if (
+      (level === "low" || level === "medium" || level === "high") &&
+      kreaV3SizeTier(p) === undefined
+    ) {
+      messages.push(
+        `fal '${KREA_V3_EDIT}': image_size is omitted, auto, or unrecognized; low, medium, and high bill by output size tier (1K or above 1K), so pass an explicit size`
+      );
     }
     return messages;
   },
@@ -336,72 +368,83 @@ const kreaV3Edit = (): ModelPricing => ({
     const refs = kreaV3ReferenceCount(p);
     if (refs === undefined) return undefined;
     const level = kreaV3Reasoning(p);
-    if (level === "ultra") return kreaV3UltraUsd(refs);
+    if (level === "ultra") return kreaV3UltraExtraUsd(refs);
     if (level !== "low" && level !== "medium" && level !== "high") {
       return undefined;
     }
-    const megapixels = kreaV3OutputMegapixels(p);
-    if (megapixels === undefined) return undefined;
-    const references = megapixels * refs * KREA_V3_MEGAPIXEL_USD;
-    return level === "high" ? references + 0.125 : references;
+    const tier = kreaV3SizeTier(p);
+    if (tier === undefined) return undefined;
+    const refRate =
+      tier === "1K" ? KREA_V3_REF_1K_USD : KREA_V3_REF_ABOVE_1K_USD;
+    const reasoning = level === "high" ? KREA_V3_HIGH_ADDON_USD : 0;
+    return refs * refRate + reasoning;
   },
-  select: [],
-  rates: { "": KREA_V3_MEGAPIXEL_USD },
-  source: source(KREA_V3_EDIT, KREA_V3_EDIT_AS_OF),
+  select: [
+    {
+      name: "image_size",
+      pick: (p) => (kreaV3Reasoning(p) === "ultra" ? ">1K" : kreaV3SizeTier(p)),
+    },
+  ],
+  rates: {
+    "1K": KREA_V3_OUTPUT_1K_USD,
+    ">1K": KREA_V3_OUTPUT_ABOVE_1K_USD,
+  },
+  source: source(KREA_V3_EDIT, KREA_V3_AS_OF),
 });
 
-// Krea 3 text-to-image, read from the reasoning_level description on the
-// queue OpenAPI on 2026-10-29. The input has no reference images. Both
-// low and medium bill $0.025 per output megapixel. The model page's
-// overview sentence about references is the edit card's wording; this
-// schema does not accept image_urls. Fractional megapixels are priced
-// exactly, the same rule the edit recording confirmed. An omitted
-// reasoning_level is the schema default, medium. auto or an omitted
-// image_size has no billable area.
-const KREA_V3_TEXT_TO_IMAGE = "krea/v3/text-to-image";
-const KREA_V3_TEXT_TO_IMAGE_AS_OF = "2026-10-29";
-
+// Krea 3 text-to-image, card re-read 2026-12-18 (fal.ai model page
+// `pricingInfoOverride` and llms.txt): $0.03 at 1K and $0.06 above 1K per
+// image; `high` adds $0.02 per image ($0.05 at 1K, $0.08 above 1K). No
+// reference images. An omitted `reasoning_level` is the schema default,
+// `medium`; `low` is retained for backwards compatibility and bills the base
+// per-image rate. An omitted or `"auto"` `image_size` has no fixed output
+// dimensions and stays unpriced.
 function kreaV3TextToImageLevel(
   p: Record<string, unknown>
-): "low" | "medium" | undefined {
+): "low" | "medium" | "high" | undefined {
   const level = kreaV3Reasoning(p);
-  if (level === "low" || level === "medium") return level;
+  if (level === "low" || level === "medium" || level === "high") return level;
   return undefined;
 }
 
 const kreaV3TextToImage = (): ModelPricing => ({
   kind: "perUnit",
-  unit: "megapixels",
+  unit: "images",
   units: (p) => {
     if (kreaV3TextToImageLevel(p) === undefined) return undefined;
-    return kreaV3OutputMegapixels(p);
+    return kreaV3SizeTier(p) !== undefined ? 1 : undefined;
   },
   warn: (p) => {
     const messages: string[] = [];
     const level = kreaV3Reasoning(p);
-    if (level !== "low" && level !== "medium") {
+    if (level !== "low" && level !== "medium" && level !== "high") {
       messages.push(
         `fal '${KREA_V3_TEXT_TO_IMAGE}': reasoning_level '${String(level)}' is not a priced tier`
       );
     }
     if (
-      (level === "low" || level === "medium") &&
-      kreaV3OutputMegapixels(p) === undefined
+      (level === "low" || level === "medium" || level === "high") &&
+      kreaV3SizeTier(p) === undefined
     ) {
       messages.push(
-        `fal '${KREA_V3_TEXT_TO_IMAGE}': image_size is omitted, auto, or unrecognized; low and medium bill output megapixels, so pass an explicit size`
+        `fal '${KREA_V3_TEXT_TO_IMAGE}': image_size is omitted, auto, or unrecognized; pass an explicit size to select the 1K ($0.03) or above-1K ($0.06) tier`
       );
     }
     return messages;
   },
-  extra: (p) => {
-    if (kreaV3TextToImageLevel(p) === undefined) return undefined;
-    if (kreaV3OutputMegapixels(p) === undefined) return undefined;
-    return 0;
+  select: [
+    { name: "image_size", pick: (p) => kreaV3SizeTier(p) },
+    { name: "reasoning_level", pick: (p) => kreaV3TextToImageLevel(p) },
+  ],
+  rates: {
+    "1K|low": KREA_V3_OUTPUT_1K_USD,
+    "1K|medium": KREA_V3_OUTPUT_1K_USD,
+    "1K|high": KREA_V3_OUTPUT_1K_USD + KREA_V3_HIGH_ADDON_USD,
+    ">1K|low": KREA_V3_OUTPUT_ABOVE_1K_USD,
+    ">1K|medium": KREA_V3_OUTPUT_ABOVE_1K_USD,
+    ">1K|high": KREA_V3_OUTPUT_ABOVE_1K_USD + KREA_V3_HIGH_ADDON_USD,
   },
-  select: [],
-  rates: { "": KREA_V3_MEGAPIXEL_USD },
-  source: source(KREA_V3_TEXT_TO_IMAGE, KREA_V3_TEXT_TO_IMAGE_AS_OF),
+  source: source(KREA_V3_TEXT_TO_IMAGE, KREA_V3_AS_OF),
 });
 
 const perCharacter = (
@@ -3994,16 +4037,19 @@ export const fal: Record<string, ModelPricing> = {
   // $0.01.
   "meta/muse-image/edit": perImage("meta/muse-image/edit", 0.01, "2026-10-08"),
 
-  // Krea 3 edit. See kreaV3Edit() for the card. The recording is
-  // reasoning_level low at 1024x1024 with one cat1.jpg reference. The
-  // estimate counts that reference at the 1 MP output ($0.05). The call
-  // billed x-fal-billable-units 1.75 ($0.04375): the 768x1024 reference
-  // is smaller than the output, so fal billed it at its own size.
+  // Krea 3 edit. See kreaV3Edit() for the 2026-12-18 per-image card ($0.03 at
+  // 1K / $0.06 above 1K, +$0.02 / +$0.07 per reference, high +$0.02, ultra
+  // +$0.20 + $0.06 output + $0.07 first 4 refs + $0.02 past 4). The 2026-10-29
+  // recording (1024x1024 low with one cat1.jpg reference) billed under the old
+  // $0.025/MP card (`x-fal-billable-units: 1.75`, $0.04375); the new card
+  // prices it at $0.05 ($0.03 + $0.02).
   "krea/v3/edit": kreaV3Edit(),
 
-  // Krea 3 text-to-image. See kreaV3TextToImage(). The recording is
-  // reasoning_level low at 1024x1024 with no reference images. It billed
-  // x-fal-billable-units 1.0 ($0.025).
+  // Krea 3 text-to-image. See kreaV3TextToImage() for the 2026-12-18 per-image
+  // card ($0.03 at 1K / $0.06 above 1K, high +$0.02). The 2026-12-18 recording
+  // (1024x1024 high) billed `x-fal-billable-units: 2.0` ($0.05, confirmed by
+  // wallet delta $0.050000000). The 2026-10-29 recording (1024x1024 low) billed
+  // under the old $0.025/MP card (`x-fal-billable-units: 1.0`, $0.025).
   "krea/v3/text-to-image": kreaV3TextToImage(),
 
   // Muse Image text-to-image bills $0.01 per image. num_images

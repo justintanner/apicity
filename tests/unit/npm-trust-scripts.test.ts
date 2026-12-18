@@ -17,19 +17,26 @@ import { repoRoot } from "../../scripts/lib/provider-scope.mjs";
 import { readPublishablePackages } from "../../scripts/lib/release-npm.mjs";
 import {
   EXPECTED_PERMISSIONS,
+  FORTY_EIGHT_HOUR_NOTICE,
   GITHUB_ENVIRONMENT,
   OPERATOR_EXIT,
   PINNED_NPM_SPEC,
+  PLACEHOLDER_VERSION,
   REPO,
   REPO_URL,
   ROW_RESULT,
-  FORTY_EIGHT_HOUR_NOTICE,
   TRUST_PAUSE_MS,
   TWO_FACTOR_SKIP_NOTICE,
+  VISIBILITY_MAX_ATTEMPTS,
+  VISIBILITY_POLL_MS,
+  VISIBILITY_PROGRESS_INTERVAL_MS,
+  VISIBILITY_WAIT_MINUTES,
   WORKFLOW_FILE,
   compareTrustConfigs,
+  createDefaultRunner,
   createDefaultSink,
   isPackageNotFound,
+  isPublishAlreadyUploaded,
   parseTrustListJson,
   runNewPackage,
   runTrustSetup,
@@ -1989,21 +1996,776 @@ describe("parseTrustListJson, compareTrustConfigs, and validateGitHubEnvironment
   });
 });
 
+describe("placeholder wait up to 30 min, re-upload refusal, and timeout guidance (ac-okve7t)", () => {
+  const publishNotices = [
+    "npm notice",
+    "npm notice Publishing to https://registry.npmjs.org/ with tag latest and public access",
+  ];
+
+  function npmPublishStillProcessingError(pkg: string): CommandResult {
+    const escaped = pkg.replaceAll("/", "%2f");
+    return {
+      ok: false,
+      code: 1,
+      stdout: "",
+      stderr: [
+        ...publishNotices,
+        "npm error code E409",
+        `npm error 409 Conflict - PUT https://registry.npmjs.org/${escaped} - Cannot publish over previously staged version`,
+        "npm error A complete log of this run can be found in: /home/operator/.npm/_logs/debug-0.log",
+      ].join("\n"),
+    };
+  }
+
+  function npmPublishAlreadyVisibleClientError(
+    version = PLACEHOLDER_VERSION
+  ): CommandResult {
+    return {
+      ok: false,
+      code: 1,
+      stdout: "",
+      stderr: [
+        ...publishNotices,
+        `npm error You cannot publish over the previously published versions: ${version}.`,
+        "npm error A complete log of this run can be found in: /home/operator/.npm/_logs/debug-0.log",
+      ].join("\n"),
+    };
+  }
+
+  function npmPublishAlreadyVisibleRegistryError(
+    pkg: string,
+    version = PLACEHOLDER_VERSION
+  ): CommandResult {
+    const escaped = pkg.replaceAll("/", "%2f");
+    return {
+      ok: false,
+      code: 1,
+      stdout: "",
+      stderr: [
+        ...publishNotices,
+        "npm error code E403",
+        `npm error 403 403 Forbidden - PUT https://registry.npmjs.org/${escaped} - You cannot publish over the previously published versions: ${version}.`,
+        "npm error 403 In most cases, you or one of your dependencies are requesting a package version that is forbidden by your security policy, or on a server you do not have access to.",
+      ].join("\n"),
+    };
+  }
+
+  it("default visibility wait covers 30 minutes and logs once-a-minute processing progress while waiting", async () => {
+    expect((VISIBILITY_MAX_ATTEMPTS - 1) * VISIBILITY_POLL_MS).toBe(
+      30 * 60_000
+    );
+    expect(VISIBILITY_WAIT_MINUTES).toBe(30);
+    expect(VISIBILITY_PROGRESS_INTERVAL_MS).toBe(60_000);
+
+    let published = false;
+    let postPublishPolls = 0;
+    // Simulate a 7 min 10 s background processing window (43 sleeps of 10 s).
+    const pollsUntilVisible = 44;
+    const stub = makeStubRunner({
+      viewHandler: (pkg) => {
+        if (!published) {
+          return npmViewNotFound(pkg);
+        }
+        postPublishPolls += 1;
+        if (postPublishPolls < pollsUntilVisible) {
+          return npmViewNotFound(pkg);
+        }
+        return { ok: true, code: 0, stdout: "0.0.0\n" };
+      },
+      publishHandler: () => {
+        published = true;
+        return { ok: true, code: 0, stdout: "+ @apicity/slow-pkg@0.0.0\n" };
+      },
+    });
+    const timeline = recordTimeline(stub);
+
+    const result = await runNewPackage({
+      argv: ["--apply", "@apicity/slow-pkg"],
+      repoRoot,
+      run: timeline.run,
+      sleep: stub.sleep,
+      sink: timeline.sink,
+    });
+
+    expect(result.exitCode).toBe(OPERATOR_EXIT.OK);
+    expect(result.rows).toEqual([
+      { name: "@apicity/slow-pkg", result: ROW_RESULT.SET, detail: "" },
+    ]);
+    expect(
+      stub.calls.filter(
+        (c) => npmSubcommand(c.command, c.args)?.[0] === "publish"
+      )
+    ).toHaveLength(1);
+    expect(postPublishPolls).toBe(pollsUntilVisible);
+    expect(stub.pauses).toEqual([
+      ...Array.from(
+        { length: pollsUntilVisible - 1 },
+        () => VISIBILITY_POLL_MS
+      ),
+      TRUST_PAUSE_MS,
+    ]);
+
+    const progressLines = result.lines.filter((line) =>
+      line.startsWith("Still waiting for @apicity/slow-pkg (")
+    );
+    expect(progressLines).toHaveLength(7);
+    expect(progressLines[0]).toContain("1 min of up to 30 min");
+    expect(progressLines[0]).toContain("upload was accepted");
+    expect(progressLines[0]).toContain("still processing");
+    expect(progressLines[6]).toContain("7 min of up to 30 min");
+
+    const visibleLine = lineIndex(timeline.events, (l) =>
+      l.includes("@apicity/slow-pkg@0.0.0 is visible on npm.")
+    );
+    const lastProgress = lineIndex(
+      timeline.events,
+      (l) => l === progressLines[6]
+    );
+    expect(lastProgress).toBeGreaterThan(-1);
+    expect(lastProgress).toBeLessThan(visibleLine);
+  });
+
+  it.each([
+    {
+      label: "E409 Conflict while version is still processing / staged",
+      publishResult: (pkg: string) => npmPublishStillProcessingError(pkg),
+    },
+    {
+      label:
+        "client-side publish.js:182 error when version 0.0.0 is already visible",
+      publishResult: () => npmPublishAlreadyVisibleClientError("0.0.0"),
+    },
+    {
+      label: "registry E403 PUT error when version 0.0.0 is already visible",
+      publishResult: (pkg: string) =>
+        npmPublishAlreadyVisibleRegistryError(pkg, "0.0.0"),
+    },
+    {
+      label: "legacy EPUBLISHCONFLICT",
+      publishResult: () => ({
+        ok: false,
+        code: 1,
+        stdout: "",
+        stderr: [
+          "npm error code EPUBLISHCONFLICT",
+          "npm error publish fail Cannot publish over existing version.",
+        ].join("\n"),
+      }),
+    },
+  ])(
+    "re-upload refusal ($label) does not fail, enters the visibility wait, and never publishes twice",
+    async ({ publishResult }) => {
+      const pkg = "@apicity/reupload-pkg";
+      let publishAttempts = 0;
+      let postPublishPolls = 0;
+      let capturedCwd: string | undefined;
+
+      const stub = makeStubRunner({
+        viewHandler: (name) => {
+          if (publishAttempts === 0) {
+            return npmViewNotFound(name);
+          }
+          postPublishPolls += 1;
+          if (postPublishPolls < 3) {
+            return npmViewNotFound(name);
+          }
+          return { ok: true, code: 0, stdout: "0.0.0\n" };
+        },
+        publishHandler: (cwd) => {
+          capturedCwd = cwd;
+          publishAttempts += 1;
+          return publishResult(pkg);
+        },
+      });
+
+      const result = await runNewPackage({
+        argv: ["--apply", pkg],
+        repoRoot,
+        run: stub.run,
+        sleep: stub.sleep,
+        visibilityPollMs: 10_000,
+        visibilityMaxAttempts: 10,
+      });
+
+      expect(result.exitCode).toBe(OPERATOR_EXIT.OK);
+      expect(result.rows).toEqual([
+        { name: pkg, result: ROW_RESULT.SET, detail: "" },
+      ]);
+      expect(publishAttempts).toBe(1);
+      expect(postPublishPolls).toBe(3);
+      expect(capturedCwd).toBeTruthy();
+      expect(existsSync(capturedCwd!)).toBe(false);
+      expect(result.lines.join("\n")).toContain("already uploaded");
+      expect(stub.pauses).toEqual([10_000, 10_000, TRUST_PAUSE_MS]);
+    }
+  );
+
+  it.each([
+    {
+      label: "E403 permission denied (with preceding npm notice)",
+      result: (pkg: string): CommandResult => ({
+        ok: false,
+        code: 1,
+        stderr: [
+          ...publishNotices,
+          "npm error code E403",
+          `npm error 403 403 Forbidden - PUT https://registry.npmjs.org/${pkg.replaceAll("/", "%2f")} - You do not have permission to publish "${pkg}".`,
+        ].join("\n"),
+      }),
+      shown: "npm error code E403",
+    },
+    {
+      label: "E403 E_STAGE_REQUIRED",
+      result: (pkg: string): CommandResult => ({
+        ok: false,
+        code: 1,
+        stderr: [
+          ...publishNotices,
+          "npm error code E403",
+          `npm error 403 403 Forbidden - PUT https://registry.npmjs.org/${pkg.replaceAll("/", "%2f")} - E_STAGE_REQUIRED`,
+        ].join("\n"),
+      }),
+      shown: "npm error code E403",
+    },
+    {
+      label: "E403 over a different version (1.0.0, not 0.0.0)",
+      result: (pkg: string): CommandResult =>
+        npmPublishAlreadyVisibleRegistryError(pkg, "1.0.0"),
+      shown: "npm error code E403",
+    },
+    {
+      label: "E403 naming a different package",
+      result: (pkg: string): CommandResult =>
+        npmPublishAlreadyVisibleRegistryError(`${pkg}-two`, "0.0.0"),
+      shown: "npm error code E403",
+    },
+    {
+      label: "E409 naming a different package",
+      result: (pkg: string): CommandResult =>
+        npmPublishStillProcessingError(`${pkg}-two`),
+      shown: "npm error code E409",
+    },
+    {
+      label: "E409 with unrelated conflict message",
+      result: (pkg: string): CommandResult => ({
+        ok: false,
+        code: 1,
+        stderr: [
+          ...publishNotices,
+          "npm error code E409",
+          `npm error 409 Conflict - PUT https://registry.npmjs.org/${pkg.replaceAll("/", "%2f")} - Package name reserved`,
+        ].join("\n"),
+      }),
+      shown: "npm error code E409",
+    },
+    {
+      label: "EOTP (with preceding npm notice)",
+      result: (): CommandResult => ({
+        ok: false,
+        code: 1,
+        stderr: [
+          ...publishNotices,
+          "npm error code EOTP",
+          "npm error This operation requires a one-time password.",
+        ].join("\n"),
+      }),
+      shown: "npm error code EOTP",
+    },
+    {
+      label: "E500 server error",
+      result: (): CommandResult => ({
+        ok: false,
+        code: 1,
+        stderr: [...publishNotices, "npm error code E500"].join("\n"),
+      }),
+      shown: "npm error code E500",
+    },
+    {
+      label: "empty stderr",
+      result: (): CommandResult => ({
+        ok: false,
+        code: 1,
+        stdout: "",
+        stderr: "",
+      }),
+      shown: "failed with exit code 1 and no output",
+    },
+  ])(
+    "other publish failure ($label) stays exit 1 with npm's own first error line and skips wait/trust",
+    async ({ result: publishError, shown }) => {
+      const pkg = "@apicity/brand-new";
+      const sunk: Array<{ line: string; stream: string }> = [];
+      const stub = makeStubRunner({
+        publishHandler: () => publishError(pkg),
+      });
+
+      const result = await runNewPackage({
+        argv: ["--apply", pkg],
+        repoRoot,
+        run: stub.run,
+        sleep: stub.sleep,
+        sink: (line: string, stream: string) => sunk.push({ line, stream }),
+      });
+
+      expect(result.exitCode).toBe(OPERATOR_EXIT.FAILED);
+      expect(
+        stub.calls.filter(
+          (c) => npmSubcommand(c.command, c.args)?.[0] === "publish"
+        )
+      ).toHaveLength(1);
+      // Only the initial pre-publish `npm view` ran; zero wait polls and zero trust calls.
+      expect(
+        stub.calls.filter(
+          (c) => npmSubcommand(c.command, c.args)?.[0] === "view"
+        )
+      ).toHaveLength(1);
+      expect(
+        stub.calls.filter(
+          (c) => npmSubcommand(c.command, c.args)?.[0] === "trust"
+        )
+      ).toEqual([]);
+      const errorLine = sunk.find((s) =>
+        s.line.startsWith(`Placeholder publish failed for ${pkg}: `)
+      );
+      expect(errorLine?.stream).toBe("stderr");
+      expect(errorLine?.line).toContain(shown);
+      expect(errorLine?.line).not.toContain("npm notice");
+    }
+  );
+
+  it("isPublishAlreadyUploaded handles ANSI-colored stderr and stays fail-closed", () => {
+    const colored = {
+      ok: false,
+      code: 1,
+      stderr:
+        "\u001b[31mnpm error\u001b[0m You cannot publish over the previously published versions: 0.0.0.\n",
+    };
+    expect(isPublishAlreadyUploaded(colored, "@apicity/foo", "0.0.0")).toBe(
+      true
+    );
+    expect(
+      isPublishAlreadyUploaded(
+        { ok: true, code: 0, stderr: colored.stderr },
+        "@apicity/foo",
+        "0.0.0"
+      )
+    ).toBe(false);
+    expect(
+      isPublishAlreadyUploaded(
+        npmPublishAlreadyVisibleClientError("0.0.1"),
+        "@apicity/foo",
+        "0.0.0"
+      )
+    ).toBe(false);
+  });
+
+  it("timeout after 30 minutes exits 1 on stderr, tells operator to wait, check npm view later, and re-run to skip publish, and never publishes twice", async () => {
+    const pkg = "@apicity/stuck-pkg";
+    const sunk: Array<{ line: string; stream: string }> = [];
+    const stub = makeStubRunner({
+      viewHandler: (name) => npmViewNotFound(name),
+      publishHandler: () => ({
+        ok: true,
+        code: 0,
+        stdout: `+ ${pkg}@0.0.0\n`,
+      }),
+    });
+
+    const result = await runNewPackage({
+      argv: ["--apply", pkg],
+      repoRoot,
+      run: stub.run,
+      sleep: stub.sleep,
+      sink: (line: string, stream: string) => sunk.push({ line, stream }),
+    });
+
+    expect(result.exitCode).toBe(OPERATOR_EXIT.FAILED);
+    expect(
+      stub.calls.filter(
+        (c) => npmSubcommand(c.command, c.args)?.[0] === "publish"
+      )
+    ).toHaveLength(1);
+    expect(
+      stub.calls.filter((c) => npmSubcommand(c.command, c.args)?.[0] === "view")
+    ).toHaveLength(1 + VISIBILITY_MAX_ATTEMPTS);
+    expect(
+      stub.calls.filter(
+        (c) => npmSubcommand(c.command, c.args)?.[0] === "trust"
+      )
+    ).toEqual([]);
+    expect(stub.pauses).toHaveLength(VISIBILITY_MAX_ATTEMPTS - 1);
+    expect(stub.pauses.reduce((sum, ms) => sum + ms, 0)).toBe(30 * 60_000);
+
+    const progressLines = result.lines.filter((line) =>
+      line.startsWith(`Still waiting for ${pkg} (`)
+    );
+    expect(progressLines).toHaveLength(29);
+    expect(progressLines[0]).toContain("1 min of up to 30 min");
+    expect(progressLines[28]).toContain("29 min of up to 30 min");
+
+    const timeoutEntry = sunk.find((s) =>
+      s.line.startsWith(`Timed out waiting for ${pkg}`)
+    );
+    expect(timeoutEntry?.stream).toBe("stderr");
+    expect(timeoutEntry?.line).toContain("after 30 min");
+    expect(timeoutEntry?.line).toContain(`npm view ${pkg} version`);
+    expect(timeoutEntry?.line).toContain("re-run");
+    expect(timeoutEntry?.line).toContain("skip the publish");
+  });
+
+  it("timeout after an E409 already-uploaded refusal also exits 1 with guidance and publishes only once", async () => {
+    const pkg = "@apicity/still-processing";
+    const sunk: Array<{ line: string; stream: string }> = [];
+    const stub = makeStubRunner({
+      viewHandler: (name) => npmViewNotFound(name),
+      publishHandler: () => npmPublishStillProcessingError(pkg),
+    });
+
+    const result = await runNewPackage({
+      argv: ["--apply", pkg],
+      repoRoot,
+      run: stub.run,
+      sleep: stub.sleep,
+      visibilityPollMs: 10_000,
+      visibilityMaxAttempts: 8,
+      sink: (line: string, stream: string) => sunk.push({ line, stream }),
+    });
+
+    expect(result.exitCode).toBe(OPERATOR_EXIT.FAILED);
+    expect(
+      stub.calls.filter(
+        (c) => npmSubcommand(c.command, c.args)?.[0] === "publish"
+      )
+    ).toHaveLength(1);
+    expect(result.lines.join("\n")).toContain("already uploaded");
+    expect(
+      result.lines.some(
+        (l) =>
+          l.startsWith(`Still waiting for ${pkg} (`) &&
+          l.includes("still processing")
+      )
+    ).toBe(true);
+    const timeoutEntry = sunk.find((s) =>
+      s.line.startsWith(`Timed out waiting for ${pkg}`)
+    );
+    expect(timeoutEntry?.stream).toBe("stderr");
+    expect(timeoutEntry?.line).toContain(`npm view ${pkg} version`);
+    expect(timeoutEntry?.line).toContain("skip the publish");
+  });
+
+  it("createDefaultRunner captures stderr while teeing it to process.stderr in interactive mode", async () => {
+    const stderrSpy = vi
+      .spyOn(process.stderr, "write")
+      .mockImplementation(() => true);
+    try {
+      const run = createDefaultRunner();
+      const res = await run(
+        process.execPath,
+        [
+          "-e",
+          'process.stderr.write("npm notice details\\nnpm error code E409\\n"); process.exit(1);',
+        ],
+        { interactive: true }
+      );
+      expect(res.ok).toBe(false);
+      expect(res.code).toBe(1);
+      expect(res.stderr).toContain("npm error code E409");
+      const written = stderrSpy.mock.calls.map(([c]) => String(c)).join("");
+      expect(written).toContain("npm error code E409");
+    } finally {
+      stderrSpy.mockRestore();
+    }
+  });
+});
+
+describe("--renew flag for expired trusted publishers (ac-okve7t)", () => {
+  it("dry run with --renew prints the revoke and create commands and sends zero writes (bulk and new-package)", async () => {
+    const bulkStub = makeStubRunner({ npmVersion: "11.21.3" });
+    const bulk = await runTrustSetup({
+      argv: ["--renew", "@apicity/openai"],
+      repoRoot,
+      run: bulkStub.run,
+      sleep: bulkStub.sleep,
+    });
+    expect(bulk.exitCode).toBe(OPERATOR_EXIT.OK);
+    expect(bulk.dryRun).toBe(true);
+    expect(bulkStub.calls).toEqual([
+      { command: "npm", args: ["--version"], options: undefined },
+    ]);
+    expect(bulkStub.calls.filter(isWriteCall)).toEqual([]);
+    expect(bulk.lines.join("\n")).toContain(
+      "npm trust revoke @apicity/openai --id=<id>"
+    );
+    expect(bulk.lines.join("\n")).toContain("npm trust github @apicity/openai");
+
+    const newStub = makeStubRunner({ npmVersion: "11.21.3" });
+    const single = await runNewPackage({
+      argv: ["--renew", "@apicity/openai"],
+      repoRoot,
+      run: newStub.run,
+      sleep: newStub.sleep,
+    });
+    expect(single.exitCode).toBe(OPERATOR_EXIT.OK);
+    expect(single.dryRun).toBe(true);
+    expect(newStub.calls).toEqual([
+      { command: "npm", args: ["--version"], options: undefined },
+    ]);
+    expect(newStub.calls.filter(isWriteCall)).toEqual([]);
+    expect(single.lines.join("\n")).toContain(
+      "npm trust revoke @apicity/openai --id=<id>"
+    );
+  });
+
+  it("bulk --apply --renew revokes an equal stored publisher by its id, recreates it, reads back as 'renewed', and prints the 48-hour notice", async () => {
+    const stub = makeStubRunner({
+      packagesOnNpm: new Set(["@apicity/openai"]),
+      trustListBefore: {
+        "@apicity/openai": {
+          ok: true,
+          stdout: githubTrustJson({ id: "expired-id-1" }),
+        },
+      },
+      trustListAfter: {
+        "@apicity/openai": {
+          ok: true,
+          stdout: githubTrustJson({ id: "fresh-id-2" }),
+        },
+      },
+    });
+
+    const result = await runTrustSetup({
+      argv: ["--apply", "--renew", "@apicity/openai"],
+      repoRoot,
+      run: stub.run,
+      sleep: stub.sleep,
+    });
+
+    expect(result.exitCode).toBe(OPERATOR_EXIT.OK);
+    expect(result.rows).toEqual([
+      { name: "@apicity/openai", result: ROW_RESULT.RENEWED, detail: "" },
+    ]);
+    expect(
+      stub.calls.filter(isWriteCall).map((c) => c.args.slice(0, 4).join(" "))
+    ).toEqual([
+      "trust revoke @apicity/openai --id=expired-id-1",
+      "trust github @apicity/openai --repo",
+    ]);
+    expect(stub.pauses).toEqual([TRUST_PAUSE_MS, TRUST_PAUSE_MS]);
+    const out = result.lines.join("\n");
+    expect(out).toContain("renewed");
+    expect(out).toContain(FORTY_EIGHT_HOUR_NOTICE);
+    expect(out).toContain("reply done to the mayor");
+  });
+
+  it("new-package --apply --renew revokes and recreates an equal stored publisher and prints the 48-hour notice", async () => {
+    const stub = makeStubRunner({
+      packagesOnNpm: new Set(["@apicity/openai"]),
+      trustListBefore: {
+        "@apicity/openai": {
+          ok: true,
+          stdout: githubTrustJson({ id: "expired-id-9" }),
+        },
+      },
+      trustListAfter: {
+        "@apicity/openai": {
+          ok: true,
+          stdout: githubTrustJson({ id: "fresh-id-10" }),
+        },
+      },
+    });
+
+    const result = await runNewPackage({
+      argv: ["--apply", "--renew", "@apicity/openai"],
+      repoRoot,
+      run: stub.run,
+      sleep: stub.sleep,
+    });
+
+    expect(result.exitCode).toBe(OPERATOR_EXIT.OK);
+    expect(result.rows).toEqual([
+      { name: "@apicity/openai", result: ROW_RESULT.RENEWED, detail: "" },
+    ]);
+    expect(
+      stub.calls.filter(isWriteCall).map((c) => c.args.slice(0, 4).join(" "))
+    ).toEqual([
+      "trust revoke @apicity/openai --id=expired-id-9",
+      "trust github @apicity/openai --repo",
+    ]);
+    const out = result.lines.join("\n");
+    expect(out).toContain(FORTY_EIGHT_HOUR_NOTICE);
+    expect(out).toContain("pull request can merge now");
+  });
+
+  it("--apply --renew alone never revokes a differing or multiple stored publisher (requires --replace)", async () => {
+    const differing = githubTrustJson({ id: "wrong-id", file: "other.yml" });
+    const stub = makeStubRunner({
+      packagesOnNpm: new Set(["@apicity/openai"]),
+      trustListBefore: {
+        "@apicity/openai": { ok: true, stdout: differing },
+      },
+      trustListAfter: {
+        "@apicity/openai": { ok: true, stdout: differing },
+      },
+    });
+
+    const result = await runTrustSetup({
+      argv: ["--apply", "--renew", "@apicity/openai"],
+      repoRoot,
+      run: stub.run,
+      sleep: stub.sleep,
+    });
+
+    expect(result.exitCode).toBe(OPERATOR_EXIT.FAILED);
+    expect(result.rows[0]?.result).toBe(ROW_RESULT.DIFFERS);
+    expect(stub.calls.filter(isWriteCall)).toEqual([]);
+  });
+
+  it("--apply --renew combined with --replace renews matching packages ('renewed') and replaces differing packages ('set')", async () => {
+    const stub = makeStubRunner({
+      packagesOnNpm: new Set(["@apicity/openai", "@apicity/cli"]),
+      trustListBefore: {
+        "@apicity/openai": {
+          ok: true,
+          stdout: githubTrustJson({ id: "match-id" }),
+        },
+        "@apicity/cli": {
+          ok: true,
+          stdout: githubTrustJson({ id: "diff-id", file: "wrong.yml" }),
+        },
+      },
+    });
+
+    const result = await runTrustSetup({
+      argv: [
+        "--apply",
+        "--replace",
+        "--renew",
+        "@apicity/openai",
+        "@apicity/cli",
+      ],
+      repoRoot,
+      run: stub.run,
+      sleep: stub.sleep,
+    });
+
+    expect(result.exitCode).toBe(OPERATOR_EXIT.OK);
+    expect(result.rows).toEqual([
+      { name: "@apicity/openai", result: ROW_RESULT.RENEWED, detail: "" },
+      { name: "@apicity/cli", result: ROW_RESULT.SET, detail: "" },
+    ]);
+    expect(
+      stub.calls.filter(isWriteCall).map((c) => c.args.slice(0, 4).join(" "))
+    ).toEqual([
+      "trust revoke @apicity/openai --id=match-id",
+      "trust github @apicity/openai --repo",
+      "trust revoke @apicity/cli --id=diff-id",
+      "trust github @apicity/cli --repo",
+    ]);
+  });
+
+  it("--apply --renew fails closed if the stored publisher lacks id or if revoke fails (never calls trust github after failed revoke)", async () => {
+    const parsedNoId = JSON.parse(githubTrustJson()) as Record<string, unknown>;
+    delete parsedNoId.id;
+    const noIdStub = makeStubRunner({
+      packagesOnNpm: new Set(["@apicity/openai"]),
+      trustListBefore: {
+        "@apicity/openai": {
+          ok: true,
+          stdout: `\n${JSON.stringify(parsedNoId, null, 2)}\n\n`,
+        },
+      },
+    });
+    const noId = await runTrustSetup({
+      argv: ["--apply", "--renew", "@apicity/openai"],
+      repoRoot,
+      run: noIdStub.run,
+      sleep: noIdStub.sleep,
+    });
+    expect(noId.exitCode).toBe(OPERATOR_EXIT.FAILED);
+    expect(noId.rows[0]?.result).toBe(ROW_RESULT.UNREADABLE);
+    expect(noId.rows[0]?.detail).toContain("--renew");
+    expect(noIdStub.calls.filter(isWriteCall)).toEqual([]);
+
+    const revokeFailStub = makeStubRunner({
+      packagesOnNpm: new Set(["@apicity/openai"]),
+      trustListBefore: {
+        "@apicity/openai": {
+          ok: true,
+          stdout: githubTrustJson({ id: "expired-id-1" }),
+        },
+      },
+      trustRevokeHandler: () => ({
+        ok: false,
+        code: 1,
+        stderr: "npm notice hi\nnpm error code EOTP\n",
+      }),
+    });
+    const revokeFail = await runTrustSetup({
+      argv: ["--apply", "--renew", "@apicity/openai"],
+      repoRoot,
+      run: revokeFailStub.run,
+      sleep: revokeFailStub.sleep,
+    });
+    expect(revokeFail.exitCode).toBe(OPERATOR_EXIT.FAILED);
+    expect(revokeFail.rows[0]?.result).toBe(ROW_RESULT.FAILED);
+    expect(revokeFail.rows[0]?.detail).toContain("npm error code EOTP");
+    expect(
+      revokeFailStub.calls.some(
+        (c) =>
+          c.args[0] === "trust" &&
+          c.args[1] === "github" &&
+          c.args[2] === "@apicity/openai"
+      )
+    ).toBe(false);
+  });
+
+  it("partial bulk --apply --renew prints the 48-hour notice and 'Do not reply done yet' on stderr without 'reply done'", async () => {
+    const sunk: Array<{ line: string; stream: string }> = [];
+    const stub = makeStubRunner({
+      packagesOnNpm: new Set(["@apicity/openai"]),
+      trustListBefore: {
+        "@apicity/openai": {
+          ok: true,
+          stdout: githubTrustJson({ id: "expired-id-1" }),
+        },
+      },
+    });
+
+    const result = await runTrustSetup({
+      argv: ["--apply", "--renew", "@apicity/openai", "@apicity/missing-pkg"],
+      repoRoot,
+      run: stub.run,
+      sleep: stub.sleep,
+      sink: (line: string, stream: string) => sunk.push({ line, stream }),
+    });
+
+    expect(result.exitCode).toBe(OPERATOR_EXIT.FAILED);
+    expect(result.rows.map((r) => r.result)).toEqual([
+      ROW_RESULT.RENEWED,
+      ROW_RESULT.NOT_ON_NPM,
+    ]);
+    const out = result.lines.join("\n");
+    expect(out).toContain(FORTY_EIGHT_HOUR_NOTICE);
+    expect(out).toContain("Do not reply done yet");
+    expect(out).not.toContain("reply done to the mayor");
+  });
+});
+
 describe("script headers, RELEASE.md exit codes, and zero-node_modules portability", () => {
-  it("lists exit codes 0, 1, 2, 64 and --replace in both script headers and repeats them in RELEASE.md", () => {
+  it("lists exit codes 0, 1, 2, 64, --replace, and --renew in both script headers and repeats them in RELEASE.md", () => {
     const setupHeader = readFileSync(
       path.join(repoRoot, "scripts/npm-trust-setup.mjs"),
       "utf8"
     )
       .split("\n")
-      .slice(0, 60)
+      .slice(0, 65)
       .join("\n");
     const newPkgHeader = readFileSync(
       path.join(repoRoot, "scripts/npm-new-package.mjs"),
       "utf8"
     )
       .split("\n")
-      .slice(0, 65)
+      .slice(0, 70)
       .join("\n");
     const releaseDoc = readFileSync(path.join(repoRoot, "RELEASE.md"), "utf8");
 
@@ -2013,6 +2775,8 @@ describe("script headers, RELEASE.md exit codes, and zero-node_modules portabili
     ] as const) {
       expect(text, label).toContain("Exit codes:");
       expect(text, label).toContain("--replace");
+      expect(text, label).toContain("--renew");
+      expect(text, label).toContain("renewed");
       for (const code of ["0", "1", "2", "64"]) {
         expect(text, `${label} exit ${code}`).toMatch(
           new RegExp(`\\b${code}\\b`)
@@ -2025,6 +2789,9 @@ describe("script headers, RELEASE.md exit codes, and zero-node_modules portabili
     expect(releaseDoc).toContain("scripts/npm-trust-setup.mjs");
     expect(releaseDoc).toContain("scripts/npm-new-package.mjs");
     expect(releaseDoc).toContain("--replace");
+    expect(releaseDoc).toContain("--renew");
+    expect(releaseDoc).toContain("renewed");
+    expect(releaseDoc).toContain("npm stage list <package>");
     expect(releaseDoc).toContain("48 hours");
     expect(releaseDoc).toContain("npm deprecate");
 

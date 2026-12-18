@@ -20,6 +20,7 @@
  *   node scripts/npm-new-package.mjs --apply @apicity/<name>          publish + trust
  *   node scripts/npm-new-package.mjs --apply --environment-checked @apicity/<name>
  *   node scripts/npm-new-package.mjs --apply --replace @apicity/<name>
+ *   node scripts/npm-new-package.mjs --apply --renew @apicity/<name>
  *
  * Flags:
  *   --apply                Execute write commands (placeholder publish if absent
@@ -36,11 +37,16 @@
  *                          before creating the expected GitHub publisher.
  *                          Without --replace, an existing differing publisher
  *                          is never replaced or deleted (reported as `differs`).
+ *   --renew                With --apply, revoke a matching stored publisher by
+ *                          its id and create it again (for an expired
+ *                          publisher after 48 hours without a release; reported
+ *                          as `renewed`). Without --renew, matching publishers
+ *                          are left untouched (`already set`).
  *   -h, --help             Print this usage summary and exit 0.
  *
  * Exit codes:
  *    0  ok — dry run printed, or (with --apply) the package is on npm and its
- *       trusted publisher is `set` or `already set` after read-back
+ *       trusted publisher is `set`, `renewed`, or `already set` after read-back
  *    1  verification or operation failure — registry check (`npm view`) failed
  *       with anything but a not-found answer, placeholder publish failed,
  *       package did not appear on npm, or trusted-publisher read-back is
@@ -63,13 +69,14 @@ import {
   runNewPackage,
 } from "./lib/npm-trust.mjs";
 
-const USAGE = `Usage: node scripts/npm-new-package.mjs [--apply] [--environment-checked] [--replace] @apicity/<name>
+const USAGE = `Usage: node scripts/npm-new-package.mjs [--apply] [--environment-checked] [--replace] [--renew] @apicity/<name>
 
 Default is a DRY RUN that changes nothing and prints every command it would run.
 Existing differing publishers are never replaced or deleted unless --replace is passed with --apply.
+Matching publishers are never revoked and recreated unless --renew is passed with --apply.
 
 Exit codes:
-   0  ok (dry run printed, or package is on npm and trusted publisher is set or already set)
+   0  ok (dry run printed, or package is on npm and trusted publisher is set, renewed, or already set)
    1  verification or operation failure (registry check failed, publish failed, visibility timeout, differs, failed, or unreadable)
    2  precondition failure (npm missing, npm whoami failed, GitHub environment npm-publish check failed, or LICENSE missing)
   64  usage error (bad flags or invalid package name)`;

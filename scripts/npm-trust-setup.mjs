@@ -17,6 +17,7 @@
  *   node scripts/npm-trust-setup.mjs --apply                 configure all workspace packages
  *   node scripts/npm-trust-setup.mjs --apply --environment-checked
  *   node scripts/npm-trust-setup.mjs --apply --replace       also replace differing publishers
+ *   node scripts/npm-trust-setup.mjs --apply --renew         revoke & recreate matching publishers
  *
  * Flags:
  *   --apply                Execute write commands. Without this flag, runs as a
@@ -32,11 +33,16 @@
  *                          before creating the expected GitHub publisher.
  *                          Without --replace, existing differing publishers are
  *                          never replaced or deleted (reported as `differs`).
+ *   --renew                With --apply, revoke a matching stored publisher by
+ *                          its id and create it again (for an expired
+ *                          publisher after 48 hours without a release; reported
+ *                          as `renewed`). Without --renew, matching publishers
+ *                          are left untouched (`already set`).
  *   -h, --help             Print this usage summary and exit 0.
  *
  * Exit codes:
  *    0  ok — dry run printed, or (with --apply) every package's trusted
- *       publisher is `set` or `already set` after read-back
+ *       publisher is `set`, `renewed`, or `already set` after read-back
  *    1  verification or operation failure — at least one package is `not on npm`,
  *       `differs`, `failed`, or `unreadable`
  *    2  precondition failure — npm unavailable, `npm whoami` failed, GitHub
@@ -57,13 +63,14 @@ import {
   runTrustSetup,
 } from "./lib/npm-trust.mjs";
 
-const USAGE = `Usage: node scripts/npm-trust-setup.mjs [--apply] [--environment-checked] [--replace] [@apicity/<name> ...]
+const USAGE = `Usage: node scripts/npm-trust-setup.mjs [--apply] [--environment-checked] [--replace] [--renew] [@apicity/<name> ...]
 
 Default is a DRY RUN that changes nothing and prints every command it would run.
 Existing differing publishers are never replaced or deleted unless --replace is passed with --apply.
+Matching publishers are never revoked and recreated unless --renew is passed with --apply.
 
 Exit codes:
-   0  ok (dry run printed, or every package is set or already set after read-back)
+   0  ok (dry run printed, or every package is set, renewed, or already set after read-back)
    1  verification or operation failure (not on npm, differs, failed, or unreadable)
    2  precondition failure (npm missing, npm whoami failed, or GitHub environment npm-publish check failed)
   64  usage error (bad flags or invalid package name)`;

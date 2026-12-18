@@ -1219,6 +1219,7 @@ export const MODEL_SLUGS = {
     // Same model ElevenLabs, kie and WaveSpeed sell as elv4.
     "Eleven-v4": "elv4",
     "Fish-S3-Pro": "fishs3p",
+    "Fish-Drama-3": "fishd3",
   },
   // Keyed by WaveSpeed model id. A model other providers sell keeps their slug.
   nunchux: {
@@ -2657,6 +2658,7 @@ export const MODEL_DISPLAY = {
     "Kling-v4": "Kling 4.0",
     "Eleven-v4": "Eleven v4",
     "Fish-S3-Pro": "Fish Audio S3 Pro",
+    "Fish-Drama-3": "Fish Audio Drama 3",
   },
   nunchux: {
     "gemini-nano-banana-2.1": "Nano Banana 2.1",

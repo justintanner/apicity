@@ -1019,10 +1019,40 @@ const fishSpeechSharedFields = [
   "repetition_penalty",
   "volume",
 ] as const;
+// Fish Audio S3 Pro and Drama 3 list identical T2S and T2D surfaces, and the
+// same 41 probes drew the same 400s from both on 2026-12-18.
+const FISH_AUDIO_SPEECH_SURFACE: Readonly<
+  Record<"T2S" | "T2D", MachGenSpeechSurface>
+> = {
+  T2S: {
+    fields: [
+      "voice_id",
+      "output_format",
+      "speed",
+      "apply_text_normalization",
+      "normalization_language",
+      "temperature",
+      "top_p",
+      "repetition_penalty",
+      "volume",
+    ],
+    maxChars: 1000,
+    outputFormats: FISH_AUDIO_SPEECH_FORMATS,
+    speedRange: [0.5, 2],
+  },
+  T2D: {
+    fields: ["turns", ...fishSpeechSharedFields],
+    maxChars: 1000,
+    outputFormats: FISH_AUDIO_SPEECH_FORMATS,
+    maxVoices: 10,
+    maxTurns: 20,
+  },
+};
 // This account's GET /api/v0/models (audio_config_fields, max_prompt_chars,
 // output_formats) and MachGen's 400s, read 2026-12-18
-// (tests/fixtures/machgen-evidence/machgen-eleven-v4-2026-12-18.json and
-// machgen-fish-s3-pro-2026-12-18.json). The model list does not carry the
+// (tests/fixtures/machgen-evidence/machgen-eleven-v4-2026-12-18.json,
+// machgen-fish-s3-pro-2026-12-18.json and
+// machgen-fish-drama-3-2026-12-18.json). The model list does not carry the
 // T2D voice/turn caps or the T2S speed range; the 400s do.
 export const MACHGEN_SPEECH_SURFACES: Readonly<
   Record<string, Readonly<Partial<Record<"T2S" | "T2D", MachGenSpeechSurface>>>>
@@ -1040,34 +1070,16 @@ export const MACHGEN_SPEECH_SURFACES: Readonly<
       maxVoices: 10,
     },
   },
-  "Fish-S3-Pro": {
-    T2S: {
-      fields: [
-        "voice_id",
-        "output_format",
-        "speed",
-        "apply_text_normalization",
-        "normalization_language",
-        "temperature",
-        "top_p",
-        "repetition_penalty",
-        "volume",
-      ],
-      maxChars: 1000,
-      outputFormats: FISH_AUDIO_SPEECH_FORMATS,
-      speedRange: [0.5, 2],
-    },
-    T2D: {
-      fields: ["turns", ...fishSpeechSharedFields],
-      maxChars: 1000,
-      outputFormats: FISH_AUDIO_SPEECH_FORMATS,
-      maxVoices: 10,
-      maxTurns: 20,
-    },
-  },
+  "Fish-S3-Pro": FISH_AUDIO_SPEECH_SURFACE,
+  // Its AUDIO_EDIT surface is not wrapped.
+  "Fish-Drama-3": FISH_AUDIO_SPEECH_SURFACE,
 };
 /** Audio models on the generate call, and the speech tasks each takes. */
-export const MACHGEN_AUDIO_MODELS = ["Eleven-v4", "Fish-S3-Pro"] as const;
+export const MACHGEN_AUDIO_MODELS = [
+  "Eleven-v4",
+  "Fish-S3-Pro",
+  "Fish-Drama-3",
+] as const;
 const isAudioModel = (model: string) =>
   Object.hasOwn(MACHGEN_SPEECH_SURFACES, model);
 // MachGen counts characters as Python does: code points.

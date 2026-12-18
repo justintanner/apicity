@@ -1427,6 +1427,10 @@ const PROVIDER_NOTES = new Map([
       "pricebook bills 0.000015 USD per UTF-8 byte of the spoken text (with",
       "`<|speaker:N|>` line prefixes for `T2D`) and no Generation Credit, and",
       "the recorded six-byte `T2S` billed exactly 0.00009 USD.",
+      "`Fish-Drama-3` (Fish Audio Drama 3) takes the same `T2S` and `T2D`",
+      "requests, voices and limits as `Fish-S3-Pro` at 0.00005 USD per UTF-8",
+      "byte, and the recorded six-byte `T2S` billed exactly 0.0003 USD; its",
+      "`AUDIO_EDIT` task is not wrapped.",
     ].join(" "),
   ],
 ]);

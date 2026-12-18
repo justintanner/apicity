@@ -1,0 +1,1167 @@
+{
+  "capturedAt": "2026-12-18",
+  "source": "Generate probes of POST https://api.machgen.ai/api/v0/generate for Fish-Drama-3 T2S and T2D, the 41 request bodies of machgen-fish-s3-pro-2026-12-18.json with the model swapped, each built to be refused (41 answered 400, 0 accepted; MachGen names the first rule that fails, and 'admission' marks a 400 that carries a task_id), this account's GET /api/v0/models, GET /api/v0/audio/voices?model=Fish-Drama-3&task_type=T2S (the web app's voice picker; not in the REST docs; the same 50 voices it lists for Fish-S3-Pro), the public pricebook (GET /api/v0/billing/pricebook/public) and the UTF-8 byte billing helper of the web app's price estimator (https://www.machgen.ai/generate bundle, as read for Fish-S3-Pro). A probe that pairs a rule with apply_text_normalization 'bogus' shows the rule fires before that check.",
+  "modelList": {
+    "T2D": {
+      "audio_config_fields": [
+        "turns",
+        "output_format",
+        "apply_text_normalization",
+        "normalization_language",
+        "temperature",
+        "top_p",
+        "repetition_penalty",
+        "volume"
+      ],
+      "max_prompt_chars": 1000,
+      "output_formats": [
+        "wav_8000",
+        "pcm_8000",
+        "wav_16000",
+        "pcm_16000",
+        "wav_24000",
+        "pcm_24000",
+        "wav_32000",
+        "pcm_32000",
+        "wav_44100",
+        "pcm_44100",
+        "mp3_32000_64",
+        "mp3_32000_128",
+        "mp3_32000_192",
+        "mp3_44100_64",
+        "mp3_44100_128",
+        "mp3_44100_192",
+        "opus_48000_auto",
+        "opus_48000_24",
+        "opus_48000_32",
+        "opus_48000_48",
+        "opus_48000_64"
+      ],
+      "default_output_format": "mp3_44100_128",
+      "max_reference_audios": null
+    },
+    "T2S": {
+      "audio_config_fields": [
+        "voice_id",
+        "output_format",
+        "speed",
+        "apply_text_normalization",
+        "normalization_language",
+        "temperature",
+        "top_p",
+        "repetition_penalty",
+        "volume"
+      ],
+      "max_prompt_chars": 1000,
+      "output_formats": [
+        "wav_8000",
+        "pcm_8000",
+        "wav_16000",
+        "pcm_16000",
+        "wav_24000",
+        "pcm_24000",
+        "wav_32000",
+        "pcm_32000",
+        "wav_44100",
+        "pcm_44100",
+        "mp3_32000_64",
+        "mp3_32000_128",
+        "mp3_32000_192",
+        "mp3_44100_64",
+        "mp3_44100_128",
+        "mp3_44100_192",
+        "opus_48000_auto",
+        "opus_48000_24",
+        "opus_48000_32",
+        "opus_48000_48",
+        "opus_48000_64"
+      ],
+      "default_output_format": "mp3_44100_128",
+      "max_reference_audios": null
+    }
+  },
+  "taskTypes": ["AUDIO_EDIT", "T2D", "T2S"],
+  "voices": [
+    {
+      "voice_id": "90e65eaaf50e4470b8e6d43ee6afd7d5",
+      "name": "Super Smash Bros. 4/Ultimate Announcer",
+      "category": "premade"
+    },
+    {
+      "voice_id": "8d2c17a9b26d4d83888ea67a1ee565b2",
+      "name": "Valentino Narración Biblica Fer",
+      "category": "premade"
+    },
+    {
+      "voice_id": "2a1036d645634680b3cc69aeeb60375b",
+      "name": "Спокойный женский голос",
+      "category": "premade"
+    },
+    {
+      "voice_id": "0a690dbeb3984a9f88cd39353880775f",
+      "name": "Меллстрой",
+      "category": "premade"
+    },
+    {
+      "voice_id": "52e0660e03fe4f9a8d2336f67cab5440",
+      "name": "ALEX_CHIKNA",
+      "category": "premade"
+    },
+    {
+      "voice_id": "d13f84b987ad4f22b56d2b47f4eb838e",
+      "name": "Mortal Kombat",
+      "category": "premade"
+    },
+    {
+      "voice_id": "5b67899dc9a34685ae09c94c890a606f",
+      "name": "عصام الشوالي ",
+      "category": "premade"
+    },
+    {
+      "voice_id": "7409fcf04906472db14cb0dd5a50ccb0",
+      "name": "البنت الصايعه",
+      "category": "premade"
+    },
+    {
+      "voice_id": "7eee0787bf1a476fb0864270853e344a",
+      "name": "يي",
+      "category": "premade"
+    },
+    {
+      "voice_id": "3f45a7fd7a614655a61eb7027b955783",
+      "name": "voz de locutor k",
+      "category": "premade"
+    },
+    {
+      "voice_id": "933563129e564b19a115bedd57b7406a",
+      "name": "Sarah",
+      "category": "premade"
+    },
+    {
+      "voice_id": "802e3bc2b27e49c2995d23ef70e6ac89",
+      "name": "Energetic Male",
+      "category": "premade"
+    },
+    {
+      "voice_id": "536d3a5e000945adb7038665781a4aca",
+      "name": "Ethan",
+      "category": "premade"
+    },
+    {
+      "voice_id": "bf322df2096a46f18c579d0baa36f41d",
+      "name": "Adrian",
+      "category": "premade"
+    },
+    {
+      "voice_id": "b8a16ccac9ad4bc78f5f3f5dd46dc6b5",
+      "name": "ميماتي",
+      "category": "premade"
+    },
+    {
+      "voice_id": "92565bd2b241473eb8255cf392323cf4",
+      "name": "Smash Bros ",
+      "category": "premade"
+    },
+    {
+      "voice_id": "711cf3ed00ab441a8f54a45058047b7a",
+      "name": "Verity",
+      "category": "premade"
+    },
+    {
+      "voice_id": "0118a35dcb604837abe7961a43e13ba8",
+      "name": "Kasane Teto (español)",
+      "category": "premade"
+    },
+    {
+      "voice_id": "98655a12fa944e26b274c535e5e03842",
+      "name": "E-girl",
+      "category": "premade"
+    },
+    {
+      "voice_id": "c35aeeb5f9c145199fbffdbc2ef8ed95",
+      "name": "Рената Литвинова",
+      "category": "premade"
+    },
+    {
+      "voice_id": "a335d470fff248e8890dce6550a2874b",
+      "name": "Esqueleto voz",
+      "category": "premade"
+    },
+    {
+      "voice_id": "fb7ec16ca51a45a5a4db881244d7990a",
+      "name": "WNBA VOICEOVER",
+      "category": "premade"
+    },
+    {
+      "voice_id": "c5f56a6cc2ec4fa8920cb4c5889a3fb7",
+      "name": "Slax",
+      "category": "premade"
+    },
+    {
+      "voice_id": "88872b3d83694d8490b55d75480205a0",
+      "name": "Mortal Kombat Announcer ",
+      "category": "premade"
+    },
+    {
+      "voice_id": "6dc11f3f67a543f6ad4537a4a347e224",
+      "name": "Mita Miside (Russian voice)",
+      "category": "premade"
+    },
+    {
+      "voice_id": "9259a7392c454a1eb6436141abb5a558",
+      "name": "adam adam",
+      "category": "premade"
+    },
+    {
+      "voice_id": "f48d143a59a946ab87c0130fd081f349",
+      "name": "Polo",
+      "category": "premade"
+    },
+    {
+      "voice_id": "690813f2df56491b82ee02a22d1c67fd",
+      "name": "Fille",
+      "category": "premade"
+    },
+    {
+      "voice_id": "4fb9539672c34e3cab46da3c5104fe85",
+      "name": "ميماتي باش",
+      "category": "premade"
+    },
+    {
+      "voice_id": "5161d41404314212af1254556477c17d",
+      "name": "元気な女性",
+      "category": "premade"
+    },
+    {
+      "voice_id": "35a41c4c9e754e49a124a4bab5aa47e6",
+      "name": "Energetic Crowd",
+      "category": "premade"
+    },
+    {
+      "voice_id": "7312c38557eb4fb384e3874e8e9cea67",
+      "name": "Мужской Профессиональный213",
+      "category": "premade"
+    },
+    {
+      "voice_id": "692a2e659a8748558a1abc97ec051e0e",
+      "name": "美区克隆",
+      "category": "premade"
+    },
+    {
+      "voice_id": "ef9c79b62ef34530bf452c0e50e3c260",
+      "name": "horror",
+      "category": "premade"
+    },
+    {
+      "voice_id": "59e9dc1cb20c452584788a2690c80970",
+      "name": "ALLE",
+      "category": "premade"
+    },
+    {
+      "voice_id": "35929683c49c4ec0bf779dc07d22620b",
+      "name": "Chica",
+      "category": "premade"
+    },
+    {
+      "voice_id": "f53102becdf94a51af6d64010bc658f2",
+      "name": "jesus narrador",
+      "category": "premade"
+    },
+    {
+      "voice_id": "acc8237220d8470985ec9be6c4c480a9",
+      "name": "Hatsune Miku (Text To Speech)",
+      "category": "premade"
+    },
+    {
+      "voice_id": "e9b134e4c0b547a3894793be502314f1",
+      "name": "Jasphina",
+      "category": "premade"
+    },
+    {
+      "voice_id": "46745543e52548238593a3962be77e3a",
+      "name": "ふうか",
+      "category": "premade"
+    },
+    {
+      "voice_id": "a4ac1426e4a749839c86853ad613eebe",
+      "name": "Lula",
+      "category": "premade"
+    },
+    {
+      "voice_id": "8d21b053e2804e2a890e1cf62f267b6f",
+      "name": "Verity",
+      "category": "premade"
+    },
+    {
+      "voice_id": "63bc41e652214372b15d9416a30a60b4",
+      "name": "元気な女性v2",
+      "category": "premade"
+    },
+    {
+      "voice_id": "48ec28a45588422b977a86460c11977f",
+      "name": "Энергичный Рассказчик",
+      "category": "premade"
+    },
+    {
+      "voice_id": "26ff45fab722431c85eea2536e5c5197",
+      "name": "Idea Vilariño",
+      "category": "premade"
+    },
+    {
+      "voice_id": "4c6a6762e4ac4bdebdb4fa8525d054a2",
+      "name": "ATOMIC ",
+      "category": "premade"
+    },
+    {
+      "voice_id": "79b0fd32e00645e2827b841629034be5",
+      "name": "فارس عوض ",
+      "category": "premade"
+    },
+    {
+      "voice_id": "f9ae9be4831448acb831ee1990ef9605",
+      "name": "قرد",
+      "category": "premade"
+    },
+    {
+      "voice_id": "e9e9d36027424e55ac3faa620f78a72b",
+      "name": "a2ksi",
+      "category": "premade"
+    },
+    {
+      "voice_id": "bfed5c0810a347dbb62e8ccce7f59c48",
+      "name": "Voz Femenina Español",
+      "category": "premade"
+    }
+  ],
+  "pricebook": {
+    "model": "Fish-Drama-3",
+    "task_type": null,
+    "unit": "PER_UTF8_BYTE",
+    "unit_price_micros": 50,
+    "discount_percent": 0,
+    "discounted_unit_price_micros": null,
+    "discount_ends_at": null,
+    "generation_credit_percent": 0
+  },
+  "estimator": "function(e,t){let r=new Map,n=t?t.filter(e=>e.voice_id&&e.text.trim()).map(e=>(r.has(e.voice_id)||r.set(e.voice_id,r.size),`<|speaker:${r.get(e.voice_id)}|>${e.text}`)).join(\"\\n\"):e;return new TextEncoder().encode(n).length}",
+  "wallet": {
+    "before": {
+      "readAt": "2026-12-18T16:39:56Z",
+      "balance_micros": 9798215
+    },
+    "after": {
+      "readAt": "2026-12-18T16:41:11Z",
+      "balance_micros": 9798215
+    }
+  },
+  "notes": [
+    "All 41 free generate probes returned HTTP 400 (0 accepted); the wallet did not move (9,798,215 micros before and after).",
+    "Every probe answered as it did for Fish-S3-Pro on 2026-12-18 with the model name swapped, and the T2S and T2D surfaces of the model list equal Fish-S3-Pro's: 1000 characters counted as code points, the same 21 output formats and audio_config fields, T2S speed between 0.5 and 2.0, T2D at most 20 turns across at most 10 distinct voices.",
+    "The model list also carries an AUDIO_EDIT surface (audio_config_fields output_format and audio_edit, max_reference_audios 2, wav/mp3/opus reference audio up to 52428800 bytes); the T2V refusal lists ['AUDIO_EDIT', 'T2D', 'T2S']. AUDIO_EDIT is outside this change.",
+    "The public pricebook bills Fish-Drama-3 PER_UTF8_BYTE at 50 micros with task_type null, no discount (the 10-micro promotion ended 2026-12-15T08:00:00Z) and no Generation Credit."
+  ],
+  "probes": [
+    {
+      "label": "t2s-no-audio-config",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2S",
+        "prompt": "Hi"
+      },
+      "status": 400,
+      "stage": "body",
+      "response": "audio_config is required for task_type=T2S"
+    },
+    {
+      "label": "t2d-no-audio-config",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2D",
+        "prompt": "Hi"
+      },
+      "status": 400,
+      "stage": "body",
+      "response": "audio_config is required for task_type=T2D"
+    },
+    {
+      "label": "t2d-empty-audio-config",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2D",
+        "prompt": "Hi",
+        "audio_config": {}
+      },
+      "status": 400,
+      "stage": "body",
+      "response": "audio_config.turns is required for T2D"
+    },
+    {
+      "label": "t2d-empty-turns",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2D",
+        "prompt": "Hi",
+        "audio_config": {
+          "turns": []
+        }
+      },
+      "status": 400,
+      "stage": "body",
+      "response": "audio_config.turns is required for T2D"
+    },
+    {
+      "label": "t2s-bogus-normalization",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "933563129e564b19a115bedd57b7406a",
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "apply_text_normalization must be one of ['auto', 'on', 'off']; got 'bogus'"
+    },
+    {
+      "label": "t2d-bogus-normalization",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2D",
+        "prompt": "Hi",
+        "audio_config": {
+          "turns": [
+            {
+              "voice_id": "933563129e564b19a115bedd57b7406a",
+              "text": "Hi"
+            }
+          ],
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "apply_text_normalization must be one of ['auto', 'on', 'off']; got 'bogus'"
+    },
+    {
+      "label": "t2s-bogus-format+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "933563129e564b19a115bedd57b7406a",
+          "output_format": "bogus_fmt",
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Fish-Drama-3 T2S does not support output_format='bogus_fmt'; allowed: ['wav_8000', 'pcm_8000', 'wav_16000', 'pcm_16000', 'wav_24000', 'pcm_24000', 'wav_32000', 'pcm_32000', 'wav_44100', 'pcm_44100', 'mp3_32000_64', 'mp3_32000_128', 'mp3_32000_192', 'mp3_44100_64', 'mp3_44100_128', 'mp3_44100_192', 'opus_48000_auto', 'opus_48000_24', 'opus_48000_32', 'opus_48000_48', 'opus_48000_64']"
+    },
+    {
+      "label": "t2s-novoice+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Fish-Drama-3 T2S requires a voice"
+    },
+    {
+      "label": "t2s-empty-audio-config",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {}
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Fish-Drama-3 T2S requires a voice"
+    },
+    {
+      "label": "t2s-stability+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "933563129e564b19a115bedd57b7406a",
+          "stability": 0.5,
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Fish-Drama-3 T2S does not support: stability"
+    },
+    {
+      "label": "t2s-similarity+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "933563129e564b19a115bedd57b7406a",
+          "similarity_boost": 0.5,
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Fish-Drama-3 T2S does not support: similarity_boost"
+    },
+    {
+      "label": "t2s-sample-rate+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "933563129e564b19a115bedd57b7406a",
+          "sample_rate": 44100,
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Fish-Drama-3 T2S does not support: sample_rate"
+    },
+    {
+      "label": "t2s-turns+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "933563129e564b19a115bedd57b7406a",
+          "turns": [
+            {
+              "voice_id": "933563129e564b19a115bedd57b7406a",
+              "text": "Hi"
+            }
+          ],
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "body",
+      "response": "audio_config.turns is only valid for T2D; got T2S"
+    },
+    {
+      "label": "t2d-voiceid+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2D",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "933563129e564b19a115bedd57b7406a",
+          "turns": [
+            {
+              "voice_id": "933563129e564b19a115bedd57b7406a",
+              "text": "Hi"
+            }
+          ],
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Fish-Drama-3 T2D does not support: voice_id"
+    },
+    {
+      "label": "t2d-speed+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2D",
+        "prompt": "Hi",
+        "audio_config": {
+          "turns": [
+            {
+              "voice_id": "933563129e564b19a115bedd57b7406a",
+              "text": "Hi"
+            }
+          ],
+          "speed": 1,
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Fish-Drama-3 T2D does not support: speed"
+    },
+    {
+      "label": "t2d-stability+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2D",
+        "prompt": "Hi",
+        "audio_config": {
+          "turns": [
+            {
+              "voice_id": "933563129e564b19a115bedd57b7406a",
+              "text": "Hi"
+            }
+          ],
+          "stability": 0.5,
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Fish-Drama-3 T2D does not support: stability"
+    },
+    {
+      "label": "t2d-badformat+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2D",
+        "prompt": "Hi",
+        "audio_config": {
+          "turns": [
+            {
+              "voice_id": "933563129e564b19a115bedd57b7406a",
+              "text": "Hi"
+            }
+          ],
+          "output_format": "bogus_fmt",
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Fish-Drama-3 T2D does not support output_format='bogus_fmt'; allowed: ['wav_8000', 'pcm_8000', 'wav_16000', 'pcm_16000', 'wav_24000', 'pcm_24000', 'wav_32000', 'pcm_32000', 'wav_44100', 'pcm_44100', 'mp3_32000_64', 'mp3_32000_128', 'mp3_32000_192', 'mp3_44100_64', 'mp3_44100_128', 'mp3_44100_192', 'opus_48000_auto', 'opus_48000_24', 'opus_48000_32', 'opus_48000_48', 'opus_48000_64']"
+    },
+    {
+      "label": "t2s-prompt1001+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2S",
+        "prompt": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "audio_config": {
+          "voice_id": "933563129e564b19a115bedd57b7406a",
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Fish-Drama-3 T2S accepts at most 1000 characters; got 1001"
+    },
+    {
+      "label": "t2s-prompt-multibyte1000+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2S",
+        "prompt": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "audio_config": {
+          "voice_id": "933563129e564b19a115bedd57b7406a",
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "apply_text_normalization must be one of ['auto', 'on', 'off']; got 'bogus'"
+    },
+    {
+      "label": "t2d-text1001+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2D",
+        "prompt": "Hi",
+        "audio_config": {
+          "turns": [
+            {
+              "voice_id": "933563129e564b19a115bedd57b7406a",
+              "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Fish-Drama-3 T2D accepts at most 1000 characters; got 1001"
+    },
+    {
+      "label": "t2d-11voices+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2D",
+        "prompt": "Hi",
+        "audio_config": {
+          "turns": [
+            {
+              "voice_id": "90e65eaaf50e4470b8e6d43ee6afd7d5",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "8d2c17a9b26d4d83888ea67a1ee565b2",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "2a1036d645634680b3cc69aeeb60375b",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "0a690dbeb3984a9f88cd39353880775f",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "52e0660e03fe4f9a8d2336f67cab5440",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "d13f84b987ad4f22b56d2b47f4eb838e",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "5b67899dc9a34685ae09c94c890a606f",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "7409fcf04906472db14cb0dd5a50ccb0",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "7eee0787bf1a476fb0864270853e344a",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "3f45a7fd7a614655a61eb7027b955783",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "933563129e564b19a115bedd57b7406a",
+              "text": "Hi"
+            }
+          ],
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Fish-Drama-3 T2D accepts at most 10 distinct voices; got 11"
+    },
+    {
+      "label": "t2d-21turns+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2D",
+        "prompt": "Hi",
+        "audio_config": {
+          "turns": [
+            {
+              "voice_id": "90e65eaaf50e4470b8e6d43ee6afd7d5",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "8d2c17a9b26d4d83888ea67a1ee565b2",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "90e65eaaf50e4470b8e6d43ee6afd7d5",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "8d2c17a9b26d4d83888ea67a1ee565b2",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "90e65eaaf50e4470b8e6d43ee6afd7d5",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "8d2c17a9b26d4d83888ea67a1ee565b2",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "90e65eaaf50e4470b8e6d43ee6afd7d5",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "8d2c17a9b26d4d83888ea67a1ee565b2",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "90e65eaaf50e4470b8e6d43ee6afd7d5",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "8d2c17a9b26d4d83888ea67a1ee565b2",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "90e65eaaf50e4470b8e6d43ee6afd7d5",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "8d2c17a9b26d4d83888ea67a1ee565b2",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "90e65eaaf50e4470b8e6d43ee6afd7d5",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "8d2c17a9b26d4d83888ea67a1ee565b2",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "90e65eaaf50e4470b8e6d43ee6afd7d5",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "8d2c17a9b26d4d83888ea67a1ee565b2",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "90e65eaaf50e4470b8e6d43ee6afd7d5",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "8d2c17a9b26d4d83888ea67a1ee565b2",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "90e65eaaf50e4470b8e6d43ee6afd7d5",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "8d2c17a9b26d4d83888ea67a1ee565b2",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "90e65eaaf50e4470b8e6d43ee6afd7d5",
+              "text": "Hi"
+            }
+          ],
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Fish-Drama-3 T2D accepts at most 20 dialogue turns"
+    },
+    {
+      "label": "t2s-speed-low+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "933563129e564b19a115bedd57b7406a",
+          "speed": 0.1,
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Fish-Drama-3 T2S requires speed between 0.5 and 2.0"
+    },
+    {
+      "label": "t2s-speed-high+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "933563129e564b19a115bedd57b7406a",
+          "speed": 3,
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Fish-Drama-3 T2S requires speed between 0.5 and 2.0"
+    },
+    {
+      "label": "t2s-temperature-high+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "933563129e564b19a115bedd57b7406a",
+          "temperature": 2,
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "body",
+      "response": "audio_config.temperature: Input should be less than or equal to 1"
+    },
+    {
+      "label": "t2s-top-p-low+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "933563129e564b19a115bedd57b7406a",
+          "top_p": 0,
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "top_p must be at least 0.01"
+    },
+    {
+      "label": "t2s-top-p-high+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "933563129e564b19a115bedd57b7406a",
+          "top_p": 2,
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "body",
+      "response": "audio_config.top_p: Input should be less than or equal to 1"
+    },
+    {
+      "label": "t2s-rep-pen-high+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "933563129e564b19a115bedd57b7406a",
+          "repetition_penalty": 3,
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "repetition_penalty must be between 0 and 2"
+    },
+    {
+      "label": "t2s-volume-high+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "933563129e564b19a115bedd57b7406a",
+          "volume": 25,
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "volume must be between -20 and 20"
+    },
+    {
+      "label": "t2s-norm-lang-bad+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "933563129e564b19a115bedd57b7406a",
+          "normalization_language": "en US!",
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "body",
+      "response": "audio_config.normalization_language: String should match pattern '^[A-Za-z0-9_-]+$'"
+    },
+    {
+      "label": "t2s-image-url+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "933563129e564b19a115bedd57b7406a",
+          "apply_text_normalization": "bogus"
+        },
+        "src_image_urls": ["https://example.com/a.jpg"]
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Fish-Drama-3 T2S does not accept image reference inputs"
+    },
+    {
+      "label": "t2s-audio-url+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "933563129e564b19a115bedd57b7406a",
+          "apply_text_normalization": "bogus"
+        },
+        "src_audio_urls": ["https://example.com/a.mp3"]
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Fish-Drama-3 T2S does not accept audio clip reference inputs"
+    },
+    {
+      "label": "t2s-bogus-voice+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "bogusvoice000",
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "apply_text_normalization must be one of ['auto', 'on', 'off']; got 'bogus'"
+    },
+    {
+      "label": "t2d-bogus-turn-voice+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2D",
+        "prompt": "Hi",
+        "audio_config": {
+          "turns": [
+            {
+              "voice_id": "bogusvoice000",
+              "text": "Hi"
+            }
+          ],
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "apply_text_normalization must be one of ['auto', 'on', 'off']; got 'bogus'"
+    },
+    {
+      "label": "t2v-unsupported",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2V",
+        "prompt": "Hi",
+        "video_config": {
+          "height": 720,
+          "duration_secs": 5
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Fish-Drama-3 does not support task_type=T2V; allowed task types: ['AUDIO_EDIT', 'T2D', 'T2S']"
+    },
+    {
+      "label": "t2s-video-url+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "933563129e564b19a115bedd57b7406a",
+          "apply_text_normalization": "bogus"
+        },
+        "src_video_urls": ["https://example.com/a.mp4"]
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Fish-Drama-3 T2S does not accept source videos"
+    },
+    {
+      "label": "t2d-audio-url+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2D",
+        "prompt": "Hi",
+        "audio_config": {
+          "turns": [
+            {
+              "voice_id": "933563129e564b19a115bedd57b7406a",
+              "text": "Hi"
+            }
+          ],
+          "apply_text_normalization": "bogus"
+        },
+        "src_audio_urls": ["https://example.com/a.mp3"]
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Fish-Drama-3 T2D does not accept audio clip reference inputs"
+    },
+    {
+      "label": "t2s-norm-lang-empty+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "933563129e564b19a115bedd57b7406a",
+          "normalization_language": "",
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "body",
+      "response": "audio_config.normalization_language: String should have at least 1 character"
+    },
+    {
+      "label": "t2s-norm-lang-long+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "933563129e564b19a115bedd57b7406a",
+          "normalization_language": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "body",
+      "response": "audio_config.normalization_language: String should have at most 35 characters"
+    },
+    {
+      "label": "t2d-turn-empty-text+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2D",
+        "prompt": "Hi",
+        "audio_config": {
+          "turns": [
+            {
+              "voice_id": "933563129e564b19a115bedd57b7406a",
+              "text": ""
+            }
+          ],
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Fish-Drama-3 T2D requires non-empty text"
+    },
+    {
+      "label": "t2s-empty-prompt+badnorm",
+      "request": {
+        "model": "Fish-Drama-3",
+        "task_type": "T2S",
+        "prompt": "",
+        "audio_config": {
+          "voice_id": "933563129e564b19a115bedd57b7406a",
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Fish-Drama-3 T2S requires non-empty text"
+    }
+  ]
+}

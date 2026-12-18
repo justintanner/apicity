@@ -205,7 +205,6 @@ const TTS_UNMAPPED = [
   "Sonic 3.6",
   "Simba 3.5",
   "Lightning V3.1 Pro (Oct 2026)",
-  "Fish Audio Drama 3",
 ];
 
 const TTS_CLONE_SEED: ReadonlyArray<readonly [number, string, string, number]> =
@@ -2624,6 +2623,14 @@ describe("frontier speech snapshots", () => {
         provider: "machgen",
         dotPath: "api.v0.generate",
         modelId: "Fish-S3-Pro",
+        note: "task_type T2S with audio_config.voice_id from the account's Fish Audio voice library (premade voices such as 933563129e564b19a115bedd57b7406a); T2D takes up to 20 audio_config.turns across up to 10 voices. Billed per UTF-8 byte of the spoken text (T2D prepends <|speaker:N|> lines).",
+      },
+    ]);
+    expect(tts.endpointMap["Fish Audio Drama 3"]).toEqual([
+      {
+        provider: "machgen",
+        dotPath: "api.v0.generate",
+        modelId: "Fish-Drama-3",
         note: "task_type T2S with audio_config.voice_id from the account's Fish Audio voice library (premade voices such as 933563129e564b19a115bedd57b7406a); T2D takes up to 20 audio_config.turns across up to 10 voices. Billed per UTF-8 byte of the spoken text (T2D prepends <|speaker:N|> lines).",
       },
     ]);
@@ -5338,6 +5345,17 @@ describe("frontier prices", () => {
       max: 0.000015,
     });
     expect(formatFrontierPrice(fishBytes)).toBe("0.000015 USD/byte");
+    const dramaBytes = frontierPrice({
+      provider: "machgen",
+      dotPath: "api.v0.generate",
+      modelId: "Fish-Drama-3",
+    });
+    expect(dramaBytes).toMatchObject({
+      unit: "bytes",
+      min: 0.00005,
+      max: 0.00005,
+    });
+    expect(formatFrontierPrice(dramaBytes)).toBe("0.00005 USD/byte");
     const seconds = frontierPrice({
       provider: "elevenlabs",
       dotPath: "v1.speechToText",

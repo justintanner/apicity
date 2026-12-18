@@ -1,6 +1,6 @@
 {
   "name": "@apicity/thesportsdb",
-  "version": "0.33.8",
+  "version": "0.33.9",
   "description": "TheSportsDB V1 and V2 sports data API provider.",
   "license": "MIT",
   "repository": {

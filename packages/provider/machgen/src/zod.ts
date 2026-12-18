@@ -940,7 +940,12 @@ export const MachGenAudioConfigSchema = z.object({
   output_format: z.string().optional(),
   apply_text_normalization: z.enum(["auto", "on", "off"]).optional(),
   // Fish Audio speech and dialogue.
-  normalization_language: z.string().optional(),
+  normalization_language: z
+    .string()
+    .min(1)
+    .max(35)
+    .regex(/^[A-Za-z0-9_-]+$/)
+    .optional(),
   temperature: z.number().min(0).max(1).optional(),
   top_p: z.number().min(0.01).max(1).optional(),
   repetition_penalty: z.number().min(0).max(2).optional(),
@@ -957,6 +962,10 @@ export interface MachGenSpeechSurface {
   outputFormats: readonly string[];
   /** T2D: the most distinct voice_id values across the turns. */
   maxVoices?: number;
+  /** T2D: the most dialogue turns accepted. */
+  maxTurns?: number;
+  /** T2S: inclusive [min, max] range for audio_config.speed. */
+  speedRange?: readonly [number, number];
 }
 const ELEVENLABS_SPEECH_FORMATS = [
   "mp3_22050_32",
@@ -972,16 +981,49 @@ const ELEVENLABS_SPEECH_FORMATS = [
   "opus_48000_128",
   "opus_48000_192",
 ] as const;
+const FISH_AUDIO_SPEECH_FORMATS = [
+  "wav_8000",
+  "pcm_8000",
+  "wav_16000",
+  "pcm_16000",
+  "wav_24000",
+  "pcm_24000",
+  "wav_32000",
+  "pcm_32000",
+  "wav_44100",
+  "pcm_44100",
+  "mp3_32000_64",
+  "mp3_32000_128",
+  "mp3_32000_192",
+  "mp3_44100_64",
+  "mp3_44100_128",
+  "mp3_44100_192",
+  "opus_48000_auto",
+  "opus_48000_24",
+  "opus_48000_32",
+  "opus_48000_48",
+  "opus_48000_64",
+] as const;
 const elevenSpeechFields = [
   "stability",
   "similarity_boost",
   "output_format",
   "apply_text_normalization",
 ] as const;
+const fishSpeechSharedFields = [
+  "output_format",
+  "apply_text_normalization",
+  "normalization_language",
+  "temperature",
+  "top_p",
+  "repetition_penalty",
+  "volume",
+] as const;
 // This account's GET /api/v0/models (audio_config_fields, max_prompt_chars,
 // output_formats) and MachGen's 400s, read 2026-12-18
-// (tests/fixtures/machgen-evidence/machgen-eleven-v4-2026-12-18.json). The
-// model list does not carry the T2D voice cap; a 400 does.
+// (tests/fixtures/machgen-evidence/machgen-eleven-v4-2026-12-18.json and
+// machgen-fish-s3-pro-2026-12-18.json). The model list does not carry the
+// T2D voice/turn caps or the T2S speed range; the 400s do.
 export const MACHGEN_SPEECH_SURFACES: Readonly<
   Record<string, Readonly<Partial<Record<"T2S" | "T2D", MachGenSpeechSurface>>>>
 > = {
@@ -998,9 +1040,34 @@ export const MACHGEN_SPEECH_SURFACES: Readonly<
       maxVoices: 10,
     },
   },
+  "Fish-S3-Pro": {
+    T2S: {
+      fields: [
+        "voice_id",
+        "output_format",
+        "speed",
+        "apply_text_normalization",
+        "normalization_language",
+        "temperature",
+        "top_p",
+        "repetition_penalty",
+        "volume",
+      ],
+      maxChars: 1000,
+      outputFormats: FISH_AUDIO_SPEECH_FORMATS,
+      speedRange: [0.5, 2],
+    },
+    T2D: {
+      fields: ["turns", ...fishSpeechSharedFields],
+      maxChars: 1000,
+      outputFormats: FISH_AUDIO_SPEECH_FORMATS,
+      maxVoices: 10,
+      maxTurns: 20,
+    },
+  },
 };
 /** Audio models on the generate call, and the speech tasks each takes. */
-export const MACHGEN_AUDIO_MODELS = ["Eleven-v4"] as const;
+export const MACHGEN_AUDIO_MODELS = ["Eleven-v4", "Fish-S3-Pro"] as const;
 const isAudioModel = (model: string) =>
   Object.hasOwn(MACHGEN_SPEECH_SURFACES, model);
 // MachGen counts characters as Python does: code points.
@@ -1016,6 +1083,8 @@ function checkSpeech(
     prompt: string;
     audio_config?: z.infer<typeof MachGenAudioConfigSchema>;
     src_image_urls?: string[];
+    src_video_urls?: string[];
+    src_audio_urls?: string[];
   },
   issue: SpeechIssue
 ) {
@@ -1048,7 +1117,25 @@ function checkSpeech(
       ["audio_config", "output_format"],
       `${name} does not support output_format='${format}'; allowed: [${surface.outputFormats.map((f) => `'${f}'`).join(", ")}]`
     );
+  if (
+    surface.speedRange !== undefined &&
+    config.speed !== undefined &&
+    (config.speed < surface.speedRange[0] ||
+      config.speed > surface.speedRange[1])
+  )
+    issue(
+      ["audio_config", "speed"],
+      `${name} requires speed between ${surface.speedRange[0].toFixed(1)} and ${surface.speedRange[1].toFixed(1)}`
+    );
   const turns = task === "T2D" ? (config.turns ?? []) : [];
+  if (task === "T2S" && !req.prompt.trim())
+    issue(["prompt"], `${name} requires non-empty text`);
+  if (
+    task === "T2D" &&
+    turns.length > 0 &&
+    turns.some((turn) => !turn.text.trim())
+  )
+    issue(["audio_config", "turns"], `${name} requires non-empty text`);
   const count =
     task === "T2S"
       ? chars(req.prompt)
@@ -1064,8 +1151,20 @@ function checkSpeech(
       ["audio_config", "turns"],
       `${name} accepts at most ${surface.maxVoices} distinct voices; got ${voices}`
     );
+  if (surface.maxTurns !== undefined && turns.length > surface.maxTurns)
+    issue(
+      ["audio_config", "turns"],
+      `${name} accepts at most ${surface.maxTurns} dialogue turns`
+    );
   if (req.src_image_urls?.length)
     issue(["src_image_urls"], `${name} does not accept image reference inputs`);
+  if (req.src_video_urls?.length)
+    issue(["src_video_urls"], `${name} does not accept source videos`);
+  if (req.src_audio_urls?.length)
+    issue(
+      ["src_audio_urls"],
+      `${name} does not accept audio clip reference inputs`
+    );
 }
 
 const imageSettingsFields = z.object({

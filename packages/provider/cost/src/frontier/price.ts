@@ -41,6 +41,7 @@ const UNIT_LABEL: Record<CostUnit, string> = {
   megapixels: "megapixel",
   songs: "song",
   characters: "character",
+  bytes: "byte",
   tokens: "token",
   requests: "request",
   resources: "resource",
@@ -86,8 +87,8 @@ export function formatFrontierPrice(price: FrontierPrice | null): string {
  * token-billed TTS model) is always null, modality rates included. Its bill
  * depends on the tokens one call uses, so no per-unit range describes it;
  * `createCost().estimate()` prices such a call. Every per-unit table, audio
- * units (characters, seconds, songs, generations, requests) included, is a
- * min-max range.
+ * units (characters, bytes, seconds, songs, generations, requests) included,
+ * is a min-max range.
  */
 export function frontierPrice(
   entry: FrontierPricedEndpoint

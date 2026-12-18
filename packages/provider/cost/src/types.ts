@@ -19,6 +19,7 @@ export type CostUnit =
   | "segments"
   | "tokens"
   | "characters"
+  | "bytes"
   | "seconds"
   | "images"
   | "songs"

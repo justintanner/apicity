@@ -33,7 +33,7 @@ const workflow = readFileSync(WORKFLOW_PATH, "utf8");
 
 /** SHA-256 of `.github/workflows/release.yml`; update only with reviewed edits. */
 const WORKFLOW_SHA256 =
-  "75acc1bbaf1d2d1a7fe49ffa7c4c7afe2bfc8fecac4c9ea939049b3eae6ee87f";
+  "c5aad293b5741aa482580918bd89534a47d0555c28326903c777a815d3550f96";
 
 type YamlPrimitive = string | number | boolean | null;
 type YamlValue = YamlPrimitive | YamlValue[] | YamlMap;
@@ -219,6 +219,7 @@ const PROVIDERS_PUBLISH = [
   "while IFS= read -r pkg; do",
   '  [ -n "$pkg" ] || continue',
   "  rm -f pnpm-publish-summary.json",
+  '  echo "release-npm: publish attempt $pkg"',
   '  if pnpm -r --filter "$pkg" --fail-if-no-match publish --tag latest --no-git-checks --report-summary; then',
   '    node scripts/release-npm.mjs record-publish --package "$pkg" --outcome ok',
   "  else",
@@ -230,6 +231,7 @@ const PROVIDERS_PUBLISH = [
 
 const CLI_PUBLISH = [
   "rm -f pnpm-publish-summary.json",
+  'echo "release-npm: publish attempt @apicity/cli"',
   'if pnpm -r --filter "@apicity/cli" --fail-if-no-match publish --tag latest --no-git-checks --report-summary; then',
   '  node scripts/release-npm.mjs record-publish --package "@apicity/cli" --outcome ok',
   "else",
@@ -817,6 +819,35 @@ describe("release.yml", () => {
       '[ "$REF" != "refs/heads/stable" ]'
     );
   });
+
+  // ac-x1tonc (review ac-6kl0j9, finding 4): W8 of the release formula names
+  // what a cut run attempted from these lines alone, so each publish step
+  // prints its package on the line right before the upload command.
+  it.each<[string, string]>([
+    ["Publish providers", 'echo "release-npm: publish attempt $pkg"'],
+    [
+      "Publish @apicity/cli",
+      'echo "release-npm: publish attempt @apicity/cli"',
+    ],
+  ])(
+    "%s prints the release-npm: publish attempt line right before its publish command",
+    (name, echo) => {
+      const steps = asList(
+        asMap(asMap(parseWorkflowYaml(workflow).jobs).release).steps
+      ).map(asMap);
+      const matching = steps.filter((step) => step.name === name);
+      expect(matching).toHaveLength(1);
+      const lines = asText(matching[0]!.run)
+        .split("\n")
+        .map((line) => line.trim());
+      const at = lines.indexOf(echo);
+      expect(at).toBeGreaterThanOrEqual(0);
+      expect(lines.filter((line) => line.includes("publish attempt"))).toEqual([
+        echo,
+      ]);
+      expect(lines[at + 1]).toMatch(/^if pnpm -r --filter "[^"]+" .* publish /);
+    }
+  );
 
   const MUTATIONS: Array<[string, () => string, string]> = [
     // --- Triggers & inputs ---

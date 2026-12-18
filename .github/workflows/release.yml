@@ -166,6 +166,7 @@ jobs:
           while IFS= read -r pkg; do
             [ -n "$pkg" ] || continue
             rm -f pnpm-publish-summary.json
+            echo "release-npm: publish attempt $pkg"
             if pnpm -r --filter "$pkg" --fail-if-no-match publish --tag latest --no-git-checks --report-summary; then
               node scripts/release-npm.mjs record-publish --package "$pkg" --outcome ok
             else
@@ -184,6 +185,7 @@ jobs:
         if: inputs.mode == 'publish'
         run: |
           rm -f pnpm-publish-summary.json
+          echo "release-npm: publish attempt @apicity/cli"
           if pnpm -r --filter "@apicity/cli" --fail-if-no-match publish --tag latest --no-git-checks --report-summary; then
             node scripts/release-npm.mjs record-publish --package "@apicity/cli" --outcome ok
           else

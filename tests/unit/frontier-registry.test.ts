@@ -305,7 +305,8 @@ const STT_STREAMING_UNMAPPED = STT_STREAMING_SEED.map(
     model !== "Qwen Audio 3.1 ASR Flash Message" &&
     model !== "Gemini Transcribe Live 1" &&
     model !== "Grok Voice Transcribe 2.0 (Streaming)" &&
-    model !== "ElevenLabs Scribe v3 Live"
+    model !== "ElevenLabs Scribe v3 Live" &&
+    model !== "Gemini 3.5 Transcribe Live"
 );
 
 const S2S_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
@@ -3995,7 +3996,6 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
     ).toEqual([
       '"Gemini Transcribe Live 1"[0] google google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent model gemini-3.8-live is not in the google stt-streaming model registry',
     ]);
-
     const [qwenAsr] =
       sttStreaming.endpointMap["Qwen Audio 3.1 ASR Flash Message"];
     expect(
@@ -4030,6 +4030,34 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
         `"Qwen Audio 3.1 ASR Flash Message"[0] alibaba apiWs.v1.inference model ${modelId} is not in the alibaba stt-streaming model registry`,
       ]);
     }
+    const [gemini35TranscribeLive] =
+      sttStreaming.endpointMap["Gemini 3.5 Transcribe Live"];
+    expect(sttStreaming.endpointMap["Gemini 3.5 Transcribe Live"]).toHaveLength(
+      1
+    );
+    expect(gemini35TranscribeLive).toMatchObject({
+      provider: "google",
+      dotPath: "google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent",
+      modelId: "gemini-3.5-transcribe-live",
+      transport: "websocket",
+    });
+    expect(gemini35TranscribeLive.note).toContain(
+      'googleLiveModelName("gemini-3.5-transcribe-live"'
+    );
+    expect(PRICING.google["gemini-3.5-transcribe-live"]).toMatchObject({
+      kind: "tokens",
+      rate: { input: 3.5, output: 21 },
+      modalityRates: { audio: { input: 3.5 } },
+    });
+    expect(
+      resolutionProblems(
+        "s2s",
+        geminiLiveEntry("gemini-3.5-transcribe-live"),
+        ctx
+      )
+    ).toEqual([
+      '"Gemini 3.8 Live"[0] google google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent model gemini-3.5-transcribe-live is not in the google s2s model registry',
+    ]);
   });
 });
 
@@ -4328,6 +4356,18 @@ describe("frontier generated registry", () => {
           asOf: "2026-12-11",
           url: "https://elevenlabs.io/pricing/api",
         },
+      },
+      {
+        type: "stt-streaming",
+        rank: 7,
+        model: "Gemini 3.5 Transcribe Live",
+        score: 2.68,
+        provider: "google",
+        dotPath:
+          "google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent",
+        modelId: "gemini-3.5-transcribe-live",
+        transport: "websocket",
+        price: null,
       },
     ]);
     expect(frontier("s2s")).toMatchObject([

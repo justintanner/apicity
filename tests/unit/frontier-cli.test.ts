@@ -79,7 +79,7 @@ describe("apicity frontier", () => {
       /^stt\s+speech-to-text\s+AA-WER v2\.2\s+2026-12-18\s+4\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
-      /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+2026-12-18\s+4\/10\s+wer \(%\)$/m
+      /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+2026-12-18\s+5\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
       /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+2026-12-18\s+5\/10\s+elo$/m
@@ -127,7 +127,7 @@ describe("apicity frontier", () => {
     expect(
       envelope.data.find((row) => row.type === "stt-streaming")
     ).toMatchObject({
-      models: "4/10",
+      models: "5/10",
       metric: {
         key: "wer",
         label: "WER (%)",
@@ -331,14 +331,20 @@ describe("apicity frontier", () => {
     expect(text).toMatch(
       /^6\s+ElevenLabs Scribe v3 Live\s+2\.66%\s+elevenlabs\s+v1\.speechToText\.realtime \(websocket\)\s+scribe_v3_live\s+0\.0000611111 USD\/s\s+no$/m
     );
+    expect(text).toMatch(
+      /^7\s+Gemini 3\.5 Transcribe Live\s+2\.68%\s+google\s+google\.cloud\.aiplatform\.v1\.llmBidiService\.bidiGenerateContent \(websocket\)\s+gemini-3\.5-transcribe-live\s+-\s+no$/m
+    );
     expect(text).toContain(
-      "not yet in apicity: Zoom Scribe V2.1 Pro Live, MAI-Transcribe-2-Streaming, Gemini 3.5 Transcribe Live, Rumble-2 Realtime, Muse Voice Transcribe, Cartesia Ink Preview (external endpoints)"
+      "not yet in apicity: Zoom Scribe V2.1 Pro Live, MAI-Transcribe-2-Streaming, Rumble-2 Realtime, Muse Voice Transcribe, Cartesia Ink Preview (external endpoints)"
     );
     expect(text).toContain(
       "Qwen Audio 3.1 ASR Flash Message: WebSocket-only: open the session with connectAlibabaInference from @apicity/alibaba/realtime"
     );
     expect(text).toContain(
       "Gemini Transcribe Live 1: WebSocket-only: open the session with connectGoogleBidiGenerateContent from @apicity/google/realtime"
+    );
+    expect(text).toContain(
+      "Gemini 3.5 Transcribe Live: WebSocket-only: open the session with connectGoogleBidiGenerateContent from @apicity/google/realtime"
     );
     expect(text).toContain(
       "Grok Voice Transcribe 2.0 (Streaming): WebSocket-only: open the session with connectXaiStt from @apicity/xai/realtime"
@@ -412,6 +418,18 @@ describe("apicity frontier", () => {
           asOf: "2026-12-11",
           url: "https://elevenlabs.io/pricing/api",
         },
+        transport: "websocket",
+      },
+      {
+        rank: 7,
+        model: "Gemini 3.5 Transcribe Live",
+        score: 2.68,
+        metric: "wer",
+        provider: "google",
+        dotPath:
+          "google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent",
+        modelId: "gemini-3.5-transcribe-live",
+        price: null,
         transport: "websocket",
       },
     ]);

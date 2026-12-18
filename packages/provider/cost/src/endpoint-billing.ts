@@ -4006,10 +4006,10 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "tokens",
       reason:
-        "Live API WebSocket session: bills tokens by modality (gemini-transcribe-live-1 audio in, text out; gemini-3.8-live also audio out and text reasoning); usageMetadata states them",
+        "Live API WebSocket session: bills tokens by modality (gemini-transcribe-live-1 and gemini-3.5-transcribe-live audio in, text out; gemini-3.8-live also audio out and text reasoning); usageMetadata states them",
       source: {
-        url: "https://aistudio.google.com/docs/pricing",
-        asOf: "2026-12-12",
+        url: "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+        asOf: "2026-12-18",
       },
     },
     ["WS google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent"]

@@ -32,8 +32,9 @@ const google = createGoogle({ apiKey: process.env.GOOGLE_API_KEY! });
 
 `@apicity/google/realtime` exports `connectGoogleBidiGenerateContent` and
 `googleBidiGenerateContentURL`, a WebSocket transport for the Vertex AI
-Live API (`BidiGenerateContent`: `gemini-transcribe-live-1` transcribes,
-`gemini-3.8-live` answers out loud) built on `ws`. It sends
+Live API (`BidiGenerateContent`: `gemini-transcribe-live-1` and
+`gemini-3.5-transcribe-live` transcribe, `gemini-3.8-live` answers out
+loud) built on `ws`. It sends
 `Authorization: Bearer <oauthToken>` when the client has an
 `oauthToken`, otherwise `x-goog-api-key`, so run it on the server. You can
 also open a session through the factory leaf
@@ -93,9 +94,11 @@ await connection.closed;
   `aiplatform.{location}.rep.googleapis.com`, `global` dials
   `aiplatform.googleapis.com`, and a region dials
   `{location}-aiplatform.googleapis.com`. `gemini-transcribe-live-1` is
-  served on `us` and `eu`; `gemini-3.8-live` on `us`, `eu`, `us-central1`
-  and `asia-south1`. A location outside `[a-z0-9-]` is refused with
-  `GoogleError` 400 before any socket opens.
+  served on `us` and `eu`; `gemini-3.5-transcribe-live` (and
+  `gemini-3.5-transcribe-live-preview`) on `global`, `us`, and `eu`;
+  `gemini-3.8-live` on `us`, `eu`, `us-central1` and `asia-south1`. A
+  location outside `[a-z0-9-]` is refused with `GoogleError` 400 before
+  any socket opens.
 - For a spoken conversation, name `gemini-3.8-live` and send
   `generationConfig: { responseModalities: ["AUDIO"] }` (plus
   `outputAudioTranscription: {}` for a text transcript). The reply streams
@@ -103,8 +106,9 @@ await connection.closed;
   `audio/pcm;rate=24000`, then `generationComplete` and `turnComplete`.
 - `setup.model` is a resource name: build it with `googleLiveModelName`,
   passing the same location the session dials. With only an express-mode
-  API key on `global`, `gemini-transcribe-live-1` closes the session
-  with code 1007 (probed 2026-12-12); use an OAuth token.
+  API key on `global`, `gemini-transcribe-live-1` and
+  `gemini-3.5-transcribe-live` close the session with code 1007 (probed
+  2026-12-12 and 2026-12-18); use an OAuth token.
 - The server answers the upgrade before it checks the credential or the
   model, so the leaf's promise resolves first and a refusal arrives
   afterwards: a close other than 1000 that you did not request reaches

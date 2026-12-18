@@ -38,7 +38,15 @@
       "note": "WebSocket-only: open the session with connectElevenLabsSpeechToTextRealtime from @apicity/elevenlabs/realtime (or elevenlabs.ws.v1.speechToText.realtime) passing query params such as model_id and audio_format, wait for session_started, stream base64 PCM with sendAudio (input_audio_chunk), then commit() for committed_transcript; the CLI describes this row with --method WS and does not open sessions. Billed at $0.22/hr of audio sent (0.0000611111 USD/s)."
     }
   ],
-  "Gemini 3.5 Transcribe Live": [],
+  "Gemini 3.5 Transcribe Live": [
+    {
+      "provider": "google",
+      "dotPath": "google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent",
+      "modelId": "gemini-3.5-transcribe-live",
+      "transport": "websocket",
+      "note": "WebSocket-only: open the session with connectGoogleBidiGenerateContent from @apicity/google/realtime (or google.ws.google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent) on location \"global\", \"us\", or \"eu\" with an OAuth token, send a setup message whose model is googleLiveModelName(\"gemini-3.5-transcribe-live\", { project, location }) with responseModalities [\"TEXT\"] and inputAudioTranscription, wait for setupComplete, stream 16 kHz mono PCM in realtimeInput.audio, then send audioStreamEnd; the CLI describes this row and does not open sessions. Billed per token: $3.50/1M audio input and $21.00/1M text output, stated in usageMetadata."
+    }
+  ],
   "Rumble-2 Realtime": [],
   "Muse Voice Transcribe": [],
   "Cartesia Ink Preview (external endpoints)": []

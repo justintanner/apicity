@@ -286,7 +286,7 @@ export const GOOGLE_TRANSCRIBE_MODELS = ["gemini-transcribe-1"] as const;
 export const GoogleAudioTranscriptionModeSchema = z
   .enum(["VERBATIM", "SMART"])
   .describe(
-    'Transcription mode for gemini-transcribe-1 ("VERBATIM" default, or "SMART" for disfluency removal, light grammatical cleanup, automatic formatting, and voice-edited sourceText). wordTimestamp and diarization are incompatible with "SMART".'
+    'Transcription mode for Gemini Transcribe models ("VERBATIM" default, or "SMART" for disfluency removal, light grammatical cleanup, automatic formatting, and voice-edited sourceText). wordTimestamp and diarization are incompatible with "SMART".'
   );
 
 export const GoogleAudioTranscriptionConfigSchema = z
@@ -1114,12 +1114,15 @@ export const GoogleFetchPredictOperationRequestSchema = z
 // -- Vertex AI Live API (BidiGenerateContent WebSocket) ----------------------
 // Docs: https://docs.cloud.google.com/gemini/platform/models/live-api/start-manage-session
 
-// gemini-transcribe-live-1 transcribes (text out only); gemini-3.8-live holds
-// a spoken conversation (24 kHz PCM audio out with
-// generationConfig.responseModalities ["AUDIO"]). Both share one socket, per
-// the Live API overview's model table (read 2026-12-13).
+// gemini-transcribe-live-1 and gemini-3.5-transcribe-live (plus its preview
+// alias) transcribe (text out only); gemini-3.8-live holds a spoken
+// conversation (24 kHz PCM audio out with
+// generationConfig.responseModalities ["AUDIO"]). All share one socket, per
+// the Live API overview and Gemini 3.5 Transcribe docs (read 2026-12-18).
 export const GOOGLE_LIVE_MODELS = [
   "gemini-transcribe-live-1",
+  "gemini-3.5-transcribe-live",
+  "gemini-3.5-transcribe-live-preview",
   "gemini-3.8-live",
 ] as const;
 
@@ -1156,6 +1159,19 @@ export const GoogleLiveAudioTranscriptionConfigSchema = z
       .array(z.string())
       .optional()
       .describe("BCP-47 language hints, e.g. ['en-US', 'it-IT']."),
+    mode: GoogleAudioTranscriptionModeSchema.optional(),
+    customVocabulary: z
+      .array(z.string().min(1))
+      .optional()
+      .describe(
+        "Custom vocabulary phrases (up to 1000 terms) to bias live speech recognition."
+      ),
+    sourceText: z
+      .string()
+      .optional()
+      .describe(
+        'Initial text buffer (up to 64 KB) for live voice editing with mode "SMART" and manual endpointing.'
+      ),
   })
   .passthrough();
 

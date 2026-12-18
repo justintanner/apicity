@@ -511,8 +511,9 @@ export interface GoogleLiveTranscription {
   [key: string]: unknown;
 }
 
-// gemini-transcribe-live-1 streams interimInputTranscription updates while
-// audio arrives, then one inputTranscription per finalized utterance.
+// gemini-transcribe-live-1 and gemini-3.5-transcribe-live stream
+// interimInputTranscription updates while audio arrives, then one
+// inputTranscription per finalized utterance (and generationComplete).
 // gemini-3.8-live streams its reply as modelTurn parts whose inlineData holds
 // base64 audio/pcm;rate=24000, with outputTranscription when the setup asks
 // for it, then generationComplete and turnComplete.

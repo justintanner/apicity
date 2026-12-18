@@ -90,7 +90,13 @@ export interface MachGenVideoGrid {
    * `duration_secs` instead of matching the source video's length.
    */
   editDuration?: "requested";
-  /** R2V: the most Kling library elements accepted in `video_config.element_ids`. */
+  /**
+   * R2V: the most Kling library elements accepted in `video_config.element_ids`.
+   * A grid that declares it also checks Kling's reference names: element IDs
+   * paired 1:1 with handles, `voice_references`, `audio_source` and
+   * `image_roles`. Every other model and task caps `element_ids` and
+   * `element_handles` at 3 each and leaves the rest to MachGen.
+   */
   maxElements?: number;
   /** Accepted `fps` values, where MachGen checks them. */
   fps?: readonly number[];
@@ -671,6 +677,9 @@ export const MACHGEN_I2I_MAX_IMAGES: Readonly<Record<string, number>> = {
 // Kling-v4's 10 images and 5 videos).
 const VIDEO_MAX_IMAGES = 9;
 const VIDEO_MAX_VIDEOS = 3;
+// The element cap of a grid without maxElements, as 0.33.7 set it on the
+// element_ids and element_handles fields.
+const LEGACY_MAX_ELEMENTS = 3;
 
 const AUTO_SIZE_CONFLICT =
   "Automatic image size requires a supported model and no explicit dimensions or ratio";
@@ -1283,114 +1292,132 @@ export const MachGenGenerateRequestSchema = z
               );
       }
     }
+    // Kling-v4 R2V's reference-name rules apply where the model's grid for
+    // the task declares maxElements. Every other model and task keeps the
+    // checks of 0.33.7: at most 3 element_ids and 3 element_handles, nothing
+    // else on the element, voice, audio_source and image_roles fields.
     const elementIds = req.video_config.element_ids;
     const elementHandles = req.video_config.element_handles;
-    const elementHandleSet = new Set<string>();
-    if (elementIds !== undefined || elementHandles !== undefined) {
-      const ids = elementIds ?? [];
-      const handles = elementHandles ?? [];
-      const uniqueIds = new Set(ids);
-      if (
-        ids.length !== handles.length ||
-        uniqueIds.size !== ids.length ||
-        ids.some((id) => id <= 0) ||
-        handles.some((h) => !h.trim())
-      )
-        issue(
-          ["video_config", "element_ids"],
-          "Provide one handle per unique positive element ID"
-        );
-      const maxElements =
-        (r2v ? MACHGEN_VIDEO_GRIDS[req.model]?.R2V?.maxElements : undefined) ??
-        3;
-      if (ids.length > maxElements)
-        issue(
-          ["video_config", "element_ids"],
-          `${req.model} accepts at most ${maxElements} elements; got ${ids.length}`
-        );
-      for (const handle of handles) {
+    const gridTask = req.task_type;
+    const maxElements =
+      gridTask === "T2V" || gridTask === "I2V" || gridTask === "R2V"
+        ? MACHGEN_VIDEO_GRIDS[req.model]?.[gridTask]?.maxElements
+        : undefined;
+    if (maxElements === undefined) {
+      for (const [key, values] of [
+        ["element_ids", elementIds],
+        ["element_handles", elementHandles],
+      ] as const)
+        if (values && values.length > LEGACY_MAX_ELEMENTS)
+          issue(
+            ["video_config", key],
+            `${req.model} accepts at most ${LEGACY_MAX_ELEMENTS} ${key}; got ${values.length}`
+          );
+    } else {
+      const elementHandleSet = new Set<string>();
+      if (elementIds !== undefined || elementHandles !== undefined) {
+        const ids = elementIds ?? [];
+        const handles = elementHandles ?? [];
+        const uniqueIds = new Set(ids);
         if (
-          !handle ||
-          /[\s@]/.test(handle) ||
-          subjects.has(handle) ||
-          elementHandleSet.has(handle)
+          ids.length !== handles.length ||
+          uniqueIds.size !== ids.length ||
+          ids.some((id) => id <= 0) ||
+          handles.some((h) => !h.trim())
         )
           issue(
-            ["video_config", "element_handles"],
-            "Reference names must be unique without spaces or @"
+            ["video_config", "element_ids"],
+            "Provide one handle per unique positive element ID"
           );
-        elementHandleSet.add(handle);
-      }
-    }
-    const voiceRefs = req.video_config.voice_references;
-    const voiceEntries = voiceRefs ? Object.entries(voiceRefs) : [];
-    if (voiceEntries.length > 3)
-      issue(
-        ["video_config", "voice_references"],
-        "At most 3 voice references are supported"
-      );
-    const seenVoices = new Set<string>();
-    for (const [name, id] of voiceEntries) {
-      if (!id.trim())
-        issue(["video_config", "voice_references", name], "Invalid voice ID");
-      if (
-        !name ||
-        /[\s@]/.test(name) ||
-        subjects.has(name) ||
-        elementHandleSet.has(name) ||
-        seenVoices.has(name)
-      )
-        issue(
-          ["video_config", "voice_references", name],
-          "Reference names must be unique without spaces or @"
-        );
-      seenVoices.add(name);
-    }
-    const audioSource = req.video_config.audio_source;
-    if (audioSource !== undefined && req.video_config.audio === false)
-      issue(
-        ["video_config", "audio_source"],
-        "Audio source conflicts with disabled audio"
-      );
-    if (
-      audioSource === "original" &&
-      ((!videos.length && !req.src_task_ids?.length && !elementIds?.length) ||
-        voiceEntries.length > 0)
-    )
-      issue(
-        ["video_config", "audio_source"],
-        "Original audio requires a video and cannot be combined with voices"
-      );
-    const imageRoles = req.video_config.image_roles;
-    if (imageRoles !== undefined) {
-      if (imageRoles.length !== images.length || keyframes !== undefined)
-        issue(
-          ["video_config", "image_roles"],
-          "Supply one image role per source image without keyframe_indices"
-        );
-      let firstCount = 0;
-      let lastCount = 0;
-      let stage = 0;
-      let badOrder = false;
-      for (const role of imageRoles) {
-        if (role === "first_frame") {
-          if (firstCount > 0 || stage > 1) badOrder = true;
-          firstCount++;
-          stage = Math.max(stage, 1);
-        } else if (role === "middle_frame") {
-          if (stage > 2) badOrder = true;
-          stage = Math.max(stage, 2);
-        } else if (role === "last_frame") {
-          if (lastCount > 0) badOrder = true;
-          lastCount++;
-          stage = 3;
+        if (ids.length > maxElements)
+          issue(
+            ["video_config", "element_ids"],
+            `${req.model} accepts at most ${maxElements} elements; got ${ids.length}`
+          );
+        for (const handle of handles) {
+          if (
+            !handle ||
+            /[\s@]/.test(handle) ||
+            subjects.has(handle) ||
+            elementHandleSet.has(handle)
+          )
+            issue(
+              ["video_config", "element_handles"],
+              "Reference names must be unique without spaces or @"
+            );
+          elementHandleSet.add(handle);
         }
       }
-      if (badOrder)
+      const voiceRefs = req.video_config.voice_references;
+      const voiceEntries = voiceRefs ? Object.entries(voiceRefs) : [];
+      if (voiceEntries.length > 3)
         issue(
-          ["video_config", "image_roles"],
-          "Keyframes must be unique at the ends and in playback order"
+          ["video_config", "voice_references"],
+          "At most 3 voice references are supported"
         );
+      const seenVoices = new Set<string>();
+      for (const [name, id] of voiceEntries) {
+        if (!id.trim())
+          issue(["video_config", "voice_references", name], "Invalid voice ID");
+        if (
+          !name ||
+          /[\s@]/.test(name) ||
+          subjects.has(name) ||
+          elementHandleSet.has(name) ||
+          seenVoices.has(name)
+        )
+          issue(
+            ["video_config", "voice_references", name],
+            "Reference names must be unique without spaces or @"
+          );
+        seenVoices.add(name);
+      }
+      const audioSource = req.video_config.audio_source;
+      if (audioSource !== undefined && req.video_config.audio === false)
+        issue(
+          ["video_config", "audio_source"],
+          "Audio source conflicts with disabled audio"
+        );
+      if (
+        audioSource === "original" &&
+        ((!videos.length && !req.src_task_ids?.length && !elementIds?.length) ||
+          voiceEntries.length > 0)
+      )
+        issue(
+          ["video_config", "audio_source"],
+          "Original audio requires a video and cannot be combined with voices"
+        );
+      const imageRoles = req.video_config.image_roles;
+      if (imageRoles !== undefined) {
+        if (imageRoles.length !== images.length || keyframes !== undefined)
+          issue(
+            ["video_config", "image_roles"],
+            "Supply one image role per source image without keyframe_indices"
+          );
+        let firstCount = 0;
+        let lastCount = 0;
+        let stage = 0;
+        let badOrder = false;
+        for (const role of imageRoles) {
+          if (role === "first_frame") {
+            if (firstCount > 0 || stage > 1) badOrder = true;
+            firstCount++;
+            stage = Math.max(stage, 1);
+          } else if (role === "middle_frame") {
+            if (stage > 2) badOrder = true;
+            stage = Math.max(stage, 2);
+          } else if (role === "last_frame") {
+            if (lastCount > 0) badOrder = true;
+            lastCount++;
+            stage = 3;
+          }
+        }
+        if (badOrder)
+          issue(
+            ["video_config", "image_roles"],
+            "Keyframes must be unique at the ends and in playback order"
+          );
+      }
     }
     if (req.task_type === "I2V") {
       if (images.length > 2)

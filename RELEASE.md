@@ -564,6 +564,7 @@ Read-back table results:
 | Result        | Meaning                                                                              |
 | ------------- | ------------------------------------------------------------------------------------ |
 | `set`         | Publisher was created in this run and matched every field on read-back               |
+| `renewed`     | Matching publisher was revoked and recreated under `--renew`, and matched read-back  |
 | `already set` | Matching publisher was already stored; no write was performed                        |
 | `differs`     | A different or extra publisher is stored (or read-back disagreed on a field)         |
 | `not on npm`  | `npm view <name> version` answered `E404` for that name; no trust command was called |
@@ -574,7 +575,7 @@ Read-back table results:
 
 | Exit | Meaning                                                                                                                   |
 | ---- | ------------------------------------------------------------------------------------------------------------------------- |
-| `0`  | Dry run printed, or (with `--apply`) every package is `set` or `already set` after read-back                              |
+| `0`  | Dry run printed, or (with `--apply`) every package is `set`, `renewed`, or `already set` after read-back                  |
 | `1`  | Verification or operation failure — at least one package is `not on npm`, `differs`, `failed`, or `unreadable`            |
 | `2`  | Precondition failure — `npm` unavailable, `npm whoami` failed, `npm-publish` environment check failed, or repo unreadable |
 | `64` | Usage error — unknown flag, invalid/duplicate package name, or empty package list                                         |
@@ -590,15 +591,19 @@ to the mayor so the setup-day preflight/dry run and that night's
 some publishers but exits `1` prints the 48-hour notice and `Do not reply done
 yet`; fix the other rows and re-run `--apply` until it exits `0`.
 
-If the 48-hour window is missed, a re-run does not renew the publishers. npm
-keeps an expired configuration visible, and `npm trust list --json` shows no
-expiry (npm 11.21.3 prints only `id`, `type`, `file`, `repository`,
-`environment` and `permissions`), so the script reads an expired publisher as
-`already set`. `--replace` leaves it in place too, because it revokes only a
-publisher that differs. Revoke each expired one first:
-`npm trust list <name> --json` gives its `id`, then run
-`npm trust revoke <name> --id=<id>`. Then re-run `--apply` on a day with a
-release that night.
+If a setup day was not followed by a workflow release within 48 hours, npm
+expires the unvalidated publishers while keeping them visible, and
+`npm trust list --json` shows no expiry (npm 11.21.3 prints only `id`, `type`,
+`file`, `repository`, `environment` and `permissions`), so an ordinary re-run
+reads them as `already set`, and `--replace` leaves them in place because their
+fields match. To renew them on a day with a release that night, pass `--renew`
+with `--apply` (`node scripts/npm-trust-setup.mjs --apply --renew`; dry run
+`node scripts/npm-trust-setup.mjs --renew` prints the commands without changing
+anything). Because npm refuses a duplicate create over an existing publisher,
+`--renew` revokes each matching stored publisher by its `id`
+(`npm trust revoke <name> --id=<id>`), creates it again (`npm trust github`),
+reads it back as `renewed`, and prints the 48-hour notice. Without `--renew`,
+matching publishers are left untouched.
 
 ### Bootstrapping a new package (no-token path)
 
@@ -641,15 +646,16 @@ node scripts/npm-new-package.mjs --apply @apicity/<name>
   answers `E404` for that name. Any other failure of that check (a timeout,
   another error code, an empty answer) stops the script with exit `1` before
   anything is published, and prints the first error line.
-- Accepts the same `--environment-checked` and `--replace` flags as
+- Accepts the same `--environment-checked`, `--replace`, and `--renew` flags as
   `scripts/npm-trust-setup.mjs` (never replacing an existing differing
-  publisher without `--replace`).
+  publisher without `--replace`, and never revoking a matching publisher
+  without `--renew`).
 
 `scripts/npm-new-package.mjs` exit codes:
 
 | Exit | Meaning                                                                                                                                                      |
 | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `0`  | Dry run printed, or (with `--apply`) the package is on npm and its trusted publisher is `set` or `already set` on read-back                                  |
+| `0`  | Dry run printed, or (with `--apply`) the package is on npm and its trusted publisher is `set`, `renewed`, or `already set` on read-back                      |
 | `1`  | Verification or operation failure — registry check failed, placeholder publish failed, visibility timed out, or read-back is `differs`/`failed`/`unreadable` |
 | `2`  | Precondition failure — `npm` unavailable, `npm whoami` failed, `npm-publish` environment check failed, or `LICENSE` missing                                  |
 | `64` | Usage error — unknown flag, missing/extra arguments, or package name not matching `@apicity/<lowercase-kebab>`                                               |
@@ -658,6 +664,18 @@ node scripts/npm-new-package.mjs --apply @apicity/<name>
 release publishes through it within 48 hours (2 days). Once the script exits
 `0`, the provider's pull request can merge so that the night's release
 publishes the real version and validates the publisher.
+
+**While npm processes an upload:** after `npm publish` succeeds (often with the
+notice `"Your package is being processed and may take a few minutes to become
+available"`), npm scans and indexes the upload in the background for several
+minutes. During that window `npm view <package> version` still answers `E404`,
+and a second publish of `0.0.0` is refused because that version is already
+uploaded; `scripts/npm-new-package.mjs` waits up to 30 minutes with a progress
+line about once a minute and treats that refusal as already uploaded instead of
+failing. To tell a staged version waiting for your two-factor approval from one
+that npm is still processing, run `npm stage list <package>`: a staged version
+appears in that list, while a version that npm is still processing shows nothing
+staged (`No staged versions of package name "<package>".`).
 
 ### What still needs a token or the operator
 

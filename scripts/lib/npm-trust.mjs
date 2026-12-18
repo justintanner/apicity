@@ -55,8 +55,13 @@ export const EXPECTED_DEPLOYMENT_BRANCH = "stable";
 export const MIN_NPM_TRUST_VERSION = "11.15.0";
 export const PINNED_NPM_SPEC = "npm@11.21.3";
 export const TRUST_PAUSE_MS = 2_000;
-export const VISIBILITY_POLL_MS = 5_000;
-export const VISIBILITY_MAX_ATTEMPTS = 60;
+export const PLACEHOLDER_VERSION = "0.0.0";
+export const VISIBILITY_WAIT_MINUTES = 30;
+export const VISIBILITY_POLL_MS = 10_000;
+export const VISIBILITY_MAX_ATTEMPTS =
+  (VISIBILITY_WAIT_MINUTES * 60_000) / VISIBILITY_POLL_MS + 1;
+export const VISIBILITY_PROGRESS_INTERVAL_MS = 60_000;
+const MAX_CAPTURED_STDERR = 1024 * 1024;
 
 export const EXPECTED_PERMISSIONS = Object.freeze([
   "createPackage",
@@ -80,6 +85,7 @@ export const OPERATOR_EXIT = Object.freeze({
 
 export const ROW_RESULT = Object.freeze({
   SET: "set",
+  RENEWED: "renewed",
   ALREADY_SET: "already set",
   DIFFERS: "differs",
   NOT_ON_NPM: "not on npm",
@@ -98,17 +104,35 @@ export function createDefaultRunner() {
   return function runCommand(command, args, options = {}) {
     if (options.interactive) {
       return new Promise((resolve) => {
+        // Keep stdin and stdout inherited as TTYs so npm's `otplease`
+        // (`lib/utils/auth.js:10`) and `openUrlPrompt`
+        // (`lib/utils/open-url.js:62`) still open WebAuthn / OTP prompts, while
+        // teeing stderr to the operator's terminal and capturing it so the
+        // script can inspect real `npm error` lines (all npm log/error output
+        // goes to stderr via `lib/utils/display.js:441`).
         const child = spawn(command, args, {
           cwd: options.cwd,
-          stdio: "inherit",
+          stdio: ["inherit", "inherit", "pipe"],
         });
+        let stderr = "";
+
+        if (child.stderr) {
+          child.stderr.setEncoding("utf8");
+          child.stderr.on("data", (chunk) => {
+            process.stderr.write(chunk);
+            if (stderr.length < MAX_CAPTURED_STDERR) {
+              stderr += chunk.slice(0, MAX_CAPTURED_STDERR - stderr.length);
+            }
+          });
+          child.stderr.on("error", () => {});
+        }
 
         child.on("error", (error) => {
           resolve({
             ok: false,
             code: error.code ?? 1,
             stdout: "",
-            stderr: error.message,
+            stderr: stderr || error.message,
             notFound: error.code === "ENOENT",
           });
         });
@@ -119,7 +143,7 @@ export function createDefaultRunner() {
             code: code ?? 1,
             signal: signal ?? null,
             stdout: "",
-            stderr: "",
+            stderr,
             notFound: false,
           });
         });
@@ -198,12 +222,30 @@ function quote(value) {
   return JSON.stringify(String(value).slice(0, 120));
 }
 
+const ESC = "\u001b";
+
+function stripAnsi(text) {
+  const raw = String(text ?? "");
+  if (!raw.includes(ESC)) {
+    return raw;
+  }
+
+  let out = "";
+  for (let i = 0; i < raw.length; i += 1) {
+    if (raw[i] === ESC && raw[i + 1] === "[") {
+      i += 2;
+      while (i < raw.length && !/[A-Za-z]/.test(raw[i])) {
+        i += 1;
+      }
+      continue;
+    }
+    out += raw[i];
+  }
+  return out;
+}
+
 function firstLine(text) {
-  return String(text ?? "")
-    .trim()
-    .split(/\r?\n/)[0]
-    ?.trim()
-    .slice(0, 200);
+  return stripAnsi(text).trim().split(/\r?\n/)[0]?.trim().slice(0, 200);
 }
 
 /**
@@ -212,7 +254,7 @@ function firstLine(text) {
  * stderr or stdout, else a description of how the run ended.
  */
 function failureDetail(result, what) {
-  const stderr = String(result?.stderr ?? "");
+  const stderr = stripAnsi(result?.stderr ?? "");
   const errorLine = stderr
     .split(/\r?\n/)
     .map((line) => line.trim())
@@ -233,6 +275,18 @@ function failureDetail(result, what) {
   }
 
   return `${what} failed with exit code ${result?.code ?? "unknown"} and no output`;
+}
+
+function formatWaitDuration(ms) {
+  if (ms >= 60_000 && ms % 60_000 === 0) {
+    return `${ms / 60_000} min`;
+  }
+  if (ms >= 60_000) {
+    const minutes = Math.floor(ms / 60_000);
+    const seconds = Math.round((ms % 60_000) / 1000);
+    return seconds > 0 ? `${minutes} min ${seconds} s` : `${minutes} min`;
+  }
+  return `${Math.max(1, Math.round(ms / 1000))} s`;
 }
 
 /** Validate a single `@apicity/<lowercase-kebab>` package name. */
@@ -278,7 +332,10 @@ export function buildTrustListArgs(name) {
   return ["trust", "list", name, "--json"];
 }
 
-/** Exact arguments for `npm trust revoke` (used only with explicit `--replace`). */
+/**
+ * Exact arguments for `npm trust revoke` (used only with explicit `--replace`
+ * or `--renew`).
+ */
 export function buildTrustRevokeArgs(name, id) {
   return ["trust", "revoke", name, `--id=${id}`];
 }
@@ -862,6 +919,100 @@ export function isPackageNotFound(result, name) {
 }
 
 /**
+ * True when `npm publish` was refused specifically because `name@version` was
+ * already uploaded — either already visible on npm or still being processed by
+ * npm's background pipeline.
+ *
+ * Verified against npm@11.21.3 source and registry.npmjs.org answers:
+ * - Already visible, client-side check (`lib/commands/publish.js:181-183`, no
+ *   error code; formatted by `lib/utils/error-message.js:346-347,427`):
+ *     `npm error You cannot publish over the previously published versions: 0.0.0.`
+ * - Already visible, registry HTTP 403 on `PUT /<escapedName>`
+ *   (`libnpmpublish/lib/publish.js:54-59`, `npm-registry-fetch/lib/errors.js:29,41-47`,
+ *   `lib/utils/error-message.js:294-299`):
+ *     `npm error code E403`
+ *     `npm error 403 403 Forbidden - PUT https://registry.npmjs.org/@apicity%2f<x> - You cannot publish over the previously published versions: 0.0.0.`
+ *   (Unrelated `E403` errors such as missing permission, unverified email, 2FA
+ *   required, or `E_STAGE_REQUIRED` MUST NOT match.)
+ * - Still processing or staged, registry HTTP 409 on `PUT /<escapedName>`
+ *   (`libnpmpublish/lib/publish.js:54-59`, `npm-registry-fetch/lib/errors.js:29,41-47`,
+ *   `lib/utils/error-message.js:346-347`):
+ *     `npm error code E409`
+ *     `npm error 409 Conflict - PUT https://registry.npmjs.org/@apicity%2f<x> - Cannot publish over previously staged version`
+ * - Legacy `EPUBLISHCONFLICT` (`lib/utils/error-message.js:199-205`):
+ *     `npm error code EPUBLISHCONFLICT`
+ *     `npm error publish fail Cannot publish over existing version.`
+ */
+export function isPublishAlreadyUploaded(
+  result,
+  name,
+  version = PLACEHOLDER_VERSION
+) {
+  if (result?.ok) {
+    return false;
+  }
+
+  const text = stripAnsi(`${result?.stderr ?? ""}\n${result?.stdout ?? ""}`);
+  const lines = text.split(/\r?\n/);
+
+  for (const line of lines) {
+    const match =
+      /\byou cannot publish over the previously published versions:\s*([^\r\n]+)/i.exec(
+        line
+      );
+    if (match) {
+      const versions = match[1]
+        .split(/[,\s]+/)
+        .map((part) => part.replace(/\.+$/, "").trim())
+        .filter(Boolean);
+      if (
+        versions.includes(version) &&
+        (!/\bPUT\b/.test(line) || lineNamesPackage(line, name))
+      ) {
+        return true;
+      }
+    }
+  }
+
+  if (/\bE403\b/.test(text)) {
+    const hasPublishedConflict = lines.some(
+      (line) =>
+        /\b403\b/.test(line) &&
+        /\bPUT\b/.test(line) &&
+        lineNamesPackage(line, name) &&
+        /\bcannot publish over (?:the )?previously published version\b/i.test(
+          line
+        )
+    );
+    if (hasPublishedConflict) {
+      return true;
+    }
+  }
+
+  if (/\bE409\b/.test(text)) {
+    const hasConflictLine = lines.some(
+      (line) =>
+        /\b409\b/.test(line) &&
+        /\bPUT\b/.test(line) &&
+        lineNamesPackage(line, name) &&
+        /\bcannot publish over\b/i.test(line)
+    );
+    if (hasConflictLine) {
+      return true;
+    }
+  }
+
+  if (
+    /\bEPUBLISHCONFLICT\b/.test(text) &&
+    /\bCannot publish over existing version\b/i.test(text)
+  ) {
+    return true;
+  }
+
+  return false;
+}
+
+/**
  * Check whether a package exists on npm via `npm view <name> version`.
  *
  * - `present`: exit 0 with a version.
@@ -976,6 +1127,7 @@ async function configureAndVerifyPackages({
   run,
   sleep,
   replace,
+  renew = false,
   skipRegistryCheck,
   interactiveTty,
   log,
@@ -1027,14 +1179,60 @@ async function configureAndVerifyPackages({
     }
 
     const comparison = compareTrustConfigs(before.configs);
+    let renewing = false;
 
     if (comparison.status === "match") {
-      states.set(name, {
-        phase: "verify-existing",
-        result: ROW_RESULT.ALREADY_SET,
-        detail: "",
-      });
-      continue;
+      if (!renew) {
+        states.set(name, {
+          phase: "verify-existing",
+          result: ROW_RESULT.ALREADY_SET,
+          detail: "",
+        });
+        continue;
+      }
+
+      if (before.configs.some((cfg) => typeof cfg.id !== "string" || !cfg.id)) {
+        states.set(name, {
+          phase: "done",
+          result: ROW_RESULT.UNREADABLE,
+          detail: "stored publisher lacks `id`; cannot revoke with --renew",
+        });
+        continue;
+      }
+
+      let revokeFailed = null;
+
+      for (const cfg of before.configs) {
+        step(
+          index,
+          name,
+          `revoking the stored publisher ${cfg.id} to renew it (npm trust revoke)`
+        );
+        const revokeCall = npmCall(npmTool, buildTrustRevokeArgs(name, cfg.id));
+        const revokeRes = await run(revokeCall.command, revokeCall.args, {
+          interactive: true,
+        });
+        await sleep(TRUST_PAUSE_MS);
+
+        if (!revokeRes?.ok) {
+          revokeFailed = failureDetail(
+            revokeRes,
+            `npm trust revoke ${name} --id=${cfg.id}`
+          );
+          break;
+        }
+      }
+
+      if (revokeFailed !== null) {
+        states.set(name, {
+          phase: "done",
+          result: ROW_RESULT.FAILED,
+          detail: revokeFailed,
+        });
+        continue;
+      }
+
+      renewing = true;
     }
 
     if (comparison.status === "differs") {
@@ -1071,10 +1269,10 @@ async function configureAndVerifyPackages({
         await sleep(TRUST_PAUSE_MS);
 
         if (!revokeRes?.ok) {
-          revokeFailed =
-            firstLine(revokeRes?.stderr) ||
-            firstLine(revokeRes?.stdout) ||
-            `npm trust revoke failed for id ${cfg.id}`;
+          revokeFailed = failureDetail(
+            revokeRes,
+            `npm trust revoke ${name} --id=${cfg.id}`
+          );
           break;
         }
       }
@@ -1100,17 +1298,14 @@ async function configureAndVerifyPackages({
       states.set(name, {
         phase: "done",
         result: ROW_RESULT.FAILED,
-        detail:
-          firstLine(createRes?.stderr) ||
-          firstLine(createRes?.stdout) ||
-          "npm trust github failed",
+        detail: failureDetail(createRes, `npm trust github ${name}`),
       });
       continue;
     }
 
     states.set(name, {
-      phase: "verify-created",
-      result: ROW_RESULT.SET,
+      phase: renewing ? "verify-renewed" : "verify-created",
+      result: renewing ? ROW_RESULT.RENEWED : ROW_RESULT.SET,
       detail: "",
     });
   }
@@ -1150,9 +1345,11 @@ async function configureAndVerifyPackages({
       rows.push({
         name,
         result:
-          state.phase === "verify-created"
-            ? ROW_RESULT.SET
-            : ROW_RESULT.ALREADY_SET,
+          state.phase === "verify-renewed"
+            ? ROW_RESULT.RENEWED
+            : state.phase === "verify-created"
+              ? ROW_RESULT.SET
+              : ROW_RESULT.ALREADY_SET,
         detail: "",
       });
     } else if (checked.status === "differs") {
@@ -1178,6 +1375,7 @@ export function parseTrustSetupArgs(argv) {
   let apply = false;
   let environmentChecked = false;
   let replace = false;
+  let renew = false;
   const names = [];
 
   for (const arg of argv) {
@@ -1194,6 +1392,10 @@ export function parseTrustSetupArgs(argv) {
     }
     if (arg === "--replace") {
       replace = true;
+      continue;
+    }
+    if (arg === "--renew") {
+      renew = true;
       continue;
     }
     if (arg.startsWith("-")) {
@@ -1210,7 +1412,7 @@ export function parseTrustSetupArgs(argv) {
     names.push(arg);
   }
 
-  return { apply, environmentChecked, replace, names };
+  return { apply, environmentChecked, replace, renew, names };
 }
 
 /** Parse CLI arguments for `scripts/npm-new-package.mjs`. */
@@ -1218,6 +1420,7 @@ export function parseNewPackageArgs(argv) {
   let apply = false;
   let environmentChecked = false;
   let replace = false;
+  let renew = false;
   const names = [];
 
   for (const arg of argv) {
@@ -1236,6 +1439,10 @@ export function parseNewPackageArgs(argv) {
       replace = true;
       continue;
     }
+    if (arg === "--renew") {
+      renew = true;
+      continue;
+    }
     if (arg.startsWith("-")) {
       return { error: `unknown option ${quote(arg)}` };
     }
@@ -1245,7 +1452,7 @@ export function parseNewPackageArgs(argv) {
   if (names.length !== 1) {
     return {
       error:
-        "usage: node scripts/npm-new-package.mjs [--apply] [--environment-checked] [--replace] @apicity/<name>",
+        "usage: node scripts/npm-new-package.mjs [--apply] [--environment-checked] [--replace] [--renew] @apicity/<name>",
     };
   }
 
@@ -1255,7 +1462,7 @@ export function parseNewPackageArgs(argv) {
     };
   }
 
-  return { apply, environmentChecked, replace, name: names[0] };
+  return { apply, environmentChecked, replace, renew, name: names[0] };
 }
 
 /** Read the repository SPDX license from root `package.json`. */
@@ -1415,10 +1622,20 @@ export async function runTrustSetup({
       const create = npmCall(npmTool, buildTrustGithubArgs(name));
       log(`  ${formatCommand(view.command, view.args)}`);
       log(`  ${formatCommand(list.command, list.args)}`);
-      if (parsed.replace) {
+      if (parsed.replace && parsed.renew) {
+        const revoke = npmCall(npmTool, buildTrustRevokeArgs(name, "<id>"));
+        log(
+          `  # if existing publisher exists (--replace/--renew): ${formatCommand(revoke.command, revoke.args)}`
+        );
+      } else if (parsed.replace) {
         const revoke = npmCall(npmTool, buildTrustRevokeArgs(name, "<id>"));
         log(
           `  # if differing publisher exists: ${formatCommand(revoke.command, revoke.args)}`
+        );
+      } else if (parsed.renew) {
+        const revoke = npmCall(npmTool, buildTrustRevokeArgs(name, "<id>"));
+        log(
+          `  # if matching publisher exists (--renew): ${formatCommand(revoke.command, revoke.args)}`
         );
       }
       log(`  ${formatCommand(create.command, create.args)}`);
@@ -1467,6 +1684,7 @@ export async function runTrustSetup({
     run,
     sleep,
     replace: parsed.replace,
+    renew: parsed.renew,
     skipRegistryCheck: false,
     interactiveTty,
     log,
@@ -1476,9 +1694,13 @@ export async function runTrustSetup({
     rows.length > 0 &&
     rows.every(
       (row) =>
-        row.result === ROW_RESULT.SET || row.result === ROW_RESULT.ALREADY_SET
+        row.result === ROW_RESULT.SET ||
+        row.result === ROW_RESULT.RENEWED ||
+        row.result === ROW_RESULT.ALREADY_SET
     );
-  const anySet = rows.some((row) => row.result === ROW_RESULT.SET);
+  const anyCreatedOrRenewed = rows.some(
+    (row) => row.result === ROW_RESULT.SET || row.result === ROW_RESULT.RENEWED
+  );
   // The closing block goes to stderr when the run fails, as before.
   const summary = allOk ? log : logError;
 
@@ -1488,14 +1710,14 @@ export async function runTrustSetup({
     summary(tableLine);
   }
 
-  if (anySet) {
+  if (anyCreatedOrRenewed) {
     summary("");
     summary(FORTY_EIGHT_HOUR_NOTICE);
     // RELEASE.md: reply done only once --apply exits 0.
     summary(
       allOk
         ? "reply done to the mayor"
-        : "Do not reply done yet: re-run --apply until every row is `set` or `already set` and the run exits 0."
+        : "Do not reply done yet: re-run --apply until every row is `set`, `renewed`, or `already set` and the run exits 0."
     );
   }
 
@@ -1519,6 +1741,7 @@ export async function runNewPackage({
   interactiveTty = false,
   visibilityPollMs = VISIBILITY_POLL_MS,
   visibilityMaxAttempts = VISIBILITY_MAX_ATTEMPTS,
+  visibilityProgressIntervalMs = VISIBILITY_PROGRESS_INTERVAL_MS,
   sink = discardLine,
 }) {
   const { lines, log, logError } = createLogger(sink);
@@ -1587,10 +1810,20 @@ export async function runNewPackage({
     log("");
     log("Trusted publisher setup and read-back:");
     log(`  ${formatCommand(list.command, list.args)}`);
-    if (parsed.replace) {
+    if (parsed.replace && parsed.renew) {
+      const revoke = npmCall(npmTool, buildTrustRevokeArgs(name, "<id>"));
+      log(
+        `  # if existing publisher exists (--replace/--renew): ${formatCommand(revoke.command, revoke.args)}`
+      );
+    } else if (parsed.replace) {
       const revoke = npmCall(npmTool, buildTrustRevokeArgs(name, "<id>"));
       log(
         `  # if differing publisher exists: ${formatCommand(revoke.command, revoke.args)}`
+      );
+    } else if (parsed.renew) {
+      const revoke = npmCall(npmTool, buildTrustRevokeArgs(name, "<id>"));
+      log(
+        `  # if matching publisher exists (--renew): ${formatCommand(revoke.command, revoke.args)}`
       );
     }
     log(`  ${formatCommand(create.command, create.args)}`);
@@ -1678,19 +1911,30 @@ export async function runNewPackage({
     }
 
     if (!publishRes?.ok) {
-      logError(
-        `Placeholder publish failed for ${name}: ${firstLine(publishRes?.stderr) || firstLine(publishRes?.stdout) || "npm publish failed"}`
-      );
-      return { exitCode: OPERATOR_EXIT.FAILED, lines, rows: [] };
+      const publishDetail = failureDetail(publishRes, "npm publish");
+
+      if (isPublishAlreadyUploaded(publishRes, name, PLACEHOLDER_VERSION)) {
+        log(
+          `${name}@${PLACEHOLDER_VERSION} was already uploaded (${publishDetail}); treating as already uploaded and waiting for npm to finish processing it.`
+        );
+      } else {
+        logError(`Placeholder publish failed for ${name}: ${publishDetail}`);
+        return { exitCode: OPERATOR_EXIT.FAILED, lines, rows: [] };
+      }
     }
 
     // Wait until `npm view <name> version` answers with a version; keep
-    // polling on both `missing` and `error` answers.
+    // polling on both `missing` and `error` answers (up to 30 min by default).
     let visible = false;
     let lastDetail = "";
+    const totalWaitMs =
+      Math.max(0, visibilityMaxAttempts - 1) * visibilityPollMs;
+    const waitLabel = formatWaitDuration(totalWaitMs);
+    let waitedMs = 0;
+    let nextProgressMs = visibilityProgressIntervalMs;
 
     log(
-      `Waiting for ${name} to show on npm (npm view, up to ${visibilityMaxAttempts} checks ${visibilityPollMs / 1000} s apart).`
+      `Waiting for ${name} to show on npm (the upload was accepted and npm is still processing it; polling \`npm view\` every ${visibilityPollMs / 1000} s for up to ${waitLabel}).`
     );
 
     for (let attempt = 1; attempt <= visibilityMaxAttempts; attempt += 1) {
@@ -1702,13 +1946,22 @@ export async function runNewPackage({
       }
       lastDetail = check.detail;
       if (attempt < visibilityMaxAttempts) {
+        if (visibilityProgressIntervalMs > 0 && waitedMs >= nextProgressMs) {
+          log(
+            `Still waiting for ${name} (${formatWaitDuration(waitedMs)} of up to ${waitLabel}): the upload was accepted and npm is still processing it.`
+          );
+          while (nextProgressMs <= waitedMs) {
+            nextProgressMs += visibilityProgressIntervalMs;
+          }
+        }
         await sleep(visibilityPollMs);
+        waitedMs += visibilityPollMs;
       }
     }
 
     if (!visible) {
       logError(
-        `Timed out waiting for ${name} to appear via \`npm view ${name} version\` after publish${lastDetail ? ` (last answer: ${lastDetail})` : ""}.`
+        `Timed out waiting for ${name} to appear via \`npm view ${name} version\` after ${waitLabel}${lastDetail ? ` (last answer: ${lastDetail})` : ""}. Wait, run \`npm view ${name} version\` later (or \`npm stage list ${name}\` to check whether it is staged for approval), then re-run this script with --apply — it will skip the publish.`
       );
       return { exitCode: OPERATOR_EXIT.FAILED, lines, rows: [] };
     }
@@ -1720,6 +1973,7 @@ export async function runNewPackage({
     run,
     sleep,
     replace: parsed.replace,
+    renew: parsed.renew,
     skipRegistryCheck: true,
     interactiveTty,
     log,
@@ -1727,7 +1981,9 @@ export async function runNewPackage({
 
   const row = rows[0];
   const ok =
-    row?.result === ROW_RESULT.SET || row?.result === ROW_RESULT.ALREADY_SET;
+    row?.result === ROW_RESULT.SET ||
+    row?.result === ROW_RESULT.RENEWED ||
+    row?.result === ROW_RESULT.ALREADY_SET;
 
   (ok ? log : logError)("");
 
@@ -1737,7 +1993,7 @@ export async function runNewPackage({
 
   if (ok) {
     log("");
-    if (row.result === ROW_RESULT.SET) {
+    if (row.result === ROW_RESULT.SET || row.result === ROW_RESULT.RENEWED) {
       log(FORTY_EIGHT_HOUR_NOTICE);
     }
     log(

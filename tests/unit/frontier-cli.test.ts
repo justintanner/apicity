@@ -868,6 +868,9 @@ describe("apicity frontier", () => {
       /^3\s+Eleven v4\s+1341\s+kie\s+api\.v1\.jobs\.createTask\s+elevenlabs\/text-to-speech-v4\s+0\.000056 USD\/character/m
     );
     expect(table).toMatch(
+      /^3\s+Eleven v4\s+1341\s+machgen\s+api\.v0\.generate\s+Eleven-v4\s+0\.00008 USD\/character/m
+    );
+    expect(table).toMatch(
       /^3\s+Eleven v4\s+1341\s+wavespeed\s+api\.v3\.elevenlabs\.elevenV4\s+-\s+0\.00008 USD\/character/m
     );
     expect(table).toMatch(
@@ -909,7 +912,7 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(14);
+    expect(envelope.data).toHaveLength(15);
     expect([...new Set(envelope.data.map((row) => row.model))]).toEqual([
       "Qwen-Audio-3.1-TTS-Plus",
       "Eleven v4 Turbo",

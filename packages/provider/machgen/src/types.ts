@@ -1,6 +1,8 @@
 import type { z } from "zod";
 import type {
   MachGenAdapterConfigSchema,
+  MachGenAudioConfigSchema,
+  MachGenDialogueTurnSchema,
   MachGenAdapterCreateRequestSchema,
   MachGenAdapterInferenceConfigSchema,
   MachGenEditConfigSchema,
@@ -47,6 +49,8 @@ export type MachGenImageAutoSizeConfig = z.infer<
 >;
 export type MachGenVideoConfig = z.infer<typeof MachGenVideoConfigSchema>;
 export type MachGenEditConfig = z.infer<typeof MachGenEditConfigSchema>;
+export type MachGenAudioConfig = z.infer<typeof MachGenAudioConfigSchema>;
+export type MachGenDialogueTurn = z.infer<typeof MachGenDialogueTurnSchema>;
 export type MachGenUpscaleConfig = z.infer<typeof MachGenUpscaleConfigSchema>;
 export type MachGenUpscaleQuoteRequest = z.infer<
   typeof MachGenUpscaleQuoteRequestSchema
@@ -92,6 +96,8 @@ export interface MachGenTaskStatusResponse {
   task_output?: {
     image?: string;
     video?: string;
+    /** T2S and T2D. */
+    audio?: string;
     [key: string]: unknown;
   } | null;
   error_msg?: string | null;

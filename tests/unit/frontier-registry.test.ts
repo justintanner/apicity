@@ -68,6 +68,7 @@ import {
 } from "@apicity/kie/zod";
 import {
   MACHGEN_IMAGE_MODELS,
+  MACHGEN_SPEECH_SURFACES,
   MACHGEN_VIDEO_GRIDS,
   MACHGEN_VIDEO_MODEL_TASK_TYPES,
 } from "@apicity/machgen";
@@ -464,6 +465,7 @@ const MACHGEN_TASK: Readonly<Record<string, string>> = {
   t2v: "T2V",
   i2v: "I2V",
   r2v: "R2V",
+  tts: "T2S",
 };
 
 /** MachGen video model ids on its shared generate call. */
@@ -503,6 +505,10 @@ function machgenHas(type: string, modelId: string): boolean {
   }
   const task = MACHGEN_TASK[type];
   if (task === undefined) return false;
+  // Speech takes a preset voice_id, not a reference clip, so tts only.
+  if (task === "T2S") {
+    return MACHGEN_SPEECH_SURFACES[modelId]?.T2S !== undefined;
+  }
   if (task === "T2I" || task === "I2I") {
     return (MACHGEN_IMAGE_MODELS as readonly string[]).includes(modelId);
   }
@@ -2601,6 +2607,12 @@ describe("frontier speech snapshots", () => {
         provider: "kie",
         dotPath: "api.v1.jobs.createTask",
         modelId: "elevenlabs/text-to-speech-v4",
+      },
+      {
+        provider: "machgen",
+        dotPath: "api.v0.generate",
+        modelId: "Eleven-v4",
+        note: "task_type T2S with audio_config.voice_id from the account's voice library (premade voices such as JBFqnCBsd6RMkjVDRZzb); T2D takes audio_config.turns of up to 10 voices. Billed per character of the spoken text.",
       },
       {
         provider: "wavespeed",

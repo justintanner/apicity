@@ -74,6 +74,7 @@ const pricebookAsOf: Record<string, string> = {
   "Gemini-Omni-1.2-Flash": "2026-11-30",
   "Seedance-2.5-Flash": "2026-11-25",
   "Kling-v4": "2026-12-17",
+  "Eleven-v4": "2026-12-18",
 };
 
 const estimate = (
@@ -441,9 +442,65 @@ describe("MachGen pricing", () => {
     priced.add("Seedance-2.5-Flash");
     // Priced from the 2026-12-17 pricebook (the Kling 4.0 test).
     priced.add("Kling-v4");
+    // Priced from the 2026-12-18 pricebook (the Eleven v4 test).
+    priced.add("Eleven-v4");
     expect(Object.keys(PRICING.machgen).sort()).toEqual([...priced].sort());
     for (const row of evidence.rows.filter((r) => r.unpriced))
       expect(row.unpriced!.length, row.apiModel).toBeGreaterThan(0);
+  });
+  it("prices Eleven v4 speech per character at its 2026-12-18 pricebook row", () => {
+    const fixture = JSON.parse(
+      readFileSync(
+        "tests/fixtures/machgen-evidence/machgen-eleven-v4-2026-12-18.json",
+        "utf8"
+      )
+    ) as { pricebook: { unit: string; unit_price_micros: number } };
+    expect(fixture.pricebook).toMatchObject({
+      unit: "PER_CHARACTER",
+      unit_price_micros: 80,
+    });
+    const row = PRICING.machgen["Eleven-v4"];
+    expect(row).toMatchObject({ kind: "perUnit", unit: "characters" });
+    const speech = (payload: Record<string, unknown>) =>
+      computeEstimate({
+        provider: "machgen",
+        payload: { model: "Eleven-v4", ...payload },
+      });
+    const micros = (payload: Record<string, unknown>) =>
+      Math.round(speech(payload).usd * 1e6);
+    const voice = { voice_id: "JBFqnCBsd6RMkjVDRZzb" };
+    // The recorded "Hello." billed 480 micros (machgen/eleven-v4-t2s).
+    expect(
+      micros({ task_type: "T2S", prompt: "Hello.", audio_config: voice })
+    ).toBe(480);
+    // Characters are code points, as MachGen's 400s count them.
+    expect(micros({ task_type: "T2S", prompt: "héllo 👋" })).toBe(7 * 80);
+    // T2D bills the text of every turn; its prompt is unused.
+    expect(
+      micros({
+        task_type: "T2D",
+        prompt: "ignored",
+        audio_config: {
+          turns: [
+            { voice_id: "a", text: "Hi there." },
+            { voice_id: "b", text: "Hello!" },
+          ],
+        },
+      })
+    ).toBe(15 * 80);
+    expect(speech({ task_type: "T2S", prompt: "" })).toMatchObject({
+      usd: 0,
+      warnings: [
+        "MachGen bills speech per character; set the T2S prompt or the text of every audio_config.turns entry.",
+      ],
+    });
+    expect(
+      speech({ task_type: "T2D", prompt: "", audio_config: {} }).warnings
+    ).toHaveLength(1);
+    expect(speech({ task_type: "T2V", prompt: "Hello." })).toMatchObject({
+      usd: 0,
+      warnings: ["@apicity/cost prices MachGen Eleven-v4 for T2S, T2D only."],
+    });
   });
   it("prices Kling 4.0 I2V and R2V at its 2026-12-17 pricebook rows", () => {
     const fixture = JSON.parse(
@@ -1026,6 +1083,7 @@ describe("MachGen pricing", () => {
       "Gemini-Omni-1.2-Flash": "geminiomni1p2f",
       "Seedance-2.5-Flash": "sd2p5flash",
       "Kling-v4": "kling4",
+      "Eleven-v4": "elv4",
     });
     // A model another provider also sells shares its slug; the rest are new.
     const elsewhere = new Set(

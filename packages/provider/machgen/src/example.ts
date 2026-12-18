@@ -45,14 +45,13 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "runByDefault": false
   },
   "POST api.v0.generate": {
-    "source": "machgen/mai-image-2-7-t2i",
+    "source": "machgen/eleven-v4-t2s",
     "payload": {
-      "model": "MAI-Image-2.7",
-      "task_type": "T2I",
-      "prompt": "A red paper boat floating on calm water at sunrise.",
-      "image_config": {
-        "width": 1024,
-        "height": 1024
+      "model": "Eleven-v4",
+      "task_type": "T2S",
+      "prompt": "Hello.",
+      "audio_config": {
+        "voice_id": "JBFqnCBsd6RMkjVDRZzb"
       }
     },
     "tier": "expensive",

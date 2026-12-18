@@ -517,14 +517,14 @@ export const RUNTIME_VARIANT_EXCEPTIONS = Object.freeze([
       "HappyWan Video was added after the frozen September catalog; the dated feed capture supplies the rates (seconds of output and of input video by resolution), and the billed recording confirms the 480P cell.",
   })),
 
-  ...["480P", "720P", "1080P"].map((variant) => ({
+  ...["480P", "720P", "1080P", "4K", "4K|hdr"].map((variant) => ({
     key: "happywan/video-prime",
     variant,
     status: "pricing-only",
     provenance:
-      "tests/fixtures/kie-pricing-evidence/happywan-2026-12-08.json: feed rows and models pricingDesc read 2026-12-08: output video 13.6/28/56 credits = 0.068/0.14/0.28 USD per second at 480P/720P/1080P, plus input reference video 8.16/16.8/33.6 credits = 0.0408/0.084/0.168 USD per second",
+      "tests/fixtures/kie-pricing-evidence/happywan-2026-12-08.json and tests/fixtures/kie-pricing-evidence/happywan-prime-4k-2026-12-17.json: feed rows and models pricingDesc (re-read 2026-12-18): output video 13.6/28/56/102/118 credits = 0.068/0.14/0.28/0.51/0.59 USD per second at 480P/720P/1080P/4K/4K HDR, plus input reference video 8.16/16.8/33.6/62/62 credits = 0.0408/0.084/0.168/0.31/0.31 USD per second",
     rationale:
-      "HappyWan Video Prime was added after the frozen September catalog; the dated feed capture supplies the output rates (the cells) and the input-video rates (the extra), and the billed recording confirms the 480P output cell.",
+      "HappyWan Video Prime was added after the frozen September catalog and widened with 4K and 4K HDR on 2026-12-17; the dated feed captures supply the output rates (the cells) and the input-video rates (the extra), and the billed recordings confirm the 480P and 4K SDR output cells.",
   })),
 
   ...["720p", "1080p"].map((variant) => ({
@@ -1321,6 +1321,13 @@ const SELECTOR_RULES = Object.freeze([
       key === "kling-4.0/reference-to-video",
     apply: (_key, text, candidates) => {
       if (/hdr add-on/i.test(text)) candidates.dynamic_range = "hdr";
+    },
+  },
+  {
+    family: "happywan-prime-hdr",
+    matches: (key) => key === "happywan/video-prime",
+    apply: (_key, text, candidates) => {
+      if (/\bhdr\b/i.test(text)) candidates.dynamic_range = "hdr";
     },
   },
   {
@@ -2172,25 +2179,6 @@ const KNOWN_FALSE_MAPPING_RULES = Object.freeze([
       "KIE publishes a cached-input rate for Gemini 4 Neon (12 credits, 0.06 USD per million tokens). Unapplied (ac-hdwswi): a 2026-12-13 paired cache-hit probe (~6.9k-token prefix, 3 s gap) on the native Gemini route reported no cached token count and billed credits_consumed at the full uncached 1.20 USD/1M input rate with no discount.",
     unmatchedNotice:
       "gemini-4-neon-cached-input matched no row of this pull: KIE has dropped or renamed the Gemini 4 Neon Cached Input row. Review the disposition recorded in ac-hdwswi.",
-  },
-  {
-    // The 2026-12-17 feed added four 4K rows to HappyWan Video Prime, beside
-    // the six 480P/720P/1080P rows. The request schema accepts neither 4K
-    // (HappyWanResolutionSchema is 480P|720P|1080P) nor HDR (no dynamic_range
-    // field), so no request Api City sends can bill them. Without this rule the
-    // comparison read the output rows as the 1080P cell and the input rows as
-    // the input-video extra. Not liveComparable, so the live comparison skips
-    // only these four rows; the older Prime rows and HappyWan Video's rows stay
-    // compared. Matched by key and the resolution clause, so a reworded 4K row
-    // stays out too. Remove this rule when the schema and table gain 4K.
-    family: "happywan-prime-4k",
-    matches: (description, key) =>
-      key === "happywan/video-prime" &&
-      /^HappyWan Prime,.*\b4K\b/i.test(description),
-    message:
-      "KIE has priced 4K on HappyWan Video Prime since 2026-12-17 (output 102 credits, 0.51 USD per second at 4K and 118 credits, 0.59 USD per second at 4K HDR; input video 62 credits, 0.31 USD per second at 4K and 4K HDR; tests/fixtures/kie-pricing-evidence/happywan-prime-4k-2026-12-17.json). Unpriced (ac-1x3yls): the request schema accepts neither resolution 4K nor dynamic_range hdr yet, so no callable request bills these rows; a follow-up adds both with a recording.",
-    unmatchedNotice:
-      "happywan-prime-4k matched no row of this pull: KIE has dropped or renamed the HappyWan Prime 4K rows. Review the disposition recorded in ac-1x3yls.",
   },
 ]);
 

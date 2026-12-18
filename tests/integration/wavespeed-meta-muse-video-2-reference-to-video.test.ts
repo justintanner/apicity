@@ -15,8 +15,9 @@ import {
 const recording = "wavespeed/meta-muse-video-2-reference-to-video";
 
 // The cheapest valid request: 4 s (the minimum) from one reference image and
-// no audio, at the default 16:9 (0.36 USD list; references add no charge,
-// discount_rate 100 on 2026-12-17).
+// no audio, at the default 16:9 (recorded 2026-12-17 at the old 0.09 USD/s
+// rate = 0.36 USD; WaveSpeed cut list to 0.08 USD/s = 0.32 USD on 2026-12-18,
+// references add no charge, discount_rate 100).
 const PAYLOAD = {
   prompt: "The cat in @Image1 slowly blinks.",
   reference_images: [WAVESPEED_IMAGE],

@@ -3643,44 +3643,51 @@ export const wavespeed: Record<string, ModelPricing> = {
       "2026-12-17"
     ),
   },
-  // meta/muse-video-2/text-to-video: page base_price 90000 micros, min_price
-  // 90000, discount_rate 100 on 2026-12-17 (formula_shape bcf7473129f9dfd5,
+  // meta/muse-video-2/text-to-video: page base_price 80000 micros, min_price
+  // 80000, discount_rate 100 on 2026-12-18 (formula_shape bcf7473129f9dfd5,
   // price input duration only). Its llms.txt table and 23 free quotes the same
-  // day give list 0.09 USD per requested second for every duration from 4 to
-  // 30 s, and $0.45 for an empty body (5 s). The aspect ratio does not change
-  // the price, and WaveSpeed names no output resolution.
+  // day give list 0.08 USD per requested second for every duration from 4 to
+  // 30 s, and $0.40 for an empty body (5 s). The aspect ratio does not change
+  // the price, and WaveSpeed names no output resolution. The committed
+  // 2026-12-17 4 s recording was billed at the old 0.09 USD/s rate ($0.36;
+  // WaveSpeed states no charge in its responses).
   "meta/muse-video-2/text-to-video": {
     kind: "perUnit",
     unit: "seconds",
     units: requestedSeconds(5),
     select: [],
-    rates: { "": 0.09 },
-    source: source("meta/muse-video-2/text-to-video", "2026-12-17"),
+    rates: { "": 0.08 },
+    source: source("meta/muse-video-2/text-to-video", "2026-12-18"),
   },
-  // meta/muse-video-2/reference-to-video: page base_price 90000 micros,
-  // min_price 90000, discount_rate 100 on 2026-12-17 (formula_shape
+  // meta/muse-video-2/reference-to-video: page base_price 80000 micros,
+  // min_price 80000, discount_rate 100 on 2026-12-18 (formula_shape
   // bcf7473129f9dfd5, the text-to-video one; price input duration only). Its
-  // llms.txt table and 20 free quotes the same day give list 0.09 USD per
-  // requested second for every duration from 4 to 30 s. Reference images (1 or
-  // 20) and audio clips (1 or 5) add nothing, nor does the aspect ratio, and an
-  // empty body quotes $0.45 (5 s). WaveSpeed names no output resolution.
+  // llms.txt table and 29 free quotes the same day (20 valid, 9 unvalidated)
+  // give list 0.08 USD per requested second for every duration from 4 to 30 s.
+  // Reference images (1 or 20) and audio clips (1 or 5) add nothing, nor does
+  // the aspect ratio, and an empty body quotes $0.40 (5 s). WaveSpeed names no
+  // output resolution. The committed 2026-12-17 4 s recording was billed at
+  // the old 0.09 USD/s rate ($0.36; WaveSpeed states no charge in its
+  // responses).
   "meta/muse-video-2/reference-to-video": {
     kind: "perUnit",
     unit: "seconds",
     units: requestedSeconds(5),
     select: [],
-    rates: { "": 0.09 },
-    source: source("meta/muse-video-2/reference-to-video", "2026-12-17"),
+    rates: { "": 0.08 },
+    source: source("meta/muse-video-2/reference-to-video", "2026-12-18"),
   },
-  // meta/muse-video-2/video-edit: page base_price 90000 micros, min_price
-  // 180000, discount_rate 100 on 2026-12-17 (formula_shape 413467bcdea11ef4,
+  // meta/muse-video-2/video-edit: page base_price 80000 micros, min_price
+  // 160000, discount_rate 100 on 2026-12-18 (formula_shape 413467bcdea11ef4,
   // price input video only). Its llms.txt bills the source and the edit for
-  // the source's length each, held to 4-30 s, at 0.09 USD per second, and
+  // the source's length each, held to 4-30 s, at 0.08 USD per second, and
   // ignores a fraction of up to 0.1 s past a whole second (10.04 s counts as
-  // 10, 10.20 s as 11). 24 free quotes the same day agreed: 0.72 for the 3.00
-  // and 4.00 s clips, 0.90 for 5.06 s, 1.08 for 5.76 s, 1.44 for 8.04 s, 1.80
-  // for 10.00 s and 5.40 for 30.44 s. Reference images (1 or 20) and audio
-  // clips (1 or 5) add nothing.
+  // 10, 10.20 s as 11). 24 free quotes the same day agreed: 0.64 for the 3.00
+  // and 4.00 s clips, 0.80 for 5.06 s, 0.96 for 5.76 s, 1.28 for 8.04 s, 1.60
+  // for 10.00 s and 4.80 for 30.44 s. Reference images (1 or 20) and audio
+  // clips (1 or 5) add nothing. The committed 2026-12-17 3 s recording was
+  // billed at the old 0.09 USD/s rate ($0.72; WaveSpeed states no charge in
+  // its responses).
   "meta/muse-video-2/video-edit": {
     kind: "perUnit",
     unit: "seconds",
@@ -3692,8 +3699,8 @@ export const wavespeed: Record<string, ModelPricing> = {
       return 2 * Math.min(30, Math.max(4, billed));
     },
     select: [],
-    rates: { "": 0.09 },
+    rates: { "": 0.08 },
     warn: editedVideoWarn("meta/muse-video-2/video-edit"),
-    source: source("meta/muse-video-2/video-edit", "2026-12-17"),
+    source: source("meta/muse-video-2/video-edit", "2026-12-18"),
   },
 };

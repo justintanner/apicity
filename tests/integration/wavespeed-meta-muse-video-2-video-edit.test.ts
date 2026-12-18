@@ -15,8 +15,10 @@ import {
 const recording = "wavespeed/meta-muse-video-2-video-edit";
 
 // The cheapest valid request: the 3 s cat clip (billed at the 4 s minimum for
-// the source and for the edit) with a prompt and no references (0.72 USD
-// list; references add no charge, discount_rate 100 on 2026-12-17).
+// the source and for the edit) with a prompt and no references (recorded
+// 2026-12-17 at the old 0.09 USD/s rate = 0.72 USD; WaveSpeed cut list to
+// 0.08 USD/s = 0.64 USD on 2026-12-18, references add no charge,
+// discount_rate 100).
 const PAYLOAD = {
   video: WAVESPEED_VIDEO,
   prompt:

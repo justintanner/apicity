@@ -11351,7 +11351,7 @@ describe("WaveSpeed Muse Video 2 text-to-video", () => {
   }
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/meta-muse-video-2-text-to-video-2026-12-17.json",
+      "tests/fixtures/wavespeed-evidence/meta-muse-video-2-text-to-video-2026-12-18.json",
       "utf8"
     )
   ) as {
@@ -11609,7 +11609,7 @@ describe("WaveSpeed Muse Video 2 reference-to-video", () => {
   }
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/meta-muse-video-2-reference-to-video-2026-12-17.json",
+      "tests/fixtures/wavespeed-evidence/meta-muse-video-2-reference-to-video-2026-12-18.json",
       "utf8"
     )
   ) as {
@@ -11773,7 +11773,7 @@ describe("WaveSpeed Muse Video 2 video-edit", () => {
   }
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/meta-muse-video-2-video-edit-2026-12-17.json",
+      "tests/fixtures/wavespeed-evidence/meta-muse-video-2-video-edit-2026-12-18.json",
       "utf8"
     )
   ) as {

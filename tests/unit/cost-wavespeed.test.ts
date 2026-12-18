@@ -8526,7 +8526,7 @@ describe("WaveSpeed Seedance 2.5 Flash Turbo image-to-video pricing", () => {
 describe("WaveSpeed Muse Video 2 text-to-video pricing", () => {
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/meta-muse-video-2-text-to-video-2026-12-17.json",
+      "tests/fixtures/wavespeed-evidence/meta-muse-video-2-text-to-video-2026-12-18.json",
       "utf8"
     )
   ) as {
@@ -8553,7 +8553,7 @@ describe("WaveSpeed Muse Video 2 text-to-video pricing", () => {
   it("bills only the duration, with no promotion", () => {
     expect(evidence.page.price_inputs).toEqual(["duration"]);
     expect(evidence.page.discount_rate).toBe(100);
-    expect(evidence.page.base_price).toBe(90000);
+    expect(evidence.page.base_price).toBe(80000);
   });
 
   it("matches every list price in the llms.txt table", () => {
@@ -8582,8 +8582,8 @@ describe("WaveSpeed Muse Video 2 text-to-video pricing", () => {
     const empty = evidence.unvalidated.find(
       ({ case: label }) => label === "empty body"
     );
-    expect(empty?.price).toBe(0.45);
-    expect(estimate(evidence.model, {}).usd).toBeCloseTo(0.45, 9);
+    expect(empty?.price).toBe(0.4);
+    expect(estimate(evidence.model, {}).usd).toBeCloseTo(0.4, 9);
   });
 
   it("fails closed on a duration that is not a number", () => {
@@ -8719,7 +8719,7 @@ describe("WaveSpeed Seedance 2.5 Flash motion control pricing", () => {
 describe("WaveSpeed Muse Video 2 reference-to-video pricing", () => {
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/meta-muse-video-2-reference-to-video-2026-12-17.json",
+      "tests/fixtures/wavespeed-evidence/meta-muse-video-2-reference-to-video-2026-12-18.json",
       "utf8"
     )
   ) as {
@@ -8746,7 +8746,7 @@ describe("WaveSpeed Muse Video 2 reference-to-video pricing", () => {
   it("bills only the duration, with no promotion", () => {
     expect(evidence.page.price_inputs).toEqual(["duration"]);
     expect(evidence.page.discount_rate).toBe(100);
-    expect(evidence.page.base_price).toBe(90000);
+    expect(evidence.page.base_price).toBe(80000);
     expect(evidence.llmsPricing).toContain(
       "Reference images and audio add no separate charge."
     );
@@ -8784,7 +8784,7 @@ describe("WaveSpeed Muse Video 2 reference-to-video pricing", () => {
     const empty = evidence.unvalidated.find(
       ({ case: label }) => label === "empty body"
     );
-    expect(empty?.price).toBe(0.45);
+    expect(empty?.price).toBe(0.4);
   });
 
   it("fails closed on a duration that is not a number", () => {
@@ -8803,7 +8803,7 @@ describe("WaveSpeed Muse Video 2 video-edit pricing", () => {
   }
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/meta-muse-video-2-video-edit-2026-12-17.json",
+      "tests/fixtures/wavespeed-evidence/meta-muse-video-2-video-edit-2026-12-18.json",
       "utf8"
     )
   ) as {
@@ -8839,7 +8839,7 @@ describe("WaveSpeed Muse Video 2 video-edit pricing", () => {
   it("bills only the source video, with no promotion", () => {
     expect(evidence.page.price_inputs).toEqual(["video"]);
     expect(evidence.page.discount_rate).toBe(100);
-    expect(evidence.page.base_price).toBe(90000);
+    expect(evidence.page.base_price).toBe(80000);
     expect(evidence.llmsPricing).toContain(
       "Reference images and audio carry no extra charge."
     );
@@ -8863,12 +8863,12 @@ describe("WaveSpeed Muse Video 2 video-edit pricing", () => {
   it("ignores a fraction of up to 0.1 s and holds the length to 4-30 s", () => {
     // llms.txt: 10.04 s counts as 10 seconds and 10.20 s as 11, billed once
     // for the source and once for the edit.
-    expect(at(10.04)).toBeCloseTo(2 * 10 * 0.09, 9);
-    expect(at(10.1)).toBeCloseTo(2 * 10 * 0.09, 9);
-    expect(at(10.2)).toBeCloseTo(2 * 11 * 0.09, 9);
-    expect(at(1)).toBeCloseTo(2 * 4 * 0.09, 9);
-    expect(at(29.5)).toBeCloseTo(2 * 30 * 0.09, 9);
-    expect(at(120)).toBeCloseTo(2 * 30 * 0.09, 9);
+    expect(at(10.04)).toBeCloseTo(2 * 10 * 0.08, 9);
+    expect(at(10.1)).toBeCloseTo(2 * 10 * 0.08, 9);
+    expect(at(10.2)).toBeCloseTo(2 * 11 * 0.08, 9);
+    expect(at(1)).toBeCloseTo(2 * 4 * 0.08, 9);
+    expect(at(29.5)).toBeCloseTo(2 * 30 * 0.08, 9);
+    expect(at(120)).toBeCloseTo(2 * 30 * 0.08, 9);
   });
 
   it("prices the unchecked quotes that carry a measured length", () => {
@@ -8894,7 +8894,7 @@ describe("WaveSpeed Muse Video 2 video-edit pricing", () => {
       "empty body",
       "image URL as video",
     ]);
-    for (const { price } of unmeasured) expect(price).toBe(0.72);
+    for (const { price } of unmeasured) expect(price).toBe(0.64);
   });
 
   it("fails closed without the source's length", () => {

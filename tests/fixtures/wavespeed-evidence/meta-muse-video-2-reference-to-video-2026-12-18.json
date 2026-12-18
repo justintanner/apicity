@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-18",
   "model": "meta/muse-video-2/reference-to-video",
   "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/meta/muse-video-2/reference-to-video",
   "request_schema": {
@@ -62,8 +62,8 @@
   "pageUrl": "https://wavespeed.ai/models/meta/muse-video-2/reference-to-video",
   "page": {
     "model_uuid": "meta/muse-video-2/reference-to-video",
-    "base_price": 90000,
-    "min_price": 90000,
+    "base_price": 80000,
+    "min_price": 80000,
     "discount_rate": 100,
     "variable_price": true,
     "price_unit": "second",
@@ -71,7 +71,7 @@
     "formula_shape": "bcf7473129f9dfd5"
   },
   "llmsUrl": "https://wavespeed.ai/models/meta/muse-video-2/reference-to-video/llms.txt",
-  "llmsPricing": "## Pricing\n\nPricing is based on the selected duration of the generated video. Reference images and audio add no separate charge.\n\n| Per second | 5 s | 10 s | 20 s | 30 s |\n| --- | --- | --- | --- | --- |\n| $0.09 | $0.45 | $0.90 | $1.80 | $2.70 |",
+  "llmsPricing": "## Pricing\n\nPricing is based on the selected duration of the generated video. Reference images and audio add no separate charge.\n\n| Per second | 5 s | 10 s | 20 s | 30 s |\n| --- | --- | --- | --- | --- |\n| $0.08 | $0.40 | $0.80 | $1.60 | $2.40 |",
   "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
   "currency": "USD",
   "discount_rate": 100,
@@ -85,8 +85,8 @@
         ],
         "duration": 4
       },
-      "price": 0.36,
-      "discounted_price": 0.36
+      "price": 0.32,
+      "discounted_price": 0.32
     },
     {
       "case": "catalog defaults (5 s, 16:9, one image)",
@@ -96,8 +96,8 @@
           "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
         ]
       },
-      "price": 0.45,
-      "discounted_price": 0.45
+      "price": 0.4,
+      "discounted_price": 0.4
     },
     {
       "case": "5 s, one image",
@@ -108,8 +108,8 @@
         ],
         "duration": 5
       },
-      "price": 0.45,
-      "discounted_price": 0.45
+      "price": 0.4,
+      "discounted_price": 0.4
     },
     {
       "case": "7 s, one image",
@@ -120,8 +120,8 @@
         ],
         "duration": 7
       },
-      "price": 0.63,
-      "discounted_price": 0.63
+      "price": 0.56,
+      "discounted_price": 0.56
     },
     {
       "case": "10 s, one image",
@@ -132,8 +132,8 @@
         ],
         "duration": 10
       },
-      "price": 0.9,
-      "discounted_price": 0.9
+      "price": 0.8,
+      "discounted_price": 0.8
     },
     {
       "case": "13 s, one image",
@@ -144,8 +144,8 @@
         ],
         "duration": 13
       },
-      "price": 1.17,
-      "discounted_price": 1.17
+      "price": 1.04,
+      "discounted_price": 1.04
     },
     {
       "case": "20 s, one image",
@@ -156,8 +156,8 @@
         ],
         "duration": 20
       },
-      "price": 1.8,
-      "discounted_price": 1.8
+      "price": 1.6,
+      "discounted_price": 1.6
     },
     {
       "case": "29 s, one image",
@@ -168,8 +168,8 @@
         ],
         "duration": 29
       },
-      "price": 2.61,
-      "discounted_price": 2.61
+      "price": 2.32,
+      "discounted_price": 2.32
     },
     {
       "case": "30 s, one image",
@@ -180,8 +180,8 @@
         ],
         "duration": 30
       },
-      "price": 2.7,
-      "discounted_price": 2.7
+      "price": 2.4,
+      "discounted_price": 2.4
     },
     {
       "case": "16:9 aspect ratio, 4 s",
@@ -193,8 +193,8 @@
         "duration": 4,
         "aspect_ratio": "16:9"
       },
-      "price": 0.36,
-      "discounted_price": 0.36
+      "price": 0.32,
+      "discounted_price": 0.32
     },
     {
       "case": "9:16 aspect ratio, 4 s",
@@ -206,8 +206,8 @@
         "duration": 4,
         "aspect_ratio": "9:16"
       },
-      "price": 0.36,
-      "discounted_price": 0.36
+      "price": 0.32,
+      "discounted_price": 0.32
     },
     {
       "case": "1:1 aspect ratio, 4 s",
@@ -219,8 +219,8 @@
         "duration": 4,
         "aspect_ratio": "1:1"
       },
-      "price": 0.36,
-      "discounted_price": 0.36
+      "price": 0.32,
+      "discounted_price": 0.32
     },
     {
       "case": "4:3 aspect ratio, 4 s",
@@ -232,8 +232,8 @@
         "duration": 4,
         "aspect_ratio": "4:3"
       },
-      "price": 0.36,
-      "discounted_price": 0.36
+      "price": 0.32,
+      "discounted_price": 0.32
     },
     {
       "case": "3:4 aspect ratio, 4 s",
@@ -245,8 +245,8 @@
         "duration": 4,
         "aspect_ratio": "3:4"
       },
-      "price": 0.36,
-      "discounted_price": 0.36
+      "price": 0.32,
+      "discounted_price": 0.32
     },
     {
       "case": "21:9 aspect ratio, 4 s",
@@ -258,8 +258,8 @@
         "duration": 4,
         "aspect_ratio": "21:9"
       },
-      "price": 0.36,
-      "discounted_price": 0.36
+      "price": 0.32,
+      "discounted_price": 0.32
     },
     {
       "case": "two images, 4 s",
@@ -271,8 +271,8 @@
         ],
         "duration": 4
       },
-      "price": 0.36,
-      "discounted_price": 0.36
+      "price": 0.32,
+      "discounted_price": 0.32
     },
     {
       "case": "20 images (maxItems), 4 s",
@@ -302,8 +302,8 @@
         ],
         "duration": 4
       },
-      "price": 0.36,
-      "discounted_price": 0.36
+      "price": 0.32,
+      "discounted_price": 0.32
     },
     {
       "case": "one image + one audio (5.95 s), 4 s",
@@ -317,8 +317,8 @@
         ],
         "duration": 4
       },
-      "price": 0.36,
-      "discounted_price": 0.36
+      "price": 0.32,
+      "discounted_price": 0.32
     },
     {
       "case": "one image + five audios (maxItems), 4 s",
@@ -336,8 +336,8 @@
         ],
         "duration": 4
       },
-      "price": 0.36,
-      "discounted_price": 0.36
+      "price": 0.32,
+      "discounted_price": 0.32
     },
     {
       "case": "one image + one audio, 30 s",
@@ -351,8 +351,8 @@
         ],
         "duration": 30
       },
-      "price": 2.7,
-      "discounted_price": 2.7
+      "price": 2.4,
+      "discounted_price": 2.4
     }
   ],
   "unvalidated": [
@@ -385,8 +385,8 @@
         ],
         "duration": 4
       },
-      "price": 0.36,
-      "discounted_price": 0.36
+      "price": 0.32,
+      "discounted_price": 0.32
     },
     {
       "case": "six audios (over maxItems 5), 4 s",
@@ -405,8 +405,8 @@
         ],
         "duration": 4
       },
-      "price": 0.36,
-      "discounted_price": 0.36
+      "price": 0.32,
+      "discounted_price": 0.32
     },
     {
       "case": "empty reference_images, 4 s",
@@ -415,8 +415,8 @@
         "reference_images": [],
         "duration": 4
       },
-      "price": 0.36,
-      "discounted_price": 0.36
+      "price": 0.32,
+      "discounted_price": 0.32
     },
     {
       "case": "no reference_images (required), 4 s",
@@ -424,14 +424,14 @@
         "prompt": "The cat in @Image1 slowly blinks.",
         "duration": 4
       },
-      "price": 0.36,
-      "discounted_price": 0.36
+      "price": 0.32,
+      "discounted_price": 0.32
     },
     {
       "case": "empty body",
       "inputs": {},
-      "price": 0.45,
-      "discounted_price": 0.45
+      "price": 0.4,
+      "discounted_price": 0.4
     },
     {
       "case": "aspect_ratio 2:1 (off-enum), 4 s",
@@ -443,8 +443,8 @@
         "duration": 4,
         "aspect_ratio": "2:1"
       },
-      "price": 0.36,
-      "discounted_price": 0.36
+      "price": 0.32,
+      "discounted_price": 0.32
     },
     {
       "case": "unknown field resolution 1080p, 4 s",
@@ -456,8 +456,8 @@
         "duration": 4,
         "resolution": "1080p"
       },
-      "price": 0.36,
-      "discounted_price": 0.36
+      "price": 0.32,
+      "discounted_price": 0.32
     },
     {
       "case": "prompt 10001 chars (over maxLength 10000), 4 s",
@@ -471,8 +471,8 @@
         "char": "a",
         "count": 10001
       },
-      "price": 0.36,
-      "discounted_price": 0.36
+      "price": 0.32,
+      "discounted_price": 0.32
     },
     {
       "case": "empty prompt, 4 s",
@@ -483,8 +483,8 @@
         ],
         "duration": 4
       },
-      "price": 0.36,
-      "discounted_price": 0.36
+      "price": 0.32,
+      "discounted_price": 0.32
     }
   ],
   "rejected": [
@@ -537,5 +537,5 @@
       "message": "field \"duration\" must be at least 4, got number 0; please send a value within range"
     }
   ],
-  "walletBeforeAndAfterQuotes": [1.856507, 1.856507]
+  "walletBeforeAndAfterQuotes": [0.776507, 0.776507]
 }

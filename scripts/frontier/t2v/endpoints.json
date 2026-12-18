@@ -10,7 +10,7 @@
       "provider": "wavespeed",
       "dotPath": "api.v3.meta.museVideo2.textToVideo",
       "pricingKey": "meta/muse-video-2/text-to-video",
-      "note": "WaveSpeed renders 4-30 s from a prompt in six aspect ratios at $0.09 per requested second (no promotion); it names no output resolution."
+      "note": "WaveSpeed renders 4-30 s from a prompt in six aspect ratios at $0.08 per requested second (no promotion); it names no output resolution."
     }
   ],
   "PixVerse V7": [

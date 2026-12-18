@@ -16,7 +16,7 @@
       "provider": "wavespeed",
       "dotPath": "api.v3.meta.museVideo2.videoEdit",
       "pricingKey": "meta/muse-video-2/video-edit",
-      "note": "WaveSpeed edits a source clip (only its first 30 s are used) with a prompt and up to 20 reference images and 5 audio clips, keeping its length; it bills the source and the edit for that length each, held to 4-30 s, at $0.09 per second (no promotion; references are not billed)."
+      "note": "WaveSpeed edits a source clip (only its first 30 s are used) with a prompt and up to 20 reference images and 5 audio clips, keeping its length; it bills the source and the edit for that length each, held to 4-30 s, at $0.08 per second (no promotion; references are not billed)."
     }
   ],
   "HappyWan": [

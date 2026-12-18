@@ -79,7 +79,7 @@ describe("apicity frontier", () => {
       /^stt\s+speech-to-text\s+AA-WER v2\.2\s+2026-12-18\s+4\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
-      /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+2026-12-18\s+3\/10\s+wer \(%\)$/m
+      /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+2026-12-18\s+4\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
       /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+2026-12-18\s+5\/10\s+elo$/m
@@ -127,7 +127,7 @@ describe("apicity frontier", () => {
     expect(
       envelope.data.find((row) => row.type === "stt-streaming")
     ).toMatchObject({
-      models: "3/10",
+      models: "4/10",
       metric: {
         key: "wer",
         label: "WER (%)",
@@ -296,7 +296,7 @@ describe("apicity frontier", () => {
     });
   });
 
-  it("prints stt-streaming with its WER (%) column, the websocket Gemini Transcribe Live 1, Grok Voice Transcribe 2.0 and ElevenLabs Scribe v3 Live rows, and seven unmapped models", async () => {
+  it("prints stt-streaming with its WER (%) column, the websocket Qwen Audio 3.1 ASR Flash Message, Gemini Transcribe Live 1, Grok Voice Transcribe 2.0 and ElevenLabs Scribe v3 Live rows, and six unmapped models", async () => {
     const tty = capture();
     const alias = capture();
     await expect(
@@ -320,6 +320,9 @@ describe("apicity frontier", () => {
     );
     expect(text).not.toContain("no data yet");
     expect(text).toMatch(
+      /^1\s+Qwen Audio 3\.1 ASR Flash Message\s+1\.87%\s+alibaba\s+apiWs\.v1\.inference \(websocket\)\s+qwen-audio-3\.1-asr-flash-message\s+-\s+no$/m
+    );
+    expect(text).toMatch(
       /^4\s+Gemini Transcribe Live 1\s+2\.43%\s+google\s+google\.cloud\.aiplatform\.v1\.llmBidiService\.bidiGenerateContent \(websocket\)\s+gemini-transcribe-live-1\s+-\s+no$/m
     );
     expect(text).toMatch(
@@ -329,7 +332,10 @@ describe("apicity frontier", () => {
       /^6\s+ElevenLabs Scribe v3 Live\s+2\.66%\s+elevenlabs\s+v1\.speechToText\.realtime \(websocket\)\s+scribe_v3_live\s+0\.0000611111 USD\/s\s+no$/m
     );
     expect(text).toContain(
-      "not yet in apicity: Qwen Audio 3.1 ASR Flash Message, Zoom Scribe V2.1 Pro Live, MAI-Transcribe-2-Streaming, Gemini 3.5 Transcribe Live, Rumble-2 Realtime, Muse Voice Transcribe, Cartesia Ink Preview (external endpoints)"
+      "not yet in apicity: Zoom Scribe V2.1 Pro Live, MAI-Transcribe-2-Streaming, Gemini 3.5 Transcribe Live, Rumble-2 Realtime, Muse Voice Transcribe, Cartesia Ink Preview (external endpoints)"
+    );
+    expect(text).toContain(
+      "Qwen Audio 3.1 ASR Flash Message: WebSocket-only: open the session with connectAlibabaInference from @apicity/alibaba/realtime"
     );
     expect(text).toContain(
       "Gemini Transcribe Live 1: WebSocket-only: open the session with connectGoogleBidiGenerateContent from @apicity/google/realtime"
@@ -351,6 +357,17 @@ describe("apicity frontier", () => {
     expect(
       (JSON.parse(json.out.join("\n")) as { data: unknown[] }).data
     ).toMatchObject([
+      {
+        rank: 1,
+        model: "Qwen Audio 3.1 ASR Flash Message",
+        score: 1.87,
+        metric: "wer",
+        provider: "alibaba",
+        dotPath: "apiWs.v1.inference",
+        modelId: "qwen-audio-3.1-asr-flash-message",
+        price: null,
+        transport: "websocket",
+      },
       {
         rank: 4,
         model: "Gemini Transcribe Live 1",

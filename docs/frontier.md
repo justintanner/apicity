@@ -425,18 +425,29 @@ captured 2026-12-18. Ranks streaming speech-to-text models by final word error
 rate (%) across the Artificial Analysis AA-WER Streaming datasets (best host per
 model); lower is better. Prices as of 2026-12-11.
 
-| Rank | Model                                     | Creator       | WER (%) | Price              | apicity endpoints                                                                                 |
-| ---- | ----------------------------------------- | ------------- | ------- | ------------------ | ------------------------------------------------------------------------------------------------- |
-| 1    | Qwen Audio 3.1 ASR Flash Message          | Alibaba Cloud | 1.87%   | -                  | not yet in apicity                                                                                |
-| 2    | Zoom Scribe V2.1 Pro Live                 | Zoom          | 2.20%   | -                  | not yet in apicity                                                                                |
-| 3    | MAI-Transcribe-2-Streaming                | Microsoft AI  | 2.33%   | -                  | not yet in apicity                                                                                |
-| 4    | Gemini Transcribe Live 1                  | Google        | 2.43%   | -                  | [google `gemini-transcribe-live-1`](../packages/provider/google/README.md#google) (WebSocket)     |
-| 5    | Grok Voice Transcribe 2.0 (Streaming)     | SpaceXAI      | 2.54%   | 0.0000555556 USD/s | [xai `grok-voice-transcribe-2.0`](../packages/provider/xai/README.md#stt) (WebSocket)             |
-| 6    | ElevenLabs Scribe v3 Live                 | ElevenLabs    | 2.66%   | 0.0000611111 USD/s | [elevenlabs `scribe_v3_live`](../packages/provider/elevenlabs/README.md#speechtotext) (WebSocket) |
-| 7    | Gemini 3.5 Transcribe Live                | Google        | 2.68%   | -                  | not yet in apicity                                                                                |
-| 8    | Rumble-2 Realtime                         | Reson8        | 2.71%   | -                  | not yet in apicity                                                                                |
-| 9    | Muse Voice Transcribe                     | Meta          | 2.90%   | -                  | not yet in apicity                                                                                |
-| 10   | Cartesia Ink Preview (external endpoints) | Cartesia      | 2.91%   | -                  | not yet in apicity                                                                                |
+| Rank | Model                                     | Creator       | WER (%) | Price              | apicity endpoints                                                                                      |
+| ---- | ----------------------------------------- | ------------- | ------- | ------------------ | ------------------------------------------------------------------------------------------------------ |
+| 1    | Qwen Audio 3.1 ASR Flash Message          | Alibaba Cloud | 1.87%   | -                  | [alibaba `qwen-audio-3.1-asr-flash-message`](../packages/provider/alibaba/README.md#apiws) (WebSocket) |
+| 2    | Zoom Scribe V2.1 Pro Live                 | Zoom          | 2.20%   | -                  | not yet in apicity                                                                                     |
+| 3    | MAI-Transcribe-2-Streaming                | Microsoft AI  | 2.33%   | -                  | not yet in apicity                                                                                     |
+| 4    | Gemini Transcribe Live 1                  | Google        | 2.43%   | -                  | [google `gemini-transcribe-live-1`](../packages/provider/google/README.md#google) (WebSocket)          |
+| 5    | Grok Voice Transcribe 2.0 (Streaming)     | SpaceXAI      | 2.54%   | 0.0000555556 USD/s | [xai `grok-voice-transcribe-2.0`](../packages/provider/xai/README.md#stt) (WebSocket)                  |
+| 6    | ElevenLabs Scribe v3 Live                 | ElevenLabs    | 2.66%   | 0.0000611111 USD/s | [elevenlabs `scribe_v3_live`](../packages/provider/elevenlabs/README.md#speechtotext) (WebSocket)      |
+| 7    | Gemini 3.5 Transcribe Live                | Google        | 2.68%   | -                  | not yet in apicity                                                                                     |
+| 8    | Rumble-2 Realtime                         | Reson8        | 2.71%   | -                  | not yet in apicity                                                                                     |
+| 9    | Muse Voice Transcribe                     | Meta          | 2.90%   | -                  | not yet in apicity                                                                                     |
+| 10   | Cartesia Ink Preview (external endpoints) | Cartesia      | 2.91%   | -                  | not yet in apicity                                                                                     |
+
+Qwen Audio 3.1 ASR Flash Message: WebSocket-only: open the session with
+connectAlibabaInference from @apicity/alibaba/realtime (or
+alibaba.ws.apiWs.v1.inference), send a run-task event for model
+"qwen-audio-3.1-asr-flash-message" with parameters { format: "pcm", sample_rate:
+16000 }, stream binary 16 kHz mono audio frames after task-started, then send
+finish-task; results arrive in result-generated until task-finished, and the CLI
+describes this row and does not open sessions. Billed per token, priced at the
+China (Beijing) rates on the default host: $0.848/1M input and $0.636/1M output
+(International and Japan list $0.93 and $0.70), stated in usage on the final
+result-generated and on task-finished.
 
 Gemini Transcribe Live 1: WebSocket-only: open the session with
 connectGoogleBidiGenerateContent from @apicity/google/realtime (or

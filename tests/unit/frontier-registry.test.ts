@@ -302,6 +302,7 @@ const STT_STREAMING_UNMAPPED = STT_STREAMING_SEED.map(
   ([, model]) => model
 ).filter(
   (model) =>
+    model !== "Qwen Audio 3.1 ASR Flash Message" &&
     model !== "Gemini Transcribe Live 1" &&
     model !== "Grok Voice Transcribe 2.0 (Streaming)" &&
     model !== "ElevenLabs Scribe v3 Live"
@@ -3994,6 +3995,41 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
     ).toEqual([
       '"Gemini Transcribe Live 1"[0] google google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent model gemini-3.8-live is not in the google stt-streaming model registry',
     ]);
+
+    const [qwenAsr] =
+      sttStreaming.endpointMap["Qwen Audio 3.1 ASR Flash Message"];
+    expect(
+      sttStreaming.endpointMap["Qwen Audio 3.1 ASR Flash Message"]
+    ).toHaveLength(1);
+    expect(qwenAsr).toMatchObject({
+      provider: "alibaba",
+      dotPath: "apiWs.v1.inference",
+      modelId: "qwen-audio-3.1-asr-flash-message",
+      transport: "websocket",
+    });
+    expect(qwenAsr.note).toContain("connectAlibabaInference");
+    expect(qwenAsr.note).toContain("task-finished");
+    expect(PRICING.alibaba["qwen-audio-3.1-asr-flash-message"]).toMatchObject({
+      kind: "tokens",
+      rate: { input: 0.848, output: 0.636 },
+    });
+    // Fun-ASR-Realtime is on the file-transcription stt board, and an
+    // unlisted version in the family grammar is not evidence that DashScope
+    // serves it.
+    for (const modelId of [
+      "fun-asr-realtime",
+      "qwen-audio-9.9-asr-flash-message",
+    ]) {
+      expect(
+        resolutionProblems(
+          "stt-streaming",
+          { "Qwen Audio 3.1 ASR Flash Message": [{ ...qwenAsr, modelId }] },
+          ctx
+        )
+      ).toEqual([
+        `"Qwen Audio 3.1 ASR Flash Message"[0] alibaba apiWs.v1.inference model ${modelId} is not in the alibaba stt-streaming model registry`,
+      ]);
+    }
   });
 });
 
@@ -4236,6 +4272,17 @@ describe("frontier generated registry", () => {
       },
     ]);
     expect(frontier("stt-streaming")).toMatchObject([
+      {
+        type: "stt-streaming",
+        rank: 1,
+        model: "Qwen Audio 3.1 ASR Flash Message",
+        score: 1.87,
+        provider: "alibaba",
+        dotPath: "apiWs.v1.inference",
+        modelId: "qwen-audio-3.1-asr-flash-message",
+        transport: "websocket",
+        price: null,
+      },
       {
         type: "stt-streaming",
         rank: 4,

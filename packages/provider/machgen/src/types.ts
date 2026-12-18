@@ -86,6 +86,12 @@ export interface MachGenUploadMethod {
 
 export interface MachGenGenerateResponse {
   task_id: string;
+  /**
+   * Present when `n > 1` submits independent image tasks; poll each ID
+   * separately through `api.v0.tasks` and `api.v0.tasks.billing`. `task_id`
+   * identifies the first task.
+   */
+  task_ids?: string[];
   [key: string]: unknown;
 }
 

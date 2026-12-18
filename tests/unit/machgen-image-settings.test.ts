@@ -18,11 +18,45 @@ const evidence = JSON.parse(
   modelList: {
     models: Record<string, Record<"T2I" | "I2I", Record<string, unknown>>>;
   };
-  surfaces: typeof MACHGEN_IMAGE_SURFACES;
+  surfaces: Record<
+    string,
+    Record<
+      "T2I" | "I2I",
+      Omit<
+        (typeof MACHGEN_IMAGE_SURFACES)["GPT-Image-2"]["T2I"],
+        "maxImageOutputs"
+      >
+    >
+  >;
   probes: {
     label: string;
     endpoint?: string;
     request: Record<string, unknown>;
+    local: "accept" | "reject";
+    localPhrase?: string;
+  }[];
+};
+
+const nEvidence = JSON.parse(
+  readFileSync(
+    "tests/fixtures/machgen-evidence/machgen-image-n-2026-12-18.json",
+    "utf8"
+  )
+) as {
+  wallet: Record<"before" | "after", { balance_micros: number }>;
+  modelList: Record<
+    string,
+    Record<
+      "T2I" | "I2I",
+      { max_image_outputs: number; max_native_images: number }
+    >
+  >;
+  probes: {
+    label: string;
+    endpoint?: string;
+    request: Record<string, unknown>;
+    status: number;
+    response: string;
     local: "accept" | "reject";
     localPhrase?: string;
   }[];
@@ -43,14 +77,35 @@ describe("MachGen image settings", () => {
     // Seedream 5.5 was registered from the 2026-11-20 docs page, and
     // MAI-Image-2.7 and MAI-Image-2.7-Flash from the 2026-12-07 model list and
     // /generate contract. The 2026-11-18 fixture stays the record of the
-    // models captured that day.
+    // models captured that day (before max_image_outputs was added on
+    // 2026-12-13, pinned separately by machgen-image-n-2026-12-18.json).
     const {
       "Seedream-5.5": seedream,
       "MAI-Image-2.7": maiImage27,
       "MAI-Image-2.7-Flash": maiImage27Flash,
       ...registered
     } = MACHGEN_IMAGE_SURFACES;
-    expect(registered).toEqual(evidence.surfaces);
+    const withoutMaxOutputs = (
+      tasks: Record<
+        "T2I" | "I2I",
+        (typeof MACHGEN_IMAGE_SURFACES)["GPT-Image-2"]["T2I"]
+      >
+    ) => ({
+      T2I: Object.fromEntries(
+        Object.entries(tasks.T2I).filter(([key]) => key !== "maxImageOutputs")
+      ),
+      I2I: Object.fromEntries(
+        Object.entries(tasks.I2I).filter(([key]) => key !== "maxImageOutputs")
+      ),
+    });
+    expect(
+      Object.fromEntries(
+        Object.entries(registered).map(([model, tasks]) => [
+          model,
+          withoutMaxOutputs(tasks),
+        ])
+      )
+    ).toEqual(evidence.surfaces);
     for (const [model, surfaces, file] of [
       [
         "MAI-Image-2.7",
@@ -84,6 +139,7 @@ describe("MachGen image settings", () => {
           markup: row.supports_image_markup,
           continuation: row.image_continuation !== null,
           safetyIdentifier: maiEvidence.contract.safetyIdentifier,
+          maxImageOutputs: nEvidence.modelList[model]![task].max_image_outputs,
         });
       }
     }
@@ -101,8 +157,15 @@ describe("MachGen image settings", () => {
       safetyIdentifier: true,
       safetyIdentifierMax: 64,
       resolutionTiers: ["1K", "1.5K", "2K"],
+      maxImageOutputs: 1,
     });
     for (const model of MACHGEN_IMAGE_MODELS) {
+      for (const task of ["T2I", "I2I"] as const) {
+        expect(
+          MACHGEN_IMAGE_SURFACES[model][task].maxImageOutputs,
+          `${model} ${task} maxImageOutputs`
+        ).toBe(nEvidence.modelList[model]![task].max_image_outputs);
+      }
       if (
         model === "Seedream-5.5" ||
         model === "MAI-Image-2.7" ||
@@ -124,10 +187,30 @@ describe("MachGen image settings", () => {
           markup: row.supports_image_markup,
           continuation: row.image_continuation !== null,
           safetyIdentifier: model.startsWith("GPT-Image-"),
+          maxImageOutputs: nEvidence.modelList[model]![task].max_image_outputs,
         });
       }
     }
+    expect(nEvidence.wallet.after.balance_micros).toBe(
+      nEvidence.wallet.before.balance_micros
+    );
   });
+
+  it.each(nEvidence.probes)(
+    "matches the local n rule for $label",
+    ({ endpoint, request, status, local, localPhrase }) => {
+      expect(status).toBe(400);
+      const schema = endpoint
+        ? MachGenUpscaleQuoteRequestSchema
+        : MachGenGenerateRequestSchema;
+      const result = schema.safeParse(request);
+      expect(result.success).toBe(local === "accept");
+      if (localPhrase)
+        expect(result.error?.issues.map((i) => i.message)).toContainEqual(
+          expect.stringContaining(localPhrase)
+        );
+    }
+  );
 
   it.each(evidence.probes)(
     "matches the local rule for $label",

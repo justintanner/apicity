@@ -469,6 +469,114 @@ describe("mergeActuals", () => {
     expect(merged.warnings.join(" ")).toContain("more than one call");
   });
 
+  it("sums billing receipts across MachGen multi-task n > 1 task_ids", () => {
+    const submit = extractActual(
+      inlineExchange({
+        provider: "machgen",
+        url: "https://api.machgen.ai/api/v0/generate",
+        requestBody: {
+          model: "GPT-Image-2",
+          task_type: "T2I",
+          n: 2,
+          image_config: { width: 1280, height: 544 },
+          optimization_level: "EXPRESS",
+        },
+        responseBody: { task_id: "t1", task_ids: ["t1", "t2"] },
+      })
+    );
+    const poll1 = extractActual(
+      inlineExchange({
+        provider: "machgen",
+        method: "GET",
+        url: "https://api.machgen.ai/api/v0/tasks/t1",
+        responseBody: {
+          task_id: "t1",
+          status: "COMPLETED",
+          metadata: { model: "GPT-Image-2" },
+        },
+      })
+    );
+    const running2 = extractActual(
+      inlineExchange({
+        provider: "machgen",
+        method: "GET",
+        url: "https://api.machgen.ai/api/v0/tasks/t2",
+        responseBody: {
+          task_id: "t2",
+          status: "RUNNING",
+          metadata: { model: "GPT-Image-2" },
+        },
+      })
+    );
+    const poll2 = extractActual(
+      inlineExchange({
+        provider: "machgen",
+        method: "GET",
+        url: "https://api.machgen.ai/api/v0/tasks/t2",
+        responseBody: {
+          task_id: "t2",
+          status: "COMPLETED",
+          metadata: { model: "GPT-Image-2" },
+        },
+      })
+    );
+    const bill1 = extractActual(
+      inlineExchange({
+        provider: "machgen",
+        method: "GET",
+        url: "https://api.machgen.ai/api/v0/tasks/t1/billing",
+        responseBody: {
+          task_id: "t1",
+          generation_cost_micros: 1385,
+          generation_credit_micros: 208,
+          net_cost_micros: 1177,
+        },
+      })
+    );
+    const bill2 = extractActual(
+      inlineExchange({
+        provider: "machgen",
+        method: "GET",
+        url: "https://api.machgen.ai/api/v0/tasks/t2/billing",
+        responseBody: {
+          task_id: "t2",
+          generation_cost_micros: 1385,
+          generation_credit_micros: 208,
+          net_cost_micros: 1177,
+        },
+      })
+    );
+
+    // Unsettled while t2 is still running, even if t1 already has a receipt.
+    const pending = mergeActuals([submit, poll1, bill1, running2]);
+    expect(pending.settled).toBe(false);
+    expect(pending.statedListUsd).toBeNull();
+    expect(pending.warnings.join(" ")).not.toContain("more than one call");
+
+    // Fails closed if both tasks completed but only one billing receipt arrived.
+    const partialReceipts = mergeActuals([submit, poll1, poll2, bill1]);
+    expect(partialReceipts.settled).toBe(true);
+    expect(partialReceipts.statedListUsd).toBeNull();
+    expect(partialReceipts.warnings.join(" ")).toContain(
+      "missing billing receipts"
+    );
+
+    // Complete multi-task call sums both receipts cleanly.
+    const complete = mergeActuals([
+      submit,
+      poll1,
+      running2,
+      poll2,
+      bill1,
+      bill2,
+    ]);
+    expect(complete.settled).toBe(true);
+    expect(complete.basis).toBe("stated");
+    expect(complete.statedListUsd).toBeCloseTo(0.00277, 8);
+    expect(complete.statedUsd).toBeCloseTo(0.002354, 8);
+    expect(complete.warnings).toEqual([]);
+  });
+
   it("reports nothing to merge", () => {
     const merged = mergeActuals([]);
     expect(merged.basis).toBe("none");

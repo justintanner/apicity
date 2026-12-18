@@ -444,6 +444,11 @@ export interface CostActual {
   // can price the units a later poll reports: the request is on the submit and
   // the usage on the poll.
   unitRate?: { usd: number; asOf: string | null };
+  // MachGen task IDs returned by a multi-task submit (n > 1), so mergeActuals
+  // sums one billing receipt per independent child task.
+  taskIds?: string[];
+  // MachGen task ID on a /tasks/{id} poll or /tasks/{id}/billing receipt.
+  taskId?: string;
 }
 
 export interface CostComparison {

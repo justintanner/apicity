@@ -13,16 +13,40 @@ const source = {
   url: "https://api.machgen.ai/api/v0/billing/pricebook/public",
   asOf: "2026-10-30",
 };
+
+function imageOutputCount(
+  payload: Record<string, unknown>,
+  maxOutputs: number
+): number | string {
+  if (payload.n === undefined) return 1;
+  if (
+    typeof payload.n !== "number" ||
+    !Number.isInteger(payload.n) ||
+    payload.n < 1 ||
+    payload.n > 10
+  ) {
+    return "n must be an integer from 1 to 10";
+  }
+  if (payload.n > maxOutputs) {
+    return "The selected model and format do not support this image count";
+  }
+  return payload.n;
+}
+
 function imagePricing(
   rates: Record<string, number>,
   heightOnly = false,
-  quality = false
+  quality = false,
+  maxOutputs = 1
 ): PerUnitPricing {
   return {
     kind: "perUnit",
     unit: "images",
-    units: (p) =>
-      p.task_type === "T2I" || p.task_type === "I2I" ? 1 : undefined,
+    units: (p) => {
+      if (p.task_type !== "T2I" && p.task_type !== "I2I") return undefined;
+      const count = imageOutputCount(p, maxOutputs);
+      return typeof count === "number" ? count : undefined;
+    },
     select: [
       {
         name: "size",
@@ -52,6 +76,10 @@ function imagePricing(
         : []),
     ],
     rates,
+    warn: (p) => {
+      const count = imageOutputCount(p, maxOutputs);
+      return typeof count === "string" ? [count] : [];
+    },
     source,
   };
 }
@@ -69,8 +97,16 @@ const qualityFactors = new Map<string, readonly [number, number]>([
 ]);
 
 function gptImage2p6Output(payload: Record<string, unknown>): number | string {
+  const count = imageOutputCount(payload, 10);
+  if (typeof count === "string") return count;
   const config = asObject(payload.image_config);
   const output = asObject(payload.image_output);
+  if (count > 1 && output?.output_format === "svg")
+    return "The selected model and format do not support this image count";
+  if (count > 1 && output?.layers !== undefined)
+    return "Layer extraction requires n=1";
+  if (count > 1 && output?.max_images !== undefined)
+    return "Use either n or image_output.max_images";
   const size = gptImageDimensions(config?.width, config?.height);
   if (!size || config?.size_mode === "auto")
     return "image_config requires explicit supported width and height";
@@ -100,7 +136,7 @@ function gptImage2p6Output(payload: Record<string, unknown>): number | string {
   }
   const [patches, tenths] = factors;
   const base = gptImageOutputTokens(patches, size.width, size.height);
-  return Math.floor((base * tenths + 5) / 10);
+  return Math.floor((base * tenths + 5) / 10) * count;
 }
 
 const gptImage2p6: PerUnitPricing = {
@@ -112,10 +148,13 @@ const gptImage2p6: PerUnitPricing = {
   },
   select: [],
   rates: { "": tokenRate },
-  extra: (payload) =>
-    Array.isArray(payload.src_image_urls)
-      ? payload.src_image_urls.length * referenceTokens * tokenRate
-      : 0,
+  extra: (payload) => {
+    const count = imageOutputCount(payload, 10);
+    if (typeof count !== "number") return undefined;
+    return Array.isArray(payload.src_image_urls)
+      ? payload.src_image_urls.length * referenceTokens * tokenRate * count
+      : 0;
+  },
   warn: (payload) => {
     const value = gptImage2p6Output(payload);
     return typeof value === "string" ? [value] : [];
@@ -149,6 +188,8 @@ function seedreamPixels(
 }
 
 function seedreamProblem(payload: Record<string, unknown>): string | undefined {
+  const count = imageOutputCount(payload, 1);
+  if (typeof count === "string") return count;
   if (payload.task_type !== "T2I" && payload.task_type !== "I2I")
     return "task_type must be T2I or I2I";
   const config = asObject(payload.image_config);
@@ -252,6 +293,8 @@ function maiImageTokens(
   payload: Record<string, unknown>,
   hints?: CostHints
 ): MaiImageTokens | string {
+  const count = imageOutputCount(payload, 1);
+  if (typeof count === "string") return count;
   if (payload.task_type !== "T2I" && payload.task_type !== "I2I")
     return "task_type must be T2I or I2I";
   if (
@@ -390,7 +433,8 @@ export const machgenImages: Record<string, ModelPricing> = {
       "720x1280|STANDARD": 0.068,
     },
     false,
-    true
+    true,
+    10
   ),
   "GPT-Image-2.5-Sunburst": imagePricing(
     {
@@ -418,7 +462,8 @@ export const machgenImages: Record<string, ModelPricing> = {
       "720x1280": 0.094,
     },
     false,
-    false
+    false,
+    10
   ),
   "GPT-Image-2.5-Flare": imagePricing(
     {
@@ -446,7 +491,8 @@ export const machgenImages: Record<string, ModelPricing> = {
       "720x1280": 0.094,
     },
     false,
-    false
+    false,
+    10
   ),
   "GPT-Image-2.6-Sunburst": gptImage2p6,
   "GPT-Image-2.6-Flare": gptImage2p6,

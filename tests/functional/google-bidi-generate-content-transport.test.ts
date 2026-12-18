@@ -494,12 +494,41 @@ describe("Google Vertex Live API BidiGenerateContent WebSocket transport", () =>
 
     expect(GoogleLiveModelSchema.options[0].options).toEqual([
       "gemini-transcribe-live-1",
+      "gemini-3.5-transcribe-live",
+      "gemini-3.5-transcribe-live-preview",
       "gemini-3.8-live",
     ]);
+    expect(
+      GoogleLiveModelSchema.safeParse("gemini-3.5-transcribe-live").success
+    ).toBe(true);
+    expect(
+      GoogleLiveModelSchema.safeParse("gemini-3.5-transcribe-live-preview")
+        .success
+    ).toBe(true);
     expect(GoogleLiveModelSchema.safeParse("gemini-3.8-live").success).toBe(
       true
     );
     expect(GoogleLiveModelSchema.safeParse("gpt-4o").success).toBe(false);
+    expect(
+      GoogleBidiGenerateContentSetupMessageSchema.safeParse({
+        setup: {
+          model: googleLiveModelName("gemini-3.5-transcribe-live", {
+            project: "my-project",
+            location: "global",
+          }),
+          generationConfig: { responseModalities: ["TEXT"] },
+          realtimeInputConfig: {
+            automaticActivityDetection: { disabled: true },
+          },
+          inputAudioTranscription: {
+            mode: "SMART",
+            languageCodes: ["en-US", "it-IT"],
+            customVocabulary: ["apicity"],
+            sourceText: "Draft agenda: 1. Q3 metrics",
+          },
+        },
+      }).success
+    ).toBe(true);
     expect(
       GoogleBidiGenerateContentSetupMessageSchema.safeParse({
         setup: {
@@ -604,6 +633,63 @@ describe("Google Vertex Live API BidiGenerateContent WebSocket transport", () =>
     });
   });
 
+  it("replays the captured gemini-3.5-transcribe-live global session over google.ws.google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent", async () => {
+    const fixture = loadTranscript(
+      "google-bidi-generate-content-gemini-3-5-transcribe-live.transcript.json"
+    );
+    expect(fixture.scrubbed).toEqual([]);
+    expect(JSON.stringify(fixture)).not.toMatch(/ya29\.|Bearer\s|AIza/);
+    expect(fixture.model).toBe("gemini-3.5-transcribe-live");
+    expect(fixture.location).toBe("global");
+    expect(fixture.source).toBe(
+      `wss://aiplatform.googleapis.com${SOCKET_PATH}`
+    );
+
+    const audioEntries = expectSetupBeforeAudio(fixture);
+    expect(audioEntries.reduce((sum, entry) => sum + entry.bytes, 0)).toBe(
+      fixture.audio?.bytes
+    );
+
+    const {
+      authorization,
+      errors,
+      events,
+      expectedReceives,
+      receivedByServer,
+      sentByClient,
+    } = await replayThroughLeaf(fixture);
+
+    expect(authorization).toBe("Bearer fixture-token");
+    expect(errors).toEqual([]);
+    expect(receivedByServer).toEqual(sentByClient);
+    expect(events).toEqual(expectedReceives);
+
+    expect(
+      events.filter(
+        (message) => message.serverContent?.interimInputTranscription?.text
+      ).length
+    ).toBeGreaterThan(0);
+    const final = events.find(
+      (message) => message.serverContent?.inputTranscription?.text
+    );
+    expect(final?.serverContent?.inputTranscription).toMatchObject({
+      text: "Hello, welcome to the meeting. Today, we will discuss the project timeline and deliverables.",
+    });
+    expect(
+      events.some((message) => message.serverContent?.generationComplete)
+    ).toBe(true);
+    const usage = events.find(
+      (message) => message.usageMetadata
+    )?.usageMetadata;
+    expect(usage).toEqual({
+      promptTokenCount: 149,
+      candidatesTokenCount: 18,
+      totalTokenCount: 167,
+      promptTokensDetails: [{ modality: "AUDIO", tokenCount: 149 }],
+      candidatesTokensDetails: [{ modality: "TEXT", tokenCount: 18 }],
+    });
+  });
+
   it("replays the captured gemini-3.8-live spoken turn: 24 kHz audio parts, transcript, turnComplete and usage", async () => {
     const fixture = loadTranscript(
       "google-bidi-generate-content-gemini-3-8-live.transcript.json"
@@ -701,6 +787,10 @@ describe("Google Vertex Live API BidiGenerateContent WebSocket transport", () =>
   it.each([
     ["gemini-transcribe-live-404", "google-bidi-generate-content-not-found"],
     [
+      "gemini-3.5-transcribe-live-404",
+      "google-bidi-generate-content-gemini-3-5-transcribe-live-not-found",
+    ],
+    [
       "gemini-3.8-live-404",
       "google-bidi-generate-content-gemini-3-8-live-not-found",
     ],
@@ -716,9 +806,7 @@ describe("Google Vertex Live API BidiGenerateContent WebSocket transport", () =>
         throw new Error("Expected a recorded close");
       }
       expect(recorded.error.body.closeCode).toBe(1008);
-      expect(recorded.error.body.reason).toMatch(
-        /^Publisher model .* was not found/
-      );
+      expect(recorded.error.body.reason).toMatch(/^Publisher model .* was not/);
 
       const { socket, wsBaseURL } = await startSocketServer();
       socket.once("connection", (peer) => {

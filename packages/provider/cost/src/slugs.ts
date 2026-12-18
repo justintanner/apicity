@@ -682,6 +682,7 @@ export const MODEL_SLUGS = {
     "gemini-transcribe-1": "geminitranscribe1",
     // Streaming speech recognition on the Live API WebSocket.
     "gemini-transcribe-live-1": "geminitranscribelive1",
+    "gemini-3.5-transcribe-live": "gemini3p5transcribelive",
     // Speech-to-speech conversation on the same Live API WebSocket.
     "gemini-3.8-live": "gemini3p8live",
   },
@@ -2043,6 +2044,7 @@ export const MODEL_DISPLAY = {
     "gemini-nano-banana-3": "Nano Banana 3",
     "gemini-transcribe-1": "Gemini Transcribe 1",
     "gemini-transcribe-live-1": "Gemini Transcribe Live 1",
+    "gemini-3.5-transcribe-live": "Gemini 3.5 Transcribe Live",
     "gemini-3.8-live": "Gemini 3.8 Live",
   },
 

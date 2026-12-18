@@ -1,0 +1,268 @@
+{
+  "source": "wss://aiplatform.googleapis.com/ws/google.cloud.aiplatform.v1.LlmBidiService/BidiGenerateContent",
+  "capturedOn": "2026-12-18",
+  "location": "global",
+  "model": "gemini-3.5-transcribe-live",
+  "audio": {
+    "fixture": "tests/fixtures/dialog-16k-mono.wav",
+    "mimeType": "audio/pcm;rate=16000",
+    "bytes": 190466,
+    "chunkBytes": 3200
+  },
+  "timeline": [
+    {
+      "send": {
+        "setup": {
+          "model": "projects/apicity-youtube/locations/global/publishers/google/models/gemini-3.5-transcribe-live",
+          "generationConfig": {
+            "responseModalities": ["TEXT"]
+          },
+          "inputAudioTranscription": {}
+        }
+      }
+    },
+    {
+      "receive": {
+        "setupComplete": {
+          "sessionId": "45eae20b-72cd-42a5-b663-e17c41823020"
+        }
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 3,
+        "bytes": 9600,
+        "mimeType": "audio/pcm;rate=16000"
+      }
+    },
+    {
+      "receive": {
+        "voiceActivity": {
+          "type": "ACTIVITY_START",
+          "audioOffset": "0.240s"
+        }
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 6,
+        "bytes": 19200,
+        "mimeType": "audio/pcm;rate=16000"
+      }
+    },
+    {
+      "receive": {
+        "serverContent": {
+          "interimInputTranscription": {
+            "text": "Hello."
+          }
+        }
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 2,
+        "bytes": 6400,
+        "mimeType": "audio/pcm;rate=16000"
+      }
+    },
+    {
+      "receive": {
+        "serverContent": {
+          "interimInputTranscription": {
+            "text": "Hello,"
+          }
+        }
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 3,
+        "bytes": 9600,
+        "mimeType": "audio/pcm;rate=16000"
+      }
+    },
+    {
+      "receive": {
+        "serverContent": {
+          "interimInputTranscription": {
+            "text": "Hello, welcome"
+          }
+        }
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 2,
+        "bytes": 6400,
+        "mimeType": "audio/pcm;rate=16000"
+      }
+    },
+    {
+      "receive": {
+        "serverContent": {
+          "interimInputTranscription": {
+            "text": "Hello, welcome to the"
+          }
+        }
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 3,
+        "bytes": 9600,
+        "mimeType": "audio/pcm;rate=16000"
+      }
+    },
+    {
+      "receive": {
+        "serverContent": {
+          "interimInputTranscription": {
+            "text": "Hello, welcome to the"
+          }
+        }
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 3,
+        "bytes": 9600,
+        "mimeType": "audio/pcm;rate=16000"
+      }
+    },
+    {
+      "receive": {
+        "serverContent": {
+          "interimInputTranscription": {
+            "text": "Hello, welcome to the meeting."
+          }
+        }
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 9,
+        "bytes": 28800,
+        "mimeType": "audio/pcm;rate=16000"
+      }
+    },
+    {
+      "receive": {
+        "serverContent": {
+          "interimInputTranscription": {
+            "text": "Hello, welcome to the meeting. Today,"
+          }
+        }
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 9,
+        "bytes": 28800,
+        "mimeType": "audio/pcm;rate=16000"
+      }
+    },
+    {
+      "receive": {
+        "serverContent": {
+          "interimInputTranscription": {
+            "text": "Hello, welcome to the meeting. Today, we will discuss the"
+          }
+        }
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 10,
+        "bytes": 32000,
+        "mimeType": "audio/pcm;rate=16000"
+      }
+    },
+    {
+      "receive": {
+        "serverContent": {
+          "interimInputTranscription": {
+            "text": "Hello, welcome to the meeting. Today, we will discuss the project"
+          }
+        }
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 9,
+        "bytes": 28800,
+        "mimeType": "audio/pcm;rate=16000"
+      }
+    },
+    {
+      "receive": {
+        "serverContent": {
+          "interimInputTranscription": {
+            "text": "Hello, welcome to the meeting. Today, we will discuss the project timeline and"
+          }
+        }
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 1,
+        "bytes": 1666,
+        "mimeType": "audio/pcm;rate=16000"
+      }
+    },
+    {
+      "send": {
+        "realtimeInput": {
+          "audioStreamEnd": true
+        }
+      }
+    },
+    {
+      "receive": {
+        "serverContent": {
+          "inputTranscription": {
+            "text": "Hello, welcome to the meeting. Today, we will discuss the project timeline and deliverables."
+          }
+        },
+        "usageMetadata": {
+          "promptTokenCount": 149,
+          "candidatesTokenCount": 18,
+          "totalTokenCount": 167,
+          "promptTokensDetails": [
+            {
+              "modality": "AUDIO",
+              "tokenCount": 149
+            }
+          ],
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 18
+            }
+          ]
+        }
+      }
+    },
+    {
+      "receive": {
+        "serverContent": {
+          "generationComplete": true
+        }
+      }
+    },
+    {
+      "receive": {
+        "voiceActivity": {
+          "type": "ACTIVITY_END",
+          "audioOffset": "5.952062500s"
+        }
+      }
+    },
+    {
+      "close": {
+        "by": "client"
+      }
+    }
+  ],
+  "scrubbed": []
+}

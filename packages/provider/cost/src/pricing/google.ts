@@ -251,11 +251,12 @@ export const google: Record<string, ModelPricing> = {
       asOf: "2026-12-13",
     },
   },
-  // Gemini Transcribe Live 1 over the Live API WebSocket: $2.50/1M audio
-  // input and $15.00/1M text output tokens (25 audio tokens per second). The
-  // Vertex pricing page has no row for this id on 2026-12-12 (it lists only
-  // Gemini 3.5 Transcribe Live); the rate is the Gemini API list price. The
-  // session's usageMetadata states the billed token counts by modality.
+  // Gemini Transcribe Live 1 over the Live API WebSocket (us, eu): $2.50/1M
+  // audio input and $15.00/1M text output tokens (25 audio tokens per second;
+  // effective blended $0.006375/audio-minute). Only final committed tokens are
+  // billed; usageMetadata states the billed token counts by modality. The
+  // Vertex pricing page now lists this row directly (same numbers as the
+  // Gemini API list price). Read 2026-12-18.
   "gemini-transcribe-live-1": {
     kind: "tokens",
     rate: { input: 2.5, output: 15 },
@@ -263,8 +264,24 @@ export const google: Record<string, ModelPricing> = {
       audio: { input: 2.5 },
     },
     source: {
-      url: "https://aistudio.google.com/docs/pricing",
-      asOf: "2026-12-12",
+      url: source.url,
+      asOf: "2026-12-18",
+    },
+  },
+  // Gemini 3.5 Transcribe Live over the Live API WebSocket (global, us, eu):
+  // $3.50/1M audio input and $21.00/1M text output tokens (25 audio tokens per
+  // second; effective blended $0.008925/audio-minute). Only final committed
+  // tokens are billed; usageMetadata states the billed token counts by
+  // modality. Read 2026-12-18.
+  "gemini-3.5-transcribe-live": {
+    kind: "tokens",
+    rate: { input: 3.5, output: 21 },
+    modalityRates: {
+      audio: { input: 3.5 },
+    },
+    source: {
+      url: source.url,
+      asOf: "2026-12-18",
     },
   },
   // Gemini 3.8 Live over the Live API WebSocket (Non-global only: us, eu,
@@ -301,12 +318,14 @@ export const google: Record<string, ModelPricing> = {
 };
 
 // Models served on Vertex multi-region rep hosts
-// (`aiplatform.{us,eu}.rep.googleapis.com`), where global returns 404 and the
-// bundled rates carry no regional surcharge.
+// (`aiplatform.{us,eu}.rep.googleapis.com`), where the bundled rates carry no
+// regional surcharge (`gemini-3.5-transcribe-live` is also served on `global`;
+// the other entries return 404 on `global`).
 export const GOOGLE_MULTI_REGION_MODELS: Readonly<
   Record<string, readonly ("us" | "eu")[]>
 > = {
   "gemini-transcribe-1": ["us", "eu"],
   "gemini-transcribe-live-1": ["us", "eu"],
+  "gemini-3.5-transcribe-live": ["us", "eu"],
   "gemini-3.8-live": ["us", "eu"],
 };

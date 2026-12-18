@@ -2532,7 +2532,16 @@ export const FRONTIER = {
         model: "Gemini 3.5 Transcribe Live",
         creator: "Google",
         score: 2.68,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "google",
+            dotPath:
+              "google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent",
+            modelId: "gemini-3.5-transcribe-live",
+            transport: "websocket",
+            note: 'WebSocket-only: open the session with connectGoogleBidiGenerateContent from @apicity/google/realtime (or google.ws.google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent) on location "global", "us", or "eu" with an OAuth token, send a setup message whose model is googleLiveModelName("gemini-3.5-transcribe-live", { project, location }) with responseModalities ["TEXT"] and inputAudioTranscription, wait for setupComplete, stream 16 kHz mono PCM in realtimeInput.audio, then send audioStreamEnd; the CLI describes this row and does not open sessions. Billed per token: $3.50/1M audio input and $21.00/1M text output, stated in usageMetadata.',
+          },
+        ],
       },
       {
         rank: 8,

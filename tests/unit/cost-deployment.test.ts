@@ -640,8 +640,8 @@ describe("deployment-aware pricing", () => {
       rate: { input: 2.5, output: 15 },
       modalityRates: { audio: { input: 2.5 } },
       source: {
-        url: "https://aistudio.google.com/docs/pricing",
-        asOf: "2026-12-12",
+        url: "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+        asOf: "2026-12-18",
       },
     });
     // The billed session in
@@ -664,7 +664,7 @@ describe("deployment-aware pricing", () => {
     expect(estimate.warnings).toEqual([]);
     expect(estimate.usd).toBeCloseTo((149 * 2.5 + 18 * 15) / 1e6, 12);
     expect(estimate.notes).toContain(
-      "Google audio-input/text-output list rates, snapshot 2026-12-12."
+      "Google audio-input/text-output list rates, snapshot 2026-12-18."
     );
     // Audio input must be declared as audio, never priced at a text guess.
     expect(
@@ -674,6 +674,78 @@ describe("deployment-aware pricing", () => {
         costHints: { inputTokens: 149, outputTokens: 18 },
       }).warnings.join()
     ).toContain("costHints.audioInputTokens");
+  });
+  it("prices a Gemini 3.5 Transcribe Live session on global, us, and eu hosts from its usageMetadata tokens", () => {
+    expect(PRICING.google["gemini-3.5-transcribe-live"]).toMatchObject({
+      kind: "tokens",
+      rate: { input: 3.5, output: 21 },
+      modalityRates: { audio: { input: 3.5 } },
+      source: {
+        url: "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+        asOf: "2026-12-18",
+      },
+    });
+    // The billed global session in
+    // tests/fixtures/google-bidi-generate-content-gemini-3-5-transcribe-live.transcript.json
+    // reported 149 AUDIO prompt tokens and 18 TEXT candidate tokens.
+    const costHints = {
+      inputTokens: 149,
+      audioInputTokens: 149,
+      outputTokens: 18,
+    };
+    const usd = (149 * 3.5 + 18 * 21) / 1e6;
+    const session = estimateEndpoint({
+      provider: "google",
+      method: "WS",
+      dotPath: "google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent",
+      endpoint: "gemini-3.5-transcribe-live",
+      payload: {},
+      costHints,
+    });
+    expect(session.status).toBe("priced");
+    for (const baseURL of [
+      undefined,
+      "https://aiplatform.googleapis.com",
+      "wss://aiplatform.googleapis.com/ws/google.cloud.aiplatform.v1.LlmBidiService/BidiGenerateContent",
+      "https://aiplatform.us.rep.googleapis.com",
+      "https://aiplatform.eu.rep.googleapis.com/v1/projects/p/locations/eu",
+    ]) {
+      const estimate = computeEstimate({
+        provider: "google",
+        payload: { model: "gemini-3.5-transcribe-live" },
+        costHints,
+        baseURL,
+      });
+      expect(estimate.warnings).toEqual([]);
+      expect(estimate.usd).toBeCloseTo(usd, 12);
+      expect(estimate.usd).toBeCloseTo(0.0008995, 12);
+      expect(estimate.notes).toContain(
+        "Google audio-input/text-output list rates, snapshot 2026-12-18."
+      );
+    }
+    // Audio input must be declared as audio, never priced at a text guess.
+    expect(
+      computeEstimate({
+        provider: "google",
+        payload: { model: "gemini-3.5-transcribe-live" },
+        costHints: { inputTokens: 149, outputTokens: 18 },
+      }).warnings.join()
+    ).toContain("costHints.audioInputTokens");
+    // Single regions and mismatched host/location fail closed.
+    for (const baseURL of [
+      "https://us-central1-aiplatform.googleapis.com/v1/projects/p/locations/us-central1",
+      "https://aiplatform.us.rep.googleapis.com/v1/projects/p/locations/global",
+      "https://aiplatform.googleapis.com/v1/projects/p/locations/us",
+    ]) {
+      expect(
+        computeEstimate({
+          provider: "google",
+          payload: { model: "gemini-3.5-transcribe-live" },
+          costHints,
+          baseURL,
+        }).warnings.join()
+      ).toContain("baseURL region");
+    }
   });
   it("prices a Gemini 3.8 Live session by modality, reasoning tokens as text output", () => {
     expect(PRICING.google["gemini-3.8-live"]).toEqual({

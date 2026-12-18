@@ -82,7 +82,7 @@ describe("apicity frontier", () => {
       /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+2026-12-11\s+3\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
-      /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+2026-12-11\s+5\/10\s+elo$/m
+      /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+2026-12-11\s+6\/10\s+elo$/m
     );
     expect(table).toMatch(
       /^tts-clone\s+text-to-speech-controlled-voice\s+AA-Speech-Arena Controlled Voice\s+2026-12-11\s+6\/10\s+elo$/m
@@ -888,8 +888,11 @@ describe("apicity frontier", () => {
     expect(table).toMatch(
       /^8\s+Gemini 3\.8 Flash TTS\s+1286\s+wavespeed\s+api\.v3\.google\.gemini3p8Flash\.textToSpeech\s+-\s+0\.00005 USD\/character/m
     );
+    expect(table).toMatch(
+      /^10\s+Fish Audio Drama 3\s+1280\s+machgen\s+api\.v0\.generate\s+Fish-Drama-3\s+0\.00005 USD\/byte/m
+    );
     expect(table).toContain(
-      "not yet in apicity: StepAudio 3 TTS, Sonic 3.6, Simba 3.5, Lightning V3.1 Pro (Oct 2026), Fish Audio Drama 3"
+      "not yet in apicity: StepAudio 3 TTS, Sonic 3.6, Simba 3.5, Lightning V3.1 Pro (Oct 2026)"
     );
 
     const json = capture();
@@ -915,13 +918,14 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(16);
+    expect(envelope.data).toHaveLength(17);
     expect([...new Set(envelope.data.map((row) => row.model))]).toEqual([
       "Qwen-Audio-3.1-TTS-Plus",
       "Eleven v4 Turbo",
       "Eleven v4",
       "Fish Audio S3 Pro",
       "Gemini 3.8 Flash TTS",
+      "Fish Audio Drama 3",
     ]);
     for (const row of envelope.data) {
       expect(row.metric).toBe("elo");
@@ -1070,6 +1074,21 @@ describe("apicity frontier", () => {
           unit: "bytes",
           min: 0.000015,
           max: 0.000015,
+        }),
+      })
+    );
+    expect(envelope.data).toContainEqual(
+      expect.objectContaining({
+        rank: 10,
+        model: "Fish Audio Drama 3",
+        elo: 1280,
+        provider: "machgen",
+        dotPath: "api.v0.generate",
+        modelId: "Fish-Drama-3",
+        price: expect.objectContaining({
+          unit: "bytes",
+          min: 0.00005,
+          max: 0.00005,
         }),
       })
     );

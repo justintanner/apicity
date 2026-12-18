@@ -481,7 +481,7 @@ as of 2026-10-05, 2026-12-11 and 2026-12-18.
 | 7    | Simba 3.5                     | SpeechifyAI | 1296 | -                                                                                                                  | not yet in apicity                                                                                                                                                                                                                                                                                                                                                                                                     |
 | 8    | Gemini 3.8 Flash TTS          | Google      | 1286 | 0.000045 USD/character, -, -, 0.00005 USD/character                                                                | [fal `google.gemini3p8FlashTts`](../packages/provider/fal/README.md#google), [kie `google/gemini-3-8-flash-tts`](../packages/provider/kie/README.md#jobs), [google `gemini-3.8-flash-tts`](../packages/provider/google/README.md#projects), [wavespeed `api.v3.google.gemini3p8Flash.textToSpeech`](../packages/provider/wavespeed/README.md#google)                                                                   |
 | 9    | Lightning V3.1 Pro (Oct 2026) | Smallest.ai | 1282 | -                                                                                                                  | not yet in apicity                                                                                                                                                                                                                                                                                                                                                                                                     |
-| 10   | Fish Audio Drama 3            | Fish Audio  | 1280 | -                                                                                                                  | not yet in apicity                                                                                                                                                                                                                                                                                                                                                                                                     |
+| 10   | Fish Audio Drama 3            | Fish Audio  | 1280 | 0.00005 USD/byte                                                                                                   | [machgen `Fish-Drama-3`](../packages/provider/machgen/README.md#generate)                                                                                                                                                                                                                                                                                                                                              |
 
 Qwen-Audio-3.1-TTS-Plus: Pass a system voice listed for the model (e.g.
 longanhuan_v3.1) as input.voice; the response returns an audio URL valid for 24
@@ -494,6 +494,12 @@ library (premade voices such as JBFqnCBsd6RMkjVDRZzb); T2D takes
 audio_config.turns of up to 10 voices. Billed per character of the spoken text.
 
 Fish Audio S3 Pro: task_type T2S with audio_config.voice_id from the account's
+Fish Audio voice library (premade voices such as
+933563129e564b19a115bedd57b7406a); T2D takes up to 20 audio_config.turns across
+up to 10 voices. Billed per UTF-8 byte of the spoken text (T2D prepends
+<|speaker:N|> lines).
+
+Fish Audio Drama 3: task_type T2S with audio_config.voice_id from the account's
 Fish Audio voice library (premade voices such as
 933563129e564b19a115bedd57b7406a); T2D takes up to 20 audio_config.turns across
 up to 10 voices. Billed per UTF-8 byte of the spoken text (T2D prepends

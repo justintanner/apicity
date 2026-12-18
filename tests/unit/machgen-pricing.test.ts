@@ -76,6 +76,7 @@ const pricebookAsOf: Record<string, string> = {
   "Kling-v4": "2026-12-17",
   "Eleven-v4": "2026-12-18",
   "Fish-S3-Pro": "2026-12-18",
+  "Fish-Drama-3": "2026-12-18",
 };
 
 const estimate = (
@@ -447,6 +448,8 @@ describe("MachGen pricing", () => {
     priced.add("Eleven-v4");
     // Priced from the 2026-12-18 pricebook (the Fish Audio S3 Pro test).
     priced.add("Fish-S3-Pro");
+    // Priced from the 2026-12-18 pricebook (the Fish Audio Drama 3 test).
+    priced.add("Fish-Drama-3");
     expect(Object.keys(PRICING.machgen).sort()).toEqual([...priced].sort());
     for (const row of evidence.rows.filter((r) => r.unpriced))
       expect(row.unpriced!.length, row.apiModel).toBeGreaterThan(0);
@@ -566,6 +569,71 @@ describe("MachGen pricing", () => {
     expect(speech({ task_type: "T2V", prompt: "Hello." })).toMatchObject({
       usd: 0,
       warnings: ["@apicity/cost prices MachGen Fish-S3-Pro for T2S, T2D only."],
+    });
+  });
+  it("prices Fish Audio Drama 3 speech per UTF-8 byte at its 2026-12-18 pricebook row", () => {
+    const fixture = JSON.parse(
+      readFileSync(
+        "tests/fixtures/machgen-evidence/machgen-fish-drama-3-2026-12-18.json",
+        "utf8"
+      )
+    ) as {
+      pricebook: {
+        unit: string;
+        unit_price_micros: number;
+        task_type: string | null;
+        discount_percent: number;
+        generation_credit_percent: number;
+      };
+    };
+    // One row for every task type, the 2026-12-15 promotion over.
+    expect(fixture.pricebook).toMatchObject({
+      unit: "PER_UTF8_BYTE",
+      unit_price_micros: 50,
+      task_type: null,
+      discount_percent: 0,
+      generation_credit_percent: 0,
+    });
+    const row = PRICING.machgen["Fish-Drama-3"];
+    expect(row).toMatchObject({ kind: "perUnit", unit: "bytes" });
+    const speech = (payload: Record<string, unknown>) =>
+      computeEstimate({
+        provider: "machgen",
+        payload: { model: "Fish-Drama-3", ...payload },
+      });
+    const micros = (payload: Record<string, unknown>) =>
+      Math.round(speech(payload).usd * 1e6);
+    const voice = { voice_id: "933563129e564b19a115bedd57b7406a" };
+    // The recorded "Hello." (6 UTF-8 bytes) bills 300 micros (machgen/fish-drama-3-t2s).
+    expect(
+      micros({ task_type: "T2S", prompt: "Hello.", audio_config: voice })
+    ).toBe(300);
+    // Multibyte characters bill by UTF-8 byte length (7 code points -> 11 bytes).
+    expect(micros({ task_type: "T2S", prompt: "héllo 👋" })).toBe(11 * 50);
+    // "<|speaker:0|>Hi\n<|speaker:1|>Yo" = 15 + 1 + 15 = 31 bytes.
+    expect(
+      micros({
+        task_type: "T2D",
+        prompt: "",
+        audio_config: {
+          turns: [
+            { voice_id: "a", text: "Hi" },
+            { voice_id: "b", text: "Yo" },
+          ],
+        },
+      })
+    ).toBe(31 * 50);
+    expect(speech({ task_type: "T2S", prompt: "" })).toMatchObject({
+      usd: 0,
+      warnings: [
+        "MachGen bills Fish Audio speech per UTF-8 byte; set the T2S prompt or the voice_id and text of every audio_config.turns entry.",
+      ],
+    });
+    expect(speech({ task_type: "T2V", prompt: "Hello." })).toMatchObject({
+      usd: 0,
+      warnings: [
+        "@apicity/cost prices MachGen Fish-Drama-3 for T2S, T2D only.",
+      ],
     });
   });
   it("prices Kling 4.0 I2V and R2V at its 2026-12-17 pricebook rows", () => {
@@ -1151,6 +1219,7 @@ describe("MachGen pricing", () => {
       "Kling-v4": "kling4",
       "Eleven-v4": "elv4",
       "Fish-S3-Pro": "fishs3p",
+      "Fish-Drama-3": "fishd3",
     });
     // A model another provider also sells shares its slug; the rest are new.
     const elsewhere = new Set(
@@ -1167,6 +1236,7 @@ describe("MachGen pricing", () => {
       "pixc1",
       "viduq3",
       "fishs3p",
+      "fishd3",
     ];
     for (const slug of Object.values(MODEL_SLUGS.machgen))
       expect(elsewhere.has(slug), slug).toBe(!own.includes(slug));

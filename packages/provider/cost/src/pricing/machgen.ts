@@ -630,6 +630,8 @@ export const machgen: Record<string, ModelPricing> = {
   "Eleven-v4": speech(0.00008),
   // 15 micros per UTF-8 byte.
   "Fish-S3-Pro": speechBytes(0.000015),
+  // 50 micros per UTF-8 byte.
+  "Fish-Drama-3": speechBytes(0.00005),
   "MiniMax-H3": {
     kind: "perUnit",
     unit: "seconds",

@@ -4553,7 +4553,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "seconds",
       reason:
-        "Per second, per image, per character for Eleven-v4 speech, or per UTF-8 byte for Fish-S3-Pro speech, by model. MiniMax-H3 and Gemini-Omni-1.2-Flash upscales price from the table and Topaz upscales through the free quote; other audio and Topaz models in the pricebook have no row.",
+        "Per second, per image, per character for Eleven-v4 speech, or per UTF-8 byte for Fish-S3-Pro and Fish-Drama-3 speech, by model. MiniMax-H3 and Gemini-Omni-1.2-Flash upscales price from the table and Topaz upscales through the free quote; other audio and Topaz models in the pricebook have no row.",
       source: {
         url: "https://api.machgen.ai/api/v0/billing/pricebook/public",
         asOf: "2026-12-18",

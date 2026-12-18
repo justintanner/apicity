@@ -1653,16 +1653,20 @@ page.
 
 ## HappyWan video
 
-`happywan/video` and `happywan/video-prime` take the same inputs. One
-request does text-to-video (`prompt`), first and last frames
+`happywan/video` and `happywan/video-prime` share the base inputs and
+modes. One request does text-to-video (`prompt`), first and last frames
 (`first_frame_url`, `last_frame_url`), multi-reference video
 (`reference_image_urls`, `reference_video_urls`, `reference_audio_urls`,
 called Image1, Video1, Audio1 in the prompt), and editing or extending a
 video (`reference_task_type` `edit` or `extend` with `reference_video_urls`
 and `aspect_ratio` `adaptive`; `edit` keeps `duration` at -1). The frame
-inputs cannot be combined with the reference lists. `resolution` is `480P`,
-`720P` or `1080P` (default), and `duration` is 2-45 seconds or -1 (default),
-which lets the model pick the length.
+inputs cannot be combined with the reference lists. `duration` is 2-45
+seconds or -1 (default), which lets the model pick the length. Both accept
+`resolution` `480P`, `720P` or `1080P` (default); `happywan/video-prime`
+also adds `4K` (10-bit H.265/HEVC, `output_format: "mp4"` only),
+`dynamic_range` (`sdr` default, or `hdr` at `4K` only), and `aspect_ratio`
+`UHD` (16:9, 3840x2160) and `DCI` (17:9, 4096x2160) at `4K` only and not
+with `first_frame_url` or `last_frame_url`.
 
 ```typescript
 const happyWan = await kie.post.api.v1.jobs.createTask({
@@ -1672,6 +1676,18 @@ const happyWan = await kie.post.api.v1.jobs.createTask({
     resolution: "480P",
     aspect_ratio: "16:9",
     duration: 2,
+  },
+});
+
+const happyWanPrime4k = await kie.post.api.v1.jobs.createTask({
+  model: "happywan/video-prime",
+  input: {
+    prompt: "A small sailboat glides across a calm bay at sunrise",
+    resolution: "4K",
+    dynamic_range: "hdr",
+    aspect_ratio: "UHD",
+    duration: 2,
+    output_format: "mp4",
   },
 });
 
@@ -1686,18 +1702,25 @@ const happyWanExtend = await kie.post.api.v1.jobs.createTask({
   },
 });
 
-console.log(happyWan.data?.taskId, happyWanExtend.data?.taskId);
+console.log(
+  happyWan.data?.taskId,
+  happyWanPrime4k.data?.taskId,
+  happyWanExtend.data?.taskId
+);
 ```
 
 Both bill per second of video by resolution, including the seconds of the
 `reference_video_urls` clips. HappyWan Video bills 10 / 20 / 40 credits
 ($0.05 / $0.10 / $0.20) per second at 480P / 720P / 1080P, input seconds at
-the same rate. Prime bills output video at 13.6 / 28 / 56 credits ($0.068 /
-$0.14 / $0.28) and input video at 8.16 / 16.8 / 33.6 credits ($0.0408 /
-$0.084 / $0.168) per second. With `duration: -1` the length the model picks
-is billed, so `@apicity/cost` needs `costHints.durationSeconds` for it, and
-`costHints.inputDurationSeconds` for reference clips. Recorded 2 s clips at
-480P billed 20 credits ($0.10) and 27.2 credits ($0.136). See KIE's
+the same rate. Prime bills output video at 13.6 / 28 / 56 / 102 / 118
+credits ($0.068 / $0.14 / $0.28 / $0.51 / $0.59) per second at 480P / 720P
+/ 1080P / 4K / 4K HDR, and input video at 8.16 / 16.8 / 33.6 / 62 / 62
+credits ($0.0408 / $0.084 / $0.168 / $0.31 / $0.31) per second. With
+`duration: -1` the length the model picks is billed, so `@apicity/cost`
+needs `costHints.durationSeconds` for it, and
+`costHints.inputDurationSeconds` for reference clips. Recorded 2 s clips
+billed 20 credits ($0.10) on HappyWan Video at 480P, 27.2 credits ($0.136)
+on Prime at 480P, and 204 credits ($1.02) on Prime at 4K SDR. See KIE's
 [HappyWan Video](https://docs.kie.ai/market/happywan/video.md) and
 [HappyWan Video Prime](https://docs.kie.ai/market/happywan/video-prime.md)
 pages.

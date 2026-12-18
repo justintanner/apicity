@@ -1820,10 +1820,10 @@
       "endpoints": "scripts/endpoint-docs.tsv"
     },
     "hashes": {
-      "packages/provider/kie/src/zod.ts": "sha256:a3ca58d278a2c93a7bcd63aca41852c64c53cacf598f01771d99fb9a67be2691",
-      "packages/provider/kie/src/model-schemas.ts": "sha256:384150ca909dd3bd6a36127f829ec7b2a87ccb0b2b5f175c466f2594cfd318d4",
+      "packages/provider/kie/src/zod.ts": "sha256:380eb7c05cafbf1f42436fe3a38e3b29c5bf0fea68010c1292050a7b16649ea2",
+      "packages/provider/kie/src/model-schemas.ts": "sha256:372cecef9633576e387ef3c2084cc30471004320cc71d248e59b5fa6570bf19d",
       "packages/provider/kie/src/kie.ts": "sha256:9e9dab81d988fc2d21f74bdb8c128c15db96c24313f9f3d4afbb40bd865b7068",
-      "packages/provider/cost/src/pricing/kie.ts": "sha256:fb4278b15553ade501f2a51f758b2170b2a537cfdc42e8687901c0c817cceaa9",
+      "packages/provider/cost/src/pricing/kie.ts": "sha256:927c96dacb3f9f444f028bb432267e5430c001ecde3d1f8812dc0d166aad8a2c",
       "packages/provider/cost/src/slugs.ts": "sha256:7a24cca5258d4d598d6baac6a179833ffb0af50d54f1b9dd2eca02fea78182a0",
       "scripts/endpoint-docs.tsv": "sha256:202cc7db2ef762fc2986402c92e110fa196594ac60c9401b4e9f7c2b6f1bcf43"
     }
@@ -29604,22 +29604,36 @@
         "key": "happywan/video-prime",
         "variant": "480P",
         "status": "pricing-only",
-        "provenance": "tests/fixtures/kie-pricing-evidence/happywan-2026-12-08.json: feed rows and models pricingDesc read 2026-12-08: output video 13.6/28/56 credits = 0.068/0.14/0.28 USD per second at 480P/720P/1080P, plus input reference video 8.16/16.8/33.6 credits = 0.0408/0.084/0.168 USD per second",
-        "rationale": "HappyWan Video Prime was added after the frozen September catalog; the dated feed capture supplies the output rates (the cells) and the input-video rates (the extra), and the billed recording confirms the 480P output cell."
+        "provenance": "tests/fixtures/kie-pricing-evidence/happywan-2026-12-08.json and tests/fixtures/kie-pricing-evidence/happywan-prime-4k-2026-12-17.json: feed rows and models pricingDesc (re-read 2026-12-18): output video 13.6/28/56/102/118 credits = 0.068/0.14/0.28/0.51/0.59 USD per second at 480P/720P/1080P/4K/4K HDR, plus input reference video 8.16/16.8/33.6/62/62 credits = 0.0408/0.084/0.168/0.31/0.31 USD per second",
+        "rationale": "HappyWan Video Prime was added after the frozen September catalog and widened with 4K and 4K HDR on 2026-12-17; the dated feed captures supply the output rates (the cells) and the input-video rates (the extra), and the billed recordings confirm the 480P and 4K SDR output cells."
       },
       {
         "key": "happywan/video-prime",
         "variant": "720P",
         "status": "pricing-only",
-        "provenance": "tests/fixtures/kie-pricing-evidence/happywan-2026-12-08.json: feed rows and models pricingDesc read 2026-12-08: output video 13.6/28/56 credits = 0.068/0.14/0.28 USD per second at 480P/720P/1080P, plus input reference video 8.16/16.8/33.6 credits = 0.0408/0.084/0.168 USD per second",
-        "rationale": "HappyWan Video Prime was added after the frozen September catalog; the dated feed capture supplies the output rates (the cells) and the input-video rates (the extra), and the billed recording confirms the 480P output cell."
+        "provenance": "tests/fixtures/kie-pricing-evidence/happywan-2026-12-08.json and tests/fixtures/kie-pricing-evidence/happywan-prime-4k-2026-12-17.json: feed rows and models pricingDesc (re-read 2026-12-18): output video 13.6/28/56/102/118 credits = 0.068/0.14/0.28/0.51/0.59 USD per second at 480P/720P/1080P/4K/4K HDR, plus input reference video 8.16/16.8/33.6/62/62 credits = 0.0408/0.084/0.168/0.31/0.31 USD per second",
+        "rationale": "HappyWan Video Prime was added after the frozen September catalog and widened with 4K and 4K HDR on 2026-12-17; the dated feed captures supply the output rates (the cells) and the input-video rates (the extra), and the billed recordings confirm the 480P and 4K SDR output cells."
       },
       {
         "key": "happywan/video-prime",
         "variant": "1080P",
         "status": "pricing-only",
-        "provenance": "tests/fixtures/kie-pricing-evidence/happywan-2026-12-08.json: feed rows and models pricingDesc read 2026-12-08: output video 13.6/28/56 credits = 0.068/0.14/0.28 USD per second at 480P/720P/1080P, plus input reference video 8.16/16.8/33.6 credits = 0.0408/0.084/0.168 USD per second",
-        "rationale": "HappyWan Video Prime was added after the frozen September catalog; the dated feed capture supplies the output rates (the cells) and the input-video rates (the extra), and the billed recording confirms the 480P output cell."
+        "provenance": "tests/fixtures/kie-pricing-evidence/happywan-2026-12-08.json and tests/fixtures/kie-pricing-evidence/happywan-prime-4k-2026-12-17.json: feed rows and models pricingDesc (re-read 2026-12-18): output video 13.6/28/56/102/118 credits = 0.068/0.14/0.28/0.51/0.59 USD per second at 480P/720P/1080P/4K/4K HDR, plus input reference video 8.16/16.8/33.6/62/62 credits = 0.0408/0.084/0.168/0.31/0.31 USD per second",
+        "rationale": "HappyWan Video Prime was added after the frozen September catalog and widened with 4K and 4K HDR on 2026-12-17; the dated feed captures supply the output rates (the cells) and the input-video rates (the extra), and the billed recordings confirm the 480P and 4K SDR output cells."
+      },
+      {
+        "key": "happywan/video-prime",
+        "variant": "4K",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/happywan-2026-12-08.json and tests/fixtures/kie-pricing-evidence/happywan-prime-4k-2026-12-17.json: feed rows and models pricingDesc (re-read 2026-12-18): output video 13.6/28/56/102/118 credits = 0.068/0.14/0.28/0.51/0.59 USD per second at 480P/720P/1080P/4K/4K HDR, plus input reference video 8.16/16.8/33.6/62/62 credits = 0.0408/0.084/0.168/0.31/0.31 USD per second",
+        "rationale": "HappyWan Video Prime was added after the frozen September catalog and widened with 4K and 4K HDR on 2026-12-17; the dated feed captures supply the output rates (the cells) and the input-video rates (the extra), and the billed recordings confirm the 480P and 4K SDR output cells."
+      },
+      {
+        "key": "happywan/video-prime",
+        "variant": "4K|hdr",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/happywan-2026-12-08.json and tests/fixtures/kie-pricing-evidence/happywan-prime-4k-2026-12-17.json: feed rows and models pricingDesc (re-read 2026-12-18): output video 13.6/28/56/102/118 credits = 0.068/0.14/0.28/0.51/0.59 USD per second at 480P/720P/1080P/4K/4K HDR, plus input reference video 8.16/16.8/33.6/62/62 credits = 0.0408/0.084/0.168/0.31/0.31 USD per second",
+        "rationale": "HappyWan Video Prime was added after the frozen September catalog and widened with 4K and 4K HDR on 2026-12-17; the dated feed captures supply the output rates (the cells) and the input-video rates (the extra), and the billed recordings confirm the 480P and 4K SDR output cells."
       },
       {
         "key": "ltx/2-5-pro-image-to-video",

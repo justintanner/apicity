@@ -624,20 +624,38 @@ const wan30Video = (
 
 // happywan/video-prime bills output seconds at the output rate and the
 // reference_video_urls clips' seconds at a separate, lower input rate, both by
-// the request's resolution ("generated video ... input reference video ...",
-// models pricingDesc read 2026-12-08). The output side is the units, exactly
-// as wan30Video reads it (-1 resolves through costHints.durationSeconds or
-// fails closed); the input side is the exact `extra`, from the declared
-// costHints.inputDurationSeconds. No video input adds 0; clips without a
-// declared length, or a malformed list, fail the estimate closed.
+// the request's resolution and dynamic_range ("generated video ... input
+// reference video ...", models pricingDesc read 2026-12-17, re-read 2026-12-18).
+// The variant key is the resolution plus `|hdr` for HDR; `sdr` is the default
+// and adds nothing, so HDR below 4K or an unknown dynamic_range fails closed.
+// The output side is the units, exactly as wan30Video reads it (-1 resolves
+// through costHints.durationSeconds or fails closed); the input side is the
+// exact `extra`, from the declared costHints.inputDurationSeconds. No video
+// input adds 0; clips without a declared length, or a malformed list, fail the
+// estimate closed.
 const happyWanPrimeInputRates: Record<string, number> = {
   "480P": 0.0408,
   "720P": 0.084,
   "1080P": 0.168,
+  "4K": 0.31,
+  "4K|hdr": 0.31,
 };
 
 const happyWanResolution = (p: Record<string, unknown>): string =>
   inputResolution(p) ?? "1080P";
+
+const happyWanPrimeDynamicRange = (
+  p: Record<string, unknown>
+): string | undefined => {
+  const range = asObject(p.input)?.dynamic_range;
+  if (range === undefined || range === "sdr") return undefined;
+  return typeof range === "string" && range.length > 0 ? range : "__invalid__";
+};
+
+const happyWanPrimeVariant = (p: Record<string, unknown>): string =>
+  [happyWanResolution(p), happyWanPrimeDynamicRange(p)]
+    .filter((v): v is string => v !== undefined)
+    .join("|");
 
 const happyWanPrimeInputExtra = (
   p: Record<string, unknown>,
@@ -647,7 +665,7 @@ const happyWanPrimeInputExtra = (
   if (video === undefined) return undefined;
   if (!video) return 0;
   const input = hintInputSeconds(hints);
-  const rate = happyWanPrimeInputRates[happyWanResolution(p)];
+  const rate = happyWanPrimeInputRates[happyWanPrimeVariant(p)];
   return input === undefined || rate === undefined ? undefined : input * rate;
 };
 
@@ -687,7 +705,10 @@ const happyWanVideoPrime = (
   kind: "perUnit",
   unit: "seconds",
   units: wan30Seconds,
-  select: [{ name: "resolution", pick: happyWanResolution }],
+  select: [
+    { name: "resolution", pick: happyWanResolution },
+    { name: "dynamic_range", pick: happyWanPrimeDynamicRange },
+  ],
   rates,
   extra: happyWanPrimeInputExtra,
   warn: happyWanPrimeWarning(key),
@@ -2673,14 +2694,23 @@ export const kie: Record<string, ModelPricing> = {
     "https://kie.ai/happywan?model=happywan%2Fvideo",
     "2026-12-08"
   ),
-  // happywan/video-prime: output video 13.6 / 28 / 56 credits ($0.068 /
-  // $0.14 / $0.28) per second, and input reference video 8.16 / 16.8 / 33.6
-  // credits ($0.0408 / $0.084 / $0.168) per second, at 480P / 720P / 1080P.
+  // happywan/video-prime: output video 13.6 / 28 / 56 / 102 / 118 credits
+  // ($0.068 / $0.14 / $0.28 / $0.51 / $0.59) per second at 480P / 720P /
+  // 1080P / 4K / 4K HDR, and input reference video 8.16 / 16.8 / 33.6 / 62 /
+  // 62 credits ($0.0408 / $0.084 / $0.168 / $0.31 / $0.31) per second.
+  // Evidence: tests/fixtures/kie-pricing-evidence/happywan-prime-4k-2026-12-17.json
+  // (re-read live 2026-12-18).
   "happywan/video-prime": happyWanVideoPrime(
     "happywan/video-prime",
-    { "480P": 0.068, "720P": 0.14, "1080P": 0.28 },
+    {
+      "480P": 0.068,
+      "720P": 0.14,
+      "1080P": 0.28,
+      "4K": 0.51,
+      "4K|hdr": 0.59,
+    },
     "https://kie.ai/happywan?model=happywan%2Fvideo-prime",
-    "2026-12-08"
+    "2026-12-18"
   ),
 
   // wan/2.7 video — resolution-tiered per second as of the 2026-08-06 pull

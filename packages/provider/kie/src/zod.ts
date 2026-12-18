@@ -5117,10 +5117,21 @@ export const Ltx25ProImageToVideoRequestSchema = z.object({
 
 // Docs: https://docs.kie.ai/market/happywan/video
 // Docs: https://docs.kie.ai/market/happywan/video-prime
-// The two pages publish byte-identical inputs; only the model id and the
-// billing differ (Prime bills input video at its own rate). Resolution is
-// UPPERCASE on the wire, as on Wan 3.0.
+// Both share the base inputs, modes and duration rules; resolution is UPPERCASE
+// on the wire, as on Wan 3.0. On 2026-12-17 happywan/video-prime alone added a
+// 4K tier (10-bit H.265/HEVC, mp4 only), dynamic_range ("sdr" | "hdr", hdr at
+// 4K only), and aspect_ratio "UHD" / "DCI" (at 4K only, not with first/last
+// frames). happywan/video stays at 480P | 720P | 1080P with no dynamic_range.
 export const HappyWanResolutionSchema = z.enum(["480P", "720P", "1080P"]);
+
+export const HappyWanVideoPrimeResolutionSchema = z.enum([
+  "480P",
+  "720P",
+  "1080P",
+  "4K",
+]);
+
+export const HappyWanVideoPrimeDynamicRangeSchema = z.enum(["sdr", "hdr"]);
 
 export const HappyWanAspectRatioSchema = z.enum([
   "adaptive",
@@ -5130,6 +5141,18 @@ export const HappyWanAspectRatioSchema = z.enum([
   "1:1",
   "3:4",
   "9:16",
+]);
+
+export const HappyWanVideoPrimeAspectRatioSchema = z.enum([
+  "adaptive",
+  "21:9",
+  "16:9",
+  "4:3",
+  "1:1",
+  "3:4",
+  "9:16",
+  "UHD",
+  "DCI",
 ]);
 
 // -1 (the default) lets the model pick the length; otherwise a whole number
@@ -5219,14 +5242,48 @@ export const HappyWanVideoInputSchema = z.object({
     .describe("Extra content filtering (default false)"),
 });
 
+export const HappyWanVideoPrimeInputSchema = z.object({
+  prompt: HappyWanVideoInputSchema.shape.prompt,
+  first_frame_url: HappyWanVideoInputSchema.shape.first_frame_url,
+  last_frame_url: HappyWanVideoInputSchema.shape.last_frame_url,
+  reference_image_urls: HappyWanVideoInputSchema.shape.reference_image_urls,
+  reference_video_urls: HappyWanVideoInputSchema.shape.reference_video_urls,
+  reference_audio_urls: HappyWanVideoInputSchema.shape.reference_audio_urls,
+  reference_task_type: HappyWanVideoInputSchema.shape.reference_task_type,
+  resolution: HappyWanVideoPrimeResolutionSchema.default("1080P").describe(
+    'Output resolution (default 1080P); "4K" outputs 10-bit H.265/HEVC video and requires output_format "mp4". Billing depends on resolution'
+  ),
+  dynamic_range: HappyWanVideoPrimeDynamicRangeSchema.default("sdr").describe(
+    'Dynamic range of the output video (default sdr); "hdr" is only available when resolution is "4K". Billing depends on dynamic range'
+  ),
+  aspect_ratio: HappyWanVideoPrimeAspectRatioSchema.default(
+    "adaptive"
+  ).describe(
+    'Output aspect ratio (default adaptive, picked from the inputs and prompt). "UHD" (16:9, 3840x2160) and "DCI" (17:9, 4096x2160) are only available when resolution is "4K" and not with first_frame_url or last_frame_url'
+  ),
+  duration: HappyWanVideoInputSchema.shape.duration,
+  audio: HappyWanVideoInputSchema.shape.audio,
+  output_format: HappyWanOutputFormatSchema.default("mp4").describe(
+    'Output container (default mp4); only "mp4" is supported when resolution is "4K"'
+  ),
+  return_last_frame: HappyWanVideoInputSchema.shape.return_last_frame,
+  nsfw_checker: HappyWanVideoInputSchema.shape.nsfw_checker,
+});
+
 type HappyWanVideoParsedInput = z.output<typeof HappyWanVideoInputSchema>;
+type HappyWanVideoPrimeParsedInput = z.output<
+  typeof HappyWanVideoPrimeInputSchema
+>;
 
 // The documented cross-field rules, on the parsed input, whose defaults
-// (auto, adaptive, -1) are KIE's own, so an omitted field never conflicts.
+// (auto, adaptive, -1, sdr) are KIE's own, so an omitted field never conflicts.
 // The clip-length totals (45 s of reference video or audio, 90 s of input plus
 // output) depend on media the request only links to, so they stay upstream.
 function addHappyWanVideoIssues(
-  input: HappyWanVideoParsedInput,
+  input: Omit<HappyWanVideoParsedInput, "resolution" | "aspect_ratio"> & {
+    resolution: string;
+    aspect_ratio: string;
+  },
   ctx: z.RefinementCtx,
   model: string
 ): void {
@@ -5280,6 +5337,43 @@ function addHappyWanVideoIssues(
   }
 }
 
+function addHappyWanVideoPrimeIssues(
+  input: HappyWanVideoPrimeParsedInput,
+  ctx: z.RefinementCtx
+): void {
+  const model = "happywan/video-prime";
+  if (input.dynamic_range === "hdr" && input.resolution !== "4K") {
+    ctx.addIssue({
+      code: "custom",
+      message: `${model} dynamic_range "hdr" is only supported when resolution is "4K"`,
+      path: ["input", "dynamic_range"],
+    });
+  }
+  const is4kOnlyAspectRatio =
+    input.aspect_ratio === "UHD" || input.aspect_ratio === "DCI";
+  if (is4kOnlyAspectRatio && input.resolution !== "4K") {
+    ctx.addIssue({
+      code: "custom",
+      message: `${model} aspect_ratio "${input.aspect_ratio}" is only supported when resolution is "4K"`,
+      path: ["input", "aspect_ratio"],
+    });
+  }
+  if (is4kOnlyAspectRatio && (input.first_frame_url || input.last_frame_url)) {
+    ctx.addIssue({
+      code: "custom",
+      message: `${model} aspect_ratio "${input.aspect_ratio}" is not supported with first_frame_url or last_frame_url`,
+      path: ["input", "aspect_ratio"],
+    });
+  }
+  if (input.resolution === "4K" && input.output_format !== "mp4") {
+    ctx.addIssue({
+      code: "custom",
+      message: `${model} resolution "4K" supports only output_format "mp4"`,
+      path: ["input", "output_format"],
+    });
+  }
+}
+
 export const HappyWanVideoRequestSchema = z
   .object({
     model: z.literal("happywan/video"),
@@ -5294,11 +5388,12 @@ export const HappyWanVideoPrimeRequestSchema = z
   .object({
     model: z.literal("happywan/video-prime"),
     callBackUrl: z.string().url().optional(),
-    input: HappyWanVideoInputSchema,
+    input: HappyWanVideoPrimeInputSchema,
   })
-  .superRefine((value, ctx) =>
-    addHappyWanVideoIssues(value.input, ctx, "happywan/video-prime")
-  );
+  .superRefine((value, ctx) => {
+    addHappyWanVideoIssues(value.input, ctx, "happywan/video-prime");
+    addHappyWanVideoPrimeIssues(value.input, ctx);
+  });
 
 // Docs: https://docs.kie.ai/market/google/nanobanana-2-1
 // Same knobs as Nano Banana 2, except image_input accepts at most 10 URLs.
@@ -14409,13 +14504,25 @@ export type Ltx25ProImageToVideoParsedRequest = z.output<
   typeof Ltx25ProImageToVideoRequestSchema
 >;
 export type HappyWanResolution = z.infer<typeof HappyWanResolutionSchema>;
+export type HappyWanVideoPrimeResolution = z.infer<
+  typeof HappyWanVideoPrimeResolutionSchema
+>;
+export type HappyWanVideoPrimeDynamicRange = z.infer<
+  typeof HappyWanVideoPrimeDynamicRangeSchema
+>;
 export type HappyWanAspectRatio = z.infer<typeof HappyWanAspectRatioSchema>;
+export type HappyWanVideoPrimeAspectRatio = z.infer<
+  typeof HappyWanVideoPrimeAspectRatioSchema
+>;
 export type HappyWanDuration = z.infer<typeof HappyWanDurationSchema>;
 export type HappyWanReferenceTaskType = z.infer<
   typeof HappyWanReferenceTaskTypeSchema
 >;
 export type HappyWanOutputFormat = z.infer<typeof HappyWanOutputFormatSchema>;
 export type HappyWanVideoInput = z.infer<typeof HappyWanVideoInputSchema>;
+export type HappyWanVideoPrimeInput = z.infer<
+  typeof HappyWanVideoPrimeInputSchema
+>;
 export type HappyWanVideoRequest = z.input<typeof HappyWanVideoRequestSchema>;
 export type HappyWanVideoRequestInput = HappyWanVideoRequest;
 export type HappyWanVideoParsedRequest = z.output<

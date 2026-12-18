@@ -564,11 +564,6 @@ describe("KIE feed drift", () => {
       family: "gemini-4-neon-cached-input",
       notice: expect.stringContaining("ac-hdwswi"),
     };
-    // It also predates HappyWan Prime's 4K rows (ac-1x3yls).
-    const HAPPYWAN_4K_NOTICE = {
-      family: "happywan-prime-4k",
-      notice: expect.stringContaining("ac-1x3yls"),
-    };
 
     const argonReport = async (
       edit: (records: Array<{ raw: Row["official"] }>) => unknown[]
@@ -604,7 +599,7 @@ describe("KIE feed drift", () => {
       expect(result.notCompared[0].reason).toContain("ac-o8ihgj");
       expect(result.notCompared[0].reason).toContain("ac-pillso");
       expect(result.notCompared[0].reason).toContain("no discount");
-      expect(result.notices).toEqual([NEON_NOTICE, HAPPYWAN_4K_NOTICE]);
+      expect(result.notices).toEqual([NEON_NOTICE]);
     });
 
     it("stays out of the comparison when KIE rewords the row", async () => {
@@ -626,7 +621,7 @@ describe("KIE feed drift", () => {
       expect(result.notCompared.map(({ description }) => description)).toEqual([
         "Gemini 4 Argon, Chat, Cache Read",
       ]);
-      expect(result.notices).toEqual([NEON_NOTICE, HAPPYWAN_4K_NOTICE]);
+      expect(result.notices).toEqual([NEON_NOTICE]);
     });
 
     it("reports a notice, not a difference, when the row is gone", async () => {
@@ -641,7 +636,6 @@ describe("KIE feed drift", () => {
           notice: expect.stringContaining("ac-o8ihgj"),
         },
         NEON_NOTICE,
-        HAPPYWAN_4K_NOTICE,
       ]);
     });
   });
@@ -695,7 +689,6 @@ describe("KIE feed drift", () => {
       expect(result.notCompared[0].reason).toContain("no discount");
       expect(result.notices.map(({ family }) => family)).toEqual([
         "gemini-4-argon-cached-input",
-        "happywan-prime-4k",
       ]);
     });
 
@@ -733,12 +726,11 @@ describe("KIE feed drift", () => {
     });
   });
 
-  // The 2026-12-17 feed added four 4K rows to HappyWan Video Prime. The request
-  // schema accepts neither 4K nor HDR, so the table has no cell for them
-  // (ac-1x3yls); they must not be read as the 1080P cell or the input-video
-  // extra, and the older Prime and HappyWan Video rows must stay compared. The
-  // rows are the thirteen HappyWan rows that pull printed.
-  describe("HappyWan Prime's unpriced 4K rows", () => {
+  // The 2026-12-17 feed added four 4K rows to HappyWan Video Prime. Now that
+  // the schema and table cover 4K and 4K HDR (ac-09hrg1; replacing the
+  // temporary happywan-prime-4k rule of ac-1x3yls), all thirteen HappyWan rows
+  // are compared against their own cells and extras.
+  describe("HappyWan Prime's 4K rows", () => {
     const FOUR_K = [
       "HappyWan Prime, video generation, 4K output video",
       "HappyWan Prime, video generation, 4K HDR output video",
@@ -780,7 +772,7 @@ describe("KIE feed drift", () => {
       }
     };
 
-    it("leaves the four 4K rows uncompared, and the nine older rows agree", async () => {
+    it("compares all four 4K rows and all nine older rows with zero drift", async () => {
       expect(rows).toHaveLength(13);
       expect(
         rows.filter(({ modelDescription }) => /\b4K\b/.test(modelDescription))
@@ -794,21 +786,15 @@ describe("KIE feed drift", () => {
       );
       const result = await fourKReport(rows.map(record));
       expect(result.differ).toEqual([]);
-      expect(result.compared).toBe(9);
-      expect(result.same).toBe(9);
-      expect(
-        result.notCompared.map(({ description }) => description).sort()
-      ).toEqual([...FOUR_K].sort());
-      for (const { reason } of result.notCompared) {
-        expect(reason).toContain("ac-1x3yls");
-        expect(reason).toContain("neither resolution 4K nor dynamic_range hdr");
-      }
+      expect(result.compared).toBe(13);
+      expect(result.same).toBe(13);
+      expect(result.notCompared).toEqual([]);
       expect(result.notices.map(({ family }) => family)).not.toContain(
         "happywan-prime-4k"
       );
     });
 
-    it("still compares every older HappyWan row: a moved rate is a difference", async () => {
+    it("flags a moved rate on any 4K or older HappyWan row as a difference", async () => {
       const result = await fourKReport(
         rows.map((raw) =>
           record(
@@ -826,12 +812,29 @@ describe("KIE feed drift", () => {
                 "36",
                 "0.18",
               ],
+              "HappyWan Prime, video generation, 4K output video": [
+                "110",
+                "0.55",
+              ],
+              "HappyWan Prime, video generation, 4K HDR output video": [
+                "124",
+                "0.62",
+              ],
+              "HappyWan Prime, video generation, 4K input video": [
+                "66",
+                "0.33",
+              ],
+              "HappyWan Prime, video generation, 4K HDR input video": [
+                "68",
+                "0.34",
+              ],
             })
           )
         )
       );
-      expect(result.compared).toBe(9);
+      expect(result.compared).toBe(13);
       expect(result.same).toBe(5);
+      expect(result.notCompared).toEqual([]);
       expect(result.differ).toEqual([
         expect.objectContaining({
           key: "happywan/video",
@@ -850,48 +853,30 @@ describe("KIE feed drift", () => {
         }),
         expect.objectContaining({
           key: "happywan/video-prime",
+          variant: "4K",
+          tableUsd: 0.51,
+        }),
+        expect.objectContaining({
+          key: "happywan/video-prime",
+          variant: "4K|hdr",
+          tableUsd: 0.59,
+        }),
+        expect.objectContaining({
+          key: "happywan/video-prime",
           variant: "extra",
           tableUsd: expect.closeTo(5 * 0.168, 12),
         }),
+        expect.objectContaining({
+          key: "happywan/video-prime",
+          variant: "extra",
+          tableUsd: expect.closeTo(5 * 0.31, 12),
+        }),
+        expect.objectContaining({
+          key: "happywan/video-prime",
+          variant: "extra",
+          tableUsd: expect.closeTo(5 * 0.31, 12),
+        }),
       ]);
-      expect(result.notCompared.map(({ description }) => description)).toEqual(
-        expect.arrayContaining(FOUR_K)
-      );
-    });
-
-    it("keeps a reworded 4K row out of the comparison", async () => {
-      const result = await fourKReport(
-        rows.map((raw) =>
-          record(
-            raw.modelDescription ===
-              "HappyWan Prime, video generation, 4K HDR output video"
-              ? {
-                  ...raw,
-                  modelDescription:
-                    "HappyWan Prime, video generation, 4K HDR output",
-                }
-              : raw
-          )
-        )
-      );
-      expect(result.differ).toEqual([]);
-      expect(result.same).toBe(9);
-      expect(result.notCompared).toHaveLength(4);
-    });
-
-    it("reports a notice, not a difference, when the 4K rows are gone", async () => {
-      const result = await fourKReport(
-        rows
-          .filter(({ modelDescription }) => !FOUR_K.includes(modelDescription))
-          .map(record)
-      );
-      expect(result.differ).toEqual([]);
-      expect(result.same).toBe(9);
-      expect(result.notCompared).toEqual([]);
-      expect(result.notices).toContainEqual({
-        family: "happywan-prime-4k",
-        notice: expect.stringContaining("ac-1x3yls"),
-      });
     });
   });
 

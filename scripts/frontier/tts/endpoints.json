@@ -51,6 +51,12 @@
       "modelId": "elevenlabs/text-to-speech-v4"
     },
     {
+      "provider": "machgen",
+      "dotPath": "api.v0.generate",
+      "modelId": "Eleven-v4",
+      "note": "task_type T2S with audio_config.voice_id from the account's voice library (premade voices such as JBFqnCBsd6RMkjVDRZzb); T2D takes audio_config.turns of up to 10 voices. Billed per character of the spoken text."
+    },
+    {
       "provider": "wavespeed",
       "dotPath": "api.v3.elevenlabs.elevenV4",
       "pricingKey": "elevenlabs/eleven-v4"

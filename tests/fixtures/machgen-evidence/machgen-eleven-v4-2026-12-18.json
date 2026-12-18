@@ -1,0 +1,659 @@
+{
+  "capturedAt": "2026-12-18",
+  "source": "Generate probes of POST https://api.machgen.ai/api/v0/generate for Eleven-v4 T2S and T2D, each built to be refused (25 answered 400; MachGen names the first rule that fails, and 'admission' marks a 400 that carries a task_id), this account's GET /api/v0/models, GET /api/v0/audio/voices?model=Eleven-v4&task_type=T2S (the web app's voice picker; not in the REST docs), the public pricebook (GET /api/v0/billing/pricebook/public) and the audio billing helper of the web app's price estimator (https://www.machgen.ai/generate bundle). A probe that pairs a rule with apply_text_normalization 'bogus' shows the rule fires before that check.",
+  "modelList": {
+    "T2D": {
+      "audio_config_fields": [
+        "turns",
+        "stability",
+        "similarity_boost",
+        "output_format",
+        "apply_text_normalization"
+      ],
+      "max_prompt_chars": 2000,
+      "output_formats": [
+        "mp3_22050_32",
+        "mp3_24000_48",
+        "mp3_44100_32",
+        "mp3_44100_64",
+        "mp3_44100_96",
+        "mp3_44100_128",
+        "mp3_44100_192",
+        "opus_48000_32",
+        "opus_48000_64",
+        "opus_48000_96",
+        "opus_48000_128",
+        "opus_48000_192"
+      ],
+      "default_output_format": "mp3_44100_128",
+      "max_reference_audios": null
+    },
+    "T2S": {
+      "audio_config_fields": [
+        "voice_id",
+        "stability",
+        "similarity_boost",
+        "output_format",
+        "apply_text_normalization"
+      ],
+      "max_prompt_chars": 10000,
+      "output_formats": [
+        "mp3_22050_32",
+        "mp3_24000_48",
+        "mp3_44100_32",
+        "mp3_44100_64",
+        "mp3_44100_96",
+        "mp3_44100_128",
+        "mp3_44100_192",
+        "opus_48000_32",
+        "opus_48000_64",
+        "opus_48000_96",
+        "opus_48000_128",
+        "opus_48000_192"
+      ],
+      "default_output_format": "mp3_44100_128",
+      "max_reference_audios": null
+    }
+  },
+  "voices": [
+    {
+      "voice_id": "Gwf9mOMZG8bkPbhsbOVc",
+      "name": "Peter- Deep, Steady and Natural",
+      "category": "professional"
+    },
+    {
+      "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+      "name": "Bella - Professional, Bright, Warm",
+      "category": "premade"
+    },
+    {
+      "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+      "name": "Roger - Laid-Back, Casual, Resonant",
+      "category": "premade"
+    },
+    {
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "name": "Sarah - Mature, Reassuring, Confident",
+      "category": "premade"
+    },
+    {
+      "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+      "name": "Laura - Enthusiast, Quirky Attitude",
+      "category": "premade"
+    },
+    {
+      "voice_id": "IKne3meq5aSn9XLyUdCD",
+      "name": "Charlie - Deep, Confident, Energetic",
+      "category": "premade"
+    },
+    {
+      "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+      "name": "George - Warm, Captivating Storyteller",
+      "category": "premade"
+    },
+    {
+      "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+      "name": "Callum - Husky Trickster",
+      "category": "premade"
+    },
+    {
+      "voice_id": "SAz9YHcvj6GT2YYXdXww",
+      "name": "River - Relaxed, Neutral, Informative",
+      "category": "premade"
+    },
+    {
+      "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+      "name": "Harry - Fierce Warrior",
+      "category": "premade"
+    },
+    {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "name": "Liam - Energetic, Social Media Creator",
+      "category": "premade"
+    },
+    {
+      "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+      "name": "Alice - Clear, Engaging Educator",
+      "category": "premade"
+    },
+    {
+      "voice_id": "XrExE9yKIg1WjnnlVkGX",
+      "name": "Matilda - Knowledgable, Professional",
+      "category": "premade"
+    },
+    {
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "name": "Will - Relaxed Optimist",
+      "category": "premade"
+    },
+    {
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "name": "Jessica - Playful, Bright, Warm",
+      "category": "premade"
+    },
+    {
+      "voice_id": "cjVigY5qzO86Huf0OWal",
+      "name": "Eric - Smooth, Trustworthy",
+      "category": "premade"
+    },
+    {
+      "voice_id": "iP95p4xoKVk53GoZ742B",
+      "name": "Chris - Charming, Down-to-Earth",
+      "category": "premade"
+    },
+    {
+      "voice_id": "nPczCjzI2devNBz1zQrb",
+      "name": "Brian - Deep, Resonant and Comforting",
+      "category": "premade"
+    },
+    {
+      "voice_id": "onwK4e9ZLuTAKqWW03F9",
+      "name": "Daniel - Steady Broadcaster",
+      "category": "premade"
+    },
+    {
+      "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+      "name": "Lily - Velvety Actress",
+      "category": "premade"
+    },
+    {
+      "voice_id": "pNInz6obpgDQGcFmaJgB",
+      "name": "Adam - Dominant, Firm",
+      "category": "premade"
+    },
+    {
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "name": "Bill - Wise, Mature, Balanced",
+      "category": "premade"
+    }
+  ],
+  "pricebook": {
+    "model": "Eleven-v4",
+    "task_type": null,
+    "unit": "PER_CHARACTER",
+    "unit_price_micros": 80,
+    "discount_percent": 0,
+    "discounted_unit_price_micros": null,
+    "discount_ends_at": null,
+    "generation_credit_percent": 0
+  },
+  "estimator": "T2D counts aT.reduce((e,t)=>e+t.text.trim().length,0), any other task rg.trim().length; case\"character\":return{unit:\"PER_CHARACTER\",quantity:t,label:\"Characters\"}",
+  "wallet": {
+    "before": {
+      "readAt": "2026-12-18T14:36:35Z",
+      "balance_micros": 9798785
+    },
+    "after": {
+      "readAt": "2026-12-18T14:43:38Z",
+      "balance_micros": 9798785
+    }
+  },
+  "notes": [
+    "stability 5 was accepted (MachGen does not range-check it); the task FAILED upstream with 'ElevenLabs: Request Rejected' and billed 0. The reference gives stability and similarity_boost as 0-1.",
+    "A made-up voice_id passes every check before apply_text_normalization, so MachGen does not check the voice at that stage.",
+    "The recorded T2S of 'Hello.' (6 characters) billed 480 micros, 6 x 80, with no Generation Credit, and returned a 0.72 s 44.1 kHz mono mp3 at task_output.audio."
+  ],
+  "probes": [
+    {
+      "label": "t2s-no-audio-config",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2S",
+        "prompt": "Hi"
+      },
+      "status": 400,
+      "stage": "body",
+      "response": "audio_config is required for task_type=T2S"
+    },
+    {
+      "label": "t2s-empty-audio-config",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {}
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Eleven-v4 T2S requires a voice"
+    },
+    {
+      "label": "t2s-bogus-format",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+          "output_format": "bogus_fmt"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Eleven-v4 T2S does not support output_format='bogus_fmt'; allowed: ['mp3_22050_32', 'mp3_24000_48', 'mp3_44100_32', 'mp3_44100_64', 'mp3_44100_96', 'mp3_44100_128', 'mp3_44100_192', 'opus_48000_32', 'opus_48000_64', 'opus_48000_96', 'opus_48000_128', 'opus_48000_192']"
+    },
+    {
+      "label": "t2s-bogus-normalization",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "apply_text_normalization must be one of ['auto', 'on', 'off']; got 'bogus'"
+    },
+    {
+      "label": "t2s-stability-out-of-range",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+          "stability": 5
+        }
+      },
+      "status": 200,
+      "taskId": "959e4893-a337-43c6-a5ee-9b9a7659870f",
+      "outcome": {
+        "status": "FAILED",
+        "error_msg": "ElevenLabs: Request Rejected",
+        "generation_cost_micros": 0,
+        "net_cost_micros": 0
+      }
+    },
+    {
+      "label": "order-novoice-badformat",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "output_format": "bogus_fmt"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Eleven-v4 T2S requires a voice"
+    },
+    {
+      "label": "order-novoice-badnorm",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Eleven-v4 T2S requires a voice"
+    },
+    {
+      "label": "order-badformat-badnorm",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+          "output_format": "bogus_fmt",
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Eleven-v4 T2S does not support output_format='bogus_fmt'; allowed: ['mp3_22050_32', 'mp3_24000_48', 'mp3_44100_32', 'mp3_44100_64', 'mp3_44100_96', 'mp3_44100_128', 'mp3_44100_192', 'opus_48000_32', 'opus_48000_64', 'opus_48000_96', 'opus_48000_128', 'opus_48000_192']"
+    },
+    {
+      "label": "t2d-no-audio-config",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2D",
+        "prompt": "Hi"
+      },
+      "status": 400,
+      "stage": "body",
+      "response": "audio_config is required for task_type=T2D"
+    },
+    {
+      "label": "t2d-empty-audio-config",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2D",
+        "prompt": "Hi",
+        "audio_config": {}
+      },
+      "status": 400,
+      "stage": "body",
+      "response": "audio_config.turns is required for T2D"
+    },
+    {
+      "label": "t2d-empty-turns",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2D",
+        "prompt": "Hi",
+        "audio_config": {
+          "turns": []
+        }
+      },
+      "status": 400,
+      "stage": "body",
+      "response": "audio_config.turns is required for T2D"
+    },
+    {
+      "label": "t2s-turns+badnorm",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+          "turns": [
+            {
+              "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+              "text": "Hi"
+            }
+          ],
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "body",
+      "response": "audio_config.turns is only valid for T2D; got T2S"
+    },
+    {
+      "label": "t2s-style+badnorm",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+          "style": 0.5,
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Eleven-v4 T2S does not support: style"
+    },
+    {
+      "label": "t2s-speaker-boost+badnorm",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+          "use_speaker_boost": true,
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Eleven-v4 T2S does not support: use_speaker_boost"
+    },
+    {
+      "label": "t2s-temperature+badnorm",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+          "temperature": 0.5,
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Eleven-v4 T2S does not support: temperature"
+    },
+    {
+      "label": "t2s-bogus-voice+badnorm",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "bogusvoice000",
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "apply_text_normalization must be one of ['auto', 'on', 'off']; got 'bogus'"
+    },
+    {
+      "label": "t2s-prompt10001+badnorm",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2S",
+        "prompt": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "audio_config": {
+          "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Eleven-v4 T2S accepts at most 10000 characters; got 10001"
+    },
+    {
+      "label": "t2s-video-config+badnorm",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+          "apply_text_normalization": "bogus"
+        },
+        "video_config": {
+          "height": 480
+        }
+      },
+      "status": 400,
+      "stage": "body",
+      "response": "video_config: set exactly one of duration_secs and num_frames"
+    },
+    {
+      "label": "t2s-image-url+badnorm",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2S",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+          "apply_text_normalization": "bogus"
+        },
+        "src_image_urls": ["https://example.com/a.jpg"]
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Eleven-v4 T2S does not accept image reference inputs"
+    },
+    {
+      "label": "t2d-noturns+badnorm",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2D",
+        "prompt": "Hi",
+        "audio_config": {
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "body",
+      "response": "audio_config.turns is required for T2D"
+    },
+    {
+      "label": "t2d-turn-missing-voice",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2D",
+        "prompt": "Hi",
+        "audio_config": {
+          "turns": [
+            {
+              "text": "Hi"
+            }
+          ]
+        }
+      },
+      "status": 400,
+      "stage": "body",
+      "response": "audio_config.turns.0.voice_id: Field required"
+    },
+    {
+      "label": "t2d-11voices+badnorm",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2D",
+        "prompt": "Hi",
+        "audio_config": {
+          "turns": [
+            {
+              "voice_id": "Gwf9mOMZG8bkPbhsbOVc",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "EXAVITQu4vr4xnSDxMaL",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "IKne3meq5aSn9XLyUdCD",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "SAz9YHcvj6GT2YYXdXww",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+              "text": "Hi"
+            },
+            {
+              "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+              "text": "Hi"
+            }
+          ],
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Eleven-v4 T2D accepts at most 10 distinct voices; got 11"
+    },
+    {
+      "label": "t2d-text2001+badnorm",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2D",
+        "prompt": "Hi",
+        "audio_config": {
+          "turns": [
+            {
+              "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+              "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Eleven-v4 T2D accepts at most 2000 characters; got 2001"
+    },
+    {
+      "label": "t2d-voiceid+badnorm",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2D",
+        "prompt": "Hi",
+        "audio_config": {
+          "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+          "turns": [
+            {
+              "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+              "text": "Hi"
+            }
+          ],
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Eleven-v4 T2D does not support: voice_id"
+    },
+    {
+      "label": "t2d-bogus-turn-voice+badnorm",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2D",
+        "prompt": "Hi",
+        "audio_config": {
+          "turns": [
+            {
+              "voice_id": "bogusvoice000",
+              "text": "Hi"
+            }
+          ],
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "apply_text_normalization must be one of ['auto', 'on', 'off']; got 'bogus'"
+    },
+    {
+      "label": "t2d-badformat+badnorm",
+      "request": {
+        "model": "Eleven-v4",
+        "task_type": "T2D",
+        "prompt": "Hi",
+        "audio_config": {
+          "turns": [
+            {
+              "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+              "text": "Hi"
+            }
+          ],
+          "output_format": "bogus_fmt",
+          "apply_text_normalization": "bogus"
+        }
+      },
+      "status": 400,
+      "stage": "admission",
+      "response": "Eleven-v4 T2D does not support output_format='bogus_fmt'; allowed: ['mp3_22050_32', 'mp3_24000_48', 'mp3_44100_32', 'mp3_44100_64', 'mp3_44100_96', 'mp3_44100_128', 'mp3_44100_192', 'opus_48000_32', 'opus_48000_64', 'opus_48000_96', 'opus_48000_128', 'opus_48000_192']"
+    }
+  ]
+}

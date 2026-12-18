@@ -917,6 +917,157 @@ export const MACHGEN_IMAGE_SURFACES: Readonly<
 const isImageModel = (model: string): model is ImageModel =>
   Object.hasOwn(MACHGEN_IMAGE_SURFACES, model);
 
+/** One speaker turn of a T2D request: all spoken text lives in the turns. */
+export const MachGenDialogueTurnSchema = z.object({
+  voice_id: z.string(),
+  text: z.string(),
+});
+
+// AudioConfig for speech (T2S) and dialogue (T2D), per MachGen's reference
+// (https://www.machgen.ai/docs/reference#audioconfig, read 2026-12-18). Which
+// fields a model takes is MACHGEN_SPEECH_SURFACES[model][task].fields.
+export const MachGenAudioConfigSchema = z.object({
+  // T2S only. GET /api/v0/audio/voices?model=<id>&task_type=T2S lists them.
+  voice_id: z.string().optional(),
+  // T2D only.
+  turns: z.array(MachGenDialogueTurnSchema).optional(),
+  stability: z.number().min(0).max(1).optional(),
+  similarity_boost: z.number().min(0).max(1).optional(),
+  // T2S only.
+  style: z.number().min(0).max(1).optional(),
+  use_speaker_boost: z.boolean().optional(),
+  speed: z.number().positive().optional(),
+  output_format: z.string().optional(),
+  apply_text_normalization: z.enum(["auto", "on", "off"]).optional(),
+  // Fish Audio speech and dialogue.
+  normalization_language: z.string().optional(),
+  temperature: z.number().min(0).max(1).optional(),
+  top_p: z.number().min(0.01).max(1).optional(),
+  repetition_penalty: z.number().min(0).max(2).optional(),
+  volume: z.number().min(-20).max(20).optional(),
+  sample_rate: z.number().int().positive().optional(),
+});
+
+/** What one audio model's T2S or T2D surface takes. */
+export interface MachGenSpeechSurface {
+  /** The audio_config fields it takes; MachGen refuses any other. */
+  fields: readonly string[];
+  /** T2S counts the prompt, T2D the text of every turn. */
+  maxChars: number;
+  outputFormats: readonly string[];
+  /** T2D: the most distinct voice_id values across the turns. */
+  maxVoices?: number;
+}
+const ELEVENLABS_SPEECH_FORMATS = [
+  "mp3_22050_32",
+  "mp3_24000_48",
+  "mp3_44100_32",
+  "mp3_44100_64",
+  "mp3_44100_96",
+  "mp3_44100_128",
+  "mp3_44100_192",
+  "opus_48000_32",
+  "opus_48000_64",
+  "opus_48000_96",
+  "opus_48000_128",
+  "opus_48000_192",
+] as const;
+const elevenSpeechFields = [
+  "stability",
+  "similarity_boost",
+  "output_format",
+  "apply_text_normalization",
+] as const;
+// This account's GET /api/v0/models (audio_config_fields, max_prompt_chars,
+// output_formats) and MachGen's 400s, read 2026-12-18
+// (tests/fixtures/machgen-evidence/machgen-eleven-v4-2026-12-18.json). The
+// model list does not carry the T2D voice cap; a 400 does.
+export const MACHGEN_SPEECH_SURFACES: Readonly<
+  Record<string, Readonly<Partial<Record<"T2S" | "T2D", MachGenSpeechSurface>>>>
+> = {
+  "Eleven-v4": {
+    T2S: {
+      fields: ["voice_id", ...elevenSpeechFields],
+      maxChars: 10000,
+      outputFormats: ELEVENLABS_SPEECH_FORMATS,
+    },
+    T2D: {
+      fields: ["turns", ...elevenSpeechFields],
+      maxChars: 2000,
+      outputFormats: ELEVENLABS_SPEECH_FORMATS,
+      maxVoices: 10,
+    },
+  },
+};
+/** Audio models on the generate call, and the speech tasks each takes. */
+export const MACHGEN_AUDIO_MODELS = ["Eleven-v4"] as const;
+const isAudioModel = (model: string) =>
+  Object.hasOwn(MACHGEN_SPEECH_SURFACES, model);
+// MachGen counts characters as Python does: code points.
+const chars = (text: string) => [...text].length;
+
+type SpeechIssue = (path: (string | number)[], message: string) => void;
+// Each message restates a 400 MachGen answered on 2026-12-18. Models outside
+// MACHGEN_SPEECH_SURFACES get only the task-level checks.
+function checkSpeech(
+  req: {
+    model: string;
+    task_type: "T2S" | "T2D";
+    prompt: string;
+    audio_config?: z.infer<typeof MachGenAudioConfigSchema>;
+    src_image_urls?: string[];
+  },
+  issue: SpeechIssue
+) {
+  const task = req.task_type;
+  const config = req.audio_config;
+  if (!config) {
+    issue(["audio_config"], `audio_config is required for task_type=${task}`);
+    return;
+  }
+  if (task === "T2S" && config.turns !== undefined)
+    issue(
+      ["audio_config", "turns"],
+      "audio_config.turns is only valid for T2D; got T2S"
+    );
+  if (task === "T2D" && !config.turns?.length)
+    issue(["audio_config", "turns"], "audio_config.turns is required for T2D");
+  const surface = MACHGEN_SPEECH_SURFACES[req.model]?.[task];
+  if (!surface) return;
+  const name = `${req.model} ${task}`;
+  if (task === "T2S" && config.voice_id === undefined)
+    issue(["audio_config", "voice_id"], `${name} requires a voice`);
+  for (const [key, value] of Object.entries(config)) {
+    if (value === undefined || surface.fields.includes(key)) continue;
+    if (task === "T2S" && key === "turns") continue;
+    issue(["audio_config", key], `${name} does not support: ${key}`);
+  }
+  const format = config.output_format;
+  if (format !== undefined && !surface.outputFormats.includes(format))
+    issue(
+      ["audio_config", "output_format"],
+      `${name} does not support output_format='${format}'; allowed: [${surface.outputFormats.map((f) => `'${f}'`).join(", ")}]`
+    );
+  const turns = task === "T2D" ? (config.turns ?? []) : [];
+  const count =
+    task === "T2S"
+      ? chars(req.prompt)
+      : turns.reduce((sum, turn) => sum + chars(turn.text), 0);
+  if (count > surface.maxChars)
+    issue(
+      task === "T2S" ? ["prompt"] : ["audio_config", "turns"],
+      `${name} accepts at most ${surface.maxChars} characters; got ${count}`
+    );
+  const voices = new Set(turns.map((turn) => turn.voice_id)).size;
+  if (surface.maxVoices !== undefined && voices > surface.maxVoices)
+    issue(
+      ["audio_config", "turns"],
+      `${name} accepts at most ${surface.maxVoices} distinct voices; got ${voices}`
+    );
+  if (req.src_image_urls?.length)
+    issue(["src_image_urls"], `${name} does not accept image reference inputs`);
+}
+
 const imageSettingsFields = z.object({
   image_config: MachGenGenerateImageConfigSchema.optional(),
   image_output: MachGenImageOutputSchema.optional(),
@@ -1099,6 +1250,7 @@ export const MachGenGenerateRequestSchema = z
         ]
       )
       .or(z.enum(MACHGEN_IMAGE_MODELS))
+      .or(z.enum(MACHGEN_AUDIO_MODELS))
       .or(MachGenModelAliasSchema),
     task_type: z.enum([
       "T2V",
@@ -1109,9 +1261,14 @@ export const MachGenGenerateRequestSchema = z
       "RECAST",
       "T2I",
       "I2I",
+      "T2S",
+      "T2D",
     ]),
+    // Unused for T2D, whose text lives in audio_config.turns.
     prompt: z.string(),
     video_config: MachGenVideoConfigSchema.optional(),
+    // Required for T2S and T2D.
+    audio_config: MachGenAudioConfigSchema.optional(),
     // RECAST only.
     edit_config: MachGenEditConfigSchema.optional(),
     upscale_config: MachGenUpscaleConfigSchema.optional(),
@@ -1171,6 +1328,19 @@ export const MachGenGenerateRequestSchema = z
     const audios = req.src_audio_urls ?? [];
     const keyframes = req.keyframe_indices;
     const imageModel = isImageModel(req.model) ? req.model : undefined;
+    if (req.task_type === "T2S" || req.task_type === "T2D") {
+      if (
+        imageModel ||
+        Object.hasOwn(MACHGEN_VIDEO_MODEL_TASK_TYPES, req.model)
+      )
+        issue(["task_type"], `${req.model} does not support ${req.task_type}`);
+      checkSpeech({ ...req, task_type: req.task_type }, issue);
+      return;
+    }
+    if (isAudioModel(req.model)) {
+      issue(["task_type"], `${req.model} supports only T2S and T2D`);
+      return;
+    }
     if (req.task_type === "T2I" || req.task_type === "I2I") {
       if (Object.hasOwn(MACHGEN_VIDEO_MODEL_TASK_TYPES, req.model))
         issue(["task_type"], `${req.model} does not support ${req.task_type}`);

@@ -1,7 +1,13 @@
 import { machgenImages } from "./machgen-images";
 import type { CostHints } from "../types";
 import type { ModelPricing, PerUnitPricing } from "./types";
-import { asNumber, asObject, hintSeconds, hintInputSeconds } from "./helpers";
+import {
+  asNumber,
+  asObject,
+  asString,
+  hintSeconds,
+  hintInputSeconds,
+} from "./helpers";
 
 // MachGen pricebook snapshot, 2026-10-25. Gross USD, before Generation Credit.
 // tests/fixtures/machgen-evidence/machgen-pricing-2026-10-25.json maps each
@@ -516,8 +522,55 @@ function klingV4Warn(p: Record<string, unknown>, hints?: CostHints): string[] {
   return [];
 }
 
+// Speech bills per character of the spoken text: the T2S prompt, or the text
+// of every T2D turn. MachGen counts code points (its 400s do), and its web
+// app's price estimator counts the same text. An empty text is not priced.
+function speechCharacters(p: Record<string, unknown>): number | undefined {
+  const count = (text: unknown) => {
+    const value = asString(text);
+    return value === undefined ? undefined : [...value].length;
+  };
+  let total: number | undefined;
+  if (p.task_type === "T2S") total = count(p.prompt);
+  if (p.task_type === "T2D") {
+    const turns = asObject(p.audio_config)?.turns;
+    if (!Array.isArray(turns)) return undefined;
+    total = 0;
+    for (const turn of turns) {
+      const n = count(asObject(turn)?.text);
+      if (n === undefined) return undefined;
+      total += n;
+    }
+  }
+  return total !== undefined && total > 0 ? total : undefined;
+}
+function speechWarn(p: Record<string, unknown>): string[] {
+  if (p.task_type !== "T2S" && p.task_type !== "T2D")
+    return [
+      `@apicity/cost prices MachGen ${String(p.model)} for T2S, T2D only.`,
+    ];
+  return speechCharacters(p) === undefined
+    ? [
+        "MachGen bills speech per character; set the T2S prompt or the text of every audio_config.turns entry.",
+      ]
+    : [];
+}
+// Public pricebook, read 2026-12-18 (PER_CHARACTER, task_type null, no
+// discount, generation_credit_percent 0).
+const speech = (usdPerCharacter: number): PerUnitPricing => ({
+  kind: "perUnit",
+  unit: "characters",
+  units: speechCharacters,
+  select: [],
+  rates: { "": usdPerCharacter },
+  warn: speechWarn,
+  source: { ...pricebookSource, asOf: "2026-12-18" },
+});
+
 export const machgen: Record<string, ModelPricing> = {
   ...machgenImages,
+  // 80 micros per character.
+  "Eleven-v4": speech(0.00008),
   "MiniMax-H3": {
     kind: "perUnit",
     unit: "seconds",

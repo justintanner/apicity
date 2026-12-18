@@ -1216,6 +1216,8 @@ export const MODEL_SLUGS = {
     "Seedance-2.5-Flash": "sd2p5flash",
     // Same model fal, kie, nunchux and WaveSpeed sell as kling4.
     "Kling-v4": "kling4",
+    // Same model ElevenLabs, kie and WaveSpeed sell as elv4.
+    "Eleven-v4": "elv4",
   },
   // Keyed by WaveSpeed model id. A model other providers sell keeps their slug.
   nunchux: {
@@ -2652,6 +2654,7 @@ export const MODEL_DISPLAY = {
     "Gemini-Omni-1.2-Flash": "Gemini Omni 1.2 Flash",
     "Seedance-2.5-Flash": "Seedance 2.5 Flash",
     "Kling-v4": "Kling 4.0",
+    "Eleven-v4": "Eleven v4",
   },
   nunchux: {
     "gemini-nano-banana-2.1": "Nano Banana 2.1",

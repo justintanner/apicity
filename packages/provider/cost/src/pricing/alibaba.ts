@@ -86,6 +86,32 @@ export const ALIBABA_SCOPED_TOKEN_RATES: Readonly<
       source: { ...source, asOf: "2026-12-11" },
     },
   },
+
+  // Speech recognition — Qwen-Audio-ASR-Message (`qwen-audio-3.1-asr-flash-
+  // message`) over the /api-ws/v1/inference WebSocket bills input (audio) and
+  // output (text) tokens, unlike the per-second Fun-ASR-Realtime sibling. The
+  // final result-generated and task-finished state them in
+  // `usage.input_tokens` / `usage.output_tokens` (5.95 s of 16 kHz speech: 75
+  // in, 18 out). Published USD per million tokens (read 2026-12-18): China
+  // (Beijing) $0.848 / $0.636; International (Singapore) and Japan (Tokyo)
+  // $0.93 / $0.70. Singapore's 1M-token free quota is not modelled.
+  "qwen-audio-3.1-asr-flash-message": {
+    "Chinese mainland": {
+      kind: "tokens",
+      rate: { input: 0.848, output: 0.636 },
+      source: { ...source, asOf: "2026-12-18" },
+    },
+    International: {
+      kind: "tokens",
+      rate: { input: 0.93, output: 0.7 },
+      source: { ...source, asOf: "2026-12-18" },
+    },
+    Japan: {
+      kind: "tokens",
+      rate: { input: 0.93, output: 0.7 },
+      source: { ...source, asOf: "2026-12-18" },
+    },
+  },
 };
 
 // Speech synthesis bills input characters under the pricing page's counting
@@ -537,6 +563,16 @@ export const alibaba: Record<string, ModelPricing> = {
   // $0.8/$6.4, audio $6.4/$24) and prices only declared modality usage.
   "qwen-audio-3.0-realtime-plus":
     ALIBABA_SCOPED_TOKEN_RATES["qwen-audio-3.0-realtime-plus"][
+      "Chinese mainland"
+    ]!,
+
+  // Speech recognition — Qwen-Audio-ASR-Message over the inference WebSocket,
+  // billed per million input and output tokens (`usage.input_tokens`,
+  // `usage.output_tokens` on task-finished). Top-level row reflects the
+  // default Chinese mainland scope; computeEstimate selects the scoped rate
+  // (Chinese mainland $0.848/$0.636; International and Japan $0.93/$0.70).
+  "qwen-audio-3.1-asr-flash-message":
+    ALIBABA_SCOPED_TOKEN_RATES["qwen-audio-3.1-asr-flash-message"][
       "Chinese mainland"
     ]!,
 

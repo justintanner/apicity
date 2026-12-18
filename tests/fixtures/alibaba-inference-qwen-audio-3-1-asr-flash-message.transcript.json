@@ -1,0 +1,427 @@
+{
+  "source": "wss://dashscope.aliyuncs.com/api-ws/v1/inference",
+  "capturedOn": "2026-12-18",
+  "model": "qwen-audio-3.1-asr-flash-message",
+  "audio": {
+    "fixture": "tests/fixtures/dialog-16k-mono.wav",
+    "format": "pcm",
+    "sample_rate": 16000,
+    "bytes": 190466
+  },
+  "client": [
+    {
+      "header": {
+        "action": "run-task",
+        "task_id": "4b6d468adb00401aaa635e03a9787aed",
+        "streaming": "duplex"
+      },
+      "payload": {
+        "task_group": "audio",
+        "task": "asr",
+        "function": "recognition",
+        "model": "qwen-audio-3.1-asr-flash-message",
+        "parameters": {
+          "format": "pcm",
+          "sample_rate": 16000
+        },
+        "input": {}
+      }
+    },
+    {
+      "binary": {
+        "frames": 60,
+        "bytes": 190466
+      }
+    },
+    {
+      "header": {
+        "action": "finish-task",
+        "task_id": "4b6d468adb00401aaa635e03a9787aed",
+        "streaming": "duplex"
+      },
+      "payload": {
+        "input": {}
+      }
+    }
+  ],
+  "server": [
+    {
+      "header": {
+        "task_id": "4b6d468adb00401aaa635e03a9787aed",
+        "task_uuid": "8f9efd2592c544e9a09c64b256233a43",
+        "event": "task-started",
+        "attributes": {}
+      },
+      "payload": {}
+    },
+    {
+      "header": {
+        "task_id": "4b6d468adb00401aaa635e03a9787aed",
+        "event": "result-generated",
+        "attributes": {}
+      },
+      "payload": {
+        "output": {
+          "sentence": {
+            "sentence_id": 1,
+            "begin_time": 0,
+            "end_time": null,
+            "text": "",
+            "sentence_end": false,
+            "sentence_begin": true,
+            "words": []
+          },
+          "text": "",
+          "request_id": "4b6d468adb00401aaa635e03a9787aed",
+          "output": {
+            "sentence": {
+              "sentence_id": 1,
+              "begin_time": 0,
+              "end_time": null,
+              "text": "",
+              "sentence_end": false,
+              "sentence_begin": true,
+              "words": []
+            },
+            "text": "",
+            "request_id": "4b6d468adb00401aaa635e03a9787aed"
+          }
+        }
+      }
+    },
+    {
+      "header": {
+        "task_id": "4b6d468adb00401aaa635e03a9787aed",
+        "event": "result-generated",
+        "attributes": {}
+      },
+      "payload": {
+        "output": {
+          "sentence": {
+            "sentence_id": 1,
+            "begin_time": 240,
+            "end_time": 5950,
+            "text": "Hello, welcome to the meeting. Today we will discuss the project timeline and deliverables. ",
+            "sentence_end": true,
+            "words": [
+              {
+                "begin_time": 240,
+                "end_time": 960,
+                "text": "Hello",
+                "punctuation": ",",
+                "fixed": false,
+                "speaker_id": null
+              },
+              {
+                "begin_time": 960,
+                "end_time": 1160,
+                "text": " welcome",
+                "punctuation": "",
+                "fixed": false,
+                "speaker_id": null
+              },
+              {
+                "begin_time": 1160,
+                "end_time": 1320,
+                "text": " to",
+                "punctuation": "",
+                "fixed": false,
+                "speaker_id": null
+              },
+              {
+                "begin_time": 1320,
+                "end_time": 1440,
+                "text": " the",
+                "punctuation": "",
+                "fixed": false,
+                "speaker_id": null
+              },
+              {
+                "begin_time": 1440,
+                "end_time": 2480,
+                "text": " meeting",
+                "punctuation": ".",
+                "fixed": false,
+                "speaker_id": null
+              },
+              {
+                "begin_time": 2520,
+                "end_time": 2920,
+                "text": " Today",
+                "punctuation": "",
+                "fixed": false,
+                "speaker_id": null
+              },
+              {
+                "begin_time": 2920,
+                "end_time": 2973,
+                "text": " ",
+                "punctuation": "",
+                "fixed": false,
+                "speaker_id": null
+              },
+              {
+                "begin_time": 2973,
+                "end_time": 3080,
+                "text": "we",
+                "punctuation": "",
+                "fixed": false,
+                "speaker_id": null
+              },
+              {
+                "begin_time": 3080,
+                "end_time": 3400,
+                "text": " will",
+                "punctuation": "",
+                "fixed": false,
+                "speaker_id": null
+              },
+              {
+                "begin_time": 3400,
+                "end_time": 3760,
+                "text": " discuss",
+                "punctuation": "",
+                "fixed": false,
+                "speaker_id": null
+              },
+              {
+                "begin_time": 3760,
+                "end_time": 4040,
+                "text": " the",
+                "punctuation": "",
+                "fixed": false,
+                "speaker_id": null
+              },
+              {
+                "begin_time": 4040,
+                "end_time": 4440,
+                "text": " project",
+                "punctuation": "",
+                "fixed": false,
+                "speaker_id": null
+              },
+              {
+                "begin_time": 4440,
+                "end_time": 5080,
+                "text": " timeline",
+                "punctuation": "",
+                "fixed": false,
+                "speaker_id": null
+              },
+              {
+                "begin_time": 5080,
+                "end_time": 5280,
+                "text": " and",
+                "punctuation": "",
+                "fixed": false,
+                "speaker_id": null
+              },
+              {
+                "begin_time": 5280,
+                "end_time": 5560,
+                "text": " deliver",
+                "punctuation": "",
+                "fixed": false,
+                "speaker_id": null
+              },
+              {
+                "begin_time": 5560,
+                "end_time": 5950,
+                "text": "ables",
+                "punctuation": ". ",
+                "fixed": false,
+                "speaker_id": null
+              }
+            ],
+            "stash": {
+              "sentence_id": 2,
+              "text": "",
+              "begin_time": 5950,
+              "current_time": 5950,
+              "words": []
+            }
+          },
+          "text": "Hello, welcome to the meeting. Today we will discuss the project timeline and deliverables. ",
+          "request_id": "4b6d468adb00401aaa635e03a9787aed",
+          "output": {
+            "sentence": {
+              "sentence_id": 1,
+              "begin_time": 240,
+              "end_time": 5950,
+              "text": "Hello, welcome to the meeting. Today we will discuss the project timeline and deliverables. ",
+              "sentence_end": true,
+              "words": [
+                {
+                  "begin_time": 240,
+                  "end_time": 960,
+                  "text": "Hello",
+                  "punctuation": ",",
+                  "fixed": false,
+                  "speaker_id": null
+                },
+                {
+                  "begin_time": 960,
+                  "end_time": 1160,
+                  "text": " welcome",
+                  "punctuation": "",
+                  "fixed": false,
+                  "speaker_id": null
+                },
+                {
+                  "begin_time": 1160,
+                  "end_time": 1320,
+                  "text": " to",
+                  "punctuation": "",
+                  "fixed": false,
+                  "speaker_id": null
+                },
+                {
+                  "begin_time": 1320,
+                  "end_time": 1440,
+                  "text": " the",
+                  "punctuation": "",
+                  "fixed": false,
+                  "speaker_id": null
+                },
+                {
+                  "begin_time": 1440,
+                  "end_time": 2480,
+                  "text": " meeting",
+                  "punctuation": ".",
+                  "fixed": false,
+                  "speaker_id": null
+                },
+                {
+                  "begin_time": 2520,
+                  "end_time": 2920,
+                  "text": " Today",
+                  "punctuation": "",
+                  "fixed": false,
+                  "speaker_id": null
+                },
+                {
+                  "begin_time": 2920,
+                  "end_time": 2973,
+                  "text": " ",
+                  "punctuation": "",
+                  "fixed": false,
+                  "speaker_id": null
+                },
+                {
+                  "begin_time": 2973,
+                  "end_time": 3080,
+                  "text": "we",
+                  "punctuation": "",
+                  "fixed": false,
+                  "speaker_id": null
+                },
+                {
+                  "begin_time": 3080,
+                  "end_time": 3400,
+                  "text": " will",
+                  "punctuation": "",
+                  "fixed": false,
+                  "speaker_id": null
+                },
+                {
+                  "begin_time": 3400,
+                  "end_time": 3760,
+                  "text": " discuss",
+                  "punctuation": "",
+                  "fixed": false,
+                  "speaker_id": null
+                },
+                {
+                  "begin_time": 3760,
+                  "end_time": 4040,
+                  "text": " the",
+                  "punctuation": "",
+                  "fixed": false,
+                  "speaker_id": null
+                },
+                {
+                  "begin_time": 4040,
+                  "end_time": 4440,
+                  "text": " project",
+                  "punctuation": "",
+                  "fixed": false,
+                  "speaker_id": null
+                },
+                {
+                  "begin_time": 4440,
+                  "end_time": 5080,
+                  "text": " timeline",
+                  "punctuation": "",
+                  "fixed": false,
+                  "speaker_id": null
+                },
+                {
+                  "begin_time": 5080,
+                  "end_time": 5280,
+                  "text": " and",
+                  "punctuation": "",
+                  "fixed": false,
+                  "speaker_id": null
+                },
+                {
+                  "begin_time": 5280,
+                  "end_time": 5560,
+                  "text": " deliver",
+                  "punctuation": "",
+                  "fixed": false,
+                  "speaker_id": null
+                },
+                {
+                  "begin_time": 5560,
+                  "end_time": 5950,
+                  "text": "ables",
+                  "punctuation": ". ",
+                  "fixed": false,
+                  "speaker_id": null
+                }
+              ],
+              "stash": {
+                "sentence_id": 2,
+                "text": "",
+                "begin_time": 5950,
+                "current_time": 5950,
+                "words": []
+              }
+            },
+            "text": "Hello, welcome to the meeting. Today we will discuss the project timeline and deliverables. ",
+            "request_id": "4b6d468adb00401aaa635e03a9787aed"
+          },
+          "usage": {
+            "duration": 6,
+            "input_tokens": 75,
+            "output_tokens": 18,
+            "total_tokens": 93
+          }
+        },
+        "usage": {
+          "duration": 6,
+          "input_tokens": 75,
+          "output_tokens": 18,
+          "total_tokens": 93
+        }
+      }
+    },
+    {
+      "header": {
+        "task_id": "4b6d468adb00401aaa635e03a9787aed",
+        "event": "task-finished",
+        "attributes": {}
+      },
+      "payload": {
+        "output": {},
+        "usage": {
+          "duration": 6,
+          "input_tokens": 75,
+          "output_tokens": 18,
+          "total_tokens": 93
+        }
+      }
+    }
+  ],
+  "scrubbed": []
+}

@@ -372,3 +372,288 @@ it.runIf(LIVE_ENABLED)(
     expect(finalResult?.payload?.usage?.duration).toBeGreaterThan(0);
   }
 );
+
+// -- Qwen-Audio-ASR-Message (ac-k316u1) --------------------------------------
+
+const QWEN_ASR_MODEL = "qwen-audio-3.1-asr-flash-message";
+const QWEN_ASR_BOGUS_MODEL = "qwen-audio-9.9-asr-flash-message";
+const QWEN_AUDIO_FIXTURE_REL = "tests/fixtures/dialog-16k-mono.wav";
+// 100 ms of 16 kHz mono PCM16.
+const QWEN_AUDIO_CHUNK_BYTES = 3200;
+
+function wavPcm(wav: Buffer): Buffer {
+  let offset = 12;
+  while (offset + 8 <= wav.length) {
+    const id = wav.toString("ascii", offset, offset + 4);
+    const size = wav.readUInt32LE(offset + 4);
+    if (id === "data") return wav.subarray(offset + 8, offset + 8 + size);
+    offset += 8 + size + (size % 2);
+  }
+  throw new Error("WAV file has no data chunk");
+}
+
+function qwenRunTask(
+  taskId: string,
+  model: string
+): AlibabaInferenceRunTaskRequest {
+  return {
+    header: { action: "run-task", task_id: taskId, streaming: "duplex" },
+    payload: {
+      task_group: "audio",
+      task: "asr",
+      function: "recognition",
+      model,
+      parameters: { format: "pcm", sample_rate: 16000 },
+      input: {},
+    },
+  };
+}
+
+function qwenFinishTask(taskId: string): AlibabaInferenceFinishTaskRequest {
+  return {
+    header: { action: "finish-task", task_id: taskId, streaming: "duplex" },
+    payload: { input: {} },
+  };
+}
+
+it.runIf(LIVE_ENABLED)(
+  "verifies the free qwen-audio-asr-message refusal: an unknown model in the family fails at finish-task",
+  { timeout: 60_000 },
+  async () => {
+    const apiKey = process.env.DASHSCOPE_API_KEY;
+    if (!apiKey) {
+      throw new Error("DASHSCOPE_API_KEY is required for the live test");
+    }
+    const provider = createAlibaba({ apiKey });
+    const taskId = randomUUID().replace(/-/g, "");
+    const runTask = qwenRunTask(taskId, QWEN_ASR_BOGUS_MODEL);
+    const finishTask = qwenFinishTask(taskId);
+    const clientEvents: Array<
+      AlibabaInferenceRunTaskRequest | AlibabaInferenceFinishTaskRequest
+    > = [runTask];
+    const events: AlibabaInferenceServerEvent[] = [];
+    const errors: string[] = [];
+    let closedFlag = false;
+    let conn: AlibabaInferenceConnection | undefined;
+
+    try {
+      conn = await provider.ws.apiWs.v1.inference({
+        onEvent: (event) => events.push(event),
+        onError: (err) => errors.push(err.message),
+        onClose: () => {
+          closedFlag = true;
+        },
+      });
+      conn.send(runTask);
+      await waitForCondition(
+        () =>
+          closedFlag ||
+          events.some(
+            (e) =>
+              e.header.event === "task-failed" ||
+              e.header.event === "task-started"
+          ),
+        20_000
+      );
+      // No audio is ever sent: the refusal costs nothing.
+      if (
+        !closedFlag &&
+        events.some((e) => e.header.event === "task-started") &&
+        !events.some((e) => e.header.event === "task-failed")
+      ) {
+        clientEvents.push(finishTask);
+        conn.send(finishTask);
+        await waitForCondition(
+          () =>
+            closedFlag ||
+            events.some(
+              (e) =>
+                e.header.event === "task-failed" ||
+                e.header.event === "task-finished"
+            ),
+          15_000
+        );
+      }
+    } finally {
+      conn?.close();
+      await conn?.closed;
+    }
+
+    const transcript = {
+      source: SOURCE_URL,
+      capturedOn: new Date().toISOString().slice(0, 10),
+      model: QWEN_ASR_BOGUS_MODEL,
+      audio: null,
+      client: clientEvents,
+      server: events,
+      scrubbed: [] as string[],
+    };
+    await writeEvidence("ac-k316u1-qwen-asr-unknown-model.json", {
+      timestamp: new Date().toISOString(),
+      errors,
+      transcript,
+    });
+    if (WRITE_FIXTURES) {
+      await writeFile(
+        new URL(
+          "../fixtures/alibaba-inference-qwen-asr-message-unknown-model.transcript.json",
+          import.meta.url
+        ),
+        JSON.stringify(transcript, null, 2) + "\n",
+        "utf8"
+      );
+    }
+
+    expect(errors).toEqual([]);
+    const failed = events.find((e) => e.header.event === "task-failed");
+    expect(failed?.header.error_code).toBe("InvalidParameter");
+  }
+);
+
+it.runIf(LIVE_ENABLED)(
+  "captures a guarded qwen-audio-3.1-asr-flash-message session on dialog-16k-mono.wav",
+  { timeout: 60_000 },
+  async () => {
+    const apiKey = process.env.DASHSCOPE_API_KEY;
+    if (!apiKey) {
+      throw new Error("DASHSCOPE_API_KEY is required for the live test");
+    }
+    const provider = createAlibaba({ apiKey });
+    const pcm = wavPcm(
+      await readFile(
+        new URL("../fixtures/dialog-16k-mono.wav", import.meta.url)
+      )
+    );
+    const taskId = randomUUID().replace(/-/g, "");
+    const runTask = qwenRunTask(taskId, QWEN_ASR_MODEL);
+    const finishTask = qwenFinishTask(taskId);
+
+    const events: AlibabaInferenceServerEvent[] = [];
+    const errors: string[] = [];
+    let closedFlag = false;
+    let framesSent = 0;
+    let bytesSent = 0;
+    let conn: AlibabaInferenceConnection | undefined;
+
+    try {
+      conn = await provider.ws.apiWs.v1.inference({
+        onEvent: (event) => events.push(event),
+        onError: (err) => errors.push(err.message),
+        onClose: () => {
+          closedFlag = true;
+        },
+      });
+      conn.send(runTask);
+
+      // Guard: wait for task-started before sending any audio frame.
+      await waitForCondition(
+        () =>
+          closedFlag ||
+          events.some(
+            (e) =>
+              e.header.event === "task-started" ||
+              e.header.event === "task-failed"
+          ),
+        20_000
+      );
+      const started = events.some((e) => e.header.event === "task-started");
+      const earlyFailed = events.find((e) => e.header.event === "task-failed");
+      if (!started || earlyFailed || closedFlag) {
+        await writeEvidence("ac-k316u1-run-task-stopped.json", {
+          timestamp: new Date().toISOString(),
+          started,
+          closedFlag,
+          errors,
+          events,
+        });
+        throw new Error(
+          `STOP RULE: run-task did not return task-started (audio sent: 0 bytes). Events: ${JSON.stringify(events)}`
+        );
+      }
+
+      // Stream the PCM at real-time pace (100 ms per frame).
+      for (
+        let offset = 0;
+        offset < pcm.length;
+        offset += QWEN_AUDIO_CHUNK_BYTES
+      ) {
+        if (
+          closedFlag ||
+          events.some((e) => e.header.event === "task-failed")
+        ) {
+          break;
+        }
+        const chunk = pcm.subarray(
+          offset,
+          Math.min(offset + QWEN_AUDIO_CHUNK_BYTES, pcm.length)
+        );
+        conn.sendAudio(chunk);
+        framesSent += 1;
+        bytesSent += chunk.length;
+        if (offset + QWEN_AUDIO_CHUNK_BYTES < pcm.length) {
+          await sleep(AUDIO_CHUNK_INTERVAL_MS);
+        }
+      }
+
+      if (
+        !closedFlag &&
+        !events.some((e) => e.header.event === "task-failed")
+      ) {
+        conn.send(finishTask);
+      }
+      await waitForCondition(
+        () =>
+          closedFlag ||
+          events.some(
+            (e) =>
+              e.header.event === "task-finished" ||
+              e.header.event === "task-failed"
+          ),
+        30_000
+      );
+    } finally {
+      conn?.close();
+      await conn?.closed;
+    }
+
+    const transcript = {
+      source: SOURCE_URL,
+      capturedOn: new Date().toISOString().slice(0, 10),
+      model: QWEN_ASR_MODEL,
+      audio: {
+        fixture: QWEN_AUDIO_FIXTURE_REL,
+        format: "pcm",
+        sample_rate: 16000,
+        bytes: pcm.length,
+      },
+      client: [
+        runTask,
+        { binary: { frames: framesSent, bytes: bytesSent } },
+        finishTask,
+      ],
+      server: events,
+      scrubbed: [] as string[],
+    };
+    await writeEvidence("ac-k316u1-billed-session.json", {
+      timestamp: new Date().toISOString(),
+      errors,
+      transcript,
+    });
+    if (WRITE_FIXTURES) {
+      await writeFile(
+        new URL(
+          "../fixtures/alibaba-inference-qwen-audio-3-1-asr-flash-message.transcript.json",
+          import.meta.url
+        ),
+        JSON.stringify(transcript, null, 2) + "\n",
+        "utf8"
+      );
+    }
+
+    expect(errors).toEqual([]);
+    expect(events.some((e) => e.header.event === "task-started")).toBe(true);
+    const finished = events.find((e) => e.header.event === "task-finished");
+    expect(finished).toBeDefined();
+    expect(finished?.payload?.usage?.input_tokens).toBeGreaterThan(0);
+  }
+);

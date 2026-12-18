@@ -89,6 +89,7 @@ import {
 import {
   AlibabaFunAsrRealtimeModelSchema,
   AlibabaInferenceRunTaskRequestSchema,
+  AlibabaQwenAsrMessageModelSchema,
   AlibabaQwenAudioRealtimeModelSchema,
   AlibabaQwenAudioTtsModelSchema,
   AlibabaRealtimeParamsSchema,
@@ -352,6 +353,15 @@ const ELEVENLABS_STT_MODELS = new Set<string>(
  */
 const ALIBABA_FUN_ASR_REALTIME_MODELS = new Set<string>(
   AlibabaFunAsrRealtimeModelSchema.options[0].options
+);
+
+/**
+ * Alibaba Qwen-Audio-ASR-Message ids listed by name in the same inference
+ * schema. They stream recognition over the socket, so they belong on
+ * stt-streaming; the alias hatch is not evidence that DashScope serves an id.
+ */
+const ALIBABA_QWEN_ASR_MESSAGE_MODELS = new Set<string>(
+  AlibabaQwenAsrMessageModelSchema.options[0].options
 );
 
 /**
@@ -1486,6 +1496,29 @@ function liveRegistry() {
           ELEVENLABS_REALTIME_STT_MODELS.has(entry.modelId) &&
           ElevenLabsSpeechToTextRealtimeParamsSchema.safeParse({
             model_id: entry.modelId,
+          }).success
+        );
+      }
+      if (
+        entry.provider === "alibaba" &&
+        entry.dotPath === "apiWs.v1.inference"
+      ) {
+        return (
+          ALIBABA_QWEN_ASR_MESSAGE_MODELS.has(entry.modelId) &&
+          AlibabaInferenceRunTaskRequestSchema.safeParse({
+            header: {
+              action: "run-task",
+              task_id: "frontier",
+              streaming: "duplex",
+            },
+            payload: {
+              task_group: "audio",
+              task: "asr",
+              function: "recognition",
+              model: entry.modelId,
+              parameters: { format: "pcm", sample_rate: 16000 },
+              input: {},
+            },
           }).success
         );
       }

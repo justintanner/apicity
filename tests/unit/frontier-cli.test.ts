@@ -82,7 +82,7 @@ describe("apicity frontier", () => {
       /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+2026-12-11\s+3\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
-      /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+2026-12-11\s+4\/10\s+elo$/m
+      /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+2026-12-11\s+5\/10\s+elo$/m
     );
     expect(table).toMatch(
       /^tts-clone\s+text-to-speech-controlled-voice\s+AA-Speech-Arena Controlled Voice\s+2026-12-11\s+6\/10\s+elo$/m
@@ -874,6 +874,9 @@ describe("apicity frontier", () => {
       /^3\s+Eleven v4\s+1341\s+wavespeed\s+api\.v3\.elevenlabs\.elevenV4\s+-\s+0\.00008 USD\/character/m
     );
     expect(table).toMatch(
+      /^4\s+Fish Audio S3 Pro\s+1337\s+machgen\s+api\.v0\.generate\s+Fish-S3-Pro\s+0\.000015 USD\/byte/m
+    );
+    expect(table).toMatch(
       /^8\s+Gemini 3\.8 Flash TTS\s+1286\s+fal\s+google\.gemini3p8FlashTts\s+-\s+0\.000045 USD\/character/m
     );
     expect(table).toMatch(
@@ -886,7 +889,7 @@ describe("apicity frontier", () => {
       /^8\s+Gemini 3\.8 Flash TTS\s+1286\s+wavespeed\s+api\.v3\.google\.gemini3p8Flash\.textToSpeech\s+-\s+0\.00005 USD\/character/m
     );
     expect(table).toContain(
-      "not yet in apicity: Fish Audio S3 Pro, StepAudio 3 TTS, Sonic 3.6, Simba 3.5, Lightning V3.1 Pro (Oct 2026), Fish Audio Drama 3"
+      "not yet in apicity: StepAudio 3 TTS, Sonic 3.6, Simba 3.5, Lightning V3.1 Pro (Oct 2026), Fish Audio Drama 3"
     );
 
     const json = capture();
@@ -912,11 +915,12 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(15);
+    expect(envelope.data).toHaveLength(16);
     expect([...new Set(envelope.data.map((row) => row.model))]).toEqual([
       "Qwen-Audio-3.1-TTS-Plus",
       "Eleven v4 Turbo",
       "Eleven v4",
+      "Fish Audio S3 Pro",
       "Gemini 3.8 Flash TTS",
     ]);
     for (const row of envelope.data) {
@@ -1051,6 +1055,21 @@ describe("apicity frontier", () => {
           unit: "characters",
           min: 0.00008,
           max: 0.00008,
+        }),
+      })
+    );
+    expect(envelope.data).toContainEqual(
+      expect.objectContaining({
+        rank: 4,
+        model: "Fish Audio S3 Pro",
+        elo: 1337,
+        provider: "machgen",
+        dotPath: "api.v0.generate",
+        modelId: "Fish-S3-Pro",
+        price: expect.objectContaining({
+          unit: "bytes",
+          min: 0.000015,
+          max: 0.000015,
         }),
       })
     );

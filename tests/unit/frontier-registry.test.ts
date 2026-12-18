@@ -201,7 +201,6 @@ const TTS_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [10, "Fish Audio Drama 3", "Fish Audio", 1280],
 ];
 const TTS_UNMAPPED = [
-  "Fish Audio S3 Pro",
   "StepAudio 3 TTS",
   "Sonic 3.6",
   "Simba 3.5",
@@ -2618,6 +2617,14 @@ describe("frontier speech snapshots", () => {
         provider: "wavespeed",
         dotPath: "api.v3.elevenlabs.elevenV4",
         pricingKey: "elevenlabs/eleven-v4",
+      },
+    ]);
+    expect(tts.endpointMap["Fish Audio S3 Pro"]).toEqual([
+      {
+        provider: "machgen",
+        dotPath: "api.v0.generate",
+        modelId: "Fish-S3-Pro",
+        note: "task_type T2S with audio_config.voice_id from the account's Fish Audio voice library (premade voices such as 933563129e564b19a115bedd57b7406a); T2D takes up to 20 audio_config.turns across up to 10 voices. Billed per UTF-8 byte of the spoken text (T2D prepends <|speaker:N|> lines).",
       },
     ]);
     expect(tts.endpointMap["Gemini 3.8 Flash TTS"]).toEqual([
@@ -5320,6 +5327,17 @@ describe("frontier prices", () => {
       max: 0.00004,
     });
     expect(formatFrontierPrice(turboCharacters)).toBe("0.00004 USD/character");
+    const fishBytes = frontierPrice({
+      provider: "machgen",
+      dotPath: "api.v0.generate",
+      modelId: "Fish-S3-Pro",
+    });
+    expect(fishBytes).toMatchObject({
+      unit: "bytes",
+      min: 0.000015,
+      max: 0.000015,
+    });
+    expect(formatFrontierPrice(fishBytes)).toBe("0.000015 USD/byte");
     const seconds = frontierPrice({
       provider: "elevenlabs",
       dotPath: "v1.speechToText",

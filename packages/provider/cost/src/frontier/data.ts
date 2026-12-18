@@ -2652,7 +2652,14 @@ export const FRONTIER = {
         creator: "Fish Audio",
         score: 1337,
         elo: 1337,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "machgen",
+            dotPath: "api.v0.generate",
+            modelId: "Fish-S3-Pro",
+            note: "task_type T2S with audio_config.voice_id from the account's Fish Audio voice library (premade voices such as 933563129e564b19a115bedd57b7406a); T2D takes up to 20 audio_config.turns across up to 10 voices. Billed per UTF-8 byte of the spoken text (T2D prepends <|speaker:N|> lines).",
+          },
+        ],
       },
       {
         rank: 5,

@@ -567,10 +567,69 @@ const speech = (usdPerCharacter: number): PerUnitPricing => ({
   source: { ...pricebookSource, asOf: "2026-12-18" },
 });
 
+const utf8Encoder = new TextEncoder();
+const utf8Bytes = (text: string) => utf8Encoder.encode(text).length;
+
+// Fish Audio speech bills per UTF-8 byte of the text sent to Fish: the T2S
+// prompt, or for T2D each turn prefixed with `<|speaker:N|>` (N per distinct
+// voice_id in first-seen order) and joined by `\n`, matching MachGen's web
+// price estimator. Empty text or missing turn voice_id/text fails closed.
+function speechUtf8Bytes(p: Record<string, unknown>): number | undefined {
+  if (p.task_type === "T2S") {
+    const prompt = asString(p.prompt);
+    if (prompt === undefined || prompt.length === 0) return undefined;
+    return utf8Bytes(prompt);
+  }
+  if (p.task_type === "T2D") {
+    const turns = asObject(p.audio_config)?.turns;
+    if (!Array.isArray(turns) || turns.length === 0) return undefined;
+    const speakers = new Map<string, number>();
+    const lines: string[] = [];
+    for (const turn of turns) {
+      const obj = asObject(turn);
+      const voiceId = asString(obj?.voice_id);
+      const text = asString(obj?.text);
+      if (!voiceId || !text) return undefined;
+      let index = speakers.get(voiceId);
+      if (index === undefined) {
+        index = speakers.size;
+        speakers.set(voiceId, index);
+      }
+      lines.push(`<|speaker:${index}|>${text}`);
+    }
+    return utf8Bytes(lines.join("\n"));
+  }
+  return undefined;
+}
+function speechBytesWarn(p: Record<string, unknown>): string[] {
+  if (p.task_type !== "T2S" && p.task_type !== "T2D")
+    return [
+      `@apicity/cost prices MachGen ${String(p.model)} for T2S, T2D only.`,
+    ];
+  return speechUtf8Bytes(p) === undefined
+    ? [
+        "MachGen bills Fish Audio speech per UTF-8 byte; set the T2S prompt or the voice_id and text of every audio_config.turns entry.",
+      ]
+    : [];
+}
+// Public pricebook, read 2026-12-18 (PER_UTF8_BYTE, task_type null, no
+// discount, generation_credit_percent 0).
+const speechBytes = (usdPerByte: number): PerUnitPricing => ({
+  kind: "perUnit",
+  unit: "bytes",
+  units: speechUtf8Bytes,
+  select: [],
+  rates: { "": usdPerByte },
+  warn: speechBytesWarn,
+  source: { ...pricebookSource, asOf: "2026-12-18" },
+});
+
 export const machgen: Record<string, ModelPricing> = {
   ...machgenImages,
   // 80 micros per character.
   "Eleven-v4": speech(0.00008),
+  // 15 micros per UTF-8 byte.
+  "Fish-S3-Pro": speechBytes(0.000015),
   "MiniMax-H3": {
     kind: "perUnit",
     unit: "seconds",

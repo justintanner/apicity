@@ -75,6 +75,7 @@ const pricebookAsOf: Record<string, string> = {
   "Seedance-2.5-Flash": "2026-11-25",
   "Kling-v4": "2026-12-17",
   "Eleven-v4": "2026-12-18",
+  "Fish-S3-Pro": "2026-12-18",
 };
 
 const estimate = (
@@ -444,6 +445,8 @@ describe("MachGen pricing", () => {
     priced.add("Kling-v4");
     // Priced from the 2026-12-18 pricebook (the Eleven v4 test).
     priced.add("Eleven-v4");
+    // Priced from the 2026-12-18 pricebook (the Fish Audio S3 Pro test).
+    priced.add("Fish-S3-Pro");
     expect(Object.keys(PRICING.machgen).sort()).toEqual([...priced].sort());
     for (const row of evidence.rows.filter((r) => r.unpriced))
       expect(row.unpriced!.length, row.apiModel).toBeGreaterThan(0);
@@ -500,6 +503,69 @@ describe("MachGen pricing", () => {
     expect(speech({ task_type: "T2V", prompt: "Hello." })).toMatchObject({
       usd: 0,
       warnings: ["@apicity/cost prices MachGen Eleven-v4 for T2S, T2D only."],
+    });
+  });
+  it("prices Fish Audio S3 Pro speech per UTF-8 byte at its 2026-12-18 pricebook row", () => {
+    const fixture = JSON.parse(
+      readFileSync(
+        "tests/fixtures/machgen-evidence/machgen-fish-s3-pro-2026-12-18.json",
+        "utf8"
+      )
+    ) as { pricebook: { unit: string; unit_price_micros: number } };
+    expect(fixture.pricebook).toMatchObject({
+      unit: "PER_UTF8_BYTE",
+      unit_price_micros: 15,
+    });
+    const row = PRICING.machgen["Fish-S3-Pro"];
+    expect(row).toMatchObject({ kind: "perUnit", unit: "bytes" });
+    const speech = (payload: Record<string, unknown>) =>
+      computeEstimate({
+        provider: "machgen",
+        payload: { model: "Fish-S3-Pro", ...payload },
+      });
+    const micros = (payload: Record<string, unknown>) =>
+      Math.round(speech(payload).usd * 1e6);
+    const voice = { voice_id: "933563129e564b19a115bedd57b7406a" };
+    // The recorded "Hello." (6 UTF-8 bytes) bills 90 micros (machgen/fish-s3-pro-t2s).
+    expect(
+      micros({ task_type: "T2S", prompt: "Hello.", audio_config: voice })
+    ).toBe(90);
+    // Multibyte characters bill by UTF-8 byte length (7 code points -> 11 bytes).
+    expect(micros({ task_type: "T2S", prompt: "héllo 👋" })).toBe(11 * 15);
+    // T2D bills UTF-8 bytes of `<|speaker:N|>text` lines joined by `\n`; prompt is unused.
+    // "<|speaker:0|>Hi\n<|speaker:1|>Yo\n<|speaker:0|>Ok" = 15 + 1 + 15 + 1 + 15 = 47 bytes.
+    expect(
+      micros({
+        task_type: "T2D",
+        prompt: "ignored",
+        audio_config: {
+          turns: [
+            { voice_id: "a", text: "Hi" },
+            { voice_id: "b", text: "Yo" },
+            { voice_id: "a", text: "Ok" },
+          ],
+        },
+      })
+    ).toBe(47 * 15);
+    expect(speech({ task_type: "T2S", prompt: "" })).toMatchObject({
+      usd: 0,
+      warnings: [
+        "MachGen bills Fish Audio speech per UTF-8 byte; set the T2S prompt or the voice_id and text of every audio_config.turns entry.",
+      ],
+    });
+    expect(
+      speech({ task_type: "T2D", prompt: "", audio_config: {} }).warnings
+    ).toHaveLength(1);
+    expect(
+      speech({
+        task_type: "T2D",
+        prompt: "",
+        audio_config: { turns: [{ voice_id: "a", text: "" }] },
+      }).warnings
+    ).toHaveLength(1);
+    expect(speech({ task_type: "T2V", prompt: "Hello." })).toMatchObject({
+      usd: 0,
+      warnings: ["@apicity/cost prices MachGen Fish-S3-Pro for T2S, T2D only."],
     });
   });
   it("prices Kling 4.0 I2V and R2V at its 2026-12-17 pricebook rows", () => {
@@ -1084,6 +1150,7 @@ describe("MachGen pricing", () => {
       "Seedance-2.5-Flash": "sd2p5flash",
       "Kling-v4": "kling4",
       "Eleven-v4": "elv4",
+      "Fish-S3-Pro": "fishs3p",
     });
     // A model another provider also sells shares its slug; the rest are new.
     const elsewhere = new Set(
@@ -1099,6 +1166,7 @@ describe("MachGen pricing", () => {
       "viduq3pf",
       "pixc1",
       "viduq3",
+      "fishs3p",
     ];
     for (const slug of Object.values(MODEL_SLUGS.machgen))
       expect(elsewhere.has(slug), slug).toBe(!own.includes(slug));

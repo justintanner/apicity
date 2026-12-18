@@ -746,7 +746,7 @@ describe("apicity frontier", () => {
         price: expect.objectContaining({
           unit: "seconds",
           min: 0.068,
-          max: 0.28,
+          max: 0.59,
         }),
       })
     );

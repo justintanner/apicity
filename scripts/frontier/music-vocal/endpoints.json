@@ -1,4 +1,5 @@
 {
+  "Mureka V9.6": [],
   "ACE Music v1": [],
   "Suno v6": [
     {
@@ -90,25 +91,6 @@
       "provider": "fal",
       "dotPath": "elevenlabs.music.v2p5",
       "pricingKey": "elevenlabs/music/v2.5"
-    }
-  ],
-  "Eleven Music v2": [
-    {
-      "provider": "elevenlabs",
-      "dotPath": "v1.music",
-      "modelId": "music_v2",
-      "pricingKey": "music"
-    },
-    {
-      "provider": "fal",
-      "dotPath": "elevenlabs.music.v2",
-      "pricingKey": "elevenlabs/music/v2"
-    },
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.elevenlabs.musicV2",
-      "pricingKey": "elevenlabs/music-v2",
-      "note": "music_length_ms is required (3,000-600,000 ms) and billed $0.75 per started minute."
     }
   ]
 }

@@ -76,25 +76,25 @@ describe("apicity frontier", () => {
       expect(line).toMatch(/\selo$/);
     }
     expect(table).toMatch(
-      /^stt\s+speech-to-text\s+AA-WER v2\.2\s+2026-12-11\s+4\/10\s+wer \(%\)$/m
+      /^stt\s+speech-to-text\s+AA-WER v2\.2\s+2026-12-18\s+4\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
-      /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+2026-12-11\s+3\/10\s+wer \(%\)$/m
+      /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+2026-12-18\s+3\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
-      /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+2026-12-11\s+6\/10\s+elo$/m
+      /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+2026-12-18\s+5\/10\s+elo$/m
     );
     expect(table).toMatch(
-      /^tts-clone\s+text-to-speech-controlled-voice\s+AA-Speech-Arena Controlled Voice\s+2026-12-11\s+6\/10\s+elo$/m
+      /^tts-clone\s+text-to-speech-controlled-voice\s+AA-Speech-Arena Controlled Voice\s+2026-12-18\s+4\/10\s+elo$/m
     );
     expect(table).toMatch(
-      /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+2026-12-11\s+6\/10\s+index$/m
+      /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+2026-12-18\s+4\/9\s+index$/m
     );
     expect(table).toMatch(
-      /^music-vocal\s+music-generation-vocal\s+AA-Music-Vocal v1\.1\s+2026-12-11\s+8\/10\s+elo$/m
+      /^music-vocal\s+music-generation-vocal\s+AA-Music-Vocal v1\.1\s+2026-12-18\s+7\/10\s+elo$/m
     );
     expect(table).toMatch(
-      /^music-instrumental\s+music-generation-instrumental\s+AA-Music-Instrumental v1\.1\s+2026-12-11\s+9\/10\s+elo$/m
+      /^music-instrumental\s+music-generation-instrumental\s+AA-Music-Instrumental v1\.1\s+2026-12-18\s+8\/10\s+elo$/m
     );
     expect(table).not.toContain("present");
   });
@@ -136,7 +136,7 @@ describe("apicity frontier", () => {
       },
     });
     expect(envelope.data.find((row) => row.type === "s2s")).toMatchObject({
-      models: "6/10",
+      models: "4/9",
       metric: { key: "index", label: "Index", higherIsBetter: true },
     });
   });
@@ -166,28 +166,28 @@ describe("apicity frontier", () => {
     );
     expect(table).not.toContain("no data yet");
     expect(table).toMatch(
-      /^1\s+Fun-Realtime-ASR-preview\s+1\.73%\s+alibaba\s+apiWs\.v1\.inference \(websocket\)\s+fun-asr-realtime\s+0\.00009 USD\/s\s+no$/m
+      /^1\s+Fun-Realtime-ASR-preview\s+1\.67%\s+alibaba\s+apiWs\.v1\.inference \(websocket\)\s+fun-asr-realtime\s+0\.00009 USD\/s\s+no$/m
     );
     expect(table).toMatch(
-      /^3\s+Scribe v3\s+1\.95%\s+elevenlabs\s+v1\.speechToText\s+scribe_v3\s+0\.0000555556 USD\/s\s+no$/m
+      /^2\s+Scribe v3\s+1\.87%\s+elevenlabs\s+v1\.speechToText\s+scribe_v3\s+0\.0000555556 USD\/s\s+no$/m
     );
     expect(table).toMatch(
-      /^3\s+Scribe v3\s+1\.95%\s+wavespeed\s+api\.v3\.elevenlabs\.scribeV3\s+-\s+0\.0001666667-0\.0002 USD\/s\s+no$/m
+      /^2\s+Scribe v3\s+1\.87%\s+wavespeed\s+api\.v3\.elevenlabs\.scribeV3\s+-\s+0\.0001666667-0\.0002 USD\/s\s+no$/m
     );
     expect(table).toMatch(
-      /^8\s+Scribe v2\s+2\.18%\s+elevenlabs\s+v1\.speechToText\s+scribe_v2\s+0\.0000555556 USD\/s\s+no$/m
+      /^9\s+Scribe v2\s+2\.11%\s+elevenlabs\s+v1\.speechToText\s+scribe_v2\s+0\.0000555556 USD\/s\s+no$/m
     );
     expect(table).toMatch(
-      /^8\s+Scribe v2\s+2\.18%\s+fal\s+falAi\.elevenlabs\.speechToText\.scribeV2\s+-\s+0\.0001333333-0\.0001733333 USD\/s\s+no$/m
+      /^9\s+Scribe v2\s+2\.11%\s+fal\s+falAi\.elevenlabs\.speechToText\.scribeV2\s+-\s+0\.0001333333-0\.0001733333 USD\/s\s+no$/m
     );
     expect(table).toMatch(
-      /^8\s+Scribe v2\s+2\.18%\s+wavespeed\s+api\.v3\.elevenlabs\.scribeV2\s+-\s+0\.0001666667-0\.0002 USD\/s\s+no$/m
+      /^9\s+Scribe v2\s+2\.11%\s+wavespeed\s+api\.v3\.elevenlabs\.scribeV2\s+-\s+0\.0001666667-0\.0002 USD\/s\s+no$/m
     );
     expect(table).toMatch(
-      /^9\s+Gemini Transcribe 1\s+2\.18%\s+google\s+v1\.projects\.locations\.publishers\.google\.models\.generateContent\s+gemini-transcribe-1\s+-\s+no$/m
+      /^10\s+Gemini Transcribe 1\s+2\.14%\s+google\s+v1\.projects\.locations\.publishers\.google\.models\.generateContent\s+gemini-transcribe-1\s+-\s+no$/m
     );
     expect(table).toContain(
-      "not yet in apicity: MAI-Transcribe-2.5, Xing Audio ASR, MAI-Transcribe-2, Zoom Scribe V2.1 Pro, Voxtral Small Transcribe 3, Voxtral Mini Transcribe 3"
+      "not yet in apicity: MAI-Transcribe-2.5, Xing Audio ASR, Voxtral Small Transcribe 3, MAI-Transcribe-2, Zoom Scribe V2.1 Pro, Voxtral Mini Transcribe 3"
     );
 
     const json = capture();
@@ -221,7 +221,7 @@ describe("apicity frontier", () => {
     expect(envelope.data[0]).toMatchObject({
       rank: 1,
       model: "Fun-Realtime-ASR-preview",
-      score: 1.73,
+      score: 1.67,
       provider: "alibaba",
       dotPath: "apiWs.v1.inference",
       modelId: "fun-asr-realtime",
@@ -229,9 +229,9 @@ describe("apicity frontier", () => {
       price: expect.objectContaining({ unit: "seconds" }),
     });
     expect(envelope.data[1]).toMatchObject({
-      rank: 3,
+      rank: 2,
       model: "Scribe v3",
-      score: 1.95,
+      score: 1.87,
       provider: "elevenlabs",
       dotPath: "v1.speechToText",
       modelId: "scribe_v3",
@@ -242,9 +242,9 @@ describe("apicity frontier", () => {
       }),
     });
     expect(envelope.data[2]).toMatchObject({
-      rank: 3,
+      rank: 2,
       model: "Scribe v3",
-      score: 1.95,
+      score: 1.87,
       provider: "wavespeed",
       dotPath: "api.v3.elevenlabs.scribeV3",
       modelId: "-",
@@ -255,27 +255,27 @@ describe("apicity frontier", () => {
       }),
     });
     expect(envelope.data[3]).toMatchObject({
-      rank: 8,
+      rank: 9,
       model: "Scribe v2",
-      score: 2.18,
+      score: 2.11,
       provider: "elevenlabs",
       dotPath: "v1.speechToText",
       modelId: "scribe_v2",
       price: expect.objectContaining({ unit: "seconds" }),
     });
     expect(envelope.data[4]).toMatchObject({
-      rank: 8,
+      rank: 9,
       model: "Scribe v2",
-      score: 2.18,
+      score: 2.11,
       provider: "fal",
       dotPath: "falAi.elevenlabs.speechToText.scribeV2",
       modelId: "-",
       price: expect.objectContaining({ unit: "seconds" }),
     });
     expect(envelope.data[5]).toMatchObject({
-      rank: 8,
+      rank: 9,
       model: "Scribe v2",
-      score: 2.18,
+      score: 2.11,
       provider: "wavespeed",
       dotPath: "api.v3.elevenlabs.scribeV2",
       modelId: "-",
@@ -286,9 +286,9 @@ describe("apicity frontier", () => {
       }),
     });
     expect(envelope.data[6]).toMatchObject({
-      rank: 9,
+      rank: 10,
       model: "Gemini Transcribe 1",
-      score: 2.18,
+      score: 2.14,
       provider: "google",
       dotPath: "v1.projects.locations.publishers.google.models.generateContent",
       modelId: "gemini-transcribe-1",
@@ -320,16 +320,16 @@ describe("apicity frontier", () => {
     );
     expect(text).not.toContain("no data yet");
     expect(text).toMatch(
-      /^3\s+Gemini Transcribe Live 1\s+2\.58%\s+google\s+google\.cloud\.aiplatform\.v1\.llmBidiService\.bidiGenerateContent \(websocket\)\s+gemini-transcribe-live-1\s+-\s+no$/m
+      /^4\s+Gemini Transcribe Live 1\s+2\.43%\s+google\s+google\.cloud\.aiplatform\.v1\.llmBidiService\.bidiGenerateContent \(websocket\)\s+gemini-transcribe-live-1\s+-\s+no$/m
     );
     expect(text).toMatch(
-      /^4\s+Grok Voice Transcribe 2\.0 \(Streaming\)\s+2\.73%\s+xai\s+v1\.stt \(websocket\)\s+grok-voice-transcribe-2\.0\s+0\.0000555556 USD\/s\s+no$/m
+      /^5\s+Grok Voice Transcribe 2\.0 \(Streaming\)\s+2\.54%\s+xai\s+v1\.stt \(websocket\)\s+grok-voice-transcribe-2\.0\s+0\.0000555556 USD\/s\s+no$/m
     );
     expect(text).toMatch(
-      /^5\s+ElevenLabs Scribe v3 Live\s+2\.86%\s+elevenlabs\s+v1\.speechToText\.realtime \(websocket\)\s+scribe_v3_live\s+0\.0000611111 USD\/s\s+no$/m
+      /^6\s+ElevenLabs Scribe v3 Live\s+2\.66%\s+elevenlabs\s+v1\.speechToText\.realtime \(websocket\)\s+scribe_v3_live\s+0\.0000611111 USD\/s\s+no$/m
     );
     expect(text).toContain(
-      "not yet in apicity: Zoom Scribe V2.1 Pro Live, MAI-Transcribe-2-Streaming, Rumble-2 Realtime, Muse Voice Transcribe, Cartesia Ink Preview (external endpoints), Cartesia Ink-2 (external endpoints), Cartesia Ink Preview (semantic endpoints)"
+      "not yet in apicity: Qwen Audio 3.1 ASR Flash Message, Zoom Scribe V2.1 Pro Live, MAI-Transcribe-2-Streaming, Gemini 3.5 Transcribe Live, Rumble-2 Realtime, Muse Voice Transcribe, Cartesia Ink Preview (external endpoints)"
     );
     expect(text).toContain(
       "Gemini Transcribe Live 1: WebSocket-only: open the session with connectGoogleBidiGenerateContent from @apicity/google/realtime"
@@ -352,9 +352,9 @@ describe("apicity frontier", () => {
       (JSON.parse(json.out.join("\n")) as { data: unknown[] }).data
     ).toMatchObject([
       {
-        rank: 3,
+        rank: 4,
         model: "Gemini Transcribe Live 1",
-        score: 2.58,
+        score: 2.43,
         metric: "wer",
         provider: "google",
         dotPath:
@@ -364,9 +364,9 @@ describe("apicity frontier", () => {
         transport: "websocket",
       },
       {
-        rank: 4,
+        rank: 5,
         model: "Grok Voice Transcribe 2.0 (Streaming)",
-        score: 2.73,
+        score: 2.54,
         metric: "wer",
         provider: "xai",
         dotPath: "v1.stt",
@@ -381,9 +381,9 @@ describe("apicity frontier", () => {
         transport: "websocket",
       },
       {
-        rank: 5,
+        rank: 6,
         model: "ElevenLabs Scribe v3 Live",
-        score: 2.86,
+        score: 2.66,
         metric: "wer",
         provider: "elevenlabs",
         dotPath: "v1.speechToText.realtime",
@@ -425,30 +425,25 @@ describe("apicity frontier", () => {
     );
     expect(table).not.toContain("no data yet");
     expect(table).toMatch(
-      /^3\s+Grok Voice 3\.0\s+85\.5\s+xai\s+v1\.realtime\.clientSecrets \(websocket\)\s+grok-voice-3\.0\s+0\.0013333333 USD\/s\s+no$/m
+      /^5\s+Grok Voice 3\.0\s+85\.5\s+xai\s+v1\.realtime\.clientSecrets \(websocket\)\s+grok-voice-3\.0\s+0\.0013333333 USD\/s\s+no$/m
     );
     expect(table).toMatch(
-      /^3\s+Grok Voice 3\.0\s+85\.5\s+fal\s+xai\.grokVoice\s+-\s+dynamic\s+no$/m
+      /^5\s+Grok Voice 3\.0\s+85\.5\s+fal\s+xai\.grokVoice\s+-\s+dynamic\s+no$/m
     );
     expect(table).toMatch(
-      /^5\s+GPT-Live-1 \(Astra, medium\)\s+83\.3\s+openai\s+v1\.live\.sessions \(websocket\)\s+gpt-live-1\s+0\.0008333333 USD\/s\s+no$/m
+      /^7\s+GPT-Live-1 \(Astra, medium\)\s+83\.6\s+openai\s+v1\.live\.sessions \(websocket\)\s+gpt-live-1\s+0\.0008333333 USD\/s\s+no$/m
     );
     expect(table).toMatch(
-      /^6\s+GPT-Live-1 \(Sol, low\)\s+82\.5\s+openai\s+v1\.live\.sessions \(websocket\)\s+gpt-live-1\s+0\.0008333333 USD\/s\s+no$/m
+      /^8\s+Eleven Realtime v1 Max\s+80\.2\s+elevenlabs\s+v1\.convai\.realtime\.clientSecrets \(websocket\)\s+eleven_realtime_v1_max\s+0\.0013333333 USD\/s\s+no$/m
     );
     expect(table).toMatch(
-      /^7\s+Eleven Realtime v1 Max\s+80\.1\s+elevenlabs\s+v1\.convai\.realtime\.clientSecrets \(websocket\)\s+eleven_realtime_v1_max\s+0\.0013333333 USD\/s\s+no$/m
+      /^9\s+Qwen Audio 3\.0 Realtime Plus\s+75\.5\s+alibaba\s+apiWs\.v1\.realtime \(websocket\)\s+qwen-audio-3\.0-realtime-plus\s+-\s+no$/m
     );
-    expect(table).toMatch(
-      /^9\s+Gemini 3\.8 Live\s+76\.0\s+google\s+google\.cloud\.aiplatform\.v1\.llmBidiService\.bidiGenerateContent \(websocket\)\s+gemini-3\.8-live\s+-\s+no$/m
-    );
-    expect(table).toMatch(
-      /^10\s+Qwen Audio 3\.0 Realtime Plus\s+75\.7\s+alibaba\s+apiWs\.v1\.realtime \(websocket\)\s+qwen-audio-3\.0-realtime-plus\s+-\s+no$/m
-    );
+    expect(table).not.toContain("GPT-Live-1 (Sol, low)");
+    expect(table).not.toContain("Gemini 3.8 Live");
     expect(table).toContain(
-      "not yet in apicity: Phonic 1.1 (High), Phonic 1 (High), Gemini 4 Live (High), Gemini 3.8 Live Extended Thinking (High)"
+      "not yet in apicity: Gemini Live Duplex 1 (Medium), Phonic 1.1 (High), Muse Realtime Voice, Gemini 4 Live (High), Realtime1-Mini"
     );
-    expect(table).toContain("connectGoogleBidiGenerateContent");
     expect(table).toContain("connectAlibabaRealtime");
     expect(table).toContain("connectXaiRealtime");
     expect(table).toContain("connectElevenLabsRealtime");
@@ -479,22 +474,20 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(7);
+    expect(envelope.data).toHaveLength(5);
     for (const row of envelope.data) {
       expect(row.metric).toBe("index");
       expect(row).not.toHaveProperty("elo");
     }
     expect(envelope.data.map((row) => [row.rank, row.score])).toEqual([
-      [3, 85.5],
-      [3, 85.5],
-      [5, 83.3],
-      [6, 82.5],
-      [7, 80.1],
-      [9, 76],
-      [10, 75.7],
+      [5, 85.5],
+      [5, 85.5],
+      [7, 83.6],
+      [8, 80.2],
+      [9, 75.5],
     ]);
     expect(envelope.data[0]).toMatchObject({
-      rank: 3,
+      rank: 5,
       model: "Grok Voice 3.0",
       provider: "xai",
       dotPath: "v1.realtime.clientSecrets",
@@ -508,7 +501,7 @@ describe("apicity frontier", () => {
     });
     expect(envelope.data[0].note).toContain("connectXaiRealtime");
     expect(envelope.data[1]).toMatchObject({
-      rank: 3,
+      rank: 5,
       model: "Grok Voice 3.0",
       provider: "fal",
       dotPath: "xai.grokVoice",
@@ -517,52 +510,39 @@ describe("apicity frontier", () => {
     });
     expect(envelope.data[1]).not.toHaveProperty("transport");
     expect(envelope.data[1].note).toContain("One-shot HTTP turn");
-    for (const [index, backend] of [
-      [2, "gpt-6.2-astra"],
-      [3, "gpt-6.2-sol"],
-    ] as const) {
-      expect(envelope.data[index]).toMatchObject({
-        provider: "openai",
-        dotPath: "v1.live.sessions",
-        modelId: "gpt-live-1",
-        transport: "websocket",
-        price: { unit: "seconds", min: 0.0008333333, max: 0.0008333333 },
-      });
-      expect(envelope.data[index].note).toContain(`"${backend}"`);
-    }
-    expect(envelope.data[4]).toMatchObject({
+    expect(envelope.data[2]).toMatchObject({
       rank: 7,
+      model: "GPT-Live-1 (Astra, medium)",
+      score: 83.6,
+      provider: "openai",
+      dotPath: "v1.live.sessions",
+      modelId: "gpt-live-1",
+      transport: "websocket",
+      price: { unit: "seconds", min: 0.0008333333, max: 0.0008333333 },
+    });
+    expect(envelope.data[2].note).toContain('"gpt-6.2-astra"');
+    expect(envelope.data[3]).toMatchObject({
+      rank: 8,
       model: "Eleven Realtime v1 Max",
-      score: 80.1,
+      score: 80.2,
       provider: "elevenlabs",
       dotPath: "v1.convai.realtime.clientSecrets",
       modelId: "eleven_realtime_v1_max",
       transport: "websocket",
       price: { unit: "seconds", min: 0.0013333333, max: 0.0013333333 },
     });
-    expect(envelope.data[4].note).toContain("connectElevenLabsRealtime");
-    expect(envelope.data[5]).toMatchObject({
+    expect(envelope.data[3].note).toContain("connectElevenLabsRealtime");
+    expect(envelope.data[4]).toMatchObject({
       rank: 9,
-      model: "Gemini 3.8 Live",
-      score: 76,
-      provider: "google",
-      dotPath: "google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent",
-      modelId: "gemini-3.8-live",
-      transport: "websocket",
-      price: null,
-    });
-    expect(envelope.data[5].note).toContain("connectGoogleBidiGenerateContent");
-    expect(envelope.data[6]).toMatchObject({
-      rank: 10,
       model: "Qwen Audio 3.0 Realtime Plus",
-      score: 75.7,
+      score: 75.5,
       provider: "alibaba",
       dotPath: "apiWs.v1.realtime",
       modelId: "qwen-audio-3.0-realtime-plus",
       transport: "websocket",
       price: null,
     });
-    expect(envelope.data[6].note).toContain("connectAlibabaRealtime");
+    expect(envelope.data[4].note).toContain("connectAlibabaRealtime");
   });
 
   it("keeps elo and adds score and metric to Elo board rows", async () => {
@@ -844,55 +824,53 @@ describe("apicity frontier", () => {
       /^rank\s+model\s+elo\s+provider\s+dotPath\s+modelId\s+price\s+configured$/
     );
     expect(table).toMatch(
-      /^1\s+Qwen-Audio-3\.1-TTS-Plus\s+1355\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-3\.1-tts-plus\s+0\.00003 USD\/character/m
+      /^1\s+Qwen-Audio-3\.1-TTS-Plus\s+1360\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-3\.1-tts-plus\s+0\.00003 USD\/character/m
     );
     expect(table).toMatch(
-      /^2\s+Eleven v4 Turbo\s+1346\s+fal\s+elevenlabs\.tts\.elevenV4Turbo\s+-\s+0\.00004 USD\/character/m
+      /^2\s+Eleven v4 Turbo\s+1345\s+fal\s+elevenlabs\.tts\.elevenV4Turbo\s+-\s+0\.00004 USD\/character/m
     );
     expect(table).toMatch(
-      /^2\s+Eleven v4 Turbo\s+1346\s+elevenlabs\s+v1\.textToSpeech\s+eleven_v4_turbo\s+0\.00004 USD\/character/m
+      /^2\s+Eleven v4 Turbo\s+1345\s+elevenlabs\s+v1\.textToSpeech\s+eleven_v4_turbo\s+0\.00004 USD\/character/m
     );
     expect(table).toMatch(
-      /^2\s+Eleven v4 Turbo\s+1346\s+kie\s+api\.v1\.jobs\.createTask\s+elevenlabs\/text-to-speech-v4-turbo\s+0\.000028 USD\/character/m
+      /^2\s+Eleven v4 Turbo\s+1345\s+kie\s+api\.v1\.jobs\.createTask\s+elevenlabs\/text-to-speech-v4-turbo\s+0\.000028 USD\/character/m
     );
     expect(table).toMatch(
-      /^2\s+Eleven v4 Turbo\s+1346\s+wavespeed\s+api\.v3\.elevenlabs\.elevenV4Turbo\s+-\s+0\.00004 USD\/character/m
+      /^2\s+Eleven v4 Turbo\s+1345\s+wavespeed\s+api\.v3\.elevenlabs\.elevenV4Turbo\s+-\s+0\.00004 USD\/character/m
     );
     expect(table).toMatch(
-      /^3\s+Eleven v4\s+1341\s+fal\s+elevenlabs\.tts\.elevenV4\s+-\s+0\.00008 USD\/character/m
+      /^3\s+Fish Audio S3 Pro\s+1342\s+machgen\s+api\.v0\.generate\s+Fish-S3-Pro\s+0\.000015 USD\/byte/m
     );
     expect(table).toMatch(
-      /^3\s+Eleven v4\s+1341\s+elevenlabs\s+v1\.textToSpeech\s+eleven_v4\s+0\.00008 USD\/character/m
+      /^4\s+Eleven v4\s+1342\s+fal\s+elevenlabs\.tts\.elevenV4\s+-\s+0\.00008 USD\/character/m
     );
     expect(table).toMatch(
-      /^3\s+Eleven v4\s+1341\s+kie\s+api\.v1\.jobs\.createTask\s+elevenlabs\/text-to-speech-v4\s+0\.000056 USD\/character/m
+      /^4\s+Eleven v4\s+1342\s+elevenlabs\s+v1\.textToSpeech\s+eleven_v4\s+0\.00008 USD\/character/m
     );
     expect(table).toMatch(
-      /^3\s+Eleven v4\s+1341\s+machgen\s+api\.v0\.generate\s+Eleven-v4\s+0\.00008 USD\/character/m
+      /^4\s+Eleven v4\s+1342\s+kie\s+api\.v1\.jobs\.createTask\s+elevenlabs\/text-to-speech-v4\s+0\.000056 USD\/character/m
     );
     expect(table).toMatch(
-      /^3\s+Eleven v4\s+1341\s+wavespeed\s+api\.v3\.elevenlabs\.elevenV4\s+-\s+0\.00008 USD\/character/m
+      /^4\s+Eleven v4\s+1342\s+machgen\s+api\.v0\.generate\s+Eleven-v4\s+0\.00008 USD\/character/m
     );
     expect(table).toMatch(
-      /^4\s+Fish Audio S3 Pro\s+1337\s+machgen\s+api\.v0\.generate\s+Fish-S3-Pro\s+0\.000015 USD\/byte/m
+      /^4\s+Eleven v4\s+1342\s+wavespeed\s+api\.v3\.elevenlabs\.elevenV4\s+-\s+0\.00008 USD\/character/m
     );
     expect(table).toMatch(
-      /^8\s+Gemini 3\.8 Flash TTS\s+1286\s+fal\s+google\.gemini3p8FlashTts\s+-\s+0\.000045 USD\/character/m
+      /^9\s+Gemini 3\.8 Flash TTS\s+1287\s+fal\s+google\.gemini3p8FlashTts\s+-\s+0\.000045 USD\/character/m
     );
     expect(table).toMatch(
-      /^8\s+Gemini 3\.8 Flash TTS\s+1286\s+kie\s+api\.v1\.jobs\.createTask\s+google\/gemini-3-8-flash-tts\s+-\s+yes$/m
+      /^9\s+Gemini 3\.8 Flash TTS\s+1287\s+kie\s+api\.v1\.jobs\.createTask\s+google\/gemini-3-8-flash-tts\s+-\s+yes$/m
     );
     expect(table).toMatch(
-      /^8\s+Gemini 3\.8 Flash TTS\s+1286\s+google\s+v1\.projects\.locations\.global\.publishers\.google\.models\.generateContent\s+gemini-3\.8-flash-tts\s+-\s+no$/m
+      /^9\s+Gemini 3\.8 Flash TTS\s+1287\s+google\s+v1\.projects\.locations\.global\.publishers\.google\.models\.generateContent\s+gemini-3\.8-flash-tts\s+-\s+no$/m
     );
     expect(table).toMatch(
-      /^8\s+Gemini 3\.8 Flash TTS\s+1286\s+wavespeed\s+api\.v3\.google\.gemini3p8Flash\.textToSpeech\s+-\s+0\.00005 USD\/character/m
+      /^9\s+Gemini 3\.8 Flash TTS\s+1287\s+wavespeed\s+api\.v3\.google\.gemini3p8Flash\.textToSpeech\s+-\s+0\.00005 USD\/character/m
     );
-    expect(table).toMatch(
-      /^10\s+Fish Audio Drama 3\s+1280\s+machgen\s+api\.v0\.generate\s+Fish-Drama-3\s+0\.00005 USD\/byte/m
-    );
+    expect(table).not.toContain("Fish Audio Drama 3");
     expect(table).toContain(
-      "not yet in apicity: StepAudio 3 TTS, Sonic 3.6, Simba 3.5, Lightning V3.1 Pro (Oct 2026)"
+      "not yet in apicity: StepAudio 3 TTS, MOSS-TTS-2.0-Pro-Preview, Simba 3.5, Sonic 3.6, Lightning V3.1 Pro (Oct 2026)"
     );
 
     const json = capture();
@@ -918,14 +896,13 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(17);
+    expect(envelope.data).toHaveLength(16);
     expect([...new Set(envelope.data.map((row) => row.model))]).toEqual([
       "Qwen-Audio-3.1-TTS-Plus",
       "Eleven v4 Turbo",
-      "Eleven v4",
       "Fish Audio S3 Pro",
+      "Eleven v4",
       "Gemini 3.8 Flash TTS",
-      "Fish Audio Drama 3",
     ]);
     for (const row of envelope.data) {
       expect(row.metric).toBe("elo");
@@ -935,7 +912,7 @@ describe("apicity frontier", () => {
       expect.objectContaining({
         rank: 1,
         model: "Qwen-Audio-3.1-TTS-Plus",
-        elo: 1355,
+        elo: 1360,
         provider: "alibaba",
         dotPath: "api.v1.services.audio.tts.speechSynthesizer",
         modelId: "qwen-audio-3.1-tts-plus",
@@ -950,7 +927,7 @@ describe("apicity frontier", () => {
       expect.objectContaining({
         rank: 1,
         model: "Qwen-Audio-3.1-TTS-Plus",
-        elo: 1355,
+        elo: 1360,
         provider: "fal",
         dotPath: "alibaba.qwenAudio3p1Tts.plus",
         price: expect.objectContaining({
@@ -964,7 +941,7 @@ describe("apicity frontier", () => {
       expect.objectContaining({
         rank: 2,
         model: "Eleven v4 Turbo",
-        elo: 1346,
+        elo: 1345,
         provider: "fal",
         dotPath: "elevenlabs.tts.elevenV4Turbo",
         price: expect.objectContaining({
@@ -978,7 +955,7 @@ describe("apicity frontier", () => {
       expect.objectContaining({
         rank: 2,
         model: "Eleven v4 Turbo",
-        elo: 1346,
+        elo: 1345,
         provider: "elevenlabs",
         dotPath: "v1.textToSpeech",
         modelId: "eleven_v4_turbo",
@@ -993,7 +970,7 @@ describe("apicity frontier", () => {
       expect.objectContaining({
         rank: 2,
         model: "Eleven v4 Turbo",
-        elo: 1346,
+        elo: 1345,
         provider: "kie",
         dotPath: "api.v1.jobs.createTask",
         modelId: "elevenlabs/text-to-speech-v4-turbo",
@@ -1008,7 +985,7 @@ describe("apicity frontier", () => {
       expect.objectContaining({
         rank: 2,
         model: "Eleven v4 Turbo",
-        elo: 1346,
+        elo: 1345,
         provider: "wavespeed",
         dotPath: "api.v3.elevenlabs.elevenV4Turbo",
         price: expect.objectContaining({
@@ -1021,52 +998,8 @@ describe("apicity frontier", () => {
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
         rank: 3,
-        model: "Eleven v4",
-        elo: 1341,
-        provider: "elevenlabs",
-        dotPath: "v1.textToSpeech",
-        modelId: "eleven_v4",
-        price: expect.objectContaining({
-          unit: "characters",
-          min: 0.00008,
-          max: 0.00008,
-        }),
-      })
-    );
-    expect(envelope.data).toContainEqual(
-      expect.objectContaining({
-        rank: 3,
-        model: "Eleven v4",
-        elo: 1341,
-        provider: "kie",
-        dotPath: "api.v1.jobs.createTask",
-        modelId: "elevenlabs/text-to-speech-v4",
-        price: expect.objectContaining({
-          unit: "characters",
-          min: 0.000056,
-          max: 0.000056,
-        }),
-      })
-    );
-    expect(envelope.data).toContainEqual(
-      expect.objectContaining({
-        rank: 3,
-        model: "Eleven v4",
-        elo: 1341,
-        provider: "wavespeed",
-        dotPath: "api.v3.elevenlabs.elevenV4",
-        price: expect.objectContaining({
-          unit: "characters",
-          min: 0.00008,
-          max: 0.00008,
-        }),
-      })
-    );
-    expect(envelope.data).toContainEqual(
-      expect.objectContaining({
-        rank: 4,
         model: "Fish Audio S3 Pro",
-        elo: 1337,
+        elo: 1342,
         provider: "machgen",
         dotPath: "api.v0.generate",
         modelId: "Fish-S3-Pro",
@@ -1079,24 +1012,53 @@ describe("apicity frontier", () => {
     );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 10,
-        model: "Fish Audio Drama 3",
-        elo: 1280,
-        provider: "machgen",
-        dotPath: "api.v0.generate",
-        modelId: "Fish-Drama-3",
+        rank: 4,
+        model: "Eleven v4",
+        elo: 1342,
+        provider: "elevenlabs",
+        dotPath: "v1.textToSpeech",
+        modelId: "eleven_v4",
         price: expect.objectContaining({
-          unit: "bytes",
-          min: 0.00005,
-          max: 0.00005,
+          unit: "characters",
+          min: 0.00008,
+          max: 0.00008,
         }),
       })
     );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 8,
+        rank: 4,
+        model: "Eleven v4",
+        elo: 1342,
+        provider: "kie",
+        dotPath: "api.v1.jobs.createTask",
+        modelId: "elevenlabs/text-to-speech-v4",
+        price: expect.objectContaining({
+          unit: "characters",
+          min: 0.000056,
+          max: 0.000056,
+        }),
+      })
+    );
+    expect(envelope.data).toContainEqual(
+      expect.objectContaining({
+        rank: 4,
+        model: "Eleven v4",
+        elo: 1342,
+        provider: "wavespeed",
+        dotPath: "api.v3.elevenlabs.elevenV4",
+        price: expect.objectContaining({
+          unit: "characters",
+          min: 0.00008,
+          max: 0.00008,
+        }),
+      })
+    );
+    expect(envelope.data).toContainEqual(
+      expect.objectContaining({
+        rank: 9,
         model: "Gemini 3.8 Flash TTS",
-        elo: 1286,
+        elo: 1287,
         provider: "kie",
         dotPath: "api.v1.jobs.createTask",
         modelId: "google/gemini-3-8-flash-tts",
@@ -1105,9 +1067,9 @@ describe("apicity frontier", () => {
     );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 8,
+        rank: 9,
         model: "Gemini 3.8 Flash TTS",
-        elo: 1286,
+        elo: 1287,
         provider: "wavespeed",
         dotPath: "api.v3.google.gemini3p8Flash.textToSpeech",
         price: expect.objectContaining({
@@ -1143,31 +1105,26 @@ describe("apicity frontier", () => {
       /^rank\s+model\s+elo\s+provider\s+dotPath\s+modelId\s+price\s+configured$/
     );
     expect(table).toMatch(
-      /^1\s+Qwen-Audio-3\.1-TTS-Plus\s+1214\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-3\.1-tts-plus\s+0\.00003 USD\/character/m
+      /^3\s+Qwen-Audio-3\.1-TTS-Plus\s+1217\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-3\.1-tts-plus\s+0\.00003 USD\/character/m
     );
     expect(table).toMatch(
-      /^3\s+HeyGen Voice\s+1187\s+fal\s+heygen\.heygenVoice\s+-\s+0\.00003 USD\/character/m
+      /^5\s+HeyGen Voice\s+1189\s+fal\s+heygen\.heygenVoice\s+-\s+0\.00003 USD\/character/m
     );
     expect(table).toMatch(
-      /^3\s+HeyGen Voice\s+1187\s+wavespeed\s+api\.v3\.heygen\.voice\s+-\s+0\.000035 USD\/character/m
+      /^5\s+HeyGen Voice\s+1189\s+wavespeed\s+api\.v3\.heygen\.voice\s+-\s+0\.000035 USD\/character/m
     );
     expect(table).toMatch(
-      /^4\s+HeyGen Voice Turbo\s+1184\s+fal\s+heygen\.heygenVoice\.turbo\s+-\s+0\.000004 USD\/character/m
+      /^6\s+HeyGen Voice Turbo\s+1189\s+fal\s+heygen\.heygenVoice\.turbo\s+-\s+0\.000004 USD\/character/m
     );
     expect(table).toMatch(
-      /^4\s+HeyGen Voice Turbo\s+1184\s+wavespeed\s+api\.v3\.heygen\.voice\.turbo\s+-\s+0\.000005 USD\/character/m
+      /^6\s+HeyGen Voice Turbo\s+1189\s+wavespeed\s+api\.v3\.heygen\.voice\.turbo\s+-\s+0\.000005 USD\/character/m
     );
     expect(table).toMatch(
-      /^5\s+Qwen-Audio-3\.1-TTS-Flash\s+1183\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-3\.1-tts-flash\s+-/m
+      /^7\s+Qwen-Audio-3\.1-TTS-Flash\s+1188\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-3\.1-tts-flash\s+-/m
     );
-    expect(table).toMatch(
-      /^8\s+Eleven v4\s+1157\s+elevenlabs\s+v1\.textToSpeech\s+eleven_v4\s+0\.00008 USD\/character/m
-    );
-    expect(table).toMatch(
-      /^10\s+Eleven v4 Turbo\s+1156\s+elevenlabs\s+v1\.textToSpeech\s+eleven_v4_turbo\s+0\.00004 USD\/character/m
-    );
+    expect(table).not.toContain("Eleven v4");
     expect(table).toContain(
-      "not yet in apicity: Seed TTS 3.0, Simba 3.5, Fish Audio S3 Pro, Sonic 3.6"
+      "not yet in apicity: QwenAudio4-TTS-Preview, MOSS-TTS-2.0-Pro-Preview, Seed TTS 3.0, Simba 3.5, Fish Audio S3 Pro, Sonic 3.6"
     );
 
     const canonicalJson = capture();
@@ -1202,7 +1159,7 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(8);
+    expect(envelope.data).toHaveLength(6);
     expect(envelope.data.map((row) => row.model)).toEqual([
       "Qwen-Audio-3.1-TTS-Plus",
       "HeyGen Voice",
@@ -1210,8 +1167,6 @@ describe("apicity frontier", () => {
       "HeyGen Voice Turbo",
       "HeyGen Voice Turbo",
       "Qwen-Audio-3.1-TTS-Flash",
-      "Eleven v4",
-      "Eleven v4 Turbo",
     ]);
     for (const row of envelope.data) {
       expect(row.metric).toBe("elo");
@@ -1219,9 +1174,9 @@ describe("apicity frontier", () => {
       expect(row.note).toBeTruthy();
     }
     expect(envelope.data[0]).toMatchObject({
-      rank: 1,
+      rank: 3,
       model: "Qwen-Audio-3.1-TTS-Plus",
-      elo: 1214,
+      elo: 1217,
       provider: "alibaba",
       dotPath: "api.v1.services.audio.tts.speechSynthesizer",
       modelId: "qwen-audio-3.1-tts-plus",
@@ -1232,9 +1187,9 @@ describe("apicity frontier", () => {
       }),
     });
     expect(envelope.data[1]).toMatchObject({
-      rank: 3,
+      rank: 5,
       model: "HeyGen Voice",
-      elo: 1187,
+      elo: 1189,
       provider: "fal",
       dotPath: "heygen.heygenVoice",
       price: expect.objectContaining({
@@ -1244,9 +1199,9 @@ describe("apicity frontier", () => {
       }),
     });
     expect(envelope.data[2]).toMatchObject({
-      rank: 3,
+      rank: 5,
       model: "HeyGen Voice",
-      elo: 1187,
+      elo: 1189,
       provider: "wavespeed",
       dotPath: "api.v3.heygen.voice",
       price: expect.objectContaining({
@@ -1256,9 +1211,9 @@ describe("apicity frontier", () => {
       }),
     });
     expect(envelope.data[3]).toMatchObject({
-      rank: 4,
+      rank: 6,
       model: "HeyGen Voice Turbo",
-      elo: 1184,
+      elo: 1189,
       provider: "fal",
       dotPath: "heygen.heygenVoice.turbo",
       price: expect.objectContaining({
@@ -1268,9 +1223,9 @@ describe("apicity frontier", () => {
       }),
     });
     expect(envelope.data[4]).toMatchObject({
-      rank: 4,
+      rank: 6,
       model: "HeyGen Voice Turbo",
-      elo: 1184,
+      elo: 1189,
       provider: "wavespeed",
       dotPath: "api.v3.heygen.voice.turbo",
       price: expect.objectContaining({
@@ -1280,39 +1235,13 @@ describe("apicity frontier", () => {
       }),
     });
     expect(envelope.data[5]).toMatchObject({
-      rank: 5,
+      rank: 7,
       model: "Qwen-Audio-3.1-TTS-Flash",
-      elo: 1183,
+      elo: 1188,
       provider: "alibaba",
       dotPath: "api.v1.services.audio.tts.speechSynthesizer",
       modelId: "qwen-audio-3.1-tts-flash",
       price: null,
-    });
-    expect(envelope.data[6]).toMatchObject({
-      rank: 8,
-      model: "Eleven v4",
-      elo: 1157,
-      provider: "elevenlabs",
-      dotPath: "v1.textToSpeech",
-      modelId: "eleven_v4",
-      price: expect.objectContaining({
-        unit: "characters",
-        min: 0.00008,
-        max: 0.00008,
-      }),
-    });
-    expect(envelope.data[7]).toMatchObject({
-      rank: 10,
-      model: "Eleven v4 Turbo",
-      elo: 1156,
-      provider: "elevenlabs",
-      dotPath: "v1.textToSpeech",
-      modelId: "eleven_v4_turbo",
-      price: expect.objectContaining({
-        unit: "characters",
-        min: 0.00004,
-        max: 0.00004,
-      }),
     });
   });
 
@@ -1340,58 +1269,47 @@ describe("apicity frontier", () => {
       /^rank\s+model\s+elo\s+provider\s+dotPath\s+modelId\s+price\s+configured$/
     );
     expect(table).toMatch(
-      /^2\s+Suno v6\s+1148\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06-0\.12 USD\/generation\s+no$/m
+      /^3\s+Suno v6\s+1148\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06-0\.12 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^3\s+Suno v6-mini\s+1139\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06-0\.12 USD\/generation\s+no$/m
+      /^4\s+Suno v6-mini\s+1139\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06-0\.12 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^4\s+Mureka V9\.5\s+1104\s+fal\s+mureka\.api\.generate\.song\s+-\s+0\.03-0\.5 USD\/generation\s+no$/m
+      /^5\s+Mureka V9\.5\s+1099\s+fal\s+mureka\.api\.generate\.song\s+-\s+0\.03-0\.5 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^4\s+Mureka V9\.5\s+1104\s+wavespeed\s+api\.v3\.murekaAi\.murekaV9p5\.generateSong\s+-\s+0\.225 USD\/generation\s+no$/m
+      /^5\s+Mureka V9\.5\s+1099\s+wavespeed\s+api\.v3\.murekaAi\.murekaV9p5\.generateSong\s+-\s+0\.225 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^4\s+Mureka V9\.5\s+1104\s+wavespeed\s+api\.v3\.murekaAi\.murekaV9p5\.promptToSong\s+-\s+0\.75 USD\/generation\s+no$/m
+      /^5\s+Mureka V9\.5\s+1099\s+wavespeed\s+api\.v3\.murekaAi\.murekaV9p5\.promptToSong\s+-\s+0\.75 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^6\s+Mureka V9\s+1061\s+fal\s+mureka\.api\.generate\.song\s+-\s+0\.03-0\.5 USD\/generation\s+no$/m
+      /^7\s+Mureka V9\s+1062\s+fal\s+mureka\.api\.generate\.song\s+-\s+0\.03-0\.5 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^6\s+Mureka V9\s+1061\s+wavespeed\s+api\.v3\.murekaAi\.murekaV9\.generateSong\s+-\s+0\.07 USD\/generation\s+no$/m
+      /^7\s+Mureka V9\s+1062\s+wavespeed\s+api\.v3\.murekaAi\.murekaV9\.generateSong\s+-\s+0\.07 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^7\s+Lyria 3\.5\s+1056\s+fal\s+google\.lyria3p5\s+-\s+0\.1 USD\/generation\s+no$/m
+      /^8\s+Lyria 3\.5\s+1054\s+fal\s+google\.lyria3p5\s+-\s+0\.1 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^7\s+Lyria 3\.5\s+1056\s+wavespeed\s+api\.v3\.google\.lyria3p5\.music\s+-\s+0\.1 USD\/generation\s+no$/m
+      /^8\s+Lyria 3\.5\s+1054\s+wavespeed\s+api\.v3\.google\.lyria3p5\.music\s+-\s+0\.1 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^8\s+Lyria 3 Pro\s+1051\s+fal\s+falAi\.lyria3\.pro\s+-\s+0\.08 USD\/generation\s+no$/m
+      /^9\s+Lyria 3 Pro\s+1050\s+fal\s+falAi\.lyria3\.pro\s+-\s+0\.08 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^8\s+Lyria 3 Pro\s+1051\s+wavespeed\s+api\.v3\.google\.lyria3Pro\.music\s+-\s+0\.08 USD\/generation\s+no$/m
+      /^9\s+Lyria 3 Pro\s+1050\s+wavespeed\s+api\.v3\.google\.lyria3Pro\.music\s+-\s+0\.08 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^9\s+Eleven Music v2\.5\s+1023\s+elevenlabs\s+v1\.music\s+music_v2_5\s+0\.0025 USD\/s\s+no$/m
+      /^10\s+Eleven Music v2\.5\s+1020\s+elevenlabs\s+v1\.music\s+music_v2_5\s+0\.0025 USD\/s\s+no$/m
     );
     expect(table).toMatch(
-      /^9\s+Eleven Music v2\.5\s+1023\s+fal\s+elevenlabs\.music\.v2p5\s+-\s+0\.6 USD\/generation\s+no$/m
+      /^10\s+Eleven Music v2\.5\s+1020\s+fal\s+elevenlabs\.music\.v2p5\s+-\s+0\.6 USD\/generation\s+no$/m
     );
-    expect(table).toMatch(
-      /^10\s+Eleven Music v2\s+1007\s+elevenlabs\s+v1\.music\s+music_v2\s+0\.0025 USD\/s\s+no$/m
-    );
-    expect(table).toMatch(
-      /^10\s+Eleven Music v2\s+1007\s+fal\s+elevenlabs\.music\.v2\s+-\s+0\.6 USD\/generation\s+no$/m
-    );
-    expect(table).toMatch(
-      /^10\s+Eleven Music v2\s+1007\s+wavespeed\s+api\.v3\.elevenlabs\.musicV2\s+-\s+0\.75 USD\/generation\s+no$/m
-    );
+    expect(table).not.toMatch(/Eleven Music v2\b(?!\.5)/);
     expect(table).toContain(
-      "Eleven Music v2: music_length_ms is required (3,000-600,000 ms) and billed $0.75 per started minute."
-    );
-    expect(table).toContain(
-      "not yet in apicity: ACE Music v1, Migu Music v1.0"
+      "not yet in apicity: Mureka V9.6, ACE Music v1, Migu Music v1.0"
     );
     expect(table).toContain(
       'Mureka V9: Set model to "mureka-9"; the default is "mureka-9.5".'
@@ -1446,16 +1364,13 @@ describe("apicity frontier", () => {
       "Lyria 3 Pro",
       "Eleven Music v2.5",
       "Eleven Music v2.5",
-      "Eleven Music v2",
-      "Eleven Music v2",
-      "Eleven Music v2",
     ]);
     for (const row of envelope.data) {
       expect(row.metric).toBe("elo");
       expect(row.score).toBe(row.elo);
     }
     expect(envelope.data[0]).toMatchObject({
-      rank: 2,
+      rank: 3,
       model: "Suno v6",
       elo: 1148,
       provider: "kie",
@@ -1469,25 +1384,25 @@ describe("apicity frontier", () => {
       }),
     });
     expect(envelope.data[3]).toMatchObject({
-      rank: 4,
+      rank: 5,
       model: "Mureka V9.5",
-      elo: 1104,
+      elo: 1099,
       provider: "wavespeed",
       dotPath: "api.v3.murekaAi.murekaV9p5.generateSong",
       price: { unit: "generations", min: 0.225, max: 0.225 },
     });
     expect(envelope.data[4]).toMatchObject({
-      rank: 4,
+      rank: 5,
       model: "Mureka V9.5",
-      elo: 1104,
+      elo: 1099,
       provider: "wavespeed",
       dotPath: "api.v3.murekaAi.murekaV9p5.promptToSong",
       price: { unit: "generations", min: 0.75, max: 0.75 },
     });
     expect(envelope.data[5]).toMatchObject({
-      rank: 6,
+      rank: 7,
       model: "Mureka V9",
-      elo: 1061,
+      elo: 1062,
       provider: "fal",
       dotPath: "mureka.api.generate.song",
       note: 'Set model to "mureka-9"; the default is "mureka-9.5".',
@@ -1498,26 +1413,26 @@ describe("apicity frontier", () => {
       }),
     });
     expect(envelope.data[6]).toMatchObject({
-      rank: 6,
+      rank: 7,
       model: "Mureka V9",
-      elo: 1061,
+      elo: 1062,
       provider: "wavespeed",
       dotPath: "api.v3.murekaAi.murekaV9.generateSong",
       price: { unit: "generations", min: 0.07, max: 0.07 },
     });
     expect(envelope.data[8]).toMatchObject({
-      rank: 7,
+      rank: 8,
       model: "Lyria 3.5",
-      elo: 1056,
+      elo: 1054,
       provider: "wavespeed",
       dotPath: "api.v3.google.lyria3p5.music",
       note: "Put the lyrics or timestamps in the prompt (1-5,000 characters; there is no lyrics field); optional reference image. One song per run at a flat price.",
       price: { unit: "generations", min: 0.1, max: 0.1 },
     });
     expect(envelope.data[9]).toMatchObject({
-      rank: 8,
+      rank: 9,
       model: "Lyria 3 Pro",
-      elo: 1051,
+      elo: 1050,
       provider: "fal",
       dotPath: "falAi.lyria3.pro",
       note: "Prompt only: describe the vocals and lyrics in the prompt; there is no lyrics field.",
@@ -1528,18 +1443,18 @@ describe("apicity frontier", () => {
       }),
     });
     expect(envelope.data[10]).toMatchObject({
-      rank: 8,
+      rank: 9,
       model: "Lyria 3 Pro",
-      elo: 1051,
+      elo: 1050,
       provider: "wavespeed",
       dotPath: "api.v3.google.lyria3Pro.music",
       note: "Optional reference image; describe the vocals and lyrics in the prompt (there is no lyrics field). One track per run at a flat price.",
       price: { unit: "generations", min: 0.08, max: 0.08 },
     });
     expect(envelope.data[11]).toMatchObject({
-      rank: 9,
+      rank: 10,
       model: "Eleven Music v2.5",
-      elo: 1023,
+      elo: 1020,
       provider: "elevenlabs",
       dotPath: "v1.music",
       modelId: "music_v2_5",
@@ -1550,42 +1465,12 @@ describe("apicity frontier", () => {
       }),
     });
     expect(envelope.data[12]).toMatchObject({
-      rank: 9,
+      rank: 10,
       model: "Eleven Music v2.5",
-      elo: 1023,
+      elo: 1020,
       provider: "fal",
       dotPath: "elevenlabs.music.v2p5",
       price: { unit: "generations", min: 0.6, max: 0.6 },
-    });
-    expect(envelope.data[13]).toMatchObject({
-      rank: 10,
-      model: "Eleven Music v2",
-      elo: 1007,
-      provider: "elevenlabs",
-      dotPath: "v1.music",
-      modelId: "music_v2",
-      price: expect.objectContaining({
-        unit: "seconds",
-        min: 0.0025,
-        max: 0.0025,
-      }),
-    });
-    expect(envelope.data[14]).toMatchObject({
-      rank: 10,
-      model: "Eleven Music v2",
-      elo: 1007,
-      provider: "fal",
-      dotPath: "elevenlabs.music.v2",
-      price: { unit: "generations", min: 0.6, max: 0.6 },
-    });
-    expect(envelope.data[15]).toMatchObject({
-      rank: 10,
-      model: "Eleven Music v2",
-      elo: 1007,
-      provider: "wavespeed",
-      dotPath: "api.v3.elevenlabs.musicV2",
-      note: "music_length_ms is required (3,000-600,000 ms) and billed $0.75 per started minute.",
-      price: { unit: "generations", min: 0.75, max: 0.75 },
     });
   });
 
@@ -1608,55 +1493,57 @@ describe("apicity frontier", () => {
     expect(alias.out).toEqual(tty.out);
     const table = tty.out.join("\n");
     expect(table).toMatch(
-      /^1\s+Suno v6\s+1142\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06-0\.12 USD\/generation\s+no$/m
+      /^1\s+Suno v6\s+1145\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06-0\.12 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^2\s+Suno v6-mini\s+1108\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06-0\.12 USD\/generation\s+no$/m
+      /^3\s+Suno v6-mini\s+1110\s+kie\s+api\.v1\.jobs\.createTask\s+ai-music-api\/generate\s+0\.06-0\.12 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^3\s+Mureka V9\.5\s+1081\s+fal\s+mureka\.api\.generate\.instrumental\s+-\s+dynamic\s+no$/m
+      /^4\s+Mureka V9\.5\s+1082\s+fal\s+mureka\.api\.generate\.instrumental\s+-\s+dynamic\s+no$/m
     );
     expect(table).toMatch(
-      /^3\s+Mureka V9\.5\s+1081\s+wavespeed\s+api\.v3\.murekaAi\.murekaV9p5\.generateBgm\s+-\s+0\.225 USD\/generation\s+no$/m
+      /^4\s+Mureka V9\.5\s+1082\s+wavespeed\s+api\.v3\.murekaAi\.murekaV9p5\.generateBgm\s+-\s+0\.225 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^4\s+Mureka V9\s+1077\s+wavespeed\s+api\.v3\.murekaAi\.murekaV9\.generateBgm\s+-\s+0\.07 USD\/generation\s+no$/m
+      /^5\s+Mureka V9\s+1078\s+wavespeed\s+api\.v3\.murekaAi\.murekaV9\.generateBgm\s+-\s+0\.07 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^5\s+Lyria 3 Pro\s+1075\s+fal\s+falAi\.lyria3\.pro\s+-\s+0\.08 USD\/generation\s+no$/m
+      /^6\s+Lyria 3 Pro\s+1071\s+fal\s+falAi\.lyria3\.pro\s+-\s+0\.08 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^5\s+Lyria 3 Pro\s+1075\s+wavespeed\s+api\.v3\.google\.lyria3Pro\.music\s+-\s+0\.08 USD\/generation\s+no$/m
+      /^6\s+Lyria 3 Pro\s+1071\s+wavespeed\s+api\.v3\.google\.lyria3Pro\.music\s+-\s+0\.08 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^6\s+Lyria 3\.5\s+1071\s+fal\s+google\.lyria3p5\s+-\s+0\.1 USD\/generation\s+no$/m
+      /^7\s+Lyria 3\.5\s+1069\s+fal\s+google\.lyria3p5\s+-\s+0\.1 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^6\s+Lyria 3\.5\s+1071\s+wavespeed\s+api\.v3\.google\.lyria3p5\.music\s+-\s+0\.1 USD\/generation\s+no$/m
+      /^7\s+Lyria 3\.5\s+1069\s+wavespeed\s+api\.v3\.google\.lyria3p5\.music\s+-\s+0\.1 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^7\s+Eleven Music\s+1016\s+elevenlabs\s+v1\.music\s+music_v1\s+0\.0025 USD\/s\s+no$/m
+      /^8\s+Eleven Music\s+1017\s+elevenlabs\s+v1\.music\s+music_v1\s+0\.0025 USD\/s\s+no$/m
     );
     expect(table).toMatch(
-      /^7\s+Eleven Music\s+1016\s+fal\s+falAi\.elevenlabs\.music\s+-\s+0\.6 USD\/generation\s+no$/m
+      /^8\s+Eleven Music\s+1017\s+fal\s+falAi\.elevenlabs\.music\s+-\s+0\.6 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^7\s+Eleven Music\s+1016\s+wavespeed\s+api\.v3\.elevenlabs\.music\s+-\s+0\.01 USD\/s\s+no$/m
+      /^8\s+Eleven Music\s+1017\s+wavespeed\s+api\.v3\.elevenlabs\.music\s+-\s+0\.01 USD\/s\s+no$/m
     );
     expect(table).toMatch(
-      /^8\s+Eleven Music v2\s+1007\s+elevenlabs\s+v1\.music\s+music_v2\s+0\.0025 USD\/s\s+no$/m
+      /^9\s+Eleven Music v2\s+1009\s+elevenlabs\s+v1\.music\s+music_v2\s+0\.0025 USD\/s\s+no$/m
     );
     expect(table).toMatch(
-      /^8\s+Eleven Music v2\s+1007\s+fal\s+elevenlabs\.music\.v2\s+-\s+0\.6 USD\/generation\s+no$/m
+      /^9\s+Eleven Music v2\s+1009\s+fal\s+elevenlabs\.music\.v2\s+-\s+0\.6 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
-      /^8\s+Eleven Music v2\s+1007\s+wavespeed\s+api\.v3\.elevenlabs\.musicV2\s+-\s+0\.75 USD\/generation\s+no$/m
+      /^9\s+Eleven Music v2\s+1009\s+wavespeed\s+api\.v3\.elevenlabs\.musicV2\s+-\s+0\.75 USD\/generation\s+no$/m
     );
-    expect(table).toMatch(
-      /^10\s+MiniMax Music 2\.5\+\s+1003\s+fal\s+falAi\.minimaxMusic\.v2p5\s+-\s+0\.15 USD\/generation\s+no$/m
+    expect(table).not.toContain("MiniMax Music 2.5+");
+    expect(table).toContain(
+      "not yet in apicity: Mureka V9.6, Stable Audio 3 Large"
     );
-    expect(table).toContain("not yet in apicity: Stable Audio 3 Large");
-    expect(table).not.toContain("not yet in apicity: Stable Audio 3 Large,");
+    expect(table).not.toContain(
+      "not yet in apicity: Mureka V9.6, Stable Audio 3 Large,"
+    );
     expect(table).toContain(
       "Eleven Music: Set force_instrumental to true; without it the track may include vocals."
     );
@@ -1671,9 +1558,6 @@ describe("apicity frontier", () => {
     );
     expect(table).toContain(
       "Eleven Music v2: Set force_instrumental to true (WaveSpeed defaults it to false); music_length_ms is required (3,000-600,000 ms) and billed $0.75 per started minute."
-    );
-    expect(table).toContain(
-      "MiniMax Music 2.5+: Set is_instrumental to true for vocal-free instrumental music (defaults to false); flat price per audio."
     );
 
     const json = capture();
@@ -1717,7 +1601,6 @@ describe("apicity frontier", () => {
       "Eleven Music v2",
       "Eleven Music v2",
       "Eleven Music v2",
-      "MiniMax Music 2.5+",
     ]);
     for (const row of envelope.data) {
       expect(row.metric).toBe("elo");
@@ -1725,117 +1608,108 @@ describe("apicity frontier", () => {
       expect(row.note).toBeTruthy();
     }
     expect(envelope.data[1]).toMatchObject({
-      rank: 2,
+      rank: 3,
       model: "Suno v6-mini",
-      elo: 1108,
+      elo: 1110,
       provider: "kie",
       dotPath: "api.v1.jobs.createTask",
       modelId: "ai-music-api/generate",
       note: 'Set input.model to "V6_MINI" and input.instrumental to true.',
     });
     expect(envelope.data[2]).toMatchObject({
-      rank: 3,
+      rank: 4,
       model: "Mureka V9.5",
-      elo: 1081,
+      elo: 1082,
       provider: "fal",
       dotPath: "mureka.api.generate.instrumental",
       price: { unit: "dynamic" },
     });
     expect(envelope.data[3]).toMatchObject({
-      rank: 3,
+      rank: 4,
       model: "Mureka V9.5",
-      elo: 1081,
+      elo: 1082,
       provider: "wavespeed",
       dotPath: "api.v3.murekaAi.murekaV9p5.generateBgm",
       price: { unit: "generations", min: 0.225, max: 0.225 },
     });
     expect(envelope.data[5]).toMatchObject({
-      rank: 4,
+      rank: 5,
       model: "Mureka V9",
-      elo: 1077,
+      elo: 1078,
       provider: "wavespeed",
       dotPath: "api.v3.murekaAi.murekaV9.generateBgm",
       price: { unit: "generations", min: 0.07, max: 0.07 },
     });
     expect(envelope.data[6]).toMatchObject({
-      rank: 5,
+      rank: 6,
       model: "Lyria 3 Pro",
-      elo: 1075,
+      elo: 1071,
       provider: "fal",
       dotPath: "falAi.lyria3.pro",
       note: "No instrumental switch: ask for no vocals in the prompt.",
       price: { unit: "generations", min: 0.08, max: 0.08 },
     });
     expect(envelope.data[7]).toMatchObject({
-      rank: 5,
+      rank: 6,
       model: "Lyria 3 Pro",
-      elo: 1075,
+      elo: 1071,
       provider: "wavespeed",
       dotPath: "api.v3.google.lyria3Pro.music",
       note: "Optional reference image; ask for no vocals in the prompt (there is no instrumental switch). One track per run at a flat price.",
       price: { unit: "generations", min: 0.08, max: 0.08 },
     });
     expect(envelope.data[9]).toMatchObject({
-      rank: 6,
+      rank: 7,
       model: "Lyria 3.5",
-      elo: 1071,
+      elo: 1069,
       provider: "wavespeed",
       dotPath: "api.v3.google.lyria3p5.music",
       note: "Request instrumental music in the prompt (1-5,000 characters; there is no instrumental switch); optional reference image. One song per run at a flat price.",
       price: { unit: "generations", min: 0.1, max: 0.1 },
     });
     expect(envelope.data[10]).toMatchObject({
-      rank: 7,
+      rank: 8,
       model: "Eleven Music",
-      elo: 1016,
+      elo: 1017,
       provider: "elevenlabs",
       dotPath: "v1.music",
       modelId: "music_v1",
     });
     expect(envelope.data[11]).toMatchObject({
-      rank: 7,
+      rank: 8,
       model: "Eleven Music",
-      elo: 1016,
+      elo: 1017,
       provider: "fal",
       dotPath: "falAi.elevenlabs.music",
       note: "Set force_instrumental to true; without it the track may include vocals. Billed per output minute, rounded up.",
       price: { unit: "generations", min: 0.6, max: 0.6 },
     });
     expect(envelope.data[12]).toMatchObject({
-      rank: 7,
+      rank: 8,
       model: "Eleven Music",
-      elo: 1016,
+      elo: 1017,
       provider: "wavespeed",
       dotPath: "api.v3.elevenlabs.music",
       note: "Leave force_instrumental at its default, true (setting it to false allows vocals); billed per second via music_length_ms (5,000-300,000 ms, default 10,000 ms).",
       price: { unit: "seconds", min: 0.01, max: 0.01 },
     });
     expect(envelope.data[14]).toMatchObject({
-      rank: 8,
+      rank: 9,
       model: "Eleven Music v2",
-      elo: 1007,
+      elo: 1009,
       provider: "fal",
       dotPath: "elevenlabs.music.v2",
       note: "Set force_instrumental to true; without it the track may include vocals. Billed per output minute, rounded up.",
       price: { unit: "generations", min: 0.6, max: 0.6 },
     });
     expect(envelope.data[15]).toMatchObject({
-      rank: 8,
+      rank: 9,
       model: "Eleven Music v2",
-      elo: 1007,
+      elo: 1009,
       provider: "wavespeed",
       dotPath: "api.v3.elevenlabs.musicV2",
       note: "Set force_instrumental to true (WaveSpeed defaults it to false); music_length_ms is required (3,000-600,000 ms) and billed $0.75 per started minute.",
       price: { unit: "generations", min: 0.75, max: 0.75 },
-    });
-    expect(envelope.data[16]).toMatchObject({
-      rank: 10,
-      model: "MiniMax Music 2.5+",
-      elo: 1003,
-      provider: "fal",
-      dotPath: "falAi.minimaxMusic.v2p5",
-      note: "Set is_instrumental to true for vocal-free instrumental music (defaults to false); flat price per audio.",
-      price: { unit: "generations", min: 0.15, max: 0.15 },
     });
   });
 

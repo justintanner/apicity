@@ -1,6 +1,8 @@
 {
+  "Gemini Live Duplex 1 (Medium)": [],
   "Phonic 1.1 (High)": [],
-  "Phonic 1 (High)": [],
+  "Muse Realtime Voice": [],
+  "Gemini 4 Live (High)": [],
   "Grok Voice 3.0": [
     {
       "provider": "xai",
@@ -16,7 +18,7 @@
       "note": "One-shot HTTP turn (audio_url in, WAV reply out) backed by xAI's Grok Voice agent; not a multi-turn WebSocket session."
     }
   ],
-  "Gemini 4 Live (High)": [],
+  "Realtime1-Mini": [],
   "GPT-Live-1 (Astra, medium)": [
     {
       "provider": "openai",
@@ -26,15 +28,6 @@
       "note": "Open the GPT-Live primary WebSocket with connectOpenAiLive from @apicity/openai/realtime (or openai.ws.v1.live.sessions), send session.start { session: { model: \"gpt-live-1\", audio: { format } } }, wait for session.started, stream base64 PCM with session.input_audio.append, then send session.close and read usage.seconds from session.closed; POST v1.live.sessions opens the same session over WebRTC (SDP offer in, SDP answer out), and the CLI describes the WS row with --method WS and does not open sessions. The board scores gpt-live-1 delegating to a Responses backend: session.delegation { type: \"responses\", responses: { model: \"gpt-6.2-astra\", reasoning: { effort: \"medium\" } } }. gpt-live-1 shuts down 2027-06-01; gpt-live-1.1 replaces it."
     }
   ],
-  "GPT-Live-1 (Sol, low)": [
-    {
-      "provider": "openai",
-      "dotPath": "v1.live.sessions",
-      "modelId": "gpt-live-1",
-      "transport": "websocket",
-      "note": "Open the GPT-Live primary WebSocket with connectOpenAiLive from @apicity/openai/realtime (or openai.ws.v1.live.sessions), send session.start { session: { model: \"gpt-live-1\", audio: { format } } }, wait for session.started, stream base64 PCM with session.input_audio.append, then send session.close and read usage.seconds from session.closed; POST v1.live.sessions opens the same session over WebRTC (SDP offer in, SDP answer out), and the CLI describes the WS row with --method WS and does not open sessions. The board scores gpt-live-1 delegating to a Responses backend: session.delegation { type: \"responses\", responses: { model: \"gpt-6.2-sol\", reasoning: { effort: \"low\" } } }. gpt-live-1 shuts down 2027-06-01; gpt-live-1.1 replaces it."
-    }
-  ],
   "Eleven Realtime v1 Max": [
     {
       "provider": "elevenlabs",
@@ -42,16 +35,6 @@
       "modelId": "eleven_realtime_v1_max",
       "transport": "websocket",
       "note": "Mints an ephemeral client secret for Realtime WebSocket sessions (session.model \"eleven_realtime_v1_max\"); connect to wss://api.elevenlabs.io/v1/convai/realtime with connectElevenLabsRealtime from @apicity/elevenlabs/realtime."
-    }
-  ],
-  "Gemini 3.8 Live Extended Thinking (High)": [],
-  "Gemini 3.8 Live": [
-    {
-      "provider": "google",
-      "dotPath": "google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent",
-      "modelId": "gemini-3.8-live",
-      "transport": "websocket",
-      "note": "WebSocket-only: open the session with connectGoogleBidiGenerateContent from @apicity/google/realtime (or google.ws.google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent) on location \"us\" or \"eu\" (us-central1 and asia-south1 also serve it) with an OAuth token, send a setup message whose model is googleLiveModelName(\"gemini-3.8-live\", { project, location }) with responseModalities [\"AUDIO\"] (add outputAudioTranscription for a text transcript), wait for setupComplete, stream 16 kHz mono PCM in realtimeInput.audio, then send audioStreamEnd; the reply arrives as 24 kHz PCM in serverContent.modelTurn parts until turnComplete, and the CLI describes this row and does not open sessions. Billed per token: $0.75/1M text, $1.00/1M image or video and $3.00/1M audio input; $4.50/1M text output (thoughtsTokenCount included) and $12.00/1M audio output, stated in usageMetadata."
     }
   ],
   "Qwen Audio 3.0 Realtime Plus": [

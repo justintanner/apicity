@@ -34,6 +34,14 @@
       "pricingKey": "elevenlabs/eleven-v4-turbo"
     }
   ],
+  "Fish Audio S3 Pro": [
+    {
+      "provider": "machgen",
+      "dotPath": "api.v0.generate",
+      "modelId": "Fish-S3-Pro",
+      "note": "task_type T2S with audio_config.voice_id from the account's Fish Audio voice library (premade voices such as 933563129e564b19a115bedd57b7406a); T2D takes up to 20 audio_config.turns across up to 10 voices. Billed per UTF-8 byte of the spoken text (T2D prepends <|speaker:N|> lines)."
+    }
+  ],
   "Eleven v4": [
     {
       "provider": "fal",
@@ -62,17 +70,10 @@
       "pricingKey": "elevenlabs/eleven-v4"
     }
   ],
-  "Fish Audio S3 Pro": [
-    {
-      "provider": "machgen",
-      "dotPath": "api.v0.generate",
-      "modelId": "Fish-S3-Pro",
-      "note": "task_type T2S with audio_config.voice_id from the account's Fish Audio voice library (premade voices such as 933563129e564b19a115bedd57b7406a); T2D takes up to 20 audio_config.turns across up to 10 voices. Billed per UTF-8 byte of the spoken text (T2D prepends <|speaker:N|> lines)."
-    }
-  ],
   "StepAudio 3 TTS": [],
-  "Sonic 3.6": [],
+  "MOSS-TTS-2.0-Pro-Preview": [],
   "Simba 3.5": [],
+  "Sonic 3.6": [],
   "Gemini 3.8 Flash TTS": [
     {
       "provider": "fal",
@@ -95,13 +96,5 @@
       "pricingKey": "google/gemini-3.8-flash/text-to-speech"
     }
   ],
-  "Lightning V3.1 Pro (Oct 2026)": [],
-  "Fish Audio Drama 3": [
-    {
-      "provider": "machgen",
-      "dotPath": "api.v0.generate",
-      "modelId": "Fish-Drama-3",
-      "note": "task_type T2S with audio_config.voice_id from the account's Fish Audio voice library (premade voices such as 933563129e564b19a115bedd57b7406a); T2D takes up to 20 audio_config.turns across up to 10 voices. Billed per UTF-8 byte of the spoken text (T2D prepends <|speaker:N|> lines)."
-    }
-  ]
+  "Lightning V3.1 Pro (Oct 2026)": []
 }

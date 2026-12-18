@@ -1,4 +1,5 @@
 {
+  "Qwen Audio 3.1 ASR Flash Message": [],
   "Zoom Scribe V2.1 Pro Live": [],
   "MAI-Transcribe-2-Streaming": [],
   "Gemini Transcribe Live 1": [
@@ -29,9 +30,8 @@
       "note": "WebSocket-only: open the session with connectElevenLabsSpeechToTextRealtime from @apicity/elevenlabs/realtime (or elevenlabs.ws.v1.speechToText.realtime) passing query params such as model_id and audio_format, wait for session_started, stream base64 PCM with sendAudio (input_audio_chunk), then commit() for committed_transcript; the CLI describes this row with --method WS and does not open sessions. Billed at $0.22/hr of audio sent (0.0000611111 USD/s)."
     }
   ],
+  "Gemini 3.5 Transcribe Live": [],
   "Rumble-2 Realtime": [],
   "Muse Voice Transcribe": [],
-  "Cartesia Ink Preview (external endpoints)": [],
-  "Cartesia Ink-2 (external endpoints)": [],
-  "Cartesia Ink Preview (semantic endpoints)": []
+  "Cartesia Ink Preview (external endpoints)": []
 }

@@ -1,20 +1,20 @@
 {
   "leaderboardId": "AA-Image-Editing v2.1",
   "sourceUrl": "https://artificialanalysis.ai/image/leaderboard/editing",
-  "capturedOn": "2026-12-15",
+  "capturedOn": "2026-12-18",
   "methodology": "Ranks image models on editing an image from a text instruction, by Elo from pairwise human preference votes.",
   "entries": [
     {
       "rank": 1,
       "model": "MAI-Image-2.7",
       "creator": "Microsoft AI",
-      "elo": 1217
+      "elo": 1218
     },
     {
       "rank": 2,
       "model": "GPT Image 2.6 Sunburst (max)",
       "creator": "OpenAI",
-      "elo": 1212
+      "elo": 1211
     },
     {
       "rank": 3,
@@ -30,21 +30,21 @@
     },
     {
       "rank": 5,
-      "model": "Nano Banana 3",
-      "creator": "Google",
-      "elo": 1191
+      "model": "GPT Image 2.5 Flare (max)",
+      "creator": "OpenAI",
+      "elo": 1189
     },
     {
       "rank": 6,
-      "model": "GPT Image 2.5 Flare (max)",
-      "creator": "OpenAI",
-      "elo": 1190
+      "model": "Nano Banana 3",
+      "creator": "Google",
+      "elo": 1189
     },
     {
       "rank": 7,
       "model": "Kling Image 4.0",
       "creator": "KlingAI",
-      "elo": 1184
+      "elo": 1182
     },
     {
       "rank": 8,
@@ -56,13 +56,13 @@
       "rank": 9,
       "model": "FLUX 3.1 Image (Quality)",
       "creator": "Black Forest Labs",
-      "elo": 1170
+      "elo": 1168
     },
     {
       "rank": 10,
       "model": "FLUX 3.1 Image (Fast)",
       "creator": "Black Forest Labs",
-      "elo": 1162
+      "elo": 1161
     }
   ]
 }

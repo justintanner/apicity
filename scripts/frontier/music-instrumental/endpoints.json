@@ -7,6 +7,7 @@
       "note": "Set input.model to \"V6\" and input.instrumental to true."
     }
   ],
+  "Mureka V9.6": [],
   "Suno v6-mini": [
     {
       "provider": "kie",
@@ -113,13 +114,5 @@
       "note": "Set force_instrumental to true (WaveSpeed defaults it to false); music_length_ms is required (3,000-600,000 ms) and billed $0.75 per started minute."
     }
   ],
-  "Stable Audio 3 Large": [],
-  "MiniMax Music 2.5+": [
-    {
-      "provider": "fal",
-      "dotPath": "falAi.minimaxMusic.v2p5",
-      "pricingKey": "fal-ai/minimax-music/v2.5",
-      "note": "Set is_instrumental to true for vocal-free instrumental music (defaults to false); flat price per audio."
-    }
-  ]
+  "Stable Audio 3 Large": []
 }

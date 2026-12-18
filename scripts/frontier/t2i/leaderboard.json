@@ -1,14 +1,14 @@
 {
   "leaderboardId": "AA-Image-T2I v2.1",
   "sourceUrl": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
-  "capturedOn": "2026-12-17",
+  "capturedOn": "2026-12-18",
   "methodology": "Models are ranked using an Elo rating system derived from blind comparisons judged by our validated private evaluators.",
   "entries": [
     {
       "rank": 1,
       "model": "GPT Image 2.6 Sunburst (max)",
       "creator": "OpenAI",
-      "elo": 1264
+      "elo": 1266
     },
     {
       "rank": 2,
@@ -24,15 +24,15 @@
     },
     {
       "rank": 4,
-      "model": "Nano Banana 3",
-      "creator": "Google",
-      "elo": 1212
+      "model": "GPT Image 2.5 Flare (max)",
+      "creator": "OpenAI",
+      "elo": 1213
     },
     {
       "rank": 5,
-      "model": "GPT Image 2.5 Flare (max)",
-      "creator": "OpenAI",
-      "elo": 1212
+      "model": "Nano Banana 3",
+      "creator": "Google",
+      "elo": 1213
     },
     {
       "rank": 6,
@@ -56,7 +56,7 @@
       "rank": 9,
       "model": "FLUX 3.1 Image (Quality)",
       "creator": "Black Forest Labs",
-      "elo": 1183
+      "elo": 1182
     },
     {
       "rank": 10,

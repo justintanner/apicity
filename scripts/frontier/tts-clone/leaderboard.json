@@ -1,68 +1,68 @@
 {
   "leaderboardId": "AA-Speech-Arena Controlled Voice",
   "sourceUrl": "https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice",
-  "capturedOn": "2026-12-11",
+  "capturedOn": "2026-12-18",
   "methodology": "Ranks voice cloning models on speaking from a controlled reference voice, by Elo from blind pairwise user comparisons in the Speech Arena.",
   "entries": [
     {
       "rank": 1,
-      "model": "Qwen-Audio-3.1-TTS-Plus",
+      "model": "QwenAudio4-TTS-Preview",
       "creator": "Alibaba",
-      "elo": 1214
+      "elo": 1263
     },
     {
       "rank": 2,
-      "model": "Seed TTS 3.0",
-      "creator": "ByteDance Seed",
-      "elo": 1213
+      "model": "MOSS-TTS-2.0-Pro-Preview",
+      "creator": "MOSS AI",
+      "elo": 1248
     },
     {
       "rank": 3,
-      "model": "HeyGen Voice",
-      "creator": "HeyGen",
-      "elo": 1187
+      "model": "Qwen-Audio-3.1-TTS-Plus",
+      "creator": "Alibaba",
+      "elo": 1217
     },
     {
       "rank": 4,
-      "model": "HeyGen Voice Turbo",
-      "creator": "HeyGen",
-      "elo": 1184
+      "model": "Seed TTS 3.0",
+      "creator": "ByteDance Seed",
+      "elo": 1215
     },
     {
       "rank": 5,
-      "model": "Qwen-Audio-3.1-TTS-Flash",
-      "creator": "Alibaba",
-      "elo": 1183
+      "model": "HeyGen Voice",
+      "creator": "HeyGen",
+      "elo": 1189
     },
     {
       "rank": 6,
-      "model": "Simba 3.5",
-      "creator": "SpeechifyAI",
-      "elo": 1180
+      "model": "HeyGen Voice Turbo",
+      "creator": "HeyGen",
+      "elo": 1189
     },
     {
       "rank": 7,
-      "model": "Fish Audio S3 Pro",
-      "creator": "Fish Audio",
-      "elo": 1176
+      "model": "Qwen-Audio-3.1-TTS-Flash",
+      "creator": "Alibaba",
+      "elo": 1188
     },
     {
       "rank": 8,
-      "model": "Eleven v4",
-      "creator": "ElevenLabs",
-      "elo": 1157
+      "model": "Simba 3.5",
+      "creator": "SpeechifyAI",
+      "elo": 1184
     },
     {
       "rank": 9,
-      "model": "Sonic 3.6",
-      "creator": "Cartesia",
-      "elo": 1157
+      "model": "Fish Audio S3 Pro",
+      "creator": "Fish Audio",
+      "elo": 1175
     },
     {
       "rank": 10,
-      "model": "Eleven v4 Turbo",
-      "creator": "ElevenLabs",
-      "elo": 1156
+      "model": "Sonic 3.6",
+      "creator": "Cartesia",
+      "elo": 1160
     }
   ]
 }

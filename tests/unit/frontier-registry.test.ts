@@ -312,11 +312,11 @@ const STT_STREAMING_UNMAPPED = STT_STREAMING_SEED.map(
 const S2S_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "Gemini Live Duplex 1 (Medium)", "Google", 90.9],
   [2, "Phonic 1.1 (High)", "Phonic", 90.2],
-  [3, "Muse Realtime Voice", "Meta", 86.6],
-  [4, "Gemini 4 Live (High)", "Google", 86.6],
-  [5, "Grok Voice 3.0", "SpaceXAI", 85.5],
-  [6, "Realtime1-Mini", "Fish Audio", 84.9],
-  [7, "GPT-Live-1 (Astra, medium)", "OpenAI", 83.6],
+  [3, "GPT-Live-1.2 (Astra, high)", "OpenAI", 88.3],
+  [4, "Muse Realtime Voice", "Meta", 86.6],
+  [5, "Gemini 4 Live (High)", "Google", 86.6],
+  [6, "Grok Voice 3.0", "SpaceXAI", 85.5],
+  [7, "Realtime1-Mini", "Fish Audio", 84.9],
   [8, "Eleven Realtime v1 Max", "ElevenLabs", 80.2],
   [9, "Qwen Audio 3.0 Realtime Plus", "Alibaba Cloud", 75.5],
 ];
@@ -3446,7 +3446,7 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
     expect(structuralProblems()).toEqual([]);
     expect(stt.snapshot.capturedOn).toBe("2026-12-18");
     expect(sttStreaming.snapshot.capturedOn).toBe("2026-12-18");
-    expect(s2s.snapshot.capturedOn).toBe("2026-12-18");
+    expect(s2s.snapshot.capturedOn).toBe("2026-12-19");
     expect(stt.snapshot.leaderboardId).toBe("AA-WER v2.2");
     expect(sttStreaming.snapshot.leaderboardId).toBe("AA-WER Streaming");
     expect(s2s.snapshot.leaderboardId).toBe("AA-Speech-to-Speech Index v2");
@@ -3702,7 +3702,7 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
     });
   });
 
-  it("maps Grok Voice 3.0 on xAI realtime and fal S2S, and OpenAI GPT-Live-1 on v1/live/sessions, never on v1/realtime", () => {
+  it("maps Grok Voice 3.0 on xAI realtime and fal S2S, and OpenAI GPT-Live-1.2 on v1/live/sessions, never on v1/realtime", () => {
     expect(typeof connectXaiRealtime).toBe("function");
     expect(XaiRealtimeClientSecretRequestSchema.safeParse({}).success).toBe(
       true
@@ -3742,14 +3742,15 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
       unit: "dynamic",
     });
 
-    // OpenAI documents gpt-live-1 on v1/live/sessions and marks v1/realtime
-    // unsupported. Even though PRICING.openai prices gpt-live-1 and the
-    // Realtime schema accepts any model string, the s2s registry refuses
-    // mapping gpt-live-1 onto v1.realtime.clientSecrets.
+    // OpenAI documents gpt-live-1 and gpt-live-1.2 on v1/live/sessions and
+    // marks v1/realtime unsupported. Even though PRICING.openai prices both
+    // and the Realtime schema accepts any model string, the s2s registry
+    // refuses mapping gpt-live-1.2 onto v1.realtime.clientSecrets.
     expect(PRICING.openai["gpt-live-1"]).toBeDefined();
+    expect(PRICING.openai["gpt-live-1.2"]).toBeDefined();
     expect(
       OpenAiRealtimeClientSecretRequestSchema.safeParse({
-        session: { type: "realtime", model: "gpt-live-1" },
+        session: { type: "realtime", model: "gpt-live-1.2" },
       }).success
     ).toBe(true);
     expect(
@@ -3768,11 +3769,11 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
       resolutionProblems(
         "s2s",
         {
-          "GPT-Live-1 (Astra, medium)": [
+          "GPT-Live-1.2 (Astra, high)": [
             {
               provider: "openai",
               dotPath: "v1.realtime.clientSecrets",
-              modelId: "gpt-live-1",
+              modelId: "gpt-live-1.2",
               transport: "websocket",
               note: REALTIME_NOTE,
             },
@@ -3781,41 +3782,41 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
         ctx
       )
     ).toEqual([
-      '"GPT-Live-1 (Astra, medium)"[0] openai v1.realtime.clientSecrets model gpt-live-1 is not in the openai s2s model registry',
+      '"GPT-Live-1.2 (Astra, high)"[0] openai v1.realtime.clientSecrets model gpt-live-1.2 is not in the openai s2s model registry',
     ]);
 
-    // Both board entries are gpt-live-1 on v1.live.sessions, a websocket
-    // entry, so they resolve to the WS row beside the WebRTC POST; the
-    // backend each was scored with goes in the note.
-    const liveNote = (backend: string, effort: string) =>
+    // GPT-Live-1.2 (Astra, high) is gpt-live-1.2 on v1.live.sessions, a
+    // websocket entry, so it resolves to the WS row beside the WebRTC POST;
+    // the Responses delegation the board scores goes in the note.
+    const liveNote =
       "Open the GPT-Live primary WebSocket with connectOpenAiLive from " +
       "@apicity/openai/realtime (or openai.ws.v1.live.sessions), send " +
-      'session.start { session: { model: "gpt-live-1", audio: { format } } }, ' +
+      'session.start { session: { model: "gpt-live-1.2", audio: { format } } }, ' +
       "wait for session.started, stream base64 PCM with " +
       "session.input_audio.append, then send session.close and read " +
       "usage.seconds from session.closed; POST v1.live.sessions opens the " +
       "same session over WebRTC (SDP offer in, SDP answer out), and the CLI " +
       "describes the WS row with --method WS and does not open sessions. The " +
-      "board scores gpt-live-1 delegating to a Responses backend: " +
-      'session.delegation { type: "responses", responses: { model: ' +
-      `"${backend}", reasoning: { effort: "${effort}" } } }. gpt-live-1 ` +
-      "shuts down 2027-06-01; gpt-live-1.1 replaces it.";
-    const liveRow = (backend: string, effort: string) => ({
+      "board scores gpt-live-1.2 delegating to an Astra Responses backend at " +
+      'high effort: session.delegation { type: "responses", responses: { ' +
+      'model, reasoning: { effort: "high" } } }.';
+    const liveRow = {
       provider: "openai",
       dotPath: "v1.live.sessions",
-      modelId: "gpt-live-1",
+      modelId: "gpt-live-1.2",
       transport: "websocket",
-      note: liveNote(backend, effort),
-    });
-    expect(s2s.endpointMap["GPT-Live-1 (Astra, medium)"]).toEqual([
-      liveRow("gpt-6.2-astra", "medium"),
-    ]);
-    // GPT-Live-1 (Sol, low) left s2s on 2026-12-18; the openai v1.live.sessions
-    // schema and delegation support still ship.
+      note: liveNote,
+    };
+    expect(s2s.endpointMap["GPT-Live-1.2 (Astra, high)"]).toEqual([liveRow]);
+    // GPT-Live-1 (Astra, medium) left s2s on 2026-12-19 and GPT-Live-1 (Sol,
+    // low) left on 2026-12-18; the openai v1.live.sessions schema and
+    // delegation support still ship.
+    expect(s2s.endpointMap["GPT-Live-1 (Astra, medium)"]).toBeUndefined();
     expect(s2s.endpointMap["GPT-Live-1 (Sol, low)"]).toBeUndefined();
-    for (const [backend, effort] of [
-      ["gpt-6.2-astra", "medium"],
-      ["gpt-6.2-sol", "low"],
+    for (const [model, backend, effort] of [
+      ["gpt-live-1.2", "gpt-6.3-astra", "high"],
+      ["gpt-live-1", "gpt-6.2-astra", "medium"],
+      ["gpt-live-1", "gpt-6.2-sol", "low"],
     ]) {
       const delegation = {
         type: "responses",
@@ -3823,7 +3824,7 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
       };
       expect(
         OpenAiLiveSessionCreateRequestSchema.safeParse({
-          session: { model: "gpt-live-1", delegation },
+          session: { model, delegation },
           transport: { type: "webrtc", sdp: "v=0" },
         }).success
       ).toBe(true);
@@ -3831,20 +3832,20 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
         OpenAiLiveSessionStartEventSchema.safeParse({
           type: "session.start",
           session: {
-            model: "gpt-live-1",
+            model,
             audio: { format: { type: "audio/pcm", rate: 24000 } },
             delegation,
           },
         }).success
       ).toBe(true);
     }
-    // The websocket entries resolve to the WS row, not the POST row: a source
+    // The websocket entry resolves to the WS row, not the POST row: a source
     // check that accepts only the wss URL still reports no problem.
     expect(
       resolutionProblems(
         "s2s",
         {
-          "GPT-Live-1 (Astra, medium)": [liveRow("gpt-6.2-astra", "medium")],
+          "GPT-Live-1.2 (Astra, high)": [liveRow],
         },
         {
           ...ctx,
@@ -3855,31 +3856,30 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
       )
     ).toEqual([]);
     expect(
-      frontierPrice(s2s.endpointMap["GPT-Live-1 (Astra, medium)"][0])
+      frontierPrice(s2s.endpointMap["GPT-Live-1.2 (Astra, high)"][0])
     ).toEqual({
       unit: "seconds",
       min: 0.0008333333,
       max: 0.0008333333,
-      asOf: "2026-11-04",
+      asOf: "2026-12-19",
       url: "https://developers.openai.com/api/docs/pricing",
     });
-    // gpt-live-1.1 is listed; the transcription model and a bare alias match
-    // of the open grammar are not board-resolvable ids.
+    // gpt-live-1 and gpt-live-1.1 are listed; the transcription model and a
+    // bare alias match of the open grammar are not board-resolvable ids.
     const liveEntry = (modelId: string) => ({
-      "GPT-Live-1 (Astra, medium)": [
-        { ...liveRow("gpt-6.2-astra", "medium"), modelId },
-      ],
+      "GPT-Live-1.2 (Astra, high)": [{ ...liveRow, modelId }],
     });
+    expect(resolutionProblems("s2s", liveEntry("gpt-live-1"), ctx)).toEqual([]);
     expect(resolutionProblems("s2s", liveEntry("gpt-live-1.1"), ctx)).toEqual(
       []
     );
     expect(
       resolutionProblems("s2s", liveEntry("gpt-live-transcribe"), ctx)
     ).toEqual([
-      '"GPT-Live-1 (Astra, medium)"[0] openai v1.live.sessions model gpt-live-transcribe is not in the openai s2s model registry',
+      '"GPT-Live-1.2 (Astra, high)"[0] openai v1.live.sessions model gpt-live-transcribe is not in the openai s2s model registry',
     ]);
     expect(resolutionProblems("s2s", liveEntry("gpt-live-2"), ctx)).toEqual([
-      '"GPT-Live-1 (Astra, medium)"[0] openai v1.live.sessions model gpt-live-2 is not in the openai s2s model registry',
+      '"GPT-Live-1.2 (Astra, high)"[0] openai v1.live.sessions model gpt-live-2 is not in the openai s2s model registry',
     ]);
 
     expect(typeof connectElevenLabsRealtime).toBe("function");
@@ -4225,9 +4225,14 @@ describe("frontier generated registry", () => {
       for (const row of frontier(type)) expect(row.score).toBe(row.elo);
     }
     // WER and index boards carry score only, with elo absent.
+    const expectedNonEloCapturedOn = {
+      stt: "2026-12-18",
+      "stt-streaming": "2026-12-18",
+      s2s: "2026-12-19",
+    } as const;
     for (const type of ["stt", "stt-streaming", "s2s"] as const) {
       const { snapshot } = frontierFiles(type);
-      expect(FRONTIER[type].capturedOn).toBe("2026-12-18");
+      expect(FRONTIER[type].capturedOn).toBe(expectedNonEloCapturedOn[type]);
       expect(
         FRONTIER[type].entries.map((entry) => [entry.score, entry.elo])
       ).toEqual(snapshot.entries.map((entry) => [entry.score, undefined]));
@@ -4373,7 +4378,24 @@ describe("frontier generated registry", () => {
     expect(frontier("s2s")).toMatchObject([
       {
         type: "s2s",
-        rank: 5,
+        rank: 3,
+        model: "GPT-Live-1.2 (Astra, high)",
+        score: 88.3,
+        provider: "openai",
+        dotPath: "v1.live.sessions",
+        modelId: "gpt-live-1.2",
+        transport: "websocket",
+        price: {
+          unit: "seconds",
+          min: 0.0008333333,
+          max: 0.0008333333,
+          asOf: "2026-12-19",
+          url: "https://developers.openai.com/api/docs/pricing",
+        },
+      },
+      {
+        type: "s2s",
+        rank: 6,
         model: "Grok Voice 3.0",
         score: 85.5,
         provider: "xai",
@@ -4390,29 +4412,12 @@ describe("frontier generated registry", () => {
       },
       {
         type: "s2s",
-        rank: 5,
+        rank: 6,
         model: "Grok Voice 3.0",
         score: 85.5,
         provider: "fal",
         dotPath: "xai.grokVoice",
         price: { unit: "dynamic" },
-      },
-      {
-        type: "s2s",
-        rank: 7,
-        model: "GPT-Live-1 (Astra, medium)",
-        score: 83.6,
-        provider: "openai",
-        dotPath: "v1.live.sessions",
-        modelId: "gpt-live-1",
-        transport: "websocket",
-        price: {
-          unit: "seconds",
-          min: 0.0008333333,
-          max: 0.0008333333,
-          asOf: "2026-11-04",
-          url: "https://developers.openai.com/api/docs/pricing",
-        },
       },
       {
         type: "s2s",
@@ -4517,14 +4522,18 @@ describe("frontier generated registry", () => {
       doc.indexOf("## music-generation-vocal (`music-vocal`)")
     );
     expect(s2sSection).toContain(
-      "[AA-Speech-to-Speech Index v2](https://artificialanalysis.ai/speech-to-speech),\ncaptured 2026-12-18"
+      "[AA-Speech-to-Speech Index v2](https://artificialanalysis.ai/speech-to-speech),\ncaptured 2026-12-19"
     );
     expect(s2sSection).toMatch(
       /\| Rank \| Model +\| Creator +\| Index \| Price +\| apicity endpoints +\|/
     );
     expect(s2sSection).toContain("90.9");
+    expect(s2sSection).toContain("88.3");
     expect(s2sSection).toContain("85.5");
     expect(s2sSection).toContain("75.5");
+    expect(s2sSection).toContain(
+      "[openai `gpt-live-1.2`](../packages/provider/openai/README.md#live) (WebSocket)"
+    );
     expect(s2sSection).toContain(
       "[xai `grok-voice-3.0`](../packages/provider/xai/README.md#realtime) (WebSocket)"
     );

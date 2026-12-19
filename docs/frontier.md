@@ -579,21 +579,32 @@ tokens; International (Singapore) and EU (Frankfurt) list $0.23 / $1.87.
 ## speech-to-speech (`s2s`)
 
 [AA-Speech-to-Speech Index v2](https://artificialanalysis.ai/speech-to-speech),
-captured 2026-12-18. Ranks real-time speech-to-speech models on the Artificial
+captured 2026-12-19. Ranks real-time speech-to-speech models on the Artificial
 Analysis Speech-to-Speech Index v2 (0-100 composite score); higher is better.
-Prices as of 2026-11-04 and 2026-12-11.
+Prices as of 2026-12-11 and 2026-12-19.
 
 | Rank | Model                         | Creator       | Index | Price                       | apicity endpoints                                                                                                                              |
 | ---- | ----------------------------- | ------------- | ----- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1    | Gemini Live Duplex 1 (Medium) | Google        | 90.9  | -                           | not yet in apicity                                                                                                                             |
 | 2    | Phonic 1.1 (High)             | Phonic        | 90.2  | -                           | not yet in apicity                                                                                                                             |
-| 3    | Muse Realtime Voice           | Meta          | 86.6  | -                           | not yet in apicity                                                                                                                             |
-| 4    | Gemini 4 Live (High)          | Google        | 86.6  | -                           | not yet in apicity                                                                                                                             |
-| 5    | Grok Voice 3.0                | SpaceXAI      | 85.5  | 0.0013333333 USD/s, dynamic | [xai `grok-voice-3.0`](../packages/provider/xai/README.md#realtime) (WebSocket), [fal `xai.grokVoice`](../packages/provider/fal/README.md#xai) |
-| 6    | Realtime1-Mini                | Fish Audio    | 84.9  | -                           | not yet in apicity                                                                                                                             |
-| 7    | GPT-Live-1 (Astra, medium)    | OpenAI        | 83.6  | 0.0008333333 USD/s          | [openai `gpt-live-1`](../packages/provider/openai/README.md#live) (WebSocket)                                                                  |
+| 3    | GPT-Live-1.2 (Astra, high)    | OpenAI        | 88.3  | 0.0008333333 USD/s          | [openai `gpt-live-1.2`](../packages/provider/openai/README.md#live) (WebSocket)                                                                |
+| 4    | Muse Realtime Voice           | Meta          | 86.6  | -                           | not yet in apicity                                                                                                                             |
+| 5    | Gemini 4 Live (High)          | Google        | 86.6  | -                           | not yet in apicity                                                                                                                             |
+| 6    | Grok Voice 3.0                | SpaceXAI      | 85.5  | 0.0013333333 USD/s, dynamic | [xai `grok-voice-3.0`](../packages/provider/xai/README.md#realtime) (WebSocket), [fal `xai.grokVoice`](../packages/provider/fal/README.md#xai) |
+| 7    | Realtime1-Mini                | Fish Audio    | 84.9  | -                           | not yet in apicity                                                                                                                             |
 | 8    | Eleven Realtime v1 Max        | ElevenLabs    | 80.2  | 0.0013333333 USD/s          | [elevenlabs `eleven_realtime_v1_max`](../packages/provider/elevenlabs/README.md#convai) (WebSocket)                                            |
 | 9    | Qwen Audio 3.0 Realtime Plus  | Alibaba Cloud | 75.5  | -                           | [alibaba `qwen-audio-3.0-realtime-plus`](../packages/provider/alibaba/README.md#apiws) (WebSocket)                                             |
+
+GPT-Live-1.2 (Astra, high): Open the GPT-Live primary WebSocket with
+connectOpenAiLive from @apicity/openai/realtime (or openai.ws.v1.live.sessions),
+send session.start { session: { model: "gpt-live-1.2", audio: { format } } },
+wait for session.started, stream base64 PCM with session.input_audio.append,
+then send session.close and read usage.seconds from session.closed; POST
+v1.live.sessions opens the same session over WebRTC (SDP offer in, SDP answer
+out), and the CLI describes the WS row with --method WS and does not open
+sessions. The board scores gpt-live-1.2 delegating to an Astra Responses backend
+at high effort: session.delegation { type: "responses", responses: { model,
+reasoning: { effort: "high" } } }.
 
 Grok Voice 3.0: Mints a client secret for browser Realtime WebSocket sessions;
 server callers connect with connectXaiRealtime from @apicity/xai/realtime (model
@@ -601,18 +612,6 @@ server callers connect with connectXaiRealtime from @apicity/xai/realtime (model
 
 Grok Voice 3.0: One-shot HTTP turn (audio_url in, WAV reply out) backed by xAI's
 Grok Voice agent; not a multi-turn WebSocket session.
-
-GPT-Live-1 (Astra, medium): Open the GPT-Live primary WebSocket with
-connectOpenAiLive from @apicity/openai/realtime (or openai.ws.v1.live.sessions),
-send session.start { session: { model: "gpt-live-1", audio: { format } } }, wait
-for session.started, stream base64 PCM with session.input_audio.append, then
-send session.close and read usage.seconds from session.closed; POST
-v1.live.sessions opens the same session over WebRTC (SDP offer in, SDP answer
-out), and the CLI describes the WS row with --method WS and does not open
-sessions. The board scores gpt-live-1 delegating to a Responses backend:
-session.delegation { type: "responses", responses: { model: "gpt-6.2-astra",
-reasoning: { effort: "medium" } } }. gpt-live-1 shuts down 2027-06-01;
-gpt-live-1.1 replaces it.
 
 Eleven Realtime v1 Max: Mints an ephemeral client secret for Realtime WebSocket
 sessions (session.model "eleven_realtime_v1_max"); connect to

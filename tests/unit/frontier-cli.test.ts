@@ -88,7 +88,7 @@ describe("apicity frontier", () => {
       /^tts-clone\s+text-to-speech-controlled-voice\s+AA-Speech-Arena Controlled Voice\s+2026-12-18\s+4\/10\s+elo$/m
     );
     expect(table).toMatch(
-      /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+2026-12-18\s+4\/9\s+index$/m
+      /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+2026-12-19\s+4\/9\s+index$/m
     );
     expect(table).toMatch(
       /^music-vocal\s+music-generation-vocal\s+AA-Music-Vocal v1\.1\s+2026-12-18\s+7\/10\s+elo$/m
@@ -460,13 +460,13 @@ describe("apicity frontier", () => {
     );
     expect(table).not.toContain("no data yet");
     expect(table).toMatch(
-      /^5\s+Grok Voice 3\.0\s+85\.5\s+xai\s+v1\.realtime\.clientSecrets \(websocket\)\s+grok-voice-3\.0\s+0\.0013333333 USD\/s\s+no$/m
+      /^3\s+GPT-Live-1\.2 \(Astra, high\)\s+88\.3\s+openai\s+v1\.live\.sessions \(websocket\)\s+gpt-live-1\.2\s+0\.0008333333 USD\/s\s+no$/m
     );
     expect(table).toMatch(
-      /^5\s+Grok Voice 3\.0\s+85\.5\s+fal\s+xai\.grokVoice\s+-\s+dynamic\s+no$/m
+      /^6\s+Grok Voice 3\.0\s+85\.5\s+xai\s+v1\.realtime\.clientSecrets \(websocket\)\s+grok-voice-3\.0\s+0\.0013333333 USD\/s\s+no$/m
     );
     expect(table).toMatch(
-      /^7\s+GPT-Live-1 \(Astra, medium\)\s+83\.6\s+openai\s+v1\.live\.sessions \(websocket\)\s+gpt-live-1\s+0\.0008333333 USD\/s\s+no$/m
+      /^6\s+Grok Voice 3\.0\s+85\.5\s+fal\s+xai\.grokVoice\s+-\s+dynamic\s+no$/m
     );
     expect(table).toMatch(
       /^8\s+Eleven Realtime v1 Max\s+80\.2\s+elevenlabs\s+v1\.convai\.realtime\.clientSecrets \(websocket\)\s+eleven_realtime_v1_max\s+0\.0013333333 USD\/s\s+no$/m
@@ -474,6 +474,7 @@ describe("apicity frontier", () => {
     expect(table).toMatch(
       /^9\s+Qwen Audio 3\.0 Realtime Plus\s+75\.5\s+alibaba\s+apiWs\.v1\.realtime \(websocket\)\s+qwen-audio-3\.0-realtime-plus\s+-\s+no$/m
     );
+    expect(table).not.toContain("GPT-Live-1 (Astra, medium)");
     expect(table).not.toContain("GPT-Live-1 (Sol, low)");
     expect(table).not.toContain("Gemini 3.8 Live");
     expect(table).toContain(
@@ -515,14 +516,27 @@ describe("apicity frontier", () => {
       expect(row).not.toHaveProperty("elo");
     }
     expect(envelope.data.map((row) => [row.rank, row.score])).toEqual([
-      [5, 85.5],
-      [5, 85.5],
-      [7, 83.6],
+      [3, 88.3],
+      [6, 85.5],
+      [6, 85.5],
       [8, 80.2],
       [9, 75.5],
     ]);
     expect(envelope.data[0]).toMatchObject({
-      rank: 5,
+      rank: 3,
+      model: "GPT-Live-1.2 (Astra, high)",
+      score: 88.3,
+      provider: "openai",
+      dotPath: "v1.live.sessions",
+      modelId: "gpt-live-1.2",
+      transport: "websocket",
+      price: { unit: "seconds", min: 0.0008333333, max: 0.0008333333 },
+    });
+    expect(envelope.data[0].note).toContain(
+      "Astra Responses backend at high effort"
+    );
+    expect(envelope.data[1]).toMatchObject({
+      rank: 6,
       model: "Grok Voice 3.0",
       provider: "xai",
       dotPath: "v1.realtime.clientSecrets",
@@ -534,28 +548,17 @@ describe("apicity frontier", () => {
         max: 0.0013333333,
       },
     });
-    expect(envelope.data[0].note).toContain("connectXaiRealtime");
-    expect(envelope.data[1]).toMatchObject({
-      rank: 5,
+    expect(envelope.data[1].note).toContain("connectXaiRealtime");
+    expect(envelope.data[2]).toMatchObject({
+      rank: 6,
       model: "Grok Voice 3.0",
       provider: "fal",
       dotPath: "xai.grokVoice",
       modelId: "-",
       price: { unit: "dynamic" },
     });
-    expect(envelope.data[1]).not.toHaveProperty("transport");
-    expect(envelope.data[1].note).toContain("One-shot HTTP turn");
-    expect(envelope.data[2]).toMatchObject({
-      rank: 7,
-      model: "GPT-Live-1 (Astra, medium)",
-      score: 83.6,
-      provider: "openai",
-      dotPath: "v1.live.sessions",
-      modelId: "gpt-live-1",
-      transport: "websocket",
-      price: { unit: "seconds", min: 0.0008333333, max: 0.0008333333 },
-    });
-    expect(envelope.data[2].note).toContain('"gpt-6.2-astra"');
+    expect(envelope.data[2]).not.toHaveProperty("transport");
+    expect(envelope.data[2].note).toContain("One-shot HTTP turn");
     expect(envelope.data[3]).toMatchObject({
       rank: 8,
       model: "Eleven Realtime v1 Max",

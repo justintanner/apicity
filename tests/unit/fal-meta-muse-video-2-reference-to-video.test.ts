@@ -49,7 +49,7 @@ describe("Meta Muse Video 2 reference-to-video", () => {
 
   it.each([
     { prompt: "" },
-    { prompt: "a".repeat(10001) },
+    { prompt: "a".repeat(32001) },
     { prompt: null },
     { duration: 3 },
     { duration: 31 },
@@ -67,8 +67,8 @@ describe("Meta Muse Video 2 reference-to-video", () => {
     expect(schema.safeParse({ prompt, ...fields }).success).toBe(false);
   });
 
-  it("accepts the maximum prompt length (10000 chars)", () => {
-    expect(schema.safeParse({ prompt: "a".repeat(10000) }).success).toBe(true);
+  it("accepts the maximum prompt length (32000 chars)", () => {
+    expect(schema.safeParse({ prompt: "a".repeat(32000) }).success).toBe(true);
   });
 
   it("requires prompt", () => {

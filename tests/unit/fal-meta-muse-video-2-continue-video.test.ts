@@ -20,7 +20,7 @@ describe("Muse Video 2 continue-video", () => {
     });
     expect(
       schema.safeParse({
-        prompt: "a".repeat(10_000),
+        prompt: "a".repeat(32_000),
         video_url,
         reference_image_urls: Array(20).fill("https://example.com/a.jpg"),
         reference_audio_urls: Array(5).fill("https://example.com/c.mp3"),
@@ -37,7 +37,7 @@ describe("Muse Video 2 continue-video", () => {
 
   it.each([
     { prompt: "" },
-    { prompt: "a".repeat(10_001) },
+    { prompt: "a".repeat(32_001) },
     { video_url: undefined },
     { video_url: ["https://example.com/v.mp4"] },
     { duration: 3 },

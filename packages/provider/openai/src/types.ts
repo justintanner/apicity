@@ -161,6 +161,7 @@ export type {
   OpenAiRealtimeCallRequestInput,
   OpenAiRealtimeCallParsedRequest,
   OpenAiLiveModel,
+  OpenAiLiveSpeechEagerness,
   OpenAiLiveTool,
   OpenAiLiveToolChoice,
   OpenAiLiveResponsesDelegationConfig,

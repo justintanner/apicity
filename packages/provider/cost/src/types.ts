@@ -176,7 +176,11 @@ export interface CostHints {
   // `v1.videos.upscale` reads it as the source video length (up to 15 s): 720p
   // and 1080p are free up to 10 s then 1 credit/s, 4K is 50 credits on Ultra
   // plans then 5 credits/s, above 15 s fails closed, and without a valid hint
-  // the estimate quotes the 15 s upper bound and warns.
+  // the estimate quotes the 15 s upper bound and warns. OpenAI `gpt-live-1.2`
+  // reads it as the seconds of the session the caller shared video, billed
+  // at 0.02 USD/min beside `durationSeconds` at the active audio rate; absent
+  // or 0 prices an audio-only session, and a value above `durationSeconds`
+  // fails closed.
   // Cost-only, like the rest of CostHints: never merged into payload, never
   // canonicalHash'd, never signed.
   inputDurationSeconds?: number;

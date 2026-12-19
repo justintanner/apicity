@@ -1003,7 +1003,8 @@ export const OpenAiRealtimeCallHangupRequestSchema = z.object({});
 // Live (GPT-Live)
 // ---------------------------------------------------------------------------
 
-// GPT-Live ids ship on OpenAI's own cadence (gpt-live-1, then gpt-live-1.1).
+// GPT-Live ids ship on OpenAI's own cadence (gpt-live-1, gpt-live-1.1, then
+// gpt-live-1.2, the first to take live video input over WebRTC).
 // The alias admits a later versioned id or a dated snapshot of one; anything
 // else, gpt-live-transcribe and the Realtime models included, is refused.
 const OpenAiLiveModelAliasSchema = z
@@ -1014,8 +1015,16 @@ const OpenAiLiveModelAliasSchema = z
   );
 
 export const OpenAiLiveModelSchema = z
-  .enum(["gpt-live-1", "gpt-live-1.1"])
+  .enum(["gpt-live-1", "gpt-live-1.1", "gpt-live-1.2"])
   .or(OpenAiLiveModelAliasSchema);
+
+// How readily the model starts speaking during a caller's pause (default
+// medium). Immutable after startup.
+export const OpenAiLiveSpeechEagernessSchema = z.enum([
+  "low",
+  "medium",
+  "high",
+]);
 
 export const OpenAiLiveReasoningSchema = z.object({
   effort: z
@@ -1095,6 +1104,9 @@ export const OpenAiLiveToolChoiceSchema = z.union([
 export const OpenAiLiveResponsesDelegationConfigSchema = z.object({
   // Backend Responses model, chosen independently of the voice model.
   model: z.string().min(1),
+  // Send the latest caller turn's audio beside its transcript. Needs a
+  // Responses model that takes audio input; set only at session creation.
+  include_input_audio: z.boolean().optional(),
   instructions: z.string().nullable().optional(),
   max_output_tokens: z.number().int().min(16).nullable().optional(),
   parallel_tool_calls: z.boolean().nullable().optional(),
@@ -1276,6 +1288,7 @@ export const OpenAiLiveSessionConfigSchema = z.object({
   input: z.array(OpenAiLiveInitialItemSchema).max(128).optional(),
   instructions: z.string().nullable().optional(),
   safety_identifier: z.string().max(128).nullable().optional(),
+  speech_eagerness: OpenAiLiveSpeechEagernessSchema.optional(),
   store: z.boolean().optional(),
   triggers: z.array(OpenAiLiveDecisionTriggerSchema).max(2).optional(),
   wake_policy: z
@@ -1964,6 +1977,9 @@ export type OpenAiRealtimeCallParsedRequest = z.output<
   typeof OpenAiRealtimeCallRequestSchema
 >;
 export type OpenAiLiveModel = z.input<typeof OpenAiLiveModelSchema>;
+export type OpenAiLiveSpeechEagerness = z.input<
+  typeof OpenAiLiveSpeechEagernessSchema
+>;
 export type OpenAiLiveTool = z.input<typeof OpenAiLiveToolSchema>;
 export type OpenAiLiveToolChoice = z.input<typeof OpenAiLiveToolChoiceSchema>;
 export type OpenAiLiveResponsesDelegationConfig = z.input<

@@ -28,6 +28,7 @@ import {
   OpenAiOrganizationProjectListQuerySchema,
   OpenAiOrganizationProjectRateLimitListQuerySchema,
   OpenAiLiveSessionCreateRequestSchema,
+  OpenAiLiveSessionStartEventSchema,
 } from "@apicity/openai/zod";
 
 describe("OpenAI Zod schemas", () => {
@@ -825,6 +826,7 @@ describe("OpenAI Zod schemas", () => {
       for (const model of [
         "gpt-live-1",
         "gpt-live-1.1",
+        "gpt-live-1.2",
         "gpt-live-2",
         "gpt-live-1.1-2027-01-15",
       ])
@@ -905,6 +907,59 @@ describe("OpenAI Zod schemas", () => {
           webrtc
         ).success
       ).toBe(true);
+    });
+
+    // GPT-Live-1.2 (changelog 2026-12-18): startup speech eagerness and the
+    // caller's audio for a Responses backend, on WebRTC and the WebSocket.
+    it("takes gpt-live-1.2 speech eagerness and caller audio for Responses on both transports", () => {
+      const session = (extra: Record<string, unknown>) => ({
+        model: "gpt-live-1.2",
+        audio: { output: { voice: "tanyang" } },
+        delegation: {
+          type: "responses",
+          responses: { model: "gpt-6.3-astra", include_input_audio: true },
+        },
+        ...extra,
+      });
+      const start = (extra: Record<string, unknown>) =>
+        OpenAiLiveSessionStartEventSchema.safeParse({
+          type: "session.start",
+          session: session(extra),
+        });
+      for (const speech_eagerness of ["low", "medium", "high"]) {
+        expect(
+          parse(session({ speech_eagerness }), webrtc).success,
+          speech_eagerness
+        ).toBe(true);
+        expect(start({ speech_eagerness }).success, speech_eagerness).toBe(
+          true
+        );
+      }
+      for (const extra of [
+        { speech_eagerness: "eager" },
+        { speech_eagerness: null },
+        {
+          delegation: {
+            type: "responses",
+            responses: { model: "gpt-6.3-astra", include_input_audio: "yes" },
+          },
+        },
+      ]) {
+        expect(
+          parse(session(extra), webrtc).success,
+          JSON.stringify(extra)
+        ).toBe(false);
+        expect(start(extra).success, JSON.stringify(extra)).toBe(false);
+      }
+      expect(
+        OpenAiLiveSessionCreateRequestSchema.parse({
+          session: session({ speech_eagerness: "low" }),
+          transport: webrtc,
+        }).session
+      ).toMatchObject({
+        speech_eagerness: "low",
+        delegation: { responses: { include_input_audio: true } },
+      });
     });
 
     it("refuses out-of-range settings the reference bounds", () => {

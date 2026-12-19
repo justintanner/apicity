@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- GPT-Live-1.2 on `post.v1.live.sessions` and `ws.v1.live.sessions`: `OpenAiLiveModelSchema` lists `gpt-live-1.2` (live camera input from an H.264 video section in the WebRTC offer), the Live session config adds `speech_eagerness` (exports `OpenAiLiveSpeechEagernessSchema` and `OpenAiLiveSpeechEagerness`), and `OpenAiLiveResponsesDelegationConfigSchema` adds `include_input_audio` (ac-wwutzx).
+
 - Export `OpenAiResponseReasoningEffortSchema` / `OpenAiResponseReasoningEffort` and widen `OpenAiResponseReasoningSchema.effort` (used by `v1.responses`, `v1.responses.inputTokens`, and `OpenAiResponseResponseReasoning`) from `"low" | "medium" | "high"` to OpenAI's documented Responses API enum `"none" | "minimal" | "low" | "medium" | "high" | "xhigh" | "max"` (read 2026-12-13; `gpt-6.3-astra` supports `low`, `medium`, `high`, `xhigh`, and `max`) (ac-r1mtqc).
 
 - Add `ws.v1.live.sessions` (`WS wss://api.openai.com/v1/live/sessions`, GPT-Live primary WebSocket) with `.schema` `OpenAiLiveSessionStartEventSchema`, and `connectOpenAiLive` / `openAiLiveSessionsURL` on `@apicity/openai/realtime`. Exports `OpenAiLiveAudioFormatSchema`, `OpenAiLiveWebSocketSessionConfigSchema` (no `wake_policy` or `idle_timeout_s`; adds `audio.format`), the client event types (`OpenAiLiveClientEvent` and its members), `OpenAiLiveServerEvent`, `OpenAiLiveSessionUsage`, `OpenAiLiveConnection`, `OpenAiLiveSessionOptions`, `OpenAiLiveConnectOptions`, and the `OpenAiWsNamespace` tree on `OpenAiProvider.ws`. `onClose` receives the close code and reason.

@@ -1,7 +1,9 @@
-import type { ModelPricing } from "./types";
+import type { CostHints } from "../types";
+import type { ModelPricing, PerUnitPricing } from "./types";
 import {
   asNumber,
   asString,
+  hintInputSeconds,
   hintSeconds,
   gptImageDimensions,
   gptImageOutputTokens,
@@ -155,7 +157,7 @@ const gptImage1p5: ModelPricing = {
 };
 
 // Duration-billed audio has no request-body length; never infer it from bytes.
-function perAudioMinute(perMinute: number): ModelPricing {
+function perAudioMinute(perMinute: number): PerUnitPricing {
   return {
     kind: "perUnit",
     unit: "seconds",
@@ -164,6 +166,18 @@ function perAudioMinute(perMinute: number): ModelPricing {
     rates: { "": perMinute / 60 },
     source,
   };
+}
+// Seconds of a GPT-Live-1.2 session with the caller's video shared: absent or
+// 0 is an audio-only session; anything else must be a positive count within
+// the billed durationSeconds, or the estimate fails closed.
+function gptLiveVideoSeconds(hints?: CostHints): number | undefined {
+  const raw = hints?.inputDurationSeconds;
+  if (raw === undefined || raw === 0) return 0;
+  const video = hintInputSeconds(hints);
+  const total = hintSeconds(hints);
+  return video !== undefined && total !== undefined && video <= total
+    ? video
+    : undefined;
 }
 function perCharacter(perMillion: number): ModelPricing {
   return {
@@ -725,6 +739,25 @@ export const openai: Record<string, ModelPricing> = {
   "gpt-live-1.1": {
     ...perAudioMinute(0.05),
     source: { url: source.url, asOf: "2026-12-11" },
+  },
+  // GPT-Live-1.2 adds live camera input over WebRTC: the same $0.05/min active
+  // audio rate plus $0.02/min while the caller shares video ($0.07/min
+  // together), billed per second. durationSeconds is the session's billed
+  // seconds and inputDurationSeconds the part of them with video shared;
+  // without it the session prices as audio only. Standby is not modelled.
+  "gpt-live-1.2": {
+    ...perAudioMinute(0.05),
+    extra: (_p, h) => {
+      const video = gptLiveVideoSeconds(h);
+      return video === undefined ? undefined : (video * 0.02) / 60;
+    },
+    warn: (_p, h) =>
+      hintSeconds(h) !== undefined && gptLiveVideoSeconds(h) === undefined
+        ? [
+            "openai 'gpt-live-1.2': costHints.inputDurationSeconds is the seconds the caller shared video, a positive number no larger than costHints.durationSeconds",
+          ]
+        : [],
+    source: { url: source.url, asOf: "2026-12-19" },
   },
   "tts-1": perCharacter(15),
   "tts-1-hd": perCharacter(30),

@@ -1021,6 +1021,59 @@ describe("PRICING data", () => {
     expect(missing.warnings.join(" ")).toContain("costHints.durationSeconds");
   });
 
+  it("openai prices gpt-live-1.2 per voice second plus 0.02 USD/min while the caller shares video", () => {
+    expect(PRICING.openai["gpt-live-1.2"]).toMatchObject({
+      kind: "perUnit",
+      unit: "seconds",
+      source: {
+        url: "https://developers.openai.com/api/docs/pricing",
+        asOf: "2026-12-19",
+      },
+    });
+    const estimate = (costHints: Record<string, unknown>) =>
+      computeEstimate({
+        provider: "openai",
+        payload: { model: "gpt-live-1.2" },
+        costHints,
+      });
+    // The voice-latency-cost guide's example: a two-minute active call with
+    // one minute of video costs 0.12 USD (0.10 audio plus 0.02 video).
+    const call = estimate({ durationSeconds: 120, inputDurationSeconds: 60 });
+    expect(call.warnings).toEqual([]);
+    expect(call.usd).toBeCloseTo(0.12, 12);
+    expect(call.breakdown).toMatchObject({ units: 120, extraUsd: 0.02 });
+    // Video for the whole session is the 0.07 USD/min rate.
+    expect(
+      estimate({ durationSeconds: 60, inputDurationSeconds: 60 }).usd
+    ).toBeCloseTo(0.07, 12);
+    // No video declared, or 0 seconds of it, prices the audio rate: the 15 s
+    // a WebRTC create bills at initialization is 0.0125 USD. The recorded
+    // video-offer session (live_u7_EwhETp3oM1YRo5alRxgMn0Z8qnKdxBbW) never
+    // connected media and closed with usage.seconds 15, active_seconds 15.
+    for (const hints of [
+      { durationSeconds: 15 },
+      { durationSeconds: 15, inputDurationSeconds: 0 },
+    ]) {
+      const audio = estimate(hints);
+      expect(audio.warnings, JSON.stringify(hints)).toEqual([]);
+      expect(audio.usd, JSON.stringify(hints)).toBeCloseTo(
+        (15 * 0.05) / 60,
+        12
+      );
+    }
+    // Video longer than the session, or not a positive count, fails closed.
+    for (const inputDurationSeconds of [61, -1, Number.NaN, "60"]) {
+      const bad = estimate({ durationSeconds: 60, inputDurationSeconds });
+      expect(bad.usd, String(inputDurationSeconds)).toBe(0);
+      expect(bad.warnings.join(" "), String(inputDurationSeconds)).toContain(
+        "costHints.inputDurationSeconds"
+      );
+    }
+    const missing = estimate({ inputDurationSeconds: 60 });
+    expect(missing.usd).toBe(0);
+    expect(missing.warnings.join(" ")).toContain("costHints.durationSeconds");
+  });
+
   it("alibaba prices qwen-audio-3.0-realtime-plus per text and audio token from declared response.done usage in Beijing and International scopes", () => {
     expect(PRICING.alibaba["qwen-audio-3.0-realtime-plus"]).toMatchObject({
       kind: "tokens",

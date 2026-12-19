@@ -5,12 +5,11 @@ import { setupPolly, teardownPolly, type PollyContext } from "../harness";
 
 // SDP lines end in CRLF (RFC 8866). The recording was made with CRLF, and git
 // may check the fixture out with LF, which would change the body.
-async function offerSdp(): Promise<string> {
+async function offerSdp(
+  fixture = "openai-realtime-offer.sdp"
+): Promise<string> {
   return (
-    await readFile(
-      new URL("../fixtures/openai-realtime-offer.sdp", import.meta.url),
-      "utf8"
-    )
+    await readFile(new URL(`../fixtures/${fixture}`, import.meta.url), "utf8")
   ).replace(/\r?\n/g, "\r\n");
 }
 
@@ -51,6 +50,50 @@ describe("OpenAI Live sessions", () => {
     expect(result.transport.type).toBe("webrtc");
     if (result.transport.type !== "webrtc") throw new Error("not webrtc");
     expect(result.transport.sdp).toContain("m=audio");
+  });
+
+  // GPT-Live-1.2 (2026-12-18) takes camera video on the same WebRTC peer
+  // connection: the offer carries a sendonly H.264 video section.
+  it("creates a gpt-live-1.2 WebRTC session with video, low speech eagerness and caller audio for Responses", async () => {
+    ctx = setupPolly("openai/live-sessions-gpt-live-1-2");
+    const provider = createOpenAi({
+      apiKey: process.env.OPENAI_API_KEY ?? "sk-test-key",
+    });
+    const req = {
+      session: {
+        model: "gpt-live-1.2",
+        instructions: "Be concise. Describe what the caller shows you.",
+        audio: { output: { voice: "tanyang" } },
+        speech_eagerness: "low",
+        delegation: {
+          type: "responses",
+          responses: {
+            model: "gpt-6.3-astra",
+            include_input_audio: true,
+            reasoning: { effort: "low" },
+          },
+        },
+      },
+      transport: {
+        type: "webrtc",
+        sdp: await offerSdp("openai-live-offer-video.sdp"),
+      },
+    } satisfies Parameters<typeof provider.post.v1.live.sessions>[0];
+    expect(provider.post.v1.live.sessions.schema.safeParse(req).success).toBe(
+      true
+    );
+
+    const result = await provider.post.v1.live.sessions(req);
+
+    expect(result.session.id).toEqual(expect.any(String));
+    expect(result.session.id.length).toBeGreaterThan(0);
+    expect(result.transport.type).toBe("webrtc");
+    if (result.transport.type !== "webrtc") throw new Error("not webrtc");
+    expect(result.transport.sdp).toContain("m=audio");
+    // A nonzero port accepts the camera track; the answer only receives it.
+    expect(result.transport.sdp).toMatch(/m=video [1-9]/);
+    expect(result.transport.sdp).toContain("a=rtpmap:102 H264/90000");
+    expect(result.transport.sdp).toContain("a=recvonly");
   });
 
   it("rejects an unknown GPT-Live model before creating a session", async () => {

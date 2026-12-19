@@ -4987,10 +4987,10 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "accrual",
       unit: "seconds",
       reason:
-        "Starts a GPT-Live session billed per second (active or standby rate); a WebRTC create bills 15 seconds at initialization, credited once it runs, and session.closed states usage.seconds; backend Responses calls bill separately",
+        "Starts a GPT-Live session billed per second (active or standby rate, plus 0.02 USD/min while a gpt-live-1.2 caller shares video); a WebRTC create bills 15 seconds at initialization, credited once it runs, and session.closed states usage.seconds; backend Responses calls bill separately",
       source: {
         url: "https://developers.openai.com/api/docs/guides/voice-latency-cost",
-        asOf: "2026-12-12",
+        asOf: "2026-12-19",
       },
     },
     ["POST v1.live.sessions"]

@@ -1670,6 +1670,8 @@ describe("fal display-only names (ac-j3d6ki.6)", () => {
     expect(modelDisplay("google", "gemini-transcribe-live-1")).toBe(
       "Gemini Transcribe Live 1"
     );
+    expect(modelSlug("openai", "gpt-live-1.2")).toBe("gptlive1p2");
+    expect(modelDisplay("openai", "gpt-live-1.2")).toBe("GPT-live 1.2");
     expect(modelSlug("google", "gemini-3.5-transcribe-live")).toBe(
       "gemini3p5transcribelive"
     );

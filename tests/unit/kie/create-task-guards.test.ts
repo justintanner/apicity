@@ -387,7 +387,7 @@ describe("CREATE_TASK_GUARDS membership rule", () => {
   // Not a count for its own sake — it makes any change to the guarded set show
   // up as a deliberate edit to this list.
   //
-  // The list is the point, not the number. It now holds all 199 ids of
+  // The list is the point, not the number. It now holds all 200 ids of
   // KIE_MEDIA_MODELS, which is what makes it worth spelling out rather than
   // asserting `guarded.sort()` equals `[...KIE_MEDIA_MODELS].sort()`: that
   // form is self-referential — it passes whatever the catalogue says, so an
@@ -396,8 +396,8 @@ describe("CREATE_TASK_GUARDS membership rule", () => {
   it("guards exactly the models pinned in this list", () => {
     expect(
       guarded,
-      "Update this deliberate 199-entry pin when the guarded model set changes"
-    ).toHaveLength(199);
+      "Update this deliberate 200-entry pin when the guarded model set changes"
+    ).toHaveLength(200);
     expect([...guarded].sort()).toEqual(
       [
         "kling-3.0/video",
@@ -599,6 +599,7 @@ describe("CREATE_TASK_GUARDS membership rule", () => {
         "ltx/2-5-pro-image-to-video",
         "happywan/video",
         "happywan/video-prime",
+        "muse/video-2-0",
       ].sort()
     );
   });

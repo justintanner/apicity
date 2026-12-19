@@ -691,6 +691,15 @@ export const RUNTIME_VARIANT_EXCEPTIONS = Object.freeze([
     rationale:
       "PixVerse V7 reference-to-video was added after the frozen September catalog; these live per-second rates are backed by the dated supplemental feed capture.",
   })),
+  {
+    key: "muse/video-2-0",
+    variant: "720p",
+    status: "pricing-only",
+    provenance:
+      'tests/fixtures/kie-pricing-evidence/muse-video-2-0-2026-12-19.json: the feed row "Muse Video 2.0, video generation, 720p", the GET /api/v1/models pricingDesc and GET /api/v1/models/muse/video-2-0/price, read 2026-12-18 and 2026-12-19: 6 credits = 0.03 USD per second of generated video at 720p, sound and reference images included',
+    rationale:
+      "Muse Video 2.0 was added after the frozen September catalog; this live per-second rate is backed by the dated supplemental feed capture.",
+  },
   ...["1K", "2K", "4K", "8K"].map((variant) => ({
     key: "nano-banana-3-segment",
     variant,

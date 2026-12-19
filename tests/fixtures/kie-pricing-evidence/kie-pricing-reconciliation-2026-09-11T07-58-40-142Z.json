@@ -1801,10 +1801,10 @@
       "endpoints": 71
     },
     "final": {
-      "models": 199,
-      "pricingKeys": 267,
-      "slugKeys": 269,
-      "displayKeys": 269,
+      "models": 200,
+      "pricingKeys": 268,
+      "slugKeys": 270,
+      "displayKeys": 270,
       "schemaWithoutPricing": 4,
       "pricingOnly": 72,
       "endpoints": 81
@@ -1820,11 +1820,11 @@
       "endpoints": "scripts/endpoint-docs.tsv"
     },
     "hashes": {
-      "packages/provider/kie/src/zod.ts": "sha256:380eb7c05cafbf1f42436fe3a38e3b29c5bf0fea68010c1292050a7b16649ea2",
-      "packages/provider/kie/src/model-schemas.ts": "sha256:372cecef9633576e387ef3c2084cc30471004320cc71d248e59b5fa6570bf19d",
-      "packages/provider/kie/src/kie.ts": "sha256:9e9dab81d988fc2d21f74bdb8c128c15db96c24313f9f3d4afbb40bd865b7068",
-      "packages/provider/cost/src/pricing/kie.ts": "sha256:927c96dacb3f9f444f028bb432267e5430c001ecde3d1f8812dc0d166aad8a2c",
-      "packages/provider/cost/src/slugs.ts": "sha256:a0a2c15ab15d20141e77df0785825694122139f2846c01911cf7b89c93577ec3",
+      "packages/provider/kie/src/zod.ts": "sha256:82bb35e422d17b461b4a8229c8128cd200a00403c5dfd3426501aecad2405b88",
+      "packages/provider/kie/src/model-schemas.ts": "sha256:f62cea4c508d2316e753d1884a104074e6f257dfda1e07b0384e5961f038d51d",
+      "packages/provider/kie/src/kie.ts": "sha256:d0aa2b3cd9f8f01e553fbda9d44c4f77f5e177d0759db16c3cc95076486fbdf7",
+      "packages/provider/cost/src/pricing/kie.ts": "sha256:d081bf1ff80c7e6d8d4d8e0a67ae8fcf762ff6e627073b448063134f96f61b5e",
+      "packages/provider/cost/src/slugs.ts": "sha256:227612e6a2fff891c39a1604a807c4839ce47ca3970976a7bc57b43c8f399799",
       "scripts/endpoint-docs.tsv": "sha256:202cc7db2ef762fc2986402c92e110fa196594ac60c9401b4e9f7c2b6f1bcf43"
     }
   },
@@ -22615,6 +22615,15 @@
         "linkedRows": [],
         "disposition": "upstream-unmappable",
         "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+      },
+      {
+        "id": "muse/video-2-0",
+        "descriptor": true,
+        "guard": true,
+        "pricingKey": "muse/video-2-0",
+        "linkedRows": [],
+        "disposition": "upstream-unmappable",
+        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
       }
     ],
     "endpoints": [
@@ -23767,6 +23776,12 @@
       },
       {
         "key": "happywan/video-prime",
+        "linkedRows": [],
+        "disposition": "upstream-unmappable",
+        "rationale": "Legacy/current pricing key has no matching row in the frozen official pull and requires a later evidence decision."
+      },
+      {
+        "key": "muse/video-2-0",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
         "rationale": "Legacy/current pricing key has no matching row in the frozen official pull and requires a later evidence decision."
@@ -25744,6 +25759,10 @@
         "disposition": "supported"
       },
       {
+        "key": "muse/video-2-0",
+        "disposition": "supported"
+      },
+      {
         "key": "minimax-h3/text-to-video",
         "disposition": "supported"
       },
@@ -26819,6 +26838,10 @@
       },
       {
         "key": "happywan/video-prime",
+        "disposition": "supported"
+      },
+      {
+        "key": "muse/video-2-0",
         "disposition": "supported"
       },
       {
@@ -28341,16 +28364,16 @@
     },
     "apiCity": {
       "models": {
-        "count": 199,
-        "descriptors": 199,
-        "guards": 199,
+        "count": 200,
+        "descriptors": 200,
+        "guards": 200,
         "withoutPricing": 4,
         "dispositionCounts": {
           "supported": 99,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
-          "upstream-unmappable": 100
+          "upstream-unmappable": 101
         },
         "unclassified": 0
       },
@@ -28368,20 +28391,20 @@
         "unclassified": 0
       },
       "pricingKeys": {
-        "count": 267,
+        "count": 268,
         "dispositionCounts": {
           "supported": 149,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
-          "upstream-unmappable": 118
+          "upstream-unmappable": 119
         },
         "unclassified": 0
       },
       "slugs": {
-        "count": 269,
+        "count": 270,
         "dispositionCounts": {
-          "supported": 269,
+          "supported": 270,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
@@ -28390,9 +28413,9 @@
         "unclassified": 0
       },
       "displays": {
-        "count": 269,
+        "count": 270,
         "dispositionCounts": {
-          "supported": 269,
+          "supported": 270,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
@@ -30061,6 +30084,13 @@
         "status": "pricing-only",
         "provenance": "tests/fixtures/kie-pricing-evidence/pixverse-v7-reference-to-video-2026-12-16.json: feed cells, the GET /api/v1/models pricingDesc, GET /api/v1/models/{model}/price and the docs read 2026-12-16: 7.2/14.2/28.4/53.4 credits = 0.036/0.071/0.142/0.267 USD per billed second at 480p/720p/1080p/2K, billed seconds = output + summed reference video length rounded up once, up to 90; reference images, reference audio and generated audio free",
         "rationale": "PixVerse V7 reference-to-video was added after the frozen September catalog; these live per-second rates are backed by the dated supplemental feed capture."
+      },
+      {
+        "key": "muse/video-2-0",
+        "variant": "720p",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/muse-video-2-0-2026-12-19.json: the feed row \"Muse Video 2.0, video generation, 720p\", the GET /api/v1/models pricingDesc and GET /api/v1/models/muse/video-2-0/price, read 2026-12-18 and 2026-12-19: 6 credits = 0.03 USD per second of generated video at 720p, sound and reference images included",
+        "rationale": "Muse Video 2.0 was added after the frozen September catalog; this live per-second rate is backed by the dated supplemental feed capture."
       },
       {
         "key": "nano-banana-3-segment",

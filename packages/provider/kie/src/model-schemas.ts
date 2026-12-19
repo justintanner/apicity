@@ -1153,6 +1153,85 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
     type: "video",
     fields: happyWanVideoPrimeFields,
   },
+  // https://docs.kie.ai/market/muse/video-2-0
+  "muse/video-2-0": {
+    type: "video",
+    fields: {
+      prompt: {
+        type: "string",
+        required: true,
+        minLength: 1,
+        maxLength: 32000,
+        description:
+          'What happens in the clip (1-32,000 characters, not blank). Name reference media as @Image1, @Video1, @Audio1 (numbered from 1 in array order, case-sensitive), e.g. "use @Image1 as the first frame" for image to video. With previous_video, call it "the previous video" and describe only what happens next',
+      },
+      reference_images: {
+        type: "array",
+        maxItems: 20,
+        description:
+          'Reference images, up to 20 (JPEG, PNG or WebP), each a public http(s) URL or {"image_url": "..."}, named @Image1, @Image2, ... in the prompt. One image plus a prompt naming @Image1 as the first frame is image to video',
+        items: {
+          type: "string",
+          acceptedTypes: ["string", "object"],
+          description: 'Public http(s) URL, or {"image_url": "<url>"}',
+        },
+      },
+      reference_videos: {
+        type: "array",
+        maxItems: 5,
+        description:
+          'Reference videos, up to 5 MP4 or MOV clips totalling 30 s or less, each a public http(s) URL or {"video_url": "..."}, named @Video1, @Video2, ... in the prompt (to edit a clip or borrow its camera movement)',
+        items: {
+          type: "string",
+          acceptedTypes: ["string", "object"],
+          description: 'Public http(s) URL, or {"video_url": "<url>"}',
+        },
+      },
+      reference_audios: {
+        type: "array",
+        maxItems: 5,
+        description:
+          'Reference audio, up to 5 clips (WAV, MP3, OGG, FLAC or M4A), each a public http(s) URL or {"audio_url": "..."}, named @Audio1, @Audio2, ... in the prompt (a voice or music)',
+        items: {
+          type: "string",
+          acceptedTypes: ["string", "object"],
+          description: 'Public http(s) URL, or {"audio_url": "<url>"}',
+        },
+      },
+      previous_video: {
+        type: "string",
+        acceptedTypes: ["string", "object"],
+        description:
+          'The shot to continue from, a public http(s) URL or {"video_url": "..."}. The result is a new clip that picks up from its last frame, not the two joined. Can be combined with reference media',
+      },
+      ratio: {
+        type: "string",
+        enum: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9", "auto"],
+        default: "16:9",
+        description:
+          "Output aspect ratio (default 16:9): 16:9 and 9:16 give 1280x720 and 720x1280, 1:1 720x720, 4:3 and 3:4 960x720 and 720x960, 21:9 1344x576; auto lets the model choose from the prompt",
+      },
+      resolution: {
+        type: "string",
+        enum: ["720p"],
+        default: "720p",
+        description: "Output resolution; only 720p (the default)",
+      },
+      duration: {
+        type: "integer",
+        minimum: -1,
+        maximum: 30,
+        default: 10,
+        description:
+          "Output length in whole seconds, 4-30, or -1 to let the model decide (default 10: about 10 s when omitted; 0-3 are refused). The task result reports the actual length, which is what bills",
+      },
+      nsfw_checker: {
+        type: "boolean",
+        description:
+          "Extra content filtering; omitted or false returns the model's result directly",
+      },
+    },
+  },
   "kling-3.0/video": {
     type: "video",
     fields: {

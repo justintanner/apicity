@@ -480,6 +480,9 @@ export const KIE_MEDIA_MODELS = [
   // https://docs.kie.ai/market/happywan/.
   "happywan/video",
   "happywan/video-prime",
+  // Muse (Meta) — enum-only vendor (one model id for every usage). Docs under
+  // https://docs.kie.ai/market/muse/.
+  "muse/video-2-0",
 ] as const;
 
 export const KieMediaModelSchema = z
@@ -5393,6 +5396,167 @@ export const HappyWanVideoPrimeRequestSchema = z
   .superRefine((value, ctx) => {
     addHappyWanVideoIssues(value.input, ctx, "happywan/video-prime");
     addHappyWanVideoPrimeIssues(value.input, ctx);
+  });
+
+// Muse Video 2.0 (Meta). Docs: https://docs.kie.ai/market/muse/video-2-0
+// (read 2026-12-18 and again, unchanged, 2026-12-19; the free
+// GET /api/v1/models/muse/video-2-0/schema matches). One model id covers four
+// usages, chosen by the inputs sent: text to video (prompt only), image to
+// video (reference_images plus a prompt that names @Image1, e.g. "use @Image1
+// as the first frame"), multimodal reference (reference_images,
+// reference_videos and reference_audios named @ImageN / @VideoN / @AudioN,
+// numbered from 1 in array order, case-sensitive) and continuing a shot
+// (previous_video plus a prompt about what happens next, which calls it "the
+// previous video", never @Video). A media item is a public http(s) URL or an
+// object holding it. The output is one 720p MP4 with sound. KIE says images,
+// aspect_ratio and watermark do not exist for this model and answer 422, so
+// they are declared `never` and fail before an OTP is spent. The input
+// videos' 30 s total is documented only: the request carries no lengths.
+// KIE bills each second of generated video; sound and reference media are
+// included (product page, 2026-12-19).
+const MuseVideo20HttpUrlSchema = z
+  .string()
+  .url()
+  .regex(/^https?:\/\/.+/i, "Expected a public http(s) URL");
+
+export const MuseVideo20RatioSchema = z.enum([
+  "16:9",
+  "9:16",
+  "1:1",
+  "4:3",
+  "3:4",
+  "21:9",
+  "auto",
+]);
+
+export const MuseVideo20InputSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .max(32000)
+    .regex(/\S/, "prompt cannot be blank")
+    .describe(
+      'What happens in the clip (1-32,000 characters, not blank). Name reference media as @Image1, @Video1, @Audio1 (numbered from 1 in array order, case-sensitive), e.g. "use @Image1 as the first frame" for image to video. With previous_video, call it "the previous video" and describe only what happens next'
+    ),
+  reference_images: z
+    .array(
+      z.union([
+        MuseVideo20HttpUrlSchema,
+        z.object({ image_url: MuseVideo20HttpUrlSchema }),
+      ])
+    )
+    .max(20)
+    .optional()
+    .describe(
+      'Reference images, up to 20 (JPEG, PNG or WebP), each a public http(s) URL or {"image_url": "..."}, named @Image1, @Image2, ... in the prompt. One image plus a prompt naming @Image1 as the first frame is image to video'
+    ),
+  reference_videos: z
+    .array(
+      z.union([
+        MuseVideo20HttpUrlSchema,
+        z.object({ video_url: MuseVideo20HttpUrlSchema }),
+      ])
+    )
+    .max(5)
+    .optional()
+    .describe(
+      'Reference videos, up to 5 MP4 or MOV clips totalling 30 s or less, each a public http(s) URL or {"video_url": "..."}, named @Video1, @Video2, ... in the prompt (to edit a clip or borrow its camera movement)'
+    ),
+  reference_audios: z
+    .array(
+      z.union([
+        MuseVideo20HttpUrlSchema,
+        z.object({ audio_url: MuseVideo20HttpUrlSchema }),
+      ])
+    )
+    .max(5)
+    .optional()
+    .describe(
+      'Reference audio, up to 5 clips (WAV, MP3, OGG, FLAC or M4A), each a public http(s) URL or {"audio_url": "..."}, named @Audio1, @Audio2, ... in the prompt (a voice or music)'
+    ),
+  previous_video: z
+    .union([
+      MuseVideo20HttpUrlSchema,
+      z.object({ video_url: MuseVideo20HttpUrlSchema }),
+    ])
+    .optional()
+    .describe(
+      'The shot to continue from, a public http(s) URL or {"video_url": "..."}. The result is a new clip that picks up from its last frame, not the two joined. Can be combined with reference media'
+    ),
+  ratio: MuseVideo20RatioSchema.default("16:9").describe(
+    "Output aspect ratio (documented default 16:9): 16:9 and 9:16 give 1280x720 and 720x1280, 1:1 720x720, 4:3 and 3:4 960x720 and 720x960, 21:9 1344x576; auto lets the model choose from the prompt. With ratio omitted, a 768x1024 first-frame image came back 720x960 (2026-12-19), so send ratio when the shape matters"
+  ),
+  resolution: z
+    .enum(["720p"])
+    .default("720p")
+    .describe("Output resolution; only 720p (the default)"),
+  duration: z
+    .union([z.literal(-1), z.number().int().min(4).max(30)])
+    .default(10)
+    .describe(
+      "Output length in whole seconds, 4-30, or -1 to let the model decide (default 10: about 10 s when omitted). The task result reports the actual length, which is what bills"
+    ),
+  nsfw_checker: z
+    .boolean()
+    .optional()
+    .describe(
+      "Extra content filtering; omitted or false returns the model's result directly"
+    ),
+  images: z
+    .never({
+      error:
+        "muse/video-2-0 has no images field (KIE answers 422); send reference_images",
+    })
+    .optional()
+    .describe("Not accepted: use reference_images"),
+  aspect_ratio: z
+    .never({
+      error:
+        "muse/video-2-0 has no aspect_ratio field (KIE answers 422); send ratio",
+    })
+    .optional()
+    .describe("Not accepted: use ratio"),
+  watermark: z
+    .never({
+      error: "muse/video-2-0 has no watermark field (KIE answers 422)",
+    })
+    .optional()
+    .describe("Not accepted"),
+});
+
+const MUSE_VIDEO_20_TAG_LISTS = {
+  Image: "reference_images",
+  Video: "reference_videos",
+  Audio: "reference_audios",
+} as const;
+
+export const MuseVideo20RequestSchema = z
+  .object({
+    model: z.literal("muse/video-2-0"),
+    callBackUrl: z.string().url().optional(),
+    input: MuseVideo20InputSchema,
+  })
+  .superRefine((value, ctx) => {
+    // Upstream: the @ImageN / @VideoN / @AudioN tags "must match the arrays
+    // you send", counting from 1. A tag past the end of its list (or naming
+    // a list that was not sent) points at nothing.
+    const { input } = value;
+    for (const match of input.prompt.matchAll(/@(Image|Video|Audio)(\d+)/g)) {
+      const kind = match[1] as keyof typeof MUSE_VIDEO_20_TAG_LISTS;
+      const index = Number(match[2]);
+      const field = MUSE_VIDEO_20_TAG_LISTS[kind];
+      const count = input[field]?.length ?? 0;
+      if (index >= 1 && index <= count) continue;
+      const hint =
+        kind === "Video" && input.previous_video !== undefined && count === 0
+          ? '; call previous_video "the previous video", not @Video1'
+          : "";
+      ctx.addIssue({
+        code: "custom",
+        message: `muse/video-2-0 prompt names ${match[0]}, but ${field} has ${count} item${count === 1 ? "" : "s"} (tags count from 1 in array order)${hint}`,
+        path: ["input", "prompt"],
+      });
+    }
   });
 
 // Docs: https://docs.kie.ai/market/google/nanobanana-2-1
@@ -12293,6 +12457,7 @@ export const MediaGenerationRequestSchema = z.union([
   Ltx25ProImageToVideoRequestSchema,
   HappyWanVideoRequestSchema,
   HappyWanVideoPrimeRequestSchema,
+  MuseVideo20RequestSchema,
   NanoBanana2LiteRequestSchema,
   GptImageToImageRequestSchema,
   GptImage15TextToImageRequestSchema,
@@ -14534,6 +14699,14 @@ export type HappyWanVideoPrimeRequest = z.input<
 export type HappyWanVideoPrimeRequestInput = HappyWanVideoPrimeRequest;
 export type HappyWanVideoPrimeParsedRequest = z.output<
   typeof HappyWanVideoPrimeRequestSchema
+>;
+export type MuseVideo20Ratio = z.infer<typeof MuseVideo20RatioSchema>;
+export type MuseVideo20Input = z.input<typeof MuseVideo20InputSchema>;
+export type MuseVideo20ParsedInput = z.output<typeof MuseVideo20InputSchema>;
+export type MuseVideo20Request = z.input<typeof MuseVideo20RequestSchema>;
+export type MuseVideo20RequestInput = MuseVideo20Request;
+export type MuseVideo20ParsedRequest = z.output<
+  typeof MuseVideo20RequestSchema
 >;
 
 export type ViduQ4ReferenceAspectRatio = z.infer<

@@ -1862,6 +1862,33 @@ describe("KIE feed drift", () => {
         }),
       ]);
     });
+
+    // ac-zhzaxp wraps muse/video-2-0. Its one feed row, "Muse Video 2.0,
+    // video generation, 720p", prices a generated second at 720p, the
+    // model's only resolution, and compares with the 720p cell through the
+    // generic resolution parser.
+    it("compares the Muse Video 2.0 row with its 720p cell", async () => {
+      const rows = await rowsOf(
+        "tests/fixtures/kie-pricing-evidence/muse-video-2-0-2026-12-19.json"
+      );
+      expect(rows).toHaveLength(1);
+      const result = await reportFor(rows);
+      expect(result.compared).toBe(1);
+      expect(result.same).toBe(1);
+      expect(result.differ).toEqual([]);
+      expect(result.notCompared).toEqual([]);
+
+      const moved = await reportFor(
+        rows.map((row) => ({ ...row, creditPrice: "8", usdPrice: "0.04" }))
+      );
+      expect(moved.differ).toEqual([
+        expect.objectContaining({
+          key: "muse/video-2-0",
+          variant: "720p",
+          tableUsd: 0.03,
+        }),
+      ]);
+    });
   });
 
   // Kie Image Upscale bills one tier by output pixels, which the request

@@ -176,7 +176,7 @@ export const FRONTIER_TYPES = [
     aliases: ["realtime-voice", "sts"],
     leaderboardId: "AA-Speech-to-Speech Index v2",
     sourceUrl: "https://artificialanalysis.ai/speech-to-speech",
-    capturedOn: "2026-12-18",
+    capturedOn: "2026-12-19",
     methodology:
       "Ranks real-time speech-to-speech models on the Artificial Analysis Speech-to-Speech Index v2 (0-100 composite score); higher is better.",
     derived: false,
@@ -2894,7 +2894,7 @@ export const FRONTIER = {
   s2s: {
     leaderboardId: "AA-Speech-to-Speech Index v2",
     sourceUrl: "https://artificialanalysis.ai/speech-to-speech",
-    capturedOn: "2026-12-18",
+    capturedOn: "2026-12-19",
     methodology:
       "Ranks real-time speech-to-speech models on the Artificial Analysis Speech-to-Speech Index v2 (0-100 composite score); higher is better.",
     metric: {
@@ -2919,20 +2919,35 @@ export const FRONTIER = {
       },
       {
         rank: 3,
+        model: "GPT-Live-1.2 (Astra, high)",
+        creator: "OpenAI",
+        score: 88.3,
+        endpoints: [
+          {
+            provider: "openai",
+            dotPath: "v1.live.sessions",
+            modelId: "gpt-live-1.2",
+            transport: "websocket",
+            note: 'Open the GPT-Live primary WebSocket with connectOpenAiLive from @apicity/openai/realtime (or openai.ws.v1.live.sessions), send session.start { session: { model: "gpt-live-1.2", audio: { format } } }, wait for session.started, stream base64 PCM with session.input_audio.append, then send session.close and read usage.seconds from session.closed; POST v1.live.sessions opens the same session over WebRTC (SDP offer in, SDP answer out), and the CLI describes the WS row with --method WS and does not open sessions. The board scores gpt-live-1.2 delegating to an Astra Responses backend at high effort: session.delegation { type: "responses", responses: { model, reasoning: { effort: "high" } } }.',
+          },
+        ],
+      },
+      {
+        rank: 4,
         model: "Muse Realtime Voice",
         creator: "Meta",
         score: 86.6,
         endpoints: [],
       },
       {
-        rank: 4,
+        rank: 5,
         model: "Gemini 4 Live (High)",
         creator: "Google",
         score: 86.6,
         endpoints: [],
       },
       {
-        rank: 5,
+        rank: 6,
         model: "Grok Voice 3.0",
         creator: "SpaceXAI",
         score: 85.5,
@@ -2953,26 +2968,11 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 6,
+        rank: 7,
         model: "Realtime1-Mini",
         creator: "Fish Audio",
         score: 84.9,
         endpoints: [],
-      },
-      {
-        rank: 7,
-        model: "GPT-Live-1 (Astra, medium)",
-        creator: "OpenAI",
-        score: 83.6,
-        endpoints: [
-          {
-            provider: "openai",
-            dotPath: "v1.live.sessions",
-            modelId: "gpt-live-1",
-            transport: "websocket",
-            note: 'Open the GPT-Live primary WebSocket with connectOpenAiLive from @apicity/openai/realtime (or openai.ws.v1.live.sessions), send session.start { session: { model: "gpt-live-1", audio: { format } } }, wait for session.started, stream base64 PCM with session.input_audio.append, then send session.close and read usage.seconds from session.closed; POST v1.live.sessions opens the same session over WebRTC (SDP offer in, SDP answer out), and the CLI describes the WS row with --method WS and does not open sessions. The board scores gpt-live-1 delegating to a Responses backend: session.delegation { type: "responses", responses: { model: "gpt-6.2-astra", reasoning: { effort: "medium" } } }. gpt-live-1 shuts down 2027-06-01; gpt-live-1.1 replaces it.',
-          },
-        ],
       },
       {
         rank: 8,

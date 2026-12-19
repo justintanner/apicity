@@ -10455,14 +10455,16 @@ export type FalMetaMuseImageEditParsedRequest = z.output<
   typeof FalMetaMuseImageEditRequestSchema
 >;
 
-// Pinned to the live queue OpenAPI read on 2026-12-17
-// (sha256 445213e30ff1d87886704f2d83510b4aeae2e8a14474f459d324a6b4a90d3767). Field order follows x-fal-order-properties.
+// Pinned to the live queue OpenAPI read on 2026-12-19
+// (sha256 a280d2d2eeef636f3e874104d89176d74589d8ac3eefad6613c43c5bc771ce55),
+// which raised prompt maxLength from 10000 to 32000. Field order follows
+// x-fal-order-properties.
 // Docs: https://fal.ai/models/meta/muse-video-2/video-to-video/api
 export const FalMetaMuseVideo2VideoToVideoRequestSchema = z.object({
   prompt: z
     .string()
     .min(1)
-    .max(10_000)
+    .max(32000)
     .describe(
       "What to change in @Video1: restyle it, add, remove or replace an object or character, add effects, or change the camera or motion. Whole-clip changes (time of day, weather, outfits) work best. Refer to inputs as @Image1, @Image2, ... (reference_image_urls), @Video1, ... (video_urls) and @Audio1, ... (reference_audio_urls), in the order you send them. Put dialogue in quotes with the speaker."
     ),
@@ -10517,14 +10519,16 @@ export type FalMetaMuseVideo2VideoToVideoParsedRequest = z.output<
   typeof FalMetaMuseVideo2VideoToVideoRequestSchema
 >;
 
-// Pinned to the live queue OpenAPI read on 2026-12-17
-// (sha256 02282136965517db6670e6ee164031ed513bcb0e36aa6372bb416f1bd54e055e). Field order follows x-fal-order-properties.
+// Pinned to the live queue OpenAPI read on 2026-12-19
+// (sha256 7b1e5aef71afda21474867888cf79a3dbe48c959c1faa6c85963ac00c6826471),
+// which raised prompt maxLength from 10000 to 32000. Field order follows
+// x-fal-order-properties.
 // Docs: https://fal.ai/models/meta/muse-video-2/continue-video/api
 export const FalMetaMuseVideo2ContinueVideoRequestSchema = z.object({
   prompt: z
     .string()
     .min(1)
-    .max(10_000)
+    .max(32000)
     .describe(
       'Only what happens next; the new clip picks up from the last frame of the video. Say "Hard cut to" and a new place for a clean break. Refer to inputs as @Image1, @Image2, ... (reference_image_urls), @Video1, ... (video_urls) and @Audio1, ... (reference_audio_urls), in the order you send them. Put dialogue in quotes with the speaker.'
     ),
@@ -10590,17 +10594,18 @@ const MuseVideo2AspectRatioSchema = z.enum([
   "21:9",
 ]);
 
-// Pinned to the live queue OpenAPI read on 2026-12-17
-// (sha256 b4bc8bb1c0d27d897e446644177c8d14c801b7ca657a20655581465c85c8f293).
-// Field order follows x-fal-order-properties. Five free 422 probes the same
-// day confirmed prompt minLength 1 / maxLength 10000, integer duration 4-30,
-// resolution "720p", and the six aspect_ratio values.
+// Pinned to the live queue OpenAPI read on 2026-12-19
+// (sha256 1715ffba7cd521be3c1969df22e99cbf294d63a64b701e5a57f28c9cea902263),
+// which raised prompt maxLength from 10000 to 32000. Field order follows
+// x-fal-order-properties. Five free 422 probes on 2026-12-17 confirmed
+// prompt minLength 1, integer duration 4-30, resolution "720p", and the six
+// aspect_ratio values.
 // Docs: https://fal.ai/models/meta/muse-video-2/text-to-video/api
 export const FalMetaMuseVideo2TextToVideoRequestSchema = z.object({
   prompt: z
     .string()
     .min(1)
-    .max(10000)
+    .max(32000)
     .describe("Text prompt describing the video to generate."),
   duration: z
     .number()
@@ -10630,18 +10635,18 @@ export type FalMetaMuseVideo2TextToVideoParsedRequest = z.output<
 // Meta Muse Video 2 image-to-video
 // ---------------------------------------------------------------------------
 
-// Pinned to the live queue OpenAPI read on 2026-12-17
-// (sha256 a75f903ac81271db1c8339c5dc0a475323c0f50a3252dd387d0e5d7a7d52f15f).
-// Field order follows x-fal-order-properties. Four free 422 probes the same
-// day confirmed prompt minLength 1 / maxLength 9964, required image_url,
-// integer duration 4-30, resolution "720p", and the six nullable aspect_ratio
-// values.
+// Pinned to the live queue OpenAPI read on 2026-12-19
+// (sha256 abf4c7f2f00a47851f250de006092f7d367e01d083aa86eb79df3ba25e47f941),
+// which raised prompt maxLength from 9964 to 31964. Field order follows
+// x-fal-order-properties. Four free 422 probes on 2026-12-17 confirmed
+// prompt minLength 1, required image_url, integer duration 4-30, resolution
+// "720p", and the six nullable aspect_ratio values.
 // Docs: https://fal.ai/models/meta/muse-video-2/image-to-video/api
 export const FalMetaMuseVideo2ImageToVideoRequestSchema = z.object({
   prompt: z
     .string()
     .min(1)
-    .max(9964)
+    .max(31964)
     .describe("Text prompt describing the motion."),
   duration: z
     .number()
@@ -10674,19 +10679,20 @@ export type FalMetaMuseVideo2ImageToVideoParsedRequest = z.output<
 // Meta Muse Video 2 reference-to-video
 // ---------------------------------------------------------------------------
 
-// Pinned to the live queue OpenAPI read on 2026-12-17
-// (sha256 dbf779649758a3499dbebea7d9febff3134226f27d6953f68de6da7722f1427c).
-// Field order follows x-fal-order-properties. Four free 422 probes the same
-// day confirmed required prompt (minLength 1 / maxLength 10000), integer
-// duration 4-30, resolution "720p", optional non-nullable reference_image_urls
-// (max 20) and reference_audio_urls (max 5), and non-nullable aspect_ratio
-// across the six documented values.
+// Pinned to the live queue OpenAPI read on 2026-12-19
+// (sha256 208f1ab0290903c0ad9e744820e8ce0f6dbe6b98508366e40f242cfb38eff7b9),
+// which raised prompt maxLength from 10000 to 32000. Field order follows
+// x-fal-order-properties. Four free 422 probes on 2026-12-17 confirmed
+// required prompt (minLength 1), integer duration 4-30, resolution "720p",
+// optional non-nullable reference_image_urls (max 20) and
+// reference_audio_urls (max 5), and non-nullable aspect_ratio across the six
+// documented values.
 // Docs: https://fal.ai/models/meta/muse-video-2/reference-to-video/api
 export const FalMetaMuseVideo2ReferenceToVideoRequestSchema = z.object({
   prompt: z
     .string()
     .min(1)
-    .max(10000)
+    .max(32000)
     .describe(
       "What happens in the clip. Refer to inputs as @Image1, @Image2, ... (reference_image_urls), @Video1, ... (video_urls) and @Audio1, ... (reference_audio_urls), in the order you send them. Put dialogue in quotes with the speaker."
     ),

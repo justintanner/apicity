@@ -44,7 +44,7 @@ describe("Meta Muse Video 2 text-to-video", () => {
 
   it.each([
     { prompt: "" },
-    { prompt: "a".repeat(10001) },
+    { prompt: "a".repeat(32001) },
     { prompt: null },
     { duration: 3 },
     { duration: 31 },
@@ -55,6 +55,10 @@ describe("Meta Muse Video 2 text-to-video", () => {
     { aspect_ratio: "auto" },
   ])("rejects values fal's validator rejects", (fields) => {
     expect(schema.safeParse({ prompt, ...fields }).success).toBe(false);
+  });
+
+  it("accepts the maximum prompt length (32000 chars)", () => {
+    expect(schema.safeParse({ prompt: "a".repeat(32000) }).success).toBe(true);
   });
 
   it("requires a prompt", () => {

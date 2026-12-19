@@ -50,7 +50,7 @@ describe("Meta Muse Video 2 image-to-video", () => {
 
   it.each([
     { prompt: "" },
-    { prompt: "a".repeat(9965) },
+    { prompt: "a".repeat(31965) },
     { prompt: null },
     { image_url: null },
     { duration: 3 },
@@ -66,9 +66,9 @@ describe("Meta Muse Video 2 image-to-video", () => {
     );
   });
 
-  it("accepts the maximum prompt length (9964 chars)", () => {
+  it("accepts the maximum prompt length (31964 chars)", () => {
     expect(
-      schema.safeParse({ prompt: "a".repeat(9964), image_url }).success
+      schema.safeParse({ prompt: "a".repeat(31964), image_url }).success
     ).toBe(true);
   });
 

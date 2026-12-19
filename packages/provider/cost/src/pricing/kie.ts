@@ -196,6 +196,24 @@ const pixverseV7Seconds = (p: Record<string, unknown>): number | undefined => {
   return wire === undefined ? 10 : coerceSeconds(wire);
 };
 
+// Muse Video 2.0 bills each second of the clip it generates. The wire
+// duration is a whole number of seconds (4-30) or the -1 sentinel, which lets
+// the model choose the length: the request does not carry it, so only a
+// positive costHints.durationSeconds prices -1, and without one the estimate
+// fails closed. Omitted, the model makes "about 10 seconds" (docs default
+// 10): a positive hint states the real length, else 10 s. An explicit
+// malformed value (including null) fails closed.
+const museVideo20Seconds = (
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined => {
+  const wire = asObject(p.input)?.duration;
+  if (wire === undefined) return hintSeconds(hints) ?? 10;
+  const value = coerceSeconds(wire);
+  if (value === undefined) return undefined;
+  return value > 0 ? value : hintSeconds(hints);
+};
+
 // Tri-state read of PixVerse V7 reference-to-video's input.video_references:
 // `false` when absent, null or empty, `true` when a non-empty array,
 // `undefined` when present but not an array, so a malformed list never prices
@@ -2711,6 +2729,24 @@ export const kie: Record<string, ModelPricing> = {
     },
     "https://kie.ai/happywan?model=happywan%2Fvideo-prime",
     "2026-12-18"
+  ),
+
+  // Muse Video 2.0 (Meta): 6 credits ($0.03) per second of generated video at
+  // 720p, its only resolution, from the feed row "Muse Video 2.0, video
+  // generation, 720p" (anchor https://kie.ai/muse-video-2?model=muse%2Fvideo-2-0)
+  // and the models API pricingDesc, read 2026-12-18 and again 2026-12-19,
+  // tests/fixtures/kie-pricing-evidence/muse-video-2-0-2026-12-19.json. The
+  // pricingDesc and the product page bill "per second of generated video" and
+  // say sound and reference images are included. Neither names a charge for
+  // reference_videos, reference_audios or previous_video (no recording covers
+  // them yet), so only the output seconds price. duration: museVideo20Seconds.
+  "muse/video-2-0": tieredVideoPage(
+    "resolution",
+    { "720p": 0.03 },
+    "https://kie.ai/muse-video-2?model=muse%2Fvideo-2-0",
+    "720p",
+    "2026-12-19",
+    museVideo20Seconds
   ),
 
   // wan/2.7 video — resolution-tiered per second as of the 2026-08-06 pull

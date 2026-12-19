@@ -1369,6 +1369,12 @@ export const FRONTIER = {
             pricingKey: "meta/muse-video-2/image-to-video",
             note: "List rate is $0.08/s at 720p (4-30 s, audio included). The model page offers 50% off until 2027-01-01 ($0.04/s).",
           },
+          {
+            provider: "kie",
+            dotPath: "api.v1.jobs.createTask",
+            modelId: "muse/video-2-0",
+            note: 'KIE\'s one muse/video-2-0 id covers every usage; image to video means a reference_images entry named @Image1 in the prompt (for example "use @Image1 as the first frame"). 6 credits ($0.03) per generated second at 720p, sound included.',
+          },
         ],
       },
       {

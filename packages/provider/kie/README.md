@@ -1725,6 +1725,48 @@ on Prime at 480P, and 204 credits ($1.02) on Prime at 4K SDR. See KIE's
 [HappyWan Video Prime](https://docs.kie.ai/market/happywan/video-prime.md)
 pages.
 
+## Muse Video 2.0
+
+`muse/video-2-0` (Meta's Muse Video 2) is one model id for four usages,
+chosen by the inputs you send: text to video (`prompt` only), image to
+video (`reference_images` plus a prompt that names `@Image1`, for example
+"use @Image1 as the first frame"), multimodal reference (up to 20
+`reference_images`, 5 `reference_videos` totalling 30 s or less and 5
+`reference_audios`, named `@ImageN`, `@VideoN` and `@AudioN` from 1, in
+array order and case-sensitive) and continuing a shot (`previous_video`
+plus a prompt about what happens next, which calls it "the previous
+video", never `@Video`). Each media item is a public http(s) URL or
+`{ image_url }`, `{ video_url }` or `{ audio_url }`. `ratio` is `"16:9"`
+(default), `"9:16"`, `"1:1"`, `"4:3"`, `"3:4"`, `"21:9"` or `"auto"`;
+`resolution` is only `"720p"`; `duration` is 4-30 seconds or -1 to let the
+model decide (omitted, about 10 s). `images`, `aspect_ratio` and
+`watermark` do not exist for this model, and a prompt tag past the end of
+its list is refused before the request is sent.
+
+```typescript
+const museTask = await kie.post.api.v1.jobs.createTask({
+  model: "muse/video-2-0",
+  input: {
+    prompt: "Use @Image1 as the first frame. The cat slowly blinks.",
+    reference_images: ["https://example.com/cat.jpg"],
+    duration: 4,
+  },
+});
+
+console.log(museTask.data?.taskId);
+```
+
+It bills each second of the generated clip, an MP4 at 720p with sound, at
+6 credits ($0.03); sound and reference images are included. The task
+result reports the actual length, which can differ from `duration`, and
+with `duration: -1` `@apicity/cost` needs `costHints.durationSeconds`.
+`resultJson.resultUrls` holds the clip. The recorded call above (one
+768x1024 image, `ratio` omitted) rendered in 61 s and billed 24 credits
+($0.12) for a 4.00 s clip at 720x960, the image's 3:4 rather than the
+documented 16:9 default, with AAC stereo sound: send `ratio` when the shape
+matters. See KIE's
+[Muse Video 2.0](https://docs.kie.ai/market/muse/video-2-0.md) page.
+
 ## Real-world example: Kling 3.0 Turbo createTask payloads
 
 KIE's Kling 3.0 Turbo Quick Start exposes two createTask slugs:

@@ -1,0 +1,66 @@
+{
+  "capturedAt": "2026-12-19",
+  "source": "https://kie.ai/muse-video-2?model=muse%2Fvideo-2-0",
+  "models": ["muse/video-2-0"],
+  "basis": "KIE lists muse/video-2-0 (Muse Video 2.0, Meta) on GET /api/v1/models (first seen in the 2026-12-18 scan ac-udym29), with a docs page (https://docs.kie.ai/market/muse/video-2-0.md) and one feed row billed per second of generated video at 720p, its only resolution. Before ac-zhzaxp wrapped the id, check:kie-feed-drift reported the row as NOT COMPARED (no pricing key). The models API pricingDesc and the free GET /api/v1/models/muse/video-2-0/price print the same figure, and the product page says sound and reference images are included. The feed's falPrice (0.08 USD per second) is the upstream list price that KIE discounts by 62.5%.",
+  "feed": {
+    "endpoint": "POST https://api.kie.ai/client/v1/model-pricing/page",
+    "fetchedAt": "2026-12-19T00:22:14.327Z",
+    "rows": [
+      {
+        "modelDescription": "Muse Video 2.0, video generation, 720p",
+        "interfaceType": "video",
+        "provider": "Other",
+        "creditPrice": "6",
+        "creditUnit": "per second",
+        "usdPrice": "0.03",
+        "falPrice": "0.08",
+        "discountRate": 62.5,
+        "anchor": "https://kie.ai/muse-video-2?model=muse%2Fvideo-2-0",
+        "discountPrice": false
+      }
+    ]
+  },
+  "models_api": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models",
+    "fetchedAt": "2026-12-18T19:04:00Z",
+    "entries": [
+      {
+        "model": "muse/video-2-0",
+        "slug": "muse/video-2-0",
+        "title": "Muse Video 2.0",
+        "provider": "Other",
+        "taskType": ["Text to Video", "Image to Video", "Video to Video"],
+        "pricingDesc": "Muse Video 2.0 is billed per second of generated video at 720p: 6 credits ($0.03)/s — 62% below official pricing.\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%."
+      }
+    ]
+  },
+  "model_price": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models/muse/video-2-0/price",
+    "fetchedAt": "2026-12-19T00:16:30Z",
+    "pricingDesc": "Muse Video 2.0 is billed per second of generated video at 720p: 6 credits ($0.03)/s — 62% below official pricing.\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%."
+  },
+  "product_page": {
+    "url": "https://kie.ai/muse-video-2?model=muse%2Fvideo-2-0",
+    "fetchedAt": "2026-12-19T00:18:00Z",
+    "quote": "Muse Video 2.0 is billed per second of generated video. Sound and reference images are included. Current per-second rates are shown on the pricing card on this page."
+  },
+  "docs": {
+    "url": "https://docs.kie.ai/market/muse/video-2-0.md",
+    "fetchedAt": "2026-12-19T00:16:20Z",
+    "resolution": {
+      "enum": ["720p"],
+      "default": "720p"
+    },
+    "duration": {
+      "minimum": 4,
+      "maximum": 30,
+      "sentinel": -1,
+      "default": 10
+    },
+    "quote": "Video length in seconds: an integer from 4 to 30, or `-1` to let the model decide the length. When omitted the model generates about 10 seconds. Other values return 422. The actual length is reported in the task result and may differ from the request.",
+    "schemaEndpoint": "GET https://api.kie.ai/api/v1/models/muse/video-2-0/schema",
+    "schemaFetchedAt": "2026-12-19T00:16:25Z",
+    "note": "Byte-identical to the scan ac-udym29 copy of 2026-12-18; the free schema endpoint returns the same input fields, enums and defaults."
+  }
+}

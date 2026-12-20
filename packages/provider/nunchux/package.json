@@ -1,6 +1,6 @@
 {
   "name": "@apicity/nunchux",
-  "version": "0.33.12",
+  "version": "0.33.13",
   "description": "Nunchux AI media generation API provider.",
   "license": "MIT",
   "repository": {

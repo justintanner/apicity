@@ -361,6 +361,87 @@ describe("GoogleFlowImagesRequestSchema Nano Banana 3 fields", () => {
   });
 });
 
+// Wider aspect ratios (ac-cnwxht, docs dated 2026-12-19): 16:9, 4:3, 1:1, 3:4
+// and 9:16 work on every model; the other nine ratios need nano-banana-3 or
+// nano-banana-2 (and the deprecated nano-banana alias, which runs
+// nano-banana-2).
+const WIDE_ASPECT_RATIOS = [
+  "8:1",
+  "4:1",
+  "21:9",
+  "3:2",
+  "5:4",
+  "4:5",
+  "2:3",
+  "1:4",
+  "1:8",
+];
+const EVERY_MODEL_ASPECT_RATIOS = ["16:9", "4:3", "1:1", "3:4", "9:16"];
+
+describe("GoogleFlowImagesRequestSchema aspect ratios per model", () => {
+  const issues = (input: Record<string, unknown>) => {
+    const result = GoogleFlowImagesRequestSchema.safeParse(input);
+    return result.success
+      ? []
+      : result.error.issues.map((issue) => ({
+          path: issue.path.join("."),
+          message: issue.message,
+        }));
+  };
+
+  it.each(
+    ["nano-banana-3", "nano-banana-2", "nano-banana"].flatMap((model) =>
+      WIDE_ASPECT_RATIOS.map((aspectRatio) => [model, aspectRatio])
+    )
+  )("accepts %s at %s", (model, aspectRatio) => {
+    expect(issues({ prompt: "x", model, aspectRatio })).toEqual([]);
+  });
+
+  it.each([
+    ["nano-banana-2-lite", "21:9", "nano-banana-2-lite"],
+    ["nano-banana-pro", "8:1", "nano-banana-pro"],
+    ["imagen-4", "1:8", "imagen-4"],
+    [undefined, "21:9", "nano-banana-2-lite (the default)"],
+  ])("refuses %s at %s", (model, aspectRatio, label) => {
+    expect(issues({ prompt: "x", model, aspectRatio })).toEqual([
+      {
+        path: "aspectRatio",
+        message: `aspectRatio ${aspectRatio} is supported by models 'nano-banana-3' and 'nano-banana-2' only, not ${label}`,
+      },
+    ]);
+  });
+
+  it.each(
+    [
+      "nano-banana-3",
+      "nano-banana-2-lite",
+      "nano-banana-2",
+      "nano-banana-pro",
+      "nano-banana",
+      "imagen-4",
+      undefined,
+    ].flatMap((model) =>
+      [...EVERY_MODEL_ASPECT_RATIOS, "landscape", "portrait"].map(
+        (aspectRatio) => [model, aspectRatio]
+      )
+    )
+  )("accepts %s at %s", (model, aspectRatio) => {
+    expect(issues({ prompt: "x", model, aspectRatio })).toEqual([]);
+  });
+
+  it("leaves a well-formed unlisted nano-banana alias to upstream", () => {
+    expect(
+      issues({ prompt: "x", model: "nano-banana-3.1", aspectRatio: "21:9" })
+    ).toEqual([]);
+  });
+
+  it("rejects a ratio the docs do not list", () => {
+    expect(
+      issues({ prompt: "x", model: "nano-banana-3", aspectRatio: "2:1" })
+    ).toHaveLength(1);
+  });
+});
+
 const EMAIL = "user@example.com";
 
 describe("googleflow email requirement split", () => {

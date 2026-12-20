@@ -244,6 +244,24 @@ const IMAGES_PRE_NB3_MODELS = new Set([
   "nano-banana",
   "imagen-4",
 ]);
+// 16:9, 4:3, 1:1, 3:4 and 9:16 (with their legacy aliases and auto) work on
+// every model; the other ratios need nano-banana-3 or nano-banana-2, so they
+// are refused on these models (docs dated 2026-12-19).
+const IMAGES_BASE_ASPECT_RATIO_MODELS = new Set([
+  "nano-banana-2-lite",
+  "nano-banana-pro",
+  "imagen-4",
+]);
+const IMAGES_EVERY_MODEL_ASPECT_RATIOS = new Set([
+  "16:9",
+  "4:3",
+  "1:1",
+  "3:4",
+  "9:16",
+  "auto",
+  "landscape",
+  "portrait",
+]);
 const IMAGES_NANO_BANANA_3_REFERENCES = [
   "reference_11",
   "reference_12",
@@ -282,14 +300,26 @@ export const GoogleFlowImagesRequestSchema = z
       ])
       .or(GoogleFlowNanoBananaModelAliasSchema)
       .optional(),
-    // Legacy aliases landscape (16:9) and portrait (9:16) are still accepted.
+    // 16:9, 4:3, 1:1, 3:4 and 9:16 work on every model; 8:1, 4:1, 21:9, 3:2,
+    // 5:4, 4:5, 2:3, 1:4 and 1:8 need nano-banana-3 or nano-banana-2
+    // (enforced in superRefine). Legacy aliases landscape (16:9) and portrait
+    // (9:16) are still accepted. [images]
     aspectRatio: z
       .enum([
+        "8:1",
+        "4:1",
+        "21:9",
         "16:9",
+        "3:2",
         "4:3",
+        "5:4",
         "1:1",
+        "4:5",
         "3:4",
+        "2:3",
         "9:16",
+        "1:4",
+        "1:8",
         "auto",
         "landscape",
         "portrait",
@@ -368,6 +398,17 @@ export const GoogleFlowImagesRequestSchema = z
           message: `${key} needs nano-banana-3: ${modelLabel} takes up to 10 references (reference_1..reference_10)`,
         });
       }
+    }
+    if (
+      value.aspectRatio !== undefined &&
+      !IMAGES_EVERY_MODEL_ASPECT_RATIOS.has(value.aspectRatio) &&
+      IMAGES_BASE_ASPECT_RATIO_MODELS.has(model)
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["aspectRatio"],
+        message: `aspectRatio ${value.aspectRatio} is supported by models 'nano-banana-3' and 'nano-banana-2' only, not ${modelLabel}`,
+      });
     }
     if (value.aspectRatio !== "auto") return;
     const hasReference = Object.entries(value).some(

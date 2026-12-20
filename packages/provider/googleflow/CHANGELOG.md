@@ -14,6 +14,8 @@
 
 ### Added
 
+- `v1.images` (`GoogleFlowImagesRequestSchema`) accepts `aspectRatio` `8:1`, `4:1`, `21:9`, `3:2`, `5:4`, `4:5`, `2:3`, `1:4` and `1:8` (useapi.net, docs dated 2026-12-19) on `nano-banana-3` and `nano-banana-2` (and the deprecated `nano-banana` alias), and refuses them on `nano-banana-2-lite`, `nano-banana-pro`, `imagen-4` and an omitted model (the default, nano-banana-2-lite); `16:9`, `4:3`, `1:1`, `3:4` and `9:16` still work on every model (ac-cnwxht).
+
 - Support `nano-banana-3` (Nano Banana 3, added upstream 2026-12-08) on `POST v1.images` (`GoogleFlowImagesRequestSchema`), with the fields it brings: `resolution` (`1k` default, `2k`), `thinkingLevel` (`low`, `medium` default on nano-banana-3, `high`; also nano-banana-2) and `reference_11..14`. The schema refuses `resolution` and `reference_11..14` on every other listed model and `thinkingLevel` on `nano-banana-2-lite`, `nano-banana-pro`, `imagen-4` and an omitted model (the default, nano-banana-2-lite); unlisted well-formed `nano-banana-*` aliases are left to upstream. `2k` and the non-default thinking levels need Google AI Plus or higher, which only upstream can check (ac-fi1oz2).
 
 - Support `omni-flash-1.2` (Gemini Omni 1.2 Flash) on `POST v1.videos` (`GoogleFlowVideosRequestSchema`): 3–15 s integer durations (3–10 s in start+end frame `I2V-FL` mode, default 8 s), closed `landscape`/`portrait` aspect ratio, `360p`/`720p` resolution (default `720p`), up to 10 `referenceImage_*` / `character_*` slots, `referenceAudio_1..5`, V2V edit via `referenceVideo_1` with `startFrameIndex_1` (`0–359`) and `endFrameIndex_1` (`1–360`) on a 24 fps timeline, and `returnSilentVideos` (ac-5kldja).

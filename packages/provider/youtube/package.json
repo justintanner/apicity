@@ -1,6 +1,6 @@
 {
   "name": "@apicity/youtube",
-  "version": "0.33.11",
+  "version": "0.33.12",
   "description": "YouTube Data API v3 provider for posting content.",
   "license": "MIT",
   "repository": {

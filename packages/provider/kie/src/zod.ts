@@ -483,6 +483,9 @@ export const KIE_MEDIA_MODELS = [
   // Muse (Meta) — enum-only vendor (one model id for every usage). Docs under
   // https://docs.kie.ai/market/muse/.
   "muse/video-2-0",
+  // LongCat (Meituan) — enum-only vendor (single-sample vendor; no alias hatch).
+  // Docs: https://docs.kie.ai/market/longcat/avatar-1-6
+  "longcat/avatar-1-6",
 ] as const;
 
 export const KieMediaModelSchema = z
@@ -7132,6 +7135,64 @@ export const Omnihuman20TaskResultJsonSchema = z.object({
   resultUrls: z.array(z.string().url()).min(1),
 });
 
+// LongCat Avatar 1.6 (Meituan) — image + audio to talking/singing MP4 at 25 fps.
+// Docs: https://docs.kie.ai/market/longcat/avatar-1-6 (read 2026-12-20; matches
+// GET /api/v1/models/longcat/avatar-1-6/schema). Output length follows audio_url
+// (1-180 s), billed per output second to 0.01 s by resolution (480p or 720p).
+export const LongcatAvatar16ResolutionSchema = z.enum(["480p", "720p"]);
+
+export const LongcatAvatar16InputSchema = z.object({
+  image_url: z
+    .string()
+    .url()
+    .describe(
+      "Public URL of one image of a single speaking subject (person, cartoon or 3D character). JPG, PNG or WEBP, up to 20 MB, width and height at least 256 px. Recommended aspect ratio 0.4-2.5; center-cropped to the nearest supported output size"
+    ),
+  audio_url: z
+    .string()
+    .url()
+    .describe(
+      "Public URL of the speech or singing audio clip (MP3, WAV, M4A, AAC, OGG or FLAC, 1-180 seconds, up to 50 MB). The video is as long as the audio and keeps it as the soundtrack"
+    ),
+  prompt: z
+    .string()
+    .max(2000)
+    .optional()
+    .describe(
+      "Optional motion, expression, head/hand movement and camera direction, up to 2,000 characters (English recommended); omitted, the subject talks naturally"
+    ),
+  resolution: LongcatAvatar16ResolutionSchema.default("720p").describe(
+    "Output resolution, lowercase: 480p or 720p (default 720p). Billing depends on resolution. Output is 25 fps"
+  ),
+  seed: z
+    .number()
+    .int()
+    .min(0)
+    .max(2147483647)
+    .optional()
+    .describe(
+      "Optional random seed (0-2147483647); same seed with the same inputs gives the same video; random if omitted"
+    ),
+  nsfw_checker: z
+    .boolean()
+    .optional()
+    .describe(
+      "Optional. Every request's prompt and image are reviewed before generation, whether true, false or omitted; a flagged request fails with failCode 400 and is not charged"
+    ),
+});
+
+export const LongcatAvatar16RequestSchema = z.object({
+  model: z.literal("longcat/avatar-1-6"),
+  callBackUrl: z.string().url().optional(),
+  input: LongcatAvatar16InputSchema,
+});
+
+// The finished task's resultJson carries the MP4 as its single resultUrls
+// entry.
+export const LongcatAvatar16TaskResultJsonSchema = z.object({
+  resultUrls: z.array(z.string().url()).min(1),
+});
+
 export const VolcengineVideoToVideoLipSyncRequestSchema = z.object({
   model: z.literal("volcengine/video-to-video-lip-sync"),
   callBackUrl: z.string().optional(),
@@ -12458,6 +12519,7 @@ export const MediaGenerationRequestSchema = z.union([
   HappyWanVideoRequestSchema,
   HappyWanVideoPrimeRequestSchema,
   MuseVideo20RequestSchema,
+  LongcatAvatar16RequestSchema,
   NanoBanana2LiteRequestSchema,
   GptImageToImageRequestSchema,
   GptImage15TextToImageRequestSchema,
@@ -14285,6 +14347,23 @@ export type Omnihuman20ParsedRequest = z.output<
 >;
 export type Omnihuman20TaskResultJson = z.infer<
   typeof Omnihuman20TaskResultJsonSchema
+>;
+export type LongcatAvatar16Resolution = z.infer<
+  typeof LongcatAvatar16ResolutionSchema
+>;
+export type LongcatAvatar16Input = z.input<typeof LongcatAvatar16InputSchema>;
+export type LongcatAvatar16ParsedInput = z.output<
+  typeof LongcatAvatar16InputSchema
+>;
+export type LongcatAvatar16Request = z.input<
+  typeof LongcatAvatar16RequestSchema
+>;
+export type LongcatAvatar16RequestInput = LongcatAvatar16Request;
+export type LongcatAvatar16ParsedRequest = z.output<
+  typeof LongcatAvatar16RequestSchema
+>;
+export type LongcatAvatar16TaskResultJson = z.infer<
+  typeof LongcatAvatar16TaskResultJsonSchema
 >;
 export type VolcengineVideoToVideoLipSyncRequest = z.input<
   typeof VolcengineVideoToVideoLipSyncRequestSchema

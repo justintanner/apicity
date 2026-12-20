@@ -813,6 +813,11 @@ describe("modelSlug", () => {
       display: "LTX 2.5 Pro",
     },
     {
+      model: "longcat/avatar-1-6",
+      slug: "longcatav1p6",
+      display: "LongCat Avatar 1.6",
+    },
+    {
       model: "seedream/5-5-image-to-image",
       slug: "sd5p5",
       display: "Seedream 5.5 Edit",

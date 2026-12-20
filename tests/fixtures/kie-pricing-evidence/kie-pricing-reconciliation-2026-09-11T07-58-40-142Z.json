@@ -1801,10 +1801,10 @@
       "endpoints": 71
     },
     "final": {
-      "models": 200,
-      "pricingKeys": 268,
-      "slugKeys": 270,
-      "displayKeys": 270,
+      "models": 201,
+      "pricingKeys": 269,
+      "slugKeys": 271,
+      "displayKeys": 271,
       "schemaWithoutPricing": 4,
       "pricingOnly": 72,
       "endpoints": 81
@@ -1820,11 +1820,11 @@
       "endpoints": "scripts/endpoint-docs.tsv"
     },
     "hashes": {
-      "packages/provider/kie/src/zod.ts": "sha256:82bb35e422d17b461b4a8229c8128cd200a00403c5dfd3426501aecad2405b88",
-      "packages/provider/kie/src/model-schemas.ts": "sha256:f62cea4c508d2316e753d1884a104074e6f257dfda1e07b0384e5961f038d51d",
-      "packages/provider/kie/src/kie.ts": "sha256:d0aa2b3cd9f8f01e553fbda9d44c4f77f5e177d0759db16c3cc95076486fbdf7",
-      "packages/provider/cost/src/pricing/kie.ts": "sha256:d081bf1ff80c7e6d8d4d8e0a67ae8fcf762ff6e627073b448063134f96f61b5e",
-      "packages/provider/cost/src/slugs.ts": "sha256:227612e6a2fff891c39a1604a807c4839ce47ca3970976a7bc57b43c8f399799",
+      "packages/provider/kie/src/zod.ts": "sha256:bbbd3d88683d1731533216be32b2da9ffaf4a5f49d58885c2364e4edef414c9b",
+      "packages/provider/kie/src/model-schemas.ts": "sha256:8f2347df1be95df48f34ef7fa1f1599dbd1a8c4be5248db2ffaa605ef8773c6b",
+      "packages/provider/kie/src/kie.ts": "sha256:4531389b6cb1e0d0bdd49d0c92cdab826cd4d2a9e6c336c23514407288949a22",
+      "packages/provider/cost/src/pricing/kie.ts": "sha256:17504a11174ad22e8178b1e8dd1e86a808f60453a0fc0b6f74b8ef347409cbf3",
+      "packages/provider/cost/src/slugs.ts": "sha256:3a37a407766c4f2c3827152db23e7ebd4efda10eebdd73aad7a6f788ef527bbd",
       "scripts/endpoint-docs.tsv": "sha256:202cc7db2ef762fc2986402c92e110fa196594ac60c9401b4e9f7c2b6f1bcf43"
     }
   },
@@ -22624,6 +22624,15 @@
         "linkedRows": [],
         "disposition": "upstream-unmappable",
         "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+      },
+      {
+        "id": "longcat/avatar-1-6",
+        "descriptor": true,
+        "guard": true,
+        "pricingKey": "longcat/avatar-1-6",
+        "linkedRows": [],
+        "disposition": "upstream-unmappable",
+        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
       }
     ],
     "endpoints": [
@@ -24159,6 +24168,12 @@
       },
       {
         "key": "omnihuman-2-0",
+        "linkedRows": [],
+        "disposition": "upstream-unmappable",
+        "rationale": "Legacy/current pricing key has no matching row in the frozen official pull and requires a later evidence decision."
+      },
+      {
+        "key": "longcat/avatar-1-6",
         "linkedRows": [],
         "disposition": "upstream-unmappable",
         "rationale": "Legacy/current pricing key has no matching row in the frozen official pull and requires a later evidence decision."
@@ -25891,6 +25906,10 @@
         "disposition": "supported"
       },
       {
+        "key": "longcat/avatar-1-6",
+        "disposition": "supported"
+      },
+      {
         "key": "veo3",
         "disposition": "supported"
       },
@@ -26970,6 +26989,10 @@
       },
       {
         "key": "infinitalk/from-audio",
+        "disposition": "supported"
+      },
+      {
+        "key": "longcat/avatar-1-6",
         "disposition": "supported"
       },
       {
@@ -28364,16 +28387,16 @@
     },
     "apiCity": {
       "models": {
-        "count": 200,
-        "descriptors": 200,
-        "guards": 200,
+        "count": 201,
+        "descriptors": 201,
+        "guards": 201,
         "withoutPricing": 4,
         "dispositionCounts": {
           "supported": 99,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
-          "upstream-unmappable": 101
+          "upstream-unmappable": 102
         },
         "unclassified": 0
       },
@@ -28391,20 +28414,20 @@
         "unclassified": 0
       },
       "pricingKeys": {
-        "count": 268,
+        "count": 269,
         "dispositionCounts": {
           "supported": 149,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
-          "upstream-unmappable": 119
+          "upstream-unmappable": 120
         },
         "unclassified": 0
       },
       "slugs": {
-        "count": 270,
+        "count": 271,
         "dispositionCounts": {
-          "supported": 270,
+          "supported": 271,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
@@ -28413,9 +28436,9 @@
         "unclassified": 0
       },
       "displays": {
-        "count": 270,
+        "count": 271,
         "dispositionCounts": {
-          "supported": 270,
+          "supported": 271,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
@@ -30091,6 +30114,20 @@
         "status": "pricing-only",
         "provenance": "tests/fixtures/kie-pricing-evidence/muse-video-2-0-2026-12-19.json: the feed row \"Muse Video 2.0, video generation, 720p\", the GET /api/v1/models pricingDesc and GET /api/v1/models/muse/video-2-0/price, read 2026-12-18 and 2026-12-19: 6 credits = 0.03 USD per second of generated video at 720p, sound and reference images included",
         "rationale": "Muse Video 2.0 was added after the frozen September catalog; this live per-second rate is backed by the dated supplemental feed capture."
+      },
+      {
+        "key": "longcat/avatar-1-6",
+        "variant": "480p",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/longcat-avatar-1-6-2026-12-20.json: the feed rows \"LongCat Avatar 1.6, avatar video, 480p\" (6 credits = 0.03 USD/s) and \"LongCat Avatar 1.6, avatar video, 720p\" (12 credits = 0.06 USD/s), GET /api/v1/models pricingDesc and GET /api/v1/models/longcat/avatar-1-6/price, read 2026-12-20",
+        "rationale": "LongCat Avatar 1.6 was added after the frozen September catalog; these live per-second rates are backed by the dated supplemental feed capture."
+      },
+      {
+        "key": "longcat/avatar-1-6",
+        "variant": "720p",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/longcat-avatar-1-6-2026-12-20.json: the feed rows \"LongCat Avatar 1.6, avatar video, 480p\" (6 credits = 0.03 USD/s) and \"LongCat Avatar 1.6, avatar video, 720p\" (12 credits = 0.06 USD/s), GET /api/v1/models pricingDesc and GET /api/v1/models/longcat/avatar-1-6/price, read 2026-12-20",
+        "rationale": "LongCat Avatar 1.6 was added after the frozen September catalog; these live per-second rates are backed by the dated supplemental feed capture."
       },
       {
         "key": "nano-banana-3-segment",

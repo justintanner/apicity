@@ -1889,6 +1889,37 @@ describe("KIE feed drift", () => {
         }),
       ]);
     });
+
+    // ac-3cztvh wraps longcat/avatar-1-6. Its two feed rows ("LongCat Avatar
+    // 1.6, avatar video, 480p" and "720p") price a generated second at 6 and
+    // 12 credits ($0.03 and $0.06) and compare through the generic resolution
+    // parser.
+    it("compares both LongCat Avatar 1.6 rows with its 480p and 720p cells", async () => {
+      const rows = await rowsOf(
+        "tests/fixtures/kie-pricing-evidence/longcat-avatar-1-6-2026-12-20.json"
+      );
+      expect(rows).toHaveLength(2);
+      const result = await reportFor(rows);
+      expect(result.compared).toBe(2);
+      expect(result.same).toBe(2);
+      expect(result.differ).toEqual([]);
+      expect(result.notCompared).toEqual([]);
+
+      const moved = await reportFor(
+        rows.map((row) =>
+          row.modelDescription.includes("480p")
+            ? { ...row, creditPrice: "8", usdPrice: "0.04" }
+            : row
+        )
+      );
+      expect(moved.differ).toEqual([
+        expect.objectContaining({
+          key: "longcat/avatar-1-6",
+          variant: "480p",
+          tableUsd: 0.03,
+        }),
+      ]);
+    });
   });
 
   // Kie Image Upscale bills one tier by output pixels, which the request

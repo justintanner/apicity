@@ -1465,15 +1465,6 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "expensive",
     "runByDefault": false
   },
-  "POST creatify.boreal": {
-    "source": "fal/creatify-boreal",
-    "payload": {
-      "prompt": "A red panda waves once, then holds still.",
-      "duration": 1
-    },
-    "tier": "prohibitive",
-    "runByDefault": false
-  },
   "POST elevenlabs.music.v2": {
     "source": "fal/elevenlabs-music-v2",
     "payload": {

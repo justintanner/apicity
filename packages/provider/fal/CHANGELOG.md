@@ -755,6 +755,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- **Breaking:** `run.creatify.boreal`, with its `post.run` twin, its
+  `FAL_ENDPOINT_REQUEST_SCHEMAS` entry, `FalCreatifyBorealRequestSchema`, the
+  `FalCreatifyBoreal*` types and `FalRunCreatifyNamespace`. fal has withdrawn
+  Creatify Boreal, so a call could only fail. On 2026-12-20
+  `fal.run/creatify/boreal` and `queue.fal.run/creatify/boreal` answered 404
+  `Application "boreal" not found` to a request with no key, as a made-up app
+  does, where a live app answers 401. Its model page and queue OpenAPI answer 404
+  too, and fal's model catalog (1,478 ids) neither lists it nor names a
+  replacement. Creatify still sells Boreal on its own API
+  (`api.creatify.ai/api/boreal/`), which apicity does not wrap (ac-alzmn9).
+
 - **Breaking:** `run.sora2.textToVideo` and `run.sora2.imageToVideo`, with their
   `post.run` twins, `FAL_ENDPOINT_REQUEST_SCHEMAS` entries, the `FalSora2*`
   schemas and types, and `FalRunSora2Namespace`. Sora 2 is retired, so a call

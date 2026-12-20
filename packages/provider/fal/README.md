@@ -194,7 +194,7 @@ reference for protocol details.
 
 ## API Reference
 
-371 endpoints across 57 groups. Each method mirrors an upstream URL path.
+370 endpoints across 56 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -2183,25 +2183,6 @@ Cost tier: <code>expensive</code>
 
 ```typescript
 const res = await fal.run.bytedance.seedream.v5p5.textToImage({ /* ... */ });
-```
-
-Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
-
-</details>
-
-### creatify
-
-<details>
-<summary><code>POST</code> <b><code>fal.creatify.boreal</code></b></summary>
-
-<code>POST https://fal.run/creatify/boreal</code>
-
-Cost tier: <code>prohibitive</code>
-
-[Upstream docs ↗](https://fal.ai/models/creatify/boreal/api)
-
-```typescript
-const res = await fal.run.creatify.boreal({ /* ... */ });
 ```
 
 Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)

@@ -82,7 +82,7 @@ describe("apicity frontier", () => {
       /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+2026-12-18\s+5\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
-      /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+2026-12-18\s+5\/10\s+elo$/m
+      /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+2026-12-20\s+5\/10\s+elo$/m
     );
     expect(table).toMatch(
       /^tts-clone\s+text-to-speech-controlled-voice\s+AA-Speech-Arena Controlled Voice\s+2026-12-18\s+4\/10\s+elo$/m
@@ -862,37 +862,37 @@ describe("apicity frontier", () => {
       /^rank\s+model\s+elo\s+provider\s+dotPath\s+modelId\s+price\s+configured$/
     );
     expect(table).toMatch(
-      /^1\s+Qwen-Audio-3\.1-TTS-Plus\s+1360\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-3\.1-tts-plus\s+0\.00003 USD\/character/m
+      /^1\s+Qwen-Audio-3\.1-TTS-Plus\s+1359\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-3\.1-tts-plus\s+0\.00003 USD\/character/m
     );
     expect(table).toMatch(
-      /^2\s+Eleven v4 Turbo\s+1345\s+fal\s+elevenlabs\.tts\.elevenV4Turbo\s+-\s+0\.00004 USD\/character/m
+      /^2\s+Eleven v4 Turbo\s+1346\s+fal\s+elevenlabs\.tts\.elevenV4Turbo\s+-\s+0\.00004 USD\/character/m
     );
     expect(table).toMatch(
-      /^2\s+Eleven v4 Turbo\s+1345\s+elevenlabs\s+v1\.textToSpeech\s+eleven_v4_turbo\s+0\.00004 USD\/character/m
+      /^2\s+Eleven v4 Turbo\s+1346\s+elevenlabs\s+v1\.textToSpeech\s+eleven_v4_turbo\s+0\.00004 USD\/character/m
     );
     expect(table).toMatch(
-      /^2\s+Eleven v4 Turbo\s+1345\s+kie\s+api\.v1\.jobs\.createTask\s+elevenlabs\/text-to-speech-v4-turbo\s+0\.000028 USD\/character/m
+      /^2\s+Eleven v4 Turbo\s+1346\s+kie\s+api\.v1\.jobs\.createTask\s+elevenlabs\/text-to-speech-v4-turbo\s+0\.000028 USD\/character/m
     );
     expect(table).toMatch(
-      /^2\s+Eleven v4 Turbo\s+1345\s+wavespeed\s+api\.v3\.elevenlabs\.elevenV4Turbo\s+-\s+0\.00004 USD\/character/m
+      /^2\s+Eleven v4 Turbo\s+1346\s+wavespeed\s+api\.v3\.elevenlabs\.elevenV4Turbo\s+-\s+0\.00004 USD\/character/m
     );
     expect(table).toMatch(
-      /^3\s+Fish Audio S3 Pro\s+1342\s+machgen\s+api\.v0\.generate\s+Fish-S3-Pro\s+0\.000015 USD\/byte/m
+      /^4\s+Fish Audio S3 Pro\s+1340\s+machgen\s+api\.v0\.generate\s+Fish-S3-Pro\s+0\.000015 USD\/byte/m
     );
     expect(table).toMatch(
-      /^4\s+Eleven v4\s+1342\s+fal\s+elevenlabs\.tts\.elevenV4\s+-\s+0\.00008 USD\/character/m
+      /^3\s+Eleven v4\s+1341\s+fal\s+elevenlabs\.tts\.elevenV4\s+-\s+0\.00008 USD\/character/m
     );
     expect(table).toMatch(
-      /^4\s+Eleven v4\s+1342\s+elevenlabs\s+v1\.textToSpeech\s+eleven_v4\s+0\.00008 USD\/character/m
+      /^3\s+Eleven v4\s+1341\s+elevenlabs\s+v1\.textToSpeech\s+eleven_v4\s+0\.00008 USD\/character/m
     );
     expect(table).toMatch(
-      /^4\s+Eleven v4\s+1342\s+kie\s+api\.v1\.jobs\.createTask\s+elevenlabs\/text-to-speech-v4\s+0\.000056 USD\/character/m
+      /^3\s+Eleven v4\s+1341\s+kie\s+api\.v1\.jobs\.createTask\s+elevenlabs\/text-to-speech-v4\s+0\.000056 USD\/character/m
     );
     expect(table).toMatch(
-      /^4\s+Eleven v4\s+1342\s+machgen\s+api\.v0\.generate\s+Eleven-v4\s+0\.00008 USD\/character/m
+      /^3\s+Eleven v4\s+1341\s+machgen\s+api\.v0\.generate\s+Eleven-v4\s+0\.00008 USD\/character/m
     );
     expect(table).toMatch(
-      /^4\s+Eleven v4\s+1342\s+wavespeed\s+api\.v3\.elevenlabs\.elevenV4\s+-\s+0\.00008 USD\/character/m
+      /^3\s+Eleven v4\s+1341\s+wavespeed\s+api\.v3\.elevenlabs\.elevenV4\s+-\s+0\.00008 USD\/character/m
     );
     expect(table).toMatch(
       /^9\s+Gemini 3\.8 Flash TTS\s+1287\s+fal\s+google\.gemini3p8FlashTts\s+-\s+0\.000045 USD\/character/m
@@ -908,7 +908,7 @@ describe("apicity frontier", () => {
     );
     expect(table).not.toContain("Fish Audio Drama 3");
     expect(table).toContain(
-      "not yet in apicity: StepAudio 3 TTS, MOSS-TTS-2.0-Pro-Preview, Simba 3.5, Sonic 3.6, Lightning V3.1 Pro (Oct 2026)"
+      "not yet in apicity: MOSS-TTS-2.0-Pro-Preview, StepAudio 3 TTS, Simba 3.5, Sonic 3.6, Lightning V3.1 Pro (Oct 2026)"
     );
 
     const json = capture();
@@ -938,8 +938,8 @@ describe("apicity frontier", () => {
     expect([...new Set(envelope.data.map((row) => row.model))]).toEqual([
       "Qwen-Audio-3.1-TTS-Plus",
       "Eleven v4 Turbo",
-      "Fish Audio S3 Pro",
       "Eleven v4",
+      "Fish Audio S3 Pro",
       "Gemini 3.8 Flash TTS",
     ]);
     for (const row of envelope.data) {
@@ -950,7 +950,7 @@ describe("apicity frontier", () => {
       expect.objectContaining({
         rank: 1,
         model: "Qwen-Audio-3.1-TTS-Plus",
-        elo: 1360,
+        elo: 1359,
         provider: "alibaba",
         dotPath: "api.v1.services.audio.tts.speechSynthesizer",
         modelId: "qwen-audio-3.1-tts-plus",
@@ -965,7 +965,7 @@ describe("apicity frontier", () => {
       expect.objectContaining({
         rank: 1,
         model: "Qwen-Audio-3.1-TTS-Plus",
-        elo: 1360,
+        elo: 1359,
         provider: "fal",
         dotPath: "alibaba.qwenAudio3p1Tts.plus",
         price: expect.objectContaining({
@@ -979,7 +979,7 @@ describe("apicity frontier", () => {
       expect.objectContaining({
         rank: 2,
         model: "Eleven v4 Turbo",
-        elo: 1345,
+        elo: 1346,
         provider: "fal",
         dotPath: "elevenlabs.tts.elevenV4Turbo",
         price: expect.objectContaining({
@@ -993,7 +993,7 @@ describe("apicity frontier", () => {
       expect.objectContaining({
         rank: 2,
         model: "Eleven v4 Turbo",
-        elo: 1345,
+        elo: 1346,
         provider: "elevenlabs",
         dotPath: "v1.textToSpeech",
         modelId: "eleven_v4_turbo",
@@ -1008,7 +1008,7 @@ describe("apicity frontier", () => {
       expect.objectContaining({
         rank: 2,
         model: "Eleven v4 Turbo",
-        elo: 1345,
+        elo: 1346,
         provider: "kie",
         dotPath: "api.v1.jobs.createTask",
         modelId: "elevenlabs/text-to-speech-v4-turbo",
@@ -1023,7 +1023,7 @@ describe("apicity frontier", () => {
       expect.objectContaining({
         rank: 2,
         model: "Eleven v4 Turbo",
-        elo: 1345,
+        elo: 1346,
         provider: "wavespeed",
         dotPath: "api.v3.elevenlabs.elevenV4Turbo",
         price: expect.objectContaining({
@@ -1035,9 +1035,9 @@ describe("apicity frontier", () => {
     );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 3,
+        rank: 4,
         model: "Fish Audio S3 Pro",
-        elo: 1342,
+        elo: 1340,
         provider: "machgen",
         dotPath: "api.v0.generate",
         modelId: "Fish-S3-Pro",
@@ -1050,9 +1050,9 @@ describe("apicity frontier", () => {
     );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 4,
+        rank: 3,
         model: "Eleven v4",
-        elo: 1342,
+        elo: 1341,
         provider: "elevenlabs",
         dotPath: "v1.textToSpeech",
         modelId: "eleven_v4",
@@ -1065,9 +1065,9 @@ describe("apicity frontier", () => {
     );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 4,
+        rank: 3,
         model: "Eleven v4",
-        elo: 1342,
+        elo: 1341,
         provider: "kie",
         dotPath: "api.v1.jobs.createTask",
         modelId: "elevenlabs/text-to-speech-v4",
@@ -1080,9 +1080,9 @@ describe("apicity frontier", () => {
     );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 4,
+        rank: 3,
         model: "Eleven v4",
-        elo: 1342,
+        elo: 1341,
         provider: "wavespeed",
         dotPath: "api.v3.elevenlabs.elevenV4",
         price: expect.objectContaining({

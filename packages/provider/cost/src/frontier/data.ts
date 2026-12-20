@@ -30,7 +30,7 @@ export const FRONTIER_TYPES = [
     aliases: ["image-editing"],
     leaderboardId: "AA-Image-Editing v2.1",
     sourceUrl: "https://artificialanalysis.ai/image/leaderboard/editing",
-    capturedOn: "2026-12-18",
+    capturedOn: "2026-12-20",
     methodology:
       "Ranks image models on editing an image from a text instruction, by Elo from pairwise human preference votes.",
     derived: false,
@@ -143,7 +143,7 @@ export const FRONTIER_TYPES = [
     leaderboardId: "AA-Speech-Arena Provider Voice",
     sourceUrl:
       "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
-    capturedOn: "2026-12-18",
+    capturedOn: "2026-12-20",
     methodology:
       "Ranks text-to-speech models using each provider's own voices, by Elo from blind pairwise user comparisons in the Speech Arena.",
     derived: false,
@@ -579,7 +579,7 @@ export const FRONTIER = {
   i2i: {
     leaderboardId: "AA-Image-Editing v2.1",
     sourceUrl: "https://artificialanalysis.ai/image/leaderboard/editing",
-    capturedOn: "2026-12-18",
+    capturedOn: "2026-12-20",
     methodology:
       "Ranks image models on editing an image from a text instruction, by Elo from pairwise human preference votes.",
     metric: {
@@ -592,8 +592,8 @@ export const FRONTIER = {
         rank: 1,
         model: "MAI-Image-2.7",
         creator: "Microsoft AI",
-        score: 1218,
-        elo: 1218,
+        score: 1219,
+        elo: 1219,
         endpoints: [
           {
             provider: "fal",
@@ -616,8 +616,8 @@ export const FRONTIER = {
         rank: 2,
         model: "GPT Image 2.6 Sunburst (max)",
         creator: "OpenAI",
-        score: 1211,
-        elo: 1211,
+        score: 1212,
+        elo: 1212,
         endpoints: [
           {
             provider: "fal",
@@ -653,45 +653,6 @@ export const FRONTIER = {
       },
       {
         rank: 3,
-        model: "GPT Image 2.6 Flare (max)",
-        creator: "OpenAI",
-        score: 1207,
-        elo: 1207,
-        endpoints: [
-          {
-            provider: "fal",
-            dotPath: "openai.gptImage2p6.flare.edit",
-            pricingKey: "openai/gpt-image-2.6/flare/edit",
-          },
-          {
-            provider: "kie",
-            dotPath: "api.v1.jobs.createTask",
-            modelId: "gpt-image-2-6/flare-image-to-image",
-          },
-          {
-            provider: "machgen",
-            dotPath: "api.v0.generate",
-            modelId: "GPT-Image-2.6-Flare",
-          },
-          {
-            provider: "openai",
-            dotPath: "v1.images.edits",
-            modelId: "gpt-image-2.6-flare",
-          },
-          {
-            provider: "wavespeed",
-            dotPath: "api.v3.openai.gptImage2p6Flare.edit",
-            pricingKey: "openai/gpt-image-2.6-flare/edit",
-          },
-          {
-            provider: "nunchux",
-            dotPath: "v2.openai.images.edits",
-            modelId: "gpt-image-2.6-flare",
-          },
-        ],
-      },
-      {
-        rank: 4,
         model: "GPT Image 2.5 Sunburst (max)",
         creator: "OpenAI",
         score: 1206,
@@ -730,11 +691,50 @@ export const FRONTIER = {
         ],
       },
       {
+        rank: 4,
+        model: "GPT Image 2.6 Flare (max)",
+        creator: "OpenAI",
+        score: 1206,
+        elo: 1206,
+        endpoints: [
+          {
+            provider: "fal",
+            dotPath: "openai.gptImage2p6.flare.edit",
+            pricingKey: "openai/gpt-image-2.6/flare/edit",
+          },
+          {
+            provider: "kie",
+            dotPath: "api.v1.jobs.createTask",
+            modelId: "gpt-image-2-6/flare-image-to-image",
+          },
+          {
+            provider: "machgen",
+            dotPath: "api.v0.generate",
+            modelId: "GPT-Image-2.6-Flare",
+          },
+          {
+            provider: "openai",
+            dotPath: "v1.images.edits",
+            modelId: "gpt-image-2.6-flare",
+          },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.openai.gptImage2p6Flare.edit",
+            pricingKey: "openai/gpt-image-2.6-flare/edit",
+          },
+          {
+            provider: "nunchux",
+            dotPath: "v2.openai.images.edits",
+            modelId: "gpt-image-2.6-flare",
+          },
+        ],
+      },
+      {
         rank: 5,
         model: "GPT Image 2.5 Flare (max)",
         creator: "OpenAI",
-        score: 1189,
-        elo: 1189,
+        score: 1190,
+        elo: 1190,
         endpoints: [
           {
             provider: "fal",
@@ -812,8 +812,8 @@ export const FRONTIER = {
         rank: 7,
         model: "Kling Image 4.0",
         creator: "KlingAI",
-        score: 1182,
-        elo: 1182,
+        score: 1181,
+        elo: 1181,
         endpoints: [
           {
             provider: "fal",
@@ -853,8 +853,8 @@ export const FRONTIER = {
         rank: 8,
         model: "MAI-Image-2.7-Flash",
         creator: "Microsoft AI",
-        score: 1180,
-        elo: 1180,
+        score: 1181,
+        elo: 1181,
         endpoints: [
           {
             provider: "fal",
@@ -897,8 +897,8 @@ export const FRONTIER = {
         rank: 10,
         model: "FLUX 3.1 Image (Fast)",
         creator: "Black Forest Labs",
-        score: 1161,
-        elo: 1161,
+        score: 1162,
+        elo: 1162,
         endpoints: [
           {
             provider: "fal",
@@ -2576,7 +2576,7 @@ export const FRONTIER = {
     leaderboardId: "AA-Speech-Arena Provider Voice",
     sourceUrl:
       "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
-    capturedOn: "2026-12-18",
+    capturedOn: "2026-12-20",
     methodology:
       "Ranks text-to-speech models using each provider's own voices, by Elo from blind pairwise user comparisons in the Speech Arena.",
     metric: {
@@ -2589,8 +2589,8 @@ export const FRONTIER = {
         rank: 1,
         model: "Qwen-Audio-3.1-TTS-Plus",
         creator: "Alibaba",
-        score: 1360,
-        elo: 1360,
+        score: 1359,
+        elo: 1359,
         endpoints: [
           {
             provider: "alibaba",
@@ -2609,8 +2609,8 @@ export const FRONTIER = {
         rank: 2,
         model: "Eleven v4 Turbo",
         creator: "ElevenLabs",
-        score: 1345,
-        elo: 1345,
+        score: 1346,
+        elo: 1346,
         endpoints: [
           {
             provider: "fal",
@@ -2636,25 +2636,10 @@ export const FRONTIER = {
       },
       {
         rank: 3,
-        model: "Fish Audio S3 Pro",
-        creator: "Fish Audio",
-        score: 1342,
-        elo: 1342,
-        endpoints: [
-          {
-            provider: "machgen",
-            dotPath: "api.v0.generate",
-            modelId: "Fish-S3-Pro",
-            note: "task_type T2S with audio_config.voice_id from the account's Fish Audio voice library (premade voices such as 933563129e564b19a115bedd57b7406a); T2D takes up to 20 audio_config.turns across up to 10 voices. Billed per UTF-8 byte of the spoken text (T2D prepends <|speaker:N|> lines).",
-          },
-        ],
-      },
-      {
-        rank: 4,
         model: "Eleven v4",
         creator: "ElevenLabs",
-        score: 1342,
-        elo: 1342,
+        score: 1341,
+        elo: 1341,
         endpoints: [
           {
             provider: "fal",
@@ -2685,17 +2670,32 @@ export const FRONTIER = {
         ],
       },
       {
+        rank: 4,
+        model: "Fish Audio S3 Pro",
+        creator: "Fish Audio",
+        score: 1340,
+        elo: 1340,
+        endpoints: [
+          {
+            provider: "machgen",
+            dotPath: "api.v0.generate",
+            modelId: "Fish-S3-Pro",
+            note: "task_type T2S with audio_config.voice_id from the account's Fish Audio voice library (premade voices such as 933563129e564b19a115bedd57b7406a); T2D takes up to 20 audio_config.turns across up to 10 voices. Billed per UTF-8 byte of the spoken text (T2D prepends <|speaker:N|> lines).",
+          },
+        ],
+      },
+      {
         rank: 5,
-        model: "StepAudio 3 TTS",
-        creator: "StepFun",
+        model: "MOSS-TTS-2.0-Pro-Preview",
+        creator: "MOSS AI",
         score: 1310,
         elo: 1310,
         endpoints: [],
       },
       {
         rank: 6,
-        model: "MOSS-TTS-2.0-Pro-Preview",
-        creator: "MOSS AI",
+        model: "StepAudio 3 TTS",
+        creator: "StepFun",
         score: 1309,
         elo: 1309,
         endpoints: [],
@@ -2704,8 +2704,8 @@ export const FRONTIER = {
         rank: 7,
         model: "Simba 3.5",
         creator: "SpeechifyAI",
-        score: 1299,
-        elo: 1299,
+        score: 1300,
+        elo: 1300,
         endpoints: [],
       },
       {

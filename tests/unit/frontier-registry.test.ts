@@ -190,20 +190,20 @@ const R2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
 const I2V_UNMAPPED = ["Bach 1.0 Pro", "Utopai X", "Boreal-H3"];
 
 const TTS_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Qwen-Audio-3.1-TTS-Plus", "Alibaba", 1360],
-  [2, "Eleven v4 Turbo", "ElevenLabs", 1345],
-  [3, "Fish Audio S3 Pro", "Fish Audio", 1342],
-  [4, "Eleven v4", "ElevenLabs", 1342],
-  [5, "StepAudio 3 TTS", "StepFun", 1310],
-  [6, "MOSS-TTS-2.0-Pro-Preview", "MOSS AI", 1309],
-  [7, "Simba 3.5", "SpeechifyAI", 1299],
+  [1, "Qwen-Audio-3.1-TTS-Plus", "Alibaba", 1359],
+  [2, "Eleven v4 Turbo", "ElevenLabs", 1346],
+  [3, "Eleven v4", "ElevenLabs", 1341],
+  [4, "Fish Audio S3 Pro", "Fish Audio", 1340],
+  [5, "MOSS-TTS-2.0-Pro-Preview", "MOSS AI", 1310],
+  [6, "StepAudio 3 TTS", "StepFun", 1309],
+  [7, "Simba 3.5", "SpeechifyAI", 1300],
   [8, "Sonic 3.6", "Cartesia", 1296],
   [9, "Gemini 3.8 Flash TTS", "Google", 1287],
   [10, "Lightning V3.1 Pro (Oct 2026)", "Smallest.ai", 1282],
 ];
 const TTS_UNMAPPED = [
-  "StepAudio 3 TTS",
   "MOSS-TTS-2.0-Pro-Preview",
+  "StepAudio 3 TTS",
   "Simba 3.5",
   "Sonic 3.6",
   "Lightning V3.1 Pro (Oct 2026)",
@@ -2420,7 +2420,7 @@ describe("frontier speech snapshots", () => {
 
   it("pins the tts and tts-clone top-10 snapshots and unmapped models", () => {
     expect(structuralProblems()).toEqual([]);
-    expect(tts.snapshot.capturedOn).toBe("2026-12-18");
+    expect(tts.snapshot.capturedOn).toBe("2026-12-20");
     expect(ttsClone.snapshot.capturedOn).toBe("2026-12-18");
     expect(
       tts.snapshot.entries.map((entry) => [
@@ -4469,7 +4469,7 @@ describe("frontier generated registry", () => {
     expect(doc).toContain("leaderboard\nexists.");
     expect(doc).toContain("image-to-video),\ncaptured 2026-12-17");
     expect(doc).toContain("text-to-image),\ncaptured 2026-12-18");
-    expect(doc).toContain("editing),\ncaptured 2026-12-18");
+    expect(doc).toContain("editing),\ncaptured 2026-12-20");
     expect(doc).toContain("text-to-video),\ncaptured 2026-12-17");
     expect(doc).toContain("video-editing),\ncaptured 2026-12-17");
     expect(doc).toContain("not yet in apicity");
@@ -4546,7 +4546,7 @@ describe("frontier generated registry", () => {
       doc.indexOf("## speech-to-speech (`s2s`)")
     );
     expect(ttsSection).not.toContain("no data yet");
-    expect(ttsSection).toContain("provider-voice),\ncaptured 2026-12-18");
+    expect(ttsSection).toContain("provider-voice),\ncaptured 2026-12-20");
     expect(ttsSection).toContain("controlled-voice),\ncaptured 2026-12-18");
     expect(ttsSection).toContain("fal `elevenlabs.tts.elevenV4Turbo`");
     expect(ttsSection).toContain("elevenlabs `eleven_v4_turbo`");

@@ -155,6 +155,7 @@ export const MODEL_SLUGS = {
     "kling/ai-avatar-standard": "klingavs",
     "kling/ai-avatar-pro": "klingavp",
     "infinitalk/from-audio": "infinitalk",
+    "longcat/avatar-1-6": "longcatav1p6",
 
     // Video — Veo (the aux endpoint keys share the family slug: extend and
     // the resolution upgrades are ops on the same model, not price tiers)
@@ -1587,6 +1588,7 @@ export const MODEL_DISPLAY = {
     "kling/ai-avatar-standard": "Kling AI Avatar",
     "kling/ai-avatar-pro": "Kling AI Avatar Pro",
     "infinitalk/from-audio": "InfiniTalk",
+    "longcat/avatar-1-6": "LongCat Avatar 1.6",
 
     veo3: "Veo 3",
     veo3_fast: "Veo 3 Fast",

@@ -1317,6 +1317,17 @@ const OMNIHUMAN_20_REJECTED_MODELS = [
   "OMNIHUMAN-2-0",
 ] as const;
 
+// LongCat (Meituan): single-sample vendor (one model id, no alias hatch).
+const LONGCAT_EXACT_ONLY_MODELS = ["longcat/avatar-1-6"] as const;
+
+const LONGCAT_REJECTED_MODELS = [
+  "longcat/avatar-1-7",
+  "longcat/avatar-1.6",
+  "longcat/avatar-1-6-bogus",
+  "longcat-avatar-1-6",
+  "LONGCAT/AVATAR-1-6",
+] as const;
+
 // Google Imagen 4 + namespaced Nano Banana: five exact market ids, no open
 // google/ alias hatch (product segments are not a version grammar).
 const GOOGLE_IMAGEN_NANO_BANANA_EXACT_ONLY_MODELS = [
@@ -1563,6 +1574,21 @@ describe("TRI-001 KieMediaModelSchema", () => {
 
   it.each(OMNIHUMAN_20_REJECTED_MODELS)(
     "rejects the unlisted OmniHuman model %j",
+    (model) => {
+      expect(KieMediaModelSchema.safeParse(model).success).toBe(false);
+    }
+  );
+
+  it.each(LONGCAT_EXACT_ONLY_MODELS)(
+    "keeps LongCat model %s reachable only through the enum",
+    (model) => {
+      expect(KieMediaModelSchema.safeParse(model).success).toBe(true);
+      expect(mediaAliasPatterns.filter((re) => re.test(model))).toEqual([]);
+    }
+  );
+
+  it.each(LONGCAT_REJECTED_MODELS)(
+    "rejects the unlisted LongCat model %j",
     (model) => {
       expect(KieMediaModelSchema.safeParse(model).success).toBe(false);
     }

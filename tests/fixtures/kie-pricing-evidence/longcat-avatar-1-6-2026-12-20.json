@@ -1,0 +1,117 @@
+{
+  "capturedAt": "2026-12-20",
+  "source": "https://kie.ai/longcat-avatar-1-6?model=longcat%2Favatar-1-6",
+  "models": ["longcat/avatar-1-6"],
+  "basis": "LongCat Avatar 1.6 (Meituan) bills per second of generated video at 480p (6 credits = $0.03/s) or 720p (12 credits = $0.06/s) at $0.005/credit. The public feed rows, GET /api/v1/models pricingDesc, GET /api/v1/models/longcat/avatar-1-6/price, product page and docs agree: billing follows the actual video length (which equals the driving audio length, 1-180 s, to 0.01 s).",
+  "feed": {
+    "endpoint": "POST https://api.kie.ai/client/v1/model-pricing/page",
+    "fetchedAt": "2026-12-20T07:04:21.173Z",
+    "reported": {
+      "total": 701,
+      "pages": 8
+    },
+    "rows": [
+      {
+        "modelDescription": "LongCat Avatar 1.6, avatar video, 720p",
+        "interfaceType": "video",
+        "provider": "Meituan",
+        "creditPrice": "12",
+        "creditUnit": "per second",
+        "usdPrice": "0.06",
+        "falPrice": "0.08",
+        "discountRate": 25,
+        "anchor": "https://kie.ai/longcat-avatar-1-6?model=longcat%2Favatar-1-6",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "LongCat Avatar 1.6, avatar video, 480p",
+        "interfaceType": "video",
+        "provider": "Meituan",
+        "creditPrice": "6",
+        "creditUnit": "per second",
+        "usdPrice": "0.03",
+        "falPrice": "0.04",
+        "discountRate": 25,
+        "anchor": "https://kie.ai/longcat-avatar-1-6?model=longcat%2Favatar-1-6",
+        "discountPrice": false
+      }
+    ]
+  },
+  "models_api": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models",
+    "fetchedAt": "2026-12-20T07:05:09Z",
+    "entries": [
+      {
+        "model": "longcat/avatar-1-6",
+        "slug": "longcat/avatar-1-6",
+        "title": "LongCat Avatar 1.6",
+        "provider": "Meituan",
+        "taskType": ["Lip Sync"],
+        "pricingDesc": "LongCat Avatar 1.6: 6 / 12 credits ($0.03 / $0.06) per second of video at 480p / 720p, billed on the actual video length (follows your audio, to 0.01 s).\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%."
+      }
+    ]
+  },
+  "model_price": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models/longcat/avatar-1-6/price",
+    "fetchedAt": "2026-12-20T07:05:09Z",
+    "pricingDesc": "LongCat Avatar 1.6: 6 / 12 credits ($0.03 / $0.06) per second of video at 480p / 720p, billed on the actual video length (follows your audio, to 0.01 s).\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%."
+  },
+  "product_page": {
+    "url": "https://kie.ai/longcat-avatar-1-6",
+    "fetchedAt": "2026-12-20T07:04:18Z",
+    "sha256": "4d4d3c4731e460801a63d3dfd7c8d04d3545095812b88a57a8228167357d7b94",
+    "pricingDesc": "LongCat Avatar 1.6: 6 / 12 credits ($0.03 / $0.06) per second of video at 480p / 720p, billed on the actual video length (follows your audio, to 0.01 s).\n\nHigh-tier top-ups come with bonus credits that lower the effective price by about 10%."
+  },
+  "docs": {
+    "url": "https://docs.kie.ai/market/longcat/avatar-1-6.md",
+    "fetchedAt": "2026-12-20T07:03:55Z",
+    "sha256": "559ecfe42c8fca73e0f9cc441096b0fd07a6d7ee0e0bc90db43c0811002fef41",
+    "resolution": {
+      "enum": ["480p", "720p"],
+      "default": "720p"
+    },
+    "audioDurationSeconds": {
+      "minimum": 1,
+      "maximum": 180
+    },
+    "quote": "Billing follows the actual video length, which equals your audio length (to 0.01 s); the rate depends on resolution. Failed tasks are not charged.",
+    "schemaEndpoint": "GET https://api.kie.ai/api/v1/models/longcat/avatar-1-6/schema",
+    "schemaFetchedAt": "2026-12-20T07:05:09Z",
+    "note": "The live schema endpoint matches docs.kie.ai/market/longcat/avatar-1-6.md on all six input fields (image_url, audio_url, prompt, resolution, seed, nsfw_checker)."
+  },
+  "recordings": [
+    {
+      "model": "longcat/avatar-1-6",
+      "har": "tests/recordings/kie_2079838932/longcat-avatar-1-6_334469264/recording.har",
+      "taskId": "31867c11156e6ecfcc36958ffbd5f1d2",
+      "request": {
+        "image": {
+          "fixture": "tests/fixtures/man.jpg"
+        },
+        "audio": {
+          "fixture": "tests/fixtures/dialog-16k-mono.wav (first 1.000 s PCM slice)",
+          "seconds": 1.0
+        },
+        "resolution": "480p"
+      },
+      "creditsConsumed": 6,
+      "firstPollCreditsConsumed": 0,
+      "pollsBeforeCharge": 9,
+      "costTimeSeconds": 43,
+      "usd": 0.03,
+      "output": {
+        "videoSeconds": 1.0,
+        "audioTrackSeconds": 1.064,
+        "frames": 25,
+        "fps": 25,
+        "width": 608,
+        "height": 640
+      }
+    }
+  ],
+  "balanceCredits": {
+    "before": 2407.73,
+    "after": 2401.73
+  },
+  "observedTotalUsd": 0.03
+}

@@ -396,8 +396,8 @@ describe("CREATE_TASK_GUARDS membership rule", () => {
   it("guards exactly the models pinned in this list", () => {
     expect(
       guarded,
-      "Update this deliberate 200-entry pin when the guarded model set changes"
-    ).toHaveLength(200);
+      "Update this deliberate 201-entry pin when the guarded model set changes"
+    ).toHaveLength(201);
     expect([...guarded].sort()).toEqual(
       [
         "kling-3.0/video",
@@ -600,6 +600,7 @@ describe("CREATE_TASK_GUARDS membership rule", () => {
         "happywan/video",
         "happywan/video-prime",
         "muse/video-2-0",
+        "longcat/avatar-1-6",
       ].sort()
     );
   });

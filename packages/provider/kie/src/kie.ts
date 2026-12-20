@@ -201,6 +201,7 @@ import {
   HappyWanVideoRequestSchema,
   HappyWanVideoPrimeRequestSchema,
   MuseVideo20RequestSchema,
+  LongcatAvatar16RequestSchema,
   NanoBanana2LiteRequestSchema,
   GptImageToImageRequestSchema,
   GptImage15TextToImageRequestSchema,
@@ -552,6 +553,7 @@ export const CREATE_TASK_GUARDS = {
   "happywan/video": HappyWanVideoRequestSchema,
   "happywan/video-prime": HappyWanVideoPrimeRequestSchema,
   "muse/video-2-0": MuseVideo20RequestSchema,
+  "longcat/avatar-1-6": LongcatAvatar16RequestSchema,
 } as const satisfies Record<KieMediaModel, z.ZodType>;
 
 function validateCreateTaskRequest(req: MediaGenerationRequest): void {

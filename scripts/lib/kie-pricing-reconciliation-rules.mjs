@@ -700,6 +700,15 @@ export const RUNTIME_VARIANT_EXCEPTIONS = Object.freeze([
     rationale:
       "Muse Video 2.0 was added after the frozen September catalog; this live per-second rate is backed by the dated supplemental feed capture.",
   },
+  ...["480p", "720p"].map((variant) => ({
+    key: "longcat/avatar-1-6",
+    variant,
+    status: "pricing-only",
+    provenance:
+      'tests/fixtures/kie-pricing-evidence/longcat-avatar-1-6-2026-12-20.json: the feed rows "LongCat Avatar 1.6, avatar video, 480p" (6 credits = 0.03 USD/s) and "LongCat Avatar 1.6, avatar video, 720p" (12 credits = 0.06 USD/s), GET /api/v1/models pricingDesc and GET /api/v1/models/longcat/avatar-1-6/price, read 2026-12-20',
+    rationale:
+      "LongCat Avatar 1.6 was added after the frozen September catalog; these live per-second rates are backed by the dated supplemental feed capture.",
+  })),
   ...["1K", "2K", "4K", "8K"].map((variant) => ({
     key: "nano-banana-3-segment",
     variant,
@@ -1750,7 +1759,8 @@ const PAYLOAD_RULES = Object.freeze([
       key === "omnihuman-1-5" ||
       key === "kling/ai-avatar-standard" ||
       key === "kling/ai-avatar-pro" ||
-      key === "infinitalk/from-audio",
+      key === "infinitalk/from-audio" ||
+      key === "longcat/avatar-1-6",
     apply: (input) => {
       input.image_url = "https://example.com/a.png";
       input.audio_url = "https://example.com/a.mp3";

@@ -388,6 +388,7 @@ then `costHints.durationSeconds`; only `v1/videos/edits`, which has no
 | `kie`        | `kling-3.0/motion-control`                    | motion video                             |
 | `kie`        | `omnihuman-1-5`                               | driving audio                            |
 | `kie`        | `omnihuman-2-0`                               | driving audio                            |
+| `kie`        | `longcat/avatar-1-6`                          | driving audio                            |
 | `kie`        | `volcengine/video-to-video-lip-sync`          | source video                             |
 | `xai`        | `v1/videos/edits`                             | source video                             |
 | `xai`        | `speech-to-text` / `speech-to-text-streaming` | input audio                              |

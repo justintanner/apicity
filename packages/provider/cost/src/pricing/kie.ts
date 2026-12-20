@@ -3447,6 +3447,25 @@ export const kie: Record<string, ModelPricing> = {
     ),
   },
 
+  // longcat/avatar-1-6 (LongCat Avatar 1.6, Meituan): per second of output
+  // video by `input.resolution` ("480p" 6 credits = $0.03/s, "720p" 12
+  // credits = $0.06/s, documented default "720p"). The live feed rows
+  // ("LongCat Avatar 1.6, avatar video, 480p" and "720p"), GET /api/v1/models
+  // pricingDesc, GET /api/v1/models/longcat/avatar-1-6/price, the docs read
+  // 2026-12-20 (tests/fixtures/kie-pricing-evidence/longcat-avatar-1-6-2026-12-20.json)
+  // and the recorded 1.00 s 480p generation (creditsConsumed 6 = $0.03,
+  // charged at completion) all agree: billed on the actual video length
+  // following audio_url (1-180 s, to 0.01 s). Schema has no duration field, so
+  // callers declare the audio length as costHints.durationSeconds;
+  // nsfw_checker and seed do not change the rate.
+  "longcat/avatar-1-6": tieredVideoPage(
+    "resolution",
+    { "480p": 0.03, "720p": 0.06 },
+    "https://kie.ai/longcat-avatar-1-6?model=longcat%2Favatar-1-6",
+    "720p",
+    "2026-12-20"
+  ),
+
   // volcengine/video-to-video-lip-sync: flat 8 credits/s ($0.04). Both
   // input.mode tiers ("lite"/"basic") bill at the same published rate, so
   // there is no mode selector. Schema has no duration field (length follows

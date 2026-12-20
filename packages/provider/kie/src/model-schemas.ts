@@ -8213,6 +8213,52 @@ export const modelInputSchemas: Record<KieMediaModel, ModelInputSchema> = {
     },
   },
 
+  // - https://docs.kie.ai/market/longcat/avatar-1-6
+  // The output length follows the driving audio, so there is no duration
+  // field to describe.
+  "longcat/avatar-1-6": {
+    type: "video",
+    fields: {
+      image_url: {
+        type: "string",
+        required: true,
+        description:
+          "Public URL of one image of a single speaking subject (person, cartoon or 3D character; JPG, PNG or WEBP, up to 20 MB, width and height at least 256 px; recommended aspect ratio 0.4-2.5)",
+      },
+      audio_url: {
+        type: "string",
+        required: true,
+        description:
+          "Public URL of the speech or singing audio clip (MP3, WAV, M4A, AAC, OGG or FLAC, 1-180 seconds, up to 50 MB); sets the output video length and is kept as the soundtrack",
+      },
+      prompt: {
+        type: "string",
+        maxLength: 2000,
+        description:
+          "Optional motion, expression, head/hand movement and camera direction, up to 2,000 characters (English recommended); omitted, the subject talks naturally",
+      },
+      resolution: {
+        type: "string",
+        enum: ["480p", "720p"],
+        default: "720p",
+        description:
+          "Output resolution, lowercase: 480p or 720p (default 720p). Output is 25 fps MP4; billing depends on resolution",
+      },
+      seed: {
+        type: "integer",
+        minimum: 0,
+        maximum: 2147483647,
+        description:
+          "Optional random seed (0-2147483647); same seed with the same inputs gives the same video; random if omitted",
+      },
+      nsfw_checker: {
+        type: "boolean",
+        description:
+          "Optional. Every request's prompt and image are reviewed before generation, whether true, false or omitted; a flagged request fails with failCode 400 and is not charged",
+      },
+    },
+  },
+
   "volcengine/video-to-video-lip-sync": {
     type: "video",
     fields: {

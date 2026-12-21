@@ -399,6 +399,13 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
       "account, captcha solve or credits",
   },
   {
+    match: { provider: "flow2api", method: "GET", dotPath: "v1beta.models" },
+    tier: "cheap",
+    rationale:
+      "Free Gemini-shaped model catalog read built from the server's code; " +
+      "no Flow account, captcha solve or credits",
+  },
+  {
     match: { provider: "alibaba" },
     tier: "expensive",
     rationale:

@@ -43,7 +43,7 @@ describe("flow2api billing", () => {
     ).toBe("prohibitive");
   });
 
-  it("reads the model catalog for free", () => {
+  it("reads both model catalogs for free", () => {
     expect(
       estimateEndpoint({
         provider: "flow2api",
@@ -52,5 +52,13 @@ describe("flow2api billing", () => {
       })
     ).toMatchObject({ status: "zero", usd: 0, billing: { kind: "free" } });
     expect(classifyEndpoint("flow2api", "GET", "v1.models")).toBe("cheap");
+    expect(
+      estimateEndpoint({
+        provider: "flow2api",
+        method: "GET",
+        dotPath: "v1beta.models",
+      })
+    ).toMatchObject({ status: "zero", usd: 0, billing: { kind: "free" } });
+    expect(classifyEndpoint("flow2api", "GET", "v1beta.models")).toBe("cheap");
   });
 });

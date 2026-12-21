@@ -104,6 +104,29 @@ export interface Flow2ApiModelList {
   [key: string]: unknown;
 }
 
+/** One entry of the Gemini-shaped catalog (`GET /v1beta/models`). */
+export interface Flow2ApiGeminiModel {
+  /** "models/<id>", e.g. "models/nano-banana-3". */
+  name: string;
+  /** The bare model id. */
+  displayName: string;
+  /** Display name, e.g. "Nano Banana 3". */
+  description: string;
+  /** Always "flow2api". */
+  version: string;
+  /** Always 0: the server sets no token limits. */
+  inputTokenLimit: number;
+  outputTokenLimit: number;
+  /** "generateContent" and "streamGenerateContent". */
+  supportedGenerationMethods: string[];
+  [key: string]: unknown;
+}
+
+export interface Flow2ApiGeminiModelList {
+  models: Flow2ApiGeminiModel[];
+  [key: string]: unknown;
+}
+
 /** Base64 bytes with their MIME type. */
 export interface Flow2ApiInlineData {
   /** image/*, or on an Omni model one video/* source clip of a video edit. */
@@ -276,6 +299,11 @@ export interface Flow2ApiV1betaModelsStreamGenerateContentMethod {
 }
 
 export interface Flow2ApiV1betaModelsNamespace {
+  /**
+   * Free read of the server's model catalog in Gemini shape; the same models
+   * as `v1.models()`. No generation, no credits.
+   */
+  (signal?: AbortSignal): Promise<Flow2ApiGeminiModelList>;
   generateContent: Flow2ApiV1betaModelsGenerateContentMethod;
   streamGenerateContent: Flow2ApiV1betaModelsStreamGenerateContentMethod;
 }

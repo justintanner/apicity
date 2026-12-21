@@ -66,6 +66,7 @@
     "@apicity/fal": "workspace:*",
     "@apicity/firecrawl": "workspace:*",
     "@apicity/fireworks": "workspace:*",
+    "@apicity/flow2api": "workspace:*",
     "@apicity/free-media-upload": "workspace:*",
     "@apicity/google": "workspace:*",
     "@apicity/googleflow": "workspace:*",

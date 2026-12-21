@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Flow2API `GET v1.models` is classified as a free model catalog read (billing `free`, tier `cheap`); every other Flow2API endpoint defaults to `prohibitive`, since a generation draws Google Flow credits and a captcha solve from the server's own account (ac-y2sfep).
+
 - Price KIE LongCat Avatar 1.6 (`kie` `longcat/avatar-1-6`, Meituan) per output second by `input.resolution`: 6 credits ($0.03) at `480p` and 12 credits ($0.06) at `720p` (default), from the 2026-12-20 feed rows `"LongCat Avatar 1.6, avatar video, 480p"` and `"720p"`, `GET /api/v1/models` `pricingDesc` and `GET /api/v1/models/longcat/avatar-1-6/price`. The schema carries no duration field, so estimates read `costHints.durationSeconds` (failing closed into `prohibitive` when absent); `seed` and `nsfw_checker` do not change the rate. Slug `longcatav1p6` and display `LongCat Avatar 1.6`; `check:kie-feed-drift` compares both rows. The recorded 1.00 s 480p task billed `creditsConsumed` 6 ($0.03, wallet `2407.73 -> 2401.73`), matching the estimate (ac-3cztvh).
 
 - Price OpenAI `gpt-live-1.2` at $0.05 per active minute plus $0.02 per minute of shared video ($0.07 together), per second: `costHints.durationSeconds` is the billed session and `costHints.inputDurationSeconds` the part with video; absent or 0 prices audio only, and video longer than the session fails closed (`asOf: "2026-12-19"`, slug `gptlive1p2`, display `GPT-live 1.2`). The `POST v1.live.sessions` billing record names the video surcharge (`asOf: "2026-12-19"`). The recorded create closed with `usage.seconds` 15 ($0.0125) (ac-wwutzx).

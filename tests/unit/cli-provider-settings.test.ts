@@ -29,6 +29,7 @@ const settings = [
   ["s3", "S3_REGION", "eu-west-1"],
   ["s3", "S3_ENDPOINT", "https://s3.example.test"],
   ["b2", "B2_ENDPOINT", "https://b2.example.test"],
+  ["flow2api", "FLOW2API_BASE_URL", "http://flow2api.example.test:8000"],
   ["polymarket", "POLYMARKET_SIGNATURE_TYPE", "2"],
 ] as const;
 

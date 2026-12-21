@@ -275,6 +275,11 @@ const PROVIDERS = [
     entryFiles: ["packages/provider/firecrawl/src/firecrawl.ts"],
     factoryNames: ["createFirecrawl"],
   },
+  {
+    name: "flow2api",
+    entryFiles: ["packages/provider/flow2api/src/flow2api.ts"],
+    factoryNames: ["createFlow2Api"],
+  },
 ];
 
 const TSV_ONLY_PROVIDERS = ["b2"];

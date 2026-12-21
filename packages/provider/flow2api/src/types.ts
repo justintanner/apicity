@@ -1,0 +1,116 @@
+/** HTTP status; 408 for timeout, 499 for caller abort, 500 for transport errors. */
+export class Flow2ApiError extends Error {
+  constructor(
+    message: string,
+    public readonly status: number,
+    public readonly body?: unknown
+  ) {
+    super(message);
+    this.name = "Flow2ApiError";
+  }
+}
+
+export interface Flow2ApiOptions {
+  /** Sent as Authorization: Bearer; defaults to FLOW2API_API_KEY. */
+  apiKey?: string;
+  /**
+   * The Flow2API server's origin; defaults to http://localhost:8000, the
+   * upstream default. Paths carry their `/v1` or `/v1beta` prefix.
+   */
+  baseURL?: string;
+  /**
+   * Milliseconds before the client gives up; defaults to 1,500,000 (25 min).
+   * Generations are synchronous and a video can run for minutes, and an
+   * abort stops neither the server-side generation nor its Flow credits.
+   */
+  timeout?: number;
+  fetch?: typeof fetch;
+}
+
+/** One FastAPI validation issue, as a 422 `detail` list carries it. */
+export interface Flow2ApiValidationIssue {
+  loc: Array<string | number>;
+  msg: string;
+  type: string;
+  [key: string]: unknown;
+}
+
+/**
+ * FastAPI's error envelope, answered by every route for a missing or wrong
+ * key (401) and by the catalog and OpenAI-style routes for later errors.
+ */
+export interface Flow2ApiDetailErrorBody {
+  detail: string | Flow2ApiValidationIssue[];
+  [key: string]: unknown;
+}
+
+/** The Gemini-style envelope of the `/v1beta` generation routes. */
+export interface Flow2ApiGeminiErrorBody {
+  error: {
+    code: number;
+    message: string;
+    /** e.g. "INVALID_ARGUMENT". */
+    status: string;
+    [key: string]: unknown;
+  };
+  [key: string]: unknown;
+}
+
+export type Flow2ApiErrorBody =
+  | Flow2ApiDetailErrorBody
+  | Flow2ApiGeminiErrorBody;
+
+export function isFlow2ApiErrorBody(
+  value: unknown
+): value is Flow2ApiErrorBody {
+  if (value === null || typeof value !== "object" || Array.isArray(value)) {
+    return false;
+  }
+  if ("detail" in value) {
+    return typeof value.detail === "string" || Array.isArray(value.detail);
+  }
+  if ("error" in value) {
+    const error = value.error;
+    return (
+      error !== null &&
+      typeof error === "object" &&
+      "message" in error &&
+      typeof error.message === "string"
+    );
+  }
+  return false;
+}
+
+/** One model the server can run, e.g. `nano-banana-3` or `omni-1.2-flash`. */
+export interface Flow2ApiModel {
+  id: string;
+  object: "model";
+  /** Always "flow2api". */
+  owned_by: string;
+  /** Display name, e.g. "Nano Banana 3". */
+  description?: string;
+  [key: string]: unknown;
+}
+
+/**
+ * The OpenAI-shaped model list. The catalog is built from the server's own
+ * code, so it changes with the deployed Flow2API build.
+ */
+export interface Flow2ApiModelList {
+  object: "list";
+  data: Flow2ApiModel[];
+  [key: string]: unknown;
+}
+
+export interface Flow2ApiV1ModelsMethod {
+  /** Free read of the server's model catalog; no generation, no credits. */
+  (signal?: AbortSignal): Promise<Flow2ApiModelList>;
+}
+
+export interface Flow2ApiV1Namespace {
+  models: Flow2ApiV1ModelsMethod;
+}
+
+export interface Flow2ApiProvider {
+  v1: Flow2ApiV1Namespace;
+}

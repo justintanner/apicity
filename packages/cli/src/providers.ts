@@ -310,6 +310,15 @@ export const PROVIDERS: Record<string, ProviderSpec> = {
     importPath: "@apicity/firecrawl",
     factoryName: "createFirecrawl",
   },
+  // A self-hosted server with no fixed host: FLOW2API_BASE_URL names its
+  // origin (passed as `baseURL` in `instantiateProvider`; `--base-url` wins).
+  flow2api: {
+    envVar: "FLOW2API_API_KEY",
+    optionKey: "apiKey",
+    importPath: "@apicity/flow2api",
+    factoryName: "createFlow2Api",
+    settingsEnvVars: ["FLOW2API_BASE_URL"],
+  },
   thesportsdb: {
     envVar: "THESPORTSDB_API_KEY",
     optionKey: "apiKey",
@@ -458,6 +467,11 @@ export async function instantiateProvider(
   if (credential) opts[spec.optionKey] = credential;
   if (name === "google" && process.env.GOOGLE_OAUTH_TOKEN) {
     opts.oauthToken = process.env.GOOGLE_OAUTH_TOKEN;
+  }
+  // Flow2API is self-hosted; without the setting the factory falls back to
+  // upstream's default origin, http://localhost:8000.
+  if (name === "flow2api" && process.env.FLOW2API_BASE_URL) {
+    opts.baseURL = process.env.FLOW2API_BASE_URL;
   }
   // The CLI is the code client: it holds the shared secret to *verify* OTPs,
   // but never mints them. The secret arms the gate; without one, paid

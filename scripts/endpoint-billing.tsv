@@ -963,6 +963,7 @@ fireworks	inference.v1.completions	POST	metered	tokens	Dated named-model and pin
 fireworks	inference.v1.embeddings	POST	metered	tokens	Published legacy embedding size bands and Qwen3 Embedding 8B input-token rates	https://docs.fireworks.ai/serverless/pricing.md	2026-11-04
 fireworks	inference.v1.messages	POST	metered	tokens	Dated named-model and pinned size-band token rates; unknown model metadata fails closed	https://docs.fireworks.ai/serverless/pricing.md	2026-11-04
 fireworks	inference.v1.rerank	POST	metered	tokens	Qwen3 Reranker 8B: 0.20 USD per million input tokens; Voyage uses dedicated capacity and has no per-call rate	https://docs.fireworks.ai/guides/querying-embeddings-models.md	2026-11-04
+flow2api	v1.models	GET	free		Model catalog built from the server's code; no Flow account, captcha solve or credits	https://github.com/justintanner/flow2api/blob/main/src/api/routes.py	2026-12-21
 free-media-upload	catbox.upload	POST	free		Free file host; no account, no price	https://catbox.moe/faq.php	2026-11-04
 free-media-upload	filebin.upload	POST	free		Free file host; no account, no price	https://catbox.moe/faq.php	2026-11-04
 free-media-upload	gofile.upload	POST	free		Free file host; no account, no price	https://catbox.moe/faq.php	2026-11-04

@@ -155,6 +155,9 @@ importers:
       '@apicity/fireworks':
         specifier: workspace:*
         version: link:../provider/fireworks
+      '@apicity/flow2api':
+        specifier: workspace:*
+        version: link:../provider/flow2api
       '@apicity/free-media-upload':
         specifier: workspace:*
         version: link:../provider/free-media-upload
@@ -314,6 +317,12 @@ importers:
         version: 4.6.7
 
   packages/provider/fireworks:
+    dependencies:
+      zod:
+        specifier: ^4.6.6
+        version: 4.6.7
+
+  packages/provider/flow2api:
     dependencies:
       zod:
         specifier: ^4.6.6

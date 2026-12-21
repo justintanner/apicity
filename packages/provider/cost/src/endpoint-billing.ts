@@ -60,6 +60,19 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     ["GET v2.team.creditUsage"]
   ),
   ...rows(
+    "flow2api",
+    {
+      kind: "free",
+      reason:
+        "Model catalog built from the server's code; no Flow account, captcha solve or credits",
+      source: {
+        url: "https://github.com/justintanner/flow2api/blob/main/src/api/routes.py",
+        asOf: "2026-12-21",
+      },
+    },
+    ["GET v1.models"]
+  ),
+  ...rows(
     "firecrawl",
     {
       kind: "metered",

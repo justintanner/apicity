@@ -32,6 +32,7 @@ import { createTiktokCreativeCenter } from "@apicity/tiktok-creative-center";
 import { createNunchux } from "@apicity/nunchux";
 import { createAgnes } from "@apicity/agnes";
 import { createFirecrawl } from "@apicity/firecrawl";
+import { createFlow2Api } from "@apicity/flow2api";
 import { createWaveSpeed } from "@apicity/wavespeed";
 import { createX } from "@apicity/x";
 import { createXai } from "@apicity/xai";
@@ -306,6 +307,7 @@ const PROVIDER_FACTORIES = {
   nunchux: createNunchux,
   agnes: createAgnes,
   firecrawl: createFirecrawl,
+  flow2api: createFlow2Api,
   x: createX,
   xai: createXai,
   youtube: createYouTube,

@@ -1,0 +1,139 @@
+import { attachExamples } from "./example";
+import { Flow2ApiError, isFlow2ApiErrorBody } from "./types";
+import type {
+  Flow2ApiModelList,
+  Flow2ApiOptions,
+  Flow2ApiProvider,
+} from "./types";
+
+// Drops trailing slashes in one linear pass. A `/\/+$/` replace backtracks
+// quadratically on a caller's long run of slashes (CodeQL js/polynomial-redos).
+function trimTrailingSlashes(url: string): string {
+  let end = url.length;
+  while (end > 0 && url.charCodeAt(end - 1) === 47) end--;
+  return url.slice(0, end);
+}
+
+// The text of either error envelope: FastAPI's `detail` (a string, or a 422
+// list of issues) or the Gemini-style `error.message`.
+function errorText(parsed: unknown, raw: string): string {
+  if (!isFlow2ApiErrorBody(parsed)) return raw.slice(0, 200);
+  const { detail, error } = parsed as {
+    detail?: unknown;
+    error?: { message?: unknown };
+  };
+  if (typeof detail === "string") return detail;
+  if (Array.isArray(detail)) {
+    return detail
+      .map((issue: unknown) => {
+        if (issue === null || typeof issue !== "object") return String(issue);
+        const { loc, msg } = issue as { loc?: unknown; msg?: unknown };
+        const where = Array.isArray(loc) ? loc.join(".") : "";
+        return where ? `${where}: ${String(msg)}` : String(msg);
+      })
+      .join("; ");
+  }
+  return typeof error?.message === "string" ? error.message : raw.slice(0, 200);
+}
+
+export function createFlow2Api(
+  options: Flow2ApiOptions = {}
+): Flow2ApiProvider {
+  const baseURL = trimTrailingSlashes(
+    options.baseURL ?? "http://localhost:8000"
+  );
+  const doFetch = options.fetch ?? fetch;
+  const timeout = options.timeout ?? 1500000;
+
+  function apiKey(): string {
+    const key = options.apiKey ?? process.env.FLOW2API_API_KEY;
+    if (!key) {
+      throw new Flow2ApiError(
+        "Flow2API key is required. Pass apiKey or set FLOW2API_API_KEY.",
+        401
+      );
+    }
+    return key;
+  }
+
+  async function request<T>(
+    method: "GET" | "POST",
+    path: string,
+    body?: unknown,
+    signal?: AbortSignal
+  ): Promise<T> {
+    const key = apiKey();
+    const controller = new AbortController();
+    const relayAbort = () => controller.abort();
+    if (signal?.aborted) controller.abort();
+    else signal?.addEventListener("abort", relayAbort, { once: true });
+    const timer = setTimeout(() => controller.abort(), timeout);
+    try {
+      const response = await doFetch(`${baseURL}${path}`, {
+        method,
+        headers: {
+          Authorization: `Bearer ${key}`,
+          // Error text is localized and defaults to Chinese.
+          "Accept-Language": "en",
+          ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+        },
+        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+        signal: controller.signal,
+      });
+      const raw = (await response.text()).replaceAll(key, "[REDACTED]");
+      let parsed: unknown = raw;
+      try {
+        parsed = JSON.parse(raw) as unknown;
+      } catch {
+        /* Keep non-JSON answers as text. */
+      }
+      if (!response.ok) {
+        throw new Flow2ApiError(
+          `Flow2API error ${response.status}: ${errorText(parsed, raw)}`,
+          response.status,
+          parsed
+        );
+      }
+      if (
+        parsed === null ||
+        typeof parsed !== "object" ||
+        Array.isArray(parsed)
+      ) {
+        throw new Flow2ApiError(
+          "Flow2API returned invalid JSON",
+          response.status,
+          parsed
+        );
+      }
+      return parsed as T;
+    } catch (error) {
+      if (error instanceof Flow2ApiError) throw error;
+      if (signal?.aborted)
+        throw new Flow2ApiError("Flow2API request aborted by caller", 499);
+      if (controller.signal.aborted)
+        throw new Flow2ApiError("Flow2API request timed out", 408);
+      throw new Flow2ApiError(
+        `Flow2API request failed: ${(error instanceof Error ? error.message : String(error)).replaceAll(key, "[REDACTED]")}`,
+        500
+      );
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener("abort", relayAbort);
+    }
+  }
+
+  return attachExamples({
+    v1: {
+      // GET http://localhost:8000/v1/models
+      // Docs: https://github.com/justintanner/flow2api/blob/main/src/api/routes.py
+      models: async (signal?: AbortSignal) => {
+        return request<Flow2ApiModelList>(
+          "GET",
+          "/v1/models",
+          undefined,
+          signal
+        );
+      },
+    },
+  });
+}

@@ -168,6 +168,14 @@ export default defineConfig({
         __dirname,
         "../packages/provider/firecrawl/src"
       ),
+      "@apicity/flow2api/zod": path.resolve(
+        __dirname,
+        "../packages/provider/flow2api/src/zod"
+      ),
+      "@apicity/flow2api": path.resolve(
+        __dirname,
+        "../packages/provider/flow2api/src"
+      ),
       "@apicity/s3/zod": path.resolve(
         __dirname,
         "../packages/provider/s3/src/zod"

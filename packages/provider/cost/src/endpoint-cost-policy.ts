@@ -384,6 +384,21 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
       "value depends on the plan",
   },
   {
+    match: { provider: "flow2api" },
+    tier: "prohibitive",
+    rationale:
+      "Self-hosted Google Flow media generation: video draws Google Flow " +
+      "credits from the server's pooled account and every generation a " +
+      "captcha solve; the cost depends on that account's plan and solver",
+  },
+  {
+    match: { provider: "flow2api", method: "GET", dotPath: "v1.models" },
+    tier: "cheap",
+    rationale:
+      "Free model catalog read built from the server's code; no Flow " +
+      "account, captcha solve or credits",
+  },
+  {
     match: { provider: "alibaba" },
     tier: "expensive",
     rationale:

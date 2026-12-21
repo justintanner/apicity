@@ -1,4 +1,5 @@
 provider	dotPath	method	fullUrl	docsUrl
+flow2api	v1.models	GET	http://localhost:8000/v1/models	https://github.com/justintanner/flow2api/blob/main/src/api/routes.py
 firecrawl	v2.scrape	POST	https://api.firecrawl.dev/v2/scrape	https://docs.firecrawl.dev/api-reference/endpoint/scrape
 firecrawl	v2.team.creditUsage	GET	https://api.firecrawl.dev/v2/team/credit-usage	https://docs.firecrawl.dev/api-reference/endpoint/credit-usage
 agnes	v1.videos	POST	https://apihub.agnes-ai.com/v1/videos	https://wiki.agnes-ai.com/en/docs/agnes-video-30-preview

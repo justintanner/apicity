@@ -1140,6 +1140,26 @@ export const ENDPOINT_NOTES = new Map([
 
 const PROVIDER_NOTES = new Map([
   [
+    "flow2api",
+    [
+      "Flow2API is a self-hosted FastAPI server that pools Google Flow",
+      "accounts and serves Flow image and video models through Gemini- and",
+      "OpenAI-style routes. It has no shared host: `baseURL` names your",
+      "server (default `http://localhost:8000`, upstream's default), and the",
+      "apicity CLI reads it from `FLOW2API_BASE_URL`. `v1.models()` reads the",
+      "server's model catalog for free. Every call sends the server's API key",
+      "as `Authorization: Bearer`, and `Accept-Language: en` so error text",
+      "comes back in English. Errors reject with `Flow2ApiError`, which keeps",
+      "the HTTP status and the body: FastAPI's `{ detail }` (a string, or a",
+      "422 list of issues) or the Gemini-style",
+      "`{ error: { code, message, status } }`. Generations are synchronous,",
+      "so the default timeout is 25 minutes; Node's built-in `fetch` stops",
+      "waiting for response headers after 300 s whatever the timeout, so a",
+      "longer call needs a caller-supplied `fetch` with a more patient",
+      "dispatcher.",
+    ].join(" "),
+  ],
+  [
     "firecrawl",
     [
       "Firecrawl bills credits, not dollars. `v2.scrape` runs Alexandria data",
@@ -6954,6 +6974,9 @@ const PROVIDER_AUTH = {
   firecrawl: {
     showMiddleware: false,
   },
+  flow2api: {
+    showMiddleware: false,
+  },
   s3: {
     showMiddleware: false,
   },
@@ -7021,6 +7044,7 @@ const PROVIDER_DOCS = {
   omkar: "https://www.omkar.cloud/tools/tiktok-scraper",
   agnes: "https://wiki.agnes-ai.com/en/docs/overview",
   firecrawl: "https://docs.firecrawl.dev/api-reference/introduction",
+  flow2api: "https://github.com/justintanner/flow2api/blob/main/README.md",
   wavespeed: "https://wavespeed.ai/docs/rest-api",
   nunchux: "https://docs.nunchux.ai/credits-pricing",
   s3: "https://docs.aws.amazon.com/AmazonS3/latest/API/Welcome.html",
@@ -7074,6 +7098,9 @@ const PROVIDER_DEP_NOTES = {
   },
   firecrawl: {
     zod: "request schemas attached to endpoint methods as `.schema`",
+  },
+  flow2api: {
+    zod: "reserved for request schemas; the model catalog read takes no parameters",
   },
   alibaba: {
     ws: "authenticated server WebSocket transport exported from `@apicity/alibaba/realtime`",
@@ -7239,6 +7266,13 @@ async function generateReadme(providerDir, providerName, endpoints) {
     sections.push("  secretAccessKey: process.env.B2_SECRET_ACCESS_KEY!,");
     sections.push("  region: process.env.B2_REGION!,");
     sections.push("  endpoint: process.env.B2_ENDPOINT,");
+    sections.push("});");
+  } else if (providerName === "flow2api") {
+    sections.push(`const ${providerVariable(providerName)} = ${factory}({`);
+    sections.push("  apiKey: process.env.FLOW2API_API_KEY!,");
+    sections.push(
+      '  baseURL: process.env.FLOW2API_BASE_URL ?? "http://localhost:8000",'
+    );
     sections.push("});");
   } else if (noAuth) {
     sections.push(`const ${providerVariable(providerName)} = ${factory}();`);

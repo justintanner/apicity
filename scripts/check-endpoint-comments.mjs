@@ -73,6 +73,7 @@ const DOCS_HOSTNAME_ALLOWLIST = {
   nunchux: ["docs.nunchux.ai"],
   agnes: ["wiki.agnes-ai.com"],
   firecrawl: ["docs.firecrawl.dev"],
+  flow2api: ["github.com"],
 };
 
 // A WebSocket leaf is commented `// WS wss://…`; every other leaf names an

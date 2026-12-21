@@ -273,6 +273,7 @@ any mode.
 | `wavespeed`              | `WAVESPEED_API_KEY`                                                                                                                                                                                           |
 | `agnes`                  | `AGNES_AI_API_KEY`                                                                                                                                                                                            |
 | `firecrawl`              | `FIRECRAWL_API_KEY`                                                                                                                                                                                           |
+| `flow2api`               | `FLOW2API_API_KEY` _(`FLOW2API_BASE_URL` sets the server origin; `--base-url` wins)_                                                                                                                          |
 | `thesportsdb`            | `THESPORTSDB_API_KEY` _(optional — keyless endpoints work without it)_                                                                                                                                        |
 
 `apicity providers` prints this table for the machine you are on, with a

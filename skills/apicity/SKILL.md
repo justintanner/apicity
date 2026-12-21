@@ -2,7 +2,7 @@
 name: apicity
 description: |
   Call any supported provider API (OpenAI, Anthropic, xAI, fal, KIE, ElevenLabs,
-  S3, Telegram, Polymarket and 26 more) through the apicity CLI. Use for ANY
+  S3, Telegram, Polymarket and 27 more) through the apicity CLI. Use for ANY
   task that needs a provider API: generation, upload, lookup, posting, trading
   data, or checking what an endpoint expects.
 triggers:
@@ -20,7 +20,7 @@ triggers:
   - post to x
 ---
 
-# apicity — one command line for 36 provider APIs
+# apicity — one command line for 37 provider APIs
 
 `apicity` calls any endpoint of any supported provider. There is no tool list to
 load and no catalog to memorise: three offline commands discover what exists,
@@ -540,6 +540,16 @@ call automatically. `v2.team.creditUsage` reads the balance for free.
 ```bash
 apicity firecrawl v2.scrape --data '{"alexandria":{"provider":"hirebase","capability":"jobs/search","options":{"job_titles":["Data Engineer"],"limit":1}}}' --json
 apicity firecrawl v2.team.creditUsage --json
+```
+
+### flow2api — a self-hosted Google Flow server
+
+Flow2API is a server the operator runs, not a public host: `FLOW2API_BASE_URL`
+names its origin (`--base-url` wins; unset means `http://localhost:8000`).
+`v1.models` lists the image and video models it serves, for free.
+
+```bash
+apicity flow2api v1.models --json
 ```
 
 ## Credentials and configuration

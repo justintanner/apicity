@@ -1,3 +1,5 @@
+import type { Flow2ApiGenerateContentRequestSchema } from "./zod";
+
 /** HTTP status; 408 for timeout, 499 for caller abort, 500 for transport errors. */
 export class Flow2ApiError extends Error {
   constructor(
@@ -102,6 +104,112 @@ export interface Flow2ApiModelList {
   [key: string]: unknown;
 }
 
+/** Base64 bytes with their MIME type. */
+export interface Flow2ApiInlineData {
+  /** image/*, or on an Omni model one video/* source clip of a video edit. */
+  mimeType: string;
+  /** Base64, without a data: prefix. */
+  data: string;
+}
+
+/** A file by URL: an input image the server downloads, or an output link. */
+export interface Flow2ApiFileData {
+  /** extend://<mediaId> names a Flow video to extend. */
+  fileUri: string;
+  mimeType?: string;
+}
+
+export interface Flow2ApiPart {
+  text?: string;
+  inlineData?: Flow2ApiInlineData;
+  fileData?: Flow2ApiFileData;
+  [key: string]: unknown;
+}
+
+export interface Flow2ApiContent {
+  role?: "user" | "model";
+  parts: Flow2ApiPart[];
+}
+
+/** The 14 Gemini ratios; video models take 16:9 or 9:16. */
+export type Flow2ApiAspectRatio =
+  | "16:9"
+  | "9:16"
+  | "1:1"
+  | "4:3"
+  | "3:4"
+  | "2:3"
+  | "3:2"
+  | "4:5"
+  | "5:4"
+  | "21:9"
+  | "1:4"
+  | "4:1"
+  | "1:8"
+  | "8:1";
+
+/** Image models upscale to 2K, 4K or 8K; Veo 3.1 Quality takes 1080p or 4K. */
+export type Flow2ApiImageSize = "1K" | "2K" | "4K" | "8K" | "1080p";
+
+export interface Flow2ApiGenerationConfig {
+  responseModalities?: string[];
+  /** image/svg+xml sends an image model's request to gemini-flow-svg. */
+  responseMimeType?: string;
+  imageConfig?: {
+    aspectRatio?: Flow2ApiAspectRatio;
+    imageSize?: Flow2ApiImageSize;
+    segmentEdits?: unknown[];
+  };
+  thinkingConfig?: {
+    /** nano-banana-3 only; MEDIUM is its default. */
+    thinkingLevel?: "MINIMAL" | "LOW" | "MEDIUM" | "HIGH";
+  };
+  videoConfig?: {
+    /**
+     * omni-1.2-flash 3 to 15 (default 8), omni-1.2-flash-extend 3 to 10,
+     * Veo 3.1 4, 6 or 8. An Omni video edit keeps its source clip's length.
+     */
+    durationSeconds?: number;
+  };
+  /** Read when imageConfig.aspectRatio is unset. */
+  aspectRatio?: Flow2ApiAspectRatio;
+  /** Read when imageConfig.imageSize is unset. */
+  imageSize?: Flow2ApiImageSize;
+}
+
+/**
+ * A Gemini-style generation request. Only the last user turn is read: its
+ * text is the prompt, its images are inputs (up to 3 references for Omni),
+ * and on an Omni model one video/* part makes the call a video edit.
+ */
+export interface Flow2ApiGenerateContentRequest {
+  contents: Flow2ApiContent[];
+  /** Prepended to the prompt, except a generic system prompt on a media model. */
+  systemInstruction?: Flow2ApiContent;
+  generationConfig?: Flow2ApiGenerationConfig;
+}
+
+export interface Flow2ApiCandidate {
+  content: {
+    role: "model";
+    /**
+     * An image as inlineData (base64), a video as fileData.fileUri (a link
+     * to the generated clip), or text.
+     */
+    parts: Flow2ApiPart[];
+  };
+  finishReason: string;
+  index: number;
+  [key: string]: unknown;
+}
+
+export interface Flow2ApiGenerateContentResponse {
+  candidates: Flow2ApiCandidate[];
+  /** The resolved internal model, e.g. "omni-1.2-flash-3s-landscape". */
+  modelVersion: string;
+  [key: string]: unknown;
+}
+
 export interface Flow2ApiV1ModelsMethod {
   /** Free read of the server's model catalog; no generation, no credits. */
   (signal?: AbortSignal): Promise<Flow2ApiModelList>;
@@ -111,6 +219,30 @@ export interface Flow2ApiV1Namespace {
   models: Flow2ApiV1ModelsMethod;
 }
 
+export interface Flow2ApiV1betaModelsGenerateContentMethod {
+  /**
+   * Generates an image or a video and answers when it is done: about a
+   * minute for an image, several minutes for a video. Video draws Google
+   * Flow credits from the server's account and every call a captcha solve;
+   * an abort or timeout stops neither, so never resubmit automatically.
+   */
+  (
+    model: string,
+    req: Flow2ApiGenerateContentRequest,
+    signal?: AbortSignal
+  ): Promise<Flow2ApiGenerateContentResponse>;
+  schema: typeof Flow2ApiGenerateContentRequestSchema;
+}
+
+export interface Flow2ApiV1betaModelsNamespace {
+  generateContent: Flow2ApiV1betaModelsGenerateContentMethod;
+}
+
+export interface Flow2ApiV1betaNamespace {
+  models: Flow2ApiV1betaModelsNamespace;
+}
+
 export interface Flow2ApiProvider {
   v1: Flow2ApiV1Namespace;
+  v1beta: Flow2ApiV1betaNamespace;
 }

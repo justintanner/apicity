@@ -230,6 +230,95 @@ describe("flow2api provider", () => {
   });
 });
 
+describe("flow2api v1beta.models.generateContent", () => {
+  const REPLY = {
+    candidates: [
+      {
+        content: {
+          role: "model",
+          parts: [{ inlineData: { mimeType: "image/jpeg", data: "/9j/" } }],
+        },
+        finishReason: "STOP",
+        index: 0,
+      },
+    ],
+    modelVersion: "gemini-3.1-flash-image-thinking-medium-landscape",
+  };
+
+  it("posts the request to the model's colon verb", async () => {
+    const { requests, fetch } = capture(() => jsonResponse(REPLY));
+    const flow2api = createFlow2Api({ apiKey: "f2a-key", fetch });
+    const req = {
+      contents: [{ role: "user" as const, parts: [{ text: "a lake" }] }],
+      generationConfig: { imageConfig: { aspectRatio: "16:9" as const } },
+    };
+
+    await expect(
+      flow2api.v1beta.models.generateContent("nano-banana-3", req)
+    ).resolves.toEqual(REPLY);
+
+    expect(requests[0].url).toBe(
+      "http://localhost:8000/v1beta/models/nano-banana-3:generateContent"
+    );
+    expect(requests[0].init.method).toBe("POST");
+    expect(requests[0].init.headers).toEqual({
+      Authorization: "Bearer f2a-key",
+      "Accept-Language": "en",
+      "Content-Type": "application/json",
+    });
+    expect(JSON.parse(String(requests[0].init.body))).toEqual(req);
+  });
+
+  it("encodes the model path segment", async () => {
+    const { requests, fetch } = capture(() => jsonResponse(REPLY));
+    await createFlow2Api({
+      apiKey: "f2a-key",
+      fetch,
+    }).v1beta.models.generateContent("a/b c", {
+      contents: [{ parts: [{ text: "x" }] }],
+    });
+    expect(requests[0].url).toBe(
+      "http://localhost:8000/v1beta/models/a%2Fb%20c:generateContent"
+    );
+  });
+
+  it("attaches a schema that accepts the recorded request shapes", () => {
+    const { schema } = createFlow2Api({ apiKey: "f2a-key" }).v1beta.models
+      .generateContent;
+    expect(
+      schema.safeParse({
+        contents: [
+          {
+            role: "user",
+            parts: [
+              { text: "Make it snow." },
+              { inlineData: { mimeType: "video/mp4", data: "AAAA" } },
+            ],
+          },
+        ],
+        generationConfig: {
+          aspectRatio: "16:9",
+          videoConfig: { durationSeconds: 3 },
+          thinkingConfig: { thinkingLevel: "MINIMAL" },
+        },
+      }).success
+    ).toBe(true);
+    expect(schema.safeParse({ contents: [] }).success).toBe(false);
+    expect(
+      schema.safeParse({
+        contents: [{ parts: [{ text: "x" }] }],
+        generationConfig: { videoConfig: { durationSeconds: 16 } },
+      }).success
+    ).toBe(false);
+    expect(
+      schema.safeParse({
+        contents: [{ parts: [{ text: "x" }] }],
+        generationConfig: { imageConfig: { aspectRatio: "7:3" } },
+      }).success
+    ).toBe(false);
+  });
+});
+
 describe("isFlow2ApiErrorBody", () => {
   it("accepts the FastAPI and Gemini-style envelopes only", () => {
     expect(isFlow2ApiErrorBody({ detail: "Invalid API key" })).toBe(true);

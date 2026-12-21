@@ -1,9 +1,10 @@
 import { createServer, type Server, type ServerResponse } from "node:http";
 import net, { type AddressInfo } from "node:net";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
   flow2ApiForwardTarget,
+  scrubFlow2ApiGeneration,
   startFlow2ApiForwarder,
   type Flow2ApiForwarder,
 } from "../flow2api-helpers";
@@ -185,5 +186,59 @@ describe("startFlow2ApiForwarder", () => {
     await expect(listen(reuse, "127.0.0.1", port)).resolves.toBe(port);
     await closeServer(reuse);
     open.destroy();
+  });
+});
+
+describe("scrubFlow2ApiGeneration", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  const MEDIA = "3f2b6c1e-9a4d-4e8b-b1c2-7d5e9f0a1b2c";
+  const PROJECT = "A1B2C3D4-0000-4111-8222-333344445555";
+
+  function scrub(text: string): string | undefined {
+    const recording = { response: { content: { text } } };
+    scrubFlow2ApiGeneration(recording);
+    return recording.response.content.text;
+  }
+
+  it("replaces Flow ids, keeping one synthetic id per real id", () => {
+    vi.stubEnv("FLOW2API_BASE_URL", "");
+    expect(scrub(`${MEDIA} ${PROJECT} ${MEDIA.toUpperCase()}`)).toBe(
+      "00000000-0000-4000-8000-000000000001 " +
+        "00000000-0000-4000-8000-000000000002 " +
+        "00000000-0000-4000-8000-000000000001"
+    );
+  });
+
+  it("rewrites the recording server's origin and host to localhost", () => {
+    vi.stubEnv("FLOW2API_BASE_URL", "http://flow2api.internal:8000");
+    expect(
+      scrub(
+        '{"fileUri":"http://flow2api.internal:8000/tmp/a.mp4",' +
+          '"message":"flow2api.internal refused"}'
+      )
+    ).toBe(
+      '{"fileUri":"http://localhost:8000/tmp/a.mp4",' +
+        '"message":"localhost refused"}'
+    );
+  });
+
+  it("blanks emails and GoogleAccessId", () => {
+    vi.stubEnv("FLOW2API_BASE_URL", "");
+    expect(
+      scrub(
+        "https://storage.googleapis.com/b/o?GoogleAccessId=svc@p.iam.gserviceaccount.com&Expires=1 owner@example.org"
+      )
+    ).toBe(
+      "https://storage.googleapis.com/b/o?GoogleAccessId=***&Expires=1 account@example.com"
+    );
+  });
+
+  it("leaves base64 media alone", () => {
+    vi.stubEnv("FLOW2API_BASE_URL", "");
+    const data = '{"data":"/9j/4AAQSkZJRgABAQEBLAEsAAD+abc=="}';
+    expect(scrub(data)).toBe(data);
   });
 });

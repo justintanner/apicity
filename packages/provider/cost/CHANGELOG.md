@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Flow2API `POST v1beta.models.generateContent` is billed `metered` in `credits` (tier `prohibitive`) with no USD estimate: Flow2API charges nothing itself, video draws Google Flow credits from the server's account (Omni Flash 1.2: 3 a second at 720p, per Google's Flow credits page read 2026-12-21), images draw none, a credit's USD value depends on the account's Google AI plan, and the server's captcha solver bills its own solves (ac-kb7eqd).
+
 - Flow2API `GET v1.models` is classified as a free model catalog read (billing `free`, tier `cheap`); every other Flow2API endpoint defaults to `prohibitive`, since a generation draws Google Flow credits and a captcha solve from the server's own account (ac-y2sfep).
 
 - Price KIE LongCat Avatar 1.6 (`kie` `longcat/avatar-1-6`, Meituan) per output second by `input.resolution`: 6 credits ($0.03) at `480p` and 12 credits ($0.06) at `720p` (default), from the 2026-12-20 feed rows `"LongCat Avatar 1.6, avatar video, 480p"` and `"720p"`, `GET /api/v1/models` `pricingDesc` and `GET /api/v1/models/longcat/avatar-1-6/price`. The schema carries no duration field, so estimates read `costHints.durationSeconds` (failing closed into `prohibitive` when absent); `seed` and `nsfw_checker` do not change the rate. Slug `longcatav1p6` and display `LongCat Avatar 1.6`; `check:kie-feed-drift` compares both rows. The recorded 1.00 s 480p task billed `creditsConsumed` 6 ($0.03, wallet `2407.73 -> 2401.73`), matching the estimate (ac-3cztvh).

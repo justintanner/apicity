@@ -5,7 +5,11 @@
 // `Host: localhost:8000`, an event stream passes unbuffered, and a long
 // synchronous generation meets no second timeout here.
 import net from "node:net";
-import { recordingExists, type PollyContext } from "./harness";
+import {
+  recordingExists,
+  type PersistedHarRecording,
+  type PollyContext,
+} from "./harness";
 
 /** The origin every Flow2API test calls: the factory's default baseURL. */
 export const FLOW2API_LOCAL_ORIGIN = "http://localhost:8000";
@@ -128,7 +132,7 @@ export async function startFlow2ApiForwarder(
  */
 export async function openFlow2ApiForwarder(
   ctx: PollyContext,
-  recordingName: string
+  recordingName: string = ctx.polly.recordingName
 ): Promise<Flow2ApiForwarder | undefined> {
   const live =
     ctx.mode === "record" ||
@@ -137,4 +141,47 @@ export async function openFlow2ApiForwarder(
   if (!live) return undefined;
   const target = flow2ApiForwardTarget(process.env.FLOW2API_BASE_URL);
   return target ? startFlow2ApiForwarder(target) : undefined;
+}
+
+const UUID_RE =
+  /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi;
+
+/**
+ * Persist scrubber for generation recordings. A reply names the account's
+ * Flow media, project and workflow ids (UUIDs) and may link to the server by
+ * the origin it was recorded against; the repo is public, so every UUID
+ * becomes a synthetic one (the same id maps to the same synthetic id), the
+ * recording server's origin becomes localhost:8000, and an email or a
+ * GoogleAccessId becomes a placeholder. The harness itself redacts the
+ * signed-URL credential parameters afterwards.
+ */
+export function scrubFlow2ApiGeneration(
+  recording: PersistedHarRecording
+): void {
+  const content = recording.response?.content;
+  if (!content?.text) return;
+  const synthetic = new Map<string, string>();
+  let text = content.text.replace(UUID_RE, (id) => {
+    const key = id.toLowerCase();
+    let replacement = synthetic.get(key);
+    if (!replacement) {
+      const n = String(synthetic.size + 1).padStart(12, "0");
+      replacement = `00000000-0000-4000-8000-${n}`;
+      synthetic.set(key, replacement);
+    }
+    return replacement;
+  });
+  const recordedAgainst = process.env.FLOW2API_BASE_URL;
+  if (recordedAgainst) {
+    const { origin, hostname } = new URL(recordedAgainst);
+    if (origin !== FLOW2API_LOCAL_ORIGIN) {
+      text = text.split(origin).join(FLOW2API_LOCAL_ORIGIN);
+      if (!LOOPBACK_HOSTS.has(hostname)) {
+        text = text.split(hostname).join("localhost");
+      }
+    }
+  }
+  content.text = text
+    .replace(/GoogleAccessId=[^&"\\\s]+/g, "GoogleAccessId=***")
+    .replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, "account@example.com");
 }

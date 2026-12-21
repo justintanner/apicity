@@ -101,6 +101,7 @@ pnpm run gen:frontier:check      # Check the frontier registry for drift (part o
 pnpm run fetch:frontier          # Download the frontier leaderboards into scripts/frontier (manual; not in CI)
 pnpm run gen:endpoint-pricing-keys # Regenerate endpoint-to-pricing-key bindings
 pnpm run gen:endpoint-pricing-keys:check # Check endpoint pricing bindings for drift
+pnpm run gen:t2i-prompt -- --provider <name> # 2-step LLM generator for a unique 3D codebase landscape prompt for a new T2I HAR test
 pnpm run lint                    # Full lint: format check + ESLint + repo checks
 pnpm run lint:after-format       # Full lint minus format check; safe after pnpm run format
 pnpm run lint:provider -- <name-or-path> # Scoped ESLint + provider-relevant checks
@@ -227,6 +228,20 @@ the operator's word.
 ## Integration Test Recording
 
 All tests use Polly.js HTTP record/replay — no mocks. Recordings live under `tests/recordings/` as HAR files and are committed alongside source.
+
+**Text-to-image (T2I) HAR prompts (operator, 2026-12-21).** Going forward, every
+new text-to-image HAR integration test must use a unique, genuinely useful **3D
+landscape / architectural visualization** prompt grounded in the target provider
+in the codebase and/or the entire Apicity codebase — never generic boilerplate
+prompts (`"A red paper boat..."`, `"A red panda..."`, `"A clean product photo"`).
+Generate the prompt at authoring time via a **2-step LLM call** with
+`pnpm run gen:t2i-prompt -- --provider <provider> [--model <id>] [--scope auto|provider|codebase] [--max-chars <n>]`
+(Step 1 inspects the codebase dossier and already-recorded T2I prompts to
+brainstorm and choose a fresh 3D landscape concept; Step 2 crafts the grounded
+T2I prompt within the model's character limit), then commit that static prompt
+in the test before running `pnpm run dev:record` so HARs stay single-provider
+and Polly replay stays deterministic. Existing T2I recordings stay as-is until
+re-recorded.
 
 Two recording modes:
 

@@ -168,7 +168,8 @@
     "doc-gen:machgen": "node scripts/doc-gen.mjs machgen",
     "build:har": "pnpm --filter @apicity/har run build",
     "gen:endpoint-pricing-keys": "node scripts/gen-endpoint-pricing-keys.mjs",
-    "gen:endpoint-pricing-keys:check": "node scripts/gen-endpoint-pricing-keys.mjs --check"
+    "gen:endpoint-pricing-keys:check": "node scripts/gen-endpoint-pricing-keys.mjs --check",
+    "gen:t2i-prompt": "node scripts/gen-t2i-prompt.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",

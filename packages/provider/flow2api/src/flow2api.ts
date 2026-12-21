@@ -5,6 +5,7 @@ import { Flow2ApiGenerateContentRequestSchema } from "./zod";
 import type {
   Flow2ApiGenerateContentRequest,
   Flow2ApiGenerateContentResponse,
+  Flow2ApiGeminiModelList,
   Flow2ApiModelList,
   Flow2ApiOptions,
   Flow2ApiProvider,
@@ -221,42 +222,54 @@ export function createFlow2Api(
       },
     },
     v1beta: {
-      models: {
-        // POST http://localhost:8000/v1beta/models/{model}:generateContent
-        // Docs: https://github.com/justintanner/flow2api/blob/main/README.md
-        generateContent: Object.assign(
-          async (
-            model: string,
-            req: Flow2ApiGenerateContentRequest,
-            signal?: AbortSignal
-          ) => {
-            return request<Flow2ApiGenerateContentResponse>(
-              "POST",
-              `/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-              req,
-              signal
-            );
-          },
-          { schema: Flow2ApiGenerateContentRequestSchema }
-        ),
-        // POST http://localhost:8000/v1beta/models/{model}:streamGenerateContent
-        // Docs: https://github.com/justintanner/flow2api/blob/main/README.md
-        streamGenerateContent: Object.assign(
-          async (
-            model: string,
-            req: Flow2ApiGenerateContentRequest,
-            signal?: AbortSignal
-          ) => {
-            return stream<Flow2ApiStreamGenerateContentChunk>(
-              "POST",
-              `/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent`,
-              req,
-              signal
-            );
-          },
-          { schema: Flow2ApiGenerateContentRequestSchema }
-        ),
-      },
+      // GET http://localhost:8000/v1beta/models
+      // Docs: https://github.com/justintanner/flow2api/blob/main/src/api/routes.py
+      models: Object.assign(
+        async (signal?: AbortSignal) => {
+          return request<Flow2ApiGeminiModelList>(
+            "GET",
+            "/v1beta/models",
+            undefined,
+            signal
+          );
+        },
+        {
+          // POST http://localhost:8000/v1beta/models/{model}:generateContent
+          // Docs: https://github.com/justintanner/flow2api/blob/main/README.md
+          generateContent: Object.assign(
+            async (
+              model: string,
+              req: Flow2ApiGenerateContentRequest,
+              signal?: AbortSignal
+            ) => {
+              return request<Flow2ApiGenerateContentResponse>(
+                "POST",
+                `/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+                req,
+                signal
+              );
+            },
+            { schema: Flow2ApiGenerateContentRequestSchema }
+          ),
+          // POST http://localhost:8000/v1beta/models/{model}:streamGenerateContent
+          // Docs: https://github.com/justintanner/flow2api/blob/main/README.md
+          streamGenerateContent: Object.assign(
+            async (
+              model: string,
+              req: Flow2ApiGenerateContentRequest,
+              signal?: AbortSignal
+            ) => {
+              return stream<Flow2ApiStreamGenerateContentChunk>(
+                "POST",
+                `/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent`,
+                req,
+                signal
+              );
+            },
+            { schema: Flow2ApiGenerateContentRequestSchema }
+          ),
+        }
+      ),
     },
   });
 }

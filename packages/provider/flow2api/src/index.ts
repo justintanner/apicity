@@ -8,6 +8,8 @@ export type {
   Flow2ApiErrorBody,
   Flow2ApiModel,
   Flow2ApiModelList,
+  Flow2ApiGeminiModel,
+  Flow2ApiGeminiModelList,
   Flow2ApiInlineData,
   Flow2ApiFileData,
   Flow2ApiPart,

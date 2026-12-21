@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Flow2API `GET v1beta.models` is billed `free` (tier `cheap`), like `GET v1.models`: a static catalog built from the server's code, with no Flow account, captcha solve or credits (ac-gtqxfa).
+
 - Flow2API `POST v1beta.models.streamGenerateContent` is billed like `generateContent`: `metered` in `credits` (tier `prohibitive`) with no USD estimate (ac-0t40bu).
 
 - Flow2API `POST v1beta.models.generateContent` is billed `metered` in `credits` (tier `prohibitive`) with no USD estimate: Flow2API charges nothing itself, video draws Google Flow credits from the server's account (Omni Flash 1.2: 3 a second at 720p, per Google's Flow credits page read 2026-12-21), images draw none, a credit's USD value depends on the account's Google AI plan, and the server's captcha solver bills its own solves (ac-kb7eqd).

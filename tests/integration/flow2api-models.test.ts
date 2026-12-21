@@ -10,7 +10,7 @@ import {
 // Both recordings call the factory's default origin, localhost:8000; outside
 // replay the forwarder pipes it to FLOW2API_BASE_URL, so no cassette names
 // the server they were recorded against.
-describe("flow2api v1.models integration", () => {
+describe("flow2api model catalog integration", () => {
   let ctx: PollyContext;
   let forwarder: Flow2ApiForwarder | undefined;
   afterEach(async () => {
@@ -39,6 +39,31 @@ describe("flow2api v1.models integration", () => {
     // The image model the operator's lanes use, and the Omni video model.
     expect(ids).toContain("nano-banana-3");
     expect(ids).toContain("omni-1.2-flash");
+  });
+
+  it("lists the catalog in Gemini shape at v1beta.models", async () => {
+    ctx = setupPolly("flow2api/v1beta-models");
+    forwarder = await openFlow2ApiForwarder(ctx);
+    const client = createFlow2Api({
+      apiKey: process.env.FLOW2API_API_KEY ?? "flow2api-test-key",
+    });
+    const response = await client.v1beta.models();
+
+    expect(response.models.length).toBeGreaterThan(0);
+    for (const model of response.models) {
+      expect(model.name).toBe(`models/${model.displayName}`);
+      expect(typeof model.description).toBe("string");
+      expect(model.version).toBe("flow2api");
+      expect(model.inputTokenLimit).toBe(0);
+      expect(model.outputTokenLimit).toBe(0);
+      expect(model.supportedGenerationMethods).toEqual([
+        "generateContent",
+        "streamGenerateContent",
+      ]);
+    }
+    expect(response.models.map((model) => model.name)).toContain(
+      "models/nano-banana-3"
+    );
   });
 
   it("rejects an invalid key with Flow2ApiError", async () => {

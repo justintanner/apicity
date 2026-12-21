@@ -230,6 +230,50 @@ describe("flow2api provider", () => {
   });
 });
 
+describe("flow2api v1beta.models", () => {
+  const CATALOG = {
+    models: [
+      {
+        name: "models/nano-banana-3",
+        displayName: "nano-banana-3",
+        description: "Nano Banana 3",
+        version: "flow2api",
+        inputTokenLimit: 0,
+        outputTokenLimit: 0,
+        supportedGenerationMethods: [
+          "generateContent",
+          "streamGenerateContent",
+        ],
+      },
+    ],
+  };
+
+  it("reads the Gemini-shaped catalog with a GET", async () => {
+    const { requests, fetch } = capture(() => jsonResponse(CATALOG));
+    const flow2api = createFlow2Api({ apiKey: "f2a-key", fetch });
+
+    await expect(flow2api.v1beta.models()).resolves.toEqual(CATALOG);
+    expect(requests[0].url).toBe("http://localhost:8000/v1beta/models");
+    expect(requests[0].init.method).toBe("GET");
+    expect(requests[0].init.body).toBeUndefined();
+    expect(requests[0].init.headers).toEqual({
+      Authorization: "Bearer f2a-key",
+      "Accept-Language": "en",
+    });
+  });
+
+  it("keeps generateContent and streamGenerateContent as children", () => {
+    const { models } = createFlow2Api({ apiKey: "f2a-key" }).v1beta;
+    expect(typeof models).toBe("function");
+    expect(typeof models.generateContent).toBe("function");
+    expect(typeof models.streamGenerateContent).toBe("function");
+    expect(models.generateContent.schema).toBeDefined();
+    expect(models.streamGenerateContent.schema).toBe(
+      models.generateContent.schema
+    );
+  });
+});
+
 describe("flow2api v1beta.models.generateContent", () => {
   const REPLY = {
     candidates: [

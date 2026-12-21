@@ -82,7 +82,7 @@ Source: [`packages/provider/flow2api/src/flow2api.ts`](src/flow2api.ts)
 <details>
 <summary><code>POST</code> <b><code>flow2api.v1beta.models.streamGenerateContent</code></b></summary>
 
-<code>POST http://localhost:8000/{path}</code>
+<code>POST http://localhost:8000/v1beta/models/{model}:streamGenerateContent</code>
 
 Cost tier: <code>prohibitive</code>
 

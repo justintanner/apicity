@@ -7,6 +7,7 @@ import type {
   Flow2ApiGenerateContentResponse,
   Flow2ApiGeminiModel,
   Flow2ApiGeminiModelList,
+  Flow2ApiModelAliasList,
   Flow2ApiModelList,
   Flow2ApiOptions,
   Flow2ApiProvider,
@@ -213,14 +214,28 @@ export function createFlow2Api(
     v1: {
       // GET http://localhost:8000/v1/models
       // Docs: https://github.com/justintanner/flow2api/blob/main/src/api/routes.py
-      models: async (signal?: AbortSignal) => {
-        return request<Flow2ApiModelList>(
-          "GET",
-          "/v1/models",
-          undefined,
-          signal
-        );
-      },
+      models: Object.assign(
+        async (signal?: AbortSignal) => {
+          return request<Flow2ApiModelList>(
+            "GET",
+            "/v1/models",
+            undefined,
+            signal
+          );
+        },
+        {
+          // GET http://localhost:8000/v1/models/aliases
+          // Docs: https://github.com/justintanner/flow2api/blob/main/src/api/routes.py
+          aliases: async (signal?: AbortSignal) => {
+            return request<Flow2ApiModelAliasList>(
+              "GET",
+              "/v1/models/aliases",
+              undefined,
+              signal
+            );
+          },
+        }
+      ),
     },
     v1beta: {
       // GET http://localhost:8000/v1beta/models

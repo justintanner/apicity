@@ -399,6 +399,17 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
       "account, captcha solve or credits",
   },
   {
+    match: {
+      provider: "flow2api",
+      method: "GET",
+      dotPath: "v1.models.aliases",
+    },
+    tier: "cheap",
+    rationale:
+      "Free read of the base model aliases built from the server's code; " +
+      "no Flow account, captcha solve or credits",
+  },
+  {
     match: { provider: "flow2api", method: "GET", dotPath: "v1beta.models" },
     tier: "cheap",
     rationale:

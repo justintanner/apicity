@@ -56,6 +56,16 @@ describe("flow2api billing", () => {
       estimateEndpoint({
         provider: "flow2api",
         method: "GET",
+        dotPath: "v1.models.aliases",
+      })
+    ).toMatchObject({ status: "zero", usd: 0, billing: { kind: "free" } });
+    expect(classifyEndpoint("flow2api", "GET", "v1.models.aliases")).toBe(
+      "cheap"
+    );
+    expect(
+      estimateEndpoint({
+        provider: "flow2api",
+        method: "GET",
         dotPath: "v1beta.models",
       })
     ).toMatchObject({ status: "zero", usd: 0, billing: { kind: "free" } });

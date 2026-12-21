@@ -104,6 +104,27 @@ export interface Flow2ApiModelList {
   [key: string]: unknown;
 }
 
+/**
+ * A base model name the resolver accepts with generationConfig (aspect
+ * ratio, size, duration) instead of a fully suffixed internal id.
+ */
+export interface Flow2ApiModelAlias {
+  id: string;
+  object: "model";
+  /** Always "flow2api". */
+  owned_by: string;
+  /** What the alias accepts, e.g. "Omni 1.2 Flash - supports aspectRatio (16:9/9:16), ...". */
+  description: string;
+  is_alias: true;
+  [key: string]: unknown;
+}
+
+export interface Flow2ApiModelAliasList {
+  object: "list";
+  data: Flow2ApiModelAlias[];
+  [key: string]: unknown;
+}
+
 /** One entry of the Gemini-shaped catalog (`GET /v1beta/models`). */
 export interface Flow2ApiGeminiModel {
   /** "models/<id>", e.g. "models/nano-banana-3". */
@@ -258,6 +279,11 @@ export interface Flow2ApiStreamGenerateContentChunk {
 export interface Flow2ApiV1ModelsMethod {
   /** Free read of the server's model catalog; no generation, no credits. */
   (signal?: AbortSignal): Promise<Flow2ApiModelList>;
+  /**
+   * Free read of the base model aliases (image aliases and the canonical
+   * video models) with what each accepts; no generation, no credits.
+   */
+  aliases(signal?: AbortSignal): Promise<Flow2ApiModelAliasList>;
 }
 
 export interface Flow2ApiV1Namespace {

@@ -14,7 +14,31 @@ export interface EndpointExample {
   runByDefault: boolean;
 }
 
-const EXAMPLES: Record<string, EndpointExample> = {};
+const EXAMPLES: Record<string, EndpointExample> = {
+  "POST v1beta.models.generateContent": {
+    "source": "flow2api/generate-content-text-to-video",
+    "payload": {
+      "contents": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "A paper lantern rises slowly over a calm lake at dusk while the camera tilts up to follow it."
+            }
+          ]
+        }
+      ],
+      "generationConfig": {
+        "aspectRatio": "16:9",
+        "videoConfig": {
+          "durationSeconds": 3
+        }
+      }
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  }
+};
 
 export default EXAMPLES;
 

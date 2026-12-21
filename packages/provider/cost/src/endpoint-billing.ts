@@ -73,6 +73,20 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     ["GET v1.models"]
   ),
   ...rows(
+    "flow2api",
+    {
+      kind: "metered",
+      unit: "credits",
+      reason:
+        "Flow2API charges nothing itself; video models draw Google Flow credits from the pooled account (Omni Flash 1.2: 3 a second at 720p), image models draw none; a credit's USD value depends on the account's Google AI plan; a configured captcha solver bills its own solves",
+      source: {
+        url: "https://support.google.com/flow/answer/16526234",
+        asOf: "2026-12-21",
+      },
+    },
+    ["POST v1beta.models.generateContent"]
+  ),
+  ...rows(
     "firecrawl",
     {
       kind: "metered",

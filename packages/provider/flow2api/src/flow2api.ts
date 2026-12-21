@@ -1,6 +1,9 @@
 import { attachExamples } from "./example";
 import { Flow2ApiError, isFlow2ApiErrorBody } from "./types";
+import { Flow2ApiGenerateContentRequestSchema } from "./zod";
 import type {
+  Flow2ApiGenerateContentRequest,
+  Flow2ApiGenerateContentResponse,
   Flow2ApiModelList,
   Flow2ApiOptions,
   Flow2ApiProvider,
@@ -133,6 +136,27 @@ export function createFlow2Api(
           undefined,
           signal
         );
+      },
+    },
+    v1beta: {
+      models: {
+        // POST http://localhost:8000/v1beta/models/{model}:generateContent
+        // Docs: https://github.com/justintanner/flow2api/blob/main/README.md
+        generateContent: Object.assign(
+          async (
+            model: string,
+            req: Flow2ApiGenerateContentRequest,
+            signal?: AbortSignal
+          ) => {
+            return request<Flow2ApiGenerateContentResponse>(
+              "POST",
+              `/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+              req,
+              signal
+            );
+          },
+          { schema: Flow2ApiGenerateContentRequestSchema }
+        ),
       },
     },
   });

@@ -549,7 +549,9 @@ names its origin (`--base-url` wins; unset means `http://localhost:8000`).
 `v1.models` lists the image and video models it serves, for free.
 `v1beta.models.generateContent` generates and answers when done (about a
 minute): an image comes back as inline base64, a video as a
-`fileData.fileUri` link. Video draws Google Flow credits from the operator's
+`fileData.fileUri` link. `v1beta.models.streamGenerateContent` takes the same
+request and streams progress text, then the media; use it for a call that may
+pass 300 s. Video draws Google Flow credits from the operator's
 account and every generation a captcha solve, so run one only when asked and
 never resubmit one automatically.
 

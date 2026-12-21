@@ -46,6 +46,7 @@ export const sharedSrcEntries = [
       "packages/provider/alibaba/src/sse.ts",
       "packages/provider/anthropic/src/sse.ts",
       "packages/provider/fireworks/src/sse.ts",
+      "packages/provider/flow2api/src/sse.ts",
       "packages/provider/free-media-upload/src/sse.ts",
       "packages/provider/kie/src/sse.ts",
       "packages/provider/kimicoding/src/sse.ts",

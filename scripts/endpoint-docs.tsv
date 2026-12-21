@@ -1,5 +1,6 @@
 provider	dotPath	method	fullUrl	docsUrl
 flow2api	v1beta.models.generateContent	POST	http://localhost:8000/v1beta/models/{model}:generateContent	https://github.com/justintanner/flow2api/blob/main/README.md
+flow2api	v1beta.models.streamGenerateContent	POST	http://localhost:8000/v1beta/models/{model}:streamGenerateContent	https://github.com/justintanner/flow2api/blob/main/README.md
 flow2api	v1.models	GET	http://localhost:8000/v1/models	https://github.com/justintanner/flow2api/blob/main/src/api/routes.py
 firecrawl	v2.scrape	POST	https://api.firecrawl.dev/v2/scrape	https://docs.firecrawl.dev/api-reference/endpoint/scrape
 firecrawl	v2.team.creditUsage	GET	https://api.firecrawl.dev/v2/team/credit-usage	https://docs.firecrawl.dev/api-reference/endpoint/credit-usage

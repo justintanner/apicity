@@ -21,6 +21,28 @@ describe("flow2api billing", () => {
     ).toBe("prohibitive");
   });
 
+  it("bills the stream route the same way", () => {
+    expect(
+      estimateEndpoint({
+        provider: "flow2api",
+        method: "POST",
+        dotPath: "v1beta.models.streamGenerateContent",
+        payload: { contents: [{ parts: [{ text: "a lake" }] }] },
+      })
+    ).toMatchObject({
+      status: "unavailable",
+      usd: 0,
+      billing: { kind: "metered", unit: "credits" },
+    });
+    expect(
+      classifyEndpoint(
+        "flow2api",
+        "POST",
+        "v1beta.models.streamGenerateContent"
+      )
+    ).toBe("prohibitive");
+  });
+
   it("reads the model catalog for free", () => {
     expect(
       estimateEndpoint({

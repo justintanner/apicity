@@ -84,7 +84,10 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
         asOf: "2026-12-21",
       },
     },
-    ["POST v1beta.models.generateContent"]
+    [
+      "POST v1beta.models.generateContent",
+      "POST v1beta.models.streamGenerateContent",
+    ]
   ),
   ...rows(
     "firecrawl",

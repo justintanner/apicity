@@ -1,4 +1,5 @@
 import { attachExamples } from "./example";
+import { sseDataToIterable } from "./sse";
 import { Flow2ApiError, isFlow2ApiErrorBody } from "./types";
 import { Flow2ApiGenerateContentRequestSchema } from "./zod";
 import type {
@@ -7,6 +8,7 @@ import type {
   Flow2ApiModelList,
   Flow2ApiOptions,
   Flow2ApiProvider,
+  Flow2ApiStreamGenerateContentChunk,
 } from "./types";
 
 // Drops trailing slashes in one linear pass. A `/\/+$/` replace backtracks
@@ -39,6 +41,14 @@ function errorText(parsed: unknown, raw: string): string {
   return typeof error?.message === "string" ? error.message : raw.slice(0, 200);
 }
 
+function parseJson(raw: string): unknown {
+  try {
+    return JSON.parse(raw) as unknown;
+  } catch {
+    return raw;
+  }
+}
+
 export function createFlow2Api(
   options: Flow2ApiOptions = {}
 ): Flow2ApiProvider {
@@ -59,6 +69,75 @@ export function createFlow2Api(
     return key;
   }
 
+  // One controller for the caller's signal and the timeout; done() releases
+  // both. A stream keeps it until the iteration ends.
+  function abortScope(signal?: AbortSignal) {
+    const controller = new AbortController();
+    const relayAbort = () => controller.abort();
+    if (signal?.aborted) controller.abort();
+    else signal?.addEventListener("abort", relayAbort, { once: true });
+    const timer = setTimeout(() => controller.abort(), timeout);
+    return {
+      signal: controller.signal,
+      done() {
+        clearTimeout(timer);
+        signal?.removeEventListener("abort", relayAbort);
+      },
+    };
+  }
+
+  function failure(
+    error: unknown,
+    key: string,
+    signal: AbortSignal | undefined,
+    scope: AbortSignal
+  ): Flow2ApiError {
+    if (error instanceof Flow2ApiError) return error;
+    if (signal?.aborted)
+      return new Flow2ApiError("Flow2API request aborted by caller", 499);
+    if (scope.aborted)
+      return new Flow2ApiError("Flow2API request timed out", 408);
+    return new Flow2ApiError(
+      `Flow2API request failed: ${(error instanceof Error ? error.message : String(error)).replaceAll(key, "[REDACTED]")}`,
+      500
+    );
+  }
+
+  function httpError(status: number, raw: string): Flow2ApiError {
+    const parsed = parseJson(raw);
+    return new Flow2ApiError(
+      `Flow2API error ${status}: ${errorText(parsed, raw)}`,
+      status,
+      parsed
+    );
+  }
+
+  // Sends the call and rejects a non-2xx answer with its parsed body.
+  async function send(
+    method: "GET" | "POST",
+    path: string,
+    body: unknown,
+    key: string,
+    signal: AbortSignal
+  ): Promise<Response> {
+    const response = await doFetch(`${baseURL}${path}`, {
+      method,
+      headers: {
+        Authorization: `Bearer ${key}`,
+        // Error text is localized and defaults to Chinese.
+        "Accept-Language": "en",
+        ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+      },
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+      signal,
+    });
+    if (response.ok) return response;
+    throw httpError(
+      response.status,
+      (await response.text()).replaceAll(key, "[REDACTED]")
+    );
+  }
+
   async function request<T>(
     method: "GET" | "POST",
     path: string,
@@ -66,37 +145,11 @@ export function createFlow2Api(
     signal?: AbortSignal
   ): Promise<T> {
     const key = apiKey();
-    const controller = new AbortController();
-    const relayAbort = () => controller.abort();
-    if (signal?.aborted) controller.abort();
-    else signal?.addEventListener("abort", relayAbort, { once: true });
-    const timer = setTimeout(() => controller.abort(), timeout);
+    const scope = abortScope(signal);
     try {
-      const response = await doFetch(`${baseURL}${path}`, {
-        method,
-        headers: {
-          Authorization: `Bearer ${key}`,
-          // Error text is localized and defaults to Chinese.
-          "Accept-Language": "en",
-          ...(body === undefined ? {} : { "Content-Type": "application/json" }),
-        },
-        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-        signal: controller.signal,
-      });
+      const response = await send(method, path, body, key, scope.signal);
       const raw = (await response.text()).replaceAll(key, "[REDACTED]");
-      let parsed: unknown = raw;
-      try {
-        parsed = JSON.parse(raw) as unknown;
-      } catch {
-        /* Keep non-JSON answers as text. */
-      }
-      if (!response.ok) {
-        throw new Flow2ApiError(
-          `Flow2API error ${response.status}: ${errorText(parsed, raw)}`,
-          response.status,
-          parsed
-        );
-      }
+      const parsed = parseJson(raw);
       if (
         parsed === null ||
         typeof parsed !== "object" ||
@@ -110,19 +163,48 @@ export function createFlow2Api(
       }
       return parsed as T;
     } catch (error) {
-      if (error instanceof Flow2ApiError) throw error;
-      if (signal?.aborted)
-        throw new Flow2ApiError("Flow2API request aborted by caller", 499);
-      if (controller.signal.aborted)
-        throw new Flow2ApiError("Flow2API request timed out", 408);
-      throw new Flow2ApiError(
-        `Flow2API request failed: ${(error instanceof Error ? error.message : String(error)).replaceAll(key, "[REDACTED]")}`,
-        500
-      );
+      throw failure(error, key, signal, scope.signal);
     } finally {
-      clearTimeout(timer);
-      signal?.removeEventListener("abort", relayAbort);
+      scope.done();
     }
+  }
+
+  // Opens a server-sent event stream of JSON events. A rejected request
+  // rejects here; an error event mid-stream rejects the iteration.
+  async function stream<T>(
+    method: "POST",
+    path: string,
+    body: unknown,
+    signal?: AbortSignal
+  ): Promise<AsyncIterable<T>> {
+    const key = apiKey();
+    const scope = abortScope(signal);
+    let response: Response;
+    try {
+      response = await send(method, path, body, key, scope.signal);
+    } catch (error) {
+      scope.done();
+      throw failure(error, key, signal, scope.signal);
+    }
+    return (async function* () {
+      try {
+        for await (const data of sseDataToIterable(response)) {
+          const raw = data.replaceAll(key, "[REDACTED]");
+          const event = parseJson(raw);
+          // Skips keep-alive and other non-JSON lines.
+          if (event === null || typeof event !== "object") continue;
+          if (isFlow2ApiErrorBody(event)) {
+            const code = (event as { error?: { code?: unknown } }).error?.code;
+            throw httpError(typeof code === "number" ? code : 500, raw);
+          }
+          yield event as T;
+        }
+      } catch (error) {
+        throw failure(error, key, signal, scope.signal);
+      } finally {
+        scope.done();
+      }
+    })();
   }
 
   return attachExamples({
@@ -151,6 +233,23 @@ export function createFlow2Api(
             return request<Flow2ApiGenerateContentResponse>(
               "POST",
               `/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+              req,
+              signal
+            );
+          },
+          { schema: Flow2ApiGenerateContentRequestSchema }
+        ),
+        // POST http://localhost:8000/v1beta/models/{model}:streamGenerateContent
+        // Docs: https://github.com/justintanner/flow2api/blob/main/README.md
+        streamGenerateContent: Object.assign(
+          async (
+            model: string,
+            req: Flow2ApiGenerateContentRequest,
+            signal?: AbortSignal
+          ) => {
+            return stream<Flow2ApiStreamGenerateContentChunk>(
+              "POST",
+              `/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent`,
               req,
               signal
             );

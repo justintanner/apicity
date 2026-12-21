@@ -210,6 +210,28 @@ export interface Flow2ApiGenerateContentResponse {
   [key: string]: unknown;
 }
 
+/**
+ * One event of a generation stream. Progress arrives as text parts first; the
+ * last event carries the media part (an image as inlineData, a video as
+ * fileData.fileUri) and finishReason.
+ */
+export interface Flow2ApiStreamCandidate {
+  content?: {
+    role: "model";
+    parts: Flow2ApiPart[];
+  };
+  finishReason?: string;
+  index: number;
+  [key: string]: unknown;
+}
+
+export interface Flow2ApiStreamGenerateContentChunk {
+  candidates: Flow2ApiStreamCandidate[];
+  /** The resolved internal model, e.g. "gemini-3.1-flash-image-thinking-medium-landscape". */
+  modelVersion: string;
+  [key: string]: unknown;
+}
+
 export interface Flow2ApiV1ModelsMethod {
   /** Free read of the server's model catalog; no generation, no credits. */
   (signal?: AbortSignal): Promise<Flow2ApiModelList>;
@@ -234,8 +256,28 @@ export interface Flow2ApiV1betaModelsGenerateContentMethod {
   schema: typeof Flow2ApiGenerateContentRequestSchema;
 }
 
+export interface Flow2ApiV1betaModelsStreamGenerateContentMethod {
+  /**
+   * Generates an image or a video as a server-sent event stream: headers
+   * arrive at once, progress text follows, and the media part comes last, so
+   * a call longer than Node's 300 s header wait works with the default
+   * fetch. A generation error arrives as one event and rejects the
+   * iteration with Flow2ApiError; a rejected request (bad key, empty prompt)
+   * rejects the call itself. Video draws Google Flow credits from the
+   * server's account and every call a captcha solve; an abort or timeout
+   * stops neither, so never resubmit automatically.
+   */
+  (
+    model: string,
+    req: Flow2ApiGenerateContentRequest,
+    signal?: AbortSignal
+  ): Promise<AsyncIterable<Flow2ApiStreamGenerateContentChunk>>;
+  schema: typeof Flow2ApiGenerateContentRequestSchema;
+}
+
 export interface Flow2ApiV1betaModelsNamespace {
   generateContent: Flow2ApiV1betaModelsGenerateContentMethod;
+  streamGenerateContent: Flow2ApiV1betaModelsStreamGenerateContentMethod;
 }
 
 export interface Flow2ApiV1betaNamespace {

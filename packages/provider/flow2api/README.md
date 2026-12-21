@@ -7,7 +7,7 @@
 
 Flow2API provider: Gemini-style image and video generation and the model catalog of a self-hosted Flow2API server, which serves Google Flow models.
 
-Flow2API is a self-hosted FastAPI server that pools Google Flow accounts and serves Flow image and video models through Gemini- and OpenAI-style routes. It has no shared host: `baseURL` names your server (default `http://localhost:8000`, upstream's default), and the apicity CLI reads it from `FLOW2API_BASE_URL`. `v1.models()` reads the server's model catalog for free. `v1beta.models.generateContent(model, req)` generates an image (`nano-banana-3`: inline base64 in `candidates[0].content.parts`) or a video (`omni-1.2-flash`, `generationConfig.videoConfig.durationSeconds` 3 to 15, default 8: a `fileData.fileUri` link); one inline `video/*` part on an Omni model makes it a video edit that keeps the clip's length. Video draws Google Flow credits from the server's account (Omni Flash 1.2: 3 a second at 720p) and every generation a captcha solve, so never resubmit one automatically. Every call sends the server's API key as `Authorization: Bearer`, and `Accept-Language: en` so error text comes back in English. Errors reject with `Flow2ApiError`, which keeps the HTTP status and the body: FastAPI's `{ detail }` (a string, or a 422 list of issues) or the Gemini-style `{ error: { code, message, status } }`. Generations are synchronous, so the default timeout is 25 minutes; Node's built-in `fetch` stops waiting for response headers after 300 s whatever the timeout, so a longer call needs a caller-supplied `fetch` with a more patient dispatcher.
+Flow2API is a self-hosted FastAPI server that pools Google Flow accounts and serves Flow image and video models through Gemini- and OpenAI-style routes. It has no shared host: `baseURL` names your server (default `http://localhost:8000`, upstream's default), and the apicity CLI reads it from `FLOW2API_BASE_URL`. `v1.models()` reads the server's model catalog for free. `v1beta.models.generateContent(model, req)` generates an image (`nano-banana-3`: inline base64 in `candidates[0].content.parts`) or a video (`omni-1.2-flash`, `generationConfig.videoConfig.durationSeconds` 3 to 15, default 8: a `fileData.fileUri` link); one inline `video/*` part on an Omni model makes it a video edit that keeps the clip's length. `v1beta.models.streamGenerateContent(model, req)` takes the same request and resolves to an async iterable of Gemini-shaped chunks: progress text parts first (in Chinese whatever `Accept-Language` says), then the media part with `finishReason`; a generation error arrives as one event and rejects the iteration with `Flow2ApiError`. Video draws Google Flow credits from the server's account (Omni Flash 1.2: 3 a second at 720p) and every generation a captcha solve, so never resubmit one automatically. Every call sends the server's API key as `Authorization: Bearer`, and `Accept-Language: en` so error text comes back in English. Errors reject with `Flow2ApiError`, which keeps the HTTP status and the body: FastAPI's `{ detail }` (a string, or a 422 list of issues) or the Gemini-style `{ error: { code, message, status } }`. `generateContent` answers only when the generation is done, so the default timeout, which also bounds a whole stream, is 25 minutes. Node's built-in `fetch` stops waiting for response headers after 300 s whatever the timeout, so a call that may run longer (an Omni edit has taken 312 s) belongs on `streamGenerateContent`, whose headers arrive at once.
 
 Runtime dependencies:
 
@@ -34,7 +34,7 @@ const flow2api = createFlow2Api({
 
 ## API Reference
 
-2 endpoints across 2 groups. Each method mirrors an upstream URL path.
+3 endpoints across 2 groups. Each method mirrors an upstream URL path.
 
 ### models
 
@@ -73,6 +73,30 @@ const res = await flow2api.v1beta.models.generateContent("nano-banana-3", {
   ],
   generationConfig: { imageConfig: { aspectRatio: "16:9" } },
 });
+```
+
+Source: [`packages/provider/flow2api/src/flow2api.ts`](src/flow2api.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>flow2api.v1beta.models.streamGenerateContent</code></b></summary>
+
+<code>POST http://localhost:8000/v1beta/models/{model}:streamGenerateContent</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://github.com/justintanner/flow2api/blob/main/README.md)
+
+```typescript
+const stream = await flow2api.v1beta.models.streamGenerateContent("nano-banana-3", {
+  contents: [
+    { role: "user", parts: [{ text: "A paper lantern over a lake at dusk" }] },
+  ],
+});
+for await (const chunk of stream) {
+  console.log(chunk.candidates[0].content?.parts);
+}
 ```
 
 Source: [`packages/provider/flow2api/src/flow2api.ts`](src/flow2api.ts)

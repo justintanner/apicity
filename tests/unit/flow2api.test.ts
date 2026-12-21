@@ -319,6 +319,236 @@ describe("flow2api v1beta.models.generateContent", () => {
   });
 });
 
+describe("flow2api v1beta.models.streamGenerateContent", () => {
+  const progress = (text: string) => ({
+    candidates: [{ index: 0, content: { role: "model", parts: [{ text }] } }],
+    modelVersion: "gemini-3.1-flash-image-thinking-medium-landscape",
+  });
+  const IMAGE = {
+    candidates: [
+      {
+        index: 0,
+        content: {
+          role: "model",
+          parts: [{ inlineData: { mimeType: "image/jpeg", data: "/9j/" } }],
+        },
+        finishReason: "STOP",
+      },
+    ],
+    modelVersion: "gemini-3.1-flash-image-thinking-medium-landscape",
+  };
+
+  // An event stream that yields each piece as its own network chunk.
+  function eventStream(pieces: string[]): Response {
+    const encoder = new TextEncoder();
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        for (const piece of pieces) controller.enqueue(encoder.encode(piece));
+        controller.close();
+      },
+    });
+    return new Response(body, {
+      headers: { "Content-Type": "text/event-stream; charset=utf-8" },
+    });
+  }
+
+  const event = (body: unknown) => `data: ${JSON.stringify(body)}\n\n`;
+
+  async function collect<T>(iterable: AsyncIterable<T>): Promise<T[]> {
+    const items: T[] = [];
+    for await (const item of iterable) items.push(item);
+    return items;
+  }
+
+  it("posts to the stream verb and yields each event in order", async () => {
+    const { requests, fetch } = capture(() =>
+      eventStream([event(progress("started\n")), event(IMAGE)])
+    );
+    const flow2api = createFlow2Api({ apiKey: "f2a-key", fetch });
+    const req = { contents: [{ parts: [{ text: "a lake" }] }] };
+
+    const chunks = await collect(
+      await flow2api.v1beta.models.streamGenerateContent("a/b", req)
+    );
+
+    expect(requests[0].url).toBe(
+      "http://localhost:8000/v1beta/models/a%2Fb:streamGenerateContent"
+    );
+    expect(requests[0].init.method).toBe("POST");
+    expect(requests[0].init.headers).toEqual({
+      Authorization: "Bearer f2a-key",
+      "Accept-Language": "en",
+      "Content-Type": "application/json",
+    });
+    expect(JSON.parse(String(requests[0].init.body))).toEqual(req);
+    expect(chunks).toEqual([progress("started\n"), IMAGE]);
+  });
+
+  it("reassembles an event split across network chunks", async () => {
+    const whole = event(IMAGE);
+    const { fetch } = capture(() =>
+      eventStream([whole.slice(0, 40), whole.slice(40, 90), whole.slice(90)])
+    );
+    const chunks = await collect(
+      await createFlow2Api({
+        apiKey: "f2a-key",
+        fetch,
+      }).v1beta.models.streamGenerateContent("nano-banana-3", {
+        contents: [{ parts: [{ text: "x" }] }],
+      })
+    );
+    expect(chunks).toEqual([IMAGE]);
+  });
+
+  it("skips non-JSON lines such as [DONE]", async () => {
+    const { fetch } = capture(() =>
+      eventStream([event(IMAGE), "data: [DONE]\n\n"])
+    );
+    const chunks = await collect(
+      await createFlow2Api({
+        apiKey: "f2a-key",
+        fetch,
+      }).v1beta.models.streamGenerateContent("nano-banana-3", {
+        contents: [{ parts: [{ text: "x" }] }],
+      })
+    );
+    expect(chunks).toEqual([IMAGE]);
+  });
+
+  it("rejects the iteration on a mid-stream Gemini error event", async () => {
+    const failed = {
+      error: {
+        code: 503,
+        message: "No available token",
+        status: "UNAVAILABLE",
+      },
+    };
+    const { fetch } = capture(() =>
+      eventStream([event(progress("started\n")), event(failed)])
+    );
+    const stream = await createFlow2Api({
+      apiKey: "f2a-key",
+      fetch,
+    }).v1beta.models.streamGenerateContent("nano-banana-3", {
+      contents: [{ parts: [{ text: "x" }] }],
+    });
+    const seen: unknown[] = [];
+    const error = await rejection(
+      (async () => {
+        for await (const chunk of stream) seen.push(chunk);
+      })()
+    );
+
+    expect(seen).toEqual([progress("started\n")]);
+    expect(error).toBeInstanceOf(Flow2ApiError);
+    expect(error).toMatchObject({
+      status: 503,
+      body: failed,
+      message: "Flow2API error 503: No available token",
+    });
+  });
+
+  it("rejects the call itself on a JSON error before the stream", async () => {
+    const body = {
+      error: {
+        code: 400,
+        message: "Prompt cannot be empty",
+        status: "INVALID_ARGUMENT",
+      },
+    };
+    const { fetch } = capture(() => jsonResponse(body, 400));
+    const error = await rejection(
+      createFlow2Api({
+        apiKey: "f2a-key",
+        fetch,
+      }).v1beta.models.streamGenerateContent("nano-banana-3", {
+        contents: [{ parts: [{ text: "" }] }],
+      })
+    );
+    expect(error).toBeInstanceOf(Flow2ApiError);
+    expect(error).toMatchObject({
+      status: 400,
+      body,
+      message: "Flow2API error 400: Prompt cannot be empty",
+    });
+  });
+
+  it("reports a caller abort mid-stream as 499", async () => {
+    const controller = new AbortController();
+    const encoder = new TextEncoder();
+    const fetch: typeof globalThis.fetch = async (_url, init) => {
+      const body = new ReadableStream<Uint8Array>({
+        start(stream) {
+          stream.enqueue(encoder.encode(event(progress("started\n"))));
+          init?.signal?.addEventListener(
+            "abort",
+            () => stream.error(new Error("aborted")),
+            { once: true }
+          );
+        },
+      });
+      return new Response(body, {
+        headers: { "Content-Type": "text/event-stream" },
+      });
+    };
+    const stream = await createFlow2Api({
+      apiKey: "f2a-key",
+      fetch,
+    }).v1beta.models.streamGenerateContent(
+      "nano-banana-3",
+      { contents: [{ parts: [{ text: "x" }] }] },
+      controller.signal
+    );
+    const error = await rejection(
+      (async () => {
+        for await (const chunk of stream) {
+          expect(chunk).toEqual(progress("started\n"));
+          controller.abort();
+        }
+      })()
+    );
+    expect(error).toBeInstanceOf(Flow2ApiError);
+    expect(error).toMatchObject({ status: 499 });
+  });
+
+  it("times a silent stream out with 408", async () => {
+    vi.useFakeTimers();
+    const fetch: typeof globalThis.fetch = async (_url, init) => {
+      const body = new ReadableStream<Uint8Array>({
+        start(stream) {
+          init?.signal?.addEventListener(
+            "abort",
+            () => stream.error(new Error("aborted")),
+            { once: true }
+          );
+        },
+      });
+      return new Response(body, {
+        headers: { "Content-Type": "text/event-stream" },
+      });
+    };
+    const stream = await createFlow2Api({
+      apiKey: "f2a-key",
+      fetch,
+      timeout: 1000,
+    }).v1beta.models.streamGenerateContent("nano-banana-3", {
+      contents: [{ parts: [{ text: "x" }] }],
+    });
+    const pending = rejection(collect(stream));
+    await vi.advanceTimersByTimeAsync(1000);
+    const error = await pending;
+    expect(error).toBeInstanceOf(Flow2ApiError);
+    expect(error).toMatchObject({ status: 408 });
+  });
+
+  it("shares the generateContent request schema", () => {
+    const { models } = createFlow2Api({ apiKey: "f2a-key" }).v1beta;
+    expect(models.streamGenerateContent.schema).toBe(
+      models.generateContent.schema
+    );
+  });
+});
+
 describe("isFlow2ApiErrorBody", () => {
   it("accepts the FastAPI and Gemini-style envelopes only", () => {
     expect(isFlow2ApiErrorBody({ detail: "Invalid API key" })).toBe(true);

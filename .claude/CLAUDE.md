@@ -157,7 +157,7 @@ packages/provider/<name>/
     index.ts       # Public exports (types + factory)
     types.ts       # All type definitions + error class
     <name>.ts      # Factory function + core implementation
-    sse.ts         # SSE stream parsing (alibaba, anthropic, fireworks, free-media-upload, kie, kimicoding)
+    sse.ts         # SSE stream parsing (alibaba, anthropic, fireworks, flow2api, free-media-upload, kie, kimicoding)
     middleware.ts  # retry/fallback/rate-limit helpers; synced into 11 recipients
     zod.ts         # Zod request schemas, attached to endpoints as .schema (all providers)
 ```
@@ -188,7 +188,7 @@ packages/provider/<name>/
 **nunchux** — Account credits, plan and rate limits
 **agnes** — Agnes AI (Sapiens AI) text-to-video generation (`v1.videos`) and task results (`agnesapi`)
 **firecrawl** — Firecrawl Alexandria data tools on `v2.scrape` (Hirebase live job search), billed in credits, and team credit usage
-**flow2api** — Self-hosted Flow2API server (Google Flow image and video models): Gemini-style generation (`v1beta.models.generateContent`) and model catalog (`v1.models`); `baseURL` names the server
+**flow2api** — Self-hosted Flow2API server (Google Flow image and video models): Gemini-style generation (`v1beta.models.generateContent`, `streamGenerateContent`) and model catalog (`v1.models`); `baseURL` names the server
 **wavespeed** — WaveSpeed AI media generation: one POST per model id, then `api.v3.predictions.result` polls the prediction for its outputs
 **x** — X (Twitter) social API for posting content (api.x.com)
 **youtube** — YouTube Data API v3 for posting content

@@ -65,6 +65,15 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     injected: [],
     derived: [],
   },
+  "flow2api\tPOST\tv1beta.models.streamGenerateContent": {
+    provider: "flow2api",
+    method: "POST",
+    dotPath: "v1beta.models.streamGenerateContent",
+    positional: [{ placeholder: "model", param: "model", optional: false }],
+    fields: [],
+    injected: [],
+    derived: [],
+  },
   "wavespeed\tGET\tapi.v3.predictions.result": {
     provider: "wavespeed",
     method: "GET",

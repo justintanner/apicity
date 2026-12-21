@@ -37,6 +37,32 @@ const EXAMPLES: Record<string, EndpointExample> = {
     },
     "tier": "prohibitive",
     "runByDefault": false
+  },
+  "POST v1beta.models.streamGenerateContent": {
+    "source": "flow2api/stream-generate-content-text-to-image",
+    "payload": {
+      "contents": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Museum-quality isometric 3/4 front-left 3D geological cross-… <truncated 770 chars>"
+            }
+          ]
+        }
+      ],
+      "generationConfig": {
+        "responseModalities": [
+          "IMAGE"
+        ],
+        "imageConfig": {
+          "aspectRatio": "16:9",
+          "imageSize": "1K"
+        }
+      }
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
   }
 };
 

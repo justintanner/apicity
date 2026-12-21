@@ -965,6 +965,7 @@ fireworks	inference.v1.messages	POST	expensive	Metered LLM/inference provider; p
 fireworks	inference.v1.rerank	POST	expensive	Metered LLM/inference provider; per-call token cost bills real money
 flow2api	v1.models	GET	cheap	Free model catalog read built from the server's code; no Flow account, captcha solve or credits
 flow2api	v1beta.models.generateContent	POST	prohibitive	Self-hosted Google Flow media generation: video draws Google Flow credits from the server's pooled account and every generation a captcha solve; the cost depends on that account's plan and solver
+flow2api	v1beta.models.streamGenerateContent	POST	prohibitive	Self-hosted Google Flow media generation: video draws Google Flow credits from the server's pooled account and every generation a captcha solve; the cost depends on that account's plan and solver
 free-media-upload	catbox.upload	POST	cheap	Free file-hosting upload endpoints; no per-call USD cost
 free-media-upload	filebin.upload	POST	cheap	Free file-hosting upload endpoints; no per-call USD cost
 free-media-upload	gofile.upload	POST	cheap	Free file-hosting upload endpoints; no per-call USD cost

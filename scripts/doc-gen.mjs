@@ -486,6 +486,21 @@ function formatUsageSnippet(
       "});",
     ].join("\n");
   }
+  if (
+    providerName === "flow2api" &&
+    dotPath === "v1beta.models.streamGenerateContent"
+  ) {
+    return [
+      `const stream = await ${call}("nano-banana-3", {`,
+      "  contents: [",
+      '    { role: "user", parts: [{ text: "A paper lantern over a lake at dusk" }] },',
+      "  ],",
+      "});",
+      "for await (const chunk of stream) {",
+      "  console.log(chunk.candidates[0].content?.parts);",
+      "}",
+    ].join("\n");
+  }
   if (providerName === "firecrawl" && dotPath === "v2.scrape") {
     return [
       `const res = await ${call}({`,
@@ -1165,7 +1180,12 @@ const PROVIDER_NOTES = new Map([
       "`candidates[0].content.parts`) or a video (`omni-1.2-flash`,",
       "`generationConfig.videoConfig.durationSeconds` 3 to 15, default 8: a",
       "`fileData.fileUri` link); one inline `video/*` part on an Omni model",
-      "makes it a video edit that keeps the clip's length. Video draws Google",
+      "makes it a video edit that keeps the clip's length.",
+      "`v1beta.models.streamGenerateContent(model, req)` takes the same request",
+      "and resolves to an async iterable of Gemini-shaped chunks: progress text",
+      "parts first (in Chinese whatever `Accept-Language` says), then the media",
+      "part with `finishReason`; a generation error arrives as one event and",
+      "rejects the iteration with `Flow2ApiError`. Video draws Google",
       "Flow credits from the server's account (Omni Flash 1.2: 3 a second at",
       "720p) and every generation a captcha solve, so never resubmit one",
       "automatically. Every call sends the server's API key",
@@ -1173,11 +1193,12 @@ const PROVIDER_NOTES = new Map([
       "comes back in English. Errors reject with `Flow2ApiError`, which keeps",
       "the HTTP status and the body: FastAPI's `{ detail }` (a string, or a",
       "422 list of issues) or the Gemini-style",
-      "`{ error: { code, message, status } }`. Generations are synchronous,",
-      "so the default timeout is 25 minutes; Node's built-in `fetch` stops",
-      "waiting for response headers after 300 s whatever the timeout, so a",
-      "longer call needs a caller-supplied `fetch` with a more patient",
-      "dispatcher.",
+      "`{ error: { code, message, status } }`. `generateContent` answers only",
+      "when the generation is done, so the default timeout, which also bounds",
+      "a whole stream, is 25 minutes. Node's built-in `fetch` stops waiting for",
+      "response headers after 300 s whatever the timeout, so a call that may",
+      "run longer (an Omni edit has taken 312 s) belongs on",
+      "`streamGenerateContent`, whose headers arrive at once.",
     ].join(" "),
   ],
   [

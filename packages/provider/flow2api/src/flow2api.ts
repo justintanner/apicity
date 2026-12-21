@@ -5,6 +5,7 @@ import { Flow2ApiGenerateContentRequestSchema } from "./zod";
 import type {
   Flow2ApiGenerateContentRequest,
   Flow2ApiGenerateContentResponse,
+  Flow2ApiGeminiModel,
   Flow2ApiGeminiModelList,
   Flow2ApiModelList,
   Flow2ApiOptions,
@@ -234,6 +235,16 @@ export function createFlow2Api(
           );
         },
         {
+          // GET http://localhost:8000/v1beta/models/{model}
+          // Docs: https://github.com/justintanner/flow2api/blob/main/src/api/routes.py
+          retrieve: async (model: string, signal?: AbortSignal) => {
+            return request<Flow2ApiGeminiModel>(
+              "GET",
+              `/v1beta/models/${encodeURIComponent(model)}`,
+              undefined,
+              signal
+            );
+          },
           // POST http://localhost:8000/v1beta/models/{model}:generateContent
           // Docs: https://github.com/justintanner/flow2api/blob/main/README.md
           generateContent: Object.assign(

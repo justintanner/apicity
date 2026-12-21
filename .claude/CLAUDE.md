@@ -188,7 +188,7 @@ packages/provider/<name>/
 **nunchux** — Account credits, plan and rate limits
 **agnes** — Agnes AI (Sapiens AI) text-to-video generation (`v1.videos`) and task results (`agnesapi`)
 **firecrawl** — Firecrawl Alexandria data tools on `v2.scrape` (Hirebase live job search), billed in credits, and team credit usage
-**flow2api** — Self-hosted Flow2API server (Google Flow image and video models): Gemini-style generation (`v1beta.models.generateContent`, `streamGenerateContent`) and model catalog (`v1.models`, `v1beta.models`); `baseURL` names the server
+**flow2api** — Self-hosted Flow2API server (Google Flow image and video models): Gemini-style generation (`v1beta.models.generateContent`, `streamGenerateContent`) and model catalog (`v1.models`, `v1beta.models`, `v1beta.models.retrieve`); `baseURL` names the server
 **wavespeed** — WaveSpeed AI media generation: one POST per model id, then `api.v3.predictions.result` polls the prediction for its outputs
 **x** — X (Twitter) social API for posting content (api.x.com)
 **youtube** — YouTube Data API v3 for posting content

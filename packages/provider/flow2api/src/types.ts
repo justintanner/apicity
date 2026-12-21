@@ -304,6 +304,12 @@ export interface Flow2ApiV1betaModelsNamespace {
    * as `v1.models()`. No generation, no credits.
    */
   (signal?: AbortSignal): Promise<Flow2ApiGeminiModelList>;
+  /**
+   * Free read of one model in Gemini shape, by bare id (e.g.
+   * "nano-banana-3"); an unlisted legacy id resolves too. An unknown id
+   * rejects with a 404 Flow2ApiError ("Model not found: <id>").
+   */
+  retrieve(model: string, signal?: AbortSignal): Promise<Flow2ApiGeminiModel>;
   generateContent: Flow2ApiV1betaModelsGenerateContentMethod;
   streamGenerateContent: Flow2ApiV1betaModelsStreamGenerateContentMethod;
 }

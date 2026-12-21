@@ -262,6 +262,21 @@ describe("flow2api v1beta.models", () => {
     });
   });
 
+  it("retrieves one model by its encoded id", async () => {
+    const [model] = CATALOG.models;
+    const { requests, fetch } = capture(() => jsonResponse(model));
+    const flow2api = createFlow2Api({ apiKey: "f2a-key", fetch });
+
+    await expect(flow2api.v1beta.models.retrieve("a/b c")).resolves.toEqual(
+      model
+    );
+    expect(requests[0].url).toBe(
+      "http://localhost:8000/v1beta/models/a%2Fb%20c"
+    );
+    expect(requests[0].init.method).toBe("GET");
+    expect(requests[0].init.body).toBeUndefined();
+  });
+
   it("keeps generateContent and streamGenerateContent as children", () => {
     const { models } = createFlow2Api({ apiKey: "f2a-key" }).v1beta;
     expect(typeof models).toBe("function");

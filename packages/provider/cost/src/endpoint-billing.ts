@@ -70,7 +70,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
         asOf: "2026-12-21",
       },
     },
-    ["GET v1.models", "GET v1beta.models"]
+    ["GET v1.models", "GET v1beta.models", "GET v1beta.models.retrieve"]
   ),
   ...rows(
     "flow2api",

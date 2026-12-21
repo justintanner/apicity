@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Flow2API `GET v1beta.models.retrieve` is billed `free` (tier `cheap`), like the two catalog reads (ac-gc2e8l).
+
 - Flow2API `GET v1beta.models` is billed `free` (tier `cheap`), like `GET v1.models`: a static catalog built from the server's code, with no Flow account, captcha solve or credits (ac-gtqxfa).
 
 - Flow2API `POST v1beta.models.streamGenerateContent` is billed like `generateContent`: `metered` in `credits` (tier `prohibitive`) with no USD estimate (ac-0t40bu).

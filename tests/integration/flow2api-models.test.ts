@@ -66,6 +66,50 @@ describe("flow2api model catalog integration", () => {
     );
   });
 
+  it("retrieves one listed model at v1beta.models.retrieve", async () => {
+    ctx = setupPolly("flow2api/v1beta-models-retrieve");
+    forwarder = await openFlow2ApiForwarder(ctx);
+    const client = createFlow2Api({
+      apiKey: process.env.FLOW2API_API_KEY ?? "flow2api-test-key",
+    });
+
+    await expect(
+      client.v1beta.models.retrieve("nano-banana-3")
+    ).resolves.toEqual({
+      name: "models/nano-banana-3",
+      displayName: "nano-banana-3",
+      description: "Nano Banana 3",
+      version: "flow2api",
+      inputTokenLimit: 0,
+      outputTokenLimit: 0,
+      supportedGenerationMethods: ["generateContent", "streamGenerateContent"],
+    });
+  });
+
+  it("rejects an unknown model id with a Gemini-style 404", async () => {
+    ctx = setupPolly("flow2api/v1beta-models-retrieve-unknown");
+    forwarder = await openFlow2ApiForwarder(ctx);
+    const client = createFlow2Api({
+      apiKey: process.env.FLOW2API_API_KEY ?? "flow2api-test-key",
+    });
+    const error = await client.v1beta.models
+      .retrieve("no-such-model")
+      .catch((caught: unknown) => caught);
+
+    expect(error).toBeInstanceOf(Flow2ApiError);
+    expect(error).toMatchObject({
+      status: 404,
+      body: {
+        error: {
+          code: 404,
+          message: "Model not found: no-such-model",
+          status: "NOT_FOUND",
+        },
+      },
+      message: "Flow2API error 404: Model not found: no-such-model",
+    });
+  });
+
   it("rejects an invalid key with Flow2ApiError", async () => {
     ctx = setupPolly("flow2api/invalid-key");
     forwarder = await openFlow2ApiForwarder(ctx, "flow2api/invalid-key");

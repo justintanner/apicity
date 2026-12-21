@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **flow2api**: `v1.models.aliases()` (`GET /v1/models/aliases`) reads for free the base model names the server's resolver accepts with `generationConfig`: the image aliases and the canonical video models, each as `{ id, object: "model", owned_by, description, is_alias: true }`, where the description says which aspect ratios, sizes or durations it takes. `v1.models` is now callable with this child, and `v1.models()` is unchanged. Recorded free (ac-05y8im).
+
 - **flow2api**: `v1beta.models.retrieve(model)` (`GET /v1beta/models/{model}`) reads one model of the server's catalog in Gemini shape for free, by bare id (`"nano-banana-3"`); an unlisted legacy id resolves too, and an unknown id rejects with a 404 `Flow2ApiError` (`Model not found: <id>`, Gemini error shape). Recorded free: a listed id and an unknown one (ac-gc2e8l).
 
 - **flow2api**: `v1beta.models()` (`GET /v1beta/models`) reads the server's model catalog in Gemini shape for free: `{ models: [{ name: "models/<id>", displayName, description, version, inputTokenLimit, outputTokenLimit, supportedGenerationMethods }] }`. `v1beta.models` is now callable and keeps `generateContent` and `streamGenerateContent` as children, unchanged. Recorded free (ac-gtqxfa).

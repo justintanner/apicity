@@ -41,6 +41,28 @@ describe("flow2api model catalog integration", () => {
     expect(ids).toContain("omni-1.2-flash");
   });
 
+  it("lists the base model aliases at v1.models.aliases", async () => {
+    ctx = setupPolly("flow2api/models-aliases");
+    forwarder = await openFlow2ApiForwarder(ctx);
+    const client = createFlow2Api({
+      apiKey: process.env.FLOW2API_API_KEY ?? "flow2api-test-key",
+    });
+    const response = await client.v1.models.aliases();
+
+    expect(response.object).toBe("list");
+    expect(response.data.length).toBeGreaterThan(0);
+    for (const alias of response.data) {
+      expect(typeof alias.id).toBe("string");
+      expect(alias.object).toBe("model");
+      expect(alias.owned_by).toBe("flow2api");
+      expect(typeof alias.description).toBe("string");
+      expect(alias.is_alias).toBe(true);
+    }
+    // The Omni video model is a canonical alias that takes durationSeconds.
+    const omni = response.data.find((alias) => alias.id === "omni-1.2-flash");
+    expect(omni?.description).toContain("durationSeconds");
+  });
+
   it("lists the catalog in Gemini shape at v1beta.models", async () => {
     ctx = setupPolly("flow2api/v1beta-models");
     forwarder = await openFlow2ApiForwarder(ctx);

@@ -546,7 +546,9 @@ apicity firecrawl v2.team.creditUsage --json
 
 Flow2API is a server the operator runs, not a public host: `FLOW2API_BASE_URL`
 names its origin (`--base-url` wins; unset means `http://localhost:8000`).
-`v1.models` lists the image and video models it serves, for free, and
+`v1.models` lists the image and video models it serves, for free;
+`v1.models.aliases` lists the base names to pick (each says which aspect
+ratios, sizes or durations it takes); and
 `v1beta.models` lists the same catalog in Gemini shape; `v1beta.models.retrieve`
 reads one model by bare id (an unknown id is a 404).
 `v1beta.models.generateContent` generates and answers when done (about a

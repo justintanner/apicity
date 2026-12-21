@@ -75,6 +75,29 @@ describe("flow2api provider", () => {
     expect(requests[0].init.body).toBeUndefined();
   });
 
+  it("reads the base model aliases as a child of v1.models", async () => {
+    const ALIASES = {
+      object: "list",
+      data: [
+        {
+          id: "omni-1.2-flash",
+          object: "model",
+          owned_by: "flow2api",
+          description: "Omni 1.2 Flash - supports durationSeconds (3-15)",
+          is_alias: true,
+        },
+      ],
+    };
+    const { requests, fetch } = capture(() => jsonResponse(ALIASES));
+    const flow2api = createFlow2Api({ apiKey: "f2a-key", fetch });
+
+    expect(typeof flow2api.v1.models).toBe("function");
+    await expect(flow2api.v1.models.aliases()).resolves.toEqual(ALIASES);
+    expect(requests[0].url).toBe("http://localhost:8000/v1/models/aliases");
+    expect(requests[0].init.method).toBe("GET");
+    expect(requests[0].init.body).toBeUndefined();
+  });
+
   it("uses baseURL as the server origin, without trailing slashes", async () => {
     const { requests, fetch } = capture(() => jsonResponse(MODELS));
     const flow2api = createFlow2Api({

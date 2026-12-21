@@ -401,6 +401,28 @@ describe("flow2api v1beta.models.generateContent", () => {
   });
 });
 
+// An event stream that yields each piece as its own network chunk.
+function eventStream(pieces: string[]): Response {
+  const encoder = new TextEncoder();
+  const body = new ReadableStream<Uint8Array>({
+    start(controller) {
+      for (const piece of pieces) controller.enqueue(encoder.encode(piece));
+      controller.close();
+    },
+  });
+  return new Response(body, {
+    headers: { "Content-Type": "text/event-stream; charset=utf-8" },
+  });
+}
+
+const event = (body: unknown) => `data: ${JSON.stringify(body)}\n\n`;
+
+async function collect<T>(iterable: AsyncIterable<T>): Promise<T[]> {
+  const items: T[] = [];
+  for await (const item of iterable) items.push(item);
+  return items;
+}
+
 describe("flow2api v1beta.models.streamGenerateContent", () => {
   const progress = (text: string) => ({
     candidates: [{ index: 0, content: { role: "model", parts: [{ text }] } }],
@@ -419,28 +441,6 @@ describe("flow2api v1beta.models.streamGenerateContent", () => {
     ],
     modelVersion: "gemini-3.1-flash-image-thinking-medium-landscape",
   };
-
-  // An event stream that yields each piece as its own network chunk.
-  function eventStream(pieces: string[]): Response {
-    const encoder = new TextEncoder();
-    const body = new ReadableStream<Uint8Array>({
-      start(controller) {
-        for (const piece of pieces) controller.enqueue(encoder.encode(piece));
-        controller.close();
-      },
-    });
-    return new Response(body, {
-      headers: { "Content-Type": "text/event-stream; charset=utf-8" },
-    });
-  }
-
-  const event = (body: unknown) => `data: ${JSON.stringify(body)}\n\n`;
-
-  async function collect<T>(iterable: AsyncIterable<T>): Promise<T[]> {
-    const items: T[] = [];
-    for await (const item of iterable) items.push(item);
-    return items;
-  }
 
   it("posts to the stream verb and yields each event in order", async () => {
     const { requests, fetch } = capture(() =>
@@ -628,6 +628,164 @@ describe("flow2api v1beta.models.streamGenerateContent", () => {
     expect(models.streamGenerateContent.schema).toBe(
       models.generateContent.schema
     );
+  });
+});
+
+describe("flow2api v1.chat.completions", () => {
+  const COMPLETION = {
+    id: "chatcmpl-1797859997",
+    object: "chat.completion",
+    created: 1797859997,
+    model: "flow2api",
+    choices: [
+      {
+        index: 0,
+        message: {
+          role: "assistant",
+          content: "![Generated Image](https://flow-content.google/image/x)",
+        },
+        finish_reason: "stop",
+      },
+    ],
+  };
+  const chunk = (delta: Record<string, string>, finish: string | null) => ({
+    id: "chatcmpl-1797859997",
+    object: "chat.completion.chunk",
+    created: 1797859997,
+    model: "flow2api",
+    choices: [{ index: 0, delta, finish_reason: finish }],
+  });
+
+  it("posts a non-streaming request and resolves to one completion", async () => {
+    const { requests, fetch } = capture(() => jsonResponse(COMPLETION));
+    const flow2api = createFlow2Api({ apiKey: "f2a-key", fetch });
+    const req = {
+      model: "nano-banana-3",
+      messages: [{ role: "user", content: "a lake" }],
+    };
+
+    const completion = await flow2api.v1.chat.completions(req);
+
+    expect(completion).toEqual(COMPLETION);
+    expect(requests[0].url).toBe("http://localhost:8000/v1/chat/completions");
+    expect(requests[0].init.method).toBe("POST");
+    expect(requests[0].init.headers).toEqual({
+      Authorization: "Bearer f2a-key",
+      "Accept-Language": "en",
+      "Content-Type": "application/json",
+    });
+    expect(JSON.parse(String(requests[0].init.body))).toEqual(req);
+  });
+
+  it("streams chunks when stream is true and stops at [DONE]", async () => {
+    const progress = chunk({ reasoning_content: "started\n" }, null);
+    const media = chunk({ content: "![Generated Image](https://x/y)" }, "stop");
+    const { requests, fetch } = capture(() =>
+      eventStream([event(progress), event(media), "data: [DONE]\n\n"])
+    );
+    const stream = await createFlow2Api({
+      apiKey: "f2a-key",
+      fetch,
+    }).v1.chat.completions({
+      model: "nano-banana-3",
+      messages: [{ role: "user", content: "a lake" }],
+      stream: true,
+    });
+
+    expect(await collect(stream)).toEqual([progress, media]);
+    expect(JSON.parse(String(requests[0].init.body))).toMatchObject({
+      stream: true,
+    });
+  });
+
+  it("rejects a stream's OpenAI-style error event with its status_code", async () => {
+    const failed = {
+      error: {
+        message: "No token is available for image generation.",
+        type: "server_error",
+        code: "generation_failed",
+        status_code: 503,
+      },
+    };
+    const { fetch } = capture(() =>
+      eventStream([event(failed), "data: [DONE]\n\n"])
+    );
+    const stream = await createFlow2Api({
+      apiKey: "f2a-key",
+      fetch,
+    }).v1.chat.completions({
+      model: "nano-banana-3",
+      messages: [{ role: "user", content: "a lake" }],
+      stream: true,
+    });
+    const error = await rejection(collect(stream));
+
+    expect(error).toBeInstanceOf(Flow2ApiError);
+    expect(error).toMatchObject({
+      status: 503,
+      body: failed,
+      message:
+        "Flow2API error 503: No token is available for image generation.",
+    });
+  });
+
+  it("rejects a non-streaming generation error with the reply's status", async () => {
+    const failed = {
+      error: {
+        message: "No token is available for image generation.",
+        type: "server_error",
+        code: "generation_failed",
+        status_code: 503,
+      },
+    };
+    const { fetch } = capture(() => jsonResponse(failed, 503));
+    const error = await rejection(
+      createFlow2Api({ apiKey: "f2a-key", fetch }).v1.chat.completions({
+        model: "nano-banana-3",
+        messages: [{ role: "user", content: "a lake" }],
+      })
+    );
+
+    expect(error).toMatchObject({
+      status: 503,
+      body: failed,
+      message:
+        "Flow2API error 503: No token is available for image generation.",
+    });
+  });
+
+  it("attaches a schema with an open model id grammar", () => {
+    const { schema } = createFlow2Api({ apiKey: "f2a-key" }).v1.chat
+      .completions;
+    const ok = (model: string) =>
+      schema.safeParse({ model, messages: [{ role: "user", content: "x" }] })
+        .success;
+
+    expect(ok("nano-banana-3")).toBe(true);
+    expect(ok("omni-1.2-flash-3s-landscape")).toBe(true);
+    expect(ok("nano-banana-pro")).toBe(true);
+    expect(ok("Nano Banana 3")).toBe(false);
+    expect(ok("nano--banana")).toBe(false);
+    expect(
+      schema.safeParse({
+        model: "nano-banana-3",
+        messages: [
+          {
+            role: "user",
+            content: [
+              { type: "text", text: "Make it snow." },
+              {
+                type: "image_url",
+                image_url: { url: "data:image/jpeg;base64,AA" },
+              },
+            ],
+          },
+        ],
+        stream: true,
+        generationConfig: { imageConfig: { aspectRatio: "16:9" } },
+      }).success
+    ).toBe(true);
+    expect(schema.safeParse({ messages: [] }).success).toBe(false);
   });
 });
 

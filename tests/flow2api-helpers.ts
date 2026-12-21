@@ -152,8 +152,12 @@ const UUID_RE =
  * the origin it was recorded against; the repo is public, so every UUID
  * becomes a synthetic one (the same id maps to the same synthetic id), the
  * recording server's origin becomes localhost:8000, and an email or a
- * GoogleAccessId becomes a placeholder. The harness itself redacts the
- * signed-URL credential parameters afterwards.
+ * GoogleAccessId becomes a placeholder. A Flow media link is a Cloud CDN
+ * signed URL (?Expires=…&KeyName=…&Signature=…, Signature last); its
+ * Signature is dropped here, because the harness's own signed-URL pass, which
+ * runs afterwards, reads a URL up to the next quote or space, and in a chat
+ * reply's markdown ("![Generated Image](<link>)") it would drop the closing
+ * parenthesis along with the parameter.
  */
 export function scrubFlow2ApiGeneration(
   recording: PersistedHarRecording
@@ -182,6 +186,7 @@ export function scrubFlow2ApiGeneration(
     }
   }
   content.text = text
+    .replace(/&Signature=[^&)"\\\s]*/g, "")
     .replace(/GoogleAccessId=[^&"\\\s]+/g, "GoogleAccessId=***")
     .replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, "account@example.com");
 }

@@ -90,6 +90,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       },
     },
     [
+      "POST v1.chat.completions",
       "POST v1beta.models.generateContent",
       "POST v1beta.models.streamGenerateContent",
     ]

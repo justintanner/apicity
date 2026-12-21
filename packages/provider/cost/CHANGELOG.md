@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Flow2API `POST v1.chat.completions` is billed like `generateContent`: `metered` in `credits` (tier `prohibitive`) with no USD estimate (ac-348t3v).
+
 - Flow2API `GET v1.models.aliases` is billed `free` (tier `cheap`), like the catalog reads (ac-05y8im).
 
 - Flow2API `GET v1beta.models.retrieve` is billed `free` (tier `cheap`), like the two catalog reads (ac-gc2e8l).

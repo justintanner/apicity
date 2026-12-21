@@ -501,6 +501,16 @@ function formatUsageSnippet(
       "}",
     ].join("\n");
   }
+  if (providerName === "flow2api" && dotPath === "v1.chat.completions") {
+    return [
+      `const res = await ${call}({`,
+      '  model: "nano-banana-3",',
+      '  messages: [{ role: "user", content: "A paper lantern over a lake at dusk" }],',
+      '  generationConfig: { imageConfig: { aspectRatio: "16:9" } },',
+      "});",
+      "console.log(res.choices[0].message.content);",
+    ].join("\n");
+  }
   if (providerName === "firecrawl" && dotPath === "v2.scrape") {
     return [
       `const res = await ${call}({`,
@@ -1190,7 +1200,15 @@ const PROVIDER_NOTES = new Map([
       "and resolves to an async iterable of Gemini-shaped chunks: progress text",
       "parts first (in Chinese whatever `Accept-Language` says), then the media",
       "part with `finishReason`; a generation error arrives as one event and",
-      "rejects the iteration with `Flow2ApiError`. Video draws Google",
+      "rejects the iteration with `Flow2ApiError`. `v1.chat.completions(req)`",
+      "is the OpenAI-compatible face of the same generation: `messages` (the",
+      "last one carries the prompt and any `image_url` parts) or Gemini",
+      "`contents`, plus `generationConfig`; it resolves to one",
+      "`chat.completion` whose `choices[0].message.content` is the media as",
+      "markdown (`![Generated Image](<url>)`, or an html `<video>` block),",
+      "or with `stream: true` to an async iterable of chunks (progress as",
+      "`reasoning_content`, then the media as `content`); its errors are",
+      "FastAPI's `{ detail }` or `{ error: { message, status_code } }`. Video draws Google",
       "Flow credits from the server's account (Omni Flash 1.2: 3 a second at",
       "720p) and every generation a captcha solve, so never resubmit one",
       "automatically. Every call sends the server's API key",

@@ -1,4 +1,7 @@
-import type { Flow2ApiGenerateContentRequestSchema } from "./zod";
+import type {
+  Flow2ApiChatCompletionRequestSchema,
+  Flow2ApiGenerateContentRequestSchema,
+} from "./zod";
 
 /** HTTP status; 408 for timeout, 499 for caller abort, 500 for transport errors. */
 export class Flow2ApiError extends Error {
@@ -286,8 +289,113 @@ export interface Flow2ApiV1ModelsMethod {
   aliases(signal?: AbortSignal): Promise<Flow2ApiModelAliasList>;
 }
 
+/** A text part, or a reference image (http(s) URL, data: URI, or extend://<mediaId>). */
+export type Flow2ApiChatContentPart =
+  | { type: "text"; text: string }
+  | { type: "image_url"; image_url: { url: string } };
+
+export interface Flow2ApiChatMessage {
+  /** user, assistant or system; the prompt comes from the last message. */
+  role: string;
+  content: string | Flow2ApiChatContentPart[];
+}
+
+export interface Flow2ApiChatCompletionRequest {
+  /** A model from v1.models() or an alias from v1.models.aliases(). */
+  model: string;
+  /** One of messages or contents is required. */
+  messages?: Flow2ApiChatMessage[];
+  /** true answers a server-sent event stream instead of one completion. */
+  stream?: boolean;
+  /** Accepted for OpenAI compatibility; ignored. */
+  temperature?: number;
+  /** Accepted for OpenAI compatibility; ignored. */
+  max_tokens?: number;
+  /** A reference image URL or data: URI, used when the last message has none. */
+  image?: string;
+  /** Accepted by the request model; not read. */
+  video?: string;
+  generationConfig?: Flow2ApiGenerationConfig;
+  /** Gemini-style contents, read when messages is absent. */
+  contents?: Flow2ApiContent[];
+}
+
+export interface Flow2ApiChatCompletion {
+  /** "chatcmpl-<unix seconds>". */
+  id: string;
+  object: "chat.completion";
+  created: number;
+  /** Always "flow2api". */
+  model: string;
+  choices: Array<{
+    index: number;
+    message: {
+      role: "assistant";
+      /**
+       * Markdown: an image as `![Generated Image](<url>)`, a video as an
+       * html `<video src='<url>'>` block, or plain text.
+       */
+      content: string;
+    };
+    finish_reason: string;
+  }>;
+  [key: string]: unknown;
+}
+
+export interface Flow2ApiChatCompletionChunk {
+  id: string;
+  object: "chat.completion.chunk";
+  created: number;
+  model: string;
+  choices: Array<{
+    index: number;
+    delta: {
+      role?: string;
+      /** The media markdown, on the last chunk. */
+      content?: string;
+      /** Progress text, before the media. */
+      reasoning_content?: string;
+    };
+    finish_reason: string | null;
+  }>;
+  [key: string]: unknown;
+}
+
+export interface Flow2ApiV1ChatCompletionsMethod {
+  /**
+   * The OpenAI-compatible face of the generation handler. With stream: true
+   * it resolves to an async iterable of chunks (progress, then the media;
+   * a generation error rejects the iteration with Flow2ApiError); otherwise
+   * to one completion whose message content is the media as markdown. Video
+   * draws Google Flow credits from the server's account and every call a
+   * captcha solve; an abort or timeout stops neither, so never resubmit
+   * automatically.
+   */
+  (
+    req: Flow2ApiChatCompletionRequest & { stream: true },
+    signal?: AbortSignal
+  ): Promise<AsyncIterable<Flow2ApiChatCompletionChunk>>;
+  (
+    req: Flow2ApiChatCompletionRequest & { stream?: false },
+    signal?: AbortSignal
+  ): Promise<Flow2ApiChatCompletion>;
+  /** A request whose stream flag is only known at run time. */
+  (
+    req: Flow2ApiChatCompletionRequest,
+    signal?: AbortSignal
+  ): Promise<
+    Flow2ApiChatCompletion | AsyncIterable<Flow2ApiChatCompletionChunk>
+  >;
+  schema: typeof Flow2ApiChatCompletionRequestSchema;
+}
+
+export interface Flow2ApiV1ChatNamespace {
+  completions: Flow2ApiV1ChatCompletionsMethod;
+}
+
 export interface Flow2ApiV1Namespace {
   models: Flow2ApiV1ModelsMethod;
+  chat: Flow2ApiV1ChatNamespace;
 }
 
 export interface Flow2ApiV1betaModelsGenerateContentMethod {

@@ -130,3 +130,103 @@ export const Flow2ApiGenerateContentRequestSchema = z.object({
   ),
   generationConfig: Flow2ApiGenerationConfigSchema.optional(),
 });
+
+// The ids `GET /v1/models` listed on 2026-12-21; the catalog changes weekly,
+// so any id in Flow2API's grammar (lowercase words, digits, dots and
+// hyphens, e.g. an alias or a fully suffixed internal id) is accepted too.
+const Flow2ApiModelIdAliasSchema = z
+  .string()
+  .regex(
+    /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/,
+    "Expected a listed model or a Flow2API model id (e.g. nano-banana-3)"
+  );
+
+export const Flow2ApiChatModelSchema = z
+  .enum([
+    "nano-banana-3",
+    "gemini-3.1-flash-image",
+    "gemini-3.1-flash-lite-image",
+    "gemini-3.0-pro-image",
+    "gemini-flow-svg",
+    "gemini-flow-layers",
+    "gemini-flow-segments",
+    "omni-1.2-flash",
+    "omni-1.2-flash-extend",
+    "veo-3.1-fast",
+    "veo-3.1-quality",
+    "veo-3.1-lite",
+    "veo-3.1-fast-extend",
+    "veo-3.1-quality-extend",
+    "veo-3.1-lite-extend",
+  ])
+  .or(Flow2ApiModelIdAliasSchema)
+  .describe(
+    "A model from v1.models() or an alias from v1.models.aliases(); generationConfig picks the aspect ratio, size or duration."
+  );
+
+export const Flow2ApiChatContentPartSchema = z.discriminatedUnion("type", [
+  z.object({
+    type: z.literal("text"),
+    text: z.string(),
+  }),
+  z.object({
+    type: z.literal("image_url"),
+    image_url: z.object({
+      url: z
+        .string()
+        .describe(
+          "A reference image as an http(s) URL or a data: URI, or extend://<mediaId> to extend a generated video."
+        ),
+    }),
+  }),
+]);
+
+export const Flow2ApiChatMessageSchema = z.object({
+  role: z
+    .string()
+    .describe(
+      "user, assistant or system; the prompt and images come from the last message."
+    ),
+  content: z.union([z.string(), z.array(Flow2ApiChatContentPartSchema)]),
+});
+
+export const Flow2ApiChatCompletionRequestSchema = z.object({
+  model: Flow2ApiChatModelSchema,
+  messages: z
+    .array(Flow2ApiChatMessageSchema)
+    .min(1)
+    .optional()
+    .describe(
+      "OpenAI-style messages; one of messages or contents is required."
+    ),
+  stream: z
+    .boolean()
+    .optional()
+    .describe(
+      "true answers a server-sent event stream: progress as reasoning_content deltas, then the media as content, then [DONE]."
+    ),
+  temperature: z
+    .number()
+    .optional()
+    .describe("Accepted for OpenAI compatibility; the server ignores it."),
+  max_tokens: z
+    .number()
+    .int()
+    .optional()
+    .describe("Accepted for OpenAI compatibility; the server ignores it."),
+  image: z
+    .string()
+    .optional()
+    .describe(
+      "A reference image URL or data: URI, used when the last message carries none."
+    ),
+  video: z
+    .string()
+    .optional()
+    .describe("Accepted by the request model; the server does not read it."),
+  generationConfig: Flow2ApiGenerationConfigSchema.optional(),
+  contents: z
+    .array(Flow2ApiContentSchema)
+    .optional()
+    .describe("Gemini-style contents, read when messages is absent."),
+});

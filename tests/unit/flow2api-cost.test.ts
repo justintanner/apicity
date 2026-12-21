@@ -21,6 +21,27 @@ describe("flow2api billing", () => {
     ).toBe("prohibitive");
   });
 
+  it("bills chat completions the same way", () => {
+    expect(
+      estimateEndpoint({
+        provider: "flow2api",
+        method: "POST",
+        dotPath: "v1.chat.completions",
+        payload: {
+          model: "nano-banana-3",
+          messages: [{ role: "user", content: "a lake" }],
+        },
+      })
+    ).toMatchObject({
+      status: "unavailable",
+      usd: 0,
+      billing: { kind: "metered", unit: "credits" },
+    });
+    expect(classifyEndpoint("flow2api", "POST", "v1.chat.completions")).toBe(
+      "prohibitive"
+    );
+  });
+
   it("bills the stream route the same way", () => {
     expect(
       estimateEndpoint({

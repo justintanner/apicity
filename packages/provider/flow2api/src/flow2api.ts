@@ -1,8 +1,15 @@
 import { attachExamples } from "./example";
 import { sseDataToIterable } from "./sse";
 import { Flow2ApiError, isFlow2ApiErrorBody } from "./types";
-import { Flow2ApiGenerateContentRequestSchema } from "./zod";
+import {
+  Flow2ApiChatCompletionRequestSchema,
+  Flow2ApiGenerateContentRequestSchema,
+} from "./zod";
 import type {
+  Flow2ApiChatCompletion,
+  Flow2ApiChatCompletionChunk,
+  Flow2ApiChatCompletionRequest,
+  Flow2ApiV1ChatCompletionsMethod,
   Flow2ApiGenerateContentRequest,
   Flow2ApiGenerateContentResponse,
   Flow2ApiGeminiModel,
@@ -42,6 +49,18 @@ function errorText(parsed: unknown, raw: string): string {
       .join("; ");
   }
   return typeof error?.message === "string" ? error.message : raw.slice(0, 200);
+}
+
+// The HTTP status an error event stands for: the OpenAI-style
+// `error.status_code` (as the server reads it), else the Gemini-style
+// numeric `error.code`, else 500.
+function eventStatus(event: unknown): number {
+  const error = (event as { error?: { status_code?: unknown; code?: unknown } })
+    .error;
+  const status = error?.status_code;
+  if (typeof status === "number") return status;
+  if (typeof status === "string" && /^\d+$/.test(status)) return Number(status);
+  return typeof error?.code === "number" ? error.code : 500;
 }
 
 function parseJson(raw: string): unknown {
@@ -196,10 +215,8 @@ export function createFlow2Api(
           const event = parseJson(raw);
           // Skips keep-alive and other non-JSON lines.
           if (event === null || typeof event !== "object") continue;
-          if (isFlow2ApiErrorBody(event)) {
-            const code = (event as { error?: { code?: unknown } }).error?.code;
-            throw httpError(typeof code === "number" ? code : 500, raw);
-          }
+          if (isFlow2ApiErrorBody(event))
+            throw httpError(eventStatus(event), raw);
           yield event as T;
         }
       } catch (error) {
@@ -236,6 +253,29 @@ export function createFlow2Api(
           },
         }
       ),
+      chat: {
+        // POST http://localhost:8000/v1/chat/completions
+        // Docs: https://github.com/justintanner/flow2api/blob/main/README.md
+        completions: Object.assign(
+          async (req: Flow2ApiChatCompletionRequest, signal?: AbortSignal) => {
+            if (req.stream) {
+              return stream<Flow2ApiChatCompletionChunk>(
+                "POST",
+                "/v1/chat/completions",
+                req,
+                signal
+              );
+            }
+            return request<Flow2ApiChatCompletion>(
+              "POST",
+              "/v1/chat/completions",
+              req,
+              signal
+            );
+          },
+          { schema: Flow2ApiChatCompletionRequestSchema }
+        ) as Flow2ApiV1ChatCompletionsMethod,
+      },
     },
     v1beta: {
       // GET http://localhost:8000/v1beta/models

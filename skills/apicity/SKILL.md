@@ -555,7 +555,9 @@ reads one model by bare id (an unknown id is a 404).
 minute): an image comes back as inline base64, a video as a
 `fileData.fileUri` link. `v1beta.models.streamGenerateContent` takes the same
 request and streams progress text, then the media; use it for a call that may
-pass 300 s. Video draws Google Flow credits from the operator's
+pass 300 s. `v1.chat.completions` is the OpenAI-style face of the same
+generation (`model`, `messages`, `generationConfig`); its message content is
+the media as markdown. Video draws Google Flow credits from the operator's
 account and every generation a captcha solve, so run one only when asked and
 never resubmit one automatically.
 

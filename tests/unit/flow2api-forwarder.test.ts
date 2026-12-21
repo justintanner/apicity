@@ -2,6 +2,7 @@ import { createServer, type Server, type ServerResponse } from "node:http";
 import net, { type AddressInfo } from "node:net";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { redactPersistedHarSecrets } from "../harness";
 import {
   flow2ApiForwardTarget,
   scrubFlow2ApiGeneration,
@@ -233,6 +234,30 @@ describe("scrubFlow2ApiGeneration", () => {
       )
     ).toBe(
       "https://storage.googleapis.com/b/o?GoogleAccessId=***&Expires=1 account@example.com"
+    );
+  });
+
+  it("drops a Flow link's Signature before the harness pass, keeping the markdown's closing parenthesis", () => {
+    vi.stubEnv("FLOW2API_BASE_URL", "");
+    const link =
+      "https://flow-content.google/image/" +
+      MEDIA +
+      "?Expires=1797890747&KeyName=labs-flow-prod-cdn-key";
+    const reply = (url: string) =>
+      JSON.stringify({
+        choices: [{ message: { content: `![Generated Image](${url})` } }],
+      });
+    const recording = {
+      response: {
+        content: {
+          text: reply(`${link}&Signature=AbC-_0123456789xyz=`),
+        },
+      },
+    };
+    scrubFlow2ApiGeneration(recording);
+    redactPersistedHarSecrets(recording);
+    expect(recording.response.content.text).toBe(
+      reply(link.replace(MEDIA, "00000000-0000-4000-8000-000000000001"))
     );
   });
 

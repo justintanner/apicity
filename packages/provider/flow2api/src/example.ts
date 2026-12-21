@@ -15,6 +15,26 @@ export interface EndpointExample {
 }
 
 const EXAMPLES: Record<string, EndpointExample> = {
+  "POST v1.chat.completions": {
+    "source": "flow2api/chat-completions-text-to-image",
+    "payload": {
+      "model": "nano-banana-3",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Museum-grade 3D isometric diorama, 45° azimuth 35° elevation… <truncated 691 chars>"
+        }
+      ],
+      "generationConfig": {
+        "imageConfig": {
+          "aspectRatio": "16:9",
+          "imageSize": "1K"
+        }
+      }
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST v1beta.models.generateContent": {
     "source": "flow2api/generate-content-text-to-video",
     "payload": {

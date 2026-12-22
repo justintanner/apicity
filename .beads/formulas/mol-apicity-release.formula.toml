@@ -71,7 +71,7 @@ default = ""
 
 [vars.run_target]
 description = "Gas City run target for release step execution."
-default = "apicity/gc.opus_5p5"
+default = "apicity/gc.opus_5p6"
 
 [vars.publish_via]
 description = 'Who publishes. "token" (default): the box, with the NPM_TOKEN 1Password item. "workflow": the lane pushes stable and dispatches .github/workflows/release.yml, which publishes by npm trusted publishing. The mayor sets it at the pour.'

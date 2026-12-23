@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed `bytedance/seedance-2.6/image-to-video` at list $0.38 / $0.95 / $1.52 per output second at `720p` / `1080p` / `4k` (slug `sd2p6`, display "Seedance 2.6"). The page record, llms.txt and 18 free quotes read 2026-12-23 agree; the last frame, audio and `output_format` add nothing. WaveSpeed was charging 90% of list that day, with no published end date, so the table keeps the list rates. An unpriced resolution such as `480p` fails closed (ac-s77f8c).
+
 - Flow2API `POST v1.chat.completions` is billed like `generateContent`: `metered` in `credits` (tier `prohibitive`) with no USD estimate (ac-348t3v).
 
 - Flow2API `GET v1.models.aliases` is billed `free` (tier `cheap`), like the catalog reads (ac-05y8im).

@@ -3703,4 +3703,26 @@ export const wavespeed: Record<string, ModelPricing> = {
     warn: editedVideoWarn("meta/muse-video-2/video-edit"),
     source: source("meta/muse-video-2/video-edit", "2026-12-18"),
   },
+  // Seedance 2.6 page record on 2026-12-23: base_price and min_price 380000
+  // micros, discount_rate 90, formula_shape 7626b13dbc3be422, price inputs
+  // duration and resolution. Its llms.txt and 18 free quotes the same day
+  // agree on list 0.38 / 0.95 / 1.52 USD per second at 720p / 1080p / 4k for
+  // 4-30 s; an omitted duration is 5 s and an omitted resolution 720p. The
+  // last frame, audio and output_format add nothing. Payable is 90% of list
+  // with no published end date, so the table keeps the list rates.
+  "bytedance/seedance-2.6/image-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: requestedSeconds(5),
+    select: [
+      {
+        name: "resolution",
+        required: true,
+        pick: (p) =>
+          p.resolution === undefined ? "720p" : asString(p.resolution),
+      },
+    ],
+    rates: { "720p": 0.38, "1080p": 0.95, "4k": 1.52 },
+    source: source("bytedance/seedance-2.6/image-to-video", "2026-12-23"),
+  },
 };

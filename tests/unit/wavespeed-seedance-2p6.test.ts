@@ -1,0 +1,182 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it, vi } from "vitest";
+import { z } from "zod";
+
+import { computeEstimate, MODEL_DISPLAY, MODEL_SLUGS } from "@apicity/cost";
+import { createWaveSpeed } from "@apicity/wavespeed";
+
+// Seedance 2.6 on WaveSpeed. Every model is checked against its own evidence
+// fixture: the published schema, the page's price record and the free quotes
+// (POST /api/v3/model/price) read the same day.
+interface Property {
+  type: string;
+  enum?: string[];
+  default?: unknown;
+  minimum?: number;
+  maximum?: number;
+  maxItems?: number;
+}
+interface Quote {
+  case: string;
+  inputs: Record<string, unknown>;
+  inputDurationSeconds?: number;
+}
+interface Evidence {
+  model: string;
+  request_schema: {
+    required: string[];
+    additionalProperties: boolean;
+    properties: Record<string, Property>;
+    "x-order-properties": string[];
+  };
+  page: { base_price: number; discount_rate: number };
+  llmsPricing: string;
+  quotes: (Quote & { price: number; discounted_price: number })[];
+  unvalidated: Quote[];
+  rejected: (Quote & { status: number; message: string })[];
+}
+
+const requests: { url: string; init: RequestInit }[] = [];
+const fetchStub = vi.fn(async (url: string, init: RequestInit) => {
+  requests.push({ url, init });
+  return new Response(
+    JSON.stringify({ code: 200, message: "success", data: { id: "p1" } }),
+    { status: 200, headers: { "content-type": "application/json" } }
+  );
+});
+const { bytedance } = createWaveSpeed({
+  apiKey: "ws-key",
+  fetch: fetchStub as unknown as typeof fetch,
+}).api.v3;
+
+const LEAVES = [
+  {
+    model: "bytedance/seedance-2.6/image-to-video",
+    endpoint: bytedance.seedance2p6.imageToVideo,
+    asOf: "2026-12-23",
+    slug: "sd2p6",
+    display: "Seedance 2.6",
+    // Bodies the free quote priced although the published schema forbids them.
+    refusedLocally: [
+      "output_format webm",
+      "no prompt",
+      "no image",
+      "empty body",
+    ],
+  },
+] as const;
+
+const estimate = (
+  endpoint: string,
+  payload: Record<string, unknown>,
+  inputDurationSeconds?: number
+) =>
+  computeEstimate({
+    provider: "wavespeed",
+    endpoint,
+    payload,
+    costHints: { inputDurationSeconds },
+  });
+
+describe.each(LEAVES)(
+  "wavespeed $model",
+  ({ model, endpoint, asOf, slug, display, refusedLocally }) => {
+    const evidence = JSON.parse(
+      readFileSync(
+        `tests/fixtures/wavespeed-evidence/${model.replaceAll("/", "-")}-${asOf}.json`,
+        "utf8"
+      )
+    ) as Evidence;
+    const catalog = evidence.request_schema;
+    const { schema } = endpoint;
+    const recorded = evidence.quotes[0]!;
+
+    it("publishes WaveSpeed's fields, order, bounds and defaults", () => {
+      const json = z.toJSONSchema(schema) as unknown as {
+        required: string[];
+        properties: Record<string, Property>;
+      };
+      expect(evidence.model).toBe(model);
+      expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+      expect([...json.required].sort()).toEqual([...catalog.required].sort());
+      for (const [name, field] of Object.entries(catalog.properties)) {
+        const local = json.properties[name]!;
+        for (const key of [
+          "type",
+          "enum",
+          "minimum",
+          "maximum",
+          "maxItems",
+        ] as const)
+          expect(local[key], `${name}.${key}`).toEqual(field[key]);
+        if (field.default !== undefined)
+          expect(
+            (schema.shape as Record<string, z.ZodType>)[name]?.description
+          ).toContain(`WaveSpeed default: \`${String(field.default)}\``);
+      }
+    });
+
+    it("accepts what WaveSpeed quoted and refuses what it refused", () => {
+      for (const quote of evidence.quotes)
+        expect(schema.safeParse(quote.inputs).success, quote.case).toBe(true);
+      expect(evidence.rejected.length).toBeGreaterThan(0);
+      for (const quote of evidence.rejected)
+        expect(schema.safeParse(quote.inputs).success, quote.case).toBe(false);
+      expect(
+        evidence.unvalidated
+          .filter(({ inputs }) => !schema.safeParse(inputs).success)
+          .map((quote) => quote.case)
+      ).toEqual(refusedLocally);
+    });
+
+    it("posts the recorded payload to the model's submit URL", async () => {
+      requests.length = 0;
+      await (
+        endpoint as unknown as (
+          body: Record<string, unknown>
+        ) => Promise<unknown>
+      )(recorded.inputs);
+
+      expect(requests).toHaveLength(1);
+      expect(requests[0]?.init.method).toBe("POST");
+      expect(requests[0]?.url).toBe(`https://api.wavespeed.ai/api/v3/${model}`);
+      expect(JSON.parse(String(requests[0]?.init.body))).toEqual(
+        recorded.inputs
+      );
+    });
+
+    it("prices every quote at its list price", () => {
+      for (const quote of evidence.quotes) {
+        const result = estimate(
+          model,
+          quote.inputs,
+          quote.inputDurationSeconds
+        );
+        expect(result.warnings, quote.case).toEqual([]);
+        expect(result.usd, quote.case).toBeCloseTo(quote.price, 9);
+        // The promotion is not in the table.
+        expect(quote.discounted_price).toBeCloseTo(
+          (quote.price * evidence.page.discount_rate) / 100,
+          9
+        );
+      }
+    });
+
+    it("fails closed on a resolution WaveSpeed does not price", () => {
+      for (const resolution of ["480p", "2k", 720]) {
+        const result = estimate(
+          model,
+          { ...recorded.inputs, resolution },
+          recorded.inputDurationSeconds
+        );
+        expect(result.usd, String(resolution)).toBe(0);
+        expect(result.warnings, String(resolution)).not.toEqual([]);
+      }
+    });
+
+    it("names the model", () => {
+      expect(MODEL_SLUGS.wavespeed[model]).toBe(slug);
+      expect(MODEL_DISPLAY.wavespeed[model]).toBe(display);
+    });
+  }
+);

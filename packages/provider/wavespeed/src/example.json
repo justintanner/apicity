@@ -683,6 +683,17 @@
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.bytedance.seedance2p6Flash.videoEdit": {
+    "source": "wavespeed/bytedance-seedance-2-6-flash-video-edit",
+    "payload": {
+      "prompt": "Make the video look like a watercolor painting; keep the cat's motion the same.",
+      "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+      "resolution": "720p",
+      "generate_audio": false
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.bytedance.seedreamV5p5": {
     "source": "wavespeed/bytedance-seedream-v5-5",
     "payload": {

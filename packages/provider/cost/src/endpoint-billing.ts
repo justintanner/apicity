@@ -683,6 +683,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "fal",
     {
       kind: "metered",
+      unit: "seconds",
+      source: {
+        url: "https://fal.ai/models/kling/v4.5-preview/reference-to-video",
+        asOf: "2026-12-23",
+      },
+    },
+    ["POST kling.v4p5Preview.referenceToVideo"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
       unit: "images",
       source: {
         url: "https://fal.ai/models/blackforestlabs/flux-3/text-to-image",

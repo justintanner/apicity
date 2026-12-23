@@ -93,6 +93,9 @@ export type {
   FalKlingV4ReferenceToVideoRequest,
   FalKlingV4ReferenceToVideoRequestInput,
   FalKlingV4ReferenceToVideoParsedRequest,
+  FalKlingV4p5PreviewReferenceToVideoRequest,
+  FalKlingV4p5PreviewReferenceToVideoRequestInput,
+  FalKlingV4p5PreviewReferenceToVideoParsedRequest,
   FalKlingV4FlashImageToVideoRequest,
   FalKlingV4FlashImageToVideoRequestInput,
   FalKlingV4FlashImageToVideoParsedRequest,
@@ -1164,6 +1167,7 @@ import type {
   FalHeygenV2VideoAgentRequest,
   FalKlingV4VideoToVideoEditRequest,
   FalKlingV4ReferenceToVideoRequest,
+  FalKlingV4p5PreviewReferenceToVideoRequest,
   FalKlingV4FlashImageToVideoRequest,
   FalKlingV4FlashTextToVideoRequest,
   FalKlingV4FlashReferenceToVideoRequest,
@@ -9301,6 +9305,7 @@ export interface FalRunKlingV4Namespace {
 }
 export interface FalRunKlingNamespace {
   v4: FalRunKlingV4Namespace;
+  v4p5Preview: FalRunKlingV4p5PreviewNamespace;
 }
 export interface FalRunNamespace {
   kling: FalRunKlingNamespace;
@@ -9456,6 +9461,29 @@ export interface FalRunKlingV4VideoToVideoNamespace {
 }
 export interface FalRunKlingV4Namespace {
   videoToVideo: FalRunKlingV4VideoToVideoNamespace;
+}
+
+export interface FalKlingV4p5PreviewReferenceToVideoResponse {
+  /** The generated video. */
+  video: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+  };
+  /** Set for 480p drafts: pass it to /v4.5-preview/draft-to-video for the 1080p version. */
+  draft_id?: string | null;
+  /** Unix time in milliseconds after which the draft can no longer be converted. */
+  draft_expires_at?: number | null;
+}
+
+export interface FalRunKlingV4p5PreviewNamespace {
+  referenceToVideo: ((
+    params: FalKlingV4p5PreviewReferenceToVideoRequest,
+    signal?: AbortSignal
+  ) => Promise<FalKlingV4p5PreviewReferenceToVideoResponse>) & {
+    schema: ApicitySchema<FalKlingV4p5PreviewReferenceToVideoRequest>;
+  };
 }
 
 export interface FalHeygenV2VideoAgentResponse {

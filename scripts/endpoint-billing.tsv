@@ -702,6 +702,7 @@ fal	kling.v4.referenceToVideo	POST	metered	seconds		https://api.fal.ai/v1/models
 fal	kling.v4.textToImage	POST	metered	images		https://fal.ai/models/kling/v4/text-to-image	2026-12-04
 fal	kling.v4.textToVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	kling.v4.videoToVideo.edit	POST	metered	seconds		https://fal.ai/models/kling/v4/video-to-video/edit	2026-11-27
+fal	kling.v4p5Preview.referenceToVideo	POST	metered	seconds		https://fal.ai/models/kling/v4.5-preview/reference-to-video	2026-12-23
 fal	klingVideo.o3.pro.imageToVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	klingVideo.o3.pro.referenceToVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	klingVideo.o3.pro.textToVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04

@@ -3537,6 +3537,48 @@ export const fal: Record<string, ModelPricing> = {
   "kling/v4/image-to-video": klingV4Video("image-to-video"),
   "kling/v4/text-to-video": klingV4Video("text-to-video"),
   "kling/v4/video-to-video/edit": klingV4Video("video-to-video/edit"),
+  // Kling 4.5 Preview Reference to Video (card and pricing API read
+  // 2026-12-23): $0.066/s at 480p (Draft Mode) and $0.246/s at 1080p
+  // (default). Duration is an integer 3-45 (default 10), or null to derive
+  // length from the prompt (defaulting to 30 s when unrecognized), which
+  // requires costHints.durationSeconds to estimate.
+  "kling/v4.5-preview/reference-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (p, hints) => {
+      if (p.duration === undefined) return 10;
+      if (p.duration === null) return hintSeconds(hints);
+      const n = asNumber(p.duration);
+      return n !== undefined && Number.isInteger(n) && n >= 3 && n <= 45
+        ? n
+        : undefined;
+    },
+    select: [
+      {
+        name: "resolution",
+        required: true,
+        pick: ({ resolution = "1080p" }) => asString(resolution),
+      },
+    ],
+    rates: { "480p": 0.066, "1080p": 0.246 },
+    warn: (p, hints) => {
+      if (p.duration === null && hintSeconds(hints) === undefined) {
+        return [
+          "fal 'kling/v4.5-preview/reference-to-video': duration null lets the model derive length from the prompt (defaulting to 30 s); pass the billed length in costHints.durationSeconds.",
+        ];
+      }
+      if (p.duration !== undefined && p.duration !== null) {
+        const n = asNumber(p.duration);
+        if (n === undefined || !Number.isInteger(n) || n < 3 || n > 45) {
+          return [
+            "fal 'kling/v4.5-preview/reference-to-video': duration must be an integer from 3 to 45 seconds or null.",
+          ];
+        }
+      }
+      return [];
+    },
+    source: source("kling/v4.5-preview/reference-to-video", "2026-12-23"),
+  },
   // HeyGen Video list rates, per second (cards read 2026-12-09). Text- and
   // image-to-video: $0.02 at 480p, $0.035 at 768p and $0.075 at 1080p and 2K.
   // Reference-to-video: $0.025, $0.05, $0.08 and $0.095. The 2026-11-04 cards

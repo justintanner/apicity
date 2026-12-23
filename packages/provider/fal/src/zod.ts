@@ -21549,6 +21549,66 @@ export type FalKlingV4ReferenceToVideoParsedRequest = z.output<
   typeof FalKlingV4ReferenceToVideoRequestSchema
 >;
 
+// Pinned to the live queue OpenAPI read on 2026-12-23
+// (sha256 f0f6659f85bb40668a57ab1b639ece67e28270502c9e0362cbd3e9878cf98f8d).
+// Field order follows x-fal-order-properties. Free 422 probes on 2026-12-23
+// confirmed required prompt (1-52,000 chars) and image_urls (1-9 HTTPS URLs or
+// Data URIs), duration integer 3-45 or null, resolution 480p/1080p,
+// aspect_ratio enum, and boolean enable_safety_checker.
+// Docs: https://fal.ai/models/kling/v4.5-preview/reference-to-video/api
+export const FalKlingV4p5PreviewReferenceToVideoRequestSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .max(52000)
+    .describe(
+      "Text prompt describing the scene, action, camera movement, and the role of each reference image. Refer to entries in image_urls as @Image1, @Image2, etc. (or @image_1, @image_2; 1-indexed). English characters / 52000 + other characters / 22000 must not exceed 1."
+    ),
+  image_urls: z
+    .array(KlingV4MediaUrlSchema)
+    .min(1)
+    .max(9)
+    .describe(
+      "1 to 9 reference images (characters, props, settings, products). At least 300 px per side, up to 30 MB each, aspect ratio between 2:5 and 5:2. Refer to them in the prompt as @Image1, @Image2, etc."
+    ),
+  duration: z
+    .number()
+    .int()
+    .min(3)
+    .max(45)
+    .nullable()
+    .default(10)
+    .describe(
+      "Video duration in seconds (3-45). Set to null to recognize duration from the prompt (defaults to 30 seconds if none is recognized)."
+    ),
+  resolution: z
+    .enum(["480p", "1080p"])
+    .default("1080p")
+    .describe(
+      "Output resolution. 480p is Draft Mode: a cheaper preview whose draft_id converts to 1080p with /v4.5-preview/draft-to-video before draft_expires_at."
+    ),
+  aspect_ratio: z
+    .enum(["auto", "16:9", "9:16", "1:1", "4:3", "3:4", "21:9"])
+    .default("auto")
+    .describe(
+      "Aspect ratio of the generated video. Use 'auto' to recognize the aspect ratio from the prompt (defaults to 16:9 if none is recognized)."
+    ),
+  enable_safety_checker: z
+    .boolean()
+    .default(true)
+    .describe(
+      "Disabling safety checks requires account authorization; unauthorized requests are always checked."
+    ),
+});
+export type FalKlingV4p5PreviewReferenceToVideoRequest = z.input<
+  typeof FalKlingV4p5PreviewReferenceToVideoRequestSchema
+>;
+export type FalKlingV4p5PreviewReferenceToVideoRequestInput =
+  FalKlingV4p5PreviewReferenceToVideoRequest;
+export type FalKlingV4p5PreviewReferenceToVideoParsedRequest = z.output<
+  typeof FalKlingV4p5PreviewReferenceToVideoRequestSchema
+>;
+
 const KlingV4FlashReferenceImageSchema =
   FalKlingV4ImageToVideoRequestSchema.shape.start_image_url.describe(
     "Reference image up to 30 MB, at least 300 px on both axes, with aspect ratio 0.4–2.5."
@@ -23317,6 +23377,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "fal-ai/heygen/v2/video-agent": FalHeygenV2VideoAgentRequestSchema,
   "kling/v4/video-to-video/edit": FalKlingV4VideoToVideoEditRequestSchema,
   "kling/v4/reference-to-video": FalKlingV4ReferenceToVideoRequestSchema,
+  "kling/v4.5-preview/reference-to-video":
+    FalKlingV4p5PreviewReferenceToVideoRequestSchema,
   "kling/v4/long-image": FalKlingV4LongImageRequestSchema,
   "kling/v4/image-to-image": FalKlingV4ImageToImageRequestSchema,
   "kling/v4/text-to-image": FalKlingV4TextToImageRequestSchema,

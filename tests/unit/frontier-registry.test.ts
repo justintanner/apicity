@@ -176,15 +176,16 @@ const I2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
  * Elos keep source order, the t2v model first.
  */
 const R2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Muse Video 2 (720p)", "Meta", 1262],
-  [2, "PixVerse V7", "PixVerse", 1208],
-  [3, "HappyWan", "Alibaba", 1197],
-  [4, "Wan 3.0", "Alibaba", 1168],
-  [5, "MiniMax H3 (768p)", "MiniMax", 1162],
-  [6, "Dreamina Seedance 2.5", "ByteDance Seed", 1158],
-  [7, "Hyperflow H3", "Video Rebirth", 1157],
-  [8, "MAGI-2", "Sand.ai", 1156],
-  [9, "Dreamina Seedance 2.0", "ByteDance Seed", 1139],
+  [1, "Kling 4.5 Preview", "KlingAI", 1269],
+  [2, "Muse Video 2 (720p)", "Meta", 1262],
+  [3, "PixVerse V7", "PixVerse", 1208],
+  [4, "HappyWan", "Alibaba", 1197],
+  [5, "Wan 3.0", "Alibaba", 1168],
+  [6, "MiniMax H3 (768p)", "MiniMax", 1162],
+  [7, "Dreamina Seedance 2.5", "ByteDance Seed", 1158],
+  [8, "Hyperflow H3", "Video Rebirth", 1157],
+  [9, "MAGI-2", "Sand.ai", 1156],
+  [10, "Dreamina Seedance 2.0", "ByteDance Seed", 1139],
 ];
 const I2V_UNMAPPED = ["Bach 1.0 Pro", "Utopai X", "Boreal-H3"];
 
@@ -2167,16 +2168,16 @@ describe("frontier video snapshots", () => {
       );
 
     // Hyperflow H3 (1157) ahead of Dreamina Seedance 2.5 (1158).
-    const swapped = [entries[6], entries[5], ...entries.slice(7)];
+    const swapped = [entries[7], entries[6], ...entries.slice(8)];
     expect(
-      problemsFor([...entries.slice(0, 5), ...swapped]).some((problem) =>
+      problemsFor([...entries.slice(0, 6), ...swapped]).some((problem) =>
         problem.includes("best Elo down")
       )
     ).toBe(true);
     // Equal Elos keep source order. No two live models tie, so lower
     // Hyperflow H3 (1157, t2v) to MAGI-2's 1156 (i2v): the t2v model still
     // comes first, and MAGI-2 ahead of Hyperflow H3 is refused.
-    expect(entries.slice(6, 8).map((entry) => entry.model)).toEqual([
+    expect(entries.slice(7, 9).map((entry) => entry.model)).toEqual([
       "Hyperflow H3",
       "MAGI-2",
     ]);
@@ -2187,11 +2188,11 @@ describe("frontier video snapshots", () => {
       ...source,
       entries: source.entries.map(tie),
     }));
-    expect(tied.slice(6, 8).map((entry) => entry.elo)).toEqual([1156, 1156]);
+    expect(tied.slice(7, 9).map((entry) => entry.elo)).toEqual([1156, 1156]);
     expect(problemsFor(tied, r2v.endpointMap, tiedSources)).toEqual([]);
     expect(
       problemsFor(
-        [...tied.slice(0, 6), tied[7], tied[6], ...tied.slice(8)],
+        [...tied.slice(0, 7), tied[8], tied[7], ...tied.slice(9)],
         r2v.endpointMap,
         tiedSources
       ).some((problem) => problem.includes("best Elo down"))

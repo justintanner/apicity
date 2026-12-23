@@ -199,10 +199,13 @@ export type {
   FalBytedanceSeedance2p6ImageToVideoParsedRequest,
   FalBytedanceSeedance2p6ReferenceToVideoRequest,
   FalBytedanceSeedance2p6TextToVideoRequest,
+  FalBytedanceSeedance2p6FlashImageToVideoRequest,
   FalBytedanceSeedance2p6ReferenceToVideoRequestInput,
   FalBytedanceSeedance2p6TextToVideoRequestInput,
+  FalBytedanceSeedance2p6FlashImageToVideoRequestInput,
   FalBytedanceSeedance2p6ReferenceToVideoParsedRequest,
   FalBytedanceSeedance2p6TextToVideoParsedRequest,
+  FalBytedanceSeedance2p6FlashImageToVideoParsedRequest,
   FalBytedanceSeedance2p5UsTextToVideoRequest,
   FalBytedanceSeedance2p5UsReferenceToVideoRequestInput,
   FalBytedanceSeedance2p5UsImageToVideoRequestInput,
@@ -1190,6 +1193,7 @@ import type {
   FalBytedanceSeedance2p6ImageToVideoRequest,
   FalBytedanceSeedance2p6ReferenceToVideoRequest,
   FalBytedanceSeedance2p6TextToVideoRequest,
+  FalBytedanceSeedance2p6FlashImageToVideoRequest,
   FalBytedanceSeedance2p5UsTextToVideoRequest,
   FalBytedanceSeedance2p0UsReferenceToVideoRequest,
   FalBytedanceSeedance2p0UsImageToVideoRequest,
@@ -8643,7 +8647,18 @@ export type FalBytedanceSeedance2p6ReferenceToVideoResponse =
   FalBytedanceSeedance2p6ImageToVideoResponse;
 export type FalBytedanceSeedance2p6TextToVideoResponse =
   FalBytedanceSeedance2p6ImageToVideoResponse;
+export type FalBytedanceSeedance2p6FlashImageToVideoResponse =
+  FalBytedanceSeedance2p6ImageToVideoResponse;
+export interface FalRunBytedanceSeedance2p6FlashNamespace {
+  imageToVideo: ((
+    params: FalBytedanceSeedance2p6FlashImageToVideoRequest,
+    signal?: AbortSignal
+  ) => Promise<FalBytedanceSeedance2p6FlashImageToVideoResponse>) & {
+    schema: ApicitySchema<FalBytedanceSeedance2p6FlashImageToVideoRequest>;
+  };
+}
 export interface FalRunBytedanceSeedance2p6Namespace {
+  flash: FalRunBytedanceSeedance2p6FlashNamespace;
   imageToVideo: ((
     params: FalBytedanceSeedance2p6ImageToVideoRequest,
     signal?: AbortSignal

@@ -3250,6 +3250,11 @@ const SEEDANCE_2P6_RATES = {
   "1080p": 0.0256 / 1000,
   "4k": 0.0104 / 1000,
 };
+// Seedance 2.6 Flash, from its own card. 1080p is the cheaper rate per token.
+const SEEDANCE_2P6_FLASH_RATES = {
+  "720p": 0.0094 / 1000,
+  "1080p": 0.0084 / 1000,
+};
 
 function klingV4FlashVideo(operation: string): ModelPricing {
   return perSecondTiered(
@@ -5491,6 +5496,16 @@ export const fal: Record<string, ModelPricing> = {
     sizes: SEEDANCE_2P6_SIZES,
     maxSeconds: 30,
     rates: SEEDANCE_2P6_RATES,
+    asOf: "2026-12-23",
+  }),
+  // 2.6 Flash image-to-video follows the input image, like 2.6. The recorded
+  // 4 s 720p call on cat1.jpg billed the same 87.85 units, $0.82579.
+  "bytedance/seedance-2.6/flash/image-to-video": seedance({
+    endpointId: "bytedance/seedance-2.6/flash/image-to-video",
+    sizes: {},
+    maxSeconds: 30,
+    rates: SEEDANCE_2P6_FLASH_RATES,
+    operation: "adaptiveImage",
     asOf: "2026-12-23",
   }),
 

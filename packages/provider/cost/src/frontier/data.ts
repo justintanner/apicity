@@ -2255,7 +2255,13 @@ export const FRONTIER = {
         model: "MAI-Transcribe-2",
         creator: "Microsoft AI",
         score: 1.97,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "fal",
+            dotPath: "microsoft.maiTranscribe2.speechToText",
+            pricingKey: "microsoft/mai-transcribe-2/speech-to-text",
+          },
+        ],
       },
       {
         rank: 7,

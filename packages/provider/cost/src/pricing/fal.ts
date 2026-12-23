@@ -4881,6 +4881,20 @@ export const fal: Record<string, ModelPricing> = {
     audioAsOf
   ),
 
+  // Audio — MAI-Transcribe-2 bills $0.10 per hour of input audio ($0.10 / 3600
+  // USD/s), billed per second (card read 2026-12-23; pricing API reports
+  // unit_price 1, unit "units"). The request carries the audio only as a URL,
+  // so callers pass the known input length via costHints.durationSeconds and
+  // omission fails closed. The recorded 5.95 s dialog.mp3 call billed
+  // x-fal-billable-units 0.0002 ($0.0002, matching 5.95 * 0.10 / 3600 =
+  // $0.0001653 rounded to $0.0001; wallet 1.627373609 -> 1.627173609 USD).
+  "microsoft/mai-transcribe-2/speech-to-text": perSecond(
+    "microsoft/mai-transcribe-2/speech-to-text",
+    0.1 / 3600,
+    hintedSeconds,
+    "2026-12-23"
+  ),
+
   // Image — Flux (area-priced). Each card says images are billed by rounding
   // up to the nearest megapixel.
   "fal-ai/flux/dev": perMegapixel(

@@ -2671,6 +2671,14 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST microsoft.maiTranscribe2.speechToText": {
+    "source": "fal/microsoft-mai-transcribe-2-speech-to-text",
+    "payload": {
+      "audio_url": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST minimax.h3.flf2v.trainer": {
     "source": "fal/minimax-h3-flf2v-trainer",
     "payload": {

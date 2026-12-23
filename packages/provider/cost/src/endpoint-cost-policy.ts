@@ -498,6 +498,17 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     match: {
       provider: "fal",
       method: "POST",
+      dotPath: "microsoft.maiTranscribe2.speechToText",
+    },
+    tier: "expensive",
+    rationale:
+      "Speech-to-text lists at $0.10 per hour of input audio, billed per second up to 2 hours ($0.20 max)",
+  },
+
+  {
+    match: {
+      provider: "fal",
+      method: "POST",
       dotPath: "bytedance.seedream.v5p5.textToImage",
     },
     tier: "expensive",

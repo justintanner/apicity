@@ -23,7 +23,13 @@
   "MAI-Transcribe-2.5": [],
   "Xing Audio ASR": [],
   "Voxtral Small Transcribe 3": [],
-  "MAI-Transcribe-2": [],
+  "MAI-Transcribe-2": [
+    {
+      "provider": "fal",
+      "dotPath": "microsoft.maiTranscribe2.speechToText",
+      "pricingKey": "microsoft/mai-transcribe-2/speech-to-text"
+    }
+  ],
   "Zoom Scribe V2.1 Pro": [],
   "Voxtral Mini Transcribe 3": [],
   "Scribe v2": [

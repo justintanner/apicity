@@ -76,7 +76,7 @@ describe("apicity frontier", () => {
       expect(line).toMatch(/\selo$/);
     }
     expect(table).toMatch(
-      /^stt\s+speech-to-text\s+AA-WER v2\.2\s+2026-12-18\s+4\/10\s+wer \(%\)$/m
+      /^stt\s+speech-to-text\s+AA-WER v2\.2\s+2026-12-18\s+5\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
       /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+2026-12-18\s+5\/10\s+wer \(%\)$/m
@@ -116,7 +116,7 @@ describe("apicity frontier", () => {
       metric: { key: "elo", label: "Elo", higherIsBetter: true },
     });
     expect(envelope.data.find((row) => row.type === "stt")).toMatchObject({
-      models: "4/10",
+      models: "5/10",
       metric: {
         key: "wer",
         label: "WER (%)",
@@ -175,6 +175,9 @@ describe("apicity frontier", () => {
       /^2\s+Scribe v3\s+1\.87%\s+wavespeed\s+api\.v3\.elevenlabs\.scribeV3\s+-\s+0\.0001666667-0\.0002 USD\/s\s+no$/m
     );
     expect(table).toMatch(
+      /^6\s+MAI-Transcribe-2\s+1\.97%\s+fal\s+microsoft\.maiTranscribe2\.speechToText\s+-\s+0\.0000277778 USD\/s\s+no$/m
+    );
+    expect(table).toMatch(
       /^9\s+Scribe v2\s+2\.11%\s+elevenlabs\s+v1\.speechToText\s+scribe_v2\s+0\.0000555556 USD\/s\s+no$/m
     );
     expect(table).toMatch(
@@ -187,7 +190,7 @@ describe("apicity frontier", () => {
       /^10\s+Gemini Transcribe 1\s+2\.14%\s+google\s+v1\.projects\.locations\.publishers\.google\.models\.generateContent\s+gemini-transcribe-1\s+-\s+no$/m
     );
     expect(table).toContain(
-      "not yet in apicity: MAI-Transcribe-2.5, Xing Audio ASR, Voxtral Small Transcribe 3, MAI-Transcribe-2, Zoom Scribe V2.1 Pro, Voxtral Mini Transcribe 3"
+      "not yet in apicity: MAI-Transcribe-2.5, Xing Audio ASR, Voxtral Small Transcribe 3, Zoom Scribe V2.1 Pro, Voxtral Mini Transcribe 3"
     );
 
     const json = capture();
@@ -213,7 +216,7 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(7);
+    expect(envelope.data).toHaveLength(8);
     for (const row of envelope.data) {
       expect(row.metric).toBe("wer");
       expect(row).not.toHaveProperty("elo");
@@ -255,6 +258,19 @@ describe("apicity frontier", () => {
       }),
     });
     expect(envelope.data[3]).toMatchObject({
+      rank: 6,
+      model: "MAI-Transcribe-2",
+      score: 1.97,
+      provider: "fal",
+      dotPath: "microsoft.maiTranscribe2.speechToText",
+      modelId: "-",
+      price: expect.objectContaining({
+        unit: "seconds",
+        min: 0.0000277778,
+        max: 0.0000277778,
+      }),
+    });
+    expect(envelope.data[4]).toMatchObject({
       rank: 9,
       model: "Scribe v2",
       score: 2.11,
@@ -263,7 +279,7 @@ describe("apicity frontier", () => {
       modelId: "scribe_v2",
       price: expect.objectContaining({ unit: "seconds" }),
     });
-    expect(envelope.data[4]).toMatchObject({
+    expect(envelope.data[5]).toMatchObject({
       rank: 9,
       model: "Scribe v2",
       score: 2.11,
@@ -272,7 +288,7 @@ describe("apicity frontier", () => {
       modelId: "-",
       price: expect.objectContaining({ unit: "seconds" }),
     });
-    expect(envelope.data[5]).toMatchObject({
+    expect(envelope.data[6]).toMatchObject({
       rank: 9,
       model: "Scribe v2",
       score: 2.11,
@@ -285,7 +301,7 @@ describe("apicity frontier", () => {
         max: 0.0002,
       }),
     });
-    expect(envelope.data[6]).toMatchObject({
+    expect(envelope.data[7]).toMatchObject({
       rank: 10,
       model: "Gemini Transcribe 1",
       score: 2.14,

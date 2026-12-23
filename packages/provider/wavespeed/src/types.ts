@@ -62,6 +62,7 @@ import type {
   WaveSpeedBytedanceSeedance2p6ImageToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p6ReferenceToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p6VideoEditRequestSchema,
+  WaveSpeedBytedanceSeedance2p6VideoExtendRequestSchema,
   WaveSpeedBytedanceSeedreamV5p5RequestSchema,
   WaveSpeedBytedanceSeedreamV5p5EditRequestSchema,
   WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequestSchema,
@@ -1029,10 +1030,23 @@ export interface WaveSpeedBytedanceSeedance2p6VideoEditMethod {
   ): Promise<WaveSpeedPredictionResponse>;
   schema: typeof WaveSpeedBytedanceSeedance2p6VideoEditRequestSchema;
 }
+export type WaveSpeedBytedanceSeedance2p6VideoExtendRequest = z.input<
+  typeof WaveSpeedBytedanceSeedance2p6VideoExtendRequestSchema
+>;
+
+/** A model submit answers at once; poll `api.v3.predictions.result`. */
+export interface WaveSpeedBytedanceSeedance2p6VideoExtendMethod {
+  (
+    request: WaveSpeedBytedanceSeedance2p6VideoExtendRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedBytedanceSeedance2p6VideoExtendRequestSchema;
+}
 export interface WaveSpeedBytedanceSeedance2p6Namespace {
   imageToVideo: WaveSpeedBytedanceSeedance2p6ImageToVideoMethod;
   referenceToVideo: WaveSpeedBytedanceSeedance2p6ReferenceToVideoMethod;
   videoEdit: WaveSpeedBytedanceSeedance2p6VideoEditMethod;
+  videoExtend: WaveSpeedBytedanceSeedance2p6VideoExtendMethod;
 }
 export type WaveSpeedBytedanceSeedance2p6FlashImageToVideoRequest = z.input<
   typeof WaveSpeedBytedanceSeedance2p6FlashImageToVideoRequestSchema

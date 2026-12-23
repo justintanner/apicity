@@ -143,6 +143,15 @@ const LEAVES = [
       "6 reference_audios (over maxItems)",
     ],
   },
+  {
+    model: "bytedance/seedance-2.6/video-extend",
+    endpoint: bytedance.seedance2p6.videoExtend,
+    asOf: "2026-12-23",
+    slug: "sd2p6",
+    display: "Seedance 2.6 Extend",
+    billsInput: true,
+    refusedLocally: ["no prompt", "no video", "empty body"],
+  },
 ] as const;
 
 const estimate = (
@@ -285,8 +294,14 @@ describe.each([
     asOf: "2026-12-23",
     resolutions: ["720p", "1080p"],
   },
-])("wavespeed $model with reference videos", ({ model, asOf, resolutions }) => {
+  {
+    model: "bytedance/seedance-2.6/video-extend",
+    asOf: "2026-12-23",
+    resolutions: ["720p", "1080p", "4k"],
+  },
+])("wavespeed $model with input video", ({ model, asOf, resolutions }) => {
   const clip = "https://example.com/clip.mp4";
+  const extend = model.endsWith("/video-extend");
   const { llmsPricing } = JSON.parse(
     readFileSync(
       `tests/fixtures/wavespeed-evidence/${model.replaceAll("/", "-")}-${asOf}.json`,
@@ -294,7 +309,7 @@ describe.each([
     )
   ) as Evidence;
 
-  it("matches every list price in the llms.txt reference table", () => {
+  it("matches every list price in the llms.txt input table", () => {
     // Rows read "| 2 s + 5 s | ~~$list~~ $payable | …" per resolution.
     const rows = [...llmsPricing.matchAll(/^\| (\d+) s \+ (\d+) s \|(.+)$/gm)];
     expect(rows).toHaveLength(6);
@@ -308,7 +323,7 @@ describe.each([
           model,
           {
             prompt: "p",
-            reference_videos: [clip],
+            ...(extend ? { video: clip } : { reference_videos: [clip] }),
             resolution,
             duration: Number(duration),
           },
@@ -322,20 +337,22 @@ describe.each([
     }
   });
 
-  it("counts at least 2 s for each reference clip", () => {
-    const at = (clips: number, seconds: number) =>
-      estimate(
-        model,
-        {
-          prompt: "p",
-          reference_videos: Array<string>(clips).fill(clip),
-          duration: 4,
-        },
-        seconds
-      ).usd;
-    expect(at(1, 1)).toBe(at(1, 3)); // 4 s of output bills 3 s of input.
-    expect(at(4, 4)).toBe(at(1, 8));
-  });
+  // An extension takes one source, so only reference lists have clips to count.
+  if (!extend)
+    it("counts at least 2 s for each reference clip", () => {
+      const at = (clips: number, seconds: number) =>
+        estimate(
+          model,
+          {
+            prompt: "p",
+            reference_videos: Array<string>(clips).fill(clip),
+            duration: 4,
+          },
+          seconds
+        ).usd;
+      expect(at(1, 1)).toBe(at(1, 3)); // 4 s of output bills 3 s of input.
+      expect(at(4, 4)).toBe(at(1, 8));
+    });
 });
 
 describe.each([

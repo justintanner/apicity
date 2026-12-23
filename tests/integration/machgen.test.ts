@@ -102,6 +102,14 @@ const seedanceFlashEvidence = JSON.parse(
   >;
 };
 
+// Seedance-2.6 from this account's model list and 400s on 2026-12-23.
+const seedance26Evidence = JSON.parse(
+  readFileSync(
+    "tests/fixtures/machgen-evidence/machgen-seedance-2-6-2026-12-23.json",
+    { encoding: "utf8" }
+  )
+) as Pick<typeof evidence, "grids" | "taskTypes">;
+
 // Seedance-2.5 2160p from this account's model list and one height 400
 // on 2026-11-25. The 2026-10-25 grid stopped at 1080.
 const seedance2160Evidence = JSON.parse(
@@ -264,6 +272,7 @@ describe("MachGen", () => {
       ...geminiOmniEvidence.grids,
       ...seedanceFlashEvidence.grids,
       ...seedance2160Evidence.grids,
+      ...seedance26Evidence.grids,
       "Kling-v4": {
         ...klingV4Evidence.grids["Kling-v4"],
         ...klingV4R2vEvidence.grids["Kling-v4"],
@@ -338,6 +347,7 @@ describe("MachGen", () => {
       "Gemini-Omni-1.2-Flash",
       "Seedance-2.5-Flash",
       "Kling-v4",
+      "Seedance-2.6",
     ]);
     const loneEndFrame = Object.entries(MACHGEN_VIDEO_GRIDS)
       .filter(([, grid]) => grid.I2V?.loneEndFrame)
@@ -350,7 +360,7 @@ describe("MachGen", () => {
     const r2v = Object.entries(MACHGEN_VIDEO_MODEL_TASK_TYPES)
       .filter(([, tasks]) => (tasks as readonly string[]).includes("R2V"))
       .map(([model]) => model);
-    expect(r2v).toHaveLength(19);
+    expect(r2v).toHaveLength(20);
     for (const model of r2v)
       expect(MACHGEN_VIDEO_GRIDS[model]?.R2V, model).toBeDefined();
     // Upscale tiers and engines from the quote's 400s.

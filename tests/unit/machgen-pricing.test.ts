@@ -74,6 +74,7 @@ const pricebookAsOf: Record<string, string> = {
   "Gemini-Omni-1.2-Flash": "2026-11-30",
   "Seedance-2.5-Flash": "2026-11-25",
   "Kling-v4": "2026-12-17",
+  "Seedance-2.6": "2026-12-23",
   "Eleven-v4": "2026-12-18",
   "Fish-S3-Pro": "2026-12-18",
   "Fish-Drama-3": "2026-12-18",
@@ -444,6 +445,8 @@ describe("MachGen pricing", () => {
     priced.add("Seedance-2.5-Flash");
     // Priced from the 2026-12-17 pricebook (the Kling 4.0 test).
     priced.add("Kling-v4");
+    // Priced from the 2026-12-23 pricebook (machgen-seedance-2-6.test.ts).
+    priced.add("Seedance-2.6");
     // Priced from the 2026-12-18 pricebook (the Eleven v4 test).
     priced.add("Eleven-v4");
     // Priced from the 2026-12-18 pricebook (the Fish Audio S3 Pro test).
@@ -1217,6 +1220,7 @@ describe("MachGen pricing", () => {
       "Gemini-Omni-1.2-Flash": "geminiomni1p2f",
       "Seedance-2.5-Flash": "sd2p5flash",
       "Kling-v4": "kling4",
+      "Seedance-2.6": "sd2p6",
       "Eleven-v4": "elv4",
       "Fish-S3-Pro": "fishs3p",
       "Fish-Drama-3": "fishd3",

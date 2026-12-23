@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price MachGen `Seedance-2.6` text-to-video, image-to-video and reference-to-video from the public pricebook read 2026-12-23: 0.25272 / 0.62208 / 1.01088 USD per second at 720p / 1080p / 2160p, and 0.1512 / 0.37422 / 0.62208 with a reference video, billed on input plus output seconds (pass `costHints.inputDurationSeconds`). Rates are gross, before the rows' 15% Generation Credit. Slug `sd2p6`, display "Seedance 2.6". A recorded 4 s 720p image-to-video billed 1.01088 USD gross, the estimate (ac-ph7zcr).
+
 - Price WaveSpeed `bytedance/seedance-2.6/video-edit` at list $0.46 / $1.15 / $1.84 per second of the source clip at 720p / 1080p / 4k, its length rounded up and held to 4-30 s (slug `sd2p6`, display "Seedance 2.6 Edit"). The page record, llms.txt and 14 free quotes read 2026-12-23 agree. Pass the clip length in `costHints.inputDurationSeconds`; without it the estimate fails closed (ac-8dy1ga).
 
 - Price fal `bytedance/seedance-2.6/reference-to-video` from the model card read 2026-12-23: $0.0234 (`720p`), $0.0256 (`1080p`) and $0.0104 (`4k`) per 1,000 output tokens, and with video input $0.0140, $0.0154 and $0.0064 on input plus output tokens. Sizes come from ByteDance's table, which now lists 2.6 and its `4k` row. Reference clips need `costHints.inputDurationSeconds` (at least 4 s). An edit or extension follows its source clip, so it needs `costHints.videoInputTokens` and `costHints.videoOutputTokens`; Seedance 2.5 `4k` edits and extensions on fal now accept the same declared counts. The recorded 4 s 720p 16:9 call billed 87.3 units, $2.04282, exactly the estimate. Slug `sd2p6`, display name "Seedance 2.6" (ac-p9n619).

@@ -396,8 +396,8 @@ describe("CREATE_TASK_GUARDS membership rule", () => {
   it("guards exactly the models pinned in this list", () => {
     expect(
       guarded,
-      "Update this deliberate 202-entry pin when the guarded model set changes"
-    ).toHaveLength(202);
+      "Update this deliberate 203-entry pin when the guarded model set changes"
+    ).toHaveLength(203);
     expect([...guarded].sort()).toEqual(
       [
         "kling-3.0/video",
@@ -488,6 +488,7 @@ describe("CREATE_TASK_GUARDS membership rule", () => {
         "bytedance/seedance-2-5-draft",
         "bytedance/seedance-2-5-flash",
         "bytedance/seedance-2-6",
+        "bytedance/seedance-2-6-flash",
         "bytedance/seedance-2-mini",
         "bytedance/seedream",
         "bytedance/seedream-v4-edit",

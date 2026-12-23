@@ -3759,6 +3759,41 @@ export const kie: Record<string, ModelPricing> = {
     source: pricePage("https://kie.ai/seedance-2-6", "2026-12-23"),
   },
 
+  // bytedance/seedance-2-6-flash: the Seedance 2.6 rule at Flash rates. The
+  // 2026-12-23 feed rows and the GET /api/v1/models pricingDesc agree: 720p
+  // 16.5 / 27.5 credits/s ($0.0825 / $0.1375), 1080p 34 / 56.5 ($0.17 /
+  // $0.2825), with / without video input, and no 480p or 4K tier
+  // (tests/fixtures/kie-pricing-evidence/seedance-2-6-flash-2026-12-23.json).
+  // Unlike 2.5 Flash, an omitted duration has a documented default, 5 s. The
+  // committed recording (bytedance-seedance-2-6-flash_693536892: 720p, 4 s, one
+  // first frame) billed 110 credits = 4 s x 27.5, at success.
+  "bytedance/seedance-2-6-flash": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: inputPlusOutputSeconds(seedance25Seconds),
+    select: [
+      {
+        name: "resolution",
+        pick: (p) => inputResolution(p) ?? "720p",
+      },
+      {
+        name: "videoInput",
+        pick: (p) => (hasReferenceVideoInput(p) ? "video" : "no-video"),
+      },
+    ],
+    rates: {
+      "720p|video": 0.0825,
+      "720p|no-video": 0.1375,
+      "1080p|video": 0.17,
+      "1080p|no-video": 0.2825,
+    },
+    warn: inputDurationWarning(
+      "bytedance/seedance-2-6-flash",
+      seedance25Seconds
+    ),
+    source: pricePage("https://kie.ai/seedance-2-6-flash", "2026-12-23"),
+  },
+
   // bytedance/seedance-2-mini: 4 rates, resolution x reference video input.
   // Rates refreshed from the 2026-08-11 pull: 480p video input = 2.4
   // credits/s ($0.012), 480p no video input = 3.8 credits/s ($0.019),

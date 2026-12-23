@@ -1801,10 +1801,10 @@
       "endpoints": 71
     },
     "final": {
-      "models": 202,
-      "pricingKeys": 270,
-      "slugKeys": 272,
-      "displayKeys": 272,
+      "models": 203,
+      "pricingKeys": 271,
+      "slugKeys": 273,
+      "displayKeys": 273,
       "schemaWithoutPricing": 4,
       "pricingOnly": 72,
       "endpoints": 81
@@ -1820,11 +1820,11 @@
       "endpoints": "scripts/endpoint-docs.tsv"
     },
     "hashes": {
-      "packages/provider/kie/src/zod.ts": "sha256:5e3812f3cfaa9af645deb25635e3a76c38cd3cfc10cd4d09236eb9cc3c7f2700",
-      "packages/provider/kie/src/model-schemas.ts": "sha256:afbfaaa4705f7479b0f8c5fd77a60ede829a2fed28de393b2a9f4b4d2b277428",
-      "packages/provider/kie/src/kie.ts": "sha256:935b124226c50a4308c9a4d7d91dafd967dbc44f352d796e22c57fd3da03234f",
-      "packages/provider/cost/src/pricing/kie.ts": "sha256:012744a321995c86c8a63edbf0163b86eb55fe1e51bd3b5f0932aca0a5907bbc",
-      "packages/provider/cost/src/slugs.ts": "sha256:54ca20a1881dd16930b064dde6fafa7532b451d36a3897b81b12c7497a754893",
+      "packages/provider/kie/src/zod.ts": "sha256:df6620c40c593a4c61ce4c6586ae08b4b24025e18f0b44cc1c773a3ca4674fe0",
+      "packages/provider/kie/src/model-schemas.ts": "sha256:0e9fe5e3af0fe4fa16e06a47f89f8d43e773597ea6c756999c894166f515087b",
+      "packages/provider/kie/src/kie.ts": "sha256:47099bb146ee1b4fa7583ee43930654842b977182a9473a01675e06d5d55e451",
+      "packages/provider/cost/src/pricing/kie.ts": "sha256:920a9a9f2f6c3d94bb22294de3a30ffe5f85955f35ac138c770d14d9531fd759",
+      "packages/provider/cost/src/slugs.ts": "sha256:601433d5bf3067065167e78791c493efc87e6573105ce9c26aa062b6eb212776",
       "scripts/endpoint-docs.tsv": "sha256:4fe5b87e91d76bf2f5ec6d79e58d8c1f576101f37a46383117b1f31fb370c92e"
     }
   },
@@ -21412,6 +21412,15 @@
         "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
       },
       {
+        "id": "bytedance/seedance-2-6-flash",
+        "descriptor": true,
+        "guard": true,
+        "pricingKey": "bytedance/seedance-2-6-flash",
+        "linkedRows": [],
+        "disposition": "upstream-unmappable",
+        "rationale": "The final WI6 inventory records the model without a current runtime pricing key as an explicit audit membership."
+      },
+      {
         "id": "bytedance/seedance-2-mini",
         "descriptor": true,
         "guard": true,
@@ -24250,6 +24259,12 @@
         "rationale": "Legacy/current pricing key has no matching row in the frozen official pull and requires a later evidence decision."
       },
       {
+        "key": "bytedance/seedance-2-6-flash",
+        "linkedRows": [],
+        "disposition": "upstream-unmappable",
+        "rationale": "Legacy/current pricing key has no matching row in the frozen official pull and requires a later evidence decision."
+      },
+      {
         "key": "bytedance/seedance-2-mini",
         "linkedRows": [
           "sha256:f107dcdc7da2b75dcbaa56b0fe4136b23cfe00a219020e1b737be2fb62c8d7a1#1",
@@ -25597,6 +25612,10 @@
         "disposition": "supported"
       },
       {
+        "key": "bytedance/seedance-2-6-flash",
+        "disposition": "supported"
+      },
+      {
         "key": "bytedance/seedance-2-mini",
         "disposition": "supported"
       },
@@ -26684,6 +26703,10 @@
       },
       {
         "key": "bytedance/seedance-2-6",
+        "disposition": "supported"
+      },
+      {
+        "key": "bytedance/seedance-2-6-flash",
         "disposition": "supported"
       },
       {
@@ -28410,16 +28433,16 @@
     },
     "apiCity": {
       "models": {
-        "count": 202,
-        "descriptors": 202,
-        "guards": 202,
+        "count": 203,
+        "descriptors": 203,
+        "guards": 203,
         "withoutPricing": 4,
         "dispositionCounts": {
           "supported": 99,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
-          "upstream-unmappable": 103
+          "upstream-unmappable": 104
         },
         "unclassified": 0
       },
@@ -28437,20 +28460,20 @@
         "unclassified": 0
       },
       "pricingKeys": {
-        "count": 270,
+        "count": 271,
         "dispositionCounts": {
           "supported": 149,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
-          "upstream-unmappable": 121
+          "upstream-unmappable": 122
         },
         "unclassified": 0
       },
       "slugs": {
-        "count": 272,
+        "count": 273,
         "dispositionCounts": {
-          "supported": 272,
+          "supported": 273,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
@@ -28459,9 +28482,9 @@
         "unclassified": 0
       },
       "displays": {
-        "count": 272,
+        "count": 273,
         "dispositionCounts": {
-          "supported": 272,
+          "supported": 273,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
@@ -29598,6 +29621,34 @@
         "status": "pricing-only",
         "provenance": "tests/fixtures/kie-pricing-evidence/seedance-2-6-2026-12-23.json: feed rows and models pricingDesc read 2026-12-23: 40.5/66.5, 100.5/167.5 and 165.5/267 credits = 0.2025/0.3325, 0.5025/0.8375 and 0.8275/1.335 USD per billed second at 720p, 1080p and 4K with/without video input",
         "rationale": "Seedance 2.6 was added after the frozen September catalog; the dated feed capture supplies the rates (with video input, the input and output seconds are billed), and the billed recording confirms the 720p no-video cell."
+      },
+      {
+        "key": "bytedance/seedance-2-6-flash",
+        "variant": "720p|video",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/seedance-2-6-flash-2026-12-23.json: feed rows and models pricingDesc read 2026-12-23: 16.5/27.5 and 34/56.5 credits = 0.0825/0.1375 and 0.17/0.2825 USD per billed second at 720p and 1080p with/without video input",
+        "rationale": "Seedance 2.6 Flash was added after the frozen September catalog; the dated feed capture supplies the rates (with video input, the input and output seconds are billed), and the billed recording confirms the 720p no-video cell."
+      },
+      {
+        "key": "bytedance/seedance-2-6-flash",
+        "variant": "720p|no-video",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/seedance-2-6-flash-2026-12-23.json: feed rows and models pricingDesc read 2026-12-23: 16.5/27.5 and 34/56.5 credits = 0.0825/0.1375 and 0.17/0.2825 USD per billed second at 720p and 1080p with/without video input",
+        "rationale": "Seedance 2.6 Flash was added after the frozen September catalog; the dated feed capture supplies the rates (with video input, the input and output seconds are billed), and the billed recording confirms the 720p no-video cell."
+      },
+      {
+        "key": "bytedance/seedance-2-6-flash",
+        "variant": "1080p|video",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/seedance-2-6-flash-2026-12-23.json: feed rows and models pricingDesc read 2026-12-23: 16.5/27.5 and 34/56.5 credits = 0.0825/0.1375 and 0.17/0.2825 USD per billed second at 720p and 1080p with/without video input",
+        "rationale": "Seedance 2.6 Flash was added after the frozen September catalog; the dated feed capture supplies the rates (with video input, the input and output seconds are billed), and the billed recording confirms the 720p no-video cell."
+      },
+      {
+        "key": "bytedance/seedance-2-6-flash",
+        "variant": "1080p|no-video",
+        "status": "pricing-only",
+        "provenance": "tests/fixtures/kie-pricing-evidence/seedance-2-6-flash-2026-12-23.json: feed rows and models pricingDesc read 2026-12-23: 16.5/27.5 and 34/56.5 credits = 0.0825/0.1375 and 0.17/0.2825 USD per billed second at 720p and 1080p with/without video input",
+        "rationale": "Seedance 2.6 Flash was added after the frozen September catalog; the dated feed capture supplies the rates (with video input, the input and output seconds are billed), and the billed recording confirms the 720p no-video cell."
       },
       {
         "key": "google/gemini-omni-flash-1-2-extend",

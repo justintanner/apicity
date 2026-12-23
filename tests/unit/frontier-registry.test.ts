@@ -283,7 +283,6 @@ const STT_UNMAPPED = [
   "MAI-Transcribe-2.5",
   "Xing Audio ASR",
   "Voxtral Small Transcribe 3",
-  "MAI-Transcribe-2",
   "Zoom Scribe V2.1 Pro",
   "Voxtral Mini Transcribe 3",
 ];
@@ -4265,6 +4264,14 @@ describe("frontier generated registry", () => {
         score: 1.87,
         provider: "wavespeed",
         dotPath: "api.v3.elevenlabs.scribeV3",
+      },
+      {
+        type: "stt",
+        rank: 6,
+        model: "MAI-Transcribe-2",
+        score: 1.97,
+        provider: "fal",
+        dotPath: "microsoft.maiTranscribe2.speechToText",
       },
       {
         type: "stt",

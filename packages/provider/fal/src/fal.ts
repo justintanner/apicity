@@ -246,6 +246,8 @@ import {
   FalMicrosoftMaiImage2p7FlashEditRequest,
   FalMicrosoftMaiImage2p7FlashTextToImageResponse,
   FalMicrosoftMaiImage2p7FlashTextToImageRequest,
+  FalMicrosoftMaiTranscribe2SpeechToTextResponse,
+  FalMicrosoftMaiTranscribe2SpeechToTextRequest,
   FalOpenaiGptImage2p5FlareTextToImageResponse,
   FalOpenaiGptImage2p5FlareTextToImageRequest,
   FalOpenaiGptImage2p5FlareEditResponse,
@@ -816,6 +818,7 @@ import {
   FalMicrosoftMaiImage2p7TextToImageRequestSchema,
   FalMicrosoftMaiImage2p7FlashEditRequestSchema,
   FalMicrosoftMaiImage2p7FlashTextToImageRequestSchema,
+  FalMicrosoftMaiTranscribe2SpeechToTextRequestSchema,
   FalOpenaiGptImage2p5FlareTextToImageRequestSchema,
   FalOpenaiGptImage2p5FlareEditRequestSchema,
   FalOpenaiGptImage2p5SunburstTextToImageRequestSchema,
@@ -4305,6 +4308,18 @@ export function createFal(opts: FalOptions): FalProvider {
     { base: runBaseURL }
   );
 
+  // POST https://fal.run/microsoft/mai-transcribe-2/speech-to-text
+  // Docs: https://fal.ai/models/microsoft/mai-transcribe-2/speech-to-text/api
+  const microsoftMaiTranscribe2SpeechToText = jsonBody<
+    FalMicrosoftMaiTranscribe2SpeechToTextRequest,
+    FalMicrosoftMaiTranscribe2SpeechToTextResponse
+  >(
+    "POST",
+    "/microsoft/mai-transcribe-2/speech-to-text",
+    FalMicrosoftMaiTranscribe2SpeechToTextRequestSchema,
+    { base: runBaseURL }
+  );
+
   // POST https://fal.run/nvidia/cosmos-3-super/image-to-video
   // Docs: https://fal.ai/models/nvidia/cosmos-3-super/image-to-video/api
   const nvidiaCosmos3SuperImageToVideo = jsonBody<
@@ -5942,6 +5957,11 @@ export function createFal(opts: FalOptions): FalProvider {
             { base: runBaseURL }
           ),
         },
+      },
+      maiTranscribe2: {
+        // POST https://fal.run/microsoft/mai-transcribe-2/speech-to-text
+        // Docs: https://fal.ai/models/microsoft/mai-transcribe-2/speech-to-text/api
+        speechToText: microsoftMaiTranscribe2SpeechToText,
       },
     },
     openai: {

@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **fal**: Microsoft MAI-Transcribe-2 speech-to-text at `run.microsoft.maiTranscribe2.speechToText` (`POST https://fal.run/microsoft/mai-transcribe-2/speech-to-text`), adding the `run.microsoft.maiTranscribe2` namespace (`stt` #6 in the frontier registry). It accepts `audio_url` (WAV, MP3, FLAC or Ogg-Opus, up to 250 MB / 2 hours), optional nullable `language` (60 ISO 639 codes), `diarize`, `timestamps` (`none` | `segment` | `word`), `transcription_style` (`verbatim` | `clean`), and up to 200 `keyterms`. `@apicity/cost` prices it at $0.10 per hour of input audio billed per second via `costHints.durationSeconds`. The recorded 5.95 s `dialog.mp3` call billed `x-fal-billable-units: 0.0002`, $0.0002 (ac-uoee72).
+
 - **kie**: `bytedance/seedance-2-6-flash` on createTask: text-to-video, image-to-video with an optional last frame, reference-to-video, and video edit or extend through `omni_reference_task_type`, at `720p` or `1080p` and 4-30 s. `@apicity/cost` prices it at $0.1375 / $0.2825 per second, or $0.0825 / $0.17 on input plus output seconds with a reference video. The recorded 4 s 720p call on `cat1.jpg` billed 110 credits, $0.55, the estimate (ac-jeqzyh).
 
 - **kie**: `bytedance/seedance-2-6` on createTask: text-to-video, image-to-video with an optional last frame, reference-to-video, and video edit or extend through `omni_reference_task_type`, at `720p`, `1080p` or `4k` and 4-30 s. `@apicity/cost` prices it at $0.3325 / $0.8375 / $1.335 per second, or $0.2025 / $0.5025 / $0.8275 on input plus output seconds with a reference video. The recorded 4 s 720p call on `cat1.jpg` billed 266 credits, $1.33, the estimate (ac-pilgjw).

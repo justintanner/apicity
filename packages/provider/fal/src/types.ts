@@ -420,6 +420,9 @@ export type {
   FalMicrosoftMaiImage2p7TextToImageParsedRequest,
   FalMicrosoftMaiImage2p7TextToImageRequestInput,
   FalMicrosoftMaiImage2p7TextToImageRequest,
+  FalMicrosoftMaiTranscribe2SpeechToTextParsedRequest,
+  FalMicrosoftMaiTranscribe2SpeechToTextRequestInput,
+  FalMicrosoftMaiTranscribe2SpeechToTextRequest,
   FalOpenaiGptImage2p5FlareTextToImageParsedRequest,
   FalOpenaiGptImage2p5FlareTextToImageRequestInput,
   FalOpenaiGptImage2p5FlareTextToImageRequest,
@@ -1270,6 +1273,7 @@ import type {
   FalMicrosoftMaiImage2p7FlashEditRequest,
   FalMicrosoftMaiImage2p7FlashTextToImageRequest,
   FalMicrosoftMaiImage2p7TextToImageRequest,
+  FalMicrosoftMaiTranscribe2SpeechToTextRequest,
   FalOpenaiGptImage2p5FlareTextToImageRequest,
   FalOpenaiGptImage2p5FlareEditRequest,
   FalOpenaiGptImage2p5SunburstTextToImageRequest,
@@ -6971,6 +6975,43 @@ export interface FalRunMicrosoftMaiImage2p7FlashNamespace {
 
 export interface FalRunMicrosoftMaiImage2p7Namespace {
   flash: FalRunMicrosoftMaiImage2p7FlashNamespace;
+}
+
+export interface FalMicrosoftMaiTranscribe2Word {
+  text: string;
+  start: number;
+  end: number;
+}
+
+export interface FalMicrosoftMaiTranscribe2Segment {
+  text: string;
+  start?: number | null;
+  end?: number | null;
+  language?: string | null;
+  speaker?: number | null;
+  confidence?: number | null;
+  words?: FalMicrosoftMaiTranscribe2Word[] | null;
+}
+
+export interface FalMicrosoftMaiTranscribe2SpeechToTextResponse {
+  text: string;
+  duration: number;
+  segments: FalMicrosoftMaiTranscribe2Segment[];
+}
+
+type FalMicrosoftMaiTranscribe2SpeechToTextFn = ((
+  params: FalMicrosoftMaiTranscribe2SpeechToTextRequest,
+  signal?: AbortSignal
+) => Promise<FalMicrosoftMaiTranscribe2SpeechToTextResponse>) & {
+  schema: ApicitySchema<FalMicrosoftMaiTranscribe2SpeechToTextRequest>;
+};
+
+export interface FalRunMicrosoftMaiTranscribe2Namespace {
+  speechToText: FalMicrosoftMaiTranscribe2SpeechToTextFn;
+}
+
+export interface FalRunMicrosoftNamespace {
+  maiTranscribe2: FalRunMicrosoftMaiTranscribe2Namespace;
 }
 
 export interface FalNvidiaCosmos3SuperImageToVideoResponse {

@@ -563,6 +563,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "fal",
     {
       kind: "metered",
+      unit: "seconds",
+      source: {
+        url: "https://fal.ai/models/microsoft/mai-transcribe-2/speech-to-text",
+        asOf: "2026-12-23",
+      },
+    },
+    ["POST microsoft.maiTranscribe2.speechToText"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
       unit: "images",
       source: {
         url: "https://fal.ai/models/kling/v4/long-image",

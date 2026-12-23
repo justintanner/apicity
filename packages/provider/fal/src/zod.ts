@@ -12277,6 +12277,119 @@ export type FalMicrosoftMaiImage2p7FlashTextToImageParsedRequest = z.output<
   typeof FalMicrosoftMaiImage2p7FlashTextToImageRequestSchema
 >;
 
+// Pinned to the live queue OpenAPI read on 2026-12-23
+// (sha256 dbd3fe2e60456c4421f385d420ead81f0990230a51f42b2fb050fc835b1ac0b2).
+// Field order follows x-fal-order-properties.
+// Docs: https://fal.ai/models/microsoft/mai-transcribe-2/speech-to-text/api
+export const FalMicrosoftMaiTranscribe2SpeechToTextRequestSchema = z.object({
+  audio_url: z
+    .string()
+    .describe(
+      "URL of the audio to transcribe (WAV, MP3, FLAC or Ogg-Opus), up to 250 MB and 2 hours."
+    ),
+  language: z
+    .enum([
+      "af",
+      "ar",
+      "as",
+      "az",
+      "bg",
+      "bn",
+      "bs",
+      "ca",
+      "cs",
+      "da",
+      "de",
+      "el",
+      "en",
+      "es",
+      "et",
+      "fa",
+      "fi",
+      "fil",
+      "fr",
+      "gl",
+      "gu",
+      "he",
+      "hi",
+      "hu",
+      "hy",
+      "id",
+      "is",
+      "it",
+      "ja",
+      "kk",
+      "kn",
+      "ko",
+      "lt",
+      "lv",
+      "mk",
+      "ml",
+      "mr",
+      "ms",
+      "nb",
+      "ne",
+      "nl",
+      "or",
+      "pa",
+      "pl",
+      "pt",
+      "ro",
+      "ru",
+      "sk",
+      "sl",
+      "sv",
+      "sw",
+      "ta",
+      "te",
+      "th",
+      "tr",
+      "uk",
+      "ur",
+      "vi",
+      "yue",
+      "zh",
+    ])
+    .nullable()
+    .optional()
+    .describe(
+      "Force transcription in one language (ISO 639 code). Leave empty to detect the language automatically, which also handles code switching; only set it when you are certain of the spoken language."
+    ),
+  diarize: z
+    .boolean()
+    .default(false)
+    .describe(
+      "Label each segment with its speaker. Diarization supports shorter recordings than plain transcription."
+    ),
+  timestamps: z
+    .enum(["none", "segment", "word"])
+    .default("segment")
+    .describe(
+      "Timing granularity: `segment` times each speaker/language segment, `word` also times every word, `none` omits timing."
+    ),
+  transcription_style: z
+    .enum(["verbatim", "clean"])
+    .default("verbatim")
+    .describe(
+      "`verbatim` keeps fillers and false starts; `clean` removes them for readable captions and notes."
+    ),
+  keyterms: z
+    .array(z.string())
+    .max(200)
+    .default([])
+    .describe(
+      "Domain terms, names or abbreviations to bias recognition toward. Hints, not forced output. Up to 200 keyterms."
+    ),
+});
+export type FalMicrosoftMaiTranscribe2SpeechToTextRequest = z.input<
+  typeof FalMicrosoftMaiTranscribe2SpeechToTextRequestSchema
+>;
+export type FalMicrosoftMaiTranscribe2SpeechToTextRequestInput =
+  FalMicrosoftMaiTranscribe2SpeechToTextRequest;
+export type FalMicrosoftMaiTranscribe2SpeechToTextParsedRequest = z.output<
+  typeof FalMicrosoftMaiTranscribe2SpeechToTextRequestSchema
+>;
+
 const FalNvidiaCosmos3SuperImageToVideoImageSizeSchema = z.object({
   width: z
     .number()
@@ -23366,6 +23479,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
     FalMicrosoftMaiImage2p7FlashTextToImageRequestSchema,
   "microsoft/mai-image-2.7/text-to-image":
     FalMicrosoftMaiImage2p7TextToImageRequestSchema,
+  "microsoft/mai-transcribe-2/speech-to-text":
+    FalMicrosoftMaiTranscribe2SpeechToTextRequestSchema,
   "openai/gpt-image-2.5/flare/text-to-image":
     FalOpenaiGptImage2p5FlareTextToImageRequestSchema,
   "openai/gpt-image-2.5/flare/edit": FalOpenaiGptImage2p5FlareEditRequestSchema,

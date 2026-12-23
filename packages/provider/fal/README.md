@@ -114,7 +114,7 @@ console.log(result.video.file_size);
 
 ## API Reference
 
-368 endpoints across 57 groups. Each method mirrors an upstream URL path.
+369 endpoints across 57 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -4121,6 +4121,23 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await fal.run.microsoft.maiImage2p7.textToImage({ /* ... */ });
+```
+
+Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>fal.microsoft.maiTranscribe2.speechToText</code></b></summary>
+
+<code>POST https://fal.run/microsoft/mai-transcribe-2/speech-to-text</code>
+
+Cost tier: <code>expensive</code>
+
+[Upstream docs ↗](https://fal.ai/models/microsoft/mai-transcribe-2/speech-to-text/api)
+
+```typescript
+const res = await fal.run.microsoft.maiTranscribe2.speechToText({ /* ... */ });
 ```
 
 Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)

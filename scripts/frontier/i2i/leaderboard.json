@@ -1,32 +1,32 @@
 {
   "leaderboardId": "AA-Image-Editing v2.1",
   "sourceUrl": "https://artificialanalysis.ai/image/leaderboard/editing",
-  "capturedOn": "2026-12-20",
+  "capturedOn": "2026-12-23",
   "methodology": "Ranks image models on editing an image from a text instruction, by Elo from pairwise human preference votes.",
   "entries": [
     {
       "rank": 1,
       "model": "MAI-Image-2.7",
       "creator": "Microsoft AI",
-      "elo": 1219
+      "elo": 1220
     },
     {
       "rank": 2,
       "model": "GPT Image 2.6 Sunburst (max)",
       "creator": "OpenAI",
-      "elo": 1212
+      "elo": 1213
     },
     {
       "rank": 3,
-      "model": "GPT Image 2.5 Sunburst (max)",
+      "model": "GPT Image 2.6 Flare (max)",
       "creator": "OpenAI",
-      "elo": 1206
+      "elo": 1207
     },
     {
       "rank": 4,
-      "model": "GPT Image 2.6 Flare (max)",
+      "model": "GPT Image 2.5 Sunburst (max)",
       "creator": "OpenAI",
-      "elo": 1206
+      "elo": 1207
     },
     {
       "rank": 5,
@@ -38,19 +38,19 @@
       "rank": 6,
       "model": "Nano Banana 3",
       "creator": "Google",
-      "elo": 1189
+      "elo": 1190
     },
     {
       "rank": 7,
       "model": "Kling Image 4.0",
       "creator": "KlingAI",
-      "elo": 1181
+      "elo": 1182
     },
     {
       "rank": 8,
       "model": "MAI-Image-2.7-Flash",
       "creator": "Microsoft AI",
-      "elo": 1181
+      "elo": 1180
     },
     {
       "rank": 9,

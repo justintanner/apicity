@@ -1,4 +1,5 @@
 {
+  "Kling 4.5 Preview": [],
   "Muse Video 2 (720p)": [
     {
       "provider": "fal",
@@ -240,13 +241,6 @@
       "provider": "nunchux",
       "dotPath": "v1.bytedance.contents.generations.tasks",
       "modelId": "dreamina-seedance-2-5-260628"
-    }
-  ],
-  "FLUX 3 Max": [
-    {
-      "provider": "fal",
-      "dotPath": "blackforestlabs.flux3Max.textToVideo",
-      "pricingKey": "blackforestlabs/flux-3-max/text-to-video"
     }
   ]
 }

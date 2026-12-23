@@ -1,7 +1,7 @@
 {
   "leaderboardId": "AA-WER v2.2",
   "sourceUrl": "https://artificialanalysis.ai/speech-to-text/non-streaming",
-  "capturedOn": "2026-12-18",
+  "capturedOn": "2026-12-23",
   "methodology": "Ranks non-streaming speech-to-text models by word error rate (%) across the Artificial Analysis AA-WER v2.2 transcription datasets; lower is better.",
   "entries": [
     {
@@ -30,9 +30,9 @@
     },
     {
       "rank": 5,
-      "model": "Voxtral Small Transcribe 3",
+      "model": "Mistral Voxtral Small Transcribe 3.1",
       "creator": "Mistral",
-      "score": 1.93
+      "score": 1.96
     },
     {
       "rank": 6,
@@ -48,9 +48,9 @@
     },
     {
       "rank": 8,
-      "model": "Voxtral Mini Transcribe 3",
+      "model": "Mistral Voxtral Mini Transcribe 3.1",
       "creator": "Mistral",
-      "score": 2
+      "score": 1.98
     },
     {
       "rank": 9,

@@ -176,13 +176,13 @@ const I2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
  * Elos keep source order, the t2v model first.
  */
 const R2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Muse Video 2 (720p)", "Meta", 1260],
-  [2, "PixVerse V7", "PixVerse", 1209],
+  [1, "Muse Video 2 (720p)", "Meta", 1262],
+  [2, "PixVerse V7", "PixVerse", 1208],
   [3, "HappyWan", "Alibaba", 1197],
-  [4, "Wan 3.0", "Alibaba", 1169],
-  [5, "MiniMax H3 (768p)", "MiniMax", 1161],
+  [4, "Wan 3.0", "Alibaba", 1168],
+  [5, "MiniMax H3 (768p)", "MiniMax", 1162],
   [6, "Dreamina Seedance 2.5", "ByteDance Seed", 1158],
-  [7, "Hyperflow H3", "Video Rebirth", 1156],
+  [7, "Hyperflow H3", "Video Rebirth", 1157],
   [8, "MAGI-2", "Sand.ai", 1156],
   [9, "Dreamina Seedance 2.0", "ByteDance Seed", 1139],
 ];
@@ -272,25 +272,25 @@ const STT_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [2, "Scribe v3", "ElevenLabs", 1.87],
   [3, "MAI-Transcribe-2.5", "Microsoft AI", 1.88],
   [4, "Xing Audio ASR", "China Telecom AI", 1.93],
-  [5, "Voxtral Small Transcribe 3", "Mistral", 1.93],
+  [5, "Mistral Voxtral Small Transcribe 3.1", "Mistral", 1.96],
   [6, "MAI-Transcribe-2", "Microsoft AI", 1.97],
   [7, "Zoom Scribe V2.1 Pro", "Zoom", 1.98],
-  [8, "Voxtral Mini Transcribe 3", "Mistral", 2],
+  [8, "Mistral Voxtral Mini Transcribe 3.1", "Mistral", 1.98],
   [9, "Scribe v2", "ElevenLabs", 2.11],
   [10, "Gemini Transcribe 1", "Google", 2.14],
 ];
 const STT_UNMAPPED = [
   "MAI-Transcribe-2.5",
   "Xing Audio ASR",
-  "Voxtral Small Transcribe 3",
+  "Mistral Voxtral Small Transcribe 3.1",
   "Zoom Scribe V2.1 Pro",
-  "Voxtral Mini Transcribe 3",
+  "Mistral Voxtral Mini Transcribe 3.1",
 ];
 
 const STT_STREAMING_SEED: ReadonlyArray<
   readonly [number, string, string, number]
 > = [
-  [1, "Qwen Audio 3.1 ASR Flash Message", "Alibaba Cloud", 1.87],
+  [1, "Qwen-Audio-4-ASR-Streaming-Preview", "Alibaba Cloud", 1.87],
   [2, "Zoom Scribe V2.1 Pro Live", "Zoom", 2.2],
   [3, "MAI-Transcribe-2-Streaming", "Microsoft AI", 2.33],
   [4, "Gemini Transcribe Live 1", "Google", 2.43],
@@ -305,7 +305,6 @@ const STT_STREAMING_UNMAPPED = STT_STREAMING_SEED.map(
   ([, model]) => model
 ).filter(
   (model) =>
-    model !== "Qwen Audio 3.1 ASR Flash Message" &&
     model !== "Gemini Transcribe Live 1" &&
     model !== "Grok Voice Transcribe 2.0 (Streaming)" &&
     model !== "ElevenLabs Scribe v3 Live" &&
@@ -2171,26 +2170,35 @@ describe("frontier video snapshots", () => {
         boards
       );
 
-    // Hyperflow H3 (1156) ahead of Dreamina Seedance 2.5 (1158).
+    // Hyperflow H3 (1157) ahead of Dreamina Seedance 2.5 (1158).
     const swapped = [entries[6], entries[5], ...entries.slice(7)];
     expect(
       problemsFor([...entries.slice(0, 5), ...swapped]).some((problem) =>
         problem.includes("best Elo down")
       )
     ).toBe(true);
-    // Equal Elos keep source order: Hyperflow H3 (1156, t2v) and MAGI-2
-    // (1156, i2v) tie, so MAGI-2 ahead of Hyperflow H3 is refused.
+    // Equal Elos keep source order. No two live models tie, so lower
+    // Hyperflow H3 (1157, t2v) to MAGI-2's 1156 (i2v): the t2v model still
+    // comes first, and MAGI-2 ahead of Hyperflow H3 is refused.
     expect(entries.slice(6, 8).map((entry) => entry.model)).toEqual([
       "Hyperflow H3",
       "MAGI-2",
     ]);
+    const tie = (entry: (typeof entries)[number]) =>
+      entry.model === "Hyperflow H3" ? { ...entry, elo: 1156 } : entry;
+    const tied = entries.map(tie);
+    const tiedSources = sources.map((source) => ({
+      ...source,
+      entries: source.entries.map(tie),
+    }));
+    expect(tied.slice(6, 8).map((entry) => entry.elo)).toEqual([1156, 1156]);
+    expect(problemsFor(tied, r2v.endpointMap, tiedSources)).toEqual([]);
     expect(
-      problemsFor([
-        ...entries.slice(0, 6),
-        entries[7],
-        entries[6],
-        ...entries.slice(8),
-      ]).some((problem) => problem.includes("best Elo down"))
+      problemsFor(
+        [...tied.slice(0, 6), tied[7], tied[6], ...tied.slice(8)],
+        r2v.endpointMap,
+        tiedSources
+      ).some((problem) => problem.includes("best Elo down"))
     ).toBe(true);
     // Dreamina Seedance 2.5 has 1152 on t2v and its better 1158 on i2v.
     expect(
@@ -3441,8 +3449,8 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
 
   it("pins the stt, stt-streaming, and s2s top-10 snapshots, score directions, and unmapped models", () => {
     expect(structuralProblems()).toEqual([]);
-    expect(stt.snapshot.capturedOn).toBe("2026-12-18");
-    expect(sttStreaming.snapshot.capturedOn).toBe("2026-12-18");
+    expect(stt.snapshot.capturedOn).toBe("2026-12-23");
+    expect(sttStreaming.snapshot.capturedOn).toBe("2026-12-23");
     expect(s2s.snapshot.capturedOn).toBe("2026-12-19");
     expect(stt.snapshot.leaderboardId).toBe("AA-WER v2.2");
     expect(sttStreaming.snapshot.leaderboardId).toBe("AA-WER Streaming");
@@ -3993,19 +4001,31 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
     ).toEqual([
       '"Gemini Transcribe Live 1"[0] google google.cloud.aiplatform.v1.llmBidiService.bidiGenerateContent model gemini-3.8-live is not in the google stt-streaming model registry',
     ]);
-    const [qwenAsr] =
-      sttStreaming.endpointMap["Qwen Audio 3.1 ASR Flash Message"];
+    // Qwen Audio 3.1 ASR Flash Message left stt-streaming on 2026-12-23, when
+    // the board renamed its row Qwen-Audio-4-ASR-Streaming-Preview. Alibaba
+    // lists no Qwen-Audio-4 ASR id, so that row stays unmapped rather than
+    // pointing at the 3.1 model. The 3.1 endpoint and its pricing still ship,
+    // and the stt-streaming registry still accepts its id.
     expect(
       sttStreaming.endpointMap["Qwen Audio 3.1 ASR Flash Message"]
-    ).toHaveLength(1);
-    expect(qwenAsr).toMatchObject({
+    ).toBeUndefined();
+    expect(
+      sttStreaming.endpointMap["Qwen-Audio-4-ASR-Streaming-Preview"]
+    ).toEqual([]);
+    const qwenAsr = {
       provider: "alibaba",
       dotPath: "apiWs.v1.inference",
       modelId: "qwen-audio-3.1-asr-flash-message",
       transport: "websocket",
-    });
-    expect(qwenAsr.note).toContain("connectAlibabaInference");
-    expect(qwenAsr.note).toContain("task-finished");
+      note: 'WebSocket-only: connect with connectAlibabaInference from @apicity/alibaba/realtime and send a run-task event for model "qwen-audio-3.1-asr-flash-message".',
+    };
+    expect(
+      resolutionProblems(
+        "stt-streaming",
+        { "Qwen Audio 3.1 ASR Flash Message": [qwenAsr] },
+        ctx
+      )
+    ).toEqual([]);
     expect(PRICING.alibaba["qwen-audio-3.1-asr-flash-message"]).toMatchObject({
       kind: "tokens",
       rate: { input: 0.848, output: 0.636 },
@@ -4223,8 +4243,8 @@ describe("frontier generated registry", () => {
     }
     // WER and index boards carry score only, with elo absent.
     const expectedNonEloCapturedOn = {
-      stt: "2026-12-18",
-      "stt-streaming": "2026-12-18",
+      stt: "2026-12-23",
+      "stt-streaming": "2026-12-23",
       s2s: "2026-12-19",
     } as const;
     for (const type of ["stt", "stt-streaming", "s2s"] as const) {
@@ -4310,17 +4330,6 @@ describe("frontier generated registry", () => {
       },
     ]);
     expect(frontier("stt-streaming")).toMatchObject([
-      {
-        type: "stt-streaming",
-        rank: 1,
-        model: "Qwen Audio 3.1 ASR Flash Message",
-        score: 1.87,
-        provider: "alibaba",
-        dotPath: "apiWs.v1.inference",
-        modelId: "qwen-audio-3.1-asr-flash-message",
-        transport: "websocket",
-        price: null,
-      },
       {
         type: "stt-streaming",
         rank: 4,
@@ -4474,8 +4483,8 @@ describe("frontier generated registry", () => {
     expect(doc).toContain("leaderboard\nexists.");
     expect(doc).toContain("image-to-video),\ncaptured 2026-12-23");
     expect(doc).toContain("text-to-image),\ncaptured 2026-12-23");
-    expect(doc).toContain("editing),\ncaptured 2026-12-20");
-    expect(doc).toContain("text-to-video),\ncaptured 2026-12-17");
+    expect(doc).toContain("editing),\ncaptured 2026-12-23");
+    expect(doc).toContain("text-to-video),\ncaptured 2026-12-23");
     expect(doc).toContain("video-editing),\ncaptured 2026-12-17");
     expect(doc).toContain("not yet in apicity");
     expect(doc).not.toMatch(/^, captured /m);
@@ -4496,16 +4505,17 @@ describe("frontier generated registry", () => {
       doc.indexOf("## text-to-speech (`tts`)")
     );
     expect(sttSection).toContain(
-      "[AA-WER v2.2](https://artificialanalysis.ai/speech-to-text/non-streaming),\ncaptured 2026-12-18"
+      "[AA-WER v2.2](https://artificialanalysis.ai/speech-to-text/non-streaming),\ncaptured 2026-12-23"
     );
     expect(sttSection).toContain(
-      "[AA-WER Streaming](https://artificialanalysis.ai/speech-to-text/streaming),\ncaptured 2026-12-18"
+      "[AA-WER Streaming](https://artificialanalysis.ai/speech-to-text/streaming),\ncaptured 2026-12-23"
     );
     expect(sttSection).toMatch(
       /\| Rank \| Model +\| Creator +\| WER \(%\) \| Price +\| apicity endpoints +\|/
     );
     expect(sttSection).toContain("1.67%");
-    expect(sttSection).toContain("2.00%");
+    expect(sttSection).toContain("1.96%");
+    expect(sttSection).toContain("1.98%");
     expect(sttSection).toContain("2.11%");
     expect(sttSection).toContain("elevenlabs `scribe_v2`");
     expect(sttSection).toContain("elevenlabs `scribe_v3`");
@@ -4518,7 +4528,8 @@ describe("frontier generated registry", () => {
     expect(sttSection).toContain("0.0001666667-0.0002 USD/s");
     expect(sttSection).toContain("0.0001333333-0.0001733333 USD/s");
     expect(sttSection).toContain("1.87%");
-    expect(sttSection).toContain("Qwen Audio 3.1 ASR Flash Message");
+    expect(sttSection).toContain("Qwen-Audio-4-ASR-Streaming-Preview");
+    expect(sttSection).not.toContain("Qwen Audio 3.1 ASR Flash Message");
     expect(sttSection).toContain("2.20%");
     expect(sttSection).toContain("Zoom Scribe V2.1 Pro Live");
     expect(sttSection).toContain("2.91%");

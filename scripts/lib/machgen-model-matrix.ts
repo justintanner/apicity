@@ -243,7 +243,7 @@ const lines = [
   "prompt length: 26,000 ASCII or 11,000 other characters, shared in",
   "proportion. The Seedance-2.6 and Kling-v4.5-preview grids are from the",
   "model list and those 400 responses on 2026-12-23. Kling-v4.5-preview",
-  "also takes 24 fps only, and up to 52,000 ASCII or 22,000 other prompt",
+  "also takes 24 fps only, and up to 52,000 ASCII or 22,000 other T2V prompt",
   "characters.",
   "Seedance-2.5 gained 2160p on 2026-11-25: this account's",
   "model list names it, and a T2V height of 999 was refused with allowed",

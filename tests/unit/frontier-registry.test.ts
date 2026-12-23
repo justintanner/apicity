@@ -186,12 +186,7 @@ const R2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [8, "MAGI-2", "Sand.ai", 1156],
   [9, "Dreamina Seedance 2.0", "ByteDance Seed", 1139],
 ];
-const I2V_UNMAPPED = [
-  "Kling 4.5 Preview",
-  "Bach 1.0 Pro",
-  "Utopai X",
-  "Boreal-H3",
-];
+const I2V_UNMAPPED = ["Bach 1.0 Pro", "Utopai X", "Boreal-H3"];
 
 const TTS_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "Qwen-Audio-3.1-TTS-Plus", "Alibaba", 1365],
@@ -2327,7 +2322,11 @@ describe("frontier video snapshots", () => {
       "Hyperflow H3": [hyperflow],
     });
     expect(machgenRows(i2v.endpointMap)).toEqual({
-      ...expected(["Dreamina Seedance 2.5", "Dreamina Seedance 2.0"]),
+      ...expected([
+        "Kling 4.5 Preview",
+        "Dreamina Seedance 2.5",
+        "Dreamina Seedance 2.0",
+      ]),
     });
     expect(machgenRows(r2v.endpointMap)).toEqual({
       ...expected([
@@ -2415,9 +2414,9 @@ describe("frontier video snapshots", () => {
     expect(refused("t2v", "Kling-v4")).toBe(true);
     expect(refused("r2v", "Kling-v4")).toBe(false);
     expect(refused("v2v", "Kling-v4")).toBe(false);
-    // Kling 4.5 Preview runs T2V; I2V is not wired yet, and it has no R2V.
+    // Kling 4.5 Preview runs T2V and I2V, and has no R2V.
     expect(refused("t2v", "Kling-v4.5-preview")).toBe(false);
-    expect(refused("i2v", "Kling-v4.5-preview")).toBe(true);
+    expect(refused("i2v", "Kling-v4.5-preview")).toBe(false);
     expect(refused("r2v", "Kling-v4.5-preview")).toBe(true);
     expect(refused("v2v", "Kling-v4.5-preview")).toBe(true);
     expect(refused("v2v", "Seedance-2.0")).toBe(true);

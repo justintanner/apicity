@@ -58,9 +58,8 @@ export const MACHGEN_VIDEO_MODEL_TASK_TYPES = {
   // generate task type.
   "Seedance-2.6": ["T2V", "I2V", "R2V"],
   // Kling 4.5 Preview (https://www.machgen.ai/docs/rest_api/models/kling).
-  // This account's GET /api/v0/models also lists I2V on 2026-12-23; T2V is
-  // wired and priced.
-  "Kling-v4.5-preview": ["T2V"],
+  // Both tasks are in this account's GET /api/v0/models on 2026-12-23.
+  "Kling-v4.5-preview": ["T2V", "I2V"],
   "Topaz-Video-Precision": ["UPSCALE"],
   "Topaz-Video-Precision-Animation": ["UPSCALE"],
   "Topaz-Video-Generative": ["UPSCALE"],
@@ -556,7 +555,9 @@ export const MACHGEN_VIDEO_GRIDS: Readonly<
   // (tests/fixtures/machgen-evidence/machgen-kling-v4-5-preview-2026-12-23.json).
   // MachGen marks every 480p clip as a draft and refuses `draft: true` at
   // 1080p, a rule the grid leaves to it. Sound is always on: this model has no
-  // audio switch.
+  // audio switch. I2V takes the ratio from the image and, per the docs, an end
+  // frame alone or both ends. Its prompt limit counts 52,000 characters after
+  // MachGen expands @image1 and @image2, so the grid leaves that to MachGen.
   "Kling-v4.5-preview": {
     T2V: {
       heights: [480, 1080],
@@ -564,6 +565,14 @@ export const MACHGEN_VIDEO_GRIDS: Readonly<
       aspectRatios: ADAPTIVE,
       fps: [24],
       promptChars: { ascii: 52000, nonAscii: 22000 },
+    },
+    I2V: {
+      heights: [480, 1080],
+      durations: [-1, ...secs(3, 45)],
+      aspectRatios: [],
+      endFrame: true,
+      loneEndFrame: true,
+      fps: [24],
     },
   },
 };

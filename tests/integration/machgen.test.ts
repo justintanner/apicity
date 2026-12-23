@@ -357,6 +357,7 @@ describe("MachGen", () => {
       "Seedance-2.5-Flash",
       "Kling-v4",
       "Seedance-2.6",
+      "Kling-v4.5-preview",
     ]);
     const loneEndFrame = Object.entries(MACHGEN_VIDEO_GRIDS)
       .filter(([, grid]) => grid.I2V?.loneEndFrame)
@@ -365,6 +366,7 @@ describe("MachGen", () => {
       "MiniMax-H3",
       "MiniMax-H3-Turbo",
       "Kling-v4",
+      "Kling-v4.5-preview",
     ]);
     const r2v = Object.entries(MACHGEN_VIDEO_MODEL_TASK_TYPES)
       .filter(([, tasks]) => (tasks as readonly string[]).includes("R2V"))

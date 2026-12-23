@@ -46,6 +46,16 @@ describe("fal resolution prices from the 2026-11-27 model cards", () => {
           ).usd
         ).toBeCloseTo(3 * 0.0058, 12);
       }
+      for (const task of ["editing", "extension"]) {
+        const edit = { resolution: "4k", video_urls: ["clip"], task };
+        expect(estimate(path + "referenceToVideo", edit).usd).toBe(0);
+        expect(
+          estimate(path + "referenceToVideo", edit, {
+            videoInputTokens: 1000,
+            videoOutputTokens: 2000,
+          }).usd
+        ).toBeCloseTo(3 * 0.0058, 12);
+      }
       expect(
         estimate(path + "referenceToVideo", {
           resolution: "4k",

@@ -1,6 +1,7 @@
 import {
   SEEDANCE_2P0_SIZES,
   SEEDANCE_2P5_SIZES,
+  SEEDANCE_2P6_SIZES,
   seedanceTokens,
   type SeedanceSizes,
 } from "../seedance";
@@ -1109,7 +1110,8 @@ const perSecondTiered = (
 // Reference clips: with video_urls, fal also bills the clips' frames, 24 x
 // their summed length in costHints.inputDurationSeconds, at the OUTPUT size,
 // and multiplies the whole count by the endpoint's video multiplier
-// (0.614 for 2.5 Flash, 0.6 for the others). Clips under 4 s fail closed:
+// (0.614 for 2.5 Flash, 0.6 for the others). 2.6 has no multiplier: its card
+// gives each resolution a rate for video input. Clips under 4 s fail closed:
 // ByteDance bills them at the 4 s price and fal's handling is unrecorded.
 // Image- or audio-only references bill the output alone, without the 0.6.
 // bytedance/seedance-2.0/us/reference-to-video divides by 1000, not the
@@ -1142,7 +1144,8 @@ interface SeedanceSpec {
   // The longest digit duration in the endpoint's enum: 15 for the 2.0
   // series, 30 for 2.5. The shortest is 4 on every id.
   maxSeconds: number;
-  // USD per token by resolution: the card's rate per 1000 tokens / 1000.
+  // USD per token by resolution: the card's rate per 1000 tokens / 1000. A
+  // "<resolution>|video" entry prices a request with video input.
   rates: Record<string, number>;
   // A completed draft inherits duration and aspect ratio; adaptive image-to-
   // video follows the input image and has no fixed size in the payload.
@@ -1152,7 +1155,8 @@ interface SeedanceSpec {
   // 2.5 reference-to-video's task: with editing or extension, fal coerces
   // aspect_ratio (and, for editing, duration) to auto.
   taskField?: boolean;
-  // Applied to both input and output when video references are supplied.
+  // Applied to both input and output when video references are supplied and
+  // `rates` has no "<resolution>|video" entry for them.
   videoMultiplier?: number;
   // Set only on 2.0 US reference-to-video, whose one recording (with
   // video_urls) divided by 1000. Its divisor without video is unrecorded, so
@@ -1213,7 +1217,8 @@ const SEEDANCE_4K_TOKEN_RATE = 0.0094 / 1000;
 const SEEDANCE_4K_VIDEO_TOKEN_RATE = 0.0058 / 1000;
 const SEEDANCE_4K_TOKENS_PER_SECOND = 1.84 / SEEDANCE_4K_TOKEN_RATE;
 
-function seedance4kVideo(
+// Whether the request carries video input, which the cards price apart.
+function seedanceVideoInput(
   spec: SeedanceSpec,
   p: Record<string, unknown>,
   hints?: CostHints
@@ -1233,6 +1238,27 @@ interface SeedanceTokenEstimate {
 
 function positiveTokenCount(value: unknown): value is number {
   return typeof value === "number" && Number.isSafeInteger(value) && value > 0;
+}
+
+// The token counts the caller declares, or undefined when it declares none.
+function declaredSeedanceTokens(
+  video: boolean,
+  hints?: CostHints
+): SeedanceTokenEstimate | undefined {
+  const output = hints?.videoOutputTokens;
+  const input = hints?.videoInputTokens;
+  if (output === undefined && input === undefined) return undefined;
+  if (
+    !positiveTokenCount(output) ||
+    (video && !positiveTokenCount(input)) ||
+    (!video && input !== undefined && input !== 0)
+  ) {
+    return {
+      warning:
+        "Pass a positive costHints.videoOutputTokens and, for a video reference, positive costHints.videoInputTokens.",
+    };
+  }
+  return { tokens: output + (input ?? 0) };
 }
 
 function seedance4kTokens(
@@ -1259,22 +1285,9 @@ function seedance4kTokens(
       warning:
         "Pass a non-negative costHints.inputDurationSeconds for the draft's video input.",
     };
-  const video = seedance4kVideo(spec, p, hints);
-  const output = hints?.videoOutputTokens;
-  const input = hints?.videoInputTokens;
-  if (output !== undefined || input !== undefined) {
-    if (
-      !positiveTokenCount(output) ||
-      (video && !positiveTokenCount(input)) ||
-      (!video && input !== undefined && input !== 0)
-    ) {
-      return {
-        warning:
-          "Pass a positive costHints.videoOutputTokens and, for a video reference, positive costHints.videoInputTokens.",
-      };
-    }
-    return { tokens: output + (input ?? 0) };
-  }
+  const video = seedanceVideoInput(spec, p, hints);
+  const declared = declaredSeedanceTokens(video, hints);
+  if (declared) return declared;
   const seconds = seedanceSeconds(spec, p, hints);
   if (seconds === undefined)
     return {
@@ -1307,17 +1320,31 @@ function falSeedanceTokens(
     return {
       warning:
         `${id}: resolution '${String(p.resolution)}' has no published rate; ` +
-        `the card prices ${Object.keys(spec.rates).join(", ")}`,
+        `the card prices ${Object.keys(spec.rates)
+          .filter((key) => !key.includes("|"))
+          .join(", ")}`,
     };
   }
 
+  // The card may price video input at a rate of its own ("720p|video").
+  const videoRate = own(spec.rates, `${resolution}|video`) !== undefined;
+
   if (spec.taskField && p.task !== undefined && p.task !== "reference") {
-    return {
-      warning:
-        `${id}: task '${String(p.task)}' is not priced; with editing or ` +
-        "extension fal coerces aspect_ratio (and, for editing, duration) to " +
-        "auto, so the request does not fix the output size",
-    };
+    const declared = videoRate
+      ? declaredSeedanceTokens(seedanceVideoInput(spec, p, hints), hints)
+      : undefined;
+    return (
+      declared ?? {
+        warning:
+          `${id}: task '${String(p.task)}' is not priced; with editing or ` +
+          "extension fal coerces aspect_ratio (and, for editing, duration) " +
+          "to auto, so the request does not fix the output size" +
+          (videoRate
+            ? "; declare the counts as costHints.videoOutputTokens and " +
+              "costHints.videoInputTokens"
+            : ""),
+      }
+    );
   }
 
   if (resolution === "4k" && spec.sizes === SEEDANCE_2P5_SIZES) {
@@ -1446,7 +1473,11 @@ function falSeedanceTokens(
     video ? input : 0,
     spec.videoOnlyDivisor
   );
-  return { tokens: video ? tokens * (spec.videoMultiplier ?? 0.6) : tokens };
+  // A video rate of its own already carries the discount.
+  return {
+    tokens:
+      video && !videoRate ? tokens * (spec.videoMultiplier ?? 0.6) : tokens,
+  };
 }
 
 const seedance = (spec: SeedanceSpec): ModelPricing => ({
@@ -1463,11 +1494,10 @@ const seedance = (spec: SeedanceSpec): ModelPricing => ({
   select: [
     { name: "resolution", pick: (p) => seedanceResolution(spec, p) },
     {
-      name: "4k video input",
+      name: "video input",
       pick: (p, hints) =>
-        seedanceResolution(spec, p) === "4k" &&
-        spec.sizes === SEEDANCE_2P5_SIZES &&
-        seedance4kVideo(spec, p, hints)
+        own(spec.rates, `${seedanceResolution(spec, p)}|video`) !== undefined &&
+        seedanceVideoInput(spec, p, hints)
           ? "video"
           : undefined,
     },
@@ -5434,6 +5464,25 @@ export const fal: Record<string, ModelPricing> = {
     maxSeconds: 30,
     rates: SEEDANCE_2P6_RATES,
     operation: "adaptiveImage",
+    asOf: "2026-12-23",
+  }),
+  // 2.6 reference-to-video prices video input at its own rates on input plus
+  // output tokens. An edit or extension keeps the source's size, so it needs
+  // declared token counts. The recorded 4 s 720p 16:9 call on one image
+  // billed 87.3 units = 1280 x 720 x 97 / 1024 / 1000, $2.04282; no call with
+  // video input is recorded.
+  "bytedance/seedance-2.6/reference-to-video": seedance({
+    endpointId: "bytedance/seedance-2.6/reference-to-video",
+    sizes: SEEDANCE_2P6_SIZES,
+    maxSeconds: 30,
+    rates: {
+      ...SEEDANCE_2P6_RATES,
+      "720p|video": 0.014 / 1000,
+      "1080p|video": 0.0154 / 1000,
+      "4k|video": 0.0064 / 1000,
+    },
+    operation: "reference",
+    taskField: true,
     asOf: "2026-12-23",
   }),
 

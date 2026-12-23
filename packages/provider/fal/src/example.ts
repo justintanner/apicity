@@ -1285,6 +1285,20 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST bytedance.seedance2p6.referenceToVideo": {
+    "source": "fal/bytedance-seedance2p6-reference-to-video",
+    "payload": {
+      "prompt": "The cat in @Image1 blinks slowly.",
+      "image_urls": [
+        "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+      ],
+      "resolution": "720p",
+      "duration": "4",
+      "aspect_ratio": "16:9"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST bytedance.seedream.v5.flash.edit": {
     "source": "fal/bytedance-seedream-v5-flash-edit",
     "payload": {

@@ -845,7 +845,10 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
         asOf: "2026-12-23",
       },
     },
-    ["POST bytedance.seedance2p6.imageToVideo"]
+    [
+      "POST bytedance.seedance2p6.imageToVideo",
+      "POST bytedance.seedance2p6.referenceToVideo",
+    ]
   ),
   ...rows(
     "nunchux",

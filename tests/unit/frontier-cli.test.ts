@@ -63,12 +63,13 @@ describe("apicity frontier", () => {
     // video_urls edit a clip (ac-um9d4b); Bach 1.0 Pro open.
     expect(table).toMatch(/^v2v\s.*\s9\/10\s+elo$/m);
     expect(table).toContain("10/10");
-    // r2v derives 9 rows: MiniMax H3 Max and HeyGen Video 1 left on
+    // r2v derives 10 rows: MiniMax H3 Max and HeyGen Video 1 left on
     // 2026-12-15, PixVerse V7 joined once kie mapped its reference-to-video
-    // id, and on 2026-12-17 Muse Video 2 (720p) joined at #1 once fal mapped
-    // meta/muse-video-2/reference-to-video. Kling 4.0 left i2v, its only
-    // source board, on 2026-12-23.
-    expect(table).toMatch(/derived\s+2026-12-23\s+9\/9\s+elo$/m);
+    // id, Muse Video 2 (720p) joined once fal mapped
+    // meta/muse-video-2/reference-to-video, Kling 4.0 left i2v on 2026-12-23,
+    // and Kling 4.5 Preview joined at #1 once fal mapped
+    // kling/v4.5-preview/reference-to-video (ac-t11wnc).
+    expect(table).toMatch(/derived\s+2026-12-23\s+10\/10\s+elo$/m);
     // All thirteen boards now have committed top-10 snapshots.
     for (const line of lines.slice(1)) {
       expect(line).not.toContain("0/0");
@@ -713,24 +714,40 @@ describe("apicity frontier", () => {
       data: Array<{ rank: number; model: string; provider: string }>;
     };
     expect(envelope.ok).toBe(true);
-    expect([...new Set(envelope.data.map((row) => row.model))]).toHaveLength(9);
-    // Muse Video 2 (720p) leads r2v on its t2v Elo (1262) since fal mapped
-    // meta/muse-video-2/reference-to-video (ac-fajsaw).
+    expect([...new Set(envelope.data.map((row) => row.model))]).toHaveLength(
+      10
+    );
+    // Kling 4.5 Preview leads r2v on its t2v Elo (1269) since fal mapped
+    // kling/v4.5-preview/reference-to-video (ac-t11wnc).
     expect(envelope.data[0]).toMatchObject({
       rank: 1,
-      model: "Muse Video 2 (720p)",
+      model: "Kling 4.5 Preview",
       provider: "fal",
-      dotPath: "meta.museVideo2.referenceToVideo",
+      dotPath: "kling.v4p5Preview.referenceToVideo",
       price: expect.objectContaining({
         unit: "seconds",
-        min: 0.08,
-        max: 0.08,
+        min: 0.066,
+        max: 0.246,
       }),
     });
-    // PixVerse V7 is #2 on its t2v Elo (1208).
+    // Muse Video 2 (720p) is #2 on its t2v Elo (1262).
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
         rank: 2,
+        model: "Muse Video 2 (720p)",
+        provider: "fal",
+        dotPath: "meta.museVideo2.referenceToVideo",
+        price: expect.objectContaining({
+          unit: "seconds",
+          min: 0.08,
+          max: 0.08,
+        }),
+      })
+    );
+    // PixVerse V7 is #3 on its t2v Elo (1208).
+    expect(envelope.data).toContainEqual(
+      expect.objectContaining({
+        rank: 3,
         model: "PixVerse V7",
         provider: "kie",
         modelId: "pixverse-v7/reference-to-video",
@@ -741,10 +758,10 @@ describe("apicity frontier", () => {
         }),
       })
     );
-    // fal pixverse/v7/reference-to-video sits beside it at #2 (ac-vo7r3s).
+    // fal pixverse/v7/reference-to-video sits beside it at #3 (ac-vo7r3s).
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 2,
+        rank: 3,
         model: "PixVerse V7",
         provider: "fal",
         dotPath: "pixverse.v7.referenceToVideo",
@@ -756,11 +773,11 @@ describe("apicity frontier", () => {
       })
     );
     // HappyWan entered r2v at #1 on 2026-12-14, on its t2v Elo (1197),
-    // through its KIE ids with reference_task_type reference; PixVerse V7
-    // moved it to #2 and Muse Video 2 (720p) moved it to #3.
+    // through its KIE ids with reference_task_type reference; PixVerse V7,
+    // Muse Video 2 (720p), and Kling 4.5 Preview moved it to #4.
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 3,
+        rank: 4,
         model: "HappyWan",
         provider: "kie",
         modelId: "happywan/video",
@@ -768,7 +785,7 @@ describe("apicity frontier", () => {
     );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 3,
+        rank: 4,
         model: "HappyWan",
         provider: "kie",
         modelId: "happywan/video-prime",
@@ -781,7 +798,7 @@ describe("apicity frontier", () => {
     );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 4,
+        rank: 5,
         model: "Wan 3.0",
         provider: "wavespeed",
         dotPath: "api.v3.alibaba.wan3p0Prime.referenceToVideo",
@@ -794,7 +811,7 @@ describe("apicity frontier", () => {
     );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 8,
+        rank: 9,
         model: "MAGI-2",
         provider: "wavespeed",
         dotPath: "api.v3.sandAi.magi2.referenceToVideo",
@@ -806,15 +823,15 @@ describe("apicity frontier", () => {
       })
     );
     // On 2026-12-15 MiniMax H3 Max and HeyGen Video 1 left their source
-    // boards, so they left r2v: Hyperflow H3 (1157, t2v) is #7 and MAGI-2
-    // (1156, i2v) is #8. Kling 4.0 left i2v, its only
-    // source board, on 2026-12-23, so r2v has 9 rows. Dreamina Seedance 2.5
-    // Flash (720p) left i2v on 2026-12-14.
+    // boards, so they left r2v; Kling 4.0 left i2v on 2026-12-23, and Kling
+    // 4.5 Preview entered at #1: Hyperflow H3 (1157, t2v) is #8 and MAGI-2
+    // (1156, i2v) is #9. Dreamina Seedance 2.5 Flash (720p) left i2v on
+    // 2026-12-14.
     for (const model of ["MiniMax H3 Max", "HeyGen Video 1", "Kling 4.0"]) {
       expect(envelope.data.some((row) => row.model === model)).toBe(false);
     }
     expect(envelope.data).toContainEqual(
-      expect.objectContaining({ rank: 7, model: "Hyperflow H3" })
+      expect.objectContaining({ rank: 8, model: "Hyperflow H3" })
     );
     expect(
       envelope.data.some(

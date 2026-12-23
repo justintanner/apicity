@@ -1243,7 +1243,6 @@ describe("MachGen pricing", () => {
       "viduq3pf",
       "pixc1",
       "viduq3",
-      "kling4p5",
       "fishs3p",
       "fishd3",
     ];

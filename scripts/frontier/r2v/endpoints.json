@@ -1,4 +1,11 @@
 {
+  "Kling 4.5 Preview": [
+    {
+      "provider": "fal",
+      "dotPath": "kling.v4p5Preview.referenceToVideo",
+      "pricingKey": "kling/v4.5-preview/reference-to-video"
+    }
+  ],
   "Muse Video 2 (720p)": [
     {
       "provider": "fal",

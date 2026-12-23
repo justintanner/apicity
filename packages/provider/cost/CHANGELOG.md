@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price fal `kling/v4.5-preview/reference-to-video` (`POST kling.v4p5Preview.referenceToVideo`, slug `kling4p5`, display `"Kling 4.5 Preview"`) from the model card and pricing API read 2026-12-23: $0.066/s at `480p` (Draft Mode) and $0.246/s at `1080p` (default), with default `duration` 10 s (integer 3–45, or `null` requiring `costHints.durationSeconds`). Record metered per-second billing and map `Kling 4.5 Preview` at `r2v` #1 (Elo 1269, restoring 10 rows) in the derived frontier `r2v` registry. The recorded 3 s `480p` Draft Mode call billed `x-fal-billable-units: 0.8049`, $0.1980054 (`0.8049 * $0.246`, matching `3 * $0.066 = $0.198`; wallet 1.627173609 → 1.429168209 USD) (ac-t11wnc).
+
 - Price MachGen `Kling-v4.5-preview` image-to-video from the same public pricebook rows as text-to-video, which have no task-type axis: 0.049 / 0.197 USD per second at 480p / 1080p, whichever frames the request sends, with no Generation Credit. The frontier registry maps the `i2v` #1 row to it. A recorded 3 s 480p clip billed 0.147 USD, the estimate (ac-roognj).
 
 - Price MachGen `Kling-v4.5-preview` text-to-video from the public pricebook read 2026-12-23: 0.049 / 0.197 USD per second at 480p / 1080p, with no Generation Credit. Seconds are whole: a Smart length passed in `costHints.durationSeconds` rounds up, as MachGen bills it. A `draft_source_task_id` final prices at 1080p. Slug `kling4p5`, display "Kling 4.5 Preview". The frontier registry maps the `t2v` #1 row to it. A recorded 3 s 480p clip billed 0.147 USD, the estimate (ac-gdfuct).

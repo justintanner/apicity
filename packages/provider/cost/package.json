@@ -1,6 +1,6 @@
 {
   "name": "@apicity/cost",
-  "version": "0.33.14",
+  "version": "0.33.15",
   "description": "Pure-table cost & token estimation across @apicity providers — zero network calls, all rates bundled.",
   "license": "MIT",
   "repository": {

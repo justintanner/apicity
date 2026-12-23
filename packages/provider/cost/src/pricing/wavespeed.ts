@@ -3943,4 +3943,28 @@ export const wavespeed: Record<string, ModelPricing> = {
     warn: editedVideoWarn("bytedance/seedance-2.6-flash/video-extend"),
     source: source("bytedance/seedance-2.6-flash/video-extend", "2026-12-23"),
   },
+  // Page record on 2026-12-23: base_price 380000 micros, discount_rate 90,
+  // formula_shape 425cb05000933c6c, price inputs duration, reference_videos,
+  // resolution. Its llms.txt and 34 free quotes the same day agree on list 0.38
+  // / 0.95 / 1.52 USD per output second at 720p / 1080p / 4k without reference
+  // videos, and 0.23 / 0.575 / 0.92 per billed input and output second with
+  // them (seedance2p6ReferenceUnits). Reference images, reference audio,
+  // generate_audio, aspect_ratio and output_format add nothing. Payable is 90%
+  // of list with no published end date, so the table keeps the list rates.
+  "bytedance/seedance-2.6/text-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: seedance2p6ReferenceUnits,
+    select: seedance2p6ReferenceSelect,
+    rates: {
+      "no-video|720p": 0.38,
+      "no-video|1080p": 0.95,
+      "no-video|4k": 1.52,
+      "video|720p": 0.23,
+      "video|1080p": 0.575,
+      "video|4k": 0.92,
+    },
+    warn: referenceVideosWarn("bytedance/seedance-2.6/text-to-video"),
+    source: source("bytedance/seedance-2.6/text-to-video", "2026-12-23"),
+  },
 };

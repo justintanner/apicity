@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.bytedance.seedance2p6Flash.imageToVideo` on a new `api.v3.bytedance.seedance2p6Flash` namespace (`WaveSpeedBytedanceSeedance2p6FlashImageToVideoMethod`, `WaveSpeedBytedanceSeedance2p6FlashImageToVideoRequest`, `WaveSpeedBytedanceSeedance2p6FlashImageToVideoRequestSchema`, `WaveSpeedBytedanceSeedance2p6FlashNamespace`) for Seedance 2.6 Flash image-to-video. The schema follows WaveSpeed's published one, read 2026-12-23: required `prompt` and `image`; optional `last_image`, `resolution`, `duration`, `generate_audio`, `output_format` (ac-hw5ywf).
+
 - Add `api.v3.bytedance.seedance2p6.videoEdit` (`WaveSpeedBytedanceSeedance2p6VideoEditMethod`, `WaveSpeedBytedanceSeedance2p6VideoEditRequest`, `WaveSpeedBytedanceSeedance2p6VideoEditRequestSchema`) for Seedance 2.6 video edit. The schema follows WaveSpeed's published one, read 2026-12-23: required `prompt` and `video`; optional `reference_images`, `reference_audios`, `resolution`, `generate_audio`, `output_format` (ac-8dy1ga).
 
 - Add `api.v3.bytedance.seedance2p6.referenceToVideo` (`WaveSpeedBytedanceSeedance2p6ReferenceToVideoMethod`, `WaveSpeedBytedanceSeedance2p6ReferenceToVideoRequest`, `WaveSpeedBytedanceSeedance2p6ReferenceToVideoRequestSchema`) for Seedance 2.6 reference-to-video. The schema follows WaveSpeed's published one, read 2026-12-23: required `prompt`; optional `reference_images` (30), `reference_videos` (10), `reference_audios` (10), `aspect_ratio` (default `16:9`), `resolution` (`720p`/`1080p`/`4k`, default `720p`), `duration` (whole seconds, 4-30, default 5), `generate_audio` (default true) and `output_format` (`mp4`/`mov`) (ac-yw51n7).

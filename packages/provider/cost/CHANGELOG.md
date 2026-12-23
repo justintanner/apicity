@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed `bytedance/seedance-2.6-flash/image-to-video` at list $0.16 / $0.32 per second at 720p / 1080p (slug `sd2p6flash`, display "Seedance 2.6 Flash"). The page record, llms.txt and 14 free quotes read 2026-12-23 agree. WaveSpeed was charging 90% of list that day, with no published end date (ac-hw5ywf).
+
 - Price MachGen `Seedance-2.6` text-to-video, image-to-video and reference-to-video from the public pricebook read 2026-12-23: 0.25272 / 0.62208 / 1.01088 USD per second at 720p / 1080p / 2160p, and 0.1512 / 0.37422 / 0.62208 with a reference video, billed on input plus output seconds (pass `costHints.inputDurationSeconds`). Rates are gross, before the rows' 15% Generation Credit. Slug `sd2p6`, display "Seedance 2.6". A recorded 4 s 720p image-to-video billed 1.01088 USD gross, the estimate (ac-ph7zcr).
 
 - Price WaveSpeed `bytedance/seedance-2.6/video-edit` at list $0.46 / $1.15 / $1.84 per second of the source clip at 720p / 1080p / 4k, its length rounded up and held to 4-30 s (slug `sd2p6`, display "Seedance 2.6 Edit"). The page record, llms.txt and 14 free quotes read 2026-12-23 agree. Pass the clip length in `costHints.inputDurationSeconds`; without it the estimate fails closed (ac-8dy1ga).

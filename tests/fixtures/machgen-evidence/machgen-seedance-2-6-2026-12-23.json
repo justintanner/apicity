@@ -1,0 +1,330 @@
+{
+  "capturedAt": "2026-12-23",
+  "source": "This account's GET https://api.machgen.ai/api/v0/models, the public pricebook GET https://api.machgen.ai/api/v0/billing/pricebook/public, and free POST https://api.machgen.ai/api/v0/generate requests that MachGen refused before accepting a task. The R2V reference counts, operations and the prompt limit come from the model list alone: MachGen checks them after every rule that makes a free refusal certain.",
+  "probes": [
+    {
+      "label": "t2v-height-999",
+      "at": "2026-12-23T05:22:08.197Z",
+      "request": {
+        "model": "Seedance-2.6",
+        "task_type": "T2V",
+        "prompt": "A cat walks across a sunlit wooden floor.",
+        "video_config": {
+          "height": 999,
+          "duration_secs": 999
+        }
+      },
+      "status": 400,
+      "response": "Seedance-2.6 does not support T2V height=999; allowed heights: [720, 1080, 2160]"
+    },
+    {
+      "label": "i2v-height-480",
+      "at": "2026-12-23T05:22:09.934Z",
+      "request": {
+        "model": "Seedance-2.6",
+        "task_type": "I2V",
+        "prompt": "A cat walks across a sunlit wooden floor.",
+        "video_config": {
+          "height": 480,
+          "duration_secs": 999
+        },
+        "src_image_urls": ["https://example.com/apicity-no-such-image.jpg"]
+      },
+      "status": 400,
+      "response": "Seedance-2.6 does not support I2V height=480; allowed heights: [720, 1080, 2160]"
+    },
+    {
+      "label": "r2v-height-480",
+      "at": "2026-12-23T05:22:11.642Z",
+      "request": {
+        "model": "Seedance-2.6",
+        "task_type": "R2V",
+        "prompt": "A cat walks across a sunlit wooden floor.",
+        "video_config": {
+          "height": 480,
+          "duration_secs": 999
+        },
+        "src_image_urls": ["https://example.com/apicity-no-such-image.jpg"]
+      },
+      "status": 400,
+      "response": "Seedance-2.6 does not support R2V height=480; allowed heights: [720, 1080, 2160]"
+    },
+    {
+      "label": "t2v-ratio",
+      "at": "2026-12-23T05:22:13.357Z",
+      "request": {
+        "model": "Seedance-2.6",
+        "task_type": "T2V",
+        "prompt": "A cat walks across a sunlit wooden floor.",
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "aspect_ratio": "2:1"
+        }
+      },
+      "status": 400,
+      "response": "Seedance-2.6 does not support T2V aspect_ratio='2:1'; allowed aspect ratios: ['adaptive', '16:9', '9:16', '1:1', '4:3', '3:4', '21:9']"
+    },
+    {
+      "label": "i2v-ratio",
+      "at": "2026-12-23T05:22:15.061Z",
+      "request": {
+        "model": "Seedance-2.6",
+        "task_type": "I2V",
+        "prompt": "A cat walks across a sunlit wooden floor.",
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "aspect_ratio": "16:9"
+        },
+        "src_image_urls": ["https://example.com/apicity-no-such-image.jpg"]
+      },
+      "status": 400,
+      "response": "Seedance-2.6 does not support I2V aspect_ratio='16:9'; allowed aspect ratios: ['adaptive']"
+    },
+    {
+      "label": "r2v-ratio",
+      "at": "2026-12-23T05:22:16.764Z",
+      "request": {
+        "model": "Seedance-2.6",
+        "task_type": "R2V",
+        "prompt": "A cat walks across a sunlit wooden floor.",
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "aspect_ratio": "2:1"
+        },
+        "src_image_urls": ["https://example.com/apicity-no-such-image.jpg"]
+      },
+      "status": 400,
+      "response": "Seedance-2.6 does not support R2V aspect_ratio='2:1'; allowed aspect ratios: ['adaptive', '16:9', '9:16', '1:1', '4:3', '3:4', '21:9']"
+    },
+    {
+      "label": "t2v-duration",
+      "at": "2026-12-23T05:22:18.492Z",
+      "request": {
+        "model": "Seedance-2.6",
+        "task_type": "T2V",
+        "prompt": "A cat walks across a sunlit wooden floor.",
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "aspect_ratio": "16:9"
+        }
+      },
+      "status": 400,
+      "response": "Seedance-2.6 does not support T2V duration_secs=999; allowed durations: [-1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "label": "i2v-duration",
+      "at": "2026-12-23T05:22:20.217Z",
+      "request": {
+        "model": "Seedance-2.6",
+        "task_type": "I2V",
+        "prompt": "A cat walks across a sunlit wooden floor.",
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "aspect_ratio": "adaptive"
+        },
+        "src_image_urls": ["https://example.com/apicity-no-such-image.jpg"]
+      },
+      "status": 400,
+      "response": "Seedance-2.6 does not support I2V duration_secs=999; allowed durations: [-1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "label": "r2v-duration",
+      "at": "2026-12-23T05:22:21.930Z",
+      "request": {
+        "model": "Seedance-2.6",
+        "task_type": "R2V",
+        "prompt": "A cat walks across a sunlit wooden floor.",
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "aspect_ratio": "16:9"
+        },
+        "src_image_urls": ["https://example.com/apicity-no-such-image.jpg"]
+      },
+      "status": 400,
+      "response": "Seedance-2.6 does not support R2V duration_secs=999; allowed durations: [-1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+    },
+    {
+      "label": "i2v-images-3",
+      "at": "2026-12-23T05:24:11.010Z",
+      "request": {
+        "model": "Seedance-2.6",
+        "task_type": "I2V",
+        "prompt": "A cat walks across a sunlit wooden floor.",
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "aspect_ratio": "adaptive"
+        },
+        "src_image_urls": [
+          "https://example.com/apicity-no-such-image.jpg",
+          "https://example.com/apicity-no-such-image.jpg",
+          "https://example.com/apicity-no-such-image.jpg"
+        ]
+      },
+      "status": 400,
+      "response": "I2V accepts at most 2 source images; got 3"
+    },
+    {
+      "label": "t2v-draft",
+      "at": "2026-12-23T05:24:12.721Z",
+      "request": {
+        "model": "Seedance-2.6",
+        "task_type": "T2V",
+        "prompt": "A cat walks across a sunlit wooden floor.",
+        "video_config": {
+          "height": 720,
+          "duration_secs": 999,
+          "aspect_ratio": "adaptive"
+        },
+        "draft": true
+      },
+      "status": 400,
+      "response": "Draft is only available for Seedance 2.5 video"
+    }
+  ],
+  "wallet": {
+    "before": {
+      "balance_micros": 9154383
+    },
+    "after": {
+      "balance_micros": 9154383
+    }
+  },
+  "modelList": {
+    "readAt": "2026-12-23T05:22:05.585Z",
+    "surfaces": ["F2F", "I2V", "R2V", "T2V"],
+    "maxPromptChars": 25000,
+    "r2vReferences": {
+      "images": 30,
+      "videos": 10,
+      "audios": 10
+    },
+    "operations": {
+      "edit": {
+        "aspect_ratio": "adaptive",
+        "duration": "match_source",
+        "min_source_duration_secs": 4
+      },
+      "extend": {
+        "aspect_ratio": "adaptive",
+        "duration": "requested",
+        "min_source_duration_secs": null
+      },
+      "reference": {
+        "aspect_ratio": "requested",
+        "duration": "requested",
+        "min_source_duration_secs": null
+      }
+    },
+    "lastFrame": true
+  },
+  "pricebook": [
+    {
+      "height": 2160,
+      "has_input_video": false,
+      "task_type": null,
+      "unit": "PER_SECOND",
+      "unit_price_micros": 1010880,
+      "discount_percent": 0,
+      "generation_credit_percent": 15
+    },
+    {
+      "height": 1080,
+      "has_input_video": false,
+      "task_type": null,
+      "unit": "PER_SECOND",
+      "unit_price_micros": 622080,
+      "discount_percent": 0,
+      "generation_credit_percent": 15
+    },
+    {
+      "height": 720,
+      "has_input_video": false,
+      "task_type": null,
+      "unit": "PER_SECOND",
+      "unit_price_micros": 252720,
+      "discount_percent": 0,
+      "generation_credit_percent": 15
+    },
+    {
+      "height": 2160,
+      "has_input_video": true,
+      "task_type": null,
+      "unit": "PER_SECOND",
+      "unit_price_micros": 622080,
+      "discount_percent": 0,
+      "generation_credit_percent": 15
+    },
+    {
+      "height": 1080,
+      "has_input_video": true,
+      "task_type": null,
+      "unit": "PER_SECOND",
+      "unit_price_micros": 374220,
+      "discount_percent": 0,
+      "generation_credit_percent": 15
+    },
+    {
+      "height": 720,
+      "has_input_video": true,
+      "task_type": null,
+      "unit": "PER_SECOND",
+      "unit_price_micros": 151200,
+      "discount_percent": 0,
+      "generation_credit_percent": 15
+    }
+  ],
+  "taskTypes": {
+    "Seedance-2.6": ["I2V", "R2V", "T2V"]
+  },
+  "grids": {
+    "Seedance-2.6": {
+      "T2V": {
+        "heights": [720, 1080, 2160],
+        "durations": [
+          -1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+          22, 23, 24, 25, 26, 27, 28, 29, 30
+        ],
+        "aspectRatios": [
+          "adaptive",
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "21:9"
+        ]
+      },
+      "I2V": {
+        "heights": [720, 1080, 2160],
+        "durations": [
+          -1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+          22, 23, 24, 25, 26, 27, 28, 29, 30
+        ],
+        "aspectRatios": ["adaptive"]
+      },
+      "R2V": {
+        "heights": [720, 1080, 2160],
+        "durations": [
+          -1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+          22, 23, 24, 25, 26, 27, 28, 29, 30
+        ],
+        "aspectRatios": [
+          "adaptive",
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "21:9"
+        ]
+      }
+    }
+  }
+}

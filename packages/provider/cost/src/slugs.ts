@@ -1228,6 +1228,8 @@ export const MODEL_SLUGS = {
     "Seedance-2.5-Flash": "sd2p5flash",
     // Same model fal, kie, nunchux and WaveSpeed sell as kling4.
     "Kling-v4": "kling4",
+    // Same model fal and WaveSpeed sell as sd2p6.
+    "Seedance-2.6": "sd2p6",
     // Same model ElevenLabs, kie and WaveSpeed sell as elv4.
     "Eleven-v4": "elv4",
     "Fish-S3-Pro": "fishs3p",
@@ -2678,6 +2680,7 @@ export const MODEL_DISPLAY = {
     "Gemini-Omni-1.2-Flash": "Gemini Omni 1.2 Flash",
     "Seedance-2.5-Flash": "Seedance 2.5 Flash",
     "Kling-v4": "Kling 4.0",
+    "Seedance-2.6": "Seedance 2.6",
     "Eleven-v4": "Eleven v4",
     "Fish-S3-Pro": "Fish Audio S3 Pro",
     "Fish-Drama-3": "Fish Audio Drama 3",

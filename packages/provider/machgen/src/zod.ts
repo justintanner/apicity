@@ -53,6 +53,10 @@ export const MACHGEN_VIDEO_MODEL_TASK_TYPES = {
   // account's GET /api/v0/models also lists T2V on 2026-12-17; I2V and R2V
   // are wired and priced.
   "Kling-v4": ["I2V", "R2V"],
+  // On this account's GET /api/v0/models (F2F, I2V, R2V, T2V) and the public
+  // pricebook on 2026-12-23, absent from the docs' models table. F2F is not a
+  // generate task type.
+  "Seedance-2.6": ["T2V", "I2V", "R2V"],
   "Topaz-Video-Precision": ["UPSCALE"],
   "Topaz-Video-Precision-Animation": ["UPSCALE"],
   "Topaz-Video-Generative": ["UPSCALE"],
@@ -517,6 +521,33 @@ export const MACHGEN_VIDEO_GRIDS: Readonly<
       promptChars: { ascii: 26000, nonAscii: 11000 },
     },
   },
+  // GET /api/v0/models and MachGen's 400s, 2026-12-23
+  // (tests/fixtures/machgen-evidence/machgen-seedance-2-6-2026-12-23.json):
+  // Seedance-2.5's surfaces without 480p or draft mode. The R2V reference
+  // counts are the model list's, where the REST docs now send callers for
+  // them. That list also says an edit or extend takes the adaptive ratio, an
+  // edit's source runs at least 4 s, and a prompt has at most 25,000
+  // characters; the grid leaves those three to MachGen, as on Seedance-2.5.
+  "Seedance-2.6": {
+    T2V: {
+      heights: [720, 1080, 2160],
+      durations: [-1, ...secs(4, 30)],
+      aspectRatios: ADAPTIVE,
+    },
+    I2V: {
+      heights: [720, 1080, 2160],
+      durations: [-1, ...secs(4, 30)],
+      aspectRatios: ["adaptive"],
+      endFrame: true,
+    },
+    R2V: {
+      heights: [720, 1080, 2160],
+      durations: [-1, ...secs(4, 30)],
+      aspectRatios: ADAPTIVE,
+      references: { images: 30, videos: 10, audios: 10 },
+      operations: ["reference", "edit", "extend"],
+    },
+  },
 };
 
 // UPSCALE target heights, read from 400s of MachGen's upscale quote, and the
@@ -671,12 +702,14 @@ export const MACHGEN_I2I_MAX_IMAGES: Readonly<Record<string, number>> = {
   "MAI-Image-2.7-Flash": 5,
 };
 
-// MachGen's REST docs cap reference images at 9 and reference videos at 3
-// (https://www.machgen.ai/docs/rest_api#reference-video-and-audio). Every
-// video task keeps those ceilings unless an R2V grid declares its own (such as
-// Kling-v4's 10 images and 5 videos).
+// MachGen's REST docs capped references at 9 images, 3 videos and 3 audio
+// clips (https://www.machgen.ai/docs/rest_api#reference-video-and-audio); by
+// 2026-12-23 that section says the counts depend on the model. Every video
+// task keeps the old ceilings unless an R2V grid declares its own (Kling-v4's
+// 10 images and 5 videos, Seedance-2.6's 30, 10 and 10).
 const VIDEO_MAX_IMAGES = 9;
 const VIDEO_MAX_VIDEOS = 3;
+const MAX_AUDIOS = 3;
 // The element cap of a grid without maxElements, as 0.33.7 set it on the
 // element_ids and element_handles fields.
 const LEGACY_MAX_ELEMENTS = 3;
@@ -1424,7 +1457,8 @@ export const MachGenGenerateRequestSchema = z
       .optional(),
     // The video cap depends on the model's R2V grid, so the refinement checks it.
     src_video_urls: z.array(z.string()).optional(),
-    src_audio_urls: z.array(z.string()).max(3).optional(),
+    // The audio cap depends on the model's R2V grid, so the refinement checks it.
+    src_audio_urls: z.array(z.string()).optional(),
     src_task_ids: z.array(z.string()).optional(),
     src_file_urls: z.array(z.string()).max(1).optional(),
     src_webpage_urls: z.array(z.string()).max(1).optional(),
@@ -1464,6 +1498,16 @@ export const MachGenGenerateRequestSchema = z
     const videos = req.src_video_urls ?? [];
     const audios = req.src_audio_urls ?? [];
     const keyframes = req.keyframe_indices;
+    // Every task keeps this cap unless an R2V grid sets its own, checked below.
+    const gridAudioCap =
+      req.task_type === "R2V"
+        ? MACHGEN_VIDEO_GRIDS[req.model]?.R2V?.references?.audios
+        : undefined;
+    if (audios.length > MAX_AUDIOS && gridAudioCap === undefined)
+      issue(
+        ["src_audio_urls"],
+        `${req.task_type} accepts at most ${MAX_AUDIOS} reference audio clips; got ${audios.length}`
+      );
     const imageModel = isImageModel(req.model) ? req.model : undefined;
     if (req.task_type === "T2S" || req.task_type === "T2D") {
       if (

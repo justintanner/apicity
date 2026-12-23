@@ -62,6 +62,7 @@ const PRICED_TASKS: Record<string, readonly string[]> = {
   "Gemini-Omni-1.2-Flash": [...ALL, "UPSCALE"],
   "Seedance-2.5-Flash": ALL,
   "Kling-v4": ["I2V", "R2V"],
+  "Seedance-2.6": ALL,
   "Vidu-Q4-Preview": ["I2V", "R2V"],
   "Vidu-Q3-Pro-Fast": ["I2V"],
   "Pixverse-V6": ALL,
@@ -748,6 +749,22 @@ export const machgen: Record<string, ModelPricing> = {
     },
     [videoInput, height],
     { ...pricebookSource, asOf: "2026-11-25" }
+  ),
+  // Public pricebook, read 2026-12-23: 252720 / 622080 / 1010880 micros per
+  // second at 720p / 1080p / 2160p, and 151200 / 374220 / 622080 with an input
+  // video, which adds its own seconds. Gross, before the rows' 15% Generation
+  // Credit, with no promotion. A 720p 4 s I2V billed 1010880 micros gross.
+  "Seedance-2.6": flat(
+    {
+      "no-video|720": 0.25272,
+      "no-video|1080": 0.62208,
+      "no-video|2160": 1.01088,
+      "video|720": 0.1512,
+      "video|1080": 0.37422,
+      "video|2160": 0.62208,
+    },
+    [videoInput, height],
+    { ...pricebookSource, asOf: "2026-12-23" }
   ),
   // Public pricebook, read 2026-12-17: 157000 / 235000 / 549000 micros per
   // second at 720p / 1080p / 2160p without input video, and 94000 / 141000 /

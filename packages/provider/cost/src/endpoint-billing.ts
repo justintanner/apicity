@@ -851,6 +851,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       "POST bytedance.seedance2p6.textToVideo",
       "POST bytedance.seedance2p6.flash.imageToVideo",
       "POST bytedance.seedance2p6.flash.referenceToVideo",
+      "POST bytedance.seedance2p6.flash.textToVideo",
     ]
   ),
   ...rows(

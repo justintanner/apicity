@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add ByteDance Seedance 2.6 Flash text-to-video on fal at `run.bytedance.seedance2p6.flash.textToVideo` (`POST https://fal.run/bytedance/seedance-2.6/flash/text-to-video`), a leaf on the existing `run.bytedance.seedance2p6.flash` namespace. It generates a 4–30 s video with audio at `720p` or `1080p` from a prompt. `@apicity/cost` prices it per 1,000 tokens at $0.0094 and $0.0084. A recorded 4 s 720p call billed 87.3 units, $0.82062 (ac-fzfdnj).
+
 - **wavespeed**: Seedance 2.6 text-to-video at `api.v3.bytedance.seedance2p6.textToVideo` (`POST https://api.wavespeed.ai/api/v3/bytedance/seedance-2.6/text-to-video`). It takes `prompt`, with optional `reference_images`, `reference_videos`, `reference_audios`, `aspect_ratio`, `resolution`, `duration`, `generate_audio`, `output_format`. `@apicity/cost` prices it at list $0.38 / $0.95 / $1.52 per second at 720p / 1080p / 4k; with reference videos, the billed input and the output seconds cost $0.23 / $0.575 / $0.92 each (ac-jzm60t).
 
 - **nunchux**: `v2.bytedance.contents.generations.tasks` accepts Seedance 2.6 Flash (`dreamina-seedance-2-6-flash-261215`) for text-to-video, image-to-video (with an optional last frame) and reference-to-video, at `720p` or `1080p` and 4-30 s. The `/v1` schema now refuses the three Seedance ids that Nunchux serves on `/v2` only (2.6, 2.6 Flash and 2.5 Flash) and names the `/v2` route; Nunchux's `/v1` does not know 2.6 or 2.6 Flash. `@apicity/cost` prices it from the price feed at $4.70 / $4.20 per million video tokens at `720p` / `1080p`, and $2.80 / $2.50 with a reference video. The recorded 4 s, 720p call on `cat1.jpg` billed 87,850 tokens, $0.412895, the estimate (ac-l0b3cp).

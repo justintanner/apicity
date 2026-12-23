@@ -57,6 +57,10 @@ export const MACHGEN_VIDEO_MODEL_TASK_TYPES = {
   // pricebook on 2026-12-23, absent from the docs' models table. F2F is not a
   // generate task type.
   "Seedance-2.6": ["T2V", "I2V", "R2V"],
+  // Kling 4.5 Preview (https://www.machgen.ai/docs/rest_api/models/kling).
+  // This account's GET /api/v0/models also lists I2V on 2026-12-23; T2V is
+  // wired and priced.
+  "Kling-v4.5-preview": ["T2V"],
   "Topaz-Video-Precision": ["UPSCALE"],
   "Topaz-Video-Precision-Animation": ["UPSCALE"],
   "Topaz-Video-Generative": ["UPSCALE"],
@@ -546,6 +550,20 @@ export const MACHGEN_VIDEO_GRIDS: Readonly<
       aspectRatios: ADAPTIVE,
       references: { images: 30, videos: 10, audios: 10 },
       operations: ["reference", "edit", "extend"],
+    },
+  },
+  // GET /api/v0/models, MachGen's 400s and its Kling docs page, 2026-12-23
+  // (tests/fixtures/machgen-evidence/machgen-kling-v4-5-preview-2026-12-23.json).
+  // MachGen marks every 480p clip as a draft and refuses `draft: true` at
+  // 1080p, a rule the grid leaves to it. Sound is always on: this model has no
+  // audio switch.
+  "Kling-v4.5-preview": {
+    T2V: {
+      heights: [480, 1080],
+      durations: [-1, ...secs(3, 45)],
+      aspectRatios: ADAPTIVE,
+      fps: [24],
+      promptChars: { ascii: 52000, nonAscii: 22000 },
     },
   },
 };

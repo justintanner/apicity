@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **wavespeed**: Seedance 2.6 Flash video extend at `api.v3.bytedance.seedance2p6Flash.videoExtend` (`POST https://api.wavespeed.ai/api/v3/bytedance/seedance-2.6-flash/video-extend`). It takes `prompt` and `video`, with optional `resolution`, `duration`, `generate_audio`. `@apicity/cost` prices it at list $0.095 / $0.19 at 720p / 1080p for each billed source second and each new second (ac-f5hp82).
+
 - Add ByteDance Seedance 2.6 Flash reference-to-video on fal at `run.bytedance.seedance2p6.flash.referenceToVideo` (`POST https://fal.run/bytedance/seedance-2.6/flash/reference-to-video`), a leaf on the existing `run.bytedance.seedance2p6.flash` namespace. It takes up to 10 images, 5 videos and 5 audio files, and `task` also edits or extends a clip. `@apicity/cost` prices it per 1,000 tokens at $0.0094 (`720p`) and $0.0084 (`1080p`), or $0.0056 and $0.0050 with video input. A recorded 4 s 720p call on one image billed 87.3 units, $0.82062 (ac-e9079l).
 
 - **wavespeed**: Seedance 2.6 video extend at `api.v3.bytedance.seedance2p6.videoExtend` (`POST https://api.wavespeed.ai/api/v3/bytedance/seedance-2.6/video-extend`). It takes `prompt` and `video`, with optional `resolution`, `duration`, `generate_audio`. `@apicity/cost` prices it at list $0.23 / $0.575 / $0.92 at 720p / 1080p / 4k for each billed source second and each new second (ac-m56j2a).

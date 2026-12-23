@@ -722,6 +722,18 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.bytedance.seedance2p6Flash.videoExtend": {
+    "source": "wavespeed/bytedance-seedance-2-6-flash-video-extend",
+    "payload": {
+      "prompt": "The cat stands up, stretches and walks out of the frame.",
+      "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+      "resolution": "720p",
+      "duration": 4,
+      "generate_audio": false
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.bytedance.seedreamV5p5": {
     "source": "wavespeed/bytedance-seedream-v5-5",
     "payload": {

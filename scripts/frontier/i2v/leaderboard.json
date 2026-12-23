@@ -1,14 +1,14 @@
 {
   "leaderboardId": "AA-Video-I2V v2.1",
   "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
-  "capturedOn": "2026-12-17",
+  "capturedOn": "2026-12-23",
   "methodology": "Elo from blind comparisons by validated private evaluators.",
   "entries": [
     {
       "rank": 1,
-      "model": "HappyWan",
-      "creator": "Alibaba",
-      "elo": 1186
+      "model": "Kling 4.5 Preview",
+      "creator": "KlingAI",
+      "elo": 1246
     },
     {
       "rank": 2,
@@ -24,33 +24,33 @@
     },
     {
       "rank": 4,
+      "model": "HappyWan",
+      "creator": "Alibaba",
+      "elo": 1184
+    },
+    {
+      "rank": 5,
       "model": "Dreamina Seedance 2.5",
       "creator": "ByteDance Seed",
       "elo": 1158
     },
     {
-      "rank": 5,
+      "rank": 6,
       "model": "MAGI-2",
       "creator": "Sand.ai",
       "elo": 1156
     },
     {
-      "rank": 6,
+      "rank": 7,
       "model": "Bach 1.0 Pro",
       "creator": "Video Rebirth",
-      "elo": 1151
-    },
-    {
-      "rank": 7,
-      "model": "Utopai X",
-      "creator": "Utopai Studios",
-      "elo": 1149
+      "elo": 1150
     },
     {
       "rank": 8,
-      "model": "Boreal-H3",
-      "creator": "Creatify",
-      "elo": 1140
+      "model": "Utopai X",
+      "creator": "Utopai Studios",
+      "elo": 1149
     },
     {
       "rank": 9,
@@ -60,9 +60,9 @@
     },
     {
       "rank": 10,
-      "model": "Kling 4.0",
-      "creator": "KlingAI",
-      "elo": 1137
+      "model": "Boreal-H3",
+      "creator": "Creatify",
+      "elo": 1138
     }
   ]
 }

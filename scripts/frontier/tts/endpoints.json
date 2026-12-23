@@ -62,6 +62,7 @@
       "pricingKey": "elevenlabs/eleven-v4"
     }
   ],
+  "Mistral Voxtral 3.1 TTS": [],
   "Fish Audio S3 Pro": [
     {
       "provider": "machgen",
@@ -95,6 +96,5 @@
       "dotPath": "api.v3.google.gemini3p8Flash.textToSpeech",
       "pricingKey": "google/gemini-3.8-flash/text-to-speech"
     }
-  ],
-  "Lightning V3.1 Pro (Oct 2026)": []
+  ]
 }

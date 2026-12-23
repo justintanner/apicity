@@ -278,52 +278,5 @@
       "dotPath": "api.v3.bytedance.seedance2p0.referenceToVideo",
       "pricingKey": "bytedance/seedance-2.0/reference-to-video"
     }
-  ],
-  "Kling 4.0": [
-    {
-      "provider": "fal",
-      "dotPath": "kling.v4.referenceToVideo",
-      "pricingKey": "kling/v4/reference-to-video"
-    },
-    {
-      "provider": "fal",
-      "dotPath": "kling.v4.flash.referenceToVideo",
-      "pricingKey": "kling/v4/flash/reference-to-video"
-    },
-    {
-      "provider": "kie",
-      "dotPath": "api.v1.jobs.createTask",
-      "modelId": "kling-4.0/reference-to-video"
-    },
-    {
-      "provider": "kie",
-      "dotPath": "api.v1.jobs.createTask",
-      "modelId": "kling-4.0/flash-reference-to-video"
-    },
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.kwaivgi.klingV4p0.referenceToVideo",
-      "pricingKey": "kwaivgi/kling-v4.0/reference-to-video"
-    },
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.kwaivgi.klingV4p0Flash.referenceToVideo",
-      "pricingKey": "kwaivgi/kling-v4.0-flash/reference-to-video"
-    },
-    {
-      "provider": "nunchux",
-      "dotPath": "v1.klingai.omniVideo.kling4p0",
-      "pricingKey": "klingai/omni-video/kling-4.0"
-    },
-    {
-      "provider": "nunchux",
-      "dotPath": "v2.klingai.omniVideo.kling4p0Flash",
-      "pricingKey": "klingai/omni-video/kling-4.0-flash"
-    },
-    {
-      "provider": "machgen",
-      "dotPath": "api.v0.generate",
-      "modelId": "Kling-v4"
-    }
   ]
 }

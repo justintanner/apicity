@@ -1486,6 +1486,42 @@ length and KIE bills what it generates, so pass the expected length to
 [Seedance 2.5 Flash](https://docs.kie.ai/market/bytedance/seedance-2-5-flash.md)
 page.
 
+## Seedance 2.6
+
+`bytedance/seedance-2-6` takes the Seedance 2.5 fields at `720p`, `1080p`
+or `4k`, with a 20480-character prompt and no draft mode. One model id
+covers text-to-video (`prompt`), image-to-video (`first_frame_url`, with an
+optional `last_frame_url`) and reference-to-video (up to 30 images, 10
+videos and 10 audio clips); frames and references cannot be combined.
+`omni_reference_task_type` follows the rules described for 2.5 Flash above,
+so `"edit"` and `"extend"` give video-to-video on `reference_video_urls`.
+
+```typescript
+declare const firstFrame: string;
+
+const seedance26 = await kie.post.api.v1.jobs.createTask({
+  model: "bytedance/seedance-2-6",
+  input: {
+    prompt: "The cat blinks slowly and turns its head toward the camera.",
+    first_frame_url: firstFrame,
+    resolution: "720p",
+    duration: 4,
+    generate_audio: false,
+  },
+});
+
+console.log(seedance26.data?.taskId);
+```
+
+It bills per second by resolution and video input: 66.5 credits ($0.3325)
+at 720p, 167.5 ($0.8375) at 1080p and 267 ($1.335) at 4k without video
+input, and 40.5 ($0.2025), 100.5 ($0.5025) and 165.5 ($0.8275) with it, on
+the input and output seconds together. An omitted `duration` is 5 s; with
+`-1`, pass the expected length to `@apicity/cost` as
+`costHints.durationSeconds`. The recorded call above on a 3:4 photo rendered
+a 4.04 s 834x1112 clip in 235 s and billed 266 credits ($1.33). See KIE's
+[Seedance 2.6](https://docs.kie.ai/market/bytedance/seedance-2-6.md) page.
+
 ## Seedance 2 Mini createTask flow
 
 Seedance 2 Mini also uses the shared KIE jobs endpoints. Submit

@@ -335,6 +335,7 @@ export const KIE_MEDIA_MODELS = [
   "bytedance/seedance-2-5",
   "bytedance/seedance-2-5-draft",
   "bytedance/seedance-2-5-flash",
+  "bytedance/seedance-2-6",
   "bytedance/seedance-2-mini",
   // ByteDance non-Seedance createTask models — enum-only (Seedance alias is
   // product-anchored; seedream/v1-* ids do not match it).
@@ -4279,6 +4280,7 @@ const SEEDANCE_25_REFERENCE_FIELDS = [
 ] as const;
 
 interface Seedance25ScenarioInput {
+  prompt?: string;
   first_frame_url?: string;
   last_frame_url?: string;
   reference_image_urls?: string[];
@@ -4297,13 +4299,14 @@ function hasSeedance25Reference(input: Seedance25ScenarioInput): boolean {
   );
 }
 
-// Seedance 2.5 and 2.5 Flash document the same three mutually exclusive
+// Seedance 2.5, 2.5 Flash and 2.6 document the same three mutually exclusive
 // scenarios: first frame, first and last frames, and multimodal reference.
-// A frame request also takes only the adaptive aspect ratio.
+// On 2.5 and 2.5 Flash, named by adaptiveFrameLabel, a frame request also
+// takes only the adaptive aspect ratio; the 2.6 page states no such rule.
 function addSeedance25ScenarioIssues(
   input: Seedance25ScenarioInput,
   ctx: z.RefinementCtx,
-  label: string
+  adaptiveFrameLabel?: string
 ): void {
   const hasFirstFrame = Boolean(input.first_frame_url);
   const hasLastFrame = Boolean(input.last_frame_url);
@@ -4321,10 +4324,10 @@ function addSeedance25ScenarioIssues(
     return;
   }
 
-  if (input.aspect_ratio !== "adaptive") {
+  if (adaptiveFrameLabel && input.aspect_ratio !== "adaptive") {
     ctx.addIssue({
       code: "custom",
-      message: `${label} first-frame and first-last-frame tasks only support adaptive aspect ratio`,
+      message: `${adaptiveFrameLabel} first-frame and first-last-frame tasks only support adaptive aspect ratio`,
       path: ["input", "aspect_ratio"],
     });
   }
@@ -4340,7 +4343,24 @@ function addSeedance25ScenarioIssues(
   }
 }
 
-// Seedance 2.5 and 2.5 Flash document the same omni_reference_task_type
+// With no frame and no reference the request is text-to-video, which has
+// nothing to generate from without a prompt.
+function addSeedancePromptIssue(
+  input: Seedance25ScenarioInput,
+  ctx: z.RefinementCtx,
+  label: string
+): void {
+  if (input.first_frame_url || input.prompt || hasSeedance25Reference(input)) {
+    return;
+  }
+  ctx.addIssue({
+    code: "custom",
+    message: `${label} text-to-video requires prompt`,
+    path: ["input", "prompt"],
+  });
+}
+
+// Seedance 2.5, 2.5 Flash and 2.6 document the same omni_reference_task_type
 // rules: it takes effect only with reference materials (KIE rejects it on
 // text-to-video and frame requests), edit and extend need a reference video
 // and the adaptive aspect ratio, and edit also needs duration -1.
@@ -4467,19 +4487,67 @@ export const Seedance25FlashRequestSchema =
   Seedance25FlashRequestObjectSchema.superRefine((value, ctx) => {
     const { input } = value;
     addSeedance25ScenarioIssues(input, ctx, "Seedance 2.5 Flash");
+    addSeedancePromptIssue(input, ctx, "Seedance 2.5 Flash");
+    addSeedance25OmniReferenceIssues(input, ctx);
+  });
 
-    if (
-      !input.first_frame_url &&
-      !hasSeedance25Reference(input) &&
-      !input.prompt
-    ) {
-      ctx.addIssue({
-        code: "custom",
-        message: "Seedance 2.5 Flash text-to-video requires prompt",
-        path: ["input", "prompt"],
-      });
-    }
+// Seedance 2.6, from https://docs.kie.ai/market/bytedance/seedance-2-6 and the
+// free GET /api/v1/models/{model}/schema, both read on 2026-12-23 (ac-pilgjw).
+// It takes the Seedance 2.5 fields and reference limits with a 20480-character
+// prompt, 720p, 1080p or 4k, and no draft mode. An omitted duration is 5 s.
+export const Seedance26InputSchema = z.object({
+  prompt: z.string().max(20480).optional(),
+  first_frame_url: Seedance25MediaReferenceSchema.optional(),
+  last_frame_url: Seedance25MediaReferenceSchema.optional(),
+  reference_image_urls: z
+    .array(Seedance25MediaReferenceSchema)
+    .max(30)
+    .optional(),
+  reference_video_urls: z
+    .array(Seedance25MediaReferenceSchema)
+    .max(10)
+    .optional(),
+  reference_audio_urls: z
+    .array(Seedance25MediaReferenceSchema)
+    .max(10)
+    .optional(),
+  omni_reference_task_type: Seedance25OmniReferenceTaskTypeSchema.optional(),
+  return_last_frame: z.boolean().default(false),
+  // KIE's default is true. This follows the Seedance 2.5 default of false
+  // (operator decision, 2026-10-25); createTask sends the request as
+  // written, so an omitted field still gets KIE's true.
+  generate_audio: z.boolean().default(false),
+  resolution: z
+    .enum(["720p", "1080p", "4k"])
+    .default("720p")
+    .describe(
+      "Output resolution (default 720p); 1080p and 4k are H.265 (HEVC) 10-bit"
+    ),
+  aspect_ratio: z
+    .enum(["1:1", "4:3", "3:4", "16:9", "9:16", "21:9", "adaptive"])
+    .default("adaptive"),
+  duration: z
+    .union([z.literal(-1), z.number().int().min(4).max(30)])
+    .default(5)
+    .describe(
+      "Duration in seconds: 4-30 (default 5), or -1 for automatic length, billed at the generated length"
+    ),
+  output_format: z.enum(["mp4", "mov"]).default("mp4"),
+  web_search: z.boolean().optional(),
+  nsfw_checker: z.boolean().default(false),
+});
 
+const Seedance26RequestObjectSchema = z.object({
+  model: z.literal("bytedance/seedance-2-6"),
+  callBackUrl: z.string().url().optional(),
+  input: Seedance26InputSchema,
+});
+
+export const Seedance26RequestSchema =
+  Seedance26RequestObjectSchema.superRefine((value, ctx) => {
+    const { input } = value;
+    addSeedance25ScenarioIssues(input, ctx);
+    addSeedancePromptIssue(input, ctx, "Seedance 2.6");
     addSeedance25OmniReferenceIssues(input, ctx);
   });
 
@@ -12564,6 +12632,7 @@ export const MediaGenerationRequestSchema = z.union([
   Seedance25RequestSchema,
   Seedance25DraftRequestSchema,
   Seedance25FlashRequestSchema,
+  Seedance26RequestSchema,
   Seedance2MiniRequestSchema,
   BytedanceSeedreamRequestSchema,
   BytedanceSeedreamV4EditRequestSchema,
@@ -14836,3 +14905,8 @@ export type Seedance25FlashRequestInput = Seedance25FlashRequest;
 export type Seedance25FlashParsedRequest = z.output<
   typeof Seedance25FlashRequestSchema
 >;
+
+export type Seedance26Input = z.infer<typeof Seedance26InputSchema>;
+export type Seedance26Request = z.input<typeof Seedance26RequestSchema>;
+export type Seedance26RequestInput = Seedance26Request;
+export type Seedance26ParsedRequest = z.output<typeof Seedance26RequestSchema>;

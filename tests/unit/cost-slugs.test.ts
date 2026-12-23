@@ -778,6 +778,11 @@ describe("modelSlug", () => {
       display: "Seedance 2.5 Flash",
     },
     {
+      model: "bytedance/seedance-2-6",
+      slug: "sd2p6",
+      display: "Seedance 2.6",
+    },
+    {
       model: "ltx/2-5-fast-text-to-video",
       slug: "ltx2p5fast",
       display: "LTX 2.5 Fast",

@@ -1,0 +1,131 @@
+{
+  "capturedAt": "2026-12-23",
+  "source": "https://kie.ai/seedance-2-6",
+  "models": ["bytedance/seedance-2-6"],
+  "basis": "KIE lists Seedance 2.6 at 720p, 1080p and 4K. The pricing-feed rows anchored on https://kie.ai/seedance-2-6 and the live GET /api/v1/models pricingDesc agree on 40.5 / 66.5 credits per second at 720p, 100.5 / 167.5 at 1080p and 165.5 / 267 at 4K, with / without video input (0.2025 / 0.3325, 0.5025 / 0.8375 and 0.8275 / 1.335 USD). With video input KIE bills rate x (total reference-video duration + generated duration); without it, rate x generated duration. Reference images and audio add no billable seconds. Only the 720p no-video cell has a billed recording.",
+  "feed": {
+    "endpoint": "POST https://api.kie.ai/client/v1/model-pricing/page",
+    "fetchedAt": "2026-12-23T10:54:09.882Z",
+    "rows": [
+      {
+        "modelDescription": "bytedance/seedance-2-6, 4K with video",
+        "interfaceType": "video",
+        "provider": "ByteDance",
+        "creditPrice": "165.5",
+        "creditUnit": "per second",
+        "usdPrice": "0.8275",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/seedance-2-6",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "bytedance/seedance-2-6, 4K no video",
+        "interfaceType": "video",
+        "provider": "ByteDance",
+        "creditPrice": "267",
+        "creditUnit": "per second",
+        "usdPrice": "1.335",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/seedance-2-6",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "bytedance/seedance-2-6, 1080p with video",
+        "interfaceType": "video",
+        "provider": "ByteDance",
+        "creditPrice": "100.5",
+        "creditUnit": "per second",
+        "usdPrice": "0.5025",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/seedance-2-6",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "bytedance/seedance-2-6, 1080p no video",
+        "interfaceType": "video",
+        "provider": "ByteDance",
+        "creditPrice": "167.5",
+        "creditUnit": "per second",
+        "usdPrice": "0.8375",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/seedance-2-6",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "bytedance/seedance-2-6, 720p with video",
+        "interfaceType": "video",
+        "provider": "ByteDance",
+        "creditPrice": "40.5",
+        "creditUnit": "per second",
+        "usdPrice": "0.2025",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/seedance-2-6",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "bytedance/seedance-2-6, 720p no video",
+        "interfaceType": "video",
+        "provider": "ByteDance",
+        "creditPrice": "66.5",
+        "creditUnit": "per second",
+        "usdPrice": "0.3325",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/seedance-2-6",
+        "discountPrice": false
+      }
+    ]
+  },
+  "models_api": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models",
+    "fetchedAt": "2026-12-23T10:54:09.642Z",
+    "entry": {
+      "model": "bytedance/seedance-2-6",
+      "slug": "bytedance/seedance-2-6",
+      "title": "Seedance 2.6",
+      "provider": "ByteDance",
+      "taskType": ["Video to Video", "Image to Video", "Text to Video"],
+      "description": "",
+      "pricingDesc": "720P: 40.5 credits/s ($0.2025/s, with video) | 66.5 credits/s ($0.3325/s, no video)\n1080P: 100.5 credits/s ($0.5025/s, with video) | 167.5 credits/s ($0.8375/s, no video)\n4K: 165.5 credits/s ($0.8275/s, with video) | 267 credits/s ($1.335/s, no video)\n\n🔸Note🔸: Video input has a lower per-second rate because both input and output durations are billed.\n\n- With video input: Rate × (Total uploaded video duration + Generated video duration)\n- Without video input (text/images only): Rate × Generated video duration\n\nHigh-tier top-ups include a +10% bonus, making effective pricing approximately 10% lower than listed. Prices are currently in beta and may be adjusted in the future."
+    }
+  },
+  "recordings": [
+    {
+      "model": "bytedance/seedance-2-6",
+      "har": "tests/recordings/kie_2079838932/bytedance-seedance-2-6_3331499735/recording.har",
+      "request": {
+        "prompt": "The cat blinks slowly and turns its head toward the camera.",
+        "first_frame_url": "cat1.jpg (uploaded)",
+        "resolution": "720p",
+        "duration": 4,
+        "generate_audio": false
+      },
+      "taskId": "e6694eaf85fc00597aee87d571ee42aa",
+      "creditsConsumed": 266,
+      "creditsConsumedInFlight": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      ],
+      "usd": 1.33,
+      "costTimeSeconds": 235,
+      "output": {
+        "format": "mp4",
+        "codec": "avc1",
+        "width": 834,
+        "height": 1112,
+        "videoSeconds": 4.04,
+        "audio": null,
+        "bytes": 10552323
+      }
+    }
+  ],
+  "balanceCredits": {
+    "before": 1821.6,
+    "after": 1555.6
+  },
+  "observedTotalUsd": 1.33
+}

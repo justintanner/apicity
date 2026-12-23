@@ -616,10 +616,14 @@ function queryDescriptionConflict(raw, inventories) {
 
 // normalize() strips separators, so a key ending in a version number also reads
 // as a substring of a later version: `kimi-k3` is inside `Kimi K3.1 Pro`, as
-// `kimik31pro...`. Such a row is a different model, not this key.
+// `kimik31pro...`. Such a row is a different model, not this key. The same
+// goes for a row that spells out a longer model id: with no key of its own,
+// `bytedance/seedance-2-6-flash, 720p` is not a `bytedance/seedance-2-6` price.
 function descriptionNamesKey(description, key) {
   const needle = normalize(key);
   if (!normalize(description).includes(needle)) return false;
+  const spelledId = description.match(/^[\w.-]+\/[\w.-]+/)?.[0].toLowerCase();
+  if (spelledId?.startsWith(`${key.toLowerCase()}-`)) return false;
   if (!/\d$/.test(needle)) return true;
   const spelled = [...needle].join("[^a-z0-9]*");
   return new RegExp(`${spelled}(?![.-]?\\d)`, "i").test(description);

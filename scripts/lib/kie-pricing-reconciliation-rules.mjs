@@ -468,6 +468,18 @@ export const RUNTIME_VARIANT_EXCEPTIONS = Object.freeze([
     })
   ),
 
+  ...["720p", "1080p", "4k"].flatMap((resolution) =>
+    ["video", "no-video"].map((videoInput) => ({
+      key: "bytedance/seedance-2-6",
+      variant: `${resolution}|${videoInput}`,
+      status: "pricing-only",
+      provenance:
+        "tests/fixtures/kie-pricing-evidence/seedance-2-6-2026-12-23.json: feed rows and models pricingDesc read 2026-12-23: 40.5/66.5, 100.5/167.5 and 165.5/267 credits = 0.2025/0.3325, 0.5025/0.8375 and 0.8275/1.335 USD per billed second at 720p, 1080p and 4K with/without video input",
+      rationale:
+        "Seedance 2.6 was added after the frozen September catalog; the dated feed capture supplies the rates (with video input, the input and output seconds are billed), and the billed recording confirms the 720p no-video cell.",
+    }))
+  ),
+
   ...["360p", "720p"].map((variant) => ({
     key: "google/gemini-omni-flash-1-2-extend",
     variant,

@@ -1213,6 +1213,43 @@ export const WaveSpeedBytedanceSeedance2p6VideoExtendRequestSchema = z.object({
     ),
 });
 
+// bytedance/seedance-2.6-flash/video-extend, from WaveSpeed's published model
+// schema and llms.txt, both read 2026-12-23. No 480p tier on 2.6; Flash has no 4k.
+export const WaveSpeedBytedanceSeedance2p6FlashVideoExtendRequestSchema =
+  z.object({
+    prompt: z
+      .string()
+      .describe(
+        "Describe the cinematic continuation: action, camera movement, lighting, mood."
+      ),
+    video: z
+      .string()
+      .describe(
+        "URL of the input video to extend. The last 30 seconds serve as context, and the new footage continues from the ending."
+      ),
+    resolution: z
+      .enum(["720p", "1080p"])
+      .optional()
+      .describe(
+        "Output resolution of the new segment. WaveSpeed default: `720p`."
+      ),
+    duration: z
+      .number()
+      .int()
+      .min(4)
+      .max(30)
+      .optional()
+      .describe(
+        "Length in seconds of the new segment to append, 4-30. WaveSpeed default: `5`."
+      ),
+    generate_audio: z
+      .boolean()
+      .optional()
+      .describe(
+        "Generate native audio synchronized with the video. WaveSpeed default: `true`."
+      ),
+  });
+
 // google/gemini-omni-1.1-flash/image-to-video, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02).
 export const WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema =

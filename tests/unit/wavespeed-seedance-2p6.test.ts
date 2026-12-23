@@ -152,6 +152,15 @@ const LEAVES = [
     billsInput: true,
     refusedLocally: ["no prompt", "no video", "empty body"],
   },
+  {
+    model: "bytedance/seedance-2.6-flash/video-extend",
+    endpoint: bytedance.seedance2p6Flash.videoExtend,
+    asOf: "2026-12-23",
+    slug: "sd2p6flash",
+    display: "Seedance 2.6 Flash Extend",
+    billsInput: true,
+    refusedLocally: ["no prompt", "no video", "empty body"],
+  },
 ] as const;
 
 const estimate = (
@@ -298,6 +307,11 @@ describe.each([
     model: "bytedance/seedance-2.6/video-extend",
     asOf: "2026-12-23",
     resolutions: ["720p", "1080p", "4k"],
+  },
+  {
+    model: "bytedance/seedance-2.6-flash/video-extend",
+    asOf: "2026-12-23",
+    resolutions: ["720p", "1080p"],
   },
 ])("wavespeed $model with input video", ({ model, asOf, resolutions }) => {
   const clip = "https://example.com/clip.mp4";

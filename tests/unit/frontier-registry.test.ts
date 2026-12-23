@@ -485,6 +485,7 @@ const MACHGEN_TASK: Readonly<Record<string, string>> = {
 
 /** MachGen video model ids on its shared generate call. */
 const MACHGEN_IDS: Readonly<Record<string, string>> = {
+  "Kling 4.5 Preview": "Kling-v4.5-preview",
   "Wan 3.0": "Alibaba-Wan-3.0",
   "MiniMax H3 (768p)": "MiniMax-H3",
   "Dreamina Seedance 2.5": "Seedance-2.5",
@@ -2317,7 +2318,12 @@ describe("frontier video snapshots", () => {
       note: "The open weights are the product, reached through MiniMax-H3-Turbo at 480p and 768p. Video-to-video is reference-to-video with a video reference.",
     };
     expect(machgenRows(t2v.endpointMap)).toEqual({
-      ...expected(["Wan 3.0", "MiniMax H3 (768p)", "Dreamina Seedance 2.5"]),
+      ...expected([
+        "Kling 4.5 Preview",
+        "Wan 3.0",
+        "MiniMax H3 (768p)",
+        "Dreamina Seedance 2.5",
+      ]),
       "Hyperflow H3": [hyperflow],
     });
     expect(machgenRows(i2v.endpointMap)).toEqual({
@@ -2409,6 +2415,11 @@ describe("frontier video snapshots", () => {
     expect(refused("t2v", "Kling-v4")).toBe(true);
     expect(refused("r2v", "Kling-v4")).toBe(false);
     expect(refused("v2v", "Kling-v4")).toBe(false);
+    // Kling 4.5 Preview runs T2V; I2V is not wired yet, and it has no R2V.
+    expect(refused("t2v", "Kling-v4.5-preview")).toBe(false);
+    expect(refused("i2v", "Kling-v4.5-preview")).toBe(true);
+    expect(refused("r2v", "Kling-v4.5-preview")).toBe(true);
+    expect(refused("v2v", "Kling-v4.5-preview")).toBe(true);
     expect(refused("v2v", "Seedance-2.0")).toBe(true);
     expect(refused("v2v", "Alibaba-Wan-3.0")).toBe(true);
     expect(refused("t2i", "MiniMax-H3")).toBe(true);

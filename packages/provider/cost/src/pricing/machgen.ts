@@ -63,6 +63,7 @@ const PRICED_TASKS: Record<string, readonly string[]> = {
   "Seedance-2.5-Flash": ALL,
   "Kling-v4": ["I2V", "R2V"],
   "Seedance-2.6": ALL,
+  "Kling-v4.5-preview": ["T2V"],
   "Vidu-Q4-Preview": ["I2V", "R2V"],
   "Vidu-Q3-Pro-Fast": ["I2V"],
   "Pixverse-V6": ALL,
@@ -216,12 +217,15 @@ function warn(p: Record<string, unknown>, hints?: CostHints): string[] {
     ];
   return [];
 }
+// Models whose 480p draft can be rendered again as a 1080p final.
+const DRAFT_MODELS = new Set(["Seedance-2.5", "Kling-v4.5-preview"]);
 const height: PerUnitPricing["select"][number] = {
   name: "height",
   required: true,
   pick: (p) => {
-    if (p.model === "Seedance-2.5" && p.draft_source_task_id) return "1080";
-    if (p.model === "Seedance-2.5" && p.draft === true) return "480";
+    const drafts = DRAFT_MODELS.has(String(p.model));
+    if (drafts && p.draft_source_task_id) return "1080";
+    if (drafts && p.draft === true) return "480";
     const h = asNumber(config(p).height);
     return h === undefined ? undefined : String(h);
   },
@@ -766,6 +770,21 @@ export const machgen: Record<string, ModelPricing> = {
     [videoInput, height],
     { ...pricebookSource, asOf: "2026-12-23" }
   ),
+  // Public pricebook, read 2026-12-23: 49000 / 197000 micros per second at
+  // 480p / 1080p, with no audio or task-type axis, no promotion and no
+  // Generation Credit. A Smart length bills the delivered seconds rounded up
+  // (MachGen's docs: a 5.04 s draft bills 6 s); a fixed length bills as asked
+  // (a 480p 3 s T2V delivered 3.041 s and billed 147000 micros).
+  "Kling-v4.5-preview": {
+    ...flat({ "480": 0.049, "1080": 0.197 }, [height], {
+      ...pricebookSource,
+      asOf: "2026-12-23",
+    }),
+    units: (p, hints) => {
+      const s = seconds(p, hints);
+      return s === undefined ? undefined : Math.ceil(s);
+    },
+  },
   // Public pricebook, read 2026-12-17: 157000 / 235000 / 549000 micros per
   // second at 720p / 1080p / 2160p without input video, and 94000 / 141000 /
   // 329000 micros per second with an R2V input video (has_input_video: true),

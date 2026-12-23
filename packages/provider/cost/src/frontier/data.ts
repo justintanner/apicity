@@ -899,7 +899,13 @@ export const FRONTIER = {
         creator: "KlingAI",
         score: 1269,
         elo: 1269,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "machgen",
+            dotPath: "api.v0.generate",
+            modelId: "Kling-v4.5-preview",
+          },
+        ],
       },
       {
         rank: 2,

@@ -1237,6 +1237,7 @@ export const MODEL_SLUGS = {
     "Kling-v4": "kling4",
     // Same model fal and WaveSpeed sell as sd2p6.
     "Seedance-2.6": "sd2p6",
+    "Kling-v4.5-preview": "kling4p5",
     // Same model ElevenLabs, kie and WaveSpeed sell as elv4.
     "Eleven-v4": "elv4",
     "Fish-S3-Pro": "fishs3p",
@@ -2704,6 +2705,7 @@ export const MODEL_DISPLAY = {
     "Seedance-2.5-Flash": "Seedance 2.5 Flash",
     "Kling-v4": "Kling 4.0",
     "Seedance-2.6": "Seedance 2.6",
+    "Kling-v4.5-preview": "Kling 4.5 Preview",
     "Eleven-v4": "Eleven v4",
     "Fish-S3-Pro": "Fish Audio S3 Pro",
     "Fish-Drama-3": "Fish Audio Drama 3",

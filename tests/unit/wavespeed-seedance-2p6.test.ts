@@ -56,12 +56,29 @@ const LEAVES = [
     asOf: "2026-12-23",
     slug: "sd2p6",
     display: "Seedance 2.6",
+    billsInput: false,
     // Bodies the free quote priced although the published schema forbids them.
     refusedLocally: [
       "output_format webm",
       "no prompt",
       "no image",
       "empty body",
+    ],
+  },
+  {
+    model: "bytedance/seedance-2.6/reference-to-video",
+    endpoint: bytedance.seedance2p6.referenceToVideo,
+    asOf: "2026-12-23",
+    slug: "sd2p6",
+    display: "Seedance 2.6",
+    billsInput: true,
+    refusedLocally: [
+      "output_format webm",
+      "aspect_ratio 2:1",
+      "no prompt",
+      "empty body",
+      "31 reference_images (over maxItems)",
+      "11 reference_audios (over maxItems)",
     ],
   },
 ] as const;
@@ -80,7 +97,7 @@ const estimate = (
 
 describe.each(LEAVES)(
   "wavespeed $model",
-  ({ model, endpoint, asOf, slug, display, refusedLocally }) => {
+  ({ model, endpoint, asOf, slug, display, billsInput, refusedLocally }) => {
     const evidence = JSON.parse(
       readFileSync(
         `tests/fixtures/wavespeed-evidence/${model.replaceAll("/", "-")}-${asOf}.json`,
@@ -174,9 +191,82 @@ describe.each(LEAVES)(
       }
     });
 
+    it("fails closed when the input bills and its length is unknown", () => {
+      const measured = evidence.quotes.filter(
+        (quote) => quote.inputDurationSeconds !== undefined
+      );
+      expect(measured.length > 0).toBe(billsInput);
+      for (const quote of measured) {
+        const result = estimate(model, quote.inputs);
+        expect(result.usd, quote.case).toBe(0);
+        expect(result.warnings.join(" "), quote.case).toContain(
+          "inputDurationSeconds"
+        );
+      }
+    });
+
     it("names the model", () => {
       expect(MODEL_SLUGS.wavespeed[model]).toBe(slug);
       expect(MODEL_DISPLAY.wavespeed[model]).toBe(display);
     });
   }
 );
+
+describe.each([
+  {
+    model: "bytedance/seedance-2.6/reference-to-video",
+    asOf: "2026-12-23",
+    resolutions: ["720p", "1080p", "4k"],
+  },
+])("wavespeed $model with reference videos", ({ model, asOf, resolutions }) => {
+  const clip = "https://example.com/clip.mp4";
+  const { llmsPricing } = JSON.parse(
+    readFileSync(
+      `tests/fixtures/wavespeed-evidence/${model.replaceAll("/", "-")}-${asOf}.json`,
+      "utf8"
+    )
+  ) as Evidence;
+
+  it("matches every list price in the llms.txt reference table", () => {
+    // Rows read "| 2 s + 5 s | ~~$list~~ $payable | …" per resolution.
+    const rows = [...llmsPricing.matchAll(/^\| (\d+) s \+ (\d+) s \|(.+)$/gm)];
+    expect(rows).toHaveLength(6);
+    for (const [, reference, duration, cells] of rows) {
+      const list = [...cells!.matchAll(/~~\$([\d.]+)~~/g)].map((m) =>
+        Number(m[1])
+      );
+      expect(list).toHaveLength(resolutions.length);
+      resolutions.forEach((resolution, i) => {
+        const { usd } = estimate(
+          model,
+          {
+            prompt: "p",
+            reference_videos: [clip],
+            resolution,
+            duration: Number(duration),
+          },
+          Number(reference)
+        );
+        expect(usd, `${reference}+${duration} ${resolution}`).toBeCloseTo(
+          list[i]!,
+          9
+        );
+      });
+    }
+  });
+
+  it("counts at least 2 s for each reference clip", () => {
+    const at = (clips: number, seconds: number) =>
+      estimate(
+        model,
+        {
+          prompt: "p",
+          reference_videos: Array<string>(clips).fill(clip),
+          duration: 4,
+        },
+        seconds
+      ).usd;
+    expect(at(1, 1)).toBe(at(1, 3)); // 4 s of output bills 3 s of input.
+    expect(at(4, 4)).toBe(at(1, 8));
+  });
+});

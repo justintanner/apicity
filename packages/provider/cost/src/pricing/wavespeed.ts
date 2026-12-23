@@ -77,6 +77,41 @@ const seedanceSelect: PerUnitPricing["select"] = [
   { name: "resolution", pick: (p) => asString(p.resolution) ?? "720p" },
 ];
 
+// Seedance 2.6 with reference videos bills input plus output seconds. The
+// input counts at least 2 s per clip and at least two thirds of the output,
+// each rounded up, and at most 30 s in all (llms.txt and free quotes,
+// 2026-12-23: a 3 s clip bills 4 s beside a 5 s output and 20 s beside 30 s).
+// costHints.inputDurationSeconds carries the clips' combined length, so the
+// 2 s minimum is exact for one clip or for clips of at least 2 s.
+const seedance2p6ReferenceUnits = (
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined => {
+  const output = requestedSeconds(5)(p);
+  if (!hasItems(p, "reference_videos") || output === undefined) return output;
+  const input = hintInputSeconds(hints);
+  if (input === undefined) return undefined;
+  const clips = (p.reference_videos as unknown[]).length;
+  const billed = Math.max(
+    Math.ceil(input),
+    2 * clips,
+    Math.ceil((2 * output) / 3)
+  );
+  return Math.min(billed, 30) + output;
+};
+
+const seedance2p6ReferenceSelect: PerUnitPricing["select"] = [
+  {
+    name: "videoInput",
+    pick: (p) => (hasItems(p, "reference_videos") ? "video" : "no-video"),
+  },
+  {
+    name: "resolution",
+    required: true,
+    pick: (p) => (p.resolution === undefined ? "720p" : asString(p.resolution)),
+  },
+];
+
 // A video edit bills the input clip's seconds as well as the output's. Only
 // costHints.inputDurationSeconds can carry the input's length, so an edit
 // without it fails closed.
@@ -3724,5 +3759,30 @@ export const wavespeed: Record<string, ModelPricing> = {
     ],
     rates: { "720p": 0.38, "1080p": 0.95, "4k": 1.52 },
     source: source("bytedance/seedance-2.6/image-to-video", "2026-12-23"),
+  },
+  // Page record on 2026-12-23: base_price and min_price 380000 micros,
+  // discount_rate 90, formula_shape 425cb05000933c6c, price inputs duration,
+  // reference_videos and resolution. Its llms.txt and 34 free quotes the same
+  // day agree on list 0.38 / 0.95 / 1.52 USD per output second at 720p / 1080p
+  // / 4k without reference videos, and 0.23 / 0.575 / 0.92 per billed input
+  // and output second with them (seedance2p6ReferenceUnits). Reference images
+  // (1 or 30), reference audio, generate_audio, aspect_ratio and output_format
+  // add nothing. Payable is 90% of list with no published end date, so the
+  // table keeps the list rates.
+  "bytedance/seedance-2.6/reference-to-video": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: seedance2p6ReferenceUnits,
+    select: seedance2p6ReferenceSelect,
+    rates: {
+      "no-video|720p": 0.38,
+      "no-video|1080p": 0.95,
+      "no-video|4k": 1.52,
+      "video|720p": 0.23,
+      "video|1080p": 0.575,
+      "video|4k": 0.92,
+    },
+    warn: referenceVideosWarn("bytedance/seedance-2.6/reference-to-video"),
+    source: source("bytedance/seedance-2.6/reference-to-video", "2026-12-23"),
   },
 };

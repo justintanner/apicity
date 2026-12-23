@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed `bytedance/seedance-2.6/reference-to-video` at list $0.38 / $0.95 / $1.52 per output second at `720p` / `1080p` / `4k` (slug `sd2p6`, display "Seedance 2.6"). With reference videos the billed input and the output seconds cost $0.23 / $0.575 / $0.92 each; the input counts at least 2 s per clip and two thirds of the output, and at most 30 s. The llms.txt table and 34 free quotes read 2026-12-23 agree. Pass the clips' combined length in `costHints.inputDurationSeconds`; without it the estimate fails closed (ac-yw51n7).
+
 - Price fal `bytedance/seedance-2.6/image-to-video` at the model card's $0.0234 (`720p`), $0.0256 (`1080p`) and $0.0104 (`4k`) per 1,000 output tokens, read 2026-12-23. `aspect_ratio` is always `"auto"` and the output follows the input image, so, as for Seedance 2.5 image-to-video, the token count goes in `costHints.videoOutputTokens` (width x height x frames / 1024) and a missing count fails closed with a warning. The recorded 4 s 720p call returned 834x1112 at 97 frames and billed 87.85 units, $2.05569, which that formula reproduces. Slug `sd2p6`, display name "Seedance 2.6" (ac-xppumg).
 
 - Price WaveSpeed `bytedance/seedance-2.6/image-to-video` at list $0.38 / $0.95 / $1.52 per output second at `720p` / `1080p` / `4k` (slug `sd2p6`, display "Seedance 2.6"). The page record, llms.txt and 18 free quotes read 2026-12-23 agree; the last frame, audio and `output_format` add nothing. WaveSpeed was charging 90% of list that day, with no published end date, so the table keeps the list rates. An unpriced resolution such as `480p` fails closed (ac-s77f8c).

@@ -197,6 +197,9 @@ export type {
   FalBytedanceSeedance2p6ImageToVideoRequest,
   FalBytedanceSeedance2p6ImageToVideoRequestInput,
   FalBytedanceSeedance2p6ImageToVideoParsedRequest,
+  FalBytedanceSeedance2p6ReferenceToVideoRequest,
+  FalBytedanceSeedance2p6ReferenceToVideoRequestInput,
+  FalBytedanceSeedance2p6ReferenceToVideoParsedRequest,
   FalBytedanceSeedance2p5UsTextToVideoRequest,
   FalBytedanceSeedance2p5UsReferenceToVideoRequestInput,
   FalBytedanceSeedance2p5UsImageToVideoRequestInput,
@@ -1182,6 +1185,7 @@ import type {
   FalBytedanceSeedance2p5FlashReferenceToVideoRequest,
   FalBytedanceSeedance2p5FlashTextToVideoRequest,
   FalBytedanceSeedance2p6ImageToVideoRequest,
+  FalBytedanceSeedance2p6ReferenceToVideoRequest,
   FalBytedanceSeedance2p5UsTextToVideoRequest,
   FalBytedanceSeedance2p0UsReferenceToVideoRequest,
   FalBytedanceSeedance2p0UsImageToVideoRequest,
@@ -8631,12 +8635,26 @@ export interface FalBytedanceSeedance2p6ImageToVideoResponse {
     file_size?: number | null;
   } | null;
 }
+export type FalBytedanceSeedance2p6ReferenceToVideoResponse =
+  FalBytedanceSeedance2p6ImageToVideoResponse;
 export interface FalRunBytedanceSeedance2p6Namespace {
   imageToVideo: ((
     params: FalBytedanceSeedance2p6ImageToVideoRequest,
     signal?: AbortSignal
   ) => Promise<FalBytedanceSeedance2p6ImageToVideoResponse>) & {
     schema: ApicitySchema<FalBytedanceSeedance2p6ImageToVideoRequest>;
+  };
+  /**
+   * Generates from image, video and audio references, and is also fal's
+   * video-to-video surface for Seedance 2.6. `task: "editing"` modifies a clip
+   * in `video_urls` (fal sets aspect ratio and duration to auto), and
+   * `task: "extension"` continues one (fal sets aspect ratio to auto).
+   */
+  referenceToVideo: ((
+    params: FalBytedanceSeedance2p6ReferenceToVideoRequest,
+    signal?: AbortSignal
+  ) => Promise<FalBytedanceSeedance2p6ReferenceToVideoResponse>) & {
+    schema: ApicitySchema<FalBytedanceSeedance2p6ReferenceToVideoRequest>;
   };
 }
 

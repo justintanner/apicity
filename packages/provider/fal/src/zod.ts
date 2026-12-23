@@ -17864,6 +17864,74 @@ export type FalBytedanceSeedance2p6ImageToVideoParsedRequest = z.output<
   typeof FalBytedanceSeedance2p6ImageToVideoRequestSchema
 >;
 
+// Bytedance Seedance 2.6 reference-to-video, from the live queue OpenAPI read
+// 2026-12-23 (Seedance26ReferenceToVideoInput). fal publishes the reference
+// caps in the field descriptions only; its validator does not report them.
+export const FalBytedanceSeedance2p6ReferenceToVideoRequestSchema = z.object({
+  prompt: z
+    .string()
+    .nullable()
+    .optional()
+    .describe("The text prompt used to generate the video."),
+  task: z
+    .enum(["auto", "reference", "editing", "extension"])
+    .default("reference")
+    .describe(
+      "The type of video generation task. Reference uses the supplied media as guidance. Editing modifies a reference video and automatically coerces aspect_ratio and duration to auto. Extension continues a reference video and automatically coerces aspect_ratio to auto. Auto leaves the task type unset so the model decides it from the prompt and references."
+    ),
+  image_urls: z
+    .array(z.string())
+    .max(30)
+    .optional()
+    .describe(
+      "Reference images to guide video generation. Refer to them in the prompt as @Image1, @Image2, etc. Supported formats: JPG, PNG, WebP, BMP, TIFF, GIF, HEIC, HEIF. Max 30 MB per image. Up to 30 images. Total files across all modalities must not exceed 50."
+    ),
+  video_urls: z
+    .array(z.string())
+    .max(10)
+    .optional()
+    .describe(
+      "Reference videos to guide video generation. Refer to them in the prompt as @Video1, @Video2, etc. Supported formats: MP4, MOV. Up to 10 videos. Each video must be 1.8 to 30.2 seconds and no larger than 200 MB; combined duration must not exceed 30.2 seconds. An extension with a single video accepts up to 120 seconds; only its last 30.2 seconds are sent to the model. Dimensions must be 300 to 6,000 pixels per side, aspect ratio 0.4 to 2.5, and frame rate 24 to 60 FPS."
+    ),
+  audio_urls: z
+    .array(z.string())
+    .max(10)
+    .optional()
+    .describe(
+      "Reference audio to guide video generation. Refer to them in the prompt as @Audio1, @Audio2, etc. Supported formats: MP3, WAV. Up to 10 files. Each file must be 1.8 to 30.2 seconds and no larger than 15 MB; combined duration must not exceed 30.2 seconds."
+    ),
+  resolution: FalBytedanceSeedance2p6ImageToVideoRequestSchema.shape.resolution,
+  duration: FalBytedanceSeedance2p6ImageToVideoRequestSchema.shape.duration,
+  aspect_ratio: Seedance2p5AspectRatioSchema.default("auto").describe(
+    "The aspect ratio of the generated video. Use 16:9 for landscape, 9:16 for portrait/vertical, 1:1 for square, 21:9 for ultrawide cinematic, or auto to let the model decide."
+  ),
+  ...FalBytedanceSeedance2p6ImageToVideoRequestSchema.pick({
+    generate_audio: true,
+    bitrate_mode: true,
+    codec: true,
+    output_format: true,
+    return_last_frame: true,
+  }).shape,
+  seed: z
+    .number()
+    .int()
+    .nullable()
+    .optional()
+    .describe(
+      "Random seed for reproducibility. Note that results may still vary slightly even with the same seed."
+    ),
+  end_user_id:
+    FalBytedanceSeedance2p6ImageToVideoRequestSchema.shape.end_user_id,
+});
+export type FalBytedanceSeedance2p6ReferenceToVideoRequest = z.input<
+  typeof FalBytedanceSeedance2p6ReferenceToVideoRequestSchema
+>;
+export type FalBytedanceSeedance2p6ReferenceToVideoRequestInput =
+  FalBytedanceSeedance2p6ReferenceToVideoRequest;
+export type FalBytedanceSeedance2p6ReferenceToVideoParsedRequest = z.output<
+  typeof FalBytedanceSeedance2p6ReferenceToVideoRequestSchema
+>;
+
 // Bytedance Seedance 2.5 US reference-to-video. The per-modality caps are
 // documented in the field descriptions only (fal's 422 validator does not
 // report them); together they also bound the documented 50-file total.
@@ -23088,6 +23156,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
     FalBytedanceSeedance2p5FlashTextToVideoRequestSchema,
   "bytedance/seedance-2.6/image-to-video":
     FalBytedanceSeedance2p6ImageToVideoRequestSchema,
+  "bytedance/seedance-2.6/reference-to-video":
+    FalBytedanceSeedance2p6ReferenceToVideoRequestSchema,
   "bytedance/seedance-2.5/us/text-to-video":
     FalBytedanceSeedance2p5UsTextToVideoRequestSchema,
   "bytedance/seedance-2.0/us/reference-to-video":

@@ -1016,6 +1016,7 @@ fal	bytedance.seedance2p5.flash.textToVideo	POST	https://fal.run/bytedance/seeda
 fal	bytedance.seedance2p5.referenceToVideo	POST	https://fal.run/bytedance/seedance-2.5/reference-to-video	https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/api
 fal	bytedance.seedance2p5.textToVideo	POST	https://fal.run/bytedance/seedance-2.5/text-to-video	https://fal.ai/models/bytedance/seedance-2.5/text-to-video/api
 fal	bytedance.seedance2p6.imageToVideo	POST	https://fal.run/bytedance/seedance-2.6/image-to-video	https://fal.ai/models/bytedance/seedance-2.6/image-to-video/api
+fal	bytedance.seedance2p6.referenceToVideo	POST	https://fal.run/bytedance/seedance-2.6/reference-to-video	https://fal.ai/models/bytedance/seedance-2.6/reference-to-video/api
 fal	bytedance.seedream.v5.lite.edit	POST	https://fal.run/fal-ai/bytedance/seedream/v5/lite/edit	https://docs.fal.ai
 fal	bytedance.seedream.v5.lite.textToImage	POST	https://fal.run/fal-ai/bytedance/seedream/v5/lite/text-to-image	https://docs.fal.ai
 fal	bytedance.seedream.v5.pro.layerize	POST	https://fal.run/bytedance/seedream/v5/pro/layerize	https://fal.ai/models/bytedance/seedream/v5/pro/layerize/api

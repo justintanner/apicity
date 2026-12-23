@@ -68,6 +68,14 @@ export const SEEDANCE_2P5_SIZES: SeedanceSizes = {
   },
 };
 
+// ByteDance's table, re-read 2026-12-23, gives 2.6 and 2.5 one column, and that
+// column now has a 4k row, equal to the 2.0 series'. 2.6 has no 480p (its
+// Flash model does).
+export const SEEDANCE_2P6_SIZES: SeedanceSizes = {
+  ...SEEDANCE_2P5_SIZES,
+  "4k": SEEDANCE_2P0_SIZES["4k"],
+};
+
 /** Output includes its initial frame. Input clips contribute 24 frames per second. */
 export function seedanceTokens(
   [width, height]: readonly [number, number],

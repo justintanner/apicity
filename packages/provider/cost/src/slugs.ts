@@ -1119,6 +1119,7 @@ export const MODEL_SLUGS = {
     // Video — Seedance 2.6.
     "bytedance/seedance-2.6/image-to-video": "sd2p6",
     "bytedance/seedance-2.6/reference-to-video": "sd2p6",
+    "bytedance/seedance-2.6/text-to-video": "sd2p6",
 
     // Video — Wan 3.0. Base shares kie's wan3p0; Prime stays wan3p0p.
     "alibaba/wan-3.0/text-to-video": "wan3p0",
@@ -2475,6 +2476,7 @@ export const MODEL_DISPLAY = {
     "bytedance/seedance-2.5/us/draft/complete": "Seedance 2.5 US",
     "bytedance/seedance-2.6/image-to-video": "Seedance 2.6",
     "bytedance/seedance-2.6/reference-to-video": "Seedance 2.6",
+    "bytedance/seedance-2.6/text-to-video": "Seedance 2.6",
 
     "alibaba/wan-3.0-prime/text-to-video": "Wan 3.0 Prime",
     "alibaba/wan-3.0-prime/image-to-video": "Wan 3.0 Prime",

@@ -207,6 +207,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
     "bytedance/seedance-2.6/image-to-video",
   "fal POST bytedance.seedance2p6.referenceToVideo":
     "bytedance/seedance-2.6/reference-to-video",
+  "fal POST bytedance.seedance2p6.textToVideo":
+    "bytedance/seedance-2.6/text-to-video",
   "fal POST bytedance.seedream.v5.flash.edit":
     "bytedance/seedream/v5/flash/edit",
   "fal POST bytedance.seedream.v5.flash.layerize":

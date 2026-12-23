@@ -17932,6 +17932,33 @@ export type FalBytedanceSeedance2p6ReferenceToVideoParsedRequest = z.output<
   typeof FalBytedanceSeedance2p6ReferenceToVideoRequestSchema
 >;
 
+// Bytedance Seedance 2.6 text-to-video, from the live queue OpenAPI read
+// 2026-12-23 (Seedance26TextToVideoInput). Prompt is required. The Input has
+// no seed, unlike 2.6 image-to-video and reference-to-video; the response
+// still returns one.
+export const FalBytedanceSeedance2p6TextToVideoRequestSchema = z.object({
+  prompt: z.string().describe("The text prompt used to generate the video"),
+  ...FalBytedanceSeedance2p6ReferenceToVideoRequestSchema.pick({
+    resolution: true,
+    duration: true,
+    aspect_ratio: true,
+    generate_audio: true,
+    bitrate_mode: true,
+    codec: true,
+    output_format: true,
+    return_last_frame: true,
+    end_user_id: true,
+  }).shape,
+});
+export type FalBytedanceSeedance2p6TextToVideoRequest = z.input<
+  typeof FalBytedanceSeedance2p6TextToVideoRequestSchema
+>;
+export type FalBytedanceSeedance2p6TextToVideoRequestInput =
+  FalBytedanceSeedance2p6TextToVideoRequest;
+export type FalBytedanceSeedance2p6TextToVideoParsedRequest = z.output<
+  typeof FalBytedanceSeedance2p6TextToVideoRequestSchema
+>;
+
 // Bytedance Seedance 2.5 US reference-to-video. The per-modality caps are
 // documented in the field descriptions only (fal's 422 validator does not
 // report them); together they also bound the documented 50-file total.
@@ -23158,6 +23185,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
     FalBytedanceSeedance2p6ImageToVideoRequestSchema,
   "bytedance/seedance-2.6/reference-to-video":
     FalBytedanceSeedance2p6ReferenceToVideoRequestSchema,
+  "bytedance/seedance-2.6/text-to-video":
+    FalBytedanceSeedance2p6TextToVideoRequestSchema,
   "bytedance/seedance-2.5/us/text-to-video":
     FalBytedanceSeedance2p5UsTextToVideoRequestSchema,
   "bytedance/seedance-2.0/us/reference-to-video":

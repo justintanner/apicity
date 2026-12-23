@@ -127,6 +127,22 @@ const LEAVES = [
       "6 reference_audios (over maxItems)",
     ],
   },
+  {
+    model: "bytedance/seedance-2.6-flash/video-edit",
+    endpoint: bytedance.seedance2p6Flash.videoEdit,
+    asOf: "2026-12-23",
+    slug: "sd2p6flash",
+    display: "Seedance 2.6 Flash Edit",
+    billsInput: true,
+    refusedLocally: [
+      "output_format webm",
+      "no prompt",
+      "no video",
+      "empty body",
+      "11 reference_images (over maxItems)",
+      "6 reference_audios (over maxItems)",
+    ],
+  },
 ] as const;
 
 const estimate = (
@@ -324,6 +340,7 @@ describe.each([
 
 describe.each([
   { model: "bytedance/seedance-2.6/video-edit", asOf: "2026-12-23" },
+  { model: "bytedance/seedance-2.6-flash/video-edit", asOf: "2026-12-23" },
 ])("wavespeed $model source length", ({ model, asOf }) => {
   const { llmsPricing } = JSON.parse(
     readFileSync(

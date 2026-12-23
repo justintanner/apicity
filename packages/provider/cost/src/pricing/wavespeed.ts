@@ -3862,4 +3862,32 @@ export const wavespeed: Record<string, ModelPricing> = {
       "2026-12-23"
     ),
   },
+  // Page record on 2026-12-23: base_price 190000 micros, discount_rate 90,
+  // formula_shape 693abee546239184, price inputs resolution, video. Its
+  // llms.txt and 12 free quotes the same day agree on list 0.19 / 0.38 USD per
+  // source second at 720p / 1080p, the length rounded up and held to 4-30 s.
+  // Reference images, reference audio, generate_audio and output_format add
+  // nothing. Payable is 90% of list with no published end date, so the table
+  // keeps the list rates.
+  "bytedance/seedance-2.6-flash/video-edit": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: (_p, hints) => {
+      const input = hintInputSeconds(hints);
+      return input === undefined
+        ? undefined
+        : Math.min(30, Math.max(4, Math.ceil(input)));
+    },
+    select: [
+      {
+        name: "resolution",
+        required: true,
+        pick: (p) =>
+          p.resolution === undefined ? "720p" : asString(p.resolution),
+      },
+    ],
+    rates: { "720p": 0.19, "1080p": 0.38 },
+    warn: editedVideoWarn("bytedance/seedance-2.6-flash/video-edit"),
+    source: source("bytedance/seedance-2.6-flash/video-edit", "2026-12-23"),
+  },
 };

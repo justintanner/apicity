@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.bytedance.seedance2p6Flash.videoEdit` (`WaveSpeedBytedanceSeedance2p6FlashVideoEditMethod`, `WaveSpeedBytedanceSeedance2p6FlashVideoEditRequest`, `WaveSpeedBytedanceSeedance2p6FlashVideoEditRequestSchema`) for Seedance 2.6 Flash video edit. The schema follows WaveSpeed's published one, read 2026-12-23: required `prompt` and `video`; optional `reference_images`, `reference_audios`, `resolution`, `generate_audio`, `output_format` (ac-ivhr38).
+
 - Add `api.v3.bytedance.seedance2p6Flash.referenceToVideo` (`WaveSpeedBytedanceSeedance2p6FlashReferenceToVideoMethod`, `WaveSpeedBytedanceSeedance2p6FlashReferenceToVideoRequest`, `WaveSpeedBytedanceSeedance2p6FlashReferenceToVideoRequestSchema`) for Seedance 2.6 Flash reference-to-video. The schema follows WaveSpeed's published one, read 2026-12-23: required `prompt`; optional `reference_images`, `reference_videos`, `reference_audios`, `aspect_ratio`, `resolution`, `duration`, `generate_audio`, `output_format` (ac-df81sq).
 
 - Add `api.v3.bytedance.seedance2p6Flash.imageToVideo` on a new `api.v3.bytedance.seedance2p6Flash` namespace (`WaveSpeedBytedanceSeedance2p6FlashImageToVideoMethod`, `WaveSpeedBytedanceSeedance2p6FlashImageToVideoRequest`, `WaveSpeedBytedanceSeedance2p6FlashImageToVideoRequestSchema`, `WaveSpeedBytedanceSeedance2p6FlashNamespace`) for Seedance 2.6 Flash image-to-video. The schema follows WaveSpeed's published one, read 2026-12-23: required `prompt` and `image`; optional `last_image`, `resolution`, `duration`, `generate_audio`, `output_format` (ac-hw5ywf).

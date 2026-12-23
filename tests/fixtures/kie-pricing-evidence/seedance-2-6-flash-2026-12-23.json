@@ -1,0 +1,109 @@
+{
+  "capturedAt": "2026-12-23",
+  "source": "https://kie.ai/seedance-2-6-flash",
+  "models": ["bytedance/seedance-2-6-flash"],
+  "basis": "KIE lists Seedance 2.6 Flash at 720p and 1080p. The pricing-feed rows anchored on https://kie.ai/seedance-2-6-flash and the live GET /api/v1/models pricingDesc agree on 16.5 / 27.5 credits per second at 720p and 34 / 56.5 at 1080p, with / without video input (0.0825 / 0.1375 and 0.17 / 0.2825 USD). With video input KIE bills rate x (total reference-video duration + generated duration); without it, rate x generated duration. Reference images and audio add no billable seconds. Only the 720p no-video cell has a billed recording.",
+  "feed": {
+    "endpoint": "POST https://api.kie.ai/client/v1/model-pricing/page",
+    "fetchedAt": "2026-12-23T11:57:55.440Z",
+    "rows": [
+      {
+        "modelDescription": "bytedance/seedance-2-6-flash, 1080p with video",
+        "interfaceType": "video",
+        "provider": "ByteDance",
+        "creditPrice": "34",
+        "creditUnit": "per second",
+        "usdPrice": "0.17",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/seedance-2-6-flash",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "bytedance/seedance-2-6-flash, 720p no video",
+        "interfaceType": "video",
+        "provider": "ByteDance",
+        "creditPrice": "27.5",
+        "creditUnit": "per second",
+        "usdPrice": "0.1375",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/seedance-2-6-flash",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "bytedance/seedance-2-6-flash, 720p with video",
+        "interfaceType": "video",
+        "provider": "ByteDance",
+        "creditPrice": "16.5",
+        "creditUnit": "per second",
+        "usdPrice": "0.0825",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/seedance-2-6-flash",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "bytedance/seedance-2-6-flash, 1080p no video",
+        "interfaceType": "video",
+        "provider": "ByteDance",
+        "creditPrice": "56.5",
+        "creditUnit": "per second",
+        "usdPrice": "0.2825",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/seedance-2-6-flash",
+        "discountPrice": false
+      }
+    ]
+  },
+  "models_api": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models",
+    "fetchedAt": "2026-12-23T11:57:55.234Z",
+    "entry": {
+      "model": "bytedance/seedance-2-6-flash",
+      "slug": "bytedance/seedance-2-6-flash",
+      "title": "Seedance 2.6 Flash",
+      "provider": "ByteDance",
+      "taskType": ["Video to Video", "Image to Video", "Text to Video"],
+      "description": "",
+      "pricingDesc": "720P: 16.5 credits/s ($0.0825/s, with video) | 27.5 credits/s ($0.1375/s, no video)\n1080P: 34 credits/s ($0.17/s, with video) | 56.5 credits/s ($0.2825/s, no video)\n\n🔸Note🔸: Video input has a lower per-second rate because both input and output durations are billed.\n\n- With video input: Rate × (Total uploaded video duration + Generated video duration)\n- Without video input (text/images only): Rate × Generated video duration\n\nHigh-tier top-ups include a +10% bonus, making effective pricing approximately 10% lower than listed. Prices are currently in beta and may be adjusted in the future."
+    }
+  },
+  "recordings": [
+    {
+      "model": "bytedance/seedance-2-6-flash",
+      "har": "tests/recordings/kie_2079838932/bytedance-seedance-2-6-flash_693536892/recording.har",
+      "request": {
+        "prompt": "The cat blinks slowly and turns its head toward the camera.",
+        "first_frame_url": "cat1.jpg (uploaded)",
+        "resolution": "720p",
+        "duration": 4,
+        "generate_audio": false
+      },
+      "taskId": "2efba8e474ecc174d629cb711f3461ec",
+      "creditsConsumed": 110,
+      "creditsConsumedInFlight": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      ],
+      "usd": 0.55,
+      "costTimeSeconds": 663,
+      "output": {
+        "format": "mp4",
+        "codec": "avc1",
+        "width": 834,
+        "height": 1112,
+        "videoSeconds": 4.04,
+        "audio": null,
+        "bytes": 10971544
+      }
+    }
+  ],
+  "balanceCredits": {
+    "before": 1555.6,
+    "after": 1445.6
+  },
+  "observedTotalUsd": 0.55
+}

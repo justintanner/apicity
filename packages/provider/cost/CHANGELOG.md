@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price KIE `bytedance/seedance-2-6-flash` from the price feed and `GET /api/v1/models`, read 2026-12-23: 27.5 / 56.5 credits per second at 720p / 1080p ($0.1375 / $0.2825), or 16.5 / 34 ($0.0825 / $0.17) on input plus output seconds with a reference video. An omitted `duration` is priced at 5 s; -1 needs `costHints.durationSeconds`, and a reference video needs `costHints.inputDurationSeconds`. The recorded 4 s 720p call billed 110 credits, $0.55, exactly the estimate. Slug `sd2p6flash`, display name "Seedance 2.6 Flash" (ac-jeqzyh).
+
 - Price KIE `bytedance/seedance-2-6` from the price feed and `GET /api/v1/models`, read 2026-12-23: 66.5 / 167.5 / 267 credits per second at 720p / 1080p / 4k ($0.3325 / $0.8375 / $1.335), or 40.5 / 100.5 / 165.5 ($0.2025 / $0.5025 / $0.8275) on input plus output seconds with a reference video. An omitted `duration` is priced at 5 s; -1 needs `costHints.durationSeconds`, and a reference video needs `costHints.inputDurationSeconds`. The recorded 4 s 720p call billed 266 credits, $1.33, exactly the estimate. Slug `sd2p6`, display name "Seedance 2.6" (ac-pilgjw).
 
 - Price WaveSpeed `bytedance/seedance-2.6-flash/text-to-video` at list $0.16 / $0.32 per second at 720p / 1080p; with reference videos, the billed input and the output seconds cost $0.095 / $0.19 each (slug `sd2p6flash`, display "Seedance 2.6 Flash"). The page record, llms.txt and 29 free quotes read 2026-12-23 agree. Pass the clips' combined length in `costHints.inputDurationSeconds` when there are reference videos; without it the estimate fails closed (ac-0ooo7m).

@@ -1893,7 +1893,7 @@ describe("KIE feed drift", () => {
     // ac-pilgjw wraps bytedance/seedance-2-6. A row that spells out a longer
     // model id with no key of its own is another model: before the matcher
     // knew that, the 2.6 Flash rows read as moves on the 2.6 cells.
-    it("compares the Seedance 2.6 rows, but not an unwrapped variant's", async () => {
+    it("compares the Seedance 2.6 and 2.6 Flash rows, but not an unwrapped variant's", async () => {
       const rows = await rowsOf(
         "tests/fixtures/kie-pricing-evidence/seedance-2-6-2026-12-23.json"
       );
@@ -1904,9 +1904,13 @@ describe("KIE feed drift", () => {
         usdPrice: "0.1375",
         anchor: "https://kie.ai/seedance-2-6-unwrapped",
       };
-      const result = await reportFor([...rows, variant]);
-      expect(result.compared).toBe(6);
-      expect(result.same).toBe(6);
+      // 2.6 Flash has its own key (ac-jeqzyh), so its rows meet its own cells.
+      const flash = await rowsOf(
+        "tests/fixtures/kie-pricing-evidence/seedance-2-6-flash-2026-12-23.json"
+      );
+      const result = await reportFor([...rows, ...flash, variant]);
+      expect(result.compared).toBe(10);
+      expect(result.same).toBe(10);
       expect(result.differ).toEqual([]);
       expect(result.notCompared).toHaveLength(1);
 

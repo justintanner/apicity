@@ -22,6 +22,7 @@ export const MODEL_SLUGS = {
     "bytedance/seedance-2-5-draft": "sd2p5draft",
     "bytedance/seedance-2-5-flash": "sd2p5flash",
     "bytedance/seedance-2-6": "sd2p6",
+    "bytedance/seedance-2-6-flash": "sd2p6flash",
     "bytedance/seedance-2-mini": "sd2m",
 
     // Video — Kling 3.0 (mode-tiered: synthetic suffixed keys)
@@ -1517,6 +1518,7 @@ export const MODEL_DISPLAY = {
     "bytedance/seedance-2-5-draft": "Seedance 2.5 Draft",
     "bytedance/seedance-2-5-flash": "Seedance 2.5 Flash",
     "bytedance/seedance-2-6": "Seedance 2.6",
+    "bytedance/seedance-2-6-flash": "Seedance 2.6 Flash",
     "bytedance/seedance-2-mini": "Seedance 2 Mini",
 
     "kling-3.0/video": "Kling 3.0",

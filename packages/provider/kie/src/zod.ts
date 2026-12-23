@@ -336,6 +336,7 @@ export const KIE_MEDIA_MODELS = [
   "bytedance/seedance-2-5-draft",
   "bytedance/seedance-2-5-flash",
   "bytedance/seedance-2-6",
+  "bytedance/seedance-2-6-flash",
   "bytedance/seedance-2-mini",
   // ByteDance non-Seedance createTask models — enum-only (Seedance alias is
   // product-anchored; seedream/v1-* ids do not match it).
@@ -4299,10 +4300,10 @@ function hasSeedance25Reference(input: Seedance25ScenarioInput): boolean {
   );
 }
 
-// Seedance 2.5, 2.5 Flash and 2.6 document the same three mutually exclusive
+// Seedance 2.5, 2.6 and their Flash models document the same three exclusive
 // scenarios: first frame, first and last frames, and multimodal reference.
 // On 2.5 and 2.5 Flash, named by adaptiveFrameLabel, a frame request also
-// takes only the adaptive aspect ratio; the 2.6 page states no such rule.
+// takes only the adaptive aspect ratio; the 2.6 pages state no such rule.
 function addSeedance25ScenarioIssues(
   input: Seedance25ScenarioInput,
   ctx: z.RefinementCtx,
@@ -4360,10 +4361,11 @@ function addSeedancePromptIssue(
   });
 }
 
-// Seedance 2.5, 2.5 Flash and 2.6 document the same omni_reference_task_type
-// rules: it takes effect only with reference materials (KIE rejects it on
-// text-to-video and frame requests), edit and extend need a reference video
-// and the adaptive aspect ratio, and edit also needs duration -1.
+// Seedance 2.5, 2.6 and their Flash models document the same
+// omni_reference_task_type rules: it takes effect only with reference
+// materials (KIE rejects it on text-to-video and frame requests), edit and
+// extend need a reference video and the adaptive aspect ratio, and edit also
+// needs duration -1.
 function addSeedance25OmniReferenceIssues(
   input: Seedance25ScenarioInput,
   ctx: z.RefinementCtx
@@ -4548,6 +4550,42 @@ export const Seedance26RequestSchema =
     const { input } = value;
     addSeedance25ScenarioIssues(input, ctx);
     addSeedancePromptIssue(input, ctx, "Seedance 2.6");
+    addSeedance25OmniReferenceIssues(input, ctx);
+  });
+
+// Seedance 2.6 Flash, from https://docs.kie.ai/market/bytedance/seedance-2-6-flash
+// as read on 2026-12-23 (ac-jeqzyh). It takes the Seedance 2.6 fields and
+// rules with up to 10 reference images, 5 videos and 5 audio clips, and no 4k.
+export const Seedance26FlashInputSchema = Seedance26InputSchema.extend({
+  reference_image_urls: z
+    .array(Seedance25MediaReferenceSchema)
+    .max(10)
+    .optional(),
+  reference_video_urls: z
+    .array(Seedance25MediaReferenceSchema)
+    .max(5)
+    .optional(),
+  reference_audio_urls: z
+    .array(Seedance25MediaReferenceSchema)
+    .max(5)
+    .optional(),
+  resolution: z
+    .enum(["720p", "1080p"])
+    .default("720p")
+    .describe("Output resolution (default 720p); 1080p is H.265 (HEVC) 10-bit"),
+});
+
+const Seedance26FlashRequestObjectSchema = z.object({
+  model: z.literal("bytedance/seedance-2-6-flash"),
+  callBackUrl: z.string().url().optional(),
+  input: Seedance26FlashInputSchema,
+});
+
+export const Seedance26FlashRequestSchema =
+  Seedance26FlashRequestObjectSchema.superRefine((value, ctx) => {
+    const { input } = value;
+    addSeedance25ScenarioIssues(input, ctx);
+    addSeedancePromptIssue(input, ctx, "Seedance 2.6 Flash");
     addSeedance25OmniReferenceIssues(input, ctx);
   });
 
@@ -12633,6 +12671,7 @@ export const MediaGenerationRequestSchema = z.union([
   Seedance25DraftRequestSchema,
   Seedance25FlashRequestSchema,
   Seedance26RequestSchema,
+  Seedance26FlashRequestSchema,
   Seedance2MiniRequestSchema,
   BytedanceSeedreamRequestSchema,
   BytedanceSeedreamV4EditRequestSchema,
@@ -14910,3 +14949,12 @@ export type Seedance26Input = z.infer<typeof Seedance26InputSchema>;
 export type Seedance26Request = z.input<typeof Seedance26RequestSchema>;
 export type Seedance26RequestInput = Seedance26Request;
 export type Seedance26ParsedRequest = z.output<typeof Seedance26RequestSchema>;
+
+export type Seedance26FlashInput = z.infer<typeof Seedance26FlashInputSchema>;
+export type Seedance26FlashRequest = z.input<
+  typeof Seedance26FlashRequestSchema
+>;
+export type Seedance26FlashRequestInput = Seedance26FlashRequest;
+export type Seedance26FlashParsedRequest = z.output<
+  typeof Seedance26FlashRequestSchema
+>;

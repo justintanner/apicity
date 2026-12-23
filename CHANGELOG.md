@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **nunchux**: `v2.bytedance.contents.generations.tasks` accepts Seedance 2.6 Flash (`dreamina-seedance-2-6-flash-261215`) for text-to-video, image-to-video (with an optional last frame) and reference-to-video, at `720p` or `1080p` and 4-30 s. The `/v1` schema now refuses the three Seedance ids that Nunchux serves on `/v2` only (2.6, 2.6 Flash and 2.5 Flash) and names the `/v2` route; Nunchux's `/v1` does not know 2.6 or 2.6 Flash. `@apicity/cost` prices it from the price feed at $4.70 / $4.20 per million video tokens at `720p` / `1080p`, and $2.80 / $2.50 with a reference video. The recorded 4 s, 720p call on `cat1.jpg` billed 87,850 tokens, $0.412895, the estimate (ac-l0b3cp).
+
 - **wavespeed**: Seedance 2.6 Flash video extend at `api.v3.bytedance.seedance2p6Flash.videoExtend` (`POST https://api.wavespeed.ai/api/v3/bytedance/seedance-2.6-flash/video-extend`). It takes `prompt` and `video`, with optional `resolution`, `duration`, `generate_audio`. `@apicity/cost` prices it at list $0.095 / $0.19 at 720p / 1080p for each billed source second and each new second (ac-f5hp82).
 
 - Add ByteDance Seedance 2.6 Flash reference-to-video on fal at `run.bytedance.seedance2p6.flash.referenceToVideo` (`POST https://fal.run/bytedance/seedance-2.6/flash/reference-to-video`), a leaf on the existing `run.bytedance.seedance2p6.flash` namespace. It takes up to 10 images, 5 videos and 5 audio files, and `task` also edits or extends a clip. `@apicity/cost` prices it per 1,000 tokens at $0.0094 (`720p`) and $0.0084 (`1080p`), or $0.0056 and $0.0050 with video input. A recorded 4 s 720p call on one image billed 87.3 units, $0.82062 (ac-e9079l).

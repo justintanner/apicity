@@ -237,41 +237,70 @@ export type NunchuxBytedanceGenerationTasksRequest = z.input<
   typeof NunchuxBytedanceGenerationTasksRequestSchema
 >;
 
-export const NunchuxBytedanceV2GenerationTasksRequestSchema = z.object({
-  model: z
-    .enum(["dreamina-seedance-2-5-flash-261115"])
-    .or(
-      z.string().regex(/^(dreamina-)?seedance-\d+-\d+-flash(-[a-z]+)*-\d{6}$/)
+// The resolutions Nunchux prices per listed /v2 id. Free empty-content probes
+// on 2026-12-23 answered 400 unpriced_request "supported: 720p, 1080p, 4k" for
+// 480p on Seedance 2.6. An id that arrives through the alias stays unblocked.
+const SEEDANCE_V2_RESOLUTIONS: Record<string, readonly string[]> = {
+  "dreamina-seedance-2-6-261215": ["720p", "1080p", "4k"],
+  "dreamina-seedance-2-5-flash-261115": ["480p", "720p"],
+};
+
+// Nunchux serves these ids on /v2 only: Flash models, and Seedance 2.6 (/v1
+// answers "Unknown ByteDance model"). The alias takes later ids of both kinds.
+const NunchuxSeedanceV2ModelAliasSchema = z
+  .string()
+  .regex(
+    /^(dreamina-)?seedance-(\d+-\d+-flash|2-[6-9]|[3-9]-\d+)(-[a-z]+)*-\d{6}$/
+  );
+
+export const NunchuxBytedanceV2GenerationTasksRequestSchema = z
+  .object({
+    model: z
+      .enum([
+        "dreamina-seedance-2-6-261215",
+        "dreamina-seedance-2-5-flash-261115",
+      ])
+      .or(NunchuxSeedanceV2ModelAliasSchema),
+    content: NunchuxBytedanceGenerationTasksRequestSchema.shape.content.refine(
+      (items) => {
+        const hasFrame = items.some(
+          (item) => item.type === "image_url" && item.role !== "reference_image"
+        );
+        const hasReference = items.some(
+          (item) =>
+            item.type === "audio_url" ||
+            item.type === "video_url" ||
+            (item.type === "image_url" && item.role === "reference_image")
+        );
+        return !(hasFrame && hasReference);
+      },
+      "First and last frames cannot be combined with reference media."
     ),
-  content: NunchuxBytedanceGenerationTasksRequestSchema.shape.content.refine(
-    (items) => {
-      const hasFrame = items.some(
-        (item) => item.type === "image_url" && item.role !== "reference_image"
-      );
-      const hasReference = items.some(
-        (item) =>
-          item.type === "audio_url" ||
-          item.type === "video_url" ||
-          (item.type === "image_url" && item.role === "reference_image")
-      );
-      return !(hasFrame && hasReference);
-    },
-    "First and last frames cannot be combined with reference media."
-  ),
-  duration: z
-    .number()
-    .int()
-    .min(4)
-    .max(30)
-    .optional()
-    .describe("Output length in whole seconds, 4 to 30."),
-  resolution: z
-    .enum(["480p", "720p"])
-    .optional()
-    .describe("Output resolution. Nunchux defaults to 720p."),
-  generate_audio:
-    NunchuxBytedanceGenerationTasksRequestSchema.shape.generate_audio,
-});
+    duration: z
+      .number()
+      .int()
+      .min(4)
+      .max(30)
+      .optional()
+      .describe("Output length in whole seconds, 4 to 30."),
+    resolution: z
+      .enum(["480p", "720p", "1080p", "4k"])
+      .optional()
+      .describe(
+        "Output resolution. Nunchux defaults to 720p. Seedance 2.6 takes 720p, 1080p and 4k; Seedance 2.5 Flash takes 480p and 720p."
+      ),
+    generate_audio:
+      NunchuxBytedanceGenerationTasksRequestSchema.shape.generate_audio,
+  })
+  .superRefine(({ model, resolution }, ctx) => {
+    const allowed = SEEDANCE_V2_RESOLUTIONS[model];
+    if (resolution && allowed && !allowed.includes(resolution))
+      ctx.addIssue({
+        code: "custom",
+        path: ["resolution"],
+        message: `Resolution '${resolution}' is not available for ${model} (supported: ${allowed.join(", ")}).`,
+      });
+  });
 export type NunchuxBytedanceV2GenerationTasksRequest = z.input<
   typeof NunchuxBytedanceV2GenerationTasksRequestSchema
 >;

@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price Nunchux Seedance 2.6 (`dreamina-seedance-2-6-261215`) from the price feed read 2026-12-23: $11.70, $12.80 and $5.20 per million video tokens at `720p`, `1080p` and `4k`, and $7.00, $7.70 and $3.20 with a reference video, on input plus output tokens (pass `costHints.inputDurationSeconds`). Image-to-video follows the first frame, so pass its shape as `costHints.aspectRatio`. The recorded 4 s, 720p call billed 87,850 tokens, $1.027845, the estimate. Slug `sd2p6`, display "Seedance 2.6" (ac-bxhiin).
+
 - Price WaveSpeed `bytedance/seedance-2.6-flash/image-to-video` at list $0.16 / $0.32 per second at 720p / 1080p (slug `sd2p6flash`, display "Seedance 2.6 Flash"). The page record, llms.txt and 14 free quotes read 2026-12-23 agree. WaveSpeed was charging 90% of list that day, with no published end date (ac-hw5ywf).
 
 - Price MachGen `Seedance-2.6` text-to-video, image-to-video and reference-to-video from the public pricebook read 2026-12-23: 0.25272 / 0.62208 / 1.01088 USD per second at 720p / 1080p / 2160p, and 0.1512 / 0.37422 / 0.62208 with a reference video, billed on input plus output seconds (pass `costHints.inputDurationSeconds`). Rates are gross, before the rows' 15% Generation Credit. Slug `sd2p6`, display "Seedance 2.6". A recorded 4 s 720p image-to-video billed 1.01088 USD gross, the estimate (ac-ph7zcr).

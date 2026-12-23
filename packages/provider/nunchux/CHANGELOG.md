@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `v2.bytedance.contents.generations.tasks` accepts Seedance 2.6 (`dreamina-seedance-2-6-261215`) for text-to-video, image-to-video (with an optional last frame) and reference-to-video, at `720p`, `1080p` or `4k` and 4-30 s. Seedance 2.5 Flash stays at `480p` and `720p`. Nunchux serves 2.6 on `/v2` only, and its docs page did not list the model on 2026-12-23: the resolutions come from the API's own 400 answers. The recorded 4 s, 720p call on a 3:4 first frame billed 87,850 video tokens, $1.027845 (ac-bxhiin).
+
 - Generate with Nano Banana 3 (`gemini-nano-banana-3`) on `v2.google.v1beta.interactions`. Nunchux serves this model on `/v2` only, so the `/v1` schema refuses it with the route's own message. The request fields are Nano Banana 2.1's; use `image_size` `1K`, `2K` or `4K`, since `512` is refused and an omitted size bills at 4K. The recorded 1K, 1:1 request returned one JPEG for 0.0336 credits (ac-od75ts).
 
 - Generate an image from a text prompt with `dola-seedream-5-5-261028` by omitting `image` on `v2.bytedance.images.generations`. The recorded 1K request returned one PNG for $0.020 (ac-zi9jrv).

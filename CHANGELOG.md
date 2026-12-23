@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add ByteDance Seedance 2.6 Flash image-to-video on fal at `run.bytedance.seedance2p6.flash.imageToVideo` (`POST https://fal.run/bytedance/seedance-2.6/flash/image-to-video`), the first leaf of the new `run.bytedance.seedance2p6.flash` namespace. It animates an image into a 4–30 s video with audio at `720p` or `1080p`. `@apicity/cost` prices it per 1,000 tokens at $0.0094 and $0.0084. A recorded 4 s 720p call billed 87.85 units, $0.82579 (ac-duwzh8).
+
 - **wavespeed**: Seedance 2.6 Flash video edit at `api.v3.bytedance.seedance2p6Flash.videoEdit` (`POST https://api.wavespeed.ai/api/v3/bytedance/seedance-2.6-flash/video-edit`). It takes `prompt` and `video`, with optional `reference_images`, `reference_audios`, `resolution`, `generate_audio`, `output_format`. `@apicity/cost` prices it at list $0.19 / $0.38 per second of the source clip at 720p / 1080p, its length rounded up and held to 4-30 s (ac-ivhr38).
 
 - Add ByteDance Seedance 2.6 text-to-video on fal at `run.bytedance.seedance2p6.textToVideo` (`POST https://fal.run/bytedance/seedance-2.6/text-to-video`), a leaf on the existing `run.bytedance.seedance2p6` namespace. It generates a 4–30 s video with audio at `720p`, `1080p` or `4k` from a prompt. `@apicity/cost` prices it per 1,000 tokens at $0.0234, $0.0256 and $0.0104. A recorded 4 s 720p call billed 87.3 units, $2.04282 (ac-7a7ec3).

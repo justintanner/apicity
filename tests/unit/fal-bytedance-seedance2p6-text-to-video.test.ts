@@ -32,6 +32,7 @@ describe("Seedance 2.6 text-to-video contract", () => {
     const provider = createFal({ apiKey: "test-key" });
     const { seedance2p6 } = provider.run.bytedance;
     expect(Object.keys(seedance2p6).sort()).toEqual([
+      "flash",
       "imageToVideo",
       "referenceToVideo",
       "textToVideo",

@@ -1,0 +1,598 @@
+{
+  "asOf": "2026-12-23",
+  "model": "bytedance/seedance-2.6-flash/text-to-video",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/bytedance/seedance-2.6-flash/text-to-video",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "aspect_ratio": {
+        "default": "16:9",
+        "description": "The aspect ratio of the generated video.",
+        "enum": ["16:9", "9:16", "4:3", "3:4", "1:1", "21:9"],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "duration": {
+        "default": 5,
+        "description": "The duration of the generated video in seconds (4-30s).",
+        "maximum": 30,
+        "minimum": 4,
+        "type": "integer",
+        "x-ui-component": "slider"
+      },
+      "generate_audio": {
+        "default": true,
+        "description": "Whether to generate native audio synchronized with the output video. Defaults to true.",
+        "type": "boolean"
+      },
+      "output_format": {
+        "default": "mp4",
+        "description": "The container of the output video. mov is a QuickTime file with 4:4:4 video (H.264 at 720p, HEVC 10-bit at 1080p) and uncompressed audio, intended for post-production; some browsers and players cannot play it.",
+        "enum": ["mp4", "mov"],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "prompt": {
+        "description": "Describe the scene, action, camera movement, and mood for the video.",
+        "type": "string"
+      },
+      "reference_audios": {
+        "description": "Reference audio URLs (total length must not exceed 30 seconds).",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 5,
+        "type": "array",
+        "x-accept": "audio/*",
+        "x-ui-component": "uploaders"
+      },
+      "reference_images": {
+        "description": "Reference image URLs to guide visual style, characters, or scene composition.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 10,
+        "type": "array",
+        "x-accept": "image/*",
+        "x-ui-component": "uploaders"
+      },
+      "reference_videos": {
+        "description": "Reference video URLs (total length must not exceed 30 seconds).",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 5,
+        "type": "array",
+        "x-accept": "video/*",
+        "x-ui-component": "uploaders"
+      },
+      "resolution": {
+        "default": "720p",
+        "description": "The output video resolution.",
+        "enum": ["720p", "1080p"],
+        "type": "string",
+        "x-ui-component": "select"
+      }
+    },
+    "required": ["prompt"],
+    "type": "object",
+    "x-order-properties": [
+      "prompt",
+      "reference_images",
+      "reference_videos",
+      "reference_audios",
+      "aspect_ratio",
+      "resolution",
+      "duration",
+      "generate_audio",
+      "output_format"
+    ]
+  },
+  "pageUrl": "https://wavespeed.ai/models/bytedance/seedance-2.6-flash/text-to-video",
+  "page": {
+    "model_uuid": "bytedance/seedance-2.6-flash/text-to-video",
+    "base_price": 160000,
+    "min_price": 160000,
+    "discount_rate": 90,
+    "price_unit": "second",
+    "price_inputs": ["duration", "reference_videos", "resolution"],
+    "formula_shape": "c580e8171e59ca1b"
+  },
+  "llmsUrl": "https://wavespeed.ai/models/bytedance/seedance-2.6-flash/text-to-video/llms.txt",
+  "llmsPricing": "## Pricing\n\n**Without reference videos**\n\nPricing depends on the selected duration and resolution. Reference images and audio clips add no separate charge.\n\n| Resolution | Per second | 5 s | 10 s | 15 s | 30 s |\n| --- | --- | --- | --- | --- | --- |\n| 720p | ~~$0.16~~ $0.144 | ~~$0.80~~ $0.72 | ~~$1.60~~ $1.44 | ~~$2.40~~ $2.16 | ~~$4.80~~ $4.32 |\n| 1080p | ~~$0.32~~ $0.288 | ~~$1.60~~ $1.44 | ~~$3.20~~ $2.88 | ~~$4.80~~ $4.32 | ~~$9.60~~ $8.64 |\n\n**With reference videos**\n\nA different rate applies when you add video. Both the billed reference footage and the requested output use that rate. Count at least 2 seconds per clip, add the lengths together and round up to a whole second. Reference footage is capped at 30 seconds in total.\n\nThe billed input is at least two thirds of the requested output duration, rounded up. For example, a 2-second reference and a 5-second output are billed as 4 seconds of input plus 5 seconds of output.\n\n| Reference + output | 720p | 1080p |\n| --- | --- | --- |\n| 2 s + 5 s | ~~$0.855~~ $0.7695 | ~~$1.71~~ $1.539 |\n| 5 s + 5 s | ~~$0.95~~ $0.855 | ~~$1.90~~ $1.71 |\n| 10 s + 5 s | ~~$1.425~~ $1.2825 | ~~$2.85~~ $2.565 |\n| 10 s + 10 s | ~~$1.90~~ $1.71 | ~~$3.80~~ $3.42 |\n| 10 s + 30 s | ~~$4.75~~ $4.275 | ~~$9.50~~ $8.55 |\n| 30 s + 30 s | ~~$5.70~~ $5.13 | ~~$11.40~~ $10.26 |",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 90,
+  "quotes": [
+    {
+      "case": "minimal recording payload",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "resolution": "720p",
+        "duration": 4,
+        "generate_audio": false
+      },
+      "price": 0.64,
+      "discounted_price": 0.576
+    },
+    {
+      "case": "required fields only (catalog defaults)",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot."
+      },
+      "price": 0.8,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "720p, 4 s",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "resolution": "720p",
+        "duration": 4
+      },
+      "price": 0.64,
+      "discounted_price": 0.576
+    },
+    {
+      "case": "720p, 5 s",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "resolution": "720p",
+        "duration": 5
+      },
+      "price": 0.8,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "720p, 30 s",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "resolution": "720p",
+        "duration": 30
+      },
+      "price": 4.8,
+      "discounted_price": 4.32
+    },
+    {
+      "case": "1080p, 4 s",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "resolution": "1080p",
+        "duration": 4
+      },
+      "price": 1.28,
+      "discounted_price": 1.152
+    },
+    {
+      "case": "1080p, 5 s",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "resolution": "1080p",
+        "duration": 5
+      },
+      "price": 1.6,
+      "discounted_price": 1.44
+    },
+    {
+      "case": "1080p, 30 s",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "resolution": "1080p",
+        "duration": 30
+      },
+      "price": 9.6,
+      "discounted_price": 8.64
+    },
+    {
+      "case": "7 s at the default resolution",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "duration": 7
+      },
+      "price": 1.12,
+      "discounted_price": 1.008
+    },
+    {
+      "case": "generate_audio true",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "generate_audio": true
+      },
+      "price": 0.8,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "generate_audio false",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "generate_audio": false
+      },
+      "price": 0.8,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "mov at 720p",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "output_format": "mov",
+        "resolution": "720p"
+      },
+      "price": 0.8,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "mov at 1080p",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "output_format": "mov",
+        "resolution": "1080p"
+      },
+      "price": 1.6,
+      "discounted_price": 1.44
+    },
+    {
+      "case": "aspect_ratio 16:9",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "aspect_ratio": "16:9"
+      },
+      "price": 0.8,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "aspect_ratio 9:16",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "aspect_ratio": "9:16"
+      },
+      "price": 0.8,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "aspect_ratio 4:3",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "aspect_ratio": "4:3"
+      },
+      "price": 0.8,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "aspect_ratio 3:4",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "aspect_ratio": "3:4"
+      },
+      "price": 0.8,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "aspect_ratio 1:1",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "aspect_ratio": "1:1"
+      },
+      "price": 0.8,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "aspect_ratio 21:9",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "aspect_ratio": "21:9"
+      },
+      "price": 0.8,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "10 reference images (maxItems)",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ]
+      },
+      "price": 0.8,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "one reference audio",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "reference_audios": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3"
+        ]
+      },
+      "price": 0.8,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "one 3 s reference video at 720p, 4 s",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+        ],
+        "resolution": "720p",
+        "duration": 4
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.665,
+      "discounted_price": 0.5985
+    },
+    {
+      "case": "one 3 s reference video at 1080p, 4 s",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+        ],
+        "resolution": "1080p",
+        "duration": 4
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 1.33,
+      "discounted_price": 1.197
+    },
+    {
+      "case": "4 s reference video, 4 s",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4"
+        ],
+        "duration": 4
+      },
+      "inputDurationSeconds": 4.0,
+      "price": 0.76,
+      "discounted_price": 0.684
+    },
+    {
+      "case": "3 s reference video, default duration",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+        ]
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 0.855,
+      "discounted_price": 0.7695
+    },
+    {
+      "case": "3 s reference video, 30 s",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+        ],
+        "duration": 30
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 4.75,
+      "discounted_price": 4.275
+    },
+    {
+      "case": "two reference videos (3 s + 4 s), 4 s",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4"
+        ],
+        "duration": 4
+      },
+      "inputDurationSeconds": 7.0,
+      "price": 1.045,
+      "discounted_price": 0.9405
+    },
+    {
+      "case": "8.04 s reference video, 5 s",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4"
+        ],
+        "duration": 5
+      },
+      "inputDurationSeconds": 8.04,
+      "price": 1.33,
+      "discounted_price": 1.197
+    },
+    {
+      "case": "five 8.04 s reference videos (over 30 s in all), 4 s",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4"
+        ],
+        "duration": 4
+      },
+      "inputDurationSeconds": 40.2,
+      "price": 3.23,
+      "discounted_price": 2.907
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "output_format webm",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "output_format": "webm"
+      },
+      "price": 0.8,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "aspect_ratio 2:1",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "aspect_ratio": "2:1"
+      },
+      "price": 0.8,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "no prompt",
+      "inputs": {},
+      "price": 0.8,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "empty body",
+      "inputs": {},
+      "price": 0.8,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "unknown field seed",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "seed": 7
+      },
+      "price": 0.8,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "11 reference_images (over maxItems)",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "reference_images": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ]
+      },
+      "price": 0.8,
+      "discounted_price": 0.72
+    },
+    {
+      "case": "6 reference_audios (over maxItems)",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "reference_audios": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3"
+        ]
+      },
+      "price": 0.8,
+      "discounted_price": 0.72
+    }
+  ],
+  "rejected": [
+    {
+      "case": "resolution 480p",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "resolution": "480p"
+      },
+      "status": 400,
+      "message": "field \"resolution\" must be one of [\"720p\", \"1080p\"], got string \"480p\"; please use one of the allowed values"
+    },
+    {
+      "case": "resolution 2k",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "resolution": "2k"
+      },
+      "status": 400,
+      "message": "field \"resolution\" must be one of [\"720p\", \"1080p\"], got string \"2k\"; please use one of the allowed values"
+    },
+    {
+      "case": "resolution 4K",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "resolution": "4K"
+      },
+      "status": 400,
+      "message": "field \"resolution\" must be one of [\"720p\", \"1080p\"], got string \"4K\"; please use one of the allowed values"
+    },
+    {
+      "case": "resolution 4k",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "resolution": "4k"
+      },
+      "status": 400,
+      "message": "field \"resolution\" must be one of [\"720p\", \"1080p\"], got string \"4k\"; please use one of the allowed values"
+    },
+    {
+      "case": "duration 3",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "duration": 3
+      },
+      "status": 400,
+      "message": "field \"duration\" must be at least 4, got number 3; please send a value within range"
+    },
+    {
+      "case": "duration 31",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "duration": 31
+      },
+      "status": 400,
+      "message": "field \"duration\" must be at most 30, got number 31; please send a value within range"
+    },
+    {
+      "case": "duration 4.5",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "duration": 4.5
+      },
+      "status": 400,
+      "message": "field \"duration\" must be an integer, got number 4.5; please send an integer"
+    },
+    {
+      "case": "duration '5'",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "duration": "5"
+      },
+      "status": 400,
+      "message": "field \"duration\" must be an integer, got string \"5\"; please send an integer"
+    },
+    {
+      "case": "6 reference_videos (over maxItems)",
+      "inputs": {
+        "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+        "reference_videos": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+        ]
+      },
+      "status": 400,
+      "message": "field \"reference_videos\" must contain at most 5 item(s), got array of length 6; please remove items"
+    }
+  ],
+  "walletBeforeAndAfterQuotes": [8.020507, 8.020507]
+}

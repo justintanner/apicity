@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed `bytedance/seedance-2.6-flash/text-to-video` at list $0.16 / $0.32 per second at 720p / 1080p; with reference videos, the billed input and the output seconds cost $0.095 / $0.19 each (slug `sd2p6flash`, display "Seedance 2.6 Flash"). The page record, llms.txt and 29 free quotes read 2026-12-23 agree. Pass the clips' combined length in `costHints.inputDurationSeconds` when there are reference videos; without it the estimate fails closed (ac-0ooo7m).
+
 - Price fal `bytedance/seedance-2.6/flash/text-to-video` from the model card read 2026-12-23: $0.0094 (`720p`) and $0.0084 (`1080p`) per 1,000 tokens, with ByteDance's 2.6 sizes. Audio does not change the price. The recorded 4 s 720p 16:9 call billed 87.3 units, $0.82062, exactly the estimate. Slug `sd2p6flash`, display name "Seedance 2.6 Flash" (ac-fzfdnj).
 
 - Price WaveSpeed `bytedance/seedance-2.6/text-to-video` at list $0.38 / $0.95 / $1.52 per second at 720p / 1080p / 4k; with reference videos, the billed input and the output seconds cost $0.23 / $0.575 / $0.92 each (slug `sd2p6`, display "Seedance 2.6"). The page record, llms.txt and 34 free quotes read 2026-12-23 agree. Pass the clips' combined length in `costHints.inputDurationSeconds` when there are reference videos; without it the estimate fails closed (ac-jzm60t).

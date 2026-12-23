@@ -56,6 +56,7 @@ import type {
   WaveSpeedBytedanceSeedance2p5VideoEditRequest,
   WaveSpeedBytedanceSeedance2p6FlashImageToVideoRequest,
   WaveSpeedBytedanceSeedance2p6FlashReferenceToVideoRequest,
+  WaveSpeedBytedanceSeedance2p6FlashTextToVideoRequest,
   WaveSpeedBytedanceSeedance2p6FlashVideoEditRequest,
   WaveSpeedBytedanceSeedance2p6FlashVideoExtendRequest,
   WaveSpeedBytedanceSeedance2p6ImageToVideoRequest,
@@ -219,6 +220,7 @@ import {
   WaveSpeedBytedanceSeedance2p5VideoEditRequestSchema,
   WaveSpeedBytedanceSeedance2p6FlashImageToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p6FlashReferenceToVideoRequestSchema,
+  WaveSpeedBytedanceSeedance2p6FlashTextToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p6FlashVideoEditRequestSchema,
   WaveSpeedBytedanceSeedance2p6FlashVideoExtendRequestSchema,
   WaveSpeedBytedanceSeedance2p6ImageToVideoRequestSchema,
@@ -1419,6 +1421,26 @@ export function createWaveSpeed(
               {
                 schema:
                   WaveSpeedBytedanceSeedance2p6FlashVideoExtendRequestSchema,
+              }
+            ),
+            // sig-ok: version dots become "p" (fal dot rule)
+            // POST https://api.wavespeed.ai/api/v3/bytedance/seedance-2.6-flash/text-to-video
+            // Docs: https://wavespeed.ai/models/bytedance/seedance-2.6-flash/text-to-video
+            textToVideo: Object.assign(
+              async (
+                body: WaveSpeedBytedanceSeedance2p6FlashTextToVideoRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/bytedance/seedance-2.6-flash/text-to-video",
+                  body,
+                  signal
+                );
+              },
+              {
+                schema:
+                  WaveSpeedBytedanceSeedance2p6FlashTextToVideoRequestSchema,
               }
             ),
           },

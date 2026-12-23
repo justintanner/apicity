@@ -706,6 +706,17 @@
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.bytedance.seedance2p6Flash.textToVideo": {
+    "source": "wavespeed/bytedance-seedance-2-6-flash-text-to-video",
+    "payload": {
+      "prompt": "A tabby cat walks along a garden wall at golden hour, slow tracking shot.",
+      "resolution": "720p",
+      "duration": 4,
+      "generate_audio": false
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST api.v3.bytedance.seedance2p6Flash.videoEdit": {
     "source": "wavespeed/bytedance-seedance-2-6-flash-video-edit",
     "payload": {

@@ -1,0 +1,379 @@
+{
+  "asOf": "2026-12-23",
+  "model": "bytedance/seedance-2.6/video-extend",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/bytedance/seedance-2.6/video-extend",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "duration": {
+        "default": 5,
+        "description": "Length in seconds of the new segment to append (4-30).",
+        "maximum": 30,
+        "minimum": 4,
+        "type": "integer",
+        "x-ui-component": "slider"
+      },
+      "generate_audio": {
+        "default": true,
+        "description": "Whether to generate native audio synchronized with the output video. Defaults to true.",
+        "type": "boolean"
+      },
+      "prompt": {
+        "description": "Describe the cinematic continuation - action, camera movement, lighting, mood.",
+        "type": "string"
+      },
+      "resolution": {
+        "default": "720p",
+        "description": "Output resolution of the new segment.",
+        "enum": ["720p", "1080p", "4k"],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "video": {
+        "description": "URL of the input video to extend. The native extension uses the last 30 seconds as context; generation continues seamlessly from the ending.",
+        "type": "string",
+        "x-accept": "video/*",
+        "x-ui-component": "uploader"
+      }
+    },
+    "required": ["prompt", "video"],
+    "type": "object",
+    "x-order-properties": [
+      "prompt",
+      "video",
+      "resolution",
+      "duration",
+      "generate_audio"
+    ]
+  },
+  "pageUrl": "https://wavespeed.ai/models/bytedance/seedance-2.6/video-extend",
+  "page": {
+    "model_uuid": "bytedance/seedance-2.6/video-extend",
+    "base_price": 460000,
+    "min_price": 460000,
+    "discount_rate": 90,
+    "price_unit": "second",
+    "price_inputs": ["duration", "resolution", "video"],
+    "formula_shape": "71a4f7de0d194965"
+  },
+  "llmsUrl": "https://wavespeed.ai/models/bytedance/seedance-2.6/video-extend/llms.txt",
+  "llmsPricing": "## Pricing\n\nThe price covers the billed source duration plus the new footage at the selected resolution. For a source longer than 30 seconds, only the last 30 seconds count toward the price.\n\nRound the source length up to a whole second. The minimum billed source length is two thirds of the requested **new footage**, rounded up. For example, adding 5 seconds to a 2-second clip is billed as 4 seconds of input plus 5 seconds of output. The resulting video is about 7 seconds long.\n\n| Source + new footage | 720p | 1080p | 4K |\n| --- | --- | --- | --- |\n| 2 s + 5 s | ~~$2.07~~ $1.863 | ~~$5.175~~ $4.6575 | ~~$8.28~~ $7.452 |\n| 5 s + 5 s | ~~$2.30~~ $2.07 | ~~$5.75~~ $5.175 | ~~$9.20~~ $8.28 |\n| 10 s + 5 s | ~~$3.45~~ $3.105 | ~~$8.625~~ $7.7625 | ~~$13.80~~ $12.42 |\n| 10 s + 10 s | ~~$4.60~~ $4.14 | ~~$11.50~~ $10.35 | ~~$18.40~~ $16.56 |\n| 10 s + 30 s | ~~$11.50~~ $10.35 | ~~$28.75~~ $25.875 | ~~$46.00~~ $41.40 |\n| 30 s + 10 s | ~~$9.20~~ $8.28 | ~~$23.00~~ $20.70 | ~~$36.80~~ $33.12 |\n\nFor a 40-second source and a 10-second extension, you pay for 30 seconds of input and 10 seconds of output. The result includes the full original video and is about 50 seconds long.",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 90,
+  "quotes": [
+    {
+      "case": "minimal recording payload",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "720p",
+        "duration": 4,
+        "generate_audio": false
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 1.61,
+      "discounted_price": 1.449
+    },
+    {
+      "case": "required fields only (catalog defaults)",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 2.07,
+      "discounted_price": 1.863
+    },
+    {
+      "case": "720p, 4 s",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "720p",
+        "duration": 4
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 1.61,
+      "discounted_price": 1.449
+    },
+    {
+      "case": "720p, 5 s",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "720p",
+        "duration": 5
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 2.07,
+      "discounted_price": 1.863
+    },
+    {
+      "case": "720p, 30 s",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "720p",
+        "duration": 30
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 11.5,
+      "discounted_price": 10.35
+    },
+    {
+      "case": "1080p, 4 s",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "1080p",
+        "duration": 4
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 4.025,
+      "discounted_price": 3.6225
+    },
+    {
+      "case": "1080p, 5 s",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "1080p",
+        "duration": 5
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 5.175,
+      "discounted_price": 4.6575
+    },
+    {
+      "case": "1080p, 30 s",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "1080p",
+        "duration": 30
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 28.75,
+      "discounted_price": 25.875
+    },
+    {
+      "case": "4k, 4 s",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "4k",
+        "duration": 4
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 6.44,
+      "discounted_price": 5.796
+    },
+    {
+      "case": "4k, 5 s",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "4k",
+        "duration": 5
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 8.28,
+      "discounted_price": 7.452
+    },
+    {
+      "case": "4k, 30 s",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "4k",
+        "duration": 30
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 46,
+      "discounted_price": 41.4
+    },
+    {
+      "case": "7 s at the default resolution",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "duration": 7
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 2.76,
+      "discounted_price": 2.484
+    },
+    {
+      "case": "generate_audio true",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "generate_audio": true
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 2.07,
+      "discounted_price": 1.863
+    },
+    {
+      "case": "generate_audio false",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "generate_audio": false
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 2.07,
+      "discounted_price": 1.863
+    },
+    {
+      "case": "4 s source",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/seedance-ref.mp4"
+      },
+      "inputDurationSeconds": 4.0,
+      "price": 2.07,
+      "discounted_price": 1.863
+    },
+    {
+      "case": "8.04 s source",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4"
+      },
+      "inputDurationSeconds": 8.04,
+      "price": 3.22,
+      "discounted_price": 2.898
+    },
+    {
+      "case": "8.04 s source, 30 s",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/jump.mp4",
+        "duration": 30
+      },
+      "inputDurationSeconds": 8.04,
+      "price": 11.5,
+      "discounted_price": 10.35
+    },
+    {
+      "case": "3 s source, 30 s",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "duration": 30
+      },
+      "inputDurationSeconds": 3.0,
+      "price": 11.5,
+      "discounted_price": 10.35
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "no prompt",
+      "inputs": {
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4"
+      },
+      "price": 2.07,
+      "discounted_price": 1.863
+    },
+    {
+      "case": "no video",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame."
+      },
+      "price": 2.07,
+      "discounted_price": 1.863
+    },
+    {
+      "case": "empty body",
+      "inputs": {},
+      "price": 2.07,
+      "discounted_price": 1.863
+    },
+    {
+      "case": "unknown field seed",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "seed": 7
+      },
+      "price": 2.07,
+      "discounted_price": 1.863
+    }
+  ],
+  "rejected": [
+    {
+      "case": "resolution 480p",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "480p"
+      },
+      "status": 400,
+      "message": "field \"resolution\" must be one of [\"720p\", \"1080p\", \"4k\"], got string \"480p\"; please use one of the allowed values"
+    },
+    {
+      "case": "resolution 2k",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "2k"
+      },
+      "status": 400,
+      "message": "field \"resolution\" must be one of [\"720p\", \"1080p\", \"4k\"], got string \"2k\"; please use one of the allowed values"
+    },
+    {
+      "case": "resolution 4K",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "resolution": "4K"
+      },
+      "status": 400,
+      "message": "field \"resolution\" must be one of [\"720p\", \"1080p\", \"4k\"], got string \"4K\"; please use one of the allowed values"
+    },
+    {
+      "case": "duration 3",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "duration": 3
+      },
+      "status": 400,
+      "message": "field \"duration\" must be at least 4, got number 3; please send a value within range"
+    },
+    {
+      "case": "duration 31",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "duration": 31
+      },
+      "status": 400,
+      "message": "field \"duration\" must be at most 30, got number 31; please send a value within range"
+    },
+    {
+      "case": "duration 4.5",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "duration": 4.5
+      },
+      "status": 400,
+      "message": "field \"duration\" must be an integer, got number 4.5; please send an integer"
+    },
+    {
+      "case": "duration '5'",
+      "inputs": {
+        "prompt": "The cat stands up, stretches and walks out of the frame.",
+        "video": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1-kling-o3-3s.mp4",
+        "duration": "5"
+      },
+      "status": 400,
+      "message": "field \"duration\" must be an integer, got string \"5\"; please send an integer"
+    }
+  ],
+  "walletBeforeAndAfterQuotes": [8.020507, 8.020507]
+}

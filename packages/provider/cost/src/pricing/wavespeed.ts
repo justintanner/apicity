@@ -112,6 +112,15 @@ const seedance2p6ReferenceSelect: PerUnitPricing["select"] = [
   },
 ];
 
+// Seedance 2.6 extend bills the source the way it bills one reference video:
+// rounded up, at least two thirds of the new footage and at most 30 s, plus
+// the new footage (llms.txt and free quotes, 2026-12-23).
+const seedance2p6ExtendUnits = (
+  p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined =>
+  seedance2p6ReferenceUnits({ ...p, reference_videos: [p.video] }, hints);
+
 // A video edit bills the input clip's seconds as well as the output's. Only
 // costHints.inputDurationSeconds can carry the input's length, so an edit
 // without it fails closed.
@@ -3889,5 +3898,27 @@ export const wavespeed: Record<string, ModelPricing> = {
     rates: { "720p": 0.19, "1080p": 0.38 },
     warn: editedVideoWarn("bytedance/seedance-2.6-flash/video-edit"),
     source: source("bytedance/seedance-2.6-flash/video-edit", "2026-12-23"),
+  },
+  // Page record on 2026-12-23: base_price 460000 micros, discount_rate 90,
+  // formula_shape 71a4f7de0d194965, price inputs duration, resolution, video.
+  // Its llms.txt and 18 free quotes the same day agree on list 0.23 / 0.575 /
+  // 0.92 USD per billed source second and new second at 720p / 1080p / 4k
+  // (seedance2p6ExtendUnits). generate_audio adds nothing. Payable is 90% of
+  // list with no published end date, so the table keeps the list rates.
+  "bytedance/seedance-2.6/video-extend": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: seedance2p6ExtendUnits,
+    select: [
+      {
+        name: "resolution",
+        required: true,
+        pick: (p) =>
+          p.resolution === undefined ? "720p" : asString(p.resolution),
+      },
+    ],
+    rates: { "720p": 0.23, "1080p": 0.575, "4k": 0.92 },
+    warn: editedVideoWarn("bytedance/seedance-2.6/video-extend"),
+    source: source("bytedance/seedance-2.6/video-extend", "2026-12-23"),
   },
 };

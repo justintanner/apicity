@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.bytedance.seedance2p6.videoExtend` (`WaveSpeedBytedanceSeedance2p6VideoExtendMethod`, `WaveSpeedBytedanceSeedance2p6VideoExtendRequest`, `WaveSpeedBytedanceSeedance2p6VideoExtendRequestSchema`) for Seedance 2.6 video extend. The schema follows WaveSpeed's published one, read 2026-12-23: required `prompt` and `video`; optional `resolution`, `duration`, `generate_audio` (ac-m56j2a).
+
 - Add `api.v3.bytedance.seedance2p6Flash.videoEdit` (`WaveSpeedBytedanceSeedance2p6FlashVideoEditMethod`, `WaveSpeedBytedanceSeedance2p6FlashVideoEditRequest`, `WaveSpeedBytedanceSeedance2p6FlashVideoEditRequestSchema`) for Seedance 2.6 Flash video edit. The schema follows WaveSpeed's published one, read 2026-12-23: required `prompt` and `video`; optional `reference_images`, `reference_audios`, `resolution`, `generate_audio`, `output_format` (ac-ivhr38).
 
 - Add `api.v3.bytedance.seedance2p6Flash.referenceToVideo` (`WaveSpeedBytedanceSeedance2p6FlashReferenceToVideoMethod`, `WaveSpeedBytedanceSeedance2p6FlashReferenceToVideoRequest`, `WaveSpeedBytedanceSeedance2p6FlashReferenceToVideoRequestSchema`) for Seedance 2.6 Flash reference-to-video. The schema follows WaveSpeed's published one, read 2026-12-23: required `prompt`; optional `reference_images`, `reference_videos`, `reference_audios`, `aspect_ratio`, `resolution`, `duration`, `generate_audio`, `output_format` (ac-df81sq).

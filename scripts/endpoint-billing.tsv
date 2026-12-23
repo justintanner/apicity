@@ -1987,6 +1987,7 @@ wavespeed	api.v3.bytedance.seedance2p5Flash.referenceToVideo	POST	metered	second
 wavespeed	api.v3.bytedance.seedance2p6.imageToVideo	POST	metered	seconds		https://wavespeed.ai/models/bytedance/seedance-2.6/image-to-video	2026-12-23
 wavespeed	api.v3.bytedance.seedance2p6.referenceToVideo	POST	metered	seconds		https://wavespeed.ai/models/bytedance/seedance-2.6/reference-to-video	2026-12-23
 wavespeed	api.v3.bytedance.seedance2p6.videoEdit	POST	metered	seconds		https://wavespeed.ai/models/bytedance/seedance-2.6/video-edit	2026-12-23
+wavespeed	api.v3.bytedance.seedance2p6.videoExtend	POST	metered	seconds		https://wavespeed.ai/models/bytedance/seedance-2.6/video-extend	2026-12-23
 wavespeed	api.v3.bytedance.seedance2p6Flash.imageToVideo	POST	metered	seconds		https://wavespeed.ai/models/bytedance/seedance-2.6-flash/image-to-video	2026-12-23
 wavespeed	api.v3.bytedance.seedance2p6Flash.referenceToVideo	POST	metered	seconds		https://wavespeed.ai/models/bytedance/seedance-2.6-flash/reference-to-video	2026-12-23
 wavespeed	api.v3.bytedance.seedance2p6Flash.videoEdit	POST	metered	seconds		https://wavespeed.ai/models/bytedance/seedance-2.6-flash/video-edit	2026-12-23

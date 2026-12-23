@@ -797,6 +797,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
     "bytedance/seedance-2.6/reference-to-video",
   "wavespeed POST api.v3.bytedance.seedance2p6.videoEdit":
     "bytedance/seedance-2.6/video-edit",
+  "wavespeed POST api.v3.bytedance.seedance2p6.videoExtend":
+    "bytedance/seedance-2.6/video-extend",
   "wavespeed POST api.v3.bytedance.seedance2p6Flash.imageToVideo":
     "bytedance/seedance-2.6-flash/image-to-video",
   "wavespeed POST api.v3.bytedance.seedance2p6Flash.referenceToVideo":

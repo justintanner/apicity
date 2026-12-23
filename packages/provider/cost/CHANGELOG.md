@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed `bytedance/seedance-2.6/video-extend` at list $0.23 / $0.575 / $0.92 at 720p / 1080p / 4k for each billed source second and each new second; the source counts rounded up, at least two thirds of the new footage and at most 30 s (slug `sd2p6`, display "Seedance 2.6 Extend"). The page record, llms.txt and 18 free quotes read 2026-12-23 agree. Pass the clip length in `costHints.inputDurationSeconds`; without it the estimate fails closed (ac-m56j2a).
+
 - Price fal `bytedance/seedance-2.6/flash/image-to-video` from the model card read 2026-12-23: $0.0094 (`720p`) and $0.0084 (`1080p`) per 1,000 tokens. Audio does not change the price. The output follows the input image, so an estimate needs `costHints.videoOutputTokens`. The recorded 4 s 720p call billed 87.85 units, $0.82579. Slug `sd2p6flash`, display name "Seedance 2.6 Flash" (ac-duwzh8).
 
 - Price WaveSpeed `bytedance/seedance-2.6-flash/video-edit` at list $0.19 / $0.38 per second of the source clip at 720p / 1080p, its length rounded up and held to 4-30 s (slug `sd2p6flash`, display "Seedance 2.6 Flash Edit"). The page record, llms.txt and 12 free quotes read 2026-12-23 agree. Pass the clip length in `costHints.inputDurationSeconds`; without it the estimate fails closed (ac-ivhr38).

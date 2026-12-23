@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed `bytedance/seedance-2.6/text-to-video` at list $0.38 / $0.95 / $1.52 per second at 720p / 1080p / 4k; with reference videos, the billed input and the output seconds cost $0.23 / $0.575 / $0.92 each (slug `sd2p6`, display "Seedance 2.6"). The page record, llms.txt and 34 free quotes read 2026-12-23 agree. Pass the clips' combined length in `costHints.inputDurationSeconds` when there are reference videos; without it the estimate fails closed (ac-jzm60t).
+
 - Price Nunchux `dreamina-seedance-2-6-flash-261215` from its price feed read 2026-12-23: $4.70 (`720p`) and $4.20 (`1080p`) per million video tokens, or $2.80 and $2.50 on input plus output tokens with a reference video. An image-to-video estimate needs `costHints.aspectRatio`. The recorded 4 s, 720p call billed 87,850 tokens, $0.412895, exactly the estimate. Slug `sd2p6flash`, display name "Seedance 2.6 Flash" (ac-l0b3cp).
 
 - Price WaveSpeed `bytedance/seedance-2.6-flash/video-extend` at list $0.095 / $0.19 at 720p / 1080p for each billed source second and each new second; the source counts rounded up, at least two thirds of the new footage and at most 30 s (slug `sd2p6flash`, display "Seedance 2.6 Flash Extend"). The page record, llms.txt and 15 free quotes read 2026-12-23 agree. Pass the clip length in `costHints.inputDurationSeconds`; without it the estimate fails closed (ac-f5hp82).

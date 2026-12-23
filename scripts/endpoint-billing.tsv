@@ -619,6 +619,7 @@ fal	bytedance.seedance2p5.us.referenceToVideo	POST	metered	1000 tokens		https://
 fal	bytedance.seedance2p5.us.textToVideo	POST	metered	1000 tokens		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	bytedance.seedance2p6.flash.imageToVideo	POST	metered	1000 tokens		https://api.fal.ai/v1/models/pricing	2026-12-23
 fal	bytedance.seedance2p6.flash.referenceToVideo	POST	metered	1000 tokens		https://api.fal.ai/v1/models/pricing	2026-12-23
+fal	bytedance.seedance2p6.flash.textToVideo	POST	metered	1000 tokens		https://api.fal.ai/v1/models/pricing	2026-12-23
 fal	bytedance.seedance2p6.imageToVideo	POST	metered	1000 tokens		https://api.fal.ai/v1/models/pricing	2026-12-23
 fal	bytedance.seedance2p6.referenceToVideo	POST	metered	1000 tokens		https://api.fal.ai/v1/models/pricing	2026-12-23
 fal	bytedance.seedance2p6.textToVideo	POST	metered	1000 tokens		https://api.fal.ai/v1/models/pricing	2026-12-23

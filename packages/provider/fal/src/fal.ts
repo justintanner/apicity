@@ -100,6 +100,7 @@ import {
   FalBytedanceSeedance2p6TextToVideoRequest,
   FalBytedanceSeedance2p6FlashImageToVideoRequest,
   FalBytedanceSeedance2p6FlashReferenceToVideoRequest,
+  FalBytedanceSeedance2p6FlashTextToVideoRequest,
   FalBytedanceSeedance2p5UsTextToVideoRequest,
   FalBytedanceSeedance2p5UsReferenceToVideoResponse,
   FalBytedanceSeedance2p5UsImageToVideoResponse,
@@ -111,6 +112,7 @@ import {
   FalBytedanceSeedance2p6TextToVideoResponse,
   FalBytedanceSeedance2p6FlashImageToVideoResponse,
   FalBytedanceSeedance2p6FlashReferenceToVideoResponse,
+  FalBytedanceSeedance2p6FlashTextToVideoResponse,
   FalBytedanceSeedance2p5UsTextToVideoResponse,
   FalBytedanceSeedance2p0UsReferenceToVideoRequest,
   FalBytedanceSeedance2p0UsImageToVideoRequest,
@@ -745,6 +747,7 @@ import {
   FalBytedanceSeedance2p6TextToVideoRequestSchema,
   FalBytedanceSeedance2p6FlashImageToVideoRequestSchema,
   FalBytedanceSeedance2p6FlashReferenceToVideoRequestSchema,
+  FalBytedanceSeedance2p6FlashTextToVideoRequestSchema,
   FalBytedanceSeedance2p5UsTextToVideoRequestSchema,
   FalBytedanceSeedance2p0UsReferenceToVideoRequestSchema,
   FalBytedanceSeedance2p0UsImageToVideoRequestSchema,
@@ -5167,6 +5170,18 @@ export function createFal(opts: FalOptions): FalProvider {
     { base: runBaseURL }
   );
   // sig-ok: stylistic dotPath divergence from URL
+  // POST https://fal.run/bytedance/seedance-2.6/flash/text-to-video
+  // Docs: https://fal.ai/models/bytedance/seedance-2.6/flash/text-to-video/api
+  const bytedanceSeedance2p6FlashTextToVideo = jsonBody<
+    FalBytedanceSeedance2p6FlashTextToVideoRequest,
+    FalBytedanceSeedance2p6FlashTextToVideoResponse
+  >(
+    "POST",
+    "/bytedance/seedance-2.6/flash/text-to-video",
+    FalBytedanceSeedance2p6FlashTextToVideoRequestSchema,
+    { base: runBaseURL }
+  );
+  // sig-ok: stylistic dotPath divergence from URL
   // POST https://fal.run/bytedance/seedance-2.5/us/reference-to-video
   // Docs: https://fal.ai/models/bytedance/seedance-2.5/us/reference-to-video/api
   const bytedanceSeedance2p5UsReferenceToVideo = jsonBody<
@@ -6540,6 +6555,9 @@ export function createFal(opts: FalOptions): FalProvider {
           // POST https://fal.run/bytedance/seedance-2.6/flash/reference-to-video
           // Docs: https://fal.ai/models/bytedance/seedance-2.6/flash/reference-to-video/api
           referenceToVideo: bytedanceSeedance2p6FlashReferenceToVideo,
+          // POST https://fal.run/bytedance/seedance-2.6/flash/text-to-video
+          // Docs: https://fal.ai/models/bytedance/seedance-2.6/flash/text-to-video/api
+          textToVideo: bytedanceSeedance2p6FlashTextToVideo,
         },
       },
       seedSpeech: {

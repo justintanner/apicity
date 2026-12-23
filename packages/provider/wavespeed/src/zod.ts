@@ -925,6 +925,69 @@ export const WaveSpeedBytedanceSeedance2p6ImageToVideoRequestSchema = z.object({
     ),
 });
 
+// bytedance/seedance-2.6/reference-to-video, from WaveSpeed's published model
+// schema and llms.txt, both read 2026-12-23. No 480p tier on 2.6.
+export const WaveSpeedBytedanceSeedance2p6ReferenceToVideoRequestSchema =
+  z.object({
+    prompt: z
+      .string()
+      .describe(
+        "Describe the scene, action, camera movement, and mood for the video. Refer to reference media as `@Image 1`, `@Video 1`, `@Audio 1` (in upload order) and say what each is for."
+      ),
+    reference_images: z
+      .array(z.string())
+      .max(30)
+      .optional()
+      .describe(
+        "Reference image URLs, up to 30, to keep characters, products, or scenes consistent and to guide style and composition. Provide at least one reference image, video, or audio; with none, the request runs as text-to-video."
+      ),
+    reference_videos: z
+      .array(z.string())
+      .max(10)
+      .optional()
+      .describe(
+        "Reference video URLs, up to 10 and 30 seconds in all, for motion, camera work, or a character to follow. They change the rate and bill by their length."
+      ),
+    reference_audios: z
+      .array(z.string())
+      .max(10)
+      .optional()
+      .describe(
+        "Reference audio URLs, up to 10 and 30 seconds in all, for voice, music, or sound style."
+      ),
+    aspect_ratio: z
+      .enum(["16:9", "9:16", "4:3", "3:4", "1:1", "21:9"])
+      .optional()
+      .describe(
+        "Aspect ratio of the generated video. WaveSpeed default: `16:9`."
+      ),
+    resolution: z
+      .enum(["720p", "1080p", "4k"])
+      .optional()
+      .describe("Output video resolution. WaveSpeed default: `720p`."),
+    duration: z
+      .number()
+      .int()
+      .min(4)
+      .max(30)
+      .optional()
+      .describe(
+        "Length of the video in seconds, 4-30. WaveSpeed default: `5`."
+      ),
+    generate_audio: z
+      .boolean()
+      .optional()
+      .describe(
+        "Generate native audio synchronized with the video. WaveSpeed default: `true`."
+      ),
+    output_format: z
+      .enum(["mp4", "mov"])
+      .optional()
+      .describe(
+        "Container of the output video. `mov` is a QuickTime file with 4:4:4 video (H.264 at 720p, HEVC 10-bit at 1080p and 4k) and uncompressed audio, which some players cannot play. WaveSpeed default: `mp4`."
+      ),
+  });
+
 // google/gemini-omni-1.1-flash/image-to-video, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02).
 export const WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema =

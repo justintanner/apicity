@@ -54,6 +54,7 @@ import type {
   WaveSpeedBytedanceSeedance2p5ReferenceToVideoRequest,
   WaveSpeedBytedanceSeedance2p5TextToVideoRequest,
   WaveSpeedBytedanceSeedance2p5VideoEditRequest,
+  WaveSpeedBytedanceSeedance2p6FlashImageToVideoRequest,
   WaveSpeedBytedanceSeedance2p6ImageToVideoRequest,
   WaveSpeedBytedanceSeedance2p6ReferenceToVideoRequest,
   WaveSpeedBytedanceSeedance2p6VideoEditRequest,
@@ -211,6 +212,7 @@ import {
   WaveSpeedBytedanceSeedance2p5ReferenceToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p5TextToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p5VideoEditRequestSchema,
+  WaveSpeedBytedanceSeedance2p6FlashImageToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p6ImageToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p6ReferenceToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p6VideoEditRequestSchema,
@@ -1287,6 +1289,28 @@ export function createWaveSpeed(
               },
               {
                 schema: WaveSpeedBytedanceSeedance2p6VideoEditRequestSchema,
+              }
+            ),
+          },
+          seedance2p6Flash: {
+            // sig-ok: version dots become "p" (fal dot rule)
+            // POST https://api.wavespeed.ai/api/v3/bytedance/seedance-2.6-flash/image-to-video
+            // Docs: https://wavespeed.ai/models/bytedance/seedance-2.6-flash/image-to-video
+            imageToVideo: Object.assign(
+              async (
+                body: WaveSpeedBytedanceSeedance2p6FlashImageToVideoRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/bytedance/seedance-2.6-flash/image-to-video",
+                  body,
+                  signal
+                );
+              },
+              {
+                schema:
+                  WaveSpeedBytedanceSeedance2p6FlashImageToVideoRequestSchema,
               }
             ),
           },

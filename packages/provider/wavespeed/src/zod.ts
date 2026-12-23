@@ -1029,6 +1029,49 @@ export const WaveSpeedBytedanceSeedance2p6VideoEditRequestSchema = z.object({
     ),
 });
 
+// bytedance/seedance-2.6-flash/image-to-video, from WaveSpeed's published model
+// schema and llms.txt, both read 2026-12-23. No 480p tier on 2.6; Flash has no 4k.
+export const WaveSpeedBytedanceSeedance2p6FlashImageToVideoRequestSchema =
+  z.object({
+    prompt: z
+      .string()
+      .describe(
+        "Describe the scene, action, camera movement, and mood for the video."
+      ),
+    image: z
+      .string()
+      .describe("Start image URL to guide the video generation."),
+    last_image: z
+      .string()
+      .optional()
+      .describe("Last frame image URL for video continuation."),
+    resolution: z
+      .enum(["720p", "1080p"])
+      .optional()
+      .describe("Output video resolution. WaveSpeed default: `720p`."),
+    duration: z
+      .number()
+      .int()
+      .min(4)
+      .max(30)
+      .optional()
+      .describe(
+        "Length of the video in seconds, 4-30. WaveSpeed default: `5`."
+      ),
+    generate_audio: z
+      .boolean()
+      .optional()
+      .describe(
+        "Generate native audio synchronized with the video. WaveSpeed default: `true`."
+      ),
+    output_format: z
+      .enum(["mp4", "mov"])
+      .optional()
+      .describe(
+        "Container of the output video. `mov` is a QuickTime file with 4:4:4 video (H.264 at 720p, HEVC 10-bit at 1080p) and uncompressed audio, which some players cannot play. WaveSpeed default: `mp4`."
+      ),
+  });
+
 // google/gemini-omni-1.1-flash/image-to-video, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02).
 export const WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema =

@@ -97,6 +97,20 @@ const LEAVES = [
       "11 reference_audios (over maxItems)",
     ],
   },
+  {
+    model: "bytedance/seedance-2.6-flash/image-to-video",
+    endpoint: bytedance.seedance2p6Flash.imageToVideo,
+    asOf: "2026-12-23",
+    slug: "sd2p6flash",
+    display: "Seedance 2.6 Flash",
+    billsInput: false,
+    refusedLocally: [
+      "output_format webm",
+      "no prompt",
+      "no image",
+      "empty body",
+    ],
+  },
 ] as const;
 
 const estimate = (

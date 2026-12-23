@@ -5508,6 +5508,25 @@ export const fal: Record<string, ModelPricing> = {
     operation: "adaptiveImage",
     asOf: "2026-12-23",
   }),
+  // The card prints "without video input" after both rate pairs. The second,
+  // $0.0056 and $0.0050, is the video-input pair: ByteDance lists 2.6 Flash at
+  // $4.70 and $4.20 per million tokens, and $2.80 and $2.50 with video input,
+  // and fal charges twice ByteDance's list price on every 2.6 rate. The
+  // recorded 4 s 720p 16:9 call on one image billed 87.3 units, $0.82062; no
+  // call with video input is recorded.
+  "bytedance/seedance-2.6/flash/reference-to-video": seedance({
+    endpointId: "bytedance/seedance-2.6/flash/reference-to-video",
+    sizes: SEEDANCE_2P6_SIZES,
+    maxSeconds: 30,
+    rates: {
+      ...SEEDANCE_2P6_FLASH_RATES,
+      "720p|video": 0.0056 / 1000,
+      "1080p|video": 0.005 / 1000,
+    },
+    operation: "reference",
+    taskField: true,
+    asOf: "2026-12-23",
+  }),
 
   // Model-card list rates. All three cards advertise 50% off until
   // 2027-01-14 00:00 UTC. Audio and input frames have no surcharge. GET

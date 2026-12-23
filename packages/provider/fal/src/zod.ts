@@ -17978,6 +17978,45 @@ export type FalBytedanceSeedance2p6FlashImageToVideoParsedRequest = z.output<
   typeof FalBytedanceSeedance2p6FlashImageToVideoRequestSchema
 >;
 
+// Bytedance Seedance 2.6 Flash reference-to-video, from the live queue OpenAPI
+// read 2026-12-23 (Seedance26FlashReferenceToVideoInput). It is the 2.6
+// reference-to-video Input with 10 images, 5 videos and 5 audio files instead
+// of 30, 10 and 10, and without 4k. fal publishes the caps in the field
+// descriptions only.
+export const FalBytedanceSeedance2p6FlashReferenceToVideoRequestSchema =
+  FalBytedanceSeedance2p6ReferenceToVideoRequestSchema.extend({
+    image_urls: z
+      .array(z.string())
+      .max(10)
+      .optional()
+      .describe(
+        "Reference images to guide video generation. Refer to them in the prompt as @Image1, @Image2, etc. Supported formats: JPG, PNG, WebP, BMP, TIFF, GIF, HEIC, HEIF. Max 30 MB per image. Up to 10 images."
+      ),
+    video_urls: z
+      .array(z.string())
+      .max(5)
+      .optional()
+      .describe(
+        "Reference videos to guide video generation. Refer to them in the prompt as @Video1, @Video2, etc. Supported formats: MP4, MOV. Up to 5 videos. Each video must be 1.8 to 30.2 seconds and no larger than 200 MB; combined duration must not exceed 30.2 seconds. An extension with a single video accepts up to 120 seconds; only its last 30.2 seconds are sent to the model. Dimensions must be 300 to 6,000 pixels per side, aspect ratio 0.4 to 2.5, and frame rate 24 to 60 FPS."
+      ),
+    audio_urls: z
+      .array(z.string())
+      .max(5)
+      .optional()
+      .describe(
+        "Reference audio to guide video generation. Refer to them in the prompt as @Audio1, @Audio2, etc. Supported formats: MP3, WAV. Up to 5 files. Each file must be 1.8 to 30.2 seconds and no larger than 15 MB; combined duration must not exceed 30.2 seconds."
+      ),
+    resolution:
+      FalBytedanceSeedance2p6FlashImageToVideoRequestSchema.shape.resolution,
+  });
+export type FalBytedanceSeedance2p6FlashReferenceToVideoRequest = z.input<
+  typeof FalBytedanceSeedance2p6FlashReferenceToVideoRequestSchema
+>;
+export type FalBytedanceSeedance2p6FlashReferenceToVideoRequestInput =
+  FalBytedanceSeedance2p6FlashReferenceToVideoRequest;
+export type FalBytedanceSeedance2p6FlashReferenceToVideoParsedRequest =
+  z.output<typeof FalBytedanceSeedance2p6FlashReferenceToVideoRequestSchema>;
+
 // Bytedance Seedance 2.5 US reference-to-video. The per-modality caps are
 // documented in the field descriptions only (fal's 422 validator does not
 // report them); together they also bound the documented 50-file total.
@@ -23208,6 +23247,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
     FalBytedanceSeedance2p6TextToVideoRequestSchema,
   "bytedance/seedance-2.6/flash/image-to-video":
     FalBytedanceSeedance2p6FlashImageToVideoRequestSchema,
+  "bytedance/seedance-2.6/flash/reference-to-video":
+    FalBytedanceSeedance2p6FlashReferenceToVideoRequestSchema,
   "bytedance/seedance-2.5/us/text-to-video":
     FalBytedanceSeedance2p5UsTextToVideoRequestSchema,
   "bytedance/seedance-2.0/us/reference-to-video":

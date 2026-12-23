@@ -200,12 +200,15 @@ export type {
   FalBytedanceSeedance2p6ReferenceToVideoRequest,
   FalBytedanceSeedance2p6TextToVideoRequest,
   FalBytedanceSeedance2p6FlashImageToVideoRequest,
+  FalBytedanceSeedance2p6FlashReferenceToVideoRequest,
   FalBytedanceSeedance2p6ReferenceToVideoRequestInput,
   FalBytedanceSeedance2p6TextToVideoRequestInput,
   FalBytedanceSeedance2p6FlashImageToVideoRequestInput,
+  FalBytedanceSeedance2p6FlashReferenceToVideoRequestInput,
   FalBytedanceSeedance2p6ReferenceToVideoParsedRequest,
   FalBytedanceSeedance2p6TextToVideoParsedRequest,
   FalBytedanceSeedance2p6FlashImageToVideoParsedRequest,
+  FalBytedanceSeedance2p6FlashReferenceToVideoParsedRequest,
   FalBytedanceSeedance2p5UsTextToVideoRequest,
   FalBytedanceSeedance2p5UsReferenceToVideoRequestInput,
   FalBytedanceSeedance2p5UsImageToVideoRequestInput,
@@ -1194,6 +1197,7 @@ import type {
   FalBytedanceSeedance2p6ReferenceToVideoRequest,
   FalBytedanceSeedance2p6TextToVideoRequest,
   FalBytedanceSeedance2p6FlashImageToVideoRequest,
+  FalBytedanceSeedance2p6FlashReferenceToVideoRequest,
   FalBytedanceSeedance2p5UsTextToVideoRequest,
   FalBytedanceSeedance2p0UsReferenceToVideoRequest,
   FalBytedanceSeedance2p0UsImageToVideoRequest,
@@ -8649,12 +8653,26 @@ export type FalBytedanceSeedance2p6TextToVideoResponse =
   FalBytedanceSeedance2p6ImageToVideoResponse;
 export type FalBytedanceSeedance2p6FlashImageToVideoResponse =
   FalBytedanceSeedance2p6ImageToVideoResponse;
+export type FalBytedanceSeedance2p6FlashReferenceToVideoResponse =
+  FalBytedanceSeedance2p6ImageToVideoResponse;
 export interface FalRunBytedanceSeedance2p6FlashNamespace {
   imageToVideo: ((
     params: FalBytedanceSeedance2p6FlashImageToVideoRequest,
     signal?: AbortSignal
   ) => Promise<FalBytedanceSeedance2p6FlashImageToVideoResponse>) & {
     schema: ApicitySchema<FalBytedanceSeedance2p6FlashImageToVideoRequest>;
+  };
+  /**
+   * Generates from image, video and audio references, and is also fal's
+   * video-to-video surface for Seedance 2.6 Flash. `task: "editing"` modifies
+   * a clip in `video_urls` (fal sets aspect ratio and duration to auto), and
+   * `task: "extension"` continues one (fal sets aspect ratio to auto).
+   */
+  referenceToVideo: ((
+    params: FalBytedanceSeedance2p6FlashReferenceToVideoRequest,
+    signal?: AbortSignal
+  ) => Promise<FalBytedanceSeedance2p6FlashReferenceToVideoResponse>) & {
+    schema: ApicitySchema<FalBytedanceSeedance2p6FlashReferenceToVideoRequest>;
   };
 }
 export interface FalRunBytedanceSeedance2p6Namespace {

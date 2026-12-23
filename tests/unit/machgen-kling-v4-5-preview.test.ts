@@ -14,7 +14,7 @@ import {
 
 const MODEL = "Kling-v4.5-preview";
 // This account's model list, the public pricebook and MachGen's free 400s,
-// all read 2026-12-23 (ac-gdfuct).
+// all read 2026-12-23 (ac-gdfuct, ac-roognj).
 const evidence = JSON.parse(
   readFileSync(
     "tests/fixtures/machgen-evidence/machgen-kling-v4-5-preview-2026-12-23.json",
@@ -29,7 +29,12 @@ const evidence = JSON.parse(
     response: string;
   }>;
   wallet: Record<"before" | "after", { balance_micros: number }>;
-  modelList: { surfaces: string[]; maxPromptChars: number };
+  i2vWallet: Record<"before" | "after", { balance_micros: number }>;
+  modelList: {
+    surfaces: string[];
+    maxPromptChars: number;
+    i2v: { supportsLastFrame: boolean };
+  };
   pricebook: Array<{
     height: number;
     audio: boolean | null;
@@ -58,6 +63,18 @@ const t2v = (
   video_config: { height: 480, aspect_ratio: "16:9", ...video_config },
   ...overrides,
 });
+const IMAGE = "https://example.com/cat.jpg";
+const i2v = (
+  video_config: Record<string, unknown>,
+  overrides: Record<string, unknown> = {}
+) => ({
+  model: MODEL,
+  task_type: "I2V",
+  prompt: "The cat slowly blinks.",
+  src_image_urls: [IMAGE],
+  video_config: { height: 480, ...video_config },
+  ...overrides,
+});
 
 describe("MachGen Kling 4.5 Preview contract", () => {
   const probe = (label: string) => {
@@ -77,20 +94,29 @@ describe("MachGen Kling 4.5 Preview contract", () => {
     });
   };
 
-  it("wires T2V with the model list's limits", () => {
+  it("wires T2V and I2V with the model list's limits", () => {
     expect(evidence.modelList.surfaces).toEqual(["I2V", "T2V"]);
-    expect(MACHGEN_VIDEO_MODEL_TASK_TYPES[MODEL]).toEqual(["T2V"]);
-    expect(Object.keys(MACHGEN_VIDEO_GRIDS[MODEL]!)).toEqual(["T2V"]);
+    expect(MACHGEN_VIDEO_MODEL_TASK_TYPES[MODEL]).toEqual(["T2V", "I2V"]);
+    expect(Object.keys(MACHGEN_VIDEO_GRIDS[MODEL]!)).toEqual(["T2V", "I2V"]);
     expect(MACHGEN_VIDEO_GRIDS[MODEL]!.T2V!.promptChars!.ascii).toBe(
       evidence.modelList.maxPromptChars
     );
+    expect(MACHGEN_VIDEO_GRIDS[MODEL]!.I2V!.endFrame).toBe(
+      evidence.modelList.i2v.supportsLastFrame
+    );
   });
 
-  it("refuses each request MachGen refused, for the same rule", () => {
-    expect(evidence.probes).toHaveLength(18);
+  it("probed both tasks for free", () => {
+    const tasks = evidence.probes.map((p) => p.label.split("-")[0]);
+    expect(tasks.filter((t) => t === "i2v")).toHaveLength(21);
+    expect(tasks.filter((t) => t !== "i2v")).toHaveLength(18);
     for (const { label, status } of evidence.probes)
       expect(status, label).toBe(400);
     expect(evidence.wallet.after).toEqual(evidence.wallet.before);
+    expect(evidence.i2vWallet.after).toEqual(evidence.i2vWallet.before);
+  });
+
+  it("refuses each T2V request MachGen refused, for the same rule", () => {
     const d999 = `video_config.duration_secs: ${said("t2v-duration-480")}`;
     // MachGen reports its first failing check; the schema reports each rule.
     for (const label of ["t2v-height", "t2v-height-720"])
@@ -142,20 +168,62 @@ describe("MachGen Kling 4.5 Preview contract", () => {
     expect(issuesOf("t2v-draft-1080")).toEqual([d999]);
   });
 
-  it("refuses R2V as MachGen does, and I2V until it is wired", () => {
+  it("refuses each I2V request MachGen refused, for the same rule", () => {
+    const d999 = `video_config.duration_secs: ${said("i2v-duration-480")}`;
+    expect(said("i2v-duration-480")).toBe(
+      said("t2v-duration-480").replace("T2V", "I2V")
+    );
+    for (const [label, path] of [
+      ["i2v-height", "video_config.height"],
+      ["i2v-height-720", "video_config.height"],
+      // The image sets the ratio, so even adaptive is refused.
+      ["i2v-ratio-16x9", "video_config.aspect_ratio"],
+      ["i2v-ratio-adaptive", "video_config.aspect_ratio"],
+      ["i2v-fps", "video_config.fps"],
+      ["i2v-three-images", "src_image_urls"],
+    ] as const)
+      expect(issuesOf(label), label).toEqual([`${path}: ${said(label)}`, d999]);
+    for (const label of [
+      "i2v-duration-480",
+      "i2v-duration-480-draft",
+      "i2v-duration-1080",
+      "i2v-audio",
+      "i2v-both-ends",
+      "i2v-lone-end",
+      // Unlike T2V, MachGen does not check the prompt length before the
+      // duration, so the schema leaves the documented 52,000 to it.
+      "i2v-prompt-ascii-52000",
+      "i2v-prompt-ascii-52001",
+      "i2v-prompt-other-22000",
+      "i2v-prompt-other-22001",
+      "i2v-prompt-mixed-at",
+      "i2v-prompt-mixed-over",
+    ]) {
+      expect(said(label), label).toBe(said("i2v-duration-480"));
+      expect(issuesOf(label), label).toEqual([d999]);
+    }
+    expect(said("i2v-draft-1080")).toBe(`${MODEL} drafts require 480p`);
+    expect(issuesOf("i2v-draft-1080")).toEqual([d999]);
+    // MachGen reports the duration first; the schema also names the images.
+    for (const [label, rule] of [
+      ["i2v-no-image", "src_image_urls: "],
+      ["i2v-keyframes-misaligned", "keyframe_indices: "],
+    ] as const) {
+      expect(said(label), label).toBe(said("i2v-duration-480"));
+      const issues = issuesOf(label);
+      expect(issues, label).toHaveLength(2);
+      expect(issues, label).toContain(d999);
+      expect(issues.join("\n"), label).toContain(rule);
+    }
+  });
+
+  it("refuses R2V as MachGen does", () => {
     expect(said("r2v-task")).toBe(
       `${MODEL} does not support task_type=R2V; allowed task types: 'I2V', 'T2V'`
     );
-    for (const task_type of ["R2V", "I2V"])
-      expect(
-        errors(
-          t2v(
-            { duration_secs: 3 },
-            { task_type, src_image_urls: ["https://example.com/cat.jpg"] }
-          )
-        ).join(),
-        task_type
-      ).toContain(`${MODEL} does not support task_type=${task_type}`);
+    expect(
+      errors(i2v({ duration_secs: 3 }, { task_type: "R2V" })).join()
+    ).toContain(`${MODEL} does not support task_type=R2V`);
   });
 
   it("accepts the whole grid, a draft and its final", () => {
@@ -177,6 +245,24 @@ describe("MachGen Kling 4.5 Preview contract", () => {
       )
     ).toEqual([]);
   });
+
+  it("accepts the I2V grid with a start frame, an end frame or both", () => {
+    for (const height of [480, 1080])
+      for (const duration_secs of [-1, 3, 45])
+        for (const frames of [
+          {},
+          { keyframe_indices: [0] },
+          { keyframe_indices: [-1] },
+          { src_image_urls: [IMAGE, IMAGE] },
+          { src_image_urls: [IMAGE, IMAGE], keyframe_indices: [0, -1] },
+        ])
+          expect(
+            errors(i2v({ height, duration_secs, fps: 24 }, frames))
+          ).toEqual([]);
+    for (const duration_secs of [2, 46])
+      expect(errors(i2v({ duration_secs }))).toHaveLength(1);
+    expect(errors(i2v({ duration_secs: 3 }, { draft: true }))).toEqual([]);
+  });
 });
 
 describe("MachGen Kling 4.5 Preview pricing", () => {
@@ -194,10 +280,24 @@ describe("MachGen Kling 4.5 Preview pricing", () => {
         discount_percent: 0,
         generation_credit_percent: 0,
       });
-      const result = estimate(t2v({ height: row.height, duration_secs: 10 }));
-      expect(result.warnings).toEqual([]);
-      expect(result.rateAsOf).toBe("2026-12-23");
-      expect(Math.round(result.usd * 1e6)).toBe(10 * row.unit_price_micros);
+      // The rows have no task-type axis, so I2V bills as T2V does.
+      for (const payload of [
+        t2v({ height: row.height, duration_secs: 10 }),
+        i2v({ height: row.height, duration_secs: 10 }),
+        i2v(
+          { height: row.height, duration_secs: 10 },
+          { src_image_urls: [IMAGE, IMAGE] }
+        ),
+        i2v(
+          { height: row.height, duration_secs: 10 },
+          { keyframe_indices: [-1] }
+        ),
+      ]) {
+        const result = estimate(payload);
+        expect(result.warnings).toEqual([]);
+        expect(result.rateAsOf).toBe("2026-12-23");
+        expect(Math.round(result.usd * 1e6)).toBe(10 * row.unit_price_micros);
+      }
     }
     expect(MODEL_SLUGS.machgen[MODEL]).toBe("kling4p5");
     expect(MODEL_DISPLAY.machgen[MODEL]).toBe("Kling 4.5 Preview");
@@ -228,13 +328,11 @@ describe("MachGen Kling 4.5 Preview pricing", () => {
       ).toBeCloseTo(6 * 0.197, 10);
   });
 
-  it("fails closed on an unlisted height and on unwired I2V", () => {
+  it("fails closed on an unlisted height and on R2V", () => {
     for (const payload of [
       t2v({ height: 720, duration_secs: 3 }),
-      t2v(
-        { duration_secs: 3 },
-        { task_type: "I2V", src_image_urls: ["https://example.com/cat.jpg"] }
-      ),
+      i2v({ height: 720, duration_secs: 3 }),
+      i2v({ duration_secs: 3 }, { task_type: "R2V" }),
     ]) {
       const result = estimate(payload);
       expect(result.usd).toBe(0);

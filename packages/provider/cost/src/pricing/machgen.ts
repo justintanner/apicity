@@ -63,7 +63,7 @@ const PRICED_TASKS: Record<string, readonly string[]> = {
   "Seedance-2.5-Flash": ALL,
   "Kling-v4": ["I2V", "R2V"],
   "Seedance-2.6": ALL,
-  "Kling-v4.5-preview": ["T2V"],
+  "Kling-v4.5-preview": ["T2V", "I2V"],
   "Vidu-Q4-Preview": ["I2V", "R2V"],
   "Vidu-Q3-Pro-Fast": ["I2V"],
   "Pixverse-V6": ALL,

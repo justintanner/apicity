@@ -1,5 +1,11 @@
 {
-  "Kling 4.5 Preview": [],
+  "Kling 4.5 Preview": [
+    {
+      "provider": "machgen",
+      "dotPath": "api.v0.generate",
+      "modelId": "Kling-v4.5-preview"
+    }
+  ],
   "PixVerse V7": [
     {
       "provider": "kie",

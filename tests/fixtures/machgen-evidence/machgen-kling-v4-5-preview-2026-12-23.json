@@ -307,6 +307,405 @@
       },
       "status": 400,
       "response": "Prompt exceeds the combined character limit"
+    },
+    {
+      "label": "i2v-height",
+      "at": "2026-12-23T21:26:19.620Z",
+      "request": {
+        "model": "Kling-v4.5-preview",
+        "task_type": "I2V",
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "duration_secs": 999,
+          "height": 999
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4.5-preview does not support I2V height=999; allowed heights: [480, 1080]"
+    },
+    {
+      "label": "i2v-height-720",
+      "at": "2026-12-23T21:26:21.428Z",
+      "request": {
+        "model": "Kling-v4.5-preview",
+        "task_type": "I2V",
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "duration_secs": 999,
+          "height": 720
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4.5-preview does not support I2V height=720; allowed heights: [480, 1080]"
+    },
+    {
+      "label": "i2v-ratio-16x9",
+      "at": "2026-12-23T21:26:23.137Z",
+      "request": {
+        "model": "Kling-v4.5-preview",
+        "task_type": "I2V",
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "duration_secs": 999,
+          "height": 480,
+          "aspect_ratio": "16:9"
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4.5-preview does not support configurable aspect_ratio for I2V"
+    },
+    {
+      "label": "i2v-ratio-adaptive",
+      "at": "2026-12-23T21:26:24.859Z",
+      "request": {
+        "model": "Kling-v4.5-preview",
+        "task_type": "I2V",
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "duration_secs": 999,
+          "height": 480,
+          "aspect_ratio": "adaptive"
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4.5-preview does not support configurable aspect_ratio for I2V"
+    },
+    {
+      "label": "i2v-duration-480",
+      "at": "2026-12-23T21:26:26.560Z",
+      "request": {
+        "model": "Kling-v4.5-preview",
+        "task_type": "I2V",
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "duration_secs": 999,
+          "height": 480
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4.5-preview does not support I2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]"
+    },
+    {
+      "label": "i2v-duration-480-draft",
+      "at": "2026-12-23T21:26:28.257Z",
+      "request": {
+        "model": "Kling-v4.5-preview",
+        "task_type": "I2V",
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "draft": true,
+        "video_config": {
+          "duration_secs": 999,
+          "height": 480
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4.5-preview does not support I2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]"
+    },
+    {
+      "label": "i2v-duration-1080",
+      "at": "2026-12-23T21:26:29.961Z",
+      "request": {
+        "model": "Kling-v4.5-preview",
+        "task_type": "I2V",
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "duration_secs": 999,
+          "height": 1080
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4.5-preview does not support I2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]"
+    },
+    {
+      "label": "i2v-draft-1080",
+      "at": "2026-12-23T21:26:31.660Z",
+      "request": {
+        "model": "Kling-v4.5-preview",
+        "task_type": "I2V",
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "draft": true,
+        "video_config": {
+          "duration_secs": 999,
+          "height": 1080
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4.5-preview drafts require 480p"
+    },
+    {
+      "label": "i2v-fps",
+      "at": "2026-12-23T21:26:33.380Z",
+      "request": {
+        "model": "Kling-v4.5-preview",
+        "task_type": "I2V",
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "duration_secs": 999,
+          "height": 480,
+          "fps": 30
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4.5-preview I2V does not support fps=30; allowed frame rates: [24]"
+    },
+    {
+      "label": "i2v-audio",
+      "at": "2026-12-23T21:26:35.084Z",
+      "request": {
+        "model": "Kling-v4.5-preview",
+        "task_type": "I2V",
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "duration_secs": 999,
+          "height": 480,
+          "audio": true
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4.5-preview does not support I2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]"
+    },
+    {
+      "label": "i2v-no-image",
+      "at": "2026-12-23T21:26:36.784Z",
+      "request": {
+        "model": "Kling-v4.5-preview",
+        "task_type": "I2V",
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "video_config": {
+          "duration_secs": 999,
+          "height": 480
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4.5-preview does not support I2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]"
+    },
+    {
+      "label": "i2v-three-images",
+      "at": "2026-12-23T21:26:38.444Z",
+      "request": {
+        "model": "Kling-v4.5-preview",
+        "task_type": "I2V",
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "duration_secs": 999,
+          "height": 480
+        }
+      },
+      "status": 400,
+      "response": "I2V accepts at most 2 source images; got 3"
+    },
+    {
+      "label": "i2v-both-ends",
+      "at": "2026-12-23T21:26:40.146Z",
+      "request": {
+        "model": "Kling-v4.5-preview",
+        "task_type": "I2V",
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "keyframe_indices": [0, -1],
+        "video_config": {
+          "duration_secs": 999,
+          "height": 480
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4.5-preview does not support I2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]"
+    },
+    {
+      "label": "i2v-lone-end",
+      "at": "2026-12-23T21:26:41.848Z",
+      "request": {
+        "model": "Kling-v4.5-preview",
+        "task_type": "I2V",
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "keyframe_indices": [-1],
+        "video_config": {
+          "duration_secs": 999,
+          "height": 480
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4.5-preview does not support I2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]"
+    },
+    {
+      "label": "i2v-keyframes-misaligned",
+      "at": "2026-12-23T21:26:43.548Z",
+      "request": {
+        "model": "Kling-v4.5-preview",
+        "task_type": "I2V",
+        "prompt": "The cat slowly blinks and turns its head toward the window.",
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "keyframe_indices": [0, -1],
+        "video_config": {
+          "duration_secs": 999,
+          "height": 480
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4.5-preview does not support I2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]"
+    },
+    {
+      "label": "i2v-prompt-ascii-52000",
+      "at": "2026-12-23T21:26:45.289Z",
+      "promptRuns": [["a", 52000]],
+      "request": {
+        "model": "Kling-v4.5-preview",
+        "task_type": "I2V",
+        "prompt": null,
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "duration_secs": 999,
+          "height": 480
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4.5-preview does not support I2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]"
+    },
+    {
+      "label": "i2v-prompt-ascii-52001",
+      "at": "2026-12-23T21:26:47.411Z",
+      "promptRuns": [["a", 52001]],
+      "request": {
+        "model": "Kling-v4.5-preview",
+        "task_type": "I2V",
+        "prompt": null,
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "duration_secs": 999,
+          "height": 480
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4.5-preview does not support I2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]"
+    },
+    {
+      "label": "i2v-prompt-other-22000",
+      "at": "2026-12-23T21:26:49.241Z",
+      "promptRuns": [["é", 22000]],
+      "request": {
+        "model": "Kling-v4.5-preview",
+        "task_type": "I2V",
+        "prompt": null,
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "duration_secs": 999,
+          "height": 480
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4.5-preview does not support I2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]"
+    },
+    {
+      "label": "i2v-prompt-other-22001",
+      "at": "2026-12-23T21:26:51.054Z",
+      "promptRuns": [["é", 22001]],
+      "request": {
+        "model": "Kling-v4.5-preview",
+        "task_type": "I2V",
+        "prompt": null,
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "duration_secs": 999,
+          "height": 480
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4.5-preview does not support I2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]"
+    },
+    {
+      "label": "i2v-prompt-mixed-at",
+      "at": "2026-12-23T21:26:52.760Z",
+      "promptRuns": [
+        ["a", 26000],
+        ["é", 11000]
+      ],
+      "request": {
+        "model": "Kling-v4.5-preview",
+        "task_type": "I2V",
+        "prompt": null,
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "duration_secs": 999,
+          "height": 480
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4.5-preview does not support I2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]"
+    },
+    {
+      "label": "i2v-prompt-mixed-over",
+      "at": "2026-12-23T21:26:54.499Z",
+      "promptRuns": [
+        ["a", 26001],
+        ["é", 11000]
+      ],
+      "request": {
+        "model": "Kling-v4.5-preview",
+        "task_type": "I2V",
+        "prompt": null,
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ],
+        "video_config": {
+          "duration_secs": 999,
+          "height": 480
+        }
+      },
+      "status": 400,
+      "response": "Kling-v4.5-preview does not support I2V duration_secs=999; allowed durations: [-1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]"
     }
   ],
   "wallet": {
@@ -317,10 +716,30 @@
       "balance_micros": 8295135
     }
   },
+  "i2vWallet": {
+    "before": {
+      "balance_micros": 8148135
+    },
+    "after": {
+      "balance_micros": 8148135
+    }
+  },
   "modelList": {
     "surfaces": ["I2V", "T2V"],
     "supportsAudio": false,
-    "maxPromptChars": 52000
+    "maxPromptChars": 52000,
+    "i2v": {
+      "supportsLastFrame": true,
+      "maxPromptChars": 52000,
+      "image": {
+        "formats": ["jpeg", "jpg", "png"],
+        "maxBytes": 31457280,
+        "minWidth": 300,
+        "minHeight": 300,
+        "minAspectRatio": 0.4,
+        "maxAspectRatio": 2.5
+      }
+    }
   },
   "pricebook": [
     {
@@ -345,7 +764,7 @@
     }
   ],
   "taskTypes": {
-    "Kling-v4.5-preview": ["T2V"]
+    "Kling-v4.5-preview": ["T2V", "I2V"]
   },
   "grids": {
     "Kling-v4.5-preview": {
@@ -365,6 +784,15 @@
           "3:4",
           "21:9"
         ]
+      },
+      "I2V": {
+        "heights": [480, 1080],
+        "durations": [
+          -1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+          21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
+          38, 39, 40, 41, 42, 43, 44, 45
+        ],
+        "aspectRatios": []
       }
     }
   }

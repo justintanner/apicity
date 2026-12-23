@@ -53,8 +53,9 @@ describe("apicity frontier", () => {
       "music-instrumental",
     ]);
     expect(table).toContain("image-to-video");
-    // i2v: Kling 4.5 Preview, Bach 1.0 Pro, Utopai X and Boreal-H3 open.
-    expect(table).toMatch(/^i2v\s.*\s6\/10\s+elo$/m);
+    // i2v: Kling 4.5 Preview mapped to machgen; Bach 1.0 Pro, Utopai X and
+    // Boreal-H3 open.
+    expect(table).toMatch(/^i2v\s.*\s7\/10\s+elo$/m);
     // t2v: Agnes Video 3.0 Preview mapped to @apicity/agnes, PixVerse V7 to
     // kie, Kling 4.5 Preview to machgen; Utopai X open.
     expect(table).toMatch(/^t2v\s.*\s9\/10\s+elo$/m);
@@ -612,11 +613,15 @@ describe("apicity frontier", () => {
     ).resolves.toBe(0);
     const text = table.out.join("\n");
     expect(text.split("\n")[0]).toMatch(/^rank\s+model\s+elo\s+provider/);
-    // On 2026-12-23 Kling 4.5 Preview entered at #1 (1246, unmapped), pushing
-    // Kling 4.0 off the i2v top 10. PixVerse V7 stays #2 (1186), served by kie
-    // pixverse-v7/image-to-video and fal pixverse/v7/image-to-video, and Muse
-    // Video 2 (720p) stays #3 (1185), served by fal
-    // meta.museVideo2.imageToVideo. HappyWan drops from #1 to #4 (1184).
+    // On 2026-12-23 Kling 4.5 Preview entered at #1 (1246), served by machgen
+    // Kling-v4.5-preview, pushing Kling 4.0 off the i2v top 10. PixVerse V7
+    // stays #2 (1186), served by kie pixverse-v7/image-to-video and fal
+    // pixverse/v7/image-to-video, and Muse Video 2 (720p) stays #3 (1185),
+    // served by fal meta.museVideo2.imageToVideo. HappyWan drops from #1 to #4
+    // (1184).
+    expect(text).toMatch(
+      /^1\s+Kling 4\.5 Preview\s+1246\s+machgen\s+api\.v0\.generate\s.*Kling-v4\.5-preview/m
+    );
     expect(text).toMatch(
       /^2\s+PixVerse V7\s+1186\s+kie\s+api\.v1\.jobs\.createTask\s/m
     );
@@ -632,7 +637,7 @@ describe("apicity frontier", () => {
     expect(text).toMatch(/^6\s+MAGI-2\s+1156\s/m);
     expect(text).not.toMatch(/^\d+\s+Kling 4\.0\s/m);
     expect(text).toContain(
-      "not yet in apicity: Kling 4.5 Preview, Bach 1.0 Pro, Utopai X, Boreal-H3"
+      "not yet in apicity: Bach 1.0 Pro, Utopai X, Boreal-H3"
     );
     expect(text).not.toContain("not yet in apicity: Muse Video 2");
     expect(text).not.toContain("not yet in apicity: PixVerse V7");

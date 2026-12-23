@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price MachGen `Kling-v4.5-preview` image-to-video from the same public pricebook rows as text-to-video, which have no task-type axis: 0.049 / 0.197 USD per second at 480p / 1080p, whichever frames the request sends, with no Generation Credit. The frontier registry maps the `i2v` #1 row to it. A recorded 3 s 480p clip billed 0.147 USD, the estimate (ac-roognj).
+
 - Price MachGen `Kling-v4.5-preview` text-to-video from the public pricebook read 2026-12-23: 0.049 / 0.197 USD per second at 480p / 1080p, with no Generation Credit. Seconds are whole: a Smart length passed in `costHints.durationSeconds` rounds up, as MachGen bills it. A `draft_source_task_id` final prices at 1080p. Slug `kling4p5`, display "Kling 4.5 Preview". The frontier registry maps the `t2v` #1 row to it. A recorded 3 s 480p clip billed 0.147 USD, the estimate (ac-gdfuct).
 
 - Price fal `microsoft/mai-transcribe-2/speech-to-text` (`POST microsoft.maiTranscribe2.speechToText`, slug `maitranscribe2`, display `"MAI-Transcribe-2"`, tier `expensive`) from the model card read 2026-12-23 at $0.10 per hour of input audio (`0.1 / 3600` USD/s), billed per second via `costHints.durationSeconds` (omitting the hint fails closed). Record metered per-second billing and map `MAI-Transcribe-2` (`stt` #6) in the frontier `stt` registry. The recorded 5.95 s `dialog.mp3` call billed `x-fal-billable-units: 0.0002`, $0.0002 (matching `5.95 * 0.10 / 3600 = $0.0001653` rounded to fal's $0.0001 unit; wallet 1.627373609 → 1.627173609 USD) (ac-uoee72).

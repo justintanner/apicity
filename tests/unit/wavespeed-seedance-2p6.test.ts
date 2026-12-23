@@ -111,6 +111,22 @@ const LEAVES = [
       "empty body",
     ],
   },
+  {
+    model: "bytedance/seedance-2.6-flash/reference-to-video",
+    endpoint: bytedance.seedance2p6Flash.referenceToVideo,
+    asOf: "2026-12-23",
+    slug: "sd2p6flash",
+    display: "Seedance 2.6 Flash",
+    billsInput: true,
+    refusedLocally: [
+      "output_format webm",
+      "aspect_ratio 2:1",
+      "no prompt",
+      "empty body",
+      "11 reference_images (over maxItems)",
+      "6 reference_audios (over maxItems)",
+    ],
+  },
 ] as const;
 
 const estimate = (
@@ -247,6 +263,11 @@ describe.each([
     model: "bytedance/seedance-2.6/reference-to-video",
     asOf: "2026-12-23",
     resolutions: ["720p", "1080p", "4k"],
+  },
+  {
+    model: "bytedance/seedance-2.6-flash/reference-to-video",
+    asOf: "2026-12-23",
+    resolutions: ["720p", "1080p"],
   },
 ])("wavespeed $model with reference videos", ({ model, asOf, resolutions }) => {
   const clip = "https://example.com/clip.mp4";

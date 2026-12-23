@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.bytedance.seedance2p6.imageToVideo` on a new `api.v3.bytedance.seedance2p6` namespace (`WaveSpeedBytedanceSeedance2p6Namespace`, `WaveSpeedBytedanceSeedance2p6ImageToVideoMethod`, `WaveSpeedBytedanceSeedance2p6ImageToVideoRequest`, `WaveSpeedBytedanceSeedance2p6ImageToVideoRequestSchema`) for Seedance 2.6 image-to-video. The schema follows WaveSpeed's published one, read 2026-12-23: required `prompt` and `image`, optional `last_image`, `resolution` (`720p`/`1080p`/`4k`, default `720p`), `duration` (whole seconds, 4-30, default 5), `generate_audio` (default true) and `output_format` (`mp4`/`mov`) (ac-s77f8c).
+
 - Add `api.v3.meta.museVideo2.videoEdit` (`WaveSpeedMetaMuseVideo2VideoEditMethod`, `WaveSpeedMetaMuseVideo2VideoEditRequest`, `WaveSpeedMetaMuseVideo2VideoEditRequestSchema`) for Meta Muse Video 2 video edit. The request schema follows WaveSpeed's published schema: required `video` (URL; only the first 30 s are used) and `prompt` (at most 10,000 characters), optional `reference_images` (at most 20 URLs) and `reference_audios` (at most 5 URLs). There is no duration, aspect ratio or resolution: the edit keeps the source's length (ac-waq7t4).
 
 - Add `api.v3.meta.museVideo2.referenceToVideo` (`WaveSpeedMetaMuseVideo2ReferenceToVideoMethod`, `WaveSpeedMetaMuseVideo2ReferenceToVideoRequest`, `WaveSpeedMetaMuseVideo2ReferenceToVideoRequestSchema`) for Meta Muse Video 2 reference-to-video. The request schema follows WaveSpeed's published schema: required `prompt` (at most 10,000 characters) and `reference_images` (1–20 URLs), optional `reference_audios` (at most 5 URLs), `duration` (integer 4–30 s, default 5) and `aspect_ratio` (`16:9`, `9:16`, `1:1`, `4:3`, `3:4` or `21:9`, default `16:9`) (ac-rbu5q1).

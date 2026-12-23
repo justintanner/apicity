@@ -5485,6 +5485,14 @@ export const fal: Record<string, ModelPricing> = {
     taskField: true,
     asOf: "2026-12-23",
   }),
+  // The recorded 4 s 720p 16:9 call also billed 87.3 units, $2.04282.
+  "bytedance/seedance-2.6/text-to-video": seedance({
+    endpointId: "bytedance/seedance-2.6/text-to-video",
+    sizes: SEEDANCE_2P6_SIZES,
+    maxSeconds: 30,
+    rates: SEEDANCE_2P6_RATES,
+    asOf: "2026-12-23",
+  }),
 
   // Model-card list rates. All three cards advertise 50% off until
   // 2027-01-14 00:00 UTC. Audio and input frames have no surcharge. GET

@@ -114,7 +114,7 @@ console.log(result.video.file_size);
 
 ## API Reference
 
-364 endpoints across 57 groups. Each method mirrors an upstream URL path.
+365 endpoints across 57 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -1848,6 +1848,23 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await fal.run.bytedance.seedance2p6.referenceToVideo({ /* ... */ });
+```
+
+Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>fal.bytedance.seedance2p6.textToVideo</code></b></summary>
+
+<code>POST https://fal.run/bytedance/seedance-2.6/text-to-video</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://fal.ai/models/bytedance/seedance-2.6/text-to-video/api)
+
+```typescript
+const res = await fal.run.bytedance.seedance2p6.textToVideo({ /* ... */ });
 ```
 
 Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)

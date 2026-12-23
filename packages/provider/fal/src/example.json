@@ -1283,6 +1283,17 @@
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST bytedance.seedance2p6.textToVideo": {
+    "source": "fal/bytedance-seedance2p6-text-to-video",
+    "payload": {
+      "prompt": "A paper boat drifts across a still pond.",
+      "resolution": "720p",
+      "duration": "4",
+      "aspect_ratio": "16:9"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST bytedance.seedream.v5.flash.edit": {
     "source": "fal/bytedance-seedream-v5-flash-edit",
     "payload": {

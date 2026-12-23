@@ -160,6 +160,17 @@ const SEEDANCE_WITHOUT_1080P = new Set<string>([
   "dreamina-seedance-2-0-mini-260615",
 ]);
 
+// The resolutions Nunchux prices per listed /v2 id. Free empty-content probes
+// on 2026-12-23 answered 400 unpriced_request "supported: 720p, 1080p, 4k" for
+// 480p on Seedance 2.6, and "supported: 720p, 1080p" for 480p and 4k on 2.6
+// Flash. An id that arrives through the alias stays unblocked. The price feed
+// marks these ids v2_only, so the /v1 schema refuses them.
+const SEEDANCE_V2_RESOLUTIONS: Record<string, readonly string[]> = {
+  "dreamina-seedance-2-6-261215": ["720p", "1080p", "4k"],
+  "dreamina-seedance-2-6-flash-261215": ["720p", "1080p"],
+  "dreamina-seedance-2-5-flash-261115": ["480p", "720p"],
+};
+
 export const NunchuxBytedanceGenerationTasksRequestSchema = z
   .object({
     model: z
@@ -232,18 +243,17 @@ export const NunchuxBytedanceGenerationTasksRequestSchema = z
         message: `${body.model} supports 480p and 720p; 1080p is available on dreamina-seedance-2-0-260128.`,
       });
     }
+    if (Object.hasOwn(SEEDANCE_V2_RESOLUTIONS, body.model)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["model"],
+        message: `model '${body.model}' is served on /v2 only: POST /v2/bytedance/contents/generations/tasks`,
+      });
+    }
   });
 export type NunchuxBytedanceGenerationTasksRequest = z.input<
   typeof NunchuxBytedanceGenerationTasksRequestSchema
 >;
-
-// The resolutions Nunchux prices per listed /v2 id. Free empty-content probes
-// on 2026-12-23 answered 400 unpriced_request "supported: 720p, 1080p, 4k" for
-// 480p on Seedance 2.6. An id that arrives through the alias stays unblocked.
-const SEEDANCE_V2_RESOLUTIONS: Record<string, readonly string[]> = {
-  "dreamina-seedance-2-6-261215": ["720p", "1080p", "4k"],
-  "dreamina-seedance-2-5-flash-261115": ["480p", "720p"],
-};
 
 // Nunchux serves these ids on /v2 only: Flash models, and Seedance 2.6 (/v1
 // answers "Unknown ByteDance model"). The alias takes later ids of both kinds.
@@ -258,6 +268,7 @@ export const NunchuxBytedanceV2GenerationTasksRequestSchema = z
     model: z
       .enum([
         "dreamina-seedance-2-6-261215",
+        "dreamina-seedance-2-6-flash-261215",
         "dreamina-seedance-2-5-flash-261115",
       ])
       .or(NunchuxSeedanceV2ModelAliasSchema),
@@ -287,7 +298,7 @@ export const NunchuxBytedanceV2GenerationTasksRequestSchema = z
       .enum(["480p", "720p", "1080p", "4k"])
       .optional()
       .describe(
-        "Output resolution. Nunchux defaults to 720p. Seedance 2.6 takes 720p, 1080p and 4k; Seedance 2.5 Flash takes 480p and 720p."
+        "Output resolution. Nunchux defaults to 720p. Seedance 2.6 takes 720p, 1080p and 4k; Seedance 2.6 Flash takes 720p and 1080p; Seedance 2.5 Flash takes 480p and 720p."
       ),
     generate_audio:
       NunchuxBytedanceGenerationTasksRequestSchema.shape.generate_audio,

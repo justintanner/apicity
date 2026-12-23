@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price Nunchux `dreamina-seedance-2-6-flash-261215` from its price feed read 2026-12-23: $4.70 (`720p`) and $4.20 (`1080p`) per million video tokens, or $2.80 and $2.50 on input plus output tokens with a reference video. An image-to-video estimate needs `costHints.aspectRatio`. The recorded 4 s, 720p call billed 87,850 tokens, $0.412895, exactly the estimate. Slug `sd2p6flash`, display name "Seedance 2.6 Flash" (ac-l0b3cp).
+
 - Price WaveSpeed `bytedance/seedance-2.6-flash/video-extend` at list $0.095 / $0.19 at 720p / 1080p for each billed source second and each new second; the source counts rounded up, at least two thirds of the new footage and at most 30 s (slug `sd2p6flash`, display "Seedance 2.6 Flash Extend"). The page record, llms.txt and 15 free quotes read 2026-12-23 agree. Pass the clip length in `costHints.inputDurationSeconds`; without it the estimate fails closed (ac-f5hp82).
 
 - Price fal `bytedance/seedance-2.6/flash/reference-to-video` from the model card read 2026-12-23: $0.0094 (`720p`) and $0.0084 (`1080p`) per 1,000 tokens, or $0.0056 and $0.0050 on input plus output tokens with video input. The card labels both pairs "without video input"; the second matches ByteDance's video-input rates. An edit, an extension or `task` `"auto"` with video needs declared token counts. The recorded 4 s 720p 16:9 call on one image billed 87.3 units, $0.82062, exactly the estimate; no call with video input is recorded. Slug `sd2p6flash`, display name "Seedance 2.6 Flash" (ac-e9079l).

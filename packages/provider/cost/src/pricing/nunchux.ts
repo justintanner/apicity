@@ -24,7 +24,7 @@ function hasSeedanceReferenceVideo(p: Record<string, unknown>): boolean {
   );
 }
 
-type SeedanceVersion = "2.0" | "2.5" | "2.5-flash" | "2.6";
+type SeedanceVersion = "2.0" | "2.5" | "2.5-flash" | "2.6" | "2.6-flash";
 
 interface SeedanceTiers {
   name: string;
@@ -59,6 +59,13 @@ const SEEDANCE_VERSIONS: Record<SeedanceVersion, SeedanceTiers> = {
     name: "Seedance 2.6",
     tiers: "720p, 1080p and 4k",
     resolutions: ["720p", "1080p", "4k"],
+    sizes: SEEDANCE_2P6_SIZES,
+    maxSeconds: 30,
+  },
+  "2.6-flash": {
+    name: "Seedance 2.6 Flash",
+    tiers: "720p and 1080p",
+    resolutions: ["720p", "1080p"],
     sizes: SEEDANCE_2P6_SIZES,
     maxSeconds: 30,
   },
@@ -593,6 +600,18 @@ export const nunchux: Record<string, ModelPricing> = {
       "1080p|video_input": 7.7 / 1e6,
       "4k|default": 5.2 / 1e6,
       "4k|video_input": 3.2 / 1e6,
+    },
+    "2026-12-23"
+  ),
+  // The feed prices 1080p below 720p, as ByteDance does. The same 4 s 720p
+  // clip billed 87,850 tokens here too, $0.412895.
+  "dreamina-seedance-2-6-flash-261215": seedancePricing(
+    "2.6-flash",
+    {
+      default: 4.7 / 1e6,
+      video_input: 2.8 / 1e6,
+      "1080p|default": 4.2 / 1e6,
+      "1080p|video_input": 2.5 / 1e6,
     },
     "2026-12-23"
   ),

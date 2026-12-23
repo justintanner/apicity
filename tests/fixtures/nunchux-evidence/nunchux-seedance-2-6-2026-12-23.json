@@ -1,0 +1,114 @@
+{
+  "asOf": "2026-12-23",
+  "model": "dreamina-seedance-2-6-261215",
+  "creditValueUsd": 1,
+  "source": "The public price feed, and three free POSTs that Nunchux refused before forwarding: each had an empty content list and a resolution outside the price table. credits_remaining was 13.481401 before and after. The docs page https://docs.nunchux.ai/partner-models/seedance did not list the model.",
+  "feeds": {
+    "https://api.nunchux.com/pricing": {
+      "modalities": ["video"],
+      "billing": "per_1m_tokens_usage",
+      "v2_only": true,
+      "match_keys": ["resolution", "video_input"],
+      "prices": [
+        {
+          "basis": "per_1m_tokens",
+          "unit": "720p/default",
+          "credits": 11.7,
+          "match": {
+            "resolution": "720p",
+            "video_input": false
+          }
+        },
+        {
+          "basis": "per_1m_tokens",
+          "unit": "720p/video_input",
+          "credits": 7.0,
+          "match": {
+            "resolution": "720p",
+            "video_input": true
+          }
+        },
+        {
+          "basis": "per_1m_tokens",
+          "unit": "1080p/default",
+          "credits": 12.8,
+          "match": {
+            "resolution": "1080p",
+            "video_input": false
+          }
+        },
+        {
+          "basis": "per_1m_tokens",
+          "unit": "1080p/video_input",
+          "credits": 7.7,
+          "match": {
+            "resolution": "1080p",
+            "video_input": true
+          }
+        },
+        {
+          "basis": "per_1m_tokens",
+          "unit": "4k/default",
+          "credits": 5.2,
+          "match": {
+            "resolution": "4k",
+            "video_input": false
+          }
+        },
+        {
+          "basis": "per_1m_tokens",
+          "unit": "4k/video_input",
+          "credits": 3.2,
+          "match": {
+            "resolution": "4k",
+            "video_input": true
+          }
+        }
+      ]
+    }
+  },
+  "probes": [
+    {
+      "label": "v2-bogus-resolution",
+      "path": "/v2/bytedance/contents/generations/tasks",
+      "request": {
+        "model": "dreamina-seedance-2-6-261215",
+        "content": [],
+        "resolution": "999p"
+      },
+      "status": 400,
+      "response": {
+        "code": "unpriced_request",
+        "message": "Resolution '999p' is not available for dreamina-seedance-2-6-261215 on this platform (supported: 720p, 1080p, 4k)."
+      }
+    },
+    {
+      "label": "v2-480p",
+      "path": "/v2/bytedance/contents/generations/tasks",
+      "request": {
+        "model": "dreamina-seedance-2-6-261215",
+        "content": [],
+        "resolution": "480p"
+      },
+      "status": 400,
+      "response": {
+        "code": "unpriced_request",
+        "message": "Resolution '480p' is not available for dreamina-seedance-2-6-261215 on this platform (supported: 720p, 1080p, 4k)."
+      }
+    },
+    {
+      "label": "v1-bogus-resolution",
+      "path": "/v1/bytedance/contents/generations/tasks",
+      "request": {
+        "model": "dreamina-seedance-2-6-261215",
+        "content": [],
+        "resolution": "999p"
+      },
+      "status": 400,
+      "response": {
+        "code": "unpriced_request",
+        "message": "This (model, resolution, service_tier) combination is not available on this platform: Unknown ByteDance model: dreamina-seedance-2-6-261215"
+      }
+    }
+  ]
+}

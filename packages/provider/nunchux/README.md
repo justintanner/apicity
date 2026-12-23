@@ -116,6 +116,8 @@ Cost tier: <code>prohibitive</code>
 
 [Upstream docs ↗](https://docs.nunchux.ai/partner-models/seedance)
 
+Serves Seedance 2.6 (`dreamina-seedance-2-6-261215`) at `720p`, `1080p` or `4k`, and Seedance 2.5 Flash (`dreamina-seedance-2-5-flash-261115`) at `480p` or `720p`. The items in `content` choose text-to-video, image-to-video or reference-to-video. Seedance 2.6 costs $11.70, $12.80 or $5.20 per million video tokens at `720p`, `1080p` or `4k`, and $7.00, $7.70 or $3.20 with a reference video, whose length also bills: pass it as `costHints.inputDurationSeconds`. On 2026-12-23 the Nunchux docs page did not list 2.6 yet; its resolutions come from the API's own refusals and its rates from the price feed. [Nunchux pricing](https://api.nunchux.com/pricing)
+
 ```typescript
 const res = await nunchux.v2.bytedance.contents.generations.tasks({ /* ... */ });
 ```

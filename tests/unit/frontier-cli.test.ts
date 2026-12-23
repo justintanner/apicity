@@ -56,8 +56,8 @@ describe("apicity frontier", () => {
     // i2v: Kling 4.5 Preview, Bach 1.0 Pro, Utopai X and Boreal-H3 open.
     expect(table).toMatch(/^i2v\s.*\s6\/10\s+elo$/m);
     // t2v: Agnes Video 3.0 Preview mapped to @apicity/agnes, PixVerse V7 to
-    // kie; Utopai X open.
-    expect(table).toMatch(/^t2v\s.*\s9\/10\s+elo$/m);
+    // kie; Kling 4.5 Preview and Utopai X open.
+    expect(table).toMatch(/^t2v\s.*\s8\/10\s+elo$/m);
     // v2v: FLUX 3.1 (Quality) mapped to fal reference-to-video, whose
     // video_urls edit a clip (ac-um9d4b); Bach 1.0 Pro open.
     expect(table).toMatch(/^v2v\s.*\s9\/10\s+elo$/m);
@@ -76,10 +76,10 @@ describe("apicity frontier", () => {
       expect(line).toMatch(/\selo$/);
     }
     expect(table).toMatch(
-      /^stt\s+speech-to-text\s+AA-WER v2\.2\s+2026-12-18\s+5\/10\s+wer \(%\)$/m
+      /^stt\s+speech-to-text\s+AA-WER v2\.2\s+2026-12-23\s+5\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
-      /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+2026-12-18\s+5\/10\s+wer \(%\)$/m
+      /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+2026-12-23\s+4\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
       /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+2026-12-23\s+5\/10\s+elo$/m
@@ -127,7 +127,7 @@ describe("apicity frontier", () => {
     expect(
       envelope.data.find((row) => row.type === "stt-streaming")
     ).toMatchObject({
-      models: "5/10",
+      models: "4/10",
       metric: {
         key: "wer",
         label: "WER (%)",
@@ -190,7 +190,7 @@ describe("apicity frontier", () => {
       /^10\s+Gemini Transcribe 1\s+2\.14%\s+google\s+v1\.projects\.locations\.publishers\.google\.models\.generateContent\s+gemini-transcribe-1\s+-\s+no$/m
     );
     expect(table).toContain(
-      "not yet in apicity: MAI-Transcribe-2.5, Xing Audio ASR, Voxtral Small Transcribe 3, Zoom Scribe V2.1 Pro, Voxtral Mini Transcribe 3"
+      "not yet in apicity: MAI-Transcribe-2.5, Xing Audio ASR, Mistral Voxtral Small Transcribe 3.1, Zoom Scribe V2.1 Pro, Mistral Voxtral Mini Transcribe 3.1"
     );
 
     const json = capture();
@@ -312,7 +312,7 @@ describe("apicity frontier", () => {
     });
   });
 
-  it("prints stt-streaming with its WER (%) column, the websocket Qwen Audio 3.1 ASR Flash Message, Gemini Transcribe Live 1, Grok Voice Transcribe 2.0 and ElevenLabs Scribe v3 Live rows, and six unmapped models", async () => {
+  it("prints stt-streaming with its WER (%) column, the websocket Gemini Transcribe Live 1, Grok Voice Transcribe 2.0 and ElevenLabs Scribe v3 Live rows, and six unmapped models", async () => {
     const tty = capture();
     const alias = capture();
     await expect(
@@ -335,9 +335,9 @@ describe("apicity frontier", () => {
       /^rank\s+model\s+wer \(%\)\s+provider\s+dotPath\s+modelId\s+price\s+configured$/
     );
     expect(text).not.toContain("no data yet");
-    expect(text).toMatch(
-      /^1\s+Qwen Audio 3\.1 ASR Flash Message\s+1\.87%\s+alibaba\s+apiWs\.v1\.inference \(websocket\)\s+qwen-audio-3\.1-asr-flash-message\s+-\s+no$/m
-    );
+    // The board renamed its #1 row Qwen-Audio-4-ASR-Streaming-Preview on
+    // 2026-12-23. Alibaba lists no such id, so the row carries no endpoint.
+    expect(text).not.toContain("qwen-audio-3.1-asr-flash-message");
     expect(text).toMatch(
       /^4\s+Gemini Transcribe Live 1\s+2\.43%\s+google\s+google\.cloud\.aiplatform\.v1\.llmBidiService\.bidiGenerateContent \(websocket\)\s+gemini-transcribe-live-1\s+-\s+no$/m
     );
@@ -351,10 +351,7 @@ describe("apicity frontier", () => {
       /^7\s+Gemini 3\.5 Transcribe Live\s+2\.68%\s+google\s+google\.cloud\.aiplatform\.v1\.llmBidiService\.bidiGenerateContent \(websocket\)\s+gemini-3\.5-transcribe-live\s+-\s+no$/m
     );
     expect(text).toContain(
-      "not yet in apicity: Zoom Scribe V2.1 Pro Live, MAI-Transcribe-2-Streaming, Rumble-2 Realtime, Muse Voice Transcribe, Cartesia Ink Preview (external endpoints)"
-    );
-    expect(text).toContain(
-      "Qwen Audio 3.1 ASR Flash Message: WebSocket-only: open the session with connectAlibabaInference from @apicity/alibaba/realtime"
+      "not yet in apicity: Qwen-Audio-4-ASR-Streaming-Preview, Zoom Scribe V2.1 Pro Live, MAI-Transcribe-2-Streaming, Rumble-2 Realtime, Muse Voice Transcribe, Cartesia Ink Preview (external endpoints)"
     );
     expect(text).toContain(
       "Gemini Transcribe Live 1: WebSocket-only: open the session with connectGoogleBidiGenerateContent from @apicity/google/realtime"
@@ -379,17 +376,6 @@ describe("apicity frontier", () => {
     expect(
       (JSON.parse(json.out.join("\n")) as { data: unknown[] }).data
     ).toMatchObject([
-      {
-        rank: 1,
-        model: "Qwen Audio 3.1 ASR Flash Message",
-        score: 1.87,
-        metric: "wer",
-        provider: "alibaba",
-        dotPath: "apiWs.v1.inference",
-        modelId: "qwen-audio-3.1-asr-flash-message",
-        price: null,
-        transport: "websocket",
-      },
       {
         rank: 4,
         model: "Gemini Transcribe Live 1",
@@ -670,16 +656,18 @@ describe("apicity frontier", () => {
     expect(table).not.toContain("api.v3.skyworkAi.skyreelsV4.textToVideo");
     expect(table).toContain("MiniMax-H3-Turbo (hyperflow)");
     // On 2026-12-14 HappyWan entered t2v at #2 (1197) through its two KIE
-    // ids. On 2026-12-17 Muse Video 2 (720p) entered at #1 (1260), served by
-    // fal meta.museVideo2.textToVideo, shifting PixVerse V7 to #2 and pushing
-    // MAGI-2 off the t2v top 10. Gemini Omni Flash 1.2, HeyGen Video 1 and
-    // MiniMax H3 Max stay off t2v.
+    // ids. On 2026-12-17 Muse Video 2 (720p) entered at #1, served by fal
+    // meta.museVideo2.textToVideo, pushing MAGI-2 off the t2v top 10. On
+    // 2026-12-23 Kling 4.5 Preview entered at #1 (1269, unmapped), shifting
+    // Muse Video 2 (720p) to #2 (1262) and pushing FLUX 3 Max off. Gemini Omni
+    // Flash 1.2, HeyGen Video 1 and MiniMax H3 Max stay off t2v.
     expect(table).toContain("happywan/video");
     expect(table).toContain("happywan/video-prime");
     expect(table).toMatch(
-      /^1\s+Muse Video 2 \(720p\)\s+1260\s+fal\s+meta\.museVideo2\.textToVideo\s/m
+      /^2\s+Muse Video 2 \(720p\)\s+1262\s+fal\s+meta\.museVideo2\.textToVideo\s/m
     );
     expect(table).not.toContain("sandAi.magi2.textToVideo");
+    expect(table).not.toContain("blackforestlabs.flux3Max.textToVideo");
     expect(table).not.toContain("geminiOmniFlash.v1p2.textToVideo");
     expect(table).not.toContain("heygen.heygenVideo.textToVideo");
     expect(table).not.toContain("api.v3.heygen.video1p0.textToVideo");
@@ -687,16 +675,16 @@ describe("apicity frontier", () => {
     expect(table).not.toContain("minimax.h3MaxTurbo.textToVideo");
     // Agnes Video 3.0 Preview is served by @apicity/agnes v1.videos.
     expect(table).toContain("agnes-video-3.0-preview");
-    // PixVerse V7 (#2, 1209) is served by kie pixverse-v7/text-to-video and
+    // PixVerse V7 (#3, 1208) is served by kie pixverse-v7/text-to-video and
     // fal pixverse/v7/text-to-video.
     expect(table).toMatch(
-      /^2\s+PixVerse V7\s+1209\s+kie\s+api\.v1\.jobs\.createTask\s/m
+      /^3\s+PixVerse V7\s+1208\s+kie\s+api\.v1\.jobs\.createTask\s/m
     );
     expect(table).toContain("pixverse-v7/text-to-video");
     expect(table).toMatch(
-      /^2\s+PixVerse V7\s+1209\s+fal\s+pixverse\.v7\.textToVideo\s/m
+      /^3\s+PixVerse V7\s+1208\s+fal\s+pixverse\.v7\.textToVideo\s/m
     );
-    expect(table).toContain("not yet in apicity: Utopai X");
+    expect(table).toContain("not yet in apicity: Kling 4.5 Preview, Utopai X");
     expect(table).not.toContain("not yet in apicity: Muse Video 2");
     expect(table).not.toContain("not yet in apicity: PixVerse V7");
     expect(table).not.toContain("not yet in apicity: Agnes");
@@ -717,7 +705,7 @@ describe("apicity frontier", () => {
     };
     expect(envelope.ok).toBe(true);
     expect([...new Set(envelope.data.map((row) => row.model))]).toHaveLength(9);
-    // Muse Video 2 (720p) leads r2v on its t2v Elo (1260) since fal mapped
+    // Muse Video 2 (720p) leads r2v on its t2v Elo (1262) since fal mapped
     // meta/muse-video-2/reference-to-video (ac-fajsaw).
     expect(envelope.data[0]).toMatchObject({
       rank: 1,
@@ -730,7 +718,7 @@ describe("apicity frontier", () => {
         max: 0.08,
       }),
     });
-    // PixVerse V7 is #2 on its t2v Elo (1209).
+    // PixVerse V7 is #2 on its t2v Elo (1208).
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
         rank: 2,
@@ -809,8 +797,8 @@ describe("apicity frontier", () => {
       })
     );
     // On 2026-12-15 MiniMax H3 Max and HeyGen Video 1 left their source
-    // boards, so they left r2v: Hyperflow H3 (1156, t2v) and MAGI-2 (1156,
-    // i2v) tie at #7 and #8 in source order. Kling 4.0 left i2v, its only
+    // boards, so they left r2v: Hyperflow H3 (1157, t2v) is #7 and MAGI-2
+    // (1156, i2v) is #8. Kling 4.0 left i2v, its only
     // source board, on 2026-12-23, so r2v has 9 rows. Dreamina Seedance 2.5
     // Flash (720p) left i2v on 2026-12-14.
     for (const model of ["MiniMax H3 Max", "HeyGen Video 1", "Kling 4.0"]) {

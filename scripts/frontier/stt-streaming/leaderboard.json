@@ -1,12 +1,12 @@
 {
   "leaderboardId": "AA-WER Streaming",
   "sourceUrl": "https://artificialanalysis.ai/speech-to-text/streaming",
-  "capturedOn": "2026-12-18",
+  "capturedOn": "2026-12-23",
   "methodology": "Ranks streaming speech-to-text models by final word error rate (%) across the Artificial Analysis AA-WER Streaming datasets (best host per model); lower is better.",
   "entries": [
     {
       "rank": 1,
-      "model": "Qwen Audio 3.1 ASR Flash Message",
+      "model": "Qwen-Audio-4-ASR-Streaming-Preview",
       "creator": "Alibaba Cloud",
       "score": 1.87
     },

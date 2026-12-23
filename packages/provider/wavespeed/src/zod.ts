@@ -988,6 +988,47 @@ export const WaveSpeedBytedanceSeedance2p6ReferenceToVideoRequestSchema =
       ),
   });
 
+// bytedance/seedance-2.6/video-edit, from WaveSpeed's published model
+// schema and llms.txt, both read 2026-12-23. No 480p tier on 2.6.
+export const WaveSpeedBytedanceSeedance2p6VideoEditRequestSchema = z.object({
+  prompt: z
+    .string()
+    .describe("Describe the edit you want applied to the input video."),
+  video: z
+    .string()
+    .describe(
+      "URL of the input video to edit. Videos longer than 30 s are trimmed to 30 s; videos shorter than 4 s are padded to 4 s."
+    ),
+  reference_images: z
+    .array(z.string())
+    .max(30)
+    .optional()
+    .describe(
+      "Reference image URLs, up to 30, to guide the edit (subject identity, style, etc.)."
+    ),
+  reference_audios: z
+    .array(z.string())
+    .max(10)
+    .optional()
+    .describe("Reference audio URLs, up to 10, to guide audio generation."),
+  resolution: z
+    .enum(["720p", "1080p", "4k"])
+    .optional()
+    .describe("Output video resolution. WaveSpeed default: `720p`."),
+  generate_audio: z
+    .boolean()
+    .optional()
+    .describe(
+      "Generate native audio for the edited output; `false` keeps the input video's audio track instead. WaveSpeed default: `true`."
+    ),
+  output_format: z
+    .enum(["mp4", "mov"])
+    .optional()
+    .describe(
+      "Container of the output video. `mov` is a QuickTime file with 4:4:4 video (H.264 at 720p, HEVC 10-bit at 1080p and 4k) and uncompressed audio, which some players cannot play. WaveSpeed default: `mp4`."
+    ),
+});
+
 // google/gemini-omni-1.1-flash/image-to-video, from WaveSpeed's model catalog
 // (GET /api/v3/models, read 2026-11-02).
 export const WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema =

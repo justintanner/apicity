@@ -56,6 +56,7 @@ import type {
   WaveSpeedBytedanceSeedance2p5VideoEditRequest,
   WaveSpeedBytedanceSeedance2p6ImageToVideoRequest,
   WaveSpeedBytedanceSeedance2p6ReferenceToVideoRequest,
+  WaveSpeedBytedanceSeedance2p6VideoEditRequest,
   WaveSpeedBytedanceSeedreamV5p5Request,
   WaveSpeedBytedanceSeedreamV5p5EditRequest,
   WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequest,
@@ -212,6 +213,7 @@ import {
   WaveSpeedBytedanceSeedance2p5VideoEditRequestSchema,
   WaveSpeedBytedanceSeedance2p6ImageToVideoRequestSchema,
   WaveSpeedBytedanceSeedance2p6ReferenceToVideoRequestSchema,
+  WaveSpeedBytedanceSeedance2p6VideoEditRequestSchema,
   WaveSpeedBytedanceSeedreamV5p5RequestSchema,
   WaveSpeedBytedanceSeedreamV5p5EditRequestSchema,
   WaveSpeedBytedanceSeedreamV5p5LayerDecompositionRequestSchema,
@@ -1266,6 +1268,25 @@ export function createWaveSpeed(
               {
                 schema:
                   WaveSpeedBytedanceSeedance2p6ReferenceToVideoRequestSchema,
+              }
+            ),
+            // sig-ok: version dots become "p" (fal dot rule)
+            // POST https://api.wavespeed.ai/api/v3/bytedance/seedance-2.6/video-edit
+            // Docs: https://wavespeed.ai/models/bytedance/seedance-2.6/video-edit
+            videoEdit: Object.assign(
+              async (
+                body: WaveSpeedBytedanceSeedance2p6VideoEditRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/bytedance/seedance-2.6/video-edit",
+                  body,
+                  signal
+                );
+              },
+              {
+                schema: WaveSpeedBytedanceSeedance2p6VideoEditRequestSchema,
               }
             ),
           },

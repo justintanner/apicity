@@ -81,6 +81,22 @@ const LEAVES = [
       "11 reference_audios (over maxItems)",
     ],
   },
+  {
+    model: "bytedance/seedance-2.6/video-edit",
+    endpoint: bytedance.seedance2p6.videoEdit,
+    asOf: "2026-12-23",
+    slug: "sd2p6",
+    display: "Seedance 2.6 Edit",
+    billsInput: true,
+    refusedLocally: [
+      "output_format webm",
+      "no prompt",
+      "no video",
+      "empty body",
+      "31 reference_images (over maxItems)",
+      "11 reference_audios (over maxItems)",
+    ],
+  },
 ] as const;
 
 const estimate = (
@@ -268,5 +284,51 @@ describe.each([
       ).usd;
     expect(at(1, 1)).toBe(at(1, 3)); // 4 s of output bills 3 s of input.
     expect(at(4, 4)).toBe(at(1, 8));
+  });
+});
+
+describe.each([
+  { model: "bytedance/seedance-2.6/video-edit", asOf: "2026-12-23" },
+])("wavespeed $model source length", ({ model, asOf }) => {
+  const { llmsPricing } = JSON.parse(
+    readFileSync(
+      `tests/fixtures/wavespeed-evidence/${model.replaceAll("/", "-")}-${asOf}.json`,
+      "utf8"
+    )
+  ) as Evidence;
+  const at = (seconds: number, resolution = "720p") =>
+    estimate(
+      model,
+      { prompt: "p", video: "https://example.com/clip.mp4", resolution },
+      seconds
+    ).usd;
+
+  it("matches every list price in the llms.txt table", () => {
+    // Rows read "| 720p | ~~$list~~ $payable | …": per second, then 4, 5, 10
+    // and 30 s.
+    expect(llmsPricing).toContain(
+      "| Resolution | Per second | 4 s | 5 s | 10 s | 30 s |"
+    );
+    const rows = [...llmsPricing.matchAll(/^\| (720p|1080p|4K) \|(.+)$/gm)];
+    expect(rows.length).toBeGreaterThan(1);
+    for (const [, resolution, cells] of rows) {
+      const list = [...cells!.matchAll(/~~\$([\d.]+)~~/g)].map((m) =>
+        Number(m[1])
+      );
+      expect(list).toHaveLength(5);
+      [4, 5, 10, 30].forEach((seconds, i) =>
+        expect(
+          at(seconds, resolution!.toLowerCase()),
+          `${resolution} ${seconds} s`
+        ).toBeCloseTo(list[i + 1]!, 9)
+      );
+    }
+  });
+
+  it("rounds the source up and holds it to 4-30 s", () => {
+    expect(at(1)).toBe(at(4));
+    expect(at(3.2)).toBe(at(4));
+    expect(at(8.04)).toBe(at(9));
+    expect(at(45)).toBe(at(30));
   });
 });

@@ -139,6 +139,7 @@ wavespeed	api.v3.bytedance.seedance2p6.imageToVideo	POST	https://api.wavespeed.a
 wavespeed	api.v3.bytedance.seedance2p6.referenceToVideo	POST	https://api.wavespeed.ai/api/v3/bytedance/seedance-2.6/reference-to-video	https://wavespeed.ai/models/bytedance/seedance-2.6/reference-to-video
 wavespeed	api.v3.bytedance.seedance2p6.videoEdit	POST	https://api.wavespeed.ai/api/v3/bytedance/seedance-2.6/video-edit	https://wavespeed.ai/models/bytedance/seedance-2.6/video-edit
 wavespeed	api.v3.bytedance.seedance2p6Flash.imageToVideo	POST	https://api.wavespeed.ai/api/v3/bytedance/seedance-2.6-flash/image-to-video	https://wavespeed.ai/models/bytedance/seedance-2.6-flash/image-to-video
+wavespeed	api.v3.bytedance.seedance2p6Flash.referenceToVideo	POST	https://api.wavespeed.ai/api/v3/bytedance/seedance-2.6-flash/reference-to-video	https://wavespeed.ai/models/bytedance/seedance-2.6-flash/reference-to-video
 wavespeed	api.v3.elevenlabs.elevenV4	POST	https://api.wavespeed.ai/api/v3/elevenlabs/eleven-v4	https://wavespeed.ai/models/elevenlabs/eleven-v4
 wavespeed	api.v3.elevenlabs.elevenV4Turbo	POST	https://api.wavespeed.ai/api/v3/elevenlabs/eleven-v4-turbo	https://wavespeed.ai/models/elevenlabs/eleven-v4-turbo
 wavespeed	api.v3.elevenlabs.music	POST	https://api.wavespeed.ai/api/v3/elevenlabs/music	https://wavespeed.ai/models/elevenlabs/music

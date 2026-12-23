@@ -194,6 +194,9 @@ export type {
   FalBytedanceSeedance2p5FlashImageToVideoParsedRequest,
   FalBytedanceSeedance2p5FlashReferenceToVideoParsedRequest,
   FalBytedanceSeedance2p5FlashTextToVideoParsedRequest,
+  FalBytedanceSeedance2p6ImageToVideoRequest,
+  FalBytedanceSeedance2p6ImageToVideoRequestInput,
+  FalBytedanceSeedance2p6ImageToVideoParsedRequest,
   FalBytedanceSeedance2p5UsTextToVideoRequest,
   FalBytedanceSeedance2p5UsReferenceToVideoRequestInput,
   FalBytedanceSeedance2p5UsImageToVideoRequestInput,
@@ -1178,6 +1181,7 @@ import type {
   FalBytedanceSeedance2p5FlashImageToVideoRequest,
   FalBytedanceSeedance2p5FlashReferenceToVideoRequest,
   FalBytedanceSeedance2p5FlashTextToVideoRequest,
+  FalBytedanceSeedance2p6ImageToVideoRequest,
   FalBytedanceSeedance2p5UsTextToVideoRequest,
   FalBytedanceSeedance2p0UsReferenceToVideoRequest,
   FalBytedanceSeedance2p0UsImageToVideoRequest,
@@ -3205,6 +3209,7 @@ export interface FalRunBytedanceSeedSpeechNamespace {
 export interface FalRunBytedanceNamespace {
   seedance2p0: FalRunBytedanceSeedance2p0Namespace;
   seedance2p5: FalRunBytedanceSeedance2p5Namespace;
+  seedance2p6: FalRunBytedanceSeedance2p6Namespace;
   seedSpeech: FalRunBytedanceSeedSpeechNamespace;
   seedream: FalRunBytedanceSeedreamNamespace;
 }
@@ -8606,6 +8611,33 @@ export interface FalRunBytedanceSeedance2p5FlashNamespace {
 }
 export interface FalRunBytedanceSeedance2p5Namespace {
   flash: FalRunBytedanceSeedance2p5FlashNamespace;
+}
+
+export interface FalBytedanceSeedance2p6ImageToVideoResponse {
+  /** The generated video file. */
+  video: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+  };
+  /** The seed used for generation. */
+  seed: number;
+  /** The last frame of the video, when the request set return_last_frame. */
+  last_frame?: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+  } | null;
+}
+export interface FalRunBytedanceSeedance2p6Namespace {
+  imageToVideo: ((
+    params: FalBytedanceSeedance2p6ImageToVideoRequest,
+    signal?: AbortSignal
+  ) => Promise<FalBytedanceSeedance2p6ImageToVideoResponse>) & {
+    schema: ApicitySchema<FalBytedanceSeedance2p6ImageToVideoRequest>;
+  };
 }
 
 export interface FalBytedanceSeedance2p5DraftCompleteResponse {

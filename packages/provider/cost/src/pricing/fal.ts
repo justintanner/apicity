@@ -3213,6 +3213,14 @@ const SEEDANCE_2P5_RATES = {
   "4k": SEEDANCE_4K_TOKEN_RATE,
 };
 
+// Seedance 2.6: the model card's rates per 1,000 tokens, read 2026-12-23. The
+// pricing API lists the 720p rate as the unit price.
+const SEEDANCE_2P6_RATES = {
+  "720p": 0.0234 / 1000,
+  "1080p": 0.0256 / 1000,
+  "4k": 0.0104 / 1000,
+};
+
 function klingV4FlashVideo(operation: string): ModelPricing {
   return perSecondTiered(
     `kling/v4/flash/${operation}`,
@@ -5414,6 +5422,19 @@ export const fal: Record<string, ModelPricing> = {
     },
     operation: "complete",
     asOf: resolutionRatesAsOf,
+  }),
+
+  // 2.6 image-to-video: aspect_ratio is the const "auto", so the output
+  // follows the input image and the size table is never read. The recorded
+  // 4 s 720p call on cat1.jpg (768x1024) returned 834x1112 at 97 frames and
+  // billed 87.85 units = 834 x 1112 x 97 / 1024 / 1000, $2.05569.
+  "bytedance/seedance-2.6/image-to-video": seedance({
+    endpointId: "bytedance/seedance-2.6/image-to-video",
+    sizes: {},
+    maxSeconds: 30,
+    rates: SEEDANCE_2P6_RATES,
+    operation: "adaptiveImage",
+    asOf: "2026-12-23",
   }),
 
   // Model-card list rates. All three cards advertise 50% off until

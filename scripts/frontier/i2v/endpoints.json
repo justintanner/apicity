@@ -1,4 +1,37 @@
 {
+  "Kling 4.5 Preview": [],
+  "PixVerse V7": [
+    {
+      "provider": "kie",
+      "dotPath": "api.v1.jobs.createTask",
+      "modelId": "pixverse-v7/image-to-video"
+    },
+    {
+      "provider": "fal",
+      "dotPath": "pixverse.v7.imageToVideo",
+      "pricingKey": "pixverse/v7/image-to-video"
+    },
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.pixverse.pixverseV7.imageToVideo",
+      "pricingKey": "pixverse/pixverse-v7/image-to-video",
+      "note": "WaveSpeed animates an image into a 3-60 s video at 480p to 2k keeping its aspect ratio, billed per output second by resolution; audio is free."
+    }
+  ],
+  "Muse Video 2 (720p)": [
+    {
+      "provider": "fal",
+      "dotPath": "meta.museVideo2.imageToVideo",
+      "pricingKey": "meta/muse-video-2/image-to-video",
+      "note": "List rate is $0.08/s at 720p (4-30 s, audio included). The model page offers 50% off until 2027-01-01 ($0.04/s)."
+    },
+    {
+      "provider": "kie",
+      "dotPath": "api.v1.jobs.createTask",
+      "modelId": "muse/video-2-0",
+      "note": "KIE's one muse/video-2-0 id covers every usage; image to video means a reference_images entry named @Image1 in the prompt (for example \"use @Image1 as the first frame\"). 6 credits ($0.03) per generated second at 720p, sound included."
+    }
+  ],
   "HappyWan": [
     {
       "provider": "kie",
@@ -64,38 +97,6 @@
       "note": "WaveSpeed's spicy HappyWan Prime image-to-video variant, the faster version (required first frame, optional prompt and last frame, 2-45 s at 480p, 720p, 1080p or 4k), billed per output second by resolution."
     }
   ],
-  "PixVerse V7": [
-    {
-      "provider": "kie",
-      "dotPath": "api.v1.jobs.createTask",
-      "modelId": "pixverse-v7/image-to-video"
-    },
-    {
-      "provider": "fal",
-      "dotPath": "pixverse.v7.imageToVideo",
-      "pricingKey": "pixverse/v7/image-to-video"
-    },
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.pixverse.pixverseV7.imageToVideo",
-      "pricingKey": "pixverse/pixverse-v7/image-to-video",
-      "note": "WaveSpeed animates an image into a 3-60 s video at 480p to 2k keeping its aspect ratio, billed per output second by resolution; audio is free."
-    }
-  ],
-  "Muse Video 2 (720p)": [
-    {
-      "provider": "fal",
-      "dotPath": "meta.museVideo2.imageToVideo",
-      "pricingKey": "meta/muse-video-2/image-to-video",
-      "note": "List rate is $0.08/s at 720p (4-30 s, audio included). The model page offers 50% off until 2027-01-01 ($0.04/s)."
-    },
-    {
-      "provider": "kie",
-      "dotPath": "api.v1.jobs.createTask",
-      "modelId": "muse/video-2-0",
-      "note": "KIE's one muse/video-2-0 id covers every usage; image to video means a reference_images entry named @Image1 in the prompt (for example \"use @Image1 as the first frame\"). 6 credits ($0.03) per generated second at 720p, sound included."
-    }
-  ],
   "Dreamina Seedance 2.5": [
     {
       "provider": "fal",
@@ -142,7 +143,6 @@
   ],
   "Bach 1.0 Pro": [],
   "Utopai X": [],
-  "Boreal-H3": [],
   "Dreamina Seedance 2.0": [
     {
       "provider": "fal",
@@ -175,51 +175,5 @@
       "modelId": "dreamina-seedance-2-0-260128"
     }
   ],
-  "Kling 4.0": [
-    {
-      "provider": "fal",
-      "dotPath": "kling.v4.imageToVideo",
-      "pricingKey": "kling/v4/image-to-video"
-    },
-    {
-      "provider": "fal",
-      "dotPath": "kling.v4.flash.imageToVideo",
-      "pricingKey": "kling/v4/flash/image-to-video"
-    },
-    {
-      "provider": "kie",
-      "dotPath": "api.v1.jobs.createTask",
-      "modelId": "kling-4.0/keyframe-to-video"
-    },
-    {
-      "provider": "kie",
-      "dotPath": "api.v1.jobs.createTask",
-      "modelId": "kling-4.0/flash-keyframe-to-video"
-    },
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.kwaivgi.klingV4p0.imageToVideo",
-      "pricingKey": "kwaivgi/kling-v4.0/image-to-video"
-    },
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.kwaivgi.klingV4p0Flash.imageToVideo",
-      "pricingKey": "kwaivgi/kling-v4.0-flash/image-to-video"
-    },
-    {
-      "provider": "nunchux",
-      "dotPath": "v1.klingai.imageToVideo.kling4p0",
-      "pricingKey": "klingai/image-to-video/kling-4.0"
-    },
-    {
-      "provider": "nunchux",
-      "dotPath": "v2.klingai.imageToVideo.kling4p0Flash",
-      "pricingKey": "klingai/image-to-video/kling-4.0-flash"
-    },
-    {
-      "provider": "machgen",
-      "dotPath": "api.v0.generate",
-      "modelId": "Kling-v4"
-    }
-  ]
+  "Boreal-H3": []
 }

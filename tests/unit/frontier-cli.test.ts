@@ -53,9 +53,8 @@ describe("apicity frontier", () => {
       "music-instrumental",
     ]);
     expect(table).toContain("image-to-video");
-    // i2v: PixVerse V7 mapped to kie; Bach 1.0 Pro, Utopai X and Boreal-H3
-    // open.
-    expect(table).toMatch(/^i2v\s.*\s7\/10\s+elo$/m);
+    // i2v: Kling 4.5 Preview, Bach 1.0 Pro, Utopai X and Boreal-H3 open.
+    expect(table).toMatch(/^i2v\s.*\s6\/10\s+elo$/m);
     // t2v: Agnes Video 3.0 Preview mapped to @apicity/agnes, PixVerse V7 to
     // kie; Utopai X open.
     expect(table).toMatch(/^t2v\s.*\s9\/10\s+elo$/m);
@@ -63,11 +62,12 @@ describe("apicity frontier", () => {
     // video_urls edit a clip (ac-um9d4b); Bach 1.0 Pro open.
     expect(table).toMatch(/^v2v\s.*\s9\/10\s+elo$/m);
     expect(table).toContain("10/10");
-    // r2v derives 10 rows: MiniMax H3 Max and HeyGen Video 1 left on
+    // r2v derives 9 rows: MiniMax H3 Max and HeyGen Video 1 left on
     // 2026-12-15, PixVerse V7 joined once kie mapped its reference-to-video
     // id, and on 2026-12-17 Muse Video 2 (720p) joined at #1 once fal mapped
-    // meta/muse-video-2/reference-to-video.
-    expect(table).toMatch(/derived\s+2026-12-17\s+10\/10\s+elo$/m);
+    // meta/muse-video-2/reference-to-video. Kling 4.0 left i2v, its only
+    // source board, on 2026-12-23.
+    expect(table).toMatch(/derived\s+2026-12-23\s+9\/9\s+elo$/m);
     // All thirteen boards now have committed top-10 snapshots.
     for (const line of lines.slice(1)) {
       expect(line).not.toContain("0/0");
@@ -82,10 +82,10 @@ describe("apicity frontier", () => {
       /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+2026-12-18\s+5\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
-      /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+2026-12-20\s+5\/10\s+elo$/m
+      /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+2026-12-23\s+5\/10\s+elo$/m
     );
     expect(table).toMatch(
-      /^tts-clone\s+text-to-speech-controlled-voice\s+AA-Speech-Arena Controlled Voice\s+2026-12-18\s+4\/10\s+elo$/m
+      /^tts-clone\s+text-to-speech-controlled-voice\s+AA-Speech-Arena Controlled Voice\s+2026-12-23\s+4\/10\s+elo$/m
     );
     expect(table).toMatch(
       /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+2026-12-19\s+4\/9\s+index$/m
@@ -610,13 +610,11 @@ describe("apicity frontier", () => {
     ).resolves.toBe(0);
     const text = table.out.join("\n");
     expect(text.split("\n")[0]).toMatch(/^rank\s+model\s+elo\s+provider/);
-    // HappyWan is #1 (1186). On 2026-12-15 PixVerse V7 entered at #2 on the
-    // same Elo, now served by kie pixverse-v7/image-to-video and fal
-    // pixverse/v7/image-to-video. On 2026-12-17 Muse Video 2 (720p) entered at
-    // #3 (1185), served by fal meta.museVideo2.imageToVideo, shifting Dreamina
-    // Seedance 2.5 to #4 (1158), MAGI-2 to #5 (1156), and Bach 1.0 Pro to #6
-    // (1151, unmapped) while pushing MiniMax H3 (768p) off the i2v top 10.
-    expect(text).toMatch(/^1\s+HappyWan\s+1186\s/m);
+    // On 2026-12-23 Kling 4.5 Preview entered at #1 (1246, unmapped), pushing
+    // Kling 4.0 off the i2v top 10. PixVerse V7 stays #2 (1186), served by kie
+    // pixverse-v7/image-to-video and fal pixverse/v7/image-to-video, and Muse
+    // Video 2 (720p) stays #3 (1185), served by fal
+    // meta.museVideo2.imageToVideo. HappyWan drops from #1 to #4 (1184).
     expect(text).toMatch(
       /^2\s+PixVerse V7\s+1186\s+kie\s+api\.v1\.jobs\.createTask\s/m
     );
@@ -627,10 +625,12 @@ describe("apicity frontier", () => {
     expect(text).toMatch(
       /^3\s+Muse Video 2 \(720p\)\s+1185\s+fal\s+meta\.museVideo2\.imageToVideo\s/m
     );
-    expect(text).toMatch(/^4\s+Dreamina Seedance 2\.5\s+1158\s/m);
-    expect(text).toMatch(/^5\s+MAGI-2\s+1156\s/m);
+    expect(text).toMatch(/^4\s+HappyWan\s+1184\s/m);
+    expect(text).toMatch(/^5\s+Dreamina Seedance 2\.5\s+1158\s/m);
+    expect(text).toMatch(/^6\s+MAGI-2\s+1156\s/m);
+    expect(text).not.toMatch(/^\d+\s+Kling 4\.0\s/m);
     expect(text).toContain(
-      "not yet in apicity: Bach 1.0 Pro, Utopai X, Boreal-H3"
+      "not yet in apicity: Kling 4.5 Preview, Bach 1.0 Pro, Utopai X, Boreal-H3"
     );
     expect(text).not.toContain("not yet in apicity: Muse Video 2");
     expect(text).not.toContain("not yet in apicity: PixVerse V7");
@@ -700,9 +700,7 @@ describe("apicity frontier", () => {
       data: Array<{ rank: number; model: string; provider: string }>;
     };
     expect(envelope.ok).toBe(true);
-    expect([...new Set(envelope.data.map((row) => row.model))]).toHaveLength(
-      10
-    );
+    expect([...new Set(envelope.data.map((row) => row.model))]).toHaveLength(9);
     // Muse Video 2 (720p) leads r2v on its t2v Elo (1260) since fal mapped
     // meta/muse-video-2/reference-to-video (ac-fajsaw).
     expect(envelope.data[0]).toMatchObject({
@@ -796,9 +794,10 @@ describe("apicity frontier", () => {
     );
     // On 2026-12-15 MiniMax H3 Max and HeyGen Video 1 left their source
     // boards, so they left r2v: Hyperflow H3 (1156, t2v) and MAGI-2 (1156,
-    // i2v) tie at #7 and #8 in source order, and Kling 4.0 is #10 (1137).
-    // Dreamina Seedance 2.5 Flash (720p) left i2v on 2026-12-14.
-    for (const model of ["MiniMax H3 Max", "HeyGen Video 1"]) {
+    // i2v) tie at #7 and #8 in source order. Kling 4.0 left i2v, its only
+    // source board, on 2026-12-23, so r2v has 9 rows. Dreamina Seedance 2.5
+    // Flash (720p) left i2v on 2026-12-14.
+    for (const model of ["MiniMax H3 Max", "HeyGen Video 1", "Kling 4.0"]) {
       expect(envelope.data.some((row) => row.model === model)).toBe(false);
     }
     expect(envelope.data).toContainEqual(
@@ -812,22 +811,6 @@ describe("apicity frontier", () => {
     expect(
       envelope.data.some((row) => row.model === "Gemini Omni Flash 1.2")
     ).toBe(false);
-    expect(envelope.data).toContainEqual(
-      expect.objectContaining({
-        rank: 10,
-        model: "Kling 4.0",
-        provider: "fal",
-        dotPath: "kling.v4.referenceToVideo",
-      })
-    );
-    expect(envelope.data).toContainEqual(
-      expect.objectContaining({
-        rank: 10,
-        model: "Kling 4.0",
-        provider: "kie",
-        modelId: "kling-4.0/flash-reference-to-video",
-      })
-    );
     expect(envelope.data.some((row) => row.model === "SkyReels V4")).toBe(
       false
     );
@@ -862,53 +845,53 @@ describe("apicity frontier", () => {
       /^rank\s+model\s+elo\s+provider\s+dotPath\s+modelId\s+price\s+configured$/
     );
     expect(table).toMatch(
-      /^1\s+Qwen-Audio-3\.1-TTS-Plus\s+1359\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-3\.1-tts-plus\s+0\.00003 USD\/character/m
+      /^1\s+Qwen-Audio-3\.1-TTS-Plus\s+1365\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-3\.1-tts-plus\s+0\.00003 USD\/character/m
     );
     expect(table).toMatch(
-      /^2\s+Eleven v4 Turbo\s+1346\s+fal\s+elevenlabs\.tts\.elevenV4Turbo\s+-\s+0\.00004 USD\/character/m
+      /^2\s+Eleven v4 Turbo\s+1347\s+fal\s+elevenlabs\.tts\.elevenV4Turbo\s+-\s+0\.00004 USD\/character/m
     );
     expect(table).toMatch(
-      /^2\s+Eleven v4 Turbo\s+1346\s+elevenlabs\s+v1\.textToSpeech\s+eleven_v4_turbo\s+0\.00004 USD\/character/m
+      /^2\s+Eleven v4 Turbo\s+1347\s+elevenlabs\s+v1\.textToSpeech\s+eleven_v4_turbo\s+0\.00004 USD\/character/m
     );
     expect(table).toMatch(
-      /^2\s+Eleven v4 Turbo\s+1346\s+kie\s+api\.v1\.jobs\.createTask\s+elevenlabs\/text-to-speech-v4-turbo\s+0\.000028 USD\/character/m
+      /^2\s+Eleven v4 Turbo\s+1347\s+kie\s+api\.v1\.jobs\.createTask\s+elevenlabs\/text-to-speech-v4-turbo\s+0\.000028 USD\/character/m
     );
     expect(table).toMatch(
-      /^2\s+Eleven v4 Turbo\s+1346\s+wavespeed\s+api\.v3\.elevenlabs\.elevenV4Turbo\s+-\s+0\.00004 USD\/character/m
+      /^2\s+Eleven v4 Turbo\s+1347\s+wavespeed\s+api\.v3\.elevenlabs\.elevenV4Turbo\s+-\s+0\.00004 USD\/character/m
     );
     expect(table).toMatch(
-      /^4\s+Fish Audio S3 Pro\s+1340\s+machgen\s+api\.v0\.generate\s+Fish-S3-Pro\s+0\.000015 USD\/byte/m
+      /^5\s+Fish Audio S3 Pro\s+1340\s+machgen\s+api\.v0\.generate\s+Fish-S3-Pro\s+0\.000015 USD\/byte/m
     );
     expect(table).toMatch(
-      /^3\s+Eleven v4\s+1341\s+fal\s+elevenlabs\.tts\.elevenV4\s+-\s+0\.00008 USD\/character/m
+      /^3\s+Eleven v4\s+1345\s+fal\s+elevenlabs\.tts\.elevenV4\s+-\s+0\.00008 USD\/character/m
     );
     expect(table).toMatch(
-      /^3\s+Eleven v4\s+1341\s+elevenlabs\s+v1\.textToSpeech\s+eleven_v4\s+0\.00008 USD\/character/m
+      /^3\s+Eleven v4\s+1345\s+elevenlabs\s+v1\.textToSpeech\s+eleven_v4\s+0\.00008 USD\/character/m
     );
     expect(table).toMatch(
-      /^3\s+Eleven v4\s+1341\s+kie\s+api\.v1\.jobs\.createTask\s+elevenlabs\/text-to-speech-v4\s+0\.000056 USD\/character/m
+      /^3\s+Eleven v4\s+1345\s+kie\s+api\.v1\.jobs\.createTask\s+elevenlabs\/text-to-speech-v4\s+0\.000056 USD\/character/m
     );
     expect(table).toMatch(
-      /^3\s+Eleven v4\s+1341\s+machgen\s+api\.v0\.generate\s+Eleven-v4\s+0\.00008 USD\/character/m
+      /^3\s+Eleven v4\s+1345\s+machgen\s+api\.v0\.generate\s+Eleven-v4\s+0\.00008 USD\/character/m
     );
     expect(table).toMatch(
-      /^3\s+Eleven v4\s+1341\s+wavespeed\s+api\.v3\.elevenlabs\.elevenV4\s+-\s+0\.00008 USD\/character/m
+      /^3\s+Eleven v4\s+1345\s+wavespeed\s+api\.v3\.elevenlabs\.elevenV4\s+-\s+0\.00008 USD\/character/m
     );
     expect(table).toMatch(
-      /^9\s+Gemini 3\.8 Flash TTS\s+1287\s+fal\s+google\.gemini3p8FlashTts\s+-\s+0\.000045 USD\/character/m
+      /^10\s+Gemini 3\.8 Flash TTS\s+1289\s+fal\s+google\.gemini3p8FlashTts\s+-\s+0\.000045 USD\/character/m
     );
     expect(table).toMatch(
-      /^9\s+Gemini 3\.8 Flash TTS\s+1287\s+kie\s+api\.v1\.jobs\.createTask\s+google\/gemini-3-8-flash-tts\s+-\s+yes$/m
+      /^10\s+Gemini 3\.8 Flash TTS\s+1289\s+kie\s+api\.v1\.jobs\.createTask\s+google\/gemini-3-8-flash-tts\s+-\s+yes$/m
     );
     expect(table).toMatch(
-      /^9\s+Gemini 3\.8 Flash TTS\s+1287\s+google\s+v1\.projects\.locations\.global\.publishers\.google\.models\.generateContent\s+gemini-3\.8-flash-tts\s+-\s+no$/m
+      /^10\s+Gemini 3\.8 Flash TTS\s+1289\s+google\s+v1\.projects\.locations\.global\.publishers\.google\.models\.generateContent\s+gemini-3\.8-flash-tts\s+-\s+no$/m
     );
     expect(table).toMatch(
-      /^9\s+Gemini 3\.8 Flash TTS\s+1287\s+wavespeed\s+api\.v3\.google\.gemini3p8Flash\.textToSpeech\s+-\s+0\.00005 USD\/character/m
+      /^10\s+Gemini 3\.8 Flash TTS\s+1289\s+wavespeed\s+api\.v3\.google\.gemini3p8Flash\.textToSpeech\s+-\s+0\.00005 USD\/character/m
     );
     expect(table).not.toContain("Fish Audio Drama 3");
     expect(table).toContain(
-      "not yet in apicity: MOSS-TTS-2.0-Pro-Preview, StepAudio 3 TTS, Simba 3.5, Sonic 3.6, Lightning V3.1 Pro (Oct 2026)"
+      "not yet in apicity: Mistral Voxtral 3.1 TTS, MOSS-TTS-2.0-Pro-Preview, StepAudio 3 TTS, Simba 3.5, Sonic 3.6"
     );
 
     const json = capture();
@@ -950,7 +933,7 @@ describe("apicity frontier", () => {
       expect.objectContaining({
         rank: 1,
         model: "Qwen-Audio-3.1-TTS-Plus",
-        elo: 1359,
+        elo: 1365,
         provider: "alibaba",
         dotPath: "api.v1.services.audio.tts.speechSynthesizer",
         modelId: "qwen-audio-3.1-tts-plus",
@@ -965,7 +948,7 @@ describe("apicity frontier", () => {
       expect.objectContaining({
         rank: 1,
         model: "Qwen-Audio-3.1-TTS-Plus",
-        elo: 1359,
+        elo: 1365,
         provider: "fal",
         dotPath: "alibaba.qwenAudio3p1Tts.plus",
         price: expect.objectContaining({
@@ -979,7 +962,7 @@ describe("apicity frontier", () => {
       expect.objectContaining({
         rank: 2,
         model: "Eleven v4 Turbo",
-        elo: 1346,
+        elo: 1347,
         provider: "fal",
         dotPath: "elevenlabs.tts.elevenV4Turbo",
         price: expect.objectContaining({
@@ -993,7 +976,7 @@ describe("apicity frontier", () => {
       expect.objectContaining({
         rank: 2,
         model: "Eleven v4 Turbo",
-        elo: 1346,
+        elo: 1347,
         provider: "elevenlabs",
         dotPath: "v1.textToSpeech",
         modelId: "eleven_v4_turbo",
@@ -1008,7 +991,7 @@ describe("apicity frontier", () => {
       expect.objectContaining({
         rank: 2,
         model: "Eleven v4 Turbo",
-        elo: 1346,
+        elo: 1347,
         provider: "kie",
         dotPath: "api.v1.jobs.createTask",
         modelId: "elevenlabs/text-to-speech-v4-turbo",
@@ -1023,7 +1006,7 @@ describe("apicity frontier", () => {
       expect.objectContaining({
         rank: 2,
         model: "Eleven v4 Turbo",
-        elo: 1346,
+        elo: 1347,
         provider: "wavespeed",
         dotPath: "api.v3.elevenlabs.elevenV4Turbo",
         price: expect.objectContaining({
@@ -1035,7 +1018,7 @@ describe("apicity frontier", () => {
     );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 4,
+        rank: 5,
         model: "Fish Audio S3 Pro",
         elo: 1340,
         provider: "machgen",
@@ -1052,7 +1035,7 @@ describe("apicity frontier", () => {
       expect.objectContaining({
         rank: 3,
         model: "Eleven v4",
-        elo: 1341,
+        elo: 1345,
         provider: "elevenlabs",
         dotPath: "v1.textToSpeech",
         modelId: "eleven_v4",
@@ -1067,7 +1050,7 @@ describe("apicity frontier", () => {
       expect.objectContaining({
         rank: 3,
         model: "Eleven v4",
-        elo: 1341,
+        elo: 1345,
         provider: "kie",
         dotPath: "api.v1.jobs.createTask",
         modelId: "elevenlabs/text-to-speech-v4",
@@ -1082,7 +1065,7 @@ describe("apicity frontier", () => {
       expect.objectContaining({
         rank: 3,
         model: "Eleven v4",
-        elo: 1341,
+        elo: 1345,
         provider: "wavespeed",
         dotPath: "api.v3.elevenlabs.elevenV4",
         price: expect.objectContaining({
@@ -1094,9 +1077,9 @@ describe("apicity frontier", () => {
     );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 9,
+        rank: 10,
         model: "Gemini 3.8 Flash TTS",
-        elo: 1287,
+        elo: 1289,
         provider: "kie",
         dotPath: "api.v1.jobs.createTask",
         modelId: "google/gemini-3-8-flash-tts",
@@ -1105,9 +1088,9 @@ describe("apicity frontier", () => {
     );
     expect(envelope.data).toContainEqual(
       expect.objectContaining({
-        rank: 9,
+        rank: 10,
         model: "Gemini 3.8 Flash TTS",
-        elo: 1287,
+        elo: 1289,
         provider: "wavespeed",
         dotPath: "api.v3.google.gemini3p8Flash.textToSpeech",
         price: expect.objectContaining({
@@ -1143,26 +1126,26 @@ describe("apicity frontier", () => {
       /^rank\s+model\s+elo\s+provider\s+dotPath\s+modelId\s+price\s+configured$/
     );
     expect(table).toMatch(
-      /^3\s+Qwen-Audio-3\.1-TTS-Plus\s+1217\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-3\.1-tts-plus\s+0\.00003 USD\/character/m
+      /^4\s+Qwen-Audio-3\.1-TTS-Plus\s+1217\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-3\.1-tts-plus\s+0\.00003 USD\/character/m
     );
     expect(table).toMatch(
-      /^5\s+HeyGen Voice\s+1189\s+fal\s+heygen\.heygenVoice\s+-\s+0\.00003 USD\/character/m
+      /^6\s+HeyGen Voice\s+1189\s+fal\s+heygen\.heygenVoice\s+-\s+0\.00003 USD\/character/m
     );
     expect(table).toMatch(
-      /^5\s+HeyGen Voice\s+1189\s+wavespeed\s+api\.v3\.heygen\.voice\s+-\s+0\.000035 USD\/character/m
+      /^6\s+HeyGen Voice\s+1189\s+wavespeed\s+api\.v3\.heygen\.voice\s+-\s+0\.000035 USD\/character/m
     );
     expect(table).toMatch(
-      /^6\s+HeyGen Voice Turbo\s+1189\s+fal\s+heygen\.heygenVoice\.turbo\s+-\s+0\.000004 USD\/character/m
+      /^7\s+HeyGen Voice Turbo\s+1189\s+fal\s+heygen\.heygenVoice\.turbo\s+-\s+0\.000004 USD\/character/m
     );
     expect(table).toMatch(
-      /^6\s+HeyGen Voice Turbo\s+1189\s+wavespeed\s+api\.v3\.heygen\.voice\.turbo\s+-\s+0\.000005 USD\/character/m
+      /^7\s+HeyGen Voice Turbo\s+1189\s+wavespeed\s+api\.v3\.heygen\.voice\.turbo\s+-\s+0\.000005 USD\/character/m
     );
     expect(table).toMatch(
-      /^7\s+Qwen-Audio-3\.1-TTS-Flash\s+1188\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-3\.1-tts-flash\s+-/m
+      /^3\s+Qwen-Audio-3\.1-TTS-Flash\s+1223\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-3\.1-tts-flash\s+-/m
     );
     expect(table).not.toContain("Eleven v4");
     expect(table).toContain(
-      "not yet in apicity: QwenAudio4-TTS-Preview, MOSS-TTS-2.0-Pro-Preview, Seed TTS 3.0, Simba 3.5, Fish Audio S3 Pro, Sonic 3.6"
+      "not yet in apicity: QwenAudio4-TTS-Preview, MOSS-TTS-2.0-Pro-Preview, Seed TTS 3.0, Simba 3.5, Fish Audio S3 Pro, Mistral Voxtral 3.1 TTS"
     );
 
     const canonicalJson = capture();
@@ -1199,12 +1182,12 @@ describe("apicity frontier", () => {
     expect(envelope.ok).toBe(true);
     expect(envelope.data).toHaveLength(6);
     expect(envelope.data.map((row) => row.model)).toEqual([
+      "Qwen-Audio-3.1-TTS-Flash",
       "Qwen-Audio-3.1-TTS-Plus",
       "HeyGen Voice",
       "HeyGen Voice",
       "HeyGen Voice Turbo",
       "HeyGen Voice Turbo",
-      "Qwen-Audio-3.1-TTS-Flash",
     ]);
     for (const row of envelope.data) {
       expect(row.metric).toBe("elo");
@@ -1213,6 +1196,15 @@ describe("apicity frontier", () => {
     }
     expect(envelope.data[0]).toMatchObject({
       rank: 3,
+      model: "Qwen-Audio-3.1-TTS-Flash",
+      elo: 1223,
+      provider: "alibaba",
+      dotPath: "api.v1.services.audio.tts.speechSynthesizer",
+      modelId: "qwen-audio-3.1-tts-flash",
+      price: null,
+    });
+    expect(envelope.data[1]).toMatchObject({
+      rank: 4,
       model: "Qwen-Audio-3.1-TTS-Plus",
       elo: 1217,
       provider: "alibaba",
@@ -1224,8 +1216,8 @@ describe("apicity frontier", () => {
         max: 0.00003,
       }),
     });
-    expect(envelope.data[1]).toMatchObject({
-      rank: 5,
+    expect(envelope.data[2]).toMatchObject({
+      rank: 6,
       model: "HeyGen Voice",
       elo: 1189,
       provider: "fal",
@@ -1236,8 +1228,8 @@ describe("apicity frontier", () => {
         max: 0.00003,
       }),
     });
-    expect(envelope.data[2]).toMatchObject({
-      rank: 5,
+    expect(envelope.data[3]).toMatchObject({
+      rank: 6,
       model: "HeyGen Voice",
       elo: 1189,
       provider: "wavespeed",
@@ -1248,8 +1240,8 @@ describe("apicity frontier", () => {
         max: 0.000035,
       }),
     });
-    expect(envelope.data[3]).toMatchObject({
-      rank: 6,
+    expect(envelope.data[4]).toMatchObject({
+      rank: 7,
       model: "HeyGen Voice Turbo",
       elo: 1189,
       provider: "fal",
@@ -1260,8 +1252,8 @@ describe("apicity frontier", () => {
         max: 0.000004,
       }),
     });
-    expect(envelope.data[4]).toMatchObject({
-      rank: 6,
+    expect(envelope.data[5]).toMatchObject({
+      rank: 7,
       model: "HeyGen Voice Turbo",
       elo: 1189,
       provider: "wavespeed",
@@ -1271,15 +1263,6 @@ describe("apicity frontier", () => {
         min: 0.000005,
         max: 0.000005,
       }),
-    });
-    expect(envelope.data[5]).toMatchObject({
-      rank: 7,
-      model: "Qwen-Audio-3.1-TTS-Flash",
-      elo: 1188,
-      provider: "alibaba",
-      dotPath: "api.v1.services.audio.tts.speechSynthesizer",
-      modelId: "qwen-audio-3.1-tts-flash",
-      price: null,
     });
   });
 

@@ -222,6 +222,7 @@
       "note": "WaveSpeed serves Quality and Fast on one endpoint. Pass mode=\"fast\" for Fast; omitting mode selects Quality."
     }
   ],
+  "Muse Image 2": [],
   "FLUX 3.1 Image (Quality)": [
     {
       "provider": "fal",
@@ -233,40 +234,6 @@
       "dotPath": "api.v3.blackForestLabs.flux3p1Image.textToImage",
       "pricingKey": "black-forest-labs/flux-3.1-image/text-to-image",
       "note": "WaveSpeed serves Quality and Fast on one endpoint. Omit mode or pass mode=\"quality\" for Quality."
-    }
-  ],
-  "Kling Image 4.0": [
-    {
-      "provider": "fal",
-      "dotPath": "kling.v4.textToImage",
-      "pricingKey": "kling/v4/text-to-image"
-    },
-    {
-      "provider": "kie",
-      "dotPath": "api.v1.jobs.createTask",
-      "modelId": "kling-4-0/image"
-    },
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.kwaivgi.klingImageV4p0.textToImage",
-      "pricingKey": "kwaivgi/kling-image-v4.0/text-to-image"
-    },
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.kwaivgi.klingImageV4p0.imageSet",
-      "pricingKey": "kwaivgi/kling-image-v4.0/image-set",
-      "note": "Generates a coordinated set of 2–10 images with up to 10 optional references."
-    },
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.kwaivgi.klingImageV4p0.longImage",
-      "pricingKey": "kwaivgi/kling-image-v4.0/long-image",
-      "note": "Creates a tall webpage design from a text brief at 1K or 2K width."
-    },
-    {
-      "provider": "nunchux",
-      "dotPath": "v2.klingai.imageGeneration.klingImage4p0",
-      "pricingKey": "klingai/image-generation/kling-image-4.0"
     }
   ]
 }

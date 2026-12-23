@@ -1,14 +1,14 @@
 {
   "leaderboardId": "AA-Image-T2I v2.1",
   "sourceUrl": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
-  "capturedOn": "2026-12-18",
+  "capturedOn": "2026-12-23",
   "methodology": "Models are ranked using an Elo rating system derived from blind comparisons judged by our validated private evaluators.",
   "entries": [
     {
       "rank": 1,
       "model": "GPT Image 2.6 Sunburst (max)",
       "creator": "OpenAI",
-      "elo": 1266
+      "elo": 1265
     },
     {
       "rank": 2,
@@ -26,7 +26,7 @@
       "rank": 4,
       "model": "GPT Image 2.5 Flare (max)",
       "creator": "OpenAI",
-      "elo": 1213
+      "elo": 1214
     },
     {
       "rank": 5,
@@ -44,7 +44,7 @@
       "rank": 7,
       "model": "GPT Image 2 (high)",
       "creator": "OpenAI",
-      "elo": 1198
+      "elo": 1199
     },
     {
       "rank": 8,
@@ -54,15 +54,15 @@
     },
     {
       "rank": 9,
-      "model": "FLUX 3.1 Image (Quality)",
-      "creator": "Black Forest Labs",
-      "elo": 1182
+      "model": "Muse Image 2",
+      "creator": "Meta",
+      "elo": 1185
     },
     {
       "rank": 10,
-      "model": "Kling Image 4.0",
-      "creator": "KlingAI",
-      "elo": 1177
+      "model": "FLUX 3.1 Image (Quality)",
+      "creator": "Black Forest Labs",
+      "elo": 1182
     }
   ]
 }

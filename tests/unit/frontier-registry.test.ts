@@ -55,6 +55,7 @@ import {
   GOOGLE_TTS_MODELS,
   GoogleBidiGenerateContentSetupMessageSchema,
   GoogleGenerateContentRequestSchema,
+  GoogleInteractionCreateRequestSchema,
   GoogleLiveModelSchema,
   googleLiveModelName,
 } from "@apicity/google";
@@ -1356,6 +1357,25 @@ function liveRegistry() {
     }
     if (type === "music-vocal" || type === "music-instrumental") {
       if (entry.modelId === undefined) return false;
+      // https://docs.cloud.google.com/gemini/platform/models/lyria/lyria-3
+      // (read 2026-12-24): the Interactions call also lists text and video
+      // models, so only its Lyria ids belong on the music boards.
+      if (
+        entry.provider === "google" &&
+        entry.dotPath === "v1.projects.locations.global.interactions"
+      ) {
+        return (
+          entry.modelId.startsWith("lyria-") &&
+          (GOOGLE_INTERACTION_MODELS as readonly string[]).includes(
+            entry.modelId
+          ) &&
+          GoogleInteractionCreateRequestSchema.safeParse({
+            model: entry.modelId,
+            store: false,
+            input: "frontier",
+          }).success
+        );
+      }
       if (
         entry.provider === "kie" &&
         entry.dotPath === "api.v1.jobs.createTask"
@@ -3320,16 +3340,33 @@ describe("frontier music snapshots", () => {
       },
     ]);
 
-    // google lists lyria-3-pro-preview on its interactions call, but no
-    // PRICING.google key prices it, so Lyria 3 Pro maps via fal and wavespeed.
+    // google serves Lyria 3 Pro on its Interactions call as a modelId, at a
+    // flat $0.08 per song.
     expect(GOOGLE_INTERACTION_MODELS).toContain("lyria-3-pro-preview");
-    expect(() =>
-      frontierPrice({
-        provider: "google",
-        dotPath: "v1.projects.locations.global.interactions",
-        modelId: "lyria-3-pro-preview",
-      })
-    ).toThrow("is not in PRICING");
+    const GOOGLE_LYRIA_3_PRO = {
+      provider: "google",
+      dotPath: "v1.projects.locations.global.interactions",
+      modelId: "lyria-3-pro-preview",
+    };
+    expect(frontierPrice(GOOGLE_LYRIA_3_PRO)).toEqual({
+      unit: "generations",
+      min: 0.08,
+      max: 0.08,
+      url: "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+      asOf: "2026-12-24",
+    });
+    // A listed video model and an unlisted Lyria id both stay off the board.
+    for (const modelId of ["gemini-omni-1.2-flash", "lyria-3-ultra"]) {
+      expect(
+        resolutionProblems(
+          "music-vocal",
+          { "Lyria 3 Pro": [{ ...GOOGLE_LYRIA_3_PRO, modelId }] },
+          liveRegistry()
+        )
+      ).toEqual([
+        `"Lyria 3 Pro"[0] google v1.projects.locations.global.interactions model ${modelId} is not in the google music-vocal model registry`,
+      ]);
+    }
     const lyria3Pro = resolveEndpointFn(
       fal,
       "POST",
@@ -3380,6 +3417,10 @@ describe("frontier music snapshots", () => {
         note: "Prompt only: describe the vocals and lyrics in the prompt; there is no lyrics field.",
       },
       {
+        ...GOOGLE_LYRIA_3_PRO,
+        note: "Requires OAuth2 Bearer auth (oauthToken) and store: false; describe the vocals and lyrics in the prompt.",
+      },
+      {
         ...WS_LYRIA_3_PRO,
         note: "Optional reference image; describe the vocals and lyrics in the prompt (there is no lyrics field). One track per run at a flat price.",
       },
@@ -3390,6 +3431,10 @@ describe("frontier music snapshots", () => {
         dotPath: "falAi.lyria3.pro",
         pricingKey: "fal-ai/lyria3/pro",
         note: "No instrumental switch: ask for no vocals in the prompt.",
+      },
+      {
+        ...GOOGLE_LYRIA_3_PRO,
+        note: "Requires OAuth2 Bearer auth (oauthToken) and store: false; ask for no vocals in the prompt (there is no instrumental switch).",
       },
       {
         ...WS_LYRIA_3_PRO,
@@ -4650,8 +4695,9 @@ describe("frontier generated registry", () => {
     );
     expect(musicSection).toContain("| 0.1 USD/generation, 0.1 USD/generation ");
     expect(musicSection).toContain(
-      "| 0.08 USD/generation, 0.08 USD/generation "
+      "| 0.08 USD/generation, 0.08 USD/generation, 0.08 USD/generation "
     );
+    expect(musicSection).toContain("google `lyria-3-pro-preview`");
     expect(musicSection).toContain("elevenlabs `music_v2_5`");
     expect(musicSection).toContain("fal `elevenlabs.music.v2p5`");
     expect(musicSection).toContain("elevenlabs `music_v1`");

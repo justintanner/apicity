@@ -3055,6 +3055,12 @@ export const FRONTIER = {
             note: "Prompt only: describe the vocals and lyrics in the prompt; there is no lyrics field.",
           },
           {
+            provider: "google",
+            dotPath: "v1.projects.locations.global.interactions",
+            modelId: "lyria-3-pro-preview",
+            note: "Requires OAuth2 Bearer auth (oauthToken) and store: false; describe the vocals and lyrics in the prompt.",
+          },
+          {
             provider: "wavespeed",
             dotPath: "api.v3.google.lyria3Pro.music",
             pricingKey: "google/lyria-3-pro/music",
@@ -3188,6 +3194,12 @@ export const FRONTIER = {
             dotPath: "falAi.lyria3.pro",
             pricingKey: "fal-ai/lyria3/pro",
             note: "No instrumental switch: ask for no vocals in the prompt.",
+          },
+          {
+            provider: "google",
+            dotPath: "v1.projects.locations.global.interactions",
+            modelId: "lyria-3-pro-preview",
+            note: "Requires OAuth2 Bearer auth (oauthToken) and store: false; ask for no vocals in the prompt (there is no instrumental switch).",
           },
           {
             provider: "wavespeed",

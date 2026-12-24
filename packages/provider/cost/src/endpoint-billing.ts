@@ -4047,10 +4047,10 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "tokens",
       reason:
-        "Vertex Interactions API (global, OAuth2); bills per token by modality (including Gemini Omni 1.2/1.1 video output tokens)",
+        "Vertex Interactions API (global, OAuth2); bills per token by modality (including Gemini Omni 1.2/1.1 video output tokens), except Lyria 3, which bills a flat price per song",
       source: {
         url: "https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing",
-        asOf: "2026-11-22",
+        asOf: "2026-12-24",
       },
     },
     ["POST v1.projects.locations.global.interactions"]

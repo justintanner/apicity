@@ -693,6 +693,8 @@ export const MODEL_SLUGS = {
     "gemini-3.5-transcribe-live": "gemini3p5transcribelive",
     // Speech-to-speech conversation on the same Live API WebSocket.
     "gemini-3.8-live": "gemini3p8live",
+    // Full-song music generation on the global Vertex Interactions API.
+    "lyria-3-pro-preview": "lyria3pro",
   },
 
   alibaba: {
@@ -2087,6 +2089,7 @@ export const MODEL_DISPLAY = {
     "gemini-transcribe-live-1": "Gemini Transcribe Live 1",
     "gemini-3.5-transcribe-live": "Gemini 3.5 Transcribe Live",
     "gemini-3.8-live": "Gemini 3.8 Live",
+    "lyria-3-pro-preview": "Lyria 3 Pro",
   },
 
   alibaba: {

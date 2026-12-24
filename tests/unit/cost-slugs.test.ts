@@ -1680,6 +1680,9 @@ describe("fal display-only names (ac-j3d6ki.6)", () => {
     expect(modelDisplay("google", "gemini-omni-1.1-flash-preview")).toBe(
       "Gemini Omni 1.1 Flash"
     );
+    // The same model as fal-ai/lyria3/pro and WaveSpeed's google/lyria-3-pro.
+    expect(modelSlug("google", "lyria-3-pro-preview")).toBe("lyria3pro");
+    expect(modelDisplay("google", "lyria-3-pro-preview")).toBe("Lyria 3 Pro");
     expect(modelSlug("google", "gemini-transcribe-1")).toBe(
       "geminitranscribe1"
     );

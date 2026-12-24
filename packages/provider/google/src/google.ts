@@ -67,6 +67,11 @@ function formatErrorMessage(status: number, body: unknown): string {
   return `Google API error: ${status}`;
 }
 
+// Lyria calls without this header came back "completed" with no steps and no
+// audio; a later call with it returned the song. Probably Vertex otherwise
+// answers Lyria in the retired `outputs` schema, which v1 does not return.
+const LYRIA_INTERACTION_HEADERS = { "Api-Revision": "2026-05-20" };
+
 // Google surfaces a machine-readable status string (e.g. RESOURCE_EXHAUSTED)
 // under `error.status` on generateContent, or a string `error.code` (e.g.
 // "not_found", "invalid_request") on the Vertex Interactions API; carry it
@@ -566,7 +571,12 @@ export function createGoogle(opts: GoogleOptions): GoogleProvider {
               return oauthTransport.postJson<GoogleInteractionResponse>(
                 `/projects/${encodeURIComponent(project)}/locations/global/interactions`,
                 parsed,
-                { signal }
+                {
+                  signal,
+                  headers: parsed.model?.startsWith("lyria-")
+                    ? LYRIA_INTERACTION_HEADERS
+                    : undefined,
+                }
               );
             },
             {

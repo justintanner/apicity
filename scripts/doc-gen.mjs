@@ -856,7 +856,12 @@ export const ENDPOINT_NOTES = new Map([
       "and `gemini-omni-1.1-flash-preview` (3-10 s, $17.50/1M video-out tokens)",
       "at `360p`, `720p`, `1080p`, or `4k` across `16:9`/`9:16` with inline or",
       "GCS URI delivery, alongside $1.50/1M input and $9.00/1M text/reasoning",
-      "output tokens.",
+      "output tokens. Also serves `lyria-3-pro-preview` (full songs up to 184 s,",
+      "$0.08 each) and `lyria-3-clip-preview` (30 s clips) with `store: false`:",
+      "the MP3 is the base64 `data` of the `audio` part in `steps[].content[]`,",
+      "after text parts with the lyrics or structure and a caption. Lyria",
+      "requests carry `Api-Revision: 2026-05-20`; calls without it came",
+      "back `completed` with no `steps`.",
     ].join(" "),
   ],
   [

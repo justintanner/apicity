@@ -778,11 +778,18 @@ const OPENED_MODEL_FIELDS = [
   {
     triage: "TRI-005",
     label: "VeoGenerateRequestSchema.model",
-    listed: ["veo3", "veo3_fast", "veo3_lite"],
-    aliases: ["veo4_fast"],
-    // BR-3 kie's Veo grammar is underscored, so the hyphenated `veo3-fast` and
-    // googleflow's dotted `veo-3.1-fast` are both typos here; BR-4 `gpt-4o`.
-    rejected: ["veo3-fast", "veo-3.1-fast", "veo", "gpt-4o"],
+    listed: ["veo3_lite"],
+    aliases: ["veo4_fast", "veo3_fast_2", "veo30"],
+    // The exact retired ids match the grammar but must fail along with
+    // typos, dotted Google Flow ids and unrelated models.
+    rejected: [
+      "veo3",
+      "veo3_fast",
+      "veo3-fast",
+      "veo-3.1-fast",
+      "veo",
+      "gpt-4o",
+    ],
     parse: (model: unknown): ModelParseOutcome =>
       modelOutcome(
         VeoGenerateRequestSchema.safeParse({
@@ -878,32 +885,43 @@ describe.each(OPENED_MODEL_FIELDS)(
   }
 );
 
-// TRI-008. `fast | quality | lite` is a rendering-tier vocabulary, not a
-// model registry — the counterexample class .claude/CLAUDE.md names alongside
-// `quality` and SimpleFunctionsModelSchema. BR-5: opening the sibling Veo
-// generate field must not loosen this one, directly or through a shared alias.
-// `lite` joined on 2026-12-10, when it became the only tier KIE serves.
+it("excludes retired Veo ids from the alias pattern in `apicity describe`", () => {
+  const branches = modelBranches(zodToJsonSchema(VeoGenerateRequestSchema));
+  const alias = new RegExp(String(branches[1].pattern));
+  expect(alias.test("veo3")).toBe(false);
+  expect(alias.test("veo3_fast")).toBe(false);
+  expect(alias.test("veo4_fast")).toBe(true);
+});
+
+// TRI-008. Only Lite remains. The open generation aliases must never
+// be accepted as extension tiers.
 describe("TRI-008 VeoExtendRequestSchema.model stays a closed set", () => {
   const extendBase = { taskId: "task-123", prompt: "extend the video" };
 
-  it.each(["fast", "quality", "lite"])(
-    "accepts the listed tier %s",
-    (model) => {
-      const result = VeoExtendRequestSchema.safeParse({ ...extendBase, model });
-      expect(result.success).toBe(true);
-    }
-  );
+  it("accepts lite", () => {
+    const result = VeoExtendRequestSchema.safeParse({
+      ...extendBase,
+      model: "lite",
+    });
+    expect(result.success).toBe(true);
+  });
 
-  it.each(["veo3", "veo3_fast", "veo3_lite", "veo4_fast", "medium", "invalid"])(
-    "still rejects %j",
-    (model) => {
-      const outcome = modelOutcome(
-        VeoExtendRequestSchema.safeParse({ ...extendBase, model })
-      );
-      expect(outcome.success).toBe(false);
-      expect(outcome.flagsModel).toBe(true);
-    }
-  );
+  it.each([
+    "fast",
+    "quality",
+    "veo3",
+    "veo3_fast",
+    "veo3_lite",
+    "veo4_fast",
+    "medium",
+    "invalid",
+  ])("rejects %j", (model) => {
+    const outcome = modelOutcome(
+      VeoExtendRequestSchema.safeParse({ ...extendBase, model })
+    );
+    expect(outcome.success).toBe(false);
+    expect(outcome.flagsModel).toBe(true);
+  });
 });
 
 // ---------------------------------------------------------------------------

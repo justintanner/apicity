@@ -30,7 +30,7 @@ import type { InstantiatedProvider } from "../../packages/cli/src/providers";
 
 const DOT_PATH = "api.v1.jobs.createTask";
 const SECRET = "shared-paygate-secret";
-const REQUEST = { model: "veo3", prompt: "a cat", aspectRatio: "16:9" };
+const REQUEST = { model: "veo3_lite", prompt: "a cat", aspectRatio: "16:9" };
 
 interface Capture {
   writer: CliWriter;

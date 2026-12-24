@@ -80,7 +80,7 @@ describe("consumed-OTP ledger across CLI runs", () => {
     const ledgerDir = join(home, "ledger");
 
     // 1. Registry row (`kie api.v1.jobs.createTask`) with the real createKie factory and fake fetch.
-    const kieBody = { model: "veo3", prompt: "cat", aspectRatio: "16:9" };
+    const kieBody = { model: "veo3_lite", prompt: "cat", aspectRatio: "16:9" };
     const kieFile = join(home, "kie.json");
     writeFileSync(kieFile, JSON.stringify(kieBody));
     let kieFetchCalls = 0;

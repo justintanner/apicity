@@ -28,46 +28,8 @@ export const veoGenerateEndpointAssociation = Object.freeze({
 //   - "opt" = schema exposes an audio toggle (sound / generate_audio /
 //     audio_setting) → caller chooses on or off per request
 export const lineup = [
-  // Veo 3.1 bills per VIDEO, not per second: every duration column below
-  // prints the same number for a given (tier × resolution) cell. The matrix is
-  // fully selector-addressable because the veo generate schema carries
-  // top-level `resolution`, so each page cell gets its own row.
-  {
-    ...veoGenerateEndpointAssociation,
-    label: "veo3 quality 720p",
-    payload: { model: "veo3", prompt: "x", resolution: "720p" },
-    audio: "yes",
-  },
-  {
-    ...veoGenerateEndpointAssociation,
-    label: "veo3 quality 1080p",
-    payload: { model: "veo3", prompt: "x", resolution: "1080p" },
-    audio: "yes",
-  },
-  {
-    ...veoGenerateEndpointAssociation,
-    label: "veo3 quality 4k",
-    payload: { model: "veo3", prompt: "x", resolution: "4k" },
-    audio: "yes",
-  },
-  {
-    ...veoGenerateEndpointAssociation,
-    label: "veo3-fast 720p",
-    payload: { model: "veo3_fast", prompt: "x", resolution: "720p" },
-    audio: "yes",
-  },
-  {
-    ...veoGenerateEndpointAssociation,
-    label: "veo3-fast 1080p",
-    payload: { model: "veo3_fast", prompt: "x", resolution: "1080p" },
-    audio: "yes",
-  },
-  {
-    ...veoGenerateEndpointAssociation,
-    label: "veo3-fast 4k",
-    payload: { model: "veo3_fast", prompt: "x", resolution: "4k" },
-    audio: "yes",
-  },
+  // Veo 3.1 Lite bills per video at the requested resolution, so each
+  // duration column shows the same price.
   {
     ...veoGenerateEndpointAssociation,
     label: "veo3-lite 720p",

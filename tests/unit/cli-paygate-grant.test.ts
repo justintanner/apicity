@@ -600,7 +600,7 @@ describe("end-to-end provider grants via runEndpoint", () => {
     const home = sandbox();
     const secret = join(home, "paygate.secret");
     writeFileSync(secret, `${SECRET}\n`);
-    const kieBody = { model: "veo3", prompt: "cat", aspectRatio: "16:9" };
+    const kieBody = { model: "veo3_lite", prompt: "cat", aspectRatio: "16:9" };
     const bodyFile = join(home, "kie.json");
     writeFileSync(bodyFile, JSON.stringify(kieBody));
     const grantDir = join(home, "grants");

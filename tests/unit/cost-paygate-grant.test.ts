@@ -211,7 +211,7 @@ describe("cost paygate provider grants", () => {
   });
 
   it("keeps OTPs and grants cryptographically and syntactically distinct", async () => {
-    const request = { model: "veo3", prompt: "cat" };
+    const request = { model: "veo3_lite", prompt: "cat" };
     const otp = mintOtp(SECRET, {
       provider: "kie",
       method: "POST",

@@ -285,9 +285,9 @@ describe("Kie pricing reconciliation", () => {
     expect(inventory.models).toHaveLength(203);
     expect(inventory.descriptors).toHaveLength(203);
     expect(inventory.guards).toHaveLength(203);
-    expect(inventory.pricingKeys).toHaveLength(271);
-    expect(inventory.slugKeys).toHaveLength(273);
-    expect(inventory.displayKeys).toHaveLength(273);
+    expect(inventory.pricingKeys).toHaveLength(269);
+    expect(inventory.slugKeys).toHaveLength(271);
+    expect(inventory.displayKeys).toHaveLength(271);
     expect(inventory.endpoints).toHaveLength(81);
     expect(
       inventory.endpoints.filter((entry) => entry.method === "POST")
@@ -412,9 +412,9 @@ describe("Kie pricing reconciliation", () => {
       rows: 483,
       models: 203,
       endpoints: 81,
-      pricingKeys: 271,
-      slugs: 273,
-      displays: 273,
+      pricingKeys: 269,
+      slugs: 271,
+      displays: 271,
       zeroUnclassifiedRows: true,
       zeroUnclassifiedApiCityKeys: true,
     });
@@ -429,7 +429,7 @@ describe("Kie pricing reconciliation", () => {
     );
 
     expect(manifest.apiCity.schemaWithoutPricing).toHaveLength(4);
-    expect(manifest.apiCity.pricingOnly).toHaveLength(72);
+    expect(manifest.apiCity.pricingOnly).toHaveLength(70);
     expect(manifest.inventory.baseline).toEqual({
       models: 127,
       pricingKeys: 135,
@@ -441,11 +441,11 @@ describe("Kie pricing reconciliation", () => {
     });
     expect(manifest.inventory.final).toEqual({
       models: 203,
-      pricingKeys: 271,
-      slugKeys: 273,
-      displayKeys: 273,
+      pricingKeys: 269,
+      slugKeys: 271,
+      displayKeys: 271,
       schemaWithoutPricing: 4,
-      pricingOnly: 72,
+      pricingOnly: 70,
       endpoints: 81,
     });
     expect(implemented.length).toBeGreaterThan(0);
@@ -880,6 +880,18 @@ describe("Kie pricing reconciliation", () => {
       return matches[0];
     };
 
+    const retiredVeo = rowsMatching(/^google veo 3\.1,.*\b(fast|quality)\b/i);
+    expect(retiredVeo).toHaveLength(17);
+    for (const row of retiredVeo) {
+      expect(row).toMatchObject({
+        disposition: "upstream-unmappable",
+        mappedApiCityKeys: [],
+        technicalBlocker: expect.stringContaining(
+          "retired Veo 3.1 Fast and Quality on 2026-12-09"
+        ),
+      });
+    }
+
     const grok1080 = rowMatching(/^grok-imagine, image-to-video, 1080p$/i);
     expect(grok1080).toMatchObject({
       disposition: "upstream-unmappable",
@@ -1084,8 +1096,6 @@ describe("Kie pricing reconciliation", () => {
   it("uses explicit operation mappings before family names and rejects query conflicts", async () => {
     const manifest = generatedManifest;
     const expected = [
-      ["Google veo 3.1, Extend, Quality", "veo/extend"],
-      ["Google veo 3.1, Extend, Fast", "veo/extend"],
       ["Google veo 3.1, Extend, Lite", "veo/extend"],
       ["Google veo 3.1, Get 1080P Video", "veo/get-1080p-video"],
       ["google imagen4, text-to-image, Fast", "google/imagen4-fast"],
@@ -1331,8 +1341,8 @@ describe("Kie pricing reconciliation", () => {
 
   it("rejects mutated operation mappings and unsupported memberships without hand-waving", async () => {
     const mutations = [
-      ["Google veo 3.1, Extend, Quality", "veo3"],
-      ["Google veo 3.1, Get 1080P Video", "veo3"],
+      ["Google veo 3.1, Extend, Lite", "veo3_lite"],
+      ["Google veo 3.1, Get 1080P Video", "veo3_lite"],
       ["google imagen4, text-to-image, Fast", "google/imagen4"],
       ["Suno, Generate Persona", "suno/generate"],
     ] as const;
@@ -1446,11 +1456,11 @@ describe("Kie pricing reconciliation", () => {
     expect(markdown).toContain("## Runtime Variant Coverage");
     expect(markdown).toContain("| Schema model IDs | 127 | 203 |");
     expect(markdown).toContain("| Documented endpoints | 71 | 81 |");
-    expect(markdown).toContain("| Runtime pricing keys | 135 | 271 |");
+    expect(markdown).toContain("| Runtime pricing keys | 135 | 269 |");
     expect(markdown).toContain("| Schema-without-pricing inventory | 23 | 4 |");
-    expect(markdown).toContain("| Pricing-only inventory | 31 | 72 |");
-    expect(markdown).toContain("| Slug keys | 137 | 273 |");
-    expect(markdown).toContain("| Display keys | 137 | 273 |");
+    expect(markdown).toContain("| Pricing-only inventory | 31 | 70 |");
+    expect(markdown).toContain("| Slug keys | 137 | 271 |");
+    expect(markdown).toContain("| Display keys | 137 | 271 |");
     expect(markdown).toContain("Zero unclassified raw rows");
     expect(markdown).toContain("Zero unclassified ApiCity keys");
   });

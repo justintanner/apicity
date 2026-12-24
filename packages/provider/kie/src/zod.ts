@@ -10362,20 +10362,14 @@ const CreateTaskEnvelopeSchema = z.object({
 // Sub-provider schemas: Veo
 // ---------------------------------------------------------------------------
 
-// kie ships new Veo point releases behind this endpoint before the enum
-// catches up, so the enum below is unioned with an alias escape hatch. kie's
-// Veo grammar is *underscored*: `veo<major>` followed by optional lowercase
-// variant segments joined by `_`, e.g. veo3, veo3_fast, veo4_fast. That is a
-// different grammar from googleflow's dotted `veo-3.1-fast`, so this alias is
-// deliberately not a reuse of GoogleFlowVeoModelAliasSchema. An unnarrowed
-// string hatch would accept the hyphenated typo `veo3-fast` and even
-// `gpt-4o`; anything that is not an underscored kie Veo id must be added to
-// the enum explicitly.
+// Keep future KIE aliases such as veo4_fast open. The two retired ids also
+// match the alias grammar, so exclude them in the pattern itself to keep
+// Zod and the JSON Schema in `apicity describe` in sync.
 const KieVeoModelAliasSchema = z
   .string()
   .regex(
-    /^veo\d+(?:_[a-z0-9]+)*$/,
-    "Expected a listed model or an underscored kie Veo alias (e.g. veo4_fast)"
+    /^(?!veo3(?:_fast)?$)veo\d+(?:_[a-z0-9]+)*$/,
+    "Expected veo3_lite or an underscored KIE Veo alias (e.g. veo4_fast). KIE retired veo3 and veo3_fast on 2026-12-09. Use veo3_lite."
   );
 
 // Closed quality/length vocabs: upstream documents a fixed set of resolution
@@ -10389,16 +10383,12 @@ export const VeoDurationSchema = z.union([
 
 export const VeoGenerateRequestSchema = z.object({
   prompt: z.string().min(1),
-  // KIE retired veo3 and veo3_fast on 2026-12-09 (docs: "veo3_fast and veo3
-  // are no longer available as of 2026-12-09; please use veo3_lite."). They
-  // stay listed so existing callers and recordings keep validating; removing
-  // them is a Breaking change for a minor release.
   model: z
-    .enum(["veo3", "veo3_fast", "veo3_lite"])
+    .enum(["veo3_lite"])
     .or(KieVeoModelAliasSchema)
     .optional()
     .describe(
-      "Veo 3.1 tier. KIE serves only `veo3_lite` (its default when omitted) since 2026-12-09: `veo3` (Quality) and `veo3_fast` were retired that day."
+      "Use `veo3_lite` (the default) for Veo 3.1. KIE retired `veo3` and `veo3_fast` on 2026-12-09."
     ),
   aspectRatio: z.enum(["16:9", "9:16", "Auto"]).optional(),
   generationType: z
@@ -10423,20 +10413,12 @@ export const VeoGenerateRequestSchema = z.object({
 export const VeoExtendRequestSchema = z.object({
   taskId: z.string().min(1),
   prompt: z.string().min(1),
-  // Deliberately closed: `fast | quality | lite` is a rendering-tier
-  // vocabulary, not a model registry — the same counterexample class
-  // .claude/CLAUDE.md names alongside `quality` and SimpleFunctionsModelSchema.
-  // Upstream does not ship new tiers on its own cadence, so no alias hatch
-  // belongs here; a new tier is an explicit enum addition (`lite`, 2026-12-10).
-  // KIE retired `fast` and `quality` on 2026-12-09: the route answers them
-  // with code 505 "fast and quality are no longer available. Please use
-  // lite." They stay listed so existing callers keep validating; removing
-  // them is a Breaking change for a minor release.
+  // Extension tiers form a closed set. Generation aliases do not apply here.
   model: z
-    .enum(["fast", "quality", "lite"])
+    .enum(["lite"])
     .optional()
     .describe(
-      'Extension tier. KIE serves only `lite` (its default when omitted) since 2026-12-09: `fast` and `quality` were retired that day and are refused with code 505 "fast and quality are no longer available. Please use lite."'
+      "Use `lite` (the default) for extensions. KIE retired `fast` and `quality` on 2026-12-09 and rejects both with code 505."
     ),
   seeds: z.number().optional(),
   watermark: z.string().optional(),
@@ -10558,7 +10540,7 @@ export type VeoSuccessFlag = z.infer<typeof VeoSuccessFlagSchema>;
 export type VeoRecordInfoResult = z.infer<typeof VeoRecordInfoResultSchema>;
 export type VeoRecordInfoData = z.infer<typeof VeoRecordInfoDataSchema>;
 export type VeoRecordInfoResponse = z.infer<typeof VeoRecordInfoResponseSchema>;
-export type VeoModel = "veo3" | "veo3_fast" | "veo3_lite";
+export type VeoModel = "veo3_lite";
 export type VeoGenerationType =
   | "TEXT_2_VIDEO"
   | "REFERENCE_2_VIDEO"

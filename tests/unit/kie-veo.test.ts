@@ -47,7 +47,7 @@ describe("KIE Veo provider", () => {
     it("should validate valid generate payload", () => {
       const payload = {
         prompt: "A cat playing piano",
-        model: "veo3",
+        model: "veo3_lite",
         aspectRatio: "16:9",
       };
 
@@ -66,7 +66,7 @@ describe("KIE Veo provider", () => {
 
     it("should reject payload without required prompt", () => {
       const payload = {
-        model: "veo3",
+        model: "veo3_lite",
       };
 
       const result = VeoGenerateRequestSchema.safeParse(payload);
@@ -75,6 +75,19 @@ describe("KIE Veo provider", () => {
         true
       );
     });
+
+    it.each(["veo3", "veo3_fast"])(
+      "directs callers of retired %s to Lite",
+      (model) => {
+        const result = VeoGenerateRequestSchema.safeParse({
+          prompt: "Test",
+          model,
+        });
+        expect(result.error?.issues).toMatchObject([
+          { path: ["model"], message: expect.stringContaining("veo3_lite") },
+        ]);
+      }
+    );
 
     it("should reject invalid model enum", () => {
       const payload = {
@@ -118,7 +131,7 @@ describe("KIE Veo provider", () => {
     it("should validate with all optional fields", () => {
       const payload = {
         prompt: "A dog running",
-        model: "veo3_fast",
+        model: "veo3_lite",
         aspectRatio: "9:16",
         generationType: "TEXT_2_VIDEO",
         imageUrls: ["https://example.com/image1.jpg"],
@@ -212,11 +225,20 @@ describe("KIE Veo provider", () => {
       const payload = {
         taskId: "task-123",
         prompt: "Extend",
-        model: "quality",
+        model: "lite",
       };
 
       const result = VeoExtendRequestSchema.safeParse(payload);
       expect(result.success).toBe(true);
+    });
+
+    it.each(["fast", "quality"])("rejects the retired %s tier", (model) => {
+      const result = VeoExtendRequestSchema.safeParse({
+        taskId: "task-123",
+        prompt: "Extend",
+        model,
+      });
+      expect(result.error?.issues).toMatchObject([{ path: ["model"] }]);
     });
 
     it("should reject invalid model option", () => {

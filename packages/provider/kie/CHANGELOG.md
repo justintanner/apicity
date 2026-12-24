@@ -235,6 +235,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- **Breaking:** `VeoModel` now names only `veo3_lite`. `VeoGenerateRequestSchema` rejects `veo3` and `veo3_fast`, and `VeoExtendRequest` and its schema drop `fast` and `quality`. KIE retired these tiers on 2026-12-09. Use `veo3_lite` for generation and `lite` for extension. (ac-tyv0bv)
+
 - **Breaking:** `post.api.v1.mj.generate` and `get.api.v1.mj.recordInfo`,
   because KIE withdrew Midjourney. On 2026-11-12 both docs pages
   (`mj-api/generate-mj-image` and `mj-api/get-mj-task-details`) and their

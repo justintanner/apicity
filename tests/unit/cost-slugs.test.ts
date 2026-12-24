@@ -545,8 +545,6 @@ describe("MODEL_SLUGS", () => {
       "minimax-h3/reference-to-video": "mmh3",
       "omnihuman-1-5": "oh1p5",
       "volcengine/video-to-video-lip-sync": "vlipsync",
-      veo3: "veo3",
-      veo3_fast: "veo3f",
       "nano-banana": "nb",
       "nano-banana-2": "nb2",
       "nano-banana-pro": "nbp",
@@ -702,13 +700,15 @@ describe("modelSlug", () => {
     expect(modelSlug("xai", "grok-code-fast-1")).toBe("grokbuild01");
   });
 
-  it("returns correct slug for kie veo3", () => {
-    expect(modelSlug("kie", "veo3")).toBe("veo3");
-  });
-
-  it("returns correct slug for kie veo3_fast", () => {
-    expect(modelSlug("kie", "veo3_fast")).toBe("veo3f");
-  });
+  it.each(["veo3", "veo3_fast"] as const)(
+    "rejects retired KIE model %s",
+    (model) => {
+      expect(() =>
+        // @ts-expect-error — retired ids are absent from the model union
+        modelSlug("kie", model)
+      ).toThrow(`No slug registered for kie/${model}`);
+    }
+  );
 
   it("returns shared slug for kie Kling 3.0 Turbo variants", () => {
     expect(modelSlug("kie", "kling/v3-turbo-image-to-video")).toBe("kling3t");
@@ -1051,8 +1051,6 @@ describe("MODEL_DISPLAY", () => {
       "minimax-h3/reference-to-video": "MiniMax H3",
       "omnihuman-1-5": "OmniHuman 1.5",
       "volcengine/video-to-video-lip-sync": "Volcengine Lip Sync",
-      veo3: "Veo 3",
-      veo3_fast: "Veo 3 Fast",
       "suno/generate": "Suno",
     });
   });
@@ -1151,9 +1149,15 @@ describe("modelDisplay", () => {
     );
   });
 
-  it("returns correct display for kie veo3", () => {
-    expect(modelDisplay("kie", "veo3")).toBe("Veo 3");
-  });
+  it.each(["veo3", "veo3_fast"] as const)(
+    "rejects retired KIE model %s",
+    (model) => {
+      expect(() =>
+        // @ts-expect-error — retired ids are absent from the model union
+        modelDisplay("kie", model)
+      ).toThrow(`No display name registered for kie/${model}`);
+    }
+  );
 
   it("returns correct display for alibaba qwen3.6-plus and wan3.0 video", () => {
     expect(modelDisplay("alibaba", "qwen3.6-plus")).toBe("Qwen 3.6 Plus");

@@ -379,11 +379,14 @@ On `xai`, top-level `payload.duration` _is_ the real wire field
 then `costHints.durationSeconds`; only `v1/videos/edits`, which has no
 `duration` in its schema, reaches the hint.
 
+KIE bills `veo3_lite` per video at the requested resolution. Set `model` to
+`veo3_lite` for a generation estimate. For `veo/extend`, set `model` to
+`lite` or omit it. Neither estimate needs `costHints.durationSeconds`.
+
 ### Endpoints that need it
 
 | Provider     | Pricing key                                   | Length follows                           |
 | ------------ | --------------------------------------------- | ---------------------------------------- |
-| `kie`        | `veo3` / `veo3_fast`                          | model-fixed clip                         |
 | `kie`        | `happyhorse/video-edit`                       | source `video_url`, billed on both sides |
 | `kie`        | `kling-3.0/motion-control`                    | motion video                             |
 | `kie`        | `omnihuman-1-5`                               | driving audio                            |

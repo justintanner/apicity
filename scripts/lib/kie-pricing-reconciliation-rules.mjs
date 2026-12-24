@@ -1071,10 +1071,6 @@ export const EXPLICIT_OPERATION_MAPPINGS = Object.freeze([
     patterns: [/wan 2\.2,\s*image-to-video/i],
   },
   {
-    key: "veo3_fast",
-    patterns: [/google veo 3\.1.*(?:text-to-video|image-to-video).*fast-/i],
-  },
-  {
     key: "veo3_lite",
     patterns: [/google veo 3\.1.*(?:text-to-video|image-to-video).*lite-/i],
   },
@@ -1117,14 +1113,6 @@ export const EXPLICIT_OPERATION_MAPPINGS = Object.freeze([
   {
     key: "veo3_lite",
     patterns: [/google veo 3\.1.*reference-to-video.*lite/i],
-  },
-  {
-    key: "veo3_fast",
-    patterns: [/google veo 3\.1.*reference-to-video.*fast/i],
-  },
-  {
-    key: "veo3",
-    patterns: [/google veo 3\.1.*reference-to-video.*quality/i],
   },
   {
     key: "google/imagen4-fast",
@@ -1177,8 +1165,6 @@ const FAMILY_MAPPING_RULES = Object.freeze([
   [/google veo 3\.1.*get 1080/i, "veo/get-1080p-video"],
   [/google veo 3\.1.*get 4k/i, "veo/get-4k-video"],
   [/google veo 3\.1.*lite/i, "veo3_lite"],
-  [/google veo 3\.1.*fast/i, "veo3_fast"],
-  [/google veo 3\.1.*quality/i, "veo3"],
   [/gemini-omni-video/i, "gemini-omni-video"],
   [/^runway,/i, "runway/generate"],
   [/4o image/i, "gpt4o-image/generate"],
@@ -2035,6 +2021,17 @@ export const CACHED_INPUT_CLAUSE =
 // the rule, check:kie-feed-drift prints that notice. It never fails the check,
 // so a row KIE drops or renames cannot turn a release red on its own.
 const KNOWN_FALSE_MAPPING_RULES = Object.freeze([
+  {
+    // Retain the frozen rows without comparing them to live rates. If a
+    // tier returns, check:kie-feed-drift prints the reason under NOT COMPARED.
+    family: "veo-3-1-fast-quality-retired",
+    matches: (description) =>
+      /^google veo 3\.1,\s*(?:(?:text|image|reference)-to-video,\s*(?:fast|quality)-|extend,\s*(?:fast|quality)\s*$)/i.test(
+        description
+      ),
+    message:
+      'KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say "please use veo3_lite" and /api/v1/veo/extend returns code 505, "fast and quality are no longer available. Please use lite." Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again.',
+  },
   {
     family: "topaz-image-upscale",
     matches: (description) => /Topaz Image Upscaler/i.test(description),

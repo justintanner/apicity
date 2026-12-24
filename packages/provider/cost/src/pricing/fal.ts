@@ -1658,54 +1658,6 @@ const FLUX_3P1_FAST_REFERENCE_VIDEO_RATES: Record<string, number> = {
   "2160p": 0.42,
 };
 
-// GPT Image 1.5 prices per image on a quality × size grid. `quality`
-// defaults to "high"; the generation endpoint defaults `image_size` to
-// 1024x1024 while the edit endpoint defaults it to "auto", which has no
-// fixed row — an omitted or "auto" size on edit surfaces as a warning
-// instead of a guessed square rate. The prompt-dependent token components
-// (text in $0.005/1k, text out $0.010/1k, image in $0.008/1k on edit) are
-// excluded from the static per-image estimate, which warns that it is a floor:
-// the response reports no token counts, and the model's reasoning tokens depend
-// on the prompt. gpt-image-1-5_4206709809 (low, 1024x1024) billed 0.02 units at
-// $1 against the $0.009 image rate. Its edit twin, with an input image and
-// another prompt, also billed 0.02, so the header may round to a cent, and
-// these two calls cannot price the tokens.
-const GPT_IMAGE_1P5_RATES: Record<string, number> = {
-  "low|1024x1024": 0.009,
-  "low|1536x1024": 0.013,
-  "low|1024x1536": 0.013,
-  "medium|1024x1024": 0.034,
-  "medium|1536x1024": 0.05,
-  "medium|1024x1536": 0.051,
-  "high|1024x1024": 0.133,
-  "high|1536x1024": 0.199,
-  "high|1024x1536": 0.2,
-};
-
-const gptImagePerImage = (
-  endpointId: string,
-  defaultSize: string
-): ModelPricing => ({
-  kind: "perUnit",
-  unit: "images",
-  units: imageCount,
-  select: [
-    {
-      name: "quality",
-      pick: (p) => asString(p.quality) ?? "high",
-    },
-    {
-      name: "image_size",
-      pick: (p) => asString(p.image_size) ?? defaultSize,
-    },
-  ],
-  rates: GPT_IMAGE_1P5_RATES,
-  warn: () => [
-    `fal '${endpointId}': prices the image output only; text tokens, and an edit's input image tokens, bill on top, so this estimate is a floor`,
-  ],
-  source: source(endpointId, learningPass1AsOf),
-});
-
 // Endpoints whose fal pricing is genuinely dynamic — the price is not
 // derivable from the request payload at estimate time, so they are
 // deliberately absent from the table below (and from MODEL_SLUGS.fal, which
@@ -2242,7 +2194,6 @@ export const FAL_DYNAMIC_PRICING_ENDPOINTS = [
   "bytedance/seedream/v5/pro/layerize",
   "bytedance/seedream/v5/pro/text-to-image",
   "fal-ai/flux-2-flex",
-  "fal-ai/flux-3-action/so101",
   "fal-ai/heygen/avatar3/digital-twin",
   "fal-ai/heygen/avatar4/digital-twin",
   "fal-ai/heygen/avatar4/image-to-video",
@@ -2254,12 +2205,8 @@ export const FAL_DYNAMIC_PRICING_ENDPOINTS = [
   "fal-ai/heygen/v3/lipsync/precision",
   "fal-ai/heygen/v3/lipsync/speed",
   "fal-ai/heygen/v3/video-agent",
-  "fal-ai/kandinsky6-lite/image-to-video",
-  "fal-ai/kandinsky6-lite/text-to-video",
   "fal-ai/kandinsky6-pro/image-to-video",
   "fal-ai/kandinsky6-pro/text-to-video",
-  "fal-ai/kandinsky6-vsr",
-  "fal-ai/kandinsky6-vsr/lite",
   "google/gemini-omni-flash",
   "google/gemini-omni-flash/edit",
   "google/gemini-omni-flash/image-to-video",
@@ -2291,8 +2238,6 @@ export const FAL_DYNAMIC_PRICING_ENDPOINTS = [
   "luma/agent/ray/v3.2/reframe",
   "luma/agent/ray/v3.2/text-to-video",
   "meshy/v7/image-to-3d",
-  "microsoft/mai-image-2.5-pro",
-  "microsoft/mai-image-2.5-pro/edit",
   "microsoft/mai-image-2.7/edit",
   "microsoft/mai-image-2.7/flash/edit",
   "microsoft/mai-image-2.7/flash/text-to-image",
@@ -2677,22 +2622,6 @@ export const FAL_DYNAMIC_BILLED_UNITS = {
   "fal-ai/kandinsky6-pro/image-to-video": {
     unit: "units at $1.40, one unit being a 50-step 5-second 480p video",
     why: "the bill follows compute, not the card's step and upscale points (an 8-step call billed 0.1756 units where the card's $0.25 implies 0.1786)",
-  },
-  "fal-ai/kandinsky6-lite/text-to-video": {
-    unit: "units at $0.16, one unit being a 10-step 5-second 480p video",
-    why: "the bill follows compute, not the card's step and upscale points (a 4-step call billed 0.5011 units where the card's $0.08 implies 0.5)",
-  },
-  "fal-ai/kandinsky6-lite/image-to-video": {
-    unit: "units at $0.17, one unit being a 10-step 5-second 480p video",
-    why: "the bill follows compute, not the card's step and upscale points (a 4-step call billed 0.5011 units where the card's $0.085 implies 0.5)",
-  },
-  "fal-ai/kandinsky6-vsr": {
-    unit: "output megapixels times output frames at $0.00036",
-    why: "the output size follows the input clip times upscale_factor, and the model sets the frame count (a 96-frame input came back with 89 frames)",
-  },
-  "fal-ai/kandinsky6-vsr/lite": {
-    unit: "units at $0.00036, which the card calls output megapixels times output frames",
-    why: "the output size follows the input clip and the model sets the frame count, and a recorded call billed 124.1384 units for an output of 147.64 megapixel-frames",
   },
   "mirelo-ai/sfx2.0/video-to-video": {
     unit: "output seconds times samples, $0.01 per second until 2026-12-13 and $0.015 from 2026-12-14",
@@ -3692,48 +3621,6 @@ export const fal: Record<string, ModelPricing> = {
     rates: { "": 0.3 },
     source: source("meshy/v6-lite/retexture", "2026-10-16"),
   },
-  // Requested seconds at $0.08, fixed 768p with audio. The five-second
-  // recording billed 8 units at $0.05; usage confirmed the card's $0.40.
-  "minimax/h3-max/styles/16bit-pixel": perSecond(
-    "minimax/h3-max/styles/16bit-pixel",
-    0.08,
-    numericSeconds(5),
-    "2026-10-16"
-  ),
-  // Requested seconds at $0.08, fixed 768p with audio. The five-second
-  // recording billed 8 units at $0.05; usage confirmed the card's $0.40.
-  "minimax/h3-max/styles/hand-drawn": perSecond(
-    "minimax/h3-max/styles/hand-drawn",
-    0.08,
-    numericSeconds(5),
-    "2026-10-16"
-  ),
-  // Requested seconds at $0.08, fixed 768p with audio. The five-second
-  // recording billed 8 units at $0.05; usage confirmed the card's $0.40.
-  "minimax/h3-max/styles/low-poly": perSecond(
-    "minimax/h3-max/styles/low-poly",
-    0.08,
-    numericSeconds(5),
-    "2026-10-16"
-  ),
-  // Requested seconds at $0.08, fixed 768p with audio. The five-second
-  // recording billed 8 units at $0.05; usage confirmed the card's $0.40.
-  "minimax/h3-max/styles/retro-toon-70s": perSecond(
-    "minimax/h3-max/styles/retro-toon-70s",
-    0.08,
-    numericSeconds(5),
-    "2026-10-16"
-  ),
-  // Bills each requested second at $0.08: the output is fixed at 768p with
-  // audio, and duration runs 5 to 15 seconds (default 5). fal counts the
-  // charge in units of $0.05: the recorded 5 s call billed 8 units, $0.40,
-  // the card's price, though the returned clip ran 5.18 s.
-  "minimax/h3-max/styles/vhs": perSecond(
-    "minimax/h3-max/styles/vhs",
-    0.08,
-    numericSeconds(5),
-    "2026-10-16"
-  ),
   // Bills each second of the INPUT audio at the resolution tier (default
   // 720p): $0.06 at 720p and $0.09 at 1080p, rounded up to whole seconds
   // with a 10-second minimum and a 6-minute maximum. The request carries the
@@ -4075,28 +3962,6 @@ export const fal: Record<string, ModelPricing> = {
     ],
     rates: { "5s": 0.72, "10s": 1.44 },
     source: source("luma/agent/ray/v3.2/video-to-video", "2026-10-08"),
-  },
-
-  // Cosmos 3 Super text-to-image bills $0.04 per image.
-  // num_images defaults to 1. The recorded call billed
-  // x-fal-billable-units 1, one image, so the charge is $0.04.
-  // Prompt expansion adds $0.02 per request. Agentic generation
-  // bills every candidate, which the card does not count, so
-  // that flag warns instead of guessing. Both flags default
-  // to false.
-  "nvidia/cosmos-3-super/text-to-image": {
-    kind: "perUnit",
-    unit: "images",
-    units: (p) => {
-      // Agentic mode bills every candidate. The card does not publish
-      // how many images that loop renders, so the estimate warns.
-      if (p.enable_agentic_generation === true) return undefined;
-      return asNumber(p.num_images) ?? 1;
-    },
-    select: [],
-    rates: { "": 0.04 },
-    extra: (p) => (p.enable_prompt_expansion === true ? 0.02 : 0),
-    source: source("nvidia/cosmos-3-super/text-to-image", "2026-10-08"),
   },
 
   // Cosmos 3 Super image-to-video bills $0.05 per generated
@@ -5107,13 +4972,6 @@ export const fal: Record<string, ModelPricing> = {
     "fal-ai/qwen-image-edit",
     0.03,
     megapixelAsOf
-  ),
-
-  // Image — GPT Image 1.5 (per image on a quality × size grid)
-  "fal-ai/gpt-image-1.5": gptImagePerImage("fal-ai/gpt-image-1.5", "1024x1024"),
-  "fal-ai/gpt-image-1.5/edit": gptImagePerImage(
-    "fal-ai/gpt-image-1.5/edit",
-    "auto"
   ),
 
   // Video — FLUX 3 (Black Forest Labs), resolution-tiered per output second

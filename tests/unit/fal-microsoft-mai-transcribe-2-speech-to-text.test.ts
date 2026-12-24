@@ -30,7 +30,6 @@ describe("Microsoft MAI-Transcribe-2 speech-to-text contract", () => {
     const provider = createFal({ apiKey: "test-key" });
     const { microsoft } = provider.run;
     expect(Object.keys(microsoft).sort()).toEqual([
-      "maiImage2p5Pro",
       "maiImage2p7",
       "maiTranscribe2",
     ]);

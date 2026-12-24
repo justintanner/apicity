@@ -3049,8 +3049,6 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       "POST alibaba.happyHorse.imageToVideo",
       "POST alibaba.happyHorse.videoEdit",
       "POST blackforestlabs.flux3.klein.base.trainer",
-      "POST gptImage1p5",
-      "POST gptImage1p5.edit",
       "POST ideogram.v4p5",
       "POST ideogram.v4p5.edit",
       "POST ideogram.vector.imageToVector",
@@ -3138,11 +3136,6 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       "POST minimax.h3.textToVideo.lora",
       "POST minimax.h3Max.cameraControls",
       "POST minimax.h3Max.imageToVideo",
-      "POST minimax.h3Max.styles.handDrawn",
-      "POST minimax.h3Max.styles.lowPoly",
-      "POST minimax.h3Max.styles.retroToon70s",
-      "POST minimax.h3Max.styles.sixteenBitPixel",
-      "POST minimax.h3Max.styles.vhs",
       "POST minimax.h3Max.textToVideo",
       "POST minimax.h3MaxTurbo.extendVideo",
       "POST minimax.h3MaxTurbo.imageToVideo",
@@ -3244,12 +3237,8 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       "POST geminiOmniFlash.edit",
       "POST geminiOmniFlash.imageToVideo",
       "POST geminiOmniFlash.referenceToVideo",
-      "POST kandinsky6Lite.imageToVideo",
-      "POST kandinsky6Lite.textToVideo",
       "POST kandinsky6Pro.imageToVideo",
       "POST kandinsky6Pro.textToVideo",
-      "POST kandinsky6Vsr",
-      "POST kandinsky6Vsr.lite",
       "POST lightricks.ltx2p5.imageToVideo.fast",
       "POST lightricks.ltx2p5.imageToVideo.pro",
       "POST microsoft.maiImage2p7.edit",
@@ -3383,7 +3372,6 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       "POST nanoBanana2.textToImage",
       "POST nanoBananaPro.edit",
       "POST nanoBananaPro.textToImage",
-      "POST nvidia.cosmos3Super.textToImage",
       "POST recraft.v4p1.flash.textToImage",
       "POST virtualTryOn",
       "POST wan.v2p7.edit",
@@ -3489,20 +3477,6 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "fal",
     {
       kind: "metered",
-      unit: "compute seconds",
-      reason:
-        "fal dynamic list: priced after the call from x-fal-billable-units",
-      source: {
-        url: "https://api.fal.ai/v1/models/pricing",
-        asOf: "2026-11-04",
-      },
-    },
-    ["POST flux3Action.so101"]
-  ),
-  ...rows(
-    "fal",
-    {
-      kind: "metered",
       unit: "generations",
       source: {
         url: "https://api.fal.ai/v1/models/pricing",
@@ -3566,20 +3540,6 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       },
     },
     ["POST meshy.v7.imageTo3d"]
-  ),
-  ...rows(
-    "fal",
-    {
-      kind: "metered",
-      unit: "credits",
-      reason:
-        "fal dynamic list: priced after the call from x-fal-billable-units",
-      source: {
-        url: "https://api.fal.ai/v1/models/pricing",
-        asOf: "2026-11-04",
-      },
-    },
-    ["POST microsoft.maiImage2p5Pro", "POST microsoft.maiImage2p5Pro.edit"]
   ),
   ...rows(
     "fal",

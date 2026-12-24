@@ -686,15 +686,13 @@ describe("fal edit/image pricing estimates", () => {
     "xai/grok-imagine-image/edit",
     "fal-ai/hunyuan-image/v3/instruct/edit",
     "fal-ai/qwen-image-edit",
-    "fal-ai/gpt-image-1.5",
-    "fal-ai/gpt-image-1.5/edit",
     "xai/grok-imagine-image/v2.0/edit",
     "xai/grok-imagine-image/v2.0/text-to-image",
   ];
 
   it("covers every REQ-002 endpoint statically or on the dynamic list", () => {
     const dynamic: readonly string[] = FAL_DYNAMIC_PRICING_ENDPOINTS;
-    expect(REQ_002_ENDPOINTS).toHaveLength(17);
+    expect(REQ_002_ENDPOINTS).toHaveLength(15);
     for (const endpoint of REQ_002_ENDPOINTS) {
       const priced = endpoint in falPricing;
       const isDynamic = dynamic.includes(endpoint);
@@ -815,33 +813,6 @@ describe("fal edit/image pricing estimates", () => {
     }
   });
 
-  it("selects gpt-image-1.5 rates on the quality × size grid", () => {
-    // fal defaults quality to high and generation image_size to 1024x1024.
-    expect(estimate("fal-ai/gpt-image-1.5").usd).toBe(0.133);
-    expect(
-      estimate("fal-ai/gpt-image-1.5", {
-        quality: "low",
-        image_size: "1536x1024",
-      }).usd
-    ).toBe(0.013);
-    expect(
-      estimate("fal-ai/gpt-image-1.5", {
-        quality: "medium",
-        image_size: "1024x1536",
-      }).usd
-    ).toBe(0.051);
-    expect(estimate("fal-ai/gpt-image-1.5", { num_images: 2 }).usd).toBeCloseTo(
-      0.266,
-      10
-    );
-    expect(
-      estimate("fal-ai/gpt-image-1.5/edit", {
-        quality: "low",
-        image_size: "1024x1024",
-      }).usd
-    ).toBe(0.009);
-  });
-
   it("keeps every dynamic-priced endpoint out of both registries", () => {
     // alibaba/qwen-image-3/text-to-image and its /edit sibling are
     // compute-second-metered — the model page states 1K/2K tier rates but
@@ -929,7 +900,6 @@ describe("fal edit/image pricing estimates", () => {
       "bytedance/seedream/v5/pro/layerize",
       "bytedance/seedream/v5/pro/text-to-image",
       "fal-ai/flux-2-flex",
-      "fal-ai/flux-3-action/so101",
       "fal-ai/heygen/avatar3/digital-twin",
       "fal-ai/heygen/avatar4/digital-twin",
       "fal-ai/heygen/avatar4/image-to-video",
@@ -941,12 +911,8 @@ describe("fal edit/image pricing estimates", () => {
       "fal-ai/heygen/v3/lipsync/precision",
       "fal-ai/heygen/v3/lipsync/speed",
       "fal-ai/heygen/v3/video-agent",
-      "fal-ai/kandinsky6-lite/image-to-video",
-      "fal-ai/kandinsky6-lite/text-to-video",
       "fal-ai/kandinsky6-pro/image-to-video",
       "fal-ai/kandinsky6-pro/text-to-video",
-      "fal-ai/kandinsky6-vsr",
-      "fal-ai/kandinsky6-vsr/lite",
       "google/gemini-omni-flash",
       "google/gemini-omni-flash/edit",
       "google/gemini-omni-flash/image-to-video",
@@ -978,8 +944,6 @@ describe("fal edit/image pricing estimates", () => {
       "luma/agent/ray/v3.2/reframe",
       "luma/agent/ray/v3.2/text-to-video",
       "meshy/v7/image-to-3d",
-      "microsoft/mai-image-2.5-pro",
-      "microsoft/mai-image-2.5-pro/edit",
       "microsoft/mai-image-2.7/edit",
       "microsoft/mai-image-2.7/flash/edit",
       "microsoft/mai-image-2.7/flash/text-to-image",

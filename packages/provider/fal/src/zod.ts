@@ -13939,12 +13939,50 @@ export type FalNanoBanana3TextToImageParsedRequest = z.output<
   typeof FalNanoBanana3TextToImageRequestSchema
 >;
 
+// The ImageSize component publishes only 0 < side <= 14142 (default 512).
+// NanoBanana3EditInput.image_size adds x-fal area and aspect-ratio bounds
+// (262144..4194304 pixels, 1:8..8:1), matching the field description.
+const FalNanoBanana3EditImageSizeSchema = z
+  .object({
+    width: z
+      .number()
+      .int()
+      .gt(0)
+      .max(14142)
+      .default(512)
+      .describe("The width of the generated image."),
+    height: z
+      .number()
+      .int()
+      .gt(0)
+      .max(14142)
+      .default(512)
+      .describe("The height of the generated image."),
+  })
+  .refine(
+    ({ width, height }) => {
+      const area = width * height;
+      return (
+        area >= 262144 &&
+        area <= 4194304 &&
+        width <= 8 * height &&
+        height <= 8 * width
+      );
+    },
+    {
+      message:
+        "image_size must have total area between 262144 (512x512) and 4194304 (2048x2048) pixels and aspect ratio between 1:8 and 8:1.",
+    }
+  );
+
 // Pinned to the live queue OpenAPI read on 2026-12-09
-// (sha256 598bab0c493171e710f28a7de9bd8839ac19936f4ccd02bb971f3c92476e715e). Field order follows x-fal-order-properties.
-// Free 422 probes the same day confirmed the prompt, num_images, resolution
-// and background validators. The three refinements below restate documented
-// rules that fal's field validation did not report, so they are documented,
-// not probe-confirmed.
+// (sha256 598bab0c493171e710f28a7de9bd8839ac19936f4ccd02bb971f3c92476e715e)
+// and updated with image_size from the 2026-12-23 re-read
+// (sha256 f9630b83c28aacd797fe1325acde55a07156ea959fa641c650822d3dc8d80904).
+// Field order follows x-fal-order-properties. Free 422 probes on 2026-12-09
+// confirmed the prompt, num_images, resolution and background validators. The
+// four refinements below restate documented rules (including image_size/mask_url
+// mutual exclusion) that are documented rather than probe-confirmed.
 // Docs: https://fal.ai/models/google/nano-banana-3/edit/api
 export const FalNanoBanana3EditRequestSchema = z
   .object({
@@ -14024,6 +14062,23 @@ export const FalNanoBanana3EditRequestSchema = z
       .describe(
         "The resolution of the image to generate. Tiers are by pixel area, so 8K at 16:9 is 10880x6120."
       ),
+    image_size: z
+      .union([
+        FalNanoBanana3EditImageSizeSchema,
+        z.enum([
+          "square_hd",
+          "square",
+          "portrait_4_3",
+          "portrait_16_9",
+          "landscape_4_3",
+          "landscape_16_9",
+        ]),
+      ])
+      .nullable()
+      .optional()
+      .describe(
+        "Exact output size in pixels, as a width and height or a preset name. Overrides resolution and aspect_ratio. The total area must be between 512x512 and 2048x2048 pixels and the aspect ratio between 1:8 and 8:1. Cannot be combined with mask_url, because masked edits always keep the dimensions of the base image."
+      ),
     mask_url: z
       .string()
       .nullable()
@@ -14086,6 +14141,11 @@ export const FalNanoBanana3EditRequestSchema = z
   .refine((value) => !value.mask_url || Boolean(value.image_urls?.length), {
     message: "mask_url needs image_urls: image_urls[0] is the base image.",
     path: ["mask_url"],
+  })
+  .refine((value) => !(value.mask_url && value.image_size != null), {
+    message:
+      "image_size cannot be combined with mask_url: masked edits keep the dimensions of the base image.",
+    path: ["image_size"],
   })
   .refine(
     (value) =>

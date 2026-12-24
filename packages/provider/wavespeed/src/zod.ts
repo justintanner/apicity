@@ -4883,18 +4883,15 @@ export const WaveSpeedKwaivgiKlingV4p0VideoExtendRequestSchema = z.object({
 
 // elevenlabs/eleven-v4-turbo, from WaveSpeed's model schema
 // (GET /center/default/api/v1/model_schema/elevenlabs/eleven-v4-turbo, read
-// 2026-12-11 and re-verified 2026-12-12). Free /api/v3/model/price quotes
-// confirmed `text` is the sole price input (1-10,000 Unicode code points,
-// $0.04 per 1,000 characters, prorated per character); empty, missing or
-// >10,000-character text returned 400, while voice_id, stability and
-// similarity are not checked by the price endpoint.
+// 2026-12-24). Free /api/v3/model/price quotes accepted 5,000 characters
+// and refused empty or missing text and 5,001 or 10,000 characters.
 export const WaveSpeedElevenlabsElevenV4TurboRequestSchema = z.object({
   text: z
     .string()
     .min(1)
-    .max(10000)
+    .max(5000)
     .describe(
-      "Text to convert to speech. Supports expressive audio tags such as [whispering] and [laughing]. Maximum 10,000 characters for this endpoint."
+      "Text to convert to speech. Supports expressive audio tags such as [whispering] and [laughing]. Maximum 5,000 characters for this endpoint."
     ),
   voice_id: z
     .string()
@@ -5029,12 +5026,8 @@ export const WaveSpeedElevenlabsScribeV3RequestSchema = z.object({
 
 // elevenlabs/eleven-v4, from WaveSpeed's model schema
 // (GET /center/default/api/v1/model_schema/elevenlabs/eleven-v4, read
-// 2026-12-12), whose request_schema is identical to eleven-v4-turbo's, so the
-// two share one field set. Free /api/v3/model/price quotes confirmed `text` is
-// the sole price input (1-10,000 Unicode code points, $0.08 per 1,000
-// characters, prorated per character); empty, missing or >10,000-character
-// text returned 400, while voice_id, stability and similarity are not checked
-// by the price endpoint.
+// 2026-12-24). The request schema matches eleven-v4-turbo's, including the
+// 5,000-character text limit, so both models share one field set.
 export const WaveSpeedElevenlabsElevenV4RequestSchema = z.object(
   WaveSpeedElevenlabsElevenV4TurboRequestSchema.shape
 );

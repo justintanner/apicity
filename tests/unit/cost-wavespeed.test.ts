@@ -2092,11 +2092,9 @@ describe("wavespeed elevenlabs/eleven-v4", () => {
     ["missing text", { voice_id: "Alicia" }],
     ["empty text", { text: "", voice_id: "Alicia" }],
     ["non-string text", { text: 42, voice_id: "Alicia" }],
-    ["10001 ASCII chars", { text: "a".repeat(10001), voice_id: "Alicia" }],
-    [
-      "10001 emoji code points",
-      { text: "😀".repeat(10001), voice_id: "Alicia" },
-    ],
+    ["5001 ASCII chars", { text: "a".repeat(5001), voice_id: "Alicia" }],
+    ["5001 emoji code points", { text: "😀".repeat(5001), voice_id: "Alicia" }],
+    ["10000 ASCII chars", { text: "a".repeat(10000), voice_id: "Alicia" }],
   ])("fails closed on %s", (_label, payload) => {
     const result = estimate(evidence.model, payload);
     expect(result.warnings).toHaveLength(1);
@@ -2168,11 +2166,9 @@ describe("wavespeed elevenlabs/eleven-v4-turbo", () => {
     ["missing text", { voice_id: "Alicia" }],
     ["empty text", { text: "", voice_id: "Alicia" }],
     ["non-string text", { text: 42, voice_id: "Alicia" }],
-    ["10001 ASCII chars", { text: "a".repeat(10001), voice_id: "Alicia" }],
-    [
-      "10001 emoji code points",
-      { text: "😀".repeat(10001), voice_id: "Alicia" },
-    ],
+    ["5001 ASCII chars", { text: "a".repeat(5001), voice_id: "Alicia" }],
+    ["5001 emoji code points", { text: "😀".repeat(5001), voice_id: "Alicia" }],
+    ["10000 ASCII chars", { text: "a".repeat(10000), voice_id: "Alicia" }],
   ])("fails closed on %s", (_label, payload) => {
     const result = estimate(evidence.model, payload);
     expect(result.warnings).toHaveLength(1);

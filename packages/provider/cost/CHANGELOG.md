@@ -432,6 +432,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Breaking:** Estimates for WaveSpeed `elevenlabs/eleven-v4` and `elevenlabs/eleven-v4-turbo` return zero USD with a warning above 5,000 Unicode code points. The previous limit was 10,000. Split longer text into requests with `Array.from(text).length <= 5000` and estimate each part separately (ac-esvnmj).
+
 - Price WaveSpeed `elevenlabs/eleven-v4` at $0.12 per 1,000 characters (up from $0.08) and `elevenlabs/eleven-v4-turbo` at $0.06 (up from $0.04), WaveSpeed's list rates since 2026-12-21. The page records, llms.txt and 26 free quotes read 2026-12-24 agree. WaveSpeed now refuses `text` over 5,000 characters, so its largest call costs $0.60 or $0.30 and both endpoints stay `expensive`; the estimator still counts up to the request schemas' 10,000 (ac-heskg3).
 
 - Scale `PRICING.fal["mureka/api/generate/song"]` units by `num_outputs` (integer 1–3, default 1; non-integer or out-of-range values fail closed) to match fal's queue OpenAPI ("Each song is billed separately", re-read 2026-12-23). Per-song rates across models and lyrics/prompt modes are unchanged ($0.03–$0.50 per song; up to $1.50 at `mureka-9.5` prompt mode with `num_outputs: 3`, confirming the `prohibitive` cost tier and metered `units` billing record). `mureka/api/generate/instrumental` stays on `FAL_DYNAMIC_PRICING_ENDPOINTS` (metered `units`, priced after the call from `x-fal-billable-units`) because its recorded `mureka-7.6` call billed 2 units ($0.015) against the card's $0.045 (ac-gs5mft).

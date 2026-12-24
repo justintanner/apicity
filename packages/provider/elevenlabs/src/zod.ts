@@ -604,7 +604,9 @@ const ElevenLabsScribeModelAliasSchema = z
     "Expected a listed model or a versioned ElevenLabs Scribe id (e.g. scribe_v3)"
   );
 
-// Multipart form: exactly one of `file` or `cloud_storage_url` is required.
+// Send exactly one source in the multipart form. Use `file` for uploads or
+// `source_url` for URLs. ElevenLabs still accepts the deprecated
+// `cloud_storage_url` field for HTTPS URLs.
 // `enable_logging` is a query-string parameter; the factory strips it from the
 // body and moves it to the URL. The string lists (`secondary_language_codes`,
 // `keyterms`, and array forms of `entity_detection` / `entity_redaction`) go
@@ -616,9 +618,28 @@ export const ElevenLabsSpeechToTextRequestSchema = z.object({
   model_id: z
     .enum(["scribe_v1", "scribe_v2", "scribe_v2_medical", "scribe_v3"])
     .or(ElevenLabsScribeModelAliasSchema),
-  file: z.custom<Blob>().optional(),
-  cloud_storage_url: z.string().url().nullable().optional(),
-  source_url: z.string().url().nullable().optional(),
+  file: z
+    .custom<Blob>()
+    .optional()
+    .describe(
+      "Audio or video Blob to transcribe. Provide exactly one source per request. Omit both URL fields when uploading a file."
+    ),
+  cloud_storage_url: z
+    .string()
+    .url()
+    .nullable()
+    .optional()
+    .describe(
+      "Deprecated HTTPS URL for the file to transcribe. Use source_url instead."
+    ),
+  source_url: z
+    .string()
+    .url()
+    .nullable()
+    .optional()
+    .describe(
+      "URL of hosted audio or video, including YouTube and TikTok links. Omit file and cloud_storage_url when using source_url."
+    ),
   language_code: z.string().nullable().optional(),
   // Supported by scribe_v3: extra ISO-639-1 / ISO-639-3 codes that may also be
   // spoken alongside `language_code`.

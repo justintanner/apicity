@@ -222,7 +222,14 @@
       "note": "WaveSpeed serves Quality and Fast on one endpoint. Pass mode=\"fast\" for Fast; omitting mode selects Quality."
     }
   ],
-  "Muse Image 2": [],
+  "Muse Image 2": [
+    {
+      "provider": "machgen",
+      "dotPath": "api.v0.generate",
+      "modelId": "Muse-Image-2.0",
+      "note": "Set model to Muse-Image-2.0 and task_type to T2I. MachGen offers it to accounts with early access; ten ratios at 1K or 2K cost the same."
+    }
+  ],
   "FLUX 3.1 Image (Quality)": [
     {
       "provider": "fal",

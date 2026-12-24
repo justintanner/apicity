@@ -79,6 +79,7 @@ describe("MachGen image settings", () => {
     // /generate contract. The 2026-11-18 fixture stays the record of the
     // models captured that day (before max_image_outputs was added on
     // 2026-12-13, pinned separately by machgen-image-n-2026-12-18.json).
+    // Muse-Image-2.0 (2026-12-23) is pinned in machgen-muse-image-2.test.ts.
     const {
       "Seedream-5.5": seedream,
       "MAI-Image-2.7": maiImage27,
@@ -100,10 +101,9 @@ describe("MachGen image settings", () => {
     });
     expect(
       Object.fromEntries(
-        Object.entries(registered).map(([model, tasks]) => [
-          model,
-          withoutMaxOutputs(tasks),
-        ])
+        Object.entries(registered)
+          .filter(([model]) => model !== "Muse-Image-2.0")
+          .map(([model, tasks]) => [model, withoutMaxOutputs(tasks)])
       )
     ).toEqual(evidence.surfaces);
     for (const [model, surfaces, file] of [
@@ -160,6 +160,7 @@ describe("MachGen image settings", () => {
       maxImageOutputs: 1,
     });
     for (const model of MACHGEN_IMAGE_MODELS) {
+      if (model === "Muse-Image-2.0") continue;
       for (const task of ["T2I", "I2I"] as const) {
         expect(
           MACHGEN_IMAGE_SURFACES[model][task].maxImageOutputs,

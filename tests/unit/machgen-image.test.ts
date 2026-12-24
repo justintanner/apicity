@@ -49,17 +49,24 @@ describe("MachGen image tasks", () => {
   it.each(MACHGEN_IMAGE_MODELS)(
     "accepts T2I and I2I for %s without video config",
     (model) => {
-      expect(parse({ model }).success).toBe(true);
+      // Every model takes this size; Muse Image 2.0 takes only listed ones.
+      const image_config = { width: 1024, height: 1024 };
+      expect(parse({ model, image_config }).success).toBe(true);
       expect(
         parse({
           model,
+          image_config,
           task_type: "I2I",
           src_image_urls: ["https://example.com/cat.jpg"],
         }).success
       ).toBe(true);
       expect(
-        parse({ model, task_type: "I2I", src_task_ids: ["previous-image"] })
-          .success
+        parse({
+          model,
+          image_config,
+          task_type: "I2I",
+          src_task_ids: ["previous-image"],
+        }).success
       ).toBe(true);
       expect(
         parse({
@@ -114,6 +121,8 @@ describe("MachGen image tasks", () => {
       // Registered 2026-12-07 from GET /api/v0/models and /generate contract.
       "MAI-Image-2.7": 5,
       "MAI-Image-2.7-Flash": 5,
+      // Registered 2026-12-23, pinned in machgen-muse-image-2.test.ts.
+      "Muse-Image-2.0": 10,
     });
     expect(Object.keys(MACHGEN_I2I_MAX_IMAGES)).toEqual([
       ...MACHGEN_IMAGE_MODELS,
@@ -305,6 +314,7 @@ describe("MachGen image tasks", () => {
           .filter(
             ([id, row]) =>
               id !== "Seedream-5.5" &&
+              id !== "Muse-Image-2.0" &&
               row.kind === "perUnit" &&
               row.unit === "images"
           )

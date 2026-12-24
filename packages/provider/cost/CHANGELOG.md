@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price MachGen `Muse-Image-2.0` text-to-image and image-to-image from the public pricebook read 2026-12-23: a flat 0.005 USD per image with no Generation Credit. MachGen's docs say the rate covers 1K and 2K and includes the source images. A request with automatic sizing or `n` above 1, which MachGen refuses, gets no estimate. Slug `musei2`, display "Muse Image 2". The frontier registry maps the `t2i` #9 row to it. A recorded 1024x1024 text-to-image billed 0.005 USD, the estimate (ac-2u3qvl).
+
 - Price fal `kling/v4.5-preview/reference-to-video` (`POST kling.v4p5Preview.referenceToVideo`, slug `kling4p5`, display `"Kling 4.5 Preview"`) from the model card and pricing API read 2026-12-23: $0.066/s at `480p` (Draft Mode) and $0.246/s at `1080p` (default), with default `duration` 10 s (integer 3–45, or `null` requiring `costHints.durationSeconds`). Record metered per-second billing and map `Kling 4.5 Preview` at `r2v` #1 (Elo 1269, restoring 10 rows) in the derived frontier `r2v` registry. The recorded 3 s `480p` Draft Mode call billed `x-fal-billable-units: 0.8049`, $0.1980054 (`0.8049 * $0.246`, matching `3 * $0.066 = $0.198`; wallet 1.627173609 → 1.429168209 USD) (ac-t11wnc).
 
 - Price MachGen `Kling-v4.5-preview` image-to-video from the same public pricebook rows as text-to-video, which have no task-type axis: 0.049 / 0.197 USD per second at 480p / 1080p, whichever frames the request sends, with no Generation Credit. The frontier registry maps the `i2v` #1 row to it. A recorded 3 s 480p clip billed 0.147 USD, the estimate (ac-roognj).

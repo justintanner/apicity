@@ -1,0 +1,481 @@
+{
+  "capturedAt": "2026-12-23",
+  "source": "22 POST https://api.machgen.ai/api/v0/generate probes built to be refused (automatic size, an edit without a source, 11 sources or an off-list size; MachGen accepted none, so nothing was billed), this account's GET /api/v0/models (model Muse-Image-2.0), the public pricebook (GET /api/v0/billing/pricebook/public), https://www.machgen.ai/pricing.txt, the museimage20 block of the web app's capability contract (https://www.machgen.ai/generate bundle) and https://www.machgen.ai/docs/rest_api/models/muse-2 (llms-full.txt), all read 2026-12-23.",
+  "wallet": {
+    "before": {
+      "balance_micros": 8001135
+    },
+    "after": {
+      "balance_micros": 8001135
+    }
+  },
+  "docs": {
+    "inputImages": "To edit or combine images, set task_type to I2I and add 1 to 10 JPEG, PNG or WebP images in src_image_urls (up to 50 MiB each).",
+    "dimensions": "The final pixel dimensions can vary. Read metadata.width and metadata.height on the completed task.",
+    "price": "The same per-image rate covers 1K and 2K and includes reference images.",
+    "access": "Accounts with early access.",
+    "pricingTxt": "Muse-Image-2.0 - from $0.005/image"
+  },
+  "contract": {
+    "modelId": "Muse-Image-2.0",
+    "private": true,
+    "pricing": "flat",
+    "i2iMaxInputImages": 10,
+    "priceIncludesInputImages": true,
+    "supportsSeed": false,
+    "supportsSafetyIdentifier": null
+  },
+  "modelList": {
+    "I2I": {
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4",
+        "5:4",
+        "4:5",
+        "3:2",
+        "2:3",
+        "21:9"
+      ],
+      "sizes": [
+        [1568, 672],
+        [1280, 720],
+        [1248, 832],
+        [1152, 864],
+        [1120, 896],
+        [1024, 1024],
+        [896, 1120],
+        [864, 1152],
+        [832, 1248],
+        [720, 1280],
+        [3136, 1344],
+        [2560, 1440],
+        [2496, 1664],
+        [2304, 1728],
+        [2240, 1792],
+        [2048, 2048],
+        [1792, 2240],
+        [1728, 2304],
+        [1664, 2496],
+        [1440, 2560]
+      ],
+      "custom_image_size": null,
+      "image_qualities": [],
+      "image_complexities": [],
+      "image_backgrounds": [],
+      "output_formats": [],
+      "default_output_format": null,
+      "supports_auto_image_size": false,
+      "supports_image_mask": false,
+      "supports_image_markup": false,
+      "image_continuation": null,
+      "max_input_images": 10,
+      "max_image_outputs": 1,
+      "max_native_images": 1
+    },
+    "T2I": {
+      "aspect_ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4",
+        "5:4",
+        "4:5",
+        "3:2",
+        "2:3",
+        "21:9"
+      ],
+      "sizes": [
+        [1568, 672],
+        [1280, 720],
+        [1248, 832],
+        [1152, 864],
+        [1120, 896],
+        [1024, 1024],
+        [896, 1120],
+        [864, 1152],
+        [832, 1248],
+        [720, 1280],
+        [3136, 1344],
+        [2560, 1440],
+        [2496, 1664],
+        [2304, 1728],
+        [2240, 1792],
+        [2048, 2048],
+        [1792, 2240],
+        [1728, 2304],
+        [1664, 2496],
+        [1440, 2560]
+      ],
+      "custom_image_size": null,
+      "image_qualities": [],
+      "image_complexities": [],
+      "image_backgrounds": [],
+      "output_formats": [],
+      "default_output_format": null,
+      "supports_auto_image_size": false,
+      "supports_image_mask": false,
+      "supports_image_markup": false,
+      "image_continuation": null,
+      "max_input_images": null,
+      "max_image_outputs": 1,
+      "max_native_images": 1
+    }
+  },
+  "pricebook": {
+    "model": "Muse-Image-2.0",
+    "task_type": null,
+    "width": null,
+    "height": null,
+    "unit": "PER_IMAGE",
+    "unit_price_micros": 5000,
+    "discount_percent": 0,
+    "discounted_unit_price_micros": null,
+    "discount_ends_at": null,
+    "generation_credit_percent": 0
+  },
+  "probes": [
+    {
+      "label": "A01-t2i-auto-size",
+      "request": {
+        "model": "Muse-Image-2.0",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "size_mode": "auto"
+        }
+      },
+      "status": 400,
+      "response": "Automatic image size requires a supported model and no explicit dimensions or ratio"
+    },
+    {
+      "label": "A02-t2i-n2-auto-size",
+      "request": {
+        "model": "Muse-Image-2.0",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "size_mode": "auto"
+        },
+        "n": 2
+      },
+      "status": 400,
+      "response": "The selected model and format do not support this image count"
+    },
+    {
+      "label": "A03-t2i-output-format-png-auto-size",
+      "request": {
+        "model": "Muse-Image-2.0",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "size_mode": "auto"
+        },
+        "image_output": {
+          "output_format": "png"
+        }
+      },
+      "status": 400,
+      "response": "Muse-Image-2.0 T2I does not support output_format='png'; allowed: []"
+    },
+    {
+      "label": "A04-t2i-background-transparent-auto-size",
+      "request": {
+        "model": "Muse-Image-2.0",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "size_mode": "auto"
+        },
+        "image_output": {
+          "background": "transparent"
+        }
+      },
+      "status": 400,
+      "response": "Muse-Image-2.0 T2I does not support background='transparent'; allowed: []"
+    },
+    {
+      "label": "A05-t2i-quality-low-auto-size",
+      "request": {
+        "model": "Muse-Image-2.0",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "size_mode": "auto"
+        },
+        "image_output": {
+          "quality": "low"
+        }
+      },
+      "status": 400,
+      "response": "Muse-Image-2.0 T2I does not support quality='low'; allowed: []"
+    },
+    {
+      "label": "A06-t2i-safety-identifier-auto-size",
+      "request": {
+        "model": "Muse-Image-2.0",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "size_mode": "auto"
+        },
+        "safety_identifier": "user-1"
+      },
+      "status": 400,
+      "response": "This model does not support safety_identifier"
+    },
+    {
+      "label": "A07-t2i-seed-auto-size",
+      "request": {
+        "model": "Muse-Image-2.0",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "size_mode": "auto"
+        },
+        "seed": 1
+      },
+      "status": 400,
+      "response": "Automatic image size requires a supported model and no explicit dimensions or ratio"
+    },
+    {
+      "label": "B01-i2i-no-source",
+      "request": {
+        "model": "Muse-Image-2.0",
+        "task_type": "I2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "status": 400,
+      "response": "Muse-Image-2.0 I2I accepts 1 to 10 input images; got 0"
+    },
+    {
+      "label": "B02-i2i-no-source-off-list-pair",
+      "request": {
+        "model": "Muse-Image-2.0",
+        "task_type": "I2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 1280
+        }
+      },
+      "status": 400,
+      "response": "Muse-Image-2.0 does not support I2I size=1024x1280; allowed sizes: [(1568, 672), (1280, 720), (1248, 832), (1152, 864), (1120, 896), (1024, 1024), (896, 1120), (864, 1152), (832, 1248), (720, 1280), (3136, 1344), (2560, 1440), (2496, 1664), (2304, 1728), (2240, 1792), (2048, 2048), (1792, 2240), (1728, 2304), (1664, 2496), (1440, 2560)]"
+    },
+    {
+      "label": "B03-i2i-no-source-height-999",
+      "request": {
+        "model": "Muse-Image-2.0",
+        "task_type": "I2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 999,
+          "height": 999
+        }
+      },
+      "status": 400,
+      "response": "Muse-Image-2.0 does not support I2I size=999x999; allowed sizes: [(1568, 672), (1280, 720), (1248, 832), (1152, 864), (1120, 896), (1024, 1024), (896, 1120), (864, 1152), (832, 1248), (720, 1280), (3136, 1344), (2560, 1440), (2496, 1664), (2304, 1728), (2240, 1792), (2048, 2048), (1792, 2240), (1728, 2304), (1664, 2496), (1440, 2560)]"
+    },
+    {
+      "label": "B04-i2i-no-source-height-only",
+      "request": {
+        "model": "Muse-Image-2.0",
+        "task_type": "I2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "height": 1024
+        }
+      },
+      "status": 400,
+      "response": "Muse-Image-2.0 I2I accepts 1 to 10 input images; got 0"
+    },
+    {
+      "label": "B05-i2i-no-source-ratio-mismatch",
+      "request": {
+        "model": "Muse-Image-2.0",
+        "task_type": "I2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "height": 1024,
+          "aspect_ratio": "16:9"
+        }
+      },
+      "status": 400,
+      "response": "Muse-Image-2.0 does not support I2I size=1821x1024; allowed sizes: [(1568, 672), (1280, 720), (1248, 832), (1152, 864), (1120, 896), (1024, 1024), (896, 1120), (864, 1152), (832, 1248), (720, 1280), (3136, 1344), (2560, 1440), (2496, 1664), (2304, 1728), (2240, 1792), (2048, 2048), (1792, 2240), (1728, 2304), (1664, 2496), (1440, 2560)]"
+    },
+    {
+      "label": "B06-i2i-no-source-ratio-bogus",
+      "request": {
+        "model": "Muse-Image-2.0",
+        "task_type": "I2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "height": 1024,
+          "aspect_ratio": "7:3"
+        }
+      },
+      "status": 400,
+      "response": "Muse-Image-2.0 does not support I2I size=2390x1024; allowed sizes: [(1568, 672), (1280, 720), (1248, 832), (1152, 864), (1120, 896), (1024, 1024), (896, 1120), (864, 1152), (832, 1248), (720, 1280), (3136, 1344), (2560, 1440), (2496, 1664), (2304, 1728), (2240, 1792), (2048, 2048), (1792, 2240), (1728, 2304), (1664, 2496), (1440, 2560)]"
+    },
+    {
+      "label": "B07-i2i-no-source-mask",
+      "request": {
+        "model": "Muse-Image-2.0",
+        "task_type": "I2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 1024
+        },
+        "src_mask_url": "https://example.com/mask.png"
+      },
+      "status": 400,
+      "response": "This model and task type do not support image masks"
+    },
+    {
+      "label": "C01-i2i-no-source-height-720",
+      "request": {
+        "model": "Muse-Image-2.0",
+        "task_type": "I2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "height": 720
+        }
+      },
+      "status": 400,
+      "response": "Muse-Image-2.0 does not support I2I size=720x720; allowed sizes: [(1568, 672), (1280, 720), (1248, 832), (1152, 864), (1120, 896), (1024, 1024), (896, 1120), (864, 1152), (832, 1248), (720, 1280), (3136, 1344), (2560, 1440), (2496, 1664), (2304, 1728), (2240, 1792), (2048, 2048), (1792, 2240), (1728, 2304), (1664, 2496), (1440, 2560)]"
+    },
+    {
+      "label": "C02-i2i-no-source-height-2048",
+      "request": {
+        "model": "Muse-Image-2.0",
+        "task_type": "I2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "height": 2048
+        }
+      },
+      "status": 400,
+      "response": "Muse-Image-2.0 I2I accepts 1 to 10 input images; got 0"
+    },
+    {
+      "label": "C03-i2i-no-source-height-1280",
+      "request": {
+        "model": "Muse-Image-2.0",
+        "task_type": "I2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "height": 1280
+        }
+      },
+      "status": 400,
+      "response": "Muse-Image-2.0 does not support I2I size=1280x1280; allowed sizes: [(1568, 672), (1280, 720), (1248, 832), (1152, 864), (1120, 896), (1024, 1024), (896, 1120), (864, 1152), (832, 1248), (720, 1280), (3136, 1344), (2560, 1440), (2496, 1664), (2304, 1728), (2240, 1792), (2048, 2048), (1792, 2240), (1728, 2304), (1664, 2496), (1440, 2560)]"
+    },
+    {
+      "label": "C04-i2i-no-source-720-ratio-16-9",
+      "request": {
+        "model": "Muse-Image-2.0",
+        "task_type": "I2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "height": 720,
+          "aspect_ratio": "16:9"
+        }
+      },
+      "status": 400,
+      "response": "Muse-Image-2.0 I2I accepts 1 to 10 input images; got 0"
+    },
+    {
+      "label": "C05-i2i-no-source-pair-and-other-ratio",
+      "request": {
+        "model": "Muse-Image-2.0",
+        "task_type": "I2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 1024,
+          "aspect_ratio": "16:9"
+        }
+      },
+      "status": 400,
+      "response": "Muse-Image-2.0 I2I size=1024x1024 requires aspect_ratio='1:1'; got '16:9'"
+    },
+    {
+      "label": "C06-i2i-no-source-2k-ratio-21-9",
+      "request": {
+        "model": "Muse-Image-2.0",
+        "task_type": "I2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "height": 1344,
+          "aspect_ratio": "21:9"
+        }
+      },
+      "status": 400,
+      "response": "Muse-Image-2.0 I2I accepts 1 to 10 input images; got 0"
+    },
+    {
+      "label": "C07-i2i-11-sources",
+      "request": {
+        "model": "Muse-Image-2.0",
+        "task_type": "I2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 1024
+        },
+        "src_image_urls": [
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+          "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg"
+        ]
+      },
+      "status": 400,
+      "response": "Muse-Image-2.0 I2I accepts 1 to 10 input images; got 11"
+    },
+    {
+      "label": "C08-t2i-off-list-pair",
+      "request": {
+        "model": "Muse-Image-2.0",
+        "task_type": "T2I",
+        "prompt": "A small red circle.",
+        "image_config": {
+          "width": 1024,
+          "height": 768
+        }
+      },
+      "status": 400,
+      "response": "Muse-Image-2.0 does not support T2I size=1024x768; allowed sizes: [(1568, 672), (1280, 720), (1248, 832), (1152, 864), (1120, 896), (1024, 1024), (896, 1120), (864, 1152), (832, 1248), (720, 1280), (3136, 1344), (2560, 1440), (2496, 1664), (2304, 1728), (2240, 1792), (2048, 2048), (1792, 2240), (1728, 2304), (1664, 2496), (1440, 2560)]"
+    }
+  ],
+  "recordedReceipt": {
+    "taskId": "3d009326-378f-4993-b78d-268ee0ee9646",
+    "taskType": "T2I",
+    "width": 1024,
+    "height": 1024,
+    "outputMimeType": "image/webp",
+    "generation_time_secs": 403.853,
+    "generation_cost_micros": 5000,
+    "generation_credit_micros": 0,
+    "net_cost_micros": 5000,
+    "walletMicros": {
+      "before": 8001135,
+      "after": 7996135
+    }
+  }
+}

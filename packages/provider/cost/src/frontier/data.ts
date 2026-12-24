@@ -519,7 +519,14 @@ export const FRONTIER = {
         creator: "Meta",
         score: 1185,
         elo: 1185,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "machgen",
+            dotPath: "api.v0.generate",
+            modelId: "Muse-Image-2.0",
+            note: "Set model to Muse-Image-2.0 and task_type to T2I. MachGen offers it to accounts with early access; ten ratios at 1K or 2K cost the same.",
+          },
+        ],
       },
       {
         rank: 10,

@@ -643,7 +643,6 @@ fal	falAi.elevenlabs.speechToText.scribeV2	POST	metered	minutes		https://api.fal
 fal	falAi.lyria3.pro	POST	metered	audios		https://api.fal.ai/v1/models/pricing	2026-12-11
 fal	falAi.minimaxMusic.v2p5	POST	metered	audios		https://api.fal.ai/v1/models/pricing	2026-12-11
 fal	flux2Flex	POST	metered	processed megapixels	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
-fal	flux3Action.so101	POST	metered	compute seconds	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	geminiOmniFlash	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	geminiOmniFlash.edit	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	geminiOmniFlash.imageToVideo	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
@@ -661,8 +660,6 @@ fal	geminiOmniFlash.v1p2.upscale	POST	metered	seconds	fal dynamic list: priced a
 fal	google.gemini3p8FlashLiteTts	POST	metered	1000 characters		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	google.gemini3p8FlashTts	POST	metered	1000 characters		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	google.lyria3p5	POST	metered	generations		https://api.fal.ai/v1/models/pricing	2026-11-04
-fal	gptImage1p5	POST	metered	units		https://api.fal.ai/v1/models/pricing	2026-11-04
-fal	gptImage1p5.edit	POST	metered	units		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	heygen.avatar3.digitalTwin	POST	metered	seconds	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	heygen.avatar4.digitalTwin	POST	metered	seconds	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	heygen.avatar4.imageToVideo	POST	metered	seconds	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
@@ -684,12 +681,8 @@ fal	ideogram.v4p5	POST	metered	units		https://api.fal.ai/v1/models/pricing	2026-
 fal	ideogram.v4p5.edit	POST	metered	units		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	ideogram.vector.imageToVector	POST	metered	units		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	ideogram.vector.textToVector	POST	metered	units		https://api.fal.ai/v1/models/pricing	2026-11-04
-fal	kandinsky6Lite.imageToVideo	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
-fal	kandinsky6Lite.textToVideo	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	kandinsky6Pro.imageToVideo	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	kandinsky6Pro.textToVideo	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
-fal	kandinsky6Vsr	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
-fal	kandinsky6Vsr.lite	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	kling.v4.flash.imageToVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-30
 fal	kling.v4.flash.referenceToVideo	POST	metered	seconds		https://fal.ai/models/kling/v4/flash/reference-to-video	2026-11-30
 fal	kling.v4.flash.textToVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-30
@@ -744,8 +737,6 @@ fal	meta.museVideo2.imageToVideo	POST	metered	seconds		https://fal.ai/models/met
 fal	meta.museVideo2.referenceToVideo	POST	metered	seconds		https://fal.ai/models/meta/muse-video-2/reference-to-video	2026-12-17
 fal	meta.museVideo2.textToVideo	POST	metered	seconds		https://fal.ai/models/meta/muse-video-2/text-to-video	2026-12-17
 fal	meta.museVideo2.videoToVideo	POST	metered	seconds		https://fal.ai/models/meta/muse-video-2/video-to-video	2026-12-17
-fal	microsoft.maiImage2p5Pro	POST	metered	credits	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
-fal	microsoft.maiImage2p5Pro.edit	POST	metered	credits	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	microsoft.maiImage2p7.edit	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	microsoft.maiImage2p7.flash.edit	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	microsoft.maiImage2p7.flash.textToImage	POST	metered	units	Billed on text input and image output tokens, rounded up to $0.0001	https://fal.ai/models/microsoft/mai-image-2.7/flash/text-to-image	2026-12-04
@@ -770,11 +761,6 @@ fal	minimax.h3Max.recast	POST	metered	units		https://api.fal.ai/v1/models/pricin
 fal	minimax.h3Max.referenceToVideo	POST	metered	seconds	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	minimax.h3Max.reframeVideo	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	minimax.h3Max.relight	POST	metered	units		https://api.fal.ai/v1/models/pricing	2026-11-04
-fal	minimax.h3Max.styles.handDrawn	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
-fal	minimax.h3Max.styles.lowPoly	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
-fal	minimax.h3Max.styles.retroToon70s	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
-fal	minimax.h3Max.styles.sixteenBitPixel	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
-fal	minimax.h3Max.styles.vhs	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	minimax.h3Max.textToVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	minimax.h3Max.threeDToVideo	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	minimax.h3MaxTurbo.extendVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
@@ -808,7 +794,6 @@ fal	nanoBanana3.videoToImage	POST	metered	units	Token-billed at $1.764/1M input 
 fal	nanoBananaPro.edit	POST	metered	images		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	nanoBananaPro.textToImage	POST	metered	images		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	nvidia.cosmos3Super.imageToVideo	POST	metered	seconds		https://api.fal.ai/v1/models/pricing	2026-11-04
-fal	nvidia.cosmos3Super.textToImage	POST	metered	images		https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	openai.gptImage2	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	openai.gptImage2.edit	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04
 fal	openai.gptImage2p5.flare.edit	POST	metered	units	fal dynamic list: priced after the call from x-fal-billable-units	https://api.fal.ai/v1/models/pricing	2026-11-04

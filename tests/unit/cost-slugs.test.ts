@@ -1485,10 +1485,6 @@ describe("kie pricing-refresh slugs (REQ-007)", () => {
   it.each([
     { kieModel: "qwen/text-to-image", falModel: "fal-ai/qwen-image" },
     { kieModel: "qwen/image-edit", falModel: "fal-ai/qwen-image-edit" },
-    {
-      kieModel: "gpt-image/1.5-text-to-image",
-      falModel: "fal-ai/gpt-image-1.5",
-    },
     { kieModel: "google/nano-banana", falModel: "fal-ai/nano-banana" },
   ])(
     "shares $kieModel's slug with fal's $falModel",
@@ -1641,10 +1637,6 @@ describe("fal display-only names (ac-j3d6ki.6)", () => {
       "fal-ai/flux-2-flex": "Flux 2 Flex",
       "fal-ai/kandinsky6-pro/text-to-video": "Kandinsky 6.0 Pro",
       "fal-ai/kandinsky6-pro/image-to-video": "Kandinsky 6.0 Pro",
-      "fal-ai/kandinsky6-lite/text-to-video": "Kandinsky 6.0 Lite",
-      "fal-ai/kandinsky6-lite/image-to-video": "Kandinsky 6.0 Lite",
-      "fal-ai/kandinsky6-vsr": "Kandinsky 6.0 VSR",
-      "fal-ai/kandinsky6-vsr/lite": "Kandinsky 6.0 VSR Lite",
       "google/nano-banana-2.1": "Nano Banana 2.1",
       "google/nano-banana-2.1/edit": "Nano Banana 2.1 Edit",
       "mirelo-ai/sfx2.0/video-to-video": "Mirelo SFX 2.0",
@@ -1653,7 +1645,6 @@ describe("fal display-only names (ac-j3d6ki.6)", () => {
       "mureka/api/generate/podcast": "Mureka Podcast",
       "mureka/api/generate/instrumental": "Mureka Instrumental",
       "xai/grok-voice": "Grok Voice",
-      "fal-ai/flux-3-action/so101": "FLUX 3 Action",
       "openrouter/router/decisions": "OpenRouter Router",
     });
   });
@@ -1713,20 +1704,5 @@ describe("fal display-only names (ac-j3d6ki.6)", () => {
     expect(() => modelSlug("fal", "google/nano-banana-2.1")).toThrow(
       "No slug registered for fal/google/nano-banana-2.1"
     );
-  });
-
-  it("names each H3 Max style on one shared slug", () => {
-    const styles = [
-      ["minimax/h3-max/styles/16bit-pixel", "H3 Max 16-bit Pixel"],
-      ["minimax/h3-max/styles/hand-drawn", "H3 Max Hand Drawn"],
-      ["minimax/h3-max/styles/low-poly", "H3 Max Low Poly"],
-      ["minimax/h3-max/styles/retro-toon-70s", "H3 Max Retro Toon 70s"],
-      ["minimax/h3-max/styles/vhs", "H3 Max VHS"],
-    ] as const;
-    for (const [endpoint, name] of styles) {
-      expect(display[endpoint], endpoint).toBe(name);
-      expect(slugs[endpoint], endpoint).toBe("h3mstyle");
-    }
-    expect(new Set(styles.map(([endpoint]) => display[endpoint])).size).toBe(5);
   });
 });

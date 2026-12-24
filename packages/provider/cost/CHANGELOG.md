@@ -1916,6 +1916,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- **Breaking:** the entries of 15 endpoints that fal has withdrawn (see
+  `@apicity/fal`): `fal-ai/gpt-image-1.5` and `/edit`,
+  `fal-ai/kandinsky6-lite/text-to-video` and `/image-to-video`,
+  `fal-ai/kandinsky6-vsr` and `/lite`, `microsoft/mai-image-2.5-pro` and
+  `/edit`, `minimax/h3-max/styles/16bit-pixel`, `/hand-drawn`, `/low-poly`,
+  `/retro-toon-70s` and `/vhs`, `nvidia/cosmos-3-super/text-to-image`, and
+  `fal-ai/flux-3-action/so101`. The eight priced ids leave `PRICING.fal` and
+  `MODEL_SLUGS.fal` (slugs `gi1p5`, `h3mstyle` and `cosmos3i`), the seven
+  dynamic ones leave `FAL_DYNAMIC_PRICING_ENDPOINTS`, and four of those leave
+  `FAL_DYNAMIC_BILLED_UNITS`. All 15 leave `MODEL_DISPLAY.fal` and the billing
+  records. `modelSlug("fal", id)` and `modelDisplay("fal", id)` are now type
+  errors for these ids and throw on an untyped one, and an estimate fails closed
+  as a model not found. OpenAI's own `gpt-image-1.5` row and KIE's
+  `gpt-image/1.5-*` rows are unchanged (ac-5z9sau).
+
 - **Breaking:** the `creatify/boreal` row of `PRICING.fal`, with its
   `MODEL_SLUGS.fal` (`boreal`) and `MODEL_DISPLAY.fal` (`Creatify Boreal`) keys
   and the `POST creatify.boreal` billing record, because fal has withdrawn the

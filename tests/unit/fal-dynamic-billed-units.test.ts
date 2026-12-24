@@ -32,12 +32,8 @@ const CHECKED = [
   "fal-ai/heygen/v3/lipsync/precision",
   "fal-ai/heygen/v3/lipsync/speed",
   "fal-ai/heygen/v3/video-agent",
-  "fal-ai/kandinsky6-lite/image-to-video",
-  "fal-ai/kandinsky6-lite/text-to-video",
   "fal-ai/kandinsky6-pro/image-to-video",
   "fal-ai/kandinsky6-pro/text-to-video",
-  "fal-ai/kandinsky6-vsr",
-  "fal-ai/kandinsky6-vsr/lite",
   // Card read 2026-11-11; the recorded 360p edit billed 7.137917 seconds.
   "google/gemini-omni-flash/v1.2/edit",
   // Card read 2026-11-11; the recorded 3 s, 360p extension billed 4.956952

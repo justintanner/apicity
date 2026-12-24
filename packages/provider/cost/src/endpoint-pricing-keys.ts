@@ -245,7 +245,6 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "fal POST falAi.lyria3.pro": "fal-ai/lyria3/pro",
   "fal POST falAi.minimaxMusic.v2p5": "fal-ai/minimax-music/v2.5",
   "fal POST flux2Flex": "fal-ai/flux-2-flex",
-  "fal POST flux3Action.so101": "fal-ai/flux-3-action/so101",
   "fal POST geminiOmniFlash": "google/gemini-omni-flash",
   "fal POST geminiOmniFlash.edit": "google/gemini-omni-flash/edit",
   "fal POST geminiOmniFlash.imageToVideo":
@@ -273,8 +272,6 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "fal POST google.gemini3p8FlashLiteTts": "google/gemini-3.8-flash-lite-tts",
   "fal POST google.gemini3p8FlashTts": "google/gemini-3.8-flash-tts",
   "fal POST google.lyria3p5": "google/lyria-3.5",
-  "fal POST gptImage1p5": "fal-ai/gpt-image-1.5",
-  "fal POST gptImage1p5.edit": "fal-ai/gpt-image-1.5/edit",
   "fal POST heygen.avatar3.digitalTwin": "fal-ai/heygen/avatar3/digital-twin",
   "fal POST heygen.avatar4.digitalTwin": "fal-ai/heygen/avatar4/digital-twin",
   "fal POST heygen.avatar4.imageToVideo":
@@ -302,13 +299,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "fal POST ideogram.v4p5.edit": "ideogram/v4.5/edit",
   "fal POST ideogram.vector.imageToVector": "ideogram/vector/image-to-vector",
   "fal POST ideogram.vector.textToVector": "ideogram/vector/text-to-vector",
-  "fal POST kandinsky6Lite.imageToVideo":
-    "fal-ai/kandinsky6-lite/image-to-video",
-  "fal POST kandinsky6Lite.textToVideo": "fal-ai/kandinsky6-lite/text-to-video",
   "fal POST kandinsky6Pro.imageToVideo": "fal-ai/kandinsky6-pro/image-to-video",
   "fal POST kandinsky6Pro.textToVideo": "fal-ai/kandinsky6-pro/text-to-video",
-  "fal POST kandinsky6Vsr": "fal-ai/kandinsky6-vsr",
-  "fal POST kandinsky6Vsr.lite": "fal-ai/kandinsky6-vsr/lite",
   "fal POST kling.v4.flash.imageToVideo": "kling/v4/flash/image-to-video",
   "fal POST kling.v4.flash.referenceToVideo":
     "kling/v4/flash/reference-to-video",
@@ -392,8 +384,6 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
     "meta/muse-video-2/reference-to-video",
   "fal POST meta.museVideo2.textToVideo": "meta/muse-video-2/text-to-video",
   "fal POST meta.museVideo2.videoToVideo": "meta/muse-video-2/video-to-video",
-  "fal POST microsoft.maiImage2p5Pro": "microsoft/mai-image-2.5-pro",
-  "fal POST microsoft.maiImage2p5Pro.edit": "microsoft/mai-image-2.5-pro/edit",
   "fal POST microsoft.maiImage2p7.edit": "microsoft/mai-image-2.7/edit",
   "fal POST microsoft.maiImage2p7.flash.edit":
     "microsoft/mai-image-2.7/flash/edit",
@@ -425,13 +415,6 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
     "minimax/h3-max/reference-to-video",
   "fal POST minimax.h3Max.reframeVideo": "minimax/h3-max/reframe-video",
   "fal POST minimax.h3Max.relight": "minimax/h3-max/relight",
-  "fal POST minimax.h3Max.styles.handDrawn": "minimax/h3-max/styles/hand-drawn",
-  "fal POST minimax.h3Max.styles.lowPoly": "minimax/h3-max/styles/low-poly",
-  "fal POST minimax.h3Max.styles.retroToon70s":
-    "minimax/h3-max/styles/retro-toon-70s",
-  "fal POST minimax.h3Max.styles.sixteenBitPixel":
-    "minimax/h3-max/styles/16bit-pixel",
-  "fal POST minimax.h3Max.styles.vhs": "minimax/h3-max/styles/vhs",
   "fal POST minimax.h3Max.textToVideo": "minimax/h3-max/text-to-video",
   "fal POST minimax.h3Max.threeDToVideo": "minimax/h3-max/3d-to-video",
   "fal POST minimax.h3MaxTurbo.extendVideo":
@@ -473,8 +456,6 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "fal POST nanoBananaPro.textToImage": "fal-ai/nano-banana-pro",
   "fal POST nvidia.cosmos3Super.imageToVideo":
     "nvidia/cosmos-3-super/image-to-video",
-  "fal POST nvidia.cosmos3Super.textToImage":
-    "nvidia/cosmos-3-super/text-to-image",
   "fal POST openai.gptImage2": "openai/gpt-image-2",
   "fal POST openai.gptImage2.edit": "openai/gpt-image-2/edit",
   "fal POST openai.gptImage2p5.flare.edit": "openai/gpt-image-2.5/flare/edit",

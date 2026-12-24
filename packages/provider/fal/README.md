@@ -194,7 +194,7 @@ reference for protocol details.
 
 ## API Reference
 
-370 endpoints across 56 groups. Each method mirrors an upstream URL path.
+355 endpoints across 52 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -2348,25 +2348,6 @@ Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
 
 </details>
 
-### flux3Action
-
-<details>
-<summary><code>POST</code> <b><code>fal.flux3Action.so101</code></b></summary>
-
-<code>POST https://fal.run/fal-ai/flux-3-action/so101</code>
-
-Cost tier: <code>prohibitive</code>
-
-[Upstream docs ↗](https://fal.ai/models/fal-ai/flux-3-action/so101/api)
-
-```typescript
-const res = await fal.run.flux3Action.so101({ /* ... */ });
-```
-
-Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
-
-</details>
-
 ### geminiOmniFlash
 
 <details>
@@ -2654,42 +2635,6 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await fal.run.google.lyria3p5({ /* ... */ });
-```
-
-Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
-
-</details>
-
-### gptImage1p5
-
-<details>
-<summary><code>POST</code> <b><code>fal.gptImage1p5</code></b></summary>
-
-<code>POST https://fal.run/fal-ai/gpt-image-1.5</code>
-
-Cost tier: <code>prohibitive</code>
-
-[Upstream docs ↗](https://fal.ai/models/fal-ai/gpt-image-1.5/api)
-
-```typescript
-const res = await fal.run.gptImage1p5({ /* ... */ });
-```
-
-Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
-
-</details>
-
-<details>
-<summary><code>POST</code> <b><code>fal.gptImage1p5.edit</code></b></summary>
-
-<code>POST https://fal.run/fal-ai/gpt-image-1.5/edit</code>
-
-Cost tier: <code>prohibitive</code>
-
-[Upstream docs ↗](https://fal.ai/models/fal-ai/gpt-image-1.5/edit/api)
-
-```typescript
-const res = await fal.run.gptImage1p5.edit({ /* ... */ });
 ```
 
 Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
@@ -3059,42 +3004,6 @@ Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
 
 </details>
 
-### kandinsky6Lite
-
-<details>
-<summary><code>POST</code> <b><code>fal.kandinsky6Lite.imageToVideo</code></b></summary>
-
-<code>POST https://fal.run/fal-ai/kandinsky6-lite/image-to-video</code>
-
-Cost tier: <code>prohibitive</code>
-
-[Upstream docs ↗](https://fal.ai/models/fal-ai/kandinsky6-lite/image-to-video/api)
-
-```typescript
-const res = await fal.run.kandinsky6Lite.imageToVideo({ /* ... */ });
-```
-
-Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
-
-</details>
-
-<details>
-<summary><code>POST</code> <b><code>fal.kandinsky6Lite.textToVideo</code></b></summary>
-
-<code>POST https://fal.run/fal-ai/kandinsky6-lite/text-to-video</code>
-
-Cost tier: <code>prohibitive</code>
-
-[Upstream docs ↗](https://fal.ai/models/fal-ai/kandinsky6-lite/text-to-video/api)
-
-```typescript
-const res = await fal.run.kandinsky6Lite.textToVideo({ /* ... */ });
-```
-
-Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
-
-</details>
-
 ### kandinsky6Pro
 
 <details>
@@ -3125,42 +3034,6 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await fal.run.kandinsky6Pro.textToVideo({ /* ... */ });
-```
-
-Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
-
-</details>
-
-### kandinsky6Vsr
-
-<details>
-<summary><code>POST</code> <b><code>fal.kandinsky6Vsr</code></b></summary>
-
-<code>POST https://fal.run/fal-ai/kandinsky6-vsr</code>
-
-Cost tier: <code>prohibitive</code>
-
-[Upstream docs ↗](https://fal.ai/models/fal-ai/kandinsky6-vsr/api)
-
-```typescript
-const res = await fal.run.kandinsky6Vsr({ /* ... */ });
-```
-
-Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
-
-</details>
-
-<details>
-<summary><code>POST</code> <b><code>fal.kandinsky6Vsr.lite</code></b></summary>
-
-<code>POST https://fal.run/fal-ai/kandinsky6-vsr/lite</code>
-
-Cost tier: <code>prohibitive</code>
-
-[Upstream docs ↗](https://fal.ai/models/fal-ai/kandinsky6-vsr/lite/api)
-
-```typescript
-const res = await fal.run.kandinsky6Vsr.lite({ /* ... */ });
 ```
 
 Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
@@ -4104,40 +3977,6 @@ Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
 ### microsoft
 
 <details>
-<summary><code>POST</code> <b><code>fal.microsoft.maiImage2p5Pro</code></b></summary>
-
-<code>POST https://fal.run/microsoft/mai-image-2.5-pro</code>
-
-Cost tier: <code>prohibitive</code>
-
-[Upstream docs ↗](https://fal.ai/models/microsoft/mai-image-2.5-pro/api)
-
-```typescript
-const res = await fal.run.microsoft.maiImage2p5Pro({ /* ... */ });
-```
-
-Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
-
-</details>
-
-<details>
-<summary><code>POST</code> <b><code>fal.microsoft.maiImage2p5Pro.edit</code></b></summary>
-
-<code>POST https://fal.run/microsoft/mai-image-2.5-pro/edit</code>
-
-Cost tier: <code>prohibitive</code>
-
-[Upstream docs ↗](https://fal.ai/models/microsoft/mai-image-2.5-pro/edit/api)
-
-```typescript
-const res = await fal.run.microsoft.maiImage2p5Pro.edit({ /* ... */ });
-```
-
-Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
-
-</details>
-
-<details>
 <summary><code>POST</code> <b><code>fal.microsoft.maiImage2p7.edit</code></b></summary>
 
 <code>POST https://fal.run/microsoft/mai-image-2.7/edit</code>
@@ -4558,91 +4397,6 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await fal.run.minimax.h3Max.relight({ /* ... */ });
-```
-
-Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
-
-</details>
-
-<details>
-<summary><code>POST</code> <b><code>fal.minimax.h3Max.styles.handDrawn</code></b></summary>
-
-<code>POST https://fal.run/minimax/h3-max/styles/hand-drawn</code>
-
-Cost tier: <code>prohibitive</code>
-
-[Upstream docs ↗](https://fal.ai/models/minimax/h3-max/styles/hand-drawn/api)
-
-```typescript
-const res = await fal.run.minimax.h3Max.styles.handDrawn({ /* ... */ });
-```
-
-Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
-
-</details>
-
-<details>
-<summary><code>POST</code> <b><code>fal.minimax.h3Max.styles.lowPoly</code></b></summary>
-
-<code>POST https://fal.run/minimax/h3-max/styles/low-poly</code>
-
-Cost tier: <code>prohibitive</code>
-
-[Upstream docs ↗](https://fal.ai/models/minimax/h3-max/styles/low-poly/api)
-
-```typescript
-const res = await fal.run.minimax.h3Max.styles.lowPoly({ /* ... */ });
-```
-
-Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
-
-</details>
-
-<details>
-<summary><code>POST</code> <b><code>fal.minimax.h3Max.styles.retroToon70s</code></b></summary>
-
-<code>POST https://fal.run/minimax/h3-max/styles/retro-toon-70s</code>
-
-Cost tier: <code>prohibitive</code>
-
-[Upstream docs ↗](https://fal.ai/models/minimax/h3-max/styles/retro-toon-70s/api)
-
-```typescript
-const res = await fal.run.minimax.h3Max.styles.retroToon70s({ /* ... */ });
-```
-
-Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
-
-</details>
-
-<details>
-<summary><code>POST</code> <b><code>fal.minimax.h3Max.styles.sixteenBitPixel</code></b></summary>
-
-<code>POST https://fal.run/minimax/h3-max/styles/16bit-pixel</code>
-
-Cost tier: <code>prohibitive</code>
-
-[Upstream docs ↗](https://fal.ai/models/minimax/h3-max/styles/16bit-pixel/api)
-
-```typescript
-const res = await fal.run.minimax.h3Max.styles.sixteenBitPixel({ /* ... */ });
-```
-
-Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
-
-</details>
-
-<details>
-<summary><code>POST</code> <b><code>fal.minimax.h3Max.styles.vhs</code></b></summary>
-
-<code>POST https://fal.run/minimax/h3-max/styles/vhs</code>
-
-Cost tier: <code>prohibitive</code>
-
-[Upstream docs ↗](https://fal.ai/models/minimax/h3-max/styles/vhs/api)
-
-```typescript
-const res = await fal.run.minimax.h3Max.styles.vhs({ /* ... */ });
 ```
 
 Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
@@ -5360,23 +5114,6 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await fal.run.nvidia.cosmos3Super.imageToVideo({ /* ... */ });
-```
-
-Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
-
-</details>
-
-<details>
-<summary><code>POST</code> <b><code>fal.nvidia.cosmos3Super.textToImage</code></b></summary>
-
-<code>POST https://fal.run/nvidia/cosmos-3-super/text-to-image</code>
-
-Cost tier: <code>prohibitive</code>
-
-[Upstream docs ↗](https://fal.ai/models/nvidia/cosmos-3-super/text-to-image/api)
-
-```typescript
-const res = await fal.run.nvidia.cosmos3Super.textToImage({ /* ... */ });
 ```
 
 Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)

@@ -755,6 +755,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- **Breaking:** 15 endpoints that fal has withdrawn, each with its `post.run`
+  twin, its `FAL_ENDPOINT_REQUEST_SCHEMAS` entry, and its request schema and
+  types. A call could only fail: on 2026-12-24 `fal.run/<id>` and
+  `queue.fal.run/<id>` answered 404 `Application "..." not found` to a request
+  with no key, as a made-up app does, where a live app answers 401. Their model
+  pages and queue OpenAPI answer 404 too, and fal's model catalog (1,500 ids)
+  neither lists them nor names a replacement. Also gone: the
+  `FalRunKandinsky6LiteNamespace`, `FalRunKandinsky6VsrNamespace`,
+  `FalRunMicrosoftMaiImage2p5ProNamespace`, `FalRunMinimaxH3MaxStylesNamespace`
+  and `FalRunFlux3ActionNamespace` types (ac-5z9sau). To migrate:
+  - `run.gptImage1p5` (`fal-ai/gpt-image-1.5`): use
+    `run.openai.gptImage2p6.sunburst.textToImage` or `.flare.textToImage`.
+    OpenAI shut the model down on 2026-12-01 and lists GPT Image 2.6 as its
+    replacement.
+  - `run.gptImage1p5.edit` (`fal-ai/gpt-image-1.5/edit`): use
+    `run.openai.gptImage2p6.sunburst.edit` or `.flare.edit`.
+  - `run.kandinsky6Lite.textToVideo` (`fal-ai/kandinsky6-lite/text-to-video`):
+    use `run.kandinsky6Pro.textToVideo`, the larger model.
+  - `run.kandinsky6Lite.imageToVideo` (`fal-ai/kandinsky6-lite/image-to-video`):
+    use `run.kandinsky6Pro.imageToVideo`.
+  - `run.kandinsky6Vsr` (`fal-ai/kandinsky6-vsr`) and `run.kandinsky6Vsr.lite`
+    (`fal-ai/kandinsky6-vsr/lite`): fal now serves `kandinsky/video-sr/v2`,
+    which apicity does not wrap yet.
+  - `run.microsoft.maiImage2p5Pro` (`microsoft/mai-image-2.5-pro`): use
+    `run.microsoft.maiImage2p7.textToImage`.
+  - `run.microsoft.maiImage2p5Pro.edit` (`microsoft/mai-image-2.5-pro/edit`):
+    use `run.microsoft.maiImage2p7.edit`.
+  - `run.minimax.h3Max.styles.sixteenBitPixel`, `.handDrawn`, `.lowPoly`,
+    `.retroToon70s` and `.vhs` (`minimax/h3-max/styles/*`): no replacement. Ask
+    for the look in the prompt of `run.minimax.h3Max.textToVideo`.
+  - `run.nvidia.cosmos3Super.textToImage` (`nvidia/cosmos-3-super/text-to-image`):
+    no replacement. `run.nvidia.cosmos3Super.imageToVideo` stays.
+  - `run.flux3Action.so101` (`fal-ai/flux-3-action/so101`): no replacement.
+
 - **Breaking:** `run.creatify.boreal`, with its `post.run` twin, its
   `FAL_ENDPOINT_REQUEST_SCHEMAS` entry, `FalCreatifyBorealRequestSchema`, the
   `FalCreatifyBoreal*` types and `FalRunCreatifyNamespace`. fal has withdrawn

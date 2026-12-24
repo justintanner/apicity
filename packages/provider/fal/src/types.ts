@@ -231,21 +231,6 @@ export type {
   FalBytedanceSeedance2p0UsReferenceToVideoParsedRequest,
   FalBytedanceSeedance2p0UsImageToVideoParsedRequest,
   FalBytedanceSeedance2p0UsTextToVideoParsedRequest,
-  FalMinimaxH3MaxStylesSixteenBitPixelRequest,
-  FalMinimaxH3MaxStylesHandDrawnRequest,
-  FalMinimaxH3MaxStylesLowPolyRequest,
-  FalMinimaxH3MaxStylesSixteenBitPixelRequestInput,
-  FalMinimaxH3MaxStylesHandDrawnRequestInput,
-  FalMinimaxH3MaxStylesLowPolyRequestInput,
-  FalMinimaxH3MaxStylesSixteenBitPixelParsedRequest,
-  FalMinimaxH3MaxStylesHandDrawnParsedRequest,
-  FalMinimaxH3MaxStylesLowPolyParsedRequest,
-  FalMinimaxH3MaxStylesRetroToon70sRequest,
-  FalMinimaxH3MaxStylesRetroToon70sRequestInput,
-  FalMinimaxH3MaxStylesRetroToon70sParsedRequest,
-  FalMinimaxH3MaxStylesVhsRequest,
-  FalMinimaxH3MaxStylesVhsRequestInput,
-  FalMinimaxH3MaxStylesVhsParsedRequest,
   FalPixverseMusicVideoVibemvRequest,
   FalPixverseMusicVideoVibemvRequestInput,
   FalPixverseMusicVideoVibemvParsedRequest,
@@ -264,9 +249,6 @@ export type {
   FalXaiGrokVoiceRequest,
   FalXaiGrokVoiceRequestInput,
   FalXaiGrokVoiceParsedRequest,
-  FalFlux3ActionSo101Request,
-  FalFlux3ActionSo101RequestInput,
-  FalFlux3ActionSo101ParsedRequest,
   FalOpenrouterRouterDecisionsRequest,
   FalOpenrouterRouterDecisionsRequestInput,
   FalOpenrouterRouterDecisionsParsedRequest,
@@ -300,18 +282,6 @@ export type {
   FalKandinsky6ProTextToVideoRequest,
   FalKandinsky6ProTextToVideoRequestInput,
   FalKandinsky6ProTextToVideoParsedRequest,
-  FalKandinsky6LiteImageToVideoRequest,
-  FalKandinsky6LiteImageToVideoRequestInput,
-  FalKandinsky6LiteImageToVideoParsedRequest,
-  FalKandinsky6LiteTextToVideoRequest,
-  FalKandinsky6LiteTextToVideoRequestInput,
-  FalKandinsky6LiteTextToVideoParsedRequest,
-  FalKandinsky6VsrLiteRequest,
-  FalKandinsky6VsrLiteRequestInput,
-  FalKandinsky6VsrLiteParsedRequest,
-  FalKandinsky6VsrRequest,
-  FalKandinsky6VsrRequestInput,
-  FalKandinsky6VsrParsedRequest,
   FalMinimaxH3MaxRelightRequest,
   FalMinimaxH3MaxReframeVideoRequest,
   FalMinimaxH3MaxRelightRequestInput,
@@ -396,18 +366,9 @@ export type {
   FalLumaAgentRayV3p2ReframeParsedRequest,
   FalLumaAgentRayV3p2ReframeRequestInput,
   FalLumaAgentRayV3p2ReframeRequest,
-  FalNvidiaCosmos3SuperTextToImageParsedRequest,
-  FalNvidiaCosmos3SuperTextToImageRequestInput,
-  FalNvidiaCosmos3SuperTextToImageRequest,
   FalNvidiaCosmos3SuperImageToVideoParsedRequest,
   FalNvidiaCosmos3SuperImageToVideoRequestInput,
   FalNvidiaCosmos3SuperImageToVideoRequest,
-  FalMicrosoftMaiImage2p5ProEditParsedRequest,
-  FalMicrosoftMaiImage2p5ProEditRequestInput,
-  FalMicrosoftMaiImage2p5ProEditRequest,
-  FalMicrosoftMaiImage2p5ProParsedRequest,
-  FalMicrosoftMaiImage2p5ProRequestInput,
-  FalMicrosoftMaiImage2p5ProRequest,
   FalMicrosoftMaiImage2p7EditParsedRequest,
   FalMicrosoftMaiImage2p7EditRequestInput,
   FalMicrosoftMaiImage2p7EditRequest,
@@ -811,8 +772,6 @@ export type {
   FalXaiGrokImagineImageEditParams,
   FalQwenImageParams,
   FalQwenImageEditParams,
-  FalGptImage1p5Params,
-  FalGptImage1p5EditParams,
   FalNanoBananaTextToImageParams,
   FalNanoBananaEditParams,
   FalXaiGrokImagineVideoImageToVideoParams,
@@ -1129,12 +1088,6 @@ export type {
   FalQwenImageEditRequest,
   FalQwenImageEditRequestInput,
   FalQwenImageEditParsedRequest,
-  FalGptImage1p5EditRequest,
-  FalGptImage1p5EditRequestInput,
-  FalGptImage1p5EditParsedRequest,
-  FalGptImage1p5Request,
-  FalGptImage1p5RequestInput,
-  FalGptImage1p5ParsedRequest,
   FalQwenImageRequest,
   FalQwenImageRequestInput,
   FalQwenImageParsedRequest,
@@ -1213,18 +1166,12 @@ import type {
   FalBytedanceSeedance2p0UsReferenceToVideoRequest,
   FalBytedanceSeedance2p0UsImageToVideoRequest,
   FalBytedanceSeedance2p0UsTextToVideoRequest,
-  FalMinimaxH3MaxStylesSixteenBitPixelRequest,
-  FalMinimaxH3MaxStylesHandDrawnRequest,
-  FalMinimaxH3MaxStylesLowPolyRequest,
-  FalMinimaxH3MaxStylesRetroToon70sRequest,
-  FalMinimaxH3MaxStylesVhsRequest,
   FalPixverseMusicVideoVibemvRequest,
   FalPixverseV7TextToVideoRequest,
   FalPixverseV7ImageToVideoRequest,
   FalPixverseV7ReferenceToVideoRequest,
   FalPixelcutLoopingVideoRequest,
   FalXaiGrokVoiceRequest,
-  FalFlux3ActionSo101Request,
   FalOpenrouterRouterDecisionsRequest,
   FalVeedCleanAudioRequest,
   FalKlingVideoO3ProTextToVideoRequest,
@@ -1236,10 +1183,6 @@ import type {
   FalFlux2FlexRequest,
   FalKandinsky6ProImageToVideoRequest,
   FalKandinsky6ProTextToVideoRequest,
-  FalKandinsky6LiteImageToVideoRequest,
-  FalKandinsky6LiteTextToVideoRequest,
-  FalKandinsky6VsrLiteRequest,
-  FalKandinsky6VsrRequest,
   FalMinimaxH3MaxRelightRequest,
   FalMinimaxH3MaxReframeVideoRequest,
   FalViduQ4ReferenceToVideoRequest,
@@ -1268,10 +1211,7 @@ import type {
   FalLumaAgentRayV3p2ImageToVideoRequest,
   FalLumaAgentRayV3p2VideoToVideoRequest,
   FalLumaAgentRayV3p2ReframeRequest,
-  FalNvidiaCosmos3SuperTextToImageRequest,
   FalNvidiaCosmos3SuperImageToVideoRequest,
-  FalMicrosoftMaiImage2p5ProEditRequest,
-  FalMicrosoftMaiImage2p5ProRequest,
   FalMicrosoftMaiImage2p7EditRequest,
   FalMicrosoftMaiImage2p7FlashEditRequest,
   FalMicrosoftMaiImage2p7FlashTextToImageRequest,
@@ -1487,8 +1427,6 @@ import type {
   FalXaiGrokImagineImageV2p0TextToImageRequest,
   FalXaiGrokImagineImageV2p0EditRequest,
   FalQwenImageEditRequest,
-  FalGptImage1p5EditRequest,
-  FalGptImage1p5Request,
   FalQwenImageRequest,
 } from "./zod";
 
@@ -2234,31 +2172,6 @@ export interface FalQwenImageEditResponse {
   seed: number;
   has_nsfw_concepts: boolean[];
   prompt: string;
-}
-
-// GPT Image 1.5 (text-to-image and edit)
-export type FalGptImage1p5ImageSize = "1024x1024" | "1536x1024" | "1024x1536";
-
-export type FalGptImage1p5EditImageSize =
-  | "auto"
-  | "1024x1024"
-  | "1536x1024"
-  | "1024x1536";
-
-export type FalGptImage1p5Background = "auto" | "transparent" | "opaque";
-
-export type FalGptImage1p5Quality = "low" | "medium" | "high";
-
-export type FalGptImage1p5OutputFormat = "jpeg" | "png" | "webp";
-
-export type FalGptImage1p5InputFidelity = "low" | "high";
-
-export interface FalGptImage1p5Response {
-  images: FalFile[];
-}
-
-export interface FalGptImage1p5EditResponse {
-  images: FalFile[];
 }
 
 // Nano Banana (original variant, text-to-image and edit)
@@ -3786,21 +3699,6 @@ type FalQwenImageFn = ((
   edit: FalQwenImageEditFn;
 };
 
-type FalGptImage1p5EditFn = ((
-  params: FalGptImage1p5EditRequest,
-  signal?: AbortSignal
-) => Promise<FalGptImage1p5EditResponse>) & {
-  schema: ApicitySchema<FalGptImage1p5EditRequest>;
-};
-
-type FalGptImage1p5Fn = ((
-  params: FalGptImage1p5Request,
-  signal?: AbortSignal
-) => Promise<FalGptImage1p5Response>) & {
-  schema: ApicitySchema<FalGptImage1p5Request>;
-  edit: FalGptImage1p5EditFn;
-};
-
 type FalNanoBananaTextToImageFn = ((
   params: FalNanoBananaTextToImageRequest,
   signal?: AbortSignal
@@ -4298,7 +4196,6 @@ export interface FalRunNamespace {
   topaz: FalRunTopazNamespace;
   geminiOmniFlash: FalGeminiOmniFlashFn;
   qwenImage: FalQwenImageFn;
-  gptImage1p5: FalGptImage1p5Fn;
   veo3p1: FalRunVeo3p1Namespace;
   falAi: FalRunFalAiNamespace;
   wan: FalRunWanNamespace;
@@ -6848,55 +6745,8 @@ export interface FalRunOpenaiGptImage2p5FlareNamespace {
   textToImage: FalOpenaiGptImage2p5FlareTextToImageFn;
 }
 
-export interface FalMicrosoftMaiImage2p5ProResponse {
-  images: Array<{
-    url: string;
-    content_type?: string | null;
-    file_name?: string | null;
-    file_size?: number | null;
-    width?: number | null;
-    height?: number | null;
-  }>;
-  description: string;
-}
-
-export interface FalRunMicrosoftMaiImage2p5ProNamespace {
-  (
-    params: FalMicrosoftMaiImage2p5ProRequest,
-    signal?: AbortSignal
-  ): Promise<FalMicrosoftMaiImage2p5ProResponse>;
-  schema: ApicitySchema<FalMicrosoftMaiImage2p5ProRequest>;
-}
-
-export interface FalRunMicrosoftNamespace {
-  maiImage2p5Pro: FalRunMicrosoftMaiImage2p5ProNamespace;
-}
-
 export interface FalRunNamespace {
   microsoft: FalRunMicrosoftNamespace;
-}
-
-export interface FalMicrosoftMaiImage2p5ProEditResponse {
-  images: Array<{
-    url: string;
-    content_type?: string | null;
-    file_name?: string | null;
-    file_size?: number | null;
-    width?: number | null;
-    height?: number | null;
-  }>;
-  description: string;
-}
-
-type FalMicrosoftMaiImage2p5ProEditFn = ((
-  params: FalMicrosoftMaiImage2p5ProEditRequest,
-  signal?: AbortSignal
-) => Promise<FalMicrosoftMaiImage2p5ProEditResponse>) & {
-  schema: ApicitySchema<FalMicrosoftMaiImage2p5ProEditRequest>;
-};
-
-export interface FalRunMicrosoftMaiImage2p5ProNamespace {
-  edit: FalMicrosoftMaiImage2p5ProEditFn;
 }
 
 export interface FalMicrosoftMaiImage2p7EditResponse {
@@ -7168,30 +7018,6 @@ export interface FalRunNvidiaNamespace {
 
 export interface FalRunNamespace {
   nvidia: FalRunNvidiaNamespace;
-}
-
-export interface FalNvidiaCosmos3SuperTextToImageResponse {
-  images: Array<{
-    url: string;
-    content_type?: string | null;
-    file_name?: string | null;
-    file_size?: number | null;
-    width?: number | null;
-    height?: number | null;
-  }>;
-  seed: number;
-  has_nsfw_concepts: Array<boolean>;
-}
-
-type FalNvidiaCosmos3SuperTextToImageFn = ((
-  params: FalNvidiaCosmos3SuperTextToImageRequest,
-  signal?: AbortSignal
-) => Promise<FalNvidiaCosmos3SuperTextToImageResponse>) & {
-  schema: ApicitySchema<FalNvidiaCosmos3SuperTextToImageRequest>;
-};
-
-export interface FalRunNvidiaCosmos3SuperNamespace {
-  textToImage: FalNvidiaCosmos3SuperTextToImageFn;
 }
 
 export interface FalLumaAgentRayV3p2ReframeResponse {
@@ -7995,99 +7821,6 @@ export interface FalMinimaxH3MaxRelightResponse {
   timings?: Record<string, number> | null;
 }
 
-export interface FalKandinsky6VsrResponse {
-  /** Upscaled video file after processing. */
-  video: {
-    url: string;
-    content_type?: string | null;
-    file_name?: string | null;
-    file_size?: number | null;
-  };
-  /** The random seed used for the generation process. */
-  seed: number;
-}
-
-export interface FalRunKandinsky6VsrNamespace {
-  (
-    params: FalKandinsky6VsrRequest,
-    signal?: AbortSignal
-  ): Promise<FalKandinsky6VsrResponse>;
-  schema: ApicitySchema<FalKandinsky6VsrRequest>;
-}
-
-export interface FalRunNamespace {
-  kandinsky6Vsr: FalRunKandinsky6VsrNamespace;
-}
-
-export interface FalKandinsky6VsrLiteResponse {
-  /** Upscaled video file after processing. */
-  video: {
-    url: string;
-    content_type?: string | null;
-    file_name?: string | null;
-    file_size?: number | null;
-  };
-  /** The random seed used for the generation process. */
-  seed: number;
-}
-
-type FalKandinsky6VsrLiteFn = ((
-  params: FalKandinsky6VsrLiteRequest,
-  signal?: AbortSignal
-) => Promise<FalKandinsky6VsrLiteResponse>) & {
-  schema: ApicitySchema<FalKandinsky6VsrLiteRequest>;
-};
-
-export interface FalRunKandinsky6VsrNamespace {
-  lite: FalKandinsky6VsrLiteFn;
-}
-
-export interface FalKandinsky6LiteTextToVideoResponse {
-  /** The generated video, with its audio track when requested. */
-  video: {
-    url: string;
-    content_type?: string | null;
-    file_name?: string | null;
-    file_size?: number | null;
-  };
-  /** The random seed used for the generation process. */
-  seed: number;
-}
-
-type FalKandinsky6LiteTextToVideoFn = ((
-  params: FalKandinsky6LiteTextToVideoRequest,
-  signal?: AbortSignal
-) => Promise<FalKandinsky6LiteTextToVideoResponse>) & {
-  schema: ApicitySchema<FalKandinsky6LiteTextToVideoRequest>;
-};
-
-export interface FalKandinsky6LiteImageToVideoResponse {
-  /** The generated video, with its audio track when requested. */
-  video: {
-    url: string;
-    content_type?: string | null;
-    file_name?: string | null;
-    file_size?: number | null;
-  };
-  /** The random seed used for the generation process. */
-  seed: number;
-}
-
-type FalKandinsky6LiteImageToVideoFn = ((
-  params: FalKandinsky6LiteImageToVideoRequest,
-  signal?: AbortSignal
-) => Promise<FalKandinsky6LiteImageToVideoResponse>) & {
-  schema: ApicitySchema<FalKandinsky6LiteImageToVideoRequest>;
-};
-
-export interface FalRunKandinsky6LiteNamespace {
-  imageToVideo: FalKandinsky6LiteImageToVideoFn;
-  textToVideo: FalKandinsky6LiteTextToVideoFn;
-}
-export interface FalRunNamespace {
-  kandinsky6Lite: FalRunKandinsky6LiteNamespace;
-}
-
 export interface FalKandinsky6ProTextToVideoResponse {
   /** The generated video, with its audio track when requested. */
   video: {
@@ -8361,35 +8094,6 @@ export interface FalRunNamespace {
   openrouter: FalRunOpenrouterNamespace;
 }
 
-export interface FalFlux3ActionSo101Response {
-  /** Predicted action chunk, one row per control step in time order. DROID: 32x8 absolute joint targets (rad) plus gripper closed fraction at 15 Hz. SO-101: 42x6 absolute commands (deg, gripper %) at 30 Hz. Not clipped: enforce joint, velocity and workspace limits on the robot. */
-  actions: number[][];
-  /** Name of each action column. */
-  action_labels: string[];
-  /** Control rate of the action rows. */
-  action_hz: number;
-  /** Execute this many leading actions, then request a new chunk. */
-  execute_steps: number;
-  /** Seed used for sampling. */
-  seed: number;
-  /** Server-side timings in seconds. */
-  timings: Record<string, number>;
-}
-
-type FalFlux3ActionSo101Fn = ((
-  params: FalFlux3ActionSo101Request,
-  signal?: AbortSignal
-) => Promise<FalFlux3ActionSo101Response>) & {
-  schema: ApicitySchema<FalFlux3ActionSo101Request>;
-};
-
-export interface FalRunFlux3ActionNamespace {
-  so101: FalFlux3ActionSo101Fn;
-}
-export interface FalRunNamespace {
-  flux3Action: FalRunFlux3ActionNamespace;
-}
-
 export interface FalXaiGrokVoiceResponse {
   /** The spoken reply, WAV at 24 kHz mono. */
   audio: {
@@ -8487,109 +8191,6 @@ export interface FalRunPixverseNamespace {
 }
 export interface FalRunNamespace {
   pixverse: FalRunPixverseNamespace;
-}
-
-export interface FalMinimaxH3MaxStylesVhsResponse {
-  /** Generated 768P VHS-style video with audio. */
-  video: {
-    url: string;
-    content_type?: string | null;
-    file_name?: string | null;
-    file_size?: number | null;
-  };
-  /** Seed used for this generation. */
-  seed: number;
-}
-export interface FalRunMinimaxH3MaxStylesNamespace {
-  vhs: ((
-    params: FalMinimaxH3MaxStylesVhsRequest,
-    signal?: AbortSignal
-  ) => Promise<FalMinimaxH3MaxStylesVhsResponse>) & {
-    schema: ApicitySchema<FalMinimaxH3MaxStylesVhsRequest>;
-  };
-}
-export interface FalRunMinimaxH3MaxNamespace {
-  styles: FalRunMinimaxH3MaxStylesNamespace;
-}
-
-export interface FalMinimaxH3MaxStylesRetroToon70sResponse {
-  /** Generated 768P retro hand-painted animation video with audio. */
-  video: {
-    url: string;
-    content_type?: string | null;
-    file_name?: string | null;
-    file_size?: number | null;
-  };
-  /** Seed used for this generation. */
-  seed: number;
-}
-export interface FalRunMinimaxH3MaxStylesNamespace {
-  retroToon70s: ((
-    params: FalMinimaxH3MaxStylesRetroToon70sRequest,
-    signal?: AbortSignal
-  ) => Promise<FalMinimaxH3MaxStylesRetroToon70sResponse>) & {
-    schema: ApicitySchema<FalMinimaxH3MaxStylesRetroToon70sRequest>;
-  };
-}
-
-export interface FalMinimaxH3MaxStylesLowPolyResponse {
-  /** Generated 768P retro low-poly 3D video with audio. */
-  video: {
-    url: string;
-    content_type?: string | null;
-    file_name?: string | null;
-    file_size?: number | null;
-  };
-  /** Seed used for this generation. */
-  seed: number;
-}
-export interface FalRunMinimaxH3MaxStylesNamespace {
-  lowPoly: ((
-    params: FalMinimaxH3MaxStylesLowPolyRequest,
-    signal?: AbortSignal
-  ) => Promise<FalMinimaxH3MaxStylesLowPolyResponse>) & {
-    schema: ApicitySchema<FalMinimaxH3MaxStylesLowPolyRequest>;
-  };
-}
-
-export interface FalMinimaxH3MaxStylesHandDrawnResponse {
-  /** Generated 768P hand-drawn animation video with audio. */
-  video: {
-    url: string;
-    content_type?: string | null;
-    file_name?: string | null;
-    file_size?: number | null;
-  };
-  /** Seed used for this generation. */
-  seed: number;
-}
-export interface FalRunMinimaxH3MaxStylesNamespace {
-  handDrawn: ((
-    params: FalMinimaxH3MaxStylesHandDrawnRequest,
-    signal?: AbortSignal
-  ) => Promise<FalMinimaxH3MaxStylesHandDrawnResponse>) & {
-    schema: ApicitySchema<FalMinimaxH3MaxStylesHandDrawnRequest>;
-  };
-}
-
-export interface FalMinimaxH3MaxStylesSixteenBitPixelResponse {
-  /** Generated 768P pixel-animation video with audio. */
-  video: {
-    url: string;
-    content_type?: string | null;
-    file_name?: string | null;
-    file_size?: number | null;
-  };
-  /** Seed used for this generation. */
-  seed: number;
-}
-export interface FalRunMinimaxH3MaxStylesNamespace {
-  sixteenBitPixel: ((
-    params: FalMinimaxH3MaxStylesSixteenBitPixelRequest,
-    signal?: AbortSignal
-  ) => Promise<FalMinimaxH3MaxStylesSixteenBitPixelResponse>) & {
-    schema: ApicitySchema<FalMinimaxH3MaxStylesSixteenBitPixelRequest>;
-  };
 }
 
 export interface FalBytedanceSeedance2p0UsTextToVideoResponse {

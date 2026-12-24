@@ -122,16 +122,6 @@ import {
   FalBytedanceSeedance2p0UsReferenceToVideoResponse,
   FalBytedanceSeedance2p0UsImageToVideoResponse,
   FalBytedanceSeedance2p0UsTextToVideoResponse,
-  FalMinimaxH3MaxStylesSixteenBitPixelRequest,
-  FalMinimaxH3MaxStylesHandDrawnRequest,
-  FalMinimaxH3MaxStylesLowPolyRequest,
-  FalMinimaxH3MaxStylesSixteenBitPixelResponse,
-  FalMinimaxH3MaxStylesHandDrawnResponse,
-  FalMinimaxH3MaxStylesLowPolyResponse,
-  FalMinimaxH3MaxStylesRetroToon70sRequest,
-  FalMinimaxH3MaxStylesRetroToon70sResponse,
-  FalMinimaxH3MaxStylesVhsRequest,
-  FalMinimaxH3MaxStylesVhsResponse,
   FalPixverseMusicVideoVibemvRequest,
   FalPixverseMusicVideoVibemvResponse,
   FalPixverseV7TextToVideoRequest,
@@ -142,8 +132,6 @@ import {
   FalPixelcutLoopingVideoResponse,
   FalXaiGrokVoiceRequest,
   FalXaiGrokVoiceResponse,
-  FalFlux3ActionSo101Request,
-  FalFlux3ActionSo101Response,
   FalOpenrouterRouterDecisionsRequest,
   FalOpenrouterRouterDecisionsResponse,
   FalVeedCleanAudioRequest,
@@ -166,14 +154,6 @@ import {
   FalKandinsky6ProImageToVideoResponse,
   FalKandinsky6ProTextToVideoRequest,
   FalKandinsky6ProTextToVideoResponse,
-  FalKandinsky6LiteImageToVideoRequest,
-  FalKandinsky6LiteImageToVideoResponse,
-  FalKandinsky6LiteTextToVideoRequest,
-  FalKandinsky6LiteTextToVideoResponse,
-  FalKandinsky6VsrLiteRequest,
-  FalKandinsky6VsrLiteResponse,
-  FalKandinsky6VsrRequest,
-  FalKandinsky6VsrResponse,
   FalMinimaxH3MaxRelightRequest,
   FalMinimaxH3MaxReframeVideoRequest,
   FalMinimaxH3MaxRelightResponse,
@@ -230,14 +210,8 @@ import {
   FalLumaAgentRayV3p2VideoToVideoRequest,
   FalLumaAgentRayV3p2ReframeResponse,
   FalLumaAgentRayV3p2ReframeRequest,
-  FalNvidiaCosmos3SuperTextToImageResponse,
-  FalNvidiaCosmos3SuperTextToImageRequest,
   FalNvidiaCosmos3SuperImageToVideoResponse,
   FalNvidiaCosmos3SuperImageToVideoRequest,
-  FalMicrosoftMaiImage2p5ProEditResponse,
-  FalMicrosoftMaiImage2p5ProEditRequest,
-  FalMicrosoftMaiImage2p5ProResponse,
-  FalMicrosoftMaiImage2p5ProRequest,
   FalMicrosoftMaiImage2p7EditResponse,
   FalMicrosoftMaiImage2p7EditRequest,
   FalMicrosoftMaiImage2p7TextToImageResponse,
@@ -644,10 +618,6 @@ import {
   FalQwenImageResponse,
   FalQwenImageEditRequest,
   FalQwenImageEditResponse,
-  FalGptImage1p5Request,
-  FalGptImage1p5Response,
-  FalGptImage1p5EditRequest,
-  FalGptImage1p5EditResponse,
   FalNanoBananaTextToImageRequest,
   FalNanoBananaTextToImageResponse,
   FalNanoBananaEditRequest,
@@ -757,18 +727,12 @@ import {
   FalBytedanceSeedance2p0UsReferenceToVideoRequestSchema,
   FalBytedanceSeedance2p0UsImageToVideoRequestSchema,
   FalBytedanceSeedance2p0UsTextToVideoRequestSchema,
-  FalMinimaxH3MaxStylesSixteenBitPixelRequestSchema,
-  FalMinimaxH3MaxStylesHandDrawnRequestSchema,
-  FalMinimaxH3MaxStylesLowPolyRequestSchema,
-  FalMinimaxH3MaxStylesRetroToon70sRequestSchema,
-  FalMinimaxH3MaxStylesVhsRequestSchema,
   FalPixverseMusicVideoVibemvRequestSchema,
   FalPixverseV7TextToVideoRequestSchema,
   FalPixverseV7ImageToVideoRequestSchema,
   FalPixverseV7ReferenceToVideoRequestSchema,
   FalPixelcutLoopingVideoRequestSchema,
   FalXaiGrokVoiceRequestSchema,
-  FalFlux3ActionSo101RequestSchema,
   FalOpenrouterRouterDecisionsRequestSchema,
   FalVeedCleanAudioRequestSchema,
   FalKlingVideoO3ProTextToVideoRequestSchema,
@@ -780,10 +744,6 @@ import {
   FalFlux2FlexRequestSchema,
   FalKandinsky6ProImageToVideoRequestSchema,
   FalKandinsky6ProTextToVideoRequestSchema,
-  FalKandinsky6LiteImageToVideoRequestSchema,
-  FalKandinsky6LiteTextToVideoRequestSchema,
-  FalKandinsky6VsrLiteRequestSchema,
-  FalKandinsky6VsrRequestSchema,
   FalMinimaxH3MaxRelightRequestSchema,
   FalMinimaxH3MaxReframeVideoRequestSchema,
   FalViduQ4ReferenceToVideoRequestSchema,
@@ -812,10 +772,7 @@ import {
   FalLumaAgentRayV3p2ImageToVideoRequestSchema,
   FalLumaAgentRayV3p2VideoToVideoRequestSchema,
   FalLumaAgentRayV3p2ReframeRequestSchema,
-  FalNvidiaCosmos3SuperTextToImageRequestSchema,
   FalNvidiaCosmos3SuperImageToVideoRequestSchema,
-  FalMicrosoftMaiImage2p5ProEditRequestSchema,
-  FalMicrosoftMaiImage2p5ProRequestSchema,
   FalMicrosoftMaiImage2p7EditRequestSchema,
   FalMicrosoftMaiImage2p7TextToImageRequestSchema,
   FalMicrosoftMaiImage2p7FlashEditRequestSchema,
@@ -1012,8 +969,6 @@ import {
   FalXaiGrokImagineImageEditRequestSchema,
   FalQwenImageRequestSchema,
   FalQwenImageEditRequestSchema,
-  FalGptImage1p5RequestSchema,
-  FalGptImage1p5EditRequestSchema,
   FalNanoBananaTextToImageRequestSchema,
   FalNanoBananaEditRequestSchema,
   FalXaiGrokImagineVideoImageToVideoRequestSchema,
@@ -3226,31 +3181,6 @@ export function createFal(opts: FalOptions): FalProvider {
   });
 
   // sig-ok: stylistic dotPath divergence from URL
-  // POST https://fal.run/fal-ai/gpt-image-1.5/edit
-  // Docs: https://fal.ai/models/fal-ai/gpt-image-1.5/edit/api
-  const gptImage1p5Edit = jsonBody<
-    FalGptImage1p5EditRequest,
-    FalGptImage1p5EditResponse
-  >("POST", "/fal-ai/gpt-image-1.5/edit", FalGptImage1p5EditRequestSchema, {
-    base: runBaseURL,
-  });
-
-  // sig-ok: stylistic dotPath divergence from URL
-  // POST https://fal.run/fal-ai/gpt-image-1.5
-  // Docs: https://fal.ai/models/fal-ai/gpt-image-1.5/api
-  const gptImage1p5 = Object.assign(
-    jsonBody<FalGptImage1p5Request, FalGptImage1p5Response>(
-      "POST",
-      "/fal-ai/gpt-image-1.5",
-      FalGptImage1p5RequestSchema,
-      { base: runBaseURL }
-    ),
-    {
-      edit: gptImage1p5Edit,
-    }
-  );
-
-  // sig-ok: stylistic dotPath divergence from URL
   // POST https://fal.run/fal-ai/qwen-image
   // Docs: https://fal.ai/models/fal-ai/qwen-image/api
   const qwenImage = Object.assign(
@@ -4239,40 +4169,6 @@ export function createFal(opts: FalOptions): FalProvider {
   );
 
   // sig-ok: stylistic dotPath divergence from URL
-  // POST https://fal.run/microsoft/mai-image-2.5-pro/edit
-  // Docs: https://fal.ai/models/microsoft/mai-image-2.5-pro/edit/api
-  const microsoftMaiImage2p5ProEdit = jsonBody<
-    FalMicrosoftMaiImage2p5ProEditRequest,
-    FalMicrosoftMaiImage2p5ProEditResponse
-  >(
-    "POST",
-    "/microsoft/mai-image-2.5-pro/edit",
-    FalMicrosoftMaiImage2p5ProEditRequestSchema,
-    { base: runBaseURL }
-  );
-
-  // sig-ok: stylistic dotPath divergence from URL
-  // POST https://fal.run/microsoft/mai-image-2.5-pro
-  // Docs: https://fal.ai/models/microsoft/mai-image-2.5-pro/api
-  const microsoftMaiImage2p5Pro = Object.assign(
-    jsonBody<
-      FalMicrosoftMaiImage2p5ProRequest,
-      FalMicrosoftMaiImage2p5ProResponse
-    >(
-      "POST",
-      "/microsoft/mai-image-2.5-pro",
-      FalMicrosoftMaiImage2p5ProRequestSchema,
-      { base: runBaseURL }
-    ),
-    {
-      // sig-ok: stylistic dotPath divergence from URL
-      // POST https://fal.run/microsoft/mai-image-2.5-pro/edit
-      // Docs: https://fal.ai/models/microsoft/mai-image-2.5-pro/edit/api
-      edit: microsoftMaiImage2p5ProEdit,
-    }
-  );
-
-  // sig-ok: stylistic dotPath divergence from URL
   // POST https://fal.run/microsoft/mai-image-2.7/edit
   // Docs: https://fal.ai/models/microsoft/mai-image-2.7/edit/api
   const microsoftMaiImage2p7Edit = jsonBody<
@@ -4332,18 +4228,6 @@ export function createFal(opts: FalOptions): FalProvider {
     "POST",
     "/nvidia/cosmos-3-super/image-to-video",
     FalNvidiaCosmos3SuperImageToVideoRequestSchema,
-    { base: runBaseURL }
-  );
-
-  // POST https://fal.run/nvidia/cosmos-3-super/text-to-image
-  // Docs: https://fal.ai/models/nvidia/cosmos-3-super/text-to-image/api
-  const nvidiaCosmos3SuperTextToImage = jsonBody<
-    FalNvidiaCosmos3SuperTextToImageRequest,
-    FalNvidiaCosmos3SuperTextToImageResponse
-  >(
-    "POST",
-    "/nvidia/cosmos-3-super/text-to-image",
-    FalNvidiaCosmos3SuperTextToImageRequestSchema,
     { base: runBaseURL }
   );
 
@@ -4692,60 +4576,6 @@ export function createFal(opts: FalOptions): FalProvider {
   });
 
   // sig-ok: stylistic dotPath divergence from URL
-  // POST https://fal.run/fal-ai/kandinsky6-vsr/lite
-  // Docs: https://fal.ai/models/fal-ai/kandinsky6-vsr/lite/api
-  const kandinsky6VsrLite = jsonBody<
-    FalKandinsky6VsrLiteRequest,
-    FalKandinsky6VsrLiteResponse
-  >("POST", "/fal-ai/kandinsky6-vsr/lite", FalKandinsky6VsrLiteRequestSchema, {
-    base: runBaseURL,
-  });
-
-  // sig-ok: stylistic dotPath divergence from URL
-  // POST https://fal.run/fal-ai/kandinsky6-vsr
-  // Docs: https://fal.ai/models/fal-ai/kandinsky6-vsr/api
-  const kandinsky6Vsr = Object.assign(
-    jsonBody<FalKandinsky6VsrRequest, FalKandinsky6VsrResponse>(
-      "POST",
-      "/fal-ai/kandinsky6-vsr",
-      FalKandinsky6VsrRequestSchema,
-      { base: runBaseURL }
-    ),
-    {
-      // sig-ok: stylistic dotPath divergence from URL
-      // POST https://fal.run/fal-ai/kandinsky6-vsr/lite
-      // Docs: https://fal.ai/models/fal-ai/kandinsky6-vsr/lite/api
-      lite: kandinsky6VsrLite,
-    }
-  );
-
-  // sig-ok: stylistic dotPath divergence from URL
-  // POST https://fal.run/fal-ai/kandinsky6-lite/text-to-video
-  // Docs: https://fal.ai/models/fal-ai/kandinsky6-lite/text-to-video/api
-  const kandinsky6LiteTextToVideo = jsonBody<
-    FalKandinsky6LiteTextToVideoRequest,
-    FalKandinsky6LiteTextToVideoResponse
-  >(
-    "POST",
-    "/fal-ai/kandinsky6-lite/text-to-video",
-    FalKandinsky6LiteTextToVideoRequestSchema,
-    { base: runBaseURL }
-  );
-
-  // sig-ok: stylistic dotPath divergence from URL
-  // POST https://fal.run/fal-ai/kandinsky6-lite/image-to-video
-  // Docs: https://fal.ai/models/fal-ai/kandinsky6-lite/image-to-video/api
-  const kandinsky6LiteImageToVideo = jsonBody<
-    FalKandinsky6LiteImageToVideoRequest,
-    FalKandinsky6LiteImageToVideoResponse
-  >(
-    "POST",
-    "/fal-ai/kandinsky6-lite/image-to-video",
-    FalKandinsky6LiteImageToVideoRequestSchema,
-    { base: runBaseURL }
-  );
-
-  // sig-ok: stylistic dotPath divergence from URL
   // POST https://fal.run/fal-ai/kandinsky6-pro/text-to-video
   // Docs: https://fal.ai/models/fal-ai/kandinsky6-pro/text-to-video/api
   const kandinsky6ProTextToVideo = jsonBody<
@@ -4883,16 +4713,6 @@ export function createFal(opts: FalOptions): FalProvider {
     { base: runBaseURL }
   );
 
-  // sig-ok: stylistic dotPath divergence from URL
-  // POST https://fal.run/fal-ai/flux-3-action/so101
-  // Docs: https://fal.ai/models/fal-ai/flux-3-action/so101/api
-  const flux3ActionSo101 = jsonBody<
-    FalFlux3ActionSo101Request,
-    FalFlux3ActionSo101Response
-  >("POST", "/fal-ai/flux-3-action/so101", FalFlux3ActionSo101RequestSchema, {
-    base: runBaseURL,
-  });
-
   // POST https://fal.run/xai/grok-voice
   // Docs: https://fal.ai/models/xai/grok-voice/api
   const xaiGrokVoice = Object.assign(
@@ -4959,66 +4779,6 @@ export function createFal(opts: FalOptions): FalProvider {
     "POST",
     "/pixverse/v7/reference-to-video",
     FalPixverseV7ReferenceToVideoRequestSchema,
-    { base: runBaseURL }
-  );
-
-  // POST https://fal.run/minimax/h3-max/styles/vhs
-  // Docs: https://fal.ai/models/minimax/h3-max/styles/vhs/api
-  const minimaxH3MaxStylesVhs = jsonBody<
-    FalMinimaxH3MaxStylesVhsRequest,
-    FalMinimaxH3MaxStylesVhsResponse
-  >(
-    "POST",
-    "/minimax/h3-max/styles/vhs",
-    FalMinimaxH3MaxStylesVhsRequestSchema,
-    { base: runBaseURL }
-  );
-
-  // POST https://fal.run/minimax/h3-max/styles/retro-toon-70s
-  // Docs: https://fal.ai/models/minimax/h3-max/styles/retro-toon-70s/api
-  const minimaxH3MaxStylesRetroToon70s = jsonBody<
-    FalMinimaxH3MaxStylesRetroToon70sRequest,
-    FalMinimaxH3MaxStylesRetroToon70sResponse
-  >(
-    "POST",
-    "/minimax/h3-max/styles/retro-toon-70s",
-    FalMinimaxH3MaxStylesRetroToon70sRequestSchema,
-    { base: runBaseURL }
-  );
-
-  // POST https://fal.run/minimax/h3-max/styles/low-poly
-  // Docs: https://fal.ai/models/minimax/h3-max/styles/low-poly/api
-  const minimaxH3MaxStylesLowPoly = jsonBody<
-    FalMinimaxH3MaxStylesLowPolyRequest,
-    FalMinimaxH3MaxStylesLowPolyResponse
-  >(
-    "POST",
-    "/minimax/h3-max/styles/low-poly",
-    FalMinimaxH3MaxStylesLowPolyRequestSchema,
-    { base: runBaseURL }
-  );
-
-  // POST https://fal.run/minimax/h3-max/styles/hand-drawn
-  // Docs: https://fal.ai/models/minimax/h3-max/styles/hand-drawn/api
-  const minimaxH3MaxStylesHandDrawn = jsonBody<
-    FalMinimaxH3MaxStylesHandDrawnRequest,
-    FalMinimaxH3MaxStylesHandDrawnResponse
-  >(
-    "POST",
-    "/minimax/h3-max/styles/hand-drawn",
-    FalMinimaxH3MaxStylesHandDrawnRequestSchema,
-    { base: runBaseURL }
-  );
-
-  // POST https://fal.run/minimax/h3-max/styles/16bit-pixel
-  // Docs: https://fal.ai/models/minimax/h3-max/styles/16bit-pixel/api
-  const minimaxH3MaxStylesSixteenBitPixel = jsonBody<
-    FalMinimaxH3MaxStylesSixteenBitPixelRequest,
-    FalMinimaxH3MaxStylesSixteenBitPixelResponse
-  >(
-    "POST",
-    "/minimax/h3-max/styles/16bit-pixel",
-    FalMinimaxH3MaxStylesSixteenBitPixelRequestSchema,
     { base: runBaseURL }
   );
 
@@ -5747,12 +5507,6 @@ export function createFal(opts: FalOptions): FalProvider {
       // Docs: https://fal.ai/models/pixelcut/looping-video/api
       loopingVideo: pixelcutLoopingVideo,
     },
-    flux3Action: {
-      // sig-ok: stylistic dotPath divergence from URL
-      // POST https://fal.run/fal-ai/flux-3-action/so101
-      // Docs: https://fal.ai/models/fal-ai/flux-3-action/so101/api
-      so101: flux3ActionSo101,
-    },
     openrouter: {
       router: {
         // POST https://fal.run/openrouter/router/decisions
@@ -5789,20 +5543,6 @@ export function createFal(opts: FalOptions): FalProvider {
       // Docs: https://fal.ai/models/fal-ai/kandinsky6-pro/text-to-video/api
       textToVideo: kandinsky6ProTextToVideo,
     },
-    kandinsky6Lite: {
-      // sig-ok: stylistic dotPath divergence from URL
-      // POST https://fal.run/fal-ai/kandinsky6-lite/image-to-video
-      // Docs: https://fal.ai/models/fal-ai/kandinsky6-lite/image-to-video/api
-      imageToVideo: kandinsky6LiteImageToVideo,
-      // sig-ok: stylistic dotPath divergence from URL
-      // POST https://fal.run/fal-ai/kandinsky6-lite/text-to-video
-      // Docs: https://fal.ai/models/fal-ai/kandinsky6-lite/text-to-video/api
-      textToVideo: kandinsky6LiteTextToVideo,
-    },
-    // sig-ok: stylistic dotPath divergence from URL
-    // POST https://fal.run/fal-ai/kandinsky6-vsr
-    // Docs: https://fal.ai/models/fal-ai/kandinsky6-vsr/api
-    kandinsky6Vsr,
     vidu: {
       q4: {
         // sig-ok: stylistic dotPath divergence from URL
@@ -5923,19 +5663,12 @@ export function createFal(opts: FalOptions): FalProvider {
     },
     nvidia: {
       cosmos3Super: {
-        // POST https://fal.run/nvidia/cosmos-3-super/text-to-image
-        // Docs: https://fal.ai/models/nvidia/cosmos-3-super/text-to-image/api
-        textToImage: nvidiaCosmos3SuperTextToImage,
         // POST https://fal.run/nvidia/cosmos-3-super/image-to-video
         // Docs: https://fal.ai/models/nvidia/cosmos-3-super/image-to-video/api
         imageToVideo: nvidiaCosmos3SuperImageToVideo,
       },
     },
     microsoft: {
-      // sig-ok: stylistic dotPath divergence from URL
-      // POST https://fal.run/microsoft/mai-image-2.5-pro
-      // Docs: https://fal.ai/models/microsoft/mai-image-2.5-pro/api
-      maiImage2p5Pro: microsoftMaiImage2p5Pro,
       maiImage2p7: {
         // sig-ok: stylistic dotPath divergence from URL
         // POST https://fal.run/microsoft/mai-image-2.7/edit
@@ -6629,24 +6362,6 @@ export function createFal(opts: FalOptions): FalProvider {
     },
     minimax: {
       h3Max: {
-        styles: {
-          // sig-ok: 16bit-pixel starts with a digit; spell the number in the identifier
-          // POST https://fal.run/minimax/h3-max/styles/16bit-pixel
-          // Docs: https://fal.ai/models/minimax/h3-max/styles/16bit-pixel/api
-          sixteenBitPixel: minimaxH3MaxStylesSixteenBitPixel,
-          // POST https://fal.run/minimax/h3-max/styles/hand-drawn
-          // Docs: https://fal.ai/models/minimax/h3-max/styles/hand-drawn/api
-          handDrawn: minimaxH3MaxStylesHandDrawn,
-          // POST https://fal.run/minimax/h3-max/styles/low-poly
-          // Docs: https://fal.ai/models/minimax/h3-max/styles/low-poly/api
-          lowPoly: minimaxH3MaxStylesLowPoly,
-          // POST https://fal.run/minimax/h3-max/styles/retro-toon-70s
-          // Docs: https://fal.ai/models/minimax/h3-max/styles/retro-toon-70s/api
-          retroToon70s: minimaxH3MaxStylesRetroToon70s,
-          // POST https://fal.run/minimax/h3-max/styles/vhs
-          // Docs: https://fal.ai/models/minimax/h3-max/styles/vhs/api
-          vhs: minimaxH3MaxStylesVhs,
-        },
         lipSync: {
           // POST https://fal.run/minimax/h3-max/lip-sync/image-to-video
           // Docs: https://fal.ai/models/minimax/h3-max/lip-sync/image-to-video/api
@@ -6881,7 +6596,6 @@ export function createFal(opts: FalOptions): FalProvider {
         },
       },
     },
-    gptImage1p5,
     hunyuan: {
       v3: {
         instructEdit: hunyuanImageV3InstructEdit,

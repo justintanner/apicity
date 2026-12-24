@@ -114,6 +114,20 @@ function maxImageCount(p: Record<string, unknown>): number {
   return asNumber(p.max_images) ?? 1;
 }
 
+// Mureka song generates 1–3 outputs per request (`num_outputs`, integer 1–3,
+// default 1); the queue OpenAPI states each song is billed separately.
+// Non-integer or out-of-range values fail closed.
+function murekaOutputs(p: Record<string, unknown>): number | undefined {
+  if (p.num_outputs === undefined) return 1;
+  const count = asNumber(p.num_outputs);
+  return count !== undefined &&
+    Number.isInteger(count) &&
+    count >= 1 &&
+    count <= 3
+    ? count
+    : undefined;
+}
+
 // fal counts a megapixel as 1024 x 1024 = 1,048,576 pixels, not 1,000,000.
 // Every billed record that tells the two apart agrees: fal-ai/qwen-image
 // billed a square_hd (1024x1024) image as 1 megapixel, the two edit endpoints
@@ -3962,10 +3976,12 @@ export const fal: Record<string, ModelPricing> = {
   // Lyrics-mode mureka-7.6 recorded 6 units; rates follow the model page's card,
   // read 2026-11-04 with the pricing API at $0.005 a unit ($0.03). They were $0.0075
   // a unit ($0.045) on 2026-10-15, confirmed then by the usage API.
+  // Queue OpenAPI (2026-12-21, re-read 2026-12-23) adds num_outputs (integer
+  // 1–3, default 1): "Each song is billed separately."
   "mureka/api/generate/song": {
     kind: "perUnit",
     unit: "generations",
-    units: () => 1,
+    units: murekaOutputs,
     select: [
       { name: "model", pick: (p) => asString(p.model) ?? "mureka-9.5" },
       { name: "mode", pick: (p) => (p.lyrics != null ? "lyrics" : "prompt") },

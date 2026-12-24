@@ -13587,7 +13587,8 @@ const FalMurekaModelAliasSchema = z
 
 // Mureka instrumental generation. output_format and enable_safety_checker
 // re-read from the live queue OpenAPI on 2026-12-11
-// (sha256 f6fce2d02e1f890305e88c96928a817643d2d1bcfb37b93e759b961d814ebe06).
+// (sha256 f6fce2d02e1f890305e88c96928a817643d2d1bcfb37b93e759b961d814ebe06);
+// num_outputs re-read on 2026-12-23 (matches the 2026-12-21 survey copy).
 // Docs: https://fal.ai/models/mureka/api/generate/instrumental/api
 export const FalMurekaApiGenerateInstrumentalRequestSchema = z
   .object({
@@ -13612,6 +13613,15 @@ export const FalMurekaApiGenerateInstrumentalRequestSchema = z
       .optional()
       .describe(
         "Instrumental ID returned by /files/upload with purpose='instrumental'. Provide exactly one of instrumental_id or prompt."
+      ),
+    num_outputs: z
+      .number()
+      .int()
+      .min(1)
+      .max(3)
+      .default(1)
+      .describe(
+        "Number of instrumentals to generate. Each is billed separately."
       ),
     output_format: z
       .enum(["mp3", "wav", "flac"])
@@ -13641,7 +13651,8 @@ export type FalMurekaApiGenerateInstrumentalParsedRequest = z.output<
 
 // Mureka song generation. output_format, enable_safety_checker and duration
 // re-read from the live queue OpenAPI on 2026-12-11
-// (sha256 7051040d90849766a6403de8e8573537ac13cf4d22002621dd74d7286748d7d5).
+// (sha256 7051040d90849766a6403de8e8573537ac13cf4d22002621dd74d7286748d7d5);
+// num_outputs re-read on 2026-12-23 (matches the 2026-12-21 survey copy).
 // The duration's mureka-9.5-only rule is prose upstream, so it stays in the
 // description rather than a refinement.
 // Docs: https://fal.ai/models/mureka/api/generate/song/api
@@ -13723,6 +13734,13 @@ export const FalMurekaApiGenerateSongRequestSchema = z
       .describe(
         "Melody ID returned by /files/upload with purpose='melody'. This cannot be combined with prompt, reference_id, or vocal_id."
       ),
+    num_outputs: z
+      .number()
+      .int()
+      .min(1)
+      .max(3)
+      .default(1)
+      .describe("Number of songs to generate. Each song is billed separately."),
     output_format: z
       .enum(["mp3", "wav", "flac"])
       .default("mp3")

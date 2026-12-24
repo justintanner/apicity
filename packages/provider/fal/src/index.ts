@@ -502,6 +502,7 @@ export type {
   FalNanoBanana2p1TextToImageParsedRequest,
   FalNanoBanana2p1TextToImageResponse,
   FalRunNanoBanana2p1Namespace,
+  FalMurekaGeneratedSong,
   FalMurekaApiGeneratePodcastRequest,
   FalMurekaApiGeneratePodcastRequestInput,
   FalMurekaApiGeneratePodcastParsedRequest,

@@ -7875,7 +7875,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       unit: "characters",
       source: {
         url: "https://wavespeed.ai/models/elevenlabs/eleven-v4",
-        asOf: "2026-12-11",
+        asOf: "2026-12-21",
       },
     },
     ["POST api.v3.elevenlabs.elevenV4"]
@@ -7887,7 +7887,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       unit: "characters",
       source: {
         url: "https://wavespeed.ai/models/elevenlabs/eleven-v4-turbo",
-        asOf: "2026-12-11",
+        asOf: "2026-12-21",
       },
     },
     ["POST api.v3.elevenlabs.elevenV4Turbo"]

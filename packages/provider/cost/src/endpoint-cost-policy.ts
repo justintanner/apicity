@@ -760,7 +760,7 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     },
     tier: "expensive",
     rationale:
-      "Text-to-speech lists at $0.080 per 1,000 characters ($0.00008–$0.800 across 1–10,000 characters)",
+      "Text-to-speech lists at $0.120 per 1,000 characters ($0.00012–$0.600 across the 1–5,000 characters WaveSpeed accepts)",
   },
   {
     match: {
@@ -770,7 +770,7 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     },
     tier: "expensive",
     rationale:
-      "Text-to-speech lists at $0.040 per 1,000 characters ($0.00004–$0.400 across 1–10,000 characters)",
+      "Text-to-speech lists at $0.060 per 1,000 characters ($0.00006–$0.300 across the 1–5,000 characters WaveSpeed accepts)",
   },
   {
     match: {

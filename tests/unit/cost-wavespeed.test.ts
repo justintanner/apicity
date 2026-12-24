@@ -2031,7 +2031,7 @@ describe("wavespeed google/nano-banana-3/upscale", () => {
 describe("wavespeed elevenlabs/eleven-v4", () => {
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/elevenlabs-eleven-v4-2026-12-12.json",
+      "tests/fixtures/wavespeed-evidence/elevenlabs-eleven-v4-2026-12-24.json",
       "utf8"
     )
   ) as {
@@ -2051,16 +2051,16 @@ describe("wavespeed elevenlabs/eleven-v4", () => {
     }[];
   };
 
-  it("prices the page's sole price input at $0.08 per 1,000 characters", () => {
+  it("prices the page's sole price input at $0.12 per 1,000 characters", () => {
     expect(evidence.page.price_inputs).toEqual(["text"]);
-    expect(evidence.page.base_price / 1e6).toBe(0.08);
+    expect(evidence.page.base_price / 1e6).toBe(0.12);
     expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
       url: "https://wavespeed.ai/models/elevenlabs/eleven-v4",
-      asOf: "2026-12-11",
+      asOf: "2026-12-21",
     });
   });
 
-  // Free quotes (POST /api/v3/model/price) read 2026-12-12, list price.
+  // Free quotes (POST /api/v3/model/price) read 2026-12-24, list price.
   it.each(evidence.quotes)(
     "matches the $price quote for $characters character(s) with voice_id=$voice_id",
     ({ text, repeat, characters, price, discounted_price, ...rest }) => {
@@ -2078,13 +2078,14 @@ describe("wavespeed elevenlabs/eleven-v4", () => {
     }
   );
 
-  it("prices the recorded payload at $0.00048 (matching the wallet delta)", () => {
+  // The 2026-12-12 recording billed $0.00048, at the $0.08 rate of that day.
+  it("prices the recorded payload at $0.00072", () => {
     const result = estimate(evidence.model, {
       text: "Hello.",
       voice_id: "Alicia",
     });
     expect(result.warnings).toEqual([]);
-    expect(result.usd).toBeCloseTo(0.00048, 9);
+    expect(result.usd).toBeCloseTo(0.00072, 9);
   });
 
   it.each([
@@ -2106,7 +2107,7 @@ describe("wavespeed elevenlabs/eleven-v4", () => {
 describe("wavespeed elevenlabs/eleven-v4-turbo", () => {
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/elevenlabs-eleven-v4-turbo-2026-12-12.json",
+      "tests/fixtures/wavespeed-evidence/elevenlabs-eleven-v4-turbo-2026-12-24.json",
       "utf8"
     )
   ) as {
@@ -2126,16 +2127,16 @@ describe("wavespeed elevenlabs/eleven-v4-turbo", () => {
     }[];
   };
 
-  it("prices the page's sole price input at $0.04 per 1,000 characters", () => {
+  it("prices the page's sole price input at $0.06 per 1,000 characters", () => {
     expect(evidence.page.price_inputs).toEqual(["text"]);
-    expect(evidence.page.base_price / 1e6).toBe(0.04);
+    expect(evidence.page.base_price / 1e6).toBe(0.06);
     expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
       url: "https://wavespeed.ai/models/elevenlabs/eleven-v4-turbo",
-      asOf: "2026-12-11",
+      asOf: "2026-12-21",
     });
   });
 
-  // Free quotes (POST /api/v3/model/price) read 2026-12-12, list price.
+  // Free quotes (POST /api/v3/model/price) read 2026-12-24, list price.
   it.each(evidence.quotes)(
     "matches the $price quote for $characters character(s) with voice_id=$voice_id",
     ({ text, repeat, characters, price, discounted_price, ...rest }) => {
@@ -2153,13 +2154,14 @@ describe("wavespeed elevenlabs/eleven-v4-turbo", () => {
     }
   );
 
-  it("prices the recorded payload at $0.00024 (matching the wallet delta)", () => {
+  // The 2026-12-12 recording billed $0.00024, at the $0.04 rate of that day.
+  it("prices the recorded payload at $0.00036", () => {
     const result = estimate(evidence.model, {
       text: "Hello.",
       voice_id: "Alicia",
     });
     expect(result.warnings).toEqual([]);
-    expect(result.usd).toBeCloseTo(0.00024, 9);
+    expect(result.usd).toBeCloseTo(0.00036, 9);
   });
 
   it.each([

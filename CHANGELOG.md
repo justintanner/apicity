@@ -462,6 +462,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Breaking:** `@apicity/wavespeed` lowers the `text` limit for `api.v3.elevenlabs.elevenV4` and `elevenV4Turbo` from 10,000 to 5,000 characters. Above 5,000 code points, `@apicity/cost` returns zero USD with a warning. Split longer text into requests with `Array.from(text).length <= 5000` (ac-esvnmj).
+
 - **Breaking:** `@apicity/machgen` `MachGenGenerateRequestSchema` refuses more than 3 `src_video_urls` on image tasks (`T2I` and `I2I`) again, as 0.33.7 did. Releases 0.33.8 through 0.33.15 accepted more than 3 `src_video_urls` on image tasks (and unlisted speech aliases) because #1132 moved the 3-video cap into the schema refinement after the `T2I`/`I2I` early return. Every task now keeps the 3-video ceiling unless an `R2V` grid declares its own (such as Kling-v4's 5 and Seedance-2.6's 10); 3 or fewer `src_video_urls` on image tasks are unchanged. Migration: send at most 3 `src_video_urls` on image tasks (ac-62mx4i).
 
 - `@apicity/fal` updates `run.nanoBanana3.edit` (`google/nano-banana-3/edit`) with optional nullable `image_size` — accepting the six presets (`square_hd`, `square`, `portrait_4_3`, `portrait_16_9`, `landscape_4_3`, `landscape_16_9`) or a `{ width, height }` object (integers `1..14142`, default `512`, area `262,144..4,194,304` pixels and aspect ratio `1:8..8:1`) — and rejects combining `image_size` with `mask_url`, matching fal's live queue OpenAPI re-read 2026-12-23 (`pnpm run check:fal-schema-drift` reports zero drift on `google/nano-banana-3/edit`). Pricing (`FAL_DYNAMIC_BILLED_UNITS`), frontier registry (`i2i` #6), and existing replay fixtures are unchanged; zero spend (ac-c5rrkw).

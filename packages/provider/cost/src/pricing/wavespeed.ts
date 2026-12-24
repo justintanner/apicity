@@ -386,15 +386,13 @@ const seedreamV5p5OutputRates = {
 // WaveSpeed counts Unicode code points (runes) on `text` for both Eleven v4 and
 // Eleven v4 Turbo, as confirmed by free POST /api/v3/model/price quotes on
 // 2026-12-24: "😀" quoted 1 character ($0.00006 on Turbo, $0.00012 on v4) and
-// 5,000 emoji quoted $0.30 / $0.60. WaveSpeed took 10,000 characters on
-// 2026-12-12 and refuses more than 5,000 now; the request schemas still accept
-// 10,000, and this bound follows them. Empty, missing, non-string or
-// >10,000-character text fails closed.
+// 5,000 emoji quoted $0.30 / $0.60. WaveSpeed refused 5,001 code points
+// for both ASCII and emoji.
 const elevenV4Characters = (p: Record<string, unknown>): number | undefined => {
   const text = asString(p.text);
   if (text === undefined) return undefined;
   const count = Array.from(text).length;
-  return count >= 1 && count <= 10_000 ? count : undefined;
+  return count >= 1 && count <= 5_000 ? count : undefined;
 };
 
 // WaveSpeed counts Unicode code points (runes) on `text` (1–5,000) for HeyGen

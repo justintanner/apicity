@@ -219,4 +219,6 @@
 
 ### Changed
 
+- **Breaking:** `WaveSpeedElevenlabsElevenV4RequestSchema` and `WaveSpeedElevenlabsElevenV4TurboRequestSchema` lower the `text` limit from 10,000 to 5,000 characters to match WaveSpeed. Split longer text into requests with `Array.from(text).length <= 5000` (ac-esvnmj).
+
 - Widen all eight HappyWan Prime request schemas (`WaveSpeedAlibabaHappywanPrime{TextToVideo,ImageToVideo,ImageToVideoSpicy,ReferenceToVideo,MotionControl,TalkingAvatar,VideoEdit,VideoExtend}RequestSchema` on `api.v3.alibaba.happywanPrime.*`) to accept `resolution: "4k"` (`480p`/`720p`/`1080p`/`4k`, WaveSpeed default `720p`) while keeping the existing refinements (`image`/`last_image`, reference clip, and motion-control character guards). Plain `api.v3.alibaba.happywan.*` schemas remain on `480p`/`720p`/`1080p` and reject `"4k"`, uppercase `"4K"` is rejected on Prime as upstream does, and no other field changed. Verified against WaveSpeed's 2026-12-17 model catalog, model pages, and free `/api/v3/model/price` quotes with zero spend (ac-jhp4r0).

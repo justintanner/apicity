@@ -171,7 +171,7 @@ describe("apicity frontier", () => {
       /^1\s+Fun-Realtime-ASR-preview\s+1\.67%\s+alibaba\s+apiWs\.v1\.inference \(websocket\)\s+fun-asr-realtime\s+0\.00009 USD\/s\s+no$/m
     );
     expect(table).toMatch(
-      /^2\s+Scribe v3\s+1\.87%\s+elevenlabs\s+v1\.speechToText\s+scribe_v3\s+0\.0000555556 USD\/s\s+no$/m
+      /^2\s+Scribe v3\s+1\.87%\s+elevenlabs\s+v1\.speechToText\s+scribe_v3\s+0\.0000555556-0\.0000694444 USD\/s\s+no$/m
     );
     expect(table).toMatch(
       /^2\s+Scribe v3\s+1\.87%\s+wavespeed\s+api\.v3\.elevenlabs\.scribeV3\s+-\s+0\.0001666667-0\.0002 USD\/s\s+no$/m
@@ -180,7 +180,7 @@ describe("apicity frontier", () => {
       /^6\s+MAI-Transcribe-2\s+1\.97%\s+fal\s+microsoft\.maiTranscribe2\.speechToText\s+-\s+0\.0000277778 USD\/s\s+no$/m
     );
     expect(table).toMatch(
-      /^9\s+Scribe v2\s+2\.11%\s+elevenlabs\s+v1\.speechToText\s+scribe_v2\s+0\.0000555556 USD\/s\s+no$/m
+      /^9\s+Scribe v2\s+2\.11%\s+elevenlabs\s+v1\.speechToText\s+scribe_v2\s+0\.0000555556-0\.0000694444 USD\/s\s+no$/m
     );
     expect(table).toMatch(
       /^9\s+Scribe v2\s+2\.11%\s+fal\s+falAi\.elevenlabs\.speechToText\.scribeV2\s+-\s+0\.0001333333-0\.0001733333 USD\/s\s+no$/m
@@ -243,7 +243,7 @@ describe("apicity frontier", () => {
       price: expect.objectContaining({
         unit: "seconds",
         min: 0.0000555556,
-        max: 0.0000555556,
+        max: 0.0000694444,
       }),
     });
     expect(envelope.data[2]).toMatchObject({

@@ -3684,7 +3684,7 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
         dotPath: "v1.speechToText",
         modelId: "scribe_v3",
       })
-    ).toMatchObject({ unit: "seconds", min: 0.0000555556, max: 0.0000555556 });
+    ).toMatchObject({ unit: "seconds", min: 0.0000555556, max: 0.0000694444 });
     expect(
       frontierPrice({
         provider: "wavespeed",
@@ -3703,7 +3703,7 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
         dotPath: "v1.speechToText",
         modelId: "scribe_v2",
       })
-    ).toMatchObject({ unit: "seconds", min: 0.0000555556, max: 0.0000555556 });
+    ).toMatchObject({ unit: "seconds", min: 0.0000555556, max: 0.0000694444 });
     expect(
       frontierPrice({
         provider: "fal",
@@ -5335,7 +5335,7 @@ describe("frontier metrics, scores and transport", () => {
         /\| 1 +\| Fun-Realtime-ASR-preview \| Alibaba +\| 1\.73% +\| - +\| not yet in apicity +\|/
       );
       expect(stt).toMatch(
-        /\| 2 +\| Scribe v2 +\| ElevenLabs \| 2\.20% +\| 0\.0000555556 USD\/s \| \[elevenlabs `scribe_v2`\]/
+        /\| 2 +\| Scribe v2 +\| ElevenLabs \| 2\.20% +\| 0\.0000555556-0\.0000694444 USD\/s \| \[elevenlabs `scribe_v2`\]/
       );
       const s2s = doc.slice(
         doc.indexOf("## speech-to-speech (`s2s`)"),

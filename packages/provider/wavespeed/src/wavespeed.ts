@@ -71,8 +71,6 @@ import type {
   WaveSpeedElevenlabsElevenV4TurboRequest,
   WaveSpeedElevenlabsMusicRequest,
   WaveSpeedElevenlabsMusicV2Request,
-  WaveSpeedElevenlabsScribeV2Request,
-  WaveSpeedElevenlabsScribeV3Request,
   WaveSpeedMurekaAiMurekaV9GenerateBgmRequest,
   WaveSpeedMurekaAiMurekaV9GenerateSongRequest,
   WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequest,
@@ -235,8 +233,6 @@ import {
   WaveSpeedElevenlabsElevenV4TurboRequestSchema,
   WaveSpeedElevenlabsMusicRequestSchema,
   WaveSpeedElevenlabsMusicV2RequestSchema,
-  WaveSpeedElevenlabsScribeV2RequestSchema,
-  WaveSpeedElevenlabsScribeV3RequestSchema,
   WaveSpeedMurekaAiMurekaV9GenerateBgmRequestSchema,
   WaveSpeedMurekaAiMurekaV9GenerateSongRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema,
@@ -3173,38 +3169,6 @@ export function createWaveSpeed(
               );
             },
             { schema: WaveSpeedElevenlabsMusicV2RequestSchema }
-          ),
-          // POST https://api.wavespeed.ai/api/v3/elevenlabs/scribe-v2
-          // Docs: https://wavespeed.ai/models/elevenlabs/scribe-v2
-          scribeV2: Object.assign(
-            async (
-              body: WaveSpeedElevenlabsScribeV2Request,
-              signal?: AbortSignal
-            ) => {
-              return request<WaveSpeedPredictionResponse>(
-                "POST",
-                "/api/v3/elevenlabs/scribe-v2",
-                body,
-                signal
-              );
-            },
-            { schema: WaveSpeedElevenlabsScribeV2RequestSchema }
-          ),
-          // POST https://api.wavespeed.ai/api/v3/elevenlabs/scribe-v3
-          // Docs: https://wavespeed.ai/models/elevenlabs/scribe-v3
-          scribeV3: Object.assign(
-            async (
-              body: WaveSpeedElevenlabsScribeV3Request,
-              signal?: AbortSignal
-            ) => {
-              return request<WaveSpeedPredictionResponse>(
-                "POST",
-                "/api/v3/elevenlabs/scribe-v3",
-                body,
-                signal
-              );
-            },
-            { schema: WaveSpeedElevenlabsScribeV3RequestSchema }
           ),
         },
         murekaAi: {

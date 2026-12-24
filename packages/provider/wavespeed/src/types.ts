@@ -73,8 +73,6 @@ import type {
   WaveSpeedElevenlabsElevenV4TurboRequestSchema,
   WaveSpeedElevenlabsMusicRequestSchema,
   WaveSpeedElevenlabsMusicV2RequestSchema,
-  WaveSpeedElevenlabsScribeV2RequestSchema,
-  WaveSpeedElevenlabsScribeV3RequestSchema,
   WaveSpeedMurekaAiMurekaV9GenerateBgmRequestSchema,
   WaveSpeedMurekaAiMurekaV9GenerateSongRequestSchema,
   WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema,
@@ -2369,43 +2367,11 @@ export interface WaveSpeedElevenlabsMusicV2Method {
   ): Promise<WaveSpeedPredictionResponse>;
   schema: typeof WaveSpeedElevenlabsMusicV2RequestSchema;
 }
-export type WaveSpeedElevenlabsScribeV2Request = z.input<
-  typeof WaveSpeedElevenlabsScribeV2RequestSchema
->;
-
-/**
- * A model submit answers at once; poll `api.v3.predictions.result`, whose
- * completed `outputs` hold the structured speech-to-text transcription object.
- */
-export interface WaveSpeedElevenlabsScribeV2Method {
-  (
-    request: WaveSpeedElevenlabsScribeV2Request,
-    signal?: AbortSignal
-  ): Promise<WaveSpeedPredictionResponse>;
-  schema: typeof WaveSpeedElevenlabsScribeV2RequestSchema;
-}
-export type WaveSpeedElevenlabsScribeV3Request = z.input<
-  typeof WaveSpeedElevenlabsScribeV3RequestSchema
->;
-
-/**
- * A model submit answers at once; poll `api.v3.predictions.result`, whose
- * completed `outputs` hold the structured speech-to-text transcription object.
- */
-export interface WaveSpeedElevenlabsScribeV3Method {
-  (
-    request: WaveSpeedElevenlabsScribeV3Request,
-    signal?: AbortSignal
-  ): Promise<WaveSpeedPredictionResponse>;
-  schema: typeof WaveSpeedElevenlabsScribeV3RequestSchema;
-}
 export interface WaveSpeedElevenlabsNamespace {
   elevenV4: WaveSpeedElevenlabsElevenV4Method;
   elevenV4Turbo: WaveSpeedElevenlabsElevenV4TurboMethod;
   music: WaveSpeedElevenlabsMusicMethod;
   musicV2: WaveSpeedElevenlabsMusicV2Method;
-  scribeV2: WaveSpeedElevenlabsScribeV2Method;
-  scribeV3: WaveSpeedElevenlabsScribeV3Method;
 }
 export type WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequest = z.input<
   typeof WaveSpeedMurekaAiMurekaV9p5GenerateBgmRequestSchema

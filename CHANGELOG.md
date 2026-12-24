@@ -801,6 +801,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- **Breaking:** `@apicity/wavespeed` removes `api.v3.elevenlabs.scribeV2` and `api.v3.elevenlabs.scribeV3` after WaveSpeed withdrew both routes. `@apicity/cost` drops their WaveSpeed pricing and billing entries. Use `@apicity/elevenlabs` `v1.speechToText` with `model_id` set to `scribe_v2` or `scribe_v3` and pass the audio URL as `source_url` or a Blob as `file`. For v2, `@apicity/fal` also offers `run.falAi.elevenlabs.speechToText.scribeV2` with `audio_url` (ac-esvnmj).
+
 - **Breaking:** `@apicity/cost` removes `gpt-image-1.5` from its `openai` pricing, slug and display tables, and the `@apicity/openai` README no longer names it as served, because OpenAI shut the model down on 2026-12-01. Use `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare`. KIE still serves its own `gpt-image/1.5-text-to-image` and `gpt-image/1.5-image-to-image`, which are unchanged (ac-ydhhmo).
 
 - **Breaking:** `@apicity/kie` drops the Veo 3.1 tiers KIE retired on 2026-12-09. The generation schema rejects `veo3` and `veo3_fast`, and the extension schema rejects `fast` and `quality`. `@apicity/cost` removes their rates and the two generation IDs from its slug and display tables. Use `veo3_lite` for generation and `lite` for extension. (ac-tyv0bv)

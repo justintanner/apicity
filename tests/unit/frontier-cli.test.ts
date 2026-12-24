@@ -887,7 +887,7 @@ describe("apicity frontier", () => {
       /^2\s+Eleven v4 Turbo\s+1347\s+kie\s+api\.v1\.jobs\.createTask\s+elevenlabs\/text-to-speech-v4-turbo\s+0\.000028 USD\/character/m
     );
     expect(table).toMatch(
-      /^2\s+Eleven v4 Turbo\s+1347\s+wavespeed\s+api\.v3\.elevenlabs\.elevenV4Turbo\s+-\s+0\.00004 USD\/character/m
+      /^2\s+Eleven v4 Turbo\s+1347\s+wavespeed\s+api\.v3\.elevenlabs\.elevenV4Turbo\s+-\s+0\.00006 USD\/character/m
     );
     expect(table).toMatch(
       /^5\s+Fish Audio S3 Pro\s+1340\s+machgen\s+api\.v0\.generate\s+Fish-S3-Pro\s+0\.000015 USD\/byte/m
@@ -905,7 +905,7 @@ describe("apicity frontier", () => {
       /^3\s+Eleven v4\s+1345\s+machgen\s+api\.v0\.generate\s+Eleven-v4\s+0\.00008 USD\/character/m
     );
     expect(table).toMatch(
-      /^3\s+Eleven v4\s+1345\s+wavespeed\s+api\.v3\.elevenlabs\.elevenV4\s+-\s+0\.00008 USD\/character/m
+      /^3\s+Eleven v4\s+1345\s+wavespeed\s+api\.v3\.elevenlabs\.elevenV4\s+-\s+0\.00012 USD\/character/m
     );
     expect(table).toMatch(
       /^10\s+Gemini 3\.8 Flash TTS\s+1289\s+fal\s+google\.gemini3p8FlashTts\s+-\s+0\.000045 USD\/character/m
@@ -1041,8 +1041,8 @@ describe("apicity frontier", () => {
         dotPath: "api.v3.elevenlabs.elevenV4Turbo",
         price: expect.objectContaining({
           unit: "characters",
-          min: 0.00004,
-          max: 0.00004,
+          min: 0.00006,
+          max: 0.00006,
         }),
       })
     );
@@ -1100,8 +1100,8 @@ describe("apicity frontier", () => {
         dotPath: "api.v3.elevenlabs.elevenV4",
         price: expect.objectContaining({
           unit: "characters",
-          min: 0.00008,
-          max: 0.00008,
+          min: 0.00012,
+          max: 0.00012,
         }),
       })
     );

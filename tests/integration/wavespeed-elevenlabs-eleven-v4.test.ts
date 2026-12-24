@@ -14,7 +14,8 @@ import {
 const recording = "wavespeed/elevenlabs-eleven-v4";
 
 // Minimal TTS request: 6 characters ("Hello.") with the default preset voice
-// "Alicia" ($0.00048 at $0.08 per 1,000 characters, discount_rate 100).
+// "Alicia". Billed $0.00048 on 2026-12-12, at $0.08 per 1,000 characters; the
+// list rate has been $0.12 since 2026-12-21.
 const PAYLOAD = {
   text: "Hello.",
   voice_id: "Alicia",

@@ -546,6 +546,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "fal POST xai.grokImagineVideo.v1p5.textToVideo":
     "xai/grok-imagine-video/v1.5/text-to-video",
   "fal POST xai.grokVoice": "xai/grok-voice",
+  "fal WS microsoft.maiTranscribe2Streaming.realtime":
+    "microsoft/mai-transcribe-2-streaming/realtime",
   "fireworks POST inference.v1.chat.completions": "chat",
   "fireworks POST inference.v1.completions": "chat",
   "fireworks POST inference.v1.embeddings": "embeddings",

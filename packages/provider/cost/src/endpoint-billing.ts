@@ -575,6 +575,20 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "fal",
     {
       kind: "metered",
+      unit: "seconds",
+      reason:
+        "WebSocket session: MAI-Transcribe-2-Streaming Realtime bills $0.00015 per second of session time; the usage API reports whole billed seconds",
+      source: {
+        url: "https://fal.ai/models/microsoft/mai-transcribe-2-streaming/realtime",
+        asOf: "2026-12-24",
+      },
+    },
+    ["WS microsoft.maiTranscribe2Streaming.realtime"]
+  ),
+  ...rows(
+    "fal",
+    {
+      kind: "metered",
       unit: "images",
       source: {
         url: "https://fal.ai/models/kling/v4/long-image",

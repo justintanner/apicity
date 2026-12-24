@@ -301,6 +301,7 @@ const STT_STREAMING_UNMAPPED = STT_STREAMING_SEED.map(
   ([, model]) => model
 ).filter(
   (model) =>
+    model !== "MAI-Transcribe-2-Streaming" &&
     model !== "Gemini Transcribe Live 1" &&
     model !== "Grok Voice Transcribe 2.0 (Streaming)" &&
     model !== "ElevenLabs Scribe v3 Live" &&
@@ -4350,6 +4351,22 @@ describe("frontier generated registry", () => {
       },
     ]);
     expect(frontier("stt-streaming")).toMatchObject([
+      {
+        type: "stt-streaming",
+        rank: 3,
+        model: "MAI-Transcribe-2-Streaming",
+        score: 2.33,
+        provider: "fal",
+        dotPath: "microsoft.maiTranscribe2Streaming.realtime",
+        transport: "websocket",
+        price: {
+          unit: "seconds",
+          min: 0.00015,
+          max: 0.00015,
+          asOf: "2026-12-24",
+          url: "https://fal.ai/models/microsoft/mai-transcribe-2-streaming/realtime",
+        },
+      },
       {
         type: "stt-streaming",
         rank: 4,

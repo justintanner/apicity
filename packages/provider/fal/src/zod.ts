@@ -12277,6 +12277,69 @@ export type FalMicrosoftMaiImage2p7FlashTextToImageParsedRequest = z.output<
   typeof FalMicrosoftMaiImage2p7FlashTextToImageRequestSchema
 >;
 
+const FalMicrosoftMaiTranscribe2LanguageSchema = z.enum([
+  "af",
+  "ar",
+  "as",
+  "az",
+  "bg",
+  "bn",
+  "bs",
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "en",
+  "es",
+  "et",
+  "fa",
+  "fi",
+  "fil",
+  "fr",
+  "gl",
+  "gu",
+  "he",
+  "hi",
+  "hu",
+  "hy",
+  "id",
+  "is",
+  "it",
+  "ja",
+  "kk",
+  "kn",
+  "ko",
+  "lt",
+  "lv",
+  "mk",
+  "ml",
+  "mr",
+  "ms",
+  "nb",
+  "ne",
+  "nl",
+  "or",
+  "pa",
+  "pl",
+  "pt",
+  "ro",
+  "ru",
+  "sk",
+  "sl",
+  "sv",
+  "sw",
+  "ta",
+  "te",
+  "th",
+  "tr",
+  "uk",
+  "ur",
+  "vi",
+  "yue",
+  "zh",
+]);
+
 // Pinned to the live queue OpenAPI read on 2026-12-23
 // (sha256 dbd3fe2e60456c4421f385d420ead81f0990230a51f42b2fb050fc835b1ac0b2).
 // Field order follows x-fal-order-properties.
@@ -12287,70 +12350,7 @@ export const FalMicrosoftMaiTranscribe2SpeechToTextRequestSchema = z.object({
     .describe(
       "URL of the audio to transcribe (WAV, MP3, FLAC or Ogg-Opus), up to 250 MB and 2 hours."
     ),
-  language: z
-    .enum([
-      "af",
-      "ar",
-      "as",
-      "az",
-      "bg",
-      "bn",
-      "bs",
-      "ca",
-      "cs",
-      "da",
-      "de",
-      "el",
-      "en",
-      "es",
-      "et",
-      "fa",
-      "fi",
-      "fil",
-      "fr",
-      "gl",
-      "gu",
-      "he",
-      "hi",
-      "hu",
-      "hy",
-      "id",
-      "is",
-      "it",
-      "ja",
-      "kk",
-      "kn",
-      "ko",
-      "lt",
-      "lv",
-      "mk",
-      "ml",
-      "mr",
-      "ms",
-      "nb",
-      "ne",
-      "nl",
-      "or",
-      "pa",
-      "pl",
-      "pt",
-      "ro",
-      "ru",
-      "sk",
-      "sl",
-      "sv",
-      "sw",
-      "ta",
-      "te",
-      "th",
-      "tr",
-      "uk",
-      "ur",
-      "vi",
-      "yue",
-      "zh",
-    ])
-    .nullable()
+  language: FalMicrosoftMaiTranscribe2LanguageSchema.nullable()
     .optional()
     .describe(
       "Force transcription in one language (ISO 639 code). Leave empty to detect the language automatically, which also handles code switching; only set it when you are certain of the spoken language."
@@ -12388,6 +12388,101 @@ export type FalMicrosoftMaiTranscribe2SpeechToTextRequestInput =
   FalMicrosoftMaiTranscribe2SpeechToTextRequest;
 export type FalMicrosoftMaiTranscribe2SpeechToTextParsedRequest = z.output<
   typeof FalMicrosoftMaiTranscribe2SpeechToTextRequestSchema
+>;
+
+// Pinned to the live OpenAPI (MaiRealtimeEvent) and live WebSocket session
+// captured 2026-12-24 on wss://fal.run/microsoft/mai-transcribe-2-streaming/realtime.
+// Client events are sent as binary MessagePack frames; additional event
+// properties are passed through.
+// Docs: https://fal.ai/models/microsoft/mai-transcribe-2-streaming/realtime/api
+export const FalMicrosoftMaiTranscribe2StreamingRealtimeEventSchema =
+  z.looseObject({
+    type: z
+      .enum([
+        "session.update",
+        "input_audio_buffer.append",
+        "input_audio_buffer.commit",
+      ])
+      .or(z.string().min(1))
+      .describe(
+        "Realtime client event type: `session.update`, `input_audio_buffer.append`, or `input_audio_buffer.commit`."
+      ),
+    event_id: z
+      .string()
+      .optional()
+      .describe("Optional client-assigned event identifier."),
+    session: z
+      .looseObject({
+        type: z
+          .literal("transcription")
+          .optional()
+          .describe("Realtime session kind (`transcription`)."),
+        audio: z
+          .looseObject({
+            input: z
+              .looseObject({
+                format: z
+                  .looseObject({
+                    type: z
+                      .literal("audio/pcm")
+                      .optional()
+                      .describe("PCM16 mono input audio format (`audio/pcm`)."),
+                    rate: z
+                      .number()
+                      .int()
+                      .positive()
+                      .optional()
+                      .describe(
+                        "Input PCM16 sample rate in Hz (e.g. 16000 or 24000)."
+                      ),
+                  })
+                  .optional()
+                  .describe("Input audio format settings."),
+                transcription: z
+                  .looseObject({
+                    model: z
+                      .string()
+                      .optional()
+                      .describe(
+                        "Transcription model identifier (`MAI-Transcribe-2-Streaming`)."
+                      ),
+                    language:
+                      FalMicrosoftMaiTranscribe2LanguageSchema.nullable()
+                        .optional()
+                        .describe(
+                          "Optional ISO 639 language code (60 supported languages) or null for automatic detection."
+                        ),
+                    prompt: z
+                      .string()
+                      .nullable()
+                      .optional()
+                      .describe("Optional prompt or biasing text."),
+                  })
+                  .optional()
+                  .describe("Transcription settings."),
+              })
+              .optional()
+              .describe("Input audio settings."),
+          })
+          .optional()
+          .describe("Session audio settings."),
+      })
+      .optional()
+      .describe("Session configuration payload for `session.update` events."),
+    audio: z
+      .string()
+      .optional()
+      .describe(
+        "Base64-encoded PCM16 mono audio bytes for `input_audio_buffer.append` events."
+      ),
+  });
+export type FalMicrosoftMaiTranscribe2StreamingRealtimeEvent = z.input<
+  typeof FalMicrosoftMaiTranscribe2StreamingRealtimeEventSchema
+>;
+export type FalMicrosoftMaiTranscribe2StreamingRealtimeEventInput =
+  FalMicrosoftMaiTranscribe2StreamingRealtimeEvent;
+export type FalMicrosoftMaiTranscribe2StreamingRealtimeParsedEvent = z.output<
+  typeof FalMicrosoftMaiTranscribe2StreamingRealtimeEventSchema
 >;
 
 const FalNvidiaCosmos3SuperImageToVideoImageSizeSchema = z.object({

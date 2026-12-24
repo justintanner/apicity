@@ -2863,6 +2863,90 @@ function renderXaiSttServerTransport() {
 // (POST grok-imagine-video image-to-video) — the same calls that
 // fal-storage-upload-initiate.test.ts and fal-xai-grok-imagine-video.test.ts
 // replay end-to-end.
+function renderFalRealtimeServerTransport() {
+  return [
+    "## Realtime WebSocket transport",
+    "",
+    "`@apicity/fal/realtime` exports `connectFalMaiTranscribe2StreamingRealtime`",
+    "and `falMaiTranscribe2StreamingRealtimeURL`, a `ws`-backed WebSocket",
+    "transport for `wss://fal.run/microsoft/mai-transcribe-2-streaming/realtime`",
+    "(MAI-Transcribe-2-Streaming, 60 languages). It authenticates the upgrade",
+    "with `Authorization: Key <apiKey>`, so run it on the server (browsers",
+    "cannot set WebSocket headers and use a short-lived `fal_jwt_token`",
+    "instead). You can also open a session through the factory leaf",
+    "`fal.ws.microsoft.maiTranscribe2Streaming.realtime(options)`, which",
+    "lazy-loads `./realtime` so the main `@apicity/fal` entry point never",
+    "imports `ws`.",
+    "",
+    "```typescript",
+    'import { createFal } from "@apicity/fal";',
+    "",
+    "const fal = createFal({",
+    "  apiKey: process.env.FAL_API_KEY!,",
+    "});",
+    "",
+    "const connection = await fal.ws.microsoft.maiTranscribe2Streaming.realtime({",
+    "  onEvent: (event) => {",
+    '    if (event.type === "conversation.item.input_audio_transcription.delta") {',
+    '      process.stdout.write(event.delta ?? "");',
+    "    }",
+    '    if (event.type === "conversation.item.input_audio_transcription.completed") {',
+    '      console.log("\\nFinal:", event.transcript);',
+    "    }",
+    "  },",
+    "  onError: (error) => console.error(error.message),",
+    "});",
+    "",
+    "// Optional: configure input PCM16 sample rate and language",
+    "connection.send({",
+    '  type: "session.update",',
+    "  session: {",
+    '    type: "transcription",',
+    "    audio: {",
+    "      input: {",
+    '        format: { type: "audio/pcm", rate: 16000 },',
+    '        transcription: { language: "en" },',
+    "      },",
+    "    },",
+    "  },",
+    "});",
+    "",
+    "// Stream base64 PCM16 mono chunks (MessagePack-framed on the wire), then commit:",
+    "connection.sendAudio(new Uint8Array(3200)); // 100 ms of 16 kHz mono PCM16",
+    "connection.commit();",
+    "",
+    "connection.close();",
+    "await connection.closed;",
+    "```",
+    "",
+    "- Outgoing client events (`session.update`, `input_audio_buffer.append`,",
+    "  `input_audio_buffer.commit`) are MessagePack-encoded into binary WebSocket",
+    "  frames and described by",
+    "  `fal.ws.microsoft.maiTranscribe2Streaming.realtime.schema`",
+    "  (`FalMicrosoftMaiTranscribe2StreamingRealtimeEventSchema`).",
+    "- Incoming binary MessagePack frames (and JSON text event frames) are",
+    "  decoded and delivered to `onEvent` (`session.created`, `session.updated`,",
+    "  `conversation.item.input_audio_transcription.intermediate`, `.delta`,",
+    "  `input_audio_buffer.committed`, `conversation.item.added`, `.done`,",
+    "  `.completed`, and `error`). Fal runner timing metadata (`x-fal-message`)",
+    "  is skipped automatically.",
+    "- Upstream accepts the upgrade before validating credentials: bad or",
+    '  missing keys arrive as a JSON `{ status: "error", error }` text frame',
+    "  followed by close code `1008`, which `onError` surfaces as a `FalError`",
+    '  with `status: 401` and `type: "authorization_error"`.',
+    "- `sendAudio(chunk)` base64-encodes PCM16 mono bytes into an",
+    "  `input_audio_buffer.append` event; `commit()` sends",
+    "  `input_audio_buffer.commit`. `timeout` bounds the handshake (default",
+    "  15 s) and `signal` aborts it or an open session.",
+    "- Billing is $0.00015 per second of active session time.",
+    "",
+    "See fal's",
+    "[MAI-Transcribe-2-Streaming Realtime](https://fal.ai/models/microsoft/mai-transcribe-2-streaming/realtime/api)",
+    "reference for protocol details.",
+    "",
+  ].join("\n");
+}
+
 function renderFalExample() {
   return [
     "## Real-world example: upload a portrait, render a Grok Imagine video",
@@ -7585,6 +7669,7 @@ async function generateReadme(providerDir, providerName, endpoints) {
 
   if (providerName === "fal") {
     sections.push(renderFalExample());
+    sections.push(renderFalRealtimeServerTransport());
   }
 
   if (providerName === "fireworks") {

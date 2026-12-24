@@ -4953,6 +4953,20 @@ export const fal: Record<string, ModelPricing> = {
     "2026-12-23"
   ),
 
+  // Audio — MAI-Transcribe-2-Streaming Realtime (WS
+  // microsoft.maiTranscribe2Streaming.realtime) bills $0.00015 per second of
+  // session time (model card and GET /v1/models/pricing read 2026-12-24:
+  // unit_price 0.00015, unit "seconds"). Callers pass expected session length
+  // via costHints.durationSeconds; omission fails closed. The recorded 5.95 s
+  // dialog-16k-mono.wav session ran 6.68 s active and billed quantity 7 s
+  // ($0.00105 USD; wallet 1.429168209 -> 1.428118209 USD).
+  "microsoft/mai-transcribe-2-streaming/realtime": perSecond(
+    "microsoft/mai-transcribe-2-streaming/realtime",
+    0.00015,
+    hintedSeconds,
+    "2026-12-24"
+  ),
+
   // Image — Flux (area-priced). Each card says images are billed by rounding
   // up to the nearest megapixel.
   "fal-ai/flux/dev": perMegapixel(

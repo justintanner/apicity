@@ -1048,6 +1048,7 @@ export const MODEL_SLUGS = {
     "fal-ai/bytedance/seed-speech/tts/v2": "seedtts2",
     "fal-ai/elevenlabs/speech-to-text/scribe-v2": "scribe2",
     "microsoft/mai-transcribe-2/speech-to-text": "maitranscribe2",
+    "microsoft/mai-transcribe-2-streaming/realtime": "maitranscribe2rt",
     "fal-ai/flux/dev": "fluxd",
     "fal-ai/flux/schnell": "fluxs",
     "fal-ai/qwen-image": "qwenimg",
@@ -2424,6 +2425,8 @@ export const MODEL_DISPLAY = {
     "fal-ai/bytedance/seed-speech/tts/v2": "Seed Speech TTS 2",
     "fal-ai/elevenlabs/speech-to-text/scribe-v2": "ElevenLabs Scribe V2",
     "microsoft/mai-transcribe-2/speech-to-text": "MAI-Transcribe-2",
+    "microsoft/mai-transcribe-2-streaming/realtime":
+      "MAI-Transcribe-2-Streaming",
     "fal-ai/flux/dev": "FLUX.1 Dev",
     "fal-ai/flux/schnell": "FLUX.1 Schnell",
     "fal-ai/qwen-image": "Qwen Image",

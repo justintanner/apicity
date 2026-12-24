@@ -1,7 +1,15 @@
 {
   "Qwen-Audio-4-ASR-Streaming-Preview": [],
   "Zoom Scribe V2.1 Pro Live": [],
-  "MAI-Transcribe-2-Streaming": [],
+  "MAI-Transcribe-2-Streaming": [
+    {
+      "provider": "fal",
+      "dotPath": "microsoft.maiTranscribe2Streaming.realtime",
+      "pricingKey": "microsoft/mai-transcribe-2-streaming/realtime",
+      "transport": "websocket",
+      "note": "WebSocket-only: open the session with connectFalMaiTranscribe2StreamingRealtime from @apicity/fal/realtime (or fal.ws.microsoft.maiTranscribe2Streaming.realtime) authenticating server-side via Authorization: Key; send binary MessagePack events (optional session.update for sample rate/language, base64 PCM16 mono audio via sendAudio / input_audio_buffer.append, then commit() / input_audio_buffer.commit) and receive conversation.item.input_audio_transcription.intermediate, .delta, and .completed events; the CLI describes this row and does not open sessions. Billed at $0.00015 per second of session time (pass costHints.durationSeconds)."
+    }
+  ],
   "Gemini Transcribe Live 1": [
     {
       "provider": "google",

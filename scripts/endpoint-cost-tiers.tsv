@@ -738,6 +738,7 @@ fal	microsoft.maiImage2p7.flash.edit	POST	prohibitive	Media-generation marketpla
 fal	microsoft.maiImage2p7.flash.textToImage	POST	expensive	One image costs $0.01024 per 1,024 output tokens plus $1.75 per million input tokens, with a 4-megapixel image and 20,000-character prompt limit
 fal	microsoft.maiImage2p7.textToImage	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	microsoft.maiTranscribe2.speechToText	POST	expensive	Speech-to-text lists at $0.10 per hour of input audio, billed per second up to 2 hours ($0.20 max)
+fal	microsoft.maiTranscribe2Streaming.realtime	WS	expensive	Streaming speech-to-text WebSocket session lists at $0.00015 per second of session time (up to 3,600 s timeout, $0.54 max per session)
 fal	minimax.h3.flf2v.trainer	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	minimax.h3.i2v.trainer	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1
 fal	minimax.h3.imageToVideo	POST	prohibitive	Media-generation marketplace (image/video/audio synthesis); per-call cost is model-dependent and routinely exceeds $1

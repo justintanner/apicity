@@ -426,6 +426,9 @@ export type {
   FalMicrosoftMaiTranscribe2SpeechToTextParsedRequest,
   FalMicrosoftMaiTranscribe2SpeechToTextRequestInput,
   FalMicrosoftMaiTranscribe2SpeechToTextRequest,
+  FalMicrosoftMaiTranscribe2StreamingRealtimeParsedEvent,
+  FalMicrosoftMaiTranscribe2StreamingRealtimeEventInput,
+  FalMicrosoftMaiTranscribe2StreamingRealtimeEvent,
   FalOpenaiGptImage2p5FlareTextToImageParsedRequest,
   FalOpenaiGptImage2p5FlareTextToImageRequestInput,
   FalOpenaiGptImage2p5FlareTextToImageRequest,
@@ -1278,6 +1281,7 @@ import type {
   FalMicrosoftMaiImage2p7FlashTextToImageRequest,
   FalMicrosoftMaiImage2p7TextToImageRequest,
   FalMicrosoftMaiTranscribe2SpeechToTextRequest,
+  FalMicrosoftMaiTranscribe2StreamingRealtimeEvent,
   FalOpenaiGptImage2p5FlareTextToImageRequest,
   FalOpenaiGptImage2p5FlareEditRequest,
   FalOpenaiGptImage2p5SunburstTextToImageRequest,
@@ -4584,6 +4588,7 @@ export interface FalStorageNamespace {
 export interface FalProvider {
   v1: FalV1Namespace;
   run: FalRunNamespace;
+  ws: FalWsNamespace;
   storage: FalStorageNamespace;
   get: FalGetNamespace;
   post: FalPostNamespace;
@@ -7016,6 +7021,123 @@ export interface FalRunMicrosoftMaiTranscribe2Namespace {
 
 export interface FalRunMicrosoftNamespace {
   maiTranscribe2: FalRunMicrosoftMaiTranscribe2Namespace;
+}
+
+// WebSocket realtime types for microsoft/mai-transcribe-2-streaming/realtime
+export interface FalMaiTranscribe2StreamingRealtimeAudioFormat {
+  type?: "audio/pcm";
+  rate?: number;
+  [key: string]: unknown;
+}
+
+export interface FalMaiTranscribe2StreamingRealtimeTranscriptionConfig {
+  model?: string;
+  language?: string | null;
+  prompt?: string | null;
+  [key: string]: unknown;
+}
+
+export interface FalMaiTranscribe2StreamingRealtimeAudioInput {
+  format?: FalMaiTranscribe2StreamingRealtimeAudioFormat;
+  transcription?: FalMaiTranscribe2StreamingRealtimeTranscriptionConfig | null;
+  noise_reduction?: Record<string, unknown> | null;
+  turn_detection?: Record<string, unknown> | null;
+  [key: string]: unknown;
+}
+
+export interface FalMaiTranscribe2StreamingRealtimeSessionConfig {
+  type?: "transcription";
+  object?: string;
+  id?: string;
+  expires_at?: number;
+  audio?: {
+    input?: FalMaiTranscribe2StreamingRealtimeAudioInput;
+    [key: string]: unknown;
+  };
+  include?: string[] | null;
+  [key: string]: unknown;
+}
+
+export type FalMaiTranscribe2StreamingRealtimeClientEvent = (
+  | {
+      type: "session.update";
+      session: FalMaiTranscribe2StreamingRealtimeSessionConfig;
+    }
+  | {
+      type: "input_audio_buffer.append";
+      audio: string;
+    }
+  | {
+      type: "input_audio_buffer.commit";
+    }
+) & { event_id?: string };
+
+export interface FalMaiTranscribe2StreamingRealtimeServerEvent {
+  type: string;
+  event_id?: string;
+  item_id?: string;
+  previous_item_id?: string | null;
+  content_index?: number;
+  delta?: string;
+  intermediate?: string;
+  transcript?: string;
+  obfuscation?: string;
+  session?: FalMaiTranscribe2StreamingRealtimeSessionConfig;
+  item?: Record<string, unknown>;
+  usage?: {
+    type?: string;
+    seconds?: number;
+    [key: string]: unknown;
+  };
+  error?: {
+    type?: string;
+    code?: string;
+    message?: string;
+    param?: string | null;
+    event_id?: string | null;
+    [key: string]: unknown;
+  };
+  [key: string]: unknown;
+}
+
+export interface FalMaiTranscribe2StreamingRealtimeSessionOptions {
+  baseURL?: string;
+  headers?: Record<string, string>;
+  timeout?: number;
+  signal?: AbortSignal;
+  onEvent: (event: FalMaiTranscribe2StreamingRealtimeServerEvent) => void;
+  onError?: (error: Error) => void;
+  onClose?: () => void;
+}
+
+export interface FalMaiTranscribe2StreamingRealtimeConnectOptions extends FalMaiTranscribe2StreamingRealtimeSessionOptions {
+  apiKey: string;
+}
+
+export interface FalMaiTranscribe2StreamingRealtimeConnection {
+  send(event: FalMaiTranscribe2StreamingRealtimeClientEvent): void;
+  sendAudio(chunk: Uint8Array): void;
+  commit(): void;
+  close(): void;
+  readonly closed: Promise<void>;
+}
+
+export type FalMaiTranscribe2StreamingRealtimeMethod = ((
+  options: FalMaiTranscribe2StreamingRealtimeSessionOptions
+) => Promise<FalMaiTranscribe2StreamingRealtimeConnection>) & {
+  schema: ApicitySchema<FalMicrosoftMaiTranscribe2StreamingRealtimeEvent>;
+};
+
+export interface FalWsMicrosoftMaiTranscribe2StreamingNamespace {
+  realtime: FalMaiTranscribe2StreamingRealtimeMethod;
+}
+
+export interface FalWsMicrosoftNamespace {
+  maiTranscribe2Streaming: FalWsMicrosoftMaiTranscribe2StreamingNamespace;
+}
+
+export interface FalWsNamespace {
+  microsoft: FalWsMicrosoftNamespace;
 }
 
 export interface FalNvidiaCosmos3SuperImageToVideoResponse {

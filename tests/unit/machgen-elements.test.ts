@@ -238,10 +238,10 @@ describe("MachGen element and reference fields outside Kling-v4 R2V", () => {
     ]);
   });
 
-  it("keeps the 3-video cap on every video task", () => {
-    // #1132 moved the cap off the src_video_urls field; video tasks keep it.
-    // Image tasks (T2I, I2I) lost it in 0.33.8, which only widened them, so
-    // this patch leaves them as 0.33.8 has them.
+  it("keeps the 3-video cap on every task without its own R2V video cap", () => {
+    // #1132 moved the cap off the src_video_urls field; every task (including
+    // T2I/I2I image tasks, restored in 0.34.0) keeps the 3-video ceiling unless
+    // an R2V grid declares its own (Kling-v4's 5, Seedance-2.6's 10).
     const four = { src_video_urls: [vid, vid, vid, vid] };
     expect(issues(legacy["MiniMax-H3 T2V"], {}, four)).toEqual([
       "src_video_urls: T2V accepts at most 3 source videos; got 4",
@@ -256,5 +256,18 @@ describe("MachGen element and reference fields outside Kling-v4 R2V", () => {
     expect(
       issues(kling, {}, { src_video_urls: [vid, vid, vid, vid, vid] })
     ).toEqual([]);
+    const t2iFour = MachGenGenerateRequestSchema.safeParse({
+      model: "GPT-Image-2",
+      task_type: "T2I",
+      prompt: "The cat walks across the floor.",
+      image_config: { width: 1024, height: 1024 },
+      ...four,
+    });
+    expect(t2iFour.success).toBe(false);
+    if (!t2iFour.success) {
+      expect(
+        t2iFour.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`)
+      ).toEqual(["src_video_urls: T2I accepts at most 3 source videos; got 4"]);
+    }
   });
 });

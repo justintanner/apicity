@@ -801,6 +801,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- **Breaking:** `@apicity/cost` removes `gpt-image-1.5` from its `openai` pricing, slug and display tables, and the `@apicity/openai` README no longer names it as served, because OpenAI shut the model down on 2026-12-01. Use `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare`. KIE still serves its own `gpt-image/1.5-text-to-image` and `gpt-image/1.5-image-to-image`, which are unchanged (ac-ydhhmo).
+
 - **Breaking:** `@apicity/kie` drops the Veo 3.1 tiers KIE retired on 2026-12-09. The generation schema rejects `veo3` and `veo3_fast`, and the extension schema rejects `fast` and `quality`. `@apicity/cost` removes their rates and the two generation IDs from its slug and display tables. Use `veo3_lite` for generation and `lite` for extension. (ac-tyv0bv)
 
 - **Breaking:** retired 15 fal endpoints that fal has withdrawn, with their schemas, types and namespaces in `@apicity/fal` and their pricing, slug, display and billing entries in `@apicity/cost`: `run.gptImage1p5` and `.edit`, `run.kandinsky6Lite.textToVideo` and `.imageToVideo`, `run.kandinsky6Vsr` and `.lite`, `run.microsoft.maiImage2p5Pro` and `.edit`, the five `run.minimax.h3Max.styles.*` leaves, `run.nvidia.cosmos3Super.textToImage` and `run.flux3Action.so101`. On 2026-12-24 `fal.run` and `queue.fal.run` answered 404 `Application "..." not found` to a request with no key for all 15, as for a made-up app. The `@apicity/fal` changelog gives a migration line for each path (ac-5z9sau).

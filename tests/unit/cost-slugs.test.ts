@@ -77,9 +77,6 @@ describe("MODEL_SLUGS", () => {
   });
 
   it("shares the GPT Image slugs between openai and kie", () => {
-    expect(MODEL_SLUGS.openai["gpt-image-1.5"]).toBe(
-      MODEL_SLUGS.kie["gpt-image/1.5-text-to-image"]
-    );
     expect(MODEL_SLUGS.openai["gpt-image-2"]).toBe(
       MODEL_SLUGS.kie["gpt-image-2-text-to-image"]
     );

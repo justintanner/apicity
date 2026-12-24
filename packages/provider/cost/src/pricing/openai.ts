@@ -112,50 +112,6 @@ const gptImage2p6Multipliers = {
   max: 1,
 };
 
-// gpt-image-1.5's model page lists a price per image for each quality and its
-// three sizes.
-const gptImage1p5Rates: Record<string, number> = {
-  "low|1024x1024": 0.009,
-  "low|1024x1536": 0.013,
-  "low|1536x1024": 0.013,
-  "medium|1024x1024": 0.034,
-  "medium|1024x1536": 0.05,
-  "medium|1536x1024": 0.05,
-  "high|1024x1024": 0.133,
-  "high|1024x1536": 0.2,
-  "high|1536x1024": 0.2,
-};
-
-const gptImage1p5: ModelPricing = {
-  kind: "perUnit",
-  unit: "images",
-  units: (p) =>
-    Object.hasOwn(
-      gptImage1p5Rates,
-      `${asString(p.quality)}|${asString(p.size)}`
-    )
-      ? imageCount(p)
-      : undefined,
-  select: [
-    { name: "quality", pick: (p) => asString(p.quality), required: true },
-    { name: "size", pick: (p) => asString(p.size), required: true },
-  ],
-  rates: gptImage1p5Rates,
-  warn: (p) =>
-    Object.hasOwn(
-      gptImage1p5Rates,
-      `${asString(p.quality)}|${asString(p.size)}`
-    )
-      ? [gptImageFloor("gpt-image-1.5")]
-      : [
-          "openai 'gpt-image-1.5': needs an explicit quality (low, medium, high) and size (1024x1024, 1024x1536, 1536x1024); auto depends on the generated image",
-        ],
-  source: {
-    url: "https://developers.openai.com/api/docs/models/gpt-image-1.5",
-    asOf: "2026-10-31",
-  },
-};
-
 // Duration-billed audio has no request-body length; never infer it from bytes.
 function perAudioMinute(perMinute: number): PerUnitPricing {
   return {
@@ -762,8 +718,7 @@ export const openai: Record<string, ModelPricing> = {
   "tts-1": perCharacter(15),
   "tts-1-hd": perCharacter(30),
 
-  // GPT Image — USD per image (1.5) or per image output token (2, 2.5 and 2.6).
-  "gpt-image-1.5": gptImage1p5,
+  // GPT Image — USD per image output token.
   "gpt-image-2": gptImageTokens("gpt-image-2", {
     low: 16,
     medium: 48,

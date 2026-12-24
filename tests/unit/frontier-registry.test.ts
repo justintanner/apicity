@@ -593,12 +593,6 @@ const FREE_STRING_IMAGE_MODELS: ReadonlyArray<{
       "gpt-image-2",
     ].map((modelId) => ({ type, provider: "openai", dotPath, modelId }))
   ),
-  {
-    type: "t2i",
-    provider: "openai",
-    dotPath: "v1.images.generations",
-    modelId: "gpt-image-1.5",
-  },
 ];
 
 function readQuoted(block: string): string[] {

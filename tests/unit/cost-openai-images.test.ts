@@ -1,9 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { computeEstimate } from "@apicity/cost";
+import {
+  computeEstimate,
+  MODEL_DISPLAY,
+  MODEL_SLUGS,
+  PRICING,
+} from "@apicity/cost";
 
 // OpenAI GPT Image pricing (ac-b12rs0). gpt-image-2 and the 2.5 models bill
-// image output tokens at 30 USD per 1M; gpt-image-1.5's model page lists a
-// price per image. Text and image input tokens are not in the request.
+// image output tokens at 30 USD per 1M. Text and image input tokens are not in
+// the request.
 
 const floor = (model: string) =>
   `openai '${model}': prices the image output only; text and image input tokens bill on top, so this estimate is a floor`;
@@ -133,39 +138,23 @@ describe("openai GPT Image 2 and 2.5", () => {
   });
 });
 
+// OpenAI shut gpt-image-1.5 down on 2026-12-01; KIE still serves its own route.
 describe("openai GPT Image 1.5", () => {
-  it.each([
-    ["low", "1024x1024", 0.009],
-    ["low", "1536x1024", 0.013],
-    ["medium", "1024x1536", 0.05],
-    ["high", "1024x1024", 0.133],
-    ["high", "1536x1024", 0.2],
-  ])("prices %s %s per image from the model page", (quality, size, usd) => {
+  it("has no OpenAI price, slug or display name", () => {
     const result = estimate({
       model: "gpt-image-1.5",
       prompt: "x",
-      quality,
-      size,
-      n: 3,
+      quality: "low",
+      size: "1024x1024",
     });
-    expect(result.usd).toBeCloseTo(3 * usd, 10);
-    expect(result.breakdown).toEqual({
-      units: 3,
-      unit: "images",
-      perUnitUsd: usd,
-    });
-    expect(result.warnings).toEqual([floor("gpt-image-1.5")]);
-  });
-
-  it.each([
-    ["quality and size omitted", {}],
-    ["quality auto", { quality: "auto", size: "1024x1024" }],
-    ["a size off its grid", { quality: "low", size: "2048x2048" }],
-  ])("fails closed for %s", (_label, body) => {
-    const result = estimate({ model: "gpt-image-1.5", prompt: "x", ...body });
     expect(result.usd).toBe(0);
-    expect(result.warnings).toEqual([
-      "openai 'gpt-image-1.5': needs an explicit quality (low, medium, high) and size (1024x1024, 1024x1536, 1536x1024); auto depends on the generated image",
-    ]);
+    expect(result.warnings).toContain(
+      "model 'gpt-image-1.5' not found in pricing table for provider 'openai'"
+    );
+    for (const table of [PRICING, MODEL_SLUGS, MODEL_DISPLAY]) {
+      expect(table.openai).not.toHaveProperty(["gpt-image-1.5"]);
+      expect(table.kie).toHaveProperty(["gpt-image/1.5-text-to-image"]);
+      expect(table.kie).toHaveProperty(["gpt-image/1.5-image-to-image"]);
+    }
   });
 });

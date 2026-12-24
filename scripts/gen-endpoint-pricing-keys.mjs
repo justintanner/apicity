@@ -32,8 +32,8 @@ for (const row of readFileSync(
   let key = overrides[provider]?.[overridePath];
   if (key) used.add(`${provider} ${overridePath}`);
   if (
-    (provider === "fal" || provider === "wavespeed") &&
-    method === "POST" &&
+    ((provider === "fal" && (method === "POST" || method === "WS")) ||
+      (provider === "wavespeed" && method === "POST")) &&
     !url.includes("{")
   ) {
     const parsed = new URL(url);

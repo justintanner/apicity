@@ -667,4 +667,57 @@ describe("WebSocket endpoint refusal", () => {
       hint: "run: apicity describe xai v1.stt for the message schema, then open the session from code",
     });
   });
+
+  it("describes the real fal microsoft.maiTranscribe2Streaming.realtime WS row and refuses CLI invocation end to end", async () => {
+    const descCap = capture();
+    const descExit = await runMain(
+      ["describe", "fal", "microsoft.maiTranscribe2Streaming.realtime"],
+      descCap.writer,
+      { stdoutIsTTY: false, env: { HOME } }
+    );
+    expect(descExit).toBe(0);
+    expect(descCap.err).toEqual([]);
+    const described = JSON.parse(descCap.out.join("\n")) as {
+      ok: boolean;
+      data: {
+        provider: string;
+        dotPath: string;
+        method: string;
+        fullUrl: string;
+        schema?: Record<string, unknown>;
+      };
+    };
+    expect(described.ok).toBe(true);
+    expect(described.data).toMatchObject({
+      provider: "fal",
+      dotPath: "microsoft.maiTranscribe2Streaming.realtime",
+      method: "WS",
+      fullUrl: "wss://fal.run/microsoft/mai-transcribe-2-streaming/realtime",
+    });
+    expect(JSON.stringify(described.data.schema)).toContain(
+      "input_audio_buffer.append"
+    );
+    expect(JSON.stringify(described.data.schema)).toContain("session.update");
+
+    const callCap = capture();
+    const callExit = await runMain(
+      [
+        "fal",
+        "microsoft.maiTranscribe2Streaming.realtime",
+        "--data",
+        '{"type":"input_audio_buffer.commit"}',
+      ],
+      callCap.writer,
+      { stdoutIsTTY: false, env: { HOME } }
+    );
+    expect(callExit).toBe(1);
+    expect(callCap.out).toEqual([]);
+    expect(errorOf(callCap)).toEqual({
+      ok: false,
+      code: "usage",
+      error:
+        "fal microsoft.maiTranscribe2Streaming.realtime is a WebSocket endpoint; the CLI does not open sessions",
+      hint: "run: apicity describe fal microsoft.maiTranscribe2Streaming.realtime for the message schema, then open the session from code",
+    });
+  });
 });

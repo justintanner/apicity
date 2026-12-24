@@ -81,7 +81,7 @@ describe("apicity frontier", () => {
       /^stt\s+speech-to-text\s+AA-WER v2\.2\s+2026-12-23\s+5\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
-      /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+2026-12-23\s+4\/10\s+wer \(%\)$/m
+      /^stt-streaming\s+speech-to-text-streaming\s+AA-WER Streaming\s+2026-12-23\s+5\/10\s+wer \(%\)$/m
     );
     expect(table).toMatch(
       /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+2026-12-23\s+5\/10\s+elo$/m
@@ -129,7 +129,7 @@ describe("apicity frontier", () => {
     expect(
       envelope.data.find((row) => row.type === "stt-streaming")
     ).toMatchObject({
-      models: "4/10",
+      models: "5/10",
       metric: {
         key: "wer",
         label: "WER (%)",
@@ -314,7 +314,7 @@ describe("apicity frontier", () => {
     });
   });
 
-  it("prints stt-streaming with its WER (%) column, the websocket Gemini Transcribe Live 1, Grok Voice Transcribe 2.0 and ElevenLabs Scribe v3 Live rows, and six unmapped models", async () => {
+  it("prints stt-streaming with its WER (%) column, the websocket MAI-Transcribe-2-Streaming, Gemini Transcribe Live 1, Grok Voice Transcribe 2.0 and ElevenLabs Scribe v3 Live rows, and five unmapped models", async () => {
     const tty = capture();
     const alias = capture();
     await expect(
@@ -341,6 +341,9 @@ describe("apicity frontier", () => {
     // 2026-12-23. Alibaba lists no such id, so the row carries no endpoint.
     expect(text).not.toContain("qwen-audio-3.1-asr-flash-message");
     expect(text).toMatch(
+      /^3\s+MAI-Transcribe-2-Streaming\s+2\.33%\s+fal\s+microsoft\.maiTranscribe2Streaming\.realtime \(websocket\)\s+-\s+0\.00015 USD\/s\s+no$/m
+    );
+    expect(text).toMatch(
       /^4\s+Gemini Transcribe Live 1\s+2\.43%\s+google\s+google\.cloud\.aiplatform\.v1\.llmBidiService\.bidiGenerateContent \(websocket\)\s+gemini-transcribe-live-1\s+-\s+no$/m
     );
     expect(text).toMatch(
@@ -353,7 +356,10 @@ describe("apicity frontier", () => {
       /^7\s+Gemini 3\.5 Transcribe Live\s+2\.68%\s+google\s+google\.cloud\.aiplatform\.v1\.llmBidiService\.bidiGenerateContent \(websocket\)\s+gemini-3\.5-transcribe-live\s+-\s+no$/m
     );
     expect(text).toContain(
-      "not yet in apicity: Qwen-Audio-4-ASR-Streaming-Preview, Zoom Scribe V2.1 Pro Live, MAI-Transcribe-2-Streaming, Rumble-2 Realtime, Muse Voice Transcribe, Cartesia Ink Preview (external endpoints)"
+      "not yet in apicity: Qwen-Audio-4-ASR-Streaming-Preview, Zoom Scribe V2.1 Pro Live, Rumble-2 Realtime, Muse Voice Transcribe, Cartesia Ink Preview (external endpoints)"
+    );
+    expect(text).toContain(
+      "MAI-Transcribe-2-Streaming: WebSocket-only: open the session with connectFalMaiTranscribe2StreamingRealtime from @apicity/fal/realtime"
     );
     expect(text).toContain(
       "Gemini Transcribe Live 1: WebSocket-only: open the session with connectGoogleBidiGenerateContent from @apicity/google/realtime"
@@ -378,6 +384,23 @@ describe("apicity frontier", () => {
     expect(
       (JSON.parse(json.out.join("\n")) as { data: unknown[] }).data
     ).toMatchObject([
+      {
+        rank: 3,
+        model: "MAI-Transcribe-2-Streaming",
+        score: 2.33,
+        metric: "wer",
+        provider: "fal",
+        dotPath: "microsoft.maiTranscribe2Streaming.realtime",
+        modelId: "-",
+        price: {
+          unit: "seconds",
+          min: 0.00015,
+          max: 0.00015,
+          asOf: "2026-12-24",
+          url: "https://fal.ai/models/microsoft/mai-transcribe-2-streaming/realtime",
+        },
+        transport: "websocket",
+      },
       {
         rank: 4,
         model: "Gemini Transcribe Live 1",

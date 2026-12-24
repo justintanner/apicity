@@ -377,6 +377,17 @@ describe("usage snippets name a function on every provider factory", () => {
     expect(fal).toContain(
       "const res = await fal.v1.serverless.logs.stream({ /* ... */ });"
     );
+    const falWsBlock = fal.match(
+      /<details>\n<summary><code>WS<\/code> <b><code>fal\.microsoft\.maiTranscribe2Streaming\.realtime<\/code><\/b><\/summary>[\s\S]*?<\/details>/
+    )?.[0];
+    expect(falWsBlock).toBeDefined();
+    expect(falWsBlock).toContain(
+      "<code>WS wss://fal.run/microsoft/mai-transcribe-2-streaming/realtime</code>"
+    );
+    expect(falWsBlock).toContain("Cost tier: <code>expensive</code>");
+    expect(falWsBlock).toContain(
+      "const res = await fal.ws.microsoft.maiTranscribe2Streaming.realtime({ /* ... */ });"
+    );
 
     const xai = rendered.get("xai") ?? "";
     const xaiWsBlock = xai.match(

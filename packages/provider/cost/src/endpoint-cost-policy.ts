@@ -508,6 +508,17 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
   {
     match: {
       provider: "fal",
+      method: "WS",
+      dotPath: "microsoft.maiTranscribe2Streaming.realtime",
+    },
+    tier: "expensive",
+    rationale:
+      "Streaming speech-to-text WebSocket session lists at $0.00015 per second of session time (up to 3,600 s timeout, $0.54 max per session)",
+  },
+
+  {
+    match: {
+      provider: "fal",
       method: "POST",
       dotPath: "bytedance.seedream.v5p5.textToImage",
     },

@@ -1,0 +1,965 @@
+{
+  "source": "wss://fal.run/microsoft/mai-transcribe-2-streaming/realtime",
+  "capturedOn": "2026-12-24",
+  "endpointId": "microsoft/mai-transcribe-2-streaming/realtime",
+  "model": "MAI-Transcribe-2-Streaming",
+  "audio": {
+    "fixture": "tests/fixtures/dialog-16k-mono.wav",
+    "sampleRate": 16000,
+    "bytes": 190466,
+    "chunkBytes": 3200,
+    "chunks": 60
+  },
+  "billing": {
+    "unit": "seconds",
+    "quantity": 7,
+    "unit_price": 0.00015,
+    "cost_usd": 0.00105,
+    "activeSessionMs": 6684,
+    "walletBeforeUsd": 1.429168209,
+    "walletAfterUsd": 1.428118209
+  },
+  "timeline": [
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "session.created",
+          "event_id": "event_EyScsMIXN51dlsBJGVep3",
+          "session": {
+            "type": "transcription",
+            "object": "realtime.transcription_session",
+            "id": "sess_EyScssIMIKhm38TNGzw1C",
+            "expires_at": 1798082026,
+            "audio": {
+              "input": {
+                "format": {
+                  "type": "audio/pcm",
+                  "rate": 24000
+                },
+                "transcription": null,
+                "noise_reduction": null,
+                "turn_detection": {
+                  "type": "server_vad",
+                  "threshold": 0.5,
+                  "prefix_padding_ms": 300,
+                  "silence_duration_ms": 200
+                }
+              }
+            },
+            "include": null
+          }
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "session.updated",
+          "event_id": "event_EyScsd0I4GLQhUtf875b2",
+          "session": {
+            "type": "transcription",
+            "object": "realtime.transcription_session",
+            "id": "sess_EyScssIMIKhm38TNGzw1C",
+            "expires_at": 1798082026,
+            "audio": {
+              "input": {
+                "format": {
+                  "type": "audio/pcm",
+                  "rate": 16000
+                },
+                "transcription": {
+                  "model": "MAI-Transcribe-2-Streaming",
+                  "language": null,
+                  "prompt": null
+                },
+                "noise_reduction": null,
+                "turn_detection": null
+              }
+            },
+            "include": null
+          }
+        }
+      }
+    },
+    {
+      "send": {
+        "type": "session.update",
+        "session": {
+          "type": "transcription",
+          "audio": {
+            "input": {
+              "format": {
+                "type": "audio/pcm",
+                "rate": 16000
+              },
+              "transcription": {
+                "language": "en"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "session.updated",
+          "event_id": "event_EySctdozhXrzwCOkP2nwx",
+          "session": {
+            "type": "transcription",
+            "object": "realtime.transcription_session",
+            "id": "sess_EyScssIMIKhm38TNGzw1C",
+            "expires_at": 1798082026,
+            "audio": {
+              "input": {
+                "format": {
+                  "type": "audio/pcm",
+                  "rate": 16000
+                },
+                "transcription": {
+                  "model": "MAI-Transcribe-2-Streaming",
+                  "language": "en",
+                  "prompt": null
+                },
+                "noise_reduction": null,
+                "turn_detection": null
+              }
+            },
+            "include": null
+          }
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.intermediate",
+          "event_id": "event_EySctmZwbZJ0QzcQl1Xrs",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "intermediate": "Hello.",
+          "obfuscation": "xNgwaga9CL"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.intermediate",
+          "event_id": "event_EySctXJgoSLqyhzh0D3Ff",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "intermediate": "Hello?",
+          "obfuscation": "3YXOxGW1NI"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.intermediate",
+          "event_id": "event_EyScu6fuYxJXDysXHGxi8",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "intermediate": "Hello,",
+          "obfuscation": "YwSXzDMM17"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.intermediate",
+          "event_id": "event_EyScujQsomhumhpXw0aQ2",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "intermediate": "Hello.",
+          "obfuscation": "0isZAqLpif"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.intermediate",
+          "event_id": "event_EyScukUZbgQee6pD9coBA",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "intermediate": "Hello, welcome to",
+          "obfuscation": "2haEHmJdBsZ6Coj"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.intermediate",
+          "event_id": "event_EyScuI9T8Z8W5ZyX9dPga",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "intermediate": "Hello, welcome to the meeting.",
+          "obfuscation": "r3"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 2.1940489100000002
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.intermediate",
+          "event_id": "event_EyScvxKkMaDxaJa5rbvWx",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "intermediate": "Hello, welcome to the meeting.",
+          "obfuscation": "Qk"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.19434477600000033
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.intermediate",
+          "event_id": "event_EyScvTspfE3VbueH4fcyD",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "intermediate": "Hello, welcome to the meeting.",
+          "obfuscation": "GS"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.3011718609999994
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.delta",
+          "event_id": "event_EyScvyDB7RHCyA2a9CAdB",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "delta": "Hello,",
+          "obfuscation": "zd26Rp2DMT"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.001095203000000211
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.intermediate",
+          "event_id": "event_EyScvcBA48mnG6CQc18Ct",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "intermediate": " welcome to the meeting.",
+          "obfuscation": "kUACl8VO"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.184720746
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.intermediate",
+          "event_id": "event_EyScvEFPQy0BOEuoqL4OY",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "intermediate": " welcome to the meeting.",
+          "obfuscation": "2r6Q1e7h"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.31720651300000036
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.intermediate",
+          "event_id": "event_EyScwGaB77piUGlo1jEDH",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "intermediate": " welcome to the meeting. Today,",
+          "obfuscation": "v"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.19341666599999918
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.intermediate",
+          "event_id": "event_EyScwHzB0WbxOCKBAfBQs",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "intermediate": " welcome to the meeting. Today, we",
+          "obfuscation": "n3SipAXambNnRz"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.31010641100000136
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.delta",
+          "event_id": "event_EyScwsYDfQmXmZc10Aef3",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "delta": " welcome to",
+          "obfuscation": "aBBju"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.0013330119999999113
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.intermediate",
+          "event_id": "event_EyScwpB2pBaSNAozmrChK",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "intermediate": " the meeting. Today, we will",
+          "obfuscation": "1Cmh"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.1975792709999986
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.delta",
+          "event_id": "event_EyScwgUaelIY7QxdOFw7C",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "delta": " the meeting.",
+          "obfuscation": "iZh"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.0013070220000006572
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.intermediate",
+          "event_id": "event_EyScwuejJecFh1lJfuVzQ",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "intermediate": " Today, we will discuss",
+          "obfuscation": "FlB2waG5C"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.3041850470000007
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.intermediate",
+          "event_id": "event_EyScxudo1EmsE5hmrOp6S",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "intermediate": " Today, we will discuss the",
+          "obfuscation": "Xd14J"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.19731008299999964
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.intermediate",
+          "event_id": "event_EyScxRiTONZAsNMFfaTtv",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "intermediate": " Today, we will discuss the",
+          "obfuscation": "LyveV"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.3259433559999998
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.intermediate",
+          "event_id": "event_EyScxgCexGdJwiiAFZSks",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "intermediate": " Today, we will discuss the project",
+          "obfuscation": "KDJK7LrI5sWN8"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.1797493509999999
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.intermediate",
+          "event_id": "event_EyScxtm1gqd8GHE5IxeGJ",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "intermediate": " Today, we will discuss the project time",
+          "obfuscation": "eCor3Ayu"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.10144383899999987
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.20472306699999976
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.delta",
+          "event_id": "event_EyScyjrW0t5WL4sVmt6jA",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "delta": " Today,",
+          "obfuscation": "dm3B5RUY5"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.0006473060000011799
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.intermediate",
+          "event_id": "event_EyScy3vTXsIfHnqRA1gwD",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "intermediate": " we will discuss the project timeline",
+          "obfuscation": "QxICFTV94NX"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.1997543549999996
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.delta",
+          "event_id": "event_EyScyxTUd5FiiTFdTgBb0",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "delta": " we",
+          "obfuscation": "9AUoTnH5VBX0H"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.0010790140000001003
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.intermediate",
+          "event_id": "event_EyScyVdwDfN2Cp0j2WlTy",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "intermediate": " will discuss the project timeline",
+          "obfuscation": "2eIOrGmrnsZGel"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.29653430199999953
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.delta",
+          "event_id": "event_EyScy1WxKgmtYatj3pY9e",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "delta": " will",
+          "obfuscation": "vR5D93aJzn5"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.0010238040000007942
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.intermediate",
+          "event_id": "event_EyScyWy0rnR3ZblA9xfEW",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "intermediate": " discuss the project timeline and",
+          "obfuscation": "nT2kQeT4kkRwoTF"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.19923497799999978
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.delta",
+          "event_id": "event_EyScy5861yP3O80tg5p6Z",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "delta": " discuss",
+          "obfuscation": "z8c17Db3"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.0008617449999999138
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.intermediate",
+          "event_id": "event_EyScylowN6OMI8vUaHtz6",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "intermediate": " the project timeline and deliverables.",
+          "obfuscation": "2e1BtUW1v"
+        }
+      }
+    },
+    {
+      "sendAudio": {
+        "chunks": 60,
+        "bytes": 190466,
+        "sampleRate": 16000
+      }
+    },
+    {
+      "send": {
+        "type": "input_audio_buffer.commit"
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.30732216599999873
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.delta",
+          "event_id": "event_EyScz77ElCJT7ASAWrUgr",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "delta": " the",
+          "obfuscation": "mi0zBJnXOfDn"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.0008594950000002655
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.intermediate",
+          "event_id": "event_EySczZrwuC1QCGdkqQOOj",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "intermediate": " project timeline and deliverables.",
+          "obfuscation": "oeQoWhQKnZd1S"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.15866177700000073
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "input_audio_buffer.committed",
+          "event_id": "event_EySczHtRd3YCSmMz9PtSR",
+          "previous_item_id": null,
+          "item_id": "item_EySctg5gUI64c1bJgKYWW"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.00024472900000027664
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.added",
+          "event_id": "event_EySczXTYuDfjh9rN3eFqK",
+          "previous_item_id": null,
+          "item": {
+            "id": "item_EySctg5gUI64c1bJgKYWW",
+            "type": "message",
+            "status": "completed",
+            "role": "user",
+            "content": [
+              {
+                "type": "input_audio",
+                "transcript": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.00026209800000032146
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.done",
+          "event_id": "event_EySczB69HSYTVFvyBtiLS",
+          "previous_item_id": null,
+          "item": {
+            "id": "item_EySctg5gUI64c1bJgKYWW",
+            "type": "message",
+            "status": "completed",
+            "role": "user",
+            "content": [
+              {
+                "type": "input_audio",
+                "transcript": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.009569620999998918
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.delta",
+          "event_id": "event_EySczRaEeLrg4OTEjV88g",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "delta": " project timeline and deliverables.",
+          "obfuscation": "zTP51KG63QVOo"
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "type": "x-fal-message",
+          "action": "timings",
+          "timing": 0.0011931629999999416
+        }
+      }
+    },
+    {
+      "receive": {
+        "wire": "binary-msgpack",
+        "payload": {
+          "type": "conversation.item.input_audio_transcription.completed",
+          "event_id": "event_EySczypwdLCiKiw5D14nS",
+          "item_id": "item_EySctg5gUI64c1bJgKYWW",
+          "content_index": 0,
+          "transcript": "Hello, welcome to the meeting. Today, we will discuss the project timeline and deliverables.",
+          "usage": {
+            "type": "duration",
+            "seconds": 6
+          }
+        }
+      }
+    },
+    {
+      "close": {
+        "by": "client",
+        "code": 1000,
+        "reason": "done"
+      }
+    }
+  ],
+  "transcript": "Hello, welcome to the meeting. Today, we will discuss the project timeline and deliverables.",
+  "scrubbed": ["Authorization header"]
+}

@@ -110,6 +110,12 @@ const ALLOWLIST = new Map([
       "manual live capture and never executes in replay/CI.",
   ],
   [
+    "tests/functional/fal-mai-transcribe-2-streaming-realtime-live.test.ts",
+    "Opt-in live WebSocket capture gated behind FAL_RUN_MAI_REALTIME_LIVE=1; " +
+      "real sleep paces the PCM input_audio_buffer.append events only during " +
+      "manual live capture and never executes in replay/CI.",
+  ],
+  [
     "tests/functional/xai-stt-live.test.ts",
     "Opt-in live WebSocket capture gated behind XAI_RUN_STT_LIVE=1; real " +
       "sleep paces binary PCM audio chunks only during manual live capture " +

@@ -588,9 +588,10 @@ describe("pairEndpoints", () => {
     expect(endpoints).toHaveLength(
       Object.keys(FAL_ENDPOINT_REQUEST_SCHEMAS).length
     );
-    // The platform APIs, which have no endpoint id: never a model endpoint.
+    // Platform APIs and WebSocket-only realtime leaves have no queue POST
+    // OpenAPI endpoint id: never a queue model endpoint.
     for (const entry of unmapped as Diff[]) {
-      expect(entry.endpoint).toMatch(/^(v1|storage)\./);
+      expect(entry.endpoint).toMatch(/^(v1|storage|ws)\./);
     }
     expect(unmapped.length).toBeGreaterThan(0);
     // Every registry schema converts to an object JSON Schema.

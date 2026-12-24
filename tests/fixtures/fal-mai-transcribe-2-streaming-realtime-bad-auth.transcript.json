@@ -1,0 +1,39 @@
+{
+  "source": "wss://fal.run/microsoft/mai-transcribe-2-streaming/realtime",
+  "capturedOn": "2026-12-24",
+  "endpointId": "microsoft/mai-transcribe-2-streaming/realtime",
+  "audio": null,
+  "timeline": [
+    {
+      "receive": {
+        "wire": "text-json",
+        "payload": {
+          "status": "error",
+          "error": "invalid key credentials"
+        }
+      }
+    },
+    {
+      "error": {
+        "message": "invalid key credentials",
+        "status": 401,
+        "type": "authorization_error",
+        "body": {
+          "closeCode": 1008,
+          "reason": "invalid key credentials",
+          "status": "error",
+          "error": "invalid key credentials"
+        }
+      }
+    },
+    {
+      "close": {
+        "by": "server",
+        "code": 1008,
+        "reason": "invalid key credentials"
+      }
+    }
+  ],
+  "errors": ["invalid key credentials"],
+  "scrubbed": ["Authorization header"]
+}

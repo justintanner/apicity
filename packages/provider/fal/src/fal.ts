@@ -250,6 +250,8 @@ import {
   FalMicrosoftMaiImage2p7FlashTextToImageRequest,
   FalMicrosoftMaiTranscribe2SpeechToTextResponse,
   FalMicrosoftMaiTranscribe2SpeechToTextRequest,
+  FalMaiTranscribe2StreamingRealtimeConnection,
+  FalMaiTranscribe2StreamingRealtimeSessionOptions,
   FalOpenaiGptImage2p5FlareTextToImageResponse,
   FalOpenaiGptImage2p5FlareTextToImageRequest,
   FalOpenaiGptImage2p5FlareEditResponse,
@@ -822,6 +824,7 @@ import {
   FalMicrosoftMaiImage2p7FlashEditRequestSchema,
   FalMicrosoftMaiImage2p7FlashTextToImageRequestSchema,
   FalMicrosoftMaiTranscribe2SpeechToTextRequestSchema,
+  FalMicrosoftMaiTranscribe2StreamingRealtimeEventSchema,
   FalOpenaiGptImage2p5FlareTextToImageRequestSchema,
   FalOpenaiGptImage2p5FlareEditRequestSchema,
   FalOpenaiGptImage2p5SunburstTextToImageRequestSchema,
@@ -7791,12 +7794,42 @@ export function createFal(opts: FalOptions): FalProvider {
     workflows,
   };
 
+  // WS wss://fal.run/microsoft/mai-transcribe-2-streaming/realtime
+  // Docs: https://fal.ai/models/microsoft/mai-transcribe-2-streaming/realtime/api
+  const wsMicrosoftMaiTranscribe2StreamingRealtime = Object.assign(
+    async function realtime(
+      options: FalMaiTranscribe2StreamingRealtimeSessionOptions
+    ): Promise<FalMaiTranscribe2StreamingRealtimeConnection> {
+      // Loaded on first use so the main entry point never imports `ws`.
+      const { connectFalMaiTranscribe2StreamingRealtime } =
+        await import("./realtime");
+      return connectFalMaiTranscribe2StreamingRealtime({
+        ...options,
+        apiKey: opts.apiKey,
+        baseURL: options.baseURL ?? runBaseURL,
+      });
+    },
+    {
+      schema: FalMicrosoftMaiTranscribe2StreamingRealtimeEventSchema,
+    }
+  );
+
+  const ws = {
+    microsoft: {
+      maiTranscribe2Streaming: {
+        realtime: wsMicrosoftMaiTranscribe2StreamingRealtime,
+      },
+    },
+  };
+
   providerFetch.set(storage.upload.initiate, opts.fetch ?? fetch);
   return attachExamples({
     // api.fal.ai/v1/* — management API
     v1: aiV1,
     // fal.run/* — synchronous inference
     run,
+    // wss://fal.run/* — realtime WebSocket inference
+    ws,
     // rest.fal.ai/* — CDN storage uploads
     storage,
     // Verb-prefixed API surface

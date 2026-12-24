@@ -612,7 +612,7 @@ Cost tier: <code>expensive</code>
 
 [Upstream docs ↗](https://platform.openai.com/docs/api-reference)
 
-Serves `gpt-image-2.6-sunburst`, `gpt-image-2.6-flare`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-flare`, `gpt-image-2` and `gpt-image-1.5`. The 2.6 models accept `complexity` (`low`, `medium` or `high`, default `high`, no extra fee) and `output_format` `gif` or `svg` (`svg` requires `n: 1`). `@apicity/cost` prices 2.6 raster images from the guide's calculator at $30/1M image output tokens (applying the `4.2` low and `3.3` medium multipliers) with a floor warning for unbilled input tokens; `auto`, `gif` and `svg` fail closed.
+Serves `gpt-image-2.6-sunburst`, `gpt-image-2.6-flare`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-flare` and `gpt-image-2`. The 2.6 models accept `complexity` (`low`, `medium` or `high`, default `high`, no extra fee) and `output_format` `gif` or `svg` (`svg` requires `n: 1`). `@apicity/cost` prices 2.6 raster images from the guide's calculator at $30/1M image output tokens (applying the `4.2` low and `3.3` medium multipliers) with a floor warning for unbilled input tokens; `auto`, `gif` and `svg` fail closed.
 
 ```typescript
 const res = await openai.post.v1.images.generations({ /* ... */ });

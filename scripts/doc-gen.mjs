@@ -929,8 +929,8 @@ export const ENDPOINT_NOTES = new Map([
     "openai\tv1.images.generations\tPOST",
     [
       "Serves `gpt-image-2.6-sunburst`, `gpt-image-2.6-flare`,",
-      "`gpt-image-2.5-sunburst`, `gpt-image-2.5-flare`, `gpt-image-2` and",
-      "`gpt-image-1.5`. The 2.6 models accept `complexity` (`low`, `medium` or",
+      "`gpt-image-2.5-sunburst`, `gpt-image-2.5-flare` and `gpt-image-2`.",
+      "The 2.6 models accept `complexity` (`low`, `medium` or",
       "`high`, default `high`, no extra fee) and `output_format` `gif` or",
       "`svg` (`svg` requires `n: 1`). `@apicity/cost` prices 2.6 raster",
       "images from the guide's calculator at $30/1M image output tokens",

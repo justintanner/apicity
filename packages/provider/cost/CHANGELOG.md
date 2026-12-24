@@ -1918,6 +1918,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- **Breaking:** the `gpt-image-1.5` key of `PRICING.openai`,
+  `MODEL_SLUGS.openai` (`gi1p5`) and `MODEL_DISPLAY.openai` (`GPT Image 1.5`),
+  because OpenAI shut the model down on 2026-12-01. An estimate for it returns
+  zero USD with a warning. `modelSlug("openai", id)` and
+  `modelDisplay("openai", id)` are now type errors for this id and throw on an
+  untyped one. Use `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare`, the
+  replacements OpenAI names. KIE still serves the model, so its
+  `gpt-image/1.5-text-to-image` and `gpt-image/1.5-image-to-image` rows are
+  unchanged (ac-ydhhmo).
+
 - **Breaking:** Removed `veo3` and `veo3_fast` from `PRICING.kie`, `MODEL_SLUGS.kie` and `MODEL_DISPLAY.kie`, and removed the `fast` and `quality` rates from `veo/extend`. Estimates for retired options return zero USD with a warning. `modelSlug` and `modelDisplay` throw for the retired IDs. Use `veo3_lite` for generation and `lite` for extension. (ac-tyv0bv)
 
 - **Breaking:** the entries of 15 endpoints that fal has withdrawn (see
@@ -1932,8 +1942,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `FAL_DYNAMIC_BILLED_UNITS`. All 15 leave `MODEL_DISPLAY.fal` and the billing
   records. `modelSlug("fal", id)` and `modelDisplay("fal", id)` are now type
   errors for these ids and throw on an untyped one, and an estimate fails closed
-  as a model not found. OpenAI's own `gpt-image-1.5` row and KIE's
-  `gpt-image/1.5-*` rows are unchanged (ac-5z9sau).
+  as a model not found. KIE's `gpt-image/1.5-*` rows are unchanged
+  (ac-5z9sau).
 
 - **Breaking:** the `creatify/boreal` row of `PRICING.fal`, with its
   `MODEL_SLUGS.fal` (`boreal`) and `MODEL_DISPLAY.fal` (`Creatify Boreal`) keys

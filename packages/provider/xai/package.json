@@ -1,6 +1,6 @@
 {
   "name": "@apicity/xai",
-  "version": "0.33.15",
+  "version": "0.34.0",
   "description": "X.AI / Grok provider for chat and search.",
   "license": "MIT",
   "repository": {

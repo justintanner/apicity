@@ -322,6 +322,10 @@ const STATIC_EXAMPLES_BY_PROVIDER = {
 // Preserve the first published task lookup and first-frame examples when
 // another recording of the shared endpoint has a shorter payload.
 const PREFERRED_RECORDING = {
+  // The Lyria song request is the smallest payload, but the Omni video request
+  // also shows response_format.
+  "google::POST v1.projects.locations.global.interactions":
+    "omni-1-2-flash-t2v",
   "nunchux::GET v1.klingai.tasks": "kling-4-image-to-video",
   "nunchux::GET v2.klingai.tasks": "kling-4-flash-image-to-video",
   "nunchux::POST v1.videos.generations": "minimax-h3-fast-image-to-video",

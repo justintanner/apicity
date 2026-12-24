@@ -18,6 +18,7 @@
 
 ### Fixed
 
+- `v1.projects.locations.global.interactions` sends `Api-Revision: 2026-05-20` for `lyria-*` models, so `lyria-3-pro-preview` returns its song: text steps with the structure and a caption, then an `audio/mpeg` step with the MP3 as base64 `data`. Two earlier calls without the header returned a `completed` interaction with no `steps` and no audio. The likely reason is that Vertex then answers Lyria in its retired `outputs` schema, which the `v1` route does not return. `lyria-3-clip-preview` gets the same header but was not called. Other models are sent no revision header, as before. Lyria is stateless only (`store: false`), its response has no `id`, and the recorded prompt asked for 20 seconds and got 98 (ac-2hzgx7).
 - Published `.d.ts` files give every relative import an explicit `.js`
   extension, including the 1 inline `import("./x")` types, so a
   `moduleResolution: node16` or `nodenext` consumer with `skipLibCheck: false`

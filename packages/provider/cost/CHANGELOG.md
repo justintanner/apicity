@@ -1918,6 +1918,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- **Breaking:** Removed `elevenlabs/scribe-v2` and `elevenlabs/scribe-v3` from `PRICING.wavespeed`, `MODEL_SLUGS.wavespeed` and `MODEL_DISPLAY.wavespeed`, along with the two billing records. For ElevenLabs, use `scribe_v2` or `scribe_v3`. For fal, use `fal-ai/elevenlabs/speech-to-text/scribe-v2` for v2 only (ac-esvnmj).
+
 - **Breaking:** the `gpt-image-1.5` key of `PRICING.openai`,
   `MODEL_SLUGS.openai` (`gi1p5`) and `MODEL_DISPLAY.openai` (`GPT Image 1.5`),
   because OpenAI shut the model down on 2026-12-01. An estimate for it returns

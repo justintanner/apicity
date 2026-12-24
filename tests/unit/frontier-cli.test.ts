@@ -174,9 +174,6 @@ describe("apicity frontier", () => {
       /^2\s+Scribe v3\s+1\.87%\s+elevenlabs\s+v1\.speechToText\s+scribe_v3\s+0\.0000555556-0\.0000694444 USD\/s\s+no$/m
     );
     expect(table).toMatch(
-      /^2\s+Scribe v3\s+1\.87%\s+wavespeed\s+api\.v3\.elevenlabs\.scribeV3\s+-\s+0\.0001666667-0\.0002 USD\/s\s+no$/m
-    );
-    expect(table).toMatch(
       /^6\s+MAI-Transcribe-2\s+1\.97%\s+fal\s+microsoft\.maiTranscribe2\.speechToText\s+-\s+0\.0000277778 USD\/s\s+no$/m
     );
     expect(table).toMatch(
@@ -184,9 +181,6 @@ describe("apicity frontier", () => {
     );
     expect(table).toMatch(
       /^9\s+Scribe v2\s+2\.11%\s+fal\s+falAi\.elevenlabs\.speechToText\.scribeV2\s+-\s+0\.0001333333-0\.0001733333 USD\/s\s+no$/m
-    );
-    expect(table).toMatch(
-      /^9\s+Scribe v2\s+2\.11%\s+wavespeed\s+api\.v3\.elevenlabs\.scribeV2\s+-\s+0\.0001666667-0\.0002 USD\/s\s+no$/m
     );
     expect(table).toMatch(
       /^10\s+Gemini Transcribe 1\s+2\.14%\s+google\s+v1\.projects\.locations\.publishers\.google\.models\.generateContent\s+gemini-transcribe-1\s+-\s+no$/m
@@ -218,7 +212,7 @@ describe("apicity frontier", () => {
       }>;
     };
     expect(envelope.ok).toBe(true);
-    expect(envelope.data).toHaveLength(8);
+    expect(envelope.data).toHaveLength(6);
     for (const row of envelope.data) {
       expect(row.metric).toBe("wer");
       expect(row).not.toHaveProperty("elo");
@@ -247,19 +241,6 @@ describe("apicity frontier", () => {
       }),
     });
     expect(envelope.data[2]).toMatchObject({
-      rank: 2,
-      model: "Scribe v3",
-      score: 1.87,
-      provider: "wavespeed",
-      dotPath: "api.v3.elevenlabs.scribeV3",
-      modelId: "-",
-      price: expect.objectContaining({
-        unit: "seconds",
-        min: 0.0001666667,
-        max: 0.0002,
-      }),
-    });
-    expect(envelope.data[3]).toMatchObject({
       rank: 6,
       model: "MAI-Transcribe-2",
       score: 1.97,
@@ -272,7 +253,7 @@ describe("apicity frontier", () => {
         max: 0.0000277778,
       }),
     });
-    expect(envelope.data[4]).toMatchObject({
+    expect(envelope.data[3]).toMatchObject({
       rank: 9,
       model: "Scribe v2",
       score: 2.11,
@@ -281,7 +262,7 @@ describe("apicity frontier", () => {
       modelId: "scribe_v2",
       price: expect.objectContaining({ unit: "seconds" }),
     });
-    expect(envelope.data[5]).toMatchObject({
+    expect(envelope.data[4]).toMatchObject({
       rank: 9,
       model: "Scribe v2",
       score: 2.11,
@@ -290,20 +271,7 @@ describe("apicity frontier", () => {
       modelId: "-",
       price: expect.objectContaining({ unit: "seconds" }),
     });
-    expect(envelope.data[6]).toMatchObject({
-      rank: 9,
-      model: "Scribe v2",
-      score: 2.11,
-      provider: "wavespeed",
-      dotPath: "api.v3.elevenlabs.scribeV2",
-      modelId: "-",
-      price: expect.objectContaining({
-        unit: "seconds",
-        min: 0.0001666667,
-        max: 0.0002,
-      }),
-    });
-    expect(envelope.data[7]).toMatchObject({
+    expect(envelope.data[5]).toMatchObject({
       rank: 10,
       model: "Gemini Transcribe 1",
       score: 2.14,

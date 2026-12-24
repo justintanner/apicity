@@ -815,9 +815,8 @@ function wavespeedLeafClonesVoice(
 }
 
 /**
- * A WaveSpeed speech-to-text leaf takes `audio` (without a TTS `text` input)
- * and documents transcription (`elevenlabs/scribe-v3` carries no `stt` or
- * `speech-to-text` keyword in its path).
+ * Identify WaveSpeed transcription by its audio input and schema description.
+ * The model path need not include a speech-to-text keyword.
  */
 function wavespeedLeafTranscribesSpeech(
   wavespeed: Record<string, unknown>,
@@ -3631,12 +3630,6 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
       )
     ).toBe(false);
     expect(
-      wavespeedLeafSynthesizesSpeech(wavespeed, "api.v3.elevenlabs.scribeV2")
-    ).toBe(false);
-    expect(
-      wavespeedLeafSynthesizesSpeech(wavespeed, "api.v3.elevenlabs.scribeV3")
-    ).toBe(false);
-    expect(
       resolutionProblems(
         "s2s",
         {
@@ -3699,22 +3692,12 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
         dotPath: "falAi.elevenlabs.speechToText.scribeV2",
         pricingKey: "fal-ai/elevenlabs/speech-to-text/scribe-v2",
       },
-      {
-        provider: "wavespeed",
-        dotPath: "api.v3.elevenlabs.scribeV2",
-        pricingKey: "elevenlabs/scribe-v2",
-      },
     ]);
     expect(stt.endpointMap["Scribe v3"]).toEqual([
       {
         provider: "elevenlabs",
         dotPath: "v1.speechToText",
         modelId: "scribe_v3",
-      },
-      {
-        provider: "wavespeed",
-        dotPath: "api.v3.elevenlabs.scribeV3",
-        pricingKey: "elevenlabs/scribe-v3",
       },
     ]);
     expect(
@@ -3724,17 +3707,6 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
         modelId: "scribe_v3",
       })
     ).toMatchObject({ unit: "seconds", min: 0.0000555556, max: 0.0000694444 });
-    expect(
-      frontierPrice({
-        provider: "wavespeed",
-        dotPath: "api.v3.elevenlabs.scribeV3",
-        pricingKey: "elevenlabs/scribe-v3",
-      })
-    ).toMatchObject({
-      unit: "seconds",
-      min: 0.0001666667,
-      max: 0.0002,
-    });
 
     expect(
       frontierPrice({
@@ -3753,17 +3725,6 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
       unit: "seconds",
       min: 0.0001333333,
       max: 0.0001733333,
-    });
-    expect(
-      frontierPrice({
-        provider: "wavespeed",
-        dotPath: "api.v3.elevenlabs.scribeV2",
-        pricingKey: "elevenlabs/scribe-v2",
-      })
-    ).toMatchObject({
-      unit: "seconds",
-      min: 0.0001666667,
-      max: 0.0002,
     });
   });
 
@@ -4339,14 +4300,6 @@ describe("frontier generated registry", () => {
       },
       {
         type: "stt",
-        rank: 2,
-        model: "Scribe v3",
-        score: 1.87,
-        provider: "wavespeed",
-        dotPath: "api.v3.elevenlabs.scribeV3",
-      },
-      {
-        type: "stt",
         rank: 6,
         model: "MAI-Transcribe-2",
         score: 1.97,
@@ -4369,14 +4322,6 @@ describe("frontier generated registry", () => {
         score: 2.11,
         provider: "fal",
         dotPath: "falAi.elevenlabs.speechToText.scribeV2",
-      },
-      {
-        type: "stt",
-        rank: 9,
-        model: "Scribe v2",
-        score: 2.11,
-        provider: "wavespeed",
-        dotPath: "api.v3.elevenlabs.scribeV2",
       },
       {
         type: "stt",
@@ -4595,13 +4540,10 @@ describe("frontier generated registry", () => {
     expect(sttSection).toContain("2.11%");
     expect(sttSection).toContain("elevenlabs `scribe_v2`");
     expect(sttSection).toContain("elevenlabs `scribe_v3`");
-    expect(sttSection).toContain("wavespeed `api.v3.elevenlabs.scribeV2`");
-    expect(sttSection).toContain("wavespeed `api.v3.elevenlabs.scribeV3`");
     expect(sttSection).toContain(
       "fal `falAi.elevenlabs.speechToText.scribeV2`"
     );
     expect(sttSection).toContain("0.0000555556 USD/s");
-    expect(sttSection).toContain("0.0001666667-0.0002 USD/s");
     expect(sttSection).toContain("0.0001333333-0.0001733333 USD/s");
     expect(sttSection).toContain("1.87%");
     expect(sttSection).toContain("Qwen-Audio-4-ASR-Streaming-Preview");

@@ -1990,8 +1990,6 @@ wavespeed	api.v3.elevenlabs.elevenV4	POST	metered	characters		https://wavespeed.
 wavespeed	api.v3.elevenlabs.elevenV4Turbo	POST	metered	characters		https://wavespeed.ai/models/elevenlabs/eleven-v4-turbo	2026-12-21
 wavespeed	api.v3.elevenlabs.music	POST	metered	seconds		https://wavespeed.ai/models/elevenlabs/music	2026-12-11
 wavespeed	api.v3.elevenlabs.musicV2	POST	metered	minutes		https://wavespeed.ai/models/elevenlabs/music-v2	2026-12-11
-wavespeed	api.v3.elevenlabs.scribeV2	POST	metered	seconds		https://wavespeed.ai/models/elevenlabs/scribe-v2	2026-12-11
-wavespeed	api.v3.elevenlabs.scribeV3	POST	metered	seconds		https://wavespeed.ai/models/elevenlabs/scribe-v3	2026-12-11
 wavespeed	api.v3.google.gemini3p8Flash.textToSpeech	POST	metered	characters		https://wavespeed.ai/models/google/gemini-3.8-flash/text-to-speech	2026-12-11
 wavespeed	api.v3.google.geminiOmni1p1Flash.imageToVideo	POST	metered	seconds		https://wavespeed.ai/models/google/gemini-omni-1.1-flash/image-to-video	2026-11-04
 wavespeed	api.v3.google.geminiOmni1p1Flash.referenceToVideo	POST	metered	seconds		https://wavespeed.ai/models/google/gemini-omni-1.1-flash/reference-to-video	2026-11-06

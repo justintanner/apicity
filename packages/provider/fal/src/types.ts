@@ -7361,7 +7361,7 @@ export interface FalRunNamespace {
   mureka: FalRunMurekaNamespace;
 }
 
-export interface FalMurekaApiGenerateInstrumentalResponse {
+export interface FalMurekaGeneratedSong {
   /**
    * Reusable identifier for this audio. Pass it to endpoints that accept
    * song_id.
@@ -7374,6 +7374,28 @@ export interface FalMurekaApiGenerateInstrumentalResponse {
     file_name?: string | null;
     file_size?: number | null;
   };
+  /**
+   * Lossless WAV version of the audio. Null when no WAV render is available,
+   * or when WAV is not the requested output_format and its render was not ready
+   * in time or could not be fetched.
+   */
+  wav_audio?: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+  } | null;
+  /**
+   * Lossless FLAC version of the audio. Null when no FLAC render is available,
+   * or when FLAC is not the requested output_format and its render was not
+   * ready in time or could not be fetched.
+   */
+  flac_audio?: {
+    url: string;
+    content_type?: string | null;
+    file_name?: string | null;
+    file_size?: number | null;
+  } | null;
   /** Duration of the generated audio in milliseconds, when available. */
   duration?: number | null;
   /** Timed lyric sections for the generated audio, when available. */
@@ -7406,6 +7428,14 @@ export interface FalMurekaApiGenerateInstrumentalResponse {
           | null;
       }[]
     | null;
+}
+
+export interface FalMurekaApiGenerateInstrumentalResponse extends FalMurekaGeneratedSong {
+  /**
+   * All generated songs, including the first song also returned in the
+   * top-level fields.
+   */
+  songs?: FalMurekaGeneratedSong[];
 }
 
 type FalMurekaApiGenerateInstrumentalFn = ((
@@ -7419,51 +7449,12 @@ export interface FalRunMurekaApiGenerateNamespace {
   instrumental: FalMurekaApiGenerateInstrumentalFn;
 }
 
-export interface FalMurekaApiGenerateSongResponse {
+export interface FalMurekaApiGenerateSongResponse extends FalMurekaGeneratedSong {
   /**
-   * Reusable identifier for this audio. Pass it to endpoints that accept
-   * song_id.
+   * All generated songs, including the first song also returned in the
+   * top-level fields.
    */
-  song_id?: string | null;
-  /** The generated audio file. */
-  audio: {
-    url: string;
-    content_type?: string | null;
-    file_name?: string | null;
-    file_size?: number | null;
-  };
-  /** Duration of the generated audio in milliseconds, when available. */
-  duration?: number | null;
-  /** Timed lyric sections for the generated audio, when available. */
-  lyrics_sections?:
-    | {
-        section_type?:
-          | "intro"
-          | "verse"
-          | "pre-chorus"
-          | "chorus"
-          | "bridge"
-          | "break"
-          | "outro"
-          | null;
-        start?: number | null;
-        end?: number | null;
-        lines?:
-          | {
-              start?: number | null;
-              end?: number | null;
-              text?: string | null;
-              words?:
-                | {
-                    start?: number | null;
-                    end?: number | null;
-                    text?: string | null;
-                  }[]
-                | null;
-            }[]
-          | null;
-      }[]
-    | null;
+  songs?: FalMurekaGeneratedSong[];
 }
 
 type FalMurekaApiGenerateSongFn = ((

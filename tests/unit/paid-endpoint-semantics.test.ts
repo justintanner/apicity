@@ -36,12 +36,12 @@ describe("paid endpoint semantics — regression", () => {
   } as const;
   const VEO_GENERATE_REQUEST = {
     prompt: "A short product reveal video",
-    model: "veo3",
+    model: "veo3_lite",
   } as const;
   const VEO_EXTEND_REQUEST = {
     taskId: "veo-task-1",
     prompt: "Continue the camera move",
-    model: "quality",
+    model: "lite",
   } as const;
   const VEO_GET_1080P_VIDEO_REQUEST = {
     taskId: "veo-task-1",

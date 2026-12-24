@@ -1802,11 +1802,11 @@
     },
     "final": {
       "models": 203,
-      "pricingKeys": 271,
-      "slugKeys": 273,
-      "displayKeys": 273,
+      "pricingKeys": 269,
+      "slugKeys": 271,
+      "displayKeys": 271,
       "schemaWithoutPricing": 4,
-      "pricingOnly": 72,
+      "pricingOnly": 70,
       "endpoints": 81
     }
   },
@@ -1820,11 +1820,11 @@
       "endpoints": "scripts/endpoint-docs.tsv"
     },
     "hashes": {
-      "packages/provider/kie/src/zod.ts": "sha256:df6620c40c593a4c61ce4c6586ae08b4b24025e18f0b44cc1c773a3ca4674fe0",
+      "packages/provider/kie/src/zod.ts": "sha256:fccb54af96409c5294ac525821c5dd8a0f760fc220c9ca568b3501bdd4dd0118",
       "packages/provider/kie/src/model-schemas.ts": "sha256:0e9fe5e3af0fe4fa16e06a47f89f8d43e773597ea6c756999c894166f515087b",
       "packages/provider/kie/src/kie.ts": "sha256:47099bb146ee1b4fa7583ee43930654842b977182a9473a01675e06d5d55e451",
-      "packages/provider/cost/src/pricing/kie.ts": "sha256:920a9a9f2f6c3d94bb22294de3a30ffe5f85955f35ac138c770d14d9531fd759",
-      "packages/provider/cost/src/slugs.ts": "sha256:59591c693c992c453d692d41935e922c7d7ad1cf971f94e7dde64cb8a67e289b",
+      "packages/provider/cost/src/pricing/kie.ts": "sha256:4e605431b056f43389ddb74c0446afc792b56d73b3ccbfa962838f71567f1247",
+      "packages/provider/cost/src/slugs.ts": "sha256:97c86ef407547ab12ca955521d33686f9e43bbcd460e6c59f973cfff2c73952f",
       "scripts/endpoint-docs.tsv": "sha256:87b71bfe5df8f9fc3278f950d2f1faf1717c8ee19f14e865b99be77db4749c6e"
     }
   },
@@ -14339,37 +14339,14 @@
         "anchor": "https://kie.ai/veo-3-1",
         "discountPrice": false
       },
-      "disposition": "canonical-alias",
-      "mappedApiCityKeys": ["veo3_fast"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/veo-3-1",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The official label is an upstream alias for one canonical ApiCity pricing key with a complete official cell.",
-      "canonicalKey": "veo3_fast",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "180",
-        "creditUnit": "per video",
-        "usdPrice": "0.9",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "4k",
-        "size": "4k"
-      },
-      "selectorSources": {
-        "resolution": "direct-endpoint:veo3_fast",
-        "size": "direct-endpoint:veo3_fast"
-      },
-      "representativePayload": {
-        "endpoint": "veo3_fast",
-        "resolution": "4k",
-        "size": "4k"
-      }
+      "rationale": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again.",
+      "technicalBlocker": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again."
     },
     {
       "occurrenceId": "sha256:2f2243491705a061519ea2594bb4ce0c0abc1d3d20b3462f1e05eaa64a1e2560#1",
@@ -14387,34 +14364,14 @@
         "anchor": "https://kie.ai/veo-3-1",
         "discountPrice": false
       },
-      "disposition": "canonical-alias",
-      "mappedApiCityKeys": ["veo3_fast"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/veo-3-1",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The official label is an upstream alias for one canonical ApiCity pricing key with a complete official cell.",
-      "canonicalKey": "veo3_fast",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "65",
-        "creditUnit": "per video",
-        "usdPrice": "0.325",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "1080p"
-      },
-      "selectorSources": {
-        "resolution": "direct-endpoint:veo3_fast"
-      },
-      "representativePayload": {
-        "endpoint": "veo3_fast",
-        "resolution": "1080p"
-      }
+      "rationale": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again.",
+      "technicalBlocker": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again."
     },
     {
       "occurrenceId": "sha256:7b46121fc782b19680aa1847f1c04c910a2c26a66709af6de5a5a2a352b6469e#1",
@@ -14459,36 +14416,14 @@
         "anchor": "https://kie.ai/veo-3-1",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["veo3"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/veo-3-1",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "380",
-        "creditUnit": "per video",
-        "usdPrice": "1.85",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "4k",
-        "size": "4K"
-      },
-      "selectorSources": {
-        "resolution": "direct-endpoint:veo3",
-        "size": "direct-endpoint:veo3"
-      },
-      "representativePayload": {
-        "endpoint": "veo3",
-        "resolution": "4k",
-        "size": "4K"
-      }
+      "rationale": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again.",
+      "technicalBlocker": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again."
     },
     {
       "occurrenceId": "sha256:6e04e93f08be02101169da3ac106a57eb1e1253cbefaa2bb25893a27bfd3fd57#1",
@@ -14506,36 +14441,14 @@
         "anchor": "https://kie.ai/veo-3-1",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["veo3"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/veo-3-1",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "370",
-        "creditUnit": "per video",
-        "usdPrice": "1.85",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "4k",
-        "size": "4K"
-      },
-      "selectorSources": {
-        "resolution": "direct-endpoint:veo3",
-        "size": "direct-endpoint:veo3"
-      },
-      "representativePayload": {
-        "endpoint": "veo3",
-        "resolution": "4k",
-        "size": "4K"
-      }
+      "rationale": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again.",
+      "technicalBlocker": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again."
     },
     {
       "occurrenceId": "sha256:edba708efc05c205062a474060788b653369abead20827f7a50a1bcd81b46d8d#1",
@@ -14553,33 +14466,14 @@
         "anchor": "https://kie.ai/veo-3-1",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["veo3"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/veo-3-1",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "255",
-        "creditUnit": "per video",
-        "usdPrice": "1.275",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "1080p"
-      },
-      "selectorSources": {
-        "resolution": "direct-endpoint:veo3"
-      },
-      "representativePayload": {
-        "endpoint": "veo3",
-        "resolution": "1080p"
-      }
+      "rationale": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again.",
+      "technicalBlocker": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again."
     },
     {
       "occurrenceId": "sha256:6f1704dbf0e032ad013497f19c204f8b9528a6f13b2f36a2b80acdf398006db0#1",
@@ -14597,33 +14491,14 @@
         "anchor": "https://kie.ai/veo-3-1",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["veo3"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/veo-3-1",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "255",
-        "creditUnit": "per video",
-        "usdPrice": "1.275",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "1080p"
-      },
-      "selectorSources": {
-        "resolution": "direct-endpoint:veo3"
-      },
-      "representativePayload": {
-        "endpoint": "veo3",
-        "resolution": "1080p"
-      }
+      "rationale": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again.",
+      "technicalBlocker": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again."
     },
     {
       "occurrenceId": "sha256:59e3fefbf4b825aafcec123f9769a4b1c901a3ebe6ed3c71896420e091fc9d13#1",
@@ -14641,33 +14516,14 @@
         "anchor": "https://kie.ai/veo-3-1",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["veo3"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/veo-3-1",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "250",
-        "creditUnit": "per video",
-        "usdPrice": "1.25",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "720p"
-      },
-      "selectorSources": {
-        "resolution": "direct-endpoint:veo3"
-      },
-      "representativePayload": {
-        "endpoint": "veo3",
-        "resolution": "720p"
-      }
+      "rationale": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again.",
+      "technicalBlocker": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again."
     },
     {
       "occurrenceId": "sha256:c104e61a3def673c9c7693875c01b4a2f644e1b6a90437eb94234c8a5fbcf466#1",
@@ -14685,33 +14541,14 @@
         "anchor": "https://kie.ai/veo-3-1",
         "discountPrice": false
       },
-      "disposition": "implemented",
-      "mappedApiCityKeys": ["veo3"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/veo-3-1",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The row maps to an existing ApiCity pricing key with a complete official cell.",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "250",
-        "creditUnit": "per video",
-        "usdPrice": "1.25",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "720p"
-      },
-      "selectorSources": {
-        "resolution": "direct-endpoint:veo3"
-      },
-      "representativePayload": {
-        "endpoint": "veo3",
-        "resolution": "720p"
-      }
+      "rationale": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again.",
+      "technicalBlocker": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again."
     },
     {
       "occurrenceId": "sha256:8fb02c42d625378b718396b5bfce719a2c7cbdae78cb98dee2974e1a1b711e34#1",
@@ -14729,37 +14566,14 @@
         "anchor": "https://kie.ai/veo-3-1",
         "discountPrice": false
       },
-      "disposition": "canonical-alias",
-      "mappedApiCityKeys": ["veo3_fast"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/veo-3-1",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The official label is an upstream alias for one canonical ApiCity pricing key with a complete official cell.",
-      "canonicalKey": "veo3_fast",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "180",
-        "creditUnit": "per video",
-        "usdPrice": "0.90",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "4k",
-        "size": "4K"
-      },
-      "selectorSources": {
-        "resolution": "direct-endpoint:veo3_fast",
-        "size": "direct-endpoint:veo3_fast"
-      },
-      "representativePayload": {
-        "endpoint": "veo3_fast",
-        "resolution": "4k",
-        "size": "4K"
-      }
+      "rationale": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again.",
+      "technicalBlocker": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again."
     },
     {
       "occurrenceId": "sha256:d7724f1bb5fb35a19f39c4aef72b50bba5cceef39a89abdb3f459b9a766ab569#1",
@@ -14777,37 +14591,14 @@
         "anchor": "https://kie.ai/veo-3-1",
         "discountPrice": false
       },
-      "disposition": "canonical-alias",
-      "mappedApiCityKeys": ["veo3_fast"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/veo-3-1",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The official label is an upstream alias for one canonical ApiCity pricing key with a complete official cell.",
-      "canonicalKey": "veo3_fast",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "180",
-        "creditUnit": "per video",
-        "usdPrice": "0.90",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "4k",
-        "size": "4K"
-      },
-      "selectorSources": {
-        "resolution": "direct-endpoint:veo3_fast",
-        "size": "direct-endpoint:veo3_fast"
-      },
-      "representativePayload": {
-        "endpoint": "veo3_fast",
-        "resolution": "4k",
-        "size": "4K"
-      }
+      "rationale": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again.",
+      "technicalBlocker": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again."
     },
     {
       "occurrenceId": "sha256:e7bcb12bf233879cd83467cd6a59705b4d248942174f828fd192f68d97ba407a#1",
@@ -14826,15 +14617,14 @@
         "discountPrice": false
       },
       "disposition": "upstream-unmappable",
-      "mappedApiCityKeys": ["veo3_fast"],
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/veo-3-1",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The official row is retained, but its pricing cell needs upstream clarification (usd-price-format).",
+      "rationale": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again.",
       "officialCellIssues": ["usd-price-format"],
-      "technicalBlocker": "The official pricing cell cannot be reconciled until upstream fixes or documents: usd-price-format.",
-      "canonicalKey": "veo3_fast"
+      "technicalBlocker": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again."
     },
     {
       "occurrenceId": "sha256:ed6f27efe0e5115a78fdf002f19cab60783f78f59293706505e2ea133c656274#1",
@@ -14852,34 +14642,14 @@
         "anchor": "https://kie.ai/veo-3-1",
         "discountPrice": false
       },
-      "disposition": "canonical-alias",
-      "mappedApiCityKeys": ["veo3_fast"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/veo-3-1",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The official label is an upstream alias for one canonical ApiCity pricing key with a complete official cell.",
-      "canonicalKey": "veo3_fast",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "65",
-        "creditUnit": "per video",
-        "usdPrice": "0.325",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "1080p"
-      },
-      "selectorSources": {
-        "resolution": "direct-endpoint:veo3_fast"
-      },
-      "representativePayload": {
-        "endpoint": "veo3_fast",
-        "resolution": "1080p"
-      }
+      "rationale": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again.",
+      "technicalBlocker": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again."
     },
     {
       "occurrenceId": "sha256:4d12faf75e9d7f4fc8f959b3072ce03ccd583a927976c36799be20effafdd5be#1",
@@ -14897,34 +14667,14 @@
         "anchor": "https://kie.ai/veo-3-1",
         "discountPrice": false
       },
-      "disposition": "canonical-alias",
-      "mappedApiCityKeys": ["veo3_fast"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/veo-3-1",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The official label is an upstream alias for one canonical ApiCity pricing key with a complete official cell.",
-      "canonicalKey": "veo3_fast",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "60",
-        "creditUnit": "per video",
-        "usdPrice": "0.30",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "720p"
-      },
-      "selectorSources": {
-        "resolution": "direct-endpoint:veo3_fast"
-      },
-      "representativePayload": {
-        "endpoint": "veo3_fast",
-        "resolution": "720p"
-      }
+      "rationale": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again.",
+      "technicalBlocker": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again."
     },
     {
       "occurrenceId": "sha256:47828e3969d2022277f5acf7c4b9d8cc1dc76b36ceb43264eb9c396c77003dbb#1",
@@ -14942,34 +14692,14 @@
         "anchor": "https://kie.ai/veo-3-1",
         "discountPrice": false
       },
-      "disposition": "canonical-alias",
-      "mappedApiCityKeys": ["veo3_fast"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/veo-3-1",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The official label is an upstream alias for one canonical ApiCity pricing key with a complete official cell.",
-      "canonicalKey": "veo3_fast",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "60",
-        "creditUnit": "per video",
-        "usdPrice": "0.30",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "720p"
-      },
-      "selectorSources": {
-        "resolution": "direct-endpoint:veo3_fast"
-      },
-      "representativePayload": {
-        "endpoint": "veo3_fast",
-        "resolution": "720p"
-      }
+      "rationale": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again.",
+      "technicalBlocker": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again."
     },
     {
       "occurrenceId": "sha256:f6ea9760dc47d8260581566e25b8cd3ca3b6c41dcd7e9bb3e97c0b6244382869#1",
@@ -15263,34 +14993,14 @@
         "anchor": "https://kie.ai/veo-3-1?model=veo%2Fextend",
         "discountPrice": false
       },
-      "disposition": "canonical-alias",
-      "mappedApiCityKeys": ["veo/extend"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/veo-3-1?model=veo%2Fextend",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The official label is an upstream alias for one canonical ApiCity pricing key with a complete official cell.",
-      "canonicalKey": "veo/extend",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "250",
-        "creditUnit": "per video",
-        "usdPrice": "1.25",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "model": "quality"
-      },
-      "selectorSources": {
-        "model": "direct-endpoint:veo/extend"
-      },
-      "representativePayload": {
-        "endpoint": "veo/extend",
-        "model": "quality"
-      }
+      "rationale": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again.",
+      "technicalBlocker": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again."
     },
     {
       "occurrenceId": "sha256:ce492c08f642a62d464a1c0bfd7b6916522043850177dc38637dcc6d127999c9#1",
@@ -15308,34 +15018,14 @@
         "anchor": "https://kie.ai/veo-3-1?model=veo%2Fextend",
         "discountPrice": false
       },
-      "disposition": "canonical-alias",
-      "mappedApiCityKeys": ["veo/extend"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/veo-3-1?model=veo%2Fextend",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The official label is an upstream alias for one canonical ApiCity pricing key with a complete official cell.",
-      "canonicalKey": "veo/extend",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "60",
-        "creditUnit": "per video",
-        "usdPrice": "0.30",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "model": "fast"
-      },
-      "selectorSources": {
-        "model": "direct-endpoint:veo/extend"
-      },
-      "representativePayload": {
-        "endpoint": "veo/extend",
-        "model": "fast"
-      }
+      "rationale": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again.",
+      "technicalBlocker": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again."
     },
     {
       "occurrenceId": "sha256:9f00970151318a858e8e5edc085dbf301968720cd943cd5d2861b3bec19b17d7#1",
@@ -15446,34 +15136,14 @@
         "anchor": "https://kie.ai/veo-3-1",
         "discountPrice": false
       },
-      "disposition": "canonical-alias",
-      "mappedApiCityKeys": ["veo3_fast"],
+      "disposition": "upstream-unmappable",
+      "mappedApiCityKeys": [],
       "evidence": {
         "url": "https://kie.ai/veo-3-1",
         "source": "frozen official Kie snapshot"
       },
-      "rationale": "The official label is an upstream alias for one canonical ApiCity pricing key with a complete official cell.",
-      "canonicalKey": "veo3_fast",
-      "unit": "generations",
-      "officialUnit": "generations",
-      "officialUnitQuantity": 1,
-      "rateBasis": {
-        "kind": "official-usd-price",
-        "creditPrice": "60.0",
-        "creditUnit": "per video",
-        "usdPrice": "0.3",
-        "rounding": "official value retained as published"
-      },
-      "selectorValues": {
-        "resolution": "720p"
-      },
-      "selectorSources": {
-        "resolution": "direct-endpoint:veo3_fast"
-      },
-      "representativePayload": {
-        "endpoint": "veo3_fast",
-        "resolution": "720p"
-      }
+      "rationale": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again.",
+      "technicalBlocker": "KIE retired Veo 3.1 Fast and Quality on 2026-12-09. Its docs say \"please use veo3_lite\" and /api/v1/veo/extend returns code 505, \"fast and quality are no longer available. Please use lite.\" Apicity 0.34.0 removed the veo3 and veo3_fast pricing keys and the fast and quality rates for veo/extend. A new feed row would mean KIE lists the tier again."
     },
     {
       "occurrenceId": "sha256:bd13b6b5bb3a8d75fc98299e034b6182e47f9969dad1029063bff7453ce6e12a#1",
@@ -23140,7 +22810,7 @@
         "method": "POST",
         "fullUrl": "https://api.kie.ai/api/v1/veo/generate",
         "docsUrl": "https://docs.kie.ai/veo3-api/generate-veo-3-video",
-        "linkedPricingKeys": ["veo3", "veo3_fast", "veo3_lite"],
+        "linkedPricingKeys": ["veo3_lite"],
         "disposition": "supported",
         "rationale": "Documented callable endpoint has one or more reconciled pricing keys."
       },
@@ -23509,35 +23179,6 @@
         "rationale": "Legacy/current pricing key has no matching row in the frozen official pull and requires a later evidence decision."
       },
       {
-        "key": "veo3",
-        "linkedRows": [
-          "sha256:e8944bf4bb0326c69120ef21643666010149427b0d319c1f70c41625d9ead032#1",
-          "sha256:6e04e93f08be02101169da3ac106a57eb1e1253cbefaa2bb25893a27bfd3fd57#1",
-          "sha256:edba708efc05c205062a474060788b653369abead20827f7a50a1bcd81b46d8d#1",
-          "sha256:6f1704dbf0e032ad013497f19c204f8b9528a6f13b2f36a2b80acdf398006db0#1",
-          "sha256:59e3fefbf4b825aafcec123f9769a4b1c901a3ebe6ed3c71896420e091fc9d13#1",
-          "sha256:c104e61a3def673c9c7693875c01b4a2f644e1b6a90437eb94234c8a5fbcf466#1"
-        ],
-        "disposition": "supported",
-        "rationale": "Current runtime pricing key is linked to one or more frozen official occurrences."
-      },
-      {
-        "key": "veo3_fast",
-        "linkedRows": [
-          "sha256:b161e99e83bf56454f88bbb922deeb4900f6afc89c6dd802ef944eca006dfbb4#1",
-          "sha256:2f2243491705a061519ea2594bb4ce0c0abc1d3d20b3462f1e05eaa64a1e2560#1",
-          "sha256:8fb02c42d625378b718396b5bfce719a2c7cbdae78cb98dee2974e1a1b711e34#1",
-          "sha256:d7724f1bb5fb35a19f39c4aef72b50bba5cceef39a89abdb3f459b9a766ab569#1",
-          "sha256:e7bcb12bf233879cd83467cd6a59705b4d248942174f828fd192f68d97ba407a#1",
-          "sha256:ed6f27efe0e5115a78fdf002f19cab60783f78f59293706505e2ea133c656274#1",
-          "sha256:4d12faf75e9d7f4fc8f959b3072ce03ccd583a927976c36799be20effafdd5be#1",
-          "sha256:47828e3969d2022277f5acf7c4b9d8cc1dc76b36ceb43264eb9c396c77003dbb#1",
-          "sha256:3b9b274602f637dff9eef1e8d52fdf29fbfcaeda1ed8cdb8657b4846a58d563a#1"
-        ],
-        "disposition": "supported",
-        "rationale": "Current runtime pricing key is linked to one or more frozen official occurrences."
-      },
-      {
         "key": "veo3_lite",
         "linkedRows": [
           "sha256:8fc38a0b221df6b0d4811ff428c0fe582a5abb01405a474ff620eb1f36ef3dac#1",
@@ -23556,9 +23197,7 @@
       {
         "key": "veo/extend",
         "linkedRows": [
-          "sha256:7b46121fc782b19680aa1847f1c04c910a2c26a66709af6de5a5a2a352b6469e#1",
-          "sha256:7d42286fc4944993fe39c639c551f6ee028b8bd2e8bb02b524ebf566e162ef6c#1",
-          "sha256:ce492c08f642a62d464a1c0bfd7b6916522043850177dc38637dcc6d127999c9#1"
+          "sha256:7b46121fc782b19680aa1847f1c04c910a2c26a66709af6de5a5a2a352b6469e#1"
         ],
         "disposition": "supported",
         "rationale": "Current runtime pricing key is linked to one or more frozen official occurrences."
@@ -25948,14 +25587,6 @@
         "disposition": "supported"
       },
       {
-        "key": "veo3",
-        "disposition": "supported"
-      },
-      {
-        "key": "veo3_fast",
-        "disposition": "supported"
-      },
-      {
         "key": "veo3_lite",
         "disposition": "supported"
       },
@@ -27042,14 +26673,6 @@
         "disposition": "supported"
       },
       {
-        "key": "veo3",
-        "disposition": "supported"
-      },
-      {
-        "key": "veo3_fast",
-        "disposition": "supported"
-      },
-      {
         "key": "veo3_lite",
         "disposition": "supported"
       },
@@ -27802,35 +27425,6 @@
     ],
     "pricingOnly": [
       {
-        "key": "veo3",
-        "linkedRows": [
-          "sha256:e8944bf4bb0326c69120ef21643666010149427b0d319c1f70c41625d9ead032#1",
-          "sha256:6e04e93f08be02101169da3ac106a57eb1e1253cbefaa2bb25893a27bfd3fd57#1",
-          "sha256:edba708efc05c205062a474060788b653369abead20827f7a50a1bcd81b46d8d#1",
-          "sha256:6f1704dbf0e032ad013497f19c204f8b9528a6f13b2f36a2b80acdf398006db0#1",
-          "sha256:59e3fefbf4b825aafcec123f9769a4b1c901a3ebe6ed3c71896420e091fc9d13#1",
-          "sha256:c104e61a3def673c9c7693875c01b4a2f644e1b6a90437eb94234c8a5fbcf466#1"
-        ],
-        "disposition": "supported",
-        "rationale": "Current runtime pricing key is linked to one or more frozen official occurrences."
-      },
-      {
-        "key": "veo3_fast",
-        "linkedRows": [
-          "sha256:b161e99e83bf56454f88bbb922deeb4900f6afc89c6dd802ef944eca006dfbb4#1",
-          "sha256:2f2243491705a061519ea2594bb4ce0c0abc1d3d20b3462f1e05eaa64a1e2560#1",
-          "sha256:8fb02c42d625378b718396b5bfce719a2c7cbdae78cb98dee2974e1a1b711e34#1",
-          "sha256:d7724f1bb5fb35a19f39c4aef72b50bba5cceef39a89abdb3f459b9a766ab569#1",
-          "sha256:e7bcb12bf233879cd83467cd6a59705b4d248942174f828fd192f68d97ba407a#1",
-          "sha256:ed6f27efe0e5115a78fdf002f19cab60783f78f59293706505e2ea133c656274#1",
-          "sha256:4d12faf75e9d7f4fc8f959b3072ce03ccd583a927976c36799be20effafdd5be#1",
-          "sha256:47828e3969d2022277f5acf7c4b9d8cc1dc76b36ceb43264eb9c396c77003dbb#1",
-          "sha256:3b9b274602f637dff9eef1e8d52fdf29fbfcaeda1ed8cdb8657b4846a58d563a#1"
-        ],
-        "disposition": "supported",
-        "rationale": "Current runtime pricing key is linked to one or more frozen official occurrences."
-      },
-      {
         "key": "veo3_lite",
         "linkedRows": [
           "sha256:8fc38a0b221df6b0d4811ff428c0fe582a5abb01405a474ff620eb1f36ef3dac#1",
@@ -27849,9 +27443,7 @@
       {
         "key": "veo/extend",
         "linkedRows": [
-          "sha256:7b46121fc782b19680aa1847f1c04c910a2c26a66709af6de5a5a2a352b6469e#1",
-          "sha256:7d42286fc4944993fe39c639c551f6ee028b8bd2e8bb02b524ebf566e162ef6c#1",
-          "sha256:ce492c08f642a62d464a1c0bfd7b6916522043850177dc38637dcc6d127999c9#1"
+          "sha256:7b46121fc782b19680aa1847f1c04c910a2c26a66709af6de5a5a2a352b6469e#1"
         ],
         "disposition": "supported",
         "rationale": "Current runtime pricing key is linked to one or more frozen official occurrences."
@@ -28407,13 +27999,13 @@
       "unique": 483,
       "duplicateOccurrences": 0,
       "dispositionCounts": {
-        "implemented": 175,
-        "canonical-alias": 105,
+        "implemented": 169,
+        "canonical-alias": 95,
         "duplicate": 0,
         "free-nonbillable": 3,
         "unsupported-endpoint": 3,
         "token-billed": 80,
-        "upstream-unmappable": 117
+        "upstream-unmappable": 133
       },
       "unclassified": 0,
       "evidenceConflicts": {
@@ -28460,9 +28052,9 @@
         "unclassified": 0
       },
       "pricingKeys": {
-        "count": 271,
+        "count": 269,
         "dispositionCounts": {
-          "supported": 149,
+          "supported": 147,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
@@ -28471,9 +28063,9 @@
         "unclassified": 0
       },
       "slugs": {
-        "count": 273,
+        "count": 271,
         "dispositionCounts": {
-          "supported": 273,
+          "supported": 271,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
@@ -28482,9 +28074,9 @@
         "unclassified": 0
       },
       "displays": {
-        "count": 273,
+        "count": 271,
         "dispositionCounts": {
-          "supported": 273,
+          "supported": 271,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,
@@ -28504,9 +28096,9 @@
         "unclassified": 0
       },
       "pricingOnly": {
-        "count": 72,
+        "count": 70,
         "dispositionCounts": {
-          "supported": 50,
+          "supported": 48,
           "free-nonbillable": 0,
           "unsupported-endpoint": 0,
           "token-billed": 0,

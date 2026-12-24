@@ -1417,30 +1417,10 @@ const happyHorse11Video = (variant: string): ModelPricing => ({
   ),
 });
 
-// Veo 3.1 bills PER VIDEO, not per second: kie's page prices each
-// (tier × resolution) cell as a single flat "per video" charge, so `duration`
-// (4|6|8) does not scale the price at all.
-//
-// BEHAVIOR CHANGE (was flatVideo: $0.30/s for veo3, $0.10/s for veo3_fast).
-// The unit is now `generations` with `units` fixed at 1, which retires the
-// whole per-second flow for veo — including the costHints.durationSeconds
-// channel these two entries used to *require*, because the veo schema has no
-// duration-derived billing. A caller that still sends `duration` or the hint
-// now gets the same per-video price instead of a multiple of it.
-//
-// Resolution is read from the FLAT payload: VeoGenerateRequestSchema declares
-// `resolution` at the top level, not nested under `input`. The absent-field
-// fallback is the documented upstream default 720p (docs.kie.ai
-// veo3-api/generate-veo-3-video declares `resolution` default "720p"; verified
-// 2026-08-06 alongside the pricing pull).
-//
-// Tier naming: the page family is "veo 3.1" with Quality / Fast / Lite
-// columns, while the provider model ids stay veo3 / veo3_fast / veo3_lite —
-// veo3 is the page's Quality column. These entries are model-keyed, so an
-// omitted `payload.model` yields no pricing key at all and the estimate fails
-// by engine rule; upstream's documented default model (`veo3_lite` since KIE
-// retired veo3 and veo3_fast on 2026-12-09) is recorded here but is never
-// applied by the estimate.
+// KIE bills Veo 3.1 Lite once per video at the top-level resolution
+// (default 720p), regardless of duration or costHints.durationSeconds.
+// KIE defaults to veo3_lite, but generation estimates need an explicit
+// payload.model to look up a rate.
 const veoPerVideo = (rates: Record<string, number>): ModelPricing => ({
   kind: "perUnit",
   unit: "generations",
@@ -2045,16 +2025,6 @@ export const kie: Record<string, ModelPricing> = {
     "720p": 0.072,
     "1080p": 0.102,
   }),
-  // veo3 = the page's Quality tier. Both 4K rows print $1.85. The frozen pull's
-  // text-to-video row said 380 credits against image-to-video's 370, and the
-  // 2026-11-04 feed says 370 on both.
-  veo3: veoPerVideo({ "720p": 1.25, "1080p": 1.275, "4k": 1.85 }),
-  // veo3_fast = the page's Fast tier. Its 1080p USD cell is malformed on the
-  // page ("0,325"), so the credit cell is authoritative: the family bills
-  // $0.005/credit (720p = 60 credits = $0.30), and 65 × $0.005 = $0.325.
-  veo3_fast: veoPerVideo({ "720p": 0.3, "1080p": 0.325, "4k": 0.9 }),
-  // veo3_lite = the page's Lite tier — previously unpriced, so a veo3_lite
-  // request failed the estimate instead of quoting the published rate.
   veo3_lite: veoPerVideo({ "720p": 0.15, "1080p": 0.175, "4k": 0.75 }),
 
   // Veo auxiliaries — keyed by ENDPOINT, not by payload.model: the caller
@@ -2062,18 +2032,14 @@ export const kie: Record<string, ModelPricing> = {
   // "veo/get-1080p-video", "veo/get-4k-video"), exactly the convention the
   // suno rows below use, and the upstream payload stays untouched.
   //
-  // veo/extend prices per video by the extend request's own top-level `model`
-  // tier, defaulting to the documented upstream default "lite"
-  // (docs.kie.ai/veo3-api/extend-video, read 2026-12-10; Extend Lite is 30
-  // credits = $0.15 in the 2026-12-10 feed). KIE retired fast and quality on
-  // 2026-12-09 and refuses them with code 505; their rates stay for existing
-  // callers and recordings.
+  // Extend defaults to Lite (30 credits). Keep the selector so explicit
+  // retired tiers fail to price instead of silently getting the Lite rate.
   "veo/extend": {
     kind: "perUnit",
     unit: "generations",
     units: () => 1,
     select: [{ name: "model", pick: (p) => asString(p.model) ?? "lite" }],
-    rates: { quality: 1.25, fast: 0.3, lite: 0.15 },
+    rates: { lite: 0.15 },
     source: pricePage("https://kie.ai/veo-3-1?model=veo%2Fextend"),
   },
 
@@ -3400,8 +3366,8 @@ export const kie: Record<string, ModelPricing> = {
 
   // omnihuman-1-5: flat 27 credits/s ($0.135). KIE publishes one rate — the
   // output_resolution (720/1080) and pe_fast_mode switches do not change it.
-  // Like veo3, the schema has no duration field (length follows the driving
-  // audio), so callers must declare that length as costHints.durationSeconds.
+  // The schema has no duration field. Pass the driving audio length as
+  // costHints.durationSeconds.
   "omnihuman-1-5": {
     kind: "perUnit",
     unit: "seconds",
@@ -3520,7 +3486,7 @@ export const kie: Record<string, ModelPricing> = {
   // pricing page label is rejected on the wire ({"code":422,"msg":"Invalid
   // resolution"}, observed live 2026-08-06 under ac-8cfo6r WI-4 and not
   // retained as a committed fixture), so the rate keys below follow the
-  // payload value, as veo3 and gemini-omni already do.
+  // payload value, as veo3_lite and gemini-omni already do.
   // inputResolution reads input.resolution verbatim with no case folding, so
   // key and schema member must stay byte-identical. Two checks hold that:
   // the seedance-2 4k rows in scripts/compare-video-cost.mjs fail

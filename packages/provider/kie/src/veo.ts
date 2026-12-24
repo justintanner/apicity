@@ -12,13 +12,8 @@ import {
 import type { PayGateApproval } from "./paygate";
 import type { ApicitySchema } from "./types";
 
-// Documented kie Veo family ids (docs list veo3, veo3_fast, veo3_lite).
-// Runtime also accepts underscored aliases via KieVeoModelAliasSchema.
-/**
- * Veo 3.1 tier. KIE serves only `veo3_lite` (its default) since 2026-12-09:
- * it retired `veo3` (Quality) and `veo3_fast` that day.
- */
-export type VeoModel = "veo3" | "veo3_fast" | "veo3_lite";
+/** KIE defaults to `veo3_lite`, the only active Veo 3.1 generation tier. */
+export type VeoModel = "veo3_lite";
 
 export type VeoGenerationType =
   | "TEXT_2_VIDEO"
@@ -51,11 +46,8 @@ export interface VeoGenerateRequest {
 export interface VeoExtendRequest {
   taskId: string;
   prompt: string;
-  /**
-   * Extension tier. KIE serves only `lite` (its default) since 2026-12-09:
-   * it retired `fast` and `quality` that day and refuses them with code 505.
-   */
-  model?: "fast" | "quality" | "lite";
+  /** KIE defaults to `lite` and rejects `fast` and `quality` with code 505. */
+  model?: "lite";
   seeds?: number;
   watermark?: string;
   callBackUrl?: string;

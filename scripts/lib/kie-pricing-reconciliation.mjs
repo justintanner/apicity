@@ -1285,7 +1285,7 @@ function apiModelDisposition(id, linkedRows, inventories) {
 
 function endpointPricingKeys(dotPath, inventories) {
   const mappings = {
-    "api.v1.veo.generate": ["veo3", "veo3_fast", "veo3_lite"],
+    "api.v1.veo.generate": ["veo3_lite"],
     "api.v1.veo.extend": ["veo/extend"],
     "api.v1.veo.get1080pVideo": ["veo/get-1080p-video"],
     "api.v1.veo.get4kVideo": ["veo/get-4k-video"],

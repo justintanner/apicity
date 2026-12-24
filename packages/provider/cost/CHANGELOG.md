@@ -1916,6 +1916,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- **Breaking:** Removed `veo3` and `veo3_fast` from `PRICING.kie`, `MODEL_SLUGS.kie` and `MODEL_DISPLAY.kie`, and removed the `fast` and `quality` rates from `veo/extend`. Estimates for retired options return zero USD with a warning. `modelSlug` and `modelDisplay` throw for the retired IDs. Use `veo3_lite` for generation and `lite` for extension. (ac-tyv0bv)
+
 - **Breaking:** the entries of 15 endpoints that fal has withdrawn (see
   `@apicity/fal`): `fal-ai/gpt-image-1.5` and `/edit`,
   `fal-ai/kandinsky6-lite/text-to-video` and `/image-to-video`,

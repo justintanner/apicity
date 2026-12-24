@@ -1807,21 +1807,11 @@ describe("PRICING data", () => {
   // Veo moved from per-second to per-video: the unit is `generations` and the
   // rates are keyed by the page's resolution columns, not a bare "" flat rate.
   it("kie prices veo per video, keyed by resolution", () => {
-    expect(PRICING.kie.veo3).toMatchObject({
-      kind: "perUnit",
-      unit: "generations",
-      rates: { "720p": 1.25, "1080p": 1.275, "4k": 1.85 },
-      source: { url: "https://kie.ai/veo-3-1", asOf: "2026-08-06" },
-    });
-    expect(PRICING.kie.veo3_fast).toMatchObject({
-      kind: "perUnit",
-      unit: "generations",
-      rates: { "720p": 0.3, "1080p": 0.325, "4k": 0.9 },
-    });
     expect(PRICING.kie.veo3_lite).toMatchObject({
       kind: "perUnit",
       unit: "generations",
       rates: { "720p": 0.15, "1080p": 0.175, "4k": 0.75 },
+      source: { url: "https://kie.ai/veo-3-1", asOf: "2026-08-06" },
     });
   });
 
@@ -2223,9 +2213,6 @@ const HINT_ONLY_KIE = [
     seconds: 12,
     perUnitUsd: 0.04,
   },
-  // veo3 / veo3_fast used to live here. They bill per video now (see the
-  // "kie veo per-video pricing" block below), so no duration channel — wire
-  // field, hint, or deprecated top-level — bounds their estimate any more.
   {
     label: "happyhorse/video-edit",
     model: "happyhorse/video-edit",
@@ -2577,21 +2564,21 @@ describe("kie veo per-video pricing", () => {
   // scaled the price. It bills per video now, and this rate must not move no
   // matter what the caller declares.
   it.each([undefined, 4, 8, 30])(
-    "prices veo3 1080p at $1.275 regardless of costHints.durationSeconds=%s",
+    "prices veo3_lite 1080p at $0.175 regardless of costHints.durationSeconds=%s",
     (durationSeconds) => {
       const result = kieEstimate(
-        { model: "veo3", prompt: "a sunset", resolution: "1080p" },
+        { model: "veo3_lite", prompt: "a sunset", resolution: "1080p" },
         durationSeconds === undefined
           ? {}
           : { costHints: { durationSeconds } as CostHints }
       );
 
-      expect(result.usd).toBeCloseTo(1.275, 10);
+      expect(result.usd).toBeCloseTo(0.175, 10);
       expect(result.source).toBe("per-unit-table");
       expect(result.breakdown).toEqual({
         units: 1,
         unit: "generations",
-        perUnitUsd: 1.275,
+        perUnitUsd: 0.175,
       });
       expect(result.warnings).toEqual([]);
     }
@@ -2599,30 +2586,24 @@ describe("kie veo per-video pricing", () => {
 
   // A wire `duration` is equally inert — the field still exists on the veo
   // schema, it just no longer scales the bill.
-  it("prices veo3 the same with and without a wire duration", () => {
+  it("prices veo3_lite the same with and without a wire duration", () => {
     const withDuration = kieEstimate({
-      model: "veo3",
+      model: "veo3_lite",
       prompt: "a sunset",
       resolution: "4k",
       duration: 8,
     });
     const withoutDuration = kieEstimate({
-      model: "veo3",
+      model: "veo3_lite",
       prompt: "a sunset",
       resolution: "4k",
     });
 
-    expect(withDuration.usd).toBeCloseTo(1.85, 10);
+    expect(withDuration.usd).toBeCloseTo(0.75, 10);
     expect(withoutDuration.usd).toBe(withDuration.usd);
   });
 
   it.each([
-    { model: "veo3", resolution: "720p", usd: 1.25 },
-    { model: "veo3", resolution: "1080p", usd: 1.275 },
-    { model: "veo3", resolution: "4k", usd: 1.85 },
-    { model: "veo3_fast", resolution: "720p", usd: 0.3 },
-    { model: "veo3_fast", resolution: "1080p", usd: 0.325 },
-    { model: "veo3_fast", resolution: "4k", usd: 0.9 },
     { model: "veo3_lite", resolution: "720p", usd: 0.15 },
     { model: "veo3_lite", resolution: "1080p", usd: 0.175 },
     { model: "veo3_lite", resolution: "4k", usd: 0.75 },
@@ -2634,41 +2615,59 @@ describe("kie veo per-video pricing", () => {
     expect(result.warnings).toEqual([]);
   });
 
-  // Documented upstream default when `resolution` is omitted.
-  it.each([
-    { model: "veo3", usd: 1.25 },
-    { model: "veo3_fast", usd: 0.3 },
-    { model: "veo3_lite", usd: 0.15 },
-  ])(
-    "falls back to the documented 720p default for $model",
-    ({ model, usd }) => {
-      const result = kieEstimate({ model, prompt: "a sunset" });
+  it("defaults to 720p for veo3_lite", () => {
+    const result = kieEstimate({ model: "veo3_lite", prompt: "a sunset" });
+    expect(result.usd).toBeCloseTo(0.15, 10);
+    expect(result.warnings).toEqual([]);
+  });
 
-      expect(result.usd).toBeCloseTo(usd, 10);
-      expect(result.warnings).toEqual([]);
+  it.each(["veo3", "veo3_fast"])(
+    "fails closed for retired model %s",
+    (model) => {
+      const result = kieEstimate({ model, prompt: "a sunset" });
+      expect(result.usd).toBe(0);
+      expect(result.warnings.join()).toContain(`model '${model}' not found`);
     }
   );
+
+  it("fails closed when the generation model is omitted", () => {
+    const result = kieEstimate({ prompt: "a sunset" });
+    expect(result.usd).toBe(0);
+    expect(result.warnings.join()).toContain(
+      "endpoint or payload.model is required"
+    );
+  });
 });
 
 describe("kie veo auxiliary endpoints", () => {
-  it.each([
-    { model: "quality", usd: 1.25 },
-    { model: "fast", usd: 0.3 },
-    { model: "lite", usd: 0.15 },
-  ])("prices veo/extend $model per video", ({ model, usd }) => {
+  it("prices veo/extend lite per video", () => {
     const result = kieEstimate(
-      { taskId: "t", prompt: "keep going", model },
+      { taskId: "t", prompt: "keep going", model: "lite" },
       { endpoint: "veo/extend" }
     );
 
-    expect(result.usd).toBeCloseTo(usd, 10);
+    expect(result.usd).toBeCloseTo(0.15, 10);
     expect(result.breakdown).toEqual({
       units: 1,
       unit: "generations",
-      perUnitUsd: usd,
+      perUnitUsd: 0.15,
     });
     expect(result.warnings).toEqual([]);
   });
+
+  it.each(["fast", "quality"])(
+    "fails closed for retired veo/extend tier %s",
+    (model) => {
+      const result = kieEstimate(
+        { taskId: "t", prompt: "keep going", model },
+        { endpoint: "veo/extend" }
+      );
+      expect(result.usd).toBe(0);
+      expect(result.warnings.join()).toContain(
+        `no rate for variant '${model}'`
+      );
+    }
+  );
 
   // Unlike the model-keyed generate entries, the endpoint key resolves without
   // `payload.model`, so the documented default is reachable here. KIE's
@@ -3980,8 +3979,6 @@ describe("kie 2026-08-06 pricing pull provenance", () => {
       "seedream/5-pro-layer-decomposition",
     ]);
     for (const model of [
-      "veo3",
-      "veo3_fast",
       "veo3_lite",
       "veo/extend",
       "veo/get-1080p-video",
@@ -4951,12 +4948,12 @@ describe("kie stale-family refresh (REQ-004)", () => {
   it("leaves every other kie model on the per-unit path", () => {
     // Routing on the entry's own `kind` must not disturb the media models.
     const veo = kieEstimate({
-      model: "veo3",
+      model: "veo3_lite",
       prompt: "a sunset",
       resolution: "1080p",
     });
     expect(veo.source).toBe("per-unit-table");
-    expect(veo.usd).toBeCloseTo(1.275, 10);
+    expect(veo.usd).toBeCloseTo(0.175, 10);
   });
 
   // seedance-2 rate columns. Two links are pinned here at once, both through

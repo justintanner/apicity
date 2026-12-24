@@ -1121,22 +1121,18 @@ export const ENDPOINT_NOTES = new Map([
   [
     "kie\tveo.post.api.v1.veo.generate\tPOST",
     [
-      "> **Retired tiers:** KIE serves only `veo3_lite` (its default when",
-      '`model` is omitted) since 2026-12-09. Its docs say: "veo3_fast and',
-      "veo3 are no longer available as of 2026-12-09; please use",
-      'veo3_lite." The schema still lists `veo3` and `veo3_fast` so',
-      "existing callers keep validating.",
+      "> KIE retired `veo3` (Quality) and `veo3_fast` on 2026-12-09.",
+      'Since 0.34.0 the schema rejects both. Use `model: "veo3_lite"`',
+      "for generation. KIE defaults to Lite, but cost estimates need",
+      "an explicit model.",
     ].join(" "),
   ],
   [
     "kie\tveo.post.api.v1.veo.extend\tPOST",
     [
-      "> **Retired tiers:** KIE serves only `lite` (its default when `model`",
-      "is omitted, $0.15 per extension) since 2026-12-09. Its docs say:",
-      '"fast and quality are no longer available as of 2026-12-09; please',
-      'use lite." The route refuses both with code 505 "fast and quality',
-      'are no longer available. Please use lite." The schema still lists',
-      "`fast` and `quality` so existing callers keep validating.",
+      "> Since 0.34.0 the schema rejects `fast` and `quality`. KIE retired",
+      "both on 2026-12-09 and returns code 505 for either tier.",
+      'Use `model: "lite"` or omit `model`. Both cost $0.15 per extension.',
     ].join(" "),
   ],
   [

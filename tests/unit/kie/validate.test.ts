@@ -1467,7 +1467,7 @@ describe("kie Zod schema validation", () => {
     it("should validate veoGenerate with all fields", () => {
       const result = VeoGenerateRequestSchema.safeParse({
         prompt: "A cat playing piano",
-        model: "veo3",
+        model: "veo3_lite",
         aspectRatio: "16:9",
         generationType: "TEXT_2_VIDEO",
         imageUrls: ["https://example.com/image.jpg"],
@@ -1489,7 +1489,7 @@ describe("kie Zod schema validation", () => {
     it("should validate veoGenerate enum values for model", () => {
       const valid = VeoGenerateRequestSchema.safeParse({
         prompt: "test",
-        model: "veo3",
+        model: "veo3_lite",
       });
       expect(valid.success).toBe(true);
 
@@ -1531,7 +1531,7 @@ describe("kie Zod schema validation", () => {
       const result = VeoExtendRequestSchema.safeParse({
         taskId: "task-123",
         prompt: "Extend the video",
-        model: "fast",
+        model: "lite",
         seeds: 42,
         watermark: "Mark",
       });

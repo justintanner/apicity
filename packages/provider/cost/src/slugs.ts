@@ -161,8 +161,6 @@ export const MODEL_SLUGS = {
 
     // Video — Veo (the aux endpoint keys share the family slug: extend and
     // the resolution upgrades are ops on the same model, not price tiers)
-    veo3: "veo3",
-    veo3_fast: "veo3f",
     veo3_lite: "veo3l",
     "veo/extend": "veo3",
     "veo/get-1080p-video": "veo3",
@@ -1615,8 +1613,6 @@ export const MODEL_DISPLAY = {
     "infinitalk/from-audio": "InfiniTalk",
     "longcat/avatar-1-6": "LongCat Avatar 1.6",
 
-    veo3: "Veo 3",
-    veo3_fast: "Veo 3 Fast",
     veo3_lite: "Veo 3 Lite",
     "veo/extend": "Veo 3 Extend",
     "veo/get-1080p-video": "Veo 3 1080p Upgrade",

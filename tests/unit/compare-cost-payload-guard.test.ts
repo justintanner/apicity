@@ -148,7 +148,7 @@ afterEach(async () => {
 });
 
 describe("production compare-cost payloads", () => {
-  it("discovers two silent modules and validates all 310 cases", async () => {
+  it("discovers two silent modules and validates all 298 cases", async () => {
     const files = await discoverCompareCostScripts(repositoryRoot);
     expect(files).toHaveLength(2);
     expect(
@@ -175,8 +175,8 @@ describe("production compare-cost payloads", () => {
     expect(result).toEqual({
       ok: true,
       files: 2,
-      rows: 155,
-      cases: 310,
+      rows: 149,
+      cases: 298,
       skips: 0,
       diagnostics: [],
     });

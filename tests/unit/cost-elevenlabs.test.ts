@@ -129,7 +129,7 @@ describe("ElevenLabs P2 list rates and endpoint routing", () => {
       { model_id: "scribe_v3" },
       { durationSeconds: 3600 }
     );
-    expect(hour).toMatchObject({ status: "priced", rateAsOf: "2026-12-11" });
+    expect(hour).toMatchObject({ status: "priced", rateAsOf: "2026-12-24" });
     expect(hour.usd).toBeCloseTo(0.2, 12);
     // The recorded 5.952 s dialog.mp3 call (speech-to-text-scribe-v3): its
     // list-rate equivalent; the account was charged 3 plan credits.
@@ -143,6 +143,62 @@ describe("ElevenLabs P2 list rates and endpoint routing", () => {
     expect(endpoint("v1.speechToText", { model_id: "scribe_v3" }).status).toBe(
       "unavailable"
     );
+  });
+  it("adds keyterm prompting and transcript editing to batch Scribe", () => {
+    const scribe = (
+      payload: Record<string, unknown>,
+      durationSeconds: number | undefined,
+      model_id = "scribe_v3"
+    ) =>
+      endpoint(
+        "v1.speechToText",
+        { model_id, ...payload },
+        durationSeconds === undefined ? undefined : { durationSeconds }
+      );
+    const transcript_edit = "Remove filler words.";
+    for (const model of ["scribe_v2", "scribe_v2_medical", "scribe_v3"]) {
+      expect(scribe({}, 3600, model).usd).toBeCloseTo(0.2, 12);
+      expect(scribe({ keyterms: ["Apicity"] }, 3600, model).usd).toBeCloseTo(
+        0.25,
+        12
+      );
+      expect(scribe({ transcript_edit }, 3600, model).usd).toBeCloseTo(
+        0.266,
+        12
+      );
+    }
+    expect(
+      scribe({ keyterms: ["Apicity"], transcript_edit }, 3600).usd
+    ).toBeCloseTo(0.316, 12);
+
+    // An edit bills at least 10 s of its own rate; the transcription does not.
+    // The recorded dialog.mp3 call (speech-to-text-scribe-v3-transcript-edit)
+    // metered 15.9520625 s: the clip's 5.9520625 s plus 10 s for the edit.
+    const short = scribe({ transcript_edit }, 5.9520625);
+    expect(short.usd).toBeCloseTo(
+      (5.9520625 * 0.2) / 3600 + (10 * 0.066) / 3600,
+      12
+    );
+    expect(short.warnings).toEqual([]);
+
+    // Only more than 100 keyterms set the 20 s minimum.
+    const terms = (count: number) =>
+      Array.from({ length: count }, (_, i) => `term ${i}`);
+    expect(scribe({ keyterms: terms(100) }, 6).usd).toBeCloseTo(
+      (6 * 0.25) / 3600,
+      12
+    );
+    expect(scribe({ keyterms: terms(101) }, 6).usd).toBeCloseTo(
+      (20 * 0.25) / 3600,
+      12
+    );
+
+    // Empty add-on values are not add-ons.
+    expect(scribe({ keyterms: [], transcript_edit: "" }, 3600).usd).toBeCloseTo(
+      0.2,
+      12
+    );
+    expect(scribe({ transcript_edit }, undefined).status).toBe("unavailable");
   });
   it("prices WS v1.speechToText.realtime per audio second by model_id", () => {
     const realtime = (

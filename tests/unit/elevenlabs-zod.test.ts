@@ -290,6 +290,48 @@ describe("ElevenLabs Zod schema validation", () => {
       expect(result.success).toBe(true);
     });
 
+    it("accepts the transcript edit, channel style and speaker name fields", () => {
+      for (const fields of [
+        { transcript_edit: "Remove filler words." },
+        { transcript_edit: "x".repeat(2000) },
+        { use_multi_channel: true, multichannel_output_style: "separate" },
+        { use_multi_channel: true, multichannel_output_style: "combined" },
+        { diarize: true, use_speaker_library: true },
+        { diarize: true, infer_speaker_names: true },
+      ]) {
+        // Compared as data, so an unlisted key that zod strips would fail.
+        expect(
+          ElevenLabsSpeechToTextRequestSchema.parse({
+            model_id: "scribe_v3",
+            ...fields,
+          })
+        ).toEqual({ model_id: "scribe_v3", ...fields });
+      }
+    });
+
+    it.each([
+      ["transcript_edit", "x".repeat(2001)],
+      ["multichannel_output_style", "merged"],
+      ["use_speaker_library", "true"],
+      ["infer_speaker_names", "true"],
+    ])("rejects an invalid %s", (field, value) => {
+      const result = ElevenLabsSpeechToTextRequestSchema.safeParse({
+        model_id: "scribe_v3",
+        [field]: value,
+      });
+      expect(result.error?.issues.map((i) => i.path)).toEqual([[field]]);
+    });
+
+    it("stays composable with pick, omit and partial", () => {
+      // zod throws on these for a refined object, so a cross-field refinement
+      // on this exported schema would break callers.
+      expect(() => {
+        ElevenLabsSpeechToTextRequestSchema.pick({ model_id: true });
+        ElevenLabsSpeechToTextRequestSchema.omit({ file: true });
+        ElevenLabsSpeechToTextRequestSchema.partial();
+      }).not.toThrow();
+    });
+
     it("should reject invalid model_id", () => {
       const result = ElevenLabsSpeechToTextRequestSchema.safeParse({
         model_id: "invalid_model",

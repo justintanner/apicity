@@ -865,6 +865,35 @@ describe("ElevenLabs endpoint wiring", () => {
     expect(form.has("enable_logging")).toBe(false);
   });
 
+  it("sends the speech-to-text edit, channel and speaker fields as plain form fields", async () => {
+    const mockFetch = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ text: "", words: [] }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      })
+    );
+    const provider = createElevenLabs({
+      apiKey: "el-test",
+      baseURL: "https://api.elevenlabs.io",
+      fetch: mockFetch,
+    });
+
+    await provider.v1.speechToText({
+      file: new Blob(["x"], { type: "audio/mpeg" }),
+      model_id: "scribe_v3",
+      transcript_edit: "Remove filler words.",
+      multichannel_output_style: "combined",
+      use_speaker_library: false,
+      infer_speaker_names: true,
+    });
+
+    const form = mockFetch.mock.calls[0][1].body as FormData;
+    expect(form.get("transcript_edit")).toBe("Remove filler words.");
+    expect(form.get("multichannel_output_style")).toBe("combined");
+    expect(form.get("use_speaker_library")).toBe("false");
+    expect(form.get("infer_speaker_names")).toBe("true");
+  });
+
   it("exposes convai.realtime.clientSecrets on v1 and post namespaces", async () => {
     const responseBody = {
       value: "ek_unit_test_secret",

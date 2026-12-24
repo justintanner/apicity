@@ -1741,25 +1741,25 @@ describe("PRICING data", () => {
     expect(PRICING.elevenlabs.scribe_v3).toMatchObject({
       kind: "perUnit",
       unit: "seconds",
-      rates: { "": 0.2 / 3600 },
+      rates: { base: 0.2 / 3600, keyterms: 0.25 / 3600 },
       source: {
         url: "https://elevenlabs.io/pricing/api",
-        asOf: "2026-12-11",
+        asOf: "2026-12-24",
       },
     });
     expect(PRICING.elevenlabs.scribe_v2).toMatchObject({
       kind: "perUnit",
       unit: "seconds",
-      rates: { "": 0.2 / 3600 },
+      rates: { base: 0.2 / 3600, keyterms: 0.25 / 3600 },
       source: {
         url: "https://elevenlabs.io/pricing/api",
-        asOf: "2026-12-11",
+        asOf: "2026-12-24",
       },
     });
     expect(PRICING.elevenlabs.scribe_v2_medical).toMatchObject({
       kind: "perUnit",
       unit: "seconds",
-      rates: { "": 0.2 / 3600 },
+      rates: { base: 0.2 / 3600, keyterms: 0.25 / 3600 },
     });
     expect(PRICING.elevenlabs.scribe_v2_realtime).toMatchObject({
       kind: "perUnit",

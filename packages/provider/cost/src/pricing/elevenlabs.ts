@@ -40,6 +40,40 @@ const seconds = (
   rates: { "": perUnit },
   source,
 });
+// Batch Scribe (https://elevenlabs.io/pricing/api, read 2026-12-24): $0.20 per
+// audio hour, plus $0.050 with keyterm prompting and $0.066 with transcript
+// editing. The API reference states the same add-ons as 20% and 30% surcharges
+// and sets the floors: more than 100 keyterms bill at least 20 s, and an edit
+// bills at least 10 s of its own rate (a 5.95 s call with an edit metered
+// 15.95 s, 2026-12-24). Role detection (a 10% surcharge in the
+// reference, absent from the price page) is not included.
+const batchScribe: PerUnitPricing = {
+  ...seconds(0, (p, h) => {
+    const duration = hintSeconds(h);
+    if (duration === undefined) return undefined;
+    return Array.isArray(p.keyterms) && p.keyterms.length > 100
+      ? Math.max(duration, 20)
+      : duration;
+  }),
+  select: [
+    {
+      name: "keyterms",
+      pick: (p) =>
+        Array.isArray(p.keyterms) && p.keyterms.length > 0
+          ? "keyterms"
+          : "base",
+    },
+  ],
+  rates: { base: 0.2 / 3600, keyterms: 0.25 / 3600 },
+  extra: (p, h) => {
+    if (!asString(p.transcript_edit)) return 0;
+    const duration = hintSeconds(h);
+    return duration === undefined
+      ? undefined
+      : (Math.max(duration, 10) * 0.066) / 3600;
+  },
+  source: { ...source, asOf: "2026-12-24" },
+};
 const nonNegativeInt = (n: unknown): number | undefined =>
   typeof n === "number" && Number.isSafeInteger(n) && n >= 0 ? n : undefined;
 // Eleven Realtime speech-to-speech (https://elevenlabs.io/pricing/api, read
@@ -104,12 +138,12 @@ export const elevenlabs: Record<string, ModelPricing> = {
   eleven_v3_conversational: flat(0.00004),
   eleven_flash_v2: flat(0.00004),
   eleven_turbo_v2: flat(0.00004),
-  // Keyterm prompting and transcript editing are separate, excluded add-ons.
-  scribe_v3: seconds(0.2 / 3600),
-  scribe_v2: seconds(0.2 / 3600),
-  scribe_v2_medical: seconds(0.2 / 3600),
+  scribe_v3: batchScribe,
+  scribe_v2: batchScribe,
+  scribe_v2_medical: batchScribe,
   // Realtime Scribe over WS v1.speechToText.realtime bills the audio sent
   // (2 s of audio in a 7 s session showed minutes_used 0.0333, 2026-12-12).
+  // Its keyterm and transcript editing add-ons are not included.
   scribe_v2_realtime: seconds(0.22 / 3600),
   scribe_v3_live: seconds(0.22 / 3600),
   eleven_realtime_v1_max: realtimeVoice("eleven_realtime_v1_max", 1.8, 9.0),

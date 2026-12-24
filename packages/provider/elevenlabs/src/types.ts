@@ -829,6 +829,8 @@ export interface ElevenLabsTranscriptWord {
   speaker_id: string | null;
   logprob?: number;
   characters?: ElevenLabsTranscriptCharacter[];
+  // The channel the word was spoken on; null or absent for one channel.
+  channel_index?: number | null;
 }
 
 export interface ElevenLabsTranscriptAdditionalFormat {
@@ -846,6 +848,27 @@ export interface ElevenLabsTranscriptEntity {
   end_char: number;
 }
 
+// `transcript_edit` succeeded. `text` and `edited_text` both hold the edited
+// transcript; compare them with the transcript's own top-level `text`.
+export interface ElevenLabsEditedTranscript {
+  kind: "transcript";
+  text: string;
+  edited_text: string;
+  channel_index?: number | null;
+  message_type?: string;
+}
+
+// `transcript_edit` could not be produced; the transcript itself is unaffected.
+export interface ElevenLabsTranscriptEditError {
+  kind: "error";
+  error_type: "edit_failed";
+  message: string;
+}
+
+export type ElevenLabsTranscriptEditResult =
+  | ElevenLabsEditedTranscript
+  | ElevenLabsTranscriptEditError;
+
 export interface ElevenLabsTranscript {
   language_code: string;
   language_probability: number;
@@ -856,6 +879,10 @@ export interface ElevenLabsTranscript {
   transcription_id: string | null;
   entities?: ElevenLabsTranscriptEntity[];
   audio_duration_secs: number;
+  // Present when the request carried `transcript_edit`.
+  edited_transcript?: ElevenLabsTranscriptEditResult | null;
+  // Names inferred with `infer_speaker_names`, keyed by speaker_id.
+  speaker_names?: Record<string, string> | null;
 }
 
 export interface ElevenLabsMultichannelTranscript {

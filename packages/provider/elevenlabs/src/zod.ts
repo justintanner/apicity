@@ -608,7 +608,10 @@ const ElevenLabsScribeModelAliasSchema = z
 // `enable_logging` is a query-string parameter; the factory strips it from the
 // body and moves it to the URL. The string lists (`secondary_language_codes`,
 // `keyterms`, and array forms of `entity_detection` / `entity_redaction`) go
-// on the wire as one repeated form field per item.
+// on the wire as one repeated form field per item. The documented cross-field
+// rules sit in the field descriptions, not in a refinement: zod refuses
+// `.pick()` / `.omit()` / `.partial()` on a refined object, and callers compose
+// this exported schema.
 export const ElevenLabsSpeechToTextRequestSchema = z.object({
   model_id: z
     .enum(["scribe_v1", "scribe_v2", "scribe_v2_medical", "scribe_v3"])
@@ -622,6 +625,13 @@ export const ElevenLabsSpeechToTextRequestSchema = z.object({
   secondary_language_codes: z.array(z.string()).optional(),
   // Supported by scribe_v3: "digits" ("42") or "words" ("forty-two").
   numbers_format: z.enum(["digits", "words"]).optional(),
+  transcript_edit: z
+    .string()
+    .max(2000)
+    .optional()
+    .describe(
+      "Natural-language instruction applied to the final transcript; the result comes back in edited_transcript. Cannot be combined with entity_detection, entity_redaction or use_multi_channel. Billed on top of the transcription, for at least 10 seconds of audio."
+    ),
   tag_audio_events: z.boolean().optional(),
   num_speakers: z.number().int().min(1).max(32).nullable().optional(),
   timestamps_granularity: z.enum(["none", "word", "character"]).optional(),
@@ -638,6 +648,12 @@ export const ElevenLabsSpeechToTextRequestSchema = z.object({
   temperature: z.number().min(0).max(2).nullable().optional(),
   seed: z.number().int().min(0).max(2147483647).nullable().optional(),
   use_multi_channel: z.boolean().optional(),
+  multichannel_output_style: z
+    .enum(["separate", "combined"])
+    .optional()
+    .describe(
+      "Response shape with use_multi_channel: 'separate' (default) returns one transcript per channel, 'combined' one transcript whose words carry channel_index. 'combined' needs timestamps and does not support entity detection or redaction."
+    ),
   entity_detection: z
     .union([z.string(), z.array(z.string())])
     .nullable()
@@ -650,7 +666,19 @@ export const ElevenLabsSpeechToTextRequestSchema = z.object({
     .enum(["redacted", "entity_type", "enumerated_entity_type"])
     .optional(),
   no_verbatim: z.boolean().optional(),
+  use_speaker_library: z
+    .boolean()
+    .optional()
+    .describe(
+      "With diarize, match detected speakers against the workspace's speaker library."
+    ),
   detect_speaker_roles: z.boolean().optional(),
+  infer_speaker_names: z
+    .boolean()
+    .optional()
+    .describe(
+      "Infer names for diarized speakers from the conversation, returned in speaker_names. Requires diarize. Cannot be combined with detect_speaker_roles, use_speaker_library or entity_redaction."
+    ),
   keyterms: z.array(z.string().max(50)).max(1000).optional(),
   enable_logging: z.boolean().optional(),
 });

@@ -77,6 +77,35 @@ describe("MachGen image tasks", () => {
       ).toBe(false);
     }
   );
+  it.each([...MACHGEN_IMAGE_MODELS, "Acme-Image-v9"])(
+    "refuses more than 3 src_video_urls on %s T2I and I2I payloads, leaving 3 unchanged",
+    (model) => {
+      const image_config = { width: 1024, height: 1024 };
+      const videos = (count: number) =>
+        Array.from({ length: count }, (_, i) => `https://example.com/${i}.mp4`);
+      for (const task_type of ["T2I", "I2I"] as const) {
+        const base = {
+          model,
+          task_type,
+          image_config,
+          ...(task_type === "I2I" ? { src_image_urls: sources(1) } : {}),
+        };
+        expect(
+          parse({ ...base, src_video_urls: videos(3) }).success,
+          `${model} ${task_type} 3 videos`
+        ).toBe(true);
+        const refused = parse({ ...base, src_video_urls: videos(4) });
+        expect(refused.success, `${model} ${task_type} 4 videos`).toBe(false);
+        if (!refused.success) {
+          expect(
+            refused.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`)
+          ).toEqual([
+            `src_video_urls: ${task_type} accepts at most 3 source videos; got 4`,
+          ]);
+        }
+      }
+    }
+  );
   it("requires the appropriate config and a source for edits", () => {
     expect(parse({ image_config: undefined }).success).toBe(false);
     expect(parse({ image_config: { width: 1280 } }).success).toBe(false);

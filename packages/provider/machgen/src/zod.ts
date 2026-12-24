@@ -733,11 +733,12 @@ export const MACHGEN_I2I_MAX_IMAGES: Readonly<Record<string, number>> = {
 
 // MachGen's REST docs capped references at 9 images, 3 videos and 3 audio
 // clips (https://www.machgen.ai/docs/rest_api#reference-video-and-audio); by
-// 2026-12-23 that section says the counts depend on the model. Every video
-// task keeps the old ceilings unless an R2V grid declares its own (Kling-v4's
-// 10 images and 5 videos, Seedance-2.6's 30, 10 and 10).
+// 2026-12-23 that section says the counts depend on the model. Every task
+// keeps the 3-video and 3-audio ceilings and every video task keeps the
+// 9-image ceiling unless an R2V grid declares its own (Kling-v4's 10 images
+// and 5 videos, Seedance-2.6's 30, 10 and 10).
 const VIDEO_MAX_IMAGES = 9;
-const VIDEO_MAX_VIDEOS = 3;
+const MAX_VIDEOS = 3;
 const MAX_AUDIOS = 3;
 // The element cap of a grid without maxElements, as 0.33.7 set it on the
 // element_ids and element_handles fields.
@@ -1631,12 +1632,17 @@ export const MachGenGenerateRequestSchema = z
     const videos = req.src_video_urls ?? [];
     const audios = req.src_audio_urls ?? [];
     const keyframes = req.keyframe_indices;
-    // Every task keeps this cap unless an R2V grid sets its own, checked below.
-    const gridAudioCap =
-      req.task_type === "R2V"
-        ? MACHGEN_VIDEO_GRIDS[req.model]?.R2V?.references?.audios
-        : undefined;
-    if (audios.length > MAX_AUDIOS && gridAudioCap === undefined)
+    // Every task keeps these caps unless an R2V grid sets its own, checked below.
+    const r2v = req.task_type === "R2V";
+    const r2vRefs = r2v
+      ? MACHGEN_VIDEO_GRIDS[req.model]?.R2V?.references
+      : undefined;
+    if (videos.length > MAX_VIDEOS && r2vRefs?.videos === undefined)
+      issue(
+        ["src_video_urls"],
+        `${req.task_type} accepts at most ${MAX_VIDEOS} ${r2v ? "reference" : "source"} videos; got ${videos.length}`
+      );
+    if (audios.length > MAX_AUDIOS && r2vRefs?.audios === undefined)
       issue(
         ["src_audio_urls"],
         `${req.task_type} accepts at most ${MAX_AUDIOS} reference audio clips; got ${audios.length}`
@@ -1707,10 +1713,7 @@ export const MachGenGenerateRequestSchema = z
         issue(["safety_identifier"], UNSUPPORTED_SAFETY_IDENTIFIER);
     }
     // I2V and an R2V grid with its own image cap check a lower cap below.
-    const r2v = req.task_type === "R2V";
-    const gridImageCap = r2v
-      ? MACHGEN_VIDEO_GRIDS[req.model]?.R2V?.references?.images
-      : undefined;
+    const gridImageCap = r2vRefs?.images;
     if (
       images.length > VIDEO_MAX_IMAGES &&
       req.task_type !== "I2V" &&
@@ -1720,14 +1723,6 @@ export const MachGenGenerateRequestSchema = z
       issue(
         ["src_image_urls"],
         `${req.task_type} accepts at most ${VIDEO_MAX_IMAGES} ${r2v ? "reference" : "source"} images; got ${images.length}`
-      );
-    const gridVideoCap = r2v
-      ? MACHGEN_VIDEO_GRIDS[req.model]?.R2V?.references?.videos
-      : undefined;
-    if (videos.length > VIDEO_MAX_VIDEOS && gridVideoCap === undefined)
-      issue(
-        ["src_video_urls"],
-        `${req.task_type} accepts at most ${VIDEO_MAX_VIDEOS} ${r2v ? "reference" : "source"} videos; got ${videos.length}`
       );
     if (!req.video_config) {
       issue(["video_config"], "video_config is required for video tasks");

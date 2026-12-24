@@ -146,8 +146,6 @@ import {
   FalFlux3ActionSo101Response,
   FalOpenrouterRouterDecisionsRequest,
   FalOpenrouterRouterDecisionsResponse,
-  FalCreatifyBorealRequest,
-  FalCreatifyBorealResponse,
   FalVeedCleanAudioRequest,
   FalVeedCleanAudioResponse,
   FalKlingVideoO3ProTextToVideoRequest,
@@ -772,7 +770,6 @@ import {
   FalXaiGrokVoiceRequestSchema,
   FalFlux3ActionSo101RequestSchema,
   FalOpenrouterRouterDecisionsRequestSchema,
-  FalCreatifyBorealRequestSchema,
   FalVeedCleanAudioRequestSchema,
   FalKlingVideoO3ProTextToVideoRequestSchema,
   FalKlingVideoO3ProReferenceToVideoRequestSchema,
@@ -4874,15 +4871,6 @@ export function createFal(opts: FalOptions): FalProvider {
     base: runBaseURL,
   });
 
-  // POST https://fal.run/creatify/boreal
-  // Docs: https://fal.ai/models/creatify/boreal/api
-  const creatifyBoreal = jsonBody<
-    FalCreatifyBorealRequest,
-    FalCreatifyBorealResponse
-  >("POST", "/creatify/boreal", FalCreatifyBorealRequestSchema, {
-    base: runBaseURL,
-  });
-
   // POST https://fal.run/openrouter/router/decisions
   // Docs: https://fal.ai/models/openrouter/router/decisions/api
   const openrouterRouterDecisions = jsonBody<
@@ -5771,11 +5759,6 @@ export function createFal(opts: FalOptions): FalProvider {
         // Docs: https://fal.ai/models/openrouter/router/decisions/api
         decisions: openrouterRouterDecisions,
       },
-    },
-    creatify: {
-      // POST https://fal.run/creatify/boreal
-      // Docs: https://fal.ai/models/creatify/boreal/api
-      boreal: creatifyBoreal,
     },
     veed: {
       // POST https://fal.run/veed/clean-audio

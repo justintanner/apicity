@@ -270,9 +270,6 @@ export type {
   FalOpenrouterRouterDecisionsRequest,
   FalOpenrouterRouterDecisionsRequestInput,
   FalOpenrouterRouterDecisionsParsedRequest,
-  FalCreatifyBorealRequest,
-  FalCreatifyBorealRequestInput,
-  FalCreatifyBorealParsedRequest,
   FalVeedCleanAudioRequest,
   FalVeedCleanAudioRequestInput,
   FalVeedCleanAudioParsedRequest,
@@ -1229,7 +1226,6 @@ import type {
   FalXaiGrokVoiceRequest,
   FalFlux3ActionSo101Request,
   FalOpenrouterRouterDecisionsRequest,
-  FalCreatifyBorealRequest,
   FalVeedCleanAudioRequest,
   FalKlingVideoO3ProTextToVideoRequest,
   FalKlingVideoO3ProReferenceToVideoRequest,
@@ -8316,33 +8312,6 @@ export interface FalRunVeedNamespace {
 
 export interface FalRunNamespace {
   veed: FalRunVeedNamespace;
-}
-
-export interface FalCreatifyBorealResponse {
-  /** Generated video with synchronized native audio. */
-  video: {
-    url: string;
-    content_type?: string | null;
-    file_name?: string | null;
-    file_size?: number | null;
-    width?: number | null;
-    height?: number | null;
-    fps?: number | null;
-    duration?: number | null;
-    num_frames?: number | null;
-  };
-}
-type FalCreatifyBorealFn = ((
-  params: FalCreatifyBorealRequest,
-  signal?: AbortSignal
-) => Promise<FalCreatifyBorealResponse>) & {
-  schema: ApicitySchema<FalCreatifyBorealRequest>;
-};
-export interface FalRunCreatifyNamespace {
-  boreal: FalCreatifyBorealFn;
-}
-export interface FalRunNamespace {
-  creatify: FalRunCreatifyNamespace;
 }
 
 export interface FalOpenrouterRouterDecisionsResponse {

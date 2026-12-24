@@ -797,6 +797,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- **Breaking:** retired fal Creatify Boreal: `@apicity/fal` `run.creatify.boreal` with `FalCreatifyBorealRequestSchema`, the `FalCreatifyBoreal*` types and `FalRunCreatifyNamespace`, and the matching `@apicity/cost` pricing, slug, display and billing entries. On 2026-12-20 fal's gateway answered 404 `Application "boreal" not found` on `fal.run` and `queue.fal.run` to a request with no key, as for a made-up app, and fal's model catalog no longer lists the id or names a replacement. Creatify still sells Boreal on its own API, which apicity does not wrap (ac-alzmn9).
+
 - **Breaking:** `@apicity/machgen` removes `MiniMax-H3-Omni` from `MACHGEN_VIDEO_MODEL_TASK_TYPES` and `MACHGEN_VIDEO_GRIDS`, and `@apicity/cost` removes `PRICING.machgen["MiniMax-H3-Omni"]`, `MODEL_SLUGS.machgen["MiniMax-H3-Omni"]` (`mmh3o`), and `MODEL_DISPLAY.machgen["MiniMax-H3-Omni"]` (`MiniMax H3 Omni`). MachGen has kept `MiniMax-H3-Omni` private since 2026-11-11 (verified 2026-11-21: absent from both public and keyed pricebooks and `GET /api/v0/models`, HTTP 404 model page, and HTTP 403 `not available for your account` on `POST /api/v0/generate` while an unknown id answers HTTP 400); `modelSlug`, `modelDisplay`, and `MachGenVideoModel` fail on `"MiniMax-H3-Omni"` and cost estimation fails closed as an unpriced model. `MiniMax-H3-Lite` stays absent (also private) (ac-2igfqa).
 
 ### Fixed

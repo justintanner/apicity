@@ -1916,6 +1916,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- **Breaking:** the `creatify/boreal` row of `PRICING.fal`, with its
+  `MODEL_SLUGS.fal` (`boreal`) and `MODEL_DISPLAY.fal` (`Creatify Boreal`) keys
+  and the `POST creatify.boreal` billing record, because fal has withdrawn the
+  model (see `@apicity/fal`). `modelSlug("fal", id)` and
+  `modelDisplay("fal", id)` are now type errors for this id and throw on an
+  untyped one, and an estimate fails closed as a model not found. It used to
+  quote 0.01, 0.03 and 0.12 USD/s at 720p, 1080p and 2k (ac-alzmn9).
+
 - **Breaking:** MachGen `MiniMax-H3-Omni` leaves `PRICING.machgen`,
   `MODEL_SLUGS.machgen` (`mmh3o`), and `MODEL_DISPLAY.machgen`
   (`MiniMax H3 Omni`). MachGen has kept it private since 2026-11-11 (absent from

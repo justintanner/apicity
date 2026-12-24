@@ -3049,7 +3049,6 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       "POST alibaba.happyHorse.imageToVideo",
       "POST alibaba.happyHorse.videoEdit",
       "POST blackforestlabs.flux3.klein.base.trainer",
-      "POST creatify.boreal",
       "POST gptImage1p5",
       "POST gptImage1p5.edit",
       "POST ideogram.v4p5",

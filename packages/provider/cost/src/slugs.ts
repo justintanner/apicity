@@ -1204,6 +1204,8 @@ export const MODEL_SLUGS = {
     // microsoft/mai-image-2.7-flash/*.
     "MAI-Image-2.7": "mai2p7",
     "MAI-Image-2.7-Flash": "mai2p7f",
+    // "muse" is Muse Image 1 on fal, "musev2" Muse Video 2.
+    "Muse-Image-2.0": "musei2",
 
     "MiniMax-H3": "mmh3",
     "Seedance-2.5": "sd2p5",
@@ -2678,6 +2680,7 @@ export const MODEL_DISPLAY = {
     "Seedream-5.5": "Seedream 5.5",
     "MAI-Image-2.7": "MAI Image 2.7",
     "MAI-Image-2.7-Flash": "MAI Image 2.7 Flash",
+    "Muse-Image-2.0": "Muse Image 2",
 
     "MiniMax-H3": "MiniMax H3",
     "Seedance-2.5": "Seedance 2.5",

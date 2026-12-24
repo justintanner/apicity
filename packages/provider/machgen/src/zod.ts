@@ -710,6 +710,7 @@ export const MACHGEN_IMAGE_MODELS = [
   "Seedream-5.5",
   "MAI-Image-2.7",
   "MAI-Image-2.7-Flash",
+  "Muse-Image-2.0",
 ] as const;
 
 // The most I2I source images each image model takes: its i2i maxInputImages
@@ -727,6 +728,7 @@ export const MACHGEN_I2I_MAX_IMAGES: Readonly<Record<string, number>> = {
   "Seedream-5.5": 10,
   "MAI-Image-2.7": 5,
   "MAI-Image-2.7-Flash": 5,
+  "Muse-Image-2.0": 10,
 };
 
 // MachGen's REST docs capped references at 9 images, 3 videos and 3 audio
@@ -877,6 +879,11 @@ export interface MachGenImageSurface {
   resolutionTiers?: readonly string[];
   /** Maximum top-level `n` independent image tasks accepted on this surface. */
   maxImageOutputs: number;
+  /**
+   * The only [width, height] pairs the surface takes, by aspect ratio. Absent
+   * means the schema leaves the size to MachGen.
+   */
+  sizes?: Readonly<Record<string, readonly (readonly [number, number])[]>>;
 }
 
 // GET /api/v0/models?kind=image, 2026-11-18, plus max_image_outputs read
@@ -965,6 +972,65 @@ const maiImage27Tasks = {
   },
   I2I: maiImage27I2i,
 };
+// This account's GET /api/v0/models, the /generate capability contract, the
+// docs and MachGen's free 400s, all read 2026-12-23. Each ratio has a 1K and
+// a 2K pair at one price.
+// https://www.machgen.ai/docs/rest_api/models/muse-2
+const museImage2: MachGenImageSurface = {
+  qualities: [],
+  complexities: [],
+  backgrounds: [],
+  outputFormats: [],
+  autoSize: false,
+  mask: false,
+  markup: false,
+  continuation: false,
+  safetyIdentifier: false,
+  maxImageOutputs: 1,
+  sizes: {
+    "21:9": [
+      [1568, 672],
+      [3136, 1344],
+    ],
+    "16:9": [
+      [1280, 720],
+      [2560, 1440],
+    ],
+    "3:2": [
+      [1248, 832],
+      [2496, 1664],
+    ],
+    "4:3": [
+      [1152, 864],
+      [2304, 1728],
+    ],
+    "5:4": [
+      [1120, 896],
+      [2240, 1792],
+    ],
+    "1:1": [
+      [1024, 1024],
+      [2048, 2048],
+    ],
+    "4:5": [
+      [896, 1120],
+      [1792, 2240],
+    ],
+    "3:4": [
+      [864, 1152],
+      [1728, 2304],
+    ],
+    "2:3": [
+      [832, 1248],
+      [1664, 2496],
+    ],
+    "9:16": [
+      [720, 1280],
+      [1440, 2560],
+    ],
+  },
+};
+const museImage2Tasks = { T2I: museImage2, I2I: museImage2 };
 type ImageModel = (typeof MACHGEN_IMAGE_MODELS)[number];
 export const MACHGEN_IMAGE_SURFACES: Readonly<
   Record<ImageModel, Readonly<Record<"T2I" | "I2I", MachGenImageSurface>>>
@@ -979,6 +1045,7 @@ export const MACHGEN_IMAGE_SURFACES: Readonly<
   "Seedream-5.5": seedreamTasks,
   "MAI-Image-2.7": maiImage27Tasks,
   "MAI-Image-2.7-Flash": maiImage27Tasks,
+  "Muse-Image-2.0": museImage2Tasks,
 };
 
 const isImageModel = (model: string): model is ImageModel =>
@@ -1295,12 +1362,48 @@ const UNSUPPORTED_SAFETY_IDENTIFIER =
 const UNSUPPORTED_IMAGE_COUNT =
   "The selected model and format do not support this image count";
 
+// MachGen reads a height alone as a square, and a height with an aspect_ratio
+// as that ratio's width, then takes only the listed pairs.
+function checkImageSize(
+  config: z.infer<typeof MachGenImageConfigSchema>,
+  model: string,
+  task: string,
+  sizes: NonNullable<MachGenImageSurface["sizes"]>,
+  issue: ReportIssue
+) {
+  const { width, height, aspect_ratio } = config;
+  const ratio = Object.keys(sizes).find((key) =>
+    sizes[key]!.some(
+      ([w, h]) =>
+        h === height &&
+        (width === undefined ? key === (aspect_ratio ?? "1:1") : w === width)
+    )
+  );
+  if (ratio === undefined) {
+    const asked =
+      width === undefined
+        ? `height=${height} at aspect_ratio='${aspect_ratio ?? "1:1"}'`
+        : `size=${width}x${height}`;
+    const pairs = Object.values(sizes).flat();
+    issue(
+      ["image_config"],
+      `${model} does not support ${task} ${asked}; allowed sizes: ${list(pairs.map((pair) => pair.join("x")))}`
+    );
+  } else if (aspect_ratio !== undefined && aspect_ratio !== ratio)
+    issue(
+      ["image_config", "aspect_ratio"],
+      `${model} ${task} size=${width}x${height} requires aspect_ratio='${ratio}'; got '${aspect_ratio}'`
+    );
+}
+
 function checkImageSettings(
   req: ImageSettings,
-  modelTask: string,
+  model: string,
+  task: string,
   surface: MachGenImageSurface,
   issue: ReportIssue
 ) {
+  const modelTask = `${model} ${task}`;
   const output = req.image_output ?? {};
   for (const [field, allowed] of [
     ["quality", surface.qualities],
@@ -1316,8 +1419,11 @@ function checkImageSettings(
       );
   }
 
-  if (req.image_config?.size_mode === "auto" && !surface.autoSize)
-    issue(["image_config", "size_mode"], AUTO_SIZE_CONFLICT);
+  if (req.image_config?.size_mode === "auto") {
+    if (!surface.autoSize)
+      issue(["image_config", "size_mode"], AUTO_SIZE_CONFLICT);
+  } else if (req.image_config && surface.sizes)
+    checkImageSize(req.image_config, model, task, surface.sizes, issue);
   const mask = req.src_mask_url !== undefined;
   const markup = req.src_markup_url !== undefined;
   const continuation = req.continuation_task_id !== undefined;
@@ -1565,7 +1671,8 @@ export const MachGenGenerateRequestSchema = z
       if (imageModel)
         checkImageSettings(
           req,
-          `${imageModel} ${req.task_type}`,
+          imageModel,
+          req.task_type,
           MACHGEN_IMAGE_SURFACES[imageModel][req.task_type],
           issue
         );

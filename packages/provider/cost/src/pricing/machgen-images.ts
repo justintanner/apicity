@@ -384,6 +384,29 @@ const maiImage2p7Flash = maiImagePricing("MAI-Image-2.7-Flash", {
   imageOutput: 10,
 });
 
+// Muse Image 2.0: one PER_IMAGE row in the public pricebook, 5,000 micros with
+// no size or task axis. The docs say the rate "covers 1K and 2K and includes
+// reference images".
+// https://www.machgen.ai/docs/rest_api/models/muse-2
+const museImage2: PerUnitPricing = {
+  kind: "perUnit",
+  unit: "images",
+  units: (p) => {
+    if (p.task_type !== "T2I" && p.task_type !== "I2I") return undefined;
+    // The model has no automatic sizing, so MachGen refuses that request.
+    if (asObject(p.image_config)?.size_mode === "auto") return undefined;
+    const count = imageOutputCount(p, 1);
+    return typeof count === "number" ? count : undefined;
+  },
+  select: [],
+  rates: { "": 0.005 },
+  warn: (p) => {
+    const count = imageOutputCount(p, 1);
+    return typeof count === "string" ? [count] : [];
+  },
+  source: { ...source, asOf: "2026-12-23" },
+};
+
 export const machgenImages: Record<string, ModelPricing> = {
   "GPT-Image-2": imagePricing(
     {
@@ -517,4 +540,5 @@ export const machgenImages: Record<string, ModelPricing> = {
   "Seedream-5.5": seedreamImage,
   "MAI-Image-2.7": maiImage2p7,
   "MAI-Image-2.7-Flash": maiImage2p7Flash,
+  "Muse-Image-2.0": museImage2,
 };

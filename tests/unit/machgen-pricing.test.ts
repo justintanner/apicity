@@ -76,6 +76,7 @@ const pricebookAsOf: Record<string, string> = {
   "Kling-v4": "2026-12-17",
   "Seedance-2.6": "2026-12-23",
   "Kling-v4.5-preview": "2026-12-23",
+  "Muse-Image-2.0": "2026-12-23",
   "Eleven-v4": "2026-12-18",
   "Fish-S3-Pro": "2026-12-18",
   "Fish-Drama-3": "2026-12-18",
@@ -450,6 +451,8 @@ describe("MachGen pricing", () => {
     priced.add("Seedance-2.6");
     // Priced from the 2026-12-23 pricebook (machgen-kling-v4-5-preview.test.ts).
     priced.add("Kling-v4.5-preview");
+    // Priced from the 2026-12-23 pricebook (machgen-muse-image-2.test.ts).
+    priced.add("Muse-Image-2.0");
     // Priced from the 2026-12-18 pricebook (the Eleven v4 test).
     priced.add("Eleven-v4");
     // Priced from the 2026-12-18 pricebook (the Fish Audio S3 Pro test).
@@ -1169,7 +1172,9 @@ describe("MachGen pricing", () => {
                 url: "https://www.machgen.ai/pricing",
                 asOf: "2026-12-07",
               }
-            : row.kind === "perUnit" && row.unit === "images"
+            : !pricebookAsOf[model] &&
+                row.kind === "perUnit" &&
+                row.unit === "images"
               ? {
                   url: "https://api.machgen.ai/api/v0/billing/pricebook/public",
                   asOf: "2026-10-30",
@@ -1196,6 +1201,7 @@ describe("MachGen pricing", () => {
       "Seedream-5.5": "sd5p5",
       "MAI-Image-2.7": "mai2p7",
       "MAI-Image-2.7-Flash": "mai2p7f",
+      "Muse-Image-2.0": "musei2",
       "MiniMax-H3": "mmh3",
       "Seedance-2.5": "sd2p5",
       "Seedance-2.0": "sd2",
@@ -1245,6 +1251,7 @@ describe("MachGen pricing", () => {
       "viduq3",
       "fishs3p",
       "fishd3",
+      "musei2",
     ];
     for (const slug of Object.values(MODEL_SLUGS.machgen))
       expect(elsewhere.has(slug), slug).toBe(!own.includes(slug));

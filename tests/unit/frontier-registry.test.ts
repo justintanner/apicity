@@ -497,6 +497,7 @@ const MACHGEN_IMAGE_IDS: Readonly<Record<string, string>> = {
   "MAI-Image-2.7": "MAI-Image-2.7",
   "GPT Image 2.5 Flare (max)": "GPT-Image-2.5-Flare",
   "GPT Image 2 (high)": "GPT-Image-2",
+  "Muse Image 2": "Muse-Image-2.0",
 };
 
 /**
@@ -2121,9 +2122,17 @@ describe("frontier image snapshots", () => {
   });
 
   it("lists MachGen through its generate call for t2i and i2i", () => {
-    expect(machgenRows(t2i.endpointMap)).toEqual(
-      machgenGenerate(Object.keys(MACHGEN_IMAGE_IDS), MACHGEN_IMAGE_IDS)
-    );
+    expect(machgenRows(t2i.endpointMap)).toEqual({
+      ...machgenGenerate(Object.keys(MACHGEN_IMAGE_IDS), MACHGEN_IMAGE_IDS),
+      "Muse Image 2": [
+        {
+          provider: "machgen",
+          dotPath: "api.v0.generate",
+          modelId: "Muse-Image-2.0",
+          note: "Set model to Muse-Image-2.0 and task_type to T2I. MachGen offers it to accounts with early access; ten ratios at 1K or 2K cost the same.",
+        },
+      ],
+    });
     expect(machgenRows(i2i.endpointMap)).toEqual(
       machgenGenerate(
         [

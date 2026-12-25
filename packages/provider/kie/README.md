@@ -1014,6 +1014,11 @@ svg. A transparent background needs png, webp or gif. Image-to-image
 takes an inpaint `mask_url` or a `markup` overlay, never both, and no
 mask with gif or svg output.
 
+If your image must show the word `kie`, use another provider. On
+2026-12-25, one `gpt-image-2-6/sunburst-text-to-image` render showed
+`AI API platform` in place of `kie` in both labels and code. The
+prompt echoed in `param` still contained `kie`. The cause is unknown.
+
 ```typescript
 declare const reference: string;
 

@@ -466,6 +466,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `@apicity/cost` updates fal `pixelcut/looping-video` (`pixelcut.loopingVideo`) to its 2026-12-24 list rates, cutting all three resolution tiers by 50%: `$0.04/s` at `480p` (down from `$0.08`), `$0.08/s` at `768p` (down from `$0.16`), and `$0.16/s` at `1080p` (default, down from `$0.32`; a default 5-second 1080p loop now estimates at `$0.80`, down from `$1.60`). Motion style and audio remain unchanged in price, confirmed by both `GET /v1/models/pricing` (`unit_price: 0.04`) and the live `llms.txt` model card; zero spend (ac-uv8dxv).
+
 - `@apicity/cost` refreshes eight frontier boards for December 24, 2026. Dreamina Seedance 2.6 ranks #2 on `i2v` and #3 on `t2v`, `v2v` and the derived `r2v` board. It maps to fal, KIE, MachGen and WaveSpeed on all four boards and to Nunchux on all except `v2v`. Muse Image 2 rises to #8 on `t2i`. Lightning V3.1 Pro (Oct 2026) returns at #9 on `tts`, Gemini Live 1 (High) enters at #3 on `s2s` and Lyria 4 enters at #7 on `music-instrumental`. These three audio models have no mapped endpoints (ac-idojbs).
 
 - **Breaking:** `@apicity/wavespeed` lowers the `text` limit for `api.v3.elevenlabs.elevenV4` and `elevenV4Turbo` from 10,000 to 5,000 characters. Above 5,000 code points, `@apicity/cost` returns zero USD with a warning. Split longer text into requests with `Array.from(text).length <= 5000` (ac-esvnmj).

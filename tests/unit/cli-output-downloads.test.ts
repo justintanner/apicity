@@ -116,6 +116,7 @@ afterAll(async () => {
 afterEach(() => {
   requested.length = 0;
   vi.restoreAllMocks();
+  vi.unstubAllEnvs();
 });
 
 function outputDir(): string {
@@ -1044,5 +1045,246 @@ describe("ElevenLabs previews[].audio_base_64 (voice design and remix)", () => {
       )
     ).toEqual(answer);
     expect(readdirSync(dir)).toEqual([]);
+  });
+});
+
+// ac-24zt0r: KIE returns finished media as `resultUrls`, a list of links, and
+// again inside `resultJson`, a JSON string; WaveSpeed returns it as `outputs`.
+// Neither shape was walked, so the links were printed and nothing was saved.
+describe("a list of result links", () => {
+  for (const key of ["resultUrls", "outputs"]) {
+    it(`saves every link under ${key}, in order`, async () => {
+      const links = [`${base}/one.png`, `${base}/two.png`];
+
+      const result = (await downloadUrlsInResult(
+        { data: { [key]: links } },
+        outputDir(),
+        "test__list"
+      )) as { data: Record<string, string[]> };
+
+      expect(result.data).toEqual({
+        [key]: links,
+        [`${key}_savedTo`]: [
+          expect.stringMatching(/-1\.png$/),
+          expect.stringMatching(/-2\.png$/),
+        ],
+      });
+      expect(
+        result.data[`${key}_savedTo`].map((path) => [...readFileSync(path)])
+      ).toEqual([[1], [2]]);
+    });
+  }
+
+  it("keeps the place of a web page, a failed link and other values", async () => {
+    const dir = outputDir();
+
+    const result = await downloadUrlsInResult(
+      {
+        outputs: [`${base}/page`, "a caption", `${base}/gone`, `${base}/clip`],
+      },
+      dir,
+      "test__list"
+    );
+
+    expect(result).toHaveProperty("outputs_savedTo", [
+      null,
+      null,
+      `error: HTTP 404 fetching ${base}/gone`,
+      expect.stringMatching(/\.bin$/),
+    ]);
+    expect(readdirSync(dir)).toHaveLength(1);
+  });
+
+  it("comes back as sent when every link is a web page or there is none", async () => {
+    const dir = outputDir();
+    const answer = {
+      page: { outputs: [`${base}/page`] },
+      json: { resultJson: JSON.stringify({ resultUrls: [`${base}/page`] }) },
+      waiting: { outputs: [], resultJson: "" },
+      broken: { resultJson: `{"resultUrls":["${base}/one.png"` },
+      objects: { outputs: [{ type: "text", text: "hello" }] },
+    };
+
+    expect(await downloadUrlsInResult(answer, dir, "test__list")).toEqual(
+      answer
+    );
+    expect(requested).toEqual(["/page"]);
+    expect(readdirSync(dir)).toEqual([]);
+  });
+
+  it("is not fetched from an upload ticket", async () => {
+    const dir = outputDir();
+    const links = [`${base}/one.png`];
+    const ticket = { upload_url: `${base}/put`, resultUrls: links };
+    const answer = {
+      ticket: { ...ticket, resultJson: JSON.stringify({ resultUrls: links }) },
+      nested: { resultJson: JSON.stringify(ticket) },
+    };
+
+    expect(await downloadUrlsInResult(answer, dir, "test__list")).toEqual(
+      answer
+    );
+    expect(requested).toEqual([]);
+    expect(readdirSync(dir)).toEqual([]);
+  });
+});
+
+describe("a result held as a JSON string", () => {
+  it("stays as sent and lists one path per distinct link", async () => {
+    const resultJson = JSON.stringify({
+      data: [{ audio_url: `${base}/clip`, image_url: `${base}/one.png` }],
+      resultUrls: [`${base}/one.png`, `${base}/two.png`],
+    });
+    // KIE echoes the request as a JSON string too; its links are inputs.
+    const param = JSON.stringify({ image_url: `${base}/three.png` });
+
+    const result = (await downloadUrlsInResult(
+      { param, resultJson },
+      outputDir(),
+      "test__json"
+    )) as { resultJson_savedTo: string[] };
+
+    expect(result).toEqual({
+      param,
+      resultJson,
+      resultJson_savedTo: [
+        expect.stringMatching(/-1\.bin$/),
+        expect.stringMatching(/-2\.png$/),
+        expect.stringMatching(/-3\.png$/),
+      ],
+    });
+    expect(
+      result.resultJson_savedTo.map((path) => [...readFileSync(path)])
+    ).toEqual([[4, 5, 6], [1], [2]]);
+    expect(requested.sort()).toEqual(["/clip", "/one.png", "/two.png"]);
+  });
+});
+
+describe("a finished task read through the CLI", () => {
+  interface RecordedEntry {
+    request: { url: string };
+    response: { content: { text: string } };
+  }
+
+  /** Runs the CLI with the real provider, over the recorded exchange `finished` accepts. */
+  async function replay(
+    recording: string,
+    finished: (data: Record<string, unknown>) => boolean,
+    [provider, dotPath, ...flags]: [string, string, ...string[]]
+  ): Promise<{
+    recorded: Record<string, unknown>;
+    printed: Record<string, unknown>;
+    dir: string;
+    downloaded: string[];
+  }> {
+    const har = JSON.parse(
+      readFileSync(join("tests/recordings", recording, "recording.har"), "utf8")
+    ) as { log: { entries: RecordedEntry[] } };
+    const entry = har.log.entries.find(({ response }) => {
+      const body = JSON.parse(response.content.text) as {
+        data?: Record<string, unknown>;
+      };
+      return body.data !== undefined && finished(body.data);
+    });
+    if (!entry) throw new Error(`no finished task in ${recording}`);
+
+    // The credential check reads `env`; the provider loader reads the process.
+    const envVar = `${provider.toUpperCase()}_API_KEY`;
+    vi.stubEnv(envVar, "test-key");
+    const downloaded: string[] = [];
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = input instanceof Request ? input.url : String(input);
+      if (url === entry.request.url) {
+        return new Response(entry.response.content.text, {
+          headers: { "content-type": "application/json" },
+        });
+      }
+      downloaded.push(url);
+      return new Response(url, { headers: { "content-type": "image/png" } });
+    });
+    const dir = outputDir();
+    const out: string[] = [];
+    const err: string[] = [];
+
+    const exit = await runEndpoint(
+      provider,
+      [dotPath, ...flags, "--output-dir", dir, "--json", "--quiet"],
+      { out: (text) => out.push(text), err: (text) => err.push(text) },
+      { env: { HOME, [envVar]: "test-key" }, stdoutIsTTY: false }
+    );
+
+    expect(err).toEqual([]);
+    expect(exit).toBe(0);
+    return {
+      recorded: JSON.parse(entry.response.content.text),
+      printed: JSON.parse(out[0]),
+      dir,
+      downloaded,
+    };
+  }
+
+  /** The link each saved file came from: every download answers its own URL. */
+  function sources(paths: string[]): string[] {
+    return paths.map((path) => readFileSync(path, "utf8"));
+  }
+
+  it("saves each KIE resultUrls file once and reports it wherever it is linked", async () => {
+    const { recorded, printed, dir, downloaded } = await replay(
+      "kie_2079838932/seedream-5-5-layer-decomposition_3133817169",
+      (data) => data.state === "success",
+      [
+        "kie",
+        "api.v1.jobs.recordInfo",
+        "--taskId",
+        "ddd95074ec8264624aace805c1435993",
+      ]
+    );
+    interface Answer {
+      data: {
+        resultJson: string;
+        resultJson_savedTo: string[];
+        response: {
+          resultUrls: string[];
+          resultUrls_savedTo: string[];
+          resultObject: {
+            layers_data: Array<{ url: string; url_savedTo: string }>;
+          };
+        };
+      };
+    }
+    const { data } = printed as unknown as Answer;
+    const { resultUrls, resultUrls_savedTo, resultObject } = data.response;
+
+    expect(resultUrls).toHaveLength(2);
+    expect(downloaded).toHaveLength(2);
+    expect(readdirSync(dir)).toHaveLength(2);
+    expect(sources(resultUrls_savedTo)).toEqual(resultUrls);
+    expect(data.resultJson_savedTo).toEqual(resultUrls_savedTo);
+    expect(resultObject.layers_data.map((layer) => layer.url_savedTo)).toEqual(
+      resultUrls_savedTo
+    );
+    expect(printed).toMatchObject(recorded);
+  });
+
+  it("saves each WaveSpeed output in order", async () => {
+    const { recorded, printed, dir, downloaded } = await replay(
+      "wavespeed_3761835615/google-nano-banana-3-layer-decomposition_1307238209",
+      (data) => data.status === "completed",
+      [
+        "wavespeed",
+        "api.v3.predictions.result",
+        "--id",
+        "eb33365bcd1e491f894233474dd5c78e",
+      ]
+    );
+    const { data } = printed as {
+      data: { outputs: string[]; outputs_savedTo: string[] };
+    };
+
+    expect(data.outputs).toHaveLength(4);
+    expect(downloaded).toEqual(data.outputs);
+    expect(readdirSync(dir)).toHaveLength(4);
+    expect(sources(data.outputs_savedTo)).toEqual(data.outputs);
+    expect(printed).toMatchObject(recorded);
   });
 });

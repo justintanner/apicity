@@ -402,6 +402,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `@apicity/cli`: the finished files of a KIE task (`data.resultJson` and `data.response.resultUrls`) and of a WaveSpeed prediction (`data.outputs`) are now saved to the output directory. Before, the CLI printed their links and saved nothing. Each `<key>_savedTo` is a list of paths in the order of the links, and a link the answer repeats is fetched once (ac-24zt0r).
+
 - `@apicity/cli`: Gemini Interactions `steps[].content[]` media items (`{ type, mime_type, data }`) and ElevenLabs `audio_base64` (speech/dialogue with timestamps) and `previews[].audio_base_64` (voice design/remix) are now saved to the output directory instead of printed as base64 on stdout, reported with `<key>_savedTo`, `<key>_bytes` and `<saved: N bytes>`, using the stated media type or request `output_format` (and mapping `audio/mpeg` to `.mp3`) (ac-g8p4b0).
 
 - `@apicity/cli`: Gemini `inlineData` and OpenAI Images `b64_json` media is saved to the output directory instead of printed as base64 on stdout, and a Gemini `fileData.fileUri` link is downloaded. `flow2api` and `google` `generateContent` and the `openai`, `nunchux` and `xai` image calls now report `<key>_savedTo` (and `<key>_bytes` for base64) like every other media result (ac-1gbash).

@@ -93,7 +93,7 @@ export const Flow2ApiGenerationConfigSchema = z.object({
         .enum(["MINIMAL", "LOW", "MEDIUM", "HIGH"])
         .optional()
         .describe(
-          "nano-banana-3 only; MEDIUM is its default and MINIMAL runs Nano Banana 2.1."
+          "nano-banana-3 only; MEDIUM is its default and MINIMAL runs Nano Banana 2.1. Google Flow refused HIGH at 4K and 16:9 with UNKNOWN_MODEL_KEY on 2026-12-25 (tried once); the same request without thinkingConfig rendered."
         ),
     })
     .optional(),

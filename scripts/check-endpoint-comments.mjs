@@ -18,8 +18,12 @@ import {
   TSV_ONLY_PROVIDERS,
 } from "./lib/endpoint-walk.mjs";
 import { isInternalOverloadName, urlPlaceholders } from "./lib/call-shapes.mjs";
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const TSV_PATH = path.join(__dirname, "endpoint-docs.tsv");
 
 // Per-provider allow-list of hostnames that may appear in `// Docs:` lines.
 // Keeps reviewers from accidentally pasting e.g. an openai docs URL onto an
@@ -83,6 +87,17 @@ const METHOD_LINE_RE =
   /^\s*\/\/\s+(?:(GET|POST|PUT|DELETE|PATCH|HEAD)\s+(https?:\/\/\S+)|(WS)\s+(wss:\/\/\S+))\s*$/;
 const DOCS_LINE_RE = /^\s*\/\/\s+Docs:\s+(https?:\/\/\S+)\s*$/;
 
+const VALID_HTTP_METHODS = new Set([
+  "GET",
+  "POST",
+  "PUT",
+  "DELETE",
+  "PATCH",
+  "HEAD",
+]);
+const HTTP_URL_RE = /^https?:\/\/\S+$/;
+const WS_URL_RE = /^wss:\/\/\S+$/;
+
 /**
  * Parse the first line of an endpoint's 2-line URL comment.
  *
@@ -99,6 +114,74 @@ export function parseMethodCommentLine(line) {
     method: match[1] ?? match[3],
     url: match[2] ?? match[4],
   };
+}
+
+/**
+ * Parse the two-line URL + Docs comment immediately above an endpoint anchor.
+ *
+ * @param {import("ts-morph").Node | null | undefined} node
+ * @returns {{ method: string, url: string, docsUrl: string } | null}
+ */
+export function parseEndpointComment(node) {
+  if (!node) return null;
+  const leading = getLeadingCommentLines(node);
+  const lastTwo = leading.slice(-2);
+  if (lastTwo.length < 2) return null;
+  const parsedMethod = parseMethodCommentLine(lastTwo[0]);
+  const docsMatch = lastTwo[1].match(DOCS_LINE_RE);
+  if (!parsedMethod || !docsMatch) return null;
+  return {
+    method: parsedMethod.method,
+    url: parsedMethod.url,
+    docsUrl: docsMatch[1],
+  };
+}
+
+/**
+ * Validate `scripts/endpoint-docs.tsv` rows so no catalog row can ship with
+ * `?`, an empty/unknown method, or an invalid/mismatched URL.
+ *
+ * @param {string} tsvText
+ * @param {string[]} [providers]
+ * @returns {string[]}
+ */
+export function validateCatalogTsv(tsvText, providers = []) {
+  const filter = providers.length > 0 ? new Set(providers) : null;
+  const lines = tsvText.split("\n");
+  const errors = [];
+
+  for (let i = 1; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line.trim()) continue;
+    const [provider = "", dotPath = "", method = "", fullUrl = ""] =
+      line.split("\t");
+    if (filter && !filter.has(provider)) continue;
+
+    const location = `scripts/endpoint-docs.tsv:${i + 1}`;
+    const label = `${provider}.${dotPath}`;
+
+    if (method === "WS") {
+      if (!WS_URL_RE.test(fullUrl)) {
+        errors.push(
+          `${location}: ${label}: WS catalog row must have a wss:// URL — got: ${JSON.stringify(fullUrl)}`
+        );
+      }
+      continue;
+    }
+
+    if (!VALID_HTTP_METHODS.has(method)) {
+      errors.push(
+        `${location}: ${label}: invalid or missing catalog method — got: ${JSON.stringify(method)}`
+      );
+    }
+    if (!HTTP_URL_RE.test(fullUrl)) {
+      errors.push(
+        `${location}: ${label}: invalid or missing catalog URL — got: ${JSON.stringify(fullUrl)}`
+      );
+    }
+  }
+
+  return errors;
 }
 
 /**
@@ -283,6 +366,11 @@ async function main() {
         `${relFile}: ${label}: docs host ${host} not in allow-list for ${ep.provider} (${allow.join(", ")})`
       );
     }
+  }
+
+  if (fs.existsSync(TSV_PATH)) {
+    const tsvText = fs.readFileSync(TSV_PATH, "utf8");
+    errors.push(...validateCatalogTsv(tsvText, providers));
   }
 
   const providerLabel =

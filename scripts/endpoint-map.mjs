@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { loadProject, walkAllEndpoints } from "./lib/endpoint-walk.mjs";
+import { parseEndpointComment } from "./check-endpoint-comments.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,8 +14,10 @@ async function main() {
   const rows = [];
   const seen = new Set();
   for await (const ep of walkAllEndpoints(project)) {
-    const method = ep.method ?? "?";
-    const fullUrl = ep.fullUrl ?? "?";
+    const comment = parseEndpointComment(ep.commentNode ?? ep.propNode);
+    const method = ep.method ?? comment?.method ?? "?";
+    const fullUrl = ep.fullUrl ?? comment?.url ?? "?";
+    const docsUrl = comment?.docsUrl ?? "";
     const key = `${ep.provider}\t${ep.dotPath}\t${method}\t${fullUrl}`;
     if (seen.has(key)) continue;
     seen.add(key);
@@ -23,7 +26,7 @@ async function main() {
       dotPath: ep.dotPath,
       method,
       fullUrl,
-      docsUrl: "",
+      docsUrl,
     });
   }
   rows.sort((a, b) => {
@@ -56,6 +59,21 @@ async function main() {
     })
     .join("\n");
 
+  // Fail if any row is missing a method or fullUrl so `?` cannot ship.
+  const missing = rows.filter((r) => r.method === "?" || r.fullUrl === "?");
+  if (missing.length > 0) {
+    console.error(`\n${missing.length} endpoints with missing method/URL:`);
+    for (const r of missing.slice(0, 30)) {
+      console.error(
+        `  ${r.provider}.${r.dotPath}  method=${r.method}  url=${r.fullUrl}`
+      );
+    }
+    if (missing.length > 30) {
+      console.error(`  ... +${missing.length - 30} more`);
+    }
+    process.exit(1);
+  }
+
   fs.writeFileSync(OUT_PATH, header + "\n" + body + "\n");
 
   // Print a summary
@@ -68,18 +86,6 @@ async function main() {
   );
   for (const [p, n] of [...counts.entries()].sort()) {
     console.log(`  ${p}: ${n}`);
-  }
-
-  // Report any rows with missing method or fullUrl
-  const missing = rows.filter((r) => r.method === "?" || r.fullUrl === "?");
-  if (missing.length > 0) {
-    console.log(`\n${missing.length} endpoints with missing method/URL:`);
-    for (const r of missing.slice(0, 30)) {
-      console.log(
-        `  ${r.provider}.${r.dotPath}  method=${r.method}  url=${r.fullUrl}`
-      );
-    }
-    if (missing.length > 30) console.log(`  ... +${missing.length - 30} more`);
   }
 }
 

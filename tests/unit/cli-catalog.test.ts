@@ -16,6 +16,7 @@ import {
   providerEnvVars,
   providerNames,
 } from "../../packages/cli/src/credentials";
+import { describeEndpoint } from "../../packages/cli/src/discovery";
 import { CliError } from "../../packages/cli/src/errors";
 import {
   PROVIDERS,
@@ -30,6 +31,8 @@ interface TsvRow {
   provider: string;
   dotPath: string;
   method: string;
+  fullUrl: string;
+  docsUrl: string;
 }
 
 function tsvRows(): TsvRow[] {
@@ -38,8 +41,9 @@ function tsvRows(): TsvRow[] {
     .split("\n")
     .slice(1)
     .map((line) => {
-      const [provider, dotPath, method] = line.split("\t");
-      return { provider, dotPath, method };
+      const [provider, dotPath, method, fullUrl = "", docsUrl = ""] =
+        line.split("\t");
+      return { provider, dotPath, method, fullUrl, docsUrl };
     });
 }
 
@@ -384,6 +388,71 @@ describe("endpoint selection", () => {
     }
 
     expect(duplicates).toEqual([]);
+  });
+
+  it("never ships ? or an invalid method or URL in endpoint-docs.tsv", () => {
+    const validHttpMethods = new Set([
+      "GET",
+      "POST",
+      "PUT",
+      "DELETE",
+      "PATCH",
+      "HEAD",
+    ]);
+    const invalid: string[] = [];
+
+    for (const row of tsvRows()) {
+      const key = `${row.provider} ${row.dotPath}`;
+      if (row.method === "WS") {
+        if (!/^wss:\/\/\S+$/.test(row.fullUrl)) {
+          invalid.push(`${key}: WS row has invalid URL ${row.fullUrl}`);
+        }
+        continue;
+      }
+      if (!validHttpMethods.has(row.method)) {
+        invalid.push(`${key}: invalid method ${JSON.stringify(row.method)}`);
+      }
+      if (!/^https?:\/\/\S+$/.test(row.fullUrl)) {
+        invalid.push(`${key}: invalid URL ${JSON.stringify(row.fullUrl)}`);
+      }
+    }
+
+    expect(invalid).toEqual([]);
+  });
+
+  it("exposes youtube videoMetadata as GET with the oEmbed URL and youtube transcripts docs", async () => {
+    const catalog = await loadCatalog({ env: EMPTY_ENV });
+    const entry = selectEntry(
+      findEntries(catalog, "youtube", "videoMetadata"),
+      "GET"
+    );
+    expect(entry).toMatchObject({
+      provider: "youtube",
+      dotPath: "videoMetadata",
+      method: "GET",
+      fullUrl:
+        "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={videoId}&format=json",
+      docsUrl: "https://developers.google.com/youtube/player_parameters",
+      pathParams: [],
+      requestParams: ["videoId"],
+    });
+
+    const described = await describeEndpoint("youtube", "videoMetadata", {
+      method: "GET",
+      env: EMPTY_ENV,
+    });
+    expect(described.method).toBe("GET");
+    expect(described.fullUrl).toBe(
+      "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={videoId}&format=json"
+    );
+
+    const transcripts = selectEntry(
+      findEntries(catalog, "youtube", "transcripts"),
+      "GET"
+    );
+    expect(transcripts.docsUrl).toBe(
+      "https://github.com/jdepoix/youtube-transcript-api"
+    );
   });
 
   it("selects WS only when alone or asked for explicitly, without making POST+WS ambiguous", () => {

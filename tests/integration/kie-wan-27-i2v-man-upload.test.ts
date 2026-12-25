@@ -29,7 +29,11 @@ describe("kie wan/2-7 i2v man upload integration", () => {
       });
 
       const image = new Blob(
-        [readFileSync(resolve(__dirname, "../fixtures/man.jpg"))],
+        [
+          readFileSync(
+            resolve(__dirname, "../fixtures/legacy/2026-12/man.jpg")
+          ),
+        ],
         { type: "image/jpeg" }
       );
       const upload = await provider.post.api.fileStreamUpload({

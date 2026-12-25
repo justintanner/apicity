@@ -19,7 +19,7 @@ describe("fal Happy Horse reference-to-video", () => {
     const result = await provider.run.alibaba.happyHorse.referenceToVideo({
       prompt: "character1 slowly blinks, static camera.",
       image_urls: [
-        `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/cat1.jpg", import.meta.url)).toString("base64")}`,
+        `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)).toString("base64")}`,
       ],
       resolution: "720p",
       duration: 3,

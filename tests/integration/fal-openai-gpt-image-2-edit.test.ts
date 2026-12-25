@@ -19,7 +19,7 @@ describe("fal GPT Image 2 edit", () => {
     const result = await provider.run.openai.gptImage2.edit({
       prompt: "Add a blue bow tie to the cat.",
       image_urls: [
-        `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/cat1.jpg", import.meta.url)).toString("base64")}`,
+        `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)).toString("base64")}`,
       ],
       image_size: { width: 1024, height: 640 },
       quality: "low",

@@ -46,7 +46,11 @@ describe("kie grok-imagine-image-2-0/segment-map image_url integration", () => {
       });
       const upload = await provider.post.api.fileStreamUpload({
         file: new Blob(
-          [readFileSync(resolve(__dirname, "../fixtures/cat1.jpg"))],
+          [
+            readFileSync(
+              resolve(__dirname, "../fixtures/legacy/2026-12/cat1.jpg")
+            ),
+          ],
           { type: "image/jpeg" }
         ),
         filename: "cat1.jpg",

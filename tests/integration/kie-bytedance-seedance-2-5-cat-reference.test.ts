@@ -25,7 +25,7 @@ async function uploadFixture(
   filename: string
 ): Promise<string> {
   const blob = new Blob(
-    [readFileSync(resolve(__dirname, "../fixtures", filename))],
+    [readFileSync(resolve(__dirname, "../fixtures/legacy/2026-12", filename))],
     { type: "image/jpeg" }
   );
   const upload = await provider.post.api.fileStreamUpload({

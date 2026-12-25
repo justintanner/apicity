@@ -20,7 +20,14 @@ const endpoint = "fal-ai/marigold-v2";
 const recorded = {
   image_url: `data:image/png;base64,${fs
     .readFileSync(
-      path.resolve(import.meta.dirname, "..", "fixtures", "beach.png")
+      path.resolve(
+        import.meta.dirname,
+        "..",
+        "fixtures",
+        "legacy",
+        "2026-12",
+        "beach.png"
+      )
     )
     .toString("base64")}`,
   prediction_type: "depth",

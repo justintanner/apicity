@@ -120,7 +120,7 @@ describe("flow2api v1beta.models.generateContent integration", () => {
               {
                 inlineData: {
                   mimeType: "image/jpeg",
-                  data: fixtureBase64("cat1.jpg"),
+                  data: fixtureBase64("legacy/2026-12/cat1.jpg"),
                 },
               },
             ],

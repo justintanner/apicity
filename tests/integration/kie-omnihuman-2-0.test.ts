@@ -36,7 +36,11 @@ describe("kie omnihuman-2-0 integration", () => {
       });
       const image = await provider.post.api.fileStreamUpload({
         file: new Blob(
-          [readFileSync(resolve(__dirname, "../fixtures/man.jpg"))],
+          [
+            readFileSync(
+              resolve(__dirname, "../fixtures/legacy/2026-12/man.jpg")
+            ),
+          ],
           { type: "image/jpeg" }
         ),
         filename: "man.jpg",

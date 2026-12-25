@@ -24,7 +24,7 @@ describe("fal Nano Banana 2.1 edit", () => {
     const result = await provider.run.nanoBanana2p1.edit({
       prompt: "Give the cat in image 1 a small red knitted scarf.",
       image_urls: [
-        `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/cat1.jpg", import.meta.url)).toString("base64")}`,
+        `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)).toString("base64")}`,
       ],
       resolution: "1K",
       thinking_level: "minimal",

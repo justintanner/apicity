@@ -29,7 +29,7 @@ describe("fal HappyWan image-to-video", () => {
       timeout: 900000,
     });
     const firstFrame = readFileSync(
-      new URL("../fixtures/cat1.jpg", import.meta.url)
+      new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)
     );
     const result = await fal.run.alibaba.happyWan.imageToVideo({
       prompt: "The cat slowly blinks.",

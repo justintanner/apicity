@@ -21,7 +21,9 @@ describe("free-media-upload catbox upload", () => {
   it("should upload an image", async () => {
     ctx = setupPollyForFileUploads("free-media-upload/catbox-upload-image");
     const provider = createFreeMediaUpload();
-    const imgBuffer = readFileSync(resolve(__dirname, "../fixtures/cat1.jpg"));
+    const imgBuffer = readFileSync(
+      resolve(__dirname, "../fixtures/legacy/2026-12/cat1.jpg")
+    );
     const file = new Blob([imgBuffer], { type: "image/jpeg" });
 
     const url = await provider.catbox.upload({ file, filename: "cat1.jpg" });

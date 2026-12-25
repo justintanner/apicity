@@ -98,7 +98,7 @@ describe("free-media-upload tmpfiles upload", () => {
     ctx = setupPollyForFileUploads("free-media-upload/tmpfiles-upload-image");
     const provider = createFreeMediaUpload();
 
-    const imgPath = resolve(__dirname, "../fixtures/cat1.jpg");
+    const imgPath = resolve(__dirname, "../fixtures/legacy/2026-12/cat1.jpg");
     const imgBuffer = readFileSync(imgPath);
     const file = new Blob([imgBuffer], { type: "image/jpeg" });
 

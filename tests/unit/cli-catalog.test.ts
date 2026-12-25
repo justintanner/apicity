@@ -170,6 +170,32 @@ describe("apicity catalog", () => {
     });
   });
 
+  it("exposes no internal overload names in fullUrl or pathParams and shows create URL for chat completions", async () => {
+    const catalog = await loadCatalog({ env: EMPTY_ENV });
+    const internalRe = /Or[A-Z]/;
+
+    const bad = catalog
+      .filter(
+        (entry) =>
+          internalRe.test(entry.fullUrl) ||
+          entry.pathParams.some((param) => internalRe.test(param))
+      )
+      .map((entry) => `${entry.provider} ${entry.method} ${entry.dotPath}`);
+
+    expect(bad).toEqual([]);
+
+    const chatPost = catalog.find(
+      (entry) =>
+        entry.provider === "openai" &&
+        entry.method === "POST" &&
+        entry.dotPath === "v1.chat.completions"
+    );
+    expect(chatPost).toMatchObject({
+      fullUrl: "https://api.openai.com/v1/chat/completions",
+      pathParams: ["id"],
+    });
+  });
+
   it("marks paid endpoints", async () => {
     const catalog = await loadCatalog({ env: fullEnv() });
     const paid = catalog.filter((entry) => entry.paid);

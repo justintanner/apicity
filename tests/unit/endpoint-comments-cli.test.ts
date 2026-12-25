@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
 import {
+  findInternalOverloadPlaceholders,
   parseMethodCommentLine,
   validateCatalogTsv,
 } from "../../scripts/check-endpoint-comments.mjs";
@@ -43,6 +44,27 @@ describe("parseMethodCommentLine", () => {
     expect(parseMethodCommentLine("// WS ws://host/a")).toBeNull();
     expect(parseMethodCommentLine("// POST wss://host/a")).toBeNull();
     expect(parseMethodCommentLine("// GET wss://host/a")).toBeNull();
+  });
+
+  it("flags internal overload placeholder names in comment URLs", () => {
+    expect(
+      findInternalOverloadPlaceholders(
+        "https://api.openai.com/v1/batches/{idOrOpts}"
+      )
+    ).toEqual(["idOrOpts"]);
+    expect(
+      findInternalOverloadPlaceholders(
+        "https://management-api.x.ai/v1/collections/{collectionId}/documents/{paramsOrFileId}"
+      )
+    ).toEqual(["paramsOrFileId"]);
+    expect(
+      findInternalOverloadPlaceholders(
+        "https://api.openai.com/v1/chat/completions"
+      )
+    ).toEqual([]);
+    expect(
+      findInternalOverloadPlaceholders("https://api.openai.com/v1/batches/{id}")
+    ).toEqual([]);
   });
 });
 

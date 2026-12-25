@@ -466,7 +466,7 @@ Source: [`packages/provider/polymarket/src/clob.ts`](src/clob.ts)
 <details>
 <summary><code>GET</code> <b><code>polymarket.clob.markets</code></b></summary>
 
-<code>GET https://clob.polymarket.com/markets/{paramsOrConditionIdOrSignal}</code>
+<code>GET https://clob.polymarket.com/markets{query}</code>
 
 Cost tier: <code>cheap</code>
 
@@ -1494,7 +1494,7 @@ Source: [`packages/provider/polymarket/src/data.ts`](src/data.ts)
 <details>
 <summary><code>GET</code> <b><code>polymarket.gamma.comments</code></b></summary>
 
-<code>GET https://gamma-api.polymarket.com/comments/{paramsOrIdOrSignal}</code>
+<code>GET https://gamma-api.polymarket.com/comments{query}</code>
 
 Cost tier: <code>cheap</code>
 
@@ -1528,7 +1528,7 @@ Source: [`packages/provider/polymarket/src/gamma.ts`](src/gamma.ts)
 <details>
 <summary><code>GET</code> <b><code>polymarket.gamma.events</code></b></summary>
 
-<code>GET https://gamma-api.polymarket.com/events/{paramsOrIdOrSignal}</code>
+<code>GET https://gamma-api.polymarket.com/events{query}</code>
 
 Cost tier: <code>cheap</code>
 
@@ -1598,7 +1598,7 @@ Source: [`packages/provider/polymarket/src/gamma.ts`](src/gamma.ts)
 <details>
 <summary><code>GET</code> <b><code>polymarket.gamma.markets</code></b></summary>
 
-<code>GET https://gamma-api.polymarket.com/markets/{paramsOrIdOrSignal}</code>
+<code>GET https://gamma-api.polymarket.com/markets{query}</code>
 
 Cost tier: <code>cheap</code>
 
@@ -1700,7 +1700,7 @@ Source: [`packages/provider/polymarket/src/gamma.ts`](src/gamma.ts)
 <details>
 <summary><code>GET</code> <b><code>polymarket.gamma.series</code></b></summary>
 
-<code>GET https://gamma-api.polymarket.com/series/{paramsOrIdOrSignal}</code>
+<code>GET https://gamma-api.polymarket.com/series{query}</code>
 
 Cost tier: <code>cheap</code>
 
@@ -1768,7 +1768,7 @@ Source: [`packages/provider/polymarket/src/gamma.ts`](src/gamma.ts)
 <details>
 <summary><code>GET</code> <b><code>polymarket.gamma.tags</code></b></summary>
 
-<code>GET https://gamma-api.polymarket.com/tags/{paramsOrIdOrSignal}</code>
+<code>GET https://gamma-api.polymarket.com/tags{query}</code>
 
 Cost tier: <code>cheap</code>
 

@@ -16,11 +16,11 @@ export interface CallShapePositional {
   /** True when the endpoint may be called without it. */
   optional: boolean;
   /**
-   * Present when the endpoint declares the parameter under a different name
-   * from the URL's placeholder, and then equal to `placeholder`. It is
-   * informational, for human and agent readers of `apicity describe --json`:
-   * the CLI binds `--<placeholder>` and `--<param>` directly (`args.ts`),
-   * so nothing reads this field at runtime.
+   * An alternate flag name accepted by `args.ts`. For snake_case URL
+   * placeholders (`{vector_store_id}` → `vectorStoreId`), this equals
+   * `placeholder`. For overloaded endpoints that normalize an internal union
+   * parameter (`idOrOpts` → `id`), this keeps the legacy internal name
+   * accepted without exposing it in `fullUrl`, `pathParams`, or hints.
    */
   alias?: string;
 }
@@ -54,7 +54,10 @@ export function callShapeKey(
   return `${provider}\t${method}\t${dotPath}`;
 }
 
-/** Only endpoints whose URL carries a placeholder other than {query}. */
+/**
+ * Endpoints whose URL carries a placeholder other than {query}, or whose
+ * function overloads an optional string ID argument.
+ */
 export const CALL_SHAPES: Record<string, CallShape> = {
   "flow2api\tPOST\tv1beta.models.generateContent": {
     provider: "flow2api",
@@ -6287,7 +6290,7 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     method: "GET",
     dotPath: "v1.batches",
     positional: [
-      { placeholder: "idOrOpts", param: "idOrOpts", optional: true },
+      { placeholder: "id", param: "id", optional: true, alias: "idOrOpts" },
     ],
     fields: [],
     injected: [],
@@ -6316,7 +6319,7 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     method: "GET",
     dotPath: "v1.chat.completions",
     positional: [
-      { placeholder: "idOrOpts", param: "idOrOpts", optional: true },
+      { placeholder: "id", param: "id", optional: true, alias: "idOrOpts" },
     ],
     fields: [],
     injected: [],
@@ -6327,7 +6330,7 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     method: "POST",
     dotPath: "v1.chat.completions",
     positional: [
-      { placeholder: "id", param: "reqOrId", optional: true, alias: "id" },
+      { placeholder: "id", param: "id", optional: true, alias: "reqOrId" },
     ],
     fields: [],
     injected: [],
@@ -6371,7 +6374,7 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     method: "GET",
     dotPath: "v1.files",
     positional: [
-      { placeholder: "idOrOpts", param: "idOrOpts", optional: true },
+      { placeholder: "id", param: "id", optional: true, alias: "idOrOpts" },
     ],
     fields: [],
     injected: [],
@@ -6425,7 +6428,7 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     method: "GET",
     dotPath: "v1.fineTuning.jobs",
     positional: [
-      { placeholder: "idOrOpts", param: "idOrOpts", optional: true },
+      { placeholder: "id", param: "id", optional: true, alias: "idOrOpts" },
     ],
     fields: [],
     injected: [],
@@ -6515,7 +6518,7 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     method: "GET",
     dotPath: "v1.organization.projects",
     positional: [
-      { placeholder: "idOrOpts", param: "idOrOpts", optional: true },
+      { placeholder: "id", param: "id", optional: true, alias: "idOrOpts" },
     ],
     fields: [],
     injected: [],
@@ -6573,7 +6576,7 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     method: "GET",
     dotPath: "v1.vectorStores",
     positional: [
-      { placeholder: "idOrOpts", param: "idOrOpts", optional: true },
+      { placeholder: "id", param: "id", optional: true, alias: "idOrOpts" },
     ],
     fields: [],
     injected: [],
@@ -6673,9 +6676,10 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     dotPath: "clob.markets",
     positional: [
       {
-        placeholder: "paramsOrConditionIdOrSignal",
-        param: "paramsOrConditionIdOrSignal",
+        placeholder: "conditionId",
+        param: "conditionId",
         optional: true,
+        alias: "paramsOrConditionIdOrSignal",
       },
     ],
     fields: [],
@@ -6726,9 +6730,10 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     dotPath: "gamma.comments",
     positional: [
       {
-        placeholder: "paramsOrIdOrSignal",
-        param: "paramsOrIdOrSignal",
+        placeholder: "id",
+        param: "id",
         optional: true,
+        alias: "paramsOrIdOrSignal",
       },
     ],
     fields: [],
@@ -6750,9 +6755,10 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     dotPath: "gamma.events",
     positional: [
       {
-        placeholder: "paramsOrIdOrSignal",
-        param: "paramsOrIdOrSignal",
+        placeholder: "id",
+        param: "id",
         optional: true,
+        alias: "paramsOrIdOrSignal",
       },
     ],
     fields: [],
@@ -6783,9 +6789,10 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     dotPath: "gamma.markets",
     positional: [
       {
-        placeholder: "paramsOrIdOrSignal",
-        param: "paramsOrIdOrSignal",
+        placeholder: "id",
+        param: "id",
         optional: true,
+        alias: "paramsOrIdOrSignal",
       },
     ],
     fields: [],
@@ -6816,9 +6823,10 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     dotPath: "gamma.series",
     positional: [
       {
-        placeholder: "paramsOrIdOrSignal",
-        param: "paramsOrIdOrSignal",
+        placeholder: "id",
+        param: "id",
         optional: true,
+        alias: "paramsOrIdOrSignal",
       },
     ],
     fields: [],
@@ -6831,9 +6839,10 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     dotPath: "gamma.tags",
     positional: [
       {
-        placeholder: "paramsOrIdOrSignal",
-        param: "paramsOrIdOrSignal",
+        placeholder: "id",
+        param: "id",
         optional: true,
+        alias: "paramsOrIdOrSignal",
       },
     ],
     fields: [],
@@ -9198,9 +9207,10 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     dotPath: "v1.batches",
     positional: [
       {
-        placeholder: "paramsOrIdOrSignal",
-        param: "paramsOrIdOrSignal",
+        placeholder: "id",
+        param: "id",
         optional: true,
+        alias: "paramsOrIdOrSignal",
       },
     ],
     fields: [],
@@ -9307,9 +9317,10 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     dotPath: "managementApi.v1.collections",
     positional: [
       {
-        placeholder: "paramsOrIdOrSignal",
-        param: "paramsOrIdOrSignal",
+        placeholder: "id",
+        param: "id",
         optional: true,
+        alias: "paramsOrIdOrSignal",
       },
     ],
     fields: [],
@@ -9346,9 +9357,10 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     positional: [
       { placeholder: "collectionId", param: "collectionId", optional: false },
       {
-        placeholder: "paramsOrFileId",
-        param: "paramsOrFileId",
+        placeholder: "fileId",
+        param: "fileId",
         optional: true,
+        alias: "paramsOrFileId",
       },
     ],
     fields: [],
@@ -9405,9 +9417,10 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     dotPath: "v1.customVoices",
     positional: [
       {
-        placeholder: "paramsOrVoiceIdOrSignal",
-        param: "paramsOrVoiceIdOrSignal",
+        placeholder: "voiceId",
+        param: "voiceId",
         optional: true,
+        alias: "paramsOrVoiceIdOrSignal",
       },
     ],
     fields: [],
@@ -9447,9 +9460,10 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     dotPath: "v1.files",
     positional: [
       {
-        placeholder: "paramsOrFileIdOrSignal",
-        param: "paramsOrFileIdOrSignal",
+        placeholder: "fileId",
+        param: "fileId",
         optional: true,
+        alias: "paramsOrFileIdOrSignal",
       },
     ],
     fields: [],
@@ -9489,9 +9503,10 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     dotPath: "v1.imageGenerationModels",
     positional: [
       {
-        placeholder: "modelIdOrSignal",
-        param: "modelIdOrSignal",
+        placeholder: "modelId",
+        param: "modelId",
         optional: true,
+        alias: "modelIdOrSignal",
       },
     ],
     fields: [],
@@ -9515,9 +9530,10 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     dotPath: "v1.languageModels",
     positional: [
       {
-        placeholder: "modelIdOrSignal",
-        param: "modelIdOrSignal",
+        placeholder: "modelId",
+        param: "modelId",
         optional: true,
+        alias: "modelIdOrSignal",
       },
     ],
     fields: [],
@@ -9530,9 +9546,10 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     dotPath: "v1.models",
     positional: [
       {
-        placeholder: "modelIdOrSignal",
-        param: "modelIdOrSignal",
+        placeholder: "modelId",
+        param: "modelId",
         optional: true,
+        alias: "modelIdOrSignal",
       },
     ],
     fields: [],
@@ -9563,9 +9580,10 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     dotPath: "v1.videoGenerationModels",
     positional: [
       {
-        placeholder: "modelIdOrSignal",
-        param: "modelIdOrSignal",
+        placeholder: "modelId",
+        param: "modelId",
         optional: true,
+        alias: "modelIdOrSignal",
       },
     ],
     fields: [],

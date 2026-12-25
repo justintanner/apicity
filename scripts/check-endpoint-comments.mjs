@@ -17,6 +17,7 @@ import {
   PROVIDERS,
   TSV_ONLY_PROVIDERS,
 } from "./lib/endpoint-walk.mjs";
+import { isInternalOverloadName, urlPlaceholders } from "./lib/call-shapes.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -183,6 +184,17 @@ export function validateCatalogTsv(tsvText, providers = []) {
   return errors;
 }
 
+/**
+ * Return any `{placeholder}` names in a comment URL that look like internal
+ * TypeScript overload parameters (`idOrOpts`, `paramsOrIdOrSignal`, etc.).
+ *
+ * @param {string} url
+ * @returns {string[]}
+ */
+export function findInternalOverloadPlaceholders(url) {
+  return urlPlaceholders(url).filter(isInternalOverloadName);
+}
+
 function parseArgs(argv) {
   const options = {
     providers: new Set(),
@@ -339,6 +351,12 @@ async function main() {
     if (ep.fullUrl && ep.fullUrl !== "?" && commentUrl !== ep.fullUrl) {
       errors.push(
         `${relFile}: ${label}: comment URL ${commentUrl} does not match code-derived ${ep.fullUrl}`
+      );
+    }
+    const badPlaceholders = findInternalOverloadPlaceholders(commentUrl);
+    if (badPlaceholders.length > 0) {
+      errors.push(
+        `${relFile}: ${label}: comment URL ${commentUrl} uses internal overload placeholder(s): ${badPlaceholders.join(", ")}`
       );
     }
     const allow = DOCS_HOSTNAME_ALLOWLIST[ep.provider] ?? [];

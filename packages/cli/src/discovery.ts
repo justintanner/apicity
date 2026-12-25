@@ -384,6 +384,12 @@ function describeText(description: EndpointDescription): string {
     ...(description.dataParams
       ? [`dataParams:    ${description.dataParams.join(", ")}`]
       : []),
+    ...(description.callShape?.arguments ?? []).flatMap((arg) => {
+      const slots = arg.type === "file" ? [""] : (arg.files ?? []);
+      return slots.map(
+        (suffix) => `file:          ${arg.param}${suffix} = {"$file":"<path>"}`
+      );
+    }),
     ...(description.callShape?.body === "none" && !description.dataParams
       ? ["body:          none"]
       : []),

@@ -379,6 +379,8 @@ function matchesArgumentType(
 }
 
 export interface NormalizeRequestOptions {
+  /** CLI parsing checks local file references before binding actual Blobs. */
+  allowFileReferences?: boolean;
   /** Appended to the refusal of a body the endpoint cannot take. */
   noBodyHint?: string;
   /** Positional values given by flag: they decide which parameter is next. */
@@ -454,6 +456,7 @@ export function normalizeRequest(
         hint: `pass ${flag}"${param}" inside --data`,
       });
     }
+    if (argument.type === "file" && options.allowFileReferences) continue;
     if (!matchesArgumentType(argument.type, value)) {
       throw new CliError(
         "usage",

@@ -108,7 +108,7 @@ export const FRONTIER_TYPES = [
     aliases: ["asr", "stt-non-streaming"],
     leaderboardId: "AA-WER v2.2",
     sourceUrl: "https://artificialanalysis.ai/speech-to-text/non-streaming",
-    capturedOn: "2026-12-23",
+    capturedOn: "2026-12-25",
     methodology:
       "Ranks non-streaming speech-to-text models by word error rate (%) across the Artificial Analysis AA-WER v2.2 transcription datasets; lower is better.",
     derived: false,
@@ -143,7 +143,7 @@ export const FRONTIER_TYPES = [
     leaderboardId: "AA-Speech-Arena Provider Voice",
     sourceUrl:
       "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
-    capturedOn: "2026-12-24",
+    capturedOn: "2026-12-25",
     methodology:
       "Ranks text-to-speech models using each provider's own voices, by Elo from blind pairwise user comparisons in the Speech Arena.",
     derived: false,
@@ -160,7 +160,7 @@ export const FRONTIER_TYPES = [
     leaderboardId: "AA-Speech-Arena Controlled Voice",
     sourceUrl:
       "https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice",
-    capturedOn: "2026-12-23",
+    capturedOn: "2026-12-25",
     methodology:
       "Ranks voice cloning models on speaking from a controlled reference voice, by Elo from blind pairwise user comparisons in the Speech Arena.",
     derived: false,
@@ -2253,7 +2253,7 @@ export const FRONTIER = {
   stt: {
     leaderboardId: "AA-WER v2.2",
     sourceUrl: "https://artificialanalysis.ai/speech-to-text/non-streaming",
-    capturedOn: "2026-12-23",
+    capturedOn: "2026-12-25",
     methodology:
       "Ranks non-streaming speech-to-text models by word error rate (%) across the Artificial Analysis AA-WER v2.2 transcription datasets; lower is better.",
     metric: {
@@ -2265,6 +2265,13 @@ export const FRONTIER = {
     entries: [
       {
         rank: 1,
+        model: "Seed ASR 2.5",
+        creator: "ByteDance Seed",
+        score: 1.59,
+        endpoints: [],
+      },
+      {
+        rank: 2,
         model: "Fun-Realtime-ASR-preview",
         creator: "Alibaba",
         score: 1.67,
@@ -2279,7 +2286,7 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 2,
+        rank: 3,
         model: "Scribe v3",
         creator: "ElevenLabs",
         score: 1.87,
@@ -2292,28 +2299,28 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 3,
+        rank: 4,
         model: "MAI-Transcribe-2.5",
         creator: "Microsoft AI",
         score: 1.88,
         endpoints: [],
       },
       {
-        rank: 4,
+        rank: 5,
         model: "Xing Audio ASR",
         creator: "China Telecom AI",
         score: 1.93,
         endpoints: [],
       },
       {
-        rank: 5,
+        rank: 6,
         model: "Mistral Voxtral Small Transcribe 3.1",
         creator: "Mistral",
         score: 1.96,
         endpoints: [],
       },
       {
-        rank: 6,
+        rank: 7,
         model: "MAI-Transcribe-2",
         creator: "Microsoft AI",
         score: 1.97,
@@ -2326,21 +2333,21 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 7,
+        rank: 8,
         model: "Zoom Scribe V2.1 Pro",
         creator: "Zoom",
         score: 1.98,
         endpoints: [],
       },
       {
-        rank: 8,
+        rank: 9,
         model: "Mistral Voxtral Mini Transcribe 3.1",
         creator: "Mistral",
         score: 1.98,
         endpoints: [],
       },
       {
-        rank: 9,
+        rank: 10,
         model: "Scribe v2",
         creator: "ElevenLabs",
         score: 2.11,
@@ -2354,21 +2361,6 @@ export const FRONTIER = {
             provider: "fal",
             dotPath: "falAi.elevenlabs.speechToText.scribeV2",
             pricingKey: "fal-ai/elevenlabs/speech-to-text/scribe-v2",
-          },
-        ],
-      },
-      {
-        rank: 10,
-        model: "Gemini Transcribe 1",
-        creator: "Google",
-        score: 2.14,
-        endpoints: [
-          {
-            provider: "google",
-            dotPath:
-              "v1.projects.locations.publishers.google.models.generateContent",
-            modelId: "gemini-transcribe-1",
-            note: 'Vertex regional generateContent on multi-region location "us" or "eu" only (routed to aiplatform.{us,eu}.rep.googleapis.com; locations/global and single regions return 404). Accepts x-goog-api-key or OAuth2 Bearer. Lists at $1.25/1M audio input tokens (~25 tok/s) and $7.50/1M text output tokens (actual counts in usageMetadata).',
           },
         ],
       },
@@ -2506,7 +2498,7 @@ export const FRONTIER = {
     leaderboardId: "AA-Speech-Arena Provider Voice",
     sourceUrl:
       "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
-    capturedOn: "2026-12-24",
+    capturedOn: "2026-12-25",
     methodology:
       "Ranks text-to-speech models using each provider's own voices, by Elo from blind pairwise user comparisons in the Speech Arena.",
     metric: {
@@ -2519,8 +2511,8 @@ export const FRONTIER = {
         rank: 1,
         model: "Qwen-Audio-3.1-TTS-Plus",
         creator: "Alibaba",
-        score: 1365,
-        elo: 1365,
+        score: 1360,
+        elo: 1360,
         endpoints: [
           {
             provider: "alibaba",
@@ -2537,10 +2529,33 @@ export const FRONTIER = {
       },
       {
         rank: 2,
+        model: "Mistral Voxtral 3.1 TTS",
+        creator: "Mistral",
+        score: 1348,
+        elo: 1348,
+        endpoints: [],
+      },
+      {
+        rank: 3,
+        model: "Fish Audio S3 Pro",
+        creator: "Fish Audio",
+        score: 1344,
+        elo: 1344,
+        endpoints: [
+          {
+            provider: "machgen",
+            dotPath: "api.v0.generate",
+            modelId: "Fish-S3-Pro",
+            note: "task_type T2S with audio_config.voice_id from the account's Fish Audio voice library (premade voices such as 933563129e564b19a115bedd57b7406a); T2D takes up to 20 audio_config.turns across up to 10 voices. Billed per UTF-8 byte of the spoken text (T2D prepends <|speaker:N|> lines).",
+          },
+        ],
+      },
+      {
+        rank: 4,
         model: "Eleven v4 Turbo",
         creator: "ElevenLabs",
-        score: 1347,
-        elo: 1347,
+        score: 1344,
+        elo: 1344,
         endpoints: [
           {
             provider: "fal",
@@ -2565,11 +2580,11 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 3,
+        rank: 5,
         model: "Eleven v4",
         creator: "ElevenLabs",
-        score: 1345,
-        elo: 1345,
+        score: 1342,
+        elo: 1342,
         endpoints: [
           {
             provider: "fal",
@@ -2600,46 +2615,31 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 4,
-        model: "Mistral Voxtral 3.1 TTS",
-        creator: "Mistral",
-        score: 1344,
-        elo: 1344,
-        endpoints: [],
-      },
-      {
-        rank: 5,
-        model: "Fish Audio S3 Pro",
-        creator: "Fish Audio",
-        score: 1340,
-        elo: 1340,
-        endpoints: [
-          {
-            provider: "machgen",
-            dotPath: "api.v0.generate",
-            modelId: "Fish-S3-Pro",
-            note: "task_type T2S with audio_config.voice_id from the account's Fish Audio voice library (premade voices such as 933563129e564b19a115bedd57b7406a); T2D takes up to 20 audio_config.turns across up to 10 voices. Billed per UTF-8 byte of the spoken text (T2D prepends <|speaker:N|> lines).",
-          },
-        ],
-      },
-      {
         rank: 6,
         model: "MOSS-TTS-2.0-Pro-Preview",
         creator: "MOSS AI",
-        score: 1311,
-        elo: 1311,
+        score: 1309,
+        elo: 1309,
         endpoints: [],
       },
       {
         rank: 7,
         model: "StepAudio 3 TTS",
         creator: "StepFun",
-        score: 1308,
-        elo: 1308,
+        score: 1309,
+        elo: 1309,
         endpoints: [],
       },
       {
         rank: 8,
+        model: "Lightning V3.1 Pro (Oct 2026)",
+        creator: "Smallest.ai",
+        score: 1301,
+        elo: 1301,
+        endpoints: [],
+      },
+      {
+        rank: 9,
         model: "Simba 3.5",
         creator: "SpeechifyAI",
         score: 1300,
@@ -2647,19 +2647,11 @@ export const FRONTIER = {
         endpoints: [],
       },
       {
-        rank: 9,
-        model: "Lightning V3.1 Pro (Oct 2026)",
-        creator: "Smallest.ai",
-        score: 1299,
-        elo: 1299,
-        endpoints: [],
-      },
-      {
         rank: 10,
         model: "Sonic 3.6",
         creator: "Cartesia",
-        score: 1298,
-        elo: 1298,
+        score: 1297,
+        elo: 1297,
         endpoints: [],
       },
     ],
@@ -2668,7 +2660,7 @@ export const FRONTIER = {
     leaderboardId: "AA-Speech-Arena Controlled Voice",
     sourceUrl:
       "https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice",
-    capturedOn: "2026-12-23",
+    capturedOn: "2026-12-25",
     methodology:
       "Ranks voice cloning models on speaking from a controlled reference voice, by Elo from blind pairwise user comparisons in the Speech Arena.",
     metric: {
@@ -2681,24 +2673,24 @@ export const FRONTIER = {
         rank: 1,
         model: "QwenAudio4-TTS-Preview",
         creator: "Alibaba",
-        score: 1263,
-        elo: 1263,
+        score: 1265,
+        elo: 1265,
         endpoints: [],
       },
       {
         rank: 2,
         model: "MOSS-TTS-2.0-Pro-Preview",
         creator: "MOSS AI",
-        score: 1248,
-        elo: 1248,
+        score: 1245,
+        elo: 1245,
         endpoints: [],
       },
       {
         rank: 3,
         model: "Qwen-Audio-3.1-TTS-Flash",
         creator: "Alibaba",
-        score: 1223,
-        elo: 1223,
+        score: 1221,
+        elo: 1221,
         endpoints: [
           {
             provider: "alibaba",
@@ -2710,10 +2702,18 @@ export const FRONTIER = {
       },
       {
         rank: 4,
+        model: "Seed TTS 3.0",
+        creator: "ByteDance Seed",
+        score: 1215,
+        elo: 1215,
+        endpoints: [],
+      },
+      {
+        rank: 5,
         model: "Qwen-Audio-3.1-TTS-Plus",
         creator: "Alibaba",
-        score: 1217,
-        elo: 1217,
+        score: 1214,
+        elo: 1214,
         endpoints: [
           {
             provider: "alibaba",
@@ -2724,19 +2724,11 @@ export const FRONTIER = {
         ],
       },
       {
-        rank: 5,
-        model: "Seed TTS 3.0",
-        creator: "ByteDance Seed",
-        score: 1215,
-        elo: 1215,
-        endpoints: [],
-      },
-      {
         rank: 6,
         model: "HeyGen Voice",
         creator: "HeyGen",
-        score: 1189,
-        elo: 1189,
+        score: 1190,
+        elo: 1190,
         endpoints: [
           {
             provider: "fal",
@@ -2756,8 +2748,8 @@ export const FRONTIER = {
         rank: 7,
         model: "HeyGen Voice Turbo",
         creator: "HeyGen",
-        score: 1189,
-        elo: 1189,
+        score: 1188,
+        elo: 1188,
         endpoints: [
           {
             provider: "fal",
@@ -2785,16 +2777,16 @@ export const FRONTIER = {
         rank: 9,
         model: "Fish Audio S3 Pro",
         creator: "Fish Audio",
-        score: 1175,
-        elo: 1175,
+        score: 1172,
+        elo: 1172,
         endpoints: [],
       },
       {
         rank: 10,
         model: "Mistral Voxtral 3.1 TTS",
         creator: "Mistral",
-        score: 1168,
-        elo: 1168,
+        score: 1164,
+        elo: 1164,
         endpoints: [],
       },
     ],

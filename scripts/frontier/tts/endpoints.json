@@ -12,6 +12,15 @@
       "pricingKey": "alibaba/qwen-audio-3.1-tts/plus"
     }
   ],
+  "Mistral Voxtral 3.1 TTS": [],
+  "Fish Audio S3 Pro": [
+    {
+      "provider": "machgen",
+      "dotPath": "api.v0.generate",
+      "modelId": "Fish-S3-Pro",
+      "note": "task_type T2S with audio_config.voice_id from the account's Fish Audio voice library (premade voices such as 933563129e564b19a115bedd57b7406a); T2D takes up to 20 audio_config.turns across up to 10 voices. Billed per UTF-8 byte of the spoken text (T2D prepends <|speaker:N|> lines)."
+    }
+  ],
   "Eleven v4 Turbo": [
     {
       "provider": "fal",
@@ -62,18 +71,9 @@
       "pricingKey": "elevenlabs/eleven-v4"
     }
   ],
-  "Mistral Voxtral 3.1 TTS": [],
-  "Fish Audio S3 Pro": [
-    {
-      "provider": "machgen",
-      "dotPath": "api.v0.generate",
-      "modelId": "Fish-S3-Pro",
-      "note": "task_type T2S with audio_config.voice_id from the account's Fish Audio voice library (premade voices such as 933563129e564b19a115bedd57b7406a); T2D takes up to 20 audio_config.turns across up to 10 voices. Billed per UTF-8 byte of the spoken text (T2D prepends <|speaker:N|> lines)."
-    }
-  ],
   "MOSS-TTS-2.0-Pro-Preview": [],
   "StepAudio 3 TTS": [],
-  "Simba 3.5": [],
   "Lightning V3.1 Pro (Oct 2026)": [],
+  "Simba 3.5": [],
   "Sonic 3.6": []
 }

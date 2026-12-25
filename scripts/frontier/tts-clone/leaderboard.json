@@ -1,50 +1,50 @@
 {
   "leaderboardId": "AA-Speech-Arena Controlled Voice",
   "sourceUrl": "https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice",
-  "capturedOn": "2026-12-23",
+  "capturedOn": "2026-12-25",
   "methodology": "Ranks voice cloning models on speaking from a controlled reference voice, by Elo from blind pairwise user comparisons in the Speech Arena.",
   "entries": [
     {
       "rank": 1,
       "model": "QwenAudio4-TTS-Preview",
       "creator": "Alibaba",
-      "elo": 1263
+      "elo": 1265
     },
     {
       "rank": 2,
       "model": "MOSS-TTS-2.0-Pro-Preview",
       "creator": "MOSS AI",
-      "elo": 1248
+      "elo": 1245
     },
     {
       "rank": 3,
       "model": "Qwen-Audio-3.1-TTS-Flash",
       "creator": "Alibaba",
-      "elo": 1223
+      "elo": 1221
     },
     {
       "rank": 4,
-      "model": "Qwen-Audio-3.1-TTS-Plus",
-      "creator": "Alibaba",
-      "elo": 1217
-    },
-    {
-      "rank": 5,
       "model": "Seed TTS 3.0",
       "creator": "ByteDance Seed",
       "elo": 1215
     },
     {
+      "rank": 5,
+      "model": "Qwen-Audio-3.1-TTS-Plus",
+      "creator": "Alibaba",
+      "elo": 1214
+    },
+    {
       "rank": 6,
       "model": "HeyGen Voice",
       "creator": "HeyGen",
-      "elo": 1189
+      "elo": 1190
     },
     {
       "rank": 7,
       "model": "HeyGen Voice Turbo",
       "creator": "HeyGen",
-      "elo": 1189
+      "elo": 1188
     },
     {
       "rank": 8,
@@ -56,13 +56,13 @@
       "rank": 9,
       "model": "Fish Audio S3 Pro",
       "creator": "Fish Audio",
-      "elo": 1175
+      "elo": 1172
     },
     {
       "rank": 10,
       "model": "Mistral Voxtral 3.1 TTS",
       "creator": "Mistral",
-      "elo": 1168
+      "elo": 1164
     }
   ]
 }

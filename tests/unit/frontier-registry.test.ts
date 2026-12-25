@@ -230,38 +230,38 @@ const R2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
 const I2V_UNMAPPED = ["Bach 1.0 Pro", "Utopai X"];
 
 const TTS_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Qwen-Audio-3.1-TTS-Plus", "Alibaba", 1365],
-  [2, "Eleven v4 Turbo", "ElevenLabs", 1347],
-  [3, "Eleven v4", "ElevenLabs", 1345],
-  [4, "Mistral Voxtral 3.1 TTS", "Mistral", 1344],
-  [5, "Fish Audio S3 Pro", "Fish Audio", 1340],
-  [6, "MOSS-TTS-2.0-Pro-Preview", "MOSS AI", 1311],
-  [7, "StepAudio 3 TTS", "StepFun", 1308],
-  [8, "Simba 3.5", "SpeechifyAI", 1300],
-  [9, "Lightning V3.1 Pro (Oct 2026)", "Smallest.ai", 1299],
-  [10, "Sonic 3.6", "Cartesia", 1298],
+  [1, "Qwen-Audio-3.1-TTS-Plus", "Alibaba", 1360],
+  [2, "Mistral Voxtral 3.1 TTS", "Mistral", 1348],
+  [3, "Fish Audio S3 Pro", "Fish Audio", 1344],
+  [4, "Eleven v4 Turbo", "ElevenLabs", 1344],
+  [5, "Eleven v4", "ElevenLabs", 1342],
+  [6, "MOSS-TTS-2.0-Pro-Preview", "MOSS AI", 1309],
+  [7, "StepAudio 3 TTS", "StepFun", 1309],
+  [8, "Lightning V3.1 Pro (Oct 2026)", "Smallest.ai", 1301],
+  [9, "Simba 3.5", "SpeechifyAI", 1300],
+  [10, "Sonic 3.6", "Cartesia", 1297],
 ];
 const TTS_UNMAPPED = [
   "Mistral Voxtral 3.1 TTS",
   "MOSS-TTS-2.0-Pro-Preview",
   "StepAudio 3 TTS",
-  "Simba 3.5",
   "Lightning V3.1 Pro (Oct 2026)",
+  "Simba 3.5",
   "Sonic 3.6",
 ];
 
 const TTS_CLONE_SEED: ReadonlyArray<readonly [number, string, string, number]> =
   [
-    [1, "QwenAudio4-TTS-Preview", "Alibaba", 1263],
-    [2, "MOSS-TTS-2.0-Pro-Preview", "MOSS AI", 1248],
-    [3, "Qwen-Audio-3.1-TTS-Flash", "Alibaba", 1223],
-    [4, "Qwen-Audio-3.1-TTS-Plus", "Alibaba", 1217],
-    [5, "Seed TTS 3.0", "ByteDance Seed", 1215],
-    [6, "HeyGen Voice", "HeyGen", 1189],
-    [7, "HeyGen Voice Turbo", "HeyGen", 1189],
+    [1, "QwenAudio4-TTS-Preview", "Alibaba", 1265],
+    [2, "MOSS-TTS-2.0-Pro-Preview", "MOSS AI", 1245],
+    [3, "Qwen-Audio-3.1-TTS-Flash", "Alibaba", 1221],
+    [4, "Seed TTS 3.0", "ByteDance Seed", 1215],
+    [5, "Qwen-Audio-3.1-TTS-Plus", "Alibaba", 1214],
+    [6, "HeyGen Voice", "HeyGen", 1190],
+    [7, "HeyGen Voice Turbo", "HeyGen", 1188],
     [8, "Simba 3.5", "SpeechifyAI", 1184],
-    [9, "Fish Audio S3 Pro", "Fish Audio", 1175],
-    [10, "Mistral Voxtral 3.1 TTS", "Mistral", 1168],
+    [9, "Fish Audio S3 Pro", "Fish Audio", 1172],
+    [10, "Mistral Voxtral 3.1 TTS", "Mistral", 1164],
   ];
 const TTS_CLONE_UNMAPPED = [
   "QwenAudio4-TTS-Preview",
@@ -305,18 +305,19 @@ const MUSIC_INSTRUMENTAL_SEED: ReadonlyArray<
 const MUSIC_INSTRUMENTAL_UNMAPPED = ["Mureka V9.6"];
 
 const STT_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
-  [1, "Fun-Realtime-ASR-preview", "Alibaba", 1.67],
-  [2, "Scribe v3", "ElevenLabs", 1.87],
-  [3, "MAI-Transcribe-2.5", "Microsoft AI", 1.88],
-  [4, "Xing Audio ASR", "China Telecom AI", 1.93],
-  [5, "Mistral Voxtral Small Transcribe 3.1", "Mistral", 1.96],
-  [6, "MAI-Transcribe-2", "Microsoft AI", 1.97],
-  [7, "Zoom Scribe V2.1 Pro", "Zoom", 1.98],
-  [8, "Mistral Voxtral Mini Transcribe 3.1", "Mistral", 1.98],
-  [9, "Scribe v2", "ElevenLabs", 2.11],
-  [10, "Gemini Transcribe 1", "Google", 2.14],
+  [1, "Seed ASR 2.5", "ByteDance Seed", 1.59],
+  [2, "Fun-Realtime-ASR-preview", "Alibaba", 1.67],
+  [3, "Scribe v3", "ElevenLabs", 1.87],
+  [4, "MAI-Transcribe-2.5", "Microsoft AI", 1.88],
+  [5, "Xing Audio ASR", "China Telecom AI", 1.93],
+  [6, "Mistral Voxtral Small Transcribe 3.1", "Mistral", 1.96],
+  [7, "MAI-Transcribe-2", "Microsoft AI", 1.97],
+  [8, "Zoom Scribe V2.1 Pro", "Zoom", 1.98],
+  [9, "Mistral Voxtral Mini Transcribe 3.1", "Mistral", 1.98],
+  [10, "Scribe v2", "ElevenLabs", 2.11],
 ];
 const STT_UNMAPPED = [
+  "Seed ASR 2.5",
   "MAI-Transcribe-2.5",
   "Xing Audio ASR",
   "Mistral Voxtral Small Transcribe 3.1",
@@ -2578,8 +2579,8 @@ describe("frontier speech snapshots", () => {
 
   it("pins the tts and tts-clone top-10 snapshots and unmapped models", () => {
     expect(structuralProblems()).toEqual([]);
-    expect(tts.snapshot.capturedOn).toBe("2026-12-24");
-    expect(ttsClone.snapshot.capturedOn).toBe("2026-12-23");
+    expect(tts.snapshot.capturedOn).toBe("2026-12-25");
+    expect(ttsClone.snapshot.capturedOn).toBe("2026-12-25");
     expect(
       tts.snapshot.entries.map((entry) => [
         entry.rank,
@@ -3640,7 +3641,7 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
 
   it("pins the stt, stt-streaming, and s2s top-10 snapshots, score directions, and unmapped models", () => {
     expect(structuralProblems()).toEqual([]);
-    expect(stt.snapshot.capturedOn).toBe("2026-12-23");
+    expect(stt.snapshot.capturedOn).toBe("2026-12-25");
     expect(sttStreaming.snapshot.capturedOn).toBe("2026-12-23");
     expect(s2s.snapshot.capturedOn).toBe("2026-12-24");
     expect(stt.snapshot.leaderboardId).toBe("AA-WER v2.2");
@@ -3700,6 +3701,7 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
         .filter(([, list]) => list.length === 0)
         .map(([model]) => model);
     expect(unmappedOf(stt.endpointMap)).toEqual(STT_UNMAPPED);
+    expect(stt.endpointMap["Gemini Transcribe 1"]).toBeUndefined();
     expect(unmappedOf(sttStreaming.endpointMap)).toEqual(
       STT_STREAMING_UNMAPPED
     );
@@ -4396,7 +4398,7 @@ describe("frontier generated registry", () => {
     }
     // WER and index boards carry score only, with elo absent.
     const expectedNonEloCapturedOn = {
-      stt: "2026-12-23",
+      stt: "2026-12-25",
       "stt-streaming": "2026-12-23",
       s2s: "2026-12-24",
     } as const;
@@ -4413,7 +4415,7 @@ describe("frontier generated registry", () => {
     expect(frontier("stt")).toMatchObject([
       {
         type: "stt",
-        rank: 1,
+        rank: 2,
         model: "Fun-Realtime-ASR-preview",
         score: 1.67,
         provider: "alibaba",
@@ -4423,7 +4425,7 @@ describe("frontier generated registry", () => {
       },
       {
         type: "stt",
-        rank: 2,
+        rank: 3,
         model: "Scribe v3",
         score: 1.87,
         provider: "elevenlabs",
@@ -4432,7 +4434,7 @@ describe("frontier generated registry", () => {
       },
       {
         type: "stt",
-        rank: 6,
+        rank: 7,
         model: "MAI-Transcribe-2",
         score: 1.97,
         provider: "fal",
@@ -4440,7 +4442,7 @@ describe("frontier generated registry", () => {
       },
       {
         type: "stt",
-        rank: 9,
+        rank: 10,
         model: "Scribe v2",
         score: 2.11,
         provider: "elevenlabs",
@@ -4449,21 +4451,11 @@ describe("frontier generated registry", () => {
       },
       {
         type: "stt",
-        rank: 9,
+        rank: 10,
         model: "Scribe v2",
         score: 2.11,
         provider: "fal",
         dotPath: "falAi.elevenlabs.speechToText.scribeV2",
-      },
-      {
-        type: "stt",
-        rank: 10,
-        model: "Gemini Transcribe 1",
-        score: 2.14,
-        provider: "google",
-        dotPath:
-          "v1.projects.locations.publishers.google.models.generateContent",
-        modelId: "gemini-transcribe-1",
       },
     ]);
     expect(frontier("stt-streaming")).toMatchObject([
@@ -4658,7 +4650,7 @@ describe("frontier generated registry", () => {
       doc.indexOf("## text-to-speech (`tts`)")
     );
     expect(sttSection).toContain(
-      "[AA-WER v2.2](https://artificialanalysis.ai/speech-to-text/non-streaming),\ncaptured 2026-12-23"
+      "[AA-WER v2.2](https://artificialanalysis.ai/speech-to-text/non-streaming),\ncaptured 2026-12-25"
     );
     expect(sttSection).toContain(
       "[AA-WER Streaming](https://artificialanalysis.ai/speech-to-text/streaming),\ncaptured 2026-12-23"
@@ -4666,6 +4658,10 @@ describe("frontier generated registry", () => {
     expect(sttSection).toMatch(
       /\| Rank \| Model +\| Creator +\| WER \(%\) \| Price +\| apicity endpoints +\|/
     );
+    expect(sttSection).toMatch(
+      /\| 1 +\| Seed ASR 2\.5 +\| ByteDance Seed +\| 1\.59% +\| - +\| not yet in apicity +\|/
+    );
+    expect(sttSection).not.toContain("Gemini Transcribe 1");
     expect(sttSection).toContain("1.67%");
     expect(sttSection).toContain("1.96%");
     expect(sttSection).toContain("1.98%");
@@ -4712,8 +4708,8 @@ describe("frontier generated registry", () => {
       doc.indexOf("## speech-to-speech (`s2s`)")
     );
     expect(ttsSection).not.toContain("no data yet");
-    expect(ttsSection).toContain("provider-voice),\ncaptured 2026-12-24");
-    expect(ttsSection).toContain("controlled-voice),\ncaptured 2026-12-23");
+    expect(ttsSection).toContain("provider-voice),\ncaptured 2026-12-25");
+    expect(ttsSection).toContain("controlled-voice),\ncaptured 2026-12-25");
     expect(ttsSection).toContain("fal `elevenlabs.tts.elevenV4Turbo`");
     expect(ttsSection).toContain("elevenlabs `eleven_v4_turbo`");
     expect(ttsSection).toContain("wavespeed `api.v3.elevenlabs.elevenV4Turbo`");

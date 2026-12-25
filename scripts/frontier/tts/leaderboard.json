@@ -1,68 +1,68 @@
 {
   "leaderboardId": "AA-Speech-Arena Provider Voice",
   "sourceUrl": "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
-  "capturedOn": "2026-12-24",
+  "capturedOn": "2026-12-25",
   "methodology": "Ranks text-to-speech models using each provider's own voices, by Elo from blind pairwise user comparisons in the Speech Arena.",
   "entries": [
     {
       "rank": 1,
       "model": "Qwen-Audio-3.1-TTS-Plus",
       "creator": "Alibaba",
-      "elo": 1365
+      "elo": 1360
     },
     {
       "rank": 2,
-      "model": "Eleven v4 Turbo",
-      "creator": "ElevenLabs",
-      "elo": 1347
+      "model": "Mistral Voxtral 3.1 TTS",
+      "creator": "Mistral",
+      "elo": 1348
     },
     {
       "rank": 3,
-      "model": "Eleven v4",
-      "creator": "ElevenLabs",
-      "elo": 1345
+      "model": "Fish Audio S3 Pro",
+      "creator": "Fish Audio",
+      "elo": 1344
     },
     {
       "rank": 4,
-      "model": "Mistral Voxtral 3.1 TTS",
-      "creator": "Mistral",
+      "model": "Eleven v4 Turbo",
+      "creator": "ElevenLabs",
       "elo": 1344
     },
     {
       "rank": 5,
-      "model": "Fish Audio S3 Pro",
-      "creator": "Fish Audio",
-      "elo": 1340
+      "model": "Eleven v4",
+      "creator": "ElevenLabs",
+      "elo": 1342
     },
     {
       "rank": 6,
       "model": "MOSS-TTS-2.0-Pro-Preview",
       "creator": "MOSS AI",
-      "elo": 1311
+      "elo": 1309
     },
     {
       "rank": 7,
       "model": "StepAudio 3 TTS",
       "creator": "StepFun",
-      "elo": 1308
+      "elo": 1309
     },
     {
       "rank": 8,
+      "model": "Lightning V3.1 Pro (Oct 2026)",
+      "creator": "Smallest.ai",
+      "elo": 1301
+    },
+    {
+      "rank": 9,
       "model": "Simba 3.5",
       "creator": "SpeechifyAI",
       "elo": 1300
     },
     {
-      "rank": 9,
-      "model": "Lightning V3.1 Pro (Oct 2026)",
-      "creator": "Smallest.ai",
-      "elo": 1299
-    },
-    {
       "rank": 10,
       "model": "Sonic 3.6",
       "creator": "Cartesia",
-      "elo": 1298
+      "elo": 1297
     }
   ]
 }

@@ -5,6 +5,7 @@ import {
   createFlow2Api,
   isFlow2ApiErrorBody,
 } from "@apicity/flow2api";
+import type { Flow2ApiGenerationConfig } from "@apicity/flow2api";
 
 interface CapturedRequest {
   url: string;
@@ -786,6 +787,128 @@ describe("flow2api v1.chat.completions", () => {
       }).success
     ).toBe(true);
     expect(schema.safeParse({ messages: [] }).success).toBe(false);
+  });
+});
+
+// The error text the operator's server answered on 2026-12-25, in the
+// envelope each route wraps it in; no generation was run to record it.
+describe("flow2api UNKNOWN_MODEL_KEY hint", () => {
+  const REFUSED =
+    "Generation failed: Flow frontend RPC rejected: rpc=ogiZ0b, " +
+    "code=[5, None, [['type.googleapis.com/google.rpc.ErrorInfo', " +
+    "['UNKNOWN_MODEL_KEY']]]]";
+  const GEMINI = {
+    error: { code: 500, message: REFUSED, status: "INTERNAL" },
+  };
+  const OPENAI = {
+    error: { message: REFUSED, type: "server_error", status_code: 500 },
+  };
+  const contents = [{ parts: [{ text: "a lake" }] }];
+  const generationConfig = {
+    imageConfig: { aspectRatio: "16:9" as const, imageSize: "4K" as const },
+    thinkingConfig: { thinkingLevel: "HIGH" as const },
+  };
+  const messages = [{ role: "user", content: "a lake" }];
+  const HINT =
+    "Google Flow does not know the model key the server picked for " +
+    "model nano-banana-3, thinkingLevel HIGH, imageSize 4K, " +
+    "aspectRatio 16:9. Change one of these before trying again " +
+    "(thinkingLevel first, if set): every try spends a captcha solve.";
+
+  function client(respond: () => Response) {
+    return createFlow2Api({
+      apiKey: "f2a-key",
+      fetch: capture(respond).fetch,
+    });
+  }
+
+  it("names the model, thinkingLevel and imageSize on generateContent", async () => {
+    const error = await rejection(
+      client(() => jsonResponse(GEMINI, 500)).v1beta.models.generateContent(
+        "nano-banana-3",
+        { contents, generationConfig }
+      )
+    );
+    expect(error).toBeInstanceOf(Flow2ApiError);
+    expect(error).toMatchObject({
+      status: 500,
+      body: GEMINI,
+      message: `Flow2API error 500: ${REFUSED}`,
+      hint: HINT,
+    });
+  });
+
+  it("carries the hint on a stream's error event", async () => {
+    const stream = await client(() =>
+      eventStream([event(GEMINI)])
+    ).v1beta.models.streamGenerateContent("nano-banana-3", {
+      contents,
+      generationConfig,
+    });
+    expect(await rejection(collect(stream))).toMatchObject({
+      status: 500,
+      hint: HINT,
+    });
+  });
+
+  it("carries the hint on both chat completion forms", async () => {
+    const req = { model: "nano-banana-3", messages, generationConfig };
+    expect(
+      await rejection(
+        client(() => jsonResponse(OPENAI, 500)).v1.chat.completions(req)
+      )
+    ).toMatchObject({ status: 500, hint: HINT });
+
+    const stream = await client(() =>
+      eventStream([event(OPENAI)])
+    ).v1.chat.completions({ ...req, stream: true });
+    expect(await rejection(collect(stream))).toMatchObject({
+      status: 500,
+      hint: HINT,
+    });
+  });
+
+  it("reads the top-level size and says what was left unset", async () => {
+    const hintFor = async (config?: Flow2ApiGenerationConfig) =>
+      (
+        (await rejection(
+          client(() => jsonResponse(GEMINI, 500)).v1beta.models.generateContent(
+            "omni-1.2-flash",
+            { contents, generationConfig: config }
+          )
+        )) as Flow2ApiError
+      ).hint;
+
+    expect(await hintFor()).toContain(
+      "model omni-1.2-flash, thinkingLevel unset, imageSize unset. "
+    );
+    expect(
+      await hintFor({
+        imageSize: "2K",
+        aspectRatio: "9:16",
+        videoConfig: { durationSeconds: 5 },
+      })
+    ).toContain(
+      "thinkingLevel unset, imageSize 2K, aspectRatio 9:16, durationSeconds 5. "
+    );
+  });
+
+  it("leaves other errors without a hint", async () => {
+    const other = {
+      error: {
+        code: 503,
+        message: "No available token",
+        status: "UNAVAILABLE",
+      },
+    };
+    const error = await rejection(
+      client(() => jsonResponse(other, 503)).v1beta.models.generateContent(
+        "nano-banana-3",
+        { contents, generationConfig }
+      )
+    );
+    expect(error).toMatchObject({ status: 503 });
+    expect((error as Flow2ApiError).hint).toBeUndefined();
   });
 });
 

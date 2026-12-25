@@ -148,7 +148,7 @@ export function classifyError(
   if (status !== undefined) {
     const code = codeForStatus(status);
     return new CliError(code, errorMessage(err), {
-      hint: hintForStatus(status),
+      hint: providerHint(err) ?? hintForStatus(status),
       meta: { status },
       cause: err,
     });
@@ -208,6 +208,13 @@ function hintForStatus(status: number): string | undefined {
   if (status === 404) return "run: apicity describe <provider> <dotPath>";
   if (status === 429) return "slow down, or retry after the provider's window";
   return undefined;
+}
+
+/** The `hint` a provider error carries itself, as `Flow2ApiError` may. */
+function providerHint(err: unknown): string | undefined {
+  if (typeof err !== "object" || err === null) return undefined;
+  const hint = (err as Record<string, unknown>).hint;
+  return typeof hint === "string" ? hint : undefined;
 }
 
 function httpStatus(err: unknown): number | undefined {

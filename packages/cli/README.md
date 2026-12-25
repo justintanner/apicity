@@ -372,6 +372,8 @@ selects the pretty form. Both carry the same data.
 { "ok": false, "error": "…", "code": "…", "hint": "…", "meta": { … } }
 ```
 
+`hint` is present only when the CLI, or the provider error itself, has one.
+
 **The discovery commands answer the same envelope.** `commands`, `describe`
 and `providers` — and the `apicity <provider>` and `--help` forms that reuse
 them — put their result under `data` like every other command (`skill install`,

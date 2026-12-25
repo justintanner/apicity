@@ -9,6 +9,7 @@ import { tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 
+import { callShapeFor } from "../../packages/cli/src/catalog";
 import { runDoctor, type DoctorRow } from "../../packages/cli/src/doctor";
 import { createWriter, type CliWriter } from "../../packages/cli/src/envelope";
 import {
@@ -29,15 +30,20 @@ import {
   type OpInject,
 } from "../../packages/cli/src/one-password";
 import {
+  PROVIDERS,
   polymarketOptionsFromEnv,
   type InstantiatedProvider,
 } from "../../packages/cli/src/providers";
+import { loadTsv } from "../../packages/cli/src/registry";
 import { runSetupCommand } from "../../packages/cli/src/setup";
 import type {
   SubprocessResult,
   SubprocessRunner,
 } from "../../packages/cli/src/subprocess";
-import { installVerboseFetch } from "../../packages/cli/src/verbose";
+import {
+  installVerboseFetch,
+  type FetchHost,
+} from "../../packages/cli/src/verbose";
 import { injectionRequests, renderInjection } from "./cli-one-password-helpers";
 
 // AC-05: credential precedence, the single-provider rule for a call, and the
@@ -872,6 +878,80 @@ describe("no credential value is ever printed", () => {
     }
   });
 
+  it("masks every factory-injected URL credential in the catalog", async () => {
+    const lines: string[] = [];
+    const host: FetchHost = { fetch: async () => new Response(null) };
+    installVerboseFetch((line) => lines.push(line), host);
+
+    for (const row of await loadTsv()) {
+      const injected = callShapeFor(row)?.injected;
+      if (!injected?.length) continue;
+      const url = row.fullUrl.replace(/\{(\w+)\}/g, (_, name: string) =>
+        injected.includes(name) ? SECRET : name === "query" ? "?q=test" : "42"
+      );
+      await host.fetch(url, { method: row.method });
+      expect(lines.at(-1), row.fullUrl).toContain(
+        `[apicity] ${row.method} ${url.replaceAll(SECRET, "***")} → 200`
+      );
+    }
+    expect(lines.length).toBeGreaterThan(0);
+  });
+
+  it.each([
+    ["telegram", "getMe", "", "bot***/getMe"],
+    ["telegram", "getMe", "https://proxy.test/{token}", "POST ***"],
+    ["thesportsdb", "v1.allSports", "", "/***/all_sports.php"],
+    ["thesportsdb", "v1.allSports", "https://proxy.test/sports", "GET ***"],
+  ])(
+    "keeps the %s %s credential out of both CLI streams (base %s)",
+    async (provider, endpoint, base, expected) => {
+      const variable = PROVIDERS[provider].envVar;
+      const key = provider === "telegram" ? "000000:FAKETOKEN" : "FAKEKEY";
+      const cap = capture();
+      const home = sandbox();
+      const requests: string[] = [];
+      vi.stubEnv(variable, key);
+      vi.stubGlobal("fetch", async (input: string) => {
+        requests.push(input);
+        return Response.json({}, { status: 401 });
+      });
+      try {
+        const args = [endpoint, "--verbose", "--json"];
+        if (base) args.push("--base-url", base);
+        const exit = await runEndpoint(provider, args, cap.writer, {
+          env: { HOME: home, [variable]: key },
+          stdoutIsTTY: false,
+        });
+        expect(exit).toBe(3);
+        expect(requests).toHaveLength(1);
+        expect(requests[0]).toContain(key);
+        expect(cap.err[0]).toContain(`${expected} → 401`);
+        expect([...cap.out, ...cap.err].join("\n")).not.toContain(key);
+      } finally {
+        vi.unstubAllGlobals();
+        vi.unstubAllEnvs();
+        rmSync(home, { recursive: true, force: true });
+      }
+    }
+  );
+
+  it("removes signed download credentials only from the logged URL", async () => {
+    const lines: string[] = [];
+    const url = new URL(
+      `https://media.test/file?X-Amz-Signature=${SECRET}&size=large`
+    );
+    const host: FetchHost = {
+      fetch: async (input) => {
+        expect(input).toBe(url);
+        expect(url.searchParams.get("X-Amz-Signature")).toBe(SECRET);
+        return new Response(null);
+      },
+    };
+    installVerboseFetch((line) => lines.push(line), host);
+    await host.fetch(url);
+    expect(lines[0]).toContain("https://media.test/file?size=large → 200");
+  });
+
   it("logs a failed request by error name and restores the original fetch", async () => {
     const lines: string[] = [];
     const original = (): Promise<Response> =>
@@ -882,11 +962,13 @@ describe("no credential value is ever printed", () => {
     const restore = installVerboseFetch((line) => lines.push(line), host);
 
     await expect(
-      host.fetch("https://api.openai.test/v1/embeddings")
+      host.fetch(new Request(`https://api.telegram.org/bot${SECRET}/getMe`))
     ).rejects.toThrow("fetch failed");
     restore();
 
-    expect(lines[0]).toContain("→ TypeError");
+    expect(lines[0]).toContain(
+      "https://api.telegram.org/bot***/getMe → TypeError"
+    );
     expect(host.fetch).toBe(original);
   });
 });

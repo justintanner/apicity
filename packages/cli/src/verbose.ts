@@ -1,3 +1,5 @@
+import { scrubEntry } from "@apicity/har";
+
 /** One `--verbose` line, written to stderr by the caller. */
 export type VerboseLog = (line: string) => void;
 
@@ -11,16 +13,18 @@ export interface FetchHost {
  *
  * The CLI installs this before constructing providers so their default fetch
  * captures the wrapper. Every network factory also accepts an injected fetch.
- * The wrapper reads the method,
- * the URL, the status and the elapsed time and nothing else — never a header,
- * never a body, so a credential cannot reach the log.
+ * Each line shows the method, URL, status or error name, and elapsed time.
+ * HAR rules mask known path credentials and remove signed URL credentials
+ * from the logged copy. Hide the URL entirely for custom bases that carry a
+ * credential. The wrapper never logs headers or bodies.
  *
  * Returns the function that puts the original `fetch` back, which is what
  * keeps the wrapper out of the next test in the same process.
  */
 export function installVerboseFetch(
   log: VerboseLog,
-  host: FetchHost = globalThis as unknown as FetchHost
+  host: FetchHost = globalThis as unknown as FetchHost,
+  { hideUrl = false } = {}
 ): () => void {
   const original = host.fetch;
 
@@ -29,7 +33,9 @@ export function installVerboseFetch(
     init?: Parameters<typeof globalThis.fetch>[1]
   ): Promise<Response> => {
     const method = init?.method ?? requestMethod(input) ?? "GET";
-    const url = requestUrl(input);
+    const url = hideUrl
+      ? "***"
+      : scrubEntry({ request: { url: requestUrl(input) } }).request.url;
     const started = Date.now();
     try {
       const response = await original(input, init);

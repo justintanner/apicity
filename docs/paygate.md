@@ -64,8 +64,8 @@ const task = await gated.post.api.v1.jobs.createTask(payload, { otp });
 Direct KIE VEO calls are gated separately from `createTask`: for
 `kie.veo.post.api.v1.veo.generate` mint with `dotPath: "api.v1.veo.generate"`,
 for `kie.veo.post.api.v1.veo.extend` use `dotPath: "api.v1.veo.extend"`.
-Non-billing endpoints (`gate: "none"`, such as status polls and free helpers)
-stay ungated. Billed endpoints outside `PAID_ENDPOINTS` (`gate: "cli"`) have no
+Status polls and free helpers outside `PAID_ENDPOINTS` stay ungated
+(`gate: "none"`). Billed endpoints outside `PAID_ENDPOINTS` (`gate: "cli"`) have no
 SDK gate when called directly from a provider package, and are gated by the
 `apicity` CLI once armed.
 
@@ -76,8 +76,8 @@ direct VEO calls under `kie.veo.post.api.v1.veo.*`, and xai's image and video
 generation) are listed in `PAID_ENDPOINTS`. The pay gate in front of them is
 **opt-in**:
 
-- **Off by default.** A provider built without `paygate` dispatches a paid
-  call like any other call: it goes upstream, and it bills.
+- **Off by default.** A provider built without `paygate` dispatches a call
+  without checking for an OTP. Normal provider pricing applies.
 - **Armed by a secret.** `paygate: { secret }` at provider construction arms
   it; in the CLI, `--paygate-secret-file` or `APICITY_PAYGATE_SECRET_FILE`
   does. Once armed, the gate is **fail-closed**: every gated call needs a valid
@@ -92,15 +92,18 @@ generation) are listed in `PAID_ENDPOINTS`. The pay gate in front of them is
   without a pay-gate secret is refused with `paygate-not-configured`, never
   silently dropped: whoever passes one believes a gate exists.
 
-Armed or not, `paid: true` in `apicity describe` (and the `paid` column of
-`apicity commands`) is the cue to say that a call bills before making it.
-`paid` follows each endpoint's reviewed billing record (`billing`), plus the
-`PAID_ENDPOINTS` registry, and in the CLI `gated` equals `paid` on every row
-(611 of 1,950). Unbilled rows (`free`, `followup`, and `subscription` outside
-the registry — 1,339 rows) stay ungated (`gate: "none"`). Five unpriced upload
-rows (`x v2.media.upload` and `machgen api.v0.upload`) remain gated because
-their billing records are `unpriced`, so the gate fails closed when a call may
-bill.
+In `apicity describe` and `apicity commands`, `paid` and `gated` cover both
+billed calls and every entry in `PAID_ENDPOINTS`. Check `billing` before
+announcing a charge. KIE documents
+[five voice and Omni operations](cost-coverage.md#what-the-check-changed) as
+free. Operator policy gates these tasks, so `paid` is true even with
+`billing: "free"`. Their `gateReason` explains the per-request OTP requirement
+on an armed host.
+
+Outside the registry, `free`, `followup` and `subscription` rows stay ungated
+(`gate: "none"`). Five upload rows (`x v2.media.upload` and
+`machgen api.v0.upload`) remain gated because their billing records are
+`unpriced`, so the gate fails closed when a call may bill.
 
 ## The CLI gate vs. the SDK gate
 
@@ -110,11 +113,10 @@ gate applies when a host is armed:
 - **`gate: "sdk"`** (the 27 rows in `PAID_ENDPOINTS` across `kie` and `xai`):
   the provider package enforces the gate itself through `withPaidGate`, so both
   CLI calls and direct SDK calls require an OTP.
-- **`gate: "cli"`** (all other 584 paid rows across billed kinds `metered`,
-  `accrual`, and `unpriced`): the CLI enforces the gate through `dispatchGated`
-  immediately before invoking the provider function, keeping provider function
-  signatures unchanged (`direct SDK` calls outside the CLI stay unaffected).
-- **`gate: "none"`** (1,339 unbilled rows): not gated on any host.
+- **`gate: "cli"`** covers other billed rows. The CLI runs `dispatchGated`
+  immediately before calling the provider function. Direct SDK calls stay
+  unchanged.
+- **`gate: "none"`** leaves the call ungated on every host.
 
 What an OTP binds (one provider, method, `dotPath`, and request):
 
@@ -183,8 +185,8 @@ apicity-paygate otp mint \
 
 ## Grants
 
-For **`gate: "cli"`** endpoints (584 rows across 17 billed providers), an
-operator can alternatively mint a time-boxed **provider grant** once per
+For **`gate: "cli"`** endpoints, an operator can mint a time-boxed
+**provider grant** once per
 provider instead of minting an OTP per request. The 27 **`gate: "sdk"`**
 registry endpoints (`kie` and `xai`) never accept a grant and still require a
 per-request OTP checked by the provider package.

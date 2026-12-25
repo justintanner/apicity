@@ -341,6 +341,9 @@ function describeText(description: EndpointDescription): string {
     `gated:         ${description.gated ? "yes" : "no"}`,
     `gate:          ${describeGateText(description.gate)}`,
   ];
+  if (description.gateReason !== undefined) {
+    lines.push(`gateReason:    ${description.gateReason}`);
+  }
   if (description.schema !== undefined) {
     lines.push("", "schema:", JSON.stringify(description.schema, null, 2));
   }

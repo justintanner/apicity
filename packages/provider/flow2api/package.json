@@ -1,6 +1,6 @@
 {
   "name": "@apicity/flow2api",
-  "version": "0.34.1",
+  "version": "0.34.2",
   "description": "Flow2API provider: Gemini-style image and video generation and the model catalog of a self-hosted Flow2API server, which serves Google Flow models.",
   "license": "MIT",
   "repository": {

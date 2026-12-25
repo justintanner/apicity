@@ -21,8 +21,8 @@ describe("fal FLUX 3 first-last-frame-to-video draft", () => {
       await provider.run.blackforestlabs.flux3.firstLastFrameToVideo.draft({
         prompt:
           "The camera moves smoothly from the cat to the man, ending on the final frame.",
-        end_image_url: `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/man.jpg", import.meta.url)).toString("base64")}`,
-        start_image_url: `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/cat1.jpg", import.meta.url)).toString("base64")}`,
+        end_image_url: `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/legacy/2026-12/man.jpg", import.meta.url)).toString("base64")}`,
+        start_image_url: `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)).toString("base64")}`,
         duration: 5,
         generate_audio: false,
       });

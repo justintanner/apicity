@@ -30,7 +30,11 @@ describe("kie bytedance/seedance-2-mini i2v integration", () => {
       });
 
       const imageBlob = new Blob(
-        [readFileSync(resolve(__dirname, "../fixtures/cat1.jpg"))],
+        [
+          readFileSync(
+            resolve(__dirname, "../fixtures/legacy/2026-12/cat1.jpg")
+          ),
+        ],
         { type: "image/jpeg" }
       );
 

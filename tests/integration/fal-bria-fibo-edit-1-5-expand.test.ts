@@ -24,7 +24,14 @@ describe("fal Bria Fibo Edit 1.5 expand", () => {
     // Our own fixture, sent as a data URL. With no prompt the model only
     // extends the image, the endpoint's usual call.
     const image = fs.readFileSync(
-      path.resolve(import.meta.dirname, "..", "fixtures", "cat2.jpg")
+      path.resolve(
+        import.meta.dirname,
+        "..",
+        "fixtures",
+        "legacy",
+        "2026-12",
+        "cat2.jpg"
+      )
     );
     const result = await provider.run.bria.fiboEdit1p5.expand({
       image_url: `data:image/jpeg;base64,${image.toString("base64")}`,

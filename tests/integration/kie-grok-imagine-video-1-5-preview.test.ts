@@ -37,7 +37,11 @@ describe("kie grok-imagine-video-1-5-preview integration", () => {
       });
 
       const blob = new Blob(
-        [readFileSync(resolve(__dirname, "../fixtures", "man.jpg"))],
+        [
+          readFileSync(
+            resolve(__dirname, "../fixtures/legacy/2026-12", "man.jpg")
+          ),
+        ],
         { type: "image/jpeg" }
       );
       const upload = await provider.post.api.fileStreamUpload({
@@ -111,7 +115,11 @@ describe("kie grok-imagine-video-1-5-preview integration", () => {
 
       const upload = await provider.post.api.fileStreamUpload({
         file: new Blob(
-          [readFileSync(resolve(__dirname, "../fixtures", "man.jpg"))],
+          [
+            readFileSync(
+              resolve(__dirname, "../fixtures/legacy/2026-12", "man.jpg")
+            ),
+          ],
           { type: "image/jpeg" }
         ),
         filename: "man.jpg",

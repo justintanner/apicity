@@ -25,7 +25,14 @@ describe("fal Kling 4 reference-to-video", () => {
       timeout: 900000,
     });
     const image = fs.readFileSync(
-      path.resolve(import.meta.dirname, "..", "fixtures", "cat1.jpg")
+      path.resolve(
+        import.meta.dirname,
+        "..",
+        "fixtures",
+        "legacy",
+        "2026-12",
+        "cat1.jpg"
+      )
     );
     const input = {
       prompt: "@Image1 waves once, then holds still.",

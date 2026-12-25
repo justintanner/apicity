@@ -36,8 +36,8 @@ describe("fal FLUX 3 first-last-frame-to-video integration", () => {
     const result =
       await provider.run.blackforestlabs.flux3.firstLastFrameToVideo({
         prompt: "A cat walks across the frame in one continuous shot",
-        start_image_url: imageDataUrl("cat1.jpg"),
-        end_image_url: imageDataUrl("cat2.jpg"),
+        start_image_url: imageDataUrl("legacy/2026-12/cat1.jpg"),
+        end_image_url: imageDataUrl("legacy/2026-12/cat2.jpg"),
         resolution: "720p",
         duration: 5,
         generate_audio: false,

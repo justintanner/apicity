@@ -4,7 +4,9 @@ import { createNunchux } from "@apicity/nunchux";
 import { setupPolly, teardownPolly } from "../harness";
 
 // Read from disk so the replayed request body matches the recorded one.
-const CAT = readFileSync("tests/fixtures/cat1.jpg").toString("base64");
+const CAT = readFileSync("tests/fixtures/legacy/2026-12/cat1.jpg").toString(
+  "base64"
+);
 
 describe("Nunchux Nano Banana 2.1 edit", () => {
   it("edits the cat photo into a 1K JPEG", async () => {

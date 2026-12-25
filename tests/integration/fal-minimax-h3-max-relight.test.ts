@@ -29,7 +29,10 @@ describe("fal MiniMax H3 Max relight", () => {
     // dark studio lit from the upper left) stands in for it.
     const result = await provider.run.minimax.h3Max.relight({
       video_url: fixtureDataUrl("seedance-ref.mp4", "video/mp4"),
-      reference_image_url: fixtureDataUrl("studio-bg.jpg", "image/jpeg"),
+      reference_image_url: fixtureDataUrl(
+        "legacy/2026-12/studio-bg.jpg",
+        "image/jpeg"
+      ),
       resolution: "480P",
       aspect_ratio: "adaptive",
     });

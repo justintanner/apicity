@@ -30,7 +30,7 @@ async function uploadFixture(
   mimeType: string
 ): Promise<string> {
   const blob = new Blob(
-    [readFileSync(resolve(__dirname, "../fixtures", filename))],
+    [readFileSync(resolve(__dirname, "../fixtures/legacy/2026-12", filename))],
     {
       type: mimeType,
     }

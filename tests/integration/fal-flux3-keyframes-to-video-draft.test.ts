@@ -23,11 +23,11 @@ describe("fal FLUX 3 keyframes-to-video draft", () => {
           "The camera moves smoothly from the cat to the man, ending on the final keyframe.",
         keyframes: [
           {
-            image_url: `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/cat1.jpg", import.meta.url)).toString("base64")}`,
+            image_url: `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)).toString("base64")}`,
             frame_index: 0,
           },
           {
-            image_url: `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/man.jpg", import.meta.url)).toString("base64")}`,
+            image_url: `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/legacy/2026-12/man.jpg", import.meta.url)).toString("base64")}`,
             frame_index: 120,
           },
         ],

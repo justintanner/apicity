@@ -30,8 +30,8 @@ describe("fal Vidu Q4 reference-to-video", () => {
       prompt:
         "In the scene of [@reference_image_1], the white cat from [@reference_image_2] sits on the wet sand, blinks, and turns its head toward the waves.",
       reference_image_urls: [
-        fixtureDataUrl("beach.png", "image/png"),
-        fixtureDataUrl("cat2.jpg", "image/jpeg"),
+        fixtureDataUrl("legacy/2026-12/beach.png", "image/png"),
+        fixtureDataUrl("legacy/2026-12/cat2.jpg", "image/jpeg"),
       ],
       duration: 3,
       resolution: "540p",

@@ -30,6 +30,8 @@ describe("fal xai grok-imagine-image v2.0 edit integration", () => {
       import.meta.dirname,
       "..",
       "fixtures",
+      "legacy",
+      "2026-12",
       "cat1.jpg"
     );
     const b64 = fs.readFileSync(fixturePath).toString("base64");

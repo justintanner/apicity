@@ -29,6 +29,8 @@ describe("fal bytedance seedance2p5 us image-to-video integration", () => {
       import.meta.dirname,
       "..",
       "fixtures",
+      "legacy",
+      "2026-12",
       "cat1.jpg"
     );
     const b64 = fs.readFileSync(fixturePath).toString("base64");

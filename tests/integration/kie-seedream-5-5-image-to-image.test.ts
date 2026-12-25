@@ -36,7 +36,11 @@ describe("kie seedream/5-5-image-to-image integration", () => {
       // Our cat1.jpg fixture, uploaded through KIE's file API.
       const upload = await provider.post.api.fileStreamUpload({
         file: new Blob(
-          [readFileSync(resolve(__dirname, "../fixtures/cat1.jpg"))],
+          [
+            readFileSync(
+              resolve(__dirname, "../fixtures/legacy/2026-12/cat1.jpg")
+            ),
+          ],
           { type: "image/jpeg" }
         ),
         filename: "cat1.jpg",

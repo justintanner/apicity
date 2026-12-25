@@ -25,7 +25,7 @@ describe("fal Kandinsky 6.0 Pro image-to-video", () => {
     // cheapest listed point.
     const result = await provider.run.kandinsky6Pro.imageToVideo({
       prompt: "the cat blinks",
-      image_url: `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/cat1.jpg", import.meta.url)).toString("base64")}`,
+      image_url: `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)).toString("base64")}`,
       num_inference_steps: 8,
     });
     expect(result.video.url).toMatch(/^https:\/\//);

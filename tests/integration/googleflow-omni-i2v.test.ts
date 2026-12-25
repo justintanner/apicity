@@ -105,6 +105,8 @@ describe("googleflow omni image-to-video integration", () => {
       import.meta.dirname,
       "..",
       "fixtures",
+      "legacy",
+      "2026-12",
       "cat1.jpg"
     );
     const buffer = fs.readFileSync(fixturePath);

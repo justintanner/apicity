@@ -23,7 +23,14 @@ describe("fal Bria Guided Remove Background", () => {
     });
     // Owned cat2.jpg; prompt reused from fal-bytedance-seedream-v5-pro-layerize.
     const image = fs.readFileSync(
-      path.resolve(import.meta.dirname, "..", "fixtures", "cat2.jpg")
+      path.resolve(
+        import.meta.dirname,
+        "..",
+        "fixtures",
+        "legacy",
+        "2026-12",
+        "cat2.jpg"
+      )
     );
     const result = await provider.run.bria.guidedRemoveBackground({
       image_url: `data:image/jpeg;base64,${image.toString("base64")}`,

@@ -18,7 +18,9 @@ describe("fal FLUX 3.1 Image (Quality) edit-image", () => {
       apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
       timeout: 900000,
     });
-    const cat = readFileSync(new URL("../fixtures/cat1.jpg", import.meta.url));
+    const cat = readFileSync(
+      new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)
+    );
     const result = await provider.run.blackforestlabs.flux3p1.editImage({
       prompt: "Add a small red bow tie to the cat.",
       image_urls: [`data:image/jpeg;base64,${cat.toString("base64")}`],

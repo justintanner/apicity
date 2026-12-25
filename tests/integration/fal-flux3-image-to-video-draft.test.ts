@@ -19,7 +19,7 @@ describe("fal FLUX 3 image-to-video draft", () => {
     });
     const result = await provider.run.blackforestlabs.flux3.imageToVideo.draft({
       prompt: "The cat blinks slowly and tilts its head, one continuous shot.",
-      image_url: `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/cat1.jpg", import.meta.url)).toString("base64")}`,
+      image_url: `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)).toString("base64")}`,
       duration: 5,
       generate_audio: false,
     });

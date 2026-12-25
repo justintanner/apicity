@@ -17,7 +17,9 @@ describe("nunchux v2.openai.images.edits gpt-image-2", () => {
       apiKey: process.env.NUNCHUX_API_KEY ?? "nunchux-test-key",
       timeout: 120_000,
     });
-    const cat = readFileSync(new URL("../fixtures/cat1.jpg", import.meta.url));
+    const cat = readFileSync(
+      new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)
+    );
     const payload = {
       model: "gpt-image-2",
       prompt: "add a small red bow tie",

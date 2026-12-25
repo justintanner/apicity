@@ -20,7 +20,14 @@ const endpoint = "bria/guided-remove-background";
 const recorded = {
   image_url: `data:image/jpeg;base64,${fs
     .readFileSync(
-      path.resolve(import.meta.dirname, "..", "fixtures", "cat2.jpg")
+      path.resolve(
+        import.meta.dirname,
+        "..",
+        "fixtures",
+        "legacy",
+        "2026-12",
+        "cat2.jpg"
+      )
     )
     .toString("base64")}`,
   prompt: "separate the cat from the background",

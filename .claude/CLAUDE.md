@@ -289,16 +289,26 @@ time on the clean fast path.
 
 Tests use `setupPolly(recordingName)` / `teardownPolly(ctx)` from `tests/harness.ts`. Recordings stored as HAR files in `tests/recordings/`. Auth headers are auto-redacted before persisting. Outside replay, `setupPolly` also lifts undici's 300 s headers and body timeouts until `teardownPolly`, so a slow sync call (a `fal.run` video) waits for the provider's own `timeout` instead of aborting after the provider has billed it.
 
-**Media-to-media input images.** Every new recording that feeds an image into a
-generation — image-to-video, reference-to-video, first/last frame, image edit,
-or any other media-to-media call — uses `tests/fixtures/cat1.jpg` (the cat; `cat2.jpg`
-is the same photo) or `tests/fixtures/man.jpg` (the man). A recording that
-needs a full-body character reference may instead use
-`tests/fixtures/charsheet.png`, a turnaround sheet of the same man, with the
-shared prompt in `tests/charsheet-pratfall-helpers.ts`. Never add another
-person or cat photo. `tests/fixtures/legacy/` holds the previous `cat1`, `cat2`
-and `man` bytes only for recordings whose replay matches on them; do not use it
-for new tests, and point a test back at `tests/fixtures/` whenever you re-record it.
+**Media-to-media input images (operator, 2026-12-25).** Every new recording
+that feeds an image into a generation — image-to-video, reference-to-video,
+first/last frame, image edit, or any other media-to-media call — takes it from
+`tests/fixtures/photos/` through `tests/street-scene-helpers.ts`: `danang.jpg`
+(the operator, the only person) and eight of his own street photos of Bangkok,
+each with a written scene that puts him in that street with monitor lizards
+behind him, shot like an ordinary Instagram phone photo. Use `scenePhotoPrompt`
+for an image edit fed `danang` and a street, `sceneClipPrompt` for
+reference-to-video, `sceneAmbientPrompt` when one first frame is the only
+input, `STREET_FIRST_LAST_FRAMES` for first/last frame and
+`PORTRAIT_CLIP_PROMPT` for a portrait-only endpoint, and take the street with
+the fewest recordings. Never edit a scene per model and never write a
+throwaway prompt (`"Give the cat a small red knitted scarf"`): a paid
+generation must return a picture worth keeping. Never add another person's
+photo; a new street shot is the operator's own, prepared with
+`tests/fixtures/photos/prepare.sh` (sRGB JPEG, every metadata segment removed,
+plates and house numbers blurred) and looked at before it is committed.
+`tests/fixtures/legacy/` holds the retired cat, man, charsheet, beach and
+studio images only for recordings whose replay matches on them; do not use it
+for new tests, and move a test to a street scene whenever you re-record it.
 
 **Text-to-image (T2I) HAR prompts (operator, 2026-12-21).** Going forward, every
 new text-to-image HAR integration test must use a fresh, genuinely useful **3D

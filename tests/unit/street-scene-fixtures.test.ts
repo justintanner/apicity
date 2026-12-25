@@ -30,6 +30,10 @@ const STREET_IDS = Object.keys(STREET_SCENES) as StreetId[];
 
 const IMAGE_FILE = /\.(avif|gif|heic|jpe?g|png|webp)$/i;
 
+/** The recording the instruction files tell a new test to copy. */
+const MODEL_TEST =
+  "tests/integration/wavespeed-google-nano-banana-3-edit-street-scene.test.ts";
+
 // JPEG markers a stripped baseline file may carry before its scan data.
 // APP1 (Exif, XMP), APP2 (ICC), APP13 (IPTC) and COM are deliberately absent.
 const JPEG_APP0 = 0xe0;
@@ -223,6 +227,13 @@ describe("street scenes", () => {
 });
 
 describe("street-scene rule in the instruction files", () => {
+  it("names a model test that exists and uses the helper", () => {
+    const source = readFileSync(path.join(REPO_ROOT, MODEL_TEST), "utf8");
+    expect(source).toContain('from "../street-scene-helpers"');
+    expect(source).toContain("scenePhotoPrompt(");
+    expect(source).toContain("photoUrl(");
+  });
+
   it.each([".claude/CLAUDE.md", "AGENTS.md"])(
     "%s sends new recordings to the photos folder",
     (file) => {
@@ -234,6 +245,8 @@ describe("street-scene rule in the instruction files", () => {
       expect(text).toContain("`tests/fixtures/photos/`");
       expect(text).toContain("`tests/street-scene-helpers.ts`");
       expect(text).toContain("monitor lizards");
+      expect(text).toContain("`photoUrl(id)`");
+      expect(text).toContain(`\`${MODEL_TEST}\``);
       expect(text).toContain("`tests/fixtures/legacy/`");
       expect(text).not.toContain("uses `tests/fixtures/cat1.jpg`");
     }

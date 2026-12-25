@@ -16,7 +16,10 @@ import {
   lastExchangeWasLive,
 } from "./harness";
 
-// Current tests/fixtures/cat1.jpg, pinned to the commit containing these bytes.
+// The retired cat photos, pinned to the commits that hold these bytes, for
+// the recordings that already use them. A new recording takes its image
+// inputs from tests/street-scene-helpers.ts (`photoUrl`) with one of its
+// scenes.
 export const CAT =
   "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg";
 export const MACHGEN_FIXTURE =

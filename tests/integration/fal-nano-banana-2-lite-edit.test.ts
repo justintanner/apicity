@@ -29,6 +29,8 @@ describe("fal nano-banana-2-lite edit integration", () => {
       import.meta.dirname,
       "..",
       "fixtures",
+      "legacy",
+      "2026-12",
       "man.jpg"
     );
     const b64 = fs.readFileSync(fixturePath).toString("base64");

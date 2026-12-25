@@ -23,7 +23,14 @@ describe("fal Marigold V2", () => {
     });
     // Owned beach.png (the PR 331 Vidu Q4 asset); the endpoint takes no prompt.
     const image = fs.readFileSync(
-      path.resolve(import.meta.dirname, "..", "fixtures", "beach.png")
+      path.resolve(
+        import.meta.dirname,
+        "..",
+        "fixtures",
+        "legacy",
+        "2026-12",
+        "beach.png"
+      )
     );
     const result = await provider.run.marigoldV2({
       image_url: `data:image/png;base64,${image.toString("base64")}`,

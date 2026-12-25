@@ -29,11 +29,19 @@ describe("kie pixverse-v6/image-to-video integration", () => {
       });
 
       const firstImageBlob = new Blob(
-        [readFileSync(resolve(__dirname, "../fixtures/cat1.jpg"))],
+        [
+          readFileSync(
+            resolve(__dirname, "../fixtures/legacy/2026-12/cat1.jpg")
+          ),
+        ],
         { type: "image/jpeg" }
       );
       const secondImageBlob = new Blob(
-        [readFileSync(resolve(__dirname, "../fixtures/cat2.jpg"))],
+        [
+          readFileSync(
+            resolve(__dirname, "../fixtures/legacy/2026-12/cat2.jpg")
+          ),
+        ],
         { type: "image/jpeg" }
       );
 

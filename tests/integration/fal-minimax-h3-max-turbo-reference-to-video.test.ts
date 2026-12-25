@@ -20,7 +20,7 @@ describe("fal MiniMax H3 Max Turbo reference-to-video", () => {
     const result = await provider.run.minimax.h3MaxTurbo.referenceToVideo({
       prompt: "Image 1 is the cat. The cat slowly blinks, static camera.",
       reference_image_urls: [
-        `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/cat1.jpg", import.meta.url)).toString("base64")}`,
+        `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)).toString("base64")}`,
       ],
       duration: 2,
       resolution: "480P",

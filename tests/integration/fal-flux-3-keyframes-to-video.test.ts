@@ -36,9 +36,9 @@ describe("fal FLUX 3 keyframes-to-video integration", () => {
     const result = await provider.run.blackforestlabs.flux3.keyframesToVideo({
       prompt: "A person transforms into a cat in one continuous shot",
       keyframes: [
-        { image_url: imageDataUrl("man.jpg"), frame_index: 0 },
-        { image_url: imageDataUrl("cat1.jpg"), frame_index: 48 },
-        { image_url: imageDataUrl("cat2.jpg"), frame_index: 96 },
+        { image_url: imageDataUrl("legacy/2026-12/man.jpg"), frame_index: 0 },
+        { image_url: imageDataUrl("legacy/2026-12/cat1.jpg"), frame_index: 48 },
+        { image_url: imageDataUrl("legacy/2026-12/cat2.jpg"), frame_index: 96 },
       ],
       resolution: "720p",
       duration: 5,

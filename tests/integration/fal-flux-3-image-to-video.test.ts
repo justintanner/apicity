@@ -29,6 +29,8 @@ describe("fal FLUX 3 image-to-video integration", () => {
       import.meta.dirname,
       "..",
       "fixtures",
+      "legacy",
+      "2026-12",
       "man.jpg"
     );
     const imageDataUrl = `data:image/jpeg;base64,${fs

@@ -76,6 +76,10 @@ The one allowed live probe established the missing numeric image-to-video fact:
     --data-raw '{"model":"grok-imagine/image-to-video","input":{"image_urls":["https://raw.githubusercontent.com/justintanner/apicity/main/tests/fixtures/cat1.jpg"],"duration":6}}'
   ```
 
+  The command is kept as it was run. That `main` URL served the 83,558-byte
+  cat photo on the day; the file is now `tests/fixtures/legacy/cat1.jpg`, so
+  the URL no longer resolves.
+
 - Result: HTTP 200; envelope `code: 200`, `msg: "success"`, and a task id was
   present. The task id is deliberately not retained here.
 

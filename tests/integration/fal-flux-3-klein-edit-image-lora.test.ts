@@ -23,7 +23,7 @@ describe("fal FLUX 3 Klein edit-image LoRA", () => {
       apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
       timeout: 300000,
     });
-    const imageDataUrl = `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/cat1.jpg", import.meta.url)).toString("base64")}`;
+    const imageDataUrl = `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)).toString("base64")}`;
     const input = {
       image_urls: [imageDataUrl],
       loras: [{ path: LORA_URL, scale: 1 }],

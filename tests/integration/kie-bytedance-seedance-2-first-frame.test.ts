@@ -28,7 +28,10 @@ describe("kie bytedance/seedance-2 first-frame integration", () => {
         apiKey: process.env.KIE_API_KEY ?? "test-key",
       });
 
-      const imagePath = resolve(__dirname, "../fixtures/cat1.jpg");
+      const imagePath = resolve(
+        __dirname,
+        "../fixtures/legacy/2026-12/cat1.jpg"
+      );
       const imageBlob = new Blob([readFileSync(imagePath)], {
         type: "image/jpeg",
       });

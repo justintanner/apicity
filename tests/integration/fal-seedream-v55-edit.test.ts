@@ -18,7 +18,9 @@ describe("fal Seedream 5.5 edit", () => {
       apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
       timeout: 900000,
     });
-    const cat = readFileSync(new URL("../fixtures/cat1.jpg", import.meta.url));
+    const cat = readFileSync(
+      new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)
+    );
     const result = await provider.run.bytedance.seedream.v5p5.edit({
       prompt: "Add a small red bow tie to the cat.",
       image_size: "auto_1K",

@@ -32,6 +32,8 @@ describe("fal xai/grok-imagine-video reference-to-video integration", () => {
       import.meta.dirname,
       "..",
       "fixtures",
+      "legacy",
+      "2026-12",
       "man.jpg"
     );
     const b64 = fs.readFileSync(fixturePath).toString("base64");

@@ -23,7 +23,14 @@ describe("fal Pixelcut Looping Video", () => {
     });
     // Committed owned fixture. Prompt omitted: upstream defaults to empty.
     const image = fs.readFileSync(
-      path.resolve(import.meta.dirname, "..", "fixtures", "cat2.jpg")
+      path.resolve(
+        import.meta.dirname,
+        "..",
+        "fixtures",
+        "legacy",
+        "2026-12",
+        "cat2.jpg"
+      )
     );
     const result = await provider.run.pixelcut.loopingVideo({
       image_url: `data:image/jpeg;base64,${image.toString("base64")}`,

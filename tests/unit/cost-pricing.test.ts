@@ -2508,8 +2508,8 @@ describe("Seedance 1.0 billed-duration precedence", () => {
   it.each([
     ["bytedance/v1-lite-text-to-video", 0.0225],
     ["bytedance/v1-lite-image-to-video", 0.0225],
-    ["bytedance/v1-pro-text-to-video", 0.03],
-    ["bytedance/v1-pro-image-to-video", 0.03],
+    ["bytedance/v1-pro-text-to-video", 0.0513],
+    ["bytedance/v1-pro-image-to-video", 0.0513],
   ] as const)(
     "prices %s from wire/default, never a cost-only hint",
     (model, rate) => {
@@ -8023,15 +8023,16 @@ describe("kie PixVerse V6 pricing", () => {
 
 describe("kie ByteDance page-sourced pricing (ac-egs1ww)", () => {
   const pageRead = "2026-09-26";
+  const seedanceProRepriced = "2026-12-25";
   const seedreamV3Rates = { "": 0.0175 };
   const seedreamV4Rates = { "": 0.025 };
   const seedanceLiteRates = { "480p": 0.01, "720p": 0.0225, "1080p": 0.05 };
-  const seedanceProRates = { "480p": 0.014, "720p": 0.03, "1080p": 0.07 };
+  const seedanceProRates = { "480p": 0.0231, "720p": 0.0513, "1080p": 0.1163 };
   const seedanceProFastRates = {
-    "5|720p": 0.08,
-    "10|720p": 0.18,
-    "5|1080p": 0.18,
-    "10|1080p": 0.36,
+    "5|720p": 0.1026,
+    "10|720p": 0.2052,
+    "5|1080p": 0.23255,
+    "10|1080p": 0.4651,
   };
   const still = "https://example.com/still.png";
 
@@ -8087,6 +8088,7 @@ describe("kie ByteDance page-sourced pricing (ac-egs1ww)", () => {
       selectors: ["resolution"],
       rates: seedanceProRates,
       url: "https://kie.ai/bytedance/seedance-v1?model=bytedance%2Fv1-pro-image-to-video",
+      asOf: seedanceProRepriced,
       slug: "sd1p",
       display: "Seedance 1 Pro",
     },
@@ -8096,6 +8098,7 @@ describe("kie ByteDance page-sourced pricing (ac-egs1ww)", () => {
       selectors: ["resolution"],
       rates: seedanceProRates,
       url: "https://kie.ai/bytedance/seedance-v1?model=bytedance%2Fv1-pro-text-to-video",
+      asOf: seedanceProRepriced,
       slug: "sd1p",
       display: "Seedance 1 Pro",
     },
@@ -8105,12 +8108,13 @@ describe("kie ByteDance page-sourced pricing (ac-egs1ww)", () => {
       selectors: ["duration", "resolution"],
       rates: seedanceProFastRates,
       url: "https://kie.ai/bytedance/seedance-v1?model=bytedance%2Fv1-pro-fast-image-to-video",
+      asOf: seedanceProRepriced,
       slug: "sd1pf",
       display: "Seedance 1 Pro Fast",
     },
   ])(
     "pins every $model cell, its page citation and its registrations",
-    ({ model, unit, selectors, rates, url, slug, display }) => {
+    ({ model, unit, selectors, rates, url, asOf, slug, display }) => {
       const entry = PRICING.kie[model];
       if (entry?.kind !== "perUnit") {
         throw new Error(`expected a perUnit entry for ${model}`);
@@ -8118,7 +8122,7 @@ describe("kie ByteDance page-sourced pricing (ac-egs1ww)", () => {
       expect(entry.unit).toBe(unit);
       expect(entry.select.map((selector) => selector.name)).toEqual(selectors);
       expect(entry.rates).toEqual(rates);
-      expect(entry.source).toEqual({ url, asOf: pageRead });
+      expect(entry.source).toEqual({ url, asOf: asOf ?? pageRead });
       expect((MODEL_SLUGS.kie as Record<string, string>)[model]).toBe(slug);
       expect((MODEL_DISPLAY.kie as Record<string, string>)[model]).toBe(
         display
@@ -8198,8 +8202,9 @@ describe("kie ByteDance page-sourced pricing (ac-egs1ww)", () => {
           duration: "10",
         },
       },
-      breakdown: { units: 10, unit: "seconds", perUnitUsd: 0.07 },
-      usd: 0.7,
+      breakdown: { units: 10, unit: "seconds", perUnitUsd: 0.1163 },
+      usd: 1.163,
+      asOf: seedanceProRepriced,
     },
     {
       label: "Seedance 1.0 Pro text-to-video at 480p for 10 s",
@@ -8208,8 +8213,9 @@ describe("kie ByteDance page-sourced pricing (ac-egs1ww)", () => {
         model: "bytedance/v1-pro-text-to-video" as const,
         input: { prompt: "waves roll in", resolution: "480p", duration: "10" },
       },
-      breakdown: { units: 10, unit: "seconds", perUnitUsd: 0.014 },
-      usd: 0.14,
+      breakdown: { units: 10, unit: "seconds", perUnitUsd: 0.0231 },
+      usd: 0.231,
+      asOf: seedanceProRepriced,
     },
     {
       label: "Seedance 1.0 Pro Fast at 1080p for a 10 s clip",
@@ -8223,12 +8229,13 @@ describe("kie ByteDance page-sourced pricing (ac-egs1ww)", () => {
           duration: "10",
         },
       },
-      breakdown: { units: 1, unit: "generations", perUnitUsd: 0.36 },
-      usd: 0.36,
+      breakdown: { units: 1, unit: "generations", perUnitUsd: 0.4651 },
+      usd: 0.4651,
+      asOf: seedanceProRepriced,
     },
   ])(
     "prices $label from its parsed payload",
-    ({ schema, payload, breakdown, usd }) => {
+    ({ schema, payload, breakdown, usd, asOf }) => {
       const parsed = schema.safeParse(payload);
       expect(parsed.success).toBe(true);
       if (!parsed.success) return;
@@ -8236,7 +8243,7 @@ describe("kie ByteDance page-sourced pricing (ac-egs1ww)", () => {
       const result = kieEstimate(parsed.data);
       expect(result.breakdown).toEqual(breakdown);
       expect(result.usd).toBeCloseTo(usd, 10);
-      expect(result.rateAsOf).toBe(pageRead);
+      expect(result.rateAsOf).toBe(asOf ?? pageRead);
       expect(result.warnings).toEqual([]);
     }
   );
@@ -8290,7 +8297,7 @@ describe("kie ByteDance page-sourced pricing (ac-egs1ww)", () => {
         input: { prompt: "waves roll in", image_url: still },
       },
       defaults: { resolution: "720p", duration: "5" },
-      usd: 0.15,
+      usd: 0.2565,
     },
     {
       schema: BytedanceV1ProTextToVideoRequestSchema,
@@ -8299,7 +8306,7 @@ describe("kie ByteDance page-sourced pricing (ac-egs1ww)", () => {
         input: { prompt: "waves roll in" },
       },
       defaults: { resolution: "720p", duration: "5" },
-      usd: 0.15,
+      usd: 0.2565,
     },
     {
       schema: BytedanceV1ProFastImageToVideoRequestSchema,
@@ -8308,7 +8315,7 @@ describe("kie ByteDance page-sourced pricing (ac-egs1ww)", () => {
         input: { prompt: "waves roll in", image_url: still },
       },
       defaults: { resolution: "720p", duration: "5" },
-      usd: 0.08,
+      usd: 0.1026,
     },
   ])(
     "prices $payload.model with omitted defaults exactly as parsed",
@@ -8399,11 +8406,13 @@ describe("kie ByteDance page-sourced pricing (ac-egs1ww)", () => {
     expect(result.warnings[0]).toContain(fragment);
   });
 
-  // Every schema-valid enum combination of the eight ids lands in one tier:
+  // Every schema-valid enum combination of the eight ids has a known rate:
   // 24 Lite / Pro cells (3 resolutions x 2 durations x 4 ids), 4 Pro Fast
   // clips, max_images 1-6 on both 4.0 tabs and Seedream 3.0, from $0.0175 to
-  // $0.70. Without an entry the table miss classifies `prohibitive`.
-  it("classifies every schema-valid request for the eight ids expensive", () => {
+  // $1.163. The two 10 s 1080p V1 Pro requests ($1.163) cross the $1.00
+  // `prohibitive` threshold after KIE's 2026-12-24/25 rate rise (ac-qkpmgo);
+  // the remaining 39 combinations classify `expensive`.
+  it("classifies every schema-valid request for the eight ids by its USD tier", () => {
     const perSecond = [
       [
         BytedanceV1LiteImageToVideoRequestSchema,
@@ -8425,8 +8434,9 @@ describe("kie ByteDance page-sourced pricing (ac-egs1ww)", () => {
     const usds: number[] = [];
     const check = (payload: Record<string, unknown>) => {
       const estimate = kieEstimate(payload);
+      expect(estimate.warnings, JSON.stringify(payload)).toEqual([]);
       expect(classifyEstimate(estimate), JSON.stringify(payload)).toBe(
-        "expensive"
+        estimate.usd > 1 ? "prohibitive" : "expensive"
       );
       usds.push(estimate.usd);
     };
@@ -8490,6 +8500,6 @@ describe("kie ByteDance page-sourced pricing (ac-egs1ww)", () => {
 
     expect(usds).toHaveLength(41);
     expect(Math.min(...usds)).toBeCloseTo(0.0175, 10);
-    expect(Math.max(...usds)).toBeCloseTo(0.7, 10);
+    expect(Math.max(...usds)).toBeCloseTo(1.163, 10);
   });
 });

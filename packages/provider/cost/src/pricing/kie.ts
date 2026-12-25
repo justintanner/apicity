@@ -61,11 +61,18 @@ const FEED_REREAD_AS_OF = "2026-11-05";
 // tests/fixtures/kie-pricing-evidence/feed-drift-2026-11-05.json (ac-6jp17g).
 const KLING_REPRICED_AS_OF = "2026-11-05";
 
-// The page read behind the eight ByteDance entries priced from their kie.ai
-// product pages under the rule above (Seedream 3.0 / 4.0, Seedance 1.0;
-// ac-egs1ww): the UTC date of the archived read those entries cite. One
-// constant, so the eight asOf stamps cannot drift apart.
+// The page read behind the ByteDance entries priced from their kie.ai
+// product pages under the rule above (Seedream 3.0 / 4.0, Seedance 1.0 Lite;
+// ac-egs1ww): the UTC date of the archived read those unchanged entries cite.
 const BYTEDANCE_PAGE_AS_OF = "2026-09-26";
+
+// KIE updated 14 ByteDance Seedance cells in its public price feed and
+// GET /api/v1/models pricingDesc (ac-qkpmgo; archived in
+// tests/fixtures/kie-pricing-evidence/seedance-rates-2026-12-25.json):
+// permanent rate increases on Seedance V1 Pro and V1 Pro Fast, plus a 20% off
+// limited-time promotion on Seedance 2.6 Flash until 2027-01-31 24:00 UTC+8
+// (2027-01-31T16:00:00Z).
+const SEEDANCE_REPRICED_AS_OF = "2026-12-25";
 
 // Seconds of output, resolved in a fixed precedence:
 //   1. payload.input.duration — the upstream wire field, what kie actually
@@ -3725,14 +3732,20 @@ export const kie: Record<string, ModelPricing> = {
     source: pricePage("https://kie.ai/seedance-2-6", "2026-12-23"),
   },
 
-  // bytedance/seedance-2-6-flash: the Seedance 2.6 rule at Flash rates. The
-  // 2026-12-23 feed rows and the GET /api/v1/models pricingDesc agree: 720p
-  // 16.5 / 27.5 credits/s ($0.0825 / $0.1375), 1080p 34 / 56.5 ($0.17 /
-  // $0.2825), with / without video input, and no 480p or 4K tier
+  // bytedance/seedance-2-6-flash: the Seedance 2.6 rule at Flash rates.
+  // Limited-time promotion: 20% off all resolutions until 2027-01-31 24:00
+  // UTC+8 (2027-01-31T16:00:00Z); regular prices apply afterwards. The
+  // 2026-12-25 feed pull and GET /api/v1/models pricingDesc agree on the promo
+  // cells: 720p 13.2 / 22 credits/s ($0.066 / $0.11), 1080p 27.2 / 45.2
+  // ($0.136 / $0.226), with / without video input, and no 480p or 4K tier
+  // (tests/fixtures/kie-pricing-evidence/seedance-rates-2026-12-25.json).
+  // Regular rates after 2027-01-31T16:00:00Z: 720p 16.5 / 27.5 credits/s
+  // ($0.0825 / $0.1375), 1080p 34 / 56.5 ($0.17 / $0.2825)
   // (tests/fixtures/kie-pricing-evidence/seedance-2-6-flash-2026-12-23.json).
   // Unlike 2.5 Flash, an omitted duration has a documented default, 5 s. The
   // committed recording (bytedance-seedance-2-6-flash_693536892: 720p, 4 s, one
-  // first frame) billed 110 credits = 4 s x 27.5, at success.
+  // first frame, captured 2026-12-23 before the promo) billed 110 credits =
+  // 4 s x 27.5 at the regular rate.
   "bytedance/seedance-2-6-flash": {
     kind: "perUnit",
     unit: "seconds",
@@ -3748,16 +3761,19 @@ export const kie: Record<string, ModelPricing> = {
       },
     ],
     rates: {
-      "720p|video": 0.0825,
-      "720p|no-video": 0.1375,
-      "1080p|video": 0.17,
-      "1080p|no-video": 0.2825,
+      "720p|video": 0.066,
+      "720p|no-video": 0.11,
+      "1080p|video": 0.136,
+      "1080p|no-video": 0.226,
     },
     warn: inputDurationWarning(
       "bytedance/seedance-2-6-flash",
       seedance25Seconds
     ),
-    source: pricePage("https://kie.ai/seedance-2-6-flash", "2026-12-23"),
+    source: pricePage(
+      "https://kie.ai/seedance-2-6-flash",
+      SEEDANCE_REPRICED_AS_OF
+    ),
   },
 
   // bytedance/seedance-2-mini: 4 rates, resolution x reference video input.
@@ -3900,21 +3916,21 @@ export const kie: Record<string, ModelPricing> = {
     KLING_REPRICED_AS_OF
   ),
 
-  // Seedance 1.0 — the five bytedance/v1-* ids, priced from the product page
+  // Seedance 1.0 — the five bytedance/v1-* ids, originally priced from
   // https://kie.ai/bytedance/seedance-v1 as read on 2026-09-26 (ac-egs1ww).
   // Neither the 2026-08-22 441-row KIE catalog nor the 2026-09-11 feed has a
   // row for any of them, and the five matching pages under
   // https://docs.kie.ai/market/bytedance/v1- (lite-image-to-video,
   // lite-text-to-video, pro-fast-image-to-video, pro-image-to-video,
-  // pro-text-to-video) publish request contracts but no operation rate. The
-  // product page declares all five in its groupData and prints every cell
-  // below as credits beside a USD figure equal to credits x $0.005, so each
-  // id meets the page-evidence rule in the header. Lite and Pro bill per
-  // second by resolution: Lite 2 / 4.5 / 10 credits and Pro 2.8 / 6 / 14 at
-  // 480p / 720p / 1080p. The page says a second "costs about" its credits;
-  // the credit and USD figures reconcile exactly, so the qualifier reads as
-  // presentation, not as a different rate. All four apply the schemas'
-  // documented 720p and 5 s defaults (seedanceV1Seconds).
+  // pro-text-to-video) publish request contracts but no operation rate. Lite
+  // stays at 2 / 4.5 / 10 credits/s ($0.01 / $0.0225 / $0.05) at 480p / 720p /
+  // 1080p. Pro rose in the 2026-12-24/25 feed and GET /api/v1/models
+  // pricingDesc (ac-qkpmgo; seedance-rates-2026-12-25.json) from 2.8 / 6 / 14
+  // to 4.62 / 10.26 / 23.26 credits/s ($0.0231 / $0.0513 / $0.1163). The page
+  // says a second "costs about" its credits; the credit and USD figures
+  // reconcile at 1 credit = $0.005, so the qualifier reads as presentation, not
+  // as a different rate. All four apply the schemas' documented 720p and 5 s
+  // defaults (seedanceV1Seconds).
   "bytedance/v1-lite-image-to-video": tieredVideoPage(
     "resolution",
     { "480p": 0.01, "720p": 0.0225, "1080p": 0.05 },
@@ -3933,33 +3949,39 @@ export const kie: Record<string, ModelPricing> = {
   ),
   "bytedance/v1-pro-image-to-video": tieredVideoPage(
     "resolution",
-    { "480p": 0.014, "720p": 0.03, "1080p": 0.07 },
+    { "480p": 0.0231, "720p": 0.0513, "1080p": 0.1163 },
     "https://kie.ai/bytedance/seedance-v1?model=bytedance%2Fv1-pro-image-to-video",
     "720p",
-    BYTEDANCE_PAGE_AS_OF,
+    SEEDANCE_REPRICED_AS_OF,
     seedanceV1Seconds
   ),
   "bytedance/v1-pro-text-to-video": tieredVideoPage(
     "resolution",
-    { "480p": 0.014, "720p": 0.03, "1080p": 0.07 },
+    { "480p": 0.0231, "720p": 0.0513, "1080p": 0.1163 },
     "https://kie.ai/bytedance/seedance-v1?model=bytedance%2Fv1-pro-text-to-video",
     "720p",
-    BYTEDANCE_PAGE_AS_OF,
+    SEEDANCE_REPRICED_AS_OF,
     seedanceV1Seconds
   ),
-  // Pro Fast bills per clip, not per second: 16 / 36 credits for a 5 s / 10 s
-  // clip at 720p and 36 / 72 at 1080p, printed byte for byte on the family
-  // page and on https://kie.ai/seedance-1-0-pro-fast. A 10 s clip is not two
-  // 5 s clips (36 credits, not 32), so each cell is a per-video rate keyed by
+  // Pro Fast bills per clip, not per second. In the 2026-12-24/25 feed and
+  // GET /api/v1/models pricingDesc (ac-qkpmgo; seedance-rates-2026-12-25.json)
+  // it rose from 16 / 36 credits at 720p and 36 / 72 at 1080p to 20.52 / 41.04
+  // credits ($0.1026 / $0.2052) for a 5 s / 10 s clip at 720p and 46.51 / 93.02
+  // ($0.23255 / $0.4651) at 1080p. Each cell stays a per-video rate keyed by
   // duration x resolution, with the schema defaults 5 s and 720p; the schema
   // offers no 480p. The fast rate is still not inferred by scaling a
   // standard/pro cell.
   "bytedance/v1-pro-fast-image-to-video": perVideoByDurationAndResolution(
-    { "5|720p": 0.08, "10|720p": 0.18, "5|1080p": 0.18, "10|1080p": 0.36 },
+    {
+      "5|720p": 0.1026,
+      "10|720p": 0.2052,
+      "5|1080p": 0.23255,
+      "10|1080p": 0.4651,
+    },
     "https://kie.ai/bytedance/seedance-v1?model=bytedance%2Fv1-pro-fast-image-to-video",
     "5",
     "720p",
-    BYTEDANCE_PAGE_AS_OF
+    SEEDANCE_REPRICED_AS_OF
   ),
 
   // Topaz Video Upscaler — per second by `input.upscale_factor`. Unlike the

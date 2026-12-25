@@ -387,6 +387,25 @@ micros, half of 349200.
   (`0.06` / `0.11` credits), and the table keeps the published per-character
   rate with the 6-character call listed above.
 
+- **KIE repriced Seedance V1 Pro, V1 Pro Fast, and launched a 20% promotion on
+  Seedance 2.6 Flash on 2026-12-24/25.** `check:kie-feed-drift` reported 14
+  differing cells across four shipped ByteDance Seedance endpoints: V1 Pro
+  (`bytedance/v1-pro-image-to-video`, `bytedance/v1-pro-text-to-video`) rose to
+  4.62 / 10.26 / 23.26 credits/s ($0.0231 / $0.0513 / $0.1163), V1 Pro Fast
+  (`bytedance/v1-pro-fast-image-to-video`) rose to 20.52 / 41.04 / 46.51 / 93.02
+  credits ($0.1026 / $0.2052 / $0.23255 / $0.4651), and Seedance 2.6 Flash
+  (`bytedance/seedance-2-6-flash`) dropped 20% under a limited-time promotion
+  until 2027-01-31 24:00 UTC+8 (`2027-01-31T16:00:00Z`; regular prices apply
+  afterwards) to 13.2 / 22 credits/s at 720p and 27.2 / 45.2 credits/s at 1080p.
+  `ac-qkpmgo` re-pinned all 14 cells from the dated pull,
+  `tests/fixtures/kie-pricing-evidence/seedance-rates-2026-12-25.json`. One
+  recording billed at the regular pre-promo rate, and that bill was right on its
+  day:
+
+| Provider | Model                          | Verdict   | Why                                                                                                                                                                                                 |
+| -------- | ------------------------------ | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| kie      | `bytedance/seedance-2-6-flash` | NO-ACTION | Old capture (12-23), billed 110 credits ($0.55) at the regular 27.5 credits/s rate before KIE's 20% promotion until 2027-01-31T16:00:00Z. The feed today prints the table's 22 credits/s promo rate |
+
 ## What keeps this honest
 
 `tests/unit/cost-recording-accuracy.test.ts` holds every committed call with a stated

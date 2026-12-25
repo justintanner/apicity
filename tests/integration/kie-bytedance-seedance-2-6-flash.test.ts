@@ -89,9 +89,13 @@ describe("kie bytedance/seedance-2-6-flash integration", () => {
       expect(result.resultUrls).toBeInstanceOf(Array);
       expect(result.resultUrls![0]).toMatch(/^https:\/\//);
       // Soft on purpose: an upstream omission must not fail a paid fixture.
+      // Recorded on 2026-12-23 at the regular 27.5 credits/s rate (110 credits
+      // = $0.55); KIE's 20% promotion (until 2027-01-31T16:00:00Z, ac-qkpmgo)
+      // currently estimates the same 4 s 720p request at 22 credits/s ($0.44).
       if (creditsConsumed !== undefined) {
         const estimate = computeEstimate({ provider: "kie", payload: request });
-        expect(creditsConsumed * 0.005).toBeCloseTo(estimate.usd, 6);
+        expect(creditsConsumed * 0.005).toBeCloseTo(0.55, 6);
+        expect(estimate.usd).toBeCloseTo(0.44, 6);
       }
     }
   );

@@ -1904,15 +1904,25 @@ describe("KIE feed drift", () => {
         usdPrice: "0.1375",
         anchor: "https://kie.ai/seedance-2-6-unwrapped",
       };
-      // 2.6 Flash has its own key (ac-jeqzyh), so its rows meet its own cells.
-      const flash = await rowsOf(
-        "tests/fixtures/kie-pricing-evidence/seedance-2-6-flash-2026-12-23.json"
+      // 2.6 Flash has its own key (ac-jeqzyh), repriced in ac-qkpmgo under the
+      // 20% limited-time promo (2026-12-25), so its current rows meet its cells
+      // alongside the ten Seedance V1 Pro / V1 Pro Fast repriced rows.
+      const seedanceRepriced = await rowsOf(
+        "tests/fixtures/kie-pricing-evidence/seedance-rates-2026-12-25.json"
+      );
+      const flash = seedanceRepriced.filter((row) =>
+        row.modelDescription.startsWith("bytedance/seedance-2-6-flash,")
       );
       const result = await reportFor([...rows, ...flash, variant]);
       expect(result.compared).toBe(10);
       expect(result.same).toBe(10);
       expect(result.differ).toEqual([]);
       expect(result.notCompared).toHaveLength(1);
+
+      const allFourteen = await reportFor(seedanceRepriced);
+      expect(allFourteen.compared).toBe(14);
+      expect(allFourteen.same).toBe(14);
+      expect(allFourteen.differ).toEqual([]);
 
       const moved = await reportFor(
         rows.map((row) =>

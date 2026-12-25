@@ -1,0 +1,213 @@
+{
+  "capturedAt": "2026-12-25",
+  "source": "POST https://api.kie.ai/client/v1/model-pricing/page (public, no key), pulled 2026-12-25T04:02:16Z, matching the 2026-12-24T19:05Z scan feed pull and GET /api/v1/models pricingDesc changes",
+  "models": [
+    "bytedance/seedance-2-6-flash",
+    "bytedance/v1-pro-image-to-video",
+    "bytedance/v1-pro-text-to-video",
+    "bytedance/v1-pro-fast-image-to-video"
+  ],
+  "basis": "The 14 differing KIE ByteDance Seedance feed rows from the 2026-12-24/25 price update (ac-qkpmgo). Seedance V1 Pro (I2V and T2V) rose from 2.8/6/14 credits/s ($0.014/$0.03/$0.07) to 4.62/10.26/23.26 credits/s ($0.0231/$0.0513/$0.1163) at 480p/720p/1080p. Seedance V1 Pro Fast (I2V) rose from 16/36/36/72 credits ($0.08/$0.18/$0.18/$0.36) to 20.52/41.04/46.51/93.02 credits ($0.1026/$0.2052/$0.23255/$0.4651) for 5s/10s at 720p/1080p. Seedance 2.6 Flash dropped 20% under a limited-time promotion until 2027-01-31 24:00 UTC+8 (2027-01-31T16:00:00Z) from 16.5/27.5/34/56.5 credits/s ($0.0825/$0.1375/$0.17/$0.2825) to 13.2/22/27.2/45.2 credits/s ($0.066/$0.11/$0.136/$0.226); regular prices apply afterwards.",
+  "promo": {
+    "model": "bytedance/seedance-2-6-flash",
+    "discountPercent": 20,
+    "endsAtUtc": "2027-01-31T16:00:00Z",
+    "endsAtSource": "2027-01-31 24:00 (UTC+8)",
+    "regularCreditsPerSecond": {
+      "720p|video": 16.5,
+      "720p|no-video": 27.5,
+      "1080p|video": 34,
+      "1080p|no-video": 56.5
+    },
+    "regularUsdPerSecond": {
+      "720p|video": 0.0825,
+      "720p|no-video": 0.1375,
+      "1080p|video": 0.17,
+      "1080p|no-video": 0.2825
+    }
+  },
+  "feed": {
+    "endpoint": "POST https://api.kie.ai/client/v1/model-pricing/page",
+    "fetchedAt": "2026-12-25T04:02:16.365Z",
+    "rows": [
+      {
+        "modelDescription": "bytedance/seedance-2-6-flash, 1080p with video",
+        "interfaceType": "video",
+        "provider": "ByteDance",
+        "creditPrice": "27.2",
+        "creditUnit": "per second",
+        "usdPrice": "0.136",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/seedance-2-6-flash",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "bytedance/seedance-2-6-flash, 720p no video",
+        "interfaceType": "video",
+        "provider": "ByteDance",
+        "creditPrice": "22",
+        "creditUnit": "per second",
+        "usdPrice": "0.11",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/seedance-2-6-flash",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "bytedance/seedance-2-6-flash, 720p with video",
+        "interfaceType": "video",
+        "provider": "ByteDance",
+        "creditPrice": "13.2",
+        "creditUnit": "per second",
+        "usdPrice": "0.066",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/seedance-2-6-flash",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "bytedance/seedance-2-6-flash, 1080p no video",
+        "interfaceType": "video",
+        "provider": "ByteDance",
+        "creditPrice": "45.2",
+        "creditUnit": "per second",
+        "usdPrice": "0.226",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/seedance-2-6-flash",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "bytedance/seedance-v1-pro, text-to-video, 720p",
+        "interfaceType": "video",
+        "provider": "ByteDance",
+        "creditPrice": "10.26",
+        "creditUnit": "per second",
+        "usdPrice": "0.0513",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/bytedance/seedance-v1?model=bytedance%2Fv1-pro-text-to-video",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "bytedance/seedance-v1-pro, text-to-video, 480p",
+        "interfaceType": "video",
+        "provider": "ByteDance",
+        "creditPrice": "4.62",
+        "creditUnit": "per second",
+        "usdPrice": "0.0231",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/bytedance/seedance-v1?model=bytedance%2Fv1-pro-text-to-video",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "bytedance/seedance-v1-pro, image-to-video, 1080p",
+        "interfaceType": "video",
+        "provider": "ByteDance",
+        "creditPrice": "23.26",
+        "creditUnit": "per second",
+        "usdPrice": "0.1163",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/bytedance/seedance-v1?model=bytedance%2Fv1-pro-image-to-video",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "bytedance/seedance-v1-pro, image-to-video, 720p",
+        "interfaceType": "video",
+        "provider": "ByteDance",
+        "creditPrice": "10.26",
+        "creditUnit": "per second",
+        "usdPrice": "0.0513",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/bytedance/seedance-v1?model=bytedance%2Fv1-pro-image-to-video",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "bytedance/seedance-v1-pro, image-to-video, 480p",
+        "interfaceType": "video",
+        "provider": "ByteDance",
+        "creditPrice": "4.62",
+        "creditUnit": "per second",
+        "usdPrice": "0.0231",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/bytedance/seedance-v1?model=bytedance%2Fv1-pro-image-to-video",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "bytedance/seedance-v1-pro, text-to-video, 1080p",
+        "interfaceType": "video",
+        "provider": "ByteDance",
+        "creditPrice": "23.26",
+        "creditUnit": "per second",
+        "usdPrice": "0.1163",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/bytedance/seedance-v1?model=bytedance%2Fv1-pro-text-to-video",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "bytedance/seedance-v1-pro-fast, image-to-video, 1080p-5s",
+        "interfaceType": "video",
+        "provider": "ByteDance",
+        "creditPrice": "46.51",
+        "creditUnit": "per video",
+        "usdPrice": "0.23255",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/bytedance/seedance-v1?model=bytedance%2Fv1-pro-fast-image-to-video",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "bytedance/seedance-v1-pro-fast, image-to-video, 720p-10s",
+        "interfaceType": "video",
+        "provider": "ByteDance",
+        "creditPrice": "41.04",
+        "creditUnit": "per video",
+        "usdPrice": "0.2052",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/bytedance/seedance-v1?model=bytedance%2Fv1-pro-fast-image-to-video",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "bytedance/seedance-v1-pro-fast, image-to-video, 720p-5s",
+        "interfaceType": "video",
+        "provider": "ByteDance",
+        "creditPrice": "20.52",
+        "creditUnit": "per video",
+        "usdPrice": "0.1026",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/bytedance/seedance-v1?model=bytedance%2Fv1-pro-fast-image-to-video",
+        "discountPrice": false
+      },
+      {
+        "modelDescription": "bytedance/seedance-v1-pro-fast, image-to-video, 1080p-10s",
+        "interfaceType": "video",
+        "provider": "ByteDance",
+        "creditPrice": "93.02",
+        "creditUnit": "per video",
+        "usdPrice": "0.4651",
+        "falPrice": "",
+        "discountRate": 0,
+        "anchor": "https://kie.ai/bytedance/seedance-v1?model=bytedance%2Fv1-pro-fast-image-to-video",
+        "discountPrice": false
+      }
+    ]
+  },
+  "models_api": {
+    "endpoint": "GET https://api.kie.ai/api/v1/models",
+    "observedAt": "2026-12-24T19:05Z",
+    "pricingDesc": {
+      "bytedance/seedance-2-6-flash": "🔥 Limited-time offer: 20% off all resolutions until January 31, 2027, 24:00 (UTC+8). Regular prices apply afterwards.\n\n720P: 13.2 credits/s ($0.066/s, with video) | 22 credits/s ($0.11/s, no video)\n1080P: 27.2 credits/s ($0.136/s, with video) | 45.2 credits/s ($0.226/s, no video)\n(Regular: 720P 16.5 | 27.5 credits/s, 1080P 34 | 56.5 credits/s)\n\n🔸Note🔸: Video input has a lower per-second rate because both input and output durations are billed.\n\n- With video input: Rate × (Total uploaded video duration + Generated video duration)\n- Without video input (text/images only): Rate × Generated video duration\n\nHigh-tier top-ups include a +10% bonus, making effective pricing approximately 10% lower than listed. Prices are currently in beta and may be adjusted in the future.",
+      "bytedance/v1-pro-image-to-video": "For Seedance V1 Pro, generating 1 second of video costs about 4.62 credits ($0.0231) at 480p, 10.26 credits ($0.0513) at 720p, and 23.26 credits ($0.1163) at 1080p.\nHigh-tier top-ups (+10% bonus) bring effective pricing down to ~$0.021/s at 480p, ~$0.046/s at 720p, and ~$0.105/s at 1080p.",
+      "bytedance/v1-pro-text-to-video": "For Seedance V1 Pro, generating 1 second of video costs about 4.62 credits ($0.0231) at 480p, 10.26 credits ($0.0513) at 720p, and 23.26 credits ($0.1163) at 1080p.\nHigh-tier top-ups (+10% bonus) bring effective pricing down to ~$0.021/s at 480p, ~$0.046/s at 720p, and ~$0.105/s at 1080p.",
+      "bytedance/v1-pro-fast-image-to-video": "720P — 20.52 credits (US$0.1026) for 5s / 41.04 credits (US$0.2052) for 10s; 1080P — 46.51 credits (US$0.23255) for 5s / 93.02 credits (US$0.4651) for 10s.\nHigh-tier top-ups (+10% bonus) bring effective pricing down to ~$0.092 for 5s in 720P, ~$0.185 for 10s in 720P, ~$0.209 for 5s in 1080P, and ~$0.419 for 10s in 1080P."
+    }
+  }
+}

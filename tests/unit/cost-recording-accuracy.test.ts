@@ -43,6 +43,8 @@ const KLING_JUNE_CAPTURE =
   "Old capture (06-28), billed before KIE repriced Kling on 2026-11-05. The feed today prints the table's rate";
 const GEMINI_OMNI_FLASH_11_CAPTURE =
   "Old capture (09-11), billed 63 credits per 4 s video before KIE moved Gemini Omni to per-second billing on 2026-12-09. The feed today prints the table's 9 credits/s";
+const SEEDANCE_26_FLASH_PROMO_CAPTURE =
+  "Old capture (12-23), billed 110 credits ($0.55) at the regular 27.5 credits/s rate before KIE's 20% promotion until 2027-01-31T16:00:00Z. The feed today prints the table's 22 credits/s promo rate";
 const SEEDANCE_CAPTURE =
   "Old capture (10-22). The pricebook today is 0.1028/s, the table's rate";
 // The charsheet R2V receipt (349200 micros) is the 5 s 720p list 347520
@@ -85,6 +87,11 @@ const ALLOWED: readonly Allowed[] = [
       "kie_2079838932/google-gemini-omni-flash-1-1-text-to-video_3661191455",
     model: "google/gemini-omni-flash-1-1",
     reason: GEMINI_OMNI_FLASH_11_CAPTURE,
+  },
+  {
+    recording: "kie_2079838932/bytedance-seedance-2-6-flash_693536892",
+    model: "bytedance/seedance-2-6-flash",
+    reason: SEEDANCE_26_FLASH_PROMO_CAPTURE,
   },
   {
     recording: "kie_2079838932/bytedance-seedance-2-mini-i2v_84052838",

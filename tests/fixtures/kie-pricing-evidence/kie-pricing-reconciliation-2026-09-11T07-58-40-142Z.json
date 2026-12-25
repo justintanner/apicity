@@ -1823,7 +1823,7 @@
       "packages/provider/kie/src/zod.ts": "sha256:fccb54af96409c5294ac525821c5dd8a0f760fc220c9ca568b3501bdd4dd0118",
       "packages/provider/kie/src/model-schemas.ts": "sha256:0e9fe5e3af0fe4fa16e06a47f89f8d43e773597ea6c756999c894166f515087b",
       "packages/provider/kie/src/kie.ts": "sha256:47099bb146ee1b4fa7583ee43930654842b977182a9473a01675e06d5d55e451",
-      "packages/provider/cost/src/pricing/kie.ts": "sha256:4e605431b056f43389ddb74c0446afc792b56d73b3ccbfa962838f71567f1247",
+      "packages/provider/cost/src/pricing/kie.ts": "sha256:653d7139ba84c714b47fa199c2449a2e8e33e8e575ecdff34fe5cc163e1f1bfe",
       "packages/provider/cost/src/slugs.ts": "sha256:afcf2768b2728978e410fad19adc3325ea0fa57177792d8490556690178db860",
       "scripts/endpoint-docs.tsv": "sha256:c1557b5d796c2c2fd0f8bb67d43e54390c5b2a8cd607dae2fa7d2d1564101dca"
     }
@@ -29218,29 +29218,29 @@
         "key": "bytedance/seedance-2-6-flash",
         "variant": "720p|video",
         "status": "pricing-only",
-        "provenance": "tests/fixtures/kie-pricing-evidence/seedance-2-6-flash-2026-12-23.json: feed rows and models pricingDesc read 2026-12-23: 16.5/27.5 and 34/56.5 credits = 0.0825/0.1375 and 0.17/0.2825 USD per billed second at 720p and 1080p with/without video input",
-        "rationale": "Seedance 2.6 Flash was added after the frozen September catalog; the dated feed capture supplies the rates (with video input, the input and output seconds are billed), and the billed recording confirms the 720p no-video cell."
+        "provenance": "tests/fixtures/kie-pricing-evidence/seedance-rates-2026-12-25.json: feed rows and models pricingDesc read 2026-12-24/25: 13.2/22 and 27.2/45.2 credits = 0.066/0.11 and 0.136/0.226 USD per billed second at 720p and 1080p with/without video input (20% off promo until 2027-01-31T16:00:00Z / 2027-01-31 24:00 UTC+8; regular 16.5/27.5 and 34/56.5 credits)",
+        "rationale": "Seedance 2.6 Flash was added after the frozen September catalog; the 2026-12-25 feed capture supplies the active 20% promo rates (with video input, the input and output seconds are billed). The committed 2026-12-23 recording billed 27.5 credits/s at the regular rate prior to the promo."
       },
       {
         "key": "bytedance/seedance-2-6-flash",
         "variant": "720p|no-video",
         "status": "pricing-only",
-        "provenance": "tests/fixtures/kie-pricing-evidence/seedance-2-6-flash-2026-12-23.json: feed rows and models pricingDesc read 2026-12-23: 16.5/27.5 and 34/56.5 credits = 0.0825/0.1375 and 0.17/0.2825 USD per billed second at 720p and 1080p with/without video input",
-        "rationale": "Seedance 2.6 Flash was added after the frozen September catalog; the dated feed capture supplies the rates (with video input, the input and output seconds are billed), and the billed recording confirms the 720p no-video cell."
+        "provenance": "tests/fixtures/kie-pricing-evidence/seedance-rates-2026-12-25.json: feed rows and models pricingDesc read 2026-12-24/25: 13.2/22 and 27.2/45.2 credits = 0.066/0.11 and 0.136/0.226 USD per billed second at 720p and 1080p with/without video input (20% off promo until 2027-01-31T16:00:00Z / 2027-01-31 24:00 UTC+8; regular 16.5/27.5 and 34/56.5 credits)",
+        "rationale": "Seedance 2.6 Flash was added after the frozen September catalog; the 2026-12-25 feed capture supplies the active 20% promo rates (with video input, the input and output seconds are billed). The committed 2026-12-23 recording billed 27.5 credits/s at the regular rate prior to the promo."
       },
       {
         "key": "bytedance/seedance-2-6-flash",
         "variant": "1080p|video",
         "status": "pricing-only",
-        "provenance": "tests/fixtures/kie-pricing-evidence/seedance-2-6-flash-2026-12-23.json: feed rows and models pricingDesc read 2026-12-23: 16.5/27.5 and 34/56.5 credits = 0.0825/0.1375 and 0.17/0.2825 USD per billed second at 720p and 1080p with/without video input",
-        "rationale": "Seedance 2.6 Flash was added after the frozen September catalog; the dated feed capture supplies the rates (with video input, the input and output seconds are billed), and the billed recording confirms the 720p no-video cell."
+        "provenance": "tests/fixtures/kie-pricing-evidence/seedance-rates-2026-12-25.json: feed rows and models pricingDesc read 2026-12-24/25: 13.2/22 and 27.2/45.2 credits = 0.066/0.11 and 0.136/0.226 USD per billed second at 720p and 1080p with/without video input (20% off promo until 2027-01-31T16:00:00Z / 2027-01-31 24:00 UTC+8; regular 16.5/27.5 and 34/56.5 credits)",
+        "rationale": "Seedance 2.6 Flash was added after the frozen September catalog; the 2026-12-25 feed capture supplies the active 20% promo rates (with video input, the input and output seconds are billed). The committed 2026-12-23 recording billed 27.5 credits/s at the regular rate prior to the promo."
       },
       {
         "key": "bytedance/seedance-2-6-flash",
         "variant": "1080p|no-video",
         "status": "pricing-only",
-        "provenance": "tests/fixtures/kie-pricing-evidence/seedance-2-6-flash-2026-12-23.json: feed rows and models pricingDesc read 2026-12-23: 16.5/27.5 and 34/56.5 credits = 0.0825/0.1375 and 0.17/0.2825 USD per billed second at 720p and 1080p with/without video input",
-        "rationale": "Seedance 2.6 Flash was added after the frozen September catalog; the dated feed capture supplies the rates (with video input, the input and output seconds are billed), and the billed recording confirms the 720p no-video cell."
+        "provenance": "tests/fixtures/kie-pricing-evidence/seedance-rates-2026-12-25.json: feed rows and models pricingDesc read 2026-12-24/25: 13.2/22 and 27.2/45.2 credits = 0.066/0.11 and 0.136/0.226 USD per billed second at 720p and 1080p with/without video input (20% off promo until 2027-01-31T16:00:00Z / 2027-01-31 24:00 UTC+8; regular 16.5/27.5 and 34/56.5 credits)",
+        "rationale": "Seedance 2.6 Flash was added after the frozen September catalog; the 2026-12-25 feed capture supplies the active 20% promo rates (with video input, the input and output seconds are billed). The committed 2026-12-23 recording billed 27.5 credits/s at the regular rate prior to the promo."
       },
       {
         "key": "google/gemini-omni-flash-1-2-extend",
@@ -30373,71 +30373,71 @@
         "key": "bytedance/v1-pro-image-to-video",
         "variant": "480p",
         "status": "pricing-only",
-        "provenance": "https://kie.ai/bytedance/seedance-v1 groupData declares this id and prints this cell (ac-egs1ww re-fetch evidence); no official occurrence in the frozen 2026-09-11 pull",
-        "rationale": "Page-sourced under the pricing/kie.ts page-evidence rule: printed credits x 0.005 equal the cell; no feed row names this id."
+        "provenance": "tests/fixtures/kie-pricing-evidence/seedance-rates-2026-12-25.json: feed rows and models pricingDesc read 2026-12-24/25: 4.62/10.26/23.26 credits = 0.0231/0.0513/0.1163 USD/s at 480p/720p/1080p; no official occurrence in the frozen 2026-09-11 pull",
+        "rationale": "KIE added feed rows and raised Seedance V1 Pro rates after the frozen September catalog (ac-qkpmgo); the dated feed capture supplies the current credit and USD cells."
       },
       {
         "key": "bytedance/v1-pro-image-to-video",
         "variant": "720p",
         "status": "pricing-only",
-        "provenance": "https://kie.ai/bytedance/seedance-v1 groupData declares this id and prints this cell (ac-egs1ww re-fetch evidence); no official occurrence in the frozen 2026-09-11 pull",
-        "rationale": "Page-sourced under the pricing/kie.ts page-evidence rule: printed credits x 0.005 equal the cell; no feed row names this id."
+        "provenance": "tests/fixtures/kie-pricing-evidence/seedance-rates-2026-12-25.json: feed rows and models pricingDesc read 2026-12-24/25: 4.62/10.26/23.26 credits = 0.0231/0.0513/0.1163 USD/s at 480p/720p/1080p; no official occurrence in the frozen 2026-09-11 pull",
+        "rationale": "KIE added feed rows and raised Seedance V1 Pro rates after the frozen September catalog (ac-qkpmgo); the dated feed capture supplies the current credit and USD cells."
       },
       {
         "key": "bytedance/v1-pro-image-to-video",
         "variant": "1080p",
         "status": "pricing-only",
-        "provenance": "https://kie.ai/bytedance/seedance-v1 groupData declares this id and prints this cell (ac-egs1ww re-fetch evidence); no official occurrence in the frozen 2026-09-11 pull",
-        "rationale": "Page-sourced under the pricing/kie.ts page-evidence rule: printed credits x 0.005 equal the cell; no feed row names this id."
+        "provenance": "tests/fixtures/kie-pricing-evidence/seedance-rates-2026-12-25.json: feed rows and models pricingDesc read 2026-12-24/25: 4.62/10.26/23.26 credits = 0.0231/0.0513/0.1163 USD/s at 480p/720p/1080p; no official occurrence in the frozen 2026-09-11 pull",
+        "rationale": "KIE added feed rows and raised Seedance V1 Pro rates after the frozen September catalog (ac-qkpmgo); the dated feed capture supplies the current credit and USD cells."
       },
       {
         "key": "bytedance/v1-pro-text-to-video",
         "variant": "480p",
         "status": "pricing-only",
-        "provenance": "https://kie.ai/bytedance/seedance-v1 groupData declares this id and prints this cell (ac-egs1ww re-fetch evidence); no official occurrence in the frozen 2026-09-11 pull",
-        "rationale": "Page-sourced under the pricing/kie.ts page-evidence rule: printed credits x 0.005 equal the cell; no feed row names this id."
+        "provenance": "tests/fixtures/kie-pricing-evidence/seedance-rates-2026-12-25.json: feed rows and models pricingDesc read 2026-12-24/25: 4.62/10.26/23.26 credits = 0.0231/0.0513/0.1163 USD/s at 480p/720p/1080p; no official occurrence in the frozen 2026-09-11 pull",
+        "rationale": "KIE added feed rows and raised Seedance V1 Pro rates after the frozen September catalog (ac-qkpmgo); the dated feed capture supplies the current credit and USD cells."
       },
       {
         "key": "bytedance/v1-pro-text-to-video",
         "variant": "720p",
         "status": "pricing-only",
-        "provenance": "https://kie.ai/bytedance/seedance-v1 groupData declares this id and prints this cell (ac-egs1ww re-fetch evidence); no official occurrence in the frozen 2026-09-11 pull",
-        "rationale": "Page-sourced under the pricing/kie.ts page-evidence rule: printed credits x 0.005 equal the cell; no feed row names this id."
+        "provenance": "tests/fixtures/kie-pricing-evidence/seedance-rates-2026-12-25.json: feed rows and models pricingDesc read 2026-12-24/25: 4.62/10.26/23.26 credits = 0.0231/0.0513/0.1163 USD/s at 480p/720p/1080p; no official occurrence in the frozen 2026-09-11 pull",
+        "rationale": "KIE added feed rows and raised Seedance V1 Pro rates after the frozen September catalog (ac-qkpmgo); the dated feed capture supplies the current credit and USD cells."
       },
       {
         "key": "bytedance/v1-pro-text-to-video",
         "variant": "1080p",
         "status": "pricing-only",
-        "provenance": "https://kie.ai/bytedance/seedance-v1 groupData declares this id and prints this cell (ac-egs1ww re-fetch evidence); no official occurrence in the frozen 2026-09-11 pull",
-        "rationale": "Page-sourced under the pricing/kie.ts page-evidence rule: printed credits x 0.005 equal the cell; no feed row names this id."
+        "provenance": "tests/fixtures/kie-pricing-evidence/seedance-rates-2026-12-25.json: feed rows and models pricingDesc read 2026-12-24/25: 4.62/10.26/23.26 credits = 0.0231/0.0513/0.1163 USD/s at 480p/720p/1080p; no official occurrence in the frozen 2026-09-11 pull",
+        "rationale": "KIE added feed rows and raised Seedance V1 Pro rates after the frozen September catalog (ac-qkpmgo); the dated feed capture supplies the current credit and USD cells."
       },
       {
         "key": "bytedance/v1-pro-fast-image-to-video",
         "variant": "5|720p",
         "status": "pricing-only",
-        "provenance": "https://kie.ai/bytedance/seedance-v1 groupData declares this id and prints this cell (ac-egs1ww re-fetch evidence); no official occurrence in the frozen 2026-09-11 pull",
-        "rationale": "Page-sourced under the pricing/kie.ts page-evidence rule: printed credits x 0.005 equal the cell; no feed row names this id."
+        "provenance": "tests/fixtures/kie-pricing-evidence/seedance-rates-2026-12-25.json: feed rows and models pricingDesc read 2026-12-24/25: 20.52/41.04 credits = 0.1026/0.2052 USD at 720p and 46.51/93.02 credits = 0.23255/0.4651 USD at 1080p for 5 s / 10 s clips; no official occurrence in the frozen 2026-09-11 pull",
+        "rationale": "KIE added feed rows and raised Seedance V1 Pro Fast rates after the frozen September catalog (ac-qkpmgo); the dated feed capture supplies the current per-video credit and USD cells."
       },
       {
         "key": "bytedance/v1-pro-fast-image-to-video",
         "variant": "10|720p",
         "status": "pricing-only",
-        "provenance": "https://kie.ai/bytedance/seedance-v1 groupData declares this id and prints this cell (ac-egs1ww re-fetch evidence); no official occurrence in the frozen 2026-09-11 pull",
-        "rationale": "Page-sourced under the pricing/kie.ts page-evidence rule: printed credits x 0.005 equal the cell; no feed row names this id."
+        "provenance": "tests/fixtures/kie-pricing-evidence/seedance-rates-2026-12-25.json: feed rows and models pricingDesc read 2026-12-24/25: 20.52/41.04 credits = 0.1026/0.2052 USD at 720p and 46.51/93.02 credits = 0.23255/0.4651 USD at 1080p for 5 s / 10 s clips; no official occurrence in the frozen 2026-09-11 pull",
+        "rationale": "KIE added feed rows and raised Seedance V1 Pro Fast rates after the frozen September catalog (ac-qkpmgo); the dated feed capture supplies the current per-video credit and USD cells."
       },
       {
         "key": "bytedance/v1-pro-fast-image-to-video",
         "variant": "5|1080p",
         "status": "pricing-only",
-        "provenance": "https://kie.ai/bytedance/seedance-v1 groupData declares this id and prints this cell (ac-egs1ww re-fetch evidence); no official occurrence in the frozen 2026-09-11 pull",
-        "rationale": "Page-sourced under the pricing/kie.ts page-evidence rule: printed credits x 0.005 equal the cell; no feed row names this id."
+        "provenance": "tests/fixtures/kie-pricing-evidence/seedance-rates-2026-12-25.json: feed rows and models pricingDesc read 2026-12-24/25: 20.52/41.04 credits = 0.1026/0.2052 USD at 720p and 46.51/93.02 credits = 0.23255/0.4651 USD at 1080p for 5 s / 10 s clips; no official occurrence in the frozen 2026-09-11 pull",
+        "rationale": "KIE added feed rows and raised Seedance V1 Pro Fast rates after the frozen September catalog (ac-qkpmgo); the dated feed capture supplies the current per-video credit and USD cells."
       },
       {
         "key": "bytedance/v1-pro-fast-image-to-video",
         "variant": "10|1080p",
         "status": "pricing-only",
-        "provenance": "https://kie.ai/bytedance/seedance-v1 groupData declares this id and prints this cell (ac-egs1ww re-fetch evidence); no official occurrence in the frozen 2026-09-11 pull",
-        "rationale": "Page-sourced under the pricing/kie.ts page-evidence rule: printed credits x 0.005 equal the cell; no feed row names this id."
+        "provenance": "tests/fixtures/kie-pricing-evidence/seedance-rates-2026-12-25.json: feed rows and models pricingDesc read 2026-12-24/25: 20.52/41.04 credits = 0.1026/0.2052 USD at 720p and 46.51/93.02 credits = 0.23255/0.4651 USD at 1080p for 5 s / 10 s clips; no official occurrence in the frozen 2026-09-11 pull",
+        "rationale": "KIE added feed rows and raised Seedance V1 Pro Fast rates after the frozen September catalog (ac-qkpmgo); the dated feed capture supplies the current per-video credit and USD cells."
       },
       {
         "key": "runway/extend",

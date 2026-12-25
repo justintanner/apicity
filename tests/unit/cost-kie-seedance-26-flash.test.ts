@@ -1,13 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { computeEstimate, PRICING } from "@apicity/cost";
-import evidence from "../fixtures/kie-pricing-evidence/seedance-2-6-flash-2026-12-23.json";
+import evidence from "../fixtures/kie-pricing-evidence/seedance-rates-2026-12-25.json";
 
-// KIE bills Seedance 2.6 Flash per second by resolution and video input (feed and
-// models API read 2026-12-23): with video input, rate x (input + output)
-// seconds; without it, rate x output seconds.
+// KIE bills Seedance 2.6 Flash per second by resolution and video input (20%
+// off limited-time promo until 2027-01-31 24:00 UTC+8 = 2027-01-31T16:00:00Z,
+// feed and models API read 2026-12-24/25): with video input, rate x (input +
+// output) seconds; without it, rate x output seconds.
 const MODEL = "bytedance/seedance-2-6-flash";
 const CREDIT = 0.005;
 const VIDEO = { reference_video_urls: ["https://example.com/a.mp4"] };
+const FLASH_ROWS = evidence.feed.rows.filter((row) =>
+  row.modelDescription.startsWith(`${MODEL},`)
+);
 
 const estimate = (
   input: Record<string, unknown>,
@@ -21,8 +25,8 @@ const estimate = (
 
 describe("kie Seedance 2.6 Flash pricing", () => {
   it("prices each of the four feed rows", () => {
-    expect(evidence.feed.rows).toHaveLength(4);
-    for (const row of evidence.feed.rows) {
+    expect(FLASH_ROWS).toHaveLength(4);
+    for (const row of FLASH_ROWS) {
       const [, resolution, input] = row.modelDescription.match(
         /, (\w+) (with|no) video$/
       )!;
@@ -45,7 +49,7 @@ describe("kie Seedance 2.6 Flash pricing", () => {
   });
 
   it("defaults to 720p and 5 s", () => {
-    expect(estimate({ prompt: "x" }).usd).toBeCloseTo(5 * 27.5 * CREDIT, 12);
+    expect(estimate({ prompt: "x" }).usd).toBeCloseTo(5 * 22 * CREDIT, 12);
   });
 
   it("needs a duration hint for -1, billed at the generated length", () => {
@@ -56,7 +60,7 @@ describe("kie Seedance 2.6 Flash pricing", () => {
       { prompt: "x", duration: -1 },
       { durationSeconds: 7 }
     );
-    expect(hinted.usd).toBeCloseTo(7 * 27.5 * CREDIT, 12);
+    expect(hinted.usd).toBeCloseTo(7 * 22 * CREDIT, 12);
   });
 
   it("warns when the reference video length is not declared", () => {
@@ -67,7 +71,7 @@ describe("kie Seedance 2.6 Flash pricing", () => {
   it("cites the feed anchor", () => {
     expect(PRICING.kie[MODEL].source).toEqual({
       url: "https://kie.ai/seedance-2-6-flash",
-      asOf: "2026-12-23",
+      asOf: "2026-12-25",
     });
   });
 });

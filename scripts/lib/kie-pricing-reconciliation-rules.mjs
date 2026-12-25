@@ -486,9 +486,9 @@ export const RUNTIME_VARIANT_EXCEPTIONS = Object.freeze([
       variant: `${resolution}|${videoInput}`,
       status: "pricing-only",
       provenance:
-        "tests/fixtures/kie-pricing-evidence/seedance-2-6-flash-2026-12-23.json: feed rows and models pricingDesc read 2026-12-23: 16.5/27.5 and 34/56.5 credits = 0.0825/0.1375 and 0.17/0.2825 USD per billed second at 720p and 1080p with/without video input",
+        "tests/fixtures/kie-pricing-evidence/seedance-rates-2026-12-25.json: feed rows and models pricingDesc read 2026-12-24/25: 13.2/22 and 27.2/45.2 credits = 0.066/0.11 and 0.136/0.226 USD per billed second at 720p and 1080p with/without video input (20% off promo until 2027-01-31T16:00:00Z / 2027-01-31 24:00 UTC+8; regular 16.5/27.5 and 34/56.5 credits)",
       rationale:
-        "Seedance 2.6 Flash was added after the frozen September catalog; the dated feed capture supplies the rates (with video input, the input and output seconds are billed), and the billed recording confirms the 720p no-video cell.",
+        "Seedance 2.6 Flash was added after the frozen September catalog; the 2026-12-25 feed capture supplies the active 20% promo rates (with video input, the input and output seconds are billed). The committed 2026-12-23 recording billed 27.5 credits/s at the regular rate prior to the promo.",
     }))
   ),
 
@@ -951,8 +951,6 @@ export const RUNTIME_VARIANT_EXCEPTIONS = Object.freeze([
     ...[
       "bytedance/v1-lite-image-to-video",
       "bytedance/v1-lite-text-to-video",
-      "bytedance/v1-pro-image-to-video",
-      "bytedance/v1-pro-text-to-video",
     ].flatMap((key) =>
       ["480p", "720p", "1080p"].map((variant) => [
         key,
@@ -960,11 +958,6 @@ export const RUNTIME_VARIANT_EXCEPTIONS = Object.freeze([
         variant,
       ])
     ),
-    ...["5|720p", "10|720p", "5|1080p", "10|1080p"].map((variant) => [
-      "bytedance/v1-pro-fast-image-to-video",
-      "https://kie.ai/bytedance/seedance-v1",
-      variant,
-    ]),
   ].map(([key, page, variant]) => ({
     key,
     variant,
@@ -972,6 +965,29 @@ export const RUNTIME_VARIANT_EXCEPTIONS = Object.freeze([
     provenance: `${page} groupData declares this id and prints this cell (ac-egs1ww re-fetch evidence); no official occurrence in the frozen 2026-09-11 pull`,
     rationale:
       "Page-sourced under the pricing/kie.ts page-evidence rule: printed credits x 0.005 equal the cell; no feed row names this id.",
+  })),
+  ...[
+    "bytedance/v1-pro-image-to-video",
+    "bytedance/v1-pro-text-to-video",
+  ].flatMap((key) =>
+    ["480p", "720p", "1080p"].map((variant) => ({
+      key,
+      variant,
+      status: "pricing-only",
+      provenance:
+        "tests/fixtures/kie-pricing-evidence/seedance-rates-2026-12-25.json: feed rows and models pricingDesc read 2026-12-24/25: 4.62/10.26/23.26 credits = 0.0231/0.0513/0.1163 USD/s at 480p/720p/1080p; no official occurrence in the frozen 2026-09-11 pull",
+      rationale:
+        "KIE added feed rows and raised Seedance V1 Pro rates after the frozen September catalog (ac-qkpmgo); the dated feed capture supplies the current credit and USD cells.",
+    }))
+  ),
+  ...["5|720p", "10|720p", "5|1080p", "10|1080p"].map((variant) => ({
+    key: "bytedance/v1-pro-fast-image-to-video",
+    variant,
+    status: "pricing-only",
+    provenance:
+      "tests/fixtures/kie-pricing-evidence/seedance-rates-2026-12-25.json: feed rows and models pricingDesc read 2026-12-24/25: 20.52/41.04 credits = 0.1026/0.2052 USD at 720p and 46.51/93.02 credits = 0.23255/0.4651 USD at 1080p for 5 s / 10 s clips; no official occurrence in the frozen 2026-09-11 pull",
+    rationale:
+      "KIE added feed rows and raised Seedance V1 Pro Fast rates after the frozen September catalog (ac-qkpmgo); the dated feed capture supplies the current per-video credit and USD cells.",
   })),
   ...[
     ["runway/extend", "720p"],

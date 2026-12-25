@@ -837,6 +837,15 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     match: {
       provider: "wavespeed",
       method: "POST",
+      dotPath: "api.v3.meta.museImage2.textToImage",
+    },
+    tier: "expensive",
+    rationale: "One paid image costs $0.01 at 1K or 2K in JPEG, PNG or WebP",
+  },
+  {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
       dotPath: "api.v3.murekaAi.murekaV9.generateBgm",
     },
     tier: "expensive",

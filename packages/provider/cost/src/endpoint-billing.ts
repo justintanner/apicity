@@ -6886,6 +6886,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "wavespeed",
     {
       kind: "metered",
+      unit: "images",
+      source: {
+        url: "https://wavespeed.ai/models/meta/muse-image-2/text-to-image",
+        asOf: "2026-12-25",
+      },
+    },
+    ["POST api.v3.meta.museImage2.textToImage"]
+  ),
+  ...rows(
+    "wavespeed",
+    {
+      kind: "metered",
       unit: "seconds",
       source: {
         url: "https://wavespeed.ai/models/meta/muse-video-2/text-to-video",

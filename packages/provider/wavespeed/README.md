@@ -31,7 +31,7 @@ const wavespeed = createWaveSpeed({ apiKey: process.env.WAVESPEED_API_KEY! });
 
 ## API Reference
 
-160 endpoints across 20 groups. Each method mirrors an upstream URL path.
+161 endpoints across 20 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -1886,6 +1886,23 @@ Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)
 </details>
 
 ### meta
+
+<details>
+<summary><code>POST</code> <b><code>wavespeed.api.v3.meta.museImage2.textToImage</code></b></summary>
+
+<code>POST https://api.wavespeed.ai/api/v3/meta/muse-image-2/text-to-image</code>
+
+Cost tier: <code>expensive</code>
+
+[Upstream docs ↗](https://wavespeed.ai/models/meta/muse-image-2/text-to-image)
+
+```typescript
+const res = await wavespeed.api.v3.meta.museImage2.textToImage({ /* ... */ });
+```
+
+Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)
+
+</details>
 
 <details>
 <summary><code>POST</code> <b><code>wavespeed.api.v3.meta.museVideo2.referenceToVideo</code></b></summary>

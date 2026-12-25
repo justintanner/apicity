@@ -12,10 +12,13 @@ import {
   photoBytes,
   photoDataUrl,
   photoPath,
+  photoUrl,
+  pinnedUrlOf,
   sceneAmbientPrompt,
   sceneClipPrompt,
   scenePhotoPrompt,
   type StreetId,
+  type StreetPhoto,
   type StreetPhotoId,
   type StreetSceneRefs,
 } from "../street-scene-helpers";
@@ -28,6 +31,14 @@ const PHOTO_IDS = Object.keys(STREET_PHOTOS) as StreetPhotoId[];
 const STREET_IDS = Object.keys(STREET_SCENES) as StreetId[];
 
 const IMAGE_FILE = /\.(avif|gif|heic|jpe?g|png|webp)$/i;
+
+/** A raw GitHub URL of a photo at a full commit; group 1 is the file name. */
+const PINNED_URL =
+  /^https:\/\/raw\.githubusercontent\.com\/justintanner\/apicity\/[0-9a-f]{40}\/tests\/fixtures\/photos\/([a-z0-9.-]+)$/;
+
+/** The recording the instruction files tell a new test to copy. */
+const MODEL_TEST =
+  "tests/integration/wavespeed-google-nano-banana-3-edit-street-scene.test.ts";
 
 // JPEG markers a stripped baseline file may carry before its scan data.
 // APP1 (Exif, XMP), APP2 (ICC), APP13 (IPTC) and COM are deliberately absent.
@@ -154,6 +165,31 @@ describe("street-scene input photos", () => {
     );
   });
 
+  it("pins each landed photo's public URL to a full commit", () => {
+    // null only between the pull request that adds a photo and the one that
+    // pins it.
+    const landed = PHOTO_IDS.filter((id) => {
+      const photo: StreetPhoto = STREET_PHOTOS[id];
+      return photo.commit !== null;
+    });
+    expect(landed).toContain("danang");
+    for (const id of landed) {
+      const match = PINNED_URL.exec(photoUrl(id));
+      expect(match?.[1]).toBe(STREET_PHOTOS[id].file);
+    }
+    // A recorded request body holds this exact string.
+    expect(photoUrl("danang")).toBe(
+      "https://raw.githubusercontent.com/justintanner/apicity/e7d427fbb854333f79f2c609674ce65646ee7f76/tests/fixtures/photos/danang.jpg"
+    );
+  });
+
+  it("has no public URL for a photo that is not on main yet", () => {
+    const added: StreetPhoto = { ...STREET_PHOTOS.danang, commit: null };
+    expect(() => pinnedUrlOf(added)).toThrow(
+      "danang.jpg is not on main yet: set its commit in STREET_PHOTOS once it has landed"
+    );
+  });
+
   it("leaves no other input image at the top of tests/fixtures", () => {
     // red.png is a 334-byte synthetic square, not a photo.
     expect(topLevelImages(FIXTURES_DIR)).toEqual(["red.png"]);
@@ -209,6 +245,13 @@ describe("street scenes", () => {
 });
 
 describe("street-scene rule in the instruction files", () => {
+  it("names a model test that exists and uses the helper", () => {
+    const source = readFileSync(path.join(REPO_ROOT, MODEL_TEST), "utf8");
+    expect(source).toContain('from "../street-scene-helpers"');
+    expect(source).toContain("scenePhotoPrompt(");
+    expect(source).toContain("photoUrl(");
+  });
+
   it.each([".claude/CLAUDE.md", "AGENTS.md"])(
     "%s sends new recordings to the photos folder",
     (file) => {
@@ -220,6 +263,8 @@ describe("street-scene rule in the instruction files", () => {
       expect(text).toContain("`tests/fixtures/photos/`");
       expect(text).toContain("`tests/street-scene-helpers.ts`");
       expect(text).toContain("monitor lizards");
+      expect(text).toContain("`photoUrl(id)`");
+      expect(text).toContain(`\`${MODEL_TEST}\``);
       expect(text).toContain("`tests/fixtures/legacy/`");
       expect(text).not.toContain("uses `tests/fixtures/cat1.jpg`");
     }

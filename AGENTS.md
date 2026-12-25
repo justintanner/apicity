@@ -240,7 +240,11 @@ for an image edit fed `danang` and a street, `sceneClipPrompt` for
 reference-to-video, `sceneAmbientPrompt` when one first frame is the only
 input, `STREET_FIRST_LAST_FRAMES` for first/last frame and
 `PORTRAIT_CLIP_PROMPT` for a portrait-only endpoint, and take the street with
-the fewest recordings. Never edit a scene per model and never write a
+the fewest recordings. An endpoint that fetches its inputs gets `photoUrl(id)`,
+pinned to the commit that added the photo; one that takes bytes gets
+`photoDataUrl(id)`. The first such recording,
+`tests/integration/wavespeed-google-nano-banana-3-edit-street-scene.test.ts`,
+is the one to copy. Never edit a scene per model and never write a
 throwaway prompt (`"Give the cat a small red knitted scarf"`): a paid
 generation must return a picture worth keeping. Never add another person's
 photo; a new street shot is the operator's own, prepared with

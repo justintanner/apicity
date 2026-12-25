@@ -11,10 +11,15 @@ import { lastExchangeWasLive } from "./harness";
 
 // Media inputs are public URLs that WaveSpeed fetches. Pinned to commit
 // ba051bee, so a recorded request body stays byte-identical.
-/** tests/fixtures/cat1.jpg, 768x1024. */
+//
+// The cat and the man below are for the recordings that already use them.
+// A new recording takes its image inputs from tests/street-scene-helpers.ts
+// (`photoUrl`) with one of its scenes, as
+// wavespeed-google-nano-banana-3-edit-street-scene.test.ts does.
+/** The retired cat photo, 768x1024: tests/fixtures/cat1.jpg at that commit. */
 export const WAVESPEED_IMAGE =
   "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg";
-/** tests/fixtures/man.jpg, 592x608: a head-and-shoulders portrait. */
+/** The retired man photo, 592x608: a head-and-shoulders portrait. */
 export const WAVESPEED_MAN_IMAGE =
   "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/man.jpg";
 /** tests/fixtures/cat1-kling-o3-3s.mp4: 3.0 s, 720x960, no audio. */

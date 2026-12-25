@@ -402,6 +402,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `@apicity/cli` now passes X media status IDs and xAI batchGet file IDs to the correct arguments. The ElevenLabs RAG overview has its own URL again. Use `.ragIndex.get --documentationId` for a single document and quote X media IDs in JSON. Calls with an unexpected request body and four unsupported Anthropic and xAI uploads fail before sending a request (ac-za4kjn).
+
 - `@apicity/cli`: Overloaded collection/by-id rows across `openai` (7), `polymarket` (6), and `xai` (9) no longer expose internal union parameter names (`idOrOpts`, `reqOrId`, `modelIdOrSignal`, `paramsOrIdOrSignal`, `paramsOrFileId`, `paramsOrFileIdOrSignal`, `paramsOrVoiceIdOrSignal`, `paramsOrConditionIdOrSignal`) in `fullUrl`, `pathParams`, or error hints. Each row now shows its collection/create URL (including `POST https://api.openai.com/v1/chat/completions`) and accepts a plain optional flag (`--id`, `--modelId`, `--fileId`, `--voiceId`, `--conditionId`) while preserving the old internal name as a hidden alias; endpoint comment lint and `gen:call-shapes:check` fail if an internal overload name reappears (ac-c9kqo6).
 
 - **flow2api**: when Google Flow refuses a generation with `UNKNOWN_MODEL_KEY`, `Flow2ApiError` now has a `hint` that names the model, `thinkingLevel` and `imageSize` the request asked for (plus the aspect ratio and duration when set), on `generateContent`, `streamGenerateContent` and `v1.chat.completions`. `@apicity/cli` prints a provider error's own `hint` in its error envelope. The README and the `thinkingLevel` description record that `nano-banana-3` with `HIGH` at 4K and 16:9 was refused this way on 2026-12-25 (ac-9qevm0).

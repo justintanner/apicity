@@ -13,19 +13,14 @@ import {
 import { CliError } from "./errors.js";
 import { loadTsv, type EndpointTsvRow } from "./registry.js";
 
-/**
- * One callable endpoint, as `apicity commands` reports it.
- *
- * `pathParams` and `requestParams` are the two halves of the call shape, and
- * both are needed: an agent told only "this endpoint takes {bucket}" cannot
- * tell whether to pass it as an argument or inside the request body, and gets
- * it wrong for s3, b2, dolthub, openligadb, simplefunctions and thesportsdb.
- * Placeholders the factory substitutes or derives appear in neither list —
- * a caller is never asked for a credential it already configured.
- */
 /** Where the pay gate is enforced for an endpoint on an armed host. */
 export type GateKind = "sdk" | "cli" | "none";
 
+/**
+ * One endpoint as `apicity commands` reports it. The CLI distinguishes URL
+ * arguments, properties of the request object and arguments from `--data`.
+ * Placeholders the provider fills or derives appear in none of the lists.
+ */
 export interface CatalogEntry {
   provider: string;
   dotPath: string;
@@ -36,6 +31,11 @@ export interface CatalogEntry {
   pathParams: string[];
   /** Request-object properties that fill a URL placeholder. */
   requestParams: string[];
+  /**
+   * Arguments no URL placeholder names, each read from the `--data` property
+   * of that name. Present only on a row that has one.
+   */
+  dataParams?: string[];
   /**
    * Say so before calling: the call bills, starts a charge that accrues, has
    * a charge nobody has priced, or sits behind the operator's pay gate.
@@ -153,6 +153,9 @@ export async function loadCatalog(
       docsUrl: row.docsUrl,
       pathParams: shape ? shape.positional.map((p) => p.param) : [],
       requestParams: shape ? shape.fields.map((f) => f.property) : [],
+      ...(shape?.arguments
+        ? { dataParams: shape.arguments.map((a) => a.param) }
+        : {}),
       paid,
       gated,
       gate,

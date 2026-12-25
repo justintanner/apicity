@@ -2078,6 +2078,14 @@ describe("frontier image snapshots", () => {
     ).toBe(false);
   });
 
+  it("maps Muse Image 2 to WaveSpeed alongside MachGen for text-to-image", () => {
+    expect(t2i.endpointMap["Muse Image 2"]).toContainEqual({
+      provider: "wavespeed",
+      dotPath: "api.v3.meta.museImage2.textToImage",
+      pricingKey: "meta/muse-image-2/text-to-image",
+    });
+  });
+
   it("maps WaveSpeed FLUX 3.1 Image to both Quality and Fast rows with explicit mode notes", () => {
     expect(t2i.endpointMap["FLUX 3.1 Image (Quality)"]).toContainEqual({
       provider: "wavespeed",

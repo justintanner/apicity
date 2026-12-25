@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.meta.museImage2.textToImage` and export `WaveSpeedMetaMuseImage2TextToImageRequest` and `WaveSpeedMetaMuseImage2TextToImageRequestSchema`. Pass a nonempty `prompt` and optionally choose one of 11 aspect ratios, `1k` or `2k` resolution, and `jpeg`, `png` or `webp` output. WaveSpeed defaults to a square 2K JPEG (ac-jfgcno).
+
 - Add `api.v3.elevenlabs.scribeV3` (`WaveSpeedElevenlabsScribeV3Method`, `WaveSpeedElevenlabsScribeV3Request`, `WaveSpeedElevenlabsScribeV3RequestSchema`) for ElevenLabs Scribe v3 speech-to-text under the existing `api.v3.elevenlabs` namespace. The schema follows WaveSpeed's published one, read 2026-12-25: required `audio` (public direct HTTP/HTTPS URL or raw/data-URI base64 audio); optional `language_code` (`^[a-z]{2,3}$`), `secondary_language_codes` (up to 100), `numbers_format` (`digits` | `words`), `diarize` (default `false`), `tag_audio_events` (default `true`) and `keyterms` (up to 100 hints, 1–49 characters and at most 5 words each) (ac-5fydrs).
 
 - Add `api.v3.google.lyria4.music` for Google Lyria 4 music generation, declaring the `api.v3.google.lyria4` namespace (`WaveSpeedGoogleLyria4Namespace`, `WaveSpeedGoogleLyria4MusicMethod`, `WaveSpeedGoogleLyria4MusicRequest`, `WaveSpeedGoogleLyria4MusicRequestSchema`): required `prompt` (1-20,000 characters), optional `audio` (URL of an instrumental WAV or MP3 clip of at least 3 seconds) and optional `output_format` (`mp3` or `wav`, default `mp3`). There is no lyrics field or instrumental switch: put lyrics under a `Lyrics:` header, or `Instrumental only, no vocals`, in the prompt. One request returns one song. (ac-24vz3b)

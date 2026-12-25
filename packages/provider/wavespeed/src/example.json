@@ -1187,6 +1187,17 @@
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST api.v3.meta.museImage2.textToImage": {
+    "source": "wavespeed/meta-muse-image-2-text-to-image",
+    "payload": {
+      "prompt": "A vertical 9:16 digital sales creative on a #07190f near-bla… <truncated 1083 chars>",
+      "aspect_ratio": "9:16",
+      "resolution": "1k",
+      "output_format": "jpeg"
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST api.v3.meta.museVideo2.referenceToVideo": {
     "source": "wavespeed/meta-muse-video-2-reference-to-video",
     "payload": {

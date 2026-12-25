@@ -506,6 +506,11 @@ export const FRONTIER = {
             modelId: "Muse-Image-2.0",
             note: "Set model to Muse-Image-2.0 and task_type to T2I. MachGen offers it to accounts with early access; ten ratios at 1K or 2K cost the same.",
           },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.meta.museImage2.textToImage",
+            pricingKey: "meta/muse-image-2/text-to-image",
+          },
         ],
       },
       {

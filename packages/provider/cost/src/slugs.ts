@@ -1367,6 +1367,7 @@ export const MODEL_SLUGS = {
     // Same model kie sells as pixverse-v7/reference-to-video and fal as
     // pixverse/v7/reference-to-video.
     "pixverse/pixverse-v7/reference-to-video": "pixv7",
+    "meta/muse-image-2/text-to-image": "musei2",
     // Same model fal sells as meta/muse-video-2/text-to-video.
     "meta/muse-video-2/text-to-video": "musev2",
     // Same model fal sells as meta/muse-video-2/reference-to-video.
@@ -2794,6 +2795,7 @@ export const MODEL_DISPLAY = {
     "pixverse/pixverse-v7/text-to-video": "PixVerse V7",
     "pixverse/pixverse-v7/image-to-video": "PixVerse V7",
     "pixverse/pixverse-v7/reference-to-video": "PixVerse V7",
+    "meta/muse-image-2/text-to-image": "Muse Image 2",
     "meta/muse-video-2/text-to-video": "Muse Video 2",
     "meta/muse-video-2/reference-to-video": "Muse Video 2",
     "meta/muse-video-2/video-edit": "Muse Video 2 Edit",

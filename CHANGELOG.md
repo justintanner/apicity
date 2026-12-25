@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- WaveSpeed now offers Meta Muse Image 2 at `api.v3.meta.museImage2.textToImage`, alongside MachGen on the text-to-image frontier board. Both 1K and 2K images cost $0.01 each on WaveSpeed (ac-jfgcno).
+
 - **wavespeed**: ElevenLabs Scribe v3 speech-to-text at `api.v3.elevenlabs.scribeV3` (`POST https://api.wavespeed.ai/api/v3/elevenlabs/scribe-v3`, `stt` #3 in the frontier registry). It takes `audio` (public HTTP/HTTPS URL or raw/data-URI base64), plus optional `language_code`, `secondary_language_codes` (up to 100), `numbers_format` (`digits` | `words`), `diarize` (default `false`), `tag_audio_events` (default `true`) and `keyterms` (up to 100 hints, 1–49 characters and at most 5 words each). `@apicity/cost` prices it at $0.010/min ($0.012/min with 1+ keyterms), 10 s minimum ($0.001667 / $0.002) and 60 min cap ($0.600 / $0.720), using `costHints.durationSeconds`. The recorded 5.95 s `dialog.mp3` call debited $0.001667 (ac-5fydrs).
 
 - `@apicity/cli` accepts `{"$file": "<path>"}` in `--data` for Anthropic file uploads, skill creation and skill versions, and for xAI file uploads. Use `describe` to find the file slots. Each file can be up to 512 MiB. Approval hashes and captures use the file digest, size, name and type (ac-z1pgtf).

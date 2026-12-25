@@ -1251,7 +1251,6 @@ describe("MachGen pricing", () => {
       "viduq3",
       "fishs3p",
       "fishd3",
-      "musei2",
     ];
     for (const slug of Object.values(MODEL_SLUGS.machgen))
       expect(elsewhere.has(slug), slug).toBe(!own.includes(slug));

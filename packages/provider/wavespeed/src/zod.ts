@@ -5926,6 +5926,41 @@ export const WaveSpeedBlackForestLabsFlux3p1VideoReferenceToVideoRequestSchema =
       ),
   });
 
+// meta/muse-image-2/text-to-image, from WaveSpeed's published schema
+// (/center/default/api/v1/model_schema, read 2026-12-25).
+export const WaveSpeedMetaMuseImage2TextToImageRequestSchema = z.strictObject({
+  prompt: z
+    .string()
+    .min(1)
+    .describe("Describe the image. Put text to render in quotes."),
+  aspect_ratio: z
+    .enum([
+      "1:1",
+      "3:2",
+      "2:3",
+      "4:3",
+      "3:4",
+      "16:9",
+      "9:16",
+      "21:9",
+      "9:21",
+      "4:1",
+      "1:4",
+    ])
+    .optional()
+    .describe("Image aspect ratio. WaveSpeed defaults to `1:1`."),
+  resolution: z
+    .enum(["1k", "2k"])
+    .optional()
+    .describe(
+      "Image resolution. WaveSpeed defaults to `2k`. Both sizes cost the same."
+    ),
+  output_format: z
+    .enum(["jpeg", "png", "webp"])
+    .optional()
+    .describe("Output image format. WaveSpeed defaults to `jpeg`."),
+});
+
 // meta/muse-video-2/text-to-video, from WaveSpeed's published schema
 // (/center/default/api/v1/model_schema, read 2026-12-17). WaveSpeed names no
 // output resolution; the T2V board row is the 720p variant.

@@ -3668,6 +3668,16 @@ export const wavespeed: Record<string, ModelPricing> = {
       "2026-12-17"
     ),
   },
+  // The model page and free /api/v3/model/pricing quotes agree on one
+  // image at the same price for both resolutions and all three formats.
+  "meta/muse-image-2/text-to-image": {
+    kind: "perUnit",
+    unit: "images",
+    units: () => 1,
+    select: [],
+    rates: { "": 0.01 },
+    source: source("meta/muse-image-2/text-to-image", "2026-12-25"),
+  },
   // meta/muse-video-2/text-to-video: page base_price 80000 micros, min_price
   // 80000, discount_rate 100 on 2026-12-18 (formula_shape bcf7473129f9dfd5,
   // price input duration only). Its llms.txt table and 23 free quotes the same

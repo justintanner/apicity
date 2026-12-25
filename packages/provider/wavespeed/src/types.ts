@@ -82,6 +82,7 @@ import type {
   WaveSpeedPixversePixverseV7ImageToVideoRequestSchema,
   WaveSpeedPixversePixverseV7ReferenceToVideoRequestSchema,
   WaveSpeedPixversePixverseV7TextToVideoRequestSchema,
+  WaveSpeedMetaMuseImage2TextToImageRequestSchema,
   WaveSpeedMetaMuseVideo2TextToVideoRequestSchema,
   WaveSpeedMetaMuseVideo2ReferenceToVideoRequestSchema,
   WaveSpeedMetaMuseVideo2VideoEditRequestSchema,
@@ -2543,6 +2544,21 @@ export interface WaveSpeedPixversePixverseV7Namespace {
 export interface WaveSpeedPixverseNamespace {
   pixverseV7: WaveSpeedPixversePixverseV7Namespace;
 }
+export type WaveSpeedMetaMuseImage2TextToImageRequest = z.input<
+  typeof WaveSpeedMetaMuseImage2TextToImageRequestSchema
+>;
+
+/** Poll `api.v3.predictions.result` with the returned prediction ID. */
+export interface WaveSpeedMetaMuseImage2TextToImageMethod {
+  (
+    request: WaveSpeedMetaMuseImage2TextToImageRequest,
+    signal?: AbortSignal
+  ): Promise<WaveSpeedPredictionResponse>;
+  schema: typeof WaveSpeedMetaMuseImage2TextToImageRequestSchema;
+}
+export interface WaveSpeedMetaMuseImage2Namespace {
+  textToImage: WaveSpeedMetaMuseImage2TextToImageMethod;
+}
 export type WaveSpeedMetaMuseVideo2TextToVideoRequest = z.input<
   typeof WaveSpeedMetaMuseVideo2TextToVideoRequestSchema
 >;
@@ -2585,6 +2601,7 @@ export interface WaveSpeedMetaMuseVideo2Namespace {
   videoEdit: WaveSpeedMetaMuseVideo2VideoEditMethod;
 }
 export interface WaveSpeedMetaNamespace {
+  museImage2: WaveSpeedMetaMuseImage2Namespace;
   museVideo2: WaveSpeedMetaMuseVideo2Namespace;
 }
 export interface WaveSpeedV3Namespace {

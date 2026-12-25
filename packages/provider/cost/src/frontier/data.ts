@@ -2296,6 +2296,11 @@ export const FRONTIER = {
             dotPath: "v1.speechToText",
             modelId: "scribe_v3",
           },
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.elevenlabs.scribeV3",
+            pricingKey: "elevenlabs/scribe-v3",
+          },
         ],
       },
       {

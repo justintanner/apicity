@@ -32,6 +32,7 @@ import {
   WaveSpeedElevenlabsElevenV4TurboRequestSchema,
   WaveSpeedElevenlabsMusicRequestSchema,
   WaveSpeedElevenlabsMusicV2RequestSchema,
+  WaveSpeedElevenlabsScribeV3RequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashImageToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p1FlashReferenceToVideoRequestSchema,
   WaveSpeedGoogleGeminiOmni1p2FlashReferenceToVideoRequestSchema,
@@ -4458,6 +4459,168 @@ describe("wavespeed elevenlabs/music-v2", () => {
           output_format: "mp3_standard",
         },
       ],
+    ] as const) {
+      expect(schema.safeParse(payload).success, label).toBe(false);
+    }
+  });
+});
+
+describe("wavespeed elevenlabs/scribe-v3", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/elevenlabs-scribe-v3-2026-12-25.json",
+      "utf8"
+    )
+  ) as {
+    request_schema: {
+      required: string[];
+      properties: {
+        audio: { type: string };
+        language_code: {
+          type: string;
+          pattern: string;
+          "x-suggestions": string[];
+        };
+        secondary_language_codes: {
+          type: string;
+          maxItems: number;
+          items: { type: string };
+        };
+        numbers_format: { type: string; enum: string[] };
+        diarize: { type: string; default: boolean };
+        tag_audio_events: { type: string; default: boolean };
+        keyterms: {
+          type: string;
+          default: string[];
+          maxItems: number;
+          items: {
+            type: string;
+            minLength: number;
+            maxLength: number;
+            pattern: string;
+          };
+        };
+      };
+      "x-order-properties": string[];
+    };
+    refused: {
+      case: string;
+      payload?: Record<string, unknown>;
+      repeatItem?: string;
+      count?: number;
+      status: number;
+    }[];
+  };
+  const catalog = evidence.request_schema;
+  const schema = WaveSpeedElevenlabsScribeV3RequestSchema;
+  const RECORDED = {
+    audio:
+      "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/dialog.mp3",
+  };
+
+  it("adds scribeV3 under api.v3.elevenlabs and matches the published schema", async () => {
+    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
+    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
+
+    expect(Object.keys(wavespeed.api.v3.elevenlabs)).toContain("scribeV3");
+    const scribeV3 = wavespeed.api.v3.elevenlabs.scribeV3;
+    expect(scribeV3.schema).toBe(schema);
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(
+      Object.entries(schema.shape)
+        .filter(([, field]) => !field.safeParse(undefined).success)
+        .map(([key]) => key)
+    ).toEqual(catalog.required);
+    expect(catalog.properties.audio.type).toBe("string");
+    expect(catalog.properties.language_code.pattern).toBe("^[a-z]{2,3}$");
+    expect(catalog.properties.secondary_language_codes.maxItems).toBe(100);
+    expect(catalog.properties.numbers_format.enum).toEqual(["digits", "words"]);
+    expect(catalog.properties.diarize.default).toBe(false);
+    expect(catalog.properties.tag_audio_events.default).toBe(true);
+    expect(catalog.properties.keyterms).toMatchObject({
+      default: [],
+      maxItems: 100,
+      items: {
+        minLength: 1,
+        maxLength: 49,
+      },
+    });
+    expect(schema.parse(RECORDED)).toEqual(RECORDED);
+
+    await scribeV3(RECORDED);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].url).toBe(
+      "https://api.wavespeed.ai/api/v3/elevenlabs/scribe-v3"
+    );
+    expect(requests[0].init.method).toBe("POST");
+    expect(JSON.parse(String(requests[0].init.body))).toEqual(RECORDED);
+  });
+
+  it("refuses every keyterm and enum input WaveSpeed refused", () => {
+    expect(evidence.refused.length).toBeGreaterThanOrEqual(9);
+    for (const item of evidence.refused) {
+      expect(item.status).toBe(400);
+      const payload =
+        item.payload ??
+        ({
+          audio: RECORDED.audio,
+          keyterms: Array.from(
+            { length: item.count! },
+            (_, i) => `${item.repeatItem}${i}`
+          ),
+        } as Record<string, unknown>);
+      expect(schema.safeParse(payload).success, item.case).toBe(false);
+    }
+  });
+
+  it("accepts documented language suggestions, URL or base64 audio, optional fields, and bounds, and rejects invalid payloads", () => {
+    for (const code of catalog.properties.language_code["x-suggestions"]) {
+      expect(
+        schema.safeParse({ ...RECORDED, language_code: code }).success,
+        code
+      ).toBe(true);
+    }
+    expect(
+      schema.safeParse({ audio: "data:audio/mpeg;base64,SUQzAw==" }).success
+    ).toBe(true);
+    expect(schema.safeParse({ audio: "SUQzAw==" }).success).toBe(true);
+    expect(
+      schema.safeParse({
+        ...RECORDED,
+        language_code: "eng",
+        secondary_language_codes: ["spa", "fra"],
+        numbers_format: "digits",
+        diarize: true,
+        tag_audio_events: false,
+        keyterms: ["a".repeat(49), "one two three four five", "Scribe-v3"],
+      }).success
+    ).toBe(true);
+    expect(
+      schema.safeParse({
+        ...RECORDED,
+        numbers_format: "words",
+        keyterms: Array.from({ length: 100 }, (_, i) => `term${i}`),
+        secondary_language_codes: Array.from({ length: 100 }, () => "en"),
+      }).success
+    ).toBe(true);
+
+    for (const [label, payload] of [
+      ["missing audio", {}],
+      ["empty audio", { audio: "" }],
+      ["language_code 1 char", { ...RECORDED, language_code: "e" }],
+      ["language_code 4 chars", { ...RECORDED, language_code: "engl" }],
+      ["language_code uppercase", { ...RECORDED, language_code: "EN" }],
+      ["invalid numbers_format", { ...RECORDED, numbers_format: "roman" }],
+      [
+        "secondary_language_codes over 100",
+        {
+          ...RECORDED,
+          secondary_language_codes: Array.from({ length: 101 }, () => "en"),
+        },
+      ],
+      ["keyterm leading space", { ...RECORDED, keyterms: [" lead"] }],
+      ["keyterm trailing space", { ...RECORDED, keyterms: ["trail "] }],
+      ["diarize as string", { ...RECORDED, diarize: "true" }],
     ] as const) {
       expect(schema.safeParse(payload).success, label).toBe(false);
     }

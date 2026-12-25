@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed `elevenlabs/scribe-v3` (`POST api.v3.elevenlabs.scribeV3`, slug `scribe3`, display `Scribe v3`, tier `expensive`) from the model page and free `POST /api/v3/model/price` quotes read 2026-12-25: $0.010/min base ($0.012/min with 1+ `keyterms`, 1.2x), 10 s minimum ($0.001667 / $0.002) and 60 min cap ($0.600 / $0.720), using `costHints.durationSeconds` (omission fails closed). Record metered per-second billing and map `wavespeed` beside `elevenlabs` under `Scribe v3` (`stt` #3) in the frontier `stt` registry. The recorded 5.95 s `dialog.mp3` call debited $0.001667 (wallet `2.873207` → `2.871540` USD) (ac-5fydrs).
+
 - Price fal `kling/v4.5-preview/image-to-video` (`POST kling.v4p5Preview.imageToVideo`, slug `kling4p5`, display `"Kling 4.5 Preview"`) from the model card and pricing API read 2026-12-25: $0.066/s at `480p` (Draft Mode) and $0.246/s at `1080p` (default), with `duration` as on the other Kling 4.5 Preview routes. The frontier registry maps the `i2v` #1 row to it beside MachGen. The recorded 3 s `480p` call billed `x-fal-billable-units: 0.8049`, $0.1980054, against an estimate of $0.198 (ac-9i8n1y).
 
 - Price fal `kling/v4.5-preview/text-to-video` (`POST kling.v4p5Preview.textToVideo`, slug `kling4p5`, display `"Kling 4.5 Preview"`) from the model card and pricing API read 2026-12-25: $0.066/s at `480p` (Draft Mode) and $0.246/s at `1080p` (default), with `duration` as on reference-to-video. The frontier registry maps the `t2v` #1 row to it beside MachGen. The recorded 3 s `480p` call billed `x-fal-billable-units: 0.8049`, $0.1980054, against an estimate of $0.198 (ac-p31ire).

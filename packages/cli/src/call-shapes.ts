@@ -9819,6 +9819,15 @@ export const CALL_SHAPES: Record<string, CallShape> = {
     injected: [],
     derived: [],
   },
+  "youtube\tGET\tvideoMetadata": {
+    provider: "youtube",
+    method: "GET",
+    dotPath: "videoMetadata",
+    positional: [],
+    fields: [{ placeholder: "videoId", property: "videoId" }],
+    injected: [],
+    derived: [],
+  },
   "thesportsdb\tGET\tv1.lookupplayer": {
     provider: "thesportsdb",
     method: "GET",

@@ -2145,7 +2145,7 @@ xai	v1.videos.generations	POST	prohibitive	Video generation; direct media-genera
 xai	v1.videos.generations.imageToVideo	POST	prohibitive	Image-to-video generation; direct media-generation cost per video
 youtube	channels.list	GET	cheap	YouTube Data API v3; quota-limited but free (no USD compute cost)
 youtube	transcripts	GET	cheap	YouTube Data API v3; quota-limited but free (no USD compute cost)
-youtube	videoMetadata	?	cheap	YouTube Data API v3; quota-limited but free (no USD compute cost)
+youtube	videoMetadata	GET	cheap	YouTube Data API v3; quota-limited but free (no USD compute cost)
 youtube	videos.insert	POST	cheap	YouTube Data API v3; quota-limited but free (no USD compute cost)
 youtube	videos.list	GET	cheap	YouTube Data API v3; quota-limited but free (no USD compute cost)
 zaicoding	api.coding.paas.v4.chat.completions	POST	expensive	Metered z.ai coding LLM provider; per-call token cost bills real money

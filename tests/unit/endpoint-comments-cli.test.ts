@@ -1,6 +1,9 @@
 import { spawnSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
-import { parseMethodCommentLine } from "../../scripts/check-endpoint-comments.mjs";
+import {
+  parseMethodCommentLine,
+  validateCatalogTsv,
+} from "../../scripts/check-endpoint-comments.mjs";
 import { repoRoot } from "../../scripts/lib/provider-scope.mjs";
 
 function runEndpointComments(args: string[]) {
@@ -40,6 +43,50 @@ describe("parseMethodCommentLine", () => {
     expect(parseMethodCommentLine("// WS ws://host/a")).toBeNull();
     expect(parseMethodCommentLine("// POST wss://host/a")).toBeNull();
     expect(parseMethodCommentLine("// GET wss://host/a")).toBeNull();
+  });
+});
+
+describe("validateCatalogTsv", () => {
+  const header = "provider\tdotPath\tmethod\tfullUrl\tdocsUrl";
+
+  it("accepts valid HTTP and WS catalog rows", () => {
+    const tsv = [
+      header,
+      "youtube\tvideoMetadata\tGET\thttps://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={videoId}&format=json\thttps://developers.google.com/youtube/player_parameters",
+      "xai\tv1.realtime\tWS\twss://api.x.ai/v1/realtime\thttps://docs.x.ai/realtime",
+    ].join("\n");
+
+    expect(validateCatalogTsv(tsv)).toEqual([]);
+  });
+
+  it("fails when any row has ? as its method or URL", () => {
+    const tsv = [
+      header,
+      "youtube\tvideoMetadata\t?\t?\thttps://developers.google.com/youtube/player_parameters",
+      "openai\tv1.models\tGET\t?\thttps://platform.openai.com/docs",
+      "xai\tv1.chat\t?\thttps://api.x.ai/v1/chat\thttps://docs.x.ai/chat",
+    ].join("\n");
+
+    const errors = validateCatalogTsv(tsv);
+    expect(errors).toHaveLength(4);
+    expect(errors[0]).toContain("youtube.videoMetadata");
+    expect(errors[0]).toContain('got: "?"');
+    expect(errors[1]).toContain("youtube.videoMetadata");
+    expect(errors[1]).toContain('got: "?"');
+    expect(errors[2]).toContain("openai.v1.models");
+    expect(errors[3]).toContain("xai.v1.chat");
+  });
+
+  it("scopes validation when providers are specified and rejects WS scheme mismatches", () => {
+    const tsv = [
+      header,
+      "youtube\tvideoMetadata\t?\t?\thttps://developers.google.com/youtube/player_parameters",
+      "xai\tv1.realtime\tWS\thttps://api.x.ai/v1/realtime\thttps://docs.x.ai/realtime",
+    ].join("\n");
+
+    expect(validateCatalogTsv(tsv, ["youtube"])).toHaveLength(2);
+    expect(validateCatalogTsv(tsv, ["xai"])).toHaveLength(1);
+    expect(validateCatalogTsv(tsv, ["openai"])).toEqual([]);
   });
 });
 

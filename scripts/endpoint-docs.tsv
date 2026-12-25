@@ -1881,8 +1881,8 @@ openf1	v1.teamRadio	GET	https://api.openf1.org/v1/team_radio{query}	https://open
 openf1	v1.weather	GET	https://api.openf1.org/v1/weather{query}	https://openf1.org/docs/#weather
 openf1	token	POST	https://api.openf1.org/token	https://openf1.org/auth.html
 youtube	channels.list	GET	https://www.googleapis.com/youtube/v3/channels{query}	https://developers.google.com/youtube/v3/docs/channels/list
-youtube	transcripts	GET	https://www.youtube.com/watch?v={videoId}
-youtube	videoMetadata	?	?	https://developers.google.com/youtube/player_parameters
+youtube	transcripts	GET	https://www.youtube.com/watch?v={videoId}	https://github.com/jdepoix/youtube-transcript-api
+youtube	videoMetadata	GET	https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={videoId}&format=json	https://developers.google.com/youtube/player_parameters
 youtube	videos.insert	POST	https://www.googleapis.com/youtube/v3/videos{query}	https://developers.google.com/youtube/v3/docs/videos/insert
 youtube	videos.list	GET	https://www.googleapis.com/youtube/v3/videos{query}	https://developers.google.com/youtube/v3/docs/videos/list
 thesportsdb	v1.lookupplayer	GET	https://www.thesportsdb.com/api/v1/json/{apiKey}/lookupplayer.php?id={idPlayer}	https://thedatadb.readme.io/reference/getplayerbyid

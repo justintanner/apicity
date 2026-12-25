@@ -58,6 +58,8 @@ Source: [`packages/provider/youtube/src/youtube.ts`](src/youtube.ts)
 
 Cost tier: <code>cheap</code>
 
+[Upstream docs ↗](https://github.com/jdepoix/youtube-transcript-api)
+
 ```typescript
 const res = await youtube.transcripts.get({ /* ... */ });
 ```
@@ -69,7 +71,9 @@ Source: [`packages/provider/youtube/src/youtube.ts`](src/youtube.ts)
 ### videoMetadata
 
 <details>
-<summary><b><code>youtube.videoMetadata</code></b></summary>
+<summary><code>GET</code> <b><code>youtube.videoMetadata</code></b></summary>
+
+<code>GET https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={videoId}&format=json</code>
 
 Cost tier: <code>cheap</code>
 

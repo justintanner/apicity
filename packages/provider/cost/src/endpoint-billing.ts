@@ -8375,7 +8375,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     [
       "GET channels.list",
       "GET transcripts",
-      "? videoMetadata",
+      "GET videoMetadata",
       "POST videos.insert",
       "GET videos.list",
     ]

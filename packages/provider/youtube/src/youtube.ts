@@ -464,7 +464,8 @@ export function createYouTube(opts?: YouTubeOptions): YouTubeProvider {
     { schema: YouTubeGetTranscriptRequestSchema }
   );
 
-  // GET https://www.youtube.com/oembed?url={videoUrl}&format=json
+  // sig-ok: videoMetadata wraps YouTube's public oEmbed endpoint
+  // GET https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={videoId}&format=json
   // Docs: https://developers.google.com/youtube/player_parameters
   const getVideoMetadata = Object.assign(
     async (
@@ -487,15 +488,17 @@ export function createYouTube(opts?: YouTubeOptions): YouTubeProvider {
       }
 
       try {
-        const oembedUrl = `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`;
-        const res = await doFetch(oembedUrl, {
-          method: "GET",
-          headers: {
-            "User-Agent":
-              "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-          },
-          signal: controller.signal,
-        });
+        const res = await doFetch(
+          `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`,
+          {
+            method: "GET",
+            headers: {
+              "User-Agent":
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+            },
+            signal: controller.signal,
+          }
+        );
 
         clearTimeout(timeoutId);
 

@@ -295,25 +295,39 @@ Tests use `setupPolly(recordingName)` / `teardownPolly(ctx)` from `tests/harness
 
 **Media-to-media input images (operator, 2026-12-25).** Every new recording
 that feeds an image into a generation — image-to-video, reference-to-video,
-first/last frame, image edit, or any other media-to-media call — takes it from
-`tests/fixtures/photos/` through `tests/street-scene-helpers.ts`: `danang.jpg`
-(the operator, the only person) and eight of his own street photos of Bangkok,
-each with a written scene that puts him in that street with monitor lizards
-behind him, shot like an ordinary Instagram phone photo. Use `scenePhotoPrompt`
-for an image edit fed `danang` and a street, `sceneClipPrompt` for
-reference-to-video, `sceneAmbientPrompt` when one first frame is the only
-input, `STREET_FIRST_LAST_FRAMES` for first/last frame and
-`PORTRAIT_CLIP_PROMPT` for a portrait-only endpoint, and take the street with
-the fewest recordings. An endpoint that fetches its inputs gets `photoUrl(id)`,
-pinned to the commit that added the photo; one that takes bytes gets
-`photoDataUrl(id)`. The first such recording,
+first/last frame, image edit, or any other media-to-media call — takes it
+through `tests/street-scene-helpers.ts`, from `tests/fixtures/photos/` or
+`tests/fixtures/stills/`. The photos are `danang.jpg` (the operator, the only
+person) and eight of his own street photos of Bangkok, each with a written
+scene that puts him in that street with monitor lizards behind him, shot like
+an ordinary Instagram phone photo. The stills are those scenes as an image
+edit drew them, one generated picture per street. An image edit is fed
+`danang` and a street with `scenePhotoPrompt`. **A video starts from the
+street's still**, so the man, the street and the lizards are already in the
+first frame: image-to-video takes `stillUrl(street)` with
+`stillClipPrompt(street)`, first/last frame takes the two stills of
+`STREET_FIRST_LAST_FRAMES`, a reference-to-video endpoint that takes images
+gets the still (and `danang` for his face) with
+`stillClipPrompt(street, refs)`, and `PORTRAIT_CLIP_PROMPT` is for a
+portrait-only endpoint. **Every clip is wordless physical comedy**: he lives
+in Thailand and watches or joins everyday Thai life in an earnest, slightly
+wrong way (a wai for a passing lizard, flip-flops left at the edge of a
+puddle). The joke is on him, nobody speaks, nobody else is added, and the clip
+should pass for real phone footage; keep a new beat off anything sacred (no
+monk, temple, spirit house, royal image or anthem). Take the street with the
+fewest recordings. An endpoint that fetches its inputs gets `photoUrl(id)` or
+`stillUrl(street)`, pinned to the commit that added the file; one that takes
+bytes gets `photoDataUrl(id)` or `stillDataUrl(street)`. The first such
+recording,
 `tests/integration/wavespeed-google-nano-banana-3-edit-street-scene.test.ts`,
-is the one to copy. Never edit a scene per model and never write a
-throwaway prompt (`"Give the cat a small red knitted scarf"`): a paid
-generation must return a picture worth keeping. Never add another person's
-photo; a new street shot is the operator's own, prepared with
+is the one to copy for an image edit; it also makes the stills. Never edit a
+scene per model and never write a throwaway prompt
+(`"Give the cat a small red knitted scarf"`): a paid generation must return a
+picture or a clip worth keeping. Never add another person's photo; a new
+street shot is the operator's own, prepared with
 `tests/fixtures/photos/prepare.sh` (sRGB JPEG, every metadata segment removed,
-plates and house numbers blurred) and looked at before it is committed.
+plates and house numbers blurred) and looked at before it is committed, and so
+is a new still (`tests/fixtures/stills/README.md`).
 `tests/fixtures/legacy/` holds the retired cat, man, charsheet, beach and
 studio images only for recordings whose replay matches on them; do not use it
 for new tests, and move a test to a street scene whenever you re-record it.

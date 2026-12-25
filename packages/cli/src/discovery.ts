@@ -1,11 +1,12 @@
 import {
+  callShapeFor,
   findEntries,
   loadCatalog,
   selectEntry,
   type CatalogEntry,
   type GateKind,
 } from "./catalog.js";
-import { CALL_SHAPES, callShapeKey, type CallShape } from "./call-shapes.js";
+import type { CallShape } from "./call-shapes.js";
 import {
   loadCostHelpers,
   type FrontierHelperEntry,
@@ -20,13 +21,17 @@ import {
   type CredentialFlags,
 } from "./credentials.js";
 import { CliError } from "./errors.js";
-import { errorMessage } from "./internal.js";
+import { errorMessage, isRecord } from "./internal.js";
 import {
   PROVIDERS,
   type InstantiatedProvider,
   type ProviderSpec,
 } from "./providers.js";
-import { resolveEndpointFn, type EndpointFn } from "./registry.js";
+import {
+  ownsMethodLeaf,
+  resolveEndpointFn,
+  type EndpointFn,
+} from "./registry.js";
 import { zodToJsonSchema, type JsonSchema } from "./schema.js";
 
 /**
@@ -239,6 +244,7 @@ function formatParams(entry: CatalogEntry): string {
   return [
     ...entry.pathParams.map((name) => `<${name}>`),
     ...entry.requestParams,
+    ...(entry.dataParams ?? []),
   ].join(" ");
 }
 
@@ -291,20 +297,53 @@ export async function describeEndpoint(
 
   const loadProvider = options.loadProvider ?? defaultLoader;
   const instance = await loadProvider(provider);
-  const fn = resolveEndpointFn(instance, entry.method, entry.dotPath);
+  const fn = resolveEndpointFn(instance, entry.method, entry.dotPath, {
+    skipMethodLeaf: ownsMethodLeaf(catalog, entry),
+  });
 
   const description: EndpointDescription = {
     ...entry,
-    callShape: CALL_SHAPES[callShapeKey(provider, entry.method, dotPath)],
+    callShape: callShapeFor(entry),
   };
   if (fn) {
     const endpoint = fn as EndpointFn;
     if (endpoint.schema !== undefined) {
       description.schema = zodToJsonSchema(endpoint.schema);
     }
-    if (endpoint.example !== undefined) description.example = endpoint.example;
+    if (endpoint.example !== undefined) {
+      description.example = exampleForShape(
+        description.callShape,
+        endpoint.example
+      );
+    }
   }
   return description;
+}
+
+/**
+ * The example as this row accepts it. An example payload is the recorded
+ * request, so on a row with declared arguments and no request object it can
+ * carry keys the endpoint sets itself (x media status sends
+ * `command=STATUS`): those are dropped, because passing them is refused.
+ */
+function exampleForShape(
+  shape: CallShape | undefined,
+  example: unknown
+): unknown {
+  if (!shape?.arguments || shape.body !== "none") return example;
+  if (!isRecord(example) || !isRecord(example.payload)) return example;
+  const accepted = new Set([
+    ...shape.arguments.flatMap((a) =>
+      a.alias ? [a.param, a.alias] : [a.param]
+    ),
+    ...shape.fields.map((f) => f.property),
+  ]);
+  return {
+    ...example,
+    payload: Object.fromEntries(
+      Object.entries(example.payload).filter(([key]) => accepted.has(key))
+    ),
+  };
 }
 
 export async function runDescribe(
@@ -342,6 +381,12 @@ function describeText(description: EndpointDescription): string {
     `docs:          ${description.docsUrl}`,
     `pathParams:    ${pathParamsText}`,
     `requestParams: ${description.requestParams.join(", ") || "(none)"}`,
+    ...(description.dataParams
+      ? [`dataParams:    ${description.dataParams.join(", ")}`]
+      : []),
+    ...(description.callShape?.body === "none" && !description.dataParams
+      ? ["body:          none"]
+      : []),
     `paid:          ${description.paid ? "yes" : "no"}`,
     `billing:       ${description.billing}`,
     `gated:         ${description.gated ? "yes" : "no"}`,

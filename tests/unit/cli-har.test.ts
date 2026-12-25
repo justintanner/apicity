@@ -45,6 +45,9 @@ async function run(args: string[], options: EndpointOptions = {}) {
   return { exit, out, err };
 }
 const endpoint = ["openai", "v1.models", "--method", "GET"];
+// A row that takes a request object: `v1.models` takes none, so a body on it
+// is refused before the capture starts.
+const bodyEndpoint = ["openai", "v1.organization.costs"];
 function index() {
   return readFileSync(join(dir, "index.jsonl"), "utf8")
     .trim()
@@ -71,24 +74,21 @@ function fake(
     );
   });
   return {
-    instantiate: async (_name, _spec, _secret, overrides) => ({
-      get: {
-        v1: {
-          models: async () => {
-            if (outcome === "local_error") throw new Error("local refusal");
-            const response = await (overrides.fetch ?? fetch)(
-              "https://api.openai.com/v1/models",
-              { headers: { Authorization: "Bearer fake-secret" } }
-            );
-            if (!response.ok)
-              throw Object.assign(new Error("provider refusal"), {
-                status: response.status,
-              });
-            return response.json();
-          },
-        },
-      },
-    }),
+    instantiate: async (_name, _spec, _secret, overrides) => {
+      const models = async () => {
+        if (outcome === "local_error") throw new Error("local refusal");
+        const response = await (overrides.fetch ?? fetch)(
+          "https://api.openai.com/v1/models",
+          { headers: { Authorization: "Bearer fake-secret" } }
+        );
+        if (!response.ok)
+          throw Object.assign(new Error("provider refusal"), {
+            status: response.status,
+          });
+        return response.json();
+      };
+      return { get: { v1: { models, organization: { costs: models } } } };
+    },
   };
 }
 
@@ -128,7 +128,7 @@ describe("CLI HAR capture", () => {
     async (outcome) => {
       const result = await run(
         [
-          ...endpoint,
+          ...bodyEndpoint,
           "--capture-har",
           "--verbose",
           "--data",

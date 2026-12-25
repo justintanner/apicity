@@ -1,9 +1,10 @@
+import { normalizeRequest } from "./args.js";
 import type { CallShape } from "./call-shapes.js";
-import type { CatalogEntry } from "./catalog.js";
+import { callShapeFor, type CatalogEntry } from "./catalog.js";
 import { CliError } from "./errors.js";
 import { isRecord } from "./internal.js";
 import type { InstantiatedProvider } from "./providers.js";
-import { resolveEndpoint } from "./registry.js";
+import { resolveEndpoint, type ResolveOptions } from "./registry.js";
 
 export interface BindArgumentsOptions {
   entry: CatalogEntry;
@@ -30,22 +31,58 @@ export interface BindArgumentsOptions {
  * ordinary arguments.
  */
 export function bindArguments(options: BindArgumentsOptions): unknown[] {
+  // The same refusals as the CLI path, for every caller of this function: a
+  // body the endpoint cannot take is never dropped and never bound into the
+  // parameter after the last positional, which is the AbortSignal.
+  const shape = options.shape ?? callShapeFor(options.entry);
+  const body = normalizeRequest(
+    shape,
+    isEmptyBody(options.body) ? undefined : options.body,
+    { positional: options.positional }
+  );
+  if (shape?.arguments && shape.arguments.length > 0) {
+    return bindDeclared(shape, options.positional, body);
+  }
+
   const args: unknown[] = [];
 
-  for (const positional of options.shape?.positional ?? []) {
+  for (const positional of shape?.positional ?? []) {
     const value = options.positional[positional.param];
     if (value === undefined) continue;
     args.push(value);
   }
 
   if (options.entry.gate === "sdk") {
-    args.push(options.body ?? {});
+    args.push(body ?? {});
     args.push(options.otp === undefined ? undefined : { otp: options.otp });
     return args;
   }
 
-  if (!isEmptyBody(options.body)) args.push(options.body);
+  if (body !== undefined) args.push(body);
   return args;
+}
+
+/**
+ * Bind an endpoint that declares arguments. Such a row takes no request
+ * object. The generator verifies that URL positionals come first. Each
+ * subsequent argument goes to its declared index. Omit trailing optionals.
+ */
+function bindDeclared(
+  shape: CallShape,
+  positional: Record<string, string>,
+  body: unknown
+): unknown[] {
+  const declared = shape.arguments ?? [];
+  const values = isRecord(body) ? body : {};
+  const slots: unknown[] = shape.positional.map(
+    (entry) => positional[entry.param]
+  );
+  for (const argument of declared) {
+    slots[argument.index] = values[argument.param];
+  }
+
+  while (slots.length > 0 && slots[slots.length - 1] === undefined) slots.pop();
+  return slots;
 }
 
 /**
@@ -59,9 +96,15 @@ export function bindArguments(options: BindArgumentsOptions): unknown[] {
 export async function callEndpoint(
   instance: InstantiatedProvider,
   entry: CatalogEntry,
-  args: unknown[]
+  args: unknown[],
+  options: ResolveOptions = {}
 ): Promise<unknown> {
-  const resolved = resolveEndpoint(instance, entry.method, entry.dotPath);
+  const resolved = resolveEndpoint(
+    instance,
+    entry.method,
+    entry.dotPath,
+    options
+  );
   if (resolved.fn === null && resolved.reason === "ambiguous") {
     throw new CliError(
       "api",

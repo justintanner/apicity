@@ -197,7 +197,7 @@ The directory is `--output-dir`, else
 | Choose a method                       | `apicity openai v1.chat.completions --method GET`                                             |
 | Save media somewhere                  | `apicity openai v1.audio.speech --data-file ./speech.json --output-dir ./out`                 |
 | Call a paid endpoint (it bills)       | `apicity kie api.v1.jobs.createTask --data-file ./job.json`                                   |
-| See the raw HTTP exchange             | `apicity anthropic v1.models.list --verbose`                                                  |
+| Trace HTTP calls on stderr            | `apicity anthropic v1.models.list --verbose`                                                  |
 | Explain the envelope                  | `apicity help output`                                                                         |
 | Explain the exit codes                | `apicity help exit-codes`                                                                     |
 | Explain the environment               | `apicity help environment`                                                                    |
@@ -213,11 +213,14 @@ The directory is `--output-dir`, else
    providers still describe; they just cannot be called.
 2. **Find the endpoint.** `apicity commands --provider <provider> --json`. Each
    row carries `method`, `dotPath`, `pathParams`, `requestParams`, `paid`,
-   `billing`, `gated`, `gate` and `configured`. Search that list rather than guessing a name.
+   `billing`, `gated`, `gate` and `configured`. Some rows also list `dataParams`.
 3. **Describe it.** `apicity describe <provider> <dotPath> --json` adds the
    request JSON Schema, a recorded example payload when one exists, and the
-   call shape. Read `pathParams` and `requestParams`: both are passed as
-   `--<name>` flags, and everything else belongs in `--data`.
+   call shape. Pass `pathParams` and `requestParams` as `--<name>` flags.
+   Pass `dataParams` by name in `--data` using the types in `callShape.arguments`.
+   String arguments also accept flags. When `callShape.body` is `"none"`,
+   omit `--data` unless passing a declared argument. Use the SDK for arguments
+   of type `file` or with nested `files`.
 4. **Call it.** `apicity <provider> <dotPath> [--<param> <value>] --data '{…}'`.
    If the dotPath answers more than one HTTP method you get `ambiguous` (8)
    until you add `--method`. A `WS` row describes a WebSocket-only endpoint that
@@ -764,9 +767,12 @@ run `apicity-paygate` yourself.
 
 Other things worth knowing:
 
-- **`--verbose` prints the HTTP exchange to stderr** without touching the
-  document on stdout, which is the fastest way to see what a provider actually
-  received.
+- **`--verbose` logs one line per HTTP call to stderr** with the method,
+  scrubbed URL, status or error name, and elapsed time. It omits headers and
+  bodies, masks Telegram bot tokens and TheSportsDB v1 keys, and removes known
+  signing credentials from download URLs. With `--base-url` on an endpoint
+  that puts a credential in the URL, the whole URL appears as `***`. Review
+  other query values before sharing the log. Stdout stays unchanged.
 - **A missing parameter is a `usage` error, not a silent default.** The hint
   distinguishes the two kinds: `--taskId is required (path parameter {taskId})`
   versus `--bucket is required (request field bucket)`.

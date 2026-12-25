@@ -106,7 +106,7 @@ export function createGammaProvider(
   }
 
   // sig-ok: intentional
-  // GET https://gamma-api.polymarket.com/events/{paramsOrIdOrSignal}
+  // GET https://gamma-api.polymarket.com/events{query}
   // Docs: https://docs.polymarket.com/api-reference/events/list-events.md
   async function gammaEvents(
     paramsOrIdOrSignal?: PolymarketGammaEventListQuery | string | AbortSignal,
@@ -191,7 +191,7 @@ export function createGammaProvider(
   }
 
   // sig-ok: hostname `gamma-api` shortened to `gamma` for caller ergonomics
-  // GET https://gamma-api.polymarket.com/markets/{paramsOrIdOrSignal}
+  // GET https://gamma-api.polymarket.com/markets{query}
   // Docs: https://docs.polymarket.com/api-reference/markets/list-markets.md
   async function gammaMarkets(
     paramsOrIdOrSignal?: PolymarketGammaMarketListQuery | string | AbortSignal,
@@ -268,7 +268,7 @@ export function createGammaProvider(
   }) as PolymarketGammaGetNamespace["markets"];
 
   // sig-ok: hostname `gamma-api` shortened to `gamma` for caller ergonomics
-  // GET https://gamma-api.polymarket.com/series/{paramsOrIdOrSignal}
+  // GET https://gamma-api.polymarket.com/series{query}
   // Docs: https://docs.polymarket.com/api-reference/series/list-series.md
   async function gammaSeries(
     paramsOrIdOrSignal?: PolymarketGammaEventListQuery | string | AbortSignal,
@@ -301,7 +301,7 @@ export function createGammaProvider(
   const series = gammaSeries as PolymarketGammaGetNamespace["series"];
 
   // sig-ok: hostname `gamma-api` shortened to `gamma` for caller ergonomics
-  // GET https://gamma-api.polymarket.com/tags/{paramsOrIdOrSignal}
+  // GET https://gamma-api.polymarket.com/tags{query}
   // Docs: https://docs.polymarket.com/api-reference/tags/list-tags.md
   async function gammaTags(
     paramsOrIdOrSignal?: PolymarketGammaEventListQuery | string | AbortSignal,
@@ -423,7 +423,7 @@ export function createGammaProvider(
   }) as PolymarketGammaGetNamespace["tags"];
 
   // sig-ok: hostname `gamma-api` shortened to `gamma` for caller ergonomics
-  // GET https://gamma-api.polymarket.com/comments/{paramsOrIdOrSignal}
+  // GET https://gamma-api.polymarket.com/comments{query}
   // Docs: https://docs.polymarket.com/api-reference/comments/list-comments.md
   async function gammaComments(
     paramsOrIdOrSignal: PolymarketGammaCommentListQuery | string | AbortSignal,

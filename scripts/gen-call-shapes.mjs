@@ -422,7 +422,11 @@ async function buildLeafIndex(index) {
   for await (const leaf of walkAllEndpoints(project)) {
     const params = leafParams(leaf, index);
     if (!params) continue;
-    const entry = { fullUrl: leaf.fullUrl, params };
+    const entry = {
+      fullUrl: leaf.fullUrl,
+      params,
+      stringOverload: leaf.stringOverload ?? null,
+    };
     for (const path of new Set([leaf.dotPath, leaf.fullDotPath])) {
       if (leaf.method) {
         pushInto(byMethod, `${leaf.provider}\t${path}\t${leaf.method}`, entry);
@@ -434,7 +438,11 @@ async function buildLeafIndex(index) {
 }
 
 function sameParams(a, b) {
-  return JSON.stringify(a.params) === JSON.stringify(b.params);
+  return (
+    JSON.stringify(a.params) === JSON.stringify(b.params) &&
+    JSON.stringify(a.stringOverload ?? null) ===
+      JSON.stringify(b.stringOverload ?? null)
+  );
 }
 
 /**
@@ -510,11 +518,11 @@ export interface CallShapePositional {
   /** True when the endpoint may be called without it. */
   optional: boolean;
   /**
-   * Present when the endpoint declares the parameter under a different name
-   * from the URL's placeholder, and then equal to \`placeholder\`. It is
-   * informational, for human and agent readers of \`apicity describe --json\`:
-   * the CLI binds \`--<placeholder>\` and \`--<param>\` directly (\`args.ts\`),
-   * so nothing reads this field at runtime.
+   * An alternate flag name accepted by \`args.ts\`. For snake_case URL
+   * placeholders (\`{vector_store_id}\` → \`vectorStoreId\`), this equals
+   * \`placeholder\`. For overloaded endpoints that normalize an internal union
+   * parameter (\`idOrOpts\` → \`id\`), this keeps the legacy internal name
+   * accepted without exposing it in \`fullUrl\`, \`pathParams\`, or hints.
    */
   alias?: string;
 }
@@ -548,7 +556,10 @@ export function callShapeKey(
   return \`\${provider}\\t\${method}\\t\${dotPath}\`;
 }
 
-/** Only endpoints whose URL carries a placeholder other than {query}. */
+/**
+ * Endpoints whose URL carries a placeholder other than {query}, or whose
+ * function overloads an optional string ID argument.
+ */
 export const CALL_SHAPES: Record<string, CallShape> = {
 ${entries.join("\n")}
 };

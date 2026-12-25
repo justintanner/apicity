@@ -11,7 +11,10 @@ import {
 import {
   INJECTED_PLACEHOLDERS,
   OVERRIDES,
+  classifyAll,
   classifyPlaceholders,
+  isInternalOverloadName,
+  plainOverloadParamName,
   urlPlaceholders,
 } from "../../scripts/lib/call-shapes.mjs";
 
@@ -69,14 +72,112 @@ describe("call-shape rules", () => {
     expect(lookup.positional).toEqual([]);
   });
 
-  it("holds no entry for a row without a placeholder to bind", () => {
+  it("holds no spurious entry for a row without a placeholder or optional overload", () => {
     const keyed = new Set(Object.keys(CALL_SHAPES));
+    const empty = Object.values(CALL_SHAPES)
+      .filter(
+        (shape) =>
+          shape.positional.length === 0 &&
+          shape.fields.length === 0 &&
+          shape.injected.length === 0 &&
+          shape.derived.length === 0
+      )
+      .map((shape) =>
+        callShapeKey(shape.provider, shape.method, shape.dotPath)
+      );
+    expect(empty).toEqual([]);
+
     const spurious = tsvRows()
       .filter((row) => urlPlaceholders(row.fullUrl).length === 0)
       .map((row) => callShapeKey(row.provider, row.method, row.dotPath))
-      .filter((key) => keyed.has(key));
+      .filter((key) => {
+        if (!keyed.has(key)) return false;
+        const shape = CALL_SHAPES[key];
+        const isOptionalOverload =
+          shape.positional.length > 0 &&
+          shape.positional.every((p) => p.optional) &&
+          shape.fields.length === 0 &&
+          shape.injected.length === 0 &&
+          shape.derived.length === 0;
+        return !isOptionalOverload;
+      });
 
     expect(spurious).toEqual([]);
+  });
+
+  it("exposes no internal overload names in any TSV URL or call-shape param", () => {
+    const badTsv = tsvRows()
+      .filter((row) =>
+        urlPlaceholders(row.fullUrl).some(isInternalOverloadName)
+      )
+      .map((row) => `${row.provider} ${row.method} ${row.dotPath}`);
+    expect(badTsv).toEqual([]);
+
+    const badShapes = Object.values(CALL_SHAPES)
+      .filter(
+        (shape) =>
+          shape.positional.some(
+            (p) =>
+              isInternalOverloadName(p.placeholder) ||
+              isInternalOverloadName(p.param)
+          ) ||
+          shape.fields.some(
+            (f) =>
+              isInternalOverloadName(f.placeholder) ||
+              isInternalOverloadName(f.property)
+          )
+      )
+      .map((shape) => `${shape.provider} ${shape.method} ${shape.dotPath}`);
+    expect(badShapes).toEqual([]);
+  });
+
+  it("normalizes internal overload parameter names and rejects ambiguous ones", () => {
+    expect(plainOverloadParamName("idOrOpts")).toBe("id");
+    expect(plainOverloadParamName("reqOrId")).toBe("id");
+    expect(plainOverloadParamName("modelIdOrSignal")).toBe("modelId");
+    expect(plainOverloadParamName("paramsOrConditionIdOrSignal")).toBe(
+      "conditionId"
+    );
+    expect(plainOverloadParamName("paramsOrIdOrSignal")).toBe("id");
+    expect(plainOverloadParamName("paramsOrFileId")).toBe("fileId");
+    expect(plainOverloadParamName("paramsOrFileIdOrSignal")).toBe("fileId");
+    expect(plainOverloadParamName("paramsOrVoiceIdOrSignal")).toBe("voiceId");
+    expect(plainOverloadParamName("id")).toBe("id");
+    expect(plainOverloadParamName("fooOrBar")).toBeNull();
+    expect(plainOverloadParamName("optsOrSignal")).toBeNull();
+  });
+
+  it("refuses a TSV URL or overload parameter with an unnormalized internal name", () => {
+    const badUrl = classifyAll(
+      [
+        {
+          provider: "example",
+          method: "GET",
+          dotPath: "v1.things",
+          fullUrl: "https://example.test/v1/things/{idOrOpts}",
+        },
+      ],
+      () => ({
+        params: [{ name: "idOrOpts", optional: true, isRequestObject: false }],
+      })
+    );
+    expect(badUrl.unresolved).toEqual([
+      {
+        key: "example\tGET\tv1.things",
+        reason: "internal-overload-placeholder",
+        placeholders: ["idOrOpts"],
+      },
+    ]);
+
+    const ambiguousOverload = classifyPlaceholders({
+      provider: "example",
+      method: "GET",
+      dotPath: "v1.things",
+      fullUrl: "https://example.test/v1/things",
+      params: [{ name: "fooOrBar", optional: true, isRequestObject: false }],
+      stringOverload: { param: "fooOrBar", path: "/v1/things/{fooOrBar}" },
+    });
+    expect(ambiguousOverload.unresolved).toEqual(["fooOrBar"]);
   });
 
   it("documents why on every override", () => {

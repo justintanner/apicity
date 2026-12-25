@@ -8,7 +8,12 @@ export class Flow2ApiError extends Error {
   constructor(
     message: string,
     public readonly status: number,
-    public readonly body?: unknown
+    public readonly body?: unknown,
+    /**
+     * What to change in the request, set when Google Flow answers
+     * UNKNOWN_MODEL_KEY: names the model, thinkingLevel and imageSize asked for.
+     */
+    public readonly hint?: string
   ) {
     super(message);
     this.name = "Flow2ApiError";
@@ -208,7 +213,10 @@ export interface Flow2ApiGenerationConfig {
     segmentEdits?: unknown[];
   };
   thinkingConfig?: {
-    /** nano-banana-3 only; MEDIUM is its default. */
+    /**
+     * nano-banana-3 only; MEDIUM is its default. Google Flow refused HIGH at
+     * 4K and 16:9 with UNKNOWN_MODEL_KEY on 2026-12-25 (tried once).
+     */
     thinkingLevel?: "MINIMAL" | "LOW" | "MEDIUM" | "HIGH";
   };
   videoConfig?: {

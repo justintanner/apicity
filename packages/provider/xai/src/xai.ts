@@ -668,7 +668,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
     }
   );
 
-  // GET https://api.x.ai/v1/files/{paramsOrFileIdOrSignal}
+  // GET https://api.x.ai/v1/files{query}
   // Docs: https://docs.x.ai/docs/api-reference
   async function getFiles(
     paramsOrFileIdOrSignal?: XaiFileListParams | string | AbortSignal,
@@ -721,7 +721,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
     }
   );
 
-  // GET https://api.x.ai/v1/models/{modelIdOrSignal}
+  // GET https://api.x.ai/v1/models
   // Docs: https://docs.x.ai/docs/api-reference
   async function getModels(
     modelIdOrSignal?: string | AbortSignal,
@@ -743,7 +743,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
     );
   }
 
-  // GET https://api.x.ai/v1/language-models/{modelIdOrSignal}
+  // GET https://api.x.ai/v1/language-models
   // Docs: https://docs.x.ai/docs/api-reference
   async function getLanguageModels(
     modelIdOrSignal?: string | AbortSignal,
@@ -765,7 +765,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
     );
   }
 
-  // GET https://api.x.ai/v1/image-generation-models/{modelIdOrSignal}
+  // GET https://api.x.ai/v1/image-generation-models
   // Docs: https://docs.x.ai/docs/api-reference
   async function getImageGenerationModels(
     modelIdOrSignal?: string | AbortSignal,
@@ -787,7 +787,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
     );
   }
 
-  // GET https://api.x.ai/v1/video-generation-models/{modelIdOrSignal}
+  // GET https://api.x.ai/v1/video-generation-models
   // Docs: https://docs.x.ai/docs/api-reference
   async function getVideoGenerationModels(
     modelIdOrSignal?: string | AbortSignal,
@@ -809,7 +809,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
     );
   }
 
-  // GET https://api.x.ai/v1/batches/{paramsOrIdOrSignal}
+  // GET https://api.x.ai/v1/batches{query}
   // Docs: https://docs.x.ai/docs/api-reference
   async function getBatches(
     paramsOrIdOrSignal?: XaiBatchListParams | string | AbortSignal,
@@ -865,7 +865,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
     },
   });
 
-  // GET https://management-api.x.ai/v1/collections/{paramsOrIdOrSignal}
+  // GET https://management-api.x.ai/v1/collections{query}
   // Docs: https://docs.x.ai/docs/api-reference
   async function getCollections(
     paramsOrIdOrSignal?: XaiCollectionListParams | string | AbortSignal,
@@ -888,7 +888,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
     );
   }
 
-  // GET https://management-api.x.ai/v1/collections/{collectionId}/documents/{paramsOrFileId}
+  // GET https://management-api.x.ai/v1/collections/{collectionId}/documents{query}
   // Docs: https://docs.x.ai/docs/api-reference
   const getCollectionsDocuments = Object.assign(
     async function listDocuments(
@@ -1018,7 +1018,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
     }
   );
 
-  // GET https://api.x.ai/v1/custom-voices/{paramsOrVoiceIdOrSignal}
+  // GET https://api.x.ai/v1/custom-voices{query}
   // Docs: https://docs.x.ai/developers/model-capabilities/audio/custom-voices
   const getCustomVoices = Object.assign(
     async function listCustomVoices(

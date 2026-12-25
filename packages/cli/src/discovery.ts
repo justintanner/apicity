@@ -328,13 +328,19 @@ function describeGateText(gate: GateKind): string {
 }
 
 function describeText(description: EndpointDescription): string {
+  const pathParamsText =
+    description.callShape && description.callShape.positional.length > 0
+      ? description.callShape.positional
+          .map((p) => (p.optional ? `${p.param} (optional)` : p.param))
+          .join(", ")
+      : description.pathParams.join(", ") || "(none)";
   const lines = [
     `${description.provider} ${description.dotPath}`,
     "",
     `method:        ${description.method}`,
     `url:           ${description.fullUrl}`,
     `docs:          ${description.docsUrl}`,
-    `pathParams:    ${description.pathParams.join(", ") || "(none)"}`,
+    `pathParams:    ${pathParamsText}`,
     `requestParams: ${description.requestParams.join(", ") || "(none)"}`,
     `paid:          ${description.paid ? "yes" : "no"}`,
     `billing:       ${description.billing}`,

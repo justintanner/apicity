@@ -146,7 +146,13 @@ export interface EndpointFlagValues {
 }
 
 type FlagBinding =
-  | { kind: "positional"; param: string; placeholder: string }
+  | {
+      kind: "positional";
+      param: string;
+      placeholder: string;
+      /** Legacy overload flag alias: accepted, omitted from usage hints. */
+      legacy?: boolean;
+    }
   | { kind: "field"; property: string; placeholder: string }
   | { kind: "substituted"; placeholder: string };
 
@@ -224,9 +230,17 @@ function flagBindings(shape?: CallShape): Map<string, FlagBinding> {
     };
     // The placeholder is the documented name; the parameter name is accepted
     // as an alias because the URL spells `{vector_store_id}` where the
-    // endpoint declares `vectorStoreId`.
+    // endpoint declares `vectorStoreId`. Overloaded endpoints also carry the
+    // previous internal name in `alias` so existing callers keep working.
     bindings.set(`--${positional.placeholder}`, binding);
     bindings.set(`--${positional.param}`, binding);
+    if (
+      positional.alias &&
+      positional.alias !== positional.placeholder &&
+      positional.alias !== positional.param
+    ) {
+      bindings.set(`--${positional.alias}`, { ...binding, legacy: true });
+    }
   }
 
   for (const field of shape.fields) {
@@ -293,7 +307,11 @@ export function requireRequestFields(
 
 function knownFlagsHint(bindings: Map<string, FlagBinding>): string {
   const callable = [...bindings.entries()]
-    .filter(([, binding]) => binding.kind !== "substituted")
+    .filter(
+      ([, binding]) =>
+        binding.kind !== "substituted" &&
+        !(binding.kind === "positional" && binding.legacy)
+    )
     .map(([flag]) => flag);
   if (callable.length === 0) {
     return "this endpoint takes no parameter flags; pass the request with --data";

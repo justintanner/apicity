@@ -12,6 +12,7 @@ import type {
   Flow2ApiV1ChatCompletionsMethod,
   Flow2ApiGenerateContentRequest,
   Flow2ApiGenerateContentResponse,
+  Flow2ApiGenerationConfig,
   Flow2ApiGeminiModel,
   Flow2ApiGeminiModelList,
   Flow2ApiModelAliasList,
@@ -61,6 +62,35 @@ function eventStatus(event: unknown): number {
   if (typeof status === "number") return status;
   if (typeof status === "string" && /^\d+$/.test(status)) return Number(status);
   return typeof error?.code === "number" ? error.code : 500;
+}
+
+// The parts of a generation request the server picks a Flow model key from.
+interface ModelChoice {
+  model: string;
+  generationConfig?: Flow2ApiGenerationConfig;
+}
+
+// Google Flow answers UNKNOWN_MODEL_KEY without naming the key or the setting
+// that picked it, so the hint repeats what the request asked for.
+function unknownModelKeyHint({
+  model,
+  generationConfig: config,
+}: ModelChoice): string {
+  const image = config?.imageConfig;
+  const aspectRatio = image?.aspectRatio ?? config?.aspectRatio;
+  const seconds = config?.videoConfig?.durationSeconds;
+  const asked = [
+    `model ${model}`,
+    `thinkingLevel ${config?.thinkingConfig?.thinkingLevel ?? "unset"}`,
+    `imageSize ${image?.imageSize ?? config?.imageSize ?? "unset"}`,
+    ...(aspectRatio ? [`aspectRatio ${aspectRatio}`] : []),
+    ...(seconds ? [`durationSeconds ${seconds}`] : []),
+  ].join(", ");
+  return (
+    `Google Flow does not know the model key the server picked for ${asked}. ` +
+    "Change one of these before trying again (thinkingLevel first, if set): " +
+    "every try spends a captcha solve."
+  );
 }
 
 function parseJson(raw: string): unknown {
@@ -125,12 +155,19 @@ export function createFlow2Api(
     );
   }
 
-  function httpError(status: number, raw: string): Flow2ApiError {
+  function httpError(
+    status: number,
+    raw: string,
+    choice?: ModelChoice
+  ): Flow2ApiError {
     const parsed = parseJson(raw);
     return new Flow2ApiError(
       `Flow2API error ${status}: ${errorText(parsed, raw)}`,
       status,
-      parsed
+      parsed,
+      choice && raw.includes("UNKNOWN_MODEL_KEY")
+        ? unknownModelKeyHint(choice)
+        : undefined
     );
   }
 
@@ -140,7 +177,8 @@ export function createFlow2Api(
     path: string,
     body: unknown,
     key: string,
-    signal: AbortSignal
+    signal: AbortSignal,
+    choice?: ModelChoice
   ): Promise<Response> {
     const response = await doFetch(`${baseURL}${path}`, {
       method,
@@ -156,7 +194,8 @@ export function createFlow2Api(
     if (response.ok) return response;
     throw httpError(
       response.status,
-      (await response.text()).replaceAll(key, "[REDACTED]")
+      (await response.text()).replaceAll(key, "[REDACTED]"),
+      choice
     );
   }
 
@@ -164,12 +203,20 @@ export function createFlow2Api(
     method: "GET" | "POST",
     path: string,
     body?: unknown,
-    signal?: AbortSignal
+    signal?: AbortSignal,
+    choice?: ModelChoice
   ): Promise<T> {
     const key = apiKey();
     const scope = abortScope(signal);
     try {
-      const response = await send(method, path, body, key, scope.signal);
+      const response = await send(
+        method,
+        path,
+        body,
+        key,
+        scope.signal,
+        choice
+      );
       const raw = (await response.text()).replaceAll(key, "[REDACTED]");
       const parsed = parseJson(raw);
       if (
@@ -197,13 +244,14 @@ export function createFlow2Api(
     method: "POST",
     path: string,
     body: unknown,
-    signal?: AbortSignal
+    signal: AbortSignal | undefined,
+    choice: ModelChoice
   ): Promise<AsyncIterable<T>> {
     const key = apiKey();
     const scope = abortScope(signal);
     let response: Response;
     try {
-      response = await send(method, path, body, key, scope.signal);
+      response = await send(method, path, body, key, scope.signal, choice);
     } catch (error) {
       scope.done();
       throw failure(error, key, signal, scope.signal);
@@ -216,7 +264,7 @@ export function createFlow2Api(
           // Skips keep-alive and other non-JSON lines.
           if (event === null || typeof event !== "object") continue;
           if (isFlow2ApiErrorBody(event))
-            throw httpError(eventStatus(event), raw);
+            throw httpError(eventStatus(event), raw, choice);
           yield event as T;
         }
       } catch (error) {
@@ -263,14 +311,16 @@ export function createFlow2Api(
                 "POST",
                 "/v1/chat/completions",
                 req,
-                signal
+                signal,
+                req
               );
             }
             return request<Flow2ApiChatCompletion>(
               "POST",
               "/v1/chat/completions",
               req,
-              signal
+              signal,
+              req
             );
           },
           { schema: Flow2ApiChatCompletionRequestSchema }
@@ -312,7 +362,8 @@ export function createFlow2Api(
                 "POST",
                 `/v1beta/models/${encodeURIComponent(model)}:generateContent`,
                 req,
-                signal
+                signal,
+                { ...req, model }
               );
             },
             { schema: Flow2ApiGenerateContentRequestSchema }
@@ -329,7 +380,8 @@ export function createFlow2Api(
                 "POST",
                 `/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent`,
                 req,
-                signal
+                signal,
+                { ...req, model }
               );
             },
             { schema: Flow2ApiGenerateContentRequestSchema }

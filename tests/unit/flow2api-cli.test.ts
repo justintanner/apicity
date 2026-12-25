@@ -1,5 +1,9 @@
+import { once } from "node:events";
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { runEndpoint } from "../../packages/cli/src/main";
 import {
   instantiateProvider,
   PROVIDERS,
@@ -66,5 +70,72 @@ describe("apicity flow2api base URL", () => {
     await expect(
       instantiateProvider("flow2api", PROVIDERS.flow2api)
     ).resolves.toBeNull();
+  });
+});
+
+describe("apicity flow2api UNKNOWN_MODEL_KEY", () => {
+  it("prints the provider's hint in the error envelope", async () => {
+    vi.stubEnv("FLOW2API_API_KEY", "f2a-key");
+    // Stands in for the server; --base-url wins over any FLOW2API_BASE_URL in
+    // the environment, so no generation reaches a real one.
+    const server = createServer((_req, res) => {
+      res.writeHead(500, { "content-type": "application/json" });
+      res.end(
+        JSON.stringify({
+          error: {
+            code: 500,
+            message:
+              "Generation failed: Flow frontend RPC rejected: rpc=ogiZ0b, " +
+              "code=[5, None, [['type.googleapis.com/google.rpc.ErrorInfo', " +
+              "['UNKNOWN_MODEL_KEY']]]]",
+            status: "INTERNAL",
+          },
+        })
+      );
+    });
+    server.listen(0, "127.0.0.1");
+    await once(server, "listening");
+    const { port } = server.address() as AddressInfo;
+    const out: string[] = [];
+    const err: string[] = [];
+    try {
+      const exit = await runEndpoint(
+        "flow2api",
+        [
+          "v1beta.models.generateContent",
+          "--base-url",
+          `http://127.0.0.1:${port}`,
+          "--model",
+          "nano-banana-3",
+          "--data",
+          JSON.stringify({
+            contents: [{ role: "user", parts: [{ text: "a lake" }] }],
+            generationConfig: {
+              imageConfig: { aspectRatio: "16:9", imageSize: "4K" },
+              thinkingConfig: { thinkingLevel: "HIGH" },
+            },
+          }),
+        ],
+        { out: (text) => out.push(text), err: (text) => err.push(text) },
+        {
+          stdoutIsTTY: false,
+        }
+      );
+
+      expect(exit).toBe(7);
+      expect(out).toEqual([]);
+      expect(JSON.parse(err.join(""))).toMatchObject({
+        ok: false,
+        code: "api",
+        error: expect.stringContaining("UNKNOWN_MODEL_KEY"),
+        hint: expect.stringContaining(
+          "model nano-banana-3, thinkingLevel HIGH, imageSize 4K"
+        ),
+        meta: { status: 500 },
+      });
+    } finally {
+      server.closeAllConnections();
+      server.close();
+    }
   });
 });

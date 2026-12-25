@@ -3,7 +3,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
+import { createOpenAi } from "@apicity/openai";
+import { createPolymarket } from "@apicity/polymarket";
+import { createXai } from "@apicity/xai";
+
 import type { CatalogEntry } from "../../packages/cli/src/catalog";
+import { describeEndpoint } from "../../packages/cli/src/discovery";
 import type { CliWriter } from "../../packages/cli/src/envelope";
 import { CliError } from "../../packages/cli/src/errors";
 import {
@@ -720,4 +725,385 @@ describe("WebSocket endpoint refusal", () => {
       hint: "run: apicity describe fal microsoft.maiTranscribe2Streaming.realtime for the message schema, then open the session from code",
     });
   });
+});
+
+interface OverloadedRowCase {
+  provider: "openai" | "polymarket" | "xai";
+  method: "GET" | "POST";
+  dotPath: string;
+  plainFlag: string;
+  legacyFlag: string;
+  sampleId: string;
+  baseFlags?: string[];
+  defaultData?: string;
+  byIdData?: string;
+  expectedDefaultUrl: string;
+  expectedByIdUrl: string;
+}
+
+const OVERLOADED_ROWS: readonly OverloadedRowCase[] = [
+  {
+    provider: "openai",
+    method: "POST",
+    dotPath: "v1.chat.completions",
+    plainFlag: "id",
+    legacyFlag: "reqOrId",
+    sampleId: "chatcmpl_123",
+    defaultData:
+      '{"model":"gpt-4o","messages":[{"role":"user","content":"hi"}]}',
+    byIdData: '{"metadata":{"k":"v"}}',
+    expectedDefaultUrl: "https://api.openai.com/v1/chat/completions",
+    expectedByIdUrl: "https://api.openai.com/v1/chat/completions/chatcmpl_123",
+  },
+  {
+    provider: "openai",
+    method: "GET",
+    dotPath: "v1.batches",
+    plainFlag: "id",
+    legacyFlag: "idOrOpts",
+    sampleId: "batch_123",
+    expectedDefaultUrl: "https://api.openai.com/v1/batches",
+    expectedByIdUrl: "https://api.openai.com/v1/batches/batch_123",
+  },
+  {
+    provider: "openai",
+    method: "GET",
+    dotPath: "v1.chat.completions",
+    plainFlag: "id",
+    legacyFlag: "idOrOpts",
+    sampleId: "chatcmpl_123",
+    expectedDefaultUrl: "https://api.openai.com/v1/chat/completions",
+    expectedByIdUrl: "https://api.openai.com/v1/chat/completions/chatcmpl_123",
+  },
+  {
+    provider: "openai",
+    method: "GET",
+    dotPath: "v1.files",
+    plainFlag: "id",
+    legacyFlag: "idOrOpts",
+    sampleId: "file_123",
+    expectedDefaultUrl: "https://api.openai.com/v1/files",
+    expectedByIdUrl: "https://api.openai.com/v1/files/file_123",
+  },
+  {
+    provider: "openai",
+    method: "GET",
+    dotPath: "v1.fineTuning.jobs",
+    plainFlag: "id",
+    legacyFlag: "idOrOpts",
+    sampleId: "ftjob_123",
+    expectedDefaultUrl: "https://api.openai.com/v1/fine_tuning/jobs",
+    expectedByIdUrl: "https://api.openai.com/v1/fine_tuning/jobs/ftjob_123",
+  },
+  {
+    provider: "openai",
+    method: "GET",
+    dotPath: "v1.organization.projects",
+    plainFlag: "id",
+    legacyFlag: "idOrOpts",
+    sampleId: "proj_123",
+    expectedDefaultUrl: "https://api.openai.com/v1/organization/projects",
+    expectedByIdUrl: "https://api.openai.com/v1/organization/projects/proj_123",
+  },
+  {
+    provider: "openai",
+    method: "GET",
+    dotPath: "v1.vectorStores",
+    plainFlag: "id",
+    legacyFlag: "idOrOpts",
+    sampleId: "vs_123",
+    expectedDefaultUrl: "https://api.openai.com/v1/vector_stores",
+    expectedByIdUrl: "https://api.openai.com/v1/vector_stores/vs_123",
+  },
+  {
+    provider: "polymarket",
+    method: "GET",
+    dotPath: "clob.markets",
+    plainFlag: "conditionId",
+    legacyFlag: "paramsOrConditionIdOrSignal",
+    sampleId: "cond_123",
+    expectedDefaultUrl: "https://clob.polymarket.com/markets",
+    expectedByIdUrl: "https://clob.polymarket.com/markets/cond_123",
+  },
+  {
+    provider: "polymarket",
+    method: "GET",
+    dotPath: "gamma.comments",
+    plainFlag: "id",
+    legacyFlag: "paramsOrIdOrSignal",
+    sampleId: "comment_123",
+    expectedDefaultUrl: "https://gamma-api.polymarket.com/comments",
+    expectedByIdUrl: "https://gamma-api.polymarket.com/comments/comment_123",
+  },
+  {
+    provider: "polymarket",
+    method: "GET",
+    dotPath: "gamma.events",
+    plainFlag: "id",
+    legacyFlag: "paramsOrIdOrSignal",
+    sampleId: "event_123",
+    expectedDefaultUrl: "https://gamma-api.polymarket.com/events",
+    expectedByIdUrl: "https://gamma-api.polymarket.com/events/event_123",
+  },
+  {
+    provider: "polymarket",
+    method: "GET",
+    dotPath: "gamma.markets",
+    plainFlag: "id",
+    legacyFlag: "paramsOrIdOrSignal",
+    sampleId: "market_123",
+    expectedDefaultUrl: "https://gamma-api.polymarket.com/markets",
+    expectedByIdUrl: "https://gamma-api.polymarket.com/markets/market_123",
+  },
+  {
+    provider: "polymarket",
+    method: "GET",
+    dotPath: "gamma.series",
+    plainFlag: "id",
+    legacyFlag: "paramsOrIdOrSignal",
+    sampleId: "series_123",
+    expectedDefaultUrl: "https://gamma-api.polymarket.com/series",
+    expectedByIdUrl: "https://gamma-api.polymarket.com/series/series_123",
+  },
+  {
+    provider: "polymarket",
+    method: "GET",
+    dotPath: "gamma.tags",
+    plainFlag: "id",
+    legacyFlag: "paramsOrIdOrSignal",
+    sampleId: "tag_123",
+    expectedDefaultUrl: "https://gamma-api.polymarket.com/tags",
+    expectedByIdUrl: "https://gamma-api.polymarket.com/tags/tag_123",
+  },
+  {
+    provider: "xai",
+    method: "GET",
+    dotPath: "v1.batches",
+    plainFlag: "id",
+    legacyFlag: "paramsOrIdOrSignal",
+    sampleId: "batch_123",
+    expectedDefaultUrl: "https://api.x.ai/v1/batches",
+    expectedByIdUrl: "https://api.x.ai/v1/batches/batch_123",
+  },
+  {
+    provider: "xai",
+    method: "GET",
+    dotPath: "managementApi.v1.collections",
+    plainFlag: "id",
+    legacyFlag: "paramsOrIdOrSignal",
+    sampleId: "col_123",
+    expectedDefaultUrl: "https://management-api.x.ai/v1/collections",
+    expectedByIdUrl: "https://management-api.x.ai/v1/collections/col_123",
+  },
+  {
+    provider: "xai",
+    method: "GET",
+    dotPath: "managementApi.v1.collections.documents",
+    plainFlag: "fileId",
+    legacyFlag: "paramsOrFileId",
+    sampleId: "file_123",
+    baseFlags: ["--collectionId", "col_1"],
+    expectedDefaultUrl:
+      "https://management-api.x.ai/v1/collections/col_1/documents",
+    expectedByIdUrl:
+      "https://management-api.x.ai/v1/collections/col_1/documents/file_123",
+  },
+  {
+    provider: "xai",
+    method: "GET",
+    dotPath: "v1.customVoices",
+    plainFlag: "voiceId",
+    legacyFlag: "paramsOrVoiceIdOrSignal",
+    sampleId: "voice_123",
+    expectedDefaultUrl: "https://api.x.ai/v1/custom-voices",
+    expectedByIdUrl: "https://api.x.ai/v1/custom-voices/voice_123",
+  },
+  {
+    provider: "xai",
+    method: "GET",
+    dotPath: "v1.files",
+    plainFlag: "fileId",
+    legacyFlag: "paramsOrFileIdOrSignal",
+    sampleId: "file_123",
+    expectedDefaultUrl: "https://api.x.ai/v1/files",
+    expectedByIdUrl: "https://api.x.ai/v1/files/file_123",
+  },
+  {
+    provider: "xai",
+    method: "GET",
+    dotPath: "v1.imageGenerationModels",
+    plainFlag: "modelId",
+    legacyFlag: "modelIdOrSignal",
+    sampleId: "grok-2-image",
+    expectedDefaultUrl: "https://api.x.ai/v1/image-generation-models",
+    expectedByIdUrl: "https://api.x.ai/v1/image-generation-models/grok-2-image",
+  },
+  {
+    provider: "xai",
+    method: "GET",
+    dotPath: "v1.languageModels",
+    plainFlag: "modelId",
+    legacyFlag: "modelIdOrSignal",
+    sampleId: "grok-4",
+    expectedDefaultUrl: "https://api.x.ai/v1/language-models",
+    expectedByIdUrl: "https://api.x.ai/v1/language-models/grok-4",
+  },
+  {
+    provider: "xai",
+    method: "GET",
+    dotPath: "v1.models",
+    plainFlag: "modelId",
+    legacyFlag: "modelIdOrSignal",
+    sampleId: "grok-4",
+    expectedDefaultUrl: "https://api.x.ai/v1/models",
+    expectedByIdUrl: "https://api.x.ai/v1/models/grok-4",
+  },
+  {
+    provider: "xai",
+    method: "GET",
+    dotPath: "v1.videoGenerationModels",
+    plainFlag: "modelId",
+    legacyFlag: "modelIdOrSignal",
+    sampleId: "grok-imagine-video",
+    expectedDefaultUrl: "https://api.x.ai/v1/video-generation-models",
+    expectedByIdUrl:
+      "https://api.x.ai/v1/video-generation-models/grok-imagine-video",
+  },
+];
+
+const OVERLOAD_ENV: Record<OverloadedRowCase["provider"], NodeJS.ProcessEnv> = {
+  openai: OPENAI_ENV,
+  polymarket: { HOME },
+  xai: { HOME, XAI_API_KEY: "xai-test", XAI_MANAGEMENT_API_KEY: "xai-mgmt" },
+};
+
+function stubProvider(
+  provider: OverloadedRowCase["provider"],
+  recorded: Array<{ method: string; url: string }>
+): InstantiatedProvider {
+  const stubFetch: typeof fetch = async (input, init) => {
+    const url =
+      typeof input === "string"
+        ? input
+        : input instanceof URL
+          ? input.href
+          : input.url;
+    recorded.push({ method: (init?.method ?? "GET").toUpperCase(), url });
+    return new Response(JSON.stringify({ ok: true }), {
+      status: 200,
+      headers: { "content-type": "application/json" },
+    });
+  };
+  if (provider === "openai") {
+    return createOpenAi({
+      apiKey: "sk-test",
+      fetch: stubFetch,
+    }) as unknown as InstantiatedProvider;
+  }
+  if (provider === "polymarket") {
+    return createPolymarket({
+      fetch: stubFetch,
+    }) as unknown as InstantiatedProvider;
+  }
+  return createXai({
+    apiKey: "xai-test",
+    managementApiKey: "xai-mgmt",
+    fetch: stubFetch,
+  }) as unknown as InstantiatedProvider;
+}
+
+describe("overloaded collection/by-id rows (ac-c9kqo6)", () => {
+  it("describes openai POST v1.chat.completions with the create URL and plain --id flag", async () => {
+    const description = await describeEndpoint(
+      "openai",
+      "v1.chat.completions",
+      { method: "POST", env: { HOME } }
+    );
+    expect(description.fullUrl).toBe(
+      "https://api.openai.com/v1/chat/completions"
+    );
+    expect(description.pathParams).toEqual(["id"]);
+  });
+
+  it.each(OVERLOADED_ROWS)(
+    "$provider $method $dotPath supports collection/create, plain --$plainFlag, and legacy --$legacyFlag",
+    async (row) => {
+      const recorded: Array<{ method: string; url: string }> = [];
+      const instance = stubProvider(row.provider, recorded);
+      const env = OVERLOAD_ENV[row.provider];
+      const base = [
+        row.dotPath,
+        "--method",
+        row.method,
+        ...(row.baseFlags ?? []),
+      ];
+
+      // 1. Default (collection/create) form
+      const defaultArgv = row.defaultData
+        ? [...base, "--data", row.defaultData]
+        : base;
+      const defaultExit = await runEndpoint(
+        row.provider,
+        defaultArgv,
+        capture().writer,
+        options(instance, env)
+      );
+      expect(defaultExit).toBe(0);
+      expect(recorded.at(-1)).toEqual({
+        method: row.method,
+        url: row.expectedDefaultUrl,
+      });
+
+      // 2. By-id form with plain flag
+      const plainArgv = [
+        ...base,
+        `--${row.plainFlag}`,
+        row.sampleId,
+        ...(row.byIdData ? ["--data", row.byIdData] : []),
+      ];
+      const plainExit = await runEndpoint(
+        row.provider,
+        plainArgv,
+        capture().writer,
+        options(instance, env)
+      );
+      expect(plainExit).toBe(0);
+      expect(recorded.at(-1)).toEqual({
+        method: row.method,
+        url: row.expectedByIdUrl,
+      });
+
+      // 3. By-id form with legacy internal overload alias
+      const legacyArgv = [
+        ...base,
+        `--${row.legacyFlag}`,
+        row.sampleId,
+        ...(row.byIdData ? ["--data", row.byIdData] : []),
+      ];
+      const legacyExit = await runEndpoint(
+        row.provider,
+        legacyArgv,
+        capture().writer,
+        options(instance, env)
+      );
+      expect(legacyExit).toBe(0);
+      expect(recorded.at(-1)).toEqual({
+        method: row.method,
+        url: row.expectedByIdUrl,
+      });
+
+      // 4. Unknown flag hint advertises the plain flag, never the legacy alias
+      const errCap = capture();
+      const errExit = await runEndpoint(
+        row.provider,
+        [...base, "--bogusFlag", "x"],
+        errCap.writer,
+        options(instance, env)
+      );
+      expect(errExit).toBe(1);
+      const hint = String(errorOf(errCap).hint);
+      expect(hint).toContain(`--${row.plainFlag}`);
+      expect(hint).not.toContain(`--${row.legacyFlag}`);
+    }
+  );
 });

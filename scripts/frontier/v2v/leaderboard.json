@@ -1,44 +1,44 @@
 {
   "leaderboardId": "AA-Video-Editing v1.2",
   "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/video-editing",
-  "capturedOn": "2026-12-17",
+  "capturedOn": "2026-12-24",
   "methodology": "Ranks video models on editing a video from a text instruction, audio kept, by Elo from pairwise human preference votes.",
   "entries": [
     {
       "rank": 1,
       "model": "Muse Video 2 (720p)",
       "creator": "Meta",
-      "elo": 1255
+      "elo": 1256
     },
     {
       "rank": 2,
       "model": "HappyWan",
       "creator": "Alibaba",
-      "elo": 1245
+      "elo": 1244
     },
     {
       "rank": 3,
-      "model": "Wan 3.0",
-      "creator": "Alibaba",
-      "elo": 1217
+      "model": "Dreamina Seedance 2.6",
+      "creator": "ByteDance Seed",
+      "elo": 1218
     },
     {
       "rank": 4,
-      "model": "Bach 1.0 Pro",
-      "creator": "Video Rebirth",
-      "elo": 1210
+      "model": "Wan 3.0",
+      "creator": "Alibaba",
+      "elo": 1218
     },
     {
       "rank": 5,
-      "model": "Gemini Omni Flash 1.2",
-      "creator": "Google",
-      "elo": 1178
+      "model": "Bach 1.0 Pro",
+      "creator": "Video Rebirth",
+      "elo": 1209
     },
     {
       "rank": 6,
-      "model": "FLUX 3.1 (Quality)",
-      "creator": "Black Forest Labs",
-      "elo": 1169
+      "model": "Gemini Omni Flash 1.2",
+      "creator": "Google",
+      "elo": 1178
     },
     {
       "rank": 7,
@@ -48,21 +48,21 @@
     },
     {
       "rank": 8,
-      "model": "Hyperflow H3",
-      "creator": "Video Rebirth",
-      "elo": 1164
+      "model": "FLUX 3.1 (Quality)",
+      "creator": "Black Forest Labs",
+      "elo": 1167
     },
     {
       "rank": 9,
-      "model": "Gemini Omni Flash 1.1",
-      "creator": "Google",
-      "elo": 1154
+      "model": "Hyperflow H3",
+      "creator": "Video Rebirth",
+      "elo": 1165
     },
     {
       "rank": 10,
-      "model": "MiniMax H3 (768p)",
-      "creator": "MiniMax",
-      "elo": 1152
+      "model": "Gemini Omni Flash 1.1",
+      "creator": "Google",
+      "elo": 1156
     }
   ]
 }

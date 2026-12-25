@@ -1,7 +1,7 @@
 {
   "leaderboardId": "AA-Speech-to-Speech Index v2",
   "sourceUrl": "https://artificialanalysis.ai/speech-to-speech",
-  "capturedOn": "2026-12-19",
+  "capturedOn": "2026-12-24",
   "methodology": "Ranks real-time speech-to-speech models on the Artificial Analysis Speech-to-Speech Index v2 (0-100 composite score); higher is better.",
   "entries": [
     {
@@ -18,20 +18,20 @@
     },
     {
       "rank": 3,
+      "model": "Gemini Live 1 (High)",
+      "creator": "Google",
+      "score": 89.6
+    },
+    {
+      "rank": 4,
       "model": "GPT-Live-1.2 (Astra, high)",
       "creator": "OpenAI",
       "score": 88.3
     },
     {
-      "rank": 4,
+      "rank": 5,
       "model": "Muse Realtime Voice",
       "creator": "Meta",
-      "score": 86.6
-    },
-    {
-      "rank": 5,
-      "model": "Gemini 4 Live (High)",
-      "creator": "Google",
       "score": 86.6
     },
     {

@@ -432,6 +432,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Refresh eight frontier boards for December 24, 2026. Dreamina Seedance 2.6 ranks #2 on `i2v` and #3 on `t2v`, `v2v` and the derived `r2v` board. It maps to fal, KIE, MachGen and WaveSpeed on all four boards and to Nunchux on all except `v2v`. Muse Image 2 rises to #8 on `t2i`. Lightning V3.1 Pro (Oct 2026) returns at #9 on `tts`, Gemini Live 1 (High) enters at #3 on `s2s` and Lyria 4 enters at #7 on `music-instrumental`. These three audio models have no mapped endpoints (ac-idojbs).
+
 - **Breaking:** Estimates for WaveSpeed `elevenlabs/eleven-v4` and `elevenlabs/eleven-v4-turbo` return zero USD with a warning above 5,000 Unicode code points. The previous limit was 10,000. Split longer text into requests with `Array.from(text).length <= 5000` and estimate each part separately (ac-esvnmj).
 
 - Price WaveSpeed `elevenlabs/eleven-v4` at $0.12 per 1,000 characters (up from $0.08) and `elevenlabs/eleven-v4-turbo` at $0.06 (up from $0.04), WaveSpeed's list rates since 2026-12-21. The page records, llms.txt and 26 free quotes read 2026-12-24 agree. WaveSpeed now refuses `text` over 5,000 characters, so its largest call costs $0.60 or $0.30 and both endpoints stay `expensive`; the estimator still counts up to the request schemas' 10,000 (ac-heskg3).

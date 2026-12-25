@@ -159,17 +159,56 @@ const KIE_IMAGE_INPUT_FIELDS = [
   "reference_image_urls",
 ] as const;
 
+const T2I_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
+  [1, "GPT Image 2.6 Sunburst (max)", "OpenAI", 1265],
+  [2, "GPT Image 2.6 Flare (max)", "OpenAI", 1229],
+  [3, "GPT Image 2.5 Sunburst (max)", "OpenAI", 1229],
+  [4, "GPT Image 2.5 Flare (max)", "OpenAI", 1214],
+  [5, "Nano Banana 3", "Google", 1214],
+  [6, "MAI-Image-2.7", "Microsoft AI", 1206],
+  [7, "GPT Image 2 (high)", "OpenAI", 1200],
+  [8, "Muse Image 2", "Meta", 1186],
+  [9, "FLUX 3.1 Image (Fast)", "Black Forest Labs", 1185],
+  [10, "FLUX 3.1 Image (Quality)", "Black Forest Labs", 1183],
+];
+
+const T2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
+  [1, "Kling 4.5 Preview", "KlingAI", 1269],
+  [2, "Muse Video 2 (720p)", "Meta", 1262],
+  [3, "Dreamina Seedance 2.6", "ByteDance Seed", 1238],
+  [4, "PixVerse V7", "PixVerse", 1208],
+  [5, "HappyWan", "Alibaba", 1197],
+  [6, "Agnes Video 3.0 Preview", "Sapiens AI", 1174],
+  [7, "Utopai X", "Utopai Studios", 1172],
+  [8, "Wan 3.0", "Alibaba", 1168],
+  [9, "MiniMax H3 (768p)", "MiniMax", 1162],
+  [10, "Hyperflow H3", "Video Rebirth", 1157],
+];
+
 const I2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "Kling 4.5 Preview", "KlingAI", 1246],
-  [2, "PixVerse V7", "PixVerse", 1186],
-  [3, "Muse Video 2 (720p)", "Meta", 1185],
-  [4, "HappyWan", "Alibaba", 1184],
-  [5, "Dreamina Seedance 2.5", "ByteDance Seed", 1158],
-  [6, "MAGI-2", "Sand.ai", 1156],
-  [7, "Bach 1.0 Pro", "Video Rebirth", 1150],
-  [8, "Utopai X", "Utopai Studios", 1149],
-  [9, "Dreamina Seedance 2.0", "ByteDance Seed", 1139],
-  [10, "Boreal-H3", "Creatify", 1138],
+  [2, "Dreamina Seedance 2.6", "ByteDance Seed", 1217],
+  [3, "PixVerse V7", "PixVerse", 1186],
+  [4, "Muse Video 2 (720p)", "Meta", 1185],
+  [5, "HappyWan", "Alibaba", 1184],
+  [6, "Dreamina Seedance 2.5", "ByteDance Seed", 1158],
+  [7, "MAGI-2", "Sand.ai", 1156],
+  [8, "Bach 1.0 Pro", "Video Rebirth", 1150],
+  [9, "Utopai X", "Utopai Studios", 1149],
+  [10, "Dreamina Seedance 2.0", "ByteDance Seed", 1139],
+];
+
+const V2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
+  [1, "Muse Video 2 (720p)", "Meta", 1256],
+  [2, "HappyWan", "Alibaba", 1244],
+  [3, "Dreamina Seedance 2.6", "ByteDance Seed", 1218],
+  [4, "Wan 3.0", "Alibaba", 1218],
+  [5, "Bach 1.0 Pro", "Video Rebirth", 1209],
+  [6, "Gemini Omni Flash 1.2", "Google", 1178],
+  [7, "Dreamina Seedance 2.5", "ByteDance Seed", 1168],
+  [8, "FLUX 3.1 (Quality)", "Black Forest Labs", 1167],
+  [9, "Hyperflow H3", "Video Rebirth", 1165],
+  [10, "Gemini Omni Flash 1.1", "Google", 1156],
 ];
 
 /**
@@ -179,16 +218,16 @@ const I2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
 const R2V_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "Kling 4.5 Preview", "KlingAI", 1269],
   [2, "Muse Video 2 (720p)", "Meta", 1262],
-  [3, "PixVerse V7", "PixVerse", 1208],
-  [4, "HappyWan", "Alibaba", 1197],
-  [5, "Wan 3.0", "Alibaba", 1168],
-  [6, "MiniMax H3 (768p)", "MiniMax", 1162],
-  [7, "Dreamina Seedance 2.5", "ByteDance Seed", 1158],
-  [8, "Hyperflow H3", "Video Rebirth", 1157],
-  [9, "MAGI-2", "Sand.ai", 1156],
-  [10, "Dreamina Seedance 2.0", "ByteDance Seed", 1139],
+  [3, "Dreamina Seedance 2.6", "ByteDance Seed", 1238],
+  [4, "PixVerse V7", "PixVerse", 1208],
+  [5, "HappyWan", "Alibaba", 1197],
+  [6, "Wan 3.0", "Alibaba", 1168],
+  [7, "MiniMax H3 (768p)", "MiniMax", 1162],
+  [8, "Dreamina Seedance 2.5", "ByteDance Seed", 1158],
+  [9, "Hyperflow H3", "Video Rebirth", 1157],
+  [10, "MAGI-2", "Sand.ai", 1156],
 ];
-const I2V_UNMAPPED = ["Bach 1.0 Pro", "Utopai X", "Boreal-H3"];
+const I2V_UNMAPPED = ["Bach 1.0 Pro", "Utopai X"];
 
 const TTS_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "Qwen-Audio-3.1-TTS-Plus", "Alibaba", 1365],
@@ -199,14 +238,15 @@ const TTS_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [6, "MOSS-TTS-2.0-Pro-Preview", "MOSS AI", 1311],
   [7, "StepAudio 3 TTS", "StepFun", 1308],
   [8, "Simba 3.5", "SpeechifyAI", 1300],
-  [9, "Sonic 3.6", "Cartesia", 1298],
-  [10, "Gemini 3.8 Flash TTS", "Google", 1289],
+  [9, "Lightning V3.1 Pro (Oct 2026)", "Smallest.ai", 1299],
+  [10, "Sonic 3.6", "Cartesia", 1298],
 ];
 const TTS_UNMAPPED = [
   "Mistral Voxtral 3.1 TTS",
   "MOSS-TTS-2.0-Pro-Preview",
   "StepAudio 3 TTS",
   "Simba 3.5",
+  "Lightning V3.1 Pro (Oct 2026)",
   "Sonic 3.6",
 ];
 
@@ -257,12 +297,12 @@ const MUSIC_INSTRUMENTAL_SEED: ReadonlyArray<
   [4, "Mureka V9.5", "Mureka", 1082],
   [5, "Mureka V9", "Mureka", 1078],
   [6, "Lyria 3 Pro", "Google", 1071],
-  [7, "Lyria 3.5", "Google", 1069],
-  [8, "Eleven Music", "ElevenLabs", 1017],
-  [9, "Eleven Music v2", "ElevenLabs", 1009],
-  [10, "Stable Audio 3 Large", "Stability.ai", 1007],
+  [7, "Lyria 4", "Google", 1071],
+  [8, "Lyria 3.5", "Google", 1069],
+  [9, "Eleven Music", "ElevenLabs", 1017],
+  [10, "Eleven Music v2", "ElevenLabs", 1009],
 ];
-const MUSIC_INSTRUMENTAL_UNMAPPED = ["Mureka V9.6", "Stable Audio 3 Large"];
+const MUSIC_INSTRUMENTAL_UNMAPPED = ["Mureka V9.6", "Lyria 4"];
 
 const STT_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "Fun-Realtime-ASR-preview", "Alibaba", 1.67],
@@ -312,9 +352,9 @@ const STT_STREAMING_UNMAPPED = STT_STREAMING_SEED.map(
 const S2S_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "Gemini Live Duplex 1 (Medium)", "Google", 90.9],
   [2, "Phonic 1.1 (High)", "Phonic", 90.2],
-  [3, "GPT-Live-1.2 (Astra, high)", "OpenAI", 88.3],
-  [4, "Muse Realtime Voice", "Meta", 86.6],
-  [5, "Gemini 4 Live (High)", "Google", 86.6],
+  [3, "Gemini Live 1 (High)", "Google", 89.6],
+  [4, "GPT-Live-1.2 (Astra, high)", "OpenAI", 88.3],
+  [5, "Muse Realtime Voice", "Meta", 86.6],
   [6, "Grok Voice 3.0", "SpaceXAI", 85.5],
   [7, "Realtime1-Mini", "Fish Audio", 84.9],
   [8, "Eleven Realtime v1 Max", "ElevenLabs", 80.2],
@@ -323,8 +363,8 @@ const S2S_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
 const S2S_UNMAPPED = [
   "Gemini Live Duplex 1 (Medium)",
   "Phonic 1.1 (High)",
+  "Gemini Live 1 (High)",
   "Muse Realtime Voice",
-  "Gemini 4 Live (High)",
   "Realtime1-Mini",
 ];
 
@@ -486,6 +526,7 @@ const MACHGEN_IDS: Readonly<Record<string, string>> = {
   "Kling 4.5 Preview": "Kling-v4.5-preview",
   "Wan 3.0": "Alibaba-Wan-3.0",
   "MiniMax H3 (768p)": "MiniMax-H3",
+  "Dreamina Seedance 2.6": "Seedance-2.6",
   "Dreamina Seedance 2.5": "Seedance-2.5",
   "Dreamina Seedance 2.0": "Seedance-2.0",
   "Gemini Omni Flash 1.2": "Gemini-Omni-1.2-Flash",
@@ -1805,11 +1846,11 @@ function frontierFiles(type: string) {
 
 type VideoType = "t2v" | "i2v" | "r2v";
 
-/** The leaf name and KIE id suffix of each video operation. */
-const VIDEO_OPERATION: Record<VideoType, { leaf: string; kie: string }> = {
-  t2v: { leaf: "textToVideo", kie: "/text-to-video" },
-  i2v: { leaf: "imageToVideo", kie: "/image-to-video" },
-  r2v: { leaf: "referenceToVideo", kie: "/reference-to-video" },
+/** Leaf names and URL suffixes used in video model IDs and pricing keys. */
+const VIDEO_OPERATION: Record<VideoType, { leaf: string; suffix: string }> = {
+  t2v: { leaf: "textToVideo", suffix: "/text-to-video" },
+  i2v: { leaf: "imageToVideo", suffix: "/image-to-video" },
+  r2v: { leaf: "referenceToVideo", suffix: "/reference-to-video" },
 };
 
 /**
@@ -1839,10 +1880,10 @@ function impliedEndpoint(
     );
     return listed ? { provider: entry.provider, dotPath } : undefined;
   }
-  const suffix = VIDEO_OPERATION[from].kie;
+  const suffix = VIDEO_OPERATION[from].suffix;
   if (entry.modelId.endsWith(suffix)) {
     const modelId =
-      entry.modelId.slice(0, -suffix.length) + VIDEO_OPERATION[to].kie;
+      entry.modelId.slice(0, -suffix.length) + VIDEO_OPERATION[to].suffix;
     return Object.prototype.hasOwnProperty.call(modelInputSchemas, modelId)
       ? { ...entry, modelId }
       : undefined;
@@ -1871,6 +1912,26 @@ function withoutFences(source: string): string {
 
 describe("frontier snapshots", () => {
   const { snapshot, endpointMap } = frontierFiles("i2v");
+
+  it("pins the text-to-image and video rankings and Elos", () => {
+    for (const [type, seed] of [
+      ["t2i", T2I_SEED],
+      ["t2v", T2V_SEED],
+      ["i2v", I2V_SEED],
+      ["v2v", V2V_SEED],
+      ["r2v", R2V_SEED],
+    ] as const) {
+      expect(
+        FRONTIER[type].entries.map(({ rank, model, creator, elo }) => [
+          rank,
+          model,
+          creator,
+          elo,
+        ]),
+        type
+      ).toEqual(seed);
+    }
+  });
 
   it("rejects a snapshot whose ranks skip, repeat, or pass 10", () => {
     const broken = {
@@ -2177,6 +2238,68 @@ describe("frontier video snapshots", () => {
     entries: snapshot.entries,
   }));
 
+  it("resolves Dreamina Seedance 2.6 on each supported video route", () => {
+    const model = "Dreamina Seedance 2.6";
+    const ctx = liveRegistry();
+    const kie = {
+      provider: "kie",
+      dotPath: "api.v1.jobs.createTask",
+      modelId: "bytedance/seedance-2-6",
+    };
+    const machgen = {
+      provider: "machgen",
+      dotPath: "api.v0.generate",
+      modelId: "Seedance-2.6",
+    };
+    const nunchux = {
+      provider: "nunchux",
+      dotPath: "v2.bytedance.contents.generations.tasks",
+      modelId: "dreamina-seedance-2-6-261215",
+    };
+    for (const [type, board] of [
+      ["t2v", t2v],
+      ["i2v", i2v],
+      ["r2v", r2v],
+      ["v2v", v2v],
+    ] as const) {
+      const routes = board.endpointMap[model];
+      const operation = VIDEO_OPERATION[type === "v2v" ? "r2v" : type];
+      const fal = {
+        provider: "fal",
+        dotPath: `bytedance.seedance2p6.${operation.leaf}`,
+        pricingKey: `bytedance/seedance-2.6${operation.suffix}`,
+      };
+      // fal edits through reference-to-video. WaveSpeed has a dedicated
+      // edit route and Nunchux v2 only documents reference inputs.
+      if (type === "v2v") {
+        expect(routes).toEqual([
+          fal,
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.bytedance.seedance2p6.videoEdit",
+            pricingKey: "bytedance/seedance-2.6/video-edit",
+          },
+          kie,
+          machgen,
+        ]);
+      } else {
+        expect(routes).toEqual([
+          fal,
+          kie,
+          machgen,
+          {
+            provider: "wavespeed",
+            dotPath: `api.v3.${fal.dotPath}`,
+            pricingKey: fal.pricingKey,
+          },
+          nunchux,
+        ]);
+      }
+      expect(resolutionProblems(type, { [model]: routes }, ctx)).toEqual([]);
+      for (const route of routes) expect(frontierPrice(route)).not.toBeNull();
+    }
+  });
+
   it("refuses a derived entry out of order, off its sources, or unmapped", () => {
     const entries = r2v.snapshot.entries;
     const problemsFor = (
@@ -2191,16 +2314,16 @@ describe("frontier video snapshots", () => {
       );
 
     // Hyperflow H3 (1157) ahead of Dreamina Seedance 2.5 (1158).
-    const swapped = [entries[7], entries[6], ...entries.slice(8)];
+    const swapped = [entries[8], entries[7], ...entries.slice(9)];
     expect(
-      problemsFor([...entries.slice(0, 6), ...swapped]).some((problem) =>
+      problemsFor([...entries.slice(0, 7), ...swapped]).some((problem) =>
         problem.includes("best Elo down")
       )
     ).toBe(true);
     // Equal Elos keep source order. No two live models tie, so lower
     // Hyperflow H3 (1157, t2v) to MAGI-2's 1156 (i2v): the t2v model still
     // comes first, and MAGI-2 ahead of Hyperflow H3 is refused.
-    expect(entries.slice(7, 9).map((entry) => entry.model)).toEqual([
+    expect(entries.slice(8).map((entry) => entry.model)).toEqual([
       "Hyperflow H3",
       "MAGI-2",
     ]);
@@ -2211,24 +2334,24 @@ describe("frontier video snapshots", () => {
       ...source,
       entries: source.entries.map(tie),
     }));
-    expect(tied.slice(7, 9).map((entry) => entry.elo)).toEqual([1156, 1156]);
+    expect(tied.slice(8).map((entry) => entry.elo)).toEqual([1156, 1156]);
     expect(problemsFor(tied, r2v.endpointMap, tiedSources)).toEqual([]);
     expect(
       problemsFor(
-        [...tied.slice(0, 7), tied[8], tied[7], ...tied.slice(9)],
+        [...tied.slice(0, 8), tied[9], tied[8]],
         r2v.endpointMap,
         tiedSources
       ).some((problem) => problem.includes("best Elo down"))
     ).toBe(true);
-    // Dreamina Seedance 2.5 has 1152 on t2v and its better 1158 on i2v.
+    // Dreamina Seedance 2.6 scores 1217 on i2v and 1238 on t2v.
     expect(
       problemsFor(
         entries.map((entry) =>
-          entry.model === "Dreamina Seedance 2.5"
-            ? { ...entry, elo: 1152 }
+          entry.model === "Dreamina Seedance 2.6"
+            ? { ...entry, elo: 1217 }
             : entry
         )
-      ).some((problem) => problem.includes("elo must be 1158"))
+      ).some((problem) => problem.includes("elo must be 1238"))
     ).toBe(true);
     // Hyperflow H3 reaches r2v from t2v alone, so a creator that board
     // does not give it (here MiniMax, whose H3 it is built on) is refused.
@@ -2339,40 +2462,36 @@ describe("frontier video snapshots", () => {
     expect(machgenRows(t2v.endpointMap)).toEqual({
       ...expected([
         "Kling 4.5 Preview",
+        "Dreamina Seedance 2.6",
         "Wan 3.0",
         "MiniMax H3 (768p)",
-        "Dreamina Seedance 2.5",
       ]),
       "Hyperflow H3": [hyperflow],
     });
     expect(machgenRows(i2v.endpointMap)).toEqual({
       ...expected([
         "Kling 4.5 Preview",
+        "Dreamina Seedance 2.6",
         "Dreamina Seedance 2.5",
         "Dreamina Seedance 2.0",
       ]),
     });
     expect(machgenRows(r2v.endpointMap)).toEqual({
       ...expected([
+        "Dreamina Seedance 2.6",
         "Wan 3.0",
         "MiniMax H3 (768p)",
         "Dreamina Seedance 2.5",
-        "Dreamina Seedance 2.0",
       ]),
       "Hyperflow H3": [hyperflow],
     });
     expect(machgenRows(v2v.endpointMap)).toEqual({
-      ...expected(["Gemini Omni Flash 1.2", "Dreamina Seedance 2.5"]),
+      ...expected([
+        "Dreamina Seedance 2.6",
+        "Gemini Omni Flash 1.2",
+        "Dreamina Seedance 2.5",
+      ]),
       "Hyperflow H3": [hyperflow],
-      // MiniMax-H3's video-to-video is RECAST, not an R2V edit.
-      "MiniMax H3 (768p)": [
-        {
-          provider: "machgen",
-          dotPath: "api.v0.generate",
-          modelId: "MiniMax-H3",
-          note: "Video-to-video is task_type RECAST at 768p: it replaces a person, head, outfit, object or background in one source video, guided by one reference image.",
-        },
-      ],
     });
   });
 
@@ -2459,7 +2578,7 @@ describe("frontier speech snapshots", () => {
 
   it("pins the tts and tts-clone top-10 snapshots and unmapped models", () => {
     expect(structuralProblems()).toEqual([]);
-    expect(tts.snapshot.capturedOn).toBe("2026-12-23");
+    expect(tts.snapshot.capturedOn).toBe("2026-12-24");
     expect(ttsClone.snapshot.capturedOn).toBe("2026-12-23");
     expect(
       tts.snapshot.entries.map((entry) => [
@@ -2705,29 +2824,8 @@ describe("frontier speech snapshots", () => {
     ]);
     // Fish Audio Drama 3 left tts on 2026-12-18; its MachGen endpoint still ships.
     expect(tts.endpointMap["Fish Audio Drama 3"]).toBeUndefined();
-    expect(tts.endpointMap["Gemini 3.8 Flash TTS"]).toEqual([
-      {
-        provider: "fal",
-        dotPath: "google.gemini3p8FlashTts",
-        pricingKey: "google/gemini-3.8-flash-tts",
-      },
-      {
-        provider: "kie",
-        dotPath: "api.v1.jobs.createTask",
-        modelId: "google/gemini-3-8-flash-tts",
-      },
-      {
-        provider: "google",
-        dotPath:
-          "v1.projects.locations.global.publishers.google.models.generateContent",
-        modelId: "gemini-3.8-flash-tts",
-      },
-      {
-        provider: "wavespeed",
-        dotPath: "api.v3.google.gemini3p8Flash.textToSpeech",
-        pricingKey: "google/gemini-3.8-flash/text-to-speech",
-      },
-    ]);
+    expect(tts.endpointMap["Gemini 3.8 Flash TTS"]).toBeUndefined();
+    expect(tts.endpointMap["Lightning V3.1 Pro (Oct 2026)"]).toEqual([]);
 
     expect(ttsClone.endpointMap["HeyGen Voice"]).toEqual([
       {
@@ -2848,7 +2946,7 @@ describe("frontier music snapshots", () => {
   it("pins the music-vocal and music-instrumental top-10 snapshots and unmapped models", () => {
     expect(structuralProblems()).toEqual([]);
     expect(vocal.snapshot.capturedOn).toBe("2026-12-18");
-    expect(instrumental.snapshot.capturedOn).toBe("2026-12-18");
+    expect(instrumental.snapshot.capturedOn).toBe("2026-12-24");
     expect(vocal.snapshot.leaderboardId).toBe("AA-Music-Vocal v1.1");
     expect(instrumental.snapshot.leaderboardId).toBe(
       "AA-Music-Instrumental v1.1"
@@ -3510,7 +3608,7 @@ describe("frontier speech-to-text and speech-to-speech snapshots", () => {
     expect(structuralProblems()).toEqual([]);
     expect(stt.snapshot.capturedOn).toBe("2026-12-23");
     expect(sttStreaming.snapshot.capturedOn).toBe("2026-12-23");
-    expect(s2s.snapshot.capturedOn).toBe("2026-12-19");
+    expect(s2s.snapshot.capturedOn).toBe("2026-12-24");
     expect(stt.snapshot.leaderboardId).toBe("AA-WER v2.2");
     expect(sttStreaming.snapshot.leaderboardId).toBe("AA-WER Streaming");
     expect(s2s.snapshot.leaderboardId).toBe("AA-Speech-to-Speech Index v2");
@@ -4139,7 +4237,7 @@ describe("frontier generated registry", () => {
       leaderboardId: "",
       sourceUrl:
         "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-      capturedOn: "2026-12-23",
+      capturedOn: "2026-12-24",
     });
     expect(frontier("video-editing")).toEqual(frontier("v2v"));
     // googleflow's omni-flash runs as Omni 1.2 Flash since Google retired
@@ -4266,7 +4364,7 @@ describe("frontier generated registry", () => {
     const expectedNonEloCapturedOn = {
       stt: "2026-12-23",
       "stt-streaming": "2026-12-23",
-      s2s: "2026-12-19",
+      s2s: "2026-12-24",
     } as const;
     for (const type of ["stt", "stt-streaming", "s2s"] as const) {
       const { snapshot } = frontierFiles(type);
@@ -4413,7 +4511,7 @@ describe("frontier generated registry", () => {
     expect(frontier("s2s")).toMatchObject([
       {
         type: "s2s",
-        rank: 3,
+        rank: 4,
         model: "GPT-Live-1.2 (Astra, high)",
         score: 88.3,
         provider: "openai",
@@ -4502,11 +4600,11 @@ describe("frontier generated registry", () => {
       "reference-to-video is derived because no leaderboard"
     );
     expect(doc).toContain("leaderboard\nexists.");
-    expect(doc).toContain("image-to-video),\ncaptured 2026-12-23");
-    expect(doc).toContain("text-to-image),\ncaptured 2026-12-23");
+    expect(doc).toContain("image-to-video),\ncaptured 2026-12-24");
+    expect(doc).toContain("text-to-image),\ncaptured 2026-12-24");
     expect(doc).toContain("editing),\ncaptured 2026-12-23");
-    expect(doc).toContain("text-to-video),\ncaptured 2026-12-23");
-    expect(doc).toContain("video-editing),\ncaptured 2026-12-17");
+    expect(doc).toContain("text-to-video),\ncaptured 2026-12-24");
+    expect(doc).toContain("video-editing),\ncaptured 2026-12-24");
     expect(doc).toContain("not yet in apicity");
     expect(doc).not.toMatch(/^, captured /m);
     for (const heading of [
@@ -4556,7 +4654,7 @@ describe("frontier generated registry", () => {
       doc.indexOf("## music-generation-vocal (`music-vocal`)")
     );
     expect(s2sSection).toContain(
-      "[AA-Speech-to-Speech Index v2](https://artificialanalysis.ai/speech-to-speech),\ncaptured 2026-12-19"
+      "[AA-Speech-to-Speech Index v2](https://artificialanalysis.ai/speech-to-speech),\ncaptured 2026-12-24"
     );
     expect(s2sSection).toMatch(
       /\| Rank \| Model +\| Creator +\| Index \| Price +\| apicity endpoints +\|/
@@ -4580,7 +4678,7 @@ describe("frontier generated registry", () => {
       doc.indexOf("## speech-to-speech (`s2s`)")
     );
     expect(ttsSection).not.toContain("no data yet");
-    expect(ttsSection).toContain("provider-voice),\ncaptured 2026-12-23");
+    expect(ttsSection).toContain("provider-voice),\ncaptured 2026-12-24");
     expect(ttsSection).toContain("controlled-voice),\ncaptured 2026-12-23");
     expect(ttsSection).toContain("fal `elevenlabs.tts.elevenV4Turbo`");
     expect(ttsSection).toContain("elevenlabs `eleven_v4_turbo`");
@@ -4588,19 +4686,14 @@ describe("frontier generated registry", () => {
     expect(ttsSection).toContain("fal `elevenlabs.tts.elevenV4`");
     expect(ttsSection).toContain("wavespeed `api.v3.elevenlabs.elevenV4`");
     expect(ttsSection).toContain("elevenlabs `eleven_v4`");
-    expect(ttsSection).toContain("fal `google.gemini3p8FlashTts`");
-    expect(ttsSection).toContain("kie `google/gemini-3-8-flash-tts`");
-    expect(ttsSection).toContain(
-      "wavespeed `api.v3.google.gemini3p8Flash.textToSpeech`"
-    );
+    expect(ttsSection).toContain("Lightning V3.1 Pro (Oct 2026)");
+    expect(ttsSection).not.toContain("Gemini 3.8 Flash TTS");
     expect(ttsSection).toContain("fal `heygen.heygenVoice`");
     expect(ttsSection).toContain("wavespeed `api.v3.heygen.voice`");
     expect(ttsSection).toContain("fal `heygen.heygenVoice.turbo`");
     expect(ttsSection).toContain("wavespeed `api.v3.heygen.voice.turbo`");
     expect(ttsSection).toContain("0.00004 USD/character");
     expect(ttsSection).toContain("0.00008 USD/character");
-    expect(ttsSection).toContain("0.000045 USD/character");
-    expect(ttsSection).toContain("0.00005 USD/character");
     expect(ttsSection).toContain("0.00003 USD/character");
     expect(ttsSection).toContain("0.000035 USD/character");
     expect(ttsSection).toContain("0.000004 USD/character");
@@ -4616,7 +4709,7 @@ describe("frontier generated registry", () => {
       "[AA-Music-Vocal v1.1](https://artificialanalysis.ai/music/leaderboard/vocals),\ncaptured 2026-12-18"
     );
     expect(musicSection).toContain(
-      "[AA-Music-Instrumental v1.1](https://artificialanalysis.ai/music/leaderboard/instrumental),\ncaptured 2026-12-18"
+      "[AA-Music-Instrumental v1.1](https://artificialanalysis.ai/music/leaderboard/instrumental),\ncaptured 2026-12-24"
     );
     expect(musicSection).toContain("fal `mureka.api.generate.song`");
     expect(musicSection).toContain("fal `mureka.api.generate.instrumental`");
@@ -4658,7 +4751,7 @@ describe("frontier generated registry", () => {
     expect(musicSection).toContain("force_instrumental");
     const derived = doc.slice(doc.indexOf("## reference-to-video"));
     expect(derived).toContain(
-      "[AA-Video-T2V v2.1](https://artificialanalysis.ai/video/leaderboard/text-to-video)\nand\n[AA-Video-I2V v2.1](https://artificialanalysis.ai/video/leaderboard/image-to-video),\ncaptured 2026-12-23. Derived:"
+      "[AA-Video-T2V v2.1](https://artificialanalysis.ai/video/leaderboard/text-to-video)\nand\n[AA-Video-I2V v2.1](https://artificialanalysis.ai/video/leaderboard/image-to-video),\ncaptured 2026-12-24. Derived:"
     );
     expect(doc).toContain("fal `meta.museVideo2.imageToVideo`");
     expect(doc).toContain("kie `pixverse-v7/image-to-video`");

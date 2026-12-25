@@ -534,8 +534,13 @@ export async function runEndpoint(
     }
 
     if (flags.verbose) {
-      (options.installVerbose ?? installVerboseFetch)((line) =>
-        writer.err(line)
+      // The HAR path rules match upstream hosts. A custom base can place
+      // the factory's credential anywhere in the URL.
+      const hideUrl = flags.baseUrl !== undefined && !!shape?.injected.length;
+      (options.installVerbose ?? installVerboseFetch)(
+        (line) => writer.err(line),
+        undefined,
+        { hideUrl }
       );
     }
 

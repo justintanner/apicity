@@ -197,7 +197,7 @@ The directory is `--output-dir`, else
 | Choose a method                       | `apicity openai v1.chat.completions --method GET`                                             |
 | Save media somewhere                  | `apicity openai v1.audio.speech --data-file ./speech.json --output-dir ./out`                 |
 | Call a paid endpoint (it bills)       | `apicity kie api.v1.jobs.createTask --data-file ./job.json`                                   |
-| See the raw HTTP exchange             | `apicity anthropic v1.models.list --verbose`                                                  |
+| Trace HTTP calls on stderr            | `apicity anthropic v1.models.list --verbose`                                                  |
 | Explain the envelope                  | `apicity help output`                                                                         |
 | Explain the exit codes                | `apicity help exit-codes`                                                                     |
 | Explain the environment               | `apicity help environment`                                                                    |
@@ -767,9 +767,12 @@ run `apicity-paygate` yourself.
 
 Other things worth knowing:
 
-- **`--verbose` prints the HTTP exchange to stderr** without touching the
-  document on stdout, which is the fastest way to see what a provider actually
-  received.
+- **`--verbose` logs one line per HTTP call to stderr** with the method,
+  scrubbed URL, status or error name, and elapsed time. It omits headers and
+  bodies, masks Telegram bot tokens and TheSportsDB v1 keys, and removes known
+  signing credentials from download URLs. With `--base-url` on an endpoint
+  that puts a credential in the URL, the whole URL appears as `***`. Review
+  other query values before sharing the log. Stdout stays unchanged.
 - **A missing parameter is a `usage` error, not a silent default.** The hint
   distinguishes the two kinds: `--taskId is required (path parameter {taskId})`
   versus `--bucket is required (request field bucket)`.

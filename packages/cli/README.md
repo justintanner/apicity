@@ -143,7 +143,7 @@ on stderr.
 | `--json`                        | Force the machine envelope, even at a terminal. With `--quiet`, force compact JSON.                                                                                                             |
 | `--quiet`                       | Print the data alone, without the envelope.                                                                                                                                                     |
 | `--capture-har [all\|failures]` | Capture scrubbed endpoint calls; bare means all. Overrides APICITY_HAR_CAPTURE.                                                                                                                 |
-| `--verbose`                     | One line per HTTP call on stderr: method, URL, status, elapsed. Never a header or a body.                                                                                                       |
+| `--verbose`                     | Log the method, scrubbed URL, status or error name, and elapsed time to stderr for each HTTP call. Headers and bodies are omitted.                                                              |
 | `--method <M>`                  | Pick one method when a dotPath answers several.                                                                                                                                                 |
 | `--data <json>`                 | The request body; `-` reads stdin.                                                                                                                                                              |
 | `--data-file <path>`            | The request body, read from a file; `-` reads stdin.                                                                                                                                            |
@@ -165,8 +165,13 @@ milliseconds. A factory that reads neither ignores them silently rather than
 failing; a few — alibaba, for one — compose a second upstream base from the
 origin of what you pass rather than its whole path; and an endpoint whose
 upstream lives on its own host (xai's management API, fireworks' inference
-base) keeps that host whatever `--base-url` says. `--verbose` prints the URL
-each call actually requested, which is how to check rather than guess.
+base) keeps that host whatever `--base-url` says.
+
+Use `--verbose` to check the requested URL. The log masks Telegram bot tokens
+and TheSportsDB v1 keys with `***` and removes known signing credentials from
+download URLs. With `--base-url` on an endpoint that puts a credential in the
+URL, the log replaces the whole URL with `***`. Other query values can still
+contain private data.
 
 ## Built-in commands
 

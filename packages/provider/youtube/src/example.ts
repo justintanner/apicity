@@ -32,6 +32,15 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "cheap",
     "runByDefault": true
   },
+  "GET videoMetadata": {
+    "source": "youtube/video-metadata-id",
+    "payload": {
+      "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "format": "json"
+    },
+    "tier": "cheap",
+    "runByDefault": true
+  },
   "GET videos.list": {
     "source": "youtube/videos-list",
     "payload": {

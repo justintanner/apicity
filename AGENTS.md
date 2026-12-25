@@ -227,7 +227,11 @@ the operator's word.
 
 ## Integration Test Recording
 
-All tests use Polly.js HTTP record/replay — no mocks. Recordings live under `tests/recordings/` as HAR files and are committed alongside source.
+An integration test of what a provider answers replays recorded HTTP through Polly.js: record the answer, do not write it by hand. Recordings live under `tests/recordings/` as HAR files and are committed alongside source.
+
+A test may stub `fetch`, a WebSocket, timers or the clock for what a recording does not show: the request a call builds (URL, headers, signature, body), local validation, and error, timeout and retry handling. Put a new test of that kind in `tests/unit/` or `tests/functional/`. Polly does not record WebSocket frames, so those tests replay a committed transcript from a local server.
+
+Some older integration files stub too, and stay as they are. `polymarket-clob-auth-structure.test.ts` pins the clock and passes its own `fetch` to check signed requests, and `fireworks-audio-streaming.test.ts` uses a fake socket. About 60 more (every `openf1-*` and `thesportsdb-*` file, for example) pass a `fetch` that returns a hand-written answer. Do not copy that for a new endpoint: record it.
 
 **Media-to-media input images (operator, 2026-12-25).** Every new recording
 that feeds an image into a generation — image-to-video, reference-to-video,

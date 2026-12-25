@@ -43,11 +43,11 @@ export interface StreetPhoto {
   readonly bytes: number;
   readonly sha256: string;
   /**
-   * The commit on `main` that added these bytes. `photoUrl` pins to it, so a
-   * recorded request body never changes: a replaced photo gets the commit
-   * that replaced it.
+   * The commit on `main` that added these bytes, or `null` in the pull
+   * request that adds them. `photoUrl` pins to it, so a recorded request body
+   * never changes: a replaced photo gets the commit that replaced it.
    */
-  readonly commit: string;
+  readonly commit: string | null;
   /** What the photo shows, for choosing one and for checking an output. */
   readonly shows: string;
 }
@@ -285,12 +285,24 @@ export function photoBytes(id: StreetPhotoId): Buffer {
 }
 
 /**
+ * The public URL of a photo entry. A photo that has not landed on `main` has
+ * none: nothing can fetch it yet.
+ */
+export function pinnedUrlOf(photo: StreetPhoto): string {
+  if (photo.commit === null) {
+    throw new Error(
+      `${photo.file} is not on main yet: set its commit in STREET_PHOTOS once it has landed`
+    );
+  }
+  return `https://raw.githubusercontent.com/justintanner/apicity/${photo.commit}/tests/fixtures/photos/${photo.file}`;
+}
+
+/**
  * The photo as a public URL, for endpoints that fetch their inputs. GitHub
  * serves the committed bytes as `image/jpeg`.
  */
 export function photoUrl(id: StreetPhotoId): string {
-  const { commit, file } = STREET_PHOTOS[id];
-  return `https://raw.githubusercontent.com/justintanner/apicity/${commit}/tests/fixtures/photos/${file}`;
+  return pinnedUrlOf(STREET_PHOTOS[id]);
 }
 
 /** The photo as a data URL, for endpoints that take image bytes inline. */

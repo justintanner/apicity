@@ -13,10 +13,12 @@ import {
   photoDataUrl,
   photoPath,
   photoUrl,
+  pinnedUrlOf,
   sceneAmbientPrompt,
   sceneClipPrompt,
   scenePhotoPrompt,
   type StreetId,
+  type StreetPhoto,
   type StreetPhotoId,
   type StreetSceneRefs,
 } from "../street-scene-helpers";
@@ -29,6 +31,10 @@ const PHOTO_IDS = Object.keys(STREET_PHOTOS) as StreetPhotoId[];
 const STREET_IDS = Object.keys(STREET_SCENES) as StreetId[];
 
 const IMAGE_FILE = /\.(avif|gif|heic|jpe?g|png|webp)$/i;
+
+/** A raw GitHub URL of a photo at a full commit; group 1 is the file name. */
+const PINNED_URL =
+  /^https:\/\/raw\.githubusercontent\.com\/justintanner\/apicity\/[0-9a-f]{40}\/tests\/fixtures\/photos\/([a-z0-9.-]+)$/;
 
 /** The recording the instruction files tell a new test to copy. */
 const MODEL_TEST =
@@ -159,16 +165,28 @@ describe("street-scene input photos", () => {
     );
   });
 
-  it("pins each public URL to the commit that added the photo", () => {
-    for (const id of PHOTO_IDS) {
-      expect(STREET_PHOTOS[id].commit).toMatch(/^[0-9a-f]{40}$/);
-      expect(photoUrl(id)).toBe(
-        `https://raw.githubusercontent.com/justintanner/apicity/${STREET_PHOTOS[id].commit}/tests/fixtures/photos/${STREET_PHOTOS[id].file}`
-      );
+  it("pins each landed photo's public URL to a full commit", () => {
+    // null only between the pull request that adds a photo and the one that
+    // pins it.
+    const landed = PHOTO_IDS.filter((id) => {
+      const photo: StreetPhoto = STREET_PHOTOS[id];
+      return photo.commit !== null;
+    });
+    expect(landed).toContain("danang");
+    for (const id of landed) {
+      const match = PINNED_URL.exec(photoUrl(id));
+      expect(match?.[1]).toBe(STREET_PHOTOS[id].file);
     }
     // A recorded request body holds this exact string.
     expect(photoUrl("danang")).toBe(
       "https://raw.githubusercontent.com/justintanner/apicity/e7d427fbb854333f79f2c609674ce65646ee7f76/tests/fixtures/photos/danang.jpg"
+    );
+  });
+
+  it("has no public URL for a photo that is not on main yet", () => {
+    const added: StreetPhoto = { ...STREET_PHOTOS.danang, commit: null };
+    expect(() => pinnedUrlOf(added)).toThrow(
+      "danang.jpg is not on main yet: set its commit in STREET_PHOTOS once it has landed"
     );
   });
 

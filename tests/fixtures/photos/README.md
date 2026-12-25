@@ -29,9 +29,11 @@ Then add the photo to `STREET_PHOTOS` with its size and sha256, write its
 scene in `STREET_SCENES`, and look at the result at full size before it is
 committed.
 
-`commit` in that entry is the commit on `main` that added the file. `photoUrl`
-pins to it so that a recorded request body never changes, which means it is
-set in a second pull request, once the photo has landed.
+`commit` in that entry is `null` in the pull request that adds the photo:
+nothing can fetch the file yet, and `photoUrl` says so. Once it has landed, a
+second pull request sets `commit` to the commit on `main` that added the file.
+`photoUrl` pins to it so that a recorded request body never changes. A
+recording that sends the bytes (`photoDataUrl`) does not need it.
 
 ## Blurred regions in this set
 

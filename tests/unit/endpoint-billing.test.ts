@@ -111,10 +111,11 @@ describe("endpoint billing inventory", () => {
   });
   it("every paid endpoint is metered except the five documented-free KIE operations", () => {
     const exceptions: string[] = [];
-    for (const { key: e } of PAID_ENDPOINTS) {
+    for (const { key: e, info } of PAID_ENDPOINTS) {
       const kind = endpointBilling(e.provider, e.method, e.dotPath).kind;
       if (knownFreePaid.has(key(e))) {
-        expect(kind).toBe("free");
+        expect(kind, key(e)).toBe("free");
+        expect(info.costNotes, key(e)).toMatch(/document.*free/i);
         exceptions.push(key(e));
       } else expect(kind, key(e)).toBe("metered");
     }

@@ -44,16 +44,16 @@ environment, an env file or 1Password: `apicity help environment`.
 
 ```bash
 apicity kie api.v1.jobs.createTask --data '{"model":"minimax-h3/image-to-video","input":{...}}'
-apicity commands --json | jq '.data[] | select(.paid)'   # every billed endpoint
+apicity commands --json | jq '.data[] | select(.paid)'   # billed or SDK-gated endpoints
 apicity doctor                                           # the install, in twelve rows
 ```
 
 Every command explains itself with `--help`. At a terminal the output is made
 for reading. Piped, or with `--json`, a command writes one JSON envelope
 `{ok, data}`, plus `summary` when the command sets one; `--quiet` writes the
-data alone. A paid endpoint bills when called (`apicity describe`); on an armed
-host, `gate: "cli"` rows take an OTP or provider grant, while the 27 `gate: "sdk"`
-registry rows (`kie`, `xai`) take a per-request OTP: [docs/paygate.md](docs/paygate.md).
+data alone. See `apicity describe` for charges (`billing`) and approval rules
+(`gate`). For five free KIE calls, `gateReason` explains why an armed
+[SDK gate](docs/paygate.md) still requires a per-request OTP.
 
 ## Frontier models
 

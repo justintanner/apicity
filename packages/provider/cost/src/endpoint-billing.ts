@@ -19,6 +19,10 @@ function rows(
   });
 }
 
+// ac-qky8c5 preserves the five SDK gates independently of KIE's prices.
+const KIE_FREE_TASK_REASON =
+  "KIE documents this call as free. The paid flag reflects the operator's policy to gate task creation. The SDK requires a per-request OTP when the gate is armed.";
+
 export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
   ...rows(
     "agnes",
@@ -4427,8 +4431,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "kie",
     {
       kind: "free",
-      reason:
-        "Docs: this endpoint is free. PAID_ENDPOINTS still lists it, so R1's guard needs a named exception (see gaps-by-child.md section R1).",
+      reason: KIE_FREE_TASK_REASON,
       source: {
         url: "https://docs.kie.ai/market/gemini-omni-audio.md",
         asOf: "2026-11-04",
@@ -4440,8 +4443,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "kie",
     {
       kind: "free",
-      reason:
-        "Docs: this endpoint is free. PAID_ENDPOINTS still lists it, so R1's guard needs a named exception (see gaps-by-child.md section R1).",
+      reason: KIE_FREE_TASK_REASON,
       source: {
         url: "https://docs.kie.ai/market/gemini-omni-character.md",
         asOf: "2026-11-04",
@@ -4492,8 +4494,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "kie",
     {
       kind: "free",
-      reason:
-        "Docs: this endpoint is free. PAID_ENDPOINTS still lists it, so R1's guard needs a named exception (see gaps-by-child.md section R1).",
+      reason: KIE_FREE_TASK_REASON,
       source: {
         url: "https://docs.kie.ai/suno-api/suno-voice-generate.md",
         asOf: "2026-11-04",
@@ -4505,8 +4506,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "kie",
     {
       kind: "free",
-      reason:
-        "Docs: this endpoint is free. PAID_ENDPOINTS still lists it, so R1's guard needs a named exception (see gaps-by-child.md section R1).",
+      reason: KIE_FREE_TASK_REASON,
       source: {
         url: "https://docs.kie.ai/suno-api/suno-voice-regenerate.md",
         asOf: "2026-11-04",
@@ -4518,8 +4518,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "kie",
     {
       kind: "free",
-      reason:
-        "Docs: this endpoint is free. PAID_ENDPOINTS still lists it, so R1's guard needs a named exception (see gaps-by-child.md section R1).",
+      reason: KIE_FREE_TASK_REASON,
       source: {
         url: "https://docs.kie.ai/suno-api/suno-voice-validate.md",
         asOf: "2026-11-04",

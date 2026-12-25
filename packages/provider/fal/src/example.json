@@ -2059,6 +2059,17 @@
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST kling.v4p5Preview.imageToVideo": {
+    "source": "fal/kling-v4-5-preview-image-to-video",
+    "payload": {
+      "prompt": "The cat in @image_1 blinks and slowly turns its head.",
+      "start_image_url": "https://raw.githubusercontent.com/justintanner/apicity/ba051beeb8de3c82a9893f65b610653c32616e94/tests/fixtures/cat1.jpg",
+      "duration": 3,
+      "resolution": "480p"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST kling.v4p5Preview.referenceToVideo": {
     "source": "fal/kling-v4-5-preview-reference-to-video",
     "payload": {

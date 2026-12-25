@@ -1241,6 +1241,11 @@ export const FRONTIER = {
         elo: 1246,
         endpoints: [
           {
+            provider: "fal",
+            dotPath: "kling.v4p5Preview.imageToVideo",
+            pricingKey: "kling/v4.5-preview/image-to-video",
+          },
+          {
             provider: "machgen",
             dotPath: "api.v0.generate",
             modelId: "Kling-v4.5-preview",

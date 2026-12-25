@@ -313,6 +313,8 @@ export const ENDPOINT_PRICING_KEYS: Readonly<Record<string, string>> = {
   "fal POST kling.v4.textToImage": "kling/v4/text-to-image",
   "fal POST kling.v4.textToVideo": "kling/v4/text-to-video",
   "fal POST kling.v4.videoToVideo.edit": "kling/v4/video-to-video/edit",
+  "fal POST kling.v4p5Preview.imageToVideo":
+    "kling/v4.5-preview/image-to-video",
   "fal POST kling.v4p5Preview.referenceToVideo":
     "kling/v4.5-preview/reference-to-video",
   "fal POST kling.v4p5Preview.textToVideo": "kling/v4.5-preview/text-to-video",

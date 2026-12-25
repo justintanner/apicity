@@ -3530,6 +3530,10 @@ export const fal: Record<string, ModelPricing> = {
     "text-to-video",
     "2026-12-25"
   ),
+  "kling/v4.5-preview/image-to-video": klingV4p5PreviewVideo(
+    "image-to-video",
+    "2026-12-25"
+  ),
   // HeyGen Video list rates, per second (cards read 2026-12-09). Text- and
   // image-to-video: $0.02 at 480p, $0.035 at 768p and $0.075 at 1080p and 2K.
   // Reference-to-video: $0.025, $0.05, $0.08 and $0.095. The 2026-11-04 cards

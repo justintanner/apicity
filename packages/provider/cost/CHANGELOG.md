@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price fal `kling/v4.5-preview/image-to-video` (`POST kling.v4p5Preview.imageToVideo`, slug `kling4p5`, display `"Kling 4.5 Preview"`) from the model card and pricing API read 2026-12-25: $0.066/s at `480p` (Draft Mode) and $0.246/s at `1080p` (default), with `duration` as on the other Kling 4.5 Preview routes. The frontier registry maps the `i2v` #1 row to it beside MachGen. The recorded 3 s `480p` call billed `x-fal-billable-units: 0.8049`, $0.1980054, against an estimate of $0.198 (ac-9i8n1y).
+
 - Price fal `kling/v4.5-preview/text-to-video` (`POST kling.v4p5Preview.textToVideo`, slug `kling4p5`, display `"Kling 4.5 Preview"`) from the model card and pricing API read 2026-12-25: $0.066/s at `480p` (Draft Mode) and $0.246/s at `1080p` (default), with `duration` as on reference-to-video. The frontier registry maps the `t2v` #1 row to it beside MachGen. The recorded 3 s `480p` call billed `x-fal-billable-units: 0.8049`, $0.1980054, against an estimate of $0.198 (ac-p31ire).
 
 - Price WaveSpeed `google/lyria-4/music` (`POST api.v3.google.lyria4.music`, slug `lyria4`, display `Lyria 4`, tier `expensive`) at a flat $0.125 per song (`asOf: "2026-12-25"`), whatever its length, reference clip or output format. Record metered per-generation billing and map it to `Lyria 4` (#7) in the frontier `music-instrumental` registry. (ac-24vz3b)

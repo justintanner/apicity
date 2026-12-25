@@ -656,3 +656,393 @@ describe("a flow2api image through the CLI", () => {
     });
   }
 });
+
+// ac-g8p4b0: Gemini Interactions `steps[].content[]` items and ElevenLabs
+// `audio_base64` / `audio_base_64` payloads were still printed whole on stdout.
+describe("Gemini Interactions steps[].content[] media", () => {
+  interface SavedContentItem {
+    type: string;
+    mime_type: string;
+    data: string;
+    data_savedTo: string;
+    data_bytes: number;
+  }
+  interface InteractionsAnswer {
+    steps: [
+      { type: "thought"; signature: string },
+      { type: "model_output"; content: [SavedContentItem] },
+    ];
+  }
+
+  for (const [type, mimeType, ext, baseHint] of [
+    [
+      "video",
+      "video/mp4",
+      "mp4",
+      "google__v1.projects.locations.global.interactions",
+    ],
+    [
+      "audio",
+      "audio/mpeg",
+      "mp3",
+      "google__v1.projects.locations.global.interactions",
+    ],
+    ["image", "image/jpeg", "jpeg", "nunchux__v2.google.v1beta.interactions"],
+  ] as const) {
+    it(`saves ${type} (${mimeType}) as .${ext} and keeps signatures untouched`, async () => {
+      const dir = outputDir();
+      const signature = "AY89a18iw9WMTFPGXSnYJF+wTX06Ve";
+      const result = (await downloadUrlsInResult(
+        {
+          object: "interaction",
+          steps: [
+            { type: "thought", signature },
+            {
+              type: "model_output",
+              content: [{ type, mime_type: mimeType, data: IMAGE_BASE64 }],
+            },
+          ],
+        },
+        dir,
+        baseHint
+      )) as InteractionsAnswer;
+
+      expect(result.steps[0]).toEqual({ type: "thought", signature });
+      const item = result.steps[1].content[0];
+      expect(item).toEqual({
+        type,
+        mime_type: mimeType,
+        data: IMAGE_SUMMARY,
+        data_savedTo: expect.stringMatching(new RegExp(`\\.${ext}$`)),
+        data_bytes: IMAGE.byteLength,
+      });
+      expect(readFileSync(item.data_savedTo)).toEqual(IMAGE);
+      expect(readdirSync(dir)).toHaveLength(1);
+    });
+  }
+
+  it("leaves non-media or untyped `data` items and signatures untouched", async () => {
+    const dir = outputDir();
+    const answer = {
+      thoughtSignature: IMAGE_BASE64,
+      steps: [
+        { type: "thought", signature: IMAGE_BASE64 },
+        {
+          type: "model_output",
+          content: [
+            { type: "text", mime_type: "image/png", data: IMAGE_BASE64 },
+            {
+              type: "image",
+              mime_type: "application/json",
+              data: IMAGE_BASE64,
+            },
+            { type: "image", mime_type: "image/", data: IMAGE_BASE64 },
+            { type: "image", data: IMAGE_BASE64 },
+            { mime_type: "image/png", data: IMAGE_BASE64 },
+            { type: "image", mime_type: "image/jpeg", data: "" },
+          ],
+        },
+      ],
+    };
+
+    expect(
+      await downloadUrlsInResult(
+        answer,
+        dir,
+        "google__v1.projects.locations.global.interactions"
+      )
+    ).toEqual(answer);
+    expect(readdirSync(dir)).toEqual([]);
+  });
+
+  it("prints no base64 through the CLI for Google Interactions", async () => {
+    const dir = outputDir();
+    const out: string[] = [];
+    const err: string[] = [];
+    const signature = "EvnQIgr10CIBWNUHe4GhQ61VPtpSys";
+    const answer = {
+      object: "interaction",
+      status: "completed",
+      steps: [
+        { type: "thought", signature },
+        {
+          type: "model_output",
+          content: [
+            { type: "audio", mime_type: "audio/mpeg", data: IMAGE_BASE64 },
+          ],
+        },
+      ],
+    };
+    const google = {
+      v1: {
+        projects: {
+          locations: {
+            global: {
+              interactions: () => Promise.resolve(answer),
+            },
+          },
+        },
+      },
+    } as unknown as InstantiatedProvider;
+
+    const exit = await runEndpoint(
+      "google",
+      [
+        "v1.projects.locations.global.interactions",
+        "--method",
+        "POST",
+        "--project",
+        "test-proj",
+        "--data",
+        JSON.stringify({ model: "lyria-3-pro-preview", input: "ambient" }),
+        "--output-dir",
+        dir,
+        "--json",
+      ],
+      { out: (text) => out.push(text), err: (text) => err.push(text) },
+      {
+        env: { HOME, GOOGLE_API_KEY: "google-test" },
+        stdoutIsTTY: false,
+        instantiate: () => Promise.resolve(google),
+      }
+    );
+
+    expect(err).toEqual([]);
+    expect(exit).toBe(0);
+    expect(out.join("\n")).not.toContain(IMAGE_BASE64);
+    const files = readdirSync(dir);
+    expect(files).toHaveLength(1);
+    const savedTo = join(dir, files[0]);
+    expect(savedTo).toMatch(/\.mp3$/);
+    expect(readFileSync(savedTo)).toEqual(IMAGE);
+    const parsed = JSON.parse(out[0]) as { data: InteractionsAnswer };
+    expect(parsed.data.steps[0].signature).toBe(signature);
+    expect(parsed.data.steps[1].content[0]).toEqual({
+      type: "audio",
+      mime_type: "audio/mpeg",
+      data: IMAGE_SUMMARY,
+      data_savedTo: savedTo,
+      data_bytes: IMAGE.byteLength,
+    });
+  });
+});
+
+describe("ElevenLabs audio_base64 (speech/dialogue with timestamps)", () => {
+  interface SavedSpeech {
+    audio_base64: string;
+    audio_base64_savedTo: string;
+    audio_base64_bytes: number;
+    alignment: { characters: string[] };
+  }
+
+  it("saves root audio_base64 as MP3 by default", async () => {
+    const dir = outputDir();
+    const result = (await downloadUrlsInResult(
+      {
+        audio_base64: IMAGE_BASE64,
+        alignment: { characters: ["h", "i"] },
+      },
+      dir,
+      "elevenlabs__v1.textToDialogue.withTimestamps"
+    )) as SavedSpeech;
+
+    expect(result).toEqual({
+      audio_base64: IMAGE_SUMMARY,
+      audio_base64_savedTo: expect.stringMatching(/\.mp3$/),
+      audio_base64_bytes: IMAGE.byteLength,
+      alignment: { characters: ["h", "i"] },
+    });
+    expect(readFileSync(result.audio_base64_savedTo)).toEqual(IMAGE);
+    expect(readdirSync(dir)).toHaveLength(1);
+  });
+
+  for (const [outputFormat, ext] of [
+    ["pcm_16000", "pcm"],
+    ["wav_44100", "wav"],
+    ["opus_48000_128", "opus"],
+    ["ulaw_8000", "ulaw"],
+    ["mp3_44100_128", "mp3"],
+  ]) {
+    it(`uses outputFormat ${outputFormat} to save as .${ext}`, async () => {
+      const dir = outputDir();
+      const result = (await downloadUrlsInResult(
+        { audio_base64: IMAGE_BASE64, alignment: null },
+        dir,
+        "elevenlabs__v1.textToSpeech.withTimestamps",
+        { outputFormat }
+      )) as SavedSpeech;
+
+      expect(result.audio_base64).toBe(IMAGE_SUMMARY);
+      expect(result.audio_base64_savedTo).toMatch(new RegExp(`\\.${ext}$`));
+      expect(result.audio_base64_bytes).toBe(IMAGE.byteLength);
+      expect(readFileSync(result.audio_base64_savedTo)).toEqual(IMAGE);
+    });
+  }
+
+  it("saves every streamed chunk without overwriting", async () => {
+    const other = Buffer.from("second audio chunk");
+    const dir = outputDir();
+    const result = (await downloadUrlsInResult(
+      [
+        { audio_base64: IMAGE_BASE64, alignment: null },
+        { audio_base64: other.toString("base64"), alignment: null },
+      ],
+      dir,
+      "elevenlabs__v1.textToSpeech.stream.withTimestamps",
+      { outputFormat: "wav_44100" }
+    )) as SavedSpeech[];
+
+    expect(result).toEqual([
+      {
+        audio_base64: IMAGE_SUMMARY,
+        audio_base64_savedTo: expect.stringMatching(/-1\.wav$/),
+        audio_base64_bytes: IMAGE.byteLength,
+        alignment: null,
+      },
+      {
+        audio_base64: `<saved: ${other.byteLength} bytes>`,
+        audio_base64_savedTo: expect.stringMatching(/-2\.wav$/),
+        audio_base64_bytes: other.byteLength,
+        alignment: null,
+      },
+    ]);
+    expect(readFileSync(result[0].audio_base64_savedTo)).toEqual(IMAGE);
+    expect(readFileSync(result[1].audio_base64_savedTo)).toEqual(other);
+  });
+
+  it("passes request output_format through the CLI for ElevenLabs timestamps", async () => {
+    const dir = outputDir();
+    const out: string[] = [];
+    const err: string[] = [];
+    const elevenlabs = {
+      v1: {
+        textToSpeech: {
+          withTimestamps: () =>
+            Promise.resolve({
+              audio_base64: IMAGE_BASE64,
+              alignment: { characters: ["h", "i"] },
+              normalized_alignment: null,
+            }),
+        },
+      },
+    } as unknown as InstantiatedProvider;
+
+    const exit = await runEndpoint(
+      "elevenlabs",
+      [
+        "v1.textToSpeech.withTimestamps",
+        "--voiceId",
+        "21m00Tcm4TlvDq8ikWAM",
+        "--data",
+        JSON.stringify({ text: "hi", output_format: "pcm_16000" }),
+        "--output-dir",
+        dir,
+        "--json",
+      ],
+      { out: (text) => out.push(text), err: (text) => err.push(text) },
+      {
+        env: { HOME, ELEVENLABS_API_KEY: "elevenlabs-test" },
+        stdoutIsTTY: false,
+        instantiate: () => Promise.resolve(elevenlabs),
+      }
+    );
+
+    expect(err).toEqual([]);
+    expect(exit).toBe(0);
+    expect(out.join("\n")).not.toContain(IMAGE_BASE64);
+    const files = readdirSync(dir);
+    expect(files).toHaveLength(1);
+    const savedTo = join(dir, files[0]);
+    expect(savedTo).toMatch(/\.pcm$/);
+    expect(readFileSync(savedTo)).toEqual(IMAGE);
+    expect(JSON.parse(out[0])).toHaveProperty("data", {
+      audio_base64: IMAGE_SUMMARY,
+      audio_base64_savedTo: savedTo,
+      audio_base64_bytes: IMAGE.byteLength,
+      alignment: { characters: ["h", "i"] },
+      normalized_alignment: null,
+    });
+  });
+});
+
+describe("ElevenLabs previews[].audio_base_64 (voice design and remix)", () => {
+  interface SavedPreview {
+    audio_base_64: string;
+    audio_base_64_savedTo?: string;
+    audio_base_64_bytes?: number;
+    generated_voice_id: string;
+    media_type: string;
+  }
+
+  it("saves each preview typed by its media_type", async () => {
+    const other = Buffer.from("second voice preview");
+    const dir = outputDir();
+    const result = (await downloadUrlsInResult(
+      {
+        previews: [
+          {
+            audio_base_64: IMAGE_BASE64,
+            generated_voice_id: "voice-1",
+            media_type: "audio/mpeg",
+          },
+          {
+            audio_base_64: other.toString("base64"),
+            generated_voice_id: "voice-2",
+            media_type: "audio/wav",
+          },
+        ],
+        text: "Hello there.",
+      },
+      dir,
+      "elevenlabs__v1.textToVoice.design"
+    )) as { previews: SavedPreview[]; text: string };
+
+    expect(result).toEqual({
+      previews: [
+        {
+          audio_base_64: IMAGE_SUMMARY,
+          audio_base_64_savedTo: expect.stringMatching(/-1\.mp3$/),
+          audio_base_64_bytes: IMAGE.byteLength,
+          generated_voice_id: "voice-1",
+          media_type: "audio/mpeg",
+        },
+        {
+          audio_base_64: `<saved: ${other.byteLength} bytes>`,
+          audio_base_64_savedTo: expect.stringMatching(/-2\.wav$/),
+          audio_base_64_bytes: other.byteLength,
+          generated_voice_id: "voice-2",
+          media_type: "audio/wav",
+        },
+      ],
+      text: "Hello there.",
+    });
+    expect(readFileSync(result.previews[0].audio_base_64_savedTo!)).toEqual(
+      IMAGE
+    );
+    expect(readFileSync(result.previews[1].audio_base_64_savedTo!)).toEqual(
+      other
+    );
+  });
+
+  it("leaves empty audio_base_64 strings untouched", async () => {
+    const dir = outputDir();
+    const answer = {
+      previews: [
+        {
+          audio_base_64: "",
+          generated_voice_id: "voice-empty",
+          media_type: "audio/mpeg",
+        },
+      ],
+    };
+
+    expect(
+      await downloadUrlsInResult(
+        answer,
+        dir,
+        "elevenlabs__v1.textToVoice.design"
+      )
+    ).toEqual(answer);
+    expect(readdirSync(dir)).toEqual([]);
+  });
+});

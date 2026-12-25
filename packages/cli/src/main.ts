@@ -47,9 +47,11 @@ import { runSetupCommand } from "./setup.js";
 import { runDoctor } from "./doctor.js";
 import {
   downloadUrlsInResult,
+  extFromOutputFormat,
   guessExtension,
   isBinary,
   writeBinary,
+  type DownloadOptions,
 } from "./output.js";
 import {
   instantiateProvider,
@@ -576,7 +578,8 @@ export async function runEndpoint(
       entry,
       result,
       resolveOutputDirectory(flags.outputDir, env, options.cwd),
-      env
+      env,
+      request
     );
     return out.success(data, har ? { meta: { har } } : undefined);
   } catch (err) {
@@ -711,28 +714,40 @@ const LINK_URL_PROVIDERS = new Set(["endless"]);
  * directory always resolves, so this runs for every call rather than only
  * when one was asked for.
  */
+function requestOutputFormat(request: unknown): string | undefined {
+  if (request === null || typeof request !== "object" || Array.isArray(request))
+    return undefined;
+  const value = (request as Record<string, unknown>).output_format;
+  return typeof value === "string" ? value : undefined;
+}
+
 async function persistResult(
   entry: CatalogEntry,
   result: unknown,
   outputDir: string,
-  env: NodeJS.ProcessEnv = process.env
+  env: NodeJS.ProcessEnv = process.env,
+  request?: unknown
 ): Promise<unknown> {
+  const outputFormat = requestOutputFormat(request);
   if (isBinary(result)) {
     const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-    const baseName =
-      `${entry.provider}__${entry.dotPath}__${stamp}.` +
-      guessExtension(entry.dotPath);
+    const ext =
+      extFromOutputFormat(outputFormat) ?? guessExtension(entry.dotPath);
+    const baseName = `${entry.provider}__${entry.dotPath}__${stamp}.${ext}`;
     return writeBinary(result, baseName, outputDir);
   }
   if (result !== null && typeof result === "object") {
     if (LINK_URL_PROVIDERS.has(entry.provider)) return result;
     const gcsAuthToken =
       entry.provider === "google" ? env.GOOGLE_OAUTH_TOKEN : undefined;
+    const options: DownloadOptions = {};
+    if (gcsAuthToken) options.gcsAuthToken = gcsAuthToken;
+    if (outputFormat) options.outputFormat = outputFormat;
     return downloadUrlsInResult(
       result,
       outputDir,
       `${entry.provider}__${entry.dotPath}`,
-      gcsAuthToken ? { gcsAuthToken } : undefined
+      Object.keys(options).length > 0 ? options : undefined
     );
   }
   return result;

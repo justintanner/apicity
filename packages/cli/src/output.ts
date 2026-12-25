@@ -47,9 +47,17 @@ export interface DownloadOptions {
   stallTimeoutMs?: number;
   /** Optional OAuth2 Bearer token used when fetching `gs://` URIs via GCS JSON API. */
   gcsAuthToken?: string;
+  /**
+   * Format requested by the caller (such as ElevenLabs' `output_format`,
+   * e.g. `"pcm_16000"` or `"wav_44100"`), used when an inline audio payload
+   * carries no media type of its own.
+   */
+  outputFormat?: string;
 }
 
 const GCS_URI_KEYS = new Set(["gcsUri"]);
+const INTERACTIONS_MEDIA_TYPES = new Set(["image", "video", "audio"]);
+const AUDIO_BASE64_KEYS = new Set(["audio_base64", "audio_base_64"]);
 
 const EXT_BY_HINT: Array<[RegExp, string]> = [
   [/(speech|tts|audio|voice|sound|stt|transcrib|translat)/i, "mp3"],
@@ -98,17 +106,25 @@ interface Base64Media {
  * The inline base64 media `key` holds on `parent`, or `null`:
  *
  * - `bytesBase64Encoded` (Vertex AI), typed by the `mimeType` beside it.
- * - `inlineData: { mimeType, data }` (Gemini). The base64 sits under `data`, a
- *   key envelopes and list responses also use, so the `inlineData` object is
- *   matched rather than the key.
+ * - `inlineData: { mimeType, data }` (Gemini `generateContent`). The base64
+ *   sits under `data`, a key envelopes and list responses also use, so the
+ *   `inlineData` object is matched rather than the key.
+ * - `{ type: "image" | "video" | "audio", mime_type, data }` (Gemini
+ *   Interactions `steps[].content[]`), requiring both a media `type` and a
+ *   matching `image/`, `video/` or `audio/` `mime_type` so generic `data`
+ *   strings stay untouched.
  * - `b64_json` (OpenAI Images), typed by {@link b64JsonExtension}.
+ * - `audio_base64` (ElevenLabs speech/dialogue with timestamps) and
+ *   `audio_base_64` (ElevenLabs voice design/remix previews), typed by
+ *   {@link audioBase64Extension}.
  */
 function findBase64Media(
   parent: Record<string, unknown>,
   key: string,
   value: unknown,
   ancestors: readonly Record<string, unknown>[],
-  baseHint: string
+  baseHint: string,
+  outputFormat?: string
 ): Base64Media | null {
   if (key === "inlineData" && isRecord(value)) {
     const { data, mimeType } = value;
@@ -117,6 +133,10 @@ function findBase64Media(
     return { parent: value, key: "data", data, ext };
   }
   if (!isFilledString(value)) return null;
+  if (key === "data" && isInteractionsMedia(parent)) {
+    const ext = extFromMimeField(parent.mime_type);
+    if (ext !== null) return { parent, key, data: value, ext };
+  }
   if (key === "bytesBase64Encoded") {
     const ext = extFromMimeField(parent.mimeType) ?? guessExtension(baseHint);
     return { parent, key, data: value, ext };
@@ -125,7 +145,57 @@ function findBase64Media(
     const ext = b64JsonExtension(parent, ancestors, baseHint);
     return { parent, key, data: value, ext };
   }
+  if (AUDIO_BASE64_KEYS.has(key)) {
+    const ext = audioBase64Extension(parent, ancestors, outputFormat);
+    return { parent, key, data: value, ext };
+  }
   return null;
+}
+
+function isInteractionsMedia(node: Record<string, unknown>): boolean {
+  return (
+    typeof node.type === "string" &&
+    INTERACTIONS_MEDIA_TYPES.has(node.type) &&
+    typeof node.mime_type === "string" &&
+    /^(image|video|audio)\//i.test(node.mime_type.trim())
+  );
+}
+
+/**
+ * ElevenLabs voice design/remix previews carry `media_type` beside
+ * `audio_base_64`; speech and dialogue with timestamps put `audio_base64` on
+ * the response with no media type, so its format comes from the request's
+ * `output_format` (such as `pcm_16000` or `wav_44100`), falling back to
+ * ElevenLabs' default MP3.
+ */
+function audioBase64Extension(
+  item: Record<string, unknown>,
+  ancestors: readonly Record<string, unknown>[],
+  outputFormat?: string
+): string {
+  const fromMime =
+    extFromMimeField(item.media_type) ??
+    extFromMimeField(item.mime_type) ??
+    extFromMimeField(item.mimeType);
+  if (fromMime !== null) return fromMime;
+  for (const node of [item, ...ancestors]) {
+    const fromNode = extFromOutputFormat(node.output_format);
+    if (fromNode !== null) return fromNode;
+  }
+  return extFromOutputFormat(outputFormat) ?? "mp3";
+}
+
+/**
+ * Extract a file extension from a format string such as `"mp3_44100_128"`,
+ * `"pcm_16000"`, `"wav_44100"`, `"webp"`, or a media type like `"audio/mpeg"`.
+ */
+export function extFromOutputFormat(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  const fromMime = extFromContentType(trimmed);
+  if (fromMime !== null) return fromMime;
+  const match = /^([a-z0-9]+)(?:_[a-z0-9_]+)?$/i.exec(trimmed);
+  return match ? match[1].toLowerCase() : null;
 }
 
 /**
@@ -201,7 +271,14 @@ export async function downloadUrlsInResult(
       });
       return;
     }
-    const media = findBase64Media(parent, key, value, ancestors, baseHint);
+    const media = findBase64Media(
+      parent,
+      key,
+      value,
+      ancestors,
+      baseHint,
+      options.outputFormat
+    );
     if (media !== null) {
       found.push({ kind: "base64", ...media });
       return;
@@ -431,10 +508,17 @@ function isPage(contentType: string): boolean {
 }
 
 function extFromContentType(ct: string): string | null {
-  if (ct.startsWith("image/")) return ct.split("/")[1].split(";")[0];
-  if (ct.startsWith("video/")) return ct.split("/")[1].split(";")[0];
-  if (ct.startsWith("audio/")) return ct.split("/")[1].split(";")[0];
-  if (ct.startsWith("application/pdf")) return "pdf";
+  const mime = ct.split(";")[0].trim().toLowerCase();
+  if (mime === "audio/mpeg") return "mp3";
+  if (mime === "application/pdf") return "pdf";
+  if (
+    mime.startsWith("image/") ||
+    mime.startsWith("video/") ||
+    mime.startsWith("audio/")
+  ) {
+    const sub = mime.slice(mime.indexOf("/") + 1);
+    return sub.length > 0 ? sub : null;
+  }
   return null;
 }
 

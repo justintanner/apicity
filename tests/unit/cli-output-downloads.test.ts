@@ -56,6 +56,11 @@ const ROUTES: Record<string, (res: ServerResponse) => void> = {
   },
   // fal returns captions, configs and 3D models under `url` as text/plain,
   // application/json and model/*.
+  // Untyped, as a CDN that does not know the object answers.
+  "/clip": (res) => {
+    res.writeHead(200, { "content-type": "application/octet-stream" });
+    res.end(Buffer.from([4, 5, 6]));
+  },
   "/captions.srt": (res) => {
     res.writeHead(200, { "content-type": "text/plain; charset=utf-8" });
     res.end(CAPTIONS);
@@ -394,4 +399,260 @@ describe("inline base64 and GCS media outputs (Veo)", () => {
     );
     expect(readdirSync(dir)).toEqual([]);
   });
+});
+
+// ac-1gbash: only `bytesBase64Encoded` was decoded, so a Gemini or OpenAI
+// Images answer printed megabytes of base64 and saved nothing, and a Gemini
+// video link was never downloaded.
+const IMAGE = Buffer.from("not really an image");
+const IMAGE_BASE64 = IMAGE.toString("base64");
+const IMAGE_SUMMARY = `<saved: ${IMAGE.byteLength} bytes>`;
+
+function geminiAnswer(part: Record<string, unknown>): Record<string, unknown> {
+  return {
+    candidates: [
+      { content: { role: "model", parts: [part] }, finishReason: "STOP" },
+    ],
+  };
+}
+
+describe("Gemini inlineData", () => {
+  interface GeminiAnswer {
+    candidates: [{ content: { parts: [{ inlineData: SavedInlineData }] } }];
+  }
+  interface SavedInlineData {
+    mimeType: string;
+    data: string;
+    data_savedTo: string;
+    data_bytes: number;
+  }
+
+  for (const [mimeType, ext] of [
+    ["image/jpeg", "jpeg"],
+    ["image/png", "png"],
+    ["audio/wav", "wav"],
+  ]) {
+    it(`is saved as .${ext} when it is ${mimeType}`, async () => {
+      const dir = outputDir();
+      const result = (await downloadUrlsInResult(
+        geminiAnswer({ inlineData: { mimeType, data: IMAGE_BASE64 } }),
+        dir,
+        "google__generateContent"
+      )) as GeminiAnswer;
+
+      const { inlineData } = result.candidates[0].content.parts[0];
+      expect(inlineData).toEqual({
+        mimeType,
+        data: IMAGE_SUMMARY,
+        data_savedTo: expect.stringMatching(new RegExp(`\\.${ext}$`)),
+        data_bytes: IMAGE.byteLength,
+      });
+      expect(readFileSync(inlineData.data_savedTo)).toEqual(IMAGE);
+      expect(readdirSync(dir)).toHaveLength(1);
+    });
+  }
+
+  it("does not make other `data` strings media", async () => {
+    const dir = outputDir();
+    const answer = {
+      data: IMAGE_BASE64,
+      item: { mimeType: "image/png", data: IMAGE_BASE64 },
+      inlineData: { data: IMAGE_BASE64 },
+    };
+
+    expect(await downloadUrlsInResult(answer, dir, "test__data")).toEqual(
+      answer
+    );
+    expect(readdirSync(dir)).toEqual([]);
+  });
+});
+
+describe("OpenAI Images b64_json", () => {
+  interface SavedImage {
+    b64_json: string;
+    b64_json_savedTo: string;
+    b64_json_bytes: number;
+  }
+
+  async function saveImages(
+    answer: Record<string, unknown>,
+    baseHint = "openai__v1.images.generations"
+  ): Promise<SavedImage[]> {
+    const result = await downloadUrlsInResult(answer, outputDir(), baseHint);
+    return (result as { data: SavedImage[] }).data;
+  }
+
+  it("saves every image with the response's output_format", async () => {
+    const other = Buffer.from("another image");
+
+    const saved = await saveImages({
+      created: 1,
+      output_format: "webp",
+      data: [
+        { b64_json: IMAGE_BASE64 },
+        { b64_json: other.toString("base64") },
+      ],
+    });
+
+    expect(saved).toEqual([
+      {
+        b64_json: IMAGE_SUMMARY,
+        b64_json_savedTo: expect.stringMatching(/-1\.webp$/),
+        b64_json_bytes: IMAGE.byteLength,
+      },
+      {
+        b64_json: `<saved: ${other.byteLength} bytes>`,
+        b64_json_savedTo: expect.stringMatching(/-2\.webp$/),
+        b64_json_bytes: other.byteLength,
+      },
+    ]);
+    expect(readFileSync(saved[0].b64_json_savedTo)).toEqual(IMAGE);
+    expect(readFileSync(saved[1].b64_json_savedTo)).toEqual(other);
+  });
+
+  it("is a PNG when nothing states a format", async () => {
+    const [saved] = await saveImages(
+      { data: [{ b64_json: IMAGE_BASE64 }] },
+      "repro"
+    );
+    expect(saved.b64_json_savedTo).toMatch(/\.png$/);
+  });
+
+  it("takes xAI's mime_type when there is no output_format", async () => {
+    const [saved] = await saveImages(
+      { data: [{ b64_json: IMAGE_BASE64, mime_type: "image/jpeg" }] },
+      "xai__v1.images.generations"
+    );
+    expect(saved.b64_json_savedTo).toMatch(/\.jpeg$/);
+  });
+
+  // `v1.videos.generations` answers an MP4 as b64_json by default.
+  it("is an MP4 from Nunchux's video endpoint", async () => {
+    const [saved] = await saveImages(
+      { data: [{ b64_json: IMAGE_BASE64, duration: 4 }] },
+      "nunchux__v1.videos.generations"
+    );
+    expect(saved.b64_json_savedTo).toMatch(/\.mp4$/);
+  });
+
+  it("is left alone when null", async () => {
+    const answer = { data: [{ b64_json: null, url: null }] };
+    expect(await saveImages(answer)).toEqual(answer.data);
+  });
+});
+
+describe("Gemini fileData.fileUri", () => {
+  it("is downloaded and named by its mimeType", async () => {
+    const fileUri = `${base}/clip`;
+
+    const result = (await downloadUrlsInResult(
+      geminiAnswer({ fileData: { mimeType: "video/mp4", fileUri } }),
+      outputDir(),
+      "flow2api__v1beta.models.generateContent"
+    )) as {
+      candidates: [
+        { content: { parts: [{ fileData: Record<string, string> }] } },
+      ];
+    };
+
+    const { fileData } = result.candidates[0].content.parts[0];
+    expect(fileData).toEqual({
+      mimeType: "video/mp4",
+      fileUri,
+      fileUri_savedTo: expect.stringMatching(/\.mp4$/),
+    });
+    expect([...readFileSync(fileData.fileUri_savedTo)]).toEqual([4, 5, 6]);
+    expect(requested).toEqual(["/clip"]);
+  });
+
+  for (const fileUri of [
+    "extend://media-id",
+    "data:video/mp4;base64,AAAA",
+    "gs://bucket/clip.mp4",
+    "file:///etc/hostname",
+  ]) {
+    it(`is not fetched when it is ${fileUri}`, async () => {
+      const fetchSpy = vi
+        .spyOn(globalThis, "fetch")
+        .mockRejectedValue(new Error("unexpected fetch"));
+      const dir = outputDir();
+      const answer = geminiAnswer({
+        fileData: { mimeType: "video/mp4", fileUri },
+      });
+
+      expect(await downloadUrlsInResult(answer, dir, "test__uri")).toEqual(
+        answer
+      );
+      expect(fetchSpy).not.toHaveBeenCalled();
+      expect(readdirSync(dir)).toEqual([]);
+    });
+  }
+});
+
+describe("a flow2api image through the CLI", () => {
+  const answer = geminiAnswer({
+    inlineData: { mimeType: "image/jpeg", data: IMAGE_BASE64 },
+  });
+  async function* stream(): AsyncGenerator<unknown> {
+    yield geminiAnswer({ text: "progress" });
+    yield answer;
+  }
+  const flow2api = {
+    v1beta: {
+      models: {
+        generateContent: () => Promise.resolve(answer),
+        streamGenerateContent: () => Promise.resolve(stream()),
+      },
+    },
+  } as unknown as InstantiatedProvider;
+
+  for (const [leaf, path] of [
+    ["generateContent", ["data"]],
+    // Streamed events are buffered into an array; the image is in the last.
+    ["streamGenerateContent", ["data", "1"]],
+  ] as const) {
+    it(`names a saved file and prints no base64 from ${leaf}`, async () => {
+      const dir = outputDir();
+      const out: string[] = [];
+      const err: string[] = [];
+
+      const exit = await runEndpoint(
+        "flow2api",
+        [
+          `v1beta.models.${leaf}`,
+          "--model",
+          "nano-banana-3",
+          "--data",
+          JSON.stringify({ contents: [{ parts: [{ text: "a cat" }] }] }),
+          "--output-dir",
+          dir,
+          "--json",
+        ],
+        { out: (text) => out.push(text), err: (text) => err.push(text) },
+        {
+          env: { HOME, FLOW2API_API_KEY: "flow2api-test" },
+          stdoutIsTTY: false,
+          instantiate: () => Promise.resolve(flow2api),
+        }
+      );
+
+      expect(err).toEqual([]);
+      expect(exit).toBe(0);
+      expect(out.join("\n")).not.toContain(IMAGE_BASE64);
+      const files = readdirSync(dir);
+      expect(files).toHaveLength(1);
+      const savedTo = join(dir, files[0]);
+      expect(savedTo).toMatch(/\.jpeg$/);
+      expect(readFileSync(savedTo)).toEqual(IMAGE);
+      expect(JSON.parse(out[0])).toHaveProperty(
+        [...path, "candidates", "0", "content", "parts", "0", "inlineData"],
+        {
+          mimeType: "image/jpeg",
+          data: IMAGE_SUMMARY,
+          data_savedTo: savedTo,
+          data_bytes: IMAGE.byteLength,
+        }
+      );
+    });
+  }
 });

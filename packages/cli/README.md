@@ -392,13 +392,23 @@ Success goes to stdout and failure to stderr, never both for one invocation.
 becomes `{ savedTo, bytes }`. A JSON response is walked for `https://` strings
 under the media keys `url`, `downloadUrl`, `download_url`, `audio_url`,
 `audioUrl`, `video_url`, `videoUrl`, `image_url`, `imageUrl`, `fileUrl` and
-`file_url`; each is downloaded and a sibling `<key>_savedTo` added next to it.
-Inline base64 media under `bytesBase64Encoded` (such as Vertex AI Veo videos) is
-decoded and written to the output directory with `bytesBase64Encoded_savedTo`
-and `bytesBase64Encoded_bytes`, replacing the raw base64 string with a compact
-`<saved: N bytes>` summary; `gcsUri` (`gs://bucket/object`) values are fetched
-from the GCS JSON media API (using `GOOGLE_OAUTH_TOKEN` as Bearer auth for
-`google` when set) and reported in `gcsUri_savedTo`.
+`file_url`, and for Gemini's `fileData.fileUri`; each is downloaded and a
+sibling `<key>_savedTo` added next to it. `gcsUri` (`gs://bucket/object`) values
+are fetched from the GCS JSON media API (using `GOOGLE_OAUTH_TOKEN` as Bearer
+auth for `google` when set) and reported in `gcsUri_savedTo`.
+Inline base64 media is decoded and written to the output directory. The base64
+string becomes a compact `<saved: N bytes>` summary, with `<key>_savedTo` and
+`<key>_bytes` siblings. Three shapes are recognized:
+
+- `bytesBase64Encoded` (Vertex AI, such as Veo videos), typed by the `mimeType`
+  beside it.
+- `inlineData: { mimeType, data }` (Gemini images and speech), reported as
+  `data_savedTo` and `data_bytes` inside `inlineData`. A `data` key anywhere
+  else is left alone.
+- `b64_json` (OpenAI Images), typed by the response's `output_format`, else by
+  the `mime_type` beside it, else by what the endpoint makes (PNG for an
+  image).
+
 A URL that answers with a web page (`text/html`), such as a web-search
 citation, is left as sent: the transfer stops at the headers and nothing is
 saved. When one response yields several files, each name ends in its number

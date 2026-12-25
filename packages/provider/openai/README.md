@@ -91,7 +91,7 @@ Source: [`packages/provider/openai/src/openai.ts`](src/openai.ts)
 <details>
 <summary><code>GET</code> <b><code>openai.v1.batches</code></b></summary>
 
-<code>GET https://api.openai.com/v1/batches/{idOrOpts}</code>
+<code>GET https://api.openai.com/v1/batches</code>
 
 Cost tier: <code>expensive</code>
 
@@ -161,7 +161,7 @@ Source: [`packages/provider/openai/src/openai.ts`](src/openai.ts)
 <details>
 <summary><code>GET</code> <b><code>openai.v1.chat.completions</code></b></summary>
 
-<code>GET https://api.openai.com/v1/chat/completions/{idOrOpts}</code>
+<code>GET https://api.openai.com/v1/chat/completions</code>
 
 Cost tier: <code>expensive</code>
 
@@ -195,7 +195,7 @@ Source: [`packages/provider/openai/src/openai.ts`](src/openai.ts)
 <details>
 <summary><code>POST</code> <b><code>openai.v1.chat.completions</code></b></summary>
 
-<code>POST https://api.openai.com/v1/chat/completions/{id}</code>
+<code>POST https://api.openai.com/v1/chat/completions</code>
 
 Cost tier: <code>expensive</code>
 
@@ -362,7 +362,7 @@ Source: [`packages/provider/openai/src/openai.ts`](src/openai.ts)
 <details>
 <summary><code>GET</code> <b><code>openai.v1.files</code></b></summary>
 
-<code>GET https://api.openai.com/v1/files/{idOrOpts}</code>
+<code>GET https://api.openai.com/v1/files</code>
 
 Cost tier: <code>expensive</code>
 
@@ -449,7 +449,7 @@ Source: [`packages/provider/openai/src/openai.ts`](src/openai.ts)
 <details>
 <summary><code>GET</code> <b><code>openai.v1.fineTuning.jobs</code></b></summary>
 
-<code>GET https://api.openai.com/v1/fine_tuning/jobs/{idOrOpts}</code>
+<code>GET https://api.openai.com/v1/fine_tuning/jobs</code>
 
 Cost tier: <code>expensive</code>
 
@@ -697,7 +697,7 @@ Source: [`packages/provider/openai/src/openai.ts`](src/openai.ts)
 <details>
 <summary><code>GET</code> <b><code>openai.v1.models</code></b></summary>
 
-<code>GET https://api.openai.com/v1/models/{id}</code>
+<code>GET https://api.openai.com/v1/models</code>
 
 Cost tier: <code>expensive</code>
 
@@ -752,7 +752,7 @@ Source: [`packages/provider/openai/src/openai.ts`](src/openai.ts)
 <details>
 <summary><code>GET</code> <b><code>openai.v1.organization.projects</code></b></summary>
 
-<code>GET https://api.openai.com/v1/organization/projects/{idOrOpts}</code>
+<code>GET https://api.openai.com/v1/organization/projects</code>
 
 Cost tier: <code>expensive</code>
 
@@ -1117,7 +1117,7 @@ Source: [`packages/provider/openai/src/openai.ts`](src/openai.ts)
 <details>
 <summary><code>GET</code> <b><code>openai.v1.vectorStores</code></b></summary>
 
-<code>GET https://api.openai.com/v1/vector_stores/{idOrOpts}</code>
+<code>GET https://api.openai.com/v1/vector_stores</code>
 
 Cost tier: <code>expensive</code>
 

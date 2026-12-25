@@ -480,7 +480,7 @@ Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)
 <details>
 <summary><code>GET</code> <b><code>xai.v1.batches</code></b></summary>
 
-<code>GET https://api.x.ai/v1/batches/{paramsOrIdOrSignal}</code>
+<code>GET https://api.x.ai/v1/batches{query}</code>
 
 Cost tier: <code>expensive</code>
 
@@ -637,7 +637,7 @@ Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)
 <details>
 <summary><code>GET</code> <b><code>xai.v1.customVoices</code></b></summary>
 
-<code>GET https://api.x.ai/v1/custom-voices/{paramsOrVoiceIdOrSignal}</code>
+<code>GET https://api.x.ai/v1/custom-voices{query}</code>
 
 Cost tier: <code>expensive</code>
 
@@ -743,7 +743,7 @@ Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)
 <details>
 <summary><code>GET</code> <b><code>xai.v1.files</code></b></summary>
 
-<code>GET https://api.x.ai/v1/files/{paramsOrFileIdOrSignal}</code>
+<code>GET https://api.x.ai/v1/files{query}</code>
 
 Cost tier: <code>expensive</code>
 
@@ -830,7 +830,7 @@ Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)
 <details>
 <summary><code>GET</code> <b><code>xai.v1.imageGenerationModels</code></b></summary>
 
-<code>GET https://api.x.ai/v1/image-generation-models/{modelIdOrSignal}</code>
+<code>GET https://api.x.ai/v1/image-generation-models</code>
 
 Cost tier: <code>expensive</code>
 
@@ -902,7 +902,7 @@ Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)
 <details>
 <summary><code>GET</code> <b><code>xai.v1.languageModels</code></b></summary>
 
-<code>GET https://api.x.ai/v1/language-models/{modelIdOrSignal}</code>
+<code>GET https://api.x.ai/v1/language-models</code>
 
 Cost tier: <code>expensive</code>
 
@@ -1023,7 +1023,7 @@ Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)
 <details>
 <summary><code>GET</code> <b><code>xai.managementApi.v1.collections</code></b></summary>
 
-<code>GET https://management-api.x.ai/v1/collections/{paramsOrIdOrSignal}</code>
+<code>GET https://management-api.x.ai/v1/collections{query}</code>
 
 Cost tier: <code>expensive</code>
 
@@ -1040,7 +1040,7 @@ Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)
 <details>
 <summary><code>GET</code> <b><code>xai.managementApi.v1.collections.documents</code></b></summary>
 
-<code>GET https://management-api.x.ai/v1/collections/{collectionId}/documents/{paramsOrFileId}</code>
+<code>GET https://management-api.x.ai/v1/collections/{collectionId}/documents{query}</code>
 
 Cost tier: <code>expensive</code>
 
@@ -1161,7 +1161,7 @@ Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)
 <details>
 <summary><code>GET</code> <b><code>xai.v1.models</code></b></summary>
 
-<code>GET https://api.x.ai/v1/models/{modelIdOrSignal}</code>
+<code>GET https://api.x.ai/v1/models</code>
 
 Cost tier: <code>expensive</code>
 
@@ -1343,7 +1343,7 @@ Source: [`packages/provider/xai/src/xai.ts`](src/xai.ts)
 <details>
 <summary><code>GET</code> <b><code>xai.v1.videoGenerationModels</code></b></summary>
 
-<code>GET https://api.x.ai/v1/video-generation-models/{modelIdOrSignal}</code>
+<code>GET https://api.x.ai/v1/video-generation-models</code>
 
 Cost tier: <code>expensive</code>
 

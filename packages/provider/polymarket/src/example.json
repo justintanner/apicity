@@ -15,15 +15,6 @@
     "tier": "cheap",
     "runByDefault": true
   },
-  "GET clob.markets": {
-    "source": "polymarket/gamma-markets-list",
-    "payload": {
-      "limit": 2,
-      "closed": false
-    },
-    "tier": "cheap",
-    "runByDefault": true
-  },
   "GET clob.midpoint": {
     "source": "polymarket/clob-midpoint",
     "payload": {
@@ -192,6 +183,15 @@
   },
   "GET gamma.events": {
     "source": "polymarket/gamma-events-list",
+    "payload": {
+      "limit": 2,
+      "closed": false
+    },
+    "tier": "cheap",
+    "runByDefault": true
+  },
+  "GET gamma.markets": {
+    "source": "polymarket/gamma-markets-list",
     "payload": {
       "limit": 2,
       "closed": false

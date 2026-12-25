@@ -31,15 +31,6 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "cheap",
     "runByDefault": true
   },
-  "GET clob.markets": {
-    "source": "polymarket/gamma-markets-list",
-    "payload": {
-      "limit": 2,
-      "closed": false
-    },
-    "tier": "cheap",
-    "runByDefault": true
-  },
   "GET clob.midpoint": {
     "source": "polymarket/clob-midpoint",
     "payload": {
@@ -208,6 +199,15 @@ const EXAMPLES: Record<string, EndpointExample> = {
   },
   "GET gamma.events": {
     "source": "polymarket/gamma-events-list",
+    "payload": {
+      "limit": 2,
+      "closed": false
+    },
+    "tier": "cheap",
+    "runByDefault": true
+  },
+  "GET gamma.markets": {
+    "source": "polymarket/gamma-markets-list",
     "payload": {
       "limit": 2,
       "closed": false

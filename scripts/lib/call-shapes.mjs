@@ -145,6 +145,49 @@ export const OVERRIDES = {
 /** `{query}` is the query string the endpoint builds itself, never an input. */
 export const RESERVED_QUERY_PLACEHOLDER = "query";
 
+/**
+ * Overload parameter names fold two or more calling conventions into one
+ * TypeScript parameter (`idOrOpts`, `reqOrId`, `modelIdOrSignal`,
+ * `paramsOrIdOrSignal`). They are internal implementation names and must never
+ * appear as a URL placeholder or public CLI flag.
+ */
+export const INTERNAL_OVERLOAD_NAME_RE = /Or[A-Z]/;
+
+const NON_ID_OVERLOAD_PARTS = new Set([
+  "req",
+  "request",
+  "opts",
+  "options",
+  "params",
+  "query",
+  "signal",
+  "body",
+  "input",
+]);
+
+export function isInternalOverloadName(name) {
+  return INTERNAL_OVERLOAD_NAME_RE.test(String(name ?? ""));
+}
+
+/**
+ * Derive the plain public flag name from an overloaded parameter name
+ * (`idOrOpts` → `id`, `reqOrId` → `id`, `modelIdOrSignal` → `modelId`,
+ * `paramsOrConditionIdOrSignal` → `conditionId`). Returns `null` when the name
+ * does not isolate a single non-internal identifier so the generator refuses
+ * rather than guessing.
+ */
+export function plainOverloadParamName(paramName) {
+  if (!paramName) return null;
+  if (!isInternalOverloadName(paramName)) return paramName;
+  const parts = String(paramName)
+    .split(/Or(?=[A-Z])/)
+    .map((part) => part[0].toLowerCase() + part.slice(1))
+    .filter((part) => !NON_ID_OVERLOAD_PARTS.has(part));
+  if (parts.length !== 1) return null;
+  const candidate = parts[0];
+  return isInternalOverloadName(candidate) ? null : candidate;
+}
+
 const PLACEHOLDER_RE = /\{(\w+)\}/g;
 
 /**
@@ -195,6 +238,10 @@ export function callShapeKey(provider, method, dotPath) {
  *   `properties` is the resolved key set of a request-object parameter, and
  *   `isStringUnion` marks the `string | Request` parameter of an overloaded
  *   endpoint.
+ * @param {{param: string, path?: string} | null} [row.stringOverload] When the
+ *   endpoint overloads a parameter on `typeof x === "string"` to dispatch a
+ *   by-id call from its collection/create URL, the declared parameter name and
+ *   overload path.
  * @param {object} [row.override] The `OVERRIDES` entry for this row, if any.
  * @returns {{positional: object[], fields: object[], injected: string[],
  *   derived: string[], unresolved: string[]}}
@@ -205,6 +252,7 @@ export function classifyPlaceholders({
   dotPath,
   fullUrl,
   params = [],
+  stringOverload = null,
   override,
 }) {
   const positional = [];
@@ -221,6 +269,11 @@ export function classifyPlaceholders({
   for (const placeholder of placeholderOccurrences(fullUrl)) {
     const occurrence = seenByName.get(placeholder) ?? 0;
     seenByName.set(placeholder, occurrence + 1);
+
+    if (isInternalOverloadName(placeholder)) {
+      unresolved.push(placeholder);
+      continue;
+    }
 
     const ruling = rulingFor(ruled[placeholder], occurrence);
     if (ruling) {
@@ -271,6 +324,44 @@ export function classifyPlaceholders({
     unresolved.push(placeholder);
   }
 
+  // An overloaded endpoint whose default URL is the collection/create URL
+  // still accepts an optional string ID in its first unclaimed overload slot.
+  if (stringOverload?.param && !claimedParams.has(stringOverload.param)) {
+    const rawParam = stringOverload.param;
+    const publicName =
+      override?.overload?.placeholder ?? plainOverloadParamName(rawParam);
+    if (!publicName || isInternalOverloadName(publicName)) {
+      unresolved.push(rawParam);
+    } else {
+      claimedParams.add(rawParam);
+      const entry = {
+        placeholder: publicName,
+        param: publicName,
+        optional: true,
+      };
+      if (rawParam !== publicName) entry.alias = rawParam;
+      positional.push(entry);
+    }
+  }
+
+  // Never emit an internal overload name in any public field.
+  for (const entry of positional) {
+    if (
+      isInternalOverloadName(entry.placeholder) ||
+      isInternalOverloadName(entry.param)
+    ) {
+      unresolved.push(entry.param);
+    }
+  }
+  for (const entry of fields) {
+    if (
+      isInternalOverloadName(entry.placeholder) ||
+      isInternalOverloadName(entry.property)
+    ) {
+      unresolved.push(entry.property);
+    }
+  }
+
   return { positional, fields, injected, derived, unresolved };
 
   /** A repeated placeholder may carry one ruling per occurrence. */
@@ -280,6 +371,23 @@ export function classifyPlaceholders({
   }
 
   function pushPositional(placeholder, param, optional) {
+    if (isInternalOverloadName(param)) {
+      const publicName = isInternalOverloadName(placeholder)
+        ? plainOverloadParamName(param)
+        : placeholder;
+      if (!publicName) {
+        unresolved.push(param);
+        return;
+      }
+      const entry = {
+        placeholder: publicName,
+        param: publicName,
+        optional: Boolean(optional),
+      };
+      if (param !== publicName) entry.alias = param;
+      positional.push(entry);
+      return;
+    }
     const entry = { placeholder, param, optional: Boolean(optional) };
     if (param !== placeholder) entry.alias = placeholder;
     positional.push(entry);
@@ -332,16 +440,28 @@ export function classifyAll(rows, lookup) {
   const unresolved = [];
 
   for (const row of rows) {
-    if (urlPlaceholders(row.fullUrl).length === 0) continue;
-
+    const placeholders = urlPlaceholders(row.fullUrl);
     const key = callShapeKey(row.provider, row.method, row.dotPath);
-    const override = OVERRIDES[key];
+    const badUrlPlaceholders = placeholders.filter(isInternalOverloadName);
+    if (badUrlPlaceholders.length > 0) {
+      unresolved.push({
+        key,
+        reason: "internal-overload-placeholder",
+        placeholders: badUrlPlaceholders,
+      });
+      continue;
+    }
+
     const leaf = lookup(row);
+    const hasOverload = Boolean(leaf?.stringOverload);
+    if (placeholders.length === 0 && !hasOverload) continue;
+
+    const override = OVERRIDES[key];
     if (!leaf) {
       unresolved.push({
         key,
         reason: "no-leaf",
-        placeholders: urlPlaceholders(row.fullUrl),
+        placeholders,
       });
       continue;
     }
@@ -349,6 +469,7 @@ export function classifyAll(rows, lookup) {
     const shape = classifyPlaceholders({
       ...row,
       params: leaf.params,
+      stringOverload: leaf.stringOverload ?? null,
       override,
     });
     if (shape.unresolved.length > 0) {

@@ -349,7 +349,7 @@ export function createOpenAi(opts: OpenAiOptions): OpenAiProvider {
       }
     ),
     chat: {
-      // POST https://api.openai.com/v1/chat/completions/{id}
+      // POST https://api.openai.com/v1/chat/completions
       // Docs: https://platform.openai.com/docs/api-reference
       completions: Object.assign(
         async (
@@ -972,7 +972,7 @@ export function createOpenAi(opts: OpenAiOptions): OpenAiProvider {
   // GET v1 namespace
   const getV1 = {
     chat: {
-      // GET https://api.openai.com/v1/chat/completions/{idOrOpts}
+      // GET https://api.openai.com/v1/chat/completions
       // Docs: https://platform.openai.com/docs/api-reference
       completions: Object.assign(
         async (
@@ -1025,7 +1025,7 @@ export function createOpenAi(opts: OpenAiOptions): OpenAiProvider {
         }
       ) as import("./types").OpenAiGetV1ChatCompletions,
     },
-    // GET https://api.openai.com/v1/files/{idOrOpts}
+    // GET https://api.openai.com/v1/files
     // Docs: https://platform.openai.com/docs/api-reference
     files: Object.assign(
       async (
@@ -1059,7 +1059,7 @@ export function createOpenAi(opts: OpenAiOptions): OpenAiProvider {
         },
       }
     ) as import("./types").OpenAiGetV1FilesNamespace,
-    // GET https://api.openai.com/v1/models/{id}
+    // GET https://api.openai.com/v1/models
     // Docs: https://platform.openai.com/docs/api-reference
     models: Object.assign(
       async (
@@ -1135,7 +1135,7 @@ export function createOpenAi(opts: OpenAiOptions): OpenAiProvider {
         );
       },
     },
-    // GET https://api.openai.com/v1/batches/{idOrOpts}
+    // GET https://api.openai.com/v1/batches
     // Docs: https://platform.openai.com/docs/api-reference
     batches: Object.assign(
       async (
@@ -1321,7 +1321,7 @@ export function createOpenAi(opts: OpenAiOptions): OpenAiProvider {
           schema: OpenAiOrganizationCostsQuerySchema,
         }
       ),
-      // GET https://api.openai.com/v1/organization/projects/{idOrOpts}
+      // GET https://api.openai.com/v1/organization/projects
       // Docs: https://platform.openai.com/docs/api-reference/projects
       projects: Object.assign(
         async (
@@ -1367,7 +1367,7 @@ export function createOpenAi(opts: OpenAiOptions): OpenAiProvider {
       ) as import("./types").OpenAiGetV1OrganizationProjects,
     },
     fineTuning: {
-      // GET https://api.openai.com/v1/fine_tuning/jobs/{idOrOpts}
+      // GET https://api.openai.com/v1/fine_tuning/jobs
       // Docs: https://platform.openai.com/docs/api-reference
       jobs: Object.assign(
         async (
@@ -1458,8 +1458,8 @@ export function createOpenAi(opts: OpenAiOptions): OpenAiProvider {
       },
     },
     // List: https://platform.openai.com/docs/api-reference/vector-stores/list
-    // GET https://api.openai.com/v1/vector_stores/{idOrOpts}
-    // Docs: https://platform.openai.com/docs/api-reference/vector-stores/retrieve
+    // GET https://api.openai.com/v1/vector_stores
+    // Docs: https://platform.openai.com/docs/api-reference/vector-stores/list
     vectorStores: Object.assign(
       async (
         idOrOpts?: string | OpenAiVectorStoreListRequest,

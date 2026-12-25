@@ -1,68 +1,68 @@
 {
   "leaderboardId": "AA-WER v2.2",
   "sourceUrl": "https://artificialanalysis.ai/speech-to-text/non-streaming",
-  "capturedOn": "2026-12-23",
+  "capturedOn": "2026-12-25",
   "methodology": "Ranks non-streaming speech-to-text models by word error rate (%) across the Artificial Analysis AA-WER v2.2 transcription datasets; lower is better.",
   "entries": [
     {
       "rank": 1,
+      "model": "Seed ASR 2.5",
+      "creator": "ByteDance Seed",
+      "score": 1.59
+    },
+    {
+      "rank": 2,
       "model": "Fun-Realtime-ASR-preview",
       "creator": "Alibaba",
       "score": 1.67
     },
     {
-      "rank": 2,
+      "rank": 3,
       "model": "Scribe v3",
       "creator": "ElevenLabs",
       "score": 1.87
     },
     {
-      "rank": 3,
+      "rank": 4,
       "model": "MAI-Transcribe-2.5",
       "creator": "Microsoft AI",
       "score": 1.88
     },
     {
-      "rank": 4,
+      "rank": 5,
       "model": "Xing Audio ASR",
       "creator": "China Telecom AI",
       "score": 1.93
     },
     {
-      "rank": 5,
+      "rank": 6,
       "model": "Mistral Voxtral Small Transcribe 3.1",
       "creator": "Mistral",
       "score": 1.96
     },
     {
-      "rank": 6,
+      "rank": 7,
       "model": "MAI-Transcribe-2",
       "creator": "Microsoft AI",
       "score": 1.97
     },
     {
-      "rank": 7,
+      "rank": 8,
       "model": "Zoom Scribe V2.1 Pro",
       "creator": "Zoom",
       "score": 1.98
     },
     {
-      "rank": 8,
+      "rank": 9,
       "model": "Mistral Voxtral Mini Transcribe 3.1",
       "creator": "Mistral",
       "score": 1.98
     },
     {
-      "rank": 9,
+      "rank": 10,
       "model": "Scribe v2",
       "creator": "ElevenLabs",
       "score": 2.11
-    },
-    {
-      "rank": 10,
-      "model": "Gemini Transcribe 1",
-      "creator": "Google",
-      "score": 2.14
     }
   ]
 }

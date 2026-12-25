@@ -985,6 +985,33 @@ module in `src/pricing/`, and set the entry's `source.asOf` to that date.
 | `kie`                                                              | `per-unit-table`         | per second of video / per image / per generation; `endpoint` discriminator for Suno                                                                         |
 | `free`                                                             | `free`                   | always $0                                                                                                                                                   |
 
+### Exceptions and unavailable estimates
+
+Cost estimation is a local SDK call (`createCost().estimate()` and
+`estimateEndpoint()`) and is also stored as a quote on HAR captures;
+`@apicity/cli` does not print a cost estimate when running a call.
+
+Non-billing endpoints (`free`, `followup`, and flat `subscription` records in
+`ENDPOINT_BILLING`) return `status: "zero"` with a `zeroReason`. Billing
+endpoints return `status: "unavailable"` (fail closed with a warning) in four
+cases:
+
+- **Accrual endpoints** (`kind: "accrual"` in `ENDPOINT_BILLING`): ongoing
+  deployments, storage, fine-tuning jobs, or agent sessions with no per-call
+  price.
+- **Explicitly unpriced endpoints** (`kind: "unpriced"`, listed with reasons in
+  `tests/unit/endpoint-billing-unpriced.json`): endpoints with no published
+  per-call USD rate (such as Telegram Stars gifts, X media uploads, deprecated
+  Fireworks audio routes, and unmodeled S3 features).
+- **Dynamically priced `fal` endpoints** (`FAL_DYNAMIC_PRICING_ENDPOINTS`; see
+  [Dynamically priced fal endpoints](#dynamically-priced-fal-endpoints)):
+  endpoints whose billed unit is reported at runtime in `x-fal-billable-units`
+  or priced via `resolveFalDynamicEstimate`.
+- **Metered endpoints missing inputs or bundled rates**: endpoints whose billed
+  unit is not in the request body require `costHints` (see
+  [Cost-only hints](#cost-only-hints)), and models or pricing tiers without
+  bundled rates fail closed (see [Out of scope](#out-of-scope)).
+
 **xAI voice pricing.** `grok-voice-3.0` is priced per connected audio second at
 $0.08 per minute ($4.80 per hour, stored as `0.08 / 60` USD/s) from xAI's
 [pricing page](https://docs.x.ai/developers/pricing.md) (read 2026-12-11),

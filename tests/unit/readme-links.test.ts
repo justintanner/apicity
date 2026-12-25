@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { ENDPOINT_BILLING } from "@apicity/cost";
 import { repoRoot } from "../../scripts/lib/provider-scope.mjs";
 
 // A moved README section used to leave a relative link aimed at a heading
@@ -18,6 +19,7 @@ const DOC_FILES = [
 ];
 
 const LINK = /\[[^\]]*\]\(([^)]+)\)/g;
+const NON_API_HELPER_PACKAGES = new Set(["cost", "har"]);
 
 function linkTargets(text: string): string[] {
   const targets: string[] = [];
@@ -53,5 +55,71 @@ describe("readme and docs links", () => {
       }
     }
     expect(missing, missing.join("\n")).toEqual([]);
+  });
+
+  it("keeps README dependency and cost claims aligned with provider packages and exception lists", () => {
+    const readme = readFileSync(path.join(repoRoot, "README.md"), "utf8");
+    const providersDoc = readFileSync(
+      path.join(repoRoot, "docs/providers.md"),
+      "utf8"
+    );
+    const providersHeader = providersDoc.split(
+      "<!-- provider-inventory:providers:start -->"
+    )[0];
+    const costReadme = readFileSync(
+      path.join(repoRoot, "packages/provider/cost/README.md"),
+      "utf8"
+    );
+
+    const providerRoot = path.join(repoRoot, "packages/provider");
+    const depExceptions: Array<{ name: string; extra: string[] }> = [];
+    for (const dir of readdirSync(providerRoot).sort()) {
+      if (NON_API_HELPER_PACKAGES.has(dir)) continue;
+      const pkgPath = path.join(providerRoot, dir, "package.json");
+      if (statSync(pkgPath, { throwIfNoEntry: false }) === undefined) continue;
+      const pkg = JSON.parse(readFileSync(pkgPath, "utf8")) as {
+        name: string;
+        dependencies?: Record<string, string>;
+      };
+      const deps = Object.keys(pkg.dependencies ?? {}).sort();
+      expect(
+        deps.filter((dep) => dep.startsWith("@apicity/")),
+        `${pkg.name} must not depend on another @apicity package`
+      ).toEqual([]);
+      const extra = deps.filter((dep) => dep !== "zod");
+      if (extra.length > 0) depExceptions.push({ name: pkg.name, extra });
+    }
+
+    const normalizedReadme = readme.toLowerCase().replace(/\s+/g, " ");
+
+    if (depExceptions.length > 0) {
+      expect(normalizedReadme).not.toContain(
+        "providers that depend only on zod"
+      );
+      expect(readme).toContain("(docs/providers.md)");
+      for (const { name, extra } of depExceptions) {
+        expect(
+          providersHeader,
+          `docs/providers.md header must list dependency exception ${name}`
+        ).toContain(`\`${name}\``);
+        for (const dep of extra) {
+          expect(
+            providersHeader,
+            `docs/providers.md header must name extra dependency ${dep} for ${name}`
+          ).toContain(`\`${dep}\``);
+        }
+      }
+    }
+
+    const hasUnestimatedBilling = ENDPOINT_BILLING.some(
+      (entry) =>
+        entry.billing.kind === "accrual" || entry.billing.kind === "unpriced"
+    );
+    if (hasUnestimatedBilling) {
+      expect(normalizedReadme).not.toContain("a cost estimate for every call");
+      expect(readme).toContain("(packages/provider/cost/README.md#coverage)");
+      expect(costReadme).toContain("## Coverage");
+      expect(costReadme).toContain("### Exceptions and unavailable estimates");
+    }
   });
 });

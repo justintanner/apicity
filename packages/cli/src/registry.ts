@@ -1,6 +1,4 @@
 import { readFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
 import {
   PROVIDERS,
   instantiateProvider,
@@ -56,17 +54,13 @@ export interface Endpoint extends EndpointTsvRow {
 const PATH_PARAM_RE = /\{(\w+)\}/g;
 
 export async function loadTsv(): Promise<EndpointTsvRow[]> {
-  // Resolution order: cwd's monorepo (handy in dev), bundled copy in dist/
-  // (the only source for installed users), monorepo source upstream of dist/.
-  // packageDistDir() resolves to dist/src/ at runtime; the bundled tsv lives
-  // one level up at dist/endpoint-docs.tsv.
-  const here = packageDistDir();
-  const tsv = await findAndRead([
-    join(process.cwd(), "scripts/endpoint-docs.tsv"),
-    join(here, "..", "endpoint-docs.tsv"),
-    join(here, "..", "..", "..", "..", "scripts/endpoint-docs.tsv"),
-    join(here, "..", "..", "..", "scripts/endpoint-docs.tsv"),
-  ]);
+  // Only source runs read the checkout directly. A built CLI must use the
+  // catalog staged by scripts/dist.mjs, even when run inside another checkout.
+  const moduleUrl = new URL(import.meta.url);
+  const catalog = moduleUrl.pathname.endsWith(".ts")
+    ? "../../../scripts/endpoint-docs.tsv"
+    : "../endpoint-docs.tsv";
+  const tsv = await readFile(new URL(catalog, moduleUrl), "utf8");
   const lines = tsv.split("\n").filter((l) => l.trim().length > 0);
   const [header, ...rows] = lines;
   const cols = header.split("\t");
@@ -76,24 +70,6 @@ export async function loadTsv(): Promise<EndpointTsvRow[]> {
     for (let i = 0; i < cols.length; i++) obj[cols[i]] = fields[i] ?? "";
     return obj as unknown as EndpointTsvRow;
   });
-}
-
-function packageDistDir(): string {
-  const here = dirname(fileURLToPath(import.meta.url));
-  return here;
-}
-
-async function findAndRead(candidates: string[]): Promise<string> {
-  for (const path of candidates) {
-    try {
-      return await readFile(path, "utf8");
-    } catch {
-      /* try next */
-    }
-  }
-  throw new Error(
-    `Could not locate endpoint-docs.tsv. Tried: ${candidates.join(", ")}`
-  );
 }
 
 export interface BuildRegistryOptions {

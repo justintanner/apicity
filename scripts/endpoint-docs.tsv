@@ -149,6 +149,7 @@ wavespeed	api.v3.elevenlabs.elevenV4	POST	https://api.wavespeed.ai/api/v3/eleven
 wavespeed	api.v3.elevenlabs.elevenV4Turbo	POST	https://api.wavespeed.ai/api/v3/elevenlabs/eleven-v4-turbo	https://wavespeed.ai/models/elevenlabs/eleven-v4-turbo
 wavespeed	api.v3.elevenlabs.music	POST	https://api.wavespeed.ai/api/v3/elevenlabs/music	https://wavespeed.ai/models/elevenlabs/music
 wavespeed	api.v3.elevenlabs.musicV2	POST	https://api.wavespeed.ai/api/v3/elevenlabs/music-v2	https://wavespeed.ai/models/elevenlabs/music-v2
+wavespeed	api.v3.elevenlabs.scribeV3	POST	https://api.wavespeed.ai/api/v3/elevenlabs/scribe-v3	https://wavespeed.ai/models/elevenlabs/scribe-v3
 wavespeed	api.v3.heygen.voice	POST	https://api.wavespeed.ai/api/v3/heygen/voice	https://wavespeed.ai/models/heygen/voice
 wavespeed	api.v3.heygen.voice.turbo	POST	https://api.wavespeed.ai/api/v3/heygen/voice/turbo	https://wavespeed.ai/models/heygen/voice/turbo
 wavespeed	api.v3.murekaAi.murekaV9.generateBgm	POST	https://api.wavespeed.ai/api/v3/mureka-ai/mureka-v9/generate-bgm	https://wavespeed.ai/models/mureka-ai/mureka-v9/generate-bgm

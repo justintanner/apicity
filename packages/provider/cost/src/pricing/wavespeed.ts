@@ -494,6 +494,19 @@ const elevenlabsMusicV2Minutes = (
     : undefined;
 };
 
+// ElevenLabs Scribe v3 on WaveSpeed bills processed input audio duration with a
+// 10 s minimum ($0.001667 base / $0.002 with keyterms) and a 60 min (3,600 s)
+// cap. Because the request carries only an audio URL or base64 audio, callers
+// pass costHints.durationSeconds; omission fails closed.
+const elevenlabsScribeSeconds = (
+  _p: Record<string, unknown>,
+  hints?: CostHints
+): number | undefined => {
+  const duration = hintSeconds(hints);
+  if (duration === undefined) return undefined;
+  return Math.min(Math.max(duration, 10), 3_600);
+};
+
 // Mureka V9 on WaveSpeed bills $0.07 per generated track (`number_of_songs`,
 // integer 1–3, default 1), confirmed by free POST /api/v3/model/price quotes
 // on 2026-12-12 (1 -> $0.07, 2 -> $0.14, 3 -> $0.21; 0, 4, -1, 1.5 and "2"
@@ -3241,6 +3254,37 @@ export const wavespeed: Record<string, ModelPricing> = {
     select: [],
     rates: { "": 0.75 },
     source: source("elevenlabs/music-v2", "2026-12-11"),
+  },
+  // base_price 10000 micros ($0.01/minute), min_price 167 micros (10 s floor),
+  // discount_rate 100 on 2026-12-25. The model page hides the formula behind
+  // formula_shape f42c019614d76d95 with price_inputs ["audio", "keyterms"],
+  // and llms.txt documents $0.01/min base ($0.012/min with 1+ keyterms, 1.2x
+  // regardless of count), 10 s minimum ($0.001667 / $0.002), proportional
+  // above 10 s, and 60 min cap ($0.60 / $0.72). Free quotes (POST
+  // /api/v3/model/price) read 2026-12-25 matched dialog.mp3 (5.95 s ->
+  // $0.001667 / $0.002), tone.mp3 ($0.001667 / $0.002), and music-sample.wav
+  // (12.0 s -> $0.002 / $0.0024); diarize, tag_audio_events, language_code,
+  // secondary_language_codes and numbers_format add nothing. Note: POST
+  // /api/v3/model/pricing always returns a rounded unit_price of $0.002
+  // regardless of duration or keyterms, while /api/v3/model/price returns the
+  // exact input-sensitive price. The recorded 5.952 s dialog.mp3 call
+  // (prediction 9a13bf9955454039a05ccb75139ef9b3) debited $0.001667 (wallet
+  // 2.873207 -> 2.871540 USD).
+  "elevenlabs/scribe-v3": {
+    kind: "perUnit",
+    unit: "seconds",
+    units: elevenlabsScribeSeconds,
+    select: [
+      {
+        name: "keyterms",
+        pick: (p) => (hasItems(p, "keyterms") ? "keyterms" : "base"),
+      },
+    ],
+    rates: {
+      base: 0.01 / 60,
+      keyterms: 0.012 / 60,
+    },
+    source: source("elevenlabs/scribe-v3", "2026-12-25"),
   },
   // base_price 35000 micros ($0.035 per 1,000 characters, $0.035 minimum per
   // request), discount_rate 100 on 2026-12-11 (survey catalog) and 2026-12-12

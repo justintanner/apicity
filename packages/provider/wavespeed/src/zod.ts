@@ -5025,6 +5025,68 @@ export const WaveSpeedElevenlabsMusicV2RequestSchema = z.object({
     ),
 });
 
+// elevenlabs/scribe-v3, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/elevenlabs/scribe-v3, read
+// 2026-12-25). Free /api/v3/model/price quotes confirmed `audio` and
+// `keyterms` are the price inputs ($0.01/min base, $0.012/min with 1+
+// keyterms, 10 s minimum, 60 min cap). WaveSpeed accepts HTTP/HTTPS audio
+// URLs as well as raw or data-URI base64 audio (refusing non-HTTP/non-base64
+// strings such as ftp:// with HTTP 400), and refused invalid keyterms (empty,
+// >49 chars, >5 words, disallowed chars, >100 items) with HTTP 400; a live
+// bogus enum probe (`numbers_format: "roman"`) returned HTTP 400 without
+// billing.
+export const WaveSpeedElevenlabsScribeV3RequestSchema = z.object({
+  audio: z
+    .string()
+    .min(1)
+    .describe(
+      "Public direct URL or base64 audio (raw or data URI) of the audio file to transcribe. Upload a file or supply a URL."
+    ),
+  language_code: z
+    .string()
+    .regex(/^[a-z]{2,3}$/)
+    .optional()
+    .describe(
+      "ISO-639-1 or ISO-639-3 language code (2-3 lowercase ASCII letters). Omit for automatic detection."
+    ),
+  secondary_language_codes: z
+    .array(z.string())
+    .max(100)
+    .optional()
+    .describe(
+      "Up to 100 additional ISO-639-1 or ISO-639-3 language codes expected in the audio, alongside language_code. Omit when not needed."
+    ),
+  numbers_format: z
+    .enum(["digits", "words"])
+    .optional()
+    .describe(
+      "Write numbers as digits (42) or words (forty-two). Omit to use the model default."
+    ),
+  diarize: z
+    .boolean()
+    .optional()
+    .describe("Identify different speakers. WaveSpeed default: false."),
+  tag_audio_events: z
+    .boolean()
+    .optional()
+    .describe(
+      "Include audio events such as laughter. WaveSpeed default: true."
+    ),
+  keyterms: z
+    .array(
+      z
+        .string()
+        .min(1)
+        .max(49)
+        .regex(/^[^\s<>{}[\]\\]+(?:\s+[^\s<>{}[\]\\]+){0,4}$/)
+    )
+    .max(100)
+    .optional()
+    .describe(
+      "Up to 100 recognition hints, each under 50 characters and at most 5 words. Additional charge applies (1.2x). WaveSpeed default: []."
+    ),
+});
+
 // heygen/voice, from WaveSpeed's model schema
 // (GET /center/default/api/v1/model_schema/heygen/voice, read 2026-12-11 and
 // re-verified 2026-12-12). Free /api/v3/model/price quotes confirmed `text` is

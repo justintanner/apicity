@@ -49,7 +49,6 @@ export interface DownloadOptions {
   gcsAuthToken?: string;
 }
 
-const BASE64_MEDIA_KEYS = new Set(["bytesBase64Encoded"]);
 const GCS_URI_KEYS = new Set(["gcsUri"]);
 
 const EXT_BY_HINT: Array<[RegExp, string]> = [
@@ -87,12 +86,76 @@ export function isBinary(value: unknown): value is ArrayBuffer | Uint8Array {
   return value instanceof ArrayBuffer || value instanceof Uint8Array;
 }
 
+/** Inline base64 media found by the walk, with the extension it saves under. */
+interface Base64Media {
+  parent: Record<string, unknown>;
+  key: string;
+  data: string;
+  ext: string;
+}
+
 /**
- * Walk a JSON-shaped result, find URL strings under known keys, inline base64
- * media under `bytesBase64Encoded`, and GCS URIs under `gcsUri`, and persist
- * each into outDir. Returns a deep-cloned result with sibling `_savedTo` keys
- * inserted next to the original fields (replacing inline base64 payloads with a
- * compact `<saved: N bytes>` summary once written). Best-effort — network,
+ * The inline base64 media `key` holds on `parent`, or `null`:
+ *
+ * - `bytesBase64Encoded` (Vertex AI), typed by the `mimeType` beside it.
+ * - `inlineData: { mimeType, data }` (Gemini). The base64 sits under `data`, a
+ *   key envelopes and list responses also use, so the `inlineData` object is
+ *   matched rather than the key.
+ * - `b64_json` (OpenAI Images), typed by {@link b64JsonExtension}.
+ */
+function findBase64Media(
+  parent: Record<string, unknown>,
+  key: string,
+  value: unknown,
+  ancestors: readonly Record<string, unknown>[],
+  baseHint: string
+): Base64Media | null {
+  if (key === "inlineData" && isRecord(value)) {
+    const { data, mimeType } = value;
+    if (!isFilledString(data) || typeof mimeType !== "string") return null;
+    const ext = extFromContentType(mimeType) ?? guessExtension(baseHint);
+    return { parent: value, key: "data", data, ext };
+  }
+  if (!isFilledString(value)) return null;
+  if (key === "bytesBase64Encoded") {
+    const ext = extFromMimeField(parent.mimeType) ?? guessExtension(baseHint);
+    return { parent, key, data: value, ext };
+  }
+  if (key === "b64_json") {
+    const ext = b64JsonExtension(parent, ancestors, baseHint);
+    return { parent, key, data: value, ext };
+  }
+  return null;
+}
+
+/**
+ * OpenAI states the format once, as `output_format` on the response root; xAI
+ * puts a `mime_type` on each item instead. With neither, the endpoint decides
+ * (Nunchux `v1.videos.generations` returns MP4s under `b64_json`), and then
+ * OpenAI's default, PNG.
+ */
+function b64JsonExtension(
+  item: Record<string, unknown>,
+  ancestors: readonly Record<string, unknown>[],
+  baseHint: string
+): string {
+  const format = [item, ...ancestors]
+    .map((node) => node.output_format)
+    .find((value) => typeof value === "string" && /^[a-z0-9]+$/i.test(value));
+  if (typeof format === "string") return format.toLowerCase();
+  const fromMime = extFromMimeField(item.mime_type);
+  if (fromMime !== null) return fromMime;
+  const guessed = guessExtension(baseHint);
+  return guessed === "bin" ? "png" : guessed;
+}
+
+/**
+ * Walk a JSON-shaped result, find URL strings under known keys (and under
+ * Gemini's `fileData.fileUri`), inline base64 media (see
+ * {@link findBase64Media}), and GCS URIs under `gcsUri`, and persist each into
+ * outDir. Returns a deep-cloned result with sibling `_savedTo` keys inserted
+ * next to the original fields (replacing inline base64 payloads with a compact
+ * `<saved: N bytes>` summary once written). Best-effort — network,
  * auth, write failures and stalls leave the original field untouched and don't
  * throw. An upload ticket's URLs are never fetched (see `UPLOAD_TARGET_KEYS`),
  * and a web page is not saved (see `PAGE_CONTENT_TYPES`).
@@ -111,13 +174,10 @@ export async function downloadUrlsInResult(
         parent: Record<string, unknown>;
         key: string;
         url: string;
+        /** The media type the result states, when it states one. */
+        mimeType?: unknown;
       }
-    | {
-        kind: "base64";
-        parent: Record<string, unknown>;
-        key: string;
-        data: string;
-      }
+    | ({ kind: "base64" } & Base64Media)
     | {
         kind: "gcs";
         parent: Record<string, unknown>;
@@ -125,23 +185,29 @@ export async function downloadUrlsInResult(
         gcsUri: string;
       };
   const found: PersistTask[] = [];
-  walk(cloned, (parent, key, value) => {
-    const record = parent as Record<string, unknown>;
+  walk(cloned, (parent, key, value, ancestors) => {
     if (URL_KEYS.has(key) && isHttpUrl(value)) {
       if (isUploadTicket(parent)) return;
-      found.push({ kind: "http", parent: record, key, url: value });
+      found.push({ kind: "http", parent, key, url: value });
       return;
     }
-    if (
-      BASE64_MEDIA_KEYS.has(key) &&
-      typeof value === "string" &&
-      value.length > 0
-    ) {
-      found.push({ kind: "base64", parent: record, key, data: value });
+    if (key === "fileData" && isRecord(value) && isHttpUrl(value.fileUri)) {
+      found.push({
+        kind: "http",
+        parent: value,
+        key: "fileUri",
+        url: value.fileUri,
+        mimeType: value.mimeType,
+      });
+      return;
+    }
+    const media = findBase64Media(parent, key, value, ancestors, baseHint);
+    if (media !== null) {
+      found.push({ kind: "base64", ...media });
       return;
     }
     if (GCS_URI_KEYS.has(key) && isGcsUri(value)) {
-      found.push({ kind: "gcs", parent: record, key, gcsUri: value });
+      found.push({ kind: "gcs", parent, key, gcsUri: value });
     }
   });
   // The saves run at once, so their millisecond timestamps can match:
@@ -150,7 +216,7 @@ export async function downloadUrlsInResult(
     found.map((task, index) => {
       const suffix = found.length > 1 ? `-${index + 1}` : "";
       if (task.kind === "base64") {
-        return saveBase64One(task.parent, task.data, baseHint, suffix, outDir)
+        return saveBase64One(task.data, task.ext, baseHint, suffix, outDir)
           .then(({ savedTo, bytes }) => {
             task.parent[`${task.key}_savedTo`] = savedTo;
             task.parent[`${task.key}_bytes`] = bytes;
@@ -179,7 +245,14 @@ export async function downloadUrlsInResult(
               `error: ${(err as Error).message}`;
           });
       }
-      return downloadOne(task.url, baseHint, suffix, outDir, stallTimeoutMs)
+      return downloadOne(
+        task.url,
+        baseHint,
+        suffix,
+        outDir,
+        stallTimeoutMs,
+        task.mimeType
+      )
         .then((path) => {
           if (path !== null) task.parent[`${task.key}_savedTo`] = path;
         })
@@ -190,6 +263,14 @@ export async function downloadUrlsInResult(
     })
   );
   return cloned;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function isFilledString(value: unknown): value is string {
+  return typeof value === "string" && value.length > 0;
 }
 
 function isHttpUrl(value: unknown): value is string {
@@ -223,18 +304,13 @@ function extFromGcsUri(gcsUri: string): string | null {
 }
 
 async function saveBase64One(
-  parent: Record<string, unknown>,
   data: string,
+  ext: string,
   baseHint: string,
   suffix: string,
   outDir: string
 ): Promise<{ savedTo: string; bytes: number }> {
   const bytes = Buffer.from(data, "base64");
-  const mimeType =
-    typeof parent.mimeType === "string" ? parent.mimeType : undefined;
-  const ext =
-    (mimeType ? extFromContentType(mimeType) : null) ??
-    guessExtension(baseHint);
   const ts = new Date().toISOString().replace(/[:.]/g, "-");
   const baseName = `${baseHint}__${ts}${suffix}.${ext}`;
   return writeBinary(bytes, baseName, outDir);
@@ -256,11 +332,9 @@ async function downloadGcsOne(
   const body = await fetchBody(url, stallTimeoutMs, headers);
   if (body === null) return null;
   const { bytes, contentType } = body;
-  const mimeType =
-    typeof parent.mimeType === "string" ? parent.mimeType : undefined;
   const ext =
     extFromContentType(contentType) ??
-    (mimeType ? extFromContentType(mimeType) : null) ??
+    extFromMimeField(parent.mimeType) ??
     extFromGcsUri(gcsUri) ??
     "bin";
   const ts = new Date().toISOString().replace(/[:.]/g, "-");
@@ -269,9 +343,8 @@ async function downloadGcsOne(
   return out.savedTo;
 }
 
-function isUploadTicket(node: object): boolean {
-  const record = node as Record<string, unknown>;
-  return UPLOAD_TARGET_KEYS.some((key) => isHttpUrl(record[key]));
+function isUploadTicket(node: Record<string, unknown>): boolean {
+  return UPLOAD_TARGET_KEYS.some((key) => isHttpUrl(node[key]));
 }
 
 /** Resolves to the saved path, or `null` when the URL answered a web page. */
@@ -280,12 +353,17 @@ async function downloadOne(
   baseHint: string,
   suffix: string,
   outDir: string,
-  stallTimeoutMs: number
+  stallTimeoutMs: number,
+  mimeType?: unknown
 ): Promise<string | null> {
   const body = await fetchBody(url, stallTimeoutMs);
   if (body === null) return null;
   const { bytes, contentType } = body;
-  const ext = extFromContentType(contentType) ?? extFromUrl(url) ?? "bin";
+  const ext =
+    extFromMimeField(mimeType) ??
+    extFromContentType(contentType) ??
+    extFromUrl(url) ??
+    "bin";
   const ts = new Date().toISOString().replace(/[:.]/g, "-");
   const baseName = `${baseHint}__${ts}${suffix}.${ext}`;
   const out = await writeBinary(bytes, baseName, outDir);
@@ -360,6 +438,10 @@ function extFromContentType(ct: string): string | null {
   return null;
 }
 
+function extFromMimeField(value: unknown): string | null {
+  return typeof value === "string" ? extFromContentType(value) : null;
+}
+
 function extFromUrl(url: string): string | null {
   try {
     const path = new URL(url).pathname;
@@ -384,17 +466,25 @@ function deepClone<T>(value: T): T {
   return out as unknown as T;
 }
 
+/** Visit every key of every object; `ancestors` are those above it, nearest first. */
 function walk(
   node: unknown,
-  visit: (parent: object, key: string, value: unknown) => void
+  visit: (
+    parent: Record<string, unknown>,
+    key: string,
+    value: unknown,
+    ancestors: readonly Record<string, unknown>[]
+  ) => void,
+  ancestors: readonly Record<string, unknown>[] = []
 ): void {
-  if (node === null || typeof node !== "object") return;
   if (Array.isArray(node)) {
-    for (const item of node) walk(item, visit);
+    for (const item of node) walk(item, visit, ancestors);
     return;
   }
-  for (const [key, value] of Object.entries(node as Record<string, unknown>)) {
-    visit(node as object, key, value);
-    walk(value, visit);
+  if (!isRecord(node)) return;
+  const inner = [node, ...ancestors];
+  for (const [key, value] of Object.entries(node)) {
+    visit(node, key, value, ancestors);
+    walk(value, visit, inner);
   }
 }

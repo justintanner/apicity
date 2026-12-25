@@ -90,9 +90,10 @@ The shape never changes: **`apicity <provider> <dotPath> [flags]`**, where
    The provider substitutes those from the configured environment; they are not
    flags, and the CLI rejects them with a `usage` error. Pass only the
    parameters `describe` lists.
-8. **Let the CLI save media.** Binary results and media URLs are written to the
-   output directory and reported as a path; never pipe bytes through the shell
-   or re-download a URL the CLI already saved.
+8. **Let the CLI save media.** Binary results, inline base64 media and media
+   URLs are written to the output directory and reported as a path; never pipe
+   bytes through the shell, decode base64 yourself, or re-download a URL the CLI
+   already saved.
 
 ## Output and exit codes
 
@@ -158,7 +159,12 @@ is for shells, and several codes share one.
 Media never comes back as bytes on stdout. A binary result is written to the
 output directory and reported as `{"savedTo": "<path>", "bytes": 12345}`; a JSON
 result carrying media URLs is returned with a sibling `<key>_savedTo` beside
-each one. A URL that answers with a web page is left as sent, with no sibling.
+each one. The URL keys are `url`, `downloadUrl`, `download_url`, `audio_url`,
+`audioUrl`, `video_url`, `videoUrl`, `image_url`, `imageUrl`, `fileUrl`,
+`file_url`, `gcsUri` and Gemini's `fileData.fileUri`. Inline base64 media under
+`bytesBase64Encoded`, `b64_json` or Gemini's `inlineData.data` is saved too: the
+string becomes `<saved: N bytes>`, with `<key>_savedTo` and `<key>_bytes` beside
+it. A URL that answers with a web page is left as sent, with no sibling.
 An upload ticket, an object that also carries `upload_url` or
 `uploadUrl`, comes back untouched: nothing exists at its URLs until you PUT the
 bytes to its upload URL. So does an `endless` result, whose URLs are web pages.
@@ -552,9 +558,10 @@ ratios, sizes or durations it takes); and
 `v1beta.models` lists the same catalog in Gemini shape; `v1beta.models.retrieve`
 reads one model by bare id (an unknown id is a 404).
 `v1beta.models.generateContent` generates and answers when done (about a
-minute): an image comes back as inline base64, a video as a
-`fileData.fileUri` link. `v1beta.models.streamGenerateContent` takes the same
-request and streams progress text, then the media; use it for a call that may
+minute). The CLI saves what comes back: read an image's path from
+`inlineData.data_savedTo` and a video's from `fileData.fileUri_savedTo`, both in
+`candidates[0].content.parts[]`. `v1beta.models.streamGenerateContent` takes the
+same request and streams progress text, then the media; use it for a call that may
 pass 300 s. `v1.chat.completions` is the OpenAI-style face of the same
 generation (`model`, `messages`, `generationConfig`); its message content is
 the media as markdown. Video draws Google Flow credits from the operator's
@@ -756,7 +763,7 @@ Other things worth knowing:
   over the body: `--bucket x` and `--data '{"bucket":"x"}'` are the same
   request.
 - **Media is already saved.** Use the `savedTo` path or the `<key>_savedTo`
-  sibling; re-downloading the URL wastes a round trip and can fail, because
+  sibling, also for inline base64; re-downloading the URL wastes a round trip and can fail, because
   many providers expire those links within hours.
 - **Nothing reads stdin except `--data -`**, so a command never hangs waiting
   for input.

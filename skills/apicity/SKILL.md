@@ -78,12 +78,12 @@ The shape never changes: **`apicity <provider> <dotPath> [flags]`**, where
    Report the block, name what the operator must set or mint, and move on. Do
    not retry, do not hunt for another key, do not switch providers to work
    around a credential you were not given.
-6. **Paid endpoints bill: say so before spending.** `apicity describe` shows
-   `paid: true` for every call that bills (`billing` says how), and on an armed
-   host every paid endpoint (`gated: true`, enforced at `gate`: `"sdk"` or
-   `"cli"`) needs an OTP.
-   State the endpoint and that it bills, then call it without `--otp`. Pass
-   `--otp` only with a token the operator gave you after a call answered
+6. **Explain the cost before spending.** When `apicity describe` shows
+   `paid: true`, name the endpoint and check `billing`. Announce the charge
+   for billed calls. If `billing: "free"`, say the provider documents the
+   call as free and explain the approval requirement in `gateReason`.
+   An armed SDK gate still requires an OTP. Call without `--otp` first.
+   Pass `--otp` only with a token the operator gave you after a call answered
    `paygate` with `otp-missing` (see [Paid endpoints](#paid-endpoints)).
 7. **Never pass `--token`, `--apiKey`, or any credential-shaped flag.** Some
    endpoints carry a credential inside the URL (`bot{token}`, `json/{apiKey}`).
@@ -673,20 +673,21 @@ every kind that bills:
 - `followup`: a poll or read whose cost is billed on the submit it follows.
 - `subscription`: a flat plan with no charge per call.
 
-Every endpoint marked `paid: true` is also `gated: true` on an armed host, with
-`gate` showing where the check runs (`"sdk"` for the `kie` and `xai` registry
-rows; `"cli"` for every other paid row; `"none"` for unbilled rows). The CLI
-derives all of this at runtime, so trust it rather than any static list:
+Every endpoint marked `paid: true` is also `gated: true`. The `gate` field
+shows where an armed host checks approval. Five KIE voice and Omni operations
+have `billing: "free"` and `gate: "sdk"`. Their `gateReason` explains why the
+operator requires approval for task creation. Announce the gate without
+claiming a charge.
 
 ```bash
 apicity describe kie api.v1.jobs.createTask --json   # "paid": true, "gated": true, "gate": "sdk"
+apicity describe kie api.v1.voice.validate --json    # "billing": "free", "gate": "sdk", see "gateReason"
 apicity describe openai v1.embeddings --json         # "paid": true, "gated": true, "gate": "cli"
 apicity commands --provider xai --json               # each row carries "paid", "gated", "gate"
 ```
 
-`paid: true` means the call bills, armed or not. A provider grant never changes
-rule 6: always state the endpoint and that it bills before calling it, then call
-it without a token:
+A provider grant never changes rule 6. For example, before submitting this
+metered job, say that `kie api.v1.jobs.createTask` bills for generation.
 
 ```bash
 apicity kie api.v1.jobs.createTask --data-file ./job.json

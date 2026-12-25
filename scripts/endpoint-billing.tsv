@@ -1057,8 +1057,8 @@ kie	api.v1.jobs.createTask	POST	metered	per-model	Most media rows exist; the fee
 kie	api.v1.lyrics	POST	metered	per-model		https://api.kie.ai/client/v1/model-pricing/page	2026-11-04
 kie	api.v1.midi.generate	POST	metered	per-model	The feed lists 0 credits for this call today.	https://api.kie.ai/client/v1/model-pricing/page	2026-11-04
 kie	api.v1.mp4.generate	POST	metered	per-model		https://api.kie.ai/client/v1/model-pricing/page	2026-11-04
-kie	api.v1.omni.audio.create	POST	free		Docs: this endpoint is free. PAID_ENDPOINTS still lists it, so R1's guard needs a named exception (see gaps-by-child.md section R1).	https://docs.kie.ai/market/gemini-omni-audio.md	2026-11-04
-kie	api.v1.omni.character.create	POST	free		Docs: this endpoint is free. PAID_ENDPOINTS still lists it, so R1's guard needs a named exception (see gaps-by-child.md section R1).	https://docs.kie.ai/market/gemini-omni-character.md	2026-11-04
+kie	api.v1.omni.audio.create	POST	free		KIE documents this call as free. The paid flag reflects the operator's policy to gate task creation. The SDK requires a per-request OTP when the gate is armed.	https://docs.kie.ai/market/gemini-omni-audio.md	2026-11-04
+kie	api.v1.omni.character.create	POST	free		KIE documents this call as free. The paid flag reflects the operator's policy to gate task creation. The SDK requires a per-request OTP when the gate is armed.	https://docs.kie.ai/market/gemini-omni-character.md	2026-11-04
 kie	api.v1.responses	POST	metered	tokens	Published chat models have token rows; unknown models remain unpriced. credits_consumed states the reported charge.	https://api.kie.ai/client/v1/model-pricing/page	2026-11-04
 kie	api.v1.runway.extend	POST	metered	per-model		https://api.kie.ai/client/v1/model-pricing/page	2026-11-04
 kie	api.v1.runway.generate	POST	metered	per-model		https://api.kie.ai/client/v1/model-pricing/page	2026-11-04
@@ -1070,9 +1070,9 @@ kie	api.v1.veo.generate	POST	metered	per-model		https://api.kie.ai/client/v1/mod
 kie	api.v1.veo.get4kVideo	POST	metered	per-model		https://api.kie.ai/client/v1/model-pricing/page	2026-11-04
 kie	api.v1.vocalRemoval.generate	POST	metered	per-model		https://api.kie.ai/client/v1/model-pricing/page	2026-11-04
 kie	api.v1.voice.checkVoice	POST	free		Docs: this endpoint is free.	https://docs.kie.ai/suno-api/suno-voice-check-voice.md	2026-11-04
-kie	api.v1.voice.generate	POST	free		Docs: this endpoint is free. PAID_ENDPOINTS still lists it, so R1's guard needs a named exception (see gaps-by-child.md section R1).	https://docs.kie.ai/suno-api/suno-voice-generate.md	2026-11-04
-kie	api.v1.voice.regenerate	POST	free		Docs: this endpoint is free. PAID_ENDPOINTS still lists it, so R1's guard needs a named exception (see gaps-by-child.md section R1).	https://docs.kie.ai/suno-api/suno-voice-regenerate.md	2026-11-04
-kie	api.v1.voice.validate	POST	free		Docs: this endpoint is free. PAID_ENDPOINTS still lists it, so R1's guard needs a named exception (see gaps-by-child.md section R1).	https://docs.kie.ai/suno-api/suno-voice-validate.md	2026-11-04
+kie	api.v1.voice.generate	POST	free		KIE documents this call as free. The paid flag reflects the operator's policy to gate task creation. The SDK requires a per-request OTP when the gate is armed.	https://docs.kie.ai/suno-api/suno-voice-generate.md	2026-11-04
+kie	api.v1.voice.regenerate	POST	free		KIE documents this call as free. The paid flag reflects the operator's policy to gate task creation. The SDK requires a per-request OTP when the gate is armed.	https://docs.kie.ai/suno-api/suno-voice-regenerate.md	2026-11-04
+kie	api.v1.voice.validate	POST	free		KIE documents this call as free. The paid flag reflects the operator's policy to gate task creation. The SDK requires a per-request OTP when the gate is armed.	https://docs.kie.ai/suno-api/suno-voice-validate.md	2026-11-04
 kie	api.v1.wav.generate	POST	metered	per-model		https://api.kie.ai/client/v1/model-pricing/page	2026-11-04
 kie	claude.v1.messages	POST	metered	tokens	Published chat models have token rows; unknown models remain unpriced. credits_consumed states the reported charge.	https://api.kie.ai/client/v1/model-pricing/page	2026-11-04
 kie	codex.v1.responses	POST	metered	tokens	Published chat models have token rows; unknown models remain unpriced. credits_consumed states the reported charge.	https://api.kie.ai/client/v1/model-pricing/page	2026-11-04

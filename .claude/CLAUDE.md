@@ -198,8 +198,11 @@ packages/provider/<name>/
 
 ### Testing
 
-All tests use Polly.js HTTP record/replay (no mocks):
+Integration tests replay recorded provider answers; unit and functional tests may stub:
 
+- **Recorded** — an integration test of what a provider answers replays recorded HTTP through Polly.js: record the answer, do not write it by hand
+- **Stubbed** — a test may stub `fetch`, a WebSocket, timers or the clock for what a recording does not show: the request a call builds (URL, headers, signature, body), local validation, and error, timeout and retry handling. Put a new test of that kind in `tests/unit/` or `tests/functional/`. Polly does not record WebSocket frames, so those tests replay a committed transcript from a local server
+- **Older exceptions** — some integration files stub too, and stay as they are: `polymarket-clob-auth-structure.test.ts` (pinned clock, own `fetch`, checks signed requests), `fireworks-audio-streaming.test.ts` (fake socket) and about 60 more, every `openf1-*` and `thesportsdb-*` file among them, whose `fetch` returns a hand-written answer. Do not copy that for a new endpoint: record it
 - **Config**: `tests/vitest.integration.ts` — includes `tests/integration/**/*.test.{ts,tsx}`, `tests/functional/**/*.test.{ts,tsx}`, and `tests/unit/**/*.test.{ts,tsx}`; 30s timeout
 - **Setup**: `tests/integration-setup.ts` — aliases `@apicity/*` to source directories so tests run against source (not dist)
 

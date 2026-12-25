@@ -55,7 +55,9 @@ development loop: the gates, the provider loop and the recording rules.
   105.61s real, representative provider tsconfig 5.79s real; the guarded
   fast path validated at 10.33s real with
   `pnpm run typecheck:provider -- openai --base=HEAD`.
-- **Validate before sending** — every POST endpoint exposes a `.schema`:
+- **Validate before sending** — every POST, PUT, and PATCH endpoint that takes
+  a request exposes a `.schema` (body-less actions that take only URL path
+  parameters or `AbortSignal` are exempt and carry `// schema-ok:`):
   `createOpenAi(...).v1.chat.completions.schema.safeParse(payload)` catches a
   hallucinated call locally instead of at the API.
 

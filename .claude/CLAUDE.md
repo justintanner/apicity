@@ -47,7 +47,7 @@ URL path:     /api/v1/common/download-url →  kie.api.v1.common.downloadUrl()
 URL path:     /v1/tokenize-text          →  xai.v1.tokenizeText()
 ```
 
-POST endpoints expose a zod request schema as `.schema` (defined in the provider's `src/zod.ts`, attached via `Object.assign`). Providers do not validate payloads at runtime; the schema is metadata for consumers — `apicity describe` converts it to JSON Schema for agents, and callers can `.schema.safeParse(data)` themselves.
+POST, PUT, and PATCH endpoints that take a request expose a zod request schema as `.schema` (defined in the provider's `src/zod.ts`, attached via `Object.assign`). Body-less POST, PUT, and PATCH actions that take only URL path parameters or `AbortSignal` are exempt and carry `// schema-ok: <reason>` (enforced by `pnpm run lint:signatures` and `tests/unit/cli-catalog-resolution.test.ts`). Providers do not validate payloads at runtime; the schema is metadata for consumers — `apicity describe` converts it to JSON Schema for agents, and callers can `.schema.safeParse(data)` themselves.
 
 ## Commands
 
@@ -149,7 +149,7 @@ a clean checkout without trusting stale output; the generated
 
 ### Provider Pattern
 
-All providers follow the same factory function pattern — a function that takes an options object (containing `apiKey`, optional `baseURL`, `timeout`, `fetch`) and returns a provider object whose method paths mirror the upstream API endpoint paths (e.g., `provider.v1.chat.completions()` for `/v1/chat/completions`). Callable namespaces (via `Object.assign`) serve dual purposes — e.g., `v1.models(params)` is callable and also has child methods like `v1.models.pricing(params)`. POST endpoints expose a zod request schema as `.schema`, attached via `Object.assign`.
+All providers follow the same factory function pattern — a function that takes an options object (containing `apiKey`, optional `baseURL`, `timeout`, `fetch`) and returns a provider object whose method paths mirror the upstream API endpoint paths (e.g., `provider.v1.chat.completions()` for `/v1/chat/completions`). Callable namespaces (via `Object.assign`) serve dual purposes — e.g., `v1.models(params)` is callable and also has child methods like `v1.models.pricing(params)`. POST, PUT, and PATCH endpoints that take a request expose a zod request schema as `.schema`, attached via `Object.assign` (body-less actions are exempt with `// schema-ok:`).
 
 ```
 packages/provider/<name>/

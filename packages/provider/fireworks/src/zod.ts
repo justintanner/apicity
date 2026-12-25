@@ -489,6 +489,11 @@ export const FireworksSFTCreateRequestSchema = z.object({
   supervisedFineTuningJobId: z.string().optional(),
 });
 
+export const FireworksSFTResumeRequestSchema = z.object({
+  accountId: z.string().min(1),
+  jobId: z.string().min(1),
+});
+
 // ---------------------------------------------------------------------------
 // DPO Fine-Tuning
 // ---------------------------------------------------------------------------
@@ -922,6 +927,13 @@ export type FireworksSFTCreateRequest = z.input<
 export type FireworksSFTCreateRequestInput = FireworksSFTCreateRequest;
 export type FireworksSFTCreateParsedRequest = z.output<
   typeof FireworksSFTCreateRequestSchema
+>;
+export type FireworksSFTResumeRequest = z.input<
+  typeof FireworksSFTResumeRequestSchema
+>;
+export type FireworksSFTResumeRequestInput = FireworksSFTResumeRequest;
+export type FireworksSFTResumeParsedRequest = z.output<
+  typeof FireworksSFTResumeRequestSchema
 >;
 export type FireworksDpoJobCreateRequest = z.input<
   typeof FireworksDpoJobCreateRequestSchema

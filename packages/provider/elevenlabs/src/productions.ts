@@ -104,6 +104,7 @@ export function createProductionsEndpoints(ctx: ElevenLabsContext) {
     { schema: ElevenLabsUpdateOrderRequestSchema }
   );
 
+  // schema-ok: body-less POST (no request payload)
   // POST https://api.elevenlabs.io/v1/productions/orders/{orderId}/submit
   // Docs: https://elevenlabs.io/docs/api-reference/productions/orders/submit
   const submitOrder = Object.assign(

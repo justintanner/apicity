@@ -94,6 +94,7 @@ import {
   PolymarketError,
 } from "./types";
 import {
+  PolymarketClobL1HeadersSchema,
   PolymarketClobLiveActivityRequestSchema,
   PolymarketClobTokenBatchRequestSchema,
   PolymarketClobPricesBatchRequestSchema,
@@ -104,6 +105,7 @@ import {
   PolymarketClobCancelOrderRequestSchema,
   PolymarketClobCancelOrdersRequestSchema,
   PolymarketClobCancelMarketOrdersRequestSchema,
+  PolymarketClobBalanceAllowanceQuerySchema,
   PolymarketClobOrdersScoringRequestSchema,
   PolymarketClobHeartbeatRequestSchema,
 } from "./zod";
@@ -541,21 +543,23 @@ export function createClobProvider(
     );
   }
 
-  // schema-ok: no request body to validate
   // POST https://clob.polymarket.com/auth/api-key
   // Docs: https://docs.polymarket.com/api-reference/authentication.md
-  async function clobAuthApiKey(
-    headersOrSignal?: PolymarketClobL1Headers | AbortSignal,
-    signal?: AbortSignal
-  ): Promise<PolymarketClobApiKeyResponse> {
-    const args = resolveL1Args(headersOrSignal, signal);
-    return makeL1Request<PolymarketClobApiKeyResponse>(
-      "POST",
-      `${baseURL}/auth/api-key`,
-      args.headers,
-      args.signal
-    );
-  }
+  const clobAuthApiKey = Object.assign(
+    async function clobAuthApiKey(
+      headersOrSignal?: PolymarketClobL1Headers | AbortSignal,
+      signal?: AbortSignal
+    ): Promise<PolymarketClobApiKeyResponse> {
+      const args = resolveL1Args(headersOrSignal, signal);
+      return makeL1Request<PolymarketClobApiKeyResponse>(
+        "POST",
+        `${baseURL}/auth/api-key`,
+        args.headers,
+        args.signal
+      );
+    },
+    { schema: PolymarketClobL1HeadersSchema }
+  );
 
   // GET https://clob.polymarket.com/auth/api-keys
   // Docs: https://docs.polymarket.com/api-reference/authentication.md
@@ -1016,18 +1020,21 @@ export function createClobProvider(
 
   // PUT https://clob.polymarket.com/balance-allowance{query}
   // Docs: https://docs.polymarket.com/api-reference/authentication.md
-  async function clobBalanceAllowancePut(
-    params: PolymarketClobBalanceAllowanceQuery,
-    signal?: AbortSignal
-  ): Promise<Record<string, unknown>> {
-    const query = buildQuery(withDefaultSignatureType(params));
-    return makeAuthenticatedRequest<Record<string, unknown>>(
-      "PUT",
-      `${baseURL}/balance-allowance${query}`,
-      undefined,
-      signal
-    );
-  }
+  const clobBalanceAllowancePut = Object.assign(
+    async function clobBalanceAllowancePut(
+      params: PolymarketClobBalanceAllowanceQuery,
+      signal?: AbortSignal
+    ): Promise<Record<string, unknown>> {
+      const query = buildQuery(withDefaultSignatureType(params));
+      return makeAuthenticatedRequest<Record<string, unknown>>(
+        "PUT",
+        `${baseURL}/balance-allowance${query}`,
+        undefined,
+        signal
+      );
+    },
+    { schema: PolymarketClobBalanceAllowanceQuerySchema }
+  );
 
   // GET https://clob.polymarket.com/notifications{query}
   // Docs: https://docs.polymarket.com/api-reference/authentication.md

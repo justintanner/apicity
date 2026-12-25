@@ -171,6 +171,7 @@ export function createStudioEndpoints(ctx: ElevenLabsContext) {
     { schema: undefined }
   );
 
+  // schema-ok: body-less POST (no request payload)
   // POST https://api.elevenlabs.io/v1/studio/projects/{projectId}/convert
   // Docs: https://elevenlabs.io/docs/api-reference/studio/convert-project
   const studioConvertProject = Object.assign(
@@ -304,6 +305,7 @@ export function createStudioEndpoints(ctx: ElevenLabsContext) {
     { schema: ElevenLabsStudioStreamAudioRequestSchema }
   );
 
+  // schema-ok: body-less POST (no request payload)
   // POST https://api.elevenlabs.io/v1/studio/projects/{projectId}/snapshots/{snapshotId}/archive
   // Docs: https://elevenlabs.io/docs/api-reference/studio/archive-project-snapshot
   const studioArchiveProjectSnapshot = Object.assign(
@@ -420,6 +422,7 @@ export function createStudioEndpoints(ctx: ElevenLabsContext) {
     { schema: undefined }
   );
 
+  // schema-ok: body-less POST (no request payload)
   // POST https://api.elevenlabs.io/v1/studio/projects/{projectId}/chapters/{chapterId}/convert
   // Docs: https://elevenlabs.io/docs/api-reference/studio/convert-chapter
   const studioConvertChapter = Object.assign(

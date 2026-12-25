@@ -1,6 +1,8 @@
 import { describe, it, expect } from "vitest";
 import {
   PolymarketOptionsSchema,
+  PolymarketClobL1HeadersSchema,
+  PolymarketClobBalanceAllowanceQuerySchema,
   PolymarketClobSideSchema,
   PolymarketClobPlaceOrderRequestSchema,
   PolymarketClobTokenBatchRequestSchema,
@@ -8,6 +10,7 @@ import {
   PolymarketClobPriceHistoryIntervalSchema,
   PolymarketClobBatchPricesHistoryRequestSchema,
 } from "../../packages/provider/polymarket/src/zod";
+import { createPolymarket } from "../../packages/provider/polymarket/src/index";
 
 describe("Polymarket Zod schemas", () => {
   describe("PolymarketOptionsSchema", () => {
@@ -207,6 +210,69 @@ describe("Polymarket Zod schemas", () => {
         interval: "2d",
       });
       expect(result.success).toBe(false);
+    });
+  });
+
+  describe("PolymarketClobL1HeadersSchema and balanceAllowance PUT schema", () => {
+    it("attaches .schema on post.clob.auth.apiKey and put.clob.balanceAllowance", () => {
+      const polymarket = createPolymarket({});
+      expect(polymarket.post.clob.auth.apiKey.schema).toBe(
+        PolymarketClobL1HeadersSchema
+      );
+      expect(polymarket.put.clob.balanceAllowance.schema).toBe(
+        PolymarketClobBalanceAllowanceQuerySchema
+      );
+    });
+
+    it("validates PolymarketClobL1HeadersSchema", () => {
+      expect(
+        PolymarketClobL1HeadersSchema.safeParse({
+          address: "0xabc",
+          signature: "0xsig",
+          timestamp: 1700000000,
+          nonce: 0,
+        }).success
+      ).toBe(true);
+      expect(
+        PolymarketClobL1HeadersSchema.safeParse({
+          address: "0xabc",
+          signature: "0xsig",
+          timestamp: "1700000000",
+        }).success
+      ).toBe(true);
+      expect(
+        PolymarketClobL1HeadersSchema.safeParse({
+          address: "",
+          signature: "0xsig",
+          timestamp: 1700000000,
+        }).success
+      ).toBe(false);
+      expect(
+        PolymarketClobL1HeadersSchema.safeParse({
+          address: "0xabc",
+          timestamp: 1700000000,
+        }).success
+      ).toBe(false);
+    });
+
+    it("validates PolymarketClobBalanceAllowanceQuerySchema", () => {
+      expect(
+        PolymarketClobBalanceAllowanceQuerySchema.safeParse({
+          asset_type: "COLLATERAL",
+        }).success
+      ).toBe(true);
+      expect(
+        PolymarketClobBalanceAllowanceQuerySchema.safeParse({
+          asset_type: "CONDITIONAL",
+          token_id: "123",
+          signature_type: 2,
+        }).success
+      ).toBe(true);
+      expect(
+        PolymarketClobBalanceAllowanceQuerySchema.safeParse({
+          asset_type: "UNKNOWN",
+        }).success
+      ).toBe(false);
     });
   });
 });

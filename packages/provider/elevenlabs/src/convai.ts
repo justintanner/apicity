@@ -778,6 +778,7 @@ export function createConvaiEndpoints(ctx: ElevenLabsContext) {
     { schema: ElevenLabsUpdateAgentBranchRequestSchema }
   );
 
+  // schema-ok: body-less POST (no request payload)
   // POST https://api.elevenlabs.io/v1/convai/agents/{agentId}/branches/{branchId}/rebase
   // Docs: https://elevenlabs.io/docs/api-reference/agents/branches/rebase
   const rebaseAgentBranch = Object.assign(
@@ -2434,6 +2435,7 @@ export function createConvaiEndpoints(ctx: ElevenLabsContext) {
     { schema: undefined }
   );
 
+  // schema-ok: body-less POST (no request payload)
   // sig-ok: intentional
   // POST https://api.elevenlabs.io/v1/convai/conversations/{conversationId}/analysis/run
   // Docs: https://elevenlabs.io/docs/api-reference/conversations/analysis/run-analysis
@@ -2540,6 +2542,7 @@ export function createConvaiEndpoints(ctx: ElevenLabsContext) {
     { schema: undefined }
   );
 
+  // schema-ok: body-less POST (no request payload)
   // POST https://api.elevenlabs.io/v1/convai/batch-calling/{batchId}/cancel
   // Docs: https://elevenlabs.io/docs/api-reference/batch-calling/cancel
   const cancelBatchCall = Object.assign(
@@ -2557,6 +2560,7 @@ export function createConvaiEndpoints(ctx: ElevenLabsContext) {
     { schema: undefined }
   );
 
+  // schema-ok: body-less POST (no request payload)
   // POST https://api.elevenlabs.io/v1/convai/batch-calling/{batchId}/retry
   // Docs: https://elevenlabs.io/docs/api-reference/batch-calling/retry
   const retryBatchCall = Object.assign(
@@ -2906,6 +2910,7 @@ export function createConvaiEndpoints(ctx: ElevenLabsContext) {
     { schema: undefined }
   );
 
+  // schema-ok: body-less POST (no request payload)
   // POST https://api.elevenlabs.io/v1/convai/knowledge-base/{documentationId}/refresh
   // Docs: https://elevenlabs.io/docs/api-reference/knowledge-base/refresh
   const refreshKnowledgeBaseDocument = Object.assign(

@@ -7,9 +7,12 @@
  *   2. dotPath mirrors the URL — where an endpoint lives in the factory tree
  *      matches its upstream URL path, segment-by-segment. Intentional
  *      divergences are acknowledged with a `// sig-ok: <reason>` comment.
- *   3. POST endpoints expose a `.schema` — the zod request schema attached via
- *      `Object.assign`. Genuinely body-less/multipart POSTs are acknowledged
- *      with a `// schema-ok: <reason>` comment.
+ *   3. POST, PUT, and PATCH endpoints that take a request expose a `.schema` —
+ *      the zod request schema attached via `Object.assign`. Genuinely body-less
+ *      POST/PUT/PATCH actions (taking only URL path parameters and/or
+ *      `AbortSignal`) are exempt and acknowledged with `// schema-ok: <reason>`.
+ *      Request-taking endpoints cannot use `// schema-ok:`, and `{ schema: undefined }`
+ *      does not satisfy the check.
  *
  * Exits non-zero on any unacknowledged violation. Acknowledgment comments are
  * inserted by `pnpm run lint:signatures:fix`.
@@ -24,10 +27,12 @@ import {
   TSV_ONLY_PROVIDERS,
 } from "./lib/endpoint-walk.mjs";
 import {
+  SCHEMA_REQUIRED_METHODS,
   computeDrift,
   camelCaseIssues,
   staticConfirmSchema,
   typeHasSchema,
+  endpointTakesRequest,
   hasAckComment,
 } from "./lib/endpoint-convention.mjs";
 import path from "node:path";
@@ -132,13 +137,25 @@ async function main() {
       }
     }
 
-    // (3) POST endpoints expose .schema — schema-ok acknowledges body-less POSTs.
-    if (ep.method === "POST") {
+    // (3) POST/PUT/PATCH endpoints that take a request expose .schema;
+    // body-less actions (only URL path params / AbortSignal) carry schema-ok.
+    if (SCHEMA_REQUIRED_METHODS.has(ep.method)) {
       checkedSchema++;
       const hasSchema = staticConfirmSchema(ep) || typeHasSchema(ep);
-      if (!hasSchema && !(anchor && hasAckComment(anchor, "schema-ok"))) {
+      const hasSchemaOk = Boolean(anchor && hasAckComment(anchor, "schema-ok"));
+      if (!hasSchema) {
+        if (!hasSchemaOk) {
+          errors.push(
+            `${relFile}: ${label}: ${ep.method} endpoint has no \`.schema\` — attach a zod request schema via Object.assign or (if body-less) add \`// schema-ok: <reason>\``
+          );
+        } else if (endpointTakesRequest(ep)) {
+          errors.push(
+            `${relFile}: ${label}: ${ep.method} endpoint takes a request and cannot use \`// schema-ok:\` — attach a zod request \`.schema\` via Object.assign`
+          );
+        }
+      } else if (hasSchemaOk) {
         errors.push(
-          `${relFile}: ${label}: POST endpoint has no \`.schema\` — attach a zod request schema via Object.assign or add \`// schema-ok: <reason>\``
+          `${relFile}: ${label}: stale \`// schema-ok:\` comment on ${ep.method} endpoint that already exposes \`.schema\``
         );
       }
     }
@@ -158,7 +175,7 @@ async function main() {
   }
 
   console.log(
-    `Checked ${total} endpoints${scope} — camelCase keys, ${checkedDrift} URL dotPaths, ${checkedSchema} POST schemas all conform.`
+    `Checked ${total} endpoints${scope} — camelCase keys, ${checkedDrift} URL dotPaths, ${checkedSchema} POST/PUT/PATCH schemas all conform.`
   );
 }
 

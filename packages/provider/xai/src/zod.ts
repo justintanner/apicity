@@ -140,6 +140,12 @@ const XaiImagineStoragePublicUrlOptionsSchema = z.object({
   expires_after: z.number().int().min(3600).max(2592000).optional(),
 });
 
+export const XaiFileUploadRequestSchema = z.object({
+  file: z.instanceof(Blob),
+  filename: z.string().min(1),
+  purpose: z.string().min(1).optional(),
+});
+
 export const XaiFilePublicUrlRequestSchema = z.object({
   expires_after: z.number().int().min(3600).max(2592000).optional(),
 });
@@ -1531,6 +1537,11 @@ export type XaiVideoReferenceInput = z.infer<
 >;
 export type XaiImagineStorageOptions = z.infer<
   typeof XaiImagineStorageOptionsSchema
+>;
+export type XaiFileUploadRequest = z.input<typeof XaiFileUploadRequestSchema>;
+export type XaiFileUploadRequestInput = XaiFileUploadRequest;
+export type XaiFileUploadParsedRequest = z.output<
+  typeof XaiFileUploadRequestSchema
 >;
 export type XaiFilePublicUrlRequest = z.input<
   typeof XaiFilePublicUrlRequestSchema

@@ -227,6 +227,8 @@ export type {
   FireworksSFTGetRequest,
   FireworksSFTDeleteRequest,
   FireworksSFTResumeRequest,
+  FireworksSFTResumeRequestInput,
+  FireworksSFTResumeParsedRequest,
   FireworksDeploymentState,
   FireworksAcceleratorType,
   FireworksAutoscalingPolicy,

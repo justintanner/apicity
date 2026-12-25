@@ -16,11 +16,11 @@ All three live in `scripts/` and share the endpoint walker and convention
 helpers (`scripts/lib/endpoint-walk.mjs`, `scripts/lib/endpoint-convention.mjs`).
 Each exits non-zero on the first unacknowledged violation.
 
-| Script                                  | pnpm script       | Enforces                                                                                                                                                                                                                       |
-| --------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `scripts/check-endpoint-signatures.mjs` | `lint:signatures` | (1) endpoint keys are camelCase, never bracket-notation kebab-case; (2) the factory dotPath mirrors the upstream URL path segment-by-segment; (3) every POST endpoint exposes a zod request `.schema`.                         |
-| `scripts/check-endpoint-comments.mjs`   | `lint:endpoints`  | Every endpoint carries the two-line `// <METHOD> <fullUrl>` + `// Docs: <docsUrl>` comment, and the docs hostname is on the provider's allow-list.                                                                             |
-| `scripts/check-factory-signatures.mjs`  | `lint:factory`    | Each provider factory takes exactly one named options object, declares a named provider return type, and exposes the `timeout?` / `fetch?` (and, where present, `baseURL?`) transport hooks with the correct optionality/type. |
+| Script                                  | pnpm script       | Enforces                                                                                                                                                                                                                                                                                                                                     |
+| --------------------------------------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `scripts/check-endpoint-signatures.mjs` | `lint:signatures` | (1) endpoint keys are camelCase, never bracket-notation kebab-case; (2) the factory dotPath mirrors the upstream URL path segment-by-segment; (3) every POST, PUT, and PATCH endpoint that takes a request exposes a zod request `.schema` (body-less actions taking only path parameters or `AbortSignal` are exempt with `// schema-ok:`). |
+| `scripts/check-endpoint-comments.mjs`   | `lint:endpoints`  | Every endpoint carries the two-line `// <METHOD> <fullUrl>` + `// Docs: <docsUrl>` comment, and the docs hostname is on the provider's allow-list.                                                                                                                                                                                           |
+| `scripts/check-factory-signatures.mjs`  | `lint:factory`    | Each provider factory takes exactly one named options object, declares a named provider return type, and exposes the `timeout?` / `fetch?` (and, where present, `baseURL?`) transport hooks with the correct optionality/type.                                                                                                               |
 
 ## Acknowledgment comments
 
@@ -29,11 +29,11 @@ When an endpoint or factory intentionally diverges from a rule, the divergence i
 checker treats an acknowledged divergence as conforming; an _unacknowledged_ one
 is a warning that fails the build.
 
-| Comment                   | Applies to       | Meaning                                                                                                                       |
-| ------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `// sig-ok: <reason>`     | endpoint         | The factory dotPath intentionally diverges from the URL-derived path (e.g. an ergonomic method name, a hoisted host segment). |
-| `// schema-ok: <reason>`  | POST endpoint    | The POST has no zod request `.schema` because it has no JSON request body (body-less action, multipart upload, etc.).         |
-| `// factory-ok: <reason>` | provider factory | The factory intentionally deviates from the standard shape.                                                                   |
+| Comment                   | Applies to       | Meaning                                                                                                                                                                                                                                                    |
+| ------------------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `// sig-ok: <reason>`     | endpoint         | The factory dotPath intentionally diverges from the URL-derived path (e.g. an ergonomic method name, a hoisted host segment).                                                                                                                              |
+| `// schema-ok: <reason>`  | POST/PUT/PATCH   | The POST, PUT, or PATCH action has no request payload to validate (takes only URL path parameters and/or `AbortSignal`). Rejected if the endpoint takes a request or already exposes `.schema`; `{ schema: undefined }` does not satisfy the schema check. |
+| `// factory-ok: <reason>` | provider factory | The factory intentionally deviates from the standard shape.                                                                                                                                                                                                |
 
 The acknowledgment comment sits **above** the two-line URL/Docs comment, so the
 endpoint-comment checker still sees the URL/Docs lines immediately above the

@@ -36,6 +36,8 @@ import {
   FalKlingV4ReferenceToVideoResponse,
   FalKlingV4p5PreviewReferenceToVideoRequest,
   FalKlingV4p5PreviewReferenceToVideoResponse,
+  FalKlingV4p5PreviewTextToVideoRequest,
+  FalKlingV4p5PreviewTextToVideoResponse,
   FalKlingV4FlashImageToVideoRequest,
   FalKlingV4FlashImageToVideoResponse,
   FalKlingV4FlashTextToVideoRequest,
@@ -684,6 +686,7 @@ import {
   FalKlingV4VideoToVideoEditRequestSchema,
   FalKlingV4ReferenceToVideoRequestSchema,
   FalKlingV4p5PreviewReferenceToVideoRequestSchema,
+  FalKlingV4p5PreviewTextToVideoRequestSchema,
   FalKlingV4FlashImageToVideoRequestSchema,
   FalKlingV4FlashTextToVideoRequestSchema,
   FalKlingV4FlashReferenceToVideoRequestSchema,
@@ -5253,6 +5256,18 @@ export function createFal(opts: FalOptions): FalProvider {
     { base: runBaseURL }
   );
 
+  // POST https://fal.run/kling/v4.5-preview/text-to-video
+  // Docs: https://fal.ai/models/kling/v4.5-preview/text-to-video/api
+  const klingV4p5PreviewTextToVideo = jsonBody<
+    FalKlingV4p5PreviewTextToVideoRequest,
+    FalKlingV4p5PreviewTextToVideoResponse
+  >(
+    "POST",
+    "/kling/v4.5-preview/text-to-video",
+    FalKlingV4p5PreviewTextToVideoRequestSchema,
+    { base: runBaseURL }
+  );
+
   // POST https://fal.run/kling/v4/video-to-video/edit
   // Docs: https://fal.ai/models/kling/v4/video-to-video/edit/api
   const klingV4VideoToVideoEdit = jsonBody<
@@ -5415,6 +5430,9 @@ export function createFal(opts: FalOptions): FalProvider {
         // POST https://fal.run/kling/v4.5-preview/reference-to-video
         // Docs: https://fal.ai/models/kling/v4.5-preview/reference-to-video/api
         referenceToVideo: klingV4p5PreviewReferenceToVideo,
+        // POST https://fal.run/kling/v4.5-preview/text-to-video
+        // Docs: https://fal.ai/models/kling/v4.5-preview/text-to-video/api
+        textToVideo: klingV4p5PreviewTextToVideo,
       },
     },
     heygen: {

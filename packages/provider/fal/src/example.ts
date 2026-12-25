@@ -2088,6 +2088,17 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "prohibitive",
     "runByDefault": false
   },
+  "POST kling.v4p5Preview.textToVideo": {
+    "source": "fal/kling-v4-5-preview-text-to-video",
+    "payload": {
+      "prompt": "A lighthouse beam sweeps across a calm sea at dusk, slow aerial push-in.",
+      "duration": 3,
+      "resolution": "480p",
+      "aspect_ratio": "16:9"
+    },
+    "tier": "prohibitive",
+    "runByDefault": false
+  },
   "POST klingVideo.o3.pro.imageToVideo": {
     "source": "fal/kling-video-o3-pro-image-to-video",
     "payload": {

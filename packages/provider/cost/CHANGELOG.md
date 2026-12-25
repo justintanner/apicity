@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price fal `kling/v4.5-preview/text-to-video` (`POST kling.v4p5Preview.textToVideo`, slug `kling4p5`, display `"Kling 4.5 Preview"`) from the model card and pricing API read 2026-12-25: $0.066/s at `480p` (Draft Mode) and $0.246/s at `1080p` (default), with `duration` as on reference-to-video. The frontier registry maps the `t2v` #1 row to it beside MachGen. The recorded 3 s `480p` call billed `x-fal-billable-units: 0.8049`, $0.1980054, against an estimate of $0.198 (ac-p31ire).
+
 - Price WaveSpeed `google/lyria-4/music` (`POST api.v3.google.lyria4.music`, slug `lyria4`, display `Lyria 4`, tier `expensive`) at a flat $0.125 per song (`asOf: "2026-12-25"`), whatever its length, reference clip or output format. Record metered per-generation billing and map it to `Lyria 4` (#7) in the frontier `music-instrumental` registry. (ac-24vz3b)
 
 - ElevenLabs `scribe_v2`, `scribe_v2_medical` and `scribe_v3` on `POST v1.speechToText` now price keyterm prompting ($0.050 per audio hour) and transcript editing ($0.066 per audio hour, at least 10 s) on top of the $0.20 base, from the price page read 2026-12-24. More than 100 keyterms bill at least 20 s. Estimates for requests with `keyterms` rise from $0.20 to $0.25 per hour; they left the add-on out before. A recorded 5.95 s call with an edit metered 15.95 s, the clip plus the 10 s minimum (ac-cah6jl).

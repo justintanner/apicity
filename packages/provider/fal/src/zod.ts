@@ -20860,6 +20860,42 @@ export type FalKlingV4p5PreviewReferenceToVideoParsedRequest = z.output<
   typeof FalKlingV4p5PreviewReferenceToVideoRequestSchema
 >;
 
+// Pinned to the live queue OpenAPI read on 2026-12-25
+// (sha256 8d07058e2e07b367d485d403465316dad18914d890f6f948cb3f93597bfa886b).
+// Field order follows x-fal-order-properties. Free 422 probes on 2026-12-25
+// confirmed the required prompt (at most 52,000 characters, no minimum length,
+// and the weighted limit in its description), duration integer 3-45 or null,
+// and the resolution and aspect_ratio enums. Unlike reference-to-video,
+// aspect_ratio defaults to 16:9.
+// Docs: https://fal.ai/models/kling/v4.5-preview/text-to-video/api
+export const FalKlingV4p5PreviewTextToVideoRequestSchema = z.object({
+  prompt: z
+    .string()
+    .max(52000)
+    .describe(
+      "Text prompt. English characters / 52000 + other characters / 22000 must not exceed 1."
+    ),
+  duration: FalKlingV4p5PreviewReferenceToVideoRequestSchema.shape.duration,
+  resolution: FalKlingV4p5PreviewReferenceToVideoRequestSchema.shape.resolution,
+  aspect_ratio: z
+    .enum(["auto", "16:9", "9:16", "1:1", "4:3", "3:4", "21:9"])
+    .default("16:9")
+    .describe(
+      "Aspect ratio of the generated video. Use 'auto' to recognize the aspect ratio from the prompt (defaults to 16:9 if none is recognized)."
+    ),
+  enable_safety_checker:
+    FalKlingV4p5PreviewReferenceToVideoRequestSchema.shape
+      .enable_safety_checker,
+});
+export type FalKlingV4p5PreviewTextToVideoRequest = z.input<
+  typeof FalKlingV4p5PreviewTextToVideoRequestSchema
+>;
+export type FalKlingV4p5PreviewTextToVideoRequestInput =
+  FalKlingV4p5PreviewTextToVideoRequest;
+export type FalKlingV4p5PreviewTextToVideoParsedRequest = z.output<
+  typeof FalKlingV4p5PreviewTextToVideoRequestSchema
+>;
+
 const KlingV4FlashReferenceImageSchema =
   FalKlingV4ImageToVideoRequestSchema.shape.start_image_url.describe(
     "Reference image up to 30 MB, at least 300 px on both axes, with aspect ratio 0.4–2.5."
@@ -22630,6 +22666,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
   "kling/v4/reference-to-video": FalKlingV4ReferenceToVideoRequestSchema,
   "kling/v4.5-preview/reference-to-video":
     FalKlingV4p5PreviewReferenceToVideoRequestSchema,
+  "kling/v4.5-preview/text-to-video":
+    FalKlingV4p5PreviewTextToVideoRequestSchema,
   "kling/v4/long-image": FalKlingV4LongImageRequestSchema,
   "kling/v4/image-to-image": FalKlingV4ImageToImageRequestSchema,
   "kling/v4/text-to-image": FalKlingV4TextToImageRequestSchema,

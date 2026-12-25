@@ -12,6 +12,7 @@ import {
   photoBytes,
   photoDataUrl,
   photoPath,
+  photoUrl,
   sceneAmbientPrompt,
   sceneClipPrompt,
   scenePhotoPrompt,
@@ -151,6 +152,19 @@ describe("street-scene input photos", () => {
     expect(url.startsWith(prefix)).toBe(true);
     expect(sha256(Buffer.from(url.slice(prefix.length), "base64"))).toBe(
       STREET_PHOTOS.danang.sha256
+    );
+  });
+
+  it("pins each public URL to the commit that added the photo", () => {
+    for (const id of PHOTO_IDS) {
+      expect(STREET_PHOTOS[id].commit).toMatch(/^[0-9a-f]{40}$/);
+      expect(photoUrl(id)).toBe(
+        `https://raw.githubusercontent.com/justintanner/apicity/${STREET_PHOTOS[id].commit}/tests/fixtures/photos/${STREET_PHOTOS[id].file}`
+      );
+    }
+    // A recorded request body holds this exact string.
+    expect(photoUrl("danang")).toBe(
+      "https://raw.githubusercontent.com/justintanner/apicity/e7d427fbb854333f79f2c609674ce65646ee7f76/tests/fixtures/photos/danang.jpg"
     );
   });
 

@@ -29,6 +29,10 @@ Then add the photo to `STREET_PHOTOS` with its size and sha256, write its
 scene in `STREET_SCENES`, and look at the result at full size before it is
 committed.
 
+`commit` in that entry is the commit on `main` that added the file. `photoUrl`
+pins to it so that a recorded request body never changes, which means it is
+set in a second pull request, once the photo has landed.
+
 ## Blurred regions in this set
 
 | File                                   | Blurred                 | Rectangle           |

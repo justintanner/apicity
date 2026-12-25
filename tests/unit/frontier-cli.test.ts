@@ -88,7 +88,7 @@ describe("apicity frontier", () => {
       /^music-vocal\s+music-generation-vocal\s+AA-Music-Vocal v1\.1\s+2026-12-18\s+7\/10\s+elo$/m
     );
     expect(table).toMatch(
-      /^music-instrumental\s+music-generation-instrumental\s+AA-Music-Instrumental v1\.1\s+2026-12-24\s+8\/10\s+elo$/m
+      /^music-instrumental\s+music-generation-instrumental\s+AA-Music-Instrumental v1\.1\s+2026-12-24\s+9\/10\s+elo$/m
     );
     expect(table).not.toContain("present");
   });
@@ -1522,6 +1522,9 @@ describe("apicity frontier", () => {
       /^6\s+Lyria 3 Pro\s+1071\s+wavespeed\s+api\.v3\.google\.lyria3Pro\.music\s+-\s+0\.08 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
+      /^7\s+Lyria 4\s+1071\s+wavespeed\s+api\.v3\.google\.lyria4\.music\s+-\s+0\.125 USD\/generation\s+no$/m
+    );
+    expect(table).toMatch(
       /^8\s+Lyria 3\.5\s+1069\s+fal\s+google\.lyria3p5\s+-\s+0\.1 USD\/generation\s+no$/m
     );
     expect(table).toMatch(
@@ -1546,8 +1549,8 @@ describe("apicity frontier", () => {
       /^10\s+Eleven Music v2\s+1009\s+wavespeed\s+api\.v3\.elevenlabs\.musicV2\s+-\s+0\.75 USD\/generation\s+no$/m
     );
     expect(table).not.toContain("MiniMax Music 2.5+");
-    expect(table).toContain("not yet in apicity: Mureka V9.6, Lyria 4");
-    expect(table).not.toContain("not yet in apicity: Mureka V9.6, Lyria 4,");
+    expect(table).toContain("not yet in apicity: Mureka V9.6");
+    expect(table).not.toContain("not yet in apicity: Mureka V9.6,");
     expect(table).toContain(
       "Eleven Music: Set force_instrumental to true; without it the track may include vocals."
     );
@@ -1598,6 +1601,7 @@ describe("apicity frontier", () => {
       "Lyria 3 Pro",
       "Lyria 3 Pro",
       "Lyria 3 Pro",
+      "Lyria 4",
       "Lyria 3.5",
       "Lyria 3.5",
       "Eleven Music",
@@ -1673,7 +1677,16 @@ describe("apicity frontier", () => {
       note: "Optional reference image; ask for no vocals in the prompt (there is no instrumental switch). One track per run at a flat price.",
       price: { unit: "generations", min: 0.08, max: 0.08 },
     });
-    expect(envelope.data[10]).toMatchObject({
+    expect(envelope.data[9]).toMatchObject({
+      rank: 7,
+      model: "Lyria 4",
+      elo: 1071,
+      provider: "wavespeed",
+      dotPath: "api.v3.google.lyria4.music",
+      note: "Write 'Instrumental only, no vocals' in the prompt (1-20,000 characters; there is no instrumental switch); optional reference clip and mp3 or wav output. One song per run at a flat price.",
+      price: { unit: "generations", min: 0.125, max: 0.125 },
+    });
+    expect(envelope.data[11]).toMatchObject({
       rank: 8,
       model: "Lyria 3.5",
       elo: 1069,
@@ -1682,7 +1695,7 @@ describe("apicity frontier", () => {
       note: "Request instrumental music in the prompt (1-5,000 characters; there is no instrumental switch); optional reference image. One song per run at a flat price.",
       price: { unit: "generations", min: 0.1, max: 0.1 },
     });
-    expect(envelope.data[11]).toMatchObject({
+    expect(envelope.data[12]).toMatchObject({
       rank: 9,
       model: "Eleven Music",
       elo: 1017,
@@ -1690,7 +1703,7 @@ describe("apicity frontier", () => {
       dotPath: "v1.music",
       modelId: "music_v1",
     });
-    expect(envelope.data[12]).toMatchObject({
+    expect(envelope.data[13]).toMatchObject({
       rank: 9,
       model: "Eleven Music",
       elo: 1017,
@@ -1699,7 +1712,7 @@ describe("apicity frontier", () => {
       note: "Set force_instrumental to true; without it the track may include vocals. Billed per output minute, rounded up.",
       price: { unit: "generations", min: 0.6, max: 0.6 },
     });
-    expect(envelope.data[13]).toMatchObject({
+    expect(envelope.data[14]).toMatchObject({
       rank: 9,
       model: "Eleven Music",
       elo: 1017,
@@ -1708,7 +1721,7 @@ describe("apicity frontier", () => {
       note: "Leave force_instrumental at its default, true (setting it to false allows vocals); billed per second via music_length_ms (5,000-300,000 ms, default 10,000 ms).",
       price: { unit: "seconds", min: 0.01, max: 0.01 },
     });
-    expect(envelope.data[15]).toMatchObject({
+    expect(envelope.data[16]).toMatchObject({
       rank: 10,
       model: "Eleven Music v2",
       elo: 1009,
@@ -1717,7 +1730,7 @@ describe("apicity frontier", () => {
       note: "Set force_instrumental to true; without it the track may include vocals. Billed per output minute, rounded up.",
       price: { unit: "generations", min: 0.6, max: 0.6 },
     });
-    expect(envelope.data[16]).toMatchObject({
+    expect(envelope.data[17]).toMatchObject({
       rank: 10,
       model: "Eleven Music v2",
       elo: 1009,

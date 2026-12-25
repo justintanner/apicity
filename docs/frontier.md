@@ -682,7 +682,7 @@ prompt (there is no lyrics field). One track per run at a flat price.
 captured 2026-12-24. Ranks music generation models on tracks without vocals, by
 Elo from blind pairwise comparisons of two tracks generated from the same
 prompt, judged by validated private evaluators. Prices as of 2026-10-05,
-2026-12-11, 2026-12-14 and 2026-12-24.
+2026-12-11, 2026-12-14, 2026-12-24 and 2026-12-25.
 
 | Rank | Model           | Creator    | Elo  | Price                                                         | apicity endpoints                                                                                                                                                                                                                                  |
 | ---- | --------------- | ---------- | ---- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -692,7 +692,7 @@ prompt, judged by validated private evaluators. Prices as of 2026-10-05,
 | 4    | Mureka V9.5     | Mureka     | 1082 | dynamic, 0.225 USD/generation                                 | [fal `mureka.api.generate.instrumental`](../packages/provider/fal/README.md#mureka), [wavespeed `api.v3.murekaAi.murekaV9p5.generateBgm`](../packages/provider/wavespeed/README.md#murekaai)                                                       |
 | 5    | Mureka V9       | Mureka     | 1078 | dynamic, 0.07 USD/generation                                  | [fal `mureka.api.generate.instrumental`](../packages/provider/fal/README.md#mureka), [wavespeed `api.v3.murekaAi.murekaV9.generateBgm`](../packages/provider/wavespeed/README.md#murekaai)                                                         |
 | 6    | Lyria 3 Pro     | Google     | 1071 | 0.08 USD/generation, 0.08 USD/generation, 0.08 USD/generation | [fal `falAi.lyria3.pro`](../packages/provider/fal/README.md#falai), [google `lyria-3-pro-preview`](../packages/provider/google/README.md#projects), [wavespeed `api.v3.google.lyria3Pro.music`](../packages/provider/wavespeed/README.md#google)   |
-| 7    | Lyria 4         | Google     | 1071 | -                                                             | not yet in apicity                                                                                                                                                                                                                                 |
+| 7    | Lyria 4         | Google     | 1071 | 0.125 USD/generation                                          | [wavespeed `api.v3.google.lyria4.music`](../packages/provider/wavespeed/README.md#google)                                                                                                                                                          |
 | 8    | Lyria 3.5       | Google     | 1069 | 0.1 USD/generation, 0.1 USD/generation                        | [fal `google.lyria3p5`](../packages/provider/fal/README.md#google), [wavespeed `api.v3.google.lyria3p5.music`](../packages/provider/wavespeed/README.md#google)                                                                                    |
 | 9    | Eleven Music    | ElevenLabs | 1017 | 0.0025 USD/s, 0.6 USD/generation, 0.01 USD/s                  | [elevenlabs `music_v1`](../packages/provider/elevenlabs/README.md#music), [fal `falAi.elevenlabs.music`](../packages/provider/fal/README.md#falai), [wavespeed `api.v3.elevenlabs.music`](../packages/provider/wavespeed/README.md#elevenlabs)     |
 | 10   | Eleven Music v2 | ElevenLabs | 1009 | 0.0025 USD/s, 0.6 USD/generation, 0.75 USD/generation         | [elevenlabs `music_v2`](../packages/provider/elevenlabs/README.md#music), [fal `elevenlabs.music.v2`](../packages/provider/fal/README.md#elevenlabs), [wavespeed `api.v3.elevenlabs.musicV2`](../packages/provider/wavespeed/README.md#elevenlabs) |
@@ -718,6 +718,10 @@ no vocals in the prompt (there is no instrumental switch).
 
 Lyria 3 Pro: Optional reference image; ask for no vocals in the prompt (there is
 no instrumental switch). One track per run at a flat price.
+
+Lyria 4: Write 'Instrumental only, no vocals' in the prompt (1-20,000
+characters; there is no instrumental switch); optional reference clip and mp3 or
+wav output. One song per run at a flat price.
 
 Lyria 3.5: No instrumental switch: ask for no vocals in the prompt.
 

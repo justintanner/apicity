@@ -3406,6 +3406,24 @@ export const wavespeed: Record<string, ModelPricing> = {
     rates: { "": 0.1 },
     source: source("google/lyria-3.5/music", "2026-12-11"),
   },
+  // base_price 125000 micros, min_price 125000, discount_rate 100 on
+  // 2026-12-25 (model page). The page record is fixed-price (variable_price
+  // false, price_unit "run", no price_inputs), and llms.txt bills "$0.125 per
+  // generated song, whatever its length". Free quotes (POST
+  // /api/v3/model/price) read 2026-12-25 returned $0.125 for the recorded
+  // prompt, explicit mp3, wav, a reference clip (also with wav), 1- and
+  // 20,000-character prompts, and a prompt with lyrics and a duration hint,
+  // and also for bodies the schema refuses (output_format "ogg", a
+  // 20,001-character, empty or numeric prompt, an empty body, audio only) and
+  // unknown fields. One request returns one song.
+  "google/lyria-4/music": {
+    kind: "perUnit",
+    unit: "generations",
+    units: () => 1,
+    select: [],
+    rates: { "": 0.125 },
+    source: source("google/lyria-4/music", "2026-12-25"),
+  },
   // base_price 50000 micros, min_price 50000, discount_rate 100 on 2026-12-11
   // (survey catalog and quote) and 2026-12-13 (model page). The page hides the
   // formula behind formula_shape c398a17052eb5514 with variable_price true and

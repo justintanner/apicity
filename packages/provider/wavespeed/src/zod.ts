@@ -5402,6 +5402,37 @@ export const WaveSpeedGoogleLyria3p5MusicRequestSchema = z.object({
     ),
 });
 
+// google/lyria-4/music, from WaveSpeed's model schema
+// (GET /center/default/api/v1/model_schema/google/lyria-4/music, read
+// 2026-12-25): required `prompt` (1-20,000 characters), optional reference
+// `audio` and `output_format` (`mp3` or `wav`, default `mp3`), with
+// `additionalProperties: false`. The model page record is fixed-price
+// (base_price 125000 micros, `variable_price` false, no `price_inputs`), so
+// free /api/v3/model/price quotes returned $0.125 for every body tried,
+// including an empty one, a 20,001-character prompt and `output_format: "ogg"`,
+// and validate nothing.
+export const WaveSpeedGoogleLyria4MusicRequestSchema = z.object({
+  prompt: z
+    .string()
+    .min(1)
+    .max(20000)
+    .describe(
+      "Describe the song: genre, mood, tempo, instruments and vocal style. Add your own lyrics under a 'Lyrics:' header with section tags such as [Verse] and [Chorus], or timestamps such as [0:00 - 0:30]. Write 'Instrumental only, no vocals' for instrumental music; there is no lyrics field or instrumental switch. Length: 1-20,000 characters."
+    ),
+  audio: z
+    .string()
+    .optional()
+    .describe(
+      "Optional URL of an instrumental clip (WAV or MP3, at least 3 seconds, no singing, speech or humming) to build the song around or use as a style reference. It does not change the price."
+    ),
+  output_format: z
+    .enum(["mp3", "wav"])
+    .optional()
+    .describe(
+      "Output audio format: mp3 (48 kHz stereo, 192 kbps) or wav (48 kHz stereo, 16-bit). Default: mp3. It does not change the price."
+    ),
+});
+
 // The 30 prebuilt Gemini voices WaveSpeed lists for
 // google/gemini-3.8-flash/text-to-speech, for single-speaker `voice` and for
 // each dialogue speaker. Read from the published model schema on 2026-12-13.

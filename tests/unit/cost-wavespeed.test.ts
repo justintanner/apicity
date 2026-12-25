@@ -8644,3 +8644,75 @@ describe("WaveSpeed Muse Video 2 video-edit pricing", () => {
     expect(result.warnings[0]).toContain("inputDurationSeconds");
   });
 });
+
+describe("wavespeed google/lyria-4/music", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/google-lyria-4-music-2026-12-25.json",
+      "utf8"
+    )
+  ) as {
+    model: string;
+    page: Record<string, unknown> & { base_price: number };
+    llmsPricing: string;
+    quotes: {
+      case: string;
+      prompt?: string;
+      promptRepeat?: string;
+      promptCharacters?: number;
+      audio?: string;
+      output_format?: string;
+      price: number;
+      discounted_price: number;
+    }[];
+    unvalidated: { case: string; status: number; price: number }[];
+  };
+
+  it("prices one song at the page's flat base price", () => {
+    expect(evidence.page).toMatchObject({
+      base_price: 125000,
+      min_price: 125000,
+      discount_rate: 100,
+      variable_price: false,
+      price_unit: "run",
+      price_inputs: [],
+    });
+    expect(evidence.llmsPricing).toBe(
+      "**$0.125 per generated song**, whatever its length."
+    );
+    expect(PRICING.wavespeed[evidence.model]?.source).toEqual({
+      url: "https://wavespeed.ai/models/google/lyria-4/music",
+      asOf: "2026-12-25",
+    });
+  });
+
+  // Free quotes (POST /api/v3/model/price) read 2026-12-25, list price.
+  it.each(evidence.quotes)(
+    "matches the $price quote for $case",
+    ({
+      prompt,
+      promptRepeat,
+      promptCharacters,
+      audio,
+      output_format,
+      price,
+      discounted_price,
+    }) => {
+      const result = estimate(evidence.model, {
+        prompt: prompt ?? promptRepeat!.repeat(promptCharacters!),
+        ...(audio === undefined ? {} : { audio }),
+        ...(output_format === undefined ? {} : { output_format }),
+      });
+      expect(result.warnings).toEqual([]);
+      expect(result.usd).toBeCloseTo(price, 9);
+      expect(discounted_price).toBe(price);
+    }
+  );
+
+  it("quoted the flat price for bodies the schema refuses", () => {
+    expect(evidence.unvalidated).toHaveLength(9);
+    for (const item of evidence.unvalidated) {
+      expect(item, item.case).toMatchObject({ status: 200, price: 0.125 });
+    }
+  });
+});

@@ -3213,7 +3213,14 @@ export const FRONTIER = {
         creator: "Google",
         score: 1071,
         elo: 1071,
-        endpoints: [],
+        endpoints: [
+          {
+            provider: "wavespeed",
+            dotPath: "api.v3.google.lyria4.music",
+            pricingKey: "google/lyria-4/music",
+            note: "Write 'Instrumental only, no vocals' in the prompt (1-20,000 characters; there is no instrumental switch); optional reference clip and mp3 or wav output. One song per run at a flat price.",
+          },
+        ],
       },
       {
         rank: 8,

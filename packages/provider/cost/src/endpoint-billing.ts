@@ -7965,6 +7965,18 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
     "wavespeed",
     {
       kind: "metered",
+      unit: "generations",
+      source: {
+        url: "https://wavespeed.ai/models/google/lyria-4/music",
+        asOf: "2026-12-25",
+      },
+    },
+    ["POST api.v3.google.lyria4.music"]
+  ),
+  ...rows(
+    "wavespeed",
+    {
+      kind: "metered",
       unit: "characters",
       source: {
         url: "https://wavespeed.ai/models/google/gemini-3.8-flash/text-to-speech",

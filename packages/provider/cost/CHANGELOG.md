@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price WaveSpeed `google/lyria-4/music` (`POST api.v3.google.lyria4.music`, slug `lyria4`, display `Lyria 4`, tier `expensive`) at a flat $0.125 per song (`asOf: "2026-12-25"`), whatever its length, reference clip or output format. Record metered per-generation billing and map it to `Lyria 4` (#7) in the frontier `music-instrumental` registry. (ac-24vz3b)
+
 - ElevenLabs `scribe_v2`, `scribe_v2_medical` and `scribe_v3` on `POST v1.speechToText` now price keyterm prompting ($0.050 per audio hour) and transcript editing ($0.066 per audio hour, at least 10 s) on top of the $0.20 base, from the price page read 2026-12-24. More than 100 keyterms bill at least 20 s. Estimates for requests with `keyterms` rise from $0.20 to $0.25 per hour; they left the add-on out before. A recorded 5.95 s call with an edit metered 15.95 s, the clip plus the 10 s minimum (ac-cah6jl).
 
 - Price Google `lyria-3-pro-preview` (Vertex Interactions, `POST v1.projects.locations.global.interactions`) at a flat $0.08 per song (`asOf: "2026-12-24"`, slug `lyria3pro`, display `Lyria 3 Pro`), and map `google` under `Lyria 3 Pro` on `music-instrumental` (#6) and `music-vocal` (#9). The `ENDPOINT_BILLING` row for that call now says that Lyria 3 bills per song, not per token; its Omni token rates were read again on 2026-12-24 and are unchanged (ac-2hzgx7).

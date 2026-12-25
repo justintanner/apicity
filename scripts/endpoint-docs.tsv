@@ -2111,6 +2111,7 @@ wavespeed	api.v3.google.geminiOmni1p2Flash.videoEdit	POST	https://api.wavespeed.
 wavespeed	api.v3.google.geminiOmni1p2Flash.referenceToVideo	POST	https://api.wavespeed.ai/api/v3/google/gemini-omni-1.2-flash/reference-to-video	https://wavespeed.ai/models/google/gemini-omni-1.2-flash/reference-to-video
 wavespeed	api.v3.google.lyria3Pro.music	POST	https://api.wavespeed.ai/api/v3/google/lyria-3-pro/music	https://wavespeed.ai/models/google/lyria-3-pro/music
 wavespeed	api.v3.google.lyria3p5.music	POST	https://api.wavespeed.ai/api/v3/google/lyria-3.5/music	https://wavespeed.ai/models/google/lyria-3.5/music
+wavespeed	api.v3.google.lyria4.music	POST	https://api.wavespeed.ai/api/v3/google/lyria-4/music	https://wavespeed.ai/models/google/lyria-4/music
 wavespeed	api.v3.google.gemini3p8Flash.textToSpeech	POST	https://api.wavespeed.ai/api/v3/google/gemini-3.8-flash/text-to-speech	https://wavespeed.ai/models/google/gemini-3.8-flash/text-to-speech
 nunchux	v1.credits	GET	https://api.nunchux.com/v1/credits	https://docs.nunchux.ai/credits-pricing
 nunchux	v1.alibaba.tasks	GET	https://api.nunchux.com/v1/alibaba/tasks/{task_id}	https://docs.nunchux.ai/partner-models/wan

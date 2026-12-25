@@ -302,7 +302,7 @@ const MUSIC_INSTRUMENTAL_SEED: ReadonlyArray<
   [9, "Eleven Music", "ElevenLabs", 1017],
   [10, "Eleven Music v2", "ElevenLabs", 1009],
 ];
-const MUSIC_INSTRUMENTAL_UNMAPPED = ["Mureka V9.6", "Lyria 4"];
+const MUSIC_INSTRUMENTAL_UNMAPPED = ["Mureka V9.6"];
 
 const STT_SEED: ReadonlyArray<readonly [number, string, string, number]> = [
   [1, "Fun-Realtime-ASR-preview", "Alibaba", 1.67],
@@ -3431,6 +3431,40 @@ describe("frontier music snapshots", () => {
       },
     ]);
 
+    // WaveSpeed's Lyria 4 leaf takes a 1-20,000-character prompt, an optional
+    // reference clip and mp3 or wav output, at a flat $0.125 per run. Lyria 4
+    // is on the instrumental board only.
+    const wsLyria4 = "api.v3.google.lyria4.music";
+    expect(
+      Object.keys(
+        (zodToJsonSchema(
+          resolveEndpointFn(wavespeed, "POST", wsLyria4)?.schema as ZodType
+        ).properties ?? {}) as JsonSchema
+      )
+    ).toEqual(["prompt", "audio", "output_format"]);
+    expect(
+      wavespeedLeafComposesMusic(wavespeed, wsLyria4, "music-instrumental")
+    ).toBe(true);
+    const WS_LYRIA_4 = {
+      provider: "wavespeed",
+      dotPath: wsLyria4,
+      pricingKey: "google/lyria-4/music",
+    };
+    expect(frontierPrice(WS_LYRIA_4)).toEqual({
+      unit: "generations",
+      min: 0.125,
+      max: 0.125,
+      url: "https://wavespeed.ai/models/google/lyria-4/music",
+      asOf: "2026-12-25",
+    });
+    expect(instrumental.endpointMap["Lyria 4"]).toEqual([
+      {
+        ...WS_LYRIA_4,
+        note: "Write 'Instrumental only, no vocals' in the prompt (1-20,000 characters; there is no instrumental switch); optional reference clip and mp3 or wav output. One song per run at a flat price.",
+      },
+    ]);
+    expect(vocal.endpointMap).not.toHaveProperty(["Lyria 4"]);
+
     // google serves Lyria 3 Pro on its Interactions call as a modelId, at a
     // flat $0.08 per song.
     expect(GOOGLE_INTERACTION_MODELS).toContain("lyria-3-pro-preview");
@@ -4718,6 +4752,7 @@ describe("frontier generated registry", () => {
     expect(musicSection).not.toContain("fal `falAi.minimaxMusic.v2p5`");
     expect(musicSection).toContain("wavespeed `api.v3.google.lyria3Pro.music`");
     expect(musicSection).toContain("wavespeed `api.v3.google.lyria3p5.music`");
+    expect(musicSection).toContain("wavespeed `api.v3.google.lyria4.music`");
     expect(musicSection).toContain("wavespeed `api.v3.elevenlabs.musicV2`");
     expect(musicSection).toContain(
       "| 0.0025 USD/s, 0.6 USD/generation, 0.75 USD/generation "
@@ -5310,6 +5345,7 @@ describe("frontier metrics, scores and transport", () => {
       ],
       ["music-vocal", "wavespeed", "api.v3.google.lyria3p5.music", true],
       ["music-instrumental", "wavespeed", "api.v3.google.lyria3p5.music", true],
+      ["music-instrumental", "wavespeed", "api.v3.google.lyria4.music", true],
       ["music-vocal", "wavespeed", "api.v3.elevenlabs.musicV2", true],
       ["music-instrumental", "wavespeed", "api.v3.elevenlabs.musicV2", true],
       ["music-instrumental", "fal", "elevenlabs.music.v2p5", true],

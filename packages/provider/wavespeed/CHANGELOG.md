@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add `api.v3.google.lyria4.music` for Google Lyria 4 music generation, declaring the `api.v3.google.lyria4` namespace (`WaveSpeedGoogleLyria4Namespace`, `WaveSpeedGoogleLyria4MusicMethod`, `WaveSpeedGoogleLyria4MusicRequest`, `WaveSpeedGoogleLyria4MusicRequestSchema`): required `prompt` (1-20,000 characters), optional `audio` (URL of an instrumental WAV or MP3 clip of at least 3 seconds) and optional `output_format` (`mp3` or `wav`, default `mp3`). There is no lyrics field or instrumental switch: put lyrics under a `Lyrics:` header, or `Instrumental only, no vocals`, in the prompt. One request returns one song. (ac-24vz3b)
+
 - Add `api.v3.bytedance.seedance2p6Flash.textToVideo` (`WaveSpeedBytedanceSeedance2p6FlashTextToVideoMethod`, `WaveSpeedBytedanceSeedance2p6FlashTextToVideoRequest`, `WaveSpeedBytedanceSeedance2p6FlashTextToVideoRequestSchema`) for Seedance 2.6 Flash text-to-video. The schema follows WaveSpeed's published one, read 2026-12-23: required `prompt`; optional `reference_images`, `reference_videos`, `reference_audios`, `aspect_ratio`, `resolution`, `duration`, `generate_audio`, `output_format` (ac-0ooo7m).
 
 - Add `api.v3.bytedance.seedance2p6.textToVideo` (`WaveSpeedBytedanceSeedance2p6TextToVideoMethod`, `WaveSpeedBytedanceSeedance2p6TextToVideoRequest`, `WaveSpeedBytedanceSeedance2p6TextToVideoRequestSchema`) for Seedance 2.6 text-to-video. The schema follows WaveSpeed's published one, read 2026-12-23: required `prompt`; optional `reference_images`, `reference_videos`, `reference_audios`, `aspect_ratio`, `resolution`, `duration`, `generate_audio`, `output_format` (ac-jzm60t).

@@ -1151,9 +1151,11 @@ its CLI-only grant directory `$APICITY_PAYGATE_GRANT_DIR` /
 An OTP presented to a provider or CLI built without a secret is refused with
 `paygate-not-configured`, never silently dropped: whoever passes one believes a
 gate exists. Armed or not, `apicity describe` reports `paid: true` and
-`gated: true` for all 611 paid endpoints across `PAID_ENDPOINTS` (`gate: "sdk"`)
-and billed `endpointBilling` records (`gate: "cli"`). Unbilled endpoints
-(`free`, `followup`, `subscription`) stay ungated (`gate: "none"`).
+`gated: true` for all of `PAID_ENDPOINTS` (`gate: "sdk"`) and other billed
+`endpointBilling` records (`gate: "cli"`). KIE documents five voice and Omni
+operations as free. For these, `gateReason` explains why operator policy
+still gates task creation. Outside the registry, `free`, `followup` and
+`subscription` rows stay ungated (`gate: "none"`).
 
 ### Registry model
 
@@ -1487,10 +1489,10 @@ attempt.
 `APICITY_PAYGATE_SECRET_FILE`, calls without `--otp` go upstream directly on
 every row; an `--otp` on any paid row on such a host exits 4 `paygate` with
 `paygate-not-configured`. Naming a secret file arms the gate for every paid
-endpoint (`gated: true`, 611 of 1,950: 27 `gate: "sdk"` checked in `kie`/`xai`
-via `withPaidGate`, and 584 `gate: "cli"` checked in the CLI via
-`dispatchGated`). The CLI holds the secret to **verify** OTPs (it never mints);
-a refusal prints the full `--request-hash` mint command and `meta.requestHash`.
+endpoint (`gated: true`). The `kie` and `xai` SDKs check `gate: "sdk"` via
+`withPaidGate`. The CLI checks `gate: "cli"` via `dispatchGated`.
+The CLI uses the secret to **verify** OTPs. A refusal prints the full
+`--request-hash` mint command and `meta.requestHash`.
 To check what a `requestHash` covers, run the caller's command without `--otp`
 (no upstream call fires). Pass `--otp <token>` once minted; one OTP covers one
 endpoint and exact request until `--ttl` expires (`10m` default), and in the CLI

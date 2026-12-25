@@ -50,6 +50,8 @@ export interface CatalogEntry {
   gated: boolean;
   /** Where the gate is enforced (`"sdk"`, `"cli"`, or `"none"`). */
   gate: GateKind;
+  /** Why the SDK gates a call the provider documents as free. */
+  gateReason?: string;
   /** The kind of the reviewed billing record `@apicity/cost` holds. */
   billing: string;
   configured: boolean;
@@ -135,7 +137,11 @@ export async function loadCatalog(
       row.method,
       row.dotPath
     );
-    const billing = billingFor(row.provider, row.method, row.dotPath).kind;
+    const { kind: billing, reason } = billingFor(
+      row.provider,
+      row.method,
+      row.dotPath
+    );
     const paid = inRegistry || isBilledKind(billing);
     const gated = paid;
     const gate: GateKind = inRegistry ? "sdk" : paid ? "cli" : "none";
@@ -150,6 +156,7 @@ export async function loadCatalog(
       paid,
       gated,
       gate,
+      ...(inRegistry && billing === "free" ? { gateReason: reason } : {}),
       billing,
       configured,
     };

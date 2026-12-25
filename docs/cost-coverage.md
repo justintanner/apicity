@@ -105,9 +105,9 @@ The last three columns count metered rows only.
 
 - **KIE:** the docs call `api.v1.voice.validate`, `api.v1.voice.generate`,
   `api.v1.voice.regenerate`, `api.v1.omni.audio.create` and
-  `api.v1.omni.character.create` free, yet `PAID_ENDPOINTS` lists all five. They
-  are `free` here, and the billing registry needs a named exception or a change to
-  that list.
+  `api.v1.omni.character.create` free. Operator policy keeps these task-creating
+  calls in `PAID_ENDPOINTS`. The billing inventory test names all five
+  exceptions, and `apicity describe` explains the SDK gate in `gateReason`.
 - **ElevenLabs:** Studio conversions and Productions orders bill; agent calls,
   simulations, tests and re-analysis accrue. The bundled text-to-speech rates are
   stale: the card reads 0.08 and 0.04 USD per 1K characters, against 0.12 and 0.06

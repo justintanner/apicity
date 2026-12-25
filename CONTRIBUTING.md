@@ -6,7 +6,9 @@ development loop: the gates, the provider loop and the recording rules.
 ## Development
 
 - **Runtime** — Node 18+, Cloudflare Workers, Deno, Bun. ESM only. The CLI
-  itself requires Node.js 20 or newer (`@apicity/cli` `engines`).
+  itself requires Node.js 20 or newer (`@apicity/cli` `engines`). CI runs the
+  packed packages on each of them (`pnpm run check:runtimes`), and
+  [docs/runtimes.md](docs/runtimes.md#known-gaps) lists what does not work where.
 - **Build & test** — `pnpm install && pnpm run build && pnpm run test:run`.
   Integration tests record/replay via Polly.js (no keys needed for replay).
   A new test records with `pnpm run dev:record -- <file>`; replaying is

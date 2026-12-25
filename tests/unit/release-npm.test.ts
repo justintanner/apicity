@@ -56,6 +56,11 @@ import {
   versionUrl,
 } from "../../scripts/lib/release-npm.mjs";
 
+const PACKAGE_MANAGER = (
+  JSON.parse(readFileSync(path.join(repoRoot, "package.json"), "utf8")) as {
+    packageManager: string;
+  }
+).packageManager;
 const SHA = "0123456789abcdef0123456789abcdef01234567";
 const OTHER_SHA = "fedcba9876543210fedcba9876543210fedcba98";
 
@@ -624,6 +629,12 @@ function workspace(
       writeFileSync(full, content);
     }
   }
+  // Corepack looks upwards for a packageManager; without one it runs its cached
+  // default pnpm, which may not start under this Node.
+  writeFileSync(
+    path.join(root, "package.json"),
+    JSON.stringify({ private: true, packageManager: PACKAGE_MANAGER })
+  );
   writeFileSync(path.join(root, "stub-fetch.mjs"), STUB_SOURCE);
   return root;
 }

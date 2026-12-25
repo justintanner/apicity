@@ -775,6 +775,13 @@ describe("sub-step 6 workflow blocks", () => {
     );
   });
 
+  it("W6 prints its counts without the padding BSD wc adds", () => {
+    const bsdWc = `wc() { printf '%8s\\n' "$(command wc "$@")"; }`;
+    const result = run(`${bsdWc}\n${w(6)}`);
+    expect(result.status).toBe(0);
+    expect(result.stdout).toMatch(/^npm shows (\d+) of \1 packages at /m);
+  });
+
   it("W6 names a package npm does not show, after its bounded wait", () => {
     const result = run(w(6), { env: { MOCK_MISSING: "@apicity/quo" } });
     expect(result.status).toBe(1);

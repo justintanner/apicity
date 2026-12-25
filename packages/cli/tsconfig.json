@@ -1,13 +1,15 @@
 {
-  "extends": "../../tsconfig.base.json",
+  // Type-checks only; `pnpm run build` emits through tsconfig.build.json.
+  // The CLI imports @apicity/har, whose declarations exist only after that
+  // package builds, so this config resolves @apicity/* to source, as
+  // tests/tsconfig.json does. A new checkout type-checks without a build.
+  "extends": "./tsconfig.build.json",
   "compilerOptions": {
-    "outDir": "dist/build",
-    "rootDir": ".",
-    "declaration": true,
-    "declarationMap": true,
-    "sourceMap": true,
-    "module": "ESNext",
-    "moduleResolution": "Node"
-  },
-  "include": ["src/**/*.ts"]
+    "noEmit": true,
+    "rootDir": "../..",
+    "allowJs": true,
+    "paths": {
+      "@apicity/*": ["../provider/*/src"]
+    }
+  }
 }

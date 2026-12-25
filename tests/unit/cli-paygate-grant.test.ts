@@ -34,7 +34,9 @@ import {
 import type { InstantiatedProvider } from "../../packages/cli/src/providers";
 
 const SECRET = "grant-integration-test-secret";
-const CLI_PAYGATE_DIST = "packages/provider/cost/dist/src/paygate-cli.js";
+// Run from source: a new checkout has no dist/, and cost-paygate-cli.test.ts
+// may be building it at the same time (ac-avdkwk).
+const PAYGATE_CLI = "packages/provider/cost/src/paygate-cli.ts";
 
 const tempDirs: string[] = [];
 
@@ -75,7 +77,7 @@ function runPaygateCli(
   return new Promise((resolve, reject) => {
     execFile(
       process.execPath,
-      [CLI_PAYGATE_DIST, ...args],
+      ["--import", "tsx", PAYGATE_CLI, ...args],
       (err, stdout, stderr) => {
         if (err) {
           reject(new Error(`paygate-cli failed: ${stderr || err.message}`));

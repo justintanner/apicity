@@ -385,14 +385,14 @@ const seedreamV5p5OutputRates = {
 
 // WaveSpeed counts Unicode code points (runes) on `text` for both Eleven v4 and
 // Eleven v4 Turbo, as confirmed by free POST /api/v3/model/price quotes on
-// 2026-12-24: "😀" quoted 1 character ($0.00006 on Turbo, $0.00012 on v4) and
-// 5,000 emoji quoted $0.30 / $0.60. WaveSpeed refused 5,001 code points
+// 2026-12-25: "😀" quoted 1 character ($0.00006 on Turbo, $0.00012 on v4) and
+// 10,000 emoji quoted $0.60 / $1.20. WaveSpeed refused 10,001 code points
 // for both ASCII and emoji.
 const elevenV4Characters = (p: Record<string, unknown>): number | undefined => {
   const text = asString(p.text);
   if (text === undefined) return undefined;
   const count = Array.from(text).length;
-  return count >= 1 && count <= 5_000 ? count : undefined;
+  return count >= 1 && count <= 10_000 ? count : undefined;
 };
 
 // WaveSpeed counts Unicode code points (runes) on `text` (1–5,000) for HeyGen
@@ -3181,14 +3181,15 @@ export const wavespeed: Record<string, ModelPricing> = {
     },
   },
   // base_price 120000 micros ($0.12 per 1,000 characters, up from $0.08),
-  // discount_rate 100 on 2026-12-21 (scan catalog) and 2026-12-24 (model page).
+  // discount_rate 100 on 2026-12-21 (scan catalog) and 2026-12-25 (model page).
   // The page hides the formula behind the same formula_shape as Eleven v4 Turbo
   // (4aadf7631e4bee2f) with one price input, text, and llms.txt prices $0.12 per
   // 1,000 input characters, prorated by text length. Free quotes (POST
-  // /api/v3/model/price) on 2026-12-24 matched at 1, 2 (CJK), 1 (emoji code
-  // point), 6 ("Hello." = $0.00072), 10, 14 (with audio tag), 100, 1,000 and
-  // 5,000 characters ($0.60, ASCII and emoji); voice_id, stability and
-  // similarity add nothing; empty, missing and 5,001-character text refused.
+  // /api/v3/model/price) on 2026-12-25 matched at 1, 2 (CJK), 1 (emoji code
+  // point), 6 ("Hello." = $0.00072), 10, 14 (with audio tag), 100, 1,000,
+  // 5,000, 5,001 ($0.60012, no rounding up), 7,501 and 10,000 characters
+  // ($1.20, ASCII and emoji); voice_id, stability and similarity add nothing;
+  // empty, missing and 10,001-character text refused.
   "elevenlabs/eleven-v4": {
     kind: "perUnit",
     unit: "characters",
@@ -3198,14 +3199,15 @@ export const wavespeed: Record<string, ModelPricing> = {
     source: source("elevenlabs/eleven-v4", "2026-12-21"),
   },
   // base_price 60000 micros ($0.06 per 1,000 characters, up from $0.04),
-  // discount_rate 100 on 2026-12-21 (scan catalog) and 2026-12-24 (model page).
+  // discount_rate 100 on 2026-12-21 (scan catalog) and 2026-12-25 (model page).
   // The page hides the formula behind formula_shape 4aadf7631e4bee2f with one
   // price input, text, and llms.txt prices $0.06 per 1,000 input characters,
   // prorated by text length. Free quotes (POST /api/v3/model/price) on
-  // 2026-12-24 matched at 1, 2 (CJK), 1 (emoji code point), 6 ("Hello." =
-  // $0.00036), 10, 14 (with audio tag), 100, 1,000 and 5,000 characters ($0.30,
-  // ASCII and emoji); voice_id, stability and similarity add nothing; empty,
-  // missing and 5,001-character text refused.
+  // 2026-12-25 matched at 1, 2 (CJK), 1 (emoji code point), 6 ("Hello." =
+  // $0.00036), 10, 14 (with audio tag), 100, 1,000, 5,000, 5,001 ($0.30006, no
+  // rounding up), 7,501 and 10,000 characters ($0.60, ASCII and emoji);
+  // voice_id, stability and similarity add nothing; empty, missing and
+  // 10,001-character text refused.
   "elevenlabs/eleven-v4-turbo": {
     kind: "perUnit",
     unit: "characters",

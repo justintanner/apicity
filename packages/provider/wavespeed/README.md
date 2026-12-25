@@ -1170,7 +1170,7 @@ Source: [`packages/provider/wavespeed/src/wavespeed.ts`](src/wavespeed.ts)
 
 <code>POST https://api.wavespeed.ai/api/v3/elevenlabs/eleven-v4</code>
 
-Cost tier: <code>expensive</code>
+Cost tier: <code>prohibitive</code>
 
 [Upstream docs ↗](https://wavespeed.ai/models/elevenlabs/eleven-v4)
 

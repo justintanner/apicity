@@ -194,7 +194,7 @@ reference for protocol details.
 
 ## API Reference
 
-355 endpoints across 52 groups. Each method mirrors an upstream URL path.
+356 endpoints across 52 groups. Each method mirrors an upstream URL path.
 
 ### alibaba
 
@@ -3240,6 +3240,23 @@ Cost tier: <code>prohibitive</code>
 
 ```typescript
 const res = await fal.run.kling.v4p5Preview.referenceToVideo({ /* ... */ });
+```
+
+Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)
+
+</details>
+
+<details>
+<summary><code>POST</code> <b><code>fal.kling.v4p5Preview.textToVideo</code></b></summary>
+
+<code>POST https://fal.run/kling/v4.5-preview/text-to-video</code>
+
+Cost tier: <code>prohibitive</code>
+
+[Upstream docs ↗](https://fal.ai/models/kling/v4.5-preview/text-to-video/api)
+
+```typescript
+const res = await fal.run.kling.v4p5Preview.textToVideo({ /* ... */ });
 ```
 
 Source: [`packages/provider/fal/src/fal.ts`](src/fal.ts)

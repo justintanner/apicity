@@ -908,6 +908,11 @@ export const FRONTIER = {
         elo: 1269,
         endpoints: [
           {
+            provider: "fal",
+            dotPath: "kling.v4p5Preview.textToVideo",
+            pricingKey: "kling/v4.5-preview/text-to-video",
+          },
+          {
             provider: "machgen",
             dotPath: "api.v0.generate",
             modelId: "Kling-v4.5-preview",

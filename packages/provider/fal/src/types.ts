@@ -96,6 +96,9 @@ export type {
   FalKlingV4p5PreviewReferenceToVideoRequest,
   FalKlingV4p5PreviewReferenceToVideoRequestInput,
   FalKlingV4p5PreviewReferenceToVideoParsedRequest,
+  FalKlingV4p5PreviewTextToVideoRequest,
+  FalKlingV4p5PreviewTextToVideoRequestInput,
+  FalKlingV4p5PreviewTextToVideoParsedRequest,
   FalKlingV4FlashImageToVideoRequest,
   FalKlingV4FlashImageToVideoRequestInput,
   FalKlingV4FlashImageToVideoParsedRequest,
@@ -1121,6 +1124,7 @@ import type {
   FalKlingV4VideoToVideoEditRequest,
   FalKlingV4ReferenceToVideoRequest,
   FalKlingV4p5PreviewReferenceToVideoRequest,
+  FalKlingV4p5PreviewTextToVideoRequest,
   FalKlingV4FlashImageToVideoRequest,
   FalKlingV4FlashTextToVideoRequest,
   FalKlingV4FlashReferenceToVideoRequest,
@@ -9160,12 +9164,21 @@ export interface FalKlingV4p5PreviewReferenceToVideoResponse {
   draft_expires_at?: number | null;
 }
 
+export type FalKlingV4p5PreviewTextToVideoResponse =
+  FalKlingV4p5PreviewReferenceToVideoResponse;
+
 export interface FalRunKlingV4p5PreviewNamespace {
   referenceToVideo: ((
     params: FalKlingV4p5PreviewReferenceToVideoRequest,
     signal?: AbortSignal
   ) => Promise<FalKlingV4p5PreviewReferenceToVideoResponse>) & {
     schema: ApicitySchema<FalKlingV4p5PreviewReferenceToVideoRequest>;
+  };
+  textToVideo: ((
+    params: FalKlingV4p5PreviewTextToVideoRequest,
+    signal?: AbortSignal
+  ) => Promise<FalKlingV4p5PreviewTextToVideoResponse>) & {
+    schema: ApicitySchema<FalKlingV4p5PreviewTextToVideoRequest>;
   };
 }
 

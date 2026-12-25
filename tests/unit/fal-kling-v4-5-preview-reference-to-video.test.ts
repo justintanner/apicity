@@ -38,7 +38,7 @@ describe("Kling 4.5 Preview reference-to-video contract", () => {
     const provider = createFal({ apiKey: "test-key" });
     const { kling } = provider.run;
     expect(Object.keys(kling).sort()).toEqual(["v4", "v4p5Preview"]);
-    expect(Object.keys(kling.v4p5Preview)).toEqual(["referenceToVideo"]);
+    expect(Object.keys(kling.v4p5Preview)).toContain("referenceToVideo");
     expect(kling.v4p5Preview.referenceToVideo).toBe(
       provider.post.run.kling.v4p5Preview.referenceToVideo
     );

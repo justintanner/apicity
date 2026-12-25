@@ -54,6 +54,7 @@ export function createUserEndpoints(ctx: ElevenLabsContext) {
     { schema: undefined }
   );
 
+  // schema-ok: body-less POST (no request payload)
   // POST https://api.elevenlabs.io/v1/single-use-token/{tokenType}
   // Docs: https://elevenlabs.io/docs/api-reference/tokens/create
   const singleUseToken = Object.assign(

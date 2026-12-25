@@ -1,11 +1,15 @@
 import { describe, it, expect } from "vitest";
 
 import {
+  XaiBatchAddRequestsBodySchema,
+  XaiDocumentAddRequestSchema,
+  XaiFileUploadRequestSchema,
   XaiResponseRequestSchema,
   XaiVideoGenerateRequestSchema,
   collectXaiVideoReferenceIssues,
   type XaiVideoGenerateRequest,
 } from "../../packages/provider/xai/src/zod";
+import { createXai } from "../../packages/provider/xai/src/index";
 const LEGACY_MODELS = ["grok-imagine-video", "grok-imagine-video-2026-01-01"];
 const FRAME_MODELS = [
   undefined,
@@ -279,5 +283,76 @@ describe("XaiResponseRequestSchema search contract", () => {
 
       expect(result.success).toBe(false);
     });
+  });
+});
+
+describe("xAI file, batch request, and collection document schemas", () => {
+  it("attaches .schema on post.v1.files, post.v1.batches.requests, and post.managementApi.v1.collections.documents", () => {
+    const xai = createXai({ apiKey: "xai-test-key" });
+
+    expect(xai.post.v1.files.schema).toBe(XaiFileUploadRequestSchema);
+    expect(xai.post.v1.batches.requests.schema).toBe(
+      XaiBatchAddRequestsBodySchema
+    );
+    expect(xai.post.managementApi.v1.collections.documents.schema).toBe(
+      XaiDocumentAddRequestSchema
+    );
+  });
+
+  it("validates XaiFileUploadRequestSchema", () => {
+    const file = new Blob(["hello"], { type: "text/plain" });
+    expect(
+      XaiFileUploadRequestSchema.safeParse({
+        file,
+        filename: "doc.txt",
+        purpose: "batch",
+      }).success
+    ).toBe(true);
+    expect(
+      XaiFileUploadRequestSchema.safeParse({
+        file,
+        filename: "doc.txt",
+      }).success
+    ).toBe(true);
+    expect(
+      XaiFileUploadRequestSchema.safeParse({
+        file: "not-a-blob",
+        filename: "doc.txt",
+      }).success
+    ).toBe(false);
+    expect(
+      XaiFileUploadRequestSchema.safeParse({
+        file,
+        filename: "",
+      }).success
+    ).toBe(false);
+  });
+
+  it("validates XaiBatchAddRequestsBodySchema and XaiDocumentAddRequestSchema", () => {
+    expect(
+      XaiBatchAddRequestsBodySchema.safeParse({
+        batch_requests: [
+          {
+            batch_request_id: "req-1",
+            batch_request: {
+              chat_get_completion: { model: "grok-3", messages: [] },
+            },
+          },
+        ],
+      }).success
+    ).toBe(true);
+    expect(XaiBatchAddRequestsBodySchema.safeParse({}).success).toBe(false);
+
+    expect(XaiDocumentAddRequestSchema.safeParse({}).success).toBe(true);
+    expect(
+      XaiDocumentAddRequestSchema.safeParse({
+        team_id: "team-1",
+        fields: { category: "docs" },
+      }).success
+    ).toBe(true);
+    expect(
+      XaiDocumentAddRequestSchema.safeParse({ fields: { category: 123 } })
+        .success
+    ).toBe(false);
   });
 });

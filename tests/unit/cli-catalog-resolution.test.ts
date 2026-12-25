@@ -4,7 +4,10 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { loadCatalog } from "../../packages/cli/src/catalog";
-import { instantiateForIntrospection } from "../../packages/cli/src/discovery";
+import {
+  describeEndpoint,
+  instantiateForIntrospection,
+} from "../../packages/cli/src/discovery";
 import { callEndpoint } from "../../packages/cli/src/invoke";
 import {
   loadTsv,
@@ -30,6 +33,44 @@ import {
 // it (ac-chttrw: 31 rows failed before sending). An exception needs a reasoned
 // entry here and shows up in review.
 const UNRESOLVED_ALLOWLIST = new Map<string, string>();
+
+// Body-less POST, PUT, and PATCH endpoints that take only URL path parameters
+// and/or AbortSignal (no request payload to validate). Every other POST, PUT,
+// or PATCH catalog row MUST expose a runtime Zod `.schema`.
+const BODYLESS_WRITE_ENDPOINTS = new Set([
+  "anthropic POST v1.messages.batches.cancel",
+  "dropbox POST users.getCurrentAccount",
+  "elevenlabs POST v1.convai.agents.branches.rebase",
+  "elevenlabs POST v1.convai.batchCalling.cancel",
+  "elevenlabs POST v1.convai.batchCalling.retry",
+  "elevenlabs POST v1.convai.conversations.analysis",
+  "elevenlabs POST v1.convai.knowledgeBase.refresh",
+  "elevenlabs POST v1.productions.orders.submit",
+  "elevenlabs POST v1.singleUseToken",
+  "elevenlabs POST v1.studio.projects.chapters.convert",
+  "elevenlabs POST v1.studio.projects.convert",
+  "elevenlabs POST v1.studio.projects.snapshots.archive",
+  "elevenlabs POST v1.voices.pvc.samples.separateSpeakers",
+  "fireworks POST inference.v1.accounts.deployments.undelete",
+  "fireworks POST inference.v1.accounts.dpoJobs.resume",
+  "fireworks POST inference.v1.accounts.evaluators.validateUpload",
+  "fireworks POST inference.v1.accounts.reinforcementFineTuningJobs.resume",
+  "fireworks POST inference.v1.accounts.rlorTrainerJobs.resume",
+  "machgen POST api.v0.adapters.commit",
+  "openai POST v1.batches.cancel",
+  "openai POST v1.fineTuning.jobs.cancel",
+  "openai POST v1.fineTuning.jobs.pause",
+  "openai POST v1.fineTuning.jobs.resume",
+  "openai POST v1.responses.cancel",
+  "polymarket POST clob.auth.builderApiKey",
+  "polymarket POST clob.heartbeats",
+  "x POST v2.media.upload.finalize",
+  "xai PATCH managementApi.v1.collections.documents",
+  "xai POST v1.batches.cancel",
+  "xai POST v1.files.publicUrl.revoke",
+]);
+
+const WRITE_METHODS = new Set(["POST", "PUT", "PATCH"]);
 
 // The kie Suno tree is mounted at kie.suno, but its URLs (and so its dot paths)
 // do not name it. These are the rows only the sub-provider fallback reaches.
@@ -98,6 +139,126 @@ describe("catalog resolution", () => {
       SUNO_ROOT_ROWS.map((row) => `kie suno ${row}`).sort()
     );
   }, 60_000);
+
+  it("exposes a runtime .schema on every POST, PUT, and PATCH row except the body-less set", async () => {
+    const seenWriteRows = new Set<string>();
+    const missingSchema: string[] = [];
+    const invalidSchema: string[] = [];
+    const staleExemptions: string[] = [];
+
+    for (const row of await loadTsv()) {
+      if (!WRITE_METHODS.has(row.method)) continue;
+      const key = `${row.provider} ${row.method} ${row.dotPath}`;
+      seenWriteRows.add(key);
+
+      const fn = resolveEndpointFn(
+        (await instance(row.provider)) as Record<string, unknown>,
+        row.method,
+        row.dotPath
+      ) as EndpointFn | null;
+      expect(fn, key).toBeTypeOf("function");
+
+      const schema = fn?.schema as
+        | { safeParse?: (input: unknown) => unknown }
+        | undefined;
+      if (schema === undefined) {
+        if (!BODYLESS_WRITE_ENDPOINTS.has(key)) missingSchema.push(key);
+        continue;
+      }
+      if (typeof schema.safeParse !== "function") {
+        invalidSchema.push(key);
+      }
+      if (BODYLESS_WRITE_ENDPOINTS.has(key)) {
+        staleExemptions.push(key);
+      }
+    }
+
+    const unknownExemptions = [...BODYLESS_WRITE_ENDPOINTS].filter(
+      (key) => !seenWriteRows.has(key)
+    );
+
+    expect(missingSchema).toEqual([]);
+    expect(invalidSchema).toEqual([]);
+    expect(staleExemptions).toEqual([]);
+    expect(unknownExemptions).toEqual([]);
+  }, 60_000);
+
+  it("shows a JSON Schema in apicity describe for all six newly-schematized write endpoints", async () => {
+    const cases: Array<{
+      provider: string;
+      method: string;
+      dotPath: string;
+      expectedProperties: string[];
+      expectedRequired?: string[];
+    }> = [
+      {
+        provider: "xai",
+        method: "POST",
+        dotPath: "v1.batches.requests",
+        expectedProperties: ["batch_requests"],
+        expectedRequired: ["batch_requests"],
+      },
+      {
+        provider: "xai",
+        method: "POST",
+        dotPath: "managementApi.v1.collections.documents",
+        expectedProperties: ["team_id", "fields"],
+      },
+      {
+        provider: "xai",
+        method: "POST",
+        dotPath: "v1.files",
+        expectedProperties: ["file", "filename", "purpose"],
+        expectedRequired: ["file", "filename"],
+      },
+      {
+        provider: "fireworks",
+        method: "POST",
+        dotPath: "inference.v1.accounts.supervisedFineTuningJobs.resume",
+        expectedProperties: ["accountId", "jobId"],
+        expectedRequired: ["accountId", "jobId"],
+      },
+      {
+        provider: "polymarket",
+        method: "PUT",
+        dotPath: "clob.balanceAllowance",
+        expectedProperties: ["asset_type", "token_id", "signature_type"],
+        expectedRequired: ["asset_type"],
+      },
+      {
+        provider: "polymarket",
+        method: "POST",
+        dotPath: "clob.auth.apiKey",
+        expectedProperties: ["address", "signature", "timestamp", "nonce"],
+        expectedRequired: ["address", "signature", "timestamp"],
+      },
+    ];
+
+    for (const c of cases) {
+      const description = await describeEndpoint(c.provider, c.dotPath, {
+        method: c.method,
+        loadProvider: (name) =>
+          instance(name) as ReturnType<typeof instantiateForIntrospection>,
+      });
+      expect(
+        description.schema,
+        `${c.provider} ${c.method} ${c.dotPath}`
+      ).toMatchObject({ type: "object" });
+      const properties = (description.schema as Record<string, unknown>)
+        .properties as Record<string, unknown>;
+      for (const prop of c.expectedProperties) {
+        expect(
+          properties,
+          `${c.provider} ${c.method} ${c.dotPath} property ${prop}`
+        ).toHaveProperty(prop);
+      }
+      if (c.expectedRequired) {
+        expect(
+          (description.schema as Record<string, unknown>).required
+        ).toEqual(c.expectedRequired);
+      }
+    }
+  });
 
   it("refuses two sub-providers that serve one path, in either key order", () => {
     const first = Object.assign(async () => "a", {});

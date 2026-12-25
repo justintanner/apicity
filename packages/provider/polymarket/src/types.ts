@@ -989,8 +989,12 @@ export interface PolymarketClobAuthGetNamespace {
   };
 }
 
+export interface PolymarketClobAuthApiKeyPostMethod extends PolymarketClobL1AuthMethod<PolymarketClobApiKeyResponse> {
+  schema: z.ZodType<PolymarketClobL1Headers>;
+}
+
 export interface PolymarketClobAuthPostNamespace {
-  apiKey: PolymarketClobL1AuthMethod<PolymarketClobApiKeyResponse>;
+  apiKey: PolymarketClobAuthApiKeyPostMethod;
   builderApiKey(
     signal?: AbortSignal
   ): Promise<PolymarketClobBuilderApiKeyResponse>;
@@ -1098,6 +1102,7 @@ export interface PolymarketClobBalanceAllowancePutMethod {
     params: PolymarketClobBalanceAllowanceQuery,
     signal?: AbortSignal
   ): Promise<Record<string, unknown>>;
+  schema: z.ZodType<PolymarketClobBalanceAllowanceQuery>;
 }
 
 export interface PolymarketClobNotificationsMethod {

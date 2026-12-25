@@ -4,7 +4,7 @@
  * the enforced conventions in `check-endpoint-signatures.mjs`:
  *
  *   // sig-ok: <reason>     — dotPath intentionally diverges from the URL path
- *   // schema-ok: <reason>  — POST endpoint has no zod request schema
+ *   // schema-ok: <reason>  — body-less POST/PUT/PATCH has no request payload
  *
  * Idempotent — skips endpoints that already carry the matching acknowledgment.
  * Detection is shared with the checker, so applying this fixer makes the
@@ -15,8 +15,10 @@
  */
 import { loadProject, walkAllEndpoints } from "./lib/endpoint-walk.mjs";
 import {
+  SCHEMA_REQUIRED_METHODS,
   computeDrift,
   endpointHasSchema,
+  endpointTakesRequest,
   hasAckComment,
 } from "./lib/endpoint-convention.mjs";
 import fs from "node:fs";
@@ -38,17 +40,8 @@ function sigOkReason(provider) {
   }
 }
 
-function schemaOkReason(dotPath) {
-  const tail = dotPath.split(".").pop() ?? "";
-  if (
-    /^(cancel|pause|resume|undelete|revoke|finalize|delete|del)$/.test(tail)
-  ) {
-    return "body-less POST (no request payload)";
-  }
-  if (/file|upload|add|import/i.test(dotPath)) {
-    return "multipart/no-JSON-body upload (no request schema)";
-  }
-  return "no request body to validate";
+function schemaOkReason(method) {
+  return `body-less ${method} (no request payload)`;
 }
 
 async function main() {
@@ -68,11 +61,12 @@ async function main() {
       lines.push(`// sig-ok: ${sigOkReason(ep.provider)}`);
     }
     if (
-      ep.method === "POST" &&
+      SCHEMA_REQUIRED_METHODS.has(ep.method) &&
       !endpointHasSchema(ep) &&
+      !endpointTakesRequest(ep) &&
       !hasAckComment(anchor, "schema-ok")
     ) {
-      lines.push(`// schema-ok: ${schemaOkReason(ep.dotPath)}`);
+      lines.push(`// schema-ok: ${schemaOkReason(ep.method)}`);
     }
     if (!lines.length) continue;
 

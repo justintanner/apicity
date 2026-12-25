@@ -90,14 +90,17 @@ import {
   XaiChatRequestSchema,
   XaiImageGenerateRequestSchema,
   XaiImageEditRequestSchema,
+  XaiFileUploadRequestSchema,
   XaiFilePublicUrlRequestSchema,
   XaiVideoGenerateRequestSchema,
   XaiGrokImagineVideo15ImageToVideoRequestSchema,
   XaiVideoEditRequestSchema,
   XaiVideoExtendRequestSchema,
   XaiBatchCreateRequestSchema,
+  XaiBatchAddRequestsBodySchema,
   XaiCollectionCreateRequestSchema,
   XaiCollectionUpdateRequestSchema,
+  XaiDocumentAddRequestSchema,
   XaiDocumentSearchRequestSchema,
   XaiResponseRequestSchema,
   XaiResponseCompactRequestSchema,
@@ -613,16 +616,23 @@ export function createXai(opts: XaiOptions): XaiProvider {
           signal
         );
       },
-      // schema-ok: no request body to validate
       // POST https://api.x.ai/v1/batches/{batchId}/requests
       // Docs: https://docs.x.ai/docs/api-reference
-      requests: async function addRequests(
-        batchId: string,
-        req: XaiBatchAddRequestsBody,
-        signal?: AbortSignal
-      ): Promise<void> {
-        await makeRequest("POST", `/batches/${batchId}/requests`, req, signal);
-      },
+      requests: Object.assign(
+        async function addRequests(
+          batchId: string,
+          req: XaiBatchAddRequestsBody,
+          signal?: AbortSignal
+        ): Promise<void> {
+          await makeRequest(
+            "POST",
+            `/batches/${batchId}/requests`,
+            req,
+            signal
+          );
+        },
+        { schema: XaiBatchAddRequestsBodySchema }
+      ),
     }
   );
 
@@ -637,22 +647,24 @@ export function createXai(opts: XaiOptions): XaiProvider {
     },
     {
       schema: XaiCollectionCreateRequestSchema,
-      // schema-ok: no request body to validate
       // POST https://management-api.x.ai/v1/collections/{collectionId}/documents/{fileId}
       // Docs: https://docs.x.ai/docs/api-reference
-      documents: async function addDocument(
-        collectionId: string,
-        fileId: string,
-        req?: XaiDocumentAddRequest,
-        signal?: AbortSignal
-      ): Promise<void> {
-        await makeManagementRequest(
-          "POST",
-          `/collections/${collectionId}/documents/${fileId}`,
-          req ?? {},
-          signal
-        );
-      },
+      documents: Object.assign(
+        async function addDocument(
+          collectionId: string,
+          fileId: string,
+          req?: XaiDocumentAddRequest,
+          signal?: AbortSignal
+        ): Promise<void> {
+          await makeManagementRequest(
+            "POST",
+            `/collections/${collectionId}/documents/${fileId}`,
+            req ?? {},
+            signal
+          );
+        },
+        { schema: XaiDocumentAddRequestSchema }
+      ),
     }
   );
 
@@ -1240,7 +1252,6 @@ export function createXai(opts: XaiOptions): XaiProvider {
                 }
               ),
             },
-            // schema-ok: multipart/no-JSON-body upload (no request schema)
             // POST https://api.x.ai/v1/files
             // Docs: https://docs.x.ai/docs/api-reference
             files: Object.assign(
@@ -1261,6 +1272,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
                 );
               },
               {
+                schema: XaiFileUploadRequestSchema,
                 // POST https://api.x.ai/v1/files/{fileId}/public-url
                 // Docs: https://docs.x.ai/developers/files/public-urls
                 publicUrl: Object.assign(
@@ -1680,6 +1692,7 @@ export function createXai(opts: XaiOptions): XaiProvider {
           managementApi: {
             v1: {
               collections: {
+                // schema-ok: body-less PATCH (no request payload)
                 // PATCH https://management-api.x.ai/v1/collections/{collectionId}/documents/{fileId}
                 // Docs: https://docs.x.ai/docs/api-reference
                 documents: async function regenerateDocument(

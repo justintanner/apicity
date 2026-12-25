@@ -59,6 +59,9 @@ export type {
   FireworksSFTCreateRequest,
   FireworksSFTCreateRequestInput,
   FireworksSFTCreateParsedRequest,
+  FireworksSFTResumeRequest,
+  FireworksSFTResumeRequestInput,
+  FireworksSFTResumeParsedRequest,
   FireworksDpoJobCreateRequest,
   FireworksDpoJobCreateRequestInput,
   FireworksDpoJobCreateParsedRequest,
@@ -149,6 +152,7 @@ import type {
   FireworksValidateUploadRequest,
   FireworksBatchJobCreateRequest,
   FireworksSFTCreateRequest,
+  FireworksSFTResumeRequest,
   FireworksDpoJobCreateRequest,
   FireworksRFTCreateRequest,
   FireworksRlorTrainerJobCreateRequest,
@@ -661,11 +665,6 @@ export interface FireworksSFTGetRequest {
 }
 
 export interface FireworksSFTDeleteRequest {
-  accountId: string;
-  jobId: string;
-}
-
-export interface FireworksSFTResumeRequest {
   accountId: string;
   jobId: string;
 }
@@ -1377,6 +1376,7 @@ interface FireworksSFTResumeMethod {
     req: FireworksSFTResumeRequest,
     signal?: AbortSignal
   ): Promise<FireworksSFTJob>;
+  schema: z.ZodType;
 }
 
 interface FireworksSFTNamespace {
@@ -2804,10 +2804,7 @@ interface FireworksPostV1AccountsBatchInferenceJobsNamespace {
 
 interface FireworksPostV1AccountsSupervisedFineTuningJobsNamespace {
   create: FireworksSFTCreateMethod;
-  resume(
-    req: FireworksSFTResumeRequest,
-    signal?: AbortSignal
-  ): Promise<FireworksSFTJob>;
+  resume: FireworksSFTResumeMethod;
 }
 
 interface FireworksPostV1AccountsDpoJobsNamespace {

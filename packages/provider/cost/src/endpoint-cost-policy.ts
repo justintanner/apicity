@@ -769,9 +769,9 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
       method: "POST",
       dotPath: "api.v3.elevenlabs.elevenV4",
     },
-    tier: "expensive",
+    tier: "prohibitive",
     rationale:
-      "Text-to-speech lists at $0.120 per 1,000 characters ($0.00012–$0.600 across the 1–5,000 characters WaveSpeed accepts)",
+      "Text-to-speech lists at $0.120 per 1,000 characters ($0.00012–$1.200 across the 1–10,000 characters WaveSpeed accepts)",
   },
   {
     match: {
@@ -781,7 +781,7 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     },
     tier: "expensive",
     rationale:
-      "Text-to-speech lists at $0.060 per 1,000 characters ($0.00006–$0.300 across the 1–5,000 characters WaveSpeed accepts)",
+      "Text-to-speech lists at $0.060 per 1,000 characters ($0.00006–$0.600 across the 1–10,000 characters WaveSpeed accepts)",
   },
   {
     match: {

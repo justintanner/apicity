@@ -791,7 +791,7 @@ const EXAMPLES: Record<string, EndpointExample> = {
       "text": "Hello.",
       "voice_id": "Alicia"
     },
-    "tier": "expensive",
+    "tier": "prohibitive",
     "runByDefault": false
   },
   "POST api.v3.elevenlabs.elevenV4Turbo": {

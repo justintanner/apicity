@@ -4630,7 +4630,7 @@ describe("wavespeed elevenlabs/scribe-v3", () => {
 describe("wavespeed elevenlabs/eleven-v4", () => {
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/elevenlabs-eleven-v4-2026-12-24.json",
+      "tests/fixtures/wavespeed-evidence/elevenlabs-eleven-v4-2026-12-25.json",
       "utf8"
     )
   ) as {
@@ -4688,7 +4688,7 @@ describe("wavespeed elevenlabs/eleven-v4", () => {
         .map(([key]) => key)
     ).toEqual(catalog.required);
     expect(catalog.properties.text.minLength).toBe(1);
-    expect(catalog.properties.text.maxLength).toBe(5000);
+    expect(catalog.properties.text.maxLength).toBe(10000);
     expect(catalog.properties.voice_id.default).toBe("Alicia");
     expect(catalog.properties.stability).toMatchObject({
       minimum: 0,
@@ -4714,7 +4714,7 @@ describe("wavespeed elevenlabs/eleven-v4", () => {
   it("publishes the same request schema as Eleven v4 Turbo", () => {
     const turbo = JSON.parse(
       readFileSync(
-        "tests/fixtures/wavespeed-evidence/elevenlabs-eleven-v4-turbo-2026-12-24.json",
+        "tests/fixtures/wavespeed-evidence/elevenlabs-eleven-v4-turbo-2026-12-25.json",
         "utf8"
       )
     ) as { request_schema: unknown };
@@ -4729,12 +4729,11 @@ describe("wavespeed elevenlabs/eleven-v4", () => {
     expect(evidence.refused).toEqual([
       expect.objectContaining({ case: "empty text", status: 400 }),
       expect.objectContaining({ case: "missing text", status: 400 }),
-      expect.objectContaining({ case: "5001 ASCII characters", status: 400 }),
+      expect.objectContaining({ case: "10001 ASCII characters", status: 400 }),
       expect.objectContaining({
-        case: "5001 emoji code points",
+        case: "10001 emoji code points",
         status: 400,
       }),
-      expect.objectContaining({ case: "10000 ASCII characters", status: 400 }),
     ]);
     for (const item of evidence.refused) {
       const payload =
@@ -4761,14 +4760,17 @@ describe("wavespeed elevenlabs/eleven-v4", () => {
       ).toBe(true);
     }
     for (const character of ["a", "😀"]) {
-      expect(
-        schema.safeParse({
-          text: character.repeat(5000),
-          voice_id: "Alicia",
-          stability: 0,
-          similarity: 1,
-        }).success
-      ).toBe(true);
+      for (const length of [5001, 10000]) {
+        expect(
+          schema.safeParse({
+            text: character.repeat(length),
+            voice_id: "Alicia",
+            stability: 0,
+            similarity: 1,
+          }).success,
+          `${length} ${character}`
+        ).toBe(true);
+      }
     }
     expect(
       schema.safeParse({
@@ -4798,7 +4800,7 @@ describe("wavespeed elevenlabs/eleven-v4", () => {
 describe("wavespeed elevenlabs/eleven-v4-turbo", () => {
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/elevenlabs-eleven-v4-turbo-2026-12-24.json",
+      "tests/fixtures/wavespeed-evidence/elevenlabs-eleven-v4-turbo-2026-12-25.json",
       "utf8"
     )
   ) as {
@@ -4856,7 +4858,7 @@ describe("wavespeed elevenlabs/eleven-v4-turbo", () => {
         .map(([key]) => key)
     ).toEqual(catalog.required);
     expect(catalog.properties.text.minLength).toBe(1);
-    expect(catalog.properties.text.maxLength).toBe(5000);
+    expect(catalog.properties.text.maxLength).toBe(10000);
     expect(catalog.properties.voice_id.default).toBe("Alicia");
     expect(catalog.properties.stability).toMatchObject({
       minimum: 0,
@@ -4883,12 +4885,11 @@ describe("wavespeed elevenlabs/eleven-v4-turbo", () => {
     expect(evidence.refused).toEqual([
       expect.objectContaining({ case: "empty text", status: 400 }),
       expect.objectContaining({ case: "missing text", status: 400 }),
-      expect.objectContaining({ case: "5001 ASCII characters", status: 400 }),
+      expect.objectContaining({ case: "10001 ASCII characters", status: 400 }),
       expect.objectContaining({
-        case: "5001 emoji code points",
+        case: "10001 emoji code points",
         status: 400,
       }),
-      expect.objectContaining({ case: "10000 ASCII characters", status: 400 }),
     ]);
     for (const item of evidence.refused) {
       const payload =
@@ -4915,14 +4916,17 @@ describe("wavespeed elevenlabs/eleven-v4-turbo", () => {
       ).toBe(true);
     }
     for (const character of ["a", "😀"]) {
-      expect(
-        schema.safeParse({
-          text: character.repeat(5000),
-          voice_id: "Alicia",
-          stability: 0,
-          similarity: 1,
-        }).success
-      ).toBe(true);
+      for (const length of [5001, 10000]) {
+        expect(
+          schema.safeParse({
+            text: character.repeat(length),
+            voice_id: "Alicia",
+            stability: 0,
+            similarity: 1,
+          }).success,
+          `${length} ${character}`
+        ).toBe(true);
+      }
     }
     expect(
       schema.safeParse({

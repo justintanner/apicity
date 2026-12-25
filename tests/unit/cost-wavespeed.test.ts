@@ -2,7 +2,12 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
-import { computeEstimate, PRICING } from "@apicity/cost";
+import {
+  classifyCostUsd,
+  classifyEndpoint,
+  computeEstimate,
+  PRICING,
+} from "@apicity/cost";
 import type { CostHints } from "@apicity/cost";
 
 const estimate = (
@@ -2031,7 +2036,7 @@ describe("wavespeed google/nano-banana-3/upscale", () => {
 describe("wavespeed elevenlabs/eleven-v4", () => {
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/elevenlabs-eleven-v4-2026-12-24.json",
+      "tests/fixtures/wavespeed-evidence/elevenlabs-eleven-v4-2026-12-25.json",
       "utf8"
     )
   ) as {
@@ -2060,7 +2065,7 @@ describe("wavespeed elevenlabs/eleven-v4", () => {
     });
   });
 
-  // Free quotes (POST /api/v3/model/price) read 2026-12-24, list price.
+  // Free quotes (POST /api/v3/model/price) read 2026-12-25, list price.
   it.each(evidence.quotes)(
     "matches the $price quote for $characters character(s) with voice_id=$voice_id",
     ({ text, repeat, characters, price, discounted_price, ...rest }) => {
@@ -2088,13 +2093,27 @@ describe("wavespeed elevenlabs/eleven-v4", () => {
     expect(result.usd).toBeCloseTo(0.00072, 9);
   });
 
+  it("takes its cost tier from the longest text WaveSpeed accepts", () => {
+    const { usd } = estimate(evidence.model, {
+      text: "a".repeat(10000),
+      voice_id: "Alicia",
+    });
+    expect(usd).toBeCloseTo(1.2, 9);
+    expect(classifyCostUsd(usd)).toBe("prohibitive");
+    expect(
+      classifyEndpoint("wavespeed", "POST", "api.v3.elevenlabs.elevenV4")
+    ).toBe("prohibitive");
+  });
+
   it.each([
     ["missing text", { voice_id: "Alicia" }],
     ["empty text", { text: "", voice_id: "Alicia" }],
     ["non-string text", { text: 42, voice_id: "Alicia" }],
-    ["5001 ASCII chars", { text: "a".repeat(5001), voice_id: "Alicia" }],
-    ["5001 emoji code points", { text: "😀".repeat(5001), voice_id: "Alicia" }],
-    ["10000 ASCII chars", { text: "a".repeat(10000), voice_id: "Alicia" }],
+    ["10001 ASCII chars", { text: "a".repeat(10001), voice_id: "Alicia" }],
+    [
+      "10001 emoji code points",
+      { text: "😀".repeat(10001), voice_id: "Alicia" },
+    ],
   ])("fails closed on %s", (_label, payload) => {
     const result = estimate(evidence.model, payload);
     expect(result.warnings).toHaveLength(1);
@@ -2105,7 +2124,7 @@ describe("wavespeed elevenlabs/eleven-v4", () => {
 describe("wavespeed elevenlabs/eleven-v4-turbo", () => {
   const evidence = JSON.parse(
     readFileSync(
-      "tests/fixtures/wavespeed-evidence/elevenlabs-eleven-v4-turbo-2026-12-24.json",
+      "tests/fixtures/wavespeed-evidence/elevenlabs-eleven-v4-turbo-2026-12-25.json",
       "utf8"
     )
   ) as {
@@ -2134,7 +2153,7 @@ describe("wavespeed elevenlabs/eleven-v4-turbo", () => {
     });
   });
 
-  // Free quotes (POST /api/v3/model/price) read 2026-12-24, list price.
+  // Free quotes (POST /api/v3/model/price) read 2026-12-25, list price.
   it.each(evidence.quotes)(
     "matches the $price quote for $characters character(s) with voice_id=$voice_id",
     ({ text, repeat, characters, price, discounted_price, ...rest }) => {
@@ -2162,13 +2181,27 @@ describe("wavespeed elevenlabs/eleven-v4-turbo", () => {
     expect(result.usd).toBeCloseTo(0.00036, 9);
   });
 
+  it("takes its cost tier from the longest text WaveSpeed accepts", () => {
+    const { usd } = estimate(evidence.model, {
+      text: "a".repeat(10000),
+      voice_id: "Alicia",
+    });
+    expect(usd).toBeCloseTo(0.6, 9);
+    expect(classifyCostUsd(usd)).toBe("expensive");
+    expect(
+      classifyEndpoint("wavespeed", "POST", "api.v3.elevenlabs.elevenV4Turbo")
+    ).toBe("expensive");
+  });
+
   it.each([
     ["missing text", { voice_id: "Alicia" }],
     ["empty text", { text: "", voice_id: "Alicia" }],
     ["non-string text", { text: 42, voice_id: "Alicia" }],
-    ["5001 ASCII chars", { text: "a".repeat(5001), voice_id: "Alicia" }],
-    ["5001 emoji code points", { text: "😀".repeat(5001), voice_id: "Alicia" }],
-    ["10000 ASCII chars", { text: "a".repeat(10000), voice_id: "Alicia" }],
+    ["10001 ASCII chars", { text: "a".repeat(10001), voice_id: "Alicia" }],
+    [
+      "10001 emoji code points",
+      { text: "😀".repeat(10001), voice_id: "Alicia" },
+    ],
   ])("fails closed on %s", (_label, payload) => {
     const result = estimate(evidence.model, payload);
     expect(result.warnings).toHaveLength(1);

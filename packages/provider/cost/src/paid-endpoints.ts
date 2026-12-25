@@ -18,7 +18,7 @@ export interface PaidEndpointKey {
 }
 
 export interface PaidEndpointInfo {
-  /** Human-readable reason why this endpoint is paid. */
+  /** Human-readable reason why the SDK gates this endpoint. */
   reason: string;
   /** Optional estimator identifier for cost computation. */
   estimatorId?: string;
@@ -244,10 +244,9 @@ export const PAID_ENDPOINTS: readonly PaidEndpointEntry[] = [
       dotPath: "api.v1.voice.generate",
     },
     info: {
-      reason:
-        "Suno custom-voice generation task that incurs direct marginal compute cost",
+      reason: "Operator policy gates Suno custom-voice generation tasks",
       estimatorId: "kie-per-unit",
-      costNotes: "Billed per custom voice create",
+      costNotes: "KIE documents this call as free.",
     },
   },
   {
@@ -270,10 +269,9 @@ export const PAID_ENDPOINTS: readonly PaidEndpointEntry[] = [
       dotPath: "api.v1.voice.validate",
     },
     info: {
-      reason:
-        "Suno custom-voice validation-phrase task that incurs direct marginal compute cost",
+      reason: "Operator policy gates Suno validation phrase generation tasks",
       estimatorId: "kie-per-unit",
-      costNotes: "Billed per validation-phrase generation",
+      costNotes: "KIE documents this call as free.",
     },
   },
   {
@@ -283,10 +281,9 @@ export const PAID_ENDPOINTS: readonly PaidEndpointEntry[] = [
       dotPath: "api.v1.voice.regenerate",
     },
     info: {
-      reason:
-        "Suno custom-voice validation-phrase regenerate task that incurs direct marginal compute cost",
+      reason: "Operator policy gates Suno validation phrase regeneration tasks",
       estimatorId: "kie-per-unit",
-      costNotes: "Billed per validation-phrase regeneration",
+      costNotes: "KIE documents this call as free.",
     },
   },
   {
@@ -296,10 +293,9 @@ export const PAID_ENDPOINTS: readonly PaidEndpointEntry[] = [
       dotPath: "api.v1.omni.audio.create",
     },
     info: {
-      reason:
-        "Gemini Omni audio voice-preset creation that incurs direct marginal compute cost",
+      reason: "Operator policy gates Gemini Omni voice preset creation",
       estimatorId: "kie-per-unit",
-      costNotes: "Billed per omni audio voice create",
+      costNotes: "KIE documents this call as free.",
     },
   },
   {
@@ -309,10 +305,9 @@ export const PAID_ENDPOINTS: readonly PaidEndpointEntry[] = [
       dotPath: "api.v1.omni.character.create",
     },
     info: {
-      reason:
-        "Gemini Omni character creation that incurs direct marginal compute cost",
+      reason: "Operator policy gates Gemini Omni character creation",
       estimatorId: "kie-per-unit",
-      costNotes: "Billed per omni character create",
+      costNotes: "KIE documents this call as free.",
     },
   },
   {

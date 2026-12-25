@@ -179,6 +179,42 @@ describe("apicity providers", () => {
 });
 
 describe("apicity describe", () => {
+  it("explains the documented-free SDK gates in JSON and terminal output", async () => {
+    const catalog = await loadCatalog({ env: EMPTY_ENV });
+    // endpoint-billing.test.ts pins the exact five exceptions by name.
+    const exceptions = catalog.filter(
+      (row) => row.paid && row.billing === "free"
+    );
+    expect(exceptions).toHaveLength(5);
+    expect(catalog.filter((row) => row.gateReason !== undefined)).toEqual(
+      exceptions
+    );
+
+    for (const { provider, dotPath, method, gateReason } of exceptions) {
+      expect(gateReason, dotPath).toMatch(/free.*task.*SDK.*OTP.*armed/i);
+      const options = { env: EMPTY_ENV, method };
+      const json = capture();
+      await runDescribe(json.writer, provider, dotPath, {
+        ...options,
+        json: true,
+      });
+      expect(JSON.parse(json.out.join("\n")).data).toMatchObject({
+        paid: true,
+        billing: "free",
+        gated: true,
+        gate: "sdk",
+        gateReason,
+      });
+
+      const terminal = capture();
+      await runDescribe(terminal.writer, provider, dotPath, {
+        ...options,
+        stdoutIsTTY: true,
+      });
+      expect(terminal.out.join("\n")).toContain(`gateReason:    ${gateReason}`);
+    }
+  });
+
   it("answers the schema, call shape and paid flag for a paid endpoint", async () => {
     const description = await describeEndpoint(
       "kie",

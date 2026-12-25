@@ -445,24 +445,26 @@ prints one document.
 
 ## Paid endpoints
 
-Many endpoints cost money on the provider's side: the rows `apicity describe`
-marks paid (`paid: yes`, or `"paid": true` with `--json`), which is also the
-`paid` column of `apicity commands`. `paid` follows each endpoint's reviewed
-billing record, shown as `billing`: `metered`, `accrual` and `unpriced` (and any
-kind added later) read as paid; `free`, `followup` (a poll billed on its
-submit) and `subscription` do not. Whether or not this host gates them, `paid`
-is the cue to say a call bills before making it.
+In `apicity commands` and `apicity describe`, `billing` gives the reviewed
+billing kind. The CLI sets `paid` and `gated` for `metered`, `accrual`,
+`unpriced`, any unknown billing kind, and every entry in the SDK gate
+registry. Before calling a billed endpoint, explain the charge.
 
-Once the gate is armed, the CLI requires an OTP for **every** paid endpoint
-(`gated` equals `paid` on every row: 611 of 1,950). Unbilled rows (`gate:
-"none"`, 1,339 rows) stay ungated. The `gate` field tells where the gate runs:
+KIE documents five voice and Omni operations as free. For example, run
+`apicity describe kie api.v1.voice.validate --json`. Its `billing` is `"free"`
+and `paid` is `true` because the operator gates task creation. On these rows
+`gateReason` explains the approval requirement in both commands' JSON output
+and in the terminal view of `describe`. Explain the gate without announcing a
+charge.
 
-- `"sdk"` (27 rows in `PAID_ENDPOINTS` across `kie` and `xai`): checked by the
-  provider package itself in both direct SDK and CLI calls (`select(.gate ==
-"sdk")` lists this set).
-- `"cli"` (the other 584 paid rows): checked by the CLI before calling the
-  provider function, leaving direct SDK use outside the CLI unchanged.
-- `"none"` (1,339 rows): unbilled and ungated.
+The `gate` field shows where an armed host checks approval.
+
+- `"sdk"` requires a per-request OTP for entries in `PAID_ENDPOINTS`. Both
+  direct SDK and CLI calls go through the provider package's check.
+- `"cli"` checks other billed calls in the CLI before calling the provider
+  function. Direct SDK use stays unchanged.
+- `"none"` leaves `free`, `followup` and `subscription` rows outside the SDK
+  registry ungated.
 
 The pay gate is **opt-in**. With no `--paygate-secret-file` and no
 `APICITY_PAYGATE_SECRET_FILE`, calls without `--otp` go upstream directly on
@@ -518,9 +520,8 @@ adherence. See [@apicity/cost](../provider/cost) and
 
 On an armed host, the operator can alternatively mint a time-boxed **provider
 grant** (`1h` default, `24h` max) for any provider whose endpoints the CLI
-gates (`gate: "cli"`, 584 endpoints across 17 billed providers). The 27
-`gate: "sdk"` registry rows (`kie` and `xai`) never accept grants and still
-require an OTP per exact request.
+gates (`gate: "cli"`). The `gate: "sdk"` registry rows (`kie` and `xai`) never
+accept grants and still require an OTP per exact request.
 
 ```bash
 # Install @apicity/cost globally or invoke via npx (`@apicity/cli` does not place apicity-paygate on PATH):

@@ -20896,6 +20896,58 @@ export type FalKlingV4p5PreviewTextToVideoParsedRequest = z.output<
   typeof FalKlingV4p5PreviewTextToVideoRequestSchema
 >;
 
+// Pinned to the live queue OpenAPI read on 2026-12-25
+// (sha256 ebda9f54a53f115c8d6a584f8abf0eaabaee3433d9801462c8dc96679b1a1324).
+// Field order follows x-fal-order-properties. Free 422 probes on 2026-12-25
+// confirmed the prompt limits, the media URL rule on both images, duration
+// integer 3-45 or null, and the resolution enum. There is no aspect_ratio
+// field. The refinement restates the rule both descriptions publish: an end
+// image needs a prompt. The probes cannot reach it, since a body that fails
+// field validation is never checked against it. The model card animates "a
+// start frame, an end frame or both", but fal publishes no rule that refuses a
+// body with neither, so this schema accepts one.
+// Docs: https://fal.ai/models/kling/v4.5-preview/image-to-video/api
+export const FalKlingV4p5PreviewImageToVideoRequestSchema = z
+  .object({
+    prompt: z
+      .string()
+      .max(52000)
+      .nullable()
+      .optional()
+      .describe(
+        "Required when end_image_url is set, otherwise optional. Refer to the start image as @image_1 and the end image as @image_2. English characters / 52000 + other characters / 22000 must not exceed 1."
+      ),
+    start_image_url: KlingV4MediaUrlSchema.nullable()
+      .optional()
+      .describe(
+        "Image to use as the first frame of the video. At least 300 px per side, up to 30 MB, aspect ratio between 2:5 and 5:2. The output aspect ratio follows the start image, else the end image."
+      ),
+    end_image_url: KlingV4MediaUrlSchema.nullable()
+      .optional()
+      .describe(
+        "Image to use as the last frame of the video. Same limits as the start image. Requires a prompt."
+      ),
+    duration: FalKlingV4p5PreviewReferenceToVideoRequestSchema.shape.duration,
+    resolution:
+      FalKlingV4p5PreviewReferenceToVideoRequestSchema.shape.resolution,
+    enable_safety_checker:
+      FalKlingV4p5PreviewReferenceToVideoRequestSchema.shape
+        .enable_safety_checker,
+  })
+  .refine((v) => v.end_image_url == null || v.prompt != null, {
+    message:
+      "kling/v4.5-preview/image-to-video requires prompt when end_image_url is set",
+    path: ["prompt"],
+  });
+export type FalKlingV4p5PreviewImageToVideoRequest = z.input<
+  typeof FalKlingV4p5PreviewImageToVideoRequestSchema
+>;
+export type FalKlingV4p5PreviewImageToVideoRequestInput =
+  FalKlingV4p5PreviewImageToVideoRequest;
+export type FalKlingV4p5PreviewImageToVideoParsedRequest = z.output<
+  typeof FalKlingV4p5PreviewImageToVideoRequestSchema
+>;
+
 const KlingV4FlashReferenceImageSchema =
   FalKlingV4ImageToVideoRequestSchema.shape.start_image_url.describe(
     "Reference image up to 30 MB, at least 300 px on both axes, with aspect ratio 0.4–2.5."
@@ -22668,6 +22720,8 @@ export const FAL_ENDPOINT_REQUEST_SCHEMAS = {
     FalKlingV4p5PreviewReferenceToVideoRequestSchema,
   "kling/v4.5-preview/text-to-video":
     FalKlingV4p5PreviewTextToVideoRequestSchema,
+  "kling/v4.5-preview/image-to-video":
+    FalKlingV4p5PreviewImageToVideoRequestSchema,
   "kling/v4/long-image": FalKlingV4LongImageRequestSchema,
   "kling/v4/image-to-image": FalKlingV4ImageToImageRequestSchema,
   "kling/v4/text-to-image": FalKlingV4TextToImageRequestSchema,

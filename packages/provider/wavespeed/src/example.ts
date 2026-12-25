@@ -924,6 +924,14 @@ const EXAMPLES: Record<string, EndpointExample> = {
     "tier": "expensive",
     "runByDefault": false
   },
+  "POST api.v3.google.lyria4.music": {
+    "source": "wavespeed/google-lyria-4-music",
+    "payload": {
+      "prompt": "A gentle solo piano piece in a major key. Instrumental only, no vocals."
+    },
+    "tier": "expensive",
+    "runByDefault": false
+  },
   "POST api.v3.google.nanoBanana2p1.edit": {
     "source": "wavespeed/google-nano-banana-2-1-edit",
     "payload": {

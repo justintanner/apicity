@@ -98,6 +98,7 @@ import type {
   WaveSpeedGoogleNanoBanana3UpscaleRequest,
   WaveSpeedGoogleLyria3ProMusicRequest,
   WaveSpeedGoogleLyria3p5MusicRequest,
+  WaveSpeedGoogleLyria4MusicRequest,
   WaveSpeedGoogleGemini3p8FlashTextToSpeechRequest,
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequest,
   WaveSpeedHeygenVideo1p0ImageToVideoRequest,
@@ -260,6 +261,7 @@ import {
   WaveSpeedGoogleNanoBanana3UpscaleRequestSchema,
   WaveSpeedGoogleLyria3ProMusicRequestSchema,
   WaveSpeedGoogleLyria3p5MusicRequestSchema,
+  WaveSpeedGoogleLyria4MusicRequestSchema,
   WaveSpeedGoogleGemini3p8FlashTextToSpeechRequestSchema,
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema,
   WaveSpeedHeygenVideo1p0ImageToVideoRequestSchema,
@@ -2202,6 +2204,24 @@ export function createWaveSpeed(
                 );
               },
               { schema: WaveSpeedGoogleLyria3p5MusicRequestSchema }
+            ),
+          },
+          lyria4: {
+            // POST https://api.wavespeed.ai/api/v3/google/lyria-4/music
+            // Docs: https://wavespeed.ai/models/google/lyria-4/music
+            music: Object.assign(
+              async (
+                body: WaveSpeedGoogleLyria4MusicRequest,
+                signal?: AbortSignal
+              ) => {
+                return request<WaveSpeedPredictionResponse>(
+                  "POST",
+                  "/api/v3/google/lyria-4/music",
+                  body,
+                  signal
+                );
+              },
+              { schema: WaveSpeedGoogleLyria4MusicRequestSchema }
             ),
           },
           gemini3p8Flash: {

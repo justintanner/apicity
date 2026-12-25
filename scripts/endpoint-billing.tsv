@@ -2000,6 +2000,7 @@ wavespeed	api.v3.google.geminiOmni1p2Flash.textToVideo	POST	metered	seconds		htt
 wavespeed	api.v3.google.geminiOmni1p2Flash.videoEdit	POST	metered	seconds		https://wavespeed.ai/models/google/gemini-omni-1.2-flash/video-edit	2026-11-18
 wavespeed	api.v3.google.lyria3Pro.music	POST	metered	generations		https://wavespeed.ai/models/google/lyria-3-pro/music	2026-12-11
 wavespeed	api.v3.google.lyria3p5.music	POST	metered	generations		https://wavespeed.ai/models/google/lyria-3.5/music	2026-12-11
+wavespeed	api.v3.google.lyria4.music	POST	metered	generations		https://wavespeed.ai/models/google/lyria-4/music	2026-12-25
 wavespeed	api.v3.google.nanoBanana2p1.edit	POST	metered	images		https://wavespeed.ai/models/google/nano-banana-2.1/edit	2026-11-16
 wavespeed	api.v3.google.nanoBanana2p1.textToImage	POST	metered	images		https://wavespeed.ai/models/google/nano-banana-2.1/text-to-image	2026-11-16
 wavespeed	api.v3.google.nanoBanana3.edit	POST	metered	images		https://wavespeed.ai/models/google/nano-banana-3/edit	2026-12-13

@@ -1,0 +1,156 @@
+{
+  "asOf": "2026-12-25",
+  "model": "google/lyria-4/music",
+  "schemaUrl": "https://wavespeed.ai/center/default/api/v1/model_schema/google/lyria-4/music",
+  "request_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "audio": {
+        "description": "Optional instrumental clip (WAV or MP3, at least 3 seconds, no singing, speech or humming) to build the song around or use as a style reference.",
+        "type": "string",
+        "x-accept": "audio/*",
+        "x-ui-component": "uploader"
+      },
+      "output_format": {
+        "default": "mp3",
+        "description": "Output audio format: mp3 (48 kHz stereo, 192 kbps) or wav (48 kHz stereo, 16-bit).",
+        "enum": ["mp3", "wav"],
+        "type": "string",
+        "x-ui-component": "select"
+      },
+      "prompt": {
+        "description": "Describe the song: genre, mood, tempo, instruments and vocal style. Add your own lyrics under a 'Lyrics:' header with section tags such as [Verse] and [Chorus], or timestamps such as [0:00 - 0:30]. Write 'Instrumental only, no vocals' for an instrumental. Length: 1-20,000 characters.",
+        "maxLength": 20000,
+        "minLength": 1,
+        "type": "string",
+        "x-ui-component": "textarea"
+      }
+    },
+    "required": ["prompt"],
+    "type": "object",
+    "x-order-properties": ["prompt", "audio", "output_format"]
+  },
+  "pageUrl": "https://wavespeed.ai/models/google/lyria-4/music",
+  "page": {
+    "model_uuid": "google/lyria-4/music",
+    "base_price": 125000,
+    "min_price": 125000,
+    "discount_rate": 100,
+    "variable_price": false,
+    "price_unit": "run",
+    "price_inputs": []
+  },
+  "llmsPricing": "**$0.125 per generated song**, whatever its length.",
+  "quoteUrl": "https://api.wavespeed.ai/api/v3/model/price",
+  "currency": "USD",
+  "discount_rate": 100,
+  "quotes": [
+    {
+      "case": "recorded prompt",
+      "prompt": "A gentle solo piano piece in a major key. Instrumental only, no vocals.",
+      "price": 0.125,
+      "discounted_price": 0.125
+    },
+    {
+      "case": "short instrumental prompt",
+      "prompt": "Calm solo piano instrumental, no vocals",
+      "price": 0.125,
+      "discounted_price": 0.125
+    },
+    {
+      "case": "explicit mp3",
+      "prompt": "Calm solo piano instrumental, no vocals",
+      "output_format": "mp3",
+      "price": 0.125,
+      "discounted_price": 0.125
+    },
+    {
+      "case": "wav output",
+      "prompt": "Calm solo piano instrumental, no vocals",
+      "output_format": "wav",
+      "price": 0.125,
+      "discounted_price": 0.125
+    },
+    {
+      "case": "reference audio",
+      "prompt": "Calm solo piano instrumental, no vocals",
+      "audio": "https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3",
+      "price": 0.125,
+      "discounted_price": 0.125
+    },
+    {
+      "case": "reference audio with wav output",
+      "prompt": "Calm solo piano instrumental, no vocals",
+      "audio": "https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3",
+      "output_format": "wav",
+      "price": 0.125,
+      "discounted_price": 0.125
+    },
+    {
+      "case": "one-character prompt",
+      "prompt": "a",
+      "price": 0.125,
+      "discounted_price": 0.125
+    },
+    {
+      "case": "20000-character prompt",
+      "promptRepeat": "a",
+      "promptCharacters": 20000,
+      "price": 0.125,
+      "discounted_price": 0.125
+    },
+    {
+      "case": "prompt with lyrics and a duration hint",
+      "prompt": "Upbeat pop song, female vocals, about five minutes. Lyrics: [Verse] Morning light on the harbor wall",
+      "price": 0.125,
+      "discounted_price": 0.125
+    }
+  ],
+  "unvalidated": [
+    {
+      "case": "off-enum output_format ogg",
+      "status": 200,
+      "price": 0.125
+    },
+    {
+      "case": "20001-character prompt (over maxLength 20000)",
+      "status": 200,
+      "price": 0.125
+    },
+    {
+      "case": "empty prompt",
+      "status": 200,
+      "price": 0.125
+    },
+    {
+      "case": "empty body",
+      "status": 200,
+      "price": 0.125
+    },
+    {
+      "case": "numeric prompt",
+      "status": 200,
+      "price": 0.125
+    },
+    {
+      "case": "audio only",
+      "status": 200,
+      "price": 0.125
+    },
+    {
+      "case": "unreachable audio URL",
+      "status": 200,
+      "price": 0.125
+    },
+    {
+      "case": "unknown field image",
+      "status": 200,
+      "price": 0.125
+    },
+    {
+      "case": "unknown field duration",
+      "status": 200,
+      "price": 0.125
+    }
+  ]
+}

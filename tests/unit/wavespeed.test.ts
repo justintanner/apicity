@@ -48,6 +48,7 @@ import {
   WaveSpeedGoogleNanoBanana3UpscaleRequestSchema,
   WaveSpeedGoogleLyria3ProMusicRequestSchema,
   WaveSpeedGoogleLyria3p5MusicRequestSchema,
+  WaveSpeedGoogleLyria4MusicRequestSchema,
   WaveSpeedGoogleGemini3p8FlashTextToSpeechRequestSchema,
   WaveSpeedGoogleGemini3p8FlashVoiceSchema,
   WaveSpeedHeygenVideo1p0ReferenceToVideoRequestSchema,
@@ -11590,5 +11591,119 @@ describe("WaveSpeed Muse Video 2 video-edit", () => {
       "aspect_ratio"
     );
     expect(schema.parse(resolution?.inputs)).not.toHaveProperty("resolution");
+  });
+});
+
+describe("wavespeed google/lyria-4/music", () => {
+  const evidence = JSON.parse(
+    readFileSync(
+      "tests/fixtures/wavespeed-evidence/google-lyria-4-music-2026-12-25.json",
+      "utf8"
+    )
+  ) as {
+    request_schema: {
+      additionalProperties: boolean;
+      required: string[];
+      "x-order-properties": string[];
+      properties: {
+        prompt: { type: string; minLength: number; maxLength: number };
+        audio: { type: string; "x-accept": string };
+        output_format: { type: string; enum: string[]; default: string };
+      };
+    };
+    quotes: { case: string; audio?: string }[];
+    unvalidated: { case: string; status: number; price: number }[];
+  };
+  const catalog = evidence.request_schema;
+  const schema = WaveSpeedGoogleLyria4MusicRequestSchema;
+  const PAYLOAD = { prompt: "Calm solo piano instrumental, no vocals" };
+  const audio = evidence.quotes.find((quote) => quote.audio)?.audio;
+
+  it("declares api.v3.google.lyria4.music matching the published schema", async () => {
+    const { requests, fetch } = capture(() => jsonResponse(COMPLETED));
+    const wavespeed = createWaveSpeed({ apiKey: "ws-key", fetch });
+
+    expect(Object.keys(wavespeed.api.v3.google)).toEqual(
+      expect.arrayContaining(["lyria3Pro", "lyria3p5", "lyria4"])
+    );
+    expect(Object.keys(wavespeed.api.v3.google.lyria4)).toEqual(["music"]);
+    const music = wavespeed.api.v3.google.lyria4.music;
+    expect(music.schema).toBe(schema);
+    expect(catalog.additionalProperties).toBe(false);
+    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    expect(catalog.required).toEqual(["prompt"]);
+    expect(
+      Object.entries(schema.shape)
+        .filter(([, field]) => !field.safeParse(undefined).success)
+        .map(([key]) => key)
+    ).toEqual(catalog.required);
+    expect(catalog.properties.prompt).toMatchObject({
+      type: "string",
+      minLength: 1,
+      maxLength: 20000,
+    });
+    expect(z.toJSONSchema(schema.shape.prompt)).toMatchObject({
+      minLength: catalog.properties.prompt.minLength,
+      maxLength: catalog.properties.prompt.maxLength,
+    });
+    expect(catalog.properties.audio).toMatchObject({
+      type: "string",
+      "x-accept": "audio/*",
+    });
+    expect(z.toJSONSchema(schema.shape.output_format)).toMatchObject({
+      enum: catalog.properties.output_format.enum,
+    });
+    expect(catalog.properties.output_format.default).toBe("mp3");
+
+    await music(PAYLOAD);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].url).toBe(
+      "https://api.wavespeed.ai/api/v3/google/lyria-4/music"
+    );
+    expect(requests[0].init.method).toBe("POST");
+    expect(JSON.parse(String(requests[0].init.body))).toEqual(PAYLOAD);
+  });
+
+  it("refuses the bodies the free quote accepted, where it can", () => {
+    expect(evidence.unvalidated.map((item) => item.case)).toEqual([
+      "off-enum output_format ogg",
+      "20001-character prompt (over maxLength 20000)",
+      "empty prompt",
+      "empty body",
+      "numeric prompt",
+      "audio only",
+      "unreachable audio URL",
+      "unknown field image",
+      "unknown field duration",
+    ]);
+    expect(audio).toMatch(/^https:\/\//);
+    for (const [label, payload] of [
+      ["ogg output", { ...PAYLOAD, output_format: "ogg" }],
+      ["20001-character prompt", { prompt: "a".repeat(20001) }],
+      ["empty prompt", { prompt: "" }],
+      ["empty body", {}],
+      ["numeric prompt", { prompt: 42 }],
+      ["audio only", { audio }],
+      ["numeric audio", { ...PAYLOAD, audio: 42 }],
+    ] as const) {
+      expect(schema.safeParse(payload).success, label).toBe(false);
+    }
+    // Lyria 4 on WaveSpeed takes no image or duration: parsing strips them.
+    expect(
+      schema.parse({
+        ...PAYLOAD,
+        image: "https://example.invalid/none.jpg",
+        duration: 300,
+      })
+    ).toEqual(PAYLOAD);
+  });
+
+  it("accepts a reference clip, both formats and 1 to 20,000 characters", () => {
+    for (const output_format of catalog.properties.output_format.enum) {
+      const payload = { ...PAYLOAD, audio, output_format };
+      expect(schema.parse(payload), output_format).toEqual(payload);
+    }
+    expect(schema.safeParse({ prompt: "a" }).success).toBe(true);
+    expect(schema.safeParse({ prompt: "a".repeat(20000) }).success).toBe(true);
   });
 });

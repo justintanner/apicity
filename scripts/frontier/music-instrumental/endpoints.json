@@ -64,7 +64,14 @@
       "note": "Optional reference image; ask for no vocals in the prompt (there is no instrumental switch). One track per run at a flat price."
     }
   ],
-  "Lyria 4": [],
+  "Lyria 4": [
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.google.lyria4.music",
+      "pricingKey": "google/lyria-4/music",
+      "note": "Write 'Instrumental only, no vocals' in the prompt (1-20,000 characters; there is no instrumental switch); optional reference clip and mp3 or wav output. One song per run at a flat price."
+    }
+  ],
   "Lyria 3.5": [
     {
       "provider": "fal",

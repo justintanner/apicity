@@ -867,6 +867,16 @@ export const ENDPOINT_COST_POLICIES: readonly EndpointCostPolicy[] = [
     match: {
       provider: "wavespeed",
       method: "POST",
+      dotPath: "api.v3.google.lyria4.music",
+    },
+    tier: "expensive",
+    rationale:
+      "One song lists at a flat $0.125 per run, whatever its length; the optional reference clip and WAV output add nothing",
+  },
+  {
+    match: {
+      provider: "wavespeed",
+      method: "POST",
       dotPath: "api.v3.google.gemini3p8Flash.textToSpeech",
     },
     tier: "prohibitive",

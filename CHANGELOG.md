@@ -462,6 +462,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `@apicity/cost` refreshes eight frontier boards for December 24, 2026. Dreamina Seedance 2.6 ranks #2 on `i2v` and #3 on `t2v`, `v2v` and the derived `r2v` board. It maps to fal, KIE, MachGen and WaveSpeed on all four boards and to Nunchux on all except `v2v`. Muse Image 2 rises to #8 on `t2i`. Lightning V3.1 Pro (Oct 2026) returns at #9 on `tts`, Gemini Live 1 (High) enters at #3 on `s2s` and Lyria 4 enters at #7 on `music-instrumental`. These three audio models have no mapped endpoints (ac-idojbs).
+
 - **Breaking:** `@apicity/wavespeed` lowers the `text` limit for `api.v3.elevenlabs.elevenV4` and `elevenV4Turbo` from 10,000 to 5,000 characters. Above 5,000 code points, `@apicity/cost` returns zero USD with a warning. Split longer text into requests with `Array.from(text).length <= 5000` (ac-esvnmj).
 
 - **Breaking:** `@apicity/machgen` `MachGenGenerateRequestSchema` refuses more than 3 `src_video_urls` on image tasks (`T2I` and `I2I`) again, as 0.33.7 did. Releases 0.33.8 through 0.33.15 accepted more than 3 `src_video_urls` on image tasks (and unlisted speech aliases) because #1132 moved the 3-video cap into the schema refinement after the `T2I`/`I2I` early return. Every task now keeps the 3-video ceiling unless an `R2V` grid declares its own (such as Kling-v4's 5 and Seedance-2.6's 10); 3 or fewer `src_video_urls` on image tasks are unchanged. Migration: send at most 3 `src_video_urls` on image tasks (ac-62mx4i).

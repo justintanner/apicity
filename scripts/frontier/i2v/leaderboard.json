@@ -1,7 +1,7 @@
 {
   "leaderboardId": "AA-Video-I2V v2.1",
   "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
-  "capturedOn": "2026-12-23",
+  "capturedOn": "2026-12-24",
   "methodology": "Elo from blind comparisons by validated private evaluators.",
   "entries": [
     {
@@ -12,57 +12,57 @@
     },
     {
       "rank": 2,
+      "model": "Dreamina Seedance 2.6",
+      "creator": "ByteDance Seed",
+      "elo": 1217
+    },
+    {
+      "rank": 3,
       "model": "PixVerse V7",
       "creator": "PixVerse",
       "elo": 1186
     },
     {
-      "rank": 3,
+      "rank": 4,
       "model": "Muse Video 2 (720p)",
       "creator": "Meta",
       "elo": 1185
     },
     {
-      "rank": 4,
+      "rank": 5,
       "model": "HappyWan",
       "creator": "Alibaba",
       "elo": 1184
     },
     {
-      "rank": 5,
+      "rank": 6,
       "model": "Dreamina Seedance 2.5",
       "creator": "ByteDance Seed",
       "elo": 1158
     },
     {
-      "rank": 6,
+      "rank": 7,
       "model": "MAGI-2",
       "creator": "Sand.ai",
       "elo": 1156
     },
     {
-      "rank": 7,
+      "rank": 8,
       "model": "Bach 1.0 Pro",
       "creator": "Video Rebirth",
       "elo": 1150
     },
     {
-      "rank": 8,
+      "rank": 9,
       "model": "Utopai X",
       "creator": "Utopai Studios",
       "elo": 1149
     },
     {
-      "rank": 9,
+      "rank": 10,
       "model": "Dreamina Seedance 2.0",
       "creator": "ByteDance Seed",
       "elo": 1139
-    },
-    {
-      "rank": 10,
-      "model": "Boreal-H3",
-      "creator": "Creatify",
-      "elo": 1138
     }
   ]
 }

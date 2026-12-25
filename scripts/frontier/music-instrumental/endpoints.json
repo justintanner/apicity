@@ -64,6 +64,7 @@
       "note": "Optional reference image; ask for no vocals in the prompt (there is no instrumental switch). One track per run at a flat price."
     }
   ],
+  "Lyria 4": [],
   "Lyria 3.5": [
     {
       "provider": "fal",
@@ -119,6 +120,5 @@
       "pricingKey": "elevenlabs/music-v2",
       "note": "Set force_instrumental to true (WaveSpeed defaults it to false); music_length_ms is required (3,000-600,000 ms) and billed $0.75 per started minute."
     }
-  ],
-  "Stable Audio 3 Large": []
+  ]
 }

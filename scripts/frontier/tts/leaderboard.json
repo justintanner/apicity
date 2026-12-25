@@ -1,7 +1,7 @@
 {
   "leaderboardId": "AA-Speech-Arena Provider Voice",
   "sourceUrl": "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
-  "capturedOn": "2026-12-23",
+  "capturedOn": "2026-12-24",
   "methodology": "Ranks text-to-speech models using each provider's own voices, by Elo from blind pairwise user comparisons in the Speech Arena.",
   "entries": [
     {
@@ -54,15 +54,15 @@
     },
     {
       "rank": 9,
-      "model": "Sonic 3.6",
-      "creator": "Cartesia",
-      "elo": 1298
+      "model": "Lightning V3.1 Pro (Oct 2026)",
+      "creator": "Smallest.ai",
+      "elo": 1299
     },
     {
       "rank": 10,
-      "model": "Gemini 3.8 Flash TTS",
-      "creator": "Google",
-      "elo": 1289
+      "model": "Sonic 3.6",
+      "creator": "Cartesia",
+      "elo": 1298
     }
   ]
 }

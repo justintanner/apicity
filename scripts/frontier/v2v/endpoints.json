@@ -102,6 +102,28 @@
       "note": "WaveSpeed's Prime extend extends a source forward, backward or both ways by 2-45 s at 480p, 720p, 1080p or 4k, billing the output seconds (new seconds, plus the source for both) at the output rate and the source's rounded-up seconds at the lower input rate (60% up to 1080p, $0.31/s at 4k)."
     }
   ],
+  "Dreamina Seedance 2.6": [
+    {
+      "provider": "fal",
+      "dotPath": "bytedance.seedance2p6.referenceToVideo",
+      "pricingKey": "bytedance/seedance-2.6/reference-to-video"
+    },
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.bytedance.seedance2p6.videoEdit",
+      "pricingKey": "bytedance/seedance-2.6/video-edit"
+    },
+    {
+      "provider": "kie",
+      "dotPath": "api.v1.jobs.createTask",
+      "modelId": "bytedance/seedance-2-6"
+    },
+    {
+      "provider": "machgen",
+      "dotPath": "api.v0.generate",
+      "modelId": "Seedance-2.6"
+    }
+  ],
   "Wan 3.0": [
     {
       "provider": "wavespeed",
@@ -180,20 +202,6 @@
       "modelId": "gemini-omni-1.2-flash"
     }
   ],
-  "FLUX 3.1 (Quality)": [
-    {
-      "provider": "fal",
-      "dotPath": "blackforestlabs.flux3p1.referenceToVideo",
-      "pricingKey": "blackforestlabs/flux-3.1/reference-to-video",
-      "note": "Video editing is reference-to-video with the clip in video_urls; references are not billed. The model card offers 50% off until 2026-12-23 at 08:00 UTC, then 25% off until 2027-01-06 at 08:00 UTC."
-    },
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.blackForestLabs.flux3p1Video.videoEdit",
-      "pricingKey": "black-forest-labs/flux-3.1-video/video-edit",
-      "note": "WaveSpeed serves Quality and Fast on one endpoint. Omit mode or pass mode=\"quality\" for Quality. Bills input duration rounded up to whole seconds (5-20 s) by mode and resolution; optional reference images (up to 7) add no surcharge."
-    }
-  ],
   "Dreamina Seedance 2.5": [
     {
       "provider": "fal",
@@ -219,6 +227,20 @@
       "provider": "machgen",
       "dotPath": "api.v0.generate",
       "modelId": "Seedance-2.5"
+    }
+  ],
+  "FLUX 3.1 (Quality)": [
+    {
+      "provider": "fal",
+      "dotPath": "blackforestlabs.flux3p1.referenceToVideo",
+      "pricingKey": "blackforestlabs/flux-3.1/reference-to-video",
+      "note": "Video editing is reference-to-video with the clip in video_urls; references are not billed. The model card offers 50% off until 2026-12-23 at 08:00 UTC, then 25% off until 2027-01-06 at 08:00 UTC."
+    },
+    {
+      "provider": "wavespeed",
+      "dotPath": "api.v3.blackForestLabs.flux3p1Video.videoEdit",
+      "pricingKey": "black-forest-labs/flux-3.1-video/video-edit",
+      "note": "WaveSpeed serves Quality and Fast on one endpoint. Omit mode or pass mode=\"quality\" for Quality. Bills input duration rounded up to whole seconds (5-20 s) by mode and resolution; optional reference images (up to 7) add no surcharge."
     }
   ],
   "Hyperflow H3": [
@@ -250,19 +272,6 @@
       "provider": "google",
       "dotPath": "v1.projects.locations.global.interactions",
       "modelId": "gemini-omni-1.1-flash-preview"
-    }
-  ],
-  "MiniMax H3 (768p)": [
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.wavespeedAi.minimaxH3.videoEdit",
-      "pricingKey": "wavespeed-ai/minimax-h3/video-edit"
-    },
-    {
-      "provider": "machgen",
-      "dotPath": "api.v0.generate",
-      "modelId": "MiniMax-H3",
-      "note": "Video-to-video is task_type RECAST at 768p: it replaces a person, head, outfit, object or background in one source video, guided by one reference image."
     }
   ]
 }

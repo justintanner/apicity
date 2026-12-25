@@ -74,27 +74,6 @@
   "MOSS-TTS-2.0-Pro-Preview": [],
   "StepAudio 3 TTS": [],
   "Simba 3.5": [],
-  "Sonic 3.6": [],
-  "Gemini 3.8 Flash TTS": [
-    {
-      "provider": "fal",
-      "dotPath": "google.gemini3p8FlashTts",
-      "pricingKey": "google/gemini-3.8-flash-tts"
-    },
-    {
-      "provider": "kie",
-      "dotPath": "api.v1.jobs.createTask",
-      "modelId": "google/gemini-3-8-flash-tts"
-    },
-    {
-      "provider": "google",
-      "dotPath": "v1.projects.locations.global.publishers.google.models.generateContent",
-      "modelId": "gemini-3.8-flash-tts"
-    },
-    {
-      "provider": "wavespeed",
-      "dotPath": "api.v3.google.gemini3p8Flash.textToSpeech",
-      "pricingKey": "google/gemini-3.8-flash/text-to-speech"
-    }
-  ]
+  "Lightning V3.1 Pro (Oct 2026)": [],
+  "Sonic 3.6": []
 }

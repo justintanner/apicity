@@ -1,6 +1,7 @@
 {
   "Gemini Live Duplex 1 (Medium)": [],
   "Phonic 1.1 (High)": [],
+  "Gemini Live 1 (High)": [],
   "GPT-Live-1.2 (Astra, high)": [
     {
       "provider": "openai",
@@ -11,7 +12,6 @@
     }
   ],
   "Muse Realtime Voice": [],
-  "Gemini 4 Live (High)": [],
   "Grok Voice 3.0": [
     {
       "provider": "xai",

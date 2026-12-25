@@ -297,6 +297,7 @@ export function createDropbox(opts: DropboxOptions = {}): DropboxProvider {
     { schema: DropboxCheckUserRequestSchema }
   );
 
+  // schema-ok: body-less POST (no request payload)
   // sig-ok: intentional
   // POST https://api.dropboxapi.com/2/users/get_current_account
   // Docs: https://www.dropbox.com/developers/documentation/http/documentation#users-get_current_account

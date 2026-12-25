@@ -17,6 +17,13 @@ export interface PolymarketClobL1Headers {
   nonce?: string | number;
 }
 
+export const PolymarketClobL1HeadersSchema = z.object({
+  address: z.string().min(1),
+  signature: z.string().min(1),
+  timestamp: z.union([z.string().min(1), z.number()]),
+  nonce: z.union([z.string().min(1), z.number()]).optional(),
+});
+
 export interface PolymarketClobL2HeaderArgs {
   method: "GET" | "POST" | "PUT" | "DELETE";
   requestPath: string;

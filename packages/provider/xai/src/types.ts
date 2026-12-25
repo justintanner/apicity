@@ -36,6 +36,9 @@ export type {
   XaiVideoKeyframe,
   XaiVideoReferenceInput,
   XaiImagineStorageOptions,
+  XaiFileUploadRequest,
+  XaiFileUploadRequestInput,
+  XaiFileUploadParsedRequest,
   XaiFilePublicUrlRequest,
   XaiFilePublicUrlRequestInput,
   XaiFilePublicUrlParsedRequest,
@@ -1281,6 +1284,7 @@ import type {
   XaiChatRequest,
   XaiImageGenerateRequest,
   XaiImageEditRequest,
+  XaiFileUploadRequest,
   XaiFilePublicUrlRequest,
   XaiVideoGenerateRequest,
   XaiVideoEditRequest,
@@ -1386,6 +1390,7 @@ interface XaiPostFilesMethod {
     purpose?: string,
     signal?: AbortSignal
   ): Promise<XaiFileObject>;
+  schema: ApicitySchema<XaiFileUploadRequest>;
   publicUrl: XaiPostFilesPublicUrlMethod;
 }
 
@@ -1402,15 +1407,30 @@ interface XaiPostFilesPublicUrlMethod {
   ): Promise<XaiFilePublicUrlRevokeResponse>;
 }
 
-interface XaiPostBatchesMethod {
-  (req: XaiBatchCreateRequest, signal?: AbortSignal): Promise<XaiBatch>;
-  schema: ApicitySchema<XaiBatchCreateRequest>;
-  cancel(batchId: string, signal?: AbortSignal): Promise<XaiBatch>;
-  requests(
+interface XaiPostBatchesRequestsMethod {
+  (
     batchId: string,
     req: XaiBatchAddRequestsBody,
     signal?: AbortSignal
   ): Promise<void>;
+  schema: ApicitySchema<XaiBatchAddRequestsBody>;
+}
+
+interface XaiPostBatchesMethod {
+  (req: XaiBatchCreateRequest, signal?: AbortSignal): Promise<XaiBatch>;
+  schema: ApicitySchema<XaiBatchCreateRequest>;
+  cancel(batchId: string, signal?: AbortSignal): Promise<XaiBatch>;
+  requests: XaiPostBatchesRequestsMethod;
+}
+
+interface XaiPostCollectionsDocumentsMethod {
+  (
+    collectionId: string,
+    fileId: string,
+    req?: XaiDocumentAddRequest,
+    signal?: AbortSignal
+  ): Promise<void>;
+  schema: ApicitySchema<XaiDocumentAddRequest>;
 }
 
 interface XaiPostCollectionsMethod {
@@ -1419,12 +1439,7 @@ interface XaiPostCollectionsMethod {
     signal?: AbortSignal
   ): Promise<XaiCollection>;
   schema: ApicitySchema<XaiCollectionCreateRequest>;
-  documents(
-    collectionId: string,
-    fileId: string,
-    req?: XaiDocumentAddRequest,
-    signal?: AbortSignal
-  ): Promise<void>;
+  documents: XaiPostCollectionsDocumentsMethod;
 }
 
 interface XaiDocumentSearchMethod {

@@ -402,6 +402,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `@apicity/cli`: Gemini Interactions `steps[].content[]` media items (`{ type, mime_type, data }`) and ElevenLabs `audio_base64` (speech/dialogue with timestamps) and `previews[].audio_base_64` (voice design/remix) are now saved to the output directory instead of printed as base64 on stdout, reported with `<key>_savedTo`, `<key>_bytes` and `<saved: N bytes>`, using the stated media type or request `output_format` (and mapping `audio/mpeg` to `.mp3`) (ac-g8p4b0).
+
 - `@apicity/cli`: Gemini `inlineData` and OpenAI Images `b64_json` media is saved to the output directory instead of printed as base64 on stdout, and a Gemini `fileData.fileUri` link is downloaded. `flow2api` and `google` `generateContent` and the `openai`, `nunchux` and `xai` image calls now report `<key>_savedTo` (and `<key>_bytes` for base64) like every other media result (ac-1gbash).
 
 - **google**: Lyria 3 Pro (`lyria-3-pro-preview`, `music-instrumental` #6 and `music-vocal` #9 in the frontier registry) now returns its song on `v1.projects.locations.global.interactions`. The call sends `Api-Revision: 2026-05-20` for `lyria-*` models. Two earlier calls without the header returned a `completed` interaction with no `steps` and no audio. The likely reason is that Vertex then answers Lyria in its retired `outputs` schema, which the `v1` route does not return. Other models are sent no revision header, as before. `@apicity/cost` prices the model at $0.08 per song. A recorded call returned a 98 s, 192 kbps MP3 (ac-2hzgx7).

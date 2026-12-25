@@ -162,9 +162,11 @@ result carrying media URLs is returned with a sibling `<key>_savedTo` beside
 each one. The URL keys are `url`, `downloadUrl`, `download_url`, `audio_url`,
 `audioUrl`, `video_url`, `videoUrl`, `image_url`, `imageUrl`, `fileUrl`,
 `file_url`, `gcsUri` and Gemini's `fileData.fileUri`. Inline base64 media under
-`bytesBase64Encoded`, `b64_json` or Gemini's `inlineData.data` is saved too: the
-string becomes `<saved: N bytes>`, with `<key>_savedTo` and `<key>_bytes` beside
-it. A URL that answers with a web page is left as sent, with no sibling.
+`bytesBase64Encoded`, `b64_json`, Gemini's `inlineData.data`, Gemini
+Interactions `{ type, mime_type, data }` content items, and ElevenLabs'
+`audio_base64` and `audio_base_64` is saved too: the string becomes
+`<saved: N bytes>`, with `<key>_savedTo` and `<key>_bytes` beside it. A URL
+that answers with a web page is left as sent, with no sibling.
 An upload ticket, an object that also carries `upload_url` or
 `uploadUrl`, comes back untouched: nothing exists at its URLs until you PUT the
 bytes to its upload URL. So does an `endless` result, whose URLs are web pages.

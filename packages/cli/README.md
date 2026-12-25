@@ -398,16 +398,23 @@ are fetched from the GCS JSON media API (using `GOOGLE_OAUTH_TOKEN` as Bearer
 auth for `google` when set) and reported in `gcsUri_savedTo`.
 Inline base64 media is decoded and written to the output directory. The base64
 string becomes a compact `<saved: N bytes>` summary, with `<key>_savedTo` and
-`<key>_bytes` siblings. Three shapes are recognized:
+`<key>_bytes` siblings. Six shapes are recognized:
 
 - `bytesBase64Encoded` (Vertex AI, such as Veo videos), typed by the `mimeType`
   beside it.
-- `inlineData: { mimeType, data }` (Gemini images and speech), reported as
-  `data_savedTo` and `data_bytes` inside `inlineData`. A `data` key anywhere
-  else is left alone.
+- `inlineData: { mimeType, data }` (Gemini `generateContent` images and speech),
+  reported as `data_savedTo` and `data_bytes` inside `inlineData`.
+- `{ type, mime_type, data }` (Gemini Interactions `steps[].content[]` images,
+  videos and audio, when `type` is `image`, `video` or `audio` and `mime_type`
+  starts with `image/`, `video/` or `audio/`), reported as `data_savedTo` and
+  `data_bytes`. A `data` key anywhere else is left alone.
 - `b64_json` (OpenAI Images), typed by the response's `output_format`, else by
   the `mime_type` beside it, else by what the endpoint makes (PNG for an
   image).
+- `audio_base64` (ElevenLabs speech and dialogue with timestamps), typed by the
+  request's `output_format` (for example `pcm_16000` or `wav_44100`), else MP3.
+- `audio_base_64` (ElevenLabs voice design and remix previews), typed by the
+  `media_type` beside it.
 
 A URL that answers with a web page (`text/html`), such as a web-search
 citation, is left as sent: the transfer stops at the headers and nothing is

@@ -692,21 +692,50 @@ const HELPER_BASE_URLS = {
 };
 
 /**
- * Extract (method, path) from an async function body by scanning call
- * expressions. Returns the first confident match.
+ * Detect an endpoint function that overloads one parameter on `typeof x === "string"`
+ * (or `!== "string"`) to dispatch between a collection/create call and a by-id call.
+ *
+ * Returns `{ param, inverted, thenStatement }` when the guard sits directly in the
+ * function body, or `null` otherwise.
  */
-function extractMethodAndPath(fnNode, visited = new Set()) {
-  if (visited.has(fnNode)) return { method: null, path: null };
-  visited.add(fnNode);
-  if (fnNode.getKind() === SyntaxKind.CallExpression) {
-    const helper = extractEndpointFactoryCall(fnNode);
-    if (helper) return helper;
-  }
+function findStringOverloadGuard(fnNode) {
+  if (!fnNode.getParameters) return null;
   const body = fnNode.getBody?.();
-  if (!body) return { method: null, path: null };
+  if (!body || body.getKind() !== SyntaxKind.Block) return null;
+  const paramNames = new Set(fnNode.getParameters().map((p) => p.getName()));
+  for (const stmt of body.getStatements()) {
+    if (stmt.getKind() !== SyntaxKind.IfStatement) continue;
+    const cond = stmt.getExpression().getText().trim();
+    const eq = cond.match(/^typeof\s+(\w+)\s*===\s*["']string["']$/);
+    if (eq && paramNames.has(eq[1])) {
+      return {
+        param: eq[1],
+        inverted: false,
+        thenStatement: stmt.getThenStatement(),
+      };
+    }
+    const neq = cond.match(/^typeof\s+(\w+)\s*!==\s*["']string["']$/);
+    if (neq && paramNames.has(neq[1])) {
+      return {
+        param: neq[1],
+        inverted: true,
+        thenStatement: stmt.getThenStatement(),
+      };
+    }
+  }
+  return null;
+}
 
-  const calls = body.getDescendantsOfKind(SyntaxKind.CallExpression);
-  // First pass: known request helpers
+function isDescendantOf(node, ancestor) {
+  let cur = node;
+  while (cur) {
+    if (cur === ancestor) return true;
+    cur = cur.getParent?.();
+  }
+  return false;
+}
+
+function extractFirstRequestCall(calls) {
   for (const call of calls) {
     const expr = call.getExpression();
     const name = expr.getText();
@@ -791,6 +820,52 @@ function extractMethodAndPath(fnNode, visited = new Set()) {
         return { method: m, path: p, absolute: true };
       }
     }
+  }
+  return null;
+}
+
+/**
+ * Extract (method, path) from an async function body by scanning call
+ * expressions. Returns the first confident match. For overloaded endpoints
+ * that guard a by-id branch with `if (typeof x === "string")`, prefers the
+ * default (collection/create) branch and attaches `stringOverload`.
+ */
+function extractMethodAndPath(fnNode, visited = new Set()) {
+  if (visited.has(fnNode)) return { method: null, path: null };
+  visited.add(fnNode);
+  if (fnNode.getKind() === SyntaxKind.CallExpression) {
+    const helper = extractEndpointFactoryCall(fnNode);
+    if (helper) return helper;
+  }
+  const body = fnNode.getBody?.();
+  if (!body) return { method: null, path: null };
+
+  const calls = body.getDescendantsOfKind(SyntaxKind.CallExpression);
+  // First pass: known request helpers. When the function overloads a string ID
+  // parameter via `if (typeof x === "string")`, pick the default (collection /
+  // create) call as the endpoint's canonical URL and record the by-id overload.
+  const guard = findStringOverloadGuard(fnNode);
+  if (guard) {
+    const inThen = calls.filter((c) => isDescendantOf(c, guard.thenStatement));
+    const outsideThen = calls.filter(
+      (c) => !isDescendantOf(c, guard.thenStatement)
+    );
+    const defaultCalls = guard.inverted ? inThen : outsideThen;
+    const overloadCalls = guard.inverted ? outsideThen : inThen;
+    const defaultMatch = extractFirstRequestCall(defaultCalls);
+    const overloadMatch = extractFirstRequestCall(overloadCalls);
+    if (defaultMatch) {
+      return {
+        ...defaultMatch,
+        stringOverload: overloadMatch
+          ? { param: guard.param, path: overloadMatch.path }
+          : null,
+      };
+    }
+    if (overloadMatch) return overloadMatch;
+  } else {
+    const direct = extractFirstRequestCall(calls);
+    if (direct) return direct;
   }
 
   // Second pass: proxy calls — `return await someLocalFn(...)` where the
@@ -1275,6 +1350,7 @@ async function* walkAllEndpointsRaw(project, options = {}) {
             path: rawPath,
             absolute,
             baseOverride,
+            stringOverload,
           } = extractMethodAndPath(leafNode);
           const methodFromPath = methodFromPathStack(dotPath);
           const method =
@@ -1330,6 +1406,7 @@ async function* walkAllEndpointsRaw(project, options = {}) {
             method: method || null,
             path: pth || null,
             fullUrl,
+            stringOverload: stringOverload ?? null,
             propNode: dotPath[dotPath.length - 1]?.propNode ?? null,
             commentNode,
             leafNode,

@@ -410,7 +410,7 @@ export function createClobProvider(
   }
 
   // Legacy compatibility: current public market listings are documented on Gamma.
-  // GET https://clob.polymarket.com/markets/{paramsOrConditionIdOrSignal}
+  // GET https://clob.polymarket.com/markets{query}
   // Docs: https://docs.polymarket.com/api-spec/clob-openapi.yaml
   async function clobMarkets(
     paramsOrConditionIdOrSignal?:

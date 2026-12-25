@@ -402,6 +402,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `@apicity/cli`: Overloaded collection/by-id rows across `openai` (7), `polymarket` (6), and `xai` (9) no longer expose internal union parameter names (`idOrOpts`, `reqOrId`, `modelIdOrSignal`, `paramsOrIdOrSignal`, `paramsOrFileId`, `paramsOrFileIdOrSignal`, `paramsOrVoiceIdOrSignal`, `paramsOrConditionIdOrSignal`) in `fullUrl`, `pathParams`, or error hints. Each row now shows its collection/create URL (including `POST https://api.openai.com/v1/chat/completions`) and accepts a plain optional flag (`--id`, `--modelId`, `--fileId`, `--voiceId`, `--conditionId`) while preserving the old internal name as a hidden alias; endpoint comment lint and `gen:call-shapes:check` fail if an internal overload name reappears (ac-c9kqo6).
+
 - `@apicity/cli`: Gemini Interactions `steps[].content[]` media items (`{ type, mime_type, data }`) and ElevenLabs `audio_base64` (speech/dialogue with timestamps) and `previews[].audio_base_64` (voice design/remix) are now saved to the output directory instead of printed as base64 on stdout, reported with `<key>_savedTo`, `<key>_bytes` and `<saved: N bytes>`, using the stated media type or request `output_format` (and mapping `audio/mpeg` to `.mp3`) (ac-g8p4b0).
 
 - `@apicity/cli`: Gemini `inlineData` and OpenAI Images `b64_json` media is saved to the output directory instead of printed as base64 on stdout, and a Gemini `fileData.fileUri` link is downloaded. `flow2api` and `google` `generateContent` and the `openai`, `nunchux` and `xai` image calls now report `<key>_savedTo` (and `<key>_bytes` for base64) like every other media result (ac-1gbash).

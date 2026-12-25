@@ -402,6 +402,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **flow2api**: when Google Flow refuses a generation with `UNKNOWN_MODEL_KEY`, `Flow2ApiError` now has a `hint` that names the model, `thinkingLevel` and `imageSize` the request asked for (plus the aspect ratio and duration when set), on `generateContent`, `streamGenerateContent` and `v1.chat.completions`. `@apicity/cli` prints a provider error's own `hint` in its error envelope. The README and the `thinkingLevel` description record that `nano-banana-3` with `HIGH` at 4K and 16:9 was refused this way on 2026-12-25 (ac-9qevm0).
+
 - `@apicity/cli`: the finished files of a KIE task (`data.resultJson` and `data.response.resultUrls`) and of a WaveSpeed prediction (`data.outputs`) are now saved to the output directory. Before, the CLI printed their links and saved nothing. Each `<key>_savedTo` is a list of paths in the order of the links, and a link the answer repeats is fetched once (ac-24zt0r).
 
 - `@apicity/cli`: Gemini Interactions `steps[].content[]` media items (`{ type, mime_type, data }`) and ElevenLabs `audio_base64` (speech/dialogue with timestamps) and `previews[].audio_base_64` (voice design/remix) are now saved to the output directory instead of printed as base64 on stdout, reported with `<key>_savedTo`, `<key>_bytes` and `<saved: N bytes>`, using the stated media type or request `output_format` (and mapping `audio/mpeg` to `.mp3`) (ac-g8p4b0).

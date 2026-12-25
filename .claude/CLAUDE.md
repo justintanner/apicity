@@ -320,7 +320,9 @@ fewest recordings. An endpoint that fetches its inputs gets `photoUrl(id)` or
 bytes gets `photoDataUrl(id)` or `stillDataUrl(street)`. The first such
 recording,
 `tests/integration/wavespeed-google-nano-banana-3-edit-street-scene.test.ts`,
-is the one to copy for an image edit; it also makes the stills. Never edit a
+is the one to copy for an image edit; it also makes the stills.
+`tests/integration/wavespeed-kwaivgi-kling-v4-0-flash-image-to-video-street-still.test.ts`
+is the one to copy for a video from a still. Never edit a
 scene per model and never write a throwaway prompt
 (`"Give the cat a small red knitted scarf"`): a paid generation must return a
 picture or a clip worth keeping. Never add another person's photo; a new
@@ -331,6 +333,36 @@ is a new still (`tests/fixtures/stills/README.md`).
 `tests/fixtures/legacy/` holds the retired cat, man, charsheet, beach and
 studio images only for recordings whose replay matches on them; do not use it
 for new tests, and move a test to a street scene whenever you re-record it.
+
+**Thai TikTok footage for video inputs (operator, 2026-12-25).** Every new
+recording that feeds a video into a generation — video-to-video, a video edit,
+or reference-to-video with a video reference — takes real footage from Thai
+TikTok and remakes it: the man in the green shirt replaces the clip's one
+person, and the monitor lizards of his street still are in the background.
+Pick the post from Thailand's feed through apicity
+(`apicity omkar feed.explore --data '{"country":"TH","category":"<category>"}' --json`
+or `apicity omkar feed.trending --data '{"country":"TH"}' --json`) and take it
+only when one adult is the subject and the trim shows no other person's face;
+there is no child, school uniform, monk, temple, spirit house or royal image;
+nobody sings, talks to the camera or mouths words; it is not an ad, runs 5 s
+or longer and is close to 9:16; and no caption, sticker, watermark or number
+plate is on the picture. **No footage is committed**: a post is another
+creator's work. In a folder outside the repository, cut a silent,
+metadata-free 720x1280 trim with `tests/tiktok-clip-trim.sh` (at most 3 s
+where the endpoint limits a reference video), look at the sheet of frames it
+writes, put the trim on a temporary host with `tests/tiktok-clip-upload.ts`
+just before recording, and commit only where it came from, in
+`tests/tiktok-clip-helpers.ts`: the post, the creator and the pick in
+`TIKTOK_CLIPS`, and the trim, its sha256 and its link in `TIKTOK_TRIMS`. Build
+the prompt with `remakePrompt(clip, refs)` and send `stillUrl(street)` as the
+image, with `photoUrl("danang")` for his face where the endpoint takes a
+second one. Replay never fetches the link; a re-record cuts and uploads the
+trim again under a new entry. The recordings to copy are
+`tests/integration/wavespeed-kwaivgi-kling-v4-0-flash-video-edit-tiktok-remake.test.ts`
+(a video edit) and
+`tests/integration/wavespeed-google-gemini-omni-1-2-flash-reference-to-video-tiktok-remake.test.ts`
+(a video reference). `tests/unit/tiktok-clip-helpers.test.ts` keeps video
+files out of `tests/fixtures`.
 
 **Text-to-image (T2I) HAR prompts (operator, 2026-12-25).** Every new
 text-to-image HAR integration test draws a

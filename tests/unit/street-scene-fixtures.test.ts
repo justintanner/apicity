@@ -53,6 +53,10 @@ const PINNED_STILL_URL =
 const MODEL_TEST =
   "tests/integration/wavespeed-google-nano-banana-3-edit-street-scene.test.ts";
 
+/** The first video from a still: the one the rule tells a new one to copy. */
+const VIDEO_MODEL_TEST =
+  "tests/integration/wavespeed-kwaivgi-kling-v4-0-flash-image-to-video-street-still.test.ts";
+
 // JPEG markers a stripped baseline file may carry before its scan data.
 // APP1 (Exif, XMP), APP2 (ICC), APP13 (IPTC) and COM are deliberately absent.
 const JPEG_APP0 = 0xe0;
@@ -379,6 +383,13 @@ describe("street-scene rule in the instruction files", () => {
     expect(source).toContain("photoUrl(");
   });
 
+  it("names a video test that exists and starts from a still", () => {
+    const source = readFileSync(path.join(REPO_ROOT, VIDEO_MODEL_TEST), "utf8");
+    expect(source).toContain('from "../street-scene-helpers"');
+    expect(source).toContain("stillUrl(");
+    expect(source).toContain("stillClipPrompt(");
+  });
+
   it.each([".claude/CLAUDE.md", "AGENTS.md"])(
     "%s sends new recordings to the photos folder",
     (file) => {
@@ -400,6 +411,7 @@ describe("street-scene rule in the instruction files", () => {
       // The helpers the stills replaced.
       expect(text).not.toMatch(/sceneClipPrompt|sceneAmbientPrompt/);
       expect(text).toContain(`\`${MODEL_TEST}\``);
+      expect(text).toContain(`\`${VIDEO_MODEL_TEST}\``);
       expect(text).toContain("`tests/fixtures/legacy/`");
       expect(text).not.toContain("uses `tests/fixtures/cat1.jpg`");
     }

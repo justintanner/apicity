@@ -18,6 +18,8 @@ import path from "node:path";
 //     the two stills of STREET_FIRST_LAST_FRAMES, its prompt
 //   reference-to-video that takes images only
 //     the still, and danang for his face, stillClipPrompt with refs
+//   video edit, or reference-to-video that takes a video
+//     a Thai TikTok trim and the still: tests/tiktok-clip-helpers.ts
 //   portrait only (avatar, lip-sync)
 //     danang, PORTRAIT_CLIP_PROMPT
 //
@@ -43,7 +45,8 @@ import path from "node:path";
 // Never edit a scene per model. A model that names its inputs with a token
 // (for example `@Image1`) gets that token through `refs`. A recorded request
 // body holds the prompt, so a text that has a recording changes only together
-// with a re-record of every test that uses it. Every `still` has one.
+// with a re-record of every test that uses it. Every `still` has one, and a
+// `clip` has one as soon as a video recording uses its street.
 
 export type StreetPhotoRole = "person" | "street";
 
@@ -254,6 +257,9 @@ export interface StreetStill {
   readonly commit: string | null;
 }
 
+/** #1235, which added the eight stills. */
+const STILLS_COMMIT = "3523af7baf2a84e1c0d2ca32d0835fb9296e4733";
+
 /**
  * The picture `google/nano-banana-3/edit` made of each scene, 4:5 at 1k: the
  * first frame of a video recording for that street.
@@ -266,7 +272,7 @@ export const STREET_STILLS: Readonly<Record<StreetId, StreetStill>> = {
     bytes: 235165,
     sha256: "1b5bbf901e92207c583047f90600eb476f60014da484a1f1d2a602f1e4399532",
     recording: "wavespeed/google-nano-banana-3-edit-street-scene-soi-alley",
-    commit: null,
+    commit: STILLS_COMMIT,
   },
   soiWires: {
     file: "soi-wires.jpg",
@@ -275,7 +281,7 @@ export const STREET_STILLS: Readonly<Record<StreetId, StreetStill>> = {
     bytes: 232138,
     sha256: "2af2a3dc5ab12c4a9755e9c1081b8d9eb5435498b63507d1123a76b69acaf56b",
     recording: "wavespeed/google-nano-banana-3-edit-street-scene-soi-wires",
-    commit: null,
+    commit: STILLS_COMMIT,
   },
   soiPuddle: {
     file: "soi-puddle.jpg",
@@ -284,7 +290,7 @@ export const STREET_STILLS: Readonly<Record<StreetId, StreetStill>> = {
     bytes: 261483,
     sha256: "d97c54ece435152214e68d9aabf95cd6c801a38b36234428f81594ce3ec5ce50",
     recording: "wavespeed/google-nano-banana-3-edit-street-scene-soi-puddle",
-    commit: null,
+    commit: STILLS_COMMIT,
   },
   floodStreet: {
     file: "flood-street.jpg",
@@ -293,7 +299,7 @@ export const STREET_STILLS: Readonly<Record<StreetId, StreetStill>> = {
     bytes: 222746,
     sha256: "c3fd23f3c6a4b3a9c49822a39b9a72b4a29a73acfe71149388e046b50781a1f5",
     recording: "wavespeed/google-nano-banana-3-edit-street-scene",
-    commit: null,
+    commit: STILLS_COMMIT,
   },
   floodSoi: {
     file: "flood-soi.jpg",
@@ -302,7 +308,7 @@ export const STREET_STILLS: Readonly<Record<StreetId, StreetStill>> = {
     bytes: 269754,
     sha256: "721900cea54b0b4dc2dfeb6596523b5e29422a69bd4893a141acadb3dcd660f3",
     recording: "wavespeed/google-nano-banana-3-edit-street-scene-flood-soi",
-    commit: null,
+    commit: STILLS_COMMIT,
   },
   floodAlley: {
     file: "flood-alley.jpg",
@@ -311,7 +317,7 @@ export const STREET_STILLS: Readonly<Record<StreetId, StreetStill>> = {
     bytes: 239676,
     sha256: "a0db0bc2e555617a25614c41727b75b477cbe43823a8f80ffe4b4d877ccd779f",
     recording: "wavespeed/google-nano-banana-3-edit-street-scene-flood-alley",
-    commit: null,
+    commit: STILLS_COMMIT,
   },
   floodSukhumvit: {
     file: "flood-sukhumvit.jpg",
@@ -321,7 +327,7 @@ export const STREET_STILLS: Readonly<Record<StreetId, StreetStill>> = {
     sha256: "9c2b1ca5518fa87fc0e9027463580f05d2fb07077ad35b0b7695403871ca412f",
     recording:
       "wavespeed/google-nano-banana-3-edit-street-scene-flood-sukhumvit",
-    commit: null,
+    commit: STILLS_COMMIT,
   },
   motorbikeLane: {
     file: "motorbike-lane.jpg",
@@ -331,7 +337,7 @@ export const STREET_STILLS: Readonly<Record<StreetId, StreetStill>> = {
     sha256: "d9435b3a3dce5aaf3d77fe3fc0cb317da6b28d8d441884d51ac93bcd43545f0f",
     recording:
       "wavespeed/google-nano-banana-3-edit-street-scene-motorbike-lane",
-    commit: null,
+    commit: STILLS_COMMIT,
   },
 };
 

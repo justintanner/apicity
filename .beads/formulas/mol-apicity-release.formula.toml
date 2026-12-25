@@ -1231,7 +1231,7 @@ const names = dirs
 console.log(names.join("\n"));
 NODE
 ) || { echo "STOP: could not list the packages. stable is pushed at $release_sha." >&2; exit 3; }
-total=$(printf '%s\n' "$names" | wc -l)
+total=$(printf '%s\n' "$names" | wc -l | tr -d ' ')
 pending=$names
 if [ "${ONCE:-}" = 1 ]; then deadline=$SECONDS; else deadline=$((SECONDS + 420)); fi
 while :; do

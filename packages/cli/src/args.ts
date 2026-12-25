@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
-import type { CallShape } from "./call-shapes.js";
+import type { CallShape, CallShapeArgument } from "./call-shapes.js";
 import { CliError } from "./errors.js";
-import { errorMessage } from "./internal.js";
+import { errorMessage, isRecord } from "./internal.js";
 
 /**
  * Every flag the CLI itself owns, on any command.
@@ -154,6 +154,7 @@ type FlagBinding =
       legacy?: boolean;
     }
   | { kind: "field"; property: string; placeholder: string }
+  | { kind: "argument"; argument: CallShapeArgument }
   | { kind: "substituted"; placeholder: string };
 
 /**
@@ -185,8 +186,16 @@ export function parseEndpointFlags(
     const binding = bindings.get(name);
     if (!binding) {
       throw new CliError("usage", `unknown flag: ${name}`, {
-        hint: knownFlagsHint(bindings),
+        hint: knownFlagsHint(bindings, shape),
       });
+    }
+    if (binding.kind === "argument" && binding.argument.type !== "string") {
+      const { param, type } = binding.argument;
+      throw new CliError(
+        "usage",
+        `${name} is not a flag: ${param} is ${describeArgumentType(type)}`,
+        { hint: `pass "${param}" inside --data` }
+      );
     }
     if (binding.kind === "substituted") {
       throw new CliError(
@@ -211,7 +220,10 @@ export function parseEndpointFlags(
     }
 
     if (binding.kind === "positional") values.positional[binding.param] = value;
-    else values.fields[binding.property] = value;
+    else if (binding.kind === "field") values.fields[binding.property] = value;
+    // Keep the spelling until the flag has overridden the same key in
+    // --data. Normalization can then detect conflicting aliases across both.
+    else values.fields[name.slice(2)] = value;
   }
 
   requireAll(shape, values);
@@ -251,6 +263,14 @@ function flagBindings(shape?: CallShape): Map<string, FlagBinding> {
     };
     bindings.set(`--${field.placeholder}`, binding);
     bindings.set(`--${field.property}`, binding);
+  }
+
+  // A string argument is a flag like a request field: the value is the string
+  // as typed. Every other argument type needs JSON, so it is --data only.
+  for (const argument of shape.arguments ?? []) {
+    const binding: FlagBinding = { kind: "argument", argument };
+    bindings.set(`--${argument.param}`, binding);
+    if (argument.alias) bindings.set(`--${argument.alias}`, binding);
   }
 
   for (const placeholder of [...shape.injected, ...shape.derived]) {
@@ -305,22 +325,162 @@ export function requireRequestFields(
   }
 }
 
-function knownFlagsHint(bindings: Map<string, FlagBinding>): string {
+function knownFlagsHint(
+  bindings: Map<string, FlagBinding>,
+  shape?: CallShape
+): string {
   const callable = [...bindings.entries()]
     .filter(
       ([, binding]) =>
         binding.kind !== "substituted" &&
+        !(binding.kind === "argument" && binding.argument.type !== "string") &&
         !(binding.kind === "positional" && binding.legacy)
     )
     .map(([flag]) => flag);
   if (callable.length === 0) {
+    if (shape?.body === "none" && !shape.arguments)
+      return "this endpoint takes no parameter flags or request body";
     return "this endpoint takes no parameter flags; pass the request with --data";
   }
   const listed = [...new Set(callable)].join(", ");
+  if (shape?.body === "none") {
+    const data = shape.arguments?.map(({ param }) => param).join(", ");
+    return data
+      ? `this endpoint takes ${listed}. Accepted keys in --data are ${data}`
+      : `this endpoint takes ${listed} and no request body`;
+  }
   return (
     `this endpoint takes: ${listed}; ` +
     "pass any other request field in --data"
   );
+}
+
+function describeArgumentType(type: CallShapeArgument["type"]): string {
+  if (type === "string[]") return "a list of strings";
+  if (type === "json") return "a JSON value";
+  if (type === "file") return "a file";
+  return `a ${type}`;
+}
+
+function matchesArgumentType(
+  type: CallShapeArgument["type"],
+  value: unknown
+): boolean {
+  if (type === "string") return typeof value === "string";
+  if (type === "number") return typeof value === "number";
+  if (type === "boolean") return typeof value === "boolean";
+  if (type === "file") return value instanceof Blob;
+  if (type === "string[]") {
+    return (
+      Array.isArray(value) && value.every((item) => typeof item === "string")
+    );
+  }
+  return true;
+}
+
+export interface NormalizeRequestOptions {
+  /** Appended to the refusal of a body the endpoint cannot take. */
+  noBodyHint?: string;
+  /** Positional values given by flag: they decide which parameter is next. */
+  positional?: Record<string, string>;
+}
+
+/**
+ * Settle the merged request against the endpoint's declared arguments.
+ *
+ * An endpoint that takes no request object refuses a body instead of passing
+ * it into the next parameter (the AbortSignal). An endpoint with declared
+ * arguments accepts each one under its name or its snake_case alias, and the
+ * result always carries the name: `--mediaId 1`, `--data '{"mediaId":"1"}'`
+ * and `--data '{"media_id":"1"}'` are one request, and hash as one.
+ *
+ * A `--data` value that is not a JSON object keeps the meaning it always had:
+ * it is the next function argument after the positionals given by flag. That
+ * is the first declared argument (`--data '"123"'` on x media status), or a
+ * string for an optional positional that no flag filled (`--data '"gpt-5"'`
+ * on openai `v1.models`). With no such parameter left it is refused.
+ */
+export function normalizeRequest(
+  shape: CallShape | undefined,
+  request: unknown,
+  options: NormalizeRequestOptions = {}
+): unknown {
+  if (!shape) return request;
+  const declared = shape.arguments ?? [];
+  if (declared.length === 0) {
+    if (shape.body !== "none" || request === undefined) return request;
+    const openPositional = shape.positional.some(
+      (entry) =>
+        entry.optional && options.positional?.[entry.param] === undefined
+    );
+    if (typeof request === "string" && openPositional) return request;
+    throw new CliError(
+      "usage",
+      `${shape.provider} ${shape.dotPath} (${shape.method}) takes no request body`,
+      { hint: options.noBodyHint ?? "drop --data and --data-file" }
+    );
+  }
+
+  // The generator emits the arguments in declaration order.
+  const first = declared[0];
+  const out: Record<string, unknown> =
+    request === undefined
+      ? {}
+      : isRecord(request)
+        ? { ...request }
+        : { [first.param]: request };
+
+  for (const argument of declared) {
+    const { param, alias } = argument;
+    if (alias !== undefined && Object.hasOwn(out, alias)) {
+      if (
+        Object.hasOwn(out, param) &&
+        JSON.stringify(out[param]) !== JSON.stringify(out[alias])
+      ) {
+        throw new CliError(
+          "usage",
+          `both "${param}" and "${alias}" were given`,
+          { hint: "choose one spelling for this argument" }
+        );
+      }
+      out[param] = out[alias];
+      delete out[alias];
+    }
+    const value = Object.hasOwn(out, param) ? out[param] : undefined;
+    if (value === undefined) {
+      if (argument.optional) continue;
+      const flag = argument.type === "string" ? `--${param} <value>, or ` : "";
+      throw new CliError("usage", `missing required argument: ${param}`, {
+        hint: `pass ${flag}"${param}" inside --data`,
+      });
+    }
+    if (!matchesArgumentType(argument.type, value)) {
+      throw new CliError(
+        "usage",
+        `"${param}" must be ${describeArgumentType(argument.type)}`,
+        {
+          hint:
+            argument.type === "string"
+              ? `quote the value in --data '{"${param}":"..."}' to preserve digits above 2^53`
+              : `see: apicity describe ${shape.provider} ${shape.dotPath}`,
+        }
+      );
+    }
+  }
+
+  const known = new Set([
+    ...declared.map((a) => a.param),
+    ...shape.fields.map((f) => f.property),
+  ]);
+  const unknown = Object.keys(out).filter((key) => !known.has(key));
+  if (unknown.length > 0) {
+    throw new CliError(
+      "usage",
+      `unknown request field: ${unknown.join(", ")}`,
+      { hint: `this endpoint takes: ${[...known].join(", ")}` }
+    );
+  }
+  return out;
 }
 
 /** Reads the request body from stdin. The only stdin read in the program. */

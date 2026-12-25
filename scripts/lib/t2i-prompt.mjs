@@ -1,14 +1,16 @@
 /**
- * Codebase context collector and 2-step LLM prompt pipeline for future
+ * Codebase context collector and 2-step LLM prompt pipeline for
  * text-to-image (T2I) HAR integration tests.
  *
- * Operator policy (2026-12-21): every new T2I HAR integration test should
- * depict a useful, original 3D landscape/architectural visualization grounded
- * in real data from the target provider package and/or the entire apicity
- * codebase—produced by a 2-step LLM workflow (Step 1: inspect the codebase and
- * existing T2I prompts to invent & pick a distinct 3D visualization concept;
- * Step 2: synthesize the concrete, grounded T2I prompt)—instead of reusing
- * generic house prompts ("A red paper boat...", "A red panda...").
+ * Operator policy (2026-12-25, replacing the 3D landscape policy of
+ * 2026-12-21): every new T2I HAR integration test draws a technical sales
+ * creative for Apicity, vertical (9:16) or square (1:1): an image that could
+ * be posted to sell Apicity to an engineer, built on facts read from the
+ * target provider package and the whole codebase. A 2-step LLM workflow
+ * writes it (Step 1: read the dossier and the prompts already recorded,
+ * propose three creatives and pick the freshest; Step 2: write the grounded
+ * T2I prompt for the requested frame) instead of a house prompt ("A red paper
+ * boat...", "A red panda...").
  *
  * The committed integration test holds the resulting static prompt string so
  * each HAR fixture stays single-provider and Polly.js replay stays offline and
@@ -41,9 +43,79 @@ export const LEGACY_BOILERPLATE_PROMPTS = [
 /** Default maximum character budget for generated T2I prompts. */
 export const DEFAULT_MAX_CHARS = 1400;
 
+/**
+ * The two frames a sales creative is made for. The test asks its endpoint for
+ * the same frame (`aspect_ratio`, `size` or whatever the endpoint calls it).
+ */
+export const T2I_FORMATS = {
+  "9:16": {
+    shape: "vertical 9:16",
+    placement:
+      "a story, a reel cover or the end card of a short video (TikTok, Instagram Reels, YouTube Shorts)",
+    layout:
+      "one column read from top to bottom, with every word kept out of the top 12% and the bottom 20% of the frame, where the apps draw their own controls",
+  },
+  "1:1": {
+    shape: "square 1:1",
+    placement: "a feed post (Instagram, LinkedIn, X)",
+    layout:
+      "one idea that reads in a second at thumbnail size, with every word kept inside the central 86% of the frame",
+  },
+};
+
+/**
+ * The most pieces of text a creative may ask for: the headline, three proof
+ * lines, one command and the wordmark. A T2I model misspells a busier image.
+ */
+export const MAX_COPY_PIECES = 6;
+
+/** The frame `--context-only` previews when none is given. */
+export const DEFAULT_T2I_FORMAT = "9:16";
+
+/**
+ * How Apicity looks in docs/images/readme/banner.svg. A unit test holds every
+ * value to that file, so a creative is told the brand the README shows.
+ */
+export const BRAND = {
+  wordmark: "apicity",
+  tagline: "One command and one function per endpoint",
+  typeface: "monospace",
+  background: "#07190f",
+  accent: "#72e7aa",
+  secondary: "#63c7d8",
+  text: "#c6f2d8",
+};
+
+/** The install line the README gives; a creative may show it when it is there. */
+const INSTALL_COMMAND = "npm install -g @apicity/cli";
+
+/** The commands of the README's "Getting started", by what each is for. */
+const CLI_COMMANDS = [
+  "apicity providers",
+  "apicity commands --provider <provider>",
+  "apicity describe <provider> <dotPath>",
+  "apicity <provider> <dotPath> --data '{...}'",
+  "apicity frontier <type>",
+];
+
+/**
+ * Resolve a `--format` value to its frame.
+ *
+ * @param {string} [format]
+ * @returns {{ id: string, shape: string, placement: string, layout: string }}
+ */
+export function resolveT2iFormat(format = DEFAULT_T2I_FORMAT) {
+  if (!Object.hasOwn(T2I_FORMATS, format)) {
+    throw new Error(
+      `Invalid --format "${format}". Expected one of: ${Object.keys(T2I_FORMATS).join(", ")}.`
+    );
+  }
+  return { id: format, ...T2I_FORMATS[format] };
+}
+
 /** Filename/content heuristics identifying T2I integration test files. */
 const T2I_FILE_PATTERN =
-  /(?:text-to-image|t2i|images|imagen|nano-banana|flux|seedream|gpt-image|krea|mai-image|kling-image|qwen-image|wan.*image|bria|ideogram|recraft)/i;
+  /(?:text-to-image|t2i|images|imagen|nano-banana|flux|seedream|gpt-image|krea|mai-image|muse-image|kling-image|qwen-image|wan.*image|bria|ideogram|recraft)/i;
 
 const NON_T2I_FILE_PATTERN =
   /(?:image-to-video|reference-to-video|video-to-video|text-to-video|i2v|r2v|t2v|v2v|speech|audio|voice|music|edit|upscale|upsample|segment|layer-decomposition|dense-perception|svg-layering|video-to-image)/i;
@@ -268,6 +340,10 @@ export function collectExistingT2iPrompts(repoRoot = REPO_ROOT, options = {}) {
 
   // Matches simple single-line string literals assigned to `prompt:`
   const singleLinePromptRe = /\bprompt\s*:\s*"((?:[^"\\]|\\.)+)"/g;
+  // Matches a prompt held in a constant (`const T2I_PROMPT = "..."`), which is
+  // how a generated prompt is committed
+  const constantPromptRe =
+    /\bconst\s+[A-Z0-9_]*PROMPT[A-Z0-9_]*\s*=\s*"((?:[^"\\]|\\.)+)"/g;
   // Matches `[ "...", "..." ].join(" ")` or `.join("\n")` assigned to `prompt:`
   const arrayPromptRe =
     /\bprompt\s*:\s*\[([\s\S]{1,4000}?)\]\s*\.join\(\s*"(?:\\n| )"\s*\)/g;
@@ -287,9 +363,11 @@ export function collectExistingT2iPrompts(repoRoot = REPO_ROOT, options = {}) {
     }
 
     const found = [];
-    for (const match of src.matchAll(singleLinePromptRe)) {
-      const value = match[1].replace(/\\"/g, '"').replace(/\\n/g, " ").trim();
-      if (value.length >= 12) found.push(value);
+    for (const promptRe of [singleLinePromptRe, constantPromptRe]) {
+      for (const match of src.matchAll(promptRe)) {
+        const value = match[1].replace(/\\"/g, '"').replace(/\\n/g, " ").trim();
+        if (value.length >= 12) found.push(value);
+      }
     }
     for (const match of src.matchAll(arrayPromptRe)) {
       const chunks = [];
@@ -391,6 +469,52 @@ function readProviderSourceDetails(repoRoot, provider) {
     sourceFiles: srcFiles.slice(0, 18),
     totalSourceFiles: srcFiles.length,
     readmeSummary,
+  };
+}
+
+/**
+ * Read a JSON file, or `null` when it is missing or does not parse.
+ *
+ * @param {string} file
+ * @returns {Record<string, unknown> | null}
+ */
+function readJsonOrNull(file) {
+  try {
+    return JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * What a creative may say about the product itself, read from the CLI package
+ * and the README so that a claim cannot outlive the fact behind it.
+ *
+ * @param {string} repoRoot
+ */
+function readProductFacts(repoRoot) {
+  const cli = readJsonOrNull(
+    path.join(repoRoot, "packages", "cli", "package.json")
+  );
+  const readmePath = path.join(repoRoot, "README.md");
+  const readme = fs.existsSync(readmePath)
+    ? fs.readFileSync(readmePath, "utf8")
+    : "";
+  return {
+    cli:
+      cli === null
+        ? null
+        : {
+            name: cli.name ?? "@apicity/cli",
+            version: cli.version ?? "",
+            command: Object.keys(cli.bin ?? {})[0] ?? "apicity",
+            node: cli.engines?.node ?? "",
+            license: cli.license ?? "",
+          },
+    install: readme.includes(INSTALL_COMMAND) ? INSTALL_COMMAND : null,
+    commands: CLI_COMMANDS,
+    preAlpha: /pre-alpha/i.test(readme),
+    brand: BRAND,
   };
 }
 
@@ -568,9 +692,44 @@ export function collectCodebaseContext(repoRoot = REPO_ROOT, options = {}) {
       topProviders: topProviders.slice(0, 18),
       frontier,
     },
+    product: readProductFacts(repoRoot),
     provider: providerDetail,
     existingPrompts,
   };
+}
+
+/**
+ * The product and brand lines of the dossier: what the copy may claim and
+ * how the creative should look.
+ *
+ * @param {ReturnType<typeof readProductFacts>} product
+ * @returns {string[]}
+ */
+function formatProductFacts(product) {
+  const { brand, cli } = product;
+  const lines = ["", "## Product and Brand Facts (for the sales copy)"];
+  if (cli !== null) {
+    lines.push(
+      `- CLI: \`${cli.name}\` v${cli.version}, command \`${cli.command}\`` +
+        (cli.license ? `, ${cli.license} licence` : "") +
+        (cli.node ? `, Node ${cli.node}` : "")
+    );
+  }
+  if (product.install !== null) {
+    lines.push(`- Install line: \`${product.install}\``);
+  }
+  lines.push(
+    `- Commands: ${product.commands.map((c) => `\`${c}\``).join(", ")}`
+  );
+  if (product.preAlpha) {
+    lines.push(
+      "- Status: pre-alpha. Claim nothing about stability, uptime, speed, customers or awards."
+    );
+  }
+  lines.push(
+    `- Brand: the wordmark "${brand.wordmark}" in lowercase ${brand.typeface} type; ${brand.accent} mint on a ${brand.background} near-black green ground, ${brand.secondary} cyan for accents, ${brand.text} pale mint for body text; tagline "${brand.tagline}"`
+  );
+  return lines;
 }
 
 /**
@@ -597,7 +756,7 @@ export function formatDossierMarkdown(context) {
   );
   lines.push(`- Core packages: ${codebase.corePackages.join(", ")}`);
   lines.push(
-    `- Shared bedrock (shared/provider-src): ${codebase.sharedHelpers.join(", ")}`
+    `- Shared helpers (shared/provider-src): ${codebase.sharedHelpers.join(", ")}`
   );
   lines.push(
     `- HTTP/WS methods: ${Object.entries(codebase.methodCounts)
@@ -605,7 +764,7 @@ export function formatDossierMarkdown(context) {
       .join(", ")}`
   );
   lines.push(
-    `- Billing strata: ${Object.entries(codebase.billingCounts)
+    `- Endpoints by billing kind: ${Object.entries(codebase.billingCounts)
       .map(([k, v]) => `${k} ${v}`)
       .join(", ")}`
   );
@@ -616,11 +775,11 @@ export function formatDossierMarkdown(context) {
       .join(", ")}`
   );
   lines.push(
-    `- Frontier coverage: ${codebase.frontier.boardCount} boards, ${codebase.frontier.coveredModels}/${codebase.frontier.totalSlots} top-10 models covered (${codebase.frontier.cov2p} with 2+ providers, ${codebase.frontier.cov1} single-provider, ${codebase.frontier.cov0} gaps), ${codebase.frontier.totalBridges} provider bridges`
+    `- Leaderboard coverage (\`apicity frontier\`): ${codebase.frontier.boardCount} model leaderboards; ${codebase.frontier.coveredModels} of their ${codebase.frontier.totalSlots} top-10 models can be called through Apicity (${codebase.frontier.cov2p} through 2+ providers, ${codebase.frontier.cov1} through one, ${codebase.frontier.cov0} not yet); ${codebase.frontier.totalBridges} endpoint routes to those models`
   );
   if (codebase.frontier.topProviders.length > 0) {
     lines.push(
-      `- Top frontier bridge providers: ${codebase.frontier.topProviders
+      `- Providers by routes to top-10 leaderboard models: ${codebase.frontier.topProviders
         .slice(0, 10)
         .map((p) => `${p.provider} (${p.bridges})`)
         .join(", ")}`
@@ -676,8 +835,8 @@ export function formatDossierMarkdown(context) {
     }
     if (codebase.frontier.providerBoards.length > 0) {
       lines.push(
-        `- Frontier boards served by ${provider.name}: ${codebase.frontier.providerBoards
-          .map((b) => `${b.board} (${b.links} links)`)
+        `- Leaderboards ${provider.name} reaches: ${codebase.frontier.providerBoards.length}, with its routes to top-10 models on each: ${codebase.frontier.providerBoards
+          .map((b) => `${b.board} (${b.links})`)
           .join(", ")}`
       );
     }
@@ -685,6 +844,8 @@ export function formatDossierMarkdown(context) {
       lines.push(`- WebSocket routes: ${provider.wsEndpoints.join(", ")}`);
     }
   }
+
+  lines.push(...formatProductFacts(context.product));
 
   lines.push("");
   lines.push("## Existing T2I Prompts & Styles to Avoid Repeating");
@@ -708,38 +869,54 @@ export function formatDossierMarkdown(context) {
 }
 
 /**
- * Build the Step 1 LLM messages: inspect the codebase dossier, brainstorm
- * three distinct useful 3D landscape visualizations, and choose the freshest one.
+ * How far the creative reaches: one provider package, one provider inside the
+ * whole product, or the whole product.
  *
  * @param {ReturnType<typeof collectCodebaseContext>} context
- * @param {{ direction?: string }} [opts]
+ * @returns {string}
+ */
+function salesScopeGuidance(context) {
+  const provider = context.target.provider;
+  if (context.resolvedScope === "provider") {
+    return `Sell the \`${provider}\` provider package on its own: what an engineer can call through it, how much of it is recorded and what a call costs.`;
+  }
+  if (context.resolvedScope === "provider-in-codebase") {
+    return `Sell Apicity through the \`${provider}\` provider: lead with what an engineer gets from \`${provider}\`, and let the rest of the product be the reason to trust it.`;
+  }
+  return "Sell the entire Apicity monorepo: every provider behind one command line and one function per endpoint.";
+}
+
+/**
+ * Build the Step 1 LLM messages: read the codebase dossier, propose three
+ * distinct sales creatives for the frame and choose the freshest one.
+ *
+ * @param {ReturnType<typeof collectCodebaseContext>} context
+ * @param {{ direction?: string, format?: string }} [opts]
  */
 export function buildStep1Messages(context, opts = {}) {
   const dossier = formatDossierMarkdown(context);
-  const scopeGuidance =
-    context.resolvedScope === "provider"
-      ? `Focus directly on the \`${context.target.provider}\` provider's modules, namespaces, billing tiers, and HAR recordings as a 3D landscape.`
-      : context.resolvedScope === "provider-in-codebase"
-        ? `Spotlight the \`${context.target.provider}\` provider's architecture, modules, namespaces, and billing/frontier role as a rich 3D landscape anchored within the broader Apicity ecosystem.`
-        : "Represent the entire Apicity monorepo (all 36 providers, core packages, frontier coverage, transports, and HAR vault) as a cohesive 3D landscape.";
+  const format = resolveT2iFormat(opts.format);
 
   const system = [
-    "You are an expert technical architect and 3D information designer for the Apicity TypeScript monorepo.",
-    "This is Step 1 of a 2-step workflow that creates unique, useful 3D landscape visualization prompts for text-to-image (T2I) HAR integration tests.",
+    "You are a product marketer and art director who sells developer tools to engineers. The product is Apicity, a TypeScript monorepo of API provider packages behind one command line.",
+    `This is Step 1 of a 2-step workflow that writes the text-to-image (T2I) prompt of a HAR integration test. The image is a technical sales creative for Apicity in a ${format.shape} frame, made for ${format.placement}.`,
     "Rules:",
-    "1. Imagine the codebase / provider modules as a physical 3D landscape where geometry, elevation, bridges, strata, lighting, or flow encode REAL engineering facts from the dossier.",
-    "2. Brainstorm 3 genuinely distinct, useful 3D visualizations (different visual metaphors, palettes, materials, camera perspectives, and engineering questions answered).",
-    "3. Select the single freshest, most informative concept that does NOT duplicate any existing prompt or style listed in the dossier.",
-    "4. Every metric, count, package, or module name must come verbatim from the dossier—never invent numbers.",
-    "5. Keep every JSON string concise (1-2 short sentences max per field) so the complete JSON response stays compact.",
-    "6. Respond with STRICT valid JSON only (no markdown fences, no commentary).",
+    "1. The buyer is an engineer or an agent builder who distrusts marketing. Sell with one fact they can check, never with adjectives. The headline says what the buyer gains or stops worrying about, in plain words: it is not a label for the picture.",
+    "2. Propose 3 genuinely distinct creatives: a different buyer problem, proof and visual treatment each (for example a terminal close-up, a typographic poster, a product diagram, an itemised receipt, a before and after).",
+    "3. Select the single freshest creative, one that does NOT repeat any existing prompt or style listed in the dossier.",
+    "4. Every number, package, command, model and module name must come verbatim from the dossier. Never invent a number, customer, quote, benchmark, price or award, and never count, add up or round the dossier's items yourself: a total the dossier does not state is an invented number.",
+    "5. In-image copy stays short enough for a T2I model to spell: a headline of at most 7 words, at most 3 proof lines of at most 6 words each, and one command or call to action of at most 45 characters taken from the dossier. Write it for a reader who has never seen the dossier: plain words, none of its shorthand.",
+    "6. Follow the brand facts in the dossier. Name other companies in plain text only: no third-party logos, no people, no faces.",
+    "7. Keep every JSON string concise (1-2 short sentences max per field) so the complete JSON response stays compact.",
+    "8. Respond with STRICT valid JSON only (no markdown fences, no commentary).",
   ].join("\n");
 
   const userParts = [
     dossier,
     "",
     "## Step 1 Task",
-    scopeGuidance,
+    salesScopeGuidance(context),
+    `Frame: ${format.shape}. Layout: ${format.layout}.`,
     opts.direction ? `Additional creative direction: ${opts.direction}` : "",
     "",
     "Return a single JSON object with this exact shape:",
@@ -747,25 +924,26 @@ export function buildStep1Messages(context, opts = {}) {
       {
         candidates: [
           {
-            title: "Short uppercase visualization title",
-            visualMetaphor:
-              "Distinct 3D physical/landscape form, palette, material language, and camera angle",
-            usefulness:
-              "What concrete architectural, coverage, cost, or runtime insight an engineer gains at a glance",
+            title: "Short uppercase creative title",
+            buyerProblem: "The engineer's problem this creative answers",
+            proof:
+              "The one checkable fact it sells with, verbatim from the dossier",
+            visualTreatment: "What the frame shows: form, palette and type",
           },
         ],
         selectedIndex: 0,
         selected: {
-          title: "Short uppercase visualization title",
-          subtitle: "Concise real-metrics subtitle (verbatim facts)",
-          visualMetaphor:
-            "Detailed 3D landscape form (e.g. terraced canyon, floating glass-and-brass cutaway, glowing bathymetric archipelago, architectural scale diorama, elevated aqueduct delta)",
-          paletteAndLighting: "Color palette, materials, studio/sky lighting",
-          cameraAngle: "Exact 3D framing and perspective",
-          usefulness: "Why this visualization is genuinely useful",
-          landmarks: [
-            "Named 3D landmark mapped to a real module/namespace/metric",
-          ],
+          title: "Short uppercase creative title",
+          buyerProblem: "The engineer's problem this creative answers",
+          headline: "In-image headline, at most 7 words",
+          proofLines: ["In-image proof line, at most 6 words, verbatim facts"],
+          callToAction:
+            "One command or line taken from the dossier, at most 45 characters",
+          visualTreatment: "What the frame shows, its materials and its depth",
+          layout:
+            "Where the headline, the proof lines and the call to action sit in the frame",
+          paletteAndType: "Colours and type, following the brand facts",
+          usefulness: "Why an engineer stops scrolling and what they learn",
           verifiedMetrics: ["Exact verified label or stat from the dossier"],
         },
       },
@@ -778,45 +956,48 @@ export function buildStep1Messages(context, opts = {}) {
 }
 
 /**
- * Build the Step 2 LLM messages: turn the chosen Step 1 3D concept into a
- * single, self-contained, razor-sharp T2I prompt respecting `maxChars`.
+ * Build the Step 2 LLM messages: turn the chosen Step 1 creative into a
+ * single, self-contained T2I prompt for the frame, within `maxChars`.
  *
  * @param {ReturnType<typeof collectCodebaseContext>} context
  * @param {Record<string, unknown>} step1
- * @param {{ maxChars?: number, direction?: string }} [opts]
+ * @param {{ maxChars?: number, direction?: string, format?: string }} [opts]
  */
 export function buildStep2Messages(context, step1, opts = {}) {
   const maxChars = opts.maxChars ?? DEFAULT_MAX_CHARS;
   const targetChars = Math.max(200, Math.floor(maxChars * 0.88));
   const dossier = formatDossierMarkdown(context);
+  const format = resolveT2iFormat(opts.format);
 
   const system = [
-    "You are an expert 3D art director and technical prompt engineer for text-to-image models.",
-    "This is Step 2 of a 2-step workflow: convert the Step 1 architectural 3D landscape concept into ONE final, self-contained, vivid text-to-image prompt for a HAR integration test.",
+    "You are an art director and prompt engineer for text-to-image models.",
+    `This is Step 2 of a 2-step workflow: turn the Step 1 sales creative into ONE final, self-contained text-to-image prompt for a HAR integration test. The image is a ${format.shape} technical sales creative for Apicity, made for ${format.placement}.`,
     "Rules:",
     `1. The final prompt MUST be at most ${maxChars} characters (aim for roughly ${targetChars} characters—dense, specific, zero fluff).`,
-    "2. Every number, provider name, module name, and count in the prompt MUST come verbatim from the verified dossier.",
-    "3. Keep in-image text labels short, bold, and clean (title, compact legend, concise callouts) so T2I models render legible typography.",
-    "4. Specify concrete 3D perspective, tactile materials, lighting, background, and spatial hierarchy so the rendered image looks like a museum-grade 3D visualization—never generic clipart or stock subjects.",
-    "5. Respond with STRICT valid JSON only (no markdown fences, no commentary).",
+    `2. Open by naming the frame in words ("A ${format.shape} ..."), then lay it out as ${format.layout}.`,
+    "3. Every number, provider name, command and module name in the prompt MUST come verbatim from the verified dossier. Check each number of the Step 1 creative against the dossier and drop any the dossier does not state as written, a total you would have to count or add up included.",
+    `4. Write each piece of in-image text once, in single quotes, exactly as it must be spelled: one headline of at most 7 words, at most 3 proof lines of at most 6 words each, and one command or call to action of at most 45 characters, set in the case it is typed in, never in capitals or small caps. With the wordmark that is at most ${MAX_COPY_PIECES} pieces of text in the whole image. Every label in a grid, table, legend or row of pills is one more piece and is over the limit: draw such shapes without writing in them, or leave them out.`,
+    "5. Give the visual treatment, depth, light and materials, and the brand palette and type from the dossier, so the result looks like a designed advertisement—never clip art, a stock photo or a slide. Give sizes and positions as shares of the frame, never in pixels or points.",
+    "6. No people, no faces, no third-party logos, no QR code, no web address.",
+    "7. Respond with STRICT valid JSON only (no markdown fences, no commentary).",
   ].join("\n");
 
   const user = [
     "## Verified Dossier (Ground Truth)",
     dossier,
     "",
-    "## Step 1 Selected Concept",
+    "## Step 1 Selected Creative",
     JSON.stringify(step1, null, 2),
     opts.direction ? `\nAdditional direction: ${opts.direction}` : "",
     "",
     "## Step 2 Task",
-    `Synthesize the final T2I prompt (strict maximum: ${maxChars} characters).`,
+    `Write the final T2I prompt for the ${format.shape} frame (strict maximum: ${maxChars} characters).`,
     "Return a single JSON object with this exact shape:",
     JSON.stringify(
       {
-        title: "Visualization title",
-        conceptSummary: "One-sentence summary of what the 3D landscape encodes",
-        prompt: "Final self-contained 3D text-to-image prompt",
+        title: "Creative title",
+        conceptSummary: "One sentence: what the creative sells, and to whom",
+        prompt: "Final self-contained text-to-image prompt",
       },
       null,
       2
@@ -1094,6 +1275,23 @@ export function enforcePromptBudget(prompt, maxChars) {
 }
 
 /**
+ * The pieces of in-image text a prompt asks for: its single-quoted strings,
+ * each counted once. An apostrophe inside a word opens nothing.
+ *
+ * @param {string} prompt
+ * @returns {string[]}
+ */
+export function quotedCopy(prompt) {
+  const pieces = new Set();
+  for (const match of prompt.matchAll(
+    /(?<![A-Za-z0-9])'([^']+)'(?![A-Za-z0-9])/g
+  )) {
+    pieces.add(match[1].trim());
+  }
+  return [...pieces];
+}
+
+/**
  * Execute the full 2-step LLM workflow using an injected `callLlm` callback.
  *
  * @param {{
@@ -1101,12 +1299,14 @@ export function enforcePromptBudget(prompt, maxChars) {
  *   callLlm: (step: { step: 1 | 2, system: string, user: string }) => Promise<string>,
  *   maxChars?: number,
  *   direction?: string,
+ *   format?: string,
  * }} options
  */
 export async function runTwoStepT2iPrompt(options) {
   const { context, callLlm, maxChars = DEFAULT_MAX_CHARS, direction } = options;
+  const format = resolveT2iFormat(options.format).id;
 
-  const step1Messages = buildStep1Messages(context, { direction });
+  const step1Messages = buildStep1Messages(context, { direction, format });
   const step1Raw = await callLlm({
     step: 1,
     system: step1Messages.system,
@@ -1120,6 +1320,7 @@ export async function runTwoStepT2iPrompt(options) {
   const step2Messages = buildStep2Messages(context, step1, {
     maxChars,
     direction,
+    format,
   });
   const step2Raw = await callLlm({
     step: 2,
@@ -1134,11 +1335,20 @@ export async function runTwoStepT2iPrompt(options) {
   }
 
   const { prompt, truncated } = enforcePromptBudget(step2.prompt, maxChars);
+  const copy = quotedCopy(prompt);
   return {
+    format,
+    copy,
+    warnings:
+      copy.length > MAX_COPY_PIECES
+        ? [
+            `The prompt asks for ${copy.length} pieces of text; the limit is ${MAX_COPY_PIECES}. Run the generator again.`,
+          ]
+        : [],
     title:
       typeof step2.title === "string" && step2.title.trim()
         ? step2.title.trim()
-        : String(step1.selected.title ?? "Apicity 3D Landscape"),
+        : String(step1.selected.title ?? "Apicity sales creative"),
     conceptSummary:
       typeof step2.conceptSummary === "string" && step2.conceptSummary.trim()
         ? step2.conceptSummary.trim()

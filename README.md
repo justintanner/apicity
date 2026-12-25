@@ -25,8 +25,8 @@ npm install -g @apicity/cli
 npx -y @apicity/cli@latest providers
 ```
 
-Node.js 20 or newer for the CLI. Each provider is also its own package that
-runs on Node 18+, Cloudflare Workers, Deno and Bun: `npm install @apicity/kie`.
+Node.js 20 or newer for the CLI. Each provider is also its own package for Node
+18+, Cloudflare Workers, Deno and Bun ([gaps](docs/runtimes.md#known-gaps)): `npm install @apicity/kie`.
 
 ## Getting started
 

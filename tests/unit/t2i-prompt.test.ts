@@ -4,10 +4,14 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { REPO_ROOT } from "../../scripts/lib/provider-inventory.mjs";
 import {
+  BRAND,
   DEFAULT_LLM_MODELS,
   DEFAULT_MAX_CHARS,
+  DEFAULT_T2I_FORMAT,
   LEGACY_BOILERPLATE_PROMPTS,
   LLM_PROVIDER_ORDER,
+  MAX_COPY_PIECES,
+  T2I_FORMATS,
   buildApicityLlmRequest,
   buildStep1Messages,
   buildStep2Messages,
@@ -18,6 +22,8 @@ import {
   extractLlmResponseText,
   formatDossierMarkdown,
   parseTsv,
+  quotedCopy,
+  resolveT2iFormat,
   runTwoStepT2iPrompt,
 } from "../../scripts/lib/t2i-prompt.mjs";
 
@@ -74,6 +80,78 @@ describe("t2i HAR prompt 2-step generator library", () => {
     expect(dossier).toContain(LEGACY_BOILERPLATE_PROMPTS[0]);
   });
 
+  it("gives the copy product facts that the repository backs", () => {
+    const ctx = collectCodebaseContext(REPO_ROOT, { scope: "codebase" });
+    const cli = JSON.parse(
+      fs.readFileSync(
+        path.join(REPO_ROOT, "packages", "cli", "package.json"),
+        "utf8"
+      )
+    ) as { name: string; version: string };
+    expect(ctx.product.cli).toMatchObject({
+      name: cli.name,
+      version: cli.version,
+      command: "apicity",
+    });
+
+    const readme = fs.readFileSync(path.join(REPO_ROOT, "README.md"), "utf8");
+    expect(ctx.product.install).toBe("npm install -g @apicity/cli");
+    expect(readme).toContain(ctx.product.install);
+    // Each command the copy may show, and the README text that backs it.
+    const backedBy: Record<string, string> = {
+      "apicity providers": "apicity providers",
+      "apicity commands --provider <provider>": "apicity commands --provider ",
+      "apicity describe <provider> <dotPath>": "apicity describe xai v1.",
+      "apicity <provider> <dotPath> --data '{...}'":
+        "apicity xai v1.tokenizeText --data '{",
+      "apicity frontier <type>": "apicity frontier i2v",
+    };
+    expect(ctx.product.commands).toEqual(Object.keys(backedBy));
+    for (const readmeText of Object.values(backedBy)) {
+      expect(readme).toContain(readmeText);
+    }
+
+    const dossier = formatDossierMarkdown(ctx);
+    expect(dossier).toContain(
+      "## Product and Brand Facts (for the sales copy)"
+    );
+    expect(dossier).toContain(`\`${cli.name}\` v${cli.version}`);
+    expect(dossier).toContain("npm install -g @apicity/cli");
+    expect(dossier).toContain(BRAND.tagline);
+  });
+
+  it("tells a creative the brand the README banner shows", () => {
+    const banner = fs.readFileSync(
+      path.join(REPO_ROOT, "docs", "images", "readme", "banner.svg"),
+      "utf8"
+    );
+    expect(banner).toContain(`>${BRAND.wordmark}</text>`);
+    expect(banner).toContain(`>${BRAND.tagline}</text>`);
+    expect(banner).toContain(BRAND.typeface);
+    for (const colour of [
+      BRAND.background,
+      BRAND.accent,
+      BRAND.secondary,
+      BRAND.text,
+    ]) {
+      expect(banner).toContain(colour);
+    }
+  });
+
+  it("offers a vertical and a square frame and refuses any other", () => {
+    expect(Object.keys(T2I_FORMATS)).toEqual(["9:16", "1:1"]);
+    expect(DEFAULT_T2I_FORMAT).toBe("9:16");
+    expect(resolveT2iFormat()).toMatchObject({
+      id: "9:16",
+      shape: "vertical 9:16",
+    });
+    expect(resolveT2iFormat("1:1")).toMatchObject({
+      id: "1:1",
+      shape: "square 1:1",
+    });
+    expect(() => resolveT2iFormat("16:9")).toThrow(/Invalid --format "16:9"/);
+  });
+
   it("rejects unknown providers and invalid scope combinations", () => {
     expect(() =>
       collectCodebaseContext(REPO_ROOT, {
@@ -106,8 +184,8 @@ describe("t2i HAR prompt 2-step generator library", () => {
       extractJsonObject('Here is the JSON:\n```json\n{"title":"Atlas"}\n```')
     ).toEqual({ title: "Atlas" });
     expect(
-      extractJsonObject('Sure! {"prompt":"3D landscape"} Thanks.')
-    ).toEqual({ prompt: "3D landscape" });
+      extractJsonObject('Sure! {"prompt":"A square card"} Thanks.')
+    ).toEqual({ prompt: "A square card" });
     expect(() => extractJsonObject("")).toThrow(/empty response/);
     expect(() => extractJsonObject("no json here")).toThrow(
       /Could not parse a JSON object/
@@ -168,15 +246,15 @@ describe("t2i HAR prompt 2-step generator library", () => {
   });
 
   it("enforces prompt character budgets on clean boundaries", () => {
-    const short = enforcePromptBudget("  A crisp   3D diorama.  ", 100);
+    const short = enforcePromptBudget("  A crisp   square card.  ", 100);
     expect(short).toEqual({
-      prompt: "A crisp 3D diorama.",
+      prompt: "A crisp square card.",
       truncated: false,
     });
 
     const longPrompt =
-      "An isometric 3D diorama of the fal module highlands in warm studio daylight. " +
-      "Tall ivory towers mark the top endpoint namespaces across the ridge. " +
+      "A square 1:1 poster for the fal provider on a near-black green ground. " +
+      "Mint monospace type sets the headline over three short proof lines. " +
       "Extra trailing words that push past the hard character budget.";
     const clamped = enforcePromptBudget(longPrompt, 160);
     expect(clamped.truncated).toBe(true);
@@ -194,70 +272,147 @@ describe("t2i HAR prompt 2-step generator library", () => {
     const result = await runTwoStepT2iPrompt({
       context: ctx,
       maxChars: 500,
-      direction: "coastal elevation model",
+      direction: "an itemised receipt",
+      format: "1:1",
       callLlm: async (req) => {
         calls.push(req);
         if (req.step === 1) {
           return JSON.stringify({
             candidates: [
               {
-                title: "WAVESPEED COASTAL DELTA",
-                visualMetaphor: "3D coastal topographic bathymetry",
-                usefulness: "Shows WaveSpeed frontier bridge density",
+                title: "WAVESPEED RECEIPT",
+                buyerProblem: "No idea what a call costs before it runs",
+                proof: "158 metered endpoints",
+                visualTreatment: "A till receipt on a near-black green ground",
               },
             ],
             selectedIndex: 0,
             selected: {
-              title: "WAVESPEED COASTAL DELTA",
-              subtitle: "150 ENDPOINTS · FRONTIER SUPPLY HUB",
-              visualMetaphor: "3D coastal elevation relief",
-              paletteAndLighting: "Deep teal water and warm brass markers",
-              cameraAngle: "45-degree isometric aerial",
-              usefulness:
-                "Maps WaveSpeed model families against frontier boards",
-              landmarks: ["api.v3 lighthouse", "google/nano-banana-3 pier"],
-              verifiedMetrics: ["150 endpoints"],
+              title: "WAVESPEED RECEIPT",
+              buyerProblem: "No idea what a call costs before it runs",
+              headline: "Know the bill before the call",
+              proofLines: ["159 endpoints", "158 metered"],
+              callToAction: "npm install -g @apicity/cli",
+              visualTreatment: "A paper till receipt lit from the left",
+              layout: "Headline on top, receipt in the middle, command below",
+              paletteAndType: "Mint monospace on near-black green",
+              usefulness: "Shows that every call has a priced estimate",
+              verifiedMetrics: ["159 endpoints"],
             },
           });
         }
         return JSON.stringify({
-          title: "WAVESPEED COASTAL DELTA",
+          title: "WAVESPEED RECEIPT",
           conceptSummary:
-            "3D coastal elevation map of WaveSpeed namespaces and frontier links.",
+            "A square receipt that sells cost estimates to engineers.",
           prompt:
-            "Isometric 3D coastal topographic relief of the @apicity/wavespeed archipelago at dusk, brass beacons marking major api.v3 namespaces and 150 endpoints connected to frontier peaks, clean technical typography title 'WAVESPEED COASTAL DELTA'.",
+            "A square 1:1 advertisement for @apicity/wavespeed: a paper till receipt on a near-black green ground, mint monospace headline 'Know the bill before the call', the lines '159 endpoints' and '158 metered', and the command 'npm install -g @apicity/cli' below.",
         });
       },
     });
 
     expect(calls).toHaveLength(2);
     expect(calls[0].step).toBe(1);
+    expect(calls[0].system).toContain("square 1:1");
     expect(calls[0].user).toContain("## Target Provider: `wavespeed`");
-    expect(calls[0].user).toContain("coastal elevation model");
+    expect(calls[0].user).toContain("an itemised receipt");
     expect(calls[1].step).toBe(2);
-    expect(calls[1].user).toContain("WAVESPEED COASTAL DELTA");
+    expect(calls[1].system).toContain("square 1:1");
     expect(calls[1].system).toContain("at most 500 characters");
+    expect(calls[1].user).toContain("WAVESPEED RECEIPT");
 
-    expect(result.title).toBe("WAVESPEED COASTAL DELTA");
+    expect(result.format).toBe("1:1");
+    expect(result.copy).toEqual([
+      "Know the bill before the call",
+      "159 endpoints",
+      "158 metered",
+      "npm install -g @apicity/cli",
+    ]);
+    expect(result.warnings).toEqual([]);
+    expect(result.title).toBe("WAVESPEED RECEIPT");
     expect(result.charCount).toBeLessThanOrEqual(500);
     expect(result.truncated).toBe(false);
     expect(result.prompt).toContain("@apicity/wavespeed");
   });
 
-  it("builds Step 1 and Step 2 prompt payloads cleanly", () => {
+  it("counts the text a prompt asks for and warns past the limit", async () => {
+    expect(MAX_COPY_PIECES).toBe(6);
+    expect(
+      quotedCopy(
+        "An engineer's card: headline 'Know the bill', then 'Know the bill' again and the command 'npm install -g @apicity/cli'."
+      )
+    ).toEqual(["Know the bill", "npm install -g @apicity/cli"]);
+
+    const ctx = collectCodebaseContext(REPO_ROOT, { scope: "codebase" });
+    const labels = ["t2i 9", "i2v 9", "t2v 11", "i2i 12", "r2v 14", "v2v 14"];
+    const busy = await runTwoStepT2iPrompt({
+      context: ctx,
+      format: "1:1",
+      callLlm: async ({ step }) =>
+        step === 1
+          ? JSON.stringify({ selected: { title: "GRID" } })
+          : JSON.stringify({
+              prompt: `A square 1:1 card with the headline 'Ten leaderboards' over a grid of pills reading ${labels
+                .map((label) => `'${label}'`)
+                .join(", ")}.`,
+            }),
+    });
+    expect(busy.copy).toHaveLength(7);
+    expect(busy.warnings).toEqual([
+      "The prompt asks for 7 pieces of text; the limit is 6. Run the generator again.",
+    ]);
+  });
+
+  it("refuses a frame it does not offer before any LLM call", async () => {
+    const ctx = collectCodebaseContext(REPO_ROOT, { scope: "codebase" });
+    let called = 0;
+    await expect(
+      runTwoStepT2iPrompt({
+        context: ctx,
+        format: "16:9",
+        callLlm: async () => {
+          called += 1;
+          return "{}";
+        },
+      })
+    ).rejects.toThrow(/Invalid --format/);
+    expect(called).toBe(0);
+  });
+
+  it("builds Step 1 and Step 2 prompt payloads for the requested frame", () => {
     const ctx = collectCodebaseContext(REPO_ROOT, { scope: "codebase" });
     const step1 = buildStep1Messages(ctx);
     expect(step1.system).toContain("Step 1 of a 2-step workflow");
+    expect(step1.system).toContain("technical sales creative for Apicity");
+    expect(step1.system).toContain("vertical 9:16");
+    expect(step1.system).toContain("no third-party logos, no people");
     expect(step1.user).toContain("entire Apicity monorepo");
+    expect(step1.user).toContain(T2I_FORMATS["9:16"].layout);
+    expect(step1.user).toContain(
+      "## Product and Brand Facts (for the sales copy)"
+    );
+
+    const square = buildStep1Messages(ctx, { format: "1:1" });
+    expect(square.system).toContain("square 1:1");
+    expect(square.system).toContain(T2I_FORMATS["1:1"].placement);
+    expect(square.user).toContain(T2I_FORMATS["1:1"].layout);
 
     const step2 = buildStep2Messages(
       ctx,
-      { selected: { title: "TEST ATLAS" } },
-      { maxChars: DEFAULT_MAX_CHARS }
+      { selected: { title: "TEST CARD" } },
+      { maxChars: DEFAULT_MAX_CHARS, format: "1:1" }
     );
     expect(step2.system).toContain("Step 2 of a 2-step workflow");
     expect(step2.system).toContain(String(DEFAULT_MAX_CHARS));
-    expect(step2.user).toContain("TEST ATLAS");
+    expect(step2.system).toContain('"A square 1:1 ..."');
+    expect(step2.system).toContain(T2I_FORMATS["1:1"].layout);
+    expect(step2.user).toContain("TEST CARD");
+
+    for (const messages of [step1, square, step2]) {
+      expect(`${messages.system}\n${messages.user}`).not.toMatch(
+        /3D landscape/i
+      );
+    }
   });
 
   it("supports offline --context-only --json and --help in the CLI script", () => {
@@ -268,6 +423,8 @@ describe("t2i HAR prompt 2-step generator library", () => {
     });
     expect(help.status).toBe(0);
     expect(help.stdout).toContain("gen:t2i-prompt");
+    expect(help.stdout).toContain("--format <frame>");
+    expect(help.stdout).toContain("9:16 | 1:1");
 
     const offline = spawnSync(
       process.execPath,
@@ -290,6 +447,26 @@ describe("t2i HAR prompt 2-step generator library", () => {
     expect(parsed.mode).toBe("context-only");
     expect(parsed.context.provider.name).toBe("fal");
     expect(parsed.step1.system).toContain("Step 1");
+    expect(parsed.step1.system).toContain("vertical 9:16");
+  });
+
+  it("asks for the frame before it spends an LLM call", () => {
+    const scriptPath = path.join(REPO_ROOT, "scripts", "gen-t2i-prompt.mjs");
+    const run = (args: string[]) =>
+      spawnSync(process.execPath, [scriptPath, ...args], {
+        cwd: REPO_ROOT,
+        encoding: "utf8",
+      });
+
+    const missing = run(["--provider", "fal"]);
+    expect(missing.status).toBe(1);
+    expect(missing.stdout).toBe("");
+    expect(missing.stderr).toContain("--format is required: 9:16 | 1:1");
+    expect(missing.stderr).not.toContain("Running 2-step LLM");
+
+    const unknown = run(["--provider", "fal", "--format", "4:5"]);
+    expect(unknown.status).toBe(1);
+    expect(unknown.stderr).toContain('Invalid --format "4:5"');
   });
 
   it("documents the 2-step T2I HAR prompt policy in CLAUDE.md and AGENTS.md", () => {
@@ -299,9 +476,57 @@ describe("t2i HAR prompt 2-step generator library", () => {
     );
     const agents = fs.readFileSync(path.join(REPO_ROOT, "AGENTS.md"), "utf8");
     for (const doc of [claude, agents]) {
-      expect(doc).toContain("gen:t2i-prompt");
-      expect(doc).toMatch(/2-step LLM/i);
-      expect(doc).toMatch(/3D landscape/i);
+      expect(doc).toContain(
+        "**Text-to-image (T2I) HAR prompts (operator, 2026-12-25).**"
+      );
+      expect(doc).toContain("**technical sales creative for Apicity**");
+      expect(doc).toContain("**9:16**");
+      expect(doc).toContain("**1:1**");
+      expect(doc).toContain(
+        "pnpm run gen:t2i-prompt -- --provider <provider> --format <9:16|1:1>"
+      );
+      expect(doc).toMatch(/2-step\s+LLM/i);
+      expect(doc).toContain(
+        "`tests/integration/wavespeed-google-nano-banana-3-text-to-image-sales.test.ts`"
+      );
+      // The rule this one replaced must not read as current anywhere.
+      expect(doc).not.toContain("(operator, 2026-12-21)");
+      expect(doc).not.toMatch(/3D codebase landscape/i);
     }
+  });
+
+  it("keeps the model test to the rule it is the example of", () => {
+    const source = fs.readFileSync(
+      path.join(
+        REPO_ROOT,
+        "tests",
+        "integration",
+        "wavespeed-google-nano-banana-3-text-to-image-sales.test.ts"
+      ),
+      "utf8"
+    );
+    const promptOf = (name: string): string => {
+      const match = source.match(
+        new RegExp(`const ${name} =\\s*"((?:[^"\\\\]|\\\\.)+)"`)
+      );
+      if (match === null) throw new Error(`${name} is not a string literal`);
+      return match[1];
+    };
+    const frames = [
+      { name: "VERTICAL_PROMPT", format: "9:16" },
+      { name: "SQUARE_PROMPT", format: "1:1" },
+    ] as const;
+    for (const { name, format } of frames) {
+      const prompt = promptOf(name);
+      expect(prompt.startsWith(`A ${T2I_FORMATS[format].shape} `)).toBe(true);
+      expect(prompt.length).toBeLessThanOrEqual(DEFAULT_MAX_CHARS);
+      const copy = quotedCopy(prompt);
+      expect(copy.length).toBeLessThanOrEqual(MAX_COPY_PIECES);
+      expect(copy).toContain(BRAND.wordmark);
+      expect(prompt).toContain(BRAND.background);
+      expect(source).toContain(`aspect_ratio: "${format}"`);
+      expect(source).toContain(`--format ${format}`);
+    }
+    expect(promptOf("VERTICAL_PROMPT")).not.toBe(promptOf("SQUARE_PROMPT"));
   });
 });

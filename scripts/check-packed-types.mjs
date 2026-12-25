@@ -28,11 +28,14 @@ import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
-import { REPO_ROOT, readProviderNames } from "./lib/provider-inventory.mjs";
+import {
+  installPacked,
+  linkDependency,
+  providerDirs,
+} from "./lib/packed-packages.mjs";
 
 const execFileAsync = promisify(execFile);
 const require = createRequire(import.meta.url);
-const PACK_CONCURRENCY = 6;
 const MAX_ERROR_LINES = 40;
 
 class CheckFailure extends Error {}
@@ -42,87 +45,12 @@ function fail(message) {
   throw new CheckFailure(message);
 }
 
-/** Every `exports` key as an import specifier (`"."` is the bare name). */
-function exportSpecifiers(manifest) {
-  const keys = manifest.exports ? Object.keys(manifest.exports) : ["."];
-  return keys.map((key) =>
-    key === "." ? manifest.name : `${manifest.name}${key.slice(1)}`
-  );
-}
-
-async function packAll(providers, destination) {
-  const queue = [...providers];
-  const workers = Array.from({ length: PACK_CONCURRENCY }, async () => {
-    while (queue.length > 0) {
-      const name = queue.shift();
-      await execFileAsync("pnpm", ["pack", "--pack-destination", destination], {
-        cwd: path.join(REPO_ROOT, "packages", "provider", name),
-      });
-    }
-  });
-  await Promise.all(workers);
-}
-
-function linkDependency(nodeModules, name) {
-  const source = path.join(REPO_ROOT, "node_modules", name);
-  if (!fs.existsSync(source)) {
-    fail(`dependency ${name} is not installed at the repository root`);
-  }
-  const target = path.join(nodeModules, name);
-  fs.mkdirSync(path.dirname(target), { recursive: true });
-  fs.symlinkSync(source, target, "dir");
-}
-
 async function main() {
   const keep = process.argv.includes("--keep");
-  const providers = readProviderNames();
-  const unbuilt = providers.filter(
-    (name) =>
-      !fs.existsSync(
-        path.join(REPO_ROOT, "packages", "provider", name, "dist", "src")
-      )
-  );
-  if (unbuilt.length > 0) {
-    fail(`no dist/ for ${unbuilt.join(", ")}; run pnpm run build first`);
-  }
-
   const work = fs.mkdtempSync(path.join(os.tmpdir(), "apicity-packed-types-"));
   try {
-    const tarballs = path.join(work, "tarballs");
-    const nodeModules = path.join(work, "node_modules");
-    fs.mkdirSync(tarballs);
-    await packAll(providers, tarballs);
-    const packed = fs.readdirSync(tarballs).filter((f) => f.endsWith(".tgz"));
-    if (packed.length !== providers.length) {
-      fail(
-        `packed ${packed.length} tarballs for ${providers.length} providers`
-      );
-    }
-
-    const specifiers = [];
-    const dependencies = new Set(["@types/node"]);
-    for (const [index, tarball] of packed.entries()) {
-      const stage = path.join(work, "stage", String(index));
-      fs.mkdirSync(stage, { recursive: true });
-      await execFileAsync("tar", [
-        "-xzf",
-        path.join(tarballs, tarball),
-        "-C",
-        stage,
-        "--strip-components=1",
-      ]);
-      const manifest = JSON.parse(
-        fs.readFileSync(path.join(stage, "package.json"), "utf8")
-      );
-      const target = path.join(nodeModules, manifest.name);
-      fs.mkdirSync(path.dirname(target), { recursive: true });
-      fs.renameSync(stage, target);
-      specifiers.push(...exportSpecifiers(manifest));
-      for (const name of Object.keys(manifest.dependencies ?? {})) {
-        dependencies.add(name);
-      }
-    }
-    for (const name of dependencies) linkDependency(nodeModules, name);
+    const { manifests, specifiers } = await installPacked(providerDirs(), work);
+    linkDependency(work, "@types/node");
 
     const consumer = specifiers
       .map((spec, i) => `import * as m${i} from "${spec}";\nvoid m${i};`)
@@ -173,11 +101,11 @@ async function main() {
       }
       fail(
         `${(output.match(/error TS\d+/g) ?? []).length} type errors across ` +
-          `${packed.length} packed providers (node16, skipLibCheck false)`
+          `${manifests.length} packed providers (node16, skipLibCheck false)`
       );
     }
     console.log(
-      `check:packed-types: ${packed.length} packed providers, ` +
+      `check:packed-types: ${manifests.length} packed providers, ` +
         `${specifiers.length} entry points type-check under node16 ` +
         `(skipLibCheck false)`
     );

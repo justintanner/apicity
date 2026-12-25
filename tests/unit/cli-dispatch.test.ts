@@ -1,5 +1,13 @@
-import { spawn } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { execFileSync, spawn } from "node:child_process";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -115,9 +123,44 @@ const NO_DIST = "run `pnpm run build:cli` first";
 // entrypoint runs as a process, and the defect it pins (a piped document cut
 // off *with status 0*) was invisible to every other test in the suite.
 const FLUSH_TITLE = "writes the whole document to a pipe drained slowly";
+const CATALOG_TITLE = "ignores a working directory's scripts/endpoint-docs.tsv";
 const hasBin = existsSync(binPath);
 
 describe("apicity bin", () => {
+  it.skipIf(!hasBin)(
+    hasBin ? CATALOG_TITLE : `${CATALOG_TITLE} [skipped: ${NO_DIST}]`,
+    () => {
+      const cwd = mkdtempSync(join(tmpdir(), "apicity-catalog-"));
+      const commands = () => {
+        const stdout = execFileSync(
+          process.execPath,
+          [binPath, "commands", "--json"],
+          {
+            cwd,
+            env: { HOME: cwd },
+            encoding: "utf8",
+            maxBuffer: 8 * 1024 * 1024,
+          }
+        );
+        return (JSON.parse(stdout) as { data: unknown[] }).data;
+      };
+      try {
+        const clean = commands();
+        mkdirSync(join(cwd, "scripts"));
+        writeFileSync(
+          join(cwd, "scripts/endpoint-docs.tsv"),
+          "provider\tdotPath\tmethod\tfullUrl\tdocsUrl\n" +
+            "openai\tv1.models\tGET\thttps://api.openai.com/v1/models\thttps://example.com/docs\n"
+        );
+        const actual = commands();
+        expect(actual.length).toBe(clean.length);
+        expect(actual).toEqual(clean);
+      } finally {
+        rmSync(cwd, { recursive: true, force: true });
+      }
+    }
+  );
+
   it.skipIf(!hasBin)(
     hasBin ? FLUSH_TITLE : `${FLUSH_TITLE} [skipped: ${NO_DIST}]`,
     async () => {

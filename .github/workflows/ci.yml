@@ -142,6 +142,13 @@ jobs:
       - name: Type-check packed providers (node16 consumer)
         run: pnpm run check:packed-types
 
+      # Import every packed entry point and make a few loopback calls on the
+      # oldest Node each `engines` allows, Bun, Deno and Cloudflare Workers: the
+      # runtimes README.md names. The only step that is not in `ci:local`,
+      # because it downloads those runtimes (ac-qqn00p).
+      - name: Check supported runtimes
+        run: pnpm run check:runtimes
+
       # Type-check the whole tests/ tree (tests/tsconfig.json). The build step
       # above only tsc's packages/**, and test:run executes rather than
       # type-checks the vitest suite, so without this a test-only type

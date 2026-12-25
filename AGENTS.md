@@ -108,6 +108,7 @@ pnpm run lint:provider -- <name-or-path> # Scoped ESLint + provider-relevant che
 pnpm run typecheck:provider -- <name-or-path> # Fast provider typecheck; falls back to full on shared/package diffs
 pnpm run check:readme-types      # Type-check every TypeScript block in the generated READMEs and hand-written docs (part of ci:local)
 pnpm run check:packed-types      # After build: pack every provider, type-check a node16 consumer (part of ci:local)
+pnpm run check:runtimes          # After build: run the packed packages on Node 18/20, Bun, Deno and workerd (CI step; not in ci:local)
 pnpm run test:run                # Run tests once (Polly.js replay; no network)
 pnpm run test:affected           # Provider tests for provider-only diffs; full fallback otherwise
 pnpm run test:provider -- <name-or-path> # Typecheck + replay one provider

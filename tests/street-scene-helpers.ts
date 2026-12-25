@@ -19,13 +19,18 @@ import path from "node:path";
 // street: a single first frame gets the street alone and the clip brings it
 // to life.
 //
+// An endpoint that fetches its inputs gets `photoUrl(id)`; one that takes
+// bytes gets `photoDataUrl`, `photoBytes` or `photoPath`.
+//
 // Take the street with the fewest recordings, so the outputs differ:
 //
 //   grep -rhoE '"(soi|flood|motorbike)[A-Za-z]+"' tests/integration \
 //     | sort | uniq -c
 //
 // Never edit a scene per model. A model that names its inputs with a token
-// (for example `@Image1`) gets that token through `refs`.
+// (for example `@Image1`) gets that token through `refs`. A recorded request
+// body holds the prompt, so a scene that has a recording changes only
+// together with a re-record of every test that uses it.
 
 export type StreetPhotoRole = "person" | "street";
 
@@ -37,6 +42,12 @@ export interface StreetPhoto {
   readonly height: number;
   readonly bytes: number;
   readonly sha256: string;
+  /**
+   * The commit on `main` that added these bytes, or `null` in the pull
+   * request that adds them. `photoUrl` pins to it, so a recorded request body
+   * never changes: a replaced photo gets the commit that replaced it.
+   */
+  readonly commit: string | null;
   /** What the photo shows, for choosing one and for checking an output. */
   readonly shows: string;
 }
@@ -47,6 +58,9 @@ export const STREET_PHOTO_MIME_TYPE = "image/jpeg";
 /** The size cap `tests/fixtures/photos/prepare.sh` holds each photo to. */
 export const STREET_PHOTO_MAX_BYTES = 400_000;
 
+/** #1222, which added the first nine photos. */
+const FIRST_SET_COMMIT = "e7d427fbb854333f79f2c609674ce65646ee7f76";
+
 export const STREET_PHOTOS = {
   danang: {
     file: "danang.jpg",
@@ -55,6 +69,7 @@ export const STREET_PHOTOS = {
     height: 1589,
     bytes: 324863,
     sha256: "bb51c2ddbdbeebd607c9797eef1542c2008c04f2cf523847552ed585289a66bf",
+    commit: FIRST_SET_COMMIT,
     shows:
       "The operator, head and shoulders, in a cable car with forest behind: short tousled light-brown hair, blue eyes, olive-green crew-neck T-shirt.",
   },
@@ -65,6 +80,7 @@ export const STREET_PHOTOS = {
     height: 1600,
     bytes: 395540,
     sha256: "7017235017cf09e32a7e7def1026cb648f33053ce1828666a758435ffc1adf48",
+    commit: FIRST_SET_COMMIT,
     shows:
       "A cracked concrete soi between beige walls in morning sun: a tangle of cables and a parked scooter on the right, plants at the far end, condo towers behind.",
   },
@@ -75,6 +91,7 @@ export const STREET_PHOTOS = {
     height: 1600,
     bytes: 387037,
     sha256: "3fef2a38370e024a35dc5e5d2dee160083c9bbdedad80a9632315a7b27bdaf6f",
+    commit: FIRST_SET_COMMIT,
     shows:
       "A straight, empty soi under heavy overhead wires: white buildings and shrubs on the left, a grey block wall and a red hydrant on the right, blue sky with big clouds.",
   },
@@ -85,6 +102,7 @@ export const STREET_PHOTOS = {
     height: 1440,
     bytes: 379122,
     sha256: "abdfc2dd8fbd28aefaa3d7a4b55d77ba5db8fd4eb11a34705e3726020fa8c6db",
+    commit: FIRST_SET_COMMIT,
     shows:
       "Looking down a wet concrete lane at a wide puddle of green standing water with a strip of holographic litter in it; a tarp-covered car on the right, scooters against the wall at the top.",
   },
@@ -95,6 +113,7 @@ export const STREET_PHOTOS = {
     height: 1600,
     bytes: 373406,
     sha256: "7a3335d23b0d89fd6d4c047db85cf48670618b0d65d6e3c42a1198225a264e0c",
+    commit: FIRST_SET_COMMIT,
     shows:
       "A flooded street after rain: ankle-deep brown water over the yellow centre line, a white wall with a red hydrant on the left, a grey wall on the right, overcast sky.",
   },
@@ -105,6 +124,7 @@ export const STREET_PHOTOS = {
     height: 1440,
     bytes: 395387,
     sha256: "3529e6fa03f12c1006a8ff822aa17c7cdcb375be47e2b1743d780ae7b062dc0f",
+    commit: FIRST_SET_COMMIT,
     shows:
       "A flooded soi in the rain: shophouses with potted plants on the right, a blue pickup and a blue bin by a white wall on the left, a BTS station across the end of the street.",
   },
@@ -115,6 +135,7 @@ export const STREET_PHOTOS = {
     height: 1600,
     bytes: 382906,
     sha256: "2e64ebe135ab9c94cc1211bc0cad4553098c85ca6ba1e267ce8eb510b50a164d",
+    commit: FIRST_SET_COMMIT,
     shows:
       "The soi of soiAlley under knee-deep flood water: beige walls, a rusted folding gate and hanging cables on the right, a weathered wooden post in the foreground, condo towers behind.",
   },
@@ -125,6 +146,7 @@ export const STREET_PHOTOS = {
     height: 1440,
     bytes: 388709,
     sha256: "f5defd52c02b3314208a50916f1d204b9f96eff8f94ac3830135665c7c1a2c5e",
+    commit: FIRST_SET_COMMIT,
     shows:
       "Looking down from a footbridge on a flooded main road beside the BTS viaduct: cars, motorbikes and a green truck push through brown water, people wade along the right-hand kerb.",
   },
@@ -135,6 +157,7 @@ export const STREET_PHOTOS = {
     height: 1600,
     bytes: 376380,
     sha256: "58241a00a16d31973e12805f681eab3a43462998870c3156b4f7d438c26c5f7d",
+    commit: FIRST_SET_COMMIT,
     shows:
       "A brick sidewalk in hard sun beside a road: a long row of parked motorbikes under trees on the left, a puddle in the gutter, a BTS pillar ahead.",
   },
@@ -259,6 +282,27 @@ export function photoPath(id: StreetPhotoId): string {
 
 export function photoBytes(id: StreetPhotoId): Buffer {
   return readFileSync(photoPath(id));
+}
+
+/**
+ * The public URL of a photo entry. A photo that has not landed on `main` has
+ * none: nothing can fetch it yet.
+ */
+export function pinnedUrlOf(photo: StreetPhoto): string {
+  if (photo.commit === null) {
+    throw new Error(
+      `${photo.file} is not on main yet: set its commit in STREET_PHOTOS once it has landed`
+    );
+  }
+  return `https://raw.githubusercontent.com/justintanner/apicity/${photo.commit}/tests/fixtures/photos/${photo.file}`;
+}
+
+/**
+ * The photo as a public URL, for endpoints that fetch their inputs. GitHub
+ * serves the committed bytes as `image/jpeg`.
+ */
+export function photoUrl(id: StreetPhotoId): string {
+  return pinnedUrlOf(STREET_PHOTOS[id]);
 }
 
 /** The photo as a data URL, for endpoints that take image bytes inline. */

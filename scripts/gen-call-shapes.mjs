@@ -5,9 +5,8 @@
  * `scripts/endpoint-docs.tsv` says which URL each endpoint calls, but not how
  * that URL's `{placeholder}` segments reach the function: a leading positional
  * argument, a property of the request object, or a credential the factory
- * substitutes. The MCP server this CLI replaced bound every placeholder
- * positionally, which was right for well under half of them; that is why the
- * CLI reads a table generated here from the endpoint sources instead.
+ * substitutes. Read every signature too, since an endpoint can also take
+ * arguments that never appear in its URL.
  *
  * The walk is the same ts-morph walker `pnpm run lint:endpoints` uses, loaded
  * once. Request-object properties are read syntactically — interfaces, type
@@ -30,6 +29,7 @@ import { loadProject, walkAllEndpoints } from "./lib/endpoint-walk.mjs";
 import {
   OVERRIDES,
   PROVIDER_SOURCE_ALIASES,
+  UNWALKED_ROWS,
   callShapeKey,
   classifyAll,
 } from "./lib/call-shapes.mjs";
@@ -353,6 +353,90 @@ function isStringOrObjectUnion(typeNode, index) {
   return hasString && hasObject;
 }
 
+/** Include literal unions and optional overloads such as string | AbortSignal. */
+function primitiveName(typeNode) {
+  const kind = typeNode?.getKind();
+  if (kind === SyntaxKind.StringKeyword || kind === SyntaxKind.StringLiteral)
+    return "string";
+  if (kind === SyntaxKind.NumberKeyword || kind === SyntaxKind.NumericLiteral)
+    return "number";
+  if (
+    kind === SyntaxKind.BooleanKeyword ||
+    kind === SyntaxKind.TrueKeyword ||
+    kind === SyntaxKind.FalseKeyword
+  )
+    return "boolean";
+  if (kind === SyntaxKind.LiteralType)
+    return primitiveName(typeNode.getLiteral());
+  if (kind === SyntaxKind.ParenthesizedType)
+    return primitiveName(typeNode.getTypeNode());
+  if (kind === SyntaxKind.UnionType) {
+    const types = new Set(
+      typeNode
+        .getTypeNodes()
+        .filter(
+          (node) => !["undefined", "AbortSignal"].includes(node.getText())
+        )
+        .map(primitiveName)
+    );
+    if (types.size === 1) return [...types][0];
+  }
+  return undefined;
+}
+
+function isStringArray(typeNode) {
+  if (!typeNode) return false;
+  const kind = typeNode.getKind();
+  if (kind === SyntaxKind.TypeOperator) {
+    return isStringArray(typeNode.getTypeNode());
+  }
+  if (kind === SyntaxKind.ArrayType) {
+    return typeNode.getElementTypeNode().getKind() === SyntaxKind.StringKeyword;
+  }
+  if (kind === SyntaxKind.TypeReference) {
+    const name = typeNode.getTypeName().getText();
+    const arg = typeNode.getTypeArguments()[0];
+    return (
+      (name === "Array" || name === "ReadonlyArray") &&
+      arg?.getKind() === SyntaxKind.StringKeyword
+    );
+  }
+  return false;
+}
+
+/**
+ * What kind of value one declared parameter takes. The classifier decides
+ * from this, and never from the parameter's name:
+ *   `request`   a request object whose keys were read, or the object arm of
+ *               an overloaded `string | Request` slot
+ *   `named`     a named Request type, including namespace-qualified types
+ *   `primitive` only ever a string, number, boolean or literal
+ *   `string[]`  an array of strings
+ *   `binary`    a Blob or File
+ *   `other`     anything else; needs a ruling
+ */
+function parameterKind(typeNode, properties, stringUnion, primitive) {
+  if (stringUnion || properties !== null) return "request";
+  if (primitive) return "primitive";
+  if (isStringArray(typeNode)) return "string[]";
+  if (typeNode?.getKind() === SyntaxKind.TypeReference) {
+    const name = typeNode.getTypeName().getText();
+    if (name === "Blob" || name === "File") return "binary";
+    if (name.endsWith("Request")) return "named";
+  }
+  return "other";
+}
+
+/**
+ * A call-options object whose only member is `signal` is the signal slot
+ * under another name (zaicoding's `opts?: ZaiCodingCallOptions`).
+ */
+function isSignalCarrier(properties) {
+  return (
+    properties !== null && properties.size === 1 && properties.has("signal")
+  );
+}
+
 /** The parameter facts the classifier needs, for one walked leaf. */
 function leafParams(leaf, index) {
   const node = leaf.leafNode;
@@ -371,17 +455,28 @@ function leafParams(leaf, index) {
         isRequestObject: properties !== null,
         isStringUnion: false,
         properties: properties ? [...properties] : undefined,
+        kind: "request",
+        position: 0,
       },
     ];
   }
 
   if (!node.getParameters) return null;
   const params = [];
+  let sawSignal = false;
   for (const param of node.getParameters()) {
-    if (isSignalParam(param)) continue;
+    if (isSignalParam(param)) {
+      sawSignal = true;
+      continue;
+    }
     const typeNode = param.getTypeNode();
     const properties = typeNodeKeys(typeNode, index);
+    if (param.isOptional() && isSignalCarrier(properties)) {
+      sawSignal = true;
+      continue;
+    }
     const stringUnion = isStringOrObjectUnion(typeNode, index);
+    const primitive = primitiveName(typeNode);
     params.push({
       name: param.getName(),
       optional:
@@ -389,6 +484,11 @@ function leafParams(leaf, index) {
       isRequestObject: properties !== null && !stringUnion,
       isStringUnion: stringUnion,
       properties: properties ? [...properties] : undefined,
+      kind: parameterKind(typeNode, properties, stringUnion, primitive),
+      primitive,
+      position: params.length,
+      // A real input declared after the signal cannot be bound positionally.
+      afterSignal: sawSignal || undefined,
     });
   }
   return params;
@@ -489,9 +589,8 @@ function makeLookup(leafIndex) {
 
 const HEADER = `// GENERATED by scripts/gen-call-shapes.mjs — do not edit.
 //
-// How each endpoint's URL {placeholder} segments reach its function: as a
-// leading positional argument, as a property of the request object, or as a
-// credential the factory substitutes. Regenerate with:
+// Maps URL placeholders and additional arguments to function inputs.
+// Also marks endpoints that take no request object. Regenerate with:
 //
 //   pnpm run gen:call-shapes
 //
@@ -527,6 +626,21 @@ export interface CallShapePositional {
   alias?: string;
 }
 
+export interface CallShapeArgument {
+  /** The parameter name the endpoint declares: the \`--data\` property. */
+  param: string;
+  /** Its snake_case spelling, accepted too. Absent when it is the same. */
+  alias?: string;
+  /** Its position among the endpoint's parameters, the signal excluded. */
+  index: number;
+  /** True when the endpoint may be called without it. */
+  optional: boolean;
+  /** What the value must be. Only a \`string\` is also a flag. */
+  type: "string" | "number" | "boolean" | "string[]" | "json" | "file";
+  /** For \`json\`: where a file sits inside the value, as \`[].data\`. */
+  files?: string[];
+}
+
 export interface CallShapeField {
   placeholder: string;
   /** The request-object property that carries it. */
@@ -545,6 +659,16 @@ export interface CallShape {
   injected: string[];
   /** Placeholders the endpoint derives internally. */
   derived: string[];
+  /**
+   * Arguments no URL placeholder names, read from \`--data\` by property.
+   * Absent when the endpoint has none.
+   */
+  arguments?: CallShapeArgument[];
+  /**
+   * \`"none"\` when the endpoint takes no request object: a request body is
+   * then a usage error. Absent when it takes one.
+   */
+  body?: "none";
 }
 
 /** \`provider\\tMETHOD\\tdotPath\` — the key every lookup in this table uses. */
@@ -557,8 +681,8 @@ export function callShapeKey(
 }
 
 /**
- * Endpoints whose URL carries a placeholder other than {query}, or whose
- * function overloads an optional string ID argument.
+ * Endpoints with URL placeholders other than {query}, optional ID overloads,
+ * additional arguments from \`--data\`, or no request object.
  */
 export const CALL_SHAPES: Record<string, CallShape> = {
 ${entries.join("\n")}
@@ -597,7 +721,11 @@ async function main() {
   const rows = await loadRows();
   const index = buildDeclarationIndex();
   const leafIndex = await buildLeafIndex(index);
-  const { shapes, unresolved } = classifyAll(rows, makeLookup(leafIndex));
+  const { shapes, unresolved } = classifyAll(
+    rows,
+    makeLookup(leafIndex),
+    UNWALKED_ROWS
+  );
 
   if (unresolved.length > 0) {
     reportUnresolved(unresolved);

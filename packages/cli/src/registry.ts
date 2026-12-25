@@ -103,7 +103,9 @@ export async function buildRegistry(
   for (const row of rows) {
     const inst = instances.get(row.provider);
     if (!inst) continue;
-    const resolved = resolveEndpointFn(inst, row.method, row.dotPath);
+    const resolved = resolveEndpointFn(inst, row.method, row.dotPath, {
+      skipMethodLeaf: ownsMethodLeaf(rows, row),
+    });
     if (!resolved) continue;
     endpoints.push({
       ...row,
@@ -136,20 +138,46 @@ export type EndpointResolution =
   | { fn: null; reason: "not-found" }
   | { fn: null; reason: "ambiguous"; roots: string[] };
 
+export interface ResolveOptions {
+  /**
+   * Skip the method-leaf fallback: another catalog row owns the function at
+   * `<dotPath>.<method>`, so it is not this row's. See `ownsMethodLeaf`.
+   */
+  skipMethodLeaf?: boolean;
+}
+
 /**
- * Resolve a catalog row, saying why when it cannot. The path strategies of
- * `resolveEndpointFn` run first and are unchanged. Only when every one of them
- * misses does the sub-provider fallback run: a sub-provider mounted at the root
- * whose key is not a segment of its dot paths (kie's `suno` tree serves
- * `api.v1.generate`). It must find exactly one distinct function across all
- * root keys; two are refused as ambiguous instead of picked by key order.
+ * True when the catalog holds a row at `<dotPath>.<method>` for the same
+ * provider and method. That row reaches the method-named leaf by its own
+ * path, so the row at `<dotPath>` must not fall back to it: elevenlabs
+ * `get...ragIndex` is `{ overview, get }`, and `get` there is the document
+ * endpoint of the `...ragIndex.get` row, not the overview.
+ */
+export function ownsMethodLeaf(
+  rows: ReadonlyArray<Pick<EndpointTsvRow, "provider" | "method" | "dotPath">>,
+  row: Pick<EndpointTsvRow, "provider" | "method" | "dotPath">
+): boolean {
+  const leaf = `${row.dotPath}.${row.method.toLowerCase()}`;
+  return rows.some(
+    (other) =>
+      other.provider === row.provider &&
+      other.method === row.method &&
+      other.dotPath === leaf
+  );
+}
+
+/**
+ * Try the catalog path first. Some sub-providers sit at a root key missing
+ * from their dot paths (KIE's `suno` tree serves `api.v1.generate`).
+ * In that case accept only a unique function across the root keys.
  */
 export function resolveEndpoint(
   provider: InstantiatedProvider,
   method: string,
-  dotPath: string
+  dotPath: string,
+  options: ResolveOptions = {}
 ): EndpointResolution {
-  const direct = resolveByPath(provider, method, dotPath);
+  const direct = resolveByPath(provider, method, dotPath, options);
   if (direct) return { fn: direct, via: "path" };
   const m = method.toLowerCase();
   const segs = dotPath.split(".");
@@ -180,9 +208,10 @@ export function resolveEndpoint(
 export function resolveEndpointFn(
   provider: InstantiatedProvider,
   method: string,
-  dotPath: string
+  dotPath: string,
+  options: ResolveOptions = {}
 ): EndpointFn | null {
-  return resolveEndpoint(provider, method, dotPath).fn;
+  return resolveEndpoint(provider, method, dotPath, options).fn;
 }
 
 // Providers don't all share the same shape: most expose a `post`/`get`/...
@@ -192,7 +221,8 @@ export function resolveEndpointFn(
 function resolveByPath(
   provider: InstantiatedProvider,
   method: string,
-  dotPath: string
+  dotPath: string,
+  options: ResolveOptions
 ): EndpointFn | null {
   const m = method.toLowerCase();
   const segs = dotPath.split(".");
@@ -215,7 +245,9 @@ function resolveByPath(
     }
   }
   for (const c of candidates) {
-    const fn = walkPathOrMethodLeaf(c, segs, m);
+    const fn = options.skipMethodLeaf
+      ? walkPath(c, segs)
+      : walkPathOrMethodLeaf(c, segs, m);
     if (fn) return fn;
   }
   // kie style B: sub-provider key is one of the URL path segments rather than

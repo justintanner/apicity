@@ -11,6 +11,7 @@ import {
 import { callEndpoint } from "../../packages/cli/src/invoke";
 import {
   loadTsv,
+  ownsMethodLeaf,
   resolveEndpoint,
   resolveEndpointFn,
   type EndpointFn,
@@ -117,24 +118,41 @@ describe("catalog resolution", () => {
   it("resolves every endpoint-docs.tsv row, or names the reason", async () => {
     const unresolved: string[] = [];
     const viaSubProvider: string[] = [];
-    for (const row of await loadTsv()) {
+    // One function per upstream endpoint: two rows that differ in method or
+    // URL and reach the same function mean one of them calls the wrong one
+    // (ac-za4kjn: the rag-index overview row resolved to the document `get`).
+    const endpointsByFn = new Map<EndpointFn, Set<string>>();
+    const rows = await loadTsv();
+    for (const row of rows) {
       const key = `${row.provider} ${row.method} ${row.dotPath}`;
       const result = resolveEndpoint(
         (await instance(row.provider)) as Record<string, unknown>,
         row.method,
-        row.dotPath
+        row.dotPath,
+        { skipMethodLeaf: ownsMethodLeaf(rows, row) }
       );
       if (result.fn === null) {
         if (!UNRESOLVED_ALLOWLIST.has(key))
           unresolved.push(`${key} (${result.reason})`);
         continue;
       }
+      const endpoint = `${row.provider} ${row.method} ${row.fullUrl
+        .replace("{query}", "")
+        .replace(/\/$/, "")}`;
+      if (!endpointsByFn.has(result.fn))
+        endpointsByFn.set(result.fn, new Set());
+      endpointsByFn.get(result.fn)!.add(endpoint);
       if (result.via === "sub-provider")
         viaSubProvider.push(
           `${row.provider} ${result.root} ${row.method} ${row.dotPath}`
         );
     }
     expect(unresolved).toEqual([]);
+    expect(
+      [...endpointsByFn.values()]
+        .filter((endpoints) => endpoints.size > 1)
+        .map((endpoints) => [...endpoints].sort())
+    ).toEqual([]);
     expect(viaSubProvider.sort()).toEqual(
       SUNO_ROOT_ROWS.map((row) => `kie suno ${row}`).sort()
     );
@@ -146,7 +164,8 @@ describe("catalog resolution", () => {
     const invalidSchema: string[] = [];
     const staleExemptions: string[] = [];
 
-    for (const row of await loadTsv()) {
+    const rows = await loadTsv();
+    for (const row of rows) {
       if (!WRITE_METHODS.has(row.method)) continue;
       const key = `${row.provider} ${row.method} ${row.dotPath}`;
       seenWriteRows.add(key);
@@ -154,7 +173,8 @@ describe("catalog resolution", () => {
       const fn = resolveEndpointFn(
         (await instance(row.provider)) as Record<string, unknown>,
         row.method,
-        row.dotPath
+        row.dotPath,
+        { skipMethodLeaf: ownsMethodLeaf(rows, row) }
       ) as EndpointFn | null;
       expect(fn, key).toBeTypeOf("function");
 

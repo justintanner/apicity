@@ -2,6 +2,7 @@ import { startCapture, runHarCommand } from "./har.js";
 import { readFileSync } from "node:fs";
 
 import {
+  normalizeRequest,
   parseEndpointFlags,
   parseGlobalFlags,
   requireRequestFields,
@@ -9,8 +10,12 @@ import {
   type GlobalFlags,
   type StdinReader,
 } from "./args.js";
-import { CALL_SHAPES, callShapeKey } from "./call-shapes.js";
-import { findEntries, loadCatalog, selectEntry } from "./catalog.js";
+import {
+  callShapeFor,
+  findEntries,
+  loadCatalog,
+  selectEntry,
+} from "./catalog.js";
 import type { CatalogEntry } from "./catalog.js";
 import { loadCostHelpers } from "./cost.js";
 import {
@@ -60,6 +65,7 @@ import {
   type ProviderOverrides,
   type ProviderSpec,
 } from "./providers.js";
+import { ownsMethodLeaf } from "./registry.js";
 import { installVerboseFetch } from "./verbose.js";
 import { readPackageVersion } from "./version.js";
 
@@ -359,9 +365,12 @@ export interface EndpointOptions {
  *
  * A `WS` catalog row documents a WebSocket-only endpoint (`describe`,
  * `commands`, and `--help` still work on it), but the CLI never opens a live
- * socket session.
+ * socket session. File arguments also need an SDK caller that can pass a Blob.
  */
-export function assertCallableEntry(entry: CatalogEntry): void {
+export function assertCallableEntry(
+  entry: CatalogEntry,
+  shape = callShapeFor(entry)
+): void {
   if (entry.method === "WS") {
     throw new CliError(
       "usage",
@@ -371,6 +380,46 @@ export function assertCallableEntry(entry: CatalogEntry): void {
       }
     );
   }
+  const file = shape?.arguments?.find(
+    (argument) => argument.type === "file" || argument.files !== undefined
+  );
+  if (file) {
+    throw new CliError(
+      "usage",
+      `${entry.provider} ${entry.dotPath} takes a file ("${file.param}"). The CLI cannot send local files`,
+      {
+        hint: `run: apicity describe ${entry.provider} ${entry.dotPath} for its arguments, then call it from code`,
+      }
+    );
+  }
+}
+
+/**
+ * What to say when a body reaches an endpoint that takes none: name the rows
+ * one segment below it on the same method, which is where the caller's field
+ * usually belongs (`...ragIndex` takes nothing; `...ragIndex.get` takes
+ * `--documentationId`).
+ */
+function noBodyHint(catalog: CatalogEntry[], entry: CatalogEntry): string {
+  const prefix = `${entry.dotPath}.`;
+  const related = catalog
+    .filter(
+      (other) =>
+        other.provider === entry.provider &&
+        other.method === entry.method &&
+        other.dotPath.startsWith(prefix) &&
+        !other.dotPath.slice(prefix.length).includes(".")
+    )
+    .slice(0, 3)
+    .map((other) =>
+      [
+        `apicity ${other.provider} ${other.dotPath}`,
+        ...other.pathParams.map((name) => `--${name} <value>`),
+      ].join(" ")
+    );
+  return related.length === 0
+    ? "drop --data and --data-file"
+    : `drop --data and --data-file, or call: ${related.join("; ")}`;
 }
 
 /**
@@ -451,11 +500,21 @@ export async function runEndpoint(
     const entry = selectEntry(entries, flags.method);
     context.provider = entry.provider;
     context.method = entry.method;
-    assertCallableEntry(entry);
-    const shape = CALL_SHAPES[callShapeKey(provider, entry.method, dotPath)];
+    const shape = callShapeFor(entry);
+    assertCallableEntry(entry, shape);
     const bound = parseEndpointFlags(endpointArgv, shape);
     const body = await resolveRequestBody(flags, options.readStdin);
-    const request = mergeRequestFields(body, bound.fields);
+    const request = normalizeRequest(
+      shape,
+      mergeRequestFields(body, bound.fields),
+      {
+        noBodyHint:
+          shape?.body === "none" && !shape.arguments && body !== undefined
+            ? noBodyHint(catalog, entry)
+            : undefined,
+        positional: bound.positional,
+      }
+    );
     requireRequestFields(shape, request);
 
     await resolveCredentials({
@@ -561,7 +620,8 @@ export async function runEndpoint(
                 positional: bound.positional,
                 body: request,
                 otp: flags.otp,
-              })
+              }),
+              { skipMethodLeaf: ownsMethodLeaf(catalog, entry) }
             ),
         });
       } catch (err) {

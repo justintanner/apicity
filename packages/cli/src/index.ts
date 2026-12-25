@@ -50,6 +50,7 @@ export {
   CALL_SHAPES,
   callShapeKey,
   type CallShape,
+  type CallShapeArgument,
   type CallShapeField,
   type CallShapePositional,
 } from "./call-shapes.js";
@@ -210,6 +211,7 @@ export {
 } from "./envelope.js";
 export {
   GLOBAL_FLAGS,
+  normalizeRequest,
   parseEndpointFlags,
   parseGlobalFlags,
   requireRequestFields,
@@ -217,6 +219,7 @@ export {
   type BodySources,
   type EndpointFlagValues,
   type GlobalFlags,
+  type NormalizeRequestOptions,
   type ParsedGlobalFlags,
   type StdinReader,
 } from "./args.js";

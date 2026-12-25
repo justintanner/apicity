@@ -54,11 +54,10 @@ WebSocket sessions (use `apicity describe <provider> <dotPath>` — with
 open the session from code). `apicity <provider>` on its own is shorthand for
 `apicity commands --provider <provider>`.
 
-### Parameters: three kinds, one grammar
+### Parameters
 
-Every URL placeholder is passed as `--<name> <value>` (or `--<name>=<value>`),
-and what the CLI does with it comes from the generated call-shape table, never
-from the URL:
+`apicity describe` shows which values an endpoint accepts. Write a flag as
+`--<name> <value>` or `--<name>=<value>`.
 
 - **Path parameters** are passed to the endpoint function as arguments.
   `apicity describe` lists them as `pathParams`.
@@ -75,18 +74,28 @@ from the URL:
   apicity s3 objects.get --data '{"bucket":"my-bucket","key":"photo.png"}'
   ```
 
-- **Provider-supplied placeholders** are not flags at all. Telegram's
-  `{token}` and thesportsdb's `{apiKey}` are substituted by the factory from
-  the credential, so naming one is a usage error rather than a token silently
-  forwarded or ignored.
+- **Additional arguments** appear in `dataParams` when the endpoint takes
+  arguments outside the URL. Pass them by name in `--data`. Check
+  `callShape.arguments` in `describe --json` for types, aliases and optional
+  values. A string also works as a flag. Keep large IDs in quotes in JSON
+  to preserve every digit.
 
-Both spellings of a name work: the URL's placeholder (`--vector_store_id`) and
-the property the endpoint declares (`--vectorStoreId`).
+  ```bash
+  apicity x v2.media.upload --method GET --mediaId 123
+  apicity x v2.media.upload --method GET --data '{"media_id":"123"}'
+  apicity xai managementApi.v1.collections.documents.batchGet --collectionId c1 --data '{"fileIds":["f1","f2"]}'
+  ```
 
-Every other request field goes in `--data`, and passing one as a flag is a
-usage error. That includes each query-string field of an endpoint whose URL
-ends in `{query}` (binance, openf1, omkar, ...): a flag value is the string as
-typed, while `--data` carries JSON types.
+- **Provider-supplied placeholders** come from the factory. For example,
+  passing Telegram's `{token}` or thesportsdb's `{apiKey}` as a flag is a
+  usage error.
+
+Both `--vector_store_id` and `--vectorStoreId` work for the same placeholder.
+For additional arguments either spelling also works in JSON. Choose one
+spelling per argument. A flag overrides the same key in `--data`.
+
+Put other request fields, including ordinary query filters, in `--data`.
+Flags carry strings and `--data` preserves JSON types.
 
 ```bash
 apicity omkar feed.trending --data '{"country":"TH"}'
@@ -98,6 +107,20 @@ apicity omkar feed.trending --data '{"country":"TH"}'
 last one is the only stdin the CLI ever reads, and nothing prompts. Passing
 both `--data` and `--data-file` is a usage error, as is a body that is not
 valid JSON.
+
+When `callShape.body` is `"none"`, the function has no request object.
+Only its declared arguments can go in `--data`. A bare value fills the
+next argument, so `--data '"123"'` works for X media status and
+`--data '["f1","f2"]'` works for xAI batchGet. A bare string can also fill
+an optional path ID when its flag is absent. Omit `--data` when there is
+no argument left.
+
+For the ElevenLabs RAG overview use `apicity elevenlabs
+v1.convai.knowledgeBase.ragIndex --method GET`. To inspect one document use
+`apicity elevenlabs v1.convai.knowledgeBase.ragIndex.get --documentationId doc_1`.
+
+If an argument has type `file` or lists nested `files`, use the provider SDK.
+The CLI rejects these uploads before loading credentials.
 
 ## Global flags
 

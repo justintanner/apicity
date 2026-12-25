@@ -45,6 +45,8 @@ describe("alibaba native uploads (OSS policy) integration", () => {
       import.meta.dirname,
       "..",
       "fixtures",
+      "legacy",
+      "2026-12",
       "cat1.jpg"
     );
     const bytes = fs.readFileSync(fixturePath);

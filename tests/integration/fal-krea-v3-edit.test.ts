@@ -22,7 +22,7 @@ describe("fal Krea 3 edit", () => {
     });
     const result = await provider.run.krea.v3.edit({
       prompt: "Keep the cat and soften the background",
-      image_urls: [fixtureDataUrl("cat1.jpg", "image/jpeg")],
+      image_urls: [fixtureDataUrl("legacy/2026-12/cat1.jpg", "image/jpeg")],
       image_size: { width: 1024, height: 1024 },
       reasoning_level: "low",
     });

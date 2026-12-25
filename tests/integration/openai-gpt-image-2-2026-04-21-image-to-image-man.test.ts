@@ -31,7 +31,7 @@ describe("openai gpt-image-2-2026-04-21 image-to-image integration (man portrait
       });
 
       const imageBuffer = readFileSync(
-        resolve(__dirname, "../fixtures/man.jpg")
+        resolve(__dirname, "../fixtures/legacy/2026-12/man.jpg")
       );
       const image = new Blob([imageBuffer], { type: "image/jpeg" });
 

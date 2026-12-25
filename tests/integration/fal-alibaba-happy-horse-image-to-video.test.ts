@@ -17,7 +17,7 @@ describe("fal Happy Horse image-to-video", () => {
       timeout: 900000,
     });
     const result = await provider.run.alibaba.happyHorse.imageToVideo({
-      image_url: `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/cat1.jpg", import.meta.url)).toString("base64")}`,
+      image_url: `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)).toString("base64")}`,
       prompt: "The cat slowly blinks.",
       resolution: "720p",
       duration: 3,

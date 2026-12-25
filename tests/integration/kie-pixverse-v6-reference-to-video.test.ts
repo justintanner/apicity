@@ -29,7 +29,11 @@ describe("kie pixverse-v6/reference-to-video integration", () => {
       });
 
       const subjectBlob = new Blob(
-        [readFileSync(resolve(__dirname, "../fixtures/man.jpg"))],
+        [
+          readFileSync(
+            resolve(__dirname, "../fixtures/legacy/2026-12/man.jpg")
+          ),
+        ],
         { type: "image/jpeg" }
       );
 
@@ -42,7 +46,11 @@ describe("kie pixverse-v6/reference-to-video integration", () => {
       expect(subjectUpload.data?.downloadUrl).toBeTruthy();
 
       const backgroundBlob = new Blob(
-        [readFileSync(resolve(__dirname, "../fixtures/studio-bg.jpg"))],
+        [
+          readFileSync(
+            resolve(__dirname, "../fixtures/legacy/2026-12/studio-bg.jpg")
+          ),
+        ],
         { type: "image/jpeg" }
       );
 

@@ -25,7 +25,14 @@ describe("fal HeyGen Video reference-to-video", () => {
       timeout: 900000,
     });
     const image = fs.readFileSync(
-      path.resolve(import.meta.dirname, "..", "fixtures", "cat1.jpg")
+      path.resolve(
+        import.meta.dirname,
+        "..",
+        "fixtures",
+        "legacy",
+        "2026-12",
+        "cat1.jpg"
+      )
     );
     const input = {
       prompt: "The cat from the reference image waves once, then holds still.",

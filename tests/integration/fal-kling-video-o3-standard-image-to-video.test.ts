@@ -23,7 +23,7 @@ describe("fal Kling O3 Standard image-to-video", () => {
     // The prompt and the committed cat1.jpg fixture are reused together from
     // fal-wan3p0-image-to-video. Three seconds is the shortest duration.
     const result = await provider.run.klingVideo.o3.standard.imageToVideo({
-      image_url: `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/cat1.jpg", import.meta.url)).toString("base64")}`,
+      image_url: `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)).toString("base64")}`,
       prompt: "the cat blinks",
       duration: "3",
     });

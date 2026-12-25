@@ -18,7 +18,9 @@ describe("fal Seedance 2.0 Mini reference-to-video", () => {
       apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
       timeout: 900000,
     });
-    const cat = readFileSync(new URL("../fixtures/cat1.jpg", import.meta.url));
+    const cat = readFileSync(
+      new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)
+    );
     const result =
       await provider.run.bytedance.seedance2p0.mini.referenceToVideo({
         prompt: "The cat from the reference sits on a windowsill and blinks.",

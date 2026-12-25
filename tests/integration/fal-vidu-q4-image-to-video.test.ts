@@ -22,7 +22,7 @@ describe("fal Vidu Q4 image-to-video", () => {
     });
     // Reuse the owned fixture and prompt from kie-vidu-q4-image-to-video.
     const result = await provider.run.vidu.q4.imageToVideo({
-      image_url: `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/cat1.jpg", import.meta.url)).toString("base64")}`,
+      image_url: `data:image/jpeg;base64,${readFileSync(new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)).toString("base64")}`,
       prompt:
         "The white cat looks toward the camera, blinks slowly, and gently tilts its head.",
       duration: 3,

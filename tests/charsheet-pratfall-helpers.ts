@@ -1,15 +1,18 @@
 // Shared inputs for the charsheet umbrella-pratfall bake-off (ac-gupjgo):
 // one reference-to-video recording per top-10 model, every one fed the same
 // character sheet and the same prompt so the recordings compare like for like.
+//
+// For the recordings that already use it. The sheet was retired on 2026-12-25:
+// a new recording takes its inputs from tests/street-scene-helpers.ts.
 
 /**
- * tests/fixtures/charsheet.png: a 3x3 character turnaround sheet (1104x1584
- * RGB PNG) of the man in tests/fixtures/man.jpg. Olive-green crew-neck
- * T-shirt, black shorts, black flip-flops, an open red umbrella; a red
- * folding bike stands beside him in the first panel.
+ * tests/fixtures/legacy/2026-12/charsheet.png, relative to tests/fixtures: a
+ * 3x3 character turnaround sheet (1104x1584 RGB PNG) of the man in the retired
+ * man.jpg. Olive-green crew-neck T-shirt, black shorts, black flip-flops, an
+ * open red umbrella; a red folding bike stands beside him in the first panel.
  * sha256 856312a21002008bde10a4ead84954643adbe4b09179e764ebc7cda3cda3d118.
  */
-export const CHARSHEET_FIXTURE = "charsheet.png";
+export const CHARSHEET_FIXTURE = "legacy/2026-12/charsheet.png";
 
 /**
  * The same bytes as a public URL, for providers that fetch their inputs

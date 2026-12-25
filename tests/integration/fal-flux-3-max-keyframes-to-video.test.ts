@@ -38,8 +38,14 @@ describe("fal FLUX 3 Max keyframes-to-video integration", () => {
       {
         prompt: "A cat shifts its pose in one continuous shot",
         keyframes: [
-          { image_url: imageDataUrl("cat1.jpg"), frame_index: 0 },
-          { image_url: imageDataUrl("cat2.jpg"), frame_index: 96 },
+          {
+            image_url: imageDataUrl("legacy/2026-12/cat1.jpg"),
+            frame_index: 0,
+          },
+          {
+            image_url: imageDataUrl("legacy/2026-12/cat2.jpg"),
+            frame_index: 96,
+          },
         ],
         resolution: "720p",
         duration: 5,

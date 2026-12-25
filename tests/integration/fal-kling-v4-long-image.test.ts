@@ -16,7 +16,9 @@ describe("fal Kling 4.0 long image", () => {
       apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
       timeout: 900000,
     });
-    const cat = readFileSync(new URL("../fixtures/cat1.jpg", import.meta.url));
+    const cat = readFileSync(
+      new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)
+    );
     const result = await provider.run.kling.v4.longImage({
       prompt:
         "Design a product detail page for a framed print of the cat in @Image1.",

@@ -18,7 +18,9 @@ describe("fal Google Gemini Omni Flash 1.2 reference-to-video", () => {
       apiKey: process.env.FAL_API_KEY ?? "fal-test-key",
       timeout: 900000,
     });
-    const cat = readFileSync(new URL("../fixtures/cat1.jpg", import.meta.url));
+    const cat = readFileSync(
+      new URL("../fixtures/legacy/2026-12/cat1.jpg", import.meta.url)
+    );
     const result = await provider.run.geminiOmniFlash.v1p2.referenceToVideo({
       prompt: "The cat in <IMAGE_REF_0> stretches, then sits still.",
       image_urls: [`data:image/jpeg;base64,${cat.toString("base64")}`],

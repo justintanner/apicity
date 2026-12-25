@@ -12,8 +12,8 @@
 
 One command and one function per upstream endpoint, for AI image, video,
 speech and music generation, LLMs, social posting, storage and market data.
-TypeScript, ESM, providers that depend only on zod, a cost estimate for every
-call, and an opt-in pay gate for paid endpoints.
+TypeScript, ESM, and an opt-in pay gate for paid endpoints. Most providers depend only on zod ([exceptions](docs/providers.md)),
+and `@apicity/cost` provides local SDK cost estimates for most billing endpoints ([coverage and exceptions](packages/provider/cost/README.md#coverage)).
 
 <p align="center"><img src="docs/images/readme/terminal.svg" alt="A terminal running two commands: apicity frontier lists the model leaderboards apicity tracks, and apicity describe prints one endpoint with its method, URL, billing and pay gate" width="760"></p>
 
@@ -121,7 +121,7 @@ call them. There is no MCP server: [MCP.md](MCP.md).
 
 - [packages/cli/README.md](packages/cli/README.md): every command, flag, output format and exit code
 - [docs/frontier.md](docs/frontier.md): the frontier ranking by type and how it is refreshed
-- [docs/paygate.md](docs/paygate.md): cost estimates and the OTP pay gate
+- [docs/paygate.md](docs/paygate.md): the OTP pay gate (see [@apicity/cost](packages/provider/cost/README.md#coverage) for cost estimate coverage)
 - [docs/middleware.md](docs/middleware.md): retry, fallback and rate limiting
 - [docs/providers.md](docs/providers.md): what each provider package covers
 - [docs/zod-compatibility.md](docs/zod-compatibility.md): Zod 3 and Zod 4 in one repository

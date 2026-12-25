@@ -119,8 +119,38 @@ For the ElevenLabs RAG overview use `apicity elevenlabs
 v1.convai.knowledgeBase.ragIndex --method GET`. To inspect one document use
 `apicity elevenlabs v1.convai.knowledgeBase.ragIndex.get --documentationId doc_1`.
 
-If an argument has type `file` or lists nested `files`, use the provider SDK.
-The CLI rejects these uploads before loading credentials.
+### Upload a local file
+
+Put `{"$file": "<path>"}` in the JSON at a `file` slot shown by
+`apicity describe`. In `describe --json`, look for `type: "file"` or a nested
+path such as `files: ["[].data"]` in `callShape.arguments`. These four calls
+accept files.
+
+```bash
+apicity anthropic v1.files --data '{"file":{"$file":"./report.pdf"}}'
+apicity anthropic v1.skills.create --data '{"display_title":"Reports","files":[{"path":"reports/SKILL.md","data":{"$file":"./reports/SKILL.md"}}]}'
+apicity anthropic v1.skills.versions.create --skillId skill_1 --data '{"files":[{"path":"reports/SKILL.md","data":{"$file":"./reports/SKILL.md"}}]}'
+apicity xai v1.files --method POST --data '{"file":{"$file":"./notes.txt"},"filename":"notes.txt","purpose":"assistants"}'
+```
+
+The optional `name` and `type` keys override the local basename and inferred
+media type, as in `{"$file":"./source","name":"report.pdf","type":"application/pdf"}`.
+Unknown extensions leave the type empty. Anthropic skills use each item's
+`path` as its multipart filename. xAI requires its own `filename` even when
+you set `name`. Both `displayTitle` and `display_title` work for a skill.
+
+Relative paths start in the working directory, including when `--data-file`
+supplies the JSON. Each file must be readable, regular and at most 512 MiB.
+The CLI follows symlinks and refuses the active env file, the pay-gate
+secret file, files in `~/.config/apicity`, and files in the configured grant,
+ledger and HAR directories. A bare string or `@path` at a file slot, extra
+keys on a marker, and `$file` anywhere else are usage errors.
+
+The CLI reads each file once. Approval hashes, `meta.request` in the JSON
+envelope and the HAR request context use a descriptor in place of the file.
+`--verbose` logs the descriptors. Each contains the SHA-256 digest, byte
+count, name and media type. Local paths and file contents stay out of these
+records. The HTTP capture summarizes multipart file parts separately.
 
 ## Global flags
 
@@ -515,7 +545,11 @@ apicity-paygate otp mint \
 apicity openai v1.embeddings --data-file request.json --otp <token>
 ```
 
-For rows with no URL path parameters (including all `"sdk"` registry rows), the
+For xAI file uploads use `--request-hash` with the refusal's `meta.requestHash`.
+The hash covers the file descriptor in `meta.request`. The original JSON
+with a local `$file` path would give a different hash.
+
+For other rows with no URL path parameters (including all `"sdk"` registry rows), the
 hashed request is the merged JSON body (`--bucket b` and `--data '{"bucket":"b"}'`
 produce the same hash), so `--payload-file request.json` still mints for those
 single-object requests. For `"cli"` rows with URL path parameters (`pathParams`),

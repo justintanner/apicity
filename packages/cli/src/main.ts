@@ -21,9 +21,11 @@ import { loadCostHelpers } from "./cost.js";
 import {
   isProviderConfigured,
   describeEnvVars,
+  readCredentialSources,
   resolveCredentials,
   type CredentialFlags,
 } from "./credentials.js";
+import { resolveFileInputs } from "./file-input.js";
 import { dispatchThroughGate, gateRequest } from "./paygate.js";
 import {
   createPaygateLedgerStore,
@@ -365,7 +367,7 @@ export interface EndpointOptions {
  *
  * A `WS` catalog row documents a WebSocket-only endpoint (`describe`,
  * `commands`, and `--help` still work on it), but the CLI never opens a live
- * socket session. File arguments also need an SDK caller that can pass a Blob.
+ * socket session.
  */
 export function assertCallableEntry(
   entry: CatalogEntry,
@@ -380,17 +382,12 @@ export function assertCallableEntry(
       }
     );
   }
-  const file = shape?.arguments?.find(
-    (argument) => argument.type === "file" || argument.files !== undefined
-  );
-  if (file) {
-    throw new CliError(
-      "usage",
-      `${entry.provider} ${entry.dotPath} takes a file ("${file.param}"). The CLI cannot send local files`,
-      {
-        hint: `run: apicity describe ${entry.provider} ${entry.dotPath} for its arguments, then call it from code`,
-      }
-    );
+  if (
+    shape?.arguments?.some((arg) =>
+      arg.files?.some((slot) => slot !== "[].data")
+    )
+  ) {
+    throw new CliError("usage", "unsupported nested file argument");
   }
 }
 
@@ -442,6 +439,8 @@ export async function runEndpoint(
   let capture: Awaited<ReturnType<typeof startCapture>>;
   let har: string | undefined;
   let verbose = false;
+  let uploadSummary: string | undefined;
+  const meta: Record<string, unknown> = {};
   let out = createWriter({
     stdoutIsTTY: options.stdoutIsTTY,
     stdout: writer.out,
@@ -482,7 +481,8 @@ export async function runEndpoint(
     context.dotPath = dotPath;
     context.dataFile = flags.dataFile;
 
-    const catalog = options.catalog ?? (await loadCatalog({ env }));
+    const sources = readCredentialSources(env, flags);
+    const catalog = options.catalog ?? (await loadCatalog({ env, sources }));
     const entries = findEntries(catalog, provider, dotPath);
     if (entries.length === 0) {
       throw new CliError("not_found", `no endpoint at ${provider} ${dotPath}`, {
@@ -504,10 +504,11 @@ export async function runEndpoint(
     assertCallableEntry(entry, shape);
     const bound = parseEndpointFlags(endpointArgv, shape);
     const body = await resolveRequestBody(flags, options.readStdin);
-    const request = normalizeRequest(
+    const normalized = normalizeRequest(
       shape,
       mergeRequestFields(body, bound.fields),
       {
+        allowFileReferences: true,
         noBodyHint:
           shape?.body === "none" && !shape.arguments && body !== undefined
             ? noBodyHint(catalog, entry)
@@ -515,7 +516,18 @@ export async function runEndpoint(
         positional: bound.positional,
       }
     );
-    requireRequestFields(shape, request);
+    requireRequestFields(shape, normalized);
+    const inputs = resolveFileInputs(shape, body, normalized, {
+      cwd: options.cwd ?? process.cwd(),
+      sources,
+      paygateSecretFile: flags.paygateSecretFile,
+    });
+    if (inputs.request) meta.request = inputs.request;
+    const request = inputs.request ?? normalized;
+    if (inputs.descriptors) {
+      uploadSummary = `[apicity] upload ${JSON.stringify(inputs.descriptors)}`;
+      if (verbose) writer.err(uploadSummary);
+    }
 
     await resolveCredentials({
       provider,
@@ -613,7 +625,7 @@ export async function runEndpoint(
                 entry,
                 shape,
                 positional: bound.positional,
-                body: request,
+                body: inputs.body,
                 otp: flags.otp,
               }),
               { skipMethodLeaf: ownsMethodLeaf(catalog, entry) }
@@ -641,17 +653,20 @@ export async function runEndpoint(
       env,
       request
     );
-    return out.success(data, har ? { meta: { har } } : undefined);
+    if (har) meta.har = har;
+    return out.success(data, Object.keys(meta).length ? { meta } : undefined);
   } catch (err) {
     har ??= await capture?.finish();
     if (har && verbose) writer.err(`[apicity] HAR: ${har}`);
+    if (har) meta.har = har;
+    if (uploadSummary && !out.machine && !verbose) writer.err(uploadSummary);
     const failure = classifyError(err, context);
     return out.failure(
-      har
+      Object.keys(meta).length
         ? new CliError(failure.code, failure.message, {
             hint: failure.hint,
             cause: failure,
-            meta: { ...failure.meta, har },
+            meta: { ...failure.meta, ...meta },
           })
         : failure
     );

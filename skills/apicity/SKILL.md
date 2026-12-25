@@ -219,8 +219,11 @@ The directory is `--output-dir`, else
    call shape. Pass `pathParams` and `requestParams` as `--<name>` flags.
    Pass `dataParams` by name in `--data` using the types in `callShape.arguments`.
    String arguments also accept flags. When `callShape.body` is `"none"`,
-   omit `--data` unless passing a declared argument. Use the SDK for arguments
-   of type `file` or with nested `files`.
+   omit `--data` unless passing a declared argument. Use `{"$file": "<path>"}`
+   only for arguments of type `file` or slots listed in `files`. Relative
+   paths start in the working directory. Each file must be a readable regular
+   file of at most 512 MiB outside Apicity's configuration and capture stores.
+   The marker accepts optional `name` and `type` strings.
 4. **Call it.** `apicity <provider> <dotPath> [--<param> <value>] --data '{…}'`.
    If the dotPath answers more than one HTTP method you get `ambiguous` (8)
    until you add `--method`. A `WS` row describes a WebSocket-only endpoint that
@@ -257,6 +260,9 @@ apicity openai v1.audio.speech --data '{"model":"gpt-4o-mini-tts","voice":"alloy
 ```bash
 apicity anthropic v1.messages --data '{"model":"claude-sonnet-4-5","max_tokens":1024,"messages":[{"role":"user","content":"Draft a reply."}]}'
 apicity anthropic v1.models.list --json
+apicity anthropic v1.files --data '{"file":{"$file":"./report.pdf"}}'
+apicity anthropic v1.skills.create --data '{"display_title":"Reports","files":[{"path":"reports/SKILL.md","data":{"$file":"./reports/SKILL.md"}}]}'
+apicity anthropic v1.skills.versions.create --skillId skill_1 --data '{"files":[{"path":"reports/SKILL.md","data":{"$file":"./reports/SKILL.md"}}]}'
 apicity anthropic v1.messages.countTokens --data '{"model":"claude-sonnet-4-5","messages":[{"role":"user","content":"How long is this?"}]}'
 ```
 
@@ -267,6 +273,7 @@ Image and video generation here are **paid**: say so before calling.
 ```bash
 apicity xai v1.chat.completions --data '{"model":"grok-4","messages":[{"role":"user","content":"What changed today?"}]}'
 apicity xai v1.languageModels --json
+apicity xai v1.files --method POST --data '{"file":{"$file":"./notes.txt"},"filename":"notes.txt","purpose":"assistants"}'
 apicity xai v1.images.generations --data '{"model":"grok-2-image","prompt":"a lighthouse at dusk"}'
 ```
 
@@ -723,8 +730,10 @@ Two refusal answers mean something else:
 refuses a call, `hint` prints the complete `--request-hash` OTP command — and
 for `gate: "cli"` rows, also the `apicity-paygate grant mint ... --grant-dir <dir>`
 command (`APICITY_PAYGATE_GRANT_DIR` in the CLI's `.env` moves `<dir>` for the
-CLI only) — and `meta.requestHash` carries the digest; `--payload-file` still
-mints OTPs for single-object requests with no path parameters, and running the
+CLI only) — and `meta.requestHash` carries the digest. For xAI uploads, give
+the operator the request hash. It covers the SHA-256 digest, byte count,
+name and type shown in `meta.request`. For single-object requests with no
+files or path parameters, `--payload-file` still mints OTPs. Running the
 caller's command without `--otp` lets the operator verify what `requestHash`
 covers without calling upstream:
 

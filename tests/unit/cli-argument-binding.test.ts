@@ -438,12 +438,16 @@ describe("a bare --data value on a row with an optional positional", () => {
   });
 });
 
-describe("the four rows that take a file", () => {
+describe("file arguments need explicit markers", () => {
   it.each([
     ["anthropic", ["v1.files", "--data", '{"file":"x"}'], "file"],
     [
       "anthropic",
-      ["v1.skills.create", "--data", '{"display_title":"t","files":[]}'],
+      [
+        "v1.skills.create",
+        "--data",
+        '{"display_title":"t","files":[{"path":"p","data":"x"}]}',
+      ],
       "files",
     ],
     [
@@ -453,11 +457,21 @@ describe("the four rows that take a file", () => {
         "--skillId",
         "s1",
         "--data",
-        '{"files":[]}',
+        '{"files":[{"path":"p","data":"x"}]}',
       ],
       "files",
     ],
-    ["xai", ["v1.files", "--method", "POST", "--data", '{"file":"x"}'], "file"],
+    [
+      "xai",
+      [
+        "v1.files",
+        "--method",
+        "POST",
+        "--data",
+        '{"file":"x","filename":"x.txt"}',
+      ],
+      "file",
+    ],
   ])(
     "%s %j is refused before credentials or any request",
     async (provider, argv, param) => {
@@ -465,7 +479,8 @@ describe("the four rows that take a file", () => {
 
       expect(result.code).toBe(1);
       expect(envelope(result)).toMatchObject({ ok: false, code: "usage" });
-      expect(envelope(result).error).toContain(`takes a file ("${param}")`);
+      expect(envelope(result).error).toContain(param);
+      expect(envelope(result).hint).toContain("$file");
       expect(result.sent).toEqual([]);
     }
   );

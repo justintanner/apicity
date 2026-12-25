@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `@apicity/cli` accepts `{"$file": "<path>"}` in `--data` for Anthropic file uploads, skill creation and skill versions, and for xAI file uploads. Use `describe` to find the file slots. Each file can be up to 512 MiB. Approval hashes and captures use the file digest, size, name and type (ac-z1pgtf).
+
 - **fal**: Kling 4.5 Preview image-to-video at `run.kling.v4p5Preview.imageToVideo` (`POST https://fal.run/kling/v4.5-preview/image-to-video`, `i2v` #1 in the frontier registry). It takes a `start_image_url`, an `end_image_url` (which needs a `prompt`) or both, plus optional `prompt` (up to 52,000 characters), `duration` (integer 3–45 s or `null`, default `10`), `resolution` (`480p` Draft Mode or `1080p`, default `1080p`) and `enable_safety_checker` (default `true`). The output aspect ratio follows the start image, else the end image. `@apicity/cost` prices it at $0.066/s (`480p`) and $0.246/s (`1080p`), and needs `costHints.durationSeconds` when `duration` is `null`. The recorded 3 s `480p` clip billed `x-fal-billable-units: 0.8049`, $0.1980054 (ac-9i8n1y).
 
 - **fal**: Kling 4.5 Preview text-to-video at `run.kling.v4p5Preview.textToVideo` (`POST https://fal.run/kling/v4.5-preview/text-to-video`, `t2v` #1 in the frontier registry). It takes a `prompt` of up to 52,000 characters, plus optional `duration` (integer 3–45 s or `null`, default `10`), `resolution` (`480p` Draft Mode or `1080p`, default `1080p`), `aspect_ratio` (`auto` | `16:9` | `9:16` | `1:1` | `4:3` | `3:4` | `21:9`, default `16:9`) and `enable_safety_checker` (default `true`). `@apicity/cost` prices it at $0.066/s (`480p`) and $0.246/s (`1080p`), and needs `costHints.durationSeconds` when `duration` is `null`. The recorded 3 s `480p` clip billed `x-fal-billable-units: 0.8049`, $0.1980054 (ac-p31ire).
@@ -402,7 +404,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- `@apicity/cli` now passes X media status IDs and xAI batchGet file IDs to the correct arguments. The ElevenLabs RAG overview has its own URL again. Use `.ragIndex.get --documentationId` for a single document and quote X media IDs in JSON. Calls with an unexpected request body and four unsupported Anthropic and xAI uploads fail before sending a request (ac-za4kjn).
+- `@apicity/cli` now passes X media status IDs and xAI batchGet file IDs to the correct arguments. The ElevenLabs RAG overview has its own URL again. Use `.ragIndex.get --documentationId` for a single document and quote X media IDs in JSON. Calls with an unexpected request body fail before sending a request (ac-za4kjn).
 
 - `@apicity/cli`: Overloaded collection/by-id rows across `openai` (7), `polymarket` (6), and `xai` (9) no longer expose internal union parameter names (`idOrOpts`, `reqOrId`, `modelIdOrSignal`, `paramsOrIdOrSignal`, `paramsOrFileId`, `paramsOrFileIdOrSignal`, `paramsOrVoiceIdOrSignal`, `paramsOrConditionIdOrSignal`) in `fullUrl`, `pathParams`, or error hints. Each row now shows its collection/create URL (including `POST https://api.openai.com/v1/chat/completions`) and accepts a plain optional flag (`--id`, `--modelId`, `--fileId`, `--voiceId`, `--conditionId`) while preserving the old internal name as a hidden alias; endpoint comment lint and `gen:call-shapes:check` fail if an internal overload name reappears (ac-c9kqo6).
 

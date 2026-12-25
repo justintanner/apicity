@@ -393,9 +393,14 @@ becomes `{ savedTo, bytes }`. A JSON response is walked for `https://` strings
 under the media keys `url`, `downloadUrl`, `download_url`, `audio_url`,
 `audioUrl`, `video_url`, `videoUrl`, `image_url`, `imageUrl`, `fileUrl` and
 `file_url`, and for Gemini's `fileData.fileUri`; each is downloaded and a
-sibling `<key>_savedTo` added next to it. `gcsUri` (`gs://bucket/object`) values
-are fetched from the GCS JSON media API (using `GOOGLE_OAUTH_TOKEN` as Bearer
-auth for `google` when set) and reported in `gcsUri_savedTo`.
+sibling `<key>_savedTo` added next to it. The lists `resultUrls` (KIE) and
+`outputs` (WaveSpeed), and the JSON string `resultJson` (KIE), can hold several
+links, so their `<key>_savedTo` is a list of paths: in the order of the list, or
+one per distinct link in the order `resultJson` names them. An item that was not
+saved is `null`, and the original value stays as it was. `gcsUri`
+(`gs://bucket/object`) values are fetched from the GCS JSON media API (using
+`GOOGLE_OAUTH_TOKEN` as Bearer auth for `google` when set) and reported in
+`gcsUri_savedTo`.
 Inline base64 media is decoded and written to the output directory. The base64
 string becomes a compact `<saved: N bytes>` summary, with `<key>_savedTo` and
 `<key>_bytes` siblings. Six shapes are recognized:
@@ -420,17 +425,18 @@ A URL that answers with a web page (`text/html`), such as a web-search
 citation, is left as sent: the transfer stops at the headers and nothing is
 saved. When one response yields several files, each name ends in its number
 (`-1`, `-2`, …), so downloads that finish in the same millisecond never
-overwrite each other.
+overwrite each other. A link that one response repeats is fetched once, and every
+place it appears reports the same path.
 An object that also carries an `upload_url` or `uploadUrl` is an upload ticket
 (`fal storage.upload.initiate`, say): nothing exists at its URLs until you PUT
 the bytes, so none of them is fetched and the object comes back as sent. An
 `endless` result comes back as sent too: its `url` fields are TikTok and X
 pages, not media.
-A download that fails is inlined as `<key>_savedTo: "error: …"` and never fails
-the call. One that goes 60 seconds without receiving any data counts as failed,
-so a stalled transfer cannot hold the result back. The directory is
-`--output-dir`, else `APICITY_OUTPUT_DIR`, else `CLAUDE_PROJECT_DIR`, else the
-working directory.
+A download that fails is inlined as `<key>_savedTo: "error: …"` (in a list, as
+that item's entry) and never fails the call. One that goes 60 seconds without
+receiving any data counts as failed, so a stalled transfer cannot hold the
+result back. The directory is `--output-dir`, else `APICITY_OUTPUT_DIR`, else
+`CLAUDE_PROJECT_DIR`, else the working directory.
 
 Streaming endpoints are buffered into an array rather than streamed: the CLI
 prints one document.

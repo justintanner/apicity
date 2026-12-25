@@ -16,6 +16,19 @@ const URL_KEYS = new Set([
 ]);
 
 /**
+ * Keys that hold a list of links to finished media: `resultUrls` (KIE) and
+ * `outputs` (WaveSpeed predictions). Request echoes such as `image_urls` and
+ * `images` are lists of the caller's own inputs, so they are left out.
+ */
+const URL_LIST_KEYS = new Set(["resultUrls", "outputs"]);
+
+/**
+ * Keys that hold a task's result as a JSON string: `resultJson` (KIE). KIE's
+ * `param` and `paramJson` are JSON strings too, but they echo the request.
+ */
+const JSON_RESULT_KEYS = new Set(["resultJson"]);
+
+/**
  * The keys that mark an upload ticket. fal's `storage.upload.initiate`
  * answers `{ file_url, upload_url }`, and nothing exists at that `file_url`
  * until the caller PUTs the bytes to `upload_url` — fal's CDN holds a GET on
@@ -220,15 +233,41 @@ function b64JsonExtension(
 }
 
 /**
+ * The media links inside a JSON string, each once, in the order they appear.
+ * Its keys follow the same rules as the result's own.
+ */
+function linksInJson(text: string): string[] {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    return [];
+  }
+  const links = new Set<string>();
+  walk(parsed, (parent, key, value) => {
+    if (isUploadTicket(parent)) return;
+    if (URL_KEYS.has(key) && isHttpUrl(value)) links.add(value);
+    if (URL_LIST_KEYS.has(key) && Array.isArray(value)) {
+      for (const item of value) if (isHttpUrl(item)) links.add(item);
+    }
+  });
+  return [...links];
+}
+
+/**
  * Walk a JSON-shaped result, find URL strings under known keys (and under
  * Gemini's `fileData.fileUri`), inline base64 media (see
  * {@link findBase64Media}), and GCS URIs under `gcsUri`, and persist each into
  * outDir. Returns a deep-cloned result with sibling `_savedTo` keys inserted
  * next to the original fields (replacing inline base64 payloads with a compact
- * `<saved: N bytes>` summary once written). Best-effort — network,
- * auth, write failures and stalls leave the original field untouched and don't
- * throw. An upload ticket's URLs are never fetched (see `UPLOAD_TARGET_KEYS`),
- * and a web page is not saved (see `PAGE_CONTENT_TYPES`).
+ * `<saved: N bytes>` summary once written). A key that holds several links (see
+ * `URL_LIST_KEYS` and `JSON_RESULT_KEYS`) gets a list of paths in the order of
+ * its links, with `null` for an item that was not saved. A link the result
+ * repeats is fetched once and reported everywhere it appears. Best-effort —
+ * network, auth, write failures and stalls leave the original field untouched
+ * and don't throw. An upload ticket's URLs are never fetched (see
+ * `UPLOAD_TARGET_KEYS`), and a web page is not saved (see
+ * `PAGE_CONTENT_TYPES`).
  */
 export async function downloadUrlsInResult(
   result: unknown,
@@ -241,11 +280,11 @@ export async function downloadUrlsInResult(
   type PersistTask =
     | {
         kind: "http";
-        parent: Record<string, unknown>;
-        key: string;
         url: string;
         /** The media type the result states, when it states one. */
         mimeType?: unknown;
+        /** Writes the saved path, or the error, at each place the link is. */
+        reports: Array<(savedTo: string) => void>;
       }
     | ({ kind: "base64" } & Base64Media)
     | {
@@ -255,20 +294,61 @@ export async function downloadUrlsInResult(
         gcsUri: string;
       };
   const found: PersistTask[] = [];
+  const reportsByLink = new Map<string, Array<(savedTo: string) => void>>();
+  const addLink = (
+    url: string,
+    report: (savedTo: string) => void,
+    mimeType?: unknown
+  ): void => {
+    // The stated type names the file, so it is part of the link's identity.
+    const id = JSON.stringify([url, mimeType]);
+    const known = reportsByLink.get(id);
+    if (known) {
+      known.push(report);
+      return;
+    }
+    const reports = [report];
+    reportsByLink.set(id, reports);
+    found.push({ kind: "http", url, mimeType, reports });
+  };
+  const addLinkList = (
+    parent: Record<string, unknown>,
+    key: string,
+    items: readonly unknown[]
+  ): void => {
+    const paths: Array<string | null> = items.map(() => null);
+    items.forEach((item, index) => {
+      if (!isHttpUrl(item)) return;
+      addLink(item, (savedTo) => {
+        paths[index] = savedTo;
+        parent[`${key}_savedTo`] = paths;
+      });
+    });
+  };
   walk(cloned, (parent, key, value, ancestors) => {
     if (URL_KEYS.has(key) && isHttpUrl(value)) {
       if (isUploadTicket(parent)) return;
-      found.push({ kind: "http", parent, key, url: value });
+      addLink(value, (savedTo) => {
+        parent[`${key}_savedTo`] = savedTo;
+      });
+      return;
+    }
+    if (URL_LIST_KEYS.has(key) && Array.isArray(value)) {
+      if (!isUploadTicket(parent)) addLinkList(parent, key, value);
+      return;
+    }
+    if (JSON_RESULT_KEYS.has(key) && isFilledString(value)) {
+      if (!isUploadTicket(parent)) addLinkList(parent, key, linksInJson(value));
       return;
     }
     if (key === "fileData" && isRecord(value) && isHttpUrl(value.fileUri)) {
-      found.push({
-        kind: "http",
-        parent: value,
-        key: "fileUri",
-        url: value.fileUri,
-        mimeType: value.mimeType,
-      });
+      addLink(
+        value.fileUri,
+        (savedTo) => {
+          value.fileUri_savedTo = savedTo;
+        },
+        value.mimeType
+      );
       return;
     }
     const media = findBase64Media(
@@ -330,12 +410,10 @@ export async function downloadUrlsInResult(
         stallTimeoutMs,
         task.mimeType
       )
-        .then((path) => {
-          if (path !== null) task.parent[`${task.key}_savedTo`] = path;
-        })
-        .catch((err) => {
-          task.parent[`${task.key}_savedTo`] =
-            `error: ${(err as Error).message}`;
+        .catch((err) => `error: ${(err as Error).message}`)
+        .then((savedTo) => {
+          if (savedTo !== null)
+            for (const report of task.reports) report(savedTo);
         });
     })
   );

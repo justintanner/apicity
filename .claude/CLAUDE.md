@@ -47,7 +47,7 @@ URL path:     /api/v1/common/download-url →  kie.api.v1.common.downloadUrl()
 URL path:     /v1/tokenize-text          →  xai.v1.tokenizeText()
 ```
 
-POST endpoints expose a zod request schema as `.schema` (defined in the provider's `src/zod.ts`, attached via `Object.assign`). Providers do not validate payloads at runtime; the schema is metadata for consumers — `apicity describe` converts it to JSON Schema for agents, and callers can `.schema.safeParse(data)` themselves.
+POST, PUT, and PATCH endpoints that take a request expose a zod request schema as `.schema` (defined in the provider's `src/zod.ts`, attached via `Object.assign`). Body-less POST, PUT, and PATCH actions that take only URL path parameters or `AbortSignal` are exempt and carry `// schema-ok: <reason>` (enforced by `pnpm run lint:signatures` and `tests/unit/cli-catalog-resolution.test.ts`). Providers do not validate payloads at runtime; the schema is metadata for consumers — `apicity describe` converts it to JSON Schema for agents, and callers can `.schema.safeParse(data)` themselves.
 
 ## Commands
 
@@ -149,7 +149,7 @@ a clean checkout without trusting stale output; the generated
 
 ### Provider Pattern
 
-All providers follow the same factory function pattern — a function that takes an options object (containing `apiKey`, optional `baseURL`, `timeout`, `fetch`) and returns a provider object whose method paths mirror the upstream API endpoint paths (e.g., `provider.v1.chat.completions()` for `/v1/chat/completions`). Callable namespaces (via `Object.assign`) serve dual purposes — e.g., `v1.models(params)` is callable and also has child methods like `v1.models.pricing(params)`. POST endpoints expose a zod request schema as `.schema`, attached via `Object.assign`.
+All providers follow the same factory function pattern — a function that takes an options object (containing `apiKey`, optional `baseURL`, `timeout`, `fetch`) and returns a provider object whose method paths mirror the upstream API endpoint paths (e.g., `provider.v1.chat.completions()` for `/v1/chat/completions`). Callable namespaces (via `Object.assign`) serve dual purposes — e.g., `v1.models(params)` is callable and also has child methods like `v1.models.pricing(params)`. POST, PUT, and PATCH endpoints that take a request expose a zod request schema as `.schema`, attached via `Object.assign` (body-less actions are exempt with `// schema-ok:`).
 
 ```
 packages/provider/<name>/
@@ -300,7 +300,11 @@ for an image edit fed `danang` and a street, `sceneClipPrompt` for
 reference-to-video, `sceneAmbientPrompt` when one first frame is the only
 input, `STREET_FIRST_LAST_FRAMES` for first/last frame and
 `PORTRAIT_CLIP_PROMPT` for a portrait-only endpoint, and take the street with
-the fewest recordings. Never edit a scene per model and never write a
+the fewest recordings. An endpoint that fetches its inputs gets `photoUrl(id)`,
+pinned to the commit that added the photo; one that takes bytes gets
+`photoDataUrl(id)`. The first such recording,
+`tests/integration/wavespeed-google-nano-banana-3-edit-street-scene.test.ts`,
+is the one to copy. Never edit a scene per model and never write a
 throwaway prompt (`"Give the cat a small red knitted scarf"`): a paid
 generation must return a picture worth keeping. Never add another person's
 photo; a new street shot is the operator's own, prepared with

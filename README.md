@@ -86,9 +86,9 @@ await kie.post.api.v1.jobs.createTask({
 });
 ```
 
-Every endpoint is a plain async function with a zod `.schema`. `withRetry`,
-`withFallback` and `withRateLimit` wrap any of them:
-[docs/middleware.md](docs/middleware.md).
+Every endpoint is a plain async function, and every POST, PUT and PATCH
+endpoint that takes a request has a zod `.schema`. `withRetry`, `withFallback`
+and `withRateLimit` wrap any of them: [docs/middleware.md](docs/middleware.md).
 
 ## Coding agents
 

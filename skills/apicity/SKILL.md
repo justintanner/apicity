@@ -93,7 +93,8 @@ The shape never changes: **`apicity <provider> <dotPath> [flags]`**, where
 8. **Let the CLI save media.** Binary results, inline base64 media and media
    URLs are written to the output directory and reported as a path; never pipe
    bytes through the shell, decode base64 yourself, or re-download a URL the CLI
-   already saved.
+   already saved. A link with no saved path beside it was not saved; download
+   that one yourself if you need the file.
 
 ## Output and exit codes
 
@@ -161,7 +162,12 @@ output directory and reported as `{"savedTo": "<path>", "bytes": 12345}`; a JSON
 result carrying media URLs is returned with a sibling `<key>_savedTo` beside
 each one. The URL keys are `url`, `downloadUrl`, `download_url`, `audio_url`,
 `audioUrl`, `video_url`, `videoUrl`, `image_url`, `imageUrl`, `fileUrl`,
-`file_url`, `gcsUri` and Gemini's `fileData.fileUri`. Inline base64 media under
+`file_url`, `gcsUri` and Gemini's `fileData.fileUri`. Three keys can hold
+several links: the lists `resultUrls` (KIE) and `outputs` (WaveSpeed), and
+KIE's `resultJson`, a JSON string. Their `<key>_savedTo` is a list of paths: in
+the order of the list, or one per distinct link in the order `resultJson` names
+them, with `null` for an item that was not saved. A link repeated in one result
+is fetched once and reports the same path everywhere. Inline base64 media under
 `bytesBase64Encoded`, `b64_json`, Gemini's `inlineData.data`, Gemini
 Interactions `{ type, mime_type, data }` content items, and ElevenLabs'
 `audio_base64` and `audio_base_64` is saved too: the string becomes
@@ -220,8 +226,8 @@ The directory is `--output-dir`, else
    also answers HTTP) for the message schema, then open the session from code.
 5. **Read the result.** `data` holds it on every command above: the
    provider's response on a call, the rows or the endpoint on discovery. Media
-   is already on disk — use the `savedTo` path or the `<key>_savedTo` sibling
-   rather than fetching the URL again.
+   with a `savedTo` path or a `<key>_savedTo` sibling is already on disk — use
+   that path rather than fetching the URL again.
 
 If a step fails, the `code` tells you which step to go back to: `not_found`
 sends you to step 2, `ambiguous` to `--method`, `usage` to step 3, and `auth`
@@ -272,7 +278,8 @@ apicity fal v1.models.usage --json
 ### kie — video, image, audio and music generation
 
 Most generation rows here are **paid**: say so before calling, then create a
-task and poll it.
+task and poll it. The poll that answers `state: "success"` also saves the
+files, with their paths in `data.resultJson_savedTo`.
 
 ```bash
 apicity kie api.v1.jobs.createTask --data-file ./job.json
@@ -518,7 +525,8 @@ apicity nunchux v1.credits --json
 Every WaveSpeed model call answers at once with a prediction id in `data.id`.
 Poll that id at least 2 s apart until `data.status` is `completed`, when
 `data.outputs` holds the results, or `failed`, `cancelled`, `timeout` or
-`deleted`. Output URLs are temporary, so download what you keep.
+`deleted`. The poll that answers `completed` also saves each output, with the
+paths in `data.outputs_savedTo`; the output URLs themselves are temporary.
 
 ```bash
 apicity wavespeed api.v3.predictions.result --id <id> --json
@@ -765,9 +773,11 @@ Other things worth knowing:
 - **`--data`, `--data-file` and `--data -` are alternatives**, and flags merge
   over the body: `--bucket x` and `--data '{"bucket":"x"}'` are the same
   request.
-- **Media is already saved.** Use the `savedTo` path or the `<key>_savedTo`
-  sibling, also for inline base64; re-downloading the URL wastes a round trip and can fail, because
-  many providers expire those links within hours.
+- **Media with a `savedTo` path is already saved.** Use that path or the
+  `<key>_savedTo` sibling, also for inline base64; re-downloading the URL wastes
+  a round trip and can fail, because many providers expire those links within
+  hours. A `<key>_savedTo` that starts with `error:` says why a download failed.
+  A media link with no sibling was not saved, so download it before it expires.
 - **Nothing reads stdin except `--data -`**, so a command never hangs waiting
   for input.
 

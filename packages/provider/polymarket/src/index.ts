@@ -183,6 +183,7 @@ export type {
   PolymarketClobBatchPricesHistoryMethod,
   PolymarketClobMarketsLiveActivityMethod,
   PolymarketClobL1AuthMethod,
+  PolymarketClobAuthApiKeyPostMethod,
   PolymarketClobAuthGetNamespace,
   PolymarketClobAuthPostNamespace,
   PolymarketClobAuthDeleteNamespace,

@@ -1,17 +1,21 @@
 /**
  * Shared helpers for the provider-convention lints:
  *
- *   - dotPath ↔ URL drift        (check-endpoint-signatures.mjs)
- *   - camelCase endpoint keys    (check-endpoint-signatures.mjs)
- *   - POST endpoints expose .schema (check-endpoint-signatures.mjs)
- *   - factory-shape acknowledgment (check-factory-signatures.mjs)
+ *   - dotPath ↔ URL drift                  (check-endpoint-signatures.mjs)
+ *   - camelCase endpoint keys              (check-endpoint-signatures.mjs)
+ *   - POST/PUT/PATCH endpoints expose .schema (check-endpoint-signatures.mjs)
+ *   - factory-shape acknowledgment         (check-factory-signatures.mjs)
  *
  * Keeping the detection here means the enforcing checks and the
  * `apply-*-comments` fixers can never disagree about what counts as a
  * violation or how it is acknowledged.
  */
 import { SyntaxKind } from "ts-morph";
+import { toCamelCase, urlPlaceholders } from "./call-shapes.mjs";
 import { urlToDotPath } from "./url-to-dotpath.mjs";
+
+/** HTTP methods whose endpoints must expose `.schema` unless body-less. */
+export const SCHEMA_REQUIRED_METHODS = new Set(["POST", "PUT", "PATCH"]);
 
 /* ------------------------------------------------------------------ *
  * Acknowledgment comments (// sig-ok:, // schema-ok:, // factory-ok:)
@@ -133,7 +137,7 @@ export function camelCaseIssues(ep) {
 }
 
 /* ------------------------------------------------------------------ *
- * POST endpoints expose .schema
+ * POST/PUT/PATCH endpoints expose .schema
  * ------------------------------------------------------------------ */
 
 function unwrap(node) {
@@ -147,6 +151,18 @@ function unwrap(node) {
   return node;
 }
 
+function isUndefinedExpression(expr) {
+  expr = unwrap(expr);
+  if (!expr) return false;
+  if (
+    expr.getKind() === SyntaxKind.Identifier &&
+    expr.getText() === "undefined"
+  ) {
+    return true;
+  }
+  return expr.getKind() === SyntaxKind.VoidExpression;
+}
+
 function isObjectAssign(call) {
   const expr = call.getExpression();
   return (
@@ -158,7 +174,12 @@ function isObjectAssign(call) {
 
 function objectLiteralHasSchemaKey(obj) {
   for (const p of obj.getProperties()) {
-    if (p.getName?.() === "schema") return true;
+    if (p.getName?.() !== "schema") continue;
+    if (p.getKind() === SyntaxKind.PropertyAssignment) {
+      const init = p.getInitializer();
+      if (init && isUndefinedExpression(init)) continue;
+    }
+    return true;
   }
   return false;
 }
@@ -333,10 +354,122 @@ export function typeHasSchema(ep) {
     }
     if (!t) t = ep.leafNode.getType();
     if (t.isUnion()) t = t.getNonNullableType();
-    return t.getProperty("schema") != null;
+    const schemaProp = t.getProperty("schema");
+    if (!schemaProp) return false;
+    const location = prop ?? ep.leafNode;
+    const schemaType = schemaProp.getTypeAtLocation(location);
+    return !(
+      schemaType.isUndefined() ||
+      schemaType.isVoid() ||
+      schemaType.isNever()
+    );
   } catch {
     return false;
   }
+}
+
+function isAbortSignalType(type) {
+  if (!type) return false;
+  if (type.isUnion()) {
+    return type
+      .getUnionTypes()
+      .every((t) => t.isUndefined() || isAbortSignalType(t));
+  }
+  const text = type.getText();
+  return text === "AbortSignal" || text.endsWith(".AbortSignal");
+}
+
+function isScalarPathType(type) {
+  if (!type) return false;
+  if (type.isUnion()) {
+    const members = type.getUnionTypes().filter((t) => !t.isUndefined());
+    return members.length > 0 && members.every(isScalarPathType);
+  }
+  return (
+    type.isString() ||
+    type.isStringLiteral() ||
+    type.isNumber() ||
+    type.isNumberLiteral() ||
+    type.isBoolean() ||
+    type.isBooleanLiteral()
+  );
+}
+
+function matchesPlaceholder(paramName, placeholders) {
+  for (const ph of placeholders) {
+    if (ph === paramName || toCamelCase(ph) === paramName) return true;
+  }
+  return false;
+}
+
+const METHOD_URL_RE =
+  /^\/\/\s*(?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS|WS)\s+(\S+)/;
+
+function commentUrlFor(anchorNode) {
+  if (!anchorNode) return null;
+  const fullText = anchorNode.getSourceFile().getFullText();
+  const start = anchorNode.getStart(false);
+  let cursor = fullText.lastIndexOf("\n", start - 1) + 1;
+  while (cursor > 0) {
+    const prevLineEnd = cursor - 1;
+    if (prevLineEnd <= 0) break;
+    const prevLineStart = fullText.lastIndexOf("\n", prevLineEnd - 1) + 1;
+    const lineText = fullText.slice(prevLineStart, prevLineEnd).trim();
+    if (!lineText.startsWith("//")) break;
+    const match = lineText.match(METHOD_URL_RE);
+    if (match) return match[1];
+    cursor = prevLineStart;
+  }
+  return null;
+}
+
+/**
+ * Does an endpoint function accept any input beyond URL path parameters and
+ * `AbortSignal`? A POST/PUT/PATCH endpoint that returns `true` takes a request
+ * (body, query, headers, or multipart fields) and MUST expose `.schema`; only
+ * endpoints where this returns `false` may carry `// schema-ok:`.
+ */
+export function endpointTakesRequest(ep) {
+  const leaf = ep.leafNode;
+  if (!leaf) return false;
+
+  const url =
+    ep.fullUrl && ep.fullUrl !== "?"
+      ? ep.fullUrl
+      : commentUrlFor(ep.commentNode ?? ep.propNode);
+  const placeholders = new Set(urlPlaceholders(url));
+
+  if (typeof leaf.getParameters === "function") {
+    for (const param of leaf.getParameters()) {
+      const name = param.getName();
+      const type = param.getType();
+      if (isAbortSignalType(type)) continue;
+      if (matchesPlaceholder(name, placeholders) && isScalarPathType(type)) {
+        continue;
+      }
+      return true;
+    }
+    return false;
+  }
+
+  try {
+    const t = leaf.getType?.();
+    const sigs = t?.getCallSignatures?.() ?? [];
+    for (const sig of sigs) {
+      for (const sym of sig.getParameters()) {
+        const name = sym.getName();
+        const type = sym.getTypeAtLocation(leaf);
+        if (isAbortSignalType(type)) continue;
+        if (matchesPlaceholder(name, placeholders) && isScalarPathType(type)) {
+          continue;
+        }
+        return true;
+      }
+    }
+  } catch {
+    return true;
+  }
+  return false;
 }
 
 /**

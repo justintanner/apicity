@@ -493,6 +493,7 @@ export function createVoicesEndpoints(ctx: ElevenLabsContext) {
     { schema: undefined }
   );
 
+  // schema-ok: body-less POST (no request payload)
   // POST https://api.elevenlabs.io/v1/voices/pvc/{voiceId}/samples/{sampleId}/separate-speakers
   // Docs: https://elevenlabs.io/docs/api-reference/voices/pvc/samples/separate-speakers
   const startSpeakerSeparation = Object.assign(

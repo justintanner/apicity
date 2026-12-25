@@ -159,6 +159,7 @@ import {
   FireworksValidateUploadRequestSchema,
   FireworksBatchJobCreateRequestSchema,
   FireworksSFTCreateRequestSchema,
+  FireworksSFTResumeRequestSchema,
   FireworksCreateDeploymentRequestSchema,
   FireworksUpdateDeploymentRequestSchema,
   FireworksScaleDeploymentRequestSchema,
@@ -1086,22 +1087,26 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
             schema: FireworksSFTCreateRequestSchema,
           }
         ),
-        // schema-ok: body-less POST (no request payload)
         // sig-ok: Fireworks management endpoints stay under the inference namespace.
         // POST https://api.fireworks.ai/v1/accounts/{param}/supervisedFineTuningJobs/{param}:resume
         // Docs: https://docs.fireworks.ai/api-reference
-        resume: async (
-          req: FireworksSFTResumeRequest,
-          signal?: AbortSignal
-        ): Promise<FireworksSFTJob> => {
-          return await makeModelsRequest<FireworksSFTJob>(
-            "POST",
-            `/v1/accounts/${req.accountId}/supervisedFineTuningJobs/${req.jobId}:resume`,
-            {},
-            undefined,
-            signal
-          );
-        },
+        resume: Object.assign(
+          async (
+            req: FireworksSFTResumeRequest,
+            signal?: AbortSignal
+          ): Promise<FireworksSFTJob> => {
+            return await makeModelsRequest<FireworksSFTJob>(
+              "POST",
+              `/v1/accounts/${req.accountId}/supervisedFineTuningJobs/${req.jobId}:resume`,
+              {},
+              undefined,
+              signal
+            );
+          },
+          {
+            schema: FireworksSFTResumeRequestSchema,
+          }
+        ),
       },
       dpoJobs: {
         // sig-ok: Fireworks management endpoints stay under the inference namespace.
@@ -1187,7 +1192,7 @@ export function createFireworks(opts: FireworksOptions): FireworksProvider {
             schema: FireworksGetUploadEndpointEvaluatorRequestSchema,
           }
         ),
-        // schema-ok: multipart/no-JSON-body upload (no request schema)
+        // schema-ok: body-less POST (no request payload)
         // sig-ok: Fireworks management endpoints stay under the inference namespace.
         // POST https://api.fireworks.ai/v1/accounts/{accountId}/evaluators/{evaluatorId}:validateUpload
         // Docs: https://docs.fireworks.ai/api-reference

@@ -3683,13 +3683,17 @@ export const fal: Record<string, ModelPricing> = {
     rates: { "480p": 0.03552, "720p": 0.07104, "1080p": 0.14208, "2k": 0.2664 },
     source: source("pixverse/v7/reference-to-video", "2026-12-16"),
   },
-  // The five-second 480p recording billed 5 units, matching the card rate.
+  // Re-read 2026-12-24: both GET /v1/models/pricing (unit_price 0.04/s) and
+  // the llms.txt card cut all three tiers by 50% ($0.04 at 480p, $0.08 at
+  // 768p, $0.16 at 1080p; motion and audio don't change the price; 5 s at
+  // 1080p is $0.80). The 2026-10-16 5 s 480p recording billed 5 units at the
+  // old $0.08/s rate ($0.40).
   "pixelcut/looping-video": perSecondTiered(
     "pixelcut/looping-video",
     [resolutionTier("1080p")],
-    { "480p": 0.08, "768p": 0.16, "1080p": 0.32 },
+    { "480p": 0.04, "768p": 0.08, "1080p": 0.16 },
     numericSeconds(5),
-    "2026-10-16"
+    "2026-12-24"
   ),
   // Bills $0.0125 per minute of INPUT audio. The card rounds the length to
   // whole seconds, then up to whole minutes, with a one-minute minimum. The

@@ -436,6 +436,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Update fal `pixelcut/looping-video` (`POST pixelcut.loopingVideo`) rates to the 2026-12-24 card and `GET /v1/models/pricing` values (`asOf: "2026-12-24"`), a 50% reduction across all three resolution tiers: `$0.04/s` at `480p` (was `$0.08`), `$0.08/s` at `768p` (was `$0.16`), and `$0.16/s` at `1080p` (default, was `$0.32`; default 5 s at 1080p is `$0.80`, 15 s max is `$2.40` so the `prohibitive` tier is unchanged). Motion style and `include_audio` do not change the price; zero spend (ac-uv8dxv).
+
 - Refresh eight frontier boards for December 24, 2026. Dreamina Seedance 2.6 ranks #2 on `i2v` and #3 on `t2v`, `v2v` and the derived `r2v` board. It maps to fal, KIE, MachGen and WaveSpeed on all four boards and to Nunchux on all except `v2v`. Muse Image 2 rises to #8 on `t2i`. Lightning V3.1 Pro (Oct 2026) returns at #9 on `tts`, Gemini Live 1 (High) enters at #3 on `s2s` and Lyria 4 enters at #7 on `music-instrumental`. These three audio models have no mapped endpoints (ac-idojbs).
 
 - **Breaking:** Estimates for WaveSpeed `elevenlabs/eleven-v4` and `elevenlabs/eleven-v4-turbo` return zero USD with a warning above 5,000 Unicode code points. The previous limit was 10,000. Split longer text into requests with `Array.from(text).length <= 5000` and estimate each part separately (ac-esvnmj).

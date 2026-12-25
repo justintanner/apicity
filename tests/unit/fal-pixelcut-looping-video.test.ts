@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { type FalPixelcutLoopingVideoRequest } from "@apicity/fal";
 import { FalPixelcutLoopingVideoRequestSchema as schema } from "@apicity/fal/zod";
+import { computeEstimate } from "../../packages/provider/cost/src/compute";
+import { estimateEndpoint } from "../../packages/provider/cost/src/estimate-endpoint";
+const endpoint = "pixelcut/looping-video";
 const payload = {
   image_url: "data:image/jpeg;base64,Y2F0",
   duration: 5,
@@ -54,5 +57,81 @@ describe("Pixelcut Looping Video", () => {
     for (const include_audio of [true, false])
       expect(valid({ include_audio })).toBe(true);
     expect(valid({ include_audio: "true" })).toBe(false);
+  });
+});
+
+describe("Pixelcut Looping Video pricing", () => {
+  // Both GET /v1/models/pricing (unit_price 0.04/s) and the llms.txt card read
+  // 2026-12-24 cut all three resolution tiers by 50%.
+  it("prices all three resolution tiers at the 2026-12-24 card rates", () => {
+    for (const [resolution, perUnitUsd] of [
+      ["480p", 0.04],
+      ["768p", 0.08],
+      ["1080p", 0.16],
+    ] as const) {
+      for (const duration of [5, 15]) {
+        const result = computeEstimate({
+          provider: "fal",
+          endpoint,
+          payload: { image_url: payload.image_url, resolution, duration },
+        });
+        expect(result.usd, `${resolution}/${duration}s`).toBeCloseTo(
+          duration * perUnitUsd,
+          12
+        );
+        expect(result.breakdown, `${resolution}/${duration}s`).toEqual({
+          units: duration,
+          unit: "seconds",
+          perUnitUsd,
+        });
+        expect(result.rateAsOf, `${resolution}/${duration}s`).toBe(
+          "2026-12-24"
+        );
+        expect(result.warnings, `${resolution}/${duration}s`).toEqual([]);
+      }
+    }
+  });
+
+  it("defaults to 5 s at 1080p ($0.80) and ignores motion and audio", () => {
+    const base = estimateEndpoint({
+      provider: "fal",
+      method: "POST",
+      dotPath: "pixelcut.loopingVideo",
+      payload: { image_url: payload.image_url },
+    });
+    expect(base.status).toBe("priced");
+    expect(base.usd).toBeCloseTo(0.8, 12);
+    expect(base.breakdown).toEqual({
+      units: 5,
+      unit: "seconds",
+      perUnitUsd: 0.16,
+    });
+    expect(base.rateAsOf).toBe("2026-12-24");
+
+    const withOptions = estimateEndpoint({
+      provider: "fal",
+      method: "POST",
+      dotPath: "pixelcut.loopingVideo",
+      payload: {
+        image_url: payload.image_url,
+        motion: "spin",
+        include_audio: true,
+      },
+    });
+    expect(withOptions.status).toBe("priced");
+    expect(withOptions.usd).toBeCloseTo(0.8, 12);
+    expect(withOptions.breakdown).toEqual(base.breakdown);
+  });
+
+  it("fails closed on an unlisted resolution", () => {
+    const result = estimateEndpoint({
+      provider: "fal",
+      method: "POST",
+      dotPath: "pixelcut.loopingVideo",
+      payload: { image_url: payload.image_url, resolution: "720p" },
+    });
+    expect(result.status).toBe("unavailable");
+    expect(result.usd).toBe(0);
+    expect(result.warnings.length).toBeGreaterThan(0);
   });
 });

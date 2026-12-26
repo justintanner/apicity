@@ -162,9 +162,9 @@ output directory and reported as `{"savedTo": "<path>", "bytes": 12345}`; a JSON
 result carrying media URLs is returned with a sibling `<key>_savedTo` beside
 each one. The URL keys are `url`, `downloadUrl`, `download_url`, `audio_url`,
 `audioUrl`, `video_url`, `videoUrl`, `image_url`, `imageUrl`, `fileUrl`,
-`file_url`, `gcsUri` and Gemini's `fileData.fileUri`. Three keys can hold
-several links: the lists `resultUrls` (KIE) and `outputs` (WaveSpeed), and
-KIE's `resultJson`, a JSON string. Their `<key>_savedTo` is a list of paths: in
+`file_url`, `maskUrl`, `gcsUri` and Gemini's `fileData.fileUri`. The lists
+`resultUrls` (KIE) and `outputs` (WaveSpeed) and the JSON string `resultJson`
+(KIE) can hold several links. Their `<key>_savedTo` is a list of paths in
 the order of the list, or one per distinct link in the order `resultJson` names
 them, with `null` for an item that was not saved. A link repeated in one result
 is fetched once and reports the same path everywhere. Inline base64 media under
@@ -289,7 +289,9 @@ apicity fal v1.models.usage --json
 
 Most generation rows here are **paid**: say so before calling, then create a
 task and poll it. The poll that answers `state: "success"` also saves the
-files, with their paths in `data.resultJson_savedTo`.
+files, with their paths in `data.resultJson_savedTo`. When KIE also returns
+`data.response.resultObject.segments`, each segment's `maskUrl_savedTo` gives
+the path to its mask.
 
 ```bash
 apicity kie api.v1.jobs.createTask --data-file ./job.json

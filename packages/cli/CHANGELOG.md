@@ -98,6 +98,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `kie api.v1.jobs.recordInfo` now saves each segment mask once. The path appears beside its `maskUrl` as `maskUrl_savedTo` and in `resultJson_savedTo` when the link appears in `resultJson` (ac-9r8m2q).
+
 - X media status accepts `--mediaId 123` or `--data '{"media_id":"123"}'`. xAI batchGet accepts `--data '{"fileIds":["f1","f2"]}'`. Bare JSON strings and arrays still work for these calls. Quote the X ID in JSON. The ElevenLabs RAG overview takes no ID. Use `.ragIndex.get --documentationId` for a single document. Discovery lists additional arguments in `dataParams`. The CLI rejects unexpected request bodies before sending anything (ac-za4kjn).
 
 - Overloaded collection/by-id rows across `openai` (7), `polymarket` (6), and `xai` (9) no longer expose internal union parameter names (`idOrOpts`, `reqOrId`, `modelIdOrSignal`, `paramsOrIdOrSignal`, `paramsOrFileId`, `paramsOrFileIdOrSignal`, `paramsOrVoiceIdOrSignal`, `paramsOrConditionIdOrSignal`) in `fullUrl`, `pathParams`, or error hints. Each row now shows its collection/create URL (including `POST https://api.openai.com/v1/chat/completions`) and accepts a plain optional flag (`--id`, `--modelId`, `--fileId`, `--voiceId`, `--conditionId`) while preserving the old internal name as a hidden alias (ac-c9kqo6).

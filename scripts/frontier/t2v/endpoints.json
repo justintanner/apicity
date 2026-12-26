@@ -126,7 +126,7 @@
       "provider": "wavespeed",
       "dotPath": "api.v3.alibaba.happywanPrime.textToVideo",
       "pricingKey": "alibaba/happywan-prime/text-to-video",
-      "note": "WaveSpeed's faster Prime tier renders 2-45 s from a prompt at 480p, 720p, 1080p or 4k in six aspect ratios, billed per output second by resolution."
+      "note": "WaveSpeed's faster Prime tier renders 2-45 s from a prompt at 480p, 720p, 1080p or 4k (optional 10-bit HDR at 4k) in six aspect ratios, billed per output second by resolution and dynamic range."
     }
   ],
   "Agnes Video 3.0 Preview": [

@@ -444,6 +444,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Price `dynamic_range: "hdr"` at `4k` on WaveSpeed `alibaba/happywan-prime/text-to-video`, `alibaba/happywan-prime/image-to-video`, and `alibaba/happywan-prime/reference-to-video` (model catalog, pages, and free quotes read 2026-12-26) at $0.59/s list (+$0.08/s over 4K SDR $0.51/s; 2 s = $1.18, 5 s = $2.95, 10 s = $5.90, 45 s = $26.55). On `reference-to-video`, HDR raises output seconds only while reference-video input stays at $0.31/s with the 45 s cap (9 s reference clip: $3.81 SDR / $3.97 HDR for 2 s, $5.34 / $5.74 for 5 s; 5 s output + 5 s reference = $4.50). `hdr` below `4k` and unknown values fail closed. Leave the other five `happywan-prime` routes and all plain `happywan` routes unchanged, move the three `asOf` dates and billing rows to `2026-12-26`, and refresh `docs/frontier.md` (`0.07-0.59 USD/s`) and frontier notes (ac-ckdzcb).
+
 - Refresh the `tts-clone` frontier board for December 26, 2026. Seed TTS 3.0 gains 20 Elo to reach #3 (1235) and remains unmapped. Qwen-Audio-3.1-TTS-Flash moves to #4 (1221) and keeps its Alibaba endpoint (ac-i713j2).
 
 - Estimate WaveSpeed `elevenlabs/eleven-v4` and `elevenlabs/eleven-v4-turbo` for text up to 10,000 Unicode code points, up from 5,000. The rates stay at $0.12 and $0.06 per 1,000 characters, prorated per character. A 10,000-character `eleven-v4` call costs $1.20, above the $1.00 ceiling of the `expensive` tier, so `POST api.v3.elevenlabs.elevenV4` is now `prohibitive`; `elevenV4Turbo` reaches $0.60 and stays `expensive` (ac-n3cd5e).

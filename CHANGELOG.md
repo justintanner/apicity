@@ -492,6 +492,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `@apicity/wavespeed` and `@apicity/cost` add optional `dynamic_range` (`"sdr"` | `"hdr"`, default `"sdr"`, `hdr` requires `resolution: "4k"`) to the three WaveSpeed HappyWan Prime routes mapped on the frontier boards (`api.v3.alibaba.happywanPrime.{textToVideo,imageToVideo,referenceToVideo}`); the other five `happywanPrime` routes (`imageToVideoSpicy`, `videoEdit`, `videoExtend`, `motionControl`, `talkingAvatar`) and all plain `happywan` routes stay unchanged. `@apicity/cost` prices 4K HDR output at $0.59/s list (+$0.08/s over 4K SDR $0.51/s; reference-video input on `reference-to-video` stays at $0.31/s with the 45 s cap), fails closed on `hdr` below `4k` or unknown values, moves each row's `asOf` to `2026-12-26`, and refreshes `docs/frontier.md` (`0.07-0.59 USD/s`). Verified with zero spend against WaveSpeed's 2026-12-26 model catalog, model pages, and free quotes (ac-ckdzcb).
+
 - `@apicity/cost` refreshes the December 26, 2026 voice cloning (`tts-clone`) rankings. Seed TTS 3.0 rises to #3 (1235 Elo) and Qwen-Audio-3.1-TTS-Flash moves to #4 (1221 Elo). Endpoint coverage remains 4 of 10 models (ac-i713j2).
 
 - `@apicity/fal` updates `run.mureka.api.generate.instrumental` (`mureka/api/generate/instrumental`) with optional nullable `duration` (integer 120–300 seconds, mutually exclusive with `instrumental_id`), matching fal's live queue OpenAPI re-read 2026-12-26 (`pnpm run check:fal-schema-drift` clears the `MISSING duration` line). Pricing, frontier registry rows, and existing recordings are unchanged; zero spend (ac-u3tokt).

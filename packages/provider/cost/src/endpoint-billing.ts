@@ -6205,7 +6205,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       unit: "seconds",
       source: {
         url: "https://wavespeed.ai/models/alibaba/happywan-prime/image-to-video",
-        asOf: "2026-12-17",
+        asOf: "2026-12-26",
       },
     },
     ["POST api.v3.alibaba.happywanPrime.imageToVideo"]
@@ -6265,7 +6265,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       unit: "seconds",
       source: {
         url: "https://wavespeed.ai/models/alibaba/happywan-prime/text-to-video",
-        asOf: "2026-12-17",
+        asOf: "2026-12-26",
       },
     },
     ["POST api.v3.alibaba.happywanPrime.textToVideo"]
@@ -6289,7 +6289,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       unit: "seconds",
       source: {
         url: "https://wavespeed.ai/models/alibaba/happywan-prime/reference-to-video",
-        asOf: "2026-12-17",
+        asOf: "2026-12-26",
       },
     },
     ["POST api.v3.alibaba.happywanPrime.referenceToVideo"]

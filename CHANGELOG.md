@@ -486,6 +486,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `@apicity/fal` updates `run.mureka.api.generate.instrumental` (`mureka/api/generate/instrumental`) with optional nullable `duration` (integer 120–300 seconds, mutually exclusive with `instrumental_id`), matching fal's live queue OpenAPI re-read 2026-12-26 (`pnpm run check:fal-schema-drift` clears the `MISSING duration` line). Pricing, frontier registry rows, and existing recordings are unchanged; zero spend (ac-u3tokt).
+
 - `@apicity/wavespeed` raises the `text` limit for `api.v3.elevenlabs.elevenV4` and `elevenV4Turbo` from 5,000 back to 10,000 characters, matching WaveSpeed. `@apicity/cost` now prices text up to 10,000 code points at the same per-character rates. The longest `elevenV4` call costs $1.20, so that endpoint moves from the `expensive` cost tier to `prohibitive` (ac-n3cd5e).
 
 - `@apicity/cost` refreshes the December 25, 2026 speech rankings. Seed ASR 2.5 enters `stt` at #1 (1.59% word error rate) with no mapped endpoint. Gemini Transcribe 1 leaves the top ten, bringing coverage to 4/10. Mistral Voxtral 3.1 TTS rises to #2 on `tts` and Seed TTS 3.0 to #4 on `tts-clone`. Provider endpoints and prices are unchanged (ac-0w8ng6).

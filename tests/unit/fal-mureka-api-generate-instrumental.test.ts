@@ -16,6 +16,8 @@ import { MODEL_DISPLAY } from "../../packages/provider/cost/src/slugs";
 
 // Live OpenAPI 2026-12-21 / 2026-12-23: num_outputs (integer 1-3, default 1,
 // "Each is billed separately.") and the songs[] output array (ac-gs5mft).
+// Live OpenAPI 2026-12-25 / 2026-12-26: optional nullable duration (integer
+// 120-300, mutually exclusive with instrumental_id) (ac-u3tokt).
 const endpoint = "mureka/api/generate/instrumental";
 const recorded = {
   model: "mureka-7.6",
@@ -43,6 +45,53 @@ describe("Mureka instrumental generation", () => {
     for (const num_outputs of [0, 4, -1, 1.5, "2", null]) {
       expect(accepts({ num_outputs })).toBe(false);
     }
+  });
+
+  it("bounds duration to whole seconds from 120 to 300, nullable and optional", () => {
+    expect(schema.parse(recorded)).not.toHaveProperty("duration");
+    const withDuration = {
+      model: "mureka-9.5",
+      prompt: "calm lo-fi piano loop",
+      duration: 180,
+    } satisfies FalMurekaApiGenerateInstrumentalRequest;
+    expect(schema.parse(withDuration).duration).toBe(180);
+    for (const duration of [120, 240, 300, null, undefined]) {
+      expect(accepts({ model: "mureka-9.5", duration })).toBe(true);
+    }
+    expect(
+      schema.safeParse({
+        model: "mureka-9.6",
+        prompt: "calm piano",
+        instrumental_id: null,
+        duration: 120,
+      }).success
+    ).toBe(true);
+    for (const duration of [119, 301, 120.5, 0, -120, "180"]) {
+      expect(accepts({ model: "mureka-9.5", duration })).toBe(false);
+    }
+  });
+
+  it("rejects combining duration with instrumental_id", () => {
+    const combined = schema.safeParse({
+      model: "mureka-9.5",
+      instrumental_id: "inst-1",
+      duration: 180,
+    });
+    expect(combined.success).toBe(false);
+    expect(combined.error?.issues[0].path).toEqual(["duration"]);
+    expect(
+      schema.safeParse({
+        model: "mureka-9.5",
+        instrumental_id: "inst-1",
+        duration: null,
+      }).success
+    ).toBe(true);
+    expect(
+      schema.safeParse({
+        model: "mureka-9.5",
+        instrumental_id: "inst-1",
+      }).success
+    ).toBe(true);
   });
 
   it("models songs[] and lossless audio fields on the response type", () => {

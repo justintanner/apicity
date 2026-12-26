@@ -94,6 +94,7 @@ describe("Zod schema introspection helpers", () => {
       "happyhorse-1.0-video-edit",
       "happywan",
       "happywan-prime",
+      "happywan-prime-us",
     ]);
 
     const objectShape = getZodObjectShape(
@@ -113,6 +114,7 @@ describe("Zod schema introspection helpers", () => {
       "happyhorse-1.0-video-edit",
       "happywan",
       "happywan-prime",
+      "happywan-prime-us",
     ]);
 
     const shape = getZodObjectShape(AlibabaVideoSynthesisRequestSchema);
@@ -126,6 +128,7 @@ describe("Zod schema introspection helpers", () => {
       "happyhorse-1.0-video-edit",
       "happywan",
       "happywan-prime",
+      "happywan-prime-us",
     ]);
 
     const json = zodToJsonSchema(AlibabaVideoSynthesisRequestSchema);
@@ -143,6 +146,7 @@ describe("Zod schema introspection helpers", () => {
             "happyhorse-1.0-video-edit",
             "happywan",
             "happywan-prime",
+            "happywan-prime-us",
           ],
         },
         { type: "string" },

@@ -483,6 +483,7 @@ guarantee](#hash-and-otp-guarantee) below.
 | `alibaba` | `wan3.0-video`, `wan3.0-video-prime`           | `reference_video` clip length (when passed)                                                   |
 | `alibaba` | `happyhorse-1.0-video-edit`                    | source `video` length (3–15 s; fails closed above 15 s)                                       |
 | `alibaba` | `happywan`, `happywan-prime`                   | `reference_video` clip length (when passed; fails closed above 45 s)                          |
+| `alibaba` | `happywan-prime-us`                            | `reference_video` clip length (when passed; fails closed above 45 s)                          |
 
 `xai/grok-imagine-video/extend-video` bills the new `duration` seconds at 0.05
 USD/s (480p) or 0.07 USD/s (720p), plus 0.01 USD per source second. The output
@@ -510,6 +511,8 @@ USD/s (1080P), 0.51 USD/s (4K), or 0.59 USD/s (4K with `dynamic_range:
 USD/s (4K, either dynamic range). HDR below 4K, or 4K on `happywan`, has no
 published rate and fails closed. China (Beijing) and Global publish a lower
 per-second column for both models that this table does not quote.
+`happywan-prime-us` bills the same way in the US scope only, at US (Virginia)
+rates that equal the International `happywan-prime` ones.
 
 The fal Seedance entries bill the clips' frames (24 per declared second) at
 the output's size, then multiply the whole count by 0.6. A clip length under
@@ -1554,6 +1557,8 @@ is required for custom hosts and workspace-dependent regions; conflicting
 unambiguous host/scope values fail closed. Without either field, the estimator
 uses Alibaba's factory-default Chinese mainland scope and adds a note. The
 bundled International media rates never price mainland traffic.
+`happywan-prime-us` is deployed in the `US` scope only, so its rates apply to a
+`{WorkspaceId}.us-east-1.maas.aliyuncs.com` `baseURL` or an explicit `US` hint.
 
 On `https://token-plan.ap-southeast-1.maas.aliyuncs.com`, video generation
 consumes Token Plan credits. Pass that origin as `baseURL` to get an

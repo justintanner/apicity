@@ -88,6 +88,8 @@ export const AlibabaChatRequestSchema = z.object({
 //     prompt-only text-to-video, first/last frames, reference media, edit,
 //     and extend for -1 or 2-45 s. happywan-prime alone adds 4K output, with
 //     an HDR dynamic range and the UHD (16:9) and DCI (17:9) ratios at 4K.
+//     happywan-prime-us is the US (Virginia) deployment of happywan-prime and
+//     takes the same requests on a US workspace host.
 //
 // Per-model business rules (required/allowed media, parameter applicability,
 // duration caps) are enforced via outer .refine() so the inner field shapes
@@ -147,6 +149,7 @@ const VIDEO_SYNTHESIS_MODELS = [
   "happyhorse-1.0-video-edit",
   "happywan",
   "happywan-prime",
+  "happywan-prime-us",
 ] as const;
 
 const REPEATABLE_VIDEO_MEDIA_TYPES = new Set([
@@ -195,10 +198,15 @@ const isWan30VideoModel = (model: string): boolean =>
 const isHappyHorseVideoEditModel = (model: string): boolean =>
   model === "happyhorse-1.0-video-edit";
 
+// happywan-prime-us is happywan-prime deployed in US (Virginia). The API
+// reference gives both ids one rule set.
+const isHappyWanPrimeModel = (model: string): boolean =>
+  model === "happywan-prime" || model === "happywan-prime-us";
+
 // happywan-prime is the fast version of happywan with the same capabilities,
 // so it takes every happywan rule below.
 const isHappyWanModel = (model: string): boolean =>
-  model === "happywan" || model === "happywan-prime";
+  model === "happywan" || isHappyWanPrimeModel(model);
 
 // Alias ids stay open: upstream decides which new fields and values they take.
 const isListedVideoModel = (model: string): boolean =>
@@ -219,7 +227,8 @@ export const AlibabaVideoSynthesisInputSchema = z.object({
 });
 
 export const AlibabaVideoSynthesisParametersSchema = z.object({
-  // 4K is happywan-prime only (10-bit H.265/HEVC output).
+  // 4K is happywan-prime and happywan-prime-us only (12-bit output: H.265, or
+  // ProRes 4444 for an unwatermarked mov).
   resolution: z.enum(["480P", "720P", "1080P", "4K"]).optional(),
   // HappyWan only; `hdr` needs resolution 4K. Defaults to `sdr`.
   dynamic_range: z.enum(["sdr", "hdr"]).optional(),
@@ -863,10 +872,11 @@ export const AlibabaVideoSynthesisRequestSchema = VideoSynthesisRequest.refine(
   .refine(
     (v) =>
       v.parameters?.resolution !== "4K" ||
-      v.model === "happywan-prime" ||
+      isHappyWanPrimeModel(v.model) ||
       !isListedVideoModel(v.model),
     {
-      message: "4K resolution is only supported by happywan-prime",
+      message:
+        "4K resolution is only supported by happywan-prime and happywan-prime-us",
       path: ["parameters", "resolution"],
     }
   )
@@ -876,7 +886,8 @@ export const AlibabaVideoSynthesisRequestSchema = VideoSynthesisRequest.refine(
       isHappyWanModel(v.model) ||
       !isListedVideoModel(v.model),
     {
-      message: "dynamic_range is only supported by happywan and happywan-prime",
+      message:
+        "dynamic_range is only supported by happywan, happywan-prime, and happywan-prime-us",
       path: ["parameters", "dynamic_range"],
     }
   )
@@ -898,29 +909,6 @@ export const AlibabaVideoSynthesisRequestSchema = VideoSynthesisRequest.refine(
     }
   )
   .refine(
-    (v) => {
-      if (!isHappyWanModel(v.model)) return true;
-      const ratio = v.parameters?.ratio;
-      if (ratio !== "UHD" && ratio !== "DCI") return true;
-      return !(v.input.media ?? []).some(
-        (m) => m.type === "first_frame" || m.type === "last_frame"
-      );
-    },
-    {
-      message:
-        "happywan image-to-video (first_frame or last_frame) does not support ratio UHD or DCI",
-      path: ["parameters", "ratio"],
-    }
-  )
-  .refine(
-    (v) =>
-      v.parameters?.resolution !== "4K" || v.parameters.output_format !== "mov",
-    {
-      message: "resolution 4K requires output_format mp4",
-      path: ["parameters", "output_format"],
-    }
-  )
-  .refine(
     (v) =>
       isHappyWanModel(v.model) ||
       (v.parameters?.reference_task_type === undefined &&
@@ -929,7 +917,7 @@ export const AlibabaVideoSynthesisRequestSchema = VideoSynthesisRequest.refine(
       !isListedVideoModel(v.model),
     {
       message:
-        "reference_task_type, return_last_frame, and output_format are only supported by happywan and happywan-prime",
+        "reference_task_type, return_last_frame, and output_format are only supported by happywan, happywan-prime, and happywan-prime-us",
       path: ["parameters"],
     }
   );

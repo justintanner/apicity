@@ -1,4 +1,7 @@
-import { ALIBABA_SCOPED_TOKEN_RATES } from "./pricing/alibaba";
+import {
+  ALIBABA_SCOPED_TOKEN_RATES,
+  alibabaMediaScope,
+} from "./pricing/alibaba";
 import { ALIBABA_CHAT, type AlibabaScope } from "./pricing/alibaba-chat";
 import type { CostHints } from "./types";
 import type { TokenPricing } from "./pricing/types";
@@ -14,7 +17,8 @@ const scopes: readonly string[] = [
 ];
 export function alibabaScope(
   baseURL?: string,
-  hints?: CostHints
+  hints?: CostHints,
+  model = ""
 ): { scope?: AlibabaScope | "Token Plan"; warning?: string; notes: string[] } {
   const hint = hints?.alibabaDeploymentScope;
   const notes: string[] = [];
@@ -57,6 +61,13 @@ export function alibabaScope(
       /^[^.]+\.ap-southeast-1\.maas\.aliyuncs\.com$/.test(host)
     )
       mapped = "International";
+    // A Virginia workspace host alone does not name a scope, but a model that
+    // is deployed only in the US scope does.
+    if (
+      alibabaMediaScope(model) === "US" &&
+      /^[^.]+\.us-east-1\.maas\.aliyuncs\.com$/.test(host)
+    )
+      mapped = "US";
   }
   if (hint !== undefined && mapped !== undefined && hint !== mapped)
     return {

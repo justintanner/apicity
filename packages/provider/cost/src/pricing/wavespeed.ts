@@ -523,15 +523,25 @@ const murekaV9Songs = (p: Record<string, unknown>): number | undefined => {
 };
 
 // HappyWan Prime list rates (USD per billed second) by resolution, read
-// 2026-12-17. Up to 1080p input video bills at 0.6x the output rate
-// (0.042/0.084/0.168), whereas 4k bills 0.51 USD/s output and 0.31 USD/s input
-// video (0.31 / 0.51 ~= 0.6078), so input video uses its own per-resolution
-// map rather than a 0.6x multiplier.
+// 2026-12-17; dynamic_range "hdr" (+0.08 USD/s at 4k, 0.59 list) added on
+// text-to-video, image-to-video and reference-to-video on 2026-12-26. Up to
+// 1080p input video bills at 0.6x the output rate (0.042/0.084/0.168), whereas
+// 4k bills 0.51 USD/s SDR (0.59 USD/s HDR) output and 0.31 USD/s input video
+// (0.31 / 0.51 ~= 0.6078; HDR raises the output rate only), so input video
+// uses its own per-resolution map rather than a 0.6x multiplier.
 const HAPPYWAN_PRIME_OUTPUT_RATES: Record<string, number> = {
   "480p": 0.07,
   "720p": 0.14,
   "1080p": 0.28,
   "4k": 0.51,
+};
+
+const HAPPYWAN_PRIME_HDR_OUTPUT_RATES: Record<string, number> = {
+  "480p|sdr": 0.07,
+  "720p|sdr": 0.14,
+  "1080p|sdr": 0.28,
+  "4k|sdr": 0.51,
+  "4k|hdr": 0.59,
 };
 
 const HAPPYWAN_PRIME_INPUT_RATES: Readonly<Record<string, number>> = {
@@ -544,10 +554,25 @@ const HAPPYWAN_PRIME_INPUT_RATES: Readonly<Record<string, number>> = {
 const happywanPrimeResolution = (
   p: Record<string, unknown>
 ): string | undefined =>
-  p.resolution === undefined ? "720p" : asString(p.resolution);
+  p.resolution === undefined ? "720p" : asString(p.resolution) || undefined;
+
+const happywanPrimeDynamicRange = (
+  p: Record<string, unknown>
+): string | undefined =>
+  p.dynamic_range === undefined
+    ? "sdr"
+    : asString(p.dynamic_range) || undefined;
 
 const happywanPrimeResolutionSelect: PerUnitPricing["select"] = [
   { name: "resolution", pick: happywanPrimeResolution },
+];
+
+// hdr is only valid at 4k; omitting lower-resolution hdr keys from
+// HAPPYWAN_PRIME_HDR_OUTPUT_RATES and marking both selectors required makes
+// hdr below 4k and any unknown/non-string value fail closed.
+const happywanPrimeHdrSelect: PerUnitPricing["select"] = [
+  { name: "resolution", required: true, pick: happywanPrimeResolution },
+  { name: "dynamic_range", required: true, pick: happywanPrimeDynamicRange },
 ];
 
 const happywanHeldInputSeconds = (hints?: CostHints): number | undefined => {
@@ -1044,18 +1069,22 @@ export const wavespeed: Record<string, ModelPricing> = {
     source: source("alibaba/happywan/image-to-video-spicy", "2026-12-16"),
   },
   // base_price 140000 micros, min_price 70000, discount_rate 95 on
-  // 2026-12-15; 4k added 2026-12-17. The page publishes no formula, only its
-  // price inputs (duration, resolution). Free quotes returned list
-  // 0.07/0.14/0.28/0.51 USD per second at 480p/720p/1080p/4k for 2-45 s
-  // (2 s at 4k = 1.02 list, 0.969 at 95%), and $0.70 for an empty body
-  // (720p, 5 s). Frames, aspect ratio and audio do not change the price.
+  // 2026-12-15; 4k added 2026-12-17; dynamic_range added 2026-12-26
+  // (formula_shape 287b9de8071fe824, price inputs duration, dynamic_range and
+  // resolution). Free quotes and the 2026-12-26 page give list
+  // 0.07/0.14/0.28/0.51 USD/s for SDR at 480p/720p/1080p/4k and 0.59 USD/s
+  // (+0.08, 0.5605 at 95%) for 4K HDR (2 s = 1.18, 5 s = 2.95, 10 s = 5.90,
+  // 45 s = 26.55 list), and $0.70 for an empty body (720p, sdr, 5 s). HDR
+  // requires 4k (free quotes with hdr below 4k answer 200 at the SDR price,
+  // but the docs require 4k, so below-4k hdr fails closed here). Frames,
+  // aspect ratio and audio do not change the price.
   "alibaba/happywan-prime/image-to-video": {
     kind: "perUnit",
     unit: "seconds",
     units: requestedSeconds(5),
-    select: happywanPrimeResolutionSelect,
-    rates: HAPPYWAN_PRIME_OUTPUT_RATES,
-    source: source("alibaba/happywan-prime/image-to-video", "2026-12-17"),
+    select: happywanPrimeHdrSelect,
+    rates: HAPPYWAN_PRIME_HDR_OUTPUT_RATES,
+    source: source("alibaba/happywan-prime/image-to-video", "2026-12-26"),
   },
   // base_price 140000 micros, min_price 70000, discount_rate 100 on
   // 2026-12-16 (no promotion; plain route runs 5% off); 4k added 2026-12-17.
@@ -1136,20 +1165,22 @@ export const wavespeed: Record<string, ModelPricing> = {
     source: source("alibaba/happywan/text-to-video", "2026-12-16"),
   },
   // base_price 140000 micros, min_price 70000, discount_rate 95 on
-  // 2026-12-16; 4k added 2026-12-17, the same page record shape as Prime
-  // image-to-video (formula_shape 7455abfba686eec1, price inputs duration
-  // and resolution). Free quotes and the 2026-12-17 page give list
-  // 0.07/0.14/0.28/0.51 USD per second at 480p/720p/1080p/4k for 2-45 s
-  // (2 s at 4k = 1.02 list, 0.969 at 95%; page 1/5/10/45 s at 4K =
-  // 0.51/2.55/5.10/22.95), and $0.70 for an empty body (720p, 5 s). Aspect
-  // ratio and audio do not change the price.
+  // 2026-12-16; 4k added 2026-12-17; dynamic_range added 2026-12-26, sharing
+  // Prime image-to-video's page record shape (formula_shape 287b9de8071fe824,
+  // price inputs duration, dynamic_range and resolution). Free quotes and the
+  // 2026-12-26 page give list 0.07/0.14/0.28/0.51 USD/s for SDR at
+  // 480p/720p/1080p/4k and 0.59 USD/s (+0.08, 0.5605 at 95%) for 4K HDR
+  // (2 s = 1.18, 5 s = 2.95, 10 s = 5.90, 45 s = 26.55 list; 4K SDR 1/5/10/45
+  // s = 0.51/2.55/5.10/22.95), and $0.70 for an empty body (720p, sdr, 5 s).
+  // HDR requires 4k and fails closed below 4k. Aspect ratio and audio do not
+  // change the price.
   "alibaba/happywan-prime/text-to-video": {
     kind: "perUnit",
     unit: "seconds",
     units: requestedSeconds(5),
-    select: happywanPrimeResolutionSelect,
-    rates: HAPPYWAN_PRIME_OUTPUT_RATES,
-    source: source("alibaba/happywan-prime/text-to-video", "2026-12-17"),
+    select: happywanPrimeHdrSelect,
+    rates: HAPPYWAN_PRIME_HDR_OUTPUT_RATES,
+    source: source("alibaba/happywan-prime/text-to-video", "2026-12-26"),
   },
   // base_price 100000 micros, min_price 50000, discount_rate 95 on
   // 2026-12-16 (formula_shape 725d120d903e06c6, price inputs duration,
@@ -1178,17 +1209,23 @@ export const wavespeed: Record<string, ModelPricing> = {
     source: source("alibaba/happywan/reference-to-video", "2026-12-16"),
   },
   // base_price 140000 micros, min_price 70000, discount_rate 95 on
-  // 2026-12-16; 4k added 2026-12-17 (formula_shape d24bd6ff076e05d5, price
-  // inputs duration, reference_videos and resolution). Output seconds bill at
-  // list 0.07/0.14/0.28/0.51 USD/s at 480p/720p/1080p/4k; reference videos'
-  // combined length, rounded up after summing and capped at 45 s, bills at
-  // 0.042/0.084/0.168/0.31 USD/s (0.6x output up to 1080p; 0.31 USD/s at 4k).
-  // 2026-12-16/17 free quotes and the 2026-12-17 page agree: 2 s prompt+image
-  // at 4k quotes 1.02 (0.969 at 95%), 5 s ref + 5 s output at 4k lists 4.10
-  // (5 x 0.51 + 5 x 0.31), 8.04 s + 5.06 s ref at 480p bills 14 s input
-  // (0.728 USD with 2 s output), 8.04 s alone quotes 0.517999 vs 0.518, and
-  // 48.24 s bills the 45 s cap (2.03 USD with 2 s output at 480p). Reference
-  // images, reference audio, aspect ratio and audio do not change the price.
+  // 2026-12-16; 4k added 2026-12-17; dynamic_range added 2026-12-26
+  // (formula_shape a0f96a2166a0b604, price inputs duration, dynamic_range,
+  // reference_videos and resolution). Output seconds bill at list
+  // 0.07/0.14/0.28/0.51 USD/s for SDR at 480p/720p/1080p/4k and 0.59 USD/s
+  // (+0.08, 0.5605 at 95%) for 4K HDR; reference videos' combined length,
+  // rounded up after summing and capped at 45 s, bills at
+  // 0.042/0.084/0.168/0.31 USD/s (0.6x output up to 1080p; 0.31 USD/s at 4k,
+  // unchanged by HDR). 2026-12-16/17/26 free quotes and model pages agree:
+  // without video references 4K HDR quotes 1.18 (2 s) and 2.95 (5 s); with a
+  // 9 s reference clip at 4K, SDR quotes 3.81 (2 s) and 5.34 (5 s) against
+  // HDR 3.97 (2 s) and 5.74 (5 s); the 2026-12-26 page lists 5 s ref + 5 s
+  // output at 4K HDR as 4.50 (5 x 0.59 + 5 x 0.31, 4.275 at 95%) vs 4.10
+  // SDR; 8.04 s + 5.06 s ref at 480p bills 14 s input (0.728 USD with 2 s
+  // output), 8.04 s alone quotes 0.517999 vs 0.518, and 48.24 s bills the
+  // 45 s cap (2.03 USD with 2 s output at 480p). HDR requires 4k and fails
+  // closed below 4k. Reference images, reference audio, aspect ratio and audio
+  // do not change the price.
   "alibaba/happywan-prime/reference-to-video": {
     kind: "perUnit",
     unit: "seconds",
@@ -1199,14 +1236,14 @@ export const wavespeed: Record<string, ModelPricing> = {
       }
       return sourceSeconds(45)(hints) === undefined ? undefined : output;
     },
-    select: happywanPrimeResolutionSelect,
-    rates: HAPPYWAN_PRIME_OUTPUT_RATES,
+    select: happywanPrimeHdrSelect,
+    rates: HAPPYWAN_PRIME_HDR_OUTPUT_RATES,
     extra: (p, hints) =>
       hasItems(p, "reference_videos")
         ? happywanPrimeInputUsd(p, sourceSeconds(45)(hints))
         : 0,
     warn: referenceVideosWarn("alibaba/happywan-prime/reference-to-video"),
-    source: source("alibaba/happywan-prime/reference-to-video", "2026-12-17"),
+    source: source("alibaba/happywan-prime/reference-to-video", "2026-12-26"),
   },
   // base_price 100000 micros, min_price 100000, discount_rate 95 on
   // 2026-12-16 (formula_shape 7b95fd6fccfedeb3, price inputs direction,

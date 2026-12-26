@@ -1877,18 +1877,54 @@ const happywanPrimeResolution = z
   .optional()
   .describe("Resolution of the video. WaveSpeed default: `720p`.");
 
+// alibaba/happywan-prime/{text,image,reference}-to-video added dynamic_range
+// between 2026-12-25 and 2026-12-26 (GET /api/v3/models, model pages and free
+// quotes, read 2026-12-26). HDR requires resolution "4k". The other five
+// alibaba/happywan-prime/* routes and all plain alibaba/happywan/* routes have
+// no dynamic_range field.
+const happywanPrimeDynamicRange = z
+  .enum(["sdr", "hdr"])
+  .optional()
+  .describe(
+    "Dynamic range. `hdr` is 10-bit HDR10 (PQ) and needs `resolution` `4k`; it adds a per-second charge. `sdr` is standard. WaveSpeed default: `sdr`."
+  );
+
+const happywanPrimeHdrRule = {
+  check: ({
+    dynamic_range,
+    resolution,
+  }: {
+    dynamic_range?: "sdr" | "hdr";
+    resolution?: "480p" | "720p" | "1080p" | "4k";
+  }) => dynamic_range !== "hdr" || resolution === "4k",
+  params: {
+    path: ["dynamic_range"],
+    message: "HDR requires 4k resolution.",
+  },
+};
+
+const happywanImageToVideoShape =
+  WaveSpeedAlibabaHappywanImageToVideoRequestSchema.shape;
+
 // alibaba/happywan-prime/image-to-video shares
 // alibaba/happywan/image-to-video's schema and frame rule, with resolution
-// widened to include "4k" (GET /api/v3/models and free quotes, read
-// 2026-12-17).
+// widened to include "4k" (2026-12-17) and dynamic_range added (2026-12-26,
+// GET /api/v3/models and free quotes).
 export const WaveSpeedAlibabaHappywanPrimeImageToVideoRequestSchema = z
   .object({
-    ...WaveSpeedAlibabaHappywanImageToVideoRequestSchema.shape,
+    prompt: happywanImageToVideoShape.prompt,
+    image: happywanImageToVideoShape.image,
+    last_image: happywanImageToVideoShape.last_image,
     resolution: happywanPrimeResolution,
+    dynamic_range: happywanPrimeDynamicRange,
+    aspect_ratio: happywanImageToVideoShape.aspect_ratio,
+    duration: happywanImageToVideoShape.duration,
+    generate_audio: happywanImageToVideoShape.generate_audio,
   })
   .refine(({ image, last_image }) => Boolean(image || last_image), {
     message: "Supply image, last_image or both.",
-  });
+  })
+  .refine(happywanPrimeHdrRule.check, happywanPrimeHdrRule.params);
 
 // alibaba/happywan/image-to-video-spicy, from WaveSpeed's published schema
 // (/center/default/api/v1/model_schema, read 2026-12-16). Unlike the plain
@@ -2019,13 +2055,23 @@ export const WaveSpeedAlibabaHappywanTextToVideoRequestSchema = z.object({
     ),
 });
 
+const happywanTextToVideoShape =
+  WaveSpeedAlibabaHappywanTextToVideoRequestSchema.shape;
+
 // alibaba/happywan-prime/text-to-video shares
 // alibaba/happywan/text-to-video's schema, with resolution widened to include
-// "4k" (GET /api/v3/models and free quotes, read 2026-12-17).
-export const WaveSpeedAlibabaHappywanPrimeTextToVideoRequestSchema = z.object({
-  ...WaveSpeedAlibabaHappywanTextToVideoRequestSchema.shape,
-  resolution: happywanPrimeResolution,
-});
+// "4k" (2026-12-17) and dynamic_range added (2026-12-26, GET /api/v3/models
+// and free quotes).
+export const WaveSpeedAlibabaHappywanPrimeTextToVideoRequestSchema = z
+  .object({
+    prompt: happywanTextToVideoShape.prompt,
+    resolution: happywanPrimeResolution,
+    dynamic_range: happywanPrimeDynamicRange,
+    aspect_ratio: happywanTextToVideoShape.aspect_ratio,
+    duration: happywanTextToVideoShape.duration,
+    generate_audio: happywanTextToVideoShape.generate_audio,
+  })
+  .refine(happywanPrimeHdrRule.check, happywanPrimeHdrRule.params);
 
 // alibaba/happywan/reference-to-video, from WaveSpeed's published schema
 // (/center/default/api/v1/model_schema, read 2026-12-16). Every reference
@@ -2089,14 +2135,24 @@ export const WaveSpeedAlibabaHappywanReferenceToVideoRequestSchema = z
     { message: "Supply at least one reference image, video or audio clip." }
   );
 
+const happywanReferenceToVideoShape =
+  WaveSpeedAlibabaHappywanReferenceToVideoRequestSchema.shape;
+
 // alibaba/happywan-prime/reference-to-video shares
 // alibaba/happywan/reference-to-video's schema and reference rule, with
-// resolution widened to include "4k" (GET /api/v3/models and free quotes, read
-// 2026-12-17).
+// resolution widened to include "4k" (2026-12-17) and dynamic_range added
+// (2026-12-26, GET /api/v3/models and free quotes).
 export const WaveSpeedAlibabaHappywanPrimeReferenceToVideoRequestSchema = z
   .object({
-    ...WaveSpeedAlibabaHappywanReferenceToVideoRequestSchema.shape,
+    prompt: happywanReferenceToVideoShape.prompt,
+    reference_images: happywanReferenceToVideoShape.reference_images,
+    reference_videos: happywanReferenceToVideoShape.reference_videos,
+    reference_audios: happywanReferenceToVideoShape.reference_audios,
     resolution: happywanPrimeResolution,
+    dynamic_range: happywanPrimeDynamicRange,
+    aspect_ratio: happywanReferenceToVideoShape.aspect_ratio,
+    duration: happywanReferenceToVideoShape.duration,
+    generate_audio: happywanReferenceToVideoShape.generate_audio,
   })
   .refine(
     ({ reference_images, reference_videos, reference_audios }) =>
@@ -2104,7 +2160,8 @@ export const WaveSpeedAlibabaHappywanPrimeReferenceToVideoRequestSchema = z
         (list) => (list?.length ?? 0) > 0
       ),
     { message: "Supply at least one reference image, video or audio clip." }
-  );
+  )
+  .refine(happywanPrimeHdrRule.check, happywanPrimeHdrRule.params);
 
 // alibaba/happywan/video-extend, from WaveSpeed's published schema
 // (/center/default/api/v1/model_schema, read 2026-12-16). The prompt's

@@ -3569,20 +3569,44 @@ describe("WaveSpeed HappyWan Prime image-to-video pricing", () => {
     expect(estimate(evidence.model, {}).usd).toBeCloseTo(0.7, 9);
   });
 
-  it("prices 4k at 0.51 USD/s list (2026-12-17 free quote and model page)", () => {
+  it("prices 4k SDR at 0.51 and 4k HDR at 0.59 USD/s list (2026-12-26 free quotes and model page)", () => {
     const twoSec = estimate(evidence.model, { resolution: "4k", duration: 2 });
     expect(twoSec.warnings).toEqual([]);
-    expect(twoSec.rateAsOf).toBe("2026-12-17");
+    expect(twoSec.rateAsOf).toBe("2026-12-26");
     expect(twoSec.usd).toBeCloseTo(1.02, 9);
     for (const [duration, expected] of [
+      [2, 1.02],
       [5, 2.55],
       [10, 5.1],
       [45, 22.95],
     ] as const) {
       expect(
         estimate(evidence.model, { resolution: "4k", duration }).usd,
-        `4k ${duration} s`
+        `4k default ${duration} s`
       ).toBeCloseTo(expected, 9);
+      expect(
+        estimate(evidence.model, {
+          resolution: "4k",
+          dynamic_range: "sdr",
+          duration,
+        }).usd,
+        `4k sdr ${duration} s`
+      ).toBeCloseTo(expected, 9);
+    }
+    for (const [duration, expected] of [
+      [2, 1.18],
+      [5, 2.95],
+      [10, 5.9],
+      [45, 26.55],
+    ] as const) {
+      const hdr = estimate(evidence.model, {
+        resolution: "4k",
+        dynamic_range: "hdr",
+        duration,
+      });
+      expect(hdr.warnings, `4k hdr ${duration} s`).toEqual([]);
+      expect(hdr.rateAsOf).toBe("2026-12-26");
+      expect(hdr.usd, `4k hdr ${duration} s`).toBeCloseTo(expected, 9);
     }
     // Plain HappyWan stays 480p-1080p and fails closed on 4k.
     const plain = estimate("alibaba/happywan/image-to-video", {
@@ -3591,18 +3615,36 @@ describe("WaveSpeed HappyWan Prime image-to-video pricing", () => {
     });
     expect(plain.usd).toBe(0);
     expect(plain.warnings).not.toEqual([]);
+    // Spicy stays unchanged at 0.51 USD/s with no HDR tier.
+    const spicy = estimate("alibaba/happywan-prime/image-to-video-spicy", {
+      resolution: "4k",
+      dynamic_range: "hdr",
+      duration: 2,
+    });
+    expect(spicy.rateAsOf).toBe("2026-12-17");
+    expect(spicy.usd).toBeCloseTo(1.02, 9);
   });
 
-  it("fails closed on invalid duration or resolution", () => {
+  it("fails closed on hdr below 4k or invalid duration, resolution or dynamic_range", () => {
     for (const params of [
       { duration: "5" },
       { resolution: "4K", duration: 2 },
       { resolution: "2k", duration: 2 },
       { resolution: 720, duration: 2 },
+      { resolution: "", duration: 2 },
+      { dynamic_range: "hdr", duration: 2 },
+      { resolution: "480p", dynamic_range: "hdr", duration: 2 },
+      { resolution: "720p", dynamic_range: "hdr", duration: 2 },
+      { resolution: "1080p", dynamic_range: "hdr", duration: 2 },
+      { resolution: "4k", dynamic_range: "bogus", duration: 2 },
+      { resolution: "4k", dynamic_range: "HDR", duration: 2 },
+      { resolution: "4k", dynamic_range: "", duration: 2 },
+      { resolution: "4k", dynamic_range: true, duration: 2 },
+      { resolution: "720p", dynamic_range: "bogus", duration: 2 },
     ]) {
       const result = estimate(evidence.model, params);
-      expect(result.usd).toBe(0);
-      expect(result.warnings).toHaveLength(1);
+      expect(result.usd, JSON.stringify(params)).toBe(0);
+      expect(result.warnings, JSON.stringify(params)).toHaveLength(1);
     }
   });
 });
@@ -4033,20 +4075,44 @@ describe("WaveSpeed HappyWan Prime text-to-video pricing", () => {
     expect(estimate(evidence.model, {}).usd).toBeCloseTo(0.7, 9);
   });
 
-  it("prices 4k at 0.51 USD/s list (2026-12-17 free quote and model page)", () => {
+  it("prices 4k SDR at 0.51 and 4k HDR at 0.59 USD/s list (2026-12-26 free quotes and model page)", () => {
     const twoSec = estimate(evidence.model, { resolution: "4k", duration: 2 });
     expect(twoSec.warnings).toEqual([]);
-    expect(twoSec.rateAsOf).toBe("2026-12-17");
+    expect(twoSec.rateAsOf).toBe("2026-12-26");
     expect(twoSec.usd).toBeCloseTo(1.02, 9);
     for (const [duration, expected] of [
+      [2, 1.02],
       [5, 2.55],
       [10, 5.1],
       [45, 22.95],
     ] as const) {
       expect(
         estimate(evidence.model, { resolution: "4k", duration }).usd,
-        `4k ${duration} s`
+        `4k default ${duration} s`
       ).toBeCloseTo(expected, 9);
+      expect(
+        estimate(evidence.model, {
+          resolution: "4k",
+          dynamic_range: "sdr",
+          duration,
+        }).usd,
+        `4k sdr ${duration} s`
+      ).toBeCloseTo(expected, 9);
+    }
+    for (const [duration, expected] of [
+      [2, 1.18],
+      [5, 2.95],
+      [10, 5.9],
+      [45, 26.55],
+    ] as const) {
+      const hdr = estimate(evidence.model, {
+        resolution: "4k",
+        dynamic_range: "hdr",
+        duration,
+      });
+      expect(hdr.warnings, `4k hdr ${duration} s`).toEqual([]);
+      expect(hdr.rateAsOf).toBe("2026-12-26");
+      expect(hdr.usd, `4k hdr ${duration} s`).toBeCloseTo(expected, 9);
     }
     const plain = estimate("alibaba/happywan/text-to-video", {
       resolution: "4k",
@@ -4056,16 +4122,26 @@ describe("WaveSpeed HappyWan Prime text-to-video pricing", () => {
     expect(plain.warnings).not.toEqual([]);
   });
 
-  it("fails closed on invalid duration or resolution", () => {
+  it("fails closed on hdr below 4k or invalid duration, resolution or dynamic_range", () => {
     for (const params of [
       { duration: "5" },
       { resolution: "4K", duration: 2 },
       { resolution: "2k", duration: 2 },
       { resolution: 720, duration: 2 },
+      { resolution: "", duration: 2 },
+      { dynamic_range: "hdr", duration: 2 },
+      { resolution: "480p", dynamic_range: "hdr", duration: 2 },
+      { resolution: "720p", dynamic_range: "hdr", duration: 2 },
+      { resolution: "1080p", dynamic_range: "hdr", duration: 2 },
+      { resolution: "4k", dynamic_range: "bogus", duration: 2 },
+      { resolution: "4k", dynamic_range: "HDR", duration: 2 },
+      { resolution: "4k", dynamic_range: "", duration: 2 },
+      { resolution: "4k", dynamic_range: true, duration: 2 },
+      { resolution: "720p", dynamic_range: "bogus", duration: 2 },
     ]) {
       const result = estimate(evidence.model, params);
-      expect(result.usd).toBe(0);
-      expect(result.warnings).toHaveLength(1);
+      expect(result.usd, JSON.stringify(params)).toBe(0);
+      expect(result.warnings, JSON.stringify(params)).toHaveLength(1);
     }
   });
 });
@@ -4333,29 +4409,55 @@ describe("WaveSpeed HappyWan Prime reference-to-video pricing", () => {
     ).toEqual([]);
   });
 
-  it("prices 4k at 0.51 output + 0.31 reference-video USD/s (2026-12-17 quote and page)", () => {
-    // Prompt and image only: 2 s at 4k = 1.02 list (0.969 at 95%).
+  it("prices 4k SDR at 0.51 and 4k HDR at 0.59 output + 0.31 reference-video USD/s (2026-12-26 quotes and page)", () => {
+    // Prompt and image only: 2 s at 4k = 1.02 SDR / 1.18 HDR list.
     const noVideo = estimate(evidence.model, {
       ...base,
       resolution: "4k",
       duration: 2,
     });
     expect(noVideo.warnings).toEqual([]);
-    expect(noVideo.rateAsOf).toBe("2026-12-17");
+    expect(noVideo.rateAsOf).toBe("2026-12-26");
     expect(noVideo.usd).toBeCloseTo(1.02, 9);
     for (const [duration, expected] of [
+      [2, 1.02],
       [5, 2.55],
       [10, 5.1],
       [45, 22.95],
     ] as const) {
       expect(
         estimate(evidence.model, { ...base, resolution: "4k", duration }).usd,
-        `4k ${duration} s`
+        `4k default ${duration} s`
+      ).toBeCloseTo(expected, 9);
+      expect(
+        estimate(evidence.model, {
+          ...base,
+          resolution: "4k",
+          dynamic_range: "sdr",
+          duration,
+        }).usd,
+        `4k sdr ${duration} s`
       ).toBeCloseTo(expected, 9);
     }
-    // With reference video: 2026-12-17 page lists 5 s ref + 5 s output at 4K =
-    // 4.10 (5 x 0.51 + 5 x 0.31, not 8 x 0.51 = 4.08), and 3 s ref + 2 s out =
-    // 1.95 (2 x 0.51 + 3 x 0.31).
+    for (const [duration, expected] of [
+      [2, 1.18],
+      [5, 2.95],
+      [10, 5.9],
+      [45, 26.55],
+    ] as const) {
+      const hdr = estimate(evidence.model, {
+        ...base,
+        resolution: "4k",
+        dynamic_range: "hdr",
+        duration,
+      });
+      expect(hdr.warnings, `4k hdr ${duration} s`).toEqual([]);
+      expect(hdr.rateAsOf).toBe("2026-12-26");
+      expect(hdr.usd, `4k hdr ${duration} s`).toBeCloseTo(expected, 9);
+    }
+    // With reference video: 2026-12-17/26 pages list 5 s ref + 5 s output at
+    // 4K = 4.10 SDR (5 x 0.51 + 5 x 0.31) and 4.50 HDR (5 x 0.59 + 5 x 0.31),
+    // and 3 s ref + 2 s out SDR = 1.95 (2 x 0.51 + 3 x 0.31).
     const fiveAndFive = estimate(
       evidence.model,
       { ...videos, resolution: "4k", duration: 5 },
@@ -4364,6 +4466,32 @@ describe("WaveSpeed HappyWan Prime reference-to-video pricing", () => {
     expect(fiveAndFive.warnings).toEqual([]);
     expect(fiveAndFive.usd).toBeCloseTo(4.1, 9);
     expect(fiveAndFive.usd).not.toBeCloseTo(8 * 0.51, 3);
+    const fiveAndFiveHdr = estimate(
+      evidence.model,
+      { ...videos, resolution: "4k", dynamic_range: "hdr", duration: 5 },
+      { inputDurationSeconds: 5 }
+    );
+    expect(fiveAndFiveHdr.warnings).toEqual([]);
+    expect(fiveAndFiveHdr.usd).toBeCloseTo(4.5, 9);
+    // 2026-12-26 free quotes with one 9 s reference clip: 3.81 SDR / 3.97 HDR
+    // for 2 s, 5.34 SDR / 5.74 HDR for 5 s (+0.08 per output second only).
+    for (const [duration, dynamic_range, expected] of [
+      [2, "sdr", 3.81],
+      [2, "hdr", 3.97],
+      [5, "sdr", 5.34],
+      [5, "hdr", 5.74],
+    ] as const) {
+      const quoted = estimate(
+        evidence.model,
+        { ...videos, resolution: "4k", dynamic_range, duration },
+        { inputDurationSeconds: 9 }
+      );
+      expect(quoted.warnings, `${duration} s ${dynamic_range}`).toEqual([]);
+      expect(quoted.usd, `${duration} s ${dynamic_range}`).toBeCloseTo(
+        expected,
+        9
+      );
+    }
     expect(
       estimate(
         evidence.model,
@@ -4371,25 +4499,65 @@ describe("WaveSpeed HappyWan Prime reference-to-video pricing", () => {
         { inputDurationSeconds: 3 }
       ).usd
     ).toBeCloseTo(1.95, 9);
-    // Missing reference-video length still fails closed at 4k.
-    const missing = estimate(evidence.model, { ...videos, resolution: "4k" });
-    expect(missing.usd).toBe(0);
-    expect(missing.warnings.join(" ")).toContain(
-      "costHints.inputDurationSeconds"
-    );
+    // Reference-video 45 s cap still applies with 4k HDR (2 x 0.59 + 45 x 0.31).
+    expect(
+      estimate(
+        evidence.model,
+        { ...videos, resolution: "4k", dynamic_range: "hdr", duration: 2 },
+        { inputDurationSeconds: 48.24 }
+      ).usd
+    ).toBeCloseTo(2 * 0.59 + 45 * 0.31, 9);
+    // Missing reference-video length still fails closed at 4k SDR and HDR.
+    for (const dynamic_range of [undefined, "hdr"]) {
+      const missing = estimate(evidence.model, {
+        ...videos,
+        resolution: "4k",
+        ...(dynamic_range ? { dynamic_range } : {}),
+      });
+      expect(missing.usd).toBe(0);
+      expect(missing.warnings.join(" ")).toContain(
+        "costHints.inputDurationSeconds"
+      );
+    }
+    // Plain HappyWan stays unchanged on 480p-1080p and fails closed on 4k.
+    const plain = estimate("alibaba/happywan/reference-to-video", {
+      ...base,
+      resolution: "4k",
+      duration: 2,
+    });
+    expect(plain.usd).toBe(0);
+    expect(plain.warnings).not.toEqual([]);
   });
 
-  it("fails closed on invalid duration or resolution", () => {
+  it("fails closed on hdr below 4k or invalid duration, resolution or dynamic_range", () => {
     for (const params of [
       { ...base, duration: "5" },
       { ...base, resolution: "4K", duration: 2 },
       { ...base, resolution: "2k", duration: 2 },
       { ...base, resolution: 720, duration: 2 },
+      { ...base, resolution: "", duration: 2 },
+      { ...base, dynamic_range: "hdr", duration: 2 },
+      { ...base, resolution: "480p", dynamic_range: "hdr", duration: 2 },
+      { ...base, resolution: "720p", dynamic_range: "hdr", duration: 2 },
+      { ...base, resolution: "1080p", dynamic_range: "hdr", duration: 2 },
+      { ...base, resolution: "4k", dynamic_range: "bogus", duration: 2 },
+      { ...base, resolution: "4k", dynamic_range: "HDR", duration: 2 },
+      { ...base, resolution: "4k", dynamic_range: "", duration: 2 },
+      { ...base, resolution: "4k", dynamic_range: true, duration: 2 },
+      { ...base, resolution: "720p", dynamic_range: "bogus", duration: 2 },
     ]) {
       const result = estimate(evidence.model, params);
-      expect(result.usd).toBe(0);
-      expect(result.warnings).toHaveLength(1);
+      expect(result.usd, JSON.stringify(params)).toBe(0);
+      expect(result.warnings, JSON.stringify(params)).toHaveLength(1);
     }
+    // hdr below 4k with a reference video also fails closed.
+    const refBelow4k = estimate(
+      evidence.model,
+      { ...videos, resolution: "1080p", dynamic_range: "hdr", duration: 2 },
+      { inputDurationSeconds: 5 }
+    );
+    expect(refBelow4k.usd).toBe(0);
+    expect(refBelow4k.warnings).toHaveLength(1);
   });
 });
 

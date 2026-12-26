@@ -225,6 +225,8 @@
 
 ### Changed
 
+- Add optional `dynamic_range` (`"sdr"` | `"hdr"`, WaveSpeed default `"sdr"`) to `WaveSpeedAlibabaHappywanPrimeTextToVideoRequestSchema`, `WaveSpeedAlibabaHappywanPrimeImageToVideoRequestSchema`, and `WaveSpeedAlibabaHappywanPrimeReferenceToVideoRequestSchema` (`api.v3.alibaba.happywanPrime.{textToVideo,imageToVideo,referenceToVideo}`), with a refinement requiring `resolution: "4k"` when `dynamic_range` is `"hdr"` while keeping the existing frame and reference refinements. The other five `happywanPrime` schemas (`imageToVideoSpicy`, `videoEdit`, `videoExtend`, `motionControl`, `talkingAvatar`) and all plain `happywan` schemas stay unchanged. Verified against WaveSpeed's 2026-12-26 model catalog, model pages, and free quotes with zero spend (ac-ckdzcb).
+
 - `WaveSpeedElevenlabsElevenV4RequestSchema` and `WaveSpeedElevenlabsElevenV4TurboRequestSchema` accept `text` up to 10,000 characters again, up from 5,000. WaveSpeed's published schemas and free price quotes, read 2026-12-25, set the same limit (ac-n3cd5e).
 
 - **Breaking:** `WaveSpeedElevenlabsElevenV4RequestSchema` and `WaveSpeedElevenlabsElevenV4TurboRequestSchema` lower the `text` limit from 10,000 to 5,000 characters to match WaveSpeed. Split longer text into requests with `Array.from(text).length <= 5000` (ac-esvnmj).

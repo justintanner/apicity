@@ -6599,13 +6599,27 @@ describe("WaveSpeed HappyWan Prime image-to-video", () => {
   });
 
   it("matches the published fields, order, enums and provider defaults", () => {
-    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    const expectedOrder = [
+      ...catalog["x-order-properties"].slice(
+        0,
+        catalog["x-order-properties"].indexOf("resolution") + 1
+      ),
+      "dynamic_range",
+      ...catalog["x-order-properties"].slice(
+        catalog["x-order-properties"].indexOf("resolution") + 1
+      ),
+    ];
+    expect(Object.keys(schema.shape)).toEqual(expectedOrder);
     expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
     expect(schema.parse(input)).toEqual(input);
     expect(schema.shape.resolution.unwrap().options).toEqual([
       ...catalog.properties.resolution.enum,
       "4k",
     ]);
+    expect(schema.shape.dynamic_range.unwrap().options).toEqual(["sdr", "hdr"]);
+    expect(
+      schema.shape.dynamic_range.description?.replaceAll("`", "")
+    ).toContain("WaveSpeed default: sdr");
     expect(schema.shape.aspect_ratio.unwrap().options).toEqual(
       catalog.properties.aspect_ratio.enum
     );
@@ -6614,6 +6628,78 @@ describe("WaveSpeed HappyWan Prime image-to-video", () => {
         `WaveSpeed default: ${catalog.properties[key].default}`
       );
     }
+  });
+
+  it("accepts dynamic_range sdr anywhere and hdr only at 4k while keeping plain and other Prime routes unchanged", () => {
+    for (const resolution of [undefined, "480p", "720p", "1080p", "4k"]) {
+      const payload =
+        resolution === undefined
+          ? { ...input, dynamic_range: "sdr" }
+          : { ...input, resolution, dynamic_range: "sdr" };
+      expect(
+        schema.safeParse(payload).success,
+        `sdr at ${resolution ?? "default"}`
+      ).toBe(true);
+    }
+    expect(
+      schema.safeParse({ ...input, resolution: "4k", dynamic_range: "hdr" })
+        .success
+    ).toBe(true);
+    for (const resolution of [undefined, "480p", "720p", "1080p"]) {
+      const payload =
+        resolution === undefined
+          ? { ...input, dynamic_range: "hdr" }
+          : { ...input, resolution, dynamic_range: "hdr" };
+      const refused = schema.safeParse(payload);
+      expect(refused.success, `hdr at ${resolution ?? "default"}`).toBe(false);
+      expect(refused.error?.issues[0]?.path).toEqual(["dynamic_range"]);
+      expect(refused.error?.issues[0]?.message).toBe(
+        "HDR requires 4k resolution."
+      );
+    }
+    for (const dynamic_range of ["bogus", "HDR", "HDR10", "", true]) {
+      expect(
+        schema.safeParse({ ...input, resolution: "4k", dynamic_range }).success,
+        `bogus ${String(dynamic_range)}`
+      ).toBe(false);
+    }
+    // Frame refine still applies with 4k HDR.
+    expect(
+      schema.safeParse({
+        prompt: input.prompt,
+        resolution: "4k",
+        dynamic_range: "hdr",
+      }).success
+    ).toBe(false);
+    // Plain HappyWan and the five unchanged Prime routes have no dynamic_range.
+    const ws = createWaveSpeed({ apiKey: "test" }).api.v3.alibaba;
+    const unchanged = [
+      ws.happywan.imageToVideo.schema,
+      ws.happywan.imageToVideoSpicy.schema,
+      ws.happywan.textToVideo.schema,
+      ws.happywan.referenceToVideo.schema,
+      ws.happywanPrime.imageToVideoSpicy.schema,
+      ws.happywanPrime.videoEdit.schema,
+      ws.happywanPrime.videoExtend.schema,
+      ws.happywanPrime.motionControl.schema,
+      ws.happywanPrime.talkingAvatar.schema,
+    ];
+    for (const other of unchanged) {
+      expect("dynamic_range" in other.shape).toBe(false);
+    }
+    expect(
+      ws.happywanPrime.imageToVideoSpicy.schema.parse({
+        image: input.image,
+        resolution: "4k",
+        dynamic_range: "hdr",
+      })
+    ).not.toHaveProperty("dynamic_range");
+    expect(
+      ws.happywan.imageToVideo.schema.parse({
+        ...input,
+        dynamic_range: "hdr",
+      })
+    ).not.toHaveProperty("dynamic_range");
   });
 
   it("accepts every quoted request and refuses what WaveSpeed refused", () => {
@@ -7034,13 +7120,27 @@ describe("WaveSpeed HappyWan Prime text-to-video", () => {
   });
 
   it("matches the published fields, order, enums and provider defaults", () => {
-    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    const expectedOrder = [
+      ...catalog["x-order-properties"].slice(
+        0,
+        catalog["x-order-properties"].indexOf("resolution") + 1
+      ),
+      "dynamic_range",
+      ...catalog["x-order-properties"].slice(
+        catalog["x-order-properties"].indexOf("resolution") + 1
+      ),
+    ];
+    expect(Object.keys(schema.shape)).toEqual(expectedOrder);
     expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
     expect(schema.parse(input)).toEqual(input);
     expect(schema.shape.resolution.unwrap().options).toEqual([
       ...catalog.properties.resolution.enum,
       "4k",
     ]);
+    expect(schema.shape.dynamic_range.unwrap().options).toEqual(["sdr", "hdr"]);
+    expect(
+      schema.shape.dynamic_range.description?.replaceAll("`", "")
+    ).toContain("WaveSpeed default: sdr");
     expect(schema.shape.aspect_ratio.unwrap().options).toEqual(
       catalog.properties.aspect_ratio.enum
     );
@@ -7054,6 +7154,44 @@ describe("WaveSpeed HappyWan Prime text-to-video", () => {
         `WaveSpeed default: ${catalog.properties[key].default}`
       );
     }
+  });
+
+  it("accepts dynamic_range sdr anywhere and hdr only at 4k", () => {
+    for (const resolution of [undefined, "480p", "720p", "1080p", "4k"]) {
+      const payload =
+        resolution === undefined
+          ? { ...input, dynamic_range: "sdr" }
+          : { ...input, resolution, dynamic_range: "sdr" };
+      expect(
+        schema.safeParse(payload).success,
+        `sdr at ${resolution ?? "default"}`
+      ).toBe(true);
+    }
+    expect(
+      schema.safeParse({ ...input, resolution: "4k", dynamic_range: "hdr" })
+        .success
+    ).toBe(true);
+    for (const resolution of [undefined, "480p", "720p", "1080p"]) {
+      const payload =
+        resolution === undefined
+          ? { ...input, dynamic_range: "hdr" }
+          : { ...input, resolution, dynamic_range: "hdr" };
+      const refused = schema.safeParse(payload);
+      expect(refused.success, `hdr at ${resolution ?? "default"}`).toBe(false);
+      expect(refused.error?.issues[0]?.path).toEqual(["dynamic_range"]);
+      expect(refused.error?.issues[0]?.message).toBe(
+        "HDR requires 4k resolution."
+      );
+    }
+    for (const dynamic_range of ["bogus", "HDR", "HDR10", "", true]) {
+      expect(
+        schema.safeParse({ ...input, resolution: "4k", dynamic_range }).success,
+        `bogus ${String(dynamic_range)}`
+      ).toBe(false);
+    }
+    const plain = createWaveSpeed({ apiKey: "test" }).api.v3.alibaba.happywan
+      .textToVideo.schema;
+    expect("dynamic_range" in plain.shape).toBe(false);
   });
 
   it("accepts every quoted request and refuses what WaveSpeed refused", () => {
@@ -7269,18 +7407,33 @@ describe("WaveSpeed HappyWan Prime reference-to-video", () => {
   it("matches the published fields, order, enums, limits and defaults", () => {
     const happywanSchema = createWaveSpeed({ apiKey: "test" }).api.v3.alibaba
       .happywan.referenceToVideo.schema;
-    expect(Object.keys(schema.shape)).toEqual(catalog["x-order-properties"]);
+    const expectedOrder = [
+      ...catalog["x-order-properties"].slice(
+        0,
+        catalog["x-order-properties"].indexOf("resolution") + 1
+      ),
+      "dynamic_range",
+      ...catalog["x-order-properties"].slice(
+        catalog["x-order-properties"].indexOf("resolution") + 1
+      ),
+    ];
+    expect(Object.keys(schema.shape)).toEqual(expectedOrder);
     expect(z.toJSONSchema(schema).required).toEqual(catalog.required);
     expect(schema.parse(input)).toEqual(input);
     expect(schema.shape.resolution.unwrap().options).toEqual([
       ...catalog.properties.resolution.enum,
       "4k",
     ]);
+    expect(schema.shape.dynamic_range.unwrap().options).toEqual(["sdr", "hdr"]);
+    expect(
+      schema.shape.dynamic_range.description?.replaceAll("`", "")
+    ).toContain("WaveSpeed default: sdr");
     expect(happywanSchema.shape.resolution.unwrap().options).toEqual([
       "480p",
       "720p",
       "1080p",
     ]);
+    expect("dynamic_range" in happywanSchema.shape).toBe(false);
     expect(schema.safeParse({ ...input, resolution: "4k" }).success).toBe(true);
     expect(
       happywanSchema.safeParse({ ...input, resolution: "4k" }).success
@@ -7314,6 +7467,49 @@ describe("WaveSpeed HappyWan Prime reference-to-video", () => {
         `WaveSpeed default: ${catalog.properties[key].default}`
       );
     }
+  });
+
+  it("accepts dynamic_range sdr anywhere and hdr only at 4k while keeping the reference rule", () => {
+    for (const resolution of [undefined, "480p", "720p", "1080p", "4k"]) {
+      const payload =
+        resolution === undefined
+          ? { ...input, dynamic_range: "sdr" }
+          : { ...input, resolution, dynamic_range: "sdr" };
+      expect(
+        schema.safeParse(payload).success,
+        `sdr at ${resolution ?? "default"}`
+      ).toBe(true);
+    }
+    expect(
+      schema.safeParse({ ...input, resolution: "4k", dynamic_range: "hdr" })
+        .success
+    ).toBe(true);
+    for (const resolution of [undefined, "480p", "720p", "1080p"]) {
+      const payload =
+        resolution === undefined
+          ? { ...input, dynamic_range: "hdr" }
+          : { ...input, resolution, dynamic_range: "hdr" };
+      const refused = schema.safeParse(payload);
+      expect(refused.success, `hdr at ${resolution ?? "default"}`).toBe(false);
+      expect(refused.error?.issues[0]?.path).toEqual(["dynamic_range"]);
+      expect(refused.error?.issues[0]?.message).toBe(
+        "HDR requires 4k resolution."
+      );
+    }
+    for (const dynamic_range of ["bogus", "HDR", "HDR10", "", true]) {
+      expect(
+        schema.safeParse({ ...input, resolution: "4k", dynamic_range }).success,
+        `bogus ${String(dynamic_range)}`
+      ).toBe(false);
+    }
+    // Reference refine still applies with 4k HDR.
+    expect(
+      schema.safeParse({
+        prompt: input.prompt,
+        resolution: "4k",
+        dynamic_range: "hdr",
+      }).success
+    ).toBe(false);
   });
 
   it("accepts every quoted request and refuses what WaveSpeed refused", () => {

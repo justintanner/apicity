@@ -444,6 +444,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Refresh the `tts-clone` frontier board for December 26, 2026. Seed TTS 3.0 gains 20 Elo to reach #3 (1235) and remains unmapped. Qwen-Audio-3.1-TTS-Flash moves to #4 (1221) and keeps its Alibaba endpoint (ac-i713j2).
+
 - Estimate WaveSpeed `elevenlabs/eleven-v4` and `elevenlabs/eleven-v4-turbo` for text up to 10,000 Unicode code points, up from 5,000. The rates stay at $0.12 and $0.06 per 1,000 characters, prorated per character. A 10,000-character `eleven-v4` call costs $1.20, above the $1.00 ceiling of the `expensive` tier, so `POST api.v3.elevenlabs.elevenV4` is now `prohibitive`; `elevenV4Turbo` reaches $0.60 and stays `expensive` (ac-n3cd5e).
 
 - Refresh the `stt`, `tts` and `tts-clone` frontier boards for December 25, 2026. Seed ASR 2.5 enters `stt` at #1 (1.59% WER) with no mapped endpoint, and Gemini Transcribe 1 leaves the top ten. All three boards now have endpoints for 4 of 10 models. The two text-to-speech boards change only in rank and Elo (ac-0w8ng6).

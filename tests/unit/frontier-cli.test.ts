@@ -79,7 +79,7 @@ describe("apicity frontier", () => {
       /^tts\s+text-to-speech\s+AA-Speech-Arena Provider Voice\s+2026-12-25\s+4\/10\s+elo$/m
     );
     expect(table).toMatch(
-      /^tts-clone\s+text-to-speech-controlled-voice\s+AA-Speech-Arena Controlled Voice\s+2026-12-25\s+4\/10\s+elo$/m
+      /^tts-clone\s+text-to-speech-controlled-voice\s+AA-Speech-Arena Controlled Voice\s+2026-12-26\s+4\/10\s+elo$/m
     );
     expect(table).toMatch(
       /^s2s\s+speech-to-speech\s+AA-Speech-to-Speech Index v2\s+2026-12-24\s+4\/9\s+index$/m
@@ -1122,7 +1122,7 @@ describe("apicity frontier", () => {
       /^7\s+HeyGen Voice Turbo\s+1188\s+wavespeed\s+api\.v3\.heygen\.voice\.turbo\s+-\s+0\.000005 USD\/character/m
     );
     expect(table).toMatch(
-      /^3\s+Qwen-Audio-3\.1-TTS-Flash\s+1221\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-3\.1-tts-flash\s+-/m
+      /^4\s+Qwen-Audio-3\.1-TTS-Flash\s+1221\s+alibaba\s+api\.v1\.services\.audio\.tts\.speechSynthesizer\s+qwen-audio-3\.1-tts-flash\s+-/m
     );
     expect(table).not.toContain("Eleven v4");
     expect(table).toContain(
@@ -1176,7 +1176,7 @@ describe("apicity frontier", () => {
       expect(row.note).toBeTruthy();
     }
     expect(envelope.data[0]).toMatchObject({
-      rank: 3,
+      rank: 4,
       model: "Qwen-Audio-3.1-TTS-Flash",
       elo: 1221,
       provider: "alibaba",

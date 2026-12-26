@@ -254,8 +254,8 @@ const TTS_CLONE_SEED: ReadonlyArray<readonly [number, string, string, number]> =
   [
     [1, "QwenAudio4-TTS-Preview", "Alibaba", 1265],
     [2, "MOSS-TTS-2.0-Pro-Preview", "MOSS AI", 1245],
-    [3, "Qwen-Audio-3.1-TTS-Flash", "Alibaba", 1221],
-    [4, "Seed TTS 3.0", "ByteDance Seed", 1215],
+    [3, "Seed TTS 3.0", "ByteDance Seed", 1235],
+    [4, "Qwen-Audio-3.1-TTS-Flash", "Alibaba", 1221],
     [5, "Qwen-Audio-3.1-TTS-Plus", "Alibaba", 1214],
     [6, "HeyGen Voice", "HeyGen", 1190],
     [7, "HeyGen Voice Turbo", "HeyGen", 1188],
@@ -2588,7 +2588,7 @@ describe("frontier speech snapshots", () => {
   it("pins the tts and tts-clone top-10 snapshots and unmapped models", () => {
     expect(structuralProblems()).toEqual([]);
     expect(tts.snapshot.capturedOn).toBe("2026-12-25");
-    expect(ttsClone.snapshot.capturedOn).toBe("2026-12-25");
+    expect(ttsClone.snapshot.capturedOn).toBe("2026-12-26");
     expect(
       tts.snapshot.entries.map((entry) => [
         entry.rank,
@@ -4746,7 +4746,7 @@ describe("frontier generated registry", () => {
     );
     expect(ttsSection).not.toContain("no data yet");
     expect(ttsSection).toContain("provider-voice),\ncaptured 2026-12-25");
-    expect(ttsSection).toContain("controlled-voice),\ncaptured 2026-12-25");
+    expect(ttsSection).toContain("controlled-voice),\ncaptured 2026-12-26");
     expect(ttsSection).toContain("fal `elevenlabs.tts.elevenV4Turbo`");
     expect(ttsSection).toContain("elevenlabs `eleven_v4_turbo`");
     expect(ttsSection).toContain("wavespeed `api.v3.elevenlabs.elevenV4Turbo`");

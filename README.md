@@ -124,14 +124,14 @@ call them. There is no MCP server: [MCP.md](MCP.md).
 - [docs/paygate.md](docs/paygate.md): the OTP pay gate (see [@apicity/cost](packages/provider/cost/README.md#coverage) for cost estimate coverage)
 - [docs/middleware.md](docs/middleware.md): retry, fallback and rate limiting
 - [docs/providers.md](docs/providers.md): what each provider package covers
+- [docs/top-down.md](docs/top-down.md): the whole project on one poster, and the code behind each line on it
 - [docs/zod-compatibility.md](docs/zod-compatibility.md): Zod 3 and Zod 4 in one repository
 - [MCP.md](MCP.md): migrating from `@apicity/mcp-server`
 
 ## Development
 
-Run `pnpm install`, `pnpm run build`, then `pnpm run test:run`.
-[CONTRIBUTING.md](CONTRIBUTING.md) covers the gates, the provider loop and the
-[recording rules](CONTRIBUTING.md#recording-rules).
+Run `pnpm install`, `pnpm run build`, then `pnpm run test:run`. [CONTRIBUTING.md](CONTRIBUTING.md)
+covers the gates, the provider loop and the [recording rules](CONTRIBUTING.md#recording-rules).
 
 ## Status
 

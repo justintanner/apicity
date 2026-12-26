@@ -492,6 +492,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `@apicity/cost` refreshes the December 26, 2026 voice cloning (`tts-clone`) rankings. Seed TTS 3.0 rises to #3 (1235 Elo) and Qwen-Audio-3.1-TTS-Flash moves to #4 (1221 Elo). Endpoint coverage remains 4 of 10 models (ac-i713j2).
+
 - `@apicity/fal` updates `run.mureka.api.generate.instrumental` (`mureka/api/generate/instrumental`) with optional nullable `duration` (integer 120–300 seconds, mutually exclusive with `instrumental_id`), matching fal's live queue OpenAPI re-read 2026-12-26 (`pnpm run check:fal-schema-drift` clears the `MISSING duration` line). Pricing, frontier registry rows, and existing recordings are unchanged; zero spend (ac-u3tokt).
 
 - `@apicity/wavespeed` raises the `text` limit for `api.v3.elevenlabs.elevenV4` and `elevenV4Turbo` from 5,000 back to 10,000 characters, matching WaveSpeed. `@apicity/cost` now prices text up to 10,000 code points at the same per-character rates. The longest `elevenV4` call costs $1.20, so that endpoint moves from the `expensive` cost tier to `prohibitive` (ac-n3cd5e).

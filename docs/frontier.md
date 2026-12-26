@@ -533,7 +533,7 @@ audio_config.turns of up to 10 voices. Billed per character of the spoken text.
 ## text-to-speech-controlled-voice (`tts-clone`)
 
 [AA-Speech-Arena Controlled Voice](https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice),
-captured 2026-12-25. Ranks voice cloning models on speaking from a controlled
+captured 2026-12-26. Ranks voice cloning models on speaking from a controlled
 reference voice, by Elo from blind pairwise user comparisons in the Speech
 Arena. Prices as of 2026-10-23 and 2026-12-11.
 
@@ -541,8 +541,8 @@ Arena. Prices as of 2026-10-23 and 2026-12-11.
 | ---- | ------------------------ | -------------- | ---- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1    | QwenAudio4-TTS-Preview   | Alibaba        | 1265 | -                                              | not yet in apicity                                                                                                                                                    |
 | 2    | MOSS-TTS-2.0-Pro-Preview | MOSS AI        | 1245 | -                                              | not yet in apicity                                                                                                                                                    |
-| 3    | Qwen-Audio-3.1-TTS-Flash | Alibaba        | 1221 | -                                              | [alibaba `qwen-audio-3.1-tts-flash`](../packages/provider/alibaba/README.md#services)                                                                                 |
-| 4    | Seed TTS 3.0             | ByteDance Seed | 1215 | -                                              | not yet in apicity                                                                                                                                                    |
+| 3    | Seed TTS 3.0             | ByteDance Seed | 1235 | -                                              | not yet in apicity                                                                                                                                                    |
+| 4    | Qwen-Audio-3.1-TTS-Flash | Alibaba        | 1221 | -                                              | [alibaba `qwen-audio-3.1-tts-flash`](../packages/provider/alibaba/README.md#services)                                                                                 |
 | 5    | Qwen-Audio-3.1-TTS-Plus  | Alibaba        | 1214 | 0.00003 USD/character                          | [alibaba `qwen-audio-3.1-tts-plus`](../packages/provider/alibaba/README.md#services)                                                                                  |
 | 6    | HeyGen Voice             | HeyGen         | 1190 | 0.00003 USD/character, 0.000035 USD/character  | [fal `heygen.heygenVoice`](../packages/provider/fal/README.md#heygen), [wavespeed `api.v3.heygen.voice`](../packages/provider/wavespeed/README.md#heygen)             |
 | 7    | HeyGen Voice Turbo       | HeyGen         | 1188 | 0.000004 USD/character, 0.000005 USD/character | [fal `heygen.heygenVoice.turbo`](../packages/provider/fal/README.md#heygen), [wavespeed `api.v3.heygen.voice.turbo`](../packages/provider/wavespeed/README.md#heygen) |

@@ -160,7 +160,7 @@ export const FRONTIER_TYPES = [
     leaderboardId: "AA-Speech-Arena Controlled Voice",
     sourceUrl:
       "https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice",
-    capturedOn: "2026-12-25",
+    capturedOn: "2026-12-26",
     methodology:
       "Ranks voice cloning models on speaking from a controlled reference voice, by Elo from blind pairwise user comparisons in the Speech Arena.",
     derived: false,
@@ -2694,7 +2694,7 @@ export const FRONTIER = {
     leaderboardId: "AA-Speech-Arena Controlled Voice",
     sourceUrl:
       "https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice",
-    capturedOn: "2026-12-25",
+    capturedOn: "2026-12-26",
     methodology:
       "Ranks voice cloning models on speaking from a controlled reference voice, by Elo from blind pairwise user comparisons in the Speech Arena.",
     metric: {
@@ -2721,6 +2721,14 @@ export const FRONTIER = {
       },
       {
         rank: 3,
+        model: "Seed TTS 3.0",
+        creator: "ByteDance Seed",
+        score: 1235,
+        elo: 1235,
+        endpoints: [],
+      },
+      {
+        rank: 4,
         model: "Qwen-Audio-3.1-TTS-Flash",
         creator: "Alibaba",
         score: 1221,
@@ -2733,14 +2741,6 @@ export const FRONTIER = {
             note: "Two-step cloning: create a voice with api.v1.services.audio.tts.customization (model voice-enrollment, action create_voice, target_model qwen-audio-3.1-tts-flash, a 10-20 s reference recording as audio; free), poll query_voice until status is OK, then pass its voice_id as input.voice to api.v1.services.audio.tts.speechSynthesizer. Token-billed: China (Beijing) lists $0.212 / $1.696 per 1M input / output tokens; International (Singapore) and EU (Frankfurt) list $0.23 / $1.87.",
           },
         ],
-      },
-      {
-        rank: 4,
-        model: "Seed TTS 3.0",
-        creator: "ByteDance Seed",
-        score: 1215,
-        elo: 1215,
-        endpoints: [],
       },
       {
         rank: 5,

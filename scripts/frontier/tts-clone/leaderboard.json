@@ -1,7 +1,7 @@
 {
   "leaderboardId": "AA-Speech-Arena Controlled Voice",
   "sourceUrl": "https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice",
-  "capturedOn": "2026-12-25",
+  "capturedOn": "2026-12-26",
   "methodology": "Ranks voice cloning models on speaking from a controlled reference voice, by Elo from blind pairwise user comparisons in the Speech Arena.",
   "entries": [
     {
@@ -18,15 +18,15 @@
     },
     {
       "rank": 3,
-      "model": "Qwen-Audio-3.1-TTS-Flash",
-      "creator": "Alibaba",
-      "elo": 1221
+      "model": "Seed TTS 3.0",
+      "creator": "ByteDance Seed",
+      "elo": 1235
     },
     {
       "rank": 4,
-      "model": "Seed TTS 3.0",
-      "creator": "ByteDance Seed",
-      "elo": 1215
+      "model": "Qwen-Audio-3.1-TTS-Flash",
+      "creator": "Alibaba",
+      "elo": 1221
     },
     {
       "rank": 5,

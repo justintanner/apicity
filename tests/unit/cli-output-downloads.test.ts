@@ -1130,6 +1130,23 @@ describe("a list of result links", () => {
 });
 
 describe("a result held as a JSON string", () => {
+  it("leaves unconfirmed KIE outputs and Suno streams alone", async () => {
+    const response = {
+      resultUrl: `${base}/clip`,
+      originUrls: [`${base}/clip`],
+      fullResultUrls: [`${base}/clip`],
+      imageUrls: [`${base}/one.png`],
+      resultImageUrl: `${base}/two.png`,
+      stream_audio_url: `${base}/stream`,
+    };
+    const answer = { response, resultJson: JSON.stringify(response) };
+
+    expect(
+      await downloadUrlsInResult(answer, outputDir(), "test__kie")
+    ).toEqual(answer);
+    expect(requested).toEqual([]);
+  });
+
   it("stays as sent and lists one path per distinct link", async () => {
     const resultJson = JSON.stringify({
       data: [{ audio_url: `${base}/clip`, image_url: `${base}/one.png` }],
@@ -1265,6 +1282,62 @@ describe("a finished task read through the CLI", () => {
     );
     expect(printed).toMatchObject(recorded);
   });
+
+  // The segment-edit recording has three successful polls. The segment-map
+  // step supplies the masks for the edit. The older lifecycle recording
+  // carries them only in resultJson.
+  it.each([
+    {
+      recording: "grok-imagine-image-2-segment-edit_1829777927",
+      taskId: "307f3813e6f11f5c709c2880945d8bdd",
+      count: 10,
+    },
+    {
+      recording: "grok-imagine-image-2-segment-map-image-url_4225565567",
+      taskId: "a2714c68328b3780918a2592ed4f42c0",
+      count: 36,
+    },
+    {
+      recording: "grok-imagine-image-2-lifecycle_1692809741",
+      taskId: "6251dd4cb45cc605f964799d9aa15c33",
+      count: 9,
+    },
+  ])(
+    "saves each KIE maskUrl once in $recording",
+    async ({ recording, taskId, count }) => {
+      const { recorded, printed, dir, downloaded } = await replay(
+        `kie_2079838932/${recording}`,
+        (data) => data.state === "success" && data.taskId === taskId,
+        ["kie", "api.v1.jobs.recordInfo", "--taskId", taskId]
+      );
+      const { data } = printed as {
+        data: {
+          resultJson: string;
+          resultJson_savedTo: string[];
+          response?: unknown;
+        };
+      };
+      const { resultObject } = JSON.parse(data.resultJson) as {
+        resultObject: { segments: Array<{ maskUrl: string }> };
+      };
+      const links = resultObject.segments.map((segment) => segment.maskUrl);
+
+      expect(printed).toMatchObject(recorded);
+      expect(links).toHaveLength(count);
+      expect(downloaded).toEqual(links);
+      expect(readdirSync(dir)).toHaveLength(count);
+      expect(sources(data.resultJson_savedTo)).toEqual(links);
+      if (data.response) {
+        expect(data.response).toMatchObject({
+          resultObject: {
+            segments: data.resultJson_savedTo.map((maskUrl_savedTo) => ({
+              maskUrl_savedTo,
+            })),
+          },
+        });
+      }
+    }
+  );
 
   it("saves each WaveSpeed output in order", async () => {
     const { recorded, printed, dir, downloaded } = await replay(

@@ -449,15 +449,16 @@ Success goes to stdout and failure to stderr, never both for one invocation.
 
 **Media and binary results are persisted, not printed.** A binary response
 (`openai v1.audio.speech`, say) is written to the output directory and the data
-becomes `{ savedTo, bytes }`. A JSON response is walked for `https://` strings
-under the media keys `url`, `downloadUrl`, `download_url`, `audio_url`,
-`audioUrl`, `video_url`, `videoUrl`, `image_url`, `imageUrl`, `fileUrl` and
-`file_url`, and for Gemini's `fileData.fileUri`; each is downloaded and a
-sibling `<key>_savedTo` added next to it. The lists `resultUrls` (KIE) and
-`outputs` (WaveSpeed), and the JSON string `resultJson` (KIE), can hold several
-links, so their `<key>_savedTo` is a list of paths: in the order of the list, or
-one per distinct link in the order `resultJson` names them. An item that was not
-saved is `null`, and the original value stays as it was. `gcsUri`
+becomes `{ savedTo, bytes }`. In a JSON response, the CLI downloads HTTP and
+HTTPS links under `url`, `downloadUrl`, `download_url`, `audio_url`, `audioUrl`,
+`video_url`, `videoUrl`, `image_url`, `imageUrl`, `fileUrl`, `file_url`,
+`maskUrl` and Gemini's `fileData.fileUri`. It adds a sibling `<key>_savedTo`
+beside each link. For `resultUrls` (KIE) and `outputs` (WaveSpeed), the paths
+in `<key>_savedTo` follow the list order. For KIE's `resultJson` string, the
+paths follow the order of the first occurrence of each distinct link. An item
+that was not saved is `null`, and the original value stays as it was. For KIE
+segment masks, `data.response.resultObject.segments[].maskUrl_savedTo` and
+`data.resultJson_savedTo` report the same path for each repeated link. `gcsUri`
 (`gs://bucket/object`) values are fetched from the GCS JSON media API (using
 `GOOGLE_OAUTH_TOKEN` as Bearer auth for `google` when set) and reported in
 `gcsUri_savedTo`.

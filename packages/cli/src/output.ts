@@ -13,7 +13,16 @@ const URL_KEYS = new Set([
   "imageUrl",
   "fileUrl",
   "file_url",
+  "maskUrl",
 ]);
+
+// Leave out these KIE keys until a recorded task shows a distinct output.
+// resultUrl (Veo 1080p) has no recorded result.
+// originUrls (Veo) may duplicate a clip already in resultUrls.
+// fullResultUrls (Veo) may be another version of a clip in resultUrls.
+// imageUrls (Veo 4K) has no recorded result and can also name inputs.
+// resultImageUrl (Flux Kontext) has no recorded result.
+// stream_audio_url (Suno) streams the same song as audio_url.
 
 /**
  * Keys that hold a list of links to finished media: `resultUrls` (KIE) and

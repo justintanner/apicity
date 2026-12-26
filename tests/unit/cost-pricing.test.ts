@@ -680,6 +680,138 @@ describe("PRICING data", () => {
     );
   });
 
+  it("alibaba prices happywan-prime-us at the US (Virginia) rates, in the US scope only", () => {
+    expect(PRICING.alibaba["happywan-prime-us"]).toMatchObject({
+      kind: "perUnit",
+      unit: "seconds",
+      rates: {
+        "480P": 0.068,
+        "720P": 0.14,
+        "1080P": 0.28,
+        "4K": 0.51,
+        "4K|hdr": 0.59,
+      },
+      source: {
+        url: "https://www.alibabacloud.com/help/en/model-studio/happywan-prime-us",
+        asOf: "2026-12-26",
+      },
+    });
+
+    const usBase = "https://ws-example.us-east-1.maas.aliyuncs.com";
+    const estimate = (
+      parameters: Record<string, unknown>,
+      options: { baseURL?: string; costHints?: CostHints } = {
+        baseURL: usBase,
+      },
+      media?: Record<string, unknown>[]
+    ) =>
+      computeEstimate({
+        provider: "alibaba",
+        payload: {
+          model: "happywan-prime-us",
+          input: { prompt: "hi", ...(media ? { media } : {}) },
+          parameters,
+        },
+        ...options,
+      });
+
+    // Published output rate per second, two seconds each.
+    for (const [parameters, usd] of [
+      [{ resolution: "480P" }, 0.136],
+      [{ resolution: "720P" }, 0.28],
+      [{ resolution: "1080P" }, 0.56],
+      [{}, 0.56],
+      [{ resolution: "4K" }, 1.02],
+      [{ resolution: "4K", dynamic_range: "hdr" }, 1.18],
+    ] as const) {
+      const quote = estimate({ ...parameters, duration: 2 });
+      expect(quote.warnings).toEqual([]);
+      expect(quote.usd).toBeCloseTo(usd, 10);
+      expect(quote.rateAsOf).toBe("2026-12-26");
+    }
+
+    // Published input rate per second, for a 4 s reference video.
+    const clip = [
+      { type: "reference_video", url: "https://example.com/v.mp4" },
+    ];
+    for (const [parameters, extraUsd] of [
+      [{ resolution: "480P" }, 0.1632],
+      [{ resolution: "720P" }, 0.336],
+      [{ resolution: "1080P" }, 0.672],
+      [{ resolution: "4K" }, 1.24],
+      [{ resolution: "4K", dynamic_range: "hdr" }, 1.24],
+    ] as const) {
+      const quote = estimate(
+        { ...parameters, duration: 2 },
+        { baseURL: usBase, costHints: { inputDurationSeconds: 4 } },
+        clip
+      );
+      expect(quote.warnings).toEqual([]);
+      expect(quote.breakdown?.extraUsd).toBeCloseTo(extraUsd, 10);
+    }
+    expect(
+      estimate(
+        { resolution: "480P", duration: 2 },
+        { baseURL: usBase },
+        clip
+      ).warnings.join(" ")
+    ).toContain("costHints.inputDurationSeconds");
+
+    // An explicit US hint selects the scope without a host.
+    const minimal = { resolution: "480P", duration: 2 };
+    expect(
+      estimate(minimal, { costHints: { alibabaDeploymentScope: "US" } }).usd
+    ).toBeCloseTo(0.136, 10);
+
+    // No other deployment serves this id, so no other scope quotes it.
+    for (const [options, warning] of [
+      [{}, "no bundled media rate for scope 'Chinese mainland'"],
+      [
+        { baseURL: "https://dashscope-intl.aliyuncs.com" },
+        "no bundled media rate for scope 'International'",
+      ],
+      [
+        {
+          baseURL: usBase,
+          costHints: { alibabaDeploymentScope: "International" },
+        },
+        "conflicts with baseURL",
+      ],
+      [
+        { baseURL: "https://us-east-1.maas.aliyuncs.com.evil.example" },
+        "costHints.alibabaDeploymentScope",
+      ],
+    ] as const) {
+      const quote = estimate(minimal, options);
+      expect(quote.usd).toBe(0);
+      expect(quote.warnings.join(" ")).toContain(warning);
+    }
+
+    // A US host or hint does not open the International rows.
+    const international = (options: {
+      baseURL?: string;
+      costHints?: CostHints;
+    }) =>
+      computeEstimate({
+        provider: "alibaba",
+        payload: {
+          model: "happywan-prime",
+          input: { prompt: "hi" },
+          parameters: minimal,
+        },
+        ...options,
+      });
+    expect(international({ baseURL: usBase }).warnings.join(" ")).toContain(
+      "costHints.alibabaDeploymentScope"
+    );
+    expect(
+      international({
+        baseURL: usBase,
+        costHints: { alibabaDeploymentScope: "US" },
+      }).warnings.join(" ")
+    ).toContain("no bundled media rate for scope 'US'");
+  });
+
   it("alibaba prices happyhorse-1.0-video-edit on input + output seconds at International rates", () => {
     expect(PRICING.alibaba["happyhorse-1.0-video-edit"]).toMatchObject({
       kind: "perUnit",

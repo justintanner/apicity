@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price Alibaba `happywan-prime-us` at US (Virginia) rates: output $0.068/$0.14/$0.28/$0.51 per second for 480P/720P/1080P/4K and $0.59 for 4K HDR, reference-video input $0.0408/$0.084/$0.168/$0.31 (`asOf: "2026-12-26"`, slug `hwp`, display `HappyWan Prime US`). The rates apply in the `US` scope only: a `{WorkspaceId}.us-east-1.maas.aliyuncs.com` `baseURL` selects it for this model, as does `costHints.alibabaDeploymentScope: "US"`. Other models on that host still need the hint. Maps `alibaba` `happywan-prime-us` under HappyWan on `t2v`, `i2v`, `v2v` and `r2v` (ac-0wp8pf).
+
 - Price WaveSpeed `meta/muse-image-2/text-to-image` at $0.01 per image for both resolutions and all three output formats. The text-to-image frontier registry now lists WaveSpeed alongside MachGen for Muse Image 2, using the same `musei2` slug (ac-jfgcno).
 
 - Price WaveSpeed `elevenlabs/scribe-v3` (`POST api.v3.elevenlabs.scribeV3`, slug `scribe3`, display `Scribe v3`, tier `expensive`) from the model page and free `POST /api/v3/model/price` quotes read 2026-12-25: $0.010/min base ($0.012/min with 1+ `keyterms`, 1.2x), 10 s minimum ($0.001667 / $0.002) and 60 min cap ($0.600 / $0.720), using `costHints.durationSeconds` (omission fails closed). Record metered per-second billing and map `wavespeed` beside `elevenlabs` under `Scribe v3` (`stt` #3) in the frontier `stt` registry. The recorded 5.95 s `dialog.mp3` call debited $0.001667 (wallet `2.873207` → `2.871540` USD) (ac-5fydrs).

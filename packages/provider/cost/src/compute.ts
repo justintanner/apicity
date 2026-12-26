@@ -12,6 +12,7 @@ import {
   fireworksEntry,
   fireworksPricingProblem,
 } from "./pricing/fireworks";
+import { alibabaMediaScope } from "./pricing/alibaba";
 import { S3_EXCLUSIONS } from "./pricing/s3";
 import { GOOGLE_MULTI_REGION_MODELS } from "./pricing/google";
 import { PRICING, PRICING_AS_OF, type PricedProviderId } from "./pricing/index";
@@ -1101,14 +1102,14 @@ function computeEstimateBase(req: EstimateRequest): CostEstimate {
     // image or per second. Route on the pricing entry's own `kind` so an
     // unknown model still falls through to the token path and its warning.
     case "alibaba": {
-      const scope = alibabaScope(req.baseURL, req.costHints);
+      const nestedPayload = asObject(req.payload.payload);
+      const model =
+        asString(req.payload.model) ?? asString(nestedPayload?.model) ?? "";
+      const scope = alibabaScope(req.baseURL, req.costHints, model);
       if (!scope.scope)
         return failed("declared-tokens+table", [
           scope.warning ?? "alibaba: missing deployment scope",
         ]);
-      const nestedPayload = asObject(req.payload.payload);
-      const model =
-        asString(req.payload.model) ?? asString(nestedPayload?.model) ?? "";
       if (!model)
         return failed("declared-tokens+table", [
           "alibaba: payload.model is required",
@@ -1123,7 +1124,7 @@ function computeEstimateBase(req: EstimateRequest): CostEstimate {
       const entry = PRICING.alibaba[model];
       let result: CostEstimate;
       if (entry?.kind === "perUnit") {
-        if (scope.scope !== "International")
+        if (scope.scope !== alibabaMediaScope(model))
           return failed("per-unit-table", [
             `alibaba '${model}': no bundled media rate for scope '${scope.scope}'`,
           ]);

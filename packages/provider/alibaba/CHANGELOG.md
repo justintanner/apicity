@@ -9,9 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Support `happywan-prime-us`, the US (Virginia) deployment of `happywan-prime`, on `api.v1.services.aigc.videoGeneration.videoSynthesis` with every `happywan-prime` rule. It needs a `baseURL` of `https://{WorkspaceId}.us-east-1.maas.aliyuncs.com` and a key from that US workspace. Added from Alibaba's published documentation, with no recorded call (ac-0wp8pf).
+
 - `ws.apiWs.v1.inference` accepts Qwen-Audio-ASR-Message (`qwen-audio-3.1-asr-flash-message`) on the existing inference WebSocket. The run-task `payload` is a union of the unchanged Fun-ASR-Realtime shape and `AlibabaQwenAsrMessageRunTaskPayloadSchema` (family-open model id, its documented `parameters` with `sample_rate` 16000 only, and a role-paired `input.context`); `AlibabaInferenceContinueTaskRequest` joins the client events, and server `usage` types `input_tokens`, `output_tokens` and `total_tokens` (ac-k316u1).
 
 ### Changed
+
+- `happywan-prime` 4K output on `api.v1.services.aigc.videoGeneration.videoSynthesis` accepts `output_format` `mov`, and image-to-video accepts `ratio` `UHD` and `DCI` at 4K, as Alibaba's API reference documents since its December 2026 update (ac-0wp8pf).
 
 - `api.v1.services.aigc.videoGeneration.videoSynthesis` accepts `wan2.7-i2v` `parameters.duration` from 2 to 15 s, as the image-to-video API reference documents (was 2 to 10). The dated snapshot `wan2.7-i2v-2026-04-25` is listed and takes every `wan2.7-i2v` rule. `wan2.7-videoedit` keeps its 10 s ceiling (ac-nkx61t).
 

@@ -193,11 +193,19 @@ console.log(
   (`reference_image`, `reference_video`, `reference_audio`) at
   480P/720P/1080P for 2–45 s (`-1` for a model-chosen length), with
   `reference_task_type`, `return_last_frame`, and `output_format`;
-  `happywan-prime` alone adds `4K` (mp4 only), where
-  `dynamic_range: "hdr"` and the `UHD` (16:9) and `DCI` (17:9) ratios
-  apply (not for image-to-video). The
+  `happywan-prime` and its US deployment `happywan-prime-us` add `4K`,
+  where `dynamic_range: "hdr"` and the `UHD` (16:9) and `DCI` (17:9)
+  ratios apply. The
   Zod schema enforces the per-model media-type combinations and parameter
   bounds.
+- `happywan-prime-us` runs in US (Virginia) only. Set `createAlibaba`'s
+  `baseURL` to `https://{WorkspaceId}.us-east-1.maas.aliyuncs.com`, with
+  your own workspace ID, and use an API key from that US workspace: model,
+  host and key must belong to the same region, and cross-region requests
+  fail. Submit and poll through the same client. The model was added from
+  Alibaba's published documentation, and this repository has no recorded
+  call for it.
+  [HappyWan API reference](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference)
 - For payloads where the input frame exceeds DashScope's 10MB
   embedded-data-URL ceiling, swap the inline `data:` URL for an
   `oss://{key}` URI obtained via `uploadFile(provider, {...})` — the

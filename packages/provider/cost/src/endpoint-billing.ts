@@ -1442,7 +1442,7 @@ export const ENDPOINT_BILLING: readonly EndpointBillingPolicy[] = [
       kind: "metered",
       unit: "seconds or plan credits",
       reason:
-        "International pay-as-you-go bills video seconds. Token Plan meters credits and reports consumption in Usage.",
+        "Pay-as-you-go bills video seconds, in the International scope or, for happywan-prime-us, the US one. Token Plan meters credits and reports consumption in Usage.",
       source: {
         url: "https://www.alibabacloud.com/help/en/model-studio/token-plan-video-generation",
         asOf: "2026-11-30",

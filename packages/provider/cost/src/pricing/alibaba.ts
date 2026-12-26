@@ -36,6 +36,18 @@ const happyWanPrimeVideoSource = {
   url: "https://www.alibabacloud.com/help/en/model-studio/happywan-prime",
   asOf: "2026-12-16",
 };
+const happyWanPrimeUsVideoSource = {
+  url: "https://www.alibabacloud.com/help/en/model-studio/happywan-prime-us",
+  asOf: "2026-12-26",
+};
+
+// Each media row quotes one deployment scope. That is International, except
+// for an id Model Studio deploys in another scope only.
+const MEDIA_SCOPES: Readonly<Record<string, AlibabaScope>> = {
+  "happywan-prime-us": "US",
+};
+export const alibabaMediaScope = (model: string): AlibabaScope =>
+  MEDIA_SCOPES[model] ?? "International";
 
 // Speech synthesis — Qwen-Audio-TTS Flash (`qwen-audio-3.1-tts-flash`) over
 // /api/v1/services/audio/tts/SpeechSynthesizer bills separately on input and
@@ -219,17 +231,17 @@ const wan30Video = (
   source: wan30VideoSource,
 });
 
-// HappyWan (`happywan`, `happywan-prime`) bills output seconds, plus
-// reference-video seconds when any are passed, at rates set by the output
-// resolution and dynamic range. The variant key is the resolution, plus
-// `|hdr` for an HDR request; `sdr` is the default and adds nothing, so a
+// HappyWan (`happywan`, `happywan-prime`, `happywan-prime-us`) bills output
+// seconds, plus reference-video seconds when any are passed, at rates set by
+// the output resolution and dynamic range. The variant key is the resolution,
+// plus `|hdr` for an HDR request; `sdr` is the default and adds nothing, so a
 // cell that is not published (HDR below 4K, 4K on `happywan`) fails closed.
-// Omitted duration means -1 (the model picks a length in
-// [2, 45]). `happywan` bills both sides at one rate, so the input seconds join
-// the units. `happywan-prime` bills input video at its own lower rate, so the
-// input side is the exact `extra`. International (Singapore) is the bundled
-// column. China (Beijing) and Global publish a lower column that is not
-// quoted here, matching the other media rows.
+// Omitted duration means -1 (the model picks a length in [2, 45]). `happywan`
+// bills both sides at one rate, so the input seconds join the units. The two
+// Prime ids bill input video at their own lower rates, so the input side is
+// the exact `extra`. International (Singapore) is the bundled column, or US
+// (Virginia) for `happywan-prime-us`. China (Beijing) and Global publish a
+// lower column that is not quoted here, matching the other media rows.
 const happyWanOutputSeconds = (
   p: Record<string, unknown>,
   hints?: CostHints
@@ -507,6 +519,23 @@ export const alibaba: Record<string, ModelPricing> = {
     "happywan-prime",
     { "480P": 0.068, "720P": 0.14, "1080P": 0.28, "4K": 0.51, "4K|hdr": 0.59 },
     happyWanPrimeVideoSource,
+    {
+      "480P": 0.0408,
+      "720P": 0.084,
+      "1080P": 0.168,
+      "4K": 0.31,
+      "4K|hdr": 0.31,
+    }
+  ),
+
+  // Video — HappyWan Prime US (`happywan-prime-us`), the US (Virginia)
+  // deployment and the only scope that serves this id. Its list rates per
+  // second equal the International `happywan-prime` ones today, but Model
+  // Studio publishes them on their own page.
+  "happywan-prime-us": happyWanVideo(
+    "happywan-prime-us",
+    { "480P": 0.068, "720P": 0.14, "1080P": 0.28, "4K": 0.51, "4K|hdr": 0.59 },
+    happyWanPrimeUsVideoSource,
     {
       "480P": 0.0408,
       "720P": 0.084,

@@ -1033,6 +1033,12 @@ export const FRONTIER = {
             modelId: "happywan-prime",
           },
           {
+            provider: "alibaba",
+            dotPath: "api.v1.services.aigc.videoGeneration.videoSynthesis",
+            modelId: "happywan-prime-us",
+            note: "Alibaba deploys HappyWan Prime US in US (Virginia) only. It needs a US workspace host and a key of that workspace. Added from the published documentation, with no recorded call.",
+          },
+          {
             provider: "fal",
             dotPath: "alibaba.happyWan.textToVideo",
             pricingKey: "alibaba/happy-wan/text-to-video",
@@ -1366,6 +1372,12 @@ export const FRONTIER = {
             modelId: "happywan-prime",
           },
           {
+            provider: "alibaba",
+            dotPath: "api.v1.services.aigc.videoGeneration.videoSynthesis",
+            modelId: "happywan-prime-us",
+            note: "Alibaba deploys HappyWan Prime US in US (Virginia) only. It needs a US workspace host and a key of that workspace. Added from the published documentation, with no recorded call.",
+          },
+          {
             provider: "fal",
             dotPath: "alibaba.happyWan.imageToVideo",
             pricingKey: "alibaba/happy-wan/image-to-video",
@@ -1590,6 +1602,12 @@ export const FRONTIER = {
             provider: "alibaba",
             dotPath: "api.v1.services.aigc.videoGeneration.videoSynthesis",
             modelId: "happywan-prime",
+          },
+          {
+            provider: "alibaba",
+            dotPath: "api.v1.services.aigc.videoGeneration.videoSynthesis",
+            modelId: "happywan-prime-us",
+            note: "Alibaba deploys HappyWan Prime US in US (Virginia) only. It needs a US workspace host and a key of that workspace. Added from the published documentation, with no recorded call.",
           },
           {
             provider: "fal",
@@ -2016,6 +2034,12 @@ export const FRONTIER = {
             provider: "alibaba",
             dotPath: "api.v1.services.aigc.videoGeneration.videoSynthesis",
             modelId: "happywan-prime",
+          },
+          {
+            provider: "alibaba",
+            dotPath: "api.v1.services.aigc.videoGeneration.videoSynthesis",
+            modelId: "happywan-prime-us",
+            note: "Alibaba deploys HappyWan Prime US in US (Virginia) only. It needs a US workspace host and a key of that workspace. Added from the published documentation, with no recorded call.",
           },
           {
             provider: "fal",

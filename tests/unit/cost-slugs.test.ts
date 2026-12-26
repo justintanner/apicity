@@ -940,6 +940,10 @@ describe("modelSlug", () => {
     expect(modelSlug("alibaba", "happywan")).toBe(
       modelSlug("kie", "happywan/video")
     );
+    expect(modelSlug("alibaba", "happywan-prime-us")).toBe("hwp");
+    expect(modelSlug("alibaba", "happywan-prime-us")).toBe(
+      modelSlug("fal", "alibaba/happy-wan/us/prime/text-to-video")
+    );
     expect(modelSlug("alibaba", "happywan-prime")).toBe("hwp");
     expect(modelSlug("alibaba", "happywan-prime")).toBe(
       modelSlug("kie", "happywan/video-prime")
@@ -1167,6 +1171,12 @@ describe("modelDisplay", () => {
     expect(modelDisplay("alibaba", "happywan")).toBe("HappyWan");
     expect(modelDisplay("alibaba", "happywan")).toBe(
       modelDisplay("kie", "happywan/video")
+    );
+    expect(modelDisplay("alibaba", "happywan-prime-us")).toBe(
+      "HappyWan Prime US"
+    );
+    expect(modelDisplay("alibaba", "happywan-prime-us")).toBe(
+      modelDisplay("fal", "alibaba/happy-wan/us/prime/text-to-video")
     );
     expect(modelDisplay("alibaba", "happywan-prime")).toBe("HappyWan Prime");
     expect(modelDisplay("alibaba", "happywan-prime")).toBe(

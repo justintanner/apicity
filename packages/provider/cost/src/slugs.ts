@@ -787,6 +787,8 @@ export const MODEL_SLUGS = {
     happywan: "hw",
     // Same fast version kie sells as happywan/video-prime.
     "happywan-prime": "hwp",
+    // Same model fal sells as alibaba/happy-wan/us/prime/text-to-video.
+    "happywan-prime-us": "hwp",
     "wan2.7-i2v": "wan2p7",
     "wan2.7-i2v-2026-04-25": "wan2p7",
     "wan2.7-videoedit": "wan2p7",
@@ -2166,6 +2168,7 @@ export const MODEL_DISPLAY = {
     "wan3.0-video-prime": "Wan 3.0 Prime",
     happywan: "HappyWan",
     "happywan-prime": "HappyWan Prime",
+    "happywan-prime-us": "HappyWan Prime US",
     "wan2.7-i2v": "Wan 2.7",
     "wan2.7-i2v-2026-04-25": "Wan 2.7",
     "wan2.7-videoedit": "Wan 2.7 Edit",

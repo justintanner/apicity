@@ -489,7 +489,7 @@ describe("Alibaba Zod schema validation", () => {
       ).toBe(false);
     });
 
-    it.each(["happywan", "happywan-prime"] as const)(
+    it.each(["happywan", "happywan-prime", "happywan-prime-us"] as const)(
       "should enforce %s input, media combination, and parameter rules",
       (model) => {
         const parse = (value: unknown) =>
@@ -758,7 +758,97 @@ describe("Alibaba Zod schema validation", () => {
       }
     );
 
-    it("should accept 4K, HDR, and the UHD / DCI ratios on happywan-prime only", () => {
+    it.each(["happywan-prime", "happywan-prime-us"] as const)(
+      "should accept 4K, HDR, and the UHD / DCI ratios on %s",
+      (model) => {
+        const parse = (value: unknown) =>
+          AlibabaVideoSynthesisRequestSchema.safeParse(value);
+        const issueMessages = (value: unknown) => {
+          const result = parse(value);
+          return result.success
+            ? []
+            : result.error.issues.map((i) => i.message);
+        };
+
+        // Text-to-video at 4K, dynamic range omitted (sdr).
+        expect(
+          parse({
+            model,
+            input: { prompt: "A red cube rotates" },
+            parameters: { resolution: "4K", duration: 2 },
+          }).success
+        ).toBe(true);
+        for (const parameters of [
+          { resolution: "4K", dynamic_range: "hdr" },
+          { resolution: "4K", dynamic_range: "sdr", ratio: "UHD" },
+          { resolution: "4K", dynamic_range: "hdr", ratio: "DCI" },
+          { resolution: "4K", ratio: "9:16", output_format: "mp4" },
+          // A 4K mov is ProRes 4444, or H.265 with a watermark.
+          { resolution: "4K", output_format: "mov" },
+          { resolution: "4K", output_format: "mov", watermark: true },
+        ] as const) {
+          expect(
+            parse({
+              model,
+              input: { prompt: "hi" },
+              parameters,
+            }).success
+          ).toBe(true);
+        }
+        // 4K reference-to-video keeps the standard ratios and UHD / DCI.
+        expect(
+          parse({
+            model,
+            input: {
+              prompt: "hi",
+              media: [
+                { type: "reference_image", url: "https://example.com/r.png" },
+              ],
+            },
+            parameters: { resolution: "4K", ratio: "DCI" },
+          }).success
+        ).toBe(true);
+        // On image-to-video, UHD and DCI override the source image's ratio.
+        for (const type of ["first_frame", "last_frame"] as const) {
+          for (const ratio of ["16:9", "UHD", "DCI"] as const) {
+            expect(
+              issueMessages({
+                model,
+                input: {
+                  prompt: "hi",
+                  media: [{ type, url: "https://example.com/a.jpg" }],
+                },
+                parameters: { resolution: "4K", ratio },
+              })
+            ).toEqual([]);
+          }
+        }
+
+        expect(
+          issueMessages({
+            model,
+            input: { prompt: "hi" },
+            parameters: { resolution: "720P", dynamic_range: "hdr" },
+          })
+        ).toEqual(["dynamic_range hdr requires resolution 4K"]);
+        expect(
+          issueMessages({
+            model,
+            input: { prompt: "hi" },
+            parameters: { resolution: "1080P", ratio: "UHD" },
+          })
+        ).toEqual(["ratio UHD and DCI require resolution 4K"]);
+        expect(
+          parse({
+            model,
+            input: { prompt: "hi" },
+            parameters: { resolution: "4K", dynamic_range: "bogus" },
+          }).success
+        ).toBe(false);
+      }
+    );
+
+    it("should reject 4K and dynamic_range on every other listed model", () => {
       const parse = (value: unknown) =>
         AlibabaVideoSynthesisRequestSchema.safeParse(value);
       const issueMessages = (value: unknown) => {
@@ -766,104 +856,15 @@ describe("Alibaba Zod schema validation", () => {
         return result.success ? [] : result.error.issues.map((i) => i.message);
       };
 
-      // The recorded call: text-to-video at 4K, dynamic range omitted (sdr).
-      expect(
-        parse({
-          model: "happywan-prime",
-          input: { prompt: "A red cube rotates" },
-          parameters: { resolution: "4K", duration: 2 },
-        }).success
-      ).toBe(true);
-      for (const parameters of [
-        { resolution: "4K", dynamic_range: "hdr" },
-        { resolution: "4K", dynamic_range: "sdr", ratio: "UHD" },
-        { resolution: "4K", dynamic_range: "hdr", ratio: "DCI" },
-        { resolution: "4K", ratio: "9:16", output_format: "mp4" },
-      ] as const) {
-        expect(
-          parse({
-            model: "happywan-prime",
-            input: { prompt: "hi" },
-            parameters,
-          }).success
-        ).toBe(true);
-      }
-      // 4K reference-to-video keeps the standard ratios and UHD / DCI.
-      expect(
-        parse({
-          model: "happywan-prime",
-          input: {
-            prompt: "hi",
-            media: [
-              { type: "reference_image", url: "https://example.com/r.png" },
-            ],
-          },
-          parameters: { resolution: "4K", ratio: "DCI" },
-        }).success
-      ).toBe(true);
-      // 4K image-to-video keeps the standard ratios only.
-      const firstFrame = {
-        prompt: "hi",
-        media: [
-          { type: "first_frame" as const, url: "https://example.com/a.jpg" },
-        ],
-      };
-      expect(
-        parse({
-          model: "happywan-prime",
-          input: firstFrame,
-          parameters: { resolution: "4K", ratio: "16:9" },
-        }).success
-      ).toBe(true);
-      for (const ratio of ["UHD", "DCI"] as const) {
-        expect(
-          issueMessages({
-            model: "happywan-prime",
-            input: firstFrame,
-            parameters: { resolution: "4K", ratio },
-          })
-        ).toEqual([
-          "happywan image-to-video (first_frame or last_frame) does not support ratio UHD or DCI",
-        ]);
-      }
-
-      expect(
-        issueMessages({
-          model: "happywan-prime",
-          input: { prompt: "hi" },
-          parameters: { resolution: "4K", output_format: "mov" },
-        })
-      ).toEqual(["resolution 4K requires output_format mp4"]);
-      expect(
-        issueMessages({
-          model: "happywan-prime",
-          input: { prompt: "hi" },
-          parameters: { resolution: "720P", dynamic_range: "hdr" },
-        })
-      ).toEqual(["dynamic_range hdr requires resolution 4K"]);
-      expect(
-        issueMessages({
-          model: "happywan-prime",
-          input: { prompt: "hi" },
-          parameters: { resolution: "1080P", ratio: "UHD" },
-        })
-      ).toEqual(["ratio UHD and DCI require resolution 4K"]);
-      expect(
-        parse({
-          model: "happywan-prime",
-          input: { prompt: "hi" },
-          parameters: { resolution: "4K", dynamic_range: "bogus" },
-        }).success
-      ).toBe(false);
-
-      // Every other listed model keeps rejecting 4K and dynamic_range.
       expect(
         issueMessages({
           model: "happywan",
           input: { prompt: "hi" },
           parameters: { resolution: "4K" },
         })
-      ).toEqual(["4K resolution is only supported by happywan-prime"]);
+      ).toEqual([
+        "4K resolution is only supported by happywan-prime and happywan-prime-us",
+      ]);
       for (const model of [
         "wan3.0-video",
         "wan3.0-video-prime",
@@ -879,7 +880,9 @@ describe("Alibaba Zod schema validation", () => {
               };
         expect(
           issueMessages({ model, input, parameters: { resolution: "4K" } })
-        ).toContain("4K resolution is only supported by happywan-prime");
+        ).toContain(
+          "4K resolution is only supported by happywan-prime and happywan-prime-us"
+        );
         expect(
           issueMessages({
             model,
@@ -887,7 +890,7 @@ describe("Alibaba Zod schema validation", () => {
             parameters: { dynamic_range: "sdr" },
           })
         ).toContain(
-          "dynamic_range is only supported by happywan and happywan-prime"
+          "dynamic_range is only supported by happywan, happywan-prime, and happywan-prime-us"
         );
       }
       expect(
@@ -898,7 +901,9 @@ describe("Alibaba Zod schema validation", () => {
           },
           parameters: { resolution: "4K" },
         })
-      ).toContain("4K resolution is only supported by happywan-prime");
+      ).toContain(
+        "4K resolution is only supported by happywan-prime and happywan-prime-us"
+      );
 
       // Alias ids stay open for 4K and dynamic_range.
       expect(
@@ -1422,6 +1427,7 @@ describe("Alibaba Zod schema validation", () => {
         "happyhorse-1.0-video-edit",
         "happywan",
         "happywan-prime",
+        "happywan-prime-us",
       ])("accepts the listed id %j", (model) => {
         expect(AlibabaVideoSynthesisModelSchema.safeParse(model).success).toBe(
           true
@@ -1446,7 +1452,8 @@ describe("Alibaba Zod schema validation", () => {
         "happyhorse-video-edit",
         "happy-horse-1.0-video-edit",
         "happywan-bogus",
-        "happywan-prime-us",
+        "happywan-us",
+        "happywan-prime-eu",
       ])("rejects %j", (model) => {
         expect(AlibabaVideoSynthesisModelSchema.safeParse(model).success).toBe(
           false

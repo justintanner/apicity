@@ -13409,7 +13409,11 @@ const FalMurekaModelAliasSchema = z
 // Mureka instrumental generation. output_format and enable_safety_checker
 // re-read from the live queue OpenAPI on 2026-12-11
 // (sha256 f6fce2d02e1f890305e88c96928a817643d2d1bcfb37b93e759b961d814ebe06);
-// num_outputs re-read on 2026-12-23 (matches the 2026-12-21 survey copy).
+// num_outputs re-read on 2026-12-23 (matches the 2026-12-21 survey copy);
+// duration re-read on 2026-12-26 (matches the 2026-12-25 survey copy,
+// sha256 f2146273a7f2354145a33ae46c1195af3e58b3f647d9f1fe28b3cbcf03b0122a).
+// The duration's 9.5/9.6-only rule is prose upstream, so it stays in the
+// description rather than a refinement.
 // Docs: https://fal.ai/models/mureka/api/generate/instrumental/api
 export const FalMurekaApiGenerateInstrumentalRequestSchema = z
   .object({
@@ -13456,10 +13460,24 @@ export const FalMurekaApiGenerateInstrumentalRequestSchema = z
       .describe(
         "Authorized callers may set false to request relaxed screening."
       ),
+    duration: z
+      .number()
+      .int()
+      .min(120)
+      .max(300)
+      .nullable()
+      .optional()
+      .describe(
+        "Target instrumental duration in seconds. Supported only by models 9.5 and 9.6. If omitted, the model determines the duration automatically. The result can be longer than the target. Overrides any duration in the prompt and cannot be combined with instrumental_id."
+      ),
   })
   .refine((p) => (p.prompt != null) !== (p.instrumental_id != null), {
     path: ["prompt"],
     message: "Provide exactly one of prompt or instrumental_id.",
+  })
+  .refine((p) => p.duration == null || p.instrumental_id == null, {
+    path: ["duration"],
+    message: "Duration cannot be combined with instrumental_id.",
   });
 export type FalMurekaApiGenerateInstrumentalRequest = z.input<
   typeof FalMurekaApiGenerateInstrumentalRequestSchema

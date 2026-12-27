@@ -14,6 +14,11 @@
 
 export const MODEL_SLUGS = {
   agnes: { "agnes-video-3.0-preview": "agnesvideo3p0preview" },
+  bach: {
+    "Bach-1.0-Pro": "bach1p0pro",
+    "Bach-1.0-Pro-Ads": "bach1p0proads",
+    "Bach-1.0-Pro-Film": "bach1p0profilm",
+  },
   kie: {
     // Video — Bytedance Seedance
     "bytedance/seedance-2": "sd2",
@@ -1512,6 +1517,11 @@ export function modelSlug<P extends SlugProviderId>(
 // every other provider's keys equal its MODEL_SLUGS keys.
 export const MODEL_DISPLAY = {
   agnes: { "agnes-video-3.0-preview": "Agnes Video 3.0 Preview" },
+  bach: {
+    "Bach-1.0-Pro": "Bach 1.0 Pro",
+    "Bach-1.0-Pro-Ads": "Bach 1.0 Pro Ads",
+    "Bach-1.0-Pro-Film": "Bach 1.0 Pro Film",
+  },
   kie: {
     "bytedance/seedance-2": "Seedance 2",
     "bytedance/seedance-2-fast": "Seedance 2 Fast",

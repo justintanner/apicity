@@ -559,13 +559,18 @@ apicity agnes agnesapi --data '{"video_id":"<video_id>","model_name":"agnes-vide
 
 ### bach — video tasks of Bach 1.0 Pro (Video Rebirth)
 
-`api.vdr.video.v2.retrieve` reads one video task for free. Query it until
+`api.vdr.video.v2` creates an asynchronous Bach 1.0 Pro video task (`t2v`,
+`i2v`, `r2v`, or `r2v` with `task_mode: "edit"`; 480p $0.03/s, 1080p $0.12/s,
+4k $0.24/s; reference images and audio are free) and answers with
+`data.task_id`. `api.vdr.video.v2.retrieve` reads that task for free until
 `data.status` is `TASK_SUCCEEDED`, when the video is saved to the path in
 `data.video_url_savedTo`, or `TASK_FAILED`, when `data.message` says why.
-`data.usage.video_output` is the number of seconds billed. Creating a task is
-not available yet.
+`data.usage.video_output` is the number of output seconds billed (0 on
+failure). Never resubmit a paid create automatically; on a timeout, query the
+same task id again.
 
 ```bash
+apicity bach api.vdr.video.v2 --data '{"model_name":"Bach-1.0-Pro","input":{"task":"i2v","prompt":"<prompt>","duration":5,"resolution":"480p","image_url":"<url>"}}' --json
 apicity bach api.vdr.video.v2.retrieve --taskId <task_id> --json
 ```
 

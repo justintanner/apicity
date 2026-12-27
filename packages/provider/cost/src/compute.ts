@@ -13,6 +13,7 @@ import {
   fireworksPricingProblem,
 } from "./pricing/fireworks";
 import { alibabaMediaScope } from "./pricing/alibaba";
+import { BACH_MODEL_BY_LOWER } from "./pricing/bach";
 import { S3_EXCLUSIONS } from "./pricing/s3";
 import { GOOGLE_MULTI_REGION_MODELS } from "./pricing/google";
 import { PRICING, PRICING_AS_OF, type PricedProviderId } from "./pricing/index";
@@ -1646,6 +1647,30 @@ function computeEstimateBase(req: EstimateRequest): CostEstimate {
         { keyedBy: "model" },
         req.costHints
       );
+    case "bach": {
+      const rawModel =
+        req.payload.model_name !== undefined
+          ? asString(req.payload.model_name)
+          : (asString(req.payload.model) ??
+            asString(req.payload.model_id) ??
+            req.endpoint ??
+            "Bach-1.0-Pro");
+      if (req.payload.model_name !== undefined && rawModel === undefined) {
+        return failed("per-unit-table", [
+          "bach: payload.model_name must be a string",
+        ]);
+      }
+      const canonical =
+        rawModel === undefined
+          ? undefined
+          : (BACH_MODEL_BY_LOWER[rawModel.toLowerCase()] ?? rawModel);
+      return evaluatePerUnit(
+        "bach",
+        req.payload,
+        { keyedBy: "endpoint", endpoint: canonical },
+        req.costHints
+      );
+    }
     case "s3": {
       const storageClass =
         req.endpoint === "express-rename" ? "EXPRESS_ONEZONE" : "STANDARD";

@@ -188,7 +188,7 @@ packages/provider/<name>/
 **omkar** — Omkar Cloud TikTok Scraper: TikTok's trending and Explore feeds by country (`API-Key` header, free plan)
 **nunchux** — Account credits, plan and rate limits
 **agnes** — Agnes AI (Sapiens AI) text-to-video generation (`v1.videos`) and task results (`agnesapi`)
-**bach** — Video Rebirth's BACH API (Bach 1.0 Pro): free video task status and results (`api.vdr.video.v2.retrieve`)
+**bach** — Video Rebirth's BACH API (Bach 1.0 Pro): asynchronous video generation (`api.vdr.video.v2`) and free task results (`api.vdr.video.v2.retrieve`)
 **firecrawl** — Firecrawl Alexandria data tools on `v2.scrape` (Hirebase live job search), billed in credits, and team credit usage
 **flow2api** — Self-hosted Flow2API server (Google Flow image and video models): Gemini-style generation (`v1beta.models.generateContent`, `streamGenerateContent`), OpenAI-style generation (`v1.chat.completions`) and model catalog (`v1.models`, `v1.models.aliases`, `v1beta.models`, `v1beta.models.retrieve`); `baseURL` names the server
 **wavespeed** — WaveSpeed AI media generation: one POST per model id, then `api.v3.predictions.result` polls the prediction for its outputs

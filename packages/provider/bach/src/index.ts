@@ -1,9 +1,32 @@
 export { createBach } from "./bach";
 export { BachError, isBachErrorBody } from "./types";
+export {
+  BachVideoModelSchema,
+  BachVideoTaskTypeSchema,
+  BachVideoTaskModeSchema,
+  BachVideoAspectRatioSchema,
+  BachVideoResolutionSchema,
+  BachVideoReferenceInputTypeSchema,
+  BachVideoReferenceInputSchema,
+  BachVideoV2InputSchema,
+  BachVideoV2RequestObjectSchema,
+  BachVideoV2RequestSchema,
+} from "./zod";
 export type {
   BachOptions,
   BachErrorBody,
+  BachVideoModel,
+  BachVideoTaskType,
+  BachVideoTaskMode,
+  BachVideoAspectRatio,
+  BachVideoResolution,
+  BachVideoReferenceInputType,
+  BachVideoReferenceInput,
+  BachVideoV2Input,
+  BachVideoV2Request,
   BachVideoTaskStatus,
+  BachVideoTaskCreateData,
+  BachVideoTaskCreateResponse,
   BachVideoTaskUsage,
   BachVideoTask,
   BachVideoTaskResponse,
